@@ -130,7 +130,7 @@
   "guideLinkSquare": "{suit} ligam os alvos nos cantos por {count} jogadas.",
   "guideLinkedAim": "Mire {suit} em um alvo ligado para somar +{amount} a cada um.",
   "guideAim": "O último passo define a direção de {suit}.",
-  "guideEnclose": "Um retângulo de {suit} pode somar pontos aos alvos que cobre.",
+  "guideEnclose": "Um alvo do mesmo naipe no interior recebe {base} mais o número de peças de {suit} removidas.",
   "guideRectangle": "Contorne sem passar por bloqueios. Remova peças de todos os naipes dentro e nas bordas.",
   "guideWildcard": "Um alvo pode combinar com qualquer naipe num canto."
 }

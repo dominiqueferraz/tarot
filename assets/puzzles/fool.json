@@ -155,7 +155,7 @@
       "id": "011",
       "scene": "brokenRoad",
       "textKey": "brokenRoad",
-      "board": ["SO.OOC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "WSOOOC"],
+      "board": ["SO.COC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "WSOOOC"],
       "target": {"cell": "E4", "suit": "O", "quota": 11, "label": "farBankBell"},
       "moves": 14,
       "difficulty": "normal",

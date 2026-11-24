@@ -165,8 +165,8 @@
   "@guideLinkedAim": {"placeholders": {"suit": {"type": "String"}, "amount": {"type": "int"}}},
   "guideAim": "The last step aims {suit}.",
   "@guideAim": {"placeholders": {"suit": {"type": "String"}}},
-  "guideEnclose": "A rectangle of {suit} can score for targets it covers.",
-  "@guideEnclose": {"placeholders": {"suit": {"type": "String"}}},
+  "guideEnclose": "A matching target inside gains {base} plus the number of {suit} cleared.",
+  "@guideEnclose": {"placeholders": {"suit": {"type": "String"}, "base": {"type": "int"}}},
   "guideRectangle": "Avoid blockers on the outline. Clear every suit inside and along it.",
   "guideWildcard": "A target can match any suit at a corner."
 }

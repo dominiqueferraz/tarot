@@ -531,10 +531,10 @@ void main() {
     await dragStroke(tester, lampReplay[0].$1, size: lampSize, settle: false);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
-    expect(sceneLight(), inExclusiveRange(0, 4 / 44));
+    expect(sceneLight(), inExclusiveRange(0, 9 / 44));
     await tester.pumpAndSettle();
-    expect(sceneLight(), 4 / 44);
-    expect(painter().progress[lampSize.parseCell('C3')], 4 / 44);
+    expect(sceneLight(), 9 / 44);
+    expect(painter().progress[lampSize.parseCell('C3')], 9 / 44);
     expect(painter().fadeProgress, 1);
     await dragStroke(tester, lampReplay[1].$1, size: lampSize, settle: false);
     await tester.pump();
@@ -542,13 +542,13 @@ void main() {
     expect(painter().fadeProgress, inExclusiveRange(0, 1));
     expect(
       painter().progress[lampSize.parseCell('C3')],
-      inExclusiveRange(3 / 44, 4 / 44),
+      inExclusiveRange(8 / 44, 9 / 44),
     );
     expect(sceneLight(), painter().progress[lampSize.parseCell('C3')]);
     await tester.pumpAndSettle();
     expect(painter().fadeProgress, 1);
-    expect(painter().progress[lampSize.parseCell('C3')], 3 / 44);
-    expect(sceneLight(), 3 / 44);
+    expect(painter().progress[lampSize.parseCell('C3')], 8 / 44);
+    expect(sceneLight(), 8 / 44);
     expect(hint, findsOneWidget);
     expect(find.text('−1'), findsNothing);
   });
@@ -966,7 +966,7 @@ void main() {
           tester.widget<Text>(find.byKey(const Key('target-value-E6'))).data,
           spanish.targetProgress(east, 50),
         );
-        if (step == fairSplitReplay.length - 2) {
+        if (step == 6) {
           expect(find.text(spanish.fillTogetherHint), findsOneWidget);
           expect(find.text(spanish.retry), findsNothing);
         }
@@ -1125,8 +1125,8 @@ void main() {
         expect(
           find.text(
             english.guideWithGains(
-              english.guideEnclose(english.wands),
-              english.targetGain(english.trailMarker, english.lightGoal(4)),
+              english.guideEnclose(english.wands, 4),
+              english.targetGain(english.trailMarker, english.lightGoal(11)),
             ),
           ),
           findsOneWidget,
@@ -1134,7 +1134,7 @@ void main() {
       } else if (step == 4) {
         expect(
           tester.widget<Text>(markerValue).data,
-          english.targetProgress(4, 30),
+          english.targetProgress(11, 30),
         );
         expect(
           find.text(
@@ -1148,7 +1148,7 @@ void main() {
       } else if (step == 5) {
         expect(
           tester.widget<Text>(markerValue).data,
-          english.targetProgress(6, 30),
+          english.targetProgress(13, 30),
         );
         expect(find.text(english.guideWildcard), findsOneWidget);
       }
@@ -1156,16 +1156,16 @@ void main() {
       if (step == 3) {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
-        expect(ridgeLight(), inExclusiveRange(0, 4 / 30));
+        expect(ridgeLight(), inExclusiveRange(0, 11 / 30));
         await tester.pumpAndSettle();
-        expect(ridgeLight(), 4 / 30);
+        expect(ridgeLight(), 11 / 30);
       }
     }
     expect(helpBubble, findsNothing);
     expect(suit, findsOneWidget);
     expect(
       tester.widget<Text>(markerValue).data,
-      english.targetProgress(6, 30),
+      english.targetProgress(13, 30),
     );
     expect(find.text(english.puzzleIndex(19)), findsOneWidget);
     expect(find.text(english.retry), findsNothing);

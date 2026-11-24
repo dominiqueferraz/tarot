@@ -18,13 +18,13 @@ The mobile opening teaches horizontal and vertical traces, squares and rectangle
 
 **Ordinary traces.** Connect two or more pieces of one suit through horizontal or vertical neighbours. The trace can turn and visit each cell once. Drag back over the previous piece to shorten the trace. Returning to the origin of an unfinished gesture should let the player choose another direction within the same drag. Release commits a valid stroke. An incomplete or cancelled gesture spends zero moves.
 
-**Squares and rectangles.** Draw four straight sides along the rows and columns and close the outline. A square is a rectangle with equal sides. Start at a corner or along a side and draw in either direction. The ordinary corner pieces must share a suit. The trail marker can stand in for any suit at a corner and stays on the board. The sides can pass over other pieces and the marker. The outline must stay clear of blocked cells and can enclose them. On release, pieces of every suit clear inside and along the outline, and any light earned from the rectangle goes to the marker. See the [shared gesture rules](product-requirements.md#what-happens-under-the-finger).
+**Squares and rectangles.** Draw four straight sides along the rows and columns and close the outline. A square is a rectangle with equal sides. Start at a corner or along a side and draw in either direction. At least one corner must hold an ordinary piece, and all ordinary corner pieces must share a suit. The trail marker can stand in for any suit at a corner and stays on the board. The sides can pass over other pieces and the marker. The outline must stay clear of blocked cells and can enclose them. On release, pieces of every suit clear inside and along the outline, and any light earned from the rectangle goes to the marker. See the [shared gesture rules](product-requirements.md#what-happens-under-the-finger).
 
 | Stroke | Light gained |
 |---|---|
 | A Wand trace ends immediately next to E4, with its final step pointing into the marker. | 1 per Wand in the whole trace. The last segment sets the aim even if the trace turns. |
-| A rectangle whose ordinary corners are all Wands encloses E4 or passes over it along a side. | 4, regardless of its size. |
-| E4 is a corner of a rectangle whose other corners are all Wands. | 1 per Wand cleared inside or along the sides, with a minimum of 1. |
+| A rectangle whose ordinary corners are all Wands encloses E4 or passes over it along a side. | 4 plus 1 per Wand cleared inside or along the outline, including the ordinary corners. |
+| E4 is a corner of a rectangle whose other corners are all Wands. | 1 per Wand cleared inside or along the outline. |
 | Any other legal trace or rectangle, including a rectangle of Cups, Swords or Coins that uses E4 as a corner. | 0. The clear can bring pieces into position for a later hit or rectangle. |
 
 **Settle and refill.** A committed stroke costs one move. Surviving pieces fall within their columns, past the fixed marker where applicable, and new pieces enter at the top. The six guided moves use fixed arrivals. In free play, guided refill gives Wands twice the draw weight of each other suit and favours matches in lower rows and setups for area clears. Restart restores the starting board, the guide and the refill seed. There is no timer or Undo.
@@ -45,9 +45,9 @@ The mobile opening teaches horizontal and vertical traces, squares and rectangle
 | 1 | C1 → C2 | Two matching Wands clear. |
 | 2 | D1 → F1 → F3 → D3 → D1 | The matching Wand corners close a 3 × 3 square and clear all nine pieces along and inside it. |
 | 3 | A2 → D2 → D4 → A4 → A2 | The wider Cup rectangle clears twelve pieces across all four suits, including the Coin at B3 and the Cup at C3. The marker stays outside the outline at 0/30. |
-| 4 | D2 → F2 → F5 → D5 → D2 | The taller Wand rectangle clears eleven pieces, including Coins and Swords, and adds 4 light to the enclosed marker. |
+| 4 | D2 → F2 → F5 → D5 → D2 | The taller Wand rectangle clears eleven pieces, including Coins and Swords, and adds 11 light to the enclosed marker from the 4-point bonus and seven Wands. |
 | 5 | E2 → E3 | The Wand trace ends beside the marker and points south into E4 for 2 more light. |
-| 6 | E3 → F3 → F4 → E4 → E3 | The marker matches the three Coin corners as a wildcard. All three Coins clear and the marker stays at 6/30. The hand disappears with 19 moves left. |
+| 6 | E3 → F3 → F4 → E4 → E3 | The marker matches the three Coin corners as a wildcard. All three Coins clear and the marker stays at 13/30. The hand disappears with 19 moves left. |
 
 ### Replicate the deal
 
@@ -72,9 +72,9 @@ Use these arrivals with the six routes above. In each column, the first letter t
 | 1 | | | `SS` | | | | 2 | 0 |
 | 2 | | | | `WCS` | `WWW` | `OWO` | 9 | 0 |
 | 3 | `SCW` | `CCW` | `WWW` | `SWW` | | | 12 | 0 |
-| 4 | | | | `WWWW` | `WWO` | `OOOO` | 11 | 4 |
-| 5 | | | | | `WW` | | 2 | 6 |
-| 6 | | | | | `W` | `OO` | 3 | 6 |
+| 4 | | | | `WWWW` | `WWO` | `OOOO` | 11 | 11 |
+| 5 | | | | | `WW` | | 2 | 13 |
+| 6 | | | | | `W` | `OO` | 3 | 13 |
 
 After the large Cup clear and after the handoff, the settled layout must match these checkpoints. `L` occupies E4 in both.
 
@@ -89,11 +89,7 @@ After the large Cup clear and after the handoff, the settled layout must match t
 6   W W S S C C      W W S S C C
 ```
 
-**Free-play refill.** Start each column's sequence at its first letter on the first clear after handoff. Advance a column's cursor only when that column takes an arrival. Loop the sequence when it ends. The marker stays fixed while pieces fall through its row into vacancies below it. This is the reference supply for the recorded routes. [Refill and recovery follow-up](#playtest-follow-ups)
-
-| Column | A | B | C | D | E | F |
-|---|---|---|---|---|---|---|
-| Arrivals | `WSCO` | `WOSC` | `CSWO` | `CWOS` | `OWCS` | `OSWC` |
+**Free-play refill.** The recorded mobile routes use guided refill seed 101, with twice the weight for Wands. The marker stays fixed while pieces fall through its row into vacancies below it. [Refill and recovery follow-up](#playtest-follow-ups)
 
 ### Screen, scene and feedback
 
@@ -108,22 +104,14 @@ After the large Cup clear and after the handoff, the settled layout must match t
 
 ### Verified reference replays
 
-Play the six guided moves before either route. The light shown is the marker value after the stroke settles. The three-star route finishes with two scoring rectangles. The alternate route finishes with an aimed trace after clearing room for it.
+Play the six guided moves before either route. The light shown is the marker value after the stroke settles. Both routes earn three stars.
 
-| Move | Three-star clear | Light | Alternate clear | Light |
+| Move | Clear after two setup strokes | Light | Direct clear | Light |
 |---:|---|---:|---|---:|
-| 7 | A5 → A6 | 6 | E5 → D5 → D4 → D3 → D2 → D1 → E1 → E2 → E3 | 15 |
-| 8 | B4 → C4 | 6 | D5 → D4 → D3 → C3 → C2 → C1 → D1 → D2 → E2 → E3 | 25 |
-| 9 | C4 → D4 → D3 → C3 → C2 → B2 → B1 → C1 → D1 → D2 → E2 → E3 | 18 | A1 → B1 → B6 → A6 → A1 | 25 |
-| 10 | A1 → B1 → C1 → D1 → D2 → E2 → E3 | 25 | C5 → C6 | 25 |
-| 11 | D2 → E2 → E5 → D5 → D2 | 29 | B3 → B4 → C4 → D4 | 29 |
-| 12 | D2 → E2 → E4 → D4 → D2 | 30 | C6 → C5 | 29 |
-| 13 |  |  | E1 → F1 | 29 |
-| 14 |  |  | D4 → D3 | 29 |
-| 15 |  |  | A1 → D1 → D2 → A2 → A1 | 29 |
-| 16 |  |  | A1 → B1 → B5 → A5 → A1 | 29 |
-| 17 |  |  | C2 → F2 → F5 → C5 → C2 | 29 |
-| 18 |  |  | C5 → C4 → D4 | 30 |
+| 7 | A5 → A6 | 13 | E5 → D5 → D4 → D3 → D2 → D1 → E1 → E2 → E3 | 22 |
+| 8 | B4 → C4 | 13 | D5 → D4 → D3 → C3 → C2 → C1 → D1 → D2 → E2 → E3 | 30 |
+| 9 | C4 → D4 → D3 → C3 → C2 → B2 → B1 → C1 → D1 → D2 → E2 → E3 | 25 | | |
+| 10 | D2 → E2 → E5 → D5 → D2 | 30 | | |
 
 ### Replaying the archived prototypes
 
@@ -143,7 +131,7 @@ Extract `playtest/`, `dist/` and the two `tools/*.test.js` files from `Arcana-Co
 
 The Fool follows the lit ridge trail down to the quay at night, where an empty boat is tied to a mooring post. The same staff and bundle identify the Fool at the landing. The illustrated lamp grows as it fills and its reflection stretches across the water. Both recede when the lamp loses light. At 44 light the lamp blazes over the moored boat.
 
-The fixed lamp is at C3 on a 5 × 6 board. The player has 22 moves, par 15, and free play from the first stroke. Use Cups to pour oil into the lamp. Close **B2 → D2 → D4 → B4 → B2** for 4 light or aim **A3 → B3** for 2. Both use the same shared rules as 001. The lamp dims by 1 on a paid stroke that earns no light, down to zero. An actual loss briefly dims the lamp and contracts its glow. An in-board bubble explains the effect. The bubble clears at the start of a trace. The guided refill samples four weighted fills. Cups have three times the draw weight of each other suit. Retry restores the opening and the seed.
+The fixed lamp is at C3 on a 5 × 6 board. The player has 22 moves, par 15, and free play from the first stroke. Use Cups to pour oil into the lamp. Close **B2 → D2 → D4 → B4 → B2** for 9 light or aim **A3 → B3** for 2. Both use the same shared rules as 001. The lamp dims by 1 on a paid stroke that earns no light, down to zero. An actual loss briefly dims the lamp and contracts its glow. An in-board bubble explains the effect. The bubble clears at the start of a trace. The guided refill samples four weighted fills. Cups have three times the draw weight of each other suit. Retry restores the opening and the seed.
 
 The [puzzle catalog](../assets/puzzles/fool.json) contains the starting grid, localization keys and refill seed. The next-puzzle action after 001 opens the preview for 002. The campaign path keeps both phases accessible once 002 is unlocked.
 
@@ -196,9 +184,9 @@ The opening has three ways in. These are example starts with verified clears fro
 
 | Approach | Opening move | Example clear |
 |---|---|---|
-| Build a rectangle with gravity | Clear the Wands at C6 → C7. The Cups from C2 and C5 fall to C4 and C7. Close A4 → C4 → C7 → A7 → A4 to clear 11 pieces and pour 4 units. | 6 moves |
-| Pour from below | Trace A6 → A7 → B7 → B6 for 4 units. The fall sets up a rectangle using the inlet as a corner. | 5 moves |
-| Pour from the right | Trace D4 → D5 → C5 for 3 units. Use the lower Cup group next and clear around the inlet to bring new pours into reach. | 9 moves |
+| Build a rectangle with gravity | Clear the Wands at C6 → C7. The Cups from C2 and C5 fall to C4 and C7. Close A4 → C4 → C7 → A7 → A4 to clear 11 pieces and pour 11 units. | 4 moves |
+| Pour from below | Trace A6 → A7 → B7 → B6 for 4 units, then close the A1–F6 and A1–F5 Cup rectangles. | 3 moves |
+| Pour from the right | Trace D4 → D5 → C5 for 3 units. Clear A6 → A7, then close the A1–F6 and B1–F6 Cup rectangles. | 4 moves |
 
 Guided refill weights Cups three times as heavily as each other suit. Following nearby Cup pairs without checking where the final step points can exhaust the moves. Lamplighter’s completion action opens the High Water preview and saves its unlock on the campaign path.
 
@@ -223,11 +211,11 @@ The last step of a Coin trace sets its direction. E4 → D4 deposits two Coins i
 
 | Reference approach | Result |
 |---|---|
-| E4 → D4, then build toward the west pan | West receives the first deposit. Both pans are paid in 7 moves. |
-| D4 → E4, then build toward the east pan | East receives the first deposit. Both pans are paid in 7 moves. |
-| A2 → A3 spends two Coins without a deposit | Switch to the west opening after the fall. Both pans are paid in 17 moves. |
-| Fill the west pan, then spend the remaining moves without feeding the east | The deal fails at 24 west and 12 east. |
-| Open east and build a sequence of Coin squares and rectangles | Both pans are paid in six moves. The C1–F4 square pays seven Coins into each pan. |
+| E4 → D4, then build toward the west pan | West receives the first deposit. Both pans are paid in 3 moves. |
+| D4 → E4, then build toward the east pan | East receives the first deposit. Both pans are paid in 3 moves. |
+| A2 → A3 spends two Coins without a deposit | Switch to the west opening after the fall. Both pans are paid in 6 moves. |
+| Fill the west pan, then spend the remaining moves without feeding the east | The deal fails at 24 west and 22 east. |
+| Open east and close the C3–H8 Coin square | The square pays 17 Coins into each pan. The C2–H4 rectangle pays the balance on move 3. |
 
 [Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
@@ -243,7 +231,7 @@ The lamp brightens, the water rises, and Coins stack in the pan as the player wo
 | E6 → D6 | The Coins make the first payment. A later Cup rectangle feeds the trough. |
 | D2 → E2 | The Cups clear without watering the trough. A Coin rectangle can still deliver the full payment, leaving time to finish the lantern and trough. |
 
-All three approaches have five-move reference clears with guided refill seed 613. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square with all three fixtures as wildcard corners. Only the Wand lantern gains progress.
+The first two approaches have five-move reference clears with guided refill seed 613. The missed Cup opening clears in four moves. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square with all three fixtures as wildcard corners. Only the Wand lantern gains progress.
 
 [Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
@@ -255,7 +243,7 @@ Build the two water levels with aimed Cup traces and Cup rectangles. A float tha
 
 | Reference approach | What resolves |
 |---|---|
-| B2 → E2 → E6 → B6 → B2, then build a shared rectangle | The opening feeds both floats. The west float spills on move 12 and holds at 43/44 with the east at 49/50. The B1–E6 rectangle raises both to their marks on move 13. |
+| B2 → E2 → E6 → B6 → B2, then build a shared rectangle | The opening feeds both floats. The east float spills on move 7 and holds at 49/50 with the west at 31/44. The B3–F7 rectangle raises both to their marks on move 10. |
 | Build the B3–E6 square and save its link for an aimed pour | The square on move 11 refreshes the link. Clearing B1–E6 leaves one linked move. Aim D2 → C2 → C1 → D1 → E1 → E2 → E3 → E4 → E5 to fill both floats on move 13. |
 | G6 → F6, then work back toward the west float | The east gets the first two units. The B2–E6 rectangle brings both to their marks on move 12. |
 | Continue feeding one float at a time near the marks | Each release spends a move. A float that fills alone settles one unit below its mark. If the final move leaves either float short, the attempt ends and offers a retry. |

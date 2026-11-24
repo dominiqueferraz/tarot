@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'puzzle_definition.dart';
 import 'stroke.dart';
 
@@ -123,19 +121,17 @@ class StrokeChecker {
       for (var cell = 0; cell < _size.cellCount; cell++)
         if (board[cell] != null && _size.coversCell(corners, cell)) cell,
     };
-    final cornerGain = math.max(
-      puzzle.rules.cornerProgressPerPiece,
-      cleared.where((cell) => board[cell] == cornerSuit).length *
-          puzzle.rules.cornerProgressPerPiece,
-    );
+    final pieceGain =
+        cleared.where((cell) => board[cell] == cornerSuit).length *
+        puzzle.rules.cornerProgressPerPiece;
     final gains = {
       for (final entry in puzzle.targets.entries)
         if (entry.value.suit == cornerSuit &&
             entry.value.aimDirection == null &&
             _size.coversCell(corners, entry.key))
-          entry.key: corners.contains(entry.key)
-              ? cornerGain
-              : puzzle.rules.shapeProgress,
+          entry.key:
+              pieceGain +
+              (corners.contains(entry.key) ? 0 : puzzle.rules.shapeProgress),
     };
     final a = corners[0];
     final b = corners[2];

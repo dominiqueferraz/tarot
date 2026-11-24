@@ -122,7 +122,7 @@ void main() {
       expect(find.bySemanticsLabel(english.wands), findsOneWidget);
       expect(
         tester.widget<Text>(markerValue).data,
-        english.targetProgress(6, 30),
+        english.targetProgress(13, 30),
       );
       expect(find.text(english.puzzleIndex(19)), findsOneWidget);
       await screenshot(tester, 'tarot-squared-handoff');
@@ -229,7 +229,7 @@ void main() {
           english.targetProgress(water, 32),
           reason: trace,
         );
-        if (water == 4) {
+        if (water == 11) {
           await screenshot(tester, 'tarot-squared-mill-first-water');
         }
       }
@@ -351,7 +351,7 @@ void main() {
           english.targetProgress(eastCoins, 24),
           reason: trace,
         );
-        if (step == 8) {
+        if (step == 1) {
           await screenshot(tester, 'tarot-squared-ferrymans-fare-tipped');
         }
       }
@@ -582,7 +582,7 @@ void main() {
         tester.widget<Text>(east).data,
         portuguese.targetProgress(eastAmount, 50),
       );
-      if (step == fairSplitReplay.length - 2) {
+      if (step == 6) {
         expect(find.text(portuguese.fillTogetherHint), findsOneWidget);
         expect(retry, findsNothing);
         await screenshot(tester, 'tarot-squared-fair-split-spill');

@@ -130,7 +130,7 @@
   "guideLinkSquare": "{suit} enlazan los objetivos en las esquinas durante {count} movimientos.",
   "guideLinkedAim": "Apunta con {suit} a un objetivo enlazado para sumar +{amount} a cada uno.",
   "guideAim": "El último paso fija la dirección de {suit}.",
-  "guideEnclose": "Un rectángulo de {suit} puede sumar puntos a los objetivos que cubre.",
+  "guideEnclose": "Un objetivo del mismo palo en el interior recibe {base} más el número de fichas de {suit} eliminadas.",
   "guideRectangle": "Traza el contorno sin cruzar bloqueos. Elimina todos los palos dentro y en los bordes.",
   "guideWildcard": "Un objetivo puede combinar con cualquier palo en una esquina."
 }

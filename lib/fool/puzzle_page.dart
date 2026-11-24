@@ -598,7 +598,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       GuideCue.match => strings.guideMatch,
       GuideCue.square => strings.guideSquare,
       GuideCue.rectangle => strings.guideRectangle,
-      GuideCue.enclose => strings.guideEnclose(suit),
+      GuideCue.enclose => strings.guideEnclose(
+        suit,
+        _puzzle.rules.shapeProgress,
+      ),
       GuideCue.aim => strings.guideAim(suit),
       GuideCue.wildcard => strings.guideWildcard,
       GuideCue.linkSquare => strings.guideLinkSquare(
