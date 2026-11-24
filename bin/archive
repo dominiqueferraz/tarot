@@ -9,8 +9,8 @@ import subprocess
 import sys
 import tempfile
 
+from build_history import HISTORY_PATH, ROOT, next_build_number, primary_checkout, record
 
-ROOT = Path(__file__).resolve().parents[1]
 APP_NAME = "Tarot Squared"
 BUNDLE_ID = "group.kleinfour.games.tarot"
 PUBSPEC = ROOT / "pubspec.yaml"
@@ -27,7 +27,8 @@ def pubspec_version(contents):
     versions = VERSION_LINE.findall(contents)
     if len(versions) != 1:
         raise ValueError("Set a single version: MAJOR.MINOR.PATCH+BUILD in pubspec.yaml.")
-    return versions[0]
+    build_name, build_number = versions[0]
+    return build_name, int(build_number)
 
 
 def save_version(original_version, build_name, build_number):
@@ -46,16 +47,20 @@ def save_version(original_version, build_name, build_number):
             pending.unlink(missing_ok=True)
 
 
-def archive_app(args):
+def archive_app(args, checkout, history):
     original_version = pubspec_version(PUBSPEC.read_text(encoding="utf-8"))
-    build_name, build_number = original_version
+    build_name, saved_number = original_version
+    primary_pubspec = checkout / PUBSPEC.name
+    if primary_pubspec != PUBSPEC and primary_pubspec.is_file():
+        _, primary_number = pubspec_version(primary_pubspec.read_text(encoding="utf-8"))
+        saved_number = max(saved_number, primary_number)
+    build_number, test_builds = next_build_number(history, saved_number)
     if args.bump is not None:
         components = [int(part) for part in build_name.split(".")]
         index = VERSION_PARTS.index(args.bump)
         components[index] += 1
         components[index + 1:] = [0] * (2 - index)
         build_name = ".".join(map(str, components))
-        build_number = str(int(build_number) + 1)
 
     if args.bump in ("major", "minor"):
         try:
@@ -66,6 +71,29 @@ def archive_app(args):
             print("Archive canceled.")
             return
 
+    archives = IOS_BUILD / "archives"
+    archives.mkdir(parents=True, exist_ok=True)
+    archive_folder = Path(tempfile.mkdtemp(prefix=f"{build_name}+{build_number}-", dir=archives))
+    archive = archive_folder / f"{APP_NAME}.xcarchive"
+    details = dict(version=build_name, build=build_number, archive=str(archive))
+    if not args.no_codesign:
+        record(history, "started", **details)
+    try:
+        build_and_verify_archive(args, archive, build_name, build_number)
+    except (OSError, ValueError, subprocess.CalledProcessError, KeyboardInterrupt):
+        if not args.no_codesign:
+            record(history, "failed", **details)
+        raise
+
+    if not args.no_codesign:
+        record(history, "passed", **details, test_builds_through=test_builds)
+        save_version(original_version, build_name, build_number)
+    print(f"Verified archive: {archive}", flush=True)
+    if args.open:
+        run("open", str(archive))
+
+
+def build_and_verify_archive(args, archive, build_name, build_number):
     flutter_command = [
         ROOT / "bin/flutter", "build", "ios", "--release",
         "--flavor", APP_NAME, "--config-only", f"--build-name={build_name}",
@@ -76,10 +104,6 @@ def archive_app(args):
     print(f"Preparing Flutter release {build_name} ({build_number})", flush=True)
     run(*flutter_command)
 
-    archives = IOS_BUILD / "archives"
-    archives.mkdir(parents=True, exist_ok=True)
-    archive_folder = Path(tempfile.mkdtemp(prefix=f"{build_name}+{build_number}-", dir=archives))
-    archive = archive_folder / f"{APP_NAME}.xcarchive"
     command = [
         "xcodebuild", "-quiet", "-workspace", f"ios/{APP_NAME}.xcworkspace",
         "-scheme", APP_NAME, "-destination", "generic/platform=iOS",
@@ -108,7 +132,7 @@ def archive_app(args):
     for key, expected in {
         "CFBundleIdentifier": BUNDLE_ID,
         "CFBundleShortVersionString": build_name,
-        "CFBundleVersion": build_number,
+        "CFBundleVersion": str(build_number),
     }.items():
         if info.get(key) != expected:
             raise ValueError(f"Expected {key}={expected}, found {info.get(key)!r} in {app}.")
@@ -119,12 +143,6 @@ def archive_app(args):
         if not (app / "embedded.mobileprovision").is_file():
             raise ValueError(f"Missing provisioning profile in {app}.")
         run("codesign", "--verify", "--deep", "--strict", str(app))
-
-    print(f"Verified archive: {archive}", flush=True)
-    if args.bump is not None and not args.no_codesign:
-        save_version(original_version, build_name, build_number)
-    if args.open:
-        run("open", str(archive))
 
 
 def main():
@@ -139,13 +157,15 @@ def main():
     if args.no_codesign and args.open:
         parser.error("--open requires a signed archive")
 
-    IOS_BUILD.mkdir(parents=True, exist_ok=True)
-    with (IOS_BUILD / "archive.lock").open("a", encoding="utf-8") as lock:
+    checkout = primary_checkout()
+    history = checkout / HISTORY_PATH
+    history.parent.mkdir(parents=True, exist_ok=True)
+    with (history.parent / "archive.lock").open("a", encoding="utf-8") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError as error:
-            raise ValueError("A Tarot Squared archive is already running in this checkout.") from error
-        archive_app(args)
+            raise ValueError("A Tarot Squared archive is already running.") from error
+        archive_app(args, checkout, history)
 
 
 if __name__ == "__main__":
@@ -155,3 +175,5 @@ if __name__ == "__main__":
         sys.exit(f"Archive failed running {Path(error.cmd[0]).name}. See the output above.")
     except (OSError, ValueError) as error:
         sys.exit(f"Archive failed: {error}")
+    except KeyboardInterrupt:
+        sys.exit(130)

@@ -2,7 +2,7 @@
 
 A tarot puzzle game for iOS and Android. The Flutter app lives at the repository root alongside the [product requirements](docs/product-requirements.md), [campaign plan](docs/campaign-001-220.md) and [deck artwork](deck/).
 
-The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. App versions and build numbers come from `pubspec.yaml`.
+The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
 Play opens an ascending campaign path. Tap a phase to see its illustration, scoring suits, objective, move limit and difficulty, then play it from the preview. The campaign opens with **The Fool’s Step**. The guide teaches matching traces, rectangles and wildcard corners in six strokes. Rectangles clear pieces of every suit inside and along their sides. Their outlines must stay clear of blocked cells. Light the trail marker by aiming Wand traces at it or enclosing it in a Wand square or rectangle. Settings offers English, Brazilian Portuguese and Spanish. Edit the locale resources in `lib/l10n/` and run `bin/flutter gen-l10n` to refresh the generated Dart code.
 
@@ -56,4 +56,6 @@ DEVELOPMENT_TEAM = YOUR_TEAM_ID
 
 Run `bin/archive` with Python 3 and Xcode installed. Xcode can update the development provisioning profile during the archive. The command checks the embedded profile and verifies the code signature before reporting success. Add `--open` to open the result in Organizer for distribution. Archives are written to `build/ios/archives/`.
 
-Use `bin/archive --patch`, `bin/archive --minor`, or `bin/archive --major` to bump the release version and increment the build number. Minor and major bumps ask for confirmation. The command saves the new version to `pubspec.yaml` after verifying the signed archive. With no bump option, it builds the version and build number already in `pubspec.yaml`. Add `--no-codesign` to verify a release archive locally without signing or saving a version bump.
+The next build number starts from the highest build number saved in the current checkout, saved in the primary checkout, or recorded for a verified signed archive. It adds one for each `bin/test` run that observed compilation and hasn’t been counted in a previous archive, plus one for the archive itself. Worktrees share the counter through `build/ios/archive-history.jsonl` in the primary checkout. A verified signed archive saves the new build number to the current checkout’s `pubspec.yaml`.
+
+Use `bin/archive --patch`, `bin/archive --minor`, or `bin/archive --major` to bump the release version. Minor and major bumps ask for confirmation. Add `--no-codesign` to preview the next build number in a local unsigned archive without advancing the counter.
