@@ -597,6 +597,95 @@ void main() {
     expect(find.text('Reiniciar'), findsNothing);
   });
 
+  testWidgets('reset levels clears saved progress after confirmation', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final now = DateTime.utc(2026, 11, 24);
+    String? savedProgress = 'cleared:012';
+    var resets = 0;
+
+    Future<void> launch() async {
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: UniqueKey(),
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'pt',
+          unlockedPuzzle: savedProgress,
+          resetProgress: () async {
+            resets++;
+            savedProgress = null;
+          },
+          savedLives: [
+            'v2',
+            '${now.add(const Duration(minutes: 10)).millisecondsSinceEpoch}',
+          ],
+          lifeClock: () => now,
+        ),
+      );
+      await tester.pumpAndSettle();
+    }
+
+    await launch();
+    await tester.tap(find.byTooltip(portuguese.settings));
+    await tester.pumpAndSettle();
+    final resetRow = find.text(portuguese.resetLevels);
+    final confirm = find.widgetWithText(DialogAction, portuguese.resetLevels);
+    await tester.ensureVisible(resetRow);
+    await tester.tap(resetRow);
+    await tester.pumpAndSettle();
+    expect(find.text(portuguese.resetLevelsWarning), findsOneWidget);
+    final cancel = find.byWidgetPredicate(
+      (widget) =>
+          widget is DialogAction && widget.kind == DialogActionKind.secondary,
+    );
+    await tester.tap(cancel);
+    await tester.pumpAndSettle();
+    expect(resets, 0);
+    expect(savedProgress, 'cleared:012');
+
+    await tester.tap(resetRow);
+    await tester.pumpAndSettle();
+    await tester.tap(confirm);
+    await tester.pumpAndSettle();
+    expect(resets, 1);
+    expect(savedProgress, isNull);
+    expect(resetRow, findsNothing);
+
+    for (final relaunch in [false, true]) {
+      if (relaunch) await launch();
+      await tester.tap(find.text(portuguese.play));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<LivesIndicator>(find.byType(LivesIndicator))
+            .lives
+            .remaining,
+        4,
+      );
+      await tester.tap(find.byKey(const Key('view-fool-journey')));
+      await tester.pumpAndSettle();
+      expect(find.text(portuguese.foolFragments(0, 10)), findsOneWidget);
+      expect(find.byKey(const Key('abstract-fool-card')), findsNothing);
+      await tester.tap(find.text(portuguese.close));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('phase-002')));
+      await tester.pumpAndSettle();
+      final locked = find.widgetWithText(FilledButton, portuguese.lockedPhase);
+      expect(tester.widget<FilledButton>(locked).onPressed, isNull);
+      await tester.tap(find.byTooltip(portuguese.close));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('phase-001')));
+      await tester.pumpAndSettle();
+      final play = find.widgetWithText(FilledButton, portuguese.play);
+      expect(tester.widget<FilledButton>(play).onPressed, isNotNull);
+    }
+  });
+
   testWidgets('localizes each mooring cord and its progress', (tester) async {
     await tester.pumpWidget(
       TarotSquaredApp(

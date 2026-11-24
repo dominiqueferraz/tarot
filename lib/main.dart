@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'artwork.dart';
 import 'campaign/campaign_page.dart';
+import 'dialogs.dart';
 import 'fool/puzzle_definition.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
@@ -47,6 +48,7 @@ Future<void> main() async {
       artwork: artwork,
       unlockedPuzzle: unlockedPuzzle,
       saveUnlock: (id) => preferences.setString(_progressKey, id),
+      resetProgress: () => preferences.remove(_progressKey),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),
@@ -61,6 +63,7 @@ class TarotSquaredApp extends StatefulWidget {
     required this.artwork,
     this.unlockedPuzzle,
     this.saveUnlock,
+    this.resetProgress,
     this.savedLives,
     this.saveLives,
     this.lifeClock,
@@ -73,6 +76,7 @@ class TarotSquaredApp extends StatefulWidget {
   final Artwork artwork;
   final String? unlockedPuzzle;
   final Future<void> Function(String)? saveUnlock;
+  final Future<void> Function()? resetProgress;
   final List<String>? savedLives;
   final Future<void> Function(List<String>)? saveLives;
   final DateTime Function()? lifeClock;
@@ -88,6 +92,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late final _unlockedIndex = ValueNotifier(
     widget.catalog.unlockedIndex(widget.unlockedPuzzle),
   );
+  Future<void> _pendingUnlockSave = Future.value();
 
   @override
   void initState() {
@@ -123,15 +128,29 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     }
   }
 
-  Future<void> _recordClear(PuzzleDefinition puzzle) async {
+  void _recordClear(PuzzleDefinition puzzle) {
     final index = widget.catalog.puzzles.indexOf(puzzle);
     if (index != _unlockedIndex.value) return;
     _unlockedIndex.value = index + 1;
+    _pendingUnlockSave = _pendingUnlockSave.then((_) async {
+      try {
+        await widget.saveUnlock?.call(widget.catalog.progressAfter(puzzle));
+      } on PlatformException catch (error) {
+        debugPrint('Could not save puzzle progress: ${error.code}');
+      }
+    });
+  }
+
+  Future<bool> _resetLevels() async {
+    await _pendingUnlockSave;
     try {
-      await widget.saveUnlock?.call(widget.catalog.progressAfter(puzzle));
+      await widget.resetProgress?.call();
     } on PlatformException catch (error) {
-      debugPrint('Could not save puzzle progress: ${error.code}');
+      debugPrint('Could not reset puzzle progress: ${error.code}');
+      return false;
     }
+    if (mounted) _unlockedIndex.value = 0;
+    return true;
   }
 
   @override
@@ -159,6 +178,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ),
       home: _HomePage(
         onLanguageSelected: _selectLanguage,
+        onResetLevels: _resetLevels,
         onPlay: (context) => Navigator.of(context).push(
           MaterialPageRoute<void>(
             builder: (context) => CampaignPage(
@@ -176,9 +196,14 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
 }
 
 class _HomePage extends StatelessWidget {
-  const _HomePage({required this.onLanguageSelected, required this.onPlay});
+  const _HomePage({
+    required this.onLanguageSelected,
+    required this.onResetLevels,
+    required this.onPlay,
+  });
 
   final Future<void> Function(Locale) onLanguageSelected;
+  final Future<bool> Function() onResetLevels;
   final void Function(BuildContext) onPlay;
 
   Future<void> _showSettings(BuildContext context) async {
@@ -187,7 +212,7 @@ class _HomePage extends StatelessWidget {
       useSafeArea: true,
       backgroundColor: paper,
       shape: const RoundedRectangleBorder(side: BorderSide(color: ink)),
-      builder: (context) => const _LanguageSheet(),
+      builder: (context) => _SettingsSheet(onResetLevels: onResetLevels),
     );
     if (chosen != null) await onLanguageSelected(chosen);
   }
@@ -358,10 +383,61 @@ class _HomeCover extends StatelessWidget {
   }
 }
 
-class _LanguageSheet extends StatelessWidget {
-  const _LanguageSheet();
+class _SettingsSheet extends StatelessWidget {
+  const _SettingsSheet({required this.onResetLevels});
+
+  final Future<bool> Function() onResetLevels;
 
   static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
+
+  Future<void> _confirmReset(BuildContext context) async {
+    final strings = AppLocalizations.of(context)!;
+    var saving = false;
+    var failed = false;
+    final reset = await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => StatefulBuilder(
+        builder: (context, setState) => PopScope(
+          canPop: !saving,
+          child: PaperDialog(
+            title: strings.resetLevelsTitle,
+            content: Text(
+              failed ? strings.resetLevelsFailed : strings.resetLevelsWarning,
+            ),
+            actions: [
+              DialogAction(
+                label: MaterialLocalizations.of(context).cancelButtonLabel,
+                kind: DialogActionKind.secondary,
+                onPressed: saving ? null : () => Navigator.of(context).pop(),
+              ),
+              DialogAction(
+                label: strings.resetLevels,
+                kind: DialogActionKind.destructive,
+                onPressed: saving
+                    ? null
+                    : () async {
+                        if (saving) return;
+                        setState(() => saving = true);
+                        final reset = await onResetLevels();
+                        if (!context.mounted) return;
+                        if (reset) {
+                          Navigator.of(context).pop(true);
+                        } else {
+                          setState(() {
+                            saving = false;
+                            failed = true;
+                          });
+                        }
+                      },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (reset == true && context.mounted) Navigator.of(context).pop();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -410,6 +486,15 @@ class _LanguageSheet extends StatelessWidget {
               ),
             ],
             const Divider(height: 1, color: rule),
+            const SizedBox(height: 12),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              textColor: rust,
+              iconColor: rust,
+              title: Text(strings.resetLevels),
+              trailing: const Icon(Icons.restart_alt),
+              onTap: () => _confirmReset(context),
+            ),
           ],
         ),
       ),
