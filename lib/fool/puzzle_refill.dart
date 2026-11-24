@@ -21,6 +21,29 @@ class PuzzleRefill {
   late final _ribbonCursors = List<int>.filled(_size.columns, 0);
   late final _random = math.Random((puzzle.refill as GuidedRefill).seed);
   BoardSize get _size => puzzle.size;
+  late final _columns = [
+    for (var column = 0; column < _size.columns; column++)
+      [
+        for (var row = _size.rows - 1; row >= 0; row--)
+          if (puzzle.holdsPiece(row * _size.columns + column))
+            row * _size.columns + column,
+      ],
+  ];
+  late final _shapes = [
+    for (final corners in checker.rectangleOutlines())
+      (
+        corners: corners,
+        square:
+            _size.columnOf(corners[2]) - _size.columnOf(corners[0]) ==
+            _size.rowOf(corners[2]) - _size.rowOf(corners[0]),
+        scoring: [
+          for (final target in puzzle.targets.entries)
+            if (target.value.aimDirection == null &&
+                _size.coversCell(corners, target.key))
+              target.value.suit,
+        ],
+      ),
+  ];
 
   ({List<Suit?> board, List<Fall> falls}) settle(
     List<Suit?> before,
@@ -31,29 +54,30 @@ class PuzzleRefill {
   }) {
     final next = List<Suit?>.filled(_size.cellCount, null);
     final falls = <Fall>[];
-    final vacancies = <int>[];
-    for (var column = 0; column < _size.columns; column++) {
-      final slots = [
-        for (var row = _size.rows - 1; row >= 0; row--)
-          if (puzzle.holdsPiece(row * _size.columns + column)) row,
-      ];
-      var destination = 0;
-      for (final row in slots) {
-        final index = row * _size.columns + column;
-        if (stroke.cleared.contains(index)) continue;
-        final suit = before[index]!;
-        final toRow = slots[destination++];
-        final to = toRow * _size.columns + column;
-        next[to] = suit;
-        falls.add(Fall(suit, column, row, toRow));
-      }
-      while (destination < slots.length) {
-        vacancies.add(slots[destination++] * _size.columns + column);
-      }
+    for (final (from, to) in _fallPositions(stroke.cleared)) {
+      final suit = before[from]!;
+      next[to] = suit;
+      falls.add(
+        Fall(suit, _size.columnOf(to), _size.rowOf(from), _size.rowOf(to)),
+      );
     }
+    final vacancies = [
+      for (final column in _columns)
+        for (final cell in column)
+          if (next[cell] == null) cell,
+    ];
     _refill(next, vacancies, falls, lesson, arrivals);
     if (keepPlayable) _keepBoardPlayable(next, falls, stroke, arrivals);
     return (board: List.unmodifiable(next), falls: List.unmodifiable(falls));
+  }
+
+  Iterable<(int, int)> _fallPositions(Set<int> cleared) sync* {
+    for (final slots in _columns) {
+      var destination = 0;
+      for (final cell in slots) {
+        if (!cleared.contains(cell)) yield (cell, slots[destination++]);
+      }
+    }
   }
 
   void _refill(
@@ -92,7 +116,7 @@ class PuzzleRefill {
     List<Suit> supply,
     Map<int, Suit> overrides,
   ) {
-    var bestScore = -1;
+    int? bestScore;
     final candidate = List<Suit?>.of(next);
     for (var sample = 0; sample < puzzle.rules.refillSamples; sample++) {
       for (final cell in vacancies) {
@@ -100,7 +124,7 @@ class PuzzleRefill {
         candidate[cell] = overrides[cell] ?? sampled;
       }
       final score = _refillScore(candidate);
-      if (score <= bestScore) continue;
+      if (bestScore != null && score <= bestScore) continue;
       bestScore = score;
       for (final cell in vacancies) {
         next[cell] = candidate[cell];
@@ -115,19 +139,51 @@ class PuzzleRefill {
     Map<int, Suit> overrides,
   ) {
     if (checker.hasLegalStroke(next)) return;
-    for (final (index, fall) in falls.indexed) {
-      if (fall.fromRow >= 0) continue;
-      final cell = fall.toRow * _size.columns + fall.column;
-      if (overrides.containsKey(cell)) continue;
+    final refill = puzzle.refill;
+    final supply = refill is GuidedRefill ? refill.supply : null;
+    final changeable = {
+      for (final (index, fall) in falls.indexed)
+        if (fall.fromRow < 0 &&
+            !overrides.containsKey(fall.toRow * _size.columns + fall.column))
+          fall.toRow * _size.columns + fall.column: index,
+    };
+    void replaceArrival(int cell, Suit suit) {
+      final index = changeable[cell]!;
+      final fall = falls[index];
+      next[cell] = suit;
+      falls[index] = Fall(suit, fall.column, fall.fromRow, fall.toRow);
+    }
+
+    for (final cell in changeable.keys) {
       for (final neighbour in _size.neighbours(cell)) {
         final suit = next[neighbour];
-        if (suit == null) continue;
-        next[cell] = suit;
-        falls[index] = Fall(suit, fall.column, fall.fromRow, fall.toRow);
+        if (suit == null || (supply != null && !supply.contains(suit))) {
+          continue;
+        }
+        replaceArrival(cell, suit);
         return;
       }
     }
 
+    if (supply != null) {
+      for (final shape in _shapes) {
+        final arrivals = shape.corners.where(changeable.containsKey).toList();
+        if (arrivals.isEmpty) continue;
+        final fixedSuits = shape.corners
+            .where((cell) => !changeable.containsKey(cell))
+            .map((cell) => next[cell])
+            .whereType<Suit>()
+            .toSet();
+        if (fixedSuits.length > 1) continue;
+        final suit = fixedSuits.singleOrNull ?? next[arrivals.first]!;
+        if (!supply.contains(suit)) continue;
+        for (final cell in arrivals) {
+          replaceArrival(cell, suit);
+        }
+        return;
+      }
+      return;
+    }
     final match = stroke.path.take(stroke.isRectangle ? 4 : 2).toSet();
     for (final (index, fall) in falls.indexed) {
       final cell = fall.toRow * _size.columns + fall.column;
@@ -141,6 +197,8 @@ class PuzzleRefill {
   int _refillScore(List<Suit?> layout) {
     final rules = puzzle.rules;
     final lowerRow = rules.firstLowerRow(_size);
+    final pairs = <(int, int)>[];
+    final matchedCells = <int>{};
     var score = layout.whereType<Suit>().toSet().length;
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final suit = layout[cell];
@@ -148,6 +206,8 @@ class PuzzleRefill {
       for (final neighbour in _size.neighbours(cell)) {
         if (layout[neighbour] != suit) continue;
         if (cell < neighbour) {
+          pairs.add((cell, neighbour));
+          matchedCells.addAll([cell, neighbour]);
           score += _size.rowOf(cell) >= lowerRow
               ? rules.refillLowerPairWeight
               : rules.refillOtherPairWeight;
@@ -162,6 +222,57 @@ class PuzzleRefill {
         }
       }
     }
-    return score;
+    final lowerMatches = matchedCells.where(
+      (cell) => _size.rowOf(cell) >= lowerRow,
+    );
+    score += 6 * lowerMatches.map(_size.rowOf).toSet().length;
+    score += lowerMatches.map(_size.columnOf).toSet().length;
+
+    final ready = [
+      for (final shape in _shapes)
+        checker.matchingCorners(layout, shape.corners),
+    ];
+    var bestReady = 0;
+    var readyCount = 0;
+    for (final (index, suit) in ready.indexed) {
+      if (suit == null) continue;
+      readyCount++;
+      bestReady = math.max(bestReady, _shapeValue(index, suit));
+    }
+    if (pairs.isEmpty && readyCount == 0) return -1;
+    score += bestReady + math.min(3, readyCount);
+
+    final reachablePartners = <int>{};
+    var bestSetup = 0;
+    for (final (first, second) in pairs) {
+      final positions = _fallPositions({first, second}).toList();
+      final projected = List<Suit?>.filled(_size.cellCount, null);
+      for (final (from, to) in positions) {
+        projected[to] = layout[from];
+      }
+      for (final (from, to) in positions) {
+        if (_size.rowOf(from) >= lowerRow &&
+            !matchedCells.contains(from) &&
+            !reachablePartners.contains(from) &&
+            _size
+                .neighbours(to)
+                .any((cell) => projected[cell] == projected[to])) {
+          reachablePartners.add(from);
+        }
+      }
+      for (final (index, shape) in _shapes.indexed) {
+        final suit = checker.matchingCorners(projected, shape.corners);
+        if (suit != null && ready[index] != suit) {
+          bestSetup = math.max(bestSetup, _shapeValue(index, suit));
+        }
+      }
+    }
+    return score + bestSetup ~/ 2 + math.min(4, reachablePartners.length);
+  }
+
+  int _shapeValue(int index, Suit suit) {
+    final shape = _shapes[index];
+    final targets = shape.scoring.where((scoring) => scoring == suit).length;
+    return 2 + (shape.square ? 3 : 0) + 5 * math.min(2, targets);
   }
 }

@@ -98,18 +98,26 @@ class StrokeChecker {
     return direction == null || _size.aimsAlong(previous, end, direction);
   }
 
-  Suit? _rectangleSuit(List<Suit?> layout, List<int> corners) {
-    if (puzzle.masked.any(
-      (cell) => _size.onRectanglePerimeter(corners, cell),
-    )) {
-      return null;
+  bool _outlineIsOpen(List<int> corners) =>
+      !puzzle.masked.any((cell) => _size.onRectanglePerimeter(corners, cell));
+
+  Suit? matchingCorners(List<Suit?> layout, List<int> corners) {
+    Suit? match;
+    for (final cell in corners) {
+      final suit = layout[cell];
+      if (suit == null) {
+        if (!puzzle.targets.containsKey(cell)) return null;
+      } else {
+        if (match != null && match != suit) return null;
+        match = suit;
+      }
     }
-    final suits = corners.map((cell) => layout[cell]).whereType<Suit>().toSet();
-    return suits.length == 1 ? suits.single : null;
+    return match;
   }
 
   Stroke? _rectangle(List<Suit?> board, List<int> corners) {
-    final cornerSuit = _rectangleSuit(board, corners);
+    if (!_outlineIsOpen(corners)) return null;
+    final cornerSuit = matchingCorners(board, corners);
     if (cornerSuit == null) return null;
     final cleared = {
       for (var cell = 0; cell < _size.cellCount; cell++)
@@ -157,6 +165,12 @@ class StrokeChecker {
         return true;
       }
     }
+    return rectangleOutlines().any(
+      (corners) => matchingCorners(layout, corners) != null,
+    );
+  }
+
+  Iterable<List<int>> rectangleOutlines() sync* {
     for (var top = 0; top < _size.rows - 1; top++) {
       for (var bottom = top + 1; bottom < _size.rows; bottom++) {
         for (var left = 0; left < _size.columns - 1; left++) {
@@ -167,11 +181,10 @@ class StrokeChecker {
               bottom * _size.columns + right,
               bottom * _size.columns + left,
             ];
-            if (_rectangleSuit(layout, corners) != null) return true;
+            if (_outlineIsOpen(corners)) yield corners;
           }
         }
       }
     }
-    return false;
   }
 }
