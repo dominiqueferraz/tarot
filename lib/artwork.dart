@@ -2,7 +2,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 class AppAssets {
-  static const cover = 'assets/the-moon.webp';
   static const paper = 'assets/paper-grain.png';
   static const foolCard = 'assets/art/fool-card-face.svg';
 }

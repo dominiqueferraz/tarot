@@ -29,7 +29,7 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/the-moon.webp
+    - assets/marseille/
     - assets/paper-grain.png
     - assets/puzzles/
     - assets/art/

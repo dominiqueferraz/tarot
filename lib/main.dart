@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'artwork.dart';
 import 'campaign/campaign_page.dart';
 import 'dialogs.dart';
+import 'display_card.dart';
 import 'fool/puzzle_definition.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
@@ -87,6 +88,8 @@ class TarotSquaredApp extends StatefulWidget {
 
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
+  final _routes = RouteObserver<PageRoute<dynamic>>();
+  DisplayCard? _firstPathCard;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
   late final _unlockedIndex = ValueNotifier(
@@ -153,6 +156,12 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     return true;
   }
 
+  List<DisplayCard> _dealPathCards() {
+    final cards = DisplayCard.shuffled(previousFirst: _firstPathCard);
+    _firstPathCard = cards.first;
+    return cards;
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -164,6 +173,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
+      navigatorObservers: [_routes],
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: const ColorScheme.light(
@@ -177,6 +187,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         splashFactory: InkRipple.splashFactory,
       ),
       home: _HomePage(
+        routes: _routes,
         onLanguageSelected: _selectLanguage,
         onResetLevels: _resetLevels,
         onPlay: (context) => Navigator.of(context).push(
@@ -187,6 +198,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
               lives: _lives,
               unlockedIndex: _unlockedIndex,
               onClear: _recordClear,
+              routes: _routes,
+              dealCards: _dealPathCards,
             ),
           ),
         ),
@@ -195,16 +208,63 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 }
 
-class _HomePage extends StatelessWidget {
+class _HomePage extends StatefulWidget {
   const _HomePage({
+    required this.routes,
     required this.onLanguageSelected,
     required this.onResetLevels,
     required this.onPlay,
   });
 
+  final RouteObserver<PageRoute<dynamic>> routes;
   final Future<void> Function(Locale) onLanguageSelected;
   final Future<bool> Function() onResetLevels;
   final void Function(BuildContext) onPlay;
+
+  @override
+  State<_HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<_HomePage> with RouteAware {
+  late final AppLifecycleListener _lifecycle;
+  var _coverCards = DisplayCard.shuffled();
+  late var _coverCard = _coverCards.removeAt(0);
+
+  @override
+  void initState() {
+    super.initState();
+    _lifecycle = AppLifecycleListener(
+      onResume: () {
+        if (ModalRoute.isCurrentOf(context) == true) _drawCover();
+      },
+    );
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic>) widget.routes.subscribe(this, route);
+  }
+
+  @override
+  void didPopNext() => _drawCover();
+
+  @override
+  void dispose() {
+    _lifecycle.dispose();
+    widget.routes.unsubscribe(this);
+    super.dispose();
+  }
+
+  void _drawCover() {
+    setState(() {
+      if (_coverCards.isEmpty) {
+        _coverCards = DisplayCard.shuffled(previousFirst: _coverCard);
+      }
+      _coverCard = _coverCards.removeAt(0);
+    });
+  }
 
   Future<void> _showSettings(BuildContext context) async {
     final chosen = await showModalBottomSheet<Locale>(
@@ -212,9 +272,9 @@ class _HomePage extends StatelessWidget {
       useSafeArea: true,
       backgroundColor: paper,
       shape: const RoundedRectangleBorder(side: BorderSide(color: ink)),
-      builder: (context) => _SettingsSheet(onResetLevels: onResetLevels),
+      builder: (context) => _SettingsSheet(onResetLevels: widget.onResetLevels),
     );
-    if (chosen != null) await onLanguageSelected(chosen);
+    if (mounted && chosen != null) await widget.onLanguageSelected(chosen);
   }
 
   @override
@@ -260,7 +320,7 @@ class _HomePage extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: 26),
                           child: _HomeCover(
                             title: strings.appTitle,
-                            cardName: strings.moon,
+                            card: _coverCard,
                             maxHeight: (box.maxHeight * .57).clamp(230, 420),
                           ),
                         ),
@@ -268,7 +328,7 @@ class _HomePage extends StatelessWidget {
                           padding: const EdgeInsets.only(bottom: 22),
                           child: PlayAction(
                             label: strings.play,
-                            onPressed: () => onPlay(context),
+                            onPressed: () => widget.onPlay(context),
                           ),
                         ),
                       ],
@@ -311,12 +371,12 @@ class _DeckMark extends StatelessWidget {
 class _HomeCover extends StatelessWidget {
   const _HomeCover({
     required this.title,
-    required this.cardName,
+    required this.card,
     required this.maxHeight,
   });
 
   final String title;
-  final String cardName;
+  final DisplayCard card;
   final double maxHeight;
 
   @override
@@ -336,17 +396,9 @@ class _HomeCover extends StatelessWidget {
               Positioned(
                 right: 0,
                 width: cardWidth,
-                child: TarotCardFace(
-                  key: const Key('moon-cover-card'),
-                  title: cardName,
-                  illustration: ColoredBox(
-                    color: const Color(0xFFF2DCAF),
-                    child: Image.asset(
-                      AppAssets.cover,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                    ),
-                  ),
+                child: DisplayCardFace(
+                  key: const Key('home-cover-card'),
+                  card: card,
                 ),
               ),
               SizedBox(

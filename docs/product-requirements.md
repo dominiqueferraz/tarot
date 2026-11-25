@@ -322,6 +322,8 @@ A card has one charge per attempt unless an encounter explicitly says otherwise.
 
 ### Progression
 
+**Home and Path cards.** Home draws from a shuffled set of Marseille Major Arcana. Returning from the Path or foregrounding the app on Home draws the next card. The Path shuffles its decorative cards on entry and when returning from a preview or puzzle. Numbered stops follow campaign order.
+
 **Campaign path.** Play opens a vertical route that starts at the bottom and winds upward. Tap the prologue title to see the fragments earned on earlier clears settle into the journey illustration. Empty slots show the phases still to clear. Reduced motion places the pieces directly. Use the same size and overlap with the numbered marker for every circular scoring-suit badge. Space multiple suit badges at equal angles around the marker. The marker and its badges open a closable preview with the puzzle illustration, story or goal, move limit, difficulty and Play control. Show the targets side by side, with the scoring suit symbol, required count and target name for each. The number from the path stays visible beside the back button during play. Locked phases are available to preview. Clearing a puzzle unlocks the next phase, and the completion action opens its preview.
 
 **Three acts.** The Major Arcana follow the traditional Fool's journey, laid out in three rows of seven cards. Each act is one volume.

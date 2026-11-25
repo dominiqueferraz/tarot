@@ -9,6 +9,7 @@ import 'package:material_ui/material_ui.dart' show FilledButton, Icons;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
+import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/power_deck.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/stroke.dart';
@@ -192,6 +193,15 @@ void main() {
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
 
+    final pathCard = find.byKey(const Key('path-card-0'));
+    final firstCard = tester.widget<DisplayCardFace>(pathCard).card;
+    final pathCards = tester
+        .widgetList<DisplayCardFace>(find.byType(DisplayCardFace))
+        .map((face) => face.card)
+        .toList();
+    expect(pathCards.length, greaterThan(1));
+    expect(pathCards.toSet(), hasLength(pathCards.length));
+
     final first = find.byKey(const Key('phase-001'));
     final next = find.byKey(const Key('phase-002'));
     expect(find.text(english.foolsStepTitle), findsNothing);
@@ -247,6 +257,7 @@ void main() {
     expect(locked.onPressed, isNull);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
+    expect(tester.widget<DisplayCardFace>(pathCard).card, isNot(firstCard));
 
     await tester.tap(find.byKey(const Key('phase-003')));
     await tester.pumpAndSettle();
@@ -266,6 +277,7 @@ void main() {
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
 
+    final cardBeforePlay = tester.widget<DisplayCardFace>(pathCard).card;
     await tester.tap(first);
     await tester.pumpAndSettle();
     expect(find.text(english.foolsStepTitle), findsOneWidget);
@@ -283,6 +295,45 @@ void main() {
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+    expect(
+      tester.widget<DisplayCardFace>(pathCard).card,
+      isNot(cardBeforePlay),
+    );
+  });
+
+  testWidgets('home draws a different card and the Path deals again', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    final home = find.byKey(const Key('home-cover-card'));
+    final path = find.byKey(const Key('path-card-0'));
+    DisplayCard cardAt(Finder finder) =>
+        tester.widget<DisplayCardFace>(finder).card;
+
+    final firstCover = cardAt(home);
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+    final firstPathCard = cardAt(path);
+    await tester.tap(find.byTooltip(english.home));
+    await tester.pumpAndSettle();
+    final secondCover = cardAt(home);
+    expect(secondCover, isNot(firstCover));
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(cardAt(home), isNot(secondCover));
+    expect(cardAt(home), isNot(firstCover));
+
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+    expect(cardAt(path), isNot(firstPathCard));
   });
 
   testWidgets('the win dialog shows a fragment only when it is earned', (
@@ -566,14 +617,17 @@ void main() {
       ),
     );
     expect(find.bySemanticsLabel(english.appTitle), findsWidgets);
-    expect(find.text(english.moon.toUpperCase()), findsOneWidget);
+    final cover = find.byKey(const Key('home-cover-card'));
+    final card = tester.widget<DisplayCardFace>(cover).card;
+    expect(find.text(card.title(english).toUpperCase()), findsOneWidget);
     await tester.tap(find.byTooltip(english.settings));
     await tester.pumpAndSettle();
     expect(find.text(english.language), findsOneWidget);
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();
     expect(find.text(portuguese.play), findsOneWidget);
-    expect(find.text(portuguese.moon.toUpperCase()), findsOneWidget);
+    expect(tester.widget<DisplayCardFace>(cover).card, card);
+    expect(find.text(card.title(portuguese).toUpperCase()), findsOneWidget);
     await tester.tap(find.byTooltip(portuguese.settings));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Español'));

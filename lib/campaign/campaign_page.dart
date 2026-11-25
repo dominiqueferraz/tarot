@@ -5,6 +5,7 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_page.dart';
@@ -13,6 +14,7 @@ import '../fool/tableau_art.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
 import '../lives_indicator.dart';
+import '../tarot_card_face.dart';
 import '../visuals.dart';
 import 'fool_journey.dart';
 import 'phase_preview.dart';
@@ -24,6 +26,8 @@ class CampaignPage extends StatefulWidget {
     required this.lives,
     required this.unlockedIndex,
     required this.onClear,
+    required this.routes,
+    required this.dealCards,
     super.key,
   });
 
@@ -32,13 +36,16 @@ class CampaignPage extends StatefulWidget {
   final LifePool lives;
   final ValueListenable<int> unlockedIndex;
   final void Function(PuzzleDefinition) onClear;
+  final RouteObserver<PageRoute<dynamic>> routes;
+  final List<DisplayCard> Function() dealCards;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
 }
 
-class _CampaignPageState extends State<CampaignPage> {
+class _CampaignPageState extends State<CampaignPage> with RouteAware {
   final _scroll = ScrollController();
+  late var _cards = widget.dealCards();
 
   @override
   void initState() {
@@ -59,7 +66,18 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final route = ModalRoute.of(context);
+    if (route is PageRoute<dynamic>) widget.routes.subscribe(this, route);
+  }
+
+  @override
+  void didPopNext() => setState(() => _cards = widget.dealCards());
+
+  @override
   void dispose() {
+    widget.routes.unsubscribe(this);
     _scroll.dispose();
     super.dispose();
   }
@@ -229,6 +247,9 @@ class _CampaignPageState extends State<CampaignPage> {
                               index * CampaignStyle.phaseSpacing,
                         ),
                     ];
+                    final cardStops = stops.indexed.where(
+                      (entry) => entry.$1 % CampaignStyle.cardCycle < 2,
+                    );
                     return SingleChildScrollView(
                       controller: _scroll,
                       reverse: true,
@@ -244,6 +265,14 @@ class _CampaignPageState extends State<CampaignPage> {
                                 CustomPaint(
                                   painter: _TrailPainter(stops, unlocked),
                                 ),
+                                for (final (slot, (index, stop))
+                                    in cardStops.indexed)
+                                  _pathCard(
+                                    slot,
+                                    width,
+                                    stop.dy,
+                                    right: index.isEven,
+                                  ),
                                 for (final (index, puzzle) in puzzles.indexed)
                                   _phase(
                                     strings,
@@ -262,6 +291,35 @@ class _CampaignPageState extends State<CampaignPage> {
                 ),
               ),
             ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _pathCard(
+    int slot,
+    double width,
+    double stopY, {
+    required bool right,
+  }) {
+    final cardWidth = math.min(
+      width * CampaignStyle.cardWidthFraction,
+      CampaignStyle.cardMaxWidth,
+    );
+    final center = width * (right ? .79 : .21);
+    return Positioned(
+      left: center - cardWidth / 2,
+      top: stopY - cardWidth / TarotCardFace.aspectRatio / 2,
+      width: cardWidth,
+      child: IgnorePointer(
+        child: ExcludeSemantics(
+          child: Transform.rotate(
+            angle: right ? .12 : -.13,
+            child: DisplayCardFace(
+              key: ValueKey('path-card-$slot'),
+              card: _cards[slot % _cards.length],
+            ),
           ),
         ),
       ),

@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart' as app;
@@ -74,7 +75,12 @@ void main() {
       await preferences.setStringList('lives', initialLives);
       await app.main();
       await tester.pumpAndSettle();
-      expect(find.text(english.moon.toUpperCase()), findsOneWidget);
+      final cover = find.byKey(const Key('home-cover-card'));
+      final firstCover = tester.widget<DisplayCardFace>(cover).card;
+      expect(
+        find.text(firstCover.title(english).toUpperCase()),
+        findsOneWidget,
+      );
       await screenshot(tester, 'tarot-squared-home');
 
       await tester.tap(find.byTooltip(english.settings));
@@ -93,9 +99,25 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('English'));
       await tester.pumpAndSettle();
+      final coverBeforePath = tester.widget<DisplayCardFace>(cover).card;
       await tester.tap(find.text(english.play));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+      final pathCard = find.byKey(const Key('path-card-0'));
+      final firstPathCard = tester.widget<DisplayCardFace>(pathCard).card;
+      await tester.tap(find.byTooltip(english.home));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<DisplayCardFace>(cover).card,
+        isNot(coverBeforePath),
+      );
+      await screenshot(tester, 'tarot-squared-home-redraw');
+      await tester.tap(find.text(english.play));
+      await tester.pumpAndSettle();
+      expect(
+        tester.widget<DisplayCardFace>(pathCard).card,
+        isNot(firstPathCard),
+      );
       await screenshot(tester, 'tarot-squared-campaign-path');
       await tester.tap(find.byKey(const Key('phase-001')));
       await tester.pumpAndSettle();

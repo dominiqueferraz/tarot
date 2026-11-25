@@ -48,6 +48,9 @@ abstract final class CampaignStyle {
   static const suitBadgeOverhang = 13.0;
   static const suitBadgeRadius =
       (medallion - suitBadge) / 2 + suitBadgeOverhang;
+  static const cardWidthFraction = .21;
+  static const cardMaxWidth = 80.0;
+  static const cardCycle = 4;
   static const previewAspect = 3.2;
 }
 
