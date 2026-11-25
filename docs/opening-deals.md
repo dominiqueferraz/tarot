@@ -209,6 +209,8 @@ Clearing The Mooring unlocks the market landing. Fill the west pan at C4 and the
 
 The last step of a Coin trace sets its direction. E4 → D4 deposits two Coins in the west pan, and D4 → E4 deposits two in the east pan. Either opening removes the same pair and leaves the same pieces after the fall. A rectangle or square with Coin corners can feed either or both pans under the shared scoring rules. The pans keep independent counters for subsequent moves, and each pan caps at 24.
 
+The opening Cup square C4–F7 links the two pans for two moves. Clear A6 → B6, then aim A4 → B4 to deposit two Coins in each pan on the last linked move.
+
 | Reference approach | Result |
 |---|---|
 | E4 → D4, then build toward the west pan | West receives the first deposit. Both pans are paid in 3 moves. |
@@ -231,7 +233,7 @@ The lamp brightens, the water rises, and Coins stack in the pan as the player wo
 | E6 → D6 | The Coins make the first payment. A later Cup rectangle feeds the trough. |
 | D2 → E2 | The Cups clear without watering the trough. A Coin rectangle can still deliver the full payment, leaving time to finish the lantern and trough. |
 
-The first two approaches have five-move reference clears with guided refill seed 613. The missed Cup opening clears in four moves. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square with all three fixtures as wildcard corners. Only the Wand lantern gains progress.
+The first two approaches have five-move reference clears with guided refill seed 613. The missed Cup opening clears in four moves. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square that gives the lantern 4 light and links all three targets for three moves. Clear D3 → E3 to bring in Wands, then aim E3 → D3 at the lantern to give each target 2 progress.
 
 [Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
@@ -283,6 +285,8 @@ A losing route makes the first pour from the right and spends the remaining move
 The full basin from 009 sits on the same pier. The fishing crew have their water and can set out once the harbour lamp at C5 has 6 light and the mooring cord at F5 has 6 cuts. Wands light the lamp and Swords cut the cord through shared aimed strokes and rectangles. The illustration shows the lamp brightening and the line thinning as their counters rise. The boat leaves the pier when both markers are complete.
 
 Stone walls shape both sides of the 8 × 8 board at A3, H3, A6 and H6. The board has 20 moves and a par of 9. Guided refill gives Wands and Swords twice the weight of Cups or Coins. The two pieces between the markers can serve each goal on successive strokes.
+
+Clear B1 → C1 and B2 → C2, then close the C2–F5 square to light the lamp and link it to the cord. Aim H5 → G5 to add two cuts and top up the lamp on the same move.
 
 | Approach | Opening decision and payoff | Clear |
 |---|---|---|

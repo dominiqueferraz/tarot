@@ -127,7 +127,7 @@
   "guideWithGains": "{instruction} {gains}.",
   "strandAmount": "{count, plural, =1{1 hebra} other{{count} hebras}}",
   "coinAmount": "{count, plural, =1{1 moneda} other{{count} monedas}}",
-  "guideLinkSquare": "{suit} enlazan los objetivos en las esquinas durante {count} movimientos.",
+  "guideLinkSquare": "Este cuadrado enlaza los objetivos de sus esquinas durante {count} movimientos.",
   "guideLinkedAim": "Apunta con {suit} a un objetivo enlazado para sumar +{amount} a cada uno.",
   "guideAim": "El último paso fija la dirección de {suit}.",
   "guideEnclose": "Un objetivo del mismo palo en el interior recibe {base} más el número de fichas de {suit} eliminadas.",

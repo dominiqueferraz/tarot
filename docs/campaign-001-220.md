@@ -115,7 +115,7 @@ The PRD sketches three return visits. They can open with their own local problem
 
 This prologue replaces the earlier ten-board Fool chapter. Later chapters keep their old numbers until they are renumbered.
 
-Trace a single suit through horizontal or vertical neighbours and aim with the last step, or close a square or rectangle with matching ordinary corners to clear an area. Both strokes resolve on release and refill the board. The goal tracker shows the scoring suits for each target. A later puzzle group introduces lozenges with its own combos. [Shared gesture rules](product-requirements.md#what-happens-under-the-finger) · [The Fool’s Step replication spec](opening-deals.md#replicate-the-deal)
+Trace a single suit through horizontal or vertical neighbours and aim with the last step, or close a square or rectangle with matching ordinary corners to clear an area. A square links two or more target corners even when their scoring suits differ. Both strokes resolve on release and refill the board. The goal tracker shows the scoring suits for each target. A later puzzle group introduces lozenges with its own combos. [Shared gesture rules](product-requirements.md#what-happens-under-the-finger) · [The Fool’s Step replication spec](opening-deals.md#replicate-the-deal)
 
 **What it teaches.** One basic target type per suit:
 - Wands light the lamp.

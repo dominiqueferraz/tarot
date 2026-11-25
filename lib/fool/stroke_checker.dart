@@ -138,8 +138,8 @@ class StrokeChecker {
     final square =
         (_size.columnOf(a) - _size.columnOf(b)).abs() ==
         (_size.rowOf(a) - _size.rowOf(b)).abs();
-    final linkedTargets = puzzle.linksTargets && square
-        ? corners.where(gains.containsKey).toSet()
+    final linkedTargets = square
+        ? corners.where(puzzle.targets.containsKey).toSet()
         : const <int>{};
     return Stroke(
       cornerSuit,

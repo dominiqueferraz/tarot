@@ -127,7 +127,7 @@
   "guideWithGains": "{instruction} {gains}.",
   "strandAmount": "{count, plural, =1{1 fio} other{{count} fios}}",
   "coinAmount": "{count, plural, =1{1 moeda} other{{count} moedas}}",
-  "guideLinkSquare": "{suit} ligam os alvos nos cantos por {count} jogadas.",
+  "guideLinkSquare": "Este quadrado liga os alvos em seus cantos por {count} jogadas.",
   "guideLinkedAim": "Mire {suit} em um alvo ligado para somar +{amount} a cada um.",
   "guideAim": "O último passo define a direção de {suit}.",
   "guideEnclose": "Um alvo do mesmo naipe no interior recebe {base} mais o número de peças de {suit} removidas.",

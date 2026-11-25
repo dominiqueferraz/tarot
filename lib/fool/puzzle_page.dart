@@ -605,7 +605,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       GuideCue.aim => strings.guideAim(suit),
       GuideCue.wildcard => strings.guideWildcard,
       GuideCue.linkSquare => strings.guideLinkSquare(
-        suit,
         stroke.linkedTargets.length,
       ),
       GuideCue.linkedAim => strings.guideLinkedAim(

@@ -357,7 +357,6 @@ class PuzzleDefinition {
     required this.opening,
     required this.targets,
     required this.masked,
-    required this.linksTargets,
     required this.fillTogether,
     required this.scoringSuits,
     required this.limit,
@@ -376,7 +375,6 @@ class PuzzleDefinition {
   final List<Suit?> opening;
   final Map<int, PuzzleTarget> targets;
   final Set<int> masked;
-  final bool linksTargets;
   final bool fillTogether;
   final Set<Suit> scoringSuits;
   final int limit;
@@ -507,9 +505,6 @@ class PuzzleDefinition {
       ]),
       targets: Map.unmodifiable(targets),
       masked: Set.unmodifiable(masked),
-      linksTargets:
-          data.containsKey('linksTargets') &&
-          _field<bool>(data, 'linksTargets'),
       fillTogether: fillTogether,
       scoringSuits: Set.unmodifiable(
         targets.values.map((target) => target.suit),

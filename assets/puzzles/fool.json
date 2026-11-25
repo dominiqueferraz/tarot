@@ -60,7 +60,6 @@
         {"cell": "C3", "suit": "S", "quota": 24, "kind": "cord", "label": "bowCord"},
         {"cell": "E5", "suit": "S", "quota": 24, "kind": "cord", "label": "sternCord"}
       ],
-      "linksTargets": true,
       "moves": 26,
       "difficulty": "normal",
       "par": 15,
@@ -108,7 +107,6 @@
         {"cell": "B3", "suit": "C", "quota": 44, "kind": "inlet", "label": "westFloat"},
         {"cell": "E6", "suit": "C", "quota": 50, "kind": "inlet", "label": "eastFloat"}
       ],
-      "linksTargets": true,
       "fillTogether": true,
       "moves": 24,
       "difficulty": "normal",

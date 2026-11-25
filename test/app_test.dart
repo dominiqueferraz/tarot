@@ -746,6 +746,8 @@ void main() {
       ),
       findsOneWidget,
     );
+    await dragStroke(tester, 'C4 F4 F7 C7 C4', size: marketSize);
+    expect(find.text(portuguese.linkMovesRemaining(2)), findsOneWidget);
   });
 
   testWidgets(

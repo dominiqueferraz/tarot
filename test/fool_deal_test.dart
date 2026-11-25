@@ -269,11 +269,7 @@ const _fairSplitEastReplay = [
   'B2 E2 E6 B6 B2',
 ];
 
-PuzzleCatalog marketDayVariant(
-  String source, {
-  bool links = false,
-  int suitCount = 3,
-}) {
+PuzzleCatalog marketDayVariant(String source, {int suitCount = 3}) {
   final data = jsonDecode(source) as Map<String, Object?>;
   final entries = (data['puzzles'] as List<Object?>)
       .cast<Map<String, Object?>>();
@@ -301,7 +297,6 @@ PuzzleCatalog marketDayVariant(
             'kind': 'cord',
           },
       ],
-      'linksTargets': links,
     },
   ];
   return PuzzleCatalog.parse(jsonEncode(data));
@@ -569,26 +564,44 @@ void main() {
     expect(deal.lost, isTrue);
   });
 
-  test('mixed targets score independently even on the same square', () {
-    final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-    final puzzle = marketDayVariant(source, links: true).puzzles.single;
+  test('Market Day squares link mixed targets and share aimed progress', () {
     final lamp = marketDaySize.parseCell('C3');
     final inlet = marketDaySize.parseCell('F3');
     final pan = marketDaySize.parseCell('C6');
-    final deal = PuzzleDeal(puzzle);
+    final deal = PuzzleDeal(marketDay);
     List<int> route(String path) => cells(path, size: marketDaySize);
 
-    expect(puzzle.scoringSuits, {Suit.wand, Suit.cup, Suit.coin});
+    expect(marketDay.scoringSuits, {Suit.wand, Suit.cup, Suit.coin});
     expect(deal.inspect(route('F5 F4'))?.gains, isEmpty);
     expect(deal.inspect(route('E6 D6'))?.gains, {pan: 2});
-    final square = deal.inspect(route('C3 F3 F6 C6 C3'))!;
+    final square = deal.play(route('C3 F3 F6 C6 C3'))!.stroke;
     expect(square.suit, Suit.wand);
-    expect(square.gains.keys, [lamp]);
-    expect(square.linkedTargets, isEmpty);
+    expect(square.gains, {lamp: 4});
+    expect(deal.link?.cells, {lamp, inlet, pan});
+    expect(deal.link?.movesLeft, 3);
     expect(square.cleared.intersection({lamp, inlet, pan}), isEmpty);
+    expect(deal.play(route('D3 E3'))?.stroke.gains, isEmpty);
+    expect(deal.link?.movesLeft, 2);
+    expect(deal.play(route('E3 D3'))?.stroke.gains, {
+      lamp: 2,
+      inlet: 2,
+      pan: 2,
+    });
+    expect(deal.link?.movesLeft, 1);
+  });
+
+  test('Market Day can score for each target independently', () {
+    final lamp = marketDaySize.parseCell('C3');
+    final inlet = marketDaySize.parseCell('F3');
+    final pan = marketDaySize.parseCell('C6');
+    final deal = PuzzleDeal(marketDay);
     for (final (path, light, water, coins) in marketDayReplay) {
       expect(deal.won, isFalse);
-      expect(deal.play(route(path)), isNotNull, reason: path);
+      expect(
+        deal.play(cells(path, size: marketDaySize)),
+        isNotNull,
+        reason: path,
+      );
       expect(
         [deal.progressAt(lamp), deal.progressAt(inlet), deal.progressAt(pan)],
         [light, water, coins],
@@ -1301,7 +1314,6 @@ void main() {
         );
         expect(deal.progressAt(west), westCoins, reason: trace);
         expect(deal.progressAt(east), eastCoins, reason: trace);
-        expect(deal.link, isNull);
         for (final cell in [...masked, west, east]) {
           expect(deal.board[cell], isNull);
         }
@@ -1321,6 +1333,22 @@ void main() {
     expect(deal.link, isNull);
     expect(deal.play(cells('C2 H2 H4 C4 C2', size: marketSize)), isNotNull);
     expect(deal.won, isTrue);
+  });
+
+  test('a Cup square can link both Coin pans for an aimed deposit', () {
+    final deal = PuzzleDeal(ferrymansFare);
+    final west = marketSize.parseCell('C4');
+    final east = marketSize.parseCell('F4');
+    List<int> route(String path) => cells(path, size: marketSize);
+
+    final square = deal.play(route('C4 F4 F7 C7 C4'))!.stroke;
+    expect(square.suit, Suit.cup);
+    expect(square.gains, isEmpty);
+    expect(deal.link?.cells, {west, east});
+    expect(deal.link?.movesLeft, 2);
+    expect(deal.play(route('A6 B6'))?.stroke.gains, isEmpty);
+    expect(deal.play(route('A4 B4'))?.stroke.gains, {west: 2, east: 2});
+    expect(deal.link, isNull);
   });
 
   test('a full west pan does not cover an unpaid east pan', () {
