@@ -134,12 +134,6 @@ Future<void> showFoolJourney(
           ],
         ],
       ),
-      actions: [
-        DialogAction(
-          label: strings.close,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
     ),
   );
 }

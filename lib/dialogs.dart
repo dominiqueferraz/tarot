@@ -1,13 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
 class PaperDialog extends StatelessWidget {
   const PaperDialog({
     required this.title,
     required this.content,
-    required this.actions,
+    this.actions = const [],
     this.titleContent,
+    this.closeEnabled = true,
     super.key,
   });
 
@@ -15,6 +17,7 @@ class PaperDialog extends StatelessWidget {
   final Widget? titleContent;
   final Widget content;
   final List<Widget> actions;
+  final bool closeEnabled;
 
   @override
   Widget build(BuildContext context) => Dialog(
@@ -22,9 +25,24 @@ class PaperDialog extends StatelessWidget {
     elevation: 0,
     insetPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
     child: DialogPanel(
-      title: Semantics(
-        header: true,
-        child: titleContent ?? Text(title, style: displayType(30)),
+      header: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        spacing: 8,
+        children: [
+          Expanded(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 48),
+              child: Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: Semantics(
+                  header: true,
+                  child: titleContent ?? Text(title, style: displayType(30)),
+                ),
+              ),
+            ),
+          ),
+          DialogCloseButton(enabled: closeEnabled),
+        ],
       ),
       content: content,
       actions: actions,
@@ -32,15 +50,33 @@ class PaperDialog extends StatelessWidget {
   );
 }
 
+class DialogCloseButton extends StatelessWidget {
+  const DialogCloseButton({this.enabled = true, super.key});
+
+  final bool enabled;
+
+  @override
+  Widget build(BuildContext context) => IconButton.outlined(
+    tooltip: AppLocalizations.of(context)!.close,
+    style: IconButton.styleFrom(
+      foregroundColor: ink,
+      fixedSize: const Size.square(48),
+      shape: const RoundedRectangleBorder(),
+    ),
+    onPressed: enabled ? () => Navigator.of(context).maybePop() : null,
+    icon: const Icon(Icons.close),
+  );
+}
+
 class DialogPanel extends StatelessWidget {
   const DialogPanel({
-    this.title,
+    this.header,
     required this.content,
     required this.actions,
     super.key,
   });
 
-  final Widget? title;
+  final Widget? header;
   final Widget content;
   final List<Widget> actions;
 
@@ -64,11 +100,11 @@ class DialogPanel extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 12,
           children: [
-            ?title,
+            ?header,
             content,
             if (actions.length == 1)
               actions.single
-            else
+            else if (actions.isNotEmpty)
               OverflowBar(
                 alignment: MainAxisAlignment.spaceBetween,
                 overflowAlignment: OverflowBarAlignment.end,

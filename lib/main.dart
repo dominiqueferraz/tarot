@@ -454,6 +454,7 @@ class _SettingsSheet extends StatelessWidget {
           canPop: !saving,
           child: PaperDialog(
             title: strings.resetLevelsTitle,
+            closeEnabled: !saving,
             content: Text(
               failed ? strings.resetLevelsFailed : strings.resetLevelsWarning,
             ),
@@ -511,11 +512,7 @@ class _SettingsSheet extends StatelessWidget {
                     child: Text(strings.settings, style: displayType(31)),
                   ),
                 ),
-                IconButton(
-                  tooltip: strings.close,
-                  onPressed: () => Navigator.of(context).pop(),
-                  icon: const Icon(Icons.close),
-                ),
+                const DialogCloseButton(),
               ],
             ),
             const SizedBox(height: 12),

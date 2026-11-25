@@ -73,7 +73,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   }
 
   @override
-  void didPopNext() => setState(() => _cards = widget.dealCards());
+  void didPopNext() => _redealCards();
+
+  void _redealCards() => setState(() => _cards = widget.dealCards());
 
   @override
   void dispose() {
@@ -82,23 +84,29 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     super.dispose();
   }
 
-  MaterialPageRoute<void> _previewRoute(int phase) => MaterialPageRoute(
-    builder: (context) => ValueListenableBuilder<int>(
-      valueListenable: widget.unlockedIndex,
-      builder: (context, unlocked, child) => PhasePreview(
+  Future<void> _openPreview(int phase) async {
+    if (phase > widget.unlockedIndex.value ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    final play = await showDialog<bool>(
+      context: context,
+      builder: (context) => PhasePreview(
         puzzle: widget.catalog.puzzles[phase],
         artwork: widget.artwork,
         lives: widget.lives,
-        onPlay: phase <= unlocked
-            ? () {
-                if (widget.lives.remaining > 0) {
-                  Navigator.of(context).pushReplacement(_puzzleRoute(phase));
-                }
-              }
-            : null,
+        onPlay: () => Navigator.of(context).pop(true),
       ),
-    ),
-  );
+    );
+    if (!mounted) return;
+    if (play == true &&
+        phase <= widget.unlockedIndex.value &&
+        widget.lives.remaining > 0) {
+      Navigator.of(context).push(_puzzleRoute(phase));
+    } else {
+      _redealCards();
+    }
+  }
 
   Set<FoolFragment> _earnedFragments() => {
     for (final puzzle in widget.catalog.puzzles.take(
@@ -144,11 +152,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   );
                   if (!context.mounted) return;
                 }
-                final navigator = Navigator.of(context);
+                Navigator.of(context).pop();
                 if (hasNext) {
-                  navigator.pushReplacement(_previewRoute(phase + 1));
-                } else {
-                  navigator.pop();
+                  await _openPreview(phase + 1);
                 }
               }
             : null,
@@ -179,7 +185,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                         child: IconButton(
                           tooltip: strings.home,
                           onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.arrow_back_rounded),
+                          icon: const Icon(Icons.home_outlined),
                         ),
                       ),
                     ),
@@ -359,7 +365,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     );
     final locked = index > unlocked;
     final current = index == unlocked;
-    void open() => Navigator.of(context).push(_previewRoute(index));
+    final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
       left: stop.dx - tapWidth / 2,
@@ -374,6 +380,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         ),
         value: locked ? strings.lockedPhase : null,
         button: true,
+        enabled: !locked,
         onTap: open,
         child: ExcludeSemantics(
           child: Material(

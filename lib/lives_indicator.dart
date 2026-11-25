@@ -24,12 +24,6 @@ class LivesIndicator extends StatelessWidget {
             Text(strings.livesExplanation),
           ],
         ),
-        actions: [
-          DialogAction(
-            label: strings.close,
-            onPressed: () => Navigator.of(context).pop(),
-          ),
-        ],
       ),
     );
   }

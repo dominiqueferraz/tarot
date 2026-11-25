@@ -660,7 +660,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 child: IconButton(
                   onPressed: _returnToPath,
                   tooltip: strings.returnToPath,
-                  icon: const Icon(Icons.arrow_back_rounded),
+                  icon: const Icon(Icons.route_outlined),
                 ),
               ),
               PaperSurface(

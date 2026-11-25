@@ -176,7 +176,7 @@ void main() {
     }
   });
 
-  testWidgets('campaign phases climb upward and open closable previews', (
+  testWidgets('only unlocked campaign phases open launch dialogs', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 740);
@@ -206,15 +206,18 @@ void main() {
     final next = find.byKey(const Key('phase-002'));
     expect(find.text(english.foolsStepTitle), findsNothing);
     expect(find.text(english.lamplighterTitle), findsNothing);
-    expect(
-      find.bySemanticsLabel(
-        english.labelWithDetail(
-          english.phaseLabel(2, english.lamplighterTitle),
-          english.cups,
-        ),
-      ),
-      findsOneWidget,
-    );
+    final locked = tester
+        .getSemantics(
+          find.bySemanticsLabel(
+            english.labelWithDetail(
+              english.phaseLabel(2, english.lamplighterTitle),
+              english.cups,
+            ),
+          ),
+        )
+        .getSemanticsData();
+    expect(locked.value, english.lockedPhase);
+    expect(locked.hasAction(SemanticsAction.tap), isFalse);
     final firstMarker = find.byKey(const Key('phase-medallion-001'));
     final nextMarker = find.byKey(const Key('phase-medallion-002'));
     final delta = tester.getCenter(firstMarker) - tester.getCenter(nextMarker);
@@ -240,42 +243,49 @@ void main() {
       expect(markerRect.overlaps(badge), isTrue);
       expect(badge.center.dx, greaterThan(markerRect.right));
     }
-    await tester.tap(next);
+    final preview = find.byKey(const Key('phase-preview'));
+    await tester.tapAt(tester.getCenter(nextMarker));
+    await tester.tapAt(
+      tester.getCenter(find.byKey(const Key('phase-suit-002-cup'))),
+    );
     await tester.pumpAndSettle();
-    expect(find.text(english.lamplighterTitle), findsOneWidget);
-    expect(find.byKey(const Key('phase-illustration')), findsOneWidget);
-    expect(find.text(english.lamplighterObjective), findsOneWidget);
+    expect(find.text(english.lamplighterTitle), findsNothing);
+    expect(preview, findsNothing);
+    expect(tester.widget<DisplayCardFace>(pathCard).card, firstCard);
+
+    await tester.tap(first);
+    await tester.pumpAndSettle();
+    expect(preview, findsOneWidget);
+    expect(find.byType(ModalBarrier), findsWidgets);
+    expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+    final close = find.byTooltip(english.close);
+    final title = find.text(english.foolsStepTitle);
+    expect(find.text(english.close), findsNothing);
     expect(
-      previewTarget(english, english.quayLamp, english.cups, 44),
+      find.descendant(of: close, matching: find.byIcon(Icons.close)),
       findsOneWidget,
     );
-    expect(find.text(english.moveLimit(22)), findsOneWidget);
-    expect(find.text(english.normalDifficulty), findsOneWidget);
-    final locked = tester.widget<FilledButton>(
-      find.widgetWithText(FilledButton, english.lockedPhase),
+    expect(tester.getSize(close), const Size.square(48));
+    expect(
+      tester.getCenter(close).dx,
+      greaterThan(tester.getTopRight(title).dx),
     );
-    expect(locked.onPressed, isNull);
-    await tester.tap(find.byTooltip(english.close));
+    expect(
+      tester.getBottomLeft(close).dy,
+      lessThan(
+        tester.getTopLeft(find.byKey(const Key('phase-illustration'))).dy,
+      ),
+    );
+    await tester.tap(close);
     await tester.pumpAndSettle();
+    expect(preview, findsNothing);
     expect(tester.widget<DisplayCardFace>(pathCard).card, isNot(firstCard));
 
-    await tester.tap(find.byKey(const Key('phase-003')));
+    await tester.tap(first);
     await tester.pumpAndSettle();
-    expect(find.text(english.highWaterTitle), findsOneWidget);
-    expect(
-      previewTarget(english, english.millInlet, english.cups, 32),
-      findsOneWidget,
-    );
-    expect(
-      tester
-          .widget<FilledButton>(
-            find.widgetWithText(FilledButton, english.lockedPhase),
-          )
-          .onPressed,
-      isNull,
-    );
-    await tester.tap(find.byTooltip(english.close));
+    await tester.tapAt(const Offset(8, 8));
     await tester.pumpAndSettle();
+    expect(preview, findsNothing);
 
     final cardBeforePlay = tester.widget<DisplayCardFace>(pathCard).card;
     await tester.tap(first);
@@ -290,7 +300,15 @@ void main() {
     expect(find.byKey(const Key('fool-grid')), findsOneWidget);
     expect(find.text(english.puzzleIndex(1)), findsOneWidget);
     expect(find.bySemanticsLabel(english.puzzleNumber(1)), findsOneWidget);
-    await tester.tap(find.byTooltip(english.returnToPath));
+    final returnToPath = find.byTooltip(english.returnToPath);
+    expect(
+      find.descendant(
+        of: returnToPath,
+        matching: find.byIcon(Icons.route_outlined),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(returnToPath);
     await tester.pumpAndSettle();
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
@@ -299,6 +317,14 @@ void main() {
       tester.widget<DisplayCardFace>(pathCard).card,
       isNot(cardBeforePlay),
     );
+    final home = find.byTooltip(english.home);
+    expect(
+      find.descendant(of: home, matching: find.byIcon(Icons.home_outlined)),
+      findsOneWidget,
+    );
+    await tester.tap(home);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip(english.settings), findsOneWidget);
   });
 
   testWidgets('home draws a different card and the Path deals again', (
@@ -395,9 +421,14 @@ void main() {
 
     await tester.tap(find.text(english.nextPuzzle));
     await tester.pumpAndSettle();
+    final preview = find.byKey(const Key('phase-preview'));
+    expect(preview, findsOneWidget);
     expect(find.text(english.brokenRoadTitle), findsOneWidget);
+    expect(find.byKey(const Key('fool-grid')), findsNothing);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
+    expect(preview, findsNothing);
+    expect(find.byKey(const Key('campaign-path')), findsOneWidget);
     await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
     expect(find.text(english.foolFragments(10, 10)), findsOneWidget);
@@ -525,7 +556,7 @@ void main() {
     expect(find.byKey(const Key('fool-card-fragment-slots')), findsOneWidget);
     expect(find.byKey(const Key('abstract-fool-card')), findsOneWidget);
     expect(saves, ['cleared:012']);
-    await tester.tap(find.text(english.close));
+    await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
     await tester.tap(find.text(english.continueJourney));
     await tester.pumpAndSettle();
@@ -704,6 +735,18 @@ void main() {
 
     await tester.tap(resetRow);
     await tester.pumpAndSettle();
+    await tester.tap(
+      find.descendant(
+        of: find.byType(PaperDialog),
+        matching: find.byTooltip(portuguese.close),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(resets, 0);
+    expect(savedProgress, 'cleared:012');
+
+    await tester.tap(resetRow);
+    await tester.pumpAndSettle();
     await tester.tap(confirm);
     await tester.pumpAndSettle();
     expect(resets, 1);
@@ -725,14 +768,11 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(portuguese.foolFragments(0, 10)), findsOneWidget);
       expect(find.byKey(const Key('abstract-fool-card')), findsNothing);
-      await tester.tap(find.text(portuguese.close));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('phase-002')));
-      await tester.pumpAndSettle();
-      final locked = find.widgetWithText(FilledButton, portuguese.lockedPhase);
-      expect(tester.widget<FilledButton>(locked).onPressed, isNull);
       await tester.tap(find.byTooltip(portuguese.close));
       await tester.pumpAndSettle();
+      await tester.tapAt(tester.getCenter(find.byKey(const Key('phase-002'))));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('phase-preview')), findsNothing);
       await tester.tap(find.byKey(const Key('phase-001')));
       await tester.pumpAndSettle();
       final play = find.widgetWithText(FilledButton, portuguese.play);
@@ -1335,6 +1375,12 @@ void main() {
     expect(saved, isNull);
     await tester.tap(find.byTooltip(english.returnToPath));
     await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
+    expect(find.text(english.leavePuzzleWarning), findsNothing);
+    expect(saved, isNull);
+    await tester.tap(find.byTooltip(english.returnToPath));
+    await tester.pumpAndSettle();
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     expectLifeSpent();
@@ -1409,19 +1455,25 @@ void main() {
     expect(find.byIcon(Icons.heart_broken), findsNWidgets(5));
     await tester.tap(phase);
     await tester.pumpAndSettle();
-    expect(find.text(english.refillsIn('02:59')), findsOneWidget);
+    final preview = find.byKey(const Key('phase-preview'));
+    Finder inPreview(Finder matching) =>
+        find.descendant(of: preview, matching: matching);
+    expect(inPreview(find.text(english.refillsIn('02:59'))), findsOneWidget);
 
     now = firstRefill;
     await tester.pump(const Duration(minutes: 3));
-    expect(find.byIcon(Icons.favorite), findsOneWidget);
-    expect(find.text(english.refillsIn('02:00')), findsOneWidget);
+    expect(inPreview(find.byIcon(Icons.favorite)), findsOneWidget);
+    expect(inPreview(find.text(english.refillsIn('02:00'))), findsOneWidget);
     now = firstRefill.add(const Duration(minutes: 2));
     await tester.pump(const Duration(minutes: 2));
-    expect(find.byIcon(Icons.favorite), findsNWidgets(2));
-    expect(find.text(english.refillsIn('00:01')), findsOneWidget);
-    await tester.tap(find.byType(LivesIndicator));
+    expect(inPreview(find.byIcon(Icons.favorite)), findsNWidgets(2));
+    expect(inPreview(find.text(english.refillsIn('00:01'))), findsOneWidget);
+    await tester.tap(inPreview(find.byType(LivesIndicator)));
     await tester.pumpAndSettle();
-    final dialog = find.byType(PaperDialog);
+    final dialog = find.ancestor(
+      of: find.text(english.lives),
+      matching: find.byType(PaperDialog),
+    );
     expect(
       find.descendant(of: dialog, matching: find.byIcon(Icons.heart_broken)),
       findsNWidgets(3),
@@ -1439,7 +1491,9 @@ void main() {
       find.descendant(of: dialog, matching: find.byIcon(Icons.favorite)),
       findsNWidgets(3),
     );
-    await tester.tap(find.text(english.close));
+    await tester.tap(
+      find.descendant(of: dialog, matching: find.byTooltip(english.close)),
+    );
     await tester.pumpAndSettle();
     await tester.ensureVisible(play);
     await tester.tap(play);

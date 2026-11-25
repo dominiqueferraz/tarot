@@ -119,9 +119,14 @@ void main() {
         isNot(firstPathCard),
       );
       await screenshot(tester, 'tarot-squared-campaign-path');
+      final preview = find.byKey(const Key('phase-preview'));
+      await tester.tapAt(tester.getCenter(find.byKey(const Key('phase-002'))));
+      await tester.pumpAndSettle();
+      expect(preview, findsNothing);
       await tester.tap(find.byKey(const Key('phase-001')));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('phase-preview')), findsOneWidget);
+      expect(preview, findsOneWidget);
+      expect(find.byKey(const Key('campaign-path')), findsOneWidget);
       expect(
         previewTarget(english, english.trailMarker, english.wands, 30),
         findsOneWidget,
@@ -160,6 +165,13 @@ void main() {
 
       await tester.tap(find.text(english.nextPuzzle));
       await tester.pumpAndSettle();
+      expect(preview, findsOneWidget);
+      expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+      expect(find.byKey(const Key('fool-grid')), findsNothing);
+      expect(find.byKey(const Key('phase-illustration')), findsOneWidget);
+      expect(find.text(english.lamplighterObjective), findsOneWidget);
+      expect(find.text(english.moveLimit(22)), findsOneWidget);
+      expect(find.text(english.normalDifficulty), findsOneWidget);
       expect(
         previewTarget(english, english.quayLamp, english.cups, 44),
         findsOneWidget,
@@ -397,8 +409,11 @@ void main() {
       expect(find.text(english.marketDayTitle), findsOneWidget);
       expect(find.text(english.play), findsOneWidget);
       expect(
-        find.bySemanticsLabel(
-          RegExp(RegExp.escape(english.livesRemaining(2, 5))),
+        find.descendant(
+          of: preview,
+          matching: find.bySemanticsLabel(
+            RegExp(RegExp.escape(english.livesRemaining(2, 5))),
+          ),
         ),
         findsOneWidget,
       );
@@ -422,7 +437,7 @@ void main() {
       await tester.tap(find.byType(LivesIndicator));
       await tester.pumpAndSettle();
       await screenshot(tester, 'tarot-hearts-lives-dialog');
-      await tester.tap(find.text(english.close));
+      await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       await enterLamplighter();
       await tester.tap(find.byTooltip(english.returnToPath));
@@ -731,7 +746,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(portuguese.foolFragments(10, 10)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-fool-journey');
-    await tester.tap(find.text(portuguese.close));
+    await tester.tap(find.byTooltip(portuguese.close));
     await tester.pumpAndSettle();
     expect(find.text(portuguese.brokenRoadTitle), findsOneWidget);
     expect(find.text(portuguese.brokenRoadStory), findsOneWidget);
