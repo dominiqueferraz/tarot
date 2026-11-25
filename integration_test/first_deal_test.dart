@@ -78,7 +78,9 @@ void main() {
       final cover = find.byKey(const Key('home-cover-card'));
       final firstCover = tester.widget<DisplayCardFace>(cover).card;
       expect(
-        find.text(firstCover.title(english).toUpperCase()),
+        find.bySemanticsLabel(
+          (firstCover.title(english) ?? firstCover.numeral).toUpperCase(),
+        ),
         findsOneWidget,
       );
       await screenshot(tester, 'tarot-squared-home');

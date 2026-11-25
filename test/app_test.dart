@@ -5,7 +5,8 @@ import 'dart:ui' show SemanticsAction;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:material_ui/material_ui.dart' show FilledButton, Icons;
+import 'package:material_ui/material_ui.dart'
+    show FilledButton, Icons, MaterialApp;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
@@ -635,6 +636,42 @@ void main() {
     expect(find.text('−1'), findsNothing);
   });
 
+  testWidgets('renders Marseille titles and numerals inside the frame', (
+    tester,
+  ) async {
+    for (final (width, card, numeral, title) in [
+      (70.0, DisplayCard.moon, 'XVIII', 'THE MOON'),
+      (184.0, DisplayCard.thirteen, 'XIII', null),
+      (184.0, DisplayCard.fool, null, 'THE FOOL'),
+    ]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Center(
+            child: SizedBox(
+              width: width,
+              child: DisplayCardFace(card: card),
+            ),
+          ),
+        ),
+      );
+      final face = find.byType(DisplayCardFace);
+      final text = find.descendant(of: face, matching: find.byType(Text));
+      expect(tester.widgetList<Text>(text).map((widget) => widget.data), [
+        ?numeral,
+        ?title,
+      ]);
+      if (numeral != null) {
+        final frame = tester.getRect(face);
+        final number = tester.getRect(find.text(numeral));
+        expect(number.top - frame.top, greaterThan(width * .04));
+        expect(number.bottom, lessThan(frame.top + frame.height * .12));
+      }
+      expect(find.bySemanticsLabel(title ?? numeral!), findsOneWidget);
+    }
+  });
+
   testWidgets('changes language and opens the localized first puzzle', (
     tester,
   ) async {
@@ -650,7 +687,12 @@ void main() {
     expect(find.bySemanticsLabel(english.appTitle), findsWidgets);
     final cover = find.byKey(const Key('home-cover-card'));
     final card = tester.widget<DisplayCardFace>(cover).card;
-    expect(find.text(card.title(english).toUpperCase()), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        (card.title(english) ?? card.numeral).toUpperCase(),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip(english.settings));
     await tester.pumpAndSettle();
     expect(find.text(english.language), findsOneWidget);
@@ -658,7 +700,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(portuguese.play), findsOneWidget);
     expect(tester.widget<DisplayCardFace>(cover).card, card);
-    expect(find.text(card.title(portuguese).toUpperCase()), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(
+        (card.title(portuguese) ?? card.numeral).toUpperCase(),
+      ),
+      findsOneWidget,
+    );
     await tester.tap(find.byTooltip(portuguese.settings));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Español'));

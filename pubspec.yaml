@@ -29,7 +29,8 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/marseille/
+    - assets/marseille/18-the-moon.webp
+    - assets/marseille-lossless/
     - assets/paper-grain.png
     - assets/puzzles/
     - assets/art/
