@@ -325,9 +325,12 @@ void main() {
       expect(await preferences.getString('unlockedPuzzle'), '004');
       await returnToPathAndOpen(tester, english, '004');
       expect(previewTitle(english.mooringTitle), findsOneWidget);
-      for (final cord in [english.bowCord, english.sternCord]) {
+      for (final (cord, quota) in [
+        (english.bowCord, 32),
+        (english.sternCord, 47),
+      ]) {
         expect(
-          previewTarget(english, cord, english.swords, 24),
+          previewTarget(english, cord, english.swords, quota),
           findsOneWidget,
         );
       }
@@ -340,13 +343,13 @@ void main() {
       expect(find.text(english.puzzleIndex(4)), findsOneWidget);
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, 'C3', english.bowCord, 0, 24),
+          targetSemantics(english, 'C3', english.bowCord, 0, 32),
         ),
         findsOneWidget,
       );
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, 'E5', english.sternCord, 0, 24),
+          targetSemantics(english, 'E5', english.sternCord, 0, 47),
         ),
         findsOneWidget,
       );
@@ -364,12 +367,12 @@ void main() {
         await dragStroke(tester, trace, size: dockSize);
         expect(
           tester.widget<Text>(bow).data,
-          english.targetProgress(bowCut, 24),
+          english.targetProgress(bowCut, 32),
           reason: trace,
         );
         expect(
           tester.widget<Text>(stern).data,
-          english.targetProgress(sternCut, 24),
+          english.targetProgress(sternCut, 47),
           reason: trace,
         );
         if (step == 0) {
@@ -392,8 +395,14 @@ void main() {
       expect(await preferences.getString('unlockedPuzzle'), '005');
       await returnToPathAndOpen(tester, english, '005');
       expect(previewTitle(english.ferrymansFareTitle), findsOneWidget);
-      for (final pan in [english.westPan, english.eastPan]) {
-        expect(previewTarget(english, pan, english.coins, 24), findsOneWidget);
+      for (final (pan, quota) in [
+        (english.westPan, 40),
+        (english.eastPan, 48),
+      ]) {
+        expect(
+          previewTarget(english, pan, english.coins, quota),
+          findsOneWidget,
+        );
       }
       expect(find.text(english.moveLimit(25)), findsOneWidget);
       await tester.tap(find.text(english.play));
@@ -403,13 +412,13 @@ void main() {
       expect(screen.contains(market.bottomRight), isTrue);
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, 'C4', english.westPan, 0, 24),
+          targetSemantics(english, 'C4', english.westPan, 0, 40),
         ),
         findsOneWidget,
       );
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, 'F4', english.eastPan, 0, 24),
+          targetSemantics(english, 'F4', english.eastPan, 0, 48),
         ),
         findsOneWidget,
       );
@@ -428,12 +437,12 @@ void main() {
         await dragStroke(tester, trace, size: marketSize);
         expect(
           tester.widget<Text>(west).data,
-          english.targetProgress(westCoins, 24),
+          english.targetProgress(westCoins, 40),
           reason: trace,
         );
         expect(
           tester.widget<Text>(east).data,
-          english.targetProgress(eastCoins, 24),
+          english.targetProgress(eastCoins, 48),
           reason: trace,
         );
         if (step == 1) {
@@ -658,15 +667,15 @@ void main() {
     for (final (step, (trace, light, water, coins))
         in marketDayReplay.indexed) {
       await dragStroke(tester, trace, size: marketDaySize);
-      for (final (cell, progress) in [
-        ('C3', light),
-        ('F3', water),
-        ('C6', coins),
+      for (final (cell, progress, quota) in [
+        ('C3', light, 16),
+        ('F3', water, 23),
+        ('C6', coins, 28),
       ]) {
         final counter = find.byKey(Key('target-value-$cell'));
         expect(
           tester.widget<Text>(counter).data,
-          portuguese.targetProgress(progress, 6),
+          portuguese.targetProgress(progress, quota),
           reason: trace,
         );
       }
@@ -678,11 +687,11 @@ void main() {
     await returnToPathAndOpen(tester, portuguese, '007');
     expect(previewTitle(portuguese.fairSplitTitle), findsOneWidget);
     expect(
-      previewTarget(portuguese, portuguese.westFloat, portuguese.cups, 44),
+      previewTarget(portuguese, portuguese.westFloat, portuguese.cups, 50),
       findsOneWidget,
     );
     expect(
-      previewTarget(portuguese, portuguese.eastFloat, portuguese.cups, 50),
+      previewTarget(portuguese, portuguese.eastFloat, portuguese.cups, 58),
       findsOneWidget,
     );
     await screenshot(tester, 'tarot-squared-fair-split-preview');
@@ -699,13 +708,13 @@ void main() {
       await dragStroke(tester, trace, size: split.size);
       expect(
         tester.widget<Text>(west).data,
-        portuguese.targetProgress(westAmount, 44),
+        portuguese.targetProgress(westAmount, 50),
       );
       expect(
         tester.widget<Text>(east).data,
-        portuguese.targetProgress(eastAmount, 50),
+        portuguese.targetProgress(eastAmount, 58),
       );
-      if (step == 6) {
+      if (step == 9) {
         expect(find.text(portuguese.fillTogetherHint), findsOneWidget);
         expect(retry, findsNothing);
         await screenshot(tester, 'tarot-squared-fair-split-spill');
@@ -786,11 +795,11 @@ void main() {
     expect(previewTitle(portuguese.nightFishingTitle), findsOneWidget);
     expect(find.text(portuguese.nightFishingStory), findsOneWidget);
     expect(
-      previewTarget(portuguese, portuguese.harbourLamp, portuguese.wands, 6),
+      previewTarget(portuguese, portuguese.harbourLamp, portuguese.wands, 20),
       findsOneWidget,
     );
     expect(
-      previewTarget(portuguese, portuguese.mooringCord, portuguese.swords, 6),
+      previewTarget(portuguese, portuguese.mooringCord, portuguese.swords, 29),
       findsOneWidget,
     );
     await screenshot(tester, 'tarot-squared-night-fishing-preview');
@@ -806,15 +815,16 @@ void main() {
       await dragStroke(tester, trace, size: night.size);
       expect(
         tester.widget<Text>(harbour).data,
-        portuguese.targetProgress(light, 6),
+        portuguese.targetProgress(light, 20),
         reason: trace,
       );
       expect(
         tester.widget<Text>(mooring).data,
-        portuguese.targetProgress(cut, 6),
+        portuguese.targetProgress(cut, 29),
         reason: trace,
       );
-      if (index == 0) {
+      if (index == 2) {
+        expect(find.text(portuguese.linkMovesRemaining(2)), findsOneWidget);
         await screenshot(tester, 'tarot-squared-night-fishing-setup');
       }
     }

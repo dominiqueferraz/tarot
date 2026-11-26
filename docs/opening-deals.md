@@ -192,38 +192,39 @@ Guided refill weights Cups three times as heavily as each other suit. Following 
 
 ## Level 004 · The Mooring
 
-At the dusk dock, cut 24 strands from each of two cords in 26 moves, with a par of 15. The 7 × 6 board has stone walls at all four corners (A1, G1, A6 and G6). The bow cord at C3 and stern cord at E5 stand at opposite corners of a square.
+At the dusk dock, cut 32 strands from the bow cord and 47 from the stern cord in 26 moves, with a par of 15. The 7 × 6 board has stone walls at all four corners (A1, G1, A6 and G6). The bow cord at C3 and stern cord at E5 stand at opposite corners of a square.
 
 | Guided move | What the player sees |
 |---|---|
 | C3 → E3 → E5 → C5 → C3 | The Sword square cuts 5 strands from each cord. Blue rings and a bolt join them. The link has two moves left. |
-| C1 → C2 | Aim at the bow. Both cords gain 2 cuts, and the bolt flashes. The guide hands back control at 7/24 on each cord with one linked move left. |
+| C1 → C2 | Aim at the bow. Both cords gain 2 cuts, and the bolt flashes. The guide hands back control at 7/32 on the bow cord and 7/47 on the stern cord with one linked move left. |
 
 Try G5 → F5 after the handoff to use the last linked move from the stern side. Each cut from an aimed stroke reaches both linked cords in full. Any paid move uses one turn, including a miss. A new qualifying square refreshes the link. Rectangles still cut the cords they cover under the shared scoring rules.
 
-Guided refill weights Swords three times as heavily as each other suit. The boat leaves once both counters reach 24. Clearing High Water unlocks The Mooring.
+Guided refill weights Swords three times as heavily as each other suit. The reference clear uses both linked cuts, then cuts the last bow strands on move 5 and cuts the last stern strands on move 6. Clearing High Water unlocks The Mooring.
 
 ## Level 005 · The Ferryman’s Fare
 
-Clearing The Mooring unlocks the market landing. Fill the west pan at C4 and the east pan at F4 with 24 Coins each in 25 moves, with a par of 15. Two stone walls frame the upper edge of the 8 × 8 board at B1 and G1. Guided refill uses seed 571 and gives all four suits equal weight. The illustrated scale tips toward the fuller pan and balances when both are paid.
+Clearing The Mooring unlocks the market landing. Fill the west pan at C4 and the east pan at F4 with 40 and 48 Coins respectively in 25 moves, with a par of 15. Two stone walls frame the upper edge of the 8 × 8 board at B1 and G1. Guided refill uses seed 571 and gives all four suits equal weight. The illustrated scale tips toward the fuller pan and balances when both are paid.
 
-The last step of a Coin trace sets its direction. E4 → D4 deposits two Coins in the west pan, and D4 → E4 deposits two in the east pan. Either opening removes the same pair and leaves the same pieces after the fall. A rectangle or square with Coin corners can feed either or both pans under the shared scoring rules. The pans keep independent counters for subsequent moves, and each pan caps at 24.
+The last step of a Coin trace sets its direction. E4 → D4 deposits two Coins in the west pan, and D4 → E4 deposits two in the east pan. Either opening removes the same pair and leaves the same pieces after the fall. A rectangle or square with Coin corners can feed either or both pans under the shared scoring rules. The pans keep independent counters and each caps at its own quota.
 
 The opening Cup square C4–F7 links the two pans for two moves. Clear A6 → B6, then aim A4 → B4 to deposit two Coins in each pan on the last linked move.
 
 | Reference approach | Result |
 |---|---|
-| E4 → D4, then build toward the west pan | West receives the first deposit. Both pans are paid in 3 moves. |
-| D4 → E4, then build toward the east pan | East receives the first deposit. Both pans are paid in 3 moves. |
-| A2 → A3 spends two Coins without a deposit | Switch to the west opening after the fall. Both pans are paid in 6 moves. |
-| Fill the west pan, then spend the remaining moves without feeding the east | The deal fails at 24 west and 22 east. |
-| Open east and close the C3–H8 Coin square | The square pays 17 Coins into each pan. The C2–H4 rectangle pays the balance on move 3. |
+| E4 → D4, then build toward the west pan | West receives the first deposit. Both pans are paid in 6 moves. |
+| D4 → E4, then build toward the east pan | East receives the first deposit. Both pans are paid in 6 moves. |
+| A2 → A3 spends two Coins without a deposit | Switch to the west opening after the fall. Both pans are paid in 8 moves. |
+| Fill the west pan, then spend the remaining moves without feeding the east | The deal fails at 40 west and 34 east. |
+| Open with the Cup square and use aimed deposits | The first link shares 2 Coins and a later link shares another 2 while both pans still need deposits. Close the C1–F4 square to finish on move 9. |
+| Open east and close the C3–H8 Coin square | The square pays 17 Coins into each pan. The C2–H4 rectangle adds 7 west and 11 east. |
 
 [Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
 ## Level 006 · Market Day
 
-The ferry has crossed. On the far bank, the Fool stops at a baker’s shuttered stall before the market opens. Light the stall lantern at C3 with Wands so the baker can see, fill the water trough at F3 with Cups for the dough, and pay for a loaf by aiming Coins at C6. Each target needs 6 on the 7 × 7 board. Stone walls flank the stall along the lower edge at B7 and F7. The turn limit is 18, with a par of 12.
+The ferry has crossed. On the far bank, the Fool stops at a baker’s shuttered stall before the market opens. Light the stall lantern at C3 with Wands so the baker can see, fill the water trough at F3 with Cups for the dough, and pay for a loaf by aiming Coins at C6. The lantern needs 16 light, the trough needs 23 water, and the pan needs 28 Coins on the 7 × 7 board. Stone walls flank the stall along the lower edge at B7 and F7. The turn limit is 18, with a par of 12.
 
 The lamp brightens, the water rises, and Coins stack in the pan as the player works. On a clear, the shutter opens and a loaf passes across the counter to the Fool.
 
@@ -233,19 +234,19 @@ The lamp brightens, the water rises, and Coins stack in the pan as the player wo
 | E6 → D6 | The Coins make the first payment. A later Cup rectangle feeds the trough. |
 | D2 → E2 | The Cups clear without watering the trough. A Coin rectangle can still deliver the full payment, leaving time to finish the lantern and trough. |
 
-The first two approaches have five-move reference clears with guided refill seed 613. The missed Cup opening clears in four moves. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square that gives the lantern 4 light and links all three targets for three moves. Clear D3 → E3 to bring in Wands, then aim E3 → D3 at the lantern to give each target 2 progress.
+The lantern-first approach clears in 11 moves. The payment-first approach shares two 4-point hits across the three targets and clears in 10. The missed Cup opening also clears in 10 moves. Guided refill uses seed 613. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square that gives the lantern 4 light and links all three targets for three moves. Clear D3 → E3 to bring in Wands, then aim E3 → D3 at the lantern to give each target 2 progress.
 
 [Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
 ## Level 007 · The Fair Split
 
-Market Day unlocks the sluice. The west float at B3 needs 44 water and the east float at E6 needs 50. Bring both floats to their marks on the same move to send water through the shared channel. The 7 × 7 board gives 24 moves with a par of 13. Guided refill uses seed 743 and gives Cups twice the draw weight of each other suit.
+Market Day unlocks the sluice. The west float at B3 needs 50 water and the east float at E6 needs 58. Bring both floats to their marks on the same move to send water through the shared channel. The 7 × 7 board gives 24 moves with a par of 13. Guided refill uses seed 743 and gives Cups twice the draw weight of each other suit.
 
 Build the two water levels with aimed Cup traces and Cup rectangles. A float that fills alone spills and settles one unit below its mark. A Cup rectangle can score for both. The Cup square B3–E6 uses the two floats as corners and links them for two moves. During that link, a Cup trace aimed at either float feeds both.
 
 | Reference approach | What resolves |
 |---|---|
-| B2 → E2 → E6 → B6 → B2, then build a shared rectangle | The opening feeds both floats. The east float spills on move 7 and holds at 49/50 with the west at 31/44. The B3–F7 rectangle raises both to their marks on move 10. |
+| B2 → E2 → E6 → B6 → B2, then build a shared rectangle | The opening feeds both floats. The east float spills on move 10 and holds at 57/58 with the west at 45/50. The B3–E6 square raises both to their marks on move 11. |
 | Build the B3–E6 square and save its link for an aimed pour | The square on move 11 refreshes the link. Clearing B1–E6 leaves one linked move. Aim D2 → C2 → C1 → D1 → E1 → E2 → E3 → E4 → E5 to fill both floats on move 13. |
 | G6 → F6, then work back toward the west float | The east gets the first two units. The B2–E6 rectangle brings both to their marks on move 12. |
 | Continue feeding one float at a time near the marks | Each release spends a move. A float that fills alone settles one unit below its mark. If the final move leaves either float short, the attempt ends and offers a retry. |
@@ -282,19 +283,19 @@ A losing route makes the first pour from the right and spends the remaining move
 
 ## Level 010 · Night Fishing
 
-The full basin from 009 sits on the same pier. The fishing crew have their water and can set out once the harbour lamp at C5 has 6 light and the mooring cord at F5 has 6 cuts. Wands light the lamp and Swords cut the cord through shared aimed strokes and rectangles. The illustration shows the lamp brightening and the line thinning as their counters rise. The boat leaves the pier when both markers are complete.
+The full basin from 009 sits on the same pier. The fishing crew have their water and can set out once the harbour lamp at C5 has 20 light and the mooring cord at F5 has 29 cuts. Wands light the lamp and Swords cut the cord through shared aimed strokes and rectangles. The illustration shows the lamp brightening and the line thinning as their counters rise. The boat leaves the pier when both markers are complete.
 
 Stone walls shape both sides of the 8 × 8 board at A3, H3, A6 and H6. The board has 20 moves and a par of 9. Guided refill gives Wands and Swords twice the weight of Cups or Coins. The two pieces between the markers can serve each goal on successive strokes.
 
-Clear B1 → C1 and B2 → C2, then close the C2–F5 square to light the lamp and link it to the cord. Aim H5 → G5 to add two cuts and top up the lamp on the same move.
+Clear B1 → C1 and B2 → C2, then close the C2–F5 square to light the lamp and link it to the cord. Aim H5 → G5 to add two cuts and feed the lamp. On the last linked turn, aim A8 → B8 → B7 → C7 → C6 to feed five more into both. Two Sword rectangles and a Wand rectangle clear the deal on move 8.
 
 | Approach | Opening decision and payoff | Clear |
 |---|---|---|
-| Light the lamp and reverse direction | Aim E5 → D5 for 2 light. Swords fall from D4 and E4 into the emptied cells. Aim D5 → E5 for 2 cuts. Finish the lamp with a trace and the cord with a rectangle. | 5 moves |
-| Cut from the far side | Aim H5 → G5 for 2 cuts and C7 → C6 for 2 light. Use rectangles to finish the lamp and then the cord. | 5 moves |
-| Recover from a missed spark | Aim D5 → E5 with Wands. The stroke still drops the Sword pair. Cut with that pair and find a longer Wand approach from below. | 8 moves |
+| Light the lamp and reverse direction | Aim E5 → D5 for 2 light. Swords fall from D4 and E4 into the emptied cells. Aim D5 → E5 for 2 cuts. Build the linking square and aim a six-piece Wand trace. A Sword rectangle finishes the cord. | 8 moves |
+| Cut from the far side | Aim H5 → G5 for 2 cuts and C7 → C6 for 2 light. Build around the two fixtures with rectangles. | 9 moves |
+| Recover from a missed spark | Aim D5 → E5 with Wands. The stroke still drops the Sword pair. Cut with that pair and find a longer Wand approach from below. | 9 moves |
 
-A losing route fills the lamp and spends the remaining strokes away from the mooring. At the move limit the crew are still tied to the pier. [Board and refill](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
+A losing route feeds the lamp and spends the remaining strokes away from the mooring. At the move limit the crew are still tied to the pier. [Board and refill](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
 ## Level 011 · The Broken Road
 

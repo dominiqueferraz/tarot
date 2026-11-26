@@ -1,0 +1,58 @@
+# Tarot Squared mechanics
+
+This is the master reference for gameplay rules. Update it whenever a rule is added or changed, including conditions, scoring, turn order, and interactions with existing rules. Board layouts, example routes, and campaign teaching plans live in the companion documents. [Opening deals](opening-deals.md) · [Product requirements](product-requirements.md) · [Campaign atlas](campaign-001-220.md)
+
+## Board and strokes
+
+- **Board.** Each deal sets its own rectangular grid. Ordinary pieces are Wands, Cups, Swords, and Coins. Fixed targets occupy their own cells. Walls and water gaps block strokes.
+- **Trace.** Join at least two pieces of one suit along rows and columns. The path can turn and can visit each piece once. While drawing, backtrack to shorten the path or return to its origin to start again. Release to clear the selected pieces. On the keyboard, use the arrow keys to move, Space to mark cells, Enter to commit, and Escape to cancel.
+- **Aim.** The last segment points at the next cell in that direction. If that cell holds a target that accepts the trace's suit and approach, each traced piece gives it one progress. An unaimed or mismatched trace still clears its pieces and spends a move.
+- **Squares and rectangles.** Close an axis-aligned outline in either direction. The stroke can start at a corner or along a side. Every ordinary corner must match, and at least one corner must hold an ordinary piece. Fixed targets are wild corners for any suit. The sides can cross pieces and targets of any suit. Water and walls must stay off the outline and may remain inside it. A square has equal sides.
+- **Area clear.** A valid closed outline clears all ordinary pieces inside or on it. A qualifying fixed target gains one progress per cleared piece of the corner suit. A target in the interior or along a side between corners gains four extra. Directional targets score from aimed traces.
+- **Invalid strokes.** A gesture that yields neither a legal trace nor a legal shape spends zero moves and leaves the board and its effects in place.
+
+## Targets and links
+
+- **Quotas.** Each target has a scoring suit and a progress limit. Wands light with sparks, Cups pour water or fuel, Swords cut cords, and Coins pay into pans or ring bells. The target defines the suit, so Cups can fuel a lamp. Progress normally stays between moves and caps at the quota. A deal clears when all its goals are satisfied.
+- **Directional targets.** The final segment must point in the direction marked by the target's arrow. A hit from the wrong side still clears the matching pieces. From Behind accepts eastbound Wand hits.
+- **Fading.** On a paid stroke that gives a fading target no progress, subtract its fade amount down to zero. A miss at zero has no loss to show. Lamplighter loses one light on each miss.
+- **Simultaneous fills.** In The Fair Split, both floats must reach quota on the same paid stroke. If a single float reaches its quota, it spills to one below the mark. Both keep partial progress between moves.
+- **Create a link.** A valid square with at least two fixed targets at its corners links those targets across scoring suits. The square scores by the normal area rules. The link lasts one subsequent paid move per linked target. A new link replaces the previous one and starts with its full duration.
+- **Use a link.** Aim a trace that satisfies any member's suit and direction. Every member receives the trace's full progress, capped at its own quota. Area clears score independently. Every paid stroke ages the link, including a miss. The Mooring teaches the square and linked hit. Show the active link and remaining moves.
+- **Author linked deals.** Give eligible sets of fixed markers a reachable linking square and a useful aimed follow-up. Raise their quotas by different amounts so the shared hit advances several goals and the player still has progress to plan. Verify that sharing progress saves a move or completes a target the same route would otherwise leave short. Check alternate approaches within the move budget.
+
+## Gravity and supply
+
+After a paid stroke, settle each column downward. Pieces keep their column and relative vertical order. They pass fixed targets and blocked cells and fill vacancies below them. New pieces enter at the top of their column.
+
+- **Authored arrivals** supply exact pieces for tutorial strokes.
+- **Measured ribbons** supply each column from its own repeating sequence.
+- **Guided refill** uses the deal's seed and suit weights. It scores candidate arrivals for available and buildable shapes, useful pairs, and aimed hits. If a refill would leave no legal stroke, it tries to restore a match or shape with the available supply.
+- **Determinism.** The same opening and choices reproduce the same refill. Tracing, cancellation, and rejected strokes leave the supply untouched.
+
+## The Fool's Leap
+
+In One Impossible Step, the ordinary pour stops at two of six water. The finishing refill prepares the live Cup path and unlocks the deck lesson. Choose Leap from the deck or press L to arm it. Jump straight over one cell to a matching piece during a trace. The jump may cross a blocker or an ordinary piece. The skipped cell contributes no progress. A piece there survives the clear and can move during gravity. The final segment still determines aim.
+
+The loaned Leap is valid only when it can complete the target. A short or misdirected attempt preserves the charge. Ordinary setup strokes remain available, and the finishing refill keeps the example path reachable. A successful Leap spends one move and the attempt's one charge. The first clear awards the Fool card. [Drawbridge rules and reach proof](opening-deals.md#fool-012--one-impossible-step)
+
+## Moves, lives, and progress
+
+- **Turn order.** Commit a valid stroke, apply gains and missed-target fading, resolve any spill, and settle the board. The same stroke can create a link or spend a move of an active link. Evaluate the completed stroke for victory, including on the last move.
+- **Attempt.** Each deal has a move limit and par. Every committed stroke spends one move. A committed move is final, and the board waits between moves. A clear earns three stars at or under par, two through the rounded-up midpoint between par and the move limit, and one thereafter.
+- **Lives.** The campaign shares five lives. Running out of moves without clearing or confirming departure from an unfinished deal spends one life. Each missing life returns after 20 minutes on its own timer, which continues while the app is closed. Play and retry require a life. Retry is offered after a failure and restores the opening board, refill, progress, effects, and move count.
+- **Campaign.** Clear the furthest unlocked deal to open the next one. The first ten clears each grant one fragment of the Fool artwork. Returning to the path brings the next unlocked marker into view. Earlier deals can be replayed. Reset Levels resets campaign and help progress.
+- **Teaching.** The Fool's Step demonstrates the pair, square, rectangle, area scoring, aimed hit, and wild corner. The Mooring teaches links. During a guided lesson, only a stroke that matches the demonstrated move advances the deal. Help reveals rules on relevant moves or boards, plus the Leap lesson when the deck becomes available. Revealed help carries through retries and replays.
+
+## Moving targets
+
+The Landing Light and Across the Weir introduce route-based objectives. A moving target receives progress from a direct aimed trace. Wildcard corners and links are reserved for fixed targets. A shape may pass over the moving marker along a side or enclose it. On a board with moving and fixed targets, two or more eligible fixed corners can still link.
+
+The moving marker occupies one cell. After refill, the active marker attempts one step along its authored route, including after a setup stroke or a miss. On a successful step it swaps with the piece in its destination. Once the deal clears, the marker holds its final position. Terrain, fixed targets, and gates can block the step. Aim uses the position the marker occupies at release. A valid stroke can open a gate before the marker moves. The Fool can Leap once per attempt on these deals, and both have ordinary routes.
+
+- **Drift.** The Landing Light alternates between an exposed and a sheltered berth, with a seeded detour through a nearby eddy. A Leap can reach the sheltered lantern, and repeated ordinary hits can fill it during exposed visits. Reaching the light quota completes the deal at the lantern’s current position.
+- **Circuit.** Across the Weir holds its barrel behind a grate that also shields it from pours. Cutting the cord on a paid stroke releases the barrel into a repeating circuit on that stroke. Leap can cut the cord across the gap. Ordinary setup can open the same gate. Reaching the barrel’s water quota completes the deal at its current position.
+
+The authored deals record the exact routes, gates, and Leap examples. [The Landing Light](opening-deals.md#fool-013--the-landing-light) · [Across the Weir](opening-deals.md#fool-014--across-the-weir)
+
+Earlier lozenges, blessings, powers, and actor experiments are recorded with the archived web playtests. [Archived prototypes](opening-deals.md#replaying-the-archived-prototypes)

@@ -1140,13 +1140,13 @@ void main() {
     expect(find.text(portuguese.mooringObjective), findsOneWidget);
     expect(
       find.bySemanticsLabel(
-        targetSemantics(portuguese, 'C3', portuguese.bowCord, 0, 24),
+        targetSemantics(portuguese, 'C3', portuguese.bowCord, 0, 32),
       ),
       findsOneWidget,
     );
     expect(
       find.bySemanticsLabel(
-        targetSemantics(portuguese, 'E5', portuguese.sternCord, 0, 24),
+        targetSemantics(portuguese, 'E5', portuguese.sternCord, 0, 47),
       ),
       findsOneWidget,
     );
@@ -1200,13 +1200,13 @@ void main() {
     await dragStroke(tester, 'D4 E4', size: marketSize);
     expect(
       find.bySemanticsLabel(
-        targetSemantics(portuguese, 'C4', portuguese.westPan, 0, 24),
+        targetSemantics(portuguese, 'C4', portuguese.westPan, 0, 40),
       ),
       findsOneWidget,
     );
     expect(
       find.bySemanticsLabel(
-        targetSemantics(portuguese, 'F4', portuguese.eastPan, 2, 24),
+        targetSemantics(portuguese, 'F4', portuguese.eastPan, 2, 48),
       ),
       findsOneWidget,
     );
@@ -1257,13 +1257,13 @@ void main() {
       expect(find.text(spanish.marketDayStory), findsOneWidget);
       expect(find.text(spanish.marketDayObjective), findsNothing);
       final counts = <Offset>[];
-      for (final (suit, name, target) in [
-        (Suit.wand, spanish.wands, spanish.marketLamp),
-        (Suit.cup, spanish.cups, spanish.marketInlet),
-        (Suit.coin, spanish.coins, spanish.paymentPan),
+      for (final (suit, name, target, quota) in [
+        (Suit.wand, spanish.wands, spanish.marketLamp, 16),
+        (Suit.cup, spanish.cups, spanish.marketInlet, 23),
+        (Suit.coin, spanish.coins, spanish.paymentPan, 28),
       ]) {
-        final tile = previewTarget(spanish, target, name, 6);
-        final count = find.descendant(of: tile, matching: find.text('6'));
+        final tile = previewTarget(spanish, target, name, quota);
+        final count = find.descendant(of: tile, matching: find.text('$quota'));
         final symbol = find.descendant(
           of: tile,
           matching: find.byWidgetPredicate(
@@ -1283,7 +1283,7 @@ void main() {
       expect(counts.map((count) => count.dy).toSet(), hasLength(1));
       expect(counts[0].dx, lessThan(counts[1].dx));
       expect(counts[1].dx, lessThan(counts[2].dx));
-      expect(find.textContaining(spanish.waterGoal(6)), findsNothing);
+      expect(find.textContaining(spanish.waterGoal(23)), findsNothing);
       await tester.ensureVisible(play);
       await tester.tap(play);
       await tester.pumpAndSettle();
@@ -1335,7 +1335,7 @@ void main() {
             'C3',
             spanish.marketLamp,
             2,
-            6,
+            16,
             suit: spanish.wands,
           ),
         ),
@@ -1348,7 +1348,7 @@ void main() {
             'F3',
             spanish.marketInlet,
             2,
-            6,
+            23,
             suit: spanish.cups,
           ),
         ),
@@ -1361,7 +1361,7 @@ void main() {
             'C6',
             spanish.paymentPan,
             0,
-            6,
+            28,
             suit: spanish.coins,
           ),
         ),
@@ -1373,8 +1373,8 @@ void main() {
       );
       BreadStallPainter painter() =>
           tester.widget<CustomPaint>(stall).painter! as BreadStallPainter;
-      expect(painter().light, closeTo(2 / 6, .01));
-      expect(painter().water, closeTo(2 / 6, .01));
+      expect(painter().light, closeTo(2 / 16, .01));
+      expect(painter().water, closeTo(2 / 23, .01));
       expect(painter().motion, 0);
       for (final (trace, _, _, _) in marketDayReplay.skip(2)) {
         await dragStroke(tester, trace, size: marketDaySize);
@@ -1397,11 +1397,11 @@ void main() {
       );
       expect(find.text(spanish.fairSplitObjective), findsOneWidget);
       expect(
-        previewTarget(spanish, spanish.westFloat, spanish.cups, 44),
+        previewTarget(spanish, spanish.westFloat, spanish.cups, 50),
         findsOneWidget,
       );
       expect(
-        previewTarget(spanish, spanish.eastFloat, spanish.cups, 50),
+        previewTarget(spanish, spanish.eastFloat, spanish.cups, 58),
         findsOneWidget,
       );
       await tester.ensureVisible(play);
@@ -1415,7 +1415,7 @@ void main() {
 
       expect(
         find.bySemanticsLabel(
-          targetSemantics(spanish, 'B3', spanish.westFloat, 0, 44),
+          targetSemantics(spanish, 'B3', spanish.westFloat, 0, 50),
         ),
         findsOneWidget,
       );
@@ -1423,13 +1423,13 @@ void main() {
         await dragStroke(tester, trace, size: fairSplit.size);
         expect(
           tester.widget<Text>(find.byKey(const Key('target-value-B3'))).data,
-          spanish.targetProgress(west, 44),
+          spanish.targetProgress(west, 50),
         );
         expect(
           tester.widget<Text>(find.byKey(const Key('target-value-E6'))).data,
-          spanish.targetProgress(east, 50),
+          spanish.targetProgress(east, 58),
         );
-        if (step == 6) {
+        if (step == 9) {
           expect(find.text(spanish.fillTogetherHint), findsOneWidget);
           expect(find.text(spanish.retry), findsNothing);
         }

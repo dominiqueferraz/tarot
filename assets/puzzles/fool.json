@@ -57,8 +57,8 @@
       "textKey": "mooring",
       "board": [".WSSCO.", "WSSCSSO", "OSLSSWC", "SSWOSSS", "CSSSLSS", ".WSSOS."],
       "targets": [
-        {"cell": "C3", "suit": "S", "quota": 24, "kind": "cord", "label": "bowCord"},
-        {"cell": "E5", "suit": "S", "quota": 24, "kind": "cord", "label": "sternCord"}
+        {"cell": "C3", "suit": "S", "quota": 32, "kind": "cord", "label": "bowCord"},
+        {"cell": "E5", "suit": "S", "quota": 47, "kind": "cord", "label": "sternCord"}
       ],
       "moves": 26,
       "difficulty": "normal",
@@ -75,8 +75,8 @@
       "textKey": "ferrymansFare",
       "board": ["W.OCSC.S", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "WOCWSOOS", "CCSOSOWC", "OWCWSCOO", "SCOCOWWO"],
       "targets": [
-        {"cell": "C4", "suit": "O", "quota": 24, "kind": "pan", "label": "westPan"},
-        {"cell": "F4", "suit": "O", "quota": 24, "kind": "pan", "label": "eastPan"}
+        {"cell": "C4", "suit": "O", "quota": 40, "kind": "pan", "label": "westPan"},
+        {"cell": "F4", "suit": "O", "quota": 48, "kind": "pan", "label": "eastPan"}
       ],
       "moves": 25,
       "difficulty": "normal",
@@ -89,9 +89,9 @@
       "textKey": "marketDay",
       "board": ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCOCSOW", "OWLOOWC", "C.SOO.S"],
       "targets": [
-        {"cell": "C3", "suit": "W", "quota": 6, "kind": "lantern", "label": "marketLamp"},
-        {"cell": "F3", "suit": "C", "quota": 6, "kind": "inlet", "label": "marketInlet"},
-        {"cell": "C6", "suit": "O", "quota": 6, "kind": "pan", "label": "paymentPan"}
+        {"cell": "C3", "suit": "W", "quota": 16, "kind": "lantern", "label": "marketLamp"},
+        {"cell": "F3", "suit": "C", "quota": 23, "kind": "inlet", "label": "marketInlet"},
+        {"cell": "C6", "suit": "O", "quota": 28, "kind": "pan", "label": "paymentPan"}
       ],
       "moves": 18,
       "difficulty": "normal",
@@ -104,8 +104,8 @@
       "textKey": "fairSplit",
       "board": ["WCSOWSO", "SCOSCOW", "OLCSCCS", "CWOOCOW", "SCWSWCO", "OCWSLCC", "WSSCOOS"],
       "targets": [
-        {"cell": "B3", "suit": "C", "quota": 44, "kind": "inlet", "label": "westFloat"},
-        {"cell": "E6", "suit": "C", "quota": 50, "kind": "inlet", "label": "eastFloat"}
+        {"cell": "B3", "suit": "C", "quota": 50, "kind": "inlet", "label": "westFloat"},
+        {"cell": "E6", "suit": "C", "quota": 58, "kind": "inlet", "label": "eastFloat"}
       ],
       "fillTogether": true,
       "moves": 24,
@@ -141,8 +141,8 @@
       "textKey": "nightFishing",
       "board": ["SCCOCWSS", "OCCOOWOO", ".OCOOSC.", "OCOSSWCW", "SCLWWLSS", ".CWSOWS.", "SWWWCCCC", "WWWSSSWO"],
       "targets": [
-        {"cell": "C5", "suit": "W", "quota": 6, "label": "harbourLamp"},
-        {"cell": "F5", "suit": "S", "quota": 6, "label": "mooringCord"}
+        {"cell": "C5", "suit": "W", "quota": 20, "label": "harbourLamp"},
+        {"cell": "F5", "suit": "S", "quota": 29, "label": "mooringCord"}
       ],
       "moves": 20,
       "difficulty": "normal",

@@ -54,11 +54,14 @@ const marketSize = BoardSize(8, 8);
 const brokenRoadReplay = [('A5 B5 C5 C6 D6 E6 E5', 7), ('C6 D6 E6 E5', 11)];
 
 const nightFishingReplay = [
-  ('E5 D5', 2, 0),
-  ('D5 E5', 2, 2),
-  ('H5 G5', 2, 4),
-  ('B8 C8 C7 C6', 6, 4),
-  ('D2 G2 G6 D6 D2', 6, 6),
+  ('B1 C1', 0, 0),
+  ('B2 C2', 0, 0),
+  ('C2 F2 F5 C5 C2', 5, 0),
+  ('H5 G5', 7, 2),
+  ('A8 B8 B7 C7 C6', 12, 7),
+  ('D2 F2 F8 D8 D2', 12, 19),
+  ('D2 G2 G6 D6 D2', 12, 29),
+  ('C1 G1 G5 C5 C1', 20, 29),
 ];
 
 const partnerReplay = [
@@ -128,22 +131,30 @@ const _fromBehindRecovery = [
 const westFareReplay = [
   ('E4 D4', 2, 0),
   ('A3 H3 H7 A7 A3', 21, 19),
-  ('C4 G4 G6 C6 C4', 24, 24),
+  ('C4 G4 G6 C6 C4', 27, 29),
+  ('C1 F1 F4 C4 C1', 32, 34),
+  ('E3 H3 H8 E8 E3', 32, 45),
+  ('A2 H2 H7 A7 A2', 40, 48),
 ];
 
 const eastFareReplay = [
   ('D4 E4', 0, 2),
   ('A3 H3 H7 A7 A3', 19, 21),
-  ('C4 G4 G6 C6 C4', 24, 24),
+  ('C4 G4 G6 C6 C4', 25, 31),
+  ('C1 F1 F4 C4 C1', 30, 36),
+  ('E3 H3 H8 E8 E3', 30, 47),
+  ('A2 H2 H7 A7 A2', 40, 48),
 ];
 
 const _fareRecovery = [
   ('A2 A3', 0, 0),
   ('E4 D4', 2, 0),
   ('C3 H3 H8 C8 C3', 19, 17),
-  ('B4 F4 F5 B5 B4', 24, 22),
-  ('A4 C4 C8 A8 A4', 24, 22),
-  ('C1 F1 F4 C4 C1', 24, 24),
+  ('B4 F4 F5 B5 B4', 28, 22),
+  ('E3 F3 F6 E6 E3', 28, 22),
+  ('B2 F2 F5 B5 B2', 40, 34),
+  ('B2 G2 G8 B8 B2', 40, 34),
+  ('C3 G3 G8 C8 C3', 40, 48),
 ];
 
 const guidedRoutes = [
@@ -187,7 +198,8 @@ const dockReplay = [
   ('C1 C2', 7, 7),
   ('G5 F5', 9, 9),
   ('B2 E2 E5 B5 B2', 23, 19),
-  ('C3 F3 F6 C6 C3', 24, 24),
+  ('C3 F3 F6 C6 C3', 32, 33),
+  ('C1 E1 E6 C6 C1', 32, 47),
 ];
 
 List<int> cells(String route, {BoardSize size = openingSize}) =>
@@ -243,9 +255,40 @@ const marketDaySize = BoardSize(7, 7);
 const marketDayReplay = [
   ('E3 D3', 2, 0, 0),
   ('D3 E3', 2, 2, 0),
-  ('C1 E1 E6 C6 C1', 2, 2, 6),
-  ('B1 E1 E6 B6 B1', 6, 2, 6),
-  ('B3 G3 G6 B6 B3', 6, 6, 6),
+  ('C1 E1 E6 C6 C1', 2, 2, 8),
+  ('B1 E1 E6 B6 B1', 13, 2, 8),
+  ('B3 G3 G6 B6 B3', 13, 16, 8),
+  ('B3 F3 F6 B6 B3', 13, 16, 17),
+  ('A2 E2 E6 A6 A2', 13, 16, 28),
+  ('B3 C3 C6 B6 B3', 16, 16, 28),
+  ('D3 F3 F5 D5 D3', 16, 16, 28),
+  ('D1 G1 G6 D6 D1', 16, 16, 28),
+  ('C1 G1 G3 C3 C1', 16, 23, 28),
+];
+
+const _fareLinkedReplay = [
+  'C4 F4 F7 C7 C4',
+  'A6 B6',
+  'A4 B4',
+  'A2 H2 H7 A7 A2',
+  'D2 G2 G6 D6 D2',
+  'C1 F1 F4 C4 C1',
+  'C2 C3',
+  'A2 C2 C7 A7 A2',
+  'C1 F1 F4 C4 C1',
+];
+
+const _marketDayLinkedReplay = [
+  'E6 D6',
+  'D1 G1 G6 D6 D1',
+  'C3 F3 F6 C6 C3',
+  'B1 E1 E6 B6 B1',
+  'D7 E7 E6 D6',
+  'C3 F3 F6 C6 C3',
+  'C3 G3 G6 C6 C3',
+  'C1 F1 F6 C6 C1',
+  'D2 E2 E3 D3',
+  'A2 E2 E6 A6 A2',
 ];
 
 const fairSplitReplay = [
@@ -255,10 +298,11 @@ const fairSplitReplay = [
   ('C3 F3 F6 C6 C3', 25, 36),
   ('C3 E3 E6 C6 C3', 25, 41),
   ('A4 B4 C4 D4 D3 C3', 31, 41),
-  ('C1 E1 E6 C6 C1', 31, 49),
-  ('F1 F2 E2 E3 D3 C3', 37, 49),
-  ('B3 G3 G7 B7 B3', 37, 49),
-  ('B3 F3 F7 B7 B3', 44, 50),
+  ('C1 E1 E6 C6 C1', 31, 50),
+  ('F1 F2 E2 E3 D3 C3', 37, 50),
+  ('B3 G3 G7 B7 B3', 37, 50),
+  ('B3 F3 F7 B7 B3', 45, 57),
+  ('B3 E3 E6 B6 B3', 50, 58),
 ];
 
 const _fairSplitLinkedReplay = [
@@ -490,6 +534,37 @@ void main() {
     }
   });
 
+  test('the five linked deals advance multiple targets and clear at par', () {
+    final replays = {
+      mooring: dockReplay.map((move) => move.$1),
+      ferrymansFare: _fareLinkedReplay,
+      marketDay: _marketDayLinkedReplay,
+      fairSplit: _fairSplitLinkedReplay,
+      nightFishing: nightFishingReplay.map((move) => move.$1),
+    };
+    for (final entry in replays.entries) {
+      final puzzle = entry.key;
+      final deal = PuzzleDeal(puzzle);
+      final quotas = puzzle.targets.values.map((target) => target.quota);
+      expect(quotas.toSet(), hasLength(quotas.length), reason: puzzle.id);
+      var sharedProgress = false;
+      for (final path in entry.value) {
+        final turn = deal.play(cells(path, size: puzzle.size));
+        expect(turn, isNotNull, reason: '${puzzle.id}: $path');
+        if (!turn!.stroke.isRectangle &&
+            turn.stroke.gains.keys.where((cell) {
+                  return deal.progressAt(cell) >
+                      (turn.progressBefore[cell] ?? 0);
+                }).length >=
+                2) {
+          sharedProgress = true;
+        }
+      }
+      expect(sharedProgress, isTrue, reason: puzzle.id);
+      expect(deal.stars, 3, reason: puzzle.id);
+    }
+  });
+
   test('The Fair Split recovers from a spill and fills both on one stroke', () {
     final deal = PuzzleDeal(fairSplit);
     final west = fairSplit.size.parseCell('B3');
@@ -503,10 +578,10 @@ void main() {
         [westAmount, eastAmount],
         reason: path,
       );
-      if (deal.moves == 7) {
-        expect(turn!.stroke.gains, {east: 9});
+      if (deal.moves == 10) {
+        expect(turn!.stroke.gains, {west: 8, east: 12});
         expect(deal.spilledCell, east);
-        expect(deal.movesLeft, 17);
+        expect(deal.movesLeft, 14);
         expect(deal.board, isNot(turn.before));
         expect(deal.won, isFalse);
         expect(deal.lost, isFalse);
@@ -641,14 +716,19 @@ void main() {
       expect(marketDay.masked, unorderedEquals(walls));
       for (final replay in [
         marketDayReplay.map((move) => move.$1).toList(),
+        _marketDayLinkedReplay,
         [
-          'E6 D6',
-          'D1 G1 G6 D6 D1',
-          'C3 F3 F6 C6 C3',
+          'D2 E2',
+          'C1 E1 E6 C6 C1',
+          'C3 G3 G6 C6 C3',
+          'B1 D1 D6 B6 B1',
+          'B1 F1 F6 B6 B1',
+          'C1 F1 F5 C5 C1',
+          'B3 C3 C6 B6 B3',
           'C3 F3 F6 C6 C3',
           'C3 G3 G6 C6 C3',
+          'E4 E5 F5 F4',
         ],
-        ['D2 E2', 'C1 E1 E6 C6 C1', 'C3 G3 G6 C6 C3', 'C3 G3 G6 C6 C3'],
       ]) {
         final deal = PuzzleDeal(marketDay);
         for (final route in replay) {
@@ -889,11 +969,25 @@ void main() {
     for (final route in [
       nightFishingReplay,
       const [
+        ('E5 D5', 2, 0),
+        ('D5 E5', 2, 2),
+        ('H5 G5', 2, 4),
+        ('B8 C8 C7 C6', 6, 4),
+        ('D2 G2 G6 D6 D2', 6, 13),
+        ('C2 F2 F5 C5 C2', 14, 13),
+        ('E1 D1 C1 C2 C3 C4', 20, 19),
+        ('D1 F1 F8 D8 D1', 20, 29),
+      ],
+      const [
         ('H5 G5', 0, 2),
         ('C7 C6', 2, 2),
-        ('C2 F2 F5 C5 C2', 6, 2),
-        ('D1 F1 F4 D4 D1', 6, 2),
-        ('D4 F4 F8 D8 D4', 6, 6),
+        ('C2 F2 F5 C5 C2', 7, 2),
+        ('D1 F1 F4 D4 D1', 7, 2),
+        ('D4 F4 F8 D8 D4', 7, 12),
+        ('D6 D5 E5', 7, 15),
+        ('E2 G2 G6 E6 E2', 7, 24),
+        ('C3 G3 G8 C8 C3', 20, 24),
+        ('D3 G3 G8 D8 D3', 20, 29),
       ],
       const [
         ('D5 E5', 0, 0),
@@ -902,8 +996,9 @@ void main() {
         ('D8 C8 B8 B7 C7 C6', 6, 2),
         ('H5 G5', 6, 4),
         ('B4 E4 E8 B8 B4', 6, 4),
-        ('B1 F1 F6 B6 B1', 6, 4),
-        ('B1 G1 G6 B6 B1', 6, 6),
+        ('B1 F1 F6 B6 B1', 20, 4),
+        ('B1 G1 G6 B6 B1', 20, 22),
+        ('A7 B7 C7 C6 D6 D5 E5', 20, 29),
       ],
     ]) {
       final deal = PuzzleDeal(nightFishing);
@@ -911,13 +1006,13 @@ void main() {
         expect(deal.play(cells(path, size: size)), isNotNull, reason: path);
         expect(deal.progressAt(lamp), light, reason: path);
         expect(deal.progressAt(cord), cut, reason: path);
-        expect(deal.won, light == 6 && cut == 6);
+        expect(deal.won, light == 20 && cut == 29);
       }
       expect(deal.won, isTrue);
     }
   });
 
-  test('Night Fishing loses at the move limit with the mooring still tied', () {
+  test('Night Fishing loses at the move limit without feeding the cord', () {
     final deal = PuzzleDeal(nightFishing);
     final size = nightFishing.size;
     for (final trace in ['E5 D5', 'B8 C8 C7 C6']) {
@@ -1640,7 +1735,9 @@ void main() {
     expect(square.stroke.gains, {west: 17, east: 17});
     expect(deal.link, isNull);
     expect(deal.play(cells('C2 H2 H4 C4 C2', size: marketSize)), isNotNull);
-    expect(deal.won, isTrue);
+    expect(deal.progressAt(west), 24);
+    expect(deal.progressAt(east), 30);
+    expect(deal.won, isFalse);
   });
 
   test('a Cup square can link both Coin pans for an aimed deposit', () {
@@ -1663,7 +1760,7 @@ void main() {
     final deal = PuzzleDeal(ferrymansFare);
     final west = marketSize.parseCell('C4');
     final east = marketSize.parseCell('F4');
-    for (final (trace, _, _) in _fareRecovery.take(4)) {
+    for (final (trace, _, _) in _fareRecovery.take(6)) {
       expect(deal.play(cells(trace, size: marketSize)), isNotNull);
     }
     final pairs = [
@@ -1676,8 +1773,8 @@ void main() {
       );
       expect(deal.play(miss), isNotNull);
     }
-    expect(deal.progressAt(west), 24);
-    expect(deal.progressAt(east), 22);
+    expect(deal.progressAt(west), 40);
+    expect(deal.progressAt(east), 34);
     expect(deal.movesLeft, 0);
     expect(deal.lost, isTrue);
   });
