@@ -21,11 +21,16 @@ class PuzzleRefill {
   late final _ribbonCursors = List<int>.filled(_size.columns, 0);
   late final _random = math.Random((puzzle.refill as GuidedRefill).seed);
   BoardSize get _size => puzzle.size;
-  late final _columns = [
+  late final _fixedColumns = _pieceColumns(null);
+
+  List<List<int>> _pieceColumns(int? markerCell) => [
     for (var column = 0; column < _size.columns; column++)
       [
         for (var row = _size.rows - 1; row >= 0; row--)
-          if (puzzle.holdsPiece(row * _size.columns + column))
+          if (puzzle.holdsPiece(
+            row * _size.columns + column,
+            markerCell: markerCell,
+          ))
             row * _size.columns + column,
       ],
   ];
@@ -38,7 +43,8 @@ class PuzzleRefill {
             _size.rowOf(corners[2]) - _size.rowOf(corners[0]),
         scoring: [
           for (final target in puzzle.targets.entries)
-            if (target.value.aimDirection == null &&
+            if (target.key != puzzle.movingMarker?.start &&
+                target.value.aimDirection == null &&
                 _size.coversCell(corners, target.key))
               target.value.suit,
         ],
@@ -51,10 +57,14 @@ class PuzzleRefill {
     required GuideMove? lesson,
     required bool keepPlayable,
     Map<int, Suit> arrivals = const {},
+    int? markerCell,
   }) {
+    final columns = markerCell == null
+        ? _fixedColumns
+        : _pieceColumns(markerCell);
     final next = List<Suit?>.filled(_size.cellCount, null);
     final falls = <Fall>[];
-    for (final (from, to) in _fallPositions(stroke.cleared)) {
+    for (final (from, to) in _fallPositions(columns, stroke.cleared)) {
       final suit = before[from]!;
       next[to] = suit;
       falls.add(
@@ -62,17 +72,20 @@ class PuzzleRefill {
       );
     }
     final vacancies = [
-      for (final column in _columns)
+      for (final column in columns)
         for (final cell in column)
           if (next[cell] == null) cell,
     ];
-    _refill(next, vacancies, falls, lesson, arrivals);
+    _refill(next, vacancies, falls, lesson, arrivals, columns);
     if (keepPlayable) _keepBoardPlayable(next, falls, stroke, arrivals);
     return (board: List.unmodifiable(next), falls: List.unmodifiable(falls));
   }
 
-  Iterable<(int, int)> _fallPositions(Set<int> cleared) sync* {
-    for (final slots in _columns) {
+  Iterable<(int, int)> _fallPositions(
+    List<List<int>> columns,
+    Set<int> cleared,
+  ) sync* {
+    for (final slots in columns) {
       var destination = 0;
       for (final cell in slots) {
         if (!cleared.contains(cell)) yield (cell, slots[destination++]);
@@ -86,11 +99,12 @@ class PuzzleRefill {
     List<Fall> falls,
     GuideMove? lesson,
     Map<int, Suit> overrides,
+    List<List<int>> columns,
   ) {
     final arrivals = List<int>.filled(_size.columns, 0);
     final refill = puzzle.refill;
     if (lesson == null && refill is GuidedRefill) {
-      _guidedFill(next, vacancies, refill.supply, overrides);
+      _guidedFill(next, vacancies, refill.supply, overrides, columns);
     }
     for (final cell in vacancies) {
       final column = _size.columnOf(cell);
@@ -115,6 +129,7 @@ class PuzzleRefill {
     List<int> vacancies,
     List<Suit> supply,
     Map<int, Suit> overrides,
+    List<List<int>> columns,
   ) {
     int? bestScore;
     final candidate = List<Suit?>.of(next);
@@ -123,7 +138,7 @@ class PuzzleRefill {
         final sampled = supply[_random.nextInt(supply.length)];
         candidate[cell] = overrides[cell] ?? sampled;
       }
-      final score = _refillScore(candidate);
+      final score = _refillScore(candidate, columns);
       if (bestScore != null && score <= bestScore) continue;
       bestScore = score;
       for (final cell in vacancies) {
@@ -194,7 +209,7 @@ class PuzzleRefill {
     }
   }
 
-  int _refillScore(List<Suit?> layout) {
+  int _refillScore(List<Suit?> layout, List<List<int>> columns) {
     final rules = puzzle.rules;
     final lowerRow = rules.firstLowerRow(_size);
     final pairs = <(int, int)>[];
@@ -245,7 +260,7 @@ class PuzzleRefill {
     final reachablePartners = <int>{};
     var bestSetup = 0;
     for (final (first, second) in pairs) {
-      final positions = _fallPositions({first, second}).toList();
+      final positions = _fallPositions(columns, {first, second}).toList();
       final projected = List<Suit?>.filled(_size.cellCount, null);
       for (final (from, to) in positions) {
         projected[to] = layout[from];

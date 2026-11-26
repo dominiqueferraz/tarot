@@ -270,7 +270,7 @@ The [deal tests](../test/fool_deal_test.dart) replay all three routes and a loss
 
 The night fishing crew stops at the landing to fill their flasks before going out. Fill the basin at D7 with 30 units of water. Its wide rim and curved sides appear in both the scene and on the board marker. The water spreads inside the rim while the boat waits at the landing.
 
-The 7 × 7 board gives 14 moves and a par of 9. Cups refill through the usual guided supply. Aim Cup traces at the basin or use a Cup rectangle under the shared scoring rules.
+The 7 × 7 board gives 18 moves and a par of 9. Cups refill through the usual guided supply. Aim Cup traces at the basin or use a Cup rectangle under the shared scoring rules.
 
 | Approach | Opening decision and payoff | Clear |
 |---|---|---|
@@ -300,14 +300,14 @@ A losing route fills the lamp and spends the remaining strokes away from the moo
 
 After Night Fishing, water cuts through the road. The bell at E4 needs 11 Coins to call the ferry. Aim Coin traces into the bell or reach it with a Coin rectangle. The bell uses the same scoring rules as the other targets. The next planned deal, [One Impossible Step](#fool-012--one-impossible-step), loans Leap at the drawbridge.
 
-The 6 × 6 board uses repeating ribbons, with a three-move par and a 14-move limit. Water occupies C1–C4 and blocks traces and all parts of a rectangle outline. The bottom two rows connect the banks. The upper illustration shows the ferry approaching when the bell fills.
+The 6 × 6 board uses repeating ribbons, with a three-move par and an 18-move limit. Water occupies C1–C4 and blocks traces and all parts of a rectangle outline. The bottom two rows connect the banks. The upper illustration shows the ferry approaching when the bell fills.
 
 | Approach | Opening decision and payoff | Clear |
 |---|---|---|
 | Trace below the water | Aim A5 → B5 → C5 → C6 → D6 → E6 → E5 north into the bell for 7. The refill gives C6 → D6 → E6 → E5 for the remaining 4. | 2 moves |
 | Recover from a miss | Clear A1 → A2, then aim the seven-Coin trace below the water. Close D1 → E1 → E4 → D4 → D1 to finish. | 3 moves |
 
-In the losing replay, strokes that never reach the bell spend all 14 moves. [Board and refill](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
+In the losing replay, strokes that never reach the bell spend all 18 moves. [Board and refill](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
 
 ## Lozenge playtest routes
 
@@ -340,7 +340,7 @@ An opening Hint on a replay can restart the guide. Once its four steps are finis
 
 ## Fool 012 · One Impossible Step
 
-Fill the drawbridge inlet at E1 with six units of water. The 5 × 5 board has a par of three moves and a limit of ten. The water at E2 and the top-right board edge leave one direction of approach. Every rectangle that touches the inlet would cross E2.
+Fill the drawbridge inlet at E1 with six units of water. The 5 × 5 board has a par of three moves and a limit of 18. The water at E2 and the top-right board edge leave one direction of approach. Every rectangle that touches the inlet would cross E2.
 
 ```
       A B C D E
@@ -398,6 +398,64 @@ I is the fixed inlet and # is a fixed gap. Each column has a short, dry ribbon. 
 **What the original certificate assumed.** The fixed inlet supported the D-column stack and the only other Wand sat two columns away. The two intended traces above teach different uses of Leap. An upward Cup jump spends both Cups and misses the inlet.
 
 **Cardless clear in the archived playtest.** With the listed layout and ribbons in the web build, clear A5 → A6 and then draw the four-Sword lozenge C1 → F4 → D6 → A3 → C1. It surrounds the inlet and feeds it 4, meeting the two-unit quota in two moves without Leap. The current mobile deal uses a first pour and a separate Leap finish.
+
+## Fool 013 · The Landing Light
+
+Light the floating lantern with **17 Wands**. This measured 6 × 6 Hard deal gives **12 moves** and a **par of 7**.
+
+```
+      A B C D E F
+  1   C W W W L C
+  2   O W . W S C
+  3   S . C O # #
+  4   S O S W S O
+  5   O C O C C S
+  6   W S S O O C
+```
+
+The missing plank at C2 and water at B3 are gaps (`.`). E3–F3 are rocks (`#`). The lantern starts in the open at E1 (`L`). E2 is sheltered, and F2 is the end of the eddy. E2 and F2 start with ordinary pieces.
+
+**Drift.** The lantern moves from E1 to E2 after a paid stroke. From E2 it can move back into the open or take one detour through F2 and E2 before returning to E1. The seed sets the detour on the authored deal. Resolve an aimed hit at the position it occupies when the trace ends. Once the lantern reaches 17, it lights and ends the deal at that cell.
+
+**Refill.** The A–F ribbons cycle through `CSO`, `W`, `W`, `W`, `CSO` and `OSC`. The gaps and ribbons keep ordinary shots to at most four Wands per exposed visit. A Leap across C2 reaches the sheltered lantern for five light.
+
+In these replays, **open shot** is B2 → B1 → C1 → D1, **setup** is B1 → C1, and **Leap** is D1 → C1 → B1 → B2 → D2, jumping C2.
+
+| Route | Replay |
+|---|---|
+| Leap in 7 | Open shot, Leap, open shot, three setups, open shot. Finishes at E1. |
+| Save Leap until move 8 | Open shot, setup, open shot, three setups, open shot, Leap. Finishes at E2. |
+| Ordinary in 11 | Open shot, setup, open shot, three setups, open shot, setup, open shot, setup, open shot. Finishes at E1 with one move to spare. |
+| Recover in 9 | Open with A3 → A4, then use Leap, open shot, three setups, open shot, setup, open shot. |
+
+The Fool follows the light from the landing when the lantern is full. The board animates the lantern trading cells with each piece along its route while play continues.
+
+## Fool 014 · Across the Weir
+
+Cut the grate cord with **3 Swords** and fill the drifting barrel with **23 Cups**. This measured 7 × 8 Hard deal gives **13 moves** and a **par of 9**.
+
+```
+      A B C D E F G
+  1   W S O C # C O
+  2   O S . S R # C
+  3   S O W # C C W
+  4   W C O S S W O
+  5   O B C C O C S
+  6   W O C C W S C
+  7   S W C C O O W
+  8   S O C C S W O
+```
+
+R is the fixed cord, B is the barrel, `.` marks the spillway gap, and `#` marks rock. The A–G ribbons are `WSOS`, `WOCS`, `CCOW`, `CCSW`, `COSCO`, `OSCW` and `CWOS`. The grate holds the barrel at B5 and shields it from pours until the cord is cut. The barrel advances on the cutting stroke and follows B5 → C5 → D5 → D6 → C6 → B6 → B5. Filling it completes the level at its current cell.
+
+**The cut.** B1 → B2 → D2 jumps the spillway and cuts all three strands in one move. Clearing E3 → F3 three times prepares a continuous Sword trace D4 → E4 → E3 into the cord. The grate and rocks keep the long-range rectangle from bypassing the setup.
+
+| Route | Replay |
+|---|---|
+| Leap in 9 | Jump B1 → B2 → D2. Then D4 → E4, B4 → B5 → C5 → C6 → C7 → C8 → D8 → D7 → D6, D8 → D7, F3 → E3 → E4 → D4 → C4 → C5, A4 → B4, rectangle B4 → G4 → G8 → B8 → B4, B3 → C3 → C4, G5 → F5 → E5. Finishes at D5. |
+| Ordinary in 13 | Clear E3 → F3 three times and cut with D4 → E4 → E3. Then D6 → D7 → D8 → C8 → C7 → C6, C3 → C4 → B4 → B5 → C5, E4 → D4 → D5, E7 → F7, rectangle C5 → E5 → E6 → C6 → C5, C4 → D4 → D5 → C5, A5 → B5 → B6, rectangle A4 → E4 → E8 → A8 → A4, B7 → C7 → C8 → D8 → D7. Finishes at D6 on the last move. |
+
+Leap buys time to recover if a window is missed. The replay after an early A7 → A8 miss is covered in the [reference tests](../test/fool_deal_test.dart), alongside the standard routes. [Board and refill](../assets/puzzles/fool.json)
 
 ## Earlier finite-board studies (before refill)
 

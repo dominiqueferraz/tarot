@@ -392,88 +392,22 @@ extension _MinimalistPuzzle on _PuzzlePageState {
     ),
   );
 
-  Widget _minimalistSuitPanel(AppLocalizations strings, double size) {
-    final suits = _puzzle.scoringSuits.toList();
-    final mixed = suits.length > 1;
-    final radius = mixed ? size * .28 : 0.0;
-    final positions = suitOffsets(suits.length, radius, start: -math.pi / 2);
-    final symbolSize = size * (mixed ? .42 : .82);
-
-    return _minimalistFrame(
-      SizedBox.square(
-        key: const Key('fool-suit-panel'),
-        dimension: size,
-        child: ColoredBox(
-          color: parchment,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              if (mixed)
-                SizedBox.square(
-                  key: const Key('puzzle-suit-ring'),
-                  dimension: 2 * radius,
-                  child: const DecoratedBox(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      border: Border.fromBorderSide(
-                        BorderSide(
-                          color: mutedInk,
-                          width: 1.25,
-                          strokeAlign: BorderSide.strokeAlignCenter,
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-              for (final (index, suit) in suits.indexed)
-                Transform.translate(
-                  offset: positions[index],
-                  child: Semantics(
-                    key: Key('puzzle-suit-${suit.name}'),
-                    label: suitName(strings, suit),
-                    image: true,
-                    child: SizedBox.square(
-                      dimension: symbolSize,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          if (mixed)
-                            SizedBox.square(
-                              dimension: symbolSize * .72,
-                              child: const DecoratedBox(
-                                decoration: BoxDecoration(
-                                  color: parchment,
-                                  shape: BoxShape.circle,
-                                ),
-                              ),
-                            ),
-                          Positioned.fill(
-                            child: CustomPaint(
-                              painter: SuitPainter(widget.artwork, {suit}),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  Widget _minimalistSuitPanel(AppLocalizations strings, double size) =>
+      _minimalistFrame(
+        ColoredBox(color: parchment, child: _suitPanel(strings, size)),
+      );
 
   Widget _minimalistTargetValue(
     AppLocalizations strings,
     int cell,
-    double pitch,
-  ) {
+    double pitch, {
+    Offset? position,
+  }) {
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
     return Positioned(
-      left: _size.columnOf(cell) * pitch,
-      top: (_size.rowOf(cell) + .73) * pitch,
+      left: (position?.dx ?? _size.columnOf(cell)) * pitch,
+      top: ((position?.dy ?? _size.rowOf(cell)) + .73) * pitch,
       width: pitch,
       child: IgnorePointer(
         child: ExcludeSemantics(

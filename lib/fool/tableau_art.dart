@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' show ClipOp;
 
 import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/widgets.dart';
@@ -14,6 +15,8 @@ part 'help_board_art.dart';
 const _tile = BoardStyle.tileUnits;
 const _water = Color(0xFF528A8D);
 const _waterline = Color(0xFFB6D6C9);
+const _fixtureSuitOffset = Offset(32, 32);
+const _fixtureSuitScale = .46;
 
 void _fitForeground(Canvas canvas, Size size, double left, double right) {
   final sceneWidth = right - left;
@@ -402,6 +405,197 @@ class DrawbridgePainter extends CustomPainter {
       motion != oldDelegate.motion;
 }
 
+class LandingLightPainter extends CustomPainter {
+  const LandingLightPainter({
+    required this.artwork,
+    required this.light,
+    required this.travel,
+    required this.walk,
+  });
+
+  final Artwork artwork;
+  final double light;
+  final double travel;
+  final double walk;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 61, SceneLayout.width, 50, _water);
+      _sceneWaterlines(canvas, const [
+        (32.0, 78.0, 54.0),
+        (115.0, 94.0, 28.0),
+        (275.0, 89.0, 44.0),
+        (379.0, 105.0, 66.0),
+        (494.0, 72.0, 72.0),
+        (530.0, 92.0, 46.0),
+      ]);
+      _polygon(canvas, [0, 91, 185, 84, 260, 91, 226, 110, 0, 110], ink);
+    } else {
+      _fitForeground(canvas, size, 74, 535);
+      _fishingPier(canvas, widthScale: .63);
+    }
+    _polygon(canvas, [
+      282,
+      84,
+      323,
+      66,
+      394,
+      69,
+      418,
+      87,
+      367,
+      99,
+      297,
+      98,
+    ], ink);
+    _polygon(canvas, [
+      295,
+      86,
+      328,
+      72,
+      389,
+      75,
+      401,
+      85,
+      365,
+      94,
+      304,
+      93,
+    ], const Color(0xFF6B6658));
+    const positions = [Offset(477, 75), Offset(430, 84), Offset(501, 94)];
+    final from = travel < 1 ? 0 : 1;
+    final lantern = Offset.lerp(
+      positions[from],
+      positions[from + 1],
+      travel - from,
+    )!;
+    if (walk > 0) {
+      _polygon(canvas, [
+        lantern.dx,
+        lantern.dy,
+        209,
+        86,
+        255,
+        102,
+      ], paleGold.withValues(alpha: .32 * walk));
+    }
+    canvas.drawOval(
+      Rect.fromCenter(center: lantern.translate(0, 12), width: 30, height: 8),
+      Paint()..color = ink,
+    );
+    _lantern(
+      canvas,
+      artwork,
+      lantern,
+      artwork.isMinimalist ? .72 : 1.32,
+      light,
+    );
+    artwork.paint(
+      canvas,
+      Art.fool,
+      origin: Offset(
+        133 + 69 * Curves.easeInOut.transform(walk),
+        artwork.isMinimalist ? 65 : 90,
+      ),
+      scale: artwork.isMinimalist ? .75 : 1.12,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(LandingLightPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      light != oldDelegate.light ||
+      travel != oldDelegate.travel ||
+      walk != oldDelegate.walk;
+}
+
+class WeirPainter extends CustomPainter {
+  const WeirPainter({
+    required this.artwork,
+    required this.cut,
+    required this.water,
+    required this.barrelPosition,
+    required this.settle,
+  });
+
+  final Artwork artwork;
+  final double cut;
+  final double water;
+  final Offset barrelPosition;
+  final double settle;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 55, SceneLayout.width, 55, _water);
+      _sceneWaterlines(canvas, const [
+        (179.0, 67.0, 49.0),
+        (274.0, 58.0, 88.0),
+        (313.0, 96.0, 113.0),
+        (387.0, 74.0, 45.0),
+        (232.0, 102.0, 52.0),
+      ]);
+      _polygon(canvas, [0, 66, 124, 60, 210, 88, 158, 110, 0, 110], ink);
+      _polygon(canvas, [600, 53, 502, 54, 434, 83, 491, 110, 600, 110], ink);
+    } else {
+      _fitForeground(canvas, size, 83, 519);
+      _fishingPier(canvas, widthScale: .43);
+    }
+    artwork.paint(
+      canvas,
+      Art.fool,
+      origin: Offset(132, artwork.isMinimalist ? 57 : 88),
+      scale: artwork.isMinimalist ? .69 : 1.06,
+    );
+    _rect(canvas, 246, 33, 7, 59, ink);
+    _rect(canvas, 270, 33, 7, 59, ink);
+    canvas.save();
+    canvas.translate(249, 39);
+    canvas.rotate(-1.07 * cut);
+    for (final x in [0.0, 7.0, 14.0, 21.0]) {
+      _rect(canvas, x, 0, 3.5, 45, gold);
+    }
+    _rect(canvas, 0, 7, 24, 4, ink);
+    _rect(canvas, 0, 33, 24, 4, ink);
+    canvas.restore();
+
+    final barrel = Offset(
+      150 + barrelPosition.dx * 80,
+      43 + barrelPosition.dy * 7,
+    );
+    _barrel(
+      canvas,
+      barrel.translate(0, settle * 3),
+      artwork.isMinimalist ? .58 : 1.05,
+      water,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(WeirPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      cut != oldDelegate.cut ||
+      water != oldDelegate.water ||
+      barrelPosition != oldDelegate.barrelPosition ||
+      settle != oldDelegate.settle;
+}
+
+void _sceneWaterlines(Canvas canvas, List<(double, double, double)> lines) {
+  final paint = _pen(_waterline, 1.4);
+  for (final (x, y, length) in lines) {
+    canvas.drawLine(Offset(x, y), Offset(x + length, y), paint);
+  }
+}
+
 class BrokenRoadPainter extends CustomPainter {
   const BrokenRoadPainter({
     required this.artwork,
@@ -728,7 +922,9 @@ class NightFishingPainter extends CustomPainter {
       oldDelegate.sail != sail;
 }
 
-void _fishingPier(Canvas canvas) {
+void _fishingPier(Canvas canvas, {double widthScale = 1}) {
+  canvas.save();
+  canvas.scale(widthScale, 1);
   const feet = [90.0, 167.0, 273.0, 365.0];
   for (final x in feet) {
     canvas.drawLine(Offset(x, 86), Offset(x, 106), _pen(ink, 5));
@@ -761,6 +957,7 @@ void _fishingPier(Canvas canvas) {
   ]) {
     canvas.drawLine(left, right, _pen(const Color(0xFF715338), 1.6));
   }
+  canvas.restore();
 }
 
 class MillPainter extends CustomPainter {
@@ -1429,6 +1626,8 @@ class TableauPainter extends CustomPainter {
     this.devicePixelRatio = 1,
     this.turn,
     this.link,
+    this.markerPosition,
+    this.markerCell,
     this.turnProgress = 1,
     this.fadeProgress = 1,
     this.fadedCells = const [],
@@ -1448,6 +1647,8 @@ class TableauPainter extends CustomPainter {
   final double devicePixelRatio;
   final Turn? turn;
   final TargetLink? link;
+  final Offset? markerPosition;
+  final int? markerCell;
   final double turnProgress;
   final double fadeProgress;
   final Iterable<int> fadedCells;
@@ -1461,6 +1662,11 @@ class TableauPainter extends CustomPainter {
     (_size.columnOf(cell) + .5) * _tile,
     (_size.rowOf(cell) + .5) * _tile,
   );
+
+  Offset _fixtureCenter(int cell) =>
+      cell == puzzle.movingMarker?.start && markerPosition != null
+      ? (markerPosition! + const Offset(.5, .5)) * _tile
+      : _center(cell);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1479,7 +1685,7 @@ class TableauPainter extends CustomPainter {
       final center = _center(cell);
       final gap = Rect.fromCenter(center: center, width: _tile, height: _tile);
       pieceBounds.addRect(gap);
-      if (puzzle.scene.hasWaterGaps) {
+      if (puzzle.isWaterGap(cell)) {
         canvas.drawRect(gap, Paint()..color = blue);
         canvas.drawLine(
           center.translate(-30, -16),
@@ -1509,7 +1715,8 @@ class TableauPainter extends CustomPainter {
       _paintFall(canvas, activeTurn);
     }
     for (final entry in puzzle.targets.entries) {
-      final center = _center(entry.key);
+      final drifting = entry.key == puzzle.movingMarker?.start;
+      final center = _fixtureCenter(entry.key);
       _paintFixture(
         canvas,
         artwork,
@@ -1518,12 +1725,24 @@ class TableauPainter extends CustomPainter {
         progress[entry.key]!,
         marked: puzzle.fillTogether,
       );
+      final marker = puzzle.movingMarker;
+      if (drifting && marker is MarkerCircuit && progress[marker.gate]! < 1) {
+        final rail = _pen(
+          ink.withValues(alpha: 1 - progress[marker.gate]!),
+          3.5,
+        );
+        final foot = center.translate(0, 14);
+        for (final x in [-21.0, 0.0, 21.0]) {
+          canvas.drawLine(foot.translate(x, 0), foot.translate(x, -23), rail);
+        }
+        canvas.drawLine(foot.translate(-21, -4), foot.translate(21, -4), rail);
+      }
       if (puzzle.scoringSuits.length > 1) {
         artwork.paint(
           canvas,
           _suitArt(entry.value.suit),
-          origin: center - const Offset(32, 32),
-          scale: .46,
+          origin: center - _fixtureSuitOffset,
+          scale: _fixtureSuitScale,
         );
       }
     }
@@ -1596,7 +1815,7 @@ class TableauPainter extends CustomPainter {
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final column = _size.columnOf(cell);
       final row = _size.rowOf(cell);
-      fill.color = puzzle.targets.containsKey(cell)
+      fill.color = puzzle.hasFixedTarget(cell)
           ? const Color(0xFFEACD94)
           : (row + column).isEven
           ? const Color(0xFFFCF3DF)
@@ -1655,6 +1874,20 @@ class TableauPainter extends CustomPainter {
     final points = link.cells
         .map((cell) => _center(cell) - const Offset(0, 7))
         .toList();
+    canvas.save();
+    if (puzzle.scoringSuits.length > 1) {
+      const badgeSize = 60 * _fixtureSuitScale;
+      for (final cell in puzzle.targets.keys) {
+        canvas.clipRect(
+          Rect.fromCenter(
+            center: _fixtureCenter(cell) - _fixtureSuitOffset,
+            width: badgeSize,
+            height: badgeSize,
+          ).inflate(1.5),
+          clipOp: ClipOp.difference,
+        );
+      }
+    }
     final ring = _pen(color, 3 + flash * 2);
     for (final point in points) {
       canvas.drawCircle(point, 29, ring);
@@ -1676,6 +1909,7 @@ class TableauPainter extends CustomPainter {
       canvas.drawPath(bolt, _pen(paper, 7));
       canvas.drawPath(bolt, _pen(color, 3 + flash * 2));
     }
+    canvas.restore();
   }
 
   void _paintFall(Canvas canvas, Turn turn) {
@@ -1716,7 +1950,10 @@ class TableauPainter extends CustomPainter {
         if (turn.stroke.suit == Suit.cup) {
           artwork.paint(
             canvas,
-            puzzle.targets[aim]!.kind == TargetKind.lantern
+            (puzzle.targets[aim] ??
+                            puzzle.targets[turn.stroke.gains.keys.first])!
+                        .kind ==
+                    TargetKind.lantern
                 ? Art.oilDrop
                 : Art.waterDrop,
             origin: point,
@@ -1731,13 +1968,28 @@ class TableauPainter extends CustomPainter {
       }
       return;
     }
-    final t = (turnProgress - release) / (1 - release);
+    final source = turn.markerBefore;
+    final destination = markerCell;
+    final swapped =
+        source != null && destination != null && source != destination;
+    final fallEnd = swapped ? BoardMotion.markerSwapStart : 1.0;
+    final t = ((turnProgress - release) / (fallEnd - release)).clamp(0.0, 1.0);
     final eased = 1 - math.pow(1 - t, 2).toDouble();
+    final swapProgress = swapped
+        ? const Interval(
+            BoardMotion.markerSwapStart,
+            1,
+            curve: Curves.easeInOut,
+          ).transform(turnProgress)
+        : 0.0;
     for (final tile in turn.falls) {
-      final point = Offset(
+      var point = Offset(
         (tile.column + .5) * _tile,
         (tile.fromRow + (tile.toRow - tile.fromRow) * eased + .5) * _tile,
       );
+      if (swapped && _size.cellAt(tile.column, tile.toRow) == destination) {
+        point = Offset.lerp(point, _center(source), swapProgress)!;
+      }
       _paintPiece(canvas, tile.suit, point);
     }
   }
@@ -1937,6 +2189,8 @@ void _paintFixture(
       _scalePan(canvas, center, amount);
     case TargetKind.bell:
       _bell(canvas, center, rung: amount >= 1);
+    case TargetKind.barrel:
+      _barrel(canvas, center, 1, amount);
   }
   final aim = target.aimDirection;
   if (aim != null) {
@@ -2062,6 +2316,33 @@ void _lantern(
     13,
   ], paleGold);
   canvas.drawLine(const Offset(0, -8), const Offset(0, 14), _pen(ink, 2));
+  canvas.restore();
+}
+
+void _barrel(Canvas canvas, Offset center, double scale, double water) {
+  canvas.save();
+  canvas.translate(center.dx, center.dy);
+  canvas.scale(scale);
+  final shell = RRect.fromRectAndRadius(
+    const Rect.fromLTWH(-23, -19, 46, 38),
+    const Radius.circular(10),
+  );
+  canvas.drawRRect(shell, Paint()..color = gold);
+  canvas.save();
+  canvas.clipRRect(shell);
+  _rect(canvas, -23, 18 - water * 36, 46, water * 36, _water);
+  for (final x in [-8.0, 8.0]) {
+    canvas.drawLine(
+      Offset(x, -20),
+      Offset(x, 20),
+      _pen(ink.withValues(alpha: .38), 2),
+    );
+  }
+  canvas.restore();
+  canvas.drawRRect(shell, _pen(ink, 3));
+  for (final y in [-11.0, 11.0]) {
+    canvas.drawLine(Offset(-21, y), Offset(21, y), _pen(ink, 3));
+  }
   canvas.restore();
 }
 

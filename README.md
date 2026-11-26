@@ -42,7 +42,7 @@ bin/flutter devices
 - On iOS, run `bin/flutter run --flavor 'Tarot Squared' -d <device-id>` to select the app's Xcode scheme.
 - On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/flutter build apk --debug`. Android release signing is pending.
 
-On iOS, run `bin/test integration_test/first_deal_test.dart --flavor 'Tarot Squared' -d <device-id>` to replay all twelve deals and verify language settings, progress, life storage and offline refill. On Android, run `bin/test integration_test/first_deal_test.dart -d <device-id>`.
+On iOS, run `bin/test integration_test/first_deal_test.dart --flavor 'Tarot Squared' -d <device-id>` to replay all fourteen deals and verify language settings, progress, life storage and offline refill. On Android, run `bin/test integration_test/first_deal_test.dart -d <device-id>`.
 
 ## Archive for iOS
 

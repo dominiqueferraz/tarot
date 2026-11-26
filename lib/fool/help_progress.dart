@@ -97,7 +97,7 @@ class HelpProgress {
             (board.rowOf(path[0]) - board.rowOf(path[2])).abs())
           HelpMechanic.rectangle,
         if (stroke.gains.isNotEmpty) HelpMechanic.areaScoring,
-        if (path.any(puzzle.targets.containsKey)) HelpMechanic.wildCorners,
+        if (path.any(puzzle.hasFixedTarget)) HelpMechanic.wildCorners,
         if (stroke.linkedTargets.isNotEmpty) HelpMechanic.links,
       } else ...{
         if (stroke.gains.isNotEmpty) HelpMechanic.aim,

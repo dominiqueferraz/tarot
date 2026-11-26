@@ -5,6 +5,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/stroke.dart';
+import 'package:tarot_squared/fool/stroke_checker.dart';
 
 final catalog = PuzzleCatalog.parse(
   File(PuzzleCatalog.assetPath).readAsStringSync(),
@@ -21,6 +22,28 @@ final keepMeAPartner = catalog.puzzles[8];
 final nightFishing = catalog.puzzles[9];
 final brokenRoad = catalog.puzzles[10];
 final drawbridge = catalog.puzzles[11];
+final landingLight = catalog.puzzles[12];
+final acrossTheWeir = catalog.puzzles[13];
+const weirLeap = 'B1 B2 D2';
+const weirLeapReplay = [
+  ('D4 E4', 0),
+  ('B4 B5 C5 C6 C7 C8 D8 D7 D6', 9),
+  ('D8 D7', 11),
+  ('F3 E3 E4 D4 C4 C5', 17),
+  ('A4 B4', 17),
+  ('B4 G4 G8 B8 B4', 17),
+  ('B3 C3 C4', 20),
+  ('G5 F5 E5', 23),
+];
+const landingLightOpening = 'B2 B1 C1 D1';
+const landingLightLeap = 'D1 C1 B1 B2 D2';
+const landingLightLeapReplay = [
+  landingLightOpening,
+  'B1 C1',
+  'B1 C1',
+  'B1 C1',
+  landingLightOpening,
+];
 const drawbridgeLeap = 'A2 A1 B1 D1';
 const openingSize = BoardSize(6, 6);
 const lampSize = BoardSize(5, 6);
@@ -826,6 +849,13 @@ void main() {
     for (final trace in route) {
       expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
     }
+    while (!deal.finished) {
+      final miss = [
+        for (var cell = 0; cell < size.cellCount; cell++)
+          for (final next in size.neighbours(cell)) ?deal.inspect([cell, next]),
+      ].firstWhere((stroke) => stroke.gains.isEmpty);
+      expect(deal.play(miss.path), isNotNull);
+    }
     expect(deal.progressAt(size.parseCell('D7')), 2);
     expect(deal.movesLeft, 0);
     expect(deal.lost, isTrue);
@@ -1075,8 +1105,9 @@ void main() {
     final data = jsonDecode(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ) as Map<String, Object?>;
-    final definition =
-        (data['puzzles'] as List<Object?>).last as Map<String, Object?>;
+    final definition = (data['puzzles'] as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .singleWhere((puzzle) => puzzle['id'] == '012');
     definition['board'] = [
       for (final row in (definition['board'] as List<Object?>).cast<String>())
         row.replaceAll('C', 'O'),
@@ -1113,8 +1144,15 @@ void main() {
     expect(catalog.next(keepMeAPartner), nightFishing);
     expect(catalog.next(nightFishing), brokenRoad);
     expect(catalog.next(brokenRoad), drawbridge);
-    expect(catalog.next(drawbridge), isNull);
-    expect(catalog.progressAfter(drawbridge), 'cleared:012');
+    expect(catalog.next(drawbridge), landingLight);
+    expect(catalog.next(landingLight), acrossTheWeir);
+    expect(catalog.next(acrossTheWeir), isNull);
+    expect(catalog.progressAfter(drawbridge), '013');
+    expect(catalog.progressAfter(landingLight), '014');
+    expect(catalog.progressAfter(acrossTheWeir), 'cleared:014');
+    expect(catalog.unlockedIndex('cleared:013'), 13);
+    expect(catalog.unlockedIndex('cleared:012'), 12);
+    expect(catalog.unlockedIndex('013'), 12);
     expect(catalog.unlockedIndex('cleared:011'), 11);
     expect(catalog.unlockedIndex('002'), 1);
     expect(catalog.unlockedIndex('003'), 2);
@@ -1136,11 +1174,15 @@ void main() {
       18,
       24,
       18,
-      14,
+      18,
       20,
-      14,
-      10,
+      18,
+      18,
+      12,
+      13,
     ]);
+    expect(landingLight.difficulty, PuzzleDifficulty.hard);
+    expect(acrossTheWeir.difficulty, PuzzleDifficulty.hard);
     expect(
       catalog.puzzles.map((puzzle) => (puzzle.size.columns, puzzle.size.rows)),
       [
@@ -1156,6 +1198,8 @@ void main() {
         (8, 8),
         (6, 6),
         (5, 5),
+        (6, 6),
+        (7, 8),
       ],
     );
     expect(catalog.unlockedIndex('missing'), 0);
@@ -1175,6 +1219,270 @@ void main() {
         }
       }
     }
+  });
+
+  test('The Landing Light uses Leap to finish at par in the open', () {
+    final deal = PuzzleDeal(landingLight);
+    final size = landingLight.size;
+    final open = size.parseCell('E1');
+    final shelter = size.parseCell('E2');
+    final jump = cells(landingLightLeap);
+
+    expect(deal.nextMarkerCell, shelter);
+    expect(deal.board[open], isNull);
+    expect(deal.board[shelter], Suit.sword);
+    expect(deal.leapHint, isNull);
+    expect(deal.play(cells(landingLightOpening))!.stroke.gains, {open: 4});
+    expect(deal.markerCell, shelter);
+    expect(deal.board[shelter], isNull);
+    expect(deal.board[open], Suit.sword);
+    expect(deal.leapHint?.path, jump);
+    expect(deal.play(jump), isNull);
+
+    expect(deal.play(jump, leap: true)!.stroke.gains, {open: 5});
+    expect(deal.progressAt(open), 9);
+    expect(deal.markerCell, open);
+    expect(deal.leapAvailable, isFalse);
+    expect(deal.play(jump, leap: true), isNull);
+    for (final trace in landingLightLeapReplay) {
+      expect(deal.won, isFalse);
+      expect(deal.play(cells(trace)), isNotNull, reason: trace);
+    }
+    expect(deal.markerCell, open);
+    expect(deal.progressAt(open), 17);
+    expect(deal.won, isTrue);
+    expect(deal.nextMarkerCell, isNull);
+    expect(deal.moves, landingLight.par);
+    expect(deal.stars, 3);
+  });
+
+  test('the lantern can finish on the first scoring stroke', () {
+    final data = jsonDecode(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ) as Map<String, Object?>;
+    final definition = (data['puzzles'] as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .singleWhere((puzzle) => puzzle['id'] == '013');
+    (definition['target'] as Map<String, Object?>)['quota'] = 4;
+    final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles[12];
+    final deal = PuzzleDeal(puzzle);
+    final start = puzzle.movingMarker!.start;
+    expect(deal.play(cells(landingLightOpening)), isNotNull);
+    expect(deal.won, isTrue);
+    expect(deal.markerCell, start);
+    expect(deal.moves, 1);
+  });
+
+  test('the lantern swaps with the newly refilled piece at its next cell', () {
+    final data = jsonDecode(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ) as Map<String, Object?>;
+    final definition = (data['puzzles'] as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .singleWhere((puzzle) => puzzle['id'] == '013');
+    (definition['board'] as List<Object?>)[1] = 'OW.WSS';
+    final deal = PuzzleDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[12]);
+    final drift = deal.puzzle.movingMarker! as MarkerDrift;
+    final turn = deal.play(cells('E2 F2'))!;
+    expect(turn.stroke.gains, isEmpty);
+    expect(deal.markerCell, drift.shelter);
+    expect(deal.board[drift.start], Suit.cup);
+    expect(deal.board[drift.shelter], isNull);
+    expect(deal.board[drift.eddy], Suit.cup);
+    expect(deal.board.whereType<Suit>(), hasLength(31));
+  });
+
+  test('The Landing Light can finish in shelter or without Leap', () {
+    const approach = [
+      landingLightOpening,
+      'B1 C1',
+      landingLightOpening,
+      'B1 C1',
+      'B1 C1',
+      'B1 C1',
+      landingLightOpening,
+    ];
+    final drift = landingLight.movingMarker! as MarkerDrift;
+    for (final withLeap in [false, true]) {
+      final deal = PuzzleDeal(landingLight);
+      final route = [
+        ...approach,
+        if (withLeap)
+          landingLightLeap
+        else ...[
+          'B1 C1',
+          landingLightOpening,
+          'B1 C1',
+          landingLightOpening,
+        ],
+      ];
+      for (final (index, trace) in route.indexed) {
+        expect(
+          deal.play(cells(trace), leap: trace == landingLightLeap),
+          isNotNull,
+        );
+        if (index == 3) expect(deal.markerCell, drift.eddy);
+        expect(deal.won, index == route.length - 1);
+      }
+      expect(deal.markerCell, withLeap ? drift.shelter : drift.start);
+      expect(deal.progressAt(drift.start), 17);
+      expect(deal.moves, withLeap ? 8 : 11);
+    }
+  });
+
+  test('Leap can recover a missed opening shot at the lantern', () {
+    final deal = PuzzleDeal(landingLight);
+    final start = landingLight.movingMarker!.start;
+    final route = [
+      'A3 A4',
+      landingLightLeap,
+      ...landingLightLeapReplay,
+      'B1 C1',
+      landingLightOpening,
+    ];
+    for (final (index, trace) in route.indexed) {
+      expect(
+        deal.play(cells(trace), leap: trace == landingLightLeap),
+        isNotNull,
+      );
+      expect(deal.won, index == route.length - 1);
+    }
+    expect(deal.progressAt(start), 17);
+    expect(deal.moves, 9);
+  });
+
+  test(
+    'an enclosing rectangle advances the drift without lighting the lantern',
+    () {
+      final data = jsonDecode(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      ) as Map<String, Object?>;
+      final definition = (data['puzzles'] as List<Object?>)
+          .cast<Map<String, Object?>>()
+          .singleWhere((puzzle) => puzzle['id'] == '013');
+      final board = definition['board'] as List<Object?>;
+      board[0] = 'CWWWLW';
+      board[2] = 'S.COCC';
+      board[3] = 'SOSWSW';
+      final deal = PuzzleDeal(
+        PuzzleCatalog.parse(jsonEncode(data)).puzzles[12],
+      );
+      final lantern = deal.puzzle.movingMarker! as MarkerDrift;
+      final turn = deal.play(cells('D1 F1 F4 D4 D1'))!;
+      expect(turn.stroke.isRectangle, isTrue);
+      expect(turn.stroke.gains, isEmpty);
+      expect(deal.markerCell, lantern.shelter);
+      expect(deal.progressAt(lantern.start), 0);
+    },
+  );
+
+  test('Across the Weir finishes at the current cell on the final pour', () {
+    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+    final size = acrossTheWeir.size;
+    List<int> route(String trace) => cells(trace, size: size);
+    final deal = PuzzleDeal(acrossTheWeir);
+    expect(deal.markerCell, circuit.start);
+    expect(deal.nextMarkerCell, isNull);
+    expect(deal.inspect(route('D5 C5'))!.gains, isEmpty);
+    expect(deal.inspect(route(weirLeap)), isNull);
+    expect(deal.leapHint?.path, route(weirLeap));
+    final cut = deal.play(route(weirLeap), leap: true)!;
+    expect(cut.stroke.gains, {circuit.gate: 3});
+    expect(deal.markerCell, size.parseCell('C5'));
+    expect(deal.board[circuit.start], Suit.cup);
+    expect(deal.leapAvailable, isFalse);
+    for (final (trace, water) in weirLeapReplay) {
+      final markerBefore = deal.markerCell;
+      expect(deal.play(route(trace)), isNotNull, reason: trace);
+      expect(deal.progressAt(circuit.start), water);
+      expect(deal.won, water == 23);
+      if (deal.won) expect(deal.markerCell, markerBefore);
+    }
+    expect(deal.markerCell, size.parseCell('D5'));
+    expect(deal.moves, acrossTheWeir.par);
+  });
+
+  test('Across the Weir has a clear without Leap on the final move', () {
+    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+    final size = acrossTheWeir.size;
+    final deal = PuzzleDeal(acrossTheWeir);
+    const route = [
+      'E3 F3',
+      'E3 F3',
+      'E3 F3',
+      'D4 E4 E3',
+      'D6 D7 D8 C8 C7 C6',
+      'C3 C4 B4 B5 C5',
+      'E4 D4 D5',
+      'E7 F7',
+      'C5 E5 E6 C6 C5',
+      'C4 D4 D5 C5',
+      'A5 B5 B6',
+      'A4 E4 E8 A8 A4',
+      'B7 C7 C8 D8 D7',
+    ];
+    for (final (index, trace) in route.indexed) {
+      expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
+      if (index < 3) expect(deal.markerCell, circuit.start);
+      expect(deal.won, index == route.length - 1);
+      expect(deal.lost, isFalse);
+    }
+    expect(deal.markerCell, size.parseCell('D6'));
+    expect(deal.progressAt(circuit.gate), 3);
+    expect(deal.progressAt(circuit.start), 23);
+    expect(deal.moves, acrossTheWeir.limit);
+  });
+
+  test('a square cannot link a fixed target to a vacated marker cell', () {
+    final data = jsonDecode(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ) as Map<String, Object?>;
+    final definition = (data['puzzles'] as List<Object?>)
+        .cast<Map<String, Object?>>()
+        .singleWhere((puzzle) => puzzle['id'] == '014');
+    (definition['board'] as List<Object?>)[1] = 'OSCSL#C';
+    final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles.last;
+    final size = puzzle.size;
+    final deal = PuzzleDeal(puzzle);
+    expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
+    expect(deal.markerCell, size.parseCell('C5'));
+    final board = List<Suit?>.of(deal.board);
+    board[size.parseCell('B2')] = Suit.cup;
+    board[size.parseCell('E5')] = Suit.cup;
+
+    final stroke = StrokeChecker(puzzle).inspect(
+      board,
+      cells('B2 E2 E5 B5 B2', size: size),
+      markerCell: deal.markerCell,
+    );
+    expect(stroke?.isRectangle, isTrue);
+    expect(stroke?.cleared, contains(size.parseCell('B5')));
+    expect(stroke?.linkedTargets, isEmpty);
+    expect(stroke?.gains, isEmpty);
+  });
+
+  test('Leap leaves room to recover a missed first pour at the weir', () {
+    final deal = PuzzleDeal(acrossTheWeir);
+    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+    final size = acrossTheWeir.size;
+    expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
+    expect(deal.play(cells('A7 A8', size: size))?.stroke.gains, isEmpty);
+    expect(deal.markerCell, size.parseCell('D5'));
+    for (final trace in [
+      'B4 B5 C5 C6 C7 D7 D6',
+      'C5 E5 E7 C7 C5',
+      'F5 E5 E6 D6 D7 D8 C8 C7',
+      'C1 D1',
+      'F3 F4 E4 D4 D5 C5',
+      'D7 E7 E8',
+      'B5 C5',
+    ]) {
+      expect(deal.won, isFalse);
+      expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
+    }
+    expect(deal.progressAt(circuit.start), 23);
+    expect(deal.won, isTrue);
+    expect(deal.moves, acrossTheWeir.par);
   });
 
   test('High Water builds the inlet rectangle from visible Cups', () {

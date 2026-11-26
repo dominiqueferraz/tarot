@@ -19,6 +19,8 @@ enum StoryLandscape {
   nightFishing('levels/night-fishing', evening: true),
   brokenRoad('levels/broken-road'),
   drawbridge('levels/one-impossible-step'),
+  landingLight('levels/landing-light', evening: true),
+  acrossTheWeir('levels/across-the-weir'),
   journey('fool-campaign');
 
   const StoryLandscape(this.asset, {this.evening = false});

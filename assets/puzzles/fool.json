@@ -130,7 +130,7 @@
       "textKey": "keepMeAPartner",
       "board": ["OOOWOCO", "OOOCCCC", "WOSSCSW", "SOSCSSW", "OCCCOCC", "OWWWCCC", "CSSLSSS"],
       "target": {"cell": "D7", "suit": "C", "quota": 30, "label": "landingBasin"},
-      "moves": 14,
+      "moves": 18,
       "difficulty": "normal",
       "par": 9,
       "refill": {"type": "guided", "seed": 913, "weights": {"C": 2, "W": 1, "S": 1, "O": 1}}
@@ -155,7 +155,7 @@
       "textKey": "brokenRoad",
       "board": ["SO.COC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "WSOOOC"],
       "target": {"cell": "E4", "suit": "O", "quota": 11, "label": "farBankBell"},
-      "moves": 14,
+      "moves": 18,
       "difficulty": "normal",
       "par": 3,
       "refill": {"type": "ribbons", "columns": ["OWSC", "CWOS", "OSCW", "OSCW", "WOSC", "CSWO"]}
@@ -166,11 +166,38 @@
       "textKey": "drawbridge",
       "board": ["CCCCL", "CWSS.", "OOSWS", "WSSOW", "SWSSO"],
       "target": {"cell": "E1", "suit": "C", "quota": 6, "label": "drawbridgeInlet"},
-      "moves": 10,
+      "moves": 18,
       "difficulty": "normal",
       "par": 3,
       "refill": {"type": "ribbons", "columns": ["C", "C", "C", "C", "SOWC"]},
       "leapFinish": {"target": "E1", "startAt": 2, "path": "A2 A1 B1 D1", "skipSuit": "S"}
+    },
+    {
+      "id": "013",
+      "scene": "landingLight",
+      "textKey": "landingLight",
+      "board": ["CWWWLC", "OW.WSC", "S.CO##", "SOSWSO", "OCOCCS", "WSSOOC"],
+      "target": {"cell": "E1", "suit": "W", "quota": 17, "label": "floatingLantern"},
+      "moves": 12,
+      "difficulty": "hard",
+      "par": 7,
+      "refill": {"type": "ribbons", "columns": ["CSO", "W", "W", "W", "CSO", "OSC"]},
+      "markerDrift": {"start": "E1", "shelter": "E2", "eddy": "F2", "seed": 13, "leapPath": "D1 C1 B1 B2 D2"}
+    },
+    {
+      "id": "014",
+      "scene": "acrossTheWeir",
+      "textKey": "acrossTheWeir",
+      "board": ["WSOC#CO", "OS.SL#C", "SOW#CCW", "WCOSSWO", "OLCCOCS", "WOCCWSC", "SWCCOOW", "SOCCSWO"],
+      "targets": [
+        {"cell": "E2", "suit": "S", "quota": 3, "label": "weirCord"},
+        {"cell": "B5", "suit": "C", "quota": 23, "label": "floatingBarrel"}
+      ],
+      "moves": 13,
+      "difficulty": "hard",
+      "par": 9,
+      "refill": {"type": "ribbons", "columns": ["WSOS", "WOCS", "CCOW", "CCSW", "COSCO", "OSCW", "CWOS"]},
+      "markerCircuit": {"gate": "E2", "cells": "B5 C5 D5 D6 C6 B6", "leapPath": "B1 B2 D2"}
     }
   ]
 }

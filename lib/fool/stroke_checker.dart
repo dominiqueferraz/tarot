@@ -49,6 +49,8 @@ class StrokeChecker {
     List<Suit?> board,
     List<int> path, {
     TargetLink? link,
+    int? markerCell,
+    bool leap = false,
     int? leapOver,
   }) {
     if (path.length < 2 ||
@@ -66,8 +68,9 @@ class StrokeChecker {
       if (board[path[i]] != suit) return null;
       if (_size.neighbours(path[i - 1]).contains(path[i])) continue;
       final gap = _size.jumpOver(path[i - 1], path[i]);
-      if (gap == null ||
-          gap != leapOver ||
+      if (!leap ||
+          gap == null ||
+          (leapOver != null && gap != leapOver) ||
           skipped != null ||
           path.contains(gap)) {
         return null;
@@ -75,11 +78,16 @@ class StrokeChecker {
       skipped = gap;
     }
     final aim = _size.aimOf(path);
-    final targets = !acceptsAim(aim, suit, path[path.length - 2], path.last)
+    final target = aim == markerCell && markerCell != null
+        ? puzzle.movingMarker!.start
+        : aim == puzzle.movingMarker?.start
+        ? null
+        : aim;
+    final targets = !acceptsAim(target, suit, path[path.length - 2], path.last)
         ? const <int>{}
-        : (link?.cells.contains(aim) ?? false)
+        : (link?.cells.contains(target) ?? false)
         ? link!.cells
-        : {aim!};
+        : {target!};
     return Stroke(
       suit,
       List.unmodifiable(path),
@@ -104,7 +112,7 @@ class StrokeChecker {
     for (final cell in corners) {
       final suit = layout[cell];
       if (suit == null) {
-        if (!puzzle.targets.containsKey(cell)) return null;
+        if (!puzzle.hasFixedTarget(cell)) return null;
       } else {
         if (match != null && match != suit) return null;
         match = suit;
@@ -126,7 +134,8 @@ class StrokeChecker {
         puzzle.rules.cornerProgressPerPiece;
     final gains = {
       for (final entry in puzzle.targets.entries)
-        if (entry.value.suit == cornerSuit &&
+        if (entry.key != puzzle.movingMarker?.start &&
+            entry.value.suit == cornerSuit &&
             entry.value.aimDirection == null &&
             _size.coversCell(corners, entry.key))
           entry.key:
@@ -139,7 +148,7 @@ class StrokeChecker {
         (_size.columnOf(a) - _size.columnOf(b)).abs() ==
         (_size.rowOf(a) - _size.rowOf(b)).abs();
     final linkedTargets = square
-        ? corners.where(puzzle.targets.containsKey).toSet()
+        ? corners.where(puzzle.hasFixedTarget).toSet()
         : const <int>{};
     return Stroke(
       cornerSuit,

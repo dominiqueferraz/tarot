@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:ui' show SemanticsAction;
+import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -13,6 +13,7 @@ import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/power_deck.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
@@ -721,7 +722,7 @@ void main() {
     );
     final bell = find.byKey(const Key('target-value-E4'));
     await dragStroke(tester, 'B1 E1 E4 B4 B1');
-    expect(find.bySemanticsLabel(english.movesRemaining(14)), findsOneWidget);
+    expect(find.bySemanticsLabel(english.movesRemaining(18)), findsOneWidget);
     expect(tester.widget<Text>(bell).data, english.targetProgress(0, 11));
     for (final (trace, total) in brokenRoadReplay) {
       await dragStroke(tester, trace);
@@ -828,11 +829,14 @@ void main() {
     );
     expect(find.byKey(const Key('fool-card-fragment-slots')), findsOneWidget);
     expect(find.byKey(const Key('abstract-fool-card')), findsOneWidget);
-    expect(saves, ['cleared:012']);
+    expect(saves, ['013']);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
+    expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+    expect(find.byKey(const Key('phase-preview')), findsNothing);
+    expect(find.byKey(const Key('fool-grid')), findsNothing);
 
     final play = find.text(english.play);
     await tester.tap(find.byKey(const Key('phase-012')));
@@ -854,7 +858,7 @@ void main() {
     await dragStroke(tester, drawbridgeLeap, size: drawbridge.size);
     expect(reward, findsNothing);
     expect(find.text(english.returnToPath), findsOneWidget);
-    expect(saves, ['cleared:012']);
+    expect(saves, ['013']);
   });
 
   testWidgets('shows the Cups suit and a brief, nonnumeric fading cue', (
@@ -1299,12 +1303,12 @@ void main() {
       final box = tester.getRect(panel);
       final ring = tester.getRect(find.byKey(const Key('puzzle-suit-ring')));
       expect(ring.center, box.center);
-      expect(ring.width, closeTo(box.width * .56, .01));
+      expect(ring.width, closeTo(box.width * .64, .01));
       expect(symbols.first.center.dx, closeTo(box.center.dx, .01));
       expect(symbols.first.center.dy, closeTo(ring.top, .01));
       expectEvenOrbit(
         symbols.map((symbol) => symbol.center - box.center).toList(),
-        box.width * .28,
+        box.width * .32,
       );
       final grid = tester.getRect(find.byKey(const Key('fool-grid')));
       expect(tester.getRect(panel).bottom, lessThanOrEqualTo(grid.top));
@@ -1473,10 +1477,93 @@ void main() {
       ];
       expectEvenOrbit(
         symbols.map((symbol) => symbol.center - panel.center).toList(),
-        panel.width * .28,
+        panel.width * .32,
       );
       expect(symbols.first.center.dx, closeTo(panel.center.dx, .01));
       expect(symbols.first.center.dy, closeTo(ring.top, .01));
+    }
+  });
+
+  testWidgets('connectors leave every scoring suit clear', (tester) async {
+    const size = BoardStyle.statusHeight;
+    const pixelsPerPoint = 4;
+    final extent = (size * pixelsPerPoint).ceil();
+    for (final art in [artwork, artwork.minimalist]) {
+      for (var mask = 1; mask < (1 << Suit.values.length); mask++) {
+        final suits = {
+          for (final (index, suit) in Suit.values.indexed)
+            if (mask & (1 << index) != 0) suit,
+        };
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Center(
+              child: ScoringSuits(
+                artwork: art,
+                suits: suits,
+                strings: english,
+                size: size,
+              ),
+            ),
+          ),
+        );
+        final panel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
+        final ring = find.byKey(const Key('puzzle-suit-ring'));
+        final badges = [
+          for (final suit in suits)
+            tester
+                .getRect(find.byKey(Key('puzzle-suit-${suit.name}')))
+                .shift(-panel.topLeft),
+        ];
+        if (suits.length == 1) {
+          expect(ring, findsNothing);
+          continue;
+        }
+        final ringBounds = tester.getRect(ring).shift(-panel.topLeft);
+        final connector = tester.widget<CustomPaint>(ring).painter!;
+        final recorder = PictureRecorder();
+        final canvas = Canvas(recorder)..scale(pixelsPerPoint.toDouble());
+        canvas.translate(ringBounds.left, ringBounds.top);
+        connector.paint(canvas, ringBounds.size);
+        final picture = recorder.endRecording();
+        final pixels = await tester.runAsync(() async {
+          final image = await picture.toImage(extent, extent);
+          final data = await image.toByteData(format: ImageByteFormat.rawRgba);
+          image.dispose();
+          return data!;
+        });
+        picture.dispose();
+
+        var pointsOnConnector = 0;
+        for (var y = 0; y < extent; y++) {
+          for (var x = 0; x < extent; x++) {
+            if (pixels!.getUint8((y * extent + x) * 4 + 3) == 0) continue;
+            pointsOnConnector++;
+            final point = Offset(
+              (x + .5) / pixelsPerPoint,
+              (y + .5) / pixelsPerPoint,
+            );
+            if (badges.any((badge) => badge.inflate(.5).contains(point))) {
+              fail('Connector overlaps a glyph in $suits at $point');
+            }
+          }
+        }
+        expect(pointsOnConnector, greaterThan(0), reason: '$suits');
+        for (var index = 0; index < badges.length; index++) {
+          final from = badges[index].center - ringBounds.center;
+          final angle = math.atan2(from.dy, from.dx) + math.pi / badges.length;
+          final midpoint =
+              ringBounds.center +
+              Offset(math.cos(angle), math.sin(angle)) * (ringBounds.width / 2);
+          final x = (midpoint.dx * pixelsPerPoint).floor();
+          final y = (midpoint.dy * pixelsPerPoint).floor();
+          expect(
+            pixels!.getUint8((y * extent + x) * 4 + 3),
+            greaterThan(0),
+            reason: 'Connector segment missing between glyphs in $suits',
+          );
+        }
+      }
     }
   });
 

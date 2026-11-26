@@ -90,7 +90,7 @@ void _minimalistMarker(
 extension _MinimalistBoard on TableauPainter {
   void _paintMinimalistGrid(Canvas canvas, double width, double height) {
     for (var cell = 0; cell < _size.cellCount; cell++) {
-      final color = puzzle.targets.containsKey(cell)
+      final color = puzzle.hasFixedTarget(cell)
           ? const Color(0xFFDDCCA3)
           : (_size.rowOf(cell) + _size.columnOf(cell)).isEven
           ? paper

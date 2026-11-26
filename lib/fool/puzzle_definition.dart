@@ -27,9 +27,15 @@ enum PuzzleScene {
   fishingLanding,
   nightFishing,
   brokenRoad,
-  drawbridge;
+  drawbridge,
+  landingLight,
+  acrossTheWeir;
 
-  bool get hasWaterGaps => this == brokenRoad || this == drawbridge;
+  bool get hasWaterGaps =>
+      this == brokenRoad ||
+      this == drawbridge ||
+      this == landingLight ||
+      this == acrossTheWeir;
 }
 
 enum PuzzleTextKey {
@@ -45,9 +51,11 @@ enum PuzzleTextKey {
   nightFishing,
   brokenRoad,
   drawbridge,
+  landingLight,
+  acrossTheWeir,
 }
 
-enum TargetKind { marker, lantern, inlet, cord, pan, bell }
+enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel }
 
 enum TargetLabel {
   trailMarker(TargetKind.marker),
@@ -67,7 +75,10 @@ enum TargetLabel {
   harbourLamp(TargetKind.lantern),
   mooringCord(TargetKind.cord),
   farBankBell(TargetKind.bell),
-  drawbridgeInlet(TargetKind.inlet);
+  drawbridgeInlet(TargetKind.inlet),
+  floatingLantern(TargetKind.lantern),
+  weirCord(TargetKind.cord),
+  floatingBarrel(TargetKind.barrel);
 
   const TargetLabel(this.defaultKind);
 
@@ -348,6 +359,144 @@ class LeapFinish {
   }
 }
 
+sealed class MovingMarker {
+  const MovingMarker(this.start, this.leapPath);
+
+  final int start;
+  final List<int> leapPath;
+
+  static List<int> _readLeapPath(
+    Map<String, Object?> data,
+    BoardSize size,
+    List<String> symbols,
+    Suit suit,
+    int aim,
+  ) {
+    final path = _field<String>(
+      data,
+      'leapPath',
+    ).trim().split(RegExp(r'\s+')).map(size.parseCell).toList();
+    if (path.length < 2 ||
+        path.toSet().length != path.length ||
+        path.any((cell) => symbols[cell] != suit.symbol) ||
+        size.aimOf(path) != aim) {
+      throw const FormatException(
+        'A moving-marker Leap path needs a matching trace and aim.',
+      );
+    }
+    var jumps = 0;
+    for (var i = 1; i < path.length; i++) {
+      if (size.neighbours(path[i - 1]).contains(path[i])) continue;
+      final skipped = size.jumpOver(path[i - 1], path[i]);
+      if (skipped == null || path.contains(skipped)) {
+        throw const FormatException(
+          'A moving-marker Leap path needs a legal jump.',
+        );
+      }
+      jumps++;
+    }
+    if (jumps != 1) {
+      throw const FormatException('A moving-marker Leap path must jump once.');
+    }
+    return List.unmodifiable(path);
+  }
+}
+
+final class MarkerDrift extends MovingMarker {
+  const MarkerDrift._(
+    super.start,
+    super.leapPath,
+    this.shelter,
+    this.eddy,
+    this.seed,
+  );
+
+  final int shelter;
+  final int eddy;
+  final int seed;
+
+  factory MarkerDrift._read(
+    Map<String, Object?> data,
+    BoardSize size,
+    List<String> symbols,
+    Map<int, PuzzleTarget> targets,
+  ) {
+    final start = size.parseCell(_field<String>(data, 'start'));
+    final shelter = size.parseCell(_field<String>(data, 'shelter'));
+    final eddy = size.parseCell(_field<String>(data, 'eddy'));
+    final target = targets[start];
+    if (targets.length != 1 ||
+        target == null ||
+        target.fading != 0 ||
+        shelter == eddy ||
+        !Suit.values.any((suit) => suit.symbol == symbols[shelter]) ||
+        !Suit.values.any((suit) => suit.symbol == symbols[eddy]) ||
+        !size.neighbours(start).contains(shelter) ||
+        !size.neighbours(shelter).contains(eddy)) {
+      throw const FormatException('A drift needs three connected berths.');
+    }
+    return MarkerDrift._(
+      start,
+      MovingMarker._readLeapPath(data, size, symbols, target.suit, shelter),
+      shelter,
+      eddy,
+      _field<int>(data, 'seed'),
+    );
+  }
+}
+
+final class MarkerCircuit extends MovingMarker {
+  const MarkerCircuit._(super.start, super.leapPath, this.gate, this.cells);
+
+  final int gate;
+  final List<int> cells;
+
+  factory MarkerCircuit._read(
+    Map<String, Object?> data,
+    BoardSize size,
+    List<String> symbols,
+    Map<int, PuzzleTarget> targets,
+  ) {
+    final cells = _field<String>(
+      data,
+      'cells',
+    ).trim().split(RegExp(r'\s+')).map(size.parseCell).toList();
+    final start = cells.first;
+    final gate = size.parseCell(_field<String>(data, 'gate'));
+    final cord = targets[gate];
+    if (targets[start]?.suit != Suit.cup ||
+        targets[start]?.fading != 0 ||
+        cord == null ||
+        cord.kind != TargetKind.cord ||
+        cord.fading != 0 ||
+        cells.length < 4 ||
+        cells.toSet().length != cells.length ||
+        cells
+            .skip(1)
+            .any(
+              (cell) =>
+                  !Suit.values.any((suit) => suit.symbol == symbols[cell]),
+            )) {
+      throw const FormatException(
+        'A circuit needs a barrel and cord with a closed route.',
+      );
+    }
+    for (var i = 0; i < cells.length; i++) {
+      if (!size.neighbours(cells[i]).contains(cells[(i + 1) % cells.length])) {
+        throw const FormatException(
+          'Each circuit step must reach an adjacent cell.',
+        );
+      }
+    }
+    return MarkerCircuit._(
+      start,
+      MovingMarker._readLeapPath(data, size, symbols, cord.suit, gate),
+      gate,
+      List.unmodifiable(cells),
+    );
+  }
+}
+
 class PuzzleDefinition {
   const PuzzleDefinition._({
     required this.id,
@@ -357,6 +506,8 @@ class PuzzleDefinition {
     required this.opening,
     required this.targets,
     required this.masked,
+    required this.rocks,
+    required this.movingMarker,
     required this.fillTogether,
     required this.scoringSuits,
     required this.limit,
@@ -375,6 +526,8 @@ class PuzzleDefinition {
   final List<Suit?> opening;
   final Map<int, PuzzleTarget> targets;
   final Set<int> masked;
+  final Set<int> rocks;
+  final MovingMarker? movingMarker;
   final bool fillTogether;
   final Set<Suit> scoringSuits;
   final int limit;
@@ -385,8 +538,15 @@ class PuzzleDefinition {
   final LeapFinish? leapFinish;
   final PuzzleRules rules;
 
-  bool holdsPiece(int cell) =>
-      !targets.containsKey(cell) && !masked.contains(cell);
+  bool hasFixedTarget(int cell) =>
+      targets.containsKey(cell) && cell != movingMarker?.start;
+
+  bool holdsPiece(int cell, {int? markerCell}) =>
+      !masked.contains(cell) &&
+      cell != (markerCell ?? movingMarker?.start) &&
+      !hasFixedTarget(cell);
+
+  bool isWaterGap(int cell) => scene.hasWaterGaps && !rocks.contains(cell);
 
   factory PuzzleDefinition._read(Map<String, Object?> data, PuzzleRules rules) {
     final id = _field<String>(data, 'id');
@@ -459,7 +619,7 @@ class PuzzleDefinition {
     }
     final masked = {
       for (var cell = 0; cell < symbols.length; cell++)
-        if (symbols[cell] == '.') cell,
+        if (symbols[cell] == '.' || symbols[cell] == '#') cell,
     };
     final moveLimit = _boundedInt(data['moves'], 1, 999, 'moves');
     final guide = data['guide'] == null
@@ -486,6 +646,31 @@ class PuzzleDefinition {
         'A Leap finish needs one target and free play.',
       );
     }
+    final drift = data['markerDrift'];
+    final circuit = data['markerCircuit'];
+    final marker = drift != null
+        ? MarkerDrift._read(
+            _object(drift, 'marker drift'),
+            size,
+            symbols,
+            targets,
+          )
+        : circuit == null
+        ? null
+        : MarkerCircuit._read(
+            _object(circuit, 'marker circuit'),
+            size,
+            symbols,
+            targets,
+          );
+    if (marker != null &&
+        (leapFinish != null ||
+            guide.isNotEmpty ||
+            (drift != null && circuit != null))) {
+      throw const FormatException(
+        'A moving marker needs free play and one route.',
+      );
+    }
     return PuzzleDefinition._(
       id: id,
       scene: _named(PuzzleScene.values, scene, (value) => value.name, 'scene'),
@@ -505,6 +690,8 @@ class PuzzleDefinition {
       ]),
       targets: Map.unmodifiable(targets),
       masked: Set.unmodifiable(masked),
+      rocks: Set.unmodifiable(masked.where((cell) => symbols[cell] == '#')),
+      movingMarker: marker,
       fillTogether: fillTogether,
       scoringSuits: Set.unmodifiable(
         targets.values.map((target) => target.suit),

@@ -23,7 +23,7 @@ Design for a player who enjoys spotting a chain on a phone. The first deal shoul
 |---|---|
 | **Two Dots** connects matching neighbours across rows and columns, refills the board, and gives a square a distinctive payoff. [Official play guide](https://dots.helpshift.com/hc/en/3-two-dots/faq/368-how-do-i-play-two-dots/) | Can someone familiar with tracing games close the guided rectangles and feed the marker independently after the hand disappears? |
 | **Into the Breach** shows enemy attacks ahead of time and uses deterministic outcomes during the player's turn. [Subset Games’ design postmortem, with board examples](https://media.gdcvault.com/gdc2019/presentations/Into%20the%20Breach%20Postmortem%20Final.pdf) | On Crab Walk, ask where the crab will stand after a lure and after an ordinary clear. A correct destination with an unexpected cause calls for a clearer on-grid cue. |
-| **Patrick’s Parabox** used fresh testers and watched how their understanding of rules changed over a sequence. [Patrick Traynor’s GDC design notes](https://media.gdcvault.com/gdc2024/Slides/GDC%2Bslide%2Bpresentations/Traynor_Patrick_SystemCentricPuzzle.pdf) | Across Fool 011–013, watch how the player navigates the gap in The Broken Road, what they try with Leap in 012, and whether they use Leap independently to light the landing marker in 013. |
+| **Patrick’s Parabox** used fresh testers and watched how their understanding of rules changed over a sequence. [Patrick Traynor’s GDC design notes](https://media.gdcvault.com/gdc2024/Slides/GDC%2Bslide%2Bpresentations/Traynor_Patrick_SystemCentricPuzzle.pdf) | Across Fool 011–013, watch how the player navigates the gap in The Broken Road, what they try with Leap in 012, and whether they spot the optional Leap shot while the lantern drifts behind the missing plank in 013. |
 | **Railbound** puts harder puzzles on branches. **Hearthstone’s Death Knight prologue** teaches a power before awarding the class and its cards on completion. [Afterburn’s campaign description](https://store.steampowered.com/app/1967510/Railbound/) · [Blizzard’s prologue notes](https://hearthstone.blizzard.com/en-us/news/23882860/25-0-patch-notes) | From a fresh album, skip Fool 015–016, complete 019, and enter the Magician chapter with one Fool card. Replay 012 and restore the save at the award boundary. The same card and next chapter must remain available. |
 
 These comparisons inform the test design. Arcana's first-attempt clear rate, perceived difficulty and willingness to pay require observations from its own players.
@@ -135,17 +135,29 @@ On a phone, the goal, every row, the illustration and the active power must be r
 - **Feedback.** When Lamplighter loses light, briefly dim the lamp and let its glow contract. Show a bubble explaining the loss and clear it when the player starts tracing again. With reduced motion, update the light immediately and show the same bubble. A miss at zero produces no loss and no bubble.
 - **Boards.** In the playtest, 002, R2 and R3 fade by 1. 001 doesn't fade, so the first board stays forgiving.
 
+Vary the scoring suits across the campaign. Use single-suit deals for focused lessons and mix in two-suit objectives so players regularly plan with more than one tool. A mandatory release or signal is a scoring objective and appears alongside the target it enables. Give an encounter room to bring together three or four suits across its phases.
+
 A deal can ask the player to deliver, release, balance, illuminate or restore something. It can ask for a quota of suit actions, or for every piece of one suit, or for every ordinary piece. Show the goal and tracked quantities when the board is dealt. When a guided lesson reveals a target later, show its goal and tracker at the reveal.
 
-**Opening objectives.** Each of the first twelve puzzles uses one or more fixed markers. Name the object, make its goal clear on the board and show what filling, lighting or releasing it does for the scene. Keep Me a Partner fills the landing basin so the night fishing crew has fresh water. Night Fishing lights their lamp and frees the boat from its mooring. In The Broken Road, an aimed Coin trace or Coin rectangle fills the bell marker. Use these same scoring rules for Coin markers through the end of the prologue.
+**Opening objectives.** Each of the first twelve puzzles uses one or more fixed markers. Name the object, make its goal clear on the board and show what filling, lighting or releasing it does for the scene. Keep Me a Partner fills the landing basin so the night fishing crew has fresh water. Night Fishing lights their lamp and frees the boat from its mooring. In The Broken Road, an aimed Coin trace or Coin rectangle fills the bell marker. Fixed Coin targets keep these scoring rules through the prologue.
 
-**New mechanics come from cards.** Build individual deals from shared traces, rectangles, markers, refill and the effects players already know. When a design needs a new rule of play, give it to a card. Introduce it through a loaned or owned card, or through that card's trump on the board.
+**New mechanics require explicit user approval.** Build individual deals from shared traces, rectangles, markers, refill and the effects players already know. Introduce an approved new rule through a loaned or owned card, or through that card's trump on the board.
 
 **Simultaneous fills.** A deal can require two fixtures to reach their quotas on the same paid stroke. Each keeps partial progress. If only one reaches its mark, it spills and settles one unit below the mark as part of that move. Show a brief hint near that fixture when it spills. In The Fair Split, a Cup rectangle can feed both in one stroke, and a Cup square can link them for an aimed pour using the shared linking rules. [Authored deal](opening-deals.md#level-007--the-fair-split)
 
 **Directional fixtures.** A fixture can require the trace's final step to point in a specific direction. Mark the accepted approach with an arrow entering that side of the fixture. A matching trace that aims in from another side still clears its pieces. Rectangles clear normally around the fixture, whose progress comes from correctly aimed traces. From Behind asks for eastbound Wand hits at a west-facing lamp. [Authored deal](opening-deals.md#level-008--from-behind)
 
 For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Use one scoring-suit group at the start of the board’s status rail. Center one scoring suit symbol. When there are multiple suits, place the first symbol at the top and space the others evenly around a visible ring. Give each symbol an accessible name. Mark each target on mixed-suit boards with the suit that earns its progress, including targets that match other suits as wildcard corners.
+
+### Moving markers
+
+Fool 013 introduces a floating lantern that moves on its own. Fool 014 uses the same turn order for a barrel held by a tied grate. Later Fool deals apply it to other floating objects. Resolve aimed hits at the marker's current position, clear and refill the ordinary cells, then let each active marker attempt one step when play continues. On a successful step, swap the marker with the piece in the destination cell. That piece moves into the marker's old cell and becomes available for the next stroke. Setup strokes and misses advance the turn too.
+
+Give moving markers authored movement that fits the object and its surroundings. Use a seeded choice where a route can branch. The marker itself occupies one cell. Other cells hold ordinary pieces, and the board shows movement through the swap animation. Terrain, closed gates and other markers can stop a step. A correctly aimed Sword trace can cut a gate's cord before the marker attempts the step. The closed grate in 014 also shields the barrel from pours.
+
+A moving objective reaches completion at quota, wherever it is. Once all objectives are complete, keep the final board position through the win. Provide recurring ordinary shot windows and a shorter Leap route on Fool 013 and 014. Verify both routes against the authored board and refill, and leave enough time to recover from a missed window when using Leap. Use at most one required jump per attempt in the Fool, including across both phases of an encounter.
+
+In the prologue, moving markers earn progress from direct aimed traces. The occupied marker cell can lie along a rectangle's edge but supplies no matching corner. Ordinary pieces can score through fixed goals, clear a setup, or be displaced by a moving marker. Show the scoring suit and progress on the board and through accessibility labels. [The Landing Light layout](opening-deals.md#fool-013--the-landing-light)
 
 ### Every board refills
 
@@ -157,7 +169,7 @@ What gives a board its character is how its ribbons are written. The two ends of
 |---|---|---|
 | Contents | Every suit, in generous amounts | Limited stock shared by several useful actions. A target suit may run out. |
 | Placement | Even across columns | Deliberate: a run with no Wands in one column, a key arrival in another |
-| Moves | Par about 15, limit about 25 | Par about 15 with less slack. The same 10-move minimum applies. |
+| Moves | Par about 15, with 18–26 moves on Normal | Par about 15 with less slack. Keep the 18–26 range on Normal. |
 | Feel | Rhythm: many satisfying strokes building toward a quota | Choosing which use of a scarce piece to commit to |
 
 **Rules for every board**
@@ -304,7 +316,7 @@ Show the value or rank that a stroke will produce while the player traces. Keep 
 
 The Major Arcana span three volumes, one per act, in deck order. The Fool is a prologue planned at nineteen boards. Volume 1 covers chapters I–VII, Volume 2 VIII–XIV, and Volume 3 XV–XXI, which completes the album at about level 525. A chapter runs about twenty boards in Volume 1, about 24 in Volume 2 and about 28 in Volume 3. The extra boards are reprises, combinations and layered Hard boards, which the growing pool of concepts can supply. [Design notes](design-notes.md#design-space) sets out the cadence and the shape of a chapter's second movement. A chapter introduces one player power. It teaches that power either through an environmental rule or through the card's trump piece on the board. The rule or trump makes a situation worth reasoning about; the card in hand lets the player intervene where and when they choose. A chapter's boards should change *what decision the player makes*, not merely move the starting pieces around.
 
-**The Fool has its own sequence.** Boards 001–011 are cardless. Each phase from 001 through 010 awards one fragment of the Fool’s journey illustration on its first clear. In the win dialog, group the awarded fragment and its message in a box above the stars. Add the fragment to the journey. Board 012 lends Leap and awards the abstract Fool card on a clear, with the completed journey behind it. Board 013 tests independent use, 015–016 are optional, and 019 closes the free prologue with a two-phase encounter. Keep these dependencies when opening boards in parallel. For later chapters, identify a brief by chapter and local slot until the atlas receives final release numbers.
+**The Fool has its own sequence.** Boards 001–011 are cardless. Each phase from 001 through 010 awards one fragment of the Fool’s journey illustration on its first clear. In the win dialog, group the awarded fragment and its message in a box above the stars. Add the fragment to the journey. Board 012 lends Leap and awards the abstract Fool card on a clear, with the completed journey behind it. Boards 013 and 014 are Hard deals with shorter Leap routes and tighter clears by ordinary traces. Boards 015–016 are optional. Board 019 closes the free prologue with a two-phase encounter that carries a single Leap charge through its checkpoint. Over the main route the Fool goes from finding his own way to preparing a crossing for another traveller. The last scene places him at the table with the four suit tools in the Magician’s pose and leads to *Wet Ink*. Keep these dependencies when opening boards in parallel. For later chapters, identify a brief by chapter and local slot until the atlas receives final release numbers.
 
 | Chapters I–XXI · local slots | Hand, unlock and intent |
 |---|---|
@@ -334,7 +346,7 @@ A card has one charge per attempt unless an encounter explicitly says otherwise.
 
 | Act | Chapters | Job |
 |---|---|---|
-| The Fool (prologue) | 0 | The four suit tools, gravity, gaps and Leap, with one fixture per suit |
+| The Fool (prologue) | 0 | The four suit tools, gravity, gaps, Leap and moving markers |
 | I · The tools | I–VII | Choosing what a piece does: suit changes, folds, values and feeding, chambers, ordered events. Boards stay static until the Chariot's cart closes the act. |
 | II · The countdowns | VIII–XIV | Moving things that all follow one actor grammar, and the elemental dignities. The light, support, identity and water systems deepen. |
 | III · The world answers | XV–XXI | Every system returns under stress, leading to a finale that recombines them |
@@ -362,15 +374,15 @@ Use Normal, Hard and Super Hard as player-facing predictions, judged against eve
 
 More colours, hidden refills, bigger boards and very low move limits do not, on their own, earn a higher rating.
 
-**Move limits and stars.** Every board shows a move limit. Every level starts with **at least 10 moves**. The same minimum applies to any encounter phase with its own move limit. Set the clear limit by replaying the approaches the board invites, including a recovery on the main route. Set par separately as an optional efficiency target that has been achieved on the same deal. The difference between them is the slack. **Board length.** Most boards aim for a par of **about 15 moves** and a limit of **about 25**. Tune quotas, fading fixtures and supply together to support a full board's worth of decisions. Use the ranges below as authoring defaults.
+**Move limits and stars.** Every board shows a move limit. **Normal puzzles start with 18–26 moves**, including Normal encounter phases with their own limit. Hard and Super Hard puzzles and phases can use limits outside that range, with a minimum of 10 moves. Set the clear limit by replaying the approaches the board invites, including a recovery on the main route. Set par separately as an optional efficiency target that has been achieved on the same deal. The difference between them is the slack. **Board length.** Most boards aim for a par of **about 15 moves** and a limit of **about 25**. Tune quotas, fading fixtures and supply together to support a full board's worth of decisions. Use the ranges below as authoring defaults.
 
 | Tier | Typical par | Limit |
 |---|---|---|
-| Normal | About 15 | About 25 |
+| Normal | About 15 | 18–26 |
 | Hard | 15–18 | Par + 5 to 7 |
 | Super Hard | 18–20 | Par + 3 to 5, never above 25 |
 
-- **Exactly 10 moves is a rare exception.** Reserve it for a named training level with a focused lesson or a particularly demanding Hard or Super Hard challenge. Record why that limit serves the specific board in the atlas. Verify its intended clears, a plausible weak move and its losing line on the authored layout before accepting the limit. A training level must leave room to practise the lesson and recover from a plausible mistake.
+- **Exactly 10 moves is a rare exception.** Reserve it for a particularly demanding Hard or Super Hard challenge. Record why that limit serves the specific board in the atlas. Verify its intended clears, a plausible weak move and its losing line on the authored layout before accepting the limit. A training level must leave room to practise the lesson and recover from a plausible mistake.
 - **Archived web playtest.** All eight archived deals have reproducible clears at their recorded seeds. Automated checks exercise rules, falls and authored routes. Use human play to judge time to the first useful trace, recovery in lower rows, variety of approaches and how often players intentionally build a lozenge. Pay particular attention to The Mooring, The Ferryman's Fare and Twin Wreath. [Run the archived checks](opening-deals.md#replaying-the-archived-prototypes)
 
 - **Stars.** Any clear earns one star. A clear within par plus half the slack (rounded up) earns two. A clear at or under par earns three. A clear under par also earns a distinct mark, so a shorter line rewards the player instead of exposing a defect.

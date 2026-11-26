@@ -56,6 +56,7 @@ abstract final class BoardMotion {
   static const guideStep = .33;
   static const guidePause = 1.05;
   static const releaseFraction = .22;
+  static const markerSwapStart = .7;
   static const fadeCueFraction = .60;
 }
 

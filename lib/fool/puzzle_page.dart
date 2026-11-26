@@ -106,7 +106,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _fallMotion.stop();
         _settled();
       }
-      _animateGuide(_demonstration ?? _deal.demonstration ?? _deal.leapHint);
+      _animateGuide(_demonstration ?? _currentGuide);
     }
   }
 
@@ -161,6 +161,44 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _puzzle.targets[cell]!.quota;
   }
 
+  Stroke? get _currentGuide =>
+      _deal.demonstration ??
+      (_puzzle.movingMarker == null || _leapArmed ? _deal.leapHint : null);
+
+  double get _driftMotion => _turn == null
+      ? 1
+      : const Interval(
+          BoardMotion.markerSwapStart,
+          1,
+          curve: Curves.easeInOut,
+        ).transform(_fallMotion.value);
+
+  Offset _cellPosition(int cell) =>
+      Offset(_size.columnOf(cell).toDouble(), _size.rowOf(cell).toDouble());
+
+  Offset? get _markerPosition {
+    final current = _deal.markerCell;
+    if (current == null) return null;
+    return Offset.lerp(
+      _cellPosition(_turn?.markerBefore ?? current),
+      _cellPosition(current),
+      _driftMotion,
+    );
+  }
+
+  double get _lanternTravel {
+    final drift = _puzzle.movingMarker;
+    if (drift is! MarkerDrift) return 0;
+    double berth(int? cell) => cell == drift.eddy
+        ? 2
+        : cell == drift.shelter
+        ? 1
+        : 0;
+    final end = berth(_deal.markerCell);
+    final start = berth(_turn?.markerBefore ?? _deal.markerCell);
+    return start + (end - start) * _driftMotion;
+  }
+
   double _guideCycle(Stroke clue) =>
       BoardMotion.guidePause + BoardMotion.guideStep * (clue.path.length - 1);
 
@@ -194,7 +232,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     }
     setState(() {
       _turn = null;
-      _animateGuide(_deal.demonstration ?? _deal.leapHint);
+      _animateGuide(_currentGuide);
       if (_deal.won && _animatesClear && !_reducedMotion) {
         _sceneMotion.forward(from: 0);
       }
@@ -314,7 +352,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   void _visit(int cell) {
-    if (_leapArmed && _path.isNotEmpty && cell == _deal.leapGap) return;
+    if (_leapArmed && _path.isNotEmpty && _deal.skipsOnInput(cell)) return;
     if (_path.isEmpty) {
       _path = [cell];
     } else if (_path.last == cell) {
@@ -429,7 +467,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       );
       if (_leapArmed &&
           neighbour != null &&
-          neighbour == _deal.leapGap &&
+          _deal.skipsOnInput(neighbour) &&
           _puzzle.masked.contains(neighbour)) {
         neighbour = _size.cellAt(
           _size.columnOf(cell) + 2 * dx,
@@ -678,7 +716,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   void _toggleLeap() {
     if (!_acceptsInput || !_deal.leapAvailable || _path.isNotEmpty) return;
-    setState(() => _leapArmed = !_leapArmed);
+    setState(() {
+      _leapArmed = !_leapArmed;
+      if (_puzzle.movingMarker != null) _animateGuide(_currentGuide);
+    });
   }
 
   void _showHelp() {
@@ -953,6 +994,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         PuzzleScene.fishingLanding => 'fishing-landing-scene',
         PuzzleScene.nightFishing => 'night-fishing-scene',
         PuzzleScene.brokenRoad => 'broken-road-scene',
+        PuzzleScene.landingLight => 'landing-light-scene',
+        PuzzleScene.acrossTheWeir => 'weir-scene',
         final scene => '${scene.name}-scene',
       }),
       width: width,
@@ -966,6 +1009,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             for (final cell in _puzzle.targets.keys) cell: _sceneProgress(cell),
           },
           motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
+          lanternTravel: _lanternTravel,
+          markerPosition: _markerPosition,
         ),
       ),
     );
@@ -1016,8 +1061,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       puzzle: _puzzle,
                       progress: {
                         for (final cell in _puzzle.targets.keys)
-                          cell: _fixtureProgress(cell),
+                          cell: _puzzle.movingMarker != null
+                              ? _sceneProgress(cell)
+                              : _fixtureProgress(cell),
                       },
+                      markerPosition: _markerPosition,
+                      markerCell: _deal.markerCell,
                       fadeProgress: _fadeProgress,
                       fadedCells: _deal.faded.keys,
                       path: _path,
@@ -1039,12 +1088,25 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             ),
           ),
           for (final cell in _puzzle.targets.keys)
-            _targetValue(strings, cell, pitch),
+            if (cell == _puzzle.movingMarker?.start)
+              AnimatedBuilder(
+                animation: _fallMotion,
+                builder: (context, child) => _targetValue(
+                  strings,
+                  cell,
+                  pitch,
+                  position: _markerPosition,
+                ),
+              )
+            else
+              _targetValue(strings, cell, pitch),
           if (guide?.skippedCell != null && _path.isEmpty)
             Positioned.fill(
               child: GuideHint(
                 pitch: pitch,
-                placement: _puzzle.leapFinish!.hint,
+                placement:
+                    _puzzle.leapFinish?.hint ??
+                    _targetHintPlacement(guide!.skippedCell!),
                 explanation: _leapArmed
                     ? strings.leapArmedHint(suitName(strings, guide!.suit))
                     : strings.leapHint(suitName(strings, guide!.suit)),
@@ -1077,82 +1139,27 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _suitPanel(AppLocalizations strings, double size) {
-    final suits = _puzzle.scoringSuits.toList();
-    final mixed = suits.length > 1;
-    final radius = mixed ? size * .28 : 0.0;
-    final positions = suitOffsets(suits.length, radius, start: -math.pi / 2);
-    final symbolSize = size * (mixed ? .42 : .82);
+  Widget _suitPanel(AppLocalizations strings, double size) => ScoringSuits(
+    artwork: widget.artwork,
+    suits: _puzzle.scoringSuits,
+    strings: strings,
+    size: size,
+  );
 
-    return SizedBox.square(
-      key: const Key('fool-suit-panel'),
-      dimension: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          if (mixed)
-            SizedBox.square(
-              key: const Key('puzzle-suit-ring'),
-              dimension: 2 * radius,
-              child: const DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  border: Border.fromBorderSide(
-                    BorderSide(
-                      color: mutedInk,
-                      width: 1.25,
-                      strokeAlign: BorderSide.strokeAlignCenter,
-                    ),
-                  ),
-                ),
-              ),
-            ),
-          for (final (index, suit) in suits.indexed)
-            Transform.translate(
-              offset: positions[index],
-              child: Semantics(
-                key: Key('puzzle-suit-${suit.name}'),
-                label: suitName(strings, suit),
-                image: true,
-                child: SizedBox.square(
-                  dimension: symbolSize,
-                  child: Stack(
-                    alignment: Alignment.center,
-                    children: [
-                      if (mixed)
-                        SizedBox.square(
-                          dimension: symbolSize * .72,
-                          child: const DecoratedBox(
-                            decoration: BoxDecoration(
-                              color: Color(0xFFFAF0D9),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                        ),
-                      Positioned.fill(
-                        child: CustomPaint(
-                          painter: SuitPainter(widget.artwork, {suit}),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-        ],
-      ),
-    );
-  }
-
-  Widget _targetValue(AppLocalizations strings, int cell, double pitch) {
+  Widget _targetValue(
+    AppLocalizations strings,
+    int cell,
+    double pitch, {
+    Offset? position,
+  }) {
     if (widget.artwork.isMinimalist) {
-      return _minimalistTargetValue(strings, cell, pitch);
+      return _minimalistTargetValue(strings, cell, pitch, position: position);
     }
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
     return Positioned(
-      left: _size.columnOf(cell) * pitch,
-      top: (_size.rowOf(cell) + .73) * pitch,
+      left: (position?.dx ?? _size.columnOf(cell)) * pitch,
+      top: ((position?.dy ?? _size.rowOf(cell)) + .73) * pitch,
       width: pitch,
       child: IgnorePointer(
         child: ExcludeSemantics(
@@ -1196,15 +1203,15 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   Widget _accessibilityGrid(AppLocalizations strings, double pitch) {
+    final visibleBoard = _turn?.markerBefore == null
+        ? _deal.board
+        : _turn!.before;
     final labels = {
       Suit.wand: strings.wand,
       Suit.cup: strings.cup,
       Suit.sword: strings.sword,
       Suit.coin: strings.coin,
     };
-    final blockerLabel = _puzzle.scene.hasWaterGaps
-        ? strings.roadGap
-        : strings.wall;
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -1224,8 +1231,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
               label: strings.labelWithDetail(
                 _size.cellLabel(cell),
                 blocked
-                    ? blockerLabel
-                    : labels[_deal.board[cell]] ?? _targetLabel(strings, cell),
+                    ? (_puzzle.isWaterGap(cell)
+                          ? strings.roadGap
+                          : strings.wall)
+                    : labels[visibleBoard[cell]] ?? _targetLabel(strings, cell),
               ),
               selected: blocked ? null : _path.contains(cell),
               onTap: _acceptsInput && !blocked ? () => _markCell(cell) : null,
@@ -1244,10 +1253,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   String _targetLabel(AppLocalizations strings, int cell) {
-    final target = _puzzle.targets[cell]!;
+    final markerCell = _turn?.markerBefore ?? _deal.markerCell;
+    final key = cell == markerCell ? _puzzle.movingMarker!.start : cell;
+    final target = _puzzle.targets[key]!;
     final label = strings.namedTargetProgress(
       targetName(strings, target.label),
-      strings.targetProgress(_displayProgress(cell), target.quota),
+      strings.targetProgress(_displayProgress(key), target.quota),
     );
     final loss = _turn == null ? _deal.faded[cell] : null;
     return [

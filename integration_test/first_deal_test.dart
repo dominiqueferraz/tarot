@@ -26,6 +26,9 @@ import '../test/fool_deal_test.dart'
         highWaterSize,
         lampReplay,
         lampSize,
+        landingLightLeap,
+        landingLightLeapReplay,
+        landingLightOpening,
         marketDayReplay,
         marketDaySize,
         marketSize,
@@ -33,7 +36,9 @@ import '../test/fool_deal_test.dart'
         nightFishingReplay,
         parReplay,
         partnerReplay,
-        westFareReplay;
+        westFareReplay,
+        weirLeap,
+        weirLeapReplay;
 
 Finder previewTitle(String title) => find.descendant(
   of: find.byKey(const Key('phase-preview')),
@@ -848,7 +853,7 @@ void main() {
     await screenshot(tester, 'tarot-squared-broken-road-opening');
     await dragStroke(tester, 'B1 E1 E4 B4 B1');
     expect(
-      find.bySemanticsLabel(portuguese.movesRemaining(14)),
+      find.bySemanticsLabel(portuguese.movesRemaining(18)),
       findsOneWidget,
     );
     expect(tester.widget<Text>(bell).data, portuguese.targetProgress(0, 11));
@@ -907,4 +912,153 @@ void main() {
     expect(find.byKey(const Key('fool-card-fragment-slots')), findsOneWidget);
     await screenshot(tester, 'tarot-squared-leap-acquired');
   });
+  for (final edition in CardEdition.values) {
+    testWidgets(
+      'moving markers 013: ${edition.name} lights the lantern at its current cell',
+      (tester) async {
+        final catalog = PuzzleCatalog.parse(
+          await rootBundle.loadString(PuzzleCatalog.assetPath),
+        );
+        final saves = <String>[];
+        await tester.pumpWidget(
+          app.TarotSquaredApp(
+            initialCardEdition: edition,
+            initialLanguage: 'en',
+            catalog: catalog,
+            artwork: await Artwork.load(),
+            unlockedPuzzle: 'cleared:012',
+            saveUnlock: (id) async => saves.add(id),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final play = find.text(english.play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+        final phase = find.byKey(const Key('phase-013'));
+        await tester.ensureVisible(phase);
+        await tester.tap(phase);
+        await tester.pumpAndSettle();
+        expect(previewTitle(english.landingLightTitle), findsOneWidget);
+        await tester.ensureVisible(play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+
+        await screenshot(tester, 'tarot-squared-013-${edition.name}');
+        final deck = find.byKey(const Key('open-power-deck'));
+        final marker = find.byKey(const Key('target-value-E1'));
+        expect(
+          find.bySemanticsLabel(english.movesRemaining(12)),
+          findsOneWidget,
+        );
+        expect(deck, findsOneWidget);
+        await dragStroke(tester, landingLightOpening);
+        expect(tester.widget<Text>(marker).data, english.targetProgress(4, 17));
+        expect(
+          find.bySemanticsLabel(
+            targetSemantics(english, 'E2', english.floatingLantern, 4, 17),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.bySemanticsLabel(english.labelWithDetail('E1', english.sword)),
+          findsOneWidget,
+        );
+        await tester.tap(deck);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('arm-leap')));
+        await tester.pumpAndSettle();
+        await dragStroke(tester, landingLightLeap);
+        expect(tester.widget<Text>(marker).data, english.targetProgress(9, 17));
+        expect(deck, findsNothing);
+        expect(saves, isEmpty);
+
+        for (final trace in landingLightLeapReplay) {
+          await dragStroke(tester, trace);
+        }
+        expect(
+          tester.widget<Text>(marker).data,
+          english.targetProgress(17, 17),
+        );
+        expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
+        expect(saves, ['014']);
+        await screenshot(tester, 'tarot-squared-013-${edition.name}-complete');
+        await returnToPathAndOpen(tester, english, '014');
+        expect(previewTitle(english.acrossTheWeirTitle), findsOneWidget);
+      },
+    );
+    testWidgets(
+      'moving markers 014: ${edition.name} cuts the cord and fills the barrel',
+      (tester) async {
+        final catalog = PuzzleCatalog.parse(
+          await rootBundle.loadString(PuzzleCatalog.assetPath),
+        );
+        final saves = <String>[];
+        await tester.pumpWidget(
+          app.TarotSquaredApp(
+            initialCardEdition: edition,
+            initialLanguage: 'en',
+            catalog: catalog,
+            artwork: await Artwork.load(),
+            unlockedPuzzle: 'cleared:013',
+            saveUnlock: (id) async => saves.add(id),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final play = find.text(english.play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+        final phase = find.byKey(const Key('phase-014'));
+        await tester.ensureVisible(phase);
+        await tester.tap(phase);
+        await tester.pumpAndSettle();
+        expect(previewTitle(english.acrossTheWeirTitle), findsOneWidget);
+        await tester.ensureVisible(play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+
+        await screenshot(tester, 'tarot-squared-014-${edition.name}');
+        final size = catalog.puzzles.last.size;
+        final barrel = find.byKey(const Key('target-value-B5'));
+        expect(
+          find.bySemanticsLabel(english.movesRemaining(13)),
+          findsOneWidget,
+        );
+        expect(find.bySemanticsLabel(english.swords), findsOneWidget);
+        expect(find.bySemanticsLabel(english.cups), findsOneWidget);
+        await tester.tap(find.byKey(const Key('open-power-deck')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('arm-leap')));
+        await tester.pumpAndSettle();
+        await dragStroke(tester, weirLeap, size: size);
+        expect(
+          find.bySemanticsLabel(
+            targetSemantics(
+              english,
+              'C5',
+              english.floatingBarrel,
+              0,
+              23,
+              suit: english.cups,
+            ),
+          ),
+          findsOneWidget,
+        );
+        for (final (trace, water) in weirLeapReplay) {
+          await dragStroke(tester, trace, size: size);
+          expect(
+            tester.widget<Text>(barrel).data,
+            english.targetProgress(water, 23),
+          );
+          if (water < 23) expect(saves, isEmpty);
+        }
+        expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
+        expect(saves, ['cleared:014']);
+        await screenshot(tester, 'tarot-squared-014-${edition.name}-complete');
+        await tester.tap(find.text(english.returnToPath));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+        expect(find.byKey(const Key('fool-grid')), findsNothing);
+      },
+    );
+  }
 }
