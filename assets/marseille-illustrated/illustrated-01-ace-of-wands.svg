@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="540" viewBox="0 0 360 540">
+  <rect width="360" height="540" fill="#F7EBCD"/>
+  <path d="M18 332Q112 322 177 351Q268 385 342 348V505H18Z"
+      fill="#E9D4A5" opacity=".44"/>
+      <path d="M18 359Q124 351 211 397Q283 418 342 379"
+      fill="none" stroke="#815135" stroke-width="1.2" opacity=".25"/>
+  <path d="M125 60h44m22 0h44m-110 420h44m22 0h44"
+    fill="none" stroke="#815135" stroke-width="1.15" opacity=".46"/>
+  <g transform="translate(31 60) rotate(0)" fill="#73814D" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g><g transform="translate(329 60) rotate(110)" fill="#73814D" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g><g transform="translate(32 469) rotate(-30)" fill="#73814D" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g><g transform="translate(328 469) rotate(140)" fill="#73814D" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g>
+  <g transform="translate(79 328) rotate(-30)" fill="#8F9763" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g><g transform="translate(249 195) rotate(145)" fill="#8F9763" opacity=".60">
+      <path d="M0 14Q7-2 20-13Q11-1 4 16Z"/>
+      <path d="M5 7Q-7 6-10-5Q2-5 7 4ZM11 0Q17 3 24-2Q18-8 11 0ZM15-4Q9-11 14-17Q20-13 15-4Z"/>
+    </g><g id="pip-1" transform="translate(180 270) rotate(24)"><path d="M-16 -176.0Q0 -185.0 16 -177.0L11.52 178.0Q0 186.0 -11.84 178.0Z" fill="#B9633D" stroke="#563927" stroke-width="2.5"/>
+      <path d="M-5.6 -176.0L-2.88 177.0M5.92 -171.0L1.76 172.0" fill="none" stroke="#F3B96A" stroke-width="1.8" opacity=".70"/>
+      <path d="M-16 -175.0H16M-12.16 173.0H12.16" fill="none" stroke="#755130" stroke-width="6"/>
+      <path d="M-16 -177.0H16M-12.16 171.0H12.16" fill="none" stroke="#D6A149" stroke-width="4"/><path d="M2-109Q19-148 43-153L34-133 6-98Z" fill="#B9633D" stroke="#563927" stroke-width="2.5"/><path d="M-3-115Q-25-122-29-149Q-6-145 0-128Z" fill="#79894D" stroke="#4C6242" stroke-width="2.5"/></g>
+</svg>

@@ -9,18 +9,23 @@ const gold = Color(0xFFCA922F);
 const paleGold = Color(0xFFF6D784);
 const blue = Color(0xFF194D68);
 const rust = Color(0xFF9F4027);
+const traceCopper = Color(0xFFBA592F);
 
 abstract final class BoardStyle {
   static const spacing = 10.0;
   static const frameWidth = 1.4;
   static const outerPadding = 16.0;
   static const maxWidth = 490.0;
+  static const headerWidth = maxWidth + 36;
   static const resultMinHeight = 200.0;
   static const sidebarWidth = 250.0;
   static const sidebarGap = 22.0;
   static const wideBreakpoint = 580.0;
-  static const movesDiameter = 50.0;
+  static const trayInset = 8.0;
+  static const statusHeight = 43.0;
+  static const controlSize = 56.0;
   static const tileUnits = 100.0;
+  static const pieceScale = 1.20;
   static const hitRadius = .42;
   static const hintTail = 7.0;
   static const hintMargin = 4.0;
@@ -34,24 +39,13 @@ abstract final class BoardStyle {
 
 abstract final class CampaignStyle {
   static const maxWidth = 460.0;
-  static const sideInset = 22.0;
-  static const phaseSpacing = 80.0;
-  static const phaseLaneOffset = 9.0;
-  static const lowerMargin = 106.0;
+  static const phaseSpacing = 212.0;
+  static const minimumPhaseSpacing = 115.0;
+  static const phaseSpacingFraction = .305;
+  static const lowerMargin = 160.0;
   static const upperMargin = 110.0;
-  static const trailEndInset = 24.0;
-  static const medallion = 46.0;
-  static const phaseNumberSize = 24.0;
-  static const phaseTapHeight = 48.0;
-  static const lockBadge = 18.0;
-  static const suitBadge = 24.0;
-  static const suitBadgeOverhang = 13.0;
-  static const suitBadgeRadius =
-      (medallion - suitBadge) / 2 + suitBadgeOverhang;
-  static const cardWidthFraction = .21;
-  static const cardMaxWidth = 80.0;
-  static const cardCycle = 4;
-  static const previewAspect = 3.2;
+  static const medallion = 62.0;
+  static const phaseNumberSize = 34.0;
 }
 
 abstract final class BoardMotion {
@@ -84,9 +78,6 @@ abstract final class SceneLayout {
 }
 
 abstract final class SceneLight {
-  static const markerRadius = 10.0;
-  static const markerFullRadius = 21.0;
-  static const markerFootRatio = 32 / 24;
   static const lampScale = .66;
   static const lampFullScale = 1.04;
   static const lampFootOffset = 21.0;

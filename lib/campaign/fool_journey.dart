@@ -3,13 +3,14 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
+import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/power_deck.dart';
+import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../tarot_card_face.dart';
 import '../visuals.dart';
 
-const _journeyArea = Rect.fromLTWH(14, 29, 212, 303);
 const _socket = Color(0xFFE8D6AA);
 const foolFirstReading = '012';
 
@@ -22,35 +23,43 @@ Future<void> showFoolJourney(
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
+  final journeyArt = CardEditionScope.of(context).journeyArt;
   return showDialog<void>(
     context: context,
     builder: (context) => PaperDialog(
       key: Key(acquiring ? 'leap-acquisition' : 'fool-journey'),
       title: leapAcquired ? strings.leapPower : strings.foolChapter,
       titleContent: leapAcquired
-          ? DecoratedBox(
-              key: const Key('leap-title-box'),
-              decoration: BoxDecoration(
-                color: parchment,
-                border: Border.all(color: ink),
-              ),
-              child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 7,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  spacing: 8,
-                  children: [
-                    const LeapSymbol(),
-                    Flexible(
-                      child: Text(strings.leapPower, style: displayType(26)),
+          ? (artwork.isMinimalist
+                ? StoryPaper(
+                    key: const Key('leap-title-box'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 7,
                     ),
-                  ],
-                ),
-              ),
-            )
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      spacing: 8,
+                      children: [
+                        const LeapSymbol(),
+                        Flexible(
+                          child: Text(
+                            strings.leapPower,
+                            style: boardValueType(25),
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                : StoryPlaque(
+                    key: const Key('leap-title-box'),
+                    title: strings.leapPower,
+                    leading: const StoryEmblem(
+                      diameter: 32,
+                      child: LeapSymbol(),
+                    ),
+                    titleSize: 27,
+                  ))
           : null,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -63,16 +72,19 @@ Future<void> showFoolJourney(
                 child: TarotCardFace(
                   key: const Key('abstract-fool-card'),
                   title: strings.foolChapter,
+                  minimalist: artwork.isMinimalist,
                   illustration: TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
                     duration: acquiring && !reducedMotion && earned.isNotEmpty
                         ? const Duration(milliseconds: 1850)
                         : Duration.zero,
-                    child: SvgPicture.asset(
-                      AppAssets.foolCard,
-                      fit: BoxFit.cover,
-                      excludeFromSemantics: true,
-                    ),
+                    child: artwork.isMinimalist
+                        ? SvgPicture.asset(
+                            AppAssets.foolCard,
+                            fit: BoxFit.cover,
+                            excludeFromSemantics: true,
+                          )
+                        : const DisplayCardArt(card: DisplayCard.fool),
                     builder: (context, progress, face) {
                       final assembly = (progress / .68).clamp(0.0, 1.0);
                       final reveal = Curves.easeInOut.transform(
@@ -84,13 +96,14 @@ Future<void> showFoolJourney(
                           FittedBox(
                             fit: BoxFit.cover,
                             child: SizedBox.fromSize(
-                              size: _journeyArea.size,
+                              size: foolJourneyArea.size,
                               child: CustomPaint(
                                 key: const Key('fool-card-fragment-slots'),
                                 painter: _FoolJourneyPainter(
                                   artwork,
                                   earned,
                                   assembly,
+                                  journeyArt,
                                 ),
                               ),
                             ),
@@ -115,22 +128,42 @@ Future<void> showFoolJourney(
             ),
           ] else ...[
             AspectRatio(
-              aspectRatio: _journeyArea.size.aspectRatio,
+              aspectRatio: foolJourneyArea.size.aspectRatio,
               child: TweenAnimationBuilder<double>(
                 tween: Tween(begin: 0, end: 1),
                 duration: reducedMotion || earned.isEmpty
                     ? Duration.zero
                     : const Duration(milliseconds: 1050),
                 builder: (context, progress, child) => CustomPaint(
-                  painter: _FoolJourneyPainter(artwork, earned, progress),
+                  painter: _FoolJourneyPainter(
+                    artwork,
+                    earned,
+                    progress,
+                    journeyArt,
+                  ),
                 ),
               ),
             ),
-            Text(
-              strings.foolFragments(earned.length, FoolFragment.values.length),
-              style: labelType,
-              textAlign: TextAlign.center,
-            ),
+            if (artwork.isMinimalist)
+              Text(
+                strings.foolFragments(
+                  earned.length,
+                  FoolFragment.values.length,
+                ),
+                style: labelType,
+                textAlign: TextAlign.center,
+              )
+            else
+              StoryReadout(
+                child: Text(
+                  strings.foolFragments(
+                    earned.length,
+                    FoolFragment.values.length,
+                  ),
+                  style: boardValueType(17),
+                  textAlign: TextAlign.center,
+                ),
+              ),
           ],
         ],
       ),
@@ -139,19 +172,25 @@ Future<void> showFoolJourney(
 }
 
 class _FoolJourneyPainter extends CustomPainter {
-  const _FoolJourneyPainter(this.artwork, this.earned, this.progress);
+  const _FoolJourneyPainter(
+    this.artwork,
+    this.earned,
+    this.progress,
+    this.source,
+  );
 
   final Artwork artwork;
   final Set<FoolFragment> earned;
   final double progress;
+  final Art source;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / _journeyArea.width);
-    canvas.translate(-_journeyArea.left, -_journeyArea.top);
-    canvas.clipRect(_journeyArea);
-    artwork.paint(canvas, Art.foolJourney);
+    canvas.scale(size.width / foolJourneyArea.width);
+    canvas.translate(-foolJourneyArea.left, -foolJourneyArea.top);
+    canvas.clipRect(foolJourneyArea);
+    paintFoolJourney(canvas, artwork, source);
 
     final moving = <(Path, Offset)>[];
     for (final fragment in FoolFragment.values) {
@@ -170,7 +209,7 @@ class _FoolJourneyPainter extends CustomPainter {
       );
       if (owned) {
         final distance = 1 - Curves.easeOutCubic.transform(arrival);
-        final side = path.getBounds().center.dx < _journeyArea.center.dx
+        final side = path.getBounds().center.dx < foolJourneyArea.center.dx
             ? 1
             : -1;
         moving.add((path, Offset(side * 35 * distance, -22 * distance)));
@@ -184,7 +223,7 @@ class _FoolJourneyPainter extends CustomPainter {
         path.shift(const Offset(2, 3)),
         Paint()..color = mutedInk,
       );
-      paintFoolFragment(canvas, artwork, path);
+      paintFoolFragment(canvas, artwork, path, source: source);
       canvas.restore();
     }
     canvas.restore();
@@ -194,5 +233,6 @@ class _FoolJourneyPainter extends CustomPainter {
   bool shouldRepaint(_FoolJourneyPainter oldDelegate) =>
       oldDelegate.artwork != artwork ||
       oldDelegate.earned != earned ||
-      oldDelegate.progress != progress;
+      oldDelegate.progress != progress ||
+      oldDelegate.source != source;
 }

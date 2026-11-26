@@ -1,14 +1,17 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'dialogs.dart';
+import 'display_card.dart';
+import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
 import 'visuals.dart';
 
 class LivesIndicator extends StatelessWidget {
-  const LivesIndicator({required this.lives, super.key});
+  const LivesIndicator({required this.lives, this.onPath = false, super.key});
 
   final LifePool lives;
+  final bool onPath;
 
   void _showDetails(BuildContext context, AppLocalizations strings) {
     showDialog<void>(
@@ -20,7 +23,7 @@ class LivesIndicator extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           spacing: 8,
           children: [
-            LifeStatus(lives: lives),
+            LifeStatus(lives: lives, inDialog: true),
             Text(strings.livesExplanation),
           ],
         ),
@@ -35,11 +38,11 @@ class LivesIndicator extends StatelessWidget {
       onPressed: () => _showDetails(context, strings),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 5),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 128),
-        child: LifeStatus(lives: lives, compact: true),
+        child: LifeStatus(lives: lives, compact: true, onPath: onPath),
       ),
     );
   }
@@ -50,12 +53,16 @@ class LifeStatus extends StatelessWidget {
     required this.lives,
     this.compact = false,
     this.showDepletedLabel = false,
+    this.onPath = false,
+    this.inDialog = false,
     super.key,
   });
 
   final LifePool lives;
   final bool compact;
   final bool showDepletedLabel;
+  final bool inDialog;
+  final bool onPath;
 
   String _countdown(AppLocalizations strings, int seconds) {
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
@@ -69,29 +76,38 @@ class LifeStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
+    final illustratedDialog =
+        inDialog && !CardEditionScope.of(context).isAbstract;
     return ListenableBuilder(
       listenable: lives,
       builder: (context, child) {
         final remaining = lives.remaining;
-        return Column(
+        final hearts = Wrap(
+          alignment: WrapAlignment.center,
+          spacing: compact ? 2 : 8,
+          runSpacing: 4,
+          children: [
+            for (var i = 0; i < LifePool.capacity; i++)
+              Icon(
+                i < remaining ? Icons.favorite : Icons.heart_broken,
+                size: compact ? 16 : 26,
+                color: onPath
+                    ? (i < remaining
+                          ? const Color(0xFFFFBA88)
+                          : const Color(0xFF9EB5A1))
+                    : (i < remaining ? rust : mutedInk),
+              ),
+          ],
+        );
+        final status = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Semantics(
               label: strings.livesRemaining(remaining, LifePool.capacity),
               excludeSemantics: true,
-              child: Wrap(
-                alignment: WrapAlignment.center,
-                spacing: compact ? 2 : 8,
-                runSpacing: 4,
-                children: [
-                  for (var i = 0; i < LifePool.capacity; i++)
-                    Icon(
-                      i < remaining ? Icons.favorite : Icons.heart_broken,
-                      size: compact ? 16 : 26,
-                      color: i < remaining ? rust : mutedInk,
-                    ),
-                ],
-              ),
+              child: onPath
+                  ? FittedBox(fit: BoxFit.scaleDown, child: hearts)
+                  : hearts,
             ),
             if (lives.secondsUntilNext case final seconds?)
               Padding(
@@ -99,15 +115,28 @@ class LifeStatus extends StatelessWidget {
                 child: Text(
                   _countdown(strings, seconds),
                   textAlign: TextAlign.center,
-                  style: labelType.copyWith(
-                    fontSize: compact ? 11 : 14,
-                    letterSpacing: 0,
-                    fontFeatures: const [FontFeature.tabularFigures()],
-                  ),
+                  style: onPath
+                      ? boardValueType(12, color: const Color(0xFFF9E3B1))
+                      : illustratedDialog
+                      ? boardValueType(17)
+                      : labelType.copyWith(
+                          fontSize: compact ? 11 : 14,
+                          letterSpacing: 0,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                 ),
               ),
           ],
         );
+        return illustratedDialog
+            ? StoryReadout(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 8,
+                ),
+                child: status,
+              )
+            : status;
       },
     );
   }

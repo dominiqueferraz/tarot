@@ -1,13 +1,76 @@
 import 'dart:math';
 
+import 'package:flutter_svg/flutter_svg.dart';
+
 import 'package:material_ui/material_ui.dart';
 
+import 'artwork.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'tarot_card_face.dart';
-import 'visuals.dart';
+
+enum CardEdition {
+  scenic('scenic', 'scenic'),
+  minimal('minimal', 'illustrated'),
+  abstractDeck('abstract', '');
+
+  const CardEdition(this.id, this.prefix);
+
+  final String id;
+  final String prefix;
+
+  bool get isAbstract => this == abstractDeck;
+
+  static CardEdition? fromId(String? id) => switch (id) {
+    'restrained' => minimal,
+    'minimalist' => abstractDeck,
+    _ => values.where((edition) => edition.id == id).firstOrNull,
+  };
+
+  String label(AppLocalizations strings) => switch (this) {
+    scenic => strings.scenicCards,
+    minimal => strings.minimalCards,
+    abstractDeck => strings.abstractCards,
+  };
+
+  Art get journeyArt => switch (this) {
+    scenic => Art.scenicFoolCard,
+    minimal => Art.minimalFoolCard,
+    abstractDeck => Art.foolJourney,
+  };
+
+  String majorArt(DisplayCard card) {
+    if (isAbstract) {
+      final folder = card == DisplayCard.moon
+          ? 'marseille'
+          : 'marseille-lossless';
+      return 'assets/$folder/${card.file}.webp';
+    }
+    return card == DisplayCard.fool
+        ? journeyArt.path
+        : 'assets/marseille-illustrated/$prefix-${card.file}.webp';
+  }
+}
+
+class CardEditionScope extends InheritedWidget {
+  const CardEditionScope({
+    required this.edition,
+    required super.child,
+    super.key,
+  });
+
+  final CardEdition edition;
+
+  static CardEdition of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<CardEditionScope>()?.edition ??
+      CardEdition.scenic;
+
+  @override
+  bool updateShouldNotify(CardEditionScope oldWidget) =>
+      edition != oldWidget.edition;
+}
 
 enum DisplayCard {
-  fool('00-the-fool'),
+  fool('00-the-fool', ''),
   magician('01-the-magician', 'I'),
   highPriestess('02-the-high-priestess', 'II'),
   empress('03-the-empress', 'III'),
@@ -30,7 +93,7 @@ enum DisplayCard {
   judgement('20-judgement', 'XX'),
   world('21-the-world', 'XXI');
 
-  const DisplayCard(this.file, [this.numeral = '']);
+  const DisplayCard(this.file, this.numeral);
 
   final String file;
   final String numeral;
@@ -59,7 +122,6 @@ enum DisplayCard {
     judgement => strings.judgementCard,
     world => strings.worldCard,
   };
-
   static List<DisplayCard> shuffled({DisplayCard? previousFirst}) {
     final random = Random();
     final cards = values.toList()..shuffle(random);
@@ -74,68 +136,71 @@ enum DisplayCard {
 }
 
 class DisplayCardFace extends StatelessWidget {
-  const DisplayCardFace({required this.card, super.key});
+  const DisplayCardFace({required this.card, this.edition, super.key});
 
   final DisplayCard card;
+  final CardEdition? edition;
 
   @override
   Widget build(BuildContext context) {
-    final title = card.title(AppLocalizations.of(context)!);
-    final moon = card == DisplayCard.moon;
-    final deck = moon ? 'marseille' : 'marseille-lossless';
-    final image = Image.asset(
-      'assets/$deck/${card.file}.webp',
-      fit: BoxFit.fill,
-      filterQuality: FilterQuality.high,
-      excludeFromSemantics: true,
-    );
-    final artwork = moon
-        ? image
-        : Transform.scale(scaleX: 1.08, scaleY: 1.03, child: image);
-    final artworkPaper = moon
-        ? const Color(0xFFF2DCAF)
-        : const Color(0xFFF7E2BB);
+    final style = edition ?? CardEditionScope.of(context);
     return TarotCardFace(
-      title: title,
-      illustration: card.numeral.isEmpty
-          ? artwork
-          : LayoutBuilder(
-              builder: (context, box) => Stack(
-                fit: StackFit.expand,
-                children: [
-                  artwork,
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          artworkPaper,
-                          artworkPaper,
-                          artworkPaper.withValues(alpha: 0),
-                        ],
-                        stops: const [0, .075, .10],
-                      ),
-                    ),
-                  ),
-                  Positioned(
-                    top: box.maxWidth * .055,
-                    left: 0,
-                    right: 0,
-                    child: ExcludeSemantics(
-                      excluding: title != null,
-                      child: Text(
-                        card.numeral,
-                        textAlign: TextAlign.center,
-                        textScaler: TextScaler.noScaling,
-                        style: displayType(box.maxWidth * .085)
-                            .copyWith(fontWeight: FontWeight.w600),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
+      title: card.title(AppLocalizations.of(context)!),
+      numeral: card.numeral,
+      minimalist: style.isAbstract,
+      illustration: CardArtwork(
+        asset: style.majorArt(card),
+        minimalist: style.isAbstract,
+      ),
     );
   }
+}
+
+class DisplayCardArt extends StatelessWidget {
+  const DisplayCardArt({required this.card, this.edition, super.key});
+
+  final DisplayCard card;
+  final CardEdition? edition;
+
+  @override
+  Widget build(BuildContext context) => CardArtwork(
+    asset: (edition ?? CardEditionScope.of(context)).majorArt(card),
+    minimalist: (edition ?? CardEditionScope.of(context)).isAbstract,
+  );
+}
+
+class CardArtwork extends StatelessWidget {
+  const CardArtwork({required this.asset, this.minimalist = false, super.key});
+
+  final String asset;
+  final bool minimalist;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final margin = minimalist ? 0.0 : box.biggest.shortestSide * .032;
+      final pixelWidth =
+          ((box.maxWidth - 2 * margin) * MediaQuery.devicePixelRatioOf(context))
+              .ceil();
+      return ColoredBox(
+        color: const Color(0xFFF3DCB2),
+        child: Padding(
+          padding: EdgeInsets.all(margin),
+          child: asset.endsWith('.svg')
+              ? SvgPicture.asset(
+                  asset,
+                  fit: BoxFit.contain,
+                  excludeFromSemantics: true,
+                )
+              : Image.asset(
+                  asset,
+                  cacheWidth: pixelWidth > 0 ? pixelWidth : null,
+                  filterQuality: FilterQuality.high,
+                  fit: minimalist ? BoxFit.fill : BoxFit.contain,
+                  excludeFromSemantics: true,
+                ),
+        ),
+      );
+    },
+  );
 }

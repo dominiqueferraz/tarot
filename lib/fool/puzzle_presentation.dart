@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
+import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'puzzle_definition.dart';
 import 'stroke.dart';
@@ -133,6 +134,15 @@ String difficultyName(AppLocalizations strings, PuzzleDifficulty difficulty) =>
       PuzzleDifficulty.hard => strings.hardDifficulty,
       PuzzleDifficulty.superHard => strings.superHardDifficulty,
     };
+
+StoryLandscape puzzleLandscape(PuzzleScene scene) => switch (scene) {
+  PuzzleScene.ridge || PuzzleScene.lampPath => StoryLandscape.ridge,
+  PuzzleScene.market || PuzzleScene.breadStall => StoryLandscape.village,
+  PuzzleScene.quay ||
+  PuzzleScene.fishingLanding ||
+  PuzzleScene.nightFishing => StoryLandscape.quayAtDusk,
+  _ => StoryLandscape.waterside,
+};
 
 class PuzzleIllustration extends StatelessWidget {
   const PuzzleIllustration({

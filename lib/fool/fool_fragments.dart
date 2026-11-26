@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
@@ -96,9 +98,35 @@ enum FoolFragment {
   Path get path => Path()..addPolygon(points, true);
 }
 
-void paintFoolFragment(Canvas canvas, Artwork artwork, Path shape) {
+const foolJourneyArea = Rect.fromLTWH(14, 29, 212, 303);
+
+void paintFoolJourney(Canvas canvas, Artwork artwork, Art source) {
+  final raster = source.rasterSize;
+  if (raster == null) {
+    artwork.paint(canvas, source);
+    return;
+  }
+  final scale = math.max(
+    foolJourneyArea.width / raster.width,
+    foolJourneyArea.height / raster.height,
+  );
+  final topLeft =
+      foolJourneyArea.center -
+      Offset(raster.width, raster.height) * (scale / 2);
+  canvas.save();
+  canvas.clipRect(foolJourneyArea);
+  artwork.paint(canvas, source, origin: topLeft, scale: scale);
+  canvas.restore();
+}
+
+void paintFoolFragment(
+  Canvas canvas,
+  Artwork artwork,
+  Path shape, {
+  Art source = Art.foolJourney,
+}) {
   canvas.save();
   canvas.clipPath(shape);
-  artwork.paint(canvas, Art.foolJourney);
+  paintFoolJourney(canvas, artwork, source);
   canvas.restore();
 }

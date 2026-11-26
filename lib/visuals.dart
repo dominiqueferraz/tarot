@@ -14,6 +14,15 @@ TextStyle displayType(double size) => TextStyle(
   letterSpacing: -.032 * size,
 );
 
+TextStyle boardValueType(double size, {Color color = ink}) =>
+    displayType(size).copyWith(
+      color: color,
+      height: 1.05,
+      fontWeight: FontWeight.w700,
+      letterSpacing: .08,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
+
 const labelType = TextStyle(
   color: ink,
   fontSize: 13,

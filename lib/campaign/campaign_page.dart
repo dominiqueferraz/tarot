@@ -6,18 +6,22 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../display_card.dart';
+import '../tarot_card_face.dart';
 import '../fool/fool_fragments.dart';
+import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_page.dart';
 import '../fool/puzzle_presentation.dart';
 import '../fool/tableau_art.dart';
+import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
 import '../lives_indicator.dart';
-import '../tarot_card_face.dart';
 import '../visuals.dart';
 import 'fool_journey.dart';
 import 'phase_preview.dart';
+
+part 'minimalist_path.dart';
 
 class CampaignPage extends StatefulWidget {
   const CampaignPage({
@@ -25,9 +29,9 @@ class CampaignPage extends StatefulWidget {
     required this.artwork,
     required this.lives,
     required this.unlockedIndex,
+    required this.helpProgress,
     required this.onClear,
     required this.routes,
-    required this.dealCards,
     super.key,
   });
 
@@ -35,9 +39,9 @@ class CampaignPage extends StatefulWidget {
   final Artwork artwork;
   final LifePool lives;
   final ValueListenable<int> unlockedIndex;
+  final HelpProgress helpProgress;
   final void Function(PuzzleDefinition) onClear;
   final RouteObserver<PageRoute<dynamic>> routes;
-  final List<DisplayCard> Function() dealCards;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
@@ -45,7 +49,8 @@ class CampaignPage extends StatefulWidget {
 
 class _CampaignPageState extends State<CampaignPage> with RouteAware {
   final _scroll = ScrollController();
-  late var _cards = widget.dealCards();
+  var _phaseSpacing = CampaignStyle.phaseSpacing;
+  late var _minimalistCards = DisplayCard.shuffled();
 
   @override
   void initState() {
@@ -58,7 +63,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                 widget.unlockedIndex.value,
                 widget.catalog.puzzles.length - 1,
               ) *
-              CampaignStyle.phaseSpacing,
+              _phaseSpacing,
           _scroll.position.maxScrollExtent,
         ),
       );
@@ -68,14 +73,24 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    if (!widget.artwork.isMinimalist) return;
+    _phaseSpacing = _MinimalistCampaignStyle.phaseSpacing;
     final route = ModalRoute.of(context);
     if (route is PageRoute<dynamic>) widget.routes.subscribe(this, route);
   }
 
   @override
-  void didPopNext() => _redealCards();
+  void didPopNext() => _refreshMinimalistCards();
 
-  void _redealCards() => setState(() => _cards = widget.dealCards());
+  void _refreshMinimalistCards() {
+    if (widget.artwork.isMinimalist) {
+      setState(
+        () => _minimalistCards = DisplayCard.shuffled(
+          previousFirst: _minimalistCards.first,
+        ),
+      );
+    }
+  }
 
   @override
   void dispose() {
@@ -93,6 +108,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       context: context,
       builder: (context) => PhasePreview(
         puzzle: widget.catalog.puzzles[phase],
+        phaseNumber: phase + 1,
         artwork: widget.artwork,
         lives: widget.lives,
         onPlay: () => Navigator.of(context).pop(true),
@@ -104,7 +120,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         widget.lives.remaining > 0) {
       Navigator.of(context).push(_puzzleRoute(phase));
     } else {
-      _redealCards();
+      _refreshMinimalistCards();
     }
   }
 
@@ -128,6 +144,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         phaseNumber: phase + 1,
         artwork: widget.artwork,
         lives: widget.lives,
+        helpProgress: widget.helpProgress,
         onClear: () => widget.onClear(puzzle),
         fragmentReward: fragmentReward,
         onWinReward: earnsLeap
@@ -164,168 +181,206 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
+    if (widget.artwork.isMinimalist) return _buildMinimalistPath(context);
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
+    final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
+    final trailingBleed = StoryEdgeControl.insetOf(context, leading: false);
     return Scaffold(
       key: const Key('campaign-path'),
-      body: PaperSurface(
+      body: IllustratedWorld(
+        landscape: StoryLandscape.journey,
         child: SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: CampaignStyle.sideInset,
-                ),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 68,
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: IconButton(
-                          tooltip: strings.home,
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.home_outlined),
+          minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
+          child: LayoutBuilder(
+            builder: (context, frame) {
+              const homeWidth = 62.0;
+              final livesWidth = math.min(110.0, frame.maxWidth * .32);
+              final titleWidth = frame.maxWidth - homeWidth - livesWidth;
+              final leftWidth = Directionality.of(context) == TextDirection.ltr
+                  ? homeWidth
+                  : livesWidth;
+              final titleCenter = leftWidth + titleWidth / 2;
+              return Column(
+                children: [
+                  Stack(
+                    children: [
+                      Positioned(
+                        left: titleCenter - 13,
+                        width: 26,
+                        top: 0,
+                        bottom: 0,
+                        child: const CustomPaint(
+                          key: Key('campaign-title-trail'),
+                          painter: _TitleTrailPainter(),
                         ),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: TextButton(
-                          key: const Key('view-fool-journey'),
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                          ),
-                          onPressed: () => showFoolJourney(
-                            context,
-                            widget.artwork,
-                            _earnedFragments(),
-                            leapAcquired: puzzles
-                                .take(widget.unlockedIndex.value)
-                                .any((puzzle) => puzzle.id == foolFirstReading),
-                          ),
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 6,
-                              children: [
-                                Text(
-                                  strings.foolChapter,
-                                  style: displayType(33),
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: homeWidth,
+                              child: StoryEdgeControl(
+                                leading: true,
+                                bleed: leadingBleed,
+                                child: TrailButton(
+                                  tooltip: strings.home,
+                                  onPressed: () => Navigator.of(context).pop(),
+                                  icon: const Icon(Icons.home_outlined),
+                                  emphasized: true,
                                 ),
-                                const ExcludeSemantics(
-                                  child: Icon(Icons.style_outlined, size: 18),
+                              ),
+                            ),
+                            Expanded(
+                              child: Center(
+                                child: Tooltip(
+                                  message: strings.viewFoolJourney,
+                                  child: TextButton(
+                                    key: const Key('view-fool-journey'),
+                                    style: TextButton.styleFrom(
+                                      minimumSize: const Size(0, 48),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 3,
+                                      ),
+                                    ),
+                                    onPressed: () => showFoolJourney(
+                                      context,
+                                      widget.artwork,
+                                      _earnedFragments(),
+                                      leapAcquired: puzzles
+                                          .take(widget.unlockedIndex.value)
+                                          .any(
+                                            (puzzle) =>
+                                                puzzle.id == foolFirstReading,
+                                          ),
+                                    ),
+                                    child: StoryPlaque(
+                                      title: strings.foolChapter,
+                                      titleSize: (titleWidth * .19).clamp(
+                                        19.0,
+                                        29.0,
+                                      ),
+                                    ),
+                                  ),
                                 ),
-                              ],
+                              ),
+                            ),
+                            SizedBox(
+                              width: livesWidth,
+                              child: StoryEdgeControl(
+                                leading: false,
+                                bleed: trailingBleed,
+                                child: LivesIndicator(
+                                  lives: widget.lives,
+                                  onPath: true,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                  Expanded(
+                    child: LayoutBuilder(
+                      builder: (context, view) {
+                        final width = math.min(
+                          view.maxWidth,
+                          CampaignStyle.maxWidth,
+                        );
+                        _phaseSpacing = math.min(
+                          CampaignStyle.phaseSpacing,
+                          math.max(
+                            CampaignStyle.minimumPhaseSpacing,
+                            view.maxHeight * CampaignStyle.phaseSpacingFraction,
+                          ),
+                        );
+                        final lowerMargin = math.min(
+                          CampaignStyle.lowerMargin,
+                          view.maxHeight * .22,
+                        );
+                        final routeHeight =
+                            lowerMargin +
+                            CampaignStyle.upperMargin +
+                            _phaseSpacing * (puzzles.length - 1);
+                        final height = math.max(view.maxHeight, routeHeight);
+                        const landmarks = [.46, .65, .53];
+                        final stops = [
+                          for (var index = 0; index < puzzles.length; index++)
+                            Offset(
+                              index < landmarks.length
+                                  ? width * landmarks[index]
+                                  : width / 2 +
+                                        math.sin(index * 1.55 - .33) *
+                                            math.min(width * .16, 72),
+                              height - lowerMargin - index * _phaseSpacing,
+                            ),
+                        ];
+                        const foolClearance = CampaignStyle.medallion / 2 + 14;
+                        final foolLeftLimit = stops.first.dx - foolClearance;
+                        final foolWidth = math.min(
+                          math.min(
+                            width * .26,
+                            math.max(1.0, foolLeftLimit - 6),
+                          ),
+                          view.maxHeight *
+                              .31 *
+                              Art.fool.rasterSize!.aspectRatio,
+                        );
+                        final foolHeight =
+                            foolWidth / Art.fool.rasterSize!.aspectRatio;
+                        return SingleChildScrollView(
+                          controller: _scroll,
+                          reverse: true,
+                          child: Center(
+                            child: SizedBox(
+                              width: width,
+                              height: height,
+                              child: ValueListenableBuilder<int>(
+                                valueListenable: widget.unlockedIndex,
+                                builder: (context, unlocked, child) => Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    CustomPaint(
+                                      painter: _TrailPainter(
+                                        stops,
+                                        unlocked,
+                                        _scroll,
+                                        view.maxHeight,
+                                        titleCenter -
+                                            (view.maxWidth - width) / 2,
+                                      ),
+                                    ),
+                                    Positioned(
+                                      left: foolLeftLimit - foolWidth,
+                                      top:
+                                          stops.first.dy -
+                                          foolHeight +
+                                          math.min(30, lowerMargin * .55),
+                                      child: FoolSprite(width: foolWidth),
+                                    ),
+                                    for (final (index, puzzle)
+                                        in puzzles.indexed)
+                                      _phase(
+                                        strings,
+                                        puzzle,
+                                        stops[index],
+                                        index,
+                                        unlocked,
+                                      ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
-                        ),
-                      ),
+                        );
+                      },
                     ),
-                    LivesIndicator(lives: widget.lives),
-                  ],
-                ),
-              ),
-              const Divider(height: 1, color: rule),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, view) {
-                    final width = math.min(
-                      view.maxWidth,
-                      CampaignStyle.maxWidth,
-                    );
-                    final routeHeight =
-                        CampaignStyle.lowerMargin +
-                        CampaignStyle.upperMargin +
-                        CampaignStyle.phaseSpacing * (puzzles.length - 1);
-                    final height = math.max(view.maxHeight, routeHeight);
-                    final stops = [
-                      for (var index = 0; index < puzzles.length; index++)
-                        Offset(
-                          width / 2 +
-                              (index.isEven ? -1 : 1) *
-                                  CampaignStyle.phaseLaneOffset,
-                          height -
-                              CampaignStyle.lowerMargin -
-                              index * CampaignStyle.phaseSpacing,
-                        ),
-                    ];
-                    final cardStops = stops.indexed.where(
-                      (entry) => entry.$1 % CampaignStyle.cardCycle < 2,
-                    );
-                    return SingleChildScrollView(
-                      controller: _scroll,
-                      reverse: true,
-                      child: Center(
-                        child: SizedBox(
-                          width: width,
-                          height: height,
-                          child: ValueListenableBuilder<int>(
-                            valueListenable: widget.unlockedIndex,
-                            builder: (context, unlocked, child) => Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                CustomPaint(
-                                  painter: _TrailPainter(stops, unlocked),
-                                ),
-                                for (final (slot, (index, stop))
-                                    in cardStops.indexed)
-                                  _pathCard(
-                                    slot,
-                                    width,
-                                    stop.dy,
-                                    right: index.isEven,
-                                  ),
-                                for (final (index, puzzle) in puzzles.indexed)
-                                  _phase(
-                                    strings,
-                                    puzzle,
-                                    stops[index],
-                                    index,
-                                    unlocked,
-                                  ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _pathCard(
-    int slot,
-    double width,
-    double stopY, {
-    required bool right,
-  }) {
-    final cardWidth = math.min(
-      width * CampaignStyle.cardWidthFraction,
-      CampaignStyle.cardMaxWidth,
-    );
-    final center = width * (right ? .79 : .21);
-    return Positioned(
-      left: center - cardWidth / 2,
-      top: stopY - cardWidth / TarotCardFace.aspectRatio / 2,
-      width: cardWidth,
-      child: IgnorePointer(
-        child: ExcludeSemantics(
-          child: Transform.rotate(
-            angle: right ? .12 : -.13,
-            child: DisplayCardFace(
-              key: ValueKey('path-card-$slot'),
-              card: _cards[slot % _cards.length],
-            ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
@@ -340,38 +395,18 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     int unlocked,
   ) {
     final title = puzzleWords(strings, puzzle.textKey).title;
-    final count = puzzle.scoringSuits.length;
-    final positions = suitOffsets(
-      count,
-      CampaignStyle.suitBadgeRadius,
-      start: count.isEven ? -math.pi / 4 : 0,
-    );
-    const lockRadius = CampaignStyle.lockBadge / 2;
-    const medallionRadius = CampaignStyle.medallion / 2;
-    final lockOffset = count == 1
-        ? medallionRadius + CampaignStyle.suitBadgeOverhang - lockRadius
-        : medallionRadius + lockRadius + 1.0;
-    final tapWidth =
-        2.0 *
-        math.max(
-          lockOffset + lockRadius,
-          positions.map((offset) => offset.dx.abs()).reduce(math.max) +
-              CampaignStyle.suitBadge / 2,
-        );
-    final tapHeight = math.max(
-      CampaignStyle.phaseTapHeight,
-      2 * positions.map((offset) => offset.dy.abs()).reduce(math.max) +
-          CampaignStyle.suitBadge,
-    );
+    const tapHeight = CampaignStyle.medallion + 22;
+    const titleWidth = 170.0;
+    const labelHeight = 29.0;
     final locked = index > unlocked;
     final current = index == unlocked;
     final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
-      left: stop.dx - tapWidth / 2,
+      left: stop.dx - titleWidth / 2,
       top: stop.dy - tapHeight / 2,
-      width: tapWidth,
-      height: tapHeight,
+      width: titleWidth,
+      height: tapHeight + labelHeight,
       child: Semantics(
         sortKey: OrdinalSortKey(index.toDouble()),
         label: strings.labelWithDetail(
@@ -389,13 +424,52 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
               key: Key('phase-${puzzle.id}'),
               borderRadius: BorderRadius.circular(tapHeight / 2),
               onTap: open,
-              child: _medallion(
-                puzzle: puzzle,
-                number: index + 1,
-                locked: locked,
-                border: current ? rust : rule,
-                badgePositions: positions,
-                lockOffset: lockOffset,
+              child: Column(
+                children: [
+                  SizedBox(
+                    height: tapHeight,
+                    child: Center(
+                      child: _pin(
+                        phaseId: puzzle.id,
+                        number: strings.puzzleIndex(index + 1),
+                        locked: locked,
+                        current: current,
+                      ),
+                    ),
+                  ),
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: paper,
+                      border: Border.all(
+                        color: const Color(0xFF4C3528),
+                        width: 1.4,
+                      ),
+                      borderRadius: BorderRadius.circular(10),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x604B3822),
+                          offset: Offset(0, 2),
+                        ),
+                      ],
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 3,
+                      ),
+                      child: SizedBox(
+                        height: labelHeight - 10,
+                        child: Center(
+                          widthFactor: 1,
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: Text(title, style: labelType),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
@@ -404,154 +478,140 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     );
   }
 
-  Widget _medallion({
-    required PuzzleDefinition puzzle,
-    required int number,
+  Widget _pin({
+    required String phaseId,
+    required String number,
     required bool locked,
-    required Color border,
-    required List<Offset> badgePositions,
-    required double lockOffset,
+    required bool current,
   }) {
-    final suits = puzzle.scoringSuits.toList();
-
-    return Stack(
-      alignment: Alignment.center,
-      children: [
-        Container(
-          key: Key('phase-medallion-${puzzle.id}'),
-          width: CampaignStyle.medallion,
-          height: CampaignStyle.medallion,
-          padding: const EdgeInsets.all(3),
-          decoration: BoxDecoration(
-            color: paper,
-            shape: BoxShape.circle,
-            border: Border.all(color: border, width: 1.6),
-          ),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: locked ? parchment : ink,
-              shape: BoxShape.circle,
-            ),
-            child: Center(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  AppLocalizations.of(context)!.puzzleIndex(number),
-                  style: displayType(CampaignStyle.phaseNumberSize)
-                      .copyWith(color: locked ? mutedInk : paleGold),
-                ),
-              ),
-            ),
-          ),
-        ),
-        if (locked)
-          Transform.translate(
-            offset: Offset(-lockOffset, 0),
-            child: Container(
-              width: CampaignStyle.lockBadge,
-              height: CampaignStyle.lockBadge,
-              decoration: BoxDecoration(
-                color: paper,
-                shape: BoxShape.circle,
-                border: Border.all(color: border),
-              ),
-              child: const Icon(Icons.lock_outline, size: 11, color: mutedInk),
-            ),
-          ),
-        for (final (index, suit) in suits.indexed)
-          Transform.translate(
-            offset: badgePositions[index],
-            child: Container(
-              key: Key('phase-suit-${puzzle.id}-${suit.name}'),
-              width: CampaignStyle.suitBadge,
-              height: CampaignStyle.suitBadge,
-              padding: const EdgeInsets.all(3),
-              decoration: BoxDecoration(
-                color: paper,
-                shape: BoxShape.circle,
-                border: Border.all(color: border),
-              ),
-              child: CustomPaint(painter: SuitPainter(widget.artwork, {suit})),
-            ),
-          ),
-      ],
+    final pin = StagePin(
+      key: Key('phase-medallion-$phaseId'),
+      number: number,
+      locked: locked,
+      current: current,
     );
+    return current
+        ? CustomPaint(
+            painter: const _PlayRays(),
+            child: Padding(padding: const EdgeInsets.all(10), child: pin),
+          )
+        : pin;
   }
 }
 
-class _TrailPainter extends CustomPainter {
-  const _TrailPainter(this.stops, this.unlocked);
-
-  final List<Offset> stops;
-  final int unlocked;
+class _PlayRays extends CustomPainter {
+  const _PlayRays();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final start = Offset(
-      size.width / 2,
-      size.height - CampaignStyle.trailEndInset,
+    final center = size.center(Offset.zero);
+    const radius = CampaignStyle.medallion / 2;
+    final paint = Paint()
+      ..color = const Color(0xFFF3BD4D)
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 2.4;
+    for (var i = 0; i < 7; i++) {
+      final angle = math.pi + i * math.pi / 6;
+      final ray = Offset(math.cos(angle), math.sin(angle));
+      canvas.drawLine(
+        center + ray * (radius + 4),
+        center + ray * (radius + 9),
+        paint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_PlayRays oldDelegate) => false;
+}
+
+class _TitleTrailPainter extends CustomPainter {
+  const _TitleTrailPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final x = size.width / 2;
+    final segment = Path()
+      ..moveTo(x, size.height / 2)
+      ..lineTo(x, size.height + 1);
+    _drawTrail(canvas, segment, false);
+  }
+
+  @override
+  bool shouldRepaint(_TitleTrailPainter oldDelegate) => false;
+}
+
+class _TrailPainter extends CustomPainter {
+  _TrailPainter(
+    this.stops,
+    this.unlocked,
+    this.scroll,
+    this.viewportHeight,
+    this.titleAnchor,
+  ) : super(repaint: scroll);
+
+  final List<Offset> stops;
+  final int unlocked;
+  final ScrollController scroll;
+  final double viewportHeight;
+  final double titleAnchor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final visibleTop = math.max(
+      0.0,
+      size.height - viewportHeight - (scroll.hasClients ? scroll.offset : 0),
     );
-    final finish = Offset(size.width / 2, CampaignStyle.trailEndInset);
-    final points = [start, ...stops, finish];
+    final points = [
+      ...stops.where((stop) => stop.dy > visibleTop),
+      Offset(titleAnchor, visibleTop),
+    ];
     for (var i = 0; i < points.length - 1; i++) {
       final from = points[i];
       final to = points[i + 1];
-      final extensionBend = i == points.length - 2
-          ? math.min(size.width * .16, (from.dy - to.dy) / 9)
-          : 0.0;
-      final drift = (to.dx - from.dx) * .22 + extensionBend;
-      final bend = (to.dy - from.dy) * .46;
+      final climb = from.dy - to.dy;
+      final swing =
+          math.min(size.width * .23, climb * .48) * (i.isEven ? 1 : -1);
       final segment = Path()
         ..moveTo(from.dx, from.dy)
         ..cubicTo(
-          from.dx - drift,
-          from.dy + bend,
-          to.dx + drift,
-          to.dy - bend,
+          from.dx + swing,
+          from.dy - climb * .30,
+          to.dx + (i == points.length - 2 ? 0 : swing),
+          to.dy + climb * .31,
           to.dx,
           to.dy,
         );
-      canvas.drawPath(segment, _stroke(rule.withValues(alpha: .17), 13));
-      if (i <= unlocked) {
-        canvas.drawPath(segment, _stroke(gold, 3));
-      } else {
-        final metric = segment.computeMetrics().single;
-        for (var position = 0.0; position < metric.length; position += 11) {
-          canvas.drawPath(
-            metric.extractPath(position, math.min(position + 5, metric.length)),
-            _stroke(mutedInk.withValues(alpha: .55), 1.8),
-          );
-        }
-      }
+      _drawTrail(canvas, segment, i < unlocked);
     }
-    _star(canvas, start, 9, rust);
-    _star(canvas, finish, 14, gold);
-  }
-
-  Paint _stroke(Color color, double width) => Paint()
-    ..color = color
-    ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round
-    ..strokeWidth = width;
-
-  void _star(Canvas canvas, Offset center, double radius, Color color) {
-    final inset = radius * .23;
-    canvas.drawCircle(center, radius + 6, _stroke(rule, 1));
-    final star = Path()
-      ..addPolygon([
-        center.translate(0, -radius),
-        center.translate(inset, -inset),
-        center.translate(radius, 0),
-        center.translate(inset, inset),
-        center.translate(0, radius),
-        center.translate(-inset, inset),
-        center.translate(-radius, 0),
-        center.translate(-inset, -inset),
-      ], true);
-    canvas.drawPath(star, Paint()..color = color);
   }
 
   @override
   bool shouldRepaint(_TrailPainter oldDelegate) =>
-      oldDelegate.unlocked != unlocked || !listEquals(oldDelegate.stops, stops);
+      oldDelegate.unlocked != unlocked ||
+      oldDelegate.viewportHeight != viewportHeight ||
+      oldDelegate.titleAnchor != titleAnchor ||
+      oldDelegate.scroll != scroll ||
+      !listEquals(oldDelegate.stops, stops);
+}
+
+void _drawTrail(Canvas canvas, Path segment, bool cleared) {
+  Paint stroke(Color color, double width) => Paint()
+    ..color = color
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round
+    ..strokeWidth = width;
+  canvas.drawPath(
+    segment.shift(const Offset(0, 2)),
+    stroke(const Color(0x684C3528), 24),
+  );
+  canvas.drawPath(segment, stroke(const Color(0xFFF6E5B5), 23));
+  for (final metric in segment.computeMetrics()) {
+    for (var position = 0.0; position < metric.length; position += 14) {
+      canvas.drawPath(
+        metric.extractPath(position, math.min(position + 6, metric.length)),
+        stroke(cleared ? rust : const Color(0xFF4C3528), 2.4),
+      );
+    }
+  }
 }

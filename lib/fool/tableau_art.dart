@@ -8,9 +8,38 @@ import '../visuals.dart';
 import 'puzzle_deal.dart';
 import 'stroke.dart';
 
+part 'minimalist_scene.dart';
+part 'help_board_art.dart';
+
 const _tile = BoardStyle.tileUnits;
 const _water = Color(0xFF528A8D);
 const _waterline = Color(0xFFB6D6C9);
+
+void _fitForeground(Canvas canvas, Size size, double left, double right) {
+  final sceneWidth = right - left;
+  final scale = math.min(
+    size.width / sceneWidth,
+    size.height / SceneLayout.height,
+  );
+  canvas.clipRect(Offset.zero & size);
+  canvas.translate(
+    (size.width - sceneWidth * scale) / 2 - left * scale,
+    (size.height - SceneLayout.height * scale) * .78,
+  );
+  canvas.scale(scale);
+}
+
+void _fitMinimalistScene(Canvas canvas, Size size, {bool clip = true}) {
+  canvas.scale(
+    size.width / SceneLayout.width,
+    size.height / SceneLayout.height,
+  );
+  if (clip) {
+    canvas.clipRect(
+      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
+    );
+  }
+}
 
 class RidgePainter extends CustomPainter {
   const RidgePainter({
@@ -25,50 +54,38 @@ class RidgePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.ridge);
-    final points = SceneLayout.ridgeTrail;
-    final trail = _path(points);
-    final metric = trail.computeMetrics().single;
-    final revealed = light * metric.length;
-    if (light == 1) {
-      canvas.drawPath(trail, _pen(paleGold, 3));
-    } else {
-      for (var index = 0.0; index < metric.length; index += 13) {
-        final end = math.min(index + 7.5, metric.length);
-        canvas.drawPath(
-          metric.extractPath(index, end),
-          _pen(const Color(0xFF96886B), 2),
-        );
-        if (index < revealed) {
-          canvas.drawPath(
-            metric.extractPath(index, math.min(end, revealed)),
-            _pen(paleGold, 3),
-          );
-        }
-      }
+    if (artwork.isMinimalist) {
+      _paintMinimalist(canvas, size);
+      return;
     }
-    final radius =
-        SceneLight.markerRadius +
-        (SceneLight.markerFullRadius - SceneLight.markerRadius) *
-            math.sqrt(light);
-    final center =
-        SceneLayout.ridgeMarkerFoot -
-        Offset(0, radius * SceneLight.markerFootRatio);
-    _sceneGlow(canvas, center, SceneLight.ridgeGlowRadius, light);
-    _marker(canvas, artwork, center, radius, light);
-    _sceneFlare(canvas, center + Offset(radius * .40, -radius * .48), light);
-    final feet = Offset.lerp(points[0], points[1], walk)!;
+    canvas.save();
+    final scale = size.width / SceneLayout.width;
+    final height = size.height / scale;
+    canvas.scale(scale, size.height / height);
+    canvas.clipRect(Rect.fromLTWH(0, 0, SceneLayout.width, height));
+    Offset place(Offset point) =>
+        Offset(point.dx, height * (.24 + .64 * point.dy / SceneLayout.height));
+    final spriteScale = (height / 106).clamp(.55, 2.45);
+    final foot = place(SceneLayout.ridgeMarkerFoot);
+    final signScale = math.min(
+      spriteScale * (.91 + .12 * math.sqrt(light)),
+      foot.dy / 60,
+    );
+    final center = foot - Offset(0, 41 * signScale);
+    _sceneGlow(canvas, center, SceneLight.ridgeGlowRadius * signScale, light);
+    artwork.paint(canvas, Art.trailSign, origin: foot, scale: signScale);
+    _sceneFlare(canvas, center + Offset(5 * signScale, -7 * signScale), light);
+    final feet = place(
+      Offset.lerp(SceneLayout.ridgeTrail[0], SceneLayout.ridgeTrail[1], walk)!,
+    );
     final bob =
         math.sin(walk * math.pi * 6).abs() * math.sin(walk * math.pi) * 4;
-    artwork.paint(canvas, Art.fool, origin: feet - Offset(0, bob));
+    artwork.paint(
+      canvas,
+      Art.fool,
+      origin: feet - Offset(0, bob),
+      scale: spriteScale,
+    );
     canvas.restore();
   }
 
@@ -88,14 +105,12 @@ class QuayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+    } else {
+      _fitForeground(canvas, size, 28, 426);
+    }
     if (light > 0) _paintReflection(canvas);
     artwork.paint(canvas, Art.quayPier);
     final scale =
@@ -141,14 +156,12 @@ class LampPathPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.ridge);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.ridge);
+    } else {
+      _fitForeground(canvas, size, 92, 594);
+    }
     const trail = SceneLayout.ridgeTrail;
     const lamp = Offset(397, 34);
     final route = _path(trail);
@@ -190,11 +203,13 @@ class FishingLandingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    _fishingPier(canvas, artwork);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size, clip: false);
+      _minimalistFishingPier(canvas, artwork);
+    } else {
+      _fitForeground(canvas, size, 50, 548);
+      _fishingPier(canvas);
+    }
     _lantern(canvas, artwork, const Offset(118, 57), .53, 1);
     _landingBasin(canvas, const Offset(321, 64), 1.65, water);
     artwork.paint(
@@ -233,17 +248,16 @@ class DrawbridgePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
-    _rect(canvas, 0, 72, SceneLayout.width, 38, blue);
-    _polygon(canvas, [0, 63, 252, 63, 237, 87, 0, 107], ink);
-    _polygon(canvas, [600, 63, 397, 63, 410, 85, 600, 106], ink);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 72, SceneLayout.width, 38, blue);
+      _polygon(canvas, [0, 63, 252, 63, 237, 87, 0, 107], ink);
+      _polygon(canvas, [600, 63, 397, 63, 410, 85, 600, 106], ink);
+    } else {
+      _fitForeground(canvas, size, 38, 562);
+      _riverBanks(canvas, broken: false);
+    }
     for (final (x, y) in [(260.0, 92.0), (314.0, 81.0), (349.0, 101.0)]) {
       canvas.drawLine(Offset(x, y), Offset(x + 36, y), _pen(_waterline, 1.4));
     }
@@ -288,38 +302,50 @@ class BrokenRoadPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
-    _rect(canvas, 0, 67, SceneLayout.width, 43, blue);
-    _polygon(canvas, [0, 63, 258, 63, 249, 74, 260, 81, 237, 88, 0, 104], ink);
-    _polygon(canvas, [
-      600,
-      60,
-      383,
-      60,
-      394,
-      72,
-      381,
-      81,
-      402,
-      88,
-      600,
-      105,
-    ], ink);
-    canvas.drawPath(
-      _path(const [Offset(0, 63), Offset(258, 63), Offset(249, 74)]),
-      _pen(const Color(0xFFB39D73), 3.5),
-    );
-    canvas.drawPath(
-      _path(const [Offset(394, 72), Offset(383, 60), Offset(600, 60)]),
-      _pen(const Color(0xFFB39D73), 3.5),
-    );
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 67, SceneLayout.width, 43, blue);
+      _polygon(canvas, [
+        0,
+        63,
+        258,
+        63,
+        249,
+        74,
+        260,
+        81,
+        237,
+        88,
+        0,
+        104,
+      ], ink);
+      _polygon(canvas, [
+        600,
+        60,
+        383,
+        60,
+        394,
+        72,
+        381,
+        81,
+        402,
+        88,
+        600,
+        105,
+      ], ink);
+      canvas.drawPath(
+        _path(const [Offset(0, 63), Offset(258, 63), Offset(249, 74)]),
+        _pen(const Color(0xFFB39D73), 3.5),
+      );
+      canvas.drawPath(
+        _path(const [Offset(394, 72), Offset(383, 60), Offset(600, 60)]),
+        _pen(const Color(0xFFB39D73), 3.5),
+      );
+    } else {
+      _fitForeground(canvas, size, 38, 562);
+      _riverBanks(canvas, broken: true);
+    }
     for (final (x, y, width) in [
       (268.0, 80.0, 30.0),
       (329.0, 90.0, 37.0),
@@ -364,6 +390,112 @@ class BrokenRoadPainter extends CustomPainter {
       motion != oldDelegate.motion;
 }
 
+void _riverBanks(Canvas canvas, {required bool broken}) {
+  final west = broken ? 258.0 : 252.0;
+  final east = broken ? 383.0 : 397.0;
+  const facing = Color(0xFF8A7657);
+  const bank = Color(0xFFC2A77E);
+  const edge = Color(0xFFE4CC98);
+  _polygon(canvas, [
+    32,
+    73,
+    56,
+    63,
+    west,
+    63,
+    west - 10,
+    75,
+    west - 3,
+    81,
+    west - 26,
+    92,
+    133,
+    103,
+    73,
+    98,
+    46,
+    89,
+  ], facing);
+  _polygon(canvas, [
+    40,
+    72,
+    58,
+    60,
+    111,
+    56,
+    179,
+    60,
+    west,
+    63,
+    west - 10,
+    75,
+    165,
+    82,
+    105,
+    82,
+    59,
+    80,
+  ], bank);
+  _polygon(canvas, [
+    east,
+    63,
+    519,
+    62,
+    556,
+    74,
+    574,
+    91,
+    541,
+    99,
+    482,
+    100,
+    east + 22,
+    94,
+    east - 2,
+    82,
+    east + 10,
+    74,
+  ], facing);
+  _polygon(canvas, [
+    east,
+    63,
+    453,
+    56,
+    511,
+    58,
+    553,
+    68,
+    567,
+    83,
+    522,
+    87,
+    463,
+    81,
+    east + 10,
+    74,
+  ], bank);
+  canvas.drawPath(
+    _path([
+      const Offset(58, 60),
+      const Offset(111, 56),
+      const Offset(179, 60),
+      Offset(west, 63),
+      Offset(west - 10, 75),
+    ]),
+    _pen(edge, 2.5),
+  );
+  canvas.drawPath(
+    _path([
+      Offset(east + 10, 74),
+      Offset(east, 63),
+      const Offset(453, 56),
+      const Offset(511, 58),
+      const Offset(553, 68),
+    ]),
+    _pen(edge, 2.5),
+  );
+}
+
 class NightFishingPainter extends CustomPainter {
   const NightFishingPainter({
     required this.artwork,
@@ -380,11 +512,13 @@ class NightFishingPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    _fishingPier(canvas, artwork);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size, clip: false);
+      _minimalistFishingPier(canvas, artwork);
+    } else {
+      _fitForeground(canvas, size, 46, 600);
+      _fishingPier(canvas);
+    }
     _landingBasin(canvas, const Offset(307, 64), 1.65, 1);
     artwork.paint(canvas, Art.fool, origin: const Offset(157, 90), scale: .92);
 
@@ -444,15 +578,27 @@ class NightFishingPainter extends CustomPainter {
       oldDelegate.sail != sail;
 }
 
-void _fishingPier(Canvas canvas, Artwork artwork) {
-  artwork.paint(canvas, Art.quaySky);
-  _polygon(canvas, [0, 78, 362, 76, 445, 110, 0, 110], const Color(0xFF877257));
-  for (final y in [86.0, 96.0, 106.0]) {
-    canvas.drawLine(
-      Offset(0, y),
-      Offset(359 + (y - 76) * 2.35, y),
-      _pen(ink, 1.5),
-    );
+void _fishingPier(Canvas canvas) {
+  const feet = [90.0, 167.0, 273.0, 365.0];
+  for (final x in feet) {
+    canvas.drawLine(Offset(x, 86), Offset(x, 106), _pen(ink, 5));
+  }
+  _polygon(canvas, [62, 81, 362, 76, 411, 93, 87, 98], const Color(0xFFA68460));
+  _polygon(canvas, [
+    87,
+    98,
+    411,
+    93,
+    408,
+    99,
+    85,
+    104,
+  ], const Color(0xFF50402F));
+  for (final (left, right) in [
+    (const Offset(72, 86), const Offset(380, 82)),
+    (const Offset(80, 91), const Offset(396, 87)),
+  ]) {
+    canvas.drawLine(left, right, _pen(const Color(0xFF715338), 1.6));
   }
 }
 
@@ -470,13 +616,11 @@ class MillPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+    } else {
+      _fitForeground(canvas, size, 45, 522);
+    }
     artwork.paint(canvas, Art.mill);
     final channel = Path()
       ..moveTo(174, 78)
@@ -557,15 +701,13 @@ class DockPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
-    _rect(canvas, 0, 0, 600, 70, const Color(0x337B4640));
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 0, 600, 70, const Color(0x337B4640));
+    } else {
+      _fitForeground(canvas, size, 86, 556);
+    }
     _polygon(canvas, [
       110,
       53,
@@ -670,14 +812,12 @@ class MarketPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+    } else {
+      _fitForeground(canvas, size, 81, 484);
+    }
     _polygon(canvas, [93, 85, 441, 85, 469, 94, 109, 97], parchment);
     _polygon(canvas, [109, 97, 469, 94, 461, 101, 116, 105], ink);
     artwork.paint(
@@ -747,14 +887,12 @@ class BreadStallPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+    } else {
+      _fitForeground(canvas, size, 15, 568);
+    }
     artwork.paint(
       canvas,
       Art.mooredBoat,
@@ -920,15 +1058,13 @@ class SluicePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(
-      size.width / SceneLayout.width,
-      size.height / SceneLayout.height,
-    );
-    canvas.clipRect(
-      const Rect.fromLTWH(0, 0, SceneLayout.width, SceneLayout.height),
-    );
-    artwork.paint(canvas, Art.quaySky);
-    _rect(canvas, 0, 83, SceneLayout.width, 27, _water);
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 83, SceneLayout.width, 27, _water);
+    } else {
+      _fitForeground(canvas, size, 31, 569);
+    }
     for (final (x, y) in [(8.0, 93.0), (116.0, 104.0), (467.0, 100.0)]) {
       canvas.drawLine(Offset(x, y), Offset(x + 64, y), _pen(_waterline, 1.6));
     }
@@ -1011,6 +1147,7 @@ class TableauPainter extends CustomPainter {
     required this.demonstration,
     required this.guideTime,
     required this.progress,
+    this.devicePixelRatio = 1,
     this.turn,
     this.link,
     this.turnProgress = 1,
@@ -1029,6 +1166,7 @@ class TableauPainter extends CustomPainter {
   final Stroke? demonstration;
   final double guideTime;
   final Map<int, double> progress;
+  final double devicePixelRatio;
   final Turn? turn;
   final TargetLink? link;
   final double turnProgress;
@@ -1050,32 +1188,10 @@ class TableauPainter extends CustomPainter {
     canvas.save();
     final width = _tile * _size.columns;
     final height = _tile * _size.rows;
+    canvas.clipRect(Offset.zero & size);
+    if (!artwork.isMinimalist) _paintGrid(canvas, size);
     canvas.scale(size.width / width, size.height / height);
-    canvas.clipRect(Rect.fromLTWH(0, 0, width, height));
-    for (var cell = 0; cell < _size.cellCount; cell++) {
-      final color = puzzle.targets.containsKey(cell)
-          ? const Color(0xFFDDCCA3)
-          : (_size.rowOf(cell) + _size.columnOf(cell)).isEven
-          ? paper
-          : parchment;
-      _rect(
-        canvas,
-        _size.columnOf(cell) * _tile,
-        _size.rowOf(cell) * _tile,
-        _tile,
-        _tile,
-        color,
-      );
-    }
-    final gridLine = _pen(rule, .9);
-    for (var column = 1; column < _size.columns; column++) {
-      final x = column * _tile;
-      canvas.drawLine(Offset(x, 0), Offset(x, height), gridLine);
-    }
-    for (var row = 1; row < _size.rows; row++) {
-      final y = row * _tile;
-      canvas.drawLine(Offset(0, y), Offset(width, y), gridLine);
-    }
+    if (artwork.isMinimalist) _paintMinimalistGrid(canvas, width, height);
 
     final pieceBounds = Path()
       ..fillType = PathFillType.evenOdd
@@ -1107,7 +1223,7 @@ class TableauPainter extends CustomPainter {
       for (var cell = 0; cell < board.length; cell++) {
         final suit = board[cell];
         if (suit != null) {
-          artwork.paint(canvas, _suitArt(suit), origin: _center(cell));
+          _paintPiece(canvas, suit, _center(cell));
         }
       }
     } else {
@@ -1159,13 +1275,13 @@ class TableauPainter extends CustomPainter {
         _paintStroke(
           canvas,
           preview?.path ?? path,
-          rejected ? rust : blue,
+          rejected ? rust : traceCopper,
           skipped: preview?.skippedCell,
         );
         canvas.restore();
         final stroke = preview;
         if (stroke != null && !stroke.isRectangle) {
-          _paintAim(canvas, stroke, blue);
+          _paintAim(canvas, stroke, traceCopper);
         }
       }
     }
@@ -1176,6 +1292,76 @@ class TableauPainter extends CustomPainter {
       );
     }
     canvas.restore();
+  }
+
+  void _paintGrid(Canvas canvas, Size size) {
+    final pixel = 1 / devicePixelRatio;
+    final gridRule =
+        math.max(1.0, (devicePixelRatio * .80).roundToDouble()) * pixel;
+    final frameRule =
+        math.max(2.0, (devicePixelRatio * 1.15).roundToDouble()) * pixel;
+    double snap(double value) => (value / pixel).roundToDouble() * pixel;
+
+    final columns = _size.columns;
+    final rows = _size.rows;
+    final xs = [
+      for (var column = 0; column < columns; column++)
+        snap(size.width * column / columns),
+      size.width,
+    ];
+    final ys = [
+      for (var row = 0; row < rows; row++) snap(size.height * row / rows),
+      size.height,
+    ];
+    final fill = Paint()..isAntiAlias = false;
+    for (var cell = 0; cell < _size.cellCount; cell++) {
+      final column = _size.columnOf(cell);
+      final row = _size.rowOf(cell);
+      fill.color = puzzle.targets.containsKey(cell)
+          ? const Color(0xFFEACD94)
+          : (row + column).isEven
+          ? const Color(0xFFFCF3DF)
+          : const Color(0xFFEEDDBA);
+      canvas.drawRect(
+        Rect.fromLTRB(xs[column], ys[row], xs[column + 1], ys[row + 1]),
+        fill,
+      );
+    }
+    final line = Paint()
+      ..color = const Color(0xFFAD8E62)
+      ..isAntiAlias = false;
+    for (var column = 1; column < columns; column++) {
+      canvas.drawRect(
+        Rect.fromLTWH(xs[column], 0, gridRule, size.height),
+        line,
+      );
+    }
+    for (var row = 1; row < rows; row++) {
+      canvas.drawRect(Rect.fromLTWH(0, ys[row], size.width, gridRule), line);
+    }
+    canvas.drawRect(
+      (Offset.zero & size).deflate(frameRule / 2),
+      Paint()
+        ..color = const Color(0xFF80603C)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = frameRule,
+    );
+  }
+
+  void _paintPiece(
+    Canvas canvas,
+    Suit suit,
+    Offset point, {
+    double scale = 1,
+    double opacity = 1,
+  }) {
+    artwork.paint(
+      canvas,
+      _suitArt(suit),
+      origin: point,
+      scale: scale * (artwork.isMinimalist ? 1 : BoardStyle.pieceScale),
+      opacity: opacity,
+    );
   }
 
   void _paintLink(Canvas canvas, TargetLink link) {
@@ -1223,10 +1409,10 @@ class TableauPainter extends CustomPainter {
         if (suit == null) continue;
         if (turn.stroke.cleared.contains(cell)) {
           final size = 1 - .57 * dissolve;
-          artwork.paint(
+          _paintPiece(
             canvas,
-            _suitArt(suit),
-            origin: _center(cell),
+            suit,
+            _center(cell),
             scale: size,
             opacity: 1 - dissolve,
           );
@@ -1238,7 +1424,7 @@ class TableauPainter extends CustomPainter {
             );
           }
         } else {
-          artwork.paint(canvas, _suitArt(suit), origin: _center(cell));
+          _paintPiece(canvas, suit, _center(cell));
         }
       }
       if (turn.stroke.gains.isNotEmpty && !turn.stroke.isRectangle) {
@@ -1273,7 +1459,7 @@ class TableauPainter extends CustomPainter {
         (tile.column + .5) * _tile,
         (tile.fromRow + (tile.toRow - tile.fromRow) * eased + .5) * _tile,
       );
-      artwork.paint(canvas, _suitArt(tile.suit), origin: point);
+      _paintPiece(canvas, tile.suit, point);
     }
   }
 
@@ -1294,7 +1480,7 @@ class TableauPainter extends CustomPainter {
         ? points
         : [points.first, points.last];
     for (final corner in corners) {
-      canvas.drawCircle(corner, 35, _pen(blue.withValues(alpha: .55), 2.6));
+      canvas.drawCircle(corner, 38, _pen(blue.withValues(alpha: .55), 2.6));
     }
     final progress = reducedMotion
         ? 0.0
@@ -1370,8 +1556,13 @@ class TableauPainter extends CustomPainter {
     canvas.drawPath(outline, _pen(paper, 10));
     canvas.drawPath(outline, _pen(color, 5));
     for (final point in points) {
-      canvas.drawCircle(point, 29, _pen(paper, 6));
-      canvas.drawCircle(point, 29, _pen(color, 3));
+      canvas.drawCircle(
+        point,
+        37,
+        Paint()..color = paleGold.withValues(alpha: .24),
+      );
+      canvas.drawCircle(point, 37, _pen(paper, 5));
+      canvas.drawCircle(point, 37, _pen(color, 2.6));
     }
   }
 
@@ -1439,7 +1630,11 @@ void _paintFixture(
 }) {
   switch (target.kind) {
     case TargetKind.marker:
-      _marker(canvas, artwork, center, 24, amount);
+      if (artwork.isMinimalist) {
+        _minimalistMarker(canvas, artwork, center, 24, amount);
+      } else {
+        _marker(canvas, artwork, center, 24, amount);
+      }
     case TargetKind.lantern:
       _lantern(
         canvas,
@@ -1547,16 +1742,15 @@ void _marker(
   );
   _rect(canvas, -20, 20 - fraction * 40, 40, fraction * 40, paleGold);
   canvas.restore();
-  _polygon(canvas, [
-    0,
-    -10,
-    10,
-    0,
-    0,
-    10,
-    -10,
-    0,
-  ], fraction > .72 ? ink : paper);
+  final diamond = Path()
+    ..addPolygon(const [
+      Offset(0, -10),
+      Offset(8, 0),
+      Offset(0, 10),
+      Offset(-8, 0),
+    ], true);
+  canvas.drawPath(diamond, Paint()..color = const Color(0xFFF9E6AD));
+  canvas.drawPath(diamond, _pen(const Color(0xFF4F3427), 1.65));
   canvas.restore();
 }
 

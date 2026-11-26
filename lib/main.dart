@@ -1,26 +1,37 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'artwork.dart';
 import 'campaign/campaign_page.dart';
+import 'card_edition_page.dart';
 import 'dialogs.dart';
 import 'display_card.dart';
+import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
+import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
 import 'tarot_card_face.dart';
 import 'visuals.dart';
 
+part 'minimalist_home.dart';
+
 const _languageKey = 'language';
 const _progressKey = 'unlockedPuzzle';
+const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
+const _cardEditionKey = 'cardEdition';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = SharedPreferencesAsync();
   String? savedLanguage;
+  CardEdition? savedEdition;
   String? unlockedPuzzle;
+  List<String>? savedHelp;
   List<String>? savedLives;
   final catalog = PuzzleCatalog.parse(
     await rootBundle.loadString(PuzzleCatalog.assetPath),
@@ -36,20 +47,39 @@ Future<void> main() async {
     debugPrint('Could not read puzzle progress: ${error.code}');
   }
   try {
+    savedHelp = await preferences.getStringList(_helpProgressKey);
+  } on PlatformException catch (error) {
+    debugPrint('Could not read help progress: ${error.code}');
+  }
+  try {
     savedLives = await preferences.getStringList(_livesKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read lives: ${error.code}');
+  }
+  try {
+    savedEdition = CardEdition.fromId(
+      await preferences.getString(_cardEditionKey),
+    );
+  } on PlatformException catch (error) {
+    debugPrint('Could not read the card theme: ${error.code}');
   }
   final artwork = await Artwork.load();
   runApp(
     TarotSquaredApp(
       initialLanguage: savedLanguage,
+      initialCardEdition: savedEdition,
+      saveCardEdition: (edition) =>
+          preferences.setString(_cardEditionKey, edition.id),
       saveLanguage: (language) => preferences.setString(_languageKey, language),
       catalog: catalog,
       artwork: artwork,
       unlockedPuzzle: unlockedPuzzle,
       saveUnlock: (id) => preferences.setString(_progressKey, id),
-      resetProgress: () => preferences.remove(_progressKey),
+      savedHelp: savedHelp ?? const [],
+      saveHelp: (mechanics) =>
+          preferences.setStringList(_helpProgressKey, mechanics),
+      resetProgress: () =>
+          preferences.clear(allowList: {_progressKey, _helpProgressKey}),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),
@@ -60,10 +90,14 @@ class TarotSquaredApp extends StatefulWidget {
   const TarotSquaredApp({
     this.initialLanguage,
     this.saveLanguage,
+    this.initialCardEdition,
+    this.saveCardEdition,
     required this.catalog,
     required this.artwork,
     this.unlockedPuzzle,
     this.saveUnlock,
+    this.savedHelp = const [],
+    this.saveHelp,
     this.resetProgress,
     this.savedLives,
     this.saveLives,
@@ -73,10 +107,14 @@ class TarotSquaredApp extends StatefulWidget {
 
   final String? initialLanguage;
   final Future<void> Function(String)? saveLanguage;
+  final CardEdition? initialCardEdition;
+  final Future<void> Function(CardEdition)? saveCardEdition;
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final String? unlockedPuzzle;
   final Future<void> Function(String)? saveUnlock;
+  final List<String> savedHelp;
+  final Future<void> Function(List<String>)? saveHelp;
   final Future<void> Function()? resetProgress;
   final List<String>? savedLives;
   final Future<void> Function(List<String>)? saveLives;
@@ -89,13 +127,20 @@ class TarotSquaredApp extends StatefulWidget {
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   final _routes = RouteObserver<PageRoute<dynamic>>();
-  DisplayCard? _firstPathCard;
+  late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
   late final _unlockedIndex = ValueNotifier(
     widget.catalog.unlockedIndex(widget.unlockedPuzzle),
   );
+  late final _helpProgress = HelpProgress(
+    catalog: widget.catalog,
+    clearedCount: _unlockedIndex.value,
+    saved: widget.savedHelp,
+    save: widget.saveHelp,
+  );
   Future<void> _pendingUnlockSave = Future.value();
+  Future<void> _pendingCardEditionSave = Future.value();
 
   @override
   void initState() {
@@ -131,6 +176,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     }
   }
 
+  void _selectCardEdition(CardEdition edition) {
+    if (_cardEdition == edition) return;
+    setState(() => _cardEdition = edition);
+    _pendingCardEditionSave = _pendingCardEditionSave.then((_) async {
+      try {
+        await widget.saveCardEdition?.call(edition);
+      } on PlatformException catch (error) {
+        debugPrint('Could not save the card theme: ${error.code}');
+      }
+    });
+  }
+
   void _recordClear(PuzzleDefinition puzzle) {
     final index = widget.catalog.puzzles.indexOf(puzzle);
     if (index != _unlockedIndex.value) return;
@@ -145,26 +202,24 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 
   Future<bool> _resetLevels() async {
-    await _pendingUnlockSave;
+    await Future.wait([_pendingUnlockSave, _helpProgress.pendingSave]);
     try {
       await widget.resetProgress?.call();
     } on PlatformException catch (error) {
       debugPrint('Could not reset puzzle progress: ${error.code}');
       return false;
     }
-    if (mounted) _unlockedIndex.value = 0;
+    if (mounted) {
+      _helpProgress.reset();
+      _unlockedIndex.value = 0;
+    }
     return true;
-  }
-
-  List<DisplayCard> _dealPathCards() {
-    final cards = DisplayCard.shuffled(previousFirst: _firstPathCard);
-    _firstPathCard = cards.first;
-    return cards;
   }
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorObservers: [_routes],
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       locale: _locale,
@@ -173,7 +228,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         AppLocalizations.delegate,
         ...GlobalMaterialLocalizations.delegates,
       ],
-      navigatorObservers: [_routes],
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: const ColorScheme.light(
@@ -186,155 +240,137 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         scaffoldBackgroundColor: paper,
         splashFactory: InkRipple.splashFactory,
       ),
-      home: _HomePage(
-        routes: _routes,
-        onLanguageSelected: _selectLanguage,
-        onResetLevels: _resetLevels,
-        onPlay: (context) => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (context) => CampaignPage(
-              catalog: widget.catalog,
-              artwork: widget.artwork,
-              lives: _lives,
-              unlockedIndex: _unlockedIndex,
-              onClear: _recordClear,
-              routes: _routes,
-              dealCards: _dealPathCards,
-            ),
-          ),
-        ),
+      builder: (context, child) => CardEditionScope(
+        edition: _cardEdition ?? CardEdition.scenic,
+        child: child!,
       ),
+      home: _cardEdition == null
+          ? CardEditionPage(onSelected: _selectCardEdition)
+          : _HomePage(
+              routes: _routes,
+              onLanguageSelected: _selectLanguage,
+              onCardEditionSelected: _selectCardEdition,
+              onResetLevels: _resetLevels,
+              onPlay: (context) => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (context) => CampaignPage(
+                    catalog: widget.catalog,
+                    artwork: _cardEdition!.isAbstract
+                        ? widget.artwork.minimalist
+                        : widget.artwork,
+                    routes: _routes,
+                    lives: _lives,
+                    unlockedIndex: _unlockedIndex,
+                    helpProgress: _helpProgress,
+                    onClear: _recordClear,
+                  ),
+                ),
+              ),
+            ),
     );
   }
 }
 
-class _HomePage extends StatefulWidget {
+class _HomePage extends StatelessWidget {
   const _HomePage({
     required this.routes,
     required this.onLanguageSelected,
+    required this.onCardEditionSelected,
     required this.onResetLevels,
     required this.onPlay,
   });
 
   final RouteObserver<PageRoute<dynamic>> routes;
   final Future<void> Function(Locale) onLanguageSelected;
+  final ValueChanged<CardEdition> onCardEditionSelected;
   final Future<bool> Function() onResetLevels;
   final void Function(BuildContext) onPlay;
-
-  @override
-  State<_HomePage> createState() => _HomePageState();
-}
-
-class _HomePageState extends State<_HomePage> with RouteAware {
-  late final AppLifecycleListener _lifecycle;
-  var _coverCards = DisplayCard.shuffled();
-  late var _coverCard = _coverCards.removeAt(0);
-
-  @override
-  void initState() {
-    super.initState();
-    _lifecycle = AppLifecycleListener(
-      onResume: () {
-        if (ModalRoute.isCurrentOf(context) == true) _drawCover();
-      },
-    );
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final route = ModalRoute.of(context);
-    if (route is PageRoute<dynamic>) widget.routes.subscribe(this, route);
-  }
-
-  @override
-  void didPopNext() => _drawCover();
-
-  @override
-  void dispose() {
-    _lifecycle.dispose();
-    widget.routes.unsubscribe(this);
-    super.dispose();
-  }
-
-  void _drawCover() {
-    setState(() {
-      if (_coverCards.isEmpty) {
-        _coverCards = DisplayCard.shuffled(previousFirst: _coverCard);
-      }
-      _coverCard = _coverCards.removeAt(0);
-    });
-  }
 
   Future<void> _showSettings(BuildContext context) async {
     final chosen = await showModalBottomSheet<Locale>(
       context: context,
       useSafeArea: true,
-      backgroundColor: paper,
-      shape: const RoundedRectangleBorder(side: BorderSide(color: ink)),
-      builder: (context) => _SettingsSheet(onResetLevels: widget.onResetLevels),
+      isScrollControlled: !CardEditionScope.of(context).isAbstract,
+      backgroundColor: Colors.transparent,
+      builder: (context) => _SettingsSheet(
+        onResetLevels: onResetLevels,
+        onCardEditionSelected: onCardEditionSelected,
+      ),
     );
-    if (mounted && chosen != null) await widget.onLanguageSelected(chosen);
+    if (context.mounted && chosen != null) await onLanguageSelected(chosen);
   }
 
   @override
   Widget build(BuildContext context) {
+    if (CardEditionScope.of(context).isAbstract) {
+      return _MinimalistHomePage(
+        routes: routes,
+        onSettings: _showSettings,
+        onPlay: onPlay,
+      );
+    }
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
-      body: PaperSurface(
+      body: IllustratedWorld(
+        landscape: StoryLandscape.titleScreen,
+        alignment: const Alignment(0, -.30),
         child: SafeArea(
+          minimum: const EdgeInsets.fromLTRB(18, 8, 18, 18),
           child: LayoutBuilder(
-            builder: (context, box) {
-              return SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: 24),
-                child: Center(
-                  child: ConstrainedBox(
-                    constraints: BoxConstraints(
-                      maxWidth: 480,
-                      minHeight: box.maxHeight,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        Row(
-                          children: [
-                            const ExcludeSemantics(child: _DeckMark()),
-                            const SizedBox(width: 12),
-                            const Expanded(child: Divider(color: rule)),
-                            const SizedBox(width: 12),
-                            IconButton.outlined(
-                              tooltip: strings.settings,
-                              style: IconButton.styleFrom(
-                                shape: const RoundedRectangleBorder(),
-                              ),
-                              onPressed: () => _showSettings(context),
-                              icon: const Icon(
-                                Icons.settings_outlined,
-                                size: 22,
-                              ),
-                            ),
-                          ],
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 26),
-                          child: _HomeCover(
-                            title: strings.appTitle,
-                            card: _coverCard,
-                            maxHeight: (box.maxHeight * .57).clamp(230, 420),
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 22),
-                          child: PlayAction(
-                            label: strings.play,
-                            onPressed: () => widget.onPlay(context),
-                          ),
-                        ),
-                      ],
+            builder: (context, viewport) {
+              final wide =
+                  viewport.maxWidth >= 600 &&
+                  viewport.maxWidth > viewport.maxHeight;
+              final titleWidth = (viewport.maxWidth * (wide ? .43 : .91)).clamp(
+                150.0,
+                420.0,
+              );
+              final foolWidth = math.min(
+                viewport.maxWidth * (wide ? .24 : .49),
+                viewport.maxHeight * (wide ? .42 : .27),
+              );
+              final title = SizedBox(
+                width: titleWidth,
+                child: _HomeTitle(
+                  title: strings.appTitle,
+                  size: (titleWidth * .145).clamp(30.0, 58.0),
+                ),
+              );
+              final play = SizedBox(
+                width: (titleWidth * .61).clamp(146.0, 224.0),
+                child: _HomePlay(
+                  label: strings.play,
+                  onPressed: () => onPlay(context),
+                ),
+              );
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  Align(
+                    alignment: Alignment(wide ? .44 : -.59, wide ? .48 : .24),
+                    child: FoolSprite(width: foolWidth),
+                  ),
+                  if (wide)
+                    Align(
+                      alignment: const Alignment(-.71, .06),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [title, const SizedBox(height: 19), play],
+                      ),
+                    )
+                  else ...[
+                    Align(alignment: const Alignment(0, -.71), child: title),
+                    Align(alignment: const Alignment(0, .83), child: play),
+                  ],
+                  Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: TrailButton(
+                      tooltip: strings.settings,
+                      onPressed: () => _showSettings(context),
+                      icon: const Icon(Icons.settings_outlined, size: 22),
                     ),
                   ),
-                ),
+                ],
               );
             },
           ),
@@ -344,22 +380,27 @@ class _HomePageState extends State<_HomePage> with RouteAware {
   }
 }
 
-class _DeckMark extends StatelessWidget {
-  const _DeckMark();
+class _HomeTitle extends StatelessWidget {
+  const _HomeTitle({required this.title, required this.size});
+
+  final String title;
+  final double size;
 
   @override
-  Widget build(BuildContext context) => SizedBox.square(
-    dimension: 38,
-    child: DecoratedBox(
-      decoration: const BoxDecoration(color: ink),
-      child: Center(
-        child: Transform.rotate(
-          angle: .785398163,
-          child: Container(
-            width: 13,
-            height: 13,
-            decoration: BoxDecoration(
-              border: Border.all(color: paleGold, width: 1.5),
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: CustomPaint(
+      painter: const _HomeScrollPainter(),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(26, 18, 26, 19),
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            title,
+            style: displayType(size).copyWith(
+              color: const Color(0xFF523221),
+              fontWeight: FontWeight.w700,
+              height: 1.04,
             ),
           ),
         ),
@@ -368,79 +409,103 @@ class _DeckMark extends StatelessWidget {
   );
 }
 
-class _HomeCover extends StatelessWidget {
-  const _HomeCover({
-    required this.title,
-    required this.card,
-    required this.maxHeight,
-  });
-
-  final String title;
-  final DisplayCard card;
-  final double maxHeight;
+class _HomeScrollPainter extends CustomPainter {
+  const _HomeScrollPainter();
 
   @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: maxHeight,
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final cardWidth = (box.maxHeight * TarotCardFace.aspectRatio).clamp(
-            0.0,
-            box.maxWidth * .52,
-          );
-          final remaining = box.maxWidth - cardWidth - 4;
-          return Stack(
-            alignment: Alignment.centerLeft,
-            children: [
-              Positioned(
-                right: 0,
-                width: cardWidth,
-                child: DisplayCardFace(
-                  key: const Key('home-cover-card'),
-                  card: card,
-                ),
-              ),
-              SizedBox(
-                width: remaining,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(width: 34, height: 3, color: rust),
-                    const SizedBox(height: 16),
-                    Semantics(
-                      header: true,
-                      label: title,
-                      excludeSemantics: true,
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          title.replaceFirst(' ', '\n'),
-                          style: displayType((remaining * .30).clamp(29, 74)),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(height: 18),
-                    const Icon(Icons.auto_awesome, size: 21, color: rust),
-                  ],
-                ),
-              ),
-            ],
-          );
-        },
-      ),
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final h = size.height;
+    final scroll = Path()
+      ..moveTo(14, 11)
+      ..quadraticBezierTo(w * .5, -3, w - 14, 11)
+      ..quadraticBezierTo(w - 15, h * .26, w - 3, h * .41)
+      ..quadraticBezierTo(w - 16, h * .63, w - 13, h - 9)
+      ..quadraticBezierTo(w * .5, h + 1, 13, h - 9)
+      ..quadraticBezierTo(16, h * .63, 3, h * .41)
+      ..quadraticBezierTo(15, h * .26, 14, 11)
+      ..close();
+    canvas.drawPath(
+      scroll.shift(const Offset(0, 4)),
+      Paint()..color = const Color(0x83523B2C),
+    );
+    canvas.drawPath(scroll, Paint()..color = const Color(0xFFF5E0AB));
+    canvas.drawPath(
+      scroll,
+      Paint()
+        ..color = const Color(0xFF6E4A30)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2,
+    );
+    final inner = Path()
+      ..moveTo(22, 14)
+      ..quadraticBezierTo(w * .5, 3, w - 22, 14)
+      ..moveTo(22, h - 14)
+      ..quadraticBezierTo(w * .5, h - 6, w - 22, h - 14);
+    canvas.drawPath(
+      inner,
+      Paint()
+        ..color = const Color(0xFFC2985D)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..strokeCap = StrokeCap.round,
     );
   }
+
+  @override
+  bool shouldRepaint(_HomeScrollPainter oldDelegate) => false;
+}
+
+class _HomePlay extends StatelessWidget {
+  const _HomePlay({required this.label, required this.onPressed});
+
+  final String label;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: const ShapeDecoration(
+      shape: StadiumBorder(),
+      shadows: [BoxShadow(color: Color(0xB3553524), offset: Offset(0, 4))],
+    ),
+    child: FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        minimumSize: const Size(0, 57),
+        backgroundColor: const Color(0xFFB54C31),
+        foregroundColor: const Color(0xFFFFEDC0),
+        shape: const StadiumBorder(
+          side: BorderSide(color: Color(0xFFE8BB6A), width: 2.5),
+        ),
+        textStyle: displayType(27).copyWith(fontWeight: FontWeight.w700),
+      ),
+      child: Text(label),
+    ),
+  );
 }
 
 class _SettingsSheet extends StatelessWidget {
-  const _SettingsSheet({required this.onResetLevels});
+  const _SettingsSheet({
+    required this.onResetLevels,
+    required this.onCardEditionSelected,
+  });
 
   final Future<bool> Function() onResetLevels;
+  final ValueChanged<CardEdition> onCardEditionSelected;
 
   static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
+
+  Future<void> _chooseEdition(BuildContext context, CardEdition edition) async {
+    final chosen = await Navigator.of(context).push<CardEdition>(
+      MaterialPageRoute(
+        builder: (context) => CardEditionPage(
+          initialEdition: edition,
+          onSelected: (value) => Navigator.of(context).pop(value),
+        ),
+      ),
+    );
+    if (context.mounted && chosen != null) onCardEditionSelected(chosen);
+  }
 
   Future<void> _confirmReset(BuildContext context) async {
     final strings = AppLocalizations.of(context)!;
@@ -455,8 +520,11 @@ class _SettingsSheet extends StatelessWidget {
           child: PaperDialog(
             title: strings.resetLevelsTitle,
             closeEnabled: !saving,
-            content: Text(
-              failed ? strings.resetLevelsFailed : strings.resetLevelsWarning,
+            content: DialogNote(
+              icon: const Icon(Icons.restart_alt_rounded, size: 22, color: ink),
+              text: failed
+                  ? strings.resetLevelsFailed
+                  : strings.resetLevelsWarning,
             ),
             actions: [
               DialogAction(
@@ -496,57 +564,100 @@ class _SettingsSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
+    final edition = CardEditionScope.of(context);
+    final header = Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: edition.isAbstract
+              ? Text(strings.settings, style: displayType(31))
+              : StoryPlaque(title: strings.settings, titleSize: 28),
+        ),
+        const DialogCloseButton(),
+      ],
+    );
+    final rows = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const StoryCards(),
+          title: Text(strings.cardTheme, style: boardValueType(18)),
+          subtitle: Text(edition.label(strings), style: labelType),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => _chooseEdition(context, edition),
+        ),
+        const Divider(height: 1, color: rule),
+        const SizedBox(height: 12),
+        Text(
+          strings.language,
+          style: edition.isAbstract ? labelType : boardValueType(18),
+        ),
+        const SizedBox(height: 8),
+        for (final entry in names.entries) ...[
+          const Divider(height: 1, color: rule),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              entry.value,
+              style: edition.isAbstract
+                  ? null
+                  : labelType.copyWith(fontSize: 15),
+            ),
+            selected: entry.key == language,
+            trailing: Icon(
+              entry.key == language
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+              color: entry.key == language ? rust : mutedInk,
+              size: 20,
+            ),
+            onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+          ),
+        ],
+        const Divider(height: 1, color: rule),
+        const SizedBox(height: 12),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          textColor: rust,
+          iconColor: rust,
+          title: Text(
+            strings.resetLevels,
+            style: edition.isAbstract ? null : boardValueType(17, color: rust),
+          ),
+          trailing: const Icon(Icons.restart_alt),
+          onTap: () => _confirmReset(context),
+        ),
+      ],
+    );
     return SafeArea(
       top: false,
-      child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Row(
-              children: [
-                Expanded(
-                  child: Semantics(
-                    header: true,
-                    child: Text(strings.settings, style: displayType(31)),
+      child: edition.isAbstract
+          ? PaperSurface(
+              child: Material(
+                type: MaterialType.transparency,
+                child: SingleChildScrollView(
+                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 12,
+                    children: [header, rows],
                   ),
                 ),
-                const DialogCloseButton(),
-              ],
-            ),
-            const SizedBox(height: 12),
-            Text(strings.language, style: labelType),
-            const SizedBox(height: 8),
-            for (final entry in names.entries) ...[
-              const Divider(height: 1, color: rule),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                title: Text(entry.value),
-                selected: entry.key == language,
-                trailing: Icon(
-                  entry.key == language
-                      ? Icons.radio_button_checked
-                      : Icons.radio_button_unchecked,
-                  color: entry.key == language ? rust : mutedInk,
-                  size: 20,
-                ),
-                onTap: () => Navigator.of(context).pop(Locale(entry.key)),
               ),
-            ],
-            const Divider(height: 1, color: rule),
-            const SizedBox(height: 12),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              textColor: rust,
-              iconColor: rust,
-              title: Text(strings.resetLevels),
-              trailing: const Icon(Icons.restart_alt),
-              onTap: () => _confirmReset(context),
+            )
+          : Padding(
+              padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
+              child: Center(
+                heightFactor: 1,
+                child: DialogPanel(
+                  header: header,
+                  content: rows,
+                  actions: const [],
+                ),
+              ),
             ),
-          ],
-        ),
-      ),
     );
   }
 }

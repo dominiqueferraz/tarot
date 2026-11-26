@@ -1,9 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="-30 -30 60 60">
-  <g transform="rotate(30.37)">
-    <path d="M-5 10V-16L0 -31L5 -16V10Z" fill="#252720"/>
-    <path d="M0 -29L5 -16V8H0Z" fill="#8C9B93"/>
-    <rect x="-13" y="8" width="26" height="4" fill="#CA922F"/>
-    <rect x="-2" y="12" width="4" height="12" fill="#252720"/>
-    <circle cy="26" r="3.5" fill="#9F4027"/>
-  </g>
-</svg>
+    <g transform="rotate(30)">
+      <path d="M-5.2 8V-16L-.7-29Q0-30 .7-29L5.2-16V8Z" fill="#8b9e9c" stroke="#30382f" stroke-width="2.1" stroke-linejoin="round"/>
+      <path d="M0-26L4.1-15.8V7.2H0Z" fill="#4d6870"/>
+      <path d="M-1.8-22.7L-3.6-15.8V5" fill="none" stroke="#d4ddd0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="-3.15" y="9" width="6.3" height="16" rx="1.5" fill="#633e2e" stroke="#392b20" stroke-width="1.7"/>
+      <path d="M-1 13H1.1M-1 17H1.1M-1 21H1.1" stroke="#ae7651" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="-12.2" y="7.1" width="24.4" height="5.4" rx="1.8" fill="#d1a049" stroke="#6d4a27" stroke-width="1.8"/>
+      <path d="M-9.5 8.65H9.3" stroke="#f8d281" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cy="25" r="3.7" fill="#a3462b" stroke="#553321" stroke-width="1.5"/>
+      <path d="M-.8 23.7Q0 23.2.8 23.7" fill="none" stroke="#d7895c" stroke-width="1.5" stroke-linecap="round"/>
+    </g></svg>

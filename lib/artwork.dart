@@ -1,3 +1,6 @@
+import 'dart:ui' as ui;
+
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -12,7 +15,20 @@ enum Art {
   quayPier('quay-pier'),
   mill('mill'),
   foolJourney('fool-journey'),
-  fool('fool', Offset(32, 56)),
+  scenicFoolCard(
+    'scenic-00-the-fool',
+    Offset.zero,
+    Size(384, 576),
+    'marseille-illustrated',
+  ),
+  minimalFoolCard(
+    'illustrated-00-the-fool',
+    Offset.zero,
+    Size(384, 576),
+    'marseille-illustrated',
+  ),
+  fool('fool-world', Offset(24, 65), Size(48, 66)),
+  trailSign('trail-sign-world', Offset(19, 60), Size(38, 61)),
   mooredBoat('moored-boat', Offset(8, 12)),
   wand('wand', Offset(30, 30)),
   cup('cup', Offset(30, 30)),
@@ -25,27 +41,90 @@ enum Art {
   ruinedWall('ruined-wall', Offset(68, 68)),
   lantern('lantern', Offset(24, 33));
 
-  const Art(this.file, [this.pivot = Offset.zero]);
+  const Art(
+    this.file, [
+    this.pivot = Offset.zero,
+    this.rasterSize,
+    this.folder = 'art',
+  ]);
   final String file;
   final Offset pivot;
 
-  String get path => 'assets/art/$file.svg';
+  final Size? rasterSize;
+  final String folder;
+
+  String get path =>
+      'assets/$folder/$file.${rasterSize == null ? 'svg' : 'webp'}';
 }
 
 class Artwork {
-  Artwork._(this._pictures);
+  Artwork._(
+    this._pictures,
+    this._images,
+    this._minimalistPictures, {
+    this.isMinimalist = false,
+  });
+
+  final bool isMinimalist;
+  final Map<Art, PictureInfo> _minimalistPictures;
+  late final Artwork minimalist = Artwork._(
+    _pictures,
+    _images,
+    _minimalistPictures,
+    isMinimalist: true,
+  );
 
   final Map<Art, PictureInfo> _pictures;
+  final Map<Art, ui.Image> _images;
   static Future<Artwork>? _loading;
 
   static Future<Artwork> load() => _loading ??= _load();
 
   static Future<Artwork> _load() async {
-    final pictures = await Future.wait([
-      for (final art in Art.values)
-        vg.loadPicture(SvgAssetLoader(art.path), null),
-    ]);
-    return Artwork._({for (final art in Art.values) art: pictures[art.index]});
+    final pictures = <Art, PictureInfo>{};
+    final images = <Art, ui.Image>{};
+    await Future.wait(
+      Art.values.map((art) async {
+        if (art.rasterSize == null) {
+          pictures[art] = await vg.loadPicture(SvgAssetLoader(art.path), null);
+        } else {
+          final data = await rootBundle.load(art.path);
+          final codec = await ui.instantiateImageCodec(
+            data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes),
+          );
+          try {
+            images[art] = (await codec.getNextFrame()).image;
+          } finally {
+            codec.dispose();
+          }
+        }
+      }),
+    );
+    const originals = {
+      Art.coin,
+      Art.cup,
+      Art.lantern,
+      Art.marker,
+      Art.mill,
+      Art.mooredBoat,
+      Art.quayPier,
+      Art.sword,
+      Art.wand,
+      Art.fool,
+    };
+    final minimalistPictures = <Art, PictureInfo>{};
+    await Future.wait(
+      originals.map((art) async {
+        final path = art == Art.fool
+            ? 'assets/art/fool.svg'
+            : 'assets/minimalist/${art.file}.svg';
+        minimalistPictures[art] = await vg.loadPicture(
+          SvgAssetLoader(path),
+          null,
+        );
+      }),
+    );
+    return Artwork._(pictures, images, minimalistPictures);
   }
 
   void paint(
@@ -55,19 +134,30 @@ class Artwork {
     double scale = 1,
     double opacity = 1,
   }) {
-    final asset = _pictures[art]!;
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
     canvas.scale(scale);
-    canvas.translate(-art.pivot.dx, -art.pivot.dy);
-    if (opacity < 1) {
-      canvas.saveLayer(
-        Offset.zero & asset.size,
-        Paint()..color = Color.from(alpha: opacity, red: 1, green: 1, blue: 1),
+    final pivot = isMinimalist && art == Art.fool
+        ? const Offset(32, 56)
+        : art.pivot;
+    canvas.translate(-pivot.dx, -pivot.dy);
+    final original = isMinimalist ? _minimalistPictures[art] : null;
+    final image = original == null ? _images[art] : null;
+    final tint = Paint()
+      ..color = Color.from(alpha: opacity, red: 1, green: 1, blue: 1);
+    if (image == null) {
+      final asset = original ?? _pictures[art]!;
+      if (opacity < 1) canvas.saveLayer(Offset.zero & asset.size, tint);
+      canvas.drawPicture(asset.picture);
+      if (opacity < 1) canvas.restore();
+    } else {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+        Offset.zero & art.rasterSize!,
+        tint..filterQuality = FilterQuality.medium,
       );
     }
-    canvas.drawPicture(asset.picture);
-    if (opacity < 1) canvas.restore();
     canvas.restore();
   }
 }

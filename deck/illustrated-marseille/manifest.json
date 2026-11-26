@@ -1,0 +1,713 @@
+{
+  "name": "Tarot Squared · Illustrated Marseille",
+  "language": "en",
+  "frame_proportions": {
+    "width": 70,
+    "height": 120
+  },
+  "reference": "../marseille/manifest.json",
+  "cards": [
+    {
+      "id": "majors/00-the-fool",
+      "arcana": "major",
+      "suit": null,
+      "rank": 0,
+      "number": "",
+      "title": "The Fool",
+      "artwork": "../../assets/marseille-illustrated/illustrated-00-the-fool.webp"
+    },
+    {
+      "id": "majors/01-the-magician",
+      "arcana": "major",
+      "suit": null,
+      "rank": 1,
+      "number": "I",
+      "title": "The Magician",
+      "artwork": "../../assets/marseille-illustrated/illustrated-01-the-magician.webp"
+    },
+    {
+      "id": "majors/02-the-high-priestess",
+      "arcana": "major",
+      "suit": null,
+      "rank": 2,
+      "number": "II",
+      "title": "The High Priestess",
+      "artwork": "../../assets/marseille-illustrated/illustrated-02-the-high-priestess.webp"
+    },
+    {
+      "id": "majors/03-the-empress",
+      "arcana": "major",
+      "suit": null,
+      "rank": 3,
+      "number": "III",
+      "title": "The Empress",
+      "artwork": "../../assets/marseille-illustrated/illustrated-03-the-empress.webp"
+    },
+    {
+      "id": "majors/04-the-emperor",
+      "arcana": "major",
+      "suit": null,
+      "rank": 4,
+      "number": "IV",
+      "title": "The Emperor",
+      "artwork": "../../assets/marseille-illustrated/illustrated-04-the-emperor.webp"
+    },
+    {
+      "id": "majors/05-the-hierophant",
+      "arcana": "major",
+      "suit": null,
+      "rank": 5,
+      "number": "V",
+      "title": "The Hierophant",
+      "artwork": "../../assets/marseille-illustrated/illustrated-05-the-hierophant.webp"
+    },
+    {
+      "id": "majors/06-the-lovers",
+      "arcana": "major",
+      "suit": null,
+      "rank": 6,
+      "number": "VI",
+      "title": "The Lovers",
+      "artwork": "../../assets/marseille-illustrated/illustrated-06-the-lovers.webp"
+    },
+    {
+      "id": "majors/07-the-chariot",
+      "arcana": "major",
+      "suit": null,
+      "rank": 7,
+      "number": "VII",
+      "title": "The Chariot",
+      "artwork": "../../assets/marseille-illustrated/illustrated-07-the-chariot.webp"
+    },
+    {
+      "id": "majors/08-justice",
+      "arcana": "major",
+      "suit": null,
+      "rank": 8,
+      "number": "VIII",
+      "title": "Justice",
+      "artwork": "../../assets/marseille-illustrated/illustrated-08-justice.webp"
+    },
+    {
+      "id": "majors/09-the-hermit",
+      "arcana": "major",
+      "suit": null,
+      "rank": 9,
+      "number": "IX",
+      "title": "The Hermit",
+      "artwork": "../../assets/marseille-illustrated/illustrated-09-the-hermit.webp"
+    },
+    {
+      "id": "majors/10-wheel-of-fortune",
+      "arcana": "major",
+      "suit": null,
+      "rank": 10,
+      "number": "X",
+      "title": "Wheel of Fortune",
+      "artwork": "../../assets/marseille-illustrated/illustrated-10-wheel-of-fortune.webp"
+    },
+    {
+      "id": "majors/11-strength",
+      "arcana": "major",
+      "suit": null,
+      "rank": 11,
+      "number": "XI",
+      "title": "Strength",
+      "artwork": "../../assets/marseille-illustrated/illustrated-11-strength.webp"
+    },
+    {
+      "id": "majors/12-the-hanged-man",
+      "arcana": "major",
+      "suit": null,
+      "rank": 12,
+      "number": "XII",
+      "title": "The Hanged Man",
+      "artwork": "../../assets/marseille-illustrated/illustrated-12-the-hanged-man.webp"
+    },
+    {
+      "id": "majors/13-death",
+      "arcana": "major",
+      "suit": null,
+      "rank": 13,
+      "number": "XIII",
+      "title": "",
+      "artwork": "../../assets/marseille-illustrated/illustrated-13-death.webp"
+    },
+    {
+      "id": "majors/14-temperance",
+      "arcana": "major",
+      "suit": null,
+      "rank": 14,
+      "number": "XIV",
+      "title": "Temperance",
+      "artwork": "../../assets/marseille-illustrated/illustrated-14-temperance.webp"
+    },
+    {
+      "id": "majors/15-the-devil",
+      "arcana": "major",
+      "suit": null,
+      "rank": 15,
+      "number": "XV",
+      "title": "The Devil",
+      "artwork": "../../assets/marseille-illustrated/illustrated-15-the-devil.webp"
+    },
+    {
+      "id": "majors/16-the-tower",
+      "arcana": "major",
+      "suit": null,
+      "rank": 16,
+      "number": "XVI",
+      "title": "The Tower",
+      "artwork": "../../assets/marseille-illustrated/illustrated-16-the-tower.webp"
+    },
+    {
+      "id": "majors/17-the-star",
+      "arcana": "major",
+      "suit": null,
+      "rank": 17,
+      "number": "XVII",
+      "title": "The Star",
+      "artwork": "../../assets/marseille-illustrated/illustrated-17-the-star.webp"
+    },
+    {
+      "id": "majors/18-the-moon",
+      "arcana": "major",
+      "suit": null,
+      "rank": 18,
+      "number": "XVIII",
+      "title": "The Moon",
+      "artwork": "../../assets/marseille-illustrated/illustrated-18-the-moon.webp"
+    },
+    {
+      "id": "majors/19-the-sun",
+      "arcana": "major",
+      "suit": null,
+      "rank": 19,
+      "number": "XIX",
+      "title": "The Sun",
+      "artwork": "../../assets/marseille-illustrated/illustrated-19-the-sun.webp"
+    },
+    {
+      "id": "majors/20-judgement",
+      "arcana": "major",
+      "suit": null,
+      "rank": 20,
+      "number": "XX",
+      "title": "Judgement",
+      "artwork": "../../assets/marseille-illustrated/illustrated-20-judgement.webp"
+    },
+    {
+      "id": "majors/21-the-world",
+      "arcana": "major",
+      "suit": null,
+      "rank": 21,
+      "number": "XXI",
+      "title": "The World",
+      "artwork": "../../assets/marseille-illustrated/illustrated-21-the-world.webp"
+    },
+    {
+      "id": "wands/01-ace-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 1,
+      "number": "I",
+      "title": "Ace of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-01-ace-of-wands.svg"
+    },
+    {
+      "id": "wands/02-two-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 2,
+      "number": "II",
+      "title": "Two of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-02-two-of-wands.svg"
+    },
+    {
+      "id": "wands/03-three-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 3,
+      "number": "III",
+      "title": "Three of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-03-three-of-wands.svg"
+    },
+    {
+      "id": "wands/04-four-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 4,
+      "number": "IV",
+      "title": "Four of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-04-four-of-wands.svg"
+    },
+    {
+      "id": "wands/05-five-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 5,
+      "number": "V",
+      "title": "Five of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-05-five-of-wands.svg"
+    },
+    {
+      "id": "wands/06-six-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 6,
+      "number": "VI",
+      "title": "Six of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-06-six-of-wands.svg"
+    },
+    {
+      "id": "wands/07-seven-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 7,
+      "number": "VII",
+      "title": "Seven of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-07-seven-of-wands.svg"
+    },
+    {
+      "id": "wands/08-eight-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 8,
+      "number": "VIII",
+      "title": "Eight of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-08-eight-of-wands.svg"
+    },
+    {
+      "id": "wands/09-nine-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 9,
+      "number": "IX",
+      "title": "Nine of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-09-nine-of-wands.svg"
+    },
+    {
+      "id": "wands/10-ten-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 10,
+      "number": "X",
+      "title": "Ten of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-10-ten-of-wands.svg"
+    },
+    {
+      "id": "wands/11-page-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 11,
+      "number": "",
+      "title": "Page of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-11-page-of-wands.webp"
+    },
+    {
+      "id": "wands/12-knight-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 12,
+      "number": "",
+      "title": "Knight of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-12-knight-of-wands.webp"
+    },
+    {
+      "id": "wands/13-queen-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 13,
+      "number": "",
+      "title": "Queen of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-13-queen-of-wands.webp"
+    },
+    {
+      "id": "wands/14-king-of-wands",
+      "arcana": "minor",
+      "suit": "wands",
+      "rank": 14,
+      "number": "",
+      "title": "King of Wands",
+      "artwork": "../../assets/marseille-illustrated/illustrated-14-king-of-wands.webp"
+    },
+    {
+      "id": "cups/01-ace-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 1,
+      "number": "I",
+      "title": "Ace of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-01-ace-of-cups.svg"
+    },
+    {
+      "id": "cups/02-two-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 2,
+      "number": "II",
+      "title": "Two of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-02-two-of-cups.svg"
+    },
+    {
+      "id": "cups/03-three-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 3,
+      "number": "III",
+      "title": "Three of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-03-three-of-cups.svg"
+    },
+    {
+      "id": "cups/04-four-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 4,
+      "number": "IV",
+      "title": "Four of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-04-four-of-cups.svg"
+    },
+    {
+      "id": "cups/05-five-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 5,
+      "number": "V",
+      "title": "Five of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-05-five-of-cups.svg"
+    },
+    {
+      "id": "cups/06-six-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 6,
+      "number": "VI",
+      "title": "Six of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-06-six-of-cups.svg"
+    },
+    {
+      "id": "cups/07-seven-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 7,
+      "number": "VII",
+      "title": "Seven of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-07-seven-of-cups.svg"
+    },
+    {
+      "id": "cups/08-eight-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 8,
+      "number": "VIII",
+      "title": "Eight of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-08-eight-of-cups.svg"
+    },
+    {
+      "id": "cups/09-nine-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 9,
+      "number": "IX",
+      "title": "Nine of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-09-nine-of-cups.svg"
+    },
+    {
+      "id": "cups/10-ten-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 10,
+      "number": "X",
+      "title": "Ten of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-10-ten-of-cups.svg"
+    },
+    {
+      "id": "cups/11-page-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 11,
+      "number": "",
+      "title": "Page of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-11-page-of-cups.webp"
+    },
+    {
+      "id": "cups/12-knight-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 12,
+      "number": "",
+      "title": "Knight of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-12-knight-of-cups.webp"
+    },
+    {
+      "id": "cups/13-queen-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 13,
+      "number": "",
+      "title": "Queen of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-13-queen-of-cups.webp"
+    },
+    {
+      "id": "cups/14-king-of-cups",
+      "arcana": "minor",
+      "suit": "cups",
+      "rank": 14,
+      "number": "",
+      "title": "King of Cups",
+      "artwork": "../../assets/marseille-illustrated/illustrated-14-king-of-cups.webp"
+    },
+    {
+      "id": "swords/01-ace-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 1,
+      "number": "I",
+      "title": "Ace of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-01-ace-of-swords.svg"
+    },
+    {
+      "id": "swords/02-two-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 2,
+      "number": "II",
+      "title": "Two of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-02-two-of-swords.svg"
+    },
+    {
+      "id": "swords/03-three-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 3,
+      "number": "III",
+      "title": "Three of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-03-three-of-swords.svg"
+    },
+    {
+      "id": "swords/04-four-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 4,
+      "number": "IV",
+      "title": "Four of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-04-four-of-swords.svg"
+    },
+    {
+      "id": "swords/05-five-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 5,
+      "number": "V",
+      "title": "Five of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-05-five-of-swords.svg"
+    },
+    {
+      "id": "swords/06-six-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 6,
+      "number": "VI",
+      "title": "Six of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-06-six-of-swords.svg"
+    },
+    {
+      "id": "swords/07-seven-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 7,
+      "number": "VII",
+      "title": "Seven of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-07-seven-of-swords.svg"
+    },
+    {
+      "id": "swords/08-eight-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 8,
+      "number": "VIII",
+      "title": "Eight of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-08-eight-of-swords.svg"
+    },
+    {
+      "id": "swords/09-nine-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 9,
+      "number": "IX",
+      "title": "Nine of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-09-nine-of-swords.svg"
+    },
+    {
+      "id": "swords/10-ten-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 10,
+      "number": "X",
+      "title": "Ten of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-10-ten-of-swords.svg"
+    },
+    {
+      "id": "swords/11-page-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 11,
+      "number": "",
+      "title": "Page of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-11-page-of-swords.webp"
+    },
+    {
+      "id": "swords/12-knight-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 12,
+      "number": "",
+      "title": "Knight of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-12-knight-of-swords.webp"
+    },
+    {
+      "id": "swords/13-queen-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 13,
+      "number": "",
+      "title": "Queen of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-13-queen-of-swords.webp"
+    },
+    {
+      "id": "swords/14-king-of-swords",
+      "arcana": "minor",
+      "suit": "swords",
+      "rank": 14,
+      "number": "",
+      "title": "King of Swords",
+      "artwork": "../../assets/marseille-illustrated/illustrated-14-king-of-swords.webp"
+    },
+    {
+      "id": "coins/01-ace-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 1,
+      "number": "I",
+      "title": "Ace of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-01-ace-of-coins.svg"
+    },
+    {
+      "id": "coins/02-two-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 2,
+      "number": "II",
+      "title": "Two of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-02-two-of-coins.svg"
+    },
+    {
+      "id": "coins/03-three-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 3,
+      "number": "III",
+      "title": "Three of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-03-three-of-coins.svg"
+    },
+    {
+      "id": "coins/04-four-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 4,
+      "number": "IV",
+      "title": "Four of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-04-four-of-coins.svg"
+    },
+    {
+      "id": "coins/05-five-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 5,
+      "number": "V",
+      "title": "Five of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-05-five-of-coins.svg"
+    },
+    {
+      "id": "coins/06-six-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 6,
+      "number": "VI",
+      "title": "Six of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-06-six-of-coins.svg"
+    },
+    {
+      "id": "coins/07-seven-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 7,
+      "number": "VII",
+      "title": "Seven of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-07-seven-of-coins.svg"
+    },
+    {
+      "id": "coins/08-eight-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 8,
+      "number": "VIII",
+      "title": "Eight of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-08-eight-of-coins.svg"
+    },
+    {
+      "id": "coins/09-nine-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 9,
+      "number": "IX",
+      "title": "Nine of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-09-nine-of-coins.svg"
+    },
+    {
+      "id": "coins/10-ten-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 10,
+      "number": "X",
+      "title": "Ten of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-10-ten-of-coins.svg"
+    },
+    {
+      "id": "coins/11-page-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 11,
+      "number": "",
+      "title": "Page of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-11-page-of-coins.webp"
+    },
+    {
+      "id": "coins/12-knight-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 12,
+      "number": "",
+      "title": "Knight of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-12-knight-of-coins.webp"
+    },
+    {
+      "id": "coins/13-queen-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 13,
+      "number": "",
+      "title": "Queen of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-13-queen-of-coins.webp"
+    },
+    {
+      "id": "coins/14-king-of-coins",
+      "arcana": "minor",
+      "suit": "coins",
+      "rank": 14,
+      "number": "",
+      "title": "King of Coins",
+      "artwork": "../../assets/marseille-illustrated/illustrated-14-king-of-coins.webp"
+    }
+  ]
+}
