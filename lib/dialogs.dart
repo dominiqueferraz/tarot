@@ -110,27 +110,34 @@ class DialogNote extends StatelessWidget {
 }
 
 class DialogCloseButton extends StatelessWidget {
-  const DialogCloseButton({this.enabled = true, super.key});
+  const DialogCloseButton({this.enabled = true, this.onPressed, super.key});
 
   final bool enabled;
+  final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => CardEditionScope.of(context).isAbstract
-      ? IconButton.outlined(
-          tooltip: AppLocalizations.of(context)!.close,
-          style: IconButton.styleFrom(
-            foregroundColor: ink,
-            fixedSize: const Size.square(48),
-            shape: const RoundedRectangleBorder(),
-          ),
-          onPressed: enabled ? () => Navigator.of(context).maybePop() : null,
-          icon: const Icon(Icons.close),
-        )
-      : TrailButton(
-          tooltip: AppLocalizations.of(context)!.close,
-          onPressed: enabled ? () => Navigator.of(context).maybePop() : null,
-          icon: const Icon(Icons.close),
-        );
+  Widget build(BuildContext context) {
+    final close = enabled
+        ? onPressed ?? () => Navigator.of(context).maybePop()
+        : null;
+    final label = AppLocalizations.of(context)!.close;
+    return CardEditionScope.of(context).isAbstract
+        ? IconButton.outlined(
+            tooltip: label,
+            style: IconButton.styleFrom(
+              foregroundColor: ink,
+              fixedSize: const Size.square(48),
+              shape: const RoundedRectangleBorder(),
+            ),
+            onPressed: close,
+            icon: const Icon(Icons.close),
+          )
+        : TrailButton(
+            tooltip: label,
+            onPressed: close,
+            icon: const Icon(Icons.close),
+          );
+  }
 }
 
 class DialogPanel extends StatelessWidget {

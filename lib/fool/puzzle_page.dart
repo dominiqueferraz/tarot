@@ -1350,20 +1350,31 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   );
 
   Widget _result(AppLocalizations strings) {
+    final minimalist = widget.artwork.isMinimalist;
+    final title = _deal.won
+        ? puzzleWords(strings, _puzzle.textKey).title
+        : strings.movesRemaining(0);
+    final heading = minimalist
+        ? Text(title, style: _minimalistObjectiveStyle)
+        : StoryPlaque(
+            title: title,
+            titleSize: 25,
+            leading: _levelPin(strings, 38),
+          );
     return ColoredBox(
       color: const Color(0x55402A22),
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(12),
           child: DialogPanel(
-            header: widget.artwork.isMinimalist
-                ? null
-                : StoryPlaque(
-                    title: _deal.won
-                        ? puzzleWords(strings, _puzzle.textKey).title
-                        : strings.movesRemaining(0),
-                    titleSize: 25,
-                    leading: _levelPin(strings, 38),
+            header: _deal.won
+                ? (minimalist ? null : heading)
+                : Row(
+                    spacing: 6,
+                    children: [
+                      Expanded(child: heading),
+                      DialogCloseButton(onPressed: _returnToPath),
+                    ],
                   ),
             content: _deal.won
                 ? (widget.artwork.isMinimalist
@@ -1373,11 +1384,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
                     children: [
-                      if (widget.artwork.isMinimalist)
-                        Text(
-                          strings.movesRemaining(0),
-                          style: _minimalistObjectiveStyle,
-                        ),
                       if (widget.artwork.isMinimalist)
                         Text(
                           _lossProgress(strings),

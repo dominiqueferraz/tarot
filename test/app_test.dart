@@ -1890,7 +1890,17 @@ void main() {
       );
       expectLifeSpent();
       now = now.add(const Duration(minutes: 5));
-      if (remaining > 0) {
+      if (remaining == 2) {
+        expect(find.text(english.retry), findsOneWidget);
+        final close = find.byTooltip(english.close).hitTestable();
+        expect(close, findsOneWidget);
+        await tester.tap(close);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+        expect(find.byKey(const Key('fool-grid')), findsNothing);
+        expect(saved, expectedBalance);
+        await enterDeal();
+      } else if (remaining > 0) {
         await tester.tap(find.text(english.retry));
         await tester.pumpAndSettle();
         expect(saved, expectedBalance);
