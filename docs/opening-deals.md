@@ -1,5 +1,32 @@
 # The Fool · opening deals
 
+## Opening variants
+
+Each of the 14 playable Fool levels draws from four layouts on fresh entry. The layouts in the sections below are the authored reference boards. The three alternatives per level are stored as `openingVariants` alongside each reference in the [catalog](../assets/puzzles/fool.json). Each rearranges ordinary suit pieces and uses the same quotas, move limit, par, hand, charges, guide and supply. Retry repeats the chosen layout and its deterministic refill.
+
+An alternative keeps the reference counts for each suit, has at least as many pieces with an adjacent match in the full board and the lower half, and has no more two-suit checkerboards or fully isolated patches. The check counts 2 × 2 checkerboards and 3 × 3 windows with at least six pieces and no piece that can start an ordinary trace.
+
+The [engine replays](../test/fool_deal_test.dart) check the shared winning and losing routes, guided suits, progress, links and marker timing across all four layouts. Recovery replays finish 002 in 10 moves after B1 → B2, 003 in five after A1 → B1, and 004 in seven after B2 → B3. In 008, the first alternative recovers from the missed hit in 18 moves. The other two recover from A1 → A2 in 15. The alternatives for 012 preserve the opening Cups and the skip column used in the drawbridge’s Reach certificate. The optional-card and recovery routes for 013 and 014 also work from every opening.
+
+The [app replay](../integration_test/opening_variants_test.dart) cleared one distinct alternative per level in each of Scenic, Minimal, and Abstract on iPhone 18 Pro with Reduce Motion. It checked the preview, touch strokes, target counters and return to the path.
+
+| Level | Shared clear | Paid strokes |
+|---|---|---:|
+| 001 | Six guide strokes, then the edge rectangle route | 10 |
+| 002 | Score with Cups and recover from the fading lamp | 10 |
+| 003 | Set up Cup rectangles around the inlet | 4 |
+| 004 | Follow the linked-square guide and cut both cords | 6 |
+| 005 | Start at the west pan and use Coin rectangles to finish both | 6 |
+| 006 | Open with separate aimed hits, then feed all three targets | 10 |
+| 007 | Fill both floats on the same stroke | 11 |
+| 008 | Use eastbound hits after the ribbon setup | 14 |
+| 009 | Drop Cups into the basin’s approach | 7 |
+| 010 | Set up both scoring suits and use linked progress | 8 |
+| 011 | Detour around the water to ring the bell | 2 |
+| 012 | Make the first pour and finish with Leap | 2 |
+| 013 | Use Leap from shelter and finish in the open | 7 |
+| 014 | Use Leap to cut the cord and finish at the barrel’s current berth | 9 |
+
 ## Level 001 · The Fool’s Step
 
 The mobile tutorial uses the six guided strokes below. It teaches play using paths, a pointer, suit marks and aim arrows printed over the board. Each guided move opens a paper hint bubble on the board with one short explanation of the stroke’s effect. The subtitle states the objective. The Wand symbol, scoring suit and fixed trail marker with its light counter appear from the start. The guidance ends after the sixth stroke. The retry control appears only after a failure. The archived web study used the title **The First Step** and revealed the marker after move three.

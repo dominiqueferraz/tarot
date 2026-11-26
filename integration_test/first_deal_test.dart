@@ -123,7 +123,7 @@ void main() {
       await preferences.remove('cardEdition');
       await preferences.setString('language', 'en');
       await preferences.setStringList('lives', initialLives);
-      await app.main();
+      await app.main(chooseOpening: (_) => 0);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('card-edition-page')), findsOneWidget);
       expect(find.text(english.play), findsNothing);
@@ -145,7 +145,7 @@ void main() {
       expect(find.text(portuguese.play), findsOneWidget);
       expect(await preferences.getString('language'), 'pt');
       await tester.pumpWidget(const SizedBox.shrink());
-      await app.main();
+      await app.main(chooseOpening: (_) => 0);
       await tester.pumpAndSettle();
       expect(find.text(portuguese.play), findsOneWidget);
 
@@ -458,7 +458,7 @@ void main() {
       await returnToPathAndOpen(tester, english, '006');
       expect(find.text(english.marketDayStory), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
-      await app.main();
+      await app.main(chooseOpening: (_) => 0);
       await tester.pumpAndSettle();
       await tester.tap(find.text(english.play));
       await tester.pumpAndSettle();
@@ -547,7 +547,7 @@ void main() {
       await screenshot(tester, 'tarot-hearts-failed-deal');
 
       await tester.pumpWidget(const SizedBox.shrink());
-      await app.main();
+      await app.main(chooseOpening: (_) => 0);
       await tester.pumpAndSettle();
       await tester.tap(play);
       await tester.pumpAndSettle();
@@ -570,7 +570,7 @@ void main() {
         '${elapsed.millisecondsSinceEpoch}',
         ...afterLoss.skip(2),
       ]);
-      await app.main();
+      await app.main(chooseOpening: (_) => 0);
       await tester.pumpAndSettle();
       await tester.tap(play);
       await tester.pumpAndSettle();
@@ -618,6 +618,7 @@ void main() {
     final split = catalog.puzzles.singleWhere((puzzle) => puzzle.id == '007');
     await tester.pumpWidget(
       app.TarotSquaredApp(
+        chooseOpening: (_) => 0,
         catalog: catalog,
         artwork: await Artwork.load(),
         initialLanguage: 'pt',
@@ -934,6 +935,7 @@ void main() {
         );
         await tester.pumpWidget(
           app.TarotSquaredApp(
+            chooseOpening: (_) => 0,
             initialCardEdition: edition,
             initialLanguage: 'en',
             catalog: catalog,
@@ -1035,6 +1037,7 @@ void main() {
         final saves = <String>[];
         await tester.pumpWidget(
           app.TarotSquaredApp(
+            chooseOpening: (_) => 0,
             initialCardEdition: edition,
             initialLanguage: 'en',
             catalog: catalog,
@@ -1108,6 +1111,7 @@ void main() {
         final saves = <String>[];
         await tester.pumpWidget(
           app.TarotSquaredApp(
+            chooseOpening: (_) => 0,
             initialCardEdition: edition,
             initialLanguage: 'en',
             catalog: catalog,

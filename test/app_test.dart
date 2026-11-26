@@ -179,6 +179,7 @@ void main() {
       final saved = <CardEdition>[];
       await tester.pumpWidget(
         TarotSquaredApp(
+          chooseOpening: (_) => 0,
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
@@ -318,6 +319,7 @@ void main() {
       final size = rectangular.puzzles.single.size;
       await tester.pumpWidget(
         TarotSquaredApp(
+          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: ValueKey(marker),
           catalog: rectangular,
@@ -361,6 +363,7 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -395,6 +398,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -453,6 +457,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -747,6 +752,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -781,6 +787,7 @@ void main() {
     final saves = <String>[];
     Future<void> start(String saved) => tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         key: ValueKey(saved),
         catalog: catalog,
@@ -865,6 +872,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -909,6 +917,7 @@ void main() {
     final helpSaves = <List<String>>[];
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1032,6 +1041,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1142,6 +1152,7 @@ void main() {
     final saved = <String>[];
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1196,6 +1207,7 @@ void main() {
     Future<void> launch() async {
       await tester.pumpWidget(
         TarotSquaredApp(
+          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: UniqueKey(),
           catalog: catalog,
@@ -1294,6 +1306,7 @@ void main() {
   testWidgets('localizes each mooring cord and its progress', (tester) async {
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1350,6 +1363,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1389,6 +1403,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
         TarotSquaredApp(
+          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           catalog: catalog,
           artwork: artwork,
@@ -1618,6 +1633,7 @@ void main() {
     ]) {
       await tester.pumpWidget(
         TarotSquaredApp(
+          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: ValueKey(count),
           catalog: marketDayVariant(catalogSource, suitCount: count),
@@ -1781,8 +1797,13 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
+    var openingChoices = 0;
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (count) {
+          expect(count, greaterThan(1));
+          return ++openingChoices;
+        },
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1792,6 +1813,27 @@ void main() {
     await openPhase(tester, '001');
     expect(find.text(english.moveLimit(25)), findsOneWidget);
     expect(find.text(english.foolsStepObjective), findsOneWidget);
+    final suitLabels = {
+      Suit.wand: english.wand,
+      Suit.cup: english.cup,
+      Suit.sword: english.sword,
+      Suit.coin: english.coin,
+    };
+    Finder variantPiece(int opening, int other) {
+      final board = foolsStep.openings[opening];
+      final different = foolsStep.openings[other];
+      final changed = board.indexed.firstWhere(
+        (piece) => piece.$2 != different[piece.$1],
+      );
+      return find.bySemanticsLabel(
+        english.labelWithDetail(
+          foolsStep.size.cellLabel(changed.$1),
+          suitLabels[changed.$2]!,
+        ),
+      );
+    }
+
+    expect(variantPiece(1, 0), findsOneWidget);
     final helpBubble = find.byKey(const Key('fool-help-bubble'));
     expect(helpBubble, findsOneWidget);
     expect(find.text(english.guideMatch), findsOneWidget);
@@ -1949,7 +1991,7 @@ void main() {
     expect(find.text('Hint'), findsNothing);
     expect(find.text('Restart'), findsNothing);
 
-    final replay = PuzzleDeal(foolsStep);
+    final replay = PuzzleDeal(foolsStep, openingIndex: 1);
     for (final route in guidedRoutes) {
       replay.play(cells(route));
     }
@@ -1975,6 +2017,19 @@ void main() {
       english.targetProgress(0, 30),
     );
     expect(find.text(english.retry), findsNothing);
+    expect(variantPiece(1, 0), findsOneWidget);
+    expect(openingChoices, 1);
+
+    await tester.tap(find.byTooltip(english.returnToPath));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(DialogAction, english.returnToPath));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('phase-001')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+    expect(openingChoices, 2);
+    expect(variantPiece(2, 1), findsOneWidget);
   });
 
   testWidgets('centers the hearts and countdown below campaign controls', (
@@ -1989,6 +2044,7 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         initialLanguage: 'en',
         catalog: catalog,
@@ -2090,6 +2146,7 @@ void main() {
     var saves = 0;
     Future<void> launch() => tester.pumpWidget(
       TarotSquaredApp(
+        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: quickCatalog,
         artwork: artwork,

@@ -31,6 +31,7 @@ part 'minimalist_puzzle.dart';
 class PuzzlePage extends StatefulWidget {
   const PuzzlePage({
     required this.puzzle,
+    required this.openingIndex,
     required this.phaseNumber,
     required this.artwork,
     required this.lives,
@@ -42,6 +43,7 @@ class PuzzlePage extends StatefulWidget {
   });
 
   final PuzzleDefinition puzzle;
+  final int openingIndex;
   final int phaseNumber;
   final Artwork artwork;
   final LifePool lives;
@@ -55,7 +57,7 @@ class PuzzlePage extends StatefulWidget {
 }
 
 class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
-  late var _deal = PuzzleDeal(widget.puzzle);
+  late var _deal = PuzzleDeal(widget.puzzle, openingIndex: widget.openingIndex);
   PuzzleDefinition get _puzzle => widget.puzzle;
   BoardSize get _size => _puzzle.size;
   bool get _animatesClear => _puzzle.scene != PuzzleScene.quay;
@@ -257,7 +259,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _fallMotion.stop();
     _sceneMotion.reset();
     setState(() {
-      _deal = PuzzleDeal(_puzzle);
+      _deal = PuzzleDeal(_puzzle, openingIndex: _deal.openingIndex);
       _leapArmed = false;
       _turn = null;
       _keyboardCell = null;

@@ -27,6 +27,7 @@ After a paid stroke, settle each column downward. Pieces keep their column and r
 
 - **Authored arrivals** supply exact pieces for tutorial strokes.
 - **Measured ribbons** supply each column from its own repeating sequence.
+- **Opening variants.** On a fresh entry, the campaign chooses one of the level’s validated layouts at random. Layouts vary the starting positions of ordinary pieces and share the same guide, fixtures, terrain and refill. Retry restores the selected opening and repeats its supply.
 - **Guided refill** uses the deal's seed and suit weights. It scores candidate arrivals for available and buildable shapes, useful pairs, and aimed hits. If a refill would leave no legal stroke, it tries to restore a match or shape with the available supply.
 - **Determinism.** The same opening and choices reproduce the same refill. Tracing, cancellation, and rejected strokes leave the supply untouched.
 

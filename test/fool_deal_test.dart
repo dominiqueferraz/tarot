@@ -202,6 +202,84 @@ const dockReplay = [
   ('C1 E1 E6 C6 C1', 32, 47),
 ];
 
+List<(String, bool)> openingReplay(PuzzleDefinition puzzle) => [
+  for (final trace in switch (puzzle.textKey) {
+    PuzzleTextKey.foolsStep => [
+      ...guidedRoutes,
+      ...parReplay.map((step) => step.$1),
+    ],
+    PuzzleTextKey.lamplighter => lampReplay.map((step) => step.$1),
+    PuzzleTextKey.highWater => millReplay.map((step) => step.$1),
+    PuzzleTextKey.mooring => dockReplay.map((step) => step.$1),
+    PuzzleTextKey.ferrymansFare => westFareReplay.map((step) => step.$1),
+    PuzzleTextKey.marketDay => marketDayReplay.map((step) => step.$1),
+    PuzzleTextKey.fairSplit => fairSplitReplay.map((step) => step.$1),
+    PuzzleTextKey.fromBehind => fromBehindReplay.map((step) => step.$1),
+    PuzzleTextKey.keepMeAPartner => partnerReplay.map((step) => step.$1),
+    PuzzleTextKey.nightFishing => nightFishingReplay.map((step) => step.$1),
+    PuzzleTextKey.brokenRoad => brokenRoadReplay.map((step) => step.$1),
+    PuzzleTextKey.drawbridge => ['C1 D1', drawbridgeLeap],
+    PuzzleTextKey.landingLight => [
+      landingLightOpening,
+      landingLightLeap,
+      ...landingLightLeapReplay,
+    ],
+    PuzzleTextKey.acrossTheWeir => [
+      weirLeap,
+      ...weirLeapReplay.map((step) => step.$1),
+    ],
+  })
+    (
+      trace,
+      trace == drawbridgeLeap || trace == landingLightLeap || trace == weirLeap,
+    ),
+];
+
+({int matched, int lower, int checkers, int isolatedWindows}) openingMatches(
+  List<Suit?> board,
+  BoardSize size,
+) {
+  final matchingCells = {
+    for (var cell = 0; cell < board.length; cell++)
+      if (board[cell] != null &&
+          size.neighbours(cell).any((other) => board[cell] == board[other]))
+        cell,
+  };
+  var checkers = 0;
+  var isolatedWindows = 0;
+  for (var row = 0; row < size.rows - 1; row++) {
+    for (var column = 0; column < size.columns - 1; column++) {
+      final topLeft = size.cellAt(column, row)!;
+      final a = board[topLeft];
+      final b = board[topLeft + 1];
+      if (a != null &&
+          b != null &&
+          a != b &&
+          board[topLeft + size.columns] == b &&
+          board[topLeft + size.columns + 1] == a) {
+        checkers++;
+      }
+      if (column + 2 >= size.columns || row + 2 >= size.rows) continue;
+      final pieces = [
+        for (var y = row; y < row + 3; y++)
+          for (var x = column; x < column + 3; x++)
+            if (board[size.cellAt(x, y)!] != null) size.cellAt(x, y)!,
+      ];
+      if (pieces.length >= 6 && !pieces.any(matchingCells.contains)) {
+        isolatedWindows++;
+      }
+    }
+  }
+  return (
+    matched: matchingCells.length,
+    lower: matchingCells
+        .where((cell) => size.rowOf(cell) >= size.rows ~/ 2)
+        .length,
+    checkers: checkers,
+    isolatedWindows: isolatedWindows,
+  );
+}
+
 List<int> cells(String route, {BoardSize size = openingSize}) =>
     route.split(' ').map(size.parseCell).toList();
 
@@ -214,6 +292,7 @@ PuzzleCatalog rectangularCatalog(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ) as Map<String, Object?>;
   final lamp = (data['puzzles'] as List<Object?>)[1] as Map<String, Object?>;
+  lamp.remove('openingVariants');
   data['puzzles'] = [
     {
       ...lamp,
@@ -388,6 +467,7 @@ PuzzleCatalog marketDayVariant(String source, {int suitCount = 3}) {
   final entries = (data['puzzles'] as List<Object?>)
       .cast<Map<String, Object?>>();
   final market = entries.singleWhere((puzzle) => puzzle['id'] == '006');
+  market.remove('openingVariants');
   final board = (market['board'] as List<Object?>).cast<String>();
   final targets = (market['targets'] as List<Object?>)
       .cast<Map<String, Object?>>();
@@ -422,6 +502,7 @@ PuzzleCatalog marketDayVariant(String source, {int suitCount = 3}) {
 PuzzleDefinition threeMarkerLinkPuzzle(String source) {
   final data = jsonDecode(source) as Map<String, dynamic>;
   final market = data['puzzles'][5] as Map<String, dynamic>;
+  market.remove('openingVariants');
   market['board'][4] = 'WCOCSOW';
   market['board'][5] = 'OWLOOWC';
   market['targets'][2]['cell'] = 'C6';
@@ -440,11 +521,143 @@ String layout(PuzzleDeal deal) => [
 ].join();
 
 void main() {
+  for (final puzzle in catalog.puzzles) {
+    test(
+      '${puzzle.id} variants preserve opening matches, lessons and clears',
+      () {
+        expect(puzzle.openings.length, 4);
+        final base = openingMatches(puzzle.opening, puzzle.size);
+        final replay = openingReplay(puzzle);
+        final original = PuzzleDeal(puzzle);
+        final variants = [
+          for (var i = 1; i < puzzle.openings.length; i++)
+            PuzzleDeal(puzzle, openingIndex: i),
+        ];
+        for (final deal in variants) {
+          final matches = openingMatches(deal.board, puzzle.size);
+          final reason = 'opening ${deal.openingIndex}';
+          expect(
+            matches.matched,
+            greaterThanOrEqualTo(base.matched),
+            reason: reason,
+          );
+          expect(
+            matches.lower,
+            greaterThanOrEqualTo(base.lower),
+            reason: reason,
+          );
+          expect(
+            matches.checkers,
+            lessThanOrEqualTo(base.checkers),
+            reason: reason,
+          );
+          expect(
+            matches.isolatedWindows,
+            lessThanOrEqualTo(base.isolatedWindows),
+            reason: reason,
+          );
+          for (final suit in Suit.values) {
+            expect(
+              deal.board.where((piece) => piece == suit).length,
+              puzzle.opening.where((piece) => piece == suit).length,
+              reason: reason,
+            );
+          }
+        }
+        for (final (route, leap) in replay) {
+          final path = cells(route, size: puzzle.size);
+          final isGuided = original.guide != null;
+          final referenceTurn = original.play(path, leap: leap)!;
+          final reference = referenceTurn.stroke;
+          for (final deal in variants) {
+            final reason = 'opening ${deal.openingIndex}: $route';
+            final turn = deal.play(path, leap: leap);
+            expect(turn, isNotNull, reason: reason);
+            if (isGuided || reference.gains.isNotEmpty) {
+              expect(turn!.stroke.suit, reference.suit, reason: reason);
+            }
+            if (isGuided) {
+              expect(
+                turn!.stroke.cleared.map((cell) => turn.before[cell]).toSet(),
+                reference.cleared
+                    .map((cell) => referenceTurn.before[cell])
+                    .toSet(),
+                reason: reason,
+              );
+            }
+            expect(turn!.stroke.gains, reference.gains, reason: reason);
+            expect(
+              turn.stroke.linkedTargets,
+              reference.linkedTargets,
+              reason: reason,
+            );
+            expect(
+              turn.stroke.skippedCell,
+              reference.skippedCell,
+              reason: reason,
+            );
+            expect(deal.markerCell, original.markerCell, reason: reason);
+            expect(
+              deal.link?.movesLeft,
+              original.link?.movesLeft,
+              reason: reason,
+            );
+            expect(deal.spilledCell, original.spilledCell, reason: reason);
+            expect(deal.won, original.won, reason: reason);
+            for (final target in puzzle.targets.keys) {
+              expect(
+                deal.progressAt(target),
+                original.progressAt(target),
+                reason: reason,
+              );
+            }
+          }
+        }
+        expect(original.won, isTrue);
+        for (final deal in variants) {
+          expect(deal.stars, original.stars);
+          expect(deal.moves, original.moves);
+        }
+      },
+    );
+  }
+
+  test(
+    'the lamp, inlet and cords recover after a different unscored stroke',
+    () {
+      for (final (puzzle, after, miss, skip) in [
+        (lamplighter, 1, 'B1 B2', 1),
+        (highWater, 3, 'A1 B1', 0),
+        (mooring, 4, 'B2 B3', 0),
+      ]) {
+        final replay = openingReplay(puzzle);
+        for (final (openingIndex, _) in puzzle.openings.indexed) {
+          final deal = PuzzleDeal(puzzle, openingIndex: openingIndex);
+          for (final (step, (trace, leap)) in [
+            ...replay.take(after),
+            (miss, false),
+            ...replay.skip(after + skip),
+          ].indexed) {
+            final turn = deal.play(cells(trace, size: puzzle.size), leap: leap);
+            final reason = '${puzzle.id} opening $openingIndex: $trace';
+            expect(turn, isNotNull, reason: reason);
+            if (step == after) {
+              expect(turn!.stroke.gains, isEmpty, reason: reason);
+            }
+          }
+          expect(deal.won, isTrue);
+          expect(deal.moves, replay.length + 1 - skip);
+        }
+      }
+    },
+  );
+
   test('guided refill opens a scoring square and a lower-row match', () {
     final source = jsonDecode(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ) as Map<String, Object?>;
     final fixture = (source['puzzles'] as List)[1] as Map<String, Object?>;
+    fixture.remove('openingVariants');
     fixture['board'] = ['WSCSS', 'OCCSS', 'OWLWS', 'SSSSS', 'WOCSC'];
     fixture['refill'] = {
       'type': 'guided',
@@ -482,6 +695,7 @@ void main() {
     (source['rules'] as Map)['refillSamples'] = 1;
     final fixture = (source['puzzles'] as List)[1] as Map<String, Object?>;
     fixture.remove('target');
+    fixture.remove('openingVariants');
     fixture['board'] = ['WL', 'LW'];
     fixture['targets'] = [
       {'cell': 'B1', 'suit': 'C', 'quota': 44, 'label': 'quayLamp'},
@@ -565,13 +779,15 @@ void main() {
     expect(deal.moves, 1);
   });
 
-  test('every campaign deal can finish without an early loss', () {
+  test('every campaign opening reaches the limit on a losing replay', () {
     for (final puzzle in catalog.puzzles) {
       final deal = PuzzleDeal(puzzle);
       final size = puzzle.size;
+      final replay = <List<int>>[];
       while (!deal.finished) {
         final guide = deal.guide;
         if (guide != null) {
+          replay.add(guide.path);
           expect(deal.play(guide.path), isNotNull, reason: puzzle.id);
           continue;
         }
@@ -586,10 +802,23 @@ void main() {
           reason: '${puzzle.id} at move ${deal.moves}',
         );
         strokes.sort((a, b) => a.totalGain.compareTo(b.totalGain));
+        replay.add(strokes.first.path);
         expect(deal.play(strokes.first.path), isNotNull, reason: puzzle.id);
       }
       expect(deal.lost, isTrue, reason: puzzle.id);
       expect(deal.moves, puzzle.limit, reason: puzzle.id);
+      for (var i = 1; i < puzzle.openings.length; i++) {
+        final variant = PuzzleDeal(puzzle, openingIndex: i);
+        for (final path in replay) {
+          expect(
+            variant.play(path),
+            isNotNull,
+            reason: '${puzzle.id} opening $i: ${path.map(size.cellLabel)}',
+          );
+        }
+        expect(variant.lost, isTrue, reason: '${puzzle.id} opening $i');
+        expect(variant.moves, puzzle.limit, reason: '${puzzle.id} opening $i');
+      }
     }
   });
 
@@ -934,6 +1163,22 @@ void main() {
     }
   });
 
+  test('From Behind variants recover from an early unscored move', () {
+    for (var i = 1; i < fromBehind.openings.length; i++) {
+      final deal = PuzzleDeal(fromBehind, openingIndex: i);
+      final replay = i == 1
+          ? _fromBehindRecovery.map((step) => step.$1)
+          : ['A1 A2', ...fromBehindReplay.map((step) => step.$1)];
+      for (final (step, trace) in replay.indexed) {
+        final turn = deal.play(cells(trace, size: fromBehind.size));
+        expect(turn, isNotNull, reason: 'opening $i: $trace');
+        if (step == 0) expect(turn!.stroke.gains, isEmpty);
+      }
+      expect(deal.won, isTrue);
+      expect(deal.moves, i == 1 ? 18 : 15);
+    }
+  });
+
   test('From Behind loses after spending all moves on poor setup', () {
     final deal = PuzzleDeal(fromBehind);
     const route = [
@@ -1272,8 +1517,10 @@ void main() {
       for (var cell = 0; cell < size.cellCount; cell++)
         for (final next in size.neighbours(cell)) [cell, next],
     ];
-    for (var delay = 0; delay < 7; delay++) {
-      final deal = PuzzleDeal(drawbridge);
+    for (var trial = 0; trial < drawbridge.openings.length * 7; trial++) {
+      final openingIndex = trial ~/ 7;
+      final delay = trial % 7;
+      final deal = PuzzleDeal(drawbridge, openingIndex: openingIndex);
       void wander() {
         final choices = [
           ...rectangles,
@@ -1488,64 +1735,74 @@ void main() {
     expect(deal.board.whereType<Suit>(), hasLength(31));
   });
 
-  test('The Landing Light can finish in shelter or without Leap', () {
-    const approach = [
-      landingLightOpening,
-      'B1 C1',
-      landingLightOpening,
-      'B1 C1',
-      'B1 C1',
-      'B1 C1',
-      landingLightOpening,
-    ];
-    final drift = landingLight.movingMarker! as MarkerDrift;
-    for (final withLeap in [false, true]) {
-      final deal = PuzzleDeal(landingLight);
-      final route = [
-        ...approach,
-        if (withLeap)
-          landingLightLeap
-        else ...[
-          'B1 C1',
+  for (final (openingIndex, _) in landingLight.openings.indexed) {
+    test(
+      'The Landing Light can finish in shelter or without Leap (opening $openingIndex)',
+      () {
+        const approach = [
           landingLightOpening,
           'B1 C1',
           landingLightOpening,
-        ],
-      ];
-      for (final (index, trace) in route.indexed) {
-        expect(
-          deal.play(cells(trace), leap: trace == landingLightLeap),
-          isNotNull,
-        );
-        if (index == 3) expect(deal.markerCell, drift.eddy);
-        expect(deal.won, index == route.length - 1);
-      }
-      expect(deal.markerCell, withLeap ? drift.shelter : drift.start);
-      expect(deal.progressAt(drift.start), 17);
-      expect(deal.moves, withLeap ? 8 : 11);
-    }
-  });
+          'B1 C1',
+          'B1 C1',
+          'B1 C1',
+          landingLightOpening,
+        ];
+        final drift = landingLight.movingMarker! as MarkerDrift;
+        for (final withLeap in [false, true]) {
+          final deal = PuzzleDeal(landingLight, openingIndex: openingIndex);
+          final route = [
+            ...approach,
+            if (withLeap)
+              landingLightLeap
+            else ...[
+              'B1 C1',
+              landingLightOpening,
+              'B1 C1',
+              landingLightOpening,
+            ],
+          ];
+          for (final (index, trace) in route.indexed) {
+            expect(
+              deal.play(cells(trace), leap: trace == landingLightLeap),
+              isNotNull,
+            );
+            if (index == 3) expect(deal.markerCell, drift.eddy);
+            expect(deal.won, index == route.length - 1);
+          }
+          expect(deal.markerCell, withLeap ? drift.shelter : drift.start);
+          expect(deal.progressAt(drift.start), 17);
+          expect(deal.moves, withLeap ? 8 : 11);
+        }
+      },
+    );
+  }
 
-  test('Leap can recover a missed opening shot at the lantern', () {
-    final deal = PuzzleDeal(landingLight);
-    final start = landingLight.movingMarker!.start;
-    final route = [
-      'A3 A4',
-      landingLightLeap,
-      ...landingLightLeapReplay,
-      'B1 C1',
-      landingLightOpening,
-    ];
-    for (final (index, trace) in route.indexed) {
-      expect(
-        deal.play(cells(trace), leap: trace == landingLightLeap),
-        isNotNull,
-      );
-      expect(deal.won, index == route.length - 1);
-    }
-    expect(deal.progressAt(start), 17);
-    expect(deal.moves, 9);
-  });
+  for (final (openingIndex, _) in landingLight.openings.indexed) {
+    test(
+      'Leap can recover a missed opening shot at the lantern (opening $openingIndex)',
+      () {
+        final deal = PuzzleDeal(landingLight, openingIndex: openingIndex);
+        final start = landingLight.movingMarker!.start;
+        final route = [
+          'A3 A4',
+          landingLightLeap,
+          ...landingLightLeapReplay,
+          'B1 C1',
+          landingLightOpening,
+        ];
+        for (final (index, trace) in route.indexed) {
+          expect(
+            deal.play(cells(trace), leap: trace == landingLightLeap),
+            isNotNull,
+          );
+          expect(deal.won, index == route.length - 1);
+        }
+        expect(deal.progressAt(start), 17);
+        expect(deal.moves, 9);
+      },
+    );
+  }
 
   test(
     'an enclosing rectangle advances the drift without lighting the lantern',
@@ -1556,6 +1813,7 @@ void main() {
       final definition = (data['puzzles'] as List<Object?>)
           .cast<Map<String, Object?>>()
           .singleWhere((puzzle) => puzzle['id'] == '013');
+      definition.remove('openingVariants');
       final board = definition['board'] as List<Object?>;
       board[0] = 'CWWWLW';
       board[2] = 'S.COCC';
@@ -1598,36 +1856,41 @@ void main() {
     expect(deal.moves, acrossTheWeir.par);
   });
 
-  test('Across the Weir has a clear without Leap on the final move', () {
-    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
-    final size = acrossTheWeir.size;
-    final deal = PuzzleDeal(acrossTheWeir);
-    const route = [
-      'E3 F3',
-      'E3 F3',
-      'E3 F3',
-      'D4 E4 E3',
-      'D6 D7 D8 C8 C7 C6',
-      'C3 C4 B4 B5 C5',
-      'E4 D4 D5',
-      'E7 F7',
-      'C5 E5 E6 C6 C5',
-      'C4 D4 D5 C5',
-      'A5 B5 B6',
-      'A4 E4 E8 A8 A4',
-      'B7 C7 C8 D8 D7',
-    ];
-    for (final (index, trace) in route.indexed) {
-      expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
-      if (index < 3) expect(deal.markerCell, circuit.start);
-      expect(deal.won, index == route.length - 1);
-      expect(deal.lost, isFalse);
-    }
-    expect(deal.markerCell, size.parseCell('D6'));
-    expect(deal.progressAt(circuit.gate), 3);
-    expect(deal.progressAt(circuit.start), 23);
-    expect(deal.moves, acrossTheWeir.limit);
-  });
+  for (final (openingIndex, _) in acrossTheWeir.openings.indexed) {
+    test(
+      'Across the Weir has a clear without Leap on the final move (opening $openingIndex)',
+      () {
+        final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+        final size = acrossTheWeir.size;
+        final deal = PuzzleDeal(acrossTheWeir, openingIndex: openingIndex);
+        const route = [
+          'E3 F3',
+          'E3 F3',
+          'E3 F3',
+          'D4 E4 E3',
+          'D6 D7 D8 C8 C7 C6',
+          'C3 C4 B4 B5 C5',
+          'E4 D4 D5',
+          'E7 F7',
+          'C5 E5 E6 C6 C5',
+          'C4 D4 D5 C5',
+          'A5 B5 B6',
+          'A4 E4 E8 A8 A4',
+          'B7 C7 C8 D8 D7',
+        ];
+        for (final (index, trace) in route.indexed) {
+          expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
+          if (index < 3) expect(deal.markerCell, circuit.start);
+          expect(deal.won, index == route.length - 1);
+          expect(deal.lost, isFalse);
+        }
+        expect(deal.markerCell, size.parseCell('D6'));
+        expect(deal.progressAt(circuit.gate), 3);
+        expect(deal.progressAt(circuit.start), 23);
+        expect(deal.moves, acrossTheWeir.limit);
+      },
+    );
+  }
 
   test('a square cannot link a fixed target to a vacated marker cell', () {
     final data = jsonDecode(
@@ -1636,6 +1899,7 @@ void main() {
     final definition = (data['puzzles'] as List<Object?>)
         .cast<Map<String, Object?>>()
         .singleWhere((puzzle) => puzzle['id'] == '014');
+    definition.remove('openingVariants');
     (definition['board'] as List<Object?>)[1] = 'OSCSL#C';
     final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles.last;
     final size = puzzle.size;
@@ -1657,29 +1921,34 @@ void main() {
     expect(stroke?.gains, isEmpty);
   });
 
-  test('Leap leaves room to recover a missed first pour at the weir', () {
-    final deal = PuzzleDeal(acrossTheWeir);
-    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
-    final size = acrossTheWeir.size;
-    expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
-    expect(deal.play(cells('A7 A8', size: size))?.stroke.gains, isEmpty);
-    expect(deal.markerCell, size.parseCell('D5'));
-    for (final trace in [
-      'B4 B5 C5 C6 C7 D7 D6',
-      'C5 E5 E7 C7 C5',
-      'F5 E5 E6 D6 D7 D8 C8 C7',
-      'C1 D1',
-      'F3 F4 E4 D4 D5 C5',
-      'D7 E7 E8',
-      'B5 C5',
-    ]) {
-      expect(deal.won, isFalse);
-      expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
-    }
-    expect(deal.progressAt(circuit.start), 23);
-    expect(deal.won, isTrue);
-    expect(deal.moves, acrossTheWeir.par);
-  });
+  for (final (openingIndex, _) in acrossTheWeir.openings.indexed) {
+    test(
+      'Leap leaves room to recover a missed first pour at the weir (opening $openingIndex)',
+      () {
+        final deal = PuzzleDeal(acrossTheWeir, openingIndex: openingIndex);
+        final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+        final size = acrossTheWeir.size;
+        expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
+        expect(deal.play(cells('A7 A8', size: size))?.stroke.gains, isEmpty);
+        expect(deal.markerCell, size.parseCell('D5'));
+        for (final trace in [
+          'B4 B5 C5 C6 C7 D7 D6',
+          'C5 E5 E7 C7 C5',
+          'F5 E5 E6 D6 D7 D8 C8 C7',
+          'C1 D1',
+          'F3 F4 E4 D4 D5 C5',
+          'D7 E7 E8',
+          'B5 C5',
+        ]) {
+          expect(deal.won, isFalse);
+          expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
+        }
+        expect(deal.progressAt(circuit.start), 23);
+        expect(deal.won, isTrue);
+        expect(deal.moves, acrossTheWeir.par);
+      },
+    );
+  }
 
   test('High Water builds the inlet rectangle from visible Cups', () {
     final deal = PuzzleDeal(highWater);

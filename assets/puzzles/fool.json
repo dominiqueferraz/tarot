@@ -15,6 +15,11 @@
       "scene": "ridge",
       "textKey": "foolsStep",
       "board": ["SSWWOW", "CSWWCO", "SOCWWW", "CSSCLO", "WSSWWW", "WWSSCC"],
+      "openingVariants": [
+        ["SSWWOW", "CSWWCW", "COSWOW", "CSSCLO", "WSSWWW", "WWSSCC"],
+        ["SSWWOW", "CSWWCO", "COSWWW", "COSCLS", "WSSWWW", "WWSSCC"],
+        ["SSWWOW", "CSWWCO", "COSWWW", "CSSCLO", "WSSWWW", "WSSWCC"]
+      ],
       "target": {"cell": "E4", "suit": "W", "quota": 30, "kind": "marker", "label": "trailMarker"},
       "moves": 25,
       "difficulty": "normal",
@@ -34,6 +39,11 @@
       "scene": "quay",
       "textKey": "lamplighter",
       "board": ["WSOCS", "CCWCC", "CCLSC", "OCOCS", "CWCWO", "SCCOW"],
+      "openingVariants": [
+        ["WSOCS", "CCWCC", "CCLOC", "OCSCS", "CWCWO", "OCCSW"],
+        ["WSOCS", "CCWCC", "CCLSC", "OCSCO", "CWCWS", "OCCOW"],
+        ["WSOCS", "CCWCC", "CCLSC", "SCOCO", "CWCWO", "WCCOS"]
+      ],
       "target": {"cell": "C3", "suit": "C", "quota": 44, "kind": "lantern", "label": "quayLamp", "fade": 1},
       "moves": 22,
       "difficulty": "normal",
@@ -45,6 +55,11 @@
       "scene": "mill",
       "textKey": "highWater",
       "board": ["WSOWSC", "SCCOWO", "OWSWCS", "COOCWO", "OLCCSW", "CCWWOC", "CCWOOS"],
+      "openingVariants": [
+        ["WSOWSC", "SCCOWO", "OWSWCW", "COOCOO", "OLCCSS", "CCWWWC", "CCWOOS"],
+        ["WSOWSC", "SCCOCO", "OWSWWO", "COOCWO", "OLCCSW", "CCWWSC", "CCWOOS"],
+        ["WSOWSC", "SCCOWO", "OWSWCS", "COOCSO", "OLCCWO", "CCWWWC", "CCWOOS"]
+      ],
       "target": {"cell": "B5", "suit": "C", "quota": 32, "kind": "inlet", "label": "millInlet"},
       "moves": 18,
       "difficulty": "normal",
@@ -56,6 +71,11 @@
       "scene": "dock",
       "textKey": "mooring",
       "board": [".WSSCO.", "WSSCSSO", "OSLSSWC", "SSWOSSS", "CSSSLSS", ".WSSOS."],
+      "openingVariants": [
+        [".WSSOO.", "WSSCSSC", "OSLWSWC", "SSSOSSS", "CSSSLSS", ".WSSOS."],
+        [".WSSWO.", "CSSCSSO", "OSLOSWC", "SSWSSSS", "CSSSLSS", ".WSSOS."],
+        [".WSSCO.", "WSCSSSO", "OSLWSWC", "SSSOSSS", "CSSSLSS", ".WSSOS."]
+      ],
       "targets": [
         {"cell": "C3", "suit": "S", "quota": 32, "kind": "cord", "label": "bowCord"},
         {"cell": "E5", "suit": "S", "quota": 47, "kind": "cord", "label": "sternCord"}
@@ -74,6 +94,11 @@
       "scene": "market",
       "textKey": "ferrymansFare",
       "board": ["W.OCSC.S", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "WOCWSOOS", "CCSOSOWC", "OWCWSCOO", "SCOCOWWO"],
+      "openingVariants": [
+        ["W.OCSC.S", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "WOCOSOOS", "CCSOSWWW", "OCCWSCOO", "SCOCOWWO"],
+        ["W.OCSC.S", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "SOCWWOOS", "CCCOSOWC", "OWCWSCOO", "SCOSOWWO"],
+        ["W.OCSC.S", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "WOCOSOOC", "CCSWSOWC", "OWCWSCOO", "SCOSOWWO"]
+      ],
       "targets": [
         {"cell": "C4", "suit": "O", "quota": 40, "kind": "pan", "label": "westPan"},
         {"cell": "F4", "suit": "O", "quota": 48, "kind": "pan", "label": "eastPan"}
@@ -88,6 +113,11 @@
       "scene": "breadStall",
       "textKey": "marketDay",
       "board": ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCLCSOW", "OWOOOWC", "C.SOO.S"],
+      "openingVariants": [
+        ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOSOC", "WCLCSOW", "OWOOOWC", "W.SOO.C"],
+        ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCLSSOW", "OWOOOWC", "C.SOO.C"],
+        ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSSWOC", "WCLCOOW", "OWOOOWC", "C.SOO.S"]
+      ],
       "targets": [
         {"cell": "C3", "suit": "W", "quota": 16, "kind": "lantern", "label": "marketLamp"},
         {"cell": "F3", "suit": "C", "quota": 23, "kind": "inlet", "label": "marketInlet"},
@@ -103,6 +133,11 @@
       "scene": "sluice",
       "textKey": "fairSplit",
       "board": ["WCSOWSO", "SCOSCOW", "OLCSCCS", "CWOOCOW", "SCWSWCO", "OCWSLCC", "WSSCOOS"],
+      "openingVariants": [
+        ["WCSOWSO", "SCOSCOW", "SLCOCCS", "CWSOCOW", "OCWSWCO", "OCWSLCC", "WSSCOOS"],
+        ["WCSOWSO", "SCSSCOW", "OLCSCCS", "CWOOCOW", "OCWSWCO", "OCWSLCC", "WSSCOOS"],
+        ["WCSOWSO", "SCSSCOW", "OLCOCCS", "CWOOCOW", "SCWSWCO", "OCWSLCC", "WSSCOOS"]
+      ],
       "targets": [
         {"cell": "B3", "suit": "C", "quota": 50, "kind": "inlet", "label": "westFloat"},
         {"cell": "E6", "suit": "C", "quota": 58, "kind": "inlet", "label": "eastFloat"}
@@ -118,6 +153,11 @@
       "scene": "lampPath",
       "textKey": "fromBehind",
       "board": ["CWOSCO", "OWCOSC", "SSWWWW", "COWLWW", "OSCSOC", "CSOCSO"],
+      "openingVariants": [
+        ["CWOSCO", "OWCOSC", "SSWWWW", "COWLWW", "OSCOOC", "CSSCSO"],
+        ["OWOSCO", "OWCOSC", "SSWWWW", "COWLWW", "OSCCOC", "CSOCSS"],
+        ["OWOSCO", "OWCOSC", "SSWWWW", "COWLWW", "OSCCSC", "CSOCSO"]
+      ],
       "target": {"cell": "D4", "suit": "W", "quota": 32, "label": "westFacingLamp", "aimDirection": "east"},
       "moves": 18,
       "difficulty": "normal",
@@ -129,6 +169,11 @@
       "scene": "fishingLanding",
       "textKey": "keepMeAPartner",
       "board": ["OOOWOCO", "OOOCCCC", "WOSSCSW", "SOSCSSW", "OCCCOCC", "OWWWCCC", "CSSLSSS"],
+      "openingVariants": [
+        ["OOOWSCO", "OOOCCCC", "WOSSCSW", "SOSCOSW", "OCCCOCC", "OWWWCCC", "CSSLSSS"],
+        ["OOOWOCO", "OOOCCCC", "WOSSCSW", "SOSCOSW", "SCCCOCC", "OWWWCCC", "CSSLSSS"],
+        ["OOOWOCO", "OOOCCCC", "WOSSCSW", "OOSCSSW", "OCCCSCC", "OWWWCCC", "CSSLSSS"]
+      ],
       "target": {"cell": "D7", "suit": "C", "quota": 30, "label": "landingBasin"},
       "moves": 18,
       "difficulty": "normal",
@@ -140,6 +185,11 @@
       "scene": "nightFishing",
       "textKey": "nightFishing",
       "board": ["SCCOCWSS", "OCCOOWOO", ".OCOOSC.", "OCOSSWCW", "SCLWWLSS", ".CWSOWS.", "SWWWCCCC", "WWWSSSWO"],
+      "openingVariants": [
+        ["SCCOCWSS", "OCCOOWOO", ".OCOOSC.", "OCOSSWCW", "SCLWWLSS", ".CWSCWS.", "SWWWCCOO", "WWWSSSWC"],
+        ["SCCOCWSS", "OCCOOWOO", ".OCOOSC.", "CCOSSWCW", "SCLWWLSS", ".CWSOWS.", "SWWWCOOC", "WWWSSSWC"],
+        ["SCCOCWSS", "OCCOOWOO", ".OCOOSC.", "CCOSSWCO", "SCLWWLSS", ".CWSWWS.", "SWWWCCOC", "WWWSSSWO"]
+      ],
       "targets": [
         {"cell": "C5", "suit": "W", "quota": 20, "label": "harbourLamp"},
         {"cell": "F5", "suit": "S", "quota": 29, "label": "mooringCord"}
@@ -154,6 +204,11 @@
       "scene": "brokenRoad",
       "textKey": "brokenRoad",
       "board": ["SO.COC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "WSOOOC"],
+      "openingVariants": [
+        ["SO.COC", "SS.COW", "OS.OOO", "WW.SLS", "OOOOOS", "OWOOOC"],
+        ["SS.COC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "COOOOW"],
+        ["SC.COC", "SW.COW", "OS.OOO", "WO.SLS", "OOOOOS", "SWOOOO"]
+      ],
       "target": {"cell": "E4", "suit": "O", "quota": 11, "label": "farBankBell"},
       "moves": 18,
       "difficulty": "normal",
@@ -165,6 +220,11 @@
       "scene": "drawbridge",
       "textKey": "drawbridge",
       "board": ["CCCCL", "CWSS.", "OOSWS", "WSSOW", "SWSSO"],
+      "openingVariants": [
+        ["CCCCL", "CWSS.", "OOSWS", "SSSOW", "WWSSO"],
+        ["CCCCL", "CSSS.", "OOSWS", "WSSOW", "WWSSO"],
+        ["CCCCL", "CWSS.", "OOSWS", "WSSOW", "WSSSO"]
+      ],
       "target": {"cell": "E1", "suit": "C", "quota": 6, "label": "drawbridgeInlet"},
       "moves": 18,
       "difficulty": "normal",
@@ -177,6 +237,11 @@
       "scene": "landingLight",
       "textKey": "landingLight",
       "board": ["CWWWLC", "OW.WSC", "S.CO##", "SOSWSO", "OCOCCS", "WSSOOC"],
+      "openingVariants": [
+        ["CWWWLC", "OW.WSC", "S.SO##", "SOSWSO", "OOOCCC", "WSSCOC"],
+        ["CWWWLC", "OW.WSC", "S.CO##", "SCSSSO", "OOOCCS", "WWSOOC"],
+        ["CWWWLC", "WW.WSC", "S.SO##", "SOSWSO", "OCOCCC", "OSSOOC"]
+      ],
       "target": {"cell": "E1", "suit": "W", "quota": 17, "label": "floatingLantern"},
       "moves": 12,
       "difficulty": "hard",
@@ -189,6 +254,11 @@
       "scene": "acrossTheWeir",
       "textKey": "acrossTheWeir",
       "board": ["WSOC#CO", "OS.SL#C", "SOW#CCW", "WCOSSWO", "OLCCOCS", "WOCCWSC", "SWCCOOW", "SOCCSWO"],
+      "openingVariants": [
+        ["WSOC#CO", "WS.SL#C", "SOW#CCW", "WCOSSWO", "OLCCOCC", "WOCCWSS", "SWCCOOO", "SOCCSWO"],
+        ["WSOC#CO", "WS.SL#C", "SOW#CCW", "WCOSSWO", "OLCCOCS", "WOCCCSW", "SWCCOOW", "SOCCSOO"],
+        ["OSOC#CO", "WS.SL#C", "SOW#CCW", "WCOSSWO", "OLCCOCS", "WOCCWWC", "SSCCOOW", "SOCCSWO"]
+      ],
       "targets": [
         {"cell": "E2", "suit": "S", "quota": 3, "label": "weirCord"},
         {"cell": "B5", "suit": "C", "quota": 23, "label": "floatingBarrel"}

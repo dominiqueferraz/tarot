@@ -503,7 +503,7 @@ class PuzzleDefinition {
     required this.scene,
     required this.textKey,
     required this.size,
-    required this.opening,
+    required this.openings,
     required this.targets,
     required this.masked,
     required this.rocks,
@@ -523,7 +523,8 @@ class PuzzleDefinition {
   final PuzzleScene scene;
   final PuzzleTextKey textKey;
   final BoardSize size;
-  final List<Suit?> opening;
+  final List<List<Suit?>> openings;
+  List<Suit?> get opening => openings.first;
   final Map<int, PuzzleTarget> targets;
   final Set<int> masked;
   final Set<int> rocks;
@@ -554,16 +555,8 @@ class PuzzleDefinition {
     final difficulty = data.containsKey('difficulty')
         ? _field<String>(data, 'difficulty')
         : 'normal';
-    final rows = _field<List<Object?>>(data, 'board');
-    final firstRow = rows.firstOrNull;
-    if (firstRow is! String ||
-        firstRow.isEmpty ||
-        rows.any((row) => row is! String || row.length != firstRow.length)) {
-      throw const FormatException(
-        'The board needs nonempty rows of equal width.',
-      );
-    }
-    final size = BoardSize(firstRow.length, rows.length);
+    final rows = _boardRows(_field<List<Object?>>(data, 'board'));
+    final size = BoardSize(rows.first.length, rows.length);
     final symbols = rows.join().split('');
     final entries = data.containsKey('targets')
         ? _field<List<Object?>>(
@@ -681,13 +674,12 @@ class PuzzleDefinition {
         'puzzle text key',
       ),
       size: size,
-      opening: List.unmodifiable([
-        for (var cell = 0; cell < symbols.length; cell++)
-          if (targets.containsKey(cell) || masked.contains(cell))
-            null
-          else
-            Suit.read(symbols[cell]),
-      ]),
+      openings: _readOpenings(
+        rows,
+        data.containsKey('openingVariants')
+            ? _field<List<Object?>>(data, 'openingVariants')
+            : const [],
+      ),
       targets: Map.unmodifiable(targets),
       masked: Set.unmodifiable(masked),
       rocks: Set.unmodifiable(masked.where((cell) => symbols[cell] == '#')),
@@ -713,6 +705,53 @@ class PuzzleDefinition {
       rules: rules,
     );
   }
+}
+
+List<String> _boardRows(List<Object?> rows) {
+  final first = rows.firstOrNull;
+  if (first is! String ||
+      first.isEmpty ||
+      rows.any((row) => row is! String || row.length != first.length)) {
+    throw const FormatException(
+      'The board needs nonempty rows of equal width.',
+    );
+  }
+  return rows.cast<String>();
+}
+
+List<List<Suit?>> _readOpenings(List<String> base, List<Object?> variants) {
+  final board = base.join();
+  final seen = {board};
+  const fixtures = 'L.#';
+  final layouts = [board];
+  for (final variant in variants) {
+    if (variant is! List<Object?>) {
+      throw const FormatException('An opening variant needs board rows.');
+    }
+    final rows = _boardRows(variant);
+    if (rows.length != base.length || rows.first.length != base.first.length) {
+      throw const FormatException('Opening variants must use the board size.');
+    }
+    final layout = rows.join();
+    if (!seen.add(layout)) {
+      throw const FormatException('Opening variants must be distinct.');
+    }
+    layouts.add(layout);
+  }
+  return List.unmodifiable([
+    for (final layout in layouts)
+      List<Suit?>.unmodifiable([
+        for (var cell = 0; cell < board.length; cell++)
+          if (fixtures.contains(board[cell]))
+            layout[cell] == board[cell]
+                ? null
+                : throw const FormatException(
+                    'Opening variants must keep targets and terrain fixed.',
+                  )
+          else
+            Suit.read(layout[cell]),
+      ]),
+  ]);
 }
 
 class PuzzleCatalog {

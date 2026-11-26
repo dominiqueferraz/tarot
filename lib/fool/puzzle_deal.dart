@@ -27,7 +27,8 @@ class Turn {
 }
 
 class PuzzleDeal {
-  PuzzleDeal(this.puzzle) : _board = puzzle.opening {
+  PuzzleDeal(this.puzzle, {this.openingIndex = 0})
+    : _board = puzzle.openings[openingIndex] {
     if (!_checker.hasLegalStroke(_board)) {
       throw FormatException(
         'Puzzle ${puzzle.id} needs a legal opening stroke.',
@@ -36,6 +37,7 @@ class PuzzleDeal {
   }
 
   final PuzzleDefinition puzzle;
+  final int openingIndex;
   List<Suit?> _board;
   late final _checker = StrokeChecker(puzzle);
   late final _refill = PuzzleRefill(puzzle, _checker);
