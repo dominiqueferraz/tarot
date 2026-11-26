@@ -6,10 +6,19 @@ import 'visuals.dart';
 
 enum StoryLandscape {
   titleScreen('title-world'),
+  titleWide('title-wide-world'),
   ridge('ridge-world'),
-  waterside('waterside-world'),
-  quayAtDusk('waterside-world', evening: true),
-  village('village-world'),
+  quay('levels/lamplighter'),
+  mill('levels/high-water'),
+  dock('levels/mooring'),
+  ferry('levels/ferrymans-fare'),
+  market('levels/market-day'),
+  sluice('levels/fair-split'),
+  hillPassage('levels/from-behind'),
+  fishingLanding('levels/keep-me-a-partner'),
+  nightFishing('levels/night-fishing', evening: true),
+  brokenRoad('levels/broken-road'),
+  drawbridge('levels/one-impossible-step'),
   journey('fool-campaign');
 
   const StoryLandscape(this.asset, {this.evening = false});
@@ -42,9 +51,6 @@ class IllustratedWorld extends StatelessWidget {
           image: AssetImage('assets/art/${landscape.asset}.webp'),
           fit: BoxFit.cover,
           alignment: alignment,
-          colorFilter: landscape.evening
-              ? const ColorFilter.mode(Color(0xFF7792AB), BlendMode.multiply)
-              : null,
         ),
       ),
       child: child,
@@ -357,7 +363,6 @@ class StoryEdgeControl extends StatelessWidget {
               key: const Key('header-edge-fill'),
               decoration: BoxDecoration(
                 color: const Color(0xFF274B43),
-                border: Border.all(color: const Color(0xFFEDC77C), width: 1.4),
                 borderRadius: BorderRadiusDirectional.only(
                   topStart: innerStart,
                   bottomStart: innerStart,

@@ -81,7 +81,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                 showResult: _showResult && resultOnBoard,
               );
               final content = Column(
-                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   _minimalistNavigation(strings, sides),
@@ -116,15 +116,19 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                   ),
                 ],
               );
+              final positioned = Align(
+                alignment: wide ? Alignment.center : const Alignment(0, -.30),
+                child: content,
+              );
               return _showResult && !resultOnBoard
                   ? Stack(
                       fit: StackFit.expand,
                       children: [
-                        content,
+                        positioned,
                         BlockSemantics(child: _result(strings)),
                       ],
                     )
-                  : content;
+                  : positioned;
             },
           ),
         ),

@@ -41,6 +41,47 @@ void _fitMinimalistScene(Canvas canvas, Size size, {bool clip = true}) {
   }
 }
 
+void _paintSkiff(
+  Canvas canvas,
+  Artwork artwork,
+  Offset origin, {
+  double scale = 1,
+}) {
+  artwork.paint(
+    canvas,
+    artwork.isMinimalist ? Art.mooredBoat : Art.riverSkiff,
+    origin: origin,
+    scale: scale,
+  );
+}
+
+void _woodCourses(Canvas canvas, Rect frame, double spacing) {
+  final seam = _pen(const Color(0x99634935), 1.4);
+  final grain = _pen(const Color(0x88F4D39A), 1.2);
+  for (var x = frame.left + spacing; x < frame.right; x += spacing) {
+    canvas.drawLine(Offset(x, frame.top), Offset(x - 5, frame.bottom), seam);
+    canvas.drawLine(
+      Offset(x + 3, frame.center.dy),
+      Offset(math.min(x + spacing - 4, frame.right), frame.center.dy - 1),
+      grain,
+    );
+  }
+}
+
+void _lampStand(Canvas canvas, Offset lamp, Offset foot) {
+  canvas.drawOval(
+    Rect.fromCenter(center: foot, width: 34, height: 8),
+    Paint()..color = const Color(0x66543B2B),
+  );
+  canvas.drawLine(lamp, foot, _pen(const Color(0xFF4D352A), 5));
+  canvas.drawLine(
+    lamp + const Offset(1.5, 0),
+    foot + const Offset(1.5, 0),
+    _pen(const Color(0xFFB98752), 1.6),
+  );
+  _rect(canvas, foot.dx - 8, foot.dy - 6, 16, 6, const Color(0xFF81614B));
+}
+
 class RidgePainter extends CustomPainter {
   const RidgePainter({
     required this.artwork,
@@ -109,13 +150,38 @@ class QuayPainter extends CustomPainter {
       _fitMinimalistScene(canvas, size);
       artwork.paint(canvas, Art.quaySky);
     } else {
-      _fitForeground(canvas, size, 28, 426);
+      _fitForeground(canvas, size, 90, 454);
     }
     if (light > 0) _paintReflection(canvas);
-    artwork.paint(canvas, Art.quayPier);
-    final scale =
-        SceneLight.lampScale +
-        (SceneLight.lampFullScale - SceneLight.lampScale) * math.sqrt(light);
+    if (artwork.isMinimalist) {
+      artwork.paint(canvas, Art.quayPier);
+    } else {
+      _polygon(canvas, [
+        115,
+        71,
+        274,
+        71,
+        296,
+        80,
+        131,
+        87,
+      ], const Color(0xFFB69364));
+      _polygon(canvas, [
+        131,
+        87,
+        296,
+        80,
+        291,
+        89,
+        132,
+        96,
+      ], const Color(0xFF5A432E));
+      _woodCourses(canvas, const Rect.fromLTRB(133, 73, 281, 82), 20);
+      _lampStand(canvas, const Offset(276, 32), SceneLayout.quayLampFoot);
+    }
+    final baseScale = artwork.isMinimalist ? SceneLight.lampScale : .94;
+    final fullScale = artwork.isMinimalist ? SceneLight.lampFullScale : 1.24;
+    final scale = baseScale + (fullScale - baseScale) * math.sqrt(light);
     final center =
         SceneLayout.quayLampFoot - Offset(0, SceneLight.lampFootOffset * scale);
     _sceneGlow(canvas, center, SceneLight.quayGlowRadius, light);
@@ -123,7 +189,7 @@ class QuayPainter extends CustomPainter {
     _sceneFlare(canvas, center + Offset(8 * scale, -3 * scale), light);
     artwork.paint(canvas, Art.fool, origin: SceneLayout.quayFool, scale: .92);
 
-    artwork.paint(canvas, Art.mooredBoat, origin: SceneLayout.quayMooring);
+    _paintSkiff(canvas, artwork, SceneLayout.quayMooring);
     canvas.restore();
   }
 
@@ -163,18 +229,24 @@ class LampPathPainter extends CustomPainter {
       _fitForeground(canvas, size, 92, 594);
     }
     const trail = SceneLayout.ridgeTrail;
-    const lamp = Offset(397, 34);
+    final lamp = Offset(397, artwork.isMinimalist ? 34 : 44);
     final route = _path(trail);
-    canvas.drawPath(route, _pen(mutedInk.withValues(alpha: .65), 2));
+    if (artwork.isMinimalist) {
+      canvas.drawPath(route, _pen(mutedInk.withValues(alpha: .65), 2));
+    } else {
+      _lampStand(canvas, lamp, const Offset(397, 82));
+    }
     if (light > 0) {
-      final metric = route.computeMetrics().single;
-      canvas.drawPath(
-        metric.extractPath(0, light * metric.length),
-        _pen(paleGold, 3),
-      );
+      if (artwork.isMinimalist) {
+        final metric = route.computeMetrics().single;
+        canvas.drawPath(
+          metric.extractPath(0, light * metric.length),
+          _pen(paleGold, 3),
+        );
+      }
       _sceneGlow(canvas, lamp - const Offset(13, 0), 66, light);
     }
-    _lantern(canvas, artwork, lamp, .92, light);
+    _lantern(canvas, artwork, lamp, artwork.isMinimalist ? .92 : 1.27, light);
     final steps = walk * (trail.length - 1);
     final index = math.min(steps.floor(), trail.length - 2);
     final feet = Offset.lerp(trail[index], trail[index + 1], steps - index)!;
@@ -211,18 +283,23 @@ class FishingLandingPainter extends CustomPainter {
       _fishingPier(canvas);
     }
     _lantern(canvas, artwork, const Offset(118, 57), .53, 1);
-    _landingBasin(canvas, const Offset(321, 64), 1.65, water);
+    _landingBasin(
+      canvas,
+      const Offset(321, 64),
+      artwork.isMinimalist ? 1.65 : 1.95,
+      water,
+    );
     artwork.paint(
       canvas,
       Art.fool,
       origin: Offset(185 + 48 * walk, 91),
       scale: .92,
     );
-    artwork.paint(
+    _paintSkiff(
       canvas,
-      Art.mooredBoat,
-      origin: const Offset(445, 89),
-      scale: .76,
+      artwork,
+      artwork.isMinimalist ? const Offset(445, 89) : const Offset(430, 88),
+      scale: artwork.isMinimalist ? .76 : .94,
     );
     canvas.restore();
   }
@@ -261,7 +338,11 @@ class DrawbridgePainter extends CustomPainter {
     for (final (x, y) in [(260.0, 92.0), (314.0, 81.0), (349.0, 101.0)]) {
       canvas.drawLine(Offset(x, y), Offset(x + 36, y), _pen(_waterline, 1.4));
     }
-    _inlet(canvas, const Offset(480, 56), .85, water, marked: true);
+    if (artwork.isMinimalist) {
+      _inlet(canvas, const Offset(480, 56), .85, water, marked: true);
+    } else {
+      _sluiceFloat(canvas, const Offset(480, 57), .66, water);
+    }
     final walk = Curves.easeInOut.transform(motion);
     artwork.paint(
       canvas,
@@ -271,11 +352,44 @@ class DrawbridgePainter extends CustomPainter {
     );
     canvas.save();
     canvas.translate(398, 62);
-    canvas.rotate(.41 * (1 - water.clamp(0.0, 1.0)));
-    _rect(canvas, -146, -4, 146, 8, gold);
-    canvas.drawLine(const Offset(-146, 4), const Offset(0, 4), _pen(ink, 3));
-    for (var x = -136.0; x < 0; x += 13) {
-      canvas.drawLine(Offset(x, -3), Offset(x, 3), _pen(ink, 1));
+    canvas.rotate(
+      (artwork.isMinimalist ? .41 : .34) * (1 - water.clamp(0.0, 1.0)),
+    );
+    if (artwork.isMinimalist) {
+      _rect(canvas, -146, -4, 146, 8, gold);
+      canvas.drawLine(const Offset(-146, 4), const Offset(0, 4), _pen(ink, 3));
+      for (var x = -136.0; x < 0; x += 13) {
+        canvas.drawLine(Offset(x, -3), Offset(x, 3), _pen(ink, 1));
+      }
+    } else {
+      _polygon(canvas, [
+        -148,
+        -9,
+        0,
+        -9,
+        0,
+        8,
+        -148,
+        8,
+      ], const Color(0xFF5D4332));
+      _polygon(canvas, [
+        -148,
+        -9,
+        0,
+        -9,
+        0,
+        2,
+        -148,
+        2,
+      ], const Color(0xFFD4A25F));
+      _woodCourses(canvas, const Rect.fromLTRB(-146, -9, -1, 2), 17);
+      canvas.drawLine(
+        const Offset(-147, -7),
+        const Offset(0, -7),
+        _pen(paleGold, 1.5),
+      );
+      canvas.drawCircle(Offset.zero, 7, Paint()..color = ink);
+      canvas.drawCircle(Offset.zero, 4, Paint()..color = gold);
     }
     canvas.restore();
     canvas.restore();
@@ -359,11 +473,11 @@ class BrokenRoadPainter extends CustomPainter {
       );
     }
     final boatX = 361 - 58 * Curves.easeInOut.transform(motion);
-    artwork.paint(
+    _paintSkiff(
       canvas,
-      Art.mooredBoat,
-      origin: Offset(boatX, 97),
-      scale: .72,
+      artwork,
+      artwork.isMinimalist ? Offset(boatX, 97) : Offset(boatX - 16, 96),
+      scale: artwork.isMinimalist ? .72 : .85,
     );
     artwork.paint(
       canvas,
@@ -373,10 +487,22 @@ class BrokenRoadPainter extends CustomPainter {
     );
     canvas.drawLine(const Offset(480, 23), const Offset(480, 60), _pen(ink, 5));
     canvas.drawLine(const Offset(451, 23), const Offset(482, 23), _pen(ink, 5));
+    if (!artwork.isMinimalist) {
+      canvas.drawLine(
+        const Offset(480, 39),
+        const Offset(465, 23),
+        _pen(const Color(0xFF886040), 3.5),
+      );
+      canvas.drawLine(
+        const Offset(481, 22),
+        const Offset(481, 60),
+        _pen(gold, 1.5),
+      );
+    }
     _bell(
       canvas,
       const Offset(451, 45),
-      scale: .84,
+      scale: artwork.isMinimalist ? .84 : 1.03,
       rung: rung,
       swing: math.sin(motion * 6 * math.pi) * (1 - motion) * .39,
     );
@@ -519,13 +645,18 @@ class NightFishingPainter extends CustomPainter {
       _fitForeground(canvas, size, 46, 600);
       _fishingPier(canvas);
     }
-    _landingBasin(canvas, const Offset(307, 64), 1.65, 1);
+    _landingBasin(
+      canvas,
+      const Offset(307, 64),
+      artwork.isMinimalist ? 1.65 : 1.85,
+      1,
+    );
     artwork.paint(canvas, Art.fool, origin: const Offset(157, 90), scale: .92);
 
     const lamp = Offset(219, 54);
     _sceneGlow(canvas, lamp, 55, light);
     canvas.drawLine(lamp, const Offset(219, 84), _pen(ink, 4));
-    _lantern(canvas, artwork, lamp, .83, light);
+    _lantern(canvas, artwork, lamp, artwork.isMinimalist ? .83 : 1.04, light);
 
     const post = Offset(366, 79);
     final boat = Offset(381 + 118 * Curves.easeInOut.transform(sail), 91);
@@ -552,21 +683,40 @@ class NightFishingPainter extends CustomPainter {
       canvas.drawCircle(Offset(x, -21), 4, Paint()..color = paleGold);
       _polygon(canvas, [x - 5, 2, x - 3, -16, x + 4, -16, x + 8, 2], coat);
     }
-    _polygon(canvas, [0, -4, 21, 1, 68, 0, 86, -8, 74, 11, 21, 13, 9, 8], ink);
-    _polygon(canvas, [
-      8,
-      0,
-      22,
-      4,
-      67,
-      3,
-      78,
-      -2,
-      69,
-      8,
-      23,
-      10,
-    ], const Color(0xFF947255));
+    if (artwork.isMinimalist) {
+      _polygon(canvas, [
+        0,
+        -4,
+        21,
+        1,
+        68,
+        0,
+        86,
+        -8,
+        74,
+        11,
+        21,
+        13,
+        9,
+        8,
+      ], ink);
+      _polygon(canvas, [
+        8,
+        0,
+        22,
+        4,
+        67,
+        3,
+        78,
+        -2,
+        69,
+        8,
+        23,
+        10,
+      ], const Color(0xFF947255));
+    } else {
+      _paintSkiff(canvas, artwork, const Offset(0, 8), scale: .88);
+    }
     canvas.restore();
   }
 
@@ -594,6 +744,17 @@ void _fishingPier(Canvas canvas) {
     85,
     104,
   ], const Color(0xFF50402F));
+  canvas.save();
+  canvas.clipPath(
+    _path(const [
+      Offset(62, 81),
+      Offset(362, 76),
+      Offset(411, 93),
+      Offset(87, 98),
+    ])..close(),
+  );
+  _woodCourses(canvas, const Rect.fromLTRB(62, 76, 411, 98), 23);
+  canvas.restore();
   for (final (left, right) in [
     (const Offset(72, 86), const Offset(380, 82)),
     (const Offset(80, 91), const Offset(396, 87)),
@@ -621,7 +782,45 @@ class MillPainter extends CustomPainter {
     } else {
       _fitForeground(canvas, size, 45, 522);
     }
-    artwork.paint(canvas, Art.mill);
+    if (artwork.isMinimalist) {
+      artwork.paint(canvas, Art.mill);
+    } else {
+      _polygon(canvas, [
+        69,
+        81,
+        117,
+        72,
+        176,
+        76,
+        192,
+        87,
+        173,
+        94,
+        111,
+        89,
+        76,
+        95,
+        52,
+        91,
+      ], const Color(0xFFBCA177));
+      _polygon(canvas, [
+        285,
+        70,
+        419,
+        65,
+        449,
+        78,
+        412,
+        95,
+        300,
+        96,
+      ], const Color(0xFFA18A64));
+      canvas.drawLine(
+        const Offset(311, 79),
+        const Offset(429, 73),
+        _pen(paleGold, 2.1),
+      );
+    }
     final channel = Path()
       ..moveTo(174, 78)
       ..lineTo(279, 84)
@@ -654,6 +853,11 @@ class MillPainter extends CustomPainter {
     canvas.save();
     canvas.translate(center.dx, center.dy);
     canvas.rotate(math.pi * (water / 2 + 2 * motion));
+    if (!artwork.isMinimalist) {
+      artwork.paint(canvas, Art.millWheel);
+      canvas.restore();
+      return;
+    }
     canvas.drawCircle(
       Offset.zero,
       23,
@@ -719,6 +923,19 @@ class DockPainter extends CustomPainter {
       68,
     ], const Color(0xFFC2AC82));
     _polygon(canvas, [130, 68, 536, 65, 525, 75, 137, 77], ink);
+    if (!artwork.isMinimalist) {
+      canvas.save();
+      canvas.clipPath(
+        _path(const [
+          Offset(110, 53),
+          Offset(505, 52),
+          Offset(536, 65),
+          Offset(130, 68),
+        ])..close(),
+      );
+      _woodCourses(canvas, const Rect.fromLTRB(109, 52, 537, 69), 31);
+      canvas.restore();
+    }
     for (final x in [154.0, 262.0, 430.0, 509.0]) {
       _rect(canvas, x, 65, 7, 23, ink);
     }
@@ -735,6 +952,12 @@ class DockPainter extends CustomPainter {
     );
     canvas.save();
     canvas.translate(drift, 0);
+    if (!artwork.isMinimalist) {
+      _paintSkiff(canvas, artwork, const Offset(278, 96), scale: 1.28);
+      canvas.restore();
+      canvas.restore();
+      return;
+    }
     _polygon(canvas, [
       281,
       83,
@@ -853,6 +1076,23 @@ class MarketPainter extends CustomPainter {
     final support = _pen(ink, 7);
     canvas.drawLine(pivot, const Offset(337, 87), support);
     canvas.drawLine(const Offset(319, 88), const Offset(355, 88), support);
+    if (!artwork.isMinimalist) {
+      canvas.drawLine(
+        pivot,
+        const Offset(337, 86),
+        _pen(const Color(0xFFC38D4C), 3),
+      );
+      canvas.drawLine(
+        const Offset(318, 86),
+        const Offset(356, 86),
+        _pen(gold, 2.2),
+      );
+      canvas.drawCircle(
+        pivot - const Offset(0, 5),
+        8,
+        _pen(const Color(0xFF775033), 3),
+      );
+    }
     canvas.drawLine(westHook, eastHook, support);
     canvas.drawLine(westHook, eastHook, _pen(gold, 2.5));
     canvas.drawCircle(pivot, 5, Paint()..color = paleGold);
@@ -893,12 +1133,14 @@ class BreadStallPainter extends CustomPainter {
     } else {
       _fitForeground(canvas, size, 15, 568);
     }
-    artwork.paint(
-      canvas,
-      Art.mooredBoat,
-      origin: const Offset(29, 84),
-      scale: .80,
-    );
+    if (artwork.isMinimalist) {
+      artwork.paint(
+        canvas,
+        Art.mooredBoat,
+        origin: const Offset(29, 84),
+        scale: .80,
+      );
+    }
     _polygon(canvas, [97, 85, 523, 85, 552, 94, 112, 99], parchment);
     _polygon(canvas, [112, 99, 552, 94, 545, 101, 119, 106], ink);
 
@@ -948,11 +1190,20 @@ class BreadStallPainter extends CustomPainter {
     canvas.restore();
     canvas.drawRect(window, _pen(ink, 2));
     _rect(canvas, 276, 69, 169, 7, const Color(0xFFCEAA76));
-    _polygon(canvas, [266, 18, 452, 18, 469, 35, 253, 35], rust);
-    for (var x = 277.0; x < 450; x += 32) {
-      canvas.drawLine(Offset(x, 21), Offset(x + 2, 32), _pen(paleGold, 2));
+    if (artwork.isMinimalist) {
+      _polygon(canvas, [266, 18, 452, 18, 469, 35, 253, 35], rust);
+      for (var x = 277.0; x < 450; x += 32) {
+        canvas.drawLine(Offset(x, 21), Offset(x + 2, 32), _pen(paleGold, 2));
+      }
+      canvas.drawLine(
+        const Offset(254, 35),
+        const Offset(468, 35),
+        _pen(ink, 2),
+      );
+    } else {
+      artwork.paint(canvas, Art.breadCanopy, origin: const Offset(258, 1));
+      _woodCourses(canvas, const Rect.fromLTRB(277, 69, 444, 77), 25);
     }
-    canvas.drawLine(const Offset(254, 35), const Offset(468, 35), _pen(ink, 2));
 
     const lantern = Offset(271, 54);
     _sceneGlow(canvas, lantern, 44, light);
@@ -1071,6 +1322,24 @@ class SluicePainter extends CustomPainter {
 
     const stone = Color(0xFFBAA17A);
     _polygon(canvas, [84, 45, 516, 45, 550, 94, 50, 94], stone);
+    if (!artwork.isMinimalist) {
+      const masonry = Color(0xFF837253);
+      for (final y in [53.0, 62.0, 83.0]) {
+        final span = (y - 45) * .62;
+        canvas.drawLine(
+          Offset(84 - span, y),
+          Offset(516 + span, y),
+          _pen(masonry, 1.4),
+        );
+        for (var x = 100.0 + y % 18; x < 512; x += 33) {
+          canvas.drawLine(
+            Offset(x, y),
+            Offset(x - 3, y + 8),
+            _pen(masonry, 1.1),
+          );
+        }
+      }
+    }
     canvas.drawPath(
       _path(const [
         Offset(50, 94),
@@ -1123,9 +1392,19 @@ class SluicePainter extends CustomPainter {
     canvas.restore();
     canvas.drawPath(channel, _pen(ink, 2));
 
-    _inlet(canvas, const Offset(174, 65), 1.32, west, marked: true);
-    _inlet(canvas, const Offset(426, 65), 1.32, east, marked: true);
-    artwork.paint(canvas, Art.fool, origin: const Offset(86, 86), scale: .71);
+    if (artwork.isMinimalist) {
+      _inlet(canvas, const Offset(174, 65), 1.32, west, marked: true);
+      _inlet(canvas, const Offset(426, 65), 1.32, east, marked: true);
+    } else {
+      _sluiceFloat(canvas, const Offset(174, 65), 1.0, west);
+      _sluiceFloat(canvas, const Offset(426, 65), 1.0, east);
+    }
+    artwork.paint(
+      canvas,
+      Art.fool,
+      origin: const Offset(86, 86),
+      scale: artwork.isMinimalist ? .71 : .89,
+    );
     canvas.restore();
   }
 
@@ -1821,6 +2100,43 @@ void _landingBasin(Canvas canvas, Offset center, double scale, double water) {
     );
   }
   canvas.drawOval(rim, _pen(ink, 2.5));
+  canvas.restore();
+}
+
+void _sluiceFloat(Canvas canvas, Offset center, double scale, double water) {
+  canvas.save();
+  canvas.translate(center.dx, center.dy);
+  canvas.scale(scale);
+  const bowl = Rect.fromLTRB(-37, -11, 37, 16);
+  final rim = RRect.fromRectAndRadius(bowl, const Radius.circular(8));
+  canvas.drawRRect(rim, Paint()..color = const Color(0xFFBD9967));
+  canvas.drawRRect(rim, _pen(const Color(0xFF4F3D2E), 2));
+  final fill = Rect.fromLTRB(-31, -6, 31, 10);
+  canvas.drawRRect(
+    RRect.fromRectAndRadius(fill, const Radius.circular(5)),
+    Paint()..color = const Color(0xFF38585A),
+  );
+  if (water > 0) {
+    _rect(canvas, -29, 8 - 12 * water, 58, 12 * water, _water);
+    canvas.drawLine(
+      Offset(-28, 8 - 12 * water),
+      Offset(28, 8 - 12 * water),
+      _pen(_waterline, 1.8),
+    );
+  }
+  for (final x in [-22.0, 22.0]) {
+    canvas.drawLine(Offset(x, -27), Offset(x, 2), _pen(ink, 4));
+    canvas.drawLine(Offset(x + 1, -25), Offset(x + 1, 1), _pen(gold, 1.5));
+    canvas.drawLine(Offset(x - 4, -21), Offset(x + 4, -21), _pen(paleGold, 2));
+  }
+  final floatY = 6 - water * 25;
+  final float = Rect.fromCenter(
+    center: Offset(0, floatY),
+    width: 39,
+    height: 8,
+  );
+  canvas.drawOval(float, Paint()..color = const Color(0xFFE0B36D));
+  canvas.drawOval(float, _pen(ink, 1.8));
   canvas.restore();
 }
 

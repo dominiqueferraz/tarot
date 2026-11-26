@@ -118,7 +118,26 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     if (play == true &&
         phase <= widget.unlockedIndex.value &&
         widget.lives.remaining > 0) {
-      Navigator.of(context).push(_puzzleRoute(phase));
+      final before = widget.unlockedIndex.value;
+      final reducedMotion = MediaQuery.disableAnimationsOf(context);
+      await Navigator.of(context).push(_puzzleRoute(phase));
+      if (!mounted || !_scroll.hasClients) return;
+      final unlocked = widget.unlockedIndex.value;
+      if (unlocked > before) {
+        final offset = math.min(
+          math.min(unlocked, widget.catalog.puzzles.length - 1) * _phaseSpacing,
+          _scroll.position.maxScrollExtent,
+        );
+        if (reducedMotion) {
+          _scroll.jumpTo(offset);
+        } else {
+          await _scroll.animateTo(
+            offset,
+            duration: const Duration(milliseconds: 380),
+            curve: Curves.easeOutCubic,
+          );
+        }
+      }
     } else {
       _refreshMinimalistCards();
     }
@@ -131,12 +150,21 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       ?FoolFragment.byPhase[puzzle.id],
   };
 
+  void _showJourney() {
+    showFoolJourney(
+      context,
+      widget.artwork,
+      _earnedFragments(),
+      leapAcquired: widget.catalog.puzzles
+          .take(widget.unlockedIndex.value)
+          .any((puzzle) => puzzle.id == foolFirstReading),
+    );
+  }
+
   MaterialPageRoute<void> _puzzleRoute(int phase) {
     final puzzle = widget.catalog.puzzles[phase];
-    final hasNext = widget.catalog.next(puzzle) != null;
     final firstClear = phase == widget.unlockedIndex.value;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final assemblesJourney = fragmentReward == FoolFragment.values.last;
     final earnsLeap = firstClear && puzzle.id == foolFirstReading;
     return MaterialPageRoute(
       builder: (context) => PuzzlePage(
@@ -155,25 +183,6 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                 leapAcquired: true,
                 acquiring: true,
               )
-            : null,
-        continueLabel: assemblesJourney
-            ? AppLocalizations.of(context)!.viewFoolJourney
-            : null,
-        onContinue: hasNext || assemblesJourney
-            ? (context) async {
-                if (assemblesJourney) {
-                  await showFoolJourney(
-                    context,
-                    widget.artwork,
-                    _earnedFragments(),
-                  );
-                  if (!context.mounted) return;
-                }
-                Navigator.of(context).pop();
-                if (hasNext) {
-                  await _openPreview(phase + 1);
-                }
-              }
             : null,
       ),
     );
@@ -210,9 +219,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                         width: 26,
                         top: 0,
                         bottom: 0,
-                        child: const CustomPaint(
-                          key: Key('campaign-title-trail'),
-                          painter: _TitleTrailPainter(),
+                        child: CustomPaint(
+                          key: const Key('campaign-title-trail'),
+                          painter: _TitleTrailPainter(_scroll),
                         ),
                       ),
                       Padding(
@@ -234,33 +243,21 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                             ),
                             Expanded(
                               child: Center(
-                                child: Tooltip(
-                                  message: strings.viewFoolJourney,
-                                  child: TextButton(
-                                    key: const Key('view-fool-journey'),
-                                    style: TextButton.styleFrom(
-                                      minimumSize: const Size(0, 48),
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 3,
-                                      ),
+                                child: TextButton(
+                                  key: const Key('view-fool-journey'),
+                                  style: TextButton.styleFrom(
+                                    minimumSize: const Size(0, 48),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 3,
                                     ),
-                                    onPressed: () => showFoolJourney(
-                                      context,
-                                      widget.artwork,
-                                      _earnedFragments(),
-                                      leapAcquired: puzzles
-                                          .take(widget.unlockedIndex.value)
-                                          .any(
-                                            (puzzle) =>
-                                                puzzle.id == foolFirstReading,
-                                          ),
-                                    ),
-                                    child: StoryPlaque(
-                                      title: strings.foolChapter,
-                                      titleSize: (titleWidth * .19).clamp(
-                                        19.0,
-                                        29.0,
-                                      ),
+                                  ),
+                                  onPressed: _showJourney,
+                                  child: StoryPlaque(
+                                    title: strings.foolChapter,
+                                    subtitle: strings.viewFoolFragments,
+                                    titleSize: (titleWidth * .19).clamp(
+                                      19.0,
+                                      29.0,
                                     ),
                                   ),
                                 ),
@@ -271,9 +268,17 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                               child: StoryEdgeControl(
                                 leading: false,
                                 bleed: trailingBleed,
-                                child: LivesIndicator(
-                                  lives: widget.lives,
-                                  onPath: true,
+                                child: ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minHeight: BoardStyle.controlSize,
+                                  ),
+                                  child: Center(
+                                    heightFactor: 1,
+                                    child: LivesIndicator(
+                                      lives: widget.lives,
+                                      onPath: true,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
@@ -313,7 +318,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                                   ? width * landmarks[index]
                                   : width / 2 +
                                         math.sin(index * 1.55 - .33) *
-                                            math.min(width * .16, 72),
+                                            math.min(width * .13, 64),
                               height - lowerMargin - index * _phaseSpacing,
                             ),
                         ];
@@ -346,8 +351,6 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                                       painter: _TrailPainter(
                                         stops,
                                         unlocked,
-                                        _scroll,
-                                        view.maxHeight,
                                         titleCenter -
                                             (view.maxWidth - width) / 2,
                                       ),
@@ -526,10 +529,16 @@ class _PlayRays extends CustomPainter {
 }
 
 class _TitleTrailPainter extends CustomPainter {
-  const _TitleTrailPainter();
+  _TitleTrailPainter(this.scroll) : super(repaint: scroll);
+
+  final ScrollController scroll;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (scroll.hasClients &&
+        scroll.position.maxScrollExtent - scroll.offset > 1) {
+      return;
+    }
     final x = size.width / 2;
     final segment = Path()
       ..moveTo(x, size.height / 2)
@@ -538,34 +547,21 @@ class _TitleTrailPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_TitleTrailPainter oldDelegate) => false;
+  bool shouldRepaint(_TitleTrailPainter oldDelegate) =>
+      scroll != oldDelegate.scroll;
 }
 
 class _TrailPainter extends CustomPainter {
-  _TrailPainter(
-    this.stops,
-    this.unlocked,
-    this.scroll,
-    this.viewportHeight,
-    this.titleAnchor,
-  ) : super(repaint: scroll);
+  const _TrailPainter(this.stops, this.unlocked, this.titleAnchor);
 
   final List<Offset> stops;
   final int unlocked;
-  final ScrollController scroll;
-  final double viewportHeight;
   final double titleAnchor;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final visibleTop = math.max(
-      0.0,
-      size.height - viewportHeight - (scroll.hasClients ? scroll.offset : 0),
-    );
-    final points = [
-      ...stops.where((stop) => stop.dy > visibleTop),
-      Offset(titleAnchor, visibleTop),
-    ];
+    final points = [...stops, Offset(titleAnchor, 0)];
+    double keepOnMap(double x) => x.clamp(size.width * .36, size.width * .86);
     for (var i = 0; i < points.length - 1; i++) {
       final from = points[i];
       final to = points[i + 1];
@@ -575,9 +571,9 @@ class _TrailPainter extends CustomPainter {
       final segment = Path()
         ..moveTo(from.dx, from.dy)
         ..cubicTo(
-          from.dx + swing,
+          keepOnMap(from.dx + swing),
           from.dy - climb * .30,
-          to.dx + (i == points.length - 2 ? 0 : swing),
+          keepOnMap(to.dx + (i == points.length - 2 ? 0 : swing)),
           to.dy + climb * .31,
           to.dx,
           to.dy,
@@ -589,9 +585,7 @@ class _TrailPainter extends CustomPainter {
   @override
   bool shouldRepaint(_TrailPainter oldDelegate) =>
       oldDelegate.unlocked != unlocked ||
-      oldDelegate.viewportHeight != viewportHeight ||
       oldDelegate.titleAnchor != titleAnchor ||
-      oldDelegate.scroll != scroll ||
       !listEquals(oldDelegate.stops, stops);
 }
 

@@ -36,26 +36,32 @@ extension _MinimalistPath on _CampaignPageState {
                             minimumSize: const Size(0, 48),
                             padding: const EdgeInsets.symmetric(horizontal: 4),
                           ),
-                          onPressed: () => showFoolJourney(
-                            context,
-                            widget.artwork,
-                            _earnedFragments(),
-                            leapAcquired: puzzles
-                                .take(widget.unlockedIndex.value)
-                                .any((puzzle) => puzzle.id == foolFirstReading),
-                          ),
+                          onPressed: _showJourney,
                           child: FittedBox(
                             fit: BoxFit.scaleDown,
-                            child: Row(
+                            child: Column(
                               mainAxisSize: MainAxisSize.min,
-                              spacing: 6,
+                              spacing: 4,
                               children: [
                                 Text(
                                   strings.foolChapter,
                                   style: displayType(33),
                                 ),
-                                const ExcludeSemantics(
-                                  child: Icon(Icons.style_outlined, size: 18),
+                                Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  spacing: 4,
+                                  children: [
+                                    const ExcludeSemantics(
+                                      child: Icon(
+                                        Icons.style_outlined,
+                                        size: 14,
+                                      ),
+                                    ),
+                                    Text(
+                                      strings.viewFoolFragments,
+                                      style: labelType,
+                                    ),
+                                  ],
                                 ),
                               ],
                             ),

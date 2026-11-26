@@ -179,26 +179,39 @@ class CardArtwork extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final margin = minimalist ? 0.0 : box.biggest.shortestSide * .032;
+      final framedSource =
+          minimalist && asset.startsWith('assets/marseille-lossless/');
       final pixelWidth =
-          ((box.maxWidth - 2 * margin) * MediaQuery.devicePixelRatioOf(context))
+          ((box.maxWidth - 2 * margin) *
+                  (framedSource ? 1.055 : 1) *
+                  MediaQuery.devicePixelRatioOf(context))
               .ceil();
+      final artwork = asset.endsWith('.svg')
+          ? SvgPicture.asset(
+              asset,
+              fit: BoxFit.contain,
+              excludeFromSemantics: true,
+            )
+          : Image.asset(
+              asset,
+              cacheWidth: pixelWidth > 0 ? pixelWidth : null,
+              filterQuality: FilterQuality.high,
+              fit: minimalist ? BoxFit.fill : BoxFit.contain,
+              excludeFromSemantics: true,
+            );
       return ColoredBox(
         color: const Color(0xFFF3DCB2),
         child: Padding(
           padding: EdgeInsets.all(margin),
-          child: asset.endsWith('.svg')
-              ? SvgPicture.asset(
-                  asset,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
+          child: framedSource
+              ? ClipRect(
+                  child: Transform.scale(
+                    scaleX: 1.055,
+                    scaleY: 1.025,
+                    child: artwork,
+                  ),
                 )
-              : Image.asset(
-                  asset,
-                  cacheWidth: pixelWidth > 0 ? pixelWidth : null,
-                  filterQuality: FilterQuality.high,
-                  fit: minimalist ? BoxFit.fill : BoxFit.contain,
-                  excludeFromSemantics: true,
-                ),
+              : artwork,
         ),
       );
     },

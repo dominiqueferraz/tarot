@@ -127,19 +127,30 @@ Future<void> showFoolJourney(
               style: labelType.copyWith(color: mutedInk, letterSpacing: 0),
             ),
           ] else ...[
-            AspectRatio(
-              aspectRatio: foolJourneyArea.size.aspectRatio,
-              child: TweenAnimationBuilder<double>(
-                tween: Tween(begin: 0, end: 1),
-                duration: reducedMotion || earned.isEmpty
-                    ? Duration.zero
-                    : const Duration(milliseconds: 1050),
-                builder: (context, progress, child) => CustomPaint(
-                  painter: _FoolJourneyPainter(
-                    artwork,
-                    earned,
-                    progress,
-                    journeyArt,
+            ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 172),
+              child: TarotCardFace(
+                key: const Key('fool-fragment-target'),
+                title: strings.foolChapter,
+                minimalist: artwork.isMinimalist,
+                illustration: TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0, end: 1),
+                  duration: reducedMotion || earned.isEmpty
+                      ? Duration.zero
+                      : const Duration(milliseconds: 1050),
+                  builder: (context, progress, child) => FittedBox(
+                    fit: BoxFit.cover,
+                    child: SizedBox.fromSize(
+                      size: foolJourneyArea.size,
+                      child: CustomPaint(
+                        painter: _FoolJourneyPainter(
+                          artwork,
+                          earned,
+                          progress,
+                          journeyArt,
+                        ),
+                      ),
+                    ),
                   ),
                 ),
               ),
@@ -199,11 +210,11 @@ class _FoolJourneyPainter extends CustomPainter {
       final arrival = ((progress - delay) / .54).clamp(0.0, 1.0);
       if (owned && arrival == 1) continue;
       final path = fragment.path;
-      canvas.drawPath(path, Paint()..color = _socket);
+      canvas.drawPath(path, Paint()..color = _socket.withValues(alpha: .50));
       canvas.drawPath(
         path,
         Paint()
-          ..color = mutedInk
+          ..color = mutedInk.withValues(alpha: .72)
           ..style = PaintingStyle.stroke
           ..strokeWidth = 1,
       );

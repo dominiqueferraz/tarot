@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart' as app;
 
@@ -38,6 +39,26 @@ Finder previewTitle(String title) => find.descendant(
   of: find.byKey(const Key('phase-preview')),
   matching: find.text(title),
 );
+
+Future<void> openUnlockedPreview(WidgetTester tester, String phase) async {
+  final stop = find.byKey(Key('phase-$phase'));
+  await tester.ensureVisible(stop);
+  await tester.tap(stop);
+  await tester.pumpAndSettle();
+}
+
+Future<void> returnToPathAndOpen(
+  WidgetTester tester,
+  AppLocalizations strings,
+  String phase,
+) async {
+  await tester.tap(find.text(strings.returnToPath));
+  await tester.pumpAndSettle();
+  expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+  expect(find.byKey(const Key('phase-preview')), findsNothing);
+  expect(find.byKey(const Key('fool-grid')), findsNothing);
+  await openUnlockedPreview(tester, phase);
+}
 
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -185,15 +206,14 @@ void main() {
       for (final (route, _) in parReplay) {
         await dragStroke(tester, route);
       }
-      expect(find.text(english.nextPuzzle), findsOneWidget);
+      expect(find.text(english.returnToPath), findsOneWidget);
       expect(
         tester.widget<Text>(markerValue).data,
         english.targetProgress(30, 30),
       );
       await screenshot(tester, 'tarot-squared-complete');
 
-      await tester.tap(find.text(english.nextPuzzle));
-      await tester.pumpAndSettle();
+      await returnToPathAndOpen(tester, english, '002');
       expect(preview, findsOneWidget);
       expect(find.byKey(const Key('campaign-path')), findsOneWidget);
       expect(find.byKey(const Key('fool-grid')), findsNothing);
@@ -260,11 +280,10 @@ void main() {
           await tester.pumpAndSettle();
         }
       }
-      expect(find.text(english.nextPuzzle), findsOneWidget);
+      expect(find.text(english.returnToPath), findsOneWidget);
       await screenshot(tester, 'tarot-squared-lamplighter-complete');
       expect(await preferences.getString('unlockedPuzzle'), '003');
-      await tester.tap(find.text(english.nextPuzzle));
-      await tester.pumpAndSettle();
+      await returnToPathAndOpen(tester, english, '003');
       expect(previewTitle(english.highWaterTitle), findsOneWidget);
       expect(
         previewTarget(english, english.millInlet, english.cups, 32),
@@ -296,11 +315,10 @@ void main() {
           await screenshot(tester, 'tarot-squared-mill-first-water');
         }
       }
-      expect(find.text(english.nextPuzzle), findsOneWidget);
+      expect(find.text(english.returnToPath), findsOneWidget);
       await screenshot(tester, 'tarot-squared-high-water-complete');
       expect(await preferences.getString('unlockedPuzzle'), '004');
-      await tester.tap(find.text(english.nextPuzzle));
-      await tester.pumpAndSettle();
+      await returnToPathAndOpen(tester, english, '004');
       expect(previewTitle(english.mooringTitle), findsOneWidget);
       for (final cord in [english.bowCord, english.sternCord]) {
         expect(
@@ -337,7 +355,7 @@ void main() {
       final bow = find.byKey(const Key('target-value-C3'));
       final stern = find.byKey(const Key('target-value-E5'));
       for (final (step, (trace, bowCut, sternCut)) in dockReplay.indexed) {
-        expect(find.text(english.nextPuzzle), findsNothing);
+        expect(find.text(english.returnToPath), findsNothing);
         await dragStroke(tester, trace, size: dockSize);
         expect(
           tester.widget<Text>(bow).data,
@@ -364,11 +382,10 @@ void main() {
           expect(find.text(english.linkMovesRemaining(1)), findsNothing);
         }
       }
-      expect(find.text(english.nextPuzzle), findsOneWidget);
+      expect(find.text(english.returnToPath), findsOneWidget);
       await screenshot(tester, 'tarot-squared-the-mooring-complete');
       expect(await preferences.getString('unlockedPuzzle'), '005');
-      await tester.tap(find.text(english.nextPuzzle));
-      await tester.pumpAndSettle();
+      await returnToPathAndOpen(tester, english, '005');
       expect(previewTitle(english.ferrymansFareTitle), findsOneWidget);
       for (final pan in [english.westPan, english.eastPan]) {
         expect(previewTarget(english, pan, english.coins, 24), findsOneWidget);
@@ -402,7 +419,7 @@ void main() {
       final east = find.byKey(const Key('target-value-F4'));
       for (final (step, (trace, westCoins, eastCoins))
           in westFareReplay.indexed) {
-        expect(find.text(english.nextPuzzle), findsNothing);
+        expect(find.text(english.returnToPath), findsNothing);
         await dragStroke(tester, trace, size: marketSize);
         expect(
           tester.widget<Text>(west).data,
@@ -418,11 +435,10 @@ void main() {
           await screenshot(tester, 'tarot-squared-ferrymans-fare-tipped');
         }
       }
-      expect(find.text(english.nextPuzzle), findsOneWidget);
+      expect(find.text(english.returnToPath), findsOneWidget);
       await screenshot(tester, 'tarot-squared-ferrymans-fare-complete');
       expect(await preferences.getString('unlockedPuzzle'), '006');
-      await tester.tap(find.text(english.nextPuzzle));
-      await tester.pumpAndSettle();
+      await returnToPathAndOpen(tester, english, '006');
       expect(find.text(english.marketDayStory), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await app.main();
@@ -651,11 +667,10 @@ void main() {
       }
       if (step == 1) await screenshot(tester, 'tarot-squared-market-day-work');
     }
-    expect(find.text(portuguese.nextPuzzle), findsOneWidget);
+    expect(find.text(portuguese.returnToPath), findsOneWidget);
     await screenshot(tester, 'tarot-squared-market-day-complete');
 
-    await tester.tap(find.text(portuguese.nextPuzzle));
-    await tester.pumpAndSettle();
+    await returnToPathAndOpen(tester, portuguese, '007');
     expect(previewTitle(portuguese.fairSplitTitle), findsOneWidget);
     expect(
       previewTarget(portuguese, portuguese.westFloat, portuguese.cups, 44),
@@ -695,8 +710,7 @@ void main() {
     expect(find.bySemanticsLabel(portuguese.starRating(3)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-fair-split-complete');
 
-    await tester.tap(find.text(portuguese.nextPuzzle));
-    await tester.pumpAndSettle();
+    await returnToPathAndOpen(tester, portuguese, '008');
     expect(previewTitle(portuguese.fromBehindTitle), findsOneWidget);
     expect(find.text(portuguese.moveLimit(18)), findsOneWidget);
     await tester.ensureVisible(play);
@@ -731,8 +745,7 @@ void main() {
     expect(find.bySemanticsLabel(portuguese.starRating(3)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-from-behind-complete');
 
-    await tester.tap(find.text(portuguese.nextPuzzle));
-    await tester.pumpAndSettle();
+    await returnToPathAndOpen(tester, portuguese, '009');
     expect(previewTitle(portuguese.keepMeAPartnerTitle), findsOneWidget);
     expect(find.text(portuguese.keepMeAPartnerStory), findsOneWidget);
     expect(
@@ -760,12 +773,11 @@ void main() {
         reason: trace,
       );
     }
-    expect(find.text(portuguese.nextPuzzle), findsOneWidget);
+    expect(find.text(portuguese.returnToPath), findsOneWidget);
     expect(find.bySemanticsLabel(portuguese.starRating(3)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-landing-basin-complete');
 
-    await tester.tap(find.text(portuguese.nextPuzzle));
-    await tester.pumpAndSettle();
+    await returnToPathAndOpen(tester, portuguese, '010');
     expect(previewTitle(portuguese.nightFishingTitle), findsOneWidget);
     expect(find.text(portuguese.nightFishingStory), findsOneWidget);
     expect(
@@ -801,19 +813,23 @@ void main() {
         await screenshot(tester, 'tarot-squared-night-fishing-setup');
       }
     }
-    expect(find.text(portuguese.viewFoolJourney), findsOneWidget);
+    expect(find.text(portuguese.returnToPath), findsOneWidget);
     expect(
       find.bySemanticsLabel(portuguese.journeyFragmentFound),
       findsOneWidget,
     );
     expect(find.bySemanticsLabel(portuguese.starRating(3)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-night-fishing-complete');
-    await tester.tap(find.text(portuguese.viewFoolJourney));
+    await tester.tap(find.text(portuguese.returnToPath));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('phase-preview')), findsNothing);
+    await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
     expect(find.text(portuguese.foolFragments(10, 10)), findsOneWidget);
     await screenshot(tester, 'tarot-squared-fool-journey');
     await tester.tap(find.byTooltip(portuguese.close));
     await tester.pumpAndSettle();
+    await openUnlockedPreview(tester, '011');
     expect(previewTitle(portuguese.brokenRoadTitle), findsOneWidget);
     expect(find.text(portuguese.brokenRoadStory), findsOneWidget);
     await tester.ensureVisible(play);
@@ -844,10 +860,9 @@ void main() {
       );
     }
     expect(find.bySemanticsLabel(portuguese.starRating(3)), findsOneWidget);
-    expect(find.text(portuguese.nextPuzzle), findsOneWidget);
+    expect(find.text(portuguese.returnToPath), findsOneWidget);
     await screenshot(tester, 'tarot-squared-broken-road-complete');
-    await tester.tap(find.text(portuguese.nextPuzzle));
-    await tester.pumpAndSettle();
+    await returnToPathAndOpen(tester, portuguese, '012');
     expect(previewTitle(portuguese.drawbridgeTitle), findsOneWidget);
     await tester.ensureVisible(play);
     await tester.tap(play);

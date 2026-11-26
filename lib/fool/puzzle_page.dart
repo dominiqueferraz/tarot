@@ -38,8 +38,6 @@ class PuzzlePage extends StatefulWidget {
     this.onClear,
     this.fragmentReward,
     this.onWinReward,
-    this.continueLabel,
-    this.onContinue,
     super.key,
   });
 
@@ -51,8 +49,6 @@ class PuzzlePage extends StatefulWidget {
   final VoidCallback? onClear;
   final FoolFragment? fragmentReward;
   final Future<void> Function(BuildContext)? onWinReward;
-  final String? continueLabel;
-  final void Function(BuildContext)? onContinue;
 
   @override
   State<PuzzlePage> createState() => _PuzzlePageState();
@@ -486,6 +482,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         : Scaffold(
             body: IllustratedWorld(
               landscape: puzzleLandscape(_puzzle.scene),
+              alignment:
+                  MediaQuery.orientationOf(context) == Orientation.landscape
+                  ? const Alignment(0, -.28)
+                  : Alignment.topCenter,
               child: SafeArea(
                 minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
                 child: LayoutBuilder(
@@ -562,7 +562,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                   vertical - boardHeight,
                                   math.max(
                                     minScene,
-                                    boardWidth * (wide ? .28 : .48),
+                                    boardWidth * (wide ? .28 : .43),
                                   ),
                                 );
                                 final resultOnBoard =
@@ -573,7 +573,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                   boardWidth,
                                   showResult: _showResult && resultOnBoard,
                                 );
-                                final content = Center(
+                                final content = Align(
+                                  alignment: wide
+                                      ? Alignment.center
+                                      : const Alignment(0, -.30),
                                   child: wide
                                       ? Row(
                                           mainAxisSize: MainAxisSize.min,
@@ -1388,19 +1391,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             actions: [
               if (_deal.won)
                 DialogAction(
-                  label:
-                      widget.continueLabel ??
-                      (widget.onContinue == null
-                          ? strings.continueJourney
-                          : strings.nextPuzzle),
-                  onPressed: () {
-                    final continuePuzzle = widget.onContinue;
-                    if (continuePuzzle == null) {
-                      Navigator.of(context).pop();
-                    } else {
-                      continuePuzzle(context);
-                    }
-                  },
+                  label: strings.returnToPath,
+                  onPressed: _returnToPath,
                 )
               else
                 ListenableBuilder(

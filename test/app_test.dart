@@ -222,6 +222,17 @@ void main() {
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('home-cover-card')), findsOneWidget);
+      await tester.tap(find.text(english.play));
+      await tester.pumpAndSettle();
+      final fragments = find.text(english.viewFoolFragments);
+      expect(fragments.hitTestable(), findsOneWidget);
+      await tester.tap(fragments);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(english.home));
+      await tester.pumpAndSettle();
       await openPhase(tester, '001');
       expect(find.byKey(const Key('fool-header-rule')), findsOneWidget);
       expect(find.byType(IllustratedWorld), findsNothing);
@@ -357,6 +368,11 @@ void main() {
     expect(tester.getRect(edgePanels.last).right, closeTo(360, .01));
     final chapter = find.widgetWithText(StoryPlaque, english.foolChapter);
     expect(chapter, findsOneWidget);
+    final fragments = find.descendant(
+      of: chapter,
+      matching: find.text(english.viewFoolFragments),
+    );
+    expect(fragments.hitTestable(), findsOneWidget);
     final headerGapCenter =
         (tester.getRect(edgePanels.first).right +
             tester.getRect(edgePanels.last).left) /
@@ -364,6 +380,12 @@ void main() {
     expect(tester.getCenter(chapter).dx, closeTo(headerGapCenter, .01));
     final titleTrail = find.byKey(const Key('campaign-title-trail'));
     expect(tester.getCenter(titleTrail).dx, closeTo(headerGapCenter, .01));
+    await tester.tap(fragments);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
+    expect(find.text(english.foolFragments(0, 10)), findsOneWidget);
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
 
     final first = find.byKey(const Key('phase-001'));
     final next = find.byKey(const Key('phase-002'));
@@ -623,9 +645,13 @@ void main() {
     );
     final stars = find.bySemanticsLabel(english.starRating(3));
     expect(tester.getBottomLeft(box).dy, lessThan(tester.getTopLeft(stars).dy));
-    await tester.tap(find.text(english.viewFoolJourney));
+    await tester.tap(find.text(english.returnToPath));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('phase-preview')), findsNothing);
+    await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
     expect(find.text(english.foolFragments(10, 10)), findsOneWidget);
+    expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
     expect(saves, ['011']);
 
     await start(saves.single);
@@ -633,15 +659,19 @@ void main() {
     for (final (trace, _, _) in nightFishingReplay) {
       await dragStroke(tester, trace, size: night.size);
     }
-    expect(find.text(english.nextPuzzle), findsOneWidget);
+    expect(find.text(english.returnToPath), findsOneWidget);
     expect(reward, findsNothing);
     expect(box, findsNothing);
     expect(saves, ['011']);
 
-    await tester.tap(find.text(english.nextPuzzle));
+    await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     final preview = find.byKey(const Key('phase-preview'));
-    expect(preview, findsOneWidget);
+    expect(preview, findsNothing);
+    final nextStop = find.byKey(const Key('phase-011'));
+    await tester.ensureVisible(nextStop);
+    await tester.tap(nextStop);
+    await tester.pumpAndSettle();
     expect(
       find.descendant(
         of: preview,
@@ -697,7 +727,7 @@ void main() {
       await dragStroke(tester, trace);
       expect(tester.widget<Text>(bell).data, english.targetProgress(total, 11));
     }
-    expect(find.text(english.nextPuzzle), findsOneWidget);
+    expect(find.text(english.returnToPath), findsOneWidget);
     expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
   });
 
@@ -801,7 +831,7 @@ void main() {
     expect(saves, ['cleared:012']);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(english.continueJourney));
+    await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
 
     final play = find.text(english.play);
@@ -823,7 +853,7 @@ void main() {
     await tester.pumpAndSettle();
     await dragStroke(tester, drawbridgeLeap, size: drawbridge.size);
     expect(reward, findsNothing);
-    expect(find.text(english.continueJourney), findsOneWidget);
+    expect(find.text(english.returnToPath), findsOneWidget);
     expect(saves, ['cleared:012']);
   });
 
@@ -1346,8 +1376,13 @@ void main() {
         await dragStroke(tester, trace, size: marketDaySize);
       }
       expect(painter().motion, 1);
-      expect(find.text(spanish.nextPuzzle), findsOneWidget);
-      await tester.tap(find.text(spanish.nextPuzzle));
+      expect(find.text(spanish.returnToPath), findsOneWidget);
+      await tester.tap(find.text(spanish.returnToPath));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('phase-preview')), findsNothing);
+      final nextStop = find.byKey(const Key('phase-007'));
+      await tester.ensureVisible(nextStop);
+      await tester.tap(nextStop);
       await tester.pumpAndSettle();
       expect(
         find.descendant(
@@ -1861,7 +1896,7 @@ void main() {
       english.puzzleIndex(1),
       english.lamplighterTitle,
       english.journeyFragmentFound,
-      english.continueJourney,
+      english.returnToPath,
     ]);
     expect(saves, 5);
 

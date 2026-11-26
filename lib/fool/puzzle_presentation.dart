@@ -136,12 +136,18 @@ String difficultyName(AppLocalizations strings, PuzzleDifficulty difficulty) =>
     };
 
 StoryLandscape puzzleLandscape(PuzzleScene scene) => switch (scene) {
-  PuzzleScene.ridge || PuzzleScene.lampPath => StoryLandscape.ridge,
-  PuzzleScene.market || PuzzleScene.breadStall => StoryLandscape.village,
-  PuzzleScene.quay ||
-  PuzzleScene.fishingLanding ||
-  PuzzleScene.nightFishing => StoryLandscape.quayAtDusk,
-  _ => StoryLandscape.waterside,
+  PuzzleScene.ridge => StoryLandscape.ridge,
+  PuzzleScene.quay => StoryLandscape.quay,
+  PuzzleScene.mill => StoryLandscape.mill,
+  PuzzleScene.dock => StoryLandscape.dock,
+  PuzzleScene.market => StoryLandscape.ferry,
+  PuzzleScene.breadStall => StoryLandscape.market,
+  PuzzleScene.sluice => StoryLandscape.sluice,
+  PuzzleScene.lampPath => StoryLandscape.hillPassage,
+  PuzzleScene.fishingLanding => StoryLandscape.fishingLanding,
+  PuzzleScene.nightFishing => StoryLandscape.nightFishing,
+  PuzzleScene.brokenRoad => StoryLandscape.brokenRoad,
+  PuzzleScene.drawbridge => StoryLandscape.drawbridge,
 };
 
 class PuzzleIllustration extends StatelessWidget {

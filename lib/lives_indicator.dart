@@ -82,23 +82,26 @@ class LifeStatus extends StatelessWidget {
       listenable: lives,
       builder: (context, child) {
         final remaining = lives.remaining;
-        final hearts = Wrap(
-          alignment: WrapAlignment.center,
-          spacing: compact ? 2 : 8,
-          runSpacing: 4,
-          children: [
-            for (var i = 0; i < LifePool.capacity; i++)
-              Icon(
-                i < remaining ? Icons.favorite : Icons.heart_broken,
-                size: compact ? 16 : 26,
-                color: onPath
-                    ? (i < remaining
-                          ? const Color(0xFFFFBA88)
-                          : const Color(0xFF9EB5A1))
-                    : (i < remaining ? rust : mutedInk),
-              ),
-          ],
-        );
+        final icons = [
+          for (var i = 0; i < LifePool.capacity; i++)
+            Icon(
+              i < remaining ? Icons.favorite : Icons.heart_broken,
+              size: compact ? 16 : 26,
+              color: onPath
+                  ? (i < remaining
+                        ? const Color(0xFFFFBA88)
+                        : const Color(0xFF9EB5A1))
+                  : (i < remaining ? rust : mutedInk),
+            ),
+        ];
+        final hearts = onPath
+            ? Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: icons)
+            : Wrap(
+                alignment: WrapAlignment.center,
+                spacing: compact ? 2 : 8,
+                runSpacing: 4,
+                children: icons,
+              );
         final status = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
