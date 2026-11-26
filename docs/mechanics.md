@@ -2,6 +2,10 @@
 
 This is the master reference for gameplay rules. Update it whenever a rule is added or changed, including conditions, scoring, turn order, and interactions with existing rules. Board layouts, example routes, and campaign teaching plans live in the companion documents. [Opening deals](opening-deals.md) · [Product requirements](product-requirements.md) · [Campaign atlas](campaign-001-220.md)
 
+## Campaign progression
+
+Clear each level to open the next. Cleared levels stay available for replay. One star is enough to advance. [Campaign atlas](campaign-001-220.md)
+
 ## Board and strokes
 
 - **Board.** Each deal sets its own rectangular grid. Ordinary pieces are Wands, Cups, Swords, and Coins. Fixed targets occupy their own cells. Walls and water gaps block strokes.
@@ -49,11 +53,13 @@ The loaned Leap is valid only when it can complete the target. A short or misdir
 
 The Landing Light and Across the Weir introduce route-based objectives. A moving target receives progress from a direct aimed trace. Wildcard corners and links are reserved for fixed targets. A shape may pass over the moving marker along a side or enclose it. On a board with moving and fixed targets, two or more eligible fixed corners can still link.
 
-The moving marker occupies one cell. After refill, the active marker attempts one step along its authored route, including after a setup stroke or a miss. On a successful step it swaps with the piece in its destination. Once the deal clears, the marker holds its final position. Terrain, fixed targets, and gates can block the step. Aim uses the position the marker occupies at release. A valid stroke can open a gate before the marker moves. The Fool can Leap once per attempt on these deals, and both have ordinary routes.
+The moving marker occupies one cell. After refill, the active marker attempts one step along its authored route, including after a setup stroke or a miss. On a successful step it swaps with the piece in its destination. Once the deal clears, the marker holds its final position. Terrain, fixed targets, and gates can block the step. Aim uses the position the marker occupies at release. A valid stroke can open a gate before the marker moves. The Fool can Leap once per attempt on these deals, and each has an ordinary route.
 
 - **Drift.** The Landing Light alternates between an exposed and a sheltered berth, with a seeded detour through a nearby eddy. A Leap can reach the sheltered lantern, and repeated ordinary hits can fill it during exposed visits. Reaching the light quota completes the deal at the lantern’s current position.
 - **Circuit.** Across the Weir holds its barrel behind a grate that also shields it from pours. Cutting the cord on a paid stroke releases the barrel into a repeating circuit on that stroke. Leap can cut the cord across the gap. Ordinary setup can open the same gate. Reaching the barrel’s water quota completes the deal at its current position.
 
-The authored deals record the exact routes, gates, and Leap examples. [The Landing Light](opening-deals.md#fool-013--the-landing-light) · [Across the Weir](opening-deals.md#fool-014--across-the-weir)
+- **Lamp-gated fare.** In Far Bank, the unlit landing lamp holds the skiff at its first berth and prevents fare progress. The stroke that fills the lamp starts the skiff’s circuit after refill. Subsequent aimed Coin traces earn fare at the skiff’s current berth. Leap can reach the sheltered berth across the pier gap. Completing the fare holds the skiff at the berth where it was paid.
+
+The authored deals record the exact routes, gates, and Leap examples. [The Landing Light](opening-deals.md#fool-013--the-landing-light) · [Across the Weir](opening-deals.md#fool-014--across-the-weir) · [Far Bank](opening-deals.md#fool-015--far-bank)
 
 Earlier lozenges, blessings, powers, and actor experiments are recorded with the archived web playtests. [Archived prototypes](opening-deals.md#replaying-the-archived-prototypes)

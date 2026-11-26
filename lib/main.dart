@@ -21,6 +21,7 @@ part 'minimalist_home.dart';
 
 const _languageKey = 'language';
 const _progressKey = 'unlockedPuzzle';
+const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
 const _cardEditionKey = 'cardEdition';
@@ -43,6 +44,19 @@ Future<void> main({int Function(int)? chooseOpening}) async {
   }
   try {
     unlockedPuzzle = await preferences.getString(_progressKey);
+    final oldClears = await preferences.getStringList(_oldFarBankClearKey);
+    if (oldClears != null) {
+      if (unlockedPuzzle == 'cleared:014' && oldClears.contains('015')) {
+        final farBank = catalog.puzzles
+            .where((puzzle) => puzzle.id == '015')
+            .firstOrNull;
+        if (farBank != null) {
+          unlockedPuzzle = catalog.progressAfter(farBank);
+          await preferences.setString(_progressKey, unlockedPuzzle);
+        }
+      }
+      await preferences.remove(_oldFarBankClearKey);
+    }
   } on PlatformException catch (error) {
     debugPrint('Could not read puzzle progress: ${error.code}');
   }
@@ -79,8 +93,9 @@ Future<void> main({int Function(int)? chooseOpening}) async {
       savedHelp: savedHelp ?? const [],
       saveHelp: (mechanics) =>
           preferences.setStringList(_helpProgressKey, mechanics),
-      resetProgress: () =>
-          preferences.clear(allowList: {_progressKey, _helpProgressKey}),
+      resetProgress: () => preferences.clear(
+        allowList: {_progressKey, _oldFarBankClearKey, _helpProgressKey},
+      ),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),

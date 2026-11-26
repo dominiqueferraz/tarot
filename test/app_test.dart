@@ -431,73 +431,82 @@ void main() {
     expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
   });
 
-  testWidgets('keeps painted goals above a tall board on compact screens', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
-        catalog: catalog,
-        artwork: artwork,
-        initialLanguage: 'en',
-        unlockedPuzzle: '014',
-      ),
-    );
-    await openPhase(tester, '014');
+  for (final phase in ['014', '015']) {
+    testWidgets(
+      'keeps phase $phase artwork clear of the board on compact screens',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 640);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            initialCardEdition: CardEdition.scenic,
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            unlockedPuzzle: phase,
+          ),
+        );
+        await openPhase(tester, phase);
 
-    final world = tester.widget<GameplayPainting>(
-      find.byType(GameplayPainting),
+        final world = tester.widget<GameplayPainting>(
+          find.byType(GameplayPainting),
+        );
+        final anchor = find.byKey(world.artAnchor);
+        final tray = find.byKey(const Key('puzzle-board-tray'));
+        final composition = GameplayComposition.forScene(world.scene);
+        const image = Size(944, 1680);
+        for (final viewport in [const Size(320, 580), const Size(780, 390)]) {
+          tester.view.physicalSize = viewport;
+          await tester.pumpAndSettle();
+          final stageBounds = tester.getRect(anchor);
+          final trayBounds = tester.getRect(tray);
+          expect(stageBounds.isEmpty, isFalse);
+          final Rect window;
+          if (viewport.width > viewport.height) {
+            expect(stageBounds.right, lessThan(trayBounds.left));
+            window = Rect.fromLTWH(
+              0,
+              0,
+              (stageBounds.right + trayBounds.left) / 2,
+              viewport.height,
+            );
+          } else {
+            expect(stageBounds.bottom, lessThan(trayBounds.top));
+            window = Rect.fromLTWH(0, 0, viewport.width, trayBounds.top);
+          }
+          final painting = composition.place(
+            image,
+            stageBounds,
+            window,
+            portrait: viewport.width < viewport.height,
+          );
+          expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
+          Offset point(Offset uv) =>
+              painting.topLeft +
+              Offset(uv.dx * painting.width, uv.dy * painting.height);
+          final visibleTop = phase == '015' && viewport.width < viewport.height
+              ? tester.getBottomLeft(find.text(english.farBankObjective)).dy
+              : stageBounds.top;
+          for (final goal in [
+            ...composition.goals.values,
+            if (phase == '015') composition.foreground,
+          ]) {
+            expect(window.contains(point(goal.topLeft)), isTrue);
+            expect(window.contains(point(goal.bottomRight)), isTrue);
+            expect(
+              point(goal.topLeft).dy,
+              greaterThanOrEqualTo(visibleTop),
+              reason: '$viewport, stage $stageBounds, tray $trayBounds',
+            );
+            expect(point(goal.bottomRight).dy, lessThan(stageBounds.bottom));
+          }
+          expect(trayBounds.bottom, lessThan(viewport.height));
+        }
+      },
     );
-    final anchor = find.byKey(world.artAnchor);
-    final tray = find.byKey(const Key('puzzle-board-tray'));
-    final composition = GameplayComposition.forScene(world.scene);
-    const image = Size(944, 1680);
-    for (final viewport in [const Size(320, 580), const Size(780, 390)]) {
-      tester.view.physicalSize = viewport;
-      await tester.pumpAndSettle();
-      final stageBounds = tester.getRect(anchor);
-      final trayBounds = tester.getRect(tray);
-      expect(stageBounds.isEmpty, isFalse);
-      final Rect window;
-      if (viewport.width > viewport.height) {
-        expect(stageBounds.right, lessThan(trayBounds.left));
-        window = Rect.fromLTWH(
-          0,
-          0,
-          (stageBounds.right + trayBounds.left) / 2,
-          viewport.height,
-        );
-      } else {
-        expect(stageBounds.bottom, lessThan(trayBounds.top));
-        window = Rect.fromLTWH(0, 0, viewport.width, trayBounds.top);
-      }
-      final painting = composition.place(
-        image,
-        stageBounds,
-        window,
-        portrait: viewport.width < viewport.height,
-      );
-      expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
-      Offset point(Offset uv) =>
-          painting.topLeft +
-          Offset(uv.dx * painting.width, uv.dy * painting.height);
-      for (final goal in composition.goals.values) {
-        expect(window.contains(point(goal.topLeft)), isTrue);
-        expect(window.contains(point(goal.bottomRight)), isTrue);
-        expect(
-          point(goal.topLeft).dy,
-          greaterThanOrEqualTo(stageBounds.top),
-          reason: '$viewport, stage $stageBounds, tray $trayBounds',
-        );
-        expect(point(goal.bottomRight).dy, lessThan(stageBounds.bottom));
-      }
-      expect(trayBounds.bottom, lessThan(viewport.height));
-    }
-  });
+  }
 
   testWidgets('portrait boards share their width across footprints', (
     tester,
@@ -1183,7 +1192,8 @@ void main() {
     expect(button.width, closeTo(BoardStyle.statusHeight, .01));
     expect(button.height, closeTo(BoardStyle.statusHeight, .01));
     expect(button.bottom, lessThanOrEqualTo(openingGrid.top));
-    expect(button.left, closeTo(suits.right, .01));
+    final face = tester.getRect(find.byKey(const Key('power-deck-face')));
+    expect(face.left - suits.right, closeTo(ScoringSuits.symbolGap, .01));
     expect(button.center.dy, closeTo(suits.center.dy, .01));
     expect(leap, findsNothing);
     expect(card, findsNothing);
@@ -1249,7 +1259,10 @@ void main() {
     expect(find.byKey(const Key('fool-grid')), findsNothing);
 
     final play = find.text(english.play);
-    await tester.tap(find.byKey(const Key('phase-012')));
+    final phase = find.byKey(const Key('phase-012'));
+    await tester.ensureVisible(phase);
+    await tester.pumpAndSettle();
+    await tester.tap(phase);
     await tester.pumpAndSettle();
     await tester.ensureVisible(play);
     await tester.tap(play);

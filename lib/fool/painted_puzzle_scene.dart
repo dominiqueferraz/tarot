@@ -168,12 +168,17 @@ class _GameplayPaintingState extends State<GameplayPainting> {
 }
 
 class GameplayComposition {
-  const GameplayComposition(this.foreground, this.goals);
+  const GameplayComposition(
+    this.foreground,
+    this.goals, {
+    this.zoomPortrait = false,
+  });
 
   static const imageAspectRatio = 944 / 1680;
 
   final Rect foreground;
   final Map<TargetLabel, Rect> goals;
+  final bool zoomPortrait;
 
   static GameplayComposition forScene(PuzzleScene scene) =>
       _gameplayCompositions[scene]!;
@@ -196,6 +201,19 @@ class GameplayComposition {
       if (top + goalTop * image.height * widthScale >=
           stage.top - BoardStyle.headingStatusHeight) {
         return Offset(window.left, top) & (image * widthScale);
+      }
+      if (zoomPortrait) {
+        final scale = math.min(
+          (window.width - 4) / focus.width,
+          (stage.bottom - window.top) / focus.bottom,
+        );
+        if (scale > widthScale) {
+          final left = (window.center.dx - focus.center.dx * scale).clamp(
+            window.right - image.width * scale,
+            window.left,
+          );
+          return Offset(left, window.top) & (image * scale);
+        }
       }
     }
     final cover = math.max(
@@ -401,7 +419,9 @@ class _GoalLightPainter extends CustomPainter {
       TargetKind.lantern || TargetKind.marker => const Color(0xFFFFCA65),
       TargetKind.inlet || TargetKind.barrel => const Color(0xFF6DD6CC),
       TargetKind.cord => const Color(0xFFFFE9B6),
-      TargetKind.pan || TargetKind.bell => const Color(0xFFFFDA89),
+      TargetKind.pan ||
+      TargetKind.bell ||
+      TargetKind.skiff => const Color(0xFFFFDA89),
     };
     if (kind == TargetKind.inlet) {
       final surface = 1 - progress * 2;

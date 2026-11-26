@@ -119,7 +119,10 @@ class PuzzleDeal {
     final marker = puzzle.movingMarker!;
     final target = switch (marker) {
       MarkerDrift(:final shelter) when markerCell == shelter => marker.start,
-      MarkerCircuit(:final gate) when !_markerReleased => gate,
+      MarkerCircuit(:final gate, leapBerth: null) when !_markerReleased => gate,
+      MarkerCircuit(:final leapBerth)
+          when _markerReleased && markerCell == leapBerth =>
+        marker.start,
       _ => null,
     };
     if (target == null) return null;

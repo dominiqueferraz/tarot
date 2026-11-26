@@ -91,7 +91,7 @@ Save legal replays for the payoff, an alternate route and a recovery after a pla
 1. **The suit tools are never taught.** The Fool has no fixtures. Chapter I then introduces, in one chapter: palette stamps, Wand range and direction (013), lamps, pans and deposit counts (017), sealed pockets and shutters (018), and Transmute. Pours first appear at 021 and cuts at 023, inside other chapters' rules.
    - **Direction: make the Magician the tools chapter.** The Marseille Magician sits at a table laid out with his implements: wand, cups, coins and knife. Use slots 1–4 for spark, pour, cut and deposit, slot 5 to combine them, and keep Transmute as the card. Move palette stamps to Chapter II with the folded pages (both change suits), or keep them as a light secondary rule.
 2. **Relics, sockets, plates and keys** first appear at 042 as a side effect of shelves. Give falling relics one plain board before they carry a puzzle.
-3. **The tier pattern is the same in all 22 chapters** (N N N H H · N N H SH H). The main route is always 5 Normal plus 3 Hard: no campaign-level ramp and no named rest boards. Directions:
+3. **The tier pattern is the same in all 22 chapters** (N N N H H · N N H SH H). The repeated mix gives the campaign no overall ramp and leaves rest boards unnamed. Directions:
    - Grade by accumulated vocabulary: a Normal at 211 is not a Normal at 011.
    - Name "quiet familiar" boards in the atlas. The PRD asks for them, but the atlas never designates one.
    - Vary the first reading. 22 rounds of "borrow the card and do the obvious thing" become routine. Some slot-6 boards should make *where* or *when* the question, the way 008 does for Leap.
@@ -101,7 +101,7 @@ Save legal replays for the payoff, an alternate route and a recovery after a pla
 - Near-twin rules: palette and folded pages; buds and stubble seeds; bells and latches; Hermit sight lines and Sun shadows; Moon guardians and Strength patrols.
 - Either present them as deliberate rhymes (the Wreath as the "world-sized Leap"), or apply the PRD's own test now: *if the third puzzle is only a larger layout, retire the rule*.
 
-**Combination play is mostly optional.** About 20 of the 31 guest appearances are on slots 8–9. Main-route players meet cross-chapter interactions mainly on slot-5 boards and in encounters. Use counts are uneven: Emperor and Chariot are guests 4 times each, Magician, Empress, Hierophant, Lovers and Hermit once each, and Devil, Tower, Sun and Judgement never. Once earned, most cards are rarely played again, so the album risks being decorative. Give every card at least one main-route reprise, and make 201–220 an explicit recombination finale.
+**Combination play is concentrated in two slots.** About 20 of the 31 guest appearances are on slots 8–9. Slot-5 boards and encounters also teach cross-chapter interactions. Use counts are uneven: Emperor and Chariot are guests 4 times each, Magician, Empress, Hierophant, Lovers and Hermit once each, and Devil, Tower, Sun and Judgement never. Once earned, most cards are rarely played again, so the album risks being decorative. Give every card at least one main-route reprise, and make 201–220 an explicit recombination finale.
 
 ### 5 · Playability and longevity
 
@@ -208,7 +208,7 @@ When Justice arrives at 081, the runaway Coin is neither new nor familiar. The p
 
 **Goal types swing back and forth.** The Fool uses physical object goals. Then the Magician, Priestess and Empress lean on abstract clears ("Clear six pieces", "Clear three suit families", "Clear the folded margin"). The Emperor brings back object goals, and the Hierophant and Lovers switch to abstract sequences. Each switch changes what the player is looking *for*.
 
-**Chapters are islands.** Each rule lives for one chapter. Guests sit mostly on optional slots, and Devil, Tower, Sun and Judgement never appear as guests. So when gravity returns at the Hanged Man (XII), the Devil (XV) and the Tower (XVI), it comes back with new fixtures and new names, not as the Emperor's shelves under new stresses.
+**Chapters are islands.** Each rule lives for one chapter. Guests appear most often in slots 8–9, and Devil, Tower, Sun and Judgement never appear as guests. So when gravity returns at the Hanged Man (XII), the Devil (XV) and the Tower (XVI), it comes back with new fixtures and new names, not as the Emperor's shelves under new stresses.
 
 **Actors arrive one type at a time, each with its own clock.** The cart (VII), runner Coin (VIII), rim (X), lion (XI) and crab (XVIII) are each new. Each has its own timing words ("one edge after each stroke", "two actor advances", "printed notch").
 
@@ -254,7 +254,7 @@ The card is 0 and unnumbered, so the Fool can sit **outside the 22 × 10 grid as
 
 1. **Extend a system before adding one.** Each chapter names the system it extends and the one twist it adds, and keeps that system's fixtures and names. Temperance's basins are the Fool's inlet and float with capacity. The Sun's shade is cast by the Hermit's screens. The Devil's chains hang from the Emperor's shelves. XIII's harvest reaps the pieces the Empress taught players to grow, so the reaper takes what she raised.
 2. **Main-route reprise.** Slots 1–3 of each chapter after the Fool open with a board that brings back an *earlier* system under the new location's rule. The player arrives somewhere new and recognises something old. Every owned card gets at least one main-route use after its chapter.
-3. **Follow the four beats, with the twist on the main route.** Nintendo's Koichi Hayashida described Super Mario 3D Land's stages as a sequence that introduces, develops, twists, and concludes an idea. In the current template the twist sits on optional slots 8–9. Move one twist into slots 4–5 or 7. The twist is the most memorable board of the chapter, and most players should get to see it.
+3. **Follow the four beats.** Nintendo's Koichi Hayashida described Super Mario 3D Land's stages as a sequence that introduces, develops, twists, and concludes an idea. Place the twist after players have learned the rule and can recognize its unexpected consequence.
 4. **One actor grammar.** Every actor advances one step per paid stroke and previews its next step on the grid. Each actor type then differs in exactly one way: the rim follows a schedule, the cart follows switches, the runner follows tilt, the lion follows a cycle, and the crab seeks a goal and can be lured. Introduce them in order of how much the player steers them. The deck order already roughly does this.
 5. **Fewer, deeper rules.** Use a working budget of about one new concept per eight main-route boards, roughly 22 concepts in all. The design review's near-twins are where to start cutting. Merge stamps into folds, so the Magician's "rule" becomes the four tools themselves and Transmute is the new thing. Make Lovers' latches a property of the Hierophant's bells. Share fixtures where §3 rule 1 already pairs systems. Cut any rule that fails the PRD's own "third puzzle" test.
 
@@ -263,16 +263,16 @@ The card is 0 and unnumbered, so the Fool can sit **outside the 22 × 10 grid as
 - **Define tiers by accumulated vocabulary.** Normal means one readable decision *using everything owned so far*. By Act III, a Normal board combines two systems.
 - **Hard means a delayed failure** (P4), with a solution of four or more interdependent strokes.
 - **Super Hard means overturning a belief** the game has reinforced (P1), not coordinating more things at once.
-- **Name the rest boards.** Mark one or two per chapter as quiet and familiar, and place them right after each chapter's hardest main-route board.
+- **Name the rest boards.** Mark one or two per chapter as quiet and familiar, and place them after each chapter's hardest board.
 - **Open boards in parallel.** Baba Is You, The Witness and Patrick's Parabox all leave several puzzles open at once, so a stuck player can go elsewhere. Unlock slots 1–3 together, then 4–5 together, rather than strictly in sequence.
 
 #### A thematic mastery layer: reversed cards
 
-Tarot reads every card upright or reversed. Once a chapter is complete, offer its **reversed** boards: the same tableau, art and fixtures, each built around one *against the grain* insight (P5), for example:
+Tarot reads every card upright or reversed. Bring a card back in later chapters through **reversed** boards that reuse the same tableau, art and fixtures, each built around one *against the grain* insight (P5), for example:
 - The Hanged Man reversed, where Suspension makes a counterflow shaft fall.
 - The Fool reversed, where Leap is used to *avoid* joining a piece that would otherwise strand its partner.
 
-This gives a Super Hard layer that is cheap to produce (no new location art) and fits the deck's own grammar. It also keeps the main route gentler without losing hard content.
+This gives a Super Hard layer that is cheap to produce (no new location art) and fits the deck's own grammar. Follow a layered board with a familiar rest board or the chapter encounter.
 
 ---
 
@@ -596,21 +596,19 @@ The track changes only through addressed board events: a bell in column C pulls 
 
 A chapter lengthens as the pool grows, because the extra boards are reprises and combinations. Slots 1–9 keep the PRD's roles. The **second movement** follows, and the encounter closes the chapter.
 
-| Slots (Volume 1, 20 boards) | Role | Route |
-|---|---|---|
-| 1–9 | As in the PRD: the rule or trump, the familiar constraint, the first reading, first independent use, two optional leaves | Main route, except 8–9 |
-| 10–11 | **Reprise**: the new card meets a returning system | Main |
-| 12 | **Trump reprise**: an earlier card's trump meets this chapter's rule | Main |
-| 13 | **Twist**: the against-the-grain or implication board | Main |
-| 14 | **Rest**: a named, quiet, familiar board | Main |
-| 15–16 | **Combination**: this card with a guest, where the order matters | 15 main, 16 optional |
-| 17–18 | **Layered Hard**: one inner constraint or one scene coupling | Optional |
-| 19 | **Super Hard**: both layers | Optional |
-| 20 | **Encounter** | Main |
+| Slots (Volume 1, 20 boards) | Role |
+|---|---|
+| 1–9 | As in the PRD: the rule or trump, the familiar constraint, the first reading, first independent use, two challenge boards |
+| 10–11 | **Reprise**: the new card meets a returning system |
+| 12 | **Trump reprise**: an earlier card's trump meets this chapter's rule |
+| 13 | **Twist**: the against-the-grain or implication board |
+| 14 | **Rest**: a named, quiet, familiar board |
+| 15–16 | **Combination**: this card with a guest, where the order matters |
+| 17–18 | **Layered Hard**: one inner constraint or one scene coupling |
+| 19 | **Super Hard**: both layers |
+| 20 | **Encounter** |
 
-That gives 14 main-route boards and 6 optional boards per chapter.
-
-Volume 2 chapters (about 24 boards) add two more reprises and two more combinations. Volume 3 chapters (about 28 boards) add more again, and lead into a recombination finale. Unlock in parallel (companion note §3): slots 1–3 together, then 4–5, then 10–13 together.
+Volume 2 chapters (about 24 boards) add two more reprises and two more combinations. Volume 3 chapters (about 28 boards) add more again, and lead into a recombination finale. Open slots 1–3 together, then 4–5 (companion note §3). Clear each group before advancing.
 
 ---
 
@@ -683,13 +681,13 @@ The cadence figures are illustrative targets. The draft trump and figure example
 
 ### Campaign progression precedents
 
-Research question: can clearing be intrinsically interesting first, then support a collection, difficult optional puzzles and recurring characters? The observations below are from developer, publisher or official reference material. The campaign decisions are our design inferences. Terra assisted with the finite-clear, systemic-puzzle and optional-route research.
+Research question: can clearing be intrinsically interesting first, then support a collection, difficult campaign puzzles and recurring characters? The observations below are from developer, publisher or official reference material. The campaign decisions are our design inferences. Terra assisted with the finite-clear, systemic-puzzle and progression research.
 
 | Reference | Observed design | Decision for Arcana Tableau |
 |---|---|---|
 | Same Game | Groups need multiple same-colored blocks. Removing them changes the remaining arrangement through falling and horizontal compaction. A full clear wins; isolated leftovers can end a run. [Official rules](https://www.chiark.greenend.org.uk/~sgtatham/puzzles/doc/samegame.html) | Give the opening one visible physical goal. Retain finite-clear arrangements as exercises in preserving partners. Trace selection and fixed columns let us build traps around preserving a partner. A losing singleton is understandable on a finite board. |
 | Baba Is You | Rules are visible, movable objects. Rearranging them changes what objects can do and what counts as winning. Its developer describes more than 200 puzzles. [Developer listing](https://store.steampowered.com/app/736260/Baba_Is_You/) | Spend complexity on relationships players can see. Example: an Emperor shelf catches a falling key, then returns in the Sun chapter as the thing casting a shadow. Keep the goal printed even when a fixture changes state. |
-| Railbound | Main-route levels introduce rail decisions at a relaxed pace. Forks offer harder problems using switches, tunnels and timed barriers. [Developer listing](https://store.steampowered.com/app/1967510/Railbound/) | Give every chapter two optional mastery boards. They can require several moves of foresight without holding an earned card, the storyline or the next chapter hostage. |
+| Railbound | Main-route levels introduce rail decisions at a relaxed pace. Forks offer harder problems using switches, tunnels and timed barriers. [Developer listing](https://store.steampowered.com/app/1967510/Railbound/) | Give each chapter two mastery boards with approachable clears and par routes that reward several moves of foresight. |
 | Two Dots | Its map identifies designer-selected Hard and Ultra-Hard levels before entry. [Official difficulty guide](https://dots.helpshift.com/hc/en/3-two-dots/faq/380-what-does-the-fire-on-the-level-nodes-mean/) | Display the tier and hand on the map. Separate *designer intent* in the atlas from the published rating, which comes from human tests. The help page establishes the labels; it supplies no thresholds for our players. |
 | Deadly Rooms of Death (DROD) | Caravel describes five major campaigns, smaller themed releases, a level editor, user-made campaigns and compatibility with earlier holds. Its archives contain authored rooms from 2004 and releases from 2025. [Caravel guide](https://forum.caravelgames.com/site/guide) · [2004 archive](https://forum.caravelgames.com/holds.php?arch=Doom) · [2025 archive](https://forum.caravelgames.com/holds.php?arch=Xindaris) | This is a concrete precedent for decades of authored puzzle material. Build an internal editor first, preserve older room versions and invite a guest designer to make a complete short campaign before considering public submissions. |
 | Candy Crush Soda Saga | King’s community team publishes a recurring level-release bulletin, groups additions into episodes and describes weekly updates across platforms. [King’s release bulletin](https://community.king.com/en/candy-crush-soda-saga/discussion/285846/what-is-the-latest-level-in-candy-crush-soda-saga) | An episode can be the unit of writing, QA, translation and release. Estimate capacity from completed batches. One studio’s cadence gives us no basis for promising weekly releases from this team. |

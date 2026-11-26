@@ -268,6 +268,31 @@
       "par": 9,
       "refill": {"type": "ribbons", "columns": ["WSOS", "WOCS", "CCOW", "CCSW", "COSCO", "OSCW", "CWOS"]},
       "markerCircuit": {"gate": "E2", "cells": "B5 C5 D5 D6 C6 B6", "leapPath": "B1 B2 D2"}
+    },
+    {
+      "id": "015",
+      "scene": "farBank",
+      "textKey": "farBank",
+      "board": ["OOOOLC", "SO.OOC", "WW#S#C", "OWWSOS", "WWLCWO", "OWWCOW"],
+      "openingVariants": [
+        ["OOOOLC", "SS.WOC", "WW#S#C", "OWWSCO", "WWLOOC", "OWWOOW"],
+        ["OOOOLC", "SC.OOC", "WW#S#C", "OWWSOS", "WWLOOW", "OWWOCW"],
+        ["OOOOLC", "SO.OOC", "WW#O#C", "OWWOSW", "WWLCSS", "OWWCOW"]
+      ],
+      "targets": [
+        {"cell": "C5", "suit": "W", "quota": 13, "label": "landingLamp"},
+        {"cell": "E1", "suit": "O", "quota": 8, "label": "skiffFare"}
+      ],
+      "moves": 14,
+      "difficulty": "hard",
+      "par": 10,
+      "refill": {"type": "ribbons", "columns": ["OWW", "OOOW", "OOC", "OSC", "OOOS", "COW"]},
+      "markerCircuit": {
+        "gate": "C5",
+        "cells": "E1 E2 F2 F1",
+        "leapBerth": "E2",
+        "leapPath": "B1 B2 D2"
+      }
     }
   ]
 }

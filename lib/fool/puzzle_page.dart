@@ -967,6 +967,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final showDeck = _turn == null && _deal.leapAvailable;
     const height = BoardStyle.statusHeight;
     const moveGap = 6.0;
+    const deckGap = ScoringSuits.symbolGap - (height - PowerDeck.faceWidth) / 2;
     return SizedBox(
       height: height,
       child: Padding(
@@ -975,7 +976,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
           builder: (context, constraints) {
             final width = constraints.maxWidth;
             final movesWidth = showMoves ? math.min(width * .4, 112.0) : 0.0;
-            final deckWidth = showDeck ? height : 0.0;
+            final deckWidth = showDeck ? height + deckGap : 0.0;
             final suitsWidth = math.max(
               0.0,
               width - movesWidth - deckWidth - (showMoves ? moveGap : 0),
@@ -989,11 +990,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   size: 26,
                   maxWidth: suitsWidth,
                 ),
-                if (showDeck)
+                if (showDeck) ...[
+                  const SizedBox(width: deckGap),
                   SizedBox.square(
                     dimension: height,
                     child: _powerDeck(strings),
                   ),
+                ],
                 if (showMoves) ...[
                   const SizedBox(width: moveGap),
                   Expanded(
@@ -1068,6 +1071,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         PuzzleScene.brokenRoad => 'broken-road-scene',
         PuzzleScene.landingLight => 'landing-light-scene',
         PuzzleScene.acrossTheWeir => 'weir-scene',
+        PuzzleScene.farBank => 'far-bank-scene',
         final scene => '${scene.name}-scene',
       }),
       width: width,

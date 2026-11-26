@@ -69,6 +69,10 @@ import 'tableau_art.dart';
     title: strings.acrossTheWeirTitle,
     objective: strings.acrossTheWeirObjective,
   ),
+  PuzzleTextKey.farBank => (
+    title: strings.farBankTitle,
+    objective: strings.farBankObjective,
+  ),
 };
 
 String? puzzleOpeningStory(AppLocalizations strings, PuzzleTextKey key) =>
@@ -80,6 +84,7 @@ String? puzzleOpeningStory(AppLocalizations strings, PuzzleTextKey key) =>
       PuzzleTextKey.drawbridge => strings.drawbridgeStory,
       PuzzleTextKey.landingLight => strings.landingLightStory,
       PuzzleTextKey.acrossTheWeir => strings.acrossTheWeirStory,
+      PuzzleTextKey.farBank => strings.farBankStory,
       _ => null,
     };
 
@@ -106,6 +111,8 @@ String targetName(AppLocalizations strings, TargetLabel label) =>
       TargetLabel.floatingLantern => strings.floatingLantern,
       TargetLabel.weirCord => strings.weirCord,
       TargetLabel.floatingBarrel => strings.floatingBarrel,
+      TargetLabel.landingLamp => strings.landingLamp,
+      TargetLabel.skiffFare => strings.skiffFare,
     };
 
 String aimDirectionName(AppLocalizations strings, BoardDirection direction) =>
@@ -121,7 +128,9 @@ String targetAmount(AppLocalizations strings, TargetKind kind, int amount) =>
       TargetKind.marker || TargetKind.lantern => strings.lightGoal(amount),
       TargetKind.inlet || TargetKind.barrel => strings.waterGoal(amount),
       TargetKind.cord => strings.strandAmount(amount),
-      TargetKind.pan || TargetKind.bell => strings.coinAmount(amount),
+      TargetKind.pan ||
+      TargetKind.bell ||
+      TargetKind.skiff => strings.coinAmount(amount),
     };
 
 String suitName(AppLocalizations strings, Suit suit) => switch (suit) {
@@ -158,6 +167,8 @@ class ScoringSuits extends StatelessWidget {
     super.key,
   });
 
+  static const symbolGap = 12.0;
+
   final Artwork artwork;
   final Set<Suit> suits;
   final AppLocalizations strings;
@@ -170,7 +181,7 @@ class ScoringSuits extends StatelessWidget {
       for (final suit in suits) ScoringSuitPainter(artwork, suit),
     ];
     final gaps = math.max(0, painters.length - 1);
-    final spacing = math.min(12.0, maxWidth / (2 * math.max(1, gaps)));
+    final spacing = math.min(symbolGap, maxWidth / (2 * math.max(1, gaps)));
     final naturalWidth = painters.fold(
       0.0,
       (width, painter) => width + painter.widthFor(size),
@@ -319,6 +330,12 @@ class PuzzleIllustration extends StatelessWidget {
         water: progressOf(TargetKind.barrel),
         barrelPosition: markerPosition ?? initialMarkerPosition,
         settle: motion,
+      ),
+      PuzzleScene.farBank => FarBankPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+        fare: progressOf(TargetKind.skiff),
+        berth: markerPosition ?? initialMarkerPosition,
       ),
       PuzzleScene.brokenRoad => BrokenRoadPainter(
         artwork: sceneArtwork,

@@ -2,11 +2,11 @@
 
 ## Opening variants
 
-Each of the 14 playable Fool levels draws from four layouts on fresh entry. The layouts in the sections below are the authored reference boards. The three alternatives per level are stored as `openingVariants` alongside each reference in the [catalog](../assets/puzzles/fool.json). Each rearranges ordinary suit pieces and uses the same quotas, move limit, par, hand, charges, guide and supply. Retry repeats the chosen layout and its deterministic refill.
+Each of the 15 playable Fool levels draws from four layouts on fresh entry. The layouts in the sections below are the authored reference boards. The three alternatives per level are stored as `openingVariants` alongside each reference in the [catalog](../assets/puzzles/fool.json). Each rearranges ordinary suit pieces and uses the same quotas, move limit, par, hand, charges, guide and supply. Retry repeats the chosen layout and its deterministic refill.
 
 An alternative keeps the reference counts for each suit, has at least as many pieces with an adjacent match in the full board and the lower half, and has no more two-suit checkerboards or fully isolated patches. The check counts 2 × 2 checkerboards and 3 × 3 windows with at least six pieces and no piece that can start an ordinary trace.
 
-The [engine replays](../test/fool_deal_test.dart) check the shared winning and losing routes, guided suits, progress, links and marker timing across all four layouts. Recovery replays finish 002 in 10 moves after B1 → B2, 003 in five after A1 → B1, and 004 in seven after B2 → B3. In 008, the first alternative recovers from the missed hit in 18 moves. The other two recover from A1 → A2 in 15. The alternatives for 012 preserve the opening Cups and the skip column used in the drawbridge’s Reach certificate. The optional-card and recovery routes for 013 and 014 also work from every opening.
+The [engine replays](../test/fool_deal_test.dart) check the shared winning and losing routes, guided suits, progress, links and marker timing across all four layouts. Recovery replays finish 002 in 10 moves after B1 → B2, 003 in five after A1 → B1, and 004 in seven after B2 → B3. In 008, the first alternative recovers from the missed hit in 18 moves. The other two recover from A1 → A2 in 15. The alternatives for 012 preserve the opening Cups and the skip column used in the drawbridge’s Reach certificate. The optional-card and recovery routes for 013 and 014 also work from every opening. In 015 the Leap and ordinary reference clears and the losing line work from all four openings.
 
 The [app replay](../integration_test/opening_variants_test.dart) cleared one distinct alternative per level in each of Scenic, Minimal, and Abstract on iPhone 18 Pro with Reduce Motion. It checked the preview, touch strokes, target counters and return to the path.
 
@@ -26,6 +26,7 @@ The [app replay](../integration_test/opening_variants_test.dart) cleared one dis
 | 012 | Make the first pour and finish with Leap | 2 |
 | 013 | Use Leap from shelter and finish in the open | 7 |
 | 014 | Use Leap to cut the cord and finish at the barrel’s current berth | 9 |
+| 015 | Light the lamp and use Leap to pay the skiff at the sheltered berth | 9 |
 
 ## Level 001 · The Fool’s Step
 
@@ -498,6 +499,35 @@ R is the fixed cord, B is the barrel, `.` marks the spillway gap, and `#` marks 
 
 Leap buys time to recover if a window is missed. The replay after an early A7 → A8 miss is covered in the [reference tests](../test/fool_deal_test.dart), alongside the standard routes. [Board and refill](../assets/puzzles/fool.json)
 
+## Fool 015 · Far Bank
+
+Light the fixed landing lamp with **13 Wands** and pay the skiff **8 Coins**. Far Bank opens after Across the Weir. It is a measured 6 × 6 Hard deal with **14 moves** and a **par of 10**. The starting hand has one charge of the Fool’s Leap. The Fool stands at the pier beside the lamp and fare slot above the board.
+
+```
+      A B C D E F
+  1   O O O O B C
+  2   S O . O O C
+  3   W W # S # C
+  4   O W W S O S
+  5   W W L C W O
+  6   O W W C O W
+```
+
+L is the landing lamp, B is the skiff, `.` marks water and `#` marks the pier rocks. The A–F ribbons are `OWW`, `OOOW`, `OOC`, `OSC`, `OOOS` and `COW`. The skiff stays at E1 until the lamp reaches 13. The lighting stroke moves it to E2 after refill. The route repeats E2 → F2 → F1 → E1 while the deal continues. Aim at its current berth to score. C2 and E3 interrupt the two possible ordinary firing lanes into E2.
+
+The reference approach earns 9 light with rectangle B4 → C4 → C6 → B6 → B4. Follow with B4 → A4, F3 → F2 → F1, then rectangle B1 → F1 → F6 → B6 → B1 to light the lamp. Clear A1 → A2 → B2 and rectangle A1 → F1 → F4 → A4 → A1 as the skiff passes to F1. The shot B3 → B2 → B1 → C1 → D1 → E1 pays 6 there. Clear the rectangle D4 → E4 → E6 → D6 → D4 to bring the skiff back to E2 with 2 Coins left to pay.
+
+| Route | Verified outcome |
+|---|---|
+| Leap from E2 | B1 → B2 → D2 jumps C2 and pays the fare at E2 on move 9. Earns par. |
+| Wait from the same setup | Rectangle C4 → F4 → F6 → C6 → C4 advances the skiff to F2 and prepares the lane. D2 → E2 pays there on move 10. Earns par. |
+| Different ordinary approach | Use different Wand setups and two Coin shots. Pays the fare at F1 on move 9. Earns par. |
+| Recover from an early fare | A1 → B1 → C1 → D1 scores zero while the lamp is unlit. The recovery lights the lamp on move 8 and pays at F1 on move 11. |
+| Last-move clear | The skiff reaches F2 with 5 Coins paid. E4 → F4 → F3 pays the final 3 on move 14. |
+| Loss | Light the lamp, then spend the remaining strokes on setup without delivering the fare. The lamp is full and the skiff has zero Coins at the move limit. |
+
+The engine replays record lamp and fare progress, the berth after each stroke, and the result at the move limit. The iPhone 17e touch replays check the preview and Hard rating, both counters, the skiff’s current berth, the Leap finish and the return to the path in Scenic, Minimal and Abstract. [Catalog](../assets/puzzles/fool.json) · [Engine replays](../test/fool_deal_test.dart) · [App replays](../integration_test/far_bank_test.dart)
+
 ## Earlier finite-board studies (before refill)
 
 These ten deals tested gravity, singletons and Leap before the campaign adopted physical objectives. Their solutions and minimum stroke counts apply only to these earlier clearing problems. They are reusable arrangements, not proofs for the revised campaign levels.
@@ -668,6 +698,6 @@ These studies used their own move limits. The mobile campaign uses the [current 
 
 - **Main route** in the first chapter: par + 3.
 - **Mastery leaves:** par + 1 on 008, par on 009.
-- **Stars** stay optional on the required route.
+- **Stars** above the first reward efficient clears.
 
 Displaying a hint never consumes the card, and a restart restores its charge. A dead opening is the place to name the cause in one line before offering Restart, for example "The last Wand has no partner left".

@@ -1133,7 +1133,9 @@ void main() {
         await tester.pumpAndSettle();
 
         await screenshot(tester, 'tarot-squared-014-${edition.name}');
-        final size = catalog.puzzles.last.size;
+        final size = catalog.puzzles
+            .singleWhere((puzzle) => puzzle.id == '014')
+            .size;
         final barrel = find.byKey(const Key('target-value-B5'));
         expect(
           find.bySemanticsLabel(english.movesRemaining(13)),
@@ -1145,7 +1147,12 @@ void main() {
         final grid = tester.getRect(find.byKey(const Key('fool-grid')));
         final deck = find.byKey(const Key('open-power-deck'));
         final button = tester.getRect(deck);
-        expect(button.left, closeTo(suits.right, .01));
+        final face = tester.getRect(find.byKey(const Key('power-deck-face')));
+        final sword = tester.getRect(
+          find.byKey(const Key('puzzle-suit-sword')),
+        );
+        final cup = tester.getRect(find.byKey(const Key('puzzle-suit-cup')));
+        expect(face.left - cup.right, closeTo(cup.left - sword.right, .01));
         expect(button.center.dy, closeTo(suits.center.dy, .01));
         expect(button.bottom, lessThanOrEqualTo(grid.top));
         await tester.tap(deck);
@@ -1175,12 +1182,10 @@ void main() {
           if (water < 23) expect(saves, isEmpty);
         }
         expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
-        expect(saves, ['cleared:014']);
+        expect(saves, ['015']);
         await screenshot(tester, 'tarot-squared-014-${edition.name}-complete');
-        await tester.tap(find.text(english.returnToPath));
-        await tester.pumpAndSettle();
-        expect(find.byKey(const Key('campaign-path')), findsOneWidget);
-        expect(find.byKey(const Key('fool-grid')), findsNothing);
+        await returnToPathAndOpen(tester, english, '015');
+        expect(previewTitle(english.farBankTitle), findsOneWidget);
       },
     );
   }

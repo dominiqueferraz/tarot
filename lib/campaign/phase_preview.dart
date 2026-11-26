@@ -313,6 +313,7 @@ Rect _illustrationFrame(PuzzleScene scene) {
     PuzzleScene.drawbridge => (156.0, 530.0),
     PuzzleScene.landingLight => (84.0, 531.0),
     PuzzleScene.acrossTheWeir => (81.0, 309.0),
+    PuzzleScene.farBank => (80.0, 524.0),
   };
   return Rect.fromLTRB(left, 0, right, SceneLayout.height);
 }

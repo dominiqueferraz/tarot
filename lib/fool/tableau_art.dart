@@ -514,6 +514,72 @@ class LandingLightPainter extends CustomPainter {
       walk != oldDelegate.walk;
 }
 
+class FarBankPainter extends CustomPainter {
+  const FarBankPainter({
+    required this.artwork,
+    required this.light,
+    required this.fare,
+    required this.berth,
+  });
+
+  final Artwork artwork;
+  final double light;
+  final double fare;
+  final Offset berth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    if (artwork.isMinimalist) {
+      _fitMinimalistScene(canvas, size);
+      artwork.paint(canvas, Art.quaySky);
+      _rect(canvas, 0, 61, SceneLayout.width, 50, _water);
+      _sceneWaterlines(canvas, const [
+        (34.0, 75.0, 51.0),
+        (243.0, 95.0, 65.0),
+        (396.0, 73.0, 47.0),
+        (479.0, 102.0, 68.0),
+      ]);
+      _polygon(canvas, [0, 82, 232, 82, 278, 95, 247, 110, 0, 110], ink);
+    } else {
+      _fitForeground(canvas, size, 80, 524);
+      _fishingPier(canvas, widthScale: .62);
+    }
+    final skiff = Offset(266 + berth.dx * 32, 87 + berth.dy * 16);
+    const lamp = Offset(195, 55);
+    const fareBox = Offset(240, 79);
+    canvas.drawLine(
+      const Offset(252, 95),
+      skiff.translate(-31, 1),
+      _pen(ink, 1.6),
+    );
+    _paintSkiffFixture(canvas, artwork, skiff, fare, waiting: light < 1);
+    artwork.paint(canvas, Art.fool, origin: const Offset(132, 88));
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        Rect.fromCenter(center: fareBox, width: 22, height: 17),
+        const Radius.circular(2),
+      ),
+      Paint()..color = Color.lerp(const Color(0xFF9C7045), gold, fare)!,
+    );
+    canvas.drawLine(
+      fareBox.translate(-5, -2),
+      fareBox.translate(5, -2),
+      _pen(ink, 2.5),
+    );
+    _lampStand(canvas, lamp, const Offset(195, 92));
+    _lantern(canvas, artwork, lamp, .9, light);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(FarBankPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      light != oldDelegate.light ||
+      fare != oldDelegate.fare ||
+      berth != oldDelegate.berth;
+}
+
 class WeirPainter extends CustomPainter {
   const WeirPainter({
     required this.artwork,
@@ -1717,6 +1783,9 @@ class TableauPainter extends CustomPainter {
     for (final entry in puzzle.targets.entries) {
       final drifting = entry.key == puzzle.movingMarker?.start;
       final center = _fixtureCenter(entry.key);
+      final marker = puzzle.movingMarker;
+      final gate = drifting && marker is MarkerCircuit ? marker.gate : null;
+      final waiting = gate != null && progress[gate]! < 1;
       _paintFixture(
         canvas,
         artwork,
@@ -1724,13 +1793,10 @@ class TableauPainter extends CustomPainter {
         center - const Offset(0, 7),
         progress[entry.key]!,
         marked: puzzle.fillTogether,
+        waiting: waiting,
       );
-      final marker = puzzle.movingMarker;
-      if (drifting && marker is MarkerCircuit && progress[marker.gate]! < 1) {
-        final rail = _pen(
-          ink.withValues(alpha: 1 - progress[marker.gate]!),
-          3.5,
-        );
+      if (waiting && puzzle.targets[gate]!.kind == TargetKind.cord) {
+        final rail = _pen(ink.withValues(alpha: 1 - progress[gate]!), 3.5);
         final foot = center.translate(0, 14);
         for (final x in [-21.0, 0.0, 21.0]) {
           canvas.drawLine(foot.translate(x, 0), foot.translate(x, -23), rail);
@@ -1853,11 +1919,13 @@ class TableauPainter extends CustomPainter {
     double scale = 1,
     double opacity = 1,
   }) {
+    final pieceScale =
+        scale * (artwork.isMinimalist ? 1 : BoardStyle.pieceScale);
     artwork.paint(
       canvas,
       _suitArt(suit),
-      origin: point,
-      scale: scale * (artwork.isMinimalist ? 1 : BoardStyle.pieceScale),
+      origin: point - _suitSilhouette(artwork, suit).center * pieceScale,
+      scale: pieceScale,
       opacity: opacity,
     );
   }
@@ -2152,22 +2220,25 @@ class SuitPainter extends CustomPainter {
       artwork != oldDelegate.artwork || !setEquals(suits, oldDelegate.suits);
 }
 
+Rect _suitSilhouette(Artwork artwork, Suit suit) =>
+    switch ((artwork.isMinimalist, suit)) {
+      (false, Suit.wand) => const Rect.fromLTRB(-18, -25.4, 24.5, 25.4),
+      (false, Suit.cup) => const Rect.fromLTRB(-21.4, -13.25, 21.4, 25),
+      (false, Suit.sword) => const Rect.fromLTRB(-17, -26.6, 16.1, 26.1),
+      (false, Suit.coin) => const Rect.fromLTRB(-20.9, -20.75, 20.9, 22.5),
+      (true, Suit.wand) => const Rect.fromLTRB(-17.25, -25.1, 28, 25.1),
+      (true, Suit.cup) => const Rect.fromLTRB(-23, -12, 23, 24),
+      (true, Suit.sword) => const Rect.fromLTRB(-17.25, -26.6, 15.6, 25.9),
+      (true, Suit.coin) => const Rect.fromLTRB(-20, -20, 20, 20),
+    };
+
 class ScoringSuitPainter extends CustomPainter {
   const ScoringSuitPainter(this.artwork, this.suit);
 
   final Artwork artwork;
   final Suit suit;
 
-  Rect get _bounds => switch ((artwork.isMinimalist, suit)) {
-    (false, Suit.wand) => const Rect.fromLTRB(-18, -25.4, 24.5, 25.4),
-    (false, Suit.cup) => const Rect.fromLTRB(-21.4, -13.25, 21.4, 25),
-    (false, Suit.sword) => const Rect.fromLTRB(-17, -26.6, 16.1, 26.1),
-    (false, Suit.coin) => const Rect.fromLTRB(-20.9, -20.75, 20.9, 22.5),
-    (true, Suit.wand) => const Rect.fromLTRB(-17.25, -25.1, 28, 25.1),
-    (true, Suit.cup) => const Rect.fromLTRB(-23, -12, 23, 24),
-    (true, Suit.sword) => const Rect.fromLTRB(-17.25, -26.6, 15.6, 25.9),
-    (true, Suit.coin) => const Rect.fromLTRB(-20, -20, 20, 20),
-  };
+  Rect get _bounds => _suitSilhouette(artwork, suit);
 
   double _scaleFor(double height) => height * .8 / _bounds.longestSide;
 
@@ -2189,6 +2260,39 @@ class ScoringSuitPainter extends CustomPainter {
       artwork != oldDelegate.artwork || suit != oldDelegate.suit;
 }
 
+void _paintSkiffFixture(
+  Canvas canvas,
+  Artwork artwork,
+  Offset center,
+  double fare, {
+  required bool waiting,
+  bool onBoard = false,
+}) {
+  canvas.save();
+  canvas.translate(center.dx, center.dy);
+  if (onBoard) {
+    canvas.rotate(-math.pi / 10);
+    canvas.scale(1.22, 1.6);
+  }
+  canvas.clipRect(Rect.fromCenter(center: Offset.zero, width: 53, height: 23));
+  artwork.paint(
+    canvas,
+    Art.mooredBoat,
+    origin: const Offset(-48, -7),
+    scale: .66,
+    opacity: waiting ? (onBoard ? .88 : .62) : 1,
+  );
+  canvas.restore();
+  if (fare > 0) {
+    artwork.paint(
+      canvas,
+      Art.coin,
+      origin: center.translate(1, -5),
+      scale: .32,
+    );
+  }
+}
+
 void _paintFixture(
   Canvas canvas,
   Artwork artwork,
@@ -2196,6 +2300,7 @@ void _paintFixture(
   Offset center,
   double amount, {
   bool marked = false,
+  bool waiting = false,
 }) {
   switch (target.kind) {
     case TargetKind.marker:
@@ -2229,6 +2334,15 @@ void _paintFixture(
       _bell(canvas, center, rung: amount >= 1);
     case TargetKind.barrel:
       _barrel(canvas, center, 1, amount);
+    case TargetKind.skiff:
+      _paintSkiffFixture(
+        canvas,
+        artwork,
+        center,
+        amount,
+        waiting: waiting,
+        onBoard: true,
+      );
   }
   final aim = target.aimDirection;
   if (aim != null) {

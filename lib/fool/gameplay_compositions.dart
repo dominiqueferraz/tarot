@@ -48,6 +48,14 @@ const _gameplayCompositions = {
       TargetLabel.floatingBarrel: Rect.fromLTWH(.509, .377, .174, .103),
     },
   ),
+  PuzzleScene.farBank: GameplayComposition(
+    Rect.fromLTRB(.085, .319, .925, .552),
+    {
+      TargetLabel.landingLamp: Rect.fromLTWH(.297, .366, .062, .039),
+      TargetLabel.skiffFare: Rect.fromLTWH(.372, .412, .092, .052),
+    },
+    zoomPortrait: true,
+  ),
   PuzzleScene.market: GameplayComposition(
     Rect.fromLTRB(.054, .308, .956, .539),
     {

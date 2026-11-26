@@ -29,13 +29,15 @@ enum PuzzleScene {
   brokenRoad,
   drawbridge,
   landingLight,
-  acrossTheWeir;
+  acrossTheWeir,
+  farBank;
 
   bool get hasWaterGaps =>
       this == brokenRoad ||
       this == drawbridge ||
       this == landingLight ||
-      this == acrossTheWeir;
+      this == acrossTheWeir ||
+      this == farBank;
 }
 
 enum PuzzleTextKey {
@@ -53,9 +55,10 @@ enum PuzzleTextKey {
   drawbridge,
   landingLight,
   acrossTheWeir,
+  farBank,
 }
 
-enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel }
+enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
 
 enum TargetLabel {
   trailMarker(TargetKind.marker),
@@ -78,7 +81,9 @@ enum TargetLabel {
   drawbridgeInlet(TargetKind.inlet),
   floatingLantern(TargetKind.lantern),
   weirCord(TargetKind.cord),
-  floatingBarrel(TargetKind.barrel);
+  floatingBarrel(TargetKind.barrel),
+  landingLamp(TargetKind.lantern),
+  skiffFare(TargetKind.skiff);
 
   const TargetLabel(this.defaultKind);
 
@@ -446,10 +451,17 @@ final class MarkerDrift extends MovingMarker {
 }
 
 final class MarkerCircuit extends MovingMarker {
-  const MarkerCircuit._(super.start, super.leapPath, this.gate, this.cells);
+  const MarkerCircuit._(
+    super.start,
+    super.leapPath,
+    this.gate,
+    this.cells,
+    this.leapBerth,
+  );
 
   final int gate;
   final List<int> cells;
+  final int? leapBerth;
 
   factory MarkerCircuit._read(
     Map<String, Object?> data,
@@ -463,12 +475,17 @@ final class MarkerCircuit extends MovingMarker {
     ).trim().split(RegExp(r'\s+')).map(size.parseCell).toList();
     final start = cells.first;
     final gate = size.parseCell(_field<String>(data, 'gate'));
-    final cord = targets[gate];
-    if (targets[start]?.suit != Suit.cup ||
-        targets[start]?.fading != 0 ||
-        cord == null ||
-        cord.kind != TargetKind.cord ||
-        cord.fading != 0 ||
+    final prerequisite = targets[gate];
+    final marker = targets[start];
+    final leapBerth = data.containsKey('leapBerth')
+        ? size.parseCell(_field<String>(data, 'leapBerth'))
+        : null;
+    if (marker == null ||
+        marker.fading != 0 ||
+        prerequisite == null ||
+        prerequisite.fading != 0 ||
+        gate == start ||
+        (leapBerth != null && !cells.contains(leapBerth)) ||
         cells.length < 4 ||
         cells.toSet().length != cells.length ||
         cells
@@ -478,7 +495,7 @@ final class MarkerCircuit extends MovingMarker {
                   !Suit.values.any((suit) => suit.symbol == symbols[cell]),
             )) {
       throw const FormatException(
-        'A circuit needs a barrel and cord with a closed route.',
+        'A circuit needs two targets and a closed route.',
       );
     }
     for (var i = 0; i < cells.length; i++) {
@@ -490,9 +507,16 @@ final class MarkerCircuit extends MovingMarker {
     }
     return MarkerCircuit._(
       start,
-      MovingMarker._readLeapPath(data, size, symbols, cord.suit, gate),
+      MovingMarker._readLeapPath(
+        data,
+        size,
+        symbols,
+        leapBerth == null ? prerequisite.suit : marker.suit,
+        leapBerth ?? gate,
+      ),
       gate,
       List.unmodifiable(cells),
+      leapBerth,
     );
   }
 }

@@ -25,6 +25,8 @@ class DeckPower {
 class PowerDeck extends StatelessWidget {
   const PowerDeck({required this.label, required this.powers, super.key});
 
+  static const faceWidth = 38.0;
+
   final String label;
   final List<DeckPower> powers;
 
@@ -81,7 +83,8 @@ class PowerDeck extends StatelessWidget {
           ),
       ],
       icon: Container(
-        width: 38,
+        key: const Key('power-deck-face'),
+        width: faceWidth,
         height: 32,
         alignment: Alignment.center,
         decoration: BoxDecoration(
