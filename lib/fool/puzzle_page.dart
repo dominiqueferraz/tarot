@@ -722,18 +722,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     });
   }
 
-  void _showHelp() {
-    final progress = widget.helpProgress;
-    showDialog<void>(
-      context: context,
-      builder: (context) => PuzzleHelp(
-        puzzle: _puzzle,
-        artwork: widget.artwork,
-        revealed: progress.revealed,
-        leapLesson: progress.leapLesson,
-      ),
-    );
-  }
+  void _showHelp() => PuzzleHelp.show(
+    context,
+    puzzle: _puzzle,
+    artwork: widget.artwork,
+    progress: widget.helpProgress,
+  );
 
   Widget _levelPin(AppLocalizations strings, double diameter, {Key? key}) =>
       StagePin(
@@ -772,15 +766,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final help = StoryEdgeControl(
       leading: false,
       bleed: trailingBleed,
-      child: IconButton(
-        tooltip: strings.howToPlay,
-        onPressed: _showHelp,
-        style: IconButton.styleFrom(
-          fixedSize: const Size.square(BoardStyle.controlSize),
-          padding: EdgeInsets.zero,
-        ),
-        icon: const StoryCards(help: true, scale: 1.28),
-      ),
+      child: PuzzleHelpButton(onPressed: _showHelp, minimalist: false),
     );
     if (heading == null) {
       return Row(

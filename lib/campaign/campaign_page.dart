@@ -11,6 +11,7 @@ import '../tarot_card_face.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
+import '../fool/puzzle_help.dart';
 import '../fool/puzzle_page.dart';
 import '../fool/puzzle_presentation.dart';
 import '../fool/tableau_art.dart';
@@ -162,6 +163,81 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     );
   }
 
+  Widget _journeyButton(AppLocalizations strings, Widget title) => Tooltip(
+    message: strings.openFoolCard,
+    child: TextButton(
+      key: const Key('view-fool-journey'),
+      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      onPressed: _showJourney,
+      child: SizedBox.expand(child: title),
+    ),
+  );
+
+  Widget _pathHeader({
+    required Widget controls,
+    required Widget title,
+    double controlsWidth = _pathControlsWidth,
+  }) => IntrinsicHeight(
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      spacing: _pathHeaderSpacing,
+      children: [
+        SizedBox(width: controlsWidth, child: controls),
+        Expanded(child: title),
+      ],
+    ),
+  );
+
+  Widget _pathControls(AppLocalizations strings, {required bool illustrated}) {
+    void openHome() => Navigator.of(context).pop();
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      spacing: 4,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          spacing: _pathControlSpacing,
+          children: [
+            if (illustrated)
+              TrailButton(
+                tooltip: strings.home,
+                onPressed: openHome,
+                icon: const Icon(Icons.home_outlined),
+                emphasized: true,
+              )
+            else
+              IconButton(
+                tooltip: strings.home,
+                onPressed: openHome,
+                icon: const Icon(Icons.home_outlined),
+              ),
+            SizedBox(
+              width: kMinInteractiveDimension,
+              child: PuzzleHelpButton(
+                onPressed: _showHelp,
+                minimalist: !illustrated,
+              ),
+            ),
+          ],
+        ),
+        LivesIndicator(lives: widget.lives, onPath: illustrated),
+      ],
+    );
+  }
+
+  void _showHelp() {
+    final puzzles = widget.catalog.puzzles;
+    final current = math.min(widget.unlockedIndex.value, puzzles.length - 1);
+    PuzzleHelp.show(
+      context,
+      puzzle: puzzles[current],
+      artwork: widget.artwork,
+      progress: widget.helpProgress,
+    );
+  }
+
   MaterialPageRoute<void> _puzzleRoute(int phase) {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = phase == widget.unlockedIndex.value;
@@ -195,7 +271,6 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
-    final trailingBleed = StoryEdgeControl.insetOf(context, leading: false);
     return Scaffold(
       key: const Key('campaign-path'),
       body: IllustratedWorld(
@@ -204,17 +279,14 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
           child: LayoutBuilder(
             builder: (context, frame) {
-              const homeWidth = 62.0;
-              const livesContentWidth = 103.0;
-              final livesWidth = math.min(
-                livesContentWidth + trailingBleed,
-                frame.maxWidth * .32,
-              );
-              final titleWidth = frame.maxWidth - homeWidth - livesWidth;
-              final leftWidth = Directionality.of(context) == TextDirection.ltr
-                  ? homeWidth
-                  : livesWidth;
-              final titleCenter = leftWidth + titleWidth / 2;
+              const controlsWidth = _pathControlsWidth + _pathHelpCardInset;
+              const titleInset = controlsWidth + _pathHeaderSpacing;
+              final titleWidth = frame.maxWidth - titleInset;
+              final titleCenter =
+                  titleWidth / 2 +
+                  (Directionality.of(context) == TextDirection.ltr
+                      ? titleInset
+                      : 0);
               return ValueListenableBuilder<int>(
                 valueListenable: widget.unlockedIndex,
                 builder: (context, unlocked, child) => CustomPaint(
@@ -227,64 +299,35 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   ),
                   child: Column(
                     children: [
-                      Row(
-                        children: [
-                          SizedBox(
-                            width: homeWidth,
-                            child: StoryEdgeControl(
-                              leading: true,
-                              bleed: leadingBleed,
-                              child: TrailButton(
-                                tooltip: strings.home,
-                                onPressed: () => Navigator.of(context).pop(),
-                                icon: const Icon(Icons.home_outlined),
-                                emphasized: true,
-                              ),
-                            ),
+                      _pathHeader(
+                        controlsWidth: controlsWidth,
+                        controls: StoryEdgeControl(
+                          leading: true,
+                          bleed: leadingBleed,
+                          padding: const EdgeInsetsDirectional.fromSTEB(
+                            _pathControlsInset,
+                            6,
+                            _pathControlsInset + _pathHelpCardInset,
+                            6,
                           ),
-                          Expanded(
-                            child: Center(
-                              child: TextButton(
-                                key: const Key('view-fool-journey'),
-                                style: TextButton.styleFrom(
-                                  minimumSize: const Size(0, 48),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 3,
-                                  ),
-                                ),
-                                onPressed: _showJourney,
-                                child: StoryPlaque(
-                                  title: strings.foolChapter,
-                                  subtitle: strings.viewFoolFragments,
-                                  titleSize: (titleWidth * .19).clamp(
-                                    19.0,
-                                    29.0,
-                                  ),
-                                ),
-                              ),
+                          child: _pathControls(strings, illustrated: true),
+                        ),
+                        title: _journeyButton(
+                          strings,
+                          StoryPlaque(
+                            title: strings.foolChapter,
+                            subtitle: strings.foolPrologueSubtitle,
+                            subtitleStyle: _pathSubtitleStyle.copyWith(
+                              color: const Color(0xFF6A4930),
                             ),
-                          ),
-                          SizedBox(
-                            width: livesWidth,
-                            child: StoryEdgeControl(
-                              leading: false,
-                              bleed: trailingBleed,
-                              centerContent: true,
-                              child: ConstrainedBox(
-                                constraints: const BoxConstraints(
-                                  minHeight: BoardStyle.controlSize,
-                                ),
-                                child: Center(
-                                  heightFactor: 1,
-                                  child: LivesIndicator(
-                                    lives: widget.lives,
-                                    onPath: true,
-                                  ),
-                                ),
-                              ),
+                            leading: const Icon(
+                              Icons.style_outlined,
+                              size: _pathCardIconSize,
+                              color: Color(0xFF412720),
                             ),
+                            titleSize: (titleWidth * .16).clamp(23.0, 34.0),
                           ),
-                        ],
+                        ),
                       ),
                       const SizedBox(height: _mapHeaderGap),
                       Expanded(
@@ -510,6 +553,18 @@ class _PlayRays extends CustomPainter {
   bool shouldRepaint(_PlayRays oldDelegate) => false;
 }
 
+const _pathHeaderSpacing = 12.0;
+const _pathCardIconSize = 34.0;
+const _pathControlSpacing = 8.0;
+const _pathControlsInset = 3.0;
+const _pathHelpCardInset = 12.0;
+const _pathControlsPadding = EdgeInsets.symmetric(
+  horizontal: _pathControlsInset,
+  vertical: 6,
+);
+const _pathControlsWidth = 116.0;
+final _pathSubtitleStyle = displayType(21)
+    .copyWith(fontWeight: FontWeight.w600, height: 1.12, letterSpacing: .15);
 const _mapHeaderGap = 12.0;
 const _trailFadeDepth = 34.0;
 

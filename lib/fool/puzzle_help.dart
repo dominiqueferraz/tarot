@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
+import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
 import 'help_progress.dart';
@@ -13,6 +14,32 @@ import 'stroke.dart';
 import 'tableau_art.dart';
 
 enum _HelpTopic { trace, aim, shapes, links, leap }
+
+class PuzzleHelpButton extends StatelessWidget {
+  const PuzzleHelpButton({
+    required this.onPressed,
+    required this.minimalist,
+    super.key,
+  });
+
+  final VoidCallback onPressed;
+  final bool minimalist;
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+    tooltip: AppLocalizations.of(context)!.howToPlay,
+    onPressed: onPressed,
+    style: minimalist
+        ? null
+        : IconButton.styleFrom(
+            fixedSize: const Size.square(BoardStyle.controlSize),
+            padding: EdgeInsets.zero,
+          ),
+    icon: minimalist
+        ? const Icon(Icons.help_outline_rounded)
+        : const StoryCards(help: true, scale: 1.28),
+  );
+}
 
 class PuzzleHelp extends StatefulWidget {
   const PuzzleHelp({
@@ -27,6 +54,21 @@ class PuzzleHelp extends StatefulWidget {
   final Artwork artwork;
   final Set<HelpMechanic> revealed;
   final PuzzleDefinition? leapLesson;
+
+  static Future<void> show(
+    BuildContext context, {
+    required PuzzleDefinition puzzle,
+    required Artwork artwork,
+    required HelpProgress progress,
+  }) => showDialog<void>(
+    context: context,
+    builder: (context) => PuzzleHelp(
+      puzzle: puzzle,
+      artwork: artwork,
+      revealed: progress.revealed,
+      leapLesson: progress.leapLesson,
+    ),
+  );
 
   @override
   State<PuzzleHelp> createState() => _PuzzleHelpState();

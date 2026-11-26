@@ -227,9 +227,58 @@ void main() {
       expect(find.byKey(const Key('home-cover-card')), findsOneWidget);
       await tester.tap(find.text(english.play));
       await tester.pumpAndSettle();
-      final fragments = find.text(english.viewFoolFragments);
+      final home = find.byTooltip(english.home);
+      final pathHelp = find.byTooltip(english.howToPlay);
+      expect(
+        tester.getRect(pathHelp).left - tester.getRect(home).right,
+        inInclusiveRange(8, 16),
+      );
+      expect(find.byIcon(Icons.help_outline_rounded), findsOneWidget);
+      final hearts = find.byIcon(Icons.favorite);
+      expect(hearts, findsNWidgets(LifePool.capacity));
+      expect(
+        tester.getCenter(hearts.first).dy,
+        tester.getCenter(hearts.last).dy,
+      );
+      expect(
+        tester.getTopLeft(hearts.first).dy,
+        greaterThan(tester.getBottomLeft(pathHelp).dy),
+      );
+      await tester.tap(pathHelp);
+      await tester.pumpAndSettle();
+      expect(find.text(english.helpTraceBody).hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      final fragments = find.descendant(
+        of: find.byTooltip(english.openFoolCard),
+        matching: find.byIcon(Icons.style_outlined),
+      );
       expect(fragments.hitTestable(), findsOneWidget);
-      await tester.tap(fragments);
+      final chapter = find.text(english.foolChapter);
+      final titleButton = tester.getRect(find.byTooltip(english.openFoolCard));
+      expect(titleButton.right, closeTo(298, .01));
+      expect(titleButton.top, lessThan(tester.getTopLeft(home).dy));
+      expect(
+        titleButton.bottom,
+        greaterThan(tester.getBottomLeft(hearts.last).dy),
+      );
+      expect(
+        tester.getCenter(fragments).dy,
+        closeTo(tester.getCenter(chapter).dy, .01),
+      );
+      expect(tester.getRect(fragments).height, 34);
+      final subtitle = find.text(english.foolPrologueSubtitle);
+      final subtitleStyle = tester.widget<Text>(subtitle).style!;
+      expect(
+        subtitleStyle.fontFamily,
+        tester.widget<Text>(chapter).style!.fontFamily,
+      );
+      expect(subtitleStyle.fontSize, 21);
+      expect(
+        tester.getTopLeft(subtitle).dy,
+        greaterThan(tester.getBottomLeft(chapter).dy),
+      );
+      await tester.tap(subtitle);
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
       await tester.tap(find.byTooltip(english.close));
@@ -424,21 +473,52 @@ void main() {
       tester.getRect(find.byKey(const Key('campaign-path'))),
     );
     final edgePanels = find.byKey(const Key('header-edge-fill'));
-    expect(edgePanels, findsNWidgets(2));
-    expect(tester.getRect(edgePanels.first).left, closeTo(0, .01));
-    expect(tester.getRect(edgePanels.last).right, closeTo(360, .01));
+    expect(edgePanels, findsOneWidget);
+    final controls = tester.getRect(edgePanels);
+    expect(controls.left, closeTo(0, .01));
+    final homeButton = find.byTooltip(english.home);
+    final help = find.byTooltip(english.howToPlay);
+    expect(tester.getRect(help).left - tester.getRect(homeButton).right, 8);
+    expect(controls.right - tester.getRect(help).right, 18);
+    final hearts = find.byIcon(Icons.favorite);
+    expect(hearts, findsNWidgets(LifePool.capacity));
+    final heartRow = tester
+        .getRect(hearts.first)
+        .expandToInclude(tester.getRect(hearts.last));
+    final navigation = tester
+        .getRect(homeButton)
+        .expandToInclude(tester.getRect(help));
+    expect(heartRow.center.dx, closeTo(navigation.center.dx, .01));
+    expect(heartRow.top, greaterThan(navigation.bottom));
+    await tester.tap(help);
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(english.helpTraceDiagram), findsOneWidget);
+    expect(find.text(english.helpShapesTab), findsNothing);
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
     final chapter = find.widgetWithText(StoryPlaque, english.foolChapter);
     expect(chapter, findsOneWidget);
     final fragments = find.descendant(
-      of: chapter,
-      matching: find.text(english.viewFoolFragments),
+      of: find.byTooltip(english.openFoolCard),
+      matching: find.byIcon(Icons.style_outlined),
     );
     expect(fragments.hitTestable(), findsOneWidget);
-    final headerGapCenter =
-        (tester.getRect(edgePanels.first).right +
-            tester.getRect(edgePanels.last).left) /
-        2;
-    expect(tester.getCenter(chapter).dx, closeTo(headerGapCenter, .01));
+    expect(
+      tester.getCenter(fragments).dy,
+      tester.getCenter(find.text(english.foolChapter)).dy,
+    );
+    expect(tester.getRect(fragments).height, 34);
+    final subtitle = find.text(english.foolPrologueSubtitle);
+    expect(tester.widget<Text>(subtitle).style!.fontSize, 21);
+    expect(
+      tester.getTopLeft(subtitle).dy,
+      greaterThan(tester.getBottomLeft(fragments).dy),
+    );
+    final plaqueBounds = tester.getRect(chapter);
+    expect(plaqueBounds.left - controls.right, 12);
+    expect(plaqueBounds.right, closeTo(353, .01));
+    expect(plaqueBounds.top, controls.top);
+    expect(plaqueBounds.bottom, controls.bottom);
     final trail = find.byKey(const Key('campaign-trail'));
     final trailBounds = tester.getRect(trail);
     final join = tester.getRect(chapter).bottomCenter + const Offset(0, 5);
@@ -1897,7 +1977,7 @@ void main() {
     expect(find.text(english.retry), findsNothing);
   });
 
-  testWidgets('centers the hearts and countdown in the campaign lives panel', (
+  testWidgets('centers the hearts and countdown below campaign controls', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 640);
@@ -1932,20 +2012,24 @@ void main() {
       ),
     );
     final countdown = find.text(english.refillsIn('20:00'));
-    final panel = find.descendant(
-      of: find.byWidgetPredicate(
-        (widget) => widget is StoryEdgeControl && !widget.leading,
-      ),
-      matching: find.byKey(const Key('header-edge-fill')),
-    );
+    final home = find.byTooltip(english.home);
+    final help = find.byTooltip(english.howToPlay);
     Iterable<double?> sizes() =>
         tester.widgetList<Icon>(hearts).map((icon) => icon.size);
     void expectCentered({required bool refilling}) {
-      final center = tester.getCenter(panel);
+      final navigation = tester
+          .getRect(home)
+          .expandToInclude(tester.getRect(help));
+      final center = Offset(
+        navigation.center.dx,
+        tester.getCenter(indicator).dy,
+      );
       final row = tester
           .getRect(hearts.first)
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo(center.dx, .01));
+      expect(row.top, greaterThan(navigation.bottom));
+      expect(row.height, closeTo(refilling ? 16 : 19, .01));
       if (refilling) {
         final caption = tester.getRect(countdown);
         expect(caption.center.dx, closeTo(center.dx, .01));

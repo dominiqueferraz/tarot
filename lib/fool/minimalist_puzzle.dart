@@ -260,11 +260,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                 ),
               ),
               PaperSurface(
-                child: IconButton(
-                  onPressed: _showHelp,
-                  tooltip: strings.howToPlay,
-                  icon: const Icon(Icons.help_outline_rounded),
-                ),
+                child: PuzzleHelpButton(onPressed: _showHelp, minimalist: true),
               ),
             ],
           ),

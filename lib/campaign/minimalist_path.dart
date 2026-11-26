@@ -11,66 +11,65 @@ extension _MinimalistPath on _CampaignPageState {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: _MinimalistCampaignStyle.sideInset,
+                padding: const EdgeInsets.fromLTRB(
+                  _MinimalistCampaignStyle.sideInset,
+                  5,
+                  _MinimalistCampaignStyle.sideInset,
+                  10,
                 ),
-                child: Row(
-                  children: [
-                    SizedBox(
-                      width: 68,
-                      child: Align(
-                        alignment: AlignmentDirectional.centerStart,
-                        child: IconButton(
-                          tooltip: strings.home,
-                          onPressed: () => Navigator.of(context).pop(),
-                          icon: const Icon(Icons.home_outlined),
-                        ),
+                child: _pathHeader(
+                  controls: Padding(
+                    padding: _pathControlsPadding,
+                    child: _pathControls(strings, illustrated: false),
+                  ),
+                  title: _journeyButton(
+                    strings,
+                    DecoratedBox(
+                      decoration: const BoxDecoration(
+                        border: Border.fromBorderSide(BorderSide(color: rule)),
                       ),
-                    ),
-                    Expanded(
-                      child: Semantics(
-                        header: true,
-                        child: TextButton(
-                          key: const Key('view-fool-journey'),
-                          style: TextButton.styleFrom(
-                            minimumSize: const Size(0, 48),
-                            padding: const EdgeInsets.symmetric(horizontal: 4),
-                          ),
-                          onPressed: _showJourney,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              spacing: 4,
-                              children: [
-                                Text(
-                                  strings.foolChapter,
-                                  style: displayType(33),
-                                ),
-                                Row(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 5,
+                            children: [
+                              Semantics(
+                                header: true,
+                                child: Row(
                                   mainAxisSize: MainAxisSize.min,
-                                  spacing: 4,
+                                  spacing: 6,
                                   children: [
-                                    const ExcludeSemantics(
-                                      child: Icon(
-                                        Icons.style_outlined,
-                                        size: 14,
-                                      ),
+                                    const Icon(
+                                      Icons.style_outlined,
+                                      size: _pathCardIconSize,
                                     ),
-                                    Text(
-                                      strings.viewFoolFragments,
-                                      style: labelType,
+                                    Flexible(
+                                      child: FittedBox(
+                                        fit: BoxFit.scaleDown,
+                                        child: Text(
+                                          strings.foolChapter,
+                                          style: displayType(33),
+                                        ),
+                                      ),
                                     ),
                                   ],
                                 ),
-                              ],
-                            ),
+                              ),
+                              Text(
+                                strings.foolPrologueSubtitle,
+                                textAlign: TextAlign.center,
+                                style: _pathSubtitleStyle.copyWith(
+                                  color: mutedInk,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),
                     ),
-                    LivesIndicator(lives: widget.lives),
-                  ],
+                  ),
                 ),
               ),
               const Divider(height: 1, color: rule),

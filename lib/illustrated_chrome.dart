@@ -150,6 +150,7 @@ class StoryPlaque extends StatelessWidget {
   const StoryPlaque({
     required this.title,
     this.subtitle,
+    this.subtitleStyle,
     this.leading,
     this.titleSize = 30,
     super.key,
@@ -157,6 +158,7 @@ class StoryPlaque extends StatelessWidget {
 
   final String title;
   final String? subtitle;
+  final TextStyle? subtitleStyle;
   final Widget? leading;
   final double titleSize;
 
@@ -197,10 +199,12 @@ class StoryPlaque extends StatelessWidget {
               Text(
                 text,
                 textAlign: TextAlign.center,
-                style: labelType.copyWith(
-                  color: const Color(0xFF6A4930),
-                  letterSpacing: .1,
-                ),
+                style:
+                    subtitleStyle ??
+                    labelType.copyWith(
+                      color: const Color(0xFF6A4930),
+                      letterSpacing: .1,
+                    ),
               ),
             ],
           ],
@@ -334,14 +338,14 @@ class StoryEdgeControl extends StatelessWidget {
     required this.leading,
     required this.bleed,
     required this.child,
-    this.centerContent = false,
+    this.padding,
     super.key,
   });
 
   final bool leading;
   final double bleed;
   final Widget child;
-  final bool centerContent;
+  final EdgeInsetsGeometry? padding;
 
   static double insetOf(BuildContext context, {required bool leading}) {
     final safe = MediaQuery.paddingOf(context);
@@ -354,8 +358,6 @@ class StoryEdgeControl extends StatelessWidget {
     const edge = Radius.circular(15);
     final innerStart = leading ? Radius.zero : edge;
     final innerEnd = leading ? edge : Radius.zero;
-    final innerPadding = centerContent ? bleed : 5.0;
-    final outerPadding = centerContent ? 0.0 : 1.0;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -387,12 +389,14 @@ class StoryEdgeControl extends StatelessWidget {
           ),
         ),
         Padding(
-          padding: EdgeInsetsDirectional.fromSTEB(
-            leading ? outerPadding : innerPadding,
-            3,
-            leading ? innerPadding : outerPadding,
-            3,
-          ),
+          padding:
+              padding ??
+              EdgeInsetsDirectional.fromSTEB(
+                leading ? 1 : 5,
+                3,
+                leading ? 5 : 1,
+                3,
+              ),
           child: child,
         ),
       ],
