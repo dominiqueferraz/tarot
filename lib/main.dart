@@ -351,7 +351,10 @@ class _HomePage extends StatelessWidget {
                       alignment: Alignment(wide ? .44 : -.59, wide ? .48 : .24),
                       child: FoolSprite(width: foolWidth),
                     ),
-                    Align(alignment: const Alignment(0, -.88), child: title),
+                    Align(
+                      alignment: Alignment(0, wide ? -.85 : -.83),
+                      child: title,
+                    ),
                     Align(alignment: const Alignment(0, .75), child: play),
                     Align(
                       alignment: AlignmentDirectional.topEnd,
