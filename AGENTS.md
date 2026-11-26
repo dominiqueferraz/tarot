@@ -7,6 +7,7 @@
 - Get explicit user approval before introducing any new gameplay mechanic.
 - When puzzle rules change, update the affected design documentation, in-game help and tutorial instructions together where applicable.
 - Record every new or changed gameplay rule in the master mechanics reference at `docs/mechanics.md`.
+- Apply the level validation rules in `docs/product-requirements.md#level-validation` to new or changed levels and to existing levels affected by shared rule changes.
 - Add comments to code or tests only when required or when the user explicitly approves an unusual need.
 - Run `bin/flutter analyze` and `bin/test` for app changes. Check on the affected mobile platforms when changing native builds, input or layout.
 - Reuse a compatible booted simulator when available. Otherwise, boot a compatible existing simulator before creating a new one.
