@@ -334,12 +334,14 @@ class StoryEdgeControl extends StatelessWidget {
     required this.leading,
     required this.bleed,
     required this.child,
+    this.centerContent = false,
     super.key,
   });
 
   final bool leading;
   final double bleed;
   final Widget child;
+  final bool centerContent;
 
   static double insetOf(BuildContext context, {required bool leading}) {
     final safe = MediaQuery.paddingOf(context);
@@ -352,6 +354,8 @@ class StoryEdgeControl extends StatelessWidget {
     const edge = Radius.circular(15);
     final innerStart = leading ? Radius.zero : edge;
     final innerEnd = leading ? edge : Radius.zero;
+    final innerPadding = centerContent ? bleed : 5.0;
+    final outerPadding = centerContent ? 0.0 : 1.0;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -384,9 +388,9 @@ class StoryEdgeControl extends StatelessWidget {
         ),
         Padding(
           padding: EdgeInsetsDirectional.fromSTEB(
-            leading ? 1 : 5,
+            leading ? outerPadding : innerPadding,
             3,
-            leading ? 5 : 1,
+            leading ? innerPadding : outerPadding,
             3,
           ),
           child: child,

@@ -1770,6 +1770,86 @@ void main() {
     expect(find.text(english.retry), findsNothing);
   });
 
+  testWidgets('centers the hearts and countdown in the campaign lives panel', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPadding);
+    var now = DateTime.utc(2026, 1, 1);
+
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        initialLanguage: 'en',
+        catalog: catalog,
+        artwork: artwork,
+        lifeClock: () => now,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+
+    final indicator = find.byType(LivesIndicator);
+    final lives = tester.widget<LivesIndicator>(indicator).lives;
+    final hearts = find.descendant(
+      of: indicator,
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is Icon &&
+            (widget.icon == Icons.favorite ||
+                widget.icon == Icons.heart_broken),
+      ),
+    );
+    final countdown = find.text(english.refillsIn('20:00'));
+    final panel = find.descendant(
+      of: find.byWidgetPredicate(
+        (widget) => widget is StoryEdgeControl && !widget.leading,
+      ),
+      matching: find.byKey(const Key('header-edge-fill')),
+    );
+    Iterable<double?> sizes() =>
+        tester.widgetList<Icon>(hearts).map((icon) => icon.size);
+    void expectCentered({required bool refilling}) {
+      final center = tester.getCenter(panel);
+      final row = tester
+          .getRect(hearts.first)
+          .expandToInclude(tester.getRect(hearts.last));
+      expect(row.center.dx, closeTo(center.dx, .01));
+      if (refilling) {
+        final caption = tester.getRect(countdown);
+        expect(caption.center.dx, closeTo(center.dx, .01));
+        expect(caption.top, greaterThan(row.bottom));
+        expect(row.expandToInclude(caption).center.dy, closeTo(center.dy, .01));
+      } else {
+        expect(row.center.dy, closeTo(center.dy, .01));
+      }
+    }
+
+    expect(sizes(), List.filled(LifePool.capacity, 19));
+    expect(countdown, findsNothing);
+    expectCentered(refilling: false);
+
+    lives.loseLife();
+    await tester.pumpAndSettle();
+    expect(sizes(), List.filled(LifePool.capacity, 16));
+    expectCentered(refilling: true);
+
+    tester.view.physicalSize = const Size(800, 360);
+    tester.view.padding = const FakeViewPadding(left: 48, right: 60);
+    await tester.pumpAndSettle();
+    expectCentered(refilling: true);
+
+    now = now.add(const Duration(minutes: 20));
+    await tester.pump(const Duration(seconds: 1));
+    expect(sizes(), List.filled(LifePool.capacity, 19));
+    expect(countdown, findsNothing);
+    expectCentered(refilling: false);
+  });
+
   testWidgets('confirms leaving and reopens play as individual lives refill', (
     tester,
   ) async {

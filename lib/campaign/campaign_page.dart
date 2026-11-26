@@ -204,7 +204,11 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           child: LayoutBuilder(
             builder: (context, frame) {
               const homeWidth = 62.0;
-              final livesWidth = math.min(110.0, frame.maxWidth * .32);
+              const livesContentWidth = 103.0;
+              final livesWidth = math.min(
+                livesContentWidth + trailingBleed,
+                frame.maxWidth * .32,
+              );
               final titleWidth = frame.maxWidth - homeWidth - livesWidth;
               final leftWidth = Directionality.of(context) == TextDirection.ltr
                   ? homeWidth
@@ -268,6 +272,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                               child: StoryEdgeControl(
                                 leading: false,
                                 bleed: trailingBleed,
+                                centerContent: true,
                                 child: ConstrainedBox(
                                   constraints: const BoxConstraints(
                                     minHeight: BoardStyle.controlSize,

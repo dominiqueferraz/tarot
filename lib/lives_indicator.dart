@@ -38,7 +38,7 @@ class LivesIndicator extends StatelessWidget {
       onPressed: () => _showDetails(context, strings),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 4),
+        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       ),
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 128),
@@ -64,6 +64,8 @@ class LifeStatus extends StatelessWidget {
   final bool inDialog;
   final bool onPath;
 
+  static const _compactSlotSize = 20.0;
+
   String _countdown(AppLocalizations strings, int seconds) {
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
     final remainder = (seconds % 60).toString().padLeft(2, '0');
@@ -82,11 +84,12 @@ class LifeStatus extends StatelessWidget {
       listenable: lives,
       builder: (context, child) {
         final remaining = lives.remaining;
+        final full = remaining == LifePool.capacity;
         final icons = [
           for (var i = 0; i < LifePool.capacity; i++)
             Icon(
               i < remaining ? Icons.favorite : Icons.heart_broken,
-              size: compact ? 16 : 26,
+              size: compact ? (full ? 19 : 16) : 26,
               color: onPath
                   ? (i < remaining
                         ? const Color(0xFFFFBA88)
@@ -94,24 +97,38 @@ class LifeStatus extends StatelessWidget {
                   : (i < remaining ? rust : mutedInk),
             ),
         ];
+        final slots = compact
+            ? [
+                for (final icon in icons)
+                  SizedBox(
+                    width: _compactSlotSize,
+                    child: Center(heightFactor: 1, child: icon),
+                  ),
+              ]
+            : icons;
         final hearts = onPath
-            ? Row(mainAxisSize: MainAxisSize.min, spacing: 2, children: icons)
+            ? Row(
+                mainAxisSize: MainAxisSize.min,
+                spacing: compact ? 0 : 2,
+                children: slots,
+              )
             : Wrap(
                 alignment: WrapAlignment.center,
-                spacing: compact ? 2 : 8,
+                spacing: compact ? 0 : 8,
                 runSpacing: 4,
-                children: icons,
+                children: slots,
               );
+        final heartRow = Semantics(
+          label: strings.livesRemaining(remaining, LifePool.capacity),
+          excludeSemantics: true,
+          child: onPath
+              ? FittedBox(fit: BoxFit.scaleDown, child: hearts)
+              : hearts,
+        );
         final status = Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Semantics(
-              label: strings.livesRemaining(remaining, LifePool.capacity),
-              excludeSemantics: true,
-              child: onPath
-                  ? FittedBox(fit: BoxFit.scaleDown, child: hearts)
-                  : hearts,
-            ),
+            heartRow,
             if (lives.secondsUntilNext case final seconds?)
               Padding(
                 padding: EdgeInsets.only(top: compact ? 2 : 6),
