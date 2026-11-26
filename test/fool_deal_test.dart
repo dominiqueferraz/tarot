@@ -255,15 +255,75 @@ const marketDaySize = BoardSize(7, 7);
 const marketDayReplay = [
   ('E3 D3', 2, 0, 0),
   ('D3 E3', 2, 2, 0),
-  ('C1 E1 E6 C6 C1', 2, 2, 8),
-  ('B1 E1 E6 B6 B1', 13, 2, 8),
-  ('B3 G3 G6 B6 B3', 13, 16, 8),
-  ('B3 F3 F6 B6 B3', 13, 16, 17),
-  ('A2 E2 E6 A6 A2', 13, 16, 28),
-  ('B3 C3 C6 B6 B3', 16, 16, 28),
-  ('D3 F3 F5 D5 D3', 16, 16, 28),
-  ('D1 G1 G6 D6 D1', 16, 16, 28),
-  ('C1 G1 G3 C3 C1', 16, 23, 28),
+  ('C1 E1 E6 C6 C1', 2, 2, 11),
+  ('B1 E1 E6 B6 B1', 13, 2, 11),
+  ('B3 G3 G6 B6 B3', 13, 16, 11),
+  ('C1 G1 G5 C5 C1', 13, 23, 11),
+  ('C3 E3 E5 C5 C3', 16, 23, 11),
+  ('C3 F3 F5 C5 C3', 16, 23, 12),
+  ('A2 F2 F6 A6 A2', 16, 23, 24),
+  ('A4 C4 C5 A5 A4', 16, 23, 28),
+];
+
+const marketDayLinkedReplay = [
+  'C1 F1 F5 C5 C1',
+  'C3 E3 E5 C5 C3',
+  'A2 E2 E6 A6 A2',
+  'A1 B1 C1 C2',
+  'B1 G1 G4 B4 B1',
+  'B3 F3 F6 B6 B3',
+  'A3 G3 G5 A5 A3',
+  'D2 G2 G6 D6 D2',
+  'A5 A6',
+  'A3 C3 C5 A5 A3',
+];
+
+const marketDayLoss = [
+  'E3 D3',
+  'D3 E3',
+  'C1 E1 E6 C6 C1',
+  'B1 E1 E6 B6 B1',
+  'B3 G3 G6 B6 B3',
+  'B1 G1 G4 B4 B1',
+  'B1 E1 E5 B5 B1',
+  'A1 F1 F3 A3 A1',
+  'A1 C1 C5 A5 A1',
+  'C2 G2 G5 C5 C2',
+  'G4 F4 F5 G5',
+  'C1 G1 G5 C5 C1',
+  'A1 F1 F3 A3 A1',
+  'B2 G2 G3 B3 B2',
+  'A3 F3 F4 A4 A3',
+  'A1 F1 F3 A3 A1',
+  'C3 E3 E5 C5 C3',
+  'F1 G1 G3 F3 F1',
+];
+
+const _marketDayRecovery = [
+  'D2 E2',
+  'C1 E1 E6 C6 C1',
+  'A2 E2 E6 A6 A2',
+  'A2 G2 G5 A5 A2',
+  'C3 F3 F5 C5 C3',
+  'D1 G1 G6 D6 D1',
+  'D3 G3 G6 D6 D3',
+  'C3 F3 F6 C6 C3',
+  'C1 F1 F4 C4 C1',
+];
+
+final _marketDayLastMove = [
+  ..._marketDayRecovery.take(7),
+  'A3 B3',
+  'A3 C3 C5 A5 A3',
+  'C1 F1 F6 C6 C1',
+  'C2 D2 D3',
+  'D5 D4 D3 D2 C2 B2 B1',
+  'B6 C6 D6 E6',
+  'E7 D7',
+  'E1 E2 D2 D1',
+  'F1 E1 E2 E3 E4 E5 D5',
+  'D7 C7',
+  'C1 D1 D5 C5 C1',
 ];
 
 const _fareLinkedReplay = [
@@ -276,19 +336,6 @@ const _fareLinkedReplay = [
   'C2 C3',
   'A2 C2 C7 A7 A2',
   'C1 F1 F4 C4 C1',
-];
-
-const _marketDayLinkedReplay = [
-  'E6 D6',
-  'D1 G1 G6 D6 D1',
-  'C3 F3 F6 C6 C3',
-  'B1 E1 E6 B6 B1',
-  'D7 E7 E6 D6',
-  'C3 F3 F6 C6 C3',
-  'C3 G3 G6 C6 C3',
-  'C1 F1 F6 C6 C1',
-  'D2 E2 E3 D3',
-  'A2 E2 E6 A6 A2',
 ];
 
 const fairSplitReplay = [
@@ -349,9 +396,12 @@ PuzzleCatalog marketDayVariant(String source, {int suitCount = 3}) {
       ...market,
       'board': [
         ...board.take(4),
-        suitCount == 4 ? 'WCOCSOL' : board[4],
-        suitCount == 2 ? 'OWCOOWC' : board[5],
-        board[6],
+        switch (suitCount) {
+          2 => 'WCOCSOW',
+          4 => 'WCLCSOL',
+          _ => board[4],
+        },
+        ...board.skip(5),
       ],
       'targets': [
         ...targets.take(suitCount),
@@ -367,6 +417,15 @@ PuzzleCatalog marketDayVariant(String source, {int suitCount = 3}) {
     },
   ];
   return PuzzleCatalog.parse(jsonEncode(data));
+}
+
+PuzzleDefinition threeMarkerLinkPuzzle(String source) {
+  final data = jsonDecode(source) as Map<String, dynamic>;
+  final market = data['puzzles'][5] as Map<String, dynamic>;
+  market['board'][4] = 'WCOCSOW';
+  market['board'][5] = 'OWLOOWC';
+  market['targets'][2]['cell'] = 'C6';
+  return PuzzleCatalog.parse(jsonEncode(data)).puzzles[5];
 }
 
 String layout(PuzzleDeal deal) => [
@@ -538,7 +597,7 @@ void main() {
     final replays = {
       mooring: dockReplay.map((move) => move.$1),
       ferrymansFare: _fareLinkedReplay,
-      marketDay: _marketDayLinkedReplay,
+      marketDay: marketDayLinkedReplay,
       fairSplit: _fairSplitLinkedReplay,
       nightFishing: nightFishingReplay.map((move) => move.$1),
     };
@@ -662,36 +721,79 @@ void main() {
     expect(deal.lost, isTrue);
   });
 
-  test('Market Day squares link mixed targets and share aimed progress', () {
+  test('Market Day requires setup before linking the lamp and pan', () {
+    final deal = PuzzleDeal(marketDay);
+    final lamp = marketDaySize.parseCell('C3');
+    final inlet = marketDaySize.parseCell('F3');
+    final pan = marketDaySize.parseCell('C5');
+    List<int> route(String path) => cells(path, size: marketDaySize);
+    final square = route(marketDayLinkedReplay[1]);
+
+    expect(marketDay.scoringSuits, {Suit.wand, Suit.cup, Suit.coin});
+    expect(deal.inspect(square), isNull);
+    expect(deal.inspect(route('C3 F3 F6 C6 C3'))?.linkedTargets, isNull);
+    expect(deal.play(route(marketDayLinkedReplay[0])), isNotNull);
+    expect(deal.play(square)?.stroke.linkedTargets, {lamp, pan});
+    expect(deal.link?.movesLeft, 2);
+
+    final repeat = PuzzleDeal(marketDay);
+    repeat.play(route(marketDayLinkedReplay[0]));
+    expect(repeat.play(square), isNotNull);
+    expect(repeat.play(square), isNotNull);
+    expect(repeat.inspect(square), isNull);
+
+    expect(deal.play(route(marketDayLinkedReplay[2]))?.stroke.gains, {pan: 13});
+    expect(deal.link?.movesLeft, 1);
+    expect(deal.play(route(marketDayLinkedReplay[3]))?.stroke.gains, {
+      lamp: 4,
+      pan: 4,
+    });
+    expect(deal.progressAt(inlet), 0);
+    expect(deal.progressAt(pan), 27);
+    expect(deal.link, isNull);
+    var panWithoutSharedHit = 23;
+    for (final path in marketDayLinkedReplay.skip(4)) {
+      final turn = deal.play(route(path));
+      expect(turn, isNotNull);
+      panWithoutSharedHit += turn!.stroke.gains[pan] ?? 0;
+    }
+    expect(deal.moves, 10);
+    expect(deal.won, isTrue);
+    expect(deal.progressAt(pan), 28);
+    expect(panWithoutSharedHit, 26);
+  });
+
+  test('a three-marker square shares aimed progress for three paid moves', () {
+    final deal = PuzzleDeal(
+      threeMarkerLinkPuzzle(File(PuzzleCatalog.assetPath).readAsStringSync()),
+    );
     final lamp = marketDaySize.parseCell('C3');
     final inlet = marketDaySize.parseCell('F3');
     final pan = marketDaySize.parseCell('C6');
-    final deal = PuzzleDeal(marketDay);
     List<int> route(String path) => cells(path, size: marketDaySize);
 
-    expect(marketDay.scoringSuits, {Suit.wand, Suit.cup, Suit.coin});
-    expect(deal.inspect(route('F5 F4'))?.gains, isEmpty);
-    expect(deal.inspect(route('E6 D6'))?.gains, {pan: 2});
     final square = deal.play(route('C3 F3 F6 C6 C3'))!.stroke;
-    expect(square.suit, Suit.wand);
     expect(square.gains, {lamp: 4});
     expect(deal.link?.cells, {lamp, inlet, pan});
     expect(deal.link?.movesLeft, 3);
     expect(square.cleared.intersection({lamp, inlet, pan}), isEmpty);
+    expect(deal.play(route('D3')), isNull);
+    expect(deal.link?.movesLeft, 3);
     expect(deal.play(route('D3 E3'))?.stroke.gains, isEmpty);
     expect(deal.link?.movesLeft, 2);
-    expect(deal.play(route('E3 D3'))?.stroke.gains, {
-      lamp: 2,
-      inlet: 2,
-      pan: 2,
-    });
+    expect(deal.play(route('E1 F1'))?.stroke.gains, isEmpty);
     expect(deal.link?.movesLeft, 1);
+    final sharedGain = {lamp: 2, inlet: 2, pan: 2};
+    expect(deal.inspect(route('E3 D3'))?.gains, sharedGain);
+    expect(deal.play(route('F1 F2'))?.stroke.gains, sharedGain);
+    expect(deal.link, isNull);
+    expect(deal.inspect(route('E3 D3'))?.gains, {lamp: 2});
   });
 
   test('Market Day can score for each target independently', () {
     final lamp = marketDaySize.parseCell('C3');
     final inlet = marketDaySize.parseCell('F3');
-    final pan = marketDaySize.parseCell('C6');
+    final pan = marketDaySize.parseCell('C5');
     final deal = PuzzleDeal(marketDay);
     for (final (path, light, water, coins) in marketDayReplay) {
       expect(deal.won, isFalse);
@@ -709,41 +811,40 @@ void main() {
     expect(deal.won, isTrue);
   });
 
-  test(
-    'Market Day opens the stall after either setup and a missed opening',
-    () {
-      final walls = cells('B7 F7', size: marketDaySize);
-      expect(marketDay.masked, unorderedEquals(walls));
-      for (final replay in [
-        marketDayReplay.map((move) => move.$1).toList(),
-        _marketDayLinkedReplay,
-        [
-          'D2 E2',
-          'C1 E1 E6 C6 C1',
-          'C3 G3 G6 C6 C3',
-          'B1 D1 D6 B6 B1',
-          'B1 F1 F6 B6 B1',
-          'C1 F1 F5 C5 C1',
-          'B3 C3 C6 B6 B3',
-          'C3 F3 F6 C6 C3',
-          'C3 G3 G6 C6 C3',
-          'E4 E5 F5 F4',
-        ],
-      ]) {
-        final deal = PuzzleDeal(marketDay);
-        for (final route in replay) {
-          expect(
-            deal.play(cells(route, size: marketDay.size)),
-            isNotNull,
-            reason: route,
-          );
-        }
-        expect(walls.map((cell) => deal.board[cell]), everyElement(isNull));
-        expect(deal.won, isTrue);
-        expect(deal.moves, replay.length);
+  test('Market Day can recover at par, win on the last move, or lose', () {
+    for (final (replay, won) in [
+      (_marketDayRecovery, true),
+      (_marketDayLastMove, true),
+      (marketDayLoss, false),
+    ]) {
+      final deal = PuzzleDeal(marketDay);
+      for (final route in replay) {
+        expect(deal.finished, isFalse);
+        expect(
+          deal.play(cells(route, size: marketDaySize)),
+          isNotNull,
+          reason: route,
+        );
       }
-    },
-  );
+      expect(deal.won, won);
+      expect(deal.lost, !won);
+      expect(deal.moves, replay.length);
+      expect(deal.movesLeft, marketDay.limit - replay.length);
+      expect(marketDay.targets.keys.map(deal.progressAt), [
+        16,
+        23,
+        won ? 28 : 11,
+      ]);
+      expect(
+        deal.stars,
+        !won
+            ? 0
+            : deal.movesLeft == 0
+            ? 1
+            : 3,
+      );
+    }
+  });
 
   test('rectangular deals use both edges for aim, rectangles and refill', () {
     final puzzle = tallCatalog.puzzles.single;

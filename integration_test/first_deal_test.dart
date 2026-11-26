@@ -5,6 +5,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart' show FilledButton;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
@@ -29,6 +30,8 @@ import '../test/fool_deal_test.dart'
         landingLightLeap,
         landingLightLeapReplay,
         landingLightOpening,
+        marketDayLinkedReplay,
+        marketDayLoss,
         marketDayReplay,
         marketDaySize,
         marketSize,
@@ -670,7 +673,7 @@ void main() {
       for (final (cell, progress, quota) in [
         ('C3', light, 16),
         ('F3', water, 23),
-        ('C6', coins, 28),
+        ('C5', coins, 28),
       ]) {
         final counter = find.byKey(Key('target-value-$cell'));
         expect(
@@ -923,6 +926,106 @@ void main() {
     await screenshot(tester, 'tarot-squared-leap-acquired');
   });
   for (final edition in CardEdition.values) {
+    testWidgets(
+      'Market Day 006: ${edition.name} failure, retry and linked clear',
+      (tester) async {
+        final catalog = PuzzleCatalog.parse(
+          await rootBundle.loadString(PuzzleCatalog.assetPath),
+        );
+        await tester.pumpWidget(
+          app.TarotSquaredApp(
+            initialCardEdition: edition,
+            initialLanguage: 'en',
+            catalog: catalog,
+            artwork: await Artwork.load(),
+            unlockedPuzzle: '006',
+          ),
+        );
+        await tester.pumpAndSettle();
+        final play = find.text(english.play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+        await openUnlockedPreview(tester, '006');
+        expect(previewTitle(english.marketDayTitle), findsOneWidget);
+        expect(
+          previewTarget(english, english.paymentPan, english.coins, 28),
+          findsOneWidget,
+        );
+        await tester.ensureVisible(play);
+        await tester.tap(play);
+        await tester.pumpAndSettle();
+
+        for (final trace in marketDayLoss) {
+          await dragStroke(tester, trace, size: marketDaySize);
+        }
+        final dialog = find.byType(DialogPanel);
+        String targetReadout(String target, int current, int quota) =>
+            english.namedTargetProgress(
+              target,
+              english.targetProgress(current, quota),
+            );
+        expect(
+          find.descendant(
+            of: dialog,
+            matching: find.text(targetReadout(english.paymentPan, 11, 28)),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(
+            of: dialog,
+            matching: find.textContaining(english.marketLamp),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(
+            of: dialog,
+            matching: find.textContaining(english.marketInlet),
+          ),
+          findsNothing,
+        );
+        await screenshot(tester, 'tarot-squared-006-${edition.name}-failed');
+        await tester.tap(find.text(english.retry));
+        await tester.pumpAndSettle();
+        expect(dialog, findsNothing);
+        expect(
+          find.bySemanticsLabel(english.movesRemaining(18)),
+          findsOneWidget,
+        );
+        void expectTarget(String cell, int current, int quota) {
+          final counter = find.byKey(Key('target-value-$cell'));
+          expect(
+            tester.widget<Text>(counter).data,
+            english.targetProgress(current, quota),
+          );
+        }
+
+        expectTarget('C3', 0, 16);
+        expectTarget('F3', 0, 23);
+        expectTarget('C5', 0, 28);
+
+        for (final (step, trace) in marketDayLinkedReplay.indexed) {
+          await dragStroke(tester, trace, size: marketDaySize);
+          if (step == 1) {
+            expect(find.text(english.linkMovesRemaining(2)), findsOneWidget);
+            await screenshot(
+              tester,
+              'tarot-squared-006-${edition.name}-linked',
+            );
+          }
+          if (step == 3) {
+            expect(find.text(english.linkMovesRemaining(1)), findsNothing);
+            expectTarget('C3', 4, 16);
+            expectTarget('F3', 0, 23);
+            expectTarget('C5', 27, 28);
+          }
+        }
+        expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
+        await returnToPathAndOpen(tester, english, '007');
+        expect(previewTitle(english.fairSplitTitle), findsOneWidget);
+      },
+    );
     testWidgets(
       'moving markers 013: ${edition.name} lights the lantern at its current cell',
       (tester) async {

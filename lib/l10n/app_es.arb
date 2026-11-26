@@ -180,7 +180,6 @@
   "puzzleIndex": "{number}",
   "targetProgress": "{current}/{quota}",
   "namedTargetProgress": "{target} {progress}",
-  "progressSeparator": " · ",
   "guideStepProgress": "Paso {step} de {total} del tutorial",
   "starRating": "{count, plural, =1{1 estrella de 3} other{{count} estrellas de 3}}",
   "targetLostProgress": "Perdió {amount}",

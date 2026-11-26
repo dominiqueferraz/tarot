@@ -87,11 +87,11 @@
       "id": "006",
       "scene": "breadStall",
       "textKey": "marketDay",
-      "board": ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCOCSOW", "OWLOOWC", "C.SOO.S"],
+      "board": ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCLCSOW", "OWOOOWC", "C.SOO.S"],
       "targets": [
         {"cell": "C3", "suit": "W", "quota": 16, "kind": "lantern", "label": "marketLamp"},
         {"cell": "F3", "suit": "C", "quota": 23, "kind": "inlet", "label": "marketInlet"},
-        {"cell": "C6", "suit": "O", "quota": 28, "kind": "pan", "label": "paymentPan"}
+        {"cell": "C5", "suit": "O", "quota": 28, "kind": "pan", "label": "paymentPan"}
       ],
       "moves": 18,
       "difficulty": "normal",

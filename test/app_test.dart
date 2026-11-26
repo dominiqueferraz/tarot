@@ -44,6 +44,7 @@ import 'fool_deal_test.dart'
         nightFishingReplay,
         openingSize,
         tallCatalog,
+        threeMarkerLinkPuzzle,
         wideCatalog;
 
 final english = lookupAppLocalizations(const Locale('en'));
@@ -1358,7 +1359,7 @@ void main() {
         find.bySemanticsLabel(
           targetSemantics(
             spanish,
-            'C6',
+            'C5',
             spanish.paymentPan,
             0,
             28,
@@ -1563,6 +1564,47 @@ void main() {
             reason: 'Connector segment missing between glyphs in $suits',
           );
         }
+      }
+    }
+  });
+
+  testWidgets('the board connector joins all three linked markers', (
+    tester,
+  ) async {
+    final puzzle = threeMarkerLinkPuzzle(catalogSource);
+    final deal = PuzzleDeal(puzzle);
+    deal.play(cells('C3 F3 F6 C6 C3', size: marketDaySize));
+    const extent = 700;
+    const rgbaBlue = 0x194D68FF;
+    for (final art in [artwork, artwork.minimalist]) {
+      final recorder = PictureRecorder();
+      TableauPainter(
+        artwork: art,
+        puzzle: puzzle,
+        board: deal.board,
+        path: const [],
+        preview: null,
+        demonstration: null,
+        guideTime: 0,
+        progress: {for (final cell in puzzle.targets.keys) cell: 0},
+        link: deal.link,
+      ).paint(Canvas(recorder), const Size.square(700));
+      final picture = recorder.endRecording();
+      final pixels = await tester.runAsync(() async {
+        final image = await picture.toImage(extent, extent);
+        final data = await image.toByteData(format: ImageByteFormat.rawRgba);
+        image.dispose();
+        return data!;
+      });
+      picture.dispose();
+
+      for (final (column, row) in [(400, 245), (400, 395), (250, 395)]) {
+        final connectorPixels = [
+          for (var y = row - 15; y <= row + 15; y++)
+            for (var x = column - 15; x <= column + 15; x++)
+              if (pixels!.getUint32((y * extent + x) * 4) == rgbaBlue) (x, y),
+        ];
+        expect(connectorPixels, isNotEmpty, reason: 'Edge at ($column, $row)');
       }
     }
   });

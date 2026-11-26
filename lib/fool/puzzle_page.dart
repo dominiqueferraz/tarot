@@ -1272,8 +1272,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   String _lossProgress(AppLocalizations strings) {
-    final nameTargets = _puzzle.scoringSuits.length > 1 || _puzzle.fillTogether;
+    final nameTargets = _puzzle.targets.length > 1;
     return _puzzle.targets.entries
+        .where((entry) => _deal.progressAt(entry.key) < entry.value.quota)
         .map((entry) {
           final progress = strings.targetProgress(
             _deal.progressAt(entry.key),
@@ -1286,7 +1287,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 )
               : progress;
         })
-        .join(nameTargets ? '\n' : strings.progressSeparator);
+        .join('\n');
   }
 
   Widget _winResult(AppLocalizations strings) => Column(

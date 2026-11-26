@@ -208,7 +208,6 @@
   "@targetProgress": {"placeholders": {"current": {"type": "int"}, "quota": {"type": "int"}}},
   "namedTargetProgress": "{target} {progress}",
   "@namedTargetProgress": {"placeholders": {"target": {"type": "String"}, "progress": {"type": "String"}}},
-  "progressSeparator": " · ",
   "guideStepProgress": "Guide step {step} of {total}",
   "@guideStepProgress": {"placeholders": {"step": {"type": "int"}, "total": {"type": "int"}}},
   "starRating": "{count, plural, =1{1 star out of 3} other{{count} stars out of 3}}",

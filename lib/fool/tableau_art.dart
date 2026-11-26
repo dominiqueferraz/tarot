@@ -1892,9 +1892,10 @@ class TableauPainter extends CustomPainter {
     for (final point in points) {
       canvas.drawCircle(point, 29, ring);
     }
-    for (var i = 1; i < points.length; i++) {
-      final from = points[i - 1];
-      final to = points[i];
+    final connections = points.length == 2 ? 1 : points.length;
+    for (var i = 0; i < connections; i++) {
+      final from = points[i];
+      final to = points[(i + 1) % points.length];
       final direction = (to - from) / (to - from).distance;
       final normal = Offset(-direction.dy, direction.dx);
       final start = from + direction * 29;

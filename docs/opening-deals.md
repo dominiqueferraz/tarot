@@ -224,19 +224,32 @@ The opening Cup square C4–F7 links the two pans for two moves. Clear A6 → B6
 
 ## Level 006 · Market Day
 
-The ferry has crossed. On the far bank, the Fool stops at a baker’s shuttered stall before the market opens. Light the stall lantern at C3 with Wands so the baker can see, fill the water trough at F3 with Cups for the dough, and pay for a loaf by aiming Coins at C6. The lantern needs 16 light, the trough needs 23 water, and the pan needs 28 Coins on the 7 × 7 board. Stone walls flank the stall along the lower edge at B7 and F7. The turn limit is 18, with a par of 12.
+The ferry has crossed. On the far bank, the Fool stops at a baker’s shuttered stall before the market opens. The lantern at C3 needs 16 light from Wands, the trough at F3 needs 23 water from Cups, and the pan at C5 needs 28 Coins. Stone walls sit at B7 and F7 on the 7 × 7 board. Guided refill uses seed 613 with equal weights for all four suits. The hand is empty. The shutter opens and the Fool receives a loaf when all three targets reach their quotas. The limit is 18 moves, with a par of 12.
 
-The lamp brightens, the water rises, and Coins stack in the pan as the player works. On a clear, the shutter opens and a loaf passes across the counter to the Fool.
+```text
+SWOCSOC
+OCSCCOW
+SOLWWLC
+COSOWOC
+WCLCSOW
+OWOOOWC
+C.SOO.S
+```
 
-| Opening | What follows |
-|---|---|
-| E3 → D3 | The Wands give the lantern 2 light and their fall brings two Cups into position. Trace D3 → E3 to pour 2 into the trough. |
-| E6 → D6 | The Coins make the first payment. A later Cup rectangle feeds the trough. |
-| D2 → E2 | The Cups clear without watering the trough. A Coin rectangle can still deliver the full payment, leaving time to finish the lantern and trough. |
+`L` marks a fixed target and `.` marks a wall.
 
-The lantern-first approach clears in 11 moves. The payment-first approach shares two 4-point hits across the three targets and clears in 10. The missed Cup opening also clears in 10 moves. Guided refill uses seed 613. On the opening grid, C3 → F3 → F6 → C6 → C3 makes a Wand square that gives the lantern 4 light and links all three targets for three moves. Clear D3 → E3 to bring in Wands, then aim E3 → D3 at the lantern to give each target 2 progress.
+| Reference route | What resolves | Result |
+|---|---|---|
+| Aim E3 → D3 at the lantern, then D3 → E3 at the trough | Each hit gives its target 2. Later rectangles finish all three goals. | 10 moves, under par |
+| Open with the C1–F5 Coin rectangle, then close the C3–E5 square | The rectangle pays 6 and prepares matching square corners. The square links the lantern and pan for two paid moves. Clear the A2–E6 Coin rectangle, then aim A1 → B1 → C1 → C2 at the lantern. The last linked move gives the lantern and pan 4 each. The same scoring line would leave the pan at 26/28 without the shared hit. | 10 moves, under par |
+| Clear D2 → E2 away from the trough | The miss still leaves time to make two Coin rectangles, then work the remaining quotas. An extended route after the same opening wins on the last move. | 9 moves, under par, or 18 on the last move |
+| Light the lantern and fill the trough, then spend the remaining moves away from the pan | Both completed targets hold at quota while the pan stays at 11/28. The retry dialog shows the unfinished payment. | Loss on move 18 |
 
-[Puzzle catalog](../assets/puzzles/fool.json) · [Reference replays](../test/fool_deal_test.dart)
+Two ordinary corners must match to reconnect either eligible pair. For example, after the C1–F5 opening the C3–E5 square can be closed twice in succession before the refill breaks the corner match. The trough can link to the lantern through a separate square.
+
+The iPhone 18 Pro simulator replay verifies the preview, touch strokes, linked progress, loss readout, retry, and return to the path in Scenic, Minimal, and Abstract. The replays in the engine tests cover the alternate clears and last-move timing. Android was unavailable for a device replay.
+
+[Puzzle catalog](../assets/puzzles/fool.json) · [Engine replays](../test/fool_deal_test.dart) · [App replays](../integration_test/first_deal_test.dart)
 
 ## Level 007 · The Fair Split
 
