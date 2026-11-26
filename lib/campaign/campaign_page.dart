@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui show Gradient;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
@@ -214,181 +215,142 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   ? homeWidth
                   : livesWidth;
               final titleCenter = leftWidth + titleWidth / 2;
-              return Column(
-                children: [
-                  Stack(
+              return ValueListenableBuilder<int>(
+                valueListenable: widget.unlockedIndex,
+                builder: (context, unlocked, child) => CustomPaint(
+                  key: const Key('campaign-trail'),
+                  painter: _TrailPainter(
+                    scroll: _scroll,
+                    puzzleCount: puzzles.length,
+                    unlocked: unlocked,
+                    titleCenter: titleCenter,
+                  ),
+                  child: Column(
                     children: [
-                      Positioned(
-                        left: titleCenter - 13,
-                        width: 26,
-                        top: 0,
-                        bottom: 0,
-                        child: CustomPaint(
-                          key: const Key('campaign-title-trail'),
-                          painter: _TitleTrailPainter(_scroll),
-                        ),
+                      Row(
+                        children: [
+                          SizedBox(
+                            width: homeWidth,
+                            child: StoryEdgeControl(
+                              leading: true,
+                              bleed: leadingBleed,
+                              child: TrailButton(
+                                tooltip: strings.home,
+                                onPressed: () => Navigator.of(context).pop(),
+                                icon: const Icon(Icons.home_outlined),
+                                emphasized: true,
+                              ),
+                            ),
+                          ),
+                          Expanded(
+                            child: Center(
+                              child: TextButton(
+                                key: const Key('view-fool-journey'),
+                                style: TextButton.styleFrom(
+                                  minimumSize: const Size(0, 48),
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                  ),
+                                ),
+                                onPressed: _showJourney,
+                                child: StoryPlaque(
+                                  title: strings.foolChapter,
+                                  subtitle: strings.viewFoolFragments,
+                                  titleSize: (titleWidth * .19).clamp(
+                                    19.0,
+                                    29.0,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          SizedBox(
+                            width: livesWidth,
+                            child: StoryEdgeControl(
+                              leading: false,
+                              bleed: trailingBleed,
+                              centerContent: true,
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  minHeight: BoardStyle.controlSize,
+                                ),
+                                child: Center(
+                                  heightFactor: 1,
+                                  child: LivesIndicator(
+                                    lives: widget.lives,
+                                    onPath: true,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 12),
-                        child: Row(
-                          children: [
-                            SizedBox(
-                              width: homeWidth,
-                              child: StoryEdgeControl(
-                                leading: true,
-                                bleed: leadingBleed,
-                                child: TrailButton(
-                                  tooltip: strings.home,
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  icon: const Icon(Icons.home_outlined),
-                                  emphasized: true,
-                                ),
-                              ),
-                            ),
-                            Expanded(
-                              child: Center(
-                                child: TextButton(
-                                  key: const Key('view-fool-journey'),
-                                  style: TextButton.styleFrom(
-                                    minimumSize: const Size(0, 48),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 3,
-                                    ),
-                                  ),
-                                  onPressed: _showJourney,
-                                  child: StoryPlaque(
-                                    title: strings.foolChapter,
-                                    subtitle: strings.viewFoolFragments,
-                                    titleSize: (titleWidth * .19).clamp(
-                                      19.0,
-                                      29.0,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            SizedBox(
-                              width: livesWidth,
-                              child: StoryEdgeControl(
-                                leading: false,
-                                bleed: trailingBleed,
-                                centerContent: true,
-                                child: ConstrainedBox(
-                                  constraints: const BoxConstraints(
-                                    minHeight: BoardStyle.controlSize,
-                                  ),
-                                  child: Center(
-                                    heightFactor: 1,
-                                    child: LivesIndicator(
-                                      lives: widget.lives,
-                                      onPath: true,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
+                      const SizedBox(height: _mapHeaderGap),
+                      Expanded(
+                        child: LayoutBuilder(
+                          builder: (context, view) => _buildIllustratedMap(
+                            strings,
+                            puzzles,
+                            unlocked,
+                            view.biggest,
+                          ),
                         ),
                       ),
                     ],
                   ),
-                  Expanded(
-                    child: LayoutBuilder(
-                      builder: (context, view) {
-                        final width = math.min(
-                          view.maxWidth,
-                          CampaignStyle.maxWidth,
-                        );
-                        _phaseSpacing = math.min(
-                          CampaignStyle.phaseSpacing,
-                          math.max(
-                            CampaignStyle.minimumPhaseSpacing,
-                            view.maxHeight * CampaignStyle.phaseSpacingFraction,
-                          ),
-                        );
-                        final lowerMargin = math.min(
-                          CampaignStyle.lowerMargin,
-                          view.maxHeight * .22,
-                        );
-                        final routeHeight =
-                            lowerMargin +
-                            CampaignStyle.upperMargin +
-                            _phaseSpacing * (puzzles.length - 1);
-                        final height = math.max(view.maxHeight, routeHeight);
-                        const landmarks = [.46, .65, .53];
-                        final stops = [
-                          for (var index = 0; index < puzzles.length; index++)
-                            Offset(
-                              index < landmarks.length
-                                  ? width * landmarks[index]
-                                  : width / 2 +
-                                        math.sin(index * 1.55 - .33) *
-                                            math.min(width * .13, 64),
-                              height - lowerMargin - index * _phaseSpacing,
-                            ),
-                        ];
-                        const foolClearance = CampaignStyle.medallion / 2 + 14;
-                        final foolLeftLimit = stops.first.dx - foolClearance;
-                        final foolWidth = math.min(
-                          math.min(
-                            width * .26,
-                            math.max(1.0, foolLeftLimit - 6),
-                          ),
-                          view.maxHeight *
-                              .31 *
-                              Art.fool.rasterSize!.aspectRatio,
-                        );
-                        final foolHeight =
-                            foolWidth / Art.fool.rasterSize!.aspectRatio;
-                        return SingleChildScrollView(
-                          controller: _scroll,
-                          reverse: true,
-                          child: Center(
-                            child: SizedBox(
-                              width: width,
-                              height: height,
-                              child: ValueListenableBuilder<int>(
-                                valueListenable: widget.unlockedIndex,
-                                builder: (context, unlocked, child) => Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    CustomPaint(
-                                      painter: _TrailPainter(
-                                        stops,
-                                        unlocked,
-                                        titleCenter -
-                                            (view.maxWidth - width) / 2,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      left: foolLeftLimit - foolWidth,
-                                      top:
-                                          stops.first.dy -
-                                          foolHeight +
-                                          math.min(30, lowerMargin * .55),
-                                      child: FoolSprite(width: foolWidth),
-                                    ),
-                                    for (final (index, puzzle)
-                                        in puzzles.indexed)
-                                      _phase(
-                                        strings,
-                                        puzzle,
-                                        stops[index],
-                                        index,
-                                        unlocked,
-                                      ),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ),
-                        );
-                      },
-                    ),
-                  ),
-                ],
+                ),
               );
             },
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildIllustratedMap(
+    AppLocalizations strings,
+    List<PuzzleDefinition> puzzles,
+    int unlocked,
+    Size viewport,
+  ) {
+    final route = _IllustratedRoute(viewport, puzzles.length);
+    _phaseSpacing = route.phaseSpacing;
+    const foolClearance = CampaignStyle.medallion / 2 + 14;
+    final foolLeftLimit = route.stops.first.dx - foolClearance;
+    final foolWidth = math.min(
+      math.min(route.width * .26, math.max(1.0, foolLeftLimit - 6)),
+      viewport.height * .31 * Art.fool.rasterSize!.aspectRatio,
+    );
+    final foolHeight = foolWidth / Art.fool.rasterSize!.aspectRatio;
+    return SingleChildScrollView(
+      controller: _scroll,
+      reverse: true,
+      child: Center(
+        child: SizedBox(
+          width: route.width,
+          height: route.height,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                left: foolLeftLimit - foolWidth,
+                top:
+                    route.stops.first.dy -
+                    foolHeight +
+                    math.min(30, route.lowerMargin * .55),
+                child: FoolSprite(width: foolWidth),
+              ),
+              for (final (index, puzzle) in puzzles.indexed)
+                _phase(
+                  strings,
+                  puzzle,
+                  route.stops[index],
+                  index,
+                  unlocked,
+                  initialMapTop: route.height - viewport.height,
+                ),
+            ],
           ),
         ),
       ),
@@ -400,8 +362,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     PuzzleDefinition puzzle,
     Offset stop,
     int index,
-    int unlocked,
-  ) {
+    int unlocked, {
+    required double initialMapTop,
+  }) {
     final title = puzzleWords(strings, puzzle.textKey).title;
     const tapHeight = CampaignStyle.medallion + 22;
     const titleWidth = 170.0;
@@ -415,69 +378,83 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       top: stop.dy - tapHeight / 2,
       width: titleWidth,
       height: tapHeight + labelHeight,
-      child: Semantics(
-        sortKey: OrdinalSortKey(index.toDouble()),
-        label: strings.labelWithDetail(
-          strings.phaseLabel(index + 1, title),
-          suitNames(strings, puzzle.scoringSuits),
-        ),
-        value: locked ? strings.lockedPhase : null,
-        button: true,
-        enabled: !locked,
-        onTap: open,
-        child: ExcludeSemantics(
-          child: Material(
-            type: MaterialType.transparency,
-            child: InkWell(
-              key: Key('phase-${puzzle.id}'),
-              borderRadius: BorderRadius.circular(tapHeight / 2),
-              onTap: open,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: tapHeight,
-                    child: Center(
-                      child: _pin(
-                        phaseId: puzzle.id,
-                        number: strings.puzzleIndex(index + 1),
-                        locked: locked,
-                        current: current,
-                      ),
-                    ),
-                  ),
-                  DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: paper,
-                      border: Border.all(
-                        color: const Color(0xFF4C3528),
-                        width: 1.4,
-                      ),
-                      borderRadius: BorderRadius.circular(10),
-                      boxShadow: const [
-                        BoxShadow(
-                          color: Color(0x604B3822),
-                          offset: Offset(0, 2),
+      child: ListenableBuilder(
+        listenable: _scroll,
+        builder: (context, child) {
+          final distance =
+              stop.dy -
+              initialMapTop +
+              (_scroll.hasClients ? _scroll.offset : 0);
+          final opacity = ((distance - 20) / 32).clamp(0.0, 1.0);
+          return IgnorePointer(
+            ignoring: opacity == 0,
+            child: Opacity(opacity: opacity, child: child),
+          );
+        },
+        child: Semantics(
+          sortKey: OrdinalSortKey(index.toDouble()),
+          label: strings.labelWithDetail(
+            strings.phaseLabel(index + 1, title),
+            suitNames(strings, puzzle.scoringSuits),
+          ),
+          value: locked ? strings.lockedPhase : null,
+          button: true,
+          enabled: !locked,
+          onTap: open,
+          child: ExcludeSemantics(
+            child: Material(
+              type: MaterialType.transparency,
+              child: InkWell(
+                key: Key('phase-${puzzle.id}'),
+                borderRadius: BorderRadius.circular(tapHeight / 2),
+                onTap: open,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      height: tapHeight,
+                      child: Center(
+                        child: _pin(
+                          phaseId: puzzle.id,
+                          number: strings.puzzleIndex(index + 1),
+                          locked: locked,
+                          current: current,
                         ),
-                      ],
-                    ),
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 6,
-                        vertical: 3,
                       ),
-                      child: SizedBox(
-                        height: labelHeight - 10,
-                        child: Center(
-                          widthFactor: 1,
-                          child: FittedBox(
-                            fit: BoxFit.scaleDown,
-                            child: Text(title, style: labelType),
+                    ),
+                    DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: paper,
+                        border: Border.all(
+                          color: const Color(0xFF4C3528),
+                          width: 1.4,
+                        ),
+                        borderRadius: BorderRadius.circular(10),
+                        boxShadow: const [
+                          BoxShadow(
+                            color: Color(0x604B3822),
+                            offset: Offset(0, 2),
+                          ),
+                        ],
+                      ),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 3,
+                        ),
+                        child: SizedBox(
+                          height: labelHeight - 10,
+                          child: Center(
+                            widthFactor: 1,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(title, style: labelType),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
@@ -533,70 +510,131 @@ class _PlayRays extends CustomPainter {
   bool shouldRepaint(_PlayRays oldDelegate) => false;
 }
 
-class _TitleTrailPainter extends CustomPainter {
-  _TitleTrailPainter(this.scroll) : super(repaint: scroll);
+const _mapHeaderGap = 12.0;
+const _trailFadeDepth = 34.0;
 
-  final ScrollController scroll;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    if (scroll.hasClients &&
-        scroll.position.maxScrollExtent - scroll.offset > 1) {
-      return;
-    }
-    final x = size.width / 2;
-    final segment = Path()
-      ..moveTo(x, size.height / 2)
-      ..lineTo(x, size.height + 1);
-    _drawTrail(canvas, segment, false);
+class _IllustratedRoute {
+  _IllustratedRoute(Size viewport, int puzzleCount)
+    : width = math.min(viewport.width, CampaignStyle.maxWidth),
+      phaseSpacing = math.min(
+        CampaignStyle.phaseSpacing,
+        math.max(
+          CampaignStyle.minimumPhaseSpacing,
+          viewport.height * CampaignStyle.phaseSpacingFraction,
+        ),
+      ),
+      lowerMargin = (viewport.height * .22).clamp(
+        math.min(72, viewport.height / 2),
+        CampaignStyle.lowerMargin,
+      ) {
+    height = math.max(
+      viewport.height,
+      lowerMargin +
+          CampaignStyle.upperMargin +
+          phaseSpacing * (puzzleCount - 1),
+    );
+    const landmarks = [.46, .65, .53];
+    stops = [
+      for (var index = 0; index < puzzleCount; index++)
+        Offset(
+          index < landmarks.length
+              ? width * landmarks[index]
+              : width / 2 +
+                    math.sin(index * 1.55 - .33) * math.min(width * .13, 64),
+          height - lowerMargin - index * phaseSpacing,
+        ),
+    ];
   }
 
-  @override
-  bool shouldRepaint(_TitleTrailPainter oldDelegate) =>
-      scroll != oldDelegate.scroll;
+  final double width;
+  final double phaseSpacing;
+  final double lowerMargin;
+  late final double height;
+  late final List<Offset> stops;
 }
 
 class _TrailPainter extends CustomPainter {
-  const _TrailPainter(this.stops, this.unlocked, this.titleAnchor);
+  _TrailPainter({
+    required this.scroll,
+    required this.puzzleCount,
+    required this.unlocked,
+    required this.titleCenter,
+  }) : super(repaint: scroll);
 
-  final List<Offset> stops;
+  final ScrollController scroll;
+  final int puzzleCount;
   final int unlocked;
-  final double titleAnchor;
+  final double titleCenter;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final points = [...stops, Offset(titleAnchor, 0)];
-    double keepOnMap(double x) => x.clamp(size.width * .36, size.width * .86);
+    if (!scroll.hasClients || !scroll.position.hasContentDimensions) return;
+    final viewportHeight = scroll.position.viewportDimension;
+    if (viewportHeight <= 0) return;
+    final route = _IllustratedRoute(
+      Size(size.width, viewportHeight),
+      puzzleCount,
+    );
+    final viewportTop = size.height - viewportHeight;
+    final mapInset = (size.width - route.width) / 2;
+    final visibleTop = scroll.position.maxScrollExtent - scroll.offset;
+    final visibleBottom = visibleTop + viewportHeight;
+    final title = Offset(titleCenter - mapInset, -_mapHeaderGap - 12);
+    final titleReveal = (1 - visibleTop / _trailFadeDepth).clamp(0.0, 1.0);
+    final fadeTop =
+        visibleTop - titleReveal * (_mapHeaderGap + _trailFadeDepth + 24);
+    final points = [...route.stops, title];
+    double keepOnMap(double x) => x.clamp(route.width * .36, route.width * .86);
+
+    canvas.save();
+    canvas.clipRect(
+      Rect.fromLTRB(0, viewportTop + title.dy, size.width, size.height),
+    );
+    canvas.translate(mapInset, viewportTop - visibleTop);
     for (var i = 0; i < points.length - 1; i++) {
       final from = points[i];
       final to = points[i + 1];
+      if (to.dy > visibleBottom + 14) continue;
+      if (from.dy < fadeTop - 14) break;
       final climb = from.dy - to.dy;
+      final last = i == points.length - 2;
       final swing =
-          math.min(size.width * .23, climb * .48) * (i.isEven ? 1 : -1);
+          math.min(route.width * .17, climb * .37) * (i.isEven ? 1 : -1);
       final segment = Path()
         ..moveTo(from.dx, from.dy)
         ..cubicTo(
           keepOnMap(from.dx + swing),
           from.dy - climb * .30,
-          keepOnMap(to.dx + (i == points.length - 2 ? 0 : swing)),
-          to.dy + climb * .31,
+          last ? to.dx : keepOnMap(to.dx + swing),
+          to.dy + climb * .38,
           to.dx,
           to.dy,
         );
-      _drawTrail(canvas, segment, i < unlocked);
+      _drawTrail(canvas, segment, cleared: i < unlocked, fadeTop: fadeTop);
     }
+    canvas.restore();
   }
 
   @override
   bool shouldRepaint(_TrailPainter oldDelegate) =>
       oldDelegate.unlocked != unlocked ||
-      oldDelegate.titleAnchor != titleAnchor ||
-      !listEquals(oldDelegate.stops, stops);
+      oldDelegate.titleCenter != titleCenter ||
+      oldDelegate.puzzleCount != puzzleCount ||
+      oldDelegate.scroll != scroll;
 }
 
-void _drawTrail(Canvas canvas, Path segment, bool cleared) {
+void _drawTrail(
+  Canvas canvas,
+  Path segment, {
+  required bool cleared,
+  required double fadeTop,
+}) {
   Paint stroke(Color color, double width) => Paint()
-    ..color = color
+    ..shader = ui.Gradient.linear(
+      Offset(0, fadeTop),
+      Offset(0, fadeTop + _trailFadeDepth),
+      [color.withValues(alpha: 0), color],
+    )
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round
     ..strokeWidth = width;
@@ -605,11 +643,12 @@ void _drawTrail(Canvas canvas, Path segment, bool cleared) {
     stroke(const Color(0x684C3528), 24),
   );
   canvas.drawPath(segment, stroke(const Color(0xFFF6E5B5), 23));
+  final dash = stroke(cleared ? rust : const Color(0xFF4C3528), 2.4);
   for (final metric in segment.computeMetrics()) {
     for (var position = 0.0; position < metric.length; position += 14) {
       canvas.drawPath(
         metric.extractPath(position, math.min(position + 6, metric.length)),
-        stroke(cleared ? rust : const Color(0xFF4C3528), 2.4),
+        dash,
       );
     }
   }

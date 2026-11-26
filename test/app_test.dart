@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -336,6 +337,64 @@ void main() {
     expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
   });
 
+  testWidgets('the illustrated trail translates with the iPad map', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(834, 1194);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+
+    final trail = find.byKey(const Key('campaign-trail'));
+    final viewport = find.byType(SingleChildScrollView);
+    final controller = tester
+        .widget<SingleChildScrollView>(viewport)
+        .controller!;
+    final bounds = tester.getRect(trail);
+    final sampleTop = tester.getRect(viewport).top - bounds.top + 48;
+    final marker = find.byKey(const Key('phase-medallion-004'));
+    final markerStart = tester.getCenter(marker);
+
+    Future<ByteData> trailPixelsAt(double offset) async {
+      controller.jumpTo(offset);
+      await tester.pumpAndSettle();
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder)..translate(0, -sampleTop - offset);
+      tester.widget<CustomPaint>(trail).painter!.paint(canvas, bounds.size);
+      final picture = recorder.endRecording();
+      final pixels = await tester.runAsync(() async {
+        final image = await picture.toImage(bounds.width.floor(), 180);
+        final data = await image.toByteData(format: ImageByteFormat.rawRgba);
+        image.dispose();
+        return data!;
+      });
+      picture.dispose();
+      return pixels!;
+    }
+
+    final before = (await trailPixelsAt(0)).buffer.asUint8List();
+    expect(before.any((channel) => channel != 0), isTrue);
+    for (final offset in [24.0, 48.0, 96.0]) {
+      final after = (await trailPixelsAt(offset)).buffer.asUint8List();
+      expect(tester.getCenter(marker), markerStart + Offset(0, offset));
+      expect(
+        listEquals(before, after),
+        isTrue,
+        reason: 'Scroll offset $offset',
+      );
+    }
+  });
+
   testWidgets('only unlocked campaign phases open launch dialogs', (
     tester,
   ) async {
@@ -380,8 +439,34 @@ void main() {
             tester.getRect(edgePanels.last).left) /
         2;
     expect(tester.getCenter(chapter).dx, closeTo(headerGapCenter, .01));
-    final titleTrail = find.byKey(const Key('campaign-title-trail'));
-    expect(tester.getCenter(titleTrail).dx, closeTo(headerGapCenter, .01));
+    final trail = find.byKey(const Key('campaign-trail'));
+    final trailBounds = tester.getRect(trail);
+    final join = tester.getRect(chapter).bottomCenter + const Offset(0, 5);
+    final scroll = tester
+        .widget<SingleChildScrollView>(find.byType(SingleChildScrollView))
+        .controller!;
+    for (final fraction in [0.0, .38, 1.0]) {
+      scroll.jumpTo(scroll.position.maxScrollExtent * fraction);
+      await tester.pumpAndSettle();
+      final recorder = PictureRecorder();
+      final canvas = Canvas(recorder)
+        ..translate(trailBounds.left - join.dx, trailBounds.top - join.dy);
+      tester
+          .widget<CustomPaint>(trail)
+          .painter!
+          .paint(canvas, trailBounds.size);
+      final picture = recorder.endRecording();
+      final alpha = await tester.runAsync(() async {
+        final image = await picture.toImage(1, 1);
+        final pixel = await image.toByteData(format: ImageByteFormat.rawRgba);
+        image.dispose();
+        return pixel!.getUint8(3);
+      });
+      picture.dispose();
+      expect(alpha, fraction == 1 ? 255 : 0);
+    }
+    scroll.jumpTo(0);
+    await tester.pumpAndSettle();
     await tester.tap(fragments);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
