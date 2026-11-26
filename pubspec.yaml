@@ -38,4 +38,6 @@ flutter:
     - assets/puzzles/
     - assets/minimalist/
     - assets/art/
+    - assets/art/gameplay/
+    - assets/art/launch/
     - assets/art/levels/

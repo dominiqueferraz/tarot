@@ -12,7 +12,7 @@ enum StoryLandscape {
   mill('levels/high-water'),
   dock('levels/mooring'),
   ferry('levels/ferrymans-fare'),
-  market('levels/market-day'),
+  market('levels/market-day-square'),
   sluice('levels/fair-split'),
   hillPassage('levels/from-behind'),
   fishingLanding('levels/keep-me-a-partner'),

@@ -80,22 +80,26 @@ class PowerDeck extends StatelessWidget {
             ),
           ),
       ],
-      icon: minimalist
-          ? const Icon(Icons.style_outlined)
-          : StoryCards(selected: armed, scale: 1.28),
-      style: minimalist
-          ? IconButton.styleFrom(
-              minimumSize: const Size.square(kMinInteractiveDimension),
-              foregroundColor: armed ? paper : ink,
-              backgroundColor: armed ? ink : Colors.transparent,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(3),
-              ),
-            )
-          : IconButton.styleFrom(
-              fixedSize: const Size.square(BoardStyle.controlSize),
-              padding: EdgeInsets.zero,
-            ),
+      icon: Container(
+        width: 38,
+        height: 32,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: armed ? (minimalist ? ink : paleGold) : paper,
+          border: Border.all(color: minimalist ? ink : const Color(0xFF99774D)),
+          borderRadius: BorderRadius.circular(minimalist ? 2 : 6),
+        ),
+        child: minimalist
+            ? Icon(Icons.style_outlined, size: 20, color: armed ? paper : ink)
+            : StoryCards(selected: armed, scale: .68),
+      ),
+      style: IconButton.styleFrom(
+        fixedSize: const Size.square(BoardStyle.statusHeight),
+        padding: EdgeInsets.zero,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(minimalist ? 4 : 8),
+        ),
+      ),
     );
   }
 }

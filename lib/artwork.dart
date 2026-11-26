@@ -66,20 +66,33 @@ class Artwork {
     this._images,
     this._minimalistPictures, {
     this.isMinimalist = false,
+    this._foolScale = 1,
   });
 
   final bool isMinimalist;
+  final double _foolScale;
   final Map<Art, PictureInfo> _minimalistPictures;
   late final Artwork minimalist = Artwork._(
     _pictures,
     _images,
     _minimalistPictures,
     isMinimalist: true,
+    foolScale: _foolScale,
   );
 
   final Map<Art, PictureInfo> _pictures;
   final Map<Art, ui.Image> _images;
   static Future<Artwork>? _loading;
+
+  Artwork withFoolScale(double scale) => scale == _foolScale
+      ? this
+      : Artwork._(
+          _pictures,
+          _images,
+          _minimalistPictures,
+          isMinimalist: isMinimalist,
+          foolScale: scale,
+        );
 
   static Future<Artwork> load() => _loading ??= _load();
 
@@ -139,7 +152,7 @@ class Artwork {
   }) {
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
-    canvas.scale(scale);
+    canvas.scale(art == Art.fool ? scale * _foolScale : scale);
     final pivot = isMinimalist && art == Art.fool
         ? const Offset(32, 56)
         : art.pivot;

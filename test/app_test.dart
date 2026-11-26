@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
 
 import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,6 +13,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/power_deck.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
@@ -130,14 +132,54 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
   });
 
-  void expectEvenOrbit(List<Offset> offsets, double radius) {
-    final spacing = 2 * radius * math.sin(math.pi / offsets.length);
-    for (final (index, offset) in offsets.indexed) {
-      expect(offset.distance, closeTo(radius, .01));
-      final next = offsets[(index + 1) % offsets.length];
-      expect((offset - next).distance, closeTo(spacing, .01));
+  void expectSuitRow(List<Rect> symbols) {
+    for (var i = 1; i < symbols.length; i++) {
+      final left = symbols[i - 1];
+      final right = symbols[i];
+      expect(left.center.dy, closeTo(right.center.dy, .01));
+      expect(right.left - left.right, closeTo(12, .01));
     }
   }
+
+  Future<({ByteData rgba, int width, int height})> capture(
+    WidgetTester tester,
+    Finder finder, {
+    double density = 1,
+  }) async {
+    final boundary = tester.renderObject<RenderRepaintBoundary>(finder);
+    return (await tester.runAsync(() async {
+      final image = await boundary.toImage(pixelRatio: density);
+      final rgba = (await image.toByteData(format: ImageByteFormat.rawRgba))!;
+      final data = (rgba: rgba, width: image.width, height: image.height);
+      image.dispose();
+      return data;
+    }))!;
+  }
+
+  test('bundles launch and gameplay paintings for every puzzle', () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final puzzles = PuzzleCatalog.parse(catalogSource).puzzles;
+    expect(
+      manifest.listAssets(),
+      containsAll([
+        for (final puzzle in puzzles) ...[
+          PaintedPuzzleScene.assetFor(puzzle.scene),
+          GameplayPainting.assetFor(puzzle.scene),
+        ],
+      ]),
+    );
+    for (final puzzle in puzzles) {
+      final composition = GameplayComposition.forScene(puzzle.scene);
+      final labels = puzzle.targets.values
+          .map((target) => target.label)
+          .toSet();
+      expect(composition.goals.keys.toSet(), labels, reason: puzzle.id);
+      for (final bounds in composition.goals.values) {
+        expect(composition.foreground.contains(bounds.topLeft), isTrue);
+        expect(composition.foreground.contains(bounds.bottomRight), isTrue);
+      }
+    }
+  });
 
   test(
     'loads the two complete card editions and the original Marseille deck',
@@ -388,6 +430,194 @@ void main() {
     await dragStroke(tester, 'C1 C2');
     expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
   });
+
+  testWidgets('keeps painted goals above a tall board on compact screens', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: '014',
+      ),
+    );
+    await openPhase(tester, '014');
+
+    final world = tester.widget<GameplayPainting>(
+      find.byType(GameplayPainting),
+    );
+    final anchor = find.byKey(world.artAnchor);
+    final tray = find.byKey(const Key('puzzle-board-tray'));
+    final composition = GameplayComposition.forScene(world.scene);
+    const image = Size(944, 1680);
+    for (final viewport in [const Size(320, 580), const Size(780, 390)]) {
+      tester.view.physicalSize = viewport;
+      await tester.pumpAndSettle();
+      final stageBounds = tester.getRect(anchor);
+      final trayBounds = tester.getRect(tray);
+      expect(stageBounds.isEmpty, isFalse);
+      final Rect window;
+      if (viewport.width > viewport.height) {
+        expect(stageBounds.right, lessThan(trayBounds.left));
+        window = Rect.fromLTWH(
+          0,
+          0,
+          (stageBounds.right + trayBounds.left) / 2,
+          viewport.height,
+        );
+      } else {
+        expect(stageBounds.bottom, lessThan(trayBounds.top));
+        window = Rect.fromLTWH(0, 0, viewport.width, trayBounds.top);
+      }
+      final painting = composition.place(
+        image,
+        stageBounds,
+        window,
+        portrait: viewport.width < viewport.height,
+      );
+      expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
+      Offset point(Offset uv) =>
+          painting.topLeft +
+          Offset(uv.dx * painting.width, uv.dy * painting.height);
+      for (final goal in composition.goals.values) {
+        expect(window.contains(point(goal.topLeft)), isTrue);
+        expect(window.contains(point(goal.bottomRight)), isTrue);
+        expect(
+          point(goal.topLeft).dy,
+          greaterThanOrEqualTo(stageBounds.top),
+          reason: '$viewport, stage $stageBounds, tray $trayBounds',
+        );
+        expect(point(goal.bottomRight).dy, lessThan(stageBounds.bottom));
+      }
+      expect(trayBounds.bottom, lessThan(viewport.height));
+    }
+  });
+
+  testWidgets('portrait boards share their width across footprints', (
+    tester,
+  ) async {
+    const viewport = Size(390, 844);
+    tester.view.physicalSize = viewport;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    for (final edition in CardEdition.values) {
+      double? width;
+      for (final puzzle in catalog.puzzles) {
+        final phase = puzzle.id;
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            key: ValueKey((edition, phase)),
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            initialCardEdition: edition,
+            unlockedPuzzle: phase,
+          ),
+        );
+        await openPhase(tester, phase);
+        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+        width ??= grid.width;
+        expect(grid.width, closeTo(width, .01), reason: '$edition $phase');
+        expect(grid.size.aspectRatio, closeTo(puzzle.size.aspectRatio, .0001));
+        expect(grid.bottom, lessThan(viewport.height));
+      }
+    }
+  });
+
+  testWidgets(
+    'portrait terrain surrounds the board and the Abstract rule is visible',
+    (tester) async {
+      const viewport = Size(390, 844);
+      const density = 2.0;
+      const surface = Key('gameplay-pixels');
+      tester.view.physicalSize = viewport;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      for (final (edition, phase) in [
+        (CardEdition.scenic, '014'),
+        (CardEdition.minimal, '006'),
+        (CardEdition.abstractDeck, '014'),
+      ]) {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: surface,
+            child: TarotSquaredApp(
+              key: ValueKey((edition, phase)),
+              catalog: catalog,
+              artwork: artwork,
+              initialLanguage: 'en',
+              initialCardEdition: edition,
+              unlockedPuzzle: phase,
+            ),
+          ),
+        );
+        await openPhase(tester, phase);
+        if (!edition.isAbstract) {
+          final world = find.byType(GameplayPainting);
+          final scene = tester.widget<GameplayPainting>(world).scene;
+          await tester.runAsync(
+            () => precacheImage(
+              AssetImage(GameplayPainting.assetFor(scene)),
+              tester.element(world),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+        final shot = await capture(
+          tester,
+          find.byKey(surface),
+          density: density,
+        );
+        int pixel(double x, double y) => shot.rgba.getUint32(
+          ((y * density).floor() * shot.width + (x * density).floor()) * 4,
+        );
+        if (edition.isAbstract) {
+          for (final column in [
+            grid.left + 8,
+            grid.center.dx,
+            grid.right - 8,
+          ]) {
+            expect(
+              pixel(column, grid.top - BoardStyle.frameWidth / 2),
+              0x252720FF,
+            );
+          }
+        } else {
+          for (final y in [grid.center.dy, grid.bottom + 14]) {
+            final terrain = {
+              for (final x in [
+                5.0,
+                10.0,
+                viewport.width - 10,
+                viewport.width - 5,
+              ])
+                pixel(x, y),
+            };
+            expect(
+              terrain.length,
+              greaterThan(1),
+              reason: '$edition $phase at $y',
+            );
+            expect(
+              terrain,
+              isNot(contains(0xF5EDD9FF)),
+              reason: '$edition $phase at $y',
+            );
+          }
+        }
+      }
+    },
+  );
 
   testWidgets('the illustrated trail translates with the iPad map', (
     tester,
@@ -948,8 +1178,13 @@ void main() {
     await dragStroke(tester, 'C1 D1', size: drawbridge.size);
     expect(tester.widget<Text>(marker).data, english.targetProgress(2, 6));
     expect(tester.getRect(grid), openingGrid);
-    expect(tester.getRect(deck).bottom, lessThan(openingGrid.top));
-    expect(tester.getRect(deck).center.dx, greaterThan(openingGrid.center.dx));
+    final button = tester.getRect(deck);
+    final suits = tester.getRect(find.byKey(const Key('fool-suit-panel')));
+    expect(button.width, closeTo(BoardStyle.statusHeight, .01));
+    expect(button.height, closeTo(BoardStyle.statusHeight, .01));
+    expect(button.bottom, lessThanOrEqualTo(openingGrid.top));
+    expect(button.left, closeTo(suits.right, .01));
+    expect(button.center.dy, closeTo(suits.center.dy, .01));
     expect(leap, findsNothing);
     expect(card, findsNothing);
     expect(find.text(english.leapHint(english.cups)), findsOneWidget);
@@ -1068,22 +1303,22 @@ void main() {
     );
     TableauPainter painter() =>
         tester.widget<CustomPaint>(paint).painter! as TableauPainter;
-    final quay = find.byWidgetPredicate(
-      (widget) => widget is CustomPaint && widget.painter is QuayPainter,
-    );
-    double sceneLight() =>
-        (tester.widget<CustomPaint>(quay).painter! as QuayPainter).light;
+    PaintedTargetFeedback lamp() => tester
+        .widget<GameplayPainting>(find.byType(GameplayPainting))
+        .feedback()[TargetLabel.quayLamp]!;
     final hint = find.text(
       english.targetFadingHint(english.quayLamp, english.lightGoal(1)),
     );
 
-    expect(sceneLight(), 0);
+    expect(lamp().progress, 0);
     await dragStroke(tester, lampReplay[0].$1, size: lampSize, settle: false);
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 250));
-    expect(sceneLight(), inExclusiveRange(0, 9 / 44));
+    expect(lamp().progress, inExclusiveRange(0, 9 / 44));
+    expect(lamp().pulse, greaterThan(0));
     await tester.pumpAndSettle();
-    expect(sceneLight(), 9 / 44);
+    expect(lamp().progress, 9 / 44);
+    expect(lamp().pulse, 0);
     expect(painter().progress[lampSize.parseCell('C3')], 9 / 44);
     expect(painter().fadeProgress, 1);
     await dragStroke(tester, lampReplay[1].$1, size: lampSize, settle: false);
@@ -1094,11 +1329,12 @@ void main() {
       painter().progress[lampSize.parseCell('C3')],
       inExclusiveRange(8 / 44, 9 / 44),
     );
-    expect(sceneLight(), painter().progress[lampSize.parseCell('C3')]);
+    expect(lamp().progress, painter().progress[lampSize.parseCell('C3')]);
+    expect(lamp().pulse, 0);
     await tester.pumpAndSettle();
     expect(painter().fadeProgress, 1);
     expect(painter().progress[lampSize.parseCell('C3')], 8 / 44);
-    expect(sceneLight(), 8 / 44);
+    expect(lamp().progress, 8 / 44);
     expect(hint, findsOneWidget);
     expect(find.text('−1'), findsNothing);
     await tester.tap(find.byTooltip(english.howToPlay));
@@ -1108,6 +1344,16 @@ void main() {
     expect(find.text(english.helpFadeBody), findsOneWidget);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
+
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    await tester.pump();
+    final (trace, total) = lampReplay[2];
+    await dragStroke(tester, trace, size: lampSize, settle: false);
+    await tester.pump();
+    expect(lamp().progress, total / 44);
+    expect(lamp().pulse, 0);
   });
 
   testWidgets('renders Marseille titles and numerals inside the frame', (
@@ -1481,16 +1727,7 @@ void main() {
         expect(find.bySemanticsLabel(name), findsOneWidget);
         symbols.add(tester.getRect(badge));
       }
-      final box = tester.getRect(panel);
-      final ring = tester.getRect(find.byKey(const Key('puzzle-suit-ring')));
-      expect(ring.center, box.center);
-      expect(ring.width, closeTo(box.width * .64, .01));
-      expect(symbols.first.center.dx, closeTo(box.center.dx, .01));
-      expect(symbols.first.center.dy, closeTo(ring.top, .01));
-      expectEvenOrbit(
-        symbols.map((symbol) => symbol.center - box.center).toList(),
-        box.width * .32,
-      );
+      expectSuitRow(symbols);
       final grid = tester.getRect(find.byKey(const Key('fool-grid')));
       expect(tester.getRect(panel).bottom, lessThanOrEqualTo(grid.top));
       expect(grid.bottom, lessThan(640));
@@ -1548,19 +1785,28 @@ void main() {
         ),
         findsOneWidget,
       );
-      final stall = find.byWidgetPredicate(
-        (widget) =>
-            widget is CustomPaint && widget.painter is BreadStallPainter,
+      final painting = tester.widget<GameplayPainting>(
+        find.byType(GameplayPainting),
       );
-      BreadStallPainter painter() =>
-          tester.widget<CustomPaint>(stall).painter! as BreadStallPainter;
-      expect(painter().light, closeTo(2 / 16, .01));
-      expect(painter().water, closeTo(2 / 23, .01));
-      expect(painter().motion, 0);
+      final targets = painting.feedback;
+      expect(painting.scene, PuzzleScene.breadStall);
+      expect(find.byType(PaintedPuzzleScene), findsNothing);
+      expect(
+        tester.getRect(find.byKey(painting.artAnchor)).bottom,
+        lessThan(
+          tester.getTopLeft(find.byKey(const Key('puzzle-board-tray'))).dy,
+        ),
+      );
+      expect(targets()[TargetLabel.marketLamp]!.progress, closeTo(2 / 16, .01));
+      expect(
+        targets()[TargetLabel.marketInlet]!.progress,
+        closeTo(2 / 23, .01),
+      );
       for (final (trace, _, _, _) in marketDayReplay.skip(2)) {
         await dragStroke(tester, trace, size: marketDaySize);
       }
-      expect(painter().motion, 1);
+      expect(targets().values.every((target) => target.progress == 1), isTrue);
+      expect(targets().values.every((target) => target.pulse == 0), isTrue);
       expect(find.text(spanish.returnToPath), findsOneWidget);
       await tester.tap(find.text(spanish.returnToPath));
       await tester.pumpAndSettle();
@@ -1620,7 +1866,7 @@ void main() {
     },
   );
 
-  testWidgets('two and four scoring suits form evenly spaced circles', (
+  testWidgets('two and four scoring suits fit on one row on a compact board', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(360, 640);
@@ -1641,35 +1887,23 @@ void main() {
           initialLanguage: 'en',
         ),
       );
-      final play = find.text(english.play);
-      await tester.tap(play);
-      await tester.pumpAndSettle();
-      final phase = find.byKey(const Key('phase-006'));
-      await tester.ensureVisible(phase);
-      await tester.tap(phase);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(play);
-      await tester.tap(play);
-      await tester.pumpAndSettle();
+      await openPhase(tester, '006');
       final panel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-      final ring = tester.getRect(find.byKey(const Key('puzzle-suit-ring')));
+      final moves = tester.getRect(find.byKey(const Key('board-moves')));
       final symbols = [
         for (final suit in suits)
           tester.getRect(find.byKey(Key('puzzle-suit-${suit.name}'))),
       ];
-      expectEvenOrbit(
-        symbols.map((symbol) => symbol.center - panel.center).toList(),
-        panel.width * .32,
-      );
-      expect(symbols.first.center.dx, closeTo(panel.center.dx, .01));
-      expect(symbols.first.center.dy, closeTo(ring.top, .01));
+      expectSuitRow(symbols);
+      expect(panel.right, lessThan(moves.left));
+      expect(panel.center.dy, closeTo(moves.center.dy, .01));
     }
   });
 
-  testWidgets('connectors leave every scoring suit clear', (tester) async {
-    const size = BoardStyle.statusHeight;
-    const pixelsPerPoint = 4;
-    final extent = (size * pixelsPerPoint).ceil();
+  testWidgets('scoring suit symbols keep localized labels without text', (
+    tester,
+  ) async {
+    final semantics = tester.ensureSemantics();
     for (final art in [artwork, artwork.minimalist]) {
       for (var mask = 1; mask < (1 << Suit.values.length); mask++) {
         final suits = {
@@ -1683,67 +1917,97 @@ void main() {
               child: ScoringSuits(
                 artwork: art,
                 suits: suits,
-                strings: english,
-                size: size,
+                strings: spanish,
+                size: 26,
               ),
             ),
           ),
         );
-        final panel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-        final ring = find.byKey(const Key('puzzle-suit-ring'));
-        final badges = [
-          for (final suit in suits)
-            tester
-                .getRect(find.byKey(Key('puzzle-suit-${suit.name}')))
-                .shift(-panel.topLeft),
-        ];
-        if (suits.length == 1) {
-          expect(ring, findsNothing);
-          continue;
+        for (final suit in suits) {
+          final name = suitName(spanish, suit);
+          expect(find.bySemanticsLabel(name), findsOneWidget);
+          expect(find.text(name), findsNothing);
         }
-        final ringBounds = tester.getRect(ring).shift(-panel.topLeft);
-        final connector = tester.widget<CustomPaint>(ring).painter!;
-        final recorder = PictureRecorder();
-        final canvas = Canvas(recorder)..scale(pixelsPerPoint.toDouble());
-        canvas.translate(ringBounds.left, ringBounds.top);
-        connector.paint(canvas, ringBounds.size);
-        final picture = recorder.endRecording();
-        final pixels = await tester.runAsync(() async {
-          final image = await picture.toImage(extent, extent);
-          final data = await image.toByteData(format: ImageByteFormat.rawRgba);
-          image.dispose();
-          return data!;
-        });
-        picture.dispose();
+      }
+    }
+    semantics.dispose();
+  });
 
-        var pointsOnConnector = 0;
-        for (var y = 0; y < extent; y++) {
-          for (var x = 0; x < extent; x++) {
-            if (pixels!.getUint8((y * extent + x) * 4 + 3) == 0) continue;
-            pointsOnConnector++;
-            final point = Offset(
-              (x + .5) / pixelsPerPoint,
-              (y + .5) / pixelsPerPoint,
-            );
-            if (badges.any((badge) => badge.inflate(.5).contains(point))) {
-              fail('Connector overlaps a glyph in $suits at $point');
+  testWidgets('scoring suit silhouettes share size, alignment and spacing', (
+    tester,
+  ) async {
+    const density = 4.0;
+    const surface = Key('scoring-suit-pixels');
+    for (final art in [artwork, artwork.minimalist]) {
+      for (final limit in [170.0, 84.0]) {
+        await tester.pumpWidget(
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Center(
+              child: RepaintBoundary(
+                key: surface,
+                child: ScoringSuits(
+                  artwork: art,
+                  suits: Suit.values.toSet(),
+                  strings: english,
+                  size: 26,
+                  maxWidth: limit,
+                ),
+              ),
+            ),
+          ),
+        );
+        final row = find.byKey(surface);
+        final rowBounds = tester.getRect(row);
+        expect(rowBounds.width, lessThanOrEqualTo(limit + .01));
+        final shot = await capture(tester, row, density: density);
+        Rect? previous;
+        for (final suit in Suit.values) {
+          final slot = tester
+              .getRect(find.byKey(Key('puzzle-suit-${suit.name}')))
+              .shift(-rowBounds.topLeft);
+          var left = shot.width;
+          var top = shot.height;
+          var right = 0;
+          var bottom = 0;
+          final firstColumn = (slot.left * density).floor();
+          final lastColumn = math.min(
+            (slot.right * density).ceil(),
+            shot.width,
+          );
+          for (var y = 0; y < shot.height; y++) {
+            for (var x = firstColumn; x < lastColumn; x++) {
+              if (shot.rgba.getUint8((y * shot.width + x) * 4 + 3) < 128) {
+                continue;
+              }
+              left = math.min(left, x);
+              top = math.min(top, y);
+              right = math.max(right, x + 1);
+              bottom = math.max(bottom, y + 1);
             }
           }
-        }
-        expect(pointsOnConnector, greaterThan(0), reason: '$suits');
-        for (var index = 0; index < badges.length; index++) {
-          final from = badges[index].center - ringBounds.center;
-          final angle = math.atan2(from.dy, from.dx) + math.pi / badges.length;
-          final midpoint =
-              ringBounds.center +
-              Offset(math.cos(angle), math.sin(angle)) * (ringBounds.width / 2);
-          final x = (midpoint.dx * pixelsPerPoint).floor();
-          final y = (midpoint.dy * pixelsPerPoint).floor();
-          expect(
-            pixels!.getUint8((y * extent + x) * 4 + 3),
-            greaterThan(0),
-            reason: 'Connector segment missing between glyphs in $suits',
+          final bounds = Rect.fromLTRB(
+            left / density,
+            top / density,
+            right / density,
+            bottom / density,
           );
+          final reason = '$suit at $limit, Abstract ${art.isMinimalist}';
+          expect(
+            bounds.longestSide,
+            closeTo(slot.height * .8, .5),
+            reason: reason,
+          );
+          expect(bounds.center.dx, closeTo(slot.center.dx, .5), reason: reason);
+          expect(bounds.center.dy, closeTo(slot.center.dy, .5), reason: reason);
+          if (previous != null) {
+            expect(
+              bounds.left - previous.right,
+              closeTo(12, .5),
+              reason: reason,
+            );
+          }
+          previous = bounds;
         }
       }
     }
@@ -1862,7 +2126,6 @@ void main() {
     expect(suit, findsOneWidget);
     final ridge = tester.getRect(find.byKey(const Key('fool-ridge')));
     final suitPanel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-    expect(find.byKey(const Key('puzzle-suit-ring')), findsNothing);
     final grid = tester.getRect(find.byKey(const Key('fool-grid')));
     expect(grid.contains(tester.getTopLeft(helpBubble)), isTrue);
     expect(grid.contains(tester.getBottomRight(helpBubble)), isTrue);
@@ -1874,7 +2137,7 @@ void main() {
     expect(helpBubble, findsOneWidget);
     expect(suitPanel.top, greaterThan(ridge.bottom));
     expect(suitPanel.bottom, lessThanOrEqualTo(grid.top));
-    expect(suitPanel.width, moreOrLessEquals(suitPanel.height));
+    expect(suitPanel.width, lessThan(suitPanel.height));
     expect(ridge.left, moreOrLessEquals(grid.left));
     expect(tester.getRect(suit).center.dx, lessThan(grid.center.dx));
     final moves = find.bySemanticsLabel(english.movesRemaining(25));
@@ -1885,20 +2148,16 @@ void main() {
     expect(tester.getRect(moves).center.dx, greaterThan(grid.center.dx));
     expect(tester.getRect(moves).bottom, lessThan(grid.top));
     final markerValue = find.byKey(const Key('target-value-E4'));
-    final ridgePaint = find.byWidgetPredicate(
-      (widget) => widget is CustomPaint && widget.painter is RidgePainter,
-    );
-    double ridgeLight() =>
-        (tester.widget<CustomPaint>(ridgePaint).painter! as RidgePainter).light;
+    double ridgeLight() => tester
+        .widget<GameplayPainting>(find.byType(GameplayPainting))
+        .feedback()[TargetLabel.trailMarker]!
+        .progress;
     expect(ridgeLight(), 0);
     expect(
       tester.widget<Text>(markerValue).data,
       english.targetProgress(0, 30),
     );
-    expect(
-      tester.widget<Text>(find.byKey(const Key('board-goal-progress'))).data,
-      english.targetProgress(0, 30),
-    );
+    expect(find.text(english.targetProgress(0, 30)), findsOneWidget);
     expect(grid.top - ridge.bottom, greaterThanOrEqualTo(10));
     await dragStroke(tester, 'A2 B2');
     expect(find.text(english.moveLimit(25)), findsOneWidget);

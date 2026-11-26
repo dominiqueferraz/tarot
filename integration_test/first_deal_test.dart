@@ -652,7 +652,6 @@ void main() {
     await tester.tap(play);
     await tester.pumpAndSettle();
     final panel = find.byKey(const Key('fool-suit-panel'));
-    expect(find.byKey(const Key('puzzle-suit-ring')), findsOneWidget);
     for (final (suit, name) in [
       ('wand', portuguese.wands),
       ('cup', portuguese.cups),
@@ -1142,7 +1141,14 @@ void main() {
         );
         expect(find.bySemanticsLabel(english.swords), findsOneWidget);
         expect(find.bySemanticsLabel(english.cups), findsOneWidget);
-        await tester.tap(find.byKey(const Key('open-power-deck')));
+        final suits = tester.getRect(find.byKey(const Key('fool-suit-panel')));
+        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+        final deck = find.byKey(const Key('open-power-deck'));
+        final button = tester.getRect(deck);
+        expect(button.left, closeTo(suits.right, .01));
+        expect(button.center.dy, closeTo(suits.center.dy, .01));
+        expect(button.bottom, lessThanOrEqualTo(grid.top));
+        await tester.tap(deck);
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const Key('arm-leap')));
         await tester.pumpAndSettle();

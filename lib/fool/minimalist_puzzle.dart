@@ -27,21 +27,24 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                   ? contentWidth -
                         BoardStyle.sidebarWidth -
                         BoardStyle.sidebarGap
-                  : math.min(BoardStyle.maxWidth, contentWidth);
-              final tableauRatio =
-                  1 / _size.aspectRatio + 1 / SceneLayout.ratio;
+                  : math.min(
+                      math.min(BoardStyle.maxWidth, contentWidth),
+                      BoardStyle.portraitGridWidth(box.maxHeight) +
+                          BoardStyle.frameWidth * 2,
+                    );
+              final sceneRatio = SceneLayout.ratio + 1;
+              final tableauRatio = 1 / _size.aspectRatio + 1 / sceneRatio;
               double widthFor(double height) => math
                   .min(maxWidth, height / tableauRatio)
                   .clamp(128.0, contentWidth)
                   .toDouble();
-              double panelHeightFor(double width) =>
-                  (width - BoardStyle.spacing - BoardStyle.frameWidth * 4) /
-                  (SceneLayout.ratio + 1);
               final nominalHeight =
-                  box.maxHeight - headerSpace - BoardStyle.spacing;
+                  box.maxHeight -
+                  headerSpace -
+                  BoardStyle.spacing -
+                  BoardStyle.statusHeight;
               final headingWidth = widthFor(nominalHeight);
-              final suitWidth =
-                  panelHeightFor(headingWidth) + BoardStyle.frameWidth * 2;
+              final moveBadgeWidth = math.min(64.0, headingWidth / 3);
               final words = puzzleWords(strings, _puzzle.textKey);
               final availableHeight = wide
                   ? nominalHeight
@@ -52,19 +55,21 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                           10 -
                           BoardStyle.spacing * 2 -
                           BoardStyle.frameWidth * 4 -
+                          BoardStyle.statusHeight -
                           _minimalistHeadingHeight(
                             context,
                             words,
-                            headingWidth - suitWidth - 12,
+                            headingWidth - moveBadgeWidth - 12,
                           ),
                     );
               final width = widthFor(availableHeight);
-              final panelHeight = panelHeightFor(width);
+              final panelHeight =
+                  (width - BoardStyle.frameWidth * 2) / sceneRatio;
               final heading = _minimalistHeading(
                 strings,
                 words,
                 wide: wide,
-                suitWidth: suitWidth,
+                moveBadgeWidth: moveBadgeWidth,
               );
               final boardWidth = math.min(
                 width - BoardStyle.frameWidth * 2,
@@ -138,7 +143,6 @@ extension _MinimalistPuzzle on _PuzzlePageState {
 
   Widget _minimalistNavigation(AppLocalizations strings, EdgeInsets sides) {
     final link = _visibleLink;
-    final showDeck = _turn == null && _deal.leapAvailable;
     final trailingInset = Directionality.of(context) == TextDirection.ltr
         ? sides.right
         : sides.left;
@@ -147,7 +151,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
       children: [
         PositionedDirectional(
           start: 0,
-          end: trailingInset + kMinInteractiveDimension * (showDeck ? 2 : 1),
+          end: trailingInset + kMinInteractiveDimension,
           child: const Divider(
             key: Key('fool-header-rule'),
             height: 1,
@@ -232,29 +236,6 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                             ),
                           ),
                         ),
-                      if (showDeck)
-                        PowerDeck(
-                          key: const Key('open-power-deck'),
-                          label: strings.powerDeck,
-                          powers: [
-                            DeckPower(
-                              key: const Key('arm-leap'),
-                              command: strings.leapPower,
-                              symbol: const LeapSymbol(),
-                              card: TarotCardFace(
-                                key: const Key('deck-fool-card'),
-                                title: strings.foolChapter,
-                                illustration: SvgPicture.asset(
-                                  AppAssets.foolCard,
-                                  fit: BoxFit.cover,
-                                  excludeFromSemantics: true,
-                                ),
-                              ),
-                              selected: _leapArmed,
-                              onSelected: _toggleLeap,
-                            ),
-                          ],
-                        ),
                     ],
                   ),
                 ),
@@ -301,7 +282,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
     AppLocalizations strings,
     ({String title, String objective}) words, {
     required bool wide,
-    required double suitWidth,
+    required double moveBadgeWidth,
   }) {
     return Row(
       children: [
@@ -320,8 +301,8 @@ extension _MinimalistPuzzle on _PuzzlePageState {
         ),
         const SizedBox(width: 12),
         SizedBox(
-          width: suitWidth,
-          child: Center(child: _minimalistMoves(strings, suitWidth)),
+          width: moveBadgeWidth,
+          child: Center(child: _minimalistMoves(strings, moveBadgeWidth)),
         ),
       ],
     );
@@ -373,25 +354,37 @@ extension _MinimalistPuzzle on _PuzzlePageState {
     child: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Row(
-          children: [
-            Expanded(child: _minimalistFrame(_scene(boardWidth, sceneHeight))),
-            const SizedBox(width: BoardStyle.spacing),
-            _minimalistSuitPanel(strings, sceneHeight),
-          ],
-        ),
+        _minimalistFrame(_scene(width, sceneHeight)),
         const SizedBox(height: BoardStyle.spacing),
         _minimalistFrame(
-          _boardSurface(strings, boardWidth, showResult: showResult),
+          ColoredBox(
+            color: parchment,
+            child: SizedBox(
+              width: boardWidth,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  DecoratedBox(
+                    decoration: const BoxDecoration(
+                      border: Border(
+                        bottom: BorderSide(
+                          color: ink,
+                          width: BoardStyle.frameWidth,
+                        ),
+                      ),
+                    ),
+                    position: DecorationPosition.foreground,
+                    child: _statusRail(strings, showMoves: false),
+                  ),
+                  _boardSurface(strings, boardWidth, showResult: showResult),
+                ],
+              ),
+            ),
+          ),
         ),
       ],
     ),
   );
-
-  Widget _minimalistSuitPanel(AppLocalizations strings, double size) =>
-      _minimalistFrame(
-        ColoredBox(color: parchment, child: _suitPanel(strings, size)),
-      );
 
   Widget _minimalistTargetValue(
     AppLocalizations strings,

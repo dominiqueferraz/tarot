@@ -2152,6 +2152,43 @@ class SuitPainter extends CustomPainter {
       artwork != oldDelegate.artwork || !setEquals(suits, oldDelegate.suits);
 }
 
+class ScoringSuitPainter extends CustomPainter {
+  const ScoringSuitPainter(this.artwork, this.suit);
+
+  final Artwork artwork;
+  final Suit suit;
+
+  Rect get _bounds => switch ((artwork.isMinimalist, suit)) {
+    (false, Suit.wand) => const Rect.fromLTRB(-18, -25.4, 24.5, 25.4),
+    (false, Suit.cup) => const Rect.fromLTRB(-21.4, -13.25, 21.4, 25),
+    (false, Suit.sword) => const Rect.fromLTRB(-17, -26.6, 16.1, 26.1),
+    (false, Suit.coin) => const Rect.fromLTRB(-20.9, -20.75, 20.9, 22.5),
+    (true, Suit.wand) => const Rect.fromLTRB(-17.25, -25.1, 28, 25.1),
+    (true, Suit.cup) => const Rect.fromLTRB(-23, -12, 23, 24),
+    (true, Suit.sword) => const Rect.fromLTRB(-17.25, -26.6, 15.6, 25.9),
+    (true, Suit.coin) => const Rect.fromLTRB(-20, -20, 20, 20),
+  };
+
+  double _scaleFor(double height) => height * .8 / _bounds.longestSide;
+
+  double widthFor(double height) => _bounds.width * _scaleFor(height);
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = _scaleFor(size.height);
+    artwork.paint(
+      canvas,
+      _suitArt(suit),
+      origin: size.center(Offset.zero) - _bounds.center * scale,
+      scale: scale,
+    );
+  }
+
+  @override
+  bool shouldRepaint(ScoringSuitPainter oldDelegate) =>
+      artwork != oldDelegate.artwork || suit != oldDelegate.suit;
+}
+
 void _paintFixture(
   Canvas canvas,
   Artwork artwork,

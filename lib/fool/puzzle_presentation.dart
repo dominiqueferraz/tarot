@@ -1,12 +1,10 @@
 import 'dart:math' as math;
-import 'dart:ui' show ClipOp;
 
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
-import '../illustrated_chrome.dart';
+import '../design_tokens.dart';
 import '../l10n/generated/app_localizations.dart';
-import '../visuals.dart';
 import 'puzzle_definition.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
@@ -156,6 +154,7 @@ class ScoringSuits extends StatelessWidget {
     required this.suits,
     required this.strings,
     required this.size,
+    this.maxWidth = double.infinity,
     super.key,
   });
 
@@ -163,98 +162,41 @@ class ScoringSuits extends StatelessWidget {
   final Set<Suit> suits;
   final AppLocalizations strings;
   final double size;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
-    final mixed = suits.length > 1;
-    final radius = mixed ? size * .32 : 0.0;
-    final symbolSize = size * (mixed ? .35 : .82);
-    final positions = suitOffsets(suits.length, radius, start: -math.pi / 2);
-
-    return SizedBox.square(
+    final painters = [
+      for (final suit in suits) ScoringSuitPainter(artwork, suit),
+    ];
+    final gaps = math.max(0, painters.length - 1);
+    final spacing = math.min(12.0, maxWidth / (2 * math.max(1, gaps)));
+    final naturalWidth = painters.fold(
+      0.0,
+      (width, painter) => width + painter.widthFor(size),
+    );
+    final availableWidth = maxWidth - gaps * spacing;
+    final height =
+        size * math.min(1.0, availableWidth / math.max(naturalWidth, 1));
+    return Row(
       key: const Key('fool-suit-panel'),
-      dimension: size,
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          if (mixed)
-            CustomPaint(
-              key: const Key('puzzle-suit-ring'),
-              size: Size.square(radius * 2),
-              painter: _SuitConnector(positions, symbolSize),
+      mainAxisSize: MainAxisSize.min,
+      spacing: spacing,
+      children: [
+        for (final painter in painters)
+          Semantics(
+            key: Key('puzzle-suit-${painter.suit.name}'),
+            label: suitName(strings, painter.suit),
+            image: true,
+            child: CustomPaint(
+              size: Size(painter.widthFor(height), height),
+              painter: painter,
             ),
-          for (final (index, suit) in suits.indexed)
-            Transform.translate(
-              offset: positions[index],
-              child: Semantics(
-                key: Key('puzzle-suit-${suit.name}'),
-                label: suitName(strings, suit),
-                image: true,
-                child: CustomPaint(
-                  size: Size.square(symbolSize),
-                  painter: SuitPainter(artwork, {suit}),
-                ),
-              ),
-            ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }
-
-class _SuitConnector extends CustomPainter {
-  const _SuitConnector(this.positions, this.symbolSize);
-
-  final List<Offset> positions;
-  final double symbolSize;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    canvas.save();
-    for (final position in positions) {
-      canvas.clipRect(
-        Rect.fromCenter(
-          center: center + position,
-          width: symbolSize,
-          height: symbolSize,
-        ).inflate(1),
-        clipOp: ClipOp.difference,
-      );
-    }
-    canvas.drawCircle(
-      center,
-      size.width / 2,
-      Paint()
-        ..color = mutedInk
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.25,
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_SuitConnector oldDelegate) =>
-      symbolSize != oldDelegate.symbolSize ||
-      positions.length != oldDelegate.positions.length;
-}
-
-StoryLandscape puzzleLandscape(PuzzleScene scene) => switch (scene) {
-  PuzzleScene.ridge => StoryLandscape.ridge,
-  PuzzleScene.quay => StoryLandscape.quay,
-  PuzzleScene.mill => StoryLandscape.mill,
-  PuzzleScene.dock => StoryLandscape.dock,
-  PuzzleScene.market => StoryLandscape.ferry,
-  PuzzleScene.breadStall => StoryLandscape.market,
-  PuzzleScene.sluice => StoryLandscape.sluice,
-  PuzzleScene.lampPath => StoryLandscape.hillPassage,
-  PuzzleScene.fishingLanding => StoryLandscape.fishingLanding,
-  PuzzleScene.nightFishing => StoryLandscape.nightFishing,
-  PuzzleScene.brokenRoad => StoryLandscape.brokenRoad,
-  PuzzleScene.drawbridge => StoryLandscape.drawbridge,
-  PuzzleScene.landingLight => StoryLandscape.landingLight,
-  PuzzleScene.acrossTheWeir => StoryLandscape.acrossTheWeir,
-};
 
 class PuzzleIllustration extends StatelessWidget {
   const PuzzleIllustration({
@@ -264,6 +206,7 @@ class PuzzleIllustration extends StatelessWidget {
     this.motion = 0,
     this.lanternTravel = 0,
     this.markerPosition,
+    this.sceneFrame,
     super.key,
   });
 
@@ -273,6 +216,7 @@ class PuzzleIllustration extends StatelessWidget {
   final double motion;
   final double lanternTravel;
   final Offset? markerPosition;
+  final Rect? sceneFrame;
 
   @override
   Widget build(BuildContext context) {
@@ -299,86 +243,122 @@ class PuzzleIllustration extends StatelessWidget {
             puzzle.size.rowOf(markerStart).toDouble(),
           );
 
+    final frame = sceneFrame;
+    final sceneArtwork = frame == null
+        ? artwork
+        : artwork.withFoolScale((frame.width / 300).clamp(1.0, 1.4));
+    final painter = switch (puzzle.scene) {
+      PuzzleScene.ridge => RidgePainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.marker),
+        walk: motion,
+      ),
+      PuzzleScene.quay => QuayPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+      ),
+      PuzzleScene.mill => MillPainter(
+        artwork: sceneArtwork,
+        water: progressOf(TargetKind.inlet),
+        motion: motion,
+      ),
+      PuzzleScene.dock => DockPainter(
+        artwork: sceneArtwork,
+        bow: progressOf(TargetKind.cord, label: TargetLabel.bowCord),
+        stern: progressOf(TargetKind.cord, label: TargetLabel.sternCord),
+        motion: motion,
+      ),
+      PuzzleScene.market => MarketPainter(
+        artwork: sceneArtwork,
+        targets: targets,
+        motion: motion,
+      ),
+      PuzzleScene.breadStall => BreadStallPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+        water: progressOf(TargetKind.inlet),
+        payment: progressOf(TargetKind.pan),
+        motion: motion,
+      ),
+      PuzzleScene.sluice => SluicePainter(
+        artwork: sceneArtwork,
+        west: progressOf(TargetKind.inlet, label: TargetLabel.westFloat),
+        east: progressOf(TargetKind.inlet, label: TargetLabel.eastFloat),
+        motion: motion,
+      ),
+      PuzzleScene.lampPath => LampPathPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+        walk: motion,
+      ),
+      PuzzleScene.fishingLanding => FishingLandingPainter(
+        artwork: sceneArtwork,
+        water: progressOf(TargetKind.inlet),
+        walk: motion,
+      ),
+      PuzzleScene.nightFishing => NightFishingPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+        cut: progressOf(TargetKind.cord),
+        sail: motion,
+      ),
+      PuzzleScene.drawbridge => DrawbridgePainter(
+        artwork: sceneArtwork,
+        water: progressOf(TargetKind.inlet),
+        motion: motion,
+      ),
+      PuzzleScene.landingLight => LandingLightPainter(
+        artwork: sceneArtwork,
+        light: progressOf(TargetKind.lantern),
+        travel: lanternTravel,
+        walk: motion,
+      ),
+      PuzzleScene.acrossTheWeir => WeirPainter(
+        artwork: sceneArtwork,
+        cut: progressOf(TargetKind.cord),
+        water: progressOf(TargetKind.barrel),
+        barrelPosition: markerPosition ?? initialMarkerPosition,
+        settle: motion,
+      ),
+      PuzzleScene.brokenRoad => BrokenRoadPainter(
+        artwork: sceneArtwork,
+        rung: progressOf(TargetKind.bell) >= 1,
+        motion: motion,
+      ),
+    };
     return CustomPaint(
-      painter: switch (puzzle.scene) {
-        PuzzleScene.ridge => RidgePainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.marker),
-          walk: motion,
-        ),
-        PuzzleScene.quay => QuayPainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.lantern),
-        ),
-        PuzzleScene.mill => MillPainter(
-          artwork: artwork,
-          water: progressOf(TargetKind.inlet),
-          motion: motion,
-        ),
-        PuzzleScene.dock => DockPainter(
-          artwork: artwork,
-          bow: progressOf(TargetKind.cord, label: TargetLabel.bowCord),
-          stern: progressOf(TargetKind.cord, label: TargetLabel.sternCord),
-          motion: motion,
-        ),
-        PuzzleScene.market => MarketPainter(
-          artwork: artwork,
-          targets: targets,
-          motion: motion,
-        ),
-        PuzzleScene.breadStall => BreadStallPainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.lantern),
-          water: progressOf(TargetKind.inlet),
-          payment: progressOf(TargetKind.pan),
-          motion: motion,
-        ),
-        PuzzleScene.sluice => SluicePainter(
-          artwork: artwork,
-          west: progressOf(TargetKind.inlet, label: TargetLabel.westFloat),
-          east: progressOf(TargetKind.inlet, label: TargetLabel.eastFloat),
-          motion: motion,
-        ),
-        PuzzleScene.lampPath => LampPathPainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.lantern),
-          walk: motion,
-        ),
-        PuzzleScene.fishingLanding => FishingLandingPainter(
-          artwork: artwork,
-          water: progressOf(TargetKind.inlet),
-          walk: motion,
-        ),
-        PuzzleScene.nightFishing => NightFishingPainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.lantern),
-          cut: progressOf(TargetKind.cord),
-          sail: motion,
-        ),
-        PuzzleScene.drawbridge => DrawbridgePainter(
-          artwork: artwork,
-          water: progressOf(TargetKind.inlet),
-          motion: motion,
-        ),
-        PuzzleScene.landingLight => LandingLightPainter(
-          artwork: artwork,
-          light: progressOf(TargetKind.lantern),
-          travel: lanternTravel,
-          walk: motion,
-        ),
-        PuzzleScene.acrossTheWeir => WeirPainter(
-          artwork: artwork,
-          cut: progressOf(TargetKind.cord),
-          water: progressOf(TargetKind.barrel),
-          barrelPosition: markerPosition ?? initialMarkerPosition,
-          settle: motion,
-        ),
-        PuzzleScene.brokenRoad => BrokenRoadPainter(
-          artwork: artwork,
-          rung: progressOf(TargetKind.bell) >= 1,
-          motion: motion,
-        ),
-      },
+      painter: frame == null ? painter : _FramedScenePainter(painter, frame),
     );
   }
+}
+
+class _FramedScenePainter extends CustomPainter {
+  const _FramedScenePainter(this.painter, this.frame);
+
+  final CustomPainter painter;
+  final Rect frame;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final scale = math.min(
+      size.width / frame.width,
+      size.height / frame.height,
+    );
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
+    canvas.translate(
+      (size.width - frame.width * scale) / 2 - frame.left * scale,
+      (size.height - frame.height * scale) * .82 - frame.top * scale,
+    );
+    canvas.scale(scale);
+    canvas.clipRect(frame);
+    painter.paint(canvas, const Size(SceneLayout.width, SceneLayout.height));
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_FramedScenePainter oldDelegate) =>
+      oldDelegate.frame != frame ||
+      oldDelegate.painter.runtimeType != painter.runtimeType ||
+      painter.shouldRepaint(oldDelegate.painter);
 }

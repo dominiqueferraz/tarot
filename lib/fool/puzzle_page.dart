@@ -19,6 +19,7 @@ import '../visuals.dart';
 import 'fool_fragments.dart';
 import 'guide_hint.dart';
 import 'help_progress.dart';
+import 'painted_puzzle_scene.dart';
 import 'power_deck.dart';
 import 'puzzle_deal.dart';
 import 'puzzle_help.dart';
@@ -75,6 +76,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   bool _leapArmed = false;
   bool _rewardPresented = false;
   Timer? _rejectTimer;
+  final _artAnchor = GlobalKey();
+  final _trayAnchor = GlobalKey();
+  late final _sceneFrames = Listenable.merge([_sceneMotion, _fallMotion]);
 
   late final _guideMotion = AnimationController(vsync: this);
   late final _fallMotion =
@@ -162,6 +166,27 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     return (before + (after - before) * progress) /
         _puzzle.targets[cell]!.quota;
   }
+
+  double _paintedPulse(int cell) {
+    if (_reducedMotion) return 0;
+    if (_sceneMotion.isAnimating) {
+      return math.sin(math.pi * _sceneMotion.value) * .75;
+    }
+    if (_turn == null || _deal.progressAt(cell) <= _displayProgress(cell)) {
+      return 0;
+    }
+    const arrival = Interval(BoardMotion.releaseFraction, 1);
+    return math.sin(math.pi * arrival.transform(_fallMotion.value));
+  }
+
+  Map<TargetLabel, PaintedTargetFeedback> _paintedFeedback() => {
+    for (final MapEntry(key: cell, value: target) in _puzzle.targets.entries)
+      target.label: (
+        kind: target.kind,
+        progress: _sceneProgress(cell),
+        pulse: _paintedPulse(cell),
+      ),
+  };
 
   Stroke? get _currentGuide =>
       _deal.demonstration ??
@@ -517,15 +542,17 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final words = puzzleWords(strings, _puzzle.textKey);
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
     final trailingBleed = StoryEdgeControl.insetOf(context, leading: false);
+    final screen = MediaQuery.sizeOf(context);
+    final composition = GameplayComposition.forScene(_puzzle.scene);
     final page = widget.artwork.isMinimalist
         ? _minimalistPuzzle(strings)
         : Scaffold(
-            body: IllustratedWorld(
-              landscape: puzzleLandscape(_puzzle.scene),
-              alignment:
-                  MediaQuery.orientationOf(context) == Orientation.landscape
-                  ? const Alignment(0, -.28)
-                  : Alignment.topCenter,
+            body: GameplayPainting(
+              scene: _puzzle.scene,
+              artAnchor: _artAnchor,
+              trayAnchor: _trayAnchor,
+              feedback: _paintedFeedback,
+              animation: _sceneFrames,
               child: SafeArea(
                 minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
                 child: LayoutBuilder(
@@ -587,49 +614,93 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                       BoardStyle.spacing -
                                       2 * inset,
                                 );
-                                final minScene = math.min(43.0, vertical * .2);
+                                final portraitWidth =
+                                    BoardStyle.portraitGridWidth(
+                                      viewport.maxHeight,
+                                    );
+                                final double sceneReserve;
+                                if (wide) {
+                                  sceneReserve = 0;
+                                } else if (vertical <
+                                    viewport.maxHeight * .52) {
+                                  sceneReserve = math.min(
+                                    composition.sceneHeightFor(screen.width) +
+                                        8,
+                                    vertical * .52,
+                                  );
+                                } else {
+                                  sceneReserve = vertical * .20;
+                                }
                                 final boardWidth = math.max(
                                   1.0,
                                   math.min(
                                     math.min(width, BoardStyle.maxWidth) -
                                         2 * inset,
-                                    (vertical - minScene) * _size.aspectRatio,
+                                    math.min(
+                                      wide ? double.infinity : portraitWidth,
+                                      (vertical - sceneReserve) *
+                                          _size.aspectRatio,
+                                    ),
                                   ),
                                 );
                                 final boardHeight =
                                     boardWidth / _size.aspectRatio;
-                                final sceneHeight = math.min(
-                                  vertical - boardHeight,
-                                  math.max(
-                                    minScene,
-                                    boardWidth * (wide ? .28 : .43),
-                                  ),
+                                final leftPaneWidth =
+                                    (screen.width +
+                                        BoardStyle.sidebarWidth -
+                                        boardWidth -
+                                        2 * inset) /
+                                    2;
+                                final sideSceneHeight = math.min(
+                                  composition.sceneHeightFor(
+                                        math.max(
+                                          leftPaneWidth,
+                                          screen.height *
+                                              GameplayComposition
+                                                  .imageAspectRatio,
+                                        ),
+                                      ) +
+                                      8,
+                                  box.maxHeight * .58,
                                 );
+                                final sceneHeight = vertical - boardHeight;
                                 final resultOnBoard =
-                                    boardHeight >= BoardStyle.resultMinHeight;
+                                    boardHeight >= BoardStyle.resultMinHeight &&
+                                    boardWidth >= BoardStyle.sidebarWidth;
                                 final board = _tableau(
                                   strings,
-                                  math.max(1.0, sceneHeight),
+                                  wide ? null : math.max(1.0, sceneHeight),
                                   boardWidth,
                                   showResult: _showResult && resultOnBoard,
                                 );
                                 final content = Align(
                                   alignment: wide
                                       ? Alignment.center
-                                      : const Alignment(0, -.30),
+                                      : Alignment.topCenter,
                                   child: wide
                                       ? Row(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             SizedBox(
                                               width: BoardStyle.sidebarWidth,
-                                              child: FittedBox(
-                                                fit: BoxFit.scaleDown,
-                                                child: SizedBox(
-                                                  width:
-                                                      BoardStyle.sidebarWidth,
-                                                  child: heading,
-                                                ),
+                                              child: Column(
+                                                mainAxisSize: MainAxisSize.min,
+                                                children: [
+                                                  Flexible(
+                                                    child: FittedBox(
+                                                      fit: BoxFit.scaleDown,
+                                                      child: SizedBox(
+                                                        width: BoardStyle
+                                                            .sidebarWidth,
+                                                        child: heading,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  _scene(
+                                                    BoardStyle.sidebarWidth,
+                                                    sideSceneHeight,
+                                                  ),
+                                                ],
                                               ),
                                             ),
                                             const SizedBox(
@@ -748,12 +819,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     required double trailingBleed,
   }) {
     final link = _visibleLink;
-    final showDeck = _turn == null && _deal.leapAvailable;
     final status = ConstrainedBox(
-      constraints: BoxConstraints(
-        minHeight: _puzzle.leapFinish == null ? 24 : BoardStyle.controlSize,
+      constraints: const BoxConstraints(
+        minHeight: BoardStyle.headingStatusHeight,
       ),
-      child: _headerStatus(strings, link, showDeck),
+      child: _headerStatus(strings, link),
     );
     final back = StoryEdgeControl(
       leading: true,
@@ -808,11 +878,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _headerStatus(
-    AppLocalizations strings,
-    TargetLink? link,
-    bool showDeck,
-  ) => Align(
+  Widget _headerStatus(AppLocalizations strings, TargetLink? link) => Align(
     alignment: AlignmentDirectional.centerEnd,
     child: Wrap(
       alignment: WrapAlignment.end,
@@ -856,25 +922,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
               ),
             ),
           ),
-        if (showDeck)
-          PowerDeck(
-            key: const Key('open-power-deck'),
-            label: strings.powerDeck,
-            powers: [
-              DeckPower(
-                key: const Key('arm-leap'),
-                command: strings.leapPower,
-                symbol: const LeapSymbol(),
-                card: TarotCardFace(
-                  key: const Key('deck-fool-card'),
-                  title: strings.foolChapter,
-                  illustration: const DisplayCardArt(card: DisplayCard.fool),
-                ),
-                selected: _leapArmed,
-                onSelected: _toggleLeap,
-              ),
-            ],
-          ),
       ],
     ),
   );
@@ -891,81 +938,118 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     ),
   );
 
-  Widget _statusRail(AppLocalizations strings) {
-    final single = _puzzle.targets.length == 1
-        ? _puzzle.targets.entries.single
-        : null;
+  Widget _powerDeck(AppLocalizations strings) => PowerDeck(
+    key: const Key('open-power-deck'),
+    label: strings.powerDeck,
+    powers: [
+      DeckPower(
+        key: const Key('arm-leap'),
+        command: strings.leapPower,
+        symbol: const LeapSymbol(),
+        card: TarotCardFace(
+          key: const Key('deck-fool-card'),
+          title: strings.foolChapter,
+          illustration: widget.artwork.isMinimalist
+              ? SvgPicture.asset(
+                  AppAssets.foolCard,
+                  fit: BoxFit.cover,
+                  excludeFromSemantics: true,
+                )
+              : const DisplayCardArt(card: DisplayCard.fool),
+        ),
+        selected: _leapArmed,
+        onSelected: _toggleLeap,
+      ),
+    ],
+  );
+
+  Widget _statusRail(AppLocalizations strings, {bool showMoves = true}) {
+    final showDeck = _turn == null && _deal.leapAvailable;
+    const height = BoardStyle.statusHeight;
+    const moveGap = 6.0;
     return SizedBox(
-      height: BoardStyle.statusHeight,
-      child: Row(
-        children: [
-          _suitPanel(strings, BoardStyle.statusHeight),
-          if (single != null)
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                alignment: AlignmentDirectional.centerStart,
-                child: ExcludeSemantics(
-                  child: Text(
-                    strings.targetProgress(
-                      _displayProgress(single.key),
-                      single.value.quota,
+      height: height,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 4),
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            final width = constraints.maxWidth;
+            final movesWidth = showMoves ? math.min(width * .4, 112.0) : 0.0;
+            final deckWidth = showDeck ? height : 0.0;
+            final suitsWidth = math.max(
+              0.0,
+              width - movesWidth - deckWidth - (showMoves ? moveGap : 0),
+            );
+            return Row(
+              children: [
+                ScoringSuits(
+                  artwork: widget.artwork,
+                  suits: _puzzle.scoringSuits,
+                  strings: strings,
+                  size: 26,
+                  maxWidth: suitsWidth,
+                ),
+                if (showDeck)
+                  SizedBox.square(
+                    dimension: height,
+                    child: _powerDeck(strings),
+                  ),
+                if (showMoves) ...[
+                  const SizedBox(width: moveGap),
+                  Expanded(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: AlignmentDirectional.centerEnd,
+                      child: Semantics(
+                        label: strings.movesRemaining(_deal.movesLeft),
+                        excludeSemantics: true,
+                        child: Text(
+                          strings.moveLimit(_deal.movesLeft),
+                          key: const Key('board-moves'),
+                          style: boardValueType(
+                            19,
+                            color: _deal.movesLeft < 5 ? rust : ink,
+                          ),
+                        ),
+                      ),
                     ),
-                    key: const Key('board-goal-progress'),
-                    style: boardValueType(20),
                   ),
-                ),
-              ),
-            )
-          else
-            const Spacer(),
-          const SizedBox(width: 6),
-          Expanded(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: AlignmentDirectional.centerEnd,
-              child: Semantics(
-                label: strings.movesRemaining(_deal.movesLeft),
-                excludeSemantics: true,
-                child: Text(
-                  strings.moveLimit(_deal.movesLeft),
-                  key: const Key('board-moves'),
-                  style: boardValueType(
-                    19,
-                    color: _deal.movesLeft < 5 ? rust : ink,
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(width: 4),
-        ],
+                ],
+              ],
+            );
+          },
+        ),
       ),
     );
   }
 
   Widget _tableau(
     AppLocalizations strings,
-    double sceneHeight,
+    double? sceneHeight,
     double boardWidth, {
     required bool showResult,
   }) {
-    final scene = _scene(boardWidth, sceneHeight);
     return SizedBox(
       width: boardWidth + 2 * BoardStyle.trayInset,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          scene,
-          const SizedBox(height: BoardStyle.spacing),
+          if (sceneHeight != null) ...[
+            _scene(boardWidth, sceneHeight),
+            const SizedBox(height: BoardStyle.spacing),
+          ],
           StoryPaper(
-            padding: const EdgeInsets.all(BoardStyle.trayInset),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                _statusRail(strings),
-                _boardSurface(strings, boardWidth, showResult: showResult),
-              ],
+            key: const Key('puzzle-board-tray'),
+            child: Padding(
+              key: _trayAnchor,
+              padding: const EdgeInsets.all(BoardStyle.trayInset),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _statusRail(strings),
+                  _boardSurface(strings, boardWidth, showResult: showResult),
+                ],
+              ),
             ),
           ),
         ],
@@ -988,19 +1072,22 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       }),
       width: width,
       height: sceneHeight,
-      child: AnimatedBuilder(
-        animation: Listenable.merge([_sceneMotion, _fallMotion]),
-        builder: (context, child) => PuzzleIllustration(
-          artwork: widget.artwork,
-          puzzle: _puzzle,
-          progress: {
-            for (final cell in _puzzle.targets.keys) cell: _sceneProgress(cell),
-          },
-          motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
-          lanternTravel: _lanternTravel,
-          markerPosition: _markerPosition,
-        ),
-      ),
+      child: widget.artwork.isMinimalist
+          ? AnimatedBuilder(
+              animation: _sceneFrames,
+              builder: (context, child) => PuzzleIllustration(
+                artwork: widget.artwork,
+                puzzle: _puzzle,
+                progress: {
+                  for (final cell in _puzzle.targets.keys)
+                    cell: _sceneProgress(cell),
+                },
+                motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
+                lanternTravel: _lanternTravel,
+                markerPosition: _markerPosition,
+              ),
+            )
+          : SizedBox.expand(key: _artAnchor),
     );
   }
 
@@ -1126,13 +1213,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       ),
     );
   }
-
-  Widget _suitPanel(AppLocalizations strings, double size) => ScoringSuits(
-    artwork: widget.artwork,
-    suits: _puzzle.scoringSuits,
-    strings: strings,
-    size: size,
-  );
 
   Widget _targetValue(
     AppLocalizations strings,

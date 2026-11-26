@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
+import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_presentation.dart';
 import '../fool/tableau_art.dart';
@@ -43,11 +44,11 @@ class PhasePreview extends StatelessWidget {
         current: true,
       ),
       illustratedHeader: (controls) =>
-          _PreviewArt(artwork: artwork, puzzle: puzzle, controls: controls),
+          _PreviewArt(scene: puzzle.scene, controls: controls),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 12,
+        spacing: 10,
         children: [
           if (minimalist)
             _MinimalistPreviewArt(artwork: artwork, puzzle: puzzle),
@@ -92,7 +93,7 @@ class _PhaseTargets extends StatelessWidget {
     return LayoutBuilder(
       builder: (context, box) {
         final width = ((box.maxWidth - gap * (columns - 1)) / columns)
-            .clamp(64.0, 94.0)
+            .clamp(64.0, 112.0)
             .toDouble();
         return Wrap(
           alignment: WrapAlignment.center,
@@ -117,7 +118,7 @@ class _PhaseTargets extends StatelessWidget {
                         width: double.infinity,
                         padding: const EdgeInsets.symmetric(
                           horizontal: 5,
-                          vertical: 4,
+                          vertical: 5,
                         ),
                         decoration: BoxDecoration(
                           color: parchment,
@@ -129,7 +130,7 @@ class _PhaseTargets extends StatelessWidget {
                           child: Row(
                             children: [
                               SizedBox.square(
-                                dimension: 28,
+                                dimension: 34,
                                 child: CustomPaint(
                                   painter: SuitPainter(artwork, {target.suit}),
                                 ),
@@ -138,8 +139,8 @@ class _PhaseTargets extends StatelessWidget {
                               Text(
                                 numbers.formatDecimal(target.quota),
                                 style: artwork.isMinimalist
-                                    ? displayType(25)
-                                    : boardValueType(25),
+                                    ? displayType(30)
+                                    : boardValueType(30),
                               ),
                             ],
                           ),
@@ -149,10 +150,7 @@ class _PhaseTargets extends StatelessWidget {
                       Text(
                         targetName(strings, target.label),
                         textAlign: TextAlign.center,
-                        style: labelType.copyWith(
-                          fontSize: 12,
-                          color: mutedInk,
-                        ),
+                        style: labelType.copyWith(fontSize: 14),
                       ),
                     ],
                   ),
@@ -250,40 +248,23 @@ class _PreviewReadout extends StatelessWidget {
 }
 
 class _PreviewArt extends StatelessWidget {
-  const _PreviewArt({
-    required this.artwork,
-    required this.puzzle,
-    required this.controls,
-  });
+  const _PreviewArt({required this.scene, required this.controls});
 
-  final Artwork artwork;
-  final PuzzleDefinition puzzle;
+  final PuzzleScene scene;
   final Widget controls;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(9),
-    child: IllustratedWorld(
-      key: const Key('phase-scene'),
-      landscape: puzzleLandscape(puzzle.scene),
-      alignment: const Alignment(0, -.44),
-      child: LayoutBuilder(
-        builder: (context, view) => Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(8, 7, 4, 0),
-              child: controls,
-            ),
-            SizedBox(
-              key: const Key('phase-illustration'),
-              height: view.maxWidth * .49,
-              child: PuzzleIllustration(artwork: artwork, puzzle: puzzle),
-            ),
-          ],
-        ),
+  Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 7,
+    children: [
+      controls,
+      AspectRatio(
+        key: const Key('phase-illustration'),
+        aspectRatio: PaintedPuzzleScene.aspectRatio,
+        child: PaintedPuzzleScene(key: const Key('phase-scene'), scene: scene),
       ),
-    ),
+    ],
   );
 }
 
@@ -294,26 +275,44 @@ class _MinimalistPreviewArt extends StatelessWidget {
   final PuzzleDefinition puzzle;
 
   @override
-  Widget build(BuildContext context) => Container(
-    key: const Key('phase-illustration'),
-    padding: const EdgeInsets.all(5),
-    decoration: BoxDecoration(
-      color: parchment,
-      border: Border.all(color: ink, width: BoardStyle.frameWidth),
-      boxShadow: const [BoxShadow(color: rule, offset: Offset(4, 4))],
-    ),
-    child: AspectRatio(
-      aspectRatio: 3.2,
-      child: ClipRect(
-        child: FittedBox(
-          fit: BoxFit.cover,
-          child: SizedBox(
-            width: SceneLayout.width,
-            height: SceneLayout.height,
-            child: PuzzleIllustration(artwork: artwork, puzzle: puzzle),
-          ),
+  Widget build(BuildContext context) {
+    final frame = _illustrationFrame(puzzle.scene);
+    return Container(
+      key: const Key('phase-illustration'),
+      padding: const EdgeInsets.all(5),
+      decoration: BoxDecoration(
+        color: parchment,
+        border: Border.all(color: ink, width: BoardStyle.frameWidth),
+        boxShadow: const [BoxShadow(color: rule, offset: Offset(4, 4))],
+      ),
+      child: AspectRatio(
+        aspectRatio: frame.width / frame.height,
+        child: PuzzleIllustration(
+          artwork: artwork,
+          puzzle: puzzle,
+          sceneFrame: frame,
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+Rect _illustrationFrame(PuzzleScene scene) {
+  final (left, right) = switch (scene) {
+    PuzzleScene.ridge => (101.0, 439.0),
+    PuzzleScene.quay => (110.0, 368.0),
+    PuzzleScene.mill => (76.0, 355.0),
+    PuzzleScene.dock => (123.0, 470.0),
+    PuzzleScene.market => (140.0, 448.0),
+    PuzzleScene.breadStall => (139.0, 525.0),
+    PuzzleScene.sluice => (43.0, 480.0),
+    PuzzleScene.lampPath => (101.0, 449.0),
+    PuzzleScene.fishingLanding => (90.0, 407.0),
+    PuzzleScene.nightFishing => (110.0, 467.0),
+    PuzzleScene.brokenRoad => (146.0, 511.0),
+    PuzzleScene.drawbridge => (156.0, 530.0),
+    PuzzleScene.landingLight => (84.0, 531.0),
+    PuzzleScene.acrossTheWeir => (81.0, 309.0),
+  };
+  return Rect.fromLTRB(left, 0, right, SceneLayout.height);
 }

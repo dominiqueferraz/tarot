@@ -22,7 +22,10 @@ abstract final class BoardStyle {
   static const sidebarGap = 22.0;
   static const wideBreakpoint = 580.0;
   static const trayInset = 8.0;
-  static const statusHeight = 43.0;
+  static const statusHeight = 48.0;
+  static const headingStatusHeight = 24.0;
+
+  static double portraitGridWidth(double safeHeight) => safeHeight * .42;
   static const controlSize = 56.0;
   static const tileUnits = 100.0;
   static const pieceScale = 1.20;
