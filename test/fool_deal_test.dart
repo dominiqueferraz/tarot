@@ -25,6 +25,44 @@ final drawbridge = catalog.puzzles[11];
 final landingLight = catalog.puzzles[12];
 final acrossTheWeir = catalog.puzzles[13];
 final farBank = catalog.puzzles[14];
+final sharedBerth = catalog.puzzles[15];
+const sharedBerthLeap = 'A2 A1 B1 C1 C2 E2';
+const sharedBerthReplay = [
+  ('F5 F4 E4 E3 E2', 0, 5, 0, 'F1', 'F2'),
+  (sharedBerthLeap, 0, 5, 6, 'E1', 'F1'),
+  ('E4 E3 E2', 0, 8, 6, 'E1', 'F2'),
+  ('E4 E3 E2', 0, 11, 6, 'F1', 'F2'),
+  ('B4 D4 D5 B5 B4', 7, 11, 6, 'E1', 'F1'),
+  ('E3 E2', 7, 12, 6, 'E1', 'F1'),
+];
+const _sharedBerthOuterFirst = [
+  ('F5 F4 E4 E3 E2', 0, 5, 0, 'F1', 'F2'),
+  ('E5 D5', 2, 5, 0, 'E1', 'F1'),
+  ('E4 E3 E2', 2, 8, 0, 'E1', 'F2'),
+  ('E5 E4 E3 E2', 2, 12, 0, 'F1', 'F2'),
+  (sharedBerthLeap, 2, 12, 6, 'E1', 'F1'),
+  ('C3 D3 D5 C5 C3', 6, 12, 6, 'E1', 'F2'),
+  ('B2 C2 C5 B5 B2', 7, 12, 6, 'E1', 'F2'),
+];
+const _sharedBerthRecoveryLeap = 'A2 B2 B3 C3 C2 E2';
+const _sharedBerthRecovery = [
+  ('E2 E3', 0, 0, 0, 'F1', 'F2'),
+  ('B4 D4 D5 B5 B4', 7, 0, 0, 'E1', 'F1'),
+  ('E6 F6', 7, 0, 0, 'E1', 'F2'),
+  ('F6 F5 E5 E4 E3 E2', 7, 6, 0, 'F1', 'F2'),
+  (_sharedBerthRecoveryLeap, 7, 6, 6, 'E1', 'F1'),
+  ('C5 F5 F6 C6 C5', 7, 6, 6, 'E1', 'F2'),
+  ('C4 C3 D3 E3 E2', 7, 11, 6, 'F1', 'F2'),
+  ('E2 E1', 7, 11, 6, 'E1', 'F1'),
+  ('E3 E2', 7, 12, 6, 'E1', 'F1'),
+];
+const _sharedBerthLastMoves = [
+  ('E3 E4', 6, 12, 6, 'F1', 'F2'),
+  ('E2 E3', 6, 12, 6, 'E1', 'F1'),
+  ('E3 E4', 6, 12, 6, 'E1', 'F2'),
+  ('E2 E3', 6, 12, 6, 'F1', 'F2'),
+  ('A5 B5', 7, 12, 6, 'F1', 'F2'),
+];
 const farBankLeap = 'B1 B2 D2';
 const farBankShelterSetup = [
   ('B4 C4 C6 B6 B4', 9, 0, 'E1'),
@@ -292,6 +330,7 @@ List<(String, bool)> openingReplay(PuzzleDefinition puzzle) => [
       weirLeap,
       ...weirLeapReplay.map((step) => step.$1),
     ],
+    PuzzleTextKey.sharedBerth => sharedBerthReplay.map((step) => step.$1),
     PuzzleTextKey.farBank => [
       ...farBankShelterSetup.map((step) => step.$1),
       farBankLeap,
@@ -299,7 +338,10 @@ List<(String, bool)> openingReplay(PuzzleDefinition puzzle) => [
   })
     (
       trace,
-      trace == drawbridgeLeap || trace == landingLightLeap || trace == weirLeap,
+      trace == drawbridgeLeap ||
+          trace == landingLightLeap ||
+          trace == weirLeap ||
+          trace == sharedBerthLeap,
     ),
 ];
 
@@ -664,7 +706,7 @@ void main() {
               reference.skippedCell,
               reason: reason,
             );
-            expect(deal.markerCell, original.markerCell, reason: reason);
+            expect(deal.markerCells, original.markerCells, reason: reason);
             expect(
               deal.link?.movesLeft,
               original.link?.movesLeft,
@@ -851,21 +893,33 @@ void main() {
     for (final puzzle in catalog.puzzles) {
       final deal = PuzzleDeal(puzzle);
       final size = puzzle.size;
-      final replay = <List<int>>[];
+      final replay = <(List<int>, bool)>[];
       if (puzzle == farBank) {
         for (final (trace, _, _, _) in [
           ...farBankShelterSetup.take(4),
           ..._farBankLoss,
         ]) {
           final path = cells(trace, size: size);
-          replay.add(path);
+          replay.add((path, false));
           expect(deal.play(path), isNotNull, reason: trace);
+        }
+      }
+      if (puzzle == sharedBerth) {
+        for (final trace in [
+          ..._sharedBerthOuterFirst.take(6).map((step) => step.$1),
+          ..._sharedBerthLastMoves.take(4).map((step) => step.$1),
+          'A1 B1',
+        ]) {
+          final path = cells(trace, size: size);
+          final leap = trace == sharedBerthLeap;
+          replay.add((path, leap));
+          expect(deal.play(path, leap: leap), isNotNull, reason: trace);
         }
       }
       while (!deal.finished) {
         final guide = deal.guide;
         if (guide != null) {
-          replay.add(guide.path);
+          replay.add((guide.path, false));
           expect(deal.play(guide.path), isNotNull, reason: puzzle.id);
           continue;
         }
@@ -880,16 +934,16 @@ void main() {
           reason: '${puzzle.id} at move ${deal.moves}',
         );
         strokes.sort((a, b) => a.totalGain.compareTo(b.totalGain));
-        replay.add(strokes.first.path);
+        replay.add((strokes.first.path, false));
         expect(deal.play(strokes.first.path), isNotNull, reason: puzzle.id);
       }
       expect(deal.lost, isTrue, reason: puzzle.id);
       expect(deal.moves, puzzle.limit, reason: puzzle.id);
       for (var i = 1; i < puzzle.openings.length; i++) {
         final variant = PuzzleDeal(puzzle, openingIndex: i);
-        for (final path in replay) {
+        for (final (path, leap) in replay) {
           expect(
-            variant.play(path),
+            variant.play(path, leap: leap),
             isNotNull,
             reason: '${puzzle.id} opening $i: ${path.map(size.cellLabel)}',
           );
@@ -1668,13 +1722,17 @@ void main() {
     expect(catalog.next(drawbridge), landingLight);
     expect(catalog.next(landingLight), acrossTheWeir);
     expect(catalog.next(acrossTheWeir), farBank);
-    expect(catalog.next(farBank), isNull);
+    expect(catalog.next(farBank), sharedBerth);
+    expect(catalog.next(sharedBerth), isNull);
     expect(catalog.progressAfter(drawbridge), '013');
     expect(catalog.progressAfter(landingLight), '014');
     expect(catalog.progressAfter(acrossTheWeir), '015');
-    expect(catalog.progressAfter(farBank), 'cleared:015');
+    expect(catalog.progressAfter(farBank), '016');
+    expect(catalog.progressAfter(sharedBerth), 'cleared:016');
     expect(catalog.unlockedIndex('cleared:014'), 14);
-    expect(catalog.unlockedIndex('cleared:015'), catalog.puzzles.length);
+    expect(catalog.unlockedIndex('cleared:015'), 15);
+    expect(catalog.unlockedIndex('016'), 15);
+    expect(catalog.unlockedIndex('cleared:016'), catalog.puzzles.length);
     expect(catalog.unlockedIndex('cleared:013'), 13);
     expect(catalog.unlockedIndex('cleared:012'), 12);
     expect(catalog.unlockedIndex('013'), 12);
@@ -1706,6 +1764,7 @@ void main() {
       12,
       13,
       14,
+      11,
     ]);
     expect(landingLight.difficulty, PuzzleDifficulty.hard);
     expect(acrossTheWeir.difficulty, PuzzleDifficulty.hard);
@@ -1726,6 +1785,7 @@ void main() {
         (5, 5),
         (6, 6),
         (7, 8),
+        (6, 6),
         (6, 6),
       ],
     );
@@ -1755,12 +1815,15 @@ void main() {
     final shelter = size.parseCell('E2');
     final jump = cells(landingLightLeap);
 
-    expect(deal.nextMarkerCell, shelter);
+    expect(
+      deal.nextMarkerCell(deal.puzzle.movingMarkers.values.single),
+      shelter,
+    );
     expect(deal.board[open], isNull);
     expect(deal.board[shelter], Suit.sword);
     expect(deal.leapHint, isNull);
     expect(deal.play(cells(landingLightOpening))!.stroke.gains, {open: 4});
-    expect(deal.markerCell, shelter);
+    expect(deal.markerCells.values.single, shelter);
     expect(deal.board[shelter], isNull);
     expect(deal.board[open], Suit.sword);
     expect(deal.leapHint?.path, jump);
@@ -1768,17 +1831,20 @@ void main() {
 
     expect(deal.play(jump, leap: true)!.stroke.gains, {open: 5});
     expect(deal.progressAt(open), 9);
-    expect(deal.markerCell, open);
+    expect(deal.markerCells.values.single, open);
     expect(deal.leapAvailable, isFalse);
     expect(deal.play(jump, leap: true), isNull);
     for (final trace in landingLightLeapReplay) {
       expect(deal.won, isFalse);
       expect(deal.play(cells(trace)), isNotNull, reason: trace);
     }
-    expect(deal.markerCell, open);
+    expect(deal.markerCells.values.single, open);
     expect(deal.progressAt(open), 17);
     expect(deal.won, isTrue);
-    expect(deal.nextMarkerCell, isNull);
+    expect(
+      deal.nextMarkerCell(deal.puzzle.movingMarkers.values.single),
+      isNull,
+    );
     expect(deal.moves, landingLight.par);
     expect(deal.stars, 3);
   });
@@ -1793,10 +1859,10 @@ void main() {
     (definition['target'] as Map<String, Object?>)['quota'] = 4;
     final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles[12];
     final deal = PuzzleDeal(puzzle);
-    final start = puzzle.movingMarker!.start;
+    final start = puzzle.movingMarkers.values.single.start;
     expect(deal.play(cells(landingLightOpening)), isNotNull);
     expect(deal.won, isTrue);
-    expect(deal.markerCell, start);
+    expect(deal.markerCells.values.single, start);
     expect(deal.moves, 1);
   });
 
@@ -1809,10 +1875,10 @@ void main() {
         .singleWhere((puzzle) => puzzle['id'] == '013');
     (definition['board'] as List<Object?>)[1] = 'OW.WSS';
     final deal = PuzzleDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[12]);
-    final drift = deal.puzzle.movingMarker! as MarkerDrift;
+    final drift = deal.puzzle.movingMarkers.values.single as MarkerDrift;
     final turn = deal.play(cells('E2 F2'))!;
     expect(turn.stroke.gains, isEmpty);
-    expect(deal.markerCell, drift.shelter);
+    expect(deal.markerCells.values.single, drift.shelter);
     expect(deal.board[drift.start], Suit.cup);
     expect(deal.board[drift.shelter], isNull);
     expect(deal.board[drift.eddy], Suit.cup);
@@ -1832,7 +1898,7 @@ void main() {
           'B1 C1',
           landingLightOpening,
         ];
-        final drift = landingLight.movingMarker! as MarkerDrift;
+        final drift = landingLight.movingMarkers.values.single as MarkerDrift;
         for (final withLeap in [false, true]) {
           final deal = PuzzleDeal(landingLight, openingIndex: openingIndex);
           final route = [
@@ -1851,10 +1917,13 @@ void main() {
               deal.play(cells(trace), leap: trace == landingLightLeap),
               isNotNull,
             );
-            if (index == 3) expect(deal.markerCell, drift.eddy);
+            if (index == 3) expect(deal.markerCells.values.single, drift.eddy);
             expect(deal.won, index == route.length - 1);
           }
-          expect(deal.markerCell, withLeap ? drift.shelter : drift.start);
+          expect(
+            deal.markerCells.values.single,
+            withLeap ? drift.shelter : drift.start,
+          );
           expect(deal.progressAt(drift.start), 17);
           expect(deal.moves, withLeap ? 8 : 11);
         }
@@ -1867,7 +1936,7 @@ void main() {
       'Leap can recover a missed opening shot at the lantern (opening $openingIndex)',
       () {
         final deal = PuzzleDeal(landingLight, openingIndex: openingIndex);
-        final start = landingLight.movingMarker!.start;
+        final start = landingLight.movingMarkers.values.single.start;
         final route = [
           'A3 A4',
           landingLightLeap,
@@ -1905,27 +1974,172 @@ void main() {
       final deal = PuzzleDeal(
         PuzzleCatalog.parse(jsonEncode(data)).puzzles[12],
       );
-      final lantern = deal.puzzle.movingMarker! as MarkerDrift;
+      final lantern = deal.puzzle.movingMarkers.values.single as MarkerDrift;
       final turn = deal.play(cells('D1 F1 F4 D4 D1'))!;
       expect(turn.stroke.isRectangle, isTrue);
       expect(turn.stroke.gains, isEmpty);
-      expect(deal.markerCell, lantern.shelter);
+      expect(deal.markerCells.values.single, lantern.shelter);
       expect(deal.progressAt(lantern.start), 0);
     },
   );
 
-  test('later boards open after Far Bank clears', () {
-    final data = jsonDecode(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ) as Map<String, Object?>;
-    final entries = (data['puzzles'] as List).cast<Map<String, Object?>>();
-    entries.add({...entries[13], 'id': '016'});
-    final extended = PuzzleCatalog.parse(jsonEncode(data));
-    expect(extended.progressAfter(extended.puzzles[13]), '015');
-    expect(extended.unlockedIndex('cleared:014'), 14);
-    expect(extended.progressAfter(extended.puzzles[14]), '016');
-    expect(extended.unlockedIndex('cleared:015'), 15);
-  });
+  final berthSize = sharedBerth.size;
+  final cord = berthSize.parseCell('C5');
+  final outer = berthSize.parseCell('E1');
+  final inner = berthSize.parseCell('F2');
+  final shared = berthSize.parseCell('F1');
+
+  void playSharedBerth(
+    PuzzleDeal deal,
+    Iterable<(String, int, int, int, String, String)> replay,
+  ) {
+    for (final (trace, cut, outerFare, innerFare, outerBerth, innerBerth)
+        in replay) {
+      final path = cells(trace);
+      final leap =
+          trace == sharedBerthLeap || trace == _sharedBerthRecoveryLeap;
+      final turn = deal.play(path, leap: leap);
+      expect(turn, isNotNull, reason: trace);
+      expect(turn!.stroke.skippedCell, leap ? berthSize.parseCell('D2') : null);
+      expect(deal.progressAt(cord), cut, reason: trace);
+      expect(deal.progressAt(outer), outerFare, reason: trace);
+      expect(deal.progressAt(inner), innerFare, reason: trace);
+      expect(deal.markerCells, {
+        outer: berthSize.parseCell(outerBerth),
+        inner: berthSize.parseCell(innerBerth),
+      }, reason: trace);
+      expect(
+        deal.board.indexed
+            .where((slot) => slot.$2 == null)
+            .map((slot) => slot.$1)
+            .toSet(),
+        {cord, ...sharedBerth.masked, ...deal.markerCells.values},
+        reason: trace,
+      );
+    }
+  }
+
+  for (final (opening, _) in sharedBerth.openings.indexed) {
+    test('Shared berth: both payment orders fit opening ${opening + 1}', () {
+      final innerFirst = PuzzleDeal(sharedBerth, openingIndex: opening);
+      playSharedBerth(innerFirst, sharedBerthReplay.take(1));
+      final leap = cells(sharedBerthLeap);
+      expect(innerFirst.inspect(leap), isNull);
+      expect(innerFirst.leapHint?.path, leap);
+      expect(innerFirst.leapHint?.gains, {inner: 6});
+      playSharedBerth(innerFirst, sharedBerthReplay.skip(1));
+      expect(innerFirst.won, isTrue);
+      expect(innerFirst.stars, 3);
+      expect(innerFirst.moves, 6);
+
+      final outerFirst = PuzzleDeal(sharedBerth, openingIndex: opening);
+      playSharedBerth(outerFirst, _sharedBerthOuterFirst);
+      expect(outerFirst.won, isTrue);
+      expect(outerFirst.stars, 3);
+      expect(outerFirst.moves, 7);
+    });
+
+    test(
+      'Shared berth: recovers from a missed fare in opening ${opening + 1}',
+      () {
+        final deal = PuzzleDeal(sharedBerth, openingIndex: opening);
+        playSharedBerth(deal, _sharedBerthRecovery);
+        expect(deal.won, isTrue);
+        expect(deal.moves, 9);
+        expect(deal.stars, 2);
+      },
+    );
+
+    test(
+      'Shared berth: cutting the cord on the last move wins opening ${opening + 1}',
+      () {
+        final winning = PuzzleDeal(sharedBerth, openingIndex: opening);
+        final losing = PuzzleDeal(sharedBerth, openingIndex: opening);
+        for (final deal in [winning, losing]) {
+          playSharedBerth(deal, _sharedBerthOuterFirst.take(6));
+          playSharedBerth(deal, _sharedBerthLastMoves.take(4));
+          expect(deal.movesLeft, 1);
+          expect(deal.finished, isFalse);
+          expect(deal.leapAvailable, isFalse);
+        }
+        playSharedBerth(winning, [_sharedBerthLastMoves.last]);
+        expect(winning.won, isTrue);
+        expect(winning.movesLeft, 0);
+        expect(winning.stars, 1);
+
+        expect(losing.play(cells('A1 B1')), isNotNull);
+        expect(losing.progressAt(cord), 6);
+        expect(losing.lost, isTrue);
+        expect(losing.play(cells(_sharedBerthLastMoves.last.$1)), isNull);
+        expect(
+          PuzzleDeal(sharedBerth, openingIndex: opening).board,
+          sharedBerth.openings[opening],
+        );
+      },
+    );
+  }
+
+  test(
+    'Shared berth: boats take fares and share the berth with the cord intact',
+    () {
+      final deal = PuzzleDeal(sharedBerth);
+      final first = deal.play(cells(sharedBerthReplay[0].$1))!;
+      expect(first.stroke.gains, {outer: 5});
+      expect(deal.progressAt(cord), 0);
+      expect(first.markerSwaps, [(target: outer, from: outer, to: shared)]);
+      final next = deal.play(cells(sharedBerthLeap), leap: true)!;
+      expect(next.stroke.gains, {inner: 6});
+      expect(deal.progressAt(cord), 0);
+      expect(next.markerSwaps, [
+        (target: outer, from: shared, to: outer),
+        (target: inner, from: inner, to: shared),
+      ]);
+      final wouldRefillAtOuterBerth = next.falls
+          .singleWhere(
+            (fall) => berthSize.cellAt(fall.column, fall.toRow) == outer,
+          )
+          .suit;
+      expect(deal.board[inner], wouldRefillAtOuterBerth);
+      final yield = deal.play(cells(sharedBerthReplay[2].$1))!;
+      expect(yield.stroke.gains, {outer: 3});
+      expect(deal.progressAt(cord), 0);
+      expect(yield.markerSwaps, [(target: inner, from: shared, to: inner)]);
+    },
+  );
+
+  test(
+    'Shared berth: no ordinary aim, rectangle or link can pay the inner boat',
+    () {
+      final checker = StrokeChecker(sharedBerth);
+      final outerCircuit = sharedBerth.movingMarkers[outer]! as MarkerCircuit;
+      final innerCircuit = sharedBerth.movingMarkers[inner]! as MarkerCircuit;
+      for (final outerCell in outerCircuit.cells) {
+        for (final innerCell in innerCircuit.cells) {
+          if (outerCell == innerCell) continue;
+          final occupied = {outerCell, innerCell};
+          final filled = List<Suit?>.generate(
+            berthSize.cellCount,
+            (cell) => sharedBerth.holdsPiece(cell, occupied) ? Suit.coin : null,
+          );
+          final aimedAt = {outerCell: outer, innerCell: inner};
+          for (var first = 0; first < filled.length; first++) {
+            for (final end in berthSize.neighbours(first)) {
+              final stroke = checker.inspect(filled, [
+                first,
+                end,
+              ], aimableMarkers: aimedAt);
+              expect(stroke?.gains.containsKey(inner), isNot(true));
+            }
+          }
+          for (final corners in checker.rectangleOutlines()) {
+            final stroke = checker.inspect(filled, [...corners, corners.first]);
+            expect(stroke?.gains.containsKey(inner), isNot(true));
+            expect(stroke?.linkedTargets.contains(inner), isNot(true));
+          }
+        }
+      }
+    },
+  );
 
   void playFarBank(
     PuzzleDeal deal,
@@ -1938,7 +2152,11 @@ void main() {
       expect(turn, isNotNull, reason: trace);
       expect(deal.progressAt(lamp), light, reason: trace);
       expect(deal.progressAt(fare), paid, reason: trace);
-      expect(deal.markerCell, deal.puzzle.size.parseCell(berth), reason: trace);
+      expect(
+        deal.markerCells.values.single,
+        deal.puzzle.size.parseCell(berth),
+        reason: trace,
+      );
     }
   }
 
@@ -1961,8 +2179,11 @@ void main() {
       final shelter = farBank.size.parseCell('E2');
       playFarBank(leap, farBankShelterSetup);
       playFarBank(wait, farBankShelterSetup);
-      expect(leap.markerCell, shelter);
-      expect(leap.nextMarkerCell, farBank.size.parseCell('F2'));
+      expect(leap.markerCells.values.single, shelter);
+      expect(
+        leap.nextMarkerCell(leap.puzzle.movingMarkers.values.single),
+        farBank.size.parseCell('F2'),
+      );
       expect(leap.leapHint?.path, cells(farBankLeap));
       expect(leap.inspect(cells(farBankLeap)), isNull);
       expect(
@@ -1970,8 +2191,11 @@ void main() {
         farBank.size.parseCell('C2'),
       );
       expect(leap.progressAt(fare), 8);
-      expect(leap.markerCell, shelter);
-      expect(leap.nextMarkerCell, isNull);
+      expect(leap.markerCells.values.single, shelter);
+      expect(
+        leap.nextMarkerCell(leap.puzzle.movingMarkers.values.single),
+        isNull,
+      );
       expect(leap.won, isTrue);
       expect(leap.moves, 9);
       expect(leap.stars, 3);
@@ -1988,7 +2212,10 @@ void main() {
 
   test('Far Bank recovers from paying before the lamp is lit', () {
     final deal = PuzzleDeal(farBank);
-    expect(deal.nextMarkerCell, isNull);
+    expect(
+      deal.nextMarkerCell(deal.puzzle.movingMarkers.values.single),
+      isNull,
+    );
     expect(deal.leapHint, isNull);
     expect(deal.inspect(cells('A1 B1 C1 D1'))?.gains, isEmpty);
     playFarBank(deal, _farBankRecovery);
@@ -2018,28 +2245,31 @@ void main() {
   });
 
   test('Across the Weir finishes at the current cell on the final pour', () {
-    final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+    final circuit = acrossTheWeir.movingMarkers.values.single as MarkerCircuit;
     final size = acrossTheWeir.size;
     List<int> route(String trace) => cells(trace, size: size);
     final deal = PuzzleDeal(acrossTheWeir);
-    expect(deal.markerCell, circuit.start);
-    expect(deal.nextMarkerCell, isNull);
+    expect(deal.markerCells.values.single, circuit.start);
+    expect(
+      deal.nextMarkerCell(deal.puzzle.movingMarkers.values.single),
+      isNull,
+    );
     expect(deal.inspect(route('D5 C5'))!.gains, isEmpty);
     expect(deal.inspect(route(weirLeap)), isNull);
     expect(deal.leapHint?.path, route(weirLeap));
     final cut = deal.play(route(weirLeap), leap: true)!;
     expect(cut.stroke.gains, {circuit.gate: 3});
-    expect(deal.markerCell, size.parseCell('C5'));
+    expect(deal.markerCells.values.single, size.parseCell('C5'));
     expect(deal.board[circuit.start], Suit.cup);
     expect(deal.leapAvailable, isFalse);
     for (final (trace, water) in weirLeapReplay) {
-      final markerBefore = deal.markerCell;
+      final markerBefore = deal.markerCells.values.single;
       expect(deal.play(route(trace)), isNotNull, reason: trace);
       expect(deal.progressAt(circuit.start), water);
       expect(deal.won, water == 23);
-      if (deal.won) expect(deal.markerCell, markerBefore);
+      if (deal.won) expect(deal.markerCells.values.single, markerBefore);
     }
-    expect(deal.markerCell, size.parseCell('D5'));
+    expect(deal.markerCells.values.single, size.parseCell('D5'));
     expect(deal.moves, acrossTheWeir.par);
   });
 
@@ -2047,7 +2277,8 @@ void main() {
     test(
       'Across the Weir has a clear without Leap on the final move (opening $openingIndex)',
       () {
-        final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+        final circuit =
+            acrossTheWeir.movingMarkers.values.single as MarkerCircuit;
         final size = acrossTheWeir.size;
         final deal = PuzzleDeal(acrossTheWeir, openingIndex: openingIndex);
         const route = [
@@ -2067,12 +2298,12 @@ void main() {
         ];
         for (final (index, trace) in route.indexed) {
           expect(deal.play(cells(trace, size: size)), isNotNull, reason: trace);
-          if (index < 3) expect(deal.markerCell, circuit.start);
+          if (index < 3) expect(deal.markerCells.values.single, circuit.start);
           expect(deal.won, index == route.length - 1);
           expect(deal.lost, isFalse);
         }
-        expect(deal.markerCell, size.parseCell('D6'));
-        expect(deal.progressAt(circuit.gate), 3);
+        expect(deal.markerCells.values.single, size.parseCell('D6'));
+        expect(deal.progressAt(circuit.gate!), 3);
         expect(deal.progressAt(circuit.start), 23);
         expect(deal.moves, acrossTheWeir.limit);
       },
@@ -2093,16 +2324,13 @@ void main() {
     final size = puzzle.size;
     final deal = PuzzleDeal(puzzle);
     expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
-    expect(deal.markerCell, size.parseCell('C5'));
+    expect(deal.markerCells.values.single, size.parseCell('C5'));
     final board = List<Suit?>.of(deal.board);
     board[size.parseCell('B2')] = Suit.cup;
     board[size.parseCell('E5')] = Suit.cup;
 
-    final stroke = StrokeChecker(puzzle).inspect(
-      board,
-      cells('B2 E2 E5 B5 B2', size: size),
-      markerCell: deal.markerCell,
-    );
+    final stroke = StrokeChecker(puzzle)
+        .inspect(board, cells('B2 E2 E5 B5 B2', size: size));
     expect(stroke?.isRectangle, isTrue);
     expect(stroke?.cleared, contains(size.parseCell('B5')));
     expect(stroke?.linkedTargets, isEmpty);
@@ -2114,11 +2342,12 @@ void main() {
       'Leap leaves room to recover a missed first pour at the weir (opening $openingIndex)',
       () {
         final deal = PuzzleDeal(acrossTheWeir, openingIndex: openingIndex);
-        final circuit = acrossTheWeir.movingMarker! as MarkerCircuit;
+        final circuit =
+            acrossTheWeir.movingMarkers.values.single as MarkerCircuit;
         final size = acrossTheWeir.size;
         expect(deal.play(cells(weirLeap, size: size), leap: true), isNotNull);
         expect(deal.play(cells('A7 A8', size: size))?.stroke.gains, isEmpty);
-        expect(deal.markerCell, size.parseCell('D5'));
+        expect(deal.markerCells.values.single, size.parseCell('D5'));
         for (final trace in [
           'B4 B5 C5 C6 C7 D7 D6',
           'C5 E5 E7 C7 C5',

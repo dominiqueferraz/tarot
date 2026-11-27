@@ -293,6 +293,30 @@
         "leapBerth": "E2",
         "leapPath": "B1 B2 D2"
       }
+    },
+    {
+      "id": "016",
+      "scene": "sharedBerth",
+      "textKey": "sharedBerth",
+      "board": ["OOO.LC", "OSO.OL", "WCSCO#", "CSSSOO", "SSLSSO", "WWCSWW"],
+      "openingVariants": [
+        ["OOO.LC", "OSO.OL", "CWSWO#", "CSSSOO", "SSLSSO", "WCCSWW"],
+        ["OOO.LC", "OSO.OL", "CWSCO#", "SSSSOO", "SSLSSO", "WWCCWW"],
+        ["OOO.LC", "OSO.OL", "CCSWO#", "CSSSOO", "SSLSSO", "WSCWWW"]
+      ],
+      "targets": [
+        {"cell": "C5", "suit": "S", "quota": 7, "label": "passageCord"},
+        {"cell": "E1", "suit": "O", "quota": 12, "label": "outerTender"},
+        {"cell": "F2", "suit": "O", "quota": 6, "label": "innerTender"}
+      ],
+      "moves": 11,
+      "difficulty": "superHard",
+      "par": 7,
+      "refill": {"type": "ribbons", "columns": ["OOSW", "OSCW", "OOSW", "SWCO", "OOOC", "COWS"]},
+      "markerCircuits": [
+        {"cells": "E1 F1"},
+        {"cells": "F2 F1", "leapBerth": "F2", "leapPath": "A2 A1 B1 C1 C2 E2"}
+      ]
     }
   ]
 }

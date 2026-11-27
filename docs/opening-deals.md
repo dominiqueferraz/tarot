@@ -2,11 +2,11 @@
 
 ## Opening variants
 
-Each of the 15 playable Fool levels draws from four layouts on fresh entry. The layouts in the sections below are the authored reference boards. The three alternatives per level are stored as `openingVariants` alongside each reference in the [catalog](../assets/puzzles/fool.json). Each rearranges ordinary suit pieces and uses the same quotas, move limit, par, hand, charges, guide and supply. Retry repeats the chosen layout and its deterministic refill.
+Each of the 16 playable Fool levels draws from four layouts on fresh entry. The layouts in the sections below are the authored reference boards. The three alternatives per level are stored as `openingVariants` alongside each reference in the [catalog](../assets/puzzles/fool.json). Each rearranges ordinary suit pieces and uses the same quotas, move limit, par, hand, charges, guide and supply. Retry repeats the chosen layout and its deterministic refill.
 
 An alternative keeps the reference counts for each suit, has at least as many pieces with an adjacent match in the full board and the lower half, and has no more two-suit checkerboards or fully isolated patches. The check counts 2 × 2 checkerboards and 3 × 3 windows with at least six pieces and no piece that can start an ordinary trace.
 
-The [engine replays](../test/fool_deal_test.dart) check the shared winning and losing routes, guided suits, progress, links and marker timing across all four layouts. Recovery replays finish 002 in 10 moves after B1 → B2, 003 in five after A1 → B1, and 004 in seven after B2 → B3. In 008, the first alternative recovers from the missed hit in 18 moves. The other two recover from A1 → A2 in 15. The alternatives for 012 preserve the opening Cups and the skip column used in the drawbridge’s Reach certificate. The optional-card and recovery routes for 013 and 014 also work from every opening. In 015 the Leap and ordinary reference clears and the losing line work from all four openings.
+The [engine replays](../test/fool_deal_test.dart) check the shared winning and losing routes, guided suits, progress, links and marker timing across all four layouts. Recovery replays finish 002 in 10 moves after B1 → B2, 003 in five after A1 → B1, and 004 in seven after B2 → B3. In 008, the first alternative recovers from the missed hit in 18 moves. The other two recover from A1 → A2 in 15. The alternatives for 012 preserve the opening Cups and the skip column used in the drawbridge’s Reach certificate. The optional-card and recovery routes for 013 and 014 also work from every opening. In 015 the Leap and ordinary reference clears and the losing line work from all four openings. In 016 all four openings share two payment orders, a nine-move recovery after a misdirected fare, and last-move win and loss replays.
 
 The [app replay](../integration_test/opening_variants_test.dart) cleared one distinct alternative per level in each of Scenic, Minimal, and Abstract on iPhone 18 Pro with Reduce Motion. It checked the preview, touch strokes, target counters and return to the path.
 
@@ -27,6 +27,7 @@ The [app replay](../integration_test/opening_variants_test.dart) cleared one dis
 | 013 | Use Leap from shelter and finish in the open | 7 |
 | 014 | Use Leap to cut the cord and finish at the barrel’s current berth | 9 |
 | 015 | Light the lamp and use Leap to pay the skiff at the sheltered berth | 9 |
+| 016 | Pay both boats and cut the quay cord | 6 |
 
 ## Level 001 · The Fool’s Step
 
@@ -527,6 +528,41 @@ The reference approach earns 9 light with rectangle B4 → C4 → C6 → B6 → 
 | Loss | Light the lamp, then spend the remaining strokes on setup without delivering the fare. The lamp is full and the skiff has zero Coins at the move limit. |
 
 The engine replays record lamp and fare progress, the berth after each stroke, and the result at the move limit. The iPhone 17e touch replays check the preview and Hard rating, both counters, the skiff’s current berth, the Leap finish and the return to the path in Scenic, Minimal and Abstract. [Catalog](../assets/puzzles/fool.json) · [Engine replays](../test/fool_deal_test.dart) · [App replays](../integration_test/far_bank_test.dart)
+
+## Fool 016 · One Berth Between Them
+
+Cut the quay cord with **7 Swords**, pay the outer boat **12 Coins** and pay the inner boat **6 Coins**. This Super Hard deal opens after Far Bank. It uses a measured 6 × 6 board with **11 moves**, **par 7** and one charge of the Fool’s Leap. The A–F ribbons loop as `OOSW`, `OSCW`, `OOSW`, `SWCO`, `OOOC` and `COWS`.
+
+```
+      A B C D E F
+  1   O O O . X C
+  2   O S O . O Y
+  3   W C S C O #
+  4   C S S S O O
+  5   S S R S S O
+  6   W W C S W W
+```
+
+R is the quay cord, X is the outer boat, and Y is the inner boat with the blue pennant. The outer boat shuttles E1 ↔ F1. The inner boat shuttles F2 ↔ F1. Both boats can receive fares from the opening and attempt their first step after the first stroke. Cutting the quay cord is an independent objective. The outer boat attempts its step first. The inner boat advances if its next berth is free when its turn comes. An aimed fare uses the pre-refill position. A paid boat continues to drift until all three objectives are complete.
+
+**Reach certificate, any number of strokes.** At F1, a west-side shot would need D1 and a south-side shot would need F3. At F2, a west-side shot would need D2 and a south-side shot would need F3. All three cells are permanently blocked. The board edge rules out the remaining directions at both berths. Every ordinary trace has an adjacent final pair, so refill cannot open a firing lane at either berth. Rectangles and links cannot score on moving targets. From C2, Leap skips D2 to land on E2 and aim into F2. Appending earlier Coins yields the required six in the same stroke.
+
+| Move | Inner-first replay | Cord / outer / inner | Berths after stroke |
+|---:|---|---|---|
+| 1 | F5 → F4 → E4 → E3 → E2 | 0 / 5 / 0 | F1 / F2 |
+| 2 | A2 → A1 → B1 → C1 → C2 → E2 with Leap | 0 / 5 / 6 | E1 / F1 |
+| 3 | E4 → E3 → E2 | 0 / 8 / 6 | E1 / F2 |
+| 4 | E4 → E3 → E2 | 0 / 11 / 6 | F1 / F2 |
+| 5 | B4 → D4 → D5 → B5 → B4 | 7 / 11 / 6 | E1 / F1 |
+| 6 | E3 → E2 | 7 / 12 / 6 | E1 / F1 |
+
+The outer-first route earns par in seven moves with both boats paid before the cord is cut. Play F5 → F4 → E4 → E3 → E2, E5 → D5, E4 → E3 → E2 and E5 → E4 → E3 → E2. Leap on A2 → A1 → B1 → C1 → C2 → E2, then play C3 → D3 → D5 → C5 → C3 and B2 → C2 → C5 → B5 → B2. The final berths are E1 / F2.
+
+To recover from a misdirected opening fare, replay E2 → E3, B4 → D4 → D5 → B5 → B4, E6 → F6, then F6 → F5 → E5 → E4 → E3 → E2. Leap on A2 → B2 → B3 → C3 → C2 → E2, then play C5 → F5 → F6 → C6 → C5, C4 → C3 → D3 → E3 → E2, E2 → E1 and E3 → E2. The boats finish at E1 / F1 on move nine for two stars.
+
+To check the move limit, play the first six moves of the outer-first route. Alternate E3 → E4 and E2 → E3 twice, then aim A5 → B5 at the cord. The deal wins on move eleven with both fares paid and the boats at F1 / F2. A1 → B1 on that last move loses with one strand left.
+
+All four openings share both par clears, the recovery and the last-move win and loss. The engine replays verify that both boats move and take fares while the cord is intact. They also check occupancy, the piece displaced by two consecutive swaps, and final-move resolution. The iPhone 17e replays cover the preview, both moving fare labels, Leap and the return to the campaign path in Scenic, Minimal and Abstract. Compact portrait and landscape framing is checked by the widget suite. [Catalog](../assets/puzzles/fool.json) · [Engine replays](../test/fool_deal_test.dart) · [App replays](../integration_test/shared_berth_test.dart)
 
 ## Earlier finite-board studies (before refill)
 

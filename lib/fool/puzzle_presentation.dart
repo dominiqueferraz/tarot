@@ -69,6 +69,10 @@ import 'tableau_art.dart';
     title: strings.acrossTheWeirTitle,
     objective: strings.acrossTheWeirObjective,
   ),
+  PuzzleTextKey.sharedBerth => (
+    title: strings.sharedBerthTitle,
+    objective: strings.sharedBerthObjective,
+  ),
   PuzzleTextKey.farBank => (
     title: strings.farBankTitle,
     objective: strings.farBankObjective,
@@ -85,6 +89,7 @@ String? puzzleOpeningStory(AppLocalizations strings, PuzzleTextKey key) =>
       PuzzleTextKey.landingLight => strings.landingLightStory,
       PuzzleTextKey.acrossTheWeir => strings.acrossTheWeirStory,
       PuzzleTextKey.farBank => strings.farBankStory,
+      PuzzleTextKey.sharedBerth => strings.sharedBerthStory,
       _ => null,
     };
 
@@ -113,6 +118,9 @@ String targetName(AppLocalizations strings, TargetLabel label) =>
       TargetLabel.floatingBarrel => strings.floatingBarrel,
       TargetLabel.landingLamp => strings.landingLamp,
       TargetLabel.skiffFare => strings.skiffFare,
+      TargetLabel.passageCord => strings.passageCord,
+      TargetLabel.outerTender => strings.outerTender,
+      TargetLabel.innerTender => strings.innerTender,
     };
 
 String aimDirectionName(AppLocalizations strings, BoardDirection direction) =>
@@ -216,7 +224,7 @@ class PuzzleIllustration extends StatelessWidget {
     this.progress = const {},
     this.motion = 0,
     this.lanternTravel = 0,
-    this.markerPosition,
+    this.markerPositions = const {},
     this.sceneFrame,
     super.key,
   });
@@ -226,7 +234,7 @@ class PuzzleIllustration extends StatelessWidget {
   final Map<int, double> progress;
   final double motion;
   final double lanternTravel;
-  final Offset? markerPosition;
+  final Map<int, Offset> markerPositions;
   final Rect? sceneFrame;
 
   @override
@@ -246,13 +254,16 @@ class PuzzleIllustration extends StatelessWidget {
             ?.progress ??
         0;
 
-    final markerStart = puzzle.movingMarker?.start;
-    final initialMarkerPosition = markerStart == null
-        ? Offset.zero
-        : Offset(
-            puzzle.size.columnOf(markerStart).toDouble(),
-            puzzle.size.rowOf(markerStart).toDouble(),
+    Offset positionOf(TargetLabel label) {
+      final cell = puzzle.targets.entries
+          .firstWhere((entry) => entry.value.label == label)
+          .key;
+      return markerPositions[cell] ??
+          Offset(
+            puzzle.size.columnOf(cell).toDouble(),
+            puzzle.size.rowOf(cell).toDouble(),
           );
+    }
 
     final frame = sceneFrame;
     final sceneArtwork = frame == null
@@ -328,14 +339,22 @@ class PuzzleIllustration extends StatelessWidget {
         artwork: sceneArtwork,
         cut: progressOf(TargetKind.cord),
         water: progressOf(TargetKind.barrel),
-        barrelPosition: markerPosition ?? initialMarkerPosition,
+        barrelPosition: positionOf(TargetLabel.floatingBarrel),
         settle: motion,
       ),
       PuzzleScene.farBank => FarBankPainter(
         artwork: sceneArtwork,
         light: progressOf(TargetKind.lantern),
         fare: progressOf(TargetKind.skiff),
-        berth: markerPosition ?? initialMarkerPosition,
+        berth: positionOf(TargetLabel.skiffFare),
+      ),
+      PuzzleScene.sharedBerth => SharedBerthPainter(
+        artwork: sceneArtwork,
+        cut: progressOf(TargetKind.cord),
+        outerFare: progressOf(TargetKind.skiff, label: TargetLabel.outerTender),
+        innerFare: progressOf(TargetKind.skiff, label: TargetLabel.innerTender),
+        outerBerth: positionOf(TargetLabel.outerTender),
+        innerBerth: positionOf(TargetLabel.innerTender),
       ),
       PuzzleScene.brokenRoad => BrokenRoadPainter(
         artwork: sceneArtwork,

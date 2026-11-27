@@ -580,6 +580,75 @@ class FarBankPainter extends CustomPainter {
       berth != oldDelegate.berth;
 }
 
+class SharedBerthPainter extends CustomPainter {
+  const SharedBerthPainter({
+    required this.artwork,
+    required this.cut,
+    required this.outerFare,
+    required this.innerFare,
+    required this.outerBerth,
+    required this.innerBerth,
+  });
+
+  final Artwork artwork;
+  final double cut;
+  final double outerFare;
+  final double innerFare;
+  final Offset outerBerth;
+  final Offset innerBerth;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    _fitMinimalistScene(canvas, size);
+    artwork.paint(canvas, Art.quaySky);
+    _rect(canvas, 0, 61, SceneLayout.width, 50, _water);
+    _sceneWaterlines(canvas, const [
+      (15.0, 76.0, 89.0),
+      (259.0, 101.0, 71.0),
+      (389.0, 73.0, 64.0),
+      (468.0, 102.0, 75.0),
+    ]);
+    _polygon(canvas, [0, 90, 216, 90, 256, 101, 222, 110, 0, 110], ink);
+    _polygon(canvas, [438, 54, 600, 54, 600, 71, 438, 71], ink);
+    const post = Offset(210, 95);
+    canvas.drawLine(post, post.translate(0, -18), _pen(ink, 5));
+    final rope = Path()
+      ..moveTo(post.dx + 4, post.dy - 8)
+      ..quadraticBezierTo(post.dx - 2, post.dy - 4, post.dx - 6, post.dy - 8)
+      ..quadraticBezierTo(
+        post.dx - 15,
+        post.dy - 14,
+        post.dx - 27,
+        post.dy - 1,
+      );
+    canvas.drawPath(rope, _pen(paleGold.withValues(alpha: 1 - cut), 2.8));
+    artwork.paint(canvas, Art.fool, origin: const Offset(153, 95));
+
+    final outer = Offset(293 + (outerBerth.dx - 4) * 80, 71);
+    final inner = Offset(373, 71 - innerBerth.dy * 33);
+    _paintSkiffFixture(
+      canvas,
+      artwork,
+      inner,
+      innerFare,
+      waiting: false,
+      inner: true,
+    );
+    _paintSkiffFixture(canvas, artwork, outer, outerFare, waiting: false);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(SharedBerthPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      cut != oldDelegate.cut ||
+      outerFare != oldDelegate.outerFare ||
+      innerFare != oldDelegate.innerFare ||
+      outerBerth != oldDelegate.outerBerth ||
+      innerBerth != oldDelegate.innerBerth;
+}
+
 class WeirPainter extends CustomPainter {
   const WeirPainter({
     required this.artwork,
@@ -1692,8 +1761,7 @@ class TableauPainter extends CustomPainter {
     this.devicePixelRatio = 1,
     this.turn,
     this.link,
-    this.markerPosition,
-    this.markerCell,
+    this.markerPositions = const {},
     this.turnProgress = 1,
     this.fadeProgress = 1,
     this.fadedCells = const [],
@@ -1713,8 +1781,7 @@ class TableauPainter extends CustomPainter {
   final double devicePixelRatio;
   final Turn? turn;
   final TargetLink? link;
-  final Offset? markerPosition;
-  final int? markerCell;
+  final Map<int, Offset> markerPositions;
   final double turnProgress;
   final double fadeProgress;
   final Iterable<int> fadedCells;
@@ -1729,10 +1796,12 @@ class TableauPainter extends CustomPainter {
     (_size.rowOf(cell) + .5) * _tile,
   );
 
-  Offset _fixtureCenter(int cell) =>
-      cell == puzzle.movingMarker?.start && markerPosition != null
-      ? (markerPosition! + const Offset(.5, .5)) * _tile
-      : _center(cell);
+  Offset _fixtureCenter(int cell) {
+    final position = markerPositions[cell];
+    return position == null
+        ? _center(cell)
+        : (position + const Offset(.5, .5)) * _tile;
+  }
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1781,10 +1850,9 @@ class TableauPainter extends CustomPainter {
       _paintFall(canvas, activeTurn);
     }
     for (final entry in puzzle.targets.entries) {
-      final drifting = entry.key == puzzle.movingMarker?.start;
       final center = _fixtureCenter(entry.key);
-      final marker = puzzle.movingMarker;
-      final gate = drifting && marker is MarkerCircuit ? marker.gate : null;
+      final marker = puzzle.movingMarkers[entry.key];
+      final gate = marker is MarkerCircuit ? marker.gate : null;
       final waiting = gate != null && progress[gate]! < 1;
       _paintFixture(
         canvas,
@@ -1795,7 +1863,9 @@ class TableauPainter extends CustomPainter {
         marked: puzzle.fillTogether,
         waiting: waiting,
       );
-      if (waiting && puzzle.targets[gate]!.kind == TargetKind.cord) {
+      if (entry.value.kind == TargetKind.barrel &&
+          waiting &&
+          puzzle.targets[gate]!.kind == TargetKind.cord) {
         final rail = _pen(ink.withValues(alpha: 1 - progress[gate]!), 3.5);
         final foot = center.translate(0, 14);
         for (final x in [-21.0, 0.0, 21.0]) {
@@ -2037,27 +2107,26 @@ class TableauPainter extends CustomPainter {
       }
       return;
     }
-    final source = turn.markerBefore;
-    final destination = markerCell;
-    final swapped =
-        source != null && destination != null && source != destination;
-    final fallEnd = swapped ? BoardMotion.markerSwapStart : 1.0;
+    final swaps = turn.markerSwaps;
+    final fallEnd = swaps.isEmpty ? 1.0 : BoardMotion.markerSwapStart;
     final t = ((turnProgress - release) / (fallEnd - release)).clamp(0.0, 1.0);
     final eased = 1 - math.pow(1 - t, 2).toDouble();
-    final swapProgress = swapped
-        ? const Interval(
-            BoardMotion.markerSwapStart,
-            1,
-            curve: Curves.easeInOut,
-          ).transform(turnProgress)
-        : 0.0;
     for (final tile in turn.falls) {
       var point = Offset(
         (tile.column + .5) * _tile,
         (tile.fromRow + (tile.toRow - tile.fromRow) * eased + .5) * _tile,
       );
-      if (swapped && _size.cellAt(tile.column, tile.toRow) == destination) {
-        point = Offset.lerp(point, _center(source), swapProgress)!;
+      var cell = _size.cellAt(tile.column, tile.toRow);
+      for (final (index, swap) in swaps.indexed) {
+        if (cell != swap.to) continue;
+        final fraction = BoardMotion.markerSwapProgress(
+          turnProgress,
+          index,
+          swaps.length,
+        );
+        point = Offset.lerp(point, _center(swap.from), fraction)!;
+        if (fraction < 1) break;
+        cell = swap.from;
       }
       _paintPiece(canvas, tile.suit, point);
     }
@@ -2267,6 +2336,7 @@ void _paintSkiffFixture(
   double fare, {
   required bool waiting,
   bool onBoard = false,
+  bool inner = false,
 }) {
   canvas.save();
   canvas.translate(center.dx, center.dy);
@@ -2282,6 +2352,16 @@ void _paintSkiffFixture(
     scale: .66,
     opacity: waiting ? (onBoard ? .88 : .62) : 1,
   );
+  if (inner) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(17, 3)
+        ..lineTo(17, -8)
+        ..lineTo(5, -5)
+        ..lineTo(17, -2),
+      Paint()..color = blue,
+    );
+  }
   canvas.restore();
   if (fare > 0) {
     artwork.paint(
@@ -2342,6 +2422,7 @@ void _paintFixture(
         amount,
         waiting: waiting,
         onBoard: true,
+        inner: target.label == TargetLabel.innerTender,
       );
   }
   final aim = target.aimDirection;

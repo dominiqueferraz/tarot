@@ -61,6 +61,15 @@ abstract final class BoardMotion {
   static const releaseFraction = .22;
   static const markerSwapStart = .7;
   static const fadeCueFraction = .60;
+
+  static double markerSwapProgress(double frame, int index, int count) {
+    final slice = (1 - markerSwapStart) / count;
+    return Interval(
+      markerSwapStart + index * slice,
+      markerSwapStart + (index + 1) * slice,
+      curve: Curves.easeInOut,
+    ).transform(frame);
+  }
 }
 
 abstract final class SceneLayout {

@@ -49,7 +49,7 @@ class StrokeChecker {
     List<Suit?> board,
     List<int> path, {
     TargetLink? link,
-    int? markerCell,
+    Map<int, int> aimableMarkers = const {},
     bool leap = false,
     int? leapOver,
   }) {
@@ -78,11 +78,9 @@ class StrokeChecker {
       skipped = gap;
     }
     final aim = _size.aimOf(path);
-    final target = aim == markerCell && markerCell != null
-        ? puzzle.movingMarker!.start
-        : aim == puzzle.movingMarker?.start
-        ? null
-        : aim;
+    final target =
+        aimableMarkers[aim] ??
+        (puzzle.movingMarkers.containsKey(aim) ? null : aim);
     final targets = !acceptsAim(target, suit, path[path.length - 2], path.last)
         ? const <int>{}
         : (link?.cells.contains(target) ?? false)
@@ -134,7 +132,7 @@ class StrokeChecker {
         puzzle.rules.cornerProgressPerPiece;
     final gains = {
       for (final entry in puzzle.targets.entries)
-        if (entry.key != puzzle.movingMarker?.start &&
+        if (puzzle.hasFixedTarget(entry.key) &&
             entry.value.suit == cornerSuit &&
             entry.value.aimDirection == null &&
             _size.coversCell(corners, entry.key))

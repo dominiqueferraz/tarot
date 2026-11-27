@@ -212,6 +212,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       ),
       [
         strings.helpAimBody(suit),
+        if (_puzzle.movingMarkers.length > 1) strings.helpSharedBerthBody,
         if (_knows(HelpMechanic.directional) && target.aimDirection != null)
           strings.helpDirectionBody,
         if (_knows(HelpMechanic.fading) &&

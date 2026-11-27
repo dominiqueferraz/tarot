@@ -47,7 +47,7 @@ void main() {
     await app.main();
     await tester.pumpAndSettle();
 
-    expect(await preferences.getString(progressKey), 'cleared:015');
+    expect(await preferences.getString(progressKey), '016');
     expect(await preferences.getStringList(oldFarBankClearKey), isNull);
   });
 
@@ -124,7 +124,7 @@ void main() {
         await dragStroke(tester, farBankLeap);
         expect(tester.widget<Text>(fare).data, english.targetProgress(8, 8));
         expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
-        expect(saves, ['cleared:015']);
+        expect(saves, ['016']);
         await tester.tap(find.text(english.returnToPath));
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('campaign-path')), findsOneWidget);

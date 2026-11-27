@@ -21,16 +21,13 @@ class PuzzleRefill {
   late final _ribbonCursors = List<int>.filled(_size.columns, 0);
   late final _random = math.Random((puzzle.refill as GuidedRefill).seed);
   BoardSize get _size => puzzle.size;
-  late final _fixedColumns = _pieceColumns(null);
+  late final _fixedColumns = _pieceColumns(const {});
 
-  List<List<int>> _pieceColumns(int? markerCell) => [
+  List<List<int>> _pieceColumns(Set<int> occupied) => [
     for (var column = 0; column < _size.columns; column++)
       [
         for (var row = _size.rows - 1; row >= 0; row--)
-          if (puzzle.holdsPiece(
-            row * _size.columns + column,
-            markerCell: markerCell,
-          ))
+          if (puzzle.holdsPiece(row * _size.columns + column, occupied))
             row * _size.columns + column,
       ],
   ];
@@ -43,7 +40,7 @@ class PuzzleRefill {
             _size.rowOf(corners[2]) - _size.rowOf(corners[0]),
         scoring: [
           for (final target in puzzle.targets.entries)
-            if (target.key != puzzle.movingMarker?.start &&
+            if (puzzle.hasFixedTarget(target.key) &&
                 target.value.aimDirection == null &&
                 _size.coversCell(corners, target.key))
               target.value.suit,
@@ -57,11 +54,9 @@ class PuzzleRefill {
     required GuideMove? lesson,
     required bool keepPlayable,
     Map<int, Suit> arrivals = const {},
-    int? markerCell,
+    Set<int> occupied = const {},
   }) {
-    final columns = markerCell == null
-        ? _fixedColumns
-        : _pieceColumns(markerCell);
+    final columns = occupied.isEmpty ? _fixedColumns : _pieceColumns(occupied);
     final next = List<Suit?>.filled(_size.cellCount, null);
     final falls = <Fall>[];
     for (final (from, to) in _fallPositions(columns, stroke.cleared)) {

@@ -431,7 +431,7 @@ void main() {
     expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
   });
 
-  for (final phase in ['014', '015']) {
+  for (final phase in ['014', '015', '016']) {
     testWidgets(
       'keeps phase $phase artwork clear of the board on compact screens',
       (tester) async {
@@ -486,8 +486,14 @@ void main() {
           Offset point(Offset uv) =>
               painting.topLeft +
               Offset(uv.dx * painting.width, uv.dy * painting.height);
-          final visibleTop = phase == '015' && viewport.width < viewport.height
-              ? tester.getBottomLeft(find.text(english.farBankObjective)).dy
+          final objective = switch (phase) {
+            '015' => english.farBankObjective,
+            '016' => english.sharedBerthObjective,
+            _ => null,
+          };
+          final visibleTop =
+              objective != null && viewport.width < viewport.height
+              ? tester.getBottomLeft(find.text(objective)).dy
               : stageBounds.top;
           for (final goal in [
             ...composition.goals.values,

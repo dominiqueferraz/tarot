@@ -48,6 +48,15 @@ const _gameplayCompositions = {
       TargetLabel.floatingBarrel: Rect.fromLTWH(.509, .377, .174, .103),
     },
   ),
+  PuzzleScene.sharedBerth: GameplayComposition(
+    Rect.fromLTRB(.048, .360, .953, .594),
+    {
+      TargetLabel.passageCord: Rect.fromLTRB(.245, .505, .411, .540),
+      TargetLabel.outerTender: Rect.fromLTRB(.660, .411, .934, .486),
+      TargetLabel.innerTender: Rect.fromLTRB(.393, .449, .573, .515),
+    },
+    zoomPortrait: true,
+  ),
   PuzzleScene.farBank: GameplayComposition(
     Rect.fromLTRB(.085, .319, .925, .552),
     {

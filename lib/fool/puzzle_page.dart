@@ -190,40 +190,47 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   Stroke? get _currentGuide =>
       _deal.demonstration ??
-      (_puzzle.movingMarker == null || _leapArmed ? _deal.leapHint : null);
-
-  double get _driftMotion => _turn == null
-      ? 1
-      : const Interval(
-          BoardMotion.markerSwapStart,
-          1,
-          curve: Curves.easeInOut,
-        ).transform(_fallMotion.value);
+      (_puzzle.movingMarkers.isEmpty || _leapArmed ? _deal.leapHint : null);
 
   Offset _cellPosition(int cell) =>
       Offset(_size.columnOf(cell).toDouble(), _size.rowOf(cell).toDouble());
 
-  Offset? get _markerPosition {
-    final current = _deal.markerCell;
-    if (current == null) return null;
+  Offset _markerPosition(int target) {
+    final current = _deal.markerCells[target]!;
+    final turn = _turn;
+    if (turn == null) return _cellPosition(current);
+    final swap = turn.markerSwaps.indexWhere((swap) => swap.target == target);
+    if (swap < 0) return _cellPosition(current);
     return Offset.lerp(
-      _cellPosition(_turn?.markerBefore ?? current),
+      _cellPosition(turn.markerSwaps[swap].from),
       _cellPosition(current),
-      _driftMotion,
-    );
+      BoardMotion.markerSwapProgress(
+        _fallMotion.value,
+        swap,
+        turn.markerSwaps.length,
+      ),
+    )!;
   }
 
+  Map<int, Offset> get _markerPositions => {
+    for (final target in _deal.markerCells.keys)
+      target: _markerPosition(target),
+  };
+
   double get _lanternTravel {
-    final drift = _puzzle.movingMarker;
+    final drift = _puzzle.movingMarkers.values.firstOrNull;
     if (drift is! MarkerDrift) return 0;
     double berth(int? cell) => cell == drift.eddy
         ? 2
         : cell == drift.shelter
         ? 1
         : 0;
-    final end = berth(_deal.markerCell);
-    final start = berth(_turn?.markerBefore ?? _deal.markerCell);
-    return start + (end - start) * _driftMotion;
+    final end = berth(_deal.markerCells[drift.start]);
+    final start = berth(
+      _turn?.markersBefore[drift.start] ?? _deal.markerCells[drift.start],
+    );
+    return start +
+        (end - start) * BoardMotion.markerSwapProgress(_fallMotion.value, 0, 1);
   }
 
   double _guideCycle(Stroke clue) =>
@@ -562,6 +569,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                         viewport.maxWidth > viewport.maxHeight;
                     final diameter = wide ? 54.0 : 60.0;
                     final plaqueTop = diameter - 9;
+                    final compactTitle =
+                        _puzzle.scene == PuzzleScene.sharedBerth &&
+                        viewport.maxWidth < 330;
                     final insetFromHeaderWidth = wide
                         ? 0.0
                         : math.max(
@@ -576,7 +586,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                           child: StoryPlaque(
                             title: words.title,
                             subtitle: words.objective,
-                            titleSize: wide ? 31 : 29,
+                            titleSize: wide ? 31 : (compactTitle ? 20 : 29),
                           ),
                         ),
                         _levelPin(
@@ -791,7 +801,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (!_acceptsInput || !_deal.leapAvailable || _path.isNotEmpty) return;
     setState(() {
       _leapArmed = !_leapArmed;
-      if (_puzzle.movingMarker != null) _animateGuide(_currentGuide);
+      if (_puzzle.movingMarkers.isNotEmpty) _animateGuide(_currentGuide);
     });
   }
 
@@ -1088,7 +1098,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 },
                 motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
                 lanternTravel: _lanternTravel,
-                markerPosition: _markerPosition,
+                markerPositions: _markerPositions,
               ),
             )
           : SizedBox.expand(key: _artAnchor),
@@ -1140,12 +1150,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       puzzle: _puzzle,
                       progress: {
                         for (final cell in _puzzle.targets.keys)
-                          cell: _puzzle.movingMarker != null
+                          cell: _puzzle.movingMarkers.isNotEmpty
                               ? _sceneProgress(cell)
                               : _fixtureProgress(cell),
                       },
-                      markerPosition: _markerPosition,
-                      markerCell: _deal.markerCell,
+                      markerPositions: _markerPositions,
                       fadeProgress: _fadeProgress,
                       fadedCells: _deal.faded.keys,
                       path: _path,
@@ -1167,14 +1176,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             ),
           ),
           for (final cell in _puzzle.targets.keys)
-            if (cell == _puzzle.movingMarker?.start)
+            if (_puzzle.movingMarkers.containsKey(cell))
               AnimatedBuilder(
                 animation: _fallMotion,
                 builder: (context, child) => _targetValue(
                   strings,
                   cell,
                   pitch,
-                  position: _markerPosition,
+                  position: _markerPosition(cell),
                 ),
               )
             else
@@ -1275,7 +1284,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   Widget _accessibilityGrid(AppLocalizations strings, double pitch) {
-    final visibleBoard = _turn?.markerBefore == null
+    final visibleBoard = _turn?.markersBefore.isNotEmpty != true
         ? _deal.board
         : _turn!.before;
     final labels = {
@@ -1325,8 +1334,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   String _targetLabel(AppLocalizations strings, int cell) {
-    final markerCell = _turn?.markerBefore ?? _deal.markerCell;
-    final key = cell == markerCell ? _puzzle.movingMarker!.start : cell;
+    final markers = _turn?.markersBefore ?? _deal.markerCells;
+    final key =
+        markers.entries
+            .where((entry) => entry.value == cell)
+            .firstOrNull
+            ?.key ??
+        cell;
     final target = _puzzle.targets[key]!;
     final label = strings.namedTargetProgress(
       targetName(strings, target.label),

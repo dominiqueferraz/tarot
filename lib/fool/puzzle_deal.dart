@@ -15,7 +15,8 @@ class Turn {
     this.falls,
     this.progressBefore,
     this.linkBefore,
-    this.markerBefore,
+    this.markersBefore,
+    this.markerSwaps,
   );
 
   final Stroke stroke;
@@ -23,8 +24,11 @@ class Turn {
   final List<Fall> falls;
   final Map<int, int> progressBefore;
   final TargetLink? linkBefore;
-  final int? markerBefore;
+  final Map<int, int> markersBefore;
+  final List<MarkerSwap> markerSwaps;
 }
+
+typedef MarkerSwap = ({int target, int from, int to});
 
 class PuzzleDeal {
   PuzzleDeal(this.puzzle, {this.openingIndex = 0})
@@ -47,32 +51,35 @@ class PuzzleDeal {
   TargetLink? _link;
   int? _spilledCell;
   bool _leapSpent = false;
-  late int? _markerCell = puzzle.movingMarker?.start;
-  late final _eddyVisit = math.Random((puzzle.movingMarker as MarkerDrift).seed)
-      .nextInt(3);
+  late Map<int, int> _markerCells = Map.unmodifiable({
+    for (final start in puzzle.movingMarkers.keys) start: start,
+  });
+  late final _eddyVisit = math.Random(
+    puzzle.movingMarkers.values.whereType<MarkerDrift>().single.seed,
+  ).nextInt(3);
   int _shelterVisits = 0;
   bool _eddyUsed = false;
 
-  int? get markerCell => _markerCell;
+  Map<int, int> get markerCells => _markerCells;
 
-  bool get _markerReleased => switch (puzzle.movingMarker) {
-    MarkerCircuit(:final gate) =>
+  bool _markerReleased(MovingMarker marker) => switch (marker) {
+    MarkerCircuit(gate: final gate?) =>
       progressAt(gate) >= puzzle.targets[gate]!.quota,
     _ => true,
   };
 
-  int? get nextMarkerCell {
-    if (won || !_markerReleased) return null;
-    return switch (puzzle.movingMarker) {
+  int? nextMarkerCell(MovingMarker marker) {
+    if (won || !_markerReleased(marker)) return null;
+    final current = markerCells[marker.start]!;
+    return switch (marker) {
       MarkerCircuit(:final cells) =>
-        cells[(cells.indexOf(_markerCell!) + 1) % cells.length],
+        cells[(cells.indexOf(current) + 1) % cells.length],
       MarkerDrift(:final shelter, :final eddy, :final start) =>
-        _markerCell != shelter
+        current != shelter
             ? shelter
             : !_eddyUsed && _shelterVisits == _eddyVisit
             ? eddy
             : start,
-      null => null,
     };
   }
 
@@ -104,30 +111,39 @@ class PuzzleDeal {
   bool get leapAvailable =>
       !_leapSpent &&
       !finished &&
-      (finishingWithLeap || puzzle.movingMarker != null);
+      (finishingWithLeap || puzzle.movingMarkers.isNotEmpty);
 
   bool skipsOnInput(int cell) =>
       leapAvailable &&
       (puzzle.leapFinish?.skip == cell ||
-          (puzzle.movingMarker != null && puzzle.masked.contains(cell)));
+          (puzzle.movingMarkers.isNotEmpty && puzzle.masked.contains(cell)));
 
   Stroke? get leapHint {
     if (!leapAvailable) return null;
     if (puzzle.leapFinish case final plan?) {
       return inspect(plan.path, leap: true);
     }
-    final marker = puzzle.movingMarker!;
-    final target = switch (marker) {
-      MarkerDrift(:final shelter) when markerCell == shelter => marker.start,
-      MarkerCircuit(:final gate, leapBerth: null) when !_markerReleased => gate,
-      MarkerCircuit(:final leapBerth)
-          when _markerReleased && markerCell == leapBerth =>
-        marker.start,
-      _ => null,
-    };
-    if (target == null) return null;
-    final hint = inspect(marker.leapPath, leap: true);
-    return hint?.gains.containsKey(target) == true ? hint : null;
+    for (final marker in puzzle.movingMarkers.values) {
+      if (marker.leapPath.isEmpty) continue;
+      final current = markerCells[marker.start];
+      final target = switch (marker) {
+        MarkerDrift(:final shelter) when current == shelter => marker.start,
+        MarkerCircuit(:final gate, leapBerth: null)
+            when !_markerReleased(marker) =>
+          gate,
+        MarkerCircuit(:final leapBerth)
+            when _markerReleased(marker) && current == leapBerth =>
+          marker.start,
+        _ => null,
+      };
+      if (target == null ||
+          progressAt(target) >= puzzle.targets[target]!.quota) {
+        continue;
+      }
+      final hint = inspect(marker.leapPath, leap: true);
+      if (hint?.gains.containsKey(target) == true) return hint;
+    }
+    return null;
   }
 
   Stroke? inspect(List<int> path, {bool leap = false}) {
@@ -136,7 +152,10 @@ class PuzzleDeal {
       board,
       path,
       link: link,
-      markerCell: _markerReleased ? markerCell : null,
+      aimableMarkers: {
+        for (final marker in puzzle.movingMarkers.values)
+          if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
+      },
       leap: leap && leapAvailable,
       leapOver: plan?.skip,
     );
@@ -182,7 +201,7 @@ class PuzzleDeal {
     final before = board;
     final progressBefore = _progress;
     final linkBefore = _link;
-    final markerBefore = markerCell;
+    final markersBefore = markerCells;
     _moves++;
     if (stroke.skippedCell != null) _leapSpent = true;
     if (stroke.linkedTargets.isNotEmpty) {
@@ -226,23 +245,34 @@ class PuzzleDeal {
       lesson: lesson,
       keepPlayable: guide == null && !finished,
       arrivals: finishingWithLeap ? puzzle.leapFinish!.arrivals : const {},
-      markerCell: markerBefore,
+      occupied: markersBefore.values.toSet(),
     );
     _board = settled.board;
-    if (nextMarkerCell case final destination?) {
+    final swaps = <MarkerSwap>[];
+    if (markersBefore.isNotEmpty) {
+      final positions = Map<int, int>.of(markersBefore);
       final swapped = List<Suit?>.of(_board);
-      swapped[markerBefore!] = swapped[destination];
-      swapped[destination] = null;
-      _board = List.unmodifiable(swapped);
-      _markerCell = destination;
-      if (puzzle.movingMarker case MarkerDrift(
-        :final start,
-        :final shelter,
-        :final eddy,
-      )) {
-        if (destination == eddy) _eddyUsed = true;
-        if (markerBefore == start && destination == shelter) _shelterVisits++;
+      for (final marker in puzzle.movingMarkers.values) {
+        final destination = nextMarkerCell(marker);
+        if (destination == null || positions.containsValue(destination)) {
+          continue;
+        }
+        final source = positions[marker.start]!;
+        swapped[source] = swapped[destination];
+        swapped[destination] = null;
+        positions[marker.start] = destination;
+        swaps.add((target: marker.start, from: source, to: destination));
+        if (marker case MarkerDrift(
+          :final start,
+          :final shelter,
+          :final eddy,
+        )) {
+          if (destination == eddy) _eddyUsed = true;
+          if (source == start && destination == shelter) _shelterVisits++;
+        }
       }
+      _board = List.unmodifiable(swapped);
+      _markerCells = Map.unmodifiable(positions);
     }
     return Turn(
       stroke,
@@ -250,7 +280,8 @@ class PuzzleDeal {
       settled.falls,
       progressBefore,
       linkBefore,
-      markerBefore,
+      markersBefore,
+      List.unmodifiable(swaps),
     );
   }
 
