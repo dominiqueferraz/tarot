@@ -17,9 +17,13 @@ Iterable<ProbeResult> probeCampaignDeal(PuzzleDefinition puzzle) sync* {
     for (var cell = 0; cell < size.cellCount; cell++)
       size.neighbours(cell).toList(),
   ];
+  final checker = StrokeChecker(puzzle);
   final outlines = [
-    for (final corners in StrokeChecker(puzzle).rectangleOutlines())
+    for (final corners in checker.rectangleOutlines())
       [...corners, corners.first],
+    if (puzzle.allowsDiamonds)
+      for (final corners in checker.diamondOutlines())
+        [...corners, corners.first],
   ];
 
   for (final strategy in ProbeStrategy.values) {
@@ -30,11 +34,7 @@ Iterable<ProbeResult> probeCampaignDeal(PuzzleDefinition puzzle) sync* {
       final guide = deal.guide;
       final move = guide == null
           ? _pickMove(deal, strategy, neighbours, outlines)
-          : (
-              path: guide.path,
-              armLink: guide.cue == GuideCue.linkSquare,
-              score: 0,
-            );
+          : (path: guide.path, armLink: guide.cue.createsLink, score: 0);
       if (move == null) break;
       if (deal.play(move.path, armLink: move.armLink) == null) {
         throw StateError('Probe chose an illegal stroke on ${puzzle.id}.');
@@ -65,7 +65,7 @@ _Move? _pickMove(
       (total, entry) => total + math.min(entry.value, remaining[entry.key]!),
     );
     final area = stroke.cleared.length;
-    final aim = stroke.isRectangle ? 0 : gain;
+    final aim = stroke.isShape ? 0 : gain;
     final linked = stroke.linkedTargets
         .where((cell) => remaining[cell]! > 0)
         .length;

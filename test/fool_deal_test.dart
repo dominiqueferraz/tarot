@@ -37,12 +37,14 @@ PuzzleDefinition _puzzle(
   List<String> board,
   List<Map<String, Object?>> targets, {
   LinkHand? linkHand,
+  bool diamonds = false,
   List<String>? ribbons,
   Map<String, Object?>? markerCircuit,
   List<Map<String, Object?>> guide = const [],
 }) => PuzzleCatalog.parse(
   jsonEncode({
     'version': 2,
+    if (diamonds) 'diamondFrom': 'fixture',
     'rules': _source['rules'],
     'puzzles': [
       {
@@ -119,11 +121,25 @@ void main() {
             reason: puzzle.id,
           );
         }
+        expect(puzzle.allowsDiamonds, index >= 5, reason: puzzle.id);
         if (index == 0) expect(puzzle.masked, isEmpty);
         if (index >= 1 && index <= 4) expect(puzzle.masked, isNotEmpty);
         if (index < 20) expect(puzzle.masked.every(puzzle.isWaterGap), isTrue);
         expect(PuzzleDeal(puzzle).board, puzzle.opening);
       }
+      final mooring = catalog.puzzles[5];
+      final lesson = mooring.guide.single;
+      expect(lesson.cue, GuideCue.diamond);
+      final corners = mooring.size.diamondCorners(lesson.path)!;
+      expect(
+        mooring.size.rowOf(corners[2]) - mooring.size.rowOf(corners[0]),
+        2,
+      );
+      expect(
+        mooring.size.columnOf(corners[1]) - mooring.size.columnOf(corners[3]),
+        2,
+      );
+      expect(catalog.puzzles[10].guide.first.cue, GuideCue.linkDiamond);
       expect(
         catalog.puzzles[1].guide.map((lesson) => lesson.cue),
         containsAll([GuideCue.waterRoute, GuideCue.waterEnclose]),
@@ -205,7 +221,7 @@ void main() {
       final repeat = PuzzleDeal(puzzle);
       while (deal.guide != null) {
         final lesson = deal.guide!;
-        final arm = lesson.cue == GuideCue.linkSquare;
+        final arm = lesson.cue.createsLink;
         expect(deal.demonstration, isNotNull, reason: puzzle.id);
         if (arm) {
           expect(deal.play(lesson.path), isNull);
@@ -246,6 +262,95 @@ void main() {
       expect(deal.stars, 3);
     },
   );
+
+  test(
+    'a symmetric diamond clears one suit globally and only scores locally',
+    () {
+      const board = [
+        'SCCCCCC',
+        'CCCSCCC',
+        'CCSCLCC',
+        'CSCLSSC',
+        'CCCLCCC',
+        'CCCSCCC',
+        'LCCCCCS',
+      ];
+      final targets = [
+        _target('D4', 'S', 'bowCord'),
+        _target('E3', 'S', 'sternCord'),
+        _target('D5', 'C', 'millInlet'),
+        _target('A7', 'S', 'mooringCord'),
+      ];
+      final puzzle = _puzzle(board, targets, diamonds: true);
+      final size = puzzle.size;
+      final deal = PuzzleDeal(puzzle);
+      List<int> route(String path) => cells(path, size: size);
+
+      expect(size.diamondCorners(route('D1 F3 E4 C2 D1')), isNull);
+      expect(size.diamondCorners(route('D1 E2 D3 C2 D1')), isNotNull);
+      final move = route('D2 E3 F4 E5 D6 C5 B4 C3 D2');
+      expect(PuzzleDeal(_puzzle(board, targets)).inspect(move), isNull);
+      final fromSide = deal.inspect(route('E3 F4 D6 B4 D2 E3'));
+      final preview = deal.inspect(move)!;
+      expect(preview.isDiamond, isTrue);
+      expect(fromSide?.cleared, preview.cleared);
+      expect(preview.cleared, {
+        for (final (cell, suit) in deal.board.indexed)
+          if (suit == Suit.sword) cell,
+      });
+      expect(preview.gains, {
+        size.parseCell('D4'): 10,
+        size.parseCell('E3'): 10,
+      });
+      final turn = deal.play(move.reversed.toList())!;
+      expect(turn.stroke.gains, preview.gains);
+      expect(deal.moves, 1);
+      expect(
+        turn.falls.where((fall) => fall.fromRow < 0).length,
+        preview.cleared.length,
+      );
+
+      final insideWater = [...board]..[3] = 'CS.LSSC';
+      final onWater = [...board]..[4] = 'CCCL.CC';
+      expect(
+        PuzzleDeal(_puzzle(insideWater, targets, diamonds: true)).inspect(move),
+        isNotNull,
+      );
+      expect(
+        PuzzleDeal(_puzzle(onWater, targets, diamonds: true)).inspect(move),
+        isNull,
+      );
+    },
+  );
+
+  test('an armed diamond links three fixed corners across their suits', () {
+    final puzzle = _puzzle(
+      ['CCSCC', 'CCCCC', 'LOOOL', 'CCCCC', 'CCLCC'],
+      [
+        _target('A3', 'S', 'bowCord'),
+        _target('E3', 'O', 'paymentPan'),
+        _target('C5', 'C', 'millInlet'),
+      ],
+      diamonds: true,
+      linkHand: LinkHand.dealt,
+    );
+    final size = puzzle.size;
+    final deal = PuzzleDeal(puzzle);
+    final corners = cells('C1 E3 C5 A3 C1', size: size);
+    expect(deal.play(corners), isNull);
+    expect(deal.moves, 0);
+    expect(deal.linkAvailable, isTrue);
+    expect(deal.play(corners, armLink: true)?.stroke.gains, {
+      size.parseCell('A3'): 1,
+    });
+    expect(deal.link!.cells, puzzle.targets.keys.toSet());
+    expect(deal.link!.movesLeft, 3);
+    expect(deal.linkAvailable, isFalse);
+    expect(deal.play(cells('C3 D3', size: size))?.stroke.gains, {
+      for (final cell in puzzle.targets.keys) cell: 2,
+    });
+    expect(deal.link!.movesLeft, 2);
+  });
 
   test('a square needs an armed, dealt Fool to create a link', () {
     for (final hand in [null, LinkHand.dealt]) {
@@ -342,7 +447,17 @@ void main() {
         reason: direction.name,
       );
     }
-    for (final corners in StrokeChecker(puzzle).rectangleOutlines()) {
+    final checker = StrokeChecker(puzzle);
+    for (final corners in checker.diamondOutlines()) {
+      if (size.coversDiamond(corners, inlet)) {
+        expect(
+          corners,
+          contains(inlet),
+          reason: corners.map(size.cellLabel).join(' '),
+        );
+      }
+    }
+    for (final corners in checker.rectangleOutlines()) {
       if (!size.coversCell(corners, inlet)) continue;
       expect(
         corners.any(

@@ -754,6 +754,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       GuideCue.match => strings.guideMatch,
       GuideCue.square => strings.guideSquare,
       GuideCue.rectangle => strings.guideRectangle,
+      GuideCue.diamond => strings.guideDiamond(suit),
       GuideCue.enclose => strings.guideEnclose(
         suit,
         _puzzle.rules.shapeProgress,
@@ -766,6 +767,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _linkArmed
             ? strings.guideLinkSquare(stroke.linkedTargets.length)
             : strings.guideArmLink,
+      GuideCue.linkDiamond =>
+        _linkArmed ? strings.guideLinkDiamond : strings.guideArmLink,
       GuideCue.linkedAim => strings.guideLinkedAim(
         suit,
         stroke.gains.values.first,

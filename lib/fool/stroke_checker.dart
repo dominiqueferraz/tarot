@@ -1,13 +1,15 @@
 import 'puzzle_definition.dart';
 import 'stroke.dart';
 
+enum StrokeShape { rectangle, diamond }
+
 class Stroke {
   const Stroke(
     this.suit,
     this.path,
     this.cleared,
     this.gains, {
-    this.isRectangle = false,
+    this.shape,
     this.linkedTargets = const {},
   });
 
@@ -16,7 +18,10 @@ class Stroke {
   final Set<int> cleared;
   final Map<int, int> gains;
   int get totalGain => gains.values.fold(0, (total, value) => total + value);
-  final bool isRectangle;
+  final StrokeShape? shape;
+  bool get isRectangle => shape == StrokeShape.rectangle;
+  bool get isDiamond => shape == StrokeShape.diamond;
+  bool get isShape => shape != null;
   final Set<int> linkedTargets;
 }
 
@@ -46,7 +51,14 @@ class StrokeChecker {
     }
     if (path.first == path.last) {
       final corners = _size.rectangleCorners(path);
-      return corners == null ? null : _rectangle(board, corners, armLink);
+      if (corners != null) {
+        return _shape(board, corners, StrokeShape.rectangle, armLink);
+      }
+      if (!puzzle.allowsDiamonds) return null;
+      final diamond = _size.diamondCorners(path);
+      return diamond == null
+          ? null
+          : _shape(board, diamond, StrokeShape.diamond, armLink);
     }
     final suit = board[path.first];
     if (suit == null || path.toSet().length != path.length) return null;
@@ -97,49 +109,64 @@ class StrokeChecker {
     return match;
   }
 
-  Stroke? _rectangle(List<Suit?> board, List<int> corners, bool armLink) {
-    if (!_outlineIsOpen(corners)) return null;
+  Stroke? _shape(
+    List<Suit?> board,
+    List<int> corners,
+    StrokeShape shape,
+    bool armLink,
+  ) {
+    final diamond = shape == StrokeShape.diamond;
+    final covers = diamond ? _size.coversDiamond : _size.coversCell;
+    final open = diamond
+        ? _diamondOutlineIsOpen(corners)
+        : _outlineIsOpen(corners);
+    if (!open) return null;
+
+    final a = corners[0];
+    final b = corners[2];
+    final square =
+        (_size.columnOf(a) - _size.columnOf(b)).abs() ==
+        (_size.rowOf(a) - _size.rowOf(b)).abs();
+    final targets = corners.where(puzzle.hasFixedTarget).toSet();
+    final links = armLink && (diamond || square) && targets.length >= 2;
+    if (diamond && targets.isNotEmpty && !links) return null;
+
     final cornerSuit = matchingCorners(board, corners);
     if (cornerSuit == null) return null;
-    final cleared = {
-      for (var cell = 0; cell < _size.cellCount; cell++)
-        if (board[cell] != null && _size.coversCell(corners, cell)) cell,
-    };
-    final pieceGain =
-        cleared.where((cell) => board[cell] == cornerSuit).length *
-        puzzle.rules.cornerProgressPerPiece;
+    final cleared = <int>{};
+    var localMatchingPieces = 0;
+    for (var cell = 0; cell < _size.cellCount; cell++) {
+      final suit = board[cell];
+      if (suit == null) continue;
+      final covered = covers(corners, cell);
+      if (diamond ? suit == cornerSuit : covered) cleared.add(cell);
+      if (covered && suit == cornerSuit) localMatchingPieces++;
+    }
+    final pieceGain = localMatchingPieces * puzzle.rules.cornerProgressPerPiece;
     final gains = {
       for (final entry in puzzle.targets.entries)
         if (puzzle.hasFixedTarget(entry.key) &&
             entry.value.suit == cornerSuit &&
             entry.value.aimDirection == null &&
-            _size.coversCell(corners, entry.key))
+            covers(corners, entry.key))
           entry.key:
               pieceGain +
-              (corners.contains(entry.key) ? 0 : puzzle.rules.shapeProgress),
+              (targets.contains(entry.key) ? 0 : puzzle.rules.shapeProgress),
     };
-    final a = corners[0];
-    final b = corners[2];
-    final linksCorners =
-        armLink &&
-        (_size.columnOf(a) - _size.columnOf(b)).abs() ==
-            (_size.rowOf(a) - _size.rowOf(b)).abs();
-    final linkedTargets = linksCorners
-        ? corners.where(puzzle.hasFixedTarget).toSet()
-        : const <int>{};
     return Stroke(
       cornerSuit,
       [...corners, corners.first],
       cleared,
       Map.unmodifiable(gains),
-      isRectangle: true,
-      linkedTargets: linkedTargets.length < 2
-          ? const {}
-          : Set.unmodifiable(linkedTargets),
+      shape: shape,
+      linkedTargets: links ? Set.unmodifiable(targets) : const {},
     );
   }
 
-  bool hasLegalStroke(List<Suit?> layout) {
+  bool _diamondOutlineIsOpen(List<int> corners) =>
+      !puzzle.masked.any((cell) => _size.onDiamondPerimeter(corners, cell));
+
+  bool hasLegalStroke(List<Suit?> layout, {bool canLink = false}) {
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final suit = layout[cell];
       if (suit != null &&
@@ -147,9 +174,40 @@ class StrokeChecker {
         return true;
       }
     }
-    return rectangleOutlines().any(
+    if (rectangleOutlines().any(
       (corners) => matchingCorners(layout, corners) != null,
-    );
+    )) {
+      return true;
+    }
+    return puzzle.allowsDiamonds &&
+        diamondOutlines().any((corners) {
+          final targets = corners.where(puzzle.hasFixedTarget).length;
+          return (targets == 0 || (canLink && targets >= 2)) &&
+              matchingCorners(layout, corners) != null;
+        });
+  }
+
+  Iterable<List<int>> diamondOutlines() sync* {
+    for (var row = 1; row < _size.rows - 1; row++) {
+      for (var column = 1; column < _size.columns - 1; column++) {
+        for (
+          var radius = 1;
+          column - radius >= 0 &&
+              column + radius < _size.columns &&
+              row - radius >= 0 &&
+              row + radius < _size.rows;
+          radius++
+        ) {
+          final corners = [
+            _size.cellAt(column, row - radius)!,
+            _size.cellAt(column + radius, row)!,
+            _size.cellAt(column, row + radius)!,
+            _size.cellAt(column - radius, row)!,
+          ];
+          if (_diamondOutlineIsOpen(corners)) yield corners;
+        }
+      }
+    }
   }
 
   Iterable<List<int>> rectangleOutlines() sync* {

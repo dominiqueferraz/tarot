@@ -68,7 +68,7 @@
   "helpLinkSquareDiagram": "Un cuadrado tiene dos objetivos en esquinas opuestas y bastos en las demás.",
   "helpLinkAim": "Apunta a un objetivo",
   "helpLinkAimDiagram": "Dos bastos apuntan al marcador. Un enlace azul lleva el efecto al otro objetivo. Ambos suman 2.",
-  "helpLinkBody": "Activa Enlace en el mazo. Cierra un cuadrado con 2 o 3 objetivos fijos en las esquinas. El enlace dura 1 jugada por objetivo.",
+  "helpLinkBody": "Activa Enlace en el mazo. Cierra un cuadrado o rombo con 2 o 3 objetivos fijos en las esquinas. El enlace dura 1 jugada por objetivo.",
   "helpLinkedHitBody": "Un trazo que acierte en un objetivo enlazado suma lo mismo a todos, aunque sean de distintos palos.",
   "helpTogetherBody": "Aquí ambos objetivos deben llenarse en la misma jugada. Si solo se llena uno, pierde 1 por el derrame.",
   "home": "Inicio",
@@ -209,9 +209,14 @@
   "theTravellerTitle": "El Viajero",
   "theTravellerObjective": "Ilumina el embarcadero y ayuda al viajero a cruzar.",
   "linkPower": "Enlace",
-  "linkDescription": "Enlaza objetivos fijos con un cuadrado. Un acierto dirigido a uno puntúa en todos.",
+  "linkDescription": "Enlaza objetivos fijos con un cuadrado o rombo. Un acierto dirigido a uno puntúa en todos.",
   "linkUsesPerAttempt": "1 uso por intento",
-  "guideArmLink": "Abre el mazo y elige Enlace. Luego cierra el cuadrado marcado.",
+  "guideArmLink": "Abre el mazo y elige Enlace. Luego traza la figura marcada.",
   "guideWaterRoute": "Traza {suit} alrededor del agua y apunta al farol.",
-  "guideWaterEnclose": "Un rectángulo puede rodear agua. Mantén sus lados en el tablero."
+  "guideWaterEnclose": "Un rectángulo puede rodear agua. Mantén sus lados en el tablero.",
+  "guideDiamond": "Cierra el rombo para retirar todas las piezas de {suit}.",
+  "guideLinkDiamond": "Cierra el rombo pasando por ambos objetivos para enlazarlos.",
+  "helpDiamondDiagram": "Cuatro Bastos forman un rombo de diagonales iguales alrededor del hito. Hay otro Basto fuera del rombo.",
+  "helpDiamondBody": "Cierra un rombo de diagonales iguales con cuatro esquinas del mismo palo para retirar ese palo del tablero.",
+  "helpDiamondScore": "Los objetivos del mismo palo puntúan por las piezas de ese palo dentro o en el borde del rombo, con {bonus} puntos extra fuera de las esquinas."
 }

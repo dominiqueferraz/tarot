@@ -334,7 +334,7 @@ The legacy atlas sketched about 60 concepts in 220 levels. The later volume esti
 
 | Span | Levels | What arrives | Weighted concepts | Levels per concept |
 |---|---|---|---|---|
-| Prologue · the Fool, then transition | 001–020 | Opening rules at 001, water gaps at 002, the Fool’s Link at 011, movement at 016 | See required sequence | One eligible debut per five levels |
+| Prologue · the Fool, then transition | 001–020 | Opening rules at 001, water gaps at 002, diamonds at 006, the Fool’s Link at 011, movement at 016 | See required sequence | One eligible debut per five levels |
 | Volume 1 · Act I | 21–160 (7 × 20) | Seven powers, the trump rule, values and feeding (with the Empress, replacing root beds), about two other rules or extensions, path constraints | ~12 | ~12 |
 | Volume 2 · Act II | 161–328 (7 × 24) | Seven powers, the actor grammar, the elemental dignity grammar (Temperance), long-trace charges at ½, system extensions, scene tracks, conservation constraints | ~12 | ~14 |
 | Volume 3 · Act III | 329–524 (7 × 28) | Seven powers, extensions, the World's seams, "the reading", order constraints. The remaining dignity pairs appear untaught, at weight 0. The album completes. | ~10 | ~20 |
@@ -614,7 +614,7 @@ Volume 2 chapters (about 24 boards) add two more reprises and two more combinati
 
 ### 12 · Archived lozenge studies
 
-The notes below record the older web experiments with area clears. The mobile opening teaches squares and rectangles with those powers. A later puzzle group introduces lozenges with a separate combo set. [Current gesture rules](product-requirements.md#what-happens-under-the-finger)
+The notes below record the older web experiments with area clears. The mobile opening teaches squares and rectangles with those powers. Level 006 introduces symmetric diamonds for board-wide suit clears. The older lozenges below used area clears. [Current gesture rules](product-requirements.md#what-happens-under-the-finger)
 
 Ordinary traces stay horizontal and vertical, and the last segment aims. The design supports lozenges, squares and triangles as closed shapes with the same area clear and scoring rules. A lozenge closes four diagonal sides around an area. The turns define a shape's corners, so a player can start midway along a side or at a corner and take either direction. Sides can pass over targets. Keep the outline clear of blocked cells. A target at a turn normally counts as the suit it accepts. The trail marker in The First Step can match any suit at a corner and gains light only from Wand shapes. [Opening rules and playtest status](opening-deals.md#rules-in-play)
 

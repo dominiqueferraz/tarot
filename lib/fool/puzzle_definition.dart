@@ -105,16 +105,21 @@ enum GuideCue {
   match,
   square,
   rectangle,
+  diamond,
   enclose,
   aim,
   wildcard,
   linkSquare,
+  linkDiamond,
   linkedAim,
   waterRoute,
-  waterEnclose,
+  waterEnclose;
+
+  bool get createsLink => this == linkSquare || this == linkDiamond;
+  bool get isDiamond => this == diamond || this == linkDiamond;
 }
 
-enum HintTail { top, right, bottom }
+enum HintTail { top, right, bottom, left }
 
 typedef HintPlacement = ({double x, double y, HintTail tail});
 
@@ -392,6 +397,7 @@ class PuzzleDefinition {
     required this.refill,
     required this.guide,
     required this.linkHand,
+    required this.allowsDiamonds,
     required this.rules,
   });
 
@@ -412,6 +418,7 @@ class PuzzleDefinition {
   final Refill refill;
   final List<GuideMove> guide;
   final LinkHand? linkHand;
+  final bool allowsDiamonds;
   final PuzzleRules rules;
 
   bool hasFixedTarget(int cell) =>
@@ -424,7 +431,11 @@ class PuzzleDefinition {
 
   bool isWaterGap(int cell) => masked.contains(cell) && !rocks.contains(cell);
 
-  factory PuzzleDefinition._read(Map<String, Object?> data, PuzzleRules rules) {
+  factory PuzzleDefinition._read(
+    Map<String, Object?> data,
+    PuzzleRules rules, {
+    required bool allowsDiamonds,
+  }) {
     final id = _field<String>(data, 'id');
     final scene = _field<String>(data, 'scene');
     final difficulty = data.containsKey('difficulty')
@@ -511,10 +522,12 @@ class PuzzleDefinition {
           );
     if (linkHand == null &&
         guide.any(
-          (move) =>
-              move.cue == GuideCue.linkSquare || move.cue == GuideCue.linkedAim,
+          (move) => move.cue.createsLink || move.cue == GuideCue.linkedAim,
         )) {
       throw const FormatException('A Link guide needs the Fool in hand.');
+    }
+    if (!allowsDiamonds && guide.any((move) => move.cue.isDiamond)) {
+      throw const FormatException('A diamond guide needs diamonds enabled.');
     }
     final drift = data['markerDrift'];
     final circuit = data['markerCircuit'];
@@ -598,6 +611,7 @@ class PuzzleDefinition {
       ),
       guide: guide,
       linkHand: linkHand,
+      allowsDiamonds: allowsDiamonds,
       rules: rules,
     );
   }
@@ -632,10 +646,19 @@ class PuzzleCatalog {
     );
     final puzzles = <PuzzleDefinition>[];
     final ids = <String>{};
+    final diamondFrom = data['diamondFrom'] == null
+        ? null
+        : _field<String>(data, 'diamondFrom');
+    var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
       final definition = _object(entry, 'puzzle');
       try {
-        final puzzle = PuzzleDefinition._read(definition, rules);
+        allowsDiamonds = allowsDiamonds || definition['id'] == diamondFrom;
+        final puzzle = PuzzleDefinition._read(
+          definition,
+          rules,
+          allowsDiamonds: allowsDiamonds,
+        );
         if (puzzle.id.isEmpty || !ids.add(puzzle.id)) {
           throw const FormatException(
             'Puzzle IDs must be unique and nonempty.',
@@ -645,6 +668,9 @@ class PuzzleCatalog {
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');
       }
+    }
+    if (diamondFrom != null && !allowsDiamonds) {
+      throw const FormatException('The first diamond puzzle is missing.');
     }
     if (puzzles.isEmpty) {
       throw const FormatException('The catalog needs a puzzle.');

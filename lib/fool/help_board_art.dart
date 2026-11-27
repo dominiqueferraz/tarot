@@ -28,7 +28,8 @@ class HelpBoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final rectangle = path.first == path.last;
+    final closed = path.first == path.last;
+    final diamond = closed && board.diamondCorners(path) != null;
     final bounds = Offset.zero & size;
     final pitch = size.width / board.columns;
     canvas.save();
@@ -37,7 +38,7 @@ class HelpBoardPainter extends CustomPainter {
     final pieceInk = Paint();
     for (var cell = 0; cell < board.cellCount; cell++) {
       final point = _center(cell);
-      final covered = rectangle && board.coversCell(path, cell);
+      final covered = closed && !diamond && board.coversCell(path, cell);
       final tile = Rect.fromCenter(center: point, width: _tile, height: _tile);
       pieceInk.color = targets.containsKey(cell)
           ? const Color(0xFFEACD94)
@@ -94,7 +95,7 @@ class HelpBoardPainter extends CustomPainter {
       }
     }
 
-    for (final cell in path.toSet()) {
+    for (final cell in diamond ? const <int>{} : path.toSet()) {
       final center = _center(cell);
       canvas.drawCircle(center, 36, Paint()..color = const Color(0xFFFAEBC6));
       canvas.drawCircle(center, 36, _pen(traceCopper, 4));
@@ -103,7 +104,7 @@ class HelpBoardPainter extends CustomPainter {
     for (final entry in pieces.entries) {
       final active =
           path.contains(entry.key) ||
-          rectangle && board.coversCell(path, entry.key);
+          closed && !diamond && board.coversCell(path, entry.key);
       artwork.paint(
         canvas,
         _suitArt(entry.value),
@@ -137,7 +138,7 @@ class HelpBoardPainter extends CustomPainter {
         scale: .51,
       );
     }
-    final aim = rectangle ? null : board.aimOf(path);
+    final aim = closed ? null : board.aimOf(path);
     if (aim != null && gains.containsKey(aim)) {
       _arrow(canvas, _center(path.last), _center(aim), traceCopper, .5);
     }

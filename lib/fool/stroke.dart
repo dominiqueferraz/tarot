@@ -108,7 +108,39 @@ class BoardSize {
         row == rowOf(b);
   }
 
-  List<int>? rectangleCorners(List<int> path) {
+  List<int>? rectangleCorners(List<int> path) =>
+      _outlineCorners(path, diagonal: false);
+
+  List<int>? diamondCorners(List<int> path) {
+    final corners = _outlineCorners(path, diagonal: true);
+    if (corners == null) return null;
+    final first = corners.first;
+    final next = corners[1];
+    final radius = (columnOf(first) - columnOf(next)).abs();
+    return corners.asMap().entries.every((corner) {
+          final end = corners[(corner.key + 1) % corners.length];
+          return (columnOf(corner.value) - columnOf(end)).abs() == radius;
+        })
+        ? corners
+        : null;
+  }
+
+  int _diamondDistance(List<int> corners, int cell) {
+    final column = (columnOf(corners[0]) + columnOf(corners[2])) ~/ 2;
+    final row = (rowOf(corners[0]) + rowOf(corners[2])) ~/ 2;
+    return (columnOf(cell) - column).abs() + (rowOf(cell) - row).abs();
+  }
+
+  int _diamondRadius(List<int> corners) =>
+      (columnOf(corners[0]) - columnOf(corners[1])).abs();
+
+  bool coversDiamond(List<int> corners, int cell) =>
+      _diamondDistance(corners, cell) <= _diamondRadius(corners);
+
+  bool onDiamondPerimeter(List<int> corners, int cell) =>
+      _diamondDistance(corners, cell) == _diamondRadius(corners);
+
+  List<int>? _outlineCorners(List<int> path, {required bool diagonal}) {
     if (path.length < 5 || path.first != path.last) return null;
     final sides = <(int, int)>[];
     final edge = path.length - 1;
@@ -117,7 +149,9 @@ class BoardSize {
     for (var i = 0; i < edge; i++) {
       final dx = columnOf(path[i + 1]) - columnOf(path[i]);
       final dy = rowOf(path[i + 1]) - rowOf(path[i]);
-      if (dx != 0 && dy != 0) return null;
+      if (diagonal ? dx == 0 || dx.abs() != dy.abs() : dx != 0 && dy != 0) {
+        return null;
+      }
       sides.add((dx.sign, dy.sign));
     }
 

@@ -1945,14 +1945,20 @@ class TableauPainter extends CustomPainter {
       if (path.isNotEmpty) {
         canvas.save();
         canvas.clipPath(pieceBounds);
+        final diagonal =
+            puzzle.allowsDiamonds &&
+            path.length > 1 &&
+            _size.columnOf(path[0]) != _size.columnOf(path[1]) &&
+            _size.rowOf(path[0]) != _size.rowOf(path[1]);
         _paintStroke(
           canvas,
           preview?.path ?? path,
           rejected ? rust : traceCopper,
+          markPieces: !diagonal && demonstration?.isDiamond != true,
         );
         canvas.restore();
         final stroke = preview;
-        if (stroke != null && !stroke.isRectangle) {
+        if (stroke != null && !stroke.isShape) {
           _paintAim(canvas, stroke, traceCopper);
         }
       }
@@ -1987,7 +1993,7 @@ class TableauPainter extends CustomPainter {
   void _paintLink(Canvas canvas, TargetLink link) {
     final stroke = turn?.stroke;
     final sharing =
-        stroke != null && !stroke.isRectangle && stroke.gains.length > 1;
+        stroke != null && !stroke.isShape && stroke.gains.length > 1;
     final connecting = stroke?.linkedTargets.isNotEmpty ?? false;
     final flash = reducedMotion || !(sharing || connecting)
         ? 0.0
@@ -2052,7 +2058,8 @@ class TableauPainter extends CustomPainter {
             scale: size,
             opacity: 1 - dissolve,
           );
-          if (!rectangle || turn.stroke.path.contains(cell)) {
+          if (!turn.stroke.isDiamond &&
+              (!rectangle || turn.stroke.path.contains(cell))) {
             canvas.drawCircle(
               _center(cell),
               22 + dissolve * 15,
@@ -2063,7 +2070,7 @@ class TableauPainter extends CustomPainter {
           _paintPiece(canvas, suit, _center(cell));
         }
       }
-      if (turn.stroke.gains.isNotEmpty && !turn.stroke.isRectangle) {
+      if (turn.stroke.gains.isNotEmpty && !turn.stroke.isShape) {
         final aim = _size.aimOf(turn.stroke.path)!;
         final point = Offset.lerp(
           _center(turn.stroke.path.last),
@@ -2127,11 +2134,13 @@ class TableauPainter extends CustomPainter {
         guideInk,
       );
     }
-    final corners = clue.isRectangle
+    final corners = clue.isShape
         ? points.take(points.length - 1)
         : [points.first, points.last];
-    for (final corner in corners) {
-      canvas.drawCircle(corner, 38, _pen(blue.withValues(alpha: .55), 2.6));
+    if (!clue.isDiamond) {
+      for (final corner in corners) {
+        canvas.drawCircle(corner, 38, _pen(blue.withValues(alpha: .55), 2.6));
+      }
     }
     final progress = reducedMotion
         ? 0.0
@@ -2149,9 +2158,9 @@ class TableauPainter extends CustomPainter {
     )!;
     final active = _path([...points.take(segment + 1), tip]);
     canvas.drawPath(active, _pen(blue, 6));
-    if (!clue.isRectangle && clue.gains.isNotEmpty) {
+    if (!clue.isShape && clue.gains.isNotEmpty) {
       _paintAim(canvas, clue, rust);
-    } else if (!clue.isRectangle || reducedMotion) {
+    } else if (!clue.isShape || reducedMotion) {
       _arrow(canvas, points[points.length - 2], points.last, blue, .5);
     }
     _paintHand(canvas, tip);
@@ -2168,11 +2177,17 @@ class TableauPainter extends CustomPainter {
     canvas.restore();
   }
 
-  void _paintStroke(Canvas canvas, List<int> cells, Color color) {
+  void _paintStroke(
+    Canvas canvas,
+    List<int> cells,
+    Color color, {
+    required bool markPieces,
+  }) {
     final points = cells.map(_center).toList();
     final outline = _path(points);
     canvas.drawPath(outline, _pen(paper, 10));
     canvas.drawPath(outline, _pen(color, 5));
+    if (!markPieces) return;
     for (final point in points) {
       canvas.drawCircle(
         point,

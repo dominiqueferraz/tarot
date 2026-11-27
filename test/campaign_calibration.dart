@@ -53,7 +53,7 @@ const campaignCalibration = <String, Calibration>{
     6,
     10,
     20,
-    Recovery(1, 'D3 E3', finishBy: 13),
+    Recovery(2, 'B3 B4 C4 C5', finishBy: 13),
     lastMoveWin: true,
   ),
   '007': Calibration(

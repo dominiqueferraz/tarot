@@ -17,12 +17,12 @@ Level 001 establishes the opening rules and 002 teaches fixed water gaps as the 
 | 003 | High Water | Clear pieces below the Cups to set up a score on a board with a corner cutout. |
 | 004 | Quay Cord | Cut one cord with Swords. A side inlet changes the approach to the cord. |
 | 005 | The Ferryman’s Fare | Pay one fixed Coin pan. A short channel changes where a useful rectangle fits. |
-| 006 | The Mooring | Choose between an opening cut into one cord and a rectangle that starts both. Use the fall to set up the remaining cuts. |
-| 007 | Two Pans | Choose which pan to pay with the central Coin pair. Find a rectangle around the pools or use the open approach to each pan. |
+| **006** | The Mooring | Close a guided 2 × 2 Sword diamond to start cutting the bow cord and clear Swords across the board. Use the fall to finish both cords. |
+| 007 | Two Pans | Choose which pan to pay with the central Coin pair. Find a square or diamond around the pools, or use the open approach to each pan. |
 | 008 | The Mill Basins | Prepare Cup pours for two fixed targets. Clearing for one can set up a rectangle for the other. |
 | 009 | Night Fishing | Light a lamp and cut a cord. Use the fall from the first job to set up the second. |
 | 010 | Market Day | Open up to 8 × 10. Work toward the lamp, inlet and pan in three different parts of the market. |
-| **011** | The Drawbridge | Lend Link for two fixed inlets. Teach arming the Fool, closing the square and sharing a pour. Award the Fool on the first clear. |
+| **011** | The Drawbridge | Lend Link for two fixed inlets. Teach arming the Fool, closing a diamond through both inlets and sharing a pour. Award the Fool on the first clear. |
 | 012 | The Broken Road | Choose a shot into either of two linked Coin targets. Reach the bank by tracing around the water. |
 | 013 | Across the Channel | Use opposite approach lanes for the inlets on the 8 × 8 board. Plan a Cup aim before linking across the channel. |
 | 014 | Lamp and Line | Link a fixed lamp and a cord, then decide which scoring suit has the useful shot. |
@@ -153,7 +153,7 @@ The PRD sketches three return visits. They can open with their own local problem
 
 These layouts and draft briefs record the pre-redesign sequence, including the sixteen playable deals. Use them for replays and as references when authoring the [required opening sequence](#required-opening-sequence).
 
-Trace a single suit through horizontal or vertical neighbours and aim with the last step, or close a square or rectangle with matching ordinary corners to clear an area. A square links two or more fixed targets at its corners even when their scoring suits differ. Both strokes resolve on release and refill the board. The goal tracker shows the scoring suits for each target. A later puzzle group introduces lozenges with its own combos. [Shared gesture rules](mechanics.md#board-and-strokes) · [The Fool’s Step replication spec](opening-deals.md#replicate-the-deal)
+Trace a single suit through horizontal or vertical neighbours and aim with the last step, or close a square or rectangle with matching ordinary corners to clear an area. A square links two or more fixed targets at its corners even when their scoring suits differ. Both strokes resolve on release and refill the board. The goal tracker shows the scoring suits for each target. The earlier web lozenge studies are preserved in the opening deals. [Shared gesture rules](mechanics.md#board-and-strokes) · [The Fool’s Step replication spec](opening-deals.md#replicate-the-deal)
 
 **What it teaches.** One basic target type per suit:
 - Wands light the lamp.

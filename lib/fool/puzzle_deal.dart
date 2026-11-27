@@ -32,7 +32,7 @@ typedef MarkerSwap = ({int target, int from, int to});
 
 class PuzzleDeal {
   PuzzleDeal(this.puzzle) : _board = puzzle.opening {
-    if (!_checker.hasLegalStroke(_board)) {
+    if (!_checker.hasLegalStroke(_board, canLink: puzzle.linkHand != null)) {
       throw FormatException(
         'Puzzle ${puzzle.id} needs a legal opening stroke.',
       );
@@ -115,14 +115,15 @@ class PuzzleDeal {
   );
 
   bool _matchesGuide(Stroke stroke, GuideMove guide) {
-    if (guide.cue == GuideCue.linkSquare && stroke.linkedTargets.isEmpty) {
+    if (guide.cue.createsLink && stroke.linkedTargets.isEmpty) {
       return false;
     }
     if (guide.cue == GuideCue.linkedAim &&
-        (link == null || stroke.isRectangle || stroke.gains.length < 2)) {
+        (link == null || stroke.isShape || stroke.gains.length < 2)) {
       return false;
     }
-    if (stroke.isRectangle) {
+    if (stroke.isShape) {
+      if (stroke.isDiamond != guide.cue.isDiamond) return false;
       if (guide.path.first != guide.path.last) return false;
       final taught = guide.path.toSet();
       final attempted = stroke.path.toSet();
@@ -193,6 +194,7 @@ class PuzzleDeal {
       stroke,
       lesson: lesson,
       keepPlayable: guide == null && !finished,
+      canLink: linkAvailable,
       occupied: markersBefore.values.toSet(),
     );
     _board = settled.board;
@@ -237,6 +239,6 @@ class PuzzleDeal {
     final lesson = guide;
     return lesson == null
         ? null
-        : inspect(lesson.path, armLink: lesson.cue == GuideCue.linkSquare);
+        : inspect(lesson.path, armLink: lesson.cue.createsLink);
   }
 }

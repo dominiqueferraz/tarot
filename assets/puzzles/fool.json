@@ -1,5 +1,6 @@
 {
   "version": 2,
+  "diamondFrom": "006",
   "rules": {"shapeProgress": 4, "cornerProgressPerPiece": 1, "refillSamples": 4, "refillLowerRow": 4, "refillLowerPairWeight": 2, "refillOtherPairWeight": 1, "refillAimWeight": 3},
   "puzzles": [
     {
@@ -98,7 +99,7 @@
       "id": "006",
       "scene": "dock",
       "textKey": "mooring",
-      "board": ["CWSOCOO", "W.SCSSO", "OSLSSWC", "SSWOSCS", "CSSSLSS", "OWSSOSC"],
+      "board": ["CWSOCOO", "W.SCSSO", "OSLSSWC", "SSSOSCS", "CSWSLSS", "OWSSOSC"],
       "targets": [
         {"cell": "C3", "suit": "S", "quota": 48, "label": "bowCord"},
         {"cell": "E5", "suit": "S", "quota": 52, "label": "sternCord"}
@@ -106,7 +107,15 @@
       "moves": 20,
       "difficulty": "normal",
       "par": 10,
-      "refill": {"type": "guided", "seed": 619, "weights": {"W": 1, "C": 1, "S": 2, "O": 1}}
+      "refill": {"type": "guided", "seed": 619, "weights": {"W": 1, "C": 1, "S": 2, "O": 1}},
+      "guide": [
+        {
+          "cue": "diamond",
+          "path": "C2 D3 C4 B3 C2",
+          "hint": [3.76, 2.5, "left"],
+          "arrivals": ["C", "SSW", "SSSC", "SWC", "SSW", "SCW", "SO"]
+        }
+      ]
     },
     {
       "id": "007",
@@ -169,7 +178,7 @@
       "id": "011",
       "scene": "drawbridge",
       "textKey": "drawbridge",
-      "board": ["SWCCC", "WSCCC", "LSWCC", "WSWCC", "WSLCC", "SWCCC", "WSCCC"],
+      "board": ["SWWCC", "WSCCC", "LSWCW", "WSWCC", "WSLCC", "SWCCC", "WSCCC"],
       "targets": [
         {"cell": "A3", "suit": "C", "quota": 2, "label": "drawbridgeInlet"},
         {"cell": "C5", "suit": "C", "quota": 4, "label": "landingBasin"}
@@ -180,10 +189,10 @@
       "refill": {"type": "ribbons", "columns": ["WS", "WS", "CW", "CO", "CC"]},
       "guide": [
         {
-          "cue": "linkSquare",
-          "path": "A3 C3 C5 A5 A3",
-          "hint": [3.4, 3.5, "right"],
-          "arrivals": ["WS", "WSW", "WC", "", ""]
+          "cue": "linkDiamond",
+          "path": "C1 E3 C5 A3 C1",
+          "hint": [3.65, 5.4, "top"],
+          "arrivals": ["WSWS", "WS", "CCC", "", "C"]
         },
         {"cue": "linkedAim", "path": "E5 D5", "hint": [4.0, 4.1, "bottom"], "arrivals": ["", "", "", "C", "C"]}
       ],

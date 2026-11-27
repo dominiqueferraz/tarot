@@ -99,7 +99,9 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     final topics = [
       _HelpTopic.trace,
       if (_knows(HelpMechanic.aim)) _HelpTopic.aim,
-      if (_knows(HelpMechanic.square) || _knows(HelpMechanic.rectangle))
+      if (_knows(HelpMechanic.square) ||
+          _knows(HelpMechanic.rectangle) ||
+          _knows(HelpMechanic.diamond))
         _HelpTopic.shapes,
       if (_knows(HelpMechanic.links)) _HelpTopic.links,
     ];
@@ -154,7 +156,16 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
             child: switch (_topic) {
               _HelpTopic.trace => _trace(strings),
               _HelpTopic.aim => _aim(strings),
-              _HelpTopic.shapes => _shapes(strings),
+              _HelpTopic.shapes => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                spacing: 16,
+                children: [
+                  if (_knows(HelpMechanic.square) ||
+                      _knows(HelpMechanic.rectangle))
+                    _shapes(strings),
+                  if (_knows(HelpMechanic.diamond)) _diamonds(strings),
+                ],
+              ),
               _HelpTopic.links => _links(strings),
             },
           ),
@@ -245,6 +256,26 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
             rules.cornerProgressPerPiece,
             rules.shapeProgress,
           ),
+      ],
+    );
+  }
+
+  Widget _diamonds(AppLocalizations strings) {
+    const path = [2, 8, 12, 6, 2];
+    final points =
+        4 * _puzzle.rules.cornerProgressPerPiece + _puzzle.rules.shapeProgress;
+    return _lesson(
+      _diagram(
+        strings.helpDiamondDiagram,
+        _wideBoard,
+        _pieces(_wideBoard, Suit.wand, {0, ...path}, skip: {7}),
+        path,
+        targets: const {7: _marker},
+        gains: {7: '+${strings.puzzleIndex(points)}'},
+      ),
+      [
+        strings.helpDiamondBody,
+        strings.helpDiamondScore(_puzzle.rules.shapeProgress),
       ],
     );
   }

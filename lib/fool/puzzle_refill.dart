@@ -53,6 +53,7 @@ class PuzzleRefill {
     Stroke stroke, {
     required GuideMove? lesson,
     required bool keepPlayable,
+    required bool canLink,
     Set<int> occupied = const {},
   }) {
     final columns = occupied.isEmpty ? _fixedColumns : _pieceColumns(occupied);
@@ -71,7 +72,7 @@ class PuzzleRefill {
           if (next[cell] == null) cell,
     ];
     _refill(next, vacancies, falls, lesson, columns);
-    if (keepPlayable) _keepBoardPlayable(next, falls, stroke);
+    if (keepPlayable) _keepBoardPlayable(next, falls, stroke, canLink: canLink);
     return (board: List.unmodifiable(next), falls: List.unmodifiable(falls));
   }
 
@@ -137,8 +138,13 @@ class PuzzleRefill {
     }
   }
 
-  void _keepBoardPlayable(List<Suit?> next, List<Fall> falls, Stroke stroke) {
-    if (checker.hasLegalStroke(next)) return;
+  void _keepBoardPlayable(
+    List<Suit?> next,
+    List<Fall> falls,
+    Stroke stroke, {
+    required bool canLink,
+  }) {
+    if (checker.hasLegalStroke(next, canLink: canLink)) return;
     final refill = puzzle.refill;
     final supply = refill is GuidedRefill ? refill.supply : null;
     final changeable = {
@@ -189,7 +195,7 @@ class PuzzleRefill {
       }
       return;
     }
-    final match = stroke.path.take(stroke.isRectangle ? 4 : 2).toSet();
+    final match = stroke.path.take(stroke.isShape ? 4 : 2).toSet();
     for (final (index, fall) in falls.indexed) {
       final cell = fall.toRow * _size.columns + fall.column;
       if (!changeable.containsKey(cell) ||

@@ -32,7 +32,7 @@ class GuideHint extends StatelessWidget {
             painter: _HintOutline(tail),
             child: Padding(
               padding: EdgeInsets.fromLTRB(
-                10,
+                10 + (tail == HintTail.left ? BoardStyle.hintTail : 0),
                 7 + (tail == HintTail.top ? BoardStyle.hintTail : 0),
                 11 + (tail == HintTail.right ? BoardStyle.hintTail : 0),
                 8 + (tail == HintTail.bottom ? BoardStyle.hintTail : 0),
@@ -63,9 +63,11 @@ class _HintPosition extends SingleChildLayoutDelegate {
   @override
   BoxConstraints getConstraintsForChild(BoxConstraints constraints) {
     final board = constraints.biggest;
-    final span = tail == HintTail.right
-        ? anchor.dx - BoardStyle.hintMargin
-        : board.width * .63;
+    final span = switch (tail) {
+      HintTail.right => anchor.dx - BoardStyle.hintMargin,
+      HintTail.left => board.width - anchor.dx - BoardStyle.hintMargin,
+      _ => board.width * .63,
+    };
     return BoxConstraints(
       maxWidth: math.max(0, math.min(span, BoardStyle.hintWidth)),
       maxHeight: math.max(0, board.height - BoardStyle.hintMargin * 2),
@@ -78,6 +80,7 @@ class _HintPosition extends SingleChildLayoutDelegate {
     final origin = switch (tail) {
       HintTail.top => Offset(x - childSize.width / 2, y),
       HintTail.right => Offset(x - childSize.width, y - childSize.height / 2),
+      HintTail.left => Offset(x, y - childSize.height / 2),
       HintTail.bottom => Offset(x - childSize.width / 2, y - childSize.height),
     };
     return Offset(
@@ -111,7 +114,7 @@ class _HintOutline extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final body = Rect.fromLTRB(
-      .6,
+      tail == HintTail.left ? BoardStyle.hintTail : .6,
       tail == HintTail.top ? BoardStyle.hintTail : .6,
       size.width - (tail == HintTail.right ? BoardStyle.hintTail : 2),
       size.height - (tail == HintTail.bottom ? BoardStyle.hintTail : 2),
@@ -137,6 +140,11 @@ class _HintOutline extends CustomPainter {
           body.bottomCenter - const Offset(5, 0),
         ],
         body.bottomLeft,
+        if (tail == HintTail.left) ...[
+          body.centerLeft + const Offset(0, 5),
+          Offset(.6, body.center.dy),
+          body.centerLeft - const Offset(0, 5),
+        ],
       ], true);
     canvas.drawPath(
       outline.shift(const Offset(1.5, 1.5)),

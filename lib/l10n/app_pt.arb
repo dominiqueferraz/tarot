@@ -68,7 +68,7 @@
   "helpLinkSquareDiagram": "Um quadrado tem dois alvos em cantos opostos e Bastões nos demais cantos.",
   "helpLinkAim": "Mire em um alvo",
   "helpLinkAimDiagram": "Dois Bastões miram no marcador. Um vínculo azul leva o efeito ao outro alvo. Os dois ganham 2.",
-  "helpLinkBody": "Ative Vínculo no baralho. Feche um quadrado com 2 ou 3 alvos fixos nos cantos. O vínculo dura 1 jogada por alvo.",
+  "helpLinkBody": "Ative Vínculo no baralho. Feche um quadrado ou losango com 2 ou 3 alvos fixos nos cantos. O vínculo dura 1 jogada por alvo.",
   "helpLinkedHitBody": "Um traço que acerta um alvo vinculado dá o mesmo progresso a todos, mesmo de naipes diferentes.",
   "helpTogetherBody": "Aqui os dois alvos precisam encher na mesma jogada. Se só um encher, ele transborda e perde 1.",
   "home": "Início",
@@ -209,9 +209,14 @@
   "theTravellerTitle": "O Viajante",
   "theTravellerObjective": "Ilumine o cais e ajude o viajante a atravessar.",
   "linkPower": "Vínculo",
-  "linkDescription": "Vincule alvos fixos com um quadrado. Um acerto direcionado em um vale para todos.",
+  "linkDescription": "Vincule alvos fixos com um quadrado ou losango. Um acerto direcionado em um vale para todos.",
   "linkUsesPerAttempt": "1 uso por tentativa",
-  "guideArmLink": "Abra o baralho e escolha Vínculo. Depois feche o quadrado marcado.",
+  "guideArmLink": "Abra o baralho e escolha Vínculo. Depois trace a forma marcada.",
   "guideWaterRoute": "Trace {suit} pelo contorno da água e mire no lampião.",
-  "guideWaterEnclose": "Um retângulo pode contornar a água. Mantenha os lados no tabuleiro."
+  "guideWaterEnclose": "Um retângulo pode contornar a água. Mantenha os lados no tabuleiro.",
+  "guideDiamond": "Feche o losango para limpar as peças de {suit} do tabuleiro.",
+  "guideLinkDiamond": "Feche o losango passando pelos dois alvos para vinculá-los.",
+  "helpDiamondDiagram": "Quatro Paus formam um losango de diagonais iguais em volta do marco. Há outro Pau fora do losango.",
+  "helpDiamondBody": "Feche um losango de diagonais iguais com quatro cantos do mesmo naipe para limpar esse naipe do tabuleiro.",
+  "helpDiamondScore": "Alvos do mesmo naipe pontuam pelas peças desse naipe dentro ou na borda do losango, com mais {bonus} pontos fora dos cantos."
 }

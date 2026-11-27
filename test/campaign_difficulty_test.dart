@@ -210,7 +210,7 @@ _Replay _replay(PuzzleDefinition puzzle, List<String> route) {
     if (freePlay && advanced == 0 && !linked) misses.add(deal.moves);
     if (linked) spentLink = true;
     if (turn.linkBefore case final TargetLink link
-        when !turn.stroke.isRectangle && advanced >= 2) {
+        when !turn.stroke.isShape && advanced >= 2) {
       sharedPairs.add((link.cells.toList()..sort()).join('/'));
     }
   }

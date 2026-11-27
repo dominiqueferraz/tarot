@@ -140,7 +140,17 @@ void main() {
           );
         }
         for (final step in campaignClears[id]!) {
+          if (deal.guide?.cue == GuideCue.diamond) {
+            final target = puzzle.targets.values.first;
+            expect(
+              find.text(_english.guideDiamond(suitName(_english, target.suit))),
+              findsOneWidget,
+            );
+          }
           await _replayMove(tester, deal, step);
+          if (id == '006' && deal.moves == 1) {
+            await screenshot(tester, '$id-${edition.name}-diamond-clear');
+          }
           if (step.startsWith('LINK ') && captureLayout) {
             expect(deal.link, isNotNull);
             await screenshot(tester, '$id-${edition.name}-linked');

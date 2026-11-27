@@ -9,6 +9,7 @@ enum HelpMechanic {
   blockers,
   square,
   rectangle,
+  diamond,
   areaScoring,
   aim,
   wildCorners,
@@ -22,12 +23,13 @@ enum HelpMechanic {
     GuideCue.match => const {},
     GuideCue.square => const {square},
     GuideCue.rectangle => const {rectangle},
+    GuideCue.diamond => const {diamond},
     GuideCue.enclose => const {areaScoring},
     GuideCue.aim => const {aim},
     GuideCue.wildcard => const {wildCorners},
     GuideCue.waterRoute => const {blockers, aim},
     GuideCue.waterEnclose => const {blockers, rectangle, areaScoring},
-    GuideCue.linkSquare => const {links},
+    GuideCue.linkSquare || GuideCue.linkDiamond => const {links},
     GuideCue.linkedAim => const {linkedAim},
   };
 
@@ -95,7 +97,10 @@ class HelpProgress {
     reveal({
       HelpMechanic.refill,
       if (faded) HelpMechanic.fading,
-      if (stroke.isRectangle) ...{
+      if (stroke.isDiamond) ...{
+        HelpMechanic.diamond,
+        if (stroke.linkedTargets.isNotEmpty) HelpMechanic.links,
+      } else if (stroke.isRectangle) ...{
         HelpMechanic.square,
         if ((board.columnOf(path[0]) - board.columnOf(path[2])).abs() !=
             (board.rowOf(path[0]) - board.rowOf(path[2])).abs())

@@ -118,7 +118,8 @@ void main() {
     String? link,
     int moves = 25,
   }) {
-    final source = jsonDecode(catalogSource) as Map<String, dynamic>;
+    final source = jsonDecode(catalogSource) as Map<String, dynamic>
+      ..remove('diamondFrom');
     source['puzzles'] = [
       {
         'id': id,
@@ -1216,6 +1217,67 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('the Mooring guides a 2×2 diamond and explains it in Help', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final puzzle = catalog.puzzles[5];
+    final guide = puzzle.guide.single;
+    final hint = find.text(english.guideDiamond(english.swords));
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: puzzle.id,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    expect(hint, findsOneWidget);
+    final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+    final pitch = grid.width / puzzle.size.columns;
+    final rightTip = guide.path.map(puzzle.size.columnOf).reduce(math.max);
+    final bubble = tester.getRect(find.byKey(const Key('fool-help-bubble')));
+    expect(bubble.left, greaterThan(grid.left + (rightTip + .5) * pitch));
+    final start =
+        grid.topLeft +
+        Offset(
+          (puzzle.size.columnOf(guide.path.first) + .5) * pitch,
+          (puzzle.size.rowOf(guide.path.first) + .5) * pitch,
+        );
+    final finger = await tester.startGesture(start);
+    await tester.pump();
+    expect(hint, findsNothing);
+    await finger.cancel();
+    await tester.pumpAndSettle();
+    expect(hint, findsOneWidget);
+
+    await dragStroke(
+      tester,
+      guide.path.map(puzzle.size.cellLabel).join(' '),
+      size: puzzle.size,
+    );
+    expect(hint, findsNothing);
+    expect(
+      find.bySemanticsLabel(
+        targetSemantics(english, 'C3', english.bowCord, 8, 48),
+      ),
+      findsOneWidget,
+    );
+    expect(find.byKey(const Key('open-power-deck')), findsNothing);
+    await tester.tap(find.byTooltip(english.howToPlay));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.helpShapesTab));
+    await tester.pumpAndSettle();
+    final diagram = find.bySemanticsLabel(english.helpDiamondDiagram);
+    await tester.ensureVisible(diagram);
+    expect(diagram.hitTestable(), findsOneWidget);
+  });
+
   testWidgets(
     'the Drawbridge lends Link and awards the Fool on its first clear',
     (tester) async {
@@ -1234,12 +1296,12 @@ void main() {
       await openPhase(tester, '011');
       final deck = find.byKey(const Key('open-power-deck'));
       final activate = find.byKey(const Key('arm-link'));
-      final square = puzzle.guide.first.path
+      final diamond = puzzle.guide.first.path
           .map(puzzle.size.cellLabel)
           .join(' ');
       final aim = puzzle.guide.last.path.map(puzzle.size.cellLabel).join(' ');
       expect(find.text(english.guideArmLink), findsOneWidget);
-      await dragStroke(tester, square, size: puzzle.size);
+      await dragStroke(tester, diamond, size: puzzle.size);
       await tester.pump(BoardMotion.rejected);
       await tester.pumpAndSettle();
       expect(find.text(english.guideArmLink), findsOneWidget);
@@ -1252,8 +1314,8 @@ void main() {
       expect(activate, findsOneWidget);
       await tester.tap(activate);
       await tester.pumpAndSettle();
-      expect(find.text(english.guideLinkSquare(2)), findsOneWidget);
-      await dragStroke(tester, square, size: puzzle.size);
+      expect(find.text(english.guideLinkDiamond), findsOneWidget);
+      await dragStroke(tester, diamond, size: puzzle.size);
       expect(deck, findsNothing);
       expect(find.text(english.linkMovesRemaining(2)), findsOneWidget);
       await dragStroke(tester, aim, size: puzzle.size);

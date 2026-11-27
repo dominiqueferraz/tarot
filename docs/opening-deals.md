@@ -4,7 +4,7 @@
 
 The [catalog](../assets/puzzles/fool.json) gives each level one board, guide and refill. The [campaign atlas](campaign-001-220.md#required-opening-sequence) records what each board teaches. The [replay fixtures](../test/campaign_replays.dart) record the exact routes. The [difficulty harness](../test/campaign_difficulty_test.dart) runs the clear, recovery and loss replays against the authored supply and probes for faster lines.
 
-The engine verified all 19 reference clears, 62 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
+The engine verified all 19 reference clears, 56 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
 
 | Level | Board | Water cells | Par / limit | Reference clear |
 |---|---|---|---|---|
@@ -28,7 +28,11 @@ The engine verified all 19 reference clears, 62 alternate clears and a move-limi
 | 018 · Far Bank | 7 × 9 | C5, C6 | 13 / 22 | 13 moves |
 | 019 · The Traveller | 7 × 7 | C2 | 13 / 22 | 13 moves |
 
-**Link certificate · 011 The Drawbridge.** The inlet at A3 occupies the board edge. The openings and every repeat of the A and B ribbons contain no Cups in those columns. An ordinary east or west approach would need a Cup in A or B, and a vertical approach would need Cups in A. A Cup rectangle reaching A3 needs a matching ordinary corner in A. The guided square creates the link without feeding either inlet. The aimed Cup trace into C5 feeds both, and A3 reaches quota. The remaining pour finishes C5. The engine checks this Reach certificate independently of the move limit.
+**Diamond lesson · 006 The Mooring.** Close the 2 × 2 diamond C2 → D3 → C4 → B3 → C2. Four Swords at the tips and the four-point interior bonus cut eight strands at the bow. Swords elsewhere clear before the authored arrivals fall. Close C2 → E2 → E5 → C5 → C2 on the next move to score at both cords. The level keeps its rebalanced quotas of 48 and 52 strands.
+
+**Diamond practice · 007 Two Pans.** Aim D4 → E4, then clear D3 → D4. The new Coin at D3 completes the 4 × 4 diamond F1 → H3 → F5 → D3 → F1, paying 10 to the east pan. Its outline goes around the pools. The reference clear uses ordinary scoring.
+
+**Link certificate · 011 The Drawbridge.** The inlet at A3 occupies the board’s west edge. The opening, authored arrivals and every repeat of the A and B ribbons contain no Cups in those columns. An aimed Cup stroke would require Cups in A or B. A Cup rectangle reaching A3 needs an ordinary Cup corner in A. A diamond reaching A3 must use the inlet as its west tip, which requires an armed Link. The guided Wand diamond C1 → E3 → C5 → A3 → C1 creates the link, and the Cup trace E5 → D5 pays 2 to both inlets. A second pour finishes C5. The recorded loss uses the guide and spends the remaining moves without finishing C5.
 
 The reference clears for 011–015 and 019 each advance two incomplete targets on the same linked aimed hit. Two distinct linking pairs clear 015. Separate cardless routes clear 012–015 and 019. The [touch replay suite](../integration_test/first_deal_test.dart) cleared all nineteen levels in Scenic, Minimal and Abstract across runs on iPhone 17e and iPhone 17 (iOS 27.0). It checked Link acquisition, preview silhouettes, and blocked strokes at the pools on 007. The iPhone 17 run also checked the 002 loss and retry, and language and theme persistence. A later pass replayed all recalibrated deals and checked the two Hard badges in all three themes on iPhone 17. Android replay remains unverified because Flutter could not locate an Android SDK.
 
@@ -38,15 +42,15 @@ The replay lengths count paid strokes from a fresh deal.
 
 | Deal | Scoring routes | Recovery | Last-move win and loss |
 |---|---|---|---|
-| 006 · The Mooring | Close C2 → F2 → F6 → C6 → C2 to cut 16 from both cords and clear space for separate attacks. This clears in 9. Aim C5 → D5 at the stern first to clear in 7. | Reverse the bow shot with D3 → E3 and miss. Use the resulting fall and clear in 13. | Finish both cords on move 20. A line that favors the bow leaves the stern at 42/52. |
+| 006 · The Mooring | Start with the diamond lesson, then use a rectangle to score at both cords. The reference clears in 9. | Clear B3 → B4 → C4 → C5 as a setup stroke that misses both cords, then recover in 13. | Finish both cords on move 20. The loss route uses the remaining moves without scoring after the guide. |
 | 007 · Two Pans | Aim D4 → E4 and finish in 9, or reverse the trace and finish in 10. A rectangle enclosing both pools opens a 7-move route. | Clear B3 → C3 without paying either pan, then use the fall to clear in 10. | Fill both pans on move 21. A line that keeps favoring the east pan leaves the west at 31/48. |
 | 019 · The Traveller | Link the cord at A6 and the lamp at D3. The reference shares a Wand hit, takes three ferry payments and clears in 13. The Coin-first cardless route clears in 14. | Open with A1 → B1 and miss the ferry. Finish the cord before catching later ferry visits and clear in 12. | The last Coin shot fills the fare to 17 on move 22. A setup stroke leaves the fare at 16/17. |
 
-The area-clear probe also found a 6-move clear on The Mooring. The [calibration records](../test/campaign_calibration.dart) capture the fastest observed clear, par, limit and named recovery for each deal. First-attempt difficulty still needs player observation.
+The [calibration records](../test/campaign_calibration.dart) capture the fastest observed clear, par, limit and named recovery for each deal. First-attempt difficulty still needs player observation.
 
 ### Opening practice and timed finishes
 
-The guided checks on 001, 002 and 011 keep their original pace. Far Bank and The Traveller are Hard. Far Bank asks the player to carry a Coin setup across berth changes and recover a missed pass. The Traveller asks the player to fit three ferry payments around work on both fixed objectives.
+The guided checks on 001, 002 and 011 keep their original pace. The Drawbridge uses a diamond for its Link lesson. Far Bank and The Traveller are Hard. Far Bank asks the player to carry a Coin setup across berth changes and recover a missed pass. The Traveller asks the player to fit three ferry payments around work on both fixed objectives.
 
 | Deal | Decision and result | Recovery and losing line |
 |---|---|---|
@@ -115,7 +119,7 @@ The Fool waits below a ridge with a staff and a bundle. The dark slope, gold cir
 
 ### Rules in play
 
-The mobile opening teaches horizontal and vertical traces, squares and rectangles. Lozenges are reserved for a later puzzle group with its own combos. The archived web playtest examples below record the earlier lozenge rules.
+The mobile opening teaches horizontal and vertical traces, squares and rectangles. The current campaign teaches diamonds at 006. The archived web playtest examples below record the earlier lozenge rules.
 
 **Objective.** Collect 30 light at E4. The 6 × 6 grid begins with the unlit marker at E4 and one suit piece in each other cell. The marker stays fixed and retains all light between moves.
 
