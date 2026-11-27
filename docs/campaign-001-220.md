@@ -36,6 +36,8 @@ Level 001 establishes the opening rules and 002 teaches fixed water gaps as the 
 | 022–025 | Stamp practice | Use the same stamp behavior across four boards. Vary the fall, suit, location, or interaction with an already taught rule. |
 | **026** | The Fourth Tool | Lend Transmute. The player chooses an ordinary piece and changes its suit in place. Award the Magician on the first clear. |
 
+Far Bank and The Traveller are Hard. Far Bank asks the player to prepare successive fare shots around the skiff’s circuit. The Traveller combines that timing with two fixed landing goals. [Opening deal replays](opening-deals.md#opening-practice-and-timed-finishes)
+
 Fading, simultaneous fills, directional lamps, movement gates and competition for a berth each need a later debut slot. Their current catalog versions remain layout and replay references.
 
 Water is the only board obstacle before the Magician. Each numbered level has a fixed footprint. Vary the shape from one level to the next, and keep using water cutouts after the first few levels. Schedule each other obstacle type at its own eligible slot from the Magician chapter onward, including walls, tree trunks and broken flooring. Palette stamps and Transmute occupy 021 and 026, so 031 is the earliest open slot for an obstacle. Additional ways to clear known obstacles also need an eligible slot. [Board obstacles](product-requirements.md#board-obstacles)
