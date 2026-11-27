@@ -26,6 +26,7 @@ import 'puzzle_help.dart';
 import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
+import 'target_counter.dart';
 
 part 'minimalist_puzzle.dart';
 
@@ -613,27 +614,35 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                         ),
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(8, 3, 8, 7),
+                            padding: EdgeInsets.fromLTRB(
+                              wide ? 8 : 0,
+                              3,
+                              wide ? 8 : 0,
+                              7,
+                            ),
                             child: LayoutBuilder(
                               builder: (context, box) {
                                 const inset = BoardStyle.trayInset;
-                                const rail = BoardStyle.statusHeight;
+                                final rail = _statusHeight;
                                 final width = wide
                                     ? box.maxWidth -
                                           BoardStyle.sidebarWidth -
                                           BoardStyle.sidebarGap
                                     : box.maxWidth;
+                                final maxBoardWidth =
+                                    (wide
+                                        ? math.min(width, BoardStyle.maxWidth)
+                                        : width) -
+                                    2 * inset;
                                 final vertical = math.max(
                                   2.0,
                                   box.maxHeight -
                                       rail -
-                                      BoardStyle.spacing -
+                                      (wide
+                                          ? BoardStyle.spacing
+                                          : BoardStyle.sceneGap) -
                                       2 * inset,
                                 );
-                                final portraitWidth =
-                                    BoardStyle.portraitGridWidth(
-                                      viewport.maxHeight,
-                                    );
                                 final portraitGap = composition.portraitGapFor(
                                   screen.width,
                                   _puzzle.targets.values.map(
@@ -643,11 +652,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                 const targetPitch =
                                     BoardStyle.portraitTargetCellPitch;
                                 final canFitTargetPitch =
-                                    portraitWidth >=
+                                    maxBoardWidth >=
                                     _size.columns * targetPitch;
                                 const sceneChromeHeight =
                                     BoardStyle.headingStatusHeight +
-                                    BoardStyle.spacing;
+                                    BoardStyle.sceneGap;
                                 final minimumSceneReserve =
                                     (composition.portraitGapFor(
                                               screen.width,
@@ -673,13 +682,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                 final boardWidth = math.max(
                                   1.0,
                                   math.min(
-                                    math.min(width, BoardStyle.maxWidth) -
-                                        2 * inset,
-                                    math.min(
-                                      wide ? double.infinity : portraitWidth,
-                                      (vertical - sceneReserve) *
-                                          _size.aspectRatio,
-                                    ),
+                                    maxBoardWidth,
+                                    (vertical - sceneReserve) *
+                                        _size.aspectRatio,
                                   ),
                                 );
                                 final boardHeight =
@@ -1003,11 +1008,17 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     ],
   );
 
-  Widget _statusRail(AppLocalizations strings, {bool showMoves = true}) {
+  double get _statusHeight => _puzzle.linkHand == null
+      ? BoardStyle.compactStatusHeight
+      : BoardStyle.statusHeight;
+
+  Widget _statusRail(AppLocalizations strings) {
     final showDeck = _turn == null && _deal.linkAvailable;
-    const height = BoardStyle.statusHeight;
+    final height = _statusHeight;
     const moveGap = 6.0;
-    const deckGap = ScoringSuits.symbolGap - (height - PowerDeck.faceWidth) / 2;
+    const deckGap =
+        ScoringSuits.symbolGap -
+        (BoardStyle.statusHeight - PowerDeck.faceWidth) / 2;
     return SizedBox(
       height: height,
       child: Padding(
@@ -1015,11 +1026,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final movesWidth = showMoves ? math.min(width * .4, 112.0) : 0.0;
+            final movesWidth = math.min(width * .45, 60.0);
             final deckWidth = showDeck ? height + deckGap : 0.0;
             final suitsWidth = math.max(
               0.0,
-              width - movesWidth - deckWidth - (showMoves ? moveGap : 0),
+              width - movesWidth - deckWidth - moveGap,
             );
             return Row(
               children: [
@@ -1048,30 +1059,45 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     child: _powerDeck(strings),
                   ),
                 ],
-                if (showMoves) ...[
-                  const SizedBox(width: moveGap),
-                  Expanded(
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      alignment: AlignmentDirectional.centerEnd,
-                      child: Semantics(
-                        label: strings.movesRemaining(_deal.movesLeft),
-                        excludeSemantics: true,
-                        child: Text(
-                          strings.moveLimit(_deal.movesLeft),
-                          key: const Key('board-moves'),
-                          style: boardValueType(
-                            19,
-                            color: _deal.movesLeft < 5 ? rust : ink,
-                          ),
-                        ),
-                      ),
-                    ),
+                const SizedBox(width: moveGap),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: AlignmentDirectional.centerEnd,
+                    child: _movesCounter(strings),
                   ),
-                ],
+                ),
               ],
             );
           },
+        ),
+      ),
+    );
+  }
+
+  Widget _movesCounter(AppLocalizations strings) {
+    final remaining = _deal.movesLeft;
+    final color = remaining < 5 ? rust : ink;
+    return Semantics(
+      label: strings.movesRemaining(remaining),
+      excludeSemantics: true,
+      child: DecoratedBox(
+        key: const Key('board-moves-background'),
+        decoration: BoxDecoration(
+          color: widget.artwork.isMinimalist
+              ? const Color(0xFFE5D6B6)
+              : const Color(0xFFEDDDBA),
+          borderRadius: BorderRadius.circular(5),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+          child: Text(
+            strings.puzzleIndex(remaining),
+            style: boardCounterType(23, color: color),
+            key: const Key('board-moves'),
+            maxLines: 1,
+            softWrap: false,
+          ),
         ),
       ),
     );
@@ -1090,7 +1116,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         children: [
           if (sceneHeight != null) ...[
             _scene(boardWidth, sceneHeight),
-            const SizedBox(height: BoardStyle.spacing),
+            const SizedBox(height: BoardStyle.sceneGap),
           ],
           StoryPaper(
             key: const Key('puzzle-board-tray'),
@@ -1153,6 +1179,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }) {
     final boardHeight = boardWidth / _size.aspectRatio;
     final pitch = boardWidth / _size.columns;
+    final placements = boardTargetPlacements(context, strings, _puzzle, pitch);
     final guide = _demonstration;
     final lesson = _deal.guide;
     final faded = _deal.faded.entries.firstOrNull;
@@ -1190,6 +1217,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       values: _deal.values,
                       artwork: widget.artwork,
                       puzzle: _puzzle,
+                      targetPlacements: placements,
                       progress: {
                         for (final cell in _puzzle.targets.keys)
                           cell: _puzzle.movingMarkers.isNotEmpty
@@ -1225,11 +1253,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   strings,
                   cell,
                   pitch,
+                  placements[cell]!,
                   position: _markerPosition(cell),
                 ),
               )
             else
-              _targetValue(strings, cell, pitch),
+              _targetValue(strings, cell, pitch, placements[cell]!),
           if (guide != null && lesson != null && _path.isEmpty)
             Positioned.fill(
               child: GuideHint(
@@ -1260,57 +1289,26 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   Widget _targetValue(
     AppLocalizations strings,
     int cell,
-    double pitch, {
+    double pitch,
+    BoardTargetPlacement placement, {
     Offset? position,
   }) {
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
-    final minimalist = widget.artwork.isMinimalist;
-    final inset = pitch * BoardStyle.fixtureInset;
+    final area = placement.counterBounds;
     return Positioned(
-      left: (position?.dx ?? _size.columnOf(cell)) * pitch + inset,
-      top: (position?.dy ?? _size.rowOf(cell)) * pitch + inset,
-      width: pitch - 2 * inset,
-      height: pitch - 2 * inset,
+      left: ((position?.dx ?? _size.columnOf(cell)) + area.left) * pitch,
+      top: ((position?.dy ?? _size.rowOf(cell)) + area.top) * pitch,
+      width: area.width * pitch,
+      height: area.height * pitch,
       child: IgnorePointer(
         child: ExcludeSemantics(
-          child: Align(
-            alignment: target.isExact
-                ? Alignment.topLeft
-                : Alignment.bottomCenter,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: DecoratedBox(
-                decoration: minimalist
-                    ? const BoxDecoration(color: ink)
-                    : BoxDecoration(
-                        color: const Color(0xFFFBEDC5),
-                        border: Border.all(
-                          color: const Color(0xFFA68256),
-                          width: .7,
-                        ),
-                        borderRadius: BorderRadius.circular(4),
-                      ),
-                child: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: pitch * .07,
-                    vertical: minimalist ? 0 : pitch * .02,
-                  ),
-                  child: Text(
-                    strings.targetProgress(progress, target.quota),
-                    key: Key('target-value-${_size.cellLabel(cell)}'),
-                    textScaler: TextScaler.noScaling,
-                    style: minimalist
-                        ? TextStyle(
-                            color: paper,
-                            fontWeight: FontWeight.w800,
-                            fontSize: pitch * .15,
-                          )
-                        : boardValueType(pitch * .18),
-                  ),
-                ),
-              ),
-            ),
+          child: BoardTargetCounter(
+            valueKey: Key('target-value-${_size.cellLabel(cell)}'),
+            value: strings.targetProgress(progress, target.quota),
+            pitch: pitch,
+            placement: placement,
+            abstractStyle: widget.artwork.isMinimalist,
           ),
         ),
       ),

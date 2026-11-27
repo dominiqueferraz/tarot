@@ -21,16 +21,19 @@ abstract final class BoardStyle {
   static const sidebarWidth = 250.0;
   static const sidebarGap = 22.0;
   static const wideBreakpoint = 580.0;
-  static const trayInset = 8.0;
+  static const gridGutter = 6.0;
+  static const sceneGap = 4.0;
+  static const trayInset = 4.0;
+  static const compactStatusHeight = 40.0;
   static const statusHeight = 48.0;
   static const headingStatusHeight = 24.0;
   static const portraitTargetCellPitch = 40.0;
 
-  static double portraitGridWidth(double safeHeight) => safeHeight * .42;
   static const controlSize = 56.0;
   static const tileUnits = 100.0;
   static const fixtureInset = .08;
-  static const pieceScale = 1.20;
+  static const pieceScale = 1.42;
+  static const abstractPieceScale = 1.26;
   static const hitRadius = .42;
   static const hintTail = 7.0;
   static const hintMargin = 4.0;

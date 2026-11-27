@@ -9,6 +9,7 @@ import '../visuals.dart';
 import 'board_footprint.dart';
 import 'puzzle_deal.dart';
 import 'stroke.dart';
+import 'target_counter.dart';
 
 part 'minimalist_scene.dart';
 part 'help_board_art.dart';
@@ -1805,6 +1806,7 @@ class TableauPainter extends CustomPainter {
     required this.demonstration,
     required this.guideTime,
     required this.progress,
+    this.targetPlacements = const {},
     this.devicePixelRatio = 1,
     this.turn,
     this.link,
@@ -1826,6 +1828,7 @@ class TableauPainter extends CustomPainter {
   final Stroke? demonstration;
   final double guideTime;
   final Map<int, double> progress;
+  final Map<int, BoardTargetPlacement> targetPlacements;
   final double devicePixelRatio;
   final Turn? turn;
   final TargetLink? link;
@@ -1891,36 +1894,37 @@ class TableauPainter extends CustomPainter {
       final marker = puzzle.movingMarkers[entry.key];
       final gate = marker is MarkerCircuit ? marker.gate : null;
       final waiting = gate != null && progress[gate]! < 1;
+      final target = entry.value;
+      final placement =
+          targetPlacements[entry.key] ??
+          (target.isExact
+              ? BoardTargetPlacement.exact
+              : BoardTargetPlacement.footer);
       _paintBoardFixture(
         canvas,
         artwork,
-        entry.value,
+        target,
         center,
         amount,
+        placement: placement,
         marked: puzzle.fillTogether,
         waiting: waiting,
+        cordGateProgress:
+            waiting && puzzle.targets[gate]!.kind == TargetKind.cord
+            ? progress[gate]
+            : null,
       );
       if (_showsFixtureSuit(entry.value)) {
         _paintFixtureSuit(
           canvas,
           artwork,
-          entry.value,
+          target,
           center,
           complete: amount >= 1,
+          compact: true,
           highlight:
               amount < 1 && preview?.gains.containsKey(entry.key) == true,
         );
-      }
-      if (entry.value.isExact) continue;
-      if (entry.value.kind == TargetKind.barrel &&
-          waiting &&
-          puzzle.targets[gate]!.kind == TargetKind.cord) {
-        final rail = _pen(ink.withValues(alpha: 1 - progress[gate]!), 3.5);
-        final foot = center.translate(0, 14);
-        for (final x in [-21.0, 0.0, 21.0]) {
-          canvas.drawLine(foot.translate(x, 0), foot.translate(x, -23), rail);
-        }
-        canvas.drawLine(foot.translate(-21, -4), foot.translate(21, -4), rail);
       }
     }
     canvas.restore();
@@ -1955,7 +1959,7 @@ class TableauPainter extends CustomPainter {
         _paintStroke(
           canvas,
           preview?.path ?? path,
-          rejected ? rust : traceCopper,
+          rejected ? rust : const Color(0xFFA2462C),
           markPieces: !diagonal && demonstration?.isDiamond != true,
         );
         canvas.restore();
@@ -2000,7 +2004,10 @@ class TableauPainter extends CustomPainter {
       return;
     }
     final pieceScale =
-        scale * (artwork.isMinimalist ? 1 : BoardStyle.pieceScale);
+        scale *
+        (artwork.isMinimalist
+            ? BoardStyle.abstractPieceScale
+            : BoardStyle.pieceScale);
     artwork.paint(
       canvas,
       _suitArt(suit),
@@ -2218,17 +2225,18 @@ class TableauPainter extends CustomPainter {
   }) {
     final points = cells.map(_center).toList();
     final outline = _path(points);
-    canvas.drawPath(outline, _pen(paper, 10));
-    canvas.drawPath(outline, _pen(color, 5));
+    const halo = Color(0xFFFFF3D8);
+    canvas.drawPath(outline, _pen(halo, 12));
+    canvas.drawPath(outline, _pen(color, 6));
     if (!markPieces) return;
     for (final point in points) {
       canvas.drawCircle(
         point,
-        37,
+        39,
         Paint()..color = paleGold.withValues(alpha: .24),
       );
-      canvas.drawCircle(point, 37, _pen(paper, 5));
-      canvas.drawCircle(point, 37, _pen(color, 2.6));
+      canvas.drawCircle(point, 39, _pen(halo, 5));
+      canvas.drawCircle(point, 39, _pen(color, 2.6));
     }
   }
 
@@ -2329,9 +2337,13 @@ void _paintFixtureSuit(
   PuzzleTarget target,
   Offset center, {
   bool complete = false,
+  bool compact = false,
   bool highlight = false,
 }) {
-  final bounds = _fixtureSuitBounds(center);
+  final tile = _boardFixtureBounds(center);
+  final bounds = target.isExact || !compact
+      ? _fixtureSuitBounds(center)
+      : Rect.fromLTWH(tile.left, tile.top, 22, 22);
   if (highlight) {
     canvas.drawRRect(
       RRect.fromRectAndRadius(bounds, const Radius.circular(7)),
@@ -2546,8 +2558,10 @@ void _paintBoardFixture(
   PuzzleTarget target,
   Offset center,
   double amount, {
+  BoardTargetPlacement? placement,
   bool marked = false,
   bool waiting = false,
+  double? cordGateProgress,
 }) {
   final scale = switch (target.kind) {
     TargetKind.marker => 1.44,
@@ -2558,9 +2572,23 @@ void _paintBoardFixture(
     TargetKind.bell => 1.42,
     TargetKind.skiff => 1.24,
   };
+  final tile = _boardFixtureBounds(center);
+  final area = placement?.fixtureBounds;
+  final bounds = area == null
+      ? tile
+      : Rect.fromLTWH(
+          center.dx + (area.left - .5) * _tile,
+          center.dy + (area.top - .5) * _tile,
+          area.width * _tile,
+          area.height * _tile,
+        );
+  final fit = bounds.shortestSide / tile.shortestSide;
   canvas.save();
-  canvas.clipRect(_boardFixtureBounds(center));
-  canvas.translate(center.dx, center.dy - 3);
+  canvas.clipRect(bounds);
+  canvas.translate(bounds.center.dx, bounds.center.dy);
+  canvas.scale(fit);
+  canvas.save();
+  canvas.translate(0, -3);
   canvas.scale(scale * (1 - BoardStyle.fixtureInset));
   _paintFixture(
     canvas,
@@ -2572,6 +2600,15 @@ void _paintBoardFixture(
     waiting: waiting,
     showAim: false,
   );
+  canvas.restore();
+  if (target.kind == TargetKind.barrel && cordGateProgress != null) {
+    final rail = _pen(ink.withValues(alpha: 1 - cordGateProgress), 3.5);
+    const foot = Offset(0, 14);
+    for (final x in [-21.0, 0.0, 21.0]) {
+      canvas.drawLine(foot.translate(x, 0), foot.translate(x, -23), rail);
+    }
+    canvas.drawLine(foot.translate(-21, -4), foot.translate(21, -4), rail);
+  }
   canvas.restore();
   _paintFixtureAim(canvas, target, center);
 }

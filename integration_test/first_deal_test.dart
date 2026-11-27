@@ -111,7 +111,7 @@ void main() {
           final label = puzzle.size.cellLabel(entry.key);
           final counter = find.byKey(Key('target-value-$label'));
           expect(
-            tester.widget<Text>(counter).data,
+            tester.widget<Text>(counter).data?.replaceFirst('\n', '/'),
             _english.targetProgress(0, entry.value.quota),
           );
           _expectCounterInset(tester, puzzle.size, entry.key, counter);
@@ -408,7 +408,7 @@ Future<void> _replayMove(
       reason: reason,
     );
     expect(
-      tester.widget<Text>(counter).data,
+      tester.widget<Text>(counter).data?.replaceFirst('\n', '/'),
       _english.targetProgress(deal.progressAt(entry.key), entry.value.quota),
       reason: reason,
     );

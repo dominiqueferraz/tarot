@@ -21,7 +21,7 @@ void main() {
       () async {
         const frame = 0x80603CFF;
         const shore = 0x496568FF;
-        final gridLine = abstractStyle ? 0xB8A98AFF : 0xAD8E62FF;
+        final gridLine = abstractStyle ? 0xC5B697FF : 0xC4AF8CFF;
 
         final pool = await _pixels(
           catalog.puzzles[1],

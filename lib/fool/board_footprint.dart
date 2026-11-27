@@ -17,7 +17,8 @@ class BoardFootprintPainter extends CustomPainter {
   final double devicePixelRatio;
 
   static const _frame = Color(0xFF80603C);
-  static const _grid = Color(0xFFAD8E62);
+  static const _grid = Color(0xFFC4AF8C);
+  static const _abstractGrid = Color(0xFFC5B697);
   static const _shore = Color(0xFF496568);
   static const _waterline = Color(0xFFB6D6C9);
 
@@ -89,10 +90,10 @@ class BoardFootprintPainter extends CustomPainter {
         continue;
       }
       fill.color = puzzle.hasFixedTarget(cell)
-          ? (abstractStyle ? const Color(0xFFDDCCA3) : const Color(0xFFEACD94))
+          ? (abstractStyle ? const Color(0xFFDDCCA3) : const Color(0xFFEBD7AD))
           : (row + column).isEven
           ? (abstractStyle ? paper : const Color(0xFFFCF3DF))
-          : (abstractStyle ? parchment : const Color(0xFFEEDDBA));
+          : (abstractStyle ? const Color(0xFFF0E6CD) : const Color(0xFFF7E9CB));
       canvas.drawRect(tile, fill);
     }
     if (waterCells.isNotEmpty) {
@@ -129,7 +130,7 @@ class BoardFootprintPainter extends CustomPainter {
           );
         }
       } else {
-        line.color = abstractStyle ? rule : _grid;
+        line.color = abstractStyle ? _abstractGrid : _grid;
         canvas.drawRect(Rect.fromLTRB(left, top, right, top + gridRule), line);
       }
       if (west == null || waterCells.contains(west)) {
@@ -143,7 +144,7 @@ class BoardFootprintPainter extends CustomPainter {
           );
         }
       } else {
-        line.color = abstractStyle ? rule : _grid;
+        line.color = abstractStyle ? _abstractGrid : _grid;
         canvas.drawRect(
           Rect.fromLTRB(left, top, left + gridRule, bottom),
           line,

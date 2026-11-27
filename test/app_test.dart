@@ -18,6 +18,7 @@ import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
+import 'package:tarot_squared/fool/target_counter.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
@@ -529,6 +530,31 @@ void main() {
     );
   });
 
+  testWidgets('Abstract boards fit a landscape tablet with safe insets', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1133, 744);
+    tester.view.devicePixelRatio = 1;
+    tester.view.padding = const FakeViewPadding(top: 24, bottom: 28);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPadding);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.abstractDeck,
+        unlockedPuzzle: '010',
+      ),
+    );
+    await openPhase(tester, '010');
+    final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+    expect(grid.size.aspectRatio, closeTo(.8, .0001));
+    expect(grid.bottom, lessThan(744 - 28));
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('centers the Fool and fixes plaque widths', (tester) async {
     const image = Size(944, 1680);
     const viewports = [
@@ -608,6 +634,7 @@ void main() {
           expect(painting.right, closeTo(window.right, .01), reason: reason);
         }
         final target = switch (puzzle.id) {
+          '010' => TargetLabel.marketInlet,
           '023' => TargetLabel.floatingBarrel,
           '024' => TargetLabel.skiffFare,
           _ => null,
@@ -741,7 +768,10 @@ void main() {
           );
           await openPhase(tester, phase);
           final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-          width ??= grid.width;
+          if (width == null) {
+            expect(grid.width, greaterThanOrEqualTo(350), reason: '$edition');
+            width = grid.width;
+          }
           expect(
             grid.width,
             lessThanOrEqualTo(width + .01),
@@ -754,6 +784,45 @@ void main() {
           expect(grid.bottom, lessThan(viewport.height));
         }
       }
+    },
+  );
+
+  testWidgets(
+    'Market Day fills the phone width when the grid fits vertically',
+    (tester) async {
+      tester.view.physicalSize = const Size(402, 1000);
+      tester.view.devicePixelRatio = 1;
+      tester.view.padding = const FakeViewPadding(top: 62, bottom: 34);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPadding);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.scenic,
+          unlockedPuzzle: '010',
+        ),
+      );
+      await openPhase(tester, '010');
+
+      final grid = find.byKey(const Key('fool-grid'));
+      final regular = tester.getRect(grid);
+      expect(regular.left, closeTo(7 + BoardStyle.trayInset, .01));
+      expect(regular.right, closeTo(402 - regular.left, .01));
+      expect(regular.size.aspectRatio, closeTo(.8, .0001));
+
+      final moves = find.byKey(const Key('board-moves'));
+      expect(tester.widget<Text>(moves).data, '29');
+      expect(find.bySemanticsLabel(english.movesRemaining(29)), findsOneWidget);
+
+      tester.view.physicalSize = const Size(402, 690);
+      await tester.pumpAndSettle();
+      final short = tester.getRect(grid);
+      expect(short.width, lessThan(regular.width));
+      expect(short.size.aspectRatio, closeTo(regular.size.aspectRatio, .0001));
+      expect(short.bottom, lessThan(690 - 34));
     },
   );
 
@@ -1835,7 +1904,7 @@ void main() {
       );
       final counter = find.byKey(Key('target-value-$cell'));
       expect(
-        tester.widget<Text>(counter).data,
+        tester.widget<Text>(counter).data?.replaceFirst('\n', '/'),
         spanish.targetProgress(0, target.quota),
       );
     }
@@ -1904,6 +1973,50 @@ void main() {
       expectSuitRow(symbols);
       expect(panel.right, lessThan(moves.left));
       expect(panel.center.dy, closeTo(moves.center.dy, .01));
+      final badge = tester.getRect(
+        find.byKey(const Key('board-moves-background')),
+      );
+      expect(moves.left - badge.left, closeTo(badge.right - moves.right, .01));
+    }
+  });
+
+  testWidgets('full target counts fit their counter area', (tester) async {
+    const label = Key('counter-value');
+    const badge = Key('counter-badge');
+    for (final (placement, pitch, value) in [
+      (BoardTargetPlacement.footer, 60.0, '140/140'),
+      (BoardTargetPlacement.side, 32.0, '140/140'),
+      (BoardTargetPlacement.exactStacked, 32.0, '14/14'),
+    ]) {
+      final bounds = placement.counterBounds;
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: SizedBox(
+              key: badge,
+              width: pitch * bounds.width,
+              height: pitch * bounds.height,
+              child: BoardTargetCounter(
+                valueKey: label,
+                value: value,
+                pitch: pitch,
+                placement: placement,
+                abstractStyle: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      final text = tester.getRect(find.byKey(label));
+      final box = tester.getRect(find.byKey(badge));
+      expect(box.inflate(.01).contains(text.topLeft), isTrue);
+      expect(box.inflate(.01).contains(text.bottomRight), isTrue);
+      expect(text.center.dx, closeTo(box.center.dx, .01));
+      expect(
+        tester.widget<Text>(find.byKey(label)).data,
+        placement.stacked ? value.replaceFirst('/', '\n') : value,
+      );
     }
   });
 
@@ -2095,7 +2208,11 @@ void main() {
       ),
     );
     await openPhase(tester, '001');
-    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
+    final movesValue = find.byKey(const Key('board-moves'));
+    expect(
+      tester.widget<Text>(movesValue).data,
+      english.puzzleIndex(foolsStep.limit),
+    );
     expect(find.text(english.foolsStepObjective), findsOneWidget);
     final startingPiece = find.bySemanticsLabel(
       english.labelWithDetail('A1', english.sword),
@@ -2159,18 +2276,15 @@ void main() {
         .progress;
     expect(ridgeLight(), 0);
     expect(
-      tester.widget<Text>(markerValue).data,
+      tester.widget<Text>(markerValue).data?.replaceFirst('\n', '/'),
       english.targetProgress(0, foolsStep.targets.values.single.quota),
-    );
-    expect(
-      find.text(
-        english.targetProgress(0, foolsStep.targets.values.single.quota),
-      ),
-      findsOneWidget,
     );
     expect(grid.top - ridge.bottom, greaterThanOrEqualTo(10));
     await dragStroke(tester, 'A2 B2');
-    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
+    expect(
+      tester.widget<Text>(movesValue).data,
+      english.puzzleIndex(foolsStep.limit),
+    );
     await dragStroke(tester, 'C1 D1 C1 C2');
     for (var step = 1; step < guidedRoutes.length; step++) {
       expect(helpBubble, findsOneWidget);
@@ -2221,7 +2335,7 @@ void main() {
         );
       } else if (step == 4) {
         expect(
-          tester.widget<Text>(markerValue).data,
+          tester.widget<Text>(markerValue).data?.replaceFirst('\n', '/'),
           english.targetProgress(11, foolsStep.targets.values.single.quota),
         );
         expect(
@@ -2235,7 +2349,7 @@ void main() {
         );
       } else if (step == 5) {
         expect(
-          tester.widget<Text>(markerValue).data,
+          tester.widget<Text>(markerValue).data?.replaceFirst('\n', '/'),
           english.targetProgress(13, foolsStep.targets.values.single.quota),
         );
         expect(find.text(english.guideWildcard), findsOneWidget);
@@ -2255,12 +2369,12 @@ void main() {
     expect(helpBubble, findsNothing);
     expect(suit, findsOneWidget);
     expect(
-      tester.widget<Text>(markerValue).data,
+      tester.widget<Text>(markerValue).data?.replaceFirst('\n', '/'),
       english.targetProgress(13, foolsStep.targets.values.single.quota),
     );
     expect(
-      find.text(english.moveLimit(foolsStep.limit - guidedRoutes.length)),
-      findsOneWidget,
+      tester.widget<Text>(movesValue).data,
+      english.puzzleIndex(foolsStep.limit - guidedRoutes.length),
     );
     expect(find.text(english.retry), findsNothing);
     expect(find.text('Hint'), findsNothing);
@@ -2282,13 +2396,16 @@ void main() {
       await dragStroke(tester, route);
     }
     expect(replay.lost, isTrue);
-    expect(find.text(english.moveLimit(0)), findsOneWidget);
+    expect(tester.widget<Text>(movesValue).data, english.puzzleIndex(0));
     expect(find.text(english.movesRemaining(0)), findsOneWidget);
     await tester.tap(find.text(english.retry));
     await tester.pumpAndSettle();
-    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
     expect(
-      tester.widget<Text>(markerValue).data,
+      tester.widget<Text>(movesValue).data,
+      english.puzzleIndex(foolsStep.limit),
+    );
+    expect(
+      tester.widget<Text>(markerValue).data?.replaceFirst('\n', '/'),
       english.targetProgress(0, foolsStep.targets.values.single.quota),
     );
     expect(find.text(english.retry), findsNothing);
