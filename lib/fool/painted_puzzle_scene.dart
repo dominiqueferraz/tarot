@@ -1,9 +1,11 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
+import '../artwork.dart';
 import '../design_tokens.dart';
 import 'puzzle_definition.dart';
 
@@ -18,30 +20,87 @@ typedef PaintedTargetFeedback = ({
 });
 
 class PaintedPuzzleScene extends StatelessWidget {
-  const PaintedPuzzleScene({required this.scene, super.key});
+  const PaintedPuzzleScene({
+    required this.scene,
+    required this.artwork,
+    super.key,
+  });
 
   static const aspectRatio = 1.85;
 
   static String assetFor(PuzzleScene scene) =>
-      'assets/art/launch/${scene.name}.webp';
+      GameplayComposition.forScene(scene).hasPaintedFool
+      ? GameplayPainting.assetFor(scene)
+      : 'assets/art/launch/${scene.name}.webp';
 
   final PuzzleScene scene;
+  final Artwork artwork;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(9),
-    child: Image.asset(
-      assetFor(scene),
-      fit: BoxFit.cover,
-      alignment: const Alignment(0, .36),
-      excludeFromSemantics: true,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final composition = GameplayComposition.forScene(scene);
+    final asset = assetFor(scene);
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(9),
+      child: composition.hasPaintedFool
+          ? LayoutBuilder(
+              builder: (context, constraints) {
+                final painting = composition.previewPainting(
+                  constraints.biggest,
+                );
+                return Stack(
+                  children: [
+                    Positioned.fromRect(
+                      rect: painting,
+                      child: Image.asset(
+                        asset,
+                        fit: BoxFit.fill,
+                        excludeFromSemantics: true,
+                        frameBuilder: (context, child, frame, _) {
+                          if (frame == null) return child;
+                          return CustomPaint(
+                            foregroundPainter: _PreviewFoolPainter(
+                              composition,
+                              artwork,
+                            ),
+                            child: child,
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                );
+              },
+            )
+          : Image.asset(
+              asset,
+              fit: BoxFit.cover,
+              alignment: const Alignment(0, .36),
+              excludeFromSemantics: true,
+            ),
+    );
+  }
+}
+
+class _PreviewFoolPainter extends CustomPainter {
+  const _PreviewFoolPainter(this.composition, this.artwork);
+
+  final GameplayComposition composition;
+  final Artwork artwork;
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      composition.paintFool(canvas, artwork, Offset.zero & size);
+
+  @override
+  bool shouldRepaint(_PreviewFoolPainter oldDelegate) =>
+      composition != oldDelegate.composition || artwork != oldDelegate.artwork;
 }
 
 class GameplayPainting extends StatefulWidget {
   const GameplayPainting({
     required this.scene,
+    required this.artwork,
     required this.artAnchor,
     required this.titleAnchor,
     required this.trayAnchor,
@@ -51,10 +110,15 @@ class GameplayPainting extends StatefulWidget {
     super.key,
   });
 
-  static String assetFor(PuzzleScene scene) =>
-      'assets/art/gameplay/${scene.name}.webp';
+  static String assetFor(PuzzleScene scene) {
+    final suffix = GameplayComposition.forScene(scene).hasPaintedFool
+        ? '-plate'
+        : '';
+    return 'assets/art/gameplay/${scene.name}$suffix.webp';
+  }
 
   final PuzzleScene scene;
+  final Artwork artwork;
   final GlobalKey artAnchor;
   final GlobalKey titleAnchor;
   final GlobalKey trayAnchor;
@@ -123,7 +187,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     final board = tray.localToGlobal(Offset.zero, ancestor: world);
     final window = stage.right < board.dx
         ? Rect.fromLTWH(0, 0, (stage.right + board.dx) / 2, size.height)
-        : Rect.fromLTWH(0, 0, size.width, board.dy + BoardStyle.trayInset);
+        : Rect.fromLTWH(0, 0, size.width, board.dy);
     final title = plaque is RenderBox && plaque.hasSize
         ? plaque.localToGlobal(Offset.zero, ancestor: world) & plaque.size
         : null;
@@ -149,7 +213,12 @@ class _GameplayPaintingState extends State<GameplayPainting> {
               IgnorePointer(
                 child: RepaintBoundary(
                   child: CustomPaint(
-                    painter: _SceneryPainter(image, composition, _stage),
+                    painter: _SceneryPainter(
+                      image,
+                      composition,
+                      widget.artwork,
+                      _stage,
+                    ),
                   ),
                 ),
               ),
@@ -180,7 +249,10 @@ class GameplayComposition {
     this.foreground,
     this.goals, {
     required this.foolHead,
-    this.zoomPortrait = false,
+    required this.foolFeet,
+    this.foolLeft,
+    this.foolShadow = 0,
+    this.foolLight,
   });
 
   static const imageAspectRatio = 944 / 1680;
@@ -188,7 +260,14 @@ class GameplayComposition {
   final Rect foreground;
   final Map<TargetLabel, Rect> goals;
   final Rect foolHead;
-  final bool zoomPortrait;
+  final double foolFeet;
+  final double? foolLeft;
+  final double foolShadow;
+  final Color? foolLight;
+
+  bool get hasPaintedFool => foolLeft != null;
+
+  double get _foolCenter => (foolHead.top + foolFeet) / 2;
 
   static GameplayComposition forScene(PuzzleScene scene) =>
       _gameplayCompositions[scene]!;
@@ -196,7 +275,124 @@ class GameplayComposition {
   double sceneHeightFor(double width) =>
       width / imageAspectRatio * foreground.height;
 
-  Rect headBoundsIn(Rect painting) => _inImage(foolHead, painting);
+  double portraitGapFor(double width, Iterable<TargetLabel> targets) {
+    final center = _foolCenter;
+    final imageHeight = width / imageAspectRatio;
+    var extent = (foolFeet - foolHead.top) / 2;
+    for (final label in targets) {
+      final goal = goals[label];
+      if (goal == null) continue;
+      extent = math.max(
+        extent,
+        math.max(center - goal.top, goal.bottom - center),
+      );
+    }
+    return 2 * (extent * imageHeight + BoardStyle.spacing);
+  }
+
+  Rect headBoundsIn(Rect painting) {
+    if (!hasPaintedFool) return _inImage(foolHead, painting);
+    final figure = _foolBounds(painting);
+    return _inImage(const Rect.fromLTRB(.02, 0, .77, .28), figure);
+  }
+
+  Rect _foolBounds(Rect painting) {
+    final height = (foolFeet - foolHead.top) * painting.height;
+    return Rect.fromLTWH(
+      painting.left + foolLeft! * painting.width,
+      painting.top + foolHead.top * painting.height,
+      height * Art.paintedFool.rasterSize!.aspectRatio,
+      height,
+    );
+  }
+
+  Rect previewPainting(Size window) {
+    final height = window.width / imageAspectRatio;
+    final top = (window.height / 2 - foreground.center.dy * height).clamp(
+      math.min(0.0, window.height - height),
+      0.0,
+    );
+    return Rect.fromLTWH(0, top.toDouble(), window.width, height);
+  }
+
+  void paintFool(Canvas canvas, Artwork artwork, Rect painting) {
+    if (!hasPaintedFool) return;
+    final figure = _foolBounds(painting);
+    final scale = figure.height / Art.paintedFool.rasterSize!.height;
+    const shadow = Color(0xFF332622);
+
+    canvas.save();
+    canvas.translate(figure.left, figure.bottom);
+    canvas.saveLayer(
+      Rect.fromLTRB(
+        -figure.height * .25,
+        -figure.height * .03,
+        figure.width + figure.height * .25,
+        figure.height * .14,
+      ),
+      Paint()
+        ..imageFilter = ui.ImageFilter.blur(
+          sigmaX: figure.height * .009,
+          sigmaY: figure.height * .007,
+        ),
+    );
+    canvas.transform(
+      Float64List.fromList([
+        1,
+        0,
+        0,
+        0,
+        -foolShadow,
+        -.095,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+      ]),
+    );
+    artwork.paint(
+      canvas,
+      Art.paintedFool,
+      origin: Offset(0, -figure.height),
+      scale: scale,
+      opacity: .25,
+      colorFilter: const ColorFilter.mode(shadow, BlendMode.srcIn),
+    );
+    canvas.restore();
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(figure.width * .30, 0),
+        width: figure.width * .31,
+        height: figure.height * .029,
+      ),
+      Paint()
+        ..color = shadow.withValues(alpha: .38)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, figure.height * .006),
+    );
+    canvas.restore();
+
+    artwork.paint(
+      canvas,
+      Art.paintedFool,
+      origin: figure.topLeft,
+      scale: scale,
+      colorFilter: switch (foolLight) {
+        final light? => ColorFilter.mode(light, BlendMode.modulate),
+        null => null,
+      },
+    );
+  }
+
+  ({double top, double bottom}) foolVerticalBoundsIn(Rect painting) => (
+    top: painting.top + foolHead.top * painting.height,
+    bottom: painting.top + foolFeet * painting.height,
+  );
 
   Rect place(
     Size image,
@@ -205,52 +401,24 @@ class GameplayComposition {
     bool portrait = false,
     Rect? title,
   }) {
-    var painting = _place(image, stage, window, portrait: portrait);
+    if (portrait) {
+      final painted = image * (window.width / image.width);
+      final midpoint = ((title?.bottom ?? stage.top) + window.bottom) / 2;
+      return Offset(window.left, midpoint - _foolCenter * painted.height) &
+          painted;
+    }
+
+    final painting = _placeWide(image, stage, window);
     final clearance = title?.inflate(10);
     final head = headBoundsIn(painting);
     if (clearance != null && head.overlaps(clearance)) {
-      painting = painting.shift(Offset(0, clearance.bottom - head.top));
+      return painting.shift(Offset(0, clearance.bottom - head.top));
     }
-    if (!portrait) return painting;
-
-    final foregroundBottom = _inImage(foreground, painting).bottom;
-    final drop = math.min(18.0, math.max(0.0, stage.bottom - foregroundBottom));
-    final lowered = painting.shift(Offset(0, drop));
-    return clearance != null && headBoundsIn(lowered).overlaps(clearance)
-        ? painting
-        : lowered;
+    return painting;
   }
 
-  Rect _place(Size image, Rect stage, Rect window, {required bool portrait}) {
+  Rect _placeWide(Size image, Rect stage, Rect window) {
     final focus = _inImage(foreground, Offset.zero & image);
-    final widthScale = window.width / image.width;
-    if (portrait) {
-      final top = math.min(
-        window.top,
-        stage.bottom - focus.bottom * widthScale,
-      );
-      final goalTop = goals.values.fold(
-        1.0,
-        (top, goal) => math.min(top, goal.top),
-      );
-      if (top + goalTop * image.height * widthScale >=
-          stage.top - BoardStyle.headingStatusHeight) {
-        return Offset(window.left, top) & (image * widthScale);
-      }
-      if (zoomPortrait) {
-        final scale = math.min(
-          (window.width - 4) / focus.width,
-          (stage.bottom - window.top) / focus.bottom,
-        );
-        if (scale > widthScale) {
-          final left = (window.center.dx - focus.center.dx * scale).clamp(
-            window.right - image.width * scale,
-            window.left,
-          );
-          return Offset(left, window.top) & (image * scale);
-        }
-      }
-    }
     final cover = math.max(
       window.width / image.width,
       window.height / image.height,
@@ -300,10 +468,11 @@ class GameplayComposition {
 }
 
 class _SceneryPainter extends CustomPainter {
-  const _SceneryPainter(this.image, this.composition, this.stage);
+  const _SceneryPainter(this.image, this.composition, this.artwork, this.stage);
 
   final ui.Image image;
   final GameplayComposition composition;
+  final Artwork artwork;
   final _GameplayStage? Function(Size) stage;
 
   @override
@@ -339,6 +508,7 @@ class _SceneryPainter extends CustomPainter {
     } else {
       _paintScenery(canvas, source, painting, brush);
     }
+    composition.paintFool(canvas, artwork, painting);
     canvas.restore();
   }
 

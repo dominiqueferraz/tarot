@@ -218,30 +218,40 @@ void main() {
     }))!;
   }
 
-  test('bundles launch and gameplay paintings for every puzzle', () async {
-    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    final puzzles = PuzzleCatalog.parse(catalogSource).puzzles;
-    expect(
-      manifest.listAssets(),
-      containsAll({
-        for (final puzzle in puzzles) ...[
+  test(
+    'bundles one painted Fool and shared backgrounds for every puzzle',
+    () async {
+      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+      final puzzles = PuzzleCatalog.parse(catalogSource).puzzles;
+      expect(
+        manifest.listAssets(),
+        containsAll({
+          Art.paintedFool.path,
+          for (final puzzle in puzzles) ...[
+            PaintedPuzzleScene.assetFor(puzzle.scene),
+            GameplayPainting.assetFor(puzzle.scene),
+          ],
+        }),
+      );
+      for (final puzzle in puzzles) {
+        final composition = GameplayComposition.forScene(puzzle.scene);
+        expect(composition.hasPaintedFool, isTrue, reason: puzzle.id);
+        expect(
           PaintedPuzzleScene.assetFor(puzzle.scene),
           GameplayPainting.assetFor(puzzle.scene),
-        ],
-      }),
-    );
-    for (final puzzle in puzzles) {
-      final composition = GameplayComposition.forScene(puzzle.scene);
-      final labels = puzzle.targets.values
-          .map((target) => target.label)
-          .toSet();
-      expect(labels, isNotEmpty, reason: puzzle.id);
-      for (final bounds in composition.goals.values) {
-        expect(composition.foreground.contains(bounds.topLeft), isTrue);
-        expect(composition.foreground.contains(bounds.bottomRight), isTrue);
+          reason: puzzle.id,
+        );
+        final labels = puzzle.targets.values
+            .map((target) => target.label)
+            .toSet();
+        expect(labels, isNotEmpty, reason: puzzle.id);
+        for (final bounds in composition.goals.values) {
+          expect(composition.foreground.contains(bounds.topLeft), isTrue);
+          expect(composition.foreground.contains(bounds.bottomRight), isTrue);
+        }
       }
-    }
-  });
+    },
+  );
 
   test(
     'loads the two complete card editions and the original Marseille deck',
@@ -519,9 +529,7 @@ void main() {
     );
   });
 
-  testWidgets('keeps the Fool above the tray and clear of the title', (
-    tester,
-  ) async {
+  testWidgets('centers the Fool and fixes plaque widths', (tester) async {
     const image = Size(944, 1680);
     const viewports = [
       (size: Size(320, 580), top: 20.0, bottom: 0.0),
@@ -533,6 +541,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetPadding);
+    final titleWidths = <Size, double>{};
     for (final puzzle in catalog.puzzles) {
       tester.view.physicalSize = viewports[1].size;
       await tester.pumpWidget(
@@ -560,6 +569,11 @@ void main() {
         final stage = tester.getRect(find.byKey(world.artAnchor));
         final tray = tester.getRect(find.byKey(world.trayAnchor));
         final title = tester.getRect(find.byKey(world.titleAnchor));
+        final expectedWidth = titleWidths.putIfAbsent(
+          viewport.size,
+          () => title.width,
+        );
+        expect(title.width, closeTo(expectedWidth, .01), reason: puzzle.id);
         final portrait = stage.right >= tray.left;
         final window = portrait
             ? Rect.fromLTWH(0, 0, viewport.size.width, tray.top)
@@ -572,14 +586,7 @@ void main() {
         final painting = composition.place(
           image,
           stage,
-          portrait
-              ? Rect.fromLTWH(
-                  0,
-                  0,
-                  window.width,
-                  tray.top + BoardStyle.trayInset,
-                )
-              : window,
+          window,
           portrait: portrait,
           title: title,
         );
@@ -588,12 +595,29 @@ void main() {
         expect(head.overlaps(title.inflate(9.9)), isFalse, reason: reason);
         expect(window.contains(head.topLeft), isTrue, reason: reason);
         expect(window.contains(head.bottomRight), isTrue, reason: reason);
-        if (puzzle.id == '023' && viewport == viewports[1]) {
-          final barrel = composition.goals[TargetLabel.floatingBarrel]!;
-          expect(head.top - title.bottom, greaterThanOrEqualTo(20));
+        if (portrait) {
+          final figure = composition.foolVerticalBoundsIn(painting);
           expect(
-            painting.top + barrel.bottom * painting.height,
+            (figure.top + figure.bottom) / 2,
+            closeTo((title.bottom + tray.top) / 2, .01),
+            reason: reason,
+          );
+          expect(figure.top, greaterThan(title.bottom), reason: reason);
+          expect(figure.bottom, lessThan(tray.top), reason: reason);
+          expect(painting.left, window.left, reason: reason);
+          expect(painting.right, closeTo(window.right, .01), reason: reason);
+        }
+        final target = switch (puzzle.id) {
+          '023' => TargetLabel.floatingBarrel,
+          '024' => TargetLabel.skiffFare,
+          _ => null,
+        };
+        if (target != null && viewport == viewports[1]) {
+          final goal = composition.goals[target]!;
+          expect(
+            painting.top + goal.bottom * painting.height,
             lessThan(tray.top),
+            reason: reason,
           );
         }
       }

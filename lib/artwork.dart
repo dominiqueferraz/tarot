@@ -28,6 +28,7 @@ enum Art {
     'marseille-illustrated',
   ),
   fool('fool-world', Offset(24, 65), Size(48, 66)),
+  paintedFool('fool-painted', Offset.zero, Size(57.4, 80)),
   trailSign('trail-sign-world', Offset(19, 60), Size(38, 61)),
   mooredBoat('moored-boat', Offset(8, 12)),
   riverSkiff('river-skiff', Offset(0, 20), Size(132, 24)),
@@ -149,6 +150,7 @@ class Artwork {
     Offset origin = Offset.zero,
     double scale = 1,
     double opacity = 1,
+    ColorFilter? colorFilter,
   }) {
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
@@ -160,12 +162,14 @@ class Artwork {
     final original = isMinimalist ? _minimalistPictures[art] : null;
     final image = original == null ? _images[art] : null;
     final tint = Paint()
-      ..color = Color.from(alpha: opacity, red: 1, green: 1, blue: 1);
+      ..color = Color.from(alpha: opacity, red: 1, green: 1, blue: 1)
+      ..colorFilter = colorFilter;
     if (image == null) {
       final asset = original ?? _pictures[art]!;
-      if (opacity < 1) canvas.saveLayer(Offset.zero & asset.size, tint);
+      final needsLayer = opacity < 1 || colorFilter != null;
+      if (needsLayer) canvas.saveLayer(Offset.zero & asset.size, tint);
       canvas.drawPicture(asset.picture);
-      if (opacity < 1) canvas.restore();
+      if (needsLayer) canvas.restore();
     } else {
       canvas.drawImageRect(
         image,

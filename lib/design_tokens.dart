@@ -24,6 +24,7 @@ abstract final class BoardStyle {
   static const trayInset = 8.0;
   static const statusHeight = 48.0;
   static const headingStatusHeight = 24.0;
+  static const portraitTargetCellPitch = 40.0;
 
   static double portraitGridWidth(double safeHeight) => safeHeight * .42;
   static const controlSize = 56.0;

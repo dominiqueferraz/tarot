@@ -43,8 +43,11 @@ class PhasePreview extends StatelessWidget {
         diameter: 38,
         current: true,
       ),
-      illustratedHeader: (controls) =>
-          _PreviewArt(scene: puzzle.scene, controls: controls),
+      illustratedHeader: (controls) => _PreviewArt(
+        scene: puzzle.scene,
+        artwork: artwork,
+        controls: controls,
+      ),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -312,9 +315,14 @@ class _PreviewReadout extends StatelessWidget {
 }
 
 class _PreviewArt extends StatelessWidget {
-  const _PreviewArt({required this.scene, required this.controls});
+  const _PreviewArt({
+    required this.scene,
+    required this.artwork,
+    required this.controls,
+  });
 
   final PuzzleScene scene;
+  final Artwork artwork;
   final Widget controls;
 
   @override
@@ -326,7 +334,11 @@ class _PreviewArt extends StatelessWidget {
       AspectRatio(
         key: const Key('phase-illustration'),
         aspectRatio: PaintedPuzzleScene.aspectRatio,
-        child: PaintedPuzzleScene(key: const Key('phase-scene'), scene: scene),
+        child: PaintedPuzzleScene(
+          key: const Key('phase-scene'),
+          scene: scene,
+          artwork: artwork,
+        ),
       ),
     ],
   );

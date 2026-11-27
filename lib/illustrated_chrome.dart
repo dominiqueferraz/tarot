@@ -154,6 +154,7 @@ class StoryPlaque extends StatelessWidget {
     this.leading,
     this.titleSize = 30,
     this.horizontalPadding = 15,
+    this.fitText = false,
     super.key,
   });
 
@@ -163,6 +164,7 @@ class StoryPlaque extends StatelessWidget {
   final Widget? leading;
   final double titleSize;
   final double horizontalPadding;
+  final bool fitText;
 
   @override
   Widget build(BuildContext context) {
@@ -175,6 +177,38 @@ class StoryPlaque extends StatelessWidget {
         height: 1,
       ),
     );
+    final content = Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Semantics(
+          header: true,
+          child: leading == null
+              ? heading
+              : Row(
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 6,
+                  children: [
+                    leading!,
+                    Flexible(child: heading),
+                  ],
+                ),
+        ),
+        if (subtitle case final text?) ...[
+          const SizedBox(height: 5),
+          Text(
+            text,
+            textAlign: TextAlign.center,
+            style:
+                subtitleStyle ??
+                labelType.copyWith(
+                  color: const Color(0xFF6A4930),
+                  letterSpacing: .1,
+                ),
+          ),
+        ],
+      ],
+    );
     return CustomPaint(
       painter: const _PlaquePainter(),
       child: Padding(
@@ -182,38 +216,14 @@ class StoryPlaque extends StatelessWidget {
           horizontal: horizontalPadding,
           vertical: 15,
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Semantics(
-              header: true,
-              child: leading == null
-                  ? heading
-                  : Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 6,
-                      children: [
-                        leading!,
-                        Flexible(child: heading),
-                      ],
-                    ),
-            ),
-            if (subtitle case final text?) ...[
-              const SizedBox(height: 5),
-              Text(
-                text,
-                textAlign: TextAlign.center,
-                style:
-                    subtitleStyle ??
-                    labelType.copyWith(
-                      color: const Color(0xFF6A4930),
-                      letterSpacing: .1,
-                    ),
-              ),
-            ],
-          ],
-        ),
+        child: fitText
+            ? LayoutBuilder(
+                builder: (context, space) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: SizedBox(width: space.maxWidth, child: content),
+                ),
+              )
+            : content,
       ),
     );
   }

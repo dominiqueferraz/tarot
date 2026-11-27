@@ -541,6 +541,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         : Scaffold(
             body: GameplayPainting(
               scene: _puzzle.scene,
+              artwork: widget.artwork,
               artAnchor: _artAnchor,
               titleAnchor: _titleAnchor,
               trayAnchor: _trayAnchor,
@@ -567,18 +568,22 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       children: [
                         Padding(
                           padding: EdgeInsets.only(top: plaqueTop),
-                          child: StoryPlaque(
-                            key: _titleAnchor,
-                            title: words.title,
-                            subtitle: words.objective,
-                            titleSize: wide ? 28 : (compactTitle ? 19 : 25),
-                            horizontalPadding: compactTitle ? 9 : 15,
-                            subtitleStyle: compactTitle
-                                ? labelType.copyWith(
-                                    color: const Color(0xFF6A4930),
-                                    fontSize: 13,
-                                  )
-                                : null,
+                          child: SizedBox(
+                            width: double.infinity,
+                            child: StoryPlaque(
+                              key: _titleAnchor,
+                              title: words.title,
+                              subtitle: words.objective,
+                              titleSize: wide ? 28 : (compactTitle ? 19 : 25),
+                              fitText: wide,
+                              horizontalPadding: compactTitle ? 9 : 15,
+                              subtitleStyle: compactTitle
+                                  ? labelType.copyWith(
+                                      color: const Color(0xFF6A4930),
+                                      fontSize: 13,
+                                    )
+                                  : null,
+                            ),
                           ),
                         ),
                         _levelPin(
@@ -629,19 +634,42 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                     BoardStyle.portraitGridWidth(
                                       viewport.maxHeight,
                                     );
-                                final double sceneReserve;
-                                if (wide) {
-                                  sceneReserve = 0;
-                                } else if (vertical <
-                                    viewport.maxHeight * .52) {
-                                  sceneReserve = math.min(
-                                    composition.sceneHeightFor(screen.width) +
-                                        8,
-                                    vertical * .52,
-                                  );
-                                } else {
-                                  sceneReserve = vertical * .20;
-                                }
+                                final portraitGap = composition.portraitGapFor(
+                                  screen.width,
+                                  _puzzle.targets.values.map(
+                                    (target) => target.label,
+                                  ),
+                                );
+                                const targetPitch =
+                                    BoardStyle.portraitTargetCellPitch;
+                                final canFitTargetPitch =
+                                    portraitWidth >=
+                                    _size.columns * targetPitch;
+                                const sceneChromeHeight =
+                                    BoardStyle.headingStatusHeight +
+                                    BoardStyle.spacing;
+                                final minimumSceneReserve =
+                                    (composition.portraitGapFor(
+                                              screen.width,
+                                              const [],
+                                            ) -
+                                            sceneChromeHeight)
+                                        .clamp(vertical * .20, vertical * .56);
+                                final maximumSceneReserve =
+                                    (canFitTargetPitch
+                                            ? vertical -
+                                                  _size.rows * targetPitch
+                                            : vertical)
+                                        .clamp(
+                                          minimumSceneReserve,
+                                          vertical * .56,
+                                        );
+                                final sceneReserve = wide
+                                    ? 0.0
+                                    : (portraitGap - sceneChromeHeight).clamp(
+                                        minimumSceneReserve,
+                                        maximumSceneReserve,
+                                      );
                                 final boardWidth = math.max(
                                   1.0,
                                   math.min(
@@ -697,16 +725,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                               child: Column(
                                                 mainAxisSize: MainAxisSize.min,
                                                 children: [
-                                                  Flexible(
-                                                    child: FittedBox(
-                                                      fit: BoxFit.scaleDown,
-                                                      child: SizedBox(
-                                                        width: BoardStyle
-                                                            .sidebarWidth,
-                                                        child: heading,
-                                                      ),
-                                                    ),
-                                                  ),
+                                                  Flexible(child: heading),
                                                   _scene(
                                                     BoardStyle.sidebarWidth,
                                                     sideSceneHeight,
