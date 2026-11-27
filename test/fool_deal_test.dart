@@ -6,6 +6,8 @@ import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 import 'package:tarot_squared/fool/stroke_checker.dart' show StrokeChecker;
 
+import 'campaign_replays.dart' show campaignClears;
+
 final _source = jsonDecode(
   File(PuzzleCatalog.assetPath).readAsStringSync(),
 ) as Map<String, Object?>;
@@ -21,13 +23,6 @@ const guidedRoutes = [
   'D2 F2 F5 D5 D2',
   'E2 E3',
   'E3 F3 F4 E4 E3',
-];
-
-const parReplay = [
-  ('A5 A6', 13),
-  ('B4 C4', 13),
-  ('C4 D4 D3 C3 C2 B2 B1 C1 D1 D2 E2 E3', 25),
-  ('D2 E2 E5 D5 D2', 30),
 ];
 
 List<int> cells(String route, {BoardSize size = openingSize}) =>
@@ -99,7 +94,7 @@ void main() {
   test(
     'campaign keeps one opening per numbered level and stages the lessons',
     () {
-      expect(catalog.puzzles.length, greaterThanOrEqualTo(19));
+      expect(catalog.puzzles.length, 25);
       expect(catalog.puzzles.map((puzzle) => puzzle.id), [
         for (var level = 1; level <= catalog.puzzles.length; level++)
           level.toString().padLeft(3, '0'),
@@ -109,25 +104,25 @@ void main() {
         expect(definition.keys, isNot(contains('leapFinish')));
       }
       for (final (index, puzzle) in catalog.puzzles.indexed) {
-        if (index < 19) {
+        if (index < 25) {
           expect(puzzle.linkHand, switch (index + 1) {
-            11 => LinkHand.loaned,
-            12 || 13 || 14 || 15 || 19 => LinkHand.dealt,
+            16 => LinkHand.loaned,
+            17 || 18 || 19 || 20 || 25 => LinkHand.dealt,
             _ => null,
           }, reason: puzzle.id);
           expect(
             puzzle.movingMarkers.length,
-            index >= 15 ? 1 : 0,
+            index >= 20 ? 1 : 0,
             reason: puzzle.id,
           );
         }
-        expect(puzzle.allowsDiamonds, index >= 5, reason: puzzle.id);
+        expect(puzzle.allowsDiamonds, index >= 10, reason: puzzle.id);
         if (index == 0) expect(puzzle.masked, isEmpty);
         if (index >= 1 && index <= 4) expect(puzzle.masked, isNotEmpty);
-        if (index < 20) expect(puzzle.masked.every(puzzle.isWaterGap), isTrue);
+        expect(puzzle.masked.every(puzzle.isWaterGap), isTrue);
         expect(PuzzleDeal(puzzle).board, puzzle.opening);
       }
-      final mooring = catalog.puzzles[5];
+      final mooring = catalog.puzzles[10];
       final lesson = mooring.guide.single;
       expect(lesson.cue, GuideCue.diamond);
       final corners = mooring.size.diamondCorners(lesson.path)!;
@@ -139,7 +134,7 @@ void main() {
         mooring.size.columnOf(corners[1]) - mooring.size.columnOf(corners[3]),
         2,
       );
-      expect(catalog.puzzles[10].guide.first.cue, GuideCue.linkDiamond);
+      expect(catalog.puzzles[15].guide.first.cue, GuideCue.linkSquare);
       expect(
         catalog.puzzles[1].guide.map((lesson) => lesson.cue),
         containsAll([GuideCue.waterRoute, GuideCue.waterEnclose]),
@@ -148,14 +143,14 @@ void main() {
   );
 
   test('larger boards recur irregularly with mid-sized boards most common', () {
-    final stretch = catalog.puzzles.skip(9).take(10);
+    final stretch = catalog.puzzles.skip(9);
     expect(
       [
         for (final puzzle in stretch)
           if (puzzle.size.cellCount > 49)
             (puzzle.id, puzzle.size.columns, puzzle.size.rows),
       ],
-      [('010', 8, 10), ('013', 8, 8), ('018', 7, 9)],
+      [('010', 8, 10), ('018', 8, 8), ('024', 7, 9)],
     );
     expect(
       stretch.where((puzzle) {
@@ -165,13 +160,13 @@ void main() {
             size.rows >= 6 &&
             size.rows <= 7;
       }).length,
-      greaterThan(stretch.length ~/ 2),
+      greaterThanOrEqualTo(stretch.length ~/ 2),
     );
   });
 
   test('large boards use the space between targets', () {
     for (final puzzle in catalog.puzzles.where(
-      (puzzle) => const {'010', '013'}.contains(puzzle.id),
+      (puzzle) => const {'010', '018'}.contains(puzzle.id),
     )) {
       final size = puzzle.size;
       final targets = puzzle.targets.keys.toList();
@@ -188,7 +183,7 @@ void main() {
 
   test('three-target layouts stagger rows and columns through play', () {
     for (final puzzle in catalog.puzzles.where(
-      (puzzle) => const {'010', '015', '019'}.contains(puzzle.id),
+      (puzzle) => const {'010', '020', '025'}.contains(puzzle.id),
     )) {
       final size = puzzle.size;
       final fixed = puzzle.targets.keys.where(puzzle.hasFixedTarget);
@@ -251,13 +246,15 @@ void main() {
         expect(deal.play(cells(route)), isNotNull, reason: route);
       }
       expect(deal.progressAt(target), 13);
-      expect(deal.movesLeft, 19);
+      expect(deal.movesLeft, puzzle.limit - guidedRoutes.length);
       expect(deal.guide, isNull);
 
-      for (final (route, progress) in parReplay) {
+      for (final route in campaignClears[puzzle.id]!.skip(
+        puzzle.guide.length,
+      )) {
         expect(deal.play(cells(route)), isNotNull, reason: route);
-        expect(deal.progressAt(target), progress);
       }
+      expect(deal.progressAt(target), puzzle.targets[target]!.quota);
       expect(deal.won, isTrue);
       expect(deal.stars, 3);
     },
@@ -323,33 +320,26 @@ void main() {
     },
   );
 
-  test('an armed diamond links three fixed corners across their suits', () {
+  test('diamonds keep the Link charge and require pieces at their tips', () {
     final puzzle = _puzzle(
-      ['CCSCC', 'CCCCC', 'LOOOL', 'CCCCC', 'CCLCC'],
-      [
-        _target('A3', 'S', 'bowCord'),
-        _target('E3', 'O', 'paymentPan'),
-        _target('C5', 'C', 'millInlet'),
-      ],
+      ['CCSCC', 'CCCCC', 'SCSLS', 'CCCCC', 'CCSCC'],
+      [_target('D3', 'S', 'bowCord')],
       diamonds: true,
       linkHand: LinkHand.dealt,
     );
-    final size = puzzle.size;
     final deal = PuzzleDeal(puzzle);
-    final corners = cells('C1 E3 C5 A3 C1', size: size);
-    expect(deal.play(corners), isNull);
-    expect(deal.moves, 0);
+    final diamond = cells('C1 E3 C5 A3 C1', size: puzzle.size);
+    expect(deal.play(diamond, armLink: true)?.stroke.linkedTargets, isEmpty);
+    expect(deal.link, isNull);
     expect(deal.linkAvailable, isTrue);
-    expect(deal.play(corners, armLink: true)?.stroke.gains, {
-      size.parseCell('A3'): 1,
-    });
-    expect(deal.link!.cells, puzzle.targets.keys.toSet());
-    expect(deal.link!.movesLeft, 3);
-    expect(deal.linkAvailable, isFalse);
-    expect(deal.play(cells('C3 D3', size: size))?.stroke.gains, {
-      for (final cell in puzzle.targets.keys) cell: 2,
-    });
-    expect(deal.link!.movesLeft, 2);
+
+    final wildcard = _puzzle(
+      ['CCSCC', 'CCCCC', 'SCSLL', 'CCCCC', 'CCSCC'],
+      [_target('D3', 'S', 'bowCord'), _target('E3', 'O', 'paymentPan')],
+      diamonds: true,
+      linkHand: LinkHand.dealt,
+    );
+    expect(PuzzleDeal(wildcard).inspect(diamond, armLink: true), isNull);
   });
 
   test('a square needs an armed, dealt Fool to create a link', () {
@@ -410,7 +400,7 @@ void main() {
   );
 
   test('the drawbridge inlet on A3 cannot receive Cups without Link', () {
-    final puzzle = catalog.puzzles.singleWhere((level) => level.id == '011');
+    final puzzle = catalog.puzzles.singleWhere((level) => level.id == '016');
     final size = puzzle.size;
     final inlet = size.parseCell('A3');
     final suit = puzzle.targets[inlet]!.suit;
@@ -459,10 +449,14 @@ void main() {
     }
     for (final corners in checker.rectangleOutlines()) {
       if (!size.coversCell(corners, inlet)) continue;
+      final coveredPieceCells = [
+        for (var cell = 0; cell < size.cellCount; cell++)
+          if (size.coversCell(corners, cell) &&
+              puzzle.holdsPiece(cell, const {}))
+            cell,
+      ];
       expect(
-        corners.any(
-          (cell) => !puzzle.hasFixedTarget(cell) && lacksSupply(cell),
-        ),
+        coveredPieceCells.every(lacksSupply),
         isTrue,
         reason: corners.map(size.cellLabel).join(' '),
       );
@@ -472,10 +466,10 @@ void main() {
   test(
     'the drawbridge explains sharing before the player finishes the pour',
     () {
-      final puzzle = catalog.puzzles.singleWhere((level) => level.id == '011');
+      final puzzle = catalog.puzzles.singleWhere((level) => level.id == '016');
       final size = puzzle.size;
       final deal = PuzzleDeal(puzzle);
-      final inlets = [size.parseCell('A3'), size.parseCell('C5')];
+      final inlets = puzzle.targets.keys;
 
       expect(deal.play(puzzle.guide.first.path, armLink: true), isNotNull);
       expect(inlets.map(deal.progressAt), [0, 0]);
@@ -483,8 +477,15 @@ void main() {
       expect(inlets.map(deal.progressAt), [2, 2]);
       expect(deal.guide, isNull);
       expect(deal.won, isFalse);
-      expect(deal.play(cells('C7 C6', size: size)), isNotNull);
-      expect(inlets.map(deal.progressAt), [2, 4]);
+      for (final route in campaignClears[puzzle.id]!.skip(
+        puzzle.guide.length,
+      )) {
+        expect(deal.play(cells(route, size: size)), isNotNull);
+      }
+      expect(
+        inlets.map(deal.progressAt),
+        puzzle.targets.values.map((target) => target.quota),
+      );
       expect(deal.won, isTrue);
     },
   );

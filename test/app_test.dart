@@ -24,8 +24,9 @@ import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'campaign_replays.dart' show campaignClears;
 import 'fool_deal_test.dart'
-    show catalog, cells, foolsStep, guidedRoutes, openingSize, parReplay;
+    show catalog, cells, foolsStep, guidedRoutes, openingSize;
 
 final english = lookupAppLocalizations(const Locale('en'));
 final portuguese = lookupAppLocalizations(const Locale('pt'));
@@ -104,6 +105,16 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork artwork;
   late String catalogSource;
+  test('previous campaign progress maps to the expanded prologue', () {
+    expect(migrateFoolProgress(null), isNull);
+    expect(migrateFoolProgress('006'), '006');
+    expect(migrateFoolProgress('011'), '011');
+    expect(migrateFoolProgress('012'), '017');
+    expect(migrateFoolProgress('018'), '024');
+    expect(migrateFoolProgress('cleared:019'), 'cleared:025');
+    expect(migrateFoolProgress('cleared:014', optionalClears: ['015']), '025');
+  });
+
   setUpAll(() async {
     artwork = await Artwork.load();
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
@@ -119,7 +130,8 @@ void main() {
     int moves = 25,
   }) {
     final source = jsonDecode(catalogSource) as Map<String, dynamic>
-      ..remove('diamondFrom');
+      ..remove('diamondFrom')
+      ..remove('mixedSquaresFrom');
     source['puzzles'] = [
       {
         'id': id,
@@ -391,7 +403,10 @@ void main() {
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       await dragStroke(tester, 'C1 C2');
-      expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(english.movesRemaining(foolsStep.limit - 1)),
+        findsOneWidget,
+      );
     },
   );
 
@@ -498,10 +513,94 @@ void main() {
     expect(grid.right, lessThan(viewport.width));
     expect(grid.bottom, lessThan(viewport.height));
     await dragStroke(tester, 'C1 C2');
-    expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(foolsStep.limit - 1)),
+      findsOneWidget,
+    );
   });
 
-  for (final phase in ['014', '015', '016']) {
+  testWidgets('keeps the Fool above the tray and clear of the title', (
+    tester,
+  ) async {
+    const image = Size(944, 1680);
+    const viewports = [
+      (size: Size(320, 580), top: 20.0, bottom: 0.0),
+      (size: Size(402, 874), top: 62.0, bottom: 34.0),
+      (size: Size(780, 390), top: 0.0, bottom: 21.0),
+      (size: Size(834, 1194), top: 24.0, bottom: 20.0),
+    ];
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetPadding);
+    for (final puzzle in catalog.puzzles) {
+      tester.view.physicalSize = viewports[1].size;
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(puzzle.id),
+          initialCardEdition: CardEdition.scenic,
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: puzzle.id,
+        ),
+      );
+      await openPhase(tester, puzzle.id);
+      final world = tester.widget<GameplayPainting>(
+        find.byType(GameplayPainting),
+      );
+      final composition = GameplayComposition.forScene(puzzle.scene);
+      for (final viewport in viewports) {
+        tester.view.physicalSize = viewport.size;
+        tester.view.padding = FakeViewPadding(
+          top: viewport.top,
+          bottom: viewport.bottom,
+        );
+        await tester.pumpAndSettle();
+        final stage = tester.getRect(find.byKey(world.artAnchor));
+        final tray = tester.getRect(find.byKey(world.trayAnchor));
+        final title = tester.getRect(find.byKey(world.titleAnchor));
+        final portrait = stage.right >= tray.left;
+        final window = portrait
+            ? Rect.fromLTWH(0, 0, viewport.size.width, tray.top)
+            : Rect.fromLTWH(
+                0,
+                0,
+                (stage.right + tray.left) / 2,
+                viewport.size.height,
+              );
+        final painting = composition.place(
+          image,
+          stage,
+          portrait
+              ? Rect.fromLTWH(
+                  0,
+                  0,
+                  window.width,
+                  tray.top + BoardStyle.trayInset,
+                )
+              : window,
+          portrait: portrait,
+          title: title,
+        );
+        final head = composition.headBoundsIn(painting);
+        final reason = '${puzzle.id} ${viewport.size} $head, $title, $window';
+        expect(head.overlaps(title.inflate(9.9)), isFalse, reason: reason);
+        expect(window.contains(head.topLeft), isTrue, reason: reason);
+        expect(window.contains(head.bottomRight), isTrue, reason: reason);
+        if (puzzle.id == '023' && viewport == viewports[1]) {
+          final barrel = composition.goals[TargetLabel.floatingBarrel]!;
+          expect(head.top - title.bottom, greaterThanOrEqualTo(20));
+          expect(
+            painting.top + barrel.bottom * painting.height,
+            lessThan(tray.top),
+          );
+        }
+      }
+    }
+  });
+
+  for (final phase in ['019', '020', '021']) {
     testWidgets(
       'keeps phase $phase artwork clear of the board on compact screens',
       (tester) async {
@@ -551,6 +650,7 @@ void main() {
             stageBounds,
             window,
             portrait: viewport.width < viewport.height,
+            title: tester.getRect(find.byKey(world.titleAnchor)),
           );
           expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
           Offset point(Offset uv) =>
@@ -559,9 +659,23 @@ void main() {
           final puzzle = catalog.puzzles.singleWhere(
             (puzzle) => puzzle.id == phase,
           );
-          final objective = puzzleWords(english, puzzle.textKey).objective;
+          final words = puzzleWords(english, puzzle.textKey);
+          if (viewport.width < viewport.height) {
+            final plaque = tester.getRect(
+              find.widgetWithText(StoryPlaque, words.title),
+            );
+            final panels = find.byKey(const Key('header-edge-fill'));
+            expect(
+              plaque.left - tester.getRect(panels.first).right,
+              greaterThanOrEqualTo(6),
+            );
+            expect(
+              tester.getRect(panels.last).left - plaque.right,
+              greaterThanOrEqualTo(6),
+            );
+          }
           final visibleTop = viewport.width < viewport.height
-              ? tester.getBottomLeft(find.text(objective)).dy
+              ? tester.getBottomLeft(find.text(words.objective)).dy
               : stageBounds.top;
           for (final goal in composition.goals.values) {
             expect(window.contains(point(goal.topLeft)), isTrue);
@@ -949,7 +1063,10 @@ void main() {
     expect(find.byKey(const Key('campaign-path')), findsOneWidget);
     final close = find.byTooltip(english.close);
     expect(
-      tester.widget<Text>(find.text(english.moveLimit(25))).style?.fontFamily,
+      tester
+          .widget<Text>(find.text(english.moveLimit(foolsStep.limit)))
+          .style
+          ?.fontFamily,
       'Baskerville',
     );
     expect(
@@ -1007,7 +1124,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(title, findsOneWidget);
     expect(
-      previewTarget(english, english.trailMarker, english.wands, 30),
+      previewTarget(
+        english,
+        english.trailMarker,
+        english.wands,
+        foolsStep.targets.values.single.quota,
+      ),
       findsOneWidget,
     );
     await tester.tap(find.text(english.play));
@@ -1032,8 +1154,12 @@ void main() {
       closeTo(plaque.center.dy, .01),
     );
     expect(edgePanels, findsNWidgets(2));
-    expect(tester.getRect(edgePanels.first).left, closeTo(0, .01));
-    expect(tester.getRect(edgePanels.last).right, closeTo(360, .01));
+    final leadingPanel = tester.getRect(edgePanels.first);
+    final trailingPanel = tester.getRect(edgePanels.last);
+    expect(leadingPanel.left, closeTo(0, .01));
+    expect(trailingPanel.right, closeTo(360, .01));
+    expect(plaque.left - leadingPanel.right, greaterThanOrEqualTo(10));
+    expect(trailingPanel.left - plaque.right, greaterThanOrEqualTo(10));
     final returnToPath = find.byTooltip(english.returnToPath);
     expect(tester.getSize(returnToPath).width, greaterThanOrEqualTo(56));
     expect(
@@ -1098,7 +1224,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final route = [...guidedRoutes, ...parReplay.map((step) => step.$1)];
+    final route = campaignClears[foolsStep.id]!;
     final saves = <String>[];
     Future<void> start(String saved) => tester.pumpWidget(
       TarotSquaredApp(
@@ -1217,6 +1343,40 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Shapes Help shows a mixed square delivering to a pan', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final puzzle = catalog.puzzles.singleWhere((puzzle) => puzzle.id == '006');
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: puzzle.id,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    for (final lesson in puzzle.guide) {
+      await dragStroke(
+        tester,
+        lesson.path.map(puzzle.size.cellLabel).join(' '),
+        size: puzzle.size,
+      );
+    }
+    await tester.tap(find.byTooltip(english.howToPlay));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.helpShapesTab));
+    await tester.pumpAndSettle();
+    final diagram = find.bySemanticsLabel(english.helpMixedSquareDiagram);
+    await tester.ensureVisible(diagram);
+    expect(diagram.hitTestable(), findsOneWidget);
+  });
+
   testWidgets('the Mooring guides a 2×2 diamond and explains it in Help', (
     tester,
   ) async {
@@ -1224,7 +1384,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final puzzle = catalog.puzzles[5];
+    final puzzle = catalog.puzzles[10];
     final guide = puzzle.guide.single;
     final hint = find.text(english.guideDiamond(english.swords));
     await tester.pumpWidget(
@@ -1264,7 +1424,17 @@ void main() {
     expect(hint, findsNothing);
     expect(
       find.bySemanticsLabel(
-        targetSemantics(english, 'C3', english.bowCord, 8, 48),
+        english.labelWithDetail(
+          'C3',
+          english.labelWithDetail(
+            english.bowCord,
+            exactMarkerLabel(
+              english,
+              puzzle.targets[puzzle.size.parseCell('C3')]!,
+              progress: 1,
+            ),
+          ),
+        ),
       ),
       findsOneWidget,
     );
@@ -1281,7 +1451,7 @@ void main() {
   testWidgets(
     'the Drawbridge lends Link and awards the Fool on its first clear',
     (tester) async {
-      final puzzle = catalog.puzzles[10];
+      final puzzle = catalog.puzzles[15];
       final saves = <String>[];
       await tester.pumpWidget(
         TarotSquaredApp(
@@ -1289,19 +1459,19 @@ void main() {
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
-          unlockedPuzzle: '011',
+          unlockedPuzzle: puzzle.id,
           saveUnlock: (progress) async => saves.add(progress),
         ),
       );
-      await openPhase(tester, '011');
+      await openPhase(tester, puzzle.id);
       final deck = find.byKey(const Key('open-power-deck'));
       final activate = find.byKey(const Key('arm-link'));
-      final diamond = puzzle.guide.first.path
+      final square = puzzle.guide.first.path
           .map(puzzle.size.cellLabel)
           .join(' ');
       final aim = puzzle.guide.last.path.map(puzzle.size.cellLabel).join(' ');
       expect(find.text(english.guideArmLink), findsOneWidget);
-      await dragStroke(tester, diamond, size: puzzle.size);
+      await dragStroke(tester, square, size: puzzle.size);
       await tester.pump(BoardMotion.rejected);
       await tester.pumpAndSettle();
       expect(find.text(english.guideArmLink), findsOneWidget);
@@ -1314,15 +1484,19 @@ void main() {
       expect(activate, findsOneWidget);
       await tester.tap(activate);
       await tester.pumpAndSettle();
-      expect(find.text(english.guideLinkDiamond), findsOneWidget);
-      await dragStroke(tester, diamond, size: puzzle.size);
+      expect(find.text(english.guideLinkSquare(2)), findsOneWidget);
+      await dragStroke(tester, square, size: puzzle.size);
       expect(deck, findsNothing);
       expect(find.text(english.linkMovesRemaining(2)), findsOneWidget);
       await dragStroke(tester, aim, size: puzzle.size);
-      await dragStroke(tester, 'C7 C6', size: puzzle.size);
+      for (final route in campaignClears[puzzle.id]!.skip(
+        puzzle.guide.length,
+      )) {
+        await dragStroke(tester, route, size: puzzle.size);
+      }
       expect(find.byKey(const Key('link-acquisition')), findsOneWidget);
       expect(find.text(english.linkDescription), findsOneWidget);
-      expect(saves, ['012']);
+      expect(saves, ['017']);
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       await tester.tap(find.text(english.returnToPath));
@@ -1403,7 +1577,13 @@ void main() {
     expect(find.text(spanish.foolsStepObjective), findsOneWidget);
     expect(
       find.bySemanticsLabel(
-        targetSemantics(spanish, 'E4', spanish.trailMarker, 0, 30),
+        targetSemantics(
+          spanish,
+          'E4',
+          spanish.trailMarker,
+          0,
+          foolsStep.targets.values.single.quota,
+        ),
       ),
       findsOneWidget,
     );
@@ -1523,31 +1703,42 @@ void main() {
     }
   });
 
-  testWidgets('localizes both mooring cords and keeps the deck closed', (
+  testWidgets('localizes the mooring requests and keeps the deck closed', (
     tester,
   ) async {
-    final puzzle = catalog.puzzles[5];
+    final puzzle = catalog.puzzles[10];
     await tester.pumpWidget(
       TarotSquaredApp(
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'pt',
-        unlockedPuzzle: '006',
+        unlockedPuzzle: puzzle.id,
       ),
     );
-    await openPhase(tester, '006', strings: portuguese);
+    await openPhase(tester, puzzle.id, strings: portuguese);
     expect(find.text(portuguese.mooringObjective), findsOneWidget);
     for (final MapEntry(key: cell, value: target) in puzzle.targets.entries) {
       expect(
         find.bySemanticsLabel(
-          targetSemantics(
-            portuguese,
-            puzzle.size.cellLabel(cell),
-            targetName(portuguese, target.label),
-            0,
-            target.quota,
-          ),
+          target.isExact
+              ? portuguese.labelWithDetail(
+                  puzzle.size.cellLabel(cell),
+                  portuguese.labelWithDetail(
+                    targetName(portuguese, target.label),
+                    exactMarkerLabel(portuguese, target),
+                  ),
+                )
+              : targetSemantics(
+                  portuguese,
+                  puzzle.size.cellLabel(cell),
+                  targetName(portuguese, target.label),
+                  0,
+                  target.quota,
+                  suit: puzzle.scoringSuits.length > 1
+                      ? suitName(portuguese, target.suit)
+                      : null,
+                ),
         ),
         findsOneWidget,
       );
@@ -1578,12 +1769,19 @@ void main() {
     expect(goal, findsOneWidget);
     for (final target in puzzle.targets.values) {
       expect(
-        previewTarget(
-          spanish,
-          targetName(spanish, target.label),
-          suitName(spanish, target.suit),
-          target.quota,
-        ),
+        target.isExact
+            ? find.bySemanticsLabel(
+                spanish.labelWithDetail(
+                  targetName(spanish, target.label),
+                  exactMarkerLabel(spanish, target),
+                ),
+              )
+            : previewTarget(
+                spanish,
+                targetName(spanish, target.label),
+                suitName(spanish, target.suit),
+                target.quota,
+              ),
         findsOneWidget,
       );
     }
@@ -1592,9 +1790,64 @@ void main() {
     await tester.pumpAndSettle();
     expect(goal, findsOneWidget);
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
-    for (final suit in puzzle.scoringSuits) {
-      expect(find.byKey(Key('puzzle-suit-${suit.name}')), findsOneWidget);
+    for (final entry in puzzle.targets.entries) {
+      final target = entry.value;
+      final cell = puzzle.size.cellLabel(entry.key);
+      final key = target.isExact
+          ? 'puzzle-card-${target.suit.name}-${target.rank}'
+          : 'puzzle-suit-${target.suit.name}';
+      expect(find.byKey(Key(key)), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(
+          spanish.labelWithDetail(
+            cell,
+            spanish.labelWithDetail(
+              targetName(spanish, target.label),
+              exactMarkerLabel(spanish, target),
+            ),
+          ),
+        ),
+        findsOneWidget,
+      );
+      final counter = find.byKey(Key('target-value-$cell'));
+      expect(
+        tester.widget<Text>(counter).data,
+        spanish.targetProgress(0, target.quota),
+      );
     }
+  });
+
+  testWidgets('Two Pans shows both requested Coin ranks above the board', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(320, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: '007',
+      ),
+    );
+    await openPhase(tester, '007');
+    final two = find.byKey(const Key('puzzle-card-coin-2'));
+    final three = find.byKey(const Key('puzzle-card-coin-3'));
+    expect(two, findsOneWidget);
+    expect(three, findsOneWidget);
+    expect(find.bySemanticsLabel('Two of Coins'), findsOneWidget);
+    expect(find.bySemanticsLabel('Three of Coins'), findsOneWidget);
+    final panel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
+    final moves = tester.getRect(find.byKey(const Key('board-moves')));
+    expect(tester.getRect(two).right, lessThan(tester.getRect(three).left));
+    expect(panel.right, lessThan(moves.left));
+    expect(
+      panel.bottom,
+      lessThanOrEqualTo(tester.getRect(find.byKey(const Key('fool-grid'))).top),
+    );
   });
 
   testWidgets('two and four scoring suits fit on one row on a compact board', (
@@ -1818,7 +2071,7 @@ void main() {
       ),
     );
     await openPhase(tester, '001');
-    expect(find.text(english.moveLimit(25)), findsOneWidget);
+    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
     expect(find.text(english.foolsStepObjective), findsOneWidget);
     final startingPiece = find.bySemanticsLabel(
       english.labelWithDetail('A1', english.sword),
@@ -1866,7 +2119,9 @@ void main() {
     expect(suitPanel.width, lessThan(suitPanel.height));
     expect(ridge.left, moreOrLessEquals(grid.left));
     expect(tester.getRect(suit).center.dx, lessThan(grid.center.dx));
-    final moves = find.bySemanticsLabel(english.movesRemaining(25));
+    final moves = find.bySemanticsLabel(
+      english.movesRemaining(foolsStep.limit),
+    );
     expect(
       tester.getRect(moves).center.dy,
       moreOrLessEquals(suitPanel.center.dy),
@@ -1881,12 +2136,17 @@ void main() {
     expect(ridgeLight(), 0);
     expect(
       tester.widget<Text>(markerValue).data,
-      english.targetProgress(0, 30),
+      english.targetProgress(0, foolsStep.targets.values.single.quota),
     );
-    expect(find.text(english.targetProgress(0, 30)), findsOneWidget);
+    expect(
+      find.text(
+        english.targetProgress(0, foolsStep.targets.values.single.quota),
+      ),
+      findsOneWidget,
+    );
     expect(grid.top - ridge.bottom, greaterThanOrEqualTo(10));
     await dragStroke(tester, 'A2 B2');
-    expect(find.text(english.moveLimit(25)), findsOneWidget);
+    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
     await dragStroke(tester, 'C1 D1 C1 C2');
     for (var step = 1; step < guidedRoutes.length; step++) {
       expect(helpBubble, findsOneWidget);
@@ -1938,7 +2198,7 @@ void main() {
       } else if (step == 4) {
         expect(
           tester.widget<Text>(markerValue).data,
-          english.targetProgress(11, 30),
+          english.targetProgress(11, foolsStep.targets.values.single.quota),
         );
         expect(
           find.text(
@@ -1952,7 +2212,7 @@ void main() {
       } else if (step == 5) {
         expect(
           tester.widget<Text>(markerValue).data,
-          english.targetProgress(13, 30),
+          english.targetProgress(13, foolsStep.targets.values.single.quota),
         );
         expect(find.text(english.guideWildcard), findsOneWidget);
       }
@@ -1960,18 +2220,24 @@ void main() {
       if (step == 3) {
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 250));
-        expect(ridgeLight(), inExclusiveRange(0, 11 / 30));
+        expect(
+          ridgeLight(),
+          inExclusiveRange(0, 11 / foolsStep.targets.values.single.quota),
+        );
         await tester.pumpAndSettle();
-        expect(ridgeLight(), 11 / 30);
+        expect(ridgeLight(), 11 / foolsStep.targets.values.single.quota);
       }
     }
     expect(helpBubble, findsNothing);
     expect(suit, findsOneWidget);
     expect(
       tester.widget<Text>(markerValue).data,
-      english.targetProgress(13, 30),
+      english.targetProgress(13, foolsStep.targets.values.single.quota),
     );
-    expect(find.text(english.moveLimit(19)), findsOneWidget);
+    expect(
+      find.text(english.moveLimit(foolsStep.limit - guidedRoutes.length)),
+      findsOneWidget,
+    );
     expect(find.text(english.retry), findsNothing);
     expect(find.text('Hint'), findsNothing);
     expect(find.text('Restart'), findsNothing);
@@ -1996,10 +2262,10 @@ void main() {
     expect(find.text(english.movesRemaining(0)), findsOneWidget);
     await tester.tap(find.text(english.retry));
     await tester.pumpAndSettle();
-    expect(find.text(english.moveLimit(25)), findsOneWidget);
+    expect(find.text(english.moveLimit(foolsStep.limit)), findsOneWidget);
     expect(
       tester.widget<Text>(markerValue).data,
-      english.targetProgress(0, 30),
+      english.targetProgress(0, foolsStep.targets.values.single.quota),
     );
     expect(find.text(english.retry), findsNothing);
     expect(startingPiece, findsOneWidget);

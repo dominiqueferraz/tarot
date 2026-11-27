@@ -159,7 +159,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       _earnedFragments(),
       linkAcquired: widget.catalog.puzzles
           .take(widget.unlockedIndex.value)
-          .any((puzzle) => puzzle.id == foolFirstReading),
+          .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
     );
   }
 
@@ -242,7 +242,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = phase == widget.unlockedIndex.value;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final earnsLink = firstClear && puzzle.id == foolFirstReading;
+    final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
     return MaterialPageRoute(
       builder: (context) => PuzzlePage(
         puzzle: puzzle,

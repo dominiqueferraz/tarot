@@ -11,7 +11,7 @@ import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
 
-enum _HelpTopic { trace, aim, shapes, links }
+enum _HelpTopic { trace, aim, shapes, merge, links }
 
 class PuzzleHelpButton extends StatelessWidget {
   const PuzzleHelpButton({
@@ -103,6 +103,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
           _knows(HelpMechanic.rectangle) ||
           _knows(HelpMechanic.diamond))
         _HelpTopic.shapes,
+      if (_knows(HelpMechanic.merge)) _HelpTopic.merge,
       if (_knows(HelpMechanic.links)) _HelpTopic.links,
     ];
     final minimalist = widget.artwork.isMinimalist;
@@ -140,6 +141,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                   _HelpTopic.trace => strings.helpTraceTab,
                   _HelpTopic.aim => strings.helpAimTab,
                   _HelpTopic.shapes => strings.helpShapesTab,
+                  _HelpTopic.merge => strings.helpMergeTab,
                   _HelpTopic.links => strings.linkPower,
                 },
               ),
@@ -163,9 +165,11 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                   if (_knows(HelpMechanic.square) ||
                       _knows(HelpMechanic.rectangle))
                     _shapes(strings),
+                  if (_knows(HelpMechanic.exactSquare)) _mixedSquare(strings),
                   if (_knows(HelpMechanic.diamond)) _diamonds(strings),
                 ],
               ),
+              _HelpTopic.merge => _merge(strings),
               _HelpTopic.links => _links(strings),
             },
           ),
@@ -195,7 +199,10 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
   Widget _aim(AppLocalizations strings) {
     final target = _puzzle.targets.values.firstWhere(
       (target) => target.aimDirection != null,
-      orElse: () => _puzzle.targets.values.first,
+      orElse: () => _puzzle.targets.values.firstWhere(
+        (target) => !target.isExact,
+        orElse: () => _marker,
+      ),
     );
     final direction = target.aimDirection ?? BoardDirection.east;
     int cellAtStep(int step) =>
@@ -210,10 +217,17 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         _pieces(_wideBoard, target.suit, route.toSet(), skip: {goal}),
         route,
         targets: {goal: target},
-        gains: {goal: '+${strings.puzzleIndex(route.length)}'},
+        ranks: {if (target.rank > 1) route.last: target.rank},
+        gains: {
+          goal:
+              '+${strings.puzzleIndex(_puzzle.groupsTraces ? 1 : route.length)}',
+        },
       ),
       [
-        strings.helpAimBody(suit),
+        if (_puzzle.groupsTraces)
+          strings.helpExactAim
+        else
+          strings.helpAimBody(suit),
         if (_puzzle.movingMarkers.length > 1) strings.helpSharedBerthBody,
         if (_knows(HelpMechanic.directional) && target.aimDirection != null)
           strings.helpDirectionBody,
@@ -224,21 +238,54 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     );
   }
 
+  Widget _merge(AppLocalizations strings) => _lesson(
+    Row(
+      spacing: 8,
+      children: [
+        Expanded(
+          child: _diagram(
+            strings.helpMergeBody,
+            const BoardSize(2, 1),
+            const {0: Suit.coin, 1: Suit.coin},
+            const [0, 1],
+          ),
+        ),
+        const Icon(Icons.arrow_forward_rounded, size: 20, color: ink),
+        Expanded(
+          child: _diagram(
+            rankedPieceName(strings, Suit.coin, 2),
+            const BoardSize(2, 1),
+            const {0: Suit.cup, 1: Suit.coin},
+            const [],
+            ranks: const {1: 2},
+          ),
+        ),
+      ],
+    ),
+    [
+      strings.helpMergeBody,
+      if (_knows(HelpMechanic.exactAim)) strings.helpExactAim,
+      if (_knows(HelpMechanic.exactSquare)) strings.helpExactSquare,
+    ],
+  );
+
   Widget _shapes(AppLocalizations strings) {
     final rectangle = _knows(HelpMechanic.rectangle);
     final areaScoring = _knows(HelpMechanic.areaScoring);
     final wildCorners = _knows(HelpMechanic.wildCorners);
+    final showWildcard = wildCorners && !rectangle;
     final right = rectangle ? 3 : 2;
     final bottomRight = 10 + right;
     final route = [0, right, bottomRight, 10, 0];
-    final matching = {0, right, 10, if (!wildCorners) bottomRight};
+    final matching = {0, right, 10, if (!showWildcard) bottomRight};
     final targets = {
       if (areaScoring) 6: _marker,
-      if (wildCorners) bottomRight: _inlet,
+      if (showWildcard) bottomRight: _inlet,
     };
     final rules = _puzzle.rules;
-    final points =
-        matching.length * rules.cornerProgressPerPiece + rules.shapeProgress;
+    final points = _puzzle.groupsTraces
+        ? matching.length
+        : matching.length * rules.cornerProgressPerPiece + rules.shapeProgress;
     return _lesson(
       _diagram(
         rectangle ? strings.helpRectangleDiagram : strings.helpSquareDiagram,
@@ -251,7 +298,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       [
         rectangle ? strings.helpRectangleBody : strings.helpSquareBody,
         if (wildCorners) strings.helpWildCornersBody,
-        if (areaScoring)
+        if (areaScoring && _puzzle.groupsTraces) strings.helpCardAreaProgress,
+        if (areaScoring && !_puzzle.groupsTraces)
           strings.helpAreaProgressBody(
             rules.cornerProgressPerPiece,
             rules.shapeProgress,
@@ -260,22 +308,63 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     );
   }
 
+  Widget _mixedSquare(AppLocalizations strings) {
+    const pan = PuzzleTarget(
+      Suit.coin,
+      1,
+      0,
+      TargetLabel.paymentPan,
+      TargetKind.pan,
+      requirements: {Suit.coin: 2},
+    );
+    return _lesson(
+      _diagram(
+        strings.helpMixedSquareDiagram,
+        const BoardSize(3, 3),
+        const {
+          1: Suit.coin,
+          2: Suit.wand,
+          3: Suit.cup,
+          5: Suit.wand,
+          6: Suit.sword,
+          7: Suit.coin,
+          8: Suit.cup,
+        },
+        const [0, 2, 8, 6, 0],
+        targets: const {0: _marker, 4: pan},
+        ranks: const {1: 2},
+        delivered: const {4},
+      ),
+      [strings.helpMixedSquareBody, strings.helpExactSquare],
+    );
+  }
+
   Widget _diamonds(AppLocalizations strings) {
     const path = [2, 8, 12, 6, 2];
-    final points =
-        4 * _puzzle.rules.cornerProgressPerPiece + _puzzle.rules.shapeProgress;
+    const marker = PuzzleTarget(
+      Suit.wand,
+      1,
+      0,
+      TargetLabel.trailMarker,
+      TargetKind.marker,
+      requirements: {Suit.wand: 2},
+    );
     return _lesson(
       _diagram(
         strings.helpDiamondDiagram,
         _wideBoard,
         _pieces(_wideBoard, Suit.wand, {0, ...path}, skip: {7}),
         path,
-        targets: const {7: _marker},
-        gains: {7: '+${strings.puzzleIndex(points)}'},
+        targets: const {7: marker},
+        ranks: const {0: 2, 6: 2},
+        delivered: const {7},
       ),
       [
         strings.helpDiamondBody,
-        strings.helpDiamondScore(_puzzle.rules.shapeProgress),
+        if (_puzzle.groupsTraces)
+          strings.helpCardAreaProgress
+        else
+          strings.helpDiamondScore(_puzzle.rules.shapeProgress),
       ],
     );
   }
@@ -283,7 +372,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
   Widget _links(AppLocalizations strings) {
     const targets = {1: _marker, 11: _inlet};
     final linkedAim = _knows(HelpMechanic.linkedAim);
-    final two = '+${strings.puzzleIndex(2)}';
+    final grouped = _puzzle.groupsTraces;
+    final points = '+${strings.puzzleIndex(grouped ? 1 : 2)}';
     final create = _linkStep(
       strings.helpLinkSquare,
       _diagram(
@@ -297,12 +387,12 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     final score = _linkStep(
       strings.helpLinkAim,
       _diagram(
-        strings.helpLinkAimDiagram,
+        grouped ? strings.helpLinkedCardBody : strings.helpLinkAimDiagram,
         _linkBoard,
         _pieces(_linkBoard, Suit.wand, {5, 9}, skip: targets.keys.toSet()),
         const [9, 5],
         targets: targets,
-        gains: {1: two, 11: two},
+        gains: {1: points, if (!grouped) 11: points},
         linked: const [1, 11],
       ),
     );
@@ -327,7 +417,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       [
         strings.helpLinkBody,
         strings.linkUsesPerAttempt,
-        if (linkedAim) strings.helpLinkedHitBody,
+        if (linkedAim)
+          grouped ? strings.helpLinkedCardBody : strings.helpLinkedHitBody,
         if (_knows(HelpMechanic.together) && _puzzle.fillTogether)
           strings.helpTogetherBody,
       ],
@@ -374,6 +465,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     List<int> path, {
     Map<int, PuzzleTarget> targets = const {},
     Map<int, String> gains = const {},
+    Map<int, int> ranks = const {},
+    Set<int> delivered = const {},
     List<int> linked = const [],
     int? skipped,
   }) => Center(
@@ -392,6 +485,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
               path: path,
               targets: targets,
               gains: gains,
+              ranks: ranks,
+              delivered: delivered,
               linked: linked,
               skipped: skipped,
             ),

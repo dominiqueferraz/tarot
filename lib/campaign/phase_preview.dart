@@ -160,10 +160,12 @@ class _PhaseTargets extends StatelessWidget {
               Semantics(
                 label: strings.labelWithDetail(
                   targetName(strings, target.label),
-                  strings.suitAndQuota(
-                    suitName(strings, target.suit),
-                    target.quota,
-                  ),
+                  target.isExact
+                      ? exactMarkerLabel(strings, target)
+                      : strings.suitAndQuota(
+                          suitName(strings, target.suit),
+                          target.quota,
+                        ),
                 ),
                 excludeSemantics: true,
                 child: SizedBox(
@@ -188,7 +190,13 @@ class _PhaseTargets extends StatelessWidget {
                               SizedBox.square(
                                 dimension: 34,
                                 child: CustomPaint(
-                                  painter: SuitPainter(artwork, {target.suit}),
+                                  painter: target.isExact
+                                      ? RankedPipsPainter(
+                                          artwork,
+                                          target.suit,
+                                          target.requirements.values.single,
+                                        )
+                                      : SuitPainter(artwork, {target.suit}),
                                 ),
                               ),
                               const SizedBox(width: 5),

@@ -13,6 +13,30 @@ import 'tableau_art.dart';
   AppLocalizations strings,
   PuzzleTextKey key,
 ) => switch (key) {
+  PuzzleTextKey.fairFare => (
+    title: strings.fairFareTitle,
+    objective: strings.fairFareObjective,
+  ),
+  PuzzleTextKey.ferryBell => (
+    title: strings.ferryBellTitle,
+    objective: strings.ferryBellObjective,
+  ),
+  PuzzleTextKey.upperBasin => (
+    title: strings.upperBasinTitle,
+    objective: strings.upperBasinObjective,
+  ),
+  PuzzleTextKey.nightCord => (
+    title: strings.nightCordTitle,
+    objective: strings.nightCordObjective,
+  ),
+  PuzzleTextKey.bankPath => (
+    title: strings.bankPathTitle,
+    objective: strings.bankPathObjective,
+  ),
+  PuzzleTextKey.landingTable => (
+    title: strings.landingTableTitle,
+    objective: strings.landingTableObjective,
+  ),
   PuzzleTextKey.foolsStep => (
     title: strings.foolsStepTitle,
     objective: strings.foolsStepObjective,
@@ -171,6 +195,24 @@ String suitNames(AppLocalizations strings, Iterable<Suit> suits) => suits
     .map((suit) => suitName(strings, suit))
     .reduce(strings.labelWithDetail);
 
+String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
+    strings.rankedPieceName(switch (value) {
+      1 => 'ace',
+      2 => 'two',
+      3 => 'three',
+      4 => 'four',
+      _ => 'five',
+    }, suitName(strings, suit));
+
+String exactMarkerLabel(
+  AppLocalizations strings,
+  PuzzleTarget target, {
+  int progress = 0,
+}) => strings.labelWithDetail(
+  rankedPieceName(strings, target.suit, target.rank),
+  strings.targetProgress(progress, target.quota),
+);
+
 List<Offset> suitOffsets(int count, double radius, {required double start}) =>
     List.generate(count, (index) {
       final angle = start + index * 2 * math.pi / count;
@@ -190,6 +232,7 @@ class ScoringSuits extends StatelessWidget {
     required this.suits,
     required this.strings,
     required this.size,
+    this.rankedCards = const {},
     this.maxWidth = double.infinity,
     super.key,
   });
@@ -200,35 +243,49 @@ class ScoringSuits extends StatelessWidget {
   final Set<Suit> suits;
   final AppLocalizations strings;
   final double size;
+  final Set<({Suit suit, int rank})> rankedCards;
   final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
-    final painters = [
-      for (final suit in suits) ScoringSuitPainter(artwork, suit),
-    ];
-    final gaps = math.max(0, painters.length - 1);
+    final symbols =
+        <({Key key, String label, CustomPainter painter, double width})>[
+          for (final suit in suits)
+            (
+              key: Key('puzzle-suit-${suit.name}'),
+              label: suitName(strings, suit),
+              painter: ScoringSuitPainter(artwork, suit),
+              width: ScoringSuitPainter(artwork, suit).widthFor(size),
+            ),
+          for (final (:suit, :rank) in rankedCards)
+            (
+              key: Key('puzzle-card-${suit.name}-$rank'),
+              label: rankedPieceName(strings, suit, rank),
+              painter: RankedPipsPainter(artwork, suit, rank),
+              width: size,
+            ),
+        ];
+    final gaps = math.max(0, symbols.length - 1);
     final spacing = math.min(symbolGap, maxWidth / (2 * math.max(1, gaps)));
-    final naturalWidth = painters.fold(
+    final naturalWidth = symbols.fold(
       0.0,
-      (width, painter) => width + painter.widthFor(size),
+      (width, symbol) => width + symbol.width,
     );
     final availableWidth = maxWidth - gaps * spacing;
-    final height =
-        size * math.min(1.0, availableWidth / math.max(naturalWidth, 1));
+    final scale = math.min(1.0, availableWidth / math.max(naturalWidth, 1));
     return Row(
       key: const Key('fool-suit-panel'),
       mainAxisSize: MainAxisSize.min,
       spacing: spacing,
       children: [
-        for (final painter in painters)
+        for (final symbol in symbols)
           Semantics(
-            key: Key('puzzle-suit-${painter.suit.name}'),
-            label: suitName(strings, painter.suit),
+            key: symbol.key,
+            label: symbol.label,
             image: true,
             child: CustomPaint(
-              size: Size(painter.widthFor(height), height),
-              painter: painter,
+              size: Size(symbol.width * scale, size * scale),
+              painter: symbol.painter,
             ),
           ),
       ],

@@ -153,6 +153,7 @@ class StoryPlaque extends StatelessWidget {
     this.subtitleStyle,
     this.leading,
     this.titleSize = 30,
+    this.horizontalPadding = 15,
     super.key,
   });
 
@@ -161,6 +162,7 @@ class StoryPlaque extends StatelessWidget {
   final TextStyle? subtitleStyle;
   final Widget? leading;
   final double titleSize;
+  final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -176,7 +178,10 @@ class StoryPlaque extends StatelessWidget {
     return CustomPaint(
       painter: const _PlaquePainter(),
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+        padding: EdgeInsets.symmetric(
+          horizontal: horizontalPadding,
+          vertical: 15,
+        ),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           mainAxisAlignment: MainAxisAlignment.center,

@@ -8,6 +8,8 @@ class HelpBoardPainter extends CustomPainter {
     required this.path,
     this.targets = const {},
     this.gains = const {},
+    this.ranks = const {},
+    this.delivered = const {},
     this.linked = const [],
     this.skipped,
   });
@@ -18,6 +20,8 @@ class HelpBoardPainter extends CustomPainter {
   final List<int> path;
   final Map<int, PuzzleTarget> targets;
   final Map<int, String> gains;
+  final Map<int, int> ranks;
+  final Set<int> delivered;
   final List<int> linked;
   final int? skipped;
 
@@ -28,7 +32,7 @@ class HelpBoardPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final closed = path.first == path.last;
+    final closed = path.length > 1 && path.first == path.last;
     final diamond = closed && board.diamondCorners(path) != null;
     final bounds = Offset.zero & size;
     final pitch = size.width / board.columns;
@@ -105,12 +109,24 @@ class HelpBoardPainter extends CustomPainter {
       final active =
           path.contains(entry.key) ||
           closed && !diamond && board.coversCell(path, entry.key);
+      final opacity = path.isEmpty || active ? 1.0 : .7;
+      if (ranks[entry.key] case final rank?) {
+        _paintPips(
+          canvas,
+          artwork,
+          entry.value,
+          rank,
+          _pipBounds(_center(entry.key)),
+          opacity: opacity,
+        );
+        continue;
+      }
       artwork.paint(
         canvas,
         _suitArt(entry.value),
         origin: _center(entry.key),
         scale: artwork.isMinimalist ? .92 : 1.05,
-        opacity: active ? 1 : .7,
+        opacity: opacity,
       );
     }
     if (skip != null && !pieces.containsKey(skip)) {
@@ -124,18 +140,19 @@ class HelpBoardPainter extends CustomPainter {
 
     for (final entry in targets.entries) {
       final center = _center(entry.key);
-      _paintFixture(
+      _paintBoardFixture(
         canvas,
         artwork,
         entry.value,
-        center - const Offset(0, 8),
-        .45,
+        center,
+        entry.value.isExact ? (delivered.contains(entry.key) ? 1 : 0) : .45,
       );
-      artwork.paint(
+      _paintFixtureSuit(
         canvas,
-        _suitArt(entry.value.suit),
-        origin: center + const Offset(-33, -33),
-        scale: .51,
+        artwork,
+        entry.value,
+        center,
+        complete: delivered.contains(entry.key),
       );
     }
     final aim = closed ? null : board.aimOf(path);
@@ -182,5 +199,7 @@ class HelpBoardPainter extends CustomPainter {
       targets != oldDelegate.targets ||
       gains != oldDelegate.gains ||
       linked != oldDelegate.linked ||
-      skipped != oldDelegate.skipped;
+      skipped != oldDelegate.skipped ||
+      ranks != oldDelegate.ranks ||
+      delivered != oldDelegate.delivered;
 }

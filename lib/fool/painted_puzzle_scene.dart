@@ -9,6 +9,8 @@ import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
 
+typedef _GameplayStage = ({Rect stage, Rect window, Rect? title});
+
 typedef PaintedTargetFeedback = ({
   TargetKind kind,
   double progress,
@@ -41,6 +43,7 @@ class GameplayPainting extends StatefulWidget {
   const GameplayPainting({
     required this.scene,
     required this.artAnchor,
+    required this.titleAnchor,
     required this.trayAnchor,
     required this.feedback,
     required this.animation,
@@ -53,6 +56,7 @@ class GameplayPainting extends StatefulWidget {
 
   final PuzzleScene scene;
   final GlobalKey artAnchor;
+  final GlobalKey titleAnchor;
   final GlobalKey trayAnchor;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
   final Listenable animation;
@@ -102,10 +106,11 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     super.dispose();
   }
 
-  ({Rect stage, Rect window})? _stage(Size size) {
+  _GameplayStage? _stage(Size size) {
     final world = _world.currentContext?.findRenderObject();
     final anchor = widget.artAnchor.currentContext?.findRenderObject();
     final tray = widget.trayAnchor.currentContext?.findRenderObject();
+    final plaque = widget.titleAnchor.currentContext?.findRenderObject();
     if (world is! RenderBox ||
         anchor is! RenderBox ||
         tray is! RenderBox ||
@@ -119,7 +124,10 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     final window = stage.right < board.dx
         ? Rect.fromLTWH(0, 0, (stage.right + board.dx) / 2, size.height)
         : Rect.fromLTWH(0, 0, size.width, board.dy + BoardStyle.trayInset);
-    return (stage: stage, window: window);
+    final title = plaque is RenderBox && plaque.hasSize
+        ? plaque.localToGlobal(Offset.zero, ancestor: world) & plaque.size
+        : null;
+    return (stage: stage, window: window, title: title);
   }
 
   @override
@@ -171,6 +179,7 @@ class GameplayComposition {
   const GameplayComposition(
     this.foreground,
     this.goals, {
+    required this.foolHead,
     this.zoomPortrait = false,
   });
 
@@ -178,6 +187,7 @@ class GameplayComposition {
 
   final Rect foreground;
   final Map<TargetLabel, Rect> goals;
+  final Rect foolHead;
   final bool zoomPortrait;
 
   static GameplayComposition forScene(PuzzleScene scene) =>
@@ -186,7 +196,32 @@ class GameplayComposition {
   double sceneHeightFor(double width) =>
       width / imageAspectRatio * foreground.height;
 
-  Rect place(Size image, Rect stage, Rect window, {bool portrait = false}) {
+  Rect headBoundsIn(Rect painting) => _inImage(foolHead, painting);
+
+  Rect place(
+    Size image,
+    Rect stage,
+    Rect window, {
+    bool portrait = false,
+    Rect? title,
+  }) {
+    var painting = _place(image, stage, window, portrait: portrait);
+    final clearance = title?.inflate(10);
+    final head = headBoundsIn(painting);
+    if (clearance != null && head.overlaps(clearance)) {
+      painting = painting.shift(Offset(0, clearance.bottom - head.top));
+    }
+    if (!portrait) return painting;
+
+    final foregroundBottom = _inImage(foreground, painting).bottom;
+    final drop = math.min(18.0, math.max(0.0, stage.bottom - foregroundBottom));
+    final lowered = painting.shift(Offset(0, drop));
+    return clearance != null && headBoundsIn(lowered).overlaps(clearance)
+        ? painting
+        : lowered;
+  }
+
+  Rect _place(Size image, Rect stage, Rect window, {required bool portrait}) {
     final focus = _inImage(foreground, Offset.zero & image);
     final widthScale = window.width / image.width;
     if (portrait) {
@@ -269,7 +304,7 @@ class _SceneryPainter extends CustomPainter {
 
   final ui.Image image;
   final GameplayComposition composition;
-  final ({Rect stage, Rect window})? Function(Size) stage;
+  final _GameplayStage? Function(Size) stage;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -287,6 +322,7 @@ class _SceneryPainter extends CustomPainter {
       anchor.stage,
       anchor.window,
       portrait: portrait,
+      title: anchor.title,
     );
     final brush = Paint()..filterQuality = FilterQuality.medium;
     canvas.save();
@@ -301,9 +337,26 @@ class _SceneryPainter extends CustomPainter {
         brush,
       );
     } else {
-      canvas.drawImageRect(image, source, painting, brush);
+      _paintScenery(canvas, source, painting, brush);
     }
     canvas.restore();
+  }
+
+  void _paintScenery(Canvas canvas, Rect source, Rect painting, Paint brush) {
+    canvas.drawImageRect(image, source, painting, brush);
+    if (painting.top <= 0) return;
+    const skyFraction = .18;
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTRB(0, 0, source.right, source.height * skyFraction),
+      Rect.fromLTRB(
+        painting.left,
+        0,
+        painting.right,
+        painting.top + painting.height * skyFraction,
+      ),
+      brush,
+    );
   }
 
   void _paintTerrain(
@@ -348,7 +401,7 @@ class _SceneryPainter extends CustomPainter {
       Rect.fromLTRB(0, 0, size.width, blendTop),
       doAntiAlias: false,
     );
-    canvas.drawImageRect(image, source, painting, brush);
+    _paintScenery(canvas, source, painting, brush);
     canvas.restore();
 
     canvas.saveLayer(blend, Paint());
@@ -381,7 +434,7 @@ class _GoalLightPainter extends CustomPainter {
 
   final GameplayComposition composition;
   final Size imageSize;
-  final ({Rect stage, Rect window})? Function(Size) stage;
+  final _GameplayStage? Function(Size) stage;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
 
   @override
@@ -393,6 +446,7 @@ class _GoalLightPainter extends CustomPainter {
       anchor.stage,
       anchor.window,
       portrait: anchor.window.width == size.width,
+      title: anchor.title,
     );
     for (final MapEntry(key: label, value: state) in feedback().entries) {
       final region = composition.goals[label];

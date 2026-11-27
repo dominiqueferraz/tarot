@@ -16,8 +16,9 @@ class Turn {
     this.progressBefore,
     this.linkBefore,
     this.markersBefore,
-    this.markerSwaps,
-  );
+    this.markerSwaps, {
+    this.valuesBefore = const {},
+  });
 
   final Stroke stroke;
   final List<Suit?> before;
@@ -26,13 +27,14 @@ class Turn {
   final TargetLink? linkBefore;
   final Map<int, int> markersBefore;
   final List<MarkerSwap> markerSwaps;
+  final Map<int, int> valuesBefore;
 }
 
 typedef MarkerSwap = ({int target, int from, int to});
 
 class PuzzleDeal {
   PuzzleDeal(this.puzzle) : _board = puzzle.opening {
-    if (!_checker.hasLegalStroke(_board, canLink: puzzle.linkHand != null)) {
+    if (!_checker.hasLegalStroke(_board)) {
       throw FormatException(
         'Puzzle ${puzzle.id} needs a legal opening stroke.',
       );
@@ -41,6 +43,7 @@ class PuzzleDeal {
 
   final PuzzleDefinition puzzle;
   List<Suit?> _board;
+  late Map<int, int> _values = puzzle.openingValues;
   late final _checker = StrokeChecker(puzzle);
   late final _refill = PuzzleRefill(puzzle, _checker);
   int _moves = 0;
@@ -82,6 +85,8 @@ class PuzzleDeal {
   }
 
   List<Suit?> get board => _board;
+  Map<int, int> get values => _values;
+  int valueAt(int cell) => _values[cell] ?? 1;
   TargetLink? get link => _link;
   int get moves => _moves;
   int get movesLeft => puzzle.limit - moves;
@@ -112,6 +117,8 @@ class PuzzleDeal {
         if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
     },
     armLink: armLink && linkAvailable,
+    values: values,
+    progress: _progress,
   );
 
   bool _matchesGuide(Stroke stroke, GuideMove guide) {
@@ -120,6 +127,13 @@ class PuzzleDeal {
     }
     if (guide.cue == GuideCue.linkedAim &&
         (link == null || stroke.isShape || stroke.gains.length < 2)) {
+      return false;
+    }
+    if (guide.cue == GuideCue.merge && stroke.merge == null ||
+        guide.cue == GuideCue.exactAim &&
+            (stroke.isShape || stroke.deliveries.isEmpty) ||
+        guide.cue == GuideCue.exactSquare &&
+            (!stroke.isRectangle || stroke.deliveries.isEmpty)) {
       return false;
     }
     if (stroke.isShape) {
@@ -134,6 +148,8 @@ class PuzzleDeal {
       return true;
     }
     return guide.cue != GuideCue.aim &&
+        guide.cue != GuideCue.merge &&
+        guide.cue != GuideCue.exactAim &&
         guide.cue != GuideCue.linkedAim &&
         guide.cue != GuideCue.waterRoute &&
         stroke.path.indexed.every(
@@ -149,6 +165,7 @@ class PuzzleDeal {
       return null;
     }
     final before = board;
+    final valuesBefore = values;
     final progressBefore = _progress;
     final linkBefore = _link;
     final markersBefore = markerCells;
@@ -194,14 +211,17 @@ class PuzzleDeal {
       stroke,
       lesson: lesson,
       keepPlayable: guide == null && !finished,
-      canLink: linkAvailable,
       occupied: markersBefore.values.toSet(),
+      valuesBefore: valuesBefore,
+      progress: _progress,
     );
     _board = settled.board;
+    _values = settled.values;
     final swaps = <MarkerSwap>[];
     if (markersBefore.isNotEmpty) {
       final positions = Map<int, int>.of(markersBefore);
       final swapped = List<Suit?>.of(_board);
+      final swappedValues = Map<int, int>.of(_values);
       for (final marker in puzzle.movingMarkers.values) {
         final destination = nextMarkerCell(marker);
         if (destination == null || positions.containsValue(destination)) {
@@ -210,6 +230,8 @@ class PuzzleDeal {
         final source = positions[marker.start]!;
         swapped[source] = swapped[destination];
         swapped[destination] = null;
+        final value = swappedValues.remove(destination);
+        if (value != null) swappedValues[source] = value;
         positions[marker.start] = destination;
         swaps.add((target: marker.start, from: source, to: destination));
         if (marker case MarkerDrift(
@@ -222,6 +244,7 @@ class PuzzleDeal {
         }
       }
       _board = List.unmodifiable(swapped);
+      _values = Map.unmodifiable(swappedValues);
       _markerCells = Map.unmodifiable(positions);
     }
     return Turn(
@@ -232,6 +255,7 @@ class PuzzleDeal {
       linkBefore,
       markersBefore,
       List.unmodifiable(swaps),
+      valuesBefore: valuesBefore,
     );
   }
 

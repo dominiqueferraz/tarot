@@ -28,6 +28,7 @@ abstract final class BoardStyle {
   static double portraitGridWidth(double safeHeight) => safeHeight * .42;
   static const controlSize = 56.0;
   static const tileUnits = 100.0;
+  static const fixtureInset = .08;
   static const pieceScale = 1.20;
   static const hitRadius = .42;
   static const hintTail = 7.0;

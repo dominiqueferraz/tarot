@@ -5,12 +5,19 @@ import 'stroke.dart';
 import 'stroke_checker.dart';
 
 class Fall {
-  const Fall(this.suit, this.column, this.fromRow, this.toRow);
+  const Fall(
+    this.suit,
+    this.column,
+    this.fromRow,
+    this.toRow, {
+    this.value = 1,
+  });
 
   final Suit suit;
   final int column;
   final int fromRow;
   final int toRow;
+  final int value;
 }
 
 class PuzzleRefill {
@@ -35,12 +42,11 @@ class PuzzleRefill {
     for (final corners in checker.rectangleOutlines())
       (
         corners: corners,
-        square:
-            _size.columnOf(corners[2]) - _size.columnOf(corners[0]) ==
-            _size.rowOf(corners[2]) - _size.rowOf(corners[0]),
+        square: checker.isSquare(corners),
         scoring: [
           for (final target in puzzle.targets.entries)
             if (puzzle.hasFixedTarget(target.key) &&
+                !target.value.isExact &&
                 target.value.aimDirection == null &&
                 _size.coversCell(corners, target.key))
               target.value.suit,
@@ -48,22 +54,35 @@ class PuzzleRefill {
       ),
   ];
 
-  ({List<Suit?> board, List<Fall> falls}) settle(
+  ({List<Suit?> board, List<Fall> falls, Map<int, int> values}) settle(
     List<Suit?> before,
     Stroke stroke, {
     required GuideMove? lesson,
     required bool keepPlayable,
-    required bool canLink,
     Set<int> occupied = const {},
+    Map<int, int> valuesBefore = const {},
+    Map<int, int> progress = const {},
   }) {
     final columns = occupied.isEmpty ? _fixedColumns : _pieceColumns(occupied);
     final next = List<Suit?>.filled(_size.cellCount, null);
+    final values = <int, int>{};
     final falls = <Fall>[];
+    final merge = stroke.merge;
     for (final (from, to) in _fallPositions(columns, stroke.cleared)) {
       final suit = before[from]!;
+      final value = merge?.cell == from
+          ? merge!.value
+          : valuesBefore[from] ?? 1;
       next[to] = suit;
+      if (value > 1) values[to] = value;
       falls.add(
-        Fall(suit, _size.columnOf(to), _size.rowOf(from), _size.rowOf(to)),
+        Fall(
+          suit,
+          _size.columnOf(to),
+          _size.rowOf(from),
+          _size.rowOf(to),
+          value: value,
+        ),
       );
     }
     final vacancies = [
@@ -71,9 +90,13 @@ class PuzzleRefill {
         for (final cell in column)
           if (next[cell] == null) cell,
     ];
-    _refill(next, vacancies, falls, lesson, columns);
-    if (keepPlayable) _keepBoardPlayable(next, falls, stroke, canLink: canLink);
-    return (board: List.unmodifiable(next), falls: List.unmodifiable(falls));
+    _refill(next, vacancies, falls, lesson, columns, values, progress);
+    if (keepPlayable) _keepBoardPlayable(next, falls, stroke);
+    return (
+      board: List.unmodifiable(next),
+      falls: List.unmodifiable(falls),
+      values: Map.unmodifiable(values),
+    );
   }
 
   Iterable<(int, int)> _fallPositions(
@@ -94,11 +117,13 @@ class PuzzleRefill {
     List<Fall> falls,
     GuideMove? lesson,
     List<List<int>> columns,
+    Map<int, int> values,
+    Map<int, int> progress,
   ) {
     final arrivals = List<int>.filled(_size.columns, 0);
     final refill = puzzle.refill;
     if (lesson == null && refill is GuidedRefill) {
-      _guidedFill(next, vacancies, refill.supply, columns);
+      _guidedFill(next, vacancies, refill.supply, columns, values, progress);
     }
     for (final cell in vacancies) {
       final column = _size.columnOf(cell);
@@ -122,6 +147,8 @@ class PuzzleRefill {
     List<int> vacancies,
     List<Suit> supply,
     List<List<int>> columns,
+    Map<int, int> values,
+    Map<int, int> progress,
   ) {
     int? bestScore;
     final candidate = List<Suit?>.of(next);
@@ -129,7 +156,7 @@ class PuzzleRefill {
       for (final cell in vacancies) {
         candidate[cell] = supply[_random.nextInt(supply.length)];
       }
-      final score = _refillScore(candidate, columns);
+      final score = _refillScore(candidate, columns, values, progress);
       if (bestScore != null && score <= bestScore) continue;
       bestScore = score;
       for (final cell in vacancies) {
@@ -138,13 +165,8 @@ class PuzzleRefill {
     }
   }
 
-  void _keepBoardPlayable(
-    List<Suit?> next,
-    List<Fall> falls,
-    Stroke stroke, {
-    required bool canLink,
-  }) {
-    if (checker.hasLegalStroke(next, canLink: canLink)) return;
+  void _keepBoardPlayable(List<Suit?> next, List<Fall> falls, Stroke stroke) {
+    if (checker.hasLegalStroke(next)) return;
     final refill = puzzle.refill;
     final supply = refill is GuidedRefill ? refill.supply : null;
     final changeable = {
@@ -209,7 +231,12 @@ class PuzzleRefill {
     }
   }
 
-  int _refillScore(List<Suit?> layout, List<List<int>> columns) {
+  int _refillScore(
+    List<Suit?> layout,
+    List<List<int>> columns,
+    Map<int, int> values,
+    Map<int, int> progress,
+  ) {
     final rules = puzzle.rules;
     final lowerRow = rules.firstLowerRow(_size);
     final pairs = <(int, int)>[];
@@ -232,6 +259,8 @@ class PuzzleRefill {
           suit,
           cell,
           neighbour,
+          value: values[neighbour] ?? 1,
+          progress: progress,
         )) {
           score += rules.refillAimWeight;
         }
@@ -245,7 +274,9 @@ class PuzzleRefill {
 
     final ready = [
       for (final shape in _shapes)
-        checker.matchingCorners(layout, shape.corners),
+        checker
+            .rectangleSuits(layout, shape.corners, allowMixed: false)
+            ?.singleOrNull,
     ];
     var bestReady = 0;
     var readyCount = 0;
@@ -276,7 +307,9 @@ class PuzzleRefill {
         }
       }
       for (final (index, shape) in _shapes.indexed) {
-        final suit = checker.matchingCorners(projected, shape.corners);
+        final suit = checker
+            .rectangleSuits(projected, shape.corners, allowMixed: false)
+            ?.singleOrNull;
         if (suit != null && ready[index] != suit) {
           bestSetup = math.max(bestSetup, _shapeValue(index, suit));
         }

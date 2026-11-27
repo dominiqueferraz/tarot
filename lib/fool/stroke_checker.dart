@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'puzzle_definition.dart';
 import 'stroke.dart';
 
@@ -11,9 +13,14 @@ class Stroke {
     this.gains, {
     this.shape,
     this.linkedTargets = const {},
+    this.merge,
+    this.deliveries = const {},
+    this.cornerSuits,
   });
 
   final Suit suit;
+  final Set<Suit>? cornerSuits;
+  Set<Suit> get suits => cornerSuits ?? {suit};
   final List<int> path;
   final Set<int> cleared;
   final Map<int, int> gains;
@@ -23,6 +30,8 @@ class Stroke {
   bool get isDiamond => shape == StrokeShape.diamond;
   bool get isShape => shape != null;
   final Set<int> linkedTargets;
+  final ({int cell, int value})? merge;
+  final Map<int, Set<Suit>> deliveries;
 }
 
 class TargetLink {
@@ -43,6 +52,8 @@ class StrokeChecker {
     List<int> path, {
     TargetLink? link,
     Map<int, int> aimableMarkers = const {},
+    Map<int, int> values = const {},
+    Map<int, int> progress = const {},
     bool armLink = false,
   }) {
     if (path.length < 2 ||
@@ -52,13 +63,27 @@ class StrokeChecker {
     if (path.first == path.last) {
       final corners = _size.rectangleCorners(path);
       if (corners != null) {
-        return _shape(board, corners, StrokeShape.rectangle, armLink);
+        return _shape(
+          board,
+          corners,
+          StrokeShape.rectangle,
+          armLink,
+          values,
+          progress,
+        );
       }
       if (!puzzle.allowsDiamonds) return null;
       final diamond = _size.diamondCorners(path);
       return diamond == null
           ? null
-          : _shape(board, diamond, StrokeShape.diamond, armLink);
+          : _shape(
+              board,
+              diamond,
+              StrokeShape.diamond,
+              armLink,
+              values,
+              progress,
+            );
     }
     final suit = board[path.first];
     if (suit == null || path.toSet().length != path.length) return null;
@@ -72,41 +97,114 @@ class StrokeChecker {
     final target =
         aimableMarkers[aim] ??
         (puzzle.movingMarkers.containsKey(aim) ? null : aim);
-    final targets = !acceptsAim(target, suit, path[path.length - 2], path.last)
-        ? const <int>{}
-        : (link?.cells.contains(target) ?? false)
-        ? link!.cells
-        : {target!};
+    final previous = path[path.length - 2];
+    final end = path.last;
+    final value = values[end] ?? 1;
+    final cleared = path.toSet();
+    final accepted = acceptsAim(
+      target,
+      suit,
+      previous,
+      end,
+      value: value,
+      progress: progress,
+    );
+    final gains = <int, int>{};
+    final deliveries = <int, Set<Suit>>{};
+    ({int cell, int value})? merge;
+    if (accepted) {
+      final recipients = (link?.cells.contains(target) ?? false)
+          ? link!.cells
+          : {target!};
+      if (puzzle.groupsTraces) {
+        for (final cell in recipients) {
+          if (!_matchesRequest(cell, suit, value, progress)) continue;
+          gains[cell] = 1;
+          deliveries[cell] = Set.unmodifiable([suit]);
+        }
+      } else {
+        final count = path.where((cell) => (values[cell] ?? 1) == value).length;
+        for (final cell in recipients) {
+          gains[cell] = count;
+        }
+      }
+    } else if (puzzle.groupsTraces) {
+      final sum = path.fold(0, (total, cell) => total + (values[cell] ?? 1));
+      if (sum <= 5) {
+        cleared.remove(end);
+        merge = (cell: end, value: sum);
+      }
+    }
     return Stroke(
       suit,
       List.unmodifiable(path),
-      path.toSet(),
-      Map.unmodifiable({for (final cell in targets) cell: path.length}),
+      cleared,
+      Map.unmodifiable(gains),
+      merge: merge,
+      deliveries: Map.unmodifiable(deliveries),
     );
   }
 
-  bool acceptsAim(int? cell, Suit suit, int previous, int end) {
+  bool acceptsAim(
+    int? cell,
+    Suit suit,
+    int previous,
+    int end, {
+    int value = 1,
+    Map<int, int> progress = const {},
+  }) {
     final target = puzzle.targets[cell];
-    if (target == null || target.suit != suit) return false;
+    if (target == null ||
+        !target.acceptsCard(suit, value) ||
+        puzzle.groupsTraces && (progress[cell] ?? 0) >= target.quota) {
+      return false;
+    }
     final direction = target.aimDirection;
     return direction == null || _size.aimsAlong(previous, end, direction);
+  }
+
+  bool _matchesRequest(int cell, Suit suit, int value, Map<int, int> progress) {
+    final target = puzzle.targets[cell];
+    return target != null &&
+        target.acceptsCard(suit, value) &&
+        (progress[cell] ?? 0) < target.quota;
   }
 
   bool _outlineIsOpen(List<int> corners) =>
       !puzzle.masked.any((cell) => _size.onRectanglePerimeter(corners, cell));
 
-  Suit? matchingCorners(List<Suit?> layout, List<int> corners) {
-    Suit? match;
+  bool isSquare(List<int> corners) {
+    final a = corners[0];
+    final b = corners[2];
+    return (_size.columnOf(a) - _size.columnOf(b)).abs() ==
+        (_size.rowOf(a) - _size.rowOf(b)).abs();
+  }
+
+  Set<Suit>? rectangleSuits(
+    List<Suit?> layout,
+    List<int> corners, {
+    bool allowMixed = true,
+  }) {
+    final square = isSquare(corners);
+    final canMix = allowMixed && puzzle.allowsMixedSquares && square;
+    final suits = <Suit>{};
     for (final cell in corners) {
       final suit = layout[cell];
       if (suit == null) {
-        if (!puzzle.hasFixedTarget(cell)) return null;
+        if (!square || !puzzle.hasFixedTarget(cell)) return null;
       } else {
-        if (match != null && match != suit) return null;
-        match = suit;
+        suits.add(suit);
+        if (!canMix && suits.length > 1) return null;
       }
     }
-    return match;
+    return suits.isEmpty ? null : suits;
+  }
+
+  Suit? _diamondSuit(List<Suit?> layout, List<int> corners) {
+    final suit = layout[corners.first];
+    return suit != null && corners.every((cell) => layout[cell] == suit)
+        ? suit
+        : null;
   }
 
   Stroke? _shape(
@@ -114,6 +212,8 @@ class StrokeChecker {
     List<int> corners,
     StrokeShape shape,
     bool armLink,
+    Map<int, int> values,
+    Map<int, int> progress,
   ) {
     final diamond = shape == StrokeShape.diamond;
     final covers = diamond ? _size.coversDiamond : _size.coversCell;
@@ -122,51 +222,73 @@ class StrokeChecker {
         : _outlineIsOpen(corners);
     if (!open) return null;
 
-    final a = corners[0];
-    final b = corners[2];
-    final square =
-        (_size.columnOf(a) - _size.columnOf(b)).abs() ==
-        (_size.rowOf(a) - _size.rowOf(b)).abs();
+    final square = !diamond && isSquare(corners);
     final targets = corners.where(puzzle.hasFixedTarget).toSet();
-    final links = armLink && (diamond || square) && targets.length >= 2;
-    if (diamond && targets.isNotEmpty && !links) return null;
+    final links = armLink && square && targets.length >= 2;
 
-    final cornerSuit = matchingCorners(board, corners);
-    if (cornerSuit == null) return null;
+    final diamondSuit = diamond ? _diamondSuit(board, corners) : null;
+    final suits = diamond
+        ? (diamondSuit == null ? null : {diamondSuit})
+        : rectangleSuits(board, corners);
+    if (suits == null) return null;
     final cleared = <int>{};
-    var localMatchingPieces = 0;
+    final localRanks = <(Suit, int), int>{};
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final suit = board[cell];
       if (suit == null) continue;
       final covered = covers(corners, cell);
-      if (diamond ? suit == cornerSuit : covered) cleared.add(cell);
-      if (covered && suit == cornerSuit) localMatchingPieces++;
+      if (!(diamond ? suit == diamondSuit : covered)) continue;
+      cleared.add(cell);
+      if (covered) {
+        localRanks.update(
+          (suit, values[cell] ?? 1),
+          (count) => count + 1,
+          ifAbsent: () => 1,
+        );
+      }
     }
-    final pieceGain = localMatchingPieces * puzzle.rules.cornerProgressPerPiece;
-    final gains = {
-      for (final entry in puzzle.targets.entries)
-        if (puzzle.hasFixedTarget(entry.key) &&
-            entry.value.suit == cornerSuit &&
-            entry.value.aimDirection == null &&
-            covers(corners, entry.key))
-          entry.key:
-              pieceGain +
-              (targets.contains(entry.key) ? 0 : puzzle.rules.shapeProgress),
-    };
+    final gains = <int, int>{};
+    final deliveries = <int, Set<Suit>>{};
+    final groupsTraces = puzzle.groupsTraces;
+    for (final entry in puzzle.targets.entries) {
+      final cell = entry.key;
+      final target = entry.value;
+      if (!puzzle.hasFixedTarget(cell) ||
+          target.aimDirection != null ||
+          !covers(corners, cell)) {
+        continue;
+      }
+      final count = localRanks[(target.suit, target.rank)] ?? 0;
+      if (groupsTraces) {
+        final remaining = target.quota - (progress[cell] ?? 0);
+        if (count == 0 || remaining <= 0) continue;
+        deliveries[cell] = Set.unmodifiable([target.suit]);
+        gains[cell] = math.min(count, remaining);
+        continue;
+      }
+      if (suits.singleOrNull != target.suit) continue;
+      final pieceGain = count * puzzle.rules.cornerProgressPerPiece;
+      final bonus = targets.contains(cell) ? 0 : puzzle.rules.shapeProgress;
+      if (pieceGain + bonus > 0) {
+        gains[cell] = pieceGain + bonus;
+      }
+    }
     return Stroke(
-      cornerSuit,
+      Suit.values.firstWhere(suits.contains),
       [...corners, corners.first],
       cleared,
       Map.unmodifiable(gains),
       shape: shape,
       linkedTargets: links ? Set.unmodifiable(targets) : const {},
+      deliveries: Map.unmodifiable(deliveries),
+      cornerSuits: Set.unmodifiable(suits),
     );
   }
 
   bool _diamondOutlineIsOpen(List<int> corners) =>
       !puzzle.masked.any((cell) => _size.onDiamondPerimeter(corners, cell));
 
-  bool hasLegalStroke(List<Suit?> layout, {bool canLink = false}) {
+  bool hasLegalStroke(List<Suit?> layout) {
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final suit = layout[cell];
       if (suit != null &&
@@ -175,16 +297,14 @@ class StrokeChecker {
       }
     }
     if (rectangleOutlines().any(
-      (corners) => matchingCorners(layout, corners) != null,
+      (corners) => rectangleSuits(layout, corners) != null,
     )) {
       return true;
     }
     return puzzle.allowsDiamonds &&
-        diamondOutlines().any((corners) {
-          final targets = corners.where(puzzle.hasFixedTarget).length;
-          return (targets == 0 || (canLink && targets >= 2)) &&
-              matchingCorners(layout, corners) != null;
-        });
+        diamondOutlines().any(
+          (corners) => _diamondSuit(layout, corners) != null,
+        );
   }
 
   Iterable<List<int>> diamondOutlines() sync* {
@@ -221,7 +341,10 @@ class StrokeChecker {
               bottom * _size.columns + right,
               bottom * _size.columns + left,
             ];
-            if (_outlineIsOpen(corners)) yield corners;
+            if (_outlineIsOpen(corners) &&
+                (isSquare(corners) || !corners.any(puzzle.hasFixedTarget))) {
+              yield corners;
+            }
           }
         }
       }

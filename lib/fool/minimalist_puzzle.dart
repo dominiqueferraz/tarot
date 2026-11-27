@@ -46,6 +46,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
               final headingWidth = widthFor(nominalHeight);
               final moveBadgeWidth = math.min(64.0, headingWidth / 3);
               final words = puzzleWords(strings, _puzzle.textKey);
+              final titleStyle = displayType(wide ? 29 : 34);
               final availableHeight = wide
                   ? nominalHeight
                   : math.min(
@@ -60,6 +61,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                             context,
                             words,
                             headingWidth - moveBadgeWidth - 12,
+                            titleStyle,
                           ),
                     );
               final width = widthFor(availableHeight);
@@ -68,7 +70,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
               final heading = _minimalistHeading(
                 strings,
                 words,
-                wide: wide,
+                titleStyle: titleStyle,
                 moveBadgeWidth: moveBadgeWidth,
               );
               final boardWidth = math.min(
@@ -257,6 +259,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
     BuildContext context,
     ({String title, String objective}) words,
     double width,
+    TextStyle titleStyle,
   ) {
     final inheritedStyle = DefaultTextStyle.of(context).style;
     final painter = TextPainter(
@@ -271,7 +274,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
     }
 
     final height =
-        measure(words.title, displayType(38)) +
+        measure(words.title, titleStyle) +
         5 +
         measure(words.objective, _minimalistObjectiveStyle);
     painter.dispose();
@@ -281,7 +284,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
   Widget _minimalistHeading(
     AppLocalizations strings,
     ({String title, String objective}) words, {
-    required bool wide,
+    required TextStyle titleStyle,
     required double moveBadgeWidth,
   }) {
     return Row(
@@ -292,7 +295,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
             children: [
               Semantics(
                 header: true,
-                child: Text(words.title, style: displayType(wide ? 32 : 38)),
+                child: Text(words.title, style: titleStyle),
               ),
               const SizedBox(height: 5),
               Text(words.objective, style: _minimalistObjectiveStyle),
@@ -385,43 +388,6 @@ extension _MinimalistPuzzle on _PuzzlePageState {
       ],
     ),
   );
-
-  Widget _minimalistTargetValue(
-    AppLocalizations strings,
-    int cell,
-    double pitch, {
-    Offset? position,
-  }) {
-    final target = _puzzle.targets[cell]!;
-    final progress = _displayProgress(cell);
-    return Positioned(
-      left: (position?.dx ?? _size.columnOf(cell)) * pitch,
-      top: ((position?.dy ?? _size.rowOf(cell)) + .73) * pitch,
-      width: pitch,
-      child: IgnorePointer(
-        child: ExcludeSemantics(
-          child: Center(
-            child: ColoredBox(
-              color: ink,
-              child: Padding(
-                padding: EdgeInsets.symmetric(horizontal: pitch * .07),
-                child: Text(
-                  strings.targetProgress(progress, target.quota),
-                  key: Key('target-value-${_size.cellLabel(cell)}'),
-                  textScaler: TextScaler.noScaling,
-                  style: TextStyle(
-                    color: paper,
-                    fontWeight: FontWeight.w800,
-                    fontSize: pitch * .15,
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
 
   Widget _minimalistFrame(Widget child) => DecoratedBox(
     decoration: BoxDecoration(

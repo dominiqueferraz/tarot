@@ -21,6 +21,47 @@ class BoardFootprintPainter extends CustomPainter {
   static const _shore = Color(0xFF496568);
   static const _waterline = Color(0xFFB6D6C9);
 
+  ({List<double> xs, List<double> ys}) _edges(Size size) {
+    double snap(double value) =>
+        (value * devicePixelRatio).roundToDouble() / devicePixelRatio;
+    final grid = puzzle.size;
+    return (
+      xs: [
+        for (var column = 0; column < grid.columns; column++)
+          snap(size.width * column / grid.columns),
+        size.width,
+      ],
+      ys: [
+        for (var row = 0; row < grid.rows; row++)
+          snap(size.height * row / grid.rows),
+        size.height,
+      ],
+    );
+  }
+
+  Path playableClip(Size size, Size units) {
+    final (:xs, :ys) = _edges(size);
+    final scaleX = units.width / size.width;
+    final scaleY = units.height / size.height;
+    final grid = puzzle.size;
+    final path = Path()
+      ..fillType = PathFillType.evenOdd
+      ..addRect(Offset.zero & units);
+    for (final cell in puzzle.masked) {
+      final column = grid.columnOf(cell);
+      final row = grid.rowOf(cell);
+      path.addRect(
+        Rect.fromLTRB(
+          xs[column] * scaleX,
+          ys[row] * scaleY,
+          xs[column + 1] * scaleX,
+          ys[row + 1] * scaleY,
+        ),
+      );
+    }
+    return path;
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
@@ -30,18 +71,7 @@ class BoardFootprintPainter extends CustomPainter {
         math.max(1.0, (devicePixelRatio * .80).roundToDouble()) * pixel;
     final frameRule =
         math.max(2.0, (devicePixelRatio * 1.15).roundToDouble()) * pixel;
-    double snap(double value) => (value / pixel).roundToDouble() * pixel;
-
-    final xs = [
-      for (var column = 0; column < grid.columns; column++)
-        snap(size.width * column / grid.columns),
-      size.width,
-    ];
-    final ys = [
-      for (var row = 0; row < grid.rows; row++)
-        snap(size.height * row / grid.rows),
-      size.height,
-    ];
+    final (:xs, :ys) = _edges(size);
     final waterCells = puzzle.masked.where(puzzle.isWaterGap).toSet();
     final water = Path();
     final fill = Paint()..isAntiAlias = false;
@@ -92,7 +122,9 @@ class BoardFootprintPainter extends CustomPainter {
         if (drawFrame) {
           line.color = north == null ? _frame : _shore;
           canvas.drawRect(
-            Rect.fromLTRB(left, top, right, top + frameRule),
+            north == null
+                ? Rect.fromLTRB(left, top, right, top + frameRule)
+                : Rect.fromLTRB(left, top - frameRule, right, top),
             line,
           );
         }
@@ -104,7 +136,9 @@ class BoardFootprintPainter extends CustomPainter {
         if (drawFrame) {
           line.color = west == null ? _frame : _shore;
           canvas.drawRect(
-            Rect.fromLTRB(left, top, left + frameRule, bottom),
+            west == null
+                ? Rect.fromLTRB(left, top, left + frameRule, bottom)
+                : Rect.fromLTRB(left - frameRule, top, left, bottom),
             line,
           );
         }
@@ -118,14 +152,18 @@ class BoardFootprintPainter extends CustomPainter {
       if (drawFrame && (east == null || waterCells.contains(east))) {
         line.color = east == null ? _frame : _shore;
         canvas.drawRect(
-          Rect.fromLTRB(right - frameRule, top, right, bottom),
+          east == null
+              ? Rect.fromLTRB(right - frameRule, top, right, bottom)
+              : Rect.fromLTRB(right, top, right + frameRule, bottom),
           line,
         );
       }
       if (drawFrame && (south == null || waterCells.contains(south))) {
         line.color = south == null ? _frame : _shore;
         canvas.drawRect(
-          Rect.fromLTRB(left, bottom - frameRule, right, bottom),
+          south == null
+              ? Rect.fromLTRB(left, bottom - frameRule, right, bottom)
+              : Rect.fromLTRB(left, bottom, right, bottom + frameRule),
           line,
         );
       }

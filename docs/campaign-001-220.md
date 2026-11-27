@@ -2,52 +2,57 @@
 
 **Volume split.** The Major Arcana now span three volumes, one per act: the Fool's prologue and I–VII, then VIII–XIV, then XV–XXI. Chapters lengthen to about 20, 24 and 28 boards (see [design notes](design-notes.md#design-space)). The ten-slot chapters below are the first movement of each chapter. Level numbers will be reassigned when chapters are re-authored.
 
-**Production status.** The playable catalog implements the nineteen levels in the required opening sequence below. The Landing Table and the Magician’s chapter remain campaign assignments. Reference layouts and replays for the earlier sixteen-level campaign and archived web studies are preserved in the opening deals. Later chapters retain legacy brief numbers. [Opening deals](opening-deals.md)
+**Production status.** The playable catalog implements the Fool’s 25 levels below. The Magician’s chapter remains a campaign assignment. Reference layouts and replays for the earlier sixteen-level campaign and archived web studies are preserved in the opening deals. Later chapters retain legacy brief numbers. [Opening deals](opening-deals.md)
 
 **How to read chapters I–XXI.** Follow the required sequence below for the opening. Later chapter tables use local slots within their legacy numbering. Slots 1–5 use suits alone unless a guest card is expressly named. Slot 6 is the intended card loan and award when it maps to a permitted campaign debut. The subsequent boards deal that card, plus any named guest. Ownership is permanent. Charges reset per attempt as described in the [PRD](product-requirements.md). A card is available whenever dealt; a level only requires its use if the board design says so. N, H and SH are proposed Normal, Hard and Super Hard tiers. Every board refills from authored ribbons. A certificate must hold over every ribbon, and where it depends on a suit being absent it names the ribbons that lack it. Each board fixes its own footprint, using reference sizes from 4 × 4 through 8 × 10 (see the PRD's *Board sizes*), and its supply ribbons: open, measured, or somewhere between. Teach with a small number of fixtures and leave other groups available to trace. Every effect in the upper illustration corresponds to a cell, edge or fixture event. For object goals, give the same deal enough visible resources for different approaches. Author the decision, play forward from likely choices and verify the examples against the same supply and move limit. Every board that requires its card carries a **certificate**: a one-line reason it cannot be completed without the card, its type (Isolation, Count, Arithmetic, Reach, Timing or Budget), and whether it holds at any length or only within the budget. The first-reading briefs state the certificate each layout must guarantee.
 
 ### Required opening sequence
 
-Level 001 establishes the opening rules and 002 teaches fixed water gaps as the sole exception. Water is the only obstacle in that lesson. Eligible debuts are five levels apart through 050 and ten levels apart from 051. The atlas will schedule the move to twenty levels and longer spacing once the pool of familiar mechanics can sustain it. Each eligible slot permits at most one new mechanic, and the count continues across chapters and volumes. The levels in this table are campaign assignments for authoring. The current app layouts and older chapter briefs retain their reference numbers below. [PRD cadence rule](product-requirements.md#mechanic-introduction-cadence)
+Level 001 establishes the opening rules and 002 teaches fixed water gaps as the sole exception. Water is the only obstacle in that lesson. Eligible debuts are five levels apart through 050 and ten levels apart from 051. The atlas will schedule the move to twenty levels and longer spacing once the pool of familiar mechanics can sustain it. Each eligible slot permits at most one new mechanic, and the count continues across chapters and volumes. Levels 001–025 are the playable prologue. Assignments from 026 describe the planned Magician handoff. [PRD cadence rule](product-requirements.md#mechanic-introduction-cadence)
 
-| Campaign level | Deal | Teaching or practice |
+| Level | Deal | What the player works out |
 |---|---|---|
-| **001** | The Fool’s Step | Establish matching traces, single-suit shapes and scoring on one fixed target. |
-| **002** | Lamplighter | Keep the Wand goal. An interior pool teaches routing around water and enclosing it with a rectangle. The lamp holds its progress. |
-| 003 | High Water | Clear pieces below the Cups to set up a score on a board with a corner cutout. |
-| 004 | Quay Cord | Cut one cord with Swords. A side inlet changes the approach to the cord. |
-| 005 | The Ferryman’s Fare | Pay one fixed Coin pan. A short channel changes where a useful rectangle fits. |
-| **006** | The Mooring | Close a guided 2 × 2 Sword diamond to start cutting the bow cord and clear Swords across the board. Use the fall to finish both cords. |
-| 007 | Two Pans | Choose which pan to pay with the central Coin pair. Find a square or diamond around the pools, or use the open approach to each pan. |
-| 008 | The Mill Basins | Prepare Cup pours for two fixed targets. Clearing for one can set up a rectangle for the other. |
-| 009 | Night Fishing | Light a lamp and cut a cord. Use the fall from the first job to set up the second. |
-| 010 | Market Day | Open up to 8 × 10. Work toward the lamp, inlet and pan in three different parts of the market. |
-| **011** | The Drawbridge | Lend Link for two fixed inlets. Teach arming the Fool, closing a diamond through both inlets and sharing a pour. Award the Fool on the first clear. |
-| 012 | The Broken Road | Choose a shot into either of two linked Coin targets. Reach the bank by tracing around the water. |
-| 013 | Across the Channel | Use opposite approach lanes for the inlets on the 8 × 8 board. Plan a Cup aim before linking across the channel. |
-| 014 | Lamp and Line | Link a fixed lamp and a cord, then decide which scoring suit has the useful shot. |
-| 015 | The Crossing | Stagger three fixed goals. Spend the single Link charge on the inlet and either the lamp or the pan. |
-| **016** | The Landing Light | Introduce moving targets with one lantern that drifts between exposed positions. Allow a missed shot and another pass. |
-| 017 | Slack Water | Prepare an aimed Cup trace while the target drifts into its path. |
-| 018 | Far Bank | On a 7 × 9 board, prepare a Coin shot and time it for an exposed visit. The skiff accepts fares from the start. |
-| 019 | The Traveller | Close the Fool with a single-board crossing. Link can help the lamp and cord while the ferry takes aimed hits on a separate circuit. |
-| 020 | The Landing Table | Use familiar suit goals in the transition to the Magician. |
-| **021** | Wet Ink | Open the Magician chapter with suit-printing palette stamps. A Wand lands on a Cup stamp and becomes a Cup the player can match. |
-| 022–025 | Stamp practice | Use the same stamp behavior across four boards. Vary the fall, suit, location, or interaction with an already taught rule. |
-| **026** | The Fourth Tool | Lend Transmute. The player chooses an ordinary piece and changes its suit in place. Award the Magician on the first clear. |
+| 001 | The Fool’s Step | Keep the existing trace, shape and aim lesson at one ordinary marker. |
+| 002 | Lamplighter | Route around the enclosed pool during the lesson, then use the available Wand aiming lanes and area clears. |
+| 003 | High Water | Keep the Cup setup that uses a support clear and the resulting fall. |
+| 004 | Quay Cord | Cut the bow cord at B4 using the approaches beside the side inlet. |
+| 005 | The Ferryman’s Fare | Pay the Coin pan by building a delivery lane or clearing a covering shape around the channel. |
+| **006** | **A Fair Fare** | Each pan needs 9 copies of the Two of Coins. Use a mixed square for the first delivery and use the gaps to find smaller collection routes. |
+| 007 | Two Pans | The west pan asks for 7 copies of the Two of Coins, and the east pan asks for 7 copies of the Three of Coins. The two banks give each rank its own staging area. |
+| 008 | The Mill Basins | Deliver 11 copies of the Two of Cups to the west basin. Aim 8 copies of the Ace of Cups at the east basin from either side of the channel. |
+| 009 | Night Fishing | Light the lamp with 30 copies of the Ace of Wands and deliver 14 copies of the Three of Swords to the cord. |
+| 010 | Market Day | Deliver 8 copies of the Two of Coins to the pan, 24 copies of the Ace of Wands to the lamp and 24 copies of the Ace of Cups to the inlet. Water gaps give each fixture a separate approach. |
+| **011** | **The Mooring** | Draw a Sword diamond to deliver the bow cord’s first Two of Swords. The bow needs 7 copies and the stern needs 7 copies of the Two of Wands. Shoreline gaps leave smaller square routes for later deliveries. |
+| 012 | The Ferry Bell | Deliver 12 copies of the Two of Coins to the bell at B3. Use western arrivals to build a delivery path or a covering square. |
+| 013 | The Upper Basin | Give a pair of ordinary Cup goals distinct approach lanes. A support clear builds a diamond in one lane. A direct hit serves the other. |
+| 014 | The Night Cord | Deliver 26 copies of the Ace of Wands to the lamp at E4 and 11 copies of the Three of Swords to the cord. Aim at the lamp and use shape clears to open space for the groups. |
+| 015 | The Bank Path | Make and deliver 7 copies of the Four of Coins, reopening space for more groups after each clear. |
+| **016** | **The Drawbridge** | Arm Link and close a square through both inlets. An aimed Cup trace fills the far inlet. Finish the 75-Cup basin on the right bank. Award the Fool on the first clear. |
+| 017 | The Broken Road | Use a square to link the Coin bells, then choose the nearer aim. Preserve the ordinary route as a viable alternative. |
+| 018 | Across the Channel | Give the mill at A7 32 Cups and the landing at D4 42. The Link square and two separate approaches both fit the budget. |
+| 019 | Lamp and Line | Link the existing Wand lamp and Sword cord, then choose which aimed hit to share. |
+| 020 | The Crossing | Choose which pair of three ordinary markers to link. Design space between the approach lanes so the unlinked target still needs its own setup. |
+| **021** | **The Landing Light** | Move the existing drifting lantern lesson here. Learn to aim at its current berth and leave room for a missed pass. |
+| 022 | Slack Water | Clear a lane while the barrel drifts, then spend the prepared Cups when it reaches that lane. |
+| 023 | The Landing Table | Deliver 5 copies of the Two of Coins to the fixed fare pan and 4 copies of the Ace of Cups to the moving barrel. Setting up either delivery advances the barrel. |
+| 024 | Far Bank | Move the existing Hard moving-fare deal here. Prepare a shot for an exposed berth and recover on a later visit. |
+| 025 | The Traveller | Move the existing finale here. Link the fixed lamp and cord while the ferry takes ordinary Coin shots. The ferry’s route gives the two jobs a different rhythm. |
+| **026** | **Wet Ink** | Open the Magician with palette stamps. Use 027–030 to practice them. |
+| **031** | **The Fourth Tool** | Lend Transmute and award the Magician on the first clear. |
 
-Far Bank and The Traveller are Hard. Far Bank asks the player to prepare successive fare shots around the skiff’s circuit. The Traveller combines that timing with two fixed landing goals. [Opening deal replays](opening-deals.md#opening-practice-and-timed-finishes)
 
-The first stretch of the size mix runs from 010 through 019. Larger boards fall on 010, 013 and 018, and six boards have six or seven rows and columns. Carry that bias toward mid-sized boards into future chapters, varying the gaps between larger boards. [Board sizes](product-requirements.md#the-play-surface)
+Far Bank and The Traveller are Hard. Far Bank asks the player to prepare successive fare shots around the skiff’s circuit. The Traveller combines that timing with two fixed landing goals. [Opening deal replays](opening-deals.md#current-campaign--001025)
+
+The first stretch of the size mix runs from 010 through 025. Larger boards fall on 010, 018 and 024. Mid-sized boards recur throughout. Carry that bias toward mid-sized boards into future chapters, varying the gaps between larger boards. [Board sizes](product-requirements.md#the-play-surface)
 
 Fading, simultaneous fills, directional lamps, movement gates and competition for a berth each need a later debut slot. Their current catalog versions remain layout and replay references.
 
-Water is the only board obstacle before the Magician. Each numbered level has a fixed footprint. Vary the shape from one level to the next, and keep using water cutouts after the first few levels. Schedule each other obstacle type at its own eligible slot from the Magician chapter onward, including walls, tree trunks and broken flooring. Palette stamps and Transmute occupy 021 and 026, so 031 is the earliest open slot for an obstacle. Additional ways to clear known obstacles also need an eligible slot. [Board obstacles](product-requirements.md#board-obstacles)
+Water is the only board obstacle before the Magician. Each numbered level has a fixed footprint. Vary the shape from one level to the next, and keep using water cutouts after the first few levels. Schedule each other obstacle type at its own eligible slot from the Magician chapter onward, including walls, tree trunks and broken flooring. Palette stamps and Transmute take 026 and 031. Schedule the first additional obstacle at an eligible slot after them. Additional ways to clear known obstacles also need an eligible slot. [Board obstacles](product-requirements.md#board-obstacles)
 
 **Move limits.** Every board shows a move limit. Play continues until the goal is complete, the moves run out or the player returns to the path. Running out of moves or returning to the path from an unfinished deal costs one life from the shared pool of five. Retry is available while a life remains. Each spent life returns 20 minutes after it was spent.
 - **What counts.** Count paid strokes. Card activation is free.
 - **Par** is an optional efficiency target achieved on the authored deal. Set the clear limit to accommodate its different approaches.
-- **Budget.** Use the [PRD's authoring defaults](product-requirements.md#challenge-hints-and-fairness). Normal levels and Normal encounter phases with their own limit start with 18–26 moves. Hard and Super Hard budgets can fall outside that range and have a 10-move minimum. Playtest the limit on demanding challenges and main-route recovery lines.
+- **Budget.** Use the [PRD’s difficulty targets](product-requirements.md#challenge-hints-and-fairness). Normal deals calibrate spare moves against the fastest verified clear. Hard and Super Hard use first-attempt playtest outcomes. Playtest the limit on demanding challenges and main-route recovery lines.
 - **Vary the dial.** Every board refills. Open supply carries rhythm and rest. Measured supply carries teaching moments, first readings and most Hard boards.
 - **Stars.** One star for a clear, two within par plus half the slack, three for par, and a distinct mark under par. One star is enough to advance.
 - **No spare-move puzzles.** If removing a spare move is the only interesting change from another board, redesign the layout.
@@ -58,14 +63,16 @@ Water is the only board obstacle before the Magician. Each numbered level has a 
 
 **Route through the world.** The Fool follows a lit trail down to a river. A ferry, a roadside map and a repaired bridge open the route to the harbour. When the water rises and the seawall breaks, the Fool returns to the places and people along that route to get the harbour working again. [Campaign story map](#campaign-story-map)
 
+**Profile progress.** Returning players retain journey fragments and an earned Fool card. Relocated lessons remain reachable from the revised path. [Opening layouts](opening-deals.md) · [Level validation](product-requirements.md#level-validation)
+
 ### Chapter and acquisition index
 
-Use these legacy numbers to find the older chapter briefs. The required opening sequence sets the campaign assignments through 026.
+Use these legacy numbers to find the older chapter briefs. The required opening sequence sets the campaign assignments through 031.
 
 | Levels | Arcana | First environmental rule | Card power | Earn on |
 |---|---|---|---|---|
-| 001–019 | The Fool (prologue) | The four suit tools, water gaps and moving markers | Leap | 012 |
-| 011–020 | The Magician | Suit-printing palette | Transmute | 016 |
+| 001–025 | The Fool (prologue) | Ranked requests, water gaps, diamonds and moving markers | Link | 016 |
+| From 026 | The Magician | Suit-printing palette | Transmute | 031 |
 | 021–030 | The High Priestess | Two-faced leaves and seals | Turn the Page | 026 |
 | 031–040 | The Empress | Seed beds with a growth order | Grow | 036 |
 | 041–050 | The Emperor | Segmented gravity and shelves | Foundation | 046 |
@@ -98,9 +105,10 @@ Show the story in the same place the player sees the puzzle resolve. A road ligh
 | Fool block | Story |
 |---|---|
 | 001–005 · The ridge and the quay | The Fool lights the trail and the quay, gets the mill wheel turning, cuts a cord and pays a fare. |
-| 006–010 · The first crossing | The Fool cuts the moorings, helps the night crew set out, and helps the baker open the market stall. |
-| 011–015 · A broken stretch of river road | The Fool earns Link by lowering the drawbridge, then uses it to help paired fixtures across the landing. |
-| 016–019 · The traveller | The Fool follows a floating light, pays a skiff and brings the ferry across for another traveller. |
+| 006–010 · Ranked requests | The Fool pays the pans, helps the night crew and opens a market stall. |
+| 011–015 · The moorings | The Fool frees the cords and learns to use diamonds to prepare deliveries. |
+| 016–020 · The drawbridge | Lowering the drawbridge earns the Fool’s Link, which helps paired fixtures around the crossing. |
+| 021–025 · The traveller | The Fool follows a floating light, pays a skiff and brings the ferry across for another traveller. |
 | 020–021 · The landing table and workshop | The Fool sets out the four suit tools at the landing. A freshly inked sign leads into the Magician’s workshop in *Wet Ink*. |
 
 ### Volume 1 · Open the road to the harbour
@@ -149,7 +157,7 @@ The PRD sketches three return visits. They can open with their own local problem
 | Letters from the old mint | The courier returns to the mint three times as letters reach their recipients. Each delivery changes who weighs down the pan. Recall an earlier payment to keep the letters moving. |
 | The night market | Return to the market after dark with deliveries for three stallholders. The awning that helps the lantern keeper casts shade on the moonlit stall. The last delivery determines whose stall closes the evening. |
 
-## 0 · The Fool · prologue 001–019
+## 0 · The Fool · earlier prologue briefs
 
 These layouts and draft briefs record the pre-redesign sequence, including the sixteen playable deals. Use them for replays and as references when authoring the [required opening sequence](#required-opening-sequence).
 

@@ -75,6 +75,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   bool _rewardPresented = false;
   Timer? _rejectTimer;
   final _artAnchor = GlobalKey();
+  final _titleAnchor = GlobalKey();
   final _trayAnchor = GlobalKey();
   late final _sceneFrames = Listenable.merge([_sceneMotion, _fallMotion]);
 
@@ -541,6 +542,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             body: GameplayPainting(
               scene: _puzzle.scene,
               artAnchor: _artAnchor,
+              titleAnchor: _titleAnchor,
               trayAnchor: _trayAnchor,
               feedback: _paintedFeedback,
               animation: _sceneFrames,
@@ -566,9 +568,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                         Padding(
                           padding: EdgeInsets.only(top: plaqueTop),
                           child: StoryPlaque(
+                            key: _titleAnchor,
                             title: words.title,
                             subtitle: words.objective,
-                            titleSize: wide ? 31 : (compactTitle ? 20 : 29),
+                            titleSize: wide ? 28 : (compactTitle ? 19 : 25),
+                            horizontalPadding: compactTitle ? 9 : 15,
                             subtitleStyle: compactTitle
                                 ? labelType.copyWith(
                                     color: const Color(0xFF6A4930),
@@ -588,7 +592,16 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       children: [
                         _navigation(
                           strings,
-                          heading: wide ? null : heading,
+                          heading: wide
+                              ? null
+                              : Padding(
+                                  padding: EdgeInsets.symmetric(
+                                    horizontal: compactTitle
+                                        ? 6
+                                        : BoardStyle.spacing,
+                                  ),
+                                  child: heading,
+                                ),
                           plaqueTop: plaqueTop,
                           leadingBleed: leadingBleed + insetFromHeaderWidth,
                           trailingBleed: trailingBleed + insetFromHeaderWidth,
@@ -760,6 +773,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _puzzle.rules.shapeProgress,
       ),
       GuideCue.aim => strings.guideAim(suit),
+      GuideCue.merge => strings.guideRankedMerge(
+        rankedPieceName(strings, stroke.suit, stroke.merge!.value),
+      ),
+      GuideCue.exactAim => strings.guideRankedAim(
+        rankedPieceName(strings, stroke.suit, _deal.valueAt(stroke.path.last)),
+      ),
+      GuideCue.exactSquare => strings.guideExactSquare,
       GuideCue.wildcard => strings.guideWildcard,
       GuideCue.waterRoute => strings.guideWaterRoute(suit),
       GuideCue.waterEnclose => strings.guideWaterEnclose,
@@ -767,8 +787,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _linkArmed
             ? strings.guideLinkSquare(stroke.linkedTargets.length)
             : strings.guideArmLink,
-      GuideCue.linkDiamond =>
-        _linkArmed ? strings.guideLinkDiamond : strings.guideArmLink,
       GuideCue.linkedAim => strings.guideLinkedAim(
         suit,
         stroke.gains.values.first,
@@ -988,7 +1006,18 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
               children: [
                 ScoringSuits(
                   artwork: widget.artwork,
-                  suits: _puzzle.scoringSuits,
+                  suits: {
+                    for (final target in _puzzle.targets.values)
+                      if (!target.isExact) target.suit,
+                  },
+                  rankedCards: {
+                    for (final target in _puzzle.targets.values)
+                      if (target.isExact)
+                        (
+                          suit: target.suit,
+                          rank: target.requirements.values.single,
+                        ),
+                  },
                   strings: strings,
                   size: 26,
                   maxWidth: suitsWidth,
@@ -1139,6 +1168,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   return CustomPaint(
                     painter: TableauPainter(
                       board: _deal.board,
+                      values: _deal.values,
                       artwork: widget.artwork,
                       puzzle: _puzzle,
                       progress: {
@@ -1214,34 +1244,51 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     double pitch, {
     Offset? position,
   }) {
-    if (widget.artwork.isMinimalist) {
-      return _minimalistTargetValue(strings, cell, pitch, position: position);
-    }
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
+    final minimalist = widget.artwork.isMinimalist;
+    final inset = pitch * BoardStyle.fixtureInset;
     return Positioned(
-      left: (position?.dx ?? _size.columnOf(cell)) * pitch,
-      top: ((position?.dy ?? _size.rowOf(cell)) + .73) * pitch,
-      width: pitch,
+      left: (position?.dx ?? _size.columnOf(cell)) * pitch + inset,
+      top: (position?.dy ?? _size.rowOf(cell)) * pitch + inset,
+      width: pitch - 2 * inset,
+      height: pitch - 2 * inset,
       child: IgnorePointer(
         child: ExcludeSemantics(
-          child: Center(
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                color: const Color(0xFFFBEDC5),
-                border: Border.all(color: const Color(0xFFA68256), width: .7),
-                borderRadius: BorderRadius.circular(4),
-              ),
-              child: Padding(
-                padding: EdgeInsets.symmetric(
-                  horizontal: pitch * .07,
-                  vertical: pitch * .02,
-                ),
-                child: Text(
-                  strings.targetProgress(progress, target.quota),
-                  key: Key('target-value-${_size.cellLabel(cell)}'),
-                  textScaler: TextScaler.noScaling,
-                  style: boardValueType(pitch * .18),
+          child: Align(
+            alignment: target.isExact
+                ? Alignment.topLeft
+                : Alignment.bottomCenter,
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: DecoratedBox(
+                decoration: minimalist
+                    ? const BoxDecoration(color: ink)
+                    : BoxDecoration(
+                        color: const Color(0xFFFBEDC5),
+                        border: Border.all(
+                          color: const Color(0xFFA68256),
+                          width: .7,
+                        ),
+                        borderRadius: BorderRadius.circular(4),
+                      ),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: pitch * .07,
+                    vertical: minimalist ? 0 : pitch * .02,
+                  ),
+                  child: Text(
+                    strings.targetProgress(progress, target.quota),
+                    key: Key('target-value-${_size.cellLabel(cell)}'),
+                    textScaler: TextScaler.noScaling,
+                    style: minimalist
+                        ? TextStyle(
+                            color: paper,
+                            fontWeight: FontWeight.w800,
+                            fontSize: pitch * .15,
+                          )
+                        : boardValueType(pitch * .18),
+                  ),
                 ),
               ),
             ),
@@ -1283,6 +1330,15 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       child: Stack(
         children: List.generate(_size.cellCount, (cell) {
           final blocked = _puzzle.masked.contains(cell);
+          final suit = visibleBoard[cell];
+          final value =
+              _turn?.valuesBefore[cell] ??
+              (_turn == null ? _deal.valueAt(cell) : 1);
+          final piece = suit == null
+              ? null
+              : value == 1 && !_puzzle.groupsTraces
+              ? labels[suit]!
+              : rankedPieceName(strings, suit, value);
           return Positioned(
             left: _size.columnOf(cell) * pitch,
             top: _size.rowOf(cell) * pitch,
@@ -1296,7 +1352,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     ? (_puzzle.isWaterGap(cell)
                           ? strings.roadGap
                           : strings.wall)
-                    : labels[visibleBoard[cell]] ?? _targetLabel(strings, cell),
+                    : piece ?? _targetLabel(strings, cell),
               ),
               selected: blocked ? null : _path.contains(cell),
               onTap: _acceptsInput && !blocked ? () => _markCell(cell) : null,
@@ -1323,14 +1379,20 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             ?.key ??
         cell;
     final target = _puzzle.targets[key]!;
-    final label = strings.namedTargetProgress(
-      targetName(strings, target.label),
-      strings.targetProgress(_displayProgress(key), target.quota),
-    );
+    final label = _puzzle.groupsTraces
+        ? strings.labelWithDetail(
+            targetName(strings, target.label),
+            exactMarkerLabel(strings, target, progress: _displayProgress(key)),
+          )
+        : strings.namedTargetProgress(
+            targetName(strings, target.label),
+            strings.targetProgress(_displayProgress(key), target.quota),
+          );
     final loss = _turn == null ? _deal.faded[cell] : null;
     return [
       label,
-      if (_puzzle.scoringSuits.length > 1) suitName(strings, target.suit),
+      if (!_puzzle.groupsTraces && _puzzle.scoringSuits.length > 1)
+        suitName(strings, target.suit),
       if (target.aimDirection case final direction?)
         aimDirectionName(strings, direction),
       if (loss != null)
@@ -1343,10 +1405,16 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     return _puzzle.targets.entries
         .where((entry) => _deal.progressAt(entry.key) < entry.value.quota)
         .map((entry) {
-          final progress = strings.targetProgress(
-            _deal.progressAt(entry.key),
-            entry.value.quota,
-          );
+          final progress = entry.value.isExact
+              ? exactMarkerLabel(
+                  strings,
+                  entry.value,
+                  progress: _deal.progressAt(entry.key),
+                )
+              : strings.targetProgress(
+                  _deal.progressAt(entry.key),
+                  entry.value.quota,
+                );
           return nameTargets
               ? strings.namedTargetProgress(
                   targetName(strings, entry.value.label),

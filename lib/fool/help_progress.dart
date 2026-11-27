@@ -13,6 +13,9 @@ enum HelpMechanic {
   areaScoring,
   aim,
   wildCorners,
+  merge,
+  exactAim,
+  exactSquare,
   links,
   linkedAim,
   fading,
@@ -26,10 +29,13 @@ enum HelpMechanic {
     GuideCue.diamond => const {diamond},
     GuideCue.enclose => const {areaScoring},
     GuideCue.aim => const {aim},
+    GuideCue.merge => const {merge},
+    GuideCue.exactAim => const {exactAim},
+    GuideCue.exactSquare => const {exactSquare},
     GuideCue.wildcard => const {wildCorners},
     GuideCue.waterRoute => const {blockers, aim},
     GuideCue.waterEnclose => const {blockers, rectangle, areaScoring},
-    GuideCue.linkSquare || GuideCue.linkDiamond => const {links},
+    GuideCue.linkSquare => const {links},
     GuideCue.linkedAim => const {linkedAim},
   };
 
@@ -99,9 +105,9 @@ class HelpProgress {
       if (faded) HelpMechanic.fading,
       if (stroke.isDiamond) ...{
         HelpMechanic.diamond,
-        if (stroke.linkedTargets.isNotEmpty) HelpMechanic.links,
       } else if (stroke.isRectangle) ...{
         HelpMechanic.square,
+        if (stroke.deliveries.isNotEmpty) HelpMechanic.exactSquare,
         if ((board.columnOf(path[0]) - board.columnOf(path[2])).abs() !=
             (board.rowOf(path[0]) - board.rowOf(path[2])).abs())
           HelpMechanic.rectangle,
@@ -109,6 +115,8 @@ class HelpProgress {
         if (path.any(puzzle.hasFixedTarget)) HelpMechanic.wildCorners,
         if (stroke.linkedTargets.isNotEmpty) HelpMechanic.links,
       } else ...{
+        if (stroke.merge != null) HelpMechanic.merge,
+        if (stroke.deliveries.isNotEmpty) HelpMechanic.exactAim,
         if (stroke.gains.isNotEmpty) HelpMechanic.aim,
         if (stroke.gains.length > 1) HelpMechanic.linkedAim,
       },

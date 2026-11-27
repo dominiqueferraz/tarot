@@ -12,7 +12,6 @@ import '../tarot_card_face.dart';
 import '../visuals.dart';
 
 const _socket = Color(0xFFE8D6AA);
-const foolFirstReading = '011';
 
 Future<void> showFoolJourney(
   BuildContext context,

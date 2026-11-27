@@ -9,15 +9,21 @@ void main() {
 
   testWidgets('keeps a Far Bank clear from the previous build', (tester) async {
     final preferences = SharedPreferencesAsync();
-    const progressKey = 'unlockedPuzzle';
+    const progressKey = 'unlockedPuzzle25';
+    const legacyProgressKey = 'unlockedPuzzle';
     const oldFarBankClearKey = 'clearedOptionalPuzzles';
-    final savedProgress = await preferences.getString(progressKey);
+    final savedProgress = {
+      progressKey: await preferences.getString(progressKey),
+      legacyProgressKey: await preferences.getString(legacyProgressKey),
+    };
     final savedOldClears = await preferences.getStringList(oldFarBankClearKey);
     addTearDown(() async {
-      if (savedProgress == null) {
-        await preferences.remove(progressKey);
-      } else {
-        await preferences.setString(progressKey, savedProgress);
+      for (final entry in savedProgress.entries) {
+        if (entry.value case final progress?) {
+          await preferences.setString(entry.key, progress);
+        } else {
+          await preferences.remove(entry.key);
+        }
       }
       if (savedOldClears == null) {
         await preferences.remove(oldFarBankClearKey);
@@ -25,13 +31,15 @@ void main() {
         await preferences.setStringList(oldFarBankClearKey, savedOldClears);
       }
     });
-    await preferences.setString(progressKey, 'cleared:014');
+    await preferences.remove(progressKey);
+    await preferences.setString(legacyProgressKey, 'cleared:014');
     await preferences.setStringList(oldFarBankClearKey, ['015']);
 
     await app.main();
     await tester.pumpAndSettle();
 
-    expect(await preferences.getString(progressKey), '016');
+    expect(await preferences.getString(progressKey), '025');
+    expect(await preferences.getString(legacyProgressKey), 'cleared:014');
     expect(await preferences.getStringList(oldFarBankClearKey), isNull);
   });
 }

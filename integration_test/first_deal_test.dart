@@ -8,8 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/guide_hint.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
+import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/fool/stroke.dart' show BoardSize;
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart' as app;
@@ -64,11 +66,11 @@ void main() {
   }
 
   for (final edition in CardEdition.values) {
-    testWidgets('replays all nineteen campaign levels in ${edition.name}', (
+    testWidgets('replays all 25 campaign levels in ${edition.name}', (
       tester,
     ) async {
       final catalog = await _loadCatalog();
-      expect(catalog.puzzles, hasLength(19));
+      expect(catalog.puzzles, hasLength(25));
       final saves = <String>[];
       await launch(
         tester,
@@ -90,16 +92,40 @@ void main() {
               '005',
               '006',
               '007',
+              '008',
               '010',
               '011',
-              '013',
+              '016',
               '018',
-              '019',
+              '020',
+              '021',
+              '023',
+              '024',
+              '025',
             }.contains(id);
         if (captureLayout && puzzle.masked.any(puzzle.isWaterGap)) {
           await screenshot(tester, '$id-${edition.name}-preview');
         }
         await _play(tester);
+        for (final entry in puzzle.targets.entries) {
+          final label = puzzle.size.cellLabel(entry.key);
+          final counter = find.byKey(Key('target-value-$label'));
+          expect(
+            tester.widget<Text>(counter).data,
+            _english.targetProgress(0, entry.value.quota),
+          );
+          _expectCounterInset(tester, puzzle.size, entry.key, counter);
+        }
+        for (final target in puzzle.targets.values) {
+          final key = target.isExact
+              ? 'puzzle-card-${target.suit.name}-${target.requirements.values.single}'
+              : 'puzzle-suit-${target.suit.name}';
+          expect(
+            find.byKey(Key(key)).hitTestable(),
+            findsOneWidget,
+            reason: id,
+          );
+        }
         final board = tester.getRect(find.byKey(_boardKey));
         expect(
           board.width / board.height,
@@ -117,13 +143,12 @@ void main() {
           expect(find.byKey(const Key('open-power-deck')), findsNothing);
         }
         final blockedRoutes = switch (id) {
-          '007' => ['E3 G3', 'C1 F1 F4 C4 C1'],
-          '010' => ['H9 H10'],
-          '013' => ['C2 C3 C4'],
-          '018' => ['B5 C5 D5'],
+          '018' => ['C2 C3 C4'],
+          '020' => ['G4 G6'],
+          '024' => ['B5 C5 D5'],
           _ => const <String>[],
         };
-        if (const {'010', '013', '018'}.contains(id) &&
+        if (const {'010', '018', '024'}.contains(id) &&
             screen.width >= 390 &&
             screen.height >= 844) {
           final pitch = board.width / puzzle.size.columns;
@@ -140,15 +165,17 @@ void main() {
           );
         }
         for (final step in campaignClears[id]!) {
-          if (deal.guide?.cue == GuideCue.diamond) {
-            final target = puzzle.targets.values.first;
-            expect(
-              find.text(_english.guideDiamond(suitName(_english, target.suit))),
-              findsOneWidget,
-            );
+          if (deal.guide != null) {
+            expect(find.byType(GuideHint), findsOneWidget, reason: id);
           }
           await _replayMove(tester, deal, step);
           if (id == '006' && deal.moves == 1) {
+            await screenshot(tester, '$id-${edition.name}-grouped-coins');
+          }
+          if (id == '006' && deal.moves == puzzle.guide.length) {
+            await screenshot(tester, '$id-${edition.name}-partial-delivery');
+          }
+          if (id == '011' && deal.moves == 1) {
             await screenshot(tester, '$id-${edition.name}-diamond-clear');
           }
           if (step.startsWith('LINK ') && captureLayout) {
@@ -157,7 +184,7 @@ void main() {
           }
         }
         expect(deal.won, isTrue, reason: id);
-        if (id == '011') {
+        if (puzzle.linkHand == LinkHand.loaned) {
           final award = find.byKey(const Key('link-acquisition'));
           expect(award, findsOneWidget);
           expect(find.text(_english.linkDescription), findsOneWidget);
@@ -306,6 +333,26 @@ Future<void> _play(WidgetTester tester) async {
   expect(find.byKey(_boardKey), findsOneWidget);
 }
 
+void _expectCounterInset(
+  WidgetTester tester,
+  BoardSize size,
+  int position,
+  Finder counter,
+) {
+  final grid = tester.getRect(find.byKey(_boardKey));
+  final pitch = grid.width / size.columns;
+  final cell = Rect.fromLTWH(
+    grid.left + size.columnOf(position) * pitch,
+    grid.top + size.rowOf(position) * pitch,
+    pitch,
+    pitch,
+  );
+  final bounds = tester.getRect(counter);
+  final insetCell = cell.deflate(pitch * .07);
+  expect(insetCell.contains(bounds.topLeft), isTrue);
+  expect(insetCell.contains(bounds.bottomRight), isTrue);
+}
+
 Future<void> _replayMove(
   WidgetTester tester,
   PuzzleDeal deal,
@@ -324,20 +371,49 @@ Future<void> _replayMove(
   final size = puzzle.size;
   final route = armLink ? step.substring(5) : step;
   final path = route.split(' ').map(size.parseCell).toList();
-  expect(
-    deal.play(path, armLink: armLink),
-    isNotNull,
-    reason: '${puzzle.id} $step',
+  final turn = deal.play(path, armLink: armLink);
+  expect(turn, isNotNull, reason: '${puzzle.id} $step');
+  await _trace(
+    tester,
+    size,
+    path,
+    beforeRelease: () {
+      if (!puzzle.groupsTraces) return;
+      final tableau = _tableau(tester);
+      expect(tableau.preview?.merge, turn!.stroke.merge, reason: step);
+      for (final delivery in turn.stroke.deliveries.entries) {
+        final label = size.cellLabel(delivery.key);
+        expect(
+          tableau.progress[delivery.key],
+          (turn.progressBefore[delivery.key] ?? 0) /
+              puzzle.targets[delivery.key]!.quota,
+        );
+        expect(
+          tableau.preview?.deliveries[delivery.key],
+          delivery.value,
+          reason: '$step at $label',
+        );
+      }
+    },
   );
-  await _trace(tester, size, path);
+  final tableau = _tableau(tester);
+  expect(tableau.values, deal.values, reason: '${puzzle.id} $step');
   for (final entry in puzzle.targets.entries) {
     final label = size.cellLabel(entry.key);
     final counter = find.byKey(Key('target-value-$label'));
+    final reason = '${puzzle.id} $step at $label';
+    expect(
+      tableau.progress[entry.key],
+      closeTo(deal.progressAt(entry.key) / entry.value.quota, .0001),
+      reason: reason,
+    );
     expect(
       tester.widget<Text>(counter).data,
       _english.targetProgress(deal.progressAt(entry.key), entry.value.quota),
-      reason: '${puzzle.id} $step at $label',
+      reason: reason,
     );
+    final position = deal.markerCells[entry.key] ?? entry.key;
+    _expectCounterInset(tester, size, position, counter);
   }
   final link = deal.link;
   if (link != null && !deal.finished) {
@@ -348,7 +424,23 @@ Future<void> _replayMove(
   }
 }
 
-Future<void> _trace(WidgetTester tester, BoardSize size, List<int> path) async {
+TableauPainter _tableau(WidgetTester tester) => tester
+    .widgetList<CustomPaint>(
+      find.descendant(
+        of: find.byKey(_boardKey),
+        matching: find.byType(CustomPaint),
+      ),
+    )
+    .map((widget) => widget.painter)
+    .whereType<TableauPainter>()
+    .single;
+
+Future<void> _trace(
+  WidgetTester tester,
+  BoardSize size,
+  List<int> path, {
+  void Function()? beforeRelease,
+}) async {
   final bounds = tester.getRect(find.byKey(_boardKey));
   final pitch = bounds.width / size.columns;
   Offset center(int cell) =>
@@ -362,6 +454,7 @@ Future<void> _trace(WidgetTester tester, BoardSize size, List<int> path) async {
     await gesture.moveTo(center(cell));
     await tester.pump();
   }
+  beforeRelease?.call();
   await gesture.up();
   await tester.pumpAndSettle();
 }

@@ -16,8 +16,6 @@ part 'help_board_art.dart';
 const _tile = BoardStyle.tileUnits;
 const _water = Color(0xFF528A8D);
 const _waterline = Color(0xFFB6D6C9);
-const _fixtureSuitOffset = Offset(32, 32);
-const _fixtureSuitScale = .46;
 
 void _fitForeground(Canvas canvas, Size size, double left, double right) {
   final sceneWidth = right - left;
@@ -1799,6 +1797,7 @@ class SluicePainter extends CustomPainter {
 class TableauPainter extends CustomPainter {
   TableauPainter({
     required this.board,
+    this.values = const {},
     required this.artwork,
     required this.puzzle,
     required this.path,
@@ -1819,6 +1818,7 @@ class TableauPainter extends CustomPainter {
   });
 
   final List<Suit?> board;
+  final Map<int, int> values;
   final Artwork artwork;
   final PuzzleDefinition puzzle;
   final List<int> path;
@@ -1853,36 +1853,33 @@ class TableauPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
     canvas.save();
     final width = _tile * _size.columns;
     final height = _tile * _size.rows;
     canvas.clipRect(Offset.zero & size);
-    BoardFootprintPainter(
+    final footprint = BoardFootprintPainter(
       puzzle: puzzle,
       abstractStyle: artwork.isMinimalist,
       devicePixelRatio: devicePixelRatio,
-    ).paint(canvas, size);
+    );
+    footprint.paint(canvas, size);
     canvas.scale(size.width / width, size.height / height);
 
-    final pieceBounds = Path()
-      ..fillType = PathFillType.evenOdd
-      ..addRect(Rect.fromLTWH(0, 0, width, height));
+    final pieceBounds = footprint.playableClip(size, Size(width, height));
     for (final cell in puzzle.masked) {
-      final center = _center(cell);
-      final gap = Rect.fromCenter(center: center, width: _tile, height: _tile);
-      pieceBounds.addRect(gap);
       if (!puzzle.isWaterGap(cell)) {
-        artwork.paint(canvas, Art.ruinedWall, origin: center);
+        artwork.paint(canvas, Art.ruinedWall, origin: _center(cell));
       }
     }
     canvas.save();
-    canvas.clipPath(pieceBounds);
+    canvas.clipPath(pieceBounds, doAntiAlias: false);
     final activeTurn = turn;
     if (activeTurn == null) {
       for (var cell = 0; cell < board.length; cell++) {
         final suit = board[cell];
         if (suit != null) {
-          _paintPiece(canvas, suit, _center(cell));
+          _paintPiece(canvas, suit, _center(cell), value: values[cell] ?? 1);
         }
       }
     } else {
@@ -1890,18 +1887,31 @@ class TableauPainter extends CustomPainter {
     }
     for (final entry in puzzle.targets.entries) {
       final center = _fixtureCenter(entry.key);
+      final amount = progress[entry.key]!;
       final marker = puzzle.movingMarkers[entry.key];
       final gate = marker is MarkerCircuit ? marker.gate : null;
       final waiting = gate != null && progress[gate]! < 1;
-      _paintFixture(
+      _paintBoardFixture(
         canvas,
         artwork,
         entry.value,
-        center - const Offset(0, 7),
-        progress[entry.key]!,
+        center,
+        amount,
         marked: puzzle.fillTogether,
         waiting: waiting,
       );
+      if (_showsFixtureSuit(entry.value)) {
+        _paintFixtureSuit(
+          canvas,
+          artwork,
+          entry.value,
+          center,
+          complete: amount >= 1,
+          highlight:
+              amount < 1 && preview?.gains.containsKey(entry.key) == true,
+        );
+      }
+      if (entry.value.isExact) continue;
       if (entry.value.kind == TargetKind.barrel &&
           waiting &&
           puzzle.targets[gate]!.kind == TargetKind.cord) {
@@ -1911,14 +1921,6 @@ class TableauPainter extends CustomPainter {
           canvas.drawLine(foot.translate(x, 0), foot.translate(x, -23), rail);
         }
         canvas.drawLine(foot.translate(-21, -4), foot.translate(21, -4), rail);
-      }
-      if (puzzle.scoringSuits.length > 1) {
-        artwork.paint(
-          canvas,
-          _suitArt(entry.value.suit),
-          origin: center - _fixtureSuitOffset,
-          scale: _fixtureSuitScale,
-        );
       }
     }
     canvas.restore();
@@ -1944,7 +1946,7 @@ class TableauPainter extends CustomPainter {
       }
       if (path.isNotEmpty) {
         canvas.save();
-        canvas.clipPath(pieceBounds);
+        canvas.clipPath(pieceBounds, doAntiAlias: false);
         final diagonal =
             puzzle.allowsDiamonds &&
             path.length > 1 &&
@@ -1959,7 +1961,13 @@ class TableauPainter extends CustomPainter {
         canvas.restore();
         final stroke = preview;
         if (stroke != null && !stroke.isShape) {
-          _paintAim(canvas, stroke, traceCopper);
+          if (stroke.merge case (:final cell, :final value)) {
+            final point = _center(cell);
+            canvas.drawCircle(point, 36, Paint()..color = paleGold);
+            _paintPips(canvas, artwork, stroke.suit, value, _pipBounds(point));
+          } else {
+            _paintAim(canvas, stroke, traceCopper);
+          }
         }
       }
     }
@@ -1978,7 +1986,19 @@ class TableauPainter extends CustomPainter {
     Offset point, {
     double scale = 1,
     double opacity = 1,
+    int value = 1,
   }) {
+    if (value > 1) {
+      _paintPips(
+        canvas,
+        artwork,
+        suit,
+        value,
+        _pipBounds(point, scale),
+        opacity: opacity,
+      );
+      return;
+    }
     final pieceScale =
         scale * (artwork.isMinimalist ? 1 : BoardStyle.pieceScale);
     artwork.paint(
@@ -1990,6 +2010,9 @@ class TableauPainter extends CustomPainter {
     );
   }
 
+  bool _showsFixtureSuit(PuzzleTarget target) =>
+      target.isExact || puzzle.scoringSuits.length > 1;
+
   void _paintLink(Canvas canvas, TargetLink link) {
     final stroke = turn?.stroke;
     final sharing =
@@ -1999,26 +2022,21 @@ class TableauPainter extends CustomPainter {
         ? 0.0
         : math.sin(math.pi * turnProgress);
     final color = Color.lerp(blue, const Color(0xFF2F97BC), flash)!;
-    final points = link.cells
-        .map((cell) => _center(cell) - const Offset(0, 7))
-        .toList();
+    final points = link.cells.map(_fixtureCenter).toList();
     canvas.save();
-    if (puzzle.scoringSuits.length > 1) {
-      const badgeSize = 60 * _fixtureSuitScale;
-      for (final cell in puzzle.targets.keys) {
+    for (final entry in puzzle.targets.entries) {
+      if (_showsFixtureSuit(entry.value)) {
+        final center = _fixtureCenter(entry.key);
         canvas.clipRect(
-          Rect.fromCenter(
-            center: _fixtureCenter(cell) - _fixtureSuitOffset,
-            width: badgeSize,
-            height: badgeSize,
-          ).inflate(1.5),
+          _fixtureSuitBounds(center).inflate(1),
           clipOp: ClipOp.difference,
         );
       }
     }
+    const ringRadius = 42.0;
     final ring = _pen(color, 3 + flash * 2);
     for (final point in points) {
-      canvas.drawCircle(point, 29, ring);
+      canvas.drawCircle(point, ringRadius, ring);
     }
     final connections = points.length == 2 ? 1 : points.length;
     for (var i = 0; i < connections; i++) {
@@ -2026,8 +2044,8 @@ class TableauPainter extends CustomPainter {
       final to = points[(i + 1) % points.length];
       final direction = (to - from) / (to - from).distance;
       final normal = Offset(-direction.dy, direction.dx);
-      final start = from + direction * 29;
-      final end = to - direction * 29;
+      final start = from + direction * ringRadius;
+      final end = to - direction * ringRadius;
       final bolt = _path([
         start,
         Offset.lerp(start, end, .32)! + normal * 11,
@@ -2057,6 +2075,7 @@ class TableauPainter extends CustomPainter {
             _center(cell),
             scale: size,
             opacity: 1 - dissolve,
+            value: turn.valuesBefore[cell] ?? 1,
           );
           if (!turn.stroke.isDiamond &&
               (!rectangle || turn.stroke.path.contains(cell))) {
@@ -2067,7 +2086,12 @@ class TableauPainter extends CustomPainter {
             );
           }
         } else {
-          _paintPiece(canvas, suit, _center(cell));
+          _paintPiece(
+            canvas,
+            suit,
+            _center(cell),
+            value: turn.valuesBefore[cell] ?? 1,
+          );
         }
       }
       if (turn.stroke.gains.isNotEmpty && !turn.stroke.isShape) {
@@ -2077,7 +2101,16 @@ class TableauPainter extends CustomPainter {
           _center(aim),
           dissolve,
         )!;
-        if (turn.stroke.suit == Suit.cup) {
+        if (turn.stroke.deliveries.isNotEmpty) {
+          final rank = turn.valuesBefore[turn.stroke.path.last] ?? 1;
+          _paintPips(
+            canvas,
+            artwork,
+            turn.stroke.suit,
+            rank,
+            _pipBounds(point, .8),
+          );
+        } else if (turn.stroke.suit == Suit.cup) {
           artwork.paint(
             canvas,
             (puzzle.targets[aim] ??
@@ -2119,7 +2152,7 @@ class TableauPainter extends CustomPainter {
         if (fraction < 1) break;
         cell = swap.from;
       }
-      _paintPiece(canvas, tile.suit, point);
+      _paintPiece(canvas, tile.suit, point, value: tile.value);
     }
   }
 
@@ -2200,11 +2233,14 @@ class TableauPainter extends CustomPainter {
   }
 
   void _paintAim(Canvas canvas, Stroke stroke, Color color) {
+    if (stroke.merge != null) return;
     final aim = _size.aimOf(stroke.path);
     if (aim != null && !puzzle.masked.contains(aim)) {
       final blocked =
-          puzzle.targets[aim]?.aimDirection != null &&
-          !stroke.gains.containsKey(aim);
+          (puzzle.targets[aim]?.aimDirection != null ||
+              puzzle.targets[aim]?.isExact == true) &&
+          !stroke.gains.containsKey(aim) &&
+          !stroke.deliveries.containsKey(aim);
       _arrow(
         canvas,
         _center(stroke.path.last),
@@ -2217,6 +2253,117 @@ class TableauPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(TableauPainter oldDelegate) => true;
+}
+
+Rect _pipBounds(Offset center, [double scale = 1]) =>
+    Rect.fromCenter(center: center, width: 77 * scale, height: 77 * scale);
+
+void _paintPips(
+  Canvas canvas,
+  Artwork artwork,
+  Suit suit,
+  int rank,
+  Rect bounds, {
+  double opacity = 1,
+}) {
+  const spread = .28;
+  const fiveSpread = 1 / 3;
+  final positions = switch (rank) {
+    1 => const [Offset.zero],
+    2 => const [Offset(0, -spread), Offset(0, spread)],
+    3 => const [
+      Offset(0, -spread),
+      Offset(-spread, spread),
+      Offset(spread, spread),
+    ],
+    4 => const [
+      Offset(-spread, -spread),
+      Offset(spread, -spread),
+      Offset(-spread, spread),
+      Offset(spread, spread),
+    ],
+    _ => const [
+      Offset(-fiveSpread, -fiveSpread),
+      Offset(fiveSpread, -fiveSpread),
+      Offset.zero,
+      Offset(-fiveSpread, fiveSpread),
+      Offset(fiveSpread, fiveSpread),
+    ],
+  };
+  final extent = switch (rank) {
+    1 => .68,
+    2 => .42,
+    5 => .25,
+    _ => .40,
+  };
+  final silhouette = _suitSilhouette(artwork, suit);
+  final scale = bounds.shortestSide * extent / silhouette.longestSide;
+  for (final position in positions) {
+    final center =
+        bounds.center +
+        Offset(position.dx * bounds.width, position.dy * bounds.height);
+    artwork.paint(
+      canvas,
+      _suitArt(suit),
+      origin: center - silhouette.center * scale,
+      scale: scale,
+      opacity: opacity,
+    );
+  }
+}
+
+Rect _boardFixtureBounds(Offset center) => Rect.fromCenter(
+  center: center,
+  width: _tile,
+  height: _tile,
+).deflate(_tile * BoardStyle.fixtureInset);
+
+Rect _fixtureSuitBounds(Offset center) {
+  final bounds = _boardFixtureBounds(center);
+  return Rect.fromLTWH(bounds.right - 47, bounds.top, 47, 38);
+}
+
+void _paintFixtureSuit(
+  Canvas canvas,
+  Artwork artwork,
+  PuzzleTarget target,
+  Offset center, {
+  bool complete = false,
+  bool highlight = false,
+}) {
+  final bounds = _fixtureSuitBounds(center);
+  if (highlight) {
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(bounds, const Radius.circular(7)),
+      _pen(gold, 1.5),
+    );
+  }
+  _paintPips(
+    canvas,
+    artwork,
+    target.suit,
+    target.requirements.values.singleOrNull ?? 1,
+    bounds.deflate(2),
+    opacity: complete ? .55 : 1,
+  );
+}
+
+class RankedPipsPainter extends CustomPainter {
+  const RankedPipsPainter(this.artwork, this.suit, this.rank);
+
+  final Artwork artwork;
+  final Suit suit;
+  final int rank;
+
+  @override
+  void paint(Canvas canvas, Size size) =>
+      _paintPips(canvas, artwork, suit, rank, Offset.zero & size);
+
+  @override
+  bool shouldRepaint(RankedPipsPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      suit != oldDelegate.suit ||
+      rank != oldDelegate.rank;
 }
 
 class SuitPainter extends CustomPainter {
@@ -2345,6 +2492,7 @@ void _paintFixture(
   double amount, {
   bool marked = false,
   bool waiting = false,
+  bool showAim = true,
 }) {
   switch (target.kind) {
     case TargetKind.marker:
@@ -2389,6 +2537,46 @@ void _paintFixture(
         inner: target.label == TargetLabel.innerTender,
       );
   }
+  if (showAim) _paintFixtureAim(canvas, target, center);
+}
+
+void _paintBoardFixture(
+  Canvas canvas,
+  Artwork artwork,
+  PuzzleTarget target,
+  Offset center,
+  double amount, {
+  bool marked = false,
+  bool waiting = false,
+}) {
+  final scale = switch (target.kind) {
+    TargetKind.marker => 1.44,
+    TargetKind.lantern => 1.52,
+    TargetKind.inlet when target.label == TargetLabel.landingBasin => 1.32,
+    TargetKind.inlet || TargetKind.cord || TargetKind.barrel => 1.72,
+    TargetKind.pan => 1.68,
+    TargetKind.bell => 1.42,
+    TargetKind.skiff => 1.24,
+  };
+  canvas.save();
+  canvas.clipRect(_boardFixtureBounds(center));
+  canvas.translate(center.dx, center.dy - 3);
+  canvas.scale(scale * (1 - BoardStyle.fixtureInset));
+  _paintFixture(
+    canvas,
+    artwork,
+    target,
+    Offset.zero,
+    amount,
+    marked: marked,
+    waiting: waiting,
+    showAim: false,
+  );
+  canvas.restore();
+  _paintFixtureAim(canvas, target, center);
+}
+
+void _paintFixtureAim(Canvas canvas, PuzzleTarget target, Offset center) {
   final aim = target.aimDirection;
   if (aim != null) {
     final direction = Offset(aim.dx.toDouble(), aim.dy.toDouble());

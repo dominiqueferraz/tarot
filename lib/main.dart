@@ -20,7 +20,8 @@ import 'visuals.dart';
 part 'minimalist_home.dart';
 
 const _languageKey = 'language';
-const _progressKey = 'unlockedPuzzle';
+const _progressKey = 'unlockedPuzzle25';
+const _legacyProgressKey = 'unlockedPuzzle';
 const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
@@ -45,16 +46,16 @@ Future<void> main() async {
   try {
     unlockedPuzzle = await preferences.getString(_progressKey);
     final oldClears = await preferences.getStringList(_oldFarBankClearKey);
-    if (oldClears != null) {
-      if (unlockedPuzzle == 'cleared:014' && oldClears.contains('015')) {
-        final farBank = catalog.puzzles
-            .where((puzzle) => puzzle.id == '015')
-            .firstOrNull;
-        if (farBank != null) {
-          unlockedPuzzle = catalog.progressAfter(farBank);
-          await preferences.setString(_progressKey, unlockedPuzzle);
-        }
+    if (unlockedPuzzle == null) {
+      unlockedPuzzle = migrateFoolProgress(
+        await preferences.getString(_legacyProgressKey),
+        optionalClears: oldClears ?? const [],
+      );
+      if (unlockedPuzzle case final progress?) {
+        await preferences.setString(_progressKey, progress);
       }
+    }
+    if (oldClears != null && unlockedPuzzle != null) {
       await preferences.remove(_oldFarBankClearKey);
     }
   } on PlatformException catch (error) {
@@ -93,12 +94,42 @@ Future<void> main() async {
       saveHelp: (mechanics) =>
           preferences.setStringList(_helpProgressKey, mechanics),
       resetProgress: () => preferences.clear(
-        allowList: {_progressKey, _oldFarBankClearKey, _helpProgressKey},
+        allowList: {
+          _progressKey,
+          _legacyProgressKey,
+          _oldFarBankClearKey,
+          _helpProgressKey,
+        },
       ),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),
   );
+}
+
+String? migrateFoolProgress(
+  String? previous, {
+  List<String> optionalClears = const [],
+}) {
+  if (previous == null) return null;
+  if (previous == 'cleared:014' && optionalClears.contains('015')) {
+    return '025';
+  }
+  const prefix = 'cleared:';
+  final cleared = previous.startsWith(prefix);
+  final oldId = cleared ? previous.substring(prefix.length) : previous;
+  final oldLevel = int.tryParse(oldId);
+  final nextId = switch (oldLevel) {
+    int level when level >= 12 && level <= 17 => (level + 5).toString().padLeft(
+      3,
+      '0',
+    ),
+    18 => '024',
+    19 => '025',
+    11 when cleared => '016',
+    _ => oldId,
+  };
+  return cleared ? '$prefix$nextId' : nextId;
 }
 
 class TarotSquaredApp extends StatefulWidget {

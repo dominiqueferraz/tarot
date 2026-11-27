@@ -59,6 +59,12 @@ enum PuzzleTextKey {
   theCrossing,
   slackWater,
   theTraveller,
+  fairFare,
+  ferryBell,
+  upperBasin,
+  nightCord,
+  bankPath,
+  landingTable,
 }
 
 enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
@@ -108,15 +114,17 @@ enum GuideCue {
   diamond,
   enclose,
   aim,
+  merge,
+  exactAim,
+  exactSquare,
   wildcard,
   linkSquare,
-  linkDiamond,
   linkedAim,
   waterRoute,
   waterEnclose;
 
-  bool get createsLink => this == linkSquare || this == linkDiamond;
-  bool get isDiamond => this == diamond || this == linkDiamond;
+  bool get createsLink => this == linkSquare;
+  bool get isDiamond => this == diamond;
 }
 
 enum HintTail { top, right, bottom, left }
@@ -281,6 +289,7 @@ class PuzzleTarget {
     this.label,
     this.kind, {
     this.aimDirection,
+    this.requirements = const {},
   });
 
   final Suit suit;
@@ -289,6 +298,14 @@ class PuzzleTarget {
   final TargetLabel label;
   final TargetKind kind;
   final BoardDirection? aimDirection;
+  final Map<Suit, int> requirements;
+  bool get isExact => requirements.isNotEmpty;
+  int get rank => requirements.values.singleOrNull ?? 1;
+
+  bool acceptsCard(Suit cardSuit, int cardRank) =>
+      suit == cardSuit && rank == cardRank;
+
+  Iterable<Suit> get scoringSuits => isExact ? requirements.keys : [suit];
 }
 
 sealed class MovingMarker {
@@ -385,6 +402,7 @@ class PuzzleDefinition {
     required this.textKey,
     required this.size,
     required this.opening,
+    required this.openingValues,
     required this.targets,
     required this.masked,
     required this.rocks,
@@ -398,6 +416,7 @@ class PuzzleDefinition {
     required this.guide,
     required this.linkHand,
     required this.allowsDiamonds,
+    required this.allowsMixedSquares,
     required this.rules,
   });
 
@@ -406,6 +425,7 @@ class PuzzleDefinition {
   final PuzzleTextKey textKey;
   final BoardSize size;
   final List<Suit?> opening;
+  final Map<int, int> openingValues;
   final Map<int, PuzzleTarget> targets;
   final Set<int> masked;
   final Set<int> rocks;
@@ -419,7 +439,10 @@ class PuzzleDefinition {
   final List<GuideMove> guide;
   final LinkHand? linkHand;
   final bool allowsDiamonds;
+  final bool allowsMixedSquares;
   final PuzzleRules rules;
+
+  bool get groupsTraces => targets.values.any((target) => target.isExact);
 
   bool hasFixedTarget(int cell) =>
       targets.containsKey(cell) && !movingMarkers.containsKey(cell);
@@ -435,6 +458,7 @@ class PuzzleDefinition {
     Map<String, Object?> data,
     PuzzleRules rules, {
     required bool allowsDiamonds,
+    required bool allowsMixedSquares,
   }) {
     final id = _field<String>(data, 'id');
     final scene = _field<String>(data, 'scene');
@@ -462,9 +486,37 @@ class PuzzleDefinition {
         (value) => value.name,
         'target label',
       );
+      final requirements = <Suit, int>{};
+      if (entry.containsKey('requirements')) {
+        final requiredValues = _field<Map<String, Object?>>(
+          entry,
+          'requirements',
+        );
+        if (requiredValues.length != 1 ||
+            entry.containsKey('suit') ||
+            entry.containsKey('light') ||
+            entry.containsKey('fade')) {
+          throw const FormatException(
+            'A ranked target needs one suit and rank and cannot fade.',
+          );
+        }
+        final requirement = requiredValues.entries.single;
+        requirements[Suit.read(requirement.key)] = _boundedInt(
+          requirement.value,
+          1,
+          5,
+          'target requirement',
+        );
+      }
       targets[cell] = PuzzleTarget(
-        Suit.read(_field<String>(entry, 'suit')),
-        _boundedInt(entry['quota'] ?? entry['light'], 1, 999, 'target.quota'),
+        requirements.keys.firstOrNull ??
+            Suit.read(_field<String>(entry, 'suit')),
+        _boundedInt(
+          entry['quota'] ?? entry['light'] ?? (requirements.isEmpty ? null : 1),
+          1,
+          999,
+          'target.quota',
+        ),
         _boundedInt(entry['fade'] ?? 0, 0, 999, 'target.fade'),
         label,
         entry.containsKey('kind')
@@ -483,6 +535,7 @@ class PuzzleDefinition {
                 'target aim direction',
               )
             : null,
+        requirements: Map.unmodifiable(requirements),
       );
     }
     if (targets.isEmpty ||
@@ -493,13 +546,30 @@ class PuzzleDefinition {
     }
     final fillTogether =
         data.containsKey('fillTogether') && _field<bool>(data, 'fillTogether');
-    if (fillTogether && targets.length != 2) {
-      throw const FormatException('Filling together requires two targets.');
+    if (fillTogether &&
+        (targets.length != 2 ||
+            targets.values.any((target) => target.isExact))) {
+      throw const FormatException(
+        'Filling together requires two quota targets.',
+      );
     }
     final masked = {
       for (var cell = 0; cell < symbols.length; cell++)
         if (symbols[cell] == '.' || symbols[cell] == '#') cell,
     };
+    final openingValues = <int, int>{};
+    if (data.containsKey('openingValues')) {
+      for (final entry in _field<Map<String, Object?>>(
+        data,
+        'openingValues',
+      ).entries) {
+        final cell = size.parseCell(entry.key);
+        if (masked.contains(cell) || targets.containsKey(cell)) {
+          throw const FormatException('An opening value needs a piece.');
+        }
+        openingValues[cell] = _boundedInt(entry.value, 2, 5, 'opening value');
+      }
+    }
     final moveLimit = _boundedInt(data['moves'], 1, 999, 'moves');
     final guide = data['guide'] == null
         ? const <GuideMove>[]
@@ -558,6 +628,7 @@ class PuzzleDefinition {
     ];
     final movingMarkers = {for (final marker in markers) marker.start: marker};
     if (movingMarkers.length != markers.length ||
+        movingMarkers.keys.any((start) => targets[start]!.isExact) ||
         (markers.isNotEmpty && guide.isNotEmpty) ||
         markers.whereType<MarkerCircuit>().any(
           (marker) =>
@@ -589,13 +660,14 @@ class PuzzleDefinition {
             _ => Suit.read(symbol),
           },
       ]),
+      openingValues: Map.unmodifiable(openingValues),
       targets: Map.unmodifiable(targets),
       masked: Set.unmodifiable(masked),
       rocks: Set.unmodifiable(masked.where((cell) => symbols[cell] == '#')),
       movingMarkers: Map.unmodifiable(movingMarkers),
       fillTogether: fillTogether,
       scoringSuits: Set.unmodifiable(
-        targets.values.map((target) => target.suit),
+        targets.values.expand((target) => target.scoringSuits),
       ),
       limit: moveLimit,
       difficulty: _named(
@@ -612,6 +684,7 @@ class PuzzleDefinition {
       guide: guide,
       linkHand: linkHand,
       allowsDiamonds: allowsDiamonds,
+      allowsMixedSquares: allowsMixedSquares,
       rules: rules,
     );
   }
@@ -649,15 +722,22 @@ class PuzzleCatalog {
     final diamondFrom = data['diamondFrom'] == null
         ? null
         : _field<String>(data, 'diamondFrom');
+    final mixedSquaresFrom = data['mixedSquaresFrom'] == null
+        ? null
+        : _field<String>(data, 'mixedSquaresFrom');
     var allowsDiamonds = false;
+    var allowsMixedSquares = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
       final definition = _object(entry, 'puzzle');
       try {
         allowsDiamonds = allowsDiamonds || definition['id'] == diamondFrom;
+        allowsMixedSquares =
+            allowsMixedSquares || definition['id'] == mixedSquaresFrom;
         final puzzle = PuzzleDefinition._read(
           definition,
           rules,
           allowsDiamonds: allowsDiamonds,
+          allowsMixedSquares: allowsMixedSquares,
         );
         if (puzzle.id.isEmpty || !ids.add(puzzle.id)) {
           throw const FormatException(
@@ -671,6 +751,9 @@ class PuzzleCatalog {
     }
     if (diamondFrom != null && !allowsDiamonds) {
       throw const FormatException('The first diamond puzzle is missing.');
+    }
+    if (mixedSquaresFrom != null && !allowsMixedSquares) {
+      throw const FormatException('The first mixed-square puzzle is missing.');
     }
     if (puzzles.isEmpty) {
       throw const FormatException('The catalog needs a puzzle.');
