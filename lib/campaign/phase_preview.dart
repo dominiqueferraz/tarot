@@ -33,7 +33,6 @@ class PhasePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, puzzle.textKey);
-    final story = puzzleOpeningStory(strings, puzzle.textKey);
     final minimalist = artwork.isMinimalist;
     return PaperDialog(
       key: const Key('phase-preview'),
@@ -56,7 +55,7 @@ class PhasePreview extends StatelessWidget {
           _PhaseObjective(
             puzzle: puzzle,
             artwork: artwork,
-            text: story ?? words.objective,
+            text: words.objective,
           ),
           _PhaseTargets(artwork: artwork, puzzle: puzzle),
           _PhaseStats(

@@ -111,20 +111,6 @@ import 'tableau_art.dart';
   ),
 };
 
-String? puzzleOpeningStory(AppLocalizations strings, PuzzleTextKey key) =>
-    switch (key) {
-      PuzzleTextKey.marketDay => strings.marketDayStory,
-      PuzzleTextKey.keepMeAPartner => strings.keepMeAPartnerStory,
-      PuzzleTextKey.nightFishing => strings.nightFishingStory,
-      PuzzleTextKey.brokenRoad => strings.brokenRoadStory,
-      PuzzleTextKey.drawbridge => strings.drawbridgeStory,
-      PuzzleTextKey.landingLight => strings.landingLightStory,
-      PuzzleTextKey.acrossTheWeir => strings.acrossTheWeirStory,
-      PuzzleTextKey.farBank => strings.farBankStory,
-      PuzzleTextKey.sharedBerth => strings.sharedBerthStory,
-      _ => null,
-    };
-
 String targetName(AppLocalizations strings, TargetLabel label) =>
     switch (label) {
       TargetLabel.trailMarker => strings.trailMarker,

@@ -1493,7 +1493,7 @@ void main() {
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
   });
 
-  testWidgets('Market Day shows its story and three scoring suits', (
+  testWidgets('Market Day shares its story goal with the launch dialog', (
     tester,
   ) async {
     final puzzle = catalog.puzzles[9];
@@ -1512,7 +1512,8 @@ void main() {
     await tester.ensureVisible(phase);
     await tester.tap(phase);
     await tester.pumpAndSettle();
-    expect(find.text(spanish.marketDayStory), findsOneWidget);
+    final goal = find.text(spanish.marketDayObjective);
+    expect(goal, findsOneWidget);
     for (final target in puzzle.targets.values) {
       expect(
         previewTarget(
@@ -1527,6 +1528,7 @@ void main() {
     await tester.ensureVisible(find.text(spanish.play));
     await tester.tap(find.text(spanish.play));
     await tester.pumpAndSettle();
+    expect(goal, findsOneWidget);
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
     for (final suit in puzzle.scoringSuits) {
       expect(find.byKey(Key('puzzle-suit-${suit.name}')), findsOneWidget);
