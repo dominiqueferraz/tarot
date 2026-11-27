@@ -17,8 +17,8 @@ Level 001 establishes the opening rules and 002 teaches fixed water gaps as the 
 | 003 | High Water | Clear pieces below the Cups to set up a score on a board with a corner cutout. |
 | 004 | Quay Cord | Cut one cord with Swords. A side inlet changes the approach to the cord. |
 | 005 | The Ferryman’s Fare | Pay one fixed Coin pan. A short channel changes where a useful rectangle fits. |
-| 006 | The Mooring | Cut two fixed cords independently. A well-placed ordinary rectangle can score on both. |
-| 007 | Two Pans | Decide which pan to pay first by choosing the final direction of a Coin trace. |
+| 006 | The Mooring | Choose between an opening cut into one cord and a rectangle that starts both. Use the fall to set up the remaining cuts. |
+| 007 | Two Pans | Choose which pan to pay with the central Coin pair. Find a rectangle around the pools or use the open approach to each pan. |
 | 008 | The Mill Basins | Prepare Cup pours for two fixed targets. Clearing for one can set up a rectangle for the other. |
 | 009 | Night Fishing | Light a lamp and cut a cord. Use the fall from the first job to set up the second. |
 | 010 | Market Day | Complete three familiar goals and decide which to work on as the pieces fall. |
@@ -30,7 +30,7 @@ Level 001 establishes the opening rules and 002 teaches fixed water gaps as the 
 | **016** | The Landing Light | Introduce moving targets with one lantern that drifts between exposed positions. Allow a missed shot and another pass. |
 | 017 | Slack Water | Prepare an aimed Cup trace while the target drifts into its path. |
 | 018 | Far Bank | Prepare an aimed Coin shot and time it for an exposed visit. The skiff accepts fares from the start. |
-| 019 | The Traveller | Close the Fool with a single-board crossing. Link can help the fixed landing goals while the moving ferry needs its own aimed hits. |
+| 019 | The Traveller | Close the Fool with a single-board crossing. Share cuts and light with Link while setting up aimed Coin traces for several ferry visits. |
 | 020 | The Landing Table | Use familiar suit goals in the transition to the Magician. |
 | **021** | Wet Ink | Open the Magician chapter with suit-printing palette stamps. A Wand lands on a Cup stamp and becomes a Cup the player can match. |
 | 022–025 | Stamp practice | Use the same stamp behavior across four boards. Vary the fall, suit, location, or interaction with an already taught rule. |

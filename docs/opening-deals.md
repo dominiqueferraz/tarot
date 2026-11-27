@@ -2,9 +2,9 @@
 
 ## Current campaign · 001–019
 
-The [catalog](../assets/puzzles/fool.json) gives each level one board, guide and refill. The [campaign atlas](campaign-001-220.md#required-opening-sequence) records what each board teaches. The [replay fixtures](../test/campaign_replays.dart) record the exact routes. The [engine suite](../test/fool_deal_test.dart) replays the clear and loss lines against the authored supply and checks that each finish meets every quota.
+The [catalog](../assets/puzzles/fool.json) gives each level one board, guide and refill. The [campaign atlas](campaign-001-220.md#required-opening-sequence) records what each board teaches. The [replay fixtures](../test/campaign_replays.dart) record the exact routes. The [difficulty harness](../test/campaign_difficulty_test.dart) runs the clear, recovery and loss replays against the authored supply and probes for faster lines.
 
-The engine verified all 19 reference clears, 66 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
+The engine verified all 19 reference clears, 69 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
 
 | Level | Board | Water cells | Par / limit | Reference clear |
 |---|---|---|---|---|
@@ -13,8 +13,8 @@ The engine verified all 19 reference clears, 66 alternate clears and a move-limi
 | 003 · High Water | 6 × 7 | A1 | 12 / 20 | 4 moves |
 | 004 · Quay Cord | 6 × 6 | A3, B3 | 12 / 20 | 7 moves |
 | 005 · The Ferryman’s Fare | 7 × 6 | D1, D2, D3 | 13 / 22 | 6 moves |
-| 006 · The Mooring | 7 × 6 | — | 14 / 22 | 3 moves |
-| 007 · Two Pans | 8 × 8 | — | 14 / 23 | 3 moves |
+| 006 · The Mooring | 7 × 6 | B2 | 10 / 20 | 9 moves |
+| 007 · Two Pans | 8 × 8 | F3, C5 | 10 / 21 | 9 moves |
 | 008 · The Mill Basins | 7 × 7 | — | 15 / 24 | 10 moves |
 | 009 · Night Fishing | 8 × 8 | A3, H3, A6, H6 | 13 / 22 | 13 moves |
 | 010 · Market Day | 7 × 7 | B7, F7 | 16 / 24 | 9 moves |
@@ -26,11 +26,23 @@ The engine verified all 19 reference clears, 66 alternate clears and a move-limi
 | 016 · The Landing Light | 6 × 6 | B3 | 10 / 20 | 3 moves |
 | 017 · Slack Water | 6 × 6 | C4 | 13 / 22 | 4 moves |
 | 018 · Far Bank | 6 × 6 | C2, C3 | 13 / 22 | 11 moves |
-| 019 · The Traveller | 7 × 7 | C2 | 17 / 25 | 5 moves |
+| 019 · The Traveller | 7 × 7 | C2 | 13 / 22 | 12 moves |
 
 **Link certificate · 011 The Drawbridge.** The inlet at A3 occupies the board edge. The openings and every repeat of the A and B ribbons contain no Cups in those columns. An ordinary east or west approach would need a Cup in A or B, and a vertical approach would need Cups in A. A Cup rectangle reaching A3 needs a matching ordinary corner in A. The guided square creates the link without feeding either inlet. The aimed Cup trace into C5 feeds both, and A3 reaches quota. The remaining pour finishes C5. The engine checks this Reach certificate independently of the move limit.
 
-The reference clears for 011–015 and 019 each advance two incomplete targets on the same linked aimed hit. Two distinct linking pairs clear 015. A separate cardless route clears 019. The [touch replay suite](../integration_test/first_deal_test.dart) cleared all nineteen levels on iPhone 17e (iOS 27.0) in Scenic, Minimal and Abstract. It also checked Link acquisition, preview silhouettes, the 002 loss and retry, and language and theme persistence. Android replay remains unverified because Flutter could not locate an Android SDK.
+The reference clears for 011–015 and 019 each advance two incomplete targets on the same linked aimed hit. Two distinct linking pairs clear 015. A separate cardless route clears 019. The [touch replay suite](../integration_test/first_deal_test.dart) cleared all nineteen levels in Scenic, Minimal and Abstract across runs on iPhone 17e and iPhone 17 (iOS 27.0). It checked Link acquisition, preview silhouettes, and blocked strokes at the pools on 007. The iPhone 17 run also checked the 002 loss and retry, and language and theme persistence. Android replay remains unverified because Flutter could not locate an Android SDK.
+
+### The Mooring, Two Pans and The Traveller
+
+The replay lengths count paid strokes from a fresh deal.
+
+| Deal | Scoring routes | Recovery | Last-move win and loss |
+|---|---|---|---|
+| 006 · The Mooring | Close C2 → F2 → F6 → C6 → C2 to cut 16 from both cords and clear space for separate attacks. This clears in 9. Aim C5 → D5 at the stern first to clear in 7. | Reverse the bow shot with D3 → E3 and miss. Use the resulting fall and clear in 13. | Finish both cords on move 20. A line that favors the bow leaves the stern at 42/52. |
+| 007 · Two Pans | Aim D4 → E4 and finish in 9, or reverse the trace and finish in 10. A rectangle enclosing both pools opens a 7-move route. | Clear B3 → C3 without paying either pan, then use the fall to clear in 10. | Fill both pans on move 21. A line that keeps favoring the east pan leaves the west at 31/48. |
+| 019 · The Traveller | Link the two fixed targets and share both aimed hits in the two-move window. The ferry takes three payments on this 12-move route. Leave the same square unarmed and the same strokes take two more moves to finish the fixed goals. A separate cardless route takes 12. | Aim D1 → C1 → B1 → A1 and miss the opening ferry visit. Catch later visits and clear in 12. | Finish all three goals on move 22. A line that overlooks ferry visits finishes both fixed goals and leaves the fare at 14/17. |
+
+The area-clear probe also found a 6-move clear on The Mooring. The [calibration records](../test/campaign_calibration.dart) capture the fastest observed clear, par, limit and named recovery for each deal. First-attempt difficulty still needs player observation.
 
 ## Earlier playable catalog
 

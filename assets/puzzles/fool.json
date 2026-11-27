@@ -98,29 +98,29 @@
       "id": "006",
       "scene": "dock",
       "textKey": "mooring",
-      "board": ["CWSSCOO", "WSSCSSO", "OSLSSWC", "SSWOSSS", "CSSSLSS", "OWSSOSC"],
+      "board": ["CWSOCOO", "W.SCSSO", "OSLSSWC", "SSWOSCS", "CSSSLSS", "OWSSOSC"],
       "targets": [
-        {"cell": "C3", "suit": "S", "quota": 32, "label": "bowCord"},
-        {"cell": "E5", "suit": "S", "quota": 39, "label": "sternCord"}
+        {"cell": "C3", "suit": "S", "quota": 48, "label": "bowCord"},
+        {"cell": "E5", "suit": "S", "quota": 52, "label": "sternCord"}
       ],
-      "moves": 22,
+      "moves": 20,
       "difficulty": "normal",
-      "par": 14,
-      "refill": {"type": "guided", "seed": 619, "weights": {"W": 1, "C": 1, "S": 3, "O": 1}}
+      "par": 10,
+      "refill": {"type": "guided", "seed": 619, "weights": {"W": 1, "C": 1, "S": 2, "O": 1}}
     },
     {
       "id": "007",
       "scene": "market",
       "textKey": "twoPans",
-      "board": ["WCOCSOWS", "OCSSOWCO", "OOOSCCCO", "SOLOOLOW", "WOCWSOOS", "CCSOSOWC", "OWCWSCOO", "SCOCOWWO"],
+      "board": ["WCOCSOWS", "OCSSOWCO", "OOOSC.CO", "SOLOOLOW", "WO.WSOOS", "CCSOSOWC", "OWCWSCOO", "SCOCOWWO"],
       "targets": [
-        {"cell": "C4", "suit": "O", "quota": 32, "label": "westPan"},
-        {"cell": "F4", "suit": "O", "quota": 39, "label": "eastPan"}
+        {"cell": "C4", "suit": "O", "quota": 48, "label": "westPan"},
+        {"cell": "F4", "suit": "O", "quota": 52, "label": "eastPan"}
       ],
-      "moves": 23,
+      "moves": 21,
       "difficulty": "normal",
-      "par": 14,
-      "refill": {"type": "guided", "seed": 720, "weights": {"W": 1, "C": 1, "S": 1, "O": 2}}
+      "par": 10,
+      "refill": {"type": "guided", "seed": 720, "weights": {"W": 1, "C": 1, "S": 1, "O": 1}}
     },
     {
       "id": "008",
@@ -292,13 +292,13 @@
       "textKey": "theTraveller",
       "board": ["OOOOLCS", "OS.OOCW", "WCSOLWW", "CSSWOOS", "SSLSSSW", "WWSSWWW", "WSSOOWS"],
       "targets": [
-        {"cell": "C5", "suit": "S", "quota": 10, "label": "mooringCord"},
-        {"cell": "E3", "suit": "W", "quota": 10, "label": "harbourLamp"},
-        {"cell": "E1", "suit": "O", "quota": 9, "label": "skiffFare"}
+        {"cell": "C5", "suit": "S", "quota": 25, "label": "mooringCord"},
+        {"cell": "E3", "suit": "W", "quota": 26, "label": "harbourLamp"},
+        {"cell": "E1", "suit": "O", "quota": 17, "label": "skiffFare"}
       ],
-      "moves": 25,
+      "moves": 22,
       "difficulty": "normal",
-      "par": 17,
+      "par": 13,
       "refill": {"type": "ribbons", "columns": ["OSOW", "WSCW", "WOSW", "OOOS", "OOOW", "OCOW", "WSWO"]},
       "markerCircuit": {"cells": "E1 E2 F2 F1"},
       "link": "dealt"

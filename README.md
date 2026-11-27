@@ -45,6 +45,8 @@ bin/flutter devices
 - On iOS, run `bin/flutter run --flavor 'Tarot Squared' -d <device-id>` to select the app's Xcode scheme.
 - On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/flutter build apk --debug`. Android release signing is pending.
 
+The campaign difficulty harness runs for every catalog level in `bin/test`. To calibrate one deal while editing it, run `bin/test test/campaign_difficulty_test.dart --plain-name 'difficulty 006' --reporter expanded` with its level number. Update [the saved routes](test/campaign_replays.dart) and review [the calibration record](test/campaign_calibration.dart) alongside the deal. [Difficulty calibration rules](docs/product-requirements.md#level-validation)
+
 On iOS, run `bin/test integration_test/first_deal_test.dart --flavor 'Tarot Squared' -d <device-id>` to replay all nineteen levels in each theme and check retry, language and card acquisition. On Android, run `bin/test integration_test/first_deal_test.dart -d <device-id>`.
 
 ## Archive for iOS

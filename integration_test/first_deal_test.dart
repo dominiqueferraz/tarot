@@ -10,6 +10,7 @@ import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
+import 'package:tarot_squared/fool/stroke.dart' show BoardSize;
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart' as app;
 
@@ -82,7 +83,16 @@ void main() {
         await _openPreview(tester, puzzle);
         final captureLayout =
             edition == CardEdition.scenic ||
-            const {'002', '003', '004', '005', '011', '019'}.contains(id);
+            const {
+              '002',
+              '003',
+              '004',
+              '005',
+              '006',
+              '007',
+              '011',
+              '019',
+            }.contains(id);
         if (captureLayout && puzzle.masked.any(puzzle.isWaterGap)) {
           await screenshot(tester, '$id-${edition.name}-preview');
         }
@@ -102,6 +112,18 @@ void main() {
         final deal = PuzzleDeal(puzzle);
         if (!deal.linkAvailable) {
           expect(find.byKey(const Key('open-power-deck')), findsNothing);
+        }
+        if (id == '007') {
+          for (final route in ['E3 G3', 'C1 F1 F4 C4 C1']) {
+            final path = route.split(' ').map(puzzle.size.parseCell).toList();
+            expect(deal.inspect(path), isNull, reason: route);
+            await _trace(tester, puzzle.size, path);
+            expect(
+              find.bySemanticsLabel(_english.movesRemaining(puzzle.limit)),
+              findsOneWidget,
+              reason: route,
+            );
+          }
         }
         for (final step in campaignClears[id]!) {
           await _replayMove(tester, deal, step);
@@ -283,21 +305,7 @@ Future<void> _replayMove(
     isNotNull,
     reason: '${puzzle.id} $step',
   );
-  final bounds = tester.getRect(find.byKey(_boardKey));
-  final pitch = bounds.width / size.columns;
-  Offset center(int cell) =>
-      bounds.topLeft +
-      Offset(
-        (size.columnOf(cell) + .5) * pitch,
-        (size.rowOf(cell) + .5) * pitch,
-      );
-  final gesture = await tester.startGesture(center(path.first));
-  for (final cell in path.skip(1)) {
-    await gesture.moveTo(center(cell));
-    await tester.pump();
-  }
-  await gesture.up();
-  await tester.pumpAndSettle();
+  await _trace(tester, size, path);
   for (final entry in puzzle.targets.entries) {
     final label = size.cellLabel(entry.key);
     final counter = find.byKey(Key('target-value-$label'));
@@ -314,4 +322,22 @@ Future<void> _replayMove(
       findsOneWidget,
     );
   }
+}
+
+Future<void> _trace(WidgetTester tester, BoardSize size, List<int> path) async {
+  final bounds = tester.getRect(find.byKey(_boardKey));
+  final pitch = bounds.width / size.columns;
+  Offset center(int cell) =>
+      bounds.topLeft +
+      Offset(
+        (size.columnOf(cell) + .5) * pitch,
+        (size.rowOf(cell) + .5) * pitch,
+      );
+  final gesture = await tester.startGesture(center(path.first));
+  for (final cell in path.skip(1)) {
+    await gesture.moveTo(center(cell));
+    await tester.pump();
+  }
+  await gesture.up();
+  await tester.pumpAndSettle();
 }
