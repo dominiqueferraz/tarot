@@ -154,11 +154,11 @@
       "id": "010",
       "scene": "breadStall",
       "textKey": "marketDay",
-      "board": ["SWOCSOC", "OCSCCOW", "SOLWWLC", "COSOWOC", "WCLCSOW", "OWOOOWC", "C.SOO.S"],
+      "board": ["OCCSSWWO", "WWSOCCSO", "CLOCWSOO", "SWOCSOCC", "OCSCCOCS", "SOWWWCLC", "COSOWOCS", "WCOCSOWW", "OWOLOOCC", "C.SOO.S."],
       "targets": [
-        {"cell": "C3", "suit": "W", "quota": 18, "label": "marketLamp"},
-        {"cell": "F3", "suit": "C", "quota": 23, "label": "marketInlet"},
-        {"cell": "C5", "suit": "O", "quota": 25, "label": "paymentPan"}
+        {"cell": "B3", "suit": "W", "quota": 23, "label": "marketLamp"},
+        {"cell": "G6", "suit": "C", "quota": 32, "label": "marketInlet"},
+        {"cell": "D9", "suit": "O", "quota": 34, "label": "paymentPan"}
       ],
       "moves": 24,
       "difficulty": "normal",
@@ -208,15 +208,15 @@
       "id": "013",
       "scene": "mill",
       "textKey": "acrossTheChannel",
-      "board": ["S.COCW", "OC.CSW", "SCCLCC", "CCWCOS", "WLCCSO", "WSCOCS", "C.OCCS"],
+      "board": ["LCCCOW..", "S.COCWSC", "OC.CSWWO", "SCCOCSCS", "CCWCOSCO", "WCCCSLSW", "WSCOCSWW", "C.OCCSCO"],
       "targets": [
-        {"cell": "D3", "suit": "C", "quota": 29, "label": "millInlet"},
-        {"cell": "B5", "suit": "C", "quota": 33, "label": "landingBasin"}
+        {"cell": "A1", "suit": "C", "quota": 29, "label": "millInlet"},
+        {"cell": "F6", "suit": "C", "quota": 33, "label": "landingBasin"}
       ],
       "moves": 20,
       "difficulty": "normal",
       "par": 11,
-      "refill": {"type": "ribbons", "columns": ["WCCO", "CCW", "COWC", "COSC", "CCSW", "COCW"]},
+      "refill": {"type": "ribbons", "columns": ["WCCO", "CCW", "SOWC", "COSW", "CCSW", "COSW", "CSWO", "CWOC"]},
       "link": "dealt"
     },
     {
@@ -238,11 +238,11 @@
       "id": "015",
       "scene": "breadStall",
       "textKey": "theCrossing",
-      "board": ["CWOCSOW", "OWLWWWW", "SOCC.OC", "OOLWLOO", "WCOCSOO", "OOWWWCO", "CSOCCOO"],
+      "board": ["CWOCSOW", "LWWWWWW", "SOCC.OC", "OOOWOOO", "WOOLSOO", "OOWWWCO", "CLOOCOO"],
       "targets": [
-        {"cell": "C2", "suit": "W", "quota": 16, "label": "marketLamp"},
-        {"cell": "C4", "suit": "C", "quota": 17, "label": "marketInlet"},
-        {"cell": "E4", "suit": "O", "quota": 18, "label": "paymentPan"}
+        {"cell": "A2", "suit": "W", "quota": 16, "label": "marketLamp"},
+        {"cell": "D5", "suit": "C", "quota": 17, "label": "marketInlet"},
+        {"cell": "B7", "suit": "O", "quota": 18, "label": "paymentPan"}
       ],
       "moves": 24,
       "difficulty": "normal",
@@ -278,28 +278,28 @@
       "id": "018",
       "scene": "farBank",
       "textKey": "farBank",
-      "board": ["OOOOLC", "SO.OOC", "WW.OSC", "OWWOOS", "WWOOOC", "OWWCOO"],
-      "target": {"cell": "E1", "suit": "O", "quota": 21, "label": "skiffFare"},
+      "board": ["COOWWSC", "SOSCCOO", "WWSOOOS", "OOOOLCC", "SO.OOCO", "WW.OSCC", "OWWOOSW", "WWOOOCW", "OWWCOOC"],
+      "target": {"cell": "E4", "suit": "O", "quota": 26, "label": "skiffFare"},
       "moves": 22,
       "difficulty": "hard",
       "par": 13,
-      "refill": {"type": "ribbons", "columns": ["OWW", "OOOW", "OOC", "OSC", "OOOS", "COW"]},
-      "markerCircuit": {"cells": "E1 E2 F2 F1"}
+      "refill": {"type": "ribbons", "columns": ["OWW", "OSOW", "OOC", "OSC", "OWSO", "COW", "OCSW"]},
+      "markerCircuit": {"cells": "E4 E5 F5 F4"}
     },
     {
       "id": "019",
       "scene": "farBank",
       "textKey": "theTraveller",
-      "board": ["OOOOLCS", "OS.OOCW", "WCSOLWW", "CSSWOOS", "SSLSSSW", "WWSSWWW", "WSSOOWS"],
+      "board": ["OOOOLCS", "OS.OOCW", "CCSLWWW", "CSSWOOS", "SSSSSSW", "LWSCWWW", "WSSOOWS"],
       "targets": [
-        {"cell": "C5", "suit": "S", "quota": 25, "label": "mooringCord"},
-        {"cell": "E3", "suit": "W", "quota": 26, "label": "harbourLamp"},
+        {"cell": "A6", "suit": "S", "quota": 30, "label": "mooringCord"},
+        {"cell": "D3", "suit": "W", "quota": 26, "label": "harbourLamp"},
         {"cell": "E1", "suit": "O", "quota": 17, "label": "skiffFare"}
       ],
       "moves": 22,
       "difficulty": "hard",
       "par": 13,
-      "refill": {"type": "ribbons", "columns": ["OSOW", "WSCW", "WOSW", "OOOS", "OOOW", "OCOW", "WSWO"]},
+      "refill": {"type": "ribbons", "columns": ["SSOS", "WSSW", "SSOW", "OOOS", "OOOW", "OCOW", "WSWO"]},
       "markerCircuit": {"cells": "E1 E2 F2 F1"},
       "link": "dealt"
     }

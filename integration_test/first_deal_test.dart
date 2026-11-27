@@ -90,7 +90,10 @@ void main() {
               '005',
               '006',
               '007',
+              '010',
               '011',
+              '013',
+              '018',
               '019',
             }.contains(id);
         if (captureLayout && puzzle.masked.any(puzzle.isWaterGap)) {
@@ -113,17 +116,28 @@ void main() {
         if (!deal.linkAvailable) {
           expect(find.byKey(const Key('open-power-deck')), findsNothing);
         }
-        if (id == '007') {
-          for (final route in ['E3 G3', 'C1 F1 F4 C4 C1']) {
-            final path = route.split(' ').map(puzzle.size.parseCell).toList();
-            expect(deal.inspect(path), isNull, reason: route);
-            await _trace(tester, puzzle.size, path);
-            expect(
-              find.bySemanticsLabel(_english.movesRemaining(puzzle.limit)),
-              findsOneWidget,
-              reason: route,
-            );
-          }
+        final blockedRoutes = switch (id) {
+          '007' => ['E3 G3', 'C1 F1 F4 C4 C1'],
+          '010' => ['H9 H10'],
+          '013' => ['C2 C3 C4'],
+          '018' => ['B5 C5 D5'],
+          _ => const <String>[],
+        };
+        if (const {'010', '013', '018'}.contains(id) &&
+            screen.width >= 390 &&
+            screen.height >= 844) {
+          final pitch = board.width / puzzle.size.columns;
+          expect(pitch, greaterThanOrEqualTo(40), reason: id);
+        }
+        for (final route in blockedRoutes) {
+          final path = route.split(' ').map(puzzle.size.parseCell).toList();
+          expect(deal.inspect(path), isNull, reason: route);
+          await _trace(tester, puzzle.size, path);
+          expect(
+            find.bySemanticsLabel(_english.movesRemaining(puzzle.limit)),
+            findsOneWidget,
+            reason: route,
+          );
         }
         for (final step in campaignClears[id]!) {
           await _replayMove(tester, deal, step);

@@ -4,7 +4,7 @@
 
 **Production status.** The playable catalog implements the nineteen levels in the required opening sequence below. The Landing Table and the Magician’s chapter remain campaign assignments. Reference layouts and replays for the earlier sixteen-level campaign and archived web studies are preserved in the opening deals. Later chapters retain legacy brief numbers. [Opening deals](opening-deals.md)
 
-**How to read chapters I–XXI.** Follow the required sequence below for the opening. Later chapter tables use local slots within their legacy numbering. Slots 1–5 use suits alone unless a guest card is expressly named. Slot 6 is the intended card loan and award when it maps to a permitted campaign debut. The subsequent boards deal that card, plus any named guest. Ownership is permanent. Charges reset per attempt as described in the [PRD](product-requirements.md). A card is available whenever dealt; a level only requires its use if the board design says so. N, H and SH are proposed Normal, Hard and Super Hard tiers. Every board refills from authored ribbons. A certificate must hold over every ribbon, and where it depends on a suit being absent it names the ribbons that lack it. Each board fixes its own footprint, from 4 × 4 up to 8 × 9 (see the PRD's *Board sizes*), and its supply ribbons: open, measured, or somewhere between. Teach with a small number of fixtures and leave other groups available to trace. Every effect in the upper illustration corresponds to a cell, edge or fixture event. For object goals, give the same deal enough visible resources for different approaches. Author the decision, play forward from likely choices and verify the examples against the same supply and move limit. Every board that requires its card carries a **certificate**: a one-line reason it cannot be completed without the card, its type (Isolation, Count, Arithmetic, Reach, Timing or Budget), and whether it holds at any length or only within the budget. The first-reading briefs state the certificate each layout must guarantee.
+**How to read chapters I–XXI.** Follow the required sequence below for the opening. Later chapter tables use local slots within their legacy numbering. Slots 1–5 use suits alone unless a guest card is expressly named. Slot 6 is the intended card loan and award when it maps to a permitted campaign debut. The subsequent boards deal that card, plus any named guest. Ownership is permanent. Charges reset per attempt as described in the [PRD](product-requirements.md). A card is available whenever dealt; a level only requires its use if the board design says so. N, H and SH are proposed Normal, Hard and Super Hard tiers. Every board refills from authored ribbons. A certificate must hold over every ribbon, and where it depends on a suit being absent it names the ribbons that lack it. Each board fixes its own footprint, using reference sizes from 4 × 4 through 8 × 10 (see the PRD's *Board sizes*), and its supply ribbons: open, measured, or somewhere between. Teach with a small number of fixtures and leave other groups available to trace. Every effect in the upper illustration corresponds to a cell, edge or fixture event. For object goals, give the same deal enough visible resources for different approaches. Author the decision, play forward from likely choices and verify the examples against the same supply and move limit. Every board that requires its card carries a **certificate**: a one-line reason it cannot be completed without the card, its type (Isolation, Count, Arithmetic, Reach, Timing or Budget), and whether it holds at any length or only within the budget. The first-reading briefs state the certificate each layout must guarantee.
 
 ### Required opening sequence
 
@@ -21,22 +21,24 @@ Level 001 establishes the opening rules and 002 teaches fixed water gaps as the 
 | 007 | Two Pans | Choose which pan to pay with the central Coin pair. Find a rectangle around the pools or use the open approach to each pan. |
 | 008 | The Mill Basins | Prepare Cup pours for two fixed targets. Clearing for one can set up a rectangle for the other. |
 | 009 | Night Fishing | Light a lamp and cut a cord. Use the fall from the first job to set up the second. |
-| 010 | Market Day | Complete three familiar goals and decide which to work on as the pieces fall. |
+| 010 | Market Day | Open up to 8 × 10. Work toward the lamp, inlet and pan in three different parts of the market. |
 | **011** | The Drawbridge | Lend Link for two fixed inlets. Teach arming the Fool, closing the square and sharing a pour. Award the Fool on the first clear. |
 | 012 | The Broken Road | Choose a shot into either of two linked Coin targets. Reach the bank by tracing around the water. |
-| 013 | Across the Channel | Prepare a Cup trace before spending Link so it can be used during the link window. |
+| 013 | Across the Channel | Use opposite approach lanes for the inlets on the 8 × 8 board. Plan a Cup aim before linking across the channel. |
 | 014 | Lamp and Line | Link a fixed lamp and a cord, then decide which scoring suit has the useful shot. |
-| 015 | The Crossing | Give three fixed goals more than one useful pairing. Decide where and when to spend Link’s single charge. |
+| 015 | The Crossing | Stagger three fixed goals. Spend the single Link charge on the inlet and either the lamp or the pan. |
 | **016** | The Landing Light | Introduce moving targets with one lantern that drifts between exposed positions. Allow a missed shot and another pass. |
 | 017 | Slack Water | Prepare an aimed Cup trace while the target drifts into its path. |
-| 018 | Far Bank | Prepare an aimed Coin shot and time it for an exposed visit. The skiff accepts fares from the start. |
-| 019 | The Traveller | Close the Fool with a single-board crossing. Share cuts and light with Link while setting up aimed Coin traces for several ferry visits. |
+| 018 | Far Bank | On a 7 × 9 board, prepare a Coin shot and time it for an exposed visit. The skiff accepts fares from the start. |
+| 019 | The Traveller | Close the Fool with a single-board crossing. Link can help the lamp and cord while the ferry takes aimed hits on a separate circuit. |
 | 020 | The Landing Table | Use familiar suit goals in the transition to the Magician. |
 | **021** | Wet Ink | Open the Magician chapter with suit-printing palette stamps. A Wand lands on a Cup stamp and becomes a Cup the player can match. |
 | 022–025 | Stamp practice | Use the same stamp behavior across four boards. Vary the fall, suit, location, or interaction with an already taught rule. |
 | **026** | The Fourth Tool | Lend Transmute. The player chooses an ordinary piece and changes its suit in place. Award the Magician on the first clear. |
 
 Far Bank and The Traveller are Hard. Far Bank asks the player to prepare successive fare shots around the skiff’s circuit. The Traveller combines that timing with two fixed landing goals. [Opening deal replays](opening-deals.md#opening-practice-and-timed-finishes)
+
+The first stretch of the size mix runs from 010 through 019. Larger boards fall on 010, 013 and 018, and six boards have six or seven rows and columns. Carry that bias toward mid-sized boards into future chapters, varying the gaps between larger boards. [Board sizes](product-requirements.md#the-play-surface)
 
 Fading, simultaneous fills, directional lamps, movement gates and competition for a berth each need a later debut slot. Their current catalog versions remain layout and replay references.
 

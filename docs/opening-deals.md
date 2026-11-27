@@ -4,7 +4,7 @@
 
 The [catalog](../assets/puzzles/fool.json) gives each level one board, guide and refill. The [campaign atlas](campaign-001-220.md#required-opening-sequence) records what each board teaches. The [replay fixtures](../test/campaign_replays.dart) record the exact routes. The [difficulty harness](../test/campaign_difficulty_test.dart) runs the clear, recovery and loss replays against the authored supply and probes for faster lines.
 
-The engine verified all 19 reference clears, 68 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
+The engine verified all 19 reference clears, 62 alternate clears and a move-limit loss on every level. The reference counts are observed routes. Par and the move limit are the authored settings.
 
 | Level | Board | Water cells | Par / limit | Reference clear |
 |---|---|---|---|---|
@@ -17,20 +17,20 @@ The engine verified all 19 reference clears, 68 alternate clears and a move-limi
 | 007 · Two Pans | 8 × 8 | F3, C5 | 10 / 21 | 9 moves |
 | 008 · The Mill Basins | 7 × 7 | — | 15 / 24 | 10 moves |
 | 009 · Night Fishing | 8 × 8 | A3, H3, A6, H6 | 12 / 21 | 8 moves |
-| 010 · Market Day | 7 × 7 | B7, F7 | 16 / 24 | 9 moves |
+| 010 · Market Day | 8 × 10 | B10, F10, H10 | 16 / 24 | 9 moves |
 | 011 · The Drawbridge | 5 × 7 | — | 4 / 12 | 3 moves |
 | 012 · The Broken Road | 6 × 6 | C1, C2, C3 | 11 / 20 | 9 moves |
-| 013 · Across the Channel | 6 × 7 | B1, C2, B7 | 11 / 20 | 10 moves |
+| 013 · Across the Channel | 8 × 8 | G1, H1, B2, C3, B8 | 11 / 20 | 10 moves |
 | 014 · Lamp and Line | 6 × 7 | E2 | 11 / 20 | 7 moves |
-| 015 · The Crossing | 7 × 7 | E3 | 15 / 24 | 8 moves |
+| 015 · The Crossing | 7 × 7 | E3 | 15 / 24 | 9 moves |
 | 016 · The Landing Light | 6 × 6 | B3 | 10 / 18 | 7 moves |
 | 017 · Slack Water | 6 × 6 | C4 | 11 / 19 | 7 moves |
-| 018 · Far Bank | 6 × 6 | C2, C3 | 13 / 22 | 11 moves |
-| 019 · The Traveller | 7 × 7 | C2 | 13 / 22 | 12 moves |
+| 018 · Far Bank | 7 × 9 | C5, C6 | 13 / 22 | 13 moves |
+| 019 · The Traveller | 7 × 7 | C2 | 13 / 22 | 13 moves |
 
 **Link certificate · 011 The Drawbridge.** The inlet at A3 occupies the board edge. The openings and every repeat of the A and B ribbons contain no Cups in those columns. An ordinary east or west approach would need a Cup in A or B, and a vertical approach would need Cups in A. A Cup rectangle reaching A3 needs a matching ordinary corner in A. The guided square creates the link without feeding either inlet. The aimed Cup trace into C5 feeds both, and A3 reaches quota. The remaining pour finishes C5. The engine checks this Reach certificate independently of the move limit.
 
-The reference clears for 011–015 and 019 each advance two incomplete targets on the same linked aimed hit. Two distinct linking pairs clear 015. Separate cardless routes clear 012–014 and 019. The [touch replay suite](../integration_test/first_deal_test.dart) cleared all nineteen levels in Scenic, Minimal and Abstract across runs on iPhone 17e and iPhone 17 (iOS 27.0). It checked Link acquisition, preview silhouettes, and blocked strokes at the pools on 007. The iPhone 17 run also checked the 002 loss and retry, and language and theme persistence. A later pass replayed all recalibrated deals and checked the two Hard badges in all three themes on iPhone 17. Android replay remains unverified because Flutter could not locate an Android SDK.
+The reference clears for 011–015 and 019 each advance two incomplete targets on the same linked aimed hit. Two distinct linking pairs clear 015. Separate cardless routes clear 012–015 and 019. The [touch replay suite](../integration_test/first_deal_test.dart) cleared all nineteen levels in Scenic, Minimal and Abstract across runs on iPhone 17e and iPhone 17 (iOS 27.0). It checked Link acquisition, preview silhouettes, and blocked strokes at the pools on 007. The iPhone 17 run also checked the 002 loss and retry, and language and theme persistence. A later pass replayed all recalibrated deals and checked the two Hard badges in all three themes on iPhone 17. Android replay remains unverified because Flutter could not locate an Android SDK.
 
 ### The Mooring, Two Pans and The Traveller
 
@@ -40,7 +40,7 @@ The replay lengths count paid strokes from a fresh deal.
 |---|---|---|---|
 | 006 · The Mooring | Close C2 → F2 → F6 → C6 → C2 to cut 16 from both cords and clear space for separate attacks. This clears in 9. Aim C5 → D5 at the stern first to clear in 7. | Reverse the bow shot with D3 → E3 and miss. Use the resulting fall and clear in 13. | Finish both cords on move 20. A line that favors the bow leaves the stern at 42/52. |
 | 007 · Two Pans | Aim D4 → E4 and finish in 9, or reverse the trace and finish in 10. A rectangle enclosing both pools opens a 7-move route. | Clear B3 → C3 without paying either pan, then use the fall to clear in 10. | Fill both pans on move 21. A line that keeps favoring the east pan leaves the west at 31/48. |
-| 019 · The Traveller | Link the two fixed targets and share both aimed hits in the two-move window. The ferry takes three payments on this 12-move route. Leave the same square unarmed and the same strokes take two more moves to finish the fixed goals. A separate cardless route takes 12. | Aim D1 → C1 → B1 → A1 and miss the opening ferry visit. Catch later visits and clear in 12. | Finish all three goals on move 22. A line that overlooks ferry visits finishes both fixed goals and leaves the fare at 14/17. |
+| 019 · The Traveller | Link the cord at A6 and the lamp at D3. The reference shares a Wand hit, takes three ferry payments and clears in 13. The Coin-first cardless route clears in 14. | Open with A1 → B1 and miss the ferry. Finish the cord before catching later ferry visits and clear in 12. | The last Coin shot fills the fare to 17 on move 22. A setup stroke leaves the fare at 16/17. |
 
 The area-clear probe also found a 6-move clear on The Mooring. The [calibration records](../test/campaign_calibration.dart) capture the fastest observed clear, par, limit and named recovery for each deal. First-attempt difficulty still needs player observation.
 
@@ -55,12 +55,22 @@ The guided checks on 001, 002 and 011 keep their original pace. Far Bank and The
 | 005 · The Ferryman’s Fare | Start with the Coin rectangle across row 4 or aim F4 → E4 → D4. Both clear in 8. | Aim the same trace away from the pan and recover in 9. The losing route reaches 40/48. |
 | 009 · Night Fishing | Start with a local Wand hit or come up from the lower bank. The two approaches finish in 8 and 6. | Reverse E5 → D5 and recover in 7. The losing route lights the lamp and leaves the cord at 35/39. |
 | 012 · The Broken Road | The linked route takes 9. Leaving that square unarmed takes 10 along the same line. A different cardless opening clears in 7. | Spend the opening Coin row on a trace that misses both bells. Recover in 12. The losing route leaves the near bell at 25/27. |
-| 013 · Across the Channel | Clear F1 → F2 before making the link, then share the B2 → B3 → B4 pour. The resulting route takes 10 and gains a move over the same route with an unarmed square. | Aim the west-bank Cups away from the basin and recover in 11. The losing route leaves the landing basin at 21/33. |
+| 013 · Across the Channel | Link the inlets at A1 and F6. The square scores zero, then a Cup aim from D6 → E6 shares progress. The reference clears in 10 and an ordinary Cup opening clears in 11. | Clear F2 → F3 away from either inlet and recover in 11. An off-target rectangle on move 20 leaves the mill inlet at 28/29. |
 | 014 · Lamp and Line | Share a Sword hit and a Wand hit before Link expires. The linked route takes 7 and gains a move over the same opening unarmed. | Aim E3 → F3 away from the lamp and recover in 9. The losing route leaves the cord at 40/41. |
 | 016 · The Landing Light | Aim at E1 and E2 as the lantern drifts. The reference finishes at E1 in 7 and the alternate at E2 in 10. | Spend an opening stroke on the lower bank and recover in 9. The losing route reaches 14/20. |
 | 017 · Slack Water | Use the long opening Cup run and catch the barrel on a later pass. The reference finishes at E4 in 7 and the alternate at E3 in 8. | Miss from the lower bank and recover in 8. The losing route reaches 18/28. |
 
 Each row has a separate replay that wins on the move limit shown above.
+
+### Larger boards and staggered targets
+
+| Deal | Target placement and supply | Verified approaches |
+|---|---|---|
+| 010 · Market Day | Lamp B3, inlet G6 and pan D9. Guided refill uses seed 1023 and equal suit weights. | Opening with either the inlet or the pan clears in 9. The reversed Coin shot at E9 → F9 also recovers in 9. The last-move Coin rectangle fills the pan to 34. A different rectangle leaves it at 33. |
+| 013 · Across the Channel | Inlets at A1 and F6. Ribbons are `WCCO / CCW / SOWC / COSW / CCSW / COSW / CSWO / CWOC`. | The two inlets need 29 and 33 Cups respectively. Linking crosses the channel. The alternatives can fill each inlet independently. |
+| 015 · The Crossing | Lamp A2, inlet D5 and pan B7. Guided refill uses seed 1528 and equal suit weights. | Each Link pairing clears in 9. A misdirected Wand shot at F2 → G2 leads to a cardless clear in 7. The last-move Coin rectangle fills the pan to 18. A different rectangle leaves it at 17. |
+| 018 · Far Bank | The skiff visits E4, E5, F5 and F4 in order. Ribbons are `OWW / OSOW / OOC / OSC / OWSO / COW / OCSW`. | The 13-move routes finish at E4. One opens with a rectangle enclosing both water cells. The E5 → D5 miss recovers in 17. On move 22 the skiff can take its 26th Coin at E5. A setup leaves it at 25. |
+| 019 · The Traveller | Cord A6, lamp D3 and ferry circuit E1–E2–F2–F1. Ribbons are `SSOS / WSSW / SSOW / OOOS / OOOW / OCOW / WSWO`. | The cord needs 30 cuts, the lamp 26 light and the ferry 17 Coins. The fixed targets form a Link pair at the opposite end of the board from the ferry circuit. |
 
 ## Earlier playable catalog
 

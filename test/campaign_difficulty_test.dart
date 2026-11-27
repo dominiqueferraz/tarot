@@ -160,9 +160,15 @@ void main() {
           sharedPairs.length,
           greaterThanOrEqualTo(puzzle.id == '015' ? 2 : 1),
         );
-        if (puzzle.id == '019') {
+        if (const {'013', '015', '019'}.contains(puzzle.id)) {
           expect(clears.any((result) => !result.spentLink), isTrue);
         }
+      }
+      if (puzzle.id == '018') {
+        final finishingCells = clears
+            .map((result) => result.deal.markerCells.values.single)
+            .toSet();
+        expect(finishingCells, hasLength(greaterThan(1)));
       }
       expect(
         loss.moves,
@@ -191,6 +197,9 @@ _Replay _replay(PuzzleDefinition puzzle, List<String> route) {
     final turn = deal.play(path, armLink: armLink);
     if (turn == null) {
       fail('${puzzle.id} move ${index + 1} rejected: $step');
+    }
+    if (puzzle.id == '018' && deal.won) {
+      expect(turn.markerSwaps, isEmpty);
     }
     final advanced = turn.stroke.gains.keys
         .where(

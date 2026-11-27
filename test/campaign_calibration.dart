@@ -71,7 +71,13 @@ const campaignCalibration = <String, Calibration>{
     Recovery(1, 'D5 E5', finishBy: 7),
     lastMoveWin: true,
   ),
-  '010': Calibration(8, 16, 24, Recovery(1, 'D3 E3', finishBy: 13)),
+  '010': Calibration(
+    8,
+    16,
+    24,
+    Recovery(1, 'E9 F9', finishBy: 13),
+    lastMoveWin: true,
+  ),
   '011': Calibration(3, 4, 12, Recovery(3, 'B3 B4', finishBy: 4)),
   '012': Calibration(
     7,
@@ -84,7 +90,7 @@ const campaignCalibration = <String, Calibration>{
     10,
     11,
     20,
-    Recovery(1, 'B4 B3 B2', finishBy: 11),
+    Recovery(1, 'F2 F3', finishBy: 11),
     lastMoveWin: true,
   ),
   '014': Calibration(
@@ -94,7 +100,13 @@ const campaignCalibration = <String, Calibration>{
     Recovery(1, 'E3 F3', finishBy: 9),
     lastMoveWin: true,
   ),
-  '015': Calibration(7, 15, 24, Recovery(5, 'D1 E1', finishBy: 8)),
+  '015': Calibration(
+    7,
+    15,
+    24,
+    Recovery(1, 'F2 G2', finishBy: 8),
+    lastMoveWin: true,
+  ),
   '016': Calibration(
     7,
     10,
@@ -113,14 +125,14 @@ const campaignCalibration = <String, Calibration>{
     11,
     13,
     22,
-    Recovery(1, 'E2 D2', finishBy: 21),
+    Recovery(1, 'E5 D5', finishBy: 21),
     lastMoveWin: true,
   ),
   '019': Calibration(
     12,
     13,
     22,
-    Recovery(1, 'D1 C1 B1 A1', finishBy: 12),
+    Recovery(1, 'A1 B1', finishBy: 12),
     lastMoveWin: true,
   ),
 };

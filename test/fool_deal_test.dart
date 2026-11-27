@@ -131,6 +131,74 @@ void main() {
     },
   );
 
+  test('larger boards recur irregularly with mid-sized boards most common', () {
+    final stretch = catalog.puzzles.skip(9).take(10);
+    expect(
+      [
+        for (final puzzle in stretch)
+          if (puzzle.size.cellCount > 49)
+            (puzzle.id, puzzle.size.columns, puzzle.size.rows),
+      ],
+      [('010', 8, 10), ('013', 8, 8), ('018', 7, 9)],
+    );
+    expect(
+      stretch.where((puzzle) {
+        final size = puzzle.size;
+        return size.columns >= 6 &&
+            size.columns <= 7 &&
+            size.rows >= 6 &&
+            size.rows <= 7;
+      }).length,
+      greaterThan(stretch.length ~/ 2),
+    );
+  });
+
+  test('large boards use the space between targets', () {
+    for (final puzzle in catalog.puzzles.where(
+      (puzzle) => const {'010', '013'}.contains(puzzle.id),
+    )) {
+      final size = puzzle.size;
+      final targets = puzzle.targets.keys.toList();
+      for (final (index, a) in targets.indexed) {
+        for (final b in targets.skip(index + 1)) {
+          final distance =
+              (size.columnOf(a) - size.columnOf(b)).abs() +
+              (size.rowOf(a) - size.rowOf(b)).abs();
+          expect(distance, greaterThanOrEqualTo(6), reason: puzzle.id);
+        }
+      }
+    }
+  });
+
+  test('three-target layouts stagger rows and columns through play', () {
+    for (final puzzle in catalog.puzzles.where(
+      (puzzle) => const {'010', '015', '019'}.contains(puzzle.id),
+    )) {
+      final size = puzzle.size;
+      final fixed = puzzle.targets.keys.where(puzzle.hasFixedTarget);
+      final arrangements = puzzle.movingMarkers.isEmpty
+          ? [fixed]
+          : [
+              for (final cell
+                  in (puzzle.movingMarkers.values.single as MarkerCircuit)
+                      .cells)
+                [...fixed, cell],
+            ];
+      for (final targets in arrangements) {
+        expect(
+          targets.map(size.rowOf).toSet(),
+          hasLength(3),
+          reason: puzzle.id,
+        );
+        expect(
+          targets.map(size.columnOf).toSet(),
+          hasLength(3),
+          reason: puzzle.id,
+        );
+      }
+    }
+  });
+
   test('all authored guides can play in order and deal repeatably', () {
     for (final puzzle in catalog.puzzles) {
       final deal = PuzzleDeal(puzzle);

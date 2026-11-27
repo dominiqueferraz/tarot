@@ -14,7 +14,7 @@ The required curriculum introduces the Fool’s Link at 011, a moving target at 
 
 ## Board and strokes
 
-- **Board.** Each deal sets its own rectangular grid. Ordinary pieces are Wands, Cups, Swords, and Coins. Fixed targets occupy their own cells. Walls and water gaps block strokes.
+- **Board.** Each numbered deal sets its own rectangular grid. Fresh entry, replay and retry use that deal’s footprint. Ordinary pieces are Wands, Cups, Swords, and Coins. Fixed targets occupy their own cells. Walls and water gaps block strokes.
 - **Water footprints.** From 002 onward, the board’s drawn edge follows the playable cells around water. Water cells remain at stable blocked coordinates and do not accept input, pieces or targets. Gap arrangements vary across numbered levels. [Board obstacles](product-requirements.md#board-obstacles)
 - **Trace.** Join at least two pieces of one suit along rows and columns. The path can turn and can visit each piece once. While drawing, backtrack to shorten the path or return to its origin to start again. Release to clear the selected pieces. On the keyboard, use the arrow keys to move, Space to mark cells, Enter to commit, and Escape to cancel.
 - **Aim.** The last segment points at the next cell in that direction. If that cell holds a target that accepts the trace's suit and approach, each traced piece gives it one progress. An unaimed or mismatched trace still clears its pieces and spends a move.
