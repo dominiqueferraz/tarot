@@ -243,7 +243,7 @@ Tarot writing has long laid the Major Arcana out as the Fool's journey through t
 
 | Act | Chapters | Mechanical job | Character of the boards |
 |---|---|---|---|
-| **The Fool** (prologue) | 0 | The four suit verbs, gravity, gaps, Leap. One fixture per suit: lamp, inlet, cord, pan. | Physical, friendly, obvious goals. |
+| **The Fool** (prologue) | 0 | The four suit verbs, gravity, water gaps, the Fool’s Link and moving targets. One fixture per suit: lamp, inlet, cord, pan. | Physical, friendly, obvious goals. |
 | **I · The tools** | I–VII | Choosing *which* verb a piece performs (Transmute, folds), growth, chambers, ordered events. Static boards throughout. The first moving actor, the cart, arrives at VII as the act's closing turn. | Object goals throughout. Clears only as named quiet boards. |
 | **II · The countdowns** | VIII–XIV | Runner, rim and patrol all follow **one actor grammar**. Sight lines, counterflow, seeds and basins deepen the light, support, identity and water systems. | Time pressure becomes normal. Boards take four or more strokes. |
 | **III · The world answers** | XV–XXI | Every system returns under stress: chained and collapsing support, channels, reflection, shadow, memory, wrap. Ends in a recombination finale. | Main-route combinations of two or three systems. |
@@ -256,7 +256,7 @@ The card is 0 and unnumbered, so the Fool can sit **outside the 22 × 10 grid as
 2. **Main-route reprise.** Slots 1–3 of each chapter after the Fool open with a board that brings back an *earlier* system under the new location's rule. The player arrives somewhere new and recognises something old. Every owned card gets at least one main-route use after its chapter.
 3. **Follow the four beats.** Nintendo's Koichi Hayashida described Super Mario 3D Land's stages as a sequence that introduces, develops, twists, and concludes an idea. Place the twist after players have learned the rule and can recognize its unexpected consequence.
 4. **One actor grammar.** Every actor advances one step per paid stroke and previews its next step on the grid. Each actor type then differs in exactly one way: the rim follows a schedule, the cart follows switches, the runner follows tilt, the lion follows a cycle, and the crab seeks a goal and can be lured. Introduce them in order of how much the player steers them. The deck order already roughly does this.
-5. **Fewer, deeper rules.** Use a working budget of about one new concept per eight main-route boards, roughly 22 concepts in all. The design review's near-twins are where to start cutting. Merge stamps into folds, so the Magician's "rule" becomes the four tools themselves and Transmute is the new thing. Make Lovers' latches a property of the Hierophant's bells. Share fixtures where §3 rule 1 already pairs systems. Cut any rule that fails the PRD's own "third puzzle" test.
+5. **Fewer, deeper rules.** Use the [PRD mechanic cadence](product-requirements.md#mechanic-introduction-cadence) as the limit and skip slots while familiar rules still offer fresh decisions. The design review's near-twins are where to start cutting. Share fixtures where §3 rule 1 already pairs systems. Cut any rule that fails the PRD's own "third puzzle" test.
 
 #### Difficulty as a ramp, not a sawtooth
 
@@ -270,7 +270,7 @@ The card is 0 and unnumbered, so the Fool can sit **outside the 22 × 10 grid as
 
 Tarot reads every card upright or reversed. Bring a card back in later chapters through **reversed** boards that reuse the same tableau, art and fixtures, each built around one *against the grain* insight (P5), for example:
 - The Hanged Man reversed, where Suspension makes a counterflow shaft fall.
-- The Fool reversed, where Leap is used to *avoid* joining a piece that would otherwise strand its partner.
+- The Fool’s reversed power is open after the change to Link.
 
 This gives a Super Hard layer that is cheap to produce (no new location art) and fits the deck's own grammar. Follow a layered board with a familiar rest board or the chapter encounter.
 
@@ -324,17 +324,17 @@ Each pair of concepts gets one ruling in the interaction table:
 | **Additive** | Both apply, and neither changes what the other means | Volume: Normal boards, daily deals, rest boards |
 | **Transformative** | One changes what the other means | Novelty: feature boards, first readings, Hard boards |
 
-**The cadence rule.** Introduce the next concept when the pool's *unfeatured transformative pairs* drop below about one chapter's worth, four to six pairs.
+**Choosing when to use a debut slot.** Consider a new concept when the pool has fewer than roughly four to six *unfeatured transformative pairs*. Debuts still follow the [PRD mechanic cadence](product-requirements.md#mechanic-introduction-cadence), which fixes the eligible campaign levels and the water lesson at 002.
 
 **Retire and rotate.** Each volume after Volume 3 declares an **active set** of about 8–12 concepts from the ledger, with a few rotating in and out per volume. This keeps standalone volumes learnable: the PRD already requires each one to list its concepts and open with a short refresher. It also bounds how much of the interaction table each volume has to test.
 
 ### 3 · The cadence, with the split
 
-The current atlas introduces about 60 concepts in 220 levels, about one every 3.7. With the Major Arcana spread over three acts, and with chapters that grow as the pool grows (§9), the cadence becomes:
+The legacy atlas sketched about 60 concepts in 220 levels. The later volume estimates below are planning figures, while the [PRD cadence](product-requirements.md#mechanic-introduction-cadence) governs campaign placement. Eligible slots are five levels apart through 050 and ten apart from 051. As the pool grows, the atlas phases in twenty-level spacing and longer stretches when familiar rules can still offer distinct decisions.
 
 | Span | Levels | What arrives | Weighted concepts | Levels per concept |
 |---|---|---|---|---|
-| Prologue · the Fool | 1–20 | Four suit fixtures, loose relic, gap, Leap; open and measured supply | 7 | ~3 (tutorial pace) |
+| Prologue · the Fool, then transition | 001–020 | Opening rules at 001, water gaps at 002, the Fool’s Link at 011, movement at 016 | See required sequence | One eligible debut per five levels |
 | Volume 1 · Act I | 21–160 (7 × 20) | Seven powers, the trump rule, values and feeding (with the Empress, replacing root beds), about two other rules or extensions, path constraints | ~12 | ~12 |
 | Volume 2 · Act II | 161–328 (7 × 24) | Seven powers, the actor grammar, the elemental dignity grammar (Temperance), long-trace charges at ½, system extensions, scene tracks, conservation constraints | ~12 | ~14 |
 | Volume 3 · Act III | 329–524 (7 × 28) | Seven powers, extensions, the World's seams, "the reading", order constraints. The remaining dignity pairs appear untaught, at weight 0. The album completes. | ~10 | ~20 |
@@ -391,7 +391,7 @@ Every reversed power must pass four tests:
 
 | Card | Upright | Reversed proposal | Operation | Status |
 |---|---|---|---|---|
-| 0 Fool | Leap: a trace jumps one cell | **Stumble**: a falling relic crosses one gap cell | Swap target | Strong |
+| 0 Fool | Link: share aimed progress among fixed targets | Open | Open | The earlier Stumble proposal depended on Leap. |
 | I Magician | Transmute a piece's suit | **Retool**: change the suit a *fixture* accepts | Swap target | Strong. Reaches the fixture grammar directly. |
 | II Priestess | Turn the Page | **Veil**: a piece becomes a blank stone for two beats. It still supports but can't be traced. | Invert effect | Strong |
 | III Empress | Grow suit to the side neighbours | **Prune**: remove one piece without firing it | Invert effect | Trivializer risk: it dissolves Count and Isolation certificates. Limit it or redesign. |
@@ -449,7 +449,7 @@ In the card game of tarot, which is still played widely in France, the Major Arc
 
 - **A trump is its card's power, with the *where* given to the board.** In the hand, the player chooses both where and when. On the board, the trump sits in a cell, and the player chooses when, by ending a trace on it. The trump falls with gravity like any piece. So where it fires is still the player's work, done by sculpting the fall. This uses the third reversal operation from §5, swapping the target, at the level of the whole deck.
 - **Learning cost.** The rule itself is weight 1, introduced once. A trump for a power the player already knows is weight 0. A trump for a new power counts once, together with its card.
-- **The Fool is the Excuse.** Any trace may step over the Fool's cell without including it, and the Fool never leaves. It is Leap fixed in place, and it is the only trump that is never used up.
+- **The Fool is the Excuse.** The earlier jump-through proposal is shelved with Leap. Define the Fool’s trump after Link has been playtested.
 
 #### Two jobs for trumps
 
@@ -654,7 +654,7 @@ The prologue uses fixed markers. Coin traces and rectangles fill its pans and be
 
 The earlier Broken Road study put the loose Coin at E2 above a bell at E6. A Cup trace across the bottom, then a Wand pair and a Cup pair at D5–E5, let it fall in three steps. The fixed-pair ferry study also records a one-stroke version. [Archived ferry study](opening-deals.md#archived-lamp-and-bell-deal)
 
-The cadence figures are illustrative targets. The draft trump and figure examples still need testing on paper and in playtests. The PRD records the adopted split into three volumes and the current rules for pieces and trumps.
+The later volume estimates are illustrative. The draft trump and figure examples still need testing on paper and in playtests. The PRD records the adopted split into three volumes, the mandatory debut slots and the current rules for pieces and trumps.
 
 ## Comparable game research
 
@@ -699,9 +699,9 @@ Research question: can clearing be intrinsically interesting first, then support
 | Candidate | What the player does | Tradeoff and use |
 |---|---|---|
 | Uncover the illustration | Earn one fragment per phase across the first ten win dialogs. The fragments fit into the Fool’s journey. | Builds anticipation and makes the art part of progression. A simple count of interchangeable fragments would invite repetitive play. Use each fragment as a unique visual checkpoint, with zero currency value. |
-| First reading | Borrow the face-up card for one puzzle where it can solve a previously impossible position. On victory the card slides into the album. | Connects ownership to understanding. Adopt this as the acquisition event. The first Fool card lets the player join two separated survivors after learning why a singleton matters. |
+| First reading | Borrow the face-up card for one puzzle where it can solve a previously impossible position. On victory the card slides into the album. | Connects ownership to understanding. Adopt this as the acquisition event. The first Fool card lets the player share an aimed hit between fixed targets after practicing independent target scoring. |
 | Choose one after an encounter | Pick one of two known cards or blessings to carry into the next scene. | Interesting in a replayable side journey. Every selectable deal must be solvable with that choice, or offer a guaranteed loan at the next encounter. Reserve for later volumes after the fixed-hand campaign establishes the rules. |
 
-**Decision.** Combine the first two. Ordinary play fills the ten journey slots from phases 001–010. Prologue board 012 awards the abstract Fool card and Leap over the assembled journey. In chapters I–XXI the first reading awards the card at local slot six. The encounter at the end uses the acquired card to change a place in the world. A player arriving at Wheel of Fortune slot seven, for example, already owns the Wheel from slot six, can use it once without spending it, and can retry immediately. Optional prizes can add sketches or another character’s interpretation of the same image.
+**Decision.** Combine the first two. Ordinary play fills the ten journey slots from phases 001–010. Prologue board 011 awards the abstract Fool card and Link over the assembled journey. In chapters I–XXI the first reading awards the card at an eligible slot under the campaign cadence. The encounter at the end uses the acquired card to change a place in the world. A player arriving at Wheel of Fortune slot seven, for example, already owns the Wheel from slot six, can use it once without spending it, and can retry immediately. Optional prizes can add sketches or another character’s interpretation of the same image.
 
 **Evidence limit.** These precedents demonstrate viable structures. They do not establish Arcana’s retention, willingness to pay, future release rate, or the difficulty of a proposed level. Test those independently with the nineteen-board Fool prologue and later greyboxes.

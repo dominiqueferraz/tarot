@@ -86,32 +86,3 @@ void _minimalistMarker(
   ], fraction > .72 ? ink : paper);
   canvas.restore();
 }
-
-extension _MinimalistBoard on TableauPainter {
-  void _paintMinimalistGrid(Canvas canvas, double width, double height) {
-    for (var cell = 0; cell < _size.cellCount; cell++) {
-      final color = puzzle.hasFixedTarget(cell)
-          ? const Color(0xFFDDCCA3)
-          : (_size.rowOf(cell) + _size.columnOf(cell)).isEven
-          ? paper
-          : parchment;
-      _rect(
-        canvas,
-        _size.columnOf(cell) * _tile,
-        _size.rowOf(cell) * _tile,
-        _tile,
-        _tile,
-        color,
-      );
-    }
-    final gridLine = _pen(rule, .9);
-    for (var column = 1; column < _size.columns; column++) {
-      final x = column * _tile;
-      canvas.drawLine(Offset(x, 0), Offset(x, height), gridLine);
-    }
-    for (var row = 1; row < _size.rows; row++) {
-      final y = row * _tile;
-      canvas.drawLine(Offset(0, y), Offset(width, y), gridLine);
-    }
-  }
-}

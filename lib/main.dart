@@ -26,7 +26,7 @@ const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
 const _cardEditionKey = 'cardEdition';
 
-Future<void> main({int Function(int)? chooseOpening}) async {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = SharedPreferencesAsync();
   String? savedLanguage;
@@ -86,7 +86,6 @@ Future<void> main({int Function(int)? chooseOpening}) async {
           preferences.setString(_cardEditionKey, edition.id),
       saveLanguage: (language) => preferences.setString(_languageKey, language),
       catalog: catalog,
-      chooseOpening: chooseOpening,
       artwork: artwork,
       unlockedPuzzle: unlockedPuzzle,
       saveUnlock: (id) => preferences.setString(_progressKey, id),
@@ -109,7 +108,6 @@ class TarotSquaredApp extends StatefulWidget {
     this.initialCardEdition,
     this.saveCardEdition,
     required this.catalog,
-    this.chooseOpening,
     required this.artwork,
     this.unlockedPuzzle,
     this.saveUnlock,
@@ -127,7 +125,6 @@ class TarotSquaredApp extends StatefulWidget {
   final CardEdition? initialCardEdition;
   final Future<void> Function(CardEdition)? saveCardEdition;
   final PuzzleCatalog catalog;
-  final int Function(int)? chooseOpening;
   final Artwork artwork;
   final String? unlockedPuzzle;
   final Future<void> Function(String)? saveUnlock;
@@ -145,7 +142,6 @@ class TarotSquaredApp extends StatefulWidget {
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   final _routes = RouteObserver<PageRoute<dynamic>>();
-  final _openingRandom = math.Random();
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
@@ -274,8 +270,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                 MaterialPageRoute<void>(
                   builder: (context) => CampaignPage(
                     catalog: widget.catalog,
-                    chooseOpening:
-                        widget.chooseOpening ?? _openingRandom.nextInt,
                     artwork: _cardEdition!.isAbstract
                         ? widget.artwork.minimalist
                         : widget.artwork,

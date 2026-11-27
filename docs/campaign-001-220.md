@@ -2,9 +2,43 @@
 
 **Volume split.** The Major Arcana now span three volumes, one per act: the Fool's prologue and I–VII, then VIII–XIV, then XV–XXI. Chapters lengthen to about 20, 24 and 28 boards (see [design notes](design-notes.md#design-space)). The ten-slot chapters below are the first movement of each chapter. Level numbers will be reassigned when chapters are re-authored.
 
-**Production status.** Tarot Squared implements the first sixteen deals with shared square and rectangle rules. The Mooring introduces linked targets, The Ferryman’s Fare introduces Coin deposits, Market Day combines three scoring suits at a far-bank bread stall, The Fair Split introduces targets that must finish together, and From Behind introduces a lamp with one accepted aim direction. Keep Me a Partner fills the fishing crew's basin. Night Fishing lights their departure and frees their boat. The Broken Road calls the ferry with aimed Coin traces or Coin rectangles. The archived web playtest contains five earlier quota deals and three separate Wreath studies for lozenges, target links and teaching. All eight have recorded clears at their current seeds. One Impossible Step reserves the final pour for Leap and awards the Fool on the first clear. The Landing Light introduces autonomous marker drift and an optional Leap shortcut. Across the Weir pairs a grate cord with a drifting barrel. Far Bank has a landing lamp and a skiff that takes fares once the lamp is lit. One Berth Between Them sends two boats through one passage and requires Leap for the inner fare. Fool 017–019 and the later chapters are briefs for authoring. Chapters I–XXI retain their legacy numbers and need layouts, ribbons and budgets. Refer to a deal by chapter and slot until renumbering. [Open the archived playtest](opening-deals.md#replaying-the-archived-prototypes) · [Opening deals](opening-deals.md)
+**Production status.** The playable catalog implements the nineteen levels in the required opening sequence below. The Landing Table and the Magician’s chapter remain campaign assignments. Reference layouts and replays for the earlier sixteen-level campaign and archived web studies are preserved in the opening deals. Later chapters retain legacy brief numbers. [Opening deals](opening-deals.md)
 
-**How to read chapters I–XXI.** The Fool follows the prologue sequence below. In the later chapters, slots 1–5 use suits alone unless a guest card is expressly named. Slot 6 lends and awards the chapter card. Slots 7–10 deal that card, plus any named guest. Ownership is permanent. Charges reset per attempt as described in the [PRD](product-requirements.md). A card is available whenever dealt; a level only requires its use if the board design says so. N, H and SH are proposed Normal, Hard and Super Hard tiers. Every board refills from authored ribbons. A certificate must hold over every ribbon, and where it depends on a suit being absent it names the ribbons that lack it. Each board fixes its own footprint, from 4 × 4 up to 8 × 9 (see the PRD's *Board sizes*), and its supply ribbons: open, measured, or somewhere between. Teach with a small number of fixtures and leave other groups available to trace. Every effect in the upper illustration corresponds to a cell, edge or fixture event. For object goals, give the same deal enough visible resources for different approaches. Author the decision, play forward from likely choices and verify the examples against the same supply and move limit. Every board that requires its card carries a **certificate**: a one-line reason it cannot be completed without the card, its type (Isolation, Count, Arithmetic, Reach, Timing or Budget), and whether it holds at any length or only within the budget. The slot-6 rows below state the certificate each layout must guarantee.
+**How to read chapters I–XXI.** Follow the required sequence below for the opening. Later chapter tables use local slots within their legacy numbering. Slots 1–5 use suits alone unless a guest card is expressly named. Slot 6 is the intended card loan and award when it maps to a permitted campaign debut. The subsequent boards deal that card, plus any named guest. Ownership is permanent. Charges reset per attempt as described in the [PRD](product-requirements.md). A card is available whenever dealt; a level only requires its use if the board design says so. N, H and SH are proposed Normal, Hard and Super Hard tiers. Every board refills from authored ribbons. A certificate must hold over every ribbon, and where it depends on a suit being absent it names the ribbons that lack it. Each board fixes its own footprint, from 4 × 4 up to 8 × 9 (see the PRD's *Board sizes*), and its supply ribbons: open, measured, or somewhere between. Teach with a small number of fixtures and leave other groups available to trace. Every effect in the upper illustration corresponds to a cell, edge or fixture event. For object goals, give the same deal enough visible resources for different approaches. Author the decision, play forward from likely choices and verify the examples against the same supply and move limit. Every board that requires its card carries a **certificate**: a one-line reason it cannot be completed without the card, its type (Isolation, Count, Arithmetic, Reach, Timing or Budget), and whether it holds at any length or only within the budget. The first-reading briefs state the certificate each layout must guarantee.
+
+### Required opening sequence
+
+Level 001 establishes the opening rules and 002 teaches fixed water gaps as the sole exception. Water is the only obstacle in that lesson. Eligible debuts are five levels apart through 050 and ten levels apart from 051. The atlas will schedule the move to twenty levels and longer spacing once the pool of familiar mechanics can sustain it. Each eligible slot permits at most one new mechanic, and the count continues across chapters and volumes. The levels in this table are campaign assignments for authoring. The current app layouts and older chapter briefs retain their reference numbers below. [PRD cadence rule](product-requirements.md#mechanic-introduction-cadence)
+
+| Campaign level | Deal | Teaching or practice |
+|---|---|---|
+| **001** | The Fool’s Step | Establish matching traces, single-suit shapes and scoring on one fixed target. |
+| **002** | Lamplighter | Keep the Wand goal. An interior pool teaches routing around water and enclosing it with a rectangle. The lamp holds its progress. |
+| 003 | High Water | Clear pieces below the Cups to set up a score on a board with a corner cutout. |
+| 004 | Quay Cord | Cut one cord with Swords. A side inlet changes the approach to the cord. |
+| 005 | The Ferryman’s Fare | Pay one fixed Coin pan. A short channel changes where a useful rectangle fits. |
+| 006 | The Mooring | Cut two fixed cords independently. A well-placed ordinary rectangle can score on both. |
+| 007 | Two Pans | Decide which pan to pay first by choosing the final direction of a Coin trace. |
+| 008 | The Mill Basins | Prepare Cup pours for two fixed targets. Clearing for one can set up a rectangle for the other. |
+| 009 | Night Fishing | Light a lamp and cut a cord. Use the fall from the first job to set up the second. |
+| 010 | Market Day | Complete three familiar goals and decide which to work on as the pieces fall. |
+| **011** | The Drawbridge | Lend Link for two fixed inlets. Teach arming the Fool, closing the square and sharing a pour. Award the Fool on the first clear. |
+| 012 | The Broken Road | Choose a shot into either of two linked Coin targets. Reach the bank by tracing around the water. |
+| 013 | Across the Channel | Prepare a Cup trace before spending Link so it can be used during the link window. |
+| 014 | Lamp and Line | Link a fixed lamp and a cord, then decide which scoring suit has the useful shot. |
+| 015 | The Crossing | Give three fixed goals more than one useful pairing. Decide where and when to spend Link’s single charge. |
+| **016** | The Landing Light | Introduce moving targets with one lantern that drifts between exposed positions. Allow a missed shot and another pass. |
+| 017 | Slack Water | Prepare an aimed Cup trace while the target drifts into its path. |
+| 018 | Far Bank | Prepare an aimed Coin shot and time it for an exposed visit. The skiff accepts fares from the start. |
+| 019 | The Traveller | Close the Fool with a single-board crossing. Link can help the fixed landing goals while the moving ferry needs its own aimed hits. |
+| 020 | The Landing Table | Use familiar suit goals in the transition to the Magician. |
+| **021** | Wet Ink | Open the Magician chapter with suit-printing palette stamps. A Wand lands on a Cup stamp and becomes a Cup the player can match. |
+| 022–025 | Stamp practice | Use the same stamp behavior across four boards. Vary the fall, suit, location, or interaction with an already taught rule. |
+| **026** | The Fourth Tool | Lend Transmute. The player chooses an ordinary piece and changes its suit in place. Award the Magician on the first clear. |
+
+Fading, simultaneous fills, directional lamps, movement gates and competition for a berth each need a later debut slot. Their current catalog versions remain layout and replay references.
+
+Water is the only board obstacle before the Magician. Each numbered level has a fixed footprint. Vary the shape from one level to the next, and keep using water cutouts after the first few levels. Schedule each other obstacle type at its own eligible slot from the Magician chapter onward, including walls, tree trunks and broken flooring. Palette stamps and Transmute occupy 021 and 026, so 031 is the earliest open slot for an obstacle. Additional ways to clear known obstacles also need an eligible slot. [Board obstacles](product-requirements.md#board-obstacles)
 
 **Move limits.** Every board shows a move limit. Play continues until the goal is complete, the moves run out or the player returns to the path. Running out of moves or returning to the path from an unfinished deal costs one life from the shared pool of five. Retry is available while a life remains. Each spent life returns 20 minutes after it was spent.
 - **What counts.** Count paid strokes. Card activation is free.
@@ -21,6 +55,8 @@
 **Route through the world.** The Fool follows a lit trail down to a river. A ferry, a roadside map and a repaired bridge open the route to the harbour. When the water rises and the seawall breaks, the Fool returns to the places and people along that route to get the harbour working again. [Campaign story map](#campaign-story-map)
 
 ### Chapter and acquisition index
+
+Use these legacy numbers to find the older chapter briefs. The required opening sequence sets the campaign assignments through 026.
 
 | Levels | Arcana | First environmental rule | Card power | Earn on |
 |---|---|---|---|---|
@@ -49,7 +85,7 @@
 
 ## Campaign story map
 
-These are proposed story connections drawn from the sixteen playable deals and the planned puzzles and encounters in every chapter below. The prologue uses its current level numbers. The later blocks use chapter names while the atlas keeps its legacy numbering.
+These are proposed story connections for the required opening sequence and the later chapter briefs. Later blocks use chapter names while the atlas keeps its legacy numbering.
 
 Show the story in the same place the player sees the puzzle resolve. A road lights, a shutter opens, or a cart reaches the person waiting for it. Use the extra boards planned for each chapter to revisit its place and help with the work already under way. Let the final clear in each block hand off to the next location. Keep dialogue skippable. [PRD on stories and encounters](product-requirements.md#stories-and-encounters)
 
@@ -57,15 +93,11 @@ Show the story in the same place the player sees the puzzle resolve. A road ligh
 
 | Fool block | Story |
 |---|---|
-| 001–003 · The ridge and the quay | The Fool lights the trail marker and follows the path down to the river. Oil in the quay lamp reveals the moored boat, and water in the mill channel gets the wheel turning again. |
-| 004–006 · The first crossing | Free the boat's bow and stern, then settle the fare at the landing. On the far bank, light the baker's lantern, fill the dough trough and pay for a loaf. The shutter opens and the Fool has bread for the road. |
-| 007–008 · The far-bank path | Bring the two sluice floats up together to send water down the shared channel. Further along, come around the west-facing lamp and light the uphill path from its open side. |
-| 009–011 · A broken stretch of river road | Fill the basin so the night fishing crew can fill their flasks. Help them set out by lighting the harbour lamp and freeing the mooring. At the break in the road, ring the far-bank bell to call the ferry. |
-| 012 · The little drawbridge | The Fool borrows Leap, fills the inlet and earns the card. |
-| 013–014 · Following the light | The Fool uses his staff to light the landing and watches where the lantern goes before he follows. At the weir, he looks at what stopped the float and chooses the tools that can free it. |
-| 015–016 · Two river stops | At the skiff landing the Fool studies the far berth before acting. At a shared berth he reads both boats' approaches before choosing which one to pay first. |
-| 017–018 · Setting out the tools | Upstream he saves the Cup needed for the next pour. At the quiet landing he prepares the light and float, then lays a cloth on the landing table and sets out the Wand, Cup, Sword and Coin. |
-| 019 · The traveller | The traveller finds the crossing prepared. The Fool brings the ferry home, returns to the table and takes the Magician’s pose. A freshly inked landing sign leads into the sign painter’s workshop in *Wet Ink*. |
+| 001–005 · The ridge and the quay | The Fool lights the trail and the quay, gets the mill wheel turning, cuts a cord and pays a fare. |
+| 006–010 · The first crossing | The Fool cuts the moorings, helps the night crew set out, and helps the baker open the market stall. |
+| 011–015 · A broken stretch of river road | The Fool earns Link by lowering the drawbridge, then uses it to help paired fixtures across the landing. |
+| 016–019 · The traveller | The Fool follows a floating light, pays a skiff and brings the ferry across for another traveller. |
+| 020–021 · The landing table and workshop | The Fool sets out the four suit tools at the landing. A freshly inked sign leads into the Magician’s workshop in *Wet Ink*. |
 
 ### Volume 1 · Open the road to the harbour
 
@@ -115,7 +147,7 @@ The PRD sketches three return visits. They can open with their own local problem
 
 ## 0 · The Fool · prologue 001–019
 
-This prologue replaces the earlier ten-board Fool chapter. Later chapters keep their old numbers until they are renumbered.
+These layouts and draft briefs record the pre-redesign sequence, including the sixteen playable deals. Use them for replays and as references when authoring the [required opening sequence](#required-opening-sequence).
 
 Trace a single suit through horizontal or vertical neighbours and aim with the last step, or close a square or rectangle with matching ordinary corners to clear an area. A square links two or more fixed targets at its corners even when their scoring suits differ. Both strokes resolve on release and refill the board. The goal tracker shows the scoring suits for each target. A later puzzle group introduces lozenges with its own combos. [Shared gesture rules](mechanics.md#board-and-strokes) · [The Fool’s Step replication spec](opening-deals.md#replicate-the-deal)
 
@@ -184,6 +216,8 @@ The Leap acquisition uses the original Marseille Fool motifs inside a 70 × 120 
 
 ## I · The Magician · 011–020
 
+The table retains legacy brief numbers. In the [required opening sequence](#required-opening-sequence), *Wet Ink* is campaign level 021 and *The Fourth Tool* is 026.
+
 **Tableau rule.** A palette tile prints its suit onto the next ordinary piece that lands there. A narrow colored inset shows the result before release.
 
 **Card.** Transmute changes one ordinary piece in place to a chosen suit. Fixtures and relics cannot change.
@@ -194,7 +228,7 @@ The Leap acquisition uses the original Marseille Fool motifs inside a 70 × 120 
 | 012 | Too much red | N | Clear both columns | Two descending pieces could land on one stamp. Route the unwanted suit across it first to preserve the existing pair. |
 | 013 | Four on the table | N | Light the end lantern | A Wand stamp sits one row above the lantern line. Print a second Wand before taking the horizontal stroke. |
 | 014 | Misprint | H | Clear three suit families | Place a Coin stamp directly over a Cup pair. Remove the pair now or its third Cup becomes an isolated Coin. |
-| 015 | Blank margin | H | Clear the border | Guest Fool. The only good landing after a leap sits on a stamp. Predict which printed piece will survive after the jumped trace clears. |
+| 015 | Blank margin | H | Light the sign and pay the printer | Guest Fool. Print the Wands that make the sign’s aimed shot. Choose whether to spend Link on that hit to help pay the pan. |
 | 016 | The fourth tool | N | Light a lantern two cells away | Two Wands have a Sword between them on the firing line, with no stamp or alternate firing lane. Transmute the Sword and point the joined stroke at the lantern. *Certificate · Reach, any length:* the only lane into the lantern holds the Sword between the two Wands, and no Wand stands above the Sword, so removing it never completes the line. |
 | 017 | Small change | N | Deposit exactly three Coins | Change the end of a two-Coin run; changing its other end gives a third Coin with the wrong approach to the pan. |
 | 018 | A counterfeit | H | Clear a sealed side pocket | A mismatched piece can become a partner now or a missing Wand at the pocket's shutter. Use the stamp for the first job and save the card for the second. |
@@ -258,7 +292,7 @@ The Leap acquisition uses the original Marseille Fool motifs inside a 70 × 120 
 | 046 | The missing floor | N | Light the elevated lamp | A Wand must stay at firing height while its lower supports clear. Place Foundation beneath it for the intermediate settle. *Certificate · Reach, any length:* every order that clears the supports drops the Wand below the lamp’s row on the same settle, so no Wand trace can ever end aimed at the lamp. |
 | 047 | Scaffold | N | Deliver two stones to stacked sockets | Catch the upper stone while the lower one seats. The temporary shelf expires on the settle that frees the upper socket. |
 | 048 | False ceiling | H | Open the service passage | A shelf directly under the key blocks its exit; place the shelf beneath the neighboring Sword so the cutter retains its angle. |
-| 049 | Borrowed ground | SH | Clear two terraces and seat the stone | Guest Fool. Leap an intact shelf to complete a sideways trace while the temporary floor is still holding the stone. |
+| 049 | Borrowed ground | SH | Light both terrace lamps and seat the stone | Guest Fool. Use the shelf to hold the Wands at firing height while preparing Link for the fixed terrace lamps. |
 | 050 | Encounter · The bridge builder | H | Repair both ends of the road bridge | Use the printed support for the first stone and construct a temporary floor for the second. Time expiry to drop it into the cleared central pier. |
 
 ## V · The Hierophant · 051–060

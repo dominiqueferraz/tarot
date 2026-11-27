@@ -107,56 +107,11 @@ class PowerDeck extends StatelessWidget {
   }
 }
 
-class LeapSymbol extends StatelessWidget {
-  const LeapSymbol({super.key});
+class LinkSymbol extends StatelessWidget {
+  const LinkSymbol({super.key});
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox.square(
-      dimension: 26,
-      child: CustomPaint(
-        painter: _LeapPainter(IconTheme.of(context).color ?? ink),
-      ),
-    ),
+  Widget build(BuildContext context) => const ExcludeSemantics(
+    child: Icon(Icons.link_rounded, color: ink, size: 26),
   );
-}
-
-class _LeapPainter extends CustomPainter {
-  const _LeapPainter(this.color);
-
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(size.width / 26, size.height / 26);
-    final stroke = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 1.8;
-    final fill = Paint()..color = color;
-    const start = Offset(4, 20);
-    const landing = Offset(22, 20);
-    canvas.drawPath(
-      Path()
-        ..moveTo(4, 15)
-        ..cubicTo(7, 4, 18, 4, 22, 15)
-        ..moveTo(17.5, 12.5)
-        ..lineTo(22, 15)
-        ..lineTo(22.5, 10),
-      stroke,
-    );
-    canvas.drawCircle(start, 1.7, fill);
-    canvas.drawCircle(landing, 1.7, fill);
-    canvas.drawRect(
-      Rect.fromCenter(center: const Offset(13, 20), width: 4, height: 4),
-      stroke,
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_LeapPainter oldDelegate) => color != oldDelegate.color;
 }

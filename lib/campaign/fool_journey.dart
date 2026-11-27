@@ -12,13 +12,13 @@ import '../tarot_card_face.dart';
 import '../visuals.dart';
 
 const _socket = Color(0xFFE8D6AA);
-const foolFirstReading = '012';
+const foolFirstReading = '011';
 
 Future<void> showFoolJourney(
   BuildContext context,
   Artwork artwork,
   Set<FoolFragment> earned, {
-  bool leapAcquired = false,
+  bool linkAcquired = false,
   bool acquiring = false,
 }) {
   final strings = AppLocalizations.of(context)!;
@@ -27,12 +27,12 @@ Future<void> showFoolJourney(
   return showDialog<void>(
     context: context,
     builder: (context) => PaperDialog(
-      key: Key(acquiring ? 'leap-acquisition' : 'fool-journey'),
-      title: leapAcquired ? strings.leapPower : strings.foolChapter,
-      titleContent: leapAcquired
+      key: Key(acquiring ? 'link-acquisition' : 'fool-journey'),
+      title: linkAcquired ? strings.linkPower : strings.foolChapter,
+      titleContent: linkAcquired
           ? (artwork.isMinimalist
                 ? StoryPaper(
-                    key: const Key('leap-title-box'),
+                    key: const Key('link-title-box'),
                     padding: const EdgeInsets.symmetric(
                       horizontal: 10,
                       vertical: 7,
@@ -41,10 +41,10 @@ Future<void> showFoolJourney(
                       mainAxisAlignment: MainAxisAlignment.center,
                       spacing: 8,
                       children: [
-                        const LeapSymbol(),
+                        const LinkSymbol(),
                         Flexible(
                           child: Text(
-                            strings.leapPower,
+                            strings.linkPower,
                             style: boardValueType(25),
                           ),
                         ),
@@ -52,11 +52,11 @@ Future<void> showFoolJourney(
                     ),
                   )
                 : StoryPlaque(
-                    key: const Key('leap-title-box'),
-                    title: strings.leapPower,
+                    key: const Key('link-title-box'),
+                    title: strings.linkPower,
                     leading: const StoryEmblem(
                       diameter: 32,
-                      child: LeapSymbol(),
+                      child: LinkSymbol(),
                     ),
                     titleSize: 27,
                   ))
@@ -65,7 +65,7 @@ Future<void> showFoolJourney(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          if (leapAcquired) ...[
+          if (linkAcquired) ...[
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 156),
@@ -117,12 +117,12 @@ Future<void> showFoolJourney(
               ),
             ),
             Text(
-              strings.leapDescription,
+              strings.linkDescription,
               textAlign: TextAlign.center,
               style: labelType.copyWith(letterSpacing: 0, height: 1.25),
             ),
             Text(
-              strings.leapUsesPerAttempt,
+              strings.linkUsesPerAttempt,
               textAlign: TextAlign.center,
               style: labelType.copyWith(color: mutedInk, letterSpacing: 0),
             ),

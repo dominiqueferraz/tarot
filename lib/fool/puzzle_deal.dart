@@ -31,8 +31,7 @@ class Turn {
 typedef MarkerSwap = ({int target, int from, int to});
 
 class PuzzleDeal {
-  PuzzleDeal(this.puzzle, {this.openingIndex = 0})
-    : _board = puzzle.openings[openingIndex] {
+  PuzzleDeal(this.puzzle) : _board = puzzle.opening {
     if (!_checker.hasLegalStroke(_board)) {
       throw FormatException(
         'Puzzle ${puzzle.id} needs a legal opening stroke.',
@@ -41,7 +40,6 @@ class PuzzleDeal {
   }
 
   final PuzzleDefinition puzzle;
-  final int openingIndex;
   List<Suit?> _board;
   late final _checker = StrokeChecker(puzzle);
   late final _refill = PuzzleRefill(puzzle, _checker);
@@ -50,7 +48,7 @@ class PuzzleDeal {
   Map<int, int> _faded = const {};
   TargetLink? _link;
   int? _spilledCell;
-  bool _leapSpent = false;
+  bool _linkSpent = false;
   late Map<int, int> _markerCells = Map.unmodifiable({
     for (final start in puzzle.movingMarkers.keys) start: start,
   });
@@ -103,77 +101,27 @@ class PuzzleDeal {
             ? 3
             : (moves <= (puzzle.par + puzzle.limit + 1) ~/ 2 ? 2 : 1));
 
-  bool get finishingWithLeap {
-    final plan = puzzle.leapFinish;
-    return plan != null && progressAt(plan.target) >= plan.startAt;
-  }
+  bool get linkAvailable => puzzle.linkHand != null && !_linkSpent && !finished;
 
-  bool get leapAvailable =>
-      !_leapSpent &&
-      !finished &&
-      (finishingWithLeap || puzzle.movingMarkers.isNotEmpty);
-
-  bool skipsOnInput(int cell) =>
-      leapAvailable &&
-      (puzzle.leapFinish?.skip == cell ||
-          (puzzle.movingMarkers.isNotEmpty && puzzle.masked.contains(cell)));
-
-  Stroke? get leapHint {
-    if (!leapAvailable) return null;
-    if (puzzle.leapFinish case final plan?) {
-      return inspect(plan.path, leap: true);
-    }
-    for (final marker in puzzle.movingMarkers.values) {
-      if (marker.leapPath.isEmpty) continue;
-      final current = markerCells[marker.start];
-      final target = switch (marker) {
-        MarkerDrift(:final shelter) when current == shelter => marker.start,
-        MarkerCircuit(:final gate, leapBerth: null)
-            when !_markerReleased(marker) =>
-          gate,
-        MarkerCircuit(:final leapBerth)
-            when _markerReleased(marker) && current == leapBerth =>
-          marker.start,
-        _ => null,
-      };
-      if (target == null ||
-          progressAt(target) >= puzzle.targets[target]!.quota) {
-        continue;
-      }
-      final hint = inspect(marker.leapPath, leap: true);
-      if (hint?.gains.containsKey(target) == true) return hint;
-    }
-    return null;
-  }
-
-  Stroke? inspect(List<int> path, {bool leap = false}) {
-    final plan = puzzle.leapFinish;
-    final stroke = _checker.inspect(
-      board,
-      path,
-      link: link,
-      aimableMarkers: {
-        for (final marker in puzzle.movingMarkers.values)
-          if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
-      },
-      leap: leap && leapAvailable,
-      leapOver: plan?.skip,
-    );
-    if (stroke == null || plan == null) return stroke;
-    final gain = stroke.gains[plan.target] ?? 0;
-    if (stroke.skippedCell != null) {
-      return gain >=
-              puzzle.targets[plan.target]!.quota - progressAt(plan.target)
-          ? stroke
-          : null;
-    }
-    if (gain == 0) return stroke;
-    final available = math.max(0, plan.startAt - progressAt(plan.target));
-    final allowed = math.min(available, gain);
-    return stroke.withGains({if (allowed > 0) plan.target: allowed});
-  }
+  Stroke? inspect(List<int> path, {bool armLink = false}) => _checker.inspect(
+    board,
+    path,
+    link: link,
+    aimableMarkers: {
+      for (final marker in puzzle.movingMarkers.values)
+        if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
+    },
+    armLink: armLink && linkAvailable,
+  );
 
   bool _matchesGuide(Stroke stroke, GuideMove guide) {
+    if (guide.cue == GuideCue.linkSquare && stroke.linkedTargets.isEmpty) {
+      return false;
+    }
+    if (guide.cue == GuideCue.linkedAim &&
+        (link == null || stroke.isRectangle || stroke.gains.length < 2)) {
+      return false;
+    }
     if (stroke.isRectangle) {
       if (guide.path.first != guide.path.last) return false;
       final taught = guide.path.toSet();
@@ -181,19 +129,20 @@ class PuzzleDeal {
       return attempted.length == taught.length && attempted.containsAll(taught);
     }
     if (stroke.path.length != guide.path.length) return false;
-    if (stroke.path.first == guide.path.first &&
-        stroke.path.last == guide.path.last) {
+    if (stroke.path.indexed.every((step) => step.$2 == guide.path[step.$1])) {
       return true;
     }
     return guide.cue != GuideCue.aim &&
         guide.cue != GuideCue.linkedAim &&
-        stroke.path.first == guide.path.last &&
-        stroke.path.last == guide.path.first;
+        guide.cue != GuideCue.waterRoute &&
+        stroke.path.indexed.every(
+          (step) => step.$2 == guide.path[guide.path.length - 1 - step.$1],
+        );
   }
 
-  Turn? play(List<int> path, {bool leap = false}) {
+  Turn? play(List<int> path, {bool armLink = false}) {
     if (finished) return null;
-    final stroke = inspect(path, leap: leap);
+    final stroke = inspect(path, armLink: armLink);
     final lesson = guide;
     if (stroke == null || (lesson != null && !_matchesGuide(stroke, lesson))) {
       return null;
@@ -203,8 +152,8 @@ class PuzzleDeal {
     final linkBefore = _link;
     final markersBefore = markerCells;
     _moves++;
-    if (stroke.skippedCell != null) _leapSpent = true;
     if (stroke.linkedTargets.isNotEmpty) {
+      _linkSpent = true;
       _link = TargetLink(stroke.linkedTargets, stroke.linkedTargets.length);
     } else if (linkBefore != null) {
       _link = linkBefore.movesLeft > 1
@@ -244,7 +193,6 @@ class PuzzleDeal {
       stroke,
       lesson: lesson,
       keepPlayable: guide == null && !finished,
-      arrivals: finishingWithLeap ? puzzle.leapFinish!.arrivals : const {},
       occupied: markersBefore.values.toSet(),
     );
     _board = settled.board;
@@ -287,6 +235,8 @@ class PuzzleDeal {
 
   Stroke? get demonstration {
     final lesson = guide;
-    return lesson == null ? null : inspect(lesson.path);
+    return lesson == null
+        ? null
+        : inspect(lesson.path, armLink: lesson.cue == GuideCue.linkSquare);
   }
 }

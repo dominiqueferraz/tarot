@@ -77,6 +77,38 @@ import 'tableau_art.dart';
     title: strings.farBankTitle,
     objective: strings.farBankObjective,
   ),
+  PuzzleTextKey.quayCord => (
+    title: strings.quayCordTitle,
+    objective: strings.quayCordObjective,
+  ),
+  PuzzleTextKey.twoPans => (
+    title: strings.twoPansTitle,
+    objective: strings.twoPansObjective,
+  ),
+  PuzzleTextKey.millBasins => (
+    title: strings.millBasinsTitle,
+    objective: strings.millBasinsObjective,
+  ),
+  PuzzleTextKey.acrossTheChannel => (
+    title: strings.acrossTheChannelTitle,
+    objective: strings.acrossTheChannelObjective,
+  ),
+  PuzzleTextKey.lampAndLine => (
+    title: strings.lampAndLineTitle,
+    objective: strings.lampAndLineObjective,
+  ),
+  PuzzleTextKey.theCrossing => (
+    title: strings.theCrossingTitle,
+    objective: strings.theCrossingObjective,
+  ),
+  PuzzleTextKey.slackWater => (
+    title: strings.slackWaterTitle,
+    objective: strings.slackWaterObjective,
+  ),
+  PuzzleTextKey.theTraveller => (
+    title: strings.theTravellerTitle,
+    objective: strings.theTravellerObjective,
+  ),
 };
 
 String? puzzleOpeningStory(AppLocalizations strings, PuzzleTextKey key) =>
@@ -112,6 +144,7 @@ String targetName(AppLocalizations strings, TargetLabel label) =>
       TargetLabel.harbourLamp => strings.harbourLamp,
       TargetLabel.mooringCord => strings.mooringCord,
       TargetLabel.farBankBell => strings.farBankBell,
+      TargetLabel.nearBankBell => strings.nearBankBell,
       TargetLabel.drawbridgeInlet => strings.drawbridgeInlet,
       TargetLabel.floatingLantern => strings.floatingLantern,
       TargetLabel.weirCord => strings.weirCord,
@@ -243,16 +276,16 @@ class PuzzleIllustration extends StatelessWidget {
       for (final entry in puzzle.targets.entries)
         (target: entry.value, progress: progress[entry.key] ?? 0.0),
     ];
+    double? targetProgress(TargetKind kind, {TargetLabel? label}) => targets
+        .where(
+          (entry) =>
+              entry.target.kind == kind &&
+              (label == null || entry.target.label == label),
+        )
+        .firstOrNull
+        ?.progress;
     double progressOf(TargetKind kind, {TargetLabel? label}) =>
-        targets
-            .where(
-              (entry) =>
-                  entry.target.kind == kind &&
-                  (label == null || entry.target.label == label),
-            )
-            .firstOrNull
-            ?.progress ??
-        0;
+        targetProgress(kind, label: label) ?? 0;
 
     Offset positionOf(TargetLabel label) {
       final cell = puzzle.targets.entries
@@ -263,6 +296,21 @@ class PuzzleIllustration extends StatelessWidget {
             puzzle.size.columnOf(cell).toDouble(),
             puzzle.size.rowOf(cell).toDouble(),
           );
+    }
+
+    double landingTravel() {
+      final marker = puzzle.movingMarkers.values.firstOrNull;
+      if (marker is! MarkerCircuit || marker.cells.length != 2) {
+        return lanternTravel;
+      }
+      Offset origin(int cell) => Offset(
+        puzzle.size.columnOf(cell).toDouble(),
+        puzzle.size.rowOf(cell).toDouble(),
+      );
+      final start = origin(marker.start);
+      final end = origin(marker.cells.last);
+      final current = markerPositions[marker.start] ?? start;
+      return ((current - start).distance / (end - start).distance).clamp(0, 1);
     }
 
     final frame = sceneFrame;
@@ -287,7 +335,7 @@ class PuzzleIllustration extends StatelessWidget {
       PuzzleScene.dock => DockPainter(
         artwork: sceneArtwork,
         bow: progressOf(TargetKind.cord, label: TargetLabel.bowCord),
-        stern: progressOf(TargetKind.cord, label: TargetLabel.sternCord),
+        stern: targetProgress(TargetKind.cord, label: TargetLabel.sternCord),
         motion: motion,
       ),
       PuzzleScene.market => MarketPainter(
@@ -326,25 +374,30 @@ class PuzzleIllustration extends StatelessWidget {
       ),
       PuzzleScene.drawbridge => DrawbridgePainter(
         artwork: sceneArtwork,
-        water: progressOf(TargetKind.inlet),
+        water: progressOf(TargetKind.inlet, label: TargetLabel.drawbridgeInlet),
+        secondInlet: targetProgress(
+          TargetKind.inlet,
+          label: TargetLabel.landingBasin,
+        ),
         motion: motion,
       ),
       PuzzleScene.landingLight => LandingLightPainter(
         artwork: sceneArtwork,
         light: progressOf(TargetKind.lantern),
-        travel: lanternTravel,
+        travel: landingTravel(),
         walk: motion,
       ),
       PuzzleScene.acrossTheWeir => WeirPainter(
         artwork: sceneArtwork,
-        cut: progressOf(TargetKind.cord),
+        cut: targetProgress(TargetKind.cord),
         water: progressOf(TargetKind.barrel),
         barrelPosition: positionOf(TargetLabel.floatingBarrel),
         settle: motion,
       ),
       PuzzleScene.farBank => FarBankPainter(
         artwork: sceneArtwork,
-        light: progressOf(TargetKind.lantern),
+        light: targetProgress(TargetKind.lantern),
+        cut: targetProgress(TargetKind.cord),
         fare: progressOf(TargetKind.skiff),
         berth: positionOf(TargetLabel.skiffFare),
       ),
@@ -358,7 +411,14 @@ class PuzzleIllustration extends StatelessWidget {
       ),
       PuzzleScene.brokenRoad => BrokenRoadPainter(
         artwork: sceneArtwork,
-        rung: progressOf(TargetKind.bell) >= 1,
+        rung: progressOf(TargetKind.bell, label: TargetLabel.farBankBell) >= 1,
+        nearBellRung: switch (targetProgress(
+          TargetKind.bell,
+          label: TargetLabel.nearBankBell,
+        )) {
+          final value? => value >= 1,
+          null => null,
+        },
         motion: motion,
       ),
     };

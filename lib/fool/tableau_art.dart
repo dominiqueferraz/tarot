@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
 import '../visuals.dart';
+import 'board_footprint.dart';
 import 'puzzle_deal.dart';
 import 'stroke.dart';
 
@@ -319,11 +320,13 @@ class DrawbridgePainter extends CustomPainter {
     required this.artwork,
     required this.water,
     required this.motion,
+    this.secondInlet,
   });
 
   final Artwork artwork;
   final double water;
   final double motion;
+  final double? secondInlet;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -341,7 +344,11 @@ class DrawbridgePainter extends CustomPainter {
     for (final (x, y) in [(260.0, 92.0), (314.0, 81.0), (349.0, 101.0)]) {
       canvas.drawLine(Offset(x, y), Offset(x + 36, y), _pen(_waterline, 1.4));
     }
-    if (artwork.isMinimalist) {
+    final otherWater = secondInlet;
+    if (otherWater != null) {
+      _inlet(canvas, const Offset(449, 57), .70, water, marked: true);
+      _inlet(canvas, const Offset(506, 57), .70, otherWater, marked: true);
+    } else if (artwork.isMinimalist) {
       _inlet(canvas, const Offset(480, 56), .85, water, marked: true);
     } else {
       _sluiceFloat(canvas, const Offset(480, 57), .66, water);
@@ -356,7 +363,8 @@ class DrawbridgePainter extends CustomPainter {
     canvas.save();
     canvas.translate(398, 62);
     canvas.rotate(
-      (artwork.isMinimalist ? .41 : .34) * (1 - water.clamp(0.0, 1.0)),
+      (artwork.isMinimalist ? .41 : .34) *
+          (1 - math.min(water, otherWater ?? water).clamp(0.0, 1.0)),
     );
     if (artwork.isMinimalist) {
       _rect(canvas, -146, -4, 146, 8, gold);
@@ -402,6 +410,7 @@ class DrawbridgePainter extends CustomPainter {
   bool shouldRepaint(DrawbridgePainter oldDelegate) =>
       artwork != oldDelegate.artwork ||
       water != oldDelegate.water ||
+      secondInlet != oldDelegate.secondInlet ||
       motion != oldDelegate.motion;
 }
 
@@ -520,10 +529,12 @@ class FarBankPainter extends CustomPainter {
     required this.light,
     required this.fare,
     required this.berth,
+    this.cut,
   });
 
   final Artwork artwork;
-  final double light;
+  final double? light;
+  final double? cut;
   final double fare;
   final Offset berth;
 
@@ -548,12 +559,15 @@ class FarBankPainter extends CustomPainter {
     final skiff = Offset(266 + berth.dx * 32, 87 + berth.dy * 16);
     const lamp = Offset(195, 55);
     const fareBox = Offset(240, 79);
-    canvas.drawLine(
-      const Offset(252, 95),
-      skiff.translate(-31, 1),
-      _pen(ink, 1.6),
-    );
-    _paintSkiffFixture(canvas, artwork, skiff, fare, waiting: light < 1);
+    final mooring = cut;
+    if (mooring != null) {
+      canvas.drawLine(
+        const Offset(252, 95),
+        skiff.translate(-31, 1),
+        _pen(ink.withValues(alpha: 1 - mooring), 1.6),
+      );
+    }
+    _paintSkiffFixture(canvas, artwork, skiff, fare, waiting: false);
     artwork.paint(canvas, Art.fool, origin: const Offset(132, 88));
     canvas.drawRRect(
       RRect.fromRectAndRadius(
@@ -567,8 +581,11 @@ class FarBankPainter extends CustomPainter {
       fareBox.translate(5, -2),
       _pen(ink, 2.5),
     );
-    _lampStand(canvas, lamp, const Offset(195, 92));
-    _lantern(canvas, artwork, lamp, .9, light);
+    final lampProgress = light;
+    if (lampProgress != null) {
+      _lampStand(canvas, lamp, const Offset(195, 92));
+      _lantern(canvas, artwork, lamp, .9, lampProgress);
+    }
     canvas.restore();
   }
 
@@ -576,6 +593,7 @@ class FarBankPainter extends CustomPainter {
   bool shouldRepaint(FarBankPainter oldDelegate) =>
       artwork != oldDelegate.artwork ||
       light != oldDelegate.light ||
+      cut != oldDelegate.cut ||
       fare != oldDelegate.fare ||
       berth != oldDelegate.berth;
 }
@@ -659,7 +677,7 @@ class WeirPainter extends CustomPainter {
   });
 
   final Artwork artwork;
-  final double cut;
+  final double? cut;
   final double water;
   final Offset barrelPosition;
   final double settle;
@@ -690,17 +708,20 @@ class WeirPainter extends CustomPainter {
       origin: Offset(132, artwork.isMinimalist ? 57 : 88),
       scale: artwork.isMinimalist ? .69 : 1.06,
     );
-    _rect(canvas, 246, 33, 7, 59, ink);
-    _rect(canvas, 270, 33, 7, 59, ink);
-    canvas.save();
-    canvas.translate(249, 39);
-    canvas.rotate(-1.07 * cut);
-    for (final x in [0.0, 7.0, 14.0, 21.0]) {
-      _rect(canvas, x, 0, 3.5, 45, gold);
+    final gateCut = cut;
+    if (gateCut != null) {
+      _rect(canvas, 246, 33, 7, 59, ink);
+      _rect(canvas, 270, 33, 7, 59, ink);
+      canvas.save();
+      canvas.translate(249, 39);
+      canvas.rotate(-1.07 * gateCut);
+      for (final x in [0.0, 7.0, 14.0, 21.0]) {
+        _rect(canvas, x, 0, 3.5, 45, gold);
+      }
+      _rect(canvas, 0, 7, 24, 4, ink);
+      _rect(canvas, 0, 33, 24, 4, ink);
+      canvas.restore();
     }
-    _rect(canvas, 0, 7, 24, 4, ink);
-    _rect(canvas, 0, 33, 24, 4, ink);
-    canvas.restore();
 
     final barrel = Offset(
       150 + barrelPosition.dx * 80,
@@ -736,11 +757,13 @@ class BrokenRoadPainter extends CustomPainter {
     required this.artwork,
     required this.rung,
     required this.motion,
+    this.nearBellRung,
   });
 
   final Artwork artwork;
   final bool rung;
   final double motion;
+  final bool? nearBellRung;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -828,12 +851,33 @@ class BrokenRoadPainter extends CustomPainter {
         _pen(gold, 1.5),
       );
     }
+    final swing = math.sin(motion * 6 * math.pi) * (1 - motion) * .39;
+    final near = nearBellRung;
+    if (near != null) {
+      canvas.drawLine(
+        const Offset(151, 23),
+        const Offset(151, 61),
+        _pen(ink, 4),
+      );
+      canvas.drawLine(
+        const Offset(151, 23),
+        const Offset(175, 23),
+        _pen(ink, 4),
+      );
+      _bell(
+        canvas,
+        const Offset(174, 42),
+        scale: .75,
+        rung: near,
+        swing: swing,
+      );
+    }
     _bell(
       canvas,
       const Offset(451, 45),
       scale: artwork.isMinimalist ? .84 : 1.03,
       rung: rung,
-      swing: math.sin(motion * 6 * math.pi) * (1 - motion) * .39,
+      swing: swing,
     );
     canvas.restore();
   }
@@ -842,6 +886,7 @@ class BrokenRoadPainter extends CustomPainter {
   bool shouldRepaint(BrokenRoadPainter oldDelegate) =>
       artwork != oldDelegate.artwork ||
       rung != oldDelegate.rung ||
+      nearBellRung != oldDelegate.nearBellRung ||
       motion != oldDelegate.motion;
 }
 
@@ -1231,7 +1276,7 @@ class DockPainter extends CustomPainter {
 
   final Artwork artwork;
   final double bow;
-  final double stern;
+  final double? stern;
   final double motion;
 
   @override
@@ -1275,13 +1320,16 @@ class DockPainter extends CustomPainter {
 
     final drift = -120 * Curves.easeInOut.transform(motion);
     _tether(canvas, const Offset(254, 60), Offset(295 + drift, 89), bow, gold);
-    _tether(
-      canvas,
-      const Offset(436, 60),
-      Offset(413 + drift, 86),
-      stern,
-      _waterline,
-    );
+    final sternProgress = stern;
+    if (sternProgress != null) {
+      _tether(
+        canvas,
+        const Offset(436, 60),
+        Offset(413 + drift, 86),
+        sternProgress,
+        _waterline,
+      );
+    }
     canvas.save();
     canvas.translate(drift, 0);
     if (!artwork.isMinimalist) {
@@ -1809,9 +1857,12 @@ class TableauPainter extends CustomPainter {
     final width = _tile * _size.columns;
     final height = _tile * _size.rows;
     canvas.clipRect(Offset.zero & size);
-    if (!artwork.isMinimalist) _paintGrid(canvas, size);
+    BoardFootprintPainter(
+      puzzle: puzzle,
+      abstractStyle: artwork.isMinimalist,
+      devicePixelRatio: devicePixelRatio,
+    ).paint(canvas, size);
     canvas.scale(size.width / width, size.height / height);
-    if (artwork.isMinimalist) _paintMinimalistGrid(canvas, width, height);
 
     final pieceBounds = Path()
       ..fillType = PathFillType.evenOdd
@@ -1820,19 +1871,7 @@ class TableauPainter extends CustomPainter {
       final center = _center(cell);
       final gap = Rect.fromCenter(center: center, width: _tile, height: _tile);
       pieceBounds.addRect(gap);
-      if (puzzle.isWaterGap(cell)) {
-        canvas.drawRect(gap, Paint()..color = blue);
-        canvas.drawLine(
-          center.translate(-30, -16),
-          center.translate(8, -16),
-          _pen(_waterline.withValues(alpha: .5), 2),
-        );
-        canvas.drawLine(
-          center.translate(-8, 16),
-          center.translate(32, 16),
-          _pen(_waterline.withValues(alpha: .4), 2),
-        );
-      } else {
+      if (!puzzle.isWaterGap(cell)) {
         artwork.paint(canvas, Art.ruinedWall, origin: center);
       }
     }
@@ -1905,12 +1944,11 @@ class TableauPainter extends CustomPainter {
       }
       if (path.isNotEmpty) {
         canvas.save();
-        if (preview?.skippedCell == null) canvas.clipPath(pieceBounds);
+        canvas.clipPath(pieceBounds);
         _paintStroke(
           canvas,
           preview?.path ?? path,
           rejected ? rust : traceCopper,
-          skipped: preview?.skippedCell,
         );
         canvas.restore();
         final stroke = preview;
@@ -1926,60 +1964,6 @@ class TableauPainter extends CustomPainter {
       );
     }
     canvas.restore();
-  }
-
-  void _paintGrid(Canvas canvas, Size size) {
-    final pixel = 1 / devicePixelRatio;
-    final gridRule =
-        math.max(1.0, (devicePixelRatio * .80).roundToDouble()) * pixel;
-    final frameRule =
-        math.max(2.0, (devicePixelRatio * 1.15).roundToDouble()) * pixel;
-    double snap(double value) => (value / pixel).roundToDouble() * pixel;
-
-    final columns = _size.columns;
-    final rows = _size.rows;
-    final xs = [
-      for (var column = 0; column < columns; column++)
-        snap(size.width * column / columns),
-      size.width,
-    ];
-    final ys = [
-      for (var row = 0; row < rows; row++) snap(size.height * row / rows),
-      size.height,
-    ];
-    final fill = Paint()..isAntiAlias = false;
-    for (var cell = 0; cell < _size.cellCount; cell++) {
-      final column = _size.columnOf(cell);
-      final row = _size.rowOf(cell);
-      fill.color = puzzle.hasFixedTarget(cell)
-          ? const Color(0xFFEACD94)
-          : (row + column).isEven
-          ? const Color(0xFFFCF3DF)
-          : const Color(0xFFEEDDBA);
-      canvas.drawRect(
-        Rect.fromLTRB(xs[column], ys[row], xs[column + 1], ys[row + 1]),
-        fill,
-      );
-    }
-    final line = Paint()
-      ..color = const Color(0xFFAD8E62)
-      ..isAntiAlias = false;
-    for (var column = 1; column < columns; column++) {
-      canvas.drawRect(
-        Rect.fromLTWH(xs[column], 0, gridRule, size.height),
-        line,
-      );
-    }
-    for (var row = 1; row < rows; row++) {
-      canvas.drawRect(Rect.fromLTWH(0, ys[row], size.width, gridRule), line);
-    }
-    canvas.drawRect(
-      (Offset.zero & size).deflate(frameRule / 2),
-      Paint()
-        ..color = const Color(0xFF80603C)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = frameRule,
-    );
   }
 
   void _paintPiece(
@@ -2134,7 +2118,7 @@ class TableauPainter extends CustomPainter {
 
   void _paintDemonstration(Canvas canvas, Stroke clue) {
     final points = clue.path.map(_center).toList();
-    final guide = _traceOutline(clue.path, clue.skippedCell);
+    final guide = _path(points);
     final metric = guide.computeMetrics().single;
     final guideInk = _pen(blue.withValues(alpha: .68), 4);
     for (var index = 0.0; index < metric.length; index += 20) {
@@ -2145,8 +2129,6 @@ class TableauPainter extends CustomPainter {
     }
     final corners = clue.isRectangle
         ? points.take(points.length - 1)
-        : clue.skippedCell != null
-        ? points
         : [points.first, points.last];
     for (final corner in corners) {
       canvas.drawCircle(corner, 38, _pen(blue.withValues(alpha: .55), 2.6));
@@ -2156,24 +2138,16 @@ class TableauPainter extends CustomPainter {
         : ((guideTime - BoardMotion.guideLead) /
                   ((points.length - 1) * BoardMotion.guideStep))
               .clamp(0.0, 1.0);
-    final Offset tip;
-    final Path active;
-    if (clue.skippedCell != null) {
-      final distance = progress * metric.length;
-      tip = metric.getTangentForOffset(distance)!.position;
-      active = metric.extractPath(0, distance);
-    } else {
-      final segment = math.min(
-        points.length - 2,
-        (progress * (points.length - 1)).floor(),
-      );
-      tip = Offset.lerp(
-        points[segment],
-        points[segment + 1],
-        progress * (points.length - 1) - segment,
-      )!;
-      active = _path([...points.take(segment + 1), tip]);
-    }
+    final segment = math.min(
+      points.length - 2,
+      (progress * (points.length - 1)).floor(),
+    );
+    final tip = Offset.lerp(
+      points[segment],
+      points[segment + 1],
+      progress * (points.length - 1) - segment,
+    )!;
+    final active = _path([...points.take(segment + 1), tip]);
     canvas.drawPath(active, _pen(blue, 6));
     if (!clue.isRectangle && clue.gains.isNotEmpty) {
       _paintAim(canvas, clue, rust);
@@ -2194,34 +2168,9 @@ class TableauPainter extends CustomPainter {
     canvas.restore();
   }
 
-  Path _traceOutline(List<int> cells, int? skipped) {
-    if (skipped == null) return _path(cells.map(_center).toList());
-    final outline = Path()
-      ..moveTo(_center(cells.first).dx, _center(cells.first).dy);
-    for (var i = 1; i < cells.length; i++) {
-      final start = _center(cells[i - 1]);
-      final end = _center(cells[i]);
-      if (_size.jumpOver(cells[i - 1], cells[i]) == skipped) {
-        final center = _center(skipped);
-        final control =
-            center +
-            (start.dy == end.dy ? const Offset(0, -68) : const Offset(68, 0));
-        outline.quadraticBezierTo(control.dx, control.dy, end.dx, end.dy);
-      } else {
-        outline.lineTo(end.dx, end.dy);
-      }
-    }
-    return outline;
-  }
-
-  void _paintStroke(
-    Canvas canvas,
-    List<int> cells,
-    Color color, {
-    int? skipped,
-  }) {
+  void _paintStroke(Canvas canvas, List<int> cells, Color color) {
     final points = cells.map(_center).toList();
-    final outline = _traceOutline(cells, skipped);
+    final outline = _path(points);
     canvas.drawPath(outline, _pen(paper, 10));
     canvas.drawPath(outline, _pen(color, 5));
     for (final point in points) {

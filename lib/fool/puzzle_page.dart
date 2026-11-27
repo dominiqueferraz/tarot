@@ -32,7 +32,6 @@ part 'minimalist_puzzle.dart';
 class PuzzlePage extends StatefulWidget {
   const PuzzlePage({
     required this.puzzle,
-    required this.openingIndex,
     required this.phaseNumber,
     required this.artwork,
     required this.lives,
@@ -44,7 +43,6 @@ class PuzzlePage extends StatefulWidget {
   });
 
   final PuzzleDefinition puzzle;
-  final int openingIndex;
   final int phaseNumber;
   final Artwork artwork;
   final LifePool lives;
@@ -58,7 +56,7 @@ class PuzzlePage extends StatefulWidget {
 }
 
 class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
-  late var _deal = PuzzleDeal(widget.puzzle, openingIndex: widget.openingIndex);
+  late var _deal = PuzzleDeal(widget.puzzle);
   PuzzleDefinition get _puzzle => widget.puzzle;
   BoardSize get _size => _puzzle.size;
   bool get _animatesClear => _puzzle.scene != PuzzleScene.quay;
@@ -73,7 +71,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   bool _reducedMotion = false;
   bool _ready = false;
   bool _confirmingExit = false;
-  bool _leapArmed = false;
+  bool _linkArmed = false;
   bool _rewardPresented = false;
   Timer? _rejectTimer;
   final _artAnchor = GlobalKey();
@@ -188,9 +186,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       ),
   };
 
-  Stroke? get _currentGuide =>
-      _deal.demonstration ??
-      (_puzzle.movingMarkers.isEmpty || _leapArmed ? _deal.leapHint : null);
+  Stroke? get _currentGuide => _deal.demonstration;
 
   Offset _cellPosition(int cell) =>
       Offset(_size.columnOf(cell).toDouble(), _size.rowOf(cell).toDouble());
@@ -243,8 +239,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       final lesson = _deal.guide;
       if (lesson != null) {
         widget.helpProgress.reveal(HelpMechanic.forCue(lesson.cue));
-      } else if (clue.skippedCell != null) {
-        widget.helpProgress.reveal({HelpMechanic.leap});
       }
     }
     if (clue != null && !_reducedMotion) {
@@ -291,8 +285,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _fallMotion.stop();
     _sceneMotion.reset();
     setState(() {
-      _deal = PuzzleDeal(_puzzle, openingIndex: _deal.openingIndex);
-      _leapArmed = false;
+      _deal = PuzzleDeal(_puzzle);
+      _linkArmed = false;
       _turn = null;
       _keyboardCell = null;
       _clearGesture();
@@ -351,7 +345,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   void _commit() {
     if (!_acceptsInput || _path.isEmpty) return;
-    final turn = _deal.play(_path, leap: _leapArmed);
+    final turn = _deal.play(_path, armLink: _linkArmed);
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
       setState(() => _rejected = true);
@@ -366,7 +360,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _clearGesture();
         if (turn != null) {
           _animateGuide(null);
-          if (turn.stroke.skippedCell != null) _leapArmed = false;
+          if (turn.stroke.linkedTargets.isNotEmpty) _linkArmed = false;
         }
         _turn = turn;
       });
@@ -386,7 +380,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   void _visit(int cell) {
-    if (_leapArmed && _path.isNotEmpty && _deal.skipsOnInput(cell)) return;
     if (_path.isEmpty) {
       _path = [cell];
     } else if (_path.last == cell) {
@@ -397,11 +390,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       return;
     } else if (_path.length > 1 && _path.first == cell) {
       final loop = [..._path, cell];
-      _path = _deal.inspect(loop) == null ? [cell] : loop;
+      _path = _deal.inspect(loop, armLink: _linkArmed) == null ? [cell] : loop;
     } else if (!_path.contains(cell)) {
       _path.add(cell);
     }
-    _preview = _deal.inspect(_path, leap: _leapArmed);
+    _preview = _deal.inspect(_path, armLink: _linkArmed);
   }
 
   int? _hit(Offset point, double pitch, {bool centered = true}) {
@@ -495,19 +488,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _ => (0, 0),
     };
     if (dx != 0 || dy != 0) {
-      var neighbour = _size.cellAt(
+      final neighbour = _size.cellAt(
         _size.columnOf(cell) + dx,
         _size.rowOf(cell) + dy,
       );
-      if (_leapArmed &&
-          neighbour != null &&
-          _deal.skipsOnInput(neighbour) &&
-          _puzzle.masked.contains(neighbour)) {
-        neighbour = _size.cellAt(
-          _size.columnOf(cell) + 2 * dx,
-          _size.rowOf(cell) + 2 * dy,
-        );
-      }
       setState(() {
         _keyboardCell =
             current == null ||
@@ -520,8 +504,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     }
     switch (key) {
       case LogicalKeyboardKey.keyL:
-        if (!_deal.leapAvailable) return KeyEventResult.ignored;
-        _toggleLeap();
+        if (!_deal.linkAvailable) return KeyEventResult.ignored;
+        _toggleLink();
       case LogicalKeyboardKey.space:
         _markCell(cell);
       case LogicalKeyboardKey.enter:
@@ -569,9 +553,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                         viewport.maxWidth > viewport.maxHeight;
                     final diameter = wide ? 54.0 : 60.0;
                     final plaqueTop = diameter - 9;
-                    final compactTitle =
-                        _puzzle.scene == PuzzleScene.sharedBerth &&
-                        viewport.maxWidth < 330;
+                    final compactTitle = viewport.maxWidth < 330;
                     final insetFromHeaderWidth = wide
                         ? 0.0
                         : math.max(
@@ -587,6 +569,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                             title: words.title,
                             subtitle: words.objective,
                             titleSize: wide ? 31 : (compactTitle ? 20 : 29),
+                            subtitleStyle: compactTitle
+                                ? labelType.copyWith(
+                                    color: const Color(0xFF6A4930),
+                                    fontSize: 13,
+                                  )
+                                : null,
                           ),
                         ),
                         _levelPin(
@@ -772,9 +760,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       ),
       GuideCue.aim => strings.guideAim(suit),
       GuideCue.wildcard => strings.guideWildcard,
-      GuideCue.linkSquare => strings.guideLinkSquare(
-        stroke.linkedTargets.length,
-      ),
+      GuideCue.waterRoute => strings.guideWaterRoute(suit),
+      GuideCue.waterEnclose => strings.guideWaterEnclose,
+      GuideCue.linkSquare =>
+        _linkArmed
+            ? strings.guideLinkSquare(stroke.linkedTargets.length)
+            : strings.guideArmLink,
       GuideCue.linkedAim => strings.guideLinkedAim(
         suit,
         stroke.gains.values.first,
@@ -797,11 +788,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  void _toggleLeap() {
-    if (!_acceptsInput || !_deal.leapAvailable || _path.isNotEmpty) return;
+  void _toggleLink() {
+    if (!_acceptsInput || !_deal.linkAvailable || _path.isNotEmpty) return;
     setState(() {
-      _leapArmed = !_leapArmed;
-      if (_puzzle.movingMarkers.isNotEmpty) _animateGuide(_currentGuide);
+      _linkArmed = !_linkArmed;
     });
   }
 
@@ -953,9 +943,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     label: strings.powerDeck,
     powers: [
       DeckPower(
-        key: const Key('arm-leap'),
-        command: strings.leapPower,
-        symbol: const LeapSymbol(),
+        key: const Key('arm-link'),
+        command: strings.linkPower,
+        symbol: const LinkSymbol(),
         card: TarotCardFace(
           key: const Key('deck-fool-card'),
           title: strings.foolChapter,
@@ -967,14 +957,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 )
               : const DisplayCardArt(card: DisplayCard.fool),
         ),
-        selected: _leapArmed,
-        onSelected: _toggleLeap,
+        selected: _linkArmed,
+        onSelected: _toggleLink,
       ),
     ],
   );
 
   Widget _statusRail(AppLocalizations strings, {bool showMoves = true}) {
-    final showDeck = _turn == null && _deal.leapAvailable;
+    final showDeck = _turn == null && _deal.linkAvailable;
     const height = BoardStyle.statusHeight;
     const moveGap = 6.0;
     const deckGap = ScoringSuits.symbolGap - (height - PowerDeck.faceWidth) / 2;
@@ -1188,18 +1178,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
               )
             else
               _targetValue(strings, cell, pitch),
-          if (guide?.skippedCell != null && _path.isEmpty)
-            Positioned.fill(
-              child: GuideHint(
-                pitch: pitch,
-                placement:
-                    _puzzle.leapFinish?.hint ??
-                    _targetHintPlacement(guide!.skippedCell!),
-                explanation: _leapArmed
-                    ? strings.leapArmedHint(suitName(strings, guide!.suit))
-                    : strings.leapHint(suitName(strings, guide!.suit)),
-              ),
-            ),
           if (guide != null && lesson != null && _path.isEmpty)
             Positioned.fill(
               child: GuideHint(

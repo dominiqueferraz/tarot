@@ -33,7 +33,6 @@ class CampaignPage extends StatefulWidget {
     required this.unlockedIndex,
     required this.helpProgress,
     required this.onClear,
-    required this.chooseOpening,
     required this.routes,
     super.key,
   });
@@ -44,7 +43,6 @@ class CampaignPage extends StatefulWidget {
   final ValueListenable<int> unlockedIndex;
   final HelpProgress helpProgress;
   final void Function(PuzzleDefinition) onClear;
-  final int Function(int) chooseOpening;
   final RouteObserver<PageRoute<dynamic>> routes;
 
   @override
@@ -159,7 +157,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       context,
       widget.artwork,
       _earnedFragments(),
-      leapAcquired: widget.catalog.puzzles
+      linkAcquired: widget.catalog.puzzles
           .take(widget.unlockedIndex.value)
           .any((puzzle) => puzzle.id == foolFirstReading),
     );
@@ -242,26 +240,24 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   MaterialPageRoute<void> _puzzleRoute(int phase) {
     final puzzle = widget.catalog.puzzles[phase];
-    final openingIndex = widget.chooseOpening(puzzle.openings.length);
     final firstClear = phase == widget.unlockedIndex.value;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final earnsLeap = firstClear && puzzle.id == foolFirstReading;
+    final earnsLink = firstClear && puzzle.id == foolFirstReading;
     return MaterialPageRoute(
       builder: (context) => PuzzlePage(
         puzzle: puzzle,
-        openingIndex: openingIndex,
         phaseNumber: phase + 1,
         artwork: widget.artwork,
         lives: widget.lives,
         helpProgress: widget.helpProgress,
         onClear: () => widget.onClear(puzzle),
         fragmentReward: fragmentReward,
-        onWinReward: earnsLeap
+        onWinReward: earnsLink
             ? (context) => showFoolJourney(
                 context,
                 widget.artwork,
                 _earnedFragments(),
-                leapAcquired: true,
+                linkAcquired: true,
                 acquiring: true,
               )
             : null,

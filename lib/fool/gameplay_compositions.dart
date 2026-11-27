@@ -18,6 +18,7 @@ const _gameplayCompositions = {
     Rect.fromLTRB(.021, .299, .987, .555),
     {
       TargetLabel.marketLamp: Rect.fromLTWH(.263, .402, .039, .047),
+      TargetLabel.landingLamp: Rect.fromLTWH(.263, .402, .039, .047),
       TargetLabel.marketInlet: Rect.fromLTWH(.805, .474, .127, .028),
       TargetLabel.paymentPan: Rect.fromLTWH(.654, .449, .090, .029),
     },
@@ -32,6 +33,7 @@ const _gameplayCompositions = {
       TargetLabel.harbourLamp: Rect.fromLTWH(.333, .369, .067, .054),
       TargetLabel.mooringCord: Rect.fromLTWH(.481, .437, .164, .027),
     },
+    zoomPortrait: true,
   ),
   PuzzleScene.lampPath: GameplayComposition(
     Rect.fromLTRB(.09, .236, .896, .528),
@@ -61,6 +63,8 @@ const _gameplayCompositions = {
     Rect.fromLTRB(.085, .319, .925, .552),
     {
       TargetLabel.landingLamp: Rect.fromLTWH(.297, .366, .062, .039),
+      TargetLabel.harbourLamp: Rect.fromLTWH(.297, .366, .062, .039),
+      TargetLabel.mooringCord: Rect.fromLTWH(.450, .474, .117, .035),
       TargetLabel.skiffFare: Rect.fromLTWH(.372, .412, .092, .052),
     },
     zoomPortrait: true,
@@ -70,6 +74,7 @@ const _gameplayCompositions = {
     {
       TargetLabel.westPan: Rect.fromLTWH(.355, .443, .155, .037),
       TargetLabel.eastPan: Rect.fromLTWH(.748, .443, .159, .037),
+      TargetLabel.paymentPan: Rect.fromLTWH(.355, .443, .155, .037),
     },
   ),
   PuzzleScene.sluice: GameplayComposition(

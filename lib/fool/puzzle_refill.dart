@@ -53,7 +53,6 @@ class PuzzleRefill {
     Stroke stroke, {
     required GuideMove? lesson,
     required bool keepPlayable,
-    Map<int, Suit> arrivals = const {},
     Set<int> occupied = const {},
   }) {
     final columns = occupied.isEmpty ? _fixedColumns : _pieceColumns(occupied);
@@ -71,8 +70,8 @@ class PuzzleRefill {
         for (final cell in column)
           if (next[cell] == null) cell,
     ];
-    _refill(next, vacancies, falls, lesson, arrivals, columns);
-    if (keepPlayable) _keepBoardPlayable(next, falls, stroke, arrivals);
+    _refill(next, vacancies, falls, lesson, columns);
+    if (keepPlayable) _keepBoardPlayable(next, falls, stroke);
     return (board: List.unmodifiable(next), falls: List.unmodifiable(falls));
   }
 
@@ -93,13 +92,12 @@ class PuzzleRefill {
     List<int> vacancies,
     List<Fall> falls,
     GuideMove? lesson,
-    Map<int, Suit> overrides,
     List<List<int>> columns,
   ) {
     final arrivals = List<int>.filled(_size.columns, 0);
     final refill = puzzle.refill;
     if (lesson == null && refill is GuidedRefill) {
-      _guidedFill(next, vacancies, refill.supply, overrides, columns);
+      _guidedFill(next, vacancies, refill.supply, columns);
     }
     for (final cell in vacancies) {
       final column = _size.columnOf(cell);
@@ -113,9 +111,8 @@ class PuzzleRefill {
       } else {
         suit = next[cell]!;
       }
-      final placed = overrides[cell] ?? suit;
-      next[cell] = placed;
-      falls.add(Fall(placed, column, -arrival - 1, _size.rowOf(cell)));
+      next[cell] = suit;
+      falls.add(Fall(suit, column, -arrival - 1, _size.rowOf(cell)));
     }
   }
 
@@ -123,15 +120,13 @@ class PuzzleRefill {
     List<Suit?> next,
     List<int> vacancies,
     List<Suit> supply,
-    Map<int, Suit> overrides,
     List<List<int>> columns,
   ) {
     int? bestScore;
     final candidate = List<Suit?>.of(next);
     for (var sample = 0; sample < puzzle.rules.refillSamples; sample++) {
       for (final cell in vacancies) {
-        final sampled = supply[_random.nextInt(supply.length)];
-        candidate[cell] = overrides[cell] ?? sampled;
+        candidate[cell] = supply[_random.nextInt(supply.length)];
       }
       final score = _refillScore(candidate, columns);
       if (bestScore != null && score <= bestScore) continue;
@@ -142,21 +137,21 @@ class PuzzleRefill {
     }
   }
 
-  void _keepBoardPlayable(
-    List<Suit?> next,
-    List<Fall> falls,
-    Stroke stroke,
-    Map<int, Suit> overrides,
-  ) {
+  void _keepBoardPlayable(List<Suit?> next, List<Fall> falls, Stroke stroke) {
     if (checker.hasLegalStroke(next)) return;
     final refill = puzzle.refill;
     final supply = refill is GuidedRefill ? refill.supply : null;
     final changeable = {
       for (final (index, fall) in falls.indexed)
-        if (fall.fromRow < 0 &&
-            !overrides.containsKey(fall.toRow * _size.columns + fall.column))
-          fall.toRow * _size.columns + fall.column: index,
+        if (fall.fromRow < 0) fall.toRow * _size.columns + fall.column: index,
     };
+    bool hasSupply(int cell, Suit suit) => switch (refill) {
+      RibbonRefill(:final columns) => columns[_size.columnOf(cell)].contains(
+        suit,
+      ),
+      GuidedRefill(:final supply) => supply.contains(suit),
+    };
+
     void replaceArrival(int cell, Suit suit) {
       final index = changeable[cell]!;
       final fall = falls[index];
@@ -167,7 +162,7 @@ class PuzzleRefill {
     for (final cell in changeable.keys) {
       for (final neighbour in _size.neighbours(cell)) {
         final suit = next[neighbour];
-        if (suit == null || (supply != null && !supply.contains(suit))) {
+        if (suit == null || !hasSupply(cell, suit)) {
           continue;
         }
         replaceArrival(cell, suit);
@@ -197,8 +192,12 @@ class PuzzleRefill {
     final match = stroke.path.take(stroke.isRectangle ? 4 : 2).toSet();
     for (final (index, fall) in falls.indexed) {
       final cell = fall.toRow * _size.columns + fall.column;
-      if (overrides.containsKey(cell)) continue;
-      if (!match.contains(cell) || fall.suit == stroke.suit) continue;
+      if (!changeable.containsKey(cell) ||
+          !match.contains(cell) ||
+          fall.suit == stroke.suit ||
+          !hasSupply(cell, stroke.suit)) {
+        continue;
+      }
       next[cell] = stroke.suit;
       falls[index] = Fall(stroke.suit, fall.column, fall.fromRow, fall.toRow);
     }

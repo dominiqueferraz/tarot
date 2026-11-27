@@ -1,5 +1,3 @@
-import 'dart:math' as math;
-
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -13,7 +11,7 @@ import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
 
-enum _HelpTopic { trace, aim, shapes, links, leap }
+enum _HelpTopic { trace, aim, shapes, links }
 
 class PuzzleHelpButton extends StatelessWidget {
   const PuzzleHelpButton({
@@ -46,14 +44,12 @@ class PuzzleHelp extends StatefulWidget {
     required this.puzzle,
     required this.artwork,
     required this.revealed,
-    this.leapLesson,
     super.key,
   });
 
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Set<HelpMechanic> revealed;
-  final PuzzleDefinition? leapLesson;
 
   static Future<void> show(
     BuildContext context, {
@@ -66,7 +62,6 @@ class PuzzleHelp extends StatefulWidget {
       puzzle: puzzle,
       artwork: artwork,
       revealed: progress.revealed,
-      leapLesson: progress.leapLesson,
     ),
   );
 
@@ -107,8 +102,6 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       if (_knows(HelpMechanic.square) || _knows(HelpMechanic.rectangle))
         _HelpTopic.shapes,
       if (_knows(HelpMechanic.links)) _HelpTopic.links,
-      if (_knows(HelpMechanic.leap) && widget.leapLesson != null)
-        _HelpTopic.leap,
     ];
     final minimalist = widget.artwork.isMinimalist;
 
@@ -145,8 +138,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                   _HelpTopic.trace => strings.helpTraceTab,
                   _HelpTopic.aim => strings.helpAimTab,
                   _HelpTopic.shapes => strings.helpShapesTab,
-                  _HelpTopic.links => strings.helpLinksTab,
-                  _HelpTopic.leap => strings.leapPower,
+                  _HelpTopic.links => strings.linkPower,
                 },
               ),
           ],
@@ -164,7 +156,6 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
               _HelpTopic.aim => _aim(strings),
               _HelpTopic.shapes => _shapes(strings),
               _HelpTopic.links => _links(strings),
-              _HelpTopic.leap => _leap(strings, widget.leapLesson!),
             },
           ),
         ),
@@ -304,45 +295,11 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
           : create,
       [
         strings.helpLinkBody,
+        strings.linkUsesPerAttempt,
         if (linkedAim) strings.helpLinkedHitBody,
         if (_knows(HelpMechanic.together) && _puzzle.fillTogether)
           strings.helpTogetherBody,
       ],
-    );
-  }
-
-  Widget _leap(AppLocalizations strings, PuzzleDefinition lesson) {
-    final leap = lesson.leapFinish!;
-    final board = lesson.size;
-    final cells = [...leap.path, leap.skip, leap.target];
-    final columns = cells.map(board.columnOf).toList();
-    final rows = cells.map(board.rowOf).toList();
-    final left = columns.reduce(math.min);
-    final top = rows.reduce(math.min);
-    final crop = BoardSize(
-      columns.reduce(math.max) - left + 1,
-      rows.reduce(math.max) - top + 1,
-    );
-    int local(int cell) =>
-        crop.cellAt(board.columnOf(cell) - left, board.rowOf(cell) - top)!;
-    final target = lesson.targets[leap.target]!;
-    final suit = suitName(strings, target.suit);
-    return _lesson(
-      _diagram(
-        strings.helpLeapDiagram(suit),
-        crop,
-        {
-          for (final entry in leap.arrivals.entries)
-            local(entry.key): entry.value,
-        },
-        leap.path.map(local).toList(),
-        targets: {local(leap.target): target},
-        gains: {
-          local(leap.target): '+${strings.puzzleIndex(leap.path.length)}',
-        },
-        skipped: local(leap.skip),
-      ),
-      [strings.helpLeapBody, strings.leapUsesPerAttempt],
     );
   }
 

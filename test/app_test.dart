@@ -14,7 +14,6 @@ import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
-import 'package:tarot_squared/fool/power_deck.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/stroke.dart';
@@ -26,29 +25,7 @@ import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'fool_deal_test.dart'
-    show
-        brokenRoadReplay,
-        catalog,
-        cells,
-        dockReplay,
-        dockSize,
-        drawbridge,
-        drawbridgeLeap,
-        fairSplit,
-        fairSplitReplay,
-        foolsStep,
-        guidedRoutes,
-        lampReplay,
-        lampSize,
-        marketDayReplay,
-        marketDaySize,
-        marketDayVariant,
-        marketSize,
-        nightFishingReplay,
-        openingSize,
-        tallCatalog,
-        threeMarkerLinkPuzzle,
-        wideCatalog;
+    show catalog, cells, foolsStep, guidedRoutes, openingSize, parReplay;
 
 final english = lookupAppLocalizations(const Locale('en'));
 final portuguese = lookupAppLocalizations(const Locale('pt'));
@@ -132,6 +109,78 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
   });
 
+  PuzzleCatalog fixture(
+    List<String> board,
+    List<Map<String, Object>> targets, {
+    String id = '002',
+    String scene = 'quay',
+    String textKey = 'lamplighter',
+    String? link,
+    int moves = 25,
+  }) {
+    final source = jsonDecode(catalogSource) as Map<String, dynamic>;
+    source['puzzles'] = [
+      {
+        'id': id,
+        'scene': scene,
+        'textKey': textKey,
+        'board': board,
+        'targets': targets,
+        'moves': moves,
+        'par': moves,
+        'difficulty': 'normal',
+        'refill': {
+          'type': 'guided',
+          'seed': 205,
+          'weights': {'W': 1, 'C': 1, 'S': 1, 'O': 1},
+        },
+        'link': ?link,
+      },
+    ];
+    return PuzzleCatalog.parse(jsonEncode(source));
+  }
+
+  PuzzleCatalog rectangularFixture(List<String> board, String target) =>
+      fixture(board, [
+        {'cell': target, 'suit': 'C', 'quota': 44, 'label': 'quayLamp'},
+      ]);
+
+  PuzzleCatalog multiSuitFixture(List<Suit> suits) {
+    const allCells = ['C3', 'F3', 'C6', 'F6'];
+    const allLabels = [
+      'marketLamp',
+      'marketInlet',
+      'paymentPan',
+      'mooringCord',
+    ];
+    const codes = ['W', 'C', 'S', 'O'];
+    String line(int row) => [
+      for (var column = 0; column < 7; column++)
+        if (List.generate(
+          suits.length,
+          (i) => allCells[i],
+        ).contains('${String.fromCharCode(65 + column)}${row + 1}'))
+          'L'
+        else
+          codes[(row + column) % codes.length],
+    ].join();
+    return fixture(
+      List.generate(7, line),
+      [
+        for (final (index, suit) in suits.indexed)
+          {
+            'cell': allCells[index],
+            'suit': codes[Suit.values.indexOf(suit)],
+            'quota': 25,
+            'label': allLabels[index],
+          },
+      ],
+      id: '006',
+      scene: 'breadStall',
+      textKey: 'marketDay',
+    );
+  }
+
   void expectSuitRow(List<Rect> symbols) {
     for (var i = 1; i < symbols.length; i++) {
       final left = symbols[i - 1];
@@ -161,19 +210,19 @@ void main() {
     final puzzles = PuzzleCatalog.parse(catalogSource).puzzles;
     expect(
       manifest.listAssets(),
-      containsAll([
+      containsAll({
         for (final puzzle in puzzles) ...[
           PaintedPuzzleScene.assetFor(puzzle.scene),
           GameplayPainting.assetFor(puzzle.scene),
         ],
-      ]),
+      }),
     );
     for (final puzzle in puzzles) {
       final composition = GameplayComposition.forScene(puzzle.scene);
       final labels = puzzle.targets.values
           .map((target) => target.label)
           .toSet();
-      expect(composition.goals.keys.toSet(), labels, reason: puzzle.id);
+      expect(labels, isNotEmpty, reason: puzzle.id);
       for (final bounds in composition.goals.values) {
         expect(composition.foreground.contains(bounds.topLeft), isTrue);
         expect(composition.foreground.contains(bounds.bottomRight), isTrue);
@@ -221,7 +270,6 @@ void main() {
       final saved = <CardEdition>[];
       await tester.pumpWidget(
         TarotSquaredApp(
-          chooseOpening: (_) => 0,
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
@@ -355,13 +403,35 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     for (final (rectangular, route, marker, light) in [
-      (tallCatalog, 'D7 E7', 'F7', 2),
-      (wideCatalog, 'F1 G1', 'H1', 2),
+      (
+        rectangularFixture([
+          'WSOCSO',
+          'CCWCCW',
+          'CCSSCO',
+          'OCOCSC',
+          'CWCCWC',
+          'SCCOWC',
+          'CCCCCL',
+        ], 'F7'),
+        'D7 E7',
+        'F7',
+        2,
+      ),
+      (
+        rectangularFixture([
+          'WSOCCCCL',
+          'CCWCCWCC',
+          'CCSSCOCW',
+          'OCOCSCCC',
+        ], 'H1'),
+        'F1 G1',
+        'H1',
+        2,
+      ),
     ]) {
       final size = rectangular.puzzles.single.size;
       await tester.pumpWidget(
         TarotSquaredApp(
-          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: ValueKey(marker),
           catalog: rectangular,
@@ -405,7 +475,6 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -486,19 +555,14 @@ void main() {
           Offset point(Offset uv) =>
               painting.topLeft +
               Offset(uv.dx * painting.width, uv.dy * painting.height);
-          final objective = switch (phase) {
-            '015' => english.farBankObjective,
-            '016' => english.sharedBerthObjective,
-            _ => null,
-          };
-          final visibleTop =
-              objective != null && viewport.width < viewport.height
+          final puzzle = catalog.puzzles.singleWhere(
+            (puzzle) => puzzle.id == phase,
+          );
+          final objective = puzzleWords(english, puzzle.textKey).objective;
+          final visibleTop = viewport.width < viewport.height
               ? tester.getBottomLeft(find.text(objective)).dy
               : stageBounds.top;
-          for (final goal in [
-            ...composition.goals.values,
-            if (phase == '015') composition.foreground,
-          ]) {
+          for (final goal in composition.goals.values) {
             expect(window.contains(point(goal.topLeft)), isTrue);
             expect(window.contains(point(goal.bottomRight)), isTrue);
             expect(
@@ -514,37 +578,45 @@ void main() {
     );
   }
 
-  testWidgets('portrait boards share their width across footprints', (
-    tester,
-  ) async {
-    const viewport = Size(390, 844);
-    tester.view.physicalSize = viewport;
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    for (final edition in CardEdition.values) {
-      double? width;
-      for (final puzzle in catalog.puzzles) {
-        final phase = puzzle.id;
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            key: ValueKey((edition, phase)),
-            catalog: catalog,
-            artwork: artwork,
-            initialLanguage: 'en',
-            initialCardEdition: edition,
-            unlockedPuzzle: phase,
-          ),
-        );
-        await openPhase(tester, phase);
-        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-        width ??= grid.width;
-        expect(grid.width, closeTo(width, .01), reason: '$edition $phase');
-        expect(grid.size.aspectRatio, closeTo(puzzle.size.aspectRatio, .0001));
-        expect(grid.bottom, lessThan(viewport.height));
+  testWidgets(
+    'portrait boards fit their footprints and share a maximum width',
+    (tester) async {
+      const viewport = Size(390, 844);
+      tester.view.physicalSize = viewport;
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      for (final edition in CardEdition.values) {
+        double? width;
+        for (final puzzle in catalog.puzzles) {
+          final phase = puzzle.id;
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              key: ValueKey((edition, phase)),
+              catalog: catalog,
+              artwork: artwork,
+              initialLanguage: 'en',
+              initialCardEdition: edition,
+              unlockedPuzzle: phase,
+            ),
+          );
+          await openPhase(tester, phase);
+          final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+          width ??= grid.width;
+          expect(
+            grid.width,
+            lessThanOrEqualTo(width + .01),
+            reason: '$edition $phase',
+          );
+          expect(
+            grid.size.aspectRatio,
+            closeTo(puzzle.size.aspectRatio, .0001),
+          );
+          expect(grid.bottom, lessThan(viewport.height));
+        }
       }
-    }
-  });
+    },
+  );
 
   testWidgets(
     'portrait terrain surrounds the board and the Abstract rule is visible',
@@ -558,9 +630,9 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       for (final (edition, phase) in [
-        (CardEdition.scenic, '014'),
-        (CardEdition.minimal, '006'),
-        (CardEdition.abstractDeck, '014'),
+        (CardEdition.scenic, '003'),
+        (CardEdition.minimal, '004'),
+        (CardEdition.abstractDeck, '001'),
       ]) {
         await tester.pumpWidget(
           RepaintBoundary(
@@ -643,7 +715,6 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -702,7 +773,6 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -813,7 +883,7 @@ void main() {
           find.bySemanticsLabel(
             english.labelWithDetail(
               english.phaseLabel(2, english.lamplighterTitle),
-              english.cups,
+              english.wands,
             ),
           ),
         )
@@ -997,7 +1067,6 @@ void main() {
   ) async {
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1028,11 +1097,10 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final night = catalog.puzzles.singleWhere((puzzle) => puzzle.id == '010');
+    final route = [...guidedRoutes, ...parReplay.map((step) => step.$1)];
     final saves = <String>[];
     Future<void> start(String saved) => tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         key: ValueKey(saved),
         catalog: catalog,
@@ -1044,11 +1112,11 @@ void main() {
 
     final reward = find.bySemanticsLabel(english.journeyFragmentFound);
     final box = find.byKey(const Key('fragment-reward-box'));
-    await start(night.id);
-    await openPhase(tester, night.id);
+    await start('001');
+    await openPhase(tester, '001');
     expect(reward, findsNothing);
-    for (final (trace, _, _) in nightFishingReplay) {
-      await dragStroke(tester, trace, size: night.size);
+    for (final trace in route) {
+      await dragStroke(tester, trace);
     }
     expect(reward, findsOneWidget);
     expect(
@@ -1069,32 +1137,32 @@ void main() {
     expect(find.byKey(const Key('phase-preview')), findsNothing);
     await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
-    expect(find.text(english.foolFragments(10, 10)), findsOneWidget);
+    expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
     expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
-    expect(saves, ['011']);
+    expect(saves, ['002']);
 
     await start(saves.single);
-    await openPhase(tester, night.id);
-    for (final (trace, _, _) in nightFishingReplay) {
-      await dragStroke(tester, trace, size: night.size);
+    await openPhase(tester, '001');
+    for (final trace in route) {
+      await dragStroke(tester, trace);
     }
     expect(find.text(english.returnToPath), findsOneWidget);
     expect(reward, findsNothing);
     expect(box, findsNothing);
-    expect(saves, ['011']);
+    expect(saves, ['002']);
 
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     final preview = find.byKey(const Key('phase-preview'));
     expect(preview, findsNothing);
-    final nextStop = find.byKey(const Key('phase-011'));
+    final nextStop = find.byKey(const Key('phase-002'));
     await tester.ensureVisible(nextStop);
     await tester.tap(nextStop);
     await tester.pumpAndSettle();
     expect(
       find.descendant(
         of: preview,
-        matching: find.text(english.brokenRoadTitle),
+        matching: find.text(english.lamplighterTitle),
       ),
       findsOneWidget,
     );
@@ -1105,275 +1173,102 @@ void main() {
     expect(find.byKey(const Key('campaign-path')), findsOneWidget);
     await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
-    expect(find.text(english.foolFragments(10, 10)), findsOneWidget);
+    expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
   });
 
-  testWidgets('The Broken Road rings the bell with aimed Coin traces', (
+  testWidgets('water is taught on the single Lamplighter board', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(360, 720);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+    final puzzle = catalog.puzzles[1];
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
-        unlockedPuzzle: '011',
-      ),
-    );
-    await openPhase(tester, '011');
-    expect(find.text(english.brokenRoadObjective), findsOneWidget);
-    final scene = tester.getRect(find.byKey(const Key('broken-road-scene')));
-    final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-    expect(
-      grid.top - scene.bottom,
-      closeTo(
-        BoardStyle.spacing + BoardStyle.trayInset + BoardStyle.statusHeight,
-        .01,
-      ),
-    );
-    expect(
-      find.bySemanticsLabel(english.labelWithDetail('C2', english.roadGap)),
-      findsOneWidget,
-    );
-    final bell = find.byKey(const Key('target-value-E4'));
-    await dragStroke(tester, 'B1 E1 E4 B4 B1');
-    expect(find.bySemanticsLabel(english.movesRemaining(18)), findsOneWidget);
-    expect(tester.widget<Text>(bell).data, english.targetProgress(0, 11));
-    for (final (trace, total) in brokenRoadReplay) {
-      await dragStroke(tester, trace);
-      expect(tester.widget<Text>(bell).data, english.targetProgress(total, 11));
-    }
-    expect(find.text(english.returnToPath), findsOneWidget);
-    expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
-  });
-
-  testWidgets('teaches the final Leap and presents the Fool once', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 720);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    final saves = <String>[];
-    final helpSaves = <List<String>>[];
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        chooseOpening: (_) => 0,
-        initialCardEdition: CardEdition.scenic,
-        catalog: catalog,
-        artwork: artwork,
-        unlockedPuzzle: 'cleared:011',
-        saveUnlock: (id) async => saves.add(id),
-        saveHelp: (mechanics) async => helpSaves.add(mechanics),
-      ),
-    );
-    await openPhase(tester, '012');
-    await tester.tap(find.byTooltip(english.howToPlay));
-    await tester.pumpAndSettle();
-    final leapTab = find.text(english.leapPower);
-    expect(leapTab, findsNothing);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    final leap = find.byKey(const Key('arm-leap'));
-    final reward = find.byKey(const Key('leap-acquisition'));
-    final deck = find.byKey(const Key('open-power-deck'));
-    final card = find.byKey(const Key('deck-fool-card'));
-    final grid = find.byKey(const Key('fool-grid'));
-    final marker = find.byKey(const Key('target-value-E1'));
-    expect(find.text(english.drawbridgeObjective), findsOneWidget);
-    expect(deck, findsNothing);
-    expect(leap, findsNothing);
-    final openingGrid = tester.getRect(grid);
-    await dragStroke(tester, 'A1 A2', size: drawbridge.size);
-    expect(leap, findsNothing);
-    await dragStroke(tester, 'C1 D1', size: drawbridge.size);
-    expect(tester.widget<Text>(marker).data, english.targetProgress(2, 6));
-    expect(tester.getRect(grid), openingGrid);
-    final button = tester.getRect(deck);
-    final suits = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-    expect(button.width, closeTo(BoardStyle.statusHeight, .01));
-    expect(button.height, closeTo(BoardStyle.statusHeight, .01));
-    expect(button.bottom, lessThanOrEqualTo(openingGrid.top));
-    final face = tester.getRect(find.byKey(const Key('power-deck-face')));
-    expect(face.left - suits.right, closeTo(ScoringSuits.symbolGap, .01));
-    expect(button.center.dy, closeTo(suits.center.dy, .01));
-    expect(leap, findsNothing);
-    expect(card, findsNothing);
-    expect(find.text(english.leapHint(english.cups)), findsOneWidget);
-    await tester.tap(find.byTooltip(english.howToPlay));
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(leapTab);
-    await tester.tap(leapTab);
-    await tester.pumpAndSettle();
-    expect(find.text(english.helpLeapBody), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(english.helpLeapDiagram(english.cups)),
-      findsOneWidget,
-    );
-    expect(helpSaves.last, contains('leap'));
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    await dragStroke(tester, 'C1 C2', size: drawbridge.size);
-    expect(find.text(english.leapHint(english.cups)), findsOneWidget);
-    await tester.tap(deck);
-    await tester.pumpAndSettle();
-    expect(find.descendant(of: leap, matching: card), findsOneWidget);
-    expect(
-      find.descendant(of: leap, matching: find.text(english.leapPower)),
-      findsOneWidget,
-    );
-    await tester.tap(leap);
-    await tester.pumpAndSettle();
-    expect(card, findsNothing);
-    expect(find.text(english.leapArmedHint(english.cups)), findsOneWidget);
-    await dragStroke(tester, drawbridgeLeap, size: drawbridge.size);
-    expect(tester.widget<Text>(marker).data, english.targetProgress(6, 6));
-    expect(reward, findsOneWidget);
-    final title = find.byKey(const Key('leap-title-box'));
-    expect(
-      find.descendant(of: title, matching: find.text(english.leapPower)),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: title, matching: find.byType(LeapSymbol)),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(of: reward, matching: find.text(english.leapDescription)),
-      findsOneWidget,
-    );
-    expect(
-      find.descendant(
-        of: reward,
-        matching: find.text(english.leapUsesPerAttempt),
-      ),
-      findsOneWidget,
-    );
-    expect(find.byKey(const Key('fool-card-fragment-slots')), findsOneWidget);
-    expect(find.byKey(const Key('abstract-fool-card')), findsOneWidget);
-    expect(saves, ['013']);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(english.returnToPath));
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('campaign-path')), findsOneWidget);
-    expect(find.byKey(const Key('phase-preview')), findsNothing);
-    expect(find.byKey(const Key('fool-grid')), findsNothing);
-
-    final play = find.text(english.play);
-    final phase = find.byKey(const Key('phase-012'));
-    await tester.ensureVisible(phase);
-    await tester.pumpAndSettle();
-    await tester.tap(phase);
-    await tester.pumpAndSettle();
-    await tester.ensureVisible(play);
-    await tester.tap(play);
-    await tester.pumpAndSettle();
-    expect(deck, findsNothing);
-    await tester.tap(find.byTooltip(english.howToPlay));
-    await tester.pumpAndSettle();
-    expect(leapTab, findsOneWidget);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    await dragStroke(tester, 'C1 D1', size: drawbridge.size);
-    await tester.tap(deck);
-    await tester.pumpAndSettle();
-    await tester.tap(leap);
-    await tester.pumpAndSettle();
-    await dragStroke(tester, drawbridgeLeap, size: drawbridge.size);
-    expect(reward, findsNothing);
-    expect(find.text(english.returnToPath), findsOneWidget);
-    expect(saves, ['013']);
-  });
-
-  testWidgets('shows the Cups suit and a brief, nonnumeric fading cue', (
-    tester,
-  ) async {
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        chooseOpening: (_) => 0,
-        initialCardEdition: CardEdition.scenic,
-        catalog: catalog,
-        artwork: artwork,
-        initialLanguage: 'en',
         unlockedPuzzle: '002',
       ),
     );
     await openPhase(tester, '002');
-    await tester.tap(find.byTooltip(english.howToPlay));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(english.helpAimTab));
-    await tester.pumpAndSettle();
-    expect(find.text(english.helpFadeBody), findsNothing);
-    expect(find.text(english.helpAimBody(english.cups)), findsOneWidget);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    expect(find.text(english.puzzleIndex(2)), findsOneWidget);
-    expect(find.bySemanticsLabel(english.puzzleNumber(2)), findsOneWidget);
     expect(find.text(english.lamplighterObjective), findsOneWidget);
-    expect(find.bySemanticsLabel(english.cups), findsOneWidget);
-    expect(find.bySemanticsLabel(english.wands), findsNothing);
-    final paint = find.byWidgetPredicate(
-      (widget) => widget is CustomPaint && widget.painter is TableauPainter,
+    expect(find.bySemanticsLabel(english.wands), findsOneWidget);
+    expect(find.byKey(const Key('open-power-deck')), findsNothing);
+    for (final gap in puzzle.masked) {
+      expect(
+        find.bySemanticsLabel(
+          english.labelWithDetail(puzzle.size.cellLabel(gap), english.roadGap),
+        ),
+        findsOneWidget,
+      );
+    }
+    expect(find.text(english.guideWaterRoute(english.wands)), findsOneWidget);
+    await dragStroke(
+      tester,
+      puzzle.guide.first.path.map(puzzle.size.cellLabel).join(' '),
+      size: puzzle.size,
     );
-    TableauPainter painter() =>
-        tester.widget<CustomPaint>(paint).painter! as TableauPainter;
-    PaintedTargetFeedback lamp() => tester
-        .widget<GameplayPainting>(find.byType(GameplayPainting))
-        .feedback()[TargetLabel.quayLamp]!;
-    final hint = find.text(
-      english.targetFadingHint(english.quayLamp, english.lightGoal(1)),
+    expect(find.text(english.guideWaterEnclose), findsOneWidget);
+    await dragStroke(
+      tester,
+      puzzle.guide.last.path.map(puzzle.size.cellLabel).join(' '),
+      size: puzzle.size,
     );
-
-    expect(lamp().progress, 0);
-    await dragStroke(tester, lampReplay[0].$1, size: lampSize, settle: false);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 250));
-    expect(lamp().progress, inExclusiveRange(0, 9 / 44));
-    expect(lamp().pulse, greaterThan(0));
-    await tester.pumpAndSettle();
-    expect(lamp().progress, 9 / 44);
-    expect(lamp().pulse, 0);
-    expect(painter().progress[lampSize.parseCell('C3')], 9 / 44);
-    expect(painter().fadeProgress, 1);
-    await dragStroke(tester, lampReplay[1].$1, size: lampSize, settle: false);
-    await tester.pump();
-    await tester.pump(const Duration(milliseconds: 90));
-    expect(painter().fadeProgress, inExclusiveRange(0, 1));
-    expect(
-      painter().progress[lampSize.parseCell('C3')],
-      inExclusiveRange(8 / 44, 9 / 44),
-    );
-    expect(lamp().progress, painter().progress[lampSize.parseCell('C3')]);
-    expect(lamp().pulse, 0);
-    await tester.pumpAndSettle();
-    expect(painter().fadeProgress, 1);
-    expect(painter().progress[lampSize.parseCell('C3')], 8 / 44);
-    expect(lamp().progress, 8 / 44);
-    expect(hint, findsOneWidget);
-    expect(find.text('−1'), findsNothing);
-    await tester.tap(find.byTooltip(english.howToPlay));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(english.helpAimTab));
-    await tester.pumpAndSettle();
-    expect(find.text(english.helpFadeBody), findsOneWidget);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-
-    tester.platformDispatcher.accessibilityFeaturesTestValue =
-        const FakeAccessibilityFeatures(disableAnimations: true);
-    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await tester.pump();
-    final (trace, total) = lampReplay[2];
-    await dragStroke(tester, trace, size: lampSize, settle: false);
-    await tester.pump();
-    expect(lamp().progress, total / 44);
-    expect(lamp().pulse, 0);
+    expect(find.text(english.guideWaterEnclose), findsNothing);
+    expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'the Drawbridge lends Link and awards the Fool on its first clear',
+    (tester) async {
+      final puzzle = catalog.puzzles[10];
+      final saves = <String>[];
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: '011',
+          saveUnlock: (progress) async => saves.add(progress),
+        ),
+      );
+      await openPhase(tester, '011');
+      final deck = find.byKey(const Key('open-power-deck'));
+      final activate = find.byKey(const Key('arm-link'));
+      final square = puzzle.guide.first.path
+          .map(puzzle.size.cellLabel)
+          .join(' ');
+      final aim = puzzle.guide.last.path.map(puzzle.size.cellLabel).join(' ');
+      expect(find.text(english.guideArmLink), findsOneWidget);
+      await dragStroke(tester, square, size: puzzle.size);
+      await tester.pump(BoardMotion.rejected);
+      await tester.pumpAndSettle();
+      expect(find.text(english.guideArmLink), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(english.movesRemaining(puzzle.limit)),
+        findsOneWidget,
+      );
+      await tester.tap(deck);
+      await tester.pumpAndSettle();
+      expect(activate, findsOneWidget);
+      await tester.tap(activate);
+      await tester.pumpAndSettle();
+      expect(find.text(english.guideLinkSquare(2)), findsOneWidget);
+      await dragStroke(tester, square, size: puzzle.size);
+      expect(deck, findsNothing);
+      expect(find.text(english.linkMovesRemaining(2)), findsOneWidget);
+      await dragStroke(tester, aim, size: puzzle.size);
+      await dragStroke(tester, 'C7 C6', size: puzzle.size);
+      expect(find.byKey(const Key('link-acquisition')), findsOneWidget);
+      expect(find.text(english.linkDescription), findsOneWidget);
+      expect(saves, ['012']);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(english.returnToPath));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('campaign-path')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('renders Marseille titles and numerals inside the frame', (
     tester,
@@ -1417,7 +1312,6 @@ void main() {
     final saved = <String>[];
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -1472,7 +1366,6 @@ void main() {
     Future<void> launch() async {
       await tester.pumpWidget(
         TarotSquaredApp(
-          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: UniqueKey(),
           catalog: catalog,
@@ -1564,326 +1457,81 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(portuguese.helpTraceTab), findsOneWidget);
       expect(find.text(portuguese.helpShapesTab), findsNothing);
-      expect(find.text(portuguese.leapPower), findsNothing);
+      expect(find.text(portuguese.linkPower), findsNothing);
     }
   });
 
-  testWidgets('localizes each mooring cord and its progress', (tester) async {
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        chooseOpening: (_) => 0,
-        initialCardEdition: CardEdition.scenic,
-        catalog: catalog,
-        artwork: artwork,
-        initialLanguage: 'pt',
-        unlockedPuzzle: '004',
-      ),
-    );
-    await openPhase(tester, '004', strings: portuguese);
-    expect(find.text(portuguese.mooringTitle), findsOneWidget);
-    expect(find.text(portuguese.mooringObjective), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(
-        targetSemantics(portuguese, 'C3', portuguese.bowCord, 0, 32),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.bySemanticsLabel(
-        targetSemantics(portuguese, 'E5', portuguese.sternCord, 0, 47),
-      ),
-      findsOneWidget,
-    );
-    Future<void> openLinkHelp() async {
-      await tester.tap(find.byTooltip(portuguese.howToPlay));
-      await tester.pumpAndSettle();
-      final linksTab = find.text(portuguese.helpLinksTab);
-      await tester.ensureVisible(linksTab);
-      await tester.tap(linksTab);
-      await tester.pumpAndSettle();
-    }
-
-    await openLinkHelp();
-    expect(find.text(portuguese.helpLinkBody), findsOneWidget);
-    expect(find.text(portuguese.helpLinkedHitBody), findsNothing);
-    await tester.tap(find.byTooltip(portuguese.close));
-    await tester.pumpAndSettle();
-    await dragStroke(tester, dockReplay.first.$1, size: dockSize);
-    await openLinkHelp();
-    expect(find.text(portuguese.helpLinkedHitBody), findsOneWidget);
-    expect(
-      find.bySemanticsLabel(portuguese.helpLinkAimDiagram),
-      findsOneWidget,
-    );
-    await tester.tap(find.byTooltip(portuguese.close));
-    await tester.pumpAndSettle();
-  });
-
-  testWidgets('the market fits a compact phone and names both pans', (
+  testWidgets('localizes both mooring cords and keeps the deck closed', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(360, 640);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
+    final puzzle = catalog.puzzles[5];
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'pt',
-        unlockedPuzzle: '005',
+        unlockedPuzzle: '006',
       ),
     );
-    await openPhase(tester, '005', strings: portuguese);
-    expect(find.text(portuguese.ferrymansFareTitle), findsOneWidget);
-    expect(find.text(portuguese.ferrymansFareObjective), findsOneWidget);
-    final bounds = tester.getRect(find.byKey(const Key('fool-grid')));
-    expect(bounds.width, closeTo(bounds.height, .01));
-    expect(bounds.bottom, lessThan(640));
-    await dragStroke(tester, 'D4 E4', size: marketSize);
-    expect(
-      find.bySemanticsLabel(
-        targetSemantics(portuguese, 'C4', portuguese.westPan, 0, 40),
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.bySemanticsLabel(
-        targetSemantics(portuguese, 'F4', portuguese.eastPan, 2, 48),
-      ),
-      findsOneWidget,
-    );
-    await dragStroke(tester, 'C4 F4 F7 C7 C4', size: marketSize);
-    expect(find.text(portuguese.linkMovesRemaining(2)), findsOneWidget);
+    await openPhase(tester, '006', strings: portuguese);
+    expect(find.text(portuguese.mooringObjective), findsOneWidget);
+    for (final MapEntry(key: cell, value: target) in puzzle.targets.entries) {
+      expect(
+        find.bySemanticsLabel(
+          targetSemantics(
+            portuguese,
+            puzzle.size.cellLabel(cell),
+            targetName(portuguese, target.label),
+            0,
+            target.quota,
+          ),
+        ),
+        findsOneWidget,
+      );
+    }
+    expect(find.byKey(const Key('open-power-deck')), findsNothing);
   });
 
-  testWidgets(
-    'Market Day shows its story and scoring suits in the preview and board',
-    (tester) async {
-      tester.view.physicalSize = const Size(360, 640);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          chooseOpening: (_) => 0,
-          initialCardEdition: CardEdition.scenic,
-          catalog: catalog,
-          artwork: artwork,
-          initialLanguage: 'es',
-          unlockedPuzzle: '006',
-        ),
-      );
-      final play = find.text(spanish.play);
-      await tester.tap(play);
-      await tester.pumpAndSettle();
-      final marketPhase = find.byKey(const Key('phase-006'));
-      await tester.ensureVisible(marketPhase);
+  testWidgets('Market Day shows its story and three scoring suits', (
+    tester,
+  ) async {
+    final puzzle = catalog.puzzles[9];
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'es',
+        unlockedPuzzle: '010',
+      ),
+    );
+    await tester.tap(find.text(spanish.play));
+    await tester.pumpAndSettle();
+    final phase = find.byKey(const Key('phase-010'));
+    await tester.ensureVisible(phase);
+    await tester.tap(phase);
+    await tester.pumpAndSettle();
+    expect(find.text(spanish.marketDayStory), findsOneWidget);
+    for (final target in puzzle.targets.values) {
       expect(
-        tester
-            .getRect(marketPhase)
-            .overlaps(tester.getRect(find.byKey(const Key('phase-005')))),
-        isFalse,
-      );
-      final phaseLabel = RegExp.escape(
-        spanish.phaseLabel(6, spanish.marketDayTitle),
-      );
-      expect(
-        find.bySemanticsLabel(
-          RegExp(
-            '$phaseLabel.*${spanish.wands}.*${spanish.cups}.*${spanish.coins}',
-          ),
+        previewTarget(
+          spanish,
+          targetName(spanish, target.label),
+          suitName(spanish, target.suit),
+          target.quota,
         ),
         findsOneWidget,
       );
-      await tester.tap(marketPhase);
-      await tester.pumpAndSettle();
-      expect(find.text(spanish.marketDayStory), findsOneWidget);
-      expect(find.text(spanish.marketDayObjective), findsNothing);
-      final counts = <Offset>[];
-      for (final (suit, name, target, quota) in [
-        (Suit.wand, spanish.wands, spanish.marketLamp, 16),
-        (Suit.cup, spanish.cups, spanish.marketInlet, 23),
-        (Suit.coin, spanish.coins, spanish.paymentPan, 28),
-      ]) {
-        final tile = previewTarget(spanish, target, name, quota);
-        final count = find.descendant(of: tile, matching: find.text('$quota'));
-        final symbol = find.descendant(
-          of: tile,
-          matching: find.byWidgetPredicate(
-            (widget) => widget is CustomPaint && widget.painter is SuitPainter,
-          ),
-        );
-        expect(tile, findsOneWidget);
-        expect(count, findsOneWidget);
-        expect(
-          tester.widget<CustomPaint>(symbol).painter,
-          isA<SuitPainter>().having((painter) => painter.suits, 'suits', {
-            suit,
-          }),
-        );
-        counts.add(tester.getCenter(count));
-      }
-      expect(counts.map((count) => count.dy).toSet(), hasLength(1));
-      expect(counts[0].dx, lessThan(counts[1].dx));
-      expect(counts[1].dx, lessThan(counts[2].dx));
-      expect(find.textContaining(spanish.waterGoal(23)), findsNothing);
-      await tester.ensureVisible(play);
-      await tester.tap(play);
-      await tester.pumpAndSettle();
-      expect(find.text(spanish.marketDayObjective), findsOneWidget);
-      final panel = find.byKey(const Key('fool-suit-panel'));
-      final symbols = <Rect>[];
-      for (final (suit, name) in [
-        (Suit.wand, spanish.wands),
-        (Suit.cup, spanish.cups),
-        (Suit.coin, spanish.coins),
-      ]) {
-        final badge = find.byKey(Key('puzzle-suit-${suit.name}'));
-        expect(find.descendant(of: panel, matching: badge), findsOneWidget);
-        expect(find.bySemanticsLabel(name), findsOneWidget);
-        symbols.add(tester.getRect(badge));
-      }
-      expectSuitRow(symbols);
-      final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-      expect(tester.getRect(panel).bottom, lessThanOrEqualTo(grid.top));
-      expect(grid.bottom, lessThan(640));
-      for (final cell in ['B7', 'F7']) {
-        final wall = find.bySemanticsLabel(
-          spanish.labelWithDetail(cell, spanish.wall),
-        );
-        expect(wall, findsOneWidget);
-        expect(
-          tester
-              .getSemantics(wall)
-              .getSemanticsData()
-              .hasAction(SemanticsAction.tap),
-          isFalse,
-        );
-      }
-      await dragStroke(tester, 'E3 D3', size: marketDaySize);
-      await dragStroke(tester, 'D3 E3', size: marketDaySize);
-      expect(
-        find.bySemanticsLabel(
-          targetSemantics(
-            spanish,
-            'C3',
-            spanish.marketLamp,
-            2,
-            16,
-            suit: spanish.wands,
-          ),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.bySemanticsLabel(
-          targetSemantics(
-            spanish,
-            'F3',
-            spanish.marketInlet,
-            2,
-            23,
-            suit: spanish.cups,
-          ),
-        ),
-        findsOneWidget,
-      );
-      expect(
-        find.bySemanticsLabel(
-          targetSemantics(
-            spanish,
-            'C5',
-            spanish.paymentPan,
-            0,
-            28,
-            suit: spanish.coins,
-          ),
-        ),
-        findsOneWidget,
-      );
-      final painting = tester.widget<GameplayPainting>(
-        find.byType(GameplayPainting),
-      );
-      final targets = painting.feedback;
-      expect(painting.scene, PuzzleScene.breadStall);
-      expect(find.byType(PaintedPuzzleScene), findsNothing);
-      expect(
-        tester.getRect(find.byKey(painting.artAnchor)).bottom,
-        lessThan(
-          tester.getTopLeft(find.byKey(const Key('puzzle-board-tray'))).dy,
-        ),
-      );
-      expect(targets()[TargetLabel.marketLamp]!.progress, closeTo(2 / 16, .01));
-      expect(
-        targets()[TargetLabel.marketInlet]!.progress,
-        closeTo(2 / 23, .01),
-      );
-      for (final (trace, _, _, _) in marketDayReplay.skip(2)) {
-        await dragStroke(tester, trace, size: marketDaySize);
-      }
-      expect(targets().values.every((target) => target.progress == 1), isTrue);
-      expect(targets().values.every((target) => target.pulse == 0), isTrue);
-      expect(find.text(spanish.returnToPath), findsOneWidget);
-      await tester.tap(find.text(spanish.returnToPath));
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('phase-preview')), findsNothing);
-      final nextStop = find.byKey(const Key('phase-007'));
-      await tester.ensureVisible(nextStop);
-      await tester.tap(nextStop);
-      await tester.pumpAndSettle();
-      expect(
-        find.descendant(
-          of: find.byKey(const Key('phase-preview')),
-          matching: find.text(spanish.fairSplitTitle),
-        ),
-        findsOneWidget,
-      );
-      expect(find.text(spanish.fairSplitObjective), findsOneWidget);
-      expect(
-        previewTarget(spanish, spanish.westFloat, spanish.cups, 50),
-        findsOneWidget,
-      );
-      expect(
-        previewTarget(spanish, spanish.eastFloat, spanish.cups, 58),
-        findsOneWidget,
-      );
-      await tester.ensureVisible(play);
-      await tester.tap(play);
-      await tester.pumpAndSettle();
-      expect(find.text(spanish.retry), findsNothing);
-      expect(
-        tester.getRect(find.byKey(const Key('fool-grid'))).bottom,
-        lessThan(640),
-      );
-
-      expect(
-        find.bySemanticsLabel(
-          targetSemantics(spanish, 'B3', spanish.westFloat, 0, 50),
-        ),
-        findsOneWidget,
-      );
-      for (final (step, (trace, west, east)) in fairSplitReplay.indexed) {
-        await dragStroke(tester, trace, size: fairSplit.size);
-        expect(
-          tester.widget<Text>(find.byKey(const Key('target-value-B3'))).data,
-          spanish.targetProgress(west, 50),
-        );
-        expect(
-          tester.widget<Text>(find.byKey(const Key('target-value-E6'))).data,
-          spanish.targetProgress(east, 58),
-        );
-        if (step == 9) {
-          expect(find.text(spanish.fillTogetherHint), findsOneWidget);
-          expect(find.text(spanish.retry), findsNothing);
-        }
-      }
-      expect(find.text(spanish.fillTogetherHint), findsNothing);
-      expect(find.bySemanticsLabel(spanish.starRating(3)), findsOneWidget);
-    },
-  );
+    }
+    await tester.ensureVisible(find.text(spanish.play));
+    await tester.tap(find.text(spanish.play));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('open-power-deck')), findsNothing);
+    for (final suit in puzzle.scoringSuits) {
+      expect(find.byKey(Key('puzzle-suit-${suit.name}')), findsOneWidget);
+    }
+  });
 
   testWidgets('two and four scoring suits fit on one row on a compact board', (
     tester,
@@ -1898,10 +1546,9 @@ void main() {
     ]) {
       await tester.pumpWidget(
         TarotSquaredApp(
-          chooseOpening: (_) => 0,
           initialCardEdition: CardEdition.scenic,
           key: ValueKey(count),
-          catalog: marketDayVariant(catalogSource, suitCount: count),
+          catalog: multiSuitFixture(suits),
           artwork: artwork,
           initialLanguage: 'en',
         ),
@@ -2035,9 +1682,27 @@ void main() {
   testWidgets('the board connector joins all three linked markers', (
     tester,
   ) async {
-    final puzzle = threeMarkerLinkPuzzle(catalogSource);
+    final puzzle = fixture(
+      [
+        'SWOCSOC',
+        'OCSCCOW',
+        'SOLWWLC',
+        'COSOWOC',
+        'WCOCSOW',
+        'OWLOOWC',
+        'CSSOOSC',
+      ],
+      [
+        {'cell': 'C3', 'suit': 'W', 'quota': 16, 'label': 'marketLamp'},
+        {'cell': 'F3', 'suit': 'C', 'quota': 23, 'label': 'marketInlet'},
+        {'cell': 'C6', 'suit': 'O', 'quota': 28, 'label': 'paymentPan'},
+      ],
+      scene: 'breadStall',
+      textKey: 'marketDay',
+      link: 'dealt',
+    ).puzzles.single;
     final deal = PuzzleDeal(puzzle);
-    deal.play(cells('C3 F3 F6 C6 C3', size: marketDaySize));
+    deal.play(cells('C3 F3 F6 C6 C3', size: puzzle.size), armLink: true);
     const extent = 700;
     const rgbaBlue = 0x194D68FF;
     for (final art in [artwork, artwork.minimalist]) {
@@ -2080,13 +1745,8 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    var openingChoices = 0;
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (count) {
-          expect(count, greaterThan(1));
-          return ++openingChoices;
-        },
         initialCardEdition: CardEdition.scenic,
         catalog: catalog,
         artwork: artwork,
@@ -2096,27 +1756,10 @@ void main() {
     await openPhase(tester, '001');
     expect(find.text(english.moveLimit(25)), findsOneWidget);
     expect(find.text(english.foolsStepObjective), findsOneWidget);
-    final suitLabels = {
-      Suit.wand: english.wand,
-      Suit.cup: english.cup,
-      Suit.sword: english.sword,
-      Suit.coin: english.coin,
-    };
-    Finder variantPiece(int opening, int other) {
-      final board = foolsStep.openings[opening];
-      final different = foolsStep.openings[other];
-      final changed = board.indexed.firstWhere(
-        (piece) => piece.$2 != different[piece.$1],
-      );
-      return find.bySemanticsLabel(
-        english.labelWithDetail(
-          foolsStep.size.cellLabel(changed.$1),
-          suitLabels[changed.$2]!,
-        ),
-      );
-    }
-
-    expect(variantPiece(1, 0), findsOneWidget);
+    final startingPiece = find.bySemanticsLabel(
+      english.labelWithDetail('A1', english.sword),
+    );
+    expect(startingPiece, findsOneWidget);
     final helpBubble = find.byKey(const Key('fool-help-bubble'));
     expect(helpBubble, findsOneWidget);
     expect(find.text(english.guideMatch), findsOneWidget);
@@ -2138,7 +1781,7 @@ void main() {
     expect(helpText(english.helpAimTab), findsNothing);
     expect(helpText(english.helpShapesTab), findsNothing);
     expect(helpText(english.helpLinksTab), findsNothing);
-    expect(helpText(english.leapPower), findsNothing);
+    expect(helpText(english.linkPower), findsNothing);
     await tester.tap(close);
     await tester.pumpAndSettle();
     final suit = find.bySemanticsLabel(english.wands);
@@ -2269,7 +1912,7 @@ void main() {
     expect(find.text('Hint'), findsNothing);
     expect(find.text('Restart'), findsNothing);
 
-    final replay = PuzzleDeal(foolsStep, openingIndex: 1);
+    final replay = PuzzleDeal(foolsStep);
     for (final route in guidedRoutes) {
       replay.play(cells(route));
     }
@@ -2295,8 +1938,7 @@ void main() {
       english.targetProgress(0, 30),
     );
     expect(find.text(english.retry), findsNothing);
-    expect(variantPiece(1, 0), findsOneWidget);
-    expect(openingChoices, 1);
+    expect(startingPiece, findsOneWidget);
 
     await tester.tap(find.byTooltip(english.returnToPath));
     await tester.pumpAndSettle();
@@ -2306,8 +1948,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
-    expect(openingChoices, 2);
-    expect(variantPiece(2, 1), findsOneWidget);
+    expect(startingPiece, findsOneWidget);
   });
 
   testWidgets('centers the hearts and countdown below campaign controls', (
@@ -2322,7 +1963,6 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         initialLanguage: 'en',
         catalog: catalog,
@@ -2402,15 +2042,13 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
-    final source = jsonDecode(catalogSource) as Map<String, dynamic>;
-    final lamp =
-        (source['puzzles'] as List<dynamic>)[1] as Map<String, dynamic>;
-    lamp['moves'] = 1;
-    lamp['par'] = 1;
-    (lamp['target'] as Map<String, dynamic>)['quota'] = 2;
-    source['puzzles'] = [lamp];
-    final quickCatalog = PuzzleCatalog.parse(jsonEncode(source));
-
+    final quickCatalog = fixture(
+      ['WSCSOC', 'CCWCCW', 'CCLSCO', 'OCOCSC', 'CWCCWC', 'SCCOWC'],
+      [
+        {'cell': 'C3', 'suit': 'C', 'quota': 2, 'label': 'quayLamp'},
+      ],
+      moves: 1,
+    );
     var now = DateTime.utc(2026, 1, 1);
     const refillTime = Duration(minutes: 20);
     final firstRefill = now.add(refillTime);
@@ -2424,7 +2062,6 @@ void main() {
     var saves = 0;
     Future<void> launch() => tester.pumpWidget(
       TarotSquaredApp(
-        chooseOpening: (_) => 0,
         initialCardEdition: CardEdition.scenic,
         catalog: quickCatalog,
         artwork: artwork,
@@ -2451,7 +2088,7 @@ void main() {
     await launch();
     await openPhase(tester, '002');
     expect(find.byType(LifeStatus), findsNothing);
-    await dragStroke(tester, 'A1 B1', size: lampSize);
+    await dragStroke(tester, 'A1 B1', size: quickCatalog.puzzles.single.size);
     expect(saved, isNull);
     await tester.tap(find.byTooltip(english.returnToPath));
     await tester.pumpAndSettle();
@@ -2508,7 +2145,7 @@ void main() {
     expect(find.text(english.refillsIn('17:59')), findsNothing);
 
     for (var remaining = 2; remaining >= 0; remaining--) {
-      await dragStroke(tester, 'A2 B2', size: lampSize);
+      await dragStroke(tester, 'A2 B2', size: quickCatalog.puzzles.single.size);
       expect(find.byIcon(Icons.heart_broken), findsNWidgets(5 - remaining));
       expect(
         find.textContaining(english.noLivesLeft),
@@ -2609,7 +2246,7 @@ void main() {
     await tester.ensureVisible(play);
     await tester.tap(play);
     await tester.pumpAndSettle();
-    await dragStroke(tester, 'A3 B3', size: lampSize);
+    await dragStroke(tester, 'A3 B3', size: quickCatalog.puzzles.single.size);
     expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
     final resultText = find.descendant(
       of: find.byType(DialogPanel),

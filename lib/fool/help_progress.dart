@@ -14,7 +14,6 @@ enum HelpMechanic {
   wildCorners,
   links,
   linkedAim,
-  leap,
   fading,
   together,
   directional;
@@ -26,12 +25,15 @@ enum HelpMechanic {
     GuideCue.enclose => const {areaScoring},
     GuideCue.aim => const {aim},
     GuideCue.wildcard => const {wildCorners},
+    GuideCue.waterRoute => const {blockers, aim},
+    GuideCue.waterEnclose => const {blockers, rectangle, areaScoring},
     GuideCue.linkSquare => const {links},
     GuideCue.linkedAim => const {linkedAim},
   };
 
   static Set<HelpMechanic> visibleOn(PuzzleDefinition puzzle) => {
     if (puzzle.masked.isNotEmpty) blockers,
+    if (puzzle.linkHand != null) links,
     if (puzzle.fillTogether) together,
     if (puzzle.targets.values.any((target) => target.aimDirection != null))
       directional,
@@ -44,10 +46,7 @@ class HelpProgress {
     required int clearedCount,
     List<String> saved = const [],
     this.save,
-  }) : leapLesson = catalog.puzzles
-           .where((puzzle) => puzzle.leapFinish != null)
-           .firstOrNull,
-       _revealed = {
+  }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
            if (saved.contains(mechanic.name)) mechanic,
          for (final puzzle in catalog.puzzles.take(clearedCount)) ...{
@@ -55,11 +54,16 @@ class HelpProgress {
            ...HelpMechanic.visibleOn(puzzle),
            for (final lesson in puzzle.guide)
              ...HelpMechanic.forCue(lesson.cue),
-           if (puzzle.leapFinish != null) HelpMechanic.leap,
          },
-       };
+       } {
+    final firstLink = catalog.puzzles.indexWhere(
+      (puzzle) => puzzle.linkHand != null,
+    );
+    if (firstLink < 0 || clearedCount < firstLink) {
+      _revealed.removeAll({HelpMechanic.links, HelpMechanic.linkedAim});
+    }
+  }
 
-  final PuzzleDefinition? leapLesson;
   final Future<void> Function(List<String>)? save;
   final Set<HelpMechanic> _revealed;
   Future<void> _pendingSave = Future.value();

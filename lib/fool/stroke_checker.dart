@@ -8,7 +8,6 @@ class Stroke {
     this.cleared,
     this.gains, {
     this.isRectangle = false,
-    this.skippedCell,
     this.linkedTargets = const {},
   });
 
@@ -18,17 +17,6 @@ class Stroke {
   final Map<int, int> gains;
   int get totalGain => gains.values.fold(0, (total, value) => total + value);
   final bool isRectangle;
-  final int? skippedCell;
-
-  Stroke withGains(Map<int, int> next) => Stroke(
-    suit,
-    path,
-    cleared,
-    Map.unmodifiable(next),
-    isRectangle: isRectangle,
-    skippedCell: skippedCell,
-    linkedTargets: linkedTargets,
-  );
   final Set<int> linkedTargets;
 }
 
@@ -50,8 +38,7 @@ class StrokeChecker {
     List<int> path, {
     TargetLink? link,
     Map<int, int> aimableMarkers = const {},
-    bool leap = false,
-    int? leapOver,
+    bool armLink = false,
   }) {
     if (path.length < 2 ||
         path.any((cell) => cell < 0 || cell >= _size.cellCount)) {
@@ -59,23 +46,15 @@ class StrokeChecker {
     }
     if (path.first == path.last) {
       final corners = _size.rectangleCorners(path);
-      return corners == null ? null : _rectangle(board, corners);
+      return corners == null ? null : _rectangle(board, corners, armLink);
     }
     final suit = board[path.first];
     if (suit == null || path.toSet().length != path.length) return null;
-    int? skipped;
     for (var i = 1; i < path.length; i++) {
-      if (board[path[i]] != suit) return null;
-      if (_size.neighbours(path[i - 1]).contains(path[i])) continue;
-      final gap = _size.jumpOver(path[i - 1], path[i]);
-      if (!leap ||
-          gap == null ||
-          (leapOver != null && gap != leapOver) ||
-          skipped != null ||
-          path.contains(gap)) {
+      if (board[path[i]] != suit ||
+          !_size.neighbours(path[i - 1]).contains(path[i])) {
         return null;
       }
-      skipped = gap;
     }
     final aim = _size.aimOf(path);
     final target =
@@ -91,7 +70,6 @@ class StrokeChecker {
       List.unmodifiable(path),
       path.toSet(),
       Map.unmodifiable({for (final cell in targets) cell: path.length}),
-      skippedCell: skipped,
     );
   }
 
@@ -119,7 +97,7 @@ class StrokeChecker {
     return match;
   }
 
-  Stroke? _rectangle(List<Suit?> board, List<int> corners) {
+  Stroke? _rectangle(List<Suit?> board, List<int> corners, bool armLink) {
     if (!_outlineIsOpen(corners)) return null;
     final cornerSuit = matchingCorners(board, corners);
     if (cornerSuit == null) return null;
@@ -142,10 +120,11 @@ class StrokeChecker {
     };
     final a = corners[0];
     final b = corners[2];
-    final square =
+    final linksCorners =
+        armLink &&
         (_size.columnOf(a) - _size.columnOf(b)).abs() ==
-        (_size.rowOf(a) - _size.rowOf(b)).abs();
-    final linkedTargets = square
+            (_size.rowOf(a) - _size.rowOf(b)).abs();
+    final linkedTargets = linksCorners
         ? corners.where(puzzle.hasFixedTarget).toSet()
         : const <int>{};
     return Stroke(
