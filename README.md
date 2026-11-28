@@ -1,6 +1,6 @@
 # Tarot Squared
 
-A portrait-only tarot puzzle game for iOS and Android. The Flutter app lives at the repository root alongside the [mechanics reference](docs/mechanics.md), [product requirements](docs/product-requirements.md), [campaign plan](docs/campaign-001-220.md) and [deck artwork](deck/).
+A portrait-only tarot puzzle game for iOS and Android. The Flutter app lives at the repository root alongside the [mechanics reference](docs/mechanics.md), [product requirements](docs/product-requirements.md), [campaign plan](docs/campaign-001-220.md) and [deck artwork](assets/decks/).
 
 The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
@@ -29,6 +29,8 @@ Edit [the puzzle catalog](assets/puzzles/fool.json). Entries appear in campaign 
 - Add an optional `guide` with a cue of `match`, `square`, `rectangle`, `diamond`, `enclose`, `aim`, `merge`, `exactAim`, `exactSquare`, `wildcard`, `waterRoute`, `waterEnclose`, `linkSquare` or `linkedAim`. Each step uses coordinates separated by spaces, a hint position `[x, y, tail]` in board units, and one arrival string per column. Columns are labeled A through Z, then AA, AB and onward. List exactly the pieces the move needs to replace in each column, from the lowest vacancy up. Replay authored guides and solutions with `bin/test`.
 - Add titles, objectives and target names to the ARB files in [lib/l10n](lib/l10n/). Define new keys in [puzzle_definition.dart](lib/fool/puzzle_definition.dart), map them to the generated getters in [puzzle_presentation.dart](lib/fool/puzzle_presentation.dart), and run `bin/flutter gen-l10n`.
 - Edit the SVGs in [assets/art](assets/art/) for symbols, scenery and story figures. Adjust spacing, timing, palette and scene placement in [design_tokens.dart](lib/design_tokens.dart).
+- The illustrated launch previews and live boards share the paintings in [assets/art/scenes](assets/art/scenes/) and the [Fool sprite](assets/art/fool.webp). The same sprite appears on Home and the campaign map.
+- [Asset decks](assets/decks/) groups each deck's manifest and artwork. The app bundles the three playable decks’ `illustrations/` directories. The source SVGs and contact sheets support authoring and exports.
 
 ## Run and check
 

@@ -9,14 +9,14 @@ import 'l10n/generated/app_localizations.dart';
 import 'tarot_card_face.dart';
 
 enum CardEdition {
-  scenic('scenic', 'scenic'),
-  minimal('minimal', 'illustrated'),
-  abstractDeck('abstract', '');
+  scenic('scenic', 'scenic-marseille'),
+  minimal('minimal', 'illustrated-marseille'),
+  abstractDeck('abstract', 'marseille');
 
-  const CardEdition(this.id, this.prefix);
+  const CardEdition(this.id, this.folder);
 
   final String id;
-  final String prefix;
+  final String folder;
 
   bool get isAbstract => this == abstractDeck;
 
@@ -38,17 +38,9 @@ enum CardEdition {
     abstractDeck => Art.foolJourney,
   };
 
-  String majorArt(DisplayCard card) {
-    if (isAbstract) {
-      final folder = card == DisplayCard.moon
-          ? 'marseille'
-          : 'marseille-lossless';
-      return 'assets/$folder/${card.file}.webp';
-    }
-    return card == DisplayCard.fool
-        ? journeyArt.path
-        : 'assets/marseille-illustrated/$prefix-${card.file}.webp';
-  }
+  String get _illustrations => 'assets/decks/$folder/illustrations';
+
+  String majorArt(DisplayCard card) => '$_illustrations/${card.file}.webp';
 }
 
 class CardEditionScope extends InheritedWidget {
@@ -180,7 +172,9 @@ class CardArtwork extends StatelessWidget {
     builder: (context, box) {
       final margin = minimalist ? 0.0 : box.biggest.shortestSide * .032;
       final framedSource =
-          minimalist && asset.startsWith('assets/marseille-lossless/');
+          minimalist &&
+          asset.startsWith('${CardEdition.abstractDeck._illustrations}/') &&
+          asset != CardEdition.abstractDeck.majorArt(DisplayCard.moon);
       final pixelWidth =
           ((box.maxWidth - 2 * margin) *
                   (framedSource ? 1.055 : 1) *

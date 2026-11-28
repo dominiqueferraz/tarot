@@ -29,15 +29,13 @@ flutter:
   generate: true
   uses-material-design: true
   assets:
-    - assets/marseille/18-the-moon.webp
-    - deck/scenic-marseille/manifest.json
-    - deck/illustrated-marseille/manifest.json
-    - assets/marseille-illustrated/
-    - assets/marseille-lossless/
+    - assets/decks/scenic-marseille/manifest.json
+    - assets/decks/scenic-marseille/illustrations/
+    - assets/decks/illustrated-marseille/manifest.json
+    - assets/decks/illustrated-marseille/illustrations/
+    - assets/decks/marseille/illustrations/
     - assets/paper-grain.png
     - assets/puzzles/
     - assets/minimalist/
     - assets/art/
-    - assets/art/gameplay/
-    - assets/art/launch/
-    - assets/art/levels/
+    - assets/art/scenes/

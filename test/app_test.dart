@@ -228,21 +228,14 @@ void main() {
       expect(
         manifest.listAssets(),
         containsAll({
-          Art.paintedFool.path,
-          for (final puzzle in puzzles) ...[
-            PaintedPuzzleScene.assetFor(puzzle.scene),
-            GameplayPainting.assetFor(puzzle.scene),
-          ],
+          Art.fool.path,
+          for (final scene in PuzzleScene.values)
+            GameplayPainting.assetFor(scene),
         }),
       );
       for (final puzzle in puzzles) {
         final composition = GameplayComposition.forScene(puzzle.scene);
         expect(composition.hasPaintedFool, isTrue, reason: puzzle.id);
-        expect(
-          PaintedPuzzleScene.assetFor(puzzle.scene),
-          GameplayPainting.assetFor(puzzle.scene),
-          reason: puzzle.id,
-        );
         final labels = puzzle.targets.values
             .map((target) => target.label)
             .toSet();
@@ -261,8 +254,11 @@ void main() {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       final available = manifest.listAssets().toSet();
       for (final (edition, file) in [
-        (CardEdition.scenic, 'deck/scenic-marseille/manifest.json'),
-        (CardEdition.minimal, 'deck/illustrated-marseille/manifest.json'),
+        (CardEdition.scenic, 'assets/decks/scenic-marseille/manifest.json'),
+        (
+          CardEdition.minimal,
+          'assets/decks/illustrated-marseille/manifest.json',
+        ),
       ]) {
         final document = jsonDecode(
           await rootBundle.loadString(file),
@@ -270,11 +266,12 @@ void main() {
         final cards = document['cards'] as List<dynamic>;
         final artwork = [
           for (final card in cards)
-            (card['artwork'] as String).substring('../../'.length),
+            Uri.parse(file).resolve(card['artwork'] as String).path,
         ];
         expect(artwork.toSet(), hasLength(78));
         expect(artwork.every(available.contains), isTrue);
-        expect(artwork.first, edition.majorArt(DisplayCard.fool));
+        expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
+        expect(artwork.first, edition.journeyArt.path);
       }
       expect(
         DisplayCard.values.where(
@@ -1866,6 +1863,17 @@ void main() {
           final objective = puzzleWords(strings, puzzle.textKey).objective;
           final body = find.text(objective);
           final reason = '${puzzle.id} ${locale.languageCode}';
+          if (!edition.isAbstract) {
+            final image = find.descendant(
+              of: find.byType(PaintedPuzzleScene),
+              matching: find.byType(Image),
+            );
+            expect(
+              tester.widget<Image>(image).image,
+              AssetImage(GameplayPainting.assetFor(puzzle.scene)),
+              reason: reason,
+            );
+          }
           expect(objective.trim(), isNotEmpty, reason: reason);
           expect(body.hitTestable(), findsOneWidget, reason: reason);
           final content = find.ancestor(

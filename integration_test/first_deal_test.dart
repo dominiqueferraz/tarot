@@ -9,6 +9,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
+import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
@@ -79,6 +80,31 @@ void main() {
       );
       for (final puzzle in catalog.puzzles) {
         await _openPreview(tester, puzzle);
+        if (!edition.isAbstract) {
+          final scene = find.byType(PaintedPuzzleScene);
+          final painting = AssetImage(GameplayPainting.assetFor(puzzle.scene));
+          await precacheImage(
+            painting,
+            tester.element(scene),
+            onError: (error, _) => fail('${puzzle.id} $error'),
+          );
+          await tester.pump();
+          final image = find.descendant(
+            of: scene,
+            matching: find.byType(RawImage),
+          );
+          expect(
+            tester.widget<RawImage>(image).image,
+            isNotNull,
+            reason: puzzle.id,
+          );
+          if (const {'001', '009', '010', '025'}.contains(puzzle.id)) {
+            await screenshot(
+              tester,
+              '${puzzle.id}-${edition.name}-shared-fool',
+            );
+          }
+        }
         await tester.tap(find.byTooltip(_english.close));
         await tester.pumpAndSettle();
         expect(find.byKey(_previewKey), findsNothing);

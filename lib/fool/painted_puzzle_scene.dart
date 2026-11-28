@@ -28,56 +28,40 @@ class PaintedPuzzleScene extends StatelessWidget {
 
   static const aspectRatio = 1.85;
 
-  static String assetFor(PuzzleScene scene) =>
-      GameplayComposition.forScene(scene).hasPaintedFool
-      ? GameplayPainting.assetFor(scene)
-      : 'assets/art/launch/${scene.name}.webp';
-
   final PuzzleScene scene;
   final Artwork artwork;
 
   @override
   Widget build(BuildContext context) {
     final composition = GameplayComposition.forScene(scene);
-    final asset = assetFor(scene);
     return ClipRRect(
       borderRadius: BorderRadius.circular(9),
-      child: composition.hasPaintedFool
-          ? LayoutBuilder(
-              builder: (context, constraints) {
-                final painting = composition.previewPainting(
-                  constraints.biggest,
-                );
-                return Stack(
-                  children: [
-                    Positioned.fromRect(
-                      rect: painting,
-                      child: Image.asset(
-                        asset,
-                        fit: BoxFit.fill,
-                        excludeFromSemantics: true,
-                        frameBuilder: (context, child, frame, _) {
-                          if (frame == null) return child;
-                          return CustomPaint(
-                            foregroundPainter: _PreviewFoolPainter(
-                              composition,
-                              artwork,
-                            ),
-                            child: child,
-                          );
-                        },
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          return Stack(
+            children: [
+              Positioned.fromRect(
+                rect: composition.previewPainting(constraints.biggest),
+                child: Image.asset(
+                  GameplayPainting.assetFor(scene),
+                  fit: BoxFit.fill,
+                  excludeFromSemantics: true,
+                  frameBuilder: (context, child, frame, _) {
+                    if (frame == null) return child;
+                    return CustomPaint(
+                      foregroundPainter: _PreviewFoolPainter(
+                        composition,
+                        artwork,
                       ),
-                    ),
-                  ],
-                );
-              },
-            )
-          : Image.asset(
-              asset,
-              fit: BoxFit.cover,
-              alignment: const Alignment(0, .36),
-              excludeFromSemantics: true,
-            ),
+                      child: child,
+                    );
+                  },
+                ),
+              ),
+            ],
+          );
+        },
+      ),
     );
   }
 }
@@ -114,7 +98,7 @@ class GameplayPainting extends StatefulWidget {
     final suffix = GameplayComposition.forScene(scene).hasPaintedFool
         ? '-plate'
         : '';
-    return 'assets/art/gameplay/${scene.name}$suffix.webp';
+    return 'assets/art/scenes/${scene.name}$suffix.webp';
   }
 
   final PuzzleScene scene;
@@ -296,7 +280,7 @@ class GameplayComposition {
     return Rect.fromLTWH(
       painting.left + foolLeft! * painting.width,
       painting.top + foolHead.top * painting.height,
-      height * Art.paintedFool.rasterSize!.aspectRatio,
+      height * Art.fool.rasterSize!.aspectRatio,
       height,
     );
   }
@@ -313,7 +297,9 @@ class GameplayComposition {
   void paintFool(Canvas canvas, Artwork artwork, Rect painting) {
     if (!hasPaintedFool) return;
     final figure = _foolBounds(painting);
-    final scale = figure.height / Art.paintedFool.rasterSize!.height;
+    const sprite = Art.fool;
+    final scale = figure.height / sprite.rasterSize!.height;
+    final pivot = sprite.pivot * scale;
     const shadow = Color(0xFF332622);
 
     canvas.save();
@@ -353,8 +339,8 @@ class GameplayComposition {
     );
     artwork.paint(
       canvas,
-      Art.paintedFool,
-      origin: Offset(0, -figure.height),
+      sprite,
+      origin: Offset(0, -figure.height) + pivot,
       scale: scale,
       opacity: .25,
       colorFilter: const ColorFilter.mode(shadow, BlendMode.srcIn),
@@ -374,8 +360,8 @@ class GameplayComposition {
 
     artwork.paint(
       canvas,
-      Art.paintedFool,
-      origin: figure.topLeft,
+      sprite,
+      origin: figure.topLeft + pivot,
       scale: scale,
       colorFilter: switch (foolLight) {
         final light? => ColorFilter.mode(light, BlendMode.modulate),

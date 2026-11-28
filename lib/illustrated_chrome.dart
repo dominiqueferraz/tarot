@@ -6,26 +6,11 @@ import 'visuals.dart';
 
 enum StoryLandscape {
   titleScreen('title-world'),
-  ridge('ridge-world'),
-  quay('levels/lamplighter'),
-  mill('levels/high-water'),
-  dock('levels/mooring'),
-  ferry('levels/ferrymans-fare'),
-  market('levels/market-day-square'),
-  sluice('levels/fair-split'),
-  hillPassage('levels/from-behind'),
-  fishingLanding('levels/keep-me-a-partner'),
-  nightFishing('levels/night-fishing', evening: true),
-  brokenRoad('levels/broken-road'),
-  drawbridge('levels/one-impossible-step'),
-  landingLight('levels/landing-light', evening: true),
-  acrossTheWeir('levels/across-the-weir'),
   journey('fool-campaign');
 
-  const StoryLandscape(this.asset, {this.evening = false});
+  const StoryLandscape(this.asset);
 
   final String asset;
-  final bool evening;
 }
 
 class IllustratedWorld extends StatelessWidget {
@@ -42,9 +27,7 @@ class IllustratedWorld extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: landscape.evening
-        ? SystemUiOverlayStyle.light
-        : SystemUiOverlayStyle.dark,
+    value: SystemUiOverlayStyle.dark,
     child: DecoratedBox(
       decoration: BoxDecoration(
         color: const Color(0xFF66988C),
