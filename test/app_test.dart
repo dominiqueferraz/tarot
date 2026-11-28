@@ -8,8 +8,9 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
-    show FilledButton, Icons, MaterialApp;
+    show FilledButton, GlobalMaterialLocalizations, Icons, MaterialApp;
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
@@ -1826,6 +1827,60 @@ void main() {
     }
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
   });
+
+  for (final edition in CardEdition.values) {
+    testWidgets('launch copy fills every dialog in ${edition.name}', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final lives = LifePool();
+      addTearDown(lives.dispose);
+
+      for (final locale in AppLocalizations.supportedLocales) {
+        final strings = lookupAppLocalizations(locale);
+        for (final (index, puzzle) in catalog.puzzles.indexed) {
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: locale,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: CardEditionScope(
+                edition: edition,
+                child: PhasePreview(
+                  puzzle: puzzle,
+                  phaseNumber: index + 1,
+                  artwork: edition.isAbstract ? artwork.minimalist : artwork,
+                  lives: lives,
+                  onPlay: () {},
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          final objective = puzzleWords(strings, puzzle.textKey).objective;
+          final body = find.text(objective);
+          final reason = '${puzzle.id} ${locale.languageCode}';
+          expect(objective.trim(), isNotEmpty, reason: reason);
+          expect(body.hitTestable(), findsOneWidget, reason: reason);
+          final content = find.ancestor(
+            of: body,
+            matching: find.byType(Column),
+          );
+          expect(
+            tester.getSize(body).width,
+            tester.getSize(content.first).width,
+            reason: reason,
+          );
+        }
+      }
+    });
+  }
 
   testWidgets('Market Day shares its story goal with the launch dialog', (
     tester,

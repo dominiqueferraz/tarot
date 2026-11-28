@@ -67,6 +67,24 @@ void main() {
   }
 
   for (final edition in CardEdition.values) {
+    testWidgets('checks every launch dialog in ${edition.name}', (
+      tester,
+    ) async {
+      final catalog = await _loadCatalog();
+      await launch(
+        tester,
+        catalog,
+        edition,
+        unlockedPuzzle: catalog.puzzles.last.id,
+      );
+      for (final puzzle in catalog.puzzles) {
+        await _openPreview(tester, puzzle);
+        await tester.tap(find.byTooltip(_english.close));
+        await tester.pumpAndSettle();
+        expect(find.byKey(_previewKey), findsNothing);
+      }
+    });
+
     testWidgets('replays all 25 campaign levels in ${edition.name}', (
       tester,
     ) async {
@@ -310,20 +328,47 @@ Future<void> _openPreview(WidgetTester tester, PuzzleDefinition puzzle) async {
   await tester.pumpAndSettle();
   final preview = find.byKey(_previewKey);
   expect(preview, findsOneWidget);
+  final words = puzzleWords(_english, puzzle.textKey);
+  final reason = puzzle.id;
   expect(
-    find.descendant(
-      of: preview,
-      matching: find.text(puzzleWords(_english, puzzle.textKey).title),
-    ),
-    findsWidgets,
+    find.descendant(of: preview, matching: find.text(words.title)),
+    findsOneWidget,
+    reason: reason,
   );
-  final footprint = find.byKey(_footprintKey);
-  if (puzzle.masked.any(puzzle.isWaterGap)) {
-    expect(footprint, findsOneWidget);
-    final size = tester.getSize(footprint);
-    expect(size.width / size.height, closeTo(puzzle.size.aspectRatio, .01));
-  } else {
-    expect(footprint, findsNothing);
+  expect(
+    find
+        .descendant(of: preview, matching: find.text(words.objective))
+        .hitTestable(),
+    findsOneWidget,
+    reason: reason,
+  );
+  expect(find.byKey(_footprintKey), findsNothing, reason: reason);
+  expect(
+    find.byKey(const Key('phase-illustration')),
+    findsOneWidget,
+    reason: reason,
+  );
+  expect(
+    find.text(_english.moveLimit(puzzle.limit)),
+    findsOneWidget,
+    reason: reason,
+  );
+  expect(
+    find.text(difficultyName(_english, puzzle.difficulty)),
+    findsOneWidget,
+    reason: reason,
+  );
+  for (final target in puzzle.targets.values) {
+    final request = target.isExact
+        ? exactMarkerLabel(_english, target)
+        : _english.suitAndQuota(suitName(_english, target.suit), target.quota);
+    expect(
+      find.bySemanticsLabel(
+        _english.labelWithDetail(targetName(_english, target.label), request),
+      ),
+      findsOneWidget,
+      reason: reason,
+    );
   }
 }
 

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
-import '../fool/board_footprint.dart';
 import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_presentation.dart';
@@ -55,11 +54,7 @@ class PhasePreview extends StatelessWidget {
         children: [
           if (minimalist)
             _MinimalistPreviewArt(artwork: artwork, puzzle: puzzle),
-          _PhaseObjective(
-            puzzle: puzzle,
-            artwork: artwork,
-            text: words.objective,
-          ),
+          Text(words.objective, textAlign: TextAlign.center),
           _PhaseTargets(artwork: artwork, puzzle: puzzle),
           _PhaseStats(
             minimalist: minimalist,
@@ -79,58 +74,6 @@ class PhasePreview extends StatelessWidget {
               onPressed: waiting ? null : onPlay,
             );
           },
-        ),
-      ],
-    );
-  }
-}
-
-class _PhaseObjective extends StatelessWidget {
-  const _PhaseObjective({
-    required this.puzzle,
-    required this.artwork,
-    required this.text,
-  });
-
-  final PuzzleDefinition puzzle;
-  final Artwork artwork;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    final objective = Text(text, textAlign: TextAlign.center);
-    final water = puzzle.masked.where(puzzle.isWaterGap);
-    if (water.isEmpty) return objective;
-    final strings = AppLocalizations.of(context)!;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 12,
-      children: [
-        Flexible(child: objective),
-        Semantics(
-          image: true,
-          label: water
-              .map(
-                (cell) => strings.labelWithDetail(
-                  puzzle.size.cellLabel(cell),
-                  strings.roadGap,
-                ),
-              )
-              .reduce(strings.labelWithDetail),
-          child: SizedBox(
-            width: 68,
-            child: AspectRatio(
-              aspectRatio: puzzle.size.aspectRatio,
-              child: CustomPaint(
-                key: const Key('phase-board-footprint'),
-                painter: BoardFootprintPainter(
-                  puzzle: puzzle,
-                  abstractStyle: artwork.isMinimalist,
-                  devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
-                ),
-              ),
-            ),
-          ),
         ),
       ],
     );
