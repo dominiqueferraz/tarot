@@ -52,7 +52,7 @@ Normal deals allow 24–36 moves, Hard deals allow 16–24, and Super Hard deals
 
 **015 · The Bank Path.** The pan needs 7 copies of the Four of Coins. Use clears to open space for the next group. A covering square can deliver a Four even when the aimed lane is blocked.
 
-**016 · The Drawbridge.** Arm Link and close A3 → C3 → C5 → A5 → A3 through the original inlets. Aim E5 → D5 into C5 to share the first pour, then work the right bank until C5 receives 75 Cups. The two legal squares that cover A3 lie within columns A–C. Those columns contain and receive no Cups. A3 is on the board edge and would have to be a tip of any diamond reaching it. Terrain and the Cup-free columns also block aimed hits.
+**016 · The Drawbridge.** Arm Link and close A3 → C3 → C5 → A5 → A3 through the original inlets. Aim E5 → D5 into C5 to share the first pour, then work the right bank until C5 receives 75 Cups. Every square or rectangle that covers A3 has at least one ordinary corner in columns A–C, which contain and receive no Cups. Area scoring on this deal requires every ordinary corner to match the inlet, even when A3 fills a corner. A3 is on the board edge and would have to be a tip of any diamond reaching it. Terrain and the Cup-free columns also block aimed hits.
 
 **018 · Across the Channel.** The mill at A7 needs 32 Cups and the landing at D4 needs 42. A5 → A6 aims into the mill. A square through both fixtures can Link them for a shared hit. The old upper-left square misses the mill, and the landing has a separate approach through the central columns.
 
@@ -141,6 +141,25 @@ The mobile opening teaches horizontal and vertical traces, squares and rectangle
 | 4 | D2 → F2 → F5 → D5 → D2 | The taller Wand rectangle clears eleven pieces, including Coins and Swords, and adds 11 light to the enclosed marker from the 4-point bonus and seven Wands. |
 | 5 | E2 → E3 | The Wand trace ends beside the marker and points south into E4 for 2 more light. |
 | 6 | E3 → F3 → F4 → E4 → E3 | The marker matches the three Coin corners as a wildcard. All three Coins clear and the marker stays at 13/30. The hand disappears with 19 moves left. |
+
+### Fixed marker rectangles in the live campaign
+
+After the six guided strokes in the live 113-light deal, clear D1 → D2 to reproduce the pictured board, then close D4 → D1 → E1 → E4 → D4. The three ordinary corners are Wands. The rectangle clears seven pieces and raises E4 from 13 to 19 on paid move eight.
+
+The original reference clears, recoveries, and losses replay with the shipped boards, victory quotas, refill seeds or ribbons, and starting hands. Guided refill still favors the existing matching-piece rectangles and squares when choosing arrivals. The faster verified clears below use the current catalog and are saved as test routes. The eight deals keep their existing par and move limits so their established approaches and recoveries remain playable. Their verified spare moves exceed the usual Normal pacing target.
+
+| Level | Fastest verified clear | Par | Move limit | Spare moves |
+|---|---:|---:|---:|---:|
+| 001 | 18 | 19 | 24 | 6 |
+| 003 | 17 | 19 | 24 | 7 |
+| 013 | 24 | 25 | 31 | 7 |
+| 015 | 19 | 22 | 28 | 9 |
+| 017 | 19 | 21 | 26 | 7 |
+| 018 | 12 | 26 | 32 | 20 |
+| 019 | 22 | 24 | 29 | 7 |
+| 020 | 17 | 22 | 24 | 7 |
+
+The 018 route uses three wildcard rectangles to score both fixed targets. The 015 route uses existing stroke types and surfaced during the new probe run. The routes establish these clear times without proving a shortest path. [Shipped catalog](../assets/puzzles/fool.json) · [Saved routes](../test/campaign_replays.dart)
 
 ### Replicate the deal
 

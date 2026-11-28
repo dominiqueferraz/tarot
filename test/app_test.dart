@@ -2360,6 +2360,10 @@ void main() {
         helpText(english.helpWildCornersBody),
         findsNWidgets(step >= 5 ? 1 : 0),
       );
+      expect(
+        find.bySemanticsLabel(english.helpWildCornersDiagram),
+        findsNWidgets(step >= 5 ? 1 : 0),
+      );
       if (step == 4) {
         await tester.tap(helpText(english.helpAimTab));
         await tester.pumpAndSettle();

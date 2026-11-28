@@ -14,9 +14,6 @@ class Calibration {
   final Recovery recovery;
   final bool lastMoveWin;
   final Map<String, int> maximumRepeatedEnclosurePercent;
-
-  int get maximumSpare => approvedLimit - minimumClear;
-  int get maximumUnderPar => approvedPar - minimumClear;
 }
 
 class Recovery {

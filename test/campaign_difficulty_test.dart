@@ -288,6 +288,7 @@ void main() {
       expect(campaignClears.keys, unorderedEquals(ids));
       expect(campaignLosses.keys, unorderedEquals(ids));
       expect(campaignAlternates.keys, everyElement(isIn(ids)));
+      expect(campaignWildcardRectangleClears.keys, everyElement(isIn(ids)));
       expect(formerCampaignShortcuts.keys, everyElement(isIn(ids)));
     },
   );
@@ -327,6 +328,7 @@ void main() {
 
       final reference = campaignClears[puzzle.id];
       final lossRoute = campaignLosses[puzzle.id];
+      final wildcardClear = campaignWildcardRectangleClears[puzzle.id];
       if (calibration == null || reference == null || lossRoute == null) {
         fail(
           'Add calibration, a reference clear, and a loss for ${puzzle.id}.',
@@ -337,6 +339,7 @@ void main() {
         _replay(puzzle, reference),
         for (final route in campaignAlternates[puzzle.id] ?? const [])
           _replay(puzzle, route),
+        if (wildcardClear != null) _replay(puzzle, wildcardClear),
       ];
       for (final result in clears) {
         expect(result.deal.won, isTrue, reason: result.route.join(' | '));
@@ -380,6 +383,9 @@ void main() {
       final spare = puzzle.limit - fastest.route.length;
       final underPar = puzzle.par - fastest.route.length;
       final targetSpare = (puzzle.limit / 5).round();
+      final reviewedMinimum = wildcardClear?.length ?? calibration.minimumClear;
+      final maximumSpare = calibration.approvedLimit - reviewedMinimum;
+      final maximumUnderPar = calibration.approvedPar - reviewedMinimum;
       final pacingTarget = switch (puzzle.difficulty) {
         PuzzleDifficulty.normal => 'target $targetSpare spare (20% rounded)',
         PuzzleDifficulty.hard => 'playtest target 25% first-attempt losses',
@@ -460,30 +466,30 @@ void main() {
       if (puzzle.difficulty == PuzzleDifficulty.normal) {
         expect(
           spare,
-          targetSpare,
+          wildcardClear == null ? targetSpare : maximumSpare,
           reason:
-              'A Normal clear should leave 20% of its move limit, '
-              'rounded to a whole move. $witness',
+              'Check the Normal pacing target or the saved clear reviewed '
+              'after the wildcard rule changed. $witness',
         );
       }
 
       expect(
         fastest.route.length,
-        greaterThanOrEqualTo(calibration.minimumClear),
+        greaterThanOrEqualTo(reviewedMinimum),
         reason:
             'Faster clear than approved. Review this route before '
             'updating calibration. $witness',
       );
       expect(
         spare,
-        lessThanOrEqualTo(calibration.maximumSpare),
+        lessThanOrEqualTo(maximumSpare),
         reason:
             'More moves to spare than approved. Review the move limit '
             'and objectives. $witness',
       );
       expect(
         underPar,
-        lessThanOrEqualTo(calibration.maximumUnderPar),
+        lessThanOrEqualTo(maximumUnderPar),
         reason:
             'Three stars have more room than approved. Review par. $witness',
       );

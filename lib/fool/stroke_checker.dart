@@ -188,10 +188,13 @@ class StrokeChecker {
     final square = isSquare(corners);
     final canMix = allowMixed && puzzle.allowsMixedSquares && square;
     final suits = <Suit>{};
+    var wildCorners = 0;
     for (final cell in corners) {
       final suit = layout[cell];
       if (suit == null) {
-        if (!square || !puzzle.hasFixedTarget(cell)) return null;
+        if (!puzzle.hasFixedTarget(cell)) return null;
+        wildCorners++;
+        if (!square && wildCorners > 1) return null;
       } else {
         suits.add(suit);
         if (!canMix && suits.length > 1) return null;
@@ -330,7 +333,9 @@ class StrokeChecker {
     }
   }
 
-  Iterable<List<int>> rectangleOutlines() sync* {
+  Iterable<List<int>> rectangleOutlines({
+    bool includeWildcardRectangles = true,
+  }) sync* {
     for (var top = 0; top < _size.rows - 1; top++) {
       for (var bottom = top + 1; bottom < _size.rows; bottom++) {
         for (var left = 0; left < _size.columns - 1; left++) {
@@ -342,7 +347,9 @@ class StrokeChecker {
               bottom * _size.columns + left,
             ];
             if (_outlineIsOpen(corners) &&
-                (isSquare(corners) || !corners.any(puzzle.hasFixedTarget))) {
+                (isSquare(corners) ||
+                    corners.where(puzzle.hasFixedTarget).length <=
+                        (includeWildcardRectangles ? 1 : 0))) {
               yield corners;
             }
           }

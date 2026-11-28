@@ -68,6 +68,33 @@ void main() {
   }
 
   for (final edition in CardEdition.values) {
+    testWidgets('replays the fixed marker rectangle in ${edition.name}', (
+      tester,
+    ) async {
+      final catalog = await _loadCatalog();
+      final puzzle = catalog.puzzles.first;
+      final deal = PuzzleDeal(puzzle);
+      await launch(tester, catalog, edition);
+      await _openPreview(tester, puzzle);
+      await _play(tester);
+      for (final step in puzzle.guide) {
+        await _replayMove(
+          tester,
+          deal,
+          step.path.map(puzzle.size.cellLabel).join(' '),
+        );
+      }
+      await _replayMove(tester, deal, 'D1 D2');
+      final marker = puzzle.size.parseCell('E4');
+      final board = BoardUiHarness(tester, deal, edition.name);
+      expect(deal.progressAt(marker), 13);
+      board.verify();
+      await _replayMove(tester, deal, 'D4 D1 E1 E4 D4');
+      expect(deal.moves, 8);
+      expect(deal.progressAt(marker), 19);
+      board.verify();
+    });
+
     testWidgets('checks every launch dialog in ${edition.name}', (
       tester,
     ) async {

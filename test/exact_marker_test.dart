@@ -415,16 +415,53 @@ void main() {
     expect(deal.inspect(_path(deal, 'C1 E3 C5 A3 C1'), armLink: true), isNull);
   });
 
-  test('only squares use markers as wildcard corners', () {
+  test('a rectangle accepts one fixed marker and three matching corners', () {
     final deal = _deal(
       ['SWOWS', 'WLOWW', 'SSWWS', 'SWWWW', 'OCWOC'],
       [
         _exact('B2', {'O': 2}),
       ],
+      link: true,
       mixedSquares: true,
     );
     expect(deal.inspect(_path(deal, 'B2 D2 D4 B4 B2')), isNotNull);
-    expect(deal.inspect(_path(deal, 'B2 E2 E4 B4 B2')), isNull);
+    final rectangle = _path(deal, 'B2 E2 E4 B4 B2');
+    final stroke = deal.play(rectangle, armLink: true)!.stroke;
+    expect(stroke.cleared, hasLength(11));
+    expect(stroke.suits, {Suit.wand});
+    expect(stroke.linkedTargets, isEmpty);
+    expect(deal.linkAvailable, isTrue);
+
+    final mixed = _deal(
+      ['SWOWS', 'WLOWW', 'SSWWS', 'SWWWC', 'OCWOC'],
+      [
+        _exact('B2', {'O': 2}),
+      ],
+      mixedSquares: true,
+    );
+    expect(mixed.play(rectangle), isNull);
+    expect(mixed.moves, 0);
+
+    final twoMarkers = _deal(
+      ['SWOWS', 'WLOWW', 'SSWWS', 'SWWWL', 'OCWOC'],
+      [
+        _exact('B2', {'O': 2}),
+        _exact('E4', {'O': 2}),
+      ],
+      link: true,
+      mixedSquares: true,
+    );
+    expect(twoMarkers.play(rectangle, armLink: true), isNull);
+    expect(twoMarkers.linkAvailable, isTrue);
+
+    final moving = _deal(
+      ['SWOWS', 'WLOWW', 'SSWWS', 'SWWWW', 'OCWOC'],
+      [
+        {'cell': 'B2', 'label': 'floatingLantern', 'suit': 'W', 'quota': 8},
+      ],
+      circuit: 'B2 C2',
+    );
+    expect(moving.play(rectangle), isNull);
   });
 
   test('a Link square scores matching cards regardless of marker rank', () {

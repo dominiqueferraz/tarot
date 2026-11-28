@@ -401,6 +401,7 @@ void main() {
 
   test('the drawbridge inlet on A3 cannot receive Cups without Link', () {
     final puzzle = catalog.puzzles.singleWhere((level) => level.id == '016');
+    expect(puzzle.groupsTraces, isFalse);
     final size = puzzle.size;
     final inlet = size.parseCell('A3');
     final suit = puzzle.targets[inlet]!.suit;
@@ -449,14 +450,10 @@ void main() {
     }
     for (final corners in checker.rectangleOutlines()) {
       if (!size.coversCell(corners, inlet)) continue;
-      final coveredPieceCells = [
-        for (var cell = 0; cell < size.cellCount; cell++)
-          if (size.coversCell(corners, cell) &&
-              puzzle.holdsPiece(cell, const {}))
-            cell,
-      ];
       expect(
-        coveredPieceCells.every(lacksSupply),
+        corners.any(
+          (cell) => puzzle.holdsPiece(cell, const {}) && lacksSupply(cell),
+        ),
         isTrue,
         reason: corners.map(size.cellLabel).join(' '),
       );

@@ -39,7 +39,9 @@ class PuzzleRefill {
       ],
   ];
   late final _shapes = [
-    for (final corners in checker.rectangleOutlines())
+    for (final corners in checker.rectangleOutlines(
+      includeWildcardRectangles: false,
+    ))
       (
         corners: corners,
         square: checker.isSquare(corners),
@@ -199,10 +201,15 @@ class PuzzleRefill {
     }
 
     if (supply != null) {
-      for (final shape in _shapes) {
-        final arrivals = shape.corners.where(changeable.containsKey).toList();
+      for (final corners in checker.rectangleOutlines()) {
+        final arrivals = corners.where(changeable.containsKey).toList();
         if (arrivals.isEmpty) continue;
-        final fixedSuits = shape.corners
+        if (corners.any(
+          (cell) => next[cell] == null && !puzzle.hasFixedTarget(cell),
+        )) {
+          continue;
+        }
+        final fixedSuits = corners
             .where((cell) => !changeable.containsKey(cell))
             .map((cell) => next[cell])
             .whereType<Suit>()

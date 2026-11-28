@@ -273,14 +273,16 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     final rectangle = _knows(HelpMechanic.rectangle);
     final areaScoring = _knows(HelpMechanic.areaScoring);
     final wildCorners = _knows(HelpMechanic.wildCorners);
-    final showWildcard = wildCorners && !rectangle;
+    final shapeDiagram = rectangle
+        ? strings.helpRectangleDiagram
+        : strings.helpSquareDiagram;
     final right = rectangle ? 3 : 2;
     final bottomRight = 10 + right;
     final route = [0, right, bottomRight, 10, 0];
-    final matching = {0, right, 10, if (!showWildcard) bottomRight};
+    final matching = {0, right, 10, if (!wildCorners) bottomRight};
     final targets = {
       if (areaScoring) 6: _marker,
-      if (showWildcard) bottomRight: _inlet,
+      if (wildCorners) bottomRight: _inlet,
     };
     final rules = _puzzle.rules;
     final points = _puzzle.groupsTraces
@@ -288,7 +290,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         : matching.length * rules.cornerProgressPerPiece + rules.shapeProgress;
     return _lesson(
       _diagram(
-        rectangle ? strings.helpRectangleDiagram : strings.helpSquareDiagram,
+        wildCorners ? strings.helpWildCornersDiagram : shapeDiagram,
         _wideBoard,
         _pieces(_wideBoard, Suit.wand, matching, skip: targets.keys.toSet()),
         route,
