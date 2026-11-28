@@ -47,6 +47,8 @@ bin/flutter devices
 
 The campaign difficulty harness runs for every catalog level in `bin/test`. To calibrate one deal while editing it, run `bin/test test/campaign_difficulty_test.dart --plain-name 'difficulty 006' --reporter expanded` with its level number. Update [the saved routes](test/campaign_replays.dart) and review [the calibration record](test/campaign_calibration.dart) alongside the deal. [Difficulty calibration rules](docs/product-requirements.md#level-validation)
 
+The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the catalog matrix across card editions, languages, phone and tablet layouts, and large text. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The device replay uses the same checks on each opening board.
+
 On iOS, run `bin/test integration_test/first_deal_test.dart --flavor 'Tarot Squared' -d <device-id>` to replay all 25 levels in each theme and check retry, language and card acquisition. On Android, run `bin/test integration_test/first_deal_test.dart -d <device-id>`.
 
 ## Archive for iOS

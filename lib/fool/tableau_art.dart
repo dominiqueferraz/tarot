@@ -1895,18 +1895,13 @@ class TableauPainter extends CustomPainter {
       final gate = marker is MarkerCircuit ? marker.gate : null;
       final waiting = gate != null && progress[gate]! < 1;
       final target = entry.value;
-      final placement =
-          targetPlacements[entry.key] ??
-          (target.isExact
-              ? BoardTargetPlacement.exact
-              : BoardTargetPlacement.footer);
       _paintBoardFixture(
         canvas,
         artwork,
         target,
         center,
         amount,
-        placement: placement,
+        placement: _placementFor(entry),
         marked: puzzle.fillTogether,
         waiting: waiting,
         cordGateProgress:
@@ -1914,18 +1909,6 @@ class TableauPainter extends CustomPainter {
             ? progress[gate]
             : null,
       );
-      if (_showsFixtureSuit(entry.value)) {
-        _paintFixtureSuit(
-          canvas,
-          artwork,
-          target,
-          center,
-          complete: amount >= 1,
-          compact: true,
-          highlight:
-              amount < 1 && preview?.gains.containsKey(entry.key) == true,
-        );
-      }
     }
     canvas.restore();
     final activeLink = link;
@@ -2017,8 +2000,11 @@ class TableauPainter extends CustomPainter {
     );
   }
 
-  bool _showsFixtureSuit(PuzzleTarget target) =>
-      target.isExact || puzzle.scoringSuits.length > 1;
+  BoardTargetPlacement _placementFor(MapEntry<int, PuzzleTarget> entry) =>
+      targetPlacements[entry.key] ??
+      (entry.value.isExact
+          ? BoardTargetPlacement.exact
+          : BoardTargetPlacement.footer);
 
   void _paintLink(Canvas canvas, TargetLink link) {
     final stroke = turn?.stroke;
@@ -2032,13 +2018,16 @@ class TableauPainter extends CustomPainter {
     final points = link.cells.map(_fixtureCenter).toList();
     canvas.save();
     for (final entry in puzzle.targets.entries) {
-      if (_showsFixtureSuit(entry.value)) {
-        final center = _fixtureCenter(entry.key);
-        canvas.clipRect(
-          _fixtureSuitBounds(center).inflate(1),
-          clipOp: ClipOp.difference,
-        );
-      }
+      final center = _fixtureCenter(entry.key);
+      final origin = center - const Offset(_tile / 2, _tile / 2);
+      canvas.clipRect(
+        targetCellRect(
+          _placementFor(entry).suitBounds,
+          _tile,
+          origin: origin,
+        ).inflate(1),
+        clipOp: ClipOp.difference,
+      );
     }
     const ringRadius = 42.0;
     final ring = _pen(color, 3 + flash * 2);
@@ -2337,13 +2326,9 @@ void _paintFixtureSuit(
   PuzzleTarget target,
   Offset center, {
   bool complete = false,
-  bool compact = false,
   bool highlight = false,
 }) {
-  final tile = _boardFixtureBounds(center);
-  final bounds = target.isExact || !compact
-      ? _fixtureSuitBounds(center)
-      : Rect.fromLTWH(tile.left, tile.top, 22, 22);
+  final bounds = _fixtureSuitBounds(center);
   if (highlight) {
     canvas.drawRRect(
       RRect.fromRectAndRadius(bounds, const Radius.circular(7)),
@@ -2361,21 +2346,34 @@ void _paintFixtureSuit(
 }
 
 class RankedPipsPainter extends CustomPainter {
-  const RankedPipsPainter(this.artwork, this.suit, this.rank);
+  const RankedPipsPainter(
+    this.artwork,
+    this.suit,
+    this.rank, {
+    this.opacity = 1,
+  });
 
   final Artwork artwork;
   final Suit suit;
   final int rank;
+  final double opacity;
 
   @override
-  void paint(Canvas canvas, Size size) =>
-      _paintPips(canvas, artwork, suit, rank, Offset.zero & size);
+  void paint(Canvas canvas, Size size) => _paintPips(
+    canvas,
+    artwork,
+    suit,
+    rank,
+    Offset.zero & size,
+    opacity: opacity,
+  );
 
   @override
   bool shouldRepaint(RankedPipsPainter oldDelegate) =>
       artwork != oldDelegate.artwork ||
       suit != oldDelegate.suit ||
-      rank != oldDelegate.rank;
+      rank != oldDelegate.rank ||
+      opacity != oldDelegate.opacity;
 }
 
 class SuitPainter extends CustomPainter {
@@ -2576,11 +2574,10 @@ void _paintBoardFixture(
   final area = placement?.fixtureBounds;
   final bounds = area == null
       ? tile
-      : Rect.fromLTWH(
-          center.dx + (area.left - .5) * _tile,
-          center.dy + (area.top - .5) * _tile,
-          area.width * _tile,
-          area.height * _tile,
+      : targetCellRect(
+          area,
+          _tile,
+          origin: center - const Offset(_tile / 2, _tile / 2),
         );
   final fit = bounds.shortestSide / tile.shortestSide;
   canvas.save();

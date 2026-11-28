@@ -16,6 +16,7 @@ import 'package:tarot_squared/fool/stroke.dart' show BoardSize;
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart' as app;
 
+import '../test/board_ui_harness.dart';
 import '../test/campaign_replays.dart';
 
 final _english = lookupAppLocalizations(const Locale('en'));
@@ -107,6 +108,8 @@ void main() {
           await screenshot(tester, '$id-${edition.name}-preview');
         }
         await _play(tester);
+        final deal = PuzzleDeal(puzzle);
+        BoardUiHarness(tester, deal, '${edition.name} $id opening').verify();
         for (final entry in puzzle.targets.entries) {
           final label = puzzle.size.cellLabel(entry.key);
           final counter = find.byKey(Key('target-value-$label'));
@@ -138,7 +141,6 @@ void main() {
         if (captureLayout) {
           await screenshot(tester, '$id-${edition.name}-opening');
         }
-        final deal = PuzzleDeal(puzzle);
         if (!deal.linkAvailable) {
           expect(find.byKey(const Key('open-power-deck')), findsNothing);
         }

@@ -1249,7 +1249,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             if (_puzzle.movingMarkers.containsKey(cell))
               AnimatedBuilder(
                 animation: _fallMotion,
-                builder: (context, child) => _targetValue(
+                builder: (context, child) => _targetOverlay(
                   strings,
                   cell,
                   pitch,
@@ -1258,7 +1258,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 ),
               )
             else
-              _targetValue(strings, cell, pitch, placements[cell]!),
+              _targetOverlay(strings, cell, pitch, placements[cell]!),
           if (guide != null && lesson != null && _path.isEmpty)
             Positioned.fill(
               child: GuideHint(
@@ -1286,7 +1286,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _targetValue(
+  Widget _targetOverlay(
     AppLocalizations strings,
     int cell,
     double pitch,
@@ -1295,20 +1295,51 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }) {
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
-    final area = placement.counterBounds;
+    final label = _size.cellLabel(cell);
+    final visualProgress = _puzzle.movingMarkers.isEmpty
+        ? _fixtureProgress(cell)
+        : _sceneProgress(cell);
+    final complete = visualProgress >= 1;
+    final highlighted = !complete && _preview?.gains.containsKey(cell) == true;
     return Positioned(
-      left: ((position?.dx ?? _size.columnOf(cell)) + area.left) * pitch,
-      top: ((position?.dy ?? _size.rowOf(cell)) + area.top) * pitch,
-      width: area.width * pitch,
-      height: area.height * pitch,
+      left: (position?.dx ?? _size.columnOf(cell)) * pitch,
+      top: (position?.dy ?? _size.rowOf(cell)) * pitch,
+      width: pitch,
+      height: pitch,
       child: IgnorePointer(
         child: ExcludeSemantics(
-          child: BoardTargetCounter(
-            valueKey: Key('target-value-${_size.cellLabel(cell)}'),
-            value: strings.targetProgress(progress, target.quota),
-            pitch: pitch,
-            placement: placement,
-            abstractStyle: widget.artwork.isMinimalist,
+          child: Stack(
+            children: [
+              Positioned.fromRect(
+                rect: targetCellRect(placement.suitBounds, pitch),
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    border: highlighted ? Border.all(color: gold) : null,
+                    borderRadius: BorderRadius.circular(4),
+                  ),
+                  child: CustomPaint(
+                    key: Key('target-suit-$label'),
+                    painter: RankedPipsPainter(
+                      widget.artwork,
+                      target.suit,
+                      target.rank,
+                      opacity: complete ? .55 : 1,
+                    ),
+                  ),
+                ),
+              ),
+              Positioned.fromRect(
+                rect: targetCellRect(placement.counterBounds, pitch),
+                child: BoardTargetCounter(
+                  key: Key('target-counter-$label'),
+                  valueKey: Key('target-value-$label'),
+                  value: strings.targetProgress(progress, target.quota),
+                  pitch: pitch,
+                  placement: placement,
+                  abstractStyle: widget.artwork.isMinimalist,
+                ),
+              ),
+            ],
           ),
         ),
       ),
@@ -1408,8 +1439,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final loss = _turn == null ? _deal.faded[cell] : null;
     return [
       label,
-      if (!_puzzle.groupsTraces && _puzzle.scoringSuits.length > 1)
-        suitName(strings, target.suit),
+      if (!_puzzle.groupsTraces) suitName(strings, target.suit),
       if (target.aimDirection case final direction?)
         aimDirectionName(strings, direction),
       if (loss != null)

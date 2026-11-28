@@ -473,7 +473,14 @@ void main() {
       expect(grid.bottom, lessThan(640));
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, marker, english.quayLamp, 0, 44),
+          targetSemantics(
+            english,
+            marker,
+            english.quayLamp,
+            0,
+            44,
+            suit: english.cups,
+          ),
         ),
         findsOneWidget,
       );
@@ -481,7 +488,14 @@ void main() {
       expect(find.bySemanticsLabel(english.movesRemaining(24)), findsOneWidget);
       expect(
         find.bySemanticsLabel(
-          targetSemantics(english, marker, english.quayLamp, light, 44),
+          targetSemantics(
+            english,
+            marker,
+            english.quayLamp,
+            light,
+            44,
+            suit: english.cups,
+          ),
         ),
         findsOneWidget,
       );
@@ -1676,6 +1690,7 @@ void main() {
           spanish.trailMarker,
           0,
           foolsStep.targets.values.single.quota,
+          suit: spanish.wands,
         ),
       ),
       findsOneWidget,
@@ -1828,9 +1843,7 @@ void main() {
                   targetName(portuguese, target.label),
                   0,
                   target.quota,
-                  suit: puzzle.scoringSuits.length > 1
-                      ? suitName(portuguese, target.suit)
-                      : null,
+                  suit: suitName(portuguese, target.suit),
                 ),
         ),
         findsOneWidget,

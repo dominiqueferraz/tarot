@@ -14,18 +14,31 @@ enum BoardTargetPlacement {
 
   Rect get counterBounds => switch (this) {
     footer => const Rect.fromLTRB(.08, .66, .92, .92),
-    side => const Rect.fromLTRB(.51, .23, .92, .92),
+    side => const Rect.fromLTRB(.53, .40, .92, .92),
     exact => const Rect.fromLTRB(.08, .08, .50, .34),
     exactStacked => const Rect.fromLTRB(.08, .08, .50, .46),
   };
 
+  Rect get suitBounds => switch (this) {
+    footer || side => const Rect.fromLTRB(.62, .08, .92, .38),
+    exact || exactStacked => const Rect.fromLTRB(.52, .08, .92, .42),
+  };
+
   Rect get fixtureBounds => switch (this) {
-    footer => const Rect.fromLTRB(.08, .08, .92, .66),
+    footer => const Rect.fromLTRB(.08, .08, .62, .66),
     side => const Rect.fromLTRB(.08, .12, .50, .92),
     exact => const Rect.fromLTRB(.08, .46, .92, .92),
     exactStacked => const Rect.fromLTRB(.08, .46, .92, .92),
   };
 }
+
+Rect targetCellRect(Rect bounds, double pitch, {Offset origin = Offset.zero}) =>
+    Rect.fromLTRB(
+      origin.dx + bounds.left * pitch,
+      origin.dy + bounds.top * pitch,
+      origin.dx + bounds.right * pitch,
+      origin.dy + bounds.bottom * pitch,
+    );
 
 TextStyle boardCounterType(double size, {Color color = ink}) => TextStyle(
   color: color,
