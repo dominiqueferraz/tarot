@@ -1,0 +1,298 @@
+# Campaign
+
+One numbering, one schedule and one sheet per chapter. [Mechanics](mechanics.md) holds the rules and [level notes](levels/README.md) hold the levels.
+
+## Shape
+
+| Part | Levels | Chapters | Debuts |
+|---|---|---|---|
+| Prologue | 001–025 | The Fool | Opening rules at 001, water at 002, then every five levels |
+| Act I · The tools | 026–170 | I–VII | Every five levels to 050, then every ten |
+| Act II · The countdowns | 171–310 | VIII–XIV | Every ten |
+| Act III · The world answers | 311–450 | XV–XXI | Every twenty |
+
+The Fool and the Magician have 25 levels each. Later chapters have 20. Each chapter opens with its trump. In Acts I and II from 051, a board rule follows ten levels later. Act III adds trumps only, because the pool is large enough to recombine. The move to twenty-level spacing is recorded here at 311, an eligible slot under ten-level spacing. Chapters can grow later without moving a debut earlier. [Cadence rule](product-requirements.md#mechanic-introduction-cadence)
+
+## Schedule
+
+Every first appearance, in order. A level not listed introduces nothing. The order through 051 is settled. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
+
+| Level | Debut | Kind |
+|---|---|---|
+| 001 | Ranks, totals, packing, aim, squares and rectangles by suit or rank, wild target corners | Core |
+| 002 | Water | Obstacle |
+| 006 | Requests for one card | Target |
+| 011 | Trumps, with the Fool | Trump |
+| 016 | Diamonds by suit or rank | Core |
+| 021 | Moving targets | Target |
+| 026 | The Magician. The rank limit rises to Five. | Trump |
+| 031 | Blank stones | Card |
+| 036 | Directional targets | Target |
+| 041 | Stone walls | Obstacle |
+| 046 | Fading targets | Target |
+| 051 | The High Priestess | Trump |
+| 061 | Simultaneous fills | Target |
+| 071 | The Empress | Trump |
+| 081 | Tree trunks | Obstacle |
+| 091 | The Emperor | Trump |
+| 101 | Stone shelves | Obstacle |
+| 111 | The Hierophant | Trump |
+| 121 | Pages | Card |
+| 131 | The Lovers | Trump |
+| 141 | Queens | Card |
+| 151 | The Chariot | Trump |
+| 161 | Knights | Card |
+| 171 | Justice | Trump |
+| 181 | Gates | Target |
+| 191 | The Hermit | Trump |
+| 201 | Iron railings | Obstacle |
+| 211 | Wheel of Fortune | Trump |
+| 221 | Competing berths | Target |
+| 231 | Strength | Trump |
+| 241 | Thorns | Obstacle |
+| 251 | The Hanged Man | Trump |
+| 261 | Broken flooring | Obstacle |
+| 271 | XIII, the unnamed card | Trump |
+| 281 | Kings | Card |
+| 291 | Temperance | Trump |
+| 301 | Elemental dignities | Card |
+| 311 | The Devil | Trump |
+| 331 | The Tower | Trump |
+| 351 | The Star | Trump |
+| 371 | The Moon | Trump |
+| 391 | The Sun | Trump |
+| 411 | Judgement | Trump |
+| 431 | The World | Trump |
+
+## Writing a chapter
+
+1. **Open with the trump.** Slot 1 teaches and awards it. [Awarding a trump](trumps.md#awarding-a-trump)
+2. **Extend a system.** Each chapter names the system it deepens and keeps that system's objects and names.
+3. **Reprise.** At least three levels per chapter bring back an earlier trump or board rule.
+4. **Twist.** One level shows a consequence nobody expected.
+5. **Rest.** One or two quiet levels follow the hardest ones.
+6. **Encounter.** The last level brings the chapter's rules together, and its clear changes the place. It can have two phases on one board.
+7. **Ramp.** Tiers are judged against everything the player owns by then.
+
+| Slots in a 20-level chapter | Role |
+|---|---|
+| 1–3 | The trump: teach, use alone, use two ways |
+| 4–7 | Practice with familiar rules, one reprise |
+| 8–10 | Combination, twist, rest |
+| 11–13 | The second debut, where there is one |
+| 14–17 | Combinations and reprises |
+| 18–19 | Hard and Super Hard |
+| 20 | Encounter |
+
+## Story
+
+The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge open the road to the harbour. When the water rises and the seawall breaks, the Fool returns to the places and people along the route to get the harbour working again. Show each story in the place where the puzzle resolves. Keep dialogue skippable and replayable.
+
+## Chapter sheets
+
+"Level ideas" are seeds. "Reserve" names a chapter rule from earlier drafts with no slot. It needs approval and a place in the [schedule](#schedule).
+
+### 0 · The Fool · 001–025
+
+- **Trump.** Excuse, at 011.
+- **Debuts.** Core rules 001 · water 002 · requests 006 · diamonds 016 · moving targets 021. Rank limit Three.
+- **Story.** Light the trail and the quay, turn the mill, pay the fares, lower the drawbridge, free the moorings and bring a traveller across.
+- **Levels.** [The Fool's levels](levels/00-the-fool.md)
+
+### I · The Magician · 026–050
+
+- **Trump.** Transmute, at 026.
+- **Other debuts.** Blank stones 031 · directional targets 036 · stone walls 041 · fading targets 046. Rank limit rises to Five at 026.
+- **System.** Suit identity.
+- **Story.** The inked sign at the landing leads to the sign painter's workshop. Tools on the table become whatever the work needs, and the lit roadside sign points to the archive.
+- **Level ideas.** Too much of one suit: turn a cluster's neighbours and choose which pair to keep. One corner short: fire with a rank to finish a rank corner. Encounter, the sign painter: light the sign and clear the tray.
+- **Reserve.** Palette stamps that print a suit on the next arrival.
+- **Levels.** [The Magician's levels](levels/01-the-magician.md)
+
+### II · The High Priestess · 051–070
+
+- **Trump.** Turn the Page, at 051.
+- **Other debuts.** Simultaneous fills 061
+- **System.** Suit identity.
+- **Story.** A road map lies among folded, clasped pages in the archive. Follow the index marks, pay the fee and light the newly uncovered route.
+- **Level ideas.** The same row could serve the latch now or the fee after turning. Two clasps that must open on one stroke. Encounter, the archivist: wash away the blot, then light the map.
+- **Reserve.** Two-faced folded cards and margin seals.
+
+### III · The Empress · 071–090
+
+- **Trump.** Grow, at 071.
+- **Other debuts.** Tree trunks 081
+- **System.** Rank.
+- **Story.** An orchard's troughs and lamps need tending. Feed the young growth, save enough for the harvest and water the old tree.
+- **Level ideas.** Seed corn: growing spends the cards the first cord needs. The heavy harvest: several growths feed one large total. Encounter, the orchard keeper: water the roots, then light the fruit lamp.
+- **Reserve.** Seed beds with a growth order.
+
+### IV · The Emperor · 091–110
+
+- **Trump.** Foundation, at 091.
+- **Other debuts.** Stone shelves 101
+- **System.** Support.
+- **Story.** The road bridge is out. Work through the gatehouse, its floors and the raised terraces, then seat the stones at both ends.
+- **Level ideas.** Keep a row at firing height while its supports clear. Two floors: use the upper lane before opening the lower. Encounter, the bridge builder: repair both ends.
+- **Reserve.** Sealed chambers and retracting shelves.
+
+### V · The Hierophant · 111–130
+
+- **Trump.** Rite, at 111.
+- **Other debuts.** Court cards, the Pages 121
+- **System.** Order.
+- **Story.** The chapel bells must be heard before its doors will open. The ringer sends an echo to the distant tower.
+- **Level ideas.** Prepare the large second stroke before ringing the first. A Page falls through the loft to the low bell. Encounter, the bell ringer: call travellers back to the road.
+- **Reserve.** Bells that remember a sequence.
+
+### VI · The Lovers · 131–150
+
+- **Trump.** Link, at 131.
+- **Other debuts.** Court cards, the Queens 141
+- **System.** Pairing.
+- **Story.** Gates in the garden and carriage yard open when both halves answer. Get the two ferrymen working in step.
+- **Level ideas.** Three targets: which two are nearest when Link fires? Unequal approaches: feed the easy target to fill the hard one. Encounter, the ferrymen: open both halves of the crossing.
+- **Reserve.** Paired two-stroke latches.
+
+### VII · The Chariot · 151–170
+
+- **Trump.** Charge, at 151.
+- **Other debuts.** Court cards, the Knights 161
+- **System.** Movement.
+- **Story.** Route passengers, orchard freight and mail through the station. The map case reaches the harbour dock.
+- **Level ideas.** Lower the Chariot to the row that carries the goal. A Knight's path crosses the row you want to clear. Encounter, the courier: deliver the map case.
+- **Reserve.** Carts and switched routes.
+
+### VIII · Justice · 171–190
+
+- **Trump.** Equalize, at 171.
+- **Other debuts.** Gates 181
+- **System.** Weight.
+- **Story.** Payments at the toll bridge and mint fill the till and tip the scales. Recover the mint keeper's seal.
+- **Level ideas.** Level a row to make two rank corners at once. Pay the toll before the gate holds the boat. Encounter, the mint keeper: balance the till.
+- **Reserve.** Scales, tilting rails and a rolling Coin.
+
+### IX · The Hermit · 191–210
+
+- **Trump.** Lantern, at 191.
+- **Other debuts.** Iron railings 201
+- **System.** Light.
+- **Story.** The harbour is hard to read after dark. Reveal the dock numbers, guide a late boat and restore the lighthouse.
+- **Level ideas.** A lone high card with no partner and one lane. Railings make the long way round the only trace. Encounter, the lighthouse keeper: light the lamp.
+- **Reserve.** Screens and sight lines.
+
+### X · Wheel of Fortune · 211–230
+
+- **Trump.** Turn, at 211.
+- **Other debuts.** Competing berths 221
+- **System.** Time.
+- **Story.** The harbour clock has a missing tooth. Work around it until the clockmaker can set the hour.
+- **Level ideas.** One click back: several Wheels bring a card round. Two boats want one berth on different beats. Encounter, the clockmaker: start the clock on its hour.
+- **Reserve.** A scheduled rotating rim.
+
+### XI · Strength · 231–250
+
+- **Trump.** Hold, at 231.
+- **Other debuts.** Thorns 241
+- **System.** Movement.
+- **Story.** Relief parcels must pass a gate the lion patrols. Guide it home and keep the passage clear.
+- **Level ideas.** A bad time to stop: holding too early blocks the lane. Cut the thorns or wait for the target to come round. Encounter, the lion tender: bring the lion home.
+- **Reserve.** A guardian with a patrol and pose.
+
+### XII · The Hanged Man · 251–270
+
+- **Trump.** Suspend, at 251.
+- **Other debuts.** Broken flooring 261
+- **System.** Support.
+- **Story.** The flood has left a bell underwater. Learn the flooded works by raising what is low and lowering what is high.
+- **Level ideas.** Build the column upside down, then turn it. Half a turn late: clear below or above, but choose first. Encounter, the bell diver: raise the bell.
+- **Reserve.** Shafts that fall upward.
+
+### XIII · The unnamed card · 271–290
+
+- **Trump.** Reap, at 271.
+- **Other debuts.** Court cards, the Kings 281
+- **System.** Renewal.
+- **Story.** The old crop has to come away before the buried seeds can sprout. The orchard can grow again.
+- **Level ideas.** What remains: reap only after the low cards have paid. Spare the scythe: gather the Aces you need upward first. Encounter, the reaper's field: harvest and replant.
+- **Reserve.** Stubble that seeds the next crop.
+
+### XIV · Temperance · 291–310
+
+- **Trump.** Decant, at 291.
+- **Other debuts.** Elemental dignities 301
+- **System.** Water and blending.
+- **Story.** The harbour landings sit at different levels. Pass water from basin to basin and take a boat through both.
+- **Level ideas.** Overfill the near basin to reach the far one. Contrary suits wear a card down to a stone. Encounter, the lock keeper: lift the boat across.
+- **Reserve.** Linked basins, capacity and overflow.
+
+### XV · The Devil · 311–330
+
+- **Trump.** Bargain, at 311.
+- **Other debuts.** None. Debuts widen to twenty levels.
+- **System.** Support.
+- **Story.** Chains hold a load in place or trap it at the outer toll. Free the ferryman and keep the gate raised.
+- **Level ideas.** Take the triple score where the stones do least harm. Clear the stones left by the last bargain. Encounter, the toll collector: free the ferryman.
+- **Reserve.** Chained relics that descend together.
+
+### XVI · The Tower · 331–350
+
+- **Trump.** Breach, at 331.
+- **Other debuts.** None
+- **System.** Support.
+- **Story.** The broken seawall has cut the relief road. Reopen the blocked shafts and bring stone to the breach.
+- **Level ideas.** Open a column that also holds the cards you want. Stones, thorns and walls in one shaft. Encounter, the broken seawall: reopen the road.
+- **Reserve.** Falling masonry and rubble.
+
+### XVII · The Star · 351–370
+
+- **Trump.** Guide, at 351.
+- **Other debuts.** None
+- **System.** Water.
+- **Story.** Broken channels leave the navigation marks dark. Complete the constellation so the night ferry has a route.
+- **Level ideas.** Clear one card in each column, then call the suit. Call a rank for corners instead of a suit for a trace. Encounter, the astronomer: draw the constellation.
+- **Reserve.** Directed channels and persistent stars.
+
+### XVIII · The Moon · 371–390
+
+- **Trump.** Reflect, at 371.
+- **Other debuts.** None
+- **System.** Light and water.
+- **Story.** A crab is stranded on a guarded bank. Follow its changing route and bring it home.
+- **Level ideas.** Carry a high card across the water in one stroke. The moving target's lane and its mirror. Encounter, the moonlit crossing: guide the crab home.
+- **Reserve.** A walking crab and paired towers.
+
+### XIX · The Sun · 391–410
+
+- **Trump.** Illuminate, at 391.
+- **Other debuts.** None
+- **System.** Light.
+- **Story.** In daylight the quay and courtyards need light in some places and shade in others.
+- **Level ideas.** Sunset over the quay: lower the Sun to the row between two lamps. The great total: build it before you cross the targets. Encounter, the courtyard children: light both yards.
+- **Reserve.** Exposure and cast shadows.
+
+### XX · Judgement · 411–430
+
+- **Trump.** Recall, at 411.
+- **Other debuts.** None
+- **System.** Memory.
+- **Story.** The returning choir rehearses the old harbour call. Sound all three bells in order.
+- **Level ideas.** Score the rich corner twice. Recall a wall of cards you still need. Encounter, the returning choir: ring the three bells.
+- **Reserve.** Memorial squares and a trumpet.
+
+### XXI · The World · 431–450
+
+- **Trump.** Wreath, at 431.
+- **Other debuts.** None
+- **System.** Everything.
+- **Story.** The four gates connect places the Fool has helped. The final gate rings, and the whole fleet answers.
+- **Level ideas.** Two edges, one trace. Earlier trumps return in pairs. Encounter, the four gates: call the fleet home.
+- **Reserve.** Matched gates on the board edges.
+
+## After the World
+
+The album is complete at 450. New volumes can be standalone, each listing the rules it needs with a short refresher.
+
+- **Reversed trumps** return in each location at night or in another season. [Draft](trumps.md#reversed-trumps)
+- **Story volumes.** *The winter ferry* crosses the lock before and after it freezes. *Letters from the old mint* revisits one room three times. *The night market* serves three stallholders, and the last delivery decides whose stall closes the evening.
+- **Pace.** Add a rule only when the known ones stop giving new decisions.

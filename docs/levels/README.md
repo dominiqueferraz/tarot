@@ -1,0 +1,41 @@
+# Level notes
+
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+
+## Where things live
+
+| Information | Home |
+|---|---|
+| Board, supply, quotas, moves, par, guide | [Puzzle catalog](../../assets/puzzles/fool.json) |
+| Titles, goals, hints | [Locale files](../../lib/l10n/) |
+| Clears, recoveries and losses | [Replays](../../test/campaign_replays.dart) and [calibration](../../test/campaign_calibration.dart) |
+| What the level is for | The chapter file here |
+| Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
+
+Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
+
+## Entry
+
+| Field | Question |
+|---|---|
+| **Level and title** | Its number, name and story goal |
+| **State** | *Brief*, *authored*, *shipped*, or *recheck* when a rule change affects it |
+| **Role** | Debut, practice, combination, reprise, twist, rest, hard or encounter |
+| **Debut** | The one new thing, or none. It must match the [schedule](../campaign.md#schedule). |
+| **Goals** | Each target and its suit, request or movement |
+| **Supply** | Suits, ranks and trumps dealt, and whether it is guided or measured |
+| **Decision** | What the player chooses between, and what each choice costs |
+| **Payoff** | The stroke that does two jobs or completes a visible chain |
+| **Losing line** | A reasonable mistake that can lose the level |
+| **Recovery** | What a weak move costs and how to come back |
+
+Chapter files show level, title, role, goals and decision in a table. Add the remaining fields under the table when a level is authored.
+
+## Making a level
+
+1. **Start from the decision.** Choose one thing to manage: an exact rank, a corner to finish, a trump to lower, a moving target to meet.
+2. **Place the goals and a few cards around it.** Building backward from a satisfying fall works well.
+3. **Set the suit and rank mix.** [Choosing a rank mix](../mechanics.md#choosing-a-rank-mix)
+4. **Make at least two approaches work.** Aim for three on ordinary levels. Approaches differ in the target, resource, fall or power they use.
+5. **Play a weak move and carry on.** Keep a recovery within the limit.
+6. **Validate it.** [Level validation](../product-requirements.md#level-validation)

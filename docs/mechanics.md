@@ -1,89 +1,209 @@
-# Tarot Squared mechanics
+# Mechanics
 
-This is the master reference for gameplay rules. Update it whenever a rule is added or changed, including conditions, scoring, turn order, and interactions with existing rules. Board layouts, example routes, and campaign teaching plans live in the companion documents. [Opening deals](opening-deals.md) · [Product requirements](product-requirements.md) · [Campaign atlas](campaign-001-220.md)
+This is the master reference for the rules of Tarot Squared. Record every new or changed rule here, with its conditions, scoring, turn order and interactions. [Trump powers](trumps.md) · [When each rule arrives](campaign.md#schedule) · [Product requirements](product-requirements.md)
 
-## Campaign progression
+| Status | Meaning |
+|---|---|
+| **Adopted** | Decided. New levels use it. [What the app still plays differently](#build-status) |
+| **Proposed** | Drafted here. Needs explicit approval before its debut. |
 
-Clear each level to open the next. Cleared levels stay available for replay. One star is enough to advance. [Campaign atlas](campaign-001-220.md)
+Unmarked rules are Adopted.
 
-### Mechanic introduction cadence
+## The core in one page
 
-Level 001 establishes the opening rules. Allow at most one new mechanic at each eligible slot. Space the slots five levels apart through 050 and ten levels apart from 051. Widen to twenty levels and beyond when familiar rules can sustain the longer interval, with each transition scheduled in the atlas. Level 002 is the sole exception and teaches water gaps as its only obstacle. Water gaps are available from 002 onward. Each other obstacle type needs its own slot from the Magician chapter onward, as does any new way to clear a known obstacle. Chapters and volumes keep the same campaign count. Between debuts, vary suits, board size, quotas, terrain layouts and combinations of familiar rules. A combination that needs its own rule exception needs its own debut slot. [Board obstacles](product-requirements.md#board-obstacles)
+1. **Cards have a suit and a rank.** Wands, Cups, Swords and Coins, from Ace upward.
+2. **Every stroke has a mark.** The mark is what its cards share: a suit or a rank.
+3. **A trace adds up.** Join cards of one suit. A target at the end of the path takes the total. With no target there, the total stays on the board.
+4. **A shape clears an area.** Close a square, rectangle or diamond whose corners share a mark.
+5. **Trumps are wild and fire when cleared.**
 
-The Fool introduces ranked requests at 006, diamonds at 011, Link at 016 and moving targets at 021. The Magician’s palette stamps and Transmute are scheduled for 026 and 031. The playable prologue follows that sequence. Earlier board-specific replays are marked as historical. [PRD cadence rule](product-requirements.md#mechanic-introduction-cadence) · [Required opening sequence](campaign-001-220.md#required-opening-sequence)
+These five rules hold from the level that teaches them to the end of the game. Later rules add to the board around them.
 
-## Board and strokes
+## Cards
 
-- **Board.** Each numbered deal sets its own rectangular grid. Fresh entry, replay and retry use that deal’s footprint. Ordinary pieces are Wands, Cups, Swords, and Coins. Fixed targets occupy their own cells. Walls and water gaps block strokes.
-- **Water footprints.** From 002 onward, the board’s drawn edge follows the playable cells around water. Water cells remain at stable blocked coordinates and do not accept input, pieces or targets. Gap arrangements vary across numbered levels. [Board obstacles](product-requirements.md#board-obstacles)
-- **Trace.** Join at least two pieces of one suit along rows and columns. The path can turn and can visit each piece once. While drawing, backtrack to shorten the path or return to its origin to start again. Release to clear the selected pieces. On the keyboard, use the arrow keys to move, Space to mark cells, Enter to commit, and Escape to cancel.
-- **Aim.** The last segment points at the next cell in that direction. If that cell holds a target that accepts the trace's suit and approach, each traced piece gives it one progress. An unaimed or mismatched trace still clears its pieces and spends a move.
-- **Squares and rectangles.** Close an axis-aligned outline in either direction. The stroke can start at a corner or along a side. A rectangle with unequal sides uses four matching pieces or three matching pieces and one fixed marker. A square can use up to three fixed markers as wild corners. From 006 its ordinary corners can use different suits. Wildcard eligibility follows the fixture even when its request changes. The sides can cross pieces and targets of any suit. Water and walls must stay off the outline and may remain inside it.
-- **Diamond.** From 011, draw a square rotated 45 degrees. Its four tips sit equally far from one center, with the top and bottom sharing a column and the left and right sharing a row. The smallest spans two cell steps tip to tip in both directions. The equal diagonal sides can pass over pieces of any suit and must stay on playable cells. A diamond can enclose water. It can start at a corner or along a side and close in either direction.
-- **Diamond clear.** Four ordinary pieces of one suit set the diamond’s suit. On release, remove every ordinary piece of that suit on the board and refill once. Covered markers score from qualifying pieces within the diamond.
-- **Area scoring.** Rectangles clear every ordinary piece inside or on their outline. On a board without grouping, a covered target gains progress when its suit matches all ordinary corners. Each matching Ace within the shape adds one progress. A target in the interior or along a side between corners gains four extra. Directional targets score from aimed traces.
-- **Invalid strokes.** A gesture that yields neither a legal trace nor a legal shape spends zero moves and leaves the board and its effects in place.
+- **Suit.** Wands, Cups, Swords and Coins.
+- **Rank.** An Ace is worth one. A card shows as many emblems as its rank.
+- **Rank limit.** A card holds at most the chapter's limit.
 
-## Targets and links
+| Chapters | Limit | Status |
+|---|---|---|
+| The Fool · 001–025 | Three | Adopted |
+| I · The Magician onward · from 026 | Five | Adopted |
+| Later raises, up to Ten | Each raise opens an act. Seven from 171 and Ten from 311 are the draft. | Proposed, subject to a thumb-size reading test |
 
-- **Quotas.** Each target has a scoring suit and a progress limit. Wands light with sparks, Cups pour water or fuel, Swords cut cords, and Coins pay into pans or ring bells. The target defines the suit, so Cups can fuel a lamp. Progress normally stays between moves and caps at the quota. A deal clears when all its goals are satisfied.
-- **Directional targets.** The final segment must point in the direction marked by the target's arrow. A hit from the wrong side still clears the matching pieces. From Behind accepts eastbound Wand hits.
-- **Fading.** On a paid stroke that gives a fading target no progress, subtract its fade amount down to zero. A miss at zero has no loss to show. Lamplighter loses one light on each miss.
-- **Simultaneous fills.** In The Fair Split, both floats must reach quota on the same paid stroke. If a single float reaches its quota, it spills to one below the mark. Both keep partial progress between moves.
-- **Shape scoring.** Each covered target scores independently under the area rules. Creating a link requires the Fool’s armed card.
+Raising the limit changes a number in a known rule, so it uses no debut slot. Ranks above the limit are never dealt, requested or made.
 
-### Ranked requests
+- **Rank mix.** Each level's supply states the ranks it deals as well as its suits. The mix is the main difficulty dial. [Choosing a rank mix](#choosing-a-rank-mix)
 
-A fixed fixture can request several copies of one specific card, such as two copies of the Two of Coins at a pan. The fixture keeps its position and object artwork. A single pip is an Ace. A marker with only a suit specified asks for its Ace. A Fair Fare introduces grouping and requests for higher ranks at 006. A board can place separate markers for different suits and ranks. [Opening sequence](campaign-001-220.md#required-opening-sequence)
+## Strokes
 
-- **Group the pips.** On a board with a ranked marker, an open same-suit trace that doesn't score gathers its pips in the last cell. Add the ranks, count each Ace as one, and keep one card of that rank and suit in the last cell. Clear the other cells and settle the column. A total above Five resolves as an ordinary clear. Successful aimed deliveries resolve before grouping.
-- **Deliver the card.** Aim an open trace at the marker. On boards with grouping, the last card counts once toward the quota when it matches the marker’s suit and rank, including Ace. The other pieces establish the path and direction. On boards without grouping, each Ace in an aimed trace adds one progress.
-- **Score area clears.** A square or rectangle delivers each matching card cleared inside or along the shape that covers its marker. A diamond credits each matching card of its clear suit inside or along the diamond. Cards of that suit also clear elsewhere on the board. On boards with grouping, each matching card counts once, including Ace. Progress stops at the marker’s quota.
-- **Share aimed deliveries.** An armed square can link fixed markers with different requests. On boards with grouping, an aimed card adds one to each linked marker still asking for its suit and rank. The square’s own area scores each covered marker independently.
-- **Preview the outcome.** Draw ranked pieces as groups of suit emblems within one cell. Fit each fixture’s object art to its cell. Paint its suit or requested card directly over the artwork in the upper-right corner. The row above the board shows each distinct request, with one pip for an Ace. Preview the new group at the end of the trace and highlight the request when delivery is ready. Every fixture counter shows current progress and its quota, such as 1/3. The fixture shows its completed state and the pips fade after the quota is met. Include the card name and count in the localized cell label.
+A stroke is a trace or a shape. Each committed stroke spends one move.
+
+### Trace
+
+- **Path.** Join two or more cards of one suit along rows and columns. The path can turn and visits each cell once. Its mark is the suit.
+- **Drawing.** Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
+- **Aim.** The last segment points at the next cell. If a target there accepts the trace, the trace is aimed. Otherwise it is unaimed.
+- **Total.** Add the ranks of the ordinary cards. Trumps add nothing.
+
+| Where the trace points | Result |
+|---|---|
+| A target that takes its suit | The target gains the whole total. Every traced card clears. |
+| A target that requests one card | Pack the total (below). The target takes the card at the end of the path if it matches the request. Any remainder stays. |
+| Anywhere else | Pack the total. The cards stay on the board. |
+
+**Packing.** Split the total into as few cards as possible. Fill the last cell of the path to the rank limit, then the cell before it, and so on back along the path. Put the remainder last. The other traced cells empty. Nothing is lost.
+
+| Trace, limit Three | Total | Left on the board |
+|---|---:|---|
+| Ace → Ace | 2 | Two |
+| Ace → Two | 3 | Three |
+| Two → Two | 4 | Three at the end, Ace before it |
+| Ace → Ace → Ace → Two | 5 | Three at the end, Two before it, two cells empty |
+| Three → Two | 5 | Three at the end, Two before it. The cards trade places. |
+| Two → Three, or Three → Three | 5 or 6 | The same cards in the same cells, so it isn't a stroke |
+
+A trace that would leave every cell unchanged isn't a stroke and spends nothing. While drawing, show the card or cards the trace would make.
+
+**Requests.** A request for Threes takes Ace → Two, or three Aces in one chain. A request for Twos takes Ace → Ace. Two → Two makes a Three and an Ace, so a request for Twos refuses it.
+
+### Squares and rectangles
+
+A square is a rectangle with equal sides. Both follow the same rules.
+
+- **Outline.** Close four straight sides along rows and columns. Start at a corner or along a side, in either direction.
+- **Corners.** The ordinary corners all share a suit, or all share a rank. At least two corners hold ordinary cards. If they share both, the mark is the suit.
+- **Wild corners.** Fixed targets and trumps match anything at a corner. A target can be wild whatever it scores or requests. Moving targets cannot be corners.
+- **Sides** can pass over any card, target or trump. Water and walls must stay off the outline and may lie inside it.
+- **Clear.** Every card inside and along the outline clears.
+- **Score.** Each covered target gains the total of the cleared cards of its own suit, however the corners matched. A request gains one for each cleared card that matches it. Directional and moving targets score only from aimed traces.
+
+### Diamonds
+
+- **Outline.** Four equal diagonal sides with tips the same distance from one centre. The smallest spans two cell steps. The sides stay on playable cells and can enclose water.
+- **Tips** follow the corner rule: they share a suit or a rank, at least two are ordinary cards, and fixed targets and trumps are wild.
+- **Clear.** Every card on the board with the diamond's mark clears: every Cup, or every Three.
+- **Score.** Covered targets score from the cleared cards inside or along the diamond, under the shape rules.
+
+### Invalid strokes
+
+A gesture that forms no legal stroke spends nothing and changes nothing.
+
+## Targets
+
+- **Fixed targets** are board objects with a name, an artwork, a scoring suit and a quota. Wands light lamps and markers, Cups fill inlets and basins, Swords cut cords, Coins load pans and ring bells.
+- **Requests.** A target can ask for copies of one card, such as seven Twos of Coins.
+- **Progress** stays between moves and stops at the quota. A filled target accepts nothing more, so a trace pointed at it is unaimed. The level clears when every goal is met.
+- **Display.** Each target shows its suit or requested card and its progress over its quota. The row above the board shows each distinct goal.
+
+### Moving targets
+
+A moving target takes aimed traces at its current cell. After refill it steps along its authored route, trading places with the card there. Setup strokes and misses advance it too. Markers step in authored order and wait while their next cell is blocked. Completing the deal holds each marker where it is.
+
+## Trumps
+
+A trump is a Major Arcana card on the board. It has no suit and no rank.
+
+- **Earning.** Each trump is earned on a set level. That level puts it on the opening board, and the first clear adds it to the album permanently.
+- **Dropping.** On later levels an owned trump can arrive in the supply like any card. Each level states which trumps it deals and how often. A trump never arrives before the level that awards it.
+- **Wild.** A trump joins a trace of any suit, at any point on the path, and matches any corner or tip. A trace needs at least one ordinary card, which sets its suit.
+- **Firing.** A trump fires whenever a stroke clears it: on the path, at a corner, or anywhere inside or along a shape. Inside or along a diamond counts as cleared.
+- **No aim and no second input.** A power reads the trump's cell, the stroke's mark and the board, so it works the same from a trace or a shape.
+- **What it sees.** A power acts on the cards still on the board after the stroke's clear and packing, before they fall. A trump covered by a large shape may find its neighbours already gone, so where it fires matters.
+- **Chains.** A trump cleared by another trump's power fires next.
+- **Order.** Fire along the path for a trace, and from the top-left cell row by row for a shape.
+- **Lasting powers** count paid strokes after the one that fired them. Show the count.
+- **Falling.** Trumps fall and are displaced like any card.
+
+[All 22 powers](trumps.md)
+
+## Turn order
+
+1. Score the stroke's targets.
+2. Clear its cards and pack a trace's total.
+3. Fire trumps in order.
+4. Cap progress. If every goal is met, the level clears.
+5. Fade missed targets and resolve spills, on boards that use them.
+6. Settle and refill.
+7. Step moving targets.
+8. Shorten lasting powers. Check the move limit.
+
+A level can clear on its last move.
 
 ## Gravity and supply
 
-After a paid stroke, settle each column downward. Pieces keep their column and relative vertical order. They pass fixed targets and blocked cells and fill vacancies below them. New pieces enter at the top of their column.
+- **Fall.** Each column settles downward. Cards keep their order and pass fixed targets and water. New cards enter at the top.
+- **Authored arrivals** supply exact cards for guided strokes.
+- **Measured ribbons** give each column its own repeating sequence.
+- **Guided supply** draws several candidate refills from seeded suit and rank weights and keeps the best-scoring one. Its scoring favours playable pairs, shapes and aimed hits. Author those weights per level, and keep them low enough that clusters stay close to the rates below.
+- **Always playable.** If a refill would leave no legal stroke, adjust an arrival within the level's supply.
+- **Deterministic.** The same opening and choices reproduce the same refill.
+- **Fixed levels.** Entry, replay and retry use the same board and supply. A different layout is a different level.
 
-- **Authored arrivals** supply exact pieces for tutorial strokes.
-- **Measured ribbons** supply each column from its own repeating sequence.
-- **Starting board.** Each campaign level has its own authored opening, including the footprint, terrain and starting pieces. A different layout is a separate numbered level. Entry, replay and retry use the level’s authored board, guide and supply.
-- **Guided refill** uses the deal's seed and suit weights. It scores candidate arrivals for available and buildable shapes, useful pairs, and aimed hits. If a refill would leave no legal stroke, it tries to restore a match or shape with the available supply.
-- **Determinism.** The same opening and choices reproduce the same refill. Tracing, cancellation, and rejected strokes leave the supply untouched.
+### Choosing a rank mix
 
-## The Fool’s Link
+Calculated chances for independently drawn cards, four equal suits and an open 6 × 6 board with 225 rectangle outlines. Trumps and target corners add to these counts. Grouped cards change them during play.
 
-- **Create a link.** Arm the Fool from the Power Deck. Close a valid square with two or three fixed targets at its corners and at least one ordinary corner. The shape clears and scores under its usual rules and spends the one Link charge for that attempt. Arming, cancellation and strokes that do not create a link preserve the charge.
-- **Use the link.** Aim a trace that satisfies a member’s scoring suit and direction. On boards without grouping, each linked target receives the aimed trace’s progress capped at its quota. On boards with grouping, each linked marker still requesting the card’s suit and rank receives it. Members can have different requests. Area clears score independently.
-- **Duration.** The link lasts one subsequent paid stroke per linked target. Each paid stroke, including a miss or a diamond, uses one turn of that duration. Show the active link and its remaining moves. Moving targets cannot join.
-- **Teaching.** The Drawbridge lends Link at 016 and awards the Fool on a clear. The guide closes a square through two fixed corners before the aimed follow-up. Give each linked deal a reachable square and a useful aimed follow-up. Verify any required-card claim against ordinary area scoring, aim and refill. [The Fool’s Link in the PRD](product-requirements.md#the-fools-link)
+| Ranks dealt, in % | Limit | Legal shapes, average | Pairs that free a cell | Pairs that change nothing or only swap |
+|---|---|---:|---:|---:|
+| Ace 70 · Two 20 · Three 10 | Three | 57 | 77% | 19% |
+| Ace 60 · Two 25 · Three 15 | Three | 33 | 66% | 28% |
+| Ace 50 · Two 30 · Three 20 | Three | 20 | 55% | 36% |
+| Equal Ace to Three | Three | 12 | 33% | 56% |
+| 35 · 25 · 20 · 10 · 10 | Five | 8 | 67% | 19% |
+| Equal Ace to Five | Five | 5 | 40% | 36% |
 
-The earlier catalog linked automatically and granted Leap. Its rules and replays remain documented with the [playable drawbridge](opening-deals.md#fool-012--one-impossible-step) and [Mooring](opening-deals.md#level-004--the-mooring) layouts.
+Start the prologue near 60/25/15. A board of Aces alone makes every outline legal, so no level deals only Aces. Keep suits close to even: opening boards before this revision matched 34% of neighbours, against 25% for four even suits.
 
-## Moves, lives, and progress
+## Water and obstacles
 
-- **Turn order.** Commit a valid stroke, apply gains and missed-target fading, resolve any spill, and settle the board. The same stroke can create a link or spend a move of an active link. Evaluate the completed stroke for victory, including on the last move.
-- **Attempt.** Each deal has a move limit and par. Every committed stroke spends one move. A committed move is final, and the board waits between moves. A clear earns three stars at or under par, two through the rounded-up midpoint between par and the move limit, and one thereafter.
-- **Lives.** The campaign shares five lives. Running out of moves without clearing or confirming departure from an unfinished deal spends one life. Each missing life returns after 20 minutes on its own timer, which continues while the app is closed. Play and retry require a life. The loss dialog shows progress for unfinished targets. Retry is offered after a failure and restores the opening board, refill, progress, effects, and move count.
-- **Campaign.** Clear the furthest unlocked deal to open the next one. The first ten clears each grant one fragment of the Fool artwork. Returning to the path brings the next unlocked marker into view. Earlier deals can be replayed. Reset Levels resets campaign and help progress.
-- **Teaching.** The Fool's Step demonstrates the pair, square, rectangle, area scoring, aimed hit, and wild corner. The Mooring demonstrates a diamond with a temporary path and pointer. The Drawbridge teaches Link. During a guided lesson, only a stroke that matches the demonstrated move advances the deal. Reveal Link in Help when the Power Deck becomes available. Revealed help carries through retries and replays.
+Water is on boards from 002. A water cell blocks traces and outlines. A shape can enclose it, and cards fall past it. It is the only obstacle before the Magician. [Board silhouette](product-requirements.md#board-obstacles)
 
-## Moving targets
+## Later board rules
 
-The Landing Light introduces route-based objectives at 021. A moving target receives progress from a direct aimed trace. Wildcard corners and links are reserved for fixed targets. A shape may pass over the moving marker along a side or enclose it. On a board with moving and fixed targets, the Fool can link eligible fixed targets.
+Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
-The moving marker occupies one cell. After refill, each active marker attempts one step along its authored route, including after a setup stroke or a miss. When several markers share a route cell, they step in authored order and wait if the destination is still occupied. On a successful step it swaps with the piece in its destination. Once the deal clears, the marker holds its final position. Terrain, fixed targets, and gates can block the step. Aim uses the position the marker occupies at release. A valid stroke can open a gate before the marker moves.
+| Rule | What it does | Status |
+|---|---|---|
+| **Blank stones** | Cards with no suit or rank. They fall, block traces and can't be a corner. A shape's outline can pass over one. They clear only inside or along a square or rectangle. | Adopted |
+| **Directional targets** | Accept only traces whose last segment follows the printed arrow. Shapes clear around them without scoring them. | Adopted |
+| **Stone walls** | Fixed cells that block traces and outlines, like water. | Adopted |
+| **Fading targets** | Lose the printed amount after a paid stroke that gives them nothing, down to zero. | Adopted |
+| **Simultaneous fills** | Two targets must reach quota on one stroke. One that fills alone spills back by one. | Adopted |
+| **Tree trunks · broken flooring** | Blocked cells with their own silhouettes. | Proposed |
+| **Stone shelves** | Stop cards falling across a horizontal edge. | Proposed |
+| **Iron railings** | Block the edge between two playable cells. Both cells still hold cards. | Proposed |
+| **Thorns** | Block a cell until a Sword trace aimed at them cuts through. | Proposed |
+| **Gates** | Hold a moving target until a named target is filled or cut. | Adopted |
+| **Competing berths** | Several moving targets share route cells. | Adopted |
+| **Elemental dignities** | An unaimed trace whose last segment points at a card of another suit changes that card's rank. Friendly suits raise it by one: Wands with Swords, Cups with Coins. Contrary suits lower it by one, and an Ace becomes a blank stone: Wands with Cups, Swords with Coins. Other pairs do nothing. | Adopted |
+| **Court cards** | Page, Knight, Queen and King of each suit. Four of one court rank share a rank for corners. Each rank has one behaviour. | Adopted in outline, details below |
 
-The following examples describe the earlier playable catalog.
+**Court cards.** The Page can't be traced. It falls and gives its suit's nearest adjacent target one progress where it lands. The Knight steps one cell along its facing after each paid stroke, trading places with a card. The Queen stays when a stroke clears her. The King makes a trace that includes him aim in his facing. Settle each rank's value in a total before its debut.
 
-- **Drift.** The Landing Light alternates between an exposed and a sheltered berth, with a seeded detour through a nearby eddy. A Leap can reach the sheltered lantern, and repeated ordinary hits can fill it during exposed visits. Reaching the light quota completes the deal at the lantern’s current position.
-- **Circuit.** Across the Weir holds its barrel behind a grate that also shields it from pours. Cutting the cord on a paid stroke releases the barrel into a repeating circuit on that stroke. Leap can cut the cord across the gap. Ordinary setup can open the same gate. Reaching the barrel’s water quota completes the deal at its current position.
+**Reserve ideas** without a slot: sealed chambers, spreading water or rubble, rising and falling runs, loose relics, and the chapter rules listed in the [chapter sheets](campaign.md#chapter-sheets). Each needs approval and a slot.
 
-- **Lamp-gated fare.** In Far Bank, the unlit landing lamp holds the skiff at its first berth and prevents fare progress. The stroke that fills the lamp starts the skiff’s circuit after refill. Subsequent aimed Coin traces earn fare at the skiff’s current berth. Leap can reach the sheltered berth across the pier gap. Completing the fare holds the skiff at the berth where it was paid.
+## Moves, lives and progress
 
-- **Shared berth.** In One Berth Between Them, both boats drift and accept fares from the opening. The quay cord is a separate objective. A boat can wait for the other to move out of F1. The outer boat takes an ordinary fare at E1. Leap reaches the inner boat at F2 across the pier gap. Both boats continue to move until the deal clears.
+- **Attempt.** Every level has a move limit and a par. A committed stroke is final. There is no Undo.
+- **Stars.** One for a clear, two within par plus half the slack rounded up, three at or under par. A clear under par earns a distinct mark. One star is enough to advance.
+- **Lives.** The campaign shares five. Failing a level, or confirming departure from an unfinished one, spends one. Each returns after 20 minutes on its own timer, with the app closed too. Playing and retrying need a life.
+- **Retry** appears after a failure and restores the opening board, supply and progress.
+- **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Clears 001–010 award the Fool's journey fragments. Reset Levels resets campaign and help progress.
 
-The authored deals record the exact routes, gates, and Leap examples. [The Landing Light](opening-deals.md#fool-013--the-landing-light) · [Across the Weir](opening-deals.md#fool-014--across-the-weir) · [Far Bank](opening-deals.md#fool-015--far-bank) · [One Berth Between Them](opening-deals.md#fool-016--one-berth-between-them)
+## Build status
 
-Earlier lozenges, blessings, powers, and actor experiments are recorded with the archived web playtests. [Archived prototypes](opening-deals.md#replaying-the-archived-prototypes)
+The app ships levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. Build the Adopted rules together, then recheck every shipped level.
+
+| Rule | App today | To build |
+|---|---|---|
+| Ranks dealt | Arrivals are Aces; two ranked cards on one opening board | Rank weights and ranked ribbons from 001 |
+| Trace total | One progress per card | Sum of ranks |
+| Unaimed trace | Clears before 006 and on boards without requests; groups up to Five on boards with them, and clears above Five | Pack with remainder everywhere, limit Three |
+| Requests | The last card counts | The packed card counts |
+| Corners | Squares accept any suits from 006; rectangles need one suit; markers are wild | One suit-or-rank rule for both from 001, with two ordinary corners |
+| Area score | Suit corners only, plus four for covered targets | Own suit's total, no bonus |
+| Diamonds | Suit only | Suit or rank |
+| Fool | Link from the Power Deck at 016 | Excuse trump at 011. Remove the Power Deck. |
+| Order | Diamonds at 011, Link at 016 | Swap those two blocks of levels. [Level map](levels/00-the-fool.md) |
+| Help and guides | Previous rules | Guides, help cards and localized strings |

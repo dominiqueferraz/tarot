@@ -1,6 +1,6 @@
 # Tarot Squared
 
-A portrait-only tarot puzzle game for iOS and Android. The Flutter app lives at the repository root alongside the [mechanics reference](docs/mechanics.md), [product requirements](docs/product-requirements.md), [campaign plan](docs/campaign-001-220.md) and [deck artwork](assets/decks/).
+A portrait-only tarot puzzle game for iOS and Android. The Flutter app lives at the repository root alongside the [mechanics reference](docs/mechanics.md), [product requirements](docs/product-requirements.md), [campaign plan](docs/campaign.md), [all design documents](docs/README.md) and [deck artwork](assets/decks/).
 
 The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
@@ -16,7 +16,7 @@ The home card uses the Moon (XVIII) from the Rider–Waite–Smith deck. The pap
 
 ## Author a puzzle
 
-Assign first appearances using the [required mechanic cadence](docs/product-requirements.md#mechanic-introduction-cadence) and the [opening sequence](docs/campaign-001-220.md#required-opening-sequence). The prologue grants [Link through the Fool](docs/product-requirements.md#the-fools-link) and uses [water-gap footprints](docs/product-requirements.md#board-obstacles) in the first few levels.
+Assign first appearances using the [required mechanic cadence](docs/product-requirements.md#mechanic-introduction-cadence) and the [schedule](docs/campaign.md#schedule). Use [water-gap footprints](docs/product-requirements.md#board-obstacles) in the first few levels. This section describes the rules the app ships today. [The adopted rules still to build](docs/mechanics.md#build-status)
 
 Edit [the puzzle catalog](assets/puzzles/fool.json). Entries appear in campaign order. A clear opens the next puzzle. Each entry has a stable `id`, a `scene` and a `textKey` for the title and objective.
 
@@ -24,7 +24,7 @@ Edit [the puzzle catalog](assets/puzzles/fool.json). Entries appear in campaign 
 - Set `fillTogether: true` on a two-target deal that requires both targets to reach their quotas on the same stroke. A target that reaches its quota by itself settles one unit below the mark.
 - Give a target `aimDirection` (`north`, `east`, `south` or `west`) to require that direction for a direct hit. Its arrow shows the approach. A square or rectangle can use the fixed target as a wildcard corner. The target can receive progress through Link.
 - Use `ribbons` refill with one repeating string per column in arrival order or `guided` refill with a seed and positive suit weights. Put area scoring and guided refill tuning in the catalog’s shared `rules`. Set `diamondFrom` and `mixedSquaresFrom` to the first levels that enable those moves. The `refillLowerRow` threshold scales from the six-row reference board.
-- Set `link` to `loaned` on The Drawbridge or `dealt` on a later level that supplies the Fool. Verify a reachable qualifying square and an aimed hit that helps the linked goals. [Linking rules](docs/product-requirements.md#the-fools-link)
+- Set `link` to `loaned` on The Drawbridge or `dealt` on a later level that supplies the Fool. Verify a reachable qualifying square and an aimed hit that helps the linked goals.
 - List a moving target’s repeating `cells` with `markerCircuit`. Its first cell is the starting berth. With no `gate`, it can move and score from the opening. A gate names a fixed prerequisite. Use `markerCircuits` for several authored routes and preserve their order.
 - Add an optional `guide` with a cue of `match`, `square`, `rectangle`, `diamond`, `enclose`, `aim`, `merge`, `exactAim`, `exactSquare`, `wildcard`, `waterRoute`, `waterEnclose`, `linkSquare` or `linkedAim`. Each step uses coordinates separated by spaces, a hint position `[x, y, tail]` in board units, and one arrival string per column. Columns are labeled A through Z, then AA, AB and onward. List exactly the pieces the move needs to replace in each column, from the lowest vacancy up. Replay authored guides and solutions with `bin/test`.
 - Add titles, objectives and target names to the ARB files in [lib/l10n](lib/l10n/). Define new keys in [puzzle_definition.dart](lib/fool/puzzle_definition.dart), map them to the generated getters in [puzzle_presentation.dart](lib/fool/puzzle_presentation.dart), and run `bin/flutter gen-l10n`.
