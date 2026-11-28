@@ -95,7 +95,7 @@ The earlier app replay cleared one distinct alternative per level in each of Sce
 
 ## Level 001 · The Fool’s Step
 
-The mobile tutorial uses the six guided strokes below. It teaches play using paths, a pointer, suit marks and aim arrows printed over the board. Each guided move opens a paper hint bubble on the board with one short explanation of the stroke’s effect. The subtitle states the objective. The Wand symbol, scoring suit and fixed trail marker with its light counter appear from the start. The guidance ends after the sixth stroke. The retry control appears only after a failure. The archived web study used the title **The First Step** and revealed the marker after move three.
+The mobile tutorial uses the six guided strokes below. It teaches play using paths, a pointer, suit marks and aim arrows printed over the board. Each guided move opens a paper hint bubble on the board with one short explanation of the stroke’s effect. The third hint reads “Clear every suit inside and along the outline.” The subtitle states the objective. The Wand symbol, scoring suit and fixed trail marker with its light counter appear from the start. The guidance ends after the sixth stroke. The retry control appears only after a failure. The archived web study used the title **The First Step** and revealed the marker after move three.
 
 The Fool's first puzzle teaches single-suit shapes and how to light one objective. The animated pointer hand draws each gesture on the live 6 × 6 board. The player repeats it and watches the pieces settle. The [campaign atlas](campaign-001-220.md#0--the-fool--prologue-001019) describes the rest of the Fool's prologue.
 
@@ -222,9 +222,9 @@ Extract `playtest/`, `dist/` and the two `tools/*.test.js` files from `Arcana-Co
 
 ## Level 002 · Lamplighter
 
-The Fool follows the lit ridge trail down to the quay at night, where an empty boat is tied to a mooring post. The same staff and bundle identify the Fool at the landing. The illustrated lamp grows as it fills and its reflection stretches across the water. Both recede when the lamp loses light. At 44 light the lamp blazes over the moored boat.
+The Fool follows the lit ridge trail down to the quay at night, where an empty boat is tied to a mooring post. The same staff and bundle identify the Fool at the landing. The illustrated lamp grows as it fills and its reflection stretches across the water. At 140 light the lamp blazes over the moored boat.
 
-The fixed lamp is at C3 on a 5 × 6 board. The player has 22 moves, par 15, and free play from the first stroke. Use Cups to pour oil into the lamp. Close **B2 → D2 → D4 → B4 → B2** for 9 light or aim **A3 → B3** for 2. Both use the same shared rules as 001. The lamp dims by 1 on a paid stroke that earns no light, down to zero. An actual loss briefly dims the lamp and contracts its glow. An in-board bubble explains the effect. The bubble clears at the start of a trace. The guided refill samples four weighted fills. Cups have three times the draw weight of each other suit. Retry restores the opening and the seed.
+The fixed lamp is at D3 on a 5 × 6 board, with a water gap at C3. The player has 26 moves and par is 21. First trace Wands around the gap with **B3 → B4 → B5 → C5 → D5 → D4**, aiming the last step into the lamp. Then close **B2 → D2 → D4 → B4 → B2** around the gap. The second hint reads “A rectangle can surround water. Its outline can’t cross it.” Free play begins after these two strokes. In free play, Wands have twice the draw weight of each other suit. Retry restores the opening and the seed.
 
 The [puzzle catalog](../assets/puzzles/fool.json) contains the starting grid, localization keys and refill seed. The next-puzzle action after 001 opens the preview for 002. The campaign path keeps both phases accessible once 002 is unlocked.
 
