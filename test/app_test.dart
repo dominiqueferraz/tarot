@@ -503,11 +503,12 @@ void main() {
     }
   });
 
-  testWidgets('lands the title and whole grid on a short landscape screen', (
+  testWidgets('keeps a live puzzle in a portrait frame in a wide window', (
     tester,
   ) async {
-    const viewport = Size(780, 390);
-    tester.view.physicalSize = viewport;
+    const portrait = Size(390, 780);
+    const wideWindow = Size(780, 390);
+    tester.view.physicalSize = portrait;
     tester.view.devicePixelRatio = 1;
     tester.platformDispatcher.textScaleFactorTestValue = 1.5;
     addTearDown(tester.view.resetPhysicalSize);
@@ -523,31 +524,36 @@ void main() {
       ),
     );
     final fool = tester.getRect(find.byType(FoolSprite));
-    expect((Offset.zero & viewport).contains(fool.topLeft), isTrue);
-    expect((Offset.zero & viewport).contains(fool.bottomRight), isTrue);
+    expect((Offset.zero & portrait).contains(fool.topLeft), isTrue);
+    expect((Offset.zero & portrait).contains(fool.bottomRight), isTrue);
     await openPhase(tester, '001');
 
+    tester.view.physicalSize = wideWindow;
+    await tester.pumpAndSettle();
+    final frame = tester.getRect(find.byType(GameplayPainting));
     final grid = tester.getRect(find.byKey(const Key('fool-grid')));
     final title = tester.getRect(find.text(english.foolsStepTitle));
-    expect(title.right, lessThan(grid.left));
+    expect(frame.width, lessThan(frame.height));
+    expect(frame.center, (Offset.zero & wideWindow).center);
+    expect(title.bottom, lessThan(grid.top));
     expect(grid.size.aspectRatio, closeTo(1, .0001));
-    expect(
-      tester.getSize(find.byKey(const Key('puzzle-phase-number'))).width,
-      greaterThanOrEqualTo(40),
-    );
-    expect(grid.right, lessThan(viewport.width));
-    expect(grid.bottom, lessThan(viewport.height));
+    expect(frame.contains(grid.topLeft), isTrue);
+    expect(frame.contains(grid.bottomRight), isTrue);
     await dragStroke(tester, 'C1 C2');
-    expect(
-      find.bySemanticsLabel(english.movesRemaining(foolsStep.limit - 1)),
-      findsOneWidget,
+    final moved = find.bySemanticsLabel(
+      english.movesRemaining(foolsStep.limit - 1),
     );
+    expect(moved, findsOneWidget);
+
+    tester.view.physicalSize = portrait;
+    await tester.pumpAndSettle();
+    expect(moved, findsOneWidget);
   });
 
-  testWidgets('Abstract boards fit a landscape tablet with safe insets', (
+  testWidgets('Abstract boards fit a portrait tablet with safe insets', (
     tester,
   ) async {
-    tester.view.physicalSize = const Size(1133, 744);
+    tester.view.physicalSize = const Size(834, 1194);
     tester.view.devicePixelRatio = 1;
     tester.view.padding = const FakeViewPadding(top: 24, bottom: 28);
     addTearDown(tester.view.resetPhysicalSize);
@@ -565,7 +571,7 @@ void main() {
     await openPhase(tester, '010');
     final grid = tester.getRect(find.byKey(const Key('fool-grid')));
     expect(grid.size.aspectRatio, closeTo(.8, .0001));
-    expect(grid.bottom, lessThan(744 - 28));
+    expect(grid.bottom, lessThan(1194 - 28));
     expect(tester.takeException(), isNull);
   });
 
@@ -574,7 +580,6 @@ void main() {
     const viewports = [
       (size: Size(320, 580), top: 20.0, bottom: 0.0),
       (size: Size(402, 874), top: 62.0, bottom: 34.0),
-      (size: Size(780, 390), top: 0.0, bottom: 21.0),
       (size: Size(834, 1194), top: 24.0, bottom: 20.0),
     ];
     tester.view.devicePixelRatio = 1;
@@ -614,39 +619,23 @@ void main() {
           () => title.width,
         );
         expect(title.width, closeTo(expectedWidth, .01), reason: puzzle.id);
-        final portrait = stage.right >= tray.left;
-        final window = portrait
-            ? Rect.fromLTWH(0, 0, viewport.size.width, tray.top)
-            : Rect.fromLTWH(
-                0,
-                0,
-                (stage.right + tray.left) / 2,
-                viewport.size.height,
-              );
-        final painting = composition.place(
-          image,
-          stage,
-          window,
-          portrait: portrait,
-          title: title,
-        );
+        final window = Rect.fromLTWH(0, 0, viewport.size.width, tray.top);
+        final painting = composition.place(image, stage, window, title: title);
         final head = composition.headBoundsIn(painting);
         final reason = '${puzzle.id} ${viewport.size} $head, $title, $window';
         expect(head.overlaps(title.inflate(9.9)), isFalse, reason: reason);
         expect(window.contains(head.topLeft), isTrue, reason: reason);
         expect(window.contains(head.bottomRight), isTrue, reason: reason);
-        if (portrait) {
-          final figure = composition.foolVerticalBoundsIn(painting);
-          expect(
-            (figure.top + figure.bottom) / 2,
-            closeTo((title.bottom + tray.top) / 2, .01),
-            reason: reason,
-          );
-          expect(figure.top, greaterThan(title.bottom), reason: reason);
-          expect(figure.bottom, lessThan(tray.top), reason: reason);
-          expect(painting.left, window.left, reason: reason);
-          expect(painting.right, closeTo(window.right, .01), reason: reason);
-        }
+        final figure = composition.foolVerticalBoundsIn(painting);
+        expect(
+          (figure.top + figure.bottom) / 2,
+          closeTo((title.bottom + tray.top) / 2, .01),
+          reason: reason,
+        );
+        expect(figure.top, greaterThan(title.bottom), reason: reason);
+        expect(figure.bottom, lessThan(tray.top), reason: reason);
+        expect(painting.left, window.left, reason: reason);
+        expect(painting.right, closeTo(window.right, .01), reason: reason);
         final target = switch (puzzle.id) {
           '010' => TargetLabel.marketInlet,
           '023' => TargetLabel.floatingBarrel,
@@ -691,30 +680,18 @@ void main() {
         final tray = find.byKey(const Key('puzzle-board-tray'));
         final composition = GameplayComposition.forScene(world.scene);
         const image = Size(944, 1680);
-        for (final viewport in [const Size(320, 580), const Size(780, 390)]) {
+        for (final viewport in [const Size(320, 580), const Size(360, 640)]) {
           tester.view.physicalSize = viewport;
           await tester.pumpAndSettle();
           final stageBounds = tester.getRect(anchor);
           final trayBounds = tester.getRect(tray);
           expect(stageBounds.isEmpty, isFalse);
-          final Rect window;
-          if (viewport.width > viewport.height) {
-            expect(stageBounds.right, lessThan(trayBounds.left));
-            window = Rect.fromLTWH(
-              0,
-              0,
-              (stageBounds.right + trayBounds.left) / 2,
-              viewport.height,
-            );
-          } else {
-            expect(stageBounds.bottom, lessThan(trayBounds.top));
-            window = Rect.fromLTWH(0, 0, viewport.width, trayBounds.top);
-          }
+          expect(stageBounds.bottom, lessThan(trayBounds.top));
+          final window = Rect.fromLTWH(0, 0, viewport.width, trayBounds.top);
           final painting = composition.place(
             image,
             stageBounds,
             window,
-            portrait: viewport.width < viewport.height,
             title: tester.getRect(find.byKey(world.titleAnchor)),
           );
           expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
@@ -725,23 +702,21 @@ void main() {
             (puzzle) => puzzle.id == phase,
           );
           final words = puzzleWords(english, puzzle.textKey);
-          if (viewport.width < viewport.height) {
-            final plaque = tester.getRect(
-              find.widgetWithText(StoryPlaque, words.title),
-            );
-            final panels = find.byKey(const Key('header-edge-fill'));
-            expect(
-              plaque.left - tester.getRect(panels.first).right,
-              greaterThanOrEqualTo(6),
-            );
-            expect(
-              tester.getRect(panels.last).left - plaque.right,
-              greaterThanOrEqualTo(6),
-            );
-          }
-          final visibleTop = viewport.width < viewport.height
-              ? tester.getBottomLeft(find.text(words.objective)).dy
-              : stageBounds.top;
+          final plaque = tester.getRect(
+            find.widgetWithText(StoryPlaque, words.title),
+          );
+          final panels = find.byKey(const Key('header-edge-fill'));
+          expect(
+            plaque.left - tester.getRect(panels.first).right,
+            greaterThanOrEqualTo(6),
+          );
+          expect(
+            tester.getRect(panels.last).left - plaque.right,
+            greaterThanOrEqualTo(6),
+          );
+          final visibleTop = tester
+              .getBottomLeft(find.text(words.objective))
+              .dy;
           for (final goal in composition.goals.values) {
             expect(window.contains(point(goal.topLeft)), isTrue);
             expect(window.contains(point(goal.bottomRight)), isTrue);
@@ -2507,8 +2482,8 @@ void main() {
     expect(sizes(), List.filled(LifePool.capacity, 16));
     expectCentered(refilling: true);
 
-    tester.view.physicalSize = const Size(800, 360);
-    tester.view.padding = const FakeViewPadding(left: 48, right: 60);
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.padding = const FakeViewPadding(top: 48, bottom: 30);
     await tester.pumpAndSettle();
     expectCentered(refilling: true);
 

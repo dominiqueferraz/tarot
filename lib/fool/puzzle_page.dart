@@ -552,18 +552,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
                 child: LayoutBuilder(
                   builder: (context, viewport) {
-                    final wide =
-                        viewport.maxWidth >= BoardStyle.wideBreakpoint &&
-                        viewport.maxWidth > viewport.maxHeight;
-                    final diameter = wide ? 54.0 : 60.0;
-                    final plaqueTop = diameter - 9;
+                    const diameter = 60.0;
+                    const plaqueTop = diameter - 9;
                     final compactTitle = viewport.maxWidth < 330;
-                    final insetFromHeaderWidth = wide
-                        ? 0.0
-                        : math.max(
-                            0.0,
-                            (viewport.maxWidth - BoardStyle.headerWidth) / 2,
-                          );
+                    final insetFromHeaderWidth = math.max(
+                      0.0,
+                      (viewport.maxWidth - BoardStyle.headerWidth) / 2,
+                    );
                     final heading = Stack(
                       alignment: Alignment.topCenter,
                       children: [
@@ -575,8 +570,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                               key: _titleAnchor,
                               title: words.title,
                               subtitle: words.objective,
-                              titleSize: wide ? 28 : (compactTitle ? 19 : 25),
-                              fitText: wide,
+                              titleSize: compactTitle ? 19 : 25,
                               horizontalPadding: compactTitle ? 9 : 15,
                               subtitleStyle: compactTitle
                                   ? labelType.copyWith(
@@ -598,49 +592,28 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                       children: [
                         _navigation(
                           strings,
-                          heading: wide
-                              ? null
-                              : Padding(
-                                  padding: EdgeInsets.symmetric(
-                                    horizontal: compactTitle
-                                        ? 6
-                                        : BoardStyle.spacing,
-                                  ),
-                                  child: heading,
-                                ),
+                          heading: Padding(
+                            padding: EdgeInsets.symmetric(
+                              horizontal: compactTitle ? 6 : BoardStyle.spacing,
+                            ),
+                            child: heading,
+                          ),
                           plaqueTop: plaqueTop,
                           leadingBleed: leadingBleed + insetFromHeaderWidth,
                           trailingBleed: trailingBleed + insetFromHeaderWidth,
                         ),
                         Expanded(
                           child: Padding(
-                            padding: EdgeInsets.fromLTRB(
-                              wide ? 8 : 0,
-                              3,
-                              wide ? 8 : 0,
-                              7,
-                            ),
+                            padding: const EdgeInsets.only(top: 3, bottom: 7),
                             child: LayoutBuilder(
                               builder: (context, box) {
                                 const inset = BoardStyle.trayInset;
-                                final rail = _statusHeight;
-                                final width = wide
-                                    ? box.maxWidth -
-                                          BoardStyle.sidebarWidth -
-                                          BoardStyle.sidebarGap
-                                    : box.maxWidth;
-                                final maxBoardWidth =
-                                    (wide
-                                        ? math.min(width, BoardStyle.maxWidth)
-                                        : width) -
-                                    2 * inset;
+                                final maxBoardWidth = box.maxWidth - 2 * inset;
                                 final vertical = math.max(
                                   2.0,
                                   box.maxHeight -
-                                      rail -
-                                      (wide
-                                          ? BoardStyle.spacing
-                                          : BoardStyle.sceneGap) -
+                                      _statusHeight -
+                                      BoardStyle.sceneGap -
                                       2 * inset,
                                 );
                                 final portraitGap = composition.portraitGapFor(
@@ -673,12 +646,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                           minimumSceneReserve,
                                           vertical * .56,
                                         );
-                                final sceneReserve = wide
-                                    ? 0.0
-                                    : (portraitGap - sceneChromeHeight).clamp(
-                                        minimumSceneReserve,
-                                        maximumSceneReserve,
-                                      );
+                                final sceneReserve =
+                                    (portraitGap - sceneChromeHeight).clamp(
+                                      minimumSceneReserve,
+                                      maximumSceneReserve,
+                                    );
                                 final boardWidth = math.max(
                                   1.0,
                                   math.min(
@@ -689,62 +661,19 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                                 );
                                 final boardHeight =
                                     boardWidth / _size.aspectRatio;
-                                final leftPaneWidth =
-                                    (screen.width +
-                                        BoardStyle.sidebarWidth -
-                                        boardWidth -
-                                        2 * inset) /
-                                    2;
-                                final sideSceneHeight = math.min(
-                                  composition.sceneHeightFor(
-                                        math.max(
-                                          leftPaneWidth,
-                                          screen.height *
-                                              GameplayComposition
-                                                  .imageAspectRatio,
-                                        ),
-                                      ) +
-                                      8,
-                                  box.maxHeight * .58,
-                                );
                                 final sceneHeight = vertical - boardHeight;
                                 final resultOnBoard =
                                     boardHeight >= BoardStyle.resultMinHeight &&
-                                    boardWidth >= BoardStyle.sidebarWidth;
+                                    boardWidth >= BoardStyle.resultMinWidth;
                                 final board = _tableau(
                                   strings,
-                                  wide ? null : math.max(1.0, sceneHeight),
+                                  math.max(1.0, sceneHeight),
                                   boardWidth,
                                   showResult: _showResult && resultOnBoard,
                                 );
                                 final content = Align(
-                                  alignment: wide
-                                      ? Alignment.center
-                                      : Alignment.topCenter,
-                                  child: wide
-                                      ? Row(
-                                          mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            SizedBox(
-                                              width: BoardStyle.sidebarWidth,
-                                              child: Column(
-                                                mainAxisSize: MainAxisSize.min,
-                                                children: [
-                                                  Flexible(child: heading),
-                                                  _scene(
-                                                    BoardStyle.sidebarWidth,
-                                                    sideSceneHeight,
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              width: BoardStyle.sidebarGap,
-                                            ),
-                                            board,
-                                          ],
-                                        )
-                                      : board,
+                                  alignment: Alignment.topCenter,
+                                  child: board,
                                 );
                                 return _showResult && !resultOnBoard
                                     ? Stack(
@@ -858,7 +787,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   Widget _navigation(
     AppLocalizations strings, {
-    Widget? heading,
+    required Widget heading,
     required double plaqueTop,
     required double leadingBleed,
     required double trailingBleed,
@@ -885,16 +814,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       bleed: trailingBleed,
       child: PuzzleHelpButton(onPressed: _showHelp, minimalist: false),
     );
-    if (heading == null) {
-      return Row(
-        children: [
-          back,
-          Expanded(child: status),
-          help,
-        ],
-      );
-    }
-
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
@@ -1105,7 +1024,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   Widget _tableau(
     AppLocalizations strings,
-    double? sceneHeight,
+    double sceneHeight,
     double boardWidth, {
     required bool showResult,
   }) {
@@ -1114,10 +1033,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          if (sceneHeight != null) ...[
-            _scene(boardWidth, sceneHeight),
-            const SizedBox(height: BoardStyle.sceneGap),
-          ],
+          _scene(boardWidth, sceneHeight),
+          const SizedBox(height: BoardStyle.sceneGap),
           StoryPaper(
             key: const Key('puzzle-board-tray'),
             child: Padding(

@@ -6,7 +6,6 @@ import 'visuals.dart';
 
 enum StoryLandscape {
   titleScreen('title-world'),
-  titleWide('title-wide-world'),
   ridge('ridge-world'),
   quay('levels/lamplighter'),
   mill('levels/high-water'),
@@ -154,7 +153,6 @@ class StoryPlaque extends StatelessWidget {
     this.leading,
     this.titleSize = 30,
     this.horizontalPadding = 15,
-    this.fitText = false,
     super.key,
   });
 
@@ -164,7 +162,6 @@ class StoryPlaque extends StatelessWidget {
   final Widget? leading;
   final double titleSize;
   final double horizontalPadding;
-  final bool fitText;
 
   @override
   Widget build(BuildContext context) {
@@ -216,14 +213,7 @@ class StoryPlaque extends StatelessWidget {
           horizontal: horizontalPadding,
           vertical: 15,
         ),
-        child: fitText
-            ? LayoutBuilder(
-                builder: (context, space) => FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: SizedBox(width: space.maxWidth, child: content),
-                ),
-              )
-            : content,
+        child: content,
       ),
     );
   }

@@ -15,12 +15,9 @@ abstract final class BoardStyle {
   static const spacing = 10.0;
   static const frameWidth = 1.4;
   static const outerPadding = 16.0;
-  static const maxWidth = 490.0;
-  static const headerWidth = maxWidth + 36;
+  static const headerWidth = 526.0;
   static const resultMinHeight = 200.0;
-  static const sidebarWidth = 250.0;
-  static const sidebarGap = 22.0;
-  static const wideBreakpoint = 580.0;
+  static const resultMinWidth = 250.0;
   static const gridGutter = 6.0;
   static const sceneGap = 4.0;
   static const trayInset = 4.0;

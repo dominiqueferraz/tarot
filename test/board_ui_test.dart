@@ -40,8 +40,8 @@ const _largeText = (
   textScale: 1.35,
 );
 const _tablet = (
-  name: 'landscape tablet',
-  size: Size(1133, 744),
+  name: 'portrait tablet',
+  size: Size(834, 1194),
   padding: FakeViewPadding(top: 24, bottom: 28),
   textScale: 1.0,
 );

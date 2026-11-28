@@ -185,9 +185,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     final stage =
         anchor.localToGlobal(Offset.zero, ancestor: world) & anchor.size;
     final board = tray.localToGlobal(Offset.zero, ancestor: world);
-    final window = stage.right < board.dx
-        ? Rect.fromLTWH(0, 0, (stage.right + board.dx) / 2, size.height)
-        : Rect.fromLTWH(0, 0, size.width, board.dy);
+    final window = Rect.fromLTWH(0, 0, size.width, board.dy);
     final title = plaque is RenderBox && plaque.hasSize
         ? plaque.localToGlobal(Offset.zero, ancestor: world) & plaque.size
         : null;
@@ -271,9 +269,6 @@ class GameplayComposition {
 
   static GameplayComposition forScene(PuzzleScene scene) =>
       _gameplayCompositions[scene]!;
-
-  double sceneHeightFor(double width) =>
-      width / imageAspectRatio * foreground.height;
 
   double portraitGapFor(double width, Iterable<TargetLabel> targets) {
     final center = _foolCenter;
@@ -394,69 +389,11 @@ class GameplayComposition {
     bottom: painting.top + foolFeet * painting.height,
   );
 
-  Rect place(
-    Size image,
-    Rect stage,
-    Rect window, {
-    bool portrait = false,
-    Rect? title,
-  }) {
-    if (portrait) {
-      final painted = image * (window.width / image.width);
-      final midpoint = ((title?.bottom ?? stage.top) + window.bottom) / 2;
-      return Offset(window.left, midpoint - _foolCenter * painted.height) &
-          painted;
-    }
-
-    final painting = _placeWide(image, stage, window);
-    final clearance = title?.inflate(10);
-    final head = headBoundsIn(painting);
-    if (clearance != null && head.overlaps(clearance)) {
-      return painting.shift(Offset(0, clearance.bottom - head.top));
-    }
-    return painting;
-  }
-
-  Rect _placeWide(Size image, Rect stage, Rect window) {
-    final focus = _inImage(foreground, Offset.zero & image);
-    final cover = math.max(
-      window.width / image.width,
-      window.height / image.height,
-    );
-    final scale = math.min(
-      cover,
-      math.min(window.width / focus.width, stage.height / focus.height),
-    );
-    final painted = image * scale;
-    final left = _position(
-      preferred: window.center.dx - focus.center.dx * scale,
-      coverStart: window.right - painted.width,
-      coverEnd: window.left,
-      focusStart: window.left - focus.left * scale,
-      focusEnd: window.right - focus.right * scale,
-    );
-    final top = _position(
-      preferred: stage.center.dy - focus.center.dy * scale,
-      coverStart: window.bottom - painted.height,
-      coverEnd: window.top,
-      focusStart: stage.top - focus.top * scale,
-      focusEnd: stage.bottom - focus.bottom * scale,
-    );
-    return Offset(left, top) & painted;
-  }
-
-  double _position({
-    required double preferred,
-    required double coverStart,
-    required double coverEnd,
-    required double focusStart,
-    required double focusEnd,
-  }) {
-    final start = math.max(coverStart, focusStart);
-    final end = math.min(coverEnd, focusEnd);
-    if (start <= end) return preferred.clamp(start, end);
-    if (coverStart <= coverEnd) return preferred.clamp(coverStart, coverEnd);
-    return preferred.clamp(focusStart, math.max(focusStart, focusEnd));
+  Rect place(Size image, Rect stage, Rect window, {Rect? title}) {
+    final painted = image * (window.width / image.width);
+    final midpoint = ((title?.bottom ?? stage.top) + window.bottom) / 2;
+    return Offset(window.left, midpoint - _foolCenter * painted.height) &
+        painted;
   }
 
   Rect _inImage(Rect fraction, Rect image) => Rect.fromLTWH(
@@ -485,18 +422,16 @@ class _SceneryPainter extends CustomPainter {
       image.width.toDouble(),
       image.height.toDouble(),
     );
-    final portrait = anchor.window.width == size.width;
     final painting = composition.place(
       source.size,
       anchor.stage,
       anchor.window,
-      portrait: portrait,
       title: anchor.title,
     );
     final brush = Paint()..filterQuality = FilterQuality.medium;
     canvas.save();
-    canvas.clipRect(portrait ? Offset.zero & size : anchor.window);
-    if (portrait && painting.bottom < size.height) {
+    canvas.clipRect(Offset.zero & size);
+    if (painting.bottom < size.height) {
       _paintTerrain(
         canvas,
         size,
@@ -615,7 +550,6 @@ class _GoalLightPainter extends CustomPainter {
       imageSize,
       anchor.stage,
       anchor.window,
-      portrait: anchor.window.width == size.width,
       title: anchor.title,
     );
     for (final MapEntry(key: label, value: state) in feedback().entries) {

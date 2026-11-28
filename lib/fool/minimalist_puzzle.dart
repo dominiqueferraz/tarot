@@ -16,47 +16,37 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                 right: math.max(BoardStyle.outerPadding, safe.right),
               );
               final contentWidth = box.maxWidth - sides.horizontal;
-              final wide =
-                  contentWidth >= BoardStyle.wideBreakpoint &&
-                  box.maxWidth > box.maxHeight;
               final scaler = MediaQuery.textScalerOf(context);
-              final headerSpace = wide
-                  ? 58.0
-                  : 132 * scaler.scale(1).clamp(1, 2);
-              final maxWidth = wide
-                  ? contentWidth -
-                        BoardStyle.sidebarWidth -
-                        BoardStyle.sidebarGap
-                  : box.maxWidth -
-                        math.max(BoardStyle.gridGutter, safe.left) -
-                        math.max(BoardStyle.gridGutter, safe.right);
+              final headerSpace = 132 * scaler.scale(1).clamp(1, 2);
+              final maxWidth =
+                  box.maxWidth -
+                  math.max(BoardStyle.gridGutter, safe.left) -
+                  math.max(BoardStyle.gridGutter, safe.right);
               final sceneRatio = SceneLayout.ratio + 1;
               final tableauRatio = 1 / _size.aspectRatio + 1 / sceneRatio;
               final words = puzzleWords(strings, _puzzle.textKey);
-              final titleStyle = displayType(wide ? 29 : 34);
+              final titleStyle = displayType(34);
               final nominalHeight =
                   box.maxHeight -
                   headerSpace -
                   BoardStyle.spacing -
                   BoardStyle.frameWidth * 4 -
                   _statusHeight;
-              final availableHeight = wide
-                  ? nominalHeight
-                  : math.min(
-                      nominalHeight,
-                      box.maxHeight -
-                          kMinInteractiveDimension -
-                          10 -
-                          BoardStyle.spacing * 2 -
-                          BoardStyle.frameWidth * 4 -
-                          _statusHeight -
-                          _minimalistHeadingHeight(
-                            context,
-                            words,
-                            contentWidth,
-                            titleStyle,
-                          ),
-                    );
+              final availableHeight = math.min(
+                nominalHeight,
+                box.maxHeight -
+                    kMinInteractiveDimension -
+                    10 -
+                    BoardStyle.spacing * 2 -
+                    BoardStyle.frameWidth * 4 -
+                    _statusHeight -
+                    _minimalistHeadingHeight(
+                      context,
+                      words,
+                      contentWidth,
+                      titleStyle,
+                    ),
+              );
               final boardWidth = math.max(
                 1.0,
                 math.min(
@@ -82,37 +72,20 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                 children: [
                   _minimalistNavigation(strings, sides),
                   const SizedBox(height: 5),
-                  if (wide)
-                    Padding(
-                      padding: sides,
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          SizedBox(
-                            width: BoardStyle.sidebarWidth,
-                            child: heading,
-                          ),
-                          const SizedBox(width: BoardStyle.sidebarGap),
-                          board,
-                        ],
-                      ),
-                    )
-                  else ...[
-                    Padding(padding: sides, child: heading),
-                    const SizedBox(height: 5),
-                    Padding(
-                      padding: EdgeInsets.only(
-                        left: safe.left,
-                        right: safe.right,
-                      ),
-                      child: Center(child: board),
+                  Padding(padding: sides, child: heading),
+                  const SizedBox(height: 5),
+                  Padding(
+                    padding: EdgeInsets.only(
+                      left: safe.left,
+                      right: safe.right,
                     ),
-                    const SizedBox(height: BoardStyle.spacing),
-                  ],
+                    child: Center(child: board),
+                  ),
+                  const SizedBox(height: BoardStyle.spacing),
                 ],
               );
               final positioned = Align(
-                alignment: wide ? Alignment.center : const Alignment(0, -.30),
+                alignment: const Alignment(0, -.30),
                 child: content,
               );
               return _showResult && !resultOnBoard

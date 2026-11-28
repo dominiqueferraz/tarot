@@ -286,9 +286,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         scaffoldBackgroundColor: paper,
         splashFactory: InkRipple.splashFactory,
       ),
-      builder: (context, child) => CardEditionScope(
-        edition: _cardEdition ?? CardEdition.scenic,
-        child: child!,
+      builder: (context, child) => _PortraitViewport(
+        child: CardEditionScope(
+          edition: _cardEdition ?? CardEdition.scenic,
+          child: child!,
+        ),
       ),
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
@@ -313,6 +315,42 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                 ),
               ),
             ),
+    );
+  }
+}
+
+class _PortraitViewport extends StatelessWidget {
+  const _PortraitViewport({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final needsPortraitFrame = media.size.width > media.size.height;
+    final height = math.max(640.0, media.size.height);
+    final viewport = needsPortraitFrame
+        ? media
+              .removePadding(removeLeft: true, removeRight: true)
+              .removeViewPadding(removeLeft: true, removeRight: true)
+              .removeViewInsets(removeLeft: true, removeRight: true)
+              .copyWith(
+                size: Size(height * 2 / 3, height),
+                displayFeatures: const [],
+              )
+        : media;
+
+    return ColoredBox(
+      color: ink,
+      child: FittedBox(
+        fit: BoxFit.contain,
+        child: SizedBox.fromSize(
+          size: viewport.size,
+          child: ClipRect(
+            child: MediaQuery(data: viewport, child: child),
+          ),
+        ),
+      ),
     );
   }
 }
@@ -357,63 +395,52 @@ class _HomePage extends StatelessWidget {
     }
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
-      body: LayoutBuilder(
-        builder: (context, screen) => IllustratedWorld(
-          landscape: screen.maxWidth / screen.maxHeight > .60
-              ? StoryLandscape.titleWide
-              : StoryLandscape.titleScreen,
-          alignment: const Alignment(0, -.30),
-          child: SafeArea(
-            minimum: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-            child: LayoutBuilder(
-              builder: (context, viewport) {
-                final wide =
-                    viewport.maxWidth >= 600 &&
-                    viewport.maxWidth > viewport.maxHeight;
-                final titleWidth = (viewport.maxWidth * (wide ? .43 : .91))
-                    .clamp(150.0, 420.0);
-                final foolWidth = math.min(
-                  viewport.maxWidth * (wide ? .24 : .49),
-                  viewport.maxHeight * (wide ? .42 : .27),
-                );
-                final title = SizedBox(
-                  width: titleWidth,
-                  child: _HomeTitle(
-                    title: strings.appTitle,
-                    size: (titleWidth * .145).clamp(30.0, 58.0),
+      body: IllustratedWorld(
+        landscape: StoryLandscape.titleScreen,
+        alignment: const Alignment(0, -.30),
+        child: SafeArea(
+          minimum: const EdgeInsets.fromLTRB(18, 8, 18, 18),
+          child: LayoutBuilder(
+            builder: (context, viewport) {
+              final titleWidth = (viewport.maxWidth * .91).clamp(150.0, 420.0);
+              final foolWidth = math.min(
+                viewport.maxWidth * .49,
+                viewport.maxHeight * .27,
+              );
+              final title = SizedBox(
+                width: titleWidth,
+                child: _HomeTitle(
+                  title: strings.appTitle,
+                  size: (titleWidth * .145).clamp(30.0, 58.0),
+                ),
+              );
+              final play = SizedBox(
+                width: (titleWidth * .61).clamp(146.0, 224.0),
+                child: _HomePlay(
+                  label: strings.play,
+                  onPressed: () => onPlay(context),
+                ),
+              );
+              return Stack(
+                fit: StackFit.expand,
+                children: [
+                  Align(
+                    alignment: const Alignment(-.59, .24),
+                    child: FoolSprite(width: foolWidth),
                   ),
-                );
-                final play = SizedBox(
-                  width: (titleWidth * .61).clamp(146.0, 224.0),
-                  child: _HomePlay(
-                    label: strings.play,
-                    onPressed: () => onPlay(context),
+                  Align(alignment: const Alignment(0, -.83), child: title),
+                  Align(alignment: const Alignment(0, .75), child: play),
+                  Align(
+                    alignment: AlignmentDirectional.topEnd,
+                    child: TrailButton(
+                      tooltip: strings.settings,
+                      onPressed: () => _showSettings(context),
+                      icon: const Icon(Icons.settings_outlined, size: 22),
+                    ),
                   ),
-                );
-                return Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Align(
-                      alignment: Alignment(wide ? .44 : -.59, wide ? .48 : .24),
-                      child: FoolSprite(width: foolWidth),
-                    ),
-                    Align(
-                      alignment: Alignment(0, wide ? -.85 : -.83),
-                      child: title,
-                    ),
-                    Align(alignment: const Alignment(0, .75), child: play),
-                    Align(
-                      alignment: AlignmentDirectional.topEnd,
-                      child: TrailButton(
-                        tooltip: strings.settings,
-                        onPressed: () => _showSettings(context),
-                        icon: const Icon(Icons.settings_outlined, size: 22),
-                      ),
-                    ),
-                  ],
-                );
-              },
-            ),
+                ],
+              );
+            },
           ),
         ),
       ),
