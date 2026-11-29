@@ -1999,7 +1999,7 @@ void main() {
           'C3',
           english.labelWithDetail(
             english.bowCord,
-            exactMarkerLabel(
+            markerRequestLabel(
               english,
               puzzle.targets[puzzle.size.parseCell('C3')]!,
               progress: 1,
@@ -2298,7 +2298,7 @@ void main() {
                   puzzle.size.cellLabel(cell),
                   portuguese.labelWithDetail(
                     targetName(portuguese, target.label),
-                    exactMarkerLabel(portuguese, target),
+                    markerRequestLabel(portuguese, target),
                   ),
                 )
               : targetSemantics(
@@ -2408,7 +2408,7 @@ void main() {
             ? find.bySemanticsLabel(
                 spanish.labelWithDetail(
                   targetName(spanish, target.label),
-                  exactMarkerLabel(spanish, target),
+                  markerRequestLabel(spanish, target),
                 ),
               )
             : previewTarget(
@@ -2438,7 +2438,7 @@ void main() {
             cell,
             spanish.labelWithDetail(
               targetName(spanish, target.label),
-              exactMarkerLabel(spanish, target),
+              markerRequestLabel(spanish, target),
             ),
           ),
         ),

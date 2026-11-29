@@ -323,6 +323,7 @@ class CampaignTable {
         deal.values,
         markers,
         math.min(6, style.traceLength),
+        progress: progress,
         powers: deal.powers,
       ).forEach(consider);
     }
@@ -420,13 +421,11 @@ class CampaignTable {
     final remaining = _remaining(progress);
     final needed = <_Card, int>{};
     final held = <_Card, int>{};
-    if (puzzle.groupsTraces || puzzle.rankLimit != null) {
+    if (puzzle.groupsTraces) {
       for (final entry in puzzle.targets.entries) {
         final count = remaining[entry.key]!;
-        final rank = puzzle.rankLimit == null
-            ? entry.value.rank
-            : entry.value.slotAt(progress[entry.key]!);
-        if (count == 0 || rank == null) continue;
+        final rank = entry.value.rank;
+        if (count == 0) continue;
         needed.update(
           (entry.value.suit, rank),
           (other) => math.max(other, count),
@@ -579,6 +578,7 @@ class CampaignTable {
         markers,
         3,
         deliveriesOnly: powers.isEmpty,
+        progress: projected,
         powers: powers,
       ).forEach(consider);
     }
@@ -591,6 +591,7 @@ class CampaignTable {
     Map<int, int> markers,
     int maxCards, {
     bool deliveriesOnly = false,
+    required Map<int, int> progress,
     Map<int, BoardPower> powers = const {},
   }) sync* {
     for (var start = 0; start < board.length; start++) {
@@ -612,6 +613,7 @@ class CampaignTable {
             path.last,
             markers: markers,
             reach: math.max(1, total),
+            progress: progress,
             powers: powers,
             previousCard: powers.containsKey(path.last)
                 ? path.where((cell) => board[cell] != null).lastOrNull

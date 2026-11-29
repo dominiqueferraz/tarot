@@ -141,7 +141,9 @@ class PuzzleRefill {
       markerSteps,
       markerCells,
     );
-    if (keepPlayable) _keepBoardPlayable(next, falls, stroke, values, powers);
+    if (keepPlayable) {
+      _keepBoardPlayable(next, falls, stroke, values, powers, progress);
+    }
     return (
       board: List.unmodifiable(next),
       falls: List.unmodifiable(falls),
@@ -396,8 +398,16 @@ class PuzzleRefill {
     Stroke stroke,
     Map<int, int> values,
     Map<int, BoardPower> powers,
+    Map<int, int> progress,
   ) {
-    if (checker.hasLegalStroke(next, values: values, powers: powers)) return;
+    if (checker.hasLegalStroke(
+      next,
+      values: values,
+      powers: powers,
+      progress: progress,
+    )) {
+      return;
+    }
     final refill = puzzle.refill;
     final supply = refill is GuidedRefill ? refill.supply : null;
     final changeable = {

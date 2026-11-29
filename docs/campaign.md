@@ -21,7 +21,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 |---|---|---|
 | 001 | Aiming, leaping, and squares and rectangles with one suit or one of each suit. Ranks and packing support these strokes. | Core |
 | 002 | Water and leaping over it | Obstacle |
-| 006 | Exact-card aiming by the printed suit and rank of the last card | Target |
+| 006 | Aiming at targets that change their requested suit after a delivery | Target |
 | 011 | Diamonds that clear one suit across the board | Core |
 | 016 | The Fool and cane cascades, after all ten journey fragments | Trump |
 | 021 | Moving targets | Target |

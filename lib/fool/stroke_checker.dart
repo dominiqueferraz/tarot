@@ -216,6 +216,7 @@ class StrokeChecker {
     int? reach,
     Map<int, BoardPower> powers = const {},
     int? previousCard,
+    Map<int, int> progress = const {},
   }) sync* {
     final rank = math.min(puzzle.rankLimit ?? 1, reach ?? values[from] ?? 1);
     final suit =
@@ -235,7 +236,7 @@ class StrokeChecker {
         final target = _targetAt(cell, markers);
         if (target != null &&
             suit != null &&
-            puzzle.targets[target]!.suit != suit) {
+            puzzle.targets[target]!.suitAt(progress[target] ?? 0) != suit) {
           continue;
         }
         if (target != null ||
@@ -255,6 +256,7 @@ class StrokeChecker {
     List<int> path, {
     Map<int, int> markers = const {},
     Map<int, BoardPower> powers = const {},
+    Map<int, int> progress = const {},
   }) {
     final cells = [path.first];
     int? ordinary = board[path.first] == null ? null : path.first;
@@ -271,6 +273,7 @@ class StrokeChecker {
         reach: math.max(1, total),
         powers: powers,
         previousCard: ordinary,
+        progress: progress,
       ).toSet();
       var next = index + 1;
       while (next < path.length && !reachable.contains(path[next])) {
@@ -296,8 +299,16 @@ class StrokeChecker {
     int cell, {
     required Map<int, int> markers,
     Map<int, BoardPower> powers = const {},
+    Map<int, int> progress = const {},
   }) {
-    final cards = trail(board, values, path, markers: markers, powers: powers);
+    final cards = trail(
+      board,
+      values,
+      path,
+      markers: markers,
+      powers: powers,
+      progress: progress,
+    );
     if (cards == null || _targetAt(cards.last, markers) != null) return false;
     final ordinary = cards.where((cell) => board[cell] != null);
     final total = ordinary.fold(0, (sum, card) => sum + (values[card] ?? 1));
@@ -309,6 +320,7 @@ class StrokeChecker {
       reach: math.max(1, total),
       powers: powers,
       previousCard: ordinary.lastOrNull,
+      progress: progress,
     ).where((end) => !cards.contains(end)).toSet();
     return _between(cards.last, cell, reachable);
   }
@@ -347,6 +359,7 @@ class StrokeChecker {
         end,
         reach: total,
         markers: markers,
+        progress: progress,
       )) {
         if (used.contains(next)) continue;
         final target = _targetAt(next, markers);
@@ -354,7 +367,6 @@ class StrokeChecker {
           if (!_acceptsDelivery(
             puzzle.targets[target]!,
             board[end]!,
-            values[end] ?? 1,
             progress[target] ?? 0,
             previous,
             end,
@@ -387,6 +399,7 @@ class StrokeChecker {
         start,
         reach: rank,
         markers: markers,
+        progress: progress,
       )) {
         if (board[next] == null) continue;
         search(start, next, rank + (values[next] ?? 1), 2, {start, next});
@@ -398,15 +411,14 @@ class StrokeChecker {
   bool _acceptsDelivery(
     PuzzleTarget goal,
     Suit suit,
-    int rank,
     int progress,
     int previous,
     int end,
     int target,
   ) {
     final direction = goal.aimDirection;
-    return goal.suit == suit &&
-        goal.takesCard(rank, progress) &&
+    return progress < goal.quota &&
+        goal.suitAt(progress) == suit &&
         _straight(previous, end, target) &&
         (direction == null || _size.aimsAlong(end, target, direction));
   }
@@ -421,7 +433,14 @@ class StrokeChecker {
     Map<int, BoardPower> powers,
     int move,
   ) {
-    final cells = trail(board, values, path, markers: markers, powers: powers);
+    final cells = trail(
+      board,
+      values,
+      path,
+      markers: markers,
+      powers: powers,
+      progress: progress,
+    );
     if (cells == null) return null;
     final target = _targetAt(cells.last, markers);
     final cards = target == null ? cells : cells.sublist(0, cells.length - 1);
@@ -431,7 +450,7 @@ class StrokeChecker {
     final suit = board[ordinary.last]!;
     final total = ordinary.fold(0, (sum, cell) => sum + (values[cell] ?? 1));
     final goal = puzzle.targets[target];
-    final requestsCard = goal?.slots.isNotEmpty ?? false;
+    final requestsCard = goal?.switchesSuit ?? false;
     final terminalRank = values[end] ?? 1;
     if (requestsCard && board[end] == null) return null;
     final card = requestsCard ? terminalRank : math.min(limit, total);
@@ -449,7 +468,6 @@ class StrokeChecker {
       if (!_acceptsDelivery(
         goal!,
         suit,
-        card,
         progress[target] ?? 0,
         cards[cards.length - 2],
         end,
@@ -495,7 +513,7 @@ class StrokeChecker {
     final caneSources = <int, Set<int>>{};
     for (final entry in puzzle.targets.entries) {
       final marker = entry.value;
-      if (marker.slots.isNotEmpty ||
+      if (marker.switchesSuit ||
           puzzle.movingMarkers.containsKey(entry.key) &&
               !markers.containsValue(entry.key)) {
         continue;
@@ -913,6 +931,7 @@ class StrokeChecker {
     List<Suit?> layout, {
     Map<int, int> values = const {},
     Map<int, BoardPower> powers = const {},
+    Map<int, int> progress = const {},
   }) {
     final limit = puzzle.rankLimit;
     for (var cell = 0; cell < _size.cellCount; cell++) {
@@ -920,7 +939,7 @@ class StrokeChecker {
       if (suit == null) continue;
       if (limit == null
           ? _size.neighbours(cell).any((next) => layout[next] == suit)
-          : stepsFrom(layout, values, cell).any(
+          : stepsFrom(layout, values, cell, progress: progress).any(
               (next) => layout[next] != null && (values[next] ?? 1) < limit,
             )) {
         return true;
@@ -932,6 +951,7 @@ class StrokeChecker {
         values,
         cell,
         powers: powers,
+        progress: progress,
       ).any((next) => layout[next] != null),
     )) {
       return true;

@@ -123,6 +123,7 @@ class PuzzleDeal {
     path,
     markers: _aimableMarkers,
     powers: powers,
+    progress: _progress,
   );
 
   bool canJumpPast(List<int> path, int cell) => _checker.canJumpPast(
@@ -132,6 +133,7 @@ class PuzzleDeal {
     cell,
     markers: _aimableMarkers,
     powers: powers,
+    progress: _progress,
   );
 
   Stroke? inspect(List<int> path, {bool armLink = false}) => _checker.inspect(
@@ -158,6 +160,8 @@ class PuzzleDeal {
         guide.cue == GuideCue.exactAim &&
             (stroke.isShape ||
                 stroke.delivery == null && stroke.deliveries.isEmpty) ||
+        guide.cue == GuideCue.suitAim &&
+            puzzle.targets[stroke.delivery?.target]?.switchesSuit != true ||
         (guide.cue == GuideCue.power || guide.cue == GuideCue.moving) &&
             stroke.delivery == null ||
         guide.cue == GuideCue.exactSquare &&

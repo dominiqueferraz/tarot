@@ -216,19 +216,18 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       _ => 'five',
     }, suitName(strings, suit));
 
-String exactMarkerLabel(
+String markerRequestLabel(
   AppLocalizations strings,
   PuzzleTarget target, {
   int progress = 0,
 }) {
-  final rank = target.slots.isEmpty ? target.rank : target.slotAt(progress);
   final count = strings.targetProgress(progress, target.quota);
-  return rank == null
-      ? count
-      : strings.labelWithDetail(
-          rankedPieceName(strings, target.suit, rank),
-          count,
-        );
+  final suit = target.suitAt(progress);
+  if (suit == null) return count;
+  final request = target.switchesSuit
+      ? suitName(strings, suit)
+      : rankedPieceName(strings, suit, target.rank);
+  return strings.labelWithDetail(request, count);
 }
 
 List<Offset> suitOffsets(int count, double radius, {required double start}) =>

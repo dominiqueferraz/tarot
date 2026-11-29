@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
@@ -49,17 +50,72 @@ const _tablet = (
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late PuzzleCatalog catalog;
+  late PuzzleCatalog rankedCatalog;
   late Artwork artwork;
 
   setUpAll(() async {
     catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
+    rankedCatalog = PuzzleCatalog.parse(
+      await rootBundle.loadString('assets/puzzles/marks.json'),
+    );
     artwork = await Artwork.load();
   });
 
   for (final edition in CardEdition.values) {
     for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets(
+        'suit requests switch on the board in ${edition.name} / ${locale.languageCode}',
+        (tester) async {
+          _prepareView(tester);
+          _resize(tester, _phone);
+          final puzzle = rankedCatalog.puzzles.firstWhere(
+            (puzzle) => puzzle.id == '006',
+          );
+          final strings = lookupAppLocalizations(locale);
+          final target = puzzle.targets[puzzle.size.parseCell('C4')]!;
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              catalog: rankedCatalog,
+              artwork: artwork,
+              initialCardEdition: edition,
+              initialLanguage: locale.languageCode,
+              unlockedPuzzle: puzzle.id,
+            ),
+          );
+          await openPhase(tester, puzzle.id, strings: strings);
+          final icon = find.byKey(const Key('target-suit-C4'));
+          void expectSuit(Suit suit, int progress) {
+            final painter =
+                tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
+            expect(painter.suit, suit);
+            expect(painter.rank, 1);
+            expect(
+              find.bySemanticsLabel(
+                strings.labelWithDetail(
+                  'C4',
+                  strings.labelWithDetail(
+                    targetName(strings, target.label),
+                    strings.labelWithDetail(
+                      suitName(strings, suit),
+                      strings.targetProgress(progress, target.quota),
+                    ),
+                  ),
+                ),
+              ),
+              findsOneWidget,
+            );
+          }
+
+          expectSuit(Suit.coin, 0);
+          await dragStroke(tester, 'A4 B4 C4', size: puzzle.size);
+          expectSuit(Suit.cup, 1);
+          await dragStroke(tester, 'E4 D4 C4', size: puzzle.size);
+          expectSuit(Suit.coin, 2);
+        },
+      );
+
       testWidgets(
         'board UI contract for ${edition.name} / ${locale.languageCode}',
         (tester) async {

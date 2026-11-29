@@ -381,7 +381,7 @@
     "CWC.WWSO",
     "OOCSCWWC",
     "OOOOOLOO",
-    "OOLOOOOS",
+    "OOLCCOOS",
     "WSW.OOSC",
     "OSOOS.SS"
    ],
@@ -400,9 +400,9 @@
     "seed": 106,
     "weights": {
      "W": 1,
-     "C": 1,
+     "C": 3,
      "S": 1,
-     "O": 6
+     "O": 4
     },
     "ranks": {
      "1": 9,
@@ -414,20 +414,18 @@
    "targets": [
     {
      "cell": "C4",
-     "suit": "O",
      "label": "westPan",
-     "slots": "2 3 2 3 2"
+     "requests": "O C O C O"
     },
     {
      "cell": "F3",
-     "suit": "O",
      "label": "eastPan",
-     "slots": "3 2 3 2 3"
+     "requests": "O C O C O"
     }
    ],
    "guide": [
     {
-     "cue": "exactAim",
+     "cue": "suitAim",
      "path": "A4 B4 C4",
      "hint": [
       0.5,
@@ -446,18 +444,18 @@
      ]
     },
     {
-     "cue": "exactAim",
-     "path": "A4 B4 C4",
+     "cue": "suitAim",
+     "path": "E4 D4 C4",
      "hint": [
-      0.5,
+      4.5,
       2.96,
       "bottom"
      ],
      "arrivals": [
       "",
-      "S",
       "",
       "",
+      "O",
       "",
       "",
       "",
@@ -800,9 +798,9 @@
     "seed": 112,
     "weights": {
      "W": 2,
-     "C": 2,
+     "C": 3,
      "S": 2,
-     "O": 5
+     "O": 4
     },
     "ranks": {
      "1": 9,
@@ -814,9 +812,8 @@
    "targets": [
     {
      "cell": "B3",
-     "suit": "O",
      "label": "nearBankBell",
-     "slots": "2 2 2 2 2"
+     "requests": "O C O C O"
     }
    ]
   },
@@ -950,9 +947,9 @@
     "seed": 115,
     "weights": {
      "W": 2,
-     "C": 2,
+     "C": 4,
      "S": 2,
-     "O": 6
+     "O": 4
     },
     "ranks": {
      "1": 9,
@@ -964,9 +961,8 @@
    "targets": [
     {
      "cell": "D3",
-     "suit": "O",
      "label": "paymentPan",
-     "slots": "3 4 3 4 3"
+     "requests": "O C O C O"
     }
    ]
   },
@@ -1080,9 +1076,9 @@
     "seed": 117,
     "weights": {
      "W": 2,
-     "C": 2,
+     "C": 3,
      "S": 2,
-     "O": 5
+     "O": 4
     },
     "ranks": {
      "1": 11,
@@ -1100,9 +1096,8 @@
     },
     {
      "cell": "E4",
-     "suit": "O",
      "label": "farBankBell",
-     "slots": "2 3 2"
+     "requests": "O C O"
     }
    ],
    "ranks": [
@@ -1249,8 +1244,8 @@
     "weights": {
      "W": 2,
      "C": 2,
-     "S": 6,
-     "O": 3
+     "S": 5,
+     "O": 4
     },
     "ranks": {
      "1": 8,
@@ -1262,9 +1257,8 @@
    "targets": [
     {
      "cell": "C3",
-     "suit": "S",
      "label": "bowCord",
-     "slots": "2 3 4 2"
+     "requests": "S O S O"
     },
     {
      "cell": "E5",
@@ -1440,9 +1434,9 @@
     "seed": 123,
     "weights": {
      "W": 2,
-     "C": 5,
+     "C": 6,
      "S": 2,
-     "O": 7
+     "O": 6
     },
     "ranks": {
      "1": 5,
@@ -1454,9 +1448,8 @@
    "targets": [
     {
      "cell": "D3",
-     "suit": "O",
      "label": "paymentPan",
-     "slots": "2 3 2 4"
+     "requests": "O C O C"
     },
     {
      "cell": "G3",

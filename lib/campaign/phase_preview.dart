@@ -106,8 +106,8 @@ class _PhaseTargets extends StatelessWidget {
               Semantics(
                 label: strings.labelWithDetail(
                   targetName(strings, target.label),
-                  target.isExact
-                      ? exactMarkerLabel(strings, target)
+                  (target.isExact || target.switchesSuit)
+                      ? markerRequestLabel(strings, target)
                       : strings.suitAndQuota(
                           suitName(strings, target.suit),
                           target.quota,

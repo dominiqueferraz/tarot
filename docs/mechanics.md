@@ -14,7 +14,7 @@ Unmarked rules are Adopted.
 1. **Cards have a suit and a rank.** Wands, Cups, Swords and Coins, from Ace upward.
 2. **A trace makes a card.** Join cards of one suit. Their ranks add up into one card at the end of the path.
 3. **Rank is jump.** A step can reach as far as the rank of the card made so far.
-4. **Draw into a target to fill it.** Pip targets take every pip in the chain. Exact targets take the last card’s printed suit and rank. Stop before a target and the cards stay on the board.
+4. **Draw into a target to fill it.** Pip targets take every pip in the chain. Suit requests take the last card if it matches the displayed suit, then show the next suit. Stop before a target and the cards stay on the board.
 5. **Shapes clear.** Squares and rectangles clear their area. Use one suit or one of each suit at their four corners. Diamonds need one suit at all four tips and clear that suit across the board. Any ranks work. Shapes score nothing.
 6. **Trumps are wild and fire when cleared.** The Fool leaves four canes. Trace through one to sweep a row or column and feed the matching markers.
 
@@ -32,7 +32,7 @@ Shapes arrange the board and traces act on the targets. These rules hold from th
 | I · The Magician onward · from 025 | Five | Adopted |
 | Later raises, up to Ten | Each raise opens an act. Seven from 171 and Ten from 311 are the draft. | Proposed, subject to a thumb-size reading test |
 
-Raising the limit changes a number in a known rule, so it uses no debut slot. Ranks above the limit are never dealt, asked for or made.
+Raising the limit changes a number in a known rule, so it uses no debut slot. Ranks above the limit are never dealt or made.
 
 - **Rank mix.** Each level's supply states the ranks it deals as well as its suits. The mix is the main difficulty dial. [Choosing a rank mix](#choosing-a-rank-mix)
 
@@ -43,7 +43,7 @@ A stroke is a trace or a shape. Each committed stroke spends one move. The first
 ### Trace
 
 - **Path.** Join cards of one suit along rows and columns. The path can turn and visits each cell once. Every trace needs at least two cards, including a trace into a target.
-- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump can pass over water, cards it cannot join, and targets of a different suit from the last ordinary card in the trace. Walls, joinable cards, and same-suit targets stop the jump. Before the trace has a suit, any target stops it.
+- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump can pass over water, cards it cannot join, targets displaying a different suit, and completed suit requests. Walls, joinable cards, and targets displaying the suit of the last ordinary card stop the jump. Before the trace has a suit, any target stops it.
 - **Pivot.** From its debut, a step can also join two cards of the same rank and different suits. The last card sets the suit of the card the trace makes.
 - **Drawing.** Dragging across the skipped cells makes the same jump. Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
 - **Total.** Add the ranks of the ordinary cards. Trumps add nothing.
@@ -58,7 +58,7 @@ A stroke is a trace or a shape. Each committed stroke spends one move. The first
 | Three → Two | 5 | Four at the end, Ace before it |
 | Two → Four | 6 | The same cards in the same cells, so it isn't a stroke |
 
-**Delivering.** End the path on a target. Go straight through the last card into the target. The rank built by the chain sets the final jump and the last card sets the suit. Match any printed direction. A pip target takes the whole chain and counts every pip, including before a pivot. The rank limit caps reach and cards on the board. The pip count can exceed it. An exact request takes the last ordinary card before the target, using its printed suit and rank. The preceding cards still determine reach and pack among themselves using their own pips. If the target refuses the delivery, the trace spends nothing.
+**Delivering.** End the path on a target. Go straight through the last card into the target. The rank built by the chain sets the final jump and the last card sets the suit. Match any printed direction. A pip target takes the whole chain and counts every pip, including before a pivot. The rank limit caps reach and cards on the board. The pip count can exceed it. A suit request takes the last card before the target if it is an ordinary card of the displayed suit. Any rank works, and each delivery advances the request by one card. The preceding cards still determine reach and pack among themselves using their own pips. If the target refuses the delivery, the trace spends nothing.
 
 A trace that delivers nothing and leaves every cell unchanged spends nothing. While drawing, show the path with an unbroken arc across water, the card it would make, the target's projected pip count and the cells its power would change.
 
@@ -85,7 +85,7 @@ A gesture that forms no legal stroke spends nothing and changes nothing.
 
 - **Fixed targets** are board objects with a name, an artwork, a suit and a goal. Wands light lamps and markers, Cups fill inlets and basins, Swords cut cords, Coins load pans and ring bells.
 - **Pips.** Most targets have a goal in pips. A delivery fills as many pips as the entire chain contains. Goals are multiples of five, up to 50.
-- **Requests.** Some targets ask for exact cards in order, and each takes one card. The target shows the next card it wants. Requests debut at 006.
+- **Requests.** Some fixed targets ask for an ordered sequence of suits. They show the current suit and the number of deliveries made. A hit replaces the suit symbol with the next one in the sequence. The symbol disappears when the sequence is complete.
 - **Count.** Show progress over the goal, such as 12/35. The level clears when every goal is met. Filled pips stay filled, except on fading targets.
 
 ### Target powers
@@ -126,7 +126,7 @@ When consumed by a trace, shape, or another power, the Fool replaces four distin
 
 A cane joins a trace or a delivery without adding pips. It sweeps the row or column of the segment into it. A cane that starts the trace uses the outgoing segment. A sweep clears the full line across gaps and hits any power on that line. Each cane hit by a sweep queues a perpendicular sweep. A cane consumed by a shape leaves with the shape. A cane created earlier in the same resolution can join the queue if a later sweep reaches it.
 
-After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. An exact request advances only when a trace aims through its requested card. The preview marks swept cells and Fool replacements. The turn shows each sweep and carries the collected pips to their markers before the fall.
+After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. Suit requests advance through aimed deliveries. The preview marks swept cells and Fool replacements. The turn shows each sweep and carries the collected pips to their markers before the fall.
 
 [All 22 powers](trumps.md)
 
@@ -210,12 +210,12 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The app ships levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, exact requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
+The app ships levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
 
 | Rule | Playtest build | Shipped campaign |
 |---|---|---|
 | Ranked cards, packing, jumps, drawing into targets | Built | Aces, adjacent aim, progress per card |
-| Pips and requests | Built | Quotas and requests |
+| Pips and switching suit requests | Built | Quotas and exact-rank requests |
 | Target powers, pivots | Built | None |
 | Squares and rectangles with one suit or four suits, clearing only | Built | Any-suit squares, area scoring |
 | Diamonds that clear a suit across the board | Built | Clear a suit |

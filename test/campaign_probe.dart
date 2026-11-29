@@ -280,6 +280,9 @@ _Move? _pickMove(
   final markers = {
     for (final marker in deal.markerCells.entries) marker.value: marker.key,
   };
+  final progress = {
+    for (final cell in deal.puzzle.targets.keys) cell: deal.progressAt(cell),
+  };
   final path = <int>[];
   final visited = <int>{};
   for (var start = 0; start < board.length; start++) {
@@ -300,6 +303,7 @@ _Move? _pickMove(
           deal.values,
           cell,
           markers: markers,
+          progress: progress,
           reach: path.fold<int>(0, (sum, card) => sum + deal.valueAt(card)),
         )) {
           if (visited.contains(next)) continue;

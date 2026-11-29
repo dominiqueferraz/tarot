@@ -858,9 +858,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       GuideCue.merge => strings.guideRankedMerge(
         rankedPieceName(strings, stroke.suit, stroke.merge!.value),
       ),
-      GuideCue.exactAim when ranked => strings.guideSlot(
-        rankedPieceName(strings, stroke.suit, stroke.card!),
-      ),
+      GuideCue.suitAim => strings.guideSuitRequest(suit),
       GuideCue.exactAim => strings.guideRankedAim(
         rankedPieceName(
           strings,
@@ -1115,8 +1113,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   child: ScoringSuits(
                     artwork: widget.artwork,
                     suits: {
-                      for (final target in _puzzle.targets.values)
-                        if (!target.isExact) target.suit,
+                      for (final entry in _puzzle.targets.entries)
+                        if (!entry.value.isExact)
+                          ?entry.value.suitAt(_displayProgress(entry.key)),
                     },
                     rankedCards: {
                       for (final target in _puzzle.targets.values)
@@ -1361,7 +1360,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   int _previewPips(int cell) =>
-      _preview?.delivery?.target == cell && _puzzle.targets[cell]!.slots.isEmpty
+      _preview?.delivery?.target == cell && !_puzzle.targets[cell]!.switchesSuit
       ? _preview!.gains[cell]!
       : 0;
 
@@ -1375,7 +1374,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
     final pending = _previewPips(cell);
-    final slot = target.slotAt(progress);
+    final suit = target.suitAt(progress);
     final label = _size.cellLabel(cell);
     final visualProgress = _puzzle.movingMarkers.isEmpty
         ? _fixtureProgress(cell)
@@ -1391,24 +1390,25 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         child: ExcludeSemantics(
           child: Stack(
             children: [
-              Positioned.fromRect(
-                rect: targetCellRect(placement.suitBounds, pitch),
-                child: DecoratedBox(
-                  decoration: BoxDecoration(
-                    border: highlighted ? Border.all(color: gold) : null,
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: CustomPaint(
-                    key: Key('target-suit-$label'),
-                    painter: RankedPipsPainter(
-                      widget.artwork,
-                      target.suit,
-                      slot ?? target.rank,
-                      opacity: complete ? .55 : 1,
+              if (suit != null)
+                Positioned.fromRect(
+                  rect: targetCellRect(placement.suitBounds, pitch),
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      border: highlighted ? Border.all(color: gold) : null,
+                      borderRadius: BorderRadius.circular(4),
+                    ),
+                    child: CustomPaint(
+                      key: Key('target-suit-$label'),
+                      painter: RankedPipsPainter(
+                        widget.artwork,
+                        suit,
+                        target.rank,
+                        opacity: complete ? .55 : 1,
+                      ),
                     ),
                   ),
                 ),
-              ),
               Positioned.fromRect(
                 rect: targetCellRect(placement.counterBounds, pitch),
                 child: BoardTargetCounter(
@@ -1518,7 +1518,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final label = _puzzle.requestsCard(target)
         ? strings.labelWithDetail(
             targetName(strings, target.label),
-            exactMarkerLabel(strings, target, progress: _displayProgress(key)),
+            markerRequestLabel(
+              strings,
+              target,
+              progress: _displayProgress(key),
+            ),
           )
         : strings.namedTargetProgress(
             targetName(strings, target.label),
@@ -1530,11 +1534,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final loss = _turn == null ? _deal.faded[cell] : null;
     return [
       label,
-      if (!_puzzle.requestsCard(target))
-        if (target.slotAt(_displayProgress(key)) case final slot?)
-          rankedPieceName(strings, target.suit, slot)
-        else
-          suitName(strings, target.suit),
+      if (!_puzzle.requestsCard(target)) suitName(strings, target.suit),
       if (target.aimDirection case final direction?)
         aimDirectionName(strings, direction),
       if (loss != null)
@@ -1547,8 +1547,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     return _puzzle.targets.entries
         .where((entry) => _deal.progressAt(entry.key) < entry.value.quota)
         .map((entry) {
-          final progress = entry.value.isExact
-              ? exactMarkerLabel(
+          final progress = entry.value.isExact || entry.value.switchesSuit
+              ? markerRequestLabel(
                   strings,
                   entry.value,
                   progress: _deal.progressAt(entry.key),

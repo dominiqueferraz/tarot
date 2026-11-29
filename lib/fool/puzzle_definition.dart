@@ -123,6 +123,7 @@ enum GuideCue {
   aim,
   merge,
   exactAim,
+  suitAim,
   exactSquare,
   wildcard,
   rankCorners,
@@ -327,7 +328,7 @@ class PuzzleTarget {
     this.kind, {
     this.aimDirection,
     this.requirements = const {},
-    this.slots = const [],
+    this.requestSuits = const [],
   });
 
   final Suit suit;
@@ -337,12 +338,13 @@ class PuzzleTarget {
   final TargetKind kind;
   final BoardDirection? aimDirection;
   final Map<Suit, int> requirements;
-  final List<int> slots;
+  final List<Suit> requestSuits;
 
-  int? slotAt(int progress) => progress < slots.length ? slots[progress] : null;
+  bool get switchesSuit => requestSuits.isNotEmpty;
 
-  bool takesCard(int rank, int progress) =>
-      progress < quota && (slots.isEmpty || slots[progress] == rank);
+  Suit? suitAt(int progress) => switchesSuit
+      ? (progress < requestSuits.length ? requestSuits[progress] : null)
+      : suit;
 
   bool get isExact => requirements.isNotEmpty;
   int get rank => requirements.values.singleOrNull ?? 1;
@@ -350,7 +352,7 @@ class PuzzleTarget {
   bool acceptsCard(Suit cardSuit, int cardRank) =>
       suit == cardSuit && rank == cardRank;
 
-  Iterable<Suit> get scoringSuits => isExact ? requirements.keys : [suit];
+  Iterable<Suit> get scoringSuits => switchesSuit ? requestSuits : [suit];
 }
 
 sealed class MovingMarker {
@@ -500,7 +502,7 @@ class PuzzleDefinition {
   bool get showsRanks => rankLimit != null || groupsTraces;
 
   bool requestsCard(PuzzleTarget target) =>
-      rankLimit == null ? groupsTraces : target.slots.isNotEmpty;
+      rankLimit == null ? groupsTraces : target.switchesSuit;
 
   bool get groupsTraces => targets.values.any((target) => target.isExact);
 
@@ -569,27 +571,33 @@ class PuzzleDefinition {
           'target requirement',
         );
       }
-      final slots = entry['slots'] == null
-          ? const <int>[]
-          : [
-              for (final text in _field<String>(
-                entry,
-                'slots',
-              ).trim().split(RegExp(r'\s+')))
-                _boundedInt(int.tryParse(text), 1, rankLimit ?? 5, 'slot'),
-            ];
+      final requests = entry.containsKey('requests')
+          ? _field<String>(
+              entry,
+              'requests',
+            ).trim().split(RegExp(r'\s+')).map(Suit.read).toList()
+          : const <Suit>[];
       if (rankLimit == null
-          ? slots.isNotEmpty
+          ? requests.isNotEmpty
           : requirements.isNotEmpty ||
-                slots.isNotEmpty && entry.containsKey('quota')) {
-        throw const FormatException('A ranked target needs pips or slots.');
+                requests.isNotEmpty &&
+                    ['suit', 'quota', 'light'].any(entry.containsKey)) {
+        throw const FormatException(
+          'A ranked target needs pips or suit requests.',
+        );
+      }
+      if (requests.indexed
+          .skip(1)
+          .any((request) => request.$2 == requests[request.$1 - 1])) {
+        throw const FormatException('Consecutive requests must switch suits.');
       }
       targets[cell] = PuzzleTarget(
-        requirements.keys.firstOrNull ??
+        requests.firstOrNull ??
+            requirements.keys.firstOrNull ??
             Suit.read(_field<String>(entry, 'suit')),
         _boundedInt(
-          slots.isNotEmpty
-              ? slots.length
+          requests.isNotEmpty
+              ? requests.length
               : entry['quota'] ??
                     entry['light'] ??
                     (requirements.isEmpty ? null : 1),
@@ -616,7 +624,7 @@ class PuzzleDefinition {
               )
             : null,
         requirements: Map.unmodifiable(requirements),
-        slots: List.unmodifiable(slots),
+        requestSuits: List.unmodifiable(requests),
       );
     }
     if (targets.isEmpty ||
@@ -744,8 +752,7 @@ class PuzzleDefinition {
     final movingMarkers = {for (final marker in markers) marker.start: marker};
     if (movingMarkers.length != markers.length ||
         movingMarkers.keys.any(
-          (start) =>
-              targets[start]!.isExact || targets[start]!.slots.isNotEmpty,
+          (start) => targets[start]!.isExact || targets[start]!.switchesSuit,
         ) ||
         (rankLimit == null && markers.isNotEmpty && guide.isNotEmpty) ||
         markers.whereType<MarkerCircuit>().any(

@@ -33,6 +33,7 @@ enum HelpMechanic {
     GuideCue.aim => const {aim},
     GuideCue.merge => const {merge},
     GuideCue.exactAim => const {exactAim},
+    GuideCue.suitAim => const {aim, exactAim},
     GuideCue.exactSquare => const {exactSquare},
     GuideCue.wildcard => const {wildCorners},
     GuideCue.rankCorners => const {square, rectangle},

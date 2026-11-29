@@ -207,9 +207,9 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
 
   Widget _aim(AppLocalizations strings) {
     final target = _puzzle.targets.values.firstWhere(
-      (target) => target.aimDirection != null,
+      (target) => target.aimDirection != null && !target.switchesSuit,
       orElse: () => _puzzle.targets.values.firstWhere(
-        (target) => !target.isExact,
+        (target) => !target.isExact && !target.switchesSuit,
         orElse: () => _marker,
       ),
     );
@@ -239,8 +239,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
           strings.helpDeliverBody,
           strings.helpJumpBody,
           if (_puzzle.movingMarkers.isNotEmpty) strings.helpMovingTargets,
-          if (_puzzle.targets.values.any((target) => target.slots.isNotEmpty))
-            strings.helpSlotBody,
+          if (_knows(HelpMechanic.exactAim)) strings.helpSuitRequestBody,
           if (_puzzle.markerPowers) ...[
             strings.guideKindle,
             strings.guideFlow,
@@ -288,7 +287,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     [
       strings.helpMergeBody,
       if (_knows(HelpMechanic.exactAim))
-        _limit == null ? strings.helpExactAim : strings.helpSlotBody,
+        _limit == null ? strings.helpExactAim : strings.helpSuitRequestBody,
       if (_knows(HelpMechanic.exactSquare)) strings.helpExactSquare,
     ],
   );

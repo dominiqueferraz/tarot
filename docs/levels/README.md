@@ -33,7 +33,7 @@ Chapter files show level, title, role, goals and decision in a table. Add the re
 
 ## Making a level
 
-1. **Start from the decision.** Choose one thing to manage: an exact card, a jump to line up, a corner to finish, a trump to lower, a moving target to meet.
+1. **Start from the decision.** Choose one thing to manage: a changing suit request, a jump to line up, a corner to finish, a trump to lower, a moving target to meet.
 2. **Place the goals and a few cards around it.** Building backward from a satisfying fall works well.
 3. **Set the lanes.** Check how many cards can enter each target, and from how far. Use goals that are multiples of five.
 4. **Set the suit and rank mix.** [Choosing a rank mix](../mechanics.md#choosing-a-rank-mix)

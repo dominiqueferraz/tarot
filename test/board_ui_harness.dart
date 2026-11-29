@@ -261,7 +261,7 @@ final class BoardUiHarness {
       final goal = puzzle.groupsTraces
           ? strings.labelWithDetail(
               targetLabel,
-              exactMarkerLabel(strings, target, progress: progress),
+              markerRequestLabel(strings, target, progress: progress),
             )
           : strings.labelWithDetail(
               strings.namedTargetProgress(

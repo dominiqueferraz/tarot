@@ -17,7 +17,7 @@ PuzzleDefinition _puzzle(
   List<String> board,
   List<String> ranks, {
   String suit = 'W',
-  String? slots,
+  String? requests,
   int quota = 20,
   String? aimDirection,
   int limit = 3,
@@ -51,9 +51,9 @@ PuzzleDefinition _puzzle(
           'target': {
             'cell': cell,
             'label': 'trailMarker',
-            'suit': suit,
-            'slots': ?slots,
-            'quota': ?(slots == null ? quota : null),
+            'suit': ?(requests == null ? suit : null),
+            'requests': ?requests,
+            'quota': ?(requests == null ? quota : null),
             'aimDirection': ?aimDirection,
           },
           'powers': powers,
@@ -130,13 +130,13 @@ void main() {
       String row,
       String ranks,
       String path, {
-      String? slots,
+      String? requests,
       String? aimDirection,
     }) => _draw(
       _puzzle(
         [row, 'CSCSCS'],
         [ranks, '111111'],
-        slots: slots,
+        requests: requests,
         aimDirection: aimDirection,
       ),
       path,
@@ -164,12 +164,15 @@ void main() {
     });
 
     test('a request takes one card and leaves the packed remainder', () {
-      final stroke = draw('WWWLOC', '223011', 'A1 B1 C1 D1', slots: '3')!;
+      final stroke = draw('WWWLOC', '223011', 'A1 B1 C1 D1', requests: 'W')!;
       expect(stroke.gains.values.single, 1);
       expect(stroke.card, 3);
       expect(stroke.packed, {0: 1, 1: 3});
       expect(stroke.cleared, {2});
-      expect(draw('WWWLOC', '222011', 'A1 B1 C1 D1', slots: '3'), isNull);
+      final two = draw('WWWLOC', '222011', 'A1 B1 C1 D1', requests: 'W')!;
+      expect(two.gains.values.single, 1);
+      expect(two.card, 2);
+      expect(two.packed, stroke.packed);
     });
 
     test('the path cannot turn at its last card', () {
@@ -190,20 +193,41 @@ void main() {
       expect(_draw(straight, 'A1 B1 B2 B3')!.gains.values.single, 3);
     });
 
-    test('another suit, direction or rank cannot enter', () {
+    test('another suit or direction cannot enter', () {
       expect(draw('CCLSOW', '110111', 'A1 B1 C1'), isNull);
       expect(
         draw('WWLSOC', '110111', 'A1 B1 C1', aimDirection: 'west'),
         isNull,
       );
-      expect(draw('WWLSOC', '110111', 'A1 B1 C1', slots: '3 2'), isNull);
+      expect(draw('WWLSOC', '110111', 'A1 B1 C1', requests: 'C W'), isNull);
+    });
+
+    test('jump blocking follows the current request', () {
+      final puzzle = _puzzle(
+        ['WWLWCC', 'CSCSCS'],
+        ['110111', '111111'],
+        requests: 'W C',
+      );
+      final target = puzzle.targets.keys.single;
+      final checker = StrokeChecker(puzzle);
+      Stroke? inspect(String path, int progress) => checker.inspect(
+        puzzle.opening,
+        _path(puzzle, path),
+        values: puzzle.openingValues,
+        progress: {target: progress},
+      );
+      expect(inspect('A1 B1 C1 D1', 0), isNull);
+      expect(inspect('A1 B1 C1 D1', 1)!.path, _path(puzzle, 'A1 B1 D1'));
+      expect(inspect('A1 B1 C1 D1', 2)!.path, _path(puzzle, 'A1 B1 D1'));
+      expect(inspect('A1 B1 C1', 1), isNull);
+      expect(inspect('A1 B1 C1', 2), isNull);
     });
 
     test('refill counts only lanes that can deliver the current request', () {
       final puzzle = _puzzle(
-        ['WWWLWW', 'CSCSCS'],
+        ['WWWLCC', 'CSCSCS'],
         ['113021', '111111'],
-        slots: '3 2',
+        requests: 'C W',
       );
       final checker = StrokeChecker(puzzle);
       final target = puzzle.targets.keys.single;
@@ -212,21 +236,23 @@ void main() {
         puzzle.openingValues,
         {target: filled},
       )[target];
-      expect(lanes(0), {BoardDirection.east: 2});
-      expect(lanes(1), {BoardDirection.west: 2});
+      expect(lanes(0), {BoardDirection.west: 2});
+      expect(lanes(1), {BoardDirection.east: 2});
       expect(lanes(2), isNull);
     });
 
-    test('a request takes one exact card at a time', () {
+    test('each hit switches the requested suit', () {
       final puzzle = _puzzle(
-        ['WWLWW', 'CSCSC'],
-        ['12031', '11111'],
-        slots: '2 3',
+        ['WWLCC', 'CSCSC'],
+        ['11031', '11111'],
+        requests: 'W C',
       );
       final target = puzzle.targets.keys.single;
       final deal = PuzzleDeal(puzzle);
+      expect(deal.inspect(_path(puzzle, 'E1 D1 C1')), isNull);
       deal.play(_path(puzzle, 'A1 B1 C1'));
       expect(deal.progressAt(target), 1);
+      expect(deal.inspect(_path(puzzle, 'A1 B1 C1')), isNull);
       deal.play(_path(puzzle, 'E1 D1 C1'));
       expect(deal.won, isTrue);
     });
@@ -615,12 +641,12 @@ void main() {
       expect(stroke.gains.values.single, stroke.caneCards.length);
     });
 
-    test('a sweep does not deliver a printed card to an exact request', () {
+    test('a sweep does not advance a suit request', () {
       final puzzle = _puzzle(
         ['WWCWC', 'WCCCL', 'SCSCC'],
         ['11111', '11230', '11111'],
         suit: 'C',
-        slots: '2 3',
+        requests: 'C W',
       );
       final cane = puzzle.size.parseCell('B2');
       final marker = puzzle.size.parseCell('E2');
@@ -773,7 +799,7 @@ void main() {
       expect(
         first(
           (puzzle) =>
-              puzzle.targets.values.any((target) => target.slots.isNotEmpty),
+              puzzle.targets.values.any((target) => target.switchesSuit),
         ).id,
         '006',
       );
@@ -793,7 +819,7 @@ void main() {
           int.parse(puzzle.id) <= 3 ? isEmpty : everyElement(isIn({2, 3, 4})),
         );
         for (final target in puzzle.targets.values) {
-          if (target.slots.isEmpty) expect(target.quota % 5, 0);
+          if (!target.switchesSuit) expect(target.quota % 5, 0);
           expect(target.quota, lessThanOrEqualTo(50));
         }
       }

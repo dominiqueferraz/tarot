@@ -185,6 +185,41 @@ void main() {
         await _play(tester);
         for (final step in marksReplays[puzzle.id]!.clear.split('/')) {
           await _replayMove(tester, deal, step);
+          for (final entry in puzzle.targets.entries) {
+            if (!entry.value.switchesSuit) continue;
+            final cell = puzzle.size.cellLabel(entry.key);
+            final icon = find.byKey(Key('target-suit-$cell'));
+            final progress = deal.progressAt(entry.key);
+            final suit = entry.value.suitAt(progress);
+            if (suit == null) {
+              expect(icon, findsNothing, reason: puzzle.id);
+            } else {
+              final painter =
+                  tester.widget<CustomPaint>(icon).painter!
+                      as RankedPipsPainter;
+              expect(painter.suit, suit, reason: puzzle.id);
+              expect(painter.rank, 1, reason: puzzle.id);
+            }
+            if (!deal.won) {
+              expect(
+                find.bySemanticsLabel(
+                  _english.labelWithDetail(
+                    cell,
+                    _english.labelWithDetail(
+                      targetName(_english, entry.value.label),
+                      markerRequestLabel(
+                        _english,
+                        entry.value,
+                        progress: progress,
+                      ),
+                    ),
+                  ),
+                ),
+                findsOneWidget,
+                reason: puzzle.id,
+              );
+            }
+          }
         }
         expect(deal.won, isTrue, reason: puzzle.id);
         expect(
@@ -575,8 +610,8 @@ Future<void> _openPreview(WidgetTester tester, PuzzleDefinition puzzle) async {
     reason: reason,
   );
   for (final target in puzzle.targets.values) {
-    final request = target.isExact
-        ? exactMarkerLabel(_english, target)
+    final request = target.isExact || target.switchesSuit
+        ? markerRequestLabel(_english, target)
         : _english.suitAndQuota(suitName(_english, target.suit), target.quota);
     expect(
       find.bySemanticsLabel(
