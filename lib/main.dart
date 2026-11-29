@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
@@ -33,6 +34,7 @@ Future<void> main() async {
   String? savedLanguage;
   CardEdition? savedEdition;
   String? unlockedPuzzle;
+  var savedStars = <String, int>{};
   List<String>? savedHelp;
   List<String>? savedLives;
   final catalog = PuzzleCatalog.parse(
@@ -44,7 +46,22 @@ Future<void> main() async {
     debugPrint('Could not read the app language: ${error.code}');
   }
   try {
-    unlockedPuzzle = await preferences.getString(_progressKey);
+    final savedProgress = await preferences.getString(_progressKey);
+    if (savedProgress != null && savedProgress.startsWith('{')) {
+      if (jsonDecode(savedProgress) case {
+        'unlockedPuzzle': final String progress,
+        'stars': final Map<String, dynamic> stars,
+      }) {
+        unlockedPuzzle = progress;
+        savedStars = {
+          for (final MapEntry(:key, :value) in stars.entries)
+            if (value case int rating when rating >= 1 && rating <= 3)
+              key: rating,
+        };
+      }
+    } else {
+      unlockedPuzzle = savedProgress;
+    }
     final oldClears = await preferences.getStringList(_oldFarBankClearKey);
     if (unlockedPuzzle == null) {
       unlockedPuzzle = migrateFoolProgress(
@@ -60,6 +77,8 @@ Future<void> main() async {
     }
   } on PlatformException catch (error) {
     debugPrint('Could not read puzzle progress: ${error.code}');
+  } on FormatException {
+    debugPrint('Could not read puzzle progress: invalid format');
   }
   try {
     savedHelp = await preferences.getStringList(_helpProgressKey);
@@ -89,7 +108,11 @@ Future<void> main() async {
       catalog: catalog,
       artwork: artwork,
       unlockedPuzzle: unlockedPuzzle,
-      saveUnlock: (id) => preferences.setString(_progressKey, id),
+      savedStars: savedStars,
+      saveProgress: (id, stars) => preferences.setString(
+        _progressKey,
+        jsonEncode({'unlockedPuzzle': id, 'stars': stars}),
+      ),
       savedHelp: savedHelp ?? const [],
       saveHelp: (mechanics) =>
           preferences.setStringList(_helpProgressKey, mechanics),
@@ -141,7 +164,8 @@ class TarotSquaredApp extends StatefulWidget {
     required this.catalog,
     required this.artwork,
     this.unlockedPuzzle,
-    this.saveUnlock,
+    this.savedStars = const {},
+    this.saveProgress,
     this.savedHelp = const [],
     this.saveHelp,
     this.resetProgress,
@@ -158,7 +182,8 @@ class TarotSquaredApp extends StatefulWidget {
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final String? unlockedPuzzle;
-  final Future<void> Function(String)? saveUnlock;
+  final Map<String, int> savedStars;
+  final Future<void> Function(String, Map<String, int>)? saveProgress;
   final List<String> savedHelp;
   final Future<void> Function(List<String>)? saveHelp;
   final Future<void> Function()? resetProgress;
@@ -176,16 +201,17 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
-  late final _unlockedIndex = ValueNotifier(
-    widget.catalog.unlockedIndex(widget.unlockedPuzzle),
-  );
+  late final _progress = ValueNotifier<CampaignProgress>((
+    unlockedIndex: widget.catalog.unlockedIndex(widget.unlockedPuzzle),
+    stars: Map.unmodifiable(widget.savedStars),
+  ));
   late final _helpProgress = HelpProgress(
     catalog: widget.catalog,
-    clearedCount: _unlockedIndex.value,
+    clearedCount: _progress.value.unlockedIndex,
     saved: widget.savedHelp,
     save: widget.saveHelp,
   );
-  Future<void> _pendingUnlockSave = Future.value();
+  Future<void> _pendingProgressSave = Future.value();
   Future<void> _pendingCardEditionSave = Future.value();
 
   @override
@@ -209,7 +235,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   void dispose() {
     _lifecycle.dispose();
     _lives.dispose();
-    _unlockedIndex.dispose();
+    _progress.dispose();
     super.dispose();
   }
 
@@ -234,13 +260,26 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     });
   }
 
-  void _recordClear(PuzzleDefinition puzzle) {
+  void _recordClear(PuzzleDefinition puzzle, int stars) {
     final index = widget.catalog.puzzles.indexOf(puzzle);
-    if (index != _unlockedIndex.value) return;
-    _unlockedIndex.value = index + 1;
-    _pendingUnlockSave = _pendingUnlockSave.then((_) async {
+    final progress = _progress.value;
+    if (index < 0 || index > progress.unlockedIndex) return;
+    final unlockedIndex = math.max(index + 1, progress.unlockedIndex);
+    final previousStars = progress.stars[puzzle.id] ?? 0;
+    if (unlockedIndex == progress.unlockedIndex && stars <= previousStars) {
+      return;
+    }
+    final bestStars = Map<String, int>.unmodifiable({
+      ...progress.stars,
+      puzzle.id: math.max(stars, previousStars),
+    });
+    _progress.value = (unlockedIndex: unlockedIndex, stars: bestStars);
+    final savedProgress = widget.catalog.progressAfter(
+      widget.catalog.puzzles[unlockedIndex - 1],
+    );
+    _pendingProgressSave = _pendingProgressSave.then((_) async {
       try {
-        await widget.saveUnlock?.call(widget.catalog.progressAfter(puzzle));
+        await widget.saveProgress?.call(savedProgress, bestStars);
       } on PlatformException catch (error) {
         debugPrint('Could not save puzzle progress: ${error.code}');
       }
@@ -248,7 +287,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 
   Future<bool> _resetLevels() async {
-    await Future.wait([_pendingUnlockSave, _helpProgress.pendingSave]);
+    await Future.wait([_pendingProgressSave, _helpProgress.pendingSave]);
     try {
       await widget.resetProgress?.call();
     } on PlatformException catch (error) {
@@ -258,7 +297,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     if (mounted) {
       _helpProgress.reset();
       _lives.reset();
-      _unlockedIndex.value = 0;
+      _progress.value = (unlockedIndex: 0, stars: const {});
     }
     return true;
   }
@@ -309,7 +348,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                         : widget.artwork,
                     routes: _routes,
                     lives: _lives,
-                    unlockedIndex: _unlockedIndex,
+                    progress: _progress,
                     helpProgress: _helpProgress,
                     onClear: _recordClear,
                   ),

@@ -1,5 +1,7 @@
 import 'dart:io';
+import 'dart:ui' show ImageByteFormat;
 
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -33,10 +35,26 @@ void main() {
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
   const capture = bool.fromEnvironment('CAPTURE_TAROT_UI');
 
-  Future<void> screenshot(WidgetTester tester, String name) async {
+  Future<void> screenshot(
+    WidgetTester tester,
+    String name, {
+    Finder? content,
+  }) async {
     if (!capture) return;
     await tester.pump();
-    final bytes = await binding.takeScreenshot(name);
+    final List<int> bytes;
+    if (content == null) {
+      bytes = await binding.takeScreenshot(name);
+    } else {
+      var boundary = tester.renderObject(content);
+      while (boundary is! RenderRepaintBoundary) {
+        boundary = boundary.parent!;
+      }
+      final image = await boundary.toImage(pixelRatio: 2);
+      bytes = (await image.toByteData(format: ImageByteFormat.png))!.buffer
+          .asUint8List();
+      image.dispose();
+    }
     final path = '${Directory.systemTemp.path}/tarot-$name.png';
     await File(path).writeAsBytes(bytes);
     debugPrint('Tarot screenshot $path');
@@ -47,7 +65,7 @@ void main() {
     PuzzleCatalog catalog,
     CardEdition edition, {
     String? unlockedPuzzle,
-    Future<void> Function(String)? saveUnlock,
+    Future<void> Function(String, Map<String, int>)? saveProgress,
     Future<void> Function(List<String>)? saveLives,
   }) async {
     _reduceMotion(tester);
@@ -58,7 +76,7 @@ void main() {
         catalog: catalog,
         artwork: await Artwork.load(),
         unlockedPuzzle: unlockedPuzzle,
-        saveUnlock: saveUnlock,
+        saveProgress: saveProgress,
         saveLives: saveLives,
       ),
     );
@@ -198,12 +216,14 @@ void main() {
       final catalog = await _loadCatalog();
       expect(catalog.puzzles, hasLength(25));
       final saves = <String>[];
+      final ratings = <String, int>{};
       await launch(
         tester,
         catalog,
         edition,
-        saveUnlock: (id) async {
+        saveProgress: (id, stars) async {
           saves.add(id);
+          ratings.addAll(stars);
         },
       );
       for (final puzzle in catalog.puzzles) {
@@ -337,6 +357,15 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(_pathKey), findsOneWidget, reason: id);
         expect(saves.last, catalog.progressAfter(puzzle), reason: id);
+        expect(ratings[id], deal.stars, reason: id);
+        final stop = find.byKey(Key('phase-$id'));
+        await tester.ensureVisible(stop);
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSemantics(stop).getSemanticsData().value,
+          _english.starRating(deal.stars),
+          reason: id,
+        );
       }
       expect(saves, catalog.puzzles.map(catalog.progressAfter));
     });
@@ -375,6 +404,86 @@ void main() {
     expect(saves, hasLength(1));
     final restarted = PuzzleDeal(lamp);
     await _replayMove(tester, restarted, campaignClears[lamp.id]!.first);
+  });
+
+  testWidgets('native path restores stars earned by replaying a legacy clear', (
+    tester,
+  ) async {
+    final preferences = SharedPreferencesAsync();
+    const progressKey = 'unlockedPuzzle25';
+    const editionKey = 'cardEdition';
+    const languageKey = 'language';
+    const helpKey = 'revealedHelpMechanics';
+    final saved = await preferences.getAll(
+      allowList: {progressKey, editionKey, languageKey, helpKey},
+    );
+    addTearDown(() async {
+      for (final key in [progressKey, editionKey, languageKey, helpKey]) {
+        switch (saved[key]) {
+          case final String value:
+            await preferences.setString(key, value);
+          case final List<String> value:
+            await preferences.setStringList(key, value);
+          case null:
+            await preferences.remove(key);
+        }
+      }
+    });
+    _reduceMotion(tester);
+    await preferences.setString(progressKey, '002');
+    await preferences.setString(languageKey, 'en');
+    final first = find.byKey(const Key('phase-001'));
+    final next = find.byKey(const Key('phase-002'));
+
+    Future<void> openPath(CardEdition edition) async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await preferences.setString(editionKey, edition.id);
+      await app.main();
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_english.play));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(first);
+      await tester.pumpAndSettle();
+    }
+
+    await openPath(CardEdition.scenic);
+    expect(tester.getSemantics(first).getSemanticsData().value, isEmpty);
+    final puzzle = (await _loadCatalog()).puzzles.first;
+    final deal = PuzzleDeal(puzzle);
+    await _openPreview(tester, puzzle);
+    await _play(tester);
+    for (final route in campaignClears[puzzle.id]!) {
+      await _replayMove(tester, deal, route);
+    }
+    expect(deal.stars, 3);
+    final returnAction = find.widgetWithText(
+      DialogAction,
+      _english.returnToPath,
+    );
+    await tester.ensureVisible(returnAction);
+    await tester.tap(returnAction);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(first).getSemanticsData().value,
+      _english.starRating(3),
+    );
+    await screenshot(
+      tester,
+      'path-stars-scenic',
+      content: find.byKey(_pathKey),
+    );
+
+    await openPath(CardEdition.abstractDeck);
+    expect(
+      tester.getSemantics(first).getSemanticsData().value,
+      _english.starRating(3),
+    );
+    expect(tester.getSemantics(next).getSemanticsData().value, isEmpty);
+    await screenshot(
+      tester,
+      'path-stars-minimal',
+      content: find.byKey(_pathKey),
+    );
   });
 
   testWidgets('native onboarding persists the selected theme and language', (

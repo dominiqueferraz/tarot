@@ -25,12 +25,14 @@ import 'phase_preview.dart';
 
 part 'minimalist_path.dart';
 
+typedef CampaignProgress = ({int unlockedIndex, Map<String, int> stars});
+
 class CampaignPage extends StatefulWidget {
   const CampaignPage({
     required this.catalog,
     required this.artwork,
     required this.lives,
-    required this.unlockedIndex,
+    required this.progress,
     required this.helpProgress,
     required this.onClear,
     required this.routes,
@@ -40,9 +42,9 @@ class CampaignPage extends StatefulWidget {
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final LifePool lives;
-  final ValueListenable<int> unlockedIndex;
+  final ValueListenable<CampaignProgress> progress;
   final HelpProgress helpProgress;
-  final void Function(PuzzleDefinition) onClear;
+  final void Function(PuzzleDefinition, int stars) onClear;
   final RouteObserver<PageRoute<dynamic>> routes;
 
   @override
@@ -54,6 +56,8 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   var _phaseSpacing = CampaignStyle.phaseSpacing;
   late var _minimalistCards = DisplayCard.shuffled();
 
+  int get _unlockedIndex => widget.progress.value.unlockedIndex;
+
   @override
   void initState() {
     super.initState();
@@ -61,10 +65,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       if (!_scroll.hasClients) return;
       _scroll.jumpTo(
         math.min(
-          math.min(
-                widget.unlockedIndex.value,
-                widget.catalog.puzzles.length - 1,
-              ) *
+          math.min(_unlockedIndex, widget.catalog.puzzles.length - 1) *
               _phaseSpacing,
           _scroll.position.maxScrollExtent,
         ),
@@ -102,8 +103,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   }
 
   Future<void> _openPreview(int phase) async {
-    if (phase > widget.unlockedIndex.value ||
-        ModalRoute.of(context)?.isCurrent != true) {
+    if (phase > _unlockedIndex || ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
     final play = await showDialog<bool>(
@@ -117,14 +117,12 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       ),
     );
     if (!mounted) return;
-    if (play == true &&
-        phase <= widget.unlockedIndex.value &&
-        widget.lives.remaining > 0) {
-      final before = widget.unlockedIndex.value;
+    if (play == true && phase <= _unlockedIndex && widget.lives.remaining > 0) {
+      final before = _unlockedIndex;
       final reducedMotion = MediaQuery.disableAnimationsOf(context);
       await Navigator.of(context).push(_puzzleRoute(phase));
       if (!mounted || !_scroll.hasClients) return;
-      final unlocked = widget.unlockedIndex.value;
+      final unlocked = _unlockedIndex;
       if (unlocked > before) {
         final offset = math.min(
           math.min(unlocked, widget.catalog.puzzles.length - 1) * _phaseSpacing,
@@ -146,9 +144,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   }
 
   Set<FoolFragment> _earnedFragments() => {
-    for (final puzzle in widget.catalog.puzzles.take(
-      widget.unlockedIndex.value,
-    ))
+    for (final puzzle in widget.catalog.puzzles.take(_unlockedIndex))
       ?FoolFragment.byPhase[puzzle.id],
   };
 
@@ -158,10 +154,10 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       widget.artwork,
       _earnedFragments(),
       linkAcquired: widget.catalog.puzzles
-          .take(widget.unlockedIndex.value)
+          .take(_unlockedIndex)
           .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
       foolAcquired: widget.catalog.puzzles
-          .take(widget.unlockedIndex.value)
+          .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
     );
   }
@@ -232,7 +228,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   void _showHelp() {
     final puzzles = widget.catalog.puzzles;
-    final current = math.min(widget.unlockedIndex.value, puzzles.length - 1);
+    final current = math.min(_unlockedIndex, puzzles.length - 1);
     PuzzleHelp.show(
       context,
       puzzle: puzzles[current],
@@ -243,7 +239,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   MaterialPageRoute<void> _puzzleRoute(int phase) {
     final puzzle = widget.catalog.puzzles[phase];
-    final firstClear = phase == widget.unlockedIndex.value;
+    final firstClear = phase == _unlockedIndex;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
     final earnsFool = firstClear && puzzle.awardsFool;
@@ -254,7 +250,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         artwork: widget.artwork,
         lives: widget.lives,
         helpProgress: widget.helpProgress,
-        onClear: () => widget.onClear(puzzle),
+        onClear: (stars) => widget.onClear(puzzle, stars),
         fragmentReward: fragmentReward,
         onWinReward: earnsLink || earnsFool
             ? (context) => showFoolJourney(
@@ -292,14 +288,14 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   (Directionality.of(context) == TextDirection.ltr
                       ? titleInset
                       : 0);
-              return ValueListenableBuilder<int>(
-                valueListenable: widget.unlockedIndex,
-                builder: (context, unlocked, child) => CustomPaint(
+              return ValueListenableBuilder<CampaignProgress>(
+                valueListenable: widget.progress,
+                builder: (context, progress, child) => CustomPaint(
                   key: const Key('campaign-trail'),
                   painter: _TrailPainter(
                     scroll: _scroll,
                     puzzleCount: puzzles.length,
-                    unlocked: unlocked,
+                    unlocked: progress.unlockedIndex,
                     titleCenter: titleCenter,
                   ),
                   child: Column(
@@ -340,7 +336,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                           builder: (context, view) => _buildIllustratedMap(
                             strings,
                             puzzles,
-                            unlocked,
+                            progress,
                             view.biggest,
                           ),
                         ),
@@ -359,7 +355,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   Widget _buildIllustratedMap(
     AppLocalizations strings,
     List<PuzzleDefinition> puzzles,
-    int unlocked,
+    CampaignProgress progress,
     Size viewport,
   ) {
     final route = _IllustratedRoute(viewport, puzzles.length);
@@ -395,7 +391,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   puzzle,
                   route.stops[index],
                   index,
-                  unlocked,
+                  progress,
                   initialMapTop: route.height - viewport.height,
                 ),
             ],
@@ -410,15 +406,18 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     PuzzleDefinition puzzle,
     Offset stop,
     int index,
-    int unlocked, {
+    CampaignProgress progress, {
     required double initialMapTop,
   }) {
     final title = puzzleWords(strings, puzzle.textKey).title;
     const tapHeight = CampaignStyle.medallion + 22;
     const titleWidth = 170.0;
     const labelHeight = 29.0;
-    final locked = index > unlocked;
-    final current = index == unlocked;
+    final locked = index > progress.unlockedIndex;
+    final current = index == progress.unlockedIndex;
+    final stars = index < progress.unlockedIndex
+        ? progress.stars[puzzle.id]
+        : null;
     final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
@@ -445,7 +444,11 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
             strings.phaseLabel(index + 1, title),
             suitNames(strings, puzzle.scoringSuits),
           ),
-          value: locked ? strings.lockedPhase : null,
+          value: locked
+              ? strings.lockedPhase
+              : stars == null
+              ? null
+              : strings.starRating(stars),
           button: true,
           enabled: !locked,
           onTap: open,
@@ -460,13 +463,20 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                   children: [
                     SizedBox(
                       height: tapHeight,
-                      child: Center(
-                        child: _pin(
-                          phaseId: puzzle.id,
-                          number: strings.puzzleIndex(index + 1),
-                          locked: locked,
-                          current: current,
-                        ),
+                      child: Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          Center(
+                            child: _pin(
+                              phaseId: puzzle.id,
+                              number: strings.puzzleIndex(index + 1),
+                              locked: locked,
+                              current: current,
+                            ),
+                          ),
+                          if (stars != null)
+                            Positioned(bottom: 0, child: _PathStars(stars)),
+                        ],
                       ),
                     ),
                     DecoratedBox(
@@ -530,6 +540,35 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           )
         : pin;
   }
+}
+
+class _PathStars extends StatelessWidget {
+  const _PathStars(this.stars);
+
+  final int stars;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: paper,
+      borderRadius: BorderRadius.circular(8),
+      border: Border.all(color: rule),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          for (var index = 0; index < 3; index++)
+            Icon(
+              index < stars ? Icons.star_rounded : Icons.star_border_rounded,
+              color: index < stars ? rust : mutedInk,
+              size: 12,
+            ),
+        ],
+      ),
+    ),
+  );
 }
 
 class _PlayRays extends CustomPainter {

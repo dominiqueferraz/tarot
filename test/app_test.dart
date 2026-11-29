@@ -1312,16 +1312,22 @@ void main() {
 
     final route = campaignClears[foolsStep.id]!;
     final saves = <String>[];
-    Future<void> start(String saved) => tester.pumpWidget(
-      TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
-        key: ValueKey(saved),
-        catalog: catalog,
-        artwork: artwork,
-        unlockedPuzzle: saved,
-        saveUnlock: (id) async => saves.add(id),
-      ),
-    );
+    Map<String, int> savedStars = {};
+    Future<void> start(String saved, {Map<String, int> stars = const {}}) =>
+        tester.pumpWidget(
+          TarotSquaredApp(
+            initialCardEdition: CardEdition.scenic,
+            key: ValueKey(saved),
+            catalog: catalog,
+            artwork: artwork,
+            unlockedPuzzle: saved,
+            savedStars: stars,
+            saveProgress: (id, stars) async {
+              saves.add(id);
+              savedStars = stars;
+            },
+          ),
+        );
 
     final reward = find.bySemanticsLabel(english.journeyFragmentFound);
     final box = find.byKey(const Key('fragment-reward-box'));
@@ -1348,13 +1354,20 @@ void main() {
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('phase-preview')), findsNothing);
+    final firstStop = find.byKey(const Key('phase-001'));
+    await tester.ensureVisible(firstStop);
+    expect(
+      tester.getSemantics(firstStop).getSemanticsData().value,
+      english.starRating(3),
+    );
     await tester.tap(find.byKey(const Key('view-fool-journey')));
     await tester.pumpAndSettle();
     expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
     expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
     expect(saves, ['002']);
+    expect(savedStars, {'001': 3});
 
-    await start(saves.single);
+    await start(saves.single, stars: {'001': 1});
     await openPhase(tester, '001');
     for (final trace in route) {
       await dragStroke(tester, trace);
@@ -1362,7 +1375,8 @@ void main() {
     expect(find.text(english.returnToPath), findsOneWidget);
     expect(reward, findsNothing);
     expect(box, findsNothing);
-    expect(saves, ['002']);
+    expect(saves, ['002', '002']);
+    expect(savedStars, {'001': 3});
 
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
@@ -1388,6 +1402,62 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
   });
+
+  for (final edition in [CardEdition.scenic, CardEdition.abstractDeck]) {
+    testWidgets('the ${edition.name} path shows recorded star ratings', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 640);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: edition,
+          initialLanguage: 'pt',
+          catalog: catalog,
+          artwork: artwork,
+          unlockedPuzzle: '005',
+          savedStars: const {'001': 1, '002': 2, '003': 3},
+        ),
+      );
+      await tester.tap(find.text(portuguese.play));
+      await tester.pumpAndSettle();
+      for (final (id, rating) in [
+        ('001', 1),
+        ('002', 2),
+        ('003', 3),
+        ('004', 0),
+        ('005', 0),
+        ('006', 0),
+      ]) {
+        final marker = find.byKey(Key('phase-$id'));
+        final pin = find.byKey(Key('phase-medallion-$id'));
+        await tester.ensureVisible(marker);
+        await tester.pumpAndSettle();
+        final filled = find.descendant(
+          of: marker,
+          matching: find.byIcon(Icons.star_rounded),
+        );
+        final outlined = find.descendant(
+          of: marker,
+          matching: find.byIcon(Icons.star_border_rounded),
+        );
+        expect(filled, findsNWidgets(rating), reason: id);
+        expect(outlined, findsNWidgets(rating == 0 ? 0 : 3 - rating));
+        if (rating > 0) {
+          expect(
+            tester.getSemantics(marker).getSemanticsData().value,
+            portuguese.starRating(rating),
+          );
+          expect(
+            tester.getCenter(filled.first).dy,
+            greaterThan(tester.getCenter(pin).dy),
+          );
+        }
+      }
+    });
+  }
 
   testWidgets('water is taught on the single Lamplighter board', (
     tester,
@@ -1850,7 +1920,7 @@ void main() {
           artwork: artwork,
           initialLanguage: 'en',
           unlockedPuzzle: puzzle.id,
-          saveUnlock: (progress) async => saves.add(progress),
+          saveProgress: (progress, _) async => saves.add(progress),
         ),
       );
       await openPhase(tester, puzzle.id);

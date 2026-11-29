@@ -48,7 +48,7 @@ class PuzzlePage extends StatefulWidget {
   final Artwork artwork;
   final LifePool lives;
   final HelpProgress helpProgress;
-  final VoidCallback? onClear;
+  final ValueChanged<int>? onClear;
   final FoolFragment? fragmentReward;
   final Future<void> Function(BuildContext)? onWinReward;
 
@@ -376,7 +376,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       });
       if (turn != null) {
         if (_deal.won) {
-          widget.onClear?.call();
+          widget.onClear?.call(_deal.stars);
         } else if (_deal.lost) {
           widget.lives.loseLife();
         }

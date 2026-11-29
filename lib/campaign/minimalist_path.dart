@@ -108,15 +108,15 @@ extension _MinimalistPath on _CampaignPageState {
                         child: SizedBox(
                           width: width,
                           height: height,
-                          child: ValueListenableBuilder<int>(
-                            valueListenable: widget.unlockedIndex,
-                            builder: (context, unlocked, child) => Stack(
+                          child: ValueListenableBuilder<CampaignProgress>(
+                            valueListenable: widget.progress,
+                            builder: (context, progress, child) => Stack(
                               fit: StackFit.expand,
                               children: [
                                 CustomPaint(
                                   painter: _MinimalistTrailPainter(
                                     stops,
-                                    unlocked,
+                                    progress.unlockedIndex,
                                   ),
                                 ),
                                 for (final (slot, (index, stop))
@@ -133,7 +133,7 @@ extension _MinimalistPath on _CampaignPageState {
                                     puzzle,
                                     stops[index],
                                     index,
-                                    unlocked,
+                                    progress,
                                   ),
                               ],
                             ),
@@ -185,7 +185,7 @@ extension _MinimalistPath on _CampaignPageState {
     PuzzleDefinition puzzle,
     Offset stop,
     int index,
-    int unlocked,
+    CampaignProgress progress,
   ) {
     final title = puzzleWords(strings, puzzle.textKey).title;
     final count = puzzle.scoringSuits.length;
@@ -213,22 +213,28 @@ extension _MinimalistPath on _CampaignPageState {
       2 * positions.map((offset) => offset.dy.abs()).reduce(math.max) +
           _MinimalistCampaignStyle.suitBadge,
     );
-    final locked = index > unlocked;
-    final current = index == unlocked;
+    final locked = index > progress.unlockedIndex;
+    final current = index == progress.unlockedIndex;
+    final stars = index < progress.unlockedIndex
+        ? progress.stars[puzzle.id]
+        : null;
     final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
       left: stop.dx - tapWidth / 2,
       top: stop.dy - tapHeight / 2,
       width: tapWidth,
-      height: tapHeight,
       child: Semantics(
         sortKey: OrdinalSortKey(index.toDouble()),
         label: strings.labelWithDetail(
           strings.phaseLabel(index + 1, title),
           suitNames(strings, puzzle.scoringSuits),
         ),
-        value: locked ? strings.lockedPhase : null,
+        value: locked
+            ? strings.lockedPhase
+            : stars == null
+            ? null
+            : strings.starRating(stars),
         button: true,
         enabled: !locked,
         onTap: open,
@@ -239,13 +245,22 @@ extension _MinimalistPath on _CampaignPageState {
               key: Key('phase-${puzzle.id}'),
               borderRadius: BorderRadius.circular(tapHeight / 2),
               onTap: open,
-              child: _minimalistMedallion(
-                puzzle: puzzle,
-                number: index + 1,
-                locked: locked,
-                border: current ? rust : rule,
-                badgePositions: positions,
-                lockOffset: lockOffset,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  SizedBox(
+                    height: tapHeight,
+                    child: _minimalistMedallion(
+                      puzzle: puzzle,
+                      number: index + 1,
+                      locked: locked,
+                      border: current ? rust : rule,
+                      badgePositions: positions,
+                      lockOffset: lockOffset,
+                    ),
+                  ),
+                  if (stars != null) _PathStars(stars),
+                ],
               ),
             ),
           ),
