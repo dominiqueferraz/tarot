@@ -26,14 +26,14 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 | 018 | Across the Channel | Leap gaps on a wide board. Choose when to spend a diamond clear while setting up deliveries to the two basins. |
 | 019 | Lamp and Line | Use the Fool to open space between a Wand lamp and Sword cord. Choose which suit benefits from a sweep. |
 | 020 | The Mooring | Alternate Swords and Coins at the bow cord while delivering Sword pips to the stern cord. |
-| 021 | The Landing Light | Follow a lantern between two berths. The guide aims once into each berth. |
-| 022 | Slack Water | Follow a barrel around a four-cell loop. Use water jumps and local clears to prepare the next berth. A diamond offers another way to rearrange the approach. |
+| 021 | The Landing Light | Follow a lantern as it wanders. The guide aims into its first two berths. |
+| 022 | Slack Water | Follow a wandering barrel. Use water jumps and local clears to prepare the next berth. A diamond offers another way to rearrange the approach. |
 | 023 | The Landing Table | Alternate Coins and Cups at the pan while filling a Cup barrel that changes berths. |
-| 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes around its four berths and use the Fool to change which routes are open. |
+| 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes around its berths and use the Fool to change which routes are open. |
 
 ## Tutorial and progression
 
-- **001–002.** The first board guides a merge, an aim, a leap, a one-suit square and a four-suit rectangle. The second board teaches a leap across water and an outline around it.
+- **001–002.** The first board guides an adjacent rank-up, an aim, a leap, a one-suit square and a four-suit rectangle. The second board teaches a leap across water and an outline around it.
 - **006.** The guide aims a Coin into the west pan, then aims a Cup into that same pan after its suit symbol changes.
 - **011.** Four Cups of mixed ranks close the diamond. All Cups clear across the board.
 - **016.** Clears 001–010 award the ten journey fragments. The Drawbridge guide fires the Fool, then sweeps through a second cane. Its first clear adds the Fool to the album.
@@ -44,40 +44,42 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 
 The ranked campaign saves two par clears, a recovery after a missed opening move and a loss at the move limit for each deal. The checker also verifies that a player can recover after skipping an available scoring move later in the deal. The app replay follows the reference clears through touch input, including the Fool award and moving targets. First-attempt difficulty still needs player evidence. [Saved routes](../../test/marks_replays.dart) · [Ranked checker](../../test/ranked_difficulty_test.dart) · [App replay](../../integration_test/first_deal_test.dart)
 
-All 24 ranked reference clears replayed on the iPhone Air simulator with iOS 27.0 in Scenic, Minimal and Abstract. Android device coverage remains open.
+All 24 reference clears replayed through touch in Scenic, Minimal and Abstract on the iPhone Duo simulator with iOS 27.1. Android device coverage remains open.
 
-### Ranked Normal rebalance
+### Ranked balance and replays
 
-The Normal boards use revised pip goals or suit-request lengths, move limits, par and supply. Some openings also use lower ranks. The early guides and all scheduled introductions stay on their original levels. Move slack below counts moves beyond the rounded 20% spare target on the fastest verified clear. Both saved clears meet par. The recovery meets all targets after a non-scoring first free-play move. The last column gives the recorded loss at the limit, with target progress in catalog order. [Ranked catalog](../../assets/puzzles/marks.json) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+The Normal boards use the rebalanced pip goals, suit requests, move limits, par and supply. The rank-up and trace changes keep the revised move limits. Adjusted goals on 007, 010, 012, 016 and 017 recover some of the lost delivery progress. The Mooring uses one more move for par. Extra moves are measured against the rounded 20% spare target on each Normal board. Both saved clears meet par, the recovery wins after a non-scoring first free-play move, and the loss reaches the move limit. Target progress is listed in catalog order. [Ranked catalog](../../assets/puzzles/marks.json) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
 
-| Level | Extra slack before → after | Reference | Alternate | Recovery | Loss moves and progress |
+| Level | Extra moves beyond spare target | Reference | Alternate | Recovery | Loss moves and progress |
 |---|---:|---:|---:|---:|---|
-| 001 | 10 → 4 | 15 | 16 | 15 | 24 · 4/50 |
-| 002 | 12 → 8 | 13 | 12 | 11 | 24 · 2/50 |
-| 003 | 15 → 8 | 11 | 16 | 13 | 24 · 0/45 |
-| 005 | 14 → 7 | 12 | 12 | 13 | 24 · 0/50 |
-| 006 | 14 → 1 | 18 | 19 | 20 | 24 · 2/9 · 0/9 |
-| 007 | 19 → 5 | 16 | 17 | 17 | 25 · 0/50 · 0/50 |
-| 008 | 18 → 5 | 16 | 17 | 16 | 25 · 0/50 · 0/50 |
-| 009 | 18 → 4 | 17 | 18 | 16 | 25 · 0/50 · 0/50 |
-| 010 | 13 → 6 | 16 | 16 | 18 | 27 · 0/40 · 0/40 · 0/40 |
-| 011 | 16 → 5 | 15 | 17 | 17 | 25 · 0/50 · 0/50 |
-| 012 | 13 → 4 | 15 | 16 | 16 | 24 · 0/13 |
-| 013 | 12 → 6 | 16 | 17 | 15 | 26 · 0/45 · 0/45 |
-| 014 | 12 → 7 | 14 | 17 | 17 | 25 · 0/50 · 0/50 |
-| 015 | 15 → 4 | 18 | 18 | 19 | 26 · 0/15 |
-| 016 | 13 → 7 | 17 | 17 | 16 | 27 · 11/50 · 7/50 |
-| 017 | 19 → 5 | 15 | 18 | 16 | 25 · 0/40 · 0/10 |
-| 018 | 16 → 5 | 16 | 16 | 18 | 26 · 0/45 · 0/45 |
-| 019 | 18 → 6 | 16 | 18 | 15 | 25 · 0/50 · 0/50 |
-| 020 | 17 → 4 | 17 | 20 | 19 | 26 · 0/12 · 0/45 |
-| 021 | 14 → 8 | 14 | 17 | 17 | 27 · 9/50 |
-| 022 | 13 → 10 | 11 | 12 | 11 | 26 · 0/50 |
-| 023 | 16 → 3 | 16 | 17 | 18 | 24 · 0/10 · 0/40 |
+| 001 | 5 | 15 | 15 | 15 | 24 · 4/50 |
+| 002 | 7 | 12 | 15 | 19 | 24 · 2/50 |
+| 003 | 7 | 20 | 18 | 21 | 24 · 0/45 |
+| 004 | — | 12 | 9 | 14 | 24 · 0/45 |
+| 005 | 7 | 12 | 12 | 13 | 24 · 0/50 |
+| 006 | 1 | 20 | 20 | 24 | 24 · 2/9 · 0/9 |
+| 007 | 6 | 15 | 16 | 24 | 25 · 0/45 · 0/50 |
+| 008 | 6 | 17 | 20 | 19 | 25 · 0/50 · 0/50 |
+| 009 | 3 | 17 | 18 | 20 | 25 · 0/50 · 0/50 |
+| 010 | 6 | 16 | 20 | 18 | 27 · 0/40 · 0/40 · 0/35 |
+| 011 | 5 | 15 | 17 | 20 | 25 · 0/50 · 0/50 |
+| 012 | 6 | 16 | 16 | 21 | 24 · 0/11 |
+| 013 | 6 | 16 | 17 | 23 | 26 · 0/45 · 0/45 |
+| 014 | 7 | 19 | 16 | 17 | 25 · 0/50 · 0/50 |
+| 015 | 3 | 18 | 19 | 22 | 26 · 0/15 |
+| 016 | 8 | 20 | 21 | 17 | 27 · 9/40 · 5/40 |
+| 017 | 6 | 20 | 18 | 21 | 25 · 0/40 · 0/9 |
+| 018 | 5 | 16 | 16 | 26 | 26 · 0/45 · 0/45 |
+| 019 | 5 | 18 | 19 | 22 | 25 · 0/50 · 0/50 |
+| 020 | 1 | 22 | 20 | 23 | 26 · 0/12 · 0/45 |
+| 021 | 7 | 15 | 16 | 18 | 27 · 9/50 |
+| 022 | 10 | 17 | 18 | 21 | 26 · 0/50 |
+| 023 | 3 | 20 | 20 | 19 | 24 · 0/10 · 0/40 |
+| 024 | — | 11 | 11 | 10 | 16 · 0/45 · 0/30 |
 
 ### Free-play reprises
 
-The checker verifies these combinations in saved par clears after the guide. The 017 and 019 references fire the Fool and sweep with canes. Each has an alternate clear that leaves the Fool on the board. [Saved routes](../../test/marks_replays.dart)
+The checker verifies these combinations in saved par clears after the guide. The separate no-Fool routes leave him on the board in 017 (21 moves), 019 (21) and 024 (11). Level 016’s guide fires him to teach the cane sweep and its first clear awards him. [Saved routes](../../test/marks_replays.dart)
 
 | Levels | Free-play reprise |
 |---|---|
@@ -88,7 +90,7 @@ The checker verifies these combinations in saved par clears after the guide. The
 
 ### Debut refills
 
-A fixed free-play stroke after each guide was replayed across 128 refill seeds on each debut board. New squares formed on 64 of 128 refills on 001. New diamonds formed on 64 of 128 refills on 011. The sample counts shapes completed by a newly dealt card. [Shape practice rules](../mechanics.md#gravity-and-supply) · [Refill checks](../../test/marks_test.dart)
+A fixed free-play stroke after each guide was replayed across 128 refill seeds on each debut board. The test verifies that 001 forms a new square and 011 forms a new diamond on roughly half of eligible refills. The sample counts shapes completed by a newly dealt card. [Shape practice rules](../mechanics.md#gravity-and-supply) · [Refill checks](../../test/marks_test.dart)
 
 ## Shipped calibration record
 

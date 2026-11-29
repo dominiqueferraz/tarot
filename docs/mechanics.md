@@ -12,13 +12,13 @@ Unmarked rules are Adopted.
 ## The core in one page
 
 1. **Cards have a suit and a rank.** Wands, Cups, Swords and Coins, from Ace upward.
-2. **A trace makes a card.** Join cards of one suit. Their ranks add up into one card at the end of the path.
-3. **Rank is jump.** A step can reach as far as the rank of the card made so far.
-4. **Draw into a target to fill it.** Pip targets take every pip in the chain. Suit requests take the last card if it matches the displayed suit, then show the next suit. Stop before a target and the cards stay on the board.
+2. **Rank up between neighbors.** Tap a card and then an orthogonal neighbor of the same suit to move its pips into the second card.
+3. **Collected pips set jump distance.** A trace gathers pips as it goes, up to the rank limit for reach.
+4. **Draw into a target to fill it.** Pip targets count every pip in the chain. Suit requests check the last card, then show the next suit. Releasing a legal trace clears its cards.
 5. **Shapes clear.** Squares and rectangles clear their area. Use one suit or one of each suit at their four corners. Diamonds need one suit at all four tips and clear that suit across the board. Any ranks work. Shapes score nothing.
 6. **Trumps are wild and fire when cleared.** The Fool leaves four canes. Trace through one to sweep a row or column and feed the matching markers.
 
-Shapes arrange the board and traces act on the targets. These rules hold from the level that teaches them to the end of the game.
+Shapes and trace clears rearrange the board. Deliveries advance the targets. These rules hold from the level that teaches them to the end of the game.
 
 ## Cards
 
@@ -38,29 +38,23 @@ Raising the limit changes a number in a known rule, so it uses no debut slot. Ra
 
 ## Strokes
 
-A stroke is a trace or a shape. Each committed stroke spends one move. The first segment sets the gesture's direction type. Row and column strokes accept horizontal and vertical segments. Diamonds accept diagonal segments. Backtrack to the start to switch direction type.
+A move is a rank-up or a stroke. A stroke is a trace or a shape. Each committed action spends one move. The first segment sets the gesture's direction type. Row and column strokes accept horizontal and vertical segments. Diamonds accept diagonal segments. Backtrack to the start to switch direction type.
+
+### Rank up
+
+Tap an ordinary card, then an orthogonally adjacent card of the same suit that is below the rank limit. The second card takes the first card’s pips up to the limit. The first card empties or keeps any excess pips. A pair of Twos with a limit of Three leaves an Ace in the first cell and a Three in the second. Rank-up spends one move and can advance a moving target. To rank up using the keyboard, mark the pair with Space and press R.
 
 ### Trace
 
 - **Path.** Join cards of one suit along rows and columns. The path can turn and visits each cell once. Every trace needs at least two cards, including a trace into a target.
-- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump can pass over water, cards it cannot join, targets displaying a different suit, and completed suit requests. Walls, joinable cards, and targets displaying the suit of the last ordinary card stop the jump. Before the trace has a suit, any target stops it.
-- **Pivot.** From its debut, a step can also join two cards of the same rank and different suits. The last card sets the suit of the card the trace makes.
+- **Jump.** A step goes in a straight line to the next matching card or target within the pips collected so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace collects two pips, so its next step can skip one. A jump can pass over water, cards it cannot join, targets displaying a different suit, and completed suit requests. Walls, joinable cards, and targets displaying the suit of the last ordinary card stop the jump. Before the trace has a suit, any target stops it.
+- **Pivot.** From its debut, a step can also join two cards of the same rank and different suits. The last ordinary card sets the trace’s final suit.
 - **Drawing.** Dragging across the skipped cells makes the same jump. Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
 - **Total.** Add the ranks of the ordinary cards. Trumps add nothing.
 
-**Packing.** Split the total into as few cards as possible. Fill the last cell of the path to the rank limit, then the cell before it, and so on back along the path. Put the remainder last. Each cell keeps its suit. The other traced cells empty. Nothing is lost.
+**Delivering.** End the path on a target. Go straight through the last card into the target. The collected pips set the final jump and the last ordinary card sets the suit. Match any printed direction. A pip target counts the whole chain, including pips before a pivot, and its count can exceed the rank limit. A suit request advances by one when the last card before the target is an ordinary card of the displayed suit. The delivery clears every traced card. If the target refuses the delivery, the trace spends nothing.
 
-| Trace, limit Four | Total | Cards made |
-|---|---:|---|
-| Ace → Ace | 2 | Two |
-| Two → Two | 4 | Four |
-| Ace → Ace → Ace → Two | 5 | Four at the end, Ace before it, two cells empty |
-| Three → Two | 5 | Four at the end, Ace before it |
-| Two → Four | 6 | The same cards in the same cells, so it isn't a stroke |
-
-**Delivering.** End the path on a target. Go straight through the last card into the target. The rank built by the chain sets the final jump and the last card sets the suit. Match any printed direction. A pip target takes the whole chain and counts every pip, including before a pivot. The rank limit caps reach and cards on the board. The pip count can exceed it. A suit request takes the last card before the target if it is an ordinary card of the displayed suit. Any rank works, and each delivery advances the request by one card. The preceding cards still determine reach and pack among themselves using their own pips. If the target refuses the delivery, the trace spends nothing.
-
-A trace that delivers nothing and leaves every cell unchanged spends nothing. While drawing, show the path with an unbroken arc across water, the card it would make, the target's projected pip count and the cells its power would change.
+Releasing a legal trace away from a target clears the traced cards. While drawing, show the path with an unbroken arc across water. When a delivery locks on, point an arrow at the target’s current cell and show the projected progress and cells its power would change.
 
 ### Squares and rectangles
 
@@ -90,7 +84,7 @@ A gesture that forms no legal stroke spends nothing and changes nothing.
 
 ### Target powers
 
-From their debut, each delivery acts once on the cards in the eight cells around the target. The power fires after the trace clears and packs, and before the fall. Fixed objects, water and empty cells are skipped.
+From their debut, each delivery acts once on the cards in the eight cells around the target. The power fires after the trace clears and before the fall. Fixed objects, water and empty cells are skipped.
 
 | Target | Power | Effect on the cards around it |
 |---|---|---|
@@ -101,7 +95,7 @@ From their debut, each delivery acts once on the cards in the eight cells around
 
 ### Moving targets
 
-A moving target takes cards at its current cell, and its power acts there. After refill it steps along its authored route, trading places with the card there. Setup strokes and misses advance it too. Markers step in authored order and wait while their next cell is blocked. A gate can keep a marker in its berth and prevent collection until its fixed target is filled. Completing the deal holds each marker where it is.
+A moving target takes cards at its current cell, and its power acts there. After refill it wanders to an available orthogonally adjacent cell in its authored area and trades places with the card there. It prefers unvisited cells, then the least recently visited. Authored order settles ties and can guide the opening lesson. Clears, rank-ups and missed deliveries advance it too. It waits if every neighboring berth in its area is occupied by another marker. A gate can keep a marker in its berth and prevent collection until its fixed target is filled. Completing the deal holds each marker where it is.
 
 ## Trumps
 
@@ -112,7 +106,7 @@ A trump is a Major Arcana card on the board. It has no suit and no rank.
 - **Wild.** A trump joins a trace of any suit, at any point on the path, and matches any corner or tip. A trace needs at least one ordinary card, which sets its suit.
 - **Firing.** A trump fires whenever a stroke clears it: on the path, at a corner, or anywhere inside or along a shape. Inside or along a diamond counts as cleared.
 - **No aim and no second input.** A power reads the trump's cell, the stroke's mark and the board, so it works the same from a trace or a shape.
-- **What it sees.** A power acts on the cards still on the board after the stroke's clear and packing, before they fall. A trump covered by a large shape may find its neighbours already gone, so where it fires matters.
+- **What it sees.** A power acts on the cards still on the board after the stroke’s clear, before they fall. A trump covered by a large shape may find its neighbours already gone, so where it fires matters.
 - **Chains.** Resolve powers in the order they are triggered, before gravity and refill. Start with powers used by the trace in path order, then powers cleared by the opening effect in board order. Powers cleared during a sweep join the end of the queue. Continue until the queue is empty. A piece fires at most once in a stroke.
 - **Order.** Fire along the path for a trace, and from the top-left cell row by row for a shape.
 - **Lasting powers** count paid strokes after the one that fired them. Show the count.
@@ -132,7 +126,7 @@ After the trace and marker effect, count the ordinary cards consumed by each can
 
 ## Turn order
 
-1. Clear the stroke's cards and pack a trace's total.
+1. Clear the stroke’s cards or resolve the adjacent rank-up.
 2. Deliver the card and fill pips or a request.
 3. Fire the target's power.
 4. Fire trumps in order.
@@ -170,7 +164,7 @@ Calculated chances under the previous corner rule, for independently drawn cards
 | 35 · 25 · 20 · 10 · 10 | Five | 8 | 67% | 19% |
 | Equal Ace to Five | Five | 5 | 40% | 36% |
 
-Open 001–003 with Aces and use Aces for their guided arrivals, so their lessons make higher cards through player traces. Keep 001's refill all-Ace. From 002, use mixed ranks in free-play refills so an outline can change after it clears. Keep suits close to even: opening boards before this revision matched 34% of neighbours, against 25% for four even suits.
+Open 001–003 with Aces and use Aces for their guided arrivals, so their lessons make higher cards through adjacent rank-ups. Keep 001's refill all-Ace. From 002, use mixed ranks in free-play refills so an outline can change after it clears. Keep suits close to even: opening boards before this revision matched 34% of neighbours, against 25% for four even suits.
 
 ## Water and obstacles
 
@@ -215,7 +209,7 @@ The app ships levels 001–025 under the previous rules, recorded in full in thi
 
 | Rule | Playtest build | Shipped campaign |
 |---|---|---|
-| Ranked cards, packing, jumps, drawing into targets | Built | Aces, adjacent aim, progress per card |
+| Ranked cards, adjacent rank-up, jumps, drawing into targets | Built | Aces, adjacent aim, progress per card |
 | Pips and switching suit requests | Built | Quotas and exact-rank requests |
 | Target powers, pivots | Built | None |
 | Squares and rectangles with one suit or four suits, clearing only | Built | Any-suit squares, area scoring |

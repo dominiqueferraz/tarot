@@ -61,6 +61,7 @@ class PuzzleDeal {
   late final _eddyVisit = math.Random(
     puzzle.movingMarkers.values.whereType<MarkerDrift>().single.seed,
   ).nextInt(3);
+  final _markerVisits = <int, Map<int, int>>{};
   int _shelterVisits = 0;
   bool _eddyUsed = false;
 
@@ -140,12 +141,17 @@ class PuzzleDeal {
     progress: _progress,
   );
 
-  Stroke? inspect(List<int> path, {bool armLink = false}) => _checker.inspect(
+  Stroke? inspect(
+    List<int> path, {
+    bool armLink = false,
+    bool rankUp = false,
+  }) => _checker.inspect(
     board,
     path,
     link: link,
     aimableMarkers: aimableMarkerCells(),
     armLink: armLink && linkAvailable,
+    rankUp: rankUp,
     values: values,
     progress: _progress,
     powers: powers,
@@ -194,9 +200,9 @@ class PuzzleDeal {
         );
   }
 
-  Turn? play(List<int> path, {bool armLink = false}) {
+  Turn? play(List<int> path, {bool armLink = false, bool rankUp = false}) {
     if (finished) return null;
-    final stroke = inspect(path, armLink: armLink);
+    final stroke = inspect(path, armLink: armLink, rankUp: rankUp);
     final lesson = guide;
     if (stroke == null || (lesson != null && !_matchesGuide(stroke, lesson))) {
       return null;
@@ -244,7 +250,7 @@ class PuzzleDeal {
       }
     }
     _progress = Map.unmodifiable(progress);
-    final swaps = markerStepsAfter(_progress);
+    final swaps = markerStepsAfter(_progress, guided: lesson != null);
     final settled = _refill.settle(
       before,
       stroke,
@@ -273,6 +279,10 @@ class PuzzleDeal {
         final value = swappedValues.remove(destination);
         if (value != null) swappedValues[source] = value;
         positions[target] = destination;
+        if (puzzle.rankLimit != null) {
+          final visits = _markerVisits.putIfAbsent(target, () => {target: 0});
+          visits[destination] = moves;
+        }
         if (puzzle.movingMarkers[target] case MarkerDrift(
           :final start,
           :final shelter,
@@ -300,7 +310,10 @@ class PuzzleDeal {
     );
   }
 
-  List<MarkerSwap> markerStepsAfter(Map<int, int> progress) {
+  List<MarkerSwap> markerStepsAfter(
+    Map<int, int> progress, {
+    bool guided = false,
+  }) {
     if (puzzle.targets.entries.every(
       (target) => (progress[target.key] ?? 0) >= target.value.quota,
     )) {
@@ -310,9 +323,28 @@ class PuzzleDeal {
     final steps = <MarkerSwap>[];
     for (final marker in puzzle.movingMarkers.values) {
       if (!_markerReleased(marker, progress)) continue;
-      final destination = _nextMarkerCell(marker);
-      if (positions.containsValue(destination)) continue;
       final source = positions[marker.start]!;
+      int? destination = _nextMarkerCell(marker);
+      if (puzzle.rankLimit != null && !guided && marker is MarkerCircuit) {
+        final visits = _markerVisits[marker.start];
+        final neighbours = puzzle.size.neighbours(source).toSet();
+        final choices = marker.cells
+            .where(
+              (cell) =>
+                  neighbours.contains(cell) && !positions.containsValue(cell),
+            )
+            .toList();
+        final preferred = destination;
+        choices.sort((a, b) {
+          final age = (visits?[a] ?? -1).compareTo(visits?[b] ?? -1);
+          if (age != 0) return age;
+          if (a == preferred) return -1;
+          if (b == preferred) return 1;
+          return marker.cells.indexOf(a).compareTo(marker.cells.indexOf(b));
+        });
+        destination = choices.firstOrNull;
+      }
+      if (destination == null || positions.containsValue(destination)) continue;
       positions[marker.start] = destination;
       steps.add((target: marker.start, from: source, to: destination));
     }
@@ -323,6 +355,10 @@ class PuzzleDeal {
     final lesson = guide;
     return lesson == null
         ? null
-        : inspect(lesson.path, armLink: lesson.cue.createsLink);
+        : inspect(
+            lesson.path,
+            armLink: lesson.cue.createsLink,
+            rankUp: puzzle.rankLimit != null && lesson.cue == GuideCue.merge,
+          );
   }
 }

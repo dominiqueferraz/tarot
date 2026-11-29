@@ -19,7 +19,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 
 | Level | Debut | Kind |
 |---|---|---|
-| 001 | Aiming, leaping, and squares and rectangles with one suit or one of each suit. Ranks and packing support these strokes. | Core |
+| 001 | Aiming, leaping, and squares and rectangles with one suit or one of each suit. Adjacent rank-ups support these strokes. | Core |
 | 002 | Water and leaping over it | Obstacle |
 | 006 | Aiming at targets that change their requested suit after a delivery | Target |
 | 011 | Diamonds that clear one suit across the board | Core |

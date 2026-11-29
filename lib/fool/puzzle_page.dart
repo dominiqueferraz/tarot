@@ -67,6 +67,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   List<int> _outline = [];
   bool _drawingRectangle = false;
   Stroke? _preview;
+  int? _rankSource;
+  Offset? _tapOrigin;
   int? _activePointer;
   Offset? _lastPoint;
   int? _skippedVisit;
@@ -351,17 +353,19 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _outline = [];
     _drawingRectangle = false;
     _preview = null;
+    _rankSource = null;
+    _tapOrigin = null;
     _activePointer = null;
     _lastPoint = null;
     _skippedVisit = null;
     _rejected = false;
   }
 
-  void _commit() {
+  void _commit({bool rankUp = false}) {
     if (!_acceptsInput || _path.isEmpty) return;
     final turn = _preview == null
         ? null
-        : _deal.play(_path, armLink: _linkArmed);
+        : _deal.play(_path, armLink: _linkArmed, rankUp: rankUp);
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
       setState(() => _rejected = true);
@@ -550,9 +554,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (cell == null || _puzzle.masked.contains(cell)) return;
     _rejectTimer?.cancel();
     setState(() {
+      final rankSource = _rankSource;
       _clearGesture();
+      _rankSource = rankSource;
       _keyboardCell = null;
       _activePointer = event.pointer;
+      _tapOrigin = event.localPosition;
       _lastPoint = event.localPosition;
       _visit(cell);
     });
@@ -562,6 +569,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (event.pointer != _activePointer || _lastPoint == null) return;
     final start = _lastPoint!;
     final end = event.localPosition;
+    if (_tapOrigin case final origin?
+        when (end - origin).distance > kTouchSlop) {
+      _tapOrigin = null;
+    }
     final steps = ((end - start).distance / (pitch / 6)).ceil().clamp(
       1,
       math.max(128, 6 * math.max(_size.columns, _size.rows)),
@@ -581,6 +592,26 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (_skippedVisit case final cell?) _visit(cell);
     _activePointer = null;
     _lastPoint = null;
+    if (_puzzle.rankLimit != null && _tapOrigin != null && _path.length == 1) {
+      final cell = _path.single;
+      final source = _rankSource;
+      _tapOrigin = null;
+      if (source == cell || _deal.board[cell] == null) {
+        setState(_clearGesture);
+        return;
+      }
+      if (source != null) {
+        final pair = [source, cell];
+        if (_deal.inspect(pair, rankUp: true) case final ranked?) {
+          _path = pair;
+          _preview = ranked;
+          _commit(rankUp: true);
+          return;
+        }
+      }
+      setState(() => _rankSource = cell);
+      return;
+    }
     _commit();
   }
 
@@ -592,6 +623,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _keyboardCell = cell;
       _visit(cell);
     });
+  }
+
+  void _commitRankUp() {
+    if (!_acceptsInput) return;
+    final ranked = _deal.inspect(_path, rankUp: true);
+    if (ranked == null) return;
+    _preview = ranked;
+    _commit(rankUp: true);
   }
 
   void _cancel() {
@@ -638,6 +677,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _toggleLink();
       case LogicalKeyboardKey.space:
         _markCell(cell);
+      case LogicalKeyboardKey.keyR:
+        if (_puzzle.rankLimit == null) return KeyEventResult.ignored;
+        _commitRankUp();
       case LogicalKeyboardKey.enter:
         _commit();
       case LogicalKeyboardKey.escape:
@@ -864,9 +906,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             : strings.guideEnclose(suit, _puzzle.rules.shapeProgress),
       GuideCue.aim when ranked => strings.guideDeliver,
       GuideCue.aim => strings.guideAim(suit),
-      GuideCue.merge => strings.guideRankedMerge(
-        rankedPieceName(strings, stroke.suit, stroke.merge!.value),
-      ),
+      GuideCue.merge =>
+        (ranked ? strings.guideAdjacentRankUp : strings.guideRankedMerge)(
+          rankedPieceName(strings, stroke.suit, stroke.merge!.value),
+        ),
       GuideCue.suitAim => strings.guideSuitRequest(suit),
       GuideCue.exactAim => strings.guideRankedAim(
         rankedPieceName(
@@ -1504,6 +1547,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   ? null
                   : {
                       CustomSemanticsAction(label: strings.commit): _commit,
+                      if (_puzzle.rankLimit != null && _path.length == 2)
+                        CustomSemanticsAction(label: strings.helpRankUpTab):
+                            _commitRankUp,
                       CustomSemanticsAction(label: strings.cancel): _cancel,
                     },
               child: const SizedBox.expand(),

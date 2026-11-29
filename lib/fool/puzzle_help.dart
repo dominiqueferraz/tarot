@@ -142,7 +142,10 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                   _HelpTopic.trace => strings.helpTraceTab,
                   _HelpTopic.aim => strings.helpAimTab,
                   _HelpTopic.shapes => strings.helpShapesTab,
-                  _HelpTopic.merge => strings.helpMergeTab,
+                  _HelpTopic.merge =>
+                    _limit == null
+                        ? strings.helpMergeTab
+                        : strings.helpRankUpTab,
                   _HelpTopic.links => strings.linkPower,
                 },
               ),
@@ -190,12 +193,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         route,
       ),
       [
-        if (_limit case final limit?) ...[
-          strings.helpTotalBody,
-          strings.helpPackBody(limit),
-          if (_puzzle.pivots) strings.guidePivot,
-        ] else
-          strings.helpTraceBody,
+        _limit == null ? strings.helpTraceBody : strings.helpRankedTraceBody,
+        if (_puzzle.pivots) strings.guidePivot,
         if (_knows(HelpMechanic.fool)) strings.helpFoolPower,
         if (_knows(HelpMechanic.cane)) strings.guideCanePower,
         if (_knows(HelpMechanic.refill)) strings.helpRefillBody,
@@ -266,10 +265,12 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       children: [
         Expanded(
           child: _diagram(
-            strings.helpMergeBody,
+            _limit == null
+                ? strings.helpMergeBody
+                : strings.helpRankUpBody(_limit!),
             const BoardSize(2, 1),
             const {0: Suit.coin, 1: Suit.coin},
-            const [0, 1],
+            _limit == null ? const [0, 1] : const [],
           ),
         ),
         const Icon(Icons.arrow_forward_rounded, size: 20, color: ink),
@@ -285,7 +286,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       ],
     ),
     [
-      strings.helpMergeBody,
+      _limit == null ? strings.helpMergeBody : strings.helpRankUpBody(_limit!),
       if (_knows(HelpMechanic.exactAim))
         _limit == null ? strings.helpExactAim : strings.helpSuitRequestBody,
       if (_knows(HelpMechanic.exactSquare)) strings.helpExactSquare,

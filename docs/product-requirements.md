@@ -8,7 +8,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 
 ## Principles
 
-1. **One backbone.** Every stroke joins what cards share, a suit or a rank. Traces act on targets and shapes arrange the board. A rule taught once keeps working the same way.
+1. **One backbone.** Every stroke joins what cards share, a suit or a rank. Traces deliver or clear cards, adjacent rank-ups combine pips, and shapes arrange the board. A rule taught once keeps working the same way.
 2. **Depth from combinations.** Add a rule only when the known ones stop giving new decisions.
 3. **Powers are on the board.** A trump is a card the player can see, move and spend. Nothing is armed from a hand.
 4. **Deterministic and unhurried.** The same choices give the same result. Nothing on the board runs on a clock.
@@ -26,7 +26,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 **Rules that protect the loop**
 
 1. **Every stroke pays off visibly.** Even a setup stroke settles the board and gets a response from the scene.
-2. **Show the gesture, then resolve it.** During the drag, show the path or outline, the aim, the card or cards a trace would make, arcs over its jumps, the target it would fill, and the cells a target power or trump would change. Keep the board in its current state until release.
+2. **Show the gesture, then resolve it.** During the drag, show the path or outline, the aim, arcs over jumps, an arrow to the locked target, and the cells a target power or trump would change. Keep the board in its current state until release.
 3. **Reward the setup the player made.** Tie each reaction to an arrangement the player can point to.
 4. **Every level has a payoff stroke.** Accept any play that reaches the goal.
 5. **Failure teaches, then gets out of the way.** Show the unmet goal and offer an instant retry while a life remains.
@@ -154,7 +154,7 @@ Validate each new or changed level before promoting it. When a shared rule chang
 
 1. **Replay the level.** Use the shipped catalog, rules and turn order from a fresh attempt. Record a clear, a materially different approach, a recovery from a weak move, a losing line, and a finish on the last move where the calibration calls for one.
 2. **Check the trumps.** Record a clear that fires a dealt trump and one that doesn't, with move counts and the decision it changes. On an awarding level, replay two different firings that both clear. If such a level needs its trump, write the one-line reason and test aims, shapes, diamonds and refill against it.
-3. **Check the strokes.** Confirm one-suit and four-suit corners at mixed ranks, trump corners, packing with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
+3. **Check the strokes.** Confirm one-suit and four-suit corners at mixed ranks, trump corners, adjacent rank-up with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
 4. **Check timing and completion.** Exercise the relevant movement, gate, fade, lasting power and refill boundary. Meeting all goals ends the level on that stroke.
 
 5. **Play through the app.** For a new or changed playable level, exercise the path preview, board gestures, objective and progress feedback, and win return to the path in Scenic, Minimal, and Abstract. Confirm that the same input has the same outcome in each theme. For levels with water, check the live board’s silhouette and test gestures along the shoreline, attempted crossings, enclosing rectangles, and the fall near gaps. Confirm replay and retry use the level’s fixed layout. Check failure and retry when that flow changes. For a shared presentation change, verify the affected states across themes, including each supported scoring-suit combination when suit indicators or connectors change. Run `bin/flutter analyze` and `bin/test` for app changes, and check the affected mobile platforms for native build, input, or layout changes.
@@ -204,7 +204,7 @@ Proposed launch model: a free chapter through the first encounter, then a perman
 |---|---|
 | Can a newcomer read the board? | Of ten new players, at least eight clear 001 on their first attempt with only the built-in guide, and can say why a corner fits |
 | Do players see suit **and** rank? | After 001, watch for unaided rank shapes. By 005, most players use both |
-| Do players understand packing? | After five levels, players predict the card and remainder of a trace before release. Watch for frustration when a pair only swaps |
+| Do players understand rank-up? | After five levels, players can choose an adjacent pair and predict its destination rank and remainder |
 | Are jumps understood? | By 003, players jump over cards unprompted and can say how far a Three goes |
 | Are requests understood? | At 006, players can read the suit each pan wants after a hit |
 | Do powers change plans? | At 016, players fire a target partly for what it does to the board |

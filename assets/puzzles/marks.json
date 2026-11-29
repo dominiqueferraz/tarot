@@ -434,7 +434,7 @@
       "bottom"
      ],
      "arrivals": [
-      "",
+      "O",
       "S",
       "",
       "",
@@ -457,7 +457,7 @@
       "",
       "",
       "O",
-      "",
+      "C",
       "",
       "",
       ""
@@ -509,7 +509,7 @@
      "cell": "C3",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 50
+     "quota": 45
     },
     {
      "cell": "E5",
@@ -692,7 +692,7 @@
      "cell": "C5",
      "suit": "O",
      "label": "paymentPan",
-     "quota": 40
+     "quota": 35
     }
    ]
   },
@@ -814,7 +814,7 @@
     {
      "cell": "B3",
      "label": "nearBankBell",
-     "requests": "O C O C O C O C O C O C O"
+     "requests": "O C O C O C O C O C O"
     }
    ]
   },
@@ -1011,13 +1011,13 @@
      "cell": "D3",
      "suit": "C",
      "label": "drawbridgeInlet",
-     "quota": 50
+     "quota": 40
     },
     {
      "cell": "D5",
      "suit": "C",
      "label": "landingBasin",
-     "quota": 50
+     "quota": 40
     }
    ],
    "guide": [
@@ -1098,7 +1098,7 @@
     {
      "cell": "E4",
      "label": "farBankBell",
-     "requests": "O C O C O C O C O C"
+     "requests": "O C O C O C O C O"
     }
    ],
    "ranks": [
@@ -1238,7 +1238,7 @@
     ".WSSOSC"
    ],
    "moves": 26,
-   "par": 22,
+   "par": 23,
    "refill": {
     "type": "guided",
     "seed": 120,
@@ -1285,7 +1285,7 @@
    "board": [
     "CWWWLC",
     "SOWWWW",
-    "O.WOCS",
+    "O.WWCS",
     "SOSWWW",
     "WCOCCS",
     "WWSSOW"
@@ -1325,7 +1325,7 @@
     "111111"
    ],
    "markerCircuit": {
-    "cells": "E1 E2"
+    "cells": "E1 E2 E3 F3 F2 F1"
    },
    "guide": [
     {
@@ -1412,7 +1412,7 @@
     "111110"
    ],
    "markerCircuit": {
-    "cells": "D3 D4 E4 E3"
+    "cells": "D3 D4 D5 E5 E4 E3"
    }
   },
   {
@@ -1468,7 +1468,7 @@
     "1110111"
    ],
    "markerCircuit": {
-    "cells": "G3 G4"
+    "cells": "G3 G4 G5 F5 F4 F3"
    }
   },
   {
@@ -1531,7 +1531,7 @@
     "1111111"
    ],
    "markerCircuit": {
-    "cells": "E4 E5 F5 F4",
+    "cells": "E4 E5 E6 F6 F5 F4",
     "gate": "B3"
    }
   }

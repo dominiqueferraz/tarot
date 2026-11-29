@@ -27,6 +27,7 @@ class Stroke {
     this.packed = const {},
     this.card,
     this.delivery,
+    this.aimedCell,
     this.effect = const {},
     this.deliveries = const {},
     this.cornerSuits,
@@ -62,6 +63,7 @@ class Stroke {
   final Map<int, int> packed;
   final int? card;
   final Delivery? delivery;
+  final int? aimedCell;
   Iterable<int> get cards =>
       delivery == null ? path : path.take(path.length - 1);
   final Map<int, Piece> effect;
@@ -93,12 +95,37 @@ class StrokeChecker {
     Map<int, int> values = const {},
     Map<int, int> progress = const {},
     bool armLink = false,
+    bool rankUp = false,
     Map<int, BoardPower> powers = const {},
     int move = 0,
   }) {
     if (path.length < 2 ||
         path.any((cell) => cell < 0 || cell >= _size.cellCount)) {
       return null;
+    }
+    if (rankUp) {
+      final limit = puzzle.rankLimit;
+      if (limit == null || path.length != 2) return null;
+      final [source, destination] = path;
+      final suit = board[source];
+      final rank = values[destination] ?? 1;
+      if (suit == null ||
+          board[destination] != suit ||
+          rank >= limit ||
+          !_size.neighbours(source).contains(destination)) {
+        return null;
+      }
+      final total = (values[source] ?? 1) + rank;
+      return Stroke(
+        suit,
+        List.unmodifiable(path),
+        total <= limit ? {source} : const {},
+        const {},
+        packed: {
+          destination: math.min(limit, total),
+          if (total > limit) source: total - limit,
+        },
+      );
     }
     if (path.first == path.last) {
       final corners = _size.rectangleCorners(path);
@@ -201,6 +228,7 @@ class StrokeChecker {
       Map.unmodifiable(gains),
       packed: Map.unmodifiable(packed),
       deliveries: Map.unmodifiable(deliveries),
+      aimedCell: gains.isEmpty ? null : aim,
     );
   }
 
@@ -459,15 +487,6 @@ class StrokeChecker {
     final terminalRank = values[end] ?? 1;
     if (requestsCard && board[end] == null) return null;
     final card = requestsCard ? terminalRank : math.min(limit, total);
-    final packed = requestsCard
-        ? _pack(
-            ordinary.sublist(0, ordinary.length - 1),
-            total - terminalRank,
-            limit,
-          )
-        : goal == null
-        ? _pack(ordinary, total, limit)
-        : <int, int>{};
     final effect = <int, Piece>{};
     if (target != null) {
       if (!_acceptsDelivery(
@@ -480,23 +499,11 @@ class StrokeChecker {
       )) {
         return null;
       }
-    } else if (cards.every((cell) => packed[cell] == (values[cell] ?? 1))) {
-      return null;
     }
-    final cleared = cards.toSet()..removeAll(packed.keys);
+    final cleared = cards.toSet();
     final delivery = target == null ? null : (target: target, cell: cells.last);
     if (delivery != null && puzzle.markerPowers) {
-      _power(
-        delivery,
-        card,
-        limit,
-        board,
-        values,
-        packed,
-        cleared,
-        effect,
-        powers,
-      );
+      _power(delivery, card, limit, board, values, cleared, effect, powers);
     }
     final gains = <int, int>{};
     if (target != null) {
@@ -511,7 +518,6 @@ class StrokeChecker {
       cells,
       cleared,
       move,
-      packed: packed,
       effect: effect,
     );
     final caneGains = <int, int>{};
@@ -543,15 +549,14 @@ class StrokeChecker {
         );
       }
     }
-    packed.removeWhere((cell, _) => cleared.contains(cell));
     return Stroke(
       suit,
       List.unmodifiable(cells),
       Set.unmodifiable(cleared),
       Map.unmodifiable(gains),
-      packed: Map.unmodifiable(packed),
       card: card,
       delivery: delivery,
+      aimedCell: delivery?.cell,
       effect: Map.unmodifiable(effect),
       powerReplacements: resolution.replacements,
       caneLaunches: resolution.launches,
@@ -572,7 +577,6 @@ class StrokeChecker {
     List<int> path,
     Set<int> cleared,
     int move, {
-    Map<int, int> packed = const {},
     Map<int, Piece> effect = const {},
     bool trace = true,
   }) {
@@ -661,8 +665,7 @@ class StrokeChecker {
             enqueue(candidate, hit, !horizontal, sweptBy: cell);
           } else if (board[candidate] case final suit?) {
             collected[candidate] =
-                effect[candidate] ??
-                (suit: suit, rank: packed[candidate] ?? values[candidate] ?? 1);
+                effect[candidate] ?? (suit: suit, rank: values[candidate] ?? 1);
           }
         }
       }
@@ -682,7 +685,6 @@ class StrokeChecker {
     int limit,
     List<Suit?> board,
     Map<int, int> values,
-    Map<int, int> packed,
     Set<int> cleared,
     Map<int, Piece> effect,
     Map<int, BoardPower> powers,
@@ -711,8 +713,7 @@ class StrokeChecker {
         cells.add(cell);
       }
     }
-    Piece pieceAt(int cell) =>
-        (suit: board[cell]!, rank: packed[cell] ?? values[cell] ?? 1);
+    Piece pieceAt(int cell) => (suit: board[cell]!, rank: values[cell] ?? 1);
     switch (puzzle.targets[hit.target]!.suit) {
       case Suit.wand:
         for (final cell in cells) {
@@ -729,24 +730,11 @@ class StrokeChecker {
         }
       case Suit.sword:
         cleared.addAll(cells);
-        cells.forEach(packed.remove);
       case Suit.coin:
         for (final cell in cells) {
           effect[cell] = (suit: board[cell]!, rank: card);
         }
     }
-  }
-
-  Map<int, int> _pack(List<int> path, int total, int limit) {
-    final packed = <int, int>{};
-    var rest = total;
-    for (final cell in path.reversed) {
-      if (rest == 0) break;
-      final rank = math.min(limit, rest);
-      packed[cell] = rank;
-      rest -= rank;
-    }
-    return packed;
   }
 
   bool acceptsAim(
@@ -953,15 +941,17 @@ class StrokeChecker {
     Map<int, BoardPower> powers = const {},
     Map<int, int> progress = const {},
   }) {
-    final limit = puzzle.rankLimit;
     for (var cell = 0; cell < _size.cellCount; cell++) {
       final suit = layout[cell];
       if (suit == null) continue;
-      if (limit == null
+      if (puzzle.rankLimit == null
           ? _size.neighbours(cell).any((next) => layout[next] == suit)
-          : stepsFrom(layout, values, cell, progress: progress).any(
-              (next) => layout[next] != null && (values[next] ?? 1) < limit,
-            )) {
+          : stepsFrom(
+              layout,
+              values,
+              cell,
+              progress: progress,
+            ).any((next) => layout[next] != null)) {
         return true;
       }
     }

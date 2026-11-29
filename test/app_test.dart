@@ -75,7 +75,8 @@ Future<void> dragStroke(
 }) async {
   final board = tester.getRect(find.byKey(const Key('fool-grid')));
   final pitch = board.width / size.columns;
-  final points = cells(route, size: size).map(
+  final rankUp = route.startsWith('RANK ');
+  final points = cells(rankUp ? route.substring(5) : route, size: size).map(
     (index) =>
         board.topLeft +
         Offset(
@@ -83,6 +84,14 @@ Future<void> dragStroke(
           (size.rowOf(index) + .5) * pitch,
         ),
   );
+  if (rankUp) {
+    for (final point in points) {
+      await tester.tapAt(point);
+      await tester.pump();
+    }
+    if (settle) await tester.pumpAndSettle();
+    return;
+  }
   final gesture = await tester.startGesture(points.first);
   for (final point in points.skip(1)) {
     await gesture.moveTo(point);
@@ -1749,7 +1758,13 @@ void main() {
 
       for (final step in marksReplays[puzzle.id]!.clear.split('/')) {
         expect(
-          deal.play(cells(step, size: puzzle.size)),
+          deal.play(
+            cells(
+              step.startsWith('RANK ') ? step.substring(5) : step,
+              size: puzzle.size,
+            ),
+            rankUp: step.startsWith('RANK '),
+          ),
           isNotNull,
           reason: step,
         );
@@ -1909,6 +1924,56 @@ void main() {
     });
   }
 
+  testWidgets('tap two neighboring cards to rank up the second', (
+    tester,
+  ) async {
+    final ranked = fixture(
+      ['CSOCW', 'WW.LC', 'CSOCW'],
+      [
+        {'cell': 'D2', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['11111', '11001', '11111'],
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    final second = puzzle.size.parseCell('B2');
+    await tester.tapAt(board.topLeft + Offset(pitch * .5, pitch * 1.5));
+    await tester.pump();
+    expect(tableauOn(tester, grid).values[second], isNull);
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit)),
+      findsOneWidget,
+    );
+
+    await tester.tapAt(board.topLeft + Offset(pitch * 1.5, pitch * 1.5));
+    await tester.pump();
+    expect(tableauOn(tester, grid).turn?.stroke.hasCaneMotion, isFalse);
+    await tester.pumpAndSettle();
+    expect(tableauOn(tester, grid).values[second], 2);
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
+      findsOneWidget,
+    );
+    expect(
+      tester
+          .widget<Text>(find.byKey(const Key('target-value-D2')))
+          .data
+          ?.replaceFirst('\n', '/'),
+      english.targetProgress(0, 20),
+    );
+  });
+
   testWidgets('a ranked jump stays visible across a water gap', (tester) async {
     final ranked = fixture(
       ['CSOCW', 'WW.LC', 'CSOCW'],
@@ -1938,9 +2003,27 @@ void main() {
     await gesture.moveTo(center(1));
     await tester.pump();
     final before = await paintTableau(tester, grid, 500, 300);
+    expect(tableauOn(tester, grid).preview?.aimedCell, isNull);
     await gesture.moveTo(center(3));
     await tester.pump();
     final after = await paintTableau(tester, grid, 500, 300);
+    expect(
+      tableauOn(tester, grid).preview?.aimedCell,
+      puzzle.size.parseCell('D2'),
+    );
+    final copper = traceCopper.toARGB32() & 0xFFFFFF;
+    final arrowWing = [
+      for (var y = 154; y <= 163; y++)
+        for (var x = 308; x <= 320; x++) (y * 500 + x) * 4,
+    ];
+    expect(
+      arrowWing.any(
+        (pixel) =>
+            after.getUint32(pixel) >> 8 == copper &&
+            before.getUint32(pixel) >> 8 != copper,
+      ),
+      isTrue,
+    );
     var changed = 0;
     for (var y = 108; y <= 132; y++) {
       for (var x = 230; x <= 270; x++) {
@@ -2135,17 +2218,32 @@ void main() {
         RegExp(RegExp.escape(english.canePowerPiece)),
       );
       final routes = marksReplays[puzzle.id]!.clear.split('/');
+      final grid = find.byKey(const Key('fool-grid'));
       expect(fool, findsOneWidget);
       await dragStroke(tester, routes.first, size: puzzle.size, settle: false);
       await tester.pump();
       expect(tester.takeException(), isNull);
       expect(fool, findsOneWidget);
       expect(canes, findsNothing);
+      await tester.pump(const Duration(milliseconds: 400));
+      final launch = tableauOn(tester, grid);
+      expect(launch.turn?.stroke.aimedCell, puzzle.size.parseCell('D3'));
+      expect(launch.turn?.stroke.caneLaunches, hasLength(4));
+      expect(launch.turnProgress, lessThan(BoardMotion.releaseFraction(true)));
       await tester.pumpAndSettle();
       expect(fool, findsNothing);
       expect(canes, findsNWidgets(4));
 
-      for (final route in routes.skip(1)) {
+      await dragStroke(tester, routes[1], size: puzzle.size, settle: false);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      final sweep = tableauOn(tester, grid);
+      expect(sweep.turn?.stroke.caneSweeps, hasLength(2));
+      expect(sweep.turnProgress, lessThan(BoardMotion.releaseFraction(true)));
+      expect(tester.takeException(), isNull);
+      await tester.pumpAndSettle();
+
+      for (final route in routes.skip(2)) {
         await dragStroke(tester, route, size: puzzle.size);
       }
       expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);

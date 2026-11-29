@@ -667,20 +667,23 @@ Future<void> _replayMove(
   }
   final puzzle = deal.puzzle;
   final size = puzzle.size;
-  final route = armLink ? step.substring(5) : step;
+  final rankUp = step.startsWith('RANK ');
+  final route = armLink || rankUp ? step.substring(5) : step;
   final path = route.split(' ').map(size.parseCell).toList();
-  final turn = deal.play(path, armLink: armLink);
+  final turn = deal.play(path, armLink: armLink, rankUp: rankUp);
   expect(turn, isNotNull, reason: '${puzzle.id} $step');
   await _trace(
     tester,
     size,
     path,
+    rankUp: rankUp,
     beforeRelease: () {
       if (puzzle.rankLimit != null) {
         final preview = _tableau(tester).preview;
         expect(preview?.gains, turn!.stroke.gains, reason: step);
         expect(preview?.card, turn.stroke.card, reason: step);
         expect(preview?.delivery, turn.stroke.delivery, reason: step);
+        expect(preview?.aimedCell, turn.stroke.delivery?.cell, reason: step);
         expect(_tableau(tester).board, turn.before, reason: step);
       }
       if (!puzzle.groupsTraces) return;
@@ -746,6 +749,7 @@ Future<void> _trace(
   BoardSize size,
   List<int> path, {
   void Function()? beforeRelease,
+  bool rankUp = false,
 }) async {
   final bounds = tester.getRect(find.byKey(_boardKey));
   final pitch = bounds.width / size.columns;
@@ -755,6 +759,14 @@ Future<void> _trace(
         (size.columnOf(cell) + .5) * pitch,
         (size.rowOf(cell) + .5) * pitch,
       );
+  if (rankUp) {
+    for (final cell in path) {
+      await tester.tapAt(center(cell));
+      await tester.pump();
+    }
+    await tester.pumpAndSettle();
+    return;
+  }
   final gesture = await tester.startGesture(center(path.first));
   for (final cell in path.skip(1)) {
     await gesture.moveTo(center(cell));

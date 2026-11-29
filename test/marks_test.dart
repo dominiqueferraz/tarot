@@ -71,7 +71,10 @@ PuzzleDefinition _puzzle(
 }
 
 List<int> _path(PuzzleDefinition puzzle, String cells) =>
-    cells.split(' ').map(puzzle.size.parseCell).toList();
+    (cells.startsWith('RANK ') ? cells.substring(5) : cells)
+        .split(' ')
+        .map(puzzle.size.parseCell)
+        .toList();
 
 Stroke? _draw(PuzzleDefinition puzzle, String cells) =>
     PuzzleDeal(puzzle).inspect(_path(puzzle, cells));
@@ -89,39 +92,52 @@ List<String>? _probedClear(PuzzleDefinition puzzle) {
 
 void main() {
   group('cards', () {
-    Map<String, int>? packed(String ranks, String path, {int limit = 3}) {
+    Stroke? rankUp(String ranks, String path, {int limit = 3}) {
       final puzzle = _puzzle(
         ['WWWW', 'CSCS', 'SCSL'],
         [ranks, '1111', '1110'],
         limit: limit,
       );
-      return _draw(puzzle, path)?.packed.map(
-        (cell, rank) => MapEntry(puzzle.size.cellLabel(cell), rank),
-      );
+      return PuzzleDeal(puzzle).inspect(_path(puzzle, path), rankUp: true);
     }
 
-    test('a total that hits nothing fills the path from its end', () {
-      expect(packed('1111', 'A1 B1'), {'B1': 2});
-      expect(packed('2211', 'A1 B1'), {'B1': 3, 'A1': 1});
-      expect(packed('1112', 'A1 B1 C1 D1'), {'D1': 3, 'C1': 2});
-      expect(packed('3211', 'A1 B1'), {'B1': 3, 'A1': 2});
-      expect(packed('3421', 'A1 B1', limit: 5), {'B1': 5, 'A1': 2});
+    test('only two orthogonal neighbors of one suit can rank up', () {
+      final pair = rankUp('1111', 'A1 B1')!;
+      expect(pair.packed, {1: 2});
+      expect(pair.aimedCell, isNull);
+      expect(pair.hasCaneMotion, isFalse);
+      expect(rankUp('2111', 'A1 B1')?.cleared, {0});
+      expect(rankUp('2111', 'A1 C1'), isNull);
+      expect(rankUp('1111', 'A1 B2'), isNull);
+      expect(rankUp('1111', 'A1 A2'), isNull);
+      expect(rankUp('1111', 'A1 B1 C1'), isNull);
+      expect(rankUp('2311', 'A1 B1'), isNull);
+      expect(rankUp('3311', 'A1 B1'), isNull);
     });
 
-    test('a trace that changes nothing is not a stroke', () {
-      expect(packed('2311', 'A1 B1'), isNull);
-      expect(packed('3311', 'A1 B1'), isNull);
-    });
-
-    test('a packed remainder stays on the board with its rank', () {
+    test('rank-up overflow stays in the source cell', () {
       final puzzle = _puzzle(
         ['WWCS', 'CSCS', 'SCSL'],
         ['2211', '1111', '1110'],
       );
       final deal = PuzzleDeal(puzzle);
-      deal.play(_path(puzzle, 'A1 B1'));
+      deal.play(_path(puzzle, 'A1 B1'), rankUp: true);
       expect(deal.board.take(2), [Suit.wand, Suit.wand]);
       expect([deal.valueAt(0), deal.valueAt(1)], [1, 3]);
+    });
+
+    test('tracing a pair or a longer chain clears every card', () {
+      final puzzle = _puzzle(
+        ['WWWW', 'CSCS', 'SCSL'],
+        ['3333', '1111', '1110'],
+      );
+      final pair = _draw(puzzle, 'A1 B1')!;
+      expect(pair.cleared, {0, 1});
+      expect(pair.packed, isEmpty);
+      final chain = _draw(puzzle, 'A1 B1 C1 D1')!;
+      expect(chain.cleared, {0, 1, 2, 3});
+      expect(chain.packed, isEmpty);
+      expect(chain.aimedCell, isNull);
     });
   });
 
@@ -145,6 +161,7 @@ void main() {
     test('a path into a target delivers the card it makes', () {
       final stroke = draw('WWLSOC', '110111', 'A1 B1 C1')!;
       expect(stroke.card, 2);
+      expect(stroke.aimedCell, 2);
       expect(stroke.gains.values.single, 2);
       expect(stroke.cleared, {0, 1});
       expect(draw('WWLSOC', '110111', 'A1 B1')!.gains, isEmpty);
@@ -163,12 +180,12 @@ void main() {
       expect(stroke.cleared, {0, 1, 2});
     });
 
-    test('a request takes one card and leaves the packed remainder', () {
+    test('a request advances once and clears the whole trace', () {
       final stroke = draw('WWWLOC', '223011', 'A1 B1 C1 D1', requests: 'W')!;
       expect(stroke.gains.values.single, 1);
       expect(stroke.card, 3);
-      expect(stroke.packed, {0: 1, 1: 3});
-      expect(stroke.cleared, {2});
+      expect(stroke.packed, isEmpty);
+      expect(stroke.cleared, {0, 1, 2});
       final two = draw('WWWLOC', '222011', 'A1 B1 C1 D1', requests: 'W')!;
       expect(two.gains.values.single, 1);
       expect(two.card, 2);
@@ -346,18 +363,16 @@ void main() {
       expect(_draw(_puzzle(board, ranks, suit: 'C'), 'B1 C1 D1 E1'), isNull);
     });
 
-    test('each remaining cell keeps its suit', () {
+    test('a pivoted trace clears all the suits it joins', () {
       final puzzle = _puzzle(
         ['WWCOSL', 'CSOSCS'],
         ['122110', '111111'],
         pivots: true,
       );
-      final deal = PuzzleDeal(puzzle);
-      final stroke = deal.inspect(_path(puzzle, 'A1 B1 C1'))!;
-      expect(stroke.packed, {2: 3, 1: 2});
-      deal.play(_path(puzzle, 'A1 B1 C1'));
-      expect(deal.board[1], Suit.wand);
-      expect(deal.board[2], Suit.cup);
+      final stroke = _draw(puzzle, 'A1 B1 C1')!;
+      expect(stroke.suit, Suit.cup);
+      expect(stroke.packed, isEmpty);
+      expect(stroke.cleared, {0, 1, 2});
     });
   });
 
@@ -607,7 +622,10 @@ void main() {
       final deal = PuzzleDeal(puzzle);
       deal.play(puzzle.guide.first.path);
       final aimed = deal.inspect(_path(puzzle, 'F5 E5 D5'))!;
-      expect(aimed.delivery?.target, puzzle.size.parseCell('D5'));
+      final lamp = puzzle.size.parseCell('D5');
+      expect(aimed.delivery, (target: lamp, cell: lamp));
+      expect(aimed.aimedCell, lamp);
+      expect(aimed.hasCaneMotion, isTrue);
       expect(aimed.caneGains.keys, unorderedEquals(puzzle.targets.keys));
 
       final sweep = deal.play(puzzle.guide.last.path)!.stroke;
@@ -619,7 +637,7 @@ void main() {
       );
       expect(sweep.caneSweeps.first.sweptBy, isNull);
       expect(sweep.caneSweeps.last.sweptBy, puzzle.size.parseCell('A5'));
-      expect(sweep.caneGains.values, everyElement(7));
+      expect(sweep.caneGains.values, everyElement(5));
       expect(
         sweep.caneCards.keys.toSet(),
         sweep.caneCards.keys.toSet().intersection(sweep.cleared),
@@ -695,15 +713,15 @@ void main() {
         ..[index('C2')] = null
         ..[index('B3')] = Suit.cup;
       final stroke = StrokeChecker(puzzle)
-          .inspect(board, _path(puzzle, 'A2 B2 C2'), powers: powers, move: 29)!;
+          .inspect(board, _path(puzzle, 'A2 B2 C2'), powers: powers, move: 15)!;
       expect(
         stroke.caneSweeps.map((wave) => puzzle.size.cellLabel(wave.origin)),
-        ['C2', 'A2', 'A5', 'C5', 'C1'],
+        ['C2', 'D2', 'F2', 'D6', 'E6'],
       );
       expect(stroke.powerReplacements, isEmpty);
       expect(
         stroke.caneLaunches.keys,
-        unorderedEquals(_path(puzzle, 'A2 A5 C5 C1')),
+        unorderedEquals(_path(puzzle, 'D2 F2 D6 E6')),
       );
       expect(
         stroke.caneLaunches.values,
@@ -760,10 +778,35 @@ void main() {
         expect(deal.markerCells[start], second);
         final hit = deal.play(puzzle.guide.last.path)!;
         expect(hit.stroke.delivery?.cell, second);
-        expect(deal.markerCells[start], start);
+        expect(deal.markerCells[start], puzzle.size.parseCell('E3'));
+        expect(hit.stroke.aimedCell, second);
         expect(deal.progressAt(start), 9);
       },
     );
+
+    test('the lantern visits more than two berths and repeats on a replay', () {
+      final puzzle = catalog.puzzles.singleWhere((level) => level.id == '021');
+      final route = marksReplays[puzzle.id]!.loss.split('/');
+      Set<int> visit() {
+        final deal = PuzzleDeal(puzzle);
+        final visited = {...deal.markerCells.values};
+        for (final step in route) {
+          final turn = deal.play(
+            _path(puzzle, step),
+            rankUp: step.startsWith('RANK '),
+          )!;
+          for (final swap in turn.markerSwaps) {
+            expect(puzzle.size.neighbours(swap.from), contains(swap.to));
+            visited.add(swap.to);
+          }
+        }
+        return visited;
+      }
+
+      final first = visit();
+      expect(first, hasLength(6));
+      expect(visit().toList(), first.toList());
+    });
 
     test('the skiff stays put while its cord is closed', () {
       final puzzle = catalog.puzzles.singleWhere((level) => level.id == '024');
@@ -775,13 +818,14 @@ void main() {
       var opened = false;
       for (final step in route) {
         final path = _path(puzzle, step);
-        final stroke = deal.inspect(path)!;
+        final rankUp = step.startsWith('RANK ');
+        final stroke = deal.inspect(path, rankUp: rankUp)!;
         final projected = {
           for (final target in puzzle.targets.keys)
             target: deal.progressAt(target) + (stroke.gains[target] ?? 0),
         };
         final swaps = deal.markerStepsAfter(projected);
-        final turn = deal.play(path)!;
+        final turn = deal.play(path, rankUp: rankUp)!;
         expect(turn.markerSwaps, swaps);
         if (deal.progressAt(cord) < puzzle.targets[cord]!.quota) {
           expect(turn.markerSwaps, isEmpty);
@@ -836,7 +880,10 @@ void main() {
             final checker = StrokeChecker(puzzle);
             final deal = PuzzleDeal(puzzle);
             for (final lesson in puzzle.guide) {
-              expect(deal.play(lesson.path), isNotNull);
+              expect(
+                deal.play(lesson.path, rankUp: lesson.cue == GuideCue.merge),
+                isNotNull,
+              );
             }
             final strokes = [
               for (final corners in checker.rectangleOutlines())
@@ -888,6 +935,34 @@ void main() {
       expect(reveals(15), containsAll([HelpMechanic.fool, HelpMechanic.cane]));
       expect(reveals(16), isNot(contains(HelpMechanic.links)));
     });
+
+    test(
+      'optional Fool levels have a par clear that leaves him on the board',
+      () {
+        for (final puzzle in catalog.puzzles.where(
+          (puzzle) =>
+              puzzle.openingPowers.containsValue(BoardPower.fool) &&
+              !puzzle.awardsFool,
+        )) {
+          final deal = PuzzleDeal(puzzle);
+          for (final step in marksClearsWithoutFiringFool[puzzle.id]!.split(
+            '/',
+          )) {
+            final turn = deal.play(
+              _path(puzzle, step),
+              rankUp: step.startsWith('RANK '),
+            );
+            expect(turn?.stroke.powerReplacements, isEmpty, reason: step);
+          }
+          expect(
+            deal.powers.values,
+            contains(BoardPower.fool),
+            reason: puzzle.id,
+          );
+          expect(deal.stars, 3, reason: puzzle.id);
+        }
+      },
+    );
 
     test('introduces core mechanics at their campaign debuts', () {
       PuzzleDefinition first(bool Function(PuzzleDefinition) uses) =>
@@ -950,7 +1025,8 @@ void main() {
       for (final (level, lesson) in [(1, 2), (2, 0)]) {
         final deal = PuzzleDeal(catalog.puzzles[level - 1]);
         final strokes = [
-          for (final move in deal.puzzle.guide) deal.play(move.path)!.stroke,
+          for (final move in deal.puzzle.guide)
+            deal.play(move.path, rankUp: move.cue == GuideCue.merge)!.stroke,
         ];
         final jump = strokes[lesson];
         expect(jump.card, 2);
@@ -989,7 +1065,11 @@ void main() {
       test('${puzzle.id} offers a short aim when free play starts', () {
         final deal = PuzzleDeal(puzzle);
         for (final lesson in puzzle.guide) {
-          expect(deal.play(lesson.path), isNotNull, reason: lesson.cue.name);
+          expect(
+            deal.play(lesson.path, rankUp: lesson.cue == GuideCue.merge),
+            isNotNull,
+            reason: lesson.cue.name,
+          );
         }
         final checker = StrokeChecker(puzzle);
         expect(
@@ -1021,7 +1101,10 @@ void main() {
         PuzzleDeal freePlay() {
           final deal = PuzzleDeal(puzzle);
           for (final lesson in puzzle.guide) {
-            expect(deal.play(lesson.path), isNotNull);
+            expect(
+              deal.play(lesson.path, rankUp: lesson.cue == GuideCue.merge),
+              isNotNull,
+            );
           }
           return deal;
         }
@@ -1053,7 +1136,10 @@ void main() {
           final aims = <(int, int)>{};
           for (final trace in line.split('/')) {
             final guided = deal.guide != null;
-            final turn = deal.play(_path(puzzle, trace))!;
+            final turn = deal.play(
+              _path(puzzle, trace),
+              rankUp: trace.startsWith('RANK '),
+            )!;
             if (recovery && deal.moves == deal.guideLength + 1) {
               expect(turn.stroke.totalGain, 0, reason: trace);
             }

@@ -360,7 +360,7 @@ class PuzzleIllustration extends StatelessWidget {
 
     double landingTravel() {
       final marker = puzzle.movingMarkers.values.firstOrNull;
-      if (marker is! MarkerCircuit || marker.cells.length != 2) {
+      if (marker is! MarkerCircuit) {
         return lanternTravel;
       }
       Offset origin(int cell) => Offset(
@@ -368,9 +368,11 @@ class PuzzleIllustration extends StatelessWidget {
         puzzle.size.rowOf(cell).toDouble(),
       );
       final start = origin(marker.start);
-      final end = origin(marker.cells.last);
       final current = markerPositions[marker.start] ?? start;
-      return ((current - start).distance / (end - start).distance).clamp(0, 1);
+      final extent = marker.cells
+          .map((cell) => (origin(cell) - start).distance)
+          .reduce(math.max);
+      return ((current - start).distance / extent).clamp(0, 1);
     }
 
     final frame = sceneFrame;

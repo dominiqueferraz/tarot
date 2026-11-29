@@ -42,7 +42,7 @@ enum PlayerStyle {
 enum ScoringMethod { aim, linkedAim, area, diamond, cane }
 
 enum RankedMechanic {
-  packing,
+  rankUp,
   aiming,
   leap,
   sameSuitRectangle,
@@ -201,7 +201,7 @@ Set<RankedMechanic> _rankedMechanics(PuzzleDefinition puzzle, Turn turn) {
     }
   }
   return {
-    if (stroke.packed.isNotEmpty) RankedMechanic.packing,
+    if (stroke.packed.isNotEmpty) RankedMechanic.rankUp,
     if (delivery != null) RankedMechanic.aiming,
     if (leap) RankedMechanic.leap,
     if (stroke.isRectangle && stroke.suits.length == 1)
@@ -227,7 +227,13 @@ String strokeFootprint(Stroke stroke) {
   return 'T${cells.join('.')}>${stroke.path.last}';
 }
 
-typedef _Move = ({List<int> path, bool armLink, Stroke stroke, int gain});
+typedef _Move = ({
+  List<int> path,
+  bool armLink,
+  bool rankUp,
+  Stroke stroke,
+  int gain,
+});
 typedef _Card = (Suit, int);
 
 const _tracesPerStart = 160;
@@ -304,8 +310,14 @@ class CampaignTable {
       final lesson = deal.guide;
       if (lesson != null) {
         final armLink = lesson.cue.createsLink;
-        final turn = deal.play(lesson.path, armLink: armLink)!;
-        run.record(deal, turn, _label(lesson.path, armLink), guided: true);
+        final rankUp = puzzle.rankLimit != null && lesson.cue == GuideCue.merge;
+        final turn = deal.play(lesson.path, armLink: armLink, rankUp: rankUp)!;
+        run.record(
+          deal,
+          turn,
+          _label(lesson.path, armLink, rankUp: rankUp),
+          guided: true,
+        );
         continue;
       }
       final progress = {
@@ -342,8 +354,17 @@ class CampaignTable {
           scoredFootprints: scoredFootprints,
         );
       }
-      final turn = deal.play(move.path, armLink: move.armLink)!;
-      run.record(deal, turn, _label(move.path, move.armLink), guided: false);
+      final turn = deal.play(
+        move.path,
+        armLink: move.armLink,
+        rankUp: move.rankUp,
+      )!;
+      run.record(
+        deal,
+        turn,
+        _label(move.path, move.armLink, rankUp: move.rankUp),
+        guided: false,
+      );
       if (run.progress.last.isNotEmpty) {
         lastScored = run.footprints.last;
         scoredFootprints.add(lastScored);
@@ -357,12 +378,13 @@ class CampaignTable {
     final run = PlayedRun();
     for (final step in route) {
       final armLink = step.startsWith('LINK ');
-      final path = (armLink ? step.substring(5) : step)
+      final rankUp = step.startsWith('RANK ');
+      final path = (armLink || rankUp ? step.substring(5) : step)
           .split(' ')
           .map(puzzle.size.parseCell)
           .toList();
       final guided = deal.guide != null;
-      final turn = deal.play(path, armLink: armLink);
+      final turn = deal.play(path, armLink: armLink, rankUp: rankUp);
       if (turn == null) {
         throw StateError(
           '${puzzle.id} rejected $step on move ${deal.moves + 1}.',
@@ -373,8 +395,9 @@ class CampaignTable {
     return run;
   }
 
-  String _label(List<int> path, bool armLink) {
+  String _label(List<int> path, bool armLink, {bool rankUp = false}) {
     final trace = path.map(puzzle.size.cellLabel).join(' ');
+    if (rankUp) return 'RANK $trace';
     return armLink ? 'LINK $trace' : trace;
   }
 
@@ -386,14 +409,20 @@ class CampaignTable {
   ) {
     final remaining = _remaining(progress);
     final effects = <Object, _Move>{};
-    void consider(List<int> path, {bool armLink = false}) {
-      final stroke = deal.inspect(path, armLink: armLink);
+    void consider(List<int> path, {bool armLink = false, bool rankUp = false}) {
+      final stroke = deal.inspect(path, armLink: armLink, rankUp: rankUp);
       if (stroke == null || armLink && stroke.linkedTargets.isEmpty) return;
       final gain = _usefulGain(stroke, remaining);
       if (!style.allows(stroke, gain, ranked: puzzle.rankLimit != null)) return;
       effects.putIfAbsent(
         _effect(stroke, gain, armLink),
-        () => (path: path, armLink: armLink, stroke: stroke, gain: gain),
+        () => (
+          path: path,
+          armLink: armLink,
+          rankUp: rankUp,
+          stroke: stroke,
+          gain: gain,
+        ),
       );
     }
 
@@ -418,6 +447,14 @@ class CampaignTable {
         progress: progress,
         powers: deal.powers,
       ).forEach(consider);
+      for (final (source, suit) in deal.board.indexed) {
+        if (suit == null) continue;
+        for (final destination in _neighbours[source]) {
+          if (deal.board[destination] == suit) {
+            consider([source, destination], rankUp: true);
+          }
+        }
+      }
     }
     for (final outline in _outlines) {
       consider(outline);

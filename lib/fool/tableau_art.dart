@@ -1953,7 +1953,7 @@ class TableauPainter extends CustomPainter {
       }
       if (path.isNotEmpty) {
         canvas.save();
-        if (puzzle.rankLimit == null || preview?.card == null) {
+        if (puzzle.rankLimit == null || preview == null || preview!.isShape) {
           canvas.clipPath(pieceBounds, doAntiAlias: false);
         }
         final diagonal =
@@ -1965,6 +1965,7 @@ class TableauPainter extends CustomPainter {
           preview?.path ?? path,
           rejected ? rust : const Color(0xFFA2462C),
           markPieces: !diagonal && demonstration?.isDiamond != true,
+          hops: puzzle.rankLimit != null && preview?.isShape == false,
         );
         canvas.restore();
         final stroke = preview;
@@ -1979,7 +1980,7 @@ class TableauPainter extends CustomPainter {
         if (stroke != null && !stroke.isShape) {
           for (final MapEntry(key: cell, value: rank) in {
             ...stroke.packed,
-            stroke.cards.lastWhere((cell) => board[cell] != null): ?stroke.card,
+            if (stroke.delivery != null) stroke.cards.last: ?stroke.card,
           }.entries) {
             final point = _center(cell);
             canvas.drawCircle(point, 36, Paint()..color = paleGold);
@@ -1991,9 +1992,7 @@ class TableauPainter extends CustomPainter {
               _pipBounds(point),
             );
           }
-          if (stroke.card == null && stroke.merge == null) {
-            _paintAim(canvas, stroke, traceCopper);
-          }
+          _paintAim(canvas, stroke, traceCopper);
           for (final MapEntry(key: cell, value: piece)
               in stroke.effect.entries) {
             final point = _center(cell);
@@ -2224,12 +2223,7 @@ class TableauPainter extends CustomPainter {
           );
         }
       }
-      final directGains = turn.stroke.gains.entries.any(
-        (entry) => entry.value > (turn.stroke.caneGains[entry.key] ?? 0),
-      );
-      if (directGains && !turn.stroke.isShape && dissolve < 1) {
-        final aim =
-            turn.stroke.delivery?.cell ?? _size.aimOf(turn.stroke.path)!;
+      if (turn.stroke.aimedCell case final aim? when dissolve < 1) {
         final point = Offset.lerp(
           _center(turn.stroke.cards.last),
           _center(aim),
@@ -2299,6 +2293,21 @@ class TableauPainter extends CustomPainter {
   void _paintDemonstration(Canvas canvas, Stroke clue) {
     _paintPowerPreview(canvas, clue);
     final points = clue.path.map(_center).toList();
+    if (clue.merge case final merge? when puzzle.rankLimit != null) {
+      final secondTap =
+          reducedMotion ||
+          guideTime >= BoardMotion.guideLead + BoardMotion.guideStep;
+      final point = secondTap ? points.last : points.first;
+      for (final center in points) {
+        canvas.drawCircle(center, 39, _pen(blue, center == point ? 5 : 2));
+      }
+      if (secondTap) {
+        canvas.drawCircle(point, 35, Paint()..color = paleGold);
+        _paintPips(canvas, artwork, clue.suit, merge.value, _pipBounds(point));
+      }
+      _paintHand(canvas, point);
+      return;
+    }
     final guide = clue.card == null ? _path(points) : _hopPath(points);
     final metric = guide.computeMetrics().single;
     final guideInk = _pen(blue.withValues(alpha: .68), 4);
@@ -2332,12 +2341,13 @@ class TableauPainter extends CustomPainter {
     )!;
     final active = _path([...points.take(segment + 1), tip]);
     canvas.drawPath(active, _pen(blue, 6));
-    if (clue.card case final card? when progress >= 1 || reducedMotion) {
+    if (clue.card case final card?
+        when clue.delivery != null && (progress >= 1 || reducedMotion)) {
       final point = _center(clue.cards.last);
       canvas.drawCircle(point, 36, Paint()..color = paleGold);
       _paintPips(canvas, artwork, clue.suit, card, _pipBounds(point));
     }
-    if (!clue.isShape && clue.gains.isNotEmpty && clue.card == null) {
+    if (clue.aimedCell != null) {
       _paintAim(canvas, clue, rust);
     } else if (!clue.isShape || reducedMotion) {
       _arrow(canvas, points[points.length - 2], points.last, blue, .5);
@@ -2361,9 +2371,10 @@ class TableauPainter extends CustomPainter {
     List<int> cells,
     Color color, {
     required bool markPieces,
+    required bool hops,
   }) {
     final points = cells.map(_center).toList();
-    final outline = preview?.card == null ? _path(points) : _hopPath(points);
+    final outline = hops ? _hopPath(points) : _path(points);
     const halo = Color(0xFFFFF3D8);
     canvas.drawPath(outline, _pen(halo, 12));
     canvas.drawPath(outline, _pen(color, 6));
@@ -2382,22 +2393,12 @@ class TableauPainter extends CustomPainter {
   }
 
   void _paintAim(Canvas canvas, Stroke stroke, Color color) {
-    if (stroke.merge != null) return;
-    final aim = _size.aimOf(stroke.path);
-    if (aim != null && !puzzle.masked.contains(aim)) {
-      final blocked =
-          (puzzle.targets[aim]?.aimDirection != null ||
-              puzzle.targets[aim]?.isExact == true) &&
-          !stroke.gains.containsKey(aim) &&
-          !stroke.deliveries.containsKey(aim);
-      _arrow(
-        canvas,
-        _center(stroke.path.last),
-        _center(aim),
-        blocked ? rust : color,
-        .68,
-      );
-    }
+    final aim = stroke.aimedCell;
+    if (aim == null) return;
+    final from = _center(stroke.cards.last);
+    final to = _center(aim);
+    final fraction = 1 - 25 / (to - from).distance;
+    _arrow(canvas, from, to, color, fraction, scale: 1.2);
   }
 
   @override
