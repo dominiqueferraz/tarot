@@ -9,6 +9,7 @@
 - Powers are trumps on the board, earned on their scheduled level and dealt by later supplies as `docs/trumps.md` describes. Describe every level with the entry in `docs/levels/README.md`. Author layout variants as distinct numbered levels and follow the board silhouette requirements in `docs/product-requirements.md#board-obstacles`.
 - When puzzle rules change, update the affected design documentation, in-game help and tutorial instructions together where applicable.
 - Record every new or changed gameplay rule in the master mechanics reference at `docs/mechanics.md`.
+- Whenever a code change alters a mechanic's rules, rebalance all affected boards.
 - Apply the level validation rules in `docs/product-requirements.md#level-validation` to new or changed levels and to existing levels affected by shared rule changes.
 - Add comments to code or tests only when required or when the user explicitly approves an unusual need.
 - Run `bin/flutter analyze` and `bin/test` for app changes. Check on the affected mobile platforms when changing native builds, input or layout.
@@ -17,5 +18,6 @@
 ## Git
 
 - Work in a `codex/*` branch or worktree unless the user explicitly authorizes work on `main`. Get explicit authorization before promoting to `main`, pushing or opening a pull request.
+- After successfully promoting a branch, remove its worktree and delete the branch.
 - Preserve unrelated work and stage only the files intended for the task. When asked to commit, make one commit per cohesive outcome and include the related source, tests and documentation.
 - Keep commit subjects and all body lines at 80 characters or fewer. Use a body of up to three sentences only when it adds context, with a blank line after the subject. Validate the exact message before committing or amending and omit attribution trailers.
