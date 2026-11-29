@@ -290,7 +290,7 @@ class CampaignTable {
     math.Random random,
   ) {
     final remaining = _remaining(progress);
-    final effects = <int, _Move>{};
+    final effects = <Object, _Move>{};
     void consider(List<int> path, {bool armLink = false}) {
       final stroke = deal.inspect(path, armLink: armLink);
       if (stroke == null || armLink && stroke.linkedTargets.isEmpty) return;
@@ -333,16 +333,19 @@ class CampaignTable {
     return effects.values.toList();
   }
 
-  int _effect(Stroke stroke, int gain, bool armLink) {
+  Object _effect(Stroke stroke, int gain, bool armLink) {
     if (puzzle.rankLimit != null) {
+      final cleared = stroke.cleared.toList()..sort();
       final packed = stroke.packed.keys.toList()..sort();
       final affected = stroke.effect.keys.toList()..sort();
-      return Object.hash(
-        Object.hashAll(stroke.cleared.toList()..sort()),
-        Object.hashAll(packed.map((cell) => (cell, stroke.packed[cell]))),
-        Object.hashAll(affected.map((cell) => (cell, stroke.effect[cell]))),
-        stroke.delivery,
-        gain,
+      return (
+        cleared: cleared.join(','),
+        packed: packed.map((cell) => '$cell:${stroke.packed[cell]}').join(','),
+        affected: affected
+            .map((cell) => '$cell:${stroke.effect[cell]}')
+            .join(','),
+        delivery: stroke.delivery,
+        gain: gain,
       );
     }
     var hash = armLink ? 7 : 3;

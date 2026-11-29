@@ -263,6 +263,22 @@ void main() {
     test('a jump stops at the next matching card', () {
       expect(draw('WWLSOC', '310111', 'A1 C1'), isNull);
     });
+
+    test('a jump skips another suit’s target when it has enough rank', () {
+      final puzzle = _puzzle(['OOLOCS', 'CSCSCS'], ['110111', '111111']);
+      final deal = PuzzleDeal(puzzle);
+      final start = _path(puzzle, 'B1');
+      final target = puzzle.size.parseCell('C1');
+      expect(deal.canJumpPast(start, target), isFalse);
+      expect(deal.canJumpPast(_path(puzzle, 'A1 B1'), target), isTrue);
+
+      final jump = draw('OOLOCS', '110111', 'A1 B1 D1')!;
+      expect(jump.card, 3);
+      expect(draw('OOLOCS', '110111', 'A1 B1 C1 D1')?.path, jump.path);
+      expect(draw('OOLOCS', '110111', 'A1 B1 C1'), isNull);
+      expect(draw('WWLWOC', '110111', 'A1 B1 D1'), isNull);
+      expect(draw('WWLWOC', '110111', 'A1 B1 C1')?.totalGain, 2);
+    });
   });
 
   group('pivots', () {

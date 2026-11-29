@@ -317,7 +317,7 @@
   "guideJump": "The card you make can jump. A Two skips 1 cell, a Three skips 2.",
   "helpDeliverDiagram": "A path of two {suit} ends inside a target and fills 2.",
   "helpDeliverBody": "Draw straight into the target from the last card. The rank built by the chain sets the jump. A pip target counts every pip in the chain, including pips before a suit change.",
-  "helpJumpBody": "The card you have made so far can jump in a straight line as far as its rank, over cards or water, to a match or a target.",
+  "helpJumpBody": "Jump in a straight line up to the rank you have built. You can pass over water, cards you can’t join, and targets of other suits. A target of your current suit stops the jump.",
   "@helpDeliverDiagram": {"placeholders": {"suit": {"type": "String"}}},
   "guideWaterJump": "The card you make can jump over water too."
 }

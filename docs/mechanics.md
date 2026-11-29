@@ -43,7 +43,7 @@ A stroke is a trace or a shape. Each committed stroke spends one move. The first
 ### Trace
 
 - **Path.** Join cards of one suit along rows and columns. The path can turn and visits each cell once. Every trace needs at least two cards, including a trace into a target.
-- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump passes over other cards and water, and never over walls, a matching card or a target.
+- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump can pass over water, cards it cannot join, and targets of a different suit from the last ordinary card in the trace. Walls, joinable cards, and same-suit targets stop the jump. Before the trace has a suit, any target stops it.
 - **Pivot.** From its debut, a step can also join two cards of the same rank and different suits. The last card sets the suit of the card the trace makes.
 - **Drawing.** Dragging across the skipped cells makes the same jump. Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
 - **Total.** Add the ranks of the ordinary cards. Trumps add nothing.

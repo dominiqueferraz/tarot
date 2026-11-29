@@ -218,6 +218,13 @@ class StrokeChecker {
     int? previousCard,
   }) sync* {
     final rank = math.min(puzzle.rankLimit ?? 1, reach ?? values[from] ?? 1);
+    final suit =
+        board[from] ?? (previousCard == null ? null : board[previousCard]);
+    final ordinary = switch (powers[from]) {
+      BoardPower.fool => null,
+      BoardPower.cane => previousCard,
+      null => from,
+    };
     for (final direction in BoardDirection.values) {
       for (var distance = 1; distance <= rank; distance++) {
         final cell = _size.cellAt(
@@ -226,11 +233,11 @@ class StrokeChecker {
         );
         if (cell == null || puzzle.rocks.contains(cell)) break;
         final target = _targetAt(cell, markers);
-        final ordinary = switch (powers[from]) {
-          BoardPower.fool => null,
-          BoardPower.cane => previousCard,
-          null => from,
-        };
+        if (target != null &&
+            suit != null &&
+            puzzle.targets[target]!.suit != suit) {
+          continue;
+        }
         if (target != null ||
             powers.containsKey(cell) ||
             (board[cell] != null &&

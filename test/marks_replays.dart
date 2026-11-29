@@ -177,9 +177,9 @@ const marksReplays =
       ),
       '009': (
         clear:
-            'G4 G3 G1 H1 H5 G5 F5/F6 D6 D7 C7 C6 C5/G1 F1 F4 F5/'
-            'B7 B8 C8 C7 C5/B2 G2 G6 B6 B2/G4 G3 G1 C1 C2 C3 C5/'
-            'D1 D5 D8 E8 F8 F6 F5',
+            'G4 G3 G1 H1 H5 G5 F5/F6 D6 D7 C7 C6 C5/G1 F1 F4 F5/B7 B8 C8 C7 C5/'
+            'B2 G2 G6 B6 B2/E2 F2 G2 G3 G5 D5 C5/B3 E3 E5 E8 F8 F6 F5/'
+            'E1 E2 H2 H5 E5 C5',
         alternate:
             'G4 G3 G1 H1 H5 G5 F5/F6 D6 D7 C7 C6 C5/G1 F1 F4 F5/'
             'A8 B8 C8 C7 C5/B1 G1 G8 B8 B1/D8 E8 F8 F7 C7 C6 C5/'
@@ -192,41 +192,39 @@ const marksReplays =
             'B3 G3 G7 B7 B3/B1 G1 G7 B7 B1/B2 G2 G8 B8 B2/C1 G1 G8 C8 C1/'
             'B2 F2 F8 B8 B2/B1 F1 F8 B8 B1/B1 G1 G7 B7 B1/B2 G2 G7 B7 B2/'
             'B1 G1 G6 B6 B1/B2 G2 G7 B7 B2/C2 G2 G8 C8 C2/C1 G1 G6 C6 C1/'
-            'B2 G2 G8 B8 B2/B3 E3 E8 B8 B3/C1 G1 G8 C8 C1/B1 G1 G8 B8 B1/'
-            'C2 F2 F8 C8 C2/B2 E2 E7 B7 B2/B1 E1 E6 B6 B1/C6 G6 G8 C8 C6/'
-            'B1 G1 G8 B8 B1/D1 G1 G7 D7 D1/B2 G2 G7 B7 B2/B1 G1 G7 B7 B1/'
-            'C1 G1 G6 C6 C1/B2 G2 G6 B6 B2/B3 F3 F8 B8 B3/B1 F1 F7 B7 B1/'
-            'B1 D1 D8 B8 B1/C1 F1 F8 C8 C1',
+            'B2 G2 G8 B8 B2/B3 E3 E8 B8 B3/C1 G1 G8 C8 C1/D3 G3 G6 D6 D3/'
+            'A7 D7 D8 A8 A7/D1 F1 F4 D4 D1/B2 D2 D8 B8 B2/D2 G2 G8 D8 D2/'
+            'C2 G2 G3 C3 C2/C6 F6 F8 C8 C6/B2 E2 E5 B5 B2/B1 G1 G4 B4 B1/'
+            'E3 F3 F8 E8 E3/B4 G4 G5 B5 B4/C6 G6 G8 C8 C6/C3 D3 D4 C4 C3/'
+            'D5 G5 G8 D8 D5/D1 G1 G8 D8 D1',
       ),
       '010': (
         clear:
-            'A2 A3 B3 C3/A2 A3 A4 B4 C4 D4/A3 A4 B4 D4/G5 F5 E5 C5/'
-            'E6 F6 F4 E4 D4/G2 F2 F3 D3 C3/A3 G3 G5 A5 A3/'
-            'F4 F5 G5 G4 G3 E3 C3/D2 E2 F2 F5 E5 D5 C5/F5 E5 E3 E1 D1 D2 D4/'
-            'E6 E5 E4 E3 D3 C3/E1 D1 D2 D4/A3 G3 G6 A6 A3/D2 G2 G5 D5 D2/'
-            'E7 E6 F6 F5/B1 B2 E2 E3 E5 D5 C5/A2 G2 G5 A5 A2/E1 F1 F4 F5 E5 C5',
+            'A2 E2 E6 A6 A2/C2 C3 C4 C5/E1 E2 E3 G3 G5 F5 C5/'
+            'B2 C2 E2 F2 F3 E3 C3/F2 E2 E3 G3 G4 F4 D4/D1 D2 D3 D4/G4 G3 D3 C3/'
+            'C1 C2 C3/F3 E3 E2 E1 C1 C2 C5/F2 F1 E1 D1 D2 D4/'
+            'E1 E2 F2 G2 G3 F3 C3/F1 E1 C1 C2 C5/C4 C6 F6 F3 F1/G3 G4 F4 D4',
         alternate:
             'A2 A3 B3 C3/B3 A3 A4 B4 C4 D4/F4 F5 E5 C5/F4 F3 D3 C3/'
             'A2 C2 F2 F3 F4 E4 D4/D5 F5 F6/F1 E1 D1 D2 D4/A5 A6 D6 D5 F5 F7/'
             'F7 F5 D5 C5/A6 A5 A3 A2 D2 D3 D4/A3 G3 G6 A6 A3/'
-            'D2 F2 F4 F5 E5 D5 C5/A3 B3 C3/B1 F1 F7 B7 B1/'
-            'D1 E1 E2 E4 E5 D5 C5/A5 G5 G6 A6 A5/F3 E3 C3/A2 F2 F5 A5 A2/'
-            'E6 E4 E3 E1 C1 C2 C3',
+            'D2 F2 F4 F5 E5 D5 C5/A3 B3 C3/B1 F1 F7 B7 B1/E1 D1 D2 C2 C4 C5/'
+            'A3 F3 F6 A6 A3/E2 E3 E4 C4 B4 B7/B5 D5 D6 C6 C4 C3/C2 G2 G6 C6 C2/'
+            'G5 G4 G3 F3 E3 C3',
         recover:
             'B4 B2/G5 F5 E5 C5/A3 A2 B2 F2 F3 D3 C3/B6 B5 B3 A3 A4 C4 D4/'
-            'B3 B2 C2 F2 F4 E4 D4/B3 B2 B1 C1 C2 C3/A4 F4 F6 A6 A4/'
-            'D6 F6 F5 E5 D5 C5/B2 D2 D3 D4/D1 D2 C2 A2 A3 B3 C3/'
-            'A2 G2 G6 A6 A2/F4 F3 G3 G5 F5 E5 C5/B3 G3 G6 B6 B3/'
-            'A2 C2 E2 E4 E5 D5 C5',
+            'D3 D2 D1 C1 C4 C5/D1 C1 C2 F2 F4 E4 D4/F2 F1 D1 D3 D4/'
+            'C6 B6 B5 E5 E7 B7/B7 B4 A4 A3 B3 C3/E3 E2 B2 B1 C1 C4 C5/'
+            'F2 F1 E1 D1 C1 C2 C3/C1 C2 C5',
         loss:
             'A2 G2 G6 A6 A2/D3 F3 F7 D7 D3/B2 E2 E7 B7 B2/B2 G2 G5 B5 B2/'
             'B1 E1 E7 B7 B1/B1 F1 F6 B6 B1/A2 F2 F5 A5 A2/A2 G2 G5 A5 A2/'
-            'C2 F2 F7 C7 C2/C1 F1 F7 C7 C1/B1 E1 E6 B6 B1/A4 G4 G6 A6 A4/'
-            'B1 D1 D6 B6 B1/C2 G2 G6 C6 C2/B1 F1 F7 B7 B1/B2 G2 G6 B6 B2/'
-            'B2 G2 G6 B6 B2/A2 F2 F5 A5 A2/B1 F1 F6 B6 B1/B3 F3 F7 B7 B3/'
-            'A2 E2 E6 A6 A2/B3 E3 E7 B7 B3/D1 F1 F6 D6 D1/B1 D1 D7 B7 B1/'
-            'B4 G4 G6 B6 B4/A3 G3 G6 A6 A3/C2 G2 G6 C6 C2/B2 G2 G6 B6 B2/'
-            'A2 E2 E6 A6 A2/B2 F2 F6 B6 B2',
+            'C2 F2 F7 C7 C2/C1 F1 F7 C7 C1/A5 G5 G6 A6 A5/B3 F3 F7 B7 B3/'
+            'B6 E6 E7 B7 B6/A4 F4 F6 A6 A4/B1 F1 F2 B2 B1/B2 F2 F6 B6 B2/'
+            'D1 E1 E6 D6 D1/A2 E2 E6 A6 A2/B4 E4 E5 B5 B4/D2 F2 F7 D7 D2/'
+            'B3 E3 E6 B6 B3/B2 G2 G3 B3 B2/F3 G3 G6 F6 F3/E3 F3 F4 E4 E3/'
+            'B5 E5 E7 B7 B5/C1 E1 E2 C2 C1/B2 F2 F7 B7 B2/A2 B2 B6 A6 A2/'
+            'B1 E1 E7 B7 B1/D2 E2 E5 D5 D2',
       ),
       '011': (
         clear:
@@ -483,22 +481,22 @@ const marksReplays =
             'B1 E1 F1 F3 E3 D3/E4 C4 C3 C2 E2/B1 E1 F1 F3 E3 D3',
         alternate:
             'F5 F4 E4 E3 F3 G3/F1 G1 G2 E2 E4 F4 G4/B1 B2 B3 C3 D3/D5 D4 D3/'
-            'D5 D4 D3/C4 D4/D5 D4 D3/A1 B1 B6 A6 A1/A3 F3 F5 A5 A3/D4 E4 G4/'
-            'B3 C4 B5 A4 B3/G1 F1 C1 C2 C4 F4 G4',
+            'D5 D4 D3/C4 D4/D5 D4 D3/A1 B1 B6 A6 A1/E2 E1 B1 B3 E3 G3/'
+            'A1 C1 C6 A6 A1/C4 G4 G5 C5 C4/A1 B1 C1 E1 G1 G2 G4',
         recover:
             'F1 G2 F3 E2 F1/G5 G6 F6 E6 B6/F2 F1 E1 E3 F3 G3/C3 D4 C5 B4 C3/'
             'E3 E1 G1 G2 G3/B3 B4 C4 G4/F1 E1/G2 G3 G4/F4 F5 C5 B5 B2 C2/'
             'G3 F3 D3/C5 E5 G5 G6 F6 C6/B3 B4 D4 F4 F3 E3 D3/D4 F4 F3 E3 D3/'
             'G3 F3 D3',
         loss:
-            'B1 B2/E2 G2 G6 E6 E2/A1 C1 C4 A4 A1/A2 C2 C6 A6 A2/'
-            'A4 G4 G5 A5 A4/C3 G3 G5 C5 C3/F1 G2 F3 E2 F1/A1 C1 C5 A5 A1/'
-            'F1 G1 G5 F5 F1/B3 G3 G5 B5 B3/B1 C1 C6 B6 B1/C3 D4 C5 B4 C3/'
-            'A3 E3 E5 A5 A3/E3 F4 E5 D4 E3/A3 B3 B5 A5 A3/A1 C1 C2 A2 A1/'
-            'A2 C2 C5 A5 A2/C3 D4 C5 B4 C3/C3 F3 F5 C5 C3/B1 C2 B3 A2 B1/'
-            'F1 E1 E2 E4 F4 F5/A4 C4 C6 A6 A4/A3 E3 E5 A5 A3/A4 F4 F5 A5 A4/'
-            'B2 C3 B4 A3 B2/C4 D5 C6 B5 C4/A3 F3 F5 A5 A3/A2 C2 C5 A5 A2/'
-            'C3 D4 C5 B4 C3/B3 F3 F5 B5 B3',
+            'B1 B2/E2 G2 G6 E6 E2/A1 C1 C4 A4 A1/A2 C2 C6 A6 A2/A4 G4 G5 A5 A4/'
+            'C3 G3 G5 C5 C3/B4 D4 D5 B5 B4/A3 B3 B5 A5 A3/B3 E3 E5 B5 B3/'
+            'C4 D4 D5 C5 C4/E1 F1 F4 E4 E1/A3 E3 E4 A4 A3/E1 G1 G4 E4 E1/'
+            'E2 G2 G6 E6 E2/E3 F3 F4 E4 E3/E3 F3 F6 E6 E3/B3 E3 E5 B5 B3/'
+            'E3 F3 F5 E5 E3/B3 C3 C5 B5 B3/A2 C2 C4 A4 A2/B4 F4 F5 B5 B4/'
+            'A1 C1 C5 A5 A1/B2 C2 C5 B5 B2/C3 G3 G5 C5 C3/B1 C1 C3 B3 B1/'
+            'C4 D4 D5 C5 C4/E1 G1 G6 E6 E1/B3 F3 F5 B5 B3/E5 F5 F6 E6 E5/'
+            'C3 E3 E4 C4 C3',
       ),
       '024': (
         clear:

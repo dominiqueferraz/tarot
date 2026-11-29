@@ -272,6 +272,6 @@
   "guideJump": "A carta que você cria pode saltar. Um Dois pula 1 casa, um Três pula 2.",
   "helpDeliverDiagram": "Um traço com dois de {suit} termina no alvo e preenche 2.",
   "helpDeliverBody": "Trace em linha reta da última carta até o alvo. O valor criado pelo traço define o salto. Um alvo de símbolos conta todos os símbolos do traço, inclusive os de antes de uma mudança de naipe.",
-  "helpJumpBody": "A carta criada até ali salta em linha reta até seu valor, sobre cartas ou água, para outra igual ou um alvo.",
+  "helpJumpBody": "Pule em linha reta até o valor alcançado. Você pode passar sobre a água, cartas que não pode unir e alvos de outros naipes. Um alvo do naipe atual interrompe o salto.",
   "guideWaterJump": "A carta que você cria também salta a água."
 }

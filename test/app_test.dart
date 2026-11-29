@@ -1785,6 +1785,42 @@ void main() {
     );
   });
 
+  for (final edition in CardEdition.values) {
+    testWidgets('Market Day Coins jump the lamp in ${edition.name}', (
+      tester,
+    ) async {
+      final catalog = (await tester.runAsync(
+        () async => PuzzleCatalog.parse(
+          await rootBundle.loadString('assets/puzzles/marks.json'),
+        ),
+      ))!;
+      final puzzle = catalog.puzzles.singleWhere((level) => level.id == '010');
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: edition,
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: puzzle.id,
+        ),
+      );
+      await openPhase(tester, puzzle.id);
+      await dragStroke(tester, 'A2 E2 E6 A6 A2', size: puzzle.size);
+      await dragStroke(tester, 'C2 C3 C4 C5', size: puzzle.size);
+
+      String progress(String cell) => tester
+          .widget<Text>(find.byKey(Key('target-value-$cell')))
+          .data!
+          .replaceFirst('\n', '/');
+      expect(progress('C3'), english.targetProgress(0, 25));
+      expect(progress('C5'), english.targetProgress(4, 25));
+      expect(
+        find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 2)),
+        findsOneWidget,
+      );
+    });
+  }
+
   testWidgets('a ranked jump stays visible across a water gap', (tester) async {
     final ranked = fixture(
       ['CSOCW', 'WW.LC', 'CSOCW'],

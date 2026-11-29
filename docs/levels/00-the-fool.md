@@ -15,7 +15,7 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 | 007 | Quay at Dusk | Work on the cord and the lamp from different sides of the same irregular board. |
 | 008 | The Broken Jetty | Keep two scoring suits moving around a cutout. Choose which lane to open first. |
 | 009 | Night Fishing | Use the wide board to build a long aim into either of two separated goals. |
-| 010 | Market Day | Serve three goals in different suits. Decide which needs the next fall. |
+| 010 | Market Day | Serve three goals in different suits. Set up a Coin delivery that [jumps the Wand lamp](../mechanics.md#trace). |
 | 011 | The Crossing | Draw a Cup diamond to clear every Cup. Then deliver Wands and Coins. |
 | 012 | The Ferry Bell | Keep finding printed Twos for one bell. Choose between the upper and lower corners for a setup. |
 | 013 | The Upper Basin | Alternate between two Cup basins on opposite sides of the board. |
@@ -43,6 +43,18 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 ## Validation
 
 Every ranked level has [two clear routes, a recovery after a missed opening move, and a move-limit loss](../../test/marks_replays.dart). The [ranked difficulty checker](../../test/ranked_difficulty_test.dart) also verifies a mid-deal recovery and measures repeated moves, droughts and alternative approaches. The [iPhone replay](../../integration_test/first_deal_test.dart) follows the reference routes through the actual touch input, including the Fool award and moving markers. Simulated clear rates are tracked in the report. Human first-attempt rates are still open.
+
+### Target jump replays
+
+The [saved routes](../../test/marks_replays.dart) for 009, 010 and 023 were updated after the new jumps changed their refills. Every clear in the table meets par. Each loss runs to the 30-move limit with all objectives at zero.
+
+| Level | Reference clear | Alternate clear | Recovery | Winning progress |
+|---|---:|---:|---:|---|
+| 009 | 8 moves | 8 moves | 9 moves | 25 pips at each target |
+| 010 | 14 moves | 20 moves | 12 moves | 25 pips at each target |
+| 023 | 10 moves | 12 moves | 14 moves | All four Coin requests and 30 Cup pips |
+
+The 010 reference opens with a rectangle from A2 to E6. The next trace runs from C2 through C4 to C5, jumping the Wand lamp at C3 and delivering four pips to the Coin pan. The [difficulty ledger](../../test/campaign_difficulty_debt.dart) records the resulting campaign shifts. In the 010 probes, three-star clears rose from 68.3% to 91.7% and the typical clear dropped from 20 to 16 moves.
 
 ## Shipped calibration record
 

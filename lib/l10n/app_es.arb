@@ -272,6 +272,6 @@
   "guideJump": "La carta que creas puede saltar. Un Dos salta 1 casilla, un Tres salta 2.",
   "helpDeliverDiagram": "Un trazo con dos de {suit} termina en el objetivo y llena 2.",
   "helpDeliverBody": "Traza en línea recta desde la última carta hasta el objetivo. El valor creado por el trazo determina el salto. Un objetivo de símbolos cuenta todos los del trazo, incluso los de antes de un cambio de palo.",
-  "helpJumpBody": "La carta creada hasta ahí salta en línea recta hasta su valor, sobre cartas o agua, hasta otra igual o un objetivo.",
+  "helpJumpBody": "Salta en línea recta hasta el valor alcanzado. Puedes pasar sobre el agua, las cartas que no puedes unir y los objetivos de otros palos. Un objetivo de tu palo actual detiene el salto.",
   "guideWaterJump": "La carta que creas también salta el agua."
 }
