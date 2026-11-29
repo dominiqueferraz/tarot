@@ -6,9 +6,11 @@ import 'stroke.dart';
 enum StrokeShape { rectangle, diamond }
 
 typedef Delivery = ({int target, int cell});
-typedef CaneSweep = ({int origin, bool horizontal});
+typedef CaneSweep = ({int origin, bool horizontal, int? sweptBy});
+typedef CaneLaunch = ({int fool, int? sweptBy});
 typedef _PowerResolution = ({
   Set<int> replacements,
+  Map<int, CaneLaunch> launches,
   Set<int> lines,
   List<CaneSweep> sweeps,
   Map<int, Piece> collected,
@@ -29,6 +31,7 @@ class Stroke {
     this.deliveries = const {},
     this.cornerSuits,
     this.powerReplacements = const {},
+    this.caneLaunches = const {},
     this.caneLines = const {},
     this.caneGains = const {},
     this.caneSources = const {},
@@ -39,6 +42,8 @@ class Stroke {
   final Suit suit;
   final Set<Suit>? cornerSuits;
   final Set<int> powerReplacements;
+  final Map<int, CaneLaunch> caneLaunches;
+  bool get hasCaneMotion => caneLaunches.isNotEmpty || caneSweeps.isNotEmpty;
   final Set<int> caneLines;
   final Map<int, int> caneGains;
   final Map<int, Set<int>> caneSources;
@@ -549,6 +554,7 @@ class StrokeChecker {
       delivery: delivery,
       effect: Map.unmodifiable(effect),
       powerReplacements: resolution.replacements,
+      caneLaunches: resolution.launches,
       caneLines: resolution.lines,
       caneSweeps: resolution.sweeps,
       caneCards: resolution.collected,
@@ -573,23 +579,31 @@ class StrokeChecker {
     if (powers.isEmpty) {
       return (
         replacements: const {},
+        launches: const {},
         lines: const {},
         sweeps: const [],
         collected: const {},
       );
     }
     final replacements = <int>{};
+    final launches = <int, CaneLaunch>{};
     final lines = <int>{};
     final sweeps = <CaneSweep>[];
     final collected = <int, Piece>{};
-    final queue = <({int cell, BoardPower power, bool horizontal})>[];
+    final queue =
+        <({int cell, BoardPower power, bool horizontal, int? sweptBy})>[];
     final queued = <int>{};
     final random = math.Random((int.tryParse(puzzle.id) ?? 0) * 1009 + move);
     bool sameRow(int first, int second) =>
         _size.rowOf(first) == _size.rowOf(second);
-    void enqueue(int cell, BoardPower? power, bool horizontal) {
+    void enqueue(int cell, BoardPower? power, bool horizontal, {int? sweptBy}) {
       if (power == null || !queued.add(cell)) return;
-      queue.add((cell: cell, power: power, horizontal: horizontal));
+      queue.add((
+        cell: cell,
+        power: power,
+        horizontal: horizontal,
+        sweptBy: sweptBy,
+      ));
     }
 
     for (final (index, cell) in path.indexed) {
@@ -607,7 +621,7 @@ class StrokeChecker {
     }
 
     for (var index = 0; index < queue.length; index++) {
-      final (:cell, :power, :horizontal) = queue[index];
+      final (:cell, :power, :horizontal, :sweptBy) = queue[index];
       if (power == BoardPower.fool) {
         final survivors = <int>[];
         final vacancies = <int>[];
@@ -625,10 +639,13 @@ class StrokeChecker {
         }
         survivors.shuffle(random);
         vacancies.shuffle(random);
-        replacements.addAll(survivors.followedBy(vacancies).take(4));
+        for (final replacement in survivors.followedBy(vacancies).take(4)) {
+          replacements.add(replacement);
+          launches[replacement] = (fool: cell, sweptBy: sweptBy);
+        }
         continue;
       }
-      sweeps.add((origin: cell, horizontal: horizontal));
+      sweeps.add((origin: cell, horizontal: horizontal, sweptBy: sweptBy));
       for (var candidate = 0; candidate < board.length; candidate++) {
         final onLine = horizontal
             ? sameRow(candidate, cell)
@@ -639,9 +656,9 @@ class StrokeChecker {
         if (spawned || cleared.add(candidate)) {
           cleared.add(candidate);
           if (spawned) {
-            enqueue(candidate, BoardPower.cane, !horizontal);
+            enqueue(candidate, BoardPower.cane, !horizontal, sweptBy: cell);
           } else if (powers[candidate] case final hit?) {
-            enqueue(candidate, hit, !horizontal);
+            enqueue(candidate, hit, !horizontal, sweptBy: cell);
           } else if (board[candidate] case final suit?) {
             collected[candidate] =
                 effect[candidate] ??
@@ -652,6 +669,7 @@ class StrokeChecker {
     }
     return (
       replacements: Set.unmodifiable(replacements),
+      launches: Map.unmodifiable(launches),
       lines: Set.unmodifiable(lines),
       sweeps: List.unmodifiable(sweeps),
       collected: Map.unmodifiable(collected),
@@ -903,6 +921,15 @@ class StrokeChecker {
         gains[cell] = pieceGain + bonus;
       }
     }
+    final powersResolved = _resolvePowers(
+      board,
+      values,
+      powers,
+      corners,
+      cleared,
+      move,
+      trace: false,
+    );
     return Stroke(
       Suit.values.firstWhere(suits.contains),
       [...corners, corners.first],
@@ -912,15 +939,8 @@ class StrokeChecker {
       linkedTargets: links ? Set.unmodifiable(targets) : const {},
       deliveries: Map.unmodifiable(deliveries),
       cornerSuits: Set.unmodifiable(suits),
-      powerReplacements: _resolvePowers(
-        board,
-        values,
-        powers,
-        corners,
-        cleared,
-        move,
-        trace: false,
-      ).replacements,
+      powerReplacements: powersResolved.replacements,
+      caneLaunches: powersResolved.launches,
     );
   }
 

@@ -126,7 +126,7 @@ When consumed by a trace, shape, or another power, the Fool replaces four distin
 
 A cane joins a trace or a delivery without adding pips. It sweeps the row or column of the segment into it. A cane that starts the trace uses the outgoing segment. A sweep clears the full line across gaps and hits any power on that line. Each cane hit by a sweep queues a perpendicular sweep. A cane consumed by a shape leaves with the shape. A cane created earlier in the same resolution can join the queue if a later sweep reaches it.
 
-After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. Suit requests advance through aimed deliveries. The preview marks swept cells and Fool replacements. The turn shows each sweep and carries the collected pips to their markers before the fall.
+After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. Suit requests advance through aimed deliveries. The preview marks swept cells and Fool replacements. Each replacement cane flies from the Fool to its cell. A fired cane sends a ray along its line, clearing cards as it reaches them. Collected pips fly to their markers before the fall.
 
 [All 22 powers](trumps.md)
 

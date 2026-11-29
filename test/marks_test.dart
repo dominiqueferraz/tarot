@@ -583,6 +583,17 @@ void main() {
       expect(deal.inspect(path)!.powerReplacements, preview.powerReplacements);
       final turn = deal.play(path)!;
       expect(turn.stroke.powerReplacements, preview.powerReplacements);
+      expect(
+        turn.stroke.caneLaunches.keys,
+        unorderedEquals(preview.powerReplacements),
+      );
+      expect(
+        turn.stroke.caneLaunches.values,
+        everyElement((
+          fool: deal.puzzle.openingPowers.keys.single,
+          sweptBy: null,
+        )),
+      );
       expect(deal.powers.values, everyElement(BoardPower.cane));
       expect(deal.powers, hasLength(4));
     });
@@ -604,6 +615,8 @@ void main() {
         ),
         [('A5', true), ('E5', false)],
       );
+      expect(sweep.caneSweeps.first.sweptBy, isNull);
+      expect(sweep.caneSweeps.last.sweptBy, puzzle.size.parseCell('A5'));
       expect(sweep.caneGains.values, everyElement(7));
       expect(
         sweep.caneCards.keys.toSet(),
@@ -636,6 +649,10 @@ void main() {
         ['B2', 'C2', 'D2'],
       );
       expect(stroke.cleared, contains(index('C3')));
+      expect(
+        stroke.caneLaunches.values,
+        everyElement((fool: index('C3'), sweptBy: index('C2'))),
+      );
       expect(stroke.powerReplacements, hasLength(4));
       expect(stroke.powerReplacements.intersection(stroke.cleared), isEmpty);
       expect(stroke.gains.values.single, stroke.caneCards.length);
@@ -682,6 +699,14 @@ void main() {
         ['C2', 'A2', 'A5', 'C5', 'C1'],
       );
       expect(stroke.powerReplacements, isEmpty);
+      expect(
+        stroke.caneLaunches.keys,
+        unorderedEquals(_path(puzzle, 'A2 A5 C5 C1')),
+      );
+      expect(
+        stroke.caneLaunches.values,
+        everyElement((fool: index('B2'), sweptBy: null)),
+      );
       final collected = stroke.caneCards.values
           .where((piece) => piece.suit == Suit.cup)
           .fold(0, (pips, piece) => pips + piece.rank);

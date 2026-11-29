@@ -128,11 +128,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     super.dispose();
   }
 
+  double get _releaseFraction =>
+      BoardMotion.releaseFraction(_turn?.stroke.hasCaneMotion ?? false);
+
   TargetLink? get _visibleLink {
     final turn = _turn;
     if (turn == null ||
         (turn.stroke.linkedTargets.isNotEmpty &&
-            _fallMotion.value >= BoardMotion.releaseFraction)) {
+            _fallMotion.value >= _releaseFraction)) {
       return _deal.link;
     }
     return turn.linkBefore;
@@ -160,11 +163,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final before = _displayProgress(cell);
     final after = _deal.progressAt(cell);
     if (_turn == null || after <= before) return _fixtureProgress(cell);
-    const arrival = Interval(
-      BoardMotion.releaseFraction,
-      1,
-      curve: Curves.easeOut,
-    );
+    final arrival = Interval(_releaseFraction, 1, curve: Curves.easeOut);
     final progress = arrival.transform(_fallMotion.value);
     return (before + (after - before) * progress) /
         _puzzle.targets[cell]!.quota;
@@ -178,7 +177,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (_turn == null || _deal.progressAt(cell) <= _displayProgress(cell)) {
       return 0;
     }
-    const arrival = Interval(BoardMotion.releaseFraction, 1);
+    final arrival = Interval(_releaseFraction, 1);
     return math.sin(math.pi * arrival.transform(_fallMotion.value));
   }
 
@@ -209,6 +208,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _fallMotion.value,
         swap,
         turn.markerSwaps.length,
+        release: _releaseFraction,
       ),
     )!;
   }
@@ -231,7 +231,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _turn?.markersBefore[drift.start] ?? _deal.markerCells[drift.start],
     );
     return start +
-        (end - start) * BoardMotion.markerSwapProgress(_fallMotion.value, 0, 1);
+        (end - start) *
+            BoardMotion.markerSwapProgress(
+              _fallMotion.value,
+              0,
+              1,
+              release: _releaseFraction,
+            );
   }
 
   double _guideCycle(Stroke clue) =>
@@ -383,6 +389,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         if (_reducedMotion) {
           _settled();
         } else {
+          _fallMotion.duration = turn.stroke.hasCaneMotion
+              ? BoardMotion.caneFall
+              : BoardMotion.fall;
           _fallMotion.forward(from: 0);
         }
       }

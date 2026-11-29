@@ -11,6 +11,7 @@ import 'puzzle_deal.dart';
 import 'stroke.dart';
 import 'target_counter.dart';
 
+part 'cane_motion.dart';
 part 'minimalist_scene.dart';
 part 'help_board_art.dart';
 
@@ -1880,6 +1881,15 @@ class TableauPainter extends CustomPainter {
     canvas.save();
     canvas.clipPath(pieceBounds, doAntiAlias: false);
     final activeTurn = turn;
+    final release = BoardMotion.releaseFraction(
+      activeTurn?.stroke.hasCaneMotion ?? false,
+    );
+    final caneMotion =
+        activeTurn != null &&
+            activeTurn.stroke.hasCaneMotion &&
+            turnProgress < release
+        ? _CaneMotion(activeTurn.stroke, _size, turnProgress / release)
+        : null;
     if (activeTurn == null) {
       for (var cell = 0; cell < board.length; cell++) {
         final suit = board[cell];
@@ -1890,7 +1900,13 @@ class TableauPainter extends CustomPainter {
         }
       }
     } else {
-      _paintFall(canvas, activeTurn);
+      _paintFall(canvas, activeTurn, release, caneMotion);
+    }
+    if (caneMotion != null) {
+      canvas.restore();
+      _paintCaneMotion(canvas, activeTurn!, caneMotion);
+      canvas.save();
+      canvas.clipPath(pieceBounds, doAntiAlias: false);
     }
     for (final entry in puzzle.targets.entries) {
       final center = _fixtureCenter(entry.key);
@@ -2109,17 +2125,16 @@ class TableauPainter extends CustomPainter {
     canvas.save();
     canvas.translate(point.dx, point.dy);
     canvas.scale(scale);
-    final color = power == BoardPower.fool ? blue : rust;
-    final plaque = RRect.fromRectAndRadius(
-      const Rect.fromLTWH(-30, -35, 60, 70),
-      const Radius.circular(11),
-    );
-    canvas.drawRRect(
-      plaque,
-      Paint()..color = paleGold.withValues(alpha: opacity),
-    );
-    canvas.drawRRect(plaque, _pen(color.withValues(alpha: opacity), 3.2));
     if (power == BoardPower.fool) {
+      final plaque = RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-30, -35, 60, 70),
+        const Radius.circular(11),
+      );
+      canvas.drawRRect(
+        plaque,
+        Paint()..color = paleGold.withValues(alpha: opacity),
+      );
+      canvas.drawRRect(plaque, _pen(blue.withValues(alpha: opacity), 3.2));
       artwork.paint(
         canvas,
         Art.fool,
@@ -2128,21 +2143,7 @@ class TableauPainter extends CustomPainter {
         opacity: opacity,
       );
     } else {
-      final wood = Path()
-        ..moveTo(-18, 23)
-        ..lineTo(13, -22)
-        ..quadraticBezierTo(23, -27, 23, -17);
-      canvas.drawPath(wood, _pen(rust.withValues(alpha: opacity), 6));
-      canvas.drawPath(
-        _path([
-          const Offset(-1, -11),
-          const Offset(13, -2),
-          const Offset(3, 15),
-          const Offset(-12, 5),
-          const Offset(-1, -11),
-        ]),
-        Paint()..color = gold.withValues(alpha: opacity),
-      );
+      _paintCane(canvas, opacity);
     }
     canvas.restore();
   }
@@ -2160,37 +2161,53 @@ class TableauPainter extends CustomPainter {
     }
   }
 
-  void _paintFall(Canvas canvas, Turn turn) {
-    const release = BoardMotion.releaseFraction;
+  void _paintFall(
+    Canvas canvas,
+    Turn turn,
+    double release,
+    _CaneMotion? caneMotion,
+  ) {
     if (turnProgress < release) {
-      final dissolve = turnProgress / release;
+      final fraction = turnProgress / release;
+      final dissolve = caneMotion == null
+          ? fraction
+          : (fraction * 3).clamp(0.0, 1.0);
       final rectangle = turn.stroke.isRectangle;
       for (var cell = 0; cell < turn.before.length; cell++) {
         final suit = turn.before[cell];
         final consumed =
             turn.stroke.cleared.contains(cell) ||
             turn.stroke.powerReplacements.contains(cell);
-        if (turn.powersBefore[cell] case final power?) {
+        final power = turn.powersBefore[cell];
+        final impact = caneMotion?.impact(cell, power);
+        final disappearance = !consumed
+            ? 0.0
+            : impact == null
+            ? dissolve
+            : caneMotion!.since(impact, .22);
+        if (disappearance == 1) continue;
+        if (power != null) {
           _paintPowerPiece(
             canvas,
             power,
             _center(cell),
-            scale: consumed ? 1 - .57 * dissolve : 1,
-            opacity: consumed ? 1 - dissolve : 1,
+            scale: 1 - .57 * disappearance,
+            opacity: 1 - disappearance,
           );
         }
         if (suit == null) continue;
         if (consumed) {
-          final size = 1 - .57 * dissolve;
+          final size = 1 - .57 * disappearance;
           _paintPiece(
             canvas,
             suit,
             _center(cell),
             scale: size,
-            opacity: 1 - dissolve,
+            opacity: 1 - disappearance,
             value: turn.valuesBefore[cell] ?? 1,
           );
-          if (!turn.stroke.isDiamond &&
+          if (impact == null &&
+              !turn.stroke.isDiamond &&
               (!rectangle || turn.stroke.path.contains(cell))) {
             canvas.drawCircle(
               _center(cell),
@@ -2207,42 +2224,10 @@ class TableauPainter extends CustomPainter {
           );
         }
       }
-      for (final entry in turn.stroke.caneSources.entries) {
-        final target = _center(turn.markersBefore[entry.key] ?? entry.key);
-        for (final cell in entry.value) {
-          final from = _center(cell);
-          final point = Offset.lerp(
-            from,
-            target,
-            Curves.easeInOut.transform(dissolve),
-          )!;
-          final piece = turn.stroke.caneCards[cell]!;
-          _paintPips(
-            canvas,
-            artwork,
-            piece.suit,
-            piece.rank,
-            _pipBounds(point, .48),
-          );
-        }
-      }
-      final sweeps = turn.stroke.caneSweeps;
-      for (final (index, sweep) in sweeps.indexed) {
-        final wave = (dissolve * (sweeps.length + 1) - index).clamp(0.0, 1.0);
-        if (wave == 0 || wave == 1) continue;
-        final center = _center(sweep.origin);
-        final reach = _tile * math.max(_size.rows, _size.columns) * wave;
-        final extent = sweep.horizontal ? Offset(reach, 0) : Offset(0, reach);
-        canvas.drawLine(
-          center - extent,
-          center + extent,
-          _pen(gold.withValues(alpha: .66 * (1 - wave)), 19),
-        );
-      }
       final directGains = turn.stroke.gains.entries.any(
         (entry) => entry.value > (turn.stroke.caneGains[entry.key] ?? 0),
       );
-      if (directGains && !turn.stroke.isShape) {
+      if (directGains && !turn.stroke.isShape && dissolve < 1) {
         final aim =
             turn.stroke.delivery?.cell ?? _size.aimOf(turn.stroke.path)!;
         final point = Offset.lerp(
@@ -2282,7 +2267,7 @@ class TableauPainter extends CustomPainter {
       return;
     }
     final swaps = turn.markerSwaps;
-    final fallEnd = swaps.isEmpty ? 1.0 : BoardMotion.markerSwapStart;
+    final fallEnd = swaps.isEmpty ? 1.0 : BoardMotion.markerSwapStart(release);
     final t = ((turnProgress - release) / (fallEnd - release)).clamp(0.0, 1.0);
     final eased = 1 - math.pow(1 - t, 2).toDouble();
     for (final tile in turn.falls) {
@@ -2297,6 +2282,7 @@ class TableauPainter extends CustomPainter {
           turnProgress,
           index,
           swaps.length,
+          release: release,
         );
         point = Offset.lerp(point, _center(swap.from), fraction)!;
         if (fraction < 1) break;

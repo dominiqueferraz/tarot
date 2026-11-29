@@ -55,20 +55,36 @@ abstract final class CampaignStyle {
 
 abstract final class BoardMotion {
   static const fall = Duration(milliseconds: 530);
+  static const caneFall = Duration(milliseconds: 900);
   static const scene = Duration(milliseconds: 720);
   static const rejected = Duration(milliseconds: 180);
   static const guideLead = .40;
   static const guideStep = .33;
   static const guidePause = 1.05;
-  static const releaseFraction = .22;
-  static const markerSwapStart = .7;
   static const fadeCueFraction = .60;
+  static const _ordinaryRelease = .22;
+  static const _ordinarySwapStart = .70;
 
-  static double markerSwapProgress(double frame, int index, int count) {
-    final slice = (1 - markerSwapStart) / count;
+  static double releaseFraction(bool caneMotion) =>
+      caneMotion ? .56 : _ordinaryRelease;
+
+  static double markerSwapStart(double release) =>
+      release +
+      (1 - release) *
+          (_ordinarySwapStart - _ordinaryRelease) /
+          (1 - _ordinaryRelease);
+
+  static double markerSwapProgress(
+    double frame,
+    int index,
+    int count, {
+    required double release,
+  }) {
+    final start = markerSwapStart(release);
+    final slice = (1 - start) / count;
     return Interval(
-      markerSwapStart + index * slice,
-      markerSwapStart + (index + 1) * slice,
+      start + index * slice,
+      start + (index + 1) * slice,
       curve: Curves.easeInOut,
     ).transform(frame);
   }
