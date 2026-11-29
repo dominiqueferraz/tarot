@@ -1446,9 +1446,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   Widget _accessibilityGrid(AppLocalizations strings, double pitch) {
-    final visibleBoard = _turn?.markersBefore.isNotEmpty != true
-        ? _deal.board
-        : _turn!.before;
+    final turn = _turn;
+    final board = turn?.before ?? _deal.board;
+    final values = turn?.valuesBefore ?? _deal.values;
+    final powers = turn?.powersBefore ?? _deal.powers;
     final labels = {
       Suit.wand: strings.wand,
       Suit.cup: strings.cup,
@@ -1464,12 +1465,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       child: Stack(
         children: List.generate(_size.cellCount, (cell) {
           final blocked = _puzzle.masked.contains(cell);
-          final suit = visibleBoard[cell];
-          final value =
-              _turn?.valuesBefore[cell] ??
-              (_turn == null ? _deal.valueAt(cell) : 1);
-          final power = (_turn?.powersBefore ?? _deal.powers)[cell];
-          final piece = switch (power) {
+          final suit = board[cell];
+          final value = values[cell] ?? 1;
+          final piece = switch (powers[cell]) {
             BoardPower.fool => strings.foolPowerPiece,
             BoardPower.cane => strings.canePowerPiece,
             null when suit == null => null,

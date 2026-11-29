@@ -102,6 +102,7 @@ Future<void> openPhase(
   await tester.pumpAndSettle();
   final phase = find.byKey(Key('phase-$id'));
   await tester.ensureVisible(phase);
+  await tester.pumpAndSettle();
   await tester.tap(phase);
   await tester.pumpAndSettle();
   await tester.ensureVisible(play);
@@ -2076,6 +2077,69 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  for (final playLocked in [
+    false,
+    if (const bool.fromEnvironment('TAROT_DEBUG_OPTIONS')) true,
+  ]) {
+    final access = playLocked ? 'with Play locked levels' : 'through progress';
+    testWidgets('the ranked Drawbridge plays $access', (tester) async {
+      final ranked = (await tester.runAsync(
+        () async => PuzzleCatalog.parse(
+          await rootBundle.loadString('assets/puzzles/marks.json'),
+        ),
+      ))!;
+      final puzzle = ranked.puzzles.singleWhere((level) => level.id == '016');
+      final saves = <String>[];
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          catalog: ranked,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: playLocked ? null : puzzle.id,
+          saveProgress: (progress, _) async => saves.add(progress),
+        ),
+      );
+      if (playLocked) {
+        await tester.tap(find.byTooltip(english.settings));
+        await tester.pumpAndSettle();
+        final toggle = find.widgetWithText(
+          SwitchListTile,
+          english.playLockedLevels,
+        );
+        await tester.ensureVisible(toggle);
+        await tester.tap(toggle);
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip(english.close));
+        await tester.pumpAndSettle();
+      }
+      await openPhase(tester, puzzle.id);
+
+      final fool = find.bySemanticsLabel(
+        english.labelWithDetail('B3', english.foolPowerPiece),
+      );
+      final canes = find.bySemanticsLabel(
+        RegExp(RegExp.escape(english.canePowerPiece)),
+      );
+      final routes = marksReplays[puzzle.id]!.clear.split('/');
+      expect(fool, findsOneWidget);
+      await dragStroke(tester, routes.first, size: puzzle.size, settle: false);
+      await tester.pump();
+      expect(tester.takeException(), isNull);
+      expect(fool, findsOneWidget);
+      expect(canes, findsNothing);
+      await tester.pumpAndSettle();
+      expect(fool, findsNothing);
+      expect(canes, findsNWidgets(4));
+
+      for (final route in routes.skip(1)) {
+        await dragStroke(tester, route, size: puzzle.size);
+      }
+      expect(find.bySemanticsLabel(english.starRating(3)), findsOneWidget);
+      expect(saves, playLocked ? isEmpty : ['017']);
+    });
+  }
 
   testWidgets('renders Marseille titles and numerals inside the frame', (
     tester,
