@@ -21,7 +21,7 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 | 013 | The Upper Basin | Alternate between two Cup basins on opposite sides of the board. |
 | 014 | The Night Cord | Use different lanes for the lamp and cord. A shape can help one suit while shifting the other. |
 | 015 | The Bank Path | Set up alternating Coin and Cup deliveries to one pan using both approach axes. |
-| 016 | The Drawbridge | Clear the Fool to get four canes. One row sweep triggers a column sweep and feeds both inlets. Earn the Fool after the clear. |
+| 016 | The Drawbridge | Clear the Fool to get four canes. The guided row sweep feeds the landing basin and triggers a perpendicular sweep. Earn the Fool after the clear. |
 | 017 | The Broken Road | Use the split road and the Fool to feed a Coin pip bell while alternating Coins and Cups at the other bell. |
 | 018 | Across the Channel | Leap gaps on a wide board. Choose when to spend a diamond clear while setting up deliveries to the two basins. |
 | 019 | Lamp and Line | Use the Fool to open space between a Wand lamp and Sword cord. Choose which suit benefits from a sweep. |
@@ -44,7 +44,7 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 
 The ranked campaign saves two par clears, a recovery after a missed opening move and a loss at the move limit for each deal. The checker also verifies that a player can recover after skipping an available scoring move later in the deal. The app replay follows the reference clears through touch input, including the Fool award and moving targets. First-attempt difficulty still needs player evidence. [Saved routes](../../test/marks_replays.dart) · [Ranked checker](../../test/ranked_difficulty_test.dart) · [App replay](../../integration_test/first_deal_test.dart)
 
-All 24 reference clears replayed through touch in Scenic, Minimal and Abstract on the iPhone Duo simulator with iOS 27.1. Android device coverage remains open.
+Before the cane scoring revision, all 24 reference clears replayed through touch in Scenic, Minimal and Abstract on the iPhone Duo simulator with iOS 27.1. Android device coverage remains open.
 
 ### Ranked balance and replays
 
@@ -67,19 +67,19 @@ The Normal boards use the rebalanced pip goals, suit requests, move limits, par 
 | 013 | 6 | 16 | 17 | 23 | 26 · 0/45 · 0/45 |
 | 014 | 7 | 19 | 16 | 17 | 25 · 0/50 · 0/50 |
 | 015 | 3 | 18 | 19 | 22 | 26 · 0/15 |
-| 016 | 8 | 20 | 21 | 17 | 27 · 9/40 · 5/40 |
-| 017 | 6 | 20 | 18 | 21 | 25 · 0/40 · 0/9 |
+| 016 | 6 | 13 | 19 | 15 | 24 · 4/30 · 2/30 |
+| 017 | 6 | 15 | 14 | 21 | 25 · 0/35 · 0/9 |
 | 018 | 5 | 16 | 16 | 26 | 26 · 0/45 · 0/45 |
-| 019 | 5 | 18 | 19 | 22 | 25 · 0/50 · 0/50 |
+| 019 | 5 | 17 | 18 | 16 | 24 · 0/45 · 0/45 |
 | 020 | 1 | 22 | 20 | 23 | 26 · 0/12 · 0/45 |
 | 021 | 7 | 15 | 16 | 18 | 27 · 9/50 |
 | 022 | 10 | 17 | 18 | 21 | 26 · 0/50 |
 | 023 | 3 | 20 | 20 | 19 | 24 · 0/10 · 0/40 |
-| 024 | — | 11 | 11 | 10 | 16 · 0/45 · 0/30 |
+| 024 | — | 10 | 12 | 10 | 16 · 0/50 · 0/30 |
 
 ### Free-play reprises
 
-The checker verifies these combinations in saved par clears after the guide. The separate no-Fool routes leave him on the board in 017 (21 moves), 019 (21) and 024 (11). Level 016’s guide fires him to teach the cane sweep and its first clear awards him. [Saved routes](../../test/marks_replays.dart)
+The checker verifies these combinations in saved par clears after the guide. The alternate clears leave the Fool on the board in 017, 019 and 024. Level 016’s guide fires him to teach the cane sweep and its first clear awards him. [Saved routes](../../test/marks_replays.dart)
 
 | Levels | Free-play reprise |
 |---|---|
@@ -87,6 +87,12 @@ The checker verifies these combinations in saved par clears after the guide. The
 | 010, 012, 014 | Jumping another target, returning to suit requests, then combining a diamond with a water leap |
 | 017–019 | Suit requests with the Fool and canes, then water with a diamond, then a diamond with the Fool and canes |
 | 022–024 | Track a moving target while using a diamond, serving switching requests or firing the Fool and canes |
+
+### Cane sweeps
+
+In 016, the guided row-five sweep feeds two Cup pips to the landing basin at D5 and launches a perpendicular sweep in column E. Both inlets need 30 pips. The [sweep rule](../mechanics.md#the-fool-and-canes) also applies to the roaming skiff in 024, which needs 50 Coin pips. The skiff level’s clear rate and share of consecutive repeats remain above their Hard targets. [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+
+The references for 016–024 replayed through touch input on an iPhone 18 Pro simulator with iOS 27.0 in Scenic, Minimal and Abstract. The replay checked preview gains, marker progress, the Fool award and return to the path.
 
 ### Debut refills
 

@@ -14,7 +14,7 @@
   "foolPowerPiece": "The Fool",
   "canePowerPiece": "Cane",
   "guideFoolPower": "Trace through the Fool to scatter four canes.",
-  "guideCanePower": "Trace through a cane to sweep a row or column. Matching cards feed the markers.",
+  "guideCanePower": "Trace through a cane. Its sweep feeds markers it crosses with matching pips.",
   "@@locale": "en",
   "appTitle": "Tarot Squared",
   "foolChapter": "The Fool",

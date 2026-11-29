@@ -45,10 +45,10 @@ const rankedDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   '013': {DifficultyCheck.threeStars: 0.66667, DifficultyCheck.spareGap: 6},
   '014': {DifficultyCheck.clears: 0.66667, DifficultyCheck.spareGap: 7},
   '015': {DifficultyCheck.spareGap: 3},
-  '016': {DifficultyCheck.drought: 6, DifficultyCheck.spareGap: 8},
-  '017': {DifficultyCheck.outcomeSpread: 0.40000, DifficultyCheck.spareGap: 6},
+  '016': {DifficultyCheck.spareGap: 6},
+  '017': {DifficultyCheck.spareGap: 6},
   '018': {DifficultyCheck.spareGap: 5},
-  '019': {DifficultyCheck.threeStars: 0.68333, DifficultyCheck.spareGap: 5},
+  '019': {DifficultyCheck.spareGap: 5},
   '020': {DifficultyCheck.spareGap: 1},
   '021': {
     DifficultyCheck.threeStars: 0.36667,
@@ -57,13 +57,16 @@ const rankedDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   },
   '022': {DifficultyCheck.supplySwing: 0.11907, DifficultyCheck.spareGap: 10},
   '023': {DifficultyCheck.threeStars: 0.68333, DifficultyCheck.spareGap: 3},
-  '024': {DifficultyCheck.clears: 0.96667},
+  '024': {
+    DifficultyCheck.clears: 0.95000,
+    DifficultyCheck.backToBack: 0.08211,
+  },
 };
 
 const rankedCurveDebt = <String, Map<DifficultyCheck, num>>{
   '004': {DifficultyCheck.tierGap: 0.41667},
   '024': {
-    DifficultyCheck.pacingStep: 0.33333,
-    DifficultyCheck.tierGap: 0.08333,
+    DifficultyCheck.pacingStep: 0.39583,
+    DifficultyCheck.tierGap: 0.02083,
   },
 };

@@ -16,7 +16,7 @@ Unmarked rules are Adopted.
 3. **Collected pips set jump distance.** A trace gathers pips as it goes, up to the rank limit for reach.
 4. **Draw into a target to fill it.** Pip targets count every pip in the chain. Suit requests check the last card, then show the next suit. Releasing a legal trace clears its cards.
 5. **Shapes clear.** Squares and rectangles clear their area. Use one suit or one of each suit at their four corners. Diamonds need one suit at all four tips and clear that suit across the board. Any ranks work. Shapes score nothing.
-6. **Trumps are wild and fire when cleared.** The Fool leaves four canes. Trace through one to sweep a row or column and feed the matching markers.
+6. **Trumps are wild and fire when cleared.** The Fool leaves four canes. Trace through one to sweep a row or column and feed the matching markers it crosses.
 
 Shapes and trace clears rearrange the board. Deliveries advance the targets. These rules hold from the level that teaches them to the end of the game.
 
@@ -120,7 +120,7 @@ When consumed by a trace, shape, or another power, the Fool replaces four distin
 
 A cane joins a trace or a delivery without adding pips. It sweeps the row or column of the segment into it. A cane that starts the trace uses the outgoing segment. A sweep clears the full line across gaps and hits any power on that line. Each cane hit by a sweep queues a perpendicular sweep. A cane consumed by a shape leaves with the shape. A cane created earlier in the same resolution can join the queue if a later sweep reaches it.
 
-After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. Suit requests advance through aimed deliveries. The preview marks swept cells and Fool replacements. Each replacement cane flies from the Fool to its cell. A fired cane sends a ray along its line, clearing cards as it reaches them. Collected pips fly to their markers before the fall.
+After the trace and marker effect, each sweep feeds open pip markers on its row or column with pips from matching ordinary cards that it clears. A moving marker uses the cell it occupies when the stroke lands. Where sweeps cross, a card counts only for the sweep that clears it first. Suit requests advance through aimed deliveries. The preview marks swept cells and Fool replacements. Each replacement cane flies from the Fool to its cell. A fired cane sends a ray along its line, clearing cards as it reaches them. Collected pips fly to their markers before the fall.
 
 [All 22 powers](trumps.md)
 

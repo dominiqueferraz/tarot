@@ -12,7 +12,7 @@
   "foolPowerPiece": "El Loco",
   "canePowerPiece": "Bastón",
   "guideFoolPower": "Traza por El Loco para repartir cuatro bastones.",
-  "guideCanePower": "Traza por un bastón para barrer una fila o columna. Las cartas del palo de cada marcador cuentan para él.",
+  "guideCanePower": "Traza por un bastón. Los marcadores que cruza el barrido reciben los puntos de su palo.",
   "@@locale": "es",
   "appTitle": "Tarot Squared",
   "foolChapter": "El Loco",

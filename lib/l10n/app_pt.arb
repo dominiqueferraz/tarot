@@ -12,7 +12,7 @@
   "foolPowerPiece": "O Louco",
   "canePowerPiece": "Cajado",
   "guideFoolPower": "Trace pelo Louco para espalhar quatro cajados.",
-  "guideCanePower": "Trace por um cajado para limpar uma linha ou coluna. As cartas do naipe de cada marcador contam para ele.",
+  "guideCanePower": "Trace por um cajado. Os marcadores atingidos recebem os pontos do seu naipe.",
   "@@locale": "pt",
   "appTitle": "Tarot Squared",
   "foolChapter": "O Louco",

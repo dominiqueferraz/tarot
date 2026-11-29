@@ -988,8 +988,8 @@
     "221012",
     "011210"
    ],
-   "moves": 27,
-   "par": 22,
+   "moves": 24,
+   "par": 19,
    "refill": {
     "type": "guided",
     "seed": 111,
@@ -1011,13 +1011,13 @@
      "cell": "D3",
      "suit": "C",
      "label": "drawbridgeInlet",
-     "quota": 40
+     "quota": 30
     },
     {
      "cell": "D5",
      "suit": "C",
      "label": "landingBasin",
-     "quota": 40
+     "quota": 30
     }
    ],
    "guide": [
@@ -1071,7 +1071,7 @@
     "WSLOOC"
    ],
    "moves": 25,
-   "par": 21,
+   "par": 20,
    "refill": {
     "type": "guided",
     "seed": 117,
@@ -1093,7 +1093,7 @@
      "cell": "C6",
      "suit": "O",
      "label": "nearBankBell",
-     "quota": 40
+     "quota": 35
     },
     {
      "cell": "E4",
@@ -1182,8 +1182,8 @@
     "SSWWSC",
     "WSSSWO"
    ],
-   "moves": 25,
-   "par": 21,
+   "moves": 24,
+   "par": 20,
    "refill": {
     "type": "guided",
     "seed": 119,
@@ -1205,13 +1205,13 @@
      "cell": "D3",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 50
+     "quota": 45
     },
     {
      "cell": "B5",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 50
+     "quota": 45
     }
    ],
    "ranks": [
@@ -1488,7 +1488,7 @@
     "OWWCOOC"
    ],
    "moves": 16,
-   "par": 11,
+   "par": 12,
    "refill": {
     "type": "guided",
     "seed": 124,
@@ -1510,7 +1510,7 @@
      "cell": "E4",
      "suit": "O",
      "label": "skiffFare",
-     "quota": 45
+     "quota": 50
     },
     {
      "cell": "B3",

@@ -13,7 +13,7 @@ typedef _PowerResolution = ({
   Map<int, CaneLaunch> launches,
   Set<int> lines,
   List<CaneSweep> sweeps,
-  Map<int, Piece> collected,
+  Map<int, ({Piece piece, CaneSweep sweep})> collected,
 });
 
 class Stroke {
@@ -522,19 +522,23 @@ class StrokeChecker {
     );
     final caneGains = <int, int>{};
     final caneSources = <int, Set<int>>{};
+    final markerPositions = {
+      for (final entry in markers.entries) entry.value: entry.key,
+    };
     for (final entry in puzzle.targets.entries) {
       final marker = entry.value;
-      if (marker.switchesSuit ||
-          puzzle.movingMarkers.containsKey(entry.key) &&
-              !markers.containsValue(entry.key)) {
-        continue;
-      }
+      final position = puzzle.hasFixedTarget(entry.key)
+          ? entry.key
+          : markerPositions[entry.key];
+      if (marker.switchesSuit || position == null) continue;
       final start = (progress[entry.key] ?? 0) + (gains[entry.key] ?? 0);
       var amount = start;
-      for (final MapEntry(key: cell, value: piece)
+      for (final MapEntry(key: cell, value: (:piece, :sweep))
           in resolution.collected.entries) {
         if (amount >= marker.quota) break;
-        if (piece.suit != marker.suit) continue;
+        if (piece.suit != marker.suit || !_sweepCrosses(sweep, position)) {
+          continue;
+        }
         final rank = piece.rank;
         amount += math.min(rank, marker.quota - amount);
         (caneSources[entry.key] ??= {}).add(cell);
@@ -562,13 +566,20 @@ class StrokeChecker {
       caneLaunches: resolution.launches,
       caneLines: resolution.lines,
       caneSweeps: resolution.sweeps,
-      caneCards: resolution.collected,
+      caneCards: Map.unmodifiable({
+        for (final entry in resolution.collected.entries)
+          entry.key: entry.value.piece,
+      }),
       caneGains: Map.unmodifiable(caneGains),
       caneSources: Map.unmodifiable(
         caneSources.map((key, cells) => MapEntry(key, Set.unmodifiable(cells))),
       ),
     );
   }
+
+  bool _sweepCrosses(CaneSweep sweep, int cell) => sweep.horizontal
+      ? _size.rowOf(cell) == _size.rowOf(sweep.origin)
+      : _size.columnOf(cell) == _size.columnOf(sweep.origin);
 
   _PowerResolution _resolvePowers(
     List<Suit?> board,
@@ -593,7 +604,7 @@ class StrokeChecker {
     final launches = <int, CaneLaunch>{};
     final lines = <int>{};
     final sweeps = <CaneSweep>[];
-    final collected = <int, Piece>{};
+    final collected = <int, ({Piece piece, CaneSweep sweep})>{};
     final queue =
         <({int cell, BoardPower power, bool horizontal, int? sweptBy})>[];
     final queued = <int>{};
@@ -649,12 +660,13 @@ class StrokeChecker {
         }
         continue;
       }
-      sweeps.add((origin: cell, horizontal: horizontal, sweptBy: sweptBy));
+      final sweep = (origin: cell, horizontal: horizontal, sweptBy: sweptBy);
+      sweeps.add(sweep);
       for (var candidate = 0; candidate < board.length; candidate++) {
-        final onLine = horizontal
-            ? sameRow(candidate, cell)
-            : _size.columnOf(candidate) == _size.columnOf(cell);
-        if (!onLine || !puzzle.holdsPiece(candidate, const {})) continue;
+        if (!_sweepCrosses(sweep, candidate) ||
+            !puzzle.holdsPiece(candidate, const {})) {
+          continue;
+        }
         lines.add(candidate);
         final spawned = replacements.remove(candidate);
         if (spawned || cleared.add(candidate)) {
@@ -664,8 +676,12 @@ class StrokeChecker {
           } else if (powers[candidate] case final hit?) {
             enqueue(candidate, hit, !horizontal, sweptBy: cell);
           } else if (board[candidate] case final suit?) {
-            collected[candidate] =
-                effect[candidate] ?? (suit: suit, rank: values[candidate] ?? 1);
+            collected[candidate] = (
+              piece:
+                  effect[candidate] ??
+                  (suit: suit, rank: values[candidate] ?? 1),
+              sweep: sweep,
+            );
           }
         }
       }

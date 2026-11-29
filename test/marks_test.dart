@@ -621,12 +621,12 @@ void main() {
           .singleWhere((level) => level.id == '016');
       final deal = PuzzleDeal(puzzle);
       deal.play(puzzle.guide.first.path);
+      final basin = puzzle.size.parseCell('D5');
       final aimed = deal.inspect(_path(puzzle, 'F5 E5 D5'))!;
-      final lamp = puzzle.size.parseCell('D5');
-      expect(aimed.delivery, (target: lamp, cell: lamp));
-      expect(aimed.aimedCell, lamp);
+      expect(aimed.delivery, (target: basin, cell: basin));
+      expect(aimed.aimedCell, basin);
       expect(aimed.hasCaneMotion, isTrue);
-      expect(aimed.caneGains.keys, unorderedEquals(puzzle.targets.keys));
+      expect(aimed.caneGains, {basin: 2});
 
       final sweep = deal.play(puzzle.guide.last.path)!.stroke;
       expect(
@@ -637,7 +637,10 @@ void main() {
       );
       expect(sweep.caneSweeps.first.sweptBy, isNull);
       expect(sweep.caneSweeps.last.sweptBy, puzzle.size.parseCell('A5'));
-      expect(sweep.caneGains.values, everyElement(5));
+      expect(sweep.caneGains, {basin: 2});
+      expect(sweep.caneSources, {
+        basin: {puzzle.size.parseCell('F5')},
+      });
       expect(
         sweep.caneCards.keys.toSet(),
         sweep.caneCards.keys.toSet().intersection(sweep.cleared),
@@ -675,7 +678,51 @@ void main() {
       );
       expect(stroke.powerReplacements, hasLength(4));
       expect(stroke.powerReplacements.intersection(stroke.cleared), isEmpty);
-      expect(stroke.gains.values.single, stroke.caneCards.length);
+      expect(stroke.caneCards, isNotEmpty);
+      expect(stroke.gains, isEmpty);
+    });
+
+    test('a sweep feeds a moving marker at its occupied berth', () {
+      final puzzle = PuzzleCatalog.parse(File(_catalogPath).readAsStringSync())
+          .puzzles
+          .singleWhere((level) => level.id == '024');
+      final index = puzzle.size.parseCell;
+      final skiff = index('E4');
+      final berth = index('F4');
+      final cane = index('F3');
+      final opening = puzzle.opening.toList()..[cane] = null;
+      final moved = opening.toList()
+        ..[skiff] = opening[berth]
+        ..[berth] = null;
+      final checker = StrokeChecker(puzzle);
+      final path = _path(puzzle, 'F2 F3');
+      final powers = {cane: BoardPower.cane};
+      final progress = {index('B3'): 30};
+      expect(
+        checker
+            .inspect(
+              opening,
+              path,
+              powers: powers,
+              progress: progress,
+              aimableMarkers: {skiff: skiff},
+              values: puzzle.openingValues,
+            )!
+            .caneGains,
+        isEmpty,
+      );
+      final hit = checker.inspect(
+        moved,
+        path,
+        powers: powers,
+        progress: progress,
+        aimableMarkers: {berth: skiff},
+        values: puzzle.openingValues,
+      )!;
+      expect(hit.caneGains, {skiff: 1});
+      expect(hit.caneSources, {
+        skiff: {index('F9')},
+      });
     });
 
     test('a sweep does not advance a suit request', () {
@@ -727,10 +774,7 @@ void main() {
         stroke.caneLaunches.values,
         everyElement((fool: index('B2'), sweptBy: null)),
       );
-      final collected = stroke.caneCards.values
-          .where((piece) => piece.suit == Suit.cup)
-          .fold(0, (pips, piece) => pips + piece.rank);
-      expect(stroke.caneGains.values, everyElement(collected.clamp(0, 25)));
+      expect(stroke.caneGains, isEmpty);
     });
 
     test('covering the Fool with a rectangle also triggers it', () {
@@ -945,9 +989,8 @@ void main() {
               !puzzle.awardsFool,
         )) {
           final deal = PuzzleDeal(puzzle);
-          for (final step in marksClearsWithoutFiringFool[puzzle.id]!.split(
-            '/',
-          )) {
+          final alternate = marksReplays[puzzle.id]!.alternate;
+          for (final step in alternate.split('/')) {
             final turn = deal.play(
               _path(puzzle, step),
               rankUp: step.startsWith('RANK '),
@@ -1148,9 +1191,9 @@ void main() {
               aims.add((delivery.target, turn.stroke.cards.last));
             }
             if (!guided) {
-              for (final target in turn.stroke.caneGains.keys) {
-                for (final sweep in turn.stroke.caneSweeps) {
-                  aims.add((target, sweep.origin));
+              for (final entry in turn.stroke.caneSources.entries) {
+                for (final source in entry.value) {
+                  aims.add((entry.key, source));
                 }
               }
             }

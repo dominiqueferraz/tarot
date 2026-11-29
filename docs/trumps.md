@@ -21,7 +21,7 @@ The Fool’s canes and the Magician’s use of the mark are adopted. The Lovers�
 
 | Trump | Earned | Power | The decision |
 |---|---:|---|---|
-| **0 · Fool** | 016 | Clearing the Fool replaces four board cells with canes. A cane swept into another cane triggers a perpendicular sweep. | Trace through a cane to collect the suit cards in its line and plan for any canes it hits |
+| **0 · Fool** | 016 | Clearing the Fool replaces four board cells with canes. A cane swept into another cane triggers a perpendicular sweep. | Line up a cane sweep with a marker and cards of its suit. See [cane scoring](mechanics.md#the-fool-and-canes). |
 | **I · Magician** · Transmute | 025 | Its neighbours take the stroke's mark. | Fire with a suit to build a trace, or with a rank to build corners |
 | **II · High Priestess** · Turn the Page | 051 | Every card in its row turns to its partner suit: Wands with Swords, Cups with Coins. | Which row to turn, and before or after using it |
 | **III · Empress** · Grow | 071 | Every card with the stroke's mark rises one rank. | Choose the suit or rank to grow across the board |
