@@ -1682,6 +1682,9 @@ void main() {
     await move(gesture, 'C3');
     await move(gesture, 'D2');
     expect(tableau().preview?.isDiamond, isTrue);
+    await move(gesture, 'C3');
+    expectPath('D2 E3 D4 C3');
+    expect(tableau().preview, isNull);
     await gesture.cancel();
     await tester.pump();
 
@@ -1724,6 +1727,11 @@ void main() {
     expectPath('B1 C1 C2 C3 B3 A3');
     expect(tableau().preview, isNull);
     await move(gesture, 'A1');
+    await move(gesture, 'B1');
+    expect(tableau().preview?.isRectangle, isTrue);
+    await move(gesture, 'A1');
+    expect(tableau().preview, isNull);
+    expect(tableau().path.last, puzzle.size.parseCell('A1'));
     await move(gesture, 'B1');
     expect(tableau().preview?.isRectangle, isTrue);
     await gesture.up();
@@ -1789,6 +1797,83 @@ void main() {
       .map((widget) => widget.painter)
       .whereType<TableauPainter>()
       .single;
+
+  testWidgets('a trace can backtrack across a jump and return to its start', (
+    tester,
+  ) async {
+    final ranked = fixture(
+      ['CSOCW', 'WW.WL', 'WWOCW'],
+      [
+        {'cell': 'E2', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['11111', '11010', '11111'],
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    Offset center(int column) =>
+        board.topLeft + Offset((column + .5) * pitch, 1.5 * pitch);
+    final gesture = await tester.startGesture(center(0));
+    await gesture.moveTo(center(4));
+    await tester.pump();
+    expect(
+      tableauOn(tester, grid).preview?.delivery?.cell,
+      puzzle.size.parseCell('E2'),
+    );
+
+    await gesture.moveTo(center(3));
+    await tester.pump();
+    expect(tableauOn(tester, grid).preview?.delivery, isNull);
+    expect(tableauOn(tester, grid).path, cells('A2 B2 D2', size: puzzle.size));
+
+    await gesture.moveTo(center(1));
+    await tester.pump();
+    expect(tableauOn(tester, grid).path, cells('A2 B2', size: puzzle.size));
+    expect(tableauOn(tester, grid).preview?.card, 2);
+
+    await gesture.moveTo(center(0) + Offset(.47 * pitch, 0));
+    await tester.pump();
+    expect(tableauOn(tester, grid).path, cells('A2', size: puzzle.size));
+    expect(tableauOn(tester, grid).preview, isNull);
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(tableauOn(tester, grid).path, isEmpty);
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit)),
+      findsOneWidget,
+    );
+
+    final offCenter = Offset(0, -.46 * pitch);
+    final edgeGesture = await tester.startGesture(center(0));
+    await edgeGesture.moveTo(center(1));
+    await edgeGesture.moveTo(center(1) + offCenter);
+    await edgeGesture.moveTo(center(3) + offCenter);
+    await edgeGesture.moveTo(center(3));
+    await tester.pump();
+    expect(tableauOn(tester, grid).path, cells('A2 B2 D2', size: puzzle.size));
+    await edgeGesture.moveTo(center(1));
+    await tester.pump();
+    expect(tableauOn(tester, grid).path, cells('A2 B2', size: puzzle.size));
+    await edgeGesture.moveTo(center(1) + Offset(0, pitch));
+    await tester.pump();
+    expect(tableauOn(tester, grid).path, cells('A2 B2 B3', size: puzzle.size));
+    await edgeGesture.up();
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
+      findsOneWidget,
+    );
+  });
 
   Future<ByteData> paintTableau(
     WidgetTester tester,

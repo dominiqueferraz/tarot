@@ -30,6 +30,15 @@ import 'target_counter.dart';
 
 part 'minimalist_puzzle.dart';
 
+typedef _TraceStep = ({
+  int cell,
+  List<int> path,
+  List<int> outline,
+  bool drawingRectangle,
+  Stroke? preview,
+  int? skippedVisit,
+});
+
 class PuzzlePage extends StatefulWidget {
   const PuzzlePage({
     required this.puzzle,
@@ -71,6 +80,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   Offset? _tapOrigin;
   int? _activePointer;
   Offset? _lastPoint;
+  final _traceSteps = <_TraceStep>[];
   int? _skippedVisit;
   int? _keyboardCell;
   bool _rejected = false;
@@ -357,6 +367,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _tapOrigin = null;
     _activePointer = null;
     _lastPoint = null;
+    _traceSteps.clear();
     _skippedVisit = null;
     _rejected = false;
   }
@@ -432,12 +443,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       return;
     }
     if (steppingBack) {
-      _path.removeLast();
+      _path = _path.sublist(0, _path.length - 1);
     } else if (_path.first == cell) {
       final loop = [..._path, cell];
       _path = _deal.inspect(loop, armLink: _linkArmed) == null ? [cell] : loop;
     } else if (!_path.contains(cell)) {
-      _path.add(cell);
+      _path = [..._path, cell];
       if (rankedLine && _path.length > 2) {
         _path = _deal.traceCells(_path) ?? _path;
       }
@@ -452,9 +463,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   bool _visitRectangle(int cell) {
     if (_outline.last != cell) {
       if (_outline.length > 1 && _outline[_outline.length - 2] == cell) {
-        _outline.removeLast();
+        _outline = _outline.sublist(0, _outline.length - 1);
       } else if (!_outline.contains(cell)) {
-        _outline.add(cell);
+        _outline = [..._outline, cell];
       }
     }
 
@@ -530,11 +541,16 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     });
   }
 
-  int? _hit(Offset point, double pitch, {bool centered = true}) {
+  int? _hit(
+    Offset point,
+    double pitch, {
+    bool centered = true,
+    int? backtrackCell,
+  }) {
     final column = (point.dx / pitch).floor();
     final row = (point.dy / pitch).floor();
     final cell = _size.cellAt(column, row);
-    if (cell == null || !centered) return cell;
+    if (cell == null || !centered || cell == backtrackCell) return cell;
     final delta = Offset(
       point.dx / pitch - column - .5,
       point.dy / pitch - row - .5,
@@ -542,6 +558,43 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     return delta.distanceSquared <= BoardStyle.hitRadius * BoardStyle.hitRadius
         ? cell
         : null;
+  }
+
+  void _traceCell(int cell) {
+    if (_traceSteps.lastOrNull?.cell == cell) return;
+    if (_traceSteps.length > 1) {
+      final previous = _traceSteps[_traceSteps.length - 2];
+      if (previous.cell == cell) {
+        _traceSteps.removeLast();
+        _path = previous.path;
+        _outline = previous.outline;
+        _drawingRectangle = previous.drawingRectangle;
+        _preview = previous.preview;
+        _skippedVisit = previous.skippedVisit;
+        return;
+      }
+      if (_betweenTraceCells(cell, previous.cell, _traceSteps.last.cell)) {
+        return;
+      }
+    }
+
+    _visit(cell, tracing: true);
+    _traceSteps.add((
+      cell: cell,
+      path: _path,
+      outline: _outline,
+      drawingRectangle: _drawingRectangle,
+      preview: _preview,
+      skippedVisit: _skippedVisit,
+    ));
+  }
+
+  bool _betweenTraceCells(int cell, int start, int end) {
+    final dx = _size.columnOf(cell) - _size.columnOf(start);
+    final dy = _size.rowOf(cell) - _size.rowOf(start);
+    final endX = _size.columnOf(end) - _size.columnOf(start);
+    final endY = _size.rowOf(end) - _size.rowOf(start);
+    return dx * endY == dy * endX && dx * (endX - dx) + dy * (endY - dy) > 0;
   }
 
   void _pointerDown(PointerDownEvent event, double pitch) {
@@ -561,7 +614,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _activePointer = event.pointer;
       _tapOrigin = event.localPosition;
       _lastPoint = event.localPosition;
-      _visit(cell);
+      _traceCell(cell);
     });
   }
 
@@ -579,8 +632,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
     setState(() {
       for (var step = 1; step <= steps; step++) {
-        final cell = _hit(Offset.lerp(start, end, step / steps)!, pitch);
-        if (cell != null) _visit(cell, tracing: true);
+        final cell = _hit(
+          Offset.lerp(start, end, step / steps)!,
+          pitch,
+          backtrackCell: _traceSteps.length > 1
+              ? _traceSteps[_traceSteps.length - 2].cell
+              : null,
+        );
+        if (cell != null) _traceCell(cell);
       }
       _lastPoint = end;
     });
@@ -592,6 +651,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (_skippedVisit case final cell?) _visit(cell);
     _activePointer = null;
     _lastPoint = null;
+    _traceSteps.clear();
     if (_puzzle.rankLimit != null && _tapOrigin != null && _path.length == 1) {
       final cell = _path.single;
       final source = _rankSource;
