@@ -462,7 +462,15 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final Stroke? shape;
     if (closes) {
       shape = _deal.inspect(outline, armLink: _linkArmed);
-      if (shape?.isRectangle != true) return false;
+      if (shape?.isRectangle != true) {
+        final corners = _size.rectangleCorners(outline);
+        if (corners == null ||
+            !_puzzle.masked.any(
+              (cell) => _size.onRectanglePerimeter(corners, cell),
+            )) {
+          return false;
+        }
+      }
     } else {
       shape = null;
       if (outline.last != cell) return false;

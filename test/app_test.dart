@@ -1621,6 +1621,100 @@ void main() {
     });
   }
 
+  TableauPainter tableauOn(WidgetTester tester, Finder grid) => tester
+      .widgetList<CustomPaint>(
+        find.descendant(of: grid, matching: find.byType(CustomPaint)),
+      )
+      .map((widget) => widget.painter)
+      .whereType<TableauPainter>()
+      .single;
+
+  Future<ByteData> paintTableau(
+    WidgetTester tester,
+    Finder grid,
+    int width,
+    int height,
+  ) async {
+    final painter = tableauOn(tester, grid);
+    return (await tester.runAsync(() async {
+      final recorder = PictureRecorder();
+      painter.paint(
+        Canvas(recorder),
+        Size(width.toDouble(), height.toDouble()),
+      );
+      final picture = recorder.endRecording();
+      final image = await picture.toImage(width, height);
+      final bytes = (await image.toByteData(format: ImageByteFormat.rawRgba))!;
+      image.dispose();
+      picture.dispose();
+      return bytes;
+    }))!;
+  }
+
+  testWidgets('a blocked square keeps its outline off the water', (
+    tester,
+  ) async {
+    final ranked = fixture(
+      ['CSOCW', 'C.CWO', 'SSSSO', 'COCWS', 'COCWL'],
+      [
+        {'cell': 'E5', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['11111', '30411', '11111', '11411', '11110'],
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    Offset center(String label) {
+      final cell = puzzle.size.parseCell(label);
+      return board.topLeft +
+          Offset(
+            (puzzle.size.columnOf(cell) + .5) * pitch,
+            (puzzle.size.rowOf(cell) + .5) * pitch,
+          );
+    }
+
+    final before = await paintTableau(tester, grid, 500, 500);
+    final finger = await tester.startGesture(center('A2'));
+    for (final corner in ['C2', 'C4', 'A4', 'A2']) {
+      await finger.moveTo(center(corner));
+      await tester.pump();
+    }
+    final painter = tableauOn(tester, grid);
+    expect(painter.path.length, greaterThan(4));
+    expect(painter.path.first, painter.path.last);
+    expect(painter.preview, isNull);
+
+    final after = await paintTableau(tester, grid, 500, 500);
+    int pixel(int x, int y) => (y * 500 + x) * 4;
+    expect(
+      after.getUint32(pixel(95, 150)),
+      isNot(before.getUint32(pixel(95, 150))),
+    );
+    for (var y = 140; y <= 160; y++) {
+      for (var x = 100; x < 200; x++) {
+        final index = pixel(x, y);
+        expect(after.getUint32(index), before.getUint32(index));
+      }
+    }
+
+    await finger.up();
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit)),
+      findsOneWidget,
+    );
+  });
+
   testWidgets('a ranked jump stays visible across a water gap', (tester) async {
     final ranked = fixture(
       ['CSOCW', 'WW.LC', 'CSOCW'],
@@ -1646,35 +1740,13 @@ void main() {
         board.topLeft + Offset((column + .5) * pitch, pitch * 1.5);
     final target = find.byKey(const Key('target-value-D2'));
 
-    Future<ByteData> painting() async {
-      final painter = tester
-          .widgetList<CustomPaint>(
-            find.descendant(of: grid, matching: find.byType(CustomPaint)),
-          )
-          .map((widget) => widget.painter)
-          .whereType<TableauPainter>()
-          .single;
-      return (await tester.runAsync(() async {
-        final recorder = PictureRecorder();
-        painter.paint(Canvas(recorder), const Size(500, 300));
-        final picture = recorder.endRecording();
-        final image = await picture.toImage(500, 300);
-        final bytes = (await image.toByteData(
-          format: ImageByteFormat.rawRgba,
-        ))!;
-        image.dispose();
-        picture.dispose();
-        return bytes;
-      }))!;
-    }
-
     final gesture = await tester.startGesture(center(0));
     await gesture.moveTo(center(1));
     await tester.pump();
-    final before = await painting();
+    final before = await paintTableau(tester, grid, 500, 300);
     await gesture.moveTo(center(3));
     await tester.pump();
-    final after = await painting();
+    final after = await paintTableau(tester, grid, 500, 300);
     var changed = 0;
     for (var y = 108; y <= 132; y++) {
       for (var x = 230; x <= 270; x++) {

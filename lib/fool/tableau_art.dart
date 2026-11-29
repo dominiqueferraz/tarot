@@ -1937,7 +1937,7 @@ class TableauPainter extends CustomPainter {
       }
       if (path.isNotEmpty) {
         canvas.save();
-        if (puzzle.rankLimit == null) {
+        if (puzzle.rankLimit == null || preview?.card == null) {
           canvas.clipPath(pieceBounds, doAntiAlias: false);
         }
         final diagonal =

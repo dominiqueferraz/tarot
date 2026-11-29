@@ -68,7 +68,7 @@ A square is a rectangle with equal sides. Both follow the same rules.
 
 - **Outline.** Close four straight sides along rows and columns. Start at a corner or along a side, in either direction. The guide and any recognised outline follow the straight perimeter as you draw, including across cards that a trace could jump over. Close the outline before releasing to commit it.
 - **Corners.** Use one suit at all four corners or one of each suit. Ranks may match, vary or repeat under either suit pattern. A target is never a corner. A trump matches anything, and at least two corners hold ordinary cards.
-- **Sides** can pass over any card, target or trump. Water and walls must stay off the outline and may lie inside it.
+- **Sides** can pass over any card, target or trump. Water and walls must stay off the outline and may lie inside it. The preview breaks at an obstacle on a blocked outline.
 - **Clear.** Every card inside and along the outline clears. Shapes score nothing and fire no target powers.
 
 ### Diamonds
