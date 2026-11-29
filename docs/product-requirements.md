@@ -66,7 +66,7 @@ On a phone, the goal, every row, the illustration and any lasting power must be 
 ### Cards on the board
 
 - **Ordinary cards** repeat their suit emblem to show rank, in a clear arrangement inside one cell. The suit silhouette stays recognizable at thumb size.
-- **Targets** keep their object artwork, with the scoring suit over its upper-right corner and progress below.
+- **Targets** keep their object artwork on a lightly tinted tile with a darker outline, with the scoring suit over its upper-right corner and progress below.
 - **Trumps** are small framed faces. [Appearance](trumps.md#appearance)
 - **Blank stones** are plain tiles with a fine rule.
 - **Court cards** add a small rank silhouette to the suit emblem: cap, horse's head, veil and crown.

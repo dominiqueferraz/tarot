@@ -1115,7 +1115,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     suits: {
                       for (final entry in _puzzle.targets.entries)
                         if (!entry.value.isExact)
-                          ?entry.value.suitAt(_displayProgress(entry.key)),
+                          entry.value.suitAt(_displayProgress(entry.key)) ??
+                              entry.value.requestSuits.last,
                     },
                     rankedCards: {
                       for (final target in _puzzle.targets.values)

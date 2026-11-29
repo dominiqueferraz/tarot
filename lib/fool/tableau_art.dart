@@ -2756,6 +2756,12 @@ void _paintBoardFixture(
     TargetKind.skiff => 1.24,
   };
   final tile = _boardFixtureBounds(center);
+  final marker = RRect.fromRectAndRadius(
+    tile,
+    Radius.circular(artwork.isMinimalist ? 3 : 10),
+  );
+  canvas.drawRRect(marker, Paint()..color = Color.lerp(paper, paleGold, .35)!);
+  canvas.drawRRect(marker, _pen(mutedInk, 2.4));
   final area = placement?.fixtureBounds;
   final bounds = area == null
       ? tile

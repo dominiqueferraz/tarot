@@ -14,6 +14,7 @@ import 'package:tarot_squared/main.dart';
 import 'app_test.dart' show dragStroke, openPhase;
 import 'board_ui_harness.dart';
 import 'campaign_replays.dart';
+import 'marks_replays.dart';
 
 typedef _Viewport = ({
   String name,
@@ -66,7 +67,7 @@ void main() {
   for (final edition in CardEdition.values) {
     for (final locale in AppLocalizations.supportedLocales) {
       testWidgets(
-        'suit requests switch on the board in ${edition.name} / ${locale.languageCode}',
+        'suit requests switch and keep the final suit in ${edition.name} / ${locale.languageCode}',
         (tester) async {
           _prepareView(tester);
           _resize(tester, _phone);
@@ -109,10 +110,19 @@ void main() {
           }
 
           expectSuit(Suit.coin, 0);
-          await dragStroke(tester, 'A4 B4 C4', size: puzzle.size);
+          final route = marksReplays[puzzle.id]!.clear.split('/');
+          await dragStroke(tester, route[0], size: puzzle.size);
           expectSuit(Suit.cup, 1);
-          await dragStroke(tester, 'E4 D4 C4', size: puzzle.size);
+          expect(find.byKey(const Key('puzzle-suit-cup')), findsOneWidget);
+          await dragStroke(tester, route[1], size: puzzle.size);
           expectSuit(Suit.coin, 2);
+          for (final step in route.skip(2)) {
+            await dragStroke(tester, step, size: puzzle.size);
+          }
+          expect(find.bySemanticsLabel(strings.starRating(3)), findsOneWidget);
+          expect(icon, findsNothing);
+          expect(find.byKey(const Key('puzzle-suit-coin')), findsOneWidget);
+          expect(find.byKey(const Key('puzzle-suit-cup')), findsNothing);
         },
       );
 

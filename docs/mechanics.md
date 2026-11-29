@@ -85,7 +85,7 @@ A gesture that forms no legal stroke spends nothing and changes nothing.
 
 - **Fixed targets** are board objects with a name, an artwork, a suit and a goal. Wands light lamps and markers, Cups fill inlets and basins, Swords cut cords, Coins load pans and ring bells.
 - **Pips.** Most targets have a goal in pips. A delivery fills as many pips as the entire chain contains. Goals are multiples of five, up to 50.
-- **Requests.** Some fixed targets ask for an ordered sequence of suits. They show the current suit and the number of deliveries made. A hit replaces the suit symbol with the next one in the sequence. The symbol disappears when the sequence is complete.
+- **Requests.** Some fixed targets ask for an ordered sequence of suits. They show the current suit and the number of deliveries made. A hit replaces the suit symbol with the next one in the sequence. When the sequence is complete, the symbol leaves the target cell and its final suit stays in the board’s status rail.
 - **Count.** Show progress over the goal, such as 12/35. The level clears when every goal is met. Filled pips stay filled, except on fading targets.
 
 ### Target powers
