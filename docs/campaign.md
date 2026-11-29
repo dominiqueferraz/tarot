@@ -68,7 +68,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 
 1. **Open with the trump.** Slot 1 teaches and awards it. [Awarding a trump](trumps.md#awarding-a-trump)
 2. **Extend a system.** Each chapter names the system it deepens and keeps that system's objects and names.
-3. **Reprise.** At least three levels per chapter bring back an earlier trump or board rule.
+3. **Reprise.** At least three levels per chapter bring back an earlier trump or board rule. Give each debut a nearby free-play reprise, then bring it back with a different decision. Rotate the rules that carry the main decision across the chapter. Use winning routes to check that each planned reprise appears in free play.
 4. **Twist.** One level shows a consequence nobody expected.
 5. **Rest.** One or two quiet levels follow the hardest ones.
 6. **Encounter.** The last level brings the chapter's rules together, and its clear changes the place. It can have two phases on one board.

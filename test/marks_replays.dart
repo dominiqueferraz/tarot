@@ -367,9 +367,9 @@ const marksReplays =
             'B1 C1 D1 D2 D3 D4/D1 D3 D4/B4 H4 H7 B7 B4/G2 G3 E3 E4 E7 C7 A7/'
             'D3 H3 H8 D8 D3/E1 E2 G2 G4 G7 D7 A7',
         alternate:
-            'C7 B7 B6 B5 B4 C4 D4/A5 B5 C5 G5 G4 E4 D4/G3 E3 E1 D1 D2 D3 D4/'
-            'D2 C2 C4 C5 C7 B7 A7/E2 D2 D3 D4/C5 H5 H8 C8 C5/'
-            'C4 C5 C6 D6 D7 C7 A7/E4 F4 G4 G7 C7 A7',
+            'C7 B7 B6 B5 B4 C4 D4/B5 C5 C4 C2 D2 D3 D4/C5 C2 C1 D1 D2 D3 D4/'
+            'C1 C2 C4 C7 B7 A7/E2 E4 E7 E8 D8 D6 D4/F5 G6 F7 E6 F5/'
+            'F3 F2 D2 C2 A2 A5 A7/E4 E5 C5 C2 A2 A3 A7',
         recover:
             'B6 B5 B4 C4/D2 C2 C4 C6 C7 B7 A7/D3 D2 E2 E4 E7 B7 A7/'
             'E8 D8 D6 D4/E3 E1 D1 D2 D4/A1 E1 E5 A5 A1/A2 A1 B1 C1 D1 D2 D4/'
@@ -450,8 +450,9 @@ const marksReplays =
             'E1 E2 C2 B2 B3 C3 D3/C1 D1 D3 F3 F4 E4 D4/C6 D6 D5 B5 B4 B2/'
             'D1 C1 C2 B2 B3 D3 E3/C2 C1 D1 D2 D3/C2 C1 D1 D2 D4',
         alternate:
-            'E1 E2 C2 B2 B3 C3 D3/C1 D1 D3 F3 F4 E4 D4/A2 E2 E3 A3 A2/'
-            'A1 A2 B2 C2 C3 D3 E3/E1 D1 C1 B1 B3 C3 D3/D1 C1 C2 C6 D6 D5 D4',
+            'E1 E2 C2 B2 B3 C3 D3/B2 B1 C1 D1 D3 D4/D2 D1 C1 B1 B4 D4 E4/'
+            'C1 B1 B5 D5 D6 C6/A6 B6 C6 D6 D5 D3/D1 D2 D3 D4/'
+            'C1 E3 C5 A3 C1/A2 B2 B1 C1 C3 D3 E3',
         recover:
             'A3 A2/B3 C3 D3 F3 F4 E4 D4/B1 C1 D1 D2 E2 E3 E4/'
             'E1 D1 C1 B1 B3 C3 E3/C1 D1 D2 D3/B4 B5 B6 C6 D6 D5 D4/'

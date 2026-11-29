@@ -31,14 +31,30 @@ enum PlayerStyle {
 
   bool get plans => setups > 0;
 
-  bool allows(Stroke stroke, int gain) => switch (this) {
-    PlayerStyle.tracer => gain == 0 || !stroke.isShape,
-    PlayerStyle.shaper => gain == 0 || stroke.isShape,
-    _ => true,
-  };
+  bool allows(Stroke stroke, int gain, {required bool ranked}) =>
+      switch (this) {
+        PlayerStyle.tracer => gain == 0 || !stroke.isShape,
+        PlayerStyle.shaper => ranked || gain == 0 || stroke.isShape,
+        _ => true,
+      };
 }
 
 enum ScoringMethod { aim, linkedAim, area, diamond, cane }
+
+enum RankedMechanic {
+  packing,
+  aiming,
+  leap,
+  sameSuitRectangle,
+  mixedSuitRectangle,
+  waterLeap,
+  switchingRequest,
+  targetLeap,
+  diamond,
+  fool,
+  cane,
+  movingTarget,
+}
 
 class PlayedRun {
   final route = <String>[];
@@ -47,6 +63,8 @@ class PlayedRun {
   final methods = <int, Map<ScoringMethod, int>>{};
   final scoringChoices = <int>[];
   final misses = <int>[];
+  final missedScores = <int, String>{};
+  final freePlayMechanics = <RankedMechanic>{};
   final _deliveryDirections = <int, Map<BoardDirection, int>>{};
   final recurrences = <bool>[];
   final _seenBoards = <String>{};
@@ -110,6 +128,9 @@ class PlayedRun {
     }
     linked = linked || stroke.linkedTargets.isNotEmpty;
     if (guided) return;
+    if (deal.puzzle.rankLimit != null) {
+      freePlayMechanics.addAll(_rankedMechanics(deal.puzzle, turn));
+    }
     footprints.add(strokeFootprint(stroke));
     progress.add(earned);
     recurrences.add(
@@ -152,6 +173,53 @@ class PlayedRun {
   }
 }
 
+Set<RankedMechanic> _rankedMechanics(PuzzleDefinition puzzle, Turn turn) {
+  final stroke = turn.stroke;
+  final delivery = stroke.delivery;
+  final markers = {
+    ...puzzle.targets.keys.where(puzzle.hasFixedTarget),
+    ...turn.markersBefore.values,
+  };
+  var leap = false;
+  var water = false;
+  var target = false;
+  if (!stroke.isShape) {
+    final size = puzzle.size;
+    for (var step = 1; step < stroke.path.length; step++) {
+      final from = stroke.path[step - 1];
+      final to = stroke.path[step];
+      final dx = size.columnOf(to) - size.columnOf(from);
+      final dy = size.rowOf(to) - size.rowOf(from);
+      final stride = dx.sign + dy.sign * size.columns;
+      final distance = math.max(dx.abs(), dy.abs());
+      for (var offset = 1; offset < distance; offset++) {
+        final cell = from + offset * stride;
+        leap = true;
+        water = water || puzzle.isWaterGap(cell);
+        target = target || markers.contains(cell);
+      }
+    }
+  }
+  return {
+    if (stroke.packed.isNotEmpty) RankedMechanic.packing,
+    if (delivery != null) RankedMechanic.aiming,
+    if (leap) RankedMechanic.leap,
+    if (stroke.isRectangle && stroke.suits.length == 1)
+      RankedMechanic.sameSuitRectangle,
+    if (stroke.isRectangle && stroke.suits.length == 4)
+      RankedMechanic.mixedSuitRectangle,
+    if (water) RankedMechanic.waterLeap,
+    if (puzzle.targets[delivery?.target]?.switchesSuit == true)
+      RankedMechanic.switchingRequest,
+    if (target) RankedMechanic.targetLeap,
+    if (stroke.isDiamond) RankedMechanic.diamond,
+    if (stroke.powerReplacements.isNotEmpty) RankedMechanic.fool,
+    if (stroke.caneSweeps.isNotEmpty) RankedMechanic.cane,
+    if (delivery != null && delivery.cell != delivery.target)
+      RankedMechanic.movingTarget,
+  };
+}
+
 String strokeFootprint(Stroke stroke) {
   final cells = stroke.path.toSet().toList()..sort();
   if (stroke.isRectangle) return 'R${cells.first}-${cells.last}';
@@ -169,6 +237,7 @@ const _followUpDiscount = .6;
 class CampaignTable {
   CampaignTable(this.puzzle)
     : _checker = StrokeChecker(puzzle),
+      _goalScale = _goalScales(puzzle),
       _neighbours = [
         for (var cell = 0; cell < puzzle.size.cellCount; cell++)
           puzzle.size.neighbours(cell).toList(),
@@ -190,9 +259,26 @@ class CampaignTable {
 
   final PuzzleDefinition puzzle;
   final StrokeChecker _checker;
+  final Map<int, double> _goalScale;
   final List<List<int>> _neighbours;
   final _outlines = <List<int>>[];
   final _scoringOutlines = <List<int>>[];
+
+  static Map<int, double> _goalScales(PuzzleDefinition puzzle) {
+    if (puzzle.rankLimit == null ||
+        !puzzle.targets.values.any((target) => target.switchesSuit)) {
+      return const {};
+    }
+    final pipQuota = puzzle.targets.values
+        .where((target) => !target.switchesSuit)
+        .fold(0, (quota, target) => math.max(quota, target.quota));
+    return {
+      if (pipQuota > 0)
+        for (final entry in puzzle.targets.entries)
+          if (entry.value.quota != pipQuota)
+            entry.key: pipQuota / entry.value.quota,
+    };
+  }
 
   void _addOutline(List<int> corners, bool scores) {
     final path = [...corners, corners.first];
@@ -229,11 +315,20 @@ class CampaignTable {
       if (moves.isEmpty) break;
       run.scoringChoices.add(moves.where((move) => move.gain > 0).length);
       final setups = moves.where((move) => move.gain == 0).toList();
+      final scoring = run.scoringChoices.last;
       final _Move move;
       if (weakMoves > 0 &&
           run.footprints.length >= stumbleAfter &&
-          setups.isNotEmpty) {
+          setups.isNotEmpty &&
+          (stumbleAfter == 0 || scoring > 0)) {
         run.misses.add(deal.moves + 1);
+        if (stumbleAfter > 0) {
+          final skipped = moves.firstWhere((move) => move.gain > 0);
+          run.missedScores[deal.moves + 1] = _label(
+            skipped.path,
+            skipped.armLink,
+          );
+        }
         weakMoves--;
         move = setups[random.nextInt(setups.length)];
       } else {
@@ -295,7 +390,7 @@ class CampaignTable {
       final stroke = deal.inspect(path, armLink: armLink);
       if (stroke == null || armLink && stroke.linkedTargets.isEmpty) return;
       final gain = _usefulGain(stroke, remaining);
-      if (!style.allows(stroke, gain)) return;
+      if (!style.allows(stroke, gain, ranked: puzzle.rankLimit != null)) return;
       effects.putIfAbsent(
         _effect(stroke, gain, armLink),
         () => (path: path, armLink: armLink, stroke: stroke, gain: gain),
@@ -315,13 +410,10 @@ class CampaignTable {
         variants: style.snakeLength > 8 ? 3 : 1,
       ).forEach(consider);
     } else {
-      final markers = {
-        for (final marker in deal.markerCells.entries) marker.value: marker.key,
-      };
       _rankedTraces(
         deal.board,
         deal.values,
-        markers,
+        deal.aimableMarkerCells(),
         math.min(6, style.traceLength),
         progress: progress,
         powers: deal.powers,
@@ -369,6 +461,14 @@ class CampaignTable {
         (sum, entry) => sum + math.min(entry.value, remaining[entry.key]!),
       );
 
+  double _goalProgress(Stroke stroke, int gain) =>
+      gain +
+      _goalScale.entries.fold(
+        0.0,
+        (extra, entry) =>
+            extra + (stroke.gains[entry.key] ?? 0) * (entry.value - 1),
+      );
+
   _Move _choose(
     PuzzleDeal deal,
     PlayerStyle style,
@@ -383,6 +483,13 @@ class CampaignTable {
     for (final move in moves) {
       if (style.noticed < 1 && random.nextDouble() >= style.noticed) continue;
       var score = value(move) + random.nextDouble() * style.variation;
+      if (style == PlayerStyle.shaper && puzzle.rankLimit != null) {
+        score += switch (move.stroke.shape) {
+          StrokeShape.diamond => 9,
+          StrokeShape.rectangle => 5,
+          null => 0,
+        };
+      }
       if (style == PlayerStyle.looper && move.gain > 0) {
         final footprint = strokeFootprint(move.stroke);
         if (footprint == lastScored) {
@@ -402,7 +509,12 @@ class CampaignTable {
       ...ranked.take(style.scores),
       ...ranked
           .skip(style.scores)
-          .where((entry) => entry.$2.gain == 0 && !entry.$2.stroke.isShape)
+          .where(
+            (entry) =>
+                entry.$2.gain == 0 &&
+                (!entry.$2.stroke.isShape ||
+                    (style == PlayerStyle.shaper && puzzle.rankLimit != null)),
+          )
           .take(style.setups),
     ];
     (double, _Move)? best;
@@ -448,7 +560,9 @@ class CampaignTable {
 
     return (move) {
       final stroke = move.stroke;
-      var score = _pointValue * move.gain + .25 * stroke.cleared.length;
+      var score =
+          _pointValue * _goalProgress(stroke, move.gain) +
+          .25 * stroke.cleared.length;
       if (needed.isNotEmpty) {
         final merge = stroke.merge;
         if (merge != null) {
@@ -481,7 +595,7 @@ class CampaignTable {
     };
   }
 
-  int _visibleFollowUp(
+  double _visibleFollowUp(
     PuzzleDeal deal,
     PlayerStyle style,
     _Move move,
@@ -525,24 +639,29 @@ class CampaignTable {
         ),
     };
     final remaining = _remaining(projected);
-    final markers = <int, int>{};
+    final positions = Map<int, int>.of(deal.markerCells);
+    for (final (:target, from: from, to: at) in deal.markerStepsAfter(
+      projected,
+    )) {
+      positions[target] = at;
+      board[from] = board[at];
+      board[at] = null;
+      final value = values.remove(at);
+      if (value != null) values[from] = value;
+      final power = powers.remove(at);
+      if (power != null) powers[from] = power;
+    }
+    final markers = deal.aimableMarkerCells(
+      progress: projected,
+      positions: positions,
+    );
     final aims = <int, int>{};
     for (final cell in puzzle.targets.keys) {
-      final marker = puzzle.movingMarkers[cell];
-      final from = deal.markerCells[cell] ?? cell;
-      final at = marker == null ? cell : deal.nextMarkerCell(marker) ?? from;
-      if (marker != null) {
-        markers[at] = cell;
-        if (at != from) {
-          board[from] = board[at];
-          board[at] = null;
-          final value = values.remove(at);
-          if (value != null) values[from] = value;
-          final power = powers.remove(at);
-          if (power != null) powers[from] = power;
-        }
+      final at = positions[cell] ?? cell;
+      if (remaining[cell]! > 0 &&
+          (puzzle.hasFixedTarget(cell) || markers.containsKey(at))) {
+        aims[at] = cell;
       }
-      if (remaining[cell]! > 0) aims[at] = cell;
     }
     final linked = move.stroke.linkedTargets;
     final activeLink = deal.link;
@@ -551,7 +670,7 @@ class CampaignTable {
         : activeLink != null && activeLink.movesLeft > 1
         ? TargetLink(activeLink.cells, activeLink.movesLeft - 1)
         : null;
-    var best = 0;
+    var best = 0.0;
     void consider(List<int> path) {
       final stroke = _checker.inspect(
         board,
@@ -565,7 +684,9 @@ class CampaignTable {
       );
       if (stroke == null) return;
       final gain = _usefulGain(stroke, remaining);
-      if (gain > best && style.allows(stroke, gain)) best = gain;
+      if (style.allows(stroke, gain, ranked: puzzle.rankLimit != null)) {
+        best = math.max(best, _goalProgress(stroke, gain));
+      }
     }
 
     if (puzzle.rankLimit == null) {

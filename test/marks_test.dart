@@ -747,13 +747,23 @@ void main() {
       final route = marksReplays[puzzle.id]!.clear.split('/');
       var opened = false;
       for (final step in route) {
-        final turn = deal.play(_path(puzzle, step))!;
+        final path = _path(puzzle, step);
+        final stroke = deal.inspect(path)!;
+        final projected = {
+          for (final target in puzzle.targets.keys)
+            target: deal.progressAt(target) + (stroke.gains[target] ?? 0),
+        };
+        final swaps = deal.markerStepsAfter(projected);
+        final turn = deal.play(path)!;
+        expect(turn.markerSwaps, swaps);
         if (deal.progressAt(cord) < puzzle.targets[cord]!.quota) {
           expect(turn.markerSwaps, isEmpty);
           expect(deal.progressAt(skiff), 0);
+          expect(deal.aimableMarkerCells(), isEmpty);
         } else if (!opened) {
           opened = true;
           expect(turn.markerSwaps.single.target, skiff);
+          expect(deal.aimableMarkerCells(), {swaps.single.to: skiff});
         }
       }
       expect(opened, isTrue);

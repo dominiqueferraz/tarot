@@ -66,14 +66,14 @@ class PuzzleDeal {
 
   Map<int, int> get markerCells => _markerCells;
 
-  bool _markerReleased(MovingMarker marker) => switch (marker) {
-    MarkerCircuit(gate: final gate?) =>
-      progressAt(gate) >= puzzle.targets[gate]!.quota,
-    _ => true,
-  };
+  bool _markerReleased(MovingMarker marker, Map<int, int> progress) =>
+      switch (marker) {
+        MarkerCircuit(gate: final gate?) =>
+          (progress[gate] ?? 0) >= puzzle.targets[gate]!.quota,
+        _ => true,
+      };
 
-  int? nextMarkerCell(MovingMarker marker) {
-    if (won || !_markerReleased(marker)) return null;
+  int _nextMarkerCell(MovingMarker marker) {
     final current = markerCells[marker.start]!;
     return switch (marker) {
       MarkerCircuit(:final cells) =>
@@ -112,16 +112,20 @@ class PuzzleDeal {
 
   bool get linkAvailable => puzzle.linkHand != null && !_linkSpent && !finished;
 
-  Map<int, int> get _aimableMarkers => {
+  Map<int, int> aimableMarkerCells({
+    Map<int, int>? progress,
+    Map<int, int>? positions,
+  }) => {
     for (final marker in puzzle.movingMarkers.values)
-      if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
+      if (_markerReleased(marker, progress ?? _progress))
+        (positions ?? markerCells)[marker.start]!: marker.start,
   };
 
   List<int>? traceCells(List<int> path) => _checker.trail(
     board,
     values,
     path,
-    markers: _aimableMarkers,
+    markers: aimableMarkerCells(),
     powers: powers,
     progress: _progress,
   );
@@ -131,7 +135,7 @@ class PuzzleDeal {
     values,
     path,
     cell,
-    markers: _aimableMarkers,
+    markers: aimableMarkerCells(),
     powers: powers,
     progress: _progress,
   );
@@ -140,7 +144,7 @@ class PuzzleDeal {
     board,
     path,
     link: link,
-    aimableMarkers: _aimableMarkers,
+    aimableMarkers: aimableMarkerCells(),
     armLink: armLink && linkAvailable,
     values: values,
     progress: _progress,
@@ -240,7 +244,7 @@ class PuzzleDeal {
       }
     }
     _progress = Map.unmodifiable(progress);
-    final swaps = _markerSteps();
+    final swaps = markerStepsAfter(_progress);
     final settled = _refill.settle(
       before,
       stroke,
@@ -296,12 +300,18 @@ class PuzzleDeal {
     );
   }
 
-  List<MarkerSwap> _markerSteps() {
+  List<MarkerSwap> markerStepsAfter(Map<int, int> progress) {
+    if (puzzle.targets.entries.every(
+      (target) => (progress[target.key] ?? 0) >= target.value.quota,
+    )) {
+      return [];
+    }
     final positions = Map<int, int>.of(markerCells);
     final steps = <MarkerSwap>[];
     for (final marker in puzzle.movingMarkers.values) {
-      final destination = nextMarkerCell(marker);
-      if (destination == null || positions.containsValue(destination)) continue;
+      if (!_markerReleased(marker, progress)) continue;
+      final destination = _nextMarkerCell(marker);
+      if (positions.containsValue(destination)) continue;
       final source = positions[marker.start]!;
       positions[marker.start] = destination;
       steps.add((target: marker.start, from: source, to: destination));

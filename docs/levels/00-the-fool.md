@@ -23,11 +23,11 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 | 015 | The Bank Path | Set up alternating Coin and Cup deliveries to one pan using both approach axes. |
 | 016 | The Drawbridge | Clear the Fool to get four canes. One row sweep triggers a column sweep and feeds both inlets. Earn the Fool after the clear. |
 | 017 | The Broken Road | Use the split road and the Fool to feed a Coin pip bell while alternating Coins and Cups at the other bell. |
-| 018 | Across the Channel | Leap gaps on a wide board. Use Cup diamonds selectively so each basin keeps an approach. |
+| 018 | Across the Channel | Leap gaps on a wide board. Choose when to spend a diamond clear while setting up deliveries to the two basins. |
 | 019 | Lamp and Line | Use the Fool to open space between a Wand lamp and Sword cord. Choose which suit benefits from a sweep. |
 | 020 | The Mooring | Alternate Swords and Coins at the bow cord while delivering Sword pips to the stern cord. |
 | 021 | The Landing Light | Follow a lantern between two berths. The guide aims once into each berth. |
-| 022 | Slack Water | Follow a barrel around a four-cell loop. Use water jumps and local clears to prepare the next berth. |
+| 022 | Slack Water | Follow a barrel around a four-cell loop. Use water jumps and local clears to prepare the next berth. A diamond offers another way to rearrange the approach. |
 | 023 | The Landing Table | Alternate Coins and Cups at the pan while filling a Cup barrel that changes berths. |
 | 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes around its four berths and use the Fool to change which routes are open. |
 
@@ -43,6 +43,17 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 ## Validation
 
 Every ranked level has [two clear routes, a recovery after a missed opening move, and a move-limit loss](../../test/marks_replays.dart). The [ranked difficulty checker](../../test/ranked_difficulty_test.dart) also verifies a mid-deal recovery and measures repeated moves, droughts and alternative approaches. The [iPhone replay](../../integration_test/first_deal_test.dart) follows the reference routes through the actual touch input, including the Fool award and moving markers. Simulated clear rates are tracked in the report. Human first-attempt rates are still open.
+
+All 24 ranked boards have a verified mid-deal recovery after skipping an available scoring move. The fastest verified clears for the 22 Normal boards leave 10–19 more moves than the rounded 20% spare target. The [difficulty ledger](../../test/campaign_difficulty_debt.dart) records the gaps against the existing move limits.
+
+The ranked checker verifies these combinations in saved par clears after the guide. Eight-move alternatives pair a diamond with water leaps on 018 and with deliveries to a displaced barrel on 022.
+
+| Levels | Free-play reprise |
+|---|---|
+| 002, 004, 006 | Water leaps, then water with rectangles and switching requests |
+| 010, 012, 014 | Jumping another target, returning to suit requests, then combining a diamond with a water leap |
+| 017–019 | Suit requests with the Fool and canes, then water with a diamond, then a diamond with the Fool and canes |
+| 022–024 | Track a moving target while using a diamond, serving switching requests or firing the Fool and canes |
 
 ### Target jump replays
 

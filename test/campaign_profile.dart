@@ -28,7 +28,7 @@ enum DifficultyCheck {
   drought('longest scoring drought'),
   outcomeSpread('planner spread on this supply'),
   supplySwing('supply effect on pacing'),
-  spareGap('moves between par and 20% spare'),
+  spareGap('moves between fastest verified clear and 20% spare'),
   pacingStep('pacing change from the previous level in its tier'),
   tierGap('pacing below the typical Normal level');
 
@@ -207,6 +207,7 @@ class LevelProfile {
     required this.choiceShare,
     required this.supply,
     this.midgameWitness,
+    this.rankedMechanicUse = const {},
   });
 
   final String id;
@@ -219,7 +220,9 @@ class LevelProfile {
   final List<double> siblingPacing;
   final double choiceShare;
   final String supply;
-  final ({int missedMove, List<String> route})? midgameWitness;
+  final ({int missedMove, String skippedScore, List<String> route})?
+  midgameWitness;
+  final Map<RankedMechanic, double> rankedMechanicUse;
 
   num operator [](DifficultyCheck check) => measures[check]!;
 
@@ -349,6 +352,10 @@ Future<LevelProfile> profileLevel(
           ...fresh,
         ].where((run) => run.clearedWithin(limit)).toList()
         ..sort((a, b) => a.moves.compareTo(b.moves));
+  final fastest = clears.firstOrNull;
+  final playerClears = players
+      .where((run) => run.clearedWithin(limit))
+      .toList();
   final withinLimit = [
     for (final run in everyday)
       _RepeatSummary.of(run, limit, puzzle.guide.length),
@@ -413,8 +420,9 @@ Future<LevelProfile> profileLevel(
           plannerPace[plannerPace.length * 9 ~/ 10] -
           plannerPace[plannerPace.length ~/ 10],
       DifficultyCheck.supplySwing: supplyEffect(siblingPaces),
-      DifficultyCheck.spareGap: (limit - puzzle.par - (limit / 5).round())
-          .abs(),
+      if (puzzle.rankLimit != null && fastest != null)
+        DifficultyCheck.spareGap: (limit - fastest.moves - (limit / 5).round())
+            .abs(),
     },
     clearRates: {
       for (final style in PlayerStyle.values) style: clearRate(runs(style)),
@@ -422,14 +430,27 @@ Future<LevelProfile> profileLevel(
     medians: {
       for (final style in PlayerStyle.values) style: median(runs(style)),
     },
-    fastest: clears.firstOrNull?.route,
+    fastest: fastest?.route,
     siblingPacing: [for (final paces in siblingPaces) _mean(paces)],
     choiceShare: choices.isEmpty
         ? 0
         : choices.where((count) => count > 1).length / choices.length,
     midgameWitness: witness == null
         ? null
-        : (missedMove: witness.misses.single, route: witness.route),
+        : (
+            missedMove: witness.misses.single,
+            skippedScore: witness.missedScores[witness.misses.single]!,
+            route: witness.route,
+          ),
+    rankedMechanicUse: {
+      if (puzzle.rankLimit != null && playerClears.isNotEmpty)
+        for (final mechanic in RankedMechanic.values)
+          mechanic:
+              playerClears
+                  .where((run) => run.freePlayMechanics.contains(mechanic))
+                  .length /
+              playerClears.length,
+    },
     supply: switch (puzzle.refill) {
       RibbonRefill(:final columns) =>
         'ribbons of ${columns.map((column) => column.length).join('/')}',
