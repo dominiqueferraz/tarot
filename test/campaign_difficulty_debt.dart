@@ -20,7 +20,16 @@ const campaignDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   '021': {DifficultyCheck.approaches: 1},
   '022': {DifficultyCheck.approaches: 1},
   '023': {DifficultyCheck.loopShare: 0.691},
-  '024': {DifficultyCheck.approaches: 1},
+  '024': {
+    DifficultyCheck.clears: 0.56667,
+    DifficultyCheck.approaches: 1,
+    DifficultyCheck.drought: 6,
+    DifficultyCheck.outcomeSpread: 0.59091,
+  },
+  '025': {
+    DifficultyCheck.clears: 0.51667,
+    DifficultyCheck.supplySwing: 0.17094,
+  },
 };
 
 const campaignCurveDebt = <String, Map<DifficultyCheck, num>>{};
@@ -57,16 +66,9 @@ const rankedDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   },
   '022': {DifficultyCheck.supplySwing: 0.11907, DifficultyCheck.spareGap: 10},
   '023': {DifficultyCheck.threeStars: 0.68333, DifficultyCheck.spareGap: 3},
-  '024': {
-    DifficultyCheck.clears: 0.95000,
-    DifficultyCheck.backToBack: 0.08211,
-  },
 };
 
 const rankedCurveDebt = <String, Map<DifficultyCheck, num>>{
   '004': {DifficultyCheck.tierGap: 0.41667},
-  '024': {
-    DifficultyCheck.pacingStep: 0.39583,
-    DifficultyCheck.tierGap: 0.02083,
-  },
+  '024': {DifficultyCheck.pacingStep: 0.49242},
 };

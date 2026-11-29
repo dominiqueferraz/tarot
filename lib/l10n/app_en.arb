@@ -9,6 +9,7 @@
   "brokenJettyTitle": "The Broken Jetty",
   "gatedCrossingObjective": "Cut the mooring cord and pay for the crossing.",
   "helpMovingTargets": "Moving markers can wander to a neighboring cell after each move. Aim at the cell they occupy now.",
+  "helpSkiffBerths": "Aim from shore at the boat’s current berth. Once free, it can sail after each move.",
   "guideMovingTarget": "The lantern changes berths after each move.",
   "helpFoolPower": "The Fool matches any suit or rank. Clearing it leaves four canes.",
   "foolPowerPiece": "The Fool",

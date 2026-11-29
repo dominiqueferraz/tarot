@@ -187,17 +187,17 @@ const campaignCalibration = <String, Calibration>{
     lastMoveWin: true,
   ),
   '024': Calibration(
-    10,
+    9,
     17,
     22,
-    Recovery(3, 'D5 D6 D7 E7 E8 E9 F9', finishBy: 17),
+    Recovery(1, 'A3 C3 C5 A5 A3', finishBy: 17),
     lastMoveWin: true,
   ),
   '025': Calibration(
     13,
     17,
     22,
-    Recovery(1, 'F3 G3 G4 F4 F3', finishBy: 17),
+    Recovery(4, 'B5 B6 B7 C7 D7 E7 F7', finishBy: 17),
     lastMoveWin: true,
   ),
 };

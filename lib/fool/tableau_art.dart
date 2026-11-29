@@ -556,7 +556,7 @@ class FarBankPainter extends CustomPainter {
       _fitForeground(canvas, size, 80, 524);
       _fishingPier(canvas, widthScale: .62);
     }
-    final skiff = Offset(266 + berth.dx * 32, 87 + berth.dy * 16);
+    final skiff = Offset(326 + berth.dx * 14, 76 + berth.dy * 4);
     const lamp = Offset(195, 55);
     const fareBox = Offset(240, 79);
     final mooring = cut;
@@ -1902,11 +1902,9 @@ class TableauPainter extends CustomPainter {
     } else {
       _paintFall(canvas, activeTurn, release, caneMotion);
     }
+    canvas.restore();
     if (caneMotion != null) {
-      canvas.restore();
       _paintCaneMotion(canvas, activeTurn!, caneMotion);
-      canvas.save();
-      canvas.clipPath(pieceBounds, doAntiAlias: false);
     }
     for (final entry in puzzle.targets.entries) {
       final center = _fixtureCenter(entry.key);
@@ -1915,6 +1913,10 @@ class TableauPainter extends CustomPainter {
       final gate = marker is MarkerCircuit ? marker.gate : null;
       final waiting = gate != null && progress[gate]! < 1;
       final target = entry.value;
+      canvas.save();
+      if (target.kind != TargetKind.skiff) {
+        canvas.clipPath(pieceBounds, doAntiAlias: false);
+      }
       _paintBoardFixture(
         canvas,
         artwork,
@@ -1929,8 +1931,8 @@ class TableauPainter extends CustomPainter {
             ? progress[gate]
             : null,
       );
+      canvas.restore();
     }
-    canvas.restore();
     final activeLink = link;
     if (activeLink != null) _paintLink(canvas, activeLink);
     if (fadeProgress < 1) {
@@ -2634,33 +2636,60 @@ void _paintSkiffFixture(
   canvas.save();
   canvas.translate(center.dx, center.dy);
   if (onBoard) {
-    canvas.rotate(-math.pi / 10);
-    canvas.scale(1.22, 1.6);
-  }
-  canvas.clipRect(Rect.fromCenter(center: Offset.zero, width: 53, height: 23));
-  artwork.paint(
-    canvas,
-    Art.mooredBoat,
-    origin: const Offset(-48, -7),
-    scale: .66,
-    opacity: waiting ? (onBoard ? .88 : .62) : 1,
-  );
-  if (inner) {
     canvas.drawPath(
       Path()
-        ..moveTo(17, 3)
-        ..lineTo(17, -8)
-        ..lineTo(5, -5)
-        ..lineTo(17, -2),
-      Paint()..color = blue,
+        ..moveTo(-33, 7)
+        ..quadraticBezierTo(-17, 17, 3, 14)
+        ..moveTo(8, 14)
+        ..quadraticBezierTo(23, 12, 32, 5),
+      _pen(_waterline.withValues(alpha: .72), 2.3),
     );
+    canvas.rotate(-math.pi / 9);
   }
+
+  final opacity = waiting ? (onBoard ? .86 : .65) : 1.0;
+  Color finish(Color color) => color.withValues(alpha: opacity);
+  final hull = Path()
+    ..moveTo(-29, -8)
+    ..cubicTo(-12, -17, 17, -16, 35, -5)
+    ..cubicTo(24, 8, 3, 16, -22, 13)
+    ..quadraticBezierTo(-33, 9, -29, -8)
+    ..close();
+  canvas.drawPath(hull, Paint()..color = finish(const Color(0xFFD6A060)));
+  canvas.drawPath(hull, _pen(finish(const Color(0xFF3B2B21)), 3.5));
+
+  final gunwale = Path()
+    ..moveTo(-26, -6)
+    ..cubicTo(-12, -13, 14, -13, 29, -5)
+    ..cubicTo(18, 3, 1, 9, -23, 7)
+    ..quadraticBezierTo(-28, 5, -26, -6)
+    ..close();
+  canvas.drawPath(gunwale, Paint()..color = finish(const Color(0xFF634334)));
+  canvas.drawPath(gunwale, _pen(finish(const Color(0xFFF1C481)), 2));
+
+  final sheer = Path()
+    ..moveTo(-24, 10)
+    ..quadraticBezierTo(4, 15, 26, 3);
+  canvas.drawPath(sheer, _pen(finish(const Color(0xFF855632)), 2.4));
+
+  canvas.save();
+  canvas.clipPath(gunwale);
+  final planks = _pen(finish(const Color(0xFFAD7246)), 1.7);
+  canvas.drawLine(const Offset(-24, 4), const Offset(26, -4), planks);
+  final thwarts = _pen(
+    finish(inner ? const Color(0xFF8DC3BD) : const Color(0xFFEBC18A)),
+    4,
+  );
+  canvas.drawLine(const Offset(-13, -11), const Offset(-12, 7), thwarts);
+  canvas.drawLine(const Offset(8, -11), const Offset(11, 5), thwarts);
   canvas.restore();
-  if (fare > 0) {
+  canvas.restore();
+
+  if (!onBoard && fare > 0) {
     artwork.paint(
       canvas,
       Art.coin,
-      origin: center.translate(1, -5),
+      origin: center.translate(1, -4),
       scale: .32,
     );
   }
@@ -2740,15 +2769,20 @@ void _paintBoardFixture(
     TargetKind.inlet || TargetKind.cord || TargetKind.barrel => 1.72,
     TargetKind.pan => 1.68,
     TargetKind.bell => 1.42,
-    TargetKind.skiff => 1.24,
+    TargetKind.skiff => 1.5,
   };
   final tile = _boardFixtureBounds(center);
-  final marker = RRect.fromRectAndRadius(
-    tile,
-    Radius.circular(artwork.isMinimalist ? 3 : 10),
-  );
-  canvas.drawRRect(marker, Paint()..color = Color.lerp(paper, paleGold, .35)!);
-  canvas.drawRRect(marker, _pen(mutedInk, 2.4));
+  if (target.kind != TargetKind.skiff) {
+    final marker = RRect.fromRectAndRadius(
+      tile,
+      Radius.circular(artwork.isMinimalist ? 3 : 10),
+    );
+    canvas.drawRRect(
+      marker,
+      Paint()..color = Color.lerp(paper, paleGold, .35)!,
+    );
+    canvas.drawRRect(marker, _pen(mutedInk, 2.4));
+  }
   final area = placement?.fixtureBounds;
   final bounds = area == null
       ? tile

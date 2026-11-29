@@ -157,6 +157,74 @@ void main() {
       }
     });
 
+    testWidgets('replays the skiff canals in ${edition.name}', (tester) async {
+      Future<void> replaySkiff(
+        PuzzleDefinition puzzle,
+        List<String> route,
+        String catalog,
+      ) async {
+        final deal = PuzzleDeal(puzzle);
+        final target = deal.markerCells.keys.single;
+        final start = puzzle.size.cellLabel(target);
+        await _openPreview(tester, puzzle);
+        await screenshot(
+          tester,
+          'canal-$catalog-${puzzle.id}-${edition.name}-preview',
+        );
+        await _play(tester);
+        final harness = BoardUiHarness(tester, deal, '${puzzle.id} canal');
+        harness.verify();
+        await screenshot(
+          tester,
+          'canal-$catalog-${puzzle.id}-${edition.name}-opening',
+        );
+        var moved = false;
+        for (final step in route) {
+          await _replayMove(tester, deal, step);
+          final cell = deal.markerCells[target]!;
+          expect(puzzle.isWaterGap(cell), isTrue);
+          if (!moved && cell != target && !deal.won) {
+            moved = true;
+            harness.verify();
+            expect(
+              find.bySemanticsLabel(
+                _english.labelWithDetail(start, _english.roadGap),
+              ),
+              findsOneWidget,
+            );
+            await screenshot(
+              tester,
+              'canal-$catalog-${puzzle.id}-${edition.name}-underway',
+            );
+          }
+        }
+        expect(moved, isTrue);
+        expect(deal.won, isTrue);
+        final path = find.widgetWithText(DialogAction, _english.returnToPath);
+        await tester.ensureVisible(path);
+        await tester.tap(path);
+        await tester.pumpAndSettle();
+        expect(find.byKey(_pathKey), findsOneWidget);
+      }
+
+      final shipped = await _loadCatalog();
+      final ranked = PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/marks.json'),
+      );
+      await launch(tester, shipped, edition, unlockedPuzzle: '025');
+      for (final id in ['024', '025']) {
+        final puzzle = shipped.puzzles.singleWhere((puzzle) => puzzle.id == id);
+        await replaySkiff(puzzle, campaignClears[id]!, 'shipped');
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await launch(tester, ranked, edition, unlockedPuzzle: '024');
+      await replaySkiff(
+        ranked.puzzles.last,
+        marksReplays['024']!.clear.split('/'),
+        'ranked',
+      );
+    });
+
     testWidgets('replays ranked playtest levels in ${edition.name}', (
       tester,
     ) async {

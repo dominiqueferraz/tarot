@@ -95,7 +95,9 @@ From their debut, each delivery acts once on the cards in the eight cells around
 
 ### Moving targets
 
-A moving target takes cards at its current cell, and its power acts there. After refill it wanders to an available orthogonally adjacent cell in its authored area and trades places with the card there. It prefers unvisited cells, then the least recently visited. Authored order settles ties and can guide the opening lesson. Clears, rank-ups and missed deliveries advance it too. It waits if every neighboring berth in its area is occupied by another marker. A gate can keep a marker in its berth and prevent collection until its fixed target is filled. Completing the deal holds each marker where it is.
+A moving target takes cards at its current cell, and its power acts there. After refill it wanders to an available orthogonally adjacent cell in its authored area. Land markers trade places with the card there. It prefers unvisited cells, then the least recently visited. Authored order settles ties and can guide the opening lesson. Clears, rank-ups and missed deliveries advance it too. It waits if every neighboring berth in its area is occupied by another marker. A gate can keep a marker in its berth and prevent collection until its fixed target is filled. Completing the deal holds each marker where it is.
+
+A skiff sails between authored water berths. Aim from shore at the cell it occupies. Empty berths act as ordinary water. The canal stays clear of cards and blocks rectangle and diamond outlines.
 
 ## Trumps
 

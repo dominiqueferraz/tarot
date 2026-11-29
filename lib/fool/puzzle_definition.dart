@@ -431,19 +431,24 @@ final class MarkerCircuit extends MovingMarker {
         : null;
     final prerequisite = targets[gate];
     final marker = targets[start];
+    final onWater = marker?.kind == TargetKind.skiff;
     if (marker == null ||
         marker.fading != 0 ||
         (gate != null && (prerequisite == null || prerequisite.fading != 0)) ||
         gate == start ||
         cells.length < 2 ||
         cells.toSet().length != cells.length ||
-        cells
-            .skip(1)
-            .any(
-              (cell) =>
-                  symbols[cell] != 'L' &&
-                  !Suit.values.any((suit) => suit.symbol == symbols[cell]),
-            )) {
+        (onWater
+            ? cells.any((cell) => symbols[cell] != '.')
+            : cells
+                  .skip(1)
+                  .any(
+                    (cell) =>
+                        symbols[cell] != 'L' &&
+                        !Suit.values.any(
+                          (suit) => suit.symbol == symbols[cell],
+                        ),
+                  ))) {
       throw const FormatException(
         'A circuit needs a target and a closed route or a pair of berths.',
       );
@@ -557,15 +562,24 @@ class PuzzleDefinition {
     final targets = <int, PuzzleTarget>{};
     for (final entry in entries) {
       final cell = size.parseCell(_field<String>(entry, 'cell'));
-      if (symbols[cell] != 'L' || targets.containsKey(cell)) {
-        throw const FormatException('Each L needs exactly one target.');
-      }
       final label = _named(
         TargetLabel.values,
         _field<String>(entry, 'label'),
         (value) => value.name,
         'target label',
       );
+      final kind = entry.containsKey('kind')
+          ? _named(
+              TargetKind.values,
+              _field<String>(entry, 'kind'),
+              (value) => value.name,
+              'target kind',
+            )
+          : label.defaultKind;
+      if (symbols[cell] != (kind == TargetKind.skiff ? '.' : 'L') ||
+          targets.containsKey(cell)) {
+        throw const FormatException('Targets need distinct placements.');
+      }
       final requirements = <Suit, int>{};
       if (entry.containsKey('requirements')) {
         final requiredValues = _field<Map<String, Object?>>(
@@ -624,14 +638,7 @@ class PuzzleDefinition {
         ),
         _boundedInt(entry['fade'] ?? 0, 0, 999, 'target.fade'),
         label,
-        entry.containsKey('kind')
-            ? _named(
-                TargetKind.values,
-                _field<String>(entry, 'kind'),
-                (value) => value.name,
-                'target kind',
-              )
-            : label.defaultKind,
+        kind,
         aimDirection: entry.containsKey('aimDirection')
             ? _named<BoardDirection>(
                 BoardDirection.values,
@@ -645,10 +652,10 @@ class PuzzleDefinition {
       );
     }
     if (targets.isEmpty ||
-        symbols.where((value) => value == 'L').length != targets.length) {
-      throw const FormatException(
-        'The board needs at least one target and one L per target.',
-      );
+        symbols.indexed.any(
+          (entry) => entry.$2 == 'L' && !targets.containsKey(entry.$1),
+        )) {
+      throw const FormatException('The board needs a target for each L.');
     }
     final fillTogether =
         data.containsKey('fillTogether') && _field<bool>(data, 'fillTogether');
@@ -767,7 +774,12 @@ class PuzzleDefinition {
         ),
     ];
     final movingMarkers = {for (final marker in markers) marker.start: marker};
-    if (movingMarkers.length != markers.length ||
+    if (targets.entries.any(
+          (entry) =>
+              entry.value.kind == TargetKind.skiff &&
+              movingMarkers[entry.key] is! MarkerCircuit,
+        ) ||
+        movingMarkers.length != markers.length ||
         movingMarkers.keys.any(
           (start) => targets[start]!.isExact || targets[start]!.switchesSuit,
         ) ||

@@ -29,7 +29,7 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 | 021 | The Landing Light | Follow a lantern as it wanders. The guide aims into its first two berths. |
 | 022 | Slack Water | Follow a wandering barrel. Use water jumps and local clears to prepare the next berth. A diamond offers another way to rearrange the approach. |
 | 023 | The Landing Table | Alternate Coins and Cups at the pan while filling a Cup barrel that changes berths. |
-| 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes around its berths and use the Fool to change which routes are open. |
+| 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes on both banks of its winding canal and use the Fool to change which routes are open. |
 
 ## Tutorial and progression
 
@@ -75,7 +75,7 @@ The Normal boards use the rebalanced pip goals, suit requests, move limits, par 
 | 021 | 7 | 15 | 16 | 18 | 27 · 9/50 |
 | 022 | 10 | 17 | 18 | 21 | 26 · 0/50 |
 | 023 | 3 | 20 | 20 | 19 | 24 · 0/10 · 0/40 |
-| 024 | — | 10 | 12 | 10 | 16 · 0/50 · 0/30 |
+| 024 | — | 12 | 15 | 22 | 22 · 0/40 · 21/30 |
 
 ### Free-play reprises
 
@@ -88,11 +88,22 @@ The checker verifies these combinations in saved par clears after the guide. The
 | 017–019 | Suit requests with the Fool and canes, then water with a diamond, then a diamond with the Fool and canes |
 | 022–024 | Track a moving target while using a diamond, serving switching requests or firing the Fool and canes |
 
+### Skiff canal replays
+
+Far Bank has six berths on a canal that bends from the upper right to the lower left. The Traveller uses four berths in a smaller canal. The banks give the player different Coin approaches as the skiff moves.
+
+| Catalog and level | Reference clear | Alternate and recovery | Final-move clear and loss | Winning progress |
+|---|---:|---|---:|---|
+| Shipped 024 | 11 | 11 after an opening setup | 22 | 28 Coin pips |
+| Shipped 025 | 16 with Link | 17 without Link, 17 after a mid-deal miss | 22 | 16 Coin, 41 Wand and 48 Sword pips |
+
+The saved runs cover aiming into a moving berth and preparing a later one. The iPhone 17e simulator on iOS 27.0 replayed the reference clears and returned to the path in Scenic, Minimal and Abstract. Ranked Far Bank keeps the cord prerequisite. Its reference uses the Fool and canes, its alternate leaves the Fool on board, and its recovery clears on the final move. It has a 40-pip fare and a 22-move limit. Simulated clear rates are 52–57% in the shipped deals and 60% in ranked Far Bank. [Shipped routes](../../test/campaign_replays.dart) · [Ranked routes](../../test/marks_replays.dart) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+
 ### Cane sweeps
 
-In 016, the guided row-five sweep feeds two Cup pips to the landing basin at D5 and launches a perpendicular sweep in column E. Both inlets need 30 pips. The [sweep rule](../mechanics.md#the-fool-and-canes) also applies to the roaming skiff in 024, which needs 50 Coin pips. The skiff level’s clear rate and share of consecutive repeats remain above their Hard targets. [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+In 016, the guided row-five sweep feeds two Cup pips to the landing basin at D5 and launches a perpendicular sweep in column E. Both inlets need 30 pips. A sweep also feeds the roaming skiff in 024 when it crosses the skiff’s current berth. [Sweep rule](../mechanics.md#the-fool-and-canes)
 
-The references for 016–024 replayed through touch input on an iPhone 18 Pro simulator with iOS 27.0 in Scenic, Minimal and Abstract. The replay checked preview gains, marker progress, the Fool award and return to the path.
+The references for 016–023 replayed through touch input on an iPhone 18 Pro simulator with iOS 27.0 in Scenic, Minimal and Abstract. The replay checked preview gains, marker progress, the Fool award and return to the path.
 
 ### Debut refills
 

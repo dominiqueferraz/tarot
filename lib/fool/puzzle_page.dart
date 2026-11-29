@@ -616,7 +616,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   void _markCell(int cell) {
-    if (!_acceptsInput || _activePointer != null) return;
+    if (!_acceptsInput ||
+        _activePointer != null ||
+        _puzzle.masked.contains(cell) &&
+            (_path.isEmpty || !_deal.aimableMarkerCells().containsKey(cell))) {
+      return;
+    }
     _rejectTimer?.cancel();
     setState(() {
       if (_rejected) _clearGesture();
@@ -665,7 +670,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _keyboardCell =
             current == null ||
                 neighbour == null ||
-                _puzzle.masked.contains(neighbour)
+                _puzzle.masked.contains(neighbour) &&
+                    !_deal.aimableMarkerCells().containsKey(neighbour)
             ? cell
             : neighbour;
       });
@@ -1475,6 +1481,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   pitch: pitch,
                   placement: placement,
                   abstractStyle: widget.artwork.isMinimalist,
+                  onWater: _puzzle.isWaterGap(cell),
                 ),
               ),
             ],
@@ -1516,7 +1523,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
           : strings.labelWithDetail(strings.board, strings.gestureGuide),
       child: Stack(
         children: List.generate(_size.cellCount, (cell) {
-          final blocked = _puzzle.masked.contains(cell);
+          final occupied = (turn?.markersBefore ?? _deal.markerCells)
+              .containsValue(cell);
+          final blocked = _puzzle.masked.contains(cell) && !occupied;
           final suit = board[cell];
           final value = values[cell] ?? 1;
           final piece = switch (powers[cell]) {
@@ -1542,7 +1551,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     : piece ?? _targetLabel(strings, cell),
               ),
               selected: blocked ? null : _path.contains(cell),
-              onTap: _acceptsInput && !blocked ? () => _markCell(cell) : null,
+              onTap:
+                  _acceptsInput &&
+                      !blocked &&
+                      (!_puzzle.isWaterGap(cell) ||
+                          _deal.aimableMarkerCells().containsKey(cell))
+                  ? () => _markCell(cell)
+                  : null,
               customSemanticsActions: blocked || _path.isEmpty
                   ? null
                   : {

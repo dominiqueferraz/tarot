@@ -365,29 +365,29 @@
       "id": "024",
       "scene": "farBank",
       "textKey": "farBank",
-      "board": ["COOWWSC", "SOSCCOO", "WWSOOOS", "OOOOLCC", "SO.OOCO", "WW.OSCC", "OWWOOSW", "WWOOOCW", "OWWCOOC"],
-      "target": {"cell": "E4", "suit": "O", "quota": 40, "label": "skiffFare"},
+      "board": ["COOWWS.", "SOSCC..", "WWSO..O", "OOO..OO", "SOO..CO", "WWO..CC", "OW..OSW", "W..OOCW", "..WCOOC"],
+      "target": {"cell": "E4", "suit": "O", "quota": 28, "label": "skiffFare"},
       "moves": 22,
       "difficulty": "hard",
       "par": 17,
-      "refill": {"type": "ribbons", "seed": 0, "columns": ["OWW", "OSOW", "OOWC", "OSC", "OWSO", "COW", "OCSW"]},
-      "markerCircuit": {"cells": "E4 E5 F5 F4"}
+      "refill": {"type": "ribbons", "seed": 0, "columns": ["OOW", "OSOOW", "OOOWC", "OSC", "OOWSO", "COOW", "OOCSW"]},
+      "markerCircuit": {"cells": "E4 E5 E6 D6 D5 D4"}
     },
     {
       "id": "025",
       "scene": "farBank",
       "textKey": "theTraveller",
-      "board": ["OOOOLCS", "OS.OOCW", "CCSLWWW", "CSSWOOS", "SSSSSSW", "LWSCWWW", "WSSOOWS"],
+      "board": ["OOO..OO", "OOO..OO", "CWWW.WW", "WWLW..S", "SSWWS..", "LSSWWWW", "WSSOOWS"],
       "targets": [
         {"cell": "A6", "suit": "S", "quota": 48, "label": "mooringCord"},
-        {"cell": "D3", "suit": "W", "quota": 41, "label": "harbourLamp"},
-        {"cell": "E1", "suit": "O", "quota": 27, "label": "skiffFare"}
+        {"cell": "C4", "suit": "W", "quota": 41, "label": "harbourLamp"},
+        {"cell": "D1", "suit": "O", "quota": 16, "label": "skiffFare"}
       ],
       "moves": 22,
       "difficulty": "hard",
       "par": 17,
-      "refill": {"type": "ribbons", "seed": 0, "columns": ["SSOSSO", "WSSWSW", "SSOWSWO", "OOOSSO", "OOOWWO", "OCOWWO", "WSWOSWO"]},
-      "markerCircuit": {"cells": "E1 E2 F2 F1"},
+      "refill": {"type": "ribbons", "seed": 0, "columns": ["SSOSSOO", "WSSOWSWO", "OSOWSWOWO", "WWOWSOW", "OWOWWWO", "OCOOWOO", "OSWOOSWOO"]},
+      "markerCircuit": {"cells": "D1 D2 E2 E1"},
       "link": "dealt"
     }
   ]

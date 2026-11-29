@@ -688,14 +688,13 @@ void main() {
           .singleWhere((level) => level.id == '024');
       final index = puzzle.size.parseCell;
       final skiff = index('E4');
-      final berth = index('F4');
-      final cane = index('F3');
+      final berth = index('D6');
+      final cane = index('D3');
       final opening = puzzle.opening.toList()..[cane] = null;
-      final moved = opening.toList()
-        ..[skiff] = opening[berth]
-        ..[berth] = null;
+      expect(puzzle.isWaterGap(skiff), isTrue);
+      expect(puzzle.isWaterGap(berth), isTrue);
       final checker = StrokeChecker(puzzle);
-      final path = _path(puzzle, 'F2 F3');
+      final path = _path(puzzle, 'D2 D3');
       final powers = {cane: BoardPower.cane};
       final progress = {index('B3'): 30};
       expect(
@@ -712,7 +711,7 @@ void main() {
         isEmpty,
       );
       final hit = checker.inspect(
-        moved,
+        opening,
         path,
         powers: powers,
         progress: progress,
@@ -721,7 +720,7 @@ void main() {
       )!;
       expect(hit.caneGains, {skiff: 1});
       expect(hit.caneSources, {
-        skiff: {index('F9')},
+        skiff: {index('D8')},
       });
     });
 
@@ -857,7 +856,7 @@ void main() {
       final deal = PuzzleDeal(puzzle);
       final skiff = puzzle.size.parseCell('E4');
       final cord = puzzle.size.parseCell('B3');
-      expect(deal.inspect(_path(puzzle, 'C4 D4 E4')), isNull);
+      expect(deal.inspect(_path(puzzle, 'G4 F4 E4')), isNull);
       final route = marksReplays[puzzle.id]!.clear.split('/');
       var opened = false;
       for (final step in route) {

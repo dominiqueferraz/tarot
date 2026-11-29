@@ -237,7 +237,6 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         if (_limit != null) ...[
           strings.helpDeliverBody,
           strings.helpJumpBody,
-          if (_puzzle.movingMarkers.isNotEmpty) strings.helpMovingTargets,
           if (_knows(HelpMechanic.exactAim)) strings.helpSuitRequestBody,
           if (_puzzle.markerPowers) ...[
             strings.guideKindle,
@@ -249,7 +248,14 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
           strings.helpExactAim
         else
           strings.helpAimBody(suit),
-        if (_puzzle.movingMarkers.length > 1) strings.helpSharedBerthBody,
+        if (_puzzle.movingMarkers.length > 1)
+          strings.helpSharedBerthBody
+        else if (_puzzle.targets.values.any(
+          (target) => target.kind == TargetKind.skiff,
+        ))
+          strings.helpSkiffBerths
+        else if (_limit != null && _puzzle.movingMarkers.isNotEmpty)
+          strings.helpMovingTargets,
         if (_knows(HelpMechanic.directional) && target.aimDirection != null)
           strings.helpDirectionBody,
         if (_knows(HelpMechanic.fading) &&

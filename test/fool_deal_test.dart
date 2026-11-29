@@ -517,6 +517,45 @@ void main() {
     expect(deal.linkAvailable, isTrue);
   });
 
+  test('a skiff moves through water that stays empty after refill', () {
+    final puzzle = _puzzle(
+      ['OOOOO', 'OO..O', 'OO..O', 'OOOOO'],
+      [_target('C2', 'O', 'skiffFare')],
+      markerCircuit: {'cells': 'C2 C3 D3 D2'},
+    );
+    final deal = PuzzleDeal(puzzle);
+    final circuit = puzzle.movingMarkers.values.single as MarkerCircuit;
+    List<int> route(String path) => cells(path, size: puzzle.size);
+
+    expect(circuit.cells, everyElement(puzzle.isWaterGap));
+    expect(deal.inspect(route('A3 B3'))?.gains, isEmpty);
+    expect(deal.inspect(route('A2 D2 D4 A4 A2')), isNull);
+    final enclosing = deal.inspect(route('A1 E1 E4 A4 A1'))!;
+    expect(enclosing.isRectangle, isTrue);
+    expect(enclosing.gains, isEmpty);
+    expect(enclosing.cleared, isNot(contains(circuit.start)));
+    final delivery = deal.play(route('A2 B2'))!;
+    expect(delivery.stroke.gains, {circuit.start: 2});
+    expect(delivery.markerSwaps.single.to, puzzle.size.parseCell('C3'));
+    expect(deal.inspect(route('A2 B2'))?.gains ?? {}, isEmpty);
+    for (final cell in circuit.cells) {
+      expect(deal.board[cell], isNull);
+      expect(deal.values[cell], isNull);
+      expect(deal.powers[cell], isNull);
+    }
+  });
+
+  test('a skiff circuit rejects a route with a land berth', () {
+    expect(
+      () => _puzzle(
+        ['OOOO', 'OO.O', 'OO..', 'OOOO'],
+        [_target('C2', 'O', 'skiffFare')],
+        markerCircuit: {'cells': 'C2 C3 D3 D2'},
+      ),
+      throwsFormatException,
+    );
+  });
+
   test('water blocks the outline and the trace but can sit inside a shape', () {
     final puzzle = _puzzle(
       ['WWWWW', 'WW.WW', 'WWLWW', 'WWWWW'],

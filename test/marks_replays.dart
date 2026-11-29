@@ -650,22 +650,27 @@ const marksReplays =
       ),
       '024': (
         clear:
-            'D3 C3 B3/C1 B1 B2 B3/C1 B1 B2 B3/A3 G3 G9 A9 A3/D1 E1 E3 D3 C3 B3/'
-            'C4 D4 D2 D1 E1 E4 E5/A1 E1 E9 A9 A1/C8 C9 D9 F9 F8 F7 F6/'
-            'D1 A1 A3 A4 A5 E5 F5/G4 G6 G7 G9 F9 F8 F4',
+            'D3 C3 B3/B1 B2 B3/C1 B1 B2 B3/A1 C1 C6 A6 A1/A6 B6 B5 B3/'
+            'B5 C5 C3 C1 B1 B2 B3/A1 A2 A4 B4 B5 C5 E5/B4 A4 A8 D8 E8 E7 E6/'
+            'F6 F8 E8 D8 D9 G9/A8 A7 A6 A5 C5 D5/G7 F7 F9 E9 D9 D8 D4/'
+            'G5 G4 F4 E4',
         alternate:
-            'D3 C3 B3/C1 B1 B2 B3/C1 B1 B2 B3/B1 F1 F8 B8 B1/'
-            'C8 C7 D7 D6 B6 B5 B3/C4 C2 F2 G2 G5 F5 E5/A1 G1 G4 A4 A1/'
-            'A1 A2 D2 E2 F2 F4 F6/D6 D5 D4 D1 F1 F2 F5/E9 F9 F7 F4/'
-            'C1 D1 E1 E3 E4/F1 E1 E2 E5',
+            'D3 C3 B3/C1 B1 B2 B3/C1 B1 B2 B3/F7 G7 G9 F9 F7/F4 G4 G3 C3 B3/'
+            'A1 C1 C5 A5 A1/A2 A1 B1 B2 B3/F4 F7 G7 G8 E8 E7 E5/'
+            'B5 B4 B1 C1 E1 E2 E6/F7 G7 G8 F8 F7/F4 G4 G5 F5 D5/'
+            'A1 B1 B5 A5 A1/G4 G5 F5 F1 E1 E2/F1 E1 E2 E5/F1 E1 E2 E6',
         recover:
-            'A1 F1 F3 A3 A1/A1 B1 B2 F2 F3 C3 B3/A3 A1 B1 B2 B3/A1 G1 G8 A8 A1/'
-            'D1 C1 C2 D2 D3 C3 B3/E6 B6 A6 A5 B5 D5 E5/G8 F8 B8 B9 E9 E7 E6/'
-            'A4 A1 D1 D2 F2 F4 F6/A8 A6 A5 B5 F5/D2 F2 F3 F4',
+            'RANK B7 B6/D3 C3 B3/D1 C1 B1 B2 B3/B5 C5 C4 F4 G4/C5 B5 B4 B3/'
+            'B6 C6 C5 C3 G3 G4/C5 B5 B4 B3/F9 E9 E8 D8 A8 A7/'
+            'A1 B1 B4 C4 G4 G5/B7 A7 A4 A1 B1 B2 B3/D1 E1 E2 E5/E1 E2 E6/'
+            'A3 C3 C6 A6 A3/A1 C1 C6 A6 A1/C5 C6 B6 B5 B4 C4 D4/B2 B4 C4 E4/'
+            'A1 C1 C3 A3 A1/C5 C3 A3 A6 C6 E6/A1 B1 B6 A6 A1/A7 A6 A5 B5 D5/'
+            'A6 B6 B7 A7 A6/B5 A5 A4 B4 E4',
         loss:
-            'B2 G2 G9 B9 B2/A1 F1 F8 A8 A1/A2 G2 G8 A8 A2/A1 F1 F8 A8 A1/'
-            'A4 G4 G9 A9 A4/B1 F1 F9 B9 B1/A1 F1 F7 A7 A1/A2 G2 G9 A9 A2/'
-            'A1 F1 F9 A9 A1/A3 G3 G8 A8 A3/A1 F1 F9 A9 A1/A1 G1 G9 A9 A1/'
-            'A1 F1 F7 A7 A1/A2 G2 G9 A9 A2/A2 F2 F9 A9 A2/B1 G1 G8 B8 B1',
+            'B1 B2 B3/D3 C3 B3/E7 E8 D8 A8 A7/F5 F6 C6 C5/A4 B4 B7 A7 A4/'
+            'C6 C5 B5 B4 B3/E7 E8/E1 D1 D2 C2 A2/G4 F4 F6/G4 F4 F6 F7/'
+            'B2 C2 C5/F6 F7 F9 E9/A2 A3 A7 A8/F8 E8 E7 A7 A8/E1 F1 F4 C4/'
+            'F5 F6 F7 F8/G3 G4 F4 F6/F7 E7 E8/C4 C2 B2 B6 B7/A1 C1 C6 A6 A1/'
+            'B7 B5 B3/C6 C5 C4 F4',
       ),
     };
