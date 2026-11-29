@@ -19,6 +19,8 @@ typedef Piece = ({Suit suit, int rank});
 
 enum BoardPower { fool, cane }
 
+enum RefillShape { square, diamond }
+
 enum PuzzleScene {
   ridge,
   quay,
@@ -234,6 +236,14 @@ sealed class Refill {
         diamonds: data['diamonds'] == null
             ? null
             : _boundedInt(data['diamonds'], 0, 99, 'diamonds'),
+        shapePractice: data['shapePractice'] == null
+            ? null
+            : _named<RefillShape>(
+                RefillShape.values,
+                _field<String>(data, 'shapePractice'),
+                (shape) => shape.name,
+                'refill practice shape',
+              ),
       ),
       final type => throw FormatException('Unknown refill type: $type.'),
     };
@@ -246,7 +256,13 @@ class RibbonRefill extends Refill {
 }
 
 class GuidedRefill extends Refill {
-  GuidedRefill(super.seed, this.supply, {this.ranks, this.diamonds}) {
+  GuidedRefill(
+    super.seed,
+    this.supply, {
+    this.ranks,
+    this.diamonds,
+    this.shapePractice,
+  }) {
     if (supply.isEmpty) {
       throw const FormatException('Guided refill needs suit weights.');
     }
@@ -254,6 +270,7 @@ class GuidedRefill extends Refill {
   final List<Suit> supply;
   final List<int>? ranks;
   final int? diamonds;
+  final RefillShape? shapePractice;
 }
 
 class PuzzleRules {
@@ -768,6 +785,19 @@ class PuzzleDefinition {
         'Moving markers need separate starts, fixed gates and free play.',
       );
     }
+    final refill = Refill._read(
+      _field<Map<String, Object?>>(data, 'refill'),
+      size.columns,
+    );
+    if (refill case GuidedRefill(:final shapePractice, :final diamonds)
+        when shapePractice != null &&
+            (rankLimit == null ||
+                shapePractice == RefillShape.diamond &&
+                    (!allowsDiamonds || diamonds != null))) {
+      throw const FormatException(
+        'Refill shape practice requires an enabled ranked shape.',
+      );
+    }
     return PuzzleDefinition._(
       id: id,
       scene: _named(PuzzleScene.values, scene, (value) => value.name, 'scene'),
@@ -803,10 +833,7 @@ class PuzzleDefinition {
         'difficulty',
       ),
       par: _boundedInt(data['par'], 1, moveLimit, 'par'),
-      refill: Refill._read(
-        _field<Map<String, Object?>>(data, 'refill'),
-        size.columns,
-      ),
+      refill: refill,
       guide: guide,
       linkHand: linkHand,
       allowsDiamonds: allowsDiamonds,

@@ -514,6 +514,8 @@ void main() {
         final refill = Map<String, Object?>.of(
           level['refill']! as Map<String, Object?>,
         );
+        refill.remove('shapePractice');
+        if (limited) refill['diamonds'] = 0;
         if (!limited) refill.remove('diamonds');
         final puzzle = PuzzleCatalog.parse(
           jsonEncode({
@@ -798,6 +800,69 @@ void main() {
 
   group('playtest catalog', () {
     final catalog = PuzzleCatalog.parse(File(_catalogPath).readAsStringSync());
+
+    for (final (id, shape) in [
+      ('001', RefillShape.square),
+      ('011', RefillShape.diamond),
+    ]) {
+      test(
+        '$id offers a new ${shape.name} on about half of eligible refills',
+        () {
+          final data = jsonDecode(File(_catalogPath).readAsStringSync()) as Map;
+          final level = (data['puzzles'] as List).singleWhere(
+            (p) => p['id'] == id,
+          ) as Map;
+          expect((level['refill'] as Map)['shapePractice'], shape.name);
+          final catalogData = {
+            ...data,
+            'puzzles': [level],
+          };
+          if (shape == RefillShape.square) catalogData.remove('diamondFrom');
+
+          const samples = 128;
+          var formed = 0;
+          for (var seed = 0; seed < samples; seed++) {
+            final puzzle = PuzzleCatalog.parse(
+              jsonEncode({
+                ...catalogData,
+                'puzzles': [
+                  {
+                    ...level,
+                    'refill': {...(level['refill'] as Map), 'seed': seed},
+                  },
+                ],
+              }),
+            ).puzzles.single;
+            final checker = StrokeChecker(puzzle);
+            final deal = PuzzleDeal(puzzle);
+            for (final lesson in puzzle.guide) {
+              expect(deal.play(lesson.path), isNotNull);
+            }
+            final strokes = [
+              for (final corners in checker.rectangleOutlines())
+                ?deal.inspect([...corners, corners.first]),
+            ]..sort((a, b) => b.cleared.length.compareTo(a.cleared.length));
+            final turn = deal.play(strokes.first.path)!;
+            final arrivals = {
+              for (final fall in turn.falls)
+                if (fall.fromRow < 0)
+                  puzzle.size.cellAt(fall.column, fall.toRow),
+            };
+            final outlines = shape == RefillShape.square
+                ? checker.rectangleOutlines().where(checker.isSquare)
+                : checker.diamondOutlines();
+            if (outlines.any(
+              (corners) =>
+                  corners.any(arrivals.contains) &&
+                  deal.inspect([...corners, corners.first]) != null,
+            )) {
+              formed++;
+            }
+          }
+          expect(formed / samples, closeTo(.5, .1));
+        },
+      );
+    }
 
     late final Future<Map<String, List<String>?>> clears =
         Future.wait([

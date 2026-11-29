@@ -42,11 +42,42 @@ The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 0
 
 ## Validation
 
-Every ranked level has [two clear routes, a recovery after a missed opening move, and a move-limit loss](../../test/marks_replays.dart). The [ranked difficulty checker](../../test/ranked_difficulty_test.dart) also verifies a mid-deal recovery and measures repeated moves, droughts and alternative approaches. The [iPhone replay](../../integration_test/first_deal_test.dart) follows the reference routes through the actual touch input, including the Fool award and moving markers. Simulated clear rates are tracked in the report. Human first-attempt rates are still open.
+The ranked campaign saves two par clears, a recovery after a missed opening move and a loss at the move limit for each deal. The checker also verifies that a player can recover after skipping an available scoring move later in the deal. The app replay follows the reference clears through touch input, including the Fool award and moving targets. First-attempt difficulty still needs player evidence. [Saved routes](../../test/marks_replays.dart) · [Ranked checker](../../test/ranked_difficulty_test.dart) · [App replay](../../integration_test/first_deal_test.dart)
 
-All 24 ranked boards have a verified mid-deal recovery after skipping an available scoring move. The fastest verified clears for the 22 Normal boards leave 10–19 more moves than the rounded 20% spare target. The [difficulty ledger](../../test/campaign_difficulty_debt.dart) records the gaps against the existing move limits.
+All 24 ranked reference clears replayed on the iPhone Air simulator with iOS 27.0 in Scenic, Minimal and Abstract. Android device coverage remains open.
 
-The ranked checker verifies these combinations in saved par clears after the guide. Eight-move alternatives pair a diamond with water leaps on 018 and with deliveries to a displaced barrel on 022.
+### Ranked Normal rebalance
+
+The Normal boards use revised pip goals or suit-request lengths, move limits, par and supply. Some openings also use lower ranks. The early guides and all scheduled introductions stay on their original levels. Move slack below counts moves beyond the rounded 20% spare target on the fastest verified clear. Both saved clears meet par. The recovery meets all targets after a non-scoring first free-play move. The last column gives the recorded loss at the limit, with target progress in catalog order. [Ranked catalog](../../assets/puzzles/marks.json) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+
+| Level | Extra slack before → after | Reference | Alternate | Recovery | Loss moves and progress |
+|---|---:|---:|---:|---:|---|
+| 001 | 10 → 4 | 15 | 16 | 15 | 24 · 4/50 |
+| 002 | 12 → 8 | 13 | 12 | 11 | 24 · 2/50 |
+| 003 | 15 → 8 | 11 | 16 | 13 | 24 · 0/45 |
+| 005 | 14 → 7 | 12 | 12 | 13 | 24 · 0/50 |
+| 006 | 14 → 1 | 18 | 19 | 20 | 24 · 2/9 · 0/9 |
+| 007 | 19 → 5 | 16 | 17 | 17 | 25 · 0/50 · 0/50 |
+| 008 | 18 → 5 | 16 | 17 | 16 | 25 · 0/50 · 0/50 |
+| 009 | 18 → 4 | 17 | 18 | 16 | 25 · 0/50 · 0/50 |
+| 010 | 13 → 6 | 16 | 16 | 18 | 27 · 0/40 · 0/40 · 0/40 |
+| 011 | 16 → 5 | 15 | 17 | 17 | 25 · 0/50 · 0/50 |
+| 012 | 13 → 4 | 15 | 16 | 16 | 24 · 0/13 |
+| 013 | 12 → 6 | 16 | 17 | 15 | 26 · 0/45 · 0/45 |
+| 014 | 12 → 7 | 14 | 17 | 17 | 25 · 0/50 · 0/50 |
+| 015 | 15 → 4 | 18 | 18 | 19 | 26 · 0/15 |
+| 016 | 13 → 7 | 17 | 17 | 16 | 27 · 11/50 · 7/50 |
+| 017 | 19 → 5 | 15 | 18 | 16 | 25 · 0/40 · 0/10 |
+| 018 | 16 → 5 | 16 | 16 | 18 | 26 · 0/45 · 0/45 |
+| 019 | 18 → 6 | 16 | 18 | 15 | 25 · 0/50 · 0/50 |
+| 020 | 17 → 4 | 17 | 20 | 19 | 26 · 0/12 · 0/45 |
+| 021 | 14 → 8 | 14 | 17 | 17 | 27 · 9/50 |
+| 022 | 13 → 10 | 11 | 12 | 11 | 26 · 0/50 |
+| 023 | 16 → 3 | 16 | 17 | 18 | 24 · 0/10 · 0/40 |
+
+### Free-play reprises
+
+The checker verifies these combinations in saved par clears after the guide. The 017 and 019 references fire the Fool and sweep with canes. Each has an alternate clear that leaves the Fool on the board. [Saved routes](../../test/marks_replays.dart)
 
 | Levels | Free-play reprise |
 |---|---|
@@ -55,33 +86,9 @@ The ranked checker verifies these combinations in saved par clears after the gui
 | 017–019 | Suit requests with the Fool and canes, then water with a diamond, then a diamond with the Fool and canes |
 | 022–024 | Track a moving target while using a diamond, serving switching requests or firing the Fool and canes |
 
-### Target jump replays
+### Debut refills
 
-The [saved routes](../../test/marks_replays.dart) for 009 and 010 were updated after the new jumps changed their refills. Every clear in the table meets par. Each loss runs to the 30-move limit with all objectives at zero.
-
-| Level | Reference clear | Alternate clear | Recovery | Winning progress |
-|---|---:|---:|---:|---|
-| 009 | 8 moves | 8 moves | 9 moves | 25 pips at each target |
-| 010 | 14 moves | 20 moves | 12 moves | 25 pips at each target |
-
-The 010 reference opens with a rectangle from A2 to E6. The next trace runs from C2 through C4 to C5, jumping the Wand lamp at C3 and delivering four pips to the Coin pan. The [difficulty ledger](../../test/campaign_difficulty_debt.dart) records the resulting campaign shifts. In the 010 probes, three-star clears rose from 68.3% to 91.7% and the typical clear dropped from 20 to 16 moves.
-
-### Suit request replays
-
-The ranked [saved routes](../../test/marks_replays.dart) cover the six levels with switching requests. Each recovery opens free play with a non-scoring stroke. Each loss reaches the move limit without scoring in free play. Level 006 makes two guided deliveries before free play.
-
-| Level | Reference clear | Alternate clear | Recovery | Loss limit | Winning progress |
-|---|---:|---:|---:|---:|---|
-| 006 | 10 | 10 | 11 | 30 | Five deliveries at each pan |
-| 012 | 6 | 6 | 6 | 24 | Five deliveries at the bell |
-| 015 | 6 | 6 | 7 | 26 | Five deliveries at the pan |
-| 017 | 6 | 8 | 6 | 30 | Three deliveries at the far bell and 25 Coin pips at the near bell |
-| 020 | 7 | 8 | 8 | 30 | Four deliveries at the bow cord and 30 Sword pips at the stern cord |
-| 023 | 9 | 10 | 8 | 30 | Four deliveries at the pan and 30 Cup pips at the barrel |
-
-The 017 reference fires the Fool and uses a cane sweep. The alternate clears with direct deliveries while leaving the Fool on the board. The iPhone 17e simulator on iOS 27.0 replayed all six references in Scenic, Minimal and Abstract. Widget tests checked the 006 suit switch in English, Brazilian Portuguese and Spanish across all three themes. Android coverage remains open.
-
-The ranked probes found a mid-deal recovery on each changed level. Median clears for steady and planning play used 7–12 moves, and 98.3–100% of simulated attempts earned three stars. Level 006’s median fell from 14 to 11 moves, and the pacing gap from 006 to 007 returned to the target band. [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+A fixed free-play stroke after each guide was replayed across 128 refill seeds on each debut board. New squares formed on 64 of 128 refills on 001. New diamonds formed on 64 of 128 refills on 011. The sample counts shapes completed by a newly dealt card. [Shape practice rules](../mechanics.md#gravity-and-supply) · [Refill checks](../../test/marks_test.dart)
 
 ## Shipped calibration record
 

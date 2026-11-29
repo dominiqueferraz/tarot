@@ -1888,8 +1888,20 @@ void main() {
           .widget<Text>(find.byKey(Key('target-value-$cell')))
           .data!
           .replaceFirst('\n', '/');
-      expect(progress('C3'), english.targetProgress(0, 25));
-      expect(progress('C5'), english.targetProgress(4, 25));
+      expect(
+        progress('C3'),
+        english.targetProgress(
+          0,
+          puzzle.targets[puzzle.size.parseCell('C3')]!.quota,
+        ),
+      );
+      expect(
+        progress('C5'),
+        english.targetProgress(
+          4,
+          puzzle.targets[puzzle.size.parseCell('C5')]!.quota,
+        ),
+      );
       expect(
         find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 2)),
         findsOneWidget,

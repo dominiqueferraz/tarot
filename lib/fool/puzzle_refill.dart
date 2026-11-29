@@ -38,6 +38,10 @@ class PuzzleRefill {
   BoardSize get _size => puzzle.size;
   late final _fixedColumns = _pieceColumns(const {});
   late final _diamonds = checker.diamondOutlines().toList();
+  late final _practiceSquares = checker
+      .rectangleOutlines(includeWildcardRectangles: false)
+      .where(checker.isSquare)
+      .toList();
 
   List<List<int>> _pieceColumns(Set<int> occupied) => [
     for (var column = 0; column < _size.columns; column++)
@@ -237,7 +241,7 @@ class PuzzleRefill {
   ) {
     if (puzzle.rankLimit != null) _trackRankedStroke(stroke);
     int? bestScore;
-    final GuidedRefill(:supply, :ranks) = refill;
+    final GuidedRefill(:supply, :ranks, :shapePractice) = refill;
     final candidateValues = Map<int, int>.of(values);
     var bestValues = values;
     final candidate = List<Suit?>.of(next);
@@ -257,6 +261,11 @@ class PuzzleRefill {
     final projectedColumns = markerSteps.isEmpty
         ? columns
         : _pieceColumns(projectedMarkers.values.toSet());
+    final practice = shapePractice == null
+        ? null
+        : _practice(shapePractice, vacancies, supply);
+    final offerShape = practice != null && _random.nextBool();
+    var bestMatchesPractice = false;
     for (var sample = 0; sample < puzzle.rules.refillSamples; sample++) {
       for (final cell in vacancies) {
         candidate[cell] = supply[_random.nextInt(supply.length)];
@@ -269,6 +278,7 @@ class PuzzleRefill {
         }
       }
       _limitDiamonds(candidate, vacancies, refill);
+      final matchesPractice = practice?.apply(candidate, offerShape) ?? false;
       final layout = markerSteps.isEmpty
           ? candidate
           : List<Suit?>.of(candidate);
@@ -289,14 +299,34 @@ class PuzzleRefill {
         stroke,
         aimable,
       );
-      if (bestScore != null && score <= bestScore) continue;
+      if (bestScore != null &&
+          (bestMatchesPractice && !matchesPractice ||
+              matchesPractice == bestMatchesPractice && score <= bestScore)) {
+        continue;
+      }
       bestScore = score;
+      bestMatchesPractice = matchesPractice;
       bestValues = Map.of(candidateValues);
       for (final cell in vacancies) {
         next[cell] = candidate[cell];
       }
     }
     values.addAll(Map.of(bestValues));
+  }
+
+  _ShapePractice? _practice(
+    RefillShape shape,
+    List<int> vacancies,
+    List<Suit> supply,
+  ) {
+    final arrivals = vacancies.toSet();
+    final source = shape == RefillShape.square ? _practiceSquares : _diamonds;
+    final outlines = source
+        .where((corners) => corners.any(arrivals.contains))
+        .toList();
+    return outlines.isEmpty
+        ? null
+        : _ShapePractice(checker, shape, outlines, arrivals, supply.toSet());
   }
 
   void _trackRankedStroke(Stroke stroke) {
@@ -604,5 +634,87 @@ class PuzzleRefill {
     if (puzzle.rankLimit != null) return 2;
     final targets = shape.scoring.where((scoring) => scoring == suit).length;
     return 2 + (shape.square ? 3 : 0) + 5 * math.min(2, targets);
+  }
+}
+
+class _ShapePractice {
+  const _ShapePractice(
+    this.checker,
+    this.shape,
+    this.outlines,
+    this.arrivals,
+    this.supply,
+  );
+
+  final StrokeChecker checker;
+  final RefillShape shape;
+  final List<List<int>> outlines;
+  final Set<int> arrivals;
+  final Set<Suit> supply;
+
+  bool _formed(List<Suit?> board, List<int> corners) => switch (shape) {
+    RefillShape.square => checker.rectangleSuits(board, corners) != null,
+    RefillShape.diamond => checker.diamondSuit(board, corners) != null,
+  };
+
+  bool apply(List<Suit?> board, bool offerShape) {
+    if (!offerShape) return _avoid(board);
+    if (outlines.any((outline) => _formed(board, outline))) return true;
+
+    Map<int, Suit>? closest;
+    for (final outline in outlines) {
+      final fixed = outline.where((cell) => !arrivals.contains(cell));
+      if (fixed.any((cell) => board[cell] == null)) continue;
+      final kept = fixed.map((cell) => board[cell]!).toList();
+      final newCells = outline.where(arrivals.contains).toList();
+      final patterns = <List<Suit>>[
+        for (final suit in supply)
+          if (kept.every((other) => other == suit))
+            List.filled(newCells.length, suit),
+        if (shape == RefillShape.square && kept.toSet().length == kept.length)
+          supply.difference(kept.toSet()).toList(),
+      ];
+      for (final pattern in patterns) {
+        if (pattern.length != newCells.length) continue;
+        final changes = {
+          for (final (index, cell) in newCells.indexed)
+            if (board[cell] != pattern[index]) cell: pattern[index],
+        };
+        if (closest == null || changes.length < closest.length) {
+          closest = changes;
+        }
+      }
+    }
+    if (closest == null) return false;
+    for (final entry in closest.entries) {
+      board[entry.key] = entry.value;
+    }
+    return true;
+  }
+
+  bool _avoid(List<Suit?> board) {
+    final tried = <int>{};
+    var attempts = 0;
+    bool solve() {
+      final formed = outlines
+          .where((outline) => _formed(board, outline))
+          .firstOrNull;
+      if (formed == null) return true;
+      if (++attempts > 128) return false;
+      for (final cell in formed.where(arrivals.contains)) {
+        if (!tried.add(cell)) continue;
+        final original = board[cell];
+        for (final suit in supply) {
+          if (suit == original) continue;
+          board[cell] = suit;
+          if (solve()) return true;
+        }
+        board[cell] = original;
+        tried.remove(cell);
+      }
+      return false;
+    }
+
+    return solve();
   }
 }

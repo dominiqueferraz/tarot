@@ -34,7 +34,7 @@
     "111111"
    ],
    "moves": 24,
-   "par": 19,
+   "par": 17,
    "refill": {
     "type": "guided",
     "seed": 110,
@@ -46,14 +46,15 @@
     },
     "ranks": {
      "1": 1
-    }
+    },
+    "shapePractice": "square"
    },
    "targets": [
     {
      "cell": "E4",
      "suit": "W",
      "label": "trailMarker",
-     "quota": 25
+     "quota": 50
     }
    ],
    "guide": [
@@ -166,21 +167,21 @@
     "11111"
    ],
    "moves": 24,
-   "par": 19,
+   "par": 17,
    "refill": {
     "type": "guided",
     "seed": 102,
     "weights": {
-     "W": 3,
+     "W": 2,
      "C": 1,
      "S": 1,
      "O": 1
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -188,7 +189,7 @@
      "cell": "D3",
      "suit": "W",
      "label": "quayLamp",
-     "quota": 30
+     "quota": 50
     }
    ],
    "guide": [
@@ -250,21 +251,21 @@
     "111111"
    ],
    "moves": 24,
-   "par": 19,
+   "par": 20,
    "refill": {
     "type": "guided",
     "seed": 103,
     "weights": {
-     "W": 2,
-     "C": 5,
-     "S": 2,
-     "O": 2
+     "W": 3,
+     "C": 2,
+     "O": 3,
+     "S": 3
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -272,7 +273,7 @@
      "cell": "B5",
      "suit": "C",
      "label": "millInlet",
-     "quota": 30
+     "quota": 45
     }
    ]
   },
@@ -339,14 +340,14 @@
    ],
    "ranks": [
     "1110112",
-    "1310111",
-    "1120321",
-    "1202213",
-    "2111113",
-    "1323211"
+    "1210111",
+    "1120221",
+    "1202212",
+    "2111112",
+    "1222211"
    ],
    "moves": 24,
-   "par": 19,
+   "par": 17,
    "refill": {
     "type": "guided",
     "seed": 115,
@@ -354,13 +355,13 @@
      "W": 2,
      "C": 2,
      "S": 2,
-     "O": 5
+     "O": 2
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -368,7 +369,7 @@
      "cell": "C4",
      "suit": "O",
      "label": "paymentPan",
-     "quota": 40
+     "quota": 50
     }
    ]
   },
@@ -393,8 +394,8 @@
     "11102132",
     "31132013"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 24,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 106,
@@ -405,9 +406,9 @@
      "O": 4
     },
     "ranks": {
-     "1": 9,
-     "2": 10,
-     "3": 8,
+     "1": 30,
+     "2": 5,
+     "3": 2,
      "4": 1
     }
    },
@@ -415,12 +416,12 @@
     {
      "cell": "C4",
      "label": "westPan",
-     "requests": "O C O C O"
+     "requests": "O C O C O C O C O"
     },
     {
      "cell": "F3",
      "label": "eastPan",
-     "requests": "O C O C O"
+     "requests": "O C O C O C O C O"
     }
    ],
    "guide": [
@@ -478,29 +479,29 @@
     ".SOCSCO"
    ],
    "ranks": [
-    "3111312",
+    "2111212",
     "1011111",
-    "3203332",
-    "1333102",
+    "2202222",
+    "1222102",
     "0121011",
-    "0331211"
+    "0221211"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 137,
     "weights": {
-     "W": 6,
+     "W": 5,
      "C": 2,
-     "S": 4,
+     "S": 3,
      "O": 1
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -508,13 +509,13 @@
      "cell": "C3",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 20
+     "quota": 50
     },
     {
      "cell": "E5",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 25
+     "quota": 50
     }
    ]
   },
@@ -541,8 +542,8 @@
     "312132",
     "112111"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 108,
@@ -553,10 +554,10 @@
      "O": 2
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -564,13 +565,13 @@
      "cell": "D3",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 25
+     "quota": 50
     },
     {
      "cell": "B5",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 30
+     "quota": 50
     }
    ]
   },
@@ -590,31 +591,31 @@
     "WWWSSSWO"
    ],
    "ranks": [
-    "12112132",
+    "12112122",
     "12112111",
     "01122110",
     "21121121",
     "11011011",
-    "01111310",
+    "01111210",
     "11211122",
     "11122111"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 109,
     "weights": {
-     "W": 5,
+     "W": 3,
      "C": 2,
-     "S": 5,
+     "S": 3,
      "O": 2
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -622,13 +623,13 @@
      "cell": "C5",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 25
+     "quota": 50
     },
     {
      "cell": "F5",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 25
+     "quota": 50
     }
    ]
   },
@@ -655,8 +656,8 @@
     "1112111",
     "0112110"
    ],
-   "moves": 30,
-   "par": 21,
+   "moves": 27,
+   "par": 23,
    "refill": {
     "type": "guided",
     "seed": 110,
@@ -679,19 +680,19 @@
      "cell": "C3",
      "suit": "W",
      "label": "marketLamp",
-     "quota": 25
+     "quota": 40
     },
     {
      "cell": "D4",
      "suit": "C",
      "label": "marketInlet",
-     "quota": 25
+     "quota": 40
     },
     {
      "cell": "C5",
      "suit": "O",
      "label": "paymentPan",
-     "quota": 25
+     "quota": 40
     }
    ]
   },
@@ -718,37 +719,37 @@
     "1211121",
     "3111111"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 109,
     "weights": {
-     "W": 5,
+     "W": 4,
      "C": 2,
      "S": 2,
-     "O": 5
+     "O": 4
     },
     "ranks": {
-     "1": 12,
+     "1": 30,
      "2": 5,
-     "3": 3,
-     "4": 2
+     "3": 2,
+     "4": 1
     },
-    "diamonds": 0
+    "shapePractice": "diamond"
    },
    "targets": [
     {
      "cell": "C2",
      "suit": "W",
      "label": "marketLamp",
-     "quota": 30
+     "quota": 50
     },
     {
      "cell": "D5",
      "suit": "O",
      "label": "paymentPan",
-     "quota": 30
+     "quota": 50
     }
    ],
    "guide": [
@@ -792,7 +793,7 @@
     "111211"
    ],
    "moves": 24,
-   "par": 19,
+   "par": 20,
    "refill": {
     "type": "guided",
     "seed": 112,
@@ -813,7 +814,7 @@
     {
      "cell": "B3",
      "label": "nearBankBell",
-     "requests": "O C O C O"
+     "requests": "O C O C O C O C O C O C O"
     }
    ]
   },
@@ -836,8 +837,8 @@
     "112101",
     "211112"
    ],
-   "moves": 24,
-   "par": 19,
+   "moves": 26,
+   "par": 23,
    "refill": {
     "type": "guided",
     "seed": 113,
@@ -848,10 +849,10 @@
      "O": 3
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -859,13 +860,13 @@
      "cell": "A2",
      "suit": "C",
      "label": "westFloat",
-     "quota": 20
+     "quota": 45
     },
     {
      "cell": "E4",
      "suit": "C",
      "label": "eastFloat",
-     "quota": 25
+     "quota": 45
     }
    ]
   },
@@ -888,8 +889,8 @@
     "211200",
     "112111"
    ],
-   "moves": 24,
-   "par": 19,
+   "moves": 25,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 114,
@@ -911,13 +912,13 @@
      "cell": "D3",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 25
+     "quota": 50
     },
     {
      "cell": "E4",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 25
+     "quota": 50
     }
    ]
   },
@@ -941,7 +942,7 @@
     "011210"
    ],
    "moves": 26,
-   "par": 21,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 115,
@@ -952,17 +953,17 @@
      "O": 4
     },
     "ranks": {
-     "1": 9,
-     "2": 4,
-     "3": 7,
-     "4": 6
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
     {
      "cell": "D3",
      "label": "paymentPan",
-     "requests": "O C O C O"
+     "requests": "O C O C O C O C O C O C O C O"
     }
    ]
   },
@@ -987,19 +988,19 @@
     "221012",
     "011210"
    ],
-   "moves": 24,
-   "par": 17,
+   "moves": 27,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 111,
     "weights": {
      "W": 2,
-     "C": 6,
+     "C": 5,
      "S": 2,
      "O": 2
     },
     "ranks": {
-     "1": 10,
+     "1": 30,
      "2": 5,
      "3": 2,
      "4": 1
@@ -1010,13 +1011,13 @@
      "cell": "D3",
      "suit": "C",
      "label": "drawbridgeInlet",
-     "quota": 25
+     "quota": 50
     },
     {
      "cell": "D5",
      "suit": "C",
      "label": "landingBasin",
-     "quota": 25
+     "quota": 50
     }
    ],
    "guide": [
@@ -1069,8 +1070,8 @@
     "OOOOOS",
     "WSLOOC"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 117,
@@ -1081,10 +1082,10 @@
      "O": 4
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -1092,12 +1093,12 @@
      "cell": "C6",
      "suit": "O",
      "label": "nearBankBell",
-     "quota": 25
+     "quota": 40
     },
     {
      "cell": "E4",
      "label": "farBankBell",
-     "requests": "O C O"
+     "requests": "O C O C O C O C O C"
     }
    ],
    "ranks": [
@@ -1124,8 +1125,8 @@
     "LCCOCSOW",
     "C.OCCSCO"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 26,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 118,
@@ -1136,10 +1137,10 @@
      "O": 2
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -1147,17 +1148,17 @@
      "cell": "A7",
      "suit": "C",
      "label": "millInlet",
-     "quota": 30
+     "quota": 45
     },
     {
      "cell": "D4",
      "suit": "C",
      "label": "landingBasin",
-     "quota": 35
+     "quota": 45
     }
    ],
    "ranks": [
-    "11131100",
+    "11121100",
     "10112111",
     "11011111",
     "12101111",
@@ -1181,22 +1182,22 @@
     "SSWWSC",
     "WSSSWO"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 25,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 119,
     "weights": {
-     "W": 5,
+     "W": 4,
      "C": 2,
-     "S": 5,
+     "S": 4,
      "O": 2
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -1204,13 +1205,13 @@
      "cell": "D3",
      "suit": "W",
      "label": "harbourLamp",
-     "quota": 30
+     "quota": 50
     },
     {
      "cell": "B5",
      "suit": "S",
      "label": "mooringCord",
-     "quota": 30
+     "quota": 50
     }
    ],
    "ranks": [
@@ -1220,7 +1221,7 @@
     "211111",
     "100211",
     "121111",
-    "131111"
+    "121111"
    ]
   },
   {
@@ -1236,8 +1237,8 @@
     ".SWSLSS",
     ".WSSOSC"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 26,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 120,
@@ -1248,23 +1249,23 @@
      "O": 4
     },
     "ranks": {
-     "1": 8,
-     "2": 8,
-     "3": 6,
-     "4": 4
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
     {
      "cell": "C3",
      "label": "bowCord",
-     "requests": "S O S O"
+     "requests": "S O S O S O S O S O S O"
     },
     {
      "cell": "E5",
      "suit": "S",
      "label": "sternCord",
-     "quota": 30
+     "quota": 45
     }
    ],
    "ranks": [
@@ -1289,22 +1290,22 @@
     "WCOCCS",
     "WWSSOW"
    ],
-   "moves": 24,
-   "par": 19,
+   "moves": 27,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 121,
     "weights": {
-     "W": 5,
+     "W": 2,
      "C": 3,
-     "S": 2,
-     "O": 2
+     "O": 3,
+     "S": 3
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -1312,7 +1313,7 @@
      "cell": "E1",
      "suit": "W",
      "label": "floatingLantern",
-     "quota": 30
+     "quota": 50
     }
    ],
    "ranks": [
@@ -1376,22 +1377,22 @@
     "WCWCCS",
     "CCCCO."
    ],
-   "moves": 24,
-   "par": 19,
+   "moves": 26,
+   "par": 22,
    "refill": {
     "type": "guided",
     "seed": 122,
     "weights": {
-     "W": 2,
-     "C": 6,
-     "S": 2,
-     "O": 3
+     "W": 3,
+     "C": 2,
+     "O": 3,
+     "S": 3
     },
     "ranks": {
-     "1": 11,
-     "2": 6,
-     "3": 3,
-     "4": 2
+     "1": 30,
+     "2": 5,
+     "3": 2,
+     "4": 1
     }
    },
    "targets": [
@@ -1427,8 +1428,8 @@
     "SWCOWCW",
     "WCS.CWC"
    ],
-   "moves": 30,
-   "par": 24,
+   "moves": 24,
+   "par": 21,
    "refill": {
     "type": "guided",
     "seed": 123,
@@ -1449,13 +1450,13 @@
     {
      "cell": "D3",
      "label": "paymentPan",
-     "requests": "O C O C"
+     "requests": "O C O C O C O C O C"
     },
     {
      "cell": "G3",
      "suit": "C",
      "label": "floatingBarrel",
-     "quota": 30
+     "quota": 40
     }
    ],
    "ranks": [
