@@ -1,33 +1,34 @@
-# I · The Magician · 026–050
+# I · The Magician · 025–050
 
-Rank limit Five from 026. Every level here is a **brief**. [Entry format](README.md#entry) · [Chapter sheet](../campaign.md#i--the-magician--026050)
+Rank limit Five from 025. Every level here is a **brief**. [Entry format](README.md#entry) · [Chapter sheet](../campaign.md#i--the-magician--025050)
 
 The Magician's power gives its neighbours the stroke's mark. Fire it with a suit to build traces, or with a rank to build corners.
 
 | Level | Title | Role | Goals | Decision |
 |---|---|---|---|---|
-| 026 | The Fourth Tool | **Debut: the Magician.** Guided, award. Limit Five | Wands at the workshop lamp | Fire with a suit to join the lane, or with a rank to close a shape |
+| 025 | The Fourth Tool | **Debut: the Magician.** Guided, award. Limit Five | Wands at the workshop lamp | Fire with a suit to join the lane, or with a rank to close a shape |
+| 026 | First Impressions | Practice | Wands | Use one transmutation to open a delivery lane |
 | 027 | Wet Ink | Practice | Cups, Coins | Which cluster to turn |
 | 028 | Too Much Red | Practice | Two goals of different suits | Turning helps one goal and starves the other |
 | 029 | Four on the Table | Practice | Fours of Wands | Reach Four in one chain or two |
 | 030 | Small Change | Rest | Fives of Coins | Long chains make Fives quickly |
-| 031 | Loose Stones | **Debut: blank stones.** Guided | Swords | Clear stones inside shapes, or route around them |
-| 032 | Blank Margin | Practice | Wands, Coins | Let stones fall clear of the lane |
-| 033 | The Paperweight | Practice | Cups | A stone holds a card at the height you need |
-| 034 | Misprint | Combination | Two suits, Magician in supply | The Magician skips stones, so make room first |
-| 035 | A Counterfeit | Hard | Threes and Fours of Coins | Spend the Magician on a lane or a corner |
-| 036 | The Printer's Lamp | **Debut: directional targets.** Guided | Wands from one side | Loop around to arrive from behind |
-| 037 | Right to Left | Practice | Cups from one side | Which end of a chain to finish on |
-| 038 | The Narrow Counter | Practice | Coins from one side, Swords | Shapes open the approach but don't score it |
+| 031 | Two Inks | **Debut: pivot traces.** Guided | Swords and Cups | Change suit on a shared rank to reach the cord |
+| 032 | Blank Margin | Practice | Wands, Coins | Pivot now or keep the suit for a longer card |
+| 033 | The Paperweight | Practice | Cups | Weigh cards to one rank, then pivot through them |
+| 034 | Misprint | Combination | Two suits, Magician in supply | Turn neighbours to a rank to open a pivot |
+| 035 | A Counterfeit | Hard | Threes and Fours of Coins | Spend the Magician on a lane or a pivot |
+| 036 | The Printer's Frame | **Debut: target powers.** Guided | Wands | Raise ranks around the lamp to open longer jumps |
+| 037 | Right to Left | Practice | Cups | Choose which suit to clear before the next delivery |
+| 038 | The Narrow Counter | Practice | Coins, Swords | Clear a suit while keeping the other delivery lane |
 | 039 | Proof Sheet | Rest | Wands | An open board with even ranks |
-| 040 | Against the Grain | Twist | Two directional targets | Use the Magician to break a cluster apart |
-| 041 | The Workshop Wall | **Debut: stone walls.** | Swords | Corridors decide which shapes fit |
-| 042 | Back Room | Practice | Cups, Wands | Two pockets share one supply |
+| 040 | Against the Grain | Twist | Two targets | The suit in the way is also the suit you need |
+| 041 | Loose Stones | **Debut: blank stones.** Guided | Swords | Clear stones inside shapes, or jump over them |
+| 042 | Back Room | Practice | Cups, Wands | Stones split the groups but not the jumps |
 | 043 | The Sill | Practice | Fives of Cups | Build high cards in a narrow lane |
-| 044 | Guest at the Door | Reprise | Coins, the Fool in supply | Free corners around a wall |
-| 045 | The Tray | Hard | Three goals | Walls and stones, one Magician |
-| 046 | Guttering Candle | **Debut: fading targets.** Guided | Wands at a fading lamp | Feed the lamp or prepare a larger total |
-| 047 | Keep It Lit | Practice | Fading lamp, Cups | Alternate between two jobs |
-| 048 | Two Candles | Combination | Two fading lamps | One shape can feed both |
-| 049 | The Printer's Error | Super Hard | Fading lamp, directional pan | The useful mark for one hurts the other |
+| 044 | Guest at the Door | Reprise | Coins, the Fool in supply | Set up a cane sweep through the stones |
+| 045 | The Tray | Hard | Three goals | Stones and one Magician |
+| 046 | The Printer's Lamp | **Debut: directional targets.** Guided | Wands from one side | Come round to enter from behind |
+| 047 | One Way In | Practice | Cups from one side | Pivot to turn the last segment |
+| 048 | Two Doors | Combination | Two directional targets | One fall lines up both |
+| 049 | The Printer's Error | Super Hard | Directional pan, lamp | One target's power spoils the other's lane |
 | 050 | The Sign Painter | Hard, encounter | Light the roadside sign, clear its tray | The whole chapter on one board |

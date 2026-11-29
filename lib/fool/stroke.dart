@@ -10,6 +10,8 @@ enum BoardDirection {
   final int dy;
 }
 
+enum StrokeAxis { orthogonal, diagonal }
+
 class BoardSize {
   const BoardSize(this.columns, this.rows);
 
@@ -55,6 +57,14 @@ class BoardSize {
       return null;
     }
     return row * columns + column;
+  }
+
+  StrokeAxis? strokeAxis(int from, int to) {
+    final dx = (columnOf(to) - columnOf(from)).abs();
+    final dy = (rowOf(to) - rowOf(from)).abs();
+    if (dx == 0 && dy == 0) return null;
+    if (dx == 0 || dy == 0) return StrokeAxis.orthogonal;
+    return dx == dy ? StrokeAxis.diagonal : null;
   }
 
   Iterable<int> neighbours(int cell) sync* {

@@ -97,6 +97,18 @@ import 'tableau_art.dart';
     title: strings.sharedBerthTitle,
     objective: strings.sharedBerthObjective,
   ),
+  PuzzleTextKey.quayAtDusk => (
+    title: strings.quayAtDuskTitle,
+    objective: strings.nightFishingObjective,
+  ),
+  PuzzleTextKey.brokenJetty => (
+    title: strings.brokenJettyTitle,
+    objective: strings.lampAndLineObjective,
+  ),
+  PuzzleTextKey.gatedCrossing => (
+    title: strings.farBankTitle,
+    objective: strings.gatedCrossingObjective,
+  ),
   PuzzleTextKey.farBank => (
     title: strings.farBankTitle,
     objective: strings.farBankObjective,
@@ -208,10 +220,16 @@ String exactMarkerLabel(
   AppLocalizations strings,
   PuzzleTarget target, {
   int progress = 0,
-}) => strings.labelWithDetail(
-  rankedPieceName(strings, target.suit, target.rank),
-  strings.targetProgress(progress, target.quota),
-);
+}) {
+  final rank = target.slots.isEmpty ? target.rank : target.slotAt(progress);
+  final count = strings.targetProgress(progress, target.quota);
+  return rank == null
+      ? count
+      : strings.labelWithDetail(
+          rankedPieceName(strings, target.suit, rank),
+          count,
+        );
+}
 
 List<Offset> suitOffsets(int count, double radius, {required double start}) =>
     List.generate(count, (index) {

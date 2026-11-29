@@ -6,34 +6,34 @@ One numbering, one schedule and one sheet per chapter. [Mechanics](mechanics.md)
 
 | Part | Levels | Chapters | Debuts |
 |---|---|---|---|
-| Prologue | 001–025 | The Fool | Opening rules at 001, water at 002, then every five levels |
-| Act I · The tools | 026–170 | I–VII | Every five levels to 050, then every ten |
+| Prologue | 001–024 | The Fool | Opening rules at 001, water at 002, then every five levels |
+| Act I · The tools | 025–170 | I–VII | The Magician at 025, then the established slots from 031 |
 | Act II · The countdowns | 171–310 | VIII–XIV | Every ten |
 | Act III · The world answers | 311–450 | XV–XXI | Every twenty |
 
-The Fool and the Magician have 25 levels each. Later chapters have 20. Each chapter opens with its trump. In Acts I and II from 051, a board rule follows ten levels later. Act III adds trumps only, because the pool is large enough to recombine. The move to twenty-level spacing is recorded here at 311, an eligible slot under ten-level spacing. Chapters can grow later without moving a debut earlier. [Cadence rule](product-requirements.md#mechanic-introduction-cadence)
+The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs through 050. Later chapters have 20 levels. Each chapter opens with its trump. In Acts I and II from 051, a board rule follows ten levels later. Act III adds trumps only, because the pool is large enough to recombine. The move to twenty-level spacing is recorded here at 311, an eligible slot under ten-level spacing. Chapters can grow later without moving a debut earlier. [Cadence rule](product-requirements.md#mechanic-introduction-cadence)
 
 ## Schedule
 
-Every first appearance, in order. A level not listed introduces nothing. The order through 051 is settled. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
+The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
 
 | Level | Debut | Kind |
 |---|---|---|
-| 001 | Ranks, totals, packing, aim, squares and rectangles by suit or rank, wild target corners | Core |
-| 002 | Water | Obstacle |
-| 006 | Requests for one card | Target |
-| 011 | Trumps, with the Fool | Trump |
-| 016 | Diamonds by suit or rank | Core |
+| 001 | Aiming, leaping, and squares and rectangles with one suit or one of each suit. Ranks and packing support these strokes. | Core |
+| 002 | Water and leaping over it | Obstacle |
+| 006 | Exact-card aiming by the printed suit and rank of the last card | Target |
+| 011 | Diamonds that clear one suit across the board | Core |
+| 016 | The Fool and cane cascades, after all ten journey fragments | Trump |
 | 021 | Moving targets | Target |
-| 026 | The Magician. The rank limit rises to Five. | Trump |
-| 031 | Blank stones | Card |
-| 036 | Directional targets | Target |
-| 041 | Stone walls | Obstacle |
-| 046 | Fading targets | Target |
+| 025 | The Magician. The rank limit rises to Five. | Trump |
+| 031 | Pivot traces | Core |
+| 036 | Target powers | Target |
+| 041 | Blank stones | Card |
+| 046 | Directional targets | Target |
 | 051 | The High Priestess | Trump |
-| 061 | Simultaneous fills | Target |
+| 061 | Stone walls | Obstacle |
 | 071 | The Empress | Trump |
-| 081 | Tree trunks | Obstacle |
+| 081 | Fading targets | Target |
 | 091 | The Emperor | Trump |
 | 101 | Stone shelves | Obstacle |
 | 111 | The Hierophant | Trump |
@@ -51,7 +51,7 @@ Every first appearance, in order. A level not listed introduces nothing. The ord
 | 231 | Strength | Trump |
 | 241 | Thorns | Obstacle |
 | 251 | The Hanged Man | Trump |
-| 261 | Broken flooring | Obstacle |
+| 261 | Simultaneous fills | Target |
 | 271 | XIII, the unnamed card | Trump |
 | 281 | Kings | Card |
 | 291 | Temperance | Trump |
@@ -92,17 +92,17 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 
 "Level ideas" are seeds. "Reserve" names a chapter rule from earlier drafts with no slot. It needs approval and a place in the [schedule](#schedule).
 
-### 0 · The Fool · 001–025
+### 0 · The Fool · 001–024
 
-- **Trump.** Excuse, at 011.
-- **Debuts.** Core rules 001 · water 002 · requests 006 · diamonds 016 · moving targets 021. Rank limit Three.
+- **Trump.** The Fool and its canes, at 016.
+- **Debuts.** Core rules 001 · water 002 · requests 006 · diamonds 011 · moving targets 021. Rank limit Four.
 - **Story.** Light the trail and the quay, turn the mill, pay the fares, lower the drawbridge, free the moorings and bring a traveller across.
 - **Levels.** [The Fool's levels](levels/00-the-fool.md)
 
-### I · The Magician · 026–050
+### I · The Magician · 025–050
 
-- **Trump.** Transmute, at 026.
-- **Other debuts.** Blank stones 031 · directional targets 036 · stone walls 041 · fading targets 046. Rank limit rises to Five at 026.
+- **Trump.** Transmute, at 025.
+- **Other debuts.** Pivot traces 031 · target powers 036 · blank stones 041 · directional targets 046. Rank limit rises to Five at 025.
 - **System.** Suit identity.
 - **Story.** The inked sign at the landing leads to the sign painter's workshop. Tools on the table become whatever the work needs, and the lit roadside sign points to the archive.
 - **Level ideas.** Too much of one suit: turn a cluster's neighbours and choose which pair to keep. One corner short: fire with a rank to finish a rank corner. Encounter, the sign painter: light the sign and clear the tray.
@@ -112,7 +112,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 ### II · The High Priestess · 051–070
 
 - **Trump.** Turn the Page, at 051.
-- **Other debuts.** Simultaneous fills 061
+- **Other debuts.** Stone walls 061
 - **System.** Suit identity.
 - **Story.** A road map lies among folded, clasped pages in the archive. Follow the index marks, pay the fee and light the newly uncovered route.
 - **Level ideas.** The same row could serve the latch now or the fee after turning. Two clasps that must open on one stroke. Encounter, the archivist: wash away the blot, then light the map.
@@ -121,10 +121,10 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 ### III · The Empress · 071–090
 
 - **Trump.** Grow, at 071.
-- **Other debuts.** Tree trunks 081
+- **Other debuts.** Fading targets 081
 - **System.** Rank.
 - **Story.** An orchard's troughs and lamps need tending. Feed the young growth, save enough for the harvest and water the old tree.
-- **Level ideas.** Seed corn: growing spends the cards the first cord needs. The heavy harvest: several growths feed one large total. Encounter, the orchard keeper: water the roots, then light the fruit lamp.
+- **Level ideas.** Seed corn: growing the suit also moves cards out of reach. The heavy harvest: several growths reach the far lamp. Encounter, the orchard keeper: water the roots, then light the fruit lamp.
 - **Reserve.** Seed beds with a growth order.
 
 ### IV · The Emperor · 091–110
@@ -147,11 +147,11 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 
 ### VI · The Lovers · 131–150
 
-- **Trump.** Link, at 131.
+- **Trump.** Power to be designed for 131.
 - **Other debuts.** Court cards, the Queens 141
 - **System.** Pairing.
 - **Story.** Gates in the garden and carriage yard open when both halves answer. Get the two ferrymen working in step.
-- **Level ideas.** Three targets: which two are nearest when Link fires? Unequal approaches: feed the easy target to fill the hard one. Encounter, the ferrymen: open both halves of the crossing.
+- **Level ideas.** Approach the two halves of the crossing from different directions, with the ferrymen as the encounter.
 - **Reserve.** Paired two-stroke latches.
 
 ### VII · The Chariot · 151–170
@@ -202,7 +202,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 ### XII · The Hanged Man · 251–270
 
 - **Trump.** Suspend, at 251.
-- **Other debuts.** Broken flooring 261
+- **Other debuts.** Simultaneous fills 261
 - **System.** Support.
 - **Story.** The flood has left a bell underwater. Learn the flooded works by raising what is low and lowering what is high.
 - **Level ideas.** Build the column upside down, then turn it. Half a turn late: clear below or above, but choose first. Encounter, the bell diver: raise the bell.
@@ -223,7 +223,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 - **Other debuts.** Elemental dignities 301
 - **System.** Water and blending.
 - **Story.** The harbour landings sit at different levels. Pass water from basin to basin and take a boat through both.
-- **Level ideas.** Overfill the near basin to reach the far one. Contrary suits wear a card down to a stone. Encounter, the lock keeper: lift the boat across.
+- **Level ideas.** Hit the filled basin to reach the far one. Contrary suits wear a card down to a stone. Encounter, the lock keeper: lift the boat across.
 - **Reserve.** Linked basins, capacity and overflow.
 
 ### XV · The Devil · 311–330
@@ -232,7 +232,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 - **Other debuts.** None. Debuts widen to twenty levels.
 - **System.** Support.
 - **Story.** Chains hold a load in place or trap it at the outer toll. Free the ferryman and keep the gate raised.
-- **Level ideas.** Take the triple score where the stones do least harm. Clear the stones left by the last bargain. Encounter, the toll collector: free the ferryman.
+- **Level ideas.** Take the triple fill where the stones do least harm. Clear the stones left by the last bargain. Encounter, the toll collector: free the ferryman.
 - **Reserve.** Chained relics that descend together.
 
 ### XVI · The Tower · 331–350
@@ -268,7 +268,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 - **Other debuts.** None
 - **System.** Light.
 - **Story.** In daylight the quay and courtyards need light in some places and shade in others.
-- **Level ideas.** Sunset over the quay: lower the Sun to the row between two lamps. The great total: build it before you cross the targets. Encounter, the courtyard children: light both yards.
+- **Level ideas.** Sunset over the quay: lower the Sun to the row between two lamps. The long shot: cross two targets before you fire. Encounter, the courtyard children: light both yards.
 - **Reserve.** Exposure and cast shadows.
 
 ### XX · Judgement · 411–430
@@ -277,7 +277,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 - **Other debuts.** None
 - **System.** Memory.
 - **Story.** The returning choir rehearses the old harbour call. Sound all three bells in order.
-- **Level ideas.** Score the rich corner twice. Recall a wall of cards you still need. Encounter, the returning choir: ring the three bells.
+- **Level ideas.** Fire the same shot twice. Recall a wall of cards you still need. Encounter, the returning choir: ring the three bells.
 - **Reserve.** Memorial squares and a trumpet.
 
 ### XXI · The World · 431–450

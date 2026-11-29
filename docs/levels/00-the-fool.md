@@ -1,78 +1,48 @@
-# The Fool · 001–025
+# The Fool · 001–024
 
-Rank limit Three. [Entry format](README.md#entry) · [Chapter sheet](../campaign.md#0--the-fool--001025) · [Catalog](../../assets/puzzles/fool.json)
-
-All 25 levels ship under the previous rules. Every one is **recheck**: set new quotas, par and limits after the [core rules](../mechanics.md#build-status) are built.
-
-## Level map
-
-Two shipped blocks change places so the Fool's trump arrives right after the journey artwork completes at 010. Keep profile progress and awards stable through the renumbering.
-
-| New | Shipped as | Block |
-|---|---|---|
-| 001–010 | 001–010 | Ridge, quay and fares |
-| 011–015 | 016–020 | The drawbridge |
-| 016–020 | 011–015 | The moorings |
-| 021–025 | 021–025 | The traveller |
+The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 025. The rank cap is Four. The first three boards open with Aces, and free-play refills can deal mixed ranks from 002. [Campaign schedule](../campaign.md#schedule) · [Ranked catalog](../../assets/puzzles/marks.json)
 
 ## Levels
 
-| Level | Title · goal | Role | Goals | Decision |
-|---|---|---|---|---|
-| 001 | The Fool's Step · Light the trail marker | **Debut: core rules.** Guided | Wands at a marker | Aim a total now, or clear a covering shape |
-| 002 | Lamplighter · Light the way in | **Debut: water.** Guided | Wands at the quay lamp | Trace around the pool, or enclose it |
-| 003 | High Water · Bring water to the mill | Practice | Cups at the inlet | Which fall brings Cups level with the inlet |
-| 004 | Quay Cord · Cut the mooring cord | Practice | Swords at the cord | Which approach beside the side inlet |
-| 005 | The Ferryman's Fare · Pay the ferryman | Practice, rest | Coins at the pan | Build a lane or cover the pan |
-| 006 | A Fair Fare · Pay both fares | **Debut: requests.** Guided | Two pans, Twos of Coins | One long chain, or two short traces |
-| 007 | Two Pans · Leave a fare in each pan | Practice | Twos and Threes of Coins | Which rank to make from the same Coins |
-| 008 | The Mill Basins · Fill both mill basins | Practice | Twos of Cups, Cups | Spend Aces now or pack them |
-| 009 | Night Fishing · Light the lamp and free the boat | Combination | Wands, Threes of Swords | Open space while building Threes |
-| 010 | Market Day · Open the baker's stall | Combination, largest board | Wands, Cups, Twos of Coins | Which of three jobs the next fall serves |
-| 011 | The Drawbridge · Fill both inlets | **Debut: trumps, the Fool.** Guided, award | Cups at two inlets | Which area deserves free corners |
-| 012 | The Broken Road · Ring both bells | Practice | Coins at two bells | Fire now or let the Fool fall nearer |
-| 013 | Across the Channel · Fill the inlet and basin | Practice | Cups at two targets | Two approaches, one free shape |
-| 014 | Lamp and Line · Light the quay and free the boat | Combination | Wands, Swords | Use the Fool as a wild card or for its power |
-| 015 | The Crossing · Ready the landing | Combination | Wands, Cups, Coins | Which two goals one shape can cover |
-| 016 | The Mooring · Cut both moorings | **Debut: diamonds.** Guided | Twos of Swords, Twos of Wands | Clear a suit or clear a rank |
-| 017 | The Ferry Bell · Ring the bell | Practice | Twos of Coins | Prepare a Two and choose its lane |
-| 018 | The Upper Basin · Fill both basins | Rest | Cups at two basins | Two lanes, one supply |
-| 019 | The Night Cord · Light the lamp and cut the cord | Practice | Threes of Swords, Wands | A rank diamond can clear the Threes you need |
-| 020 | The Bank Path · Fill the coin pan | Combination | Threes of Coins | Pack Threes and keep a lane open |
-| 021 | The Landing Light · Light the ferry's way | **Debut: moving targets.** | Wands at a moving lantern | Shoot now or prepare the next berth |
-| 022 | Slack Water · Fill the barrel | Practice | Cups at a moving barrel | Hold the Cups until it reaches the lane |
-| 023 | The Landing Table · Pay the fare and fill the barrel | Combination | Twos of Coins, Cups at a moving barrel | Which goal's setup also moves the barrel well |
-| 024 | Far Bank · Pay for the crossing | Hard | Coins at a moving skiff | Prepare successive fares around its circuit |
-| 025 | The Traveller · Light the dock and cross | Hard, encounter | Swords, Wands, Coins at a moving skiff | Two fixed jobs against the skiff's rhythm, with the Fool in supply |
+| Level | Puzzle | Goal and decision |
+|---|---|---|
+| 001 | The Fool’s Step | Learn to aim at the trail marker, leap with a built rank, and close both suit patterns for shapes. |
+| 002 | Lamplighter | Jump the water to reach the quay lamp. Compare that lane with a square around the pool. |
+| 003 | High Water | Feed the inlet from two sides of the mill and use a shape to reset a crowded approach. |
+| 004 | Quay Cord · Hard | Reach the cord across a side inlet or work along the shore. |
+| 005 | The Ferryman’s Fare | Choose among three approaches to one Coin pan. |
+| 006 | A Fair Fare | Alternate Twos and Threes for two Coin pans. Aim through the printed card each pan shows. |
+| 007 | Quay at Dusk | Work on the cord and the lamp from different sides of the same irregular board. |
+| 008 | The Broken Jetty | Keep two scoring suits moving around a cutout. Choose which lane to open first. |
+| 009 | Night Fishing | Use the wide board to build a long aim into either of two separated goals. |
+| 010 | Market Day | Serve three goals in different suits. Decide which needs the next fall. |
+| 011 | The Crossing | Draw a Cup diamond to clear every Cup. Then deliver Wands and Coins. |
+| 012 | The Ferry Bell | Keep finding printed Twos for one bell. Choose between the upper and lower corners for a setup. |
+| 013 | The Upper Basin | Alternate between two Cup basins on opposite sides of the board. |
+| 014 | The Night Cord | Use different lanes for the lamp and cord. A shape can help one suit while shifting the other. |
+| 015 | The Bank Path | Set up alternating Threes and Fours for one pan using both approach axes. |
+| 016 | The Drawbridge | Clear the Fool to get four canes. One row sweep triggers a column sweep and feeds both inlets. Earn the Fool after the clear. |
+| 017 | The Broken Road | Use the split road and the Fool to feed a pip bell while reserving the requested Coin cards for the other bell. |
+| 018 | Across the Channel | Leap gaps on a wide board. Use Cup diamonds selectively so each basin keeps an approach. |
+| 019 | Lamp and Line | Use the Fool to open space between a Wand lamp and Sword cord. Choose which suit benefits from a sweep. |
+| 020 | The Mooring | Preserve printed Swords for one cord and deliver the rest as pips to the other. |
+| 021 | The Landing Light | Follow a lantern between two berths. The guide aims once into each berth. |
+| 022 | Slack Water | Follow a barrel around a four-cell loop. Use water jumps and local clears to prepare the next berth. |
+| 023 | The Landing Table | Keep an exact Coin pan supplied on one side of the water while a Cup barrel changes berths on the other. |
+| 024 | Far Bank · Hard | Cut the mooring cord to release the skiff. Prepare Coin lanes around its four berths and use the Fool to change which routes are open. |
 
-The shipped 015 (020 here) requests Fours of Coins. Under the limit of Three it becomes Threes.
+## Tutorial and progression
 
-## 001 · The guide
+- **001–002.** The first board guides a merge, an aim, a leap, a one-suit square and a four-suit rectangle. The second board teaches a leap across water and an outline around it.
+- **006.** A request shows the next printed card. The guide sends a Two of Coins, then a Three of Coins. The chain still sets how far the last card can leap.
+- **011.** Four Cups of mixed ranks close the diamond. All Cups clear across the board.
+- **016.** Clears 001–010 award the ten journey fragments. The Drawbridge guide fires the Fool, then sweeps through a second cane. Its first clear adds the Fool to the album.
+- **021.** An aimed delivery fills the lantern at its current berth. The next stroke targets its new berth. The movement and displaced card settle after the refill.
+- **025.** [The Magician](01-the-magician.md) begins the next chapter.
 
-The hand demonstrates six strokes and the player repeats each. Each hint is one sentence and clears when the player starts tracing.
+## Validation
 
-| Stroke | Teaches |
-|---|---|
-| 1 | A trace away from the target: Ace → Ace leaves a Two |
-| 2 | An aimed Wand trace: the marker gains the total |
-| 3 | A square whose corners share a suit |
-| 4 | A rectangle whose corners share a rank, in different suits |
-| 5 | A rectangle that covers the marker and scores its Wands |
-| 6 | A shape that uses the marker as a wild corner |
-
-Free play begins after the sixth stroke. Watch whether newcomers can explain why a corner fits.
-
-## 006 · The chain
-
-Teach requests with one long chain: Ace → Ace → Ace aimed at a target asking for Threes, or the matching pair for Twos. Show the card growing at the tip of the path before release.
-
-## 011 · The award
-
-The Fool falls into reach on the opening board. The guide draws one shape with it at a corner, then lets the player close any four corners. A second Fool arrives for independent use. The first clear places the Fool in the album.
-
-## Journey fragments
-
-Clears 001–010 each award one piece of the Fool's journey. The tenth completes the picture, and 011 adds the Fool card. Replays award nothing more.
+Every ranked level has [two clear routes, a recovery after a missed opening move, and a move-limit loss](../../test/marks_replays.dart). The [ranked difficulty checker](../../test/ranked_difficulty_test.dart) also verifies a mid-deal recovery and measures repeated moves, droughts and alternative approaches. The [iPhone replay](../../integration_test/first_deal_test.dart) follows the reference routes through the actual touch input, including the Fool award and moving markers. Simulated clear rates are tracked in the report. Human first-attempt rates are still open.
 
 ## Shipped calibration record
 

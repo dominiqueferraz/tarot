@@ -69,6 +69,12 @@ class LifePool extends ChangeNotifier {
     _update(now);
   }
 
+  void reset() {
+    _deadlines.clear();
+    _save();
+    _update(_clock().millisecondsSinceEpoch);
+  }
+
   void _save() {
     final persist = save;
     if (persist == null) return;

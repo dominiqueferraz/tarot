@@ -18,30 +18,60 @@ A fifth suit would lower random matches from 25% to 20% and leave any-suit squar
 | Question | Decision |
 |---|---|
 | A fifth suit | Not for now |
-| Squares and rectangles | One rule for both, from 001 |
-| Trace value | The sum of ranks, from 001 |
-| An unaimed total above the limit | Leave the remainder |
-| Rank limit | Three for the Fool, Five from the Magician, later raises to follow |
-| Requests | The packed card is delivered |
-| Covered targets | Score their own suit, always |
-| Diamonds | Suit or rank |
-| Cards in hand | Replaced by trumps on the board |
-| Trumps | Wild in traces and corners. They fire whenever a stroke clears them, including when covered. |
-| Link | Moves from the Fool to the Lovers. The Fool becomes the Excuse. |
-| Feeding and the Empress's values | Dropped. Packing covers feeding. |
-| Card loans, charges, spreads, certificates | Dropped with the hand |
-| Later level briefs | Replaced by [chapter sheets](campaign.md#chapter-sheets) |
+| What a trace does | Makes a card. Drawing straight into a target delivers it, with at least two cards and no turn at the last one. |
+| What rank does | Fills that many pips, and sets how far the card made so far can jump |
+| Pivots | A trace can change suit on a shared rank |
+| Targets | A goal in pips, or printed cards requested in order and delivered as the last card of a trace |
+| Target powers | Each delivery acts on the cards around the target, by suit |
+| Shapes | Clear only. Squares and rectangles clear inside. Diamonds clear the tips’ suit across the board. |
+| Wild corners | Trumps only. Targets are never corners. |
+| Corners | Squares and rectangles use one suit or one of each suit. Diamond tips use one suit. Any ranks work. |
+| A total above the limit | Leave the remainder, each cell keeping its suit |
+| Rank limit | Four through the Fool’s prologue. Five begins with the Magician at 025. |
+| Trumps | On the board, wild, and fired whenever a stroke clears them |
+| The Fool | The Fool leaves four canes when cleared. |
+| Dropped | Summed scoring, area scoring and its bonus, feeding, the hand, loans, spreads and certificates |
+
+## What was tried on the way
+
+Four versions of scoring were built and measured on the playtest boards.
+
+| Version | Result |
+|---|---|
+| Covered targets add up their suit | Shapes made nearly every scoring stroke. Goals rose to 97–250. |
+| Only shapes with an accepted mark score | More setups, uneven levels |
+| Covered targets count what they ask for, plus four for matching corners | A scoring shape on 70–100% of turns on most layouts |
+| Rank is reach: a made card flies to a target, exact distance counts double | Balanced in automated play. Playtested as too confusing: direction, distance and sums in one gesture. |
+| **Draw into targets, rank is jump, clear-only shapes** | Current |
+
+## Measurements of the current rules
+
+Early campaign probes on an earlier revision of the [playtest catalog](../assets/puzzles/marks.json), ranks 60/25/15, limit Three.
+
+| Level | Goal | Fastest clear found, of the limit | Turns with a possible delivery |
+|---|---:|---|---:|
+| 001, Aces | 20 | 16 of 24: 10 deliveries, 5 shapes, 1 other trace | 78% |
+| 002, Aces | 20 | 13 of 24: 10 deliveries, 3 shapes | 66% |
+| 003, Aces | 20 | 20 of 24: 10 deliveries, 10 shapes | 50% |
+| 004 | 30 | 18 of 24: 11 deliveries, 7 shapes | 100% |
+| 005 | 25 | 19 of 24: 9 deliveries, 10 shapes | 44% |
+| 006, requests | 5 and 10 cards | 22 of 30: 15 deliveries, 7 shapes | 78% |
+| 007, powers | 15 and 20 | 24 of 30: 14 deliveries, 8 shapes, 2 other traces | 92% |
+| 008, powers and pivots | 20 and 25 | 22 of 30: 17 deliveries, 5 shapes | 85% |
+| 009, powers and diamonds | 20 and 20 | 21 of 30: 14 deliveries, 6 squares, 1 diamond | 81% |
+
+The first playtest found 001 and 002 asked for too much thought, so that iteration opened and refilled 001–003 with Aces only. Their jump lessons use the Two made earlier in the same trace. When only the refill was Aces, 114 of 200, 66 of 81 and 180 of 256 squares and rectangles were legal per turn. Every delivery needs two cards and a straight last step. Availability comes from random play before the goals were set. Without the straight step, a delivery was possible on 78% to 100% of turns and shapes were rarely needed. On 009 the refill limit took legal diamonds from 91% of turns to 51%, measured under the reach rules.
 
 ## Open questions
 
-1. **Dead pairs.** Under the limit of Three, 19% to 36% of pairs only swap or change nothing, depending on the rank mix. Swapping moves a high card sideways, which may be a useful trick or a frustration. If it frustrates, deal more Aces before changing the rule.
-2. **Too many Threes.** Packing never removes value, so Threes gather on a board with little aiming. Rank shapes and rank diamonds answer them. Watch the rank mix after twenty strokes.
-3. **Two marks to read.** Can players see rank corners as quickly as suit corners?
-4. **Wild trumps.** Wilds ease the board. Is one trump in forty arrivals rare enough?
-5. **Covered trumps.** Firing when covered makes large shapes set trumps off. Do players feel that as a payoff or an accident?
-6. **Rank limit by chapter.** Does the rise to Five at 026 surprise players who learned Three?
-7. **Beyond Five.** Can Seven or Ten emblems be read at thumb size?
-8. **Rite and Bargain**, and **Reap and the rank diamond**: are they different enough?
+1. **Are deliveries balanced?** 004 allows one on every random turn, and 005 on 44%. Adjust their terrain and supply.
+2. **Is a jump readable?** Can players see how far a Three goes before they draw?
+3. **Do refused traces frustrate?** A path into a target that wants another card does nothing.
+4. **Dead pairs.** 19% to 36% of adjacent pairs only swap or change nothing, depending on the rank mix.
+5. **Two marks to read.** Can players spot rank pivots as quickly as they spot matching suits?
+6. **Powers and trumps.** Are Kindle, Flow, Cut and Weigh clearly different from the trumps that work on a row, an edge or a mark?
+7. **Diamonds.** Are they rare enough, and do players spot all the cards of the suit before they clear it?
+8. **Beyond Five.** Can Seven or Ten emblems be read, and is a jump of nine cells meaningful?
 
 ## Earlier playtest findings that still apply
 
@@ -60,10 +90,11 @@ A fifth suit would lower random matches from 25% to 20% and leave any-suit squar
 
 | Pattern | The decision |
 |---|---|
-| Two jobs, one stroke | Clear an area, feed a target and drop a trump |
+| Two jobs, one stroke | Deliver a card and use its power to set up the next |
 | Sculpt the fall | Choose a trace's shape to bring two cards level |
 | Leave the right ones | Choose which cards stay as partners or corners |
 | Arrive from behind | Route the trace so its last segment faces the target |
+| Jump the gap | Build the rank that crosses the gap, or clear the gap |
 | Make the exact card | Choose which cards add to the request |
 | Suit or rank | The same corners could serve a suit plan or a rank plan |
 | Spend or save | Use a trump as a wild card now, or for its power later |

@@ -92,6 +92,7 @@ class BoardTargetCounter extends StatelessWidget {
     required this.pitch,
     required this.placement,
     required this.abstractStyle,
+    this.previewing = false,
     super.key,
   });
 
@@ -100,15 +101,20 @@ class BoardTargetCounter extends StatelessWidget {
   final double pitch;
   final BoardTargetPlacement placement;
   final bool abstractStyle;
+  final bool previewing;
 
   @override
   Widget build(BuildContext context) {
     final stacked = placement.stacked && value.contains('/');
     final size = (pitch * .27).clamp(11.0, 16.0);
-    final color = abstractStyle ? paper : ink;
+    final color = abstractStyle && !previewing ? paper : ink;
     return DecoratedBox(
       decoration: BoxDecoration(
-        color: abstractStyle ? ink : const Color(0xFFFFF3D8),
+        color: previewing
+            ? paleGold
+            : abstractStyle
+            ? ink
+            : const Color(0xFFFFF3D8),
         borderRadius: BorderRadius.circular(abstractStyle ? 2 : 4),
       ),
       child: Padding(

@@ -18,6 +18,7 @@ class Turn {
     this.markersBefore,
     this.markerSwaps, {
     this.valuesBefore = const {},
+    this.powersBefore = const {},
   });
 
   final Stroke stroke;
@@ -28,13 +29,14 @@ class Turn {
   final Map<int, int> markersBefore;
   final List<MarkerSwap> markerSwaps;
   final Map<int, int> valuesBefore;
+  final Map<int, BoardPower> powersBefore;
 }
 
 typedef MarkerSwap = ({int target, int from, int to});
 
 class PuzzleDeal {
   PuzzleDeal(this.puzzle) : _board = puzzle.opening {
-    if (!_checker.hasLegalStroke(_board)) {
+    if (!_checker.hasLegalStroke(_board, values: values, powers: powers)) {
       throw FormatException(
         'Puzzle ${puzzle.id} needs a legal opening stroke.',
       );
@@ -44,6 +46,7 @@ class PuzzleDeal {
   final PuzzleDefinition puzzle;
   List<Suit?> _board;
   late Map<int, int> _values = puzzle.openingValues;
+  late Map<int, BoardPower> _powers = puzzle.openingPowers;
   late final _checker = StrokeChecker(puzzle);
   late final _refill = PuzzleRefill(puzzle, _checker);
   int _moves = 0;
@@ -86,6 +89,7 @@ class PuzzleDeal {
 
   List<Suit?> get board => _board;
   Map<int, int> get values => _values;
+  Map<int, BoardPower> get powers => _powers;
   int valueAt(int cell) => _values[cell] ?? 1;
   TargetLink? get link => _link;
   int get moves => _moves;
@@ -108,17 +112,38 @@ class PuzzleDeal {
 
   bool get linkAvailable => puzzle.linkHand != null && !_linkSpent && !finished;
 
+  Map<int, int> get _aimableMarkers => {
+    for (final marker in puzzle.movingMarkers.values)
+      if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
+  };
+
+  List<int>? traceCells(List<int> path) => _checker.trail(
+    board,
+    values,
+    path,
+    markers: _aimableMarkers,
+    powers: powers,
+  );
+
+  bool canJumpPast(List<int> path, int cell) => _checker.canJumpPast(
+    board,
+    values,
+    path,
+    cell,
+    markers: _aimableMarkers,
+    powers: powers,
+  );
+
   Stroke? inspect(List<int> path, {bool armLink = false}) => _checker.inspect(
     board,
     path,
     link: link,
-    aimableMarkers: {
-      for (final marker in puzzle.movingMarkers.values)
-        if (_markerReleased(marker)) markerCells[marker.start]!: marker.start,
-    },
+    aimableMarkers: _aimableMarkers,
     armLink: armLink && linkAvailable,
     values: values,
     progress: _progress,
+    powers: powers,
+    move: moves,
   );
 
   bool _matchesGuide(Stroke stroke, GuideMove guide) {
@@ -131,7 +156,10 @@ class PuzzleDeal {
     }
     if (guide.cue == GuideCue.merge && stroke.merge == null ||
         guide.cue == GuideCue.exactAim &&
-            (stroke.isShape || stroke.deliveries.isEmpty) ||
+            (stroke.isShape ||
+                stroke.delivery == null && stroke.deliveries.isEmpty) ||
+        (guide.cue == GuideCue.power || guide.cue == GuideCue.moving) &&
+            stroke.delivery == null ||
         guide.cue == GuideCue.exactSquare &&
             (!stroke.isRectangle || stroke.deliveries.isEmpty)) {
       return false;
@@ -147,7 +175,8 @@ class PuzzleDeal {
     if (stroke.path.indexed.every((step) => step.$2 == guide.path[step.$1])) {
       return true;
     }
-    return guide.cue != GuideCue.aim &&
+    return puzzle.rankLimit == null &&
+        guide.cue != GuideCue.aim &&
         guide.cue != GuideCue.merge &&
         guide.cue != GuideCue.exactAim &&
         guide.cue != GuideCue.linkedAim &&
@@ -166,6 +195,7 @@ class PuzzleDeal {
     }
     final before = board;
     final valuesBefore = values;
+    final powersBefore = powers;
     final progressBefore = _progress;
     final linkBefore = _link;
     final markersBefore = markerCells;
@@ -206,6 +236,7 @@ class PuzzleDeal {
       }
     }
     _progress = Map.unmodifiable(progress);
+    final swaps = _markerSteps();
     final settled = _refill.settle(
       before,
       stroke,
@@ -213,28 +244,28 @@ class PuzzleDeal {
       keepPlayable: guide == null && !finished,
       occupied: markersBefore.values.toSet(),
       valuesBefore: valuesBefore,
+      powersBefore: powersBefore,
       progress: _progress,
+      markerSteps: swaps,
+      markerCells: markersBefore,
     );
     _board = settled.board;
     _values = settled.values;
-    final swaps = <MarkerSwap>[];
-    if (markersBefore.isNotEmpty) {
+    _powers = settled.powers;
+    if (swaps.isNotEmpty) {
       final positions = Map<int, int>.of(markersBefore);
       final swapped = List<Suit?>.of(_board);
       final swappedValues = Map<int, int>.of(_values);
-      for (final marker in puzzle.movingMarkers.values) {
-        final destination = nextMarkerCell(marker);
-        if (destination == null || positions.containsValue(destination)) {
-          continue;
-        }
-        final source = positions[marker.start]!;
+      final swappedPowers = Map<int, BoardPower>.of(_powers);
+      for (final (:target, from: source, to: destination) in swaps) {
         swapped[source] = swapped[destination];
         swapped[destination] = null;
+        final power = swappedPowers.remove(destination);
+        if (power != null) swappedPowers[source] = power;
         final value = swappedValues.remove(destination);
         if (value != null) swappedValues[source] = value;
-        positions[marker.start] = destination;
-        swaps.add((target: marker.start, from: source, to: destination));
-        if (marker case MarkerDrift(
+        positions[target] = destination;
+        if (puzzle.movingMarkers[target] case MarkerDrift(
           :final start,
           :final shelter,
           :final eddy,
@@ -245,6 +276,7 @@ class PuzzleDeal {
       }
       _board = List.unmodifiable(swapped);
       _values = Map.unmodifiable(swappedValues);
+      _powers = Map.unmodifiable(swappedPowers);
       _markerCells = Map.unmodifiable(positions);
     }
     return Turn(
@@ -256,7 +288,21 @@ class PuzzleDeal {
       markersBefore,
       List.unmodifiable(swaps),
       valuesBefore: valuesBefore,
+      powersBefore: powersBefore,
     );
+  }
+
+  List<MarkerSwap> _markerSteps() {
+    final positions = Map<int, int>.of(markerCells);
+    final steps = <MarkerSwap>[];
+    for (final marker in puzzle.movingMarkers.values) {
+      final destination = nextMarkerCell(marker);
+      if (destination == null || positions.containsValue(destination)) continue;
+      final source = positions[marker.start]!;
+      positions[marker.start] = destination;
+      steps.add((target: marker.start, from: source, to: destination));
+    }
+    return steps;
   }
 
   Stroke? get demonstration {

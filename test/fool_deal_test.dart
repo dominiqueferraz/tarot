@@ -87,6 +87,7 @@ PuzzleDefinition _linkBoard({
     if (thirdTarget) _target('C2', 'C', 'millInlet'),
   ],
   linkHand: hand,
+  ribbons: const ['W', 'W', 'C', 'C', 'C'],
   markerCircuit: moving ? {'cells': 'C4 D4'} : null,
 );
 
@@ -408,9 +409,10 @@ void main() {
     final ribbons = (puzzle.refill as RibbonRefill).columns;
     final unsupplied = {
       for (var column = 0; column < size.columns; column++)
-        if (!ribbons[column].contains(suit) &&
+        if (!ribbons[column].any((piece) => piece.suit == suit) &&
             !puzzle.guide.any(
-              (lesson) => lesson.arrivals[column].contains(suit),
+              (lesson) =>
+                  lesson.arrivals[column].any((piece) => piece.suit == suit),
             ) &&
             !puzzle.opening.indexed.any(
               (entry) => size.columnOf(entry.$1) == column && entry.$2 == suit,

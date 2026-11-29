@@ -19,6 +19,7 @@ import 'package:tarot_squared/main.dart' as app;
 
 import '../test/board_ui_harness.dart';
 import '../test/campaign_replays.dart';
+import '../test/marks_replays.dart';
 
 final _english = lookupAppLocalizations(const Locale('en'));
 final _portuguese = lookupAppLocalizations(const Locale('pt'));
@@ -135,6 +136,59 @@ void main() {
         await tester.tap(find.byTooltip(_english.close));
         await tester.pumpAndSettle();
         expect(find.byKey(_previewKey), findsNothing);
+      }
+    });
+
+    testWidgets('replays ranked playtest levels in ${edition.name}', (
+      tester,
+    ) async {
+      final catalog = PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/marks.json'),
+      );
+      await launch(tester, catalog, edition);
+      for (final puzzle in catalog.puzzles) {
+        final deal = PuzzleDeal(puzzle);
+        final stop = find.byKey(Key('phase-${puzzle.id}'));
+        await tester.ensureVisible(stop);
+        await tester.tap(stop);
+        await tester.pumpAndSettle();
+        expect(find.byKey(_previewKey), findsOneWidget);
+        expect(
+          find.descendant(
+            of: find.byKey(_previewKey),
+            matching: find.text(difficultyName(_english, puzzle.difficulty)),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.text(puzzleWords(_english, puzzle.textKey).objective),
+          findsOneWidget,
+        );
+        await _play(tester);
+        for (final step in marksReplays[puzzle.id]!.clear.split('/')) {
+          await _replayMove(tester, deal, step);
+        }
+        expect(deal.won, isTrue, reason: puzzle.id);
+        expect(
+          find.bySemanticsLabel(_english.starRating(deal.stars)),
+          findsOneWidget,
+        );
+        if (puzzle.awardsFool) {
+          final award = find.byKey(const Key('fool-power-acquisition'));
+          expect(award, findsOneWidget);
+          await tester.tap(
+            find.descendant(
+              of: award,
+              matching: find.byTooltip(_english.close),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        final path = find.widgetWithText(DialogAction, _english.returnToPath);
+        await tester.ensureVisible(path);
+        await tester.tap(path);
+        await tester.pumpAndSettle();
+        expect(find.byKey(_pathKey), findsOneWidget);
       }
     });
 
@@ -478,6 +532,13 @@ Future<void> _replayMove(
     size,
     path,
     beforeRelease: () {
+      if (puzzle.rankLimit != null) {
+        final preview = _tableau(tester).preview;
+        expect(preview?.gains, turn!.stroke.gains, reason: step);
+        expect(preview?.card, turn.stroke.card, reason: step);
+        expect(preview?.delivery, turn.stroke.delivery, reason: step);
+        expect(_tableau(tester).board, turn.before, reason: step);
+      }
       if (!puzzle.groupsTraces) return;
       final tableau = _tableau(tester);
       expect(tableau.preview?.merge, turn!.stroke.merge, reason: step);
@@ -498,6 +559,7 @@ Future<void> _replayMove(
   );
   final tableau = _tableau(tester);
   expect(tableau.values, deal.values, reason: '${puzzle.id} $step');
+  expect(tableau.powers, deal.powers, reason: '${puzzle.id} $step');
   for (final entry in puzzle.targets.entries) {
     final label = size.cellLabel(entry.key);
     final counter = find.byKey(Key('target-value-$label'));

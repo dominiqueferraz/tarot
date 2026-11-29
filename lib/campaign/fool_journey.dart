@@ -18,6 +18,7 @@ Future<void> showFoolJourney(
   Artwork artwork,
   Set<FoolFragment> earned, {
   bool linkAcquired = false,
+  bool foolAcquired = false,
   bool acquiring = false,
 }) {
   final strings = AppLocalizations.of(context)!;
@@ -26,7 +27,11 @@ Future<void> showFoolJourney(
   return showDialog<void>(
     context: context,
     builder: (context) => PaperDialog(
-      key: Key(acquiring ? 'link-acquisition' : 'fool-journey'),
+      key: Key(
+        acquiring
+            ? (foolAcquired ? 'fool-power-acquisition' : 'link-acquisition')
+            : 'fool-journey',
+      ),
       title: linkAcquired ? strings.linkPower : strings.foolChapter,
       titleContent: linkAcquired
           ? (artwork.isMinimalist
@@ -64,7 +69,7 @@ Future<void> showFoolJourney(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          if (linkAcquired) ...[
+          if (linkAcquired || foolAcquired) ...[
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 156),
@@ -116,15 +121,16 @@ Future<void> showFoolJourney(
               ),
             ),
             Text(
-              strings.linkDescription,
+              foolAcquired ? strings.helpFoolPower : strings.linkDescription,
               textAlign: TextAlign.center,
               style: labelType.copyWith(letterSpacing: 0, height: 1.25),
             ),
-            Text(
-              strings.linkUsesPerAttempt,
-              textAlign: TextAlign.center,
-              style: labelType.copyWith(color: mutedInk, letterSpacing: 0),
-            ),
+            if (linkAcquired)
+              Text(
+                strings.linkUsesPerAttempt,
+                textAlign: TextAlign.center,
+                style: labelType.copyWith(color: mutedInk, letterSpacing: 0),
+              ),
           ] else ...[
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 172),

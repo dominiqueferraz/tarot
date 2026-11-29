@@ -15,6 +15,10 @@ enum Suit {
       _named(values, symbol, (suit) => suit.symbol, 'suit');
 }
 
+typedef Piece = ({Suit suit, int rank});
+
+enum BoardPower { fool, cane }
+
 enum PuzzleScene {
   ridge,
   quay,
@@ -65,6 +69,9 @@ enum PuzzleTextKey {
   nightCord,
   bankPath,
   landingTable,
+  quayAtDusk,
+  brokenJetty,
+  gatedCrossing,
 }
 
 enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
@@ -118,10 +125,17 @@ enum GuideCue {
   exactAim,
   exactSquare,
   wildcard,
+  rankCorners,
+  jump,
+  pivot,
+  power,
   linkSquare,
   linkedAim,
   waterRoute,
-  waterEnclose;
+  waterEnclose,
+  fool,
+  cane,
+  moving;
 
   bool get createsLink => this == linkSquare;
   bool get isDiamond => this == diamond;
@@ -137,7 +151,7 @@ class GuideMove {
   final GuideCue cue;
   final List<int> path;
   final HintPlacement hint;
-  final List<List<Suit>> arrivals;
+  final List<List<Piece>> arrivals;
 
   factory GuideMove._read(Map<String, Object?> data, BoardSize size) {
     final cue = _field<String>(data, 'cue');
@@ -182,12 +196,15 @@ class GuideMove {
 }
 
 sealed class Refill {
-  const Refill();
+  const Refill(this.seed);
+
+  final int seed;
 
   factory Refill._read(Map<String, Object?> data, int width) {
     return switch (_field<String>(data, 'type')) {
       'ribbons' => RibbonRefill(
         _columns(_field<List<Object?>>(data, 'columns'), width),
+        seed: data['seed'] == null ? 0 : _field<int>(data, 'seed'),
       ),
       'guided' => GuidedRefill(
         _field<int>(data, 'seed'),
@@ -201,6 +218,21 @@ sealed class Refill {
               Suit.read(entry.key),
             ),
         ]),
+        ranks: data['ranks'] == null
+            ? null
+            : List.unmodifiable([
+                for (final entry in _field<Map<String, Object?>>(
+                  data,
+                  'ranks',
+                ).entries)
+                  ...List<int>.filled(
+                    _boundedInt(entry.value, 1, 32, 'rank weight'),
+                    _boundedInt(int.tryParse(entry.key), 1, 5, 'rank'),
+                  ),
+              ]),
+        diamonds: data['diamonds'] == null
+            ? null
+            : _boundedInt(data['diamonds'], 0, 99, 'diamonds'),
       ),
       final type => throw FormatException('Unknown refill type: $type.'),
     };
@@ -208,23 +240,27 @@ sealed class Refill {
 }
 
 class RibbonRefill extends Refill {
-  const RibbonRefill(this.columns);
-  final List<List<Suit>> columns;
+  const RibbonRefill(this.columns, {int seed = 0}) : super(seed);
+  final List<List<Piece>> columns;
 }
 
 class GuidedRefill extends Refill {
-  GuidedRefill(this.seed, this.supply) {
+  GuidedRefill(super.seed, this.supply, {this.ranks, this.diamonds}) {
     if (supply.isEmpty) {
       throw const FormatException('Guided refill needs suit weights.');
     }
   }
-  final int seed;
   final List<Suit> supply;
+  final List<int>? ranks;
+  final int? diamonds;
 }
 
 class PuzzleRules {
   PuzzleRules._read(Map<String, Object?> data)
-    : shapeProgress = _boundedInt(
+    : stockRefill = data['stockRefill'] == null
+          ? false
+          : _field<bool>(data, 'stockRefill'),
+      shapeProgress = _boundedInt(
         data['shapeProgress'],
         1,
         99,
@@ -267,6 +303,7 @@ class PuzzleRules {
         'refillAimWeight',
       );
 
+  final bool stockRefill;
   final int shapeProgress;
   final int cornerProgressPerPiece;
   final int refillSamples;
@@ -290,6 +327,7 @@ class PuzzleTarget {
     this.kind, {
     this.aimDirection,
     this.requirements = const {},
+    this.slots = const [],
   });
 
   final Suit suit;
@@ -299,6 +337,13 @@ class PuzzleTarget {
   final TargetKind kind;
   final BoardDirection? aimDirection;
   final Map<Suit, int> requirements;
+  final List<int> slots;
+
+  int? slotAt(int progress) => progress < slots.length ? slots[progress] : null;
+
+  bool takesCard(int rank, int progress) =>
+      progress < quota && (slots.isEmpty || slots[progress] == rank);
+
   bool get isExact => requirements.isNotEmpty;
   int get rank => requirements.values.singleOrNull ?? 1;
 
@@ -403,6 +448,7 @@ class PuzzleDefinition {
     required this.size,
     required this.opening,
     required this.openingValues,
+    required this.openingPowers,
     required this.targets,
     required this.masked,
     required this.rocks,
@@ -418,6 +464,9 @@ class PuzzleDefinition {
     required this.allowsDiamonds,
     required this.allowsMixedSquares,
     required this.rules,
+    required this.rankLimit,
+    required this.markerPowers,
+    required this.pivots,
   });
 
   final String id;
@@ -426,6 +475,7 @@ class PuzzleDefinition {
   final BoardSize size;
   final List<Suit?> opening;
   final Map<int, int> openingValues;
+  final Map<int, BoardPower> openingPowers;
   final Map<int, PuzzleTarget> targets;
   final Set<int> masked;
   final Set<int> rocks;
@@ -441,6 +491,16 @@ class PuzzleDefinition {
   final bool allowsDiamonds;
   final bool allowsMixedSquares;
   final PuzzleRules rules;
+  final int? rankLimit;
+  final bool markerPowers;
+  final bool pivots;
+
+  bool get awardsFool => guide.any((move) => move.cue == GuideCue.fool);
+
+  bool get showsRanks => rankLimit != null || groupsTraces;
+
+  bool requestsCard(PuzzleTarget target) =>
+      rankLimit == null ? groupsTraces : target.slots.isNotEmpty;
 
   bool get groupsTraces => targets.values.any((target) => target.isExact);
 
@@ -459,6 +519,7 @@ class PuzzleDefinition {
     PuzzleRules rules, {
     required bool allowsDiamonds,
     required bool allowsMixedSquares,
+    required int? rankLimit,
   }) {
     final id = _field<String>(data, 'id');
     final scene = _field<String>(data, 'scene');
@@ -504,15 +565,34 @@ class PuzzleDefinition {
         requirements[Suit.read(requirement.key)] = _boundedInt(
           requirement.value,
           1,
-          5,
+          rankLimit ?? 5,
           'target requirement',
         );
+      }
+      final slots = entry['slots'] == null
+          ? const <int>[]
+          : [
+              for (final text in _field<String>(
+                entry,
+                'slots',
+              ).trim().split(RegExp(r'\s+')))
+                _boundedInt(int.tryParse(text), 1, rankLimit ?? 5, 'slot'),
+            ];
+      if (rankLimit == null
+          ? slots.isNotEmpty
+          : requirements.isNotEmpty ||
+                slots.isNotEmpty && entry.containsKey('quota')) {
+        throw const FormatException('A ranked target needs pips or slots.');
       }
       targets[cell] = PuzzleTarget(
         requirements.keys.firstOrNull ??
             Suit.read(_field<String>(entry, 'suit')),
         _boundedInt(
-          entry['quota'] ?? entry['light'] ?? (requirements.isEmpty ? null : 1),
+          slots.isNotEmpty
+              ? slots.length
+              : entry['quota'] ??
+                    entry['light'] ??
+                    (requirements.isEmpty ? null : 1),
           1,
           999,
           'target.quota',
@@ -536,6 +616,7 @@ class PuzzleDefinition {
               )
             : null,
         requirements: Map.unmodifiable(requirements),
+        slots: List.unmodifiable(slots),
       );
     }
     if (targets.isEmpty ||
@@ -557,6 +638,13 @@ class PuzzleDefinition {
       for (var cell = 0; cell < symbols.length; cell++)
         if (symbols[cell] == '.' || symbols[cell] == '#') cell,
     };
+    final openingPowers = {
+      for (final (cell, symbol) in symbols.indexed)
+        if (symbol == 'F') cell: BoardPower.fool,
+    };
+    if (openingPowers.isNotEmpty && rankLimit == null) {
+      throw const FormatException('The Fool needs a ranked board.');
+    }
     final openingValues = <int, int>{};
     if (data.containsKey('openingValues')) {
       for (final entry in _field<Map<String, Object?>>(
@@ -564,10 +652,37 @@ class PuzzleDefinition {
         'openingValues',
       ).entries) {
         final cell = size.parseCell(entry.key);
-        if (masked.contains(cell) || targets.containsKey(cell)) {
+        if (masked.contains(cell) ||
+            targets.containsKey(cell) ||
+            openingPowers.containsKey(cell)) {
           throw const FormatException('An opening value needs a piece.');
         }
-        openingValues[cell] = _boundedInt(entry.value, 2, 5, 'opening value');
+        openingValues[cell] = _boundedInt(
+          entry.value,
+          2,
+          rankLimit ?? 5,
+          'opening value',
+        );
+      }
+    }
+    if (data['ranks'] case final List<Object?> ranks) {
+      final digits = _boardRows(ranks).join();
+      if (digits.length != symbols.length) {
+        throw const FormatException('Ranks must match the board.');
+      }
+      for (var cell = 0; cell < symbols.length; cell++) {
+        if (symbols[cell] == 'L' ||
+            masked.contains(cell) ||
+            openingPowers.containsKey(cell)) {
+          continue;
+        }
+        final rank = _boundedInt(
+          int.tryParse(digits[cell]),
+          1,
+          rankLimit ?? 5,
+          'rank',
+        );
+        if (rank > 1) openingValues[cell] = rank;
       }
     }
     final moveLimit = _boundedInt(data['moves'], 1, 999, 'moves');
@@ -628,8 +743,11 @@ class PuzzleDefinition {
     ];
     final movingMarkers = {for (final marker in markers) marker.start: marker};
     if (movingMarkers.length != markers.length ||
-        movingMarkers.keys.any((start) => targets[start]!.isExact) ||
-        (markers.isNotEmpty && guide.isNotEmpty) ||
+        movingMarkers.keys.any(
+          (start) =>
+              targets[start]!.isExact || targets[start]!.slots.isNotEmpty,
+        ) ||
+        (rankLimit == null && markers.isNotEmpty && guide.isNotEmpty) ||
         markers.whereType<MarkerCircuit>().any(
           (marker) =>
               movingMarkers.containsKey(marker.gate) ||
@@ -656,11 +774,12 @@ class PuzzleDefinition {
       opening: List<Suit?>.unmodifiable([
         for (final symbol in symbols)
           switch (symbol) {
-            'L' || '.' || '#' => null,
+            'L' || '.' || '#' || 'F' => null,
             _ => Suit.read(symbol),
           },
       ]),
       openingValues: Map.unmodifiable(openingValues),
+      openingPowers: Map.unmodifiable(openingPowers),
       targets: Map.unmodifiable(targets),
       masked: Set.unmodifiable(masked),
       rocks: Set.unmodifiable(masked.where((cell) => symbols[cell] == '#')),
@@ -686,6 +805,9 @@ class PuzzleDefinition {
       allowsDiamonds: allowsDiamonds,
       allowsMixedSquares: allowsMixedSquares,
       rules: rules,
+      rankLimit: rankLimit,
+      markerPowers: data.containsKey('powers') && _field<bool>(data, 'powers'),
+      pivots: data.containsKey('pivots') && _field<bool>(data, 'pivots'),
     );
   }
 }
@@ -705,7 +827,10 @@ List<String> _boardRows(List<Object?> rows) {
 class PuzzleCatalog {
   const PuzzleCatalog._(this.puzzles);
 
-  static const assetPath = 'assets/puzzles/fool.json';
+  static const assetPath = String.fromEnvironment(
+    'PUZZLE_CATALOG',
+    defaultValue: 'assets/puzzles/fool.json',
+  );
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
 
@@ -717,6 +842,14 @@ class PuzzleCatalog {
     final rules = PuzzleRules._read(
       _field<Map<String, Object?>>(data, 'rules'),
     );
+    final rankLimit = data['rankLimit'] == null
+        ? null
+        : _boundedInt(data['rankLimit'], 2, 5, 'rankLimit');
+    if (rankLimit != null && data['mixedSquaresFrom'] != null) {
+      throw const FormatException(
+        'Ranked catalogs use the same corner rule for all levels.',
+      );
+    }
     final puzzles = <PuzzleDefinition>[];
     final ids = <String>{};
     final diamondFrom = data['diamondFrom'] == null
@@ -738,6 +871,7 @@ class PuzzleCatalog {
           rules,
           allowsDiamonds: allowsDiamonds,
           allowsMixedSquares: allowsMixedSquares,
+          rankLimit: rankLimit,
         );
         if (puzzle.id.isEmpty || !ids.add(puzzle.id)) {
           throw const FormatException(
@@ -777,7 +911,7 @@ class PuzzleCatalog {
   }
 }
 
-List<List<Suit>> _columns(
+List<List<Piece>> _columns(
   List<Object?> values,
   int width, {
   bool allowEmpty = false,
@@ -789,8 +923,22 @@ List<List<Suit>> _columns(
     throw FormatException('Supply must list $width column strings.');
   }
   return List.unmodifiable([
-    for (final column in values.cast<String>())
-      List<Suit>.unmodifiable(column.split('').map(Suit.read)),
+    for (final column in values.cast<String>()) _pieces(column),
+  ]);
+}
+
+final _piecePattern = RegExp('[A-Z][1-5]?');
+
+List<Piece> _pieces(String column) {
+  if (column.replaceAll(_piecePattern, '').isNotEmpty) {
+    throw FormatException('Invalid supply column: $column.');
+  }
+  return List.unmodifiable([
+    for (final match in _piecePattern.allMatches(column))
+      (
+        suit: Suit.read(match[0]![0]),
+        rank: match[0]!.length > 1 ? int.parse(match[0]![1]) : 1,
+      ),
   ]);
 }
 

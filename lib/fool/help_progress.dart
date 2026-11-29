@@ -20,7 +20,9 @@ enum HelpMechanic {
   linkedAim,
   fading,
   together,
-  directional;
+  directional,
+  fool,
+  cane;
 
   static Set<HelpMechanic> forCue(GuideCue cue) => switch (cue) {
     GuideCue.match => const {},
@@ -33,6 +35,12 @@ enum HelpMechanic {
     GuideCue.exactAim => const {exactAim},
     GuideCue.exactSquare => const {exactSquare},
     GuideCue.wildcard => const {wildCorners},
+    GuideCue.rankCorners => const {square, rectangle},
+    GuideCue.jump || GuideCue.power => const {aim},
+    GuideCue.pivot => const {merge},
+    GuideCue.fool => const {fool},
+    GuideCue.cane => const {cane},
+    GuideCue.moving => const {aim},
     GuideCue.waterRoute => const {blockers, aim},
     GuideCue.waterEnclose => const {blockers, rectangle, areaScoring},
     GuideCue.linkSquare => const {links},
@@ -70,6 +78,16 @@ class HelpProgress {
     if (firstLink < 0 || clearedCount < firstLink) {
       _revealed.removeAll({HelpMechanic.links, HelpMechanic.linkedAim});
     }
+    final firstDiamond = catalog.puzzles.indexWhere(
+      (puzzle) => puzzle.allowsDiamonds,
+    );
+    if (firstDiamond < 0 || clearedCount < firstDiamond) {
+      _revealed.remove(HelpMechanic.diamond);
+    }
+    final firstFool = catalog.puzzles.indexWhere((puzzle) => puzzle.awardsFool);
+    if (firstFool < 0 || clearedCount < firstFool) {
+      _revealed.removeAll({HelpMechanic.fool, HelpMechanic.cane});
+    }
   }
 
   final Future<void> Function(List<String>)? save;
@@ -102,6 +120,8 @@ class HelpProgress {
     final board = puzzle.size;
     reveal({
       HelpMechanic.refill,
+      if (stroke.powerReplacements.isNotEmpty) HelpMechanic.fool,
+      if (stroke.caneLines.isNotEmpty) HelpMechanic.cane,
       if (faded) HelpMechanic.fading,
       if (stroke.isDiamond) ...{
         HelpMechanic.diamond,
@@ -118,7 +138,8 @@ class HelpProgress {
         if (stroke.merge != null) HelpMechanic.merge,
         if (stroke.deliveries.isNotEmpty) HelpMechanic.exactAim,
         if (stroke.gains.isNotEmpty) HelpMechanic.aim,
-        if (stroke.gains.length > 1) HelpMechanic.linkedAim,
+        if (stroke.gains.length > 1 && stroke.caneGains.isEmpty)
+          HelpMechanic.linkedAim,
       },
     });
   }

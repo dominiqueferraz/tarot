@@ -1,6 +1,6 @@
 # Mechanics
 
-This is the master reference for the rules of Tarot Squared. Record every new or changed rule here, with its conditions, scoring, turn order and interactions. [Trump powers](trumps.md) · [When each rule arrives](campaign.md#schedule) · [Product requirements](product-requirements.md)
+This is the master reference for the rules of Tarot Squared. Record every new or changed rule here, with its conditions, effects, turn order and interactions. [Trump powers](trumps.md) · [When each rule arrives](campaign.md#schedule) · [Product requirements](product-requirements.md)
 
 | Status | Meaning |
 |---|---|
@@ -12,12 +12,13 @@ Unmarked rules are Adopted.
 ## The core in one page
 
 1. **Cards have a suit and a rank.** Wands, Cups, Swords and Coins, from Ace upward.
-2. **Every stroke has a mark.** The mark is what its cards share: a suit or a rank.
-3. **A trace adds up.** Join cards of one suit. A target at the end of the path takes the total. With no target there, the total stays on the board.
-4. **A shape clears an area.** Close a square, rectangle or diamond whose corners share a mark.
-5. **Trumps are wild and fire when cleared.**
+2. **A trace makes a card.** Join cards of one suit. Their ranks add up into one card at the end of the path.
+3. **Rank is jump.** A step can reach as far as the rank of the card made so far.
+4. **Draw into a target to fill it.** Pip targets take every pip in the chain. Exact targets take the last card’s printed suit and rank. Stop before a target and the cards stay on the board.
+5. **Shapes clear.** Squares and rectangles clear their area. Use one suit or one of each suit at their four corners. Diamonds need one suit at all four tips and clear that suit across the board. Any ranks work. Shapes score nothing.
+6. **Trumps are wild and fire when cleared.** The Fool leaves four canes. Trace through one to sweep a row or column and feed the matching markers.
 
-These five rules hold from the level that teaches them to the end of the game. Later rules add to the board around them.
+Shapes arrange the board and traces act on the targets. These rules hold from the level that teaches them to the end of the game.
 
 ## Cards
 
@@ -27,63 +28,54 @@ These five rules hold from the level that teaches them to the end of the game. L
 
 | Chapters | Limit | Status |
 |---|---|---|
-| The Fool · 001–025 | Three | Adopted |
-| I · The Magician onward · from 026 | Five | Adopted |
+| The Fool · 001–024 | Four | Adopted |
+| I · The Magician onward · from 025 | Five | Adopted |
 | Later raises, up to Ten | Each raise opens an act. Seven from 171 and Ten from 311 are the draft. | Proposed, subject to a thumb-size reading test |
 
-Raising the limit changes a number in a known rule, so it uses no debut slot. Ranks above the limit are never dealt, requested or made.
+Raising the limit changes a number in a known rule, so it uses no debut slot. Ranks above the limit are never dealt, asked for or made.
 
 - **Rank mix.** Each level's supply states the ranks it deals as well as its suits. The mix is the main difficulty dial. [Choosing a rank mix](#choosing-a-rank-mix)
 
 ## Strokes
 
-A stroke is a trace or a shape. Each committed stroke spends one move.
+A stroke is a trace or a shape. Each committed stroke spends one move. The first segment sets the gesture's direction type. Row and column strokes accept horizontal and vertical segments. Diamonds accept diagonal segments. Backtrack to the start to switch direction type.
 
 ### Trace
 
-- **Path.** Join two or more cards of one suit along rows and columns. The path can turn and visits each cell once. Its mark is the suit.
-- **Drawing.** Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
-- **Aim.** The last segment points at the next cell. If a target there accepts the trace, the trace is aimed. Otherwise it is unaimed.
+- **Path.** Join cards of one suit along rows and columns. The path can turn and visits each cell once. Every trace needs at least two cards, including a trace into a target.
+- **Jump.** A step goes in a straight line to the next matching card or target within the rank of the card made so far, up to the rank limit. An Ace reaches the next cell, a Two skips one, a Three skips two and a Four skips three. Ace → Ace makes a Two, so its next step can skip one. A jump passes over other cards and water, and never over walls, a matching card or a target.
+- **Pivot.** From its debut, a step can also join two cards of the same rank and different suits. The last card sets the suit of the card the trace makes.
+- **Drawing.** Dragging across the skipped cells makes the same jump. Slide back to shorten the path, or return to its start to choose again. Release commits. On the keyboard, use the arrow keys to move, Space to mark, Enter to commit and Escape to cancel.
 - **Total.** Add the ranks of the ordinary cards. Trumps add nothing.
 
-| Where the trace points | Result |
-|---|---|
-| A target that takes its suit | The target gains the whole total. Every traced card clears. |
-| A target that requests one card | Pack the total (below). The target takes the card at the end of the path if it matches the request. Any remainder stays. |
-| Anywhere else | Pack the total. The cards stay on the board. |
+**Packing.** Split the total into as few cards as possible. Fill the last cell of the path to the rank limit, then the cell before it, and so on back along the path. Put the remainder last. Each cell keeps its suit. The other traced cells empty. Nothing is lost.
 
-**Packing.** Split the total into as few cards as possible. Fill the last cell of the path to the rank limit, then the cell before it, and so on back along the path. Put the remainder last. The other traced cells empty. Nothing is lost.
-
-| Trace, limit Three | Total | Left on the board |
+| Trace, limit Four | Total | Cards made |
 |---|---:|---|
 | Ace → Ace | 2 | Two |
-| Ace → Two | 3 | Three |
-| Two → Two | 4 | Three at the end, Ace before it |
-| Ace → Ace → Ace → Two | 5 | Three at the end, Two before it, two cells empty |
-| Three → Two | 5 | Three at the end, Two before it. The cards trade places. |
-| Two → Three, or Three → Three | 5 or 6 | The same cards in the same cells, so it isn't a stroke |
+| Two → Two | 4 | Four |
+| Ace → Ace → Ace → Two | 5 | Four at the end, Ace before it, two cells empty |
+| Three → Two | 5 | Four at the end, Ace before it |
+| Two → Four | 6 | The same cards in the same cells, so it isn't a stroke |
 
-A trace that would leave every cell unchanged isn't a stroke and spends nothing. While drawing, show the card or cards the trace would make.
+**Delivering.** End the path on a target. Go straight through the last card into the target. The rank built by the chain sets the final jump and the last card sets the suit. Match any printed direction. A pip target takes the whole chain and counts every pip, including before a pivot. The rank limit caps reach and cards on the board. The pip count can exceed it. An exact request takes the last ordinary card before the target, using its printed suit and rank. The preceding cards still determine reach and pack among themselves using their own pips. If the target refuses the delivery, the trace spends nothing.
 
-**Requests.** A request for Threes takes Ace → Two, or three Aces in one chain. A request for Twos takes Ace → Ace. Two → Two makes a Three and an Ace, so a request for Twos refuses it.
+A trace that delivers nothing and leaves every cell unchanged spends nothing. While drawing, show the path with an unbroken arc across water, the card it would make, the target's projected pip count and the cells its power would change.
 
 ### Squares and rectangles
 
 A square is a rectangle with equal sides. Both follow the same rules.
 
-- **Outline.** Close four straight sides along rows and columns. Start at a corner or along a side, in either direction.
-- **Corners.** The ordinary corners all share a suit, or all share a rank. At least two corners hold ordinary cards. If they share both, the mark is the suit.
-- **Wild corners.** Fixed targets and trumps match anything at a corner. A target can be wild whatever it scores or requests. Moving targets cannot be corners.
+- **Outline.** Close four straight sides along rows and columns. Start at a corner or along a side, in either direction. The guide and any recognised outline follow the straight perimeter as you draw, including across cards that a trace could jump over. Close the outline before releasing to commit it.
+- **Corners.** Use one suit at all four corners or one of each suit. Ranks may match, vary or repeat under either suit pattern. A target is never a corner. A trump matches anything, and at least two corners hold ordinary cards.
 - **Sides** can pass over any card, target or trump. Water and walls must stay off the outline and may lie inside it.
-- **Clear.** Every card inside and along the outline clears.
-- **Score.** Each covered target gains the total of the cleared cards of its own suit, however the corners matched. A request gains one for each cleared card that matches it. Directional and moving targets score only from aimed traces.
+- **Clear.** Every card inside and along the outline clears. Shapes score nothing and fire no target powers.
 
 ### Diamonds
 
 - **Outline.** Four equal diagonal sides with tips the same distance from one centre. The smallest spans two cell steps. The sides stay on playable cells and can enclose water.
-- **Tips** follow the corner rule: they share a suit or a rank, at least two are ordinary cards, and fixed targets and trumps are wild.
-- **Clear.** Every card on the board with the diamond's mark clears: every Cup, or every Three.
-- **Score.** Covered targets score from the cleared cards inside or along the diamond, under the shape rules.
+- **Tips.** All four tips must have the same suit. They can be any rank. A target is never a tip.
+- **Clear.** Every card of the tips’ suit clears at every rank, inside and outside the outline. Cards of other suits stay in place until gravity and refill. Diamonds score nothing.
 
 ### Invalid strokes
 
@@ -91,14 +83,25 @@ A gesture that forms no legal stroke spends nothing and changes nothing.
 
 ## Targets
 
-- **Fixed targets** are board objects with a name, an artwork, a scoring suit and a quota. Wands light lamps and markers, Cups fill inlets and basins, Swords cut cords, Coins load pans and ring bells.
-- **Requests.** A target can ask for copies of one card, such as seven Twos of Coins.
-- **Progress** stays between moves and stops at the quota. A filled target accepts nothing more, so a trace pointed at it is unaimed. The level clears when every goal is met.
-- **Display.** Each target shows its suit or requested card and its progress over its quota. The row above the board shows each distinct goal.
+- **Fixed targets** are board objects with a name, an artwork, a suit and a goal. Wands light lamps and markers, Cups fill inlets and basins, Swords cut cords, Coins load pans and ring bells.
+- **Pips.** Most targets have a goal in pips. A delivery fills as many pips as the entire chain contains. Goals are multiples of five, up to 50.
+- **Requests.** Some targets ask for exact cards in order, and each takes one card. The target shows the next card it wants. Requests debut at 006.
+- **Count.** Show progress over the goal, such as 12/35. The level clears when every goal is met. Filled pips stay filled, except on fading targets.
+
+### Target powers
+
+From their debut, each delivery acts once on the cards in the eight cells around the target. The power fires after the trace clears and packs, and before the fall. Fixed objects, water and empty cells are skipped.
+
+| Target | Power | Effect on the cards around it |
+|---|---|---|
+| Wands | Kindle | Rise one rank, up to the limit |
+| Cups | Flow | Move one step clockwise around it |
+| Swords | Cut | Clear |
+| Coins | Weigh | Take the rank of the delivered card |
 
 ### Moving targets
 
-A moving target takes aimed traces at its current cell. After refill it steps along its authored route, trading places with the card there. Setup strokes and misses advance it too. Markers step in authored order and wait while their next cell is blocked. Completing the deal holds each marker where it is.
+A moving target takes cards at its current cell, and its power acts there. After refill it steps along its authored route, trading places with the card there. Setup strokes and misses advance it too. Markers step in authored order and wait while their next cell is blocked. A gate can keep a marker in its berth and prevent collection until its fixed target is filled. Completing the deal holds each marker where it is.
 
 ## Trumps
 
@@ -110,23 +113,34 @@ A trump is a Major Arcana card on the board. It has no suit and no rank.
 - **Firing.** A trump fires whenever a stroke clears it: on the path, at a corner, or anywhere inside or along a shape. Inside or along a diamond counts as cleared.
 - **No aim and no second input.** A power reads the trump's cell, the stroke's mark and the board, so it works the same from a trace or a shape.
 - **What it sees.** A power acts on the cards still on the board after the stroke's clear and packing, before they fall. A trump covered by a large shape may find its neighbours already gone, so where it fires matters.
-- **Chains.** A trump cleared by another trump's power fires next.
+- **Chains.** Resolve powers in the order they are triggered, before gravity and refill. Start with powers used by the trace in path order, then powers cleared by the opening effect in board order. Powers cleared during a sweep join the end of the queue. Continue until the queue is empty. A piece fires at most once in a stroke.
 - **Order.** Fire along the path for a trace, and from the top-left cell row by row for a shape.
 - **Lasting powers** count paid strokes after the one that fired them. Show the count.
 - **Falling.** Trumps fall and are displaced like any card.
+
+### The Fool and canes
+
+The Fool can bridge suits in a trace or stand in for a missing corner or tip. Suit traces use the last ordinary card’s suit and count only ordinary pips.
+
+When consumed by a trace, shape, or another power, the Fool replaces four distinct playable cells with canes. The deal seeds the choice with the level’s number and paid move number, so the preview and commit agree. It uses occupied ordinary cells first and fills vacancies if needed.
+
+A cane joins a trace or a delivery without adding pips. It sweeps the row or column of the segment into it. A cane that starts the trace uses the outgoing segment. A sweep clears the full line across gaps and hits any power on that line. Each cane hit by a sweep queues a perpendicular sweep. A cane consumed by a shape leaves with the shape. A cane created earlier in the same resolution can join the queue if a later sweep reaches it.
+
+After the trace and marker effect, count the ordinary cards consumed by each cane sweep once. Send their pips to every open marker of the matching suit. An exact request advances only when a trace aims through its requested card. The preview marks swept cells and Fool replacements. The turn shows each sweep and carries the collected pips to their markers before the fall.
 
 [All 22 powers](trumps.md)
 
 ## Turn order
 
-1. Score the stroke's targets.
-2. Clear its cards and pack a trace's total.
-3. Fire trumps in order.
-4. Cap progress. If every goal is met, the level clears.
-5. Fade missed targets and resolve spills, on boards that use them.
-6. Settle and refill.
-7. Step moving targets.
-8. Shorten lasting powers. Check the move limit.
+1. Clear the stroke's cards and pack a trace's total.
+2. Deliver the card and fill pips or a request.
+3. Fire the target's power.
+4. Fire trumps in order.
+5. If every goal is met, the level clears.
+6. Fade missed targets and resolve spills, on boards that use them.
+7. Settle and refill.
+8. Step moving targets.
+9. Shorten lasting powers. Check the move limit.
 
 A level can clear on its last move.
 
@@ -135,14 +149,16 @@ A level can clear on its last move.
 - **Fall.** Each column settles downward. Cards keep their order and pass fixed targets and water. New cards enter at the top.
 - **Authored arrivals** supply exact cards for guided strokes.
 - **Measured ribbons** give each column its own repeating sequence.
-- **Guided supply** draws several candidate refills from seeded suit and rank weights and keeps the best-scoring one. Its scoring favours playable pairs, shapes and aimed hits. Author those weights per level, and keep them low enough that clusters stay close to the rates below.
+- **Guided supply** draws several candidate refills from seeded suit and rank weights and keeps the best-scoring one. Its scoring favours playable pairs and shapes. In ranked levels it also favours legal deliveries using two or three cards into unfinished fixed targets. It checks the target's next requested rank and approach direction, gives extra weight to two-card traces, and rewards distinct directions into a target. When scoring ranked refills, it favours boards that offer a different move after a shape or delivery. It gives other approaches more weight when the player repeatedly delivers into a target from the same direction. Author the supply weights per level and check that matching clusters and the ranks dealt stay near the intended rates.
+- **Seeded stock in the shipped catalog.** Refills draw from finite shuffled blocks. Guided levels draw from one block of weighted suits and ribbons draw from a block per column. The refill checks possible aims and shapes after marker movement, as well as nearby setup strokes, before choosing arrivals. Each stock block normally deals its full mix before it restarts. Playability repairs can adjust an arrival.
+- **Rarer diamonds.** A level can limit the diamonds its guided refill deals. It adjusts each candidate's arrivals within the level's supply to break ready diamonds above the limit and sets of three tips of the same suit, then scores the adjusted board. It never changes cards already on the board.
 - **Always playable.** If a refill would leave no legal stroke, adjust an arrival within the level's supply.
 - **Deterministic.** The same opening and choices reproduce the same refill.
 - **Fixed levels.** Entry, replay and retry use the same board and supply. A different layout is a different level.
 
 ### Choosing a rank mix
 
-Calculated chances for independently drawn cards, four equal suits and an open 6 × 6 board with 225 rectangle outlines. Trumps and target corners add to these counts. Grouped cards change them during play.
+Calculated chances under the previous corner rule, for independently drawn cards, four equal suits and an open 6 × 6 board with 225 rectangle outlines. The all-different requirement reduces legal shapes. Trumps and grouped cards change these counts during play.
 
 | Ranks dealt, in % | Limit | Legal shapes, average | Pairs that free a cell | Pairs that change nothing or only swap |
 |---|---|---:|---:|---:|
@@ -153,7 +169,7 @@ Calculated chances for independently drawn cards, four equal suits and an open 6
 | 35 · 25 · 20 · 10 · 10 | Five | 8 | 67% | 19% |
 | Equal Ace to Five | Five | 5 | 40% | 36% |
 
-Start the prologue near 60/25/15. A board of Aces alone makes every outline legal, so no level deals only Aces. Keep suits close to even: opening boards before this revision matched 34% of neighbours, against 25% for four even suits.
+Open 001–003 with Aces and use Aces for their guided arrivals, so their lessons make higher cards through player traces. Keep 001's refill all-Ace. From 002, use mixed ranks in free-play refills so an outline can change after it clears. Keep suits close to even: opening boards before this revision matched 34% of neighbours, against 25% for four even suits.
 
 ## Water and obstacles
 
@@ -166,17 +182,18 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 | Rule | What it does | Status |
 |---|---|---|
 | **Blank stones** | Cards with no suit or rank. They fall, block traces and can't be a corner. A shape's outline can pass over one. They clear only inside or along a square or rectangle. | Adopted |
-| **Directional targets** | Accept only traces whose last segment follows the printed arrow. Shapes clear around them without scoring them. | Adopted |
+| **Pivot traces** | A trace can step between cards of the same rank and different suits. | Adopted |
+| **Directional targets** | Accept only a last step along the printed arrow. | Adopted |
 | **Stone walls** | Fixed cells that block traces and outlines, like water. | Adopted |
-| **Fading targets** | Lose the printed amount after a paid stroke that gives them nothing, down to zero. | Adopted |
-| **Simultaneous fills** | Two targets must reach quota on one stroke. One that fills alone spills back by one. | Adopted |
+| **Fading targets** | Lose the printed pips after a paid stroke that gives them nothing, down to none. | Adopted |
+| **Simultaneous fills** | Two targets must finish within two strokes of each other. One that waits longer spills back by one. | Proposed |
 | **Tree trunks · broken flooring** | Blocked cells with their own silhouettes. | Proposed |
 | **Stone shelves** | Stop cards falling across a horizontal edge. | Proposed |
 | **Iron railings** | Block the edge between two playable cells. Both cells still hold cards. | Proposed |
-| **Thorns** | Block a cell until a Sword trace aimed at them cuts through. | Proposed |
+| **Thorns** | Block a cell until a Sword trace ends on them. | Proposed |
 | **Gates** | Hold a moving target until a named target is filled or cut. | Adopted |
 | **Competing berths** | Several moving targets share route cells. | Adopted |
-| **Elemental dignities** | An unaimed trace whose last segment points at a card of another suit changes that card's rank. Friendly suits raise it by one: Wands with Swords, Cups with Coins. Contrary suits lower it by one, and an Ace becomes a blank stone: Wands with Cups, Swords with Coins. Other pairs do nothing. | Adopted |
+| **Elemental dignities** | A trace that delivers nothing and whose last segment points at a card of another suit changes that card's rank. Friendly suits raise it by one: Wands with Swords, Cups with Coins. Contrary suits lower it by one, and an Ace becomes a blank stone: Wands with Cups, Swords with Coins. Other pairs do nothing. | Adopted |
 | **Court cards** | Page, Knight, Queen and King of each suit. Four of one court rank share a rank for corners. Each rank has one behaviour. | Adopted in outline, details below |
 
 **Court cards.** The Page can't be traced. It falls and gives its suit's nearest adjacent target one progress where it lands. The Knight steps one cell along its facing after each paid stroke, trading places with a card. The Queen stays when a stroke clears her. The King makes a trace that includes him aim in his facing. Settle each rank's value in a total before its debut.
@@ -189,21 +206,19 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 - **Stars.** One for a clear, two within par plus half the slack rounded up, three at or under par. A clear under par earns a distinct mark. One star is enough to advance.
 - **Lives.** The campaign shares five. Failing a level, or confirming departure from an unfinished one, spends one. Each returns after 20 minutes on its own timer, with the app closed too. Playing and retrying need a life.
 - **Retry** appears after a failure and restores the opening board, supply and progress.
-- **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Clears 001–010 award the Fool's journey fragments. Reset Levels resets campaign and help progress.
+- **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Clears 001–010 award the Fool's journey fragments. Reset Levels resets campaign and help progress and refills every life.
 
 ## Build status
 
-The app ships levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. Build the Adopted rules together, then recheck every shipped level.
+The app ships levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, exact requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
 
-| Rule | App today | To build |
+| Rule | Playtest build | Shipped campaign |
 |---|---|---|
-| Ranks dealt | Arrivals are Aces; two ranked cards on one opening board | Rank weights and ranked ribbons from 001 |
-| Trace total | One progress per card | Sum of ranks |
-| Unaimed trace | Clears before 006 and on boards without requests; groups up to Five on boards with them, and clears above Five | Pack with remainder everywhere, limit Three |
-| Requests | The last card counts | The packed card counts |
-| Corners | Squares accept any suits from 006; rectangles need one suit; markers are wild | One suit-or-rank rule for both from 001, with two ordinary corners |
-| Area score | Suit corners only, plus four for covered targets | Own suit's total, no bonus |
-| Diamonds | Suit only | Suit or rank |
-| Fool | Link from the Power Deck at 016 | Excuse trump at 011. Remove the Power Deck. |
-| Order | Diamonds at 011, Link at 016 | Swap those two blocks of levels. [Level map](levels/00-the-fool.md) |
-| Help and guides | Previous rules | Guides, help cards and localized strings |
+| Ranked cards, packing, jumps, drawing into targets | Built | Aces, adjacent aim, progress per card |
+| Pips and requests | Built | Quotas and requests |
+| Target powers, pivots | Built | None |
+| Squares and rectangles with one suit or four suits, clearing only | Built | Any-suit squares, area scoring |
+| Diamonds that clear a suit across the board | Built | Clear a suit |
+| Trumps, the Fool’s canes, no Power Deck | Fool built | Link from the Power Deck at 016 |
+| Level order | Playtest order | [Level map](levels/00-the-fool.md) |
+| Help, guides and strings in three languages | Built, translations need review | Previous rules |

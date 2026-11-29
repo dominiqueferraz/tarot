@@ -4,7 +4,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 
 import 'campaign_calibration.dart';
+import 'campaign_difficulty_debt.dart';
 import 'campaign_probe.dart';
+import 'campaign_profile.dart';
 import 'campaign_replays.dart';
 
 typedef _Enclosure = ({int target, int topLeft, int bottomRight});
@@ -26,8 +28,13 @@ typedef _Replay = ({
 });
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
+  final source = File('assets/puzzles/fool.json').readAsStringSync();
+  final catalog = PuzzleCatalog.parse(source);
+  final profiles = <String, Future<LevelProfile>>{};
+  Future<LevelProfile> profile(String id) => profiles[id] ??= profileLevel(
+    source,
+    id,
+    savedRoutes: [?campaignClears[id], ...?campaignAlternates[id]],
   );
   final ids = catalog.puzzles.map((puzzle) => puzzle.id);
 
@@ -288,13 +295,12 @@ void main() {
       expect(campaignClears.keys, unorderedEquals(ids));
       expect(campaignLosses.keys, unorderedEquals(ids));
       expect(campaignAlternates.keys, everyElement(isIn(ids)));
-      expect(campaignWildcardRectangleClears.keys, everyElement(isIn(ids)));
       expect(formerCampaignShortcuts.keys, everyElement(isIn(ids)));
     },
   );
 
   for (final puzzle in catalog.puzzles) {
-    test('difficulty ${puzzle.id} (${puzzle.textKey.name})', () {
+    test('difficulty ${puzzle.id} (${puzzle.textKey.name})', () async {
       final calibration = campaignCalibration[puzzle.id];
       final probes = probeCampaignDeal(
         puzzle,
@@ -328,7 +334,6 @@ void main() {
 
       final reference = campaignClears[puzzle.id];
       final lossRoute = campaignLosses[puzzle.id];
-      final wildcardClear = campaignWildcardRectangleClears[puzzle.id];
       if (calibration == null || reference == null || lossRoute == null) {
         fail(
           'Add calibration, a reference clear, and a loss for ${puzzle.id}.',
@@ -339,7 +344,6 @@ void main() {
         _replay(puzzle, reference),
         for (final route in campaignAlternates[puzzle.id] ?? const [])
           _replay(puzzle, route),
-        if (wildcardClear != null) _replay(puzzle, wildcardClear),
       ];
       for (final result in clears) {
         expect(result.deal.won, isTrue, reason: result.route.join(' | '));
@@ -364,6 +368,8 @@ void main() {
       final shortcutMoves = formerShortcut == null
           ? null
           : _movesToWin(puzzle, formerShortcut);
+      final players = await profile(puzzle.id);
+      final simulated = players.fastest;
       final candidates = [
         for (final (index, result) in clears.indexed)
           (
@@ -376,6 +382,7 @@ void main() {
             route: formerShortcut.take(shortcutMoves).toList(),
           ),
         ...probeClears,
+        if (simulated != null) (source: 'simulated player', route: simulated),
       ];
       final fastest = candidates.reduce(
         (best, next) => best.route.length <= next.route.length ? best : next,
@@ -383,9 +390,9 @@ void main() {
       final spare = puzzle.limit - fastest.route.length;
       final underPar = puzzle.par - fastest.route.length;
       final targetSpare = (puzzle.limit / 5).round();
-      final reviewedMinimum = wildcardClear?.length ?? calibration.minimumClear;
-      final maximumSpare = calibration.approvedLimit - reviewedMinimum;
-      final maximumUnderPar = calibration.approvedPar - reviewedMinimum;
+      final maximumSpare = calibration.approvedLimit - calibration.minimumClear;
+      final maximumUnderPar =
+          calibration.approvedPar - calibration.minimumClear;
       final pacingTarget = switch (puzzle.difficulty) {
         PuzzleDifficulty.normal => 'target $targetSpare spare (20% rounded)',
         PuzzleDifficulty.hard => 'playtest target 25% first-attempt losses',
@@ -463,19 +470,25 @@ void main() {
         PuzzleDifficulty.hard => inInclusiveRange(16, 24),
         PuzzleDifficulty.superHard => inInclusiveRange(1, 15),
       }, reason: 'The move limit must fit the level’s difficulty.');
-      if (puzzle.difficulty == PuzzleDifficulty.normal) {
-        expect(
-          spare,
-          wildcardClear == null ? targetSpare : maximumSpare,
-          reason:
-              'Check the Normal pacing target or the saved clear reviewed '
-              'after the wildcard rule changed. $witness',
-        );
-      }
+      stdout.writeln(players.summary);
+      final measures = players.measures;
+      final problems = debtProblems(
+        puzzle.id,
+        puzzle.difficulty,
+        measures,
+        campaignDifficultyDebt[puzzle.id] ?? const {},
+      );
+      expect(
+        problems,
+        isEmpty,
+        reason:
+            '${problems.join('\n')}\n$witness\n'
+            '${debtEntry(puzzle.id, difficultyFailures(puzzle.difficulty, measures))}',
+      );
 
       expect(
         fastest.route.length,
-        greaterThanOrEqualTo(reviewedMinimum),
+        greaterThanOrEqualTo(calibration.minimumClear),
         reason:
             'Faster clear than approved. Review this route before '
             'updating calibration. $witness',
@@ -538,8 +551,50 @@ void main() {
         isTrue,
         reason: 'The losing replay completed its goals.',
       );
-    });
+    }, timeout: const Timeout(Duration(minutes: 3)));
   }
+
+  test('difficulty rises steadily across the campaign', () async {
+    final levels = [for (final id in ids) await profile(id)];
+    final curve = campaignCurve(levels);
+    final problems = <String>[];
+    final entries = <String>[];
+    for (final level in levels) {
+      final measures = curve[level.id]!;
+      problems.addAll(
+        debtProblems(
+          level.id,
+          level.difficulty,
+          measures,
+          campaignCurveDebt[level.id] ?? const {},
+        ),
+      );
+      final failures = difficultyFailures(level.difficulty, measures);
+      if (failures.isNotEmpty) entries.add(debtEntry(level.id, failures));
+    }
+    final report = File('build/campaign-difficulty.txt')
+      ..createSync(recursive: true);
+    report.writeAsStringSync(
+      [for (final level in levels) level.summary, ''].join('\n'),
+    );
+    expect(problems, isEmpty, reason: [...problems, ...entries].join('\n'));
+  }, timeout: const Timeout(Duration(minutes: 10)));
+
+  test('recorded difficulty debt names live levels and checks', () {
+    for (final ledger in [campaignDifficultyDebt, campaignCurveDebt]) {
+      expect(ledger.keys, everyElement(isIn(ids)));
+      for (final entry in ledger.entries) {
+        final difficulty = catalog.puzzles
+            .singleWhere((puzzle) => puzzle.id == entry.key)
+            .difficulty;
+        expect(
+          difficultyFailures(difficulty, entry.value).keys,
+          unorderedEquals(entry.value.keys),
+          reason: entry.key,
+        );
+      }
+    }
+  });
 }
 
 _Replay _replay(PuzzleDefinition puzzle, List<String> route) {

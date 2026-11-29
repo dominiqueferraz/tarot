@@ -64,9 +64,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   Turn? _turn;
   Stroke? _demonstration;
   List<int> _path = [];
+  List<int> _outline = [];
+  bool _drawingRectangle = false;
   Stroke? _preview;
   int? _activePointer;
   Offset? _lastPoint;
+  int? _skippedVisit;
   int? _keyboardCell;
   bool _rejected = false;
   bool _reducedMotion = false;
@@ -339,15 +342,20 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   void _clearGesture() {
     _path = [];
+    _outline = [];
+    _drawingRectangle = false;
     _preview = null;
     _activePointer = null;
     _lastPoint = null;
+    _skippedVisit = null;
     _rejected = false;
   }
 
   void _commit() {
     if (!_acceptsInput || _path.isEmpty) return;
-    final turn = _deal.play(_path, armLink: _linkArmed);
+    final turn = _preview == null
+        ? null
+        : _deal.play(_path, armLink: _linkArmed);
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
       setState(() => _rejected = true);
@@ -381,22 +389,124 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     }
   }
 
-  void _visit(int cell) {
+  void _visit(int cell, {bool tracing = false}) {
+    _skippedVisit = null;
     if (_path.isEmpty) {
       _path = [cell];
-    } else if (_path.last == cell) {
+      _outline = [cell];
       return;
-    } else if (_path.length > 1 && _path[_path.length - 2] == cell) {
+    }
+    if (_path.last == cell) return;
+
+    final axis = _size.strokeAxis(_path.last, cell);
+    if (axis == null ||
+        axis == StrokeAxis.diagonal && !_puzzle.allowsDiamonds ||
+        _path.length > 1 && axis != _size.strokeAxis(_path[0], _path[1])) {
+      return;
+    }
+
+    final steppingBack = _path.length > 1 && _path[_path.length - 2] == cell;
+    if (_path.length > 1 && _path.first == _path.last && !steppingBack) return;
+    final rankedLine =
+        _puzzle.rankLimit != null && axis == StrokeAxis.orthogonal;
+    if (rankedLine && _visitRectangle(cell)) return;
+
+    if (tracing &&
+        rankedLine &&
+        (steppingBack || _path.first == cell) &&
+        _deal.canJumpPast(_path, cell)) {
+      _skippedVisit = cell;
+      return;
+    }
+    if (steppingBack) {
       _path.removeLast();
-    } else if (_path.length > 1 && _path.first == _path.last) {
-      return;
-    } else if (_path.length > 1 && _path.first == cell) {
+    } else if (_path.first == cell) {
       final loop = [..._path, cell];
       _path = _deal.inspect(loop, armLink: _linkArmed) == null ? [cell] : loop;
     } else if (!_path.contains(cell)) {
       _path.add(cell);
+      if (rankedLine && _path.length > 2) {
+        _path = _deal.traceCells(_path) ?? _path;
+      }
+    }
+    if (_path.length == 1) {
+      _outline = [_path.single];
+      _drawingRectangle = false;
     }
     _preview = _deal.inspect(_path, armLink: _linkArmed);
+  }
+
+  bool _visitRectangle(int cell) {
+    if (_outline.last != cell) {
+      if (_outline.length > 1 && _outline[_outline.length - 2] == cell) {
+        _outline.removeLast();
+      } else if (!_outline.contains(cell)) {
+        _outline.add(cell);
+      }
+    }
+
+    final closes = _outline.length > 1 && _outline.first == cell;
+    final outline = closes ? [..._outline, cell] : _outline;
+    if (!closes &&
+        outline.last == cell &&
+        (_puzzle.hasFixedTarget(cell) ||
+            _deal.markerCells.containsValue(cell))) {
+      final delivery = _deal.inspect(outline);
+      if (delivery != null && delivery.delivery != null) {
+        _drawingRectangle = false;
+        _path = List.of(delivery.path);
+        _preview = delivery;
+        return true;
+      }
+    }
+    final Stroke? shape;
+    if (closes) {
+      shape = _deal.inspect(outline, armLink: _linkArmed);
+      if (shape?.isRectangle != true) return false;
+    } else {
+      shape = null;
+      if (outline.last != cell) return false;
+      if (_demonstration?.isRectangle != true &&
+          (!_canCloseRectangle(outline) ||
+              !_drawingRectangle &&
+                  _deal.traceCells([..._path, cell]) != null)) {
+        _drawingRectangle = false;
+        return false;
+      }
+    }
+
+    if (closes) _outline = outline;
+    _drawingRectangle = true;
+    _path = List.of(outline);
+    _preview = shape;
+    return true;
+  }
+
+  bool _canCloseRectangle(List<int> outline) {
+    if (outline.length < 4) return false;
+    var bends = 0;
+    var horizontal = _size.rowOf(outline[0]) == _size.rowOf(outline[1]);
+    for (var i = 2; i < outline.length; i++) {
+      final next = _size.rowOf(outline[i - 1]) == _size.rowOf(outline[i]);
+      if (horizontal != next) bends++;
+      horizontal = next;
+    }
+    if (bends < 2) return false;
+
+    final start = outline.first;
+    final end = outline.last;
+    final corners = [
+      _size.cellAt(_size.columnOf(start), _size.rowOf(end))!,
+      _size.cellAt(_size.columnOf(end), _size.rowOf(start))!,
+    ];
+    return corners.any((corner) {
+      final closed = [
+        ...outline,
+        if (corner != end && corner != start) corner,
+        start,
+      ];
+      return _deal.inspect(closed, armLink: _linkArmed)?.isRectangle ?? false;
+    });
   }
 
   int? _hit(Offset point, double pitch, {bool centered = true}) {
@@ -442,7 +552,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     setState(() {
       for (var step = 1; step <= steps; step++) {
         final cell = _hit(Offset.lerp(start, end, step / steps)!, pitch);
-        if (cell != null) _visit(cell);
+        if (cell != null) _visit(cell, tracing: true);
       }
       _lastPoint = end;
     });
@@ -451,6 +561,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   void _pointerUp(PointerUpEvent event, double pitch) {
     if (event.pointer != _activePointer) return;
     _pointerMove(event, pitch);
+    if (_skippedVisit case final cell?) _visit(cell);
     _activePointer = null;
     _lastPoint = null;
     _commit();
@@ -710,31 +821,63 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
+  bool _jumps(Stroke stroke) => stroke.path.indexed
+      .skip(1)
+      .any(
+        (step) => !_size.neighbours(stroke.path[step.$1 - 1]).contains(step.$2),
+      );
+
   String _guideExplanation(
     AppLocalizations strings,
     GuideCue cue,
     Stroke stroke,
   ) {
     final suit = suitName(strings, stroke.suit);
+    final ranked = _puzzle.rankLimit != null;
     final instruction = switch (cue) {
       GuideCue.match => strings.guideMatch,
-      GuideCue.square => strings.guideSquare,
+      GuideCue.square =>
+        ranked ? strings.guideSuitCorners : strings.guideSquare,
       GuideCue.rectangle => strings.guideRectangle,
-      GuideCue.diamond => strings.guideDiamond(suit),
-      GuideCue.enclose => strings.guideEnclose(
-        suit,
-        _puzzle.rules.shapeProgress,
-      ),
+      GuideCue.diamond =>
+        ranked ? strings.guideMarkDiamond : strings.guideDiamond(suit),
+      GuideCue.enclose =>
+        ranked
+            ? strings.guideSuitCorners
+            : strings.guideEnclose(suit, _puzzle.rules.shapeProgress),
+      GuideCue.aim when ranked => strings.guideDeliver,
       GuideCue.aim => strings.guideAim(suit),
       GuideCue.merge => strings.guideRankedMerge(
         rankedPieceName(strings, stroke.suit, stroke.merge!.value),
       ),
+      GuideCue.exactAim when ranked => strings.guideSlot(
+        rankedPieceName(strings, stroke.suit, stroke.card!),
+      ),
       GuideCue.exactAim => strings.guideRankedAim(
-        rankedPieceName(strings, stroke.suit, _deal.valueAt(stroke.path.last)),
+        rankedPieceName(
+          strings,
+          stroke.suit,
+          stroke.card ?? _deal.valueAt(stroke.path.last),
+        ),
       ),
       GuideCue.exactSquare => strings.guideExactSquare,
+      GuideCue.rankCorners => strings.guideRankCorners,
+      GuideCue.fool => strings.guideFoolPower,
+      GuideCue.cane => strings.guideCanePower,
+      GuideCue.moving => strings.guideMovingTarget,
+      GuideCue.jump => strings.guideJump,
+      GuideCue.pivot => strings.guidePivot,
+      GuideCue.power => switch (stroke.suit) {
+        Suit.wand => strings.guideKindle,
+        Suit.cup => strings.guideFlow,
+        Suit.sword => strings.guideCut,
+        Suit.coin => strings.guideWeigh,
+      },
       GuideCue.wildcard => strings.guideWildcard,
-      GuideCue.waterRoute => strings.guideWaterRoute(suit),
+      GuideCue.waterRoute =>
+        ranked && _jumps(stroke)
+            ? strings.guideWaterJump
+            : strings.guideWaterRoute(suit),
       GuideCue.waterEnclose => strings.guideWaterEnclose,
       GuideCue.linkSquare =>
         _linkArmed
@@ -745,7 +888,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         stroke.gains.values.first,
       ),
     };
-    if ((cue != GuideCue.aim && cue != GuideCue.enclose) ||
+    if (ranked ||
+        (cue != GuideCue.aim && cue != GuideCue.enclose) ||
         stroke.gains.isEmpty) {
       return instruction;
     }
@@ -935,6 +1079,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final showDeck = _turn == null && _deal.linkAvailable;
     final height = _statusHeight;
     const moveGap = 6.0;
+    const suitInset = 12.0;
     const deckGap =
         ScoringSuits.symbolGap -
         (BoardStyle.statusHeight - PowerDeck.faceWidth) / 2;
@@ -945,31 +1090,38 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final movesWidth = math.min(width * .45, 60.0);
+            final movesWidth = math.min(width * .45, 88.0);
             final deckWidth = showDeck ? height + deckGap : 0.0;
             final suitsWidth = math.max(
               0.0,
-              width - movesWidth - deckWidth - moveGap,
+              width - movesWidth - deckWidth - moveGap - 2 * suitInset,
             );
             return Row(
               children: [
-                ScoringSuits(
-                  artwork: widget.artwork,
-                  suits: {
-                    for (final target in _puzzle.targets.values)
-                      if (!target.isExact) target.suit,
-                  },
-                  rankedCards: {
-                    for (final target in _puzzle.targets.values)
-                      if (target.isExact)
-                        (
-                          suit: target.suit,
-                          rank: target.requirements.values.single,
-                        ),
-                  },
-                  strings: strings,
-                  size: 26,
-                  maxWidth: suitsWidth,
+                BoardReadout(
+                  key: const Key('board-suits-background'),
+                  minimalist: widget.artwork.isMinimalist,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: suitInset - 1,
+                  ),
+                  child: ScoringSuits(
+                    artwork: widget.artwork,
+                    suits: {
+                      for (final target in _puzzle.targets.values)
+                        if (!target.isExact) target.suit,
+                    },
+                    rankedCards: {
+                      for (final target in _puzzle.targets.values)
+                        if (target.isExact)
+                          (
+                            suit: target.suit,
+                            rank: target.requirements.values.single,
+                          ),
+                    },
+                    strings: strings,
+                    size: 26,
+                    maxWidth: suitsWidth,
+                  ),
                 ),
                 if (showDeck) ...[
                   const SizedBox(width: deckGap),
@@ -996,27 +1148,23 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   Widget _movesCounter(AppLocalizations strings) {
     final remaining = _deal.movesLeft;
-    final color = remaining < 5 ? rust : ink;
+    final urgent = remaining < 5;
+    final minimalist = widget.artwork.isMinimalist;
+    final color = urgent ? rust : (minimalist ? ink : const Color(0xFF51311F));
     return Semantics(
       label: strings.movesRemaining(remaining),
       excludeSemantics: true,
-      child: DecoratedBox(
+      child: BoardReadout(
         key: const Key('board-moves-background'),
-        decoration: BoxDecoration(
-          color: widget.artwork.isMinimalist
-              ? const Color(0xFFE5D6B6)
-              : const Color(0xFFEDDDBA),
-          borderRadius: BorderRadius.circular(5),
-        ),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-          child: Text(
-            strings.puzzleIndex(remaining),
-            style: boardCounterType(23, color: color),
-            key: const Key('board-moves'),
-            maxLines: 1,
-            softWrap: false,
-          ),
+        minimalist: minimalist,
+        urgent: urgent,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        child: Text(
+          strings.puzzleIndex(remaining),
+          style: boardCounterType(20, color: color),
+          key: const Key('board-moves'),
+          maxLines: 1,
+          softWrap: false,
         ),
       ),
     );
@@ -1132,6 +1280,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     painter: TableauPainter(
                       board: _deal.board,
                       values: _deal.values,
+                      powers: _deal.powers,
                       artwork: widget.artwork,
                       puzzle: _puzzle,
                       targetPlacements: placements,
@@ -1203,6 +1352,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
+  int _previewPips(int cell) =>
+      _preview?.delivery?.target == cell && _puzzle.targets[cell]!.slots.isEmpty
+      ? _preview!.gains[cell]!
+      : 0;
+
   Widget _targetOverlay(
     AppLocalizations strings,
     int cell,
@@ -1212,6 +1366,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }) {
     final target = _puzzle.targets[cell]!;
     final progress = _displayProgress(cell);
+    final pending = _previewPips(cell);
+    final slot = target.slotAt(progress);
     final label = _size.cellLabel(cell);
     final visualProgress = _puzzle.movingMarkers.isEmpty
         ? _fixtureProgress(cell)
@@ -1239,7 +1395,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     painter: RankedPipsPainter(
                       widget.artwork,
                       target.suit,
-                      target.rank,
+                      slot ?? target.rank,
                       opacity: complete ? .55 : 1,
                     ),
                   ),
@@ -1250,7 +1406,11 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                 child: BoardTargetCounter(
                   key: Key('target-counter-$label'),
                   valueKey: Key('target-value-$label'),
-                  value: strings.targetProgress(progress, target.quota),
+                  value: strings.targetProgress(
+                    progress + pending,
+                    target.quota,
+                  ),
+                  previewing: pending > 0,
                   pitch: pitch,
                   placement: placement,
                   abstractStyle: widget.artwork.isMinimalist,
@@ -1299,11 +1459,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
           final value =
               _turn?.valuesBefore[cell] ??
               (_turn == null ? _deal.valueAt(cell) : 1);
-          final piece = suit == null
-              ? null
-              : value == 1 && !_puzzle.groupsTraces
-              ? labels[suit]!
-              : rankedPieceName(strings, suit, value);
+          final power = (_turn?.powersBefore ?? _deal.powers)[cell];
+          final piece = switch (power) {
+            BoardPower.fool => strings.foolPowerPiece,
+            BoardPower.cane => strings.canePowerPiece,
+            null when suit == null => null,
+            null when value == 1 && !_puzzle.showsRanks => labels[suit]!,
+            null => rankedPieceName(strings, suit!, value),
+          };
           return Positioned(
             left: _size.columnOf(cell) * pitch,
             top: _size.rowOf(cell) * pitch,
@@ -1344,19 +1507,26 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             ?.key ??
         cell;
     final target = _puzzle.targets[key]!;
-    final label = _puzzle.groupsTraces
+    final label = _puzzle.requestsCard(target)
         ? strings.labelWithDetail(
             targetName(strings, target.label),
             exactMarkerLabel(strings, target, progress: _displayProgress(key)),
           )
         : strings.namedTargetProgress(
             targetName(strings, target.label),
-            strings.targetProgress(_displayProgress(key), target.quota),
+            strings.targetProgress(
+              _displayProgress(key) + _previewPips(key),
+              target.quota,
+            ),
           );
     final loss = _turn == null ? _deal.faded[cell] : null;
     return [
       label,
-      if (!_puzzle.groupsTraces) suitName(strings, target.suit),
+      if (!_puzzle.requestsCard(target))
+        if (target.slotAt(_displayProgress(key)) case final slot?)
+          rankedPieceName(strings, target.suit, slot)
+        else
+          suitName(strings, target.suit),
       if (target.aimDirection case final direction?)
         aimDirectionName(strings, direction),
       if (loss != null)

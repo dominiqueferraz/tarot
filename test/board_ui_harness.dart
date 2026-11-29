@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/puzzle_page.dart';
@@ -64,7 +65,7 @@ final class BoardUiHarness {
       strings.puzzleIndex(deal.movesLeft),
       reason: label,
     );
-    expect(moveStyle.fontSize, 23, reason: label);
+    expect(moveStyle.fontSize, 20, reason: label);
     expect(moveStyle.height, closeTo(1.06, .001), reason: label);
     expect(
       moveText.left - moveBadge.left,
@@ -89,7 +90,18 @@ final class BoardUiHarness {
       bounds.top,
     );
     final suitPanel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-    _inside(suitPanel, rail, 'suit rail');
+    final suitBadge = tester.getRect(
+      find.byKey(const Key('board-suits-background')),
+    );
+    _inside(suitPanel, suitBadge, 'suit panel');
+    _inside(suitBadge, rail, 'suit rail');
+    expect(
+      suitPanel.left - suitBadge.left,
+      closeTo(suitBadge.right - suitPanel.right, .01),
+      reason: label,
+    );
+    expect(suitBadge.height, closeTo(BoardReadout.height, .01), reason: label);
+    expect(suitBadge.right, lessThan(moveBadge.left), reason: label);
     _inside(moveBadge, rail, 'move badge');
     _inside(moveText, moveBadge, 'move text');
     expect(suitPanel.right, lessThan(moveBadge.left), reason: label);

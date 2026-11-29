@@ -91,6 +91,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
   var _topic = _HelpTopic.trace;
 
   PuzzleDefinition get _puzzle => widget.puzzle;
+  int? get _limit => _puzzle.rankLimit;
   bool _knows(HelpMechanic mechanic) => widget.revealed.contains(mechanic);
 
   @override
@@ -165,7 +166,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                   if (_knows(HelpMechanic.square) ||
                       _knows(HelpMechanic.rectangle))
                     _shapes(strings),
-                  if (_knows(HelpMechanic.exactSquare)) _mixedSquare(strings),
+                  if (_limit == null && _knows(HelpMechanic.exactSquare))
+                    _mixedSquare(strings),
                   if (_knows(HelpMechanic.diamond)) _diamonds(strings),
                 ],
               ),
@@ -188,7 +190,14 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         route,
       ),
       [
-        strings.helpTraceBody,
+        if (_limit case final limit?) ...[
+          strings.helpTotalBody,
+          strings.helpPackBody(limit),
+          if (_puzzle.pivots) strings.guidePivot,
+        ] else
+          strings.helpTraceBody,
+        if (_knows(HelpMechanic.fool)) strings.helpFoolPower,
+        if (_knows(HelpMechanic.cane)) strings.guideCanePower,
         if (_knows(HelpMechanic.refill)) strings.helpRefillBody,
         if (_knows(HelpMechanic.blockers)) strings.helpBlockersBody,
         strings.helpMovesBody,
@@ -212,19 +221,33 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     final suit = suitName(strings, target.suit);
     return _lesson(
       _diagram(
-        strings.helpAimDiagram(suit),
+        _limit == null
+            ? strings.helpAimDiagram(suit)
+            : strings.helpDeliverDiagram(suit),
         _wideBoard,
         _pieces(_wideBoard, target.suit, route.toSet(), skip: {goal}),
-        route,
+        _limit == null ? route : [...route, goal],
         targets: {goal: target},
-        ranks: {if (target.rank > 1) route.last: target.rank},
+        ranks: {if (target.rank > 1 && _limit == null) route.last: target.rank},
         gains: {
           goal:
               '+${strings.puzzleIndex(_puzzle.groupsTraces ? 1 : route.length)}',
         },
       ),
       [
-        if (_puzzle.groupsTraces)
+        if (_limit != null) ...[
+          strings.helpDeliverBody,
+          strings.helpJumpBody,
+          if (_puzzle.movingMarkers.isNotEmpty) strings.helpMovingTargets,
+          if (_puzzle.targets.values.any((target) => target.slots.isNotEmpty))
+            strings.helpSlotBody,
+          if (_puzzle.markerPowers) ...[
+            strings.guideKindle,
+            strings.guideFlow,
+            strings.guideCut,
+            strings.guideWeigh,
+          ],
+        ] else if (_puzzle.groupsTraces)
           strings.helpExactAim
         else
           strings.helpAimBody(suit),
@@ -264,15 +287,16 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     ),
     [
       strings.helpMergeBody,
-      if (_knows(HelpMechanic.exactAim)) strings.helpExactAim,
+      if (_knows(HelpMechanic.exactAim))
+        _limit == null ? strings.helpExactAim : strings.helpSlotBody,
       if (_knows(HelpMechanic.exactSquare)) strings.helpExactSquare,
     ],
   );
 
   Widget _shapes(AppLocalizations strings) {
     final rectangle = _knows(HelpMechanic.rectangle);
-    final areaScoring = _knows(HelpMechanic.areaScoring);
-    final wildCorners = _knows(HelpMechanic.wildCorners);
+    final areaScoring = _limit == null && _knows(HelpMechanic.areaScoring);
+    final wildCorners = _limit == null && _knows(HelpMechanic.wildCorners);
     final shapeDiagram = rectangle
         ? strings.helpRectangleDiagram
         : strings.helpSquareDiagram;
@@ -285,23 +309,42 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       if (wildCorners) bottomRight: _inlet,
     };
     final rules = _puzzle.rules;
-    final points = _puzzle.groupsTraces
+    final points = _limit != null
+        ? 0
+        : _puzzle.groupsTraces
         ? matching.length
         : matching.length * rules.cornerProgressPerPiece + rules.shapeProgress;
     return _lesson(
       _diagram(
         wildCorners ? strings.helpWildCornersDiagram : shapeDiagram,
         _wideBoard,
-        _pieces(_wideBoard, Suit.wand, matching, skip: targets.keys.toSet()),
+        {
+          ..._pieces(
+            _wideBoard,
+            Suit.wand,
+            matching,
+            skip: targets.keys.toSet(),
+          ),
+          if (_limit != null) ...{
+            right: Suit.cup,
+            bottomRight: Suit.sword,
+            10: Suit.coin,
+          },
+        },
         route,
         targets: targets,
+        ranks: _limit == null ? const {} : {right: 2, bottomRight: 3, 10: 2},
         gains: {if (areaScoring) 6: '+${strings.puzzleIndex(points)}'},
       ),
       [
-        rectangle ? strings.helpRectangleBody : strings.helpSquareBody,
+        if (_limit != null)
+          strings.helpCornersBody
+        else
+          rectangle ? strings.helpRectangleBody : strings.helpSquareBody,
         if (wildCorners) strings.helpWildCornersBody,
-        if (areaScoring && _puzzle.groupsTraces) strings.helpCardAreaProgress,
-        if (areaScoring && !_puzzle.groupsTraces)
+        if (areaScoring && _puzzle.groupsTraces)
+          strings.helpCardAreaProgress
+        else if (areaScoring)
           strings.helpAreaProgressBody(
             rules.cornerProgressPerPiece,
             rules.shapeProgress,
@@ -351,6 +394,18 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       TargetKind.marker,
       requirements: {Suit.wand: 2},
     );
+    if (_limit != null) {
+      return _lesson(
+        _diagram(
+          strings.helpMarkDiamondDiagram,
+          _wideBoard,
+          _pieces(_wideBoard, Suit.wand, {0, ...path}),
+          path,
+          ranks: const {0: 2, 8: 2, 12: 3, 6: 2},
+        ),
+        [strings.guideMarkDiamond, strings.helpCornersTips],
+      );
+    }
     return _lesson(
       _diagram(
         strings.helpDiamondDiagram,

@@ -8,7 +8,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 
 ## Principles
 
-1. **One backbone.** Every stroke has a mark: the suit or rank its cards share. A rule taught once keeps working the same way.
+1. **One backbone.** Every stroke joins what cards share, a suit or a rank. Traces act on targets and shapes arrange the board. A rule taught once keeps working the same way.
 2. **Depth from combinations.** Add a rule only when the known ones stop giving new decisions.
 3. **Powers are on the board.** A trump is a card the player can see, move and spend. Nothing is armed from a hand.
 4. **Deterministic and unhurried.** The same choices give the same result. Nothing on the board runs on a clock.
@@ -18,7 +18,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 
 | Scale | The loop | Where the delight comes from |
 |---|---|---|
-| **The stroke** | Spot what cards share → draw → release → the board answers | The best strokes do two things at once, like a shape that feeds two targets and drops a trump into place |
+| **The stroke** | Spot what cards share → draw → release → the board answers | The best strokes do two things at once, like a delivery whose power sets up the next jump |
 | **The board** | Read the goal → take an opportunity → read the fall → adapt | Finding another use for a card or trump while there is still time |
 | **The chapter** | Meet a new trump → learn where it is worth firing → use it in an encounter | The power becomes part of the deck, and the place changes |
 | **The campaign** | Learn a rule → meet it in new combinations → meet the next | Using familiar things in a way that is new but predictable |
@@ -26,7 +26,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 **Rules that protect the loop**
 
 1. **Every stroke pays off visibly.** Even a setup stroke settles the board and gets a response from the scene.
-2. **Show the gesture, then resolve it.** During the drag, show the path or outline, the aim, the card or cards a trace would make, and the cells and targets a trump would touch. Keep the board in its current state until release.
+2. **Show the gesture, then resolve it.** During the drag, show the path or outline, the aim, the card or cards a trace would make, arcs over its jumps, the target it would fill, and the cells a target power or trump would change. Keep the board in its current state until release.
 3. **Reward the setup the player made.** Tie each reaction to an arrangement the player can point to.
 4. **Every level has a payoff stroke.** Accept any play that reaches the goal.
 5. **Failure teaches, then gets out of the way.** Show the unmet goal and offer an instant retry while a life remains.
@@ -44,7 +44,7 @@ Use visible text for labels, controls, titles, values, a short puzzle objective 
 
 Frame the illustrated paper panels for dialogs and deal results in ochre and gold. Use the same frame, title plaque, and close control for launch, help, lives, leaving, Settings, reset confirmation, and the Fool’s journey. Put the level medallion beside the title in launch, leave and result dialogs. Use matching parchment readouts for lives, progress, and fragments. Give primary actions a terracotta face with a gold edge, keep secondary actions on pale paper, and use a deeper red for confirmations that spend a life. Keep action targets at least 48 logical pixels high and let them stack when the available width requires it. Put a localized close control at the top right of each modal dialog.
 
-**How to play.** Keep the title generic. Reveal Trace and Totals with the first trace, Shapes with the first square, Aim with the first aimed hit, Requests at 006, Trumps at 011 and Diamonds at 016. Give each owned trump its own entry. Save revealed rules across retries, replays and launches. Reset Levels also resets the guide. Pair each rule with a small board diagram and a brief caption. Explain directional, fading and simultaneous targets once the player has met them. Keep the title, close control and tabs visible while their content scrolls. Use the same localized explanations in every deck theme.
+**How to play.** Keep the title generic. Reveal Trace with the first card, Targets and Jumps with the first delivery, Shapes with the first square, Requests at 006, Trumps at 011, Powers at 016, Pivots at 031 and Diamonds at 036. Give each owned trump its own entry. Save revealed rules across retries, replays and launches. Reset Levels also resets the guide. Pair each rule with a small board diagram and a brief caption. Explain directional, fading and simultaneous targets once the player has met them. Keep the title, close control and tabs visible while their content scrolls. Use the same localized explanations in every deck theme.
 
 A clear shows the earned stars and one action. **Return to path** takes the player back to the campaign map and brings the newly unlocked puzzle into view. The player chooses a marker to open its launch dialog.
 
@@ -59,7 +59,7 @@ A clear shows the earned stars and one action. **Return to path** takes the play
 
 Early levels arrange generous groups around a small number of targets. Leave useful groups elsewhere in the field, including the lower rows. Larger boards put targets in different areas with distinct approach lanes. Stagger three-target layouts so one shape cannot use all three as corners.
 
-Put a quiet paper tableau in a full-screen illustrated landscape. Paint the live characters and fixtures directly into that landscape so it shows the effect of a move in the same world. Use the same storybook title plate, trail and card controls, paper board, and fine grid rules across puzzles. Shade the Marseille suit pieces with a light face and a darker edge while keeping their silhouettes and ink blue, ochre, olive and vermilion recognizable. The move count and scoring suits sit on the tableau above the cells. The move badge shows the number, with a localized accessibility label for the remaining moves. Use tabular sans-serif numerals for moves and progress, balanced padding around the move count, a quiet paper grid, and a clear outer rule. Keep progress within its target cell in a separate label. Stack the current value above the quota when an inline count would be too small to read. Center an enlarged level medallion over the top edge of the puzzle title plaque. Leave a visible gap between the Fool’s head and the title plaque. Keep his cap and face above the board. Align the banks of a stream, a tower window or the top of a shaft with the board feature it belongs to. A player should recognize a Cup by its bowl and a Wand by its cut branch at thumb size. Preserve the deck’s Marseille numbering and untitled XIII. Use English for the default card faces, interface, documentation and source text. Keep future translations in locale-specific resources.
+Put a quiet paper tableau in a full-screen illustrated landscape. Paint the live characters and fixtures directly into that landscape so it shows the effect of a move in the same world. Use the same storybook title plate, trail and card controls, paper board, and fine grid rules across puzzles. Shade the Marseille suit pieces with a light face and a darker edge while keeping their silhouettes and ink blue, ochre, olive and vermilion recognizable. The move count and scoring suits sit on the tableau above the cells in matching parchment readouts with a fine gold edge. The move readout shows only the number and turns terracotta for the last four moves. The scoring suits keep their usual symbols. Abstract uses square readouts with an ink rule. The move count has a localized accessibility label for the remaining moves. Use tabular sans-serif numerals for moves and progress, balanced padding around the move count, a quiet paper grid, and a clear outer rule. Keep progress within its target cell in a separate label. Stack the current value above the quota when an inline count would be too small to read. Center an enlarged level medallion over the top edge of the puzzle title plaque. Leave a visible gap between the Fool’s head and the title plaque. Keep his cap and face above the board. Align the banks of a stream, a tower window or the top of a shaft with the board feature it belongs to. A player should recognize a Cup by its bowl and a Wand by its cut branch at thumb size. Preserve the deck’s Marseille numbering and untitled XIII. Use English for the default card faces, interface, documentation and source text. Keep future translations in locale-specific resources.
 
 On a phone, the goal, every row, the illustration and any lasting power must be readable during play. Show a lasting power as its trump silhouette and remaining strokes in the status rail. Mouse, touch and keyboard all give access to the same paths, cancellation and retry after failure.
 
@@ -74,7 +74,7 @@ On a phone, the goal, every row, the illustration and any lasting power must be 
 
 ### Scoring display
 
-For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. When a lasting power is active, align its silhouette with the symbols and use the same gap before it. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards and on targets that match other suits as wildcard corners.
+For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. When a lasting power is active, align its silhouette with the symbols and use the same gap before it. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 
 ### Board obstacles
 
@@ -82,7 +82,7 @@ Level 002 introduces water gaps as its only obstacle. A water cell blocks an ord
 
 **Board silhouette.** Keep a stable rectangular coordinate grid for placement and input. Draw the board surface over the playable cells, including any empty cells. Follow the exposed edges of playable cells at a corner cutout, side inlet or enclosed hole. Continue the illustration through water gaps in Scenic and Minimal. In Abstract, use a recessed water surface and a clear edge. Align water and grid edges to the same pixel coordinates. Draw the continuous shoreline inside the water cells so the playable cells keep their full width. The gap has no playable grid lines, tile highlight or target. Mark its coordinates and blocked state for accessibility. Use the same footprint for the live board, gestures, fall animation and any other view that depicts the board.
 
-**Opening footprints.** Keep 001 intact for the first tracing lesson. Give 002 an interior pool the player can enclose, 003 a corner cutout, 004 a side inlet and 005 a short channel. These are four distinct numbered levels with their own fixed layouts. Keep using irregular footprints in later chapters. Vary whether a gap changes the aim lane, the route around the board or the rectangle that fits. Keep the existing stroke and refill rules through these changes.
+**Opening footprints.** Keep 001 intact for the first tracing lesson. Give 002 an interior pool the player can enclose, 003 corner cutouts, 004 a side inlet and 005 a short channel. These are four distinct numbered levels with their own fixed layouts. Keep using irregular footprints in later chapters. Vary whether a gap changes the aim lane, the route around the board or the rectangle that fits. Keep the existing stroke and refill rules through these changes.
 
 Water is the only board obstacle before the Magician chapter. Later obstacles each use a debut slot, and so does any new way to clear a known obstacle. Give a removal a visible payoff, and give fixed and breakable stone distinct markings. [Obstacle rules](mechanics.md#later-board-rules) · [Schedule](campaign.md#schedule)
 
@@ -109,7 +109,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Stretch | Eligible levels |
 |---|---|
 | 001–002 | 001 establishes the core rules. 002 teaches water, the sole exception. |
-| 006–046 | Every five levels: 006, 011, 016, 021, 026, 031, 036, 041, 046 |
+| 006–046 | 006, 011, 016, 021, 025, 031, 036, 041, 046. The Magician opens Act I at 025 in place of 026. |
 | 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
 
@@ -136,7 +136,7 @@ More colours, hidden refills, bigger boards and very low move limits do not, on 
 - **Guided deals.** The move limit includes paid tutorial strokes. Test guided deals with newcomers.
 - **Keep the restart cheap.** Encounters checkpoint at their phase change.
 
-**Where difficulty comes from**, gentlest first: the rank mix, the number of goals, requests for exact cards, terrain, card types that block, moving and fading targets, and layers. Wilds ease a board, so [supply limits](trumps.md#supply-limits) hold trumps back.
+**Where difficulty comes from**, gentlest first: the rank mix, the terrain around targets, the number of goals, requests for exact cards, terrain, card types that block, moving and fading targets, and layers. Wilds ease a board, so [supply limits](trumps.md#supply-limits) hold trumps back.
 
 ### Layers on hard levels
 
@@ -150,11 +150,11 @@ Each layer family needs approval and a debut slot.
 
 ## Level validation
 
-Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). Verify that 002 teaches water and that any obstacle before 026 is water.
+Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). Verify that 002 teaches leaping over water. Water is the sole obstacle through 024.
 
 1. **Replay the level.** Use the shipped catalog, rules and turn order from a fresh attempt. Record a clear, a materially different approach, a recovery from a weak move, a losing line, and a finish on the last move where the calibration calls for one.
 2. **Check the trumps.** Record a clear that fires a dealt trump and one that doesn't, with move counts and the decision it changes. On an awarding level, replay two different firings that both clear. If such a level needs its trump, write the one-line reason and test aims, shapes, diamonds and refill against it.
-3. **Check the marks.** Confirm suit and rank corners, wild corners, packing with a remainder, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
+3. **Check the strokes.** Confirm one-suit and four-suit corners at mixed ranks, trump corners, packing with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
 4. **Check timing and completion.** Exercise the relevant movement, gate, fade, lasting power and refill boundary. Meeting all goals ends the level on that stroke.
 
 5. **Play through the app.** For a new or changed playable level, exercise the path preview, board gestures, objective and progress feedback, and win return to the path in Scenic, Minimal, and Abstract. Confirm that the same input has the same outcome in each theme. For levels with water, check the live board’s silhouette and test gestures along the shoreline, attempted crossings, enclosing rectangles, and the fall near gaps. Confirm replay and retry use the level’s fixed layout. Check failure and retry when that flow changes. For a shared presentation change, verify the affected states across themes, including each supported scoring-suit combination when suit indicators or connectors change. Run `bin/flutter analyze` and `bin/test` for app changes, and check the affected mobile platforms for native build, input, or layout changes.
@@ -163,6 +163,10 @@ Validate each new or changed level before promoting it. When a shared rule chang
 **Difficulty calibration.** The campaign difficulty harness runs in `bin/test` for every level in the live catalog. Save a reference clear, a clear that recovers after a named free-play miss, and a losing line at the move limit. Keep a last-move win where the calibration calls for one. The report compares the saved routes with deterministic probes for immediate progress, aimed hits, area clears, ranked deliveries and Link, which the [revised rules](mechanics.md#build-status) replace with trump firings. Each starts from the same opening, follows the guide and plays through the engine. The probes check rectangle outlines and available diamonds, and sample traces of up to eight cells with at most 192 paths per start. A second search makes up to 48 deterministic attempts below the approved clear floor, with traces up to ten cells and 128 paths per start. Each known shortcut is replayed from a fresh deal and counts toward the observed minimum if it still wins. A winning probe supplies a reproducible route. An unsuccessful search leaves other routes and strategies open. A separate 16-attempt search favors reusing a scoring square or rectangle for each fixed target. It follows the guides and allows setup traces, card grouping and aimed hits at moving targets. Its wins count toward the fastest verified clear. For each marker, the report shows the largest contribution from one repeated enclosure across saved and discovered clears. It prints a replay for review when one outline scores on at least three moves and supplies at least half a marker’s quota. Markers with a recorded enclosure limit fail calibration if a verified clear exceeds that share. Review the marker’s position and refill against the replay.
 
 Review any clear faster than the level’s recorded floor, any extra room under par or the move limit, and any loss of room on the named recovery. The test requires the reference clear to earn par and includes the discovered stroke sequence when a faster route or extra room breaks calibration. Change the layout, goals, supply or budget as appropriate. Update the level’s calibration record when an intentional change alters its target, and record the reason and supporting replays with the deal. The initial records capture the observed campaign, including short teaching and practice levels. The harness checks each deal’s move limit against its tier and reports the rounded 20% target for every Normal deal. Eight existing deals record the extra slack found after fixed markers became eligible rectangle corners. Their saved clears set the reviewed bounds. [Wildcard rectangle validation](levels/00-the-fool.md#shipped-calibration-record) Authored losses and heuristic probes verify what can happen on Hard and Super Hard. Observed first attempts establish whether their playtest loss targets are met. [Calibration records](../test/campaign_calibration.dart) · [Saved routes](../test/campaign_replays.dart)
+
+**Simulated difficulty profiles.** Both catalogs run in the checker. The casual, steady and planning styles choose from the visible board. Planning projects known gravity and effects without looking at arrivals. Other styles search for repeatable strokes and test where aiming and clearing can carry a deal. The ranked checker treats distinct delivery directions as different approaches and uses the same jump reach, exact requests, pivots and packed cards as the game. It samples play after two non-scoring opening strokes and after one missed opportunity from the fourth free-play stroke onward. A successful mid-deal replay is required on every ranked level. The reports summarise clear and star rates, pacing by tier, recovery, board recurrence, repeated scoring, scoring droughts and changes across sibling seeds. They also show a replay for a mid-deal recovery. Treat simulated rates as calibration evidence while validating actual first-attempt rates with players. [Ranked checker](../test/ranked_difficulty_test.dart) · [Shipped checker](../test/campaign_difficulty_test.dart)
+
+The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed comparisons outside the target bands. Early ranked lessons deliberately offer more room and easier stars than the Normal target. Allowing every rank in legal corners also makes clears and stars easier on the ranked deals. Level 006 repeats settled boards more often in the probes, with fewer scoring droughts and less dependence on one outline or trace. Some imported shipped levels still concentrate score in one method or vary by seed. The checker flags new shortfalls and worsened figures and requires entries to be removed when the measure returns to its band. A saved recovery and a playable clear are required independently of these entries.
 
 ## Home, path and album
 
@@ -199,7 +203,9 @@ Proposed launch model: a free chapter through the first encounter, then a perman
 | Can a newcomer read the board? | Of ten new players, at least eight clear 001 on their first attempt with only the built-in guide, and can say why a corner fits |
 | Do players see suit **and** rank? | After 001, watch for unaided rank shapes. By 005, most players use both |
 | Do players understand packing? | After five levels, players predict the card and remainder of a trace before release. Watch for frustration when a pair only swaps |
-| Is chaining discovered? | At 006 and 007, record how many players chain three or more to make a requested card unprompted |
+| Are jumps understood? | By 003, players jump over cards unprompted and can say how far a Three goes |
+| Are requests understood? | At 006, players can say what each pan wants next |
+| Do powers change plans? | At 016, players fire a target partly for what it does to the board |
 | Are trumps understood? | After 011, players say what the Fool did, and choose to delay or lower one by 014 |
 | Is the board less easy? | Compare legal shapes per turn, moves to clear and first-attempt losses with the previous rules |
 | Does it stay readable? | Inspect Threes, then Fives, on a narrow phone at eight columns |

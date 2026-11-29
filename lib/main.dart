@@ -257,6 +257,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     }
     if (mounted) {
       _helpProgress.reset();
+      _lives.reset();
       _unlockedIndex.value = 0;
     }
     return true;

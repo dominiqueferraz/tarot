@@ -29,6 +29,7 @@ import 'package:tarot_squared/main.dart';
 import 'campaign_replays.dart' show campaignClears;
 import 'fool_deal_test.dart'
     show catalog, cells, foolsStep, guidedRoutes, openingSize;
+import 'marks_replays.dart' show marksReplays;
 
 final english = lookupAppLocalizations(const Locale('en'));
 final portuguese = lookupAppLocalizations(const Locale('pt'));
@@ -130,16 +131,21 @@ void main() {
     String textKey = 'lamplighter',
     String? link,
     int moves = 25,
+    List<String>? ranks,
+    bool diamonds = false,
   }) {
     final source = jsonDecode(catalogSource) as Map<String, dynamic>
       ..remove('diamondFrom')
       ..remove('mixedSquaresFrom');
+    if (ranks != null) source['rankLimit'] = 4;
+    if (diamonds) source['diamondFrom'] = id;
     source['puzzles'] = [
       {
         'id': id,
         'scene': scene,
         'textKey': textKey,
         'board': board,
+        'ranks': ?ranks,
         'targets': targets,
         'moves': moves,
         'par': moves,
@@ -1457,6 +1463,238 @@ void main() {
     expect(diagram.hitTestable(), findsOneWidget);
   });
 
+  testWidgets('ranked gestures lock their axis and keep a square straight', (
+    tester,
+  ) async {
+    final ranked = fixture(
+      ['WSWCL', 'CSWWO', 'WOWWW', 'CCSWO', 'OOCSO'],
+      [
+        {'cell': 'E1', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['21210', '11111', '21211', '11111', '11111'],
+      diamonds: true,
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    Offset center(String label) {
+      final cell = puzzle.size.parseCell(label);
+      return board.topLeft +
+          Offset(
+            (puzzle.size.columnOf(cell) + .5) * pitch,
+            (puzzle.size.rowOf(cell) + .5) * pitch,
+          );
+    }
+
+    TableauPainter tableau() => tester
+        .widgetList<CustomPaint>(
+          find.descendant(of: grid, matching: find.byType(CustomPaint)),
+        )
+        .map((widget) => widget.painter)
+        .whereType<TableauPainter>()
+        .single;
+    void expectPath(String route) =>
+        expect(tableau().path, cells(route, size: puzzle.size));
+    Future<void> move(TestGesture gesture, String label) async {
+      await gesture.moveTo(center(label));
+      await tester.pump();
+    }
+
+    var gesture = await tester.startGesture(center('C2'));
+    await move(gesture, 'D2');
+    await move(gesture, 'E3');
+    expectPath('C2 D2');
+    await move(gesture, 'D3');
+    expectPath('C2 D2 D3');
+    await gesture.cancel();
+    await tester.pump();
+
+    gesture = await tester.startGesture(center('D2'));
+    await move(gesture, 'E3');
+    await move(gesture, 'E4');
+    expectPath('D2 E3');
+    await move(gesture, 'D4');
+    await move(gesture, 'C3');
+    await move(gesture, 'D2');
+    expect(tableau().preview?.isDiamond, isTrue);
+    await gesture.cancel();
+    await tester.pump();
+
+    gesture = await tester.startGesture(center('B1'));
+    await move(gesture, 'C2');
+    await move(gesture, 'B1');
+    await move(gesture, 'C1');
+    expectPath('B1 C1');
+    await gesture.cancel();
+    await tester.pump();
+
+    gesture = await tester.startGesture(center('A1'));
+    await move(gesture, 'C1');
+    expectPath('A1 C1');
+    expect(tableau().preview?.card, 4);
+    await move(gesture, 'C3');
+    await move(gesture, 'B3');
+    expectPath('A1 B1 C1 C2 C3 B3');
+    expect(tableau().preview, isNull);
+    await move(gesture, 'A3');
+    expectPath('A1 B1 C1 C2 C3 B3 A3');
+    expect(tableau().preview, isNull);
+    expect(
+      PuzzleDeal(puzzle)
+          .inspect(cells('A1 C1 C2 C3 A3', size: puzzle.size))
+          ?.card,
+      isNotNull,
+    );
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit)),
+      findsOneWidget,
+    );
+
+    gesture = await tester.startGesture(center('B1'));
+    await move(gesture, 'C1');
+    await move(gesture, 'C3');
+    await move(gesture, 'A3');
+    expectPath('B1 C1 C2 C3 B3 A3');
+    expect(tableau().preview, isNull);
+    await move(gesture, 'A1');
+    await move(gesture, 'B1');
+    expect(tableau().preview?.isRectangle, isTrue);
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
+      findsOneWidget,
+    );
+  });
+
+  for (final id in ['002', '009']) {
+    testWidgets('a ranked delivery can pass through an open rectangle on $id', (
+      tester,
+    ) async {
+      final ranked = await tester.runAsync(
+        () async => PuzzleCatalog.parse(
+          await rootBundle.loadString('assets/puzzles/marks.json'),
+        ),
+      );
+      final puzzle = ranked!.puzzles.singleWhere((puzzle) => puzzle.id == id);
+      final deal = PuzzleDeal(puzzle);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          catalog: ranked,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: puzzle.id,
+        ),
+      );
+      await openPhase(tester, puzzle.id);
+
+      for (final step in marksReplays[puzzle.id]!.clear.split('/')) {
+        expect(
+          deal.play(cells(step, size: puzzle.size)),
+          isNotNull,
+          reason: step,
+        );
+        await dragStroke(tester, step, size: puzzle.size);
+        expect(
+          find.bySemanticsLabel(english.movesRemaining(deal.movesLeft)),
+          findsOneWidget,
+          reason: step,
+        );
+      }
+      expect(
+        find.bySemanticsLabel(english.starRating(deal.stars)),
+        findsOneWidget,
+      );
+    });
+  }
+
+  testWidgets('a ranked jump stays visible across a water gap', (tester) async {
+    final ranked = fixture(
+      ['CSOCW', 'WW.LC', 'CSOCW'],
+      [
+        {'cell': 'D2', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['11111', '11001', '11111'],
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    Offset center(int column) =>
+        board.topLeft + Offset((column + .5) * pitch, pitch * 1.5);
+    final target = find.byKey(const Key('target-value-D2'));
+
+    Future<ByteData> painting() async {
+      final painter = tester
+          .widgetList<CustomPaint>(
+            find.descendant(of: grid, matching: find.byType(CustomPaint)),
+          )
+          .map((widget) => widget.painter)
+          .whereType<TableauPainter>()
+          .single;
+      return (await tester.runAsync(() async {
+        final recorder = PictureRecorder();
+        painter.paint(Canvas(recorder), const Size(500, 300));
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(500, 300);
+        final bytes = (await image.toByteData(
+          format: ImageByteFormat.rawRgba,
+        ))!;
+        image.dispose();
+        picture.dispose();
+        return bytes;
+      }))!;
+    }
+
+    final gesture = await tester.startGesture(center(0));
+    await gesture.moveTo(center(1));
+    await tester.pump();
+    final before = await painting();
+    await gesture.moveTo(center(3));
+    await tester.pump();
+    final after = await painting();
+    var changed = 0;
+    for (var y = 108; y <= 132; y++) {
+      for (var x = 230; x <= 270; x++) {
+        final pixel = (y * 500 + x) * 4;
+        if (before.getUint32(pixel) != after.getUint32(pixel)) changed++;
+      }
+    }
+    expect(changed, greaterThan(20));
+    expect(
+      tester.widget<Text>(target).data?.replaceFirst('\n', '/'),
+      english.targetProgress(2, 20),
+    );
+    await gesture.cancel();
+    await tester.pumpAndSettle();
+    expect(
+      tester.widget<Text>(target).data?.replaceFirst('\n', '/'),
+      english.targetProgress(0, 20),
+    );
+  });
+
   testWidgets('the Mooring guides a 2×2 diamond and explains it in Help', (
     tester,
   ) async {
@@ -1674,9 +1912,7 @@ void main() {
     expect(find.text('Reiniciar'), findsNothing);
   });
 
-  testWidgets('reset levels clears saved progress after confirmation', (
-    tester,
-  ) async {
+  testWidgets('reset levels clears progress and refills lives', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -1684,6 +1920,10 @@ void main() {
     final now = DateTime.utc(2026, 11, 24);
     String? savedProgress = 'cleared:012';
     var savedHelp = ['fading', 'leap'];
+    var savedLives = [
+      'v2',
+      '${now.add(const Duration(minutes: 10)).millisecondsSinceEpoch}',
+    ];
     var resets = 0;
 
     Future<void> launch() async {
@@ -1701,10 +1941,8 @@ void main() {
             savedProgress = null;
             savedHelp = [];
           },
-          savedLives: [
-            'v2',
-            '${now.add(const Duration(minutes: 10)).millisecondsSinceEpoch}',
-          ],
+          savedLives: savedLives,
+          saveLives: (state) async => savedLives = state,
           lifeClock: () => now,
         ),
       );
@@ -1758,7 +1996,7 @@ void main() {
             .widget<LivesIndicator>(find.byType(LivesIndicator))
             .lives
             .remaining,
-        4,
+        LifePool.capacity,
       );
       await tester.tap(find.byKey(const Key('view-fool-journey')));
       await tester.pumpAndSettle();

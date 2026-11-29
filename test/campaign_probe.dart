@@ -9,6 +9,7 @@ const _maxTraceLength = 8;
 const _maxPathsPerStart = 192;
 const _shortcutAttempts = 48;
 const _enclosureAttempts = 16;
+const _slotValue = 8;
 
 typedef EnclosureFootprint = ({int topLeft, int bottomRight});
 typedef _ScoringEnclosure = ({int target, EnclosureFootprint footprint});
@@ -174,11 +175,15 @@ _Move? _pickMove(
         )) {
       return;
     }
-    final gain = stroke.gains.entries.fold(
+    final filled = stroke.gains.entries.fold(
       0,
       (total, entry) => total + math.min(entry.value, remaining[entry.key]!),
     );
-    final area = stroke.cleared.length;
+    final ranked = deal.puzzle.rankLimit != null;
+    final gain = ranked ? filled * _slotValue : filled;
+    final area = ranked
+        ? math.min(stroke.cleared.length, _slotValue)
+        : stroke.cleared.length;
     final aim = stroke.isShape ? 0 : gain;
     final linked = stroke.linkedTargets
         .where((cell) => remaining[cell]! > 0)
@@ -267,9 +272,14 @@ _Move? _pickMove(
     }
   }
 
-  final maxPaths = random == null ? _maxPathsPerStart : 128;
-  final maxLength = random == null ? _maxTraceLength : 10;
+  final ranked = deal.puzzle.rankLimit != null;
+  final maxPaths = ranked ? 24 : (random == null ? _maxPathsPerStart : 128);
+  final maxLength = ranked ? 3 : (random == null ? _maxTraceLength : 10);
   final board = deal.board;
+  final checker = StrokeChecker(deal.puzzle);
+  final markers = {
+    for (final marker in deal.markerCells.entries) marker.value: marker.key,
+  };
   final path = <int>[];
   final visited = <int>{};
   for (var start = 0; start < board.length; start++) {
@@ -284,7 +294,22 @@ _Move? _pickMove(
         paths++;
         consider(path);
       }
-      if (path.length < maxLength) {
+      if (ranked) {
+        for (final next in checker.stepsFrom(
+          board,
+          deal.values,
+          cell,
+          markers: markers,
+          reach: path.fold<int>(0, (sum, card) => sum + deal.valueAt(card)),
+        )) {
+          if (visited.contains(next)) continue;
+          if (board[next] == null) {
+            if (path.length >= 2) consider([...path, next]);
+          } else if (path.length < maxLength) {
+            trace(next);
+          }
+        }
+      } else if (path.length < maxLength) {
         for (final next in neighbours[cell]) {
           if (board[next] == suit && !visited.contains(next)) trace(next);
         }

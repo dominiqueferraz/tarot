@@ -9,9 +9,13 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late PuzzleCatalog catalog;
+  late PuzzleCatalog ranked;
   setUpAll(() {
     catalog = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
+      File('assets/puzzles/fool.json').readAsStringSync(),
+    );
+    ranked = PuzzleCatalog.parse(
+      File('assets/puzzles/marks.json').readAsStringSync(),
     );
   });
 
@@ -42,7 +46,7 @@ void main() {
         expect(corner(100, 50), isNot(shore));
 
         final inlet = await _pixels(
-          catalog.puzzles[3],
+          ranked.puzzles[3],
           abstractStyle: abstractStyle,
         );
         expect(inlet(100, 250), isNot(anyOf(frame, shore, gridLine)));

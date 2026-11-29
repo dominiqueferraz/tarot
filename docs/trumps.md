@@ -17,39 +17,36 @@ A power must pass all six tests.
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 
-The Fool, the Magician's use of the mark, and Link's move to the Lovers are settled directions. Every other power is **Proposed** and needs approval before its debut.
+The Fool’s canes and the Magician’s use of the mark are adopted. The Lovers’ power is open. The other powers are **Proposed** and need approval before their debuts.
 
 | Trump | Earned | Power | The decision |
 |---|---:|---|---|
-| **0 · Fool** · Excuse | 011 | Your next square or rectangle can use any corners. Its mark is the suit of the first ordinary corner you draw. | Save it for the largest area, or for one stubborn corner |
-| **I · Magician** · Transmute | 026 | Its neighbours take the stroke's mark. | Fire with a suit to build a trace, or with a rank to build corners |
+| **0 · Fool** | 016 | Clearing the Fool replaces four board cells with canes. A cane swept into another cane triggers a perpendicular sweep. | Trace through a cane to collect the suit cards in its line and plan for any canes it hits |
+| **I · Magician** · Transmute | 025 | Its neighbours take the stroke's mark. | Fire with a suit to build a trace, or with a rank to build corners |
 | **II · High Priestess** · Turn the Page | 051 | Every card in its row turns to its partner suit: Wands with Swords, Cups with Coins. | Which row to turn, and before or after using it |
-| **III · Empress** · Grow | 071 | Its neighbours rise one rank. | Grow toward a request, a total or a rank corner |
+| **III · Empress** · Grow | 071 | Every card with the stroke's mark rises one rank. | Choose the suit or rank to grow across the board |
 | **IV · Emperor** · Foundation | 091 | Cards in its row hold still for two strokes. Cards above rest on them. | Clear beneath a row without losing it |
-| **V · Hierophant** · Rite | 111 | Your next scoring stroke scores twice. | Prepare the big stroke first |
-| **VI · Lovers** · Link | 131 | The two nearest unfinished fixed targets share the next two strokes' scoring. Each takes what its suit or request accepts as if the stroke had scored there. Ties go to the upper, then left target. | Which targets are nearest when it fires, and what you feed them |
-| **VII · Chariot** · Charge | 151 | Clears the rest of its row. A fixed target in that row scores the cleared cards as if covered. | Drop it to the row that carries the goal |
+| **V · Hierophant** · Rite | 111 | Your next delivery repeats its target's power. | Save it for the target whose power matters most |
+| **VI · Lovers** | 131 | To be designed | |
+| **VII · Chariot** · Charge | 151 | Clears the rest of its row. | Open a whole lane |
 | **VIII · Justice** · Equalize | 171 | Every card in its row takes the row's most common rank. Ties go to the lower rank. | Line up rank corners across a row |
-| **IX · Hermit** · Lantern | 191 | Your next trace can be a single card, aimed in any direction you swipe. | Deliver one lone card that has no partner |
-| **X · Wheel** · Turn | 211 | Its neighbours move one step clockwise around it. Fixed targets and blocked cells stay and are skipped. | Which ring, and how many Wheels |
+| **IX · Hermit** · Lantern | 191 | Your next card can jump any distance in a straight line. | Bring one lone card home from far away |
+| **X · Wheel** · Turn | 211 | The cards on the board's outer edge move one step clockwise. Blocked cells are skipped. | Bring edge cards round to a new column |
 | **XI · Strength** · Hold | 231 | Moving targets stay still for three strokes. Knights stay still too. | Stop the target where your lane is |
 | **XII · Hanged Man** · Suspend | 251 | Its column turns upside down. Fixed objects stay. | Bring the bottom cards to the top before the fall |
-| **XIII** · Reap | 271 | Every card of the lowest rank on the board clears without scoring. | Reap when the low cards are the ones in the way |
-| **XIV · Temperance** · Decant | 291 | For three strokes, scoring past a quota pours into the nearest unfinished target of the same suit. | Overfill on purpose |
-| **XV · Devil** · Bargain | 311 | Your next scoring stroke scores triple. Then its scored cards return as blank stones. | Take the score and live with the stones |
-| **XVI · Tower** · Breach | 331 | Its column clears without scoring, with any stones, thorns or cracked walls. | Open one column and lose its cards |
+| **XIII** · Reap | 271 | Every card of the lowest rank on the board clears. | Reap when the low cards are the ones in the way |
+| **XIV · Temperance** · Decant | 291 | For three strokes, a card drawn into a filled target fills the nearest unfinished one. | Use an easy target to feed a hard one |
+| **XV · Devil** · Bargain | 311 | Your next delivery fills double. Then the cards around the target become blank stones. | Take the pips and live with the stones |
+| **XVI · Tower** · Breach | 331 | Its column clears, with any stones, thorns or cracked walls. | Open one column and lose its cards |
 | **XVII · Star** · Guide | 351 | The next refill brings one card with the stroke's mark to every column that refills. | Choose the mark, then make the gaps |
 | **XVIII · Moon** · Reflect | 371 | Its row is mirrored left to right. Fixed objects stay. | Move a card across the board in one stroke |
-| **XIX · Sun** · Illuminate | 391 | Every fixed target in its row and column that takes the stroke's suit scores the stroke's total. | Drop it to the crossing of two targets |
-| **XX · Judgement** · Recall | 411 | The ordinary cards this stroke cleared return to their cells after scoring. | Score a rich area and keep it |
+| **XIX · Sun** · Illuminate | 391 | Every unfinished target in its row and column fills one. | Drop it to the crossing of two targets |
+| **XX · Judgement** · Recall | 411 | The ordinary cards this stroke cleared return to their cells. | Deliver a card and keep it |
 | **XXI · World** · Wreath | 431 | For three strokes, opposite edges of the board touch for traces. | Join cards stranded on two edges |
 
 **Notes for prototypes**
-- *Link.* Shared scoring follows each target's own suit or request. A pair that accepts nothing in common gains little, so author useful pairs.
-- *Hermit.* The only power that changes the gesture. Test whether aiming a single card is clear by touch and keyboard.
-- *Rite and Bargain* both multiply one score. Keep both only if players choose differently with each.
-- *Recall* repeats an area at most once per Judgement in the supply. Check it against quotas.
-- *Reap* overlaps a rank diamond. Its difference is that it needs no diamond and scores nothing.
+- *Target powers.* Grow, Turn and Equalize now act on a mark, the edge or a row, so they differ from Kindle, Flow and Weigh.
+- *Recall* is strongest on a delivery. Check how often it repeats a Three.
 
 ## Supply limits
 
