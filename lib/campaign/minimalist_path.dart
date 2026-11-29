@@ -213,7 +213,7 @@ extension _MinimalistPath on _CampaignPageState {
       2 * positions.map((offset) => offset.dy.abs()).reduce(math.max) +
           _MinimalistCampaignStyle.suitBadge,
     );
-    final locked = index > progress.unlockedIndex;
+    final locked = !_canPlay(index, progress.unlockedIndex);
     final current = index == progress.unlockedIndex;
     final stars = index < progress.unlockedIndex
         ? progress.stars[puzzle.id]

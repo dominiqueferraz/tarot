@@ -49,6 +49,7 @@
   "useDeck": "Usar esta baraja",
   "settings": "Ajustes",
   "language": "Idioma",
+  "playLockedLevels": "Jugar niveles bloqueados",
   "resetLevels": "Reiniciar niveles",
   "resetLevelsTitle": "¿Reiniciar todos los niveles?",
   "resetLevelsWarning": "Se borrarán tu progreso y tus recompensas y se recargarán tus vidas para que puedas volver al nivel 1.",

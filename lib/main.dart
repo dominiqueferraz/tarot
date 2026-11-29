@@ -27,6 +27,7 @@ const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
 const _cardEditionKey = 'cardEdition';
+const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -198,6 +199,7 @@ class TarotSquaredApp extends StatefulWidget {
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   final _routes = RouteObserver<PageRoute<dynamic>>();
+  final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(false) : null;
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
@@ -236,6 +238,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     _lifecycle.dispose();
     _lives.dispose();
     _progress.dispose();
+    _playLockedLevels?.dispose();
     super.dispose();
   }
 
@@ -339,6 +342,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
               onLanguageSelected: _selectLanguage,
               onCardEditionSelected: _selectCardEdition,
               onResetLevels: _resetLevels,
+              playLockedLevels: _playLockedLevels,
               onPlay: (context) => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (context) => CampaignPage(
@@ -351,6 +355,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                     progress: _progress,
                     helpProgress: _helpProgress,
                     onClear: _recordClear,
+                    allowLockedLevels: _playLockedLevels?.value ?? false,
                   ),
                 ),
               ),
@@ -401,6 +406,7 @@ class _HomePage extends StatelessWidget {
     required this.onLanguageSelected,
     required this.onCardEditionSelected,
     required this.onResetLevels,
+    required this.playLockedLevels,
     required this.onPlay,
   });
 
@@ -408,6 +414,7 @@ class _HomePage extends StatelessWidget {
   final Future<void> Function(Locale) onLanguageSelected;
   final ValueChanged<CardEdition> onCardEditionSelected;
   final Future<bool> Function() onResetLevels;
+  final ValueNotifier<bool>? playLockedLevels;
   final void Function(BuildContext) onPlay;
 
   Future<void> _showSettings(BuildContext context) async {
@@ -419,6 +426,7 @@ class _HomePage extends StatelessWidget {
       builder: (context) => _SettingsSheet(
         onResetLevels: onResetLevels,
         onCardEditionSelected: onCardEditionSelected,
+        playLockedLevels: playLockedLevels,
       ),
     );
     if (context.mounted && chosen != null) await onLanguageSelected(chosen);
@@ -596,10 +604,12 @@ class _SettingsSheet extends StatelessWidget {
   const _SettingsSheet({
     required this.onResetLevels,
     required this.onCardEditionSelected,
+    required this.playLockedLevels,
   });
 
   final Future<bool> Function() onResetLevels;
   final ValueChanged<CardEdition> onCardEditionSelected;
+  final ValueNotifier<bool>? playLockedLevels;
 
   static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
 
@@ -722,6 +732,22 @@ class _SettingsSheet extends StatelessWidget {
               size: 20,
             ),
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+          ),
+        ],
+        if (playLockedLevels case final setting?) ...[
+          const Divider(height: 1, color: rule),
+          ValueListenableBuilder(
+            valueListenable: setting,
+            builder: (context, value, child) => SwitchListTile(
+              contentPadding: EdgeInsets.zero,
+              title: child,
+              value: value,
+              onChanged: (value) => setting.value = value,
+            ),
+            child: Text(
+              strings.playLockedLevels,
+              style: edition.isAbstract ? null : boardValueType(17),
+            ),
           ),
         ],
         const Divider(height: 1, color: rule),

@@ -36,6 +36,7 @@ class CampaignPage extends StatefulWidget {
     required this.helpProgress,
     required this.onClear,
     required this.routes,
+    this.allowLockedLevels = false,
     super.key,
   });
 
@@ -46,6 +47,7 @@ class CampaignPage extends StatefulWidget {
   final HelpProgress helpProgress;
   final void Function(PuzzleDefinition, int stars) onClear;
   final RouteObserver<PageRoute<dynamic>> routes;
+  final bool allowLockedLevels;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
@@ -57,6 +59,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   late var _minimalistCards = DisplayCard.shuffled();
 
   int get _unlockedIndex => widget.progress.value.unlockedIndex;
+
+  bool _canPlay(int phase, int unlockedIndex) =>
+      widget.allowLockedLevels || phase <= unlockedIndex;
 
   @override
   void initState() {
@@ -103,7 +108,8 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   }
 
   Future<void> _openPreview(int phase) async {
-    if (phase > _unlockedIndex || ModalRoute.of(context)?.isCurrent != true) {
+    if (!_canPlay(phase, _unlockedIndex) ||
+        ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
     final play = await showDialog<bool>(
@@ -117,7 +123,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       ),
     );
     if (!mounted) return;
-    if (play == true && phase <= _unlockedIndex && widget.lives.remaining > 0) {
+    if (play == true &&
+        _canPlay(phase, _unlockedIndex) &&
+        widget.lives.remaining > 0) {
       final before = _unlockedIndex;
       final reducedMotion = MediaQuery.disableAnimationsOf(context);
       await Navigator.of(context).push(_puzzleRoute(phase));
@@ -239,6 +247,16 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   MaterialPageRoute<void> _puzzleRoute(int phase) {
     final puzzle = widget.catalog.puzzles[phase];
+    final locked = phase > _unlockedIndex;
+    final helpProgress = locked
+        ? HelpProgress(
+            catalog: widget.catalog,
+            clearedCount: _unlockedIndex,
+            saved: widget.helpProgress.revealed
+                .map((item) => item.name)
+                .toList(),
+          )
+        : widget.helpProgress;
     final firstClear = phase == _unlockedIndex;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
@@ -249,7 +267,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         phaseNumber: phase + 1,
         artwork: widget.artwork,
         lives: widget.lives,
-        helpProgress: widget.helpProgress,
+        helpProgress: helpProgress,
         onClear: (stars) => widget.onClear(puzzle, stars),
         fragmentReward: fragmentReward,
         onWinReward: earnsLink || earnsFool
@@ -413,7 +431,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     const tapHeight = CampaignStyle.medallion + 22;
     const titleWidth = 170.0;
     const labelHeight = 29.0;
-    final locked = index > progress.unlockedIndex;
+    final locked = !_canPlay(index, progress.unlockedIndex);
     final current = index == progress.unlockedIndex;
     final stars = index < progress.unlockedIndex
         ? progress.stars[puzzle.id]

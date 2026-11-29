@@ -8,7 +8,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
-    show FilledButton, GlobalMaterialLocalizations, Icons, MaterialApp;
+    show
+        FilledButton,
+        GlobalMaterialLocalizations,
+        Icons,
+        MaterialApp,
+        SwitchListTile;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
@@ -1404,6 +1409,76 @@ void main() {
   });
 
   for (final edition in [CardEdition.scenic, CardEdition.abstractDeck]) {
+    testWidgets('the ${edition.name} debug switch bypasses campaign locks', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(360, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final progressSaves = <String>[];
+      final helpSaves = <List<String>>[];
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: edition,
+          initialLanguage: 'en',
+          catalog: catalog,
+          artwork: artwork,
+          saveProgress: (id, _) async => progressSaves.add(id),
+          saveHelp: (mechanics) async => helpSaves.add(mechanics),
+        ),
+      );
+
+      final settings = find.byTooltip(english.settings);
+      final toggle = find.widgetWithText(
+        SwitchListTile,
+        english.playLockedLevels,
+      );
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      if (!const bool.fromEnvironment('TAROT_DEBUG_OPTIONS')) {
+        expect(toggle, findsNothing);
+        return;
+      }
+      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+
+      await openPhase(tester, '002');
+      expect(find.byKey(const Key('fool-grid')), findsOneWidget);
+      for (final trace in campaignClears['002']!) {
+        await dragStroke(tester, trace, size: catalog.puzzles[1].size);
+      }
+      expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
+      expect(progressSaves, isEmpty);
+      expect(helpSaves, isEmpty);
+      await tester.tap(find.text(english.returnToPath));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(english.home));
+      await tester.pumpAndSettle();
+
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(english.play));
+      await tester.pumpAndSettle();
+
+      final phase = find.byKey(const Key('phase-002'));
+      await tester.ensureVisible(phase);
+      await tester.pumpAndSettle();
+      final semantics = tester.getSemantics(phase).getSemanticsData();
+      expect(semantics.value, english.lockedPhase);
+      expect(semantics.hasAction(SemanticsAction.tap), isFalse);
+    });
+
     testWidgets('the ${edition.name} path shows recorded star ratings', (
       tester,
     ) async {

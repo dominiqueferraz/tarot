@@ -97,7 +97,7 @@ def build_and_verify_archive(args, archive, build_name, build_number):
     flutter_command = [
         ROOT / "bin/flutter", "build", "ios", "--release",
         "--flavor", APP_NAME, "--config-only", f"--build-name={build_name}",
-        f"--build-number={build_number}",
+        f"--build-number={build_number}", "--dart-define=TAROT_DEBUG_OPTIONS=false",
     ]
     if args.no_codesign:
         flutter_command.append("--no-codesign")

@@ -54,6 +54,7 @@
   "useDeck": "Use this deck",
   "settings": "Settings",
   "language": "Language",
+  "playLockedLevels": "Play locked levels",
   "resetLevels": "Reset levels",
   "resetLevelsTitle": "Reset all levels?",
   "resetLevelsWarning": "This clears your level progress and rewards and refills your lives, so you can start again at level 1.",
