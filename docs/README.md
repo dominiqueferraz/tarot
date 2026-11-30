@@ -10,4 +10,4 @@
 | [Deck reference](deck-reference.md) | Card motifs and artwork sources |
 | [Design notes](design-notes.md) | Decisions, open questions, principles and research |
 
-**One home per fact.** Rules go in mechanics, powers in trumps, debut levels in the campaign schedule, and board data in the [puzzle catalog](../assets/puzzles/fool.json). Other documents link there. Earlier drafts are in git history.
+**One home per fact.** Rules go in mechanics, powers in trumps, debut levels in the campaign schedule, and board data in the [puzzle catalog](../assets/puzzles/elements.json). Other documents link there. Earlier drafts are in git history.

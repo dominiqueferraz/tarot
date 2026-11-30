@@ -13,6 +13,8 @@ import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_help.dart';
 import '../fool/puzzle_page.dart';
+import '../fool/element_page.dart';
+import '../fool/element_level.dart';
 import '../fool/puzzle_presentation.dart';
 import '../fool/tableau_art.dart';
 import '../illustrated_chrome.dart';
@@ -164,6 +166,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
       linkAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
+      newBeginnings: widget.catalog.puzzles.first.elements != null,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -237,6 +240,10 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   void _showHelp() {
     final puzzles = widget.catalog.puzzles;
     final current = math.min(_unlockedIndex, puzzles.length - 1);
+    if (puzzles[current].elements != null) {
+      showElementHelp(context, puzzles[current]);
+      return;
+    }
     PuzzleHelp.show(
       context,
       puzzle: puzzles[current],
@@ -261,26 +268,43 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
     final earnsFool = firstClear && puzzle.awardsFool;
+    final Future<void> Function(BuildContext)? reward = earnsLink || earnsFool
+        ? (context) => showFoolJourney(
+            context,
+            widget.artwork,
+            _earnedFragments(),
+            linkAcquired: earnsLink,
+            foolAcquired: earnsFool,
+            acquiring: true,
+            newBeginnings: puzzle.elements != null,
+          )
+        : null;
+    void cleared(int stars) => widget.onClear(puzzle, stars);
     return MaterialPageRoute(
-      builder: (context) => PuzzlePage(
-        puzzle: puzzle,
-        phaseNumber: phase + 1,
-        artwork: widget.artwork,
-        lives: widget.lives,
-        helpProgress: helpProgress,
-        onClear: (stars) => widget.onClear(puzzle, stars),
-        fragmentReward: fragmentReward,
-        onWinReward: earnsLink || earnsFool
-            ? (context) => showFoolJourney(
-                context,
-                widget.artwork,
-                _earnedFragments(),
-                linkAcquired: earnsLink,
-                foolAcquired: earnsFool,
-                acquiring: true,
-              )
-            : null,
-      ),
+      builder: (context) => puzzle.elements != null
+          ? ElementPage(
+              puzzle: puzzle,
+              helpPuzzle:
+                  widget.catalog.puzzles[math.max(
+                    phase,
+                    math.min(_unlockedIndex, widget.catalog.puzzles.length - 1),
+                  )],
+              artwork: widget.artwork,
+              lives: widget.lives,
+              onClear: cleared,
+              fragment: fragmentReward,
+              reward: reward,
+            )
+          : PuzzlePage(
+              puzzle: puzzle,
+              phaseNumber: phase + 1,
+              artwork: widget.artwork,
+              lives: widget.lives,
+              helpProgress: helpProgress,
+              onClear: cleared,
+              fragmentReward: fragmentReward,
+              onWinReward: reward,
+            ),
     );
   }
 
@@ -460,7 +484,9 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           sortKey: OrdinalSortKey(index.toDouble()),
           label: strings.labelWithDetail(
             strings.phaseLabel(index + 1, title),
-            suitNames(strings, puzzle.scoringSuits),
+            puzzle.scoringSuits.isEmpty
+                ? strings.elementSalt
+                : suitNames(strings, puzzle.scoringSuits),
           ),
           value: locked
               ? strings.lockedPhase

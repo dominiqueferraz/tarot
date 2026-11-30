@@ -13,6 +13,9 @@ import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show dragStroke, openPhase;
 import 'board_ui_harness.dart';
+
+import 'package:tarot_squared/fool/element_deal.dart';
+
 import 'campaign_replays.dart';
 import 'marks_replays.dart';
 
@@ -52,11 +55,15 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late PuzzleCatalog catalog;
   late PuzzleCatalog rankedCatalog;
+  late PuzzleCatalog elements;
   late Artwork artwork;
 
   setUpAll(() async {
     catalog = PuzzleCatalog.parse(
-      await rootBundle.loadString(PuzzleCatalog.assetPath),
+      await rootBundle.loadString('assets/puzzles/fool.json'),
+    );
+    elements = PuzzleCatalog.parse(
+      await rootBundle.loadString('assets/puzzles/elements.json'),
     );
     rankedCatalog = PuzzleCatalog.parse(
       await rootBundle.loadString('assets/puzzles/marks.json'),
@@ -66,6 +73,40 @@ void main() {
 
   for (final edition in CardEdition.values) {
     for (final locale in AppLocalizations.supportedLocales) {
+      testWidgets(
+        'element board composition in ${edition.name} / ${locale.languageCode}',
+        (tester) async {
+          _prepareView(tester);
+          final strings = lookupAppLocalizations(locale);
+          for (final puzzle in elements.puzzles) {
+            _resize(tester, _phone);
+            await tester.pumpWidget(
+              TarotSquaredApp(
+                key: ValueKey(puzzle.id),
+                catalog: elements,
+                artwork: artwork,
+                initialCardEdition: edition,
+                initialLanguage: locale.languageCode,
+                unlockedPuzzle: puzzle.id,
+              ),
+            );
+            await openPhase(tester, puzzle.id, strings: strings);
+            final deal = ElementDeal(puzzle);
+            for (final viewport in [_phone, _compact, _largeText, _tablet]) {
+              _resize(tester, viewport);
+              await tester.pumpAndSettle();
+              BoardUiHarness.verifyElements(
+                tester,
+                deal,
+                illustrated: edition != CardEdition.abstractDeck,
+                label:
+                    '${edition.name} ${locale.languageCode} ${puzzle.id} ${viewport.name}',
+              );
+            }
+          }
+        },
+      );
+
       testWidgets(
         'suit requests switch and keep the final suit in ${edition.name} / ${locale.languageCode}',
         (tester) async {

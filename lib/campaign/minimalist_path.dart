@@ -188,7 +188,7 @@ extension _MinimalistPath on _CampaignPageState {
     CampaignProgress progress,
   ) {
     final title = puzzleWords(strings, puzzle.textKey).title;
-    final count = puzzle.scoringSuits.length;
+    final count = puzzle.elements?.goals.length ?? puzzle.scoringSuits.length;
     final positions = suitOffsets(
       count,
       _MinimalistCampaignStyle.suitBadgeRadius,
@@ -228,7 +228,9 @@ extension _MinimalistPath on _CampaignPageState {
         sortKey: OrdinalSortKey(index.toDouble()),
         label: strings.labelWithDetail(
           strings.phaseLabel(index + 1, title),
-          suitNames(strings, puzzle.scoringSuits),
+          puzzle.scoringSuits.isEmpty
+              ? strings.elementSalt
+              : suitNames(strings, puzzle.scoringSuits),
         ),
         value: locked
             ? strings.lockedPhase
@@ -321,6 +323,21 @@ extension _MinimalistPath on _CampaignPageState {
                 border: Border.all(color: border),
               ),
               child: const Icon(Icons.lock_outline, size: 11, color: mutedInk),
+            ),
+          ),
+        if (suits.isEmpty && puzzle.elements != null)
+          Transform.translate(
+            offset: badgePositions.first,
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                color: paper,
+                shape: BoxShape.circle,
+                border: Border.all(color: border),
+              ),
+              child: SizedBox.square(
+                dimension: _MinimalistCampaignStyle.suitBadge,
+                child: ElementGlyph(ElementTile.salt, widget.artwork),
+              ),
             ),
           ),
         for (final (index, suit) in suits.indexed)

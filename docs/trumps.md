@@ -2,6 +2,12 @@
 
 The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trumps) says how they are earned, dropped, traced and fired. This page gives each one its power.
 
+## The Fool in the redesign
+
+**New Beginnings.** Tap the Fool to spend him and return every alchemical element on the board to its base state. Each grain of Salt, including a full or partially damaged crystal, becomes fresh in its current cell and starts its ageing cycle again. It takes one hit to clear on the player's next move. Goal progress comes when the element clears.
+
+**Supply.** The Fool opens his teaching level beside hardened Salt and returns once in its refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
+
 ## Designing a power
 
 A power must pass all six tests.
@@ -14,6 +20,8 @@ A power must pass all six tests.
 6. **It reads from its card.** The figure or act on the card explains the effect.
 
 ## The powers
+
+The following table records the ranked campaign and later designs. The playable prologue uses New Beginnings.
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 

@@ -67,6 +67,19 @@ class BoardSize {
     return dx == dy ? StrokeAxis.diagonal : null;
   }
 
+  StrokeAxis? nextStrokeAxis(
+    List<int> path,
+    int cell, {
+    required bool allowsDiamonds,
+  }) {
+    final next = strokeAxis(path.last, cell);
+    if (next == StrokeAxis.diagonal && !allowsDiamonds ||
+        path.length > 1 && next != strokeAxis(path.first, path[1])) {
+      return null;
+    }
+    return next;
+  }
+
   Iterable<int> neighbours(int cell) sync* {
     final column = columnOf(cell);
     final row = rowOf(cell);

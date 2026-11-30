@@ -135,7 +135,7 @@ void main() {
 
   setUpAll(() async {
     artwork = await Artwork.load();
-    catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    catalogSource = await rootBundle.loadString('assets/puzzles/fool.json');
   });
 
   PuzzleCatalog fixture(

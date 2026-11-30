@@ -1,6 +1,10 @@
+import 'package:material_ui/material_ui.dart' show Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/puzzle_page.dart';
@@ -25,9 +29,133 @@ final class BoardUiHarness {
       .whereType<TableauPainter>()
       .single;
 
+  static void verifyScene(
+    WidgetTester tester,
+    PuzzleDefinition puzzle,
+    Finder grid,
+    String label,
+  ) {
+    final frame = find.byType(GameplayPainting);
+    final world = tester.widget<GameplayPainting>(frame);
+    expect(world.scene, puzzle.scene, reason: label);
+    final screen = tester.getRect(frame);
+    final viewport = tester.getRect(find.byType(Scaffold).last);
+    expect(screen, viewport, reason: '$label full-screen painting');
+    final stage = tester
+        .getRect(find.byKey(world.artAnchor))
+        .shift(-screen.topLeft);
+    final title = tester
+        .getRect(find.byKey(world.titleAnchor))
+        .shift(-screen.topLeft);
+    final tray = tester
+        .getRect(find.byKey(world.trayAnchor))
+        .shift(-screen.topLeft);
+    final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
+    final composition = GameplayComposition.forScene(puzzle.scene);
+    final painting = composition.place(
+      const Size(944, 1680),
+      stage,
+      window,
+      title: title,
+    );
+    final figure = composition.foolVerticalBoundsIn(painting);
+    expect(
+      figure.top,
+      greaterThan(title.bottom),
+      reason: '$label Fool below plaque',
+    );
+    expect(figure.bottom, lessThan(tray.top), reason: '$label Fool above tray');
+    expect(painting.width, closeTo(screen.width, .01), reason: label);
+    expect(
+      tester.getRect(grid).top,
+      greaterThan(tray.top + screen.top),
+      reason: label,
+    );
+  }
+
+  static void verifyCountdown(
+    WidgetTester tester,
+    ElementDeal deal,
+    Finder goals, {
+    bool hideCompleted = false,
+  }) {
+    final strings = AppLocalizations.of(tester.element(goals))!;
+    for (final goal in deal.level.goals.entries) {
+      final count = (goal.value - (deal.progress[goal.key] ?? 0)).clamp(
+        0,
+        goal.value,
+      );
+      final label = strings.elementGoalRemaining(
+        goal.key.grain ? strings.elementSalt : elementName(strings, goal.key),
+        count,
+      );
+      final counter = find.descendant(
+        of: goals,
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == label,
+        ),
+      );
+      if (hideCompleted && count == 0) {
+        expect(counter, findsNothing);
+        continue;
+      }
+      expect(counter, findsOneWidget);
+      expect(
+        find.descendant(
+          of: counter,
+          matching: find.text(strings.puzzleIndex(count)),
+        ),
+        findsOneWidget,
+      );
+    }
+  }
+
+  static void verifyElements(
+    WidgetTester tester,
+    ElementDeal deal, {
+    required bool illustrated,
+    required String label,
+  }) {
+    final grid = find.byKey(const Key('element-board'));
+    final bounds = tester.getRect(grid);
+    final pitch = bounds.width / deal.size.columns;
+    expect(bounds.height, closeTo(pitch * deal.size.rows, .01), reason: label);
+    final view = MediaQueryData.fromView(tester.view);
+    expect(
+      pitch,
+      greaterThanOrEqualTo(view.size.width >= 580 ? 36 : 22),
+      reason: label,
+    );
+    expect(
+      bounds.bottom,
+      lessThanOrEqualTo(view.size.height - view.padding.bottom + .01),
+      reason: label,
+    );
+    final goals = find.descendant(
+      of: find.byType(ElementPage),
+      matching: find.byType(ElementGoals),
+    );
+    expect(goals, findsOneWidget, reason: label);
+    verifyCountdown(tester, deal, goals);
+    if (illustrated) {
+      verifyScene(tester, deal.puzzle, grid, label);
+      final moves = tester.getRect(
+        find.byKey(const Key('board-moves-background')),
+      );
+      final counters = tester.getRect(goals);
+      expect(counters.right, lessThan(moves.left), reason: label);
+      expect(counters.bottom, lessThanOrEqualTo(bounds.top), reason: label);
+      expect(moves.bottom, lessThanOrEqualTo(bounds.top), reason: label);
+    } else {
+      expect(find.byType(GameplayPainting), findsNothing, reason: label);
+    }
+    expect(tester.takeException(), isNull, reason: label);
+  }
+
   void verify() {
     final puzzle = deal.puzzle;
     final size = puzzle.size;
+    if (!painter.artwork.isMinimalist) verifyScene(tester, puzzle, grid, label);
     final bounds = tester.getRect(grid);
     final pitch = bounds.width / size.columns;
     final media = MediaQueryData.fromView(tester.view);

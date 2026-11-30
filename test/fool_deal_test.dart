@@ -9,7 +9,7 @@ import 'package:tarot_squared/fool/stroke_checker.dart' show StrokeChecker;
 import 'campaign_replays.dart' show campaignClears;
 
 final _source = jsonDecode(
-  File(PuzzleCatalog.assetPath).readAsStringSync(),
+  File('assets/puzzles/fool.json').readAsStringSync(),
 ) as Map<String, Object?>;
 final catalog = PuzzleCatalog.parse(jsonEncode(_source));
 final foolsStep = catalog.puzzles.first;

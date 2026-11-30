@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
+import '../fool/board_footprint.dart';
+import '../fool/element_page.dart';
 import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_presentation.dart';
@@ -54,8 +56,16 @@ class PhasePreview extends StatelessWidget {
         children: [
           if (minimalist)
             _MinimalistPreviewArt(artwork: artwork, puzzle: puzzle),
-          Text(words.objective, textAlign: TextAlign.center),
-          _PhaseTargets(artwork: artwork, puzzle: puzzle),
+          Text(
+            puzzle.elements == null
+                ? words.objective
+                : elementObjective(strings, puzzle),
+            textAlign: TextAlign.center,
+          ),
+          if (puzzle.elements != null)
+            ElementGoals(puzzle, artwork)
+          else
+            _PhaseTargets(artwork: artwork, puzzle: puzzle),
           _PhaseStats(
             minimalist: minimalist,
             moves: strings.moveLimit(puzzle.limit),
@@ -295,6 +305,44 @@ class _MinimalistPreviewArt extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (puzzle.elements case final level?) {
+      return SizedBox(
+        height: 132,
+        child: Center(
+          child: AspectRatio(
+            aspectRatio: puzzle.size.aspectRatio,
+            child: CustomPaint(
+              key: const Key('phase-illustration'),
+              painter: BoardFootprintPainter(
+                puzzle: puzzle,
+                abstractStyle: true,
+              ),
+              child: Column(
+                children: [
+                  for (var y = 0; y < puzzle.size.rows; y++)
+                    Expanded(
+                      child: Row(
+                        children: [
+                          for (var x = 0; x < puzzle.size.columns; x++)
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.all(2),
+                                child: ElementGlyph(
+                                  level.opening[y * puzzle.size.columns + x],
+                                  artwork,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     final frame = _illustrationFrame(puzzle.scene);
     return Container(
       key: const Key('phase-illustration'),

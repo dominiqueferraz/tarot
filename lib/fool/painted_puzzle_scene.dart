@@ -88,11 +88,13 @@ class GameplayPainting extends StatefulWidget {
     required this.artAnchor,
     required this.titleAnchor,
     required this.trayAnchor,
-    required this.feedback,
-    required this.animation,
+    this.feedback = noFeedback,
+    this.animation,
     required this.child,
     super.key,
   });
+
+  static Map<TargetLabel, PaintedTargetFeedback> noFeedback() => const {};
 
   static String assetFor(PuzzleScene scene) {
     final suffix = GameplayComposition.forScene(scene).hasPaintedFool
@@ -107,7 +109,7 @@ class GameplayPainting extends StatefulWidget {
   final GlobalKey titleAnchor;
   final GlobalKey trayAnchor;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
-  final Listenable animation;
+  final Listenable? animation;
   final Widget child;
 
   @override
@@ -204,7 +206,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                   ),
                 ),
               ),
-            if (image != null)
+            if (image != null && widget.animation != null)
               IgnorePointer(
                 child: RepaintBoundary(
                   child: CustomPaint(
@@ -213,7 +215,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                       Size(image.width.toDouble(), image.height.toDouble()),
                       _stage,
                       widget.feedback,
-                      widget.animation,
+                      widget.animation!,
                     ),
                   ),
                 ),

@@ -19,6 +19,7 @@ import '../visuals.dart';
 import 'fool_fragments.dart';
 import 'guide_hint.dart';
 import 'help_progress.dart';
+import 'illustrated_board_layout.dart';
 import 'painted_puzzle_scene.dart';
 import 'power_deck.dart';
 import 'puzzle_deal.dart';
@@ -90,9 +91,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   bool _linkArmed = false;
   bool _rewardPresented = false;
   Timer? _rejectTimer;
-  final _artAnchor = GlobalKey();
-  final _titleAnchor = GlobalKey();
-  final _trayAnchor = GlobalKey();
   late final _sceneFrames = Listenable.merge([_sceneMotion, _fallMotion]);
 
   late final _guideMotion = AnimationController(vsync: this);
@@ -422,12 +420,12 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     }
     if (_path.last == cell) return;
 
-    final axis = _size.strokeAxis(_path.last, cell);
-    if (axis == null ||
-        axis == StrokeAxis.diagonal && !_puzzle.allowsDiamonds ||
-        _path.length > 1 && axis != _size.strokeAxis(_path[0], _path[1])) {
-      return;
-    }
+    final axis = _size.nextStrokeAxis(
+      _path,
+      cell,
+      allowsDiamonds: _puzzle.allowsDiamonds,
+    );
+    if (axis == null) return;
 
     final steppingBack = _path.length > 1 && _path[_path.length - 2] == cell;
     if (_path.length > 1 && _path.first == _path.last && !steppingBack) return;
@@ -769,169 +767,24 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, _puzzle.textKey);
-    final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
-    final trailingBleed = StoryEdgeControl.insetOf(context, leading: false);
-    final screen = MediaQuery.sizeOf(context);
-    final composition = GameplayComposition.forScene(_puzzle.scene);
     final page = widget.artwork.isMinimalist
         ? _minimalistPuzzle(strings)
-        : Scaffold(
-            body: GameplayPainting(
-              scene: _puzzle.scene,
-              artwork: widget.artwork,
-              artAnchor: _artAnchor,
-              titleAnchor: _titleAnchor,
-              trayAnchor: _trayAnchor,
-              feedback: _paintedFeedback,
-              animation: _sceneFrames,
-              child: SafeArea(
-                minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
-                child: LayoutBuilder(
-                  builder: (context, viewport) {
-                    const diameter = 60.0;
-                    const plaqueTop = diameter - 9;
-                    final compactTitle = viewport.maxWidth < 330;
-                    final insetFromHeaderWidth = math.max(
-                      0.0,
-                      (viewport.maxWidth - BoardStyle.headerWidth) / 2,
-                    );
-                    final heading = Stack(
-                      alignment: Alignment.topCenter,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.only(top: plaqueTop),
-                          child: SizedBox(
-                            width: double.infinity,
-                            child: StoryPlaque(
-                              key: _titleAnchor,
-                              title: words.title,
-                              subtitle: words.objective,
-                              titleSize: compactTitle ? 19 : 25,
-                              horizontalPadding: compactTitle ? 9 : 15,
-                              subtitleStyle: compactTitle
-                                  ? labelType.copyWith(
-                                      color: const Color(0xFF6A4930),
-                                      fontSize: 13,
-                                    )
-                                  : null,
-                            ),
-                          ),
-                        ),
-                        _levelPin(
-                          strings,
-                          diameter,
-                          key: const Key('puzzle-phase-number'),
-                        ),
-                      ],
-                    );
-                    return Column(
-                      children: [
-                        _navigation(
-                          strings,
-                          heading: Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: compactTitle ? 6 : BoardStyle.spacing,
-                            ),
-                            child: heading,
-                          ),
-                          plaqueTop: plaqueTop,
-                          leadingBleed: leadingBleed + insetFromHeaderWidth,
-                          trailingBleed: trailingBleed + insetFromHeaderWidth,
-                        ),
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.only(top: 3, bottom: 7),
-                            child: LayoutBuilder(
-                              builder: (context, box) {
-                                const inset = BoardStyle.trayInset;
-                                final maxBoardWidth = box.maxWidth - 2 * inset;
-                                final vertical = math.max(
-                                  2.0,
-                                  box.maxHeight -
-                                      _statusHeight -
-                                      BoardStyle.sceneGap -
-                                      2 * inset,
-                                );
-                                final portraitGap = composition.portraitGapFor(
-                                  screen.width,
-                                  _puzzle.targets.values.map(
-                                    (target) => target.label,
-                                  ),
-                                );
-                                const targetPitch =
-                                    BoardStyle.portraitTargetCellPitch;
-                                final canFitTargetPitch =
-                                    maxBoardWidth >=
-                                    _size.columns * targetPitch;
-                                const sceneChromeHeight =
-                                    BoardStyle.headingStatusHeight +
-                                    BoardStyle.sceneGap;
-                                final minimumSceneReserve =
-                                    (composition.portraitGapFor(
-                                              screen.width,
-                                              const [],
-                                            ) -
-                                            sceneChromeHeight)
-                                        .clamp(vertical * .20, vertical * .56);
-                                final maximumSceneReserve =
-                                    (canFitTargetPitch
-                                            ? vertical -
-                                                  _size.rows * targetPitch
-                                            : vertical)
-                                        .clamp(
-                                          minimumSceneReserve,
-                                          vertical * .56,
-                                        );
-                                final sceneReserve =
-                                    (portraitGap - sceneChromeHeight).clamp(
-                                      minimumSceneReserve,
-                                      maximumSceneReserve,
-                                    );
-                                final boardWidth = math.max(
-                                  1.0,
-                                  math.min(
-                                    maxBoardWidth,
-                                    (vertical - sceneReserve) *
-                                        _size.aspectRatio,
-                                  ),
-                                );
-                                final boardHeight =
-                                    boardWidth / _size.aspectRatio;
-                                final sceneHeight = vertical - boardHeight;
-                                final resultOnBoard =
-                                    boardHeight >= BoardStyle.resultMinHeight &&
-                                    boardWidth >= BoardStyle.resultMinWidth;
-                                final board = _tableau(
-                                  strings,
-                                  math.max(1.0, sceneHeight),
-                                  boardWidth,
-                                  showResult: _showResult && resultOnBoard,
-                                );
-                                final content = Align(
-                                  alignment: Alignment.topCenter,
-                                  child: board,
-                                );
-                                return _showResult && !resultOnBoard
-                                    ? Stack(
-                                        fit: StackFit.expand,
-                                        children: [
-                                          content,
-                                          BlockSemantics(
-                                            child: _result(strings),
-                                          ),
-                                        ],
-                                      )
-                                    : content;
-                              },
-                            ),
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
-            ),
+        : IllustratedBoardLayout(
+            puzzle: _puzzle,
+            artwork: widget.artwork,
+            phase: widget.phaseNumber,
+            title: words.title,
+            objective: words.objective,
+            onBack: _returnToPath,
+            onHelp: _showHelp,
+            feedback: _paintedFeedback,
+            animation: _sceneFrames,
+            headerStatus: _headerStatus(strings, _visibleLink),
+            statusHeight: _statusHeight,
+            rail: _statusRail(strings),
+            board: (width, showResult) =>
+                _boardSurface(strings, width, showResult: showResult),
+            result: _showResult ? () => _result(strings) : null,
           );
     return PopScope<void>(
       canPop: _deal.finished,
@@ -1052,63 +905,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         diameter: diameter,
         current: true,
       );
-
-  Widget _navigation(
-    AppLocalizations strings, {
-    required Widget heading,
-    required double plaqueTop,
-    required double leadingBleed,
-    required double trailingBleed,
-  }) {
-    final link = _visibleLink;
-    final status = ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: BoardStyle.headingStatusHeight,
-      ),
-      child: _headerStatus(strings, link),
-    );
-    final back = StoryEdgeControl(
-      leading: true,
-      bleed: leadingBleed,
-      child: TrailButton(
-        tooltip: strings.returnToPath,
-        onPressed: _returnToPath,
-        diameter: BoardStyle.controlSize - 6,
-        icon: const Icon(Icons.route_outlined, size: 30),
-      ),
-    );
-    final help = StoryEdgeControl(
-      leading: false,
-      bleed: trailingBleed,
-      child: PuzzleHelpButton(onPressed: _showHelp, minimalist: false),
-    );
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: plaqueTop),
-                  child: back,
-                ),
-                Expanded(child: heading),
-                Padding(
-                  padding: EdgeInsets.only(top: plaqueTop),
-                  child: help,
-                ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: status,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
 
   Widget _headerStatus(AppLocalizations strings, TargetLink? link) => Align(
     alignment: AlignmentDirectional.centerEnd,
@@ -1272,94 +1068,29 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _movesCounter(AppLocalizations strings) {
-    final remaining = _deal.movesLeft;
-    final urgent = remaining < 5;
-    final minimalist = widget.artwork.isMinimalist;
-    final color = urgent ? rust : (minimalist ? ink : const Color(0xFF51311F));
-    return Semantics(
-      label: strings.movesRemaining(remaining),
-      excludeSemantics: true,
-      child: BoardReadout(
-        key: const Key('board-moves-background'),
-        minimalist: minimalist,
-        urgent: urgent,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Text(
-          strings.puzzleIndex(remaining),
-          style: boardCounterType(20, color: color),
-          key: const Key('board-moves'),
-          maxLines: 1,
-          softWrap: false,
-        ),
-      ),
-    );
-  }
-
-  Widget _tableau(
-    AppLocalizations strings,
-    double sceneHeight,
-    double boardWidth, {
-    required bool showResult,
-  }) {
-    return SizedBox(
-      width: boardWidth + 2 * BoardStyle.trayInset,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _scene(boardWidth, sceneHeight),
-          const SizedBox(height: BoardStyle.sceneGap),
-          StoryPaper(
-            key: const Key('puzzle-board-tray'),
-            child: Padding(
-              key: _trayAnchor,
-              padding: const EdgeInsets.all(BoardStyle.trayInset),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _statusRail(strings),
-                  _boardSurface(strings, boardWidth, showResult: showResult),
-                ],
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+  Widget _movesCounter(AppLocalizations strings) => BoardMovesCounter(
+    remaining: _deal.movesLeft,
+    minimalist: widget.artwork.isMinimalist,
+  );
 
   Widget _scene(double width, double sceneHeight) {
     return SizedBox(
-      key: ValueKey(switch (_puzzle.scene) {
-        PuzzleScene.ridge => 'fool-ridge',
-        PuzzleScene.breadStall => 'bread-stall-scene',
-        PuzzleScene.lampPath => 'lamp-path-scene',
-        PuzzleScene.fishingLanding => 'fishing-landing-scene',
-        PuzzleScene.nightFishing => 'night-fishing-scene',
-        PuzzleScene.brokenRoad => 'broken-road-scene',
-        PuzzleScene.landingLight => 'landing-light-scene',
-        PuzzleScene.acrossTheWeir => 'weir-scene',
-        PuzzleScene.farBank => 'far-bank-scene',
-        final scene => '${scene.name}-scene',
-      }),
+      key: gameplaySceneKey(_puzzle.scene),
       width: width,
       height: sceneHeight,
-      child: widget.artwork.isMinimalist
-          ? AnimatedBuilder(
-              animation: _sceneFrames,
-              builder: (context, child) => PuzzleIllustration(
-                artwork: widget.artwork,
-                puzzle: _puzzle,
-                progress: {
-                  for (final cell in _puzzle.targets.keys)
-                    cell: _sceneProgress(cell),
-                },
-                motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
-                lanternTravel: _lanternTravel,
-                markerPositions: _markerPositions,
-              ),
-            )
-          : SizedBox.expand(key: _artAnchor),
+      child: AnimatedBuilder(
+        animation: _sceneFrames,
+        builder: (context, child) => PuzzleIllustration(
+          artwork: widget.artwork,
+          puzzle: _puzzle,
+          progress: {
+            for (final cell in _puzzle.targets.keys) cell: _sceneProgress(cell),
+          },
+          motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
+          lanternTravel: _lanternTravel,
+          markerPositions: _markerPositions,
+        ),
+      ),
     );
   }
 
@@ -1715,7 +1446,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   width: 52,
                   height: 44,
                   child: CustomPaint(
-                    painter: _FragmentRewardPainter(
+                    painter: FragmentRewardPainter(
                       widget.artwork,
                       reward,
                       source: CardEditionScope.of(context).journeyArt,
@@ -1834,50 +1565,4 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       ),
     );
   }
-}
-
-class _FragmentRewardPainter extends CustomPainter {
-  _FragmentRewardPainter(
-    this.artwork,
-    this.fragment, {
-    this.source = Art.foolJourney,
-  }) : shape = fragment.path;
-
-  final Artwork artwork;
-  final FoolFragment fragment;
-  final Path shape;
-  final Art source;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final bounds = shape.getBounds();
-    final scale = math.min(
-      (size.width - 6) / bounds.width,
-      (size.height - 6) / bounds.height,
-    );
-    final origin = size.center(Offset.zero) - bounds.center * scale;
-    canvas.save();
-    canvas.translate(origin.dx, origin.dy);
-    canvas.scale(scale);
-    canvas.drawPath(
-      shape.shift(Offset(1 / scale, 2 / scale)),
-      Paint()..color = ink,
-    );
-    paintFoolFragment(canvas, artwork, shape, source: source);
-    canvas.drawPath(
-      shape,
-      Paint()
-        ..color = ink
-        ..style = PaintingStyle.stroke
-        ..strokeJoin = StrokeJoin.round
-        ..strokeWidth = 2 / scale,
-    );
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_FragmentRewardPainter oldDelegate) =>
-      artwork != oldDelegate.artwork ||
-      fragment != oldDelegate.fragment ||
-      source != oldDelegate.source;
 }

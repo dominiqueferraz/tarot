@@ -41,13 +41,16 @@ Future<void> main() async {
   final catalog = PuzzleCatalog.parse(
     await rootBundle.loadString(PuzzleCatalog.assetPath),
   );
+  final redesigned = catalog.puzzles.first.elements != null;
+  final progressKey = redesigned ? 'elementCampaignProgress' : _progressKey;
+  final helpKey = redesigned ? 'elementCampaignHelp' : _helpProgressKey;
   try {
     savedLanguage = await preferences.getString(_languageKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read the app language: ${error.code}');
   }
   try {
-    final savedProgress = await preferences.getString(_progressKey);
+    final savedProgress = await preferences.getString(progressKey);
     if (savedProgress != null && savedProgress.startsWith('{')) {
       if (jsonDecode(savedProgress) case {
         'unlockedPuzzle': final String progress,
@@ -64,7 +67,7 @@ Future<void> main() async {
       unlockedPuzzle = savedProgress;
     }
     final oldClears = await preferences.getStringList(_oldFarBankClearKey);
-    if (unlockedPuzzle == null) {
+    if (!redesigned && unlockedPuzzle == null) {
       unlockedPuzzle = migrateFoolProgress(
         await preferences.getString(_legacyProgressKey),
         optionalClears: oldClears ?? const [],
@@ -73,7 +76,7 @@ Future<void> main() async {
         await preferences.setString(_progressKey, progress);
       }
     }
-    if (oldClears != null && unlockedPuzzle != null) {
+    if (!redesigned && oldClears != null && unlockedPuzzle != null) {
       await preferences.remove(_oldFarBankClearKey);
     }
   } on PlatformException catch (error) {
@@ -82,7 +85,7 @@ Future<void> main() async {
     debugPrint('Could not read puzzle progress: invalid format');
   }
   try {
-    savedHelp = await preferences.getStringList(_helpProgressKey);
+    savedHelp = await preferences.getStringList(helpKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read help progress: ${error.code}');
   }
@@ -111,18 +114,17 @@ Future<void> main() async {
       unlockedPuzzle: unlockedPuzzle,
       savedStars: savedStars,
       saveProgress: (id, stars) => preferences.setString(
-        _progressKey,
+        progressKey,
         jsonEncode({'unlockedPuzzle': id, 'stars': stars}),
       ),
       savedHelp: savedHelp ?? const [],
-      saveHelp: (mechanics) =>
-          preferences.setStringList(_helpProgressKey, mechanics),
+      saveHelp: (mechanics) => preferences.setStringList(helpKey, mechanics),
       resetProgress: () => preferences.clear(
         allowList: {
-          _progressKey,
-          _legacyProgressKey,
-          _oldFarBankClearKey,
-          _helpProgressKey,
+          progressKey,
+          if (!redesigned) _legacyProgressKey,
+          if (!redesigned) _oldFarBankClearKey,
+          helpKey,
         },
       ),
       savedLives: savedLives,

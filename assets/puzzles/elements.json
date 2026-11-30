@@ -1,0 +1,661 @@
+{
+  "version": 3,
+  "rules": {
+    "shapeProgress": 4,
+    "cornerProgressPerPiece": 1,
+    "refillSamples": 5,
+    "refillLowerRow": 4,
+    "refillLowerPairWeight": 1,
+    "refillOtherPairWeight": 1,
+    "refillAimWeight": 4
+  },
+  "diamondFrom": "011",
+  "puzzles": [
+    {
+      "id": "001",
+      "scene": "ridge",
+      "textKey": "foolsStep",
+      "board": [
+        "COSWWS",
+        "CWCOOO",
+        "CWWWWC",
+        "WWCWCS",
+        "OWOWSW",
+        "OSCWCS"
+      ],
+      "goals": {
+        "C": 22,
+        "W": 22
+      },
+      "seed": 32025,
+      "maxRank": 0,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "A4 B4",
+        "A2 C2 C4 A4 A2",
+        "A1 F1 F4 A4 A1"
+      ],
+      "moves": 26,
+      "par": 13,
+      "difficulty": "normal"
+    },
+    {
+      "id": "002",
+      "scene": "quay",
+      "textKey": "lamplighter",
+      "board": [
+        "OWSCO",
+        "WSOSS",
+        "SC.OC",
+        "OSOSC",
+        "OCOWW",
+        "OWOWW"
+      ],
+      "goals": {
+        "S": 21,
+        "O": 21
+      },
+      "seed": 29979,
+      "maxRank": 0,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "B2 D2 D4 B4 B2"
+      ],
+      "moves": 30,
+      "par": 16,
+      "difficulty": "normal"
+    },
+    {
+      "id": "003",
+      "scene": "mill",
+      "textKey": "highWater",
+      "board": [
+        ".WOOWC",
+        "CCWOSW",
+        "CSWOOC",
+        "WWWWWW",
+        "OWSWSC",
+        "OWCWOW",
+        "OWCCCW"
+      ],
+      "goals": {
+        "C": 18,
+        "O": 18
+      },
+      "seed": 28859,
+      "maxRank": 0,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "par": 13,
+      "difficulty": "normal"
+    },
+    {
+      "id": "004",
+      "scene": "dock",
+      "textKey": "quayCord",
+      "board": [
+        "CSSOSW",
+        "OWWCSW",
+        "..SOCO",
+        "WWOSSW",
+        "COOSSO",
+        "OSSOWW"
+      ],
+      "goals": {
+        "W": 16,
+        "S": 16
+      },
+      "seed": 41448,
+      "maxRank": 0,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "par": 13,
+      "difficulty": "normal"
+    },
+    {
+      "id": "005",
+      "scene": "market",
+      "textKey": "ferrymansFare",
+      "board": [
+        "COO.SCW.",
+        "OCC.SCS.",
+        "S_W._CCS",
+        "SSOWC_CO",
+        "SCWSOCOS",
+        "SOSSSSCS",
+        "OWCSCSO.",
+        "CWOSCS..",
+        "SCOSWC.."
+      ],
+      "openingValues": {
+        "D8": 3
+      },
+      "goals": {
+        "O": 22,
+        "C": 20
+      },
+      "seed": 47688,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "A4 B4 B3",
+        "B4",
+        "E1 E2 E3",
+        "F1 F2 F3 F4",
+        "F4",
+        "A3 B3 B2",
+        "A1 C1 C3 A3 A1",
+        "A6 D6 D9 A9 A6"
+      ],
+      "moves": 36,
+      "par": 16,
+      "difficulty": "normal"
+    },
+    {
+      "id": "006",
+      "scene": "market",
+      "textKey": "fairFare",
+      "board": [
+        "OCO.COWC",
+        "CCSOCCCS",
+        "SWS_WSOS",
+        "SCSCCOCC",
+        "SCS.C_W_",
+        "COCSO.CW"
+      ],
+      "openingValues": {
+        "F4": 3
+      },
+      "goals": {
+        "C": 14,
+        "W": 14
+      },
+      "seed": 59894,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 20,
+      "difficulty": "normal"
+    },
+    {
+      "id": "007",
+      "scene": "nightFishing",
+      "textKey": "quayAtDusk",
+      "board": [
+        "_WCSOW_",
+        "W.OSWOW",
+        "CWOOSWS",
+        "WOCCO.C",
+        ".SCO_WC",
+        ".OCWWSW"
+      ],
+      "goals": {
+        "S": 19,
+        "W": 19
+      },
+      "seed": 68591,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "008",
+      "scene": "nightFishing",
+      "textKey": "brokenJetty",
+      "board": [
+        "_C_WCC",
+        "CCSC.O",
+        "WCWCCO",
+        "SCWOSW",
+        "CO_OWC",
+        "SCCCCS",
+        "WWCWOS"
+      ],
+      "goals": {
+        "S": 24,
+        "O": 24,
+        "C": 16
+      },
+      "seed": 75057,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 18,
+      "difficulty": "normal"
+    },
+    {
+      "id": "009",
+      "scene": "nightFishing",
+      "textKey": "nightFishing",
+      "board": [
+        "_S_OCSWO",
+        "OOSOSSCO",
+        ".WC_COC.",
+        "WCWWCWSC",
+        "SSSSSWSW",
+        ".SOCCOO.",
+        "CCWOSWSS",
+        "_OWSWSWS"
+      ],
+      "goals": {
+        "C": 26,
+        "O": 26
+      },
+      "seed": 82745,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "par": 16,
+      "difficulty": "normal"
+    },
+    {
+      "id": "010",
+      "scene": "market",
+      "textKey": "marketDay",
+      "board": [
+        "OCC.SWWO",
+        "WWW.CCOW",
+        "CCO.WSOO",
+        "WOWCSOCC",
+        "OCSCCCCC",
+        ".OWSW__C",
+        "COSWW_CC",
+        "WOOWCOW.",
+        "OOWS.CCC",
+        "C.SOO.S."
+      ],
+      "goals": {
+        "W": 22,
+        "O": 22,
+        "C": 18,
+        "S": 18
+      },
+      "seed": 82992,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 17,
+      "difficulty": "normal"
+    },
+    {
+      "id": "011",
+      "scene": "breadStall",
+      "textKey": "theCrossing",
+      "board": [
+        "WSCSCOO",
+        "WCSC_SW",
+        "CWCW.SW",
+        "WWCOSCS",
+        "WCCWWO.",
+        "SCW_SSS",
+        "CWWOWWS"
+      ],
+      "openingValues": {
+        "F2": 3,
+        "G1": 2
+      },
+      "goals": {
+        "C": 58,
+        "W": 52
+      },
+      "seed": 97778,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "C1 D2 C3 B2 C1",
+        "C3 E5 C7 A5 C3",
+        "E2 G4 E6 C4 E2"
+      ],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "012",
+      "scene": "brokenRoad",
+      "textKey": "ferryBell",
+      "board": [
+        "OCCCSW",
+        ".OOSWS",
+        "COOWOO",
+        "OS_WS.",
+        "OWWOW_"
+      ],
+      "goals": {
+        "S": 27,
+        "O": 22
+      },
+      "seed": 102603,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "013",
+      "scene": "sluice",
+      "textKey": "upperBasin",
+      "board": [
+        "CSWWC_",
+        "SOW_WC",
+        ".CWCWS",
+        "WCOWSS",
+        "SCSOWW"
+      ],
+      "goals": {
+        "C": 23,
+        "S": 22
+      },
+      "seed": 119974,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "014",
+      "scene": "nightFishing",
+      "textKey": "nightCord",
+      "board": [
+        "WCSC.C",
+        "SWCOCO",
+        "SC_OWO",
+        "SCWCC.",
+        "WSW_WW"
+      ],
+      "goals": {
+        "W": 28,
+        "S": 31,
+        "C": 22
+      },
+      "seed": 92606,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "015",
+      "scene": "market",
+      "textKey": "bankPath",
+      "board": [
+        "S_CSCO",
+        "SO_SOS",
+        "WWOCWO",
+        "SSOWSO",
+        ".SOOS."
+      ],
+      "goals": {
+        "C": 29,
+        "O": 29
+      },
+      "seed": 136019,
+      "maxRank": 3,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 27,
+      "par": 24,
+      "difficulty": "normal"
+    },
+    {
+      "id": "016",
+      "scene": "drawbridge",
+      "textKey": "drawbridge",
+      "board": [
+        ".CWSCSWC",
+        "WOaWWOaW",
+        "OaSOWaCS",
+        "Oaa.WSaW",
+        "WOWWWaSW",
+        "W.CSCSWC"
+      ],
+      "goals": {
+        "a": 40
+      },
+      "seed": 179751,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [
+        "E2 H2 H5 E5 E2"
+      ],
+      "moves": 26,
+      "par": 17,
+      "difficulty": "normal"
+    },
+    {
+      "id": "017",
+      "scene": "brokenRoad",
+      "textKey": "brokenRoad",
+      "board": [
+        "C_O_SSO",
+        "SWaSSaS",
+        "CaSSOaW",
+        "SaaCWOa",
+        "SCCSCSa",
+        "COCWOCO"
+      ],
+      "goals": {
+        "a": 38
+      },
+      "seed": 143493,
+      "maxRank": 3,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 20,
+      "difficulty": "normal"
+    },
+    {
+      "id": "018",
+      "scene": "mill",
+      "textKey": "acrossTheChannel",
+      "board": [
+        "S_W_WS..",
+        "WWCWOSWO",
+        "WaCWOaSC",
+        "SWaOaWaS",
+        "WaaOWWCW",
+        "..OWWWCO"
+      ],
+      "goals": {
+        "a": 26
+      },
+      "seed": 146554,
+      "maxRank": 3,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 19,
+      "difficulty": "normal"
+    },
+    {
+      "id": "019",
+      "scene": "nightFishing",
+      "textKey": "lampAndLine",
+      "board": [
+        "S_C_OW_",
+        "SCaSScS",
+        "WaSSCCc",
+        "CaaOWOa",
+        "SSOSSWC",
+        "CCOC.Sa"
+      ],
+      "goals": {
+        "a": 30,
+        "S": 28,
+        "C": 29
+      },
+      "seed": 142359,
+      "maxRank": 3,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 27,
+      "par": 20,
+      "difficulty": "normal"
+    },
+    {
+      "id": "020",
+      "scene": "dock",
+      "textKey": "mooring",
+      "board": [
+        "S_S_WSWW",
+        "WWCWOSWO",
+        "WaCWOaSC",
+        "SWaOaWaS",
+        "WaaOWWCW",
+        "..OWWWC."
+      ],
+      "goals": {
+        "a": 35
+      },
+      "seed": 147641,
+      "maxRank": 3,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "par": 20,
+      "difficulty": "normal"
+    },
+    {
+      "id": "021",
+      "scene": "landingLight",
+      "textKey": "landingLight",
+      "board": [
+        "OCSWWWWS",
+        "FOSSSWCS",
+        "W.CacaCC",
+        "SOaOaaaW",
+        "SWeSSWSS",
+        "SOSO_C_C"
+      ],
+      "goals": {
+        "a": 34
+      },
+      "seed": 166299,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 19,
+      "lesson": [
+        "A2",
+        "B4 D4 D6 B6 B4"
+      ],
+      "moves": 26,
+      "par": 21,
+      "difficulty": "normal"
+    },
+    {
+      "id": "022",
+      "scene": "acrossTheWeir",
+      "textKey": "slackWater",
+      "board": [
+        "CSWC_O_",
+        "WOaWWOa",
+        "WaWWOaC",
+        "WSaWWaa",
+        "SaSWOCO",
+        "WSCSCS_"
+      ],
+      "goals": {
+        "a": 33
+      },
+      "seed": 180317,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 28,
+      "lesson": [],
+      "moves": 29,
+      "par": 19,
+      "difficulty": "normal"
+    },
+    {
+      "id": "023",
+      "scene": "acrossTheWeir",
+      "textKey": "landingTable",
+      "board": [
+        "SWO.COOW",
+        "OOW.O__O",
+        "CaaWcaOS",
+        "CSaOaaaS",
+        "CCCC_COO",
+        "WWC.SCSW"
+      ],
+      "goals": {
+        "a": 26
+      },
+      "seed": 193684,
+      "maxRank": 4,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [
+        "A5 B5 C5 D5 E5",
+        "E5"
+      ],
+      "moves": 36,
+      "par": 23,
+      "difficulty": "normal"
+    },
+    {
+      "id": "024",
+      "scene": "farBank",
+      "textKey": "gatedCrossing",
+      "board": [
+        "CCOWOS..",
+        "WSCWOSWO",
+        "OCaS_aaO",
+        "SaaOCS_C",
+        "WSOW.WWS",
+        "CC_COaaO",
+        "..aSOWWO",
+        "..WO_WWC"
+      ],
+      "goals": {
+        "a": 32,
+        "W": 22,
+        "C": 23
+      },
+      "seed": 194906,
+      "maxRank": 4,
+      "saltEvery": 4,
+      "foolArrival": 32,
+      "lesson": [],
+      "moves": 19,
+      "par": 16,
+      "difficulty": "hard"
+    }
+  ]
+}

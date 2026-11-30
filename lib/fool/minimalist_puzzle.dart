@@ -336,7 +336,7 @@ extension _MinimalistPuzzle on _PuzzlePageState {
                     width: 52,
                     height: 44,
                     child: CustomPaint(
-                      painter: _FragmentRewardPainter(widget.artwork, reward),
+                      painter: FragmentRewardPainter(widget.artwork, reward),
                     ),
                   ),
                   Expanded(

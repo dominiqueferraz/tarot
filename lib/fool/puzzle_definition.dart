@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'stroke.dart';
+import 'element_level.dart';
 
 enum Suit {
   wand('W'),
@@ -466,6 +467,7 @@ final class MarkerCircuit extends MovingMarker {
 
 class PuzzleDefinition {
   const PuzzleDefinition._({
+    this.elements,
     required this.id,
     required this.scene,
     required this.textKey,
@@ -519,7 +521,11 @@ class PuzzleDefinition {
   final bool markerPowers;
   final bool pivots;
 
-  bool get awardsFool => guide.any((move) => move.cue == GuideCue.fool);
+  final ElementLevel? elements;
+
+  bool get awardsFool =>
+      (elements != null && id == "021") ||
+      guide.any((move) => move.cue == GuideCue.fool);
 
   bool get showsRanks => rankLimit != null || groupsTraces;
 
@@ -538,6 +544,26 @@ class PuzzleDefinition {
 
   bool isWaterGap(int cell) => masked.contains(cell) && !rocks.contains(cell);
 
+  static Map<int, int> _openingValues(
+    Map<String, Object?> data,
+    BoardSize size,
+    int limit,
+  ) {
+    if (!data.containsKey('openingValues')) return {};
+    return {
+      for (final entry in _field<Map<String, Object?>>(
+        data,
+        'openingValues',
+      ).entries)
+        size.parseCell(entry.key): _boundedInt(
+          entry.value,
+          2,
+          limit,
+          'opening value',
+        ),
+    };
+  }
+
   factory PuzzleDefinition._read(
     Map<String, Object?> data,
     PuzzleRules rules, {
@@ -553,6 +579,59 @@ class PuzzleDefinition {
     final rows = _boardRows(_field<List<Object?>>(data, 'board'));
     final size = BoardSize(rows.first.length, rows.length);
     final symbols = rows.join().split('');
+    if (data.containsKey('goals')) {
+      final tiles = symbols.map(ElementTile.read).toList();
+      final values = _openingValues(data, size, _field<int>(data, 'maxRank'));
+      for (final entry in values.entries) {
+        final tile = tiles[entry.key];
+        if (!tile.pip) {
+          throw const FormatException('A formed card needs a suit.');
+        }
+        tiles[entry.key] = tile.filledCard(entry.value);
+      }
+      final level = ElementLevel(data, size, tiles);
+      final limit = _boundedInt(data['moves'], 1, 99, 'moves');
+      return PuzzleDefinition._(
+        elements: level,
+        id: id,
+        size: size,
+        limit: limit,
+        scene: PuzzleScene.values.byName(scene),
+        textKey: PuzzleTextKey.values.byName(_field<String>(data, 'textKey')),
+        difficulty: PuzzleDifficulty.values.byName(difficulty),
+        par: _boundedInt(data['par'], 1, limit, 'par'),
+        opening: List.unmodifiable(
+          level.opening.map(
+            (t) => t.pip || t.cardSuit != null
+                ? Suit.read((t.cardSuit ?? t).symbol)
+                : null,
+          ),
+        ),
+        masked: Set.unmodifiable(
+          level.opening.indexed
+              .where((e) => e.$2 == ElementTile.water)
+              .map((e) => e.$1),
+        ),
+        scoringSuits: Set.unmodifiable(
+          level.goals.keys.where((t) => t.pip).map((t) => Suit.read(t.symbol)),
+        ),
+        openingValues: Map.unmodifiable(values),
+        openingPowers: const {},
+        targets: const {},
+        rocks: const {},
+        movingMarkers: const {},
+        fillTogether: false,
+        refill: RibbonRefill(const [], seed: level.seed),
+        guide: const [],
+        linkHand: null,
+        allowsDiamonds: allowsDiamonds,
+        allowsMixedSquares: false,
+        rules: rules,
+        rankLimit: null,
+        markerPowers: false,
+        pivots: false,
+      );
+    }
     final entries = data.containsKey('targets')
         ? _field<List<Object?>>(
             data,
@@ -677,25 +756,14 @@ class PuzzleDefinition {
     if (openingPowers.isNotEmpty && rankLimit == null) {
       throw const FormatException('The Fool needs a ranked board.');
     }
-    final openingValues = <int, int>{};
-    if (data.containsKey('openingValues')) {
-      for (final entry in _field<Map<String, Object?>>(
-        data,
-        'openingValues',
-      ).entries) {
-        final cell = size.parseCell(entry.key);
-        if (masked.contains(cell) ||
-            targets.containsKey(cell) ||
-            openingPowers.containsKey(cell)) {
-          throw const FormatException('An opening value needs a piece.');
-        }
-        openingValues[cell] = _boundedInt(
-          entry.value,
-          2,
-          rankLimit ?? 5,
-          'opening value',
-        );
-      }
+    final openingValues = _openingValues(data, size, rankLimit ?? 5);
+    if (openingValues.keys.any(
+      (cell) =>
+          masked.contains(cell) ||
+          targets.containsKey(cell) ||
+          openingPowers.containsKey(cell),
+    )) {
+      throw const FormatException('An opening value needs a piece.');
     }
     if (data['ranks'] case final List<Object?> ranks) {
       final digits = _boardRows(ranks).join();
@@ -875,14 +943,15 @@ class PuzzleCatalog {
 
   static const assetPath = String.fromEnvironment(
     'PUZZLE_CATALOG',
-    defaultValue: 'assets/puzzles/fool.json',
+    defaultValue: 'assets/puzzles/elements.json',
   );
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
 
   factory PuzzleCatalog.parse(String source) {
     final data = _object(jsonDecode(source), 'catalog');
-    if (data['version'] != 2) {
+    final elements = data['version'] == 3;
+    if (!elements && data['version'] != 2) {
       throw const FormatException('Unknown puzzle format version.');
     }
     final rules = PuzzleRules._read(
@@ -909,6 +978,11 @@ class PuzzleCatalog {
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
       final definition = _object(entry, 'puzzle');
       try {
+        if (elements != definition.containsKey('goals')) {
+          throw const FormatException(
+            'Level goals do not match the catalog version.',
+          );
+        }
         allowsDiamonds = allowsDiamonds || definition['id'] == diamondFrom;
         allowsMixedSquares =
             allowsMixedSquares || definition['id'] == mixedSquaresFrom;

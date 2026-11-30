@@ -15,6 +15,22 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ## Schedule
 
+### Playable Fool schedule
+
+| Level | First appearance |
+|---|---|
+| 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Both traces and shapes count toward the two suit quotas. |
+| 002 | Fixed water gaps. Keep the two-suit objective. |
+| 005 | Blank cards. End a matching suit trace in a blank to create a tappable Two or Three. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a larger Swords square to fire a Three. |
+| 011 | Diamonds. Clear the tips’ suit across the board and hit every enclosed element. First practise the sweep with a small Cups diamond and a larger Wands diamond. A third diamond triggers a Three, which sets off a Two. |
+| 016 | Salt enters the opening and refill. It crystallises over moves and takes more hits as it hardens. |
+| 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
+| 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
+
+Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
+
+### Ranked campaign schedule
+
 The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
 
 | Level | Debut | Kind |
@@ -81,7 +97,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 | 8–10 | Combination, twist, rest |
 | 11–13 | The second debut, where there is one |
 | 14–17 | Combinations and reprises |
-| 18–19 | Hard and Super Hard |
+| 18–19 | Hard and Extra Hard |
 | 20 | Encounter |
 
 ## Story
@@ -93,6 +109,8 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 "Level ideas" are seeds. "Reserve" names a chapter rule from earlier drafts with no slot. It needs approval and a place in the [schedule](#schedule).
 
 ### 0 · The Fool · 001–024
+
+The current prologue follows the [playable schedule](#playable-fool-schedule). The following sheet records the ranked archive.
 
 - **Trump.** The Fool and its canes, at 016.
 - **Debuts.** Core rules 001 · water 002 · requests 006 · diamonds 011 · moving targets 021. Rank limit Four.

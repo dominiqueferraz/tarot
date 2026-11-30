@@ -1,6 +1,79 @@
 # The Fool · 001–024
 
-The Fool’s prologue ends at Far Bank. The Magician opens the next chapter at 025. The rank cap is Four. The first three boards open with Aces, and free-play refills can deal mixed ranks from 002. [Campaign schedule](../campaign.md#schedule) · [Ranked catalog](../../assets/puzzles/marks.json)
+The playable prologue runs from The Fool’s Step to Far Bank. The archived ranked campaign is documented below.
+
+## Fool redesign
+
+All 24 levels are authored. They have fixed openings, deterministic refills, move limits and par. Each suit quota counts separately. Salt goals count destroyed grains. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his reset. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+
+| Level and title | Role | Goal | Decision |
+|---|---|---|---|
+| 001 · The Fool’s Step | Debut | Cups and Wands | Trace the two Wands at A4 and B4. The Cup at A3 drops into A4. Close the square from A2 to C4 to clear both Cups and Wands. Then trace the large Swords rectangle from A1 to F4. |
+| 002 · Lamplighter | Debut | Swords and Coins | Trace a square on dry ground enclosing water and pips of both scoring suits. |
+| 003 · High Water | Practice | Cups and Coins | Choose between a small square of a scoring suit and a larger square enclosing more of the other suit. |
+| 004 · Quay Cord | Combination | Wands and Swords | Save a shared corner to finish the scarcer suit. |
+| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it to clear all four neighbours. Place a second Two at E3. Fill F4 with three Cups and tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A6 to D9. The Three of Swords on its right edge drops from D8 to D9 in the refill and fires diagonally from there. |
+| 006 · A Fair Fare | Practice | Cups and Wands | Choose an opening without a guide. The Cups square from E1 to H4 can fire the Three of Coins at F4 into both scoring suits. The player can also tap the card or trace pips. |
+| 007 · Quay at Dusk | Practice | Swords and Wands | Choose which blank receives the traced pips to place the footprint beside the other scoring suit. |
+| 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
+| 009 · Night Fishing | Reprise | Cups and Coins | Keep a Three for a refill or tap now to complete the nearer quota. |
+| 010 · Market Day | Combination | All four suits | Use a large square for several counters, then trace whichever suit the square missed. |
+| 011 · The Crossing | Debut | Cups and Wands | Close the three-cell-wide Cups diamond, then the five-cell-wide Wands diamond. Each clears its suit across the board. Close the Swords diamond from E2 to E6 around the Three of Swords at F4. The sweep drops the Three to F6 and the Two of Coins to G7. The Three fires into the Two. The board refills again before the Two fires at G7. |
+| 012 · The Ferry Bell | Practice | Swords and Coins | Choose the diamond suit according to the less complete counter, or close the square from B2 to E5 once a card reaches its edge at B4. |
+| 013 · The Upper Basin | Reprise | Cups and Swords | Use the sweep on one bank to prepare a square on the other. |
+| 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
+| 015 · The Bank Path | Rest | Cups and Coins | Choose between two generous opening shapes, then finish the second suit after refill. |
+| 016 · The Drawbridge | Debut | Salt | Enclose fresh Salt. Compare the growing crystals with fresh arrivals. |
+| 017 · The Broken Road | Practice | Salt | Collect a fresh cluster now or prepare two hits on a hardening grain. |
+| 018 · Across the Channel | Combination | Salt | Trace into the blank at D1. When the card falls to D3, close the diamond from D2 to D6 to add its blast to the Salt clear. |
+| 019 · Lamp and Line | Reprise | Salt, Swords and Cups | Place a Two beside a grain or a Three between two, with scoring pips in the rest of its footprint. |
+| 020 · The Mooring | Rest | Salt | Catch waves of fresh grains together in roomy squares. |
+| 021 · The Landing Light | Debut | Salt | Tap the Fool with crystals on both banks. See them turn fresh together, then enclose a cluster in a square. Earn the Fool on the first clear. |
+| 022 · Slack Water | Practice | Salt | Prepare a Three that can reach two grains. If the Fool arrives, choose when to turn hardened grains fresh before tapping the Three. |
+| 023 · The Landing Table | Rank increase | Salt | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
+| 024 · Far Bank | Encounter | Salt, Wands and Cups | Time the Fool’s reset to clear a Salt cluster while collecting Wands and Cups. Overlapping card hits offer another route through the canal. |
+
+
+### Supply and recovery
+
+Levels 001–004 refill with the four Aces. From 005, blanks also drop and can receive a trace of matching pips. From 016, fresh Salt arrives in groups. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+
+Each row follows two saved plays. The loss column names the counters still short at the move limit. The recovery columns identify a move that passed up a larger immediate gain and the next move that scored on the way to a win. The coordinates are for those board states. Squares and rectangles are identified by opposite corners and diamonds by opposite tips.
+
+| Level | Short at the limit | Lower-scoring move | Next scoring move in the recovery |
+|---|---|---|---|
+| 001 | Wands | Rectangle A2–C5 | Rectangle A2–F4 |
+| 002 | Swords | Coins trace D1–E1 | Rectangle A1–B5 |
+| 003 | Cups | Wands trace B5–B6 | Rectangle B1–D2 |
+| 004 | Wands | Coins trace C4–C5 | Square C1–F4 |
+| 005 | Coins | Swords trace F7–F8 | Rectangle B1–C7 |
+| 006 | Wands | Square E1–H4 | Wands trace H2–E3 |
+| 007 | Swords and Wands | Square F1–G2 | Rectangle D1–F2 |
+| 008 | Swords and Coins | Wands trace C4–C3 | Rectangle B2–D6 |
+| 009 | Cups and Coins | Rectangle F3–G8 | Rectangle B4–C7 |
+| 010 | Wands, Cups and Swords | 3 Cups into the blank at G6 | Square B4–F8 |
+| 011 | Cups and Wands | Coins trace C5–B4 | Diamond B5–B7 |
+| 012 | Swords | 3 Cups into the blank at C4 | Square B1–E4 |
+| 013 | Cups and Swords | Wands trace E2–E3 | Swords trace E4–F3 |
+| 014 | Wands, Swords and Cups | Coins trace F3–F2 | Rectangle B1–D4 |
+| 015 | Cups and Coins | Swords trace B4–A4 | Rectangle C3–F4 |
+| 016 | Salt | Rectangle E1–H5 | Rectangle A2–H5 |
+| 017 | Salt | 3 Swords into the blank at D1 | Square A2–D5 |
+| 018 | Salt | 3 Wands into the blank at B1 | Square A1–E5 |
+| 019 | Salt, Swords and Cups | Square A2–D5 | Rectangle A1–D6 |
+| 020 | Salt | Wands trace F4–E6 | Rectangle A1–F4 |
+| 021 | Salt | Fool at F3 | Diamond F3–F5 |
+| 022 | Salt | 3 Wands into the blank at E1 | Rectangle B1–D6 |
+| 023 | Salt | Square E2–H5 | Four of Coins at C3 |
+| 024 | Salt, Wands and Cups | Cups trace B6–B5 | Rectangle A1–F4 |
+
+### Balance evidence
+
+Refilling between a shape and its first card changed which pips and grains later blasts could reach. The revised goals, move limits and star cutoffs use the resulting clears. In the separate verification runs, limited-scan play cleared 256 of 256 attempts on each opening board, 70.9–78.3% on Normal boards from 011, and 238 of 512 (46.5%) on Hard 024. The touch replay follows the optional square on 012 and the optional diamond on 018 to check card landings in free play.
+
+The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. The first ten boards use onboarding budgets. From 011, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
+
+## Ranked archive
 
 ## Levels
 

@@ -1,0 +1,470 @@
+import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/dialogs.dart';
+import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/main.dart';
+
+import 'element_replays.dart';
+import 'board_ui_harness.dart';
+
+Future<void> replayElementChapter(
+  WidgetTester tester,
+  CardEdition edition, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+  Future<void> Function(String)? captureOpening,
+}) async {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      const FakeAccessibilityFeatures(disableAnimations: true);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final artwork = loadedArt ?? await Artwork.load();
+  final s = lookupAppLocalizations(const Locale('en'));
+  await tester.pumpWidget(
+    RepaintBoundary(
+      key: const Key('campaign-replay-surface'),
+      child: TarotSquaredApp(
+        catalog: catalog,
+        artwork: artwork,
+        initialCardEdition: edition,
+        initialLanguage: 'en',
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(s.play));
+  await tester.pumpAndSettle();
+  final freePlayShapeCascades = <ElementMove>{};
+  var playedWideSwords = false;
+  var checkedStraightStroke = false;
+  for (final puzzle in catalog.puzzles) {
+    final stop = find.byKey(Key('phase-${puzzle.id}'));
+    await tester.ensureVisible(stop);
+    await tester.tap(stop);
+    await tester.pumpAndSettle();
+    expect(
+      find.text(elementObjective(s, puzzle)),
+      findsOneWidget,
+      reason: puzzle.id,
+    );
+    BoardUiHarness.verifyCountdown(
+      tester,
+      ElementDeal(puzzle),
+      find.byType(ElementGoals),
+    );
+    final play = find.widgetWithText(DialogAction, s.play);
+    await tester.ensureVisible(play);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    if (puzzle.id == '017') {
+      await tester.tap(find.byTooltip(s.howToPlay));
+      await tester.pumpAndSettle();
+      expect(find.text(s.elementWaterRule), findsOneWidget);
+      expect(find.text(s.elementSaltRule), findsOneWidget);
+      await tester.tap(find.byTooltip(s.close));
+      await tester.pumpAndSettle();
+    }
+    BoardUiHarness.verifyElements(
+      tester,
+      ElementDeal(puzzle),
+      illustrated: edition != CardEdition.abstractDeck,
+      label: '${edition.name} ${puzzle.id}',
+    );
+    if (puzzle.id == '001') {
+      expect(find.text(s.elementTraceIntoSquare), findsOneWidget);
+    }
+    if (puzzle.id == '006') {
+      expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
+    }
+    final grid = find.byKey(const Key('element-board'));
+    final rect = tester.getRect(grid), pitch = rect.width / puzzle.size.columns;
+    if (captureOpening != null &&
+        (edition == CardEdition.scenic ||
+            {'001', '010', '016', '021'}.contains(puzzle.id))) {
+      await captureOpening('${edition.name}-${puzzle.id}');
+    }
+
+    Offset center(int i) =>
+        rect.topLeft +
+        Offset(
+          (puzzle.size.columnOf(i) + .5) * pitch,
+          (puzzle.size.rowOf(i) + .5) * pitch,
+        );
+    Future<ElementDeal> replay(String route) async {
+      final deal = ElementDeal(puzzle);
+      for (final move in elementReplays[puzzle.id]![route]!.split(';')) {
+        final cells = move.split(' ').map(puzzle.size.parseCell).toList();
+        final stroke = deal.inspect(cells)!;
+        final corners = deal.size.rectangleCorners(cells);
+        final wideSwords =
+            !playedWideSwords &&
+            corners != null &&
+            deal.board[corners.first] == ElementTile.sword &&
+            (deal.size.columnOf(corners.first) - deal.size.columnOf(corners[2]))
+                    .abs() >=
+                3 &&
+            (deal.size.columnOf(corners.first) - deal.size.columnOf(corners[2]))
+                    .abs() >
+                (deal.size.rowOf(corners.first) - deal.size.rowOf(corners[2]))
+                    .abs();
+        final tutorialFill =
+            puzzle.id == '005' &&
+            deal.lesson != null &&
+            stroke.kind == ElementMove.make;
+        final tutorialTap =
+            puzzle.id == '005' &&
+            deal.lesson != null &&
+            stroke.kind == ElementMove.tap;
+        final shapeCascade =
+            stroke.cascades &&
+            (stroke.kind == ElementMove.rectangle ||
+                stroke.kind == ElementMove.diamond);
+        if (shapeCascade && deal.lesson == null) {
+          freePlayShapeCascades.add(stroke.kind);
+        }
+        final animateShape = shapeCascade && edition == CardEdition.scenic;
+        final animateTap =
+            stroke.kind == ElementMove.tap &&
+            (tutorialTap || stroke.cascades) &&
+            edition == CardEdition.scenic;
+        if (puzzle.id == '011' && deal.lesson != null && deal.moves < 2) {
+          expect(stroke.kind, ElementMove.diamond);
+          expect(stroke.resolutions.single.origin, isNull);
+          expect(
+            find.text(
+              deal.moves == 0
+                  ? s.elementSmallDiamondHint
+                  : s.elementLargeDiamondHint,
+            ),
+            findsOneWidget,
+          );
+          if (captureOpening != null && edition == CardEdition.scenic) {
+            await captureOpening('scenic-011-move-${deal.moves}-diamond-guide');
+          }
+        }
+        if (deal.lesson != null &&
+            shapeCascade &&
+            {'005', '011'}.contains(puzzle.id)) {
+          final hint = switch (puzzle.id) {
+            '005' =>
+              deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
+            _ => s.elementDiamondCascadeHint,
+          };
+          expect(find.text(hint), findsOneWidget);
+          final bubble = tester.getRect(
+            find.byKey(const Key('fool-help-bubble')),
+          );
+          for (final card in stroke.cells.where(
+            (i) => deal.board[i].numbered,
+          )) {
+            expect(
+              bubble.contains(center(card)),
+              isFalse,
+              reason: 'Guide covers the formed card',
+            );
+          }
+          if (captureOpening != null && edition == CardEdition.scenic) {
+            await captureOpening(
+              'scenic-${puzzle.id}-move-${deal.moves}-shape-card',
+            );
+          }
+        }
+        if (tutorialTap) {
+          if (stroke.cascades) {
+            expect(find.text(s.elementCascadeHint), findsOneWidget);
+          }
+          final bubble = tester.getRect(
+            find.byKey(const Key('fool-help-bubble')),
+          );
+          for (final i in {...stroke.cells, cells.first}) {
+            expect(
+              bubble.contains(center(i)),
+              isFalse,
+              reason: 'Card footprint behind the hint',
+            );
+          }
+          if (animateTap) {
+            if (captureOpening != null) {
+              await captureOpening(
+                'scenic-rank-${deal.board[cells.first].rank}-card',
+              );
+            }
+            tester.platformDispatcher.accessibilityFeaturesTestValue =
+                const FakeAccessibilityFeatures();
+            await tester.pump();
+          }
+        }
+        final arrow = find.byKey(
+          Key('card-arrow-${puzzle.size.cellLabel(cells.last)}'),
+        );
+        if (tutorialFill) expect(arrow, findsOneWidget);
+        final drag = await tester.startGesture(center(cells.first));
+        for (final i in cells.skip(1)) {
+          if (puzzle.id == '011' && deal.moves == 0 && i == cells[2]) {
+            final dx =
+                (puzzle.size.columnOf(i) - puzzle.size.columnOf(cells[1])).sign;
+            await drag.moveTo(center(cells[1]) + Offset(dx * pitch, 0));
+            final dy =
+                (puzzle.size.rowOf(i) - puzzle.size.rowOf(cells[1])).sign;
+            await drag.moveTo(
+              center(cells[1]) + Offset(dx * pitch, dy * pitch),
+            );
+          }
+          await drag.moveTo(center(i));
+          if (tutorialFill && i == cells[cells.length - 2]) {
+            await tester.pump();
+            expect(arrow, findsOneWidget);
+          }
+        }
+        if (tutorialFill) {
+          await tester.pump();
+          expect(arrow, findsOneWidget);
+          if (captureOpening != null &&
+              edition == CardEdition.scenic &&
+              deal.moves == 0) {
+            await captureOpening('scenic-filling-card');
+          }
+        }
+        if (wideSwords) {
+          playedWideSwords = true;
+          if (captureOpening != null && edition == CardEdition.scenic) {
+            await captureOpening('scenic-swords-rectangle');
+          }
+        }
+        if (puzzle.id == '001' && deal.moves == 0) {
+          await drag.moveTo(center(cells.last) + Offset(pitch, pitch));
+        }
+        if (!checkedStraightStroke &&
+            puzzle.allowsDiamonds &&
+            stroke.kind == ElementMove.trace) {
+          final end = cells.last;
+          final dx = puzzle.size.columnOf(end) == 0 ? 1 : -1;
+          final dy = puzzle.size.rowOf(end) == 0 ? 1 : -1;
+          await drag.moveTo(center(end) + Offset(dx * pitch, dy * pitch));
+          checkedStraightStroke = true;
+        }
+        final animateDrop =
+            tutorialFill && deal.moves == 0 && edition == CardEdition.scenic;
+        if (animateDrop || animateTap || animateShape) {
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures();
+          await tester.pump();
+        }
+        await drag.up();
+        if (animateTap || animateShape) {
+          await tester.pump();
+          for (final (index, resolution) in stroke.resolutions.indexed) {
+            if (index > 0) {
+              final refill = resolution.refillBefore!;
+              await tester.pump(const Duration(milliseconds: 430));
+              expect(
+                find.byKey(const Key('numbered-card-burst')),
+                findsNothing,
+              );
+              final landed = refill.armed.first;
+              final falling = find.byKey(
+                Key('armed-fall-${puzzle.size.cellLabel(landed)}'),
+              );
+              expect(falling, findsOneWidget);
+              final dy = tester
+                  .getCenter(
+                    find.descendant(
+                      of: falling,
+                      matching: find.byType(ElementGlyph),
+                    ),
+                  )
+                  .dy;
+              final distance = refill.falls[landed]!;
+              expect(landed, resolution.origin);
+              if (distance == 0) {
+                expect(dy, closeTo(center(landed).dy, .1));
+              } else {
+                expect(
+                  dy,
+                  inExclusiveRange(
+                    center(landed).dy - distance * pitch,
+                    center(landed).dy,
+                  ),
+                );
+              }
+              await tester.tapAt(center(landed));
+              if (captureOpening != null) {
+                await captureOpening(
+                  'scenic-${puzzle.id}-move-${deal.moves}-${stroke.kind.name}-before-$index-falling',
+                );
+              }
+              await tester.pump(const Duration(milliseconds: 430));
+            } else {
+              await tester.pump(const Duration(milliseconds: 230));
+            }
+            expect(
+              find.byKey(const Key('numbered-card-burst')),
+              findsOneWidget,
+            );
+            for (final i in resolution.disappearing) {
+              final fade = tester.widget<FadeTransition>(
+                find.byKey(Key('evaporate-${puzzle.size.cellLabel(i)}')),
+              );
+              expect(fade.opacity.value, inExclusiveRange(0, 1));
+            }
+            if (captureOpening != null) {
+              await captureOpening(
+                animateShape
+                    ? 'scenic-${puzzle.id}-move-${deal.moves}-${stroke.kind.name}-wave-$index-evaporating'
+                    : index == 0
+                    ? 'scenic-rank-${deal.board[cells.first].rank}-evaporating'
+                    : 'scenic-cascade-evaporating',
+              );
+            }
+          }
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(Key('evaporate-${puzzle.size.cellLabel(cells.first)}')),
+            findsNothing,
+          );
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+        }
+        expect(deal.play(cells), isTrue, reason: '${puzzle.id} $move');
+        await tester.pump();
+        if (tutorialFill) {
+          expect(arrow, findsNothing);
+          if (animateDrop) {
+            await tester.pump(const Duration(milliseconds: 240));
+            final card = find.byWidgetPredicate(
+              (w) => w is ElementGlyph && w.tile == ElementTile.sword2,
+            );
+            expect(
+              tester.getCenter(card).dy,
+              inExclusiveRange(
+                center(cells.last).dy,
+                center(deal.formedAt!).dy,
+              ),
+            );
+            if (captureOpening != null) {
+              await captureOpening('scenic-005-falling');
+            }
+            await tester.pumpAndSettle();
+            expect(
+              tester.getCenter(card).dy,
+              closeTo(center(deal.formedAt!).dy, .1),
+            );
+            tester.platformDispatcher.accessibilityFeaturesTestValue =
+                const FakeAccessibilityFeatures(disableAnimations: true);
+          }
+          expect(
+            find.byWidgetPredicate(
+              (w) => w is ElementGlyph && w.tile == deal.board[deal.formedAt!],
+            ),
+            findsWidgets,
+          );
+          if (captureOpening != null &&
+              edition == CardEdition.scenic &&
+              deal.moves == 1) {
+            await captureOpening('scenic-filled-card');
+          }
+        }
+        if (puzzle.id == '001' && deal.moves == 1) {
+          expect(find.text(s.elementSquare), findsOneWidget);
+          if (captureOpening != null && edition == CardEdition.scenic) {
+            await captureOpening('scenic-001-after-trace');
+          }
+        }
+        if (puzzle.id == '001' && deal.moves == 2) {
+          expect(find.text(s.elementLargeRectangle), findsOneWidget);
+          if (captureOpening != null && edition == CardEdition.scenic) {
+            await captureOpening('scenic-001-guided-rectangle');
+          }
+        }
+        if (!deal.finished) {
+          BoardUiHarness.verifyCountdown(
+            tester,
+            deal,
+            find.byType(ElementGoals),
+          );
+          expect(
+            find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+            findsOneWidget,
+            reason: '${edition.name} ${puzzle.id} $move',
+          );
+        }
+      }
+      return deal;
+    }
+
+    if (edition == CardEdition.scenic && puzzle.id == '002') {
+      final loss = await replay('loss');
+      expect(loss.won, isFalse);
+      await tester.pumpAndSettle();
+      BoardUiHarness.verifyCountdown(
+        tester,
+        loss,
+        find.descendant(
+          of: find.byType(PaperDialog),
+          matching: find.byType(ElementGoals),
+        ),
+        hideCompleted: true,
+      );
+      final retry = find.widgetWithText(DialogAction, s.retry);
+      await tester.ensureVisible(retry);
+      await tester.tap(retry);
+      await tester.pumpAndSettle();
+      expect(
+        find.bySemanticsLabel(s.movesRemaining(puzzle.limit)),
+        findsOneWidget,
+      );
+    }
+    final deal = await replay(
+      {'012', '018'}.contains(puzzle.id) ? 'alternate' : 'clear',
+    );
+    expect(deal.won, isTrue);
+    await tester.pumpAndSettle();
+    if (puzzle.awardsFool) {
+      final award = find.byKey(const Key('fool-power-acquisition'));
+      expect(award, findsOneWidget);
+      expect(find.text(s.elementRenew), findsOneWidget);
+      await tester.tap(
+        find.descendant(of: award, matching: find.byTooltip(s.close)),
+      );
+      await tester.pumpAndSettle();
+    }
+    expect(
+      find.descendant(
+        of: find.byType(PaperDialog),
+        matching: find.byType(ElementGoals),
+      ),
+      findsNothing,
+    );
+    if (puzzle.id == '010' &&
+        edition == CardEdition.scenic &&
+        captureOpening != null) {
+      await captureOpening('scenic-010-complete');
+    }
+    expect(find.bySemanticsLabel(s.starRating(deal.stars)), findsOneWidget);
+    final back = find.widgetWithText(DialogAction, s.returnToPath);
+    await tester.ensureVisible(back);
+    await tester.tap(back);
+    await tester.pump();
+    await tester.pumpAndSettle();
+    expect(
+      find.byKey(const Key('campaign-path')),
+      findsOneWidget,
+      reason: '${edition.name} after ${puzzle.id}',
+    );
+  }
+  expect(
+    freePlayShapeCascades,
+    containsAll([ElementMove.rectangle, ElementMove.diamond]),
+  );
+  expect(playedWideSwords, isTrue);
+  expect(checkedStraightStroke, isTrue);
+}

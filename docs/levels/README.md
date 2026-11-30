@@ -6,9 +6,9 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 | Information | Home |
 |---|---|
-| Board, supply, goals, moves, par, guide | [Shipped catalog](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
+| Board, supply, goals, moves, par, guide | [Playable prologue](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Shipped replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
+| Clears, recoveries and losses | [Element replays](../../test/element_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 

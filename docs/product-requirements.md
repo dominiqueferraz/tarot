@@ -2,6 +2,8 @@
 
 What Tarot Squared has to be, look like and prove. Rules live in [mechanics](mechanics.md). Powers live in [trumps](trumps.md). The order of play lives in the [campaign](campaign.md), and each level's purpose in the [level notes](levels/README.md). [All documents](README.md)
 
+The playable Fool prologue centres on one-pip suits, shapes and alchemical elements. The shared presentation, cadence and balance rules below apply. Ranked target, rank-up and delivery requirements describe the archived catalog. [Playable Fool prologue](mechanics.md#playable-fool-prologue)
+
 **Tarot Squared is a game about drawing paths and shapes through a changing field of tarot cards.** A player scans for what cards share, a suit or a rank, and decides what to trace, what to enclose and where to aim. The cards that leave make room for the next opportunity.
 
 Design for a player who enjoys spotting a chain on a phone. The first level works with the sound off and without knowing tarot.
@@ -74,6 +76,8 @@ On a phone, the goal, every row, the illustration and any lasting power must be 
 
 ### Scoring display
 
+In the playable Fool prologue, each goal pairs its artwork with the number remaining. Show Salt as a pale pile of grains with its alchemical symbol in the upper-right corner. Small cubic crystals distinguish partially and fully crystallised Salt at board scale.
+
 For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. When a lasting power is active, align its silhouette with the symbols and use the same gap before it. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 
 ### Board obstacles
@@ -108,8 +112,8 @@ This is a campaign authoring and release requirement. Each eligible level may in
 
 | Stretch | Eligible levels |
 |---|---|
-| 001–002 | 001 establishes the core rules. 002 teaches water, the sole exception. |
-| 006–046 | 006, 011, 016, 021, 025, 031, 036, 041, 046. The Magician opens Act I at 025 in place of 026. |
+| 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water, the sole exception. |
+| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The Magician opens Act I at 025 in place of 026. |
 | 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
 
@@ -117,20 +121,23 @@ Every first appearance is listed in the [schedule](campaign.md#schedule). A new 
 
 ## Challenge, hints and fairness
 
-Use Normal, Hard and Super Hard as player-facing predictions, judged against everything the player has learned by that board.
+Use Normal, Hard and Extra Hard as player-facing predictions, judged against everything the player has learned by that board.
 - **Normal** asks for a readable local decision.
 - **Hard** asks players to anticipate how a setup will affect a later fall or opportunity. A tempting move can cost a resource or a window two or more strokes later. Keep an identifiable way to adapt when the remaining resources allow it. For the depth target, look for at least four dependent strokes in the setup. Check that another approach to the same goal remains viable.
-- **Super Hard** overturns something the game has taught the player to believe. It often does this by asking them to coordinate two stroke countdowns, preserve a resource across a change of state, or use one stroke for two distant goals.
+- **Extra Hard** overturns something the game has taught the player to believe. It often does this by asking them to coordinate two stroke countdowns, preserve a resource across a change of state, or use one stroke for two distant goals.
 
 More colours, hidden refills, bigger boards and very low move limits do not, on their own, earn a higher rating.
 
 **Move limits and stars.** Every board shows a move limit. Set par separately as an efficiency target achieved by the reference route. Calibrate the limit by the tier's evidence below. Keep a verified recovery after a plausible weak move and a loss at the limit. When a board has too much slack, check the layout, supply and quotas alongside the cap so different approaches remain viable.
 
-| Tier | Move limit | Calibration target | Evidence |
-|---|---|---|---|
-| Normal | 24–36 | About 20% of the move limit left on the fastest verified clear | Subtract the paid strokes in the fastest saved or probed win from the move limit. The result should equal 20% of the limit rounded to the nearest whole move. |
-| Hard | 16–24 | About 25% of first attempts end in a loss | Observed playtests with players who know the mechanics taught up to this level and are seeing this deal for the first time. |
-| Super Hard | 15 or fewer | About 50% of first attempts end in a loss | Use the same first-attempt protocol as Hard. |
+| Playable campaign | Move limit | First-attempt clear target |
+|---|---:|---:|
+| Levels 001–010 · onboarding | 24–36 | Nearly everyone, including players still learning the gestures |
+| Normal from 011 | 24–36 | 75% |
+| Hard from 011 | 16–24 | 50% |
+| Extra Hard from 011 | 15 or fewer | 25% |
+
+Choose the quotas and move budget together. Keep the opening goals small enough for players to make mistakes, recover and finish in one sitting. Record the fastest verified clear separately. Choose three-star par from the distribution of successful plays in the calibration cohort. For onboarding, aim for 80% of beginner clears to earn three stars. For later Normal, Hard and Extra Hard boards, aim for 67%, 60% and 50% of limited-scan clears, respectively. Choose the closest achievable whole-move cutoff and verify the distribution on independent attempts. Use the first-attempt target to set the move limit.
 
 - **First-attempt loss rate.** Record one unaided attempt per player per deal revision. Divide move-limit losses by resolved first attempts, which are wins plus move-limit losses. Record quits, facilitated attempts and retries separately. Report raw counts with the percentage and the revision, and keep experienced-player evidence separate when the cohorts differ.
 - **Guided deals.** The move limit includes paid tutorial strokes. Test guided deals with newcomers.
@@ -140,7 +147,7 @@ More colours, hidden refills, bigger boards and very low move limits do not, on 
 
 ### Layers on hard levels
 
-A layer is a second set of conditions coupled to the board. Normal levels have none, Hard have one, Super Hard have two set against each other.
+A layer is a second set of conditions coupled to the board. Normal levels have none, Hard have one, Extra Hard have two set against each other.
 
 - **Inner constraint**, printed on the frame or goal. *Path:* every stroke turns, or none is longer than three. *Order:* play suits in a printed cycle. *Conservation:* never strand a suit. *Run:* ranks rise or fall along a trace. *The reading:* a small framed window ends showing a printed arrangement.
 - **Upper scene.** The illustration gets a state track with one position per column, moved only by addressed board events.
@@ -150,11 +157,11 @@ Each layer family needs approval and a debut slot.
 
 ## Level validation
 
-Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). Verify that 002 teaches leaping over water. Water is the sole obstacle through 024.
+Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). In the element prologue verify that 002 teaches a dry square outline around water and 016 introduces Salt. In the ranked archive 002 teaches leaping over water.
 
 1. **Replay the level.** Use the shipped catalog, rules and turn order from a fresh attempt. Record a clear, a materially different approach, a recovery from a weak move, a losing line, and a finish on the last move where the calibration calls for one.
 2. **Check the trumps.** Record a clear that fires a dealt trump and one that doesn't, with move counts and the decision it changes. On an awarding level, replay two different firings that both clear. If such a level needs its trump, write the one-line reason and test aims, shapes, diamonds and refill against it.
-3. **Check the strokes.** Confirm one-suit and four-suit corners at mixed ranks, trump corners, adjacent rank-up with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
+3. **Check the strokes.** In the element prologue check suit quotas, open suit traces, the fall into the first square, wide and tall rectangles, diamond suit sweeps, arrows into eligible blank cards, the filled card’s suit and rank, numbered footprints, Salt ageing and damage, and the Fool reset. In the ranked catalog confirm one-suit and four-suit corners at mixed ranks, trump corners, adjacent rank-up with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
 4. **Check timing and completion.** Exercise the relevant movement, gate, fade, lasting power and refill boundary. Meeting all goals ends the level on that stroke.
 
 5. **Play through the app.** For a new or changed playable level, exercise the path preview, board gestures, objective and progress feedback, and win return to the path in Scenic, Minimal, and Abstract. Confirm that the same input has the same outcome in each theme. For levels with water, check the live board’s silhouette and test gestures along the shoreline, attempted crossings, enclosing rectangles, and the fall near gaps. Confirm replay and retry use the level’s fixed layout. Check failure and retry when that flow changes. For a shared presentation change, verify the affected states across themes, including each supported scoring-suit combination when suit indicators or connectors change. Run `bin/flutter analyze` and `bin/test` for app changes, and check the affected mobile platforms for native build, input, or layout changes.
@@ -162,9 +169,9 @@ Validate each new or changed level before promoting it. When a shared rule chang
 
 **Difficulty calibration.** The campaign difficulty harness runs in `bin/test` for every level in the live catalog. Save a reference clear, a clear that recovers after a named free-play miss, and a losing line at the move limit. Keep a last-move win where the calibration calls for one. The report compares the saved routes with deterministic probes for immediate progress, aimed hits, area clears, ranked deliveries and Link, which the [revised rules](mechanics.md#build-status) replace with trump firings. Each starts from the same opening, follows the guide and plays through the engine. The probes check rectangle outlines and available diamonds, and sample traces of up to eight cells with at most 192 paths per start. A second search makes up to 48 deterministic attempts below the approved clear floor, with traces up to ten cells and 128 paths per start. Each known shortcut is replayed from a fresh deal and counts toward the observed minimum if it still wins. A winning probe supplies a reproducible route. An unsuccessful search leaves other routes and strategies open. A separate 16-attempt search favors reusing a scoring square or rectangle for each fixed target. It follows the guides and allows setup traces, card grouping and aimed hits at moving targets. Its wins count toward the fastest verified clear. For each marker, the report shows the largest contribution from one repeated enclosure across saved and discovered clears. It prints a replay for review when one outline scores on at least three moves and supplies at least half a marker’s quota. Markers with a recorded enclosure limit fail calibration if a verified clear exceeds that share. Review the marker’s position and refill against the replay.
 
-Review any clear faster than the level’s recorded floor, any extra room under par or the move limit, and any loss of room on the named recovery. The test requires the reference clear to earn par and includes the discovered stroke sequence when a faster route or extra room breaks calibration. Change the layout, goals, supply or budget as appropriate. Update the level’s calibration record when an intentional change alters its target, and record the reason and supporting replays with the deal. The initial records capture the observed campaign, including short teaching and practice levels. The harness checks each deal’s move limit against its tier and reports the rounded 20% target for every Normal deal. Eight existing deals record the extra slack found after fixed markers became eligible rectangle corners. Their saved clears set the reviewed bounds. [Wildcard rectangle validation](levels/00-the-fool.md#shipped-calibration-record) Authored losses and heuristic probes verify what can happen on Hard and Super Hard. Observed first attempts establish whether their playtest loss targets are met. [Calibration records](../test/campaign_calibration.dart) · [Saved routes](../test/campaign_replays.dart)
+For the archived campaign, review any clear faster than the level’s recorded floor, any extra room under par or the move limit, and any loss of room on the named recovery. The test requires the reference clear to earn par and includes the discovered stroke sequence when a faster route or extra room breaks calibration. Change the layout, goals, supply or budget as appropriate. Update the level’s calibration record when an intentional change alters its target, and record the reason and supporting replays with the deal. The initial records capture the observed campaign, including short teaching and practice levels. The harness checks each deal’s move limit against its tier and reports the rounded 20% target for every Normal deal. Eight existing deals record the extra slack found after fixed markers became eligible rectangle corners. Their saved clears set the reviewed bounds. [Wildcard rectangle validation](levels/00-the-fool.md#shipped-calibration-record) Authored losses and heuristic probes verify what can happen on Hard and Super Hard. Observed first attempts establish whether their playtest loss targets are met. [Calibration records](../test/campaign_calibration.dart) · [Saved routes](../test/campaign_replays.dart)
 
-**Simulated difficulty profiles.** Both catalogs run in the checker. The casual, steady and planning styles choose from the visible board. Planning projects the result of known gravity and effects on visible cards. Other styles probe repeatable strokes, direct aims and clears that set up deliveries. On ranked levels with both pip and suit-request goals, the simulated players compare the fraction of each goal advanced. Lookahead uses the projected suit request and includes moving targets that become reachable on the stroke that releases them. The checker compares Normal move slack with the rounded 20% target using the fastest verified clear across saved and simulated routes, and measures stars separately against par.
+**Simulated difficulty profiles.** For the playable Fool prologue, measure the objective remaining after the guide against the free moves available. Report goal progress per ordinary trace and per outline, earned during free play. The limited-scan player compares up to three visible outlines, four traces and two card actions. For 001–010 also run a beginner who sees one outline, two traces and one card action and chooses a random visible option on a quarter of free moves. Use 256 decision seeds per style for onboarding and 512 limited-scan seeds per later board. Tune against the first set, then verify on a separate set starting at seed 10000. Require at least 99% clears for each onboarding board and style and a rate within five percentage points of each later board’s tier target in both sets. Report the 128 full-board probes separately. Replay losses, recovery routes and faster wins independently. Validate the player targets with unaided first attempts from human playtests. The archived catalogs also run in the checker. The casual, steady and planning styles choose from the visible board. Planning projects the result of known gravity and effects on visible cards. Other styles probe repeatable strokes, direct aims and clears that set up deliveries. On ranked levels with both pip and suit-request goals, the simulated players compare the fraction of each goal advanced. Lookahead uses the projected suit request and includes moving targets that become reachable on the stroke that releases them. The checker compares Normal move slack with the rounded 20% target using the fastest verified clear across saved and simulated routes, and measures stars separately against par.
 
 The checker samples play after two non-scoring opening strokes and after one missed scoring opportunity from the fourth free-play stroke onward. Each ranked level needs a mid-deal recovery replay and a scoring alternative at the missed turn. The report summarises clear and star rates, pacing by tier, recovery, board recurrence, repeated scoring, scoring droughts and changes across sibling seeds. It also gives the share of simulated clears using each ranked mechanic in free play. Planned reprises use saved par clears to show the intended mechanics together after the guide. Treat simulated rates as calibration evidence while validating actual first-attempt rates with players. [Ranked checker](../test/ranked_difficulty_test.dart) · [Shipped checker](../test/campaign_difficulty_test.dart)
 

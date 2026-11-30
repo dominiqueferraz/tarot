@@ -632,7 +632,7 @@ void main() {
 }
 
 Future<PuzzleCatalog> _loadCatalog() async =>
-    PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+    PuzzleCatalog.parse(await rootBundle.loadString('assets/puzzles/fool.json'));
 
 void _reduceMotion(WidgetTester tester) {
   tester.platformDispatcher.accessibilityFeaturesTestValue =

@@ -20,6 +20,7 @@ Future<void> showFoolJourney(
   bool linkAcquired = false,
   bool foolAcquired = false,
   bool acquiring = false,
+  bool newBeginnings = false,
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -121,7 +122,11 @@ Future<void> showFoolJourney(
               ),
             ),
             Text(
-              foolAcquired ? strings.helpFoolPower : strings.linkDescription,
+              foolAcquired
+                  ? (newBeginnings
+                        ? strings.elementRenew
+                        : strings.helpFoolPower)
+                  : strings.linkDescription,
               textAlign: TextAlign.center,
               style: labelType.copyWith(letterSpacing: 0, height: 1.25),
             ),

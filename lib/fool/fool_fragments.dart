@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
+import '../design_tokens.dart';
 
 enum FoolFragment {
   trail('001', [
@@ -129,4 +130,50 @@ void paintFoolFragment(
   canvas.clipPath(shape);
   paintFoolJourney(canvas, artwork, source);
   canvas.restore();
+}
+
+class FragmentRewardPainter extends CustomPainter {
+  FragmentRewardPainter(
+    this.artwork,
+    this.fragment, {
+    this.source = Art.foolJourney,
+  }) : shape = fragment.path;
+
+  final Artwork artwork;
+  final FoolFragment fragment;
+  final Path shape;
+  final Art source;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final bounds = shape.getBounds();
+    final scale = math.min(
+      (size.width - 6) / bounds.width,
+      (size.height - 6) / bounds.height,
+    );
+    final origin = size.center(Offset.zero) - bounds.center * scale;
+    canvas.save();
+    canvas.translate(origin.dx, origin.dy);
+    canvas.scale(scale);
+    canvas.drawPath(
+      shape.shift(Offset(1 / scale, 2 / scale)),
+      Paint()..color = ink,
+    );
+    paintFoolFragment(canvas, artwork, shape, source: source);
+    canvas.drawPath(
+      shape,
+      Paint()
+        ..color = ink
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = 2 / scale,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(FragmentRewardPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
+      fragment != oldDelegate.fragment ||
+      source != oldDelegate.source;
 }
