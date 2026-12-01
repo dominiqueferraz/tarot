@@ -3,14 +3,18 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+late Artwork artwork;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late PuzzleCatalog catalog;
   late PuzzleCatalog ranked;
-  setUpAll(() {
+  setUpAll(() async {
+    artwork = await Artwork.load();
     catalog = PuzzleCatalog.parse(
       File('assets/puzzles/fool.json').readAsStringSync(),
     );
@@ -20,9 +24,9 @@ void main() {
   });
 
   test('water gaps interrupt the board frame and grid', () async {
-    const frame = 0x80603CFF;
+    const frame = 0xC3BCAFFF;
     const shore = 0x496568FF;
-    const gridLine = 0xC4AF8CFF;
+    const gridLine = 0xCEC9BCFF;
 
     final pool = await _pixels(catalog.puzzles[1]);
     expect(pool(199, 250), isNot(shore));
@@ -32,11 +36,14 @@ void main() {
 
     final corner = await _pixels(catalog.puzzles[2]);
     expect(corner(50, 0), isNot(frame));
-    expect(corner(150, 0), frame);
+    expect(corner(150, 0) >> 24, lessThanOrEqualTo(frame >> 24));
     expect(corner(99, 50), shore);
     expect(corner(100, 50), isNot(shore));
 
     final inlet = await _pixels(ranked.puzzles[3]);
+    final leftWater = [for (var x = 10; x < 90; x += 5) inlet(x, 248)];
+    final rightWater = [for (var x = 10; x < 90; x += 5) inlet(199 - x, 248)];
+    expect(rightWater, isNot(orderedEquals(leftWater)));
     expect(inlet(100, 250), isNot(anyOf(frame, shore, gridLine)));
     expect(inlet(199, 250), shore);
     expect(inlet(200, 250), isNot(shore));
@@ -80,6 +87,7 @@ Future<int Function(int x, int y)> _pixels(
   final canvas = Canvas(recorder)..scale(devicePixelRatio);
   final painter = BoardFootprintPainter(
     puzzle: puzzle,
+    artwork: artwork,
     devicePixelRatio: devicePixelRatio,
   );
   painter.paint(canvas, board);

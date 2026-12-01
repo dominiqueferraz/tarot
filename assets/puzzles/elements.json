@@ -120,7 +120,7 @@
     },
     {
       "id": "005",
-      "scene": "market",
+      "scene": "ferrymansFare",
       "textKey": "ferrymansFare",
       "board": [
         "COO.SCW.",
@@ -188,7 +188,7 @@
     },
     {
       "id": "007",
-      "scene": "nightFishing",
+      "scene": "quayAtDusk",
       "textKey": "quayAtDusk",
       "board": [
         "_WCSOW_",
@@ -216,7 +216,7 @@
     },
     {
       "id": "008",
-      "scene": "nightFishing",
+      "scene": "brokenJetty",
       "textKey": "brokenJetty",
       "board": [
         "_C_WCC",
@@ -276,7 +276,7 @@
     },
     {
       "id": "010",
-      "scene": "market",
+      "scene": "breadStall",
       "textKey": "marketDay",
       "board": [
         "OCC.SWWO",
@@ -310,7 +310,7 @@
     },
     {
       "id": "011",
-      "scene": "breadStall",
+      "scene": "theCrossing",
       "textKey": "theCrossing",
       "board": [
         "WSCSCOO",
@@ -344,7 +344,7 @@
     },
     {
       "id": "012",
-      "scene": "brokenRoad",
+      "scene": "ferryBell",
       "textKey": "ferryBell",
       "board": [
         "OCCCSW",
@@ -398,7 +398,7 @@
     },
     {
       "id": "014",
-      "scene": "nightFishing",
+      "scene": "nightCord",
       "textKey": "nightCord",
       "board": [
         "WCSC.C",
@@ -426,7 +426,7 @@
     },
     {
       "id": "015",
-      "scene": "market",
+      "scene": "bankPath",
       "textKey": "bankPath",
       "board": [
         "S_CSCO",
@@ -517,7 +517,7 @@
     },
     {
       "id": "018",
-      "scene": "mill",
+      "scene": "acrossTheChannel",
       "textKey": "acrossTheChannel",
       "board": [
         "S_W_WS..",
@@ -544,7 +544,7 @@
     },
     {
       "id": "019",
-      "scene": "nightFishing",
+      "scene": "lampAndLine",
       "textKey": "lampAndLine",
       "board": [
         "S_C_OW_",
@@ -573,7 +573,7 @@
     },
     {
       "id": "020",
-      "scene": "dock",
+      "scene": "sharedBerth",
       "textKey": "mooring",
       "board": [
         "S_S_WSWW",
@@ -659,7 +659,7 @@
     },
     {
       "id": "023",
-      "scene": "acrossTheWeir",
+      "scene": "landingTable",
       "textKey": "landingTable",
       "board": [
         "SWO.COOW",

@@ -327,7 +327,7 @@
   },
   {
    "id": "005",
-   "scene": "market",
+   "scene": "ferrymansFare",
    "textKey": "ferrymansFare",
    "difficulty": "normal",
    "board": [
@@ -467,7 +467,7 @@
   },
   {
    "id": "007",
-   "scene": "nightFishing",
+   "scene": "quayAtDusk",
    "textKey": "quayAtDusk",
    "difficulty": "normal",
    "board": [
@@ -521,7 +521,7 @@
   },
   {
    "id": "008",
-   "scene": "nightFishing",
+   "scene": "brokenJetty",
    "textKey": "brokenJetty",
    "difficulty": "normal",
    "board": [
@@ -635,7 +635,7 @@
   },
   {
    "id": "010",
-   "scene": "market",
+   "scene": "breadStall",
    "textKey": "marketDay",
    "difficulty": "normal",
    "board": [
@@ -698,7 +698,7 @@
   },
   {
    "id": "011",
-   "scene": "breadStall",
+   "scene": "theCrossing",
    "textKey": "theCrossing",
    "difficulty": "normal",
    "board": [
@@ -775,7 +775,7 @@
   },
   {
    "id": "012",
-   "scene": "brokenRoad",
+   "scene": "ferryBell",
    "textKey": "ferryBell",
    "difficulty": "normal",
    "board": [
@@ -872,7 +872,7 @@
   },
   {
    "id": "014",
-   "scene": "nightFishing",
+   "scene": "nightCord",
    "textKey": "nightCord",
    "difficulty": "normal",
    "board": [
@@ -924,7 +924,7 @@
   },
   {
    "id": "015",
-   "scene": "market",
+   "scene": "bankPath",
    "textKey": "bankPath",
    "difficulty": "normal",
    "board": [
@@ -1112,7 +1112,7 @@
   },
   {
    "id": "018",
-   "scene": "mill",
+   "scene": "acrossTheChannel",
    "textKey": "acrossTheChannel",
    "difficulty": "normal",
    "board": [
@@ -1170,7 +1170,7 @@
   },
   {
    "id": "019",
-   "scene": "nightFishing",
+   "scene": "lampAndLine",
    "textKey": "lampAndLine",
    "difficulty": "normal",
    "board": [
@@ -1226,7 +1226,7 @@
   },
   {
    "id": "020",
-   "scene": "dock",
+   "scene": "sharedBerth",
    "textKey": "mooring",
    "difficulty": "normal",
    "board": [
@@ -1417,7 +1417,7 @@
   },
   {
    "id": "023",
-   "scene": "acrossTheWeir",
+   "scene": "landingTable",
    "textKey": "landingTable",
    "difficulty": "normal",
    "board": [

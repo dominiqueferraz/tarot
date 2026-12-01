@@ -703,8 +703,10 @@ class _SettingsDialog extends StatelessWidget {
       padding: EdgeInsets.zero,
       children: [
         SwitchListTile(
+          activeTrackColor: washIndigo,
+          activeThumbColor: ricePaper,
           contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.fast_forward_rounded),
+          secondary: const Icon(Icons.fast_forward_rounded, color: washIndigo),
           title: Text(strings.fastMode, style: boardValueType(18)),
           subtitle: Text(strings.fastModeDescription, style: labelType),
           value: GameMotion.isFast(context),
@@ -715,6 +717,8 @@ class _SettingsDialog extends StatelessWidget {
           ValueListenableBuilder(
             valueListenable: setting,
             builder: (context, value, child) => SwitchListTile(
+              activeTrackColor: washIndigo,
+              activeThumbColor: ricePaper,
               contentPadding: EdgeInsets.zero,
               title: child,
               value: value,
@@ -759,11 +763,16 @@ class _SettingsDialog extends StatelessWidget {
             contentPadding: EdgeInsets.zero,
             title: Text(entry.value, style: labelType.copyWith(fontSize: 15)),
             selected: entry.key == language,
+            selectedColor: washIndigo,
+            selectedTileColor: celadonWash,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(5),
+            ),
             trailing: Icon(
               entry.key == language
                   ? Icons.radio_button_checked
                   : Icons.radio_button_unchecked,
-              color: entry.key == language ? rust : mutedInk,
+              color: entry.key == language ? washIndigo : mutedInk,
               size: 20,
             ),
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
@@ -778,10 +787,7 @@ class _SettingsDialog extends StatelessWidget {
         pinHeader: true,
         scrollContent: false,
         bodyHeight: 288,
-        headerExtra: TabBar(
-          labelColor: ink,
-          unselectedLabelColor: mutedInk,
-          indicatorColor: rust,
+        headerExtra: PaperTabs(
           tabs: [
             Tab(text: strings.settingsGame),
             Tab(text: strings.settingsDisplay),

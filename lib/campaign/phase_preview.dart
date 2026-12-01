@@ -131,7 +131,7 @@ class _PhaseTargets extends StatelessWidget {
                           vertical: 5,
                         ),
                         decoration: BoxDecoration(
-                          color: parchment,
+                          color: ricePaper,
                           border: Border.all(color: rule),
                           borderRadius: BorderRadius.circular(24),
                         ),
@@ -210,7 +210,7 @@ class _PreviewReadout extends StatelessWidget {
       spacing: 6,
       children: [
         StoryEmblem(
-          child: Icon(icon, size: 16, color: const Color(0xFF493024)),
+          child: Icon(icon, size: 16, color: const Color(0xFF465E66)),
         ),
         Flexible(
           child: Text(

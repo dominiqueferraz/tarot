@@ -109,9 +109,13 @@ class DialogCloseButton extends StatelessWidget {
         ? onPressed ?? () => Navigator.of(context).maybePop()
         : null;
     final label = AppLocalizations.of(context)!.close;
-    return TrailButton(
+    return IconButton(
       tooltip: label,
       onPressed: close,
+      style: IconButton.styleFrom(
+        minimumSize: const Size.square(48),
+        foregroundColor: washIndigo,
+      ),
       icon: const Icon(Icons.close),
     );
   }
@@ -138,64 +142,54 @@ class DialogPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ConstrainedBox(
     constraints: const BoxConstraints(maxWidth: 358),
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFF765137),
-        border: Border.all(color: const Color(0xFFE5C37A), width: 1.3),
-        borderRadius: BorderRadius.circular(15),
-        boxShadow: const [
-          BoxShadow(color: Color(0xFF4C3528), offset: Offset(0, 5)),
-          BoxShadow(
-            color: Color(0x990F231C),
-            blurRadius: 18,
-            offset: Offset(0, 7),
+    child: StoryPaper(
+      padding: const EdgeInsets.all(BoardStyle.trayInset),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage('assets/art/board-grid-ink.webp'),
+            scale: 2,
+            fit: BoxFit.fill,
+            centerSlice: Rect.fromLTRB(8, 8, 350.5, 426.5),
           ),
-        ],
-      ),
-      child: CustomPaint(
-        foregroundPainter: const _DialogCorners(),
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: StoryPaper(
-            child: Material(
-              type: MaterialType.transparency,
-              child: Padding(
-                padding: const EdgeInsets.all(14),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 13,
-                  children: [
-                    if (pinHeader) ?header,
-                    Flexible(
-                      child: SizedBox(
-                        height: bodyHeight,
-                        child: !scrollContent
-                            ? content
-                            : SingleChildScrollView(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  spacing: 13,
-                                  children: [if (!pinHeader) ?header, content],
-                                ),
-                              ),
-                      ),
-                    ),
-                    if (actions.length == 1)
-                      actions.single
-                    else if (actions.isNotEmpty)
-                      OverflowBar(
-                        alignment: MainAxisAlignment.spaceBetween,
-                        overflowAlignment: OverflowBarAlignment.end,
-                        spacing: 8,
-                        overflowSpacing: 8,
-                        children: actions,
-                      ),
-                  ],
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: Padding(
+            padding: const EdgeInsets.all(14),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 13,
+              children: [
+                if (pinHeader) ?header,
+                Flexible(
+                  child: SizedBox(
+                    height: bodyHeight,
+                    child: !scrollContent
+                        ? content
+                        : SingleChildScrollView(
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              spacing: 13,
+                              children: [if (!pinHeader) ?header, content],
+                            ),
+                          ),
+                  ),
                 ),
-              ),
+                if (actions.length == 1)
+                  actions.single
+                else if (actions.isNotEmpty)
+                  OverflowBar(
+                    alignment: MainAxisAlignment.spaceBetween,
+                    overflowAlignment: OverflowBarAlignment.end,
+                    spacing: 8,
+                    overflowSpacing: 8,
+                    children: actions,
+                  ),
+              ],
             ),
           ),
         ),
@@ -204,35 +198,35 @@ class DialogPanel extends StatelessWidget {
   );
 }
 
-class _DialogCorners extends CustomPainter {
-  const _DialogCorners();
+class PaperTabs extends StatelessWidget {
+  const PaperTabs({
+    required this.tabs,
+    this.scrollable = false,
+    this.onTap,
+    super.key,
+  });
+  final List<Widget> tabs;
+  final bool scrollable;
+  final ValueChanged<int>? onTap;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final trim = Paint()
-      ..color = const Color(0xFFDCB66A)
-      ..strokeWidth = 1
-      ..style = PaintingStyle.stroke;
-    final ornament = Paint()..color = const Color(0xFFDCB66A);
-    for (final corner in <(double, double)>[(0, 0), (1, 0), (0, 1), (1, 1)]) {
-      final (x, y) = corner;
-      canvas.save();
-      canvas.translate(size.width * x, size.height * y);
-      canvas.scale(x == 0 ? 1 : -1, y == 0 ? 1 : -1);
-      final scroll = Path()
-        ..moveTo(5, 24)
-        ..lineTo(5, 15)
-        ..quadraticBezierTo(5, 5, 15, 5)
-        ..lineTo(24, 5);
-      canvas.drawPath(scroll, trim);
-      canvas.drawCircle(const Offset(5, 27), 1.2, ornament);
-      canvas.drawCircle(const Offset(27, 5), 1.2, ornament);
-      canvas.restore();
-    }
-  }
-
-  @override
-  bool shouldRepaint(_DialogCorners oldDelegate) => false;
+  Widget build(BuildContext context) => TabBar(
+    isScrollable: scrollable,
+    tabAlignment: scrollable ? TabAlignment.start : TabAlignment.fill,
+    labelPadding: const EdgeInsets.symmetric(horizontal: 10),
+    labelStyle: boardValueType(16),
+    labelColor: washIndigo,
+    unselectedLabelColor: mutedInk,
+    dividerColor: rule,
+    dividerHeight: .7,
+    indicatorSize: TabBarIndicatorSize.tab,
+    indicator: const BoxDecoration(
+      color: celadonWash,
+      border: Border(bottom: BorderSide(color: washIndigo, width: 2)),
+    ),
+    onTap: onTap,
+    tabs: tabs,
+  );
 }
 
 enum DialogActionKind { primary, secondary, destructive }
@@ -252,20 +246,12 @@ class DialogAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (background, foreground, border) = switch (kind) {
-      DialogActionKind.primary => (
-        const Color(0xFFAA492F),
-        paper,
-        const Color(0xFFE4B56A),
-      ),
-      DialogActionKind.secondary => (
-        const Color(0xFFF4DFAD),
-        ink,
-        const Color(0xFF947349),
-      ),
+      DialogActionKind.primary => (washIndigo, ricePaper, washIndigo),
+      DialogActionKind.secondary => (ricePaper, ink, rule),
       DialogActionKind.destructive => (
-        const Color(0xFF852F26),
-        paper,
-        const Color(0xFFA96A47),
+        const Color(0xFF934735),
+        ricePaper,
+        const Color(0xFF804333),
       ),
     };
     return FilledButton(
@@ -273,14 +259,14 @@ class DialogAction extends StatelessWidget {
       style: FilledButton.styleFrom(
         backgroundColor: background,
         foregroundColor: foreground,
-        side: BorderSide(color: border, width: 1.4),
+        side: BorderSide(color: border, width: 1),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.all(Radius.circular(9)),
         ),
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         textStyle: boardValueType(16),
-        elevation: 2,
+        elevation: 0,
       ),
       child: Text(label, textAlign: TextAlign.center),
     );

@@ -87,6 +87,7 @@ class TableauPainter extends CustomPainter {
     final height = _tile * _size.rows;
     canvas.clipRect(Offset.zero & size);
     final footprint = BoardFootprintPainter(
+      artwork: artwork,
       puzzle: puzzle,
       devicePixelRatio: devicePixelRatio,
     );
@@ -802,10 +803,10 @@ class SuitPainter extends CustomPainter {
 }
 
 Rect _suitSilhouette(Suit suit) => switch (suit) {
-  Suit.wand => const Rect.fromLTRB(-18, -25.4, 24.5, 25.4),
-  Suit.cup => const Rect.fromLTRB(-21.4, -13.25, 21.4, 25),
-  Suit.sword => const Rect.fromLTRB(-17, -26.6, 16.1, 26.1),
-  Suit.coin => const Rect.fromLTRB(-20.9, -20.75, 20.9, 22.5),
+  Suit.wand => const Rect.fromLTRB(-20.41, -22.53, 21.29, 23.59),
+  Suit.cup => const Rect.fromLTRB(-17.73, -22.45, 17.91, 24.09),
+  Suit.sword => const Rect.fromLTRB(-21.59, -22.97, 20.85, 23.34),
+  Suit.coin => const Rect.fromLTRB(-20.11, -20.19, 19.95, 20.36),
 };
 
 class ScoringSuitPainter extends CustomPainter {
@@ -860,41 +861,14 @@ void _paintSkiffFixture(
   }
 
   final opacity = waiting ? (onBoard ? .86 : .65) : 1.0;
-  Color finish(Color color) => color.withValues(alpha: opacity);
-  final hull = Path()
-    ..moveTo(-29, -8)
-    ..cubicTo(-12, -17, 17, -16, 35, -5)
-    ..cubicTo(24, 8, 3, 16, -22, 13)
-    ..quadraticBezierTo(-33, 9, -29, -8)
-    ..close();
-  canvas.drawPath(hull, Paint()..color = finish(const Color(0xFFD6A060)));
-  canvas.drawPath(hull, _pen(finish(const Color(0xFF3B2B21)), 3.5));
-
-  final gunwale = Path()
-    ..moveTo(-26, -6)
-    ..cubicTo(-12, -13, 14, -13, 29, -5)
-    ..cubicTo(18, 3, 1, 9, -23, 7)
-    ..quadraticBezierTo(-28, 5, -26, -6)
-    ..close();
-  canvas.drawPath(gunwale, Paint()..color = finish(const Color(0xFF634334)));
-  canvas.drawPath(gunwale, _pen(finish(const Color(0xFFF1C481)), 2));
-
-  final sheer = Path()
-    ..moveTo(-24, 10)
-    ..quadraticBezierTo(4, 15, 26, 3);
-  canvas.drawPath(sheer, _pen(finish(const Color(0xFF855632)), 2.4));
-
-  canvas.save();
-  canvas.clipPath(gunwale);
-  final planks = _pen(finish(const Color(0xFFAD7246)), 1.7);
-  canvas.drawLine(const Offset(-24, 4), const Offset(26, -4), planks);
-  final thwarts = _pen(
-    finish(inner ? const Color(0xFF8DC3BD) : const Color(0xFFEBC18A)),
-    4,
+  artwork.paint(
+    canvas,
+    Art.skiff,
+    opacity: opacity,
+    colorFilter: inner
+        ? const ColorFilter.mode(Color(0xFFBAD7CF), BlendMode.modulate)
+        : null,
   );
-  canvas.drawLine(const Offset(-13, -11), const Offset(-12, 7), thwarts);
-  canvas.drawLine(const Offset(8, -11), const Offset(11, 5), thwarts);
-  canvas.restore();
   canvas.restore();
 
   if (!onBoard && fare > 0) {
@@ -931,22 +905,23 @@ void _paintFixture(
         amount,
       );
     case TargetKind.inlet when target.label == TargetLabel.landingBasin:
-      _landingBasin(canvas, center, 1, amount);
+      _landingBasin(canvas, artwork, center, 1, amount);
     case TargetKind.inlet:
-      _inlet(canvas, center, 1, amount, marked: marked);
+      _inlet(canvas, artwork, center, 1, amount, marked: marked);
     case TargetKind.cord:
       _cord(
         canvas,
+        artwork,
         center,
         amount,
         target.label == TargetLabel.sternCord ? _water : gold,
       );
     case TargetKind.pan:
-      _scalePan(canvas, center, amount);
+      _scalePan(canvas, artwork, center, amount);
     case TargetKind.bell:
-      _bell(canvas, center, rung: amount >= 1);
+      _bell(canvas, artwork, center, rung: amount >= 1);
     case TargetKind.barrel:
-      _barrel(canvas, center, 1, amount);
+      _barrel(canvas, artwork, center, 1, amount);
     case TargetKind.skiff:
       _paintSkiffFixture(
         canvas,
@@ -1053,6 +1028,7 @@ Art _suitArt(Suit suit) => switch (suit) {
 
 void _bell(
   Canvas canvas,
+  Artwork artwork,
   Offset center, {
   double scale = 1,
   required bool rung,
@@ -1078,21 +1054,7 @@ void _bell(
   canvas.translate(0, -22);
   canvas.rotate(swing);
   canvas.translate(0, 22);
-  canvas.drawCircle(const Offset(0, -23), 4, _pen(ink, 2.5));
-  canvas.drawCircle(const Offset(0, 15), 5, Paint()..color = ink);
-  final shell = Path()
-    ..moveTo(-20, 12)
-    ..quadraticBezierTo(-13, 5, -12, -7)
-    ..quadraticBezierTo(-11, -19, 0, -19)
-    ..quadraticBezierTo(11, -19, 12, -7)
-    ..quadraticBezierTo(13, 5, 20, 12)
-    ..close();
-  canvas.drawPath(shell, Paint()..color = rung ? paleGold : gold);
-  canvas.drawPath(shell, _pen(ink, 2.5));
-  canvas.drawPath(
-    _path(const [Offset(-7, -11), Offset(-9, -2), Offset(-11, 5)]),
-    _pen(paleGold, 2.5),
-  );
+  artwork.paint(canvas, Art.bell);
   canvas.restore();
 }
 
@@ -1111,17 +1073,15 @@ void _marker(
   canvas.clipPath(
     Path()..addOval(Rect.fromCircle(center: Offset.zero, radius: 20)),
   );
-  _rect(canvas, -20, 20 - fraction * 40, 40, fraction * 40, paleGold);
+  _rect(
+    canvas,
+    -20,
+    20 - fraction * 40,
+    40,
+    fraction * 40,
+    paleGold.withValues(alpha: .44),
+  );
   canvas.restore();
-  final diamond = Path()
-    ..addPolygon(const [
-      Offset(0, -10),
-      Offset(8, 0),
-      Offset(0, 10),
-      Offset(-8, 0),
-    ], true);
-  canvas.drawPath(diamond, Paint()..color = const Color(0xFFF9E6AD));
-  canvas.drawPath(diamond, _pen(const Color(0xFF4F3427), 1.65));
   canvas.restore();
 }
 
@@ -1153,55 +1113,43 @@ void _lantern(
     -10,
     13,
   ], paleGold);
-  canvas.drawLine(const Offset(0, -8), const Offset(0, 14), _pen(ink, 2));
+
   canvas.restore();
 }
 
-void _barrel(Canvas canvas, Offset center, double scale, double water) {
+void _barrel(
+  Canvas canvas,
+  Artwork artwork,
+  Offset center,
+  double scale,
+  double water,
+) {
   canvas.save();
   canvas.translate(center.dx, center.dy);
   canvas.scale(scale);
-  final shell = RRect.fromRectAndRadius(
-    const Rect.fromLTWH(-23, -19, 46, 38),
-    const Radius.circular(10),
-  );
-  canvas.drawRRect(shell, Paint()..color = gold);
-  canvas.save();
-  canvas.clipRRect(shell);
-  _rect(canvas, -23, 18 - water * 36, 46, water * 36, _water);
-  for (final x in [-8.0, 8.0]) {
-    canvas.drawLine(
-      Offset(x, -20),
-      Offset(x, 20),
-      _pen(ink.withValues(alpha: .38), 2),
+  artwork.paint(canvas, Art.barrel);
+  if (water > 0) {
+    final gauge = RRect.fromRectAndRadius(
+      Rect.fromLTWH(-11, 16 - water * 31, 22, water * 31),
+      const Radius.circular(3),
     );
-  }
-  canvas.restore();
-  canvas.drawRRect(shell, _pen(ink, 3));
-  for (final y in [-11.0, 11.0]) {
-    canvas.drawLine(Offset(-21, y), Offset(21, y), _pen(ink, 3));
+    canvas.drawRRect(gauge, Paint()..color = _water.withValues(alpha: .75));
   }
   canvas.restore();
 }
 
-void _landingBasin(Canvas canvas, Offset center, double scale, double water) {
+void _landingBasin(
+  Canvas canvas,
+  Artwork artwork,
+  Offset center,
+  double scale,
+  double water,
+) {
   canvas.save();
   canvas.translate(center.dx, center.dy);
   canvas.scale(scale);
 
-  final bowl = Path()
-    ..moveTo(-33, -11)
-    ..cubicTo(-30, 5, -23, 15, -13, 18)
-    ..quadraticBezierTo(0, 21, 13, 18)
-    ..cubicTo(23, 15, 30, 5, 33, -11)
-    ..close();
-  canvas.drawPath(bowl, Paint()..color = const Color(0xFFA97850));
-  canvas.drawPath(bowl, _pen(ink, 2.5));
-
-  const rim = Rect.fromLTRB(-33, -23, 33, 1);
-  const opening = Rect.fromLTRB(-27, -18, 27, -4);
-  canvas.drawOval(rim, Paint()..color = const Color(0xFFE1BD83));
-  canvas.drawOval(opening, Paint()..color = const Color(0xFF4F4338));
+  artwork.paint(canvas, Art.basin);
   if (water > 0) {
     final spread = math.sqrt(water);
     final surface = Rect.fromCenter(
@@ -1218,12 +1166,12 @@ void _landingBasin(Canvas canvas, Offset center, double scale, double water) {
       _pen(_waterline, 1.4),
     );
   }
-  canvas.drawOval(rim, _pen(ink, 2.5));
   canvas.restore();
 }
 
 void _inlet(
   Canvas canvas,
+  Artwork artwork,
   Offset center,
   double scale,
   double water, {
@@ -1234,19 +1182,11 @@ void _inlet(
   canvas.scale(scale);
   RRect basin(Rect rect) =>
       RRect.fromRectAndRadius(rect, const Radius.circular(3));
-  final frame = basin(const Rect.fromLTRB(-24, -19, 24, 19));
-  final channel = basin(const Rect.fromLTRB(-15, -11, 15, 14));
-  canvas.drawRRect(frame, Paint()..color = const Color(0xFFBAA17A));
-  canvas.drawRRect(frame, _pen(ink, 2));
-  canvas.drawLine(
-    const Offset(-18, -14),
-    const Offset(18, -14),
-    _pen(paper, 1.5),
-  );
-  canvas.drawRRect(channel, Paint()..color = const Color(0xFF33423E));
+  artwork.paint(canvas, Art.inlet);
+  final channel = basin(const Rect.fromLTRB(-17, -11, 17, 9));
   const mark = -2.5;
-  const bottom = 14.0;
-  final surface = bottom - (marked ? bottom - mark : 25) * water;
+  const bottom = 9.0;
+  final surface = bottom - (marked ? bottom - mark : 20) * water;
   if (water > 0) {
     canvas.save();
     canvas.clipRRect(channel);
@@ -1268,23 +1208,19 @@ void _inlet(
       Paint()..color = paleGold,
     );
   }
-  canvas.drawRRect(channel, _pen(ink, 1.5));
   canvas.restore();
 }
 
-void _cord(Canvas canvas, Offset center, double cut, Color color) {
+void _cord(
+  Canvas canvas,
+  Artwork artwork,
+  Offset center,
+  double cut,
+  Color color,
+) {
   canvas.save();
   canvas.translate(center.dx, center.dy);
-  canvas.drawRRect(
-    RRect.fromRectAndRadius(
-      const Rect.fromLTRB(-25, -19, 25, 19),
-      const Radius.circular(3),
-    ),
-    Paint()..color = ink,
-  );
-  for (final x in [-17.0, 17.0]) {
-    canvas.drawCircle(Offset(x, 0), 5, Paint()..color = paleGold);
-  }
+  artwork.paint(canvas, Art.cordPosts);
   for (var strand = 0; strand < 5; strand++) {
     if (strand < (1 - cut) * 5) {
       final y = (strand - 2) * 3.0;
@@ -1298,24 +1234,10 @@ void _cord(Canvas canvas, Offset center, double cut, Color color) {
   canvas.restore();
 }
 
-void _scalePan(Canvas canvas, Offset center, double fill) {
+void _scalePan(Canvas canvas, Artwork artwork, Offset center, double fill) {
   canvas.save();
   canvas.translate(center.dx, center.dy);
-  final hanger = _path([
-    const Offset(-24, 10),
-    const Offset(0, -17),
-    const Offset(24, 10),
-  ]);
-  canvas.drawPath(hanger, _pen(ink, 3.5));
-  canvas.drawPath(hanger, _pen(gold, 1.6));
-  final bowl = Path()
-    ..moveTo(-25, 10)
-    ..lineTo(25, 10)
-    ..quadraticBezierTo(20, 24, 0, 25)
-    ..quadraticBezierTo(-20, 24, -25, 10)
-    ..close();
-  canvas.drawPath(bowl, Paint()..color = gold);
-  canvas.drawPath(bowl, _pen(ink, 2.5));
+  artwork.paint(canvas, Art.pan);
   if (fill > 0) {
     final stack = RRect.fromRectAndRadius(
       Rect.fromLTRB(-11, 9 - 17 * fill, 11, 10),

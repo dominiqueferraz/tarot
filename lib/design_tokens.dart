@@ -9,9 +9,16 @@ const gold = Color(0xFFCA922F);
 const paleGold = Color(0xFFF6D784);
 const blue = Color(0xFF194D68);
 const rust = Color(0xFF9F4027);
+const ricePaper = Color(0xFFF9F6EE);
+const washIndigo = Color(0xFF465E66);
+const celadonWash = Color(0xFFE4E9DF);
 const traceCopper = Color(0xFFBA592F);
 
 abstract final class BoardStyle {
+  static const lightCell = Color(0xFFF9F6EC);
+  static const shadedCell = Color(0xFFF5F2E9);
+  static const targetCell = Color(0xFFEFE4CB);
+  static const gridInk = Color(0xFFCEC9BC);
   static const spacing = 10.0;
   static const frameWidth = 1.4;
   static const outerPadding = 16.0;
@@ -20,7 +27,7 @@ abstract final class BoardStyle {
   static const resultMinWidth = 250.0;
   static const gridGutter = 6.0;
   static const sceneGap = 4.0;
-  static const trayInset = 4.0;
+  static const trayInset = 9.0;
   static const compactStatusHeight = 40.0;
   static const statusHeight = 48.0;
   static const headingStatusHeight = 24.0;

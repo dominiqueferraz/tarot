@@ -105,19 +105,8 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         title: strings.howToPlay,
         pinHeader: true,
         bodyHeight: 300,
-        headerExtra: TabBar(
-          isScrollable: true,
-          tabAlignment: TabAlignment.start,
-          labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-          labelStyle: boardValueType(15),
-          labelColor: ink,
-          unselectedLabelColor: mutedInk,
-          dividerColor: rule,
-          indicator: const BoxDecoration(
-            color: parchment,
-            border: Border(bottom: BorderSide(color: rust, width: 2)),
-          ),
-          indicatorSize: TabBarIndicatorSize.tab,
+        headerExtra: PaperTabs(
+          scrollable: true,
           onTap: (index) {
             final bodyContext = _body.currentContext;
             if (bodyContext != null) {

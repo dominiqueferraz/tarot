@@ -1,7 +1,6 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -106,10 +105,7 @@ class SaltStages extends StatelessWidget {
           Expanded(
             child: Column(
               children: [
-                SizedBox.square(
-                  dimension: 36,
-                  child: CustomPaint(painter: _SaltGlyph(tile.hits)),
-                ),
+                SizedBox.square(dimension: 36, child: _SaltGlyph(tile.hits)),
                 Text(elementName(s, tile), textAlign: TextAlign.center),
               ],
             ),
@@ -713,10 +709,7 @@ class _ElementPageState extends State<ElementPage>
         fit: StackFit.expand,
         children: [
           if (tile.hits > 1)
-            FadeTransition(
-              opacity: dissolve,
-              child: CustomPaint(painter: _SaltGlyph(tile.hits - 1)),
-            ),
+            FadeTransition(opacity: dissolve, child: _SaltGlyph(tile.hits - 1)),
           FadeTransition(
             key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
             opacity: ReverseAnimation(dissolve),
@@ -810,6 +803,7 @@ class _ElementPageState extends State<ElementPage>
               Positioned.fill(
                 child: CustomPaint(
                   painter: BoardFootprintPainter(
+                    artwork: widget.artwork,
                     puzzle: widget.puzzle,
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   ),
@@ -991,9 +985,9 @@ class ElementGlyph extends StatelessWidget {
         painter: SuitPainter(artwork, {Suit.read(tile.symbol)}),
       );
     }
-    if (tile.grain) return CustomPaint(painter: _SaltGlyph(tile.hits));
+    if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile == ElementTile.fool) {
-      return SvgPicture.asset(
+      return Image.asset(
         AppAssets.foolBoard,
         fit: BoxFit.contain,
         excludeFromSemantics: true,
@@ -1171,137 +1165,16 @@ class _SaltVapour extends CustomPainter {
       old.progress != progress || old.cell != cell;
 }
 
-class _SaltGlyph extends CustomPainter {
+class _SaltGlyph extends StatelessWidget {
   const _SaltGlyph(this.hits);
   final int hits;
-  @override
-  void paint(Canvas canvas, Size size) {
-    final side = size.shortestSide;
-    canvas.save();
-    canvas.translate((size.width - side) / 2, (size.height - side) / 2);
-    canvas.scale(side / 48);
-    final fill = Paint();
-    final outline = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 1.55
-      ..color = const Color(0xFF665B4F);
-
-    canvas.drawOval(
-      const Rect.fromLTWH(3, 31, 42, 8),
-      fill..color = const Color(0x44665039),
-    );
-    final mound = Path()
-      ..moveTo(3, 32)
-      ..quadraticBezierTo(5, 29, 9, 28)
-      ..lineTo(15, 22)
-      ..quadraticBezierTo(18, 21, 19, 18)
-      ..quadraticBezierTo(22, 15, 25, 18)
-      ..quadraticBezierTo(28, 18, 30, 22)
-      ..lineTo(36, 27)
-      ..quadraticBezierTo(42, 29, 44, 33)
-      ..quadraticBezierTo(41, 37, 30, 37)
-      ..quadraticBezierTo(13, 39, 4, 35)
-      ..close();
-    canvas.drawPath(mound, fill..color = const Color(0xFFFFFDF1));
-    final shade = Path()
-      ..moveTo(24, 18)
-      ..lineTo(30, 22)
-      ..lineTo(36, 27)
-      ..quadraticBezierTo(42, 29, 44, 33)
-      ..quadraticBezierTo(41, 37, 30, 37)
-      ..quadraticBezierTo(19, 38, 13, 37)
-      ..lineTo(21, 33)
-      ..lineTo(27, 31)
-      ..lineTo(24, 29)
-      ..lineTo(29, 27)
-      ..close();
-    canvas.drawPath(shade, fill..color = const Color(0xFFD0CCC0));
-    canvas.drawPath(mound, outline);
-
-    fill.color = const Color(0xFF978F80);
-    for (final grain in const [
-      Offset(10, 31),
-      Offset(16, 28),
-      Offset(19, 24),
-      Offset(19, 33),
-      Offset(23, 30),
-      Offset(32, 32),
-      Offset(36, 30),
-    ]) {
-      canvas.drawRect(
-        Rect.fromCenter(center: grain, width: 1.8, height: 1.4),
-        fill,
-      );
-    }
-    for (final grain in const [Offset(6, 38), Offset(10, 39), Offset(41, 37)]) {
-      canvas.drawCircle(grain, 1, fill);
-    }
-    if (hits >= 2) _crystal(canvas, const Offset(11, 17), hits == 3 ? 12 : 9);
-    if (hits == 3) {
-      _crystal(canvas, const Offset(21, 6), 14);
-      _crystal(canvas, const Offset(30, 21), 9);
-    }
-
-    const sign = Offset(40, 8), radius = 5.6;
-    canvas.drawCircle(sign, radius, fill..color = const Color(0xFFFCF3DA));
-    outline
-      ..color = ink
-      ..strokeWidth = 2.1;
-    canvas.drawCircle(sign, radius, outline);
-    canvas.drawLine(
-      sign - const Offset(radius, 0),
-      sign + const Offset(radius, 0),
-      outline,
-    );
-    canvas.restore();
-  }
-
-  void _crystal(Canvas canvas, Offset top, double width) {
-    canvas.save();
-    canvas.translate(top.dx, top.dy);
-    canvas.scale(width);
-    const apex = Offset.zero,
-        left = Offset(-.5, .22),
-        right = Offset(.5, .22),
-        middle = Offset(0, .47),
-        bottom = Offset(0, 1);
-    final outline = Path()
-      ..addPolygon(const [
-        apex,
-        right,
-        Offset(.5, .75),
-        bottom,
-        Offset(-.5, .75),
-        left,
-      ], true);
-    final fill = Paint()..color = const Color(0xFFFFFEF5);
-    canvas.drawPath(outline, fill);
-    canvas.drawPath(
-      Path()..addPolygon(const [middle, right, Offset(.5, .75), bottom], true),
-      fill..color = const Color(0xFFA5B5B7),
-    );
-    final pen = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeJoin = StrokeJoin.round
-      ..strokeWidth = 1.25 / width
-      ..color = const Color(0xFF586265);
-    canvas.drawPath(outline, pen);
-    canvas.drawPath(
-      Path()
-        ..moveTo(left.dx, left.dy)
-        ..lineTo(middle.dx, middle.dy)
-        ..lineTo(right.dx, right.dy)
-        ..moveTo(middle.dx, middle.dy)
-        ..lineTo(bottom.dx, bottom.dy),
-      pen,
-    );
-    canvas.restore();
-  }
 
   @override
-  bool shouldRepaint(_SaltGlyph old) => old.hits != hits;
+  Widget build(BuildContext context) => Image.asset(
+    AppAssets.salt(hits),
+    fit: BoxFit.contain,
+    excludeFromSemantics: true,
+  );
 }
 
 class _CardArrow extends CustomPainter {

@@ -42,7 +42,7 @@ class PaperSurface extends StatelessWidget {
         color: paper,
         image: DecorationImage(
           image: AssetImage(AppAssets.paper),
-          repeat: ImageRepeat.repeat,
+          fit: BoxFit.cover,
           opacity: .075,
         ),
       ),

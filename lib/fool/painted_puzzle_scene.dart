@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -96,12 +95,8 @@ class GameplayPainting extends StatefulWidget {
 
   static Map<TargetLabel, PaintedTargetFeedback> noFeedback() => const {};
 
-  static String assetFor(PuzzleScene scene) {
-    final suffix = GameplayComposition.forScene(scene).hasPaintedFool
-        ? '-plate'
-        : '';
-    return 'assets/art/scenes/${scene.name}$suffix.webp';
-  }
+  static String assetFor(PuzzleScene scene) =>
+      'assets/art/scenes/${scene.name}-plate.webp';
 
   final PuzzleScene scene;
   final Artwork artwork;
@@ -234,8 +229,7 @@ class GameplayComposition {
     this.goals, {
     required this.foolHead,
     required this.foolFeet,
-    this.foolLeft,
-    this.foolShadow = 0,
+    required this.foolLeft,
     this.foolLight,
   });
 
@@ -245,11 +239,8 @@ class GameplayComposition {
   final Map<TargetLabel, Rect> goals;
   final Rect foolHead;
   final double foolFeet;
-  final double? foolLeft;
-  final double foolShadow;
+  final double foolLeft;
   final Color? foolLight;
-
-  bool get hasPaintedFool => foolLeft != null;
 
   double get _foolCenter => (foolHead.top + foolFeet) / 2;
 
@@ -272,17 +263,16 @@ class GameplayComposition {
   }
 
   Rect headBoundsIn(Rect painting) {
-    if (!hasPaintedFool) return _inImage(foolHead, painting);
     final figure = _foolBounds(painting);
-    return _inImage(const Rect.fromLTRB(.02, 0, .77, .28), figure);
+    return _inImage(const Rect.fromLTRB(.02, 0, .82, .25), figure);
   }
 
   Rect _foolBounds(Rect painting) {
     final height = (foolFeet - foolHead.top) * painting.height;
     return Rect.fromLTWH(
-      painting.left + foolLeft! * painting.width,
+      painting.left + foolLeft * painting.width,
       painting.top + foolHead.top * painting.height,
-      height * Art.fool.rasterSize!.aspectRatio,
+      height * Art.fool.rasterSize.aspectRatio,
       height,
     );
   }
@@ -297,67 +287,13 @@ class GameplayComposition {
   }
 
   void paintFool(Canvas canvas, Artwork artwork, Rect painting) {
-    if (!hasPaintedFool) return;
     final figure = _foolBounds(painting);
     const sprite = Art.fool;
-    final scale = figure.height / sprite.rasterSize!.height;
+    final scale = figure.height / sprite.rasterSize.height;
     final pivot = sprite.pivot * scale;
-    const shadow = Color(0xFF332622);
-
     canvas.save();
-    canvas.translate(figure.left, figure.bottom);
-    canvas.saveLayer(
-      Rect.fromLTRB(
-        -figure.height * .25,
-        -figure.height * .03,
-        figure.width + figure.height * .25,
-        figure.height * .14,
-      ),
-      Paint()
-        ..imageFilter = ui.ImageFilter.blur(
-          sigmaX: figure.height * .009,
-          sigmaY: figure.height * .007,
-        ),
-    );
-    canvas.transform(
-      Float64List.fromList([
-        1,
-        0,
-        0,
-        0,
-        -foolShadow,
-        -.095,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
-        0,
-        0,
-        0,
-        1,
-      ]),
-    );
-    artwork.paint(
-      canvas,
-      sprite,
-      origin: Offset(0, -figure.height) + pivot,
-      scale: scale,
-      opacity: .25,
-      colorFilter: const ColorFilter.mode(shadow, BlendMode.srcIn),
-    );
-    canvas.restore();
-    canvas.drawOval(
-      Rect.fromCenter(
-        center: Offset(figure.width * .30, 0),
-        width: figure.width * .31,
-        height: figure.height * .029,
-      ),
-      Paint()
-        ..color = shadow.withValues(alpha: .38)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, figure.height * .006),
-    );
+    canvas.translate(figure.left, figure.top);
+    const FoolFootingPainter().paint(canvas, figure.size);
     canvas.restore();
 
     artwork.paint(
@@ -416,99 +352,42 @@ class _SceneryPainter extends CustomPainter {
       anchor.window,
       title: anchor.title,
     );
-    final brush = Paint()..filterQuality = FilterQuality.medium;
+    final brush = Paint()
+      ..isAntiAlias = false
+      ..filterQuality = FilterQuality.medium;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
-    if (painting.bottom < size.height) {
-      _paintTerrain(
-        canvas,
-        size,
-        source,
-        painting,
-        anchor.window.bottom,
-        brush,
-      );
+    if (painting.top <= 0 && painting.bottom >= size.height) {
+      canvas.drawImageRect(image, source, painting, brush);
     } else {
-      _paintScenery(canvas, source, painting, brush);
+      final top = composition.foreground.top;
+      final bottom = composition.foreground.bottom;
+      final middleTop = painting.top + top * painting.height;
+      final middleBottom = painting.top + bottom * painting.height;
+      void paintBand(double from, double to, double y0, double y1) {
+        canvas.drawImageRect(
+          image,
+          Rect.fromLTRB(
+            0,
+            from * source.height,
+            source.width,
+            to * source.height,
+          ),
+          Rect.fromLTRB(painting.left, y0, painting.right, y1),
+          brush,
+        );
+      }
+
+      paintBand(0, top, math.min(0, painting.top), middleTop);
+      paintBand(top, bottom, middleTop, middleBottom);
+      paintBand(
+        bottom,
+        1,
+        middleBottom,
+        math.max(size.height, painting.bottom),
+      );
     }
     composition.paintFool(canvas, artwork, painting);
-    canvas.restore();
-  }
-
-  void _paintScenery(Canvas canvas, Rect source, Rect painting, Paint brush) {
-    canvas.drawImageRect(image, source, painting, brush);
-    if (painting.top <= 0) return;
-    const skyFraction = .18;
-    canvas.drawImageRect(
-      image,
-      Rect.fromLTRB(0, 0, source.right, source.height * skyFraction),
-      Rect.fromLTRB(
-        painting.left,
-        0,
-        painting.right,
-        painting.top + painting.height * skyFraction,
-      ),
-      brush,
-    );
-  }
-
-  void _paintTerrain(
-    Canvas canvas,
-    Size size,
-    Rect source,
-    Rect painting,
-    double trayTop,
-    Paint brush,
-  ) {
-    final scale = math.max(
-      size.width / source.width,
-      size.height / source.height,
-    );
-    final terrainSize = source.size * scale;
-    final terrain =
-        Offset(
-          (size.width - terrainSize.width) / 2,
-          size.height - terrainSize.height,
-        ) &
-        terrainSize;
-    final lowerForeground = composition._inImage(
-      composition.foreground,
-      terrain,
-    );
-    final blendTop = math.min(
-      painting.bottom - 1,
-      math.max(trayTop, lowerForeground.bottom + 12),
-    );
-    final blendBottom = math.min(painting.bottom, blendTop + size.width * .22);
-    final blend = Rect.fromLTRB(0, blendTop, size.width, blendBottom);
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTRB(0, blendTop, size.width, size.height),
-      doAntiAlias: false,
-    );
-    canvas.drawImageRect(image, source, terrain, brush);
-    canvas.restore();
-
-    canvas.save();
-    canvas.clipRect(
-      Rect.fromLTRB(0, 0, size.width, blendTop),
-      doAntiAlias: false,
-    );
-    _paintScenery(canvas, source, painting, brush);
-    canvas.restore();
-
-    canvas.saveLayer(blend, Paint());
-    canvas.clipRect(blend, doAntiAlias: false);
-    canvas.drawImageRect(image, source, painting, brush);
-    canvas.drawRect(
-      blend,
-      Paint()
-        ..blendMode = BlendMode.dstIn
-        ..shader = ui.Gradient.linear(blend.topLeft, blend.bottomLeft, const [
-          Color(0xFFFFFFFF),
-          Color(0x00FFFFFF),
-        ]),
-    );
     canvas.restore();
   }
 

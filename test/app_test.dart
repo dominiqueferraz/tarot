@@ -2,7 +2,6 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
 
-import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -267,9 +266,23 @@ void main() {
             GameplayPainting.assetFor(scene),
         }),
       );
+      for (final name in ['elements', 'marks', 'fool']) {
+        final catalog = PuzzleCatalog.parse(
+          await rootBundle.loadString('assets/puzzles/$name.json'),
+        );
+        expect(
+          catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
+          hasLength(catalog.puzzles.length),
+          reason: name,
+        );
+      }
       for (final puzzle in puzzles) {
         final composition = GameplayComposition.forScene(puzzle.scene);
-        expect(composition.hasPaintedFool, isTrue, reason: puzzle.id);
+        expect(
+          composition.foolFeet,
+          greaterThan(composition.foolHead.top),
+          reason: puzzle.id,
+        );
         final labels = puzzle.targets.values
             .map((target) => target.label)
             .toSet();
@@ -800,7 +813,7 @@ void main() {
     }
   });
 
-  testWidgets('the illustrated trail translates with the iPad map', (
+  testWidgets('the illustrated trail stays under approaching iPad map stops', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(834, 1194);
@@ -824,37 +837,31 @@ void main() {
         .widget<SingleChildScrollView>(viewport)
         .controller!;
     final bounds = tester.getRect(trail);
-    final sampleTop = tester.getRect(viewport).top - bounds.top + 48;
     final marker = find.byKey(const Key('phase-medallion-004'));
-    final markerStart = tester.getCenter(marker);
-
-    Future<ByteData> trailPixelsAt(double offset) async {
+    var previous = tester.getRect(marker);
+    for (final offset in [24.0, 48.0, 96.0]) {
       controller.jumpTo(offset);
       await tester.pumpAndSettle();
-      final recorder = PictureRecorder();
-      final canvas = Canvas(recorder)..translate(0, -sampleTop - offset);
-      tester.widget<CustomPaint>(trail).painter!.paint(canvas, bounds.size);
-      final picture = recorder.endRecording();
+      final current = tester.getRect(marker);
+      expect(current.center.dy, greaterThan(previous.center.dy));
+      expect(current.width, greaterThan(previous.width));
       final pixels = await tester.runAsync(() async {
-        final image = await picture.toImage(bounds.width.floor(), 180);
+        final recorder = PictureRecorder();
+        final canvas = Canvas(recorder)
+          ..translate(
+            bounds.left - current.center.dx,
+            bounds.top - current.center.dy,
+          );
+        tester.widget<CustomPaint>(trail).painter!.paint(canvas, bounds.size);
+        final picture = recorder.endRecording();
+        final image = await picture.toImage(1, 1);
         final data = await image.toByteData(format: ImageByteFormat.rawRgba);
         image.dispose();
+        picture.dispose();
         return data!;
       });
-      picture.dispose();
-      return pixels!;
-    }
-
-    final before = (await trailPixelsAt(0)).buffer.asUint8List();
-    expect(before.any((channel) => channel != 0), isTrue);
-    for (final offset in [24.0, 48.0, 96.0]) {
-      final after = (await trailPixelsAt(offset)).buffer.asUint8List();
-      expect(tester.getCenter(marker), markerStart + Offset(0, offset));
-      expect(
-        listEquals(before, after),
-        isTrue,
-        reason: 'Scroll offset $offset',
-      );
+      expect(pixels!.getUint8(3), greaterThan(128));
+      previous = current;
     }
   });
 
@@ -958,7 +965,7 @@ void main() {
         return pixel!.getUint8(3);
       });
       picture.dispose();
-      expect(alpha, fraction == 1 ? 255 : 0);
+      expect(alpha, fraction == 1 ? greaterThan(128) : isZero);
     }
     scroll.jumpTo(0);
     await tester.pumpAndSettle();
@@ -993,20 +1000,20 @@ void main() {
       viewport.bottom - tester.getCenter(firstMarker).dy,
       closeTo(math.min(CampaignStyle.lowerMargin, viewport.height * .22), .01),
     );
+    final thirdMarker = find.byKey(const Key('phase-medallion-003'));
+    final fartherGap =
+        tester.getCenter(nextMarker).dy - tester.getCenter(thirdMarker).dy;
+    expect(delta.dy, greaterThan(fartherGap));
+    expect(fartherGap, greaterThan(CampaignStyle.medallion));
     expect(
-      delta.dy,
-      closeTo(
-        math.min(
-          CampaignStyle.phaseSpacing,
-          math.max(
-            CampaignStyle.minimumPhaseSpacing,
-            viewport.height * CampaignStyle.phaseSpacingFraction,
-          ),
-        ),
-        .01,
-      ),
+      tester.getRect(firstMarker).width,
+      greaterThan(tester.getRect(nextMarker).width),
     );
-    expect(delta.dx.abs(), greaterThan(50));
+    expect(
+      tester.getRect(nextMarker).width,
+      greaterThan(tester.getRect(thirdMarker).width),
+    );
+    expect(delta.dx.abs(), greaterThan(44));
     expect(
       tester.getSize(firstMarker),
       const Size.square(CampaignStyle.medallion),

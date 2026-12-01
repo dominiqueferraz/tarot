@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dialogs.dart';
 import 'display_card.dart';
+import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
@@ -28,6 +29,7 @@ class _CardEditionPageState extends State<CardEditionPage> {
     final selected = _selected;
     return Scaffold(
       key: const Key('card-edition-page'),
+      backgroundColor: ricePaper,
       body: SafeArea(
         minimum: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         child: Center(
@@ -47,11 +49,9 @@ class _CardEditionPageState extends State<CardEditionPage> {
                         padding: EdgeInsets.symmetric(
                           horizontal: widget.initialEdition == null ? 0 : 48,
                         ),
-                        child: Text(
-                          strings.chooseCardTheme,
-                          textAlign: TextAlign.center,
-                          style: displayType(37)
-                              .copyWith(fontWeight: FontWeight.w700),
+                        child: StoryPlaque(
+                          title: strings.chooseCardTheme,
+                          titleSize: 30,
                         ),
                       ),
                       if (widget.initialEdition != null)
@@ -112,49 +112,59 @@ class _EditionChoice extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
-      child: InkWell(
-        key: ValueKey('card-edition-${edition.id}'),
-        borderRadius: BorderRadius.circular(8),
-        splashFactory: NoSplash.splashFactory,
-        overlayColor: WidgetStateProperty.resolveWith(
-          (states) => !selected && states.contains(WidgetState.focused)
-              ? const Color(0x18765137)
-              : Colors.transparent,
+      child: Material(
+        color: selected ? celadonWash : ricePaper,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(8),
+          side: BorderSide(
+            color: selected ? washIndigo : rule,
+            width: selected ? 1.5 : .7,
+          ),
         ),
-        onTap: onPressed,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            spacing: 10,
-            children: [
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 142),
-                child: ExcludeSemantics(
-                  child: DisplayCardFace(
-                    key: ValueKey('theme-preview-${edition.id}'),
-                    card: DisplayCard.fool,
-                    edition: edition,
+        child: InkWell(
+          key: ValueKey('card-edition-${edition.id}'),
+          borderRadius: BorderRadius.circular(8),
+          splashFactory: NoSplash.splashFactory,
+          overlayColor: WidgetStateProperty.resolveWith(
+            (states) => !selected && states.contains(WidgetState.focused)
+                ? const Color(0x18765137)
+                : Colors.transparent,
+          ),
+          onTap: onPressed,
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              spacing: 10,
+              children: [
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 142),
+                  child: ExcludeSemantics(
+                    child: DisplayCardFace(
+                      key: ValueKey('theme-preview-${edition.id}'),
+                      card: DisplayCard.fool,
+                      edition: edition,
+                    ),
                   ),
                 ),
-              ),
-              SizedBox(
-                height: MediaQuery.textScalerOf(context).scale(19),
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(label, maxLines: 1, style: boardValueType(16)),
+                SizedBox(
+                  height: MediaQuery.textScalerOf(context).scale(19),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(label, maxLines: 1, style: boardValueType(16)),
+                  ),
                 ),
-              ),
-              SizedBox.square(
-                dimension: 17,
-                child: selected
-                    ? const Icon(
-                        Icons.check_circle_rounded,
-                        size: 17,
-                        color: rust,
-                      )
-                    : null,
-              ),
-            ],
+                SizedBox.square(
+                  dimension: 17,
+                  child: selected
+                      ? const Icon(
+                          Icons.check_circle_rounded,
+                          size: 17,
+                          color: washIndigo,
+                        )
+                      : null,
+                ),
+              ],
+            ),
           ),
         ),
       ),

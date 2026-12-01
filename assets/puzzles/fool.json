@@ -88,7 +88,7 @@
     },
     {
       "id": "005",
-      "scene": "market",
+      "scene": "ferrymansFare",
       "textKey": "ferrymansFare",
       "board": ["WSO.OCS", "OCS.OWC", "WOO.CCO", "OOLOOOW", "COOSOOC", "OWCWSCO"],
       "target": {"cell": "C4", "suit": "O", "quota": 60, "label": "paymentPan"},
@@ -119,7 +119,7 @@
     },
     {
       "id": "007",
-      "scene": "market",
+      "scene": "twoPans",
       "textKey": "twoPans",
       "board": ["WCO.SOWS", "OCO.OWCO", "OOOSC.CO", "SOLOOLOO", "WO.WSOOS", "CCSOSOWC", "OWC.SCOO", "SCO.OWWO"],
       "targets": [
@@ -133,7 +133,7 @@
     },
     {
       "id": "008",
-      "scene": "sluice",
+      "scene": "millBasins",
       "textKey": "millBasins",
       "board": ["WCS.WSO", "SCC.OOW", "OLC..WS", "CWW.W.W", "SWC.WCC", "OCCCLCC", "WSS.SO."],
       "targets": [
@@ -176,7 +176,7 @@
     },
     {
       "id": "011",
-      "scene": "dock",
+      "scene": "sharedBerth",
       "textKey": "mooring",
       "board": ["CWSSCOO", "W.SSSSO", "OSLSSWC", "SSSOS.S", ".SWSLSS", ".WSSOSC"],
       "openingValues": {"D3": 2, "F5": 2},
@@ -194,7 +194,7 @@
     },
     {
       "id": "012",
-      "scene": "brokenRoad",
+      "scene": "ferryBell",
       "textKey": "ferryBell",
       "board": ["WSOCCW", ".OOWSC", "CLCOSC", "SWSCW.", "WWOCWS"],
       "target": {"cell": "B3", "requirements": {"O": 2}, "quota": 12, "label": "nearBankBell"},
@@ -219,7 +219,7 @@
     },
     {
       "id": "014",
-      "scene": "nightFishing",
+      "scene": "nightCord",
       "textKey": "nightCord",
       "board": ["WCCS.W", "WSSSWW", "SSCLWC", "CWSWL.", "WCOWCW"],
       "targets": [
@@ -233,7 +233,7 @@
     },
     {
       "id": "015",
-      "scene": "market",
+      "scene": "bankPath",
       "textKey": "bankPath",
       "board": ["WOCSWW", "COCSCS", "SSOLWW", "WCOOSW", ".WOOS."],
       "target": {"cell": "D3", "requirements": {"O": 4}, "quota": 11, "label": "paymentPan"},
@@ -278,7 +278,7 @@
     },
     {
       "id": "018",
-      "scene": "mill",
+      "scene": "acrossTheChannel",
       "textKey": "acrossTheChannel",
       "board": ["WCCCOW..", "S.CCCWSC", "OC.CSWWO", "SCCLCSCS", "CCWWOSCO", "CCCCSSSW", "LSCOCSWW", "C.OCCSCO"],
       "targets": [
@@ -293,7 +293,7 @@
     },
     {
       "id": "019",
-      "scene": "nightFishing",
+      "scene": "lampAndLine",
       "textKey": "lampAndLine",
       "board": ["SCCWCW", "WWOO.S", "SSWLWW", "WWOSSW", "WLSSSC", "SSWWSC", "WSSSWO"],
       "targets": [
@@ -308,7 +308,7 @@
     },
     {
       "id": "020",
-      "scene": "breadStall",
+      "scene": "theCrossing",
       "textKey": "theCrossing",
       "board": ["CWOCSOW", "LWWWWWW", "SOCC.OC", "OOOWOOO", "WOOLSO.", "OOWWWCO", "CLOOCOO"],
       "targets": [
@@ -348,7 +348,7 @@
     },
     {
       "id": "023",
-      "scene": "acrossTheWeir",
+      "scene": "landingTable",
       "textKey": "landingTable",
       "board": ["SOW.SCC", "WOO.CCC", "SOOLCCL", "CWOOCCW", "SWC.WCW", "WCS.CWC"],
       "targets": [
@@ -375,7 +375,7 @@
     },
     {
       "id": "025",
-      "scene": "farBank",
+      "scene": "travellerBerth",
       "textKey": "theTraveller",
       "board": ["OOO..OO", "OOO..OO", "CWWW.WW", "WWLW..S", "SSWWS..", "LSSWWWW", "WSSOOWS"],
       "targets": [

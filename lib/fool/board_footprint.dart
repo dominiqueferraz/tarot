@@ -2,21 +2,23 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
+import '../artwork.dart';
+import '../design_tokens.dart';
 import 'puzzle_definition.dart';
 
 class BoardFootprintPainter extends CustomPainter {
   const BoardFootprintPainter({
     required this.puzzle,
+    required this.artwork,
     this.devicePixelRatio = 1,
   });
 
   final PuzzleDefinition puzzle;
+  final Artwork artwork;
   final double devicePixelRatio;
 
-  static const _frame = Color(0xFF80603C);
-  static const _grid = Color(0xFFC4AF8C);
+  static const _frame = Color(0xFFC3BCAF);
   static const _shore = Color(0xFF496568);
-  static const _waterline = Color(0xFFB6D6C9);
 
   ({List<double> xs, List<double> ys}) _edges(Size size) {
     double snap(double value) =>
@@ -86,18 +88,23 @@ class BoardFootprintPainter extends CustomPainter {
         continue;
       }
       fill.color = puzzle.hasFixedTarget(cell)
-          ? const Color(0xFFEBD7AD)
+          ? BoardStyle.targetCell
           : (row + column).isEven
-          ? const Color(0xFFFCF3DF)
-          : const Color(0xFFF7E9CB);
+          ? BoardStyle.lightCell
+          : BoardStyle.shadedCell;
       canvas.drawRect(tile, fill);
     }
     if (waterCells.isNotEmpty) {
-      final pitch = math.min(
-        size.width / grid.columns,
-        size.height / grid.rows,
+      canvas.save();
+      canvas.clipPath(water, doAntiAlias: false);
+      paintImage(
+        canvas: canvas,
+        rect: water.getBounds(),
+        image: artwork.image(Art.water),
+        fit: BoxFit.cover,
+        filterQuality: FilterQuality.medium,
       );
-      _paintWater(canvas, size, water, pitch, pixel);
+      canvas.restore();
     }
 
     final line = Paint()..isAntiAlias = false;
@@ -123,7 +130,7 @@ class BoardFootprintPainter extends CustomPainter {
           line,
         );
       } else {
-        line.color = _grid;
+        line.color = BoardStyle.gridInk;
         canvas.drawRect(Rect.fromLTRB(left, top, right, top + gridRule), line);
       }
       if (west == null || waterCells.contains(west)) {
@@ -135,7 +142,7 @@ class BoardFootprintPainter extends CustomPainter {
           line,
         );
       } else {
-        line.color = _grid;
+        line.color = BoardStyle.gridInk;
         canvas.drawRect(
           Rect.fromLTRB(left, top, left + gridRule, bottom),
           line,
@@ -160,51 +167,22 @@ class BoardFootprintPainter extends CustomPainter {
         );
       }
     }
-  }
-
-  void _paintWater(
-    Canvas canvas,
-    Size size,
-    Path water,
-    double pitch,
-    double pixel,
-  ) {
     canvas.save();
-    canvas.clipPath(water, doAntiAlias: false);
-    canvas.drawPaint(
-      Paint()
-        ..shader = LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: const [Color(0xFF719A94), Color(0xFF477786)],
-        ).createShader(Offset.zero & size),
+    canvas.clipPath(playableClip(size, size), doAntiAlias: false);
+    paintImage(
+      canvas: canvas,
+      rect: (Offset.zero & size).inflate(1.5),
+      image: artwork.image(Art.gridInk),
+      scale: 2,
+      centerSlice: const Rect.fromLTRB(8, 8, 350.5, 426.5),
+      fit: BoxFit.fill,
     );
-    final ripple = Paint()
-      ..color = _waterline.withValues(alpha: .45)
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = math.max(pixel, pitch * .021);
-    final waves = Path();
-    for (var row = 0; row * pitch * .44 < size.height; row++) {
-      final y = pitch * (.21 + row * .44);
-      final start = (row.isEven ? -.65 : -.11) * pitch;
-      for (var x = start; x < size.width; x += pitch * 1.31) {
-        waves
-          ..moveTo(x, y)
-          ..quadraticBezierTo(
-            x + pitch * .33,
-            y - pitch * .08,
-            x + pitch * .69,
-            y,
-          );
-      }
-    }
-    canvas.drawPath(waves, ripple);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(BoardFootprintPainter oldDelegate) =>
+      artwork != oldDelegate.artwork ||
       puzzle != oldDelegate.puzzle ||
       devicePixelRatio != oldDelegate.devicePixelRatio;
 }

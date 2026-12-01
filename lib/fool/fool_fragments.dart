@@ -103,10 +103,6 @@ const foolJourneyArea = Rect.fromLTWH(14, 29, 212, 303);
 
 void paintFoolJourney(Canvas canvas, Artwork artwork, Art source) {
   final raster = source.rasterSize;
-  if (raster == null) {
-    artwork.paint(canvas, source);
-    return;
-  }
   final scale = math.max(
     foolJourneyArea.width / raster.width,
     foolJourneyArea.height / raster.height,
@@ -133,11 +129,8 @@ void paintFoolFragment(
 }
 
 class FragmentRewardPainter extends CustomPainter {
-  FragmentRewardPainter(
-    this.artwork,
-    this.fragment, {
-    required this.source,
-  }) : shape = fragment.path;
+  FragmentRewardPainter(this.artwork, this.fragment, {required this.source})
+    : shape = fragment.path;
 
   final Artwork artwork;
   final FoolFragment fragment;

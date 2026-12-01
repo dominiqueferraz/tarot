@@ -985,7 +985,19 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         child: LayoutBuilder(
           builder: (context, constraints) {
             final width = constraints.maxWidth;
-            final movesWidth = math.min(width * .45, 88.0);
+            final movesText = TextPainter(
+              text: TextSpan(
+                text: strings.puzzleIndex(_deal.movesLeft),
+                style: boardCounterType(20),
+              ),
+              textDirection: Directionality.of(context),
+              textScaler: MediaQuery.textScalerOf(context),
+            )..layout();
+            final movesWidth = math.min(
+              width * .40,
+              movesText.width.ceilToDouble() + 24,
+            );
+            movesText.dispose();
             final deckWidth = showDeck ? height + deckGap : 0.0;
             final suitsWidth = math.max(
               0.0,

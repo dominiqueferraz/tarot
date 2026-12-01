@@ -45,14 +45,14 @@ class HelpBoardPainter extends CustomPainter {
       final covered = closed && !diamond && board.coversCell(path, cell);
       final tile = Rect.fromCenter(center: point, width: _tile, height: _tile);
       pieceInk.color = targets.containsKey(cell)
-          ? const Color(0xFFEACD94)
+          ? BoardStyle.targetCell
           : covered
-          ? const Color(0xFFF3D99E)
+          ? celadonWash
           : (board.columnOf(cell) + board.rowOf(cell)).isEven
-          ? const Color(0xFFFCF3DF)
-          : const Color(0xFFEEDDBA);
+          ? BoardStyle.lightCell
+          : BoardStyle.shadedCell;
       canvas.drawRect(tile, pieceInk);
-      canvas.drawRect(tile, _pen(rule, 1.4));
+      canvas.drawRect(tile, _pen(BoardStyle.gridInk, 1.4));
     }
 
     if (linked.length == 2) {
@@ -101,7 +101,7 @@ class HelpBoardPainter extends CustomPainter {
 
     for (final cell in diamond ? const <int>{} : path.toSet()) {
       final center = _center(cell);
-      canvas.drawCircle(center, 36, Paint()..color = const Color(0xFFFAEBC6));
+      canvas.drawCircle(center, 36, Paint()..color = ricePaper);
       canvas.drawCircle(center, 36, _pen(traceCopper, 4));
     }
 

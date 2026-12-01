@@ -272,10 +272,23 @@ class _CampaignPageState extends State<CampaignPage> {
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
+    final bottomInset = math.max(9.0, MediaQuery.paddingOf(context).bottom);
     return Scaffold(
       key: const Key('campaign-path'),
       body: IllustratedWorld(
         landscape: StoryLandscape.journey,
+        horizonAnimation: _scroll,
+        horizonInViewport: (size) {
+          if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) {
+            return size.height * .24;
+          }
+          final position = _scroll.position;
+          final remaining = position.maxScrollExtent - position.pixels;
+          return size.height -
+              bottomInset -
+              position.viewportDimension +
+              _mountainBand(position.viewportDimension, remaining);
+        },
         child: SafeArea(
           minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
           child: LayoutBuilder(
@@ -364,9 +377,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final foolLeftLimit = route.stops.first.dx - foolClearance;
     final foolWidth = math.min(
       math.min(route.width * .26, math.max(1.0, foolLeftLimit - 6)),
-      viewport.height * .31 * Art.fool.rasterSize!.aspectRatio,
+      viewport.height * .31 * Art.fool.rasterSize.aspectRatio,
     );
-    final foolHeight = foolWidth / Art.fool.rasterSize!.aspectRatio;
+    final foolHeight = foolWidth / Art.fool.rasterSize.aspectRatio;
     return SingleChildScrollView(
       controller: _scroll,
       reverse: true,
@@ -392,7 +405,7 @@ class _CampaignPageState extends State<CampaignPage> {
                   route.stops[index],
                   index,
                   progress,
-                  initialMapTop: route.height - viewport.height,
+                  route: route,
                 ),
             ],
           ),
@@ -407,7 +420,7 @@ class _CampaignPageState extends State<CampaignPage> {
     Offset stop,
     int index,
     CampaignProgress progress, {
-    required double initialMapTop,
+    required _IllustratedRoute route,
   }) {
     final title = puzzleWords(strings, puzzle.textKey).title;
     const tapHeight = CampaignStyle.medallion + 22;
@@ -428,14 +441,27 @@ class _CampaignPageState extends State<CampaignPage> {
       child: ListenableBuilder(
         listenable: _scroll,
         builder: (context, child) {
-          final distance =
-              stop.dy -
-              initialMapTop +
+          final visibleTop =
+              route.height -
+              route.viewport.height -
               (_scroll.hasClients ? _scroll.offset : 0);
-          final opacity = ((distance - 20) / 32).clamp(0.0, 1.0);
-          return IgnorePointer(
-            ignoring: opacity == 0,
-            child: Opacity(opacity: opacity, child: child),
+          final point = route.project(stop, visibleTop);
+          final depth = route.depthAt(stop.dy, visibleTop);
+          final opacity = ((point.dy - visibleTop - 20) / 32).clamp(0.0, 1.0);
+          return Transform.translate(
+            offset: point - stop,
+            child: IgnorePointer(
+              ignoring: opacity == 0,
+              child: Opacity(
+                opacity: opacity,
+                child: Transform.scale(
+                  scale: .73 + .27 * depth,
+                  transformHitTests: false,
+                  origin: const Offset(0, -labelHeight / 2),
+                  child: child,
+                ),
+              ),
+            ),
           );
         },
         child: Semantics(
@@ -481,33 +507,18 @@ class _CampaignPageState extends State<CampaignPage> {
                         ],
                       ),
                     ),
-                    DecoratedBox(
-                      decoration: BoxDecoration(
-                        color: paper,
-                        border: Border.all(
-                          color: const Color(0xFF4C3528),
-                          width: 1.4,
-                        ),
-                        borderRadius: BorderRadius.circular(10),
-                        boxShadow: const [
-                          BoxShadow(
-                            color: Color(0x604B3822),
-                            offset: Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 6,
-                          vertical: 3,
-                        ),
-                        child: SizedBox(
-                          height: labelHeight - 10,
-                          child: Center(
-                            widthFactor: 1,
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: Text(title, style: labelType),
+                    SizedBox(
+                      height: labelHeight,
+                      child: FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: BoardReadout(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            title,
+                            style: displayType(16).copyWith(
+                              height: 1.1,
+                              letterSpacing: 0,
+                              fontWeight: FontWeight.w600,
                             ),
                           ),
                         ),
@@ -537,7 +548,7 @@ class _CampaignPageState extends State<CampaignPage> {
     );
     return current
         ? CustomPaint(
-            painter: const _PlayRays(),
+            painter: const _CurrentStopRing(),
             child: Padding(padding: const EdgeInsets.all(10), child: pin),
           )
         : pin;
@@ -573,30 +584,27 @@ class _PathStars extends StatelessWidget {
   );
 }
 
-class _PlayRays extends CustomPainter {
-  const _PlayRays();
+class _CurrentStopRing extends CustomPainter {
+  const _CurrentStopRing();
 
   @override
   void paint(Canvas canvas, Size size) {
     final center = size.center(Offset.zero);
-    const radius = CampaignStyle.medallion / 2;
-    final paint = Paint()
-      ..color = const Color(0xFFF3BD4D)
+    final rim = Rect.fromCircle(
+      center: center,
+      radius: CampaignStyle.medallion / 2 + 3.2,
+    );
+    final ink = Paint()
+      ..color = const Color(0xBB98532F)
+      ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
-      ..strokeWidth = 2.4;
-    for (var i = 0; i < 7; i++) {
-      final angle = math.pi + i * math.pi / 6;
-      final ray = Offset(math.cos(angle), math.sin(angle));
-      canvas.drawLine(
-        center + ray * (radius + 4),
-        center + ray * (radius + 9),
-        paint,
-      );
-    }
+      ..strokeWidth = 1.3;
+    canvas.drawArc(rim, .27, 3.8, false, ink);
+    canvas.drawArc(rim.deflate(.6), 4.38, 1.72, false, ink);
   }
 
   @override
-  bool shouldRepaint(_PlayRays oldDelegate) => false;
+  bool shouldRepaint(_CurrentStopRing oldDelegate) => false;
 }
 
 const _pathHeaderSpacing = 12.0;
@@ -610,8 +618,12 @@ final _pathSubtitleStyle = displayType(21)
 const _mapHeaderGap = 12.0;
 const _trailFadeDepth = 34.0;
 
+double _mountainBand(double viewportHeight, double remaining) =>
+    math.min(48.0, viewportHeight * .075) *
+    (remaining / _trailFadeDepth).clamp(0.0, 1.0);
+
 class _IllustratedRoute {
-  _IllustratedRoute(Size viewport, int puzzleCount)
+  _IllustratedRoute(this.viewport, int puzzleCount)
     : width = math.min(viewport.width, CampaignStyle.maxWidth),
       phaseSpacing = math.min(
         CampaignStyle.phaseSpacing,
@@ -630,7 +642,7 @@ class _IllustratedRoute {
           CampaignStyle.upperMargin +
           phaseSpacing * (puzzleCount - 1),
     );
-    const landmarks = [.46, .65, .53];
+    const landmarks = [.46, .68, .45];
     stops = [
       for (var index = 0; index < puzzleCount; index++)
         Offset(
@@ -641,6 +653,23 @@ class _IllustratedRoute {
           height - lowerMargin - index * phaseSpacing,
         ),
     ];
+  }
+
+  final Size viewport;
+
+  double depthAt(double y, double visibleTop) =>
+      ((y - visibleTop) / (viewport.height - lowerMargin)).clamp(0.0, 1.0);
+
+  Offset project(Offset point, double visibleTop) {
+    final depth = depthAt(point.dy, visibleTop);
+    final rise = .13 * (viewport.height - lowerMargin) * depth * (1 - depth);
+    final band = _mountainBand(viewport.height, visibleTop);
+    final groundDepth =
+        ((point.dy - visibleTop - band) /
+                math.max(1.0, viewport.height - lowerMargin - band))
+            .clamp(0.0, 1.0);
+    final center = width * .50;
+    return Offset(center + (point.dx - center) * groundDepth, point.dy - rise);
   }
 
   final double width;
@@ -679,9 +708,23 @@ class _TrailPainter extends CustomPainter {
     final title = Offset(titleCenter - mapInset, -_mapHeaderGap - 12);
     final titleReveal = (1 - visibleTop / _trailFadeDepth).clamp(0.0, 1.0);
     final fadeTop =
-        visibleTop - titleReveal * (_mapHeaderGap + _trailFadeDepth + 24);
-    final points = [...route.stops, title];
-    double keepOnMap(double x) => x.clamp(route.width * .36, route.width * .86);
+        visibleTop +
+        _mountainBand(viewportHeight, visibleTop) -
+        titleReveal * (_mapHeaderGap + _trailFadeDepth + 24);
+    final first = route.stops.first;
+    final points = [
+      Offset(route.width * .075, first.dy + route.lowerMargin * .32),
+      for (final (i, stop) in route.stops.indexed) ...[
+        route.project(stop, visibleTop),
+        if (i + 1 < route.stops.length)
+          route.project(
+            Offset.lerp(stop, route.stops[i + 1], .48)! +
+                Offset(route.width * (i.isEven ? .095 : -.078), 0),
+            visibleTop,
+          ),
+      ],
+      Offset(title.dx, title.dy + 38),
+    ];
 
     canvas.save();
     canvas.clipRect(
@@ -691,23 +734,28 @@ class _TrailPainter extends CustomPainter {
     for (var i = 0; i < points.length - 1; i++) {
       final from = points[i];
       final to = points[i + 1];
-      if (to.dy > visibleBottom + 14) continue;
+      if (to.dy > visibleBottom + 22) continue;
       if (from.dy < fadeTop - 14) break;
-      final climb = from.dy - to.dy;
       final last = i == points.length - 2;
-      final swing =
-          math.min(route.width * .17, climb * .37) * (i.isEven ? 1 : -1);
+      final span = (to - from).distance / 3;
+      Offset handle(Offset direction) =>
+          direction * (span / math.max(1.0, direction.distance));
+      final incoming = i == 0 ? Offset(to.dx - from.dx, 0) : to - points[i - 1];
+      final outgoing = last ? const Offset(0, -1) : points[i + 2] - from;
+      final c1 = from + handle(incoming);
+      final c2 = to - handle(outgoing);
       final segment = Path()
         ..moveTo(from.dx, from.dy)
-        ..cubicTo(
-          keepOnMap(from.dx + swing),
-          from.dy - climb * .30,
-          last ? to.dx : keepOnMap(to.dx + swing),
-          to.dy + climb * .38,
-          to.dx,
-          to.dy,
-        );
-      _drawTrail(canvas, segment, cleared: i < unlocked, fadeTop: fadeTop);
+        ..cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, to.dx, to.dy);
+      if (last) segment.lineTo(title.dx, title.dy);
+      _drawTrail(
+        canvas,
+        segment,
+        cleared: i > 0 && i <= 2 * unlocked,
+        leadIn: i == 0,
+        fadeTop: fadeTop,
+        depthAt: (y) => route.depthAt(y, visibleTop),
+      );
     }
     canvas.restore();
   }
@@ -724,29 +772,75 @@ void _drawTrail(
   Canvas canvas,
   Path segment, {
   required bool cleared,
+  required bool leadIn,
   required double fadeTop,
+  required double Function(double) depthAt,
 }) {
-  Paint stroke(Color color, double width) => Paint()
-    ..shader = ui.Gradient.linear(
-      Offset(0, fadeTop),
-      Offset(0, fadeTop + _trailFadeDepth),
-      [color.withValues(alpha: 0), color],
-    )
+  Paint wash(Color color) => Paint()
+    ..shader = ui.Gradient.linear(Offset(0, fadeTop), Offset(0, fadeTop + 10), [
+      color.withValues(alpha: 0),
+      color,
+    ]);
+  final soil = wash(
+    cleared ? const Color(0xB5BE9668) : const Color(0xAADEC399),
+  );
+  final shoulder = wash(const Color(0x555F533D))
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round
-    ..strokeWidth = width;
-  canvas.drawPath(
-    segment.shift(const Offset(0, 2)),
-    stroke(const Color(0x684C3528), 24),
-  );
-  canvas.drawPath(segment, stroke(const Color(0xFFF6E5B5), 23));
-  final dash = stroke(cleared ? rust : const Color(0xFF4C3528), 2.4);
+    ..strokeWidth = 1.1;
+  final paleInk = wash(const Color(0xB4F9EACB))
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
+  final grain = wash(const Color(0xA48D734F))
+    ..style = PaintingStyle.stroke
+    ..strokeCap = StrokeCap.round;
   for (final metric in segment.computeMetrics()) {
-    for (var position = 0.0; position < metric.length; position += 14) {
-      canvas.drawPath(
-        metric.extractPath(position, math.min(position + 6, metric.length)),
-        dash,
-      );
+    final left = <Offset>[];
+    final right = <Offset>[];
+    final edgeMarks = Path();
+    final flecks = Path();
+    final wornGround = Path();
+    final count = (metric.length / 3.5).ceil();
+    for (var i = 0; i <= count; i++) {
+      final tangent = metric.getTangentForOffset(metric.length * i / count)!;
+      final p = tangent.position;
+      final normal = Offset(-tangent.vector.dy, tangent.vector.dx);
+      final depth = depthAt(p.dy);
+      final emergence = leadIn
+          ? (metric.length * i / count / 27).clamp(0.0, 1.0)
+          : 1.0;
+      final width = (.72 + 13 * depth * depth) * emergence;
+      final edge =
+          width *
+          (.07 * math.sin(p.dy * .18) +
+              .045 * math.sin(p.dx * .53 + p.dy * .31));
+      left.add(p - normal * (width + edge));
+      right.add(p + normal * (width - edge * .6));
+      if (i == 0) continue;
+      if (math.sin(p.dy * .12) + math.cos(p.dx * .21) > -.15) {
+        edgeMarks.moveTo(right[i - 1].dx, right[i - 1].dy);
+        edgeMarks.lineTo(right[i].dx, right[i].dy);
+      }
+      final past = Offset.lerp(left[i - 1], right[i - 1], .24)!;
+      final here = Offset.lerp(left[i], right[i], .24)!;
+      if (depth > .18 && math.sin(p.dy * .057 + p.dx * .034) > -.25) {
+        wornGround.moveTo(past.dx, past.dy);
+        wornGround.lineTo(here.dx, here.dy);
+      }
+      if (depth > .25 && i % 3 == 1) {
+        final side = math.sin(p.dy * .81 + p.dx * .27);
+        final start = p + normal * (width * side);
+        final end = start + tangent.vector * depth * (1.1 + side.abs() * 2.4);
+        flecks.moveTo(start.dx, start.dy);
+        flecks.lineTo(end.dx, end.dy);
+      }
     }
+    canvas.drawPath(
+      Path()..addPolygon([...left, ...right.reversed], true),
+      soil,
+    );
+    canvas.drawPath(edgeMarks, shoulder);
+    canvas.drawPath(wornGround, paleInk);
+    canvas.drawPath(flecks, grain);
   }
 }

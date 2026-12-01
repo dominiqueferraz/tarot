@@ -1,3 +1,6 @@
+import 'dart:math' as math;
+import 'dart:ui' show Tangent;
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -18,6 +21,8 @@ class IllustratedWorld extends StatelessWidget {
     required this.landscape,
     required this.child,
     this.alignment = Alignment.topCenter,
+    this.horizonInViewport,
+    this.horizonAnimation,
     super.key,
   });
 
@@ -25,21 +30,80 @@ class IllustratedWorld extends StatelessWidget {
   final Widget child;
   final Alignment alignment;
 
+  final double Function(Size)? horizonInViewport;
+  final Listenable? horizonAnimation;
+
   @override
-  Widget build(BuildContext context) => AnnotatedRegion<SystemUiOverlayStyle>(
-    value: SystemUiOverlayStyle.dark,
-    child: DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFF66988C),
-        image: DecorationImage(
-          image: AssetImage('assets/art/${landscape.asset}.webp'),
-          fit: BoxFit.cover,
-          alignment: alignment,
-        ),
-      ),
-      child: child,
-    ),
-  );
+  Widget build(BuildContext context) {
+    final location = 'assets/art/${landscape.asset}.webp';
+    final horizon = horizonInViewport;
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: horizon == null
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                color: const Color(0xFF66988C),
+                image: DecorationImage(
+                  image: AssetImage(location),
+                  fit: BoxFit.cover,
+                  alignment: alignment,
+                ),
+              ),
+              child: child,
+            )
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                ExcludeSemantics(
+                  child: Flow(
+                    delegate: _ValleyHorizon(horizon, horizonAnimation),
+                    children: [Image.asset(location, fit: BoxFit.fill)],
+                  ),
+                ),
+                child,
+              ],
+            ),
+    );
+  }
+}
+
+class _ValleyHorizon extends FlowDelegate {
+  const _ValleyHorizon(this.horizonInViewport, Listenable? animation)
+    : super(repaint: animation);
+
+  final double Function(Size) horizonInViewport;
+  static const imageSize = Size(941, 1672);
+  static const skyline = 451.0;
+
+  @override
+  BoxConstraints getConstraintsForChild(
+    int index,
+    BoxConstraints constraints,
+  ) => BoxConstraints.tight(imageSize);
+
+  @override
+  void paintChildren(FlowPaintingContext context) {
+    final size = context.size;
+    final horizon = horizonInViewport(size);
+    final scale = [
+      size.width / imageSize.width,
+      horizon / skyline,
+      (size.height - horizon) / (imageSize.height - skyline),
+    ].reduce(math.max);
+    final transform = Matrix4.identity()
+      ..translateByDouble(
+        (size.width - imageSize.width * scale) / 2,
+        horizon - skyline * scale,
+        0,
+        1,
+      )
+      ..scaleByDouble(scale, scale, 1, 1);
+    context.paintChild(0, transform: transform);
+  }
+
+  @override
+  bool shouldRepaint(_ValleyHorizon oldDelegate) =>
+      horizonInViewport != oldDelegate.horizonInViewport;
 }
 
 class FoolSprite extends StatelessWidget {
@@ -48,13 +112,16 @@ class FoolSprite extends StatelessWidget {
   final double width;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    Art.fool.path,
-    width: width,
-    height: width / Art.fool.rasterSize!.aspectRatio,
-    fit: BoxFit.contain,
-    filterQuality: FilterQuality.medium,
-    excludeFromSemantics: true,
+  Widget build(BuildContext context) => CustomPaint(
+    painter: const FoolFootingPainter(),
+    child: Image.asset(
+      Art.fool.path,
+      width: width,
+      height: width / Art.fool.rasterSize.aspectRatio,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
+    ),
   );
 }
 
@@ -202,47 +269,43 @@ class StoryPlaque extends StatelessWidget {
   }
 }
 
+void _dryInk(Canvas canvas, Path path, double weight, Color color) {
+  final pen = Paint()..strokeCap = StrokeCap.round;
+  for (final edge in path.computeMetrics()) {
+    for (var d = 0.0; d < edge.length; d += 2) {
+      final end = math.min(d + 2, edge.length);
+      final a = edge.getTangentForOffset(d)!;
+      final b = edge.getTangentForOffset(end)!;
+      Offset point(Tangent t, double distance) =>
+          t.position +
+          Offset(-t.vector.dy, t.vector.dx) *
+              (.29 * math.sin(distance * .37) + .19 * math.sin(distance * .83));
+      final density = .53 + .22 * math.sin(d * .23) + .21 * math.cos(d * .61);
+      pen
+        ..color = color.withValues(alpha: density)
+        ..strokeWidth = weight * (.68 + .43 * density);
+      canvas.drawLine(point(a, d), point(b, end), pen);
+    }
+  }
+}
+
 class _PlaquePainter extends CustomPainter {
   const _PlaquePainter();
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
+    final area = (Offset.zero & size).deflate(1.5);
     final path = Path()
-      ..moveTo(11, 2)
-      ..quadraticBezierTo(w / 2, -1, w - 11, 2)
-      ..quadraticBezierTo(w - 10, 10, w - 2, 12)
-      ..lineTo(w - 2, h - 13)
-      ..quadraticBezierTo(w - 10, h - 11, w - 11, h - 4)
-      ..quadraticBezierTo(w / 2, h + 1, 11, h - 4)
-      ..quadraticBezierTo(10, h - 11, 2, h - 13)
-      ..lineTo(2, 12)
-      ..quadraticBezierTo(10, 10, 11, 2)
-      ..close();
-    canvas.drawPath(
-      path.shift(const Offset(0, 3)),
-      Paint()..color = const Color(0xFF765137),
-    );
-    canvas.drawPath(path, Paint()..color = const Color(0xFFF7E8BD));
-    canvas.drawPath(
-      path,
+      ..addRRect(RRect.fromRectAndRadius(area, const Radius.circular(8)));
+    canvas.drawPath(path, Paint()..color = const Color(0xFFF5ECDC));
+    _dryInk(canvas, path, 1.65, ink);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(area.deflate(5), const Radius.circular(5)),
       Paint()
-        ..color = const Color(0xFF74543A)
         ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.5,
+        ..strokeWidth = .65
+        ..color = const Color(0xFFB2A798),
     );
-    canvas.save();
-    canvas.translate(4, 4);
-    canvas.scale((w - 8) / w, (h - 8) / h);
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = const Color(0xFFC8A879)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = .8,
-    );
-    canvas.restore();
   }
 
   @override
@@ -257,23 +320,13 @@ class StoryPaper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: const Color(0xFFFAF0D9),
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: const Color(0xFF736342)),
-      image: const DecorationImage(
-        image: AssetImage(AppAssets.paper),
-        repeat: ImageRepeat.repeat,
-        opacity: .045,
+    decoration: const BoxDecoration(
+      image: DecorationImage(
+        image: AssetImage('assets/art/board-tray.webp'),
+        scale: 2,
+        fit: BoxFit.fill,
+        centerSlice: Rect.fromLTRB(16, 16, 356, 474),
       ),
-      boxShadow: const [
-        BoxShadow(color: Color(0xFF625135), offset: Offset(0, 4)),
-        BoxShadow(
-          color: Color(0x46222C23),
-          offset: Offset(0, 7),
-          blurRadius: 9,
-        ),
-      ],
     ),
     child: Padding(padding: padding ?? EdgeInsets.zero, child: child),
   );
@@ -292,8 +345,8 @@ class StoryReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0xFFF3E6C7),
-      border: Border.all(color: const Color(0xFFC7A775)),
+      color: const Color(0xFFF3F0E5),
+      border: Border.all(color: rule, width: .8),
       borderRadius: BorderRadius.circular(9),
     ),
     child: Padding(padding: padding, child: child),
@@ -317,21 +370,28 @@ class BoardReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0xFFF9EED0),
-      border: Border.all(
-        color: urgent ? rust : const Color(0xFFC7A775),
-        width: 1.25,
-      ),
+      color: const Color(0xFFFAF7EF),
       borderRadius: BorderRadius.circular(height / 2),
-      boxShadow: const [
-        BoxShadow(color: Color(0x40755632), offset: Offset(0, 1.5)),
-      ],
     ),
-    child: SizedBox(
-      height: height,
-      child: Padding(
-        padding: padding,
-        child: Center(widthFactor: 1, child: child),
+    child: DecoratedBox(
+      position: DecorationPosition.foreground,
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: const AssetImage('assets/art/board-readout-ink.webp'),
+          colorFilter: urgent
+              ? const ColorFilter.mode(rust, BlendMode.srcIn)
+              : null,
+          scale: 2.5,
+          fit: BoxFit.fill,
+          centerSlice: const Rect.fromLTRB(15, 14, 33, 16),
+        ),
+      ),
+      child: SizedBox(
+        height: height,
+        child: Padding(
+          padding: padding,
+          child: Center(widthFactor: 1, child: child),
+        ),
       ),
     ),
   );
@@ -350,7 +410,7 @@ class StoryEmblem extends StatelessWidget {
       child: DecoratedBox(
         decoration: const BoxDecoration(
           shape: BoxShape.circle,
-          color: Color(0xFFE6B765),
+          color: Color(0xFFDBCA9F),
         ),
         child: Center(child: child),
       ),

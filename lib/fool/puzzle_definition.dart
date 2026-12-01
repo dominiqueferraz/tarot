@@ -23,6 +23,19 @@ enum BoardPower { fool, cane }
 enum RefillShape { square, diamond }
 
 enum PuzzleScene {
+  ferrymansFare,
+  quayAtDusk,
+  brokenJetty,
+  theCrossing,
+  ferryBell,
+  nightCord,
+  lampAndLine,
+  landingTable,
+  twoPans,
+  millBasins,
+  travellerBerth,
+  bankPath,
+  acrossTheChannel,
   ridge,
   quay,
   mill,
