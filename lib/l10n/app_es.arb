@@ -70,6 +70,8 @@
   "guideFoolPower": "Traza por El Loco para repartir cuatro bastones.",
   "guideCanePower": "Traza por un bastón. Los marcadores que cruza el barrido reciben los puntos de su palo.",
   "@@locale": "es",
+  "aboutDescription": "Une cartas del mismo palo y traza figuras para resolver rompecabezas inspirados en los arcanos mayores.",
+  "aboutVersion": "Versión {version}",
   "appTitle": "Tarot Squared",
   "foolChapter": "El Loco",
   "foolPrologueSubtitle": "Prólogo",

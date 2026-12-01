@@ -565,6 +565,40 @@ class _SettingsDialog extends StatelessWidget {
     if (context.mounted && chosen != null) onCardEditionSelected(chosen);
   }
 
+  void _showAbout(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final version = [
+      ?appBuildName,
+      if (appBuildNumber != null) '($appBuildNumber)',
+    ].join(' ');
+    showDialog<void>(
+      context: context,
+      builder: (context) => PaperDialog(
+        title: strings.appTitle,
+        content: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            Text(strings.aboutDescription),
+            if (version.isNotEmpty)
+              Text(strings.aboutVersion(version), style: labelType),
+          ],
+        ),
+        actions: [
+          DialogAction(
+            label: MaterialLocalizations.of(context).viewLicensesButtonLabel,
+            kind: DialogActionKind.secondary,
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: strings.appTitle,
+              applicationVersion: version,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _confirmReset(BuildContext context) async {
     final strings = AppLocalizations.of(context)!;
     var saving = false;
@@ -663,6 +697,17 @@ class _SettingsDialog extends StatelessWidget {
         ListTile(
           contentPadding: rowPadding,
           title: Text(
+            MaterialLocalizations.of(context)
+                .aboutListTileTitle(strings.appTitle),
+            style: boardValueType(18),
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded, color: washIndigo),
+          onTap: () => _showAbout(context),
+        ),
+        const Divider(height: 1, color: rule),
+        ListTile(
+          contentPadding: rowPadding,
+          title: Text(
             strings.resetLevels,
             style: boardValueType(17, color: rust),
           ),
@@ -721,7 +766,7 @@ class _SettingsDialog extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final animation = DefaultTabController.of(context).animation!;
-          final gameHeight = playLockedLevels == null ? 184.0 : 240.0;
+          final gameHeight = playLockedLevels == null ? 240.0 : 296.0;
           return AnimatedBuilder(
             animation: animation,
             child: TabBarView(children: [game, display]),

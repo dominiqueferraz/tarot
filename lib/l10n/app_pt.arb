@@ -70,6 +70,8 @@
   "guideFoolPower": "Trace pelo Louco para espalhar quatro cajados.",
   "guideCanePower": "Trace por um cajado. Os marcadores atingidos recebem os pontos do seu naipe.",
   "@@locale": "pt",
+  "aboutDescription": "Ligue cartas do mesmo naipe e trace formas para resolver quebra-cabeças inspirados nos Arcanos Maiores.",
+  "aboutVersion": "Versão {version}",
   "appTitle": "Tarot Squared",
   "foolChapter": "O Louco",
   "foolPrologueSubtitle": "Prólogo",

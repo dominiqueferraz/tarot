@@ -12,6 +12,7 @@ import 'package:material_ui/material_ui.dart'
         GlobalMaterialLocalizations,
         Icons,
         MaterialApp,
+        MaterialLocalizations,
         SwitchListTile;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
@@ -340,6 +341,52 @@ void main() {
     expect(CardEdition.fromId(null), isNull);
     expect(CardEdition.fromId('unknown'), isNull);
   });
+
+  for (final strings in [english, portuguese, spanish]) {
+    testWidgets('opens About and licenses in ${strings.localeName}', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 640);
+      tester.view.devicePixelRatio = 1;
+      tester.platformDispatcher.textScaleFactorTestValue = 1.5;
+      addTearDown(tester.view.reset);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          initialLanguage: strings.localeName,
+          catalog: catalog,
+          artwork: artwork,
+        ),
+      );
+      final settings = find.byTooltip(strings.settings);
+      final material = MaterialLocalizations.of(tester.element(settings));
+      await tester.tap(settings);
+      await tester.pumpAndSettle();
+      final about = find.text(material.aboutListTileTitle(strings.appTitle));
+      await tester.scrollUntilVisible(
+        about.hitTestable(),
+        100,
+        scrollable: find.descendant(
+          of: find.byType(ListView).first,
+          matching: find.byType(Scrollable),
+        ),
+      );
+      await tester.tap(about);
+      await tester.pumpAndSettle();
+      expect(find.text(strings.aboutDescription), findsOneWidget);
+      expect(
+        find.text(strings.aboutVersion('$appBuildName ($appBuildNumber)')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text(material.viewLicensesButtonLabel));
+      await tester.pumpAndSettle();
+      expect(find.text(material.licensesPageTitle), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text(strings.aboutDescription), findsOneWidget);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+  }
 
   testWidgets(
     'chooses Minimal before Home and switches to Scenic in Settings',
