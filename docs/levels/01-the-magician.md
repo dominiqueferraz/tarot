@@ -12,12 +12,12 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | A wide Cups rectangle catches two Sulfur clusters. The Coin diamond spends a shared lane to sweep the far side. |
 | 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Threes | Let Salt age while taking Sulfur, or reset both clocks with the Fool after a card clears an opening. |
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Pick the early Sulfur pair or use the Swords rectangle around the Two to collect several pieces. |
-| 031 · Masons’ Yard | Debut · cracked stone | Salt, Sulfur, Fours, stone | Fire a Four across two cells into the three-crack stone. Use the reopened lane to reach the remaining goals. |
-| 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Either remove a two-crack stone in a single close hit or aim a Four through the long lane to the four-crack sill. |
+| 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire a Four across two cells into the three-stud wall. Use the reopened lane to reach the remaining goals. |
+| 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Either remove a two-stud wall in a single close hit or aim a Four through the long lane to the four-stud sill. |
 | 033 · Engravers’ Arcade | Combination | Salt, Sulfur, Twos, Threes | Time a Coin rectangle around a Two to open the press and catch the Salt below it. |
 | 034 · Canal Locks | Reprise | Salt, Sulfur, Fours, stone | Choose the short channel with a card chain or arrange a straight shot past the pool. |
 | 035 · Municipal Press | Hard | Salt, Sulfur, Threes, stone | Spend the available card on the nearer stone or wait for the other lane to serve both element goals. |
-| 036 · Gasworks | Debut · explosive trace | Salt, Sulfur, Threes, stone | Turn from Salt through Sulfur and back to Salt. The downward spark takes both cracks off the stone below the bend. |
+| 036 · Gasworks | Debut · explosive trace | Salt, Sulfur, Threes, stone | Turn from Salt through Sulfur and back to Salt. The downward spark splits both studs on the wall below the bend. |
 | 037 · Switchback Street | Practice | Salt, Sulfur, Threes | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Use the line alongside the channel to reach the near stone, or fire a Three from across it. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Twos | Collect the Sulfur before the Cups rectangle or enclose it together with Salt and the Two. |
@@ -30,12 +30,12 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then lead a pip into a ball. Later balls can extend an element trace or help fill a blank for the Two goal. |
 | 047 · Metro Entrance | Practice | Salt, Sulfur, Twos | Enter a ball from Sulfur to collect it, or enter from a pip to extend a trace toward a blank and make a Two. |
 | 048 · Two Doors | Combination | Salt, Sulfur, Fours, stone | Use one bank’s wildcard to finish the mixed trace, or remove the opposite stone with the long cross. |
-| 049 · Compositors’ Gallery | Super Hard | Salt, Sulfur, Twos, Threes, stone | Choose the wildcard’s entry piece while the Sulfur is still on the board, or break the stone with the nearby card. |
+| 049 · Compositors’ Gallery | Super Hard | Salt, Sulfur, Twos, Threes, both walls | The Three at B4 can break the wall at C3 immediately. Plan a second hit at E5, or catch both walls in a card chain. |
 | 050 · The Sign Painter | Encounter | Salt, Sulfur, Fours, stone | Break open the tray and gather Salt and Sulfur to light the Archive sign. Fire a Four down the long lane or use a wildcard to carry a mixed trace. |
 
 ### Supply and reprises
 
-Four suits, blank cards and Twos through Fours remain in the supply throughout. Salt and Sulfur enter fresh. Stones open with visible cracks and keep their positions until removed. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
+Four suits, blank cards and Twos through Fours remain in the supply throughout. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
 
 The independent practice stretch begins at 041. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece without the printshop guide. Record the level and what the player tried before proposing another practice board.
 
@@ -69,8 +69,10 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 | 046 | 14 / 14 / 16 | 27 | 2 Sulfur | 392 / 389 |
 | 047 | 12 / 13 / 15 | 25 | 2 Salt | 388 / 381 |
 | 048 | 11 / 11 / 12 | 26 | 11 Salt | 374 / 365 |
-| 049 | 8 / 8 / 9 | 12 | 3 Salt | 124 / 126 |
+| 049 | 7 / 7 / 9 | 12 | 1 wall | 119 / 119 |
 | 050 | 10 / 10 / 11 | 19 | 1 Salt | 243 / 235 |
+
+In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move twelve. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 

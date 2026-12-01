@@ -78,6 +78,25 @@ void main() {
     }
   });
 
+  test('the remaining wall at E5 keeps Compositors’ Gallery open', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '049');
+    final deal = ElementDeal(puzzle);
+    expect(deal.level.goals[ElementTile.stone], 2);
+    for (final stroke in magicianReplays['049']!['loss']!.split(';')) {
+      final path = stroke.split(' ').map(deal.size.parseCell).toList();
+      expect(deal.play(path), isTrue, reason: stroke);
+    }
+    expect(deal.wallStrengthAt(deal.size.parseCell('C3')), 0);
+    expect(deal.wallStrengthAt(deal.size.parseCell('E5')), 2);
+    expect(deal.progress[ElementTile.stone], 1);
+    for (final goal in deal.level.goals.entries) {
+      if (goal.key == ElementTile.stone) continue;
+      expect(deal.progress[goal.key], greaterThanOrEqualTo(goal.value));
+    }
+    expect(deal.remaining, 0);
+    expect(deal.won, isFalse);
+  });
+
   test('the first Transmute and the returning Magician have winning uses', () {
     final awardFirings = <(int, int)>{};
     for (final id in ['046', '047', '048', '049', '050']) {

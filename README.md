@@ -6,7 +6,7 @@ The Dart package name is `tarot_squared`. The iOS bundle ID and Android applicat
 
 Play opens a 50-level campaign playtest. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The first board asks for two suits. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce water, blank cards that hold traced pips, numbered card powers, diamonds and crystallising Salt. The first ten clears award journey fragments. At 021 the Fool joins the board. Tap him to return every element to its base state. [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
 
-The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, cracked stones, mixed-element traces and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
+The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, mixed-element traces and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
 
 Five hearts show your lives on the campaign path and phase previews. Broken hearts mark spent lives. Running out of moves costs one life. When you leave an unfinished deal, you can keep playing or confirm that you want to spend a life and return to the path. Each spent life returns 20 minutes later, even while the app is closed. The timer below the hearts shows when the next life returns. At zero lives, you can browse the campaign while you wait to play or retry.
 
@@ -14,7 +14,7 @@ The paper texture, suit shapes and ridge use the opening playtest artwork from t
 
 ## Author a puzzle
 
-Edit the [element catalog](assets/puzzles/elements.json). Each level has a fixed board, scene, text key, goal quantities, move budget, par and deterministic supply seed. Board strings use W, C, S and O for suit pips, a period for water, an underscore for a blank, a for fresh Salt, u for fresh Sulfur, F for the Fool and M for the Magician. In the goals map, 2, 3 and 4 count activations of that rank across suits. A stone occupies one cell and uses a # followed by its initial crack count. The opening and the guided routes use the same board coordinates as the saved touch replays. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
+Edit the [element catalog](assets/puzzles/elements.json). Each level has a fixed board, scene, text key, goal quantities, move budget, par and deterministic supply seed. Board strings use W, C, S and O for suit pips, a period for water, an underscore for a blank, a for fresh Salt, u for fresh Sulfur, F for the Fool and M for the Magician. In the goals map, 2, 3 and 4 count activations of that rank across suits. A stone occupies one cell and uses a # followed by the number of pips needed to crumble it. The opening and the guided routes use the same board coordinates as the saved touch replays. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 
 ### Earlier catalogs
 

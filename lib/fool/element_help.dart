@@ -9,13 +9,15 @@ class _HelpMove {
           if (deal.board[cell] == ElementTile.wild)
             cell: deal.inheritedTile(stroke.path, cell),
       },
-      beforeCracks = {
-        for (final cell in deal.level.stones.keys) cell: deal.cracksAt(cell),
+      beforeStrength = {
+        for (final cell in deal.level.stones.keys)
+          cell: deal.wallStrengthAt(cell),
       } {
     deal.play(stroke.path);
     after = List.of(deal.board);
-    afterCracks = {
-      for (final cell in deal.level.stones.keys) cell: deal.cracksAt(cell),
+    afterStrength = {
+      for (final cell in deal.level.stones.keys)
+        cell: deal.wallStrengthAt(cell),
     };
     falls = Map.of(deal.fallRows);
   }
@@ -24,8 +26,8 @@ class _HelpMove {
   final List<ElementTile> before;
   final Map<int, ElementTile> wildcardShapes;
   late final List<ElementTile> after;
-  late final Map<int, int> falls, afterCracks;
-  final Map<int, int> beforeCracks;
+  late final Map<int, int> falls, afterStrength;
+  final Map<int, int> beforeStrength;
 
   static final _catalogs = Expando<Map<HelpMechanic?, _HelpMove>>();
   static Map<HelpMechanic?, _HelpMove> examples(PuzzleCatalog catalog) =>
@@ -140,9 +142,9 @@ class _ElementDemo extends StatelessWidget {
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
     final board = landed ? move.after : refill?.board ?? move.before;
-    final cracks = landed
-        ? move.afterCracks
-        : refill?.cracks ?? move.beforeCracks;
+    final wallStrength = landed
+        ? move.afterStrength
+        : refill?.wallStrength ?? move.beforeStrength;
     final clear = wave?.disappearing ?? action.cells;
     final targets = wave?.footprint ?? action.cells;
     final origin = wave?.origin;
@@ -225,17 +227,27 @@ class _ElementDemo extends StatelessWidget {
                                                 (1 - fall)),
                                 ),
                                 child: Opacity(
-                                  opacity: !landed && clear.contains(i)
+                                  opacity:
+                                      board[i] != ElementTile.stone &&
+                                          !landed &&
+                                          clear.contains(i)
                                       ? 1 - phase
                                       : 1,
                                   child: board[i] == ElementTile.stone
                                       ? CustomPaint(
                                           painter: _StoneWall.at(
                                             artwork,
-                                            cracks[i] ?? 1,
                                             board,
                                             i,
                                             grid.columns,
+                                            strength: move
+                                                .puzzle
+                                                .elements!
+                                                .stones[i]!,
+                                            remaining: wallStrength[i]!,
+                                            action: landed ? null : action,
+                                            wave: index,
+                                            phase: phase,
                                           ),
                                         )
                                       : Padding(
@@ -249,7 +261,6 @@ class _ElementDemo extends StatelessWidget {
                                                       board[i]
                                                 : board[i],
                                             artwork,
-                                            cracks: cracks[i] ?? 1,
                                           ),
                                         ),
                                 ),

@@ -34,7 +34,7 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 | Level | First appearance |
 |---|---|
 | 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
-| 031 | Cracked stone. Hit it with the pips of a numbered card. |
+| 031 | Stone walls. Hit a wall with the pips of a numbered card. |
 | 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 

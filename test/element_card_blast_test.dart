@@ -12,7 +12,7 @@ void main() {
   final catalog = jsonDecode(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ) as Map<String, dynamic>;
-  PuzzleDefinition fixture({int? wallCracks}) => PuzzleCatalog.parse(
+  PuzzleDefinition fixture({int? wallStrength}) => PuzzleCatalog.parse(
     jsonEncode({
       'version': 3,
       'rules': catalog['rules'],
@@ -28,7 +28,7 @@ void main() {
             'WWWWWW..',
             'WWWWWWWW',
             'WWWWWWWW',
-            wallCracks == null ? 'WWWWWWWW' : 'W#${wallCracks}WWWWWW',
+            wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
             'WWWW.WWW',
             'WWWWWWWW',
             '..WWWWWW',
@@ -196,7 +196,7 @@ void main() {
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
       final deal = tile == ElementTile.stone
-          ? ElementDeal(fixture(wallCracks: 2))
+          ? ElementDeal(fixture(wallStrength: 2))
           : ElementDeal(puzzle);
       final origin = at('C4'), target = at('B4');
       deal.board[origin] = ElementTile.sword2;
@@ -221,15 +221,15 @@ void main() {
       } else if (tile == ElementTile.wild) {
         expect(deal.progress, {ElementTile.wand: 3});
       } else if (tile == ElementTile.stone) {
-        expect(deal.cracksAt(target), 0);
+        expect(deal.wallStrengthAt(target), 0);
         expect(deal.board[target], isNot(ElementTile.stone));
         expect(deal.progress[ElementTile.stone], 1);
       }
     });
   }
 
-  test('a Two leaves one crack in a three-crack wall', () {
-    final deal = ElementDeal(fixture(wallCracks: 3));
+  test('a Two reduces wall strength from three to one', () {
+    final deal = ElementDeal(fixture(wallStrength: 3));
     final origin = at('C4'), wall = at('B4');
     deal.board[origin] = ElementTile.sword2;
     final shot = deal.inspect([origin])!.resolutions.single;
@@ -238,7 +238,7 @@ void main() {
     expect(shot.disappearing, isNot(contains(wall)));
     expect(deal.play([origin]), isTrue);
     expect(deal.board[wall], ElementTile.stone);
-    expect(deal.cracksAt(wall), 1);
+    expect(deal.wallStrengthAt(wall), 1);
     expect(deal.progress[ElementTile.stone], isNull);
   });
 }

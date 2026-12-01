@@ -118,8 +118,10 @@ class _ElementMark extends CustomPainter {
 
 class _StoneWall extends CustomPainter {
   const _StoneWall(
-    this.artwork,
-    this.cracks, {
+    this.artwork, {
+    required this.strength,
+    required this.remaining,
+    this.crumble = 0,
     this.mirror = false,
     this.joinsAbove = false,
     this.joinsBelow = false,
@@ -127,14 +129,40 @@ class _StoneWall extends CustomPainter {
 
   factory _StoneWall.at(
     Artwork artwork,
-    int cracks,
     List<ElementTile> board,
     int cell,
-    int columns,
-  ) {
+    int columns, {
+    required int strength,
+    required int remaining,
+    ElementStroke? action,
+    required int wave,
+    required double phase,
+  }) {
+    var intact = remaining;
+    var crumble = 0.0;
+    if (phase > 0 && action != null && action.resolutions.isNotEmpty) {
+      final resolution = action.resolutions[wave];
+      if (resolution.targets.contains(cell)) {
+        final next = wave + 1 < action.resolutions.length
+            ? action.resolutions[wave + 1].refillBefore!.wallStrength[cell] ?? 0
+            : math.max(0, remaining - action.stoneDamage);
+        final damage = remaining - next;
+        final impact = const Interval(.14, .46).transform(phase);
+        intact -= (damage * impact).ceil();
+        if (next == 0) {
+          crumble = const Interval(
+            .65,
+            .98,
+            curve: Curves.easeIn,
+          ).transform(phase);
+        }
+      }
+    }
     return _StoneWall(
       artwork,
-      cracks,
+      strength: strength,
+      remaining: intact,
+      crumble: crumble,
       mirror: (cell % columns).isOdd,
       joinsAbove: cell >= columns && board[cell - columns] == ElementTile.stone,
       joinsBelow:
@@ -144,11 +172,63 @@ class _StoneWall extends CustomPainter {
   }
 
   final Artwork artwork;
-  final int cracks;
+  final int strength, remaining;
+  final double crumble;
   final bool mirror, joinsAbove, joinsBelow;
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (crumble >= 1) return;
+    if (crumble == 0) {
+      _paintWall(canvas, size);
+      return;
+    }
+    final recorder = ui.PictureRecorder();
+    _paintWall(Canvas(recorder), const Size.square(100));
+    final wall = recorder.endRecording();
+    const edges = [
+      Offset(0, 0),
+      Offset(54, 0),
+      Offset(100, 0),
+      Offset(100, 64),
+      Offset(100, 100),
+      Offset(37, 100),
+      Offset(0, 100),
+      Offset(0, 39),
+    ];
+    const joint = Offset(48, 53);
+    canvas.save();
+    canvas.scale(size.width / 100, size.height / 100);
+    const bounds = Rect.fromLTWH(0, 0, 100, 100);
+    canvas.clipRect(bounds);
+    canvas.saveLayer(
+      bounds,
+      Paint()..color = Colors.white.withValues(alpha: 1 - crumble),
+    );
+    for (var i = 0; i < edges.length; i += 2) {
+      final corner = edges[i];
+      final shard = Path()
+        ..addPolygon([
+          joint,
+          edges[(i + edges.length - 1) % edges.length],
+          corner,
+          edges[i + 1],
+        ], true);
+      canvas.save();
+      canvas.translate(
+        (corner.dx - joint.dx) * .46 * crumble,
+        (18 + corner.dy * .34) * crumble,
+      );
+      canvas.clipPath(shard);
+      canvas.drawPicture(wall);
+      canvas.restore();
+    }
+    canvas.restore();
+    canvas.restore();
+    wall.dispose();
+  }
+
+  void _paintWall(Canvas canvas, Size size) {
     const face = Rect.fromLTWH(0, 0, 100, 100);
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
@@ -228,10 +308,16 @@ class _StoneWall extends CustomPainter {
     }
     canvas.restore();
 
-    final rows = (cracks / 3).ceil();
-    var left = cracks;
+    final rows = (strength / 3).ceil();
+    var left = strength;
+    var mark = 0;
     final lip = Paint()..color = const Color(0xFFFFEED2);
     final cut = Paint()..color = const Color(0xFF302820);
+    final stud = Paint()..color = const Color(0xFFFFF2D7);
+    final rim = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.8
+      ..color = const Color(0xFF806F57);
     for (var row = 0; row < rows; row++) {
       final count = (left / (rows - row)).ceil();
       left -= count;
@@ -244,6 +330,14 @@ class _StoneWall extends CustomPainter {
         canvas.save();
         canvas.translate(x, y + (column.isOdd ? 2 : 0));
         canvas.scale(handedness, 1);
+        if (mark++ >= strength - remaining) {
+          final center = Offset(0, h * .49);
+          final radius = math.min(8.7, h * .32);
+          canvas.drawCircle(center, radius, stud);
+          canvas.drawCircle(center, radius, rim);
+          canvas.restore();
+          continue;
+        }
         final fracture = Path()
           ..moveTo(3, 0)
           ..lineTo(-5, h * .23)
@@ -273,7 +367,9 @@ class _StoneWall extends CustomPainter {
   @override
   bool shouldRepaint(_StoneWall old) =>
       artwork != old.artwork ||
-      cracks != old.cracks ||
+      strength != old.strength ||
+      remaining != old.remaining ||
+      crumble != old.crumble ||
       mirror != old.mirror ||
       joinsAbove != old.joinsAbove ||
       joinsBelow != old.joinsBelow;

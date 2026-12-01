@@ -139,7 +139,7 @@ void main() {
     );
     final before = strings.labelWithDetail(
       deal.size.cellLabel(stone),
-      strings.elementStoneCracks(deal.cracksAt(stone)),
+      strings.elementStoneRemaining(deal.wallStrengthAt(stone)),
     );
     expect(label(before), findsOneWidget);
     final pointer = await trace(tester, deal, path);

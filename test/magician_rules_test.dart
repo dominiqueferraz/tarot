@@ -172,13 +172,13 @@ void main() {
     final corners = ['A2', 'D2', 'D3', 'A3', 'A2'].map(at).toList();
     expect(d.inspect(corners), isNull);
     expect(d.play([at('C2')]), true);
-    expect(d.cracksAt(rock), 3);
+    expect(d.wallStrengthAt(rock), 3);
     expect(d.board[rock], ElementTile.stone);
     expect(d.progress[ElementTile.stone], isNull);
     d.board[at('C3')] = ElementTile.wand3;
     expect(d.gains(d.inspect([at('C3')])!), greaterThan(0));
     expect(d.play([at('C3')]), true);
-    expect(d.cracksAt(rock), 0);
+    expect(d.wallStrengthAt(rock), 0);
     expect(d.board[rock], isNot(ElementTile.stone));
     expect(d.progress[ElementTile.stone], 1);
     for (final cell in corners) {
@@ -203,7 +203,7 @@ void main() {
       ]);
       expect(a.sparkHits, {at('B2'): at('B3')});
       expect(d.play(path), true);
-      expect(d.cracksAt(at('B3')), 1);
+      expect(d.wallStrengthAt(at('B3')), 1);
       expect(d.progress[ElementTile.sulfur], 1);
       expect(d.progress[ElementTile.salt], 2);
     },

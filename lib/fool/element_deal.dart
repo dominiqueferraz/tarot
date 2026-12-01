@@ -18,7 +18,7 @@ enum ElementMove {
 typedef ElementRefill = ({
   List<ElementTile> board,
   Map<int, int> falls,
-  Map<int, int> cracks,
+  Map<int, int> wallStrength,
   List<int> armed,
   Map<ElementTile, int> progress,
 });
@@ -69,7 +69,7 @@ class ElementDeal {
   ElementDeal(this.puzzle)
     : level = puzzle.elements!,
       board = [...puzzle.elements!.opening],
-      _cracks = Map.of(puzzle.elements!.stones),
+      _wallStrength = Map.of(puzzle.elements!.stones),
       _seed = puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
@@ -83,8 +83,8 @@ class ElementDeal {
     4,
     (board.length - puzzle.masked.length + 13) ~/ 14,
   );
-  final Map<int, int> _cracks;
-  int cracksAt(int cell) => _cracks[cell] ?? 0;
+  final Map<int, int> _wallStrength;
+  int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
   int _seed;
   Set<int> _lastCorners = const {};
   late final _columnArrivals = List.filled(size.columns, 0);
@@ -156,8 +156,8 @@ class ElementDeal {
   }
 
   bool _blocked(ElementOutline shape) =>
-      _cracks.isNotEmpty &&
-      _cracks.keys.any(
+      _wallStrength.isNotEmpty &&
+      _wallStrength.keys.any(
         (cell) => shape.area.contains(cell) && !shape.inside.contains(cell),
       );
 
@@ -501,7 +501,7 @@ class ElementDeal {
         disappearing: {
           for (final cell in clear)
             if (active.board[cell] == ElementTile.stone
-                ? active.cracksAt(cell) <= damage
+                ? active.wallStrengthAt(cell) <= damage
                 : active.board[cell].hits == 1)
               cell,
           ...expire,
@@ -548,7 +548,7 @@ class ElementDeal {
       refill = (
         board: List.of(active.board),
         falls: Map.of(active.fallRows),
-        cracks: Map.of(active._cracks),
+        wallStrength: Map.of(active._wallStrength),
         armed: List.of(pending),
         progress: Map.of(active.progress),
       );
@@ -558,9 +558,9 @@ class ElementDeal {
 
   void _copySupplyAndBoard(ElementDeal other) {
     board.setAll(0, other.board);
-    _cracks
+    _wallStrength
       ..clear()
-      ..addAll(other._cracks);
+      ..addAll(other._wallStrength);
     _seed = other._seed;
     arrivals = other.arrivals;
     _columnArrivals.setAll(0, other._columnArrivals);
@@ -755,12 +755,12 @@ class ElementDeal {
         continue;
       }
       if (tile == ElementTile.stone) {
-        final remaining = _cracks[i]! - stoneDamage;
+        final remaining = _wallStrength[i]! - stoneDamage;
         if (remaining > 0) {
-          _cracks[i] = remaining;
+          _wallStrength[i] = remaining;
           continue;
         }
-        _cracks.remove(i);
+        _wallStrength.remove(i);
       }
       if (tile.grain && tile.hits > 1) {
         board[i] = tile.hits == 3 ? ElementTile.chipped : ElementTile.fractured;
@@ -773,7 +773,7 @@ class ElementDeal {
       }
     }
     if (reset || transmute && !held.contains(path.first)) holes.add(path.first);
-    held.addAll(_cracks.keys);
+    held.addAll(_wallStrength.keys);
     formedAt = null;
     if (kind == ElementMove.make) {
       final end = path.last;
@@ -947,7 +947,7 @@ class ElementDeal {
       final t = (tail?.state.board ?? board)[cell];
       if (t.grain && t.hits > 1) continue;
       if (t == ElementTile.stone &&
-          (tail?.state ?? this).cracksAt(cell) > action.stoneDamage) {
+          (tail?.state ?? this).wallStrengthAt(cell) > action.stoneDamage) {
         continue;
       }
       final key = t == ElementTile.wild && tail == null

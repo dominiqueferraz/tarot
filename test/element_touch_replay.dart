@@ -577,7 +577,13 @@ Future<void> replayElementChapter(
             final burnouts = index == stroke.resolutions.length - 1
                 ? stroke.burnouts
                 : const <int>{};
-            final fading = resolution.disappearing.difference(burnouts);
+            final board = resolution.refillBefore?.board ?? deal.board;
+            final crumbling = resolution.disappearing
+                .where((cell) => board[cell] == ElementTile.stone)
+                .toSet();
+            final fading = resolution.disappearing
+                .difference(burnouts)
+                .difference(crumbling);
             final fadeKeys = {
               for (final cell in fading)
                 Key('evaporate-${puzzle.size.cellLabel(cell)}'),
@@ -624,6 +630,12 @@ Future<void> replayElementChapter(
             for (final i in burnouts) {
               expect(
                 find.byKey(Key('sulfur-flame-${puzzle.size.cellLabel(i)}')),
+                findsOneWidget,
+              );
+            }
+            for (final i in crumbling) {
+              expect(
+                find.byKey(Key('stone-wall-${puzzle.size.cellLabel(i)}')),
                 findsOneWidget,
               );
             }

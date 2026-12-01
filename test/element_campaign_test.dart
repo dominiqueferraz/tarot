@@ -514,7 +514,7 @@ void main() {
         }
         if (deal.level.maxRank < 2) continue;
         for (var i = 0; i < deal.board.length; i++) {
-          if (!puzzle.masked.contains(i) && deal.cracksAt(i) == 0) {
+          if (!puzzle.masked.contains(i) && deal.wallStrengthAt(i) == 0) {
             deal.board[i] = ElementTile.wand;
           }
         }
@@ -543,7 +543,7 @@ void main() {
                 o.diamond == diamond &&
                 o.inside.isNotEmpty &&
                 o.area.every(
-                  (i) => o.inside.contains(i) || deal.cracksAt(i) == 0,
+                  (i) => o.inside.contains(i) || deal.wallStrengthAt(i) == 0,
                 ) &&
                 o.inside.any((i) => deal.board[i].pip),
           );
@@ -931,7 +931,7 @@ void main() {
       }
       d.progress.clear();
       for (var i = 0; i < d.board.length; i++) {
-        if (!puzzle.masked.contains(i) && d.cracksAt(i) == 0) {
+        if (!puzzle.masked.contains(i) && d.wallStrengthAt(i) == 0) {
           d.board[i] = ElementTile.wand;
         }
       }

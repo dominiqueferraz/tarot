@@ -674,13 +674,13 @@ class PuzzleDefinition {
         for (final (x, match) in token.allMatches(row).indexed) {
           final value = match[0]!;
           if (!value.startsWith('#')) continue;
-          final cracks = int.tryParse(value.substring(1));
-          if (cracks == null || cracks <= 0) {
+          final strength = int.tryParse(value.substring(1));
+          if (strength == null || strength <= 0) {
             throw const FormatException(
-              'A stone needs a positive crack count.',
+              'A wall needs a positive starting strength.',
             );
           }
-          stones[size.cellAt(x, y)!] = cracks;
+          stones[size.cellAt(x, y)!] = strength;
         }
       }
       final level = ElementLevel(data, size, tiles, Map.unmodifiable(stones));

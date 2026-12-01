@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -786,8 +787,7 @@ class _ElementPageState extends State<ElementPage>
     final resolution = action.resolutions[_wave];
     final refill = resolution.refillBefore;
     final tile = (refill?.board ?? deal.board)[cell];
-    final cracks = refill?.cracks[cell] ?? deal.cracksAt(cell);
-    final glyph = ElementGlyph(tile, widget.artwork, cracks: cracks);
+    final glyph = ElementGlyph(tile, widget.artwork);
     final phase = evaporation;
     if (_falling) {
       final drop = refill!.falls[cell] ?? 0;
@@ -957,29 +957,30 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
-  Widget _wallCell(int cell, List<ElementTile> tiles, int cracks) {
-    final wall = CustomPaint(
+  Widget _wallCell(int cell, List<ElementTile> tiles, int remaining) {
+    final action = firing;
+    Widget wall(double phase) => CustomPaint(
       key: ValueKey('stone-wall-${deal.size.cellLabel(cell)}'),
       painter: _StoneWall.at(
         widget.artwork,
-        cracks,
         tiles,
         cell,
         deal.size.columns,
+        strength: deal.level.stones[cell]!,
+        remaining: remaining,
+        action: _falling ? null : action,
+        wave: _wave,
+        phase: phase,
       ),
     );
-    final action = firing;
     if (action == null ||
         _falling ||
-        !action.resolutions[_wave].disappearing.contains(cell)) {
-      return wall;
+        !action.resolutions[_wave].targets.contains(cell)) {
+      return wall(0);
     }
-    return FadeTransition(
-      key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
-      opacity: ReverseAnimation(
-        evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
-      ),
-      child: wall,
+    return AnimatedBuilder(
+      animation: evaporation,
+      builder: (_, _) => wall(evaporation.value),
     );
   }
 
@@ -1028,7 +1029,8 @@ class _ElementPageState extends State<ElementPage>
         : path.lastOrNull;
     Offset center(int i) =>
         Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
-    int cracksAt(int i) => currentRefill?.cracks[i] ?? deal.cracksAt(i);
+    int wallStrengthAt(int i) =>
+        currentRefill?.wallStrength[i] ?? deal.wallStrengthAt(i);
     ElementTile shapeAt(int i) =>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
     String cellName(int i) {
@@ -1040,7 +1042,7 @@ class _ElementPageState extends State<ElementPage>
       }
       if (arrowEnds.contains(i)) return s.elementDestination;
       if (tiles[i] == ElementTile.stone) {
-        return s.elementStoneCracks(cracksAt(i));
+        return s.elementStoneRemaining(wallStrengthAt(i));
       }
       final shape = shapeAt(i);
       if (tiles[i] == ElementTile.wild && shape != ElementTile.wild) {
@@ -1155,7 +1157,7 @@ class _ElementPageState extends State<ElementPage>
                             : null,
                       ),
                       child: tiles[i] == ElementTile.stone
-                          ? _wallCell(i, tiles, cracksAt(i))
+                          ? _wallCell(i, tiles, wallStrengthAt(i))
                           : Padding(
                               padding: EdgeInsets.all(pitch * .10),
                               child: firing != null
@@ -1243,8 +1245,7 @@ class _ElementPageState extends State<ElementPage>
 }
 
 class ElementGlyph extends StatelessWidget {
-  const ElementGlyph(this.tile, this.artwork, {this.cracks = 1, super.key});
-  final int cracks;
+  const ElementGlyph(this.tile, this.artwork, {super.key});
   final ElementTile tile;
   final Artwork artwork;
   @override
@@ -1257,7 +1258,9 @@ class ElementGlyph extends StatelessWidget {
     }
     if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile == ElementTile.stone) {
-      return CustomPaint(painter: _StoneWall(artwork, cracks));
+      return CustomPaint(
+        painter: _StoneWall(artwork, strength: 1, remaining: 1),
+      );
     }
     if (tile.isSulfur || tile == ElementTile.wild) {
       return CustomPaint(painter: _ElementMark(tile));

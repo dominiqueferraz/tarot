@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
@@ -7,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -14,58 +14,62 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show openPhase;
+import 'board_ui_harness.dart';
 
-Future<void> checkPaintedWall(CustomPainter painter, int cracks) async {
-  const pitch = 36;
+const pitch = 36;
+typedef WallMarks = ({
+  List<Offset> intact,
+  List<Offset> broken,
+  int transparent,
+});
+
+Future<WallMarks> readMarks(CustomPainter painter) async {
   final recorder = ui.PictureRecorder();
   painter.paint(Canvas(recorder), const Size.square(36));
   final picture = recorder.endRecording();
   final image = picture.toImageSync(pitch, pitch);
-  final pixels = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
+  final data = (await image.toByteData(format: ui.ImageByteFormat.rawRgba))!;
   image.dispose();
   picture.dispose();
 
-  for (var y = 0; y < pitch; y++) {
-    for (var x = 0; x < pitch; x++) {
-      expect(
-        pixels.getUint8((y * pitch + x) * 4 + 3),
-        255,
-        reason: 'Transparent masonry at ($x, $y) with $cracks cracks',
-      );
-    }
-  }
-  final dark = <int>{};
+  final pale = <int>{}, dark = <int>{};
+  var transparent = 0;
   for (var i = 0; i < pitch * pitch; i++) {
-    final rgba = pixels.getUint32(i * 4, Endian.big);
-    if (rgba >> 24 < 120 &&
-        ((rgba >> 16) & 255) < 115 &&
-        ((rgba >> 8) & 255) < 110) {
-      dark.add(i);
-    }
+    final offset = i * 4;
+    final r = data.getUint8(offset), g = data.getUint8(offset + 1);
+    if (data.getUint8(offset + 3) < 255) transparent++;
+    if (r >= 250 && g >= 241) pale.add(i);
+    if (r < 115 && g < 108) dark.add(i);
   }
-  var fissures = 0;
-  while (dark.isNotEmpty) {
-    final component = [dark.first];
-    dark.remove(component.first);
-    for (var n = 0; n < component.length; n++) {
-      final x = component[n] % pitch, y = component[n] ~/ pitch;
-      for (var dy = -1; dy <= 1; dy++) {
-        for (var dx = -1; dx <= 1; dx++) {
-          final nx = x + dx, ny = y + dy;
-          if (nx < 0 || nx >= pitch || ny < 0 || ny >= pitch) continue;
-          final neighbour = ny * pitch + nx;
-          if (dark.remove(neighbour)) component.add(neighbour);
+
+  List<Offset> centers(Set<int> pixels) {
+    final marks = <Offset>[];
+    while (pixels.isNotEmpty) {
+      final connected = [pixels.first];
+      pixels.remove(connected.first);
+      var sum = Offset.zero;
+      for (var n = 0; n < connected.length; n++) {
+        final x = connected[n] % pitch, y = connected[n] ~/ pitch;
+        sum += Offset(x.toDouble(), y.toDouble());
+        for (var dy = -1; dy <= 1; dy++) {
+          for (var dx = -1; dx <= 1; dx++) {
+            final nx = x + dx, ny = y + dy;
+            if (nx < 0 || nx >= pitch || ny < 0 || ny >= pitch) continue;
+            final neighbour = ny * pitch + nx;
+            if (pixels.remove(neighbour)) connected.add(neighbour);
+          }
         }
       }
+      if (connected.length >= 3) marks.add(sum / connected.length.toDouble());
     }
-    expect(
-      component.where((i) => pixels.getUint8(4 * i) < 90).length,
-      greaterThanOrEqualTo(4),
-      reason: 'Each fissure has a continuous dark core at phone size',
-    );
-    fissures++;
+    return marks;
   }
-  expect(fissures, cracks);
+
+  return (
+    intact: centers(pale),
+    broken: centers(dark),
+    transparent: transparent,
+  );
 }
 
 void main() {
@@ -81,72 +85,181 @@ void main() {
       (p) => p['id'] == '031',
     );
     final rows = data['board'] as List;
-    rows[2] = rows[2].toString().replaceFirst('S#3', '#1#6');
+    rows[0] = '#1#2#3#4#5#6.';
+    rows[2] = 'W#1#6#2SWW';
+    rows[3] = 'WSSWuuW';
+    data['openingValues']['B4'] = 3;
+    data['lesson'].add('B4');
+    data['goals']['#'] = 2;
+    data['goals']['3'] = 1;
     catalog = PuzzleCatalog.parse(jsonEncode(source));
   });
-  testWidgets(
-    'one through six cracks remain individually visible on an opaque wall',
-    (tester) async {
-      for (var cracks = 1; cracks <= 6; cracks++) {
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Center(
-              child: SizedBox.square(
-                dimension: 36,
-                child: ElementGlyph(ElementTile.stone, artwork, cracks: cracks),
-              ),
-            ),
-          ),
+
+  Future<ElementDeal> open(
+    WidgetTester tester,
+    String id,
+    CardEdition edition, {
+    bool fast = false,
+  }) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(320, 640);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: artwork,
+        unlockedPuzzle: id,
+        initialLanguage: 'en',
+        initialFastMode: fast,
+        initialCardEdition: edition,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, id);
+    return ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
+  }
+
+  Finder wall(String label) => find.byKey(Key('stone-wall-$label'));
+  void expectRemaining(WidgetTester tester, int value) {
+    final count = find.byKey(const Key('goal-remaining-#'));
+    expect(tester.widget<Text>(count).data, '$value');
+  }
+
+  void expectRefilled(WidgetTester tester, ElementDeal deal, String label) {
+    final tile = deal.board[deal.size.parseCell(label)];
+    expect(tile, isNot(anyOf(ElementTile.stone, ElementTile.water)));
+    expect(wall(label), findsNothing);
+    final words = lookupAppLocalizations(const Locale('en'));
+    final name = words.labelWithDetail(label, elementName(words, tile));
+    final cell = find.byWidgetPredicate(
+      (widget) =>
+          widget is Semantics &&
+          widget.properties.label == name &&
+          widget.properties.button == true &&
+          widget.properties.onTap != null,
+    );
+    expect(cell, findsOneWidget);
+    expect(
+      find.descendant(of: cell, matching: find.byType(ElementGlyph)),
+      findsOneWidget,
+    );
+  }
+
+  Future<WallMarks> marks(WidgetTester tester, String label) async {
+    final painter = tester.widget<CustomPaint>(wall(label)).painter!;
+    return (await tester.runAsync(() => readMarks(painter)))!;
+  }
+
+  Future<void> gesture(WidgetTester tester, ElementDeal deal) async {
+    final bounds = tester.getRect(find.byKey(const Key('element-board')));
+    final step = bounds.width / deal.size.columns;
+    Offset at(int cell) =>
+        bounds.topLeft +
+        Offset(
+          (deal.size.columnOf(cell) + .5) * step,
+          (deal.size.rowOf(cell) + .5) * step,
         );
-        final painter = tester
-            .widget<CustomPaint>(find.byType(CustomPaint))
-            .painter!;
-        await tester.runAsync(() => checkPaintedWall(painter, cracks));
-      }
-    },
-  );
+    final route = deal.lesson!;
+    final pointer = await tester.startGesture(at(route.first));
+    for (final cell in route.skip(1)) {
+      await pointer.moveTo(at(cell));
+    }
+    await pointer.up();
+    await tester.pump();
+    expect(deal.play(route), isTrue);
+  }
+
   for (final edition in CardEdition.values) {
     testWidgets(
-      'adjacent masonry reaches cell edges and retains damage in ${edition.name}',
+      'walls split, crumble and refill as the count drops in ${edition.name}',
       (tester) async {
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            catalog: catalog,
-            artwork: artwork,
-            unlockedPuzzle: '031',
-            initialLanguage: 'en',
-            initialCardEdition: edition,
-          ),
-        );
-        await tester.pumpAndSettle();
-        await openPhase(tester, '031');
-        final board = tester.getRect(find.byKey(const Key('element-board')));
-        final puzzle = catalog.puzzles.singleWhere((p) => p.id == '031');
-        final pitch = board.width / puzzle.size.columns;
-        final first = find.byKey(const Key('stone-wall-B3'));
-        final next = find.byKey(const Key('stone-wall-C3'));
-        final bounds = tester.getRect(next);
-        expect(bounds.width, closeTo(pitch, .001));
-        expect(bounds.height, closeTo(pitch, .001));
-        expect(tester.getRect(first).right, closeTo(bounds.left, .001));
+        final fast = edition == CardEdition.minimal;
+        final deal = await open(tester, '031', edition, fast: fast);
+        final face = tester.getRect(wall('C3'));
+        expect(face.left, closeTo(tester.getRect(wall('B3')).right, .001));
+        final step =
+            tester.getSize(find.byKey(const Key('element-board'))).width /
+            deal.size.columns;
+        expect(face.width, closeTo(step, .001));
+        expect(face.height, closeTo(step, .001));
+        for (final (i, label) in ['A1', 'B1', 'C1', 'D1', 'E1', 'F1'].indexed) {
+          final state = await marks(tester, label);
+          expect(state.intact, hasLength(i + 1));
+          expect(state.broken, isEmpty);
+          expect(state.transparent, 0);
+        }
+        final start = await marks(tester, 'C3');
+        expect(start.intact, hasLength(6));
         final words = lookupAppLocalizations(const Locale('en'));
-        Finder cracks(int n) => find.bySemanticsLabel(
-          words.labelWithDetail('C3', words.elementStoneCracks(n)),
+        expect(
+          find.bySemanticsLabel(
+            words.labelWithDetail('C3', words.elementStoneRemaining(6)),
+          ),
+          findsOneWidget,
         );
-        expect(cracks(6), findsOneWidget);
-        await tester.runAsync(
-          () => checkPaintedWall(tester.widget<CustomPaint>(next).painter!, 6),
-        );
-        await tester.tapAt(board.topLeft + Offset(4.5 * pitch, 2.5 * pitch));
+        expectRemaining(tester, 2);
+        await gesture(tester, deal);
+        await tester.pump(Duration(milliseconds: fast ? 125 : 250));
+        final during = await marks(tester, 'D3');
+        expect(during.intact, isEmpty);
+        expect(during.broken, hasLength(2));
+        expect(during.transparent, 0);
+        await tester.pump(Duration(milliseconds: fast ? 73 : 145));
+        expect((await marks(tester, 'D3')).transparent, greaterThan(0));
         await tester.pumpAndSettle();
-        expect(cracks(2), findsOneWidget);
-        await tester.runAsync(
-          () => checkPaintedWall(tester.widget<CustomPaint>(next).painter!, 2),
+        final after = await marks(tester, 'C3');
+        expect(after.intact, hasLength(2));
+        expect(after.broken, hasLength(4));
+        expect(after.transparent, 0);
+        for (final stud in after.intact) {
+          expect(start.intact, contains(stud));
+        }
+        for (final fracture in after.broken) {
+          expect(
+            start.intact.any((stud) => (stud - fracture).distance < 3),
+            isTrue,
+          );
+        }
+        expect(
+          find.bySemanticsLabel(
+            words.labelWithDetail('C3', words.elementStoneRemaining(2)),
+          ),
+          findsOneWidget,
         );
-        expect(tester.getRect(next), bounds);
-        expect(tester.getRect(first).right, closeTo(bounds.left, .001));
+        expectRefilled(tester, deal, 'D3');
+        expectRemaining(tester, 1);
+        expect(tester.getRect(wall('C3')), face);
+        await gesture(tester, deal);
+        await tester.pump(Duration(milliseconds: fast ? 125 : 250));
+        final finalHit = await marks(tester, 'C3');
+        expect(finalHit.broken, hasLength(6));
+        expect(finalHit.transparent, 0);
+        await tester.pumpAndSettle();
+        expectRefilled(tester, deal, 'C3');
+        expectRemaining(tester, 0);
+        BoardUiHarness.verifyElements(
+          tester,
+          deal,
+          label: '031 ${edition.name} walls cleared',
+        );
       },
     );
   }
+
+  testWidgets('sulfur lines fracture both studs before the wall crumbles', (
+    tester,
+  ) async {
+    final deal = await open(tester, '036', CardEdition.scenic);
+    await gesture(tester, deal);
+    await tester.pump(const Duration(milliseconds: 250));
+    final impact = await marks(tester, 'C5');
+    expect(impact.intact, isEmpty);
+    expect(impact.broken, hasLength(2));
+    expect(impact.transparent, 0);
+    await tester.pump(const Duration(milliseconds: 145));
+    expect((await marks(tester, 'C5')).transparent, greaterThan(0));
+    await tester.pumpAndSettle();
+    expectRefilled(tester, deal, 'C5');
+    expectRemaining(tester, 0);
+  });
 }
