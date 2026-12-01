@@ -154,6 +154,126 @@ Future<void> _pumpToAnimationFrame(
   fail('Missing animation frame: $description');
 }
 
+Future<void> checkFourRefill(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+  Future<void> Function(String)? captureFrame,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '030');
+  final deal = ElementDeal(puzzle);
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: CardEdition.scenic,
+      unlockedPuzzle: puzzle.id,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, puzzle.id);
+
+  final s = lookupAppLocalizations(const Locale('en'));
+  final bounds = tester.getRect(find.byKey(const Key('element-board')));
+  final size = deal.size;
+  final pitch = bounds.width / size.columns;
+  Offset center(int cell) =>
+      bounds.topLeft +
+      Offset(
+        (size.columnOf(cell) + .5) * pitch,
+        (size.rowOf(cell) + .5) * pitch,
+      );
+  List<int> cells(String route) =>
+      route.split(' ').map(size.parseCell).toList();
+  Future<TestGesture> trace(List<int> path) async {
+    final drag = await tester.startGesture(center(path.first));
+    for (final cell in path.skip(1)) {
+      await drag.moveTo(center(cell));
+    }
+    return drag;
+  }
+
+  for (final route in ['B2 D2 D5 B5 B2', 'C1 C2', 'E4 E3']) {
+    final path = cells(route);
+    await (await trace(path)).up();
+    expect(deal.play(path), isTrue, reason: route);
+    await tester.pumpAndSettle();
+  }
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final path = cells('F3 E3 D3 C3 C2');
+  final stroke = deal.inspect(path)!;
+  expect(stroke.kind, ElementMove.make);
+  expect(stroke.burnouts, {size.parseCell('B5')});
+  final drag = await trace(path);
+  await tester.pump();
+  final arrow = find.byKey(const Key('card-arrow-C2'));
+  expect(arrow, findsOneWidget);
+
+  await drag.up();
+  await tester.pump();
+  final flame = find.byKey(const Key('sulfur-flame-B5'));
+  final burst = find.byKey(const Key('numbered-card-burst'));
+  for (final elapsed in [0, 120, 120]) {
+    await tester.pump(Duration(milliseconds: elapsed));
+    expect(flame, findsOneWidget);
+    expect(burst, findsNothing, reason: 'A card fill has no closed outline');
+    expect(arrow, findsNothing);
+    for (final cell in path) {
+      expect(
+        find.byKey(ValueKey('evaporate-${size.cellLabel(cell)}')),
+        findsNothing,
+        reason: 'Only the Sulfur burns before refill',
+      );
+    }
+  }
+  await captureFrame?.call('030-four-burnout');
+
+  expect(deal.play(path), isTrue);
+  final landing = size.parseCell('C3');
+  expect(deal.formedAt, landing);
+  expect(deal.fallRows[landing], 1);
+  final tile = deal.board[landing];
+  expect(tile.rank, 4);
+  final destination = find.byWidgetPredicate(
+    (w) =>
+        w is Semantics &&
+        w.properties.label == s.labelWithDetail('C3', elementName(s, tile)),
+  );
+  final card = find.descendant(
+    of: destination,
+    matching: find.byType(ElementGlyph),
+  );
+  final start = center(path.last), end = center(landing);
+  await _pumpToAnimationFrame(tester, () {
+    if (card.evaluate().length != 1) return false;
+    final y = tester.getCenter(card).dy;
+    return y > start.dy + .1 && y < end.dy - .1;
+  }, 'formed Four falling from C2 to C3');
+  expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
+  expect(flame, findsNothing);
+  expect(burst, findsNothing);
+  await captureFrame?.call('030-four-falling');
+
+  await tester.pumpAndSettle();
+  expect(tester.getCenter(card).dy, closeTo(end.dy, .1));
+  expect(tester.widget<ElementGlyph>(card).tile, tile);
+  expect(burst, findsNothing);
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+  BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+  await captureFrame?.call('030-four-settled');
+}
+
 Future<void> replayElementChapter(
   WidgetTester tester,
   CardEdition edition, {

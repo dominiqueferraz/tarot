@@ -838,6 +838,7 @@ class _ElementPageState extends State<ElementPage>
         builder: (_, _) => CustomPaint(painter: _SulfurFlame(phase.value)),
       );
     }
+    if (action.kind == ElementMove.make) return glyph;
     if (_wave == 0 &&
         action.kind == ElementMove.transmute &&
         resolution.targets.contains(cell) &&
@@ -1005,6 +1006,15 @@ class _ElementPageState extends State<ElementPage>
         guided?.kind == ElementMove.diamond && !guided!.cascades;
     final shot = firing?.resolutions[_wave];
     final origin = shot?.origin;
+    final burst = switch (firing?.kind) {
+      ElementMove.rectangle ||
+      ElementMove.diamond ||
+      ElementMove.tap => 'numbered-card-burst',
+      ElementMove.renew => 'fool-reset-burst',
+      ElementMove.spark => 'sulfur-sparks',
+      ElementMove.transmute => 'magician-drop',
+      ElementMove.trace || ElementMove.make || null => null,
+    };
     final tapPreview = displayed?.kind == ElementMove.tap
         ? displayed!.resolutions.first.footprint
         : null;
@@ -1194,17 +1204,11 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
-              if (firing case final action?
-                  when !_falling && action.kind != ElementMove.trace)
+              if (firing case final action? when !_falling && burst != null)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
-                      key: Key(switch (action.kind) {
-                        ElementMove.renew => 'fool-reset-burst',
-                        ElementMove.spark => 'sulfur-sparks',
-                        ElementMove.transmute => 'magician-drop',
-                        _ => 'numbered-card-burst',
-                      }),
+                      key: Key(burst),
                       painter: _CardBurst(
                         action,
                         _wave,

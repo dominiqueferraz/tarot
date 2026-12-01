@@ -32,7 +32,9 @@ void main() {
       await output.writeAsBytes(await binding.takeScreenshot(name));
     } else {
       final inMotion =
-          name.endsWith('-evaporating') || name.endsWith('-falling');
+          name.endsWith('-evaporating') ||
+          name.endsWith('-burnout') ||
+          name.endsWith('-falling');
       if (!inMotion) await gestureFrame.pumpAndSettle();
       var boundary = gestureFrame.renderObject(
         name.endsWith('-complete')
@@ -74,6 +76,15 @@ void main() {
   testWidgets(
     'Fast Mode saves the setting and speeds up a Salt trace',
     checkFastMode,
+  );
+  testWidgets(
+    'forming a Four during Sulfur burnout uses a normal refill',
+    (tester) => checkFourRefill(
+      tester,
+      captureFrame: capture
+          ? (name) => captureOpening(name, gestureFrame: tester)
+          : null,
+    ),
   );
   testWidgets('plays the four Magician introductions by touch', (tester) async {
     final catalog = PuzzleCatalog.parse(

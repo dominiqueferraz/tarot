@@ -32,6 +32,10 @@ void main() {
     'Fast Mode saves the setting and speeds up a Salt trace',
     (tester) => checkFastMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
+  testWidgets(
+    'forming a Four during Sulfur burnout uses a normal refill',
+    (tester) => checkFourRefill(tester, loadedArt: art, loadedCatalog: catalog),
+  );
   testWidgets('each revealed mechanic has a navigable board demonstration', (
     tester,
   ) async {

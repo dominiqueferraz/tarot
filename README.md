@@ -55,6 +55,8 @@ The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` 
 
 For the Fool and Magician playtest, run `bin/test test/element_campaign_test.dart` to generate the 50-level difficulty report at `build/element-difficulty.md`. Run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for both iPhone editions. The Android device command omits the flavor.
 
+The element UI tests replay the Four made during Sulfur burnout on level 030 and check the refill before and after the card lands. The device replay can capture the burnout, fall and settled board with `--dart-define=CAPTURE_TAROT_UI=true`.
+
 For the archived campaign on iOS, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json --flavor 'Tarot Squared' -d <device-id>` to replay all 25 levels in each theme and check retry, language and card acquisition. On Android, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json -d <device-id>`.
 
 ## Archive for iOS

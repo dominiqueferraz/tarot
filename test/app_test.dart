@@ -189,12 +189,13 @@ void main() {
     String? link,
     int moves = 25,
     List<String>? ranks,
+    int rankLimit = 4,
     bool diamonds = false,
   }) {
     final source = jsonDecode(catalogSource) as Map<String, dynamic>
       ..remove('diamondFrom')
       ..remove('mixedSquaresFrom');
-    if (ranks != null) source['rankLimit'] = 4;
+    if (ranks != null) source['rankLimit'] = rankLimit;
     if (diamonds) source['diamondFrom'] = id;
     source['puzzles'] = [
       {
@@ -2053,6 +2054,53 @@ void main() {
           ?.replaceFirst('\n', '/'),
       english.targetProgress(0, 20),
     );
+  });
+
+  testWidgets('ranking up to a Five uses the ordinary board fall', (
+    tester,
+  ) async {
+    final ranked = fixture(
+      ['CSOCW', 'WW.LC', 'CSOCW'],
+      [
+        {'cell': 'D2', 'suit': 'W', 'quota': 20, 'label': 'quayLamp'},
+      ],
+      ranks: ['11111', '14001', '11111'],
+      rankLimit: 5,
+    );
+    final puzzle = ranked.puzzles.single;
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: ranked,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final grid = find.byKey(const Key('fool-grid'));
+    final board = tester.getRect(grid);
+    final pitch = board.width / puzzle.size.columns;
+    await tester.tapAt(board.topLeft + Offset(pitch * .5, pitch * 1.5));
+    await tester.pump();
+    await tester.tapAt(board.topLeft + Offset(pitch * 1.5, pitch * 1.5));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 200));
+
+    final tableau = tableauOn(tester, grid);
+    final turn = tableau.turn!;
+    final landing = puzzle.size.parseCell('B2');
+    expect(
+      tableau.turnProgress,
+      inExclusiveRange(BoardMotion.releaseFraction(false), 1),
+    );
+    expect(tableau.path, isEmpty);
+    expect(turn.stroke.isShape, isFalse);
+    expect(turn.stroke.hasCaneMotion, isFalse);
+    expect(turn.stroke.merge, (cell: landing, value: 5));
+    expect(turn.falls.any((fall) => fall.fromRow < fall.toRow), isTrue);
+
+    await tester.pumpAndSettle();
+    expect(tableauOn(tester, grid).values[landing], 5);
   });
 
   testWidgets('a ranked jump stays visible across a water gap', (tester) async {
