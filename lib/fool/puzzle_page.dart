@@ -1364,34 +1364,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     ].reduce(strings.labelWithDetail);
   }
 
-  String _lossProgress(AppLocalizations strings) {
-    final nameTargets = _puzzle.targets.length > 1;
-    return _puzzle.targets.entries
-        .where((entry) => _deal.progressAt(entry.key) < entry.value.quota)
-        .map((entry) {
-          final progress = entry.value.isExact || entry.value.switchesSuit
-              ? markerRequestLabel(
-                  strings,
-                  entry.value,
-                  progress: _deal.progressAt(entry.key),
-                )
-              : strings.targetProgress(
-                  _deal.progressAt(entry.key),
-                  entry.value.quota,
-                );
-          return nameTargets
-              ? strings.namedTargetProgress(
-                  targetName(strings, entry.value.label),
-                  progress,
-                )
-              : progress;
-        })
-        .join('\n');
-  }
-
   Widget _winResult(AppLocalizations strings) => Column(
     mainAxisSize: MainAxisSize.min,
-    spacing: 10,
+    spacing: 13,
     children: [
       if (widget.fragmentReward case final reward?)
         Semantics(
@@ -1429,23 +1404,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             ),
           ),
         ),
-      Semantics(
-        label: strings.starRating(_deal.stars),
-        excludeSemantics: true,
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            for (var i = 0; i < 3; i++)
-              Icon(
-                i < _deal.stars
-                    ? Icons.star_rounded
-                    : Icons.star_border_rounded,
-                color: i < _deal.stars ? rust : rule,
-                size: 27,
-              ),
-          ],
-        ),
-      ),
+      ResultStars(_deal.stars),
     ],
   );
 
@@ -1475,23 +1434,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   ),
             content: _deal.won
                 ? _winResult(strings)
-                : Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 8,
-                    children: [
-                      StoryReadout(
-                        child: Text(
-                          _lossProgress(strings),
-                          style: boardValueType(25),
-                          textAlign: TextAlign.center,
-                        ),
-                      ),
-                      LifeStatus(
-                        lives: widget.lives,
-                        showDepletedLabel: true,
-                        inDialog: true,
-                      ),
-                    ],
+                : LifeStatus(
+                    lives: widget.lives,
+                    showDepletedLabel: true,
+                    inDialog: true,
                   ),
             actions: [
               if (_deal.won)

@@ -114,9 +114,21 @@ class DialogCloseButton extends StatelessWidget {
       onPressed: close,
       style: IconButton.styleFrom(
         minimumSize: const Size.square(48),
+        padding: EdgeInsets.zero,
         foregroundColor: washIndigo,
+        disabledForegroundColor: rule,
       ),
-      icon: const Icon(Icons.close),
+      icon: DecoratedBox(
+        decoration: BoxDecoration(
+          color: ricePaper,
+          shape: BoxShape.circle,
+          border: Border.all(color: enabled ? washIndigo : rule, width: 1.3),
+        ),
+        child: const SizedBox.square(
+          dimension: 34,
+          child: Center(child: Icon(Icons.close, size: 20)),
+        ),
+      ),
     );
   }
 }
@@ -195,37 +207,6 @@ class DialogPanel extends StatelessWidget {
         ),
       ),
     ),
-  );
-}
-
-class PaperTabs extends StatelessWidget {
-  const PaperTabs({
-    required this.tabs,
-    this.scrollable = false,
-    this.onTap,
-    super.key,
-  });
-  final List<Widget> tabs;
-  final bool scrollable;
-  final ValueChanged<int>? onTap;
-
-  @override
-  Widget build(BuildContext context) => TabBar(
-    isScrollable: scrollable,
-    tabAlignment: scrollable ? TabAlignment.start : TabAlignment.fill,
-    labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-    labelStyle: boardValueType(16),
-    labelColor: washIndigo,
-    unselectedLabelColor: mutedInk,
-    dividerColor: rule,
-    dividerHeight: .7,
-    indicatorSize: TabBarIndicatorSize.tab,
-    indicator: const BoxDecoration(
-      color: celadonWash,
-      border: Border(bottom: BorderSide(color: washIndigo, width: 2)),
-    ),
-    onTap: onTap,
-    tabs: tabs,
   );
 }
 

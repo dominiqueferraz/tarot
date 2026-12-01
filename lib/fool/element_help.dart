@@ -1,0 +1,276 @@
+part of 'element_page.dart';
+
+class _HelpMove {
+  _HelpMove(ElementDeal deal, this.stroke)
+    : puzzle = deal.puzzle,
+      before = List.of(deal.board) {
+    deal.play(stroke.path);
+    after = List.of(deal.board);
+    falls = Map.of(deal.fallRows);
+  }
+  final PuzzleDefinition puzzle;
+  final ElementStroke stroke;
+  final List<ElementTile> before;
+  late final List<ElementTile> after;
+  late final Map<int, int> falls;
+
+  static final _catalogs = Expando<Map<HelpMechanic?, _HelpMove>>();
+  static Map<HelpMechanic?, _HelpMove> examples(PuzzleCatalog catalog) =>
+      _catalogs[catalog] ??= _read(catalog);
+
+  static Map<HelpMechanic?, _HelpMove> _read(PuzzleCatalog catalog) {
+    final examples = <HelpMechanic?, _HelpMove>{};
+    for (final puzzle in catalog.puzzles.where(
+      (p) => p.elements != null && p.elements!.guide.isNotEmpty,
+    )) {
+      final deal = ElementDeal(puzzle);
+      for (final route in deal.level.guide) {
+        final action = deal.inspect(route);
+        if (action == null || deal.finished) break;
+        final tile = deal.board[route.first];
+        final topics = <HelpMechanic?>{
+          if (action.kind == ElementMove.trace && tile.pip) null,
+          if (action.kind == ElementMove.rectangle) HelpMechanic.elementShapes,
+          if (action.kind == ElementMove.rectangle &&
+              puzzle.masked.any(
+                (i) => puzzle.isWaterGap(i) && deal.size.coversCell(route, i),
+              ))
+            HelpMechanic.elementWater,
+          if (action.kind == ElementMove.make) HelpMechanic.elementBlank,
+          if (action.kind == ElementMove.tap)
+            switch (tile.rank) {
+              2 => HelpMechanic.elementTwo,
+              3 => HelpMechanic.elementThree,
+              _ => HelpMechanic.elementFour,
+            },
+          if (action.cascades) HelpMechanic.elementCascade,
+          if (action.kind == ElementMove.diamond) HelpMechanic.elementDiamond,
+          if (action.kind == ElementMove.trace &&
+              tile.grain &&
+              route.any((i) => deal.board[i].hits > 1))
+            HelpMechanic.elementSalt,
+          if (action.kind == ElementMove.rectangle && tile.grain)
+            HelpMechanic.elementSaltShapes,
+          if (action.kind == ElementMove.renew) HelpMechanic.elementFool,
+        };
+        final move = _HelpMove(deal, action);
+        for (final topic in topics) {
+          examples.putIfAbsent(topic, () => move);
+        }
+      }
+    }
+    return examples;
+  }
+
+  late final window = _window();
+  math.Rectangle<int> _window() {
+    final grid = puzzle.size;
+    final cells = {
+      ...stroke.path,
+      ...stroke.cells,
+      for (final wave in stroke.resolutions) ...{?wave.origin, ...wave.targets},
+    };
+    final xs = cells.map(grid.columnOf), ys = cells.map(grid.rowOf);
+    final left = math.max(0, xs.reduce(math.min) - 1),
+        top = math.max(0, ys.reduce(math.min) - 1);
+    final right = math.min(grid.columns, xs.reduce(math.max) + 2),
+        bottom = math.min(grid.rows, ys.reduce(math.max) + 2);
+    return math.Rectangle(left, top, right - left, bottom - top);
+  }
+}
+
+class _ElementDemo extends StatelessWidget {
+  const _ElementDemo(this.move, this.artwork);
+  final _HelpMove move;
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) {
+    final time = LessonMotion.of(context);
+    final grid = move.puzzle.size;
+    final window = move.window;
+    final action = move.stroke;
+    final waves = action.resolutions;
+    final gesture = ((time - .07) / .37).clamp(0.0, 1.0);
+    final effects = ((time - .46) / .39).clamp(0.0, 1.0);
+    final beat = effects * math.max(1, waves.length);
+    final index = waves.isEmpty ? 0 : math.min(beat.floor(), waves.length - 1);
+    final wave = waves.isEmpty ? null : waves[index];
+    final phase = (beat - index).clamp(0.0, 1.0);
+    final landed = time >= .85;
+    final board = landed
+        ? move.after
+        : wave?.refillBefore?.board ?? move.before;
+    final clear = wave?.disappearing ?? action.cells;
+    final targets = wave?.targets ?? action.cells;
+    final origin = wave?.origin;
+    final path = action.path;
+    final scale = MediaQuery.textScalerOf(context).scale(1);
+    return ExcludeSemantics(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final pitch = math.min(
+            50.0,
+            math.min(
+              constraints.maxWidth / window.width,
+              (scale > 1.5 ? 150.0 : 190.0) / window.height,
+            ),
+          );
+          Offset at(int i) => Offset(
+            (grid.columnOf(i) - window.left + .5) * pitch,
+            (grid.rowOf(i) - window.top + .5) * pitch,
+          );
+          final route = path.map(at).toList();
+          final travelled = gesture * (route.length - 1);
+          final last = travelled.floor();
+          final tip = Offset.lerp(
+            route[last],
+            route[math.min(last + 1, route.length - 1)],
+            travelled - last,
+          )!;
+          final lines = [...route.take(last + 1), tip];
+          final settle = ((time - .85) / .14).clamp(0.0, 1.0);
+          return Center(
+            child: ClipRect(
+              child: SizedBox(
+                width: window.width * pitch,
+                height: window.height * pitch,
+                child: Stack(
+                  clipBehavior: Clip.hardEdge,
+                  children: [
+                    Positioned(
+                      left: -window.left * pitch,
+                      top: -window.top * pitch,
+                      width: grid.columns * pitch,
+                      height: grid.rows * pitch,
+                      child: CustomPaint(
+                        painter: BoardFootprintPainter(
+                          puzzle: move.puzzle,
+                          artwork: artwork,
+                          devicePixelRatio: MediaQuery.devicePixelRatioOf(
+                            context,
+                          ),
+                        ),
+                      ),
+                    ),
+                    for (var y = window.top; y < window.bottom; y++)
+                      for (var x = window.left; x < window.right; x++)
+                        if (grid.cellAt(x, y) case final i?)
+                          Positioned(
+                            left: (x - window.left) * pitch,
+                            top: (y - window.top) * pitch,
+                            width: pitch,
+                            height: pitch,
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color:
+                                    !landed &&
+                                        effects > 0 &&
+                                        targets.contains(i)
+                                    ? traceCopper.withValues(
+                                        alpha: .24 * (1 - phase),
+                                      )
+                                    : Colors.transparent,
+                              ),
+                              child: Transform.translate(
+                                offset: Offset(
+                                  0,
+                                  -pitch *
+                                      (landed
+                                          ? (move.falls[i] ?? 0) * (1 - settle)
+                                          : (wave?.refillBefore?.falls[i] ??
+                                                    0) *
+                                                (1 -
+                                                    (phase / .25).clamp(
+                                                      0.0,
+                                                      1.0,
+                                                    ))),
+                                ),
+                                child: Opacity(
+                                  opacity: !landed && clear.contains(i)
+                                      ? 1 - phase
+                                      : 1,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(pitch * .11),
+                                    child: ElementGlyph(board[i], artwork),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                    if (!landed)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _HelpGesture(
+                            lines,
+                            tip,
+                            time < .54,
+                            origin == null ? null : at(origin),
+                            [for (final i in targets) at(i)],
+                            phase,
+                            pitch,
+                            artwork,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _HelpGesture extends CustomPainter {
+  _HelpGesture(
+    this.line,
+    this.tip,
+    this.tracing,
+    this.origin,
+    this.targets,
+    this.phase,
+    this.pitch,
+    this.artwork,
+  );
+  final List<Offset> line, targets;
+  final Offset tip;
+  final bool tracing;
+  final Offset? origin;
+  final double phase, pitch;
+  final Artwork artwork;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final brush = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = pitch * .065
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..color = traceCopper;
+    if (tracing) {
+      canvas.drawPath(Path()..addPolygon(line, false), brush);
+      canvas.drawCircle(tip, pitch * .25, brush);
+      artwork.paint(
+        canvas,
+        Art.hand,
+        origin: tip + Offset(1, pitch * .09),
+        scale: pitch / 95,
+      );
+    }
+    if (origin case final from?) {
+      brush.color = traceCopper.withValues(alpha: .8 * (1 - phase));
+      for (final to in targets) {
+        canvas.drawLine(
+          from,
+          Offset.lerp(from, to, (phase * 2).clamp(0.0, 1.0))!,
+          brush,
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HelpGesture old) => true;
+}

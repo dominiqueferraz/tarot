@@ -12,7 +12,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'app_test.dart' show openPhase;
+import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
 
@@ -146,7 +146,9 @@ Future<void> replayElementChapter(
     if (puzzle.id == '017') {
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
+      await selectHelpLesson(tester, s, s.elementWater);
       expect(find.text(s.elementWaterRule), findsOneWidget);
+      await selectHelpLesson(tester, s, s.elementSalt);
       expect(find.text(s.elementSaltRule), findsOneWidget);
       await tester.tap(find.byTooltip(s.close));
       await tester.pumpAndSettle();
@@ -577,14 +579,12 @@ Future<void> replayElementChapter(
       final loss = await replay('loss');
       expect(loss.won, isFalse);
       await tester.pumpAndSettle();
-      BoardUiHarness.verifyCountdown(
-        tester,
-        loss,
+      expect(
         find.descendant(
           of: find.byType(PaperDialog),
           matching: find.byType(ElementGoals),
         ),
-        hideCompleted: true,
+        findsNothing,
       );
       final retry = find.widgetWithText(DialogAction, s.retry);
       await tester.ensureVisible(retry);

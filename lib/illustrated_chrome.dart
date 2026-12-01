@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'artwork.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
 enum StoryLandscape {
@@ -125,6 +126,73 @@ class FoolSprite extends StatelessWidget {
   );
 }
 
+enum TrailArt {
+  currentStop('stop-current'),
+  openStop('stop-open'),
+  lockedStop('stop-locked'),
+  currentSeal('seal-current'),
+  openSeal('seal-open'),
+  lockedSeal('seal-locked'),
+  home('home'),
+  cards('cards'),
+  help('help'),
+  life('life'),
+  spentLife('spent-life'),
+  lock('lock'),
+  star('star'),
+  emptyStar('empty-star');
+
+  const TrailArt(this.file);
+  final String file;
+  String get path => 'assets/art/trail-$file.webp';
+}
+
+class PaintedIcon extends StatelessWidget {
+  const PaintedIcon(this.art, {required this.size, super.key});
+
+  final TrailArt art;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) => Image.asset(
+    art.path,
+    width: size,
+    height: size,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+    excludeFromSemantics: true,
+  );
+}
+
+class ResultStars extends StatelessWidget {
+  const ResultStars(this.stars, {this.followedByFragment = false, super.key});
+  final bool followedByFragment;
+  final int stars;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    label: AppLocalizations.of(context)!.starRating(stars),
+    excludeSemantics: true,
+    child: Padding(
+      padding: EdgeInsets.only(
+        top: followedByFragment ? 13 : 10,
+        bottom: followedByFragment ? 7 : 10,
+      ),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 8,
+        children: [
+          for (var i = 0; i < 3; i++)
+            PaintedIcon(
+              i < stars ? TrailArt.star : TrailArt.emptyStar,
+              size: 44,
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
 class StagePin extends StatelessWidget {
   const StagePin({
     required this.number,
@@ -132,6 +200,7 @@ class StagePin extends StatelessWidget {
     this.diameter = CampaignStyle.medallion,
     this.locked = false,
     this.current = false,
+    this.onPath = false,
     super.key,
   });
 
@@ -140,56 +209,50 @@ class StagePin extends StatelessWidget {
   final double diameter;
   final bool locked;
   final bool current;
+  final bool onPath;
 
   @override
   Widget build(BuildContext context) {
     const outline = Color(0xFF4C3528);
+    final art = switch ((current, locked)) {
+      (true, _) => onPath ? TrailArt.currentStop : TrailArt.currentSeal,
+      (_, true) => onPath ? TrailArt.lockedStop : TrailArt.lockedSeal,
+      _ => onPath ? TrailArt.openStop : TrailArt.openSeal,
+    };
     return SizedBox.square(
       dimension: diameter,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: current
-              ? const Color(0xFFC54F2F)
-              : locked
-              ? const Color(0xFFF6E6BF)
-              : paleGold,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: current ? const Color(0xFFF2BC53) : outline,
-            width: current ? 3 : 2,
-          ),
-          boxShadow: const [
-            BoxShadow(color: Color(0x804C3528), offset: Offset(0, 2.5)),
-          ],
-        ),
-        child: Padding(
-          padding: const EdgeInsets.all(5),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Flexible(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    number,
-                    semanticsLabel: label,
-                    style:
-                        displayType(
-                          diameter *
-                              CampaignStyle.phaseNumberSize /
-                              CampaignStyle.medallion,
-                        ).copyWith(
-                          color: current ? paper : outline,
-                          fontWeight: FontWeight.w700,
-                        ),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          PaintedIcon(art, size: diameter),
+          Padding(
+            padding: EdgeInsets.fromLTRB(onPath ? diameter * .21 : 5, 5, 5, 5),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      number,
+                      semanticsLabel: label,
+                      style:
+                          displayType(
+                            diameter *
+                                CampaignStyle.phaseNumberSize /
+                                CampaignStyle.medallion,
+                          ).copyWith(
+                            color: current ? paper : outline,
+                            fontWeight: FontWeight.w700,
+                          ),
+                    ),
                   ),
                 ),
-              ),
-              if (locked)
-                const Icon(Icons.lock_rounded, size: 14, color: outline),
-            ],
+                if (locked) const PaintedIcon(TrailArt.lock, size: 14),
+              ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
@@ -424,10 +487,12 @@ class StoryEdgeControl extends StatelessWidget {
     required this.bleed,
     required this.child,
     this.padding,
+    this.paperPanel = false,
     super.key,
   });
 
   final bool leading;
+  final bool paperPanel;
   final double bleed;
   final Widget child;
   final EdgeInsetsGeometry? padding;
@@ -452,25 +517,27 @@ class StoryEdgeControl extends StatelessWidget {
           top: 0,
           bottom: 0,
           child: IgnorePointer(
-            child: DecoratedBox(
-              key: const Key('header-edge-fill'),
-              decoration: BoxDecoration(
-                color: const Color(0xFF274B43),
-                borderRadius: BorderRadiusDirectional.only(
-                  topStart: innerStart,
-                  bottomStart: innerStart,
-                  topEnd: innerEnd,
-                  bottomEnd: innerEnd,
-                ),
-                boxShadow: const [
-                  BoxShadow(
-                    color: Color(0x4D28362C),
-                    offset: Offset(0, 3),
-                    blurRadius: 4,
+            key: const Key('header-edge-fill'),
+            child: paperPanel
+                ? const CustomPaint(painter: _PlaquePainter())
+                : DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: const Color(0xFF274B43),
+                      borderRadius: BorderRadiusDirectional.only(
+                        topStart: innerStart,
+                        bottomStart: innerStart,
+                        topEnd: innerEnd,
+                        bottomEnd: innerEnd,
+                      ),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color(0x4D28362C),
+                          offset: Offset(0, 3),
+                          blurRadius: 4,
+                        ),
+                      ],
+                    ),
                   ),
-                ],
-              ),
-            ),
           ),
         ),
         Padding(
@@ -494,7 +561,6 @@ class TrailButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     required this.icon,
-    this.emphasized = false,
     this.diameter,
     super.key,
   });
@@ -502,7 +568,6 @@ class TrailButton extends StatelessWidget {
   final String tooltip;
   final VoidCallback? onPressed;
   final Widget icon;
-  final bool emphasized;
   final double? diameter;
 
   @override
@@ -514,27 +579,19 @@ class TrailButton extends StatelessWidget {
         diameter == null ? kMinInteractiveDimension : diameter! + 6,
       ),
       padding: EdgeInsets.zero,
-      foregroundColor: emphasized ? paper : const Color(0xFF493024),
+      foregroundColor: const Color(0xFF493024),
     ),
     icon: SizedBox.square(
-      dimension: diameter ?? (emphasized ? 43 : 38),
+      dimension: diameter ?? 38,
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: emphasized ? const Color(0xFF274B43) : const Color(0xFFE6B765),
+          color: const Color(0xFFE6B765),
           shape: BoxShape.circle,
-          border: Border.all(
-            color: emphasized
-                ? const Color(0xFFFFDC8F)
-                : const Color(0xFF68492C),
-            width: emphasized ? 2.5 : 1.5,
-          ),
+          border: Border.all(color: const Color(0xFF68492C), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: emphasized
-                  ? const Color(0xFF252B23)
-                  : const Color(0xFF8C5C38),
+              color: const Color(0xFF8C5C38),
               offset: const Offset(0, 2),
-              blurRadius: emphasized ? 4 : 0,
             ),
           ],
         ),
@@ -557,69 +614,15 @@ class StoryCards extends StatelessWidget {
   final double scale;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: SizedBox(
-      width: 36 * scale,
-      height: 40 * scale,
-      child: Transform.scale(
-        scale: scale,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            Transform.rotate(
-              angle: .26,
-              child: Transform.translate(
-                offset: const Offset(6, 0),
-                child: _card(
-                  const Color(0xFF689C94),
-                  edge: const Color(0xFFEAC985),
-                ),
-              ),
-            ),
-            Transform.rotate(
-              angle: -.12,
-              child: Transform.translate(
-                offset: const Offset(-3, 0),
-                child: _card(
-                  selected ? paleGold : const Color(0xFFF6E6B9),
-                  child: help
-                      ? Text(
-                          '?',
-                          style: displayType(23).copyWith(
-                            color: const Color(0xFF593C2A),
-                            fontWeight: FontWeight.w700,
-                          ),
-                        )
-                      : const Icon(
-                          Icons.diamond_outlined,
-                          size: 15,
-                          color: rust,
-                        ),
-                ),
-              ),
-            ),
-          ],
-        ),
-      ),
+  Widget build(BuildContext context) => SizedBox(
+    width: 36 * scale,
+    height: 40 * scale,
+    child: Image.asset(
+      (help ? TrailArt.help : TrailArt.cards).path,
+      color: selected ? const Color(0x55EDB956) : null,
+      colorBlendMode: BlendMode.srcATop,
+      filterQuality: FilterQuality.medium,
+      excludeFromSemantics: true,
     ),
-  );
-
-  Widget _card(
-    Color color, {
-    Color edge = const Color(0xFF62452D),
-    Widget? child,
-  }) => Container(
-    width: 24,
-    height: 33,
-    margin: const EdgeInsets.all(2),
-    decoration: BoxDecoration(
-      color: color,
-      border: Border.all(color: edge, width: 1.35),
-      borderRadius: BorderRadius.circular(4),
-      boxShadow: const [
-        BoxShadow(color: Color(0x69553A28), offset: Offset(0, 1.5)),
-      ],
-    ),
-    child: Center(child: child),
   );
 }

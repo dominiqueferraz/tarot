@@ -67,7 +67,7 @@ class PhasePreview extends StatelessWidget {
             moves: strings.moveLimit(puzzle.limit),
             difficulty: difficultyName(strings, puzzle.difficulty),
           ),
-          Center(child: LivesIndicator(lives: lives)),
+          LivesIndicator(lives: lives, countdownOnly: true),
         ],
       ),
       actions: [

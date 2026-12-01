@@ -1,4 +1,10 @@
 import 'package:flutter/services.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
+import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/mechanic_pages.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/main.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:flutter/foundation.dart';
 import 'package:tarot_squared/artwork.dart';
@@ -21,6 +27,65 @@ void main() {
     'Fast Mode saves the setting and speeds up a Salt trace',
     (tester) => checkFastMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
+  testWidgets('each revealed mechanic has a navigable board demonstration', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.scenic,
+        unlockedPuzzle: '024',
+      ),
+    );
+    final s = lookupAppLocalizations(const Locale('en'));
+    await tester.tap(find.text(s.play));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(s.howToPlay));
+    await tester.pumpAndSettle();
+    final guide = find.byType(MechanicPages);
+    final next = MaterialLocalizations.of(tester.element(guide))
+        .nextPageTooltip;
+    final titles = [
+      s.helpTraceTab,
+      s.helpRectanglesTitle,
+      s.elementWater,
+      s.elementBlank,
+      s.helpTwoTitle,
+      s.helpThreeTitle,
+      s.helpCascadesTitle,
+      s.helpDiamondsTitle,
+      s.elementSalt,
+      s.helpSaltShapesTitle,
+      s.foolChapter,
+      s.helpFourTitle,
+    ];
+    for (final (page, title) in titles.indexed) {
+      expect(
+        find.descendant(of: guide, matching: find.text(title)),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(of: guide, matching: find.byType(ElementGlyph)),
+        findsWidgets,
+        reason: title,
+      );
+      if (page == 0) {
+        await tester.drag(find.byType(PageView), const Offset(-350, 0));
+      } else if (page < titles.length - 1) {
+        await tester.tap(find.byTooltip(next));
+      }
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.byTooltip(s.helpIndex));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.elementWater));
+    await tester.pumpAndSettle();
+    expect(find.text(s.elementWaterRule), findsOneWidget);
+    await tester.tap(find.byTooltip(s.close));
+    await tester.pumpAndSettle();
+  });
   testWidgets('plays the element chapter at Android phone dimensions', (
     tester,
   ) async {

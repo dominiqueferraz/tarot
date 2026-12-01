@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'element_deal.dart';
+import 'element_level.dart';
 import 'puzzle_definition.dart';
 import 'stroke_checker.dart';
 
@@ -22,7 +24,62 @@ enum HelpMechanic {
   together,
   directional,
   fool,
-  cane;
+  cane,
+  elementShapes,
+  elementWater,
+  elementBlank,
+  elementTwo,
+  elementThree,
+  elementCascade,
+  elementDiamond,
+  elementSalt,
+  elementSaltShapes,
+  elementFool,
+  elementFour;
+
+  static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
+    final level = puzzle.elements!;
+    return {
+      elementShapes,
+      if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
+      if (level.maxRank > 0) ...{
+        elementBlank,
+        elementTwo,
+        elementThree,
+        elementCascade,
+      },
+      if (puzzle.allowsDiamonds) elementDiamond,
+      if (level.saltEvery > 0) ...{elementSalt, elementSaltShapes},
+      if (level.foolArrival > 0 || level.opening.contains(ElementTile.fool))
+        elementFool,
+      if (level.maxRank >= 4) elementFour,
+    };
+  }
+
+  static Set<HelpMechanic> elementLesson(
+    ElementDeal deal,
+    ElementStroke? stroke,
+  ) {
+    final tile = stroke == null ? null : deal.board[stroke.path.first];
+    return {
+      if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
+      if (deal.board.any((tile) => tile.grain)) elementSalt,
+      if (deal.board.contains(ElementTile.fool)) elementFool,
+      if (stroke?.kind == ElementMove.rectangle) elementShapes,
+      if (stroke?.kind == ElementMove.diamond) elementDiamond,
+      if (tile?.grain == true &&
+          (stroke?.kind == ElementMove.rectangle ||
+              stroke?.kind == ElementMove.diamond))
+        elementSaltShapes,
+      if (stroke?.kind == ElementMove.make) elementBlank,
+      if (stroke?.kind == ElementMove.tap) ...{
+        if (tile?.rank == 2) elementTwo,
+        if (tile?.rank == 3) elementThree,
+        if (tile?.rank == 4) elementFour,
+      },
+      if (stroke?.cascades == true) elementCascade,
+    };
+  }
 
   static Set<HelpMechanic> forCue(GuideCue cue) => switch (cue) {
     GuideCue.match => const {},
@@ -66,12 +123,15 @@ class HelpProgress {
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
            if (saved.contains(mechanic.name)) mechanic,
-         for (final puzzle in catalog.puzzles.take(clearedCount)) ...{
-           HelpMechanic.refill,
-           ...HelpMechanic.visibleOn(puzzle),
-           for (final lesson in puzzle.guide)
-             ...HelpMechanic.forCue(lesson.cue),
-         },
+         for (final puzzle in catalog.puzzles.take(clearedCount))
+           if (puzzle.elements != null)
+             ...HelpMechanic.completedElements(puzzle)
+           else ...{
+             HelpMechanic.refill,
+             ...HelpMechanic.visibleOn(puzzle),
+             for (final lesson in puzzle.guide)
+               ...HelpMechanic.forCue(lesson.cue),
+           },
        } {
     final firstLink = catalog.puzzles.indexWhere(
       (puzzle) => puzzle.linkHand != null,

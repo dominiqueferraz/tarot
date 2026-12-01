@@ -471,9 +471,9 @@ class _HomePage extends StatelessWidget {
               );
               final title = SizedBox(
                 width: titleWidth,
-                child: _HomeTitle(
+                child: StoryPlaque(
                   title: strings.appTitle,
-                  size: (titleWidth * .145).clamp(30.0, 58.0),
+                  titleSize: (titleWidth * .127).clamp(29.0, 53.0),
                 ),
               );
               final play = SizedBox(
@@ -508,82 +508,6 @@ class _HomePage extends StatelessWidget {
       ),
     );
   }
-}
-
-class _HomeTitle extends StatelessWidget {
-  const _HomeTitle({required this.title, required this.size});
-
-  final String title;
-  final double size;
-
-  @override
-  Widget build(BuildContext context) => Semantics(
-    header: true,
-    child: CustomPaint(
-      painter: const _HomeScrollPainter(),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(26, 18, 26, 19),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            title,
-            style: displayType(size).copyWith(
-              color: const Color(0xFF523221),
-              fontWeight: FontWeight.w700,
-              height: 1.04,
-            ),
-          ),
-        ),
-      ),
-    ),
-  );
-}
-
-class _HomeScrollPainter extends CustomPainter {
-  const _HomeScrollPainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final scroll = Path()
-      ..moveTo(14, 11)
-      ..quadraticBezierTo(w * .5, -3, w - 14, 11)
-      ..quadraticBezierTo(w - 15, h * .26, w - 3, h * .41)
-      ..quadraticBezierTo(w - 16, h * .63, w - 13, h - 9)
-      ..quadraticBezierTo(w * .5, h + 1, 13, h - 9)
-      ..quadraticBezierTo(16, h * .63, 3, h * .41)
-      ..quadraticBezierTo(15, h * .26, 14, 11)
-      ..close();
-    canvas.drawPath(
-      scroll.shift(const Offset(0, 4)),
-      Paint()..color = const Color(0x83523B2C),
-    );
-    canvas.drawPath(scroll, Paint()..color = const Color(0xFFF5E0AB));
-    canvas.drawPath(
-      scroll,
-      Paint()
-        ..color = const Color(0xFF6E4A30)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2,
-    );
-    final inner = Path()
-      ..moveTo(22, 14)
-      ..quadraticBezierTo(w * .5, 3, w - 22, 14)
-      ..moveTo(22, h - 14)
-      ..quadraticBezierTo(w * .5, h - 6, w - 22, h - 14);
-    canvas.drawPath(
-      inner,
-      Paint()
-        ..color = const Color(0xFFC2985D)
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 1.2
-        ..strokeCap = StrokeCap.round,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_HomeScrollPainter oldDelegate) => false;
 }
 
 class _HomePlay extends StatelessWidget {
@@ -699,16 +623,24 @@ class _SettingsDialog extends StatelessWidget {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
     final edition = CardEditionScope.of(context);
+    const rowPadding = EdgeInsets.symmetric(horizontal: 10);
     final game = ListView(
+      primary: false,
       padding: EdgeInsets.zero,
       children: [
         SwitchListTile(
           activeTrackColor: washIndigo,
           activeThumbColor: ricePaper,
-          contentPadding: EdgeInsets.zero,
-          secondary: const Icon(Icons.fast_forward_rounded, color: washIndigo),
-          title: Text(strings.fastMode, style: boardValueType(18)),
-          subtitle: Text(strings.fastModeDescription, style: labelType),
+          contentPadding: rowPadding,
+          title: Text(strings.fastMode, style: boardValueType(20)),
+          subtitle: Text(
+            strings.fastModeDescription,
+            style: labelType.copyWith(
+              color: mutedInk,
+              fontWeight: FontWeight.w400,
+              letterSpacing: 0,
+            ),
+          ),
           value: GameMotion.isFast(context),
           onChanged: onFastModeChanged,
         ),
@@ -719,81 +651,122 @@ class _SettingsDialog extends StatelessWidget {
             builder: (context, value, child) => SwitchListTile(
               activeTrackColor: washIndigo,
               activeThumbColor: ricePaper,
-              contentPadding: EdgeInsets.zero,
+              contentPadding: rowPadding,
               title: child,
               value: value,
               onChanged: (value) => setting.value = value,
             ),
-            child: Text(strings.playLockedLevels, style: boardValueType(17)),
+            child: Text(strings.playLockedLevels, style: boardValueType(20)),
           ),
         ],
         const Divider(height: 1, color: rule),
-        const SizedBox(height: 12),
         ListTile(
-          contentPadding: EdgeInsets.zero,
-          textColor: rust,
-          iconColor: rust,
+          contentPadding: rowPadding,
           title: Text(
             strings.resetLevels,
             style: boardValueType(17, color: rust),
           ),
-          trailing: const Icon(Icons.restart_alt),
+          trailing: const Icon(Icons.restart_alt, color: rust, size: 23),
           onTap: () => _confirmReset(context),
         ),
       ],
     );
     final display = ListView(
+      primary: false,
       padding: EdgeInsets.zero,
       children: [
         ListTile(
-          contentPadding: EdgeInsets.zero,
+          contentPadding: rowPadding,
           leading: const StoryCards(),
-          title: Text(strings.cardTheme, style: boardValueType(18)),
-          subtitle: Text(edition.label(strings), style: labelType),
-          trailing: const Icon(Icons.chevron_right_rounded),
+          title: Text(strings.cardTheme, style: boardValueType(20)),
+          subtitle: Text(
+            edition.label(strings),
+            style: labelType.copyWith(color: mutedInk),
+          ),
+          trailing: const Icon(Icons.chevron_right_rounded, color: washIndigo),
           onTap: () => _chooseEdition(context, edition),
         ),
         const Divider(height: 1, color: rule),
-        const SizedBox(height: 12),
-        Text(strings.language, style: boardValueType(18)),
-        const SizedBox(height: 8),
-        for (final entry in names.entries) ...[
-          const Divider(height: 1, color: rule),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
+          child: Text(strings.language, style: boardValueType(18)),
+        ),
+        for (final entry in names.entries)
           ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(entry.value, style: labelType.copyWith(fontSize: 15)),
+            minTileHeight: 48,
+            contentPadding: rowPadding,
+            title: Text(
+              entry.value,
+              style: labelType.copyWith(
+                fontSize: 15,
+                letterSpacing: 0,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
             selected: entry.key == language,
             selectedColor: washIndigo,
             selectedTileColor: celadonWash,
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(5),
+              borderRadius: BorderRadius.circular(6),
             ),
-            trailing: Icon(
-              entry.key == language
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
-              color: entry.key == language ? washIndigo : mutedInk,
-              size: 20,
-            ),
+            trailing: entry.key == language
+                ? const Icon(Icons.check_rounded, color: washIndigo, size: 21)
+                : null,
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
           ),
-        ],
       ],
     );
     return DefaultTabController(
       length: 2,
-      child: PaperDialog(
-        title: strings.settings,
-        pinHeader: true,
-        scrollContent: false,
-        bodyHeight: 288,
-        headerExtra: PaperTabs(
-          tabs: [
-            Tab(text: strings.settingsGame),
-            Tab(text: strings.settingsDisplay),
-          ],
-        ),
-        content: TabBarView(children: [game, display]),
+      child: Builder(
+        builder: (context) {
+          final animation = DefaultTabController.of(context).animation!;
+          final gameHeight = playLockedLevels == null ? 184.0 : 240.0;
+          return AnimatedBuilder(
+            animation: animation,
+            child: TabBarView(children: [game, display]),
+            builder: (context, pages) => PaperDialog(
+              title: strings.settings,
+              titleContent: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 8),
+                child: Text(
+                  strings.settings,
+                  style: displayType(32).copyWith(fontWeight: FontWeight.w700),
+                ),
+              ),
+              pinHeader: true,
+              scrollContent: false,
+              bodyHeight: MediaQuery.textScalerOf(context)
+                  .scale(gameHeight + (264 - gameHeight) * animation.value),
+              headerExtra: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: paper,
+                  borderRadius: BorderRadius.circular(9),
+                  border: Border.all(color: rule),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(3),
+                  child: TabBar(
+                    labelColor: ricePaper,
+                    unselectedLabelColor: ink,
+                    labelStyle: boardValueType(17),
+                    dividerHeight: 0,
+                    indicatorSize: TabBarIndicatorSize.tab,
+                    indicator: BoxDecoration(
+                      color: washIndigo,
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    tabs: [
+                      Tab(text: strings.settingsGame, height: 44),
+                      Tab(text: strings.settingsDisplay, height: 44),
+                    ],
+                  ),
+                ),
+              ),
+              content: pages!,
+            ),
+          );
+        },
       ),
     );
   }

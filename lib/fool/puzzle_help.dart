@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
-import '../dialogs.dart';
+import 'mechanic_pages.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
@@ -10,8 +10,6 @@ import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
-
-enum _HelpTopic { trace, aim, shapes, merge, links }
 
 class PuzzleHelpButton extends StatelessWidget {
   const PuzzleHelpButton({required this.onPressed, super.key});
@@ -30,7 +28,7 @@ class PuzzleHelpButton extends StatelessWidget {
   );
 }
 
-class PuzzleHelp extends StatefulWidget {
+class PuzzleHelp extends StatelessWidget {
   const PuzzleHelp({
     required this.puzzle,
     required this.artwork,
@@ -56,11 +54,6 @@ class PuzzleHelp extends StatefulWidget {
     ),
   );
 
-  @override
-  State<PuzzleHelp> createState() => _PuzzleHelpState();
-}
-
-class _PuzzleHelpState extends State<PuzzleHelp> {
   static const _wideBoard = BoardSize(5, 3);
   static const _linkBoard = BoardSize(4, 3);
   static const _marker = PuzzleTarget(
@@ -78,88 +71,30 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
     TargetKind.inlet,
   );
 
-  final _body = GlobalKey();
-  var _topic = _HelpTopic.trace;
-
-  PuzzleDefinition get _puzzle => widget.puzzle;
-  int? get _limit => _puzzle.rankLimit;
-  bool _knows(HelpMechanic mechanic) => widget.revealed.contains(mechanic);
+  PuzzleDefinition get _puzzle => puzzle;
+  int? get _limit => puzzle.rankLimit;
+  bool _knows(HelpMechanic mechanic) => revealed.contains(mechanic);
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final topics = [
-      _HelpTopic.trace,
-      if (_knows(HelpMechanic.aim)) _HelpTopic.aim,
-      if (_knows(HelpMechanic.square) ||
-          _knows(HelpMechanic.rectangle) ||
-          _knows(HelpMechanic.diamond))
-        _HelpTopic.shapes,
-      if (_knows(HelpMechanic.merge)) _HelpTopic.merge,
-      if (_knows(HelpMechanic.links)) _HelpTopic.links,
+    final sections = <(String, Widget)>[
+      (strings.helpTraceTab, _trace(strings)),
+      if (_knows(HelpMechanic.aim)) (strings.helpAimTab, _aim(strings)),
+      if (_knows(HelpMechanic.square) || _knows(HelpMechanic.rectangle))
+        (strings.helpShapesTab, _shapes(strings)),
+      if (_limit == null && _knows(HelpMechanic.exactSquare))
+        (strings.helpMixedSquaresTitle, _mixedSquare(strings)),
+      if (_knows(HelpMechanic.diamond))
+        (strings.helpDiamondsTitle, _diamonds(strings)),
+      if (_knows(HelpMechanic.merge))
+        (
+          _limit == null ? strings.helpMergeTab : strings.helpRankUpTab,
+          _merge(strings),
+        ),
+      if (_knows(HelpMechanic.links)) (strings.linkPower, _links(strings)),
     ];
-
-    return DefaultTabController(
-      length: topics.length,
-      child: PaperDialog(
-        title: strings.howToPlay,
-        pinHeader: true,
-        bodyHeight: 300,
-        headerExtra: PaperTabs(
-          scrollable: true,
-          onTap: (index) {
-            final bodyContext = _body.currentContext;
-            if (bodyContext != null) {
-              Scrollable.maybeOf(bodyContext)?.position.jumpTo(0);
-            }
-            setState(() => _topic = topics[index]);
-          },
-          tabs: [
-            for (final topic in topics)
-              Tab(
-                text: switch (topic) {
-                  _HelpTopic.trace => strings.helpTraceTab,
-                  _HelpTopic.aim => strings.helpAimTab,
-                  _HelpTopic.shapes => strings.helpShapesTab,
-                  _HelpTopic.merge =>
-                    _limit == null
-                        ? strings.helpMergeTab
-                        : strings.helpRankUpTab,
-                  _HelpTopic.links => strings.linkPower,
-                },
-              ),
-          ],
-        ),
-        content: KeyedSubtree(
-          key: _body,
-          child: DefaultTextStyle.merge(
-            style: const TextStyle(
-              fontSize: 15,
-              fontWeight: FontWeight.w500,
-              height: 1.3,
-            ),
-            child: switch (_topic) {
-              _HelpTopic.trace => _trace(strings),
-              _HelpTopic.aim => _aim(strings),
-              _HelpTopic.shapes => Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 16,
-                children: [
-                  if (_knows(HelpMechanic.square) ||
-                      _knows(HelpMechanic.rectangle))
-                    _shapes(strings),
-                  if (_limit == null && _knows(HelpMechanic.exactSquare))
-                    _mixedSquare(strings),
-                  if (_knows(HelpMechanic.diamond)) _diamonds(strings),
-                ],
-              ),
-              _HelpTopic.merge => _merge(strings),
-              _HelpTopic.links => _links(strings),
-            },
-          ),
-        ),
-      ),
-    );
+    return MechanicPages(sections);
   }
 
   Widget _trace(AppLocalizations strings) {
@@ -255,7 +190,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
                 : strings.helpRankUpBody(_limit!),
             const BoardSize(2, 1),
             const {0: Suit.coin, 1: Suit.coin},
-            _limit == null ? const [0, 1] : const [],
+            const [0, 1],
           ),
         ),
         const Icon(Icons.arrow_forward_rounded, size: 20, color: ink),
@@ -519,19 +454,32 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
         label: label,
         child: AspectRatio(
           aspectRatio: board.aspectRatio,
-          child: CustomPaint(
-            painter: HelpBoardPainter(
-              artwork: widget.artwork,
-              board: board,
-              pieces: pieces,
-              path: path,
-              targets: targets,
-              gains: gains,
-              ranks: ranks,
-              delivered: delivered,
-              linked: linked,
-              skipped: skipped,
-            ),
+          child: Builder(
+            builder: (context) {
+              final time = LessonMotion.of(context);
+              final reach = ((time - .08) / .40).clamp(0.0, 1.0);
+              final visible = path
+                  .take(
+                    path.isEmpty ? 0 : 1 + ((path.length - 1) * reach).floor(),
+                  )
+                  .toList();
+              return CustomPaint(
+                painter: HelpBoardPainter(
+                  artwork: artwork,
+                  board: board,
+                  pieces: path.isEmpty && ranks.isNotEmpty && time < .48
+                      ? const {}
+                      : pieces,
+                  path: visible,
+                  targets: targets,
+                  gains: time >= .48 ? gains : const {},
+                  ranks: ranks,
+                  delivered: time >= .48 ? delivered : const {},
+                  linked: linked,
+                  skipped: skipped,
+                ),
+              );
+            },
           ),
         ),
       ),

@@ -179,11 +179,14 @@ class _CampaignPageState extends State<CampaignPage> {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _pathControlSpacing,
           children: [
-            TrailButton(
+            IconButton(
               tooltip: strings.home,
               onPressed: openHome,
-              icon: const Icon(Icons.home_outlined),
-              emphasized: true,
+              style: IconButton.styleFrom(
+                fixedSize: const Size.square(kMinInteractiveDimension),
+                padding: EdgeInsets.zero,
+              ),
+              icon: const PaintedIcon(TrailArt.home, size: 40),
             ),
             SizedBox(
               width: kMinInteractiveDimension,
@@ -200,7 +203,12 @@ class _CampaignPageState extends State<CampaignPage> {
     final puzzles = widget.catalog.puzzles;
     final current = math.min(_unlockedIndex, puzzles.length - 1);
     if (puzzles[current].elements != null) {
-      showElementHelp(context, puzzles[current]);
+      showElementHelp(
+        context,
+        widget.helpProgress.revealed,
+        widget.artwork,
+        widget.catalog,
+      );
       return;
     }
     PuzzleHelp.show(
@@ -242,12 +250,9 @@ class _CampaignPageState extends State<CampaignPage> {
     return MaterialPageRoute(
       builder: (context) => puzzle.elements != null
           ? ElementPage(
+              catalog: widget.catalog,
               puzzle: puzzle,
-              helpPuzzle:
-                  widget.catalog.puzzles[math.max(
-                    phase,
-                    math.min(_unlockedIndex, widget.catalog.puzzles.length - 1),
-                  )],
+              helpProgress: helpProgress,
               artwork: widget.artwork,
               lives: widget.lives,
               onClear: cleared,
@@ -316,6 +321,7 @@ class _CampaignPageState extends State<CampaignPage> {
                       _pathHeader(
                         controlsWidth: controlsWidth,
                         controls: StoryEdgeControl(
+                          paperPanel: true,
                           leading: true,
                           bleed: leadingBleed,
                           padding: const EdgeInsetsDirectional.fromSTEB(
@@ -334,10 +340,9 @@ class _CampaignPageState extends State<CampaignPage> {
                             subtitleStyle: _pathSubtitleStyle.copyWith(
                               color: const Color(0xFF6A4930),
                             ),
-                            leading: const Icon(
-                              Icons.style_outlined,
+                            leading: const PaintedIcon(
+                              TrailArt.cards,
                               size: _pathCardIconSize,
-                              color: Color(0xFF412720),
                             ),
                             titleSize: (titleWidth * .16).clamp(23.0, 34.0),
                           ),
@@ -540,18 +545,13 @@ class _CampaignPageState extends State<CampaignPage> {
     required bool locked,
     required bool current,
   }) {
-    final pin = StagePin(
+    return StagePin(
+      onPath: true,
       key: Key('phase-medallion-$phaseId'),
       number: number,
       locked: locked,
       current: current,
     );
-    return current
-        ? CustomPaint(
-            painter: const _CurrentStopRing(),
-            child: Padding(padding: const EdgeInsets.all(10), child: pin),
-          )
-        : pin;
   }
 }
 
@@ -563,48 +563,25 @@ class _PathStars extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: paper,
-      borderRadius: BorderRadius.circular(8),
-      border: Border.all(color: rule),
+      color: ricePaper,
+      borderRadius: BorderRadius.circular(13),
+      border: Border.all(color: mutedInk),
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        spacing: 3,
         children: [
           for (var index = 0; index < 3; index++)
-            Icon(
-              index < stars ? Icons.star_rounded : Icons.star_border_rounded,
-              color: index < stars ? rust : mutedInk,
-              size: 12,
+            PaintedIcon(
+              index < stars ? TrailArt.star : TrailArt.emptyStar,
+              size: 22,
             ),
         ],
       ),
     ),
   );
-}
-
-class _CurrentStopRing extends CustomPainter {
-  const _CurrentStopRing();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final rim = Rect.fromCircle(
-      center: center,
-      radius: CampaignStyle.medallion / 2 + 3.2,
-    );
-    final ink = Paint()
-      ..color = const Color(0xBB98532F)
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 1.3;
-    canvas.drawArc(rim, .27, 3.8, false, ink);
-    canvas.drawArc(rim.deflate(.6), 4.38, 1.72, false, ink);
-  }
-
-  @override
-  bool shouldRepaint(_CurrentStopRing oldDelegate) => false;
 }
 
 const _pathHeaderSpacing = 12.0;

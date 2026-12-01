@@ -39,6 +39,23 @@ final english = lookupAppLocalizations(const Locale('en'));
 final portuguese = lookupAppLocalizations(const Locale('pt'));
 final spanish = lookupAppLocalizations(const Locale('es'));
 
+Future<void> selectHelpLesson(
+  WidgetTester tester,
+  AppLocalizations s,
+  String title,
+) async {
+  await tester.tap(find.byTooltip(s.helpIndex));
+  await tester.pumpAndSettle();
+  final entry = find.text(title);
+  await tester.ensureVisible(entry);
+  await tester.tap(entry);
+  await tester.pumpAndSettle();
+}
+
+Finder paintedIcon(TrailArt art) => find.byWidgetPredicate(
+  (widget) => widget is PaintedIcon && widget.art == art,
+);
+
 Finder previewTarget(
   AppLocalizations strings,
   String target,
@@ -902,7 +919,7 @@ void main() {
     final help = find.byTooltip(english.howToPlay);
     expect(tester.getRect(help).left - tester.getRect(homeButton).right, 8);
     expect(controls.right - tester.getRect(help).right, 18);
-    final hearts = find.byIcon(Icons.favorite);
+    final hearts = paintedIcon(TrailArt.life);
     expect(hearts, findsNWidgets(LifePool.capacity));
     final heartRow = tester
         .getRect(hearts.first)
@@ -922,7 +939,7 @@ void main() {
     expect(chapter, findsOneWidget);
     final fragments = find.descendant(
       of: find.byTooltip(english.openFoolCard),
-      matching: find.byIcon(Icons.style_outlined),
+      matching: paintedIcon(TrailArt.cards),
     );
     expect(fragments.hitTestable(), findsOneWidget);
     expect(
@@ -1034,7 +1051,7 @@ void main() {
         CampaignStyle.phaseNumberSize,
       );
       expect(
-        find.descendant(of: marker, matching: find.byIcon(Icons.lock_rounded)),
+        find.descendant(of: marker, matching: paintedIcon(TrailArt.lock)),
         locked ? findsOneWidget : findsNothing,
       );
     }
@@ -1168,7 +1185,7 @@ void main() {
     expect(find.byType(DisplayCardFace), findsNothing);
     final home = find.byTooltip(english.home);
     expect(
-      find.descendant(of: home, matching: find.byIcon(Icons.home_outlined)),
+      find.descendant(of: home, matching: paintedIcon(TrailArt.home)),
       findsOneWidget,
     );
     await tester.tap(home);
@@ -1413,11 +1430,11 @@ void main() {
         await tester.pumpAndSettle();
         final filled = find.descendant(
           of: marker,
-          matching: find.byIcon(Icons.star_rounded),
+          matching: paintedIcon(TrailArt.star),
         );
         final outlined = find.descendant(
           of: marker,
-          matching: find.byIcon(Icons.star_border_rounded),
+          matching: paintedIcon(TrailArt.emptyStar),
         );
         expect(filled, findsNWidgets(rating), reason: id);
         expect(outlined, findsNWidgets(rating == 0 ? 0 : 3 - rating));
@@ -1502,7 +1519,7 @@ void main() {
     }
     await tester.tap(find.byTooltip(english.howToPlay));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(english.helpShapesTab));
+    await selectHelpLesson(tester, english, english.helpMixedSquaresTitle);
     await tester.pumpAndSettle();
     final diagram = find.bySemanticsLabel(english.helpMixedSquareDiagram);
     await tester.ensureVisible(diagram);
@@ -2084,7 +2101,7 @@ void main() {
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
     await tester.tap(find.byTooltip(english.howToPlay));
     await tester.pumpAndSettle();
-    await tester.tap(find.text(english.helpShapesTab));
+    await selectHelpLesson(tester, english, english.helpDiamondsTitle);
     await tester.pumpAndSettle();
     final diagram = find.bySemanticsLabel(english.helpDiamondDiagram);
     await tester.ensureVisible(diagram);
@@ -2971,6 +2988,8 @@ void main() {
       await tester.tap(help);
       await tester.pumpAndSettle();
       expect(helpText(english.helpRefillBody), findsOneWidget);
+      await tester.tap(find.byTooltip(english.helpIndex));
+      await tester.pumpAndSettle();
       expect(helpText(english.helpAimTab), findsNWidgets(step >= 4 ? 1 : 0));
       expect(helpText(english.helpLinksTab), findsNothing);
       await tester.tap(helpText(english.helpShapesTab));
@@ -2994,7 +3013,10 @@ void main() {
         findsNWidgets(step >= 5 ? 1 : 0),
       );
       if (step == 4) {
-        await tester.tap(helpText(english.helpAimTab));
+        await selectHelpLesson(tester, english, english.helpAimTab);
+        await tester.ensureVisible(
+          helpText(english.helpAimBody(english.wands)),
+        );
         await tester.pumpAndSettle();
         expect(
           helpText(english.helpAimBody(english.wands)).hitTestable(),
@@ -3135,16 +3157,15 @@ void main() {
       of: indicator,
       matching: find.byWidgetPredicate(
         (widget) =>
-            widget is Icon &&
-            (widget.icon == Icons.favorite ||
-                widget.icon == Icons.heart_broken),
+            widget is PaintedIcon &&
+            (widget.art == TrailArt.life || widget.art == TrailArt.spentLife),
       ),
     );
     final countdown = find.text(english.refillsIn('20:00'));
     final home = find.byTooltip(english.home);
     final help = find.byTooltip(english.howToPlay);
     Iterable<double?> sizes() =>
-        tester.widgetList<Icon>(hearts).map((icon) => icon.size);
+        tester.widgetList<PaintedIcon>(hearts).map((icon) => icon.size);
     void expectCentered({required bool refilling}) {
       final navigation = tester
           .getRect(home)
@@ -3248,7 +3269,7 @@ void main() {
     await tester.tap(find.byTooltip(english.returnToPath));
     await tester.pumpAndSettle();
     expect(find.text(english.leavePuzzleWarning), findsOneWidget);
-    expect(find.byIcon(Icons.favorite), findsNWidgets(5));
+    expect(paintedIcon(TrailArt.life), findsNWidgets(5));
     final keepPlaying = find.widgetWithText(DialogAction, english.keepPlaying);
     final leave = find.widgetWithText(DialogAction, english.returnToPath);
     expect(
@@ -3277,8 +3298,8 @@ void main() {
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     expectLifeSpent();
-    expect(find.byIcon(Icons.favorite), findsNWidgets(4));
-    expect(find.byIcon(Icons.heart_broken), findsOneWidget);
+    expect(paintedIcon(TrailArt.life), findsNWidgets(4));
+    expect(paintedIcon(TrailArt.spentLife), findsOneWidget);
 
     now = now.add(const Duration(minutes: 2));
     await tester.pump(const Duration(seconds: 1));
@@ -3286,7 +3307,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text(english.leavePuzzleWarning), findsOneWidget);
-    expect(find.byIcon(Icons.heart_broken), findsOneWidget);
+    expect(paintedIcon(TrailArt.spentLife), findsOneWidget);
     expect(find.text(english.refillsIn('18:00')), findsOneWidget);
     expect(saved, expectedBalance);
     await tester.tap(find.text(english.returnToPath));
@@ -3301,7 +3322,7 @@ void main() {
 
     for (var remaining = 2; remaining >= 0; remaining--) {
       await dragStroke(tester, 'A2 B2', size: quickCatalog.puzzles.single.size);
-      expect(find.byIcon(Icons.heart_broken), findsNWidgets(5 - remaining));
+      expect(paintedIcon(TrailArt.spentLife), findsNWidgets(5 - remaining));
       expect(
         find.textContaining(english.noLivesLeft),
         remaining == 0 ? findsOneWidget : findsNothing,
@@ -3336,7 +3357,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text(english.leavePuzzleWarning), findsNothing);
     expect(saves, 5);
-    expect(find.byIcon(Icons.heart_broken), findsNWidgets(5));
+    expect(paintedIcon(TrailArt.spentLife), findsNWidgets(5));
     await tester.tap(phase);
     await tester.pumpAndSettle();
     expect(
@@ -3355,7 +3376,7 @@ void main() {
     await launch();
     await tester.tap(play);
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.heart_broken), findsNWidgets(5));
+    expect(paintedIcon(TrailArt.spentLife), findsNWidgets(5));
     await tester.tap(phase);
     await tester.pumpAndSettle();
     final preview = find.byKey(const Key('phase-preview'));
@@ -3365,11 +3386,11 @@ void main() {
 
     now = firstRefill;
     await tester.pump(const Duration(minutes: 3));
-    expect(inPreview(find.byIcon(Icons.favorite)), findsOneWidget);
+    expect(inPreview(paintedIcon(TrailArt.life)), findsNothing);
     expect(inPreview(find.text(english.refillsIn('02:00'))), findsOneWidget);
     now = firstRefill.add(const Duration(minutes: 2));
     await tester.pump(const Duration(minutes: 2));
-    expect(inPreview(find.byIcon(Icons.favorite)), findsNWidgets(2));
+    expect(inPreview(paintedIcon(TrailArt.life)), findsNothing);
     expect(inPreview(find.text(english.refillsIn('00:01'))), findsOneWidget);
     await tester.tap(inPreview(find.byType(LivesIndicator)));
     await tester.pumpAndSettle();
@@ -3378,7 +3399,7 @@ void main() {
       matching: find.byType(PaperDialog),
     );
     expect(
-      find.descendant(of: dialog, matching: find.byIcon(Icons.heart_broken)),
+      find.descendant(of: dialog, matching: paintedIcon(TrailArt.spentLife)),
       findsNWidgets(3),
     );
     now = now.add(const Duration(seconds: 1));
@@ -3391,7 +3412,7 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: dialog, matching: find.byIcon(Icons.favorite)),
+      find.descendant(of: dialog, matching: paintedIcon(TrailArt.life)),
       findsNWidgets(3),
     );
     await tester.tap(
@@ -3420,7 +3441,7 @@ void main() {
     await launch();
     await tester.tap(play);
     await tester.pumpAndSettle();
-    expect(find.byIcon(Icons.favorite), findsNWidgets(5));
+    expect(paintedIcon(TrailArt.life), findsNWidgets(5));
     await tester.tap(find.bySemanticsLabel(english.livesRemaining(5, 5)));
     await tester.pumpAndSettle();
     expect(find.text(english.livesExplanation), findsOneWidget);

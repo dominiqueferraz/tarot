@@ -76,9 +76,8 @@ final class BoardUiHarness {
   static void verifyCountdown(
     WidgetTester tester,
     ElementDeal deal,
-    Finder goals, {
-    bool hideCompleted = false,
-  }) {
+    Finder goals,
+  ) {
     final strings = AppLocalizations.of(tester.element(goals))!;
     for (final goal in deal.level.goals.entries) {
       final count = (goal.value - (deal.progress[goal.key] ?? 0)).clamp(
@@ -95,10 +94,6 @@ final class BoardUiHarness {
           (w) => w is Semantics && w.properties.label == label,
         ),
       );
-      if (hideCompleted && count == 0) {
-        expect(counter, findsNothing);
-        continue;
-      }
       expect(counter, findsOneWidget);
       expect(
         find.descendant(

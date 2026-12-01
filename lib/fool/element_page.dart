@@ -16,10 +16,14 @@ import 'element_deal.dart';
 import 'element_level.dart';
 import 'fool_fragments.dart';
 import 'guide_hint.dart';
+import 'help_progress.dart';
+import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'tableau_art.dart';
+
+part 'element_help.dart';
 
 String elementName(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
@@ -47,44 +51,69 @@ String elementObjective(AppLocalizations s, PuzzleDefinition puzzle) {
   return goals.length == 1 ? s.elementSaltGoal : s.elementSaltAndSuitsGoal;
 }
 
-void showElementHelp(BuildContext context, PuzzleDefinition puzzle) {
+void showElementHelp(
+  BuildContext context,
+  Set<HelpMechanic> revealed,
+  Artwork artwork,
+  PuzzleCatalog catalog,
+) {
   final s = AppLocalizations.of(context)!;
-  final level = puzzle.elements!;
+  final rules = <(HelpMechanic?, String, String)>[
+    (null, s.helpTraceTab, s.elementTrace),
+    if (revealed.contains(HelpMechanic.elementShapes))
+      (
+        HelpMechanic.elementShapes,
+        s.helpRectanglesTitle,
+        s.elementRectangleRule,
+      ),
+    if (revealed.contains(HelpMechanic.elementWater))
+      (HelpMechanic.elementWater, s.elementWater, s.elementWaterRule),
+    if (revealed.contains(HelpMechanic.elementBlank))
+      (HelpMechanic.elementBlank, s.elementBlank, s.elementCardRule),
+    if (revealed.contains(HelpMechanic.elementTwo))
+      (HelpMechanic.elementTwo, s.helpTwoTitle, s.elementTwo),
+    if (revealed.contains(HelpMechanic.elementThree))
+      (HelpMechanic.elementThree, s.helpThreeTitle, s.elementThree),
+    if (revealed.contains(HelpMechanic.elementCascade))
+      (HelpMechanic.elementCascade, s.helpCascadesTitle, s.elementCascadeRule),
+    if (revealed.contains(HelpMechanic.elementDiamond))
+      (
+        HelpMechanic.elementDiamond,
+        s.helpDiamondsTitle,
+        '${s.elementDiamond} ${s.elementStrokeDirection}',
+      ),
+    if (revealed.contains(HelpMechanic.elementSalt))
+      (HelpMechanic.elementSalt, s.elementSalt, s.elementSaltRule),
+    if (revealed.contains(HelpMechanic.elementSaltShapes))
+      (
+        HelpMechanic.elementSaltShapes,
+        s.helpSaltShapesTitle,
+        s.elementSaltShapeRule,
+      ),
+    if (revealed.contains(HelpMechanic.elementFool))
+      (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
+    if (revealed.contains(HelpMechanic.elementFour))
+      (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
+  ];
+  final examples = _HelpMove.examples(catalog);
   showDialog<void>(
     context: context,
-    builder: (context) => PaperDialog(
-      title: s.howToPlay,
-      pinHeader: true,
-      content: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        spacing: 10,
-        children: [
-          for (final rule in [
-            s.elementTrace,
-            s.elementRectangleRule,
-            if (puzzle.id.compareTo('002') >= 0) s.elementWaterRule,
-            if (level.maxRank > 0) ...[
-              s.elementCardRule,
-              s.elementTwo,
-              s.elementThree,
-              s.elementCascadeRule,
+    builder: (context) => MechanicPages([
+      for (final (topic, title, caption) in rules)
+        (
+          title,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              if (examples[topic] case final example?)
+                _ElementDemo(example, artwork),
+              Text(caption),
+              if (topic == HelpMechanic.elementSalt) const SaltStages(),
             ],
-            if (puzzle.allowsDiamonds) ...[
-              s.elementDiamond,
-              s.elementStrokeDirection,
-            ],
-            if (level.saltEvery > 0) ...[
-              s.elementSaltRule,
-              s.elementSaltShapeRule,
-            ],
-            if (puzzle.id.compareTo('021') >= 0) s.elementRenew,
-            if (level.maxRank >= 4) s.elementFour,
-          ])
-            Text(rule),
-          if (level.saltEvery > 0) const SaltStages(),
-        ],
-      ),
-    ),
+          ),
+        ),
+    ]),
   );
 }
 
@@ -116,23 +145,14 @@ class SaltStages extends StatelessWidget {
 }
 
 class ElementGoals extends StatelessWidget {
-  const ElementGoals(
-    this.puzzle,
-    this.artwork, {
-    this.progress,
-    this.hideCompleted = false,
-    super.key,
-  });
+  const ElementGoals(this.puzzle, this.artwork, {this.progress, super.key});
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Map<ElementTile, int>? progress;
-  final bool hideCompleted;
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    final goals = puzzle.elements!.goals.entries.where(
-      (goal) => !hideCompleted || (progress?[goal.key] ?? 0) < goal.value,
-    );
+    final goals = puzzle.elements!.goals.entries;
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: 16,
@@ -167,7 +187,8 @@ class ElementPage extends StatefulWidget {
     required this.artwork,
     required this.lives,
     required this.onClear,
-    required this.helpPuzzle,
+    required this.helpProgress,
+    required this.catalog,
     this.reward,
     this.fragment,
     super.key,
@@ -175,7 +196,8 @@ class ElementPage extends StatefulWidget {
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final LifePool lives;
-  final PuzzleDefinition helpPuzzle;
+  final HelpProgress helpProgress;
+  final PuzzleCatalog catalog;
   final ValueChanged<int> onClear;
   final Future<void> Function(BuildContext)? reward;
   final FoolFragment? fragment;
@@ -206,6 +228,22 @@ class _ElementPageState extends State<ElementPage>
   late final evaporation = AnimationController(vsync: this)
     ..addListener(_advanceBeat);
   _FiringBeat get _beat => _beats[_beatIndex];
+
+  @override
+  void initState() {
+    super.initState();
+    _revealLesson();
+  }
+
+  void _revealLesson() {
+    final lesson = deal.lesson;
+    widget.helpProgress.reveal(
+      HelpMechanic.elementLesson(
+        deal,
+        lesson == null ? null : deal.inspect(lesson),
+      ),
+    );
+  }
 
   void _advanceBeat() {
     if (firing == null) return;
@@ -243,7 +281,15 @@ class _ElementPageState extends State<ElementPage>
               context: context,
               builder: (c) => PaperDialog(
                 title: s.leavePuzzleTitle,
-                content: Text(s.leavePuzzleWarning),
+                content: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 8,
+                  children: [
+                    LifeStatus(lives: widget.lives, inDialog: true),
+                    Text(s.leavePuzzleWarning),
+                  ],
+                ),
                 actions: [
                   DialogAction(
                     label: s.keepPlaying,
@@ -274,8 +320,8 @@ class _ElementPageState extends State<ElementPage>
     if (resolving) return;
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
+    final action = deal.inspect(route);
     if (animate) {
-      final action = deal.inspect(route);
       if (action != null &&
           action.resolutions.isNotEmpty &&
           deal.followsLesson(action)) {
@@ -322,7 +368,12 @@ class _ElementPageState extends State<ElementPage>
         if (!mounted) return;
       }
     }
+    final learned = HelpMechanic.elementLesson(deal, action);
     final played = deal.play(route);
+    if (played) {
+      widget.helpProgress.reveal(learned);
+      _revealLesson();
+    }
     setState(() {
       firing = null;
       settling = played && animate;
@@ -363,37 +414,20 @@ class _ElementPageState extends State<ElementPage>
               : s.movesRemaining(0),
           content: Column(
             mainAxisSize: MainAxisSize.min,
-            spacing: 10,
+            spacing: 13,
             children: [
-              if (!deal.won)
-                ElementGoals(
-                  widget.puzzle,
-                  widget.artwork,
-                  progress: currentRefill?.progress ?? deal.progress,
-                  hideCompleted: true,
-                ),
               if (deal.won)
-                Semantics(
-                  label: s.starRating(deal.stars),
-                  excludeSemantics: true,
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < 3; i++)
-                        Icon(
-                          i < deal.stars ? Icons.star : Icons.star_border,
-                          color: rust,
-                        ),
-                    ],
-                  ),
+                ResultStars(
+                  deal.stars,
+                  followedByFragment: widget.fragment != null,
                 ),
               if (deal.won && widget.fragment != null)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     SizedBox(
-                      width: 48,
-                      height: 44,
+                      width: 34,
+                      height: 27,
                       child: CustomPaint(
                         painter: FragmentRewardPainter(
                           widget.artwork,
@@ -565,7 +599,12 @@ class _ElementPageState extends State<ElementPage>
         title: puzzleWords(s, puzzle.textKey).title,
         objective: elementObjective(s, puzzle),
         onBack: leave,
-        onHelp: () => showElementHelp(context, widget.helpPuzzle),
+        onHelp: () => showElementHelp(
+          context,
+          widget.helpProgress.revealed,
+          widget.artwork,
+          widget.catalog,
+        ),
         rail: SizedBox(
           height: BoardStyle.compactStatusHeight,
           child: Row(
