@@ -16,7 +16,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/main.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 
-import '../test/app_test.dart' show openPhase;
+import '../test/app_test.dart' show openPhase, showPhasePreview;
 import '../test/board_ui_harness.dart';
 import '../test/element_touch_replay.dart';
 
@@ -39,6 +39,8 @@ void main() {
       var boundary = gestureFrame.renderObject(
         name.endsWith('-complete')
             ? find.byKey(const Key('campaign-replay-surface'))
+            : name.endsWith('-launch')
+            ? find.byKey(const Key('phase-preview'))
             : find.byType(ElementPage),
       );
       while (boundary is! RenderRepaintBoundary) {
@@ -86,7 +88,9 @@ void main() {
           : null,
     ),
   );
-  testWidgets('plays the four Magician introductions by touch', (tester) async {
+  testWidgets('plays the Drawbridge and Magician guides by touch', (
+    tester,
+  ) async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
@@ -94,7 +98,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    for (final id in ['025', '031', '036', '046']) {
+    for (final id in ['016', '025', '031', '036', '046']) {
       final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
       final deal = ElementDeal(puzzle);
       await tester.pumpWidget(
@@ -108,8 +112,25 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await openPhase(tester, id);
-      BoardUiHarness.verifyElements(tester, deal, label: 'Magician guide $id');
+      await showPhasePreview(tester, id);
+      BoardUiHarness.verifyLaunch(
+        tester,
+        puzzle,
+        catalog.puzzles.indexOf(puzzle) + 1,
+        label: 'Guided level $id',
+      );
+      if (capture && (id == '016' || id == '025')) {
+        await captureOpening('scenic-$id-launch', gestureFrame: tester);
+      }
+      final play = find.text(
+        AppLocalizations.of(
+          tester.element(find.byKey(const Key('phase-preview'))),
+        )!.play,
+      );
+      await tester.ensureVisible(play);
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      BoardUiHarness.verifyElements(tester, deal, label: 'Guided level $id');
       final board = tester.getRect(find.byKey(const Key('element-board')));
       final pitch = board.width / deal.size.columns;
       Offset center(int cell) =>
@@ -149,9 +170,22 @@ void main() {
         );
       }
 
+      if (id == '016') {
+        expect(find.text(strings.elementSaltHint), findsOneWidget);
+      }
       while (deal.lesson != null) {
+        if (id == '025') {
+          BoardUiHarness.verifySulfurGuide(tester, deal);
+          if (capture) {
+            await captureOpening(
+              'scenic-025-sulfur-guide-${deal.moves + 1}',
+              gestureFrame: tester,
+            );
+          }
+        }
         await trace(deal.lesson!);
       }
+      if (id == '025') BoardUiHarness.verifySulfurGuide(tester, deal);
       if (id == '046') expect(usedWildcard, true);
     }
   });

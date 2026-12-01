@@ -62,9 +62,6 @@ class PhasePreview extends StatelessWidget {
             ElementGoals(puzzle, artwork)
           else
             _PhaseTargets(artwork: artwork, puzzle: puzzle),
-          if (puzzle.elements != null && puzzle.id == '016') const SaltStages(),
-          if (puzzle.elements != null && puzzle.id == '025')
-            SulfurStages(artwork),
           _PhaseStats(
             moves: strings.moveLimit(puzzle.limit),
             difficulty: difficultyName(strings, puzzle.difficulty),

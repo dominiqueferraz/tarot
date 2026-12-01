@@ -1,8 +1,13 @@
-import 'package:material_ui/material_ui.dart' show Scaffold;
+import 'package:material_ui/material_ui.dart'
+    show MaterialLocalizations, Scaffold;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/campaign/phase_preview.dart';
+import 'package:tarot_squared/fool/board_footprint.dart';
+import 'package:tarot_squared/fool/guide_hint.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
@@ -11,6 +16,7 @@ import 'package:tarot_squared/fool/puzzle_page.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/fool/target_counter.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/lives_indicator.dart';
 
 final class BoardUiHarness {
   BoardUiHarness(this.tester, this.deal, this.label);
@@ -28,6 +34,187 @@ final class BoardUiHarness {
       .map((widget) => widget.painter)
       .whereType<TableauPainter>()
       .single;
+
+  static void verifyLaunch(
+    WidgetTester tester,
+    PuzzleDefinition puzzle,
+    int phaseNumber, {
+    required String label,
+  }) {
+    final preview = find.byType(PhasePreview);
+    expect(preview, findsOneWidget, reason: label);
+    final context = tester.element(preview);
+    final strings = AppLocalizations.of(context)!;
+    final numbers = MaterialLocalizations.of(context);
+    final lives = tester.widget<PhasePreview>(preview).lives;
+    final words = puzzleWords(strings, puzzle.textKey);
+    final elements = puzzle.elements;
+    final objective = elements == null
+        ? words.objective
+        : elementObjective(strings, puzzle);
+    Finder inside(Finder finder) =>
+        find.descendant(of: preview, matching: finder);
+    final body = inside(find.text(objective));
+    expect(objective.trim(), isNotEmpty, reason: label);
+    expect(body.hitTestable(), findsOneWidget, reason: label);
+    final content = find.ancestor(of: body, matching: find.byType(Column));
+    expect(
+      tester.getSize(body).width,
+      tester.getSize(content.first).width,
+      reason: label,
+    );
+
+    final painting = inside(find.byType(PaintedPuzzleScene));
+    expect(painting, findsOneWidget, reason: label);
+    final image = find.descendant(of: painting, matching: find.byType(Image));
+    expect(
+      tester.widget<Image>(image).image,
+      AssetImage(GameplayPainting.assetFor(puzzle.scene)),
+      reason: label,
+    );
+    expect(
+      inside(find.byTooltip(strings.close)),
+      findsOneWidget,
+      reason: label,
+    );
+    expect(inside(find.byType(GuideHint)), findsNothing, reason: label);
+    expect(
+      inside(
+        find.byWidgetPredicate(
+          (w) => w is CustomPaint && w.painter is BoardFootprintPainter,
+        ),
+      ),
+      findsNothing,
+      reason: label,
+    );
+
+    final visibleText = [
+      for (final text in tester.widgetList<Text>(inside(find.byType(Text))))
+        text.data ?? text.textSpan!.toPlainText(),
+    ];
+    final lifeStatus = inside(find.byType(LifeStatus));
+    final countdownText = find.descendant(
+      of: lifeStatus,
+      matching: find.byType(Text),
+    );
+    final String? countdown;
+    if (lifeStatus.evaluate().isEmpty) {
+      countdown = null;
+    } else {
+      countdown = tester.widget<Text>(countdownText).data!;
+      final pattern = RegExp.escape(strings.refillsIn('00:00'))
+          .replaceFirst('00:00', r'[0-9]{2}:[0-9]{2}');
+      expect(countdown, matches(RegExp('^$pattern\$')), reason: label);
+    }
+    expect(
+      visibleText,
+      unorderedEquals([
+        words.title,
+        strings.puzzleIndex(phaseNumber),
+        objective,
+        if (elements != null)
+          for (final goal in elements.goals.entries) ...[
+            if (goal.key.numbered) goal.key.symbol,
+            strings.puzzleIndex(goal.value),
+          ]
+        else
+          for (final target in puzzle.targets.values) ...[
+            targetName(strings, target.label),
+            numbers.formatDecimal(target.quota),
+          ],
+        strings.moveLimit(puzzle.limit),
+        difficultyName(strings, puzzle.difficulty),
+        ?countdown,
+        lives.remaining == 0 ? strings.noLivesLeft : strings.play,
+      ]),
+      reason: label,
+    );
+
+    if (elements != null) {
+      verifyCountdown(
+        tester,
+        ElementDeal(puzzle),
+        inside(find.byType(ElementGoals)),
+      );
+    } else {
+      for (final target in puzzle.targets.values) {
+        final request = target.isExact || target.switchesSuit
+            ? markerRequestLabel(strings, target)
+            : strings.suitAndQuota(
+                suitName(strings, target.suit),
+                target.quota,
+              );
+        expect(
+          inside(
+            find.bySemanticsLabel(
+              strings.labelWithDetail(
+                targetName(strings, target.label),
+                request,
+              ),
+            ),
+          ),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+    }
+  }
+
+  static void verifySulfurGuide(WidgetTester tester, ElementDeal deal) {
+    final board = find.byKey(const Key('element-board'));
+    final strings = AppLocalizations.of(tester.element(board))!;
+    final guide = find.descendant(of: board, matching: find.byType(GuideHint));
+    if (deal.lesson == null) {
+      expect(guide, findsNothing);
+      return;
+    }
+
+    final (hint, stage) = [
+      (strings.elementSulfurHint, ElementTile.sulfur),
+      (strings.elementSulfurAgeHint, ElementTile.kindling),
+      (strings.elementSulfurKindledHint, ElementTile.kindled),
+      (strings.elementSulfurBurnoutHint, ElementTile.burning),
+    ][deal.moves];
+    expect(
+      find.descendant(of: guide, matching: find.text(hint)),
+      findsOneWidget,
+    );
+    final watched = [
+      for (final (cell, tile) in deal.board.indexed)
+        if (tile == stage && (deal.moves > 0 || deal.lesson!.contains(cell)))
+          cell,
+    ];
+    expect(watched, isNotEmpty, reason: 'City Gate move ${deal.moves + 1}');
+    final name = deal.moves < 2
+        ? strings.elementSulfurFresh
+        : strings.elementSulfurKindled;
+    for (final cell in watched) {
+      final label = strings.labelWithDetail(deal.size.cellLabel(cell), name);
+      final piece = find.descendant(
+        of: board,
+        matching: find.byWidgetPredicate(
+          (w) => w is Semantics && w.properties.label == label,
+        ),
+      );
+      expect(piece, findsOneWidget);
+      if (deal.moves > 0) {
+        expect(
+          find.descendant(
+            of: piece,
+            matching: find.byWidgetPredicate(
+              (w) =>
+                  w is DecoratedBox &&
+                  w.decoration is BoxDecoration &&
+                  (w.decoration as BoxDecoration).color ==
+                      const Color(0x70F6CC61),
+            ),
+          ),
+          findsOneWidget,
+          reason: label,
+        );
+      }
+    }
+  }
 
   static void verifyScene(
     WidgetTester tester,

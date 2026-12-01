@@ -12,6 +12,7 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show openPhase, selectHelpLesson;
+import 'board_ui_harness.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -102,14 +103,17 @@ void main() {
     expect(find.text(strings.elementRankGoalRule), findsOneWidget);
   });
 
-  testWidgets('Sulfur debut shows blue flame when an untouched ember expires', (
+  testWidgets('City Gate teaches Sulfur collection, kindling and burnout', (
     tester,
   ) async {
     final deal = await open(tester, '025');
+    expect(deal.level.guide, hasLength(4));
     var expirations = 0;
     for (final path in deal.level.guide) {
+      BoardUiHarness.verifySulfurGuide(tester, deal);
       final move = deal.inspect(path)!;
       final pointer = await trace(tester, deal, path);
+      expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
       await pointer.up();
       await tester.pump();
       for (final cell in move.burnouts) {
@@ -122,9 +126,17 @@ void main() {
         expirations++;
       }
       expect(deal.play(path), isTrue);
+      expect(deal.progress[ElementTile.sulfur], 2);
       await tester.pumpAndSettle();
+      BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
     }
     expect(expirations, greaterThan(0));
+    expect(deal.lesson, isNull);
+    BoardUiHarness.verifySulfurGuide(tester, deal);
+    await tester.tap(find.byTooltip(strings.howToPlay));
+    await tester.pumpAndSettle();
+    await selectHelpLesson(tester, strings, strings.elementSulfur);
+    expect(find.byType(SulfurStages), findsOneWidget);
   });
 
   testWidgets('mixed stroke shows its sparks and opens the cracked stone', (

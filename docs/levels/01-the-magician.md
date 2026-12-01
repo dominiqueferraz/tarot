@@ -6,7 +6,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 
 | Level and title | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 025 · City Gate | Debut · Sulfur | Salt, Sulfur, Twos | Collect the fresh Sulfur pair before it burns. Choose when to fire a Two so its cross also hits Salt. |
+| 025 · City Gate | Debut · Sulfur | Salt, Sulfur, Twos | Trace the fresh Sulfur pair, then follow three pip traces as the remaining Sulfur kindles and burns away in blue flames. Choose when to fire a Two so its cross also hits Salt. |
 | 026 · Tram Depot | Practice | Salt, Sulfur, Threes | Sweep Cups with the diamond around a Three, or collect the Sulfur along the folds before it burns. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | Fill the blank with four Wands and use the long cross, or take the two element clusters separately. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | A wide Cups rectangle catches two Sulfur clusters. The Coin diamond spends a shared lane to sweep the far side. |

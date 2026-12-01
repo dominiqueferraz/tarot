@@ -662,7 +662,11 @@ class _ElementPageState extends State<ElementPage>
       s.elementStoneHint,
     ElementMove.trace when deal.board[action.path.first].isSulfur =>
       s.elementSulfurHint,
-    ElementMove.trace when widget.puzzle.id == '025' => s.elementSulfurAgeHint,
+    ElementMove.trace when widget.puzzle.id == '025' => switch (deal.moves) {
+      1 => s.elementSulfurAgeHint,
+      2 => s.elementSulfurKindledHint,
+      _ => s.elementSulfurBurnoutHint,
+    },
     ElementMove.trace when widget.puzzle.id == '021' => s.elementSaltAgeHint,
     ElementMove.rectangle when widget.puzzle.id == '005' =>
       deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
@@ -1024,6 +1028,15 @@ class _ElementPageState extends State<ElementPage>
             for (final line in displayed.sparkLines) ...line.skip(1),
           }
         : null;
+    final watchedSulfur = guided != null && widget.puzzle.id == '025'
+        ? {
+            ...guided.burnouts,
+            for (final (cell, tile) in tiles.indexed)
+              if (deal.moves == 1 && tile == ElementTile.kindling ||
+                  deal.moves == 2 && tile == ElementTile.kindled)
+                cell,
+          }
+        : const <int>{};
     final highlighted = !_falling && origin != null && tiles[origin].numbered
         ? shot!.footprint
         : sparkPreview ??
@@ -1035,7 +1048,7 @@ class _ElementPageState extends State<ElementPage>
                   ? guided.cells
                         .where((cell) => deal.board[cell].numbered)
                         .toSet()
-                  : const <int>{});
+                  : watchedSulfur);
     final filling = displayed?.kind == ElementMove.make;
     final arrowEnds = filling
         ? [displayed!.path.last]
@@ -1243,7 +1256,7 @@ class _ElementPageState extends State<ElementPage>
                               guided.path.first,
                               ...guided.resolutions.first.footprint,
                             ]
-                          : guided.path,
+                          : [...guided.path, ...watchedSulfur],
                     ),
                     explanation: hint(s, guided),
                   ),

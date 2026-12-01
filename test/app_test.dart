@@ -33,6 +33,7 @@ import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'board_ui_harness.dart';
 import 'campaign_replays.dart' show campaignClears;
 import 'fool_deal_test.dart'
     show catalog, cells, foolsStep, guidedRoutes, openingSize;
@@ -133,7 +134,7 @@ Future<void> useCampaignLocks(
   await tester.pumpAndSettle();
 }
 
-Future<void> openPhase(
+Future<void> showPhasePreview(
   WidgetTester tester,
   String id, {
   AppLocalizations? strings,
@@ -146,6 +147,15 @@ Future<void> openPhase(
   await tester.pumpAndSettle();
   await tester.tap(phase);
   await tester.pumpAndSettle();
+}
+
+Future<void> openPhase(
+  WidgetTester tester,
+  String id, {
+  AppLocalizations? strings,
+}) async {
+  await showPhasePreview(tester, id, strings: strings);
+  final play = find.text((strings ?? english).play);
   await tester.ensureVisible(play);
   await tester.tap(play);
   await tester.pumpAndSettle();
@@ -155,6 +165,7 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork artwork;
   late String catalogSource;
+  late Map<String, PuzzleCatalog> launchCatalogs;
   test('previous campaign progress maps to the expanded prologue', () {
     expect(migrateFoolProgress(null), isNull);
     expect(migrateFoolProgress('006'), '006');
@@ -178,6 +189,15 @@ void main() {
     );
     artwork = await Artwork.load();
     catalogSource = await rootBundle.loadString('assets/puzzles/fool.json');
+    launchCatalogs = {
+      'element': PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/elements.json'),
+      ),
+      'marker archive': PuzzleCatalog.parse(catalogSource),
+      'ranked archive': PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/marks.json'),
+      ),
+    };
   });
 
   PuzzleCatalog fixture(
@@ -2624,66 +2644,52 @@ void main() {
   });
 
   for (final edition in CardEdition.values) {
-    testWidgets('launch copy fills every dialog in ${edition.name}', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(360, 740);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final lives = LifePool();
-      addTearDown(lives.dispose);
+    for (final name in ['element', 'marker archive', 'ranked archive']) {
+      testWidgets(
+        'launch dialogs show only play information in ${edition.name} ($name)',
+        (tester) async {
+          tester.view.physicalSize = const Size(360, 740);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.resetPhysicalSize);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          final lives = LifePool();
+          addTearDown(lives.dispose);
 
-      for (final locale in AppLocalizations.supportedLocales) {
-        final strings = lookupAppLocalizations(locale);
-        for (final (index, puzzle) in catalog.puzzles.indexed) {
-          await tester.pumpWidget(
-            MaterialApp(
-              locale: locale,
-              localizationsDelegates: const [
-                AppLocalizations.delegate,
-                ...GlobalMaterialLocalizations.delegates,
-              ],
-              supportedLocales: AppLocalizations.supportedLocales,
-              home: CardEditionScope(
-                edition: edition,
-                child: PhasePreview(
-                  puzzle: puzzle,
-                  phaseNumber: index + 1,
-                  artwork: artwork,
-                  lives: lives,
-                  onPlay: () {},
+          for (final locale in AppLocalizations.supportedLocales) {
+            for (final (index, puzzle)
+                in launchCatalogs[name]!.puzzles.indexed) {
+              await tester.pumpWidget(
+                MaterialApp(
+                  locale: locale,
+                  localizationsDelegates: const [
+                    AppLocalizations.delegate,
+                    ...GlobalMaterialLocalizations.delegates,
+                  ],
+                  supportedLocales: AppLocalizations.supportedLocales,
+                  home: CardEditionScope(
+                    edition: edition,
+                    child: PhasePreview(
+                      puzzle: puzzle,
+                      phaseNumber: index + 1,
+                      artwork: artwork,
+                      lives: lives,
+                      onPlay: () {},
+                    ),
+                  ),
                 ),
-              ),
-            ),
-          );
-          await tester.pumpAndSettle();
-          final objective = puzzleWords(strings, puzzle.textKey).objective;
-          final body = find.text(objective);
-          final reason = '${puzzle.id} ${locale.languageCode}';
-          final image = find.descendant(
-            of: find.byType(PaintedPuzzleScene),
-            matching: find.byType(Image),
-          );
-          expect(
-            tester.widget<Image>(image).image,
-            AssetImage(GameplayPainting.assetFor(puzzle.scene)),
-            reason: reason,
-          );
-          expect(objective.trim(), isNotEmpty, reason: reason);
-          expect(body.hitTestable(), findsOneWidget, reason: reason);
-          final content = find.ancestor(
-            of: body,
-            matching: find.byType(Column),
-          );
-          expect(
-            tester.getSize(body).width,
-            tester.getSize(content.first).width,
-            reason: reason,
-          );
-        }
-      }
-    });
+              );
+              await tester.pumpAndSettle();
+              BoardUiHarness.verifyLaunch(
+                tester,
+                puzzle,
+                index + 1,
+                label: '$name ${puzzle.id} ${locale.languageCode}',
+              );
+            }
+          }
+        },
+      );
+    }
   }
 
   testWidgets('Market Day shares its story goal with the launch dialog', (
@@ -3496,6 +3502,12 @@ void main() {
     expect(paintedIcon(TrailArt.spentLife), findsNWidgets(5));
     await tester.tap(phase);
     await tester.pumpAndSettle();
+    BoardUiHarness.verifyLaunch(
+      tester,
+      quickCatalog.puzzles.single,
+      1,
+      label: 'zero lives',
+    );
     expect(
       tester
           .widget<FilledButton>(

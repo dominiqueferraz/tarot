@@ -306,26 +306,17 @@ Future<void> replayElementChapter(
   final freePlayShapeCascades = <ElementMove>{};
   var playedWideSwords = false;
   var checkedStraightStroke = false;
-  for (final puzzle in catalog.puzzles) {
+  for (final (index, puzzle) in catalog.puzzles.indexed) {
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     await tester.ensureVisible(stop);
     await tester.tap(stop);
     await tester.pumpAndSettle();
-    expect(
-      find.text(elementObjective(s, puzzle)),
-      findsOneWidget,
-      reason: puzzle.id,
-    );
-    BoardUiHarness.verifyCountdown(
+    BoardUiHarness.verifyLaunch(
       tester,
-      ElementDeal(puzzle),
-      find.byType(ElementGoals),
+      puzzle,
+      index + 1,
+      label: '${edition.name} ${puzzle.id}',
     );
-    if (puzzle.id == '016') {
-      for (final form in [s.elementFresh, s.elementHalf, s.elementCrystal]) {
-        expect(find.text(form), findsOneWidget);
-      }
-    }
     final play = find.widgetWithText(DialogAction, s.play);
     await tester.ensureVisible(play);
     await tester.tap(play);
@@ -337,6 +328,7 @@ Future<void> replayElementChapter(
       expect(find.text(s.elementWaterRule), findsOneWidget);
       await selectHelpLesson(tester, s, s.elementSalt);
       expect(find.text(s.elementSaltRule), findsOneWidget);
+      expect(find.byType(SaltStages), findsOneWidget);
       await tester.tap(find.byTooltip(s.close));
       await tester.pumpAndSettle();
     }
@@ -531,7 +523,13 @@ Future<void> replayElementChapter(
           ];
           expect(find.text(hints[deal.moves]), findsOneWidget);
         }
+        final sulfurGuide = puzzle.id == '025' && deal.lesson != null;
+        if (sulfurGuide) BoardUiHarness.verifySulfurGuide(tester, deal);
         final drag = await tester.startGesture(center(cells.first));
+        if (sulfurGuide) {
+          await tester.pump();
+          expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
+        }
         for (final i in cells.skip(1)) {
           if (puzzle.id == '011' && deal.moves == 0 && i == cells[2]) {
             final dx =
