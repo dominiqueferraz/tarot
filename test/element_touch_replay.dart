@@ -75,6 +75,18 @@ Future<void> checkFastMode(
   }
 }
 
+Future<void> _pumpToAnimationFrame(
+  WidgetTester tester,
+  bool Function() visible,
+  String description,
+) async {
+  for (var frame = 0; frame < 80; frame++) {
+    if (visible()) return;
+    await tester.pump(const Duration(milliseconds: 24));
+  }
+  fail('Missing animation frame: $description');
+}
+
 Future<void> replayElementChapter(
   WidgetTester tester,
   CardEdition edition, {
@@ -406,25 +418,28 @@ Future<void> replayElementChapter(
           for (final (index, resolution) in stroke.resolutions.indexed) {
             if (index > 0) {
               final refill = resolution.refillBefore!;
-              await tester.pump(const Duration(milliseconds: 430));
-              expect(
-                find.byKey(const Key('numbered-card-burst')),
-                findsNothing,
-              );
               final landed = refill.armed.first;
               final falling = find.byKey(
                 Key('armed-fall-${puzzle.size.cellLabel(landed)}'),
               );
-              expect(falling, findsOneWidget);
-              final dy = tester
-                  .getCenter(
-                    find.descendant(
-                      of: falling,
-                      matching: find.byType(ElementGlyph),
-                    ),
-                  )
-                  .dy;
               final distance = refill.falls[landed]!;
+              final glyph = find.descendant(
+                of: falling,
+                matching: find.byType(ElementGlyph),
+              );
+              await _pumpToAnimationFrame(tester, () {
+                if (glyph.evaluate().length != 1) return false;
+                if (distance == 0) return true;
+                final dy = tester.getCenter(glyph).dy;
+                return dy > center(landed).dy - distance * pitch &&
+                    dy < center(landed).dy;
+              }, 'falling card at ${puzzle.id} wave $index');
+              expect(
+                find.byKey(const Key('numbered-card-burst')),
+                findsNothing,
+              );
+              expect(falling, findsOneWidget);
+              final dy = tester.getCenter(glyph).dy;
               expect(landed, resolution.origin);
               if (distance == 0) {
                 expect(dy, closeTo(center(landed).dy, .1));
@@ -443,10 +458,26 @@ Future<void> replayElementChapter(
                   'scenic-${puzzle.id}-move-${deal.moves}-${stroke.kind.name}-before-$index-falling',
                 );
               }
-              await tester.pump(const Duration(milliseconds: 430));
-            } else {
-              await tester.pump(const Duration(milliseconds: 230));
             }
+            await _pumpToAnimationFrame(tester, () {
+              if (find
+                  .byKey(const Key('numbered-card-burst'))
+                  .evaluate()
+                  .isEmpty) {
+                return false;
+              }
+              return resolution.disappearing.every((cell) {
+                final fade = find.byKey(
+                  Key('evaporate-${puzzle.size.cellLabel(cell)}'),
+                );
+                if (fade.evaluate().length != 1) return false;
+                final opacity = tester
+                    .widget<FadeTransition>(fade)
+                    .opacity
+                    .value;
+                return opacity > .2 && opacity < .8;
+              });
+            }, 'evaporating wave $index in ${puzzle.id}');
             expect(
               find.byKey(const Key('numbered-card-burst')),
               findsOneWidget,
