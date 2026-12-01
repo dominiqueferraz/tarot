@@ -759,6 +759,45 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  double get _normalFallEnd => deal.formedAt == null
+      ? 1.0
+      : normalFall.inMilliseconds / formationFall.inMilliseconds;
+
+  Widget _settlingGlyph(int cell, double pitch) {
+    final glyph = ElementGlyph(deal.board[cell], widget.artwork);
+    final formed = deal.formedAt == cell;
+    final distance = deal.fallRows[cell] ?? 0;
+    if (!settling || (!formed && distance == 0)) return glyph;
+    final curve = formed
+        ? const Interval(.22, .88, curve: Curves.easeInOut)
+        : Interval(0, _normalFallEnd, curve: Curves.easeOut);
+    return AnimatedBuilder(
+      animation: evaporation,
+      child: glyph,
+      builder: (context, child) {
+        final t = 1 - evaporation.value;
+        return Transform.translate(
+          offset: Offset(
+            0,
+            -(1 - curve.transform(evaporation.value)) * distance * pitch,
+          ),
+          child: formed
+              ? Transform.rotate(
+                  angle: -.16 * t,
+                  child: Transform.scale(
+                    scale:
+                        1 -
+                        .28 * t +
+                        .15 * math.sin(math.pi * evaporation.value),
+                    child: child,
+                  ),
+                )
+              : child,
+        );
+      },
+    );
+  }
+
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
     final tiles = currentRefill?.board ?? deal.board;
@@ -788,37 +827,49 @@ class _ElementPageState extends State<ElementPage>
         : path.lastOrNull;
     Offset center(int i) =>
         Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
-    void sample(Offset at, {bool exact = false}) {
-      final x = at.dx / pitch, y = at.dy / pitch;
-      if (!exact &&
-          ((x - x.floor() - .5).abs() > .38 ||
-              (y - y.floor() - .5).abs() > .38)) {
-        return;
+    void sampleTo(Offset end) {
+      final start = previousSample!;
+      final delta = end - start;
+      final steps = (delta.distance / (pitch * .25)).ceil();
+      for (var step = 1; step <= steps; step++) {
+        final at = start + delta * (step / steps);
+        final x = at.dx / pitch, y = at.dy / pitch;
+        if ((x - x.floor() - .5).abs() <= .38 &&
+            (y - y.floor() - .5).abs() <= .38) {
+          final cell = size.cellAt(x.floor(), y.floor());
+          if (cell != null) visit(cell);
+        }
       }
-      final i = size.cellAt(x.floor(), y.floor());
-      if (i != null) visit(i);
+      previousSample = end;
     }
 
     return Listener(
       key: const Key('element-board'),
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
-        if (deal.finished || resolving || pointer != null) return;
+        if (deal.finished || firing != null || pointer != null) return;
+        final at = e.localPosition;
+        final cell = size.cellAt(
+          (at.dx / pitch).floor(),
+          (at.dy / pitch).floor(),
+        );
+        if (cell == null || deal.board[cell] == ElementTile.water) return;
+        if (settling) {
+          final falling =
+              (deal.fallRows[cell] ?? 0) != 0 &&
+              evaporation.value < _normalFallEnd;
+          if (deal.formedAt == cell || falling) return;
+          evaporation.stop();
+          settling = false;
+        }
         focus.requestFocus();
         pointer = e.pointer;
         path = [];
-        previousSample = e.localPosition;
-        sample(e.localPosition, exact: true);
+        previousSample = at;
+        visit(cell);
       },
       onPointerMove: (e) {
-        if (e.pointer != pointer) return;
-        final start = previousSample ?? e.localPosition,
-            delta = e.localPosition - start;
-        final steps = math.max(1, (delta.distance / (pitch * .25)).ceil());
-        for (var i = 1; i <= steps; i++) {
-          sample(start + delta * (i / steps));
-        }
-        previousSample = e.localPosition;
+        if (e.pointer == pointer) sampleTo(e.localPosition);
       },
       onPointerCancel: (e) {
         if (e.pointer == pointer) {
@@ -830,7 +881,7 @@ class _ElementPageState extends State<ElementPage>
       },
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
-        sample(e.localPosition, exact: true);
+        sampleTo(e.localPosition);
         commit();
       },
       child: SizedBox(
@@ -882,59 +933,7 @@ class _ElementPageState extends State<ElementPage>
                         padding: EdgeInsets.all(pitch * .10),
                         child: firing != null
                             ? _firingGlyph(i, pitch, firing!)
-                            : TweenAnimationBuilder<double>(
-                                key: ValueKey((deal.moves, i)),
-                                tween: Tween(begin: 1.0, end: 0.0),
-                                duration:
-                                    MediaQuery.disableAnimationsOf(context)
-                                    ? Duration.zero
-                                    : GameMotion.durationOf(
-                                        context,
-                                        deal.formedAt == i
-                                            ? formationFall
-                                            : normalFall,
-                                      ),
-                                curve: deal.formedAt == i
-                                    ? Curves.linear
-                                    : Curves.easeOut,
-                                builder: (context, t, child) {
-                                  final formed = deal.formedAt == i;
-                                  final distance = deal.fallRows[i] ?? 0;
-                                  final elapsed = 1 - t;
-                                  final fall = formed
-                                      ? const Interval(
-                                          .22,
-                                          .88,
-                                          curve: Curves.easeInOut,
-                                        ).transform(elapsed)
-                                      : elapsed;
-                                  return Transform.translate(
-                                    offset: Offset(
-                                      0,
-                                      -(1 - fall) * distance * pitch,
-                                    ),
-                                    child: formed
-                                        ? Transform.rotate(
-                                            angle: -.16 * t,
-                                            child: Transform.scale(
-                                              scale:
-                                                  1 -
-                                                  .28 * t +
-                                                  .15 *
-                                                      math.sin(
-                                                        math.pi * elapsed,
-                                                      ),
-                                              child: child,
-                                            ),
-                                          )
-                                        : child,
-                                  );
-                                },
-                                child: ElementGlyph(
-                                  deal.board[i],
-                                  widget.artwork,
-                                ),
-                              ),
+                            : _settlingGlyph(i, pitch),
                       ),
                     ),
                   ),

@@ -65,6 +65,10 @@ void main() {
   }
 
   testWidgets(
+    'quick traces survive sparse events and refill',
+    checkQuickTraces,
+  );
+  testWidgets(
     'Fast Mode saves the setting and speeds up a Salt trace',
     checkFastMode,
   );

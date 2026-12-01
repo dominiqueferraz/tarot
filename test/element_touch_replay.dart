@@ -16,6 +16,71 @@ import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
 
+Future<void> checkQuickTraces(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '003');
+  final deal = ElementDeal(puzzle);
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: CardEdition.scenic,
+      unlockedPuzzle: puzzle.id,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, puzzle.id);
+  final rect = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = rect.width / puzzle.size.columns;
+  Offset center(String label) {
+    final i = puzzle.size.parseCell(label);
+    return rect.topLeft +
+        Offset(
+          (puzzle.size.columnOf(i) + .5) * pitch,
+          (puzzle.size.rowOf(i) + .5) * pitch,
+        );
+  }
+
+  final trace = await tester.startGesture(center('A4'), pointer: 41);
+  await trace.moveTo(center('B4'));
+  await trace.updateWithCustomEvent(
+    PointerUpEvent(pointer: 41, position: center('F4')),
+  );
+  expect(
+    deal.play(
+      'A4 B4 C4 D4 E4 F4'.split(' ').map(puzzle.size.parseCell).toList(),
+    ),
+    isTrue,
+  );
+  await tester.pump();
+  final s = lookupAppLocalizations(const Locale('en'));
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final next = await tester.startGesture(center('C7'));
+  await next.moveTo(center('E7'));
+  await next.up();
+  expect(
+    deal.play('C7 D7 E7'.split(' ').map(puzzle.size.parseCell).toList()),
+    isTrue,
+  );
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+  BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+}
+
 Future<void> checkFastMode(
   WidgetTester tester, {
   Artwork? loadedArt,
@@ -64,13 +129,15 @@ Future<void> checkFastMode(
     if (tester.binding is AutomatedTestWidgetsFlutterBinding) {
       await tester.pump(const Duration(milliseconds: 200));
       expect(vapour, enabled ? findsNothing : findsOneWidget);
+      if (!enabled) await tester.pump(const Duration(milliseconds: 120));
+      await tester.pump();
+      expect(find.text(s.elementSaltAgeHint), findsNothing);
+      final duration = Duration(milliseconds: enabled ? 110 : 220);
+      await tester.pump(duration - const Duration(milliseconds: 1));
+      expect(find.text(s.elementSaltAgeHint), findsNothing);
+      await tester.pump(const Duration(milliseconds: 1));
     }
     await tester.pumpAndSettle();
-    final tile = find.byKey(const ValueKey((1, 0)));
-    expect(
-      tester.widget<TweenAnimationBuilder<double>>(tile).duration,
-      Duration(milliseconds: enabled ? 110 : 220),
-    );
     expect(find.text(s.elementSaltAgeHint), findsOneWidget);
   }
 }
