@@ -10,12 +10,17 @@ import 'package:tarot_squared/fool/stroke.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
 
+int scoredGoals(ElementDeal deal) => deal.level.goals.entries.fold(
+  0,
+  (total, goal) => total + (deal.progress[goal.key] ?? 0).clamp(0, goal.value),
+);
+
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
   final summary = <String>[
-    'Level | Objective | Fastest | Three-star par | Limit | Alternate | Recovery | Pips or grains needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3)',
+    'Level | Objective | Fastest | Three-star par | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3)',
     '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
   ];
   tearDownAll(() {
@@ -191,6 +196,40 @@ void main() {
       );
     });
   }
+  test('element debuts carry their goals and unlocked card ranks forward', () {
+    for (final puzzle in catalog.puzzles) {
+      final number = int.parse(puzzle.id);
+      final level = puzzle.elements!;
+      final goals = level.goals;
+      final ranks = goals.keys.where((tile) => tile.numbered);
+      expect(goals.values, everyElement(greaterThan(0)), reason: puzzle.id);
+      expect(
+        goals.containsKey(ElementTile.salt),
+        number >= 16,
+        reason: puzzle.id,
+      );
+      expect(
+        goals.containsKey(ElementTile.sulfur),
+        number >= 25,
+        reason: puzzle.id,
+      );
+      if (number < 16) {
+        expect(goals.keys.every((tile) => tile.pip), isTrue, reason: puzzle.id);
+        continue;
+      }
+      expect(goals.keys.where((tile) => tile.pip), isEmpty, reason: puzzle.id);
+      expect(ranks, isNotEmpty, reason: puzzle.id);
+      for (final rank in ranks) {
+        expect(rank.cardSuit, isNull, reason: puzzle.id);
+        expect(
+          rank.rank,
+          inInclusiveRange(2, level.maxRank),
+          reason: puzzle.id,
+        );
+      }
+    }
+  });
+
   test('the opening trace drops a Cup into the fourth corner', () {
     final deal = ElementDeal(catalog.puzzles.first);
     final square = deal.level.guide[1];
@@ -475,12 +514,20 @@ void main() {
         }
         if (deal.level.maxRank < 2) continue;
         for (var i = 0; i < deal.board.length; i++) {
-          if (!puzzle.masked.contains(i)) deal.board[i] = ElementTile.wand;
+          if (!puzzle.masked.contains(i) && deal.cracksAt(i) == 0) {
+            deal.board[i] = ElementTile.wand;
+          }
         }
-        final first = deal.board.indexOf(ElementTile.wand);
+        final first = deal.board.indexed
+            .firstWhere(
+              (cell) =>
+                  cell.$2.pip &&
+                  deal.size.neighbours(cell.$1).any((n) => deal.board[n].pip),
+            )
+            .$1;
         final neighbor = deal.size
             .neighbours(first)
-            .firstWhere((i) => !puzzle.masked.contains(i));
+            .firstWhere((i) => deal.board[i].pip);
         deal.board[first] = ElementTile.wand2;
         deal.board[neighbor] = ElementTile.coin2;
         final tap = deal.inspect([first])!;
@@ -495,11 +542,12 @@ void main() {
             (o) =>
                 o.diamond == diamond &&
                 o.inside.isNotEmpty &&
-                o.inside.any((i) => !puzzle.masked.contains(i)),
+                o.area.every(
+                  (i) => o.inside.contains(i) || deal.cracksAt(i) == 0,
+                ) &&
+                o.inside.any((i) => deal.board[i].pip),
           );
-          final source = outline.inside.firstWhere(
-            (i) => !puzzle.masked.contains(i),
-          );
+          final source = outline.inside.firstWhere((i) => deal.board[i].pip);
           for (final cell in outline.path) {
             deal.board[cell] = ElementTile.cup;
           }
@@ -644,10 +692,11 @@ void main() {
     );
     expect(stroke.cells, isNot(contains(at('A6'))));
     expect(stroke.cells, isNot(contains(at('D4'))));
-    expect(d.gains(stroke), 0);
+    final preview = d.gains(stroke);
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
     expect(d.progress[ElementTile.salt] ?? 0, 0);
+    expect(scoredGoals(d), preview);
     expect(d.board.where((tile) => tile.numbered), [ElementTile.coin2]);
     expect(d.board, contains(ElementTile.fool));
   });
@@ -694,10 +743,11 @@ void main() {
     expect(stroke.resolutions.map((r) => r.origin), ['C3', 'D3', 'C4'].map(at));
     expect(stroke.resolutions[2].refillBefore!.board[grain].hits, 1);
     expect(stroke.resolutions.last.disappearing, contains(grain));
-    expect(d.gains(stroke), 1);
+    final preview = d.gains(stroke);
     expect(d.play(stroke.path), isTrue);
     expect(d.moves, 1);
     expect(d.progress[ElementTile.salt], 1);
+    expect(scoredGoals(d), preview);
     expect(d.board.where((tile) => tile.numbered), isEmpty);
   });
   test('each enclosure and each card footprint removes one Salt stage', () {
@@ -854,9 +904,13 @@ void main() {
       );
       final gain = d.gains(stroke);
       final previous = d.progress[ElementTile.salt] ?? 0;
+      final before = scoredGoals(d);
       expect(d.play(stroke.path), isTrue);
-      expect((d.progress[ElementTile.salt] ?? 0) - previous, gain);
-      expect(gain, [2, 0, 0, 1, 0, 0, 2][turn]);
+      expect(scoredGoals(d) - before, gain);
+      expect(
+        (d.progress[ElementTile.salt] ?? 0) - previous,
+        [2, 0, 0, 1, 0, 0, 2][turn],
+      );
     }
     final diamond = d.inspect(d.lesson!)!;
     expect(diamond.kind, ElementMove.diamond);
@@ -871,29 +925,49 @@ void main() {
 
   test('Salt traces mix stages and cannot fill a blank or join a pip', () {
     for (final puzzle in catalog.puzzles.skip(20)) {
-      final d = ElementDeal(puzzle), at = d.size.parseCell;
+      final d = ElementDeal(puzzle);
       while (d.lesson != null) {
         expect(d.play(d.lesson!), isTrue);
       }
-      final path = ['A5', 'B5', 'C5'].map(at).toList();
+      d.progress.clear();
+      for (var i = 0; i < d.board.length; i++) {
+        if (!puzzle.masked.contains(i) && d.cracksAt(i) == 0) {
+          d.board[i] = ElementTile.wand;
+        }
+      }
+      final size = d.size;
+      final first = d.board.indexed.firstWhere((entry) {
+        final cell = entry.$1;
+        return size.rowOf(cell) > 0 &&
+            size.columnOf(cell) + 3 < size.columns &&
+            [
+              cell,
+              cell + 1,
+              cell + 2,
+              cell + 3,
+              cell - size.columns,
+              cell + 1 - size.columns,
+            ].every((i) => d.board[i].pip);
+      }).$1;
+      final path = [first, first + 1, first + 2];
       d.board[path[0]] = ElementTile.salt;
       d.board[path[1]] = ElementTile.semi;
       d.board[path[2]] = ElementTile.crystal;
-      d.board[at('D5')] = ElementTile.blank;
-      d.board[at('A4')] = ElementTile.wand;
+      d.board[first + 3] = ElementTile.blank;
+      d.board[first - size.columns] = ElementTile.wand;
       expect(d.inspect([path.first]), isNull);
-      expect(d.inspect([path.first, at('B4')]), isNull);
-      expect(d.inspect([...path, at('D5')]), isNull);
-      expect(d.inspect([at('A4'), path.first]), isNull);
+      expect(d.inspect([path.first, first + 1 - size.columns]), isNull);
+      expect(d.inspect([...path, first + 3]), isNull);
+      expect(d.inspect([first - size.columns, path.first]), isNull);
       expect(d.cardDestinations(path), isEmpty);
       expect(
         d.options().any((a) => a.path.join(',') == path.join(',')),
         isTrue,
       );
-      final previous = d.progress[ElementTile.salt] ?? 0;
-      expect(d.gains(d.inspect(path)!), 1);
+      final credit = d.level.goals.containsKey(ElementTile.salt) ? 1 : 0;
+      expect(d.gains(d.inspect(path)!), credit);
       expect(d.play(path.reversed.toList()), isTrue);
-      expect(d.progress[ElementTile.salt], previous + 1);
+      expect(d.progress[ElementTile.salt] ?? 0, credit);
       expect(d.board[path[1]], ElementTile.fractured);
       expect(d.board[path[2]], ElementTile.chipped);
     }

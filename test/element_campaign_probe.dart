@@ -69,12 +69,19 @@ ElementRun probeElementLevel(
                 (m) =>
                     m.kind == ElementMove.make ||
                     m.kind == ElementMove.tap ||
-                    m.kind == ElementMove.renew,
+                    m.kind == ElementMove.renew ||
+                    m.kind == ElementMove.transmute,
               )
               .toList()
             ..shuffle(random);
-      final traces = options.where((m) => m.kind == ElementMove.trace).toList()
-        ..shuffle(random);
+      final traces =
+          options
+              .where(
+                (m) =>
+                    m.kind == ElementMove.trace || m.kind == ElementMove.spark,
+              )
+              .toList()
+            ..shuffle(random);
       options
         ..clear()
         ..addAll(shapes.take(style == ElementPlayStyle.beginner ? 1 : 3))
@@ -87,13 +94,36 @@ ElementRun probeElementLevel(
         style == ElementPlayStyle.search &&
         (seed % 7 == 6 ||
             seed % 4 == 1 && !recovered && gains.any((n) => n < bestGain));
+    final missingRanks = {
+      for (final goal in deal.level.goals.entries)
+        if (goal.key.numbered && (deal.progress[goal.key] ?? 0) < goal.value)
+          goal.key.rank,
+    };
+    final ranksToMake = {
+      for (final rank in missingRanks)
+        if (!deal.board.any((tile) => tile.rank == rank)) rank,
+    };
     var best = -double.infinity, choice = 0;
     for (var i = 0; i < options.length; i++) {
       final move = options[i];
       final softMiss = puzzle.elements!.saltEvery > 0 && weak && seed % 7 != 6;
       if (softMiss && gains[i] == bestGain) continue;
       final salt = move.cells.where((cell) => deal.board[cell].grain).length;
+      final preparesRank =
+          move.kind == ElementMove.make &&
+          ranksToMake.contains(move.path.length - 1);
+      final firesRequestedRank =
+          missingRanks.isNotEmpty &&
+          move.resolutions.any((wave) {
+            final origin = wave.origin;
+            return origin != null &&
+                missingRanks.contains(
+                  (wave.refillBefore?.board ?? deal.board)[origin].rank,
+                );
+          });
       final weight =
+          (preparesRank ? 4.0 : 0.0) +
+          (firesRequestedRank ? 3.0 : 0.0) +
           gains[i] * 5 +
           (move.kind == ElementMove.renew
               ? salt * (seed % 3 == 0 ? 0 : 1.8)
@@ -116,7 +146,7 @@ ElementRun probeElementLevel(
     }
     final move = options[choice];
     if (deal.lesson == null) {
-      if (move.kind == ElementMove.trace) {
+      if (move.kind == ElementMove.trace || move.kind == ElementMove.spark) {
         traceMoves++;
         traceGain += gains[choice];
       } else if (move.kind == ElementMove.rectangle ||

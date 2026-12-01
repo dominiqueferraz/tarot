@@ -231,6 +231,8 @@ class GameplayComposition {
     required this.foolFeet,
     required this.foolLeft,
     this.foolLight,
+    this.framingTop,
+    this.character = Art.fool,
   });
 
   static const imageAspectRatio = 944 / 1680;
@@ -241,16 +243,44 @@ class GameplayComposition {
   final double foolFeet;
   final double foolLeft;
   final Color? foolLight;
+  final Art character;
 
-  double get _foolCenter => (foolHead.top + foolFeet) / 2;
+  final double? framingTop;
 
-  static GameplayComposition forScene(PuzzleScene scene) =>
-      _gameplayCompositions[scene]!;
+  double get _subjectTop => framingTop ?? foolHead.top;
+  double get _subjectCenter => (_subjectTop + foolFeet) / 2;
+
+  static GameplayComposition forScene(PuzzleScene scene) {
+    if (!scene.isWinter) return _gameplayCompositions[scene]!;
+    final archive = scene == PuzzleScene.winter050;
+    const archiveSign = Rect.fromLTWH(.38, .296, .106, .064);
+    final figure = _winterFigurePlacements[scene]!;
+    final top = figure.feet - figure.height;
+    return GameplayComposition(
+      Rect.fromLTRB(
+        .005,
+        archive ? .286 : math.min(.32, top - .03),
+        .99,
+        figure.feet + .025,
+      ),
+      archive ? const {TargetLabel.harbourLamp: archiveSign} : const {},
+      foolHead: Rect.fromLTWH(
+        figure.left,
+        top,
+        figure.height * .8,
+        figure.height * .25,
+      ),
+      foolFeet: figure.feet,
+      foolLeft: figure.left,
+      framingTop: archive ? archiveSign.top : null,
+      character: Art.magician,
+    );
+  }
 
   double portraitGapFor(double width, Iterable<TargetLabel> targets) {
-    final center = _foolCenter;
+    final center = _subjectCenter;
     final imageHeight = width / imageAspectRatio;
-    var extent = (foolFeet - foolHead.top) / 2;
+    var extent = (foolFeet - _subjectTop) / 2;
     for (final label in targets) {
       final goal = goals[label];
       if (goal == null) continue;
@@ -272,7 +302,7 @@ class GameplayComposition {
     return Rect.fromLTWH(
       painting.left + foolLeft * painting.width,
       painting.top + foolHead.top * painting.height,
-      height * Art.fool.rasterSize.aspectRatio,
+      height * character.rasterSize.aspectRatio,
       height,
     );
   }
@@ -288,12 +318,12 @@ class GameplayComposition {
 
   void paintFool(Canvas canvas, Artwork artwork, Rect painting) {
     final figure = _foolBounds(painting);
-    const sprite = Art.fool;
+    final sprite = character;
     final scale = figure.height / sprite.rasterSize.height;
     final pivot = sprite.pivot * scale;
     canvas.save();
     canvas.translate(figure.left, figure.top);
-    const FoolFootingPainter().paint(canvas, figure.size);
+    FoolFootingPainter(character: character).paint(canvas, figure.size);
     canvas.restore();
 
     artwork.paint(
@@ -316,7 +346,7 @@ class GameplayComposition {
   Rect place(Size image, Rect stage, Rect window, {Rect? title}) {
     final painted = image * (window.width / image.width);
     final midpoint = ((title?.bottom ?? stage.top) + window.bottom) / 2;
-    return Offset(window.left, midpoint - _foolCenter * painted.height) &
+    return Offset(window.left, midpoint - _subjectCenter * painted.height) &
         painted;
   }
 
@@ -357,34 +387,26 @@ class _SceneryPainter extends CustomPainter {
       ..filterQuality = FilterQuality.medium;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
-    if (painting.top <= 0 && painting.bottom >= size.height) {
-      canvas.drawImageRect(image, source, painting, brush);
-    } else {
-      final top = composition.foreground.top;
-      final bottom = composition.foreground.bottom;
-      final middleTop = painting.top + top * painting.height;
-      final middleBottom = painting.top + bottom * painting.height;
-      void paintBand(double from, double to, double y0, double y1) {
-        canvas.drawImageRect(
-          image,
-          Rect.fromLTRB(
-            0,
-            from * source.height,
-            source.width,
-            to * source.height,
-          ),
-          Rect.fromLTRB(painting.left, y0, painting.right, y1),
-          brush,
-        );
-      }
-
-      paintBand(0, top, math.min(0, painting.top), middleTop);
-      paintBand(top, bottom, middleTop, middleBottom);
-      paintBand(
-        bottom,
-        1,
-        middleBottom,
-        math.max(size.height, painting.bottom),
+    canvas.drawImageRect(image, source, painting, brush);
+    if (painting.top > 0) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, 0, source.width, 1),
+        Rect.fromLTRB(painting.left, 0, painting.right, painting.top),
+        brush,
+      );
+    }
+    if (painting.bottom < size.height) {
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(0, source.height - 1, source.width, 1),
+        Rect.fromLTRB(
+          painting.left,
+          painting.bottom,
+          painting.right,
+          size.height,
+        ),
+        brush,
       );
     }
     composition.paintFool(canvas, artwork, painting);

@@ -7,11 +7,11 @@ One numbering, one schedule and one sheet per chapter. [Mechanics](mechanics.md)
 | Part | Levels | Chapters | Debuts |
 |---|---|---|---|
 | Prologue | 001–024 | The Fool | Opening rules at 001, water at 002, then every five levels |
-| Act I · The tools | 025–170 | I–VII | The Magician at 025, then the established slots from 031 |
+| Act I · The tools | 025–170 | I–VII | The Magician chapter opens at 025, then the established slots from 031 |
 | Act II · The countdowns | 171–310 | VIII–XIV | Every ten |
 | Act III · The world answers | 311–450 | XV–XXI | Every twenty |
 
-The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs through 050. Later chapters have 20 levels. Each chapter opens with its trump. In Acts I and II from 051, a board rule follows ten levels later. Act III adds trumps only, because the pool is large enough to recombine. The move to twenty-level spacing is recorded here at 311, an eligible slot under ten-level spacing. Chapters can grow later without moving a debut earlier. [Cadence rule](product-requirements.md#mechanic-introduction-cadence)
+The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs through 050. Later chapters have 20 levels. From 051, each chapter opens with its trump. In Acts I and II from 051, a board rule follows ten levels later. Act III adds trumps only, because the pool is large enough to recombine. The move to twenty-level spacing is recorded here at 311, an eligible slot under ten-level spacing. Chapters can grow later without moving a debut earlier. [Cadence rule](product-requirements.md#mechanic-introduction-cadence)
 
 ## Schedule
 
@@ -23,11 +23,24 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | 002 | Fixed water gaps. Keep the two-suit objective. |
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a larger Swords square to fire a Three. |
 | 011 | Diamonds. Clear the tips’ suit across the board and hit every enclosed element. First practise the sweep with a small Cups diamond and a larger Wands diamond. A third diamond triggers a Three, which sets off a Two. |
-| 016 | Fresh Salt enters the opening and refill. Trace adjacent grains, fire cards, and close a Salt square followed by a Salt diamond. |
+| 016 | Fresh Salt enters the opening and refill. The goals ask for Salt and Twos. Trace adjacent grains, fire the Twos, then close a Salt square and a Salt diamond. |
 | 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
 | 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
 
 Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
+
+### Planned Magician schedule for the element campaign
+
+| Level | First appearance |
+|---|---|
+| 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
+| 031 | Cracked stone. Hit it with the pips of a numbered card. |
+| 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
+| 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
+
+The first Magician playtest keeps all 26 levels, including a practice stretch at 041–045. Bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
+
+In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. Each level has its own painted urban setting, shown in the preview and during play.
 
 ### Ranked campaign schedule
 
@@ -82,7 +95,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 
 ## Writing a chapter
 
-1. **Open with the trump.** Slot 1 teaches and awards it. [Awarding a trump](trumps.md#awarding-a-trump)
+1. **Teach and award the trump.** Use the debut in the schedule. From 051 this is the chapter opener. [Awarding a trump](trumps.md#awarding-a-trump)
 2. **Extend a system.** Each chapter names the system it deepens and keeps that system's objects and names.
 3. **Reprise.** At least three levels per chapter bring back an earlier trump or board rule. Give each debut a nearby free-play reprise, then bring it back with a different decision. Rotate the rules that carry the main decision across the chapter. Use winning routes to check that each planned reprise appears in free play.
 4. **Twist.** One level shows a consequence nobody expected.
@@ -118,6 +131,8 @@ The current prologue follows the [playable schedule](#playable-fool-schedule). T
 - **Levels.** [The Fool's levels](levels/00-the-fool.md)
 
 ### I · The Magician · 025–050
+
+The element campaign follows the [planned Magician schedule](#planned-magician-schedule-for-the-element-campaign). The following sheet records the ranked design.
 
 - **Trump.** Transmute, at 025.
 - **Other debuts.** Pivot traces 031 · target powers 036 · blank stones 041 · directional targets 046. Rank limit rises to Five at 025.

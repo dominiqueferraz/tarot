@@ -52,6 +52,34 @@ enum PuzzleScene {
   acrossTheWeir,
   farBank,
   sharedBerth,
+  winter025,
+  winter026,
+  winter027,
+  winter028,
+  winter029,
+  winter030,
+  winter031,
+  winter032,
+  winter033,
+  winter034,
+  winter035,
+  winter036,
+  winter037,
+  winter038,
+  winter039,
+  winter040,
+  winter041,
+  winter042,
+  winter043,
+  winter044,
+  winter045,
+  winter046,
+  winter047,
+  winter048,
+  winter049,
+  winter050;
+
+  bool get isWinter => index >= winter025.index && index <= winter050.index;
 }
 
 enum PuzzleTextKey {
@@ -88,6 +116,32 @@ enum PuzzleTextKey {
   quayAtDusk,
   brokenJetty,
   gatedCrossing,
+  firstEmber,
+  powderFold,
+  fourMeasures,
+  painterBasin,
+  twoClocks,
+  quietBench,
+  stoneMortar,
+  stoneSill,
+  pigmentPress,
+  inkChannels,
+  heavyPress,
+  sulfurLine,
+  pastTheBend,
+  dryChannel,
+  secondProof,
+  crossGrain,
+  looseType,
+  backRoom,
+  theSill,
+  visitor,
+  tray,
+  printerLamp,
+  oneWayIn,
+  twoDoors,
+  printersError,
+  signPainter,
 }
 
 enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
@@ -536,6 +590,8 @@ class PuzzleDefinition {
 
   final ElementLevel? elements;
 
+  bool get awardsMagician => elements != null && id == "046";
+
   bool get awardsFool =>
       (elements != null && id == "021") ||
       guide.any((move) => move.cue == GuideCue.fool);
@@ -589,7 +645,17 @@ class PuzzleDefinition {
     final difficulty = data.containsKey('difficulty')
         ? _field<String>(data, 'difficulty')
         : 'normal';
-    final rows = _boardRows(_field<List<Object?>>(data, 'board'));
+    final rawRows = _field<List<Object?>>(data, 'board');
+    final stonePattern = RegExp(r'#[0-9]+');
+    final elementBoard = data.containsKey('goals');
+    final rows = _boardRows(
+      elementBoard
+          ? [
+              for (final row in rawRows)
+                row is String ? row.replaceAll(stonePattern, '#') : row,
+            ]
+          : rawRows,
+    );
     final size = BoardSize(rows.first.length, rows.length);
     final symbols = rows.join().split('');
     if (data.containsKey('goals')) {
@@ -602,7 +668,22 @@ class PuzzleDefinition {
         }
         tiles[entry.key] = tile.filledCard(entry.value);
       }
-      final level = ElementLevel(data, size, tiles);
+      final stones = <int, int>{};
+      final token = RegExp(r'#[0-9]*|.');
+      for (final (y, row) in rawRows.cast<String>().indexed) {
+        for (final (x, match) in token.allMatches(row).indexed) {
+          final value = match[0]!;
+          if (!value.startsWith('#')) continue;
+          final cracks = int.tryParse(value.substring(1));
+          if (cracks == null || cracks <= 0) {
+            throw const FormatException(
+              'A stone needs a positive crack count.',
+            );
+          }
+          stones[size.cellAt(x, y)!] = cracks;
+        }
+      }
+      final level = ElementLevel(data, size, tiles, Map.unmodifiable(stones));
       final limit = _boundedInt(data['moves'], 1, 99, 'moves');
       return PuzzleDefinition._(
         elements: level,

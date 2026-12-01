@@ -574,6 +574,14 @@ Future<void> replayElementChapter(
                 );
               }
             }
+            final burnouts = index == stroke.resolutions.length - 1
+                ? stroke.burnouts
+                : const <int>{};
+            final fading = resolution.disappearing.difference(burnouts);
+            final fadeKeys = {
+              for (final cell in fading)
+                Key('evaporate-${puzzle.size.cellLabel(cell)}'),
+            };
             await _pumpToAnimationFrame(tester, () {
               if (find
                   .byKey(const Key('numbered-card-burst'))
@@ -581,17 +589,15 @@ Future<void> replayElementChapter(
                   .isEmpty) {
                 return false;
               }
-              return resolution.disappearing.every((cell) {
-                final fade = find.byKey(
-                  Key('evaporate-${puzzle.size.cellLabel(cell)}'),
-                );
-                if (fade.evaluate().length != 1) return false;
-                final opacity = tester
-                    .widget<FadeTransition>(fade)
-                    .opacity
-                    .value;
-                return opacity > .2 && opacity < .8;
-              });
+              final visible = tester
+                  .widgetList<FadeTransition>(find.byType(FadeTransition))
+                  .where(
+                    (fade) =>
+                        fadeKeys.contains(fade.key) &&
+                        fade.opacity.value > .2 &&
+                        fade.opacity.value < .8,
+                  );
+              return visible.length == fadeKeys.length;
             }, 'evaporating wave $index in ${puzzle.id}');
             expect(
               find.byKey(const Key('numbered-card-burst')),
@@ -615,7 +621,13 @@ Future<void> replayElementChapter(
                 );
               }
             }
-            for (final i in resolution.disappearing) {
+            for (final i in burnouts) {
+              expect(
+                find.byKey(Key('sulfur-flame-${puzzle.size.cellLabel(i)}')),
+                findsOneWidget,
+              );
+            }
+            for (final i in fading) {
               final fade = tester.widget<FadeTransition>(
                 find.byKey(Key('evaporate-${puzzle.size.cellLabel(i)}')),
               );
@@ -733,6 +745,15 @@ Future<void> replayElementChapter(
     });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
+    if (puzzle.awardsMagician) {
+      final award = find.byKey(const Key('magician-power-acquisition'));
+      expect(award, findsOneWidget);
+      expect(find.text(s.elementTransmute), findsOneWidget);
+      await tester.tap(
+        find.descendant(of: award, matching: find.byTooltip(s.close)),
+      );
+      await tester.pumpAndSettle();
+    }
     if (puzzle.awardsFool) {
       final award = find.byKey(const Key('fool-power-acquisition'));
       expect(award, findsOneWidget);

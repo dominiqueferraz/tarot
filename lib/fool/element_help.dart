@@ -3,16 +3,29 @@ part of 'element_page.dart';
 class _HelpMove {
   _HelpMove(ElementDeal deal, this.stroke)
     : puzzle = deal.puzzle,
-      before = List.of(deal.board) {
+      before = List.of(deal.board),
+      wildcardShapes = {
+        for (final cell in stroke.path)
+          if (deal.board[cell] == ElementTile.wild)
+            cell: deal.inheritedTile(stroke.path, cell),
+      },
+      beforeCracks = {
+        for (final cell in deal.level.stones.keys) cell: deal.cracksAt(cell),
+      } {
     deal.play(stroke.path);
     after = List.of(deal.board);
+    afterCracks = {
+      for (final cell in deal.level.stones.keys) cell: deal.cracksAt(cell),
+    };
     falls = Map.of(deal.fallRows);
   }
   final PuzzleDefinition puzzle;
   final ElementStroke stroke;
   final List<ElementTile> before;
+  final Map<int, ElementTile> wildcardShapes;
   late final List<ElementTile> after;
-  late final Map<int, int> falls;
+  late final Map<int, int> falls, afterCracks;
+  final Map<int, int> beforeCracks;
 
   static final _catalogs = Expando<Map<HelpMechanic?, _HelpMove>>();
   static Map<HelpMechanic?, _HelpMove> examples(PuzzleCatalog catalog) =>
@@ -44,6 +57,15 @@ class _HelpMove {
               _ => HelpMechanic.elementFour,
             },
           if (action.cascades) HelpMechanic.elementCascade,
+          if (action.resolutions.any((resolution) {
+            final origin = resolution.origin;
+            if (origin == null) return false;
+            final rank =
+                (resolution.refillBefore?.board ?? deal.board)[origin].rank;
+            return rank > 0 &&
+                deal.level.goals.keys.any((goal) => goal.rank == rank);
+          }))
+            HelpMechanic.elementRankGoals,
           if (action.kind == ElementMove.diamond) HelpMechanic.elementDiamond,
           if (action.kind == ElementMove.trace &&
               tile.grain &&
@@ -52,10 +74,21 @@ class _HelpMove {
           if (action.kind == ElementMove.rectangle && tile.grain)
             HelpMechanic.elementSaltShapes,
           if (action.kind == ElementMove.renew) HelpMechanic.elementFool,
+          if (action.kind == ElementMove.trace && tile.isSulfur)
+            HelpMechanic.elementSulfur,
+          if (action.kind == ElementMove.tap &&
+              action.cells.any((i) => deal.board[i] == ElementTile.stone))
+            HelpMechanic.elementStone,
+          if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
+          if (action.kind == ElementMove.transmute)
+            HelpMechanic.elementMagician,
         };
         final move = _HelpMove(deal, action);
         for (final topic in topics) {
           examples.putIfAbsent(topic, () => move);
+        }
+        if (move.wildcardShapes.isNotEmpty) {
+          examples[HelpMechanic.elementMagician] = move;
         }
       }
     }
@@ -107,6 +140,9 @@ class _ElementDemo extends StatelessWidget {
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
     final board = landed ? move.after : refill?.board ?? move.before;
+    final cracks = landed
+        ? move.afterCracks
+        : refill?.cracks ?? move.beforeCracks;
     final clear = wave?.disappearing ?? action.cells;
     final targets = wave?.footprint ?? action.cells;
     final origin = wave?.origin;
@@ -168,6 +204,9 @@ class _ElementDemo extends StatelessWidget {
                             width: pitch,
                             height: pitch,
                             child: DecoratedBox(
+                              position: board[i] == ElementTile.stone
+                                  ? DecorationPosition.foreground
+                                  : DecorationPosition.background,
                               decoration: BoxDecoration(
                                 color:
                                     !landed && phase > 0 && targets.contains(i)
@@ -189,10 +228,30 @@ class _ElementDemo extends StatelessWidget {
                                   opacity: !landed && clear.contains(i)
                                       ? 1 - phase
                                       : 1,
-                                  child: Padding(
-                                    padding: EdgeInsets.all(pitch * .11),
-                                    child: ElementGlyph(board[i], artwork),
-                                  ),
+                                  child: board[i] == ElementTile.stone
+                                      ? CustomPaint(
+                                          painter: _StoneWall.at(
+                                            artwork,
+                                            cracks[i] ?? 1,
+                                            board,
+                                            i,
+                                            grid.columns,
+                                          ),
+                                        )
+                                      : Padding(
+                                          padding: EdgeInsets.all(pitch * .11),
+                                          child: ElementGlyph(
+                                            !landed &&
+                                                    path
+                                                        .take(last + 1)
+                                                        .contains(i)
+                                                ? move.wildcardShapes[i] ??
+                                                      board[i]
+                                                : board[i],
+                                            artwork,
+                                            cracks: cracks[i] ?? 1,
+                                          ),
+                                        ),
                                 ),
                               ),
                             ),
@@ -204,8 +263,19 @@ class _ElementDemo extends StatelessWidget {
                             lines,
                             tip,
                             time < .54,
-                            origin == null || phase == 0 ? null : at(origin),
-                            [for (final i in targets) at(i)],
+                            phase == 0
+                                ? []
+                                : [
+                                    if (action.kind == ElementMove.spark &&
+                                        index == 0)
+                                      for (final hit
+                                          in action.sparkHits.entries)
+                                        (at(hit.key), at(hit.value))
+                                    else if (origin != null)
+                                      for (final i in targets)
+                                        (at(origin), at(i)),
+                                  ],
+                            action.kind == ElementMove.spark && index == 0,
                             phase,
                             pitch,
                             artwork,
@@ -228,16 +298,17 @@ class _HelpGesture extends CustomPainter {
     this.line,
     this.tip,
     this.tracing,
-    this.origin,
-    this.targets,
+    this.rays,
+    this.spark,
     this.phase,
     this.pitch,
     this.artwork,
   );
-  final List<Offset> line, targets;
+  final List<Offset> line;
+  final List<(Offset, Offset)> rays;
+  final bool spark;
   final Offset tip;
   final bool tracing;
-  final Offset? origin;
   final double phase, pitch;
   final Artwork artwork;
   @override
@@ -258,9 +329,11 @@ class _HelpGesture extends CustomPainter {
         scale: pitch / 95,
       );
     }
-    if (origin case final from?) {
-      brush.color = traceCopper.withValues(alpha: .8 * (1 - phase));
-      for (final to in targets) {
+    if (!tracing) {
+      brush.color = (spark ? blue : traceCopper).withValues(
+        alpha: .8 * (1 - phase),
+      );
+      for (final (from, to) in rays) {
         canvas.drawLine(
           from,
           Offset.lerp(from, to, (phase * 2).clamp(0.0, 1.0))!,

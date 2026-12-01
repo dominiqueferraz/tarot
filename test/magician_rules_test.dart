@@ -1,0 +1,280 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+ElementDeal _deal(
+  List<String> board, {
+  Map<String, int> cards = const {},
+  bool mixed = false,
+  Map<String, int> goals = const {'W': 60, 'u': 10, 'a': 15, '#': 1},
+}) {
+  final catalog = jsonDecode(
+    File('assets/puzzles/elements.json').readAsStringSync(),
+  ) as Map<String, dynamic>;
+  final level = Map<String, dynamic>.from(
+    (catalog['puzzles'] as List).first as Map,
+  );
+  level.addAll({
+    'board': board,
+    'goals': goals,
+    'lesson': <String>[],
+    'maxRank': 4,
+    'saltEvery': 20,
+    'sulfurLines': mixed,
+    'openingValues': cards,
+    'foolArrival': 0,
+  });
+  catalog['puzzles'] = [level];
+  catalog['diamondFrom'] = level['id'];
+  return ElementDeal(PuzzleCatalog.parse(jsonEncode(catalog)).puzzles.single);
+}
+
+void main() {
+  test('forming a rank earns credit only when the formed card fires', () {
+    for (final rank in [2, 3, 4]) {
+      final d = _deal(['WWWW_', 'SCOOC', 'OWOWS'], goals: {'$rank': 2});
+      final at = d.size.parseCell;
+      final make = [for (var x = 4 - rank; x <= 4; x++) x];
+      expect(d.gains(d.inspect(make)!), 0);
+      expect(d.play(make), true);
+      final card = d.board[d.formedAt!];
+      expect(card.rank, rank);
+      expect(card.cardSuit, ElementTile.wand);
+      expect(d.progress, isEmpty);
+      final tap = [d.formedAt!];
+      expect(d.gains(d.inspect(tap)!), 1);
+      expect(d.play(tap), true);
+      expect(d.progress, {card.goalKey: 1});
+      d.board[at('A3')] = ElementTile.read('$rank');
+      final plainTap = [at('A3')];
+      expect(d.gains(d.inspect(plainTap)!), 1);
+      expect(d.play(plainTap), true);
+      expect(d.won, true);
+    }
+  });
+
+  test(
+    'enclosed cards advance their rank once per firing after every fall',
+    () {
+      final d = _deal(
+        ['W2W', 'O3O', 'WWW'],
+        goals: {'2': 2, '3': 1},
+        cards: {'B3': 2},
+      );
+      final path = [
+        'A1',
+        'C1',
+        'C3',
+        'A3',
+        'A1',
+      ].map(d.size.parseCell).toList();
+      final action = d.inspect(path)!;
+      expect(d.gains(action), 3);
+      expect(d.progress, isEmpty);
+      final fired = <ElementTile, int>{};
+      for (final wave in action.resolutions.skip(1)) {
+        final before = wave.refillBefore!;
+        expect(before.progress, fired);
+        final rank = before.board[wave.origin!].goalKey;
+        fired.update(rank, (v) => v + 1, ifAbsent: () => 1);
+      }
+      expect(fired, {ElementTile.two: 2, ElementTile.three: 1});
+      expect(d.play(path), true);
+      expect(d.progress, fired);
+      expect(d.won, true);
+    },
+  );
+
+  test('a spark can collect rank goals through a cascade', () {
+    final d = _deal(
+      ['CCOS', 'auW.', 'OCSW', 'SSWu'],
+      cards: {'C2': 2, 'C3': 3},
+      mixed: true,
+      goals: {'2': 1, '3': 1},
+    );
+    final path = ['A2', 'B2'].map(d.size.parseCell).toList();
+    expect(d.gains(d.inspect(path)!), 2);
+    expect(d.play(path), true);
+    expect(d.progress, {ElementTile.two: 1, ElementTile.three: 1});
+  });
+
+  test('entering a wildcard and dealing a trump grant no rank progress', () {
+    final d = _deal(['W**C', 'WWMS', '3SCC'], goals: {'3': 1});
+    final at = d.size.parseCell;
+    expect(d.gains(d.inspect([at('C2')])!), 0);
+    expect(d.play([at('C2')]), true);
+    expect(d.progress, isEmpty);
+    final stroke = d.options().firstWhere(
+      (a) =>
+          a.kind == ElementMove.trace &&
+          a.path.any((i) => d.board[i] == ElementTile.wild),
+    );
+    expect(d.gains(stroke), 0);
+    expect(d.play(stroke.path), true);
+    expect(d.progress, isEmpty);
+  });
+
+  test(
+    'a surviving Sulfur burns away on the fourth paid move without collection',
+    () {
+      final d = _deal(['WWOC', 'CCSW', 'OOWC', 'SSSu']);
+      final at = d.size.parseCell;
+      final sulfur = at('D4');
+      for (final next in [
+        ElementTile.kindling,
+        ElementTile.kindled,
+        ElementTile.burning,
+      ]) {
+        final path = d
+            .options(traceDepth: 2)
+            .firstWhere(
+              (a) =>
+                  a.kind == ElementMove.trace &&
+                  a.path.every((cell) => d.size.columnOf(cell) != 3),
+            )
+            .path;
+        expect(d.play(path), true);
+        expect(d.board[sulfur], next);
+      }
+      final pair = d
+          .options(traceDepth: 2)
+          .firstWhere(
+            (a) =>
+                a.kind == ElementMove.trace &&
+                a.path.every((cell) => d.size.columnOf(cell) != 3),
+          );
+      expect(pair.burnouts, contains(sulfur));
+      expect(d.play(pair.path), true);
+      expect(d.progress[ElementTile.sulfur], isNull);
+      expect(d.board[sulfur], isNot(ElementTile.burning));
+    },
+  );
+
+  test('the Fool restarts the clocks for both elements in place', () {
+    final d = _deal(['FWWO', 'CSSO', 'CCaa', 'SuuW']);
+    final at = d.size.parseCell;
+    d.board[at('C3')] = ElementTile.crystal;
+    d.board[at('B4')] = ElementTile.burning;
+    final action = d.inspect([at('A1')])!;
+    expect(action.burnouts, isEmpty);
+    expect(d.play(action.path), true);
+    expect(d.board[at('C3')], ElementTile.salt);
+    expect(d.board[at('B4')], ElementTile.sulfur);
+  });
+
+  test('stone blocks outlines until enough card pips have hit it', () {
+    final d = _deal(['WWWW', 'W#5WW', 'WWWW', 'WSOO'], cards: {'C2': 2});
+    final at = d.size.parseCell, rock = at('B2');
+    final corners = ['A2', 'D2', 'D3', 'A3', 'A2'].map(at).toList();
+    expect(d.inspect(corners), isNull);
+    expect(d.play([at('C2')]), true);
+    expect(d.cracksAt(rock), 3);
+    expect(d.board[rock], ElementTile.stone);
+    expect(d.progress[ElementTile.stone], isNull);
+    d.board[at('C3')] = ElementTile.wand3;
+    expect(d.gains(d.inspect([at('C3')])!), greaterThan(0));
+    expect(d.play([at('C3')]), true);
+    expect(d.cracksAt(rock), 0);
+    expect(d.board[rock], isNot(ElementTile.stone));
+    expect(d.progress[ElementTile.stone], 1);
+    for (final cell in corners) {
+      d.board[cell] = ElementTile.wand;
+    }
+    expect(d.inspect(corners)?.kind, ElementMove.rectangle);
+  });
+
+  test(
+    'only an unlocked mixed trace sparks, once along each straight segment',
+    () {
+      const board = ['au..', 'WaWW', 'W#3OW', 'WOWW'];
+      final d = _deal(board, mixed: true), locked = _deal(board);
+      final at = d.size.parseCell;
+      final path = ['A1', 'B1', 'B2'].map(at).toList();
+      expect(locked.inspect(path), isNull);
+      final a = d.inspect(path)!;
+      expect(a.kind, ElementMove.spark);
+      expect(a.sparkLines, [
+        [at('B1')],
+        [at('B2'), at('B3')],
+      ]);
+      expect(a.sparkHits, {at('B2'): at('B3')});
+      expect(d.play(path), true);
+      expect(d.cracksAt(at('B3')), 1);
+      expect(d.progress[ElementTile.sulfur], 1);
+      expect(d.progress[ElementTile.salt], 2);
+    },
+  );
+
+  test('sparked cards join the cascade and surviving elements age once', () {
+    final d = _deal(
+      ['CCOS', 'auW.', 'OCSW', 'SSWu'],
+      cards: {'C2': 2, 'C3': 3},
+      mixed: true,
+    );
+    final at = d.size.parseCell;
+    final path = [at('A2'), at('B2')], action = d.inspect(path)!;
+    expect(action.sparkHits, {at('B2'): at('C2')});
+    expect(action.resolutions.map((r) => r.origin), [null, at('C2'), at('C3')]);
+    expect(d.play(path), true);
+    expect(d.progress[ElementTile.sulfur], 2);
+  });
+
+  test('four distinct random landings replay exactly and preserve the water and stone', () {
+    const board = ['MWCO', 'WWWW', '..#2O', 'uCCS'];
+    final a = _deal(board), b = _deal(board);
+    final targets = a.inspect([0])!.cells;
+    expect(targets.length, 4);
+    expect(a.inspect([0])!.cells, targets);
+    expect(b.inspect([0])!.cells, targets);
+    expect(targets.every((i) => a.board[i].pip), true);
+    expect(a.play([0]), true);
+    expect(b.play([0]), true);
+    expect(a.board, b.board);
+    expect(a.board.where((t) => t == ElementTile.wild).length, 4);
+    expect(targets.every((i) => a.board[i] == ElementTile.wild), true);
+    expect(a.progress, isEmpty);
+  });
+
+  test('dragging across suit pips along an outline matches its four chosen corners', () {
+    final d = _deal(['WC*W', 'OSOO', 'WOWW', 'OSSC']);
+    final at = d.size.parseCell;
+    final corners = ['A1', 'C1', 'C3', 'A3', 'A1'].map(at).toList();
+    final drag = [
+      'A1',
+      'B1',
+      'C1',
+      'C2',
+      'C3',
+      'B3',
+      'A3',
+      'A2',
+      'A1',
+    ].map(at).toList();
+    final other = ElementDeal(d.puzzle);
+    expect(d.inheritedTile(drag, at('C1')), ElementTile.wand);
+    expect(d.inspect(drag)?.kind, ElementMove.rectangle);
+    expect(d.gains(d.inspect(drag)!), other.gains(other.inspect(corners)!));
+    expect(d.play(drag), true);
+    expect(other.play(corners), true);
+    expect(d.board, other.board);
+    expect(d.progress, other.progress);
+  });
+
+  test('consecutive wildcards inherit from the previous entered shape', () {
+    final d = _deal(['W**C', 'WOSC', 'uSSC', 'COWO']);
+    final at = d.size.parseCell;
+    final forward = ['A1', 'B1', 'C1'].map(at).toList();
+    final reverse = ['D1', 'C1', 'B1'].map(at).toList();
+    expect(d.inheritedTile(forward, at('C1')), ElementTile.wand);
+    expect(d.inheritedTile(reverse, at('B1')), ElementTile.cup);
+    expect(d.inheritedTile([at('A1')], at('B1')), ElementTile.wild);
+    expect(d.inspect([at('B1'), at('A1')]), isNull);
+    expect(d.gains(d.inspect(forward)!), 3);
+    expect(d.play(forward), true);
+    expect(d.progress[ElementTile.wand], 3);
+  });
+}

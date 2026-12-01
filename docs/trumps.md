@@ -8,6 +8,10 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 **Supply.** The Fool opens his teaching level beside fresh Salt. Two guided pip traces let it harden before the guided reset. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 
+## The Magician in the redesign
+
+**Transmute.** Tap the Magician. She drops four wildcard balls at random across the playable board and leaves the board. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
+
 ## Designing a power
 
 A power must pass all six tests.

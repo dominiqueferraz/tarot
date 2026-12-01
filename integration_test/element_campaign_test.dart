@@ -11,7 +11,10 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/main.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 
 import '../test/app_test.dart' show openPhase;
 import '../test/board_ui_harness.dart';
@@ -72,6 +75,75 @@ void main() {
     'Fast Mode saves the setting and speeds up a Salt trace',
     checkFastMode,
   );
+  testWidgets('plays the four Magician introductions by touch', (tester) async {
+    final catalog = PuzzleCatalog.parse(
+      await rootBundle.loadString(PuzzleCatalog.assetPath),
+    );
+    final artwork = await Artwork.load();
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+    for (final id in ['025', '031', '036', '046']) {
+      final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
+      final deal = ElementDeal(puzzle);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(id),
+          catalog: catalog,
+          artwork: artwork,
+          initialCardEdition: CardEdition.scenic,
+          initialLanguage: 'en',
+          unlockedPuzzle: id,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await openPhase(tester, id);
+      BoardUiHarness.verifyElements(tester, deal, label: 'Magician guide $id');
+      final board = tester.getRect(find.byKey(const Key('element-board')));
+      final pitch = board.width / deal.size.columns;
+      Offset center(int cell) =>
+          board.topLeft +
+          Offset(
+            (deal.size.columnOf(cell) + .5) * pitch,
+            (deal.size.rowOf(cell) + .5) * pitch,
+          );
+      final strings = AppLocalizations.of(
+        tester.element(find.byType(ElementPage)),
+      )!;
+      var usedWildcard = false;
+      Future<void> trace(List<int> path) async {
+        final drag = await tester.startGesture(center(path.first));
+        for (final i in path.skip(1)) {
+          await drag.moveTo(center(i));
+          await tester.pump();
+          if (deal.board[i] == ElementTile.wild) {
+            final form = elementName(strings, deal.inheritedTile(path, i));
+            expect(
+              find.bySemanticsLabel(
+                RegExp(RegExp.escape(strings.elementWildShape(form))),
+              ),
+              findsWidgets,
+            );
+            usedWildcard = true;
+          }
+        }
+        await drag.up();
+        expect(deal.play(path), isTrue);
+        await tester.pumpAndSettle();
+        BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+        expect(
+          find.bySemanticsLabel(strings.movesRemaining(deal.remaining)),
+          findsOneWidget,
+          reason: 'level $id input',
+        );
+      }
+
+      while (deal.lesson != null) {
+        await trace(deal.lesson!);
+      }
+      if (id == '046') expect(usedWildcard, true);
+    }
+  });
   if (capture) {
     testWidgets('captures the original illustrated levels for comparison', (
       tester,
@@ -101,7 +173,7 @@ void main() {
   }
   for (final edition in CardEdition.values) {
     testWidgets(
-      'plays all 24 element levels in ${edition.name}',
+      'plays the Fool and Magician paths in ${edition.name}',
       (tester) => replayElementChapter(
         tester,
         edition,

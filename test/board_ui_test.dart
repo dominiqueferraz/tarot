@@ -15,6 +15,7 @@ import 'app_test.dart' show dragStroke, openPhase;
 import 'board_ui_harness.dart';
 
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_page.dart';
 
 import 'campaign_replays.dart';
 import 'marks_replays.dart';
@@ -78,6 +79,7 @@ void main() {
         (tester) async {
           _prepareView(tester);
           final strings = lookupAppLocalizations(locale);
+          final errands = <String>{};
           for (final puzzle in elements.puzzles) {
             _resize(tester, _phone);
             await tester.pumpWidget(
@@ -91,6 +93,13 @@ void main() {
               ),
             );
             await openPhase(tester, puzzle.id, strings: strings);
+            final objective = elementObjective(strings, puzzle);
+            expect(
+              errands.add(objective),
+              isTrue,
+              reason: 'Each stop has its own errand: ${puzzle.id}',
+            );
+            expect(find.text(objective), findsOneWidget);
             final deal = ElementDeal(puzzle);
             for (final viewport in [_phone, _compact, _largeText, _tablet]) {
               _resize(tester, viewport);

@@ -12,6 +12,110 @@ import 'tableau_art.dart';
   AppLocalizations strings,
   PuzzleTextKey key,
 ) => switch (key) {
+  PuzzleTextKey.firstEmber => (
+    title: strings.firstEmberTitle,
+    objective: strings.firstEmberObjective,
+  ),
+  PuzzleTextKey.powderFold => (
+    title: strings.powderFoldTitle,
+    objective: strings.powderFoldObjective,
+  ),
+  PuzzleTextKey.fourMeasures => (
+    title: strings.fourMeasuresTitle,
+    objective: strings.fourMeasuresObjective,
+  ),
+  PuzzleTextKey.painterBasin => (
+    title: strings.painterBasinTitle,
+    objective: strings.painterBasinObjective,
+  ),
+  PuzzleTextKey.twoClocks => (
+    title: strings.twoClocksTitle,
+    objective: strings.twoClocksObjective,
+  ),
+  PuzzleTextKey.quietBench => (
+    title: strings.quietBenchTitle,
+    objective: strings.quietBenchObjective,
+  ),
+  PuzzleTextKey.stoneMortar => (
+    title: strings.stoneMortarTitle,
+    objective: strings.stoneMortarObjective,
+  ),
+  PuzzleTextKey.stoneSill => (
+    title: strings.stoneSillTitle,
+    objective: strings.stoneSillObjective,
+  ),
+  PuzzleTextKey.pigmentPress => (
+    title: strings.pigmentPressTitle,
+    objective: strings.pigmentPressObjective,
+  ),
+  PuzzleTextKey.inkChannels => (
+    title: strings.inkChannelsTitle,
+    objective: strings.inkChannelsObjective,
+  ),
+  PuzzleTextKey.heavyPress => (
+    title: strings.heavyPressTitle,
+    objective: strings.heavyPressObjective,
+  ),
+  PuzzleTextKey.sulfurLine => (
+    title: strings.sulfurLineTitle,
+    objective: strings.sulfurLineObjective,
+  ),
+  PuzzleTextKey.pastTheBend => (
+    title: strings.pastTheBendTitle,
+    objective: strings.pastTheBendObjective,
+  ),
+  PuzzleTextKey.dryChannel => (
+    title: strings.dryChannelTitle,
+    objective: strings.dryChannelObjective,
+  ),
+  PuzzleTextKey.secondProof => (
+    title: strings.secondProofTitle,
+    objective: strings.secondProofObjective,
+  ),
+  PuzzleTextKey.crossGrain => (
+    title: strings.crossGrainTitle,
+    objective: strings.crossGrainObjective,
+  ),
+  PuzzleTextKey.looseType => (
+    title: strings.looseTypeTitle,
+    objective: strings.looseTypeObjective,
+  ),
+  PuzzleTextKey.backRoom => (
+    title: strings.backRoomTitle,
+    objective: strings.backRoomObjective,
+  ),
+  PuzzleTextKey.theSill => (
+    title: strings.theSillTitle,
+    objective: strings.theSillObjective,
+  ),
+  PuzzleTextKey.visitor => (
+    title: strings.visitorTitle,
+    objective: strings.visitorObjective,
+  ),
+  PuzzleTextKey.tray => (
+    title: strings.trayTitle,
+    objective: strings.trayObjective,
+  ),
+  PuzzleTextKey.printerLamp => (
+    title: strings.printerLampTitle,
+    objective: strings.printerLampObjective,
+  ),
+  PuzzleTextKey.oneWayIn => (
+    title: strings.oneWayInTitle,
+    objective: strings.oneWayInObjective,
+  ),
+  PuzzleTextKey.twoDoors => (
+    title: strings.twoDoorsTitle,
+    objective: strings.twoDoorsObjective,
+  ),
+  PuzzleTextKey.printersError => (
+    title: strings.printersErrorTitle,
+    objective: strings.printersErrorObjective,
+  ),
+  PuzzleTextKey.signPainter => (
+    title: strings.signPainterTitle,
+    objective: strings.signPainterObjective,
+  ),
   PuzzleTextKey.fairFare => (
     title: strings.fairFareTitle,
     objective: strings.fairFareObjective,

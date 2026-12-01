@@ -35,7 +35,12 @@ enum HelpMechanic {
   elementSalt,
   elementSaltShapes,
   elementFool,
-  elementFour;
+  elementFour,
+  elementSulfur,
+  elementStone,
+  elementSpark,
+  elementMagician,
+  elementRankGoals;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements!;
@@ -53,6 +58,14 @@ enum HelpMechanic {
       if (level.foolArrival > 0 || level.opening.contains(ElementTile.fool))
         elementFool,
       if (level.maxRank >= 4) elementFour,
+      if (level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
+      if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
+        elementSulfur,
+      if (level.opening.contains(ElementTile.stone)) elementStone,
+      if (level.sulfurLines) elementSpark,
+      if (level.opening.contains(ElementTile.magician) ||
+          level.magicianArrival > 0)
+        elementMagician,
     };
   }
 
@@ -65,6 +78,11 @@ enum HelpMechanic {
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
       if (deal.board.any((tile) => tile.grain)) elementSalt,
       if (deal.board.contains(ElementTile.fool)) elementFool,
+      if (deal.level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
+      if (deal.board.any((tile) => tile.isSulfur)) elementSulfur,
+      if (deal.board.contains(ElementTile.stone)) elementStone,
+      if (stroke?.kind == ElementMove.spark) elementSpark,
+      if (deal.board.contains(ElementTile.magician)) elementMagician,
       if (stroke?.kind == ElementMove.rectangle) elementShapes,
       if (stroke?.kind == ElementMove.diamond) elementDiamond,
       if (tile?.grain == true &&

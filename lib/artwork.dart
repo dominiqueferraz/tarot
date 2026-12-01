@@ -29,6 +29,7 @@ enum Art {
     folder: 'decks/illustrated-marseille/illustrations',
   ),
   fool('fool', Size(66 * 766 / 1307, 66), anchor: Offset(33 * 766 / 1307, 65)),
+  magician('magician', Size(44, 66)),
   wand('wand', Size(44.35, 50)),
   cup('cup', Size(38.73, 50)),
   sword('sword', Size(46.13, 50)),
@@ -60,7 +61,9 @@ enum Art {
 }
 
 class FoolFootingPainter extends CustomPainter {
-  const FoolFootingPainter();
+  const FoolFootingPainter({this.character = Art.fool});
+
+  final Art character;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -85,13 +88,20 @@ class FoolFootingPainter extends CustomPainter {
       );
     }
 
+    if (character == Art.magician) {
+      shadow(.47, .980, .51, .028, .20, .011);
+      shadow(.34, .984, .11, .012, .57, .0027);
+      shadow(.66, .953, .13, .010, .34, .0027);
+      return;
+    }
     shadow(.58, .993, .75, .028, .20, .011);
     shadow(.75, .996, .26, .012, .57, .0027);
     shadow(.29, .988, .07, .008, .34, .0027);
   }
 
   @override
-  bool shouldRepaint(FoolFootingPainter oldDelegate) => false;
+  bool shouldRepaint(FoolFootingPainter oldDelegate) =>
+      oldDelegate.character != character;
 }
 
 class Artwork {

@@ -272,7 +272,7 @@ void main() {
   }
 
   test(
-    'bundles one painted Fool and shared backgrounds for every puzzle',
+    'bundles the chapter characters and an individual painting for every level',
     () async {
       final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
       final puzzles = PuzzleCatalog.parse(catalogSource).puzzles;
@@ -280,6 +280,7 @@ void main() {
         manifest.listAssets(),
         containsAll({
           Art.fool.path,
+          Art.magician.path,
           for (final scene in PuzzleScene.values)
             GameplayPainting.assetFor(scene),
         }),
@@ -293,6 +294,20 @@ void main() {
           hasLength(catalog.puzzles.length),
           reason: name,
         );
+        if (name == 'elements') {
+          expect(catalog.puzzles.length, 50);
+          for (final puzzle in catalog.puzzles) {
+            final expected = int.parse(puzzle.id) < 25
+                ? Art.fool
+                : Art.magician;
+            expect(
+              GameplayComposition.forScene(puzzle.scene).character,
+              expected,
+              reason: puzzle.id,
+            );
+          }
+          expect(catalog.unlockedIndex('cleared:024'), 24);
+        }
       }
       for (final puzzle in puzzles) {
         final composition = GameplayComposition.forScene(puzzle.scene);

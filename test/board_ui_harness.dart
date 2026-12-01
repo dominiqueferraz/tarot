@@ -62,9 +62,28 @@ final class BoardUiHarness {
     expect(
       figure.top,
       greaterThan(title.bottom),
-      reason: '$label Fool below plaque',
+      reason: '$label character below plaque',
     );
-    expect(figure.bottom, lessThan(tray.top), reason: '$label Fool above tray');
+    expect(
+      figure.bottom,
+      lessThan(tray.top),
+      reason: '$label character above tray',
+    );
+    if (puzzle.scene == PuzzleScene.winter050) {
+      final sign = composition.goals[TargetLabel.harbourLamp]!;
+      final signTop = painting.top + sign.top * painting.height;
+      final signBottom = painting.top + sign.bottom * painting.height;
+      expect(
+        signTop,
+        greaterThan(title.bottom),
+        reason: '$label Archive sign below plaque',
+      );
+      expect(
+        signBottom,
+        lessThan(tray.top),
+        reason: '$label Archive sign above tray',
+      );
+    }
     expect(painting.width, closeTo(screen.width, .01), reason: label);
     expect(
       tester.getRect(grid).top,
@@ -84,10 +103,10 @@ final class BoardUiHarness {
         0,
         goal.value,
       );
-      final label = strings.elementGoalRemaining(
-        goal.key.grain ? strings.elementSalt : elementName(strings, goal.key),
-        count,
-      );
+      final name = elementGoalName(strings, goal.key);
+      final label = goal.key.numbered
+          ? strings.elementRankGoalRemaining(name, count)
+          : strings.elementGoalRemaining(name, count);
       final counter = find.descendant(
         of: goals,
         matching: find.byWidgetPredicate(
@@ -95,13 +114,18 @@ final class BoardUiHarness {
         ),
       );
       expect(counter, findsOneWidget);
-      expect(
-        find.descendant(
-          of: counter,
-          matching: find.text(strings.puzzleIndex(count)),
-        ),
-        findsOneWidget,
+      final remaining = find.descendant(
+        of: counter,
+        matching: find.byKey(ValueKey('goal-remaining-${goal.key.symbol}')),
       );
+      expect(tester.widget<Text>(remaining).data, strings.puzzleIndex(count));
+      if (goal.key.numbered) {
+        final icon = tester.widget<ElementGlyph>(
+          find.descendant(of: counter, matching: find.byType(ElementGlyph)),
+        );
+        expect(icon.tile.rank, goal.key.rank);
+        expect(icon.tile.cardSuit, isNull);
+      }
     }
   }
 
@@ -135,7 +159,41 @@ final class BoardUiHarness {
     final moves = tester.getRect(
       find.byKey(const Key('board-moves-background')),
     );
+    final readout = tester.getRect(
+      find.byKey(const Key('board-suits-background')),
+    );
     final counters = tester.getRect(goals);
+    for (final rank in deal.level.goals.keys.where((tile) => tile.numbered)) {
+      final icon = find.descendant(
+        of: goals,
+        matching: find.byWidgetPredicate(
+          (w) => w is ElementGlyph && w.tile == rank,
+        ),
+      );
+      final face = tester.getRect(
+        find.descendant(of: icon, matching: find.byType(AspectRatio)),
+      );
+      final numeral = tester.getRect(
+        find.descendant(of: icon, matching: find.text(rank.symbol)),
+      );
+      final amount = tester.getRect(
+        find.byKey(ValueKey('goal-remaining-${rank.symbol}')),
+      );
+      expect(face.top - readout.top, greaterThanOrEqualTo(3.9), reason: label);
+      expect(
+        readout.bottom - face.bottom,
+        greaterThanOrEqualTo(3.9),
+        reason: label,
+      );
+      expect(numeral.top - face.top, greaterThanOrEqualTo(1.4), reason: label);
+      expect(
+        face.bottom - numeral.bottom,
+        greaterThanOrEqualTo(1.4),
+        reason: label,
+      );
+      expect(amount.left - face.right, greaterThanOrEqualTo(3), reason: label);
+      expect(amount.height, greaterThanOrEqualTo(14), reason: label);
+    }
     expect(counters.right, lessThan(moves.left), reason: label);
     expect(counters.bottom, lessThanOrEqualTo(bounds.top), reason: label);
     expect(moves.bottom, lessThanOrEqualTo(bounds.top), reason: label);

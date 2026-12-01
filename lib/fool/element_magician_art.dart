@@ -1,0 +1,317 @@
+part of 'element_page.dart';
+
+class _ElementMark extends CustomPainter {
+  const _ElementMark(this.tile);
+  final ElementTile tile;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 100, size.height / 100);
+    if (tile.isSulfur) {
+      _sulfur(canvas);
+    } else {
+      _ball(canvas);
+    }
+    canvas.restore();
+  }
+
+  void _sulfur(Canvas canvas) {
+    final hot = tile == ElementTile.kindled || tile == ElementTile.burning;
+    final mound = Path()
+      ..moveTo(7, 77)
+      ..quadraticBezierTo(15, 67, 24, 63)
+      ..quadraticBezierTo(33, 50, 42, 49)
+      ..quadraticBezierTo(53, 33, 64, 51)
+      ..quadraticBezierTo(69, 59, 81, 63)
+      ..lineTo(94, 79)
+      ..quadraticBezierTo(54, 96, 7, 77)
+      ..close();
+    canvas.drawPath(
+      mound,
+      Paint()..color = hot ? const Color(0xFFA94523) : const Color(0xFFEFC64C),
+    );
+    canvas.drawPath(
+      mound,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = const Color(0xFF695023),
+    );
+    final speck = Paint()..color = hot ? paleGold : const Color(0xFFB88C2F);
+    for (final (x, y, r) in const [
+      (25.0, 74.0, 2.5),
+      (39.0, 63.0, 3.0),
+      (47.0, 78.0, 2.5),
+      (60.0, 57.0, 3.0),
+      (68.0, 74.0, 3.0),
+      (78.0, 70.0, 2.0),
+    ]) {
+      canvas.drawCircle(Offset(x, y), r, speck);
+    }
+    final sign = Paint()
+      ..color = hot ? rust : ink
+      ..strokeWidth = 4
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    canvas.drawPath(
+      Path()
+        ..moveTo(70, 7)
+        ..lineTo(61, 22)
+        ..lineTo(79, 22)
+        ..close()
+        ..moveTo(70, 22)
+        ..lineTo(70, 38)
+        ..moveTo(63, 31)
+        ..lineTo(77, 31),
+      sign,
+    );
+    if (hot) {
+      canvas.drawPath(
+        Path()
+          ..moveTo(33, 49)
+          ..quadraticBezierTo(22, 40, 32, 30)
+          ..quadraticBezierTo(36, 23, 32, 17)
+          ..quadraticBezierTo(46, 28, 40, 39)
+          ..lineTo(33, 49)
+          ..close(),
+        Paint()..color = rust,
+      );
+    }
+  }
+
+  void _ball(Canvas canvas) {
+    const center = Offset(50, 51);
+    canvas.drawCircle(
+      center,
+      34,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-.42, -.48),
+          colors: [Color(0xFFFAE8A5), Color(0xFFCAA256), Color(0xFF775420)],
+        ).createShader(Rect.fromCircle(center: center, radius: 34)),
+    );
+    canvas.drawCircle(
+      center,
+      34,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..color = ink,
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(50, 30)
+        ..quadraticBezierTo(52, 48, 68, 51)
+        ..quadraticBezierTo(53, 54, 50, 70)
+        ..quadraticBezierTo(47, 55, 33, 51)
+        ..quadraticBezierTo(47, 46, 50, 30)
+        ..close(),
+      Paint()..color = ricePaper,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ElementMark old) => old.tile != tile;
+}
+
+class _StoneWall extends CustomPainter {
+  const _StoneWall(
+    this.artwork,
+    this.cracks, {
+    this.mirror = false,
+    this.joinsAbove = false,
+    this.joinsBelow = false,
+  });
+
+  factory _StoneWall.at(
+    Artwork artwork,
+    int cracks,
+    List<ElementTile> board,
+    int cell,
+    int columns,
+  ) {
+    return _StoneWall(
+      artwork,
+      cracks,
+      mirror: (cell % columns).isOdd,
+      joinsAbove: cell >= columns && board[cell - columns] == ElementTile.stone,
+      joinsBelow:
+          cell + columns < board.length &&
+          board[cell + columns] == ElementTile.stone,
+    );
+  }
+
+  final Artwork artwork;
+  final int cracks;
+  final bool mirror, joinsAbove, joinsBelow;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const face = Rect.fromLTWH(0, 0, 100, 100);
+    canvas.save();
+    canvas.scale(size.width / 100, size.height / 100);
+    canvas.clipRect(face, doAntiAlias: false);
+    final fill = Paint()..isAntiAlias = false;
+    canvas.drawRect(face, fill..color = const Color(0xFFB9AE98));
+    canvas.save();
+    if (mirror) {
+      canvas.translate(100, 0);
+      canvas.scale(-1, 1);
+    }
+    canvas.drawRect(
+      const Rect.fromLTWH(0, 0, 35, 15),
+      fill..color = const Color(0xFFC7BCA9),
+    );
+    canvas.drawRect(
+      const Rect.fromLTWH(61, 85, 39, 15),
+      fill..color = const Color(0xFFC5B8A1),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, 16)
+        ..lineTo(39, 15)
+        ..lineTo(69, 17)
+        ..lineTo(100, 16)
+        ..lineTo(100, 83)
+        ..lineTo(64, 84)
+        ..lineTo(32, 82)
+        ..lineTo(0, 83)
+        ..close(),
+      Paint()..color = const Color(0xFFD2C7B4),
+    );
+    final mortar = Path()
+      ..moveTo(35, 0)
+      ..lineTo(33, 8)
+      ..lineTo(35, 15)
+      ..moveTo(0, 15)
+      ..lineTo(39, 14)
+      ..lineTo(69, 16)
+      ..lineTo(100, 15)
+      ..moveTo(0, 84)
+      ..lineTo(32, 83)
+      ..lineTo(64, 85)
+      ..lineTo(100, 84)
+      ..moveTo(61, 85)
+      ..lineTo(60, 92)
+      ..lineTo(62, 100);
+    final joint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 2.5;
+    canvas.drawPath(
+      mortar.shift(const Offset(0, 2)),
+      joint..color = const Color(0xFFE8DDC9),
+    );
+    canvas.drawPath(mortar, joint..color = const Color(0xFF9A8E7B));
+    final stone = artwork.image(Art.ruinedWall);
+    final w = stone.width.toDouble(), h = stone.height.toDouble();
+    canvas.drawImageRect(
+      stone,
+      Rect.fromLTRB(.27 * w, .50 * h, .43 * w, .60 * h),
+      face,
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..color = const Color(0x36FFFFFF),
+    );
+    if (!joinsAbove) {
+      canvas.drawRect(
+        const Rect.fromLTWH(0, 0, 100, 2),
+        fill..color = const Color(0xFFDFD2B9),
+      );
+    }
+    if (!joinsBelow) {
+      canvas.drawRect(
+        const Rect.fromLTWH(0, 98, 100, 2),
+        fill..color = const Color(0xFFA29580),
+      );
+    }
+    canvas.restore();
+
+    final rows = (cracks / 3).ceil();
+    var left = cracks;
+    final lip = Paint()..color = const Color(0xFFFFEED2);
+    final cut = Paint()..color = const Color(0xFF302820);
+    for (var row = 0; row < rows; row++) {
+      final count = (left / (rows - row)).ceil();
+      left -= count;
+      final rowHeight = 62 / rows;
+      for (var column = 0; column < count; column++) {
+        final x = 50 + (column - (count - 1) / 2) * 25;
+        final y = 19 + row * rowHeight;
+        final h = rowHeight * .90;
+        final handedness = (row + column).isOdd ? -1.0 : 1.0;
+        canvas.save();
+        canvas.translate(x, y + (column.isOdd ? 2 : 0));
+        canvas.scale(handedness, 1);
+        final fracture = Path()
+          ..moveTo(3, 0)
+          ..lineTo(-5, h * .23)
+          ..lineTo(-3, h * .43)
+          ..lineTo(-7, h * .59)
+          ..lineTo(-3, h * .74)
+          ..lineTo(-5, h)
+          ..lineTo(1, h * .74)
+          ..lineTo(-2, h * .61)
+          ..lineTo(3, h * .43)
+          ..lineTo(0, h * .24)
+          ..close()
+          ..moveTo(1, h * .43)
+          ..lineTo(8, h * .38)
+          ..lineTo(11, h * .24)
+          ..lineTo(6, h * .33)
+          ..lineTo(0, h * .36)
+          ..close();
+        canvas.drawPath(fracture.shift(Offset(2.2 * handedness, 1)), lip);
+        canvas.drawPath(fracture, cut);
+        canvas.restore();
+      }
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_StoneWall old) =>
+      artwork != old.artwork ||
+      cracks != old.cracks ||
+      mirror != old.mirror ||
+      joinsAbove != old.joinsAbove ||
+      joinsBelow != old.joinsBelow;
+}
+
+class _SulfurFlame extends CustomPainter {
+  const _SulfurFlame(this.progress);
+  final double progress;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final strength = 1 - const Interval(.66, 1).transform(progress);
+    canvas.save();
+    canvas.scale(size.width / 100, size.height / 100);
+    final rise = 16 * math.sin(progress * math.pi);
+    final flame = Path()
+      ..moveTo(50, 86)
+      ..cubicTo(15, 83, 24, 51, 37, 40)
+      ..quadraticBezierTo(39, 54, 45, 52)
+      ..quadraticBezierTo(54, 38, 50, 17 - rise)
+      ..cubicTo(84, 43, 86, 78, 50, 86)
+      ..close();
+    canvas.drawPath(
+      flame,
+      Paint()..color = const Color(0xFF1779A3).withValues(alpha: strength),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(50, 80)
+        ..quadraticBezierTo(33, 71, 49, 47)
+        ..quadraticBezierTo(53, 62, 59, 57)
+        ..quadraticBezierTo(69, 72, 50, 80)
+        ..close(),
+      Paint()..color = const Color(0xFFBEF1FF).withValues(alpha: strength),
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_SulfurFlame old) => old.progress != progress;
+}

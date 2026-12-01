@@ -127,6 +127,10 @@ class _CampaignPageState extends State<CampaignPage> {
       ?FoolFragment.byPhase[puzzle.id],
   };
 
+  bool get _ownsMagician => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsMagician);
+
   void _showJourney() {
     showFoolJourney(
       context,
@@ -136,6 +140,7 @@ class _CampaignPageState extends State<CampaignPage> {
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
       newBeginnings: widget.catalog.puzzles.first.elements != null,
+      hasMagician: _ownsMagician,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -143,7 +148,7 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   Widget _journeyButton(AppLocalizations strings, Widget title) => Tooltip(
-    message: strings.openFoolCard,
+    message: _ownsMagician ? strings.trumpAlbum : strings.openFoolCard,
     child: TextButton(
       key: const Key('view-fool-journey'),
       style: TextButton.styleFrom(padding: EdgeInsets.zero),
@@ -235,7 +240,10 @@ class _CampaignPageState extends State<CampaignPage> {
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
     final earnsFool = firstClear && puzzle.awardsFool;
-    final Future<void> Function(BuildContext)? reward = earnsLink || earnsFool
+    final earnsMagician = firstClear && puzzle.awardsMagician;
+    final Future<void> Function(BuildContext)? reward = earnsMagician
+        ? (context) => showMagicianAward(context)
+        : earnsLink || earnsFool
         ? (context) => showFoolJourney(
             context,
             widget.artwork,
@@ -332,20 +340,38 @@ class _CampaignPageState extends State<CampaignPage> {
                           ),
                           child: _pathControls(strings),
                         ),
-                        title: _journeyButton(
-                          strings,
-                          StoryPlaque(
-                            title: strings.foolChapter,
-                            subtitle: strings.foolPrologueSubtitle,
-                            subtitleStyle: _pathSubtitleStyle.copyWith(
-                              color: const Color(0xFF6A4930),
-                            ),
-                            leading: const PaintedIcon(
-                              TrailArt.cards,
-                              size: _pathCardIconSize,
-                            ),
-                            titleSize: (titleWidth * .16).clamp(23.0, 34.0),
-                          ),
+                        title: ListenableBuilder(
+                          listenable: _scroll,
+                          builder: (context, _) {
+                            final index = _scroll.hasClients
+                                ? (_scroll.offset / _phaseSpacing)
+                                      .round()
+                                      .clamp(0, puzzles.length - 1)
+                                : math.min(
+                                    progress.unlockedIndex,
+                                    puzzles.length - 1,
+                                  );
+                            final winter = puzzles[index].scene.isWinter;
+                            return _journeyButton(
+                              strings,
+                              StoryPlaque(
+                                title: winter
+                                    ? strings.winterMagician
+                                    : strings.foolChapter,
+                                subtitle: winter
+                                    ? strings.winterCity
+                                    : strings.foolPrologueSubtitle,
+                                subtitleStyle: _pathSubtitleStyle.copyWith(
+                                  color: const Color(0xFF6A4930),
+                                ),
+                                leading: const PaintedIcon(
+                                  TrailArt.cards,
+                                  size: _pathCardIconSize,
+                                ),
+                                titleSize: (titleWidth * .16).clamp(23.0, 34.0),
+                              ),
+                            );
+                          },
                         ),
                       ),
                       const SizedBox(height: _mapHeaderGap),
@@ -403,6 +429,21 @@ class _CampaignPageState extends State<CampaignPage> {
                     math.min(30, route.lowerMargin * .55),
                 child: FoolSprite(width: foolWidth),
               ),
+              if (puzzles.indexWhere((p) => p.scene == PuzzleScene.winter025)
+                  case final start when start >= 0)
+                Positioned(
+                  right: 6,
+                  top: route.stops[start].dy - foolHeight * .75,
+                  child: IgnorePointer(
+                    child: Image.asset(
+                      Art.magician.path,
+                      height: foolHeight * .75,
+                      width: foolWidth,
+                      fit: BoxFit.contain,
+                      excludeFromSemantics: true,
+                    ),
+                  ),
+                ),
               for (final (index, puzzle) in puzzles.indexed)
                 _phase(
                   strings,
@@ -473,9 +514,10 @@ class _CampaignPageState extends State<CampaignPage> {
           sortKey: OrdinalSortKey(index.toDouble()),
           label: strings.labelWithDetail(
             strings.phaseLabel(index + 1, title),
-            puzzle.scoringSuits.isEmpty
-                ? strings.elementSalt
-                : suitNames(strings, puzzle.scoringSuits),
+            puzzle.elements?.goals.keys
+                    .map((tile) => elementGoalName(strings, tile))
+                    .join(', ') ??
+                suitNames(strings, puzzle.scoringSuits),
           ),
           value: locked
               ? strings.lockedPhase

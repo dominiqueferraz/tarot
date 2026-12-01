@@ -24,6 +24,7 @@ import 'puzzle_presentation.dart';
 import 'tableau_art.dart';
 
 part 'element_help.dart';
+part 'element_magician_art.dart';
 
 String elementName(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
@@ -37,7 +38,15 @@ String elementName(AppLocalizations s, ElementTile tile) {
       _ => s.elementFresh,
     };
   }
+  if (tile.isSulfur) {
+    return tile == ElementTile.sulfur || tile == ElementTile.kindling
+        ? s.elementSulfurFresh
+        : s.elementSulfurKindled;
+  }
   return switch (tile) {
+    ElementTile.stone => s.elementStone,
+    ElementTile.wild => s.elementWild,
+    ElementTile.magician => s.winterMagician,
     ElementTile.blank => s.elementBlank,
     ElementTile.water => s.elementWater,
     ElementTile.fool => s.foolChapter,
@@ -45,11 +54,45 @@ String elementName(AppLocalizations s, ElementTile tile) {
   };
 }
 
-String elementObjective(AppLocalizations s, PuzzleDefinition puzzle) {
-  final goals = puzzle.elements!.goals;
-  if (!goals.containsKey(ElementTile.salt)) return s.elementSuitGoal;
-  return goals.length == 1 ? s.elementSaltGoal : s.elementSaltAndSuitsGoal;
+String elementGoalName(AppLocalizations s, ElementTile tile) {
+  if (tile.grain) return s.elementSalt;
+  if (tile.isSulfur) return s.elementSulfur;
+  return switch (tile) {
+    ElementTile.two => s.helpTwoTitle,
+    ElementTile.three => s.helpThreeTitle,
+    ElementTile.four => s.helpFourTitle,
+    _ => elementName(s, tile),
+  };
 }
+
+String elementObjective(AppLocalizations strings, PuzzleDefinition puzzle) =>
+    switch (puzzle.textKey) {
+      PuzzleTextKey.foolsStep => strings.foolsStepErrand,
+      PuzzleTextKey.lamplighter => strings.lamplighterErrand,
+      PuzzleTextKey.highWater => strings.highWaterErrand,
+      PuzzleTextKey.quayCord => strings.quayCordErrand,
+      PuzzleTextKey.ferrymansFare => strings.ferrymansFareErrand,
+      PuzzleTextKey.fairFare => strings.fairFareErrand,
+      PuzzleTextKey.quayAtDusk => strings.quayAtDuskErrand,
+      PuzzleTextKey.brokenJetty => strings.brokenJettyErrand,
+      PuzzleTextKey.nightFishing => strings.nightFishingErrand,
+      PuzzleTextKey.marketDay => strings.marketDayErrand,
+      PuzzleTextKey.theCrossing => strings.theCrossingErrand,
+      PuzzleTextKey.ferryBell => strings.ferryBellErrand,
+      PuzzleTextKey.upperBasin => strings.upperBasinErrand,
+      PuzzleTextKey.nightCord => strings.nightCordErrand,
+      PuzzleTextKey.bankPath => strings.bankPathErrand,
+      PuzzleTextKey.drawbridge => strings.drawbridgeErrand,
+      PuzzleTextKey.brokenRoad => strings.brokenRoadErrand,
+      PuzzleTextKey.acrossTheChannel => strings.acrossTheChannelErrand,
+      PuzzleTextKey.lampAndLine => strings.lampAndLineErrand,
+      PuzzleTextKey.mooring => strings.mooringErrand,
+      PuzzleTextKey.landingLight => strings.landingLightErrand,
+      PuzzleTextKey.slackWater => strings.slackWaterErrand,
+      PuzzleTextKey.landingTable => strings.landingTableErrand,
+      PuzzleTextKey.gatedCrossing => strings.gatedCrossingErrand,
+      _ => puzzleWords(strings, puzzle.textKey).objective,
+    };
 
 void showElementHelp(
   BuildContext context,
@@ -82,6 +125,12 @@ void showElementHelp(
         s.helpDiamondsTitle,
         '${s.elementDiamond} ${s.elementStrokeDirection}',
       ),
+    if (revealed.contains(HelpMechanic.elementRankGoals))
+      (
+        HelpMechanic.elementRankGoals,
+        s.elementRankGoals,
+        s.elementRankGoalRule,
+      ),
     if (revealed.contains(HelpMechanic.elementSalt))
       (HelpMechanic.elementSalt, s.elementSalt, s.elementSaltRule),
     if (revealed.contains(HelpMechanic.elementSaltShapes))
@@ -91,9 +140,27 @@ void showElementHelp(
         s.elementSaltShapeRule,
       ),
     if (revealed.contains(HelpMechanic.elementFool))
-      (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
+      (
+        HelpMechanic.elementFool,
+        s.foolChapter,
+        revealed.contains(HelpMechanic.elementSulfur)
+            ? s.elementRenewElements
+            : s.elementRenew,
+      ),
     if (revealed.contains(HelpMechanic.elementFour))
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
+    if (revealed.contains(HelpMechanic.elementSulfur))
+      (HelpMechanic.elementSulfur, s.elementSulfur, s.elementSulfurRule),
+    if (revealed.contains(HelpMechanic.elementStone))
+      (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
+    if (revealed.contains(HelpMechanic.elementSpark))
+      (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
+    if (revealed.contains(HelpMechanic.elementMagician))
+      (
+        HelpMechanic.elementMagician,
+        s.elementTransmute,
+        s.elementTransmuteRule,
+      ),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
@@ -110,6 +177,7 @@ void showElementHelp(
                 _ElementDemo(example, artwork),
               Text(caption),
               if (topic == HelpMechanic.elementSalt) const SaltStages(),
+              if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
             ],
           ),
         ),
@@ -144,8 +212,43 @@ class SaltStages extends StatelessWidget {
   }
 }
 
+class SulfurStages extends StatelessWidget {
+  const SulfurStages(this.artwork, {super.key});
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final (name, icon) in [
+          (s.elementSulfurFresh, ElementGlyph(ElementTile.sulfur, artwork)),
+          (s.elementSulfurKindled, ElementGlyph(ElementTile.kindled, artwork)),
+          (s.elementSulfurFlame, const CustomPaint(painter: _SulfurFlame(.5))),
+        ])
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox.square(dimension: 36, child: icon),
+                Text(name, textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
 class ElementGoals extends StatelessWidget {
-  const ElementGoals(this.puzzle, this.artwork, {this.progress, super.key});
+  const ElementGoals(
+    this.puzzle,
+    this.artwork, {
+    this.progress,
+    this.compact = false,
+    super.key,
+  });
+  final bool compact;
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Map<ElementTile, int>? progress;
@@ -153,26 +256,43 @@ class ElementGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final goals = puzzle.elements!.goals.entries;
+    final narrow =
+        compact && goals.length >= 5 && MediaQuery.sizeOf(context).width < 360;
     return Wrap(
       alignment: WrapAlignment.center,
-      spacing: 16,
+      spacing: narrow
+          ? 3
+          : compact
+          ? 7
+          : 16,
       children: goals.map((goal) {
         final remaining = (goal.value - (progress?[goal.key] ?? 0)).clamp(
           0,
           goal.value,
         );
-        final name = goal.key.grain ? s.elementSalt : elementName(s, goal.key);
+        final name = elementGoalName(s, goal.key);
         return Semantics(
-          label: s.elementGoalRemaining(name, remaining),
+          label: goal.key.numbered
+              ? s.elementRankGoalRemaining(name, remaining)
+              : s.elementGoalRemaining(name, remaining),
           excludeSemantics: true,
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               SizedBox.square(
-                dimension: 30,
+                dimension: narrow
+                    ? 22
+                    : compact
+                    ? 24
+                    : 30,
                 child: ElementGlyph(goal.key, artwork),
               ),
-              Text(s.puzzleIndex(remaining), style: boardValueType(19)),
+              SizedBox(width: narrow ? 2 : 3),
+              Text(
+                s.puzzleIndex(remaining),
+                key: ValueKey('goal-remaining-${goal.key.symbol}'),
+                style: boardValueType(compact ? 17 : 19),
+              ),
             ],
           ),
         );
@@ -465,7 +585,9 @@ class _ElementPageState extends State<ElementPage>
   void accessibleVisit(int i) {
     if (deal.finished || resolving) return;
     if (path.isEmpty &&
-        (deal.board[i].numbered || deal.board[i] == ElementTile.fool)) {
+        (deal.board[i].numbered ||
+            deal.board[i] == ElementTile.fool ||
+            deal.board[i] == ElementTile.magician)) {
       visit(i);
       commit();
     } else if (path.isNotEmpty && i == path.last) {
@@ -522,6 +644,16 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltEncloseHint,
       s.elementSaltDiamondHint,
     ][deal.moves],
+    ElementMove.transmute => s.elementMagicianHint,
+    ElementMove.spark => s.elementSparkHint,
+    _ when action.path.any((i) => deal.board[i] == ElementTile.wild) =>
+      s.elementWildcardHint,
+    ElementMove.tap
+        when action.cells.any((i) => deal.board[i] == ElementTile.stone) =>
+      s.elementStoneHint,
+    ElementMove.trace when deal.board[action.path.first].isSulfur =>
+      s.elementSulfurHint,
+    ElementMove.trace when widget.puzzle.id == '025' => s.elementSulfurAgeHint,
     ElementMove.trace when widget.puzzle.id == '021' => s.elementSaltAgeHint,
     ElementMove.rectangle when widget.puzzle.id == '005' =>
       deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
@@ -572,6 +704,16 @@ class _ElementPageState extends State<ElementPage>
         phase: int.parse(puzzle.id),
         title: puzzleWords(s, puzzle.textKey).title,
         objective: elementObjective(s, puzzle),
+        animation: puzzle.scene == PuzzleScene.winter050 ? evaporation : null,
+        feedback: () => deal.won && puzzle.scene == PuzzleScene.winter050
+            ? const {
+                TargetLabel.harbourLamp: (
+                  kind: TargetKind.lantern,
+                  progress: 1.0,
+                  pulse: 0.0,
+                ),
+              }
+            : const {},
         onBack: leave,
         onHelp: () => showElementHelp(
           context,
@@ -579,6 +721,10 @@ class _ElementPageState extends State<ElementPage>
           widget.artwork,
           widget.catalog,
         ),
+        minimumRailWidth: deal.level.goals.keys.any((tile) => tile.numbered)
+            ? BoardStyle.controlSize * (deal.level.goals.length + 1) +
+                  BoardStyle.trayInset * 2
+            : 0,
         rail: SizedBox(
           height: BoardStyle.compactStatusHeight,
           child: Row(
@@ -586,13 +732,18 @@ class _ElementPageState extends State<ElementPage>
               Expanded(
                 child: Align(
                   alignment: Alignment.centerLeft,
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: BoardReadout(
-                      key: const Key('board-suits-background'),
+                  child: BoardReadout(
+                    key: const Key('board-suits-background'),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 8,
+                      vertical: 4,
+                    ),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
                       child: ElementGoals(
                         puzzle,
                         widget.artwork,
+                        compact: true,
                         progress: currentRefill?.progress ?? deal.progress,
                       ),
                     ),
@@ -635,7 +786,8 @@ class _ElementPageState extends State<ElementPage>
     final resolution = action.resolutions[_wave];
     final refill = resolution.refillBefore;
     final tile = (refill?.board ?? deal.board)[cell];
-    final glyph = ElementGlyph(tile, widget.artwork);
+    final cracks = refill?.cracks[cell] ?? deal.cracksAt(cell);
+    final glyph = ElementGlyph(tile, widget.artwork, cracks: cracks);
     final phase = evaporation;
     if (_falling) {
       final drop = refill!.falls[cell] ?? 0;
@@ -670,6 +822,36 @@ class _ElementPageState extends State<ElementPage>
         ),
       );
     }
+    if (_wave == action.resolutions.length - 1 &&
+        action.burnouts.contains(cell)) {
+      return AnimatedBuilder(
+        key: ValueKey('sulfur-flame-${deal.size.cellLabel(cell)}'),
+        animation: phase,
+        builder: (_, _) => CustomPaint(painter: _SulfurFlame(phase.value)),
+      );
+    }
+    if (_wave == 0 &&
+        action.kind == ElementMove.transmute &&
+        resolution.targets.contains(cell) &&
+        cell != action.path.first) {
+      return AnimatedBuilder(
+        animation: phase,
+        child: ElementGlyph(ElementTile.wild, widget.artwork),
+        builder: (_, ball) => Stack(
+          fit: StackFit.expand,
+          children: [
+            Opacity(opacity: 1 - phase.value, child: glyph),
+            FractionalTranslation(
+              translation: Offset(
+                0,
+                -1.3 * (1 - Curves.easeOut.transform(phase.value)),
+              ),
+              child: Opacity(opacity: phase.value, child: ball),
+            ),
+          ],
+        ),
+      );
+    }
     if (tile.grain && resolution.targets.contains(cell)) {
       if (action.kind == ElementMove.renew) {
         if (tile.hits == 1) return glyph;
@@ -687,7 +869,10 @@ class _ElementPageState extends State<ElementPage>
       return _saltHit(cell, tile, phase);
     }
     if (!resolution.disappearing.contains(cell)) return glyph;
-    final card = tile.numbered || tile == ElementTile.fool;
+    final card =
+        tile.numbered ||
+        tile == ElementTile.fool ||
+        tile == ElementTile.magician;
     final dissolve = phase.drive(
       CurveTween(curve: Interval(card ? .26 : .36, .96)),
     );
@@ -737,8 +922,8 @@ class _ElementPageState extends State<ElementPage>
       ? 1.0
       : normalFall.inMilliseconds / formationFall.inMilliseconds;
 
-  Widget _settlingGlyph(int cell, double pitch) {
-    final glyph = ElementGlyph(deal.board[cell], widget.artwork);
+  Widget _settlingGlyph(int cell, double pitch, ElementTile tile) {
+    final glyph = ElementGlyph(tile, widget.artwork);
     final formed = deal.formedAt == cell;
     final distance = deal.fallRows[cell] ?? 0;
     if (!settling || (!formed && distance == 0)) return glyph;
@@ -772,6 +957,32 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  Widget _wallCell(int cell, List<ElementTile> tiles, int cracks) {
+    final wall = CustomPaint(
+      key: ValueKey('stone-wall-${deal.size.cellLabel(cell)}'),
+      painter: _StoneWall.at(
+        widget.artwork,
+        cracks,
+        tiles,
+        cell,
+        deal.size.columns,
+      ),
+    );
+    final action = firing;
+    if (action == null ||
+        _falling ||
+        !action.resolutions[_wave].disappearing.contains(cell)) {
+      return wall;
+    }
+    return FadeTransition(
+      key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
+      opacity: ReverseAnimation(
+        evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
+      ),
+      child: wall,
+    );
+  }
+
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
     final tiles = currentRefill?.board ?? deal.board;
@@ -788,9 +999,16 @@ class _ElementPageState extends State<ElementPage>
     final tapPreview = displayed?.kind == ElementMove.tap
         ? displayed!.resolutions.first.footprint
         : null;
+    final sparkPreview = displayed?.kind == ElementMove.spark
+        ? <int>{
+            ...displayed!.path,
+            for (final line in displayed.sparkLines) ...line.skip(1),
+          }
+        : null;
     final highlighted = !_falling && origin != null && tiles[origin].numbered
         ? shot!.footprint
-        : tapPreview ??
+        : sparkPreview ??
+              tapPreview ??
               preview?.cells ??
               (guidedSweep
                   ? guided.cells
@@ -810,6 +1028,27 @@ class _ElementPageState extends State<ElementPage>
         : path.lastOrNull;
     Offset center(int i) =>
         Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
+    int cracksAt(int i) => currentRefill?.cracks[i] ?? deal.cracksAt(i);
+    ElementTile shapeAt(int i) =>
+        tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
+    String cellName(int i) {
+      if (firing case final action?
+          when !_falling &&
+              _wave == action.resolutions.length - 1 &&
+              action.burnouts.contains(i)) {
+        return s.elementSulfurFlame;
+      }
+      if (arrowEnds.contains(i)) return s.elementDestination;
+      if (tiles[i] == ElementTile.stone) {
+        return s.elementStoneCracks(cracksAt(i));
+      }
+      final shape = shapeAt(i);
+      if (tiles[i] == ElementTile.wild && shape != ElementTile.wild) {
+        return s.elementWildShape(elementName(s, shape));
+      }
+      return elementName(s, shape);
+    }
+
     void sampleTo(Offset end) {
       final start = previousSample!;
       final delta = end - start;
@@ -889,17 +1128,20 @@ class _ElementPageState extends State<ElementPage>
                   width: pitch,
                   height: pitch,
                   child: Semantics(
-                    button: tiles[i] != ElementTile.water,
-                    label: s.labelWithDetail(
-                      size.cellLabel(i),
-                      arrowEnds.contains(i)
-                          ? s.elementDestination
-                          : elementName(s, tiles[i]),
-                    ),
-                    onTap: tiles[i] == ElementTile.water
+                    container: tiles[i] == ElementTile.stone,
+                    button:
+                        tiles[i] != ElementTile.water &&
+                        tiles[i] != ElementTile.stone,
+                    label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
+                    onTap:
+                        tiles[i] == ElementTile.water ||
+                            tiles[i] == ElementTile.stone
                         ? null
                         : () => accessibleVisit(i),
                     child: DecoratedBox(
+                      position: tiles[i] == ElementTile.stone
+                          ? DecorationPosition.foreground
+                          : DecorationPosition.background,
                       decoration: BoxDecoration(
                         color: highlighted.contains(i)
                             ? const Color(0x70F6CC61)
@@ -912,12 +1154,14 @@ class _ElementPageState extends State<ElementPage>
                             ? Border.all(color: rust, width: 2)
                             : null,
                       ),
-                      child: Padding(
-                        padding: EdgeInsets.all(pitch * .10),
-                        child: firing != null
-                            ? _firingGlyph(i, pitch, firing!)
-                            : _settlingGlyph(i, pitch),
-                      ),
+                      child: tiles[i] == ElementTile.stone
+                          ? _wallCell(i, tiles, cracksAt(i))
+                          : Padding(
+                              padding: EdgeInsets.all(pitch * .10),
+                              child: firing != null
+                                  ? _firingGlyph(i, pitch, firing!)
+                                  : _settlingGlyph(i, pitch, shapeAt(i)),
+                            ),
                     ),
                   ),
                 ),
@@ -945,11 +1189,12 @@ class _ElementPageState extends State<ElementPage>
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
-                      key: Key(
-                        action.kind == ElementMove.renew
-                            ? 'fool-reset-burst'
-                            : 'numbered-card-burst',
-                      ),
+                      key: Key(switch (action.kind) {
+                        ElementMove.renew => 'fool-reset-burst',
+                        ElementMove.spark => 'sulfur-sparks',
+                        ElementMove.transmute => 'magician-drop',
+                        _ => 'numbered-card-burst',
+                      }),
                       painter: _CardBurst(
                         action,
                         _wave,
@@ -998,7 +1243,8 @@ class _ElementPageState extends State<ElementPage>
 }
 
 class ElementGlyph extends StatelessWidget {
-  const ElementGlyph(this.tile, this.artwork, {super.key});
+  const ElementGlyph(this.tile, this.artwork, {this.cracks = 1, super.key});
+  final int cracks;
   final ElementTile tile;
   final Artwork artwork;
   @override
@@ -1010,6 +1256,19 @@ class ElementGlyph extends StatelessWidget {
       );
     }
     if (tile.grain) return _SaltGlyph(tile.hits);
+    if (tile == ElementTile.stone) {
+      return CustomPaint(painter: _StoneWall(artwork, cracks));
+    }
+    if (tile.isSulfur || tile == ElementTile.wild) {
+      return CustomPaint(painter: _ElementMark(tile));
+    }
+    if (tile == ElementTile.magician) {
+      return Image.asset(
+        Art.magician.path,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      );
+    }
     if (tile == ElementTile.fool) {
       return Image.asset(
         AppAssets.foolBoard,
@@ -1038,7 +1297,15 @@ class ElementGlyph extends StatelessWidget {
                   ),
                 )
               : tile.numbered
-              ? FittedBox(child: Text(tile.symbol, style: boardValueType(28)))
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 3,
+                    vertical: 2,
+                  ),
+                  child: FittedBox(
+                    child: Text(tile.symbol, style: boardValueType(28)),
+                  ),
+                )
               : null,
         ),
       ),
@@ -1075,6 +1342,23 @@ class _CardBurst extends CustomPainter {
         : const Color(0xFFB9F4E5);
     final brush = Paint()..strokeCap = StrokeCap.round;
     final resolution = action.resolutions[index];
+    if (index == 0 && action.kind == ElementMove.spark) {
+      for (final hit in action.sparkHits.entries) {
+        final from = center(hit.key), to = center(hit.value);
+        final tip = Offset.lerp(from, to, travel)!;
+        brush
+          ..strokeWidth = pitch * .08
+          ..color = const Color(0xFF226C95).withValues(alpha: fade);
+        canvas.drawLine(Offset.lerp(from, tip, t * .72)!, tip, brush);
+        canvas.drawCircle(
+          tip,
+          pitch * .075,
+          brush..color = const Color(0xFFBDEDFF).withValues(alpha: fade),
+        );
+      }
+      return;
+    }
+    if (action.kind == ElementMove.transmute) return;
     if (resolution.origin == null) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);
@@ -1127,7 +1411,9 @@ class _CardBurst extends CustomPainter {
         }
       }
     }
-    if (index + 1 < action.resolutions.length && t > .5) {
+    if (index + 1 < action.resolutions.length &&
+        action.resolutions[index + 1].refillBefore != null &&
+        t > .5) {
       final pulse = (t - .5) * 2;
       final halo = Paint()
         ..style = PaintingStyle.stroke

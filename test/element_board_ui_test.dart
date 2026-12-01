@@ -61,6 +61,7 @@ void main() {
       s.helpThreeTitle,
       s.helpCascadesTitle,
       s.helpDiamondsTitle,
+      s.elementRankGoals,
       s.elementSalt,
       s.helpSaltShapesTitle,
       s.foolChapter,

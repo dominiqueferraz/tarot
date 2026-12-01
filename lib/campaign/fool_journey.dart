@@ -20,6 +20,7 @@ Future<void> showFoolJourney(
   bool foolAcquired = false,
   bool acquiring = false,
   bool newBeginnings = false,
+  bool hasMagician = false,
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -32,7 +33,11 @@ Future<void> showFoolJourney(
             ? (foolAcquired ? 'fool-power-acquisition' : 'link-acquisition')
             : 'fool-journey',
       ),
-      title: linkAcquired ? strings.linkPower : strings.foolChapter,
+      title: hasMagician
+          ? strings.trumpAlbum
+          : linkAcquired
+          ? strings.linkPower
+          : strings.foolChapter,
       titleContent: linkAcquired
           ? StoryPlaque(
               key: const Key('link-title-box'),
@@ -149,6 +154,42 @@ Future<void> showFoolJourney(
               ),
             ),
           ],
+          if (hasMagician) const _MagicianCard(),
+        ],
+      ),
+    ),
+  );
+}
+
+class _MagicianCard extends StatelessWidget {
+  const _MagicianCard();
+
+  @override
+  Widget build(BuildContext context) => Center(
+    child: ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: 156),
+      child: TarotCardFace(
+        title: AppLocalizations.of(context)!.winterMagician,
+        numeral: 'I',
+        illustration: Image.asset(Art.magician.path, fit: BoxFit.contain),
+      ),
+    ),
+  );
+}
+
+Future<void> showMagicianAward(BuildContext context) {
+  final strings = AppLocalizations.of(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (context) => PaperDialog(
+      key: const Key('magician-power-acquisition'),
+      title: strings.elementTransmute,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 10,
+        children: [
+          const _MagicianCard(),
+          Text(strings.elementTransmuteRule, textAlign: TextAlign.center),
         ],
       ),
     ),

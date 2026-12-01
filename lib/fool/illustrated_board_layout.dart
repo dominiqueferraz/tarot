@@ -37,6 +37,7 @@ class IllustratedBoardLayout extends StatefulWidget {
     required this.board,
     this.headerStatus = const SizedBox.shrink(),
     this.statusHeight = BoardStyle.compactStatusHeight,
+    this.minimumRailWidth = 0,
     this.feedback = GameplayPainting.noFeedback,
     this.animation,
     this.result,
@@ -49,7 +50,7 @@ class IllustratedBoardLayout extends StatefulWidget {
   final String title, objective;
   final VoidCallback onBack, onHelp;
   final Widget headerStatus, rail;
-  final double statusHeight;
+  final double statusHeight, minimumRailWidth;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
@@ -132,6 +133,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                       child: heading,
                     ),
                     plaqueTop: plaqueTop,
+                    controlsBesidePin:
+                        compactTitle && widget.puzzle.elements != null,
                     leadingBleed: leadingBleed + insetFromHeaderWidth,
                     trailingBleed: trailingBleed + insetFromHeaderWidth,
                   ),
@@ -236,6 +239,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     AppLocalizations strings, {
     required Widget heading,
     required double plaqueTop,
+    required bool controlsBesidePin,
     required double leadingBleed,
     required double trailingBleed,
   }) {
@@ -271,19 +275,28 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
         child: Column(
           children: [
-            Row(
-              children: [
-                Padding(
-                  padding: EdgeInsets.only(top: plaqueTop),
-                  child: back,
-                ),
-                Expanded(child: heading),
-                Padding(
-                  padding: EdgeInsets.only(top: plaqueTop),
-                  child: help,
-                ),
-              ],
-            ),
+            if (controlsBesidePin)
+              Stack(
+                children: [
+                  heading,
+                  Align(alignment: AlignmentDirectional.topStart, child: back),
+                  Align(alignment: AlignmentDirectional.topEnd, child: help),
+                ],
+              )
+            else
+              Row(
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(top: plaqueTop),
+                    child: back,
+                  ),
+                  Expanded(child: heading),
+                  Padding(
+                    padding: EdgeInsets.only(top: plaqueTop),
+                    child: help,
+                  ),
+                ],
+              ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: status,
@@ -300,7 +313,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     required bool showResult,
   }) {
     return SizedBox(
-      width: boardWidth + 2 * BoardStyle.trayInset,
+      width:
+          math.max(boardWidth, widget.minimumRailWidth) +
+          2 * BoardStyle.trayInset,
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [

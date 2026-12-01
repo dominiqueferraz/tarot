@@ -11,7 +11,7 @@ Unmarked rules are Adopted.
 
 ## Playable Fool prologue
 
-The default catalog opens with four one-pip suits. Players trace matching pips to clear space and form squares. The playtest rules following this section describe the archived ranked campaign.
+The default catalog opens with four one-pip suits. Players trace matching pips to clear space and form squares. The ranked rules begin at [The core in one page](#the-core-in-one-page).
 
 | Board piece | Role in the redesign |
 |---|---|
@@ -23,19 +23,31 @@ The default catalog opens with four one-pip suits. Players trace matching pips t
 
 **Move limits and stars.** Each paid stroke uses one move. The opening ten deals allow room to practise and recover. Later deals follow the [campaign clear-rate targets](product-requirements.md#challenge-hints-and-fairness). A clear at or under par earns three stars. A clear within half the remaining distance from par to the move limit, rounded up, earns two. Any other clear earns one. Keep the best rating on replay.
 
-**Suit goals.** Each marked suit has its own quota. A board can ask for several suits or combine suit quotas with Salt. Clearing a pip of a marked suit subtracts one from its remaining quota, including pips cleared incidentally by an area effect. Each counter shows how many pieces remain to clear and stops at zero. Meet every quota to finish. The win dialog shows the star rating. On a loss, the dialog shows only the quotas still outstanding. On the opening board the first trace reduces the Wands quota. The following square encloses both suits and previews both gains.
+**Campaign goals.** Levels 001–015 ask for Aces of the marked suits. Each pip cleared advances its suit by one, including pips caught in an area effect. From Salt’s introduction at 016, every board asks for Salt and at least one unlocked numbered rank. From Sulfur’s introduction at 025, every board asks for both elements and a numbered rank. Some boards also require stones. Aces still trace, form shapes and fill blanks throughout the campaign.
+
+**Rank goals.** A counter marked Three asks the player to fire Threes of any suit. A tap, an enclosure or a chain can fire a card. Each physical card that fires advances its own rank by one, including cards made from blanks. A card first earns credit when it fires. Each counter stops at zero. Meet every quota within the move limit to finish.
 
 **Strokes.** The first segment sets the directions for the stroke. Horizontal and vertical segments may turn into each other. A diagonal stroke may turn onto another diagonal. The board ignores a segment of the other kind. Backtrack to the starting pip or start a new stroke to choose again. From 001, tracing two or more orthogonally adjacent pips of one suit clears those pips. The pieces above fall into the spaces they leave. Close a square or rectangle along rows and columns with four corners of one suit or four grains of Salt. Its width and height can differ. The sides may cross pips of any suit and must stay on dry ground. The shape clears pips and blanks inside and along its perimeter. From 005, finishing a trace in an eligible blank puts the traced pips into the card. Each pip used to fill the card counts once toward its suit quota when the card forms. A diamond with four tips of one suit clears every pip of that suit across the board. Four Salt tips sweep Salt instead. Squares, rectangles and diamonds fire every numbered card on the outline or inside it, whatever its suit. The shape arms them in board order, from top left across each row. The shape clears first. Let the surviving pieces fall and refill all open cells before the first armed card fires. Repeat the fall and refill after each card, even when the next card stays in its cell. Newly hit cards join the end of the queue. Both shapes hit every alchemical symbol they enclose. Ordinarily one hit removes a symbol. Salt's stage can require more. Each pip cleared counts once even where effects overlap.
 
 **Salt.** A fresh grain takes one hit. After two paid moves it is semi-crystallised and takes two. After four it is fully crystallised and takes three. Trace two or more orthogonally adjacent Salt grains in any mix of stages to hit each once. A Salt trace can turn and backtrack like a suit trace. Only suit pips can fill a blank. Four Salt corners match at any mix of stages. A Salt square or rectangle hits each grain on its perimeter and inside it once, and clears pips and blanks in that area. A Salt diamond hits every grain on the board once, including its four tips. Both shapes fire cards on or inside the outline. A suit shape hits Salt strictly inside it. Each firing card hits every grain in its footprint once. A grain can take a hit from the enclosing shape and another from each overlapping card blast in the same move. Each hit takes a full crystal down to semi-crystallised, a semi-crystallised grain down to fresh, or a fresh grain off the board. A damaged grain keeps its remaining hits until struck again or reset by the Fool. On a hit, a brief puff of Salt rises as the grain reveals its next form. On its final hit the whole grain evaporates before the refill and reduces the remaining Salt count by one. Reduced motion shows the result immediately.
 
-**Supply and turn order.** Resolve the stroke, count cleared pips and destroyed Salt, and age surviving unhit Salt. A Fool tap resets the grains in place and restarts their clocks. Settle columns past water and refill from the level's fixed seed. A numbered card forms at the trace endpoint, then falls with its column into spaces opened below it. Openings and refills allow one blank per fourteen playable cells, rounded up, to a maximum of four. From 005, at most one blank is dealt in each eleven draws. From 005, draw 17 of each 23 draws offers a numbered card of an unlocked rank and suit. A scheduled Fool takes priority, followed by Salt in its lanes. Every grain in the opening or refill starts fresh. Surviving unhit grains age once per player move, including a move with several refills. Salt levels feed their inner columns in short groups, with pips in the adjoining columns to build corners. When two successive clears use the same square, the refill breaks a third immediate repeat if a fresh corner permits it. Retry restores the entire opening and supply.
+**Supply and turn order.** Resolve the stroke and its card chain, credit the marked goals, then age surviving unhit Salt. A Fool tap resets the grains in place and restarts their clocks. Settle columns past water and refill from the level's fixed seed. A numbered card forms at the trace endpoint, then falls with its column into spaces opened below it. Openings and refills allow one blank per fourteen playable cells, rounded up, to a maximum of four. From 005, at most one blank is dealt in each eleven draws. From 005, draw 17 of each 23 draws offers a numbered card of an unlocked rank and suit. A scheduled Fool takes priority, followed by Salt in its lanes. Every grain in the opening or refill starts fresh. Surviving unhit grains age once per player move, including a move with several refills. Salt levels feed their inner columns in short groups, with pips in the adjoining columns to build corners. When two successive clears use the same square, the refill breaks a third immediate repeat if a fresh corner permits it. Retry restores the entire opening and supply.
 
 **Proposed later numbered areas.** Five circles the origin and Six extends the Three. A footprint to try for Six is two cells along each diagonal. The ring for Five and the footprints for Seven and Ten are open. The Two through Four clear pips and hit Salt within their footprints.
 
 Eight reaches the first three cells in each of the four orthogonal directions. Nine reaches the first three cells along each of the four diagonals.
 
 **Later play.** Combining alchemical signs and introducing zodiacal signs are future directions. Combination recipes and the behaviour of zodiacal signs are open.
+
+### Magician chapter elements
+
+**Sulfur.** Collect adjacent Sulfur in a trace, enclose it in a shape or hit it with a numbered card. A collected piece counts once toward its quota. A surviving piece kindles after two paid moves and burns away in a blue flame after four. A piece that burns away earns no collection credit. The Fool restores surviving Sulfur to fresh powder.
+
+**Mixed traces.** Trace through adjoining Salt and Sulfur to hit the traced grains and collect the traced Sulfur. Each straight segment sends a spark forward from its end. A spark picks one eligible piece along its line if there is one. Water stops the spark. A stone can be hit and blocks the cells beyond it. A struck numbered card fires under the usual chain rules. A struck stone takes the trace’s line damage. [Stone obstacles](#water-and-obstacles)
+
+### Wildcard balls
+
+The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign) supplies wildcard balls in the element campaign. When a trace enters a ball, the ball takes the shape of the piece immediately before it in that trace. Show the inherited shape as the player traces. Two consecutive balls carry the same shape forward. On a closed outline the previous corner supplies the shape, even when the finger crossed other pips along the side. Backtracking off a ball returns it to its wildcard appearance, so entering it from a different piece picks up that piece’s shape.
 
 ## The core in one page
 
@@ -202,6 +214,8 @@ Open 001–003 with Aces and use Aces for their guided arrivals, so their lesson
 
 Water is on boards from 002. A water cell blocks traces and outlines. A shape can enclose it, and cards fall past it. It is the only obstacle before the Magician. [Board silhouette](product-requirements.md#board-obstacles)
 
+**Stone obstacles in the element campaign.** Masonry covers each blocked cell to all four edges and corners. On its lighter stone face, show one dark, separated fissure for each pip still needed to break it. The level sets each section’s starting count. A hit removes one crack per pip of damage. When a Sulfur trace hits a stone, its damage equals the number of straight lines in the trace. Update the visible cracks after each hit. When the last crack is gone, remove the stone and open its cell.
+
 ## Later board rules
 
 Each uses its own debut slot. [Schedule](campaign.md#schedule)
@@ -237,7 +251,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The default catalog plays the [24 element levels](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
+The element catalog contains the Fool prologue and the [Magician playtest](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
 
 | Rule | Playtest build | Shipped campaign |
 |---|---|---|
