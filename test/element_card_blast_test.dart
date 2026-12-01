@@ -1,0 +1,191 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+enum _Trigger { tap, square, diamond, chain }
+
+void main() {
+  final catalog = PuzzleCatalog.parse(
+    File('assets/puzzles/elements.json').readAsStringSync(),
+  );
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '024');
+  final at = puzzle.size.parseCell;
+  final atC4 = {
+    2: {'C3', 'B4', 'D4', 'C5'},
+    3: {'B3', 'D3', 'B5', 'D5'},
+    4: {'C2', 'C3', 'A4', 'B4', 'D4', 'E4', 'C5', 'C6'},
+  };
+  final atG2 = {
+    2: {'F2', 'H2', 'G3'},
+    3: {'F1', 'F3', 'H3'},
+    4: {'E2', 'F2', 'H2', 'G3', 'G4'},
+  };
+
+  ElementDeal openBoard() {
+    final deal = ElementDeal(puzzle);
+    for (var i = 0; i < deal.board.length; i++) {
+      if (!puzzle.masked.contains(i)) deal.board[i] = ElementTile.wand;
+    }
+    return deal;
+  }
+
+  final numberedCards = {
+    ElementTile.two,
+    ElementTile.three,
+    ElementTile.four,
+    for (final suit in [
+      ElementTile.wand,
+      ElementTile.cup,
+      ElementTile.sword,
+      ElementTile.coin,
+    ])
+      for (final rank in atC4.keys) suit.filledCard(rank),
+  };
+  test('the blast cases cover every numbered card', () {
+    expect(
+      ElementTile.values.where((tile) => tile.numbered).toSet(),
+      numberedCards,
+    );
+  });
+
+  for (final card in numberedCards) {
+    group(card.name, () {
+      final footprint = atC4[card.rank]!.map(at).toSet();
+      for (final trigger in _Trigger.values) {
+        test('${trigger.name} fires the full footprint from C4', () {
+          final deal = openBoard();
+          final source = at(trigger == _Trigger.tap ? 'C4' : 'C3');
+          deal.board[source] = card;
+          deal.board[at(trigger == _Trigger.square ? 'B1' : 'B4')] =
+              ElementTile.blank;
+          deal.board[at('B5')] = ElementTile.blank;
+          if (trigger == _Trigger.chain) {
+            deal.board[at('D4')] = ElementTile.cup3;
+          }
+          final path = switch (trigger) {
+            _Trigger.tap => [source],
+            _Trigger.square => ['B2', 'D2', 'D4', 'B4', 'B2'].map(at).toList(),
+            _Trigger.diamond => ['C2', 'D3', 'C4', 'B3', 'C2'].map(at).toList(),
+            _Trigger.chain => [at('D4')],
+          };
+
+          if (trigger == _Trigger.diamond) {
+            for (final cell in path) {
+              deal.board[cell] = ElementTile.coin;
+            }
+          }
+
+          final stroke = deal.inspect(path)!;
+          expect(
+            stroke.resolutions,
+            hasLength(trigger == _Trigger.tap ? 1 : 2),
+          );
+          final shot = stroke.resolutions.last;
+          final refill = shot.refillBefore;
+          if (trigger == _Trigger.tap) {
+            expect(refill, isNull);
+          } else {
+            expect(refill!.armed, [at('C4')]);
+            expect(refill.falls[at('C4')], 1);
+            expect(refill.board[at('C4')], card);
+          }
+          final settled = refill?.board ?? deal.board;
+          final blank = at(card.rank == 3 ? 'B5' : 'B4');
+          expect(settled[blank], ElementTile.blank);
+          expect(shot.origin, at('C4'));
+          expect(shot.footprint, footprint);
+          expect(
+            shot.targets,
+            footprint.where((i) => settled[i] != ElementTile.blank).toSet(),
+          );
+          expect(shot.disappearing, {at('C4'), ...shot.targets});
+          final wands = shot.targets
+              .where((i) => settled[i] == ElementTile.wand)
+              .length;
+          final earlierWands = refill?.progress[ElementTile.wand] ?? 0;
+          expect(deal.play(path), isTrue);
+          expect(deal.moves, 1);
+          expect(deal.progress[ElementTile.wand], earlierWands + wands);
+        });
+      }
+
+      final suit = card.cardSuit;
+      if (suit != null) {
+        test('filling a blank produces the same blast', () {
+          final deal = openBoard();
+          final pips = ['A2', 'A3', 'B3', 'C3'].skip(4 - card.rank).map(at);
+          for (final cell in pips) {
+            deal.board[cell] = suit;
+          }
+          final endpoint = at('C4');
+          deal.board[endpoint] = ElementTile.blank;
+          expect(deal.play([...pips, endpoint]), isTrue);
+          expect(deal.formedAt, endpoint);
+          expect(deal.board[endpoint], card);
+          final shot = deal.inspect([endpoint])!.resolutions.single;
+          expect(shot.origin, endpoint);
+          expect(shot.footprint, footprint);
+          expect(deal.play([endpoint]), isTrue);
+        });
+      }
+
+      test('clips shots at the board edge and skips water', () {
+        final deal = openBoard();
+        deal.board[at('G2')] = card;
+        final shot = deal.inspect([at('G2')])!.resolutions.single;
+        final expected = atG2[card.rank]!.map(at).toSet();
+        expect(shot.footprint, expected);
+        expect(shot.targets, expected);
+        expect(shot.disappearing, {at('G2'), ...expected});
+      });
+    });
+  }
+
+  test('a newly dealt Three joins the chain and fires after its own fall', () {
+    final deal = openBoard();
+    deal.board[at('D2')] = ElementTile.sword4;
+    final path = ['A1', 'D1', 'D5', 'A5', 'A1'].map(at).toList();
+    final waves = deal.inspect(path)!.resolutions;
+    expect(waves, hasLength(3));
+    final four = waves[1], three = waves[2];
+    expect(four.origin, at('D5'));
+    expect(four.refillBefore!.armed, [at('D5')]);
+    expect(deal.board[at('D3')], ElementTile.wand);
+    expect(four.refillBefore!.board[at('D3')], ElementTile.wand3);
+    expect(four.targets, contains(at('D3')));
+    expect(four.disappearing, isNot(contains(at('D3'))));
+    expect(three.refillBefore!.armed, [at('D7')]);
+    expect(three.refillBefore!.falls[at('D7')], 4);
+    expect(three.refillBefore!.board[at('D7')], ElementTile.wand3);
+    expect(three.origin, at('D7'));
+    expect(three.footprint, {'C6', 'E6', 'C8', 'E8'}.map(at).toSet());
+    expect(deal.play(path), isTrue);
+    expect(deal.moves, 1);
+  });
+
+  for (final tile in ElementTile.values.where(
+    (t) => !t.numbered && t != ElementTile.water,
+  )) {
+    test('a blast reaching ${tile.name} applies its own hit rule', () {
+      final deal = openBoard();
+      final origin = at('C4'), target = at('B4');
+      deal.board[origin] = ElementTile.sword2;
+      deal.board[target] = tile;
+      final shot = deal.inspect([origin])!.resolutions.single;
+      expect(shot.footprint, contains(target));
+      final affected = tile.pip || tile.grain;
+      expect(shot.targets.contains(target), affected);
+      expect(shot.disappearing.contains(target), affected && tile.hits == 1);
+      expect(deal.play([origin]), isTrue);
+      if (!affected) {
+        expect(deal.board[target], tile);
+      } else if (tile.grain) {
+        expect(deal.progress[ElementTile.salt] ?? 0, tile.hits == 1 ? 1 : 0);
+        if (tile.hits > 1) expect(deal.board[target].hits, tile.hits - 1);
+      }
+    });
+  }
+}

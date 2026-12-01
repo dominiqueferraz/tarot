@@ -205,8 +205,6 @@ class ElementPage extends StatefulWidget {
   State<ElementPage> createState() => _ElementPageState();
 }
 
-typedef _FiringBeat = ({int wave, bool falling, int start, int end});
-
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin {
   Offset? previousSample;
@@ -219,15 +217,12 @@ class _ElementPageState extends State<ElementPage>
   ElementStroke? firing;
   bool settling = false;
   bool get resolving => firing != null || settling;
-  ElementRefill? get currentRefill =>
-      firing?.resolutions[_beat.wave].refillBefore;
+  ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
   static const normalFall = Duration(milliseconds: 220);
   static const formationFall = Duration(milliseconds: 440);
-  final _beats = <_FiringBeat>[];
-  int _beatIndex = 0;
-  late final evaporation = AnimationController(vsync: this)
-    ..addListener(_advanceBeat);
-  _FiringBeat get _beat => _beats[_beatIndex];
+  int _wave = 0;
+  bool _falling = false;
+  late final evaporation = AnimationController(vsync: this);
 
   @override
   void initState() {
@@ -244,25 +239,6 @@ class _ElementPageState extends State<ElementPage>
       ),
     );
   }
-
-  void _advanceBeat() {
-    if (firing == null) return;
-    final elapsed = evaporation.value * _beats.last.end;
-    var next = _beatIndex;
-    while (next + 1 < _beats.length && elapsed >= _beats[next].end) {
-      next++;
-    }
-    if (next != _beatIndex) setState(() => _beatIndex = next);
-  }
-
-  Animation<double> get _beatProgress => evaporation.drive(
-    CurveTween(
-      curve: Interval(
-        _beat.start / _beats.last.end,
-        _beat.end / _beats.last.end,
-      ),
-    ),
-  );
 
   @override
   void dispose() {
@@ -321,52 +297,50 @@ class _ElementPageState extends State<ElementPage>
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
-    if (animate) {
-      if (action != null &&
-          action.resolutions.isNotEmpty &&
-          deal.followsLesson(action)) {
-        _beats.clear();
-        var elapsed = 0;
-        final hitDuration = switch (action.kind) {
-          ElementMove.trace => 320,
-          ElementMove.renew => 620,
-          _ => 460,
-        };
-        for (var i = 0; i < action.resolutions.length; i++) {
-          if (action.resolutions[i].refillBefore != null) {
-            _beats.add((
-              wave: i,
-              falling: true,
-              start: elapsed,
-              end: elapsed + 400,
-            ));
-            elapsed += 400;
+    if (animate &&
+        action != null &&
+        action.resolutions.isNotEmpty &&
+        deal.followsLesson(action)) {
+      final hitDuration = GameMotion.durationOf(
+        context,
+        Duration(
+          milliseconds: switch (action.kind) {
+            ElementMove.trace => 320,
+            ElementMove.renew => 620,
+            _ => 460,
+          },
+        ),
+      );
+      final refillDuration = GameMotion.durationOf(
+        context,
+        const Duration(milliseconds: 400),
+      );
+      setState(() {
+        firing = action;
+        path = [];
+        pointer = null;
+      });
+      try {
+        for (final (index, resolution) in action.resolutions.indexed) {
+          if (resolution.refillBefore != null) {
+            setState(() {
+              _wave = index;
+              _falling = true;
+            });
+            evaporation.duration = refillDuration;
+            await evaporation.forward(from: 0).orCancel;
           }
-          _beats.add((
-            wave: i,
-            falling: false,
-            start: elapsed,
-            end: elapsed + hitDuration,
-          ));
-          elapsed += hitDuration;
-        }
-        _beatIndex = 0;
-        setState(() {
-          firing = action;
-          path = [];
-          pointer = null;
-        });
-        try {
-          evaporation.duration = GameMotion.durationOf(
-            context,
-            Duration(milliseconds: elapsed),
-          );
+          setState(() {
+            _wave = index;
+            _falling = false;
+          });
+          evaporation.duration = hitDuration;
           await evaporation.forward(from: 0).orCancel;
-        } on TickerCanceled {
-          return;
         }
-        if (!mounted) return;
+      } on TickerCanceled {
+        return;
       }
+      if (!mounted) return;
     }
     final learned = HelpMechanic.elementLesson(deal, action);
     final played = deal.play(route);
@@ -658,12 +632,12 @@ class _ElementPageState extends State<ElementPage>
   }
 
   Widget _firingGlyph(int cell, double pitch, ElementStroke action) {
-    final resolution = action.resolutions[_beat.wave];
+    final resolution = action.resolutions[_wave];
     final refill = resolution.refillBefore;
     final tile = (refill?.board ?? deal.board)[cell];
     final glyph = ElementGlyph(tile, widget.artwork);
-    final phase = _beatProgress;
-    if (_beat.falling) {
+    final phase = evaporation;
+    if (_falling) {
       final drop = refill!.falls[cell] ?? 0;
       final armed = refill.armed.contains(cell);
       return AnimatedBuilder(
@@ -809,13 +783,22 @@ class _ElementPageState extends State<ElementPage>
     final displayed = guided ?? preview;
     final guidedSweep =
         guided?.kind == ElementMove.diamond && !guided!.cascades;
-    final highlighted =
-        preview?.cells ??
-        (guided?.kind == ElementMove.tap || guidedSweep
-            ? guided!.cells
-            : guided != null && guided.cascades
-            ? guided.cells.where((cell) => deal.board[cell].numbered).toSet()
-            : const <int>{});
+    final shot = firing?.resolutions[_wave];
+    final origin = shot?.origin;
+    final tapPreview = displayed?.kind == ElementMove.tap
+        ? displayed!.resolutions.first.footprint
+        : null;
+    final highlighted = !_falling && origin != null && tiles[origin].numbered
+        ? shot!.footprint
+        : tapPreview ??
+              preview?.cells ??
+              (guidedSweep
+                  ? guided.cells
+                  : guided != null && guided.cascades
+                  ? guided.cells
+                        .where((cell) => deal.board[cell].numbered)
+                        .toSet()
+                  : const <int>{});
     final filling = displayed?.kind == ElementMove.make;
     final arrowEnds = filling
         ? [displayed!.path.last]
@@ -958,7 +941,7 @@ class _ElementPageState extends State<ElementPage>
                 ),
               ),
               if (firing case final action?
-                  when !_beat.falling && action.kind != ElementMove.trace)
+                  when !_falling && action.kind != ElementMove.trace)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -969,8 +952,8 @@ class _ElementPageState extends State<ElementPage>
                       ),
                       painter: _CardBurst(
                         action,
-                        _beat.wave,
-                        _beatProgress,
+                        _wave,
+                        evaporation,
                         pitch,
                         size.columns,
                       ),
@@ -997,7 +980,10 @@ class _ElementPageState extends State<ElementPage>
                     pitch: pitch,
                     placement: _hintPlacement(
                       guided.kind == ElementMove.tap
-                          ? [guided.path.first, ...guided.cells]
+                          ? [
+                              guided.path.first,
+                              ...guided.resolutions.first.footprint,
+                            ]
                           : guided.path,
                     ),
                     explanation: hint(s, guided),
@@ -1111,7 +1097,7 @@ class _CardBurst extends CustomPainter {
         ..color = ink.withValues(alpha: .92 * fade);
       canvas.drawCircle(from, pitch * (.18 + .40 * t), brush);
       if (action.kind == ElementMove.renew) return;
-      for (final cell in resolution.targets) {
+      for (final cell in resolution.footprint) {
         final target = center(cell), delta = target - from;
         final tip = from + delta * travel;
         final tail = from + delta * (travel * t * .82);

@@ -68,7 +68,10 @@ class _HelpMove {
     final cells = {
       ...stroke.path,
       ...stroke.cells,
-      for (final wave in stroke.resolutions) ...{?wave.origin, ...wave.targets},
+      for (final wave in stroke.resolutions) ...{
+        ?wave.origin,
+        ...wave.footprint,
+      },
     };
     final xs = cells.map(grid.columnOf), ys = cells.map(grid.rowOf);
     final left = math.max(0, xs.reduce(math.min) - 1),
@@ -96,13 +99,16 @@ class _ElementDemo extends StatelessWidget {
     final beat = effects * math.max(1, waves.length);
     final index = waves.isEmpty ? 0 : math.min(beat.floor(), waves.length - 1);
     final wave = waves.isEmpty ? null : waves[index];
-    final phase = (beat - index).clamp(0.0, 1.0);
+    final progress = (beat - index).clamp(0.0, 1.0);
+    final refill = wave?.refillBefore;
+    final fall = refill == null ? 1.0 : (progress / .45).clamp(0.0, 1.0);
+    final phase = refill == null
+        ? progress
+        : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
-    final board = landed
-        ? move.after
-        : wave?.refillBefore?.board ?? move.before;
+    final board = landed ? move.after : refill?.board ?? move.before;
     final clear = wave?.disappearing ?? action.cells;
-    final targets = wave?.targets ?? action.cells;
+    final targets = wave?.footprint ?? action.cells;
     final origin = wave?.origin;
     final path = action.path;
     final scale = MediaQuery.textScalerOf(context).scale(1);
@@ -164,9 +170,7 @@ class _ElementDemo extends StatelessWidget {
                             child: DecoratedBox(
                               decoration: BoxDecoration(
                                 color:
-                                    !landed &&
-                                        effects > 0 &&
-                                        targets.contains(i)
+                                    !landed && phase > 0 && targets.contains(i)
                                     ? traceCopper.withValues(
                                         alpha: .24 * (1 - phase),
                                       )
@@ -178,13 +182,8 @@ class _ElementDemo extends StatelessWidget {
                                   -pitch *
                                       (landed
                                           ? (move.falls[i] ?? 0) * (1 - settle)
-                                          : (wave?.refillBefore?.falls[i] ??
-                                                    0) *
-                                                (1 -
-                                                    (phase / .25).clamp(
-                                                      0.0,
-                                                      1.0,
-                                                    ))),
+                                          : (refill?.falls[i] ?? 0) *
+                                                (1 - fall)),
                                 ),
                                 child: Opacity(
                                   opacity: !landed && clear.contains(i)
@@ -205,7 +204,7 @@ class _ElementDemo extends StatelessWidget {
                             lines,
                             tip,
                             time < .54,
-                            origin == null ? null : at(origin),
+                            origin == null || phase == 0 ? null : at(origin),
                             [for (final i in targets) at(i)],
                             phase,
                             pitch,

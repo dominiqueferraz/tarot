@@ -245,6 +245,51 @@ Future<void> replayElementChapter(
           (puzzle.size.columnOf(i) + .5) * pitch,
           (puzzle.size.rowOf(i) + .5) * pitch,
         );
+    Set<int> highlightedCells() {
+      final highlights = find.descendant(
+        of: grid,
+        matching: find.byWidgetPredicate(
+          (widget) =>
+              widget is DecoratedBox &&
+              widget.decoration is BoxDecoration &&
+              (widget.decoration as BoxDecoration).color ==
+                  const Color(0x70F6CC61),
+        ),
+      );
+      return highlights.evaluate().map((element) {
+        final box = element.renderObject! as RenderBox;
+        final offset =
+            box.localToGlobal(box.size.center(Offset.zero)) - rect.topLeft;
+        return puzzle.size.cellAt(
+          (offset.dx / pitch).floor(),
+          (offset.dy / pitch).floor(),
+        )!;
+      }).toSet();
+    }
+
+    Set<int> paintedBlastCells() {
+      final burst = find.byKey(const Key('numbered-card-burst'));
+      final canvas = TestRecordingCanvas();
+      tester
+          .widget<CustomPaint>(burst)
+          .painter!
+          .paint(canvas, tester.getSize(burst));
+      final cells = <int>{};
+      for (final call in canvas.invocations.map(
+        (record) => record.invocation,
+      )) {
+        if (call.memberName != #drawLine) continue;
+        final tip = call.positionalArguments[1] as Offset;
+        cells.add(
+          puzzle.size.cellAt(
+            (tip.dx / pitch).floor(),
+            (tip.dy / pitch).floor(),
+          )!,
+        );
+      }
+      return cells;
+    }
+
     Future<ElementDeal> replay(String route) async {
       final deal = ElementDeal(puzzle);
       for (final move in elementReplays[puzzle.id]![route]!.split(';')) {
@@ -508,6 +553,7 @@ Future<void> replayElementChapter(
                 findsNothing,
               );
               expect(falling, findsOneWidget);
+              expect(highlightedCells(), isEmpty);
               final dy = tester.getCenter(glyph).dy;
               expect(landed, resolution.origin);
               if (distance == 0) {
@@ -551,6 +597,24 @@ Future<void> replayElementChapter(
               find.byKey(const Key('numbered-card-burst')),
               findsOneWidget,
             );
+            if (resolution.origin != null) {
+              expect(highlightedCells(), resolution.footprint);
+              expect(paintedBlastCells(), resolution.footprint);
+              if (animateShape && puzzle.id == '005' && deal.moves == 6) {
+                expect(resolution.origin, puzzle.size.parseCell('B3'));
+                expect(
+                  highlightedCells(),
+                  {'B2', 'A3', 'C3', 'B4'}.map(puzzle.size.parseCell).toSet(),
+                );
+              }
+              if (tutorialTap && stroke.cascades && index == 1) {
+                expect(resolution.origin, puzzle.size.parseCell('E4'));
+                expect(
+                  highlightedCells(),
+                  {'D4', 'E3', 'E5', 'F4'}.map(puzzle.size.parseCell).toSet(),
+                );
+              }
+            }
             for (final i in resolution.disappearing) {
               final fade = tester.widget<FadeTransition>(
                 find.byKey(Key('evaporate-${puzzle.size.cellLabel(i)}')),

@@ -15,6 +15,7 @@ typedef ElementRefill = ({
 typedef ElementResolution = ({
   int? origin,
   Set<int> targets,
+  Set<int> footprint,
   Set<int> disappearing,
   ElementRefill? refillBefore,
 });
@@ -177,6 +178,7 @@ class ElementDeal {
             (
               origin: start,
               targets: grains,
+              footprint: grains,
               disappearing: {start},
               refillBefore: null,
             ),
@@ -222,8 +224,8 @@ class ElementDeal {
         : ElementStroke._(ElementMove.trace, path, cells);
   }
 
-  Set<int> _cardTargets(int origin) {
-    final targets = <int>{};
+  Set<int> _cardFootprint(int origin) {
+    final cells = <int>{};
     final rank = board[origin].rank;
     for (var dy = -2; dy <= 2; dy++) {
       for (var dx = -2; dx <= 2; dx++) {
@@ -237,12 +239,10 @@ class ElementDeal {
           size.columnOf(origin) + dx,
           size.rowOf(origin) + dy,
         );
-        if (i == null) continue;
-        final tile = board[i];
-        if (tile.numbered || tile.pip || tile.grain) targets.add(i);
+        if (i != null && board[i] != ElementTile.water) cells.add(i);
       }
     }
-    return targets;
+    return cells;
   }
 
   ElementStroke _resolve(
@@ -259,9 +259,15 @@ class ElementDeal {
     var isShape = kind != ElementMove.tap;
     while (true) {
       final origin = isShape ? null : pending.removeAt(0);
-      final targets = origin == null
+      final footprint = origin == null
           ? {...shapeCells, ...cards}
-          : active._cardTargets(origin);
+          : active._cardFootprint(origin);
+      final targets = origin == null
+          ? footprint
+          : footprint.where((cell) {
+              final tile = active.board[cell];
+              return tile.numbered || tile.pip || tile.grain;
+            }).toSet();
       final clear = <int>{?origin};
       for (final cell in targets) {
         if (active.board[cell].numbered) {
@@ -273,6 +279,7 @@ class ElementDeal {
       stages.add((
         origin: origin,
         targets: targets,
+        footprint: footprint,
         disappearing: {
           for (final cell in clear)
             if (active.board[cell].hits == 1) cell,
