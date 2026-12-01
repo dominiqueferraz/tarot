@@ -98,7 +98,6 @@ void main() {
               BoardUiHarness.verifyElements(
                 tester,
                 deal,
-                illustrated: edition != CardEdition.abstractDeck,
                 label:
                     '${edition.name} ${locale.languageCode} ${puzzle.id} ${viewport.name}',
               );

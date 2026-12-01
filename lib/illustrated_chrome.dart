@@ -302,7 +302,6 @@ class StoryReadout extends StatelessWidget {
 
 class BoardReadout extends StatelessWidget {
   const BoardReadout({
-    required this.minimalist,
     required this.child,
     this.padding = const EdgeInsets.symmetric(horizontal: 9),
     this.urgent = false,
@@ -311,7 +310,6 @@ class BoardReadout extends StatelessWidget {
 
   static const height = 32.0;
 
-  final bool minimalist;
   final bool urgent;
   final EdgeInsetsGeometry padding;
   final Widget child;
@@ -319,15 +317,15 @@ class BoardReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: minimalist ? paper : const Color(0xFFF9EED0),
+      color: const Color(0xFFF9EED0),
       border: Border.all(
-        color: urgent ? rust : (minimalist ? ink : const Color(0xFFC7A775)),
-        width: minimalist ? 1 : 1.25,
+        color: urgent ? rust : const Color(0xFFC7A775),
+        width: 1.25,
       ),
-      borderRadius: BorderRadius.circular(minimalist ? 2 : height / 2),
-      boxShadow: minimalist
-          ? null
-          : const [BoxShadow(color: Color(0x40755632), offset: Offset(0, 1.5))],
+      borderRadius: BorderRadius.circular(height / 2),
+      boxShadow: const [
+        BoxShadow(color: Color(0x40755632), offset: Offset(0, 1.5)),
+      ],
     ),
     child: SizedBox(
       height: height,

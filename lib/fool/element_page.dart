@@ -562,125 +562,45 @@ class _ElementPageState extends State<ElementPage>
       onPopInvokedWithResult: (popped, _) {
         if (!popped) leave();
       },
-      child: !widget.artwork.isMinimalist
-          ? IllustratedBoardLayout(
-              puzzle: puzzle,
-              artwork: widget.artwork,
-              phase: int.parse(puzzle.id),
-              title: puzzleWords(s, puzzle.textKey).title,
-              objective: elementObjective(s, puzzle),
-              onBack: leave,
-              onHelp: () => showElementHelp(context, widget.helpPuzzle),
-              rail: SizedBox(
-                height: BoardStyle.compactStatusHeight,
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: BoardReadout(
-                            key: const Key('board-suits-background'),
-                            minimalist: false,
-                            child: ElementGoals(
-                              puzzle,
-                              widget.artwork,
-                              progress:
-                                  currentRefill?.progress ?? deal.progress,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    const SizedBox(width: 6),
-                    BoardMovesCounter(
-                      remaining: deal.remaining,
-                      minimalist: false,
-                    ),
-                  ],
-                ),
-              ),
-              board: (width, _) => Focus(
-                focusNode: focus,
-                onKeyEvent: key,
-                child: _board(width / deal.size.columns, s),
-              ),
-            )
-          : Scaffold(
-              body: PaperSurface(
-                child: SafeArea(
-                  child: Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 8),
-                        child: Row(
-                          children: [
-                            IconButton(
-                              tooltip: s.returnToPath,
-                              onPressed: leave,
-                              icon: const Icon(Icons.arrow_back),
-                            ),
-                            Expanded(
-                              child: StoryPlaque(
-                                title: puzzleWords(s, puzzle.textKey).title,
-                                titleSize: 22,
-                                leading: StagePin(
-                                  number: s.puzzleIndex(int.parse(puzzle.id)),
-                                  label: s.puzzleNumber(int.parse(puzzle.id)),
-                                  diameter: 32,
-                                  current: true,
-                                ),
-                              ),
-                            ),
-                            IconButton(
-                              tooltip: s.howToPlay,
-                              onPressed: () =>
-                                  showElementHelp(context, widget.helpPuzzle),
-                              icon: const Icon(Icons.help_outline),
-                            ),
-                          ],
-                        ),
-                      ),
-                      Text(elementObjective(s, puzzle), style: labelType),
-                      ElementGoals(
+      child: IllustratedBoardLayout(
+        puzzle: puzzle,
+        artwork: widget.artwork,
+        phase: int.parse(puzzle.id),
+        title: puzzleWords(s, puzzle.textKey).title,
+        objective: elementObjective(s, puzzle),
+        onBack: leave,
+        onHelp: () => showElementHelp(context, widget.helpPuzzle),
+        rail: SizedBox(
+          height: BoardStyle.compactStatusHeight,
+          child: Row(
+            children: [
+              Expanded(
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: BoardReadout(
+                      key: const Key('board-suits-background'),
+                      child: ElementGoals(
                         puzzle,
                         widget.artwork,
                         progress: currentRefill?.progress ?? deal.progress,
                       ),
-                      Expanded(
-                        flex: 4,
-                        child: Padding(
-                          padding: const EdgeInsets.all(10),
-                          child: LayoutBuilder(
-                            builder: (context, box) {
-                              final pitch = math.min(
-                                box.maxWidth / deal.size.columns,
-                                box.maxHeight / deal.size.rows,
-                              );
-                              return Center(
-                                child: Focus(
-                                  focusNode: focus,
-                                  onKeyEvent: key,
-                                  child: _board(pitch, s),
-                                ),
-                              );
-                            },
-                          ),
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 6),
-                        child: Text(
-                          s.movesRemaining(deal.remaining),
-                          style: boardValueType(19),
-                        ),
-                      ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
+              const SizedBox(width: 6),
+              BoardMovesCounter(remaining: deal.remaining),
+            ],
+          ),
+        ),
+        board: (width, _) => Focus(
+          focusNode: focus,
+          onKeyEvent: key,
+          child: _board(width / deal.size.columns, s),
+        ),
+      ),
     );
   }
 
@@ -891,7 +811,6 @@ class _ElementPageState extends State<ElementPage>
                 child: CustomPaint(
                   painter: BoardFootprintPainter(
                     puzzle: widget.puzzle,
-                    abstractStyle: widget.artwork.isMinimalist,
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   ),
                 ),

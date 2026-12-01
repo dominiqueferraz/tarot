@@ -15,10 +15,7 @@ import 'fool/puzzle_definition.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
-import 'tarot_card_face.dart';
 import 'visuals.dart';
-
-part 'minimalist_home.dart';
 
 const _languageKey = 'language';
 const _progressKey = 'unlockedPuzzle25';
@@ -97,9 +94,11 @@ Future<void> main() async {
     debugPrint('Could not read lives: ${error.code}');
   }
   try {
-    savedEdition = CardEdition.fromId(
-      await preferences.getString(_cardEditionKey),
-    );
+    final savedId = await preferences.getString(_cardEditionKey);
+    savedEdition = CardEdition.fromId(savedId);
+    if (savedEdition != null && savedEdition.id != savedId) {
+      await preferences.setString(_cardEditionKey, savedEdition.id);
+    }
   } on PlatformException catch (error) {
     debugPrint('Could not read the card theme: ${error.code}');
   }
@@ -215,7 +214,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
-  final _routes = RouteObserver<PageRoute<dynamic>>();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
@@ -337,7 +335,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      navigatorObservers: [_routes],
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       locale: _locale,
@@ -367,7 +364,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
           : _HomePage(
-              routes: _routes,
               onFastModeChanged: _setFastMode,
               onLanguageSelected: _selectLanguage,
               onCardEditionSelected: _selectCardEdition,
@@ -377,10 +373,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                 MaterialPageRoute<void>(
                   builder: (context) => CampaignPage(
                     catalog: widget.catalog,
-                    artwork: _cardEdition!.isAbstract
-                        ? widget.artwork.minimalist
-                        : widget.artwork,
-                    routes: _routes,
+                    artwork: widget.artwork,
                     lives: _lives,
                     progress: _progress,
                     helpProgress: _helpProgress,
@@ -432,7 +425,6 @@ class _PortraitViewport extends StatelessWidget {
 
 class _HomePage extends StatelessWidget {
   const _HomePage({
-    required this.routes,
     required this.onLanguageSelected,
     required this.onCardEditionSelected,
     required this.onFastModeChanged,
@@ -441,7 +433,6 @@ class _HomePage extends StatelessWidget {
     required this.onPlay,
   });
 
-  final RouteObserver<PageRoute<dynamic>> routes;
   final Future<void> Function(Locale) onLanguageSelected;
   final ValueChanged<CardEdition> onCardEditionSelected;
   final ValueChanged<bool> onFastModeChanged;
@@ -464,13 +455,6 @@ class _HomePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (CardEditionScope.of(context).isAbstract) {
-      return _MinimalistHomePage(
-        routes: routes,
-        onSettings: _showSettings,
-        onPlay: onPlay,
-      );
-    }
     final strings = AppLocalizations.of(context)!;
     return Scaffold(
       body: IllustratedWorld(
@@ -736,10 +720,7 @@ class _SettingsDialog extends StatelessWidget {
               value: value,
               onChanged: (value) => setting.value = value,
             ),
-            child: Text(
-              strings.playLockedLevels,
-              style: edition.isAbstract ? null : boardValueType(17),
-            ),
+            child: Text(strings.playLockedLevels, style: boardValueType(17)),
           ),
         ],
         const Divider(height: 1, color: rule),
@@ -750,7 +731,7 @@ class _SettingsDialog extends StatelessWidget {
           iconColor: rust,
           title: Text(
             strings.resetLevels,
-            style: edition.isAbstract ? null : boardValueType(17, color: rust),
+            style: boardValueType(17, color: rust),
           ),
           trailing: const Icon(Icons.restart_alt),
           onTap: () => _confirmReset(context),
@@ -770,21 +751,13 @@ class _SettingsDialog extends StatelessWidget {
         ),
         const Divider(height: 1, color: rule),
         const SizedBox(height: 12),
-        Text(
-          strings.language,
-          style: edition.isAbstract ? labelType : boardValueType(18),
-        ),
+        Text(strings.language, style: boardValueType(18)),
         const SizedBox(height: 8),
         for (final entry in names.entries) ...[
           const Divider(height: 1, color: rule),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(
-              entry.value,
-              style: edition.isAbstract
-                  ? null
-                  : labelType.copyWith(fontSize: 15),
-            ),
+            title: Text(entry.value, style: labelType.copyWith(fontSize: 15)),
             selected: entry.key == language,
             trailing: Icon(
               entry.key == language

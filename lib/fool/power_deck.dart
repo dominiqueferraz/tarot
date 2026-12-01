@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../display_card.dart';
 import '../illustrated_chrome.dart';
 import '../visuals.dart';
 
@@ -32,7 +31,6 @@ class PowerDeck extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final minimalist = CardEditionScope.of(context).isAbstract;
     final armed = powers.any((power) => power.selected);
     return PopupMenuButton<DeckPower>(
       tooltip: label,
@@ -41,11 +39,8 @@ class PowerDeck extends StatelessWidget {
       surfaceTintColor: Colors.transparent,
       menuPadding: const EdgeInsets.symmetric(vertical: 4),
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(minimalist ? 4 : 10),
-        side: BorderSide(
-          color: minimalist ? ink : const Color(0xFFC7A775),
-          width: minimalist ? 1 : 1.4,
-        ),
+        borderRadius: BorderRadius.circular(10),
+        side: BorderSide(color: const Color(0xFFC7A775), width: 1.4),
       ),
       onSelected: (power) => power.onSelected(),
       itemBuilder: (context) => [
@@ -66,12 +61,7 @@ class PowerDeck extends StatelessWidget {
                     children: [
                       power.symbol,
                       Flexible(
-                        child: Text(
-                          power.command,
-                          style: minimalist
-                              ? displayType(22)
-                              : boardValueType(19),
-                        ),
+                        child: Text(power.command, style: boardValueType(19)),
                       ),
                     ],
                   ),
@@ -88,20 +78,16 @@ class PowerDeck extends StatelessWidget {
         height: 32,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: armed ? (minimalist ? ink : paleGold) : paper,
-          border: Border.all(color: minimalist ? ink : const Color(0xFF99774D)),
-          borderRadius: BorderRadius.circular(minimalist ? 2 : 6),
+          color: armed ? paleGold : paper,
+          border: Border.all(color: const Color(0xFF99774D)),
+          borderRadius: BorderRadius.circular(6),
         ),
-        child: minimalist
-            ? Icon(Icons.style_outlined, size: 20, color: armed ? paper : ink)
-            : StoryCards(selected: armed, scale: .68),
+        child: StoryCards(selected: armed, scale: .68),
       ),
       style: IconButton.styleFrom(
         fixedSize: const Size.square(BoardStyle.statusHeight),
         padding: EdgeInsets.zero,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(minimalist ? 4 : 8),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
       ),
     );
   }

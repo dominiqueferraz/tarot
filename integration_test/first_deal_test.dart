@@ -127,30 +127,25 @@ void main() {
       );
       for (final puzzle in catalog.puzzles) {
         await _openPreview(tester, puzzle);
-        if (!edition.isAbstract) {
-          final scene = find.byType(PaintedPuzzleScene);
-          final painting = AssetImage(GameplayPainting.assetFor(puzzle.scene));
-          await precacheImage(
-            painting,
-            tester.element(scene),
-            onError: (error, _) => fail('${puzzle.id} $error'),
-          );
-          await tester.pump();
-          final image = find.descendant(
-            of: scene,
-            matching: find.byType(RawImage),
-          );
-          expect(
-            tester.widget<RawImage>(image).image,
-            isNotNull,
-            reason: puzzle.id,
-          );
-          if (const {'001', '009', '010', '025'}.contains(puzzle.id)) {
-            await screenshot(
-              tester,
-              '${puzzle.id}-${edition.name}-shared-fool',
-            );
-          }
+        final scene = find.byType(PaintedPuzzleScene);
+        final painting = AssetImage(GameplayPainting.assetFor(puzzle.scene));
+        await precacheImage(
+          painting,
+          tester.element(scene),
+          onError: (error, _) => fail('${puzzle.id} $error'),
+        );
+        await tester.pump();
+        final image = find.descendant(
+          of: scene,
+          matching: find.byType(RawImage),
+        );
+        expect(
+          tester.widget<RawImage>(image).image,
+          isNotNull,
+          reason: puzzle.id,
+        );
+        if (const {'001', '009', '010', '025'}.contains(puzzle.id)) {
+          await screenshot(tester, '${puzzle.id}-${edition.name}-shared-fool');
         }
         await tester.tap(find.byTooltip(_english.close));
         await tester.pumpAndSettle();
@@ -577,7 +572,7 @@ void main() {
       content: find.byKey(_pathKey),
     );
 
-    await openPath(CardEdition.abstractDeck);
+    await openPath(CardEdition.minimal);
     expect(
       tester.getSemantics(first).getSemanticsData().value,
       _english.starRating(3),
@@ -619,6 +614,14 @@ void main() {
         }
       });
       await preferences.setString(languageKey, 'en');
+      for (final previous in ['abstract', 'minimalist']) {
+        await preferences.setString(editionKey, previous);
+        await app.main();
+        await tester.pumpAndSettle();
+        expect(find.text(_english.play), findsOneWidget);
+        expect(await preferences.getString(editionKey), 'scenic');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
       await preferences.setString(editionKey, '');
       await preferences.remove(fastModeKey);
       await app.main();

@@ -14,28 +14,19 @@ import 'tableau_art.dart';
 enum _HelpTopic { trace, aim, shapes, merge, links }
 
 class PuzzleHelpButton extends StatelessWidget {
-  const PuzzleHelpButton({
-    required this.onPressed,
-    required this.minimalist,
-    super.key,
-  });
+  const PuzzleHelpButton({required this.onPressed, super.key});
 
   final VoidCallback onPressed;
-  final bool minimalist;
 
   @override
   Widget build(BuildContext context) => IconButton(
     tooltip: AppLocalizations.of(context)!.howToPlay,
     onPressed: onPressed,
-    style: minimalist
-        ? null
-        : IconButton.styleFrom(
-            fixedSize: const Size.square(BoardStyle.controlSize),
-            padding: EdgeInsets.zero,
-          ),
-    icon: minimalist
-        ? const Icon(Icons.help_outline_rounded)
-        : const StoryCards(help: true, scale: 1.28),
+    style: IconButton.styleFrom(
+      fixedSize: const Size.square(BoardStyle.controlSize),
+      padding: EdgeInsets.zero,
+    ),
+    icon: const StoryCards(help: true, scale: 1.28),
   );
 }
 
@@ -107,7 +98,6 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
       if (_knows(HelpMechanic.merge)) _HelpTopic.merge,
       if (_knows(HelpMechanic.links)) _HelpTopic.links,
     ];
-    final minimalist = widget.artwork.isMinimalist;
 
     return DefaultTabController(
       length: topics.length,
@@ -119,7 +109,7 @@ class _PuzzleHelpState extends State<PuzzleHelp> {
           isScrollable: true,
           tabAlignment: TabAlignment.start,
           labelPadding: const EdgeInsets.symmetric(horizontal: 10),
-          labelStyle: minimalist ? labelType : boardValueType(15),
+          labelStyle: boardValueType(15),
           labelColor: ink,
           unselectedLabelColor: mutedInk,
           dividerColor: rule,

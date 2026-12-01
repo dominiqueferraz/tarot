@@ -124,7 +124,7 @@ void paintFoolFragment(
   Canvas canvas,
   Artwork artwork,
   Path shape, {
-  Art source = Art.foolJourney,
+  required Art source,
 }) {
   canvas.save();
   canvas.clipPath(shape);
@@ -136,7 +136,7 @@ class FragmentRewardPainter extends CustomPainter {
   FragmentRewardPainter(
     this.artwork,
     this.fragment, {
-    this.source = Art.foolJourney,
+    required this.source,
   }) : shape = fragment.path;
 
   final Artwork artwork;

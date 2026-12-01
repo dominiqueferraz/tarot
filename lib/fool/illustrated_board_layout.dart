@@ -258,7 +258,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     final help = StoryEdgeControl(
       leading: false,
       bleed: trailingBleed,
-      child: PuzzleHelpButton(onPressed: widget.onHelp, minimalist: false),
+      child: PuzzleHelpButton(onPressed: widget.onHelp),
     );
     return Center(
       child: ConstrainedBox(
@@ -323,24 +323,18 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
 }
 
 class BoardMovesCounter extends StatelessWidget {
-  const BoardMovesCounter({
-    required this.remaining,
-    required this.minimalist,
-    super.key,
-  });
+  const BoardMovesCounter({required this.remaining, super.key});
   final int remaining;
-  final bool minimalist;
   @override
   Widget build(BuildContext context) {
     final urgent = remaining < 5;
     final strings = AppLocalizations.of(context)!;
-    final color = urgent ? rust : (minimalist ? ink : const Color(0xFF51311F));
+    final color = urgent ? rust : const Color(0xFF51311F);
     return Semantics(
       label: strings.movesRemaining(remaining),
       excludeSemantics: true,
       child: BoardReadout(
         key: const Key('board-moves-background'),
-        minimalist: minimalist,
         urgent: urgent,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: Text(

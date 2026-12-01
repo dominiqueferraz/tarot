@@ -33,9 +33,7 @@ flutter:
     - assets/decks/scenic-marseille/illustrations/
     - assets/decks/illustrated-marseille/manifest.json
     - assets/decks/illustrated-marseille/illustrations/
-    - assets/decks/marseille/illustrations/
     - assets/paper-grain.png
     - assets/puzzles/
-    - assets/minimalist/
     - assets/art/
     - assets/art/scenes/

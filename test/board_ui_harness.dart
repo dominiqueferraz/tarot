@@ -113,7 +113,6 @@ final class BoardUiHarness {
   static void verifyElements(
     WidgetTester tester,
     ElementDeal deal, {
-    required bool illustrated,
     required String label,
   }) {
     final grid = find.byKey(const Key('element-board'));
@@ -137,25 +136,21 @@ final class BoardUiHarness {
     );
     expect(goals, findsOneWidget, reason: label);
     verifyCountdown(tester, deal, goals);
-    if (illustrated) {
-      verifyScene(tester, deal.puzzle, grid, label);
-      final moves = tester.getRect(
-        find.byKey(const Key('board-moves-background')),
-      );
-      final counters = tester.getRect(goals);
-      expect(counters.right, lessThan(moves.left), reason: label);
-      expect(counters.bottom, lessThanOrEqualTo(bounds.top), reason: label);
-      expect(moves.bottom, lessThanOrEqualTo(bounds.top), reason: label);
-    } else {
-      expect(find.byType(GameplayPainting), findsNothing, reason: label);
-    }
+    verifyScene(tester, deal.puzzle, grid, label);
+    final moves = tester.getRect(
+      find.byKey(const Key('board-moves-background')),
+    );
+    final counters = tester.getRect(goals);
+    expect(counters.right, lessThan(moves.left), reason: label);
+    expect(counters.bottom, lessThanOrEqualTo(bounds.top), reason: label);
+    expect(moves.bottom, lessThanOrEqualTo(bounds.top), reason: label);
     expect(tester.takeException(), isNull, reason: label);
   }
 
   void verify() {
     final puzzle = deal.puzzle;
     final size = puzzle.size;
-    if (!painter.artwork.isMinimalist) verifyScene(tester, puzzle, grid, label);
+    verifyScene(tester, puzzle, grid, label);
     final bounds = tester.getRect(grid);
     final pitch = bounds.width / size.columns;
     final media = MediaQueryData.fromView(tester.view);

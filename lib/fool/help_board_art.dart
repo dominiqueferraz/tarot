@@ -125,7 +125,7 @@ class HelpBoardPainter extends CustomPainter {
         canvas,
         _suitArt(entry.value),
         origin: _center(entry.key),
-        scale: artwork.isMinimalist ? .92 : 1.05,
+        scale: 1.05,
         opacity: opacity,
       );
     }
@@ -163,10 +163,7 @@ class HelpBoardPainter extends CustomPainter {
       _gain(canvas, _center(entry.key) + const Offset(12, 31), entry.value);
     }
     canvas.restore();
-    canvas.drawRect(
-      bounds.deflate(.65),
-      _pen(artwork.isMinimalist ? ink : mutedInk, 1.3),
-    );
+    canvas.drawRect(bounds.deflate(.65), _pen(mutedInk, 1.3));
   }
 
   void _gain(Canvas canvas, Offset center, String gain) {

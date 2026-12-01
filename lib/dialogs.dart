@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'display_card.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
@@ -35,29 +34,18 @@ class PaperDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final minimalist = CardEditionScope.of(context).isAbstract;
     final controls = Row(
       spacing: 6,
       children: [
         Expanded(
-          child: minimalist
-              ? Semantics(
-                  header: true,
-                  child: Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: titleContent ?? Text(title, style: displayType(30)),
-                  ),
-                )
-              : titleContent == null
+          child: titleContent == null
               ? StoryPlaque(title: title, titleSize: 29, leading: titleLeading)
               : Semantics(header: true, child: titleContent),
         ),
         DialogCloseButton(enabled: closeEnabled),
       ],
     );
-    final heading = minimalist
-        ? controls
-        : illustratedHeader?.call(controls) ?? controls;
+    final heading = illustratedHeader?.call(controls) ?? controls;
     final extra = headerExtra;
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -74,16 +62,14 @@ class PaperDialog extends StatelessWidget {
                 spacing: 7,
                 children: [heading, extra],
               ),
-        content: minimalist
-            ? content
-            : DefaultTextStyle.merge(
-                style: labelType.copyWith(
-                  fontSize: 15,
-                  height: 1.32,
-                  letterSpacing: .15,
-                ),
-                child: content,
-              ),
+        content: DefaultTextStyle.merge(
+          style: labelType.copyWith(
+            fontSize: 15,
+            height: 1.32,
+            letterSpacing: .15,
+          ),
+          child: content,
+        ),
         actions: actions,
       ),
     );
@@ -98,7 +84,6 @@ class DialogNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (CardEditionScope.of(context).isAbstract) return Text(text);
     return StoryReadout(
       padding: const EdgeInsets.all(9),
       child: Row(
@@ -124,22 +109,11 @@ class DialogCloseButton extends StatelessWidget {
         ? onPressed ?? () => Navigator.of(context).maybePop()
         : null;
     final label = AppLocalizations.of(context)!.close;
-    return CardEditionScope.of(context).isAbstract
-        ? IconButton.outlined(
-            tooltip: label,
-            style: IconButton.styleFrom(
-              foregroundColor: ink,
-              fixedSize: const Size.square(48),
-              shape: const RoundedRectangleBorder(),
-            ),
-            onPressed: close,
-            icon: const Icon(Icons.close),
-          )
-        : TrailButton(
-            tooltip: label,
-            onPressed: close,
-            icon: const Icon(Icons.close),
-          );
+    return TrailButton(
+      tooltip: label,
+      onPressed: close,
+      icon: const Icon(Icons.close),
+    );
   }
 }
 
@@ -162,135 +136,71 @@ class DialogPanel extends StatelessWidget {
   final double? bodyHeight;
 
   @override
-  Widget build(BuildContext context) => CardEditionScope.of(context).isAbstract
-      ? _minimalistPanel()
-      : ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 358),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0xFF765137),
-              border: Border.all(color: const Color(0xFFE5C37A), width: 1.3),
-              borderRadius: BorderRadius.circular(15),
-              boxShadow: const [
-                BoxShadow(color: Color(0xFF4C3528), offset: Offset(0, 5)),
-                BoxShadow(
-                  color: Color(0x990F231C),
-                  blurRadius: 18,
-                  offset: Offset(0, 7),
-                ),
-              ],
-            ),
-            child: CustomPaint(
-              foregroundPainter: const _DialogCorners(),
+  Widget build(BuildContext context) => ConstrainedBox(
+    constraints: const BoxConstraints(maxWidth: 358),
+    child: DecoratedBox(
+      decoration: BoxDecoration(
+        color: const Color(0xFF765137),
+        border: Border.all(color: const Color(0xFFE5C37A), width: 1.3),
+        borderRadius: BorderRadius.circular(15),
+        boxShadow: const [
+          BoxShadow(color: Color(0xFF4C3528), offset: Offset(0, 5)),
+          BoxShadow(
+            color: Color(0x990F231C),
+            blurRadius: 18,
+            offset: Offset(0, 7),
+          ),
+        ],
+      ),
+      child: CustomPaint(
+        foregroundPainter: const _DialogCorners(),
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: StoryPaper(
+            child: Material(
+              type: MaterialType.transparency,
               child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: StoryPaper(
-                  child: Material(
-                    type: MaterialType.transparency,
-                    child: Padding(
-                      padding: const EdgeInsets.all(14),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        spacing: 13,
-                        children: [
-                          if (pinHeader) ?header,
-                          Flexible(
-                            child: SizedBox(
-                              height: bodyHeight,
-                              child: !scrollContent
-                                  ? content
-                                  : SingleChildScrollView(
-                                      child: Column(
-                                        mainAxisSize: MainAxisSize.min,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.stretch,
-                                        spacing: 13,
-                                        children: [
-                                          if (!pinHeader) ?header,
-                                          content,
-                                        ],
-                                      ),
-                                    ),
-                            ),
-                          ),
-                          if (actions.length == 1)
-                            actions.single
-                          else if (actions.isNotEmpty)
-                            OverflowBar(
-                              alignment: MainAxisAlignment.spaceBetween,
-                              overflowAlignment: OverflowBarAlignment.end,
-                              spacing: 8,
-                              overflowSpacing: 8,
-                              children: actions,
-                            ),
-                        ],
+                padding: const EdgeInsets.all(14),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 13,
+                  children: [
+                    if (pinHeader) ?header,
+                    Flexible(
+                      child: SizedBox(
+                        height: bodyHeight,
+                        child: !scrollContent
+                            ? content
+                            : SingleChildScrollView(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  spacing: 13,
+                                  children: [if (!pinHeader) ?header, content],
+                                ),
+                              ),
                       ),
                     ),
-                  ),
+                    if (actions.length == 1)
+                      actions.single
+                    else if (actions.isNotEmpty)
+                      OverflowBar(
+                        alignment: MainAxisAlignment.spaceBetween,
+                        overflowAlignment: OverflowBarAlignment.end,
+                        spacing: 8,
+                        overflowSpacing: 8,
+                        children: actions,
+                      ),
+                  ],
                 ),
               ),
             ),
           ),
-        );
-
-  Widget _minimalistPanel() => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: 312),
-    child: Material(
-      color: paper,
-      surfaceTintColor: Colors.transparent,
-      shadowColor: ink.withValues(alpha: .35),
-      elevation: 4,
-      shape: const RoundedRectangleBorder(
-        side: BorderSide(color: ink),
-        borderRadius: BorderRadius.all(Radius.circular(4)),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: pinHeader
-          ? Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 12,
-                children: [
-                  ?header,
-                  Flexible(
-                    child: SizedBox(
-                      height: bodyHeight,
-                      child: scrollContent
-                          ? SingleChildScrollView(child: _minimalistBody())
-                          : _minimalistBody(),
-                    ),
-                  ),
-                ],
-              ),
-            )
-          : SingleChildScrollView(
-              padding: const EdgeInsets.all(16),
-              child: _minimalistBody(),
-            ),
-    ),
-  );
-
-  Widget _minimalistBody() => Column(
-    mainAxisSize: MainAxisSize.min,
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 12,
-    children: [
-      if (!pinHeader) ?header,
-      if (scrollContent) content else Flexible(child: content),
-      if (actions.length == 1)
-        actions.single
-      else if (actions.isNotEmpty)
-        OverflowBar(
-          alignment: MainAxisAlignment.spaceBetween,
-          overflowAlignment: OverflowBarAlignment.end,
-          spacing: 8,
-          overflowSpacing: 8,
-          children: actions,
         ),
-    ],
+      ),
+    ),
   );
 }
 
@@ -341,7 +251,6 @@ class DialogAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    if (CardEditionScope.of(context).isAbstract) return _minimalistAction();
     final (background, foreground, border) = switch (kind) {
       DialogActionKind.primary => (
         const Color(0xFFAA492F),
@@ -372,29 +281,6 @@ class DialogAction extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         textStyle: boardValueType(16),
         elevation: 2,
-      ),
-      child: Text(label, textAlign: TextAlign.center),
-    );
-  }
-
-  Widget _minimalistAction() {
-    final (background, foreground, side) = switch (kind) {
-      DialogActionKind.primary => (ink, paper, null),
-      DialogActionKind.secondary => (paper, ink, const BorderSide(color: ink)),
-      DialogActionKind.destructive => (rust, paper, null),
-    };
-    return FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        backgroundColor: background,
-        foregroundColor: foreground,
-        side: side,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.all(Radius.circular(4)),
-        ),
-        minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        textStyle: labelType.copyWith(fontSize: 14, letterSpacing: .2),
       ),
       child: Text(label, textAlign: TextAlign.center),
     );

@@ -30,7 +30,6 @@ abstract final class BoardStyle {
   static const tileUnits = 100.0;
   static const fixtureInset = .08;
   static const pieceScale = 1.42;
-  static const abstractPieceScale = 1.26;
   static const hitRadius = .42;
   static const hintTail = 7.0;
   static const hintMargin = 4.0;
@@ -103,33 +102,4 @@ abstract final class BoardMotion {
       curve: Curves.easeInOut,
     ).transform(frame);
   }
-}
-
-abstract final class SceneLayout {
-  static const width = 600.0;
-  static const height = 110.0;
-  static const ratio = width / height;
-  static const ridgeTrail = [
-    Offset(142, 98),
-    Offset(232, 96),
-    Offset(321, 75),
-    Offset(397, 54),
-    Offset(478, 73),
-    Offset(543, 94),
-  ];
-  static const ridgeMarkerFoot = Offset(397, 58);
-  static const quayLampFoot = Offset(275, 57);
-  static const quayFool = Offset(166, 84);
-  static const quayMooring = Offset(294, 84);
-}
-
-abstract final class SceneLight {
-  static const lampScale = .66;
-  static const lampFullScale = 1.04;
-  static const lampFootOffset = 21.0;
-  static const ridgeGlowRadius = 66.0;
-  static const quayGlowRadius = 92.0;
-  static const glowStops = [0.0, .40, 1.0];
-  static const flareThreshold = .55;
-  static const flareFullRadius = 17.0;
 }

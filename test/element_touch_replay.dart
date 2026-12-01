@@ -142,7 +142,6 @@ Future<void> replayElementChapter(
     BoardUiHarness.verifyElements(
       tester,
       ElementDeal(puzzle),
-      illustrated: edition != CardEdition.abstractDeck,
       label: '${edition.name} ${puzzle.id}',
     );
     if (puzzle.id == '001') {
@@ -338,18 +337,13 @@ Future<void> replayElementChapter(
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
         final renew = stroke.kind == ElementMove.renew;
-        final animateRenew = renew && edition != CardEdition.abstractDeck;
-        if (animateDrop ||
-            animateTap ||
-            animateShape ||
-            animateSalt ||
-            animateRenew) {
+        if (animateDrop || animateTap || animateShape || animateSalt || renew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
         }
         await drag.up();
-        if (animateRenew) {
+        if (renew) {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 180));
           expect(find.byKey(const Key('fool-reset-burst')), findsOneWidget);

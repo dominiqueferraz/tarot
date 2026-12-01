@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'dialogs.dart';
-import 'display_card.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
@@ -78,8 +77,6 @@ class LifeStatus extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final illustratedDialog =
-        inDialog && !CardEditionScope.of(context).isAbstract;
     return ListenableBuilder(
       listenable: lives,
       builder: (context, child) {
@@ -137,7 +134,7 @@ class LifeStatus extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: onPath
                       ? boardValueType(12, color: const Color(0xFFF9E3B1))
-                      : illustratedDialog
+                      : inDialog
                       ? boardValueType(17)
                       : labelType.copyWith(
                           fontSize: compact ? 11 : 14,
@@ -148,7 +145,7 @@ class LifeStatus extends StatelessWidget {
               ),
           ],
         );
-        return illustratedDialog
+        return inDialog
             ? StoryReadout(
                 padding: const EdgeInsets.symmetric(
                   horizontal: 10,

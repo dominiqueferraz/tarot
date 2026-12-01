@@ -282,42 +282,37 @@ void main() {
     },
   );
 
-  test(
-    'loads the two complete card editions and the original Marseille deck',
-    () async {
-      final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-      final available = manifest.listAssets().toSet();
-      for (final (edition, file) in [
-        (CardEdition.scenic, 'assets/decks/scenic-marseille/manifest.json'),
-        (
-          CardEdition.minimal,
-          'assets/decks/illustrated-marseille/manifest.json',
-        ),
-      ]) {
-        final document = jsonDecode(
-          await rootBundle.loadString(file),
-        ) as Map<String, dynamic>;
-        final cards = document['cards'] as List<dynamic>;
-        final artwork = [
-          for (final card in cards)
-            Uri.parse(file).resolve(card['artwork'] as String).path,
-        ];
-        expect(artwork.toSet(), hasLength(78));
-        expect(artwork.every(available.contains), isTrue);
-        expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
-        expect(artwork.first, edition.journeyArt.path);
-      }
-      expect(
-        DisplayCard.values.where(
-          (card) => available.contains(CardEdition.abstractDeck.majorArt(card)),
-        ),
-        hasLength(22),
-      );
-    },
-  );
+  test('loads both complete illustrated card editions', () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final available = manifest.listAssets().toSet();
+    for (final (edition, file) in [
+      (CardEdition.scenic, 'assets/decks/scenic-marseille/manifest.json'),
+      (CardEdition.minimal, 'assets/decks/illustrated-marseille/manifest.json'),
+    ]) {
+      final document =
+          jsonDecode(await rootBundle.loadString(file)) as Map<String, dynamic>;
+      final cards = document['cards'] as List<dynamic>;
+      final artwork = [
+        for (final card in cards)
+          Uri.parse(file).resolve(card['artwork'] as String).path,
+      ];
+      expect(artwork.toSet(), hasLength(78));
+      expect(artwork.every(available.contains), isTrue);
+      expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
+      expect(artwork.first, edition.journeyArt.path);
+    }
+  });
+
+  test('resolves previous theme preferences to their illustrated edition', () {
+    expect(CardEdition.fromId('abstract'), CardEdition.scenic);
+    expect(CardEdition.fromId('minimalist'), CardEdition.scenic);
+    expect(CardEdition.fromId('restrained'), CardEdition.minimal);
+    expect(CardEdition.fromId(null), isNull);
+    expect(CardEdition.fromId('unknown'), isNull);
+  });
 
   testWidgets(
-    'asks before Home and switches to the original presentation from Settings',
+    'chooses Minimal before Home and switches to Scenic in Settings',
     (tester) async {
       tester.view.physicalSize = const Size(320, 700);
       tester.view.devicePixelRatio = 1;
@@ -335,6 +330,7 @@ void main() {
       expect(find.text(english.chooseCardTheme), findsOneWidget);
       expect(find.text(english.play), findsNothing);
       expect(find.byType(IllustratedWorld), findsNothing);
+      expect(find.byKey(const Key('card-edition-abstract')), findsNothing);
       final sizes = <Size>{};
       for (final edition in CardEdition.values) {
         final preview = find.byKey(ValueKey('theme-preview-${edition.id}'));
@@ -365,93 +361,15 @@ void main() {
       expect(find.text(english.minimalCards), findsOneWidget);
       await tester.tap(find.text(english.cardTheme));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('card-edition-abstract')));
+      await tester.tap(find.byKey(const Key('card-edition-scenic')));
       await tester.pumpAndSettle();
       await tester.tap(find.text(english.useDeck));
       await tester.pumpAndSettle();
-      expect(saved, [CardEdition.minimal, CardEdition.abstractDeck]);
-      expect(find.text(english.abstractCards), findsOneWidget);
+      expect(saved, [CardEdition.minimal, CardEdition.scenic]);
+      expect(find.text(english.scenicCards), findsOneWidget);
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('home-cover-card')), findsOneWidget);
-      await tester.tap(find.text(english.play));
-      await tester.pumpAndSettle();
-      final home = find.byTooltip(english.home);
-      final pathHelp = find.byTooltip(english.howToPlay);
-      expect(
-        tester.getRect(pathHelp).left - tester.getRect(home).right,
-        inInclusiveRange(8, 16),
-      );
-      expect(find.byIcon(Icons.help_outline_rounded), findsOneWidget);
-      final hearts = find.byIcon(Icons.favorite);
-      expect(hearts, findsNWidgets(LifePool.capacity));
-      expect(
-        tester.getCenter(hearts.first).dy,
-        tester.getCenter(hearts.last).dy,
-      );
-      expect(
-        tester.getTopLeft(hearts.first).dy,
-        greaterThan(tester.getBottomLeft(pathHelp).dy),
-      );
-      await tester.tap(pathHelp);
-      await tester.pumpAndSettle();
-      expect(find.text(english.helpTraceBody).hitTestable(), findsOneWidget);
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-      final fragments = find.descendant(
-        of: find.byTooltip(english.openFoolCard),
-        matching: find.byIcon(Icons.style_outlined),
-      );
-      expect(fragments.hitTestable(), findsOneWidget);
-      final chapter = find.text(english.foolChapter);
-      final titleButton = tester.getRect(find.byTooltip(english.openFoolCard));
-      expect(titleButton.right, closeTo(298, .01));
-      expect(titleButton.top, lessThan(tester.getTopLeft(home).dy));
-      expect(
-        titleButton.bottom,
-        greaterThan(tester.getBottomLeft(hearts.last).dy),
-      );
-      expect(
-        tester.getCenter(fragments).dy,
-        closeTo(tester.getCenter(chapter).dy, .01),
-      );
-      expect(tester.getRect(fragments).height, 34);
-      final subtitle = find.text(english.foolPrologueSubtitle);
-      final subtitleStyle = tester.widget<Text>(subtitle).style!;
-      expect(
-        subtitleStyle.fontFamily,
-        tester.widget<Text>(chapter).style!.fontFamily,
-      );
-      expect(subtitleStyle.fontSize, 21);
-      expect(
-        tester.getTopLeft(subtitle).dy,
-        greaterThan(tester.getBottomLeft(chapter).dy),
-      );
-      await tester.tap(subtitle);
-      await tester.pumpAndSettle();
-      expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip(english.home));
-      await tester.pumpAndSettle();
-      await openPhase(tester, '001');
-      expect(find.byKey(const Key('fool-header-rule')), findsOneWidget);
-      expect(find.byType(IllustratedWorld), findsNothing);
-      final help = find.byTooltip(english.howToPlay);
-      expect(
-        tester.getCenter(help).dy,
-        tester.getCenter(find.byTooltip(english.returnToPath)).dy,
-      );
-      await tester.tap(help);
-      await tester.pumpAndSettle();
-      expect(find.text(english.helpTraceBody).hitTestable(), findsOneWidget);
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-      await dragStroke(tester, 'C1 C2');
-      expect(
-        find.bySemanticsLabel(english.movesRemaining(foolsStep.limit - 1)),
-        findsOneWidget,
-      );
+      expect(find.byType(IllustratedWorld), findsOneWidget);
     },
   );
 
@@ -582,31 +500,6 @@ void main() {
     tester.view.physicalSize = portrait;
     await tester.pumpAndSettle();
     expect(moved, findsOneWidget);
-  });
-
-  testWidgets('Abstract boards fit a portrait tablet with safe insets', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(834, 1194);
-    tester.view.devicePixelRatio = 1;
-    tester.view.padding = const FakeViewPadding(top: 24, bottom: 28);
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.view.resetPadding);
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        catalog: catalog,
-        artwork: artwork,
-        initialLanguage: 'en',
-        initialCardEdition: CardEdition.abstractDeck,
-        unlockedPuzzle: '010',
-      ),
-    );
-    await openPhase(tester, '010');
-    final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-    expect(grid.size.aspectRatio, closeTo(.8, .0001));
-    expect(grid.bottom, lessThan(1194 - 28));
-    expect(tester.takeException(), isNull);
   });
 
   testWidgets('centers the Fool and fixes plaque widths', (tester) async {
@@ -849,93 +742,63 @@ void main() {
     },
   );
 
-  testWidgets(
-    'portrait terrain surrounds the board and the Abstract rule is visible',
-    (tester) async {
-      const viewport = Size(390, 844);
-      const density = 2.0;
-      const surface = Key('gameplay-pixels');
-      tester.view.physicalSize = viewport;
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
+  testWidgets('portrait terrain surrounds the board in both editions', (
+    tester,
+  ) async {
+    const viewport = Size(390, 844);
+    const density = 2.0;
+    const surface = Key('gameplay-pixels');
+    tester.view.physicalSize = viewport;
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
 
-      for (final (edition, phase) in [
-        (CardEdition.scenic, '003'),
-        (CardEdition.minimal, '004'),
-        (CardEdition.abstractDeck, '001'),
-      ]) {
-        await tester.pumpWidget(
-          RepaintBoundary(
-            key: surface,
-            child: TarotSquaredApp(
-              key: ValueKey((edition, phase)),
-              catalog: catalog,
-              artwork: artwork,
-              initialLanguage: 'en',
-              initialCardEdition: edition,
-              unlockedPuzzle: phase,
-            ),
+    for (final (edition, phase) in [
+      (CardEdition.scenic, '003'),
+      (CardEdition.minimal, '004'),
+    ]) {
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: surface,
+          child: TarotSquaredApp(
+            key: ValueKey((edition, phase)),
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            initialCardEdition: edition,
+            unlockedPuzzle: phase,
           ),
+        ),
+      );
+      await openPhase(tester, phase);
+      final world = find.byType(GameplayPainting);
+      final scene = tester.widget<GameplayPainting>(world).scene;
+      await tester.runAsync(
+        () => precacheImage(
+          AssetImage(GameplayPainting.assetFor(scene)),
+          tester.element(world),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+      final shot = await capture(tester, find.byKey(surface), density: density);
+      int pixel(double x, double y) => shot.rgba.getUint32(
+        ((y * density).floor() * shot.width + (x * density).floor()) * 4,
+      );
+      for (final y in [grid.center.dy, grid.bottom + 14]) {
+        final terrain = {
+          for (final x in [5.0, 10.0, viewport.width - 10, viewport.width - 5])
+            pixel(x, y),
+        };
+        expect(terrain.length, greaterThan(1), reason: '$edition $phase at $y');
+        expect(
+          terrain,
+          isNot(contains(0xF5EDD9FF)),
+          reason: '$edition $phase at $y',
         );
-        await openPhase(tester, phase);
-        if (!edition.isAbstract) {
-          final world = find.byType(GameplayPainting);
-          final scene = tester.widget<GameplayPainting>(world).scene;
-          await tester.runAsync(
-            () => precacheImage(
-              AssetImage(GameplayPainting.assetFor(scene)),
-              tester.element(world),
-            ),
-          );
-          await tester.pumpAndSettle();
-        }
-        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-        final shot = await capture(
-          tester,
-          find.byKey(surface),
-          density: density,
-        );
-        int pixel(double x, double y) => shot.rgba.getUint32(
-          ((y * density).floor() * shot.width + (x * density).floor()) * 4,
-        );
-        if (edition.isAbstract) {
-          for (final column in [
-            grid.left + 8,
-            grid.center.dx,
-            grid.right - 8,
-          ]) {
-            expect(
-              pixel(column, grid.top - BoardStyle.frameWidth / 2),
-              0x252720FF,
-            );
-          }
-        } else {
-          for (final y in [grid.center.dy, grid.bottom + 14]) {
-            final terrain = {
-              for (final x in [
-                5.0,
-                10.0,
-                viewport.width - 10,
-                viewport.width - 5,
-              ])
-                pixel(x, y),
-            };
-            expect(
-              terrain.length,
-              greaterThan(1),
-              reason: '$edition $phase at $y',
-            );
-            expect(
-              terrain,
-              isNot(contains(0xF5EDD9FF)),
-              reason: '$edition $phase at $y',
-            );
-          }
-        }
       }
-    },
-  );
+    }
+  });
 
   testWidgets('the illustrated trail translates with the iPad map', (
     tester,
@@ -1434,7 +1297,7 @@ void main() {
     expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
   });
 
-  for (final edition in [CardEdition.scenic, CardEdition.abstractDeck]) {
+  for (final edition in CardEdition.values) {
     testWidgets('the ${edition.name} debug switch bypasses campaign locks', (
       tester,
     ) async {
@@ -2538,7 +2401,7 @@ void main() {
       await tester.tap(find.byKey(const Key('view-fool-journey')));
       await tester.pumpAndSettle();
       expect(find.text(portuguese.foolFragments(0, 10)), findsOneWidget);
-      expect(find.byKey(const Key('abstract-fool-card')), findsNothing);
+      expect(find.byKey(const Key('acquired-fool-card')), findsNothing);
       await tester.tap(find.byTooltip(portuguese.close));
       await tester.pumpAndSettle();
       await tester.tapAt(tester.getCenter(find.byKey(const Key('phase-002'))));
@@ -2627,7 +2490,7 @@ void main() {
                 child: PhasePreview(
                   puzzle: puzzle,
                   phaseNumber: index + 1,
-                  artwork: edition.isAbstract ? artwork.minimalist : artwork,
+                  artwork: artwork,
                   lives: lives,
                   onPlay: () {},
                 ),
@@ -2638,17 +2501,15 @@ void main() {
           final objective = puzzleWords(strings, puzzle.textKey).objective;
           final body = find.text(objective);
           final reason = '${puzzle.id} ${locale.languageCode}';
-          if (!edition.isAbstract) {
-            final image = find.descendant(
-              of: find.byType(PaintedPuzzleScene),
-              matching: find.byType(Image),
-            );
-            expect(
-              tester.widget<Image>(image).image,
-              AssetImage(GameplayPainting.assetFor(puzzle.scene)),
-              reason: reason,
-            );
-          }
+          final image = find.descendant(
+            of: find.byType(PaintedPuzzleScene),
+            matching: find.byType(Image),
+          );
+          expect(
+            tester.widget<Image>(image).image,
+            AssetImage(GameplayPainting.assetFor(puzzle.scene)),
+            reason: reason,
+          );
           expect(objective.trim(), isNotEmpty, reason: reason);
           expect(body.hitTestable(), findsOneWidget, reason: reason);
           final content = find.ancestor(
@@ -2828,7 +2689,6 @@ void main() {
                 value: value,
                 pitch: pitch,
                 placement: placement,
-                abstractStyle: false,
               ),
             ),
           ),
@@ -2850,30 +2710,28 @@ void main() {
     tester,
   ) async {
     final semantics = tester.ensureSemantics();
-    for (final art in [artwork, artwork.minimalist]) {
-      for (var mask = 1; mask < (1 << Suit.values.length); mask++) {
-        final suits = {
-          for (final (index, suit) in Suit.values.indexed)
-            if (mask & (1 << index) != 0) suit,
-        };
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Center(
-              child: ScoringSuits(
-                artwork: art,
-                suits: suits,
-                strings: spanish,
-                size: 26,
-              ),
+    for (var mask = 1; mask < (1 << Suit.values.length); mask++) {
+      final suits = {
+        for (final (index, suit) in Suit.values.indexed)
+          if (mask & (1 << index) != 0) suit,
+      };
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: ScoringSuits(
+              artwork: artwork,
+              suits: suits,
+              strings: spanish,
+              size: 26,
             ),
           ),
-        );
-        for (final suit in suits) {
-          final name = suitName(spanish, suit);
-          expect(find.bySemanticsLabel(name), findsOneWidget);
-          expect(find.text(name), findsNothing);
-        }
+        ),
+      );
+      for (final suit in suits) {
+        final name = suitName(spanish, suit);
+        expect(find.bySemanticsLabel(name), findsOneWidget);
+        expect(find.text(name), findsNothing);
       }
     }
     semantics.dispose();
@@ -2884,77 +2742,68 @@ void main() {
   ) async {
     const density = 4.0;
     const surface = Key('scoring-suit-pixels');
-    for (final art in [artwork, artwork.minimalist]) {
-      for (final limit in [170.0, 84.0]) {
-        await tester.pumpWidget(
-          Directionality(
-            textDirection: TextDirection.ltr,
-            child: Center(
-              child: RepaintBoundary(
-                key: surface,
-                child: ScoringSuits(
-                  artwork: art,
-                  suits: Suit.values.toSet(),
-                  strings: english,
-                  size: 26,
-                  maxWidth: limit,
-                ),
+    for (final limit in [170.0, 84.0]) {
+      await tester.pumpWidget(
+        Directionality(
+          textDirection: TextDirection.ltr,
+          child: Center(
+            child: RepaintBoundary(
+              key: surface,
+              child: ScoringSuits(
+                artwork: artwork,
+                suits: Suit.values.toSet(),
+                strings: english,
+                size: 26,
+                maxWidth: limit,
               ),
             ),
           ),
-        );
-        final row = find.byKey(surface);
-        final rowBounds = tester.getRect(row);
-        expect(rowBounds.width, lessThanOrEqualTo(limit + .01));
-        final shot = await capture(tester, row, density: density);
-        Rect? previous;
-        for (final suit in Suit.values) {
-          final slot = tester
-              .getRect(find.byKey(Key('puzzle-suit-${suit.name}')))
-              .shift(-rowBounds.topLeft);
-          var left = shot.width;
-          var top = shot.height;
-          var right = 0;
-          var bottom = 0;
-          final firstColumn = (slot.left * density).floor();
-          final lastColumn = math.min(
-            (slot.right * density).ceil(),
-            shot.width,
-          );
-          for (var y = 0; y < shot.height; y++) {
-            for (var x = firstColumn; x < lastColumn; x++) {
-              if (shot.rgba.getUint8((y * shot.width + x) * 4 + 3) < 128) {
-                continue;
-              }
-              left = math.min(left, x);
-              top = math.min(top, y);
-              right = math.max(right, x + 1);
-              bottom = math.max(bottom, y + 1);
+        ),
+      );
+      final row = find.byKey(surface);
+      final rowBounds = tester.getRect(row);
+      expect(rowBounds.width, lessThanOrEqualTo(limit + .01));
+      final shot = await capture(tester, row, density: density);
+      Rect? previous;
+      for (final suit in Suit.values) {
+        final slot = tester
+            .getRect(find.byKey(Key('puzzle-suit-${suit.name}')))
+            .shift(-rowBounds.topLeft);
+        var left = shot.width;
+        var top = shot.height;
+        var right = 0;
+        var bottom = 0;
+        final firstColumn = (slot.left * density).floor();
+        final lastColumn = math.min((slot.right * density).ceil(), shot.width);
+        for (var y = 0; y < shot.height; y++) {
+          for (var x = firstColumn; x < lastColumn; x++) {
+            if (shot.rgba.getUint8((y * shot.width + x) * 4 + 3) < 128) {
+              continue;
             }
+            left = math.min(left, x);
+            top = math.min(top, y);
+            right = math.max(right, x + 1);
+            bottom = math.max(bottom, y + 1);
           }
-          final bounds = Rect.fromLTRB(
-            left / density,
-            top / density,
-            right / density,
-            bottom / density,
-          );
-          final reason = '$suit at $limit, Abstract ${art.isMinimalist}';
-          expect(
-            bounds.longestSide,
-            closeTo(slot.height * .8, .5),
-            reason: reason,
-          );
-          expect(bounds.center.dx, closeTo(slot.center.dx, .5), reason: reason);
-          expect(bounds.center.dy, closeTo(slot.center.dy, .5), reason: reason);
-          if (previous != null) {
-            expect(
-              bounds.left - previous.right,
-              closeTo(12, .5),
-              reason: reason,
-            );
-          }
-          previous = bounds;
         }
+        final bounds = Rect.fromLTRB(
+          left / density,
+          top / density,
+          right / density,
+          bottom / density,
+        );
+        final reason = '$suit at $limit';
+        expect(
+          bounds.longestSide,
+          closeTo(slot.height * .8, .5),
+          reason: reason,
+        );
+        expect(bounds.center.dx, closeTo(slot.center.dx, .5), reason: reason);
+        expect(bounds.center.dy, closeTo(slot.center.dy, .5), reason: reason);
+        if (previous != null) {
+          expect(bounds.left - previous.right, closeTo(12, .5), reason: reason);
+        }
+        previous = bounds;
       }
     }
   });
@@ -2985,36 +2834,34 @@ void main() {
     deal.play(cells('C3 F3 F6 C6 C3', size: puzzle.size), armLink: true);
     const extent = 700;
     const rgbaBlue = 0x194D68FF;
-    for (final art in [artwork, artwork.minimalist]) {
-      final recorder = PictureRecorder();
-      TableauPainter(
-        artwork: art,
-        puzzle: puzzle,
-        board: deal.board,
-        path: const [],
-        preview: null,
-        demonstration: null,
-        guideTime: 0,
-        progress: {for (final cell in puzzle.targets.keys) cell: 0},
-        link: deal.link,
-      ).paint(Canvas(recorder), const Size.square(700));
-      final picture = recorder.endRecording();
-      final pixels = await tester.runAsync(() async {
-        final image = await picture.toImage(extent, extent);
-        final data = await image.toByteData(format: ImageByteFormat.rawRgba);
-        image.dispose();
-        return data!;
-      });
-      picture.dispose();
+    final recorder = PictureRecorder();
+    TableauPainter(
+      artwork: artwork,
+      puzzle: puzzle,
+      board: deal.board,
+      path: const [],
+      preview: null,
+      demonstration: null,
+      guideTime: 0,
+      progress: {for (final cell in puzzle.targets.keys) cell: 0},
+      link: deal.link,
+    ).paint(Canvas(recorder), const Size.square(700));
+    final picture = recorder.endRecording();
+    final pixels = await tester.runAsync(() async {
+      final image = await picture.toImage(extent, extent);
+      final data = await image.toByteData(format: ImageByteFormat.rawRgba);
+      image.dispose();
+      return data!;
+    });
+    picture.dispose();
 
-      for (final (column, row) in [(400, 245), (400, 395), (250, 395)]) {
-        final connectorPixels = [
-          for (var y = row - 15; y <= row + 15; y++)
-            for (var x = column - 15; x <= column + 15; x++)
-              if (pixels!.getUint32((y * extent + x) * 4) == rgbaBlue) (x, y),
-        ];
-        expect(connectorPixels, isNotEmpty, reason: 'Edge at ($column, $row)');
-      }
+    for (final (column, row) in [(400, 245), (400, 395), (250, 395)]) {
+      final connectorPixels = [
+        for (var y = row - 15; y <= row + 15; y++)
+          for (var x = column - 15; x <= column + 15; x++)
+            if (pixels!.getUint32((y * extent + x) * 4) == rgbaBlue) (x, y),
+      ];
+      expect(connectorPixels, isNotEmpty, reason: 'Edge at ($column, $row)');
     }
   });
 

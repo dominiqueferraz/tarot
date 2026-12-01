@@ -8,7 +8,7 @@ Play opens a campaign of 24 fixed Fool levels. Its ordinary pieces are the singl
 
 Five hearts show your lives on the campaign path and phase previews. Broken hearts mark spent lives. Running out of moves costs one life. When you leave an unfinished deal, you can keep playing or confirm that you want to spend a life and return to the path. Each spent life returns 20 minutes later, even while the app is closed. The timer below the hearts shows when the next life returns. At zero lives, you can browse the campaign while you wait to play or retry.
 
-The home card uses the Moon (XVIII) from the Rider–Waite–Smith deck. The paper texture, suit shapes and ridge use the opening playtest artwork from the Arcana prototype archive.
+The paper texture, suit shapes and ridge use the opening playtest artwork from the Arcana prototype archive.
 
 ## Author a puzzle
 
@@ -28,7 +28,7 @@ The following format belongs to the archived [marker campaign](assets/puzzles/fo
 - Add titles, objectives and target names to the ARB files in [lib/l10n](lib/l10n/). Define new keys in [puzzle_definition.dart](lib/fool/puzzle_definition.dart), map them to the generated getters in [puzzle_presentation.dart](lib/fool/puzzle_presentation.dart), and run `bin/flutter gen-l10n`.
 - Edit the SVGs in [assets/art](assets/art/) for symbols, scenery and story figures. Adjust spacing, timing, palette and scene placement in [design_tokens.dart](lib/design_tokens.dart).
 - The illustrated launch previews and live boards share the paintings in [assets/art/scenes](assets/art/scenes/) and the [Fool sprite](assets/art/fool.webp). The same sprite appears on Home and the campaign map.
-- [Asset decks](assets/decks/) groups each deck's manifest and artwork. The app bundles the three playable decks’ `illustrations/` directories. The source SVGs and contact sheets support authoring and exports.
+- [Asset decks](assets/decks/) groups each deck's manifest and artwork. The app bundles the two playable decks’ `illustrations/` directories. The source SVGs and contact sheets support authoring and exports.
 
 ## Run and check
 
@@ -51,7 +51,7 @@ The earlier difficulty checkers cover the archived catalogs in `bin/test`. For a
 
 The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the catalog matrix across card editions, languages, portrait phone and tablet layouts, and large text. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The harness checks that the Scenic and Minimal paintings fill the gameplay viewport and that the entire Fool fits between the plaque and the tray. The redesigned and archived levels use the same scene checks during device replays. Build with `--dart-define=CAPTURE_TAROT_UI=true` when running the element integration test to capture the archived reference levels and redesigned openings.
 
-For the current prologue, run `bin/test test/element_campaign_test.dart` to generate the 24-level difficulty report at `build/element-difficulty.md`. Run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for all three iPhone editions. The Android device command omits the flavor.
+For the current prologue, run `bin/test test/element_campaign_test.dart` to generate the 24-level difficulty report at `build/element-difficulty.md`. Run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for both iPhone editions. The Android device command omits the flavor.
 
 For the archived campaign on iOS, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json --flavor 'Tarot Squared' -d <device-id>` to replay all 25 levels in each theme and check retry, language and card acquisition. On Android, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json -d <device-id>`.
 

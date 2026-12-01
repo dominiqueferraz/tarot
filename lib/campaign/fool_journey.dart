@@ -1,4 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -35,36 +34,12 @@ Future<void> showFoolJourney(
       ),
       title: linkAcquired ? strings.linkPower : strings.foolChapter,
       titleContent: linkAcquired
-          ? (artwork.isMinimalist
-                ? StoryPaper(
-                    key: const Key('link-title-box'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 7,
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      spacing: 8,
-                      children: [
-                        const LinkSymbol(),
-                        Flexible(
-                          child: Text(
-                            strings.linkPower,
-                            style: boardValueType(25),
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                : StoryPlaque(
-                    key: const Key('link-title-box'),
-                    title: strings.linkPower,
-                    leading: const StoryEmblem(
-                      diameter: 32,
-                      child: LinkSymbol(),
-                    ),
-                    titleSize: 27,
-                  ))
+          ? StoryPlaque(
+              key: const Key('link-title-box'),
+              title: strings.linkPower,
+              leading: const StoryEmblem(diameter: 32, child: LinkSymbol()),
+              titleSize: 27,
+            )
           : null,
       content: Column(
         mainAxisSize: MainAxisSize.min,
@@ -75,9 +50,8 @@ Future<void> showFoolJourney(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 156),
                 child: TarotCardFace(
-                  key: const Key('abstract-fool-card'),
+                  key: const Key('acquired-fool-card'),
                   title: strings.foolChapter,
-                  minimalist: artwork.isMinimalist,
                   illustration: TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
                     duration: acquiring && !reducedMotion && earned.isNotEmpty
@@ -86,13 +60,7 @@ Future<void> showFoolJourney(
                             const Duration(milliseconds: 1850),
                           )
                         : Duration.zero,
-                    child: artwork.isMinimalist
-                        ? SvgPicture.asset(
-                            AppAssets.foolCard,
-                            fit: BoxFit.cover,
-                            excludeFromSemantics: true,
-                          )
-                        : const DisplayCardArt(card: DisplayCard.fool),
+                    child: const DisplayCardArt(card: DisplayCard.fool),
                     builder: (context, progress, face) {
                       final assembly = (progress / .68).clamp(0.0, 1.0);
                       final reveal = Curves.easeInOut.transform(
@@ -145,7 +113,6 @@ Future<void> showFoolJourney(
               child: TarotCardFace(
                 key: const Key('fool-fragment-target'),
                 title: strings.foolChapter,
-                minimalist: artwork.isMinimalist,
                 illustration: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
                   duration: reducedMotion || earned.isEmpty
@@ -171,26 +138,16 @@ Future<void> showFoolJourney(
                 ),
               ),
             ),
-            if (artwork.isMinimalist)
-              Text(
+            StoryReadout(
+              child: Text(
                 strings.foolFragments(
                   earned.length,
                   FoolFragment.values.length,
                 ),
-                style: labelType,
+                style: boardValueType(17),
                 textAlign: TextAlign.center,
-              )
-            else
-              StoryReadout(
-                child: Text(
-                  strings.foolFragments(
-                    earned.length,
-                    FoolFragment.values.length,
-                  ),
-                  style: boardValueType(17),
-                  textAlign: TextAlign.center,
-                ),
               ),
+            ),
           ],
         ],
       ),

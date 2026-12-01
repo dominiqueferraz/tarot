@@ -19,43 +19,29 @@ void main() {
     );
   });
 
-  for (final abstractStyle in [false, true]) {
-    test(
-      'water gaps interrupt the board frame and grid, Abstract $abstractStyle',
-      () async {
-        const frame = 0x80603CFF;
-        const shore = 0x496568FF;
-        final gridLine = abstractStyle ? 0xC5B697FF : 0xC4AF8CFF;
+  test('water gaps interrupt the board frame and grid', () async {
+    const frame = 0x80603CFF;
+    const shore = 0x496568FF;
+    const gridLine = 0xC4AF8CFF;
 
-        final pool = await _pixels(
-          catalog.puzzles[1],
-          abstractStyle: abstractStyle,
-        );
-        expect(pool(199, 250), isNot(shore));
-        expect(pool(200, 250), shore);
-        expect(pool(299, 250), shore);
-        expect(pool(300, 250), isNot(shore));
+    final pool = await _pixels(catalog.puzzles[1]);
+    expect(pool(199, 250), isNot(shore));
+    expect(pool(200, 250), shore);
+    expect(pool(299, 250), shore);
+    expect(pool(300, 250), isNot(shore));
 
-        final corner = await _pixels(
-          catalog.puzzles[2],
-          abstractStyle: abstractStyle,
-        );
-        expect(corner(50, 0), isNot(frame));
-        expect(corner(150, 0), frame);
-        expect(corner(99, 50), shore);
-        expect(corner(100, 50), isNot(shore));
+    final corner = await _pixels(catalog.puzzles[2]);
+    expect(corner(50, 0), isNot(frame));
+    expect(corner(150, 0), frame);
+    expect(corner(99, 50), shore);
+    expect(corner(100, 50), isNot(shore));
 
-        final inlet = await _pixels(
-          ranked.puzzles[3],
-          abstractStyle: abstractStyle,
-        );
-        expect(inlet(100, 250), isNot(anyOf(frame, shore, gridLine)));
-        expect(inlet(199, 250), shore);
-        expect(inlet(200, 250), isNot(shore));
-        expect(inlet(100, 350), gridLine);
-      },
-    );
-  }
+    final inlet = await _pixels(ranked.puzzles[3]);
+    expect(inlet(100, 250), isNot(anyOf(frame, shore, gridLine)));
+    expect(inlet(199, 250), shore);
+    expect(inlet(200, 250), isNot(shore));
+    expect(inlet(100, 350), gridLine);
+  });
 
   test(
     'water and the piece clip share edges at fractional cell sizes',
@@ -65,7 +51,6 @@ void main() {
       const overlay = 0xC51162FF;
       final pixels = await _pixels(
         catalog.puzzles[1],
-        abstractStyle: false,
         size: size,
         devicePixelRatio: ratio,
         overlayPlayable: true,
@@ -83,7 +68,6 @@ void main() {
 
 Future<int Function(int x, int y)> _pixels(
   PuzzleDefinition puzzle, {
-  required bool abstractStyle,
   Size? size,
   double devicePixelRatio = 1,
   bool overlayPlayable = false,
@@ -96,7 +80,6 @@ Future<int Function(int x, int y)> _pixels(
   final canvas = Canvas(recorder)..scale(devicePixelRatio);
   final painter = BoardFootprintPainter(
     puzzle: puzzle,
-    abstractStyle: abstractStyle,
     devicePixelRatio: devicePixelRatio,
   );
   painter.paint(canvas, board);

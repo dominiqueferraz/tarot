@@ -7,15 +7,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 class AppAssets {
   static const paper = 'assets/paper-grain.png';
   static const foolBoard = 'assets/art/fool-board.svg';
-  static const foolCard = 'assets/art/fool-card-face.svg';
 }
 
 enum Art {
-  ridge('ridge'),
-  quaySky('quay-sky'),
-  quayPier('quay-pier'),
-  mill('mill'),
-  foolJourney('fool-journey'),
   scenicFoolCard(
     '00-the-fool',
     Offset.zero,
@@ -29,11 +23,6 @@ enum Art {
     'decks/illustrated-marseille/illustrations',
   ),
   fool('fool', Offset(24, 65), Size(66 * 574 / 800, 66)),
-  trailSign('trail-sign-world', Offset(19, 60), Size(38, 61)),
-  mooredBoat('moored-boat', Offset(8, 12)),
-  riverSkiff('river-skiff', Offset(0, 20), Size(132, 24)),
-  millWheel('mill-wheel', Offset(33, 33), Size(66, 66)),
-  breadCanopy('bread-canopy', Offset.zero, Size(216, 38)),
   wand('wand', Offset(30, 30)),
   cup('cup', Offset(30, 30)),
   oilDrop('oil-drop', Offset(14, 16)),
@@ -62,38 +51,11 @@ enum Art {
 }
 
 class Artwork {
-  Artwork._(
-    this._pictures,
-    this._images,
-    this._minimalistPictures, {
-    this.isMinimalist = false,
-    this._foolScale = 1,
-  });
-
-  final bool isMinimalist;
-  final double _foolScale;
-  final Map<Art, PictureInfo> _minimalistPictures;
-  late final Artwork minimalist = Artwork._(
-    _pictures,
-    _images,
-    _minimalistPictures,
-    isMinimalist: true,
-    foolScale: _foolScale,
-  );
+  Artwork._(this._pictures, this._images);
 
   final Map<Art, PictureInfo> _pictures;
   final Map<Art, ui.Image> _images;
   static Future<Artwork>? _loading;
-
-  Artwork withFoolScale(double scale) => scale == _foolScale
-      ? this
-      : Artwork._(
-          _pictures,
-          _images,
-          _minimalistPictures,
-          isMinimalist: isMinimalist,
-          foolScale: scale,
-        );
 
   static Future<Artwork> load() => _loading ??= _load();
 
@@ -117,31 +79,7 @@ class Artwork {
         }
       }),
     );
-    const originals = {
-      Art.coin,
-      Art.cup,
-      Art.lantern,
-      Art.marker,
-      Art.mill,
-      Art.mooredBoat,
-      Art.quayPier,
-      Art.sword,
-      Art.wand,
-      Art.fool,
-    };
-    final minimalistPictures = <Art, PictureInfo>{};
-    await Future.wait(
-      originals.map((art) async {
-        final path = art == Art.fool
-            ? 'assets/art/fool.svg'
-            : 'assets/minimalist/${art.file}.svg';
-        minimalistPictures[art] = await vg.loadPicture(
-          SvgAssetLoader(path),
-          null,
-        );
-      }),
-    );
-    return Artwork._(pictures, images, minimalistPictures);
+    return Artwork._(pictures, images);
   }
 
   void paint(
@@ -154,18 +92,14 @@ class Artwork {
   }) {
     canvas.save();
     canvas.translate(origin.dx, origin.dy);
-    canvas.scale(art == Art.fool ? scale * _foolScale : scale);
-    final pivot = isMinimalist && art == Art.fool
-        ? const Offset(32, 56)
-        : art.pivot;
-    canvas.translate(-pivot.dx, -pivot.dy);
-    final original = isMinimalist ? _minimalistPictures[art] : null;
-    final image = original == null ? _images[art] : null;
+    canvas.scale(scale);
+    canvas.translate(-art.pivot.dx, -art.pivot.dy);
+    final image = _images[art];
     final tint = Paint()
       ..color = Color.from(alpha: opacity, red: 1, green: 1, blue: 1)
       ..colorFilter = colorFilter;
     if (image == null) {
-      final asset = original ?? _pictures[art]!;
+      final asset = _pictures[art]!;
       final needsLayer = opacity < 1 || colorFilter != null;
       if (needsLayer) canvas.saveLayer(Offset.zero & asset.size, tint);
       canvas.drawPicture(asset.picture);

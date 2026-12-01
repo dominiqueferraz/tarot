@@ -2,23 +2,19 @@ import 'dart:math' as math;
 
 import 'package:flutter/widgets.dart';
 
-import '../visuals.dart';
 import 'puzzle_definition.dart';
 
 class BoardFootprintPainter extends CustomPainter {
   const BoardFootprintPainter({
     required this.puzzle,
-    required this.abstractStyle,
     this.devicePixelRatio = 1,
   });
 
   final PuzzleDefinition puzzle;
-  final bool abstractStyle;
   final double devicePixelRatio;
 
   static const _frame = Color(0xFF80603C);
   static const _grid = Color(0xFFC4AF8C);
-  static const _abstractGrid = Color(0xFFC5B697);
   static const _shore = Color(0xFF496568);
   static const _waterline = Color(0xFFB6D6C9);
 
@@ -90,10 +86,10 @@ class BoardFootprintPainter extends CustomPainter {
         continue;
       }
       fill.color = puzzle.hasFixedTarget(cell)
-          ? (abstractStyle ? const Color(0xFFDDCCA3) : const Color(0xFFEBD7AD))
+          ? const Color(0xFFEBD7AD)
           : (row + column).isEven
-          ? (abstractStyle ? paper : const Color(0xFFFCF3DF))
-          : (abstractStyle ? const Color(0xFFF0E6CD) : const Color(0xFFF7E9CB));
+          ? const Color(0xFFFCF3DF)
+          : const Color(0xFFF7E9CB);
       canvas.drawRect(tile, fill);
     }
     if (waterCells.isNotEmpty) {
@@ -104,7 +100,6 @@ class BoardFootprintPainter extends CustomPainter {
       _paintWater(canvas, size, water, pitch, pixel);
     }
 
-    final drawFrame = !abstractStyle || waterCells.isNotEmpty;
     final line = Paint()..isAntiAlias = false;
     for (var cell = 0; cell < grid.cellCount; cell++) {
       if (waterCells.contains(cell)) continue;
@@ -120,37 +115,33 @@ class BoardFootprintPainter extends CustomPainter {
       final south = grid.cellAt(column, row + 1);
 
       if (north == null || waterCells.contains(north)) {
-        if (drawFrame) {
-          line.color = north == null ? _frame : _shore;
-          canvas.drawRect(
-            north == null
-                ? Rect.fromLTRB(left, top, right, top + frameRule)
-                : Rect.fromLTRB(left, top - frameRule, right, top),
-            line,
-          );
-        }
+        line.color = north == null ? _frame : _shore;
+        canvas.drawRect(
+          north == null
+              ? Rect.fromLTRB(left, top, right, top + frameRule)
+              : Rect.fromLTRB(left, top - frameRule, right, top),
+          line,
+        );
       } else {
-        line.color = abstractStyle ? _abstractGrid : _grid;
+        line.color = _grid;
         canvas.drawRect(Rect.fromLTRB(left, top, right, top + gridRule), line);
       }
       if (west == null || waterCells.contains(west)) {
-        if (drawFrame) {
-          line.color = west == null ? _frame : _shore;
-          canvas.drawRect(
-            west == null
-                ? Rect.fromLTRB(left, top, left + frameRule, bottom)
-                : Rect.fromLTRB(left - frameRule, top, left, bottom),
-            line,
-          );
-        }
+        line.color = west == null ? _frame : _shore;
+        canvas.drawRect(
+          west == null
+              ? Rect.fromLTRB(left, top, left + frameRule, bottom)
+              : Rect.fromLTRB(left - frameRule, top, left, bottom),
+          line,
+        );
       } else {
-        line.color = abstractStyle ? _abstractGrid : _grid;
+        line.color = _grid;
         canvas.drawRect(
           Rect.fromLTRB(left, top, left + gridRule, bottom),
           line,
         );
       }
-      if (drawFrame && (east == null || waterCells.contains(east))) {
+      if (east == null || waterCells.contains(east)) {
         line.color = east == null ? _frame : _shore;
         canvas.drawRect(
           east == null
@@ -159,7 +150,7 @@ class BoardFootprintPainter extends CustomPainter {
           line,
         );
       }
-      if (drawFrame && (south == null || waterCells.contains(south))) {
+      if (south == null || waterCells.contains(south)) {
         line.color = south == null ? _frame : _shore;
         canvas.drawRect(
           south == null
@@ -185,13 +176,11 @@ class BoardFootprintPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: abstractStyle
-              ? const [Color(0xFF657D80), Color(0xFF47666C)]
-              : const [Color(0xFF719A94), Color(0xFF477786)],
+          colors: const [Color(0xFF719A94), Color(0xFF477786)],
         ).createShader(Offset.zero & size),
     );
     final ripple = Paint()
-      ..color = _waterline.withValues(alpha: abstractStyle ? .24 : .45)
+      ..color = _waterline.withValues(alpha: .45)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = math.max(pixel, pitch * .021);
@@ -217,6 +206,5 @@ class BoardFootprintPainter extends CustomPainter {
   @override
   bool shouldRepaint(BoardFootprintPainter oldDelegate) =>
       puzzle != oldDelegate.puzzle ||
-      abstractStyle != oldDelegate.abstractStyle ||
       devicePixelRatio != oldDelegate.devicePixelRatio;
 }

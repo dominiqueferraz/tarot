@@ -6,17 +6,13 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
-import '../display_card.dart';
-import '../tarot_card_face.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_help.dart';
 import '../fool/puzzle_page.dart';
 import '../fool/element_page.dart';
-import '../fool/element_level.dart';
 import '../fool/puzzle_presentation.dart';
-import '../fool/tableau_art.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
@@ -24,8 +20,6 @@ import '../lives_indicator.dart';
 import '../visuals.dart';
 import 'fool_journey.dart';
 import 'phase_preview.dart';
-
-part 'minimalist_path.dart';
 
 typedef CampaignProgress = ({int unlockedIndex, Map<String, int> stars});
 
@@ -37,7 +31,6 @@ class CampaignPage extends StatefulWidget {
     required this.progress,
     required this.helpProgress,
     required this.onClear,
-    required this.routes,
     this.allowLockedLevels = false,
     super.key,
   });
@@ -48,17 +41,15 @@ class CampaignPage extends StatefulWidget {
   final ValueListenable<CampaignProgress> progress;
   final HelpProgress helpProgress;
   final void Function(PuzzleDefinition, int stars) onClear;
-  final RouteObserver<PageRoute<dynamic>> routes;
   final bool allowLockedLevels;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
 }
 
-class _CampaignPageState extends State<CampaignPage> with RouteAware {
+class _CampaignPageState extends State<CampaignPage> {
   final _scroll = ScrollController();
   var _phaseSpacing = CampaignStyle.phaseSpacing;
-  late var _minimalistCards = DisplayCard.shuffled();
 
   int get _unlockedIndex => widget.progress.value.unlockedIndex;
 
@@ -81,30 +72,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
   }
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (!widget.artwork.isMinimalist) return;
-    _phaseSpacing = _MinimalistCampaignStyle.phaseSpacing;
-    final route = ModalRoute.of(context);
-    if (route is PageRoute<dynamic>) widget.routes.subscribe(this, route);
-  }
-
-  @override
-  void didPopNext() => _refreshMinimalistCards();
-
-  void _refreshMinimalistCards() {
-    if (widget.artwork.isMinimalist) {
-      setState(
-        () => _minimalistCards = DisplayCard.shuffled(
-          previousFirst: _minimalistCards.first,
-        ),
-      );
-    }
-  }
-
-  @override
   void dispose() {
-    widget.routes.unsubscribe(this);
     _scroll.dispose();
     super.dispose();
   }
@@ -151,8 +119,6 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           );
         }
       }
-    } else {
-      _refreshMinimalistCards();
     }
   }
 
@@ -201,7 +167,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
     ),
   );
 
-  Widget _pathControls(AppLocalizations strings, {required bool illustrated}) {
+  Widget _pathControls(AppLocalizations strings) {
     void openHome() => Navigator.of(context).pop();
 
     return Column(
@@ -213,29 +179,19 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
           mainAxisAlignment: MainAxisAlignment.center,
           spacing: _pathControlSpacing,
           children: [
-            if (illustrated)
-              TrailButton(
-                tooltip: strings.home,
-                onPressed: openHome,
-                icon: const Icon(Icons.home_outlined),
-                emphasized: true,
-              )
-            else
-              IconButton(
-                tooltip: strings.home,
-                onPressed: openHome,
-                icon: const Icon(Icons.home_outlined),
-              ),
+            TrailButton(
+              tooltip: strings.home,
+              onPressed: openHome,
+              icon: const Icon(Icons.home_outlined),
+              emphasized: true,
+            ),
             SizedBox(
               width: kMinInteractiveDimension,
-              child: PuzzleHelpButton(
-                onPressed: _showHelp,
-                minimalist: !illustrated,
-              ),
+              child: PuzzleHelpButton(onPressed: _showHelp),
             ),
           ],
         ),
-        LivesIndicator(lives: widget.lives, onPath: illustrated),
+        LivesIndicator(lives: widget.lives, onPath: true),
       ],
     );
   }
@@ -313,7 +269,6 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.artwork.isMinimalist) return _buildMinimalistPath(context);
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
@@ -356,7 +311,7 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
                             _pathControlsInset + _pathHelpCardInset,
                             6,
                           ),
-                          child: _pathControls(strings, illustrated: true),
+                          child: _pathControls(strings),
                         ),
                         title: _journeyButton(
                           strings,
@@ -649,10 +604,6 @@ const _pathCardIconSize = 34.0;
 const _pathControlSpacing = 8.0;
 const _pathControlsInset = 3.0;
 const _pathHelpCardInset = 12.0;
-const _pathControlsPadding = EdgeInsets.symmetric(
-  horizontal: _pathControlsInset,
-  vertical: 6,
-);
 const _pathControlsWidth = 116.0;
 final _pathSubtitleStyle = displayType(21)
     .copyWith(fontWeight: FontWeight.w600, height: 1.12, letterSpacing: .15);

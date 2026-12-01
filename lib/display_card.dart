@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter_svg/flutter_svg.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -10,32 +8,27 @@ import 'tarot_card_face.dart';
 
 enum CardEdition {
   scenic('scenic', 'scenic-marseille'),
-  minimal('minimal', 'illustrated-marseille'),
-  abstractDeck('abstract', 'marseille');
+  minimal('minimal', 'illustrated-marseille');
 
   const CardEdition(this.id, this.folder);
 
   final String id;
   final String folder;
 
-  bool get isAbstract => this == abstractDeck;
-
   static CardEdition? fromId(String? id) => switch (id) {
     'restrained' => minimal,
-    'minimalist' => abstractDeck,
+    'abstract' || 'minimalist' => scenic,
     _ => values.where((edition) => edition.id == id).firstOrNull,
   };
 
   String label(AppLocalizations strings) => switch (this) {
     scenic => strings.scenicCards,
     minimal => strings.minimalCards,
-    abstractDeck => strings.abstractCards,
   };
 
   Art get journeyArt => switch (this) {
     scenic => Art.scenicFoolCard,
     minimal => Art.minimalFoolCard,
-    abstractDeck => Art.foolJourney,
   };
 
   String get _illustrations => 'assets/decks/$folder/illustrations';
@@ -114,17 +107,6 @@ enum DisplayCard {
     judgement => strings.judgementCard,
     world => strings.worldCard,
   };
-  static List<DisplayCard> shuffled({DisplayCard? previousFirst}) {
-    final random = Random();
-    final cards = values.toList()..shuffle(random);
-    final first = cards.first;
-    if (first == previousFirst) {
-      final swap = 1 + random.nextInt(cards.length - 1);
-      cards[0] = cards[swap];
-      cards[swap] = first;
-    }
-    return cards;
-  }
 }
 
 class DisplayCardFace extends StatelessWidget {
@@ -139,11 +121,7 @@ class DisplayCardFace extends StatelessWidget {
     return TarotCardFace(
       title: card.title(AppLocalizations.of(context)!),
       numeral: card.numeral,
-      minimalist: style.isAbstract,
-      illustration: CardArtwork(
-        asset: style.majorArt(card),
-        minimalist: style.isAbstract,
-      ),
+      illustration: CardArtwork(asset: style.majorArt(card)),
     );
   }
 }
@@ -157,28 +135,20 @@ class DisplayCardArt extends StatelessWidget {
   @override
   Widget build(BuildContext context) => CardArtwork(
     asset: (edition ?? CardEditionScope.of(context)).majorArt(card),
-    minimalist: (edition ?? CardEditionScope.of(context)).isAbstract,
   );
 }
 
 class CardArtwork extends StatelessWidget {
-  const CardArtwork({required this.asset, this.minimalist = false, super.key});
+  const CardArtwork({required this.asset, super.key});
 
   final String asset;
-  final bool minimalist;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final margin = minimalist ? 0.0 : box.biggest.shortestSide * .032;
-      final framedSource =
-          minimalist &&
-          asset.startsWith('${CardEdition.abstractDeck._illustrations}/') &&
-          asset != CardEdition.abstractDeck.majorArt(DisplayCard.moon);
+      final margin = box.biggest.shortestSide * .032;
       final pixelWidth =
-          ((box.maxWidth - 2 * margin) *
-                  (framedSource ? 1.055 : 1) *
-                  MediaQuery.devicePixelRatioOf(context))
+          ((box.maxWidth - 2 * margin) * MediaQuery.devicePixelRatioOf(context))
               .ceil();
       final artwork = asset.endsWith('.svg')
           ? SvgPicture.asset(
@@ -190,23 +160,12 @@ class CardArtwork extends StatelessWidget {
               asset,
               cacheWidth: pixelWidth > 0 ? pixelWidth : null,
               filterQuality: FilterQuality.high,
-              fit: minimalist ? BoxFit.fill : BoxFit.contain,
+              fit: BoxFit.contain,
               excludeFromSemantics: true,
             );
       return ColoredBox(
         color: const Color(0xFFF3DCB2),
-        child: Padding(
-          padding: EdgeInsets.all(margin),
-          child: framedSource
-              ? ClipRect(
-                  child: Transform.scale(
-                    scaleX: 1.055,
-                    scaleY: 1.025,
-                    child: artwork,
-                  ),
-                )
-              : artwork,
-        ),
+        child: Padding(padding: EdgeInsets.all(margin), child: artwork),
       );
     },
   );

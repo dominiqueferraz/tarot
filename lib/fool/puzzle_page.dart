@@ -4,7 +4,6 @@ import 'dart:math' as math;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -28,8 +27,6 @@ import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
 import 'target_counter.dart';
-
-part 'minimalist_puzzle.dart';
 
 typedef _TraceStep = ({
   int cell,
@@ -226,28 +223,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     for (final target in _deal.markerCells.keys)
       target: _markerPosition(target),
   };
-
-  double get _lanternTravel {
-    final drift = _puzzle.movingMarkers.values.firstOrNull;
-    if (drift is! MarkerDrift) return 0;
-    double berth(int? cell) => cell == drift.eddy
-        ? 2
-        : cell == drift.shelter
-        ? 1
-        : 0;
-    final end = berth(_deal.markerCells[drift.start]);
-    final start = berth(
-      _turn?.markersBefore[drift.start] ?? _deal.markerCells[drift.start],
-    );
-    return start +
-        (end - start) *
-            BoardMotion.markerSwapProgress(
-              _fallMotion.value,
-              0,
-              1,
-              release: _releaseFraction,
-            );
-  }
 
   double _guideCycle(Stroke clue) =>
       BoardMotion.guidePause + BoardMotion.guideStep * (clue.path.length - 1);
@@ -775,25 +750,23 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, _puzzle.textKey);
-    final page = widget.artwork.isMinimalist
-        ? _minimalistPuzzle(strings)
-        : IllustratedBoardLayout(
-            puzzle: _puzzle,
-            artwork: widget.artwork,
-            phase: widget.phaseNumber,
-            title: words.title,
-            objective: words.objective,
-            onBack: _returnToPath,
-            onHelp: _showHelp,
-            feedback: _paintedFeedback,
-            animation: _sceneFrames,
-            headerStatus: _headerStatus(strings, _visibleLink),
-            statusHeight: _statusHeight,
-            rail: _statusRail(strings),
-            board: (width, showResult) =>
-                _boardSurface(strings, width, showResult: showResult),
-            result: _showResult ? () => _result(strings) : null,
-          );
+    final page = IllustratedBoardLayout(
+      puzzle: _puzzle,
+      artwork: widget.artwork,
+      phase: widget.phaseNumber,
+      title: words.title,
+      objective: words.objective,
+      onBack: _returnToPath,
+      onHelp: _showHelp,
+      feedback: _paintedFeedback,
+      animation: _sceneFrames,
+      headerStatus: _headerStatus(strings, _visibleLink),
+      statusHeight: _statusHeight,
+      rail: _statusRail(strings),
+      board: (width, showResult) =>
+          _boardSurface(strings, width, showResult: showResult),
+      result: _showResult ? () => _result(strings) : null,
+    );
     return PopScope<void>(
       canPop: _deal.finished,
       onPopInvokedWithResult: (didPop, _) {
@@ -985,13 +958,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         card: TarotCardFace(
           key: const Key('deck-fool-card'),
           title: strings.foolChapter,
-          illustration: widget.artwork.isMinimalist
-              ? SvgPicture.asset(
-                  AppAssets.foolCard,
-                  fit: BoxFit.cover,
-                  excludeFromSemantics: true,
-                )
-              : const DisplayCardArt(card: DisplayCard.fool),
+          illustration: const DisplayCardArt(card: DisplayCard.fool),
         ),
         selected: _linkArmed,
         onSelected: _toggleLink,
@@ -1028,7 +995,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
               children: [
                 BoardReadout(
                   key: const Key('board-suits-background'),
-                  minimalist: widget.artwork.isMinimalist,
                   padding: const EdgeInsets.symmetric(
                     horizontal: suitInset - 1,
                   ),
@@ -1076,31 +1042,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     );
   }
 
-  Widget _movesCounter(AppLocalizations strings) => BoardMovesCounter(
-    remaining: _deal.movesLeft,
-    minimalist: widget.artwork.isMinimalist,
-  );
-
-  Widget _scene(double width, double sceneHeight) {
-    return SizedBox(
-      key: gameplaySceneKey(_puzzle.scene),
-      width: width,
-      height: sceneHeight,
-      child: AnimatedBuilder(
-        animation: _sceneFrames,
-        builder: (context, child) => PuzzleIllustration(
-          artwork: widget.artwork,
-          puzzle: _puzzle,
-          progress: {
-            for (final cell in _puzzle.targets.keys) cell: _sceneProgress(cell),
-          },
-          motion: _deal.won && _reducedMotion ? 1.0 : _sceneMotion.value,
-          lanternTravel: _lanternTravel,
-          markerPositions: _markerPositions,
-        ),
-      ),
-    );
-  }
+  Widget _movesCounter(AppLocalizations strings) =>
+      BoardMovesCounter(remaining: _deal.movesLeft);
 
   Widget _boardSurface(
     AppLocalizations strings,
@@ -1279,7 +1222,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                   previewing: pending > 0,
                   pitch: pitch,
                   placement: placement,
-                  abstractStyle: widget.artwork.isMinimalist,
                   onWater: _puzzle.isWaterGap(cell),
                 ),
               ),
@@ -1496,17 +1438,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   );
 
   Widget _result(AppLocalizations strings) {
-    final minimalist = widget.artwork.isMinimalist;
     final title = _deal.won
         ? puzzleWords(strings, _puzzle.textKey).title
         : strings.movesRemaining(0);
-    final heading = minimalist
-        ? Text(title, style: _minimalistObjectiveStyle)
-        : StoryPlaque(
-            title: title,
-            titleSize: 25,
-            leading: _levelPin(strings, 38),
-          );
+    final heading = StoryPlaque(
+      title: title,
+      titleSize: 25,
+      leading: _levelPin(strings, 38),
+    );
     return ColoredBox(
       color: const Color(0x55402A22),
       child: Center(
@@ -1514,7 +1453,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
           padding: const EdgeInsets.all(12),
           child: DialogPanel(
             header: _deal.won
-                ? (minimalist ? null : heading)
+                ? heading
                 : Row(
                     spacing: 6,
                     children: [
@@ -1523,27 +1462,18 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
                     ],
                   ),
             content: _deal.won
-                ? (widget.artwork.isMinimalist
-                      ? _minimalistWinResult(strings)
-                      : _winResult(strings))
+                ? _winResult(strings)
                 : Column(
                     mainAxisSize: MainAxisSize.min,
                     spacing: 8,
                     children: [
-                      if (widget.artwork.isMinimalist)
-                        Text(
+                      StoryReadout(
+                        child: Text(
                           _lossProgress(strings),
-                          style: displayType(27),
+                          style: boardValueType(25),
                           textAlign: TextAlign.center,
-                        )
-                      else
-                        StoryReadout(
-                          child: Text(
-                            _lossProgress(strings),
-                            style: boardValueType(25),
-                            textAlign: TextAlign.center,
-                          ),
                         ),
+                      ),
                       LifeStatus(
                         lives: widget.lives,
                         showDepletedLabel: true,

@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
-import '../fool/board_footprint.dart';
 import '../fool/element_page.dart';
 import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
@@ -34,7 +33,6 @@ class PhasePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, puzzle.textKey);
-    final minimalist = artwork.isMinimalist;
     return PaperDialog(
       key: const Key('phase-preview'),
       title: words.title,
@@ -54,8 +52,6 @@ class PhasePreview extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         spacing: 10,
         children: [
-          if (minimalist)
-            _MinimalistPreviewArt(artwork: artwork, puzzle: puzzle),
           Text(
             puzzle.elements == null
                 ? words.objective
@@ -68,7 +64,6 @@ class PhasePreview extends StatelessWidget {
             _PhaseTargets(artwork: artwork, puzzle: puzzle),
           if (puzzle.elements != null && puzzle.id == '016') const SaltStages(),
           _PhaseStats(
-            minimalist: minimalist,
             moves: strings.moveLimit(puzzle.limit),
             difficulty: difficultyName(strings, puzzle.difficulty),
           ),
@@ -159,9 +154,7 @@ class _PhaseTargets extends StatelessWidget {
                               const SizedBox(width: 5),
                               Text(
                                 numbers.formatDecimal(target.quota),
-                                style: artwork.isMinimalist
-                                    ? displayType(30)
-                                    : boardValueType(30),
+                                style: boardValueType(30),
                               ),
                             ],
                           ),
@@ -185,59 +178,22 @@ class _PhaseTargets extends StatelessWidget {
 }
 
 class _PhaseStats extends StatelessWidget {
-  const _PhaseStats({
-    required this.moves,
-    required this.difficulty,
-    required this.minimalist,
-  });
+  const _PhaseStats({required this.moves, required this.difficulty});
 
   final String moves;
   final String difficulty;
-  final bool minimalist;
 
   @override
-  Widget build(BuildContext context) => minimalist
-      ? _minimalistStats()
-      : Row(
-          spacing: 8,
-          children: [
-            Expanded(
-              child: _PreviewReadout(icon: Icons.route_rounded, label: moves),
-            ),
-            Expanded(
-              child: _PreviewReadout(
-                icon: Icons.terrain_rounded,
-                label: difficulty,
-              ),
-            ),
-          ],
-        );
-
-  Widget _minimalistStats() => DecoratedBox(
-    decoration: const BoxDecoration(
-      border: Border(
-        top: BorderSide(color: rule),
-        bottom: BorderSide(color: rule),
+  Widget build(BuildContext context) => Row(
+    spacing: 8,
+    children: [
+      Expanded(
+        child: _PreviewReadout(icon: Icons.route_rounded, label: moves),
       ),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(vertical: 10),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(moves, textAlign: TextAlign.center, style: labelType),
-          ),
-          const SizedBox(height: 18, width: 1, child: ColoredBox(color: rule)),
-          Expanded(
-            child: Text(
-              difficulty,
-              textAlign: TextAlign.center,
-              style: labelType,
-            ),
-          ),
-        ],
+      Expanded(
+        child: _PreviewReadout(icon: Icons.terrain_rounded, label: difficulty),
       ),
-    ),
+    ],
   );
 }
 
@@ -296,93 +252,4 @@ class _PreviewArt extends StatelessWidget {
       ),
     ],
   );
-}
-
-class _MinimalistPreviewArt extends StatelessWidget {
-  const _MinimalistPreviewArt({required this.artwork, required this.puzzle});
-
-  final Artwork artwork;
-  final PuzzleDefinition puzzle;
-
-  @override
-  Widget build(BuildContext context) {
-    if (puzzle.elements case final level?) {
-      return SizedBox(
-        height: 132,
-        child: Center(
-          child: AspectRatio(
-            aspectRatio: puzzle.size.aspectRatio,
-            child: CustomPaint(
-              key: const Key('phase-illustration'),
-              painter: BoardFootprintPainter(
-                puzzle: puzzle,
-                abstractStyle: true,
-              ),
-              child: Column(
-                children: [
-                  for (var y = 0; y < puzzle.size.rows; y++)
-                    Expanded(
-                      child: Row(
-                        children: [
-                          for (var x = 0; x < puzzle.size.columns; x++)
-                            Expanded(
-                              child: Padding(
-                                padding: const EdgeInsets.all(2),
-                                child: ElementGlyph(
-                                  level.opening[y * puzzle.size.columns + x],
-                                  artwork,
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                    ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      );
-    }
-    final frame = _illustrationFrame(puzzle.scene);
-    return Container(
-      key: const Key('phase-illustration'),
-      padding: const EdgeInsets.all(5),
-      decoration: BoxDecoration(
-        color: parchment,
-        border: Border.all(color: ink, width: BoardStyle.frameWidth),
-        boxShadow: const [BoxShadow(color: rule, offset: Offset(4, 4))],
-      ),
-      child: AspectRatio(
-        aspectRatio: frame.width / frame.height,
-        child: PuzzleIllustration(
-          artwork: artwork,
-          puzzle: puzzle,
-          sceneFrame: frame,
-        ),
-      ),
-    );
-  }
-}
-
-Rect _illustrationFrame(PuzzleScene scene) {
-  final (left, right) = switch (scene) {
-    PuzzleScene.ridge => (101.0, 439.0),
-    PuzzleScene.quay => (110.0, 368.0),
-    PuzzleScene.mill => (76.0, 355.0),
-    PuzzleScene.dock => (123.0, 470.0),
-    PuzzleScene.market => (140.0, 448.0),
-    PuzzleScene.breadStall => (139.0, 525.0),
-    PuzzleScene.sluice => (43.0, 480.0),
-    PuzzleScene.lampPath => (101.0, 449.0),
-    PuzzleScene.fishingLanding => (90.0, 407.0),
-    PuzzleScene.nightFishing => (110.0, 467.0),
-    PuzzleScene.brokenRoad => (146.0, 511.0),
-    PuzzleScene.drawbridge => (156.0, 530.0),
-    PuzzleScene.landingLight => (84.0, 531.0),
-    PuzzleScene.acrossTheWeir => (81.0, 309.0),
-    PuzzleScene.sharedBerth => (80.0, 530.0),
-    PuzzleScene.farBank => (80.0, 524.0),
-  };
-  return Rect.fromLTRB(left, 0, right, SceneLayout.height);
 }
