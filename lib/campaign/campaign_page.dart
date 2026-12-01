@@ -16,6 +16,7 @@ import '../fool/puzzle_presentation.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
+import '../game_audio.dart';
 import '../lives_indicator.dart';
 import '../visuals.dart';
 import 'fool_journey.dart';
@@ -32,6 +33,7 @@ class CampaignPage extends StatefulWidget {
     required this.helpProgress,
     required this.onClear,
     this.allowLockedLevels = false,
+    this.audio,
     super.key,
   });
 
@@ -42,6 +44,7 @@ class CampaignPage extends StatefulWidget {
   final HelpProgress helpProgress;
   final void Function(PuzzleDefinition, int stars) onClear;
   final bool allowLockedLevels;
+  final GameAudio? audio;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
@@ -98,7 +101,13 @@ class _CampaignPageState extends State<CampaignPage> {
         widget.lives.remaining > 0) {
       final before = _unlockedIndex;
       final reducedMotion = MediaQuery.disableAnimationsOf(context);
-      await Navigator.of(context).push(_puzzleRoute(phase));
+      final audio = widget.audio;
+      audio?.enter(int.tryParse(widget.catalog.puzzles[phase].id) ?? 0);
+      try {
+        await Navigator.of(context).push(_puzzleRoute(phase));
+      } finally {
+        audio?.leave();
+      }
       if (!mounted || !_scroll.hasClients) return;
       final unlocked = _unlockedIndex;
       if (unlocked > before) {
@@ -264,6 +273,7 @@ class _CampaignPageState extends State<CampaignPage> {
               artwork: widget.artwork,
               lives: widget.lives,
               onClear: cleared,
+              onTrace: widget.audio?.trace,
               fragment: fragmentReward,
               reward: reward,
             )
@@ -274,6 +284,7 @@ class _CampaignPageState extends State<CampaignPage> {
               lives: widget.lives,
               helpProgress: helpProgress,
               onClear: cleared,
+              onTrace: widget.audio?.trace,
               fragmentReward: fragmentReward,
               onWinReward: reward,
             ),

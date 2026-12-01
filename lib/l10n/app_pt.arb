@@ -1,4 +1,7 @@
 {
+  "settingsSound": "Som",
+  "musicVolume": "Música",
+  "effectsVolume": "Efeitos sonoros",
   "elementGoalRemaining": "{target}, {count, plural, =1{falta 1 para eliminar} other{faltam {count} para eliminar}}",
   "elementSulfur": "Enxofre",
   "elementSulfurFresh": "Enxofre fresco",

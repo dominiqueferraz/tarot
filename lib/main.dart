@@ -12,6 +12,7 @@ import 'dialogs.dart';
 import 'display_card.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
+import 'game_audio.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'licenses_page.dart';
@@ -31,6 +32,7 @@ const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   final preferences = SharedPreferencesAsync();
+  var volumes = silentLevels;
   String? savedLanguage;
   CardEdition? savedEdition;
   var fastMode = _debugOptionsEnabled;
@@ -108,10 +110,26 @@ Future<void> main() async {
   } on PlatformException catch (error) {
     debugPrint('Could not read Fast Mode: ${error.code}');
   }
+  try {
+    final saved = await preferences.getStringList('audioVolumes');
+    if (saved case [final music, final effects]) {
+      volumes = (
+        music: (int.tryParse(music) ?? 0).clamp(0, 100),
+        effects: (int.tryParse(effects) ?? 0).clamp(0, 100),
+      );
+    }
+  } on PlatformException catch (error) {
+    debugPrint('Could not read audio volumes: ${error.code}');
+  }
   final artwork = await Artwork.load();
   runApp(
     TarotSquaredApp(
       initialLanguage: savedLanguage,
+      initialVolumes: volumes,
+      saveVolumes: (v) => preferences.setStringList('audioVolumes', [
+        v.music.toString(),
+        v.effects.toString(),
+      ]),
       initialFastMode: fastMode,
       saveFastMode: (enabled) => preferences.setBool(_fastModeKey, enabled),
       initialCardEdition: savedEdition,
@@ -170,6 +188,8 @@ String? migrateFoolProgress(
 class TarotSquaredApp extends StatefulWidget {
   const TarotSquaredApp({
     this.initialLanguage,
+    this.initialVolumes = silentLevels,
+    this.saveVolumes,
     this.initialFastMode = _debugOptionsEnabled,
     this.saveFastMode,
     this.saveLanguage,
@@ -190,6 +210,8 @@ class TarotSquaredApp extends StatefulWidget {
   });
 
   final String? initialLanguage;
+  final AudioLevels initialVolumes;
+  final Future<void> Function(AudioLevels)? saveVolumes;
   final bool initialFastMode;
   final Future<void> Function(bool)? saveFastMode;
   final Future<void> Function(String)? saveLanguage;
@@ -213,6 +235,7 @@ class TarotSquaredApp extends StatefulWidget {
 
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
+  late final _audio = GameAudio(widget.initialVolumes, widget.saveVolumes);
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
@@ -240,7 +263,15 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       save: widget.saveLives,
       clock: widget.lifeClock,
     );
-    _lifecycle = AppLifecycleListener(onResume: _lives.refresh);
+    final lifecycle = WidgetsBinding.instance.lifecycleState;
+    _audio.foreground(
+      lifecycle == null || lifecycle == AppLifecycleState.resumed,
+    );
+    _lifecycle = AppLifecycleListener(
+      onResume: _lives.refresh,
+      onStateChange: (state) =>
+          _audio.foreground(state == AppLifecycleState.resumed),
+    );
     final initial = widget.initialLanguage;
     if (AppLocalizations.supportedLocales.any(
       (locale) => locale.languageCode == initial,
@@ -252,6 +283,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   @override
   void dispose() {
     _lifecycle.dispose();
+    _audio.dispose();
     _lives.dispose();
     _progress.dispose();
     _playLockedLevels?.dispose();
@@ -365,6 +397,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
           : _HomePage(
+              audio: _audio,
               onFastModeChanged: _setFastMode,
               onLanguageSelected: _selectLanguage,
               onCardEditionSelected: _selectCardEdition,
@@ -373,6 +406,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
               onPlay: (context) => Navigator.of(context).push(
                 MaterialPageRoute<void>(
                   builder: (context) => CampaignPage(
+                    audio: _audio,
                     catalog: widget.catalog,
                     artwork: widget.artwork,
                     lives: _lives,
@@ -425,7 +459,9 @@ class _PortraitViewport extends StatelessWidget {
 }
 
 class _HomePage extends StatelessWidget {
+  final GameAudio audio;
   const _HomePage({
+    required this.audio,
     required this.onLanguageSelected,
     required this.onCardEditionSelected,
     required this.onFastModeChanged,
@@ -445,12 +481,14 @@ class _HomePage extends StatelessWidget {
     final chosen = await showDialog<Locale>(
       context: context,
       builder: (context) => _SettingsDialog(
+        audio: audio,
         onResetLevels: onResetLevels,
         onCardEditionSelected: onCardEditionSelected,
         onFastModeChanged: onFastModeChanged,
         playLockedLevels: playLockedLevels,
       ),
     );
+    audio.stopPreview();
     if (context.mounted && chosen != null) await onLanguageSelected(chosen);
   }
 
@@ -540,7 +578,9 @@ class _HomePlay extends StatelessWidget {
 }
 
 class _SettingsDialog extends StatelessWidget {
+  final GameAudio audio;
   const _SettingsDialog({
+    required this.audio,
     required this.onResetLevels,
     required this.onCardEditionSelected,
     required this.onFastModeChanged,
@@ -765,15 +805,34 @@ class _SettingsDialog extends StatelessWidget {
           ),
       ],
     );
+    final sound = ValueListenableBuilder<AudioLevels>(
+      valueListenable: audio,
+      builder: (context, levels, _) => ListView(
+        primary: false,
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        children: [
+          for (final music in [true, false])
+            _VolumeControl(
+              label: music ? strings.musicVolume : strings.effectsVolume,
+              volume: music ? levels.music : levels.effects,
+              onChanged: (n) => audio.setLevels((
+                music: music ? n : audio.value.music,
+                effects: music ? audio.value.effects : n,
+              )),
+              onChangeEnd: () => audio.preview(music: music),
+            ),
+        ],
+      ),
+    );
     return DefaultTabController(
-      length: 2,
+      length: 3,
       child: Builder(
         builder: (context) {
           final animation = DefaultTabController.of(context).animation!;
           final gameHeight = playLockedLevels == null ? 240.0 : 296.0;
           return AnimatedBuilder(
             animation: animation,
-            child: TabBarView(children: [game, display]),
+            child: TabBarView(children: [game, display, sound]),
             builder: (context, pages) => PaperDialog(
               title: strings.settings,
               titleContent: Padding(
@@ -785,8 +844,11 @@ class _SettingsDialog extends StatelessWidget {
               ),
               pinHeader: true,
               scrollContent: false,
-              bodyHeight: MediaQuery.textScalerOf(context)
-                  .scale(gameHeight + (264 - gameHeight) * animation.value),
+              bodyHeight: MediaQuery.textScalerOf(context).scale(
+                animation.value <= 1
+                    ? gameHeight + (264 - gameHeight) * animation.value
+                    : 264 + (190 - 264) * (animation.value - 1),
+              ),
               headerExtra: DecoratedBox(
                 decoration: BoxDecoration(
                   color: paper,
@@ -796,6 +858,7 @@ class _SettingsDialog extends StatelessWidget {
                 child: Padding(
                   padding: const EdgeInsets.all(3),
                   child: TabBar(
+                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                     labelColor: ricePaper,
                     unselectedLabelColor: ink,
                     labelStyle: boardValueType(17),
@@ -808,6 +871,7 @@ class _SettingsDialog extends StatelessWidget {
                     tabs: [
                       Tab(text: strings.settingsGame, height: 44),
                       Tab(text: strings.settingsDisplay, height: 44),
+                      Tab(text: strings.settingsSound, height: 44),
                     ],
                   ),
                 ),
@@ -817,6 +881,51 @@ class _SettingsDialog extends StatelessWidget {
           );
         },
       ),
+    );
+  }
+}
+
+class _VolumeControl extends StatelessWidget {
+  const _VolumeControl({
+    required this.label,
+    required this.volume,
+    required this.onChanged,
+    required this.onChangeEnd,
+  });
+
+  final String label;
+  final int volume;
+  final ValueChanged<int> onChanged;
+  final VoidCallback onChangeEnd;
+
+  @override
+  Widget build(BuildContext context) {
+    final percentage = '$volume%';
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(top: 5),
+          child: Row(
+            children: [
+              Expanded(child: Text(label, style: boardValueType(18))),
+              Text(percentage, style: labelType),
+            ],
+          ),
+        ),
+        Semantics(
+          label: label,
+          child: Slider(
+            value: volume.toDouble(),
+            max: 100,
+            divisions: 20,
+            activeColor: washIndigo,
+            semanticFormatterCallback: (value) => '${value.round()}%',
+            onChanged: (value) => onChanged(value.round()),
+            onChangeEnd: (_) => onChangeEnd(),
+          ),
+        ),
+      ],
     );
   }
 }

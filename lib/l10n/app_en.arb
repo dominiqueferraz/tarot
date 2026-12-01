@@ -1,4 +1,7 @@
 {
+  "settingsSound": "Sound",
+  "musicVolume": "Music",
+  "effectsVolume": "Sound effects",
   "elementGoalRemaining": "{target}, {count} left to clear",
   "@elementGoalRemaining": {"placeholders": {"target": {"type": "String"}, "count": {"type": "int"}}},
   "elementSulfur": "Sulfur",

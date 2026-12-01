@@ -308,6 +308,7 @@ class ElementPage extends StatefulWidget {
     required this.artwork,
     required this.lives,
     required this.onClear,
+    this.onTrace,
     required this.helpProgress,
     required this.catalog,
     this.reward,
@@ -320,6 +321,7 @@ class ElementPage extends StatefulWidget {
   final HelpProgress helpProgress;
   final PuzzleCatalog catalog;
   final ValueChanged<int> onClear;
+  final VoidCallback? onTrace;
   final Future<void> Function(BuildContext)? reward;
   final FoolFragment? fragment;
   @override
@@ -418,6 +420,12 @@ class _ElementPageState extends State<ElementPage>
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
+    if (!deal.finished &&
+        route.length > 1 &&
+        action != null &&
+        deal.followsLesson(action)) {
+      widget.onTrace?.call();
+    }
     if (animate &&
         action != null &&
         action.resolutions.isNotEmpty &&

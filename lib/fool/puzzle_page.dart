@@ -45,11 +45,13 @@ class PuzzlePage extends StatefulWidget {
     required this.lives,
     required this.helpProgress,
     this.onClear,
+    this.onTrace,
     this.fragmentReward,
     this.onWinReward,
     super.key,
   });
 
+  final VoidCallback? onTrace;
   final PuzzleDefinition puzzle;
   final int phaseNumber;
   final Artwork artwork;
@@ -376,6 +378,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _turn = turn;
       });
       if (turn != null) {
+        if (turn.stroke.path.length > 1) widget.onTrace?.call();
         if (_deal.won) {
           widget.onClear?.call(_deal.stars);
         } else if (_deal.lost) {
