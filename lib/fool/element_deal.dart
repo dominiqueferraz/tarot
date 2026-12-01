@@ -497,7 +497,7 @@ class ElementDeal {
       } else {
         holes.add(i);
         final key = tile.grain ? ElementTile.salt : tile;
-        if (kind != ElementMove.make && level.goals.containsKey(key)) {
+        if (level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
       }
@@ -653,9 +653,7 @@ class ElementDeal {
   }
 
   int gains(ElementStroke action) {
-    if (action.kind == ElementMove.renew || action.kind == ElementMove.make) {
-      return 0;
-    }
+    if (action.kind == ElementMove.renew) return 0;
     final counts = <ElementTile, int>{};
     final tail = action._tail;
     if (tail != null) {

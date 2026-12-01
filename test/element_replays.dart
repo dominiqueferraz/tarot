@@ -64,7 +64,7 @@ const elementReplays = <String, Map<String, String>>{
         'A4 B4 B3;B4;E1 E2 E3;F1 F2 F3 F4;F4;A3 B3 B2;A1 C1 C3 A3 A1;A6 D6 D9 A9 A6;'
         'F3 E3;F8 F7;A6 A5 A4;C5 C6;F1 E1;G4 F4;F6 E6;H6 H5;B2 C2;C6 B6;B6 B7 B8;'
         'B1 C1;C5 B5 A5;C4 C5 C6 D6;B3 C3 C2;C7 C6;C4 D4;D5 D4;D4 E4;H3 H4;F7 F6;'
-        'F7 E7;F1 G1 G2;F3 E3 E2;H3 H4;G5 G6;G5 H5;C4 D4',
+        'F7 E7;F1 G1 G2;F3 E3 E2;H3 H4;A1 B1 B3 A3 A1;A1 B1 B2 A2 A1;E6 F6 F7 E7 E6',
   },
   '006': {
     'clear': 'E1 H1 H4 E4 E1;G1 F1 F2 G2 H2;C2 H2 H4 C4 C2;D2 H2 H4 D4 D2',

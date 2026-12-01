@@ -138,7 +138,7 @@
       },
       "goals": {
         "O": 22,
-        "C": 20
+        "C": 25
       },
       "seed": 47688,
       "maxRank": 3,
@@ -183,7 +183,7 @@
       "foolArrival": 0,
       "lesson": [],
       "moves": 36,
-      "par": 19,
+      "par": 18,
       "difficulty": "normal"
     },
     {
@@ -208,7 +208,7 @@
       "foolArrival": 0,
       "lesson": [],
       "moves": 36,
-      "par": 18,
+      "par": 17,
       "difficulty": "normal",
       "openingValues": {
         "E3": 2

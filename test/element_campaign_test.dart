@@ -322,8 +322,13 @@ void main() {
       expect(trace.length, rank + 1);
       expect(deal.inspect(trace.take(rank).toList())?.kind, ElementMove.trace);
       expect(deal.inspect(trace.reversed.toList()), isNull);
+      final scores = suit == ElementTile.cup;
+      expect(deal.gains(deal.inspect(trace)!), scores ? rank : 0);
       expect(deal.play(trace), isTrue);
-      expect(deal.progress, before);
+      expect(deal.progress, {
+        ...before,
+        if (scores) suit: (before[suit] ?? 0) + rank,
+      });
       final landing = step == 0 ? deal.size.parseCell('B4') : endpoint;
       expect(deal.formedAt, landing);
       expect(deal.fallRows[landing], step == 0 ? 1 : 0);
