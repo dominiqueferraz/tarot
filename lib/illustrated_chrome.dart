@@ -127,9 +127,6 @@ class FoolSprite extends StatelessWidget {
 }
 
 enum TrailArt {
-  currentStop('stop-current'),
-  openStop('stop-open'),
-  lockedStop('stop-locked'),
   currentSeal('seal-current'),
   openSeal('seal-open'),
   lockedSeal('seal-locked'),
@@ -214,46 +211,71 @@ class StagePin extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     const outline = Color(0xFF4C3528);
-    final art = switch ((current, locked)) {
-      (true, _) => onPath ? TrailArt.currentStop : TrailArt.currentSeal,
-      (_, true) => onPath ? TrailArt.lockedStop : TrailArt.lockedSeal,
-      _ => onPath ? TrailArt.openStop : TrailArt.openSeal,
-    };
-    return SizedBox.square(
-      dimension: diameter,
-      child: Stack(
-        fit: StackFit.expand,
+    final face = Padding(
+      padding: const EdgeInsets.all(5),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          PaintedIcon(art, size: diameter),
-          Padding(
-            padding: EdgeInsets.fromLTRB(onPath ? diameter * .21 : 5, 5, 5, 5),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Flexible(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      number,
-                      semanticsLabel: label,
-                      style:
-                          displayType(
-                            diameter *
-                                CampaignStyle.phaseNumberSize /
-                                CampaignStyle.medallion,
-                          ).copyWith(
-                            color: current ? paper : outline,
-                            fontWeight: FontWeight.w700,
-                          ),
+          Flexible(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                number,
+                semanticsLabel: label,
+                style:
+                    displayType(
+                      diameter *
+                          CampaignStyle.phaseNumberSize /
+                          CampaignStyle.medallion,
+                    ).copyWith(
+                      color: current ? paper : outline,
+                      fontWeight: FontWeight.w700,
                     ),
-                  ),
-                ),
-                if (locked) const PaintedIcon(TrailArt.lock, size: 14),
-              ],
+              ),
             ),
           ),
+          if (locked)
+            onPath
+                ? const Icon(Icons.lock_rounded, size: 14, color: outline)
+                : const PaintedIcon(TrailArt.lock, size: 14),
         ],
       ),
+    );
+    return SizedBox.square(
+      dimension: diameter,
+      child: onPath
+          ? DecoratedBox(
+              decoration: BoxDecoration(
+                color: current
+                    ? const Color(0xFFC54F2F)
+                    : locked
+                    ? const Color(0xFFF6E6BF)
+                    : paleGold,
+                shape: BoxShape.circle,
+                border: Border.all(
+                  color: current ? const Color(0xFFF2BC53) : outline,
+                  width: current ? 3 : 2,
+                ),
+                boxShadow: const [
+                  BoxShadow(color: Color(0x804C3528), offset: Offset(0, 2.5)),
+                ],
+              ),
+              child: face,
+            )
+          : Stack(
+              fit: StackFit.expand,
+              children: [
+                PaintedIcon(
+                  current
+                      ? TrailArt.currentSeal
+                      : locked
+                      ? TrailArt.lockedSeal
+                      : TrailArt.openSeal,
+                  size: diameter,
+                ),
+                face,
+              ],
+            ),
     );
   }
 }

@@ -246,16 +246,22 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       child: widget.headerStatus,
     );
     final back = StoryEdgeControl(
+      paperPanel: true,
       leading: true,
       bleed: leadingBleed,
-      child: TrailButton(
+      child: IconButton(
         tooltip: strings.returnToPath,
         onPressed: widget.onBack,
-        diameter: BoardStyle.controlSize - 6,
+        style: IconButton.styleFrom(
+          fixedSize: const Size.square(BoardStyle.controlSize),
+          padding: EdgeInsets.zero,
+          foregroundColor: ink,
+        ),
         icon: const Icon(Icons.route_outlined, size: 30),
       ),
     );
     final help = StoryEdgeControl(
+      paperPanel: true,
       leading: false,
       bleed: trailingBleed,
       child: PuzzleHelpButton(onPressed: widget.onHelp),

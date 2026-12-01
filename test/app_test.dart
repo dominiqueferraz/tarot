@@ -1051,7 +1051,7 @@ void main() {
         CampaignStyle.phaseNumberSize,
       );
       expect(
-        find.descendant(of: marker, matching: paintedIcon(TrailArt.lock)),
+        find.descendant(of: marker, matching: find.byIcon(Icons.lock_rounded)),
         locked ? findsOneWidget : findsNothing,
       );
     }

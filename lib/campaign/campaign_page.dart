@@ -545,13 +545,19 @@ class _CampaignPageState extends State<CampaignPage> {
     required bool locked,
     required bool current,
   }) {
-    return StagePin(
+    final pin = StagePin(
       onPath: true,
       key: Key('phase-medallion-$phaseId'),
       number: number,
       locked: locked,
       current: current,
     );
+    return current
+        ? CustomPaint(
+            painter: const _CurrentStopRing(),
+            child: Padding(padding: const EdgeInsets.all(10), child: pin),
+          )
+        : pin;
   }
 }
 
@@ -582,6 +588,29 @@ class _PathStars extends StatelessWidget {
       ),
     ),
   );
+}
+
+class _CurrentStopRing extends CustomPainter {
+  const _CurrentStopRing();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final rim = Rect.fromCircle(
+      center: center,
+      radius: CampaignStyle.medallion / 2 + 3.2,
+    );
+    final ink = Paint()
+      ..color = const Color(0xBB98532F)
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = 1.3;
+    canvas.drawArc(rim, .27, 3.8, false, ink);
+    canvas.drawArc(rim.deflate(.6), 4.38, 1.72, false, ink);
+  }
+
+  @override
+  bool shouldRepaint(_CurrentStopRing oldDelegate) => false;
 }
 
 const _pathHeaderSpacing = 12.0;
