@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 
 class AppAssets {
   static const paper = 'assets/paper-grain.png';
+  static const foolBoard = 'assets/art/fool-board.svg';
   static const foolCard = 'assets/art/fool-card-face.svg';
 }
 

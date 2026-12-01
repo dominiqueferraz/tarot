@@ -4,7 +4,7 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 ## The Fool in the redesign
 
-**New Beginnings.** Tap the Fool to spend him and return every alchemical element on the board to its base state. Each grain of Salt, including a full or partially damaged crystal, becomes fresh in its current cell and starts its ageing cycle again. It takes one hit to clear on the player's next move. Goal progress comes when the element clears.
+**New Beginnings.** On the board, a jester’s cap marks the Fool. Tap the cap to spend him and return every alchemical element on the board to its base state. Each grain of Salt, including a full or partially damaged crystal, becomes fresh in its current cell and starts its ageing cycle again. The cap flashes and lifts as the crystals shed their layers in place. A full crystal passes through semi-crystallised before becoming fresh. Fresh grains stay visible. Reduced motion applies the reset immediately. Each grain takes one hit to clear on the player’s next move. Goal progress comes when the element clears.
 
 **Supply.** The Fool opens his teaching level beside fresh Salt. Two guided pip traces let it harden before the guided reset. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 

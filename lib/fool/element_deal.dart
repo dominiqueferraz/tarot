@@ -165,10 +165,23 @@ class ElementDeal {
     final start = path.first, tile = board[start];
     if (path.length == 1) {
       if (tile == ElementTile.fool) {
-        return ElementStroke._(ElementMove.renew, path, {
+        final grains = {
           for (var i = 0; i < board.length; i++)
             if (board[i].grain) i,
-        });
+        };
+        return ElementStroke._(
+          ElementMove.renew,
+          path,
+          grains,
+          resolutions: [
+            (
+              origin: start,
+              targets: grains,
+              disappearing: {start},
+              refillBefore: null,
+            ),
+          ],
+        );
       }
       if (!tile.numbered) return null;
       return _resolve(ElementMove.tap, path, <int>{}, {start});

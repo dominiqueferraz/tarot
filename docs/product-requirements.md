@@ -76,7 +76,7 @@ On a phone, the goal, every row, the illustration and any lasting power must be 
 
 ### Scoring display
 
-In the playable Fool prologue, each goal pairs its artwork with the number remaining. Show Salt as a pale pile of grains with its alchemical symbol in the upper-right corner. Small cubic crystals distinguish partially and fully crystallised Salt at board scale.
+In the playable Fool prologue, each goal pairs its artwork with the number remaining. Show Salt as a pale pile of grains with its alchemical symbol in the upper-right corner. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the same jester’s cap for the playable Fool in all three editions.
 
 For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. When a lasting power is active, align its silhouette with the symbols and use the same gap before it. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 

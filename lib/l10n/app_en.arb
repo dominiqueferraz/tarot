@@ -46,7 +46,7 @@
   "elementSaltSoftenCardHint": "Tap the Two to soften the grain below it again.",
   "elementSaltEncloseHint": "Join the four Salt corners. The square clears the fresh grain inside.",
   "elementSaltDiamondHint": "Join the four Salt tips. Every grain on the board takes one hit.",
-  "elementRenew": "Tap the Fool to return every element to its base state. Salt becomes fresh across the board.",
+  "elementRenew": "Tap the Fool’s cap on the board. Every Salt grain turns fresh in place.",
   "@guideAdjacentRankUp": {"placeholders": {"piece": {"type": "String"}}},
   "@helpRankUpBody": {"placeholders": {"limit": {"type": "int"}}},
   "helpRankedTraceBody": "Trace through 2 or more cards of one suit. Gather their pips to jump and aim. Release away from a target to clear the traced cards.",

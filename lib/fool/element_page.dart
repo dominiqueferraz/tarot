@@ -285,7 +285,11 @@ class _ElementPageState extends State<ElementPage>
           deal.followsLesson(action)) {
         _beats.clear();
         var elapsed = 0;
-        final hitDuration = action.kind == ElementMove.trace ? 320 : 460;
+        final hitDuration = switch (action.kind) {
+          ElementMove.trace => 320,
+          ElementMove.renew => 620,
+          _ => 460,
+        };
         for (var i = 0; i < action.resolutions.length; i++) {
           if (action.resolutions[i].refillBefore != null) {
             _beats.add((
@@ -734,10 +738,23 @@ class _ElementPageState extends State<ElementPage>
       );
     }
     if (tile.grain && resolution.targets.contains(cell)) {
+      if (action.kind == ElementMove.renew) {
+        if (tile.hits == 1) return glyph;
+        if (tile.hits == 3) {
+          final first = phase.drive(CurveTween(curve: const Interval(0, .5)));
+          final second = phase.drive(CurveTween(curve: const Interval(.5, 1)));
+          return AnimatedBuilder(
+            animation: phase,
+            builder: (_, _) => phase.value < .5
+                ? _saltHit(cell, tile, first)
+                : _saltHit(cell, ElementTile.semi, second),
+          );
+        }
+      }
       return _saltHit(cell, tile, phase);
     }
     if (!resolution.disappearing.contains(cell)) return glyph;
-    final card = tile.numbered;
+    final card = tile.numbered || tile == ElementTile.fool;
     final dissolve = phase.drive(
       CurveTween(curve: Interval(card ? .26 : .36, .96)),
     );
@@ -987,7 +1004,11 @@ class _ElementPageState extends State<ElementPage>
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
-                      key: const Key('numbered-card-burst'),
+                      key: Key(
+                        action.kind == ElementMove.renew
+                            ? 'fool-reset-burst'
+                            : 'numbered-card-burst',
+                      ),
                       painter: _CardBurst(
                         action,
                         _beat.wave,
@@ -1046,18 +1067,10 @@ class ElementGlyph extends StatelessWidget {
     }
     if (tile.grain) return CustomPaint(painter: _SaltGlyph(tile.hits));
     if (tile == ElementTile.fool) {
-      return FittedBox(
-        child: SizedBox(
-          width: 38,
-          height: 56,
-          child: CardEditionScope.of(context).isAbstract
-              ? SvgPicture.asset(
-                  AppAssets.foolCard,
-                  fit: BoxFit.contain,
-                  excludeFromSemantics: true,
-                )
-              : const DisplayCardArt(card: DisplayCard.fool),
-        ),
+      return SvgPicture.asset(
+        AppAssets.foolBoard,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
       );
     }
     return Center(
@@ -1139,6 +1152,7 @@ class _CardBurst extends CustomPainter {
         ..strokeWidth = pitch * .045
         ..color = ink.withValues(alpha: .92 * fade);
       canvas.drawCircle(from, pitch * (.18 + .40 * t), brush);
+      if (action.kind == ElementMove.renew) return;
       for (final cell in resolution.targets) {
         final target = center(cell), delta = target - from;
         final tip = from + delta * travel;

@@ -45,7 +45,7 @@
   "elementSaltSoftenCardHint": "Toca el Dos para ablandar otra vez el grano de abajo.",
   "elementSaltEncloseHint": "Une las cuatro esquinas de sal. El cuadrado elimina el grano fresco de dentro.",
   "elementSaltDiamondHint": "Une las cuatro puntas de sal. Cada grano del tablero recibe un golpe.",
-  "elementRenew": "Toca al Loco para devolver cada elemento a su estado inicial. Toda la sal vuelve a estar fresca.",
+  "elementRenew": "Toca el gorro del Loco en el tablero. Todos los granos de sal vuelven a estar frescos en su sitio.",
   "helpRankedTraceBody": "Traza por 2 o más cartas del mismo palo. Reúne sus símbolos para saltar y apuntar. Suelta lejos de un objetivo para retirar las cartas del trazo.",
   "guideAdjacentRankUp": "Toca la primera carta y luego su vecina para formar {piece}.",
   "helpRankUpBody": "Toca una carta y después una vecina del mismo palo. La segunda recibe hasta {limit} símbolos. Los símbolos sobrantes quedan en la primera.",

@@ -276,13 +276,58 @@ Future<void> replayElementChapter(
             puzzle.id == '016' &&
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
-        if (animateDrop || animateTap || animateShape || animateSalt) {
+        final renew = stroke.kind == ElementMove.renew;
+        final animateRenew = renew && edition != CardEdition.abstractDeck;
+        if (animateDrop ||
+            animateTap ||
+            animateShape ||
+            animateSalt ||
+            animateRenew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
         }
         await drag.up();
-        if (animateSalt) {
+        if (animateRenew) {
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 180));
+          expect(find.byKey(const Key('fool-reset-burst')), findsOneWidget);
+          final source = tester.widget<FadeTransition>(
+            find.byKey(Key('evaporate-${puzzle.size.cellLabel(cells.first)}')),
+          );
+          expect(source.opacity.value, inExclusiveRange(0, 1));
+          for (final cell in stroke.cells) {
+            final vapour = find.byKey(
+              Key('salt-vapour-${puzzle.size.cellLabel(cell)}'),
+            );
+            expect(
+              vapour,
+              deal.board[cell].hits > 1 ? findsOneWidget : findsNothing,
+            );
+          }
+          await tester.pump(const Duration(milliseconds: 250));
+          for (final cell in stroke.cells.where(
+            (i) => deal.board[i].hits == 3,
+          )) {
+            final oldForm = find.byKey(
+              Key('evaporate-${puzzle.size.cellLabel(cell)}'),
+            );
+            expect(
+              tester
+                  .widget<ElementGlyph>(
+                    find.descendant(
+                      of: oldForm,
+                      matching: find.byType(ElementGlyph),
+                    ),
+                  )
+                  .tile,
+              ElementTile.semi,
+            );
+          }
+          await tester.pumpAndSettle();
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+        } else if (animateSalt) {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 180));
           for (final cell in stroke.cells.where((i) => deal.board[i].grain)) {
@@ -464,9 +509,11 @@ Future<void> replayElementChapter(
         findsOneWidget,
       );
     }
-    final deal = await replay(
-      {'012', '018'}.contains(puzzle.id) ? 'alternate' : 'clear',
-    );
+    final deal = await replay(switch (puzzle.id) {
+      '012' || '018' => 'alternate',
+      '021' || '024' => 'withFool',
+      _ => 'clear',
+    });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
     if (puzzle.awardsFool) {

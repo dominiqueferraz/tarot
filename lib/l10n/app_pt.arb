@@ -45,7 +45,7 @@
   "elementSaltSoftenCardHint": "Toque no Dois para amolecer de novo o grão logo abaixo.",
   "elementSaltEncloseHint": "Ligue os quatro cantos de sal. O quadrado remove o grão fresco lá dentro.",
   "elementSaltDiamondHint": "Ligue as quatro pontas de sal. Cada grão do tabuleiro recebe um golpe.",
-  "elementRenew": "Toque no Louco para devolver cada elemento ao estado inicial. Todo o sal volta a ficar fresco.",
+  "elementRenew": "Toque no gorro do Louco no tabuleiro. Todos os grãos de sal voltam a ficar frescos onde estão.",
   "helpRankedTraceBody": "Trace por 2 ou mais cartas do mesmo naipe. Junte seus símbolos para saltar e mirar. Solte longe de um alvo para retirar as cartas do traço.",
   "guideAdjacentRankUp": "Toque na primeira carta, depois na vizinha para formar {piece}.",
   "helpRankUpBody": "Toque em uma carta, depois em uma vizinha do mesmo naipe. A segunda recebe até {limit} símbolos. Os símbolos que sobrarem ficam na primeira.",

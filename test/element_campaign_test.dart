@@ -939,6 +939,10 @@ void main() {
         .map((e) => e.$1)
         .toList();
     expect(d.board.any((t) => t == ElementTile.semi), isTrue);
+    final reset = d.inspect(d.lesson!)!.resolutions.single;
+    expect(reset.origin, d.lesson!.single);
+    expect(reset.targets, positions.toSet());
+    expect(reset.disappearing, {reset.origin!});
     expect(d.play(d.lesson!), isTrue);
     for (final cell in positions) {
       expect(d.board[cell], ElementTile.salt);
