@@ -1,6 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart' show SwitchListTile;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
@@ -11,8 +12,68 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
+import 'app_test.dart' show openPhase;
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
+
+Future<void> checkFastMode(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final art = loadedArt ?? await Artwork.load();
+  final s = lookupAppLocalizations(const Locale('en'));
+  var saved = false;
+  for (final enabled in [true, false]) {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        key: ValueKey(enabled),
+        catalog: catalog,
+        artwork: art,
+        initialCardEdition: CardEdition.scenic,
+        initialLanguage: 'en',
+        unlockedPuzzle: '016',
+        initialFastMode: saved,
+        saveFastMode: (value) async => saved = value,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(s.settings));
+    await tester.pumpAndSettle();
+    final toggle = find.widgetWithText(SwitchListTile, s.fastMode);
+    expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(toggle).value, enabled);
+    expect(saved, enabled);
+    await tester.tap(find.byTooltip(s.close));
+    await tester.pumpAndSettle();
+    await openPhase(tester, '016');
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / 8;
+    final c1 = board.topLeft + Offset(2.5 * pitch, .5 * pitch);
+    final trace = await tester.startGesture(c1);
+    await trace.moveTo(c1 + Offset(0, pitch));
+    await trace.up();
+    await tester.pump();
+    final vapour = find.byKey(const Key('salt-vapour-C1'));
+    expect(vapour, findsOneWidget);
+    if (tester.binding is AutomatedTestWidgetsFlutterBinding) {
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(vapour, enabled ? findsNothing : findsOneWidget);
+    }
+    await tester.pumpAndSettle();
+    final tile = find.byKey(const ValueKey((1, 0)));
+    expect(
+      tester.widget<TweenAnimationBuilder<double>>(tile).duration,
+      Duration(milliseconds: enabled ? 110 : 220),
+    );
+    expect(find.text(s.elementSaltAgeHint), findsOneWidget);
+  }
+}
 
 Future<void> replayElementChapter(
   WidgetTester tester,

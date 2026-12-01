@@ -53,6 +53,21 @@ abstract final class CampaignStyle {
   static const phaseNumberSize = 34.0;
 }
 
+class GameMotion extends InheritedWidget {
+  const GameMotion({required this.fast, required super.child, super.key});
+
+  final bool fast;
+
+  static bool isFast(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GameMotion>()?.fast ?? false;
+
+  static Duration durationOf(BuildContext context, Duration normal) =>
+      isFast(context) ? normal ~/ 2 : normal;
+
+  @override
+  bool updateShouldNotify(GameMotion oldWidget) => fast != oldWidget.fast;
+}
+
 abstract final class BoardMotion {
   static const fall = Duration(milliseconds: 530);
   static const caneFall = Duration(milliseconds: 900);

@@ -92,6 +92,8 @@
   "westPan": "Plato oeste",
   "eastPan": "Plato este",
   "play": "Jugar",
+  "fastMode": "Modo rápido",
+  "fastModeDescription": "Reproduce las animaciones del juego al doble de velocidad.",
   "cardTheme": "Tema de las cartas",
   "chooseCardTheme": "Elige tu baraja",
   "scenicCards": "Escénica",

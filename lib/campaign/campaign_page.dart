@@ -143,7 +143,10 @@ class _CampaignPageState extends State<CampaignPage> with RouteAware {
         } else {
           await _scroll.animateTo(
             offset,
-            duration: const Duration(milliseconds: 380),
+            duration: GameMotion.durationOf(
+              context,
+              const Duration(milliseconds: 380),
+            ),
             curve: Curves.easeOutCubic,
           );
         }

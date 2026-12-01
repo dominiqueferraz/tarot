@@ -64,6 +64,10 @@ void main() {
     debugPrint('Board screenshot ${output.path}');
   }
 
+  testWidgets(
+    'Fast Mode saves the setting and speeds up a Salt trace',
+    checkFastMode,
+  );
   if (capture) {
     testWidgets('captures the original illustrated levels for comparison', (
       tester,

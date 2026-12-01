@@ -100,6 +100,8 @@
   "westPan": "West pan",
   "eastPan": "East pan",
   "play": "Play",
+  "fastMode": "Fast Mode",
+  "fastModeDescription": "Play game animations at 2× speed.",
   "cardTheme": "Card theme",
   "chooseCardTheme": "Choose your deck",
   "scenicCards": "Scenic",

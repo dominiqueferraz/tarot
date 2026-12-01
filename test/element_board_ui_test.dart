@@ -17,6 +17,10 @@ void main() {
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
   });
+  testWidgets(
+    'Fast Mode saves the setting and speeds up a Salt trace',
+    (tester) => checkFastMode(tester, loadedArt: art, loadedCatalog: catalog),
+  );
   testWidgets('plays the element chapter at Android phone dimensions', (
     tester,
   ) async {

@@ -179,6 +179,8 @@ The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed
 
 ## Home, path and album
 
+**Fast Mode.** Settings offers a persistent switch that plays game animations at twice their usual speed across all card themes. It starts off. The device’s reduced-motion setting takes precedence.
+
 **Card theme.** Before the first Home visit, offer Scenic, Minimal, and Abstract on a plain surface. Show the same card at the same size from each deck. Both illustrated themes use their complete 78-card deck with the illustrated interface. Abstract uses the original printed presentation and 22 Major Arcana. Let players change the theme in Settings. Progress, lives and earned trumps belong to the same player across all three themes.
 
 **Home and Path.** Center the illustrated title in the open sky and place Play on the foreground trail. The map uses edge-to-edge artwork and a fixed trail that scrolls with its stops. Group Home and How to Play at the leading edge of the header and center the lives readout beneath them. The title panel matches the height of the controls and fills the remaining width. The trail fades beneath the fixed header as the map scrolls. The visible trail curves into the center of the illustrated title plaque at the head of the route. Give each illustrated puzzle its own setting. Its launch preview uses the same background and live foreground as the board. Use one painted Fool sprite on Home, the map, the illustrated launch previews, and the illustrated boards.

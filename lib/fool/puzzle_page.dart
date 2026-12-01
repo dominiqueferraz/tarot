@@ -99,14 +99,13 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         ..addStatusListener((status) {
           if (status == AnimationStatus.completed) _settled();
         });
-  late final _sceneMotion =
-      AnimationController(vsync: this, duration: BoardMotion.scene)
-        ..addStatusListener((status) {
-          if (status == AnimationStatus.completed) {
-            setState(() {});
-            _presentReward();
-          }
-        });
+  late final _sceneMotion = AnimationController(vsync: this)
+    ..addStatusListener((status) {
+      if (status == AnimationStatus.completed) {
+        setState(() {});
+        _presentReward();
+      }
+    });
 
   @override
   void initState() {
@@ -263,8 +262,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       }
     }
     if (clue != null && !_reducedMotion) {
-      _guideMotion.duration = Duration(
-        milliseconds: (_guideCycle(clue) * 2000).round(),
+      _guideMotion.duration = GameMotion.durationOf(
+        context,
+        Duration(milliseconds: (_guideCycle(clue) * 2000).round()),
       );
       _guideMotion.forward(from: 0);
     }
@@ -283,6 +283,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _turn = null;
       _animateGuide(_currentGuide);
       if (_deal.won && _animatesClear && !_reducedMotion) {
+        _sceneMotion.duration = GameMotion.durationOf(
+          context,
+          BoardMotion.scene,
+        );
         _sceneMotion.forward(from: 0);
       }
     });
@@ -378,12 +382,15 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
       setState(() => _rejected = true);
-      _rejectTimer = Timer(BoardMotion.rejected, () {
-        setState(() {
-          _clearGesture();
-          if (_deal.guide != null) _animateGuide(_deal.demonstration);
-        });
-      });
+      _rejectTimer = Timer(
+        GameMotion.durationOf(context, BoardMotion.rejected),
+        () {
+          setState(() {
+            _clearGesture();
+            if (_deal.guide != null) _animateGuide(_deal.demonstration);
+          });
+        },
+      );
     } else {
       setState(() {
         _clearGesture();
@@ -402,9 +409,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         if (_reducedMotion) {
           _settled();
         } else {
-          _fallMotion.duration = turn.stroke.hasCaneMotion
-              ? BoardMotion.caneFall
-              : BoardMotion.fall;
+          _fallMotion.duration = GameMotion.durationOf(
+            context,
+            turn.stroke.hasCaneMotion ? BoardMotion.caneFall : BoardMotion.fall,
+          );
           _fallMotion.forward(from: 0);
         }
       }

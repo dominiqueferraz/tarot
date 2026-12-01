@@ -26,6 +26,7 @@ const _legacyProgressKey = 'unlockedPuzzle';
 const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
 const _livesKey = 'lives';
+const _fastModeKey = 'fastMode';
 const _cardEditionKey = 'cardEdition';
 const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
@@ -34,6 +35,7 @@ Future<void> main() async {
   final preferences = SharedPreferencesAsync();
   String? savedLanguage;
   CardEdition? savedEdition;
+  var fastMode = false;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
   List<String>? savedHelp;
@@ -101,10 +103,17 @@ Future<void> main() async {
   } on PlatformException catch (error) {
     debugPrint('Could not read the card theme: ${error.code}');
   }
+  try {
+    fastMode = await preferences.getBool(_fastModeKey) ?? false;
+  } on PlatformException catch (error) {
+    debugPrint('Could not read Fast Mode: ${error.code}');
+  }
   final artwork = await Artwork.load();
   runApp(
     TarotSquaredApp(
       initialLanguage: savedLanguage,
+      initialFastMode: fastMode,
+      saveFastMode: (enabled) => preferences.setBool(_fastModeKey, enabled),
       initialCardEdition: savedEdition,
       saveCardEdition: (edition) =>
           preferences.setString(_cardEditionKey, edition.id),
@@ -161,6 +170,8 @@ String? migrateFoolProgress(
 class TarotSquaredApp extends StatefulWidget {
   const TarotSquaredApp({
     this.initialLanguage,
+    this.initialFastMode = false,
+    this.saveFastMode,
     this.saveLanguage,
     this.initialCardEdition,
     this.saveCardEdition,
@@ -179,6 +190,8 @@ class TarotSquaredApp extends StatefulWidget {
   });
 
   final String? initialLanguage;
+  final bool initialFastMode;
+  final Future<void> Function(bool)? saveFastMode;
   final Future<void> Function(String)? saveLanguage;
   final CardEdition? initialCardEdition;
   final Future<void> Function(CardEdition)? saveCardEdition;
@@ -200,6 +213,8 @@ class TarotSquaredApp extends StatefulWidget {
 
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
+  late bool _fastMode = widget.initialFastMode;
+  Future<void> _pendingFastModeSave = Future.value();
   final _routes = RouteObserver<PageRoute<dynamic>>();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(false) : null;
   late CardEdition? _cardEdition = widget.initialCardEdition;
@@ -251,6 +266,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     } on PlatformException catch (error) {
       debugPrint('Could not save the app language: ${error.code}');
     }
+  }
+
+  void _setFastMode(bool enabled) {
+    if (_fastMode == enabled) return;
+    setState(() => _fastMode = enabled);
+    _pendingFastModeSave = _pendingFastModeSave.then((_) async {
+      try {
+        await widget.saveFastMode?.call(enabled);
+      } on PlatformException catch (error) {
+        debugPrint('Could not save Fast Mode: ${error.code}');
+      }
+    });
   }
 
   void _selectCardEdition(CardEdition edition) {
@@ -334,13 +361,14 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       builder: (context, child) => _PortraitViewport(
         child: CardEditionScope(
           edition: _cardEdition ?? CardEdition.scenic,
-          child: child!,
+          child: GameMotion(fast: _fastMode, child: child!),
         ),
       ),
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
           : _HomePage(
               routes: _routes,
+              onFastModeChanged: _setFastMode,
               onLanguageSelected: _selectLanguage,
               onCardEditionSelected: _selectCardEdition,
               onResetLevels: _resetLevels,
@@ -407,6 +435,7 @@ class _HomePage extends StatelessWidget {
     required this.routes,
     required this.onLanguageSelected,
     required this.onCardEditionSelected,
+    required this.onFastModeChanged,
     required this.onResetLevels,
     required this.playLockedLevels,
     required this.onPlay,
@@ -415,6 +444,7 @@ class _HomePage extends StatelessWidget {
   final RouteObserver<PageRoute<dynamic>> routes;
   final Future<void> Function(Locale) onLanguageSelected;
   final ValueChanged<CardEdition> onCardEditionSelected;
+  final ValueChanged<bool> onFastModeChanged;
   final Future<bool> Function() onResetLevels;
   final ValueNotifier<bool>? playLockedLevels;
   final void Function(BuildContext) onPlay;
@@ -428,6 +458,7 @@ class _HomePage extends StatelessWidget {
       builder: (context) => _SettingsSheet(
         onResetLevels: onResetLevels,
         onCardEditionSelected: onCardEditionSelected,
+        onFastModeChanged: onFastModeChanged,
         playLockedLevels: playLockedLevels,
       ),
     );
@@ -606,11 +637,13 @@ class _SettingsSheet extends StatelessWidget {
   const _SettingsSheet({
     required this.onResetLevels,
     required this.onCardEditionSelected,
+    required this.onFastModeChanged,
     required this.playLockedLevels,
   });
 
   final Future<bool> Function() onResetLevels;
   final ValueChanged<CardEdition> onCardEditionSelected;
+  final ValueChanged<bool> onFastModeChanged;
   final ValueNotifier<bool>? playLockedLevels;
 
   static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
@@ -707,6 +740,15 @@ class _SettingsSheet extends StatelessWidget {
           subtitle: Text(edition.label(strings), style: labelType),
           trailing: const Icon(Icons.chevron_right_rounded),
           onTap: () => _chooseEdition(context, edition),
+        ),
+        const Divider(height: 1, color: rule),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          secondary: const Icon(Icons.fast_forward_rounded),
+          title: Text(strings.fastMode, style: boardValueType(18)),
+          subtitle: Text(strings.fastModeDescription, style: labelType),
+          value: GameMotion.isFast(context),
+          onChanged: onFastModeChanged,
         ),
         const Divider(height: 1, color: rule),
         const SizedBox(height: 12),

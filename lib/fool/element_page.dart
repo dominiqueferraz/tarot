@@ -315,7 +315,10 @@ class _ElementPageState extends State<ElementPage>
           pointer = null;
         });
         try {
-          evaporation.duration = Duration(milliseconds: elapsed);
+          evaporation.duration = GameMotion.durationOf(
+            context,
+            Duration(milliseconds: elapsed),
+          );
           await evaporation.forward(from: 0).orCancel;
         } on TickerCanceled {
           return;
@@ -332,9 +335,10 @@ class _ElementPageState extends State<ElementPage>
     });
     if (settling) {
       try {
-        evaporation.duration = deal.formedAt == null
-            ? normalFall
-            : formationFall;
+        evaporation.duration = GameMotion.durationOf(
+          context,
+          deal.formedAt == null ? normalFall : formationFall,
+        );
         await evaporation.forward(from: 0).orCancel;
       } on TickerCanceled {
         return;
@@ -932,9 +936,12 @@ class _ElementPageState extends State<ElementPage>
                                 duration:
                                     MediaQuery.disableAnimationsOf(context)
                                     ? Duration.zero
-                                    : (deal.formedAt == i
-                                          ? formationFall
-                                          : normalFall),
+                                    : GameMotion.durationOf(
+                                        context,
+                                        deal.formedAt == i
+                                            ? formationFall
+                                            : normalFall,
+                                      ),
                                 curve: deal.formedAt == i
                                     ? Curves.linear
                                     : Curves.easeOut,

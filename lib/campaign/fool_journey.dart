@@ -81,7 +81,10 @@ Future<void> showFoolJourney(
                   illustration: TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
                     duration: acquiring && !reducedMotion && earned.isNotEmpty
-                        ? const Duration(milliseconds: 1850)
+                        ? GameMotion.durationOf(
+                            context,
+                            const Duration(milliseconds: 1850),
+                          )
                         : Duration.zero,
                     child: artwork.isMinimalist
                         ? SvgPicture.asset(
@@ -147,7 +150,10 @@ Future<void> showFoolJourney(
                   tween: Tween(begin: 0, end: 1),
                   duration: reducedMotion || earned.isEmpty
                       ? Duration.zero
-                      : const Duration(milliseconds: 1050),
+                      : GameMotion.durationOf(
+                          context,
+                          const Duration(milliseconds: 1050),
+                        ),
                   builder: (context, progress, child) => FittedBox(
                     fit: BoxFit.cover,
                     child: SizedBox.fromSize(
