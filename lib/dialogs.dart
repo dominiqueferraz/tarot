@@ -16,9 +16,10 @@ class PaperDialog extends StatelessWidget {
     this.illustratedHeader,
     this.closeEnabled = true,
     this.pinHeader = false,
+    this.scrollContent = true,
     this.bodyHeight,
     super.key,
-  });
+  }) : assert(scrollContent || pinHeader);
 
   final String title;
   final Widget? titleContent;
@@ -27,6 +28,7 @@ class PaperDialog extends StatelessWidget {
   final Widget Function(Widget controls)? illustratedHeader;
   final bool closeEnabled;
   final bool pinHeader;
+  final bool scrollContent;
   final double? bodyHeight;
   final Widget content;
   final List<Widget> actions;
@@ -63,6 +65,7 @@ class PaperDialog extends StatelessWidget {
       insetPadding: const EdgeInsets.all(14),
       child: DialogPanel(
         pinHeader: pinHeader,
+        scrollContent: scrollContent,
         bodyHeight: bodyHeight,
         header: extra == null
             ? heading
@@ -146,14 +149,16 @@ class DialogPanel extends StatelessWidget {
     required this.content,
     required this.actions,
     this.pinHeader = false,
+    this.scrollContent = true,
     this.bodyHeight,
     super.key,
-  });
+  }) : assert(scrollContent || pinHeader);
 
   final Widget? header;
   final Widget content;
   final List<Widget> actions;
   final bool pinHeader;
+  final bool scrollContent;
   final double? bodyHeight;
 
   @override
@@ -193,15 +198,20 @@ class DialogPanel extends StatelessWidget {
                           Flexible(
                             child: SizedBox(
                               height: bodyHeight,
-                              child: SingleChildScrollView(
-                                child: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  spacing: 13,
-                                  children: [if (!pinHeader) ?header, content],
-                                ),
-                              ),
+                              child: !scrollContent
+                                  ? content
+                                  : SingleChildScrollView(
+                                      child: Column(
+                                        mainAxisSize: MainAxisSize.min,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.stretch,
+                                        spacing: 13,
+                                        children: [
+                                          if (!pinHeader) ?header,
+                                          content,
+                                        ],
+                                      ),
+                                    ),
                             ),
                           ),
                           if (actions.length == 1)
@@ -248,7 +258,9 @@ class DialogPanel extends StatelessWidget {
                   Flexible(
                     child: SizedBox(
                       height: bodyHeight,
-                      child: SingleChildScrollView(child: _minimalistBody()),
+                      child: scrollContent
+                          ? SingleChildScrollView(child: _minimalistBody())
+                          : _minimalistBody(),
                     ),
                   ),
                 ],
@@ -267,7 +279,7 @@ class DialogPanel extends StatelessWidget {
     spacing: 12,
     children: [
       if (!pinHeader) ?header,
-      content,
+      if (scrollContent) content else Flexible(child: content),
       if (actions.length == 1)
         actions.single
       else if (actions.isNotEmpty)

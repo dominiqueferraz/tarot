@@ -179,7 +179,9 @@ The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed
 
 ## Home, path and album
 
-**Fast Mode.** Settings offers a persistent switch that plays game animations at twice their usual speed across all card themes. It starts off. The device’s reduced-motion setting takes precedence.
+**Settings.** The Game tab contains Fast Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Display tab contains card theme and language.
+
+**Fast Mode.** This persistent switch plays game animations at twice their usual speed across all card themes. It defaults to on in debug-options builds and off otherwise. The device’s reduced-motion setting takes precedence.
 
 **Card theme.** Before the first Home visit, offer Scenic, Minimal, and Abstract on a plain surface. Show the same card at the same size from each deck. Both illustrated themes use their complete 78-card deck with the illustrated interface. Abstract uses the original printed presentation and 22 Major Arcana. Let players change the theme in Settings. Progress, lives and earned trumps belong to the same player across all three themes.
 

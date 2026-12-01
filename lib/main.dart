@@ -35,7 +35,7 @@ Future<void> main() async {
   final preferences = SharedPreferencesAsync();
   String? savedLanguage;
   CardEdition? savedEdition;
-  var fastMode = false;
+  var fastMode = _debugOptionsEnabled;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
   List<String>? savedHelp;
@@ -104,7 +104,7 @@ Future<void> main() async {
     debugPrint('Could not read the card theme: ${error.code}');
   }
   try {
-    fastMode = await preferences.getBool(_fastModeKey) ?? false;
+    fastMode = await preferences.getBool(_fastModeKey) ?? _debugOptionsEnabled;
   } on PlatformException catch (error) {
     debugPrint('Could not read Fast Mode: ${error.code}');
   }
@@ -170,7 +170,7 @@ String? migrateFoolProgress(
 class TarotSquaredApp extends StatefulWidget {
   const TarotSquaredApp({
     this.initialLanguage,
-    this.initialFastMode = false,
+    this.initialFastMode = _debugOptionsEnabled,
     this.saveFastMode,
     this.saveLanguage,
     this.initialCardEdition,
@@ -216,7 +216,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
   final _routes = RouteObserver<PageRoute<dynamic>>();
-  final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(false) : null;
+  final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
@@ -450,12 +450,9 @@ class _HomePage extends StatelessWidget {
   final void Function(BuildContext) onPlay;
 
   Future<void> _showSettings(BuildContext context) async {
-    final chosen = await showModalBottomSheet<Locale>(
+    final chosen = await showDialog<Locale>(
       context: context,
-      useSafeArea: true,
-      isScrollControlled: !CardEditionScope.of(context).isAbstract,
-      backgroundColor: Colors.transparent,
-      builder: (context) => _SettingsSheet(
+      builder: (context) => _SettingsDialog(
         onResetLevels: onResetLevels,
         onCardEditionSelected: onCardEditionSelected,
         onFastModeChanged: onFastModeChanged,
@@ -633,8 +630,8 @@ class _HomePlay extends StatelessWidget {
   );
 }
 
-class _SettingsSheet extends StatelessWidget {
-  const _SettingsSheet({
+class _SettingsDialog extends StatelessWidget {
+  const _SettingsDialog({
     required this.onResetLevels,
     required this.onCardEditionSelected,
     required this.onFastModeChanged,
@@ -718,30 +715,9 @@ class _SettingsSheet extends StatelessWidget {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
     final edition = CardEditionScope.of(context);
-    final header = Row(
-      spacing: 8,
+    final game = ListView(
+      padding: EdgeInsets.zero,
       children: [
-        Expanded(
-          child: edition.isAbstract
-              ? Text(strings.settings, style: displayType(31))
-              : StoryPlaque(title: strings.settings, titleSize: 28),
-        ),
-        const DialogCloseButton(),
-      ],
-    );
-    final rows = Column(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        ListTile(
-          contentPadding: EdgeInsets.zero,
-          leading: const StoryCards(),
-          title: Text(strings.cardTheme, style: boardValueType(18)),
-          subtitle: Text(edition.label(strings), style: labelType),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => _chooseEdition(context, edition),
-        ),
-        const Divider(height: 1, color: rule),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           secondary: const Icon(Icons.fast_forward_rounded),
@@ -750,34 +726,6 @@ class _SettingsSheet extends StatelessWidget {
           value: GameMotion.isFast(context),
           onChanged: onFastModeChanged,
         ),
-        const Divider(height: 1, color: rule),
-        const SizedBox(height: 12),
-        Text(
-          strings.language,
-          style: edition.isAbstract ? labelType : boardValueType(18),
-        ),
-        const SizedBox(height: 8),
-        for (final entry in names.entries) ...[
-          const Divider(height: 1, color: rule),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(
-              entry.value,
-              style: edition.isAbstract
-                  ? null
-                  : labelType.copyWith(fontSize: 15),
-            ),
-            selected: entry.key == language,
-            trailing: Icon(
-              entry.key == language
-                  ? Icons.radio_button_checked
-                  : Icons.radio_button_unchecked,
-              color: entry.key == language ? rust : mutedInk,
-              size: 20,
-            ),
-            onTap: () => Navigator.of(context).pop(Locale(entry.key)),
-          ),
-        ],
         if (playLockedLevels case final setting?) ...[
           const Divider(height: 1, color: rule),
           ValueListenableBuilder(
@@ -809,33 +757,65 @@ class _SettingsSheet extends StatelessWidget {
         ),
       ],
     );
-    return SafeArea(
-      top: false,
-      child: edition.isAbstract
-          ? PaperSurface(
-              child: Material(
-                type: MaterialType.transparency,
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(24, 12, 24, 16),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 12,
-                    children: [header, rows],
-                  ),
-                ),
-              ),
-            )
-          : Padding(
-              padding: const EdgeInsets.fromLTRB(10, 4, 10, 8),
-              child: Center(
-                heightFactor: 1,
-                child: DialogPanel(
-                  header: header,
-                  content: rows,
-                  actions: const [],
-                ),
-              ),
+    final display = ListView(
+      padding: EdgeInsets.zero,
+      children: [
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const StoryCards(),
+          title: Text(strings.cardTheme, style: boardValueType(18)),
+          subtitle: Text(edition.label(strings), style: labelType),
+          trailing: const Icon(Icons.chevron_right_rounded),
+          onTap: () => _chooseEdition(context, edition),
+        ),
+        const Divider(height: 1, color: rule),
+        const SizedBox(height: 12),
+        Text(
+          strings.language,
+          style: edition.isAbstract ? labelType : boardValueType(18),
+        ),
+        const SizedBox(height: 8),
+        for (final entry in names.entries) ...[
+          const Divider(height: 1, color: rule),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(
+              entry.value,
+              style: edition.isAbstract
+                  ? null
+                  : labelType.copyWith(fontSize: 15),
             ),
+            selected: entry.key == language,
+            trailing: Icon(
+              entry.key == language
+                  ? Icons.radio_button_checked
+                  : Icons.radio_button_unchecked,
+              color: entry.key == language ? rust : mutedInk,
+              size: 20,
+            ),
+            onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+          ),
+        ],
+      ],
+    );
+    return DefaultTabController(
+      length: 2,
+      child: PaperDialog(
+        title: strings.settings,
+        pinHeader: true,
+        scrollContent: false,
+        bodyHeight: 288,
+        headerExtra: TabBar(
+          labelColor: ink,
+          unselectedLabelColor: mutedInk,
+          indicatorColor: rust,
+          tabs: [
+            Tab(text: strings.settingsGame),
+            Tab(text: strings.settingsDisplay),
+          ],
+        ),
+        content: TabBarView(children: [game, display]),
+      ),
     );
   }
 }

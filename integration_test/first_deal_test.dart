@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:material_ui/material_ui.dart' show SwitchListTile, TabBarView;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
@@ -589,50 +590,105 @@ void main() {
     );
   });
 
-  testWidgets('native onboarding persists the selected theme and language', (
-    tester,
-  ) async {
-    final preferences = SharedPreferencesAsync();
-    const languageKey = 'language';
-    const editionKey = 'cardEdition';
-    final oldLanguage = await preferences.getString(languageKey);
-    final oldEdition = await preferences.getString(editionKey);
-    addTearDown(() async {
-      if (oldLanguage == null) {
-        await preferences.remove(languageKey);
+  testWidgets(
+    'native Settings tabs apply build defaults and persist player choices',
+    (tester) async {
+      final preferences = SharedPreferencesAsync();
+      const languageKey = 'language';
+      const editionKey = 'cardEdition';
+      const fastModeKey = 'fastMode';
+      const debugOptions = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
+      final oldFastMode = await preferences.getBool(fastModeKey);
+      final oldLanguage = await preferences.getString(languageKey);
+      final oldEdition = await preferences.getString(editionKey);
+      addTearDown(() async {
+        if (oldFastMode == null) {
+          await preferences.remove(fastModeKey);
+        } else {
+          await preferences.setBool(fastModeKey, oldFastMode);
+        }
+        if (oldLanguage == null) {
+          await preferences.remove(languageKey);
+        } else {
+          await preferences.setString(languageKey, oldLanguage);
+        }
+        if (oldEdition == null) {
+          await preferences.remove(editionKey);
+        } else {
+          await preferences.setString(editionKey, oldEdition);
+        }
+      });
+      await preferences.setString(languageKey, 'en');
+      await preferences.setString(editionKey, '');
+      await preferences.remove(fastModeKey);
+      await app.main();
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('card-edition-page')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('card-edition-minimal')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(_english.continueFromTheme));
+      await tester.pumpAndSettle();
+      expect(await preferences.getString(editionKey), 'minimal');
+      await tester.tap(find.byTooltip(_english.settings));
+      await tester.pumpAndSettle();
+      final fastMode = find.widgetWithText(SwitchListTile, _english.fastMode);
+      final locked = find.widgetWithText(
+        SwitchListTile,
+        _english.playLockedLevels,
+      );
+      expect(tester.widget<SwitchListTile>(fastMode).value, debugOptions);
+      if (debugOptions) {
+        expect(tester.widget<SwitchListTile>(locked).value, isTrue);
       } else {
-        await preferences.setString(languageKey, oldLanguage);
+        expect(locked, findsNothing);
       }
-      if (oldEdition == null) {
-        await preferences.remove(editionKey);
-      } else {
-        await preferences.setString(editionKey, oldEdition);
+      await screenshot(tester, 'settings-game');
+      await tester.tap(fastMode);
+      await tester.pumpAndSettle();
+      if (debugOptions) {
+        await tester.tap(locked);
+        await tester.pumpAndSettle();
       }
-    });
-    await preferences.setString(languageKey, 'en');
-    await preferences.remove(editionKey);
-    await app.main();
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('card-edition-page')), findsOneWidget);
-    await tester.tap(find.byKey(const Key('card-edition-minimal')));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(_english.continueFromTheme));
-    await tester.pumpAndSettle();
-    expect(await preferences.getString(editionKey), 'minimal');
-    await tester.tap(find.byTooltip(_english.settings));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Português'));
-    await tester.pumpAndSettle();
-    expect(await preferences.getString(languageKey), 'pt');
-    await tester.pumpWidget(const SizedBox.shrink());
-    await app.main();
-    await tester.pumpAndSettle();
-    expect(find.text(_portuguese.play), findsOneWidget);
-  });
+      await tester.fling(find.byType(TabBarView), const Offset(-300, 0), 900);
+      await tester.pumpAndSettle();
+      await screenshot(tester, 'settings-display');
+      await tester.tap(find.text('Português'));
+      await tester.pumpAndSettle();
+      expect(await preferences.getString(languageKey), 'pt');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await app.main();
+      await tester.pumpAndSettle();
+      expect(find.text(_portuguese.play), findsOneWidget);
+      await tester.tap(find.byTooltip(_portuguese.settings));
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.widgetWithText(SwitchListTile, _portuguese.fastMode),
+            )
+            .value,
+        !debugOptions,
+      );
+      if (debugOptions) {
+        expect(
+          tester
+              .widget<SwitchListTile>(
+                find.widgetWithText(
+                  SwitchListTile,
+                  _portuguese.playLockedLevels,
+                ),
+              )
+              .value,
+          isTrue,
+        );
+      }
+    },
+  );
 }
 
-Future<PuzzleCatalog> _loadCatalog() async =>
-    PuzzleCatalog.parse(await rootBundle.loadString('assets/puzzles/fool.json'));
+Future<PuzzleCatalog> _loadCatalog() async => PuzzleCatalog.parse(
+  await rootBundle.loadString('assets/puzzles/fool.json'),
+);
 
 void _reduceMotion(WidgetTester tester) {
   tester.platformDispatcher.accessibilityFeaturesTestValue =

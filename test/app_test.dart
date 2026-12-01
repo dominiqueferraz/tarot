@@ -101,6 +101,19 @@ Future<void> dragStroke(
   if (settle) await tester.pumpAndSettle();
 }
 
+Future<void> useCampaignLocks(
+  WidgetTester tester,
+  AppLocalizations strings,
+) async {
+  if (!const bool.fromEnvironment('TAROT_DEBUG_OPTIONS')) return;
+  await tester.tap(find.byTooltip(strings.settings));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text(strings.playLockedLevels));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip(strings.close));
+  await tester.pumpAndSettle();
+}
+
 Future<void> openPhase(
   WidgetTester tester,
   String id, {
@@ -346,6 +359,8 @@ void main() {
       expect(find.text(english.appTitle), findsOneWidget);
       expect(saved, [CardEdition.minimal]);
       await tester.tap(find.byTooltip(english.settings));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(english.settingsDisplay));
       await tester.pumpAndSettle();
       expect(find.text(english.minimalCards), findsOneWidget);
       await tester.tap(find.text(english.cardTheme));
@@ -995,6 +1010,7 @@ void main() {
         initialLanguage: 'en',
       ),
     );
+    await useCampaignLocks(tester, english);
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
 
@@ -1446,14 +1462,19 @@ void main() {
       );
       await tester.tap(settings);
       await tester.pumpAndSettle();
-      if (!const bool.fromEnvironment('TAROT_DEBUG_OPTIONS')) {
+      const debugOptions = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
+      expect(
+        tester
+            .widget<SwitchListTile>(
+              find.widgetWithText(SwitchListTile, english.fastMode),
+            )
+            .value,
+        debugOptions,
+      );
+      if (!debugOptions) {
         expect(toggle, findsNothing);
         return;
       }
-      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
-      await tester.ensureVisible(toggle);
-      await tester.tap(toggle);
-      await tester.pumpAndSettle();
       expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
@@ -2281,19 +2302,6 @@ void main() {
           saveProgress: (progress, _) async => saves.add(progress),
         ),
       );
-      if (playLocked) {
-        await tester.tap(find.byTooltip(english.settings));
-        await tester.pumpAndSettle();
-        final toggle = find.widgetWithText(
-          SwitchListTile,
-          english.playLockedLevels,
-        );
-        await tester.ensureVisible(toggle);
-        await tester.tap(toggle);
-        await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip(english.close));
-        await tester.pumpAndSettle();
-      }
       await openPhase(tester, puzzle.id);
 
       final fool = find.bySemanticsLabel(
@@ -2310,7 +2318,12 @@ void main() {
       expect(tester.takeException(), isNull);
       expect(fool, findsOneWidget);
       expect(canes, findsNothing);
-      await tester.pump(const Duration(milliseconds: 400));
+      await tester.pump(
+        GameMotion.durationOf(
+          tester.element(grid),
+          const Duration(milliseconds: 400),
+        ),
+      );
       final launch = tableauOn(tester, grid);
       expect(launch.turn?.stroke.aimedCell, puzzle.size.parseCell('D3'));
       expect(launch.turn?.stroke.caneLaunches, hasLength(4));
@@ -2321,7 +2334,12 @@ void main() {
 
       await dragStroke(tester, routes[1], size: puzzle.size, settle: false);
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump(
+        GameMotion.durationOf(
+          tester.element(grid),
+          const Duration(milliseconds: 300),
+        ),
+      );
       final sweep = tableauOn(tester, grid);
       expect(sweep.turn?.stroke.caneSweeps, hasLength(2));
       expect(sweep.turnProgress, lessThan(BoardMotion.releaseFraction(true)));
@@ -2389,12 +2407,16 @@ void main() {
     expect(find.byType(DisplayCardFace), findsNothing);
     await tester.tap(find.byTooltip(english.settings));
     await tester.pumpAndSettle();
+    await tester.tap(find.text(english.settingsDisplay));
+    await tester.pumpAndSettle();
     expect(find.text(english.language), findsOneWidget);
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();
     expect(find.text(portuguese.play), findsOneWidget);
     expect(find.text(portuguese.appTitle), findsOneWidget);
     await tester.tap(find.byTooltip(portuguese.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(portuguese.settingsDisplay));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Español'));
     await tester.pumpAndSettle();
@@ -2483,7 +2505,9 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
-        of: find.byType(PaperDialog),
+        of: find.byWidgetPredicate(
+          (w) => w is PaperDialog && w.title == portuguese.resetLevelsTitle,
+        ),
         matching: find.byTooltip(portuguese.close),
       ),
     );
@@ -2501,6 +2525,7 @@ void main() {
 
     for (final relaunch in [false, true]) {
       if (relaunch) await launch();
+      await useCampaignLocks(tester, portuguese);
       await tester.tap(find.text(portuguese.play));
       await tester.pumpAndSettle();
       expect(

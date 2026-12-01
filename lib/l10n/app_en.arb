@@ -109,6 +109,8 @@
   "abstractCards": "Abstract",
   "continueFromTheme": "Continue",
   "useDeck": "Use this deck",
+  "settingsGame": "Game",
+  "settingsDisplay": "Display",
   "settings": "Settings",
   "language": "Language",
   "playLockedLevels": "Play locked levels",
