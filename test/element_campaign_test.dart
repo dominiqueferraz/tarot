@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -576,7 +577,7 @@ void main() {
       final tips = path.take(4).toList();
       expect(shape.cells.any((i) => !deal.size.coversDiamond(tips, i)), isTrue);
       expect(deal.play(path), isTrue);
-      expect(deal.board.where((t) => t.numbered), hasLength(2));
+      expect(deal.board, containsAll([ElementTile.sword3, ElementTile.coin2]));
       expect(deal.progress[suit], shape.cells.length);
     }
     final path = deal.lesson!, cascade = deal.inspect(path)!;
@@ -594,7 +595,7 @@ void main() {
     expect(deal.play(path), isTrue);
     expect(deal.lesson, isNull);
     expect(deal.moves, 3);
-    expect(deal.board.where((t) => t.numbered), isEmpty);
+    expect(cascade.resolutions, hasLength(3));
   });
 
   test('a rectangle queues edge and interior cards ahead of a card hit by its first blast', () {
@@ -681,13 +682,263 @@ void main() {
     expect(d.progress[ElementTile.salt], 1);
     expect(d.board.where((tile) => tile.numbered), isEmpty);
   });
+  test('each enclosure and each card footprint removes one Salt stage', () {
+    for (final form in [
+      ElementTile.salt,
+      ElementTile.semi,
+      ElementTile.crystal,
+    ]) {
+      for (final (route, card) in [
+        ('E3 G3 G5 E5 E3', null),
+        ('F3 G4 F5 E4 F3', null),
+        ('F3', ElementTile.coin2),
+        ('E3', ElementTile.wand3),
+        ('F2', ElementTile.sword4),
+      ]) {
+        final d = ElementDeal(catalog.puzzles[22]), at = d.size.parseCell;
+        while (d.lesson != null) {
+          expect(d.play(d.lesson!), isTrue);
+        }
+        final path = route.split(' ').map(at).toList();
+        for (var i = 0; i < d.board.length; i++) {
+          if (!d.puzzle.masked.contains(i)) d.board[i] = ElementTile.cup;
+        }
+        if (card != null) d.board[path.first] = card;
+        d.board[at('F4')] = form;
+        final before = d.progress[ElementTile.salt] ?? 0;
+        final shot = d.inspect(path)!;
+        expect(shot.resolutions.single.targets, contains(at('F4')));
+        expect(
+          shot.resolutions.single.disappearing.contains(at('F4')),
+          form.hits == 1,
+        );
+        expect(d.play(path), isTrue);
+        expect(
+          (d.progress[ElementTile.salt] ?? 0) - before,
+          form.hits == 1 ? 1 : 0,
+        );
+        if (form.hits > 1) {
+          final damaged = d.board.singleWhere(
+            (t) => t == ElementTile.chipped || t == ElementTile.fractured,
+          );
+          expect(damaged.hits, form.hits - 1);
+        }
+      }
+    }
+  });
+
+  test('Salt corners match across stages and hit each grain in reach once', () {
+    for (final (route, diamond) in [
+      ('B2 E2 E4 B4 B2', false),
+      ('D1 F3 D5 B3 D1', true),
+    ]) {
+      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+      d.board.fillRange(0, d.board.length, ElementTile.wand);
+      final path = route.split(' ').map(at).toList();
+      final edge = at(diamond ? 'E2' : 'C2'),
+          inside = at('D3'),
+          outside = at('G6');
+      for (final (i, tile) in [
+        ElementTile.crystal,
+        ElementTile.fractured,
+        ElementTile.semi,
+        ElementTile.salt,
+      ].indexed) {
+        d.board[path[i]] = tile;
+      }
+      d.board[edge] = ElementTile.chipped;
+      d.board[inside] = ElementTile.salt;
+      d.board[outside] = ElementTile.salt;
+      final action = d.inspect(path.reversed.toList())!;
+      expect(
+        action.kind,
+        diamond ? ElementMove.diamond : ElementMove.rectangle,
+      );
+      expect(
+        d.options().any(
+          (m) => m.kind == action.kind && m.cells.containsAll(path),
+        ),
+        isTrue,
+      );
+      expect(action.cells, containsAll({...path, edge, inside}));
+      expect(action.cells.contains(outside), diamond);
+      expect(action.cells.contains(at('C3')), !diamond);
+      final clears = {path[1], path[3], inside, if (diamond) outside};
+      expect(
+        action.resolutions.single.disappearing
+            .where((i) => d.board[i].grain)
+            .toSet(),
+        clears,
+      );
+      expect(d.gains(action), clears.length);
+      d.board[path[0]] = ElementTile.wand;
+      expect(d.inspect(path), isNull);
+      d.board[path[0]] = ElementTile.crystal;
+      expect(d.play(path), isTrue);
+      expect(d.progress[ElementTile.salt], clears.length);
+      expect(d.board.where((t) => t == ElementTile.chipped), hasLength(1));
+      expect(d.board.where((t) => t == ElementTile.fractured), hasLength(2));
+    }
+  });
+
+  test('Salt shapes respect water and only arm cards within their outline', () {
+    for (final route in ['C4 E4 E5 C5 C4', 'E1 G3 E5 C3 E1']) {
+      final d = ElementDeal(catalog.puzzles[15]);
+      final path = route.split(' ').map(d.size.parseCell).toList();
+      for (final cell in path) {
+        d.board[cell] = ElementTile.salt;
+      }
+      expect(d.inspect(path), isNull);
+    }
+    for (final route in ['B2 F2 F5 B5 B2', 'D1 F3 D5 B3 D1']) {
+      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+      d.board.fillRange(0, d.board.length, ElementTile.wand);
+      final path = route.split(' ').map(at).toList();
+      for (final cell in path) {
+        d.board[cell] = ElementTile.semi;
+      }
+      d.board[at('D3')] = ElementTile.cup3;
+      d.board[at('G6')] = ElementTile.coin2;
+      final shot = d.inspect(path)!;
+      expect(shot.resolutions, hasLength(2));
+      expect(shot.resolutions.first.targets, contains(at('D3')));
+      expect(shot.resolutions.first.targets, isNot(contains(at('G6'))));
+      final blast = shot.resolutions.last;
+      expect(blast.refillBefore!.board[blast.origin!], ElementTile.cup3);
+      expect(d.play(path), isTrue);
+    }
+  });
+
+  test('the Salt lesson follows one full crystal down to a scored grain', () {
+    final d = ElementDeal(catalog.puzzles[15]), at = d.size.parseCell;
+    for (final (turn, expected) in [
+      ElementTile.salt,
+      ElementTile.settling,
+      ElementTile.semi,
+      ElementTile.forming,
+      ElementTile.crystal,
+      ElementTile.chipped,
+      ElementTile.fractured,
+    ].indexed) {
+      expect(d.board[at('F4')], expected);
+      final stroke = d.inspect(d.lesson!)!;
+      expect(
+        stroke.kind,
+        [
+          ElementMove.trace,
+          ElementMove.trace,
+          ElementMove.trace,
+          ElementMove.tap,
+          ElementMove.trace,
+          ElementMove.tap,
+          ElementMove.rectangle,
+        ][turn],
+      );
+      final gain = d.gains(stroke);
+      final previous = d.progress[ElementTile.salt] ?? 0;
+      expect(d.play(stroke.path), isTrue);
+      expect((d.progress[ElementTile.salt] ?? 0) - previous, gain);
+      expect(gain, [2, 0, 0, 1, 0, 0, 2][turn]);
+    }
+    final diamond = d.inspect(d.lesson!)!;
+    expect(diamond.kind, ElementMove.diamond);
+    expect(diamond.cells, {
+      for (final (i, tile) in d.board.indexed)
+        if (tile.grain) i,
+    });
+    expect(d.gains(diamond), 5);
+    expect(d.play(diamond.path), isTrue);
+    expect(d.lesson, isNull);
+  });
+
+  test('Salt traces mix stages and cannot fill a blank or join a pip', () {
+    for (final puzzle in catalog.puzzles.skip(20)) {
+      final d = ElementDeal(puzzle), at = d.size.parseCell;
+      while (d.lesson != null) {
+        expect(d.play(d.lesson!), isTrue);
+      }
+      final path = ['A5', 'B5', 'C5'].map(at).toList();
+      d.board[path[0]] = ElementTile.salt;
+      d.board[path[1]] = ElementTile.semi;
+      d.board[path[2]] = ElementTile.crystal;
+      d.board[at('D5')] = ElementTile.blank;
+      d.board[at('A4')] = ElementTile.wand;
+      expect(d.inspect([path.first]), isNull);
+      expect(d.inspect([path.first, at('B4')]), isNull);
+      expect(d.inspect([...path, at('D5')]), isNull);
+      expect(d.inspect([at('A4'), path.first]), isNull);
+      expect(d.cardDestinations(path), isEmpty);
+      expect(
+        d.options().any((a) => a.path.join(',') == path.join(',')),
+        isTrue,
+      );
+      final previous = d.progress[ElementTile.salt] ?? 0;
+      expect(d.gains(d.inspect(path)!), 1);
+      expect(d.play(path.reversed.toList()), isTrue);
+      expect(d.progress[ElementTile.salt], previous + 1);
+      expect(d.board[path[1]], ElementTile.fractured);
+      expect(d.board[path[2]], ElementTile.chipped);
+    }
+  });
+
+  test('older openings deal their pre-crystallised Salt fresh', () {
+    final data = jsonDecode(
+      File('assets/puzzles/elements.json').readAsStringSync(),
+    );
+    final level = data['puzzles'][20];
+    level['board'][2] = 'W.CbcdCC';
+    level['board'][3] = 'SOeOfggW';
+    final d = ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles[20]);
+    expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
+  });
+
+  test('openings and drops use fresh Salt and unlocked suited cards', () {
+    for (final puzzle in catalog.puzzles) {
+      final d = ElementDeal(puzzle);
+      expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
+      expect(d.board.any((t) => t.numbered), d.level.maxRank > 0);
+      var droppedSalt = false, droppedCard = false;
+      void checkDrop(List<ElementTile> board, Map<int, int> falls) {
+        for (final entry in falls.entries) {
+          if (entry.value <= d.size.rowOf(entry.key)) continue;
+          final tile = board[entry.key];
+          if (tile.grain) {
+            droppedSalt = true;
+            expect(tile, ElementTile.salt);
+          }
+          if (tile.numbered) {
+            droppedCard = true;
+            expect(tile.rank, inInclusiveRange(2, d.level.maxRank));
+            expect(tile.cardSuit?.pip, isTrue);
+          }
+        }
+      }
+
+      for (final move in elementReplays[puzzle.id]!['clear']!.split(';')) {
+        final path = move.split(' ').map(d.size.parseCell).toList();
+        for (final stage in d.inspect(path)!.resolutions) {
+          if (stage.refillBefore case final refill?) {
+            checkDrop(refill.board, refill.falls);
+          }
+        }
+        expect(d.play(path), isTrue);
+        checkDrop(d.board, d.fallRows);
+      }
+      expect(droppedSalt, d.level.saltEvery > 0, reason: puzzle.id);
+      expect(droppedCard, d.level.maxRank > 0, reason: puzzle.id);
+    }
+  });
+
   test('Salt hardens in two steps and the Fool resets a whole board for the next move', () {
     final d = ElementDeal(catalog.puzzles[20]);
+    expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
+    expect(d.play(d.lesson!), isTrue);
+    expect(d.play(d.lesson!), isTrue);
     final positions = d.board.indexed
         .where((e) => e.$2.grain)
         .map((e) => e.$1)
         .toList();
-    expect(d.board.any((t) => t.hits == 3), isTrue);
+    expect(d.board.any((t) => t == ElementTile.semi), isTrue);
     expect(d.play(d.lesson!), isTrue);
     for (final cell in positions) {
       expect(d.board[cell], ElementTile.salt);

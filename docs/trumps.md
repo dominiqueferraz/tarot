@@ -6,7 +6,7 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 **New Beginnings.** Tap the Fool to spend him and return every alchemical element on the board to its base state. Each grain of Salt, including a full or partially damaged crystal, becomes fresh in its current cell and starts its ageing cycle again. It takes one hit to clear on the player's next move. Goal progress comes when the element clears.
 
-**Supply.** The Fool opens his teaching level beside hardened Salt and returns once in its refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
+**Supply.** The Fool opens his teaching level beside fresh Salt. Two guided pip traces let it harden before the guided reset. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 
 ## Designing a power
 

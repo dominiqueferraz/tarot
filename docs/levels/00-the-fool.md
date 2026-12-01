@@ -23,12 +23,12 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 013 · The Upper Basin | Reprise | Cups and Swords | Use the sweep on one bank to prepare a square on the other. |
 | 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
 | 015 · The Bank Path | Rest | Cups and Coins | Choose between two generous opening shapes, then finish the second suit after refill. |
-| 016 · The Drawbridge | Debut | Salt | Enclose fresh Salt. Compare the growing crystals with fresh arrivals. |
+| 016 · The Drawbridge | Debut | Salt | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. Trace the Salt diamond from G4 to G6 to hit the remaining grains on both banks. |
 | 017 · The Broken Road | Practice | Salt | Collect a fresh cluster now or prepare two hits on a hardening grain. |
 | 018 · Across the Channel | Combination | Salt | Trace into the blank at D1. When the card falls to D3, close the diamond from D2 to D6 to add its blast to the Salt clear. |
 | 019 · Lamp and Line | Reprise | Salt, Swords and Cups | Place a Two beside a grain or a Three between two, with scoring pips in the rest of its footprint. |
 | 020 · The Mooring | Rest | Salt | Catch waves of fresh grains together in roomy squares. |
-| 021 · The Landing Light | Debut | Salt | Tap the Fool with crystals on both banks. See them turn fresh together, then enclose a cluster in a square. Earn the Fool on the first clear. |
+| 021 · The Landing Light | Debut | Salt | Trace the Wands at F1–G1 and the Cups at G3–H3 to let Salt harden on both banks. Tap the Fool. See them turn fresh together, then enclose a cluster in a square. Earn the Fool on the first clear. |
 | 022 · Slack Water | Practice | Salt | Prepare a Three that can reach two grains. If the Fool arrives, choose when to turn hardened grains fresh before tapping the Three. |
 | 023 · The Landing Table | Rank increase | Salt | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Wands and Cups | Time the Fool’s reset to clear a Salt cluster while collecting Wands and Cups. Overlapping card hits offer another route through the canal. |
@@ -36,7 +36,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, blanks also drop and can receive a trace of matching pips. From 016, fresh Salt arrives in groups. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, the opening grains and incoming groups of Salt are fresh. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
 
 Each row follows two saved plays. The loss column names the counters still short at the move limit. The recovery columns identify a move that passed up a larger immediate gain and the next move that scored on the way to a win. The coordinates are for those board states. Squares and rectangles are identified by opposite corners and diamonds by opposite tips.
 
@@ -46,30 +46,30 @@ Each row follows two saved plays. The loss column names the counters still short
 | 002 | Swords | Coins trace D1–E1 | Rectangle A1–B5 |
 | 003 | Cups | Wands trace B5–B6 | Rectangle B1–D2 |
 | 004 | Wands | Coins trace C4–C5 | Square C1–F4 |
-| 005 | Coins | Swords trace F7–F8 | Rectangle B1–C7 |
-| 006 | Wands | Square E1–H4 | Wands trace H2–E3 |
-| 007 | Swords and Wands | Square F1–G2 | Rectangle D1–F2 |
-| 008 | Swords and Coins | Wands trace C4–C3 | Rectangle B2–D6 |
-| 009 | Cups and Coins | Rectangle F3–G8 | Rectangle B4–C7 |
-| 010 | Wands, Cups and Swords | 3 Cups into the blank at G6 | Square B4–F8 |
-| 011 | Cups and Wands | Coins trace C5–B4 | Diamond B5–B7 |
-| 012 | Swords | 3 Cups into the blank at C4 | Square B1–E4 |
-| 013 | Cups and Swords | Wands trace E2–E3 | Swords trace E4–F3 |
-| 014 | Wands, Swords and Cups | Coins trace F3–F2 | Rectangle B1–D4 |
-| 015 | Cups and Coins | Swords trace B4–A4 | Rectangle C3–F4 |
-| 016 | Salt | Rectangle E1–H5 | Rectangle A2–H5 |
-| 017 | Salt | 3 Swords into the blank at D1 | Square A2–D5 |
-| 018 | Salt | 3 Wands into the blank at B1 | Square A1–E5 |
-| 019 | Salt, Swords and Cups | Square A2–D5 | Rectangle A1–D6 |
-| 020 | Salt | Wands trace F4–E6 | Rectangle A1–F4 |
-| 021 | Salt | Fool at F3 | Diamond F3–F5 |
-| 022 | Salt | 3 Wands into the blank at E1 | Rectangle B1–D6 |
-| 023 | Salt | Square E2–H5 | Four of Coins at C3 |
-| 024 | Salt, Wands and Cups | Cups trace B6–B5 | Rectangle A1–F4 |
+| 005 | Coins | Wands trace A5–A6 | Rectangle B1–C7 |
+| 006 | Wands | Square E1–H4 | Wands trace F1–E3 |
+| 007 | Swords and Wands | Square B4–D6 | Rectangle D1–E5 |
+| 008 | Swords and Coins | Wands trace C4–C3 | Square B3–E6 |
+| 009 | Cups and Coins | Swords trace H8–G7 | Square C4–F7 |
+| 010 | Wands, Coins, Cups and Swords | 2 Wands into the blank at F7 | Square B4–F8 |
+| 011 | Cups and Wands | Coins trace A4–C4 | Rectangle B1–C4 |
+| 012 | Swords | Cups trace D1–C1 | Diamond D1–D5 |
+| 013 | Swords | Rectangle C1–F2 | Cups trace D1–C1 |
+| 014 | Wands | Rectangle A2–B4 | Rectangle A1–C2 |
+| 015 | Coins | Swords trace A2–A1 | Rectangle C3–F4 |
+| 016 | Salt | Salt trace E4–G5 | Salt trace H4–H5 |
+| 017 | Salt | Salt trace F2–F3 | Square A2–D5 |
+| 018 | Salt | Diamond D2–D6 | Salt rectangle B2–G4 |
+| 019 | Swords | Salt rectangle B1–C6 | Rectangle A2–D6 |
+| 020 | Salt | Diamond D2–D6 | Rectangle F1–H5 |
+| 021 | Salt | Rectangle D1–G5 | Rectangle D1–H4 |
+| 022 | Salt | Salt trace F3–G4 | Rectangle B1–F6 |
+| 023 | Salt | Salt rectangle B3–F5 | Rectangle E1–H5 |
+| 024 | Salt, Wands and Cups | Rectangle A1–B6 | Rectangle A2–H6 |
 
 ### Balance evidence
 
-Refilling between a shape and its first card changed which pips and grains later blasts could reach. The revised goals, move limits and star cutoffs use the resulting clears. In the separate verification runs, limited-scan play cleared 256 of 256 attempts on each opening board, 70.9–78.3% on Normal boards from 011, and 238 of 512 (46.5%) on Hard 024. The touch replay follows the optional square on 012 and the optional diamond on 018 to check card landings in free play.
+The budgets account for numbered-card drops, opening cards, Salt traces and Salt shapes. In the separate verification runs, limited-scan play cleared all 256 attempts on each opening board and 245 of 512 attempts on Hard 024. The touch replay checks optional shape-triggered card blasts on 012 and 018.
 
 The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. The first ten boards use onboarding budgets. From 011, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 

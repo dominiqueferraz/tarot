@@ -61,6 +61,11 @@ Future<void> replayElementChapter(
       ElementDeal(puzzle),
       find.byType(ElementGoals),
     );
+    if (puzzle.id == '016') {
+      for (final form in [s.elementFresh, s.elementHalf, s.elementCrystal]) {
+        expect(find.text(form), findsOneWidget);
+      }
+    }
     final play = find.widgetWithText(DialogAction, s.play);
     await tester.ensureVisible(play);
     await tester.tap(play);
@@ -207,6 +212,19 @@ Future<void> replayElementChapter(
           Key('card-arrow-${puzzle.size.cellLabel(cells.last)}'),
         );
         if (tutorialFill) expect(arrow, findsOneWidget);
+        if (puzzle.id == '016' && deal.lesson != null) {
+          final hints = [
+            s.elementSaltHint,
+            s.elementSaltAgeHint,
+            s.elementSaltHalfHint,
+            s.elementSaltClearCardHint,
+            s.elementSaltCrystalHint,
+            s.elementSaltSoftenCardHint,
+            s.elementSaltEncloseHint,
+            s.elementSaltDiamondHint,
+          ];
+          expect(find.text(hints[deal.moves]), findsOneWidget);
+        }
         final drag = await tester.startGesture(center(cells.first));
         for (final i in cells.skip(1)) {
           if (puzzle.id == '011' && deal.moves == 0 && i == cells[2]) {
@@ -254,13 +272,36 @@ Future<void> replayElementChapter(
         }
         final animateDrop =
             tutorialFill && deal.moves == 0 && edition == CardEdition.scenic;
-        if (animateDrop || animateTap || animateShape) {
+        final animateSalt =
+            puzzle.id == '016' &&
+            deal.lesson != null &&
+            stroke.cells.any((cell) => deal.board[cell].grain);
+        if (animateDrop || animateTap || animateShape || animateSalt) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
         }
         await drag.up();
-        if (animateTap || animateShape) {
+        if (animateSalt) {
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 180));
+          for (final cell in stroke.cells.where((i) => deal.board[i].grain)) {
+            final label = puzzle.size.cellLabel(cell);
+            expect(find.byKey(Key('salt-vapour-$label')), findsOneWidget);
+            final fades = find.descendant(
+              of: find.byKey(Key('salt-vapour-$label')),
+              matching: find.byType(FadeTransition),
+            );
+            expect(fades, findsNWidgets(deal.board[cell].hits == 1 ? 1 : 2));
+            final oldForm = tester.widget<FadeTransition>(
+              find.byKey(Key('evaporate-$label')),
+            );
+            expect(oldForm.opacity.value, inExclusiveRange(0, 1));
+          }
+          await tester.pumpAndSettle();
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+        } else if (animateTap || animateShape) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
             if (index > 0) {

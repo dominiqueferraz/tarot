@@ -74,15 +74,49 @@ void showElementHelp(BuildContext context, PuzzleDefinition puzzle) {
               s.elementDiamond,
               s.elementStrokeDirection,
             ],
-            if (level.saltEvery > 0) s.elementSaltRule,
+            if (level.saltEvery > 0) ...[
+              s.elementSaltRule,
+              s.elementSaltShapeRule,
+            ],
             if (puzzle.id.compareTo('021') >= 0) s.elementRenew,
             if (level.maxRank >= 4) s.elementFour,
           ])
             Text(rule),
+          if (level.saltEvery > 0) const SaltStages(),
         ],
       ),
     ),
   );
+}
+
+class SaltStages extends StatelessWidget {
+  const SaltStages({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final tile in [
+          ElementTile.salt,
+          ElementTile.semi,
+          ElementTile.crystal,
+        ])
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox.square(
+                  dimension: 36,
+                  child: CustomPaint(painter: _SaltGlyph(tile.hits)),
+                ),
+                Text(elementName(s, tile), textAlign: TextAlign.center),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
 }
 
 class ElementGoals extends StatelessWidget {
@@ -251,6 +285,7 @@ class _ElementPageState extends State<ElementPage>
           deal.followsLesson(action)) {
         _beats.clear();
         var elapsed = 0;
+        final hitDuration = action.kind == ElementMove.trace ? 320 : 460;
         for (var i = 0; i < action.resolutions.length; i++) {
           if (action.resolutions[i].refillBefore != null) {
             _beats.add((
@@ -265,9 +300,9 @@ class _ElementPageState extends State<ElementPage>
             wave: i,
             falling: false,
             start: elapsed,
-            end: elapsed + 460,
+            end: elapsed + hitDuration,
           ));
-          elapsed += 460;
+          elapsed += hitDuration;
         }
         _beatIndex = 0;
         setState(() {
@@ -465,12 +500,21 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
+    _ when widget.puzzle.id == '016' => [
+      s.elementSaltHint,
+      s.elementSaltAgeHint,
+      s.elementSaltHalfHint,
+      s.elementSaltClearCardHint,
+      s.elementSaltCrystalHint,
+      s.elementSaltSoftenCardHint,
+      s.elementSaltEncloseHint,
+      s.elementSaltDiamondHint,
+    ][deal.moves],
+    ElementMove.trace when widget.puzzle.id == '021' => s.elementSaltAgeHint,
     ElementMove.rectangle when widget.puzzle.id == '005' =>
       deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
     ElementMove.rectangle =>
-      widget.puzzle.id == '016'
-          ? s.elementSaltHint
-          : widget.puzzle.id == '002'
+      widget.puzzle.id == '002'
           ? s.elementWaterRule
           : widget.puzzle.id == '001' && deal.moves == 2
           ? s.elementLargeRectangle
@@ -689,6 +733,9 @@ class _ElementPageState extends State<ElementPage>
         ),
       );
     }
+    if (tile.grain && resolution.targets.contains(cell)) {
+      return _saltHit(cell, tile, phase);
+    }
     if (!resolution.disappearing.contains(cell)) return glyph;
     final card = tile.numbered;
     final dissolve = phase.drive(
@@ -716,6 +763,29 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  Widget _saltHit(int cell, ElementTile tile, Animation<double> phase) {
+    final dissolve = phase.drive(CurveTween(curve: const Interval(.18, .92)));
+    return CustomPaint(
+      key: ValueKey('salt-vapour-${deal.size.cellLabel(cell)}'),
+      foregroundPainter: _SaltVapour(dissolve, cell),
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          if (tile.hits > 1)
+            FadeTransition(
+              opacity: dissolve,
+              child: CustomPaint(painter: _SaltGlyph(tile.hits - 1)),
+            ),
+          FadeTransition(
+            key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
+            opacity: ReverseAnimation(dissolve),
+            child: ElementGlyph(tile, widget.artwork),
+          ),
+        ],
+      ),
+    );
+  }
+
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
     final tiles = currentRefill?.board ?? deal.board;
@@ -723,16 +793,6 @@ class _ElementPageState extends State<ElementPage>
     final guided = !resolving && path.isEmpty && deal.lesson != null
         ? deal.inspect(deal.lesson!)
         : null;
-    final stageCell =
-        path.isEmpty &&
-            widget.puzzle.id == '016' &&
-            (deal.moves == 2 || deal.moves == 4)
-        ? deal.board.indexWhere(
-            (tile) =>
-                tile ==
-                (deal.moves == 2 ? ElementTile.semi : ElementTile.crystal),
-          )
-        : -1;
     final preview = path.isEmpty ? null : deal.inspect(path);
     final displayed = guided ?? preview;
     final guidedSweep =
@@ -922,7 +982,8 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
-              if (firing case final action? when !_beat.falling)
+              if (firing case final action?
+                  when !_beat.falling && action.kind != ElementMove.trace)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -951,18 +1012,16 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
-              if (guided != null || stageCell >= 0)
+              if (guided != null)
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
                     placement: _hintPlacement(
-                      guided?.kind == ElementMove.tap
-                          ? [guided!.path.first, ...guided.cells]
-                          : guided?.path ?? [stageCell],
+                      guided.kind == ElementMove.tap
+                          ? [guided.path.first, ...guided.cells]
+                          : guided.path,
                     ),
-                    explanation: guided != null
-                        ? hint(s, guided)
-                        : elementName(s, deal.board[stageCell]),
+                    explanation: hint(s, guided),
                   ),
                 ),
             ],
@@ -1137,6 +1196,39 @@ class _CardBurst extends CustomPainter {
       old.pitch != pitch ||
       old.columns != columns ||
       old.progress != progress;
+}
+
+class _SaltVapour extends CustomPainter {
+  _SaltVapour(this.progress, this.cell) : super(repaint: progress);
+
+  final Animation<double> progress;
+  final int cell;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = progress.value;
+    if (t <= 0 || t >= 1) return;
+    final brush = Paint();
+    final side = size.shortestSide;
+    for (var i = 0; i < 8; i++) {
+      final lift = ((t - (i % 3) * .08) / .84).clamp(0.0, 1.0);
+      final opacity = math.sin(math.pi * lift);
+      final drift = math.sin(cell + i * 2.4 + lift * 2);
+      final point = Offset(
+        size.width / 2 + side * ((i - 3.5) * .068 + drift * lift * .12),
+        size.height / 2 + side * (.15 - lift * (.44 + (i % 3) * .08)),
+      );
+      final radius = side * (.022 + .02 * lift);
+      brush.color = const Color(0xFF82796B).withValues(alpha: .7 * opacity);
+      canvas.drawCircle(point, radius, brush);
+      brush.color = const Color(0xFFFFFAEB).withValues(alpha: opacity);
+      canvas.drawCircle(point, radius * .72, brush);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SaltVapour old) =>
+      old.progress != progress || old.cell != cell;
 }
 
 class _SaltGlyph extends CustomPainter {

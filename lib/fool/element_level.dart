@@ -49,6 +49,8 @@ enum ElementTile {
     forming => crystal,
     _ => this,
   };
+  bool tracesWith(ElementTile other) =>
+      grain ? other.grain : pip && this == other;
   bool get numbered => rank > 0;
   ElementTile filledCard(int rank) =>
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
@@ -60,7 +62,9 @@ enum ElementTile {
 
 class ElementLevel {
   ElementLevel(Map<String, Object?> data, this.size, List<ElementTile> tiles)
-    : opening = List.unmodifiable(tiles),
+    : opening = List.unmodifiable(
+        tiles.map((tile) => tile.grain ? ElementTile.salt : tile),
+      ),
       goals = Map.unmodifiable(
         (data['goals'] as Map<String, dynamic>).map(
           (key, value) => MapEntry(ElementTile.read(key), value as int),

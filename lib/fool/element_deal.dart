@@ -131,19 +131,22 @@ class ElementDeal {
   }
 
   bool _matching(ElementOutline o) {
-    final suit = board[o.path.first];
-    return suit.pip && o.path.take(4).every((i) => board[i] == suit);
+    final corner = board[o.path.first];
+    return o.path.take(4).every((i) => corner.tracesWith(board[i]));
   }
 
   ElementStroke _shape(ElementOutline o, List<int> path) {
-    final suit = board[o.path.first];
+    final corner = board[o.path.first];
     final cells = <int>{
       if (o.diamond)
         for (var i = 0; i < board.length; i++)
-          if (board[i] == suit) i,
+          if (corner.tracesWith(board[i])) i,
       if (!o.diamond)
         for (final i in o.area)
-          if (board[i].pip || board[i] == ElementTile.blank) i,
+          if (board[i].pip ||
+              board[i] == ElementTile.blank ||
+              (corner.grain && board[i].grain))
+            i,
       for (final i in o.inside)
         if (board[i].grain) i,
     };
@@ -180,23 +183,30 @@ class ElementDeal {
       }
       return null;
     }
-    if (!tile.pip || path.toSet().length != path.length) {
+    if ((!tile.pip && !tile.grain) || path.toSet().length != path.length) {
       return null;
     }
     final fillsCard = board[path.last] == ElementTile.blank;
     final pipCount = path.length - (fillsCard ? 1 : 0);
-    if (fillsCard && (pipCount < 2 || pipCount > level.maxRank)) return null;
+    if (fillsCard && (!tile.pip || pipCount < 2 || pipCount > level.maxRank)) {
+      return null;
+    }
     for (var i = 1; i < path.length; i++) {
-      if ((i < pipCount && board[path[i]] != tile) ||
+      if ((i < pipCount && !tile.tracesWith(board[path[i]])) ||
           !size.neighbours(path[i - 1]).contains(path[i])) {
         return null;
       }
     }
-    return ElementStroke._(
-      fillsCard ? ElementMove.make : ElementMove.trace,
-      path,
-      path.toSet(),
-    );
+    return fillsCard
+        ? ElementStroke._(ElementMove.make, path, path.toSet())
+        : _trace(path);
+  }
+
+  ElementStroke _trace(List<int> path) {
+    final cells = path.toSet();
+    return board[path.first].grain
+        ? _resolve(ElementMove.trace, path, cells, {})
+        : ElementStroke._(ElementMove.trace, path, cells);
   }
 
   Set<int> _cardTargets(int origin) {
@@ -309,7 +319,11 @@ class ElementDeal {
   }
 
   Iterable<int> cardDestinations(List<int> pips) sync* {
-    if (pips.length < 2 || pips.length > level.maxRank) return;
+    if (pips.length < 2 ||
+        !board[pips.first].pip ||
+        pips.length > level.maxRank) {
+      return;
+    }
     for (final i in size.neighbours(pips.last)) {
       if (board[i] == ElementTile.blank) yield i;
     }
@@ -348,7 +362,7 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (tile.numbered || tile == ElementTile.fool) yield inspect([i])!;
-      if (tile.pip) yield* _traces([i], traceDepth);
+      if (tile.pip || tile.grain) yield* _traces([i], traceDepth);
     }
   }
 
@@ -359,9 +373,9 @@ class ElementDeal {
     }
     if (path.length >= depth) return;
     for (final i in size.neighbours(path.last)) {
-      if (board[i] != board[path.first] || path.contains(i)) continue;
+      if (!board[path.first].tracesWith(board[i]) || path.contains(i)) continue;
       final next = [...path, i];
-      yield ElementStroke._(ElementMove.trace, next, next.toSet());
+      yield _trace(next);
       yield* _traces(next, depth);
     }
   }
@@ -372,27 +386,29 @@ class ElementDeal {
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
     if (arrivals == level.foolArrival) return ElementTile.fool;
-    if (level.saltEvery > 0) {
-      final lane = x % 4;
-      if (lane == 0 || lane == 3) {
-        if (columnDraw % 6 != 5) {
-          return ElementTile.values[(level.seed + x ~/ 4) % 4];
-        }
-      } else {
-        if (grains < (board.length - puzzle.masked.length) ~/ 3 &&
-            (columnDraw + x) % level.saltEvery < 2) {
-          return ElementTile.salt;
-        }
-        if (blanks < blankLimit && arrivals % 11 == 5) {
-          return ElementTile.blank;
-        }
+    final lane = x % 4;
+    final innerLane = lane == 1 || lane == 2;
+    if (level.saltEvery > 0 &&
+        innerLane &&
+        grains < (board.length - puzzle.masked.length) ~/ 3 &&
+        (columnDraw + x) % level.saltEvery < 2) {
+      return ElementTile.salt;
+    }
+    final suit = ElementTile.values[(_seed >> 16) % 4];
+    if (level.maxRank > 0) {
+      if (arrivals % 23 == 17) {
+        return suit.filledCard(2 + (_seed >> 20) % (level.maxRank - 1));
       }
-      return ElementTile.values[(_seed >> 16) % 4];
+      if ((level.saltEvery == 0 || innerLane) &&
+          blanks < blankLimit &&
+          arrivals % 11 == 5) {
+        return ElementTile.blank;
+      }
     }
-    if (level.maxRank > 0 && blanks < blankLimit && arrivals % 11 == 5) {
-      return ElementTile.blank;
+    if (level.saltEvery > 0 && !innerLane && columnDraw % 6 != 5) {
+      return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
-    return ElementTile.values[(_seed >> 16) % 4];
+    return suit;
   }
 
   bool play(List<int> path) {
