@@ -117,6 +117,7 @@
   "@@locale": "pt",
   "aboutDescription": "Ligue cartas do mesmo naipe e trace formas para resolver quebra-cabeças inspirados nos Arcanos Maiores.",
   "aboutVersion": "Versão {version}",
+  "licensesLoadFailed": "Não foi possível carregar as licenças.",
   "appTitle": "Tarot Squared",
   "foolChapter": "O Louco",
   "foolPrologueSubtitle": "Prólogo",

@@ -117,6 +117,7 @@
   "@@locale": "es",
   "aboutDescription": "Une cartas del mismo palo y traza figuras para resolver rompecabezas inspirados en los arcanos mayores.",
   "aboutVersion": "Versión {version}",
+  "licensesLoadFailed": "No se pudieron cargar las licencias.",
   "appTitle": "Tarot Squared",
   "foolChapter": "El Loco",
   "foolPrologueSubtitle": "Prólogo",

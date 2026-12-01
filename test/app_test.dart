@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
 
+import 'package:flutter/foundation.dart'
+    show LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -164,6 +166,16 @@ void main() {
   });
 
   setUpAll(() async {
+    LicenseRegistry.addLicense(
+      () => Stream.fromIterable(const [
+        LicenseEntryWithLineBreaks([
+          'tarot_license_test',
+        ], 'First license notice.'),
+        LicenseEntryWithLineBreaks([
+          'tarot_license_test',
+        ], 'Second license notice.'),
+      ]),
+    );
     artwork = await Artwork.load();
     catalogSource = await rootBundle.loadString('assets/puzzles/fool.json');
   });
@@ -395,6 +407,20 @@ void main() {
         findsOneWidget,
       );
       await tester.tap(find.text(material.viewLicensesButtonLabel));
+      await tester.pumpAndSettle();
+      expect(find.text(material.licensesPageTitle), findsOneWidget);
+      final package = find.text('tarot_license_test');
+      await tester.scrollUntilVisible(
+        package,
+        150,
+        scrollable: find.byType(Scrollable),
+      );
+      await tester.tap(package);
+      await tester.pumpAndSettle();
+      expect(find.text(material.licensesPackageDetailText(2)), findsOneWidget);
+      expect(find.text('First license notice.'), findsOneWidget);
+      expect(find.text('Second license notice.'), findsOneWidget);
+      await tester.tap(find.byTooltip(material.backButtonTooltip));
       await tester.pumpAndSettle();
       expect(find.text(material.licensesPageTitle), findsOneWidget);
       await tester.binding.handlePopRoute();

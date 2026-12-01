@@ -124,6 +124,7 @@
   "aboutDescription": "Connect cards of the same suit and trace shapes to solve puzzles inspired by the Major Arcana.",
   "aboutVersion": "Version {version}",
   "@aboutVersion": {"placeholders": {"version": {"type": "String"}}},
+  "licensesLoadFailed": "Couldn’t load the licenses.",
   "appTitle": "Tarot Squared",
   "foolChapter": "The Fool",
   "foolPrologueSubtitle": "Prologue",

@@ -14,6 +14,7 @@ import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'licenses_page.dart';
 import 'lives.dart';
 import 'visuals.dart';
 
@@ -588,10 +589,13 @@ class _SettingsDialog extends StatelessWidget {
           DialogAction(
             label: MaterialLocalizations.of(context).viewLicensesButtonLabel,
             kind: DialogActionKind.secondary,
-            onPressed: () => showLicensePage(
-              context: context,
-              applicationName: strings.appTitle,
-              applicationVersion: version,
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (context) => LicensesPage(
+                  applicationName: strings.appTitle,
+                  applicationVersion: version,
+                ),
+              ),
             ),
           ),
         ],
