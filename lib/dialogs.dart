@@ -144,6 +144,8 @@ class DialogPanel extends StatelessWidget {
     super.key,
   }) : assert(scrollContent || pinHeader);
 
+  static const sectionSpacing = 13.0;
+
   final Widget? header;
   final Widget content;
   final List<Widget> actions;
@@ -173,7 +175,7 @@ class DialogPanel extends StatelessWidget {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 13,
+              spacing: sectionSpacing,
               children: [
                 if (pinHeader) ?header,
                 Flexible(
@@ -185,7 +187,7 @@ class DialogPanel extends StatelessWidget {
                             child: Column(
                               mainAxisSize: MainAxisSize.min,
                               crossAxisAlignment: CrossAxisAlignment.stretch,
-                              spacing: 13,
+                              spacing: sectionSpacing,
                               children: [if (!pinHeader) ?header, content],
                             ),
                           ),

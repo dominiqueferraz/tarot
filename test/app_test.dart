@@ -2648,10 +2648,12 @@ void main() {
       testWidgets(
         'launch dialogs show only play information in ${edition.name} ($name)',
         (tester) async {
-          tester.view.physicalSize = const Size(360, 740);
+          tester.view.physicalSize = const Size(320, 740);
           tester.view.devicePixelRatio = 1;
           addTearDown(tester.view.resetPhysicalSize);
           addTearDown(tester.view.resetDevicePixelRatio);
+          final platform = tester.platformDispatcher;
+          addTearDown(platform.clearTextScaleFactorTestValue);
           final lives = LifePool();
           addTearDown(lives.dispose);
 
@@ -2685,6 +2687,17 @@ void main() {
                 index + 1,
                 label: '$name ${puzzle.id} ${locale.languageCode}',
               );
+              if (name == 'element' && index == 0) {
+                platform.textScaleFactorTestValue = 1.6;
+                await tester.pumpAndSettle();
+                BoardUiHarness.verifyLaunch(
+                  tester,
+                  puzzle,
+                  index + 1,
+                  label: '$name ${puzzle.id} ${locale.languageCode} large text',
+                );
+                platform.clearTextScaleFactorTestValue();
+              }
             }
           }
         },
@@ -3534,13 +3547,17 @@ void main() {
 
     now = firstRefill;
     await tester.pump(const Duration(minutes: 3));
-    expect(inPreview(paintedIcon(TrailArt.life)), findsNothing);
+    expect(inPreview(paintedIcon(TrailArt.life)), findsOneWidget);
+    expect(inPreview(paintedIcon(TrailArt.spentLife)), findsNWidgets(4));
     expect(inPreview(find.text(english.refillsIn('02:00'))), findsOneWidget);
     now = firstRefill.add(const Duration(minutes: 2));
     await tester.pump(const Duration(minutes: 2));
-    expect(inPreview(paintedIcon(TrailArt.life)), findsNothing);
+    expect(inPreview(paintedIcon(TrailArt.life)), findsNWidgets(2));
+    expect(inPreview(paintedIcon(TrailArt.spentLife)), findsNWidgets(3));
     expect(inPreview(find.text(english.refillsIn('00:01'))), findsOneWidget);
-    await tester.tap(inPreview(find.byType(LivesIndicator)));
+    final indicator = inPreview(find.byType(LivesIndicator));
+    await tester.ensureVisible(indicator);
+    await tester.tap(indicator);
     await tester.pumpAndSettle();
     final dialog = find.ancestor(
       of: find.text(english.lives),

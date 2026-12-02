@@ -1,8 +1,10 @@
 import 'package:material_ui/material_ui.dart'
     show MaterialLocalizations, Scaffold;
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
+import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
@@ -16,6 +18,7 @@ import 'package:tarot_squared/fool/puzzle_page.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/fool/target_counter.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 
 final class BoardUiHarness {
@@ -57,15 +60,50 @@ final class BoardUiHarness {
     final body = inside(find.text(objective));
     expect(objective.trim(), isNotEmpty, reason: label);
     expect(body.hitTestable(), findsOneWidget, reason: label);
-    final content = find.ancestor(of: body, matching: find.byType(Column));
-    expect(
-      tester.getSize(body).width,
-      tester.getSize(content.first).width,
-      reason: label,
-    );
+    final paragraph = tester.renderObject<RenderParagraph>(body);
+    expect(paragraph.maxLines, 1, reason: label);
+    expect(paragraph.didExceedMaxLines, isFalse, reason: label);
 
     final painting = inside(find.byType(PaintedPuzzleScene));
     expect(painting, findsOneWidget, reason: label);
+    final artBounds = tester.getRect(painting);
+    final phrase = inside(find.byKey(const Key('phase-story-goal')));
+    final phraseBounds = tester.getRect(phrase);
+    expect(phraseBounds.width, artBounds.width, reason: label);
+    expect(
+      tester.getRect(body).width,
+      lessThanOrEqualTo(phraseBounds.width + .01),
+      reason: label,
+    );
+    final objectives = inside(find.byKey(const Key('phase-objectives')));
+    final objectiveBounds = tester.getRect(objectives);
+    expect(objectiveBounds.top, greaterThan(artBounds.bottom), reason: label);
+    expect(objectiveBounds.width, artBounds.width, reason: label);
+    final moveLimit = inside(
+      find.widgetWithText(StoryReadout, strings.moveLimit(puzzle.limit)),
+    );
+    final difficulty = inside(
+      find.widgetWithText(
+        StoryReadout,
+        difficultyName(strings, puzzle.difficulty),
+      ),
+    );
+    final statsBounds = tester
+        .getRect(moveLimit)
+        .expandToInclude(tester.getRect(difficulty));
+    final livesArea = tester.getRect(inside(find.byType(LivesIndicator)));
+    final scrollArea = tester.getRect(
+      inside(find.byType(SingleChildScrollView)),
+    );
+    final action = tester.getRect(inside(find.byType(DialogAction)));
+    for (final gap in [
+      phraseBounds.top - objectiveBounds.bottom,
+      statsBounds.top - phraseBounds.bottom,
+      livesArea.top - statsBounds.bottom,
+      action.top - scrollArea.bottom,
+    ]) {
+      expect(gap, closeTo(DialogPanel.sectionSpacing, .01), reason: label);
+    }
     final image = find.descendant(of: painting, matching: find.byType(Image));
     expect(
       tester.widget<Image>(image).image,
@@ -93,12 +131,32 @@ final class BoardUiHarness {
         text.data ?? text.textSpan!.toPlainText(),
     ];
     final lifeStatus = inside(find.byType(LifeStatus));
+    expect(lifeStatus, findsOneWidget, reason: label);
+    final lifeStatusBounds = tester.getRect(lifeStatus);
+    expect(
+      lifeStatusBounds.top - livesArea.top,
+      closeTo(livesArea.bottom - lifeStatusBounds.bottom, .01),
+      reason: label,
+    );
+    final hearts = find.descendant(
+      of: lifeStatus,
+      matching: find.byType(PaintedIcon),
+    );
+    expect(
+      tester.widgetList<PaintedIcon>(hearts).map((heart) => heart.art),
+      orderedEquals([
+        ...List.filled(lives.remaining, TrailArt.life),
+        ...List.filled(LifePool.capacity - lives.remaining, TrailArt.spentLife),
+      ]),
+      reason: label,
+    );
     final countdownText = find.descendant(
       of: lifeStatus,
       matching: find.byType(Text),
     );
     final String? countdown;
-    if (lifeStatus.evaluate().isEmpty) {
+    if (lives.secondsUntilNext == null) {
+      expect(countdownText, findsNothing, reason: label);
       countdown = null;
     } else {
       countdown = tester.widget<Text>(countdownText).data!;

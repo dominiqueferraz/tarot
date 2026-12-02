@@ -42,31 +42,30 @@ class PhasePreview extends StatelessWidget {
         diameter: 38,
         current: true,
       ),
-      illustratedHeader: (controls) => _PreviewArt(
-        scene: puzzle.scene,
-        artwork: artwork,
-        controls: controls,
-      ),
+      illustratedHeader: (controls) =>
+          _PreviewArt(puzzle: puzzle, artwork: artwork, controls: controls),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: 10,
+        spacing: DialogPanel.sectionSpacing,
         children: [
-          Text(
-            puzzle.elements == null
-                ? words.objective
-                : elementObjective(strings, puzzle),
-            textAlign: TextAlign.center,
+          FittedBox(
+            key: const Key('phase-story-goal'),
+            fit: BoxFit.scaleDown,
+            child: Text(
+              puzzle.elements == null
+                  ? words.objective
+                  : elementObjective(strings, puzzle),
+              maxLines: 1,
+              softWrap: false,
+              textAlign: TextAlign.center,
+            ),
           ),
-          if (puzzle.elements != null)
-            ElementGoals(puzzle, artwork)
-          else
-            _PhaseTargets(artwork: artwork, puzzle: puzzle),
           _PhaseStats(
             moves: strings.moveLimit(puzzle.limit),
             difficulty: difficultyName(strings, puzzle.difficulty),
           ),
-          LivesIndicator(lives: lives, countdownOnly: true),
+          LivesIndicator(lives: lives),
         ],
       ),
       actions: [
@@ -95,83 +94,61 @@ class _PhaseTargets extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final numbers = MaterialLocalizations.of(context);
-    const gap = 8.0;
-    final columns = puzzle.targets.length.clamp(1, 4);
-    return LayoutBuilder(
-      builder: (context, box) {
-        final width = ((box.maxWidth - gap * (columns - 1)) / columns)
-            .clamp(64.0, 112.0)
-            .toDouble();
-        return Wrap(
-          alignment: WrapAlignment.center,
-          spacing: gap,
-          runSpacing: 12,
-          children: [
-            for (final target in puzzle.targets.values)
-              Semantics(
-                label: strings.labelWithDetail(
-                  targetName(strings, target.label),
-                  (target.isExact || target.switchesSuit)
-                      ? markerRequestLabel(strings, target)
-                      : strings.suitAndQuota(
-                          suitName(strings, target.suit),
-                          target.quota,
-                        ),
-                ),
-                excludeSemantics: true,
-                child: SizedBox(
-                  width: width,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: double.infinity,
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 5,
-                          vertical: 5,
-                        ),
-                        decoration: BoxDecoration(
-                          color: ricePaper,
-                          border: Border.all(color: rule),
-                          borderRadius: BorderRadius.circular(24),
-                        ),
-                        child: FittedBox(
-                          fit: BoxFit.scaleDown,
-                          child: Row(
-                            children: [
-                              SizedBox.square(
-                                dimension: 34,
-                                child: CustomPaint(
-                                  painter: target.isExact
-                                      ? RankedPipsPainter(
-                                          artwork,
-                                          target.suit,
-                                          target.requirements.values.single,
-                                        )
-                                      : SuitPainter(artwork, {target.suit}),
-                                ),
-                              ),
-                              const SizedBox(width: 5),
-                              Text(
-                                numbers.formatDecimal(target.quota),
-                                style: boardValueType(30),
-                              ),
-                            ],
+    return Wrap(
+      alignment: WrapAlignment.center,
+      spacing: 6,
+      runSpacing: 6,
+      children: [
+        for (final target in puzzle.targets.values)
+          Semantics(
+            label: strings.labelWithDetail(
+              targetName(strings, target.label),
+              (target.isExact || target.switchesSuit)
+                  ? markerRequestLabel(strings, target)
+                  : strings.suitAndQuota(
+                      suitName(strings, target.suit),
+                      target.quota,
+                    ),
+            ),
+            excludeSemantics: true,
+            child: SizedBox(
+              width: 104,
+              child: Column(
+                children: [
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Row(
+                      spacing: 3,
+                      children: [
+                        SizedBox.square(
+                          dimension: 24,
+                          child: CustomPaint(
+                            painter: target.isExact
+                                ? RankedPipsPainter(
+                                    artwork,
+                                    target.suit,
+                                    target.requirements.values.single,
+                                  )
+                                : SuitPainter(artwork, {target.suit}),
                           ),
                         ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        targetName(strings, target.label),
-                        textAlign: TextAlign.center,
-                        style: labelType.copyWith(fontSize: 14),
-                      ),
-                    ],
+                        Text(
+                          numbers.formatDecimal(target.quota),
+                          style: boardValueType(17),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
+                  Text(
+                    targetName(strings, target.label),
+                    textAlign: TextAlign.center,
+                    style: labelType.copyWith(fontSize: 12),
+                  ),
+                ],
               ),
-          ],
-        );
-      },
+            ),
+          ),
+      ],
     );
   }
 }
@@ -225,12 +202,12 @@ class _PreviewReadout extends StatelessWidget {
 
 class _PreviewArt extends StatelessWidget {
   const _PreviewArt({
-    required this.scene,
+    required this.puzzle,
     required this.artwork,
     required this.controls,
   });
 
-  final PuzzleScene scene;
+  final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Widget controls;
 
@@ -245,9 +222,15 @@ class _PreviewArt extends StatelessWidget {
         aspectRatio: PaintedPuzzleScene.aspectRatio,
         child: PaintedPuzzleScene(
           key: const Key('phase-scene'),
-          scene: scene,
+          scene: puzzle.scene,
           artwork: artwork,
         ),
+      ),
+      StoryReadout(
+        key: const Key('phase-objectives'),
+        child: puzzle.elements == null
+            ? _PhaseTargets(artwork: artwork, puzzle: puzzle)
+            : ElementGoals(puzzle, artwork, compact: true),
       ),
     ],
   );

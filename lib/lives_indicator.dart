@@ -7,16 +7,10 @@ import 'lives.dart';
 import 'visuals.dart';
 
 class LivesIndicator extends StatelessWidget {
-  const LivesIndicator({
-    required this.lives,
-    this.onPath = false,
-    this.countdownOnly = false,
-    super.key,
-  });
+  const LivesIndicator({required this.lives, this.onPath = false, super.key});
 
   final LifePool lives;
   final bool onPath;
-  final bool countdownOnly;
 
   void _showDetails(BuildContext context, AppLocalizations strings) {
     showDialog<void>(
@@ -39,28 +33,24 @@ class LivesIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final button = TextButton(
+    final status = LifeStatus(
+      lives: lives,
+      compact: onPath,
+      onPath: onPath,
+      inDialog: !onPath,
+    );
+    return TextButton(
       onPressed: () => _showDetails(context, strings),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       ),
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 128),
-        child: LifeStatus(
-          lives: lives,
-          compact: true,
-          onPath: onPath,
-          showHearts: !countdownOnly,
-        ),
-      ),
-    );
-    if (!countdownOnly) return button;
-    return ListenableBuilder(
-      listenable: lives,
-      child: button,
-      builder: (context, child) =>
-          lives.secondsUntilNext == null ? const SizedBox.shrink() : child!,
+      child: onPath
+          ? ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 128),
+              child: status,
+            )
+          : status,
     );
   }
 }
@@ -69,7 +59,6 @@ class LifeStatus extends StatelessWidget {
   const LifeStatus({
     required this.lives,
     this.compact = false,
-    this.showHearts = true,
     this.showDepletedLabel = false,
     this.onPath = false,
     this.inDialog = false,
@@ -78,7 +67,6 @@ class LifeStatus extends StatelessWidget {
 
   final LifePool lives;
   final bool compact;
-  final bool showHearts;
   final bool showDepletedLabel;
   final bool inDialog;
   final bool onPath;
@@ -140,7 +128,7 @@ class LifeStatus extends StatelessWidget {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            if (showHearts) heartRow,
+            heartRow,
             if (lives.secondsUntilNext case final seconds?)
               Padding(
                 padding: EdgeInsets.only(top: compact ? 2 : 6),
