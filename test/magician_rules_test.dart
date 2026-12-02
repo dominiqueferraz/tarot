@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -10,6 +11,7 @@ ElementDeal _deal(
   List<String> board, {
   Map<String, int> cards = const {},
   bool mixed = false,
+  int? seed,
   Map<String, int> goals = const {'W': 60, 'u': 10, 'a': 15, '#': 1},
 }) {
   final catalog = jsonDecode(
@@ -20,6 +22,7 @@ ElementDeal _deal(
   );
   level.addAll({
     'board': board,
+    'seed': ?seed,
     'goals': goals,
     'lesson': <String>[],
     'maxRank': 4,
@@ -154,17 +157,96 @@ void main() {
     },
   );
 
-  test('the Fool restarts the clocks for both elements in place', () {
-    final d = _deal(['FWWO', 'CSSO', 'CCaa', 'SuuW']);
-    final at = d.size.parseCell;
-    d.board[at('C3')] = ElementTile.crystal;
-    d.board[at('B4')] = ElementTile.burning;
-    final action = d.inspect([at('A1')])!;
-    expect(action.burnouts, isEmpty);
-    expect(d.play(action.path), true);
-    expect(d.board[at('C3')], ElementTile.salt);
-    expect(d.board[at('B4')], ElementTile.sulfur);
-  });
+  test(
+    'the Fool spends a move and shuffles surviving pieces around fixed terrain',
+    () {
+      final d = _deal(['FWW.', 'C#3SO', 'CCaa', 'SuuW'], cards: {'A2': 3});
+      final at = d.size.parseCell;
+      d.board[at('C3')] = ElementTile.chipped;
+      d.board[at('B4')] = ElementTile.burning;
+      final before = List.of(d.board);
+      final action = d.inspect([at('A1')])!;
+      expect(action.burnouts, {at('B4')});
+      expect(d.board, before);
+      expect(d.play(action.path), true);
+      expect(d.board[at('D1')], ElementTile.water);
+      expect(d.wallStrengthAt(at('B2')), 3);
+      expect(d.board[at('B2')], ElementTile.stone);
+      expect(
+        d.board,
+        containsAll([
+          ElementTile.chipped,
+          ElementTile.settling,
+          ElementTile.kindling,
+          before[at('A2')],
+        ]),
+      );
+      expect(d.board, isNot(contains(ElementTile.burning)));
+      expect(d.board, isNot(contains(ElementTile.fool)));
+      expect(d.arrivals, 2);
+      expect(d.moves, 1);
+      expect(d.progress, isEmpty);
+    },
+  );
+
+  test(
+    'both trumps favour more playable shapes and longer traces across deals',
+    () {
+      for (final power in ['F', 'M']) {
+        final helped = [0, 0, 0], randomised = [0, 0, 0];
+        final layouts = <String>{};
+        for (var seed = 0; seed < 48; seed++) {
+          final d = _deal([
+            '${power}SCWO',
+            'WOCCS',
+            'SOCWO',
+            'CCSWW',
+            'WCSOO',
+          ], seed: seed);
+          final before = List.of(d.board);
+          expect(d.play([0]), true);
+          layouts.add(d.board.join());
+          final actual = List.of(d.board);
+          final random = Random(seed);
+          if (power == 'F') {
+            d.board.shuffle(random);
+          } else {
+            final shuffled = [for (var i = 1; i < before.length; i++) i]
+              ..shuffle(random);
+            d.board.setAll(1, before.skip(1));
+            for (final i in shuffled.take(4)) {
+              d.board[i] = ElementTile.wild;
+            }
+          }
+          for (final totals in [randomised, helped]) {
+            if (identical(totals, helped)) d.board.setAll(0, actual);
+            for (final move in d.options(traceDepth: 3)) {
+              if (move.kind == ElementMove.diamond) totals[0]++;
+              if (move.kind == ElementMove.rectangle) {
+                final path = move.path;
+                if ((d.size.columnOf(path[0]) - d.size.columnOf(path[2]))
+                        .abs() ==
+                    (d.size.rowOf(path[0]) - d.size.rowOf(path[2])).abs()) {
+                  totals[1]++;
+                }
+              }
+              if (move.kind == ElementMove.trace && move.path.length == 3) {
+                totals[2]++;
+              }
+            }
+          }
+        }
+        expect(layouts.length, greaterThan(1));
+        for (var i = 0; i < helped.length; i++) {
+          expect(
+            helped[i],
+            greaterThan(randomised[i]),
+            reason: '$power, opportunity $i',
+          );
+        }
+      }
+    },
+  );
 
   test('stone blocks outlines until enough card pips have hit it', () {
     final d = _deal(['WWWW', 'W#5WW', 'WWWW', 'WSOO'], cards: {'C2': 2});
@@ -223,20 +305,52 @@ void main() {
     expect(d.progress[ElementTile.sulfur], 2);
   });
 
-  test('four distinct random landings replay exactly and preserve the water and stone', () {
-    const board = ['MWCO', 'WWWW', '..#2O', 'uCCS'];
-    final a = _deal(board), b = _deal(board);
-    final targets = a.inspect([0])!.cells;
-    expect(targets.length, 4);
-    expect(a.inspect([0])!.cells, targets);
-    expect(b.inspect([0])!.cells, targets);
-    expect(targets.every((i) => a.board[i].pip), true);
-    expect(a.play([0]), true);
-    expect(b.play([0]), true);
-    expect(a.board, b.board);
-    expect(a.board.where((t) => t == ElementTile.wild).length, 4);
-    expect(targets.every((i) => a.board[i] == ElementTile.wild), true);
-    expect(a.progress, isEmpty);
+  test(
+    'four spread-out landings replay exactly and preserve the water and stone',
+    () {
+      const board = ['MWCO', 'WWWW', '..#2O', 'uCCS'];
+      final a = _deal(board), b = _deal(board);
+      final targets = a.inspect([0])!.cells;
+      expect(targets.length, 4);
+      for (final i in targets) {
+        for (final j in targets.where((j) => j != i)) {
+          expect(
+            max(
+              (a.size.columnOf(i) - a.size.columnOf(j)).abs(),
+              (a.size.rowOf(i) - a.size.rowOf(j)).abs(),
+            ),
+            greaterThan(1),
+          );
+        }
+      }
+      expect(a.inspect([0])!.cells, targets);
+      expect(b.inspect([0])!.cells, targets);
+      expect(targets.every((i) => a.board[i].pip), true);
+      expect(a.play([0]), true);
+      expect(b.play([0]), true);
+      expect(a.board, b.board);
+      expect(a.board.where((t) => t == ElementTile.wild).length, 4);
+      expect(targets.every((i) => a.board[i] == ElementTile.wild), true);
+      expect(a.progress, isEmpty);
+    },
+  );
+
+  test('crowded pips share the drop with other separated playable cells', () {
+    final d = _deal(['WW..a', 'WW...', '..M..', '.....', 'a...a']);
+    final start = d.board.indexOf(ElementTile.magician);
+    final cells = d.inspect([start])!.cells;
+    expect(cells.length, 4);
+    expect(cells.any((i) => !d.board[i].pip), true);
+    for (final cell in cells) {
+      expect(
+        cells.where(
+          (other) =>
+              (d.size.columnOf(cell) - d.size.columnOf(other)).abs() <= 1 &&
+              (d.size.rowOf(cell) - d.size.rowOf(other)).abs() <= 1,
+        ),
+        [cell],
+      );
+    }
   });
 
   test('dragging across suit pips along an outline matches its four chosen corners', () {

@@ -100,6 +100,9 @@ class _HelpMove {
   late final window = _window();
   math.Rectangle<int> _window() {
     final grid = puzzle.size;
+    if (stroke.kind == ElementMove.renew) {
+      return math.Rectangle(0, 0, grid.columns, grid.rows);
+    }
     final cells = {
       ...stroke.path,
       ...stroke.cells,

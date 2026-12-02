@@ -144,9 +144,7 @@ void showElementHelp(
       (
         HelpMechanic.elementFool,
         s.foolChapter,
-        revealed.contains(HelpMechanic.elementSulfur)
-            ? s.elementRenewElements
-            : s.elementRenew,
+        s.elementRenew,
       ),
     if (revealed.contains(HelpMechanic.elementFour))
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
@@ -160,7 +158,7 @@ void showElementHelp(
       (
         HelpMechanic.elementMagician,
         s.elementTransmute,
-        s.elementTransmuteRule,
+        s.elementMagicianHint,
       ),
   ];
   final examples = _HelpMove.examples(catalog);
@@ -339,6 +337,7 @@ class _ElementPageState extends State<ElementPage>
   final focus = FocusNode();
   ElementStroke? firing;
   bool settling = false;
+  bool shuffled = false;
   bool get resolving => firing != null || settling;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
   static const normalFall = Duration(milliseconds: 220);
@@ -480,6 +479,7 @@ class _ElementPageState extends State<ElementPage>
     setState(() {
       firing = null;
       settling = played && animate;
+      shuffled = action?.kind == ElementMove.renew;
       path = [];
       pointer = null;
     });
@@ -655,8 +655,6 @@ class _ElementPageState extends State<ElementPage>
     ][deal.moves],
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark => s.elementSparkHint,
-    _ when action.path.any((i) => deal.board[i] == ElementTile.wild) =>
-      s.elementWildcardHint,
     ElementMove.tap
         when action.cells.any((i) => deal.board[i] == ElementTile.stone) =>
       s.elementStoneHint,
@@ -667,7 +665,6 @@ class _ElementPageState extends State<ElementPage>
       2 => s.elementSulfurKindledHint,
       _ => s.elementSulfurBurnoutHint,
     },
-    ElementMove.trace when widget.puzzle.id == '021' => s.elementSaltAgeHint,
     ElementMove.rectangle when widget.puzzle.id == '005' =>
       deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
     ElementMove.rectangle =>
@@ -865,20 +862,10 @@ class _ElementPageState extends State<ElementPage>
         ),
       );
     }
+    if (action.kind == ElementMove.renew && cell != action.path.first) {
+      return FadeTransition(opacity: ReverseAnimation(phase), child: glyph);
+    }
     if (tile.grain && resolution.targets.contains(cell)) {
-      if (action.kind == ElementMove.renew) {
-        if (tile.hits == 1) return glyph;
-        if (tile.hits == 3) {
-          final first = phase.drive(CurveTween(curve: const Interval(0, .5)));
-          final second = phase.drive(CurveTween(curve: const Interval(.5, 1)));
-          return AnimatedBuilder(
-            animation: phase,
-            builder: (_, _) => phase.value < .5
-                ? _saltHit(cell, tile, first)
-                : _saltHit(cell, ElementTile.semi, second),
-          );
-        }
-      }
       return _saltHit(cell, tile, phase);
     }
     if (!resolution.disappearing.contains(cell)) return glyph;
@@ -937,6 +924,9 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _settlingGlyph(int cell, double pitch, ElementTile tile) {
     final glyph = ElementGlyph(tile, widget.artwork);
+    if (settling && shuffled) {
+      return FadeTransition(opacity: evaporation, child: glyph);
+    }
     final formed = deal.formedAt == cell;
     final distance = deal.fallRows[cell] ?? 0;
     if (!settling || (!formed && distance == 0)) return glyph;
@@ -1014,7 +1004,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.rectangle ||
       ElementMove.diamond ||
       ElementMove.tap => 'numbered-card-burst',
-      ElementMove.renew => 'fool-reset-burst',
+      ElementMove.renew => 'fool-shuffle-burst',
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
       ElementMove.trace || ElementMove.make || null => null,

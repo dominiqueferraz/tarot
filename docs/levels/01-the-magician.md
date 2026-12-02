@@ -10,7 +10,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 026 · Tram Depot | Practice | Salt, Sulfur, Threes | Sweep Cups with the diamond around a Three, or collect the Sulfur along the folds before it burns. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | Fill the blank with four Wands and use the long cross, or take the two element clusters separately. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | A wide Cups rectangle catches two Sulfur clusters. The Coin diamond spends a shared lane to sweep the far side. |
-| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Threes | Let Salt age while taking Sulfur, or reset both clocks with the Fool after a card clears an opening. |
+| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Threes | Let Salt age while taking Sulfur, or shuffle the board with the Fool after a card clears an opening. |
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Pick the early Sulfur pair or use the Swords rectangle around the Two to collect several pieces. |
 | 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire a Four across two cells into the three-stud wall. Use the reopened lane to reach the remaining goals. |
 | 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Either remove a two-stud wall in a single close hit or aim a Four through the long lane to the four-stud sill. |
@@ -21,13 +21,13 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 037 · Switchback Street | Practice | Salt, Sulfur, Threes | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Use the line alongside the channel to reach the near stone, or fire a Three from across it. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Twos | Collect the Sulfur before the Cups rectangle or enclose it together with Salt and the Two. |
-| 040 · Sawmill Court | Twist | Salt, Sulfur, Threes, stone | Let a mixed trace break the near stone or wait for the Fool to soften the Salt and renew the Sulfur. |
+| 040 · Sawmill Court | Twist | Salt, Sulfur, Threes, stone | Let a mixed trace break the near stone or use the Fool to find a new approach to the stone. |
 | 041 · Type Foundry | Independent practice | Salt, Sulfur, Threes | Choose among filling a blank, spending a straight spark on the obstruction, or collecting the element clusters before their clocks advance. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Twos, Threes, stone | Break the stone from the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Reprise | Salt, Sulfur, Fours | Commit four Wands to a blank near the sill or spend the ready Four while both elements are in reach. |
-| 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool before a mixed trace to buy time for the Sulfur, or leave him on the board and use the diagonal Three. |
+| 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
 | 045 · Paint Merchants’ Hall | Hard | Salt, Sulfur, Twos, stone | Open the nearer side of the tray with a short cross or steer the explosive trace toward the other stone. |
-| 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then lead a pip into a ball. Later balls can extend an element trace or help fill a blank for the Two goal. |
+| 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then choose how to use the four balls. Later balls can extend an element trace or help fill a blank for the Two goal. |
 | 047 · Metro Entrance | Practice | Salt, Sulfur, Twos | Enter a ball from Sulfur to collect it, or enter from a pip to extend a trace toward a blank and make a Two. |
 | 048 · Two Doors | Combination | Salt, Sulfur, Fours, stone | Use one bank’s wildcard to finish the mixed trace, or remove the opposite stone with the long cross. |
 | 049 · Compositors’ Gallery | Super Hard | Salt, Sulfur, Twos, Threes, both walls | The Three at B4 can break the wall at C3 immediately. Plan a second hit at E5, or catch both walls in a card chain. |
@@ -37,7 +37,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 
 Four suits, blank cards and Twos through Fours remain in the supply throughout. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
 
-The independent practice stretch begins at 041. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece without the printshop guide. Record the level and what the player tried before proposing another practice board.
+The independent practice stretch begins at 041. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece in free play. Record the level and what the player tried before proposing another practice board.
 
 ### Replay and balance evidence
 
@@ -49,7 +49,7 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 | 026 | 9 / 15 / 10 | 27 | 5 Sulfur | 388 / 384 |
 | 027 | 12 / 12 / 14 | 25 | 1 Salt | 388 / 396 |
 | 028 | 14 / 14 / 14 | 32 | 15 Sulfur | 373 / 401 |
-| 029 | 19 / 20 / 20 | 33 | 9 Salt | 380 / 386 |
+| 029 | 19 / 20 / 21 | 35 | 22 Salt, 9 Sulfur | 384 / 401 |
 | 030 | 13 / 13 / 15 | 28 | 3 Salt | 379 / 390 |
 | 031 | 12 / 12 / 12 | 25 | 1 Four | 389 / 385 |
 | 032 | 9 / 10 / 12 | 27 | 1 stone | 392 / 370 |
@@ -60,27 +60,27 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 | 037 | 12 / 13 / 14 | 27 | 4 Sulfur | 376 / 360 |
 | 038 | 11 / 13 / 13 | 28 | 6 Salt | 402 / 373 |
 | 039 | 18 / 18 / 19 | 31 | 7 Salt | 379 / 399 |
-| 040 | 12 / 12 / 12 | 26 | 3 Salt | 394 / 396 |
+| 040 | 12 / 12 / 12 | 27 | 2 Salt | 392 / 409 |
 | 041 | 12 / 13 / 16 | 28 | 4 Salt | 381 / 376 |
 | 042 | 12 / 14 / 13 | 26 | 7 Salt | 383 / 381 |
 | 043 | 12 / 14 / 13 | 25 | 1 Sulfur | 372 / 364 |
-| 044 | 8 / 9 / 11 | 26 | 1 stone | 387 / 391 |
+| 044 | 8 / 9 / 13 | 28 | 1 wall | 388 / 398 |
 | 045 | 10 / 10 / 12 | 20 | 6 Salt, 7 Sulfur | 255 / 237 |
-| 046 | 14 / 14 / 16 | 27 | 2 Sulfur | 392 / 389 |
-| 047 | 12 / 13 / 15 | 25 | 2 Salt | 388 / 381 |
-| 048 | 11 / 11 / 12 | 26 | 11 Salt | 374 / 365 |
-| 049 | 7 / 7 / 9 | 12 | 1 wall | 119 / 119 |
-| 050 | 10 / 10 / 11 | 19 | 1 Salt | 243 / 235 |
+| 046 | 14 / 15 / 15 | 26 | 6 Salt | 360 / 383 |
+| 047 | 12 / 13 / 15 | 25 | 2 Salt | 387 / 379 |
+| 048 | 11 / 11 / 12 | 26 | 11 Salt | 377 / 367 |
+| 049 | 7 / 7 / 9 | 12 | 1 wall | 117 / 119 |
+| 050 | 10 / 10 / 11 | 19 | 1 Salt | 244 / 233 |
 
 In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move twelve. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 
-Each Fool supply has a win that spends the trump and one that saves it. In the printshop (046), two clears fire the returning Magician at different points in free play, then use a dropped ball. Another clear saves the returning trump. Levels 047–050 each have a clear using the Magician and a ball, and a clear that leaves her available. [Free-play reprise checks](../../test/magician_campaign_test.dart)
+Saved routes clear with the Fool spent or saved in 34 or 28 moves on 029, 24 or 19 on 040, and 26 or 20 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 23 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
 ### App verification
 
-The iPhone simulator touch replay cleared 001–050 in Scenic on iPhone 18 Pro (iOS 27.0) and in Minimal on iPhone Duo (iOS 27.1), including the first-clear award at 046. The four Magician chapter guides also passed separate touch checks on iPhone 17e. The host suite passed 411 tests, including all 50 levels at Android phone dimensions. The rank-goal replay audit checked all 1,516 card firings across the 207 saved routes for levels 016–050. The layout matrix covered every level in two decks, three languages and four viewports. Native Android testing remains open because the test machine had no Android SDK. [Device replays](../../integration_test/element_campaign_test.dart) · [Layout checks](../../test/board_ui_test.dart)
+After the trump changes, the iPhone 17e simulator on iOS 27.0 cleared 001–050 by touch in Scenic and Minimal, including both power introductions and first-clear awards. All 539 host tests passed, including the campaign replay at Android phone dimensions. The earlier rank-goal audit checked 1,516 card firings across 207 saved routes. The layout matrix covers both decks, three languages and four viewports. Native Android testing remains open. [Device replays](../../integration_test/element_campaign_test.dart) · [Layout checks](../../test/board_ui_test.dart)
 
 ## Ranked campaign
 

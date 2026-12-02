@@ -125,9 +125,7 @@ ElementRun probeElementLevel(
           (preparesRank ? 4.0 : 0.0) +
           (firesRequestedRank ? 3.0 : 0.0) +
           gains[i] * 5 +
-          (move.kind == ElementMove.renew
-              ? salt * (seed % 3 == 0 ? 0 : 1.8)
-              : salt * .8) +
+          (move.kind == ElementMove.renew ? 1.8 : salt * .8) +
           (move.kind == ElementMove.make ? 1.7 : 0) +
           (move.kind == ElementMove.tap ? 1 : 0) +
           move.cells.length * .16;

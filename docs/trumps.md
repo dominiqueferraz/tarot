@@ -4,13 +4,13 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 ## The Fool in the redesign
 
-**New Beginnings.** On the board, a jester’s cap marks the Fool. Tap the cap to spend him and return every alchemical element on the board to its base state. Each grain of Salt, including a full or partially damaged crystal, becomes fresh in its current cell and starts its ageing cycle again. The cap flashes and lifts as the crystals shed their layers in place. A full crystal passes through semi-crystallised before becoming fresh. Fresh grains stay visible. Reduced motion applies the reset immediately. Each grain takes one hit to clear on the player’s next move. Goal progress comes when the element clears.
+**New Beginnings.** Tap the jester’s cap to shuffle the whole board for a better next move. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** The Fool opens his teaching level beside fresh Salt. Two guided pip traces let it harden before the guided reset. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
+**Supply.** The guide opens with a single tap on the Fool, then the player chooses a move on the shuffled board. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 
 ## The Magician in the redesign
 
-**Transmute.** Tap the Magician. She drops four wildcard balls at random across the playable board and leaves the board. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
+**Transmute.** Tap the Magician. She leaves four wildcard balls spread across the board where they can help build the next stroke. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
 ## Designing a power
 

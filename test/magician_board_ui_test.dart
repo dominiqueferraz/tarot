@@ -212,7 +212,7 @@ void main() {
       await tester.tap(find.byTooltip(strings.howToPlay));
       await tester.pumpAndSettle();
       await selectHelpLesson(tester, strings, strings.elementTransmute);
-      expect(find.text(strings.elementTransmuteRule), findsOneWidget);
+      expect(find.text(strings.elementMagicianHint), findsOneWidget);
       await selectHelpLesson(tester, strings, strings.elementSulfur);
       expect(find.byType(SulfurStages), findsOneWidget);
     },

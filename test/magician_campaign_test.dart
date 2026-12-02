@@ -64,16 +64,16 @@ void main() {
     },
   );
 
-  test('each winter Fool supply clears with the reset or while saving it', () {
+  test('each winter Fool supply clears with a shuffle or while saving it', () {
     for (final id in ['029', '040', '044']) {
       for (final route in ['withFool', 'withoutFool']) {
-        var seen = false, resets = 0;
+        var seen = false, shuffles = 0;
         replay(id, route, (deal, action) {
           seen |= deal.board.contains(ElementTile.fool);
-          if (action.kind == ElementMove.renew) resets++;
+          if (action.kind == ElementMove.renew) shuffles++;
         });
         expect(seen, isTrue, reason: '$id $route');
-        expect(resets, route == 'withFool' ? 1 : 0, reason: '$id $route');
+        expect(shuffles, route == 'withFool' ? 1 : 0, reason: '$id $route');
       }
     }
   });

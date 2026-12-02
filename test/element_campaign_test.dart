@@ -63,6 +63,7 @@ void main() {
         expect(d.won, entry.key != 'loss');
         if (!d.won) expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
+        if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
         if (entry.key == 'withoutFool') expect(taps, 0);
         if (entry.key == 'withFool') {
           expect(taps, greaterThanOrEqualTo(p.awardsFool ? 2 : 1));
@@ -1021,29 +1022,19 @@ void main() {
     }
   });
 
-  test('Salt hardens in two steps and the Fool resets a whole board for the next move', () {
-    final d = ElementDeal(catalog.puzzles[20]);
-    expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
-    expect(d.play(d.lesson!), isTrue);
-    expect(d.play(d.lesson!), isTrue);
-    final positions = d.board.indexed
-        .where((e) => e.$2.grain)
-        .map((e) => e.$1)
-        .toList();
-    expect(d.board.any((t) => t == ElementTile.semi), isTrue);
-    final reset = d.inspect(d.lesson!)!.resolutions.single;
-    expect(reset.origin, d.lesson!.single);
-    expect(reset.targets, positions.toSet());
-    expect(reset.disappearing, {reset.origin!});
-    expect(d.play(d.lesson!), isTrue);
-    for (final cell in positions) {
-      expect(d.board[cell], ElementTile.salt);
-    }
+  test('the Fool lesson shuffles the full board and retry repeats the outcome', () {
+    final d = ElementDeal(catalog.puzzles[20]), retry = ElementDeal(d.puzzle);
+    final before = List.of(d.board);
+    final tap = d.lesson!;
+    expect(d.inspect(tap)!.kind, ElementMove.renew);
+    expect(d.play(tap), true);
+    expect(retry.play(tap), true);
+    expect(d.board, retry.board);
+    expect(d.board.indexed.where((e) => e.$2 != before[e.$1]).length,
+        greaterThan(d.board.length ~/ 2));
+    expect(d.board.where((t) => t.grain), everyElement(ElementTile.settling));
     expect(d.progress, isEmpty);
-    final before = positions.length;
-    expect(d.play(d.lesson!), isTrue);
-    expect(d.progress[ElementTile.salt], greaterThan(0));
-    expect(before, greaterThan(1));
+    expect(d.lesson, isNull);
     expect(ElementTile.salt.aged.aged, ElementTile.semi);
     expect(ElementTile.semi.aged.aged, ElementTile.crystal);
     expect(ElementTile.chipped.aged, ElementTile.chipped);

@@ -189,7 +189,7 @@ Future<void> showMagicianAward(BuildContext context) {
         spacing: 10,
         children: [
           const _MagicianCard(),
-          Text(strings.elementTransmuteRule, textAlign: TextAlign.center),
+          Text(strings.elementMagicianHint, textAlign: TextAlign.center),
         ],
       ),
     ),

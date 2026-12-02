@@ -4,7 +4,7 @@ The playable prologue runs from The Fool’s Step to Far Bank. The archived rank
 
 ## Fool redesign
 
-All 24 levels are authored. They have fixed openings, deterministic refills, move limits and par. The early boards ask for marked suits. At the drawbridge the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his reset. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+All 24 levels are authored. They have fixed openings, deterministic refills, move limits and par. The early boards ask for marked suits. At the drawbridge the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
@@ -28,10 +28,10 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Trace the Wands at F1–G1 and the Cups at G3–H3 to let Salt harden on both banks. Tap the Fool. See them turn fresh together, then enclose a cluster in a square. Earn the Fool on the first clear. |
-| 022 · Slack Water | Practice | Salt, Threes | Line up a Three with two grains. If the Fool arrives, choose whether to reset the Salt before the blast. |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2 to shuffle both banks. Choose a stroke on the new board, then decide when to use the returning Fool. Earn the Fool on the first clear. |
+| 022 · Slack Water | Practice | Salt, Threes | Line up a Three with two grains. If the Fool arrives, choose whether to shuffle before spending the Three. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
-| 024 · Far Bank | Encounter | Salt, Twos, Fours | Time the Fool’s reset for a Salt cluster. Keep a Two for the near bank or use a Four to reach deeper into it. |
+| 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
 
 ### Supply and recovery
@@ -62,14 +62,16 @@ Each row follows two saved plays. The loss column names the counters still short
 | 018 | 2 Salt | H5 → H4 → H3 → G3 | Rectangle A2–G5 |
 | 019 | 6 Salt | Rectangle A1–D5 | Rectangle A1–G4 |
 | 020 | 13 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
-| 021 | 8 Salt | Rectangle D1–G5 | G5 → G4 → G3 |
-| 022 | 23 Salt | Rectangle A2–E4 | G4 → F4 → F3 |
+| 021 | 8 Salt | F3 → H3 → H6 → F6 → F3 | F4 → G5 → F6 → E5 → F4 |
+| 022 | 19 Salt | E2 → E3 → E4 → E5 | E5 |
 | 023 | 3 Salt | F4 → F5 → G5 | F3 |
-| 024 | 2 Salt | B4 → C4 → C3 | Rectangle C2–G8 |
+| 024 | 2 Salt | C3 → C4 → B4 | C2 → G2 → G8 → C8 → C2 |
+
+The second Fool on 021 has winning shuffles at F3 on move 10 and G6 on move 13. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
 
 ### Balance evidence
 
-The budgets account for numbered-card drops, opening cards, Salt traces and Salt shapes. In the separate verification runs, limited-scan play cleared all 256 attempts on each opening board and 258 of 512 attempts on Hard 024. The Cups quota on 005 includes the five Cups used in its guided fills. On 006 and 007, the three-star thresholds are one move lower after counting card fills. The touch replay checks optional shape-triggered card blasts on 012 and 018.
+The budgets account for numbered-card drops, opening cards, Salt traces and Salt shapes. In the separate verification runs, limited-scan play cleared all 256 attempts on each opening board and 269 of 512 attempts on Hard 024. The Cups quota on 005 includes the five Cups used in its guided fills. On 006 and 007, the three-star thresholds are one move lower after counting card fills. The touch replay checks optional shape-triggered card blasts on 012 and 018.
 
 The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. The first ten boards use onboarding budgets. From 011, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 

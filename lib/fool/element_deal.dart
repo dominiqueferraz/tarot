@@ -249,6 +249,181 @@ class ElementDeal {
     return _resolve(kind, path, cells, cards);
   }
 
+  static const _saltMark = 1 << 4, _sulfurMark = 1 << 5;
+  static const _elementMarks = _saltMark | _sulfurMark;
+  static const _allMarks = (1 << 6) - 1;
+  static final _traceMarks = [
+    for (final tile in ElementTile.values)
+      tile.pip
+          ? 1 << tile.index
+          : tile.grain
+          ? _saltMark
+          : tile.isSulfur
+          ? _sulfurMark
+          : tile == ElementTile.wild
+          ? _allMarks
+          : 0,
+  ];
+
+  int _opportunities(List<ElementTile> tiles, List<ElementOutline> shapes) {
+    final marks = [for (final tile in tiles) _traceMarks[tile.index]];
+    var score = 0;
+    for (final shape in shapes) {
+      final p = shape.path;
+      final match = marks[p[0]] & marks[p[1]] & marks[p[2]] & marks[p[3]];
+      if (match == 0 || match == _allMarks) continue;
+      final square =
+          size.columnOf(p[1]) - size.columnOf(p[0]) ==
+          size.rowOf(p[2]) - size.rowOf(p[1]);
+      score += shape.diamond
+          ? 12
+          : square
+          ? 9
+          : 6;
+    }
+    if (level.sulfurLines) {
+      for (var i = 0; i < marks.length; i++) {
+        if ((marks[i] & _elementMarks) != 0) marks[i] |= _elementMarks;
+      }
+    }
+    int trace(int first, int middle, int last) {
+      final common = first & middle & last;
+      return common != 0 &&
+              common != _allMarks &&
+              (first != _allMarks || last != _allMarks)
+          ? 1
+          : 0;
+    }
+
+    for (var i = 0; i < marks.length; i++) {
+      final center = marks[i];
+      if (center == 0) continue;
+      final x = size.columnOf(i), width = size.columns;
+      final right = x + 1 < width ? marks[i + 1] : 0;
+      final below = i + width < marks.length ? marks[i + width] : 0;
+      if ((center & right) != 0 && (center & right) != _allMarks) score++;
+      if ((center & below) != 0 && (center & below) != _allMarks) score++;
+      final left = x > 0 ? marks[i - 1] : 0;
+      final above = i >= width ? marks[i - width] : 0;
+      score += 2 * (trace(left, center, right) + trace(above, center, below));
+      score +=
+          trace(left, center, above) +
+          trace(left, center, below) +
+          trace(right, center, above) +
+          trace(right, center, below);
+    }
+    return score;
+  }
+
+  Set<int> _ballTargets(int start) {
+    final pips = <int>[], spare = <int>[];
+    for (var i = 0; i < board.length; i++) {
+      final tile = board[i];
+      if (tile.pip) {
+        pips.add(i);
+      } else if (tile != ElementTile.water &&
+          tile != ElementTile.stone &&
+          tile != ElementTile.wild) {
+        spare.add(i);
+      }
+    }
+    if (pips.length + spare.length < 4) return {};
+    final random = math.Random(_seed ^ start ^ moves);
+    final shapes = outlines.where((o) => !_blocked(o)).toList();
+    var best = <int>{}, fewestContacts = 7, bestScore = -1;
+    bool touching(int i, int j) =>
+        (size.columnOf(i) - size.columnOf(j)).abs() <= 1 &&
+        (size.rowOf(i) - size.rowOf(j)).abs() <= 1;
+    final preview = ElementDeal(puzzle);
+    for (var sample = 0; sample < 24; sample++) {
+      pips.shuffle(random);
+      final candidates = [
+        ...pips,
+        if (pips.length < 4) ...(spare..shuffle(random)),
+      ];
+      final chosen = <int>{};
+      var contacts = 0;
+      while (chosen.length < 4) {
+        var lowest = 5, next = -1;
+        for (final i in candidates) {
+          if (chosen.contains(i)) continue;
+          final count = chosen.where((j) => touching(i, j)).length;
+          if (count < lowest) {
+            lowest = count;
+            next = i;
+            if (lowest == 0) break;
+          }
+        }
+        chosen.add(next);
+        contacts += lowest;
+      }
+      if (contacts > fewestContacts) continue;
+      preview._copySupplyAndBoard(this);
+      preview._clearAndDrop(
+        ElementMove.transmute,
+        [start],
+        chosen,
+        stoneDamage: 1,
+        traceForms: const {},
+      );
+      final score = _opportunities(preview.board, shapes);
+      if (contacts < fewestContacts || score > bestScore) {
+        best = chosen;
+        bestScore = score;
+        fewestContacts = contacts;
+      }
+    }
+    if (fewestContacts == 0) return best;
+    final candidates = [...pips, ...spare];
+    final separated = <int>[];
+    bool place(int from, int sparesLeft) {
+      if (separated.length == 4) return true;
+      for (var j = from; j <= candidates.length - (4 - separated.length); j++) {
+        final cell = candidates[j];
+        final cost = board[cell].pip ? 0 : 1;
+        if (cost > sparesLeft) break;
+        if (separated.any((other) => touching(cell, other))) continue;
+        separated.add(cell);
+        if (place(j + 1, sparesLeft - cost)) return true;
+        separated.removeLast();
+      }
+      return false;
+    }
+
+    for (
+      var allowance = 0;
+      allowance <= math.min(4, spare.length);
+      allowance++
+    ) {
+      if (place(0, allowance)) return separated.toSet();
+    }
+    return best;
+  }
+
+  void _shuffleBoard() {
+    final cells = [
+      for (var i = 0; i < board.length; i++)
+        if (board[i] != ElementTile.water && board[i] != ElementTile.stone) i,
+    ];
+    final pieces = [for (final i in cells) board[i]];
+    final random = math.Random(_seed ^ moves);
+    final shapes = outlines.where((o) => !_blocked(o)).toList();
+    final candidate = List.of(board);
+    var bestScore = -1;
+    for (var sample = 0; sample < 12; sample++) {
+      pieces.shuffle(random);
+      for (var j = 0; j < cells.length; j++) {
+        candidate[cells[j]] = pieces[j];
+      }
+      final score = _opportunities(candidate, shapes);
+      if (score > bestScore) {
+        bestScore = score;
+        board.setAll(0, candidate);
+      }
+    }
+    fallRows.clear();
+  }
+
   ElementStroke? inspect(List<int> path) {
     if (path.isEmpty || path.any((i) => i < 0 || i >= board.length)) {
       return null;
@@ -256,46 +431,12 @@ class ElementDeal {
     final start = path.first, tile = board[start];
     if (path.length == 1) {
       if (tile == ElementTile.magician) {
-        final eligible = [
-          for (var i = 0; i < board.length; i++)
-            if (board[i].pip) i,
-        ];
-        final random = math.Random(_seed ^ start ^ moves);
-        eligible.shuffle(random);
-        if (eligible.length < 4) {
-          final spare = [
-            for (var i = 0; i < board.length; i++)
-              if (!board[i].pip &&
-                  board[i] != ElementTile.water &&
-                  board[i] != ElementTile.stone &&
-                  board[i] != ElementTile.wild)
-                i,
-          ]..shuffle(random);
-          eligible.addAll(spare);
-        }
-        if (eligible.length < 4) return null;
-        final targets = eligible.take(4).toSet();
+        final targets = _ballTargets(start);
+        if (targets.length < 4) return null;
         return _simple(ElementMove.transmute, path, targets, start);
       }
       if (tile == ElementTile.fool) {
-        final grains = {
-          for (var i = 0; i < board.length; i++)
-            if (board[i].element) i,
-        };
-        return ElementStroke._(
-          ElementMove.renew,
-          path,
-          grains,
-          resolutions: [
-            (
-              origin: start,
-              targets: grains,
-              footprint: grains,
-              disappearing: {start},
-              refillBefore: null,
-            ),
-          ],
-        );
+        return _simple(ElementMove.renew, path, {}, start);
       }
       if (!tile.numbered) return null;
       return _resolve(ElementMove.tap, path, <int>{}, {start});
@@ -413,14 +554,14 @@ class ElementDeal {
       path,
       cells,
       burnouts: expire,
-      resolutions: expire.isNotEmpty || kind == ElementMove.transmute
+      resolutions: expire.isNotEmpty || origin != null
           ? [
               (
                 origin: origin,
                 targets: cells,
                 footprint: cells,
                 disappearing: {
-                  if (kind == ElementMove.transmute) path.first else ...cells,
+                  if (origin != null) origin else ...cells,
                   ...expire,
                 },
                 refillBefore: null,
@@ -689,9 +830,14 @@ class ElementDeal {
       stoneDamage: stroke.stoneDamage,
       traceForms: traceForms,
     );
+    if (stroke.kind == ElementMove.renew) _shuffleBoard();
     moves++;
     if (!finished && lesson == null) {
-      if (moves % 3 != 0) _guideRefill(incoming, stroke);
+      if (moves % 3 != 0 &&
+          stroke.kind != ElementMove.renew &&
+          stroke.kind != ElementMove.transmute) {
+        _guideRefill(incoming, stroke);
+      }
       if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
         final corners = size.rectangleCorners(stroke.path)!;
         if (corners.every(_lastCorners.contains) &&
@@ -728,25 +874,17 @@ class ElementDeal {
     Map<int, int>? destinations,
   }) {
     final holes = <int>{}, held = <int>{};
-    final reset = kind == ElementMove.renew;
     final transmute = kind == ElementMove.transmute;
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) {
-        if (tile.element &&
-            !reset &&
-            (ageOnly == null || ageOnly.contains(i))) {
+        if (tile.element && (ageOnly == null || ageOnly.contains(i))) {
           if (tile == ElementTile.burning) {
             holes.add(i);
           } else {
             board[i] = tile.aged;
           }
         }
-        continue;
-      }
-      if (reset) {
-        board[i] = tile.base;
-        held.add(i);
         continue;
       }
       if (transmute) {
@@ -772,7 +910,9 @@ class ElementDeal {
         }
       }
     }
-    if (reset || transmute && !held.contains(path.first)) holes.add(path.first);
+    if (kind == ElementMove.renew || transmute && !held.contains(path.first)) {
+      holes.add(path.first);
+    }
     held.addAll(_wallStrength.keys);
     formedAt = null;
     if (kind == ElementMove.make) {

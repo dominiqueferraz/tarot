@@ -98,7 +98,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    for (final id in ['016', '025', '031', '036', '046']) {
+    for (final id in ['016', '021', '025', '031', '036', '046']) {
       final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
       final deal = ElementDeal(puzzle);
       await tester.pumpWidget(
@@ -186,7 +186,14 @@ void main() {
         await trace(deal.lesson!);
       }
       if (id == '025') BoardUiHarness.verifySulfurGuide(tester, deal);
-      if (id == '046') expect(usedWildcard, true);
+      if (id == '046') {
+        final wildcardTrace = deal.options(traceDepth: 2).firstWhere(
+          (move) => move.kind == ElementMove.trace &&
+              deal.board[move.path.last] == ElementTile.wild,
+        );
+        await trace(wildcardTrace.path);
+        expect(usedWildcard, true);
+      }
     }
   });
   if (capture) {
