@@ -243,7 +243,8 @@ Future<void> checkFirstCascadeSpeed(
       expect(board.contains(tester.getCenter(offer)), isTrue);
       expect(find.text(s.elementFillForSquare), findsNothing);
       await captureFrame?.call('first-cascade-speed-question');
-      await tester.tap(find.text(s.yes));
+      await tester.ensureVisible(find.text(s.slowSpeed));
+      await tester.tap(find.text(s.slowSpeed));
       await tester.pumpAndSettle();
       expect(savedFast, isFalse);
       expect(offer, findsNothing);
@@ -895,7 +896,7 @@ Future<void> replayElementChapter(
             sawCascade ? findsNothing : findsOneWidget,
           );
           if (!sawCascade) {
-            await tester.tap(find.text(s.no));
+            await tester.tap(find.text(s.fastSpeed));
             await tester.pumpAndSettle();
             expect(GameMotion.isFast(tester.element(grid)), isTrue);
             sawCascade = true;

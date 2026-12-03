@@ -108,8 +108,9 @@ class _HintPosition extends SingleChildLayoutDelegate {
       _ when hasActions => board.width - BoardStyle.hintMargin * 2,
       _ => board.width * .63,
     };
+    final maxWidth = hasActions ? 280.0 : BoardStyle.hintWidth;
     return BoxConstraints(
-      maxWidth: math.max(0, math.min(span, BoardStyle.hintWidth)),
+      maxWidth: math.max(0, math.min(span, maxWidth)),
       maxHeight: math.max(0, board.height - BoardStyle.hintMargin * 2),
     );
   }

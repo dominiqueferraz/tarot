@@ -834,12 +834,12 @@ class _ElementPageState extends State<ElementPage>
                       explanation: s.slowModeQuestion,
                       actions: [
                         DialogAction(
-                          label: s.no,
+                          label: s.fastSpeed,
                           kind: DialogActionKind.secondary,
                           onPressed: () => _answerSlowMode(false),
                         ),
                         DialogAction(
-                          label: s.yes,
+                          label: s.slowSpeed,
                           onPressed: () => _answerSlowMode(true),
                         ),
                       ],
