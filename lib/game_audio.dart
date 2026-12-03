@@ -28,6 +28,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
 
   final Future<void> Function(AudioLevels)? save;
   static const _mixHeadroomGain = 0.88;
+  static const _releaseTime = Duration(milliseconds: 180);
   final _engine = SoLoud.instance;
   Future<void> _pending = Future.value();
   Future<void> _saving = Future.value();
@@ -36,18 +37,20 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   StreamSubscription<void>? _unplugged;
   String? _cue, _loaded;
   AudioSource? _music, _effect;
-  SoundHandle? _loop, _hit;
+  SoundHandle? _loop;
+  Completer<void>? _release;
   Timer? _previewTimer;
-  bool _musicPreview = false, _effectRequested = false;
+  bool? _previewMusic;
+  bool _effectRequested = false;
   bool _foreground = true, _interrupted = false, _needsGesture = false;
   bool _active = false, _closed = false;
 
-  String? get _track => _cue ?? (_musicPreview ? campaignCue(1) : null);
+  String? get _track => _cue ?? (_previewMusic == true ? campaignCue(1) : null);
   bool get _audible =>
       !_closed && _foreground && !_interrupted && !_needsGesture;
   bool get _wantMusic => _track != null && value.music > 0;
   bool get _wantEffects =>
-      (_cue != null || _previewTimer != null) && value.effects > 0;
+      (_cue != null || _previewMusic == false) && value.effects > 0;
 
   void setLevels(AudioLevels levels) {
     if (value == levels) return;
@@ -88,16 +91,15 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       return;
     }
     _needsGesture = false;
-    _musicPreview = music;
+    _previewMusic = music;
     _effectRequested = !music;
-    _previewTimer = Timer(Duration(seconds: music ? 6 : 2), stopPreview);
     _update();
   }
 
   void _clearPreview() {
     _previewTimer?.cancel();
     _previewTimer = null;
-    _musicPreview = false;
+    _previewMusic = null;
     _effectRequested = false;
   }
 
@@ -135,6 +137,9 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   }
 
   void _update() {
+    if (_release case final release? when !_audible) {
+      if (!release.isCompleted) release.complete();
+    }
     _pending = _pending.then((_) => _sync()).catchError((Object error) {
       debugPrint('Campaign audio: $error');
     });
@@ -147,6 +152,22 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   }
 
   Future<void> _sync() async {
+    if (_audible) {
+      final releasing = [
+        if (_loop case final loop?
+            when (_loaded != _track || !_wantMusic) && !_engine.getPause(loop))
+          loop,
+        if (!_wantEffects) ...?_effect?.handles,
+      ];
+      if (releasing.isNotEmpty) {
+        for (final handle in releasing) {
+          _engine.fadeVolume(handle, 0, _releaseTime);
+        }
+        final release = _release = Completer<void>();
+        await release.future.timeout(_releaseTime, onTimeout: () {});
+        _release = null;
+      }
+    }
     final track = _track;
     if (_loaded != track || _closed) {
       if (_music case final source?) await _engine.disposeSource(source);
@@ -158,9 +179,10 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       if (_loop case final loop?) _engine.setPause(loop, true);
     }
     if (!_audible || !_wantEffects) {
-      if (_hit case final hit?) await _engine.stop(hit);
-      _hit = null;
       _effectRequested = false;
+      if (_effect case final source? when source.handles.isNotEmpty) {
+        await Future.wait(source.handles.toList().map(_engine.stop));
+      }
     }
     if (!_audible || (!_wantMusic && !_wantEffects)) {
       if (_active && (!_interrupted || _closed || _cue == null)) {
@@ -199,6 +221,9 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     if (!_engine.isInitialized) {
       await _engine.init(lowLatency: false);
       _engine.setGlobalVolume(_mixHeadroomGain);
+      final limiter = _engine.filters.limiterFilter;
+      limiter.activate();
+      limiter.threshold.value = 0;
     }
     if (track != _track) return;
     if (_wantMusic && _audible && track != null) {
@@ -212,18 +237,23 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       } else {
         _loop = _engine.play(_music!, volume: volume, looping: true);
       }
+      if (_previewMusic == true) {
+        _previewTimer ??= Timer(const Duration(seconds: 6), stopPreview);
+      }
     }
     if (_wantEffects && _audible) {
       _effect ??= await _load('trace-complete');
       if (!_wantEffects || !_audible) return;
+      final volume = value.effects / 100;
+      for (final hit in _effect!.handles) {
+        _engine.setVolume(hit, volume);
+      }
       if (_effectRequested) {
         _effectRequested = false;
-        if (_hit case final hit?) await _engine.stop(hit);
-        if (_wantEffects && _audible) {
-          _hit = _engine.play(_effect!, volume: value.effects / 100);
+        _engine.play(_effect!, volume: volume);
+        if (_previewMusic == false) {
+          _previewTimer ??= Timer(const Duration(seconds: 2), stopPreview);
         }
-      } else if (_hit case final hit? when _engine.getIsValidVoiceHandle(hit)) {
-        _engine.setVolume(hit, value.effects / 100);
       }
     }
   }

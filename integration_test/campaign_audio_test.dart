@@ -77,6 +77,17 @@ void main() {
         engine.getVolume(source('trace-complete')!.handles.single),
         closeTo(.25, .01),
       );
+      final chime = source('trace-complete')!;
+      final firstHit = chime.handles.single;
+      audio.trace();
+      await until(() => chime.handles.length == 2);
+      expect(engine.getIsValidVoiceHandle(firstHit), isTrue);
+      audio.setLevels((music: 60, effects: 40));
+      await until(
+        () =>
+            chime.handles.every((h) => (engine.getVolume(h) - .4).abs() < .01),
+      );
+      await until(() => chime.handles.isEmpty);
       expect(engine.getVolume(loop), closeTo(.60, .01));
       engine.seek(loop, const Duration(seconds: 11));
       audio.foreground(false);
@@ -127,7 +138,13 @@ void main() {
           hasLength(1),
         );
       }
+      final departing = source('missed-cue')!.handles.single;
       audio.leave();
+      await until(() {
+        if (!engine.getIsValidVoiceHandle(departing)) return false;
+        final gain = engine.getVolume(departing);
+        return gain > 0 && gain < .54;
+      });
       await until(() => source('missed-cue') == null);
       audio.dispose();
       await until(() => !engine.isInitialized);
