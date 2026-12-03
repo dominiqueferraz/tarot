@@ -1,0 +1,39 @@
+--- a/Package.swift
++++ b/Package.swift
+@@ -1,7 +1,11 @@
+ // swift-tools-version: 5.9
+ // The swift-tools-version declares the minimum version of Swift required to build this package.
+ 
++import Foundation
+ import PackageDescription
++
++let engineStub = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
++    .appendingPathComponent("flutter_soloud_plugin.tbd").path
+ 
+ // The native engine is built by the Dart build hook (hook/build.dart) and
+ // bundled as a native code asset. This package only provides the
+@@ -40,10 +44,8 @@
+                 .headerSearchPath("src")
+             ],
+             linkerSettings: [
+-                // FlutterSoloudPlugin.mm calls the engine-lifecycle exports,
+-                // which live in the native code asset built by the Dart build
+-                // hook; they are resolved at load time.
+-                .unsafeFlags(["-Xlinker", "-undefined", "-Xlinker", "dynamic_lookup"])
++                .linkedFramework("Flutter"),
++                .unsafeFlags(["-Xlinker", engineStub])
+             ]
+         )
+     ],
+--- /dev/null
++++ b/flutter_soloud_plugin.tbd
+@@ -0,0 +1,9 @@
++--- !tapi-tbd
++tbd-version: 4
++targets: [ arm64-ios, arm64-ios-simulator, x86_64-ios-simulator ]
++install-name: '@rpath/flutter_soloud_plugin.framework/flutter_soloud_plugin'
++exports:
++  - targets: [ arm64-ios, arm64-ios-simulator, x86_64-ios-simulator ]
++    symbols: [ _prepareEngineInitForRequest, _clearDartCallbackRegistrationsForEngine,
++               _requestEngineTeardownForEngine ]
++...

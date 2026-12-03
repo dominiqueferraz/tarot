@@ -63,6 +63,8 @@ For the archived campaign on iOS, run `bin/test integration_test/first_deal_test
 
 The Xcode scheme uses the project’s Flutter launcher to rewrite sibling header imports in the generated `Flutter.framework` to `<Flutter/Header.h>` before signing. The launcher can drop this patch once Flutter ships [framework-style imports](https://github.com/flutter/flutter/issues/60025).
 
+The launcher also applies the [iOS audio plugin patches](ios/Flutter/patches) to project-local copies of the matching Swift packages. SoLoud links directly to Flutter and uses a text-based stub to link the three lifecycle functions exported by its bundled engine. On the supported iOS versions, `audio_session` reports the obsolete suspension field as null. Check whether the patches are still needed when updating either plugin.
+
 Run `bin/flutter build ios --release --config-only --flavor 'Tarot Squared'` to prepare the workspace, then open `ios/Tarot Squared.xcworkspace` in Xcode and select the **Tarot Squared** scheme. Device builds and archives use automatic Apple Development signing with the team in `ios/Flutter/Signing.xcconfig`. Sign in to that team’s Apple developer account in Xcode. To select a different team locally, set `DEVELOPMENT_TEAM` in the ignored `ios/Flutter/Signing.local.xcconfig` file.
 
 ```xcconfig

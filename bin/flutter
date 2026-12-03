@@ -55,6 +55,21 @@ NORMALIZE_FRAMEWORK_IMPORTS = r"""    final Directory headers = frameworkBinary.
     }
 """
 BACKEND_FLUTTER = "    '${environmentEnsure('FLUTTER_ROOT')}/bin/flutter',"
+PLUGIN_BASENAME = "        linkName = basename;"
+PATCH_IOS_PLUGIN = """        final Directory patches = symlinkDirectory.parent.parent.parent.childDirectory('patches');
+        final File patch = patches.childFile('$basename.patch');
+        if (platform == FlutterDarwinPlatform.ios && patch.existsSync()) {
+          final RunResult result = _processUtils.runSync([
+            'python3', patches.childFile('prepare.py').path, packagePath, patch.path,
+          ]);
+          if (result.exitCode != 0) {
+            throwToolExit('Failed to prepare $basename: ${result.stderr}');
+          }
+          packagePath = result.stdout.trim();
+          linkName = _fileSystem.path.basename(packagePath);
+        } else {
+          linkName = basename;
+        }"""
 
 
 def flutter_root():
@@ -76,6 +91,11 @@ def prepare_tool(sdk, dart):
     xcode_project = (source / relative_project).read_text(encoding="utf-8")
     if xcode_project.count(REGISTRAR_HOST) != 1:
         raise ValueError("The Flutter SDK changed its iOS plugin registrar layout. Use Flutter 3.50.")
+
+    relative_spm = Path("lib/src/macos/swift_package_manager.dart")
+    spm = (source / relative_spm).read_text(encoding="utf-8")
+    if spm.count(PLUGIN_BASENAME) != 1:
+        raise ValueError("The Flutter SDK changed its Swift package layout. Use Flutter 3.50.")
 
     relative_ios = Path("lib/src/build_system/targets/ios.dart")
     ios_target = (source / relative_ios).read_text(encoding="utf-8")
@@ -102,6 +122,7 @@ def prepare_tool(sdk, dart):
         sdk_config.read_bytes(),
         xcode_project.encode(),
         ios_target.encode(),
+        spm.encode(),
         xcode_backend.encode(),
     ):
         fingerprint.update(data)
@@ -122,6 +143,9 @@ def prepare_tool(sdk, dart):
                 xcode_project.replace(REGISTRAR_HOST, APP_REGISTRAR_HOST), encoding="utf-8",
             )
             (overlay / relative_ios).write_text(patched_ios_target, encoding="utf-8")
+            (overlay / relative_spm).write_text(
+                spm.replace(PLUGIN_BASENAME, PATCH_IOS_PLUGIN), encoding="utf-8",
+            )
             entrypoint = overlay / "flutter_tools.dart"
             shutil.copy2(source / "bin/flutter_tools.dart", entrypoint)
 

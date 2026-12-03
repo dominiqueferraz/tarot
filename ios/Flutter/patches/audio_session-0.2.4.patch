@@ -1,0 +1,17 @@
+--- a/Sources/audio_session/DarwinAudioSession.m
++++ b/Sources/audio_session/DarwinAudioSession.m
+@@ -684,13 +684,7 @@
+ - (void) audioInterrupt:(NSNotification*)notification {
+     NSNumber *interruptionType = (NSNumber*)[notification.userInfo valueForKey:AVAudioSessionInterruptionTypeKey];
+ 
+-    NSNumber *wasSuspended = nil;
+-    if (@available(iOS 10.3, *)) {
+-        wasSuspended = [notification.userInfo valueForKey:AVAudioSessionInterruptionWasSuspendedKey];
+-    }
+-    if (wasSuspended == nil) {
+-        wasSuspended = (id)[NSNull null];
+-    }
++    NSNull *wasSuspended = [NSNull null];
+ 
+     //NSLog(@"audioInterrupt");
+     switch ([interruptionType integerValue]) {
