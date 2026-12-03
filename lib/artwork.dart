@@ -30,6 +30,7 @@ enum Art {
   ),
   fool('fool', Size(66 * 766 / 1307, 66), anchor: Offset(33 * 766 / 1307, 65)),
   magician('magician', Size(44, 66)),
+  walkingMagician('magician-walking', Size(528, 820), anchor: Offset(54, 813)),
   wand('wand', Size(44.35, 50)),
   cup('cup', Size(38.73, 50)),
   sword('sword', Size(46.13, 50)),
@@ -88,6 +89,14 @@ class FoolFootingPainter extends CustomPainter {
       );
     }
 
+    if (character == Art.walkingMagician) {
+      final boot = character.pivot;
+      final x = boot.dx / character.rasterSize.width;
+      final y = boot.dy / character.rasterSize.height;
+      shadow(x + .16, y - .003, .55, .025, .18, .010);
+      shadow(x, y, .19, .012, .56, .0027);
+      return;
+    }
     if (character == Art.magician) {
       shadow(.47, .980, .51, .028, .20, .011);
       shadow(.34, .984, .11, .012, .57, .0027);

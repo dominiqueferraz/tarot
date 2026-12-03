@@ -56,6 +56,26 @@ Future<void> selectHelpLesson(
   await tester.pumpAndSettle();
 }
 
+Future<int?> trailAlphaAt(
+  WidgetTester tester,
+  Finder trail,
+  Offset point,
+) async {
+  final bounds = tester.getRect(trail);
+  return tester.runAsync(() async {
+    final recorder = PictureRecorder();
+    final canvas = Canvas(recorder)
+      ..translate(bounds.left - point.dx, bounds.top - point.dy);
+    tester.widget<CustomPaint>(trail).painter!.paint(canvas, bounds.size);
+    final picture = recorder.endRecording();
+    final image = await picture.toImage(1, 1);
+    final data = await image.toByteData(format: ImageByteFormat.rawRgba);
+    image.dispose();
+    picture.dispose();
+    return data!.getUint8(3);
+  });
+}
+
 Finder paintedIcon(TrailArt art) => find.byWidgetPredicate(
   (widget) => widget is PaintedIcon && widget.art == art,
 );
@@ -962,7 +982,6 @@ void main() {
     final controller = tester
         .widget<SingleChildScrollView>(viewport)
         .controller!;
-    final bounds = tester.getRect(trail);
     final marker = find.byKey(const Key('phase-medallion-004'));
     var previous = tester.getRect(marker);
     for (final offset in [24.0, 48.0, 96.0]) {
@@ -971,24 +990,72 @@ void main() {
       final current = tester.getRect(marker);
       expect(current.center.dy, greaterThan(previous.center.dy));
       expect(current.width, greaterThan(previous.width));
-      final pixels = await tester.runAsync(() async {
-        final recorder = PictureRecorder();
-        final canvas = Canvas(recorder)
-          ..translate(
-            bounds.left - current.center.dx,
-            bounds.top - current.center.dy,
-          );
-        tester.widget<CustomPaint>(trail).painter!.paint(canvas, bounds.size);
-        final picture = recorder.endRecording();
-        final image = await picture.toImage(1, 1);
-        final data = await image.toByteData(format: ImageByteFormat.rawRgba);
-        image.dispose();
-        picture.dispose();
-        return data!;
-      });
-      expect(pixels!.getUint8(3), greaterThan(128));
+      expect(
+        await trailAlphaAt(tester, trail, current.center),
+        greaterThan(128),
+      );
       previous = current;
     }
+  });
+
+  testWidgets('the Magician approaches 025 from beside the painted trail', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: launchCatalogs['element']!,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: '025',
+      ),
+    );
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+
+    final viewport = find.byType(SingleChildScrollView);
+    final controller = tester
+        .widget<SingleChildScrollView>(viewport)
+        .controller!;
+    final start = controller.offset;
+    final trail = find.byKey(const Key('campaign-trail'));
+    final marker = find.byKey(const Key('phase-medallion-025'));
+    const art = Art.walkingMagician;
+    final figure = find.image(AssetImage(art.path));
+    final shadow = find.byWidgetPredicate(
+      (w) =>
+          w is CustomPaint &&
+          w.painter is FoolFootingPainter &&
+          (w.painter as FoolFootingPainter).character == art,
+    );
+    var previousHeight = 0.0;
+    for (final delta in [300.0, 150.0, 0.0]) {
+      controller.jumpTo(start - delta);
+      await tester.pumpAndSettle();
+      final rect = tester.getRect(figure);
+      final boot =
+          rect.topLeft + art.pivot * (rect.height / art.rasterSize.height);
+      expect(tester.getRect(shadow), rect);
+      expect(
+        tester.getRect(viewport).contains(boot),
+        isTrue,
+        reason: 'The planted boot should be visible $delta pixels before 025.',
+      );
+      expect(boot.dx, greaterThan(tester.getCenter(marker).dx));
+      expect(rect.height, greaterThan(previousHeight));
+      expect(rect.right, lessThanOrEqualTo(tester.getRect(viewport).right));
+      expect(await trailAlphaAt(tester, trail, boot), 0);
+      final aheadOfToe = Offset(rect.left - rect.width * .06, boot.dy);
+      expect(await trailAlphaAt(tester, trail, aheadOfToe), 0);
+      previousHeight = rect.height;
+    }
+    await tester.tap(marker);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('phase-preview')), findsOneWidget);
   });
 
   testWidgets('only unlocked campaign phases open launch dialogs', (

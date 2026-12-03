@@ -295,6 +295,7 @@ class _CampaignPageState extends State<CampaignPage> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
+    final hasWinter = puzzles.any((p) => p.scene.isWinter);
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
     final bottomInset = math.max(9.0, MediaQuery.paddingOf(context).bottom);
     return Scaffold(
@@ -331,7 +332,7 @@ class _CampaignPageState extends State<CampaignPage> {
                   key: const Key('campaign-trail'),
                   painter: _TrailPainter(
                     scroll: _scroll,
-                    puzzleCount: puzzles.length,
+                    puzzles: puzzles,
                     unlocked: progress.unlockedIndex,
                     titleCenter: titleCenter,
                   ),
@@ -365,21 +366,38 @@ class _CampaignPageState extends State<CampaignPage> {
                             final winter = puzzles[index].scene.isWinter;
                             return _journeyButton(
                               strings,
-                              StoryPlaque(
-                                title: winter
-                                    ? strings.winterMagician
-                                    : strings.foolChapter,
-                                subtitle: winter
-                                    ? strings.winterCity
-                                    : strings.foolPrologueSubtitle,
-                                subtitleStyle: _pathSubtitleStyle.copyWith(
-                                  color: const Color(0xFF6A4930),
-                                ),
-                                leading: const PaintedIcon(
-                                  TrailArt.cards,
-                                  size: _pathCardIconSize,
-                                ),
-                                titleSize: (titleWidth * .16).clamp(23.0, 34.0),
+                              IndexedStack(
+                                index: winter ? 1 : 0,
+                                sizing: StackFit.passthrough,
+                                children: [
+                                  for (final (title, subtitle) in [
+                                    (
+                                      strings.foolChapter,
+                                      strings.foolPrologueSubtitle,
+                                    ),
+                                    if (hasWinter)
+                                      (
+                                        strings.winterMagician,
+                                        strings.winterCity,
+                                      ),
+                                  ])
+                                    StoryPlaque(
+                                      title: title,
+                                      subtitle: subtitle,
+                                      subtitleStyle: _pathSubtitleStyle
+                                          .copyWith(
+                                            color: const Color(0xFF6A4930),
+                                          ),
+                                      leading: const PaintedIcon(
+                                        TrailArt.cards,
+                                        size: _pathCardIconSize,
+                                      ),
+                                      titleSize: (titleWidth * .16).clamp(
+                                        23.0,
+                                        34.0,
+                                      ),
+                                    ),
+                                ],
                               ),
                             );
                           },
@@ -413,7 +431,7 @@ class _CampaignPageState extends State<CampaignPage> {
     CampaignProgress progress,
     Size viewport,
   ) {
-    final route = _IllustratedRoute(viewport, puzzles.length);
+    final route = _IllustratedRoute(viewport, puzzles);
     _phaseSpacing = route.phaseSpacing;
     const foolClearance = CampaignStyle.medallion / 2 + 14;
     final foolLeftLimit = route.stops.first.dx - foolClearance;
@@ -440,21 +458,7 @@ class _CampaignPageState extends State<CampaignPage> {
                     math.min(30, route.lowerMargin * .55),
                 child: FoolSprite(width: foolWidth),
               ),
-              if (puzzles.indexWhere((p) => p.scene == PuzzleScene.winter025)
-                  case final start when start >= 0)
-                Positioned(
-                  right: 6,
-                  top: route.stops[start].dy - foolHeight * .75,
-                  child: IgnorePointer(
-                    child: Image.asset(
-                      Art.magician.path,
-                      height: foolHeight * .75,
-                      width: foolWidth,
-                      fit: BoxFit.contain,
-                      excludeFromSemantics: true,
-                    ),
-                  ),
-                ),
+              if (route.magicianIndex > 0) _magicianEntrance(route),
               for (final (index, puzzle) in puzzles.indexed)
                 _phase(
                   strings,
@@ -468,6 +472,39 @@ class _CampaignPageState extends State<CampaignPage> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _magicianEntrance(_IllustratedRoute route) {
+    const art = Art.walkingMagician;
+    final footing =
+        route.bendAfter(route.magicianIndex - 1) + Offset(route.width * .11, 0);
+    final height = math.min(route.phaseSpacing * .85, route.width * .41);
+    return ListenableBuilder(
+      listenable: _scroll,
+      child: IgnorePointer(
+        child: CustomPaint(
+          painter: const FoolFootingPainter(character: art),
+          child: Image.asset(art.path, excludeFromSemantics: true),
+        ),
+      ),
+      builder: (context, child) {
+        final visibleTop = route.visibleTop(_scroll);
+        final boot = route.project(footing, visibleTop);
+        final depth = route.depthAt(footing.dy, visibleTop);
+        final scale = height * depth / art.rasterSize.height;
+        final origin = boot - art.pivot * scale;
+        final horizon =
+            visibleTop + _mountainBand(route.viewport.height, visibleTop);
+        final opacity = ((boot.dy - horizon) / 32).clamp(0.0, 1.0);
+        return Positioned(
+          left: origin.dx,
+          top: origin.dy,
+          width: art.rasterSize.width * scale,
+          height: art.rasterSize.height * scale,
+          child: Opacity(opacity: opacity, child: child),
+        );
+      },
     );
   }
 
@@ -498,10 +535,7 @@ class _CampaignPageState extends State<CampaignPage> {
       child: ListenableBuilder(
         listenable: _scroll,
         builder: (context, child) {
-          final visibleTop =
-              route.height -
-              route.viewport.height -
-              (_scroll.hasClients ? _scroll.offset : 0);
+          final visibleTop = route.visibleTop(_scroll);
           final point = route.project(stop, visibleTop);
           final depth = route.depthAt(stop.dy, visibleTop);
           final opacity = ((point.dy - visibleTop - 20) / 32).clamp(0.0, 1.0);
@@ -682,8 +716,11 @@ double _mountainBand(double viewportHeight, double remaining) =>
     (remaining / _trailFadeDepth).clamp(0.0, 1.0);
 
 class _IllustratedRoute {
-  _IllustratedRoute(this.viewport, int puzzleCount)
-    : width = math.min(viewport.width, CampaignStyle.maxWidth),
+  _IllustratedRoute(this.viewport, List<PuzzleDefinition> puzzles)
+    : magicianIndex = puzzles.indexWhere(
+        (p) => p.scene == PuzzleScene.winter025,
+      ),
+      width = math.min(viewport.width, CampaignStyle.maxWidth),
       phaseSpacing = math.min(
         CampaignStyle.phaseSpacing,
         math.max(
@@ -699,11 +736,11 @@ class _IllustratedRoute {
       viewport.height,
       lowerMargin +
           CampaignStyle.upperMargin +
-          phaseSpacing * (puzzleCount - 1),
+          phaseSpacing * (puzzles.length - 1),
     );
     const landmarks = [.46, .68, .45];
     stops = [
-      for (var index = 0; index < puzzleCount; index++)
+      for (var index = 0; index < puzzles.length; index++)
         Offset(
           index < landmarks.length
               ? width * landmarks[index]
@@ -715,6 +752,18 @@ class _IllustratedRoute {
   }
 
   final Size viewport;
+  final int magicianIndex;
+
+  double visibleTop(ScrollController scroll) =>
+      height - viewport.height - (scroll.hasClients ? scroll.offset : 0);
+
+  Offset bendAfter(int index) {
+    final turn = index + 1 == magicianIndex
+        ? .20
+        : (index.isEven ? .095 : -.078);
+    return Offset.lerp(stops[index], stops[index + 1], .48)! +
+        Offset(width * turn, 0);
+  }
 
   double depthAt(double y, double visibleTop) =>
       ((y - visibleTop) / (viewport.height - lowerMargin)).clamp(0.0, 1.0);
@@ -741,13 +790,13 @@ class _IllustratedRoute {
 class _TrailPainter extends CustomPainter {
   _TrailPainter({
     required this.scroll,
-    required this.puzzleCount,
+    required this.puzzles,
     required this.unlocked,
     required this.titleCenter,
   }) : super(repaint: scroll);
 
   final ScrollController scroll;
-  final int puzzleCount;
+  final List<PuzzleDefinition> puzzles;
   final int unlocked;
   final double titleCenter;
 
@@ -756,10 +805,7 @@ class _TrailPainter extends CustomPainter {
     if (!scroll.hasClients || !scroll.position.hasContentDimensions) return;
     final viewportHeight = scroll.position.viewportDimension;
     if (viewportHeight <= 0) return;
-    final route = _IllustratedRoute(
-      Size(size.width, viewportHeight),
-      puzzleCount,
-    );
+    final route = _IllustratedRoute(Size(size.width, viewportHeight), puzzles);
     final viewportTop = size.height - viewportHeight;
     final mapInset = (size.width - route.width) / 2;
     final visibleTop = scroll.position.maxScrollExtent - scroll.offset;
@@ -776,11 +822,7 @@ class _TrailPainter extends CustomPainter {
       for (final (i, stop) in route.stops.indexed) ...[
         route.project(stop, visibleTop),
         if (i + 1 < route.stops.length)
-          route.project(
-            Offset.lerp(stop, route.stops[i + 1], .48)! +
-                Offset(route.width * (i.isEven ? .095 : -.078), 0),
-            visibleTop,
-          ),
+          route.project(route.bendAfter(i), visibleTop),
       ],
       Offset(title.dx, title.dy + 38),
     ];
@@ -823,7 +865,7 @@ class _TrailPainter extends CustomPainter {
   bool shouldRepaint(_TrailPainter oldDelegate) =>
       oldDelegate.unlocked != unlocked ||
       oldDelegate.titleCenter != titleCenter ||
-      oldDelegate.puzzleCount != puzzleCount ||
+      oldDelegate.puzzles != puzzles ||
       oldDelegate.scroll != scroll;
 }
 
