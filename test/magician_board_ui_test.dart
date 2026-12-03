@@ -164,7 +164,7 @@ void main() {
   });
 
   testWidgets(
-    'wildcard balls inherit the incoming shape and reset on backtracking',
+    'wildcard balls keep the incoming shape when the finger doubles back',
     (tester) async {
       final deal = await open(tester, '046');
       final tap = deal.lesson!;
@@ -203,12 +203,10 @@ void main() {
       expect(balls(), findsNWidgets(3));
       await pointer.moveTo(center(tester, deal, route.first));
       await tester.pump();
-      expect(
-        label(strings.labelWithDetail(pos, strings.elementWild)),
-        findsOneWidget,
-      );
-      expect(balls(), findsNWidgets(4));
+      expect(balls(), findsNWidgets(3));
       await pointer.cancel();
+      await tester.pump();
+      expect(balls(), findsNWidgets(4));
       await tester.tap(find.byTooltip(strings.howToPlay));
       await tester.pumpAndSettle();
       await selectHelpLesson(tester, strings, strings.elementTransmute);

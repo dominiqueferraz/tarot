@@ -72,6 +72,10 @@ void main() {
   }
 
   testWidgets(
+    'card taps tolerate drift and drags cannot fire on return',
+    checkCardTaps,
+  );
+  testWidgets(
     'quick traces survive sparse events and refill',
     checkQuickTraces,
   );

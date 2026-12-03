@@ -68,11 +68,60 @@ Future<void> checkQuickTraces(
 
   final next = await tester.startGesture(center('C7'));
   await next.moveTo(center('E7'));
+  await next.moveTo(center('C7'));
   await next.up();
   expect(
     deal.play('C7 D7 E7'.split(' ').map(puzzle.size.parseCell).toList()),
     isTrue,
   );
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+  BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+}
+
+Future<void> checkCardTaps(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '006');
+  final deal = ElementDeal(puzzle);
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: CardEdition.scenic,
+      unlockedPuzzle: puzzle.id,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, puzzle.id);
+  final rect = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = rect.width / puzzle.size.columns;
+  final card = puzzle.size.parseCell('F4');
+  final center = rect.topLeft + Offset(5.5 * pitch, 3.5 * pitch);
+  final s = lookupAppLocalizations(const Locale('en'));
+  final drag = await tester.startGesture(center);
+  await drag.moveTo(center + Offset(pitch, 0));
+  await drag.moveTo(center);
+  await drag.up();
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final tap = await tester.startGesture(center + Offset(.49 * pitch, 0));
+  await tap.moveTo(center + Offset(.64 * pitch, 0));
+  await tap.up();
+  expect(deal.play([card]), isTrue);
   await tester.pumpAndSettle();
   expect(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),

@@ -76,7 +76,7 @@
   "elementLargeRectangle": "Feche o retângulo grande passando pelas quatro Espadas.",
   "elementStrokeDirection": "Se começar na horizontal ou na vertical, siga pelas linhas e colunas. Se começar na diagonal, continue nas diagonais.",
   "elementTraceIntoSquare": "Ligue os dois Paus para que uma Copa caia no canto.",
-  "elementTrace": "Ligue dois ou mais símbolos vizinhos do mesmo naipe para removê-los.",
+  "elementTrace": "Ligue dois ou mais símbolos vizinhos do mesmo naipe para removê-los. Passe uma só vez por cada símbolo.",
   "elementCardRule": "Cartas em branco e numeradas podem começar no tabuleiro ou cair nele. Ligue símbolos do mesmo naipe até uma carta em branco vizinha. A quantidade e o naipe definem a carta. Cada símbolo conta para o objetivo do seu naipe. Toque nela onde parar.",
   "elementFillTwo": "Preencha a carta em branco com duas Espadas. Veja o Dois cair.",
   "elementPlaceTwo": "Coloque um Dois aqui para a cascata.",

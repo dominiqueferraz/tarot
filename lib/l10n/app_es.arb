@@ -76,7 +76,7 @@
   "elementLargeRectangle": "Cierra el rectángulo grande por las cuatro Espadas.",
   "elementStrokeDirection": "Si empiezas en horizontal o vertical, sigue por filas y columnas. Si empiezas en diagonal, sigue en diagonal.",
   "elementTraceIntoSquare": "Une los dos Bastos para que una Copa caiga en la esquina.",
-  "elementTrace": "Une dos o más símbolos adyacentes del mismo palo para retirarlos.",
+  "elementTrace": "Une dos o más símbolos adyacentes del mismo palo para retirarlos. Pasa una sola vez por cada símbolo.",
   "elementCardRule": "Las cartas en blanco y numeradas pueden empezar en el tablero o caer en él. Une símbolos del mismo palo hasta una carta en blanco adyacente. La cantidad y el palo determinan la carta. Cada símbolo cuenta para el objetivo de su palo. Tócala donde caiga.",
   "elementFillTwo": "Llena la carta en blanco con dos Espadas. Mira cómo cae el Dos.",
   "elementPlaceTwo": "Coloca aquí un Dos para la cascada.",

@@ -24,6 +24,10 @@ void main() {
     );
   });
   testWidgets(
+    'card taps tolerate drift and drags cannot fire on return',
+    (tester) => checkCardTaps(tester, loadedArt: art, loadedCatalog: catalog),
+  );
+  testWidgets(
     'quick traces survive sparse events and refill',
     (tester) =>
         checkQuickTraces(tester, loadedArt: art, loadedCatalog: catalog),

@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -329,6 +330,7 @@ class ElementPage extends StatefulWidget {
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin {
   Offset? previousSample;
+  bool withinTapSlop = false;
   late var deal = ElementDeal(widget.puzzle);
   List<int> path = [];
   int? pointer;
@@ -572,27 +574,40 @@ class _ElementPageState extends State<ElementPage>
     });
   }
 
-  void visit(int i) {
-    if (path.isNotEmpty &&
-        deal.size.nextStrokeAxis(
+  void visit(int cell, {bool adjacentOnly = false}) {
+    if (path.isEmpty) {
+      setState(() => path.add(cell));
+      return;
+    }
+    final size = deal.size;
+    if (path.length > 1 && path.last == path.first ||
+        size.nextStrokeAxis(
               path,
-              i,
+              cell,
               allowsDiamonds: deal.puzzle.allowsDiamonds,
             ) ==
             null) {
       return;
     }
-    setState(() {
-      if (path.length >= 2 && path[path.length - 2] == i) {
-        path.removeLast();
-      } else if (!path.contains(i) || i == path.first) {
-        path.add(i);
+    final dx = size.columnOf(cell) - size.columnOf(path.last);
+    final dy = size.rowOf(cell) - size.rowOf(path.last);
+    final distance = math.max(dx.abs(), dy.abs());
+    if (adjacentOnly && distance > 1) return;
+    final step = dy.sign * size.columns + dx.sign;
+    final segment = [for (var n = 1; n <= distance; n++) path.last + n * step];
+    for (final next in segment) {
+      if (!path.contains(next)) continue;
+      if (next != cell ||
+          next != path.first ||
+          deal.inspect([...path, ...segment]) == null) {
+        return;
       }
-    });
+    }
+    setState(() => path.addAll(segment));
   }
 
   void accessibleVisit(int i) {
-    if (deal.finished || resolving) return;
+    if (deal.finished || resolving || pointer != null) return;
     if (path.isEmpty &&
         (deal.board[i].numbered ||
             deal.board[i] == ElementTile.fool ||
@@ -608,7 +623,10 @@ class _ElementPageState extends State<ElementPage>
   }
 
   KeyEventResult key(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent || deal.finished || resolving) {
+    if (event is! KeyDownEvent ||
+        deal.finished ||
+        resolving ||
+        pointer != null) {
       return KeyEventResult.ignored;
     }
     final pressed = event.logicalKey;
@@ -1075,6 +1093,10 @@ class _ElementPageState extends State<ElementPage>
     void sampleTo(Offset end) {
       final start = previousSample!;
       final delta = end - start;
+      if (withinTapSlop) {
+        if (delta.distance <= math.min(kTouchSlop, pitch / 2)) return;
+        withinTapSlop = false;
+      }
       final steps = (delta.distance / (pitch * .25)).ceil();
       for (var step = 1; step <= steps; step++) {
         final at = start + delta * (step / steps);
@@ -1082,7 +1104,7 @@ class _ElementPageState extends State<ElementPage>
         if ((x - x.floor() - .5).abs() <= .38 &&
             (y - y.floor() - .5).abs() <= .38) {
           final cell = size.cellAt(x.floor(), y.floor());
-          if (cell != null) visit(cell);
+          if (cell != null) visit(cell, adjacentOnly: true);
         }
       }
       previousSample = end;
@@ -1111,6 +1133,7 @@ class _ElementPageState extends State<ElementPage>
         pointer = e.pointer;
         path = [];
         previousSample = at;
+        withinTapSlop = true;
         visit(cell);
       },
       onPointerMove: (e) {
@@ -1127,6 +1150,13 @@ class _ElementPageState extends State<ElementPage>
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
         sampleTo(e.localPosition);
+        if (!withinTapSlop && path.length == 1) {
+          setState(() {
+            pointer = null;
+            path = [];
+          });
+          return;
+        }
         commit();
       },
       child: SizedBox(
