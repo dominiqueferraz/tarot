@@ -832,19 +832,17 @@ class _ElementPageState extends State<ElementPage>
                       ),
                       pitch: pitch,
                       explanation: s.slowModeQuestion,
-                      actions: Wrap(
-                        alignment: WrapAlignment.end,
-                        children: [
-                          TextButton(
-                            onPressed: () => _answerSlowMode(false),
-                            child: Text(s.no),
-                          ),
-                          TextButton(
-                            onPressed: () => _answerSlowMode(true),
-                            child: Text(s.yes),
-                          ),
-                        ],
-                      ),
+                      actions: [
+                        DialogAction(
+                          label: s.no,
+                          kind: DialogActionKind.secondary,
+                          onPressed: () => _answerSlowMode(false),
+                        ),
+                        DialogAction(
+                          label: s.yes,
+                          onPressed: () => _answerSlowMode(true),
+                        ),
+                      ],
                     ),
                   ),
               ],

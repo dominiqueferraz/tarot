@@ -10,32 +10,37 @@ class GuideHint extends StatelessWidget {
     required this.placement,
     required this.pitch,
     required this.explanation,
-    this.actions,
+    this.actions = const [],
     super.key,
   });
 
   final HintPlacement placement;
   final double pitch;
   final String explanation;
-  final Widget? actions;
+  final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
     final (:x, :y, :tail) = placement;
     final anchor = Offset(x * pitch, y * pitch);
+    final hasActions = actions.isNotEmpty;
+    final insets = hasActions
+        ? const EdgeInsets.symmetric(horizontal: 16, vertical: 14)
+        : const EdgeInsets.fromLTRB(10, 7, 11, 8);
     final message = Text(
       explanation,
+      textAlign: hasActions ? TextAlign.center : TextAlign.start,
       textWidthBasis: TextWidthBasis.longestLine,
       style: labelType.copyWith(
-        fontSize: BoardStyle.hintTypeSize,
+        fontSize: hasActions ? 16 : BoardStyle.hintTypeSize,
         height: 1.22,
         letterSpacing: 0,
       ),
     );
     return IgnorePointer(
-      ignoring: actions == null,
+      ignoring: !hasActions,
       child: CustomSingleChildLayout(
-        delegate: _HintPosition(anchor, tail),
+        delegate: _HintPosition(anchor, tail, hasActions: hasActions),
         child: Semantics(
           container: true,
           liveRegion: true,
@@ -43,18 +48,40 @@ class GuideHint extends StatelessWidget {
             key: const Key('fool-help-bubble'),
             painter: _HintOutline(tail),
             child: Padding(
-              padding: EdgeInsets.fromLTRB(
-                10 + (tail == HintTail.left ? BoardStyle.hintTail : 0),
-                7 + (tail == HintTail.top ? BoardStyle.hintTail : 0),
-                11 + (tail == HintTail.right ? BoardStyle.hintTail : 0),
-                8 + (tail == HintTail.bottom ? BoardStyle.hintTail : 0),
-              ),
-              child: actions == null
+              padding:
+                  insets +
+                  EdgeInsets.fromLTRB(
+                    tail == HintTail.left ? BoardStyle.hintTail : 0,
+                    tail == HintTail.top ? BoardStyle.hintTail : 0,
+                    tail == HintTail.right ? BoardStyle.hintTail : 0,
+                    tail == HintTail.bottom ? BoardStyle.hintTail : 0,
+                  ),
+              child: !hasActions
                   ? message
-                  : Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [message, actions!],
+                  : SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 12,
+                        children: [
+                          message,
+                          OverflowBar(
+                            alignment: MainAxisAlignment.center,
+                            overflowAlignment: OverflowBarAlignment.center,
+                            spacing: 8,
+                            overflowSpacing: 8,
+                            children: [
+                              for (final action in actions)
+                                ConstrainedBox(
+                                  constraints: const BoxConstraints(
+                                    minWidth: 64,
+                                  ),
+                                  child: action,
+                                ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
             ),
           ),
@@ -65,7 +92,9 @@ class GuideHint extends StatelessWidget {
 }
 
 class _HintPosition extends SingleChildLayoutDelegate {
-  const _HintPosition(this.anchor, this.tail);
+  const _HintPosition(this.anchor, this.tail, {required this.hasActions});
+
+  final bool hasActions;
 
   final Offset anchor;
   final HintTail tail;
@@ -76,6 +105,7 @@ class _HintPosition extends SingleChildLayoutDelegate {
     final span = switch (tail) {
       HintTail.right => anchor.dx - BoardStyle.hintMargin,
       HintTail.left => board.width - anchor.dx - BoardStyle.hintMargin,
+      _ when hasActions => board.width - BoardStyle.hintMargin * 2,
       _ => board.width * .63,
     };
     return BoxConstraints(
@@ -113,7 +143,9 @@ class _HintPosition extends SingleChildLayoutDelegate {
 
   @override
   bool shouldRelayout(_HintPosition oldDelegate) =>
-      anchor != oldDelegate.anchor || tail != oldDelegate.tail;
+      anchor != oldDelegate.anchor ||
+      tail != oldDelegate.tail ||
+      hasActions != oldDelegate.hasActions;
 }
 
 class _HintOutline extends CustomPainter {
