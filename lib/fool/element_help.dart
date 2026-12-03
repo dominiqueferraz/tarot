@@ -179,9 +179,12 @@ class _ElementDemo extends StatelessWidget {
           final settle = ((time - .85) / .14).clamp(0.0, 1.0);
           return Center(
             child: ClipRect(
-              child: SizedBox(
+              child: Container(
                 width: window.width * pitch,
                 height: window.height * pitch,
+                foregroundDecoration: BoxDecoration(
+                  border: Border.all(color: mutedInk, width: 1.3),
+                ),
                 child: Stack(
                   clipBehavior: Clip.hardEdge,
                   children: [
