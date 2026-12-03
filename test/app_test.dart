@@ -1462,10 +1462,10 @@ void main() {
       expect(
         tester
             .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, english.fastMode),
+              find.widgetWithText(SwitchListTile, english.slowMode),
             )
             .value,
-        debugOptions,
+        isFalse,
       );
       if (!debugOptions) {
         expect(toggle, findsNothing);

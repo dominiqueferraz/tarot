@@ -191,9 +191,9 @@ The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed
 
 ## Home, path and album
 
-**Settings.** The Game tab contains Fast Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Display tab contains card theme and language.
+**Settings.** The Game tab contains Slow Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Display tab contains card theme and language.
 
-**Fast Mode.** This persistent switch plays game animations at twice their usual speed across all card themes. It defaults to on in debug-options builds and off otherwise. The device’s reduced-motion setting takes precedence.
+**Slow Mode.** All builds and card themes use fast animations by default. Turning on Slow Mode halves their speed. After the first chain reaction finishes at fast speed, a tutorial bubble asks whether to use Slow Mode. The next hint appears once the player answers. The game remembers the chosen speed. The device’s reduced-motion setting takes precedence.
 
 **Card theme.** Before the first Home visit, offer Scenic and Minimal on a plain surface. Show the same card at the same size from each deck. Each theme uses its complete 78-card deck with the illustrated interface. Let players change the theme in Settings. Progress, lives and earned trumps belong to the same player across both themes.
 

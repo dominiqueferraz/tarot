@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show SwitchListTile;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
+import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
@@ -130,7 +131,7 @@ Future<void> checkCardTaps(
   BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
 }
 
-Future<void> checkFastMode(
+Future<void> checkSlowMode(
   WidgetTester tester, {
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -140,29 +141,29 @@ Future<void> checkFastMode(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final art = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
-  var saved = false;
-  for (final enabled in [true, false]) {
+  var savedFast = true;
+  for (final slow in [true, false]) {
     await tester.pumpWidget(
       TarotSquaredApp(
-        key: ValueKey(enabled),
+        key: ValueKey(slow),
         catalog: catalog,
         artwork: art,
         initialCardEdition: CardEdition.scenic,
         initialLanguage: 'en',
         unlockedPuzzle: '016',
-        initialFastMode: saved,
-        saveFastMode: (value) async => saved = value,
+        initialFastMode: savedFast,
+        saveFastMode: (value) async => savedFast = value,
       ),
     );
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(s.settings));
     await tester.pumpAndSettle();
-    final toggle = find.widgetWithText(SwitchListTile, s.fastMode);
-    expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
+    final toggle = find.widgetWithText(SwitchListTile, s.slowMode);
+    expect(tester.widget<SwitchListTile>(toggle).value, !slow);
     await tester.tap(toggle);
     await tester.pumpAndSettle();
-    expect(tester.widget<SwitchListTile>(toggle).value, enabled);
-    expect(saved, enabled);
+    expect(tester.widget<SwitchListTile>(toggle).value, slow);
+    expect(savedFast, !slow);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
     await openPhase(tester, '016');
@@ -177,11 +178,11 @@ Future<void> checkFastMode(
     expect(vapour, findsOneWidget);
     if (tester.binding is AutomatedTestWidgetsFlutterBinding) {
       await tester.pump(const Duration(milliseconds: 200));
-      expect(vapour, enabled ? findsNothing : findsOneWidget);
-      if (!enabled) await tester.pump(const Duration(milliseconds: 120));
+      expect(vapour, slow ? findsOneWidget : findsNothing);
+      if (slow) await tester.pump(const Duration(milliseconds: 120));
       await tester.pump();
       expect(find.text(s.elementSaltAgeHint), findsNothing);
-      final duration = Duration(milliseconds: enabled ? 110 : 220);
+      final duration = Duration(milliseconds: slow ? 220 : 110);
       await tester.pump(duration - const Duration(milliseconds: 1));
       expect(find.text(s.elementSaltAgeHint), findsNothing);
       await tester.pump(const Duration(milliseconds: 1));
@@ -189,6 +190,72 @@ Future<void> checkFastMode(
     await tester.pumpAndSettle();
     expect(find.text(s.elementSaltAgeHint), findsOneWidget);
   }
+}
+
+Future<void> checkFirstCascadeSpeed(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+  Future<void> Function(String)? captureFrame,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == '005');
+  final deal = ElementDeal(puzzle);
+  final s = lookupAppLocalizations(const Locale('en'));
+  bool? savedFast;
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialCardEdition: CardEdition.scenic,
+      initialLanguage: 'en',
+      unlockedPuzzle: puzzle.id,
+      saveFastMode: (value) async => savedFast = value,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, puzzle.id);
+  final board = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = board.width / puzzle.size.columns;
+  Offset center(int i) =>
+      board.topLeft +
+      Offset(
+        (puzzle.size.columnOf(i) + .5) * pitch,
+        (puzzle.size.rowOf(i) + .5) * pitch,
+      );
+  final offer = find.text(s.slowModeQuestion);
+  while (deal.lesson != null) {
+    final path = deal.lesson!;
+    final cascade = deal.inspect(path)!.cascades;
+    expect(offer, findsNothing);
+    if (cascade) expect(find.text(s.elementCascadeHint), findsOneWidget);
+    final gesture = await tester.startGesture(center(path.first));
+    for (final cell in path.skip(1)) {
+      await gesture.moveTo(center(cell));
+    }
+    await gesture.up();
+    await tester.pumpAndSettle();
+    expect(deal.play(path), isTrue);
+    if (cascade) {
+      expect(offer, findsOneWidget);
+      expect(board.contains(tester.getCenter(offer)), isTrue);
+      expect(find.text(s.elementFillForSquare), findsNothing);
+      await captureFrame?.call('first-cascade-speed-question');
+      await tester.tap(find.text(s.yes));
+      await tester.pumpAndSettle();
+      expect(savedFast, isFalse);
+      expect(offer, findsNothing);
+      expect(find.text(s.elementFillForSquare), findsOneWidget);
+      expect(
+        find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+        findsOneWidget,
+      );
+      break;
+    }
+  }
+  expect(savedFast, isFalse);
 }
 
 Future<void> _pumpToAnimationFrame(
@@ -271,7 +338,12 @@ Future<void> checkFourRefill(
   final flame = find.byKey(const Key('sulfur-flame-B5'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
-    await tester.pump(Duration(milliseconds: elapsed));
+    await tester.pump(
+      GameMotion.durationOf(
+        tester.element(find.byType(ElementPage)),
+        Duration(milliseconds: elapsed),
+      ),
+    );
     expect(flame, findsOneWidget);
     expect(burst, findsNothing, reason: 'A card fill has no closed outline');
     expect(arrow, findsNothing);
@@ -353,6 +425,7 @@ Future<void> replayElementChapter(
   await tester.tap(find.text(s.play));
   await tester.pumpAndSettle();
   final freePlayShapeCascades = <ElementMove>{};
+  var sawCascade = false;
   var playedWideSwords = false;
   var checkedStraightStroke = false;
   for (final (index, puzzle) in catalog.puzzles.indexed) {
@@ -635,10 +708,16 @@ Future<void> replayElementChapter(
               const FakeAccessibilityFeatures();
           await tester.pump();
         }
+        final motionContext = tester.element(grid);
         await drag.up();
         if (renew) {
           await tester.pump();
-          await tester.pump(const Duration(milliseconds: 180));
+          await tester.pump(
+            GameMotion.durationOf(
+              motionContext,
+              const Duration(milliseconds: 180),
+            ),
+          );
           expect(find.byKey(const Key('fool-shuffle-burst')), findsOneWidget);
           final source = tester.widget<FadeTransition>(
             find.byKey(Key('evaporate-${puzzle.size.cellLabel(cells.first)}')),
@@ -649,7 +728,12 @@ Future<void> replayElementChapter(
               const FakeAccessibilityFeatures(disableAnimations: true);
         } else if (animateSalt) {
           await tester.pump();
-          await tester.pump(const Duration(milliseconds: 180));
+          await tester.pump(
+            GameMotion.durationOf(
+              motionContext,
+              const Duration(milliseconds: 180),
+            ),
+          );
           for (final cell in stroke.cells.where((i) => deal.board[i].grain)) {
             final label = puzzle.size.cellLabel(cell);
             expect(find.byKey(Key('salt-vapour-$label')), findsOneWidget);
@@ -804,10 +888,28 @@ Future<void> replayElementChapter(
         }
         expect(deal.play(cells), isTrue, reason: '${puzzle.id} $move');
         await tester.pump();
+        if (stroke.cascades) {
+          await tester.pumpAndSettle();
+          expect(
+            find.text(s.slowModeQuestion),
+            sawCascade ? findsNothing : findsOneWidget,
+          );
+          if (!sawCascade) {
+            await tester.tap(find.text(s.no));
+            await tester.pumpAndSettle();
+            expect(GameMotion.isFast(tester.element(grid)), isTrue);
+            sawCascade = true;
+          }
+        }
         if (tutorialFill) {
           expect(arrow, findsNothing);
           if (animateDrop) {
-            await tester.pump(const Duration(milliseconds: 240));
+            await tester.pump(
+              GameMotion.durationOf(
+                motionContext,
+                const Duration(milliseconds: 240),
+              ),
+            );
             final card = find.byWidgetPredicate(
               (w) => w is ElementGlyph && w.tile == ElementTile.sword2,
             );

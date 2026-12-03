@@ -340,7 +340,9 @@ class _ElementPageState extends State<ElementPage>
   ElementStroke? firing;
   bool settling = false;
   bool shuffled = false;
-  bool get resolving => firing != null || settling;
+  int? _cascadeChoiceCell;
+  bool get resolving =>
+      firing != null || settling || _cascadeChoiceCell != null;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
   static const normalFall = Duration(milliseconds: 220);
   static const formationFall = Duration(milliseconds: 440);
@@ -354,15 +356,17 @@ class _ElementPageState extends State<ElementPage>
     _revealLesson();
   }
 
-  void _revealLesson() {
+  Set<HelpMechanic> get _lessonTopics {
     final lesson = deal.lesson;
-    widget.helpProgress.reveal(
-      HelpMechanic.elementLesson(
-        deal,
-        lesson == null ? null : deal.inspect(lesson),
-      ),
+    return HelpMechanic.elementLesson(
+      deal,
+      lesson == null ? null : deal.inspect(lesson),
     );
   }
+
+  void _revealLesson() => widget.helpProgress.reveal(
+    _lessonTopics..remove(HelpMechanic.elementCascade),
+  );
 
   @override
   void dispose() {
@@ -473,12 +477,20 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
     }
     final learned = HelpMechanic.elementLesson(deal, action);
+    final askAboutSpeed =
+        action != null &&
+        action.cascades &&
+        GameMotion.isFast(context) &&
+        !widget.helpProgress.revealed.contains(HelpMechanic.elementCascade);
     final played = deal.play(route);
     if (played) {
       widget.helpProgress.reveal(learned);
       _revealLesson();
     }
     setState(() {
+      if (played && askAboutSpeed) {
+        _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
+      }
       firing = null;
       settling = played && animate;
       shuffled = action?.kind == ElementMove.renew;
@@ -498,7 +510,22 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
-    if (!played || !deal.finished) return;
+    if (played && _cascadeChoiceCell == null) _finishDeal();
+  }
+
+  void _answerSlowMode(bool slow) {
+    if (slow) GameMotion.of(context).onFastModeChanged(false);
+    setState(() => _cascadeChoiceCell = null);
+    if (!deal.finished) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) focus.requestFocus();
+      });
+    }
+    _finishDeal();
+  }
+
+  void _finishDeal() {
+    if (!deal.finished) return;
     if (deal.won) {
       widget.onClear(deal.stars);
     } else {
@@ -745,7 +772,7 @@ class _ElementPageState extends State<ElementPage>
         onBack: leave,
         onHelp: () => showElementHelp(
           context,
-          widget.helpProgress.revealed,
+          {...widget.helpProgress.revealed, ..._lessonTopics},
           widget.artwork,
           widget.catalog,
         ),
@@ -783,11 +810,47 @@ class _ElementPageState extends State<ElementPage>
             ],
           ),
         ),
-        board: (width, _) => Focus(
-          focusNode: focus,
-          onKeyEvent: key,
-          child: _board(width / deal.size.columns, s),
-        ),
+        board: (width, _) {
+          final pitch = width / deal.size.columns;
+          return Stack(
+            children: [
+              Focus(
+                focusNode: focus,
+                canRequestFocus: _cascadeChoiceCell == null,
+                onKeyEvent: key,
+                child: _board(pitch, s),
+              ),
+              if (_cascadeChoiceCell case final cell?) ...[
+                const Positioned.fill(child: ModalBarrier(dismissible: false)),
+                if (!settling)
+                  Positioned.fill(
+                    child: GuideHint(
+                      placement: (
+                        x: deal.size.columnOf(cell) + .5,
+                        y: deal.size.rowOf(cell) + .15,
+                        tail: HintTail.bottom,
+                      ),
+                      pitch: pitch,
+                      explanation: s.slowModeQuestion,
+                      actions: Wrap(
+                        alignment: WrapAlignment.end,
+                        children: [
+                          TextButton(
+                            onPressed: () => _answerSlowMode(false),
+                            child: Text(s.no),
+                          ),
+                          TextButton(
+                            onPressed: () => _answerSlowMode(true),
+                            child: Text(s.yes),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ],
+          );
+        },
       ),
     );
   }

@@ -634,19 +634,19 @@ void main() {
       expect(await preferences.getString(editionKey), 'minimal');
       await tester.tap(find.byTooltip(_english.settings));
       await tester.pumpAndSettle();
-      final fastMode = find.widgetWithText(SwitchListTile, _english.fastMode);
+      final slowMode = find.widgetWithText(SwitchListTile, _english.slowMode);
       final locked = find.widgetWithText(
         SwitchListTile,
         _english.playLockedLevels,
       );
-      expect(tester.widget<SwitchListTile>(fastMode).value, debugOptions);
+      expect(tester.widget<SwitchListTile>(slowMode).value, isFalse);
       if (debugOptions) {
         expect(tester.widget<SwitchListTile>(locked).value, isTrue);
       } else {
         expect(locked, findsNothing);
       }
       await screenshot(tester, 'settings-game');
-      await tester.tap(fastMode);
+      await tester.tap(slowMode);
       await tester.pumpAndSettle();
       if (debugOptions) {
         await tester.tap(locked);
@@ -667,10 +667,10 @@ void main() {
       expect(
         tester
             .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, _portuguese.fastMode),
+              find.widgetWithText(SwitchListTile, _portuguese.slowMode),
             )
             .value,
-        !debugOptions,
+        isTrue,
       );
       if (debugOptions) {
         expect(

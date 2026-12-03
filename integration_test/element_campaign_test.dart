@@ -80,8 +80,15 @@ void main() {
     checkQuickTraces,
   );
   testWidgets(
-    'Fast Mode saves the setting and speeds up a Salt trace',
-    checkFastMode,
+    'Slow Mode saves the setting and slows down a Salt trace',
+    checkSlowMode,
+  );
+  testWidgets(
+    'the first cascade asks about slow mode after the cards fire',
+    (tester) => checkFirstCascadeSpeed(
+      tester,
+      captureFrame: capture ? captureOpening : null,
+    ),
   );
   testWidgets(
     'forming a Four during Sulfur burnout uses a normal refill',

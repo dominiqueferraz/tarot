@@ -35,7 +35,7 @@ Future<void> main() async {
   var volumes = silentLevels;
   String? savedLanguage;
   CardEdition? savedEdition;
-  var fastMode = _debugOptionsEnabled;
+  var fastMode = GameMotion.defaultFast;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
   List<String>? savedHelp;
@@ -106,7 +106,8 @@ Future<void> main() async {
     debugPrint('Could not read the card theme: ${error.code}');
   }
   try {
-    fastMode = await preferences.getBool(_fastModeKey) ?? _debugOptionsEnabled;
+    fastMode =
+        await preferences.getBool(_fastModeKey) ?? GameMotion.defaultFast;
   } on PlatformException catch (error) {
     debugPrint('Could not read Fast Mode: ${error.code}');
   }
@@ -190,7 +191,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.initialLanguage,
     this.initialVolumes = silentLevels,
     this.saveVolumes,
-    this.initialFastMode = _debugOptionsEnabled,
+    this.initialFastMode = GameMotion.defaultFast,
     this.saveFastMode,
     this.saveLanguage,
     this.initialCardEdition,
@@ -391,14 +392,17 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       builder: (context, child) => _PortraitViewport(
         child: CardEditionScope(
           edition: _cardEdition ?? CardEdition.scenic,
-          child: GameMotion(fast: _fastMode, child: child!),
+          child: GameMotion(
+            fast: _fastMode,
+            onFastModeChanged: _setFastMode,
+            child: child!,
+          ),
         ),
       ),
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
           : _HomePage(
               audio: _audio,
-              onFastModeChanged: _setFastMode,
               onLanguageSelected: _selectLanguage,
               onCardEditionSelected: _selectCardEdition,
               onResetLevels: _resetLevels,
@@ -464,7 +468,6 @@ class _HomePage extends StatelessWidget {
     required this.audio,
     required this.onLanguageSelected,
     required this.onCardEditionSelected,
-    required this.onFastModeChanged,
     required this.onResetLevels,
     required this.playLockedLevels,
     required this.onPlay,
@@ -472,7 +475,6 @@ class _HomePage extends StatelessWidget {
 
   final Future<void> Function(Locale) onLanguageSelected;
   final ValueChanged<CardEdition> onCardEditionSelected;
-  final ValueChanged<bool> onFastModeChanged;
   final Future<bool> Function() onResetLevels;
   final ValueNotifier<bool>? playLockedLevels;
   final void Function(BuildContext) onPlay;
@@ -484,7 +486,6 @@ class _HomePage extends StatelessWidget {
         audio: audio,
         onResetLevels: onResetLevels,
         onCardEditionSelected: onCardEditionSelected,
-        onFastModeChanged: onFastModeChanged,
         playLockedLevels: playLockedLevels,
       ),
     );
@@ -583,13 +584,11 @@ class _SettingsDialog extends StatelessWidget {
     required this.audio,
     required this.onResetLevels,
     required this.onCardEditionSelected,
-    required this.onFastModeChanged,
     required this.playLockedLevels,
   });
 
   final Future<bool> Function() onResetLevels;
   final ValueChanged<CardEdition> onCardEditionSelected;
-  final ValueChanged<bool> onFastModeChanged;
   final ValueNotifier<bool>? playLockedLevels;
 
   static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
@@ -701,6 +700,7 @@ class _SettingsDialog extends StatelessWidget {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
     final edition = CardEditionScope.of(context);
+    final motion = GameMotion.of(context);
     const rowPadding = EdgeInsets.symmetric(horizontal: 10);
     final game = ListView(
       primary: false,
@@ -710,17 +710,17 @@ class _SettingsDialog extends StatelessWidget {
           activeTrackColor: washIndigo,
           activeThumbColor: ricePaper,
           contentPadding: rowPadding,
-          title: Text(strings.fastMode, style: boardValueType(20)),
+          title: Text(strings.slowMode, style: boardValueType(20)),
           subtitle: Text(
-            strings.fastModeDescription,
+            strings.slowModeDescription,
             style: labelType.copyWith(
               color: mutedInk,
               fontWeight: FontWeight.w400,
               letterSpacing: 0,
             ),
           ),
-          value: GameMotion.isFast(context),
-          onChanged: onFastModeChanged,
+          value: !motion.fast,
+          onChanged: (slow) => motion.onFastModeChanged(!slow),
         ),
         if (playLockedLevels case final setting?) ...[
           const Divider(height: 1, color: rule),

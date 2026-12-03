@@ -60,18 +60,31 @@ abstract final class CampaignStyle {
 }
 
 class GameMotion extends InheritedWidget {
-  const GameMotion({required this.fast, required super.child, super.key});
+  const GameMotion({
+    required this.fast,
+    required this.onFastModeChanged,
+    required super.child,
+    super.key,
+  });
 
+  static const defaultFast = true;
   final bool fast;
+  final ValueChanged<bool> onFastModeChanged;
+
+  static GameMotion of(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<GameMotion>()!;
 
   static bool isFast(BuildContext context) =>
-      context.dependOnInheritedWidgetOfExactType<GameMotion>()?.fast ?? false;
+      context.dependOnInheritedWidgetOfExactType<GameMotion>()?.fast ??
+      defaultFast;
 
   static Duration durationOf(BuildContext context, Duration normal) =>
       isFast(context) ? normal ~/ 2 : normal;
 
   @override
-  bool updateShouldNotify(GameMotion oldWidget) => fast != oldWidget.fast;
+  bool updateShouldNotify(GameMotion oldWidget) =>
+      fast != oldWidget.fast ||
+      onFastModeChanged != oldWidget.onFastModeChanged;
 }
 
 abstract final class BoardMotion {

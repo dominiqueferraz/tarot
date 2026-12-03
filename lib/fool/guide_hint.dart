@@ -10,18 +10,30 @@ class GuideHint extends StatelessWidget {
     required this.placement,
     required this.pitch,
     required this.explanation,
+    this.actions,
     super.key,
   });
 
   final HintPlacement placement;
   final double pitch;
   final String explanation;
+  final Widget? actions;
 
   @override
   Widget build(BuildContext context) {
     final (:x, :y, :tail) = placement;
     final anchor = Offset(x * pitch, y * pitch);
+    final message = Text(
+      explanation,
+      textWidthBasis: TextWidthBasis.longestLine,
+      style: labelType.copyWith(
+        fontSize: BoardStyle.hintTypeSize,
+        height: 1.22,
+        letterSpacing: 0,
+      ),
+    );
     return IgnorePointer(
+      ignoring: actions == null,
       child: CustomSingleChildLayout(
         delegate: _HintPosition(anchor, tail),
         child: Semantics(
@@ -37,15 +49,13 @@ class GuideHint extends StatelessWidget {
                 11 + (tail == HintTail.right ? BoardStyle.hintTail : 0),
                 8 + (tail == HintTail.bottom ? BoardStyle.hintTail : 0),
               ),
-              child: Text(
-                explanation,
-                textWidthBasis: TextWidthBasis.longestLine,
-                style: labelType.copyWith(
-                  fontSize: BoardStyle.hintTypeSize,
-                  height: 1.22,
-                  letterSpacing: 0,
-                ),
-              ),
+              child: actions == null
+                  ? message
+                  : Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [message, actions!],
+                    ),
             ),
           ),
         ),
