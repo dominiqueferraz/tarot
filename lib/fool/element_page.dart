@@ -176,6 +176,7 @@ void showElementHelp(
               if (examples[topic] case final example?)
                 _ElementDemo(example, artwork),
               Text(caption),
+              if (topic == null) Text(s.elementGuidedStars),
               if (topic == HelpMechanic.elementSalt) const SaltStages(),
               if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
             ],

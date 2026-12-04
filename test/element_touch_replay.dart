@@ -995,6 +995,7 @@ Future<void> replayElementChapter(
     final deal = await replay(switch (puzzle.id) {
       '012' || '018' => 'alternate',
       '021' || '024' => 'withFool',
+      '025' || '046' => 'lastMove',
       _ => 'clear',
     });
     expect(deal.won, isTrue);
@@ -1029,7 +1030,12 @@ Future<void> replayElementChapter(
         captureOpening != null) {
       await captureOpening('scenic-010-complete');
     }
-    expect(find.bySemanticsLabel(s.starRating(deal.stars)), findsOneWidget);
+    final expectedStars = switch (puzzle.id) {
+      '025' => 3,
+      '046' => 2,
+      _ => deal.stars,
+    };
+    expect(find.bySemanticsLabel(s.starRating(expectedStars)), findsOneWidget);
     expect(find.byType(DialogCloseButton), findsNothing);
     final back = find.widgetWithText(DialogAction, s.returnToPath);
     await tester.ensureVisible(back);

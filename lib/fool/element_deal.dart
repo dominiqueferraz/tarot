@@ -93,11 +93,12 @@ class ElementDeal {
   bool get won =>
       level.goals.entries.every((e) => (progress[e.key] ?? 0) >= e.value);
   bool get finished => won || remaining == 0;
+  int get freeMoves => math.max(0, moves - level.guide.length);
   int get stars => !won
       ? 0
-      : moves <= puzzle.par
+      : freeMoves <= puzzle.par
       ? 3
-      : moves <= (puzzle.par + puzzle.limit + 1) ~/ 2
+      : freeMoves <= (puzzle.par + puzzle.limit + 1) ~/ 2
       ? 2
       : 1;
   List<int>? get lesson =>

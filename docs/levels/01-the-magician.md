@@ -72,6 +72,8 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 | 049 | 7 / 7 / 9 | 12 | 1 wall | 117 / 119 |
 | 050 | 10 / 10 / 11 | 19 | 1 Salt | 244 / 233 |
 
+On 025, the final-move replay spends four turns on the Sulfur lesson and 21 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 25 on player choices, earning two stars. Both replays displayed and saved those ratings in Scenic and Minimal on an iPhone 18 Pro simulator (iOS 27.0).
+
 In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move twelve. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).

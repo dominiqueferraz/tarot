@@ -80,6 +80,7 @@
   "elementLargeRectangle": "Close the large rectangle through the four Swords.",
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",
   "elementTraceIntoSquare": "Trace the two Wands to let a Cup drop into the corner.",
+  "elementGuidedStars": "Guided moves use a turn. Only moves you choose count toward your star rating.",
   "elementTrace": "Trace two or more adjacent pips of one suit to clear them. Visit each pip once.",
   "elementCardRule": "Blank and numbered cards can start on the board or drop in. Trace matching pips into a neighbouring blank to fill it. Their suit and number set the card. Each pip counts toward its suit goal. Tap it where it lands.",
   "elementFillTwo": "Fill the blank with two Swords. Watch the Two drop.",

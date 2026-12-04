@@ -20,8 +20,8 @@ void main() {
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
   final summary = <String>[
-    'Level | Objective | Fastest | Three-star par | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3)',
-    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
+    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3)',
+    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
   ];
   tearDownAll(() {
     final file = File('build/element-difficulty.md');
@@ -44,7 +44,7 @@ void main() {
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
       for (final entry in runs.entries) {
         final d = ElementDeal(p);
-        var taps = 0, miss = false;
+        var freeMoves = 0, taps = 0, miss = false;
         for (final text in entry.value.split(';')) {
           final path = text.split(' ').map(p.size.parseCell).toList();
           final action = d.inspect(path)!;
@@ -53,6 +53,7 @@ void main() {
             final gain = d.gains(action);
             miss = d.options(traceDepth: 7).any((alt) => d.gains(alt) > gain);
           }
+          if (d.lesson == null) freeMoves++;
           expect(d.play(path), isTrue, reason: '${p.id} ${entry.key} $text');
           expect(
             d.board.where((tile) => tile == ElementTile.blank).length,
@@ -61,6 +62,14 @@ void main() {
         }
         expect(d.finished, isTrue);
         expect(d.won, entry.key != 'loss');
+        expect(d.freeMoves, freeMoves);
+        final expectedStars = switch (freeMoves) {
+          _ when !d.won => 0,
+          _ when freeMoves <= p.par => 3,
+          _ when freeMoves <= p.par + ((p.limit - p.par) / 2).ceil() => 2,
+          _ => 1,
+        };
+        expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');
         if (!d.won) expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
         if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
@@ -142,7 +151,7 @@ void main() {
               final calibrated = cutoffs.reduce(
                 (a, b) => distance(a) < distance(b) ? a : b,
               );
-              expect(p.par, calibrated, reason: '${p.id} three-star cutoff');
+              expect(p.par, calibrated, reason: '${p.id} base par');
             } else {
               verifiedStars = ratings.skip(1).join(' / ');
               medianMoves = winningMoves[(clears - 1) ~/ 2];
@@ -193,7 +202,7 @@ void main() {
           .map((e) => '${e.value} ${e.key.name}')
           .join(' + ');
       summary.add(
-        "${p.id} | $goals | $reference | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars",
+        "${p.id} | $goals | $reference | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars",
       );
     });
   }
