@@ -98,6 +98,12 @@ class ElementDeal {
   bool get won =>
       level.goals.entries.every((e) => (progress[e.key] ?? 0) >= e.value);
   bool get finished => won || remaining == 0;
+  bool canPlaceArcana(int cell) =>
+      !finished &&
+      lesson == null &&
+      cell >= 0 &&
+      cell < board.length &&
+      board[cell].pip;
   int get freeMoves => math.max(0, moves - level.guide.length);
   int get stars => !won
       ? 0

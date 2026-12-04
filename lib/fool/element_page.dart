@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart' show kTouchSlop;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,6 +15,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
 import '../lives_indicator.dart';
 import '../visuals.dart';
+import 'arcana_reserve.dart';
 import 'board_footprint.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
@@ -26,6 +29,7 @@ import 'puzzle_presentation.dart';
 import 'tableau_art.dart';
 
 part 'element_help.dart';
+part 'element_reserve_bar.dart';
 part 'element_magician_art.dart';
 
 String elementName(AppLocalizations s, ElementTile tile) {
@@ -100,8 +104,9 @@ void showElementHelp(
   BuildContext context,
   Set<HelpMechanic> revealed,
   Artwork artwork,
-  PuzzleCatalog catalog,
-) {
+  PuzzleCatalog catalog, {
+  HelpMechanic? startAt,
+}) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
     (null, s.helpTraceTab, s.elementTrace),
@@ -142,11 +147,7 @@ void showElementHelp(
         s.elementSaltShapeRule,
       ),
     if (revealed.contains(HelpMechanic.elementFool))
-      (
-        HelpMechanic.elementFool,
-        s.foolChapter,
-        s.elementRenew,
-      ),
+      (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
     if (revealed.contains(HelpMechanic.elementFour))
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
     if (revealed.contains(HelpMechanic.elementSulfur))
@@ -156,33 +157,54 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementSpark))
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
     if (revealed.contains(HelpMechanic.elementMagician))
-      (
-        HelpMechanic.elementMagician,
-        s.elementTransmute,
-        s.elementMagicianHint,
-      ),
+      (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
+    if (revealed.contains(HelpMechanic.arcanaReserve))
+      (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
     context: context,
-    builder: (context) => MechanicPages([
-      for (final (topic, title, caption) in rules)
-        (
-          title,
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            spacing: 12,
-            children: [
-              if (examples[topic] case final example?)
-                _ElementDemo(example, artwork),
-              Text(caption),
-              if (topic == null) Text(s.elementGuidedStars),
-              if (topic == HelpMechanic.elementSalt) const SaltStages(),
-              if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
-            ],
+    builder: (context) => MechanicPages(
+      [
+        for (final (topic, title, caption) in rules)
+          (
+            title,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                if (examples[topic] case final example?)
+                  if (topic == HelpMechanic.arcanaReserve)
+                    _ReserveCascadeDemo(example, artwork)
+                  else
+                    _ElementDemo(example, artwork),
+                Text(caption),
+                if (topic == HelpMechanic.arcanaReserve)
+                  Text(s.reserveDrawRule),
+                if (topic == null) Text(s.elementGuidedStars),
+                if (topic == HelpMechanic.elementSalt) const SaltStages(),
+                if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
+              ],
+            ),
           ),
-        ),
-    ]),
+        if (revealed.contains(HelpMechanic.arcanaReserve))
+          (
+            s.reservePlacementTitle,
+            Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 12,
+              children: [
+                _ReservePlacementDemo(artwork),
+                Text(s.reservePlacementRule),
+              ],
+            ),
+          ),
+      ],
+      initialPage: math.max(
+        0,
+        rules.indexWhere((entry) => entry.$1 == startAt),
+      ),
+    ),
   );
 }
 
@@ -313,6 +335,8 @@ class ElementPage extends StatefulWidget {
     required this.catalog,
     this.reward,
     this.fragment,
+    this.reserve,
+    this.earnedArcana = const [],
     super.key,
   });
   final PuzzleDefinition puzzle;
@@ -324,6 +348,8 @@ class ElementPage extends StatefulWidget {
   final VoidCallback? onTrace;
   final Future<void> Function(BuildContext)? reward;
   final FoolFragment? fragment;
+  final ArcanaReserve? reserve;
+  final List<ElementTile> earnedArcana;
   @override
   State<ElementPage> createState() => _ElementPageState();
 }
@@ -342,6 +368,35 @@ class _ElementPageState extends State<ElementPage>
   bool settling = false;
   bool shuffled = false;
   int? _cascadeChoiceCell;
+  ElementTile? _placing, _award;
+  int? _feedbackCell, _rolledChance;
+  Timer? _gaugeTimer;
+  bool _suggestCascade = false;
+  bool _explainedChance = false;
+  bool get hasReserve =>
+      widget.reserve != null && widget.earnedArcana.isNotEmpty;
+
+  ElementStroke? get _suggestion {
+    if (!_suggestCascade ||
+        deal.moves >= deal.level.reserveLesson.length ||
+        _placing != null) {
+      return null;
+    }
+    return deal.inspect(deal.level.reserveLesson[deal.moves]);
+  }
+
+  void _place(int cell) {
+    final card = _placing;
+    if (card == null || resolving || !widget.reserve!.place(deal, cell, card)) {
+      return;
+    }
+    setState(() {
+      _placing = null;
+      _suggestCascade = false;
+      _feedbackCell = null;
+    });
+  }
+
   bool get resolving =>
       firing != null || settling || _cascadeChoiceCell != null;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
@@ -354,6 +409,8 @@ class _ElementPageState extends State<ElementPage>
   @override
   void initState() {
     super.initState();
+    _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
+    if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
   }
 
@@ -371,6 +428,7 @@ class _ElementPageState extends State<ElementPage>
 
   @override
   void dispose() {
+    _gaugeTimer?.cancel();
     evaporation.dispose();
     focus.dispose();
     super.dispose();
@@ -422,13 +480,18 @@ class _ElementPageState extends State<ElementPage>
   }
 
   Future<void> commit() async {
-    if (resolving) return;
+    if (resolving || _placing != null) return;
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
     if (accepted) {
+      if (_suggestCascade &&
+          (deal.moves + 1 >= deal.level.reserveLesson.length ||
+              !listEquals(route, deal.level.reserveLesson[deal.moves]))) {
+        _suggestCascade = false;
+      }
       if (route.length > 1) widget.onTrace?.call();
       if (action.hasAreaEffect) HapticFeedback.lightImpact();
     }
@@ -482,6 +545,25 @@ class _ElementPageState extends State<ElementPage>
         !widget.helpProgress.revealed.contains(HelpMechanic.elementCascade);
     final played = deal.play(route);
     if (played) {
+      final roll = hasReserve
+          ? widget.reserve!.resolve(
+              action!,
+              widget.earnedArcana,
+              chapterCard: widget.puzzle.chapterArcana,
+            )
+          : null;
+      if (roll != null) {
+        _gaugeTimer?.cancel();
+        _award = roll.card;
+        _rolledChance = roll.card == null ? null : roll.chance;
+        if (!_explainedChance || roll.card != null) _feedbackCell = route.last;
+        _explainedChance = true;
+        if (roll.card != null) {
+          _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
+            if (mounted) setState(() => _rolledChance = null);
+          });
+        }
+      }
       widget.helpProgress.reveal(learned);
       _revealLesson();
     }
@@ -569,6 +651,19 @@ class _ElementPageState extends State<ElementPage>
                     Flexible(child: Text(s.journeyFragmentFound)),
                   ],
                 ),
+              if (_feedbackCell != null && _award != null)
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SizedBox.square(
+                      dimension: 32,
+                      child: ElementGlyph(_award!, widget.artwork),
+                    ),
+                    Flexible(
+                      child: Text(s.reserveEarned(elementName(s, _award!))),
+                    ),
+                  ],
+                ),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
           ),
@@ -592,7 +687,12 @@ class _ElementPageState extends State<ElementPage>
       );
       if (!mounted) return;
       if (retry == true) {
-        setState(() => deal = ElementDeal(widget.puzzle));
+        setState(() {
+          deal = ElementDeal(widget.puzzle);
+          _placing = null;
+          _feedbackCell = null;
+          _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
+        });
       } else {
         await leave();
       }
@@ -601,7 +701,10 @@ class _ElementPageState extends State<ElementPage>
 
   void visit(int cell, {bool adjacentOnly = false}) {
     if (path.isEmpty) {
-      setState(() => path.add(cell));
+      setState(() {
+        _feedbackCell = null;
+        path.add(cell);
+      });
       return;
     }
     final size = deal.size;
@@ -633,6 +736,10 @@ class _ElementPageState extends State<ElementPage>
 
   void accessibleVisit(int i) {
     if (deal.finished || resolving || pointer != null) return;
+    if (_placing != null) {
+      _place(i);
+      return;
+    }
     if (path.isEmpty &&
         (deal.board[i].numbered ||
             deal.board[i] == ElementTile.fool ||
@@ -673,9 +780,16 @@ class _ElementPageState extends State<ElementPage>
     } else if (pressed == LogicalKeyboardKey.space) {
       accessibleVisit(keyboardCell);
     } else if (pressed == LogicalKeyboardKey.enter) {
-      commit();
+      if (_placing != null) {
+        _place(keyboardCell);
+      } else {
+        commit();
+      }
     } else if (pressed == LogicalKeyboardKey.escape) {
-      setState(() => path = []);
+      setState(() {
+        path = [];
+        _placing = null;
+      });
     } else {
       return KeyEventResult.ignored;
     }
@@ -774,6 +888,37 @@ class _ElementPageState extends State<ElementPage>
           widget.artwork,
           widget.catalog,
         ),
+        frameBelowHeaderStatus: hasReserve,
+        headerStatus: hasReserve
+            ? _ReserveBar(
+                artwork: widget.artwork,
+                reserve: widget.reserve!,
+                chance: _rolledChance ?? widget.reserve!.chance,
+                cards: widget.earnedArcana,
+                selected: _placing,
+                enabled:
+                    !resolving &&
+                    !deal.finished &&
+                    deal.lesson == null &&
+                    deal.board.any((tile) => tile.pip) &&
+                    pointer == null &&
+                    path.isEmpty,
+                onSelect: (card) {
+                  setState(() {
+                    _placing = _placing == card ? null : card;
+                    _feedbackCell = null;
+                  });
+                  focus.requestFocus();
+                },
+                onHelp: () => showElementHelp(
+                  context,
+                  {...widget.helpProgress.revealed, HelpMechanic.arcanaReserve},
+                  widget.artwork,
+                  widget.catalog,
+                  startAt: HelpMechanic.arcanaReserve,
+                ),
+              )
+            : const SizedBox.shrink(),
         minimumRailWidth: deal.level.goals.keys.any((tile) => tile.numbered)
             ? BoardStyle.controlSize * (deal.level.goals.length + 1) +
                   BoardStyle.trayInset * 2
@@ -1070,8 +1215,8 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
-    final guided = !resolving && path.isEmpty && deal.lesson != null
-        ? deal.inspect(deal.lesson!)
+    final guided = !resolving && path.isEmpty
+        ? (deal.lesson == null ? _suggestion : deal.inspect(deal.lesson!))
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
     final displayed = guided ?? preview;
@@ -1164,7 +1309,12 @@ class _ElementPageState extends State<ElementPage>
       key: const Key('element-board'),
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
-        if (deal.finished || firing != null || pointer != null) return;
+        if (_placing != null ||
+            deal.finished ||
+            firing != null ||
+            pointer != null) {
+          return;
+        }
         final at = e.localPosition;
         final cell = size.cellAt(
           (at.dx / pitch).floor(),
@@ -1234,11 +1384,13 @@ class _ElementPageState extends State<ElementPage>
                     container: tiles[i] == ElementTile.stone,
                     selected: areaPreview.contains(i) ? true : null,
                     button:
+                        (_placing == null || deal.canPlaceArcana(i)) &&
                         tiles[i] != ElementTile.water &&
                         tiles[i] != ElementTile.stone,
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
                     onTap:
-                        tiles[i] == ElementTile.water ||
+                        (_placing != null && !deal.canPlaceArcana(i)) ||
+                            tiles[i] == ElementTile.water ||
                             tiles[i] == ElementTile.stone
                         ? null
                         : () => accessibleVisit(i),
@@ -1247,7 +1399,9 @@ class _ElementPageState extends State<ElementPage>
                           ? DecorationPosition.foreground
                           : DecorationPosition.background,
                       decoration: BoxDecoration(
-                        color: highlighted.contains(i)
+                        color: _placing != null && deal.canPlaceArcana(i)
+                            ? const Color(0x60F6CC61)
+                            : highlighted.contains(i)
                             ? areaPreview.contains(i)
                                   ? const Color(0x45F6CC61)
                                   : const Color(0x70F6CC61)
@@ -1337,6 +1491,39 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
+              if (_placing != null)
+                Positioned.fill(
+                  child: GestureDetector(
+                    excludeFromSemantics: true,
+                    behavior: HitTestBehavior.opaque,
+                    onTapUp: (event) {
+                      final at = event.localPosition;
+                      final cell = size.cellAt(
+                        (at.dx / pitch).floor(),
+                        (at.dy / pitch).floor(),
+                      );
+                      if (cell != null) _place(cell);
+                    },
+                    onPanUpdate: (_) {},
+                  ),
+                ),
+              if (_placing != null ||
+                  _feedbackCell != null && !resolving && !deal.finished)
+                Positioned.fill(
+                  child: GuideHint(
+                    pitch: pitch,
+                    placement: _hintPlacement([
+                      _placing == null
+                          ? _feedbackCell!
+                          : deal.board.indexWhere((tile) => tile.pip),
+                    ]),
+                    explanation: _placing != null
+                        ? s.reservePlace
+                        : _award == null
+                        ? s.reserveMiss
+                        : s.reserveAward(elementName(s, _award!)),
+                  ),
+                ),
               if (guided != null)
                 Positioned.fill(
                   child: GuideHint(
@@ -1349,7 +1536,9 @@ class _ElementPageState extends State<ElementPage>
                             ]
                           : [...guided.path, ...watchedSulfur],
                     ),
-                    explanation: hint(s, guided),
+                    explanation: _suggestCascade && deal.lesson == null
+                        ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)
+                        : hint(s, guided),
                   ),
                 ),
             ],

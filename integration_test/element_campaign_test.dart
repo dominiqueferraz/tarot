@@ -11,6 +11,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/main.dart';
@@ -41,6 +42,8 @@ void main() {
             ? find.byKey(const Key('campaign-replay-surface'))
             : name.endsWith('-launch')
             ? find.byKey(const Key('phase-preview'))
+            : name.contains('-reserve-help-')
+            ? find.byType(MechanicPages)
             : find.byType(ElementPage),
       );
       while (boundary is! RenderRepaintBoundary) {
@@ -71,6 +74,18 @@ void main() {
     debugPrint('Board screenshot ${output.path}');
   }
 
+  for (final edition in CardEdition.values) {
+    testWidgets(
+      'earn and place a reserve card in ${edition.name}',
+      (tester) => checkArcanaReserve(
+        tester,
+        edition: edition,
+        captureState: capture
+            ? (state) => captureOpening('${edition.name}-reserve-$state', gestureFrame: tester)
+            : null,
+      ),
+    );
+  }
   testWidgets(
     'card taps tolerate drift and drags cannot fire on return',
     checkCardTaps,

@@ -10,7 +10,12 @@ import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
 
-typedef _GameplayStage = ({Rect stage, Rect window, Rect? title});
+typedef _GameplayStage = ({
+  Rect stage,
+  Rect window,
+  Rect? header,
+  bool fitSubject,
+});
 
 typedef PaintedTargetFeedback = ({
   TargetKind kind,
@@ -85,7 +90,8 @@ class GameplayPainting extends StatefulWidget {
     required this.scene,
     required this.artwork,
     required this.artAnchor,
-    required this.titleAnchor,
+    required this.headerAnchor,
+    required this.fitSubject,
     required this.trayAnchor,
     this.feedback = noFeedback,
     this.animation,
@@ -101,7 +107,8 @@ class GameplayPainting extends StatefulWidget {
   final PuzzleScene scene;
   final Artwork artwork;
   final GlobalKey artAnchor;
-  final GlobalKey titleAnchor;
+  final GlobalKey headerAnchor;
+  final bool fitSubject;
   final GlobalKey trayAnchor;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
   final Listenable? animation;
@@ -155,7 +162,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     final world = _world.currentContext?.findRenderObject();
     final anchor = widget.artAnchor.currentContext?.findRenderObject();
     final tray = widget.trayAnchor.currentContext?.findRenderObject();
-    final plaque = widget.titleAnchor.currentContext?.findRenderObject();
+    final headerBox = widget.headerAnchor.currentContext?.findRenderObject();
     if (world is! RenderBox ||
         anchor is! RenderBox ||
         tray is! RenderBox ||
@@ -167,10 +174,15 @@ class _GameplayPaintingState extends State<GameplayPainting> {
         anchor.localToGlobal(Offset.zero, ancestor: world) & anchor.size;
     final board = tray.localToGlobal(Offset.zero, ancestor: world);
     final window = Rect.fromLTWH(0, 0, size.width, board.dy);
-    final title = plaque is RenderBox && plaque.hasSize
-        ? plaque.localToGlobal(Offset.zero, ancestor: world) & plaque.size
+    final header = headerBox is RenderBox && headerBox.hasSize
+        ? headerBox.localToGlobal(Offset.zero, ancestor: world) & headerBox.size
         : null;
-    return (stage: stage, window: window, title: title);
+    return (
+      stage: stage,
+      window: window,
+      header: header,
+      fitSubject: widget.fitSubject,
+    );
   }
 
   @override
@@ -343,11 +355,29 @@ class GameplayComposition {
     bottom: painting.top + foolFeet * painting.height,
   );
 
-  Rect place(Size image, Rect stage, Rect window, {Rect? title}) {
-    final painted = image * (window.width / image.width);
-    final midpoint = ((title?.bottom ?? stage.top) + window.bottom) / 2;
-    return Offset(window.left, midpoint - _subjectCenter * painted.height) &
-        painted;
+  Rect place(
+    Size image,
+    Rect stage,
+    Rect window, {
+    Rect? header,
+    bool fitSubject = false,
+  }) {
+    final top = header?.bottom ?? stage.top;
+    final midpoint = (top + window.bottom) / 2;
+    final fullHeight = image.height * window.width / image.width;
+    final height = fitSubject
+        ? math.min(
+            fullHeight,
+            math.max(1.0, window.bottom - top - 2 * BoardStyle.spacing) /
+                (foolFeet - _subjectTop),
+          )
+        : fullHeight;
+    return Rect.fromLTWH(
+      window.left,
+      midpoint - _subjectCenter * height,
+      window.width,
+      height,
+    );
   }
 
   Rect _inImage(Rect fraction, Rect image) => Rect.fromLTWH(
@@ -380,7 +410,8 @@ class _SceneryPainter extends CustomPainter {
       source.size,
       anchor.stage,
       anchor.window,
-      title: anchor.title,
+      header: anchor.header,
+      fitSubject: anchor.fitSubject,
     );
     final brush = Paint()
       ..isAntiAlias = false
@@ -439,7 +470,8 @@ class _GoalLightPainter extends CustomPainter {
       imageSize,
       anchor.stage,
       anchor.window,
-      title: anchor.title,
+      header: anchor.header,
+      fitSubject: anchor.fitSubject,
     );
     for (final MapEntry(key: label, value: state) in feedback().entries) {
       final region = composition.goals[label];

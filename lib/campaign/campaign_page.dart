@@ -12,6 +12,8 @@ import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_help.dart';
 import '../fool/puzzle_page.dart';
 import '../fool/element_page.dart';
+import '../fool/arcana_reserve.dart';
+import '../fool/element_level.dart';
 import '../fool/puzzle_presentation.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -34,6 +36,7 @@ class CampaignPage extends StatefulWidget {
     required this.onClear,
     this.allowLockedLevels = false,
     this.audio,
+    this.reserve,
     super.key,
   });
 
@@ -45,6 +48,7 @@ class CampaignPage extends StatefulWidget {
   final void Function(PuzzleDefinition, int stars) onClear;
   final bool allowLockedLevels;
   final GameAudio? audio;
+  final ArcanaReserve? reserve;
 
   @override
   State<CampaignPage> createState() => _CampaignPageState();
@@ -272,6 +276,21 @@ class _CampaignPageState extends State<CampaignPage> {
               helpProgress: helpProgress,
               artwork: widget.artwork,
               lives: widget.lives,
+              reserve:
+                  !locked &&
+                      (puzzle.id == ArcanaReserve.debut ||
+                          widget.helpProgress.revealed.contains(
+                            HelpMechanic.arcanaReserve,
+                          ))
+                  ? widget.reserve
+                  : null,
+              earnedArcana: [
+                if (widget.catalog.puzzles
+                    .take(_unlockedIndex)
+                    .any((p) => p.awardsFool))
+                  ElementTile.fool,
+                if (_ownsMagician) ElementTile.magician,
+              ],
               onClear: cleared,
               onTrace: widget.audio?.trace,
               fragment: fragmentReward,

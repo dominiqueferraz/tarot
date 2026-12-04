@@ -102,11 +102,10 @@ class ElementLevel {
        sulfurEvery = data['sulfurEvery'] as int? ?? 0,
        magicianArrival = data['magicianArrival'] as int? ?? 0,
        sulfurLines = data['sulfurLines'] as bool? ?? false,
-       guide = List.unmodifiable(
-         (data['lesson'] as List).cast<String>().map(
-           (path) =>
-               List<int>.unmodifiable(path.split(' ').map(size.parseCell)),
-         ),
+       guide = _paths(data['lesson'] as List, size),
+       reserveLesson = _paths(
+         data['reserveLesson'] as List? ?? const [],
+         size,
        ) {
     if (goals.isEmpty ||
         goals.values.any((n) => n <= 0) ||
@@ -137,5 +136,12 @@ class ElementLevel {
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
   final bool sulfurLines;
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
-  final List<List<int>> guide;
+  final List<List<int>> guide, reserveLesson;
+
+  static List<List<int>> _paths(List paths, BoardSize size) =>
+      List.unmodifiable(
+        paths.cast<String>().map(
+          (path) => List<int>.unmodifiable(path.split(' ').map(size.parseCell)),
+        ),
+      );
 }

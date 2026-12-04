@@ -1249,6 +1249,7 @@
       "id": "041",
       "scene": "winter041",
       "textKey": "looseType",
+      "reserveLesson": ["F1 F2", "F1 F2"],
       "board": [
         "..OCSSO",
         "W_aaWSO",

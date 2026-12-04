@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import 'arcana_reserve.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
@@ -40,11 +41,13 @@ enum HelpMechanic {
   elementStone,
   elementSpark,
   elementMagician,
-  elementRankGoals;
+  elementRankGoals,
+  arcanaReserve;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements!;
     return {
+      if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
       if (level.maxRank > 0) ...{

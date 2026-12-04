@@ -190,6 +190,7 @@ Future<void> showMagicianAward(BuildContext context) {
         children: [
           const _MagicianCard(),
           Text(strings.elementMagicianHint, textAlign: TextAlign.center),
+          Text(strings.reserveMagicianAward, textAlign: TextAlign.center),
         ],
       ),
     ),

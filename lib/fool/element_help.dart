@@ -94,6 +94,17 @@ class _HelpMove {
         }
       }
     }
+    for (final puzzle in catalog.puzzles.where(
+      (p) => p.elements?.reserveLesson.isNotEmpty == true,
+    )) {
+      final deal = ElementDeal(puzzle);
+      for (final path in deal.level.reserveLesson) {
+        final stroke = deal.inspect(path);
+        if (stroke == null) break;
+        final move = _HelpMove(deal, stroke);
+        if (stroke.cascades) examples[HelpMechanic.arcanaReserve] = move;
+      }
+    }
     return examples;
   }
 
@@ -362,4 +373,118 @@ class _HelpGesture extends CustomPainter {
 
   @override
   bool shouldRepaint(_HelpGesture old) => true;
+}
+
+class _ReserveCascadeDemo extends StatelessWidget {
+  const _ReserveCascadeDemo(this.move, this.artwork);
+  final _HelpMove move;
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) {
+    final time = LessonMotion.of(context);
+    final gain = MediaQuery.disableAnimationsOf(context)
+        ? 1.0
+        : ((time - .60) / .23).clamp(0.0, 1.0);
+    return ExcludeSemantics(
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 18,
+        children: [
+          Flexible(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 116),
+              child: _ElementDemo(move, artwork),
+            ),
+          ),
+          Column(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 4,
+            children: [
+              _ReserveGauge(.8 + .2 * gain),
+              const Icon(Icons.arrow_downward, size: 18, color: mutedInk),
+              Opacity(
+                opacity: gain,
+                child: SizedBox.square(
+                  dimension: 34,
+                  child: ElementGlyph(ElementTile.fool, artwork),
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ReservePlacementDemo extends StatelessWidget {
+  const _ReservePlacementDemo(this.artwork);
+  final Artwork artwork;
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.disableAnimationsOf(context);
+    final time = LessonMotion.of(context);
+    final placed = still || time >= .68;
+    final choosing = still || time >= .20;
+    Widget cell(ElementTile original, {bool destination = false}) {
+      final highlighted = choosing && original.pip && (!placed || destination);
+      return Container(
+        width: 44,
+        height: 44,
+        padding: const EdgeInsets.all(5),
+        decoration: BoxDecoration(
+          color: highlighted ? paleGold : BoardStyle.lightCell,
+          border: Border.all(color: BoardStyle.gridInk, width: .8),
+        ),
+        child: ElementGlyph(
+          destination && placed ? ElementTile.fool : original,
+          artwork,
+        ),
+      );
+    }
+
+    return ExcludeSemantics(
+      child: Center(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 12,
+            children: [
+              StoryPaper(
+                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+                child: Row(
+                  spacing: 5,
+                  children: [
+                    SizedBox.square(
+                      dimension: 30,
+                      child: ElementGlyph(ElementTile.fool, artwork),
+                    ),
+                    Text(placed ? '0' : '1', style: boardValueType(16)),
+                  ],
+                ),
+              ),
+              const Icon(Icons.arrow_forward, color: mutedInk, size: 20),
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Row(
+                    children: [
+                      cell(ElementTile.cup, destination: true),
+                      cell(ElementTile.salt),
+                    ],
+                  ),
+                  Row(
+                    children: [cell(ElementTile.blank), cell(ElementTile.wand)],
+                  ),
+                ],
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

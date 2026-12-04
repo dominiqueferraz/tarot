@@ -12,6 +12,8 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 **Transmute.** Tap the Magician. She leaves four wildcard balls spread across the board where they can help build the next stroke. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
+Earned trumps also enter the [Arcana reserve](mechanics.md#arcana-reserve) through cascades after its debut.
+
 ## Designing a power
 
 A power must pass all six tests.

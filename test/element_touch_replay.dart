@@ -6,10 +6,12 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
@@ -1033,6 +1035,7 @@ Future<void> replayElementChapter(
       final award = find.byKey(const Key('magician-power-acquisition'));
       expect(award, findsOneWidget);
       expect(find.text(s.elementTransmute), findsOneWidget);
+      expect(find.text(s.reserveMagicianAward), findsOneWidget);
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),
       );
@@ -1083,4 +1086,105 @@ Future<void> replayElementChapter(
   );
   expect(playedWideSwords, isTrue);
   expect(checkedStraightStroke, isTrue);
+}
+
+Future<void> checkArcanaReserve(
+  WidgetTester tester, {
+  CardEdition edition = CardEdition.scenic,
+  Future<void> Function(String)? captureState,
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  if (edition == CardEdition.minimal) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
+  final deal = ElementDeal(puzzle);
+  final reserve = ArcanaReserve(saved: ['85', '0', '0']);
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: edition,
+      unlockedPuzzle: puzzle.id,
+      reserve: reserve,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, puzzle.id);
+  final s = lookupAppLocalizations(const Locale('en'));
+  expect(find.text(s.reserveSetup), findsOneWidget);
+  final tray = tester.getRect(find.byKey(const Key('arcana-reserve-tray')));
+  final plaque = tester.getRect(find.byType(StoryPlaque));
+  expect(tray.top - plaque.bottom, closeTo(8, .01));
+  await tester.tap(find.byKey(const Key('reserve-gauge')));
+  await tester.pumpAndSettle();
+  expect(find.text(s.howToPlay), findsOneWidget);
+  expect(find.text(s.reserveTitle).hitTestable(), findsOneWidget);
+  await captureState?.call('help-earn');
+  await tester.ensureVisible(find.text(s.reserveDrawRule));
+  expect(find.text(s.reserveDrawRule).hitTestable(), findsOneWidget);
+  await tester.tap(find.byTooltip(s.close));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip(s.howToPlay));
+  await tester.pumpAndSettle();
+  await selectHelpLesson(tester, s, s.reservePlacementTitle);
+  expect(find.text(s.reservePlacementRule), findsOneWidget);
+  await captureState?.call('help-place');
+  await tester.tap(find.byTooltip(s.close));
+  await tester.pumpAndSettle();
+  final board = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = board.width / deal.size.columns;
+  Offset center(int i) =>
+      board.topLeft +
+      Offset(
+        (deal.size.columnOf(i) + .5) * pitch,
+        (deal.size.rowOf(i) + .5) * pitch,
+      );
+  final path = ['F1', 'F2'].map(deal.size.parseCell).toList();
+  for (var i = 0; i < 2; i++) {
+    final stroke = await tester.startGesture(center(path.first));
+    await stroke.moveTo(center(path.last));
+    await stroke.up();
+    await tester.pumpAndSettle();
+    expect(deal.play(path), isTrue);
+    if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
+  }
+  expect(reserve.count(ElementTile.fool), 1);
+  final stock = find.byKey(const Key('reserve-fool'));
+  await tester.tap(stock);
+  await tester.pumpAndSettle();
+  expect(find.text(s.reservePlace), findsOneWidget);
+  await captureState?.call('placement');
+  await tester.tapAt(
+    center(deal.board.indexWhere((t) => t == ElementTile.stone)),
+  );
+  await tester.pumpAndSettle();
+  expect(reserve.count(ElementTile.fool), 1);
+  final dest = deal.board.indexWhere((t) => t.pip);
+  await tester.tapAt(center(dest));
+  await tester.pumpAndSettle();
+  expect(reserve.count(ElementTile.fool), 0);
+  expect(find.text(s.reservePlace), findsNothing);
+  expect(
+    find.bySemanticsLabel(
+      s.labelWithDetail(deal.size.cellLabel(dest), s.foolChapter),
+    ),
+    findsOneWidget,
+  );
+  await tester.tapAt(center(dest));
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(
+      s.labelWithDetail(deal.size.cellLabel(dest), s.foolChapter),
+    ),
+    findsNothing,
+  );
+  await tester.pump(const Duration(seconds: 2));
 }

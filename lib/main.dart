@@ -10,6 +10,7 @@ import 'campaign/campaign_page.dart';
 import 'card_edition_page.dart';
 import 'dialogs.dart';
 import 'display_card.dart';
+import 'fool/arcana_reserve.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'game_audio.dart';
@@ -24,6 +25,7 @@ const _progressKey = 'unlockedPuzzle25';
 const _legacyProgressKey = 'unlockedPuzzle';
 const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
+const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
 const _cardEditionKey = 'cardEdition';
@@ -40,6 +42,7 @@ Future<void> main() async {
   var savedStars = <String, int>{};
   List<String>? savedHelp;
   List<String>? savedLives;
+  List<String>? savedReserve;
   final catalog = PuzzleCatalog.parse(
     await rootBundle.loadString(PuzzleCatalog.assetPath),
   );
@@ -90,6 +93,11 @@ Future<void> main() async {
     savedHelp = await preferences.getStringList(helpKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read help progress: ${error.code}');
+  }
+  try {
+    if (redesigned) savedReserve = await preferences.getStringList(_reserveKey);
+  } on PlatformException catch (error) {
+    debugPrint('Could not read the Arcana reserve: ${error.code}');
   }
   try {
     savedLives = await preferences.getStringList(_livesKey);
@@ -153,7 +161,12 @@ Future<void> main() async {
           if (!redesigned) _legacyProgressKey,
           if (!redesigned) _oldFarBankClearKey,
           helpKey,
+          if (redesigned) _reserveKey,
         },
+      ),
+      reserve: ArcanaReserve(
+        saved: savedReserve,
+        save: (state) => preferences.setStringList(_reserveKey, state),
       ),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
@@ -204,6 +217,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.savedHelp = const [],
     this.saveHelp,
     this.resetProgress,
+    this.reserve,
     this.savedLives,
     this.saveLives,
     this.lifeClock,
@@ -226,6 +240,7 @@ class TarotSquaredApp extends StatefulWidget {
   final List<String> savedHelp;
   final Future<void> Function(List<String>)? saveHelp;
   final Future<void> Function()? resetProgress;
+  final ArcanaReserve? reserve;
   final List<String>? savedLives;
   final Future<void> Function(List<String>)? saveLives;
   final DateTime Function()? lifeClock;
@@ -241,6 +256,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Future<void> _pendingFastModeSave = Future.value();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
   late CardEdition? _cardEdition = widget.initialCardEdition;
+  late final _reserve = widget.reserve ?? ArcanaReserve();
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
   late final _progress = ValueNotifier<CampaignProgress>((
@@ -351,7 +367,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 
   Future<bool> _resetLevels() async {
-    await Future.wait([_pendingProgressSave, _helpProgress.pendingSave]);
+    await Future.wait([
+      _pendingProgressSave,
+      _helpProgress.pendingSave,
+      _reserve.pendingSave,
+    ]);
     try {
       await widget.resetProgress?.call();
     } on PlatformException catch (error) {
@@ -360,6 +380,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     }
     if (mounted) {
       _helpProgress.reset();
+      _reserve.reset();
       _lives.reset();
       _progress.value = (unlockedIndex: 0, stars: const {});
     }
@@ -416,6 +437,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                     lives: _lives,
                     progress: _progress,
                     helpProgress: _helpProgress,
+                    reserve: _reserve,
                     onClear: _recordClear,
                     allowLockedLevels: _playLockedLevels?.value ?? false,
                   ),

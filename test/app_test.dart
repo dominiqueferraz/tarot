@@ -699,14 +699,14 @@ void main() {
         await tester.pumpAndSettle();
         final stage = tester.getRect(find.byKey(world.artAnchor));
         final tray = tester.getRect(find.byKey(world.trayAnchor));
-        final title = tester.getRect(find.byKey(world.titleAnchor));
+        final title = tester.getRect(find.byKey(world.headerAnchor));
         final expectedWidth = titleWidths.putIfAbsent(
           viewport.size,
           () => title.width,
         );
         expect(title.width, closeTo(expectedWidth, .01), reason: puzzle.id);
         final window = Rect.fromLTWH(0, 0, viewport.size.width, tray.top);
-        final painting = composition.place(image, stage, window, title: title);
+        final painting = composition.place(image, stage, window, header: title);
         final head = composition.headBoundsIn(painting);
         final reason = '${puzzle.id} ${viewport.size} $head, $title, $window';
         expect(head.overlaps(title.inflate(9.9)), isFalse, reason: reason);
@@ -778,7 +778,7 @@ void main() {
             image,
             stageBounds,
             window,
-            title: tester.getRect(find.byKey(world.titleAnchor)),
+            header: tester.getRect(find.byKey(world.headerAnchor)),
           );
           expect(painting.size.aspectRatio, closeTo(image.aspectRatio, .0001));
           Offset point(Offset uv) =>

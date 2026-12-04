@@ -30,8 +30,9 @@ ElementRun probeElementLevel(
   PuzzleDefinition puzzle,
   int seed, {
   ElementPlayStyle style = ElementPlayStyle.search,
+  ElementDeal? startingDeal,
 }) {
-  final deal = ElementDeal(puzzle), random = Random(seed);
+  final deal = startingDeal ?? ElementDeal(puzzle), random = Random(seed);
   final route = <List<int>>[];
   var recovered = false, renewals = 0;
   var missedVisibleGain = false;

@@ -36,9 +36,10 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 | 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
 | 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
+| 041 | The [Arcana reserve](mechanics.md#arcana-reserve). Use a mixed trace to set off a numbered card and roll for an earned trump. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 
-The first Magician playtest keeps all 26 levels, including a practice stretch at 041–045. Bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
+The first Magician playtest keeps all 26 levels, including a practice stretch at 042–045. Bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
 
 In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. Each level has its own painted urban setting, shown in the preview and during play.
 

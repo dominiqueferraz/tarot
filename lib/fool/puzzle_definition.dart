@@ -590,6 +590,12 @@ class PuzzleDefinition {
 
   final ElementLevel? elements;
 
+  ElementTile? get chapterArcana => switch (int.tryParse(id) ?? 0) {
+    >= 1 && <= 24 => ElementTile.fool,
+    >= 25 && <= 50 => ElementTile.magician,
+    _ => null,
+  };
+
   bool get awardsMagician => elements != null && id == "046";
 
   bool get awardsFool =>

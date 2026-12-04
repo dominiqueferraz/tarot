@@ -35,6 +35,7 @@ class IllustratedBoardLayout extends StatefulWidget {
     required this.onHelp,
     required this.rail,
     required this.board,
+    this.frameBelowHeaderStatus = false,
     this.headerStatus = const SizedBox.shrink(),
     this.statusHeight = BoardStyle.compactStatusHeight,
     this.minimumRailWidth = 0,
@@ -50,6 +51,7 @@ class IllustratedBoardLayout extends StatefulWidget {
   final String title, objective;
   final VoidCallback onBack, onHelp;
   final Widget headerStatus, rail;
+  final bool frameBelowHeaderStatus;
   final double statusHeight, minimumRailWidth;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
@@ -62,7 +64,7 @@ class IllustratedBoardLayout extends StatefulWidget {
 
 class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   final _artAnchor = GlobalKey(),
-      _titleAnchor = GlobalKey(),
+      _headerAnchor = GlobalKey(),
       _trayAnchor = GlobalKey();
   @override
   Widget build(BuildContext context) {
@@ -76,7 +78,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         scene: widget.puzzle.scene,
         artwork: widget.artwork,
         artAnchor: _artAnchor,
-        titleAnchor: _titleAnchor,
+        headerAnchor: _headerAnchor,
+        fitSubject: widget.frameBelowHeaderStatus,
         trayAnchor: _trayAnchor,
         feedback: widget.feedback,
         animation: widget.animation,
@@ -99,7 +102,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                     child: SizedBox(
                       width: double.infinity,
                       child: StoryPlaque(
-                        key: _titleAnchor,
+                        key: widget.frameBelowHeaderStatus
+                            ? null
+                            : _headerAnchor,
                         title: widget.title,
                         subtitle: widget.objective,
                         titleSize: compactTitle ? 19 : 25,
@@ -163,24 +168,28 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                           final canFitTargetPitch =
                               maxBoardWidth >=
                               widget.puzzle.size.columns * targetPitch;
-                          const sceneChromeHeight =
-                              BoardStyle.headingStatusHeight +
-                              BoardStyle.sceneGap;
+                          final sceneChromeHeight =
+                              widget.frameBelowHeaderStatus
+                              ? 0.0
+                              : BoardStyle.headingStatusHeight +
+                                    BoardStyle.sceneGap;
                           final minimumPitch = screen.width >= 580
                               ? 36.0
                               : 22.0;
+                          final subjectGap = composition.portraitGapFor(
+                            screen.width,
+                            const [],
+                          );
                           final sceneLimit = widget.puzzle.elements == null
                               ? vertical * .56
                               : (vertical -
                                         widget.puzzle.size.rows * minimumPitch)
                                     .clamp(vertical * .20, vertical * .56);
                           final minimumSceneReserve =
-                              (composition.portraitGapFor(
-                                        screen.width,
-                                        const [],
-                                      ) -
-                                      sceneChromeHeight)
-                                  .clamp(vertical * .20, sceneLimit);
+                              (subjectGap - sceneChromeHeight).clamp(
+                                vertical * .20,
+                                sceneLimit,
+                              );
                           final maximumSceneReserve =
                               (canFitTargetPitch
                                       ? vertical -
@@ -244,6 +253,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     required double trailingBleed,
   }) {
     final status = ConstrainedBox(
+      key: widget.frameBelowHeaderStatus ? _headerAnchor : null,
       constraints: const BoxConstraints(
         minHeight: BoardStyle.headingStatusHeight,
       ),

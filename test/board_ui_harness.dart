@@ -289,8 +289,8 @@ final class BoardUiHarness {
     final stage = tester
         .getRect(find.byKey(world.artAnchor))
         .shift(-screen.topLeft);
-    final title = tester
-        .getRect(find.byKey(world.titleAnchor))
+    final header = tester
+        .getRect(find.byKey(world.headerAnchor))
         .shift(-screen.topLeft);
     final tray = tester
         .getRect(find.byKey(world.trayAnchor))
@@ -301,13 +301,22 @@ final class BoardUiHarness {
       const Size(944, 1680),
       stage,
       window,
-      title: title,
+      header: header,
+      fitSubject: world.fitSubject,
     );
     final figure = composition.foolVerticalBoundsIn(painting);
+    final reserve = find.byKey(const Key('arcana-reserve-tray'));
+    if (reserve.evaluate().isNotEmpty) {
+      expect(
+        figure.top,
+        greaterThanOrEqualTo(tester.getRect(reserve).bottom - screen.top + 5),
+        reason: '$label character below Arcana reserve',
+      );
+    }
     expect(
       figure.top,
-      greaterThan(title.bottom),
-      reason: '$label character below plaque',
+      greaterThan(header.bottom),
+      reason: '$label character below header',
     );
     expect(
       figure.bottom,
@@ -320,8 +329,8 @@ final class BoardUiHarness {
       final signBottom = painting.top + sign.bottom * painting.height;
       expect(
         signTop,
-        greaterThan(title.bottom),
-        reason: '$label Archive sign below plaque',
+        greaterThan(header.bottom),
+        reason: '$label Archive sign below header',
       );
       expect(
         signBottom,

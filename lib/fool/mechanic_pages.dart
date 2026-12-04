@@ -7,15 +7,19 @@ import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
 
 class MechanicPages extends StatefulWidget {
-  const MechanicPages(this.lessons, {super.key});
+  const MechanicPages(this.lessons, {this.initialPage = 0, super.key});
   final List<(String, Widget)> lessons;
+  final int initialPage;
   @override
   State<MechanicPages> createState() => _MechanicPagesState();
 }
 
 class _MechanicPagesState extends State<MechanicPages> {
-  var pages = PageController(keepPage: false);
-  int selected = 0;
+  late var pages = PageController(
+    initialPage: widget.initialPage,
+    keepPage: false,
+  );
+  late int selected = widget.initialPage;
   bool indexOpen = false;
 
   void select(int page) {
