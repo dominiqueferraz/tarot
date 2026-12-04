@@ -540,7 +540,7 @@ class _ElementPageState extends State<ElementPage>
         context: context,
         barrierDismissible: false,
         builder: (c) => PaperDialog(
-          closeEnabled: false,
+          showCloseButton: false,
           title: deal.won
               ? puzzleWords(s, widget.puzzle.textKey).title
               : s.movesRemaining(0),

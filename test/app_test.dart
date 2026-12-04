@@ -3570,6 +3570,7 @@ void main() {
     expect(saves, 5);
     expect(find.text(english.retry), findsNothing);
     expect(find.text(english.noLivesRefillsIn('07:59')), findsOneWidget);
+    expect(find.byType(DialogCloseButton), findsNothing);
     expect(find.byType(DialogPanel), findsOneWidget);
     expect(
       find.widgetWithText(DialogAction, english.returnToPath),

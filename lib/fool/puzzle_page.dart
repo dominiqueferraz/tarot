@@ -1425,40 +1425,39 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       child: Center(
         child: Padding(
           padding: const EdgeInsets.all(12),
-          child: DialogPanel(
-            header: _deal.won
-                ? heading
-                : Row(
-                    spacing: 6,
-                    children: [
-                      Expanded(child: heading),
-                      DialogCloseButton(onPressed: _returnToPath),
-                    ],
-                  ),
-            content: _deal.won
+          child: ListenableBuilder(
+            listenable: widget.lives,
+            child: _deal.won
                 ? _winResult(strings)
                 : LifeStatus(
                     lives: widget.lives,
                     showDepletedLabel: true,
                     inDialog: true,
                   ),
-            actions: [
-              if (_deal.won)
-                DialogAction(
-                  label: strings.returnToPath,
-                  onPressed: _returnToPath,
-                )
-              else
-                ListenableBuilder(
-                  listenable: widget.lives,
-                  builder: (context, child) => widget.lives.remaining > 0
-                      ? DialogAction(label: strings.retry, onPressed: _restart)
-                      : DialogAction(
-                          label: strings.returnToPath,
-                          onPressed: _returnToPath,
-                        ),
-                ),
-            ],
+            builder: (context, content) {
+              final canRetry = _deal.lost && widget.lives.remaining > 0;
+              return DialogPanel(
+                header: canRetry
+                    ? Row(
+                        spacing: 6,
+                        children: [
+                          Expanded(child: heading),
+                          DialogCloseButton(onPressed: _returnToPath),
+                        ],
+                      )
+                    : heading,
+                content: content!,
+                actions: [
+                  if (canRetry)
+                    DialogAction(label: strings.retry, onPressed: _restart)
+                  else
+                    DialogAction(
+                      label: strings.returnToPath,
+                      onPressed: _returnToPath,
+                    ),
+                ],
+              );
+            },
           ),
         ),
       ),

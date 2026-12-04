@@ -13,6 +13,7 @@ class PaperDialog extends StatelessWidget {
     this.titleLeading,
     this.headerExtra,
     this.illustratedHeader,
+    this.showCloseButton = true,
     this.closeEnabled = true,
     this.pinHeader = false,
     this.scrollContent = true,
@@ -25,6 +26,7 @@ class PaperDialog extends StatelessWidget {
   final Widget? titleLeading;
   final Widget? headerExtra;
   final Widget Function(Widget controls)? illustratedHeader;
+  final bool showCloseButton;
   final bool closeEnabled;
   final bool pinHeader;
   final bool scrollContent;
@@ -42,7 +44,7 @@ class PaperDialog extends StatelessWidget {
               ? StoryPlaque(title: title, titleSize: 29, leading: titleLeading)
               : Semantics(header: true, child: titleContent),
         ),
-        DialogCloseButton(enabled: closeEnabled),
+        if (showCloseButton) DialogCloseButton(enabled: closeEnabled),
       ],
     );
     final heading = illustratedHeader?.call(controls) ?? controls;

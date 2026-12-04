@@ -1030,6 +1030,7 @@ Future<void> replayElementChapter(
       await captureOpening('scenic-010-complete');
     }
     expect(find.bySemanticsLabel(s.starRating(deal.stars)), findsOneWidget);
+    expect(find.byType(DialogCloseButton), findsNothing);
     final back = find.widgetWithText(DialogAction, s.returnToPath);
     await tester.ensureVisible(back);
     await tester.tap(back);
