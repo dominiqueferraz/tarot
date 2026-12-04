@@ -9,12 +9,20 @@ import 'element_level.dart';
 class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
-    if (saved case [final chance, final fools, final magicians]) {
-      _chance = (int.tryParse(chance) ?? 0).clamp(0, 99);
-      _counts[ElementTile.fool] = max(0, int.tryParse(fools) ?? 0);
-      _counts[ElementTile.magician] = max(0, int.tryParse(magicians) ?? 0);
+    if (saved != null && saved.length >= 3) {
+      _chance = (int.tryParse(saved.first) ?? 0).clamp(0, 99);
+      for (final (index, value) in saved.skip(1).take(_cards.length).indexed) {
+        _counts[_cards[index]] = max(0, int.tryParse(value) ?? 0);
+      }
     }
   }
+
+  static const _cards = [
+    ElementTile.fool,
+    ElementTile.magician,
+    ElementTile.priestessRow,
+    ElementTile.empress,
+  ];
 
   static const debut = '041';
   final Future<void> Function(List<String>)? save;
@@ -81,11 +89,7 @@ class ArcanaReserve {
   }
 
   void _persist() {
-    final snapshot = [
-      '$_chance',
-      '${count(ElementTile.fool)}',
-      '${count(ElementTile.magician)}',
-    ];
+    final snapshot = ['$_chance', for (final card in _cards) '${count(card)}'];
     pendingSave = pendingSave.then((_) async {
       try {
         await save?.call(snapshot);

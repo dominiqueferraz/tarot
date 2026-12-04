@@ -28,9 +28,13 @@ enum Art {
     anchor: Offset.zero,
     folder: 'decks/illustrated-marseille/illustrations',
   ),
-  fool('fool', Size(66 * 766 / 1307, 66), anchor: Offset(33 * 766 / 1307, 65)),
-  magician('magician', Size(44, 66)),
-  walkingMagician('magician-walking', Size(528, 820), anchor: Offset(54, 813)),
+  fool('fool', Size(66 * 761 / 1307, 66), anchor: Offset(33 * 761 / 1307, 65)),
+  archivist('archivist', Size(66 * 385 / 820, 66)),
+  empress('empress', Size(66 * 367 / 820, 66)),
+  magician('magician', Size(66 * 412 / 820, 66)),
+  walkingMagician('magician-walking', Size(523, 820), anchor: Offset(60, 814)),
+  walkingPopess('archivist-walking', Size(524, 820), anchor: Offset(52, 815)),
+  walkingEmpress('empress-walking', Size(501, 820), anchor: Offset(57, 815)),
   wand('wand', Size(44.35, 50)),
   cup('cup', Size(38.73, 50)),
   sword('sword', Size(46.13, 50)),
@@ -61,10 +65,10 @@ enum Art {
   String get path => 'assets/$folder/$file.webp';
 }
 
-class FoolFootingPainter extends CustomPainter {
-  const FoolFootingPainter({this.character = Art.fool});
+class PathFootingPainter extends CustomPainter {
+  const PathFootingPainter(this.art);
 
-  final Art character;
+  final Art art;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -89,28 +93,14 @@ class FoolFootingPainter extends CustomPainter {
       );
     }
 
-    if (character == Art.walkingMagician) {
-      final boot = character.pivot;
-      final x = boot.dx / character.rasterSize.width;
-      final y = boot.dy / character.rasterSize.height;
-      shadow(x + .16, y - .003, .55, .025, .18, .010);
-      shadow(x, y, .19, .012, .56, .0027);
-      return;
-    }
-    if (character == Art.magician) {
-      shadow(.47, .980, .51, .028, .20, .011);
-      shadow(.34, .984, .11, .012, .57, .0027);
-      shadow(.66, .953, .13, .010, .34, .0027);
-      return;
-    }
-    shadow(.58, .993, .75, .028, .20, .011);
-    shadow(.75, .996, .26, .012, .57, .0027);
-    shadow(.29, .988, .07, .008, .34, .0027);
+    final x = art.pivot.dx / art.rasterSize.width;
+    final y = art.pivot.dy / art.rasterSize.height;
+    shadow(x + .16, y - .003, .55, .025, .18, .010);
+    shadow(x, y, .19, .012, .56, .0027);
   }
 
   @override
-  bool shouldRepaint(FoolFootingPainter oldDelegate) =>
-      oldDelegate.character != character;
+  bool shouldRepaint(PathFootingPainter oldDelegate) => oldDelegate.art != art;
 }
 
 class Artwork {

@@ -1249,7 +1249,10 @@
       "id": "041",
       "scene": "winter041",
       "textKey": "looseType",
-      "reserveLesson": ["F1 F2", "F1 F2"],
+      "reserveLesson": [
+        "F1 F2",
+        "F1 F2"
+      ],
       "board": [
         "..OCSSO",
         "W_aaWSO",
@@ -1587,6 +1590,1723 @@
       "difficulty": "hard",
       "sulfurLines": true,
       "magicianArrival": 12
+    },
+    {
+      "id": "051",
+      "scene": "archive051",
+      "textKey": "archive051",
+      "board": [
+        "CCSS_O",
+        "COOWOS",
+        "WCCuSS",
+        "OSuW.O",
+        "CaOC.W",
+        "aamhOW"
+      ],
+      "openingValues": {
+        "B3": 3,
+        "F4": 2
+      },
+      "goals": {
+        "a": 20,
+        "u": 17,
+        "m": 2,
+        "2": 1
+      },
+      "seed": 210848,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [
+        "A1 A2",
+        "A6 B6 B5 C5 C6 D6 E6"
+      ],
+      "moves": 16,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "052",
+      "scene": "archive052",
+      "textKey": "archive052",
+      "board": [
+        "WSOCWSC",
+        "WaauWS.",
+        "SWWuWC.",
+        "WS_OOSm",
+        "SWSCa.m",
+        "OOSO.S."
+      ],
+      "openingValues": {
+        "F2": 3,
+        "F4": 2
+      },
+      "goals": {
+        "a": 17,
+        "u": 14,
+        "m": 2,
+        "3": 1
+      },
+      "seed": 211845,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 22,
+      "par": 17,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "053",
+      "scene": "archive053",
+      "textKey": "archive053",
+      "board": [
+        "SCWOSS",
+        "CaauSS",
+        "WSC#3W.",
+        "WW_SCC",
+        "SSOWC.",
+        "COWSOW",
+        ".SCCSW"
+      ],
+      "openingValues": {
+        "E2": 4,
+        "B3": 4
+      },
+      "goals": {
+        "a": 33,
+        "u": 23,
+        "#": 1,
+        "4": 1
+      },
+      "seed": 212842,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "054",
+      "scene": "archive054",
+      "textKey": "archive054",
+      "board": [
+        ".WOCWSW.",
+        ".aauSWSC",
+        "SauuWSWO",
+        "WOaCSOS.",
+        "CC#1OSCOS",
+        "WSCSSWCW",
+        "CCCWOSOO",
+        "OCWCOSOC"
+      ],
+      "openingValues": {
+        "G2": 2
+      },
+      "goals": {
+        "a": 28,
+        "u": 20,
+        "2": 1
+      },
+      "seed": 213839,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 13,
+      "lesson": [],
+      "moves": 17,
+      "par": 15,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "055",
+      "scene": "archive055",
+      "textKey": "archive055",
+      "board": [
+        "SSWCOC",
+        ".aauSS",
+        "OCOuCC",
+        "WSuSWS",
+        "CCSCC.",
+        ".C.C.W"
+      ],
+      "openingValues": {
+        "E2": 3
+      },
+      "goals": {
+        "a": 29,
+        "u": 21,
+        "3": 1
+      },
+      "seed": 214836,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 35,
+      "par": 30,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "056",
+      "scene": "archive056",
+      "textKey": "archive056",
+      "board": [
+        "WWSOW.",
+        "WaauSS",
+        "WCWuC.",
+        "SWuCSS",
+        "CjCSCO",
+        "SCCWOW"
+      ],
+      "openingValues": {
+        "E2": 4
+      },
+      "goals": {
+        "a": 30,
+        "u": 19,
+        "4": 1
+      },
+      "seed": 215833,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [
+        "A5 B5",
+        "B3 E3 E5 B5 B3"
+      ],
+      "moves": 25,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "057",
+      "scene": "archive057",
+      "textKey": "archive057",
+      "board": [
+        "SWCWSWO",
+        ".aauCSC",
+        "SSSwSOW",
+        "CS_OOC.",
+        "COWWSSm",
+        "SWOOa.m",
+        "O.OCCO."
+      ],
+      "openingValues": {
+        "F2": 2,
+        "B3": 4,
+        "F5": 2
+      },
+      "goals": {
+        "a": 15,
+        "u": 13,
+        "4": 1
+      },
+      "seed": 216830,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 23,
+      "par": 17,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "058",
+      "scene": "archive058",
+      "textKey": "archive058",
+      "board": [
+        ".WCOWSS",
+        "SaOuCSO",
+        "WOSOCWO",
+        "OSOSWOC",
+        "SCOOCSO",
+        "SSWWWW.",
+        ".SWSOWC",
+        "WCS.SOO"
+      ],
+      "openingValues": {
+        "F2": 3,
+        "C3": 3
+      },
+      "goals": {
+        "a": 32,
+        "u": 21,
+        "3": 1
+      },
+      "seed": 217827,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "magicianArrival": 14
+    },
+    {
+      "id": "059",
+      "scene": "archive059",
+      "textKey": "archive059",
+      "board": [
+        ".COSSS",
+        ".aauSS",
+        "WCCuC.",
+        "COuOS.",
+        "CjSWCS",
+        "OCSSOO",
+        "CSO.OC"
+      ],
+      "openingValues": {
+        "E2": 4
+      },
+      "goals": {
+        "a": 26,
+        "u": 17,
+        "4": 1
+      },
+      "seed": 218824,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 25,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "060",
+      "scene": "archive060",
+      "textKey": "archive060",
+      "board": [
+        "WWSSOCO",
+        "CaauCSW",
+        "SauuOS.",
+        "WOaSWSW",
+        "SS#1OOWO",
+        "OCO.CWC"
+      ],
+      "openingValues": {
+        "F2": 2
+      },
+      "goals": {
+        "a": 27,
+        "u": 18,
+        "2": 1
+      },
+      "seed": 219821,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "061",
+      "scene": "archive061",
+      "textKey": "archive061",
+      "board": [
+        "WSSWWWC",
+        "CaWuOSW",
+        "WWWWSCW",
+        "WWW_SCO",
+        "COuSaSS",
+        "SOWCOS.",
+        ".WOO.SO"
+      ],
+      "openingValues": {
+        "F2": 3,
+        "E3": 2
+      },
+      "goals": {
+        "a": 44,
+        "u": 25,
+        "5": 1
+      },
+      "seed": 220818,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [
+        "A4 B4 B3 C3 D3 D4",
+        "D4"
+      ],
+      "moves": 25,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "062",
+      "scene": "archive062",
+      "textKey": "archive062",
+      "board": [
+        ".WOOCSC",
+        "WaauOS.",
+        "WWWuSO.",
+        "SWWSSSu",
+        "CSuWa.u",
+        "OC..WC."
+      ],
+      "openingValues": {
+        "F2": 4,
+        "E3": 2,
+        "D4": 5,
+        "F4": 2
+      },
+      "goals": {
+        "a": 24,
+        "u": 16,
+        "5": 1
+      },
+      "seed": 221815,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 25,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "063",
+      "scene": "archive063",
+      "textKey": "archive063",
+      "board": [
+        ".S.WW.",
+        "WaauSO",
+        "WSC#3WC",
+        "OC_WW.",
+        "OOOOSC",
+        "WCSC.C",
+        "C.C.W."
+      ],
+      "openingValues": {
+        "E2": 2,
+        "B3": 4,
+        "E5": 2
+      },
+      "goals": {
+        "a": 35,
+        "u": 20,
+        "#": 1,
+        "4": 1
+      },
+      "seed": 222812,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 13,
+      "lesson": [],
+      "moves": 36,
+      "par": 31,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "064",
+      "scene": "archive064",
+      "textKey": "archive064",
+      "board": [
+        "SCSOCCCC",
+        "CaauOWSC",
+        "CSOwSOSS",
+        "SW_CCWSW",
+        "OWCSSCC.",
+        "OSCCWOSm",
+        "COWOOa.m",
+        "COO.SC.."
+      ],
+      "openingValues": {
+        "G2": 3,
+        "B3": 4,
+        "G6": 2
+      },
+      "goals": {
+        "a": 33,
+        "u": 27,
+        "4": 1
+      },
+      "seed": 223809,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 21,
+      "par": 18,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "065",
+      "scene": "archive065",
+      "textKey": "archive065",
+      "board": [
+        "WW.WWO",
+        "OaauSO",
+        "WCWuCO",
+        "WSuOCS",
+        "CCWWCW",
+        ".CSC.W"
+      ],
+      "openingValues": {
+        "E2": 4
+      },
+      "goals": {
+        "a": 25,
+        "u": 15,
+        "4": 1
+      },
+      "seed": 224806,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 33,
+      "par": 28,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "066",
+      "scene": "archive066",
+      "textKey": "archive066",
+      "board": [
+        "SWCCOO",
+        "CaauSC",
+        "CSOuOS",
+        "SWPCh.",
+        "WSSSO.",
+        "..m.O."
+      ],
+      "openingValues": {
+        "E2": 2,
+        "C5": 2,
+        "D5": 3
+      },
+      "goals": {
+        "a": 18,
+        "u": 18,
+        "2": 1
+      },
+      "seed": 225803,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [
+        "C4"
+      ],
+      "moves": 18,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "priestessArrival": 17,
+      "optionalGuide": true
+    },
+    {
+      "id": "067",
+      "scene": "archive067",
+      "textKey": "archive067",
+      "board": [
+        "WSOOW.S",
+        "CaauCSC",
+        "CCCuCO.",
+        "CSPOhS.",
+        "WWOWSSm",
+        "SWCWa.m",
+        "W.OCOC."
+      ],
+      "openingValues": {
+        "F2": 3,
+        "F5": 2
+      },
+      "goals": {
+        "a": 18,
+        "u": 11,
+        "3": 1
+      },
+      "seed": 226800,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 12,
+      "par": 10,
+      "difficulty": "superHard",
+      "sulfurLines": true,
+      "priestessArrival": 17
+    },
+    {
+      "id": "068",
+      "scene": "archive068",
+      "textKey": "archive068",
+      "board": [
+        "WSCSSSW",
+        "SaauSSS",
+        "SSC#3OCO",
+        "SC_OWWC",
+        "WCOOSO.",
+        "CSOWOSm",
+        "SSSWa.m",
+        "SCSWOO."
+      ],
+      "openingValues": {
+        "F2": 4,
+        "B3": 4,
+        "F6": 2
+      },
+      "goals": {
+        "a": 19,
+        "u": 12,
+        "#": 1,
+        "4": 1
+      },
+      "seed": 227797,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "069",
+      "scene": "archive069",
+      "textKey": "archive069",
+      "board": [
+        ".OSOC.",
+        "CaauSO",
+        "WCWuCC",
+        "OWuCSW",
+        "CjSOCS",
+        "WOOSOC",
+        "CCWCW."
+      ],
+      "openingValues": {
+        "E2": 2
+      },
+      "goals": {
+        "a": 29,
+        "u": 19,
+        "2": 1
+      },
+      "seed": 228794,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 19,
+      "par": 17,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "magicianArrival": 14
+    },
+    {
+      "id": "070",
+      "scene": "archive070",
+      "textKey": "archive070",
+      "board": [
+        "SWWCCS.",
+        "WaOuWSO",
+        "COSOOOC",
+        "OWOSWOC",
+        "OWCCOWO",
+        "...WOWS"
+      ],
+      "openingValues": {
+        "F2": 3,
+        "C3": 3
+      },
+      "goals": {
+        "a": 23,
+        "u": 20,
+        "3": 1
+      },
+      "seed": 229791,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 15,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "071",
+      "scene": "archive071",
+      "textKey": "archive071",
+      "board": [
+        "WWCWWS.",
+        "OaaWSSW",
+        "WCOWOSS",
+        "CCC!W#2W",
+        "SSSWuC.",
+        "WOOSOS.",
+        "SCWSW.."
+      ],
+      "openingValues": {
+        "F2": 4
+      },
+      "goals": {
+        "a": 49,
+        "u": 32,
+        "4": 1
+      },
+      "seed": 230788,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [
+        "A4 B4 C4 D4"
+      ],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "optionalGuide": true
+    },
+    {
+      "id": "072",
+      "scene": "archive072",
+      "textKey": "archive072",
+      "board": [
+        "WO.WWSC",
+        "WaaWCS.",
+        "OWSWCSW",
+        "CCC!W#2W",
+        "WSCOuSC",
+        "CSCWWSS"
+      ],
+      "openingValues": {
+        "F2": 2
+      },
+      "goals": {
+        "a": 25,
+        "u": 14,
+        "2": 1
+      },
+      "seed": 231785,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "073",
+      "scene": "archive073",
+      "textKey": "archive073",
+      "board": [
+        "SO.WWS",
+        "OaaWSS",
+        "OSSWCO",
+        "CCC!W#2",
+        "SSCCuW",
+        "SSOCO.",
+        "OSWSW."
+      ],
+      "openingValues": {
+        "E2": 3
+      },
+      "goals": {
+        "a": 31,
+        "u": 18,
+        "3": 1
+      },
+      "seed": 232782,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "priestessArrival": 17
+    },
+    {
+      "id": "074",
+      "scene": "archive074",
+      "textKey": "archive074",
+      "board": [
+        "OCSWW..S",
+        ".aaWSCSC",
+        "SCWWCCCC",
+        "CCC!S#2OC",
+        "CjOCjWW.",
+        "OCSWOSSm",
+        "OCSSOa.m",
+        "OCWWOW.."
+      ],
+      "openingValues": {
+        "G2": 4,
+        "G6": 2
+      },
+      "goals": {
+        "a": 18,
+        "u": 12,
+        "4": 1
+      },
+      "seed": 233779,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 16,
+      "par": 13,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "075",
+      "scene": "archive075",
+      "textKey": "archive075",
+      "board": [
+        "SOSWWWO",
+        "CaaWOSS",
+        "CauWCSO",
+        "CCC!h#2.",
+        "CW#1WuSm",
+        "OPOWa.m",
+        ".hOWSS."
+      ],
+      "openingValues": {
+        "F2": 3,
+        "F5": 2
+      },
+      "goals": {
+        "a": 16,
+        "u": 14,
+        "m": 2,
+        "3": 1
+      },
+      "seed": 259701,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "priestessArrival": 17
+    },
+    {
+      "id": "076",
+      "scene": "orchard076",
+      "textKey": "orchard076",
+      "board": [
+        "CS..CC",
+        "SO..OO",
+        "OaOSW_",
+        "CauuSO",
+        "OCirOC",
+        ".CCSr."
+      ],
+      "openingValues": {
+        "E4": 3
+      },
+      "goals": {
+        "a": 13,
+        "u": 10,
+        "3": 1,
+        "r": 2
+      },
+      "seed": 443841,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [
+        "E1 F1"
+      ],
+      "moves": 28,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "optionalGuide": true
+    },
+    {
+      "id": "077",
+      "scene": "orchard077",
+      "textKey": "orchard077",
+      "board": [
+        "WS.WC.O",
+        "CCWaaSC",
+        "CS.uu.S",
+        "CCCCC_S",
+        "rl.CS.W",
+        "WWWCWOO"
+      ],
+      "openingValues": {
+        "F2": 2
+      },
+      "goals": {
+        "a": 12,
+        "u": 7,
+        "2": 1,
+        "r": 1
+      },
+      "seed": 447094,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 30,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "078",
+      "scene": "orchard078",
+      "textKey": "orchard078",
+      "board": [
+        ".WSWS.",
+        "SWOirC",
+        "WCWSCC",
+        "WWaWSS",
+        "CjuuCS",
+        ".WO_S.",
+        "..OS.."
+      ],
+      "openingValues": {
+        "D4": 3
+      },
+      "goals": {
+        "a": 26,
+        "u": 16,
+        "3": 1
+      },
+      "seed": 450347,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 25,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "079",
+      "scene": "orchard079",
+      "textKey": "orchard079",
+      "board": [
+        "..SSSW..",
+        ".aaOSSO.",
+        "OSuSWrSW",
+        "SSu..lCS",
+        "SSCWSSSC",
+        ".CO_COS.",
+        "..WOSW.."
+      ],
+      "openingValues": {
+        "E3": 4
+      },
+      "goals": {
+        "a": 28,
+        "u": 18,
+        "4": 1
+      },
+      "seed": 453600,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 14,
+      "lesson": [],
+      "moves": 32,
+      "par": 26,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "080",
+      "scene": "orchard080",
+      "textKey": "orchard080",
+      "board": [
+        ".CCOS.",
+        "OaaCWO",
+        "WCuuOS",
+        "SWrl_C",
+        "..WCCC"
+      ],
+      "openingValues": {
+        "E3": 2
+      },
+      "goals": {
+        "a": 20,
+        "u": 12,
+        "2": 1
+      },
+      "seed": 456853,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 31,
+      "par": 26,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "081",
+      "scene": "orchard081",
+      "textKey": "orchard081",
+      "board": [
+        ".COWW.",
+        "SO_CSS",
+        "SCauWi",
+        "OBOOCr",
+        "WWauWW",
+        "SWSOCW",
+        "OS..WW"
+      ],
+      "openingValues": {
+        "E2": 4
+      },
+      "goals": {
+        "a": 30,
+        "u": 20,
+        "4": 1
+      },
+      "seed": 460106,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [
+        "B5 B6",
+        "B4 E4 E6 B6 B4"
+      ],
+      "moves": 26,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "082",
+      "scene": "orchard082",
+      "textKey": "orchard082",
+      "board": [
+        ".SCWOSS",
+        ".OaaW_S",
+        "CACSWCS",
+        "WrluuWW",
+        "CWWWW..",
+        "COSSW.."
+      ],
+      "openingValues": {
+        "D3": 3
+      },
+      "goals": {
+        "a": 24,
+        "u": 16,
+        "3": 1,
+        "r": 3
+      },
+      "seed": 463359,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 11,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 24,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "083",
+      "scene": "orchard083",
+      "textKey": "orchard083",
+      "board": [
+        "WWS.OSO",
+        "Waa.Wrl",
+        "WuuWSOO",
+        ".WDCCS.",
+        "SW...WC",
+        "OCSSSS_",
+        "WWCWOCC"
+      ],
+      "openingValues": {
+        "D3": 4
+      },
+      "goals": {
+        "a": 12,
+        "u": 8,
+        "4": 1
+      },
+      "seed": 466612,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 14,
+      "par": 12,
+      "difficulty": "superHard",
+      "sulfurLines": true
+    },
+    {
+      "id": "084",
+      "scene": "orchard084",
+      "textKey": "orchard084",
+      "board": [
+        ".CCWSOOC",
+        "WaaOSWCO",
+        "OSPWirhS",
+        "Cuu..SCW",
+        "WCW..WW.",
+        "CWSC_SS.",
+        "SWOOSCOW",
+        ".WOOSOW."
+      ],
+      "openingValues": {
+        "F4": 4
+      },
+      "goals": {
+        "a": 28,
+        "u": 12,
+        "4": 1
+      },
+      "seed": 469865,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 16,
+      "par": 13,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "priestessArrival": 18
+    },
+    {
+      "id": "085",
+      "scene": "orchard085",
+      "textKey": "orchard085",
+      "board": [
+        "..SOO.",
+        ".OOOCW",
+        "OCCC_S",
+        "WOaOrW",
+        ".WauuC",
+        "..OSS."
+      ],
+      "openingValues": {
+        "C2": 3
+      },
+      "goals": {
+        "a": 20,
+        "u": 14,
+        "3": 1
+      },
+      "seed": 473118,
+      "maxRank": 5,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 31,
+      "par": 26,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "086",
+      "scene": "orchard086",
+      "textKey": "orchard086",
+      "board": [
+        ".WWCCO.",
+        ".WSCOO.",
+        "WWWrOSS",
+        "WWWaaCW",
+        "W_uu!W.",
+        "WCSCSS.",
+        "WWCWSC."
+      ],
+      "openingValues": {
+        "D7": 3
+      },
+      "goals": {
+        "a": 22,
+        "u": 16,
+        "6": 1,
+        "r": 3
+      },
+      "seed": 476371,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 11,
+      "foolArrival": 0,
+      "lesson": [
+        "A4 A3 B3 C3 C4 B4 B5",
+        "B5"
+      ],
+      "moves": 26,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "087",
+      "scene": "orchard087",
+      "textKey": "orchard087",
+      "board": [
+        "WSSWW.",
+        "WaaWOC",
+        "WuuWWO",
+        "CCC!Cr",
+        "O.CSWl",
+        "OSSOSW"
+      ],
+      "openingValues": {
+        "E3": 3
+      },
+      "goals": {
+        "a": 22,
+        "u": 16,
+        "3": 1
+      },
+      "seed": 479624,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 18,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "magicianArrival": 13
+    },
+    {
+      "id": "088",
+      "scene": "orchard088",
+      "textKey": "orchard088",
+      "board": [
+        "..SrlO.",
+        ".C_CWS.",
+        "CC..Smm",
+        "CC...S.",
+        "WauauuS",
+        ".auurSS",
+        "..CSSO."
+      ],
+      "openingValues": {
+        "E2": 2,
+        "E3": 4,
+        "F2": 2,
+        "F4": 2
+      },
+      "goals": {
+        "a": 7,
+        "u": 6,
+        "2": 1,
+        "r": 1,
+        "m": 2
+      },
+      "seed": 482877,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 11,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 9,
+      "par": 7,
+      "difficulty": "superHard",
+      "sulfurLines": true
+    },
+    {
+      "id": "089",
+      "scene": "orchard089",
+      "textKey": "orchard089",
+      "board": [
+        "SWW.OWCC",
+        "SCCSSSWO",
+        "WCjOC...",
+        "SSCaa_rW",
+        ".OCuuSiO",
+        ".SWDSSSS",
+        "CWSW..SO",
+        "CCWO..SO"
+      ],
+      "openingValues": {
+        "B4": 4
+      },
+      "goals": {
+        "a": 28,
+        "u": 14,
+        "4": 1
+      },
+      "seed": 486130,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 16,
+      "lesson": [],
+      "moves": 32,
+      "par": 28,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "090",
+      "scene": "orchard090",
+      "textKey": "orchard090",
+      "board": [
+        "..SWWW.",
+        ".WrWaCS",
+        "WW_OaiW",
+        ".WOWuuS",
+        "..WOCO."
+      ],
+      "openingValues": {
+        "D3": 5
+      },
+      "goals": {
+        "a": 17,
+        "u": 11,
+        "5": 1,
+        "r": 2
+      },
+      "seed": 489383,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 30,
+      "par": 26,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "091",
+      "scene": "orchard091",
+      "textKey": "orchard091",
+      "board": [
+        "..SWC..",
+        ".a#4SSWO",
+        ".aWuSW.",
+        "CCuEOrW",
+        ".OWOC_.",
+        ".CCSCS.",
+        "..SCS.."
+      ],
+      "openingValues": {
+        "E4": 5,
+        "C5": 2,
+        "B5": 3,
+        "G2": 3
+      },
+      "goals": {
+        "a": 16,
+        "u": 9,
+        "#": 1,
+        "3": 1,
+        "r": 1
+      },
+      "seed": 492636,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 9,
+      "foolArrival": 0,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 36,
+      "par": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "optionalGuide": true,
+      "empressArrival": 18
+    },
+    {
+      "id": "092",
+      "scene": "orchard092",
+      "textKey": "orchard092",
+      "board": [
+        ".CSSCS.",
+        "SSaaOC.",
+        ".OCuWCC",
+        "OCEGSC.",
+        ".WuOr_O",
+        "SCCClC."
+      ],
+      "openingValues": {
+        "E3": 2
+      },
+      "goals": {
+        "a": 24,
+        "u": 12,
+        "2": 1
+      },
+      "seed": 495889,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 27,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "empressArrival": 21
+    },
+    {
+      "id": "093",
+      "scene": "orchard093",
+      "textKey": "orchard093",
+      "board": [
+        "..SOCW..",
+        ".SCCWWS.",
+        "CaaS_CSS",
+        "CO.CO.rO",
+        "OOuEOWiW",
+        "OWuOCOWS",
+        "SSS..OCS",
+        ".CO..CO."
+      ],
+      "openingValues": {
+        "D6": 3,
+        "B6": 4
+      },
+      "goals": {
+        "a": 15,
+        "u": 10,
+        "4": 1,
+        "r": 3
+      },
+      "seed": 499142,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 31,
+      "par": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "empressArrival": 22
+    },
+    {
+      "id": "094",
+      "scene": "orchard094",
+      "textKey": "orchard094",
+      "board": [
+        "CSOO...",
+        "OOS_O..",
+        "WaaCWu.",
+        "WriECuO",
+        ".OCOCSS",
+        "..SSSCW",
+        "...SCWO"
+      ],
+      "openingValues": {
+        "E4": 3,
+        "D5": 6
+      },
+      "goals": {
+        "a": 28,
+        "u": 16,
+        "6": 1
+      },
+      "seed": 502395,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 30,
+      "par": 27,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "empressArrival": 24
+    },
+    {
+      "id": "095",
+      "scene": "orchard095",
+      "textKey": "orchard095",
+      "board": [
+        ".COSO.",
+        "WOaaOW",
+        "CCCC_W",
+        "SCuurO",
+        "WOCSOC",
+        ".WCCS."
+      ],
+      "openingValues": {
+        "D5": 3
+      },
+      "goals": {
+        "a": 20,
+        "u": 18,
+        "3": 1
+      },
+      "seed": 505648,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "096",
+      "scene": "orchard096",
+      "textKey": "orchard096",
+      "board": [
+        ".COOSWS",
+        ".aaSWWO",
+        "WWWW_CC",
+        "WSu=i#3C",
+        "COuCCrC",
+        "COCCCWC",
+        "SOW.CSW"
+      ],
+      "openingValues": {
+        "B6": 2
+      },
+      "goals": {
+        "a": 33,
+        "u": 19,
+        "4": 1,
+        "#": 1
+      },
+      "seed": 508901,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [
+        "A3 B3 C3 D3 D4"
+      ],
+      "moves": 20,
+      "par": 18,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "optionalGuide": true
+    },
+    {
+      "id": "097",
+      "scene": "orchard097",
+      "textKey": "orchard097",
+      "board": [
+        "SCOCWS.",
+        "WCauWO.",
+        "WCauWmm",
+        "C_SCOO.",
+        "...BiOO",
+        "CWauauW",
+        ".WOCCCO"
+      ],
+      "openingValues": {
+        "E4": 5,
+        "F2": 2,
+        "F4": 2,
+        "E3": 4
+      },
+      "goals": {
+        "a": 12,
+        "u": 12,
+        "5": 1,
+        "r": 3
+      },
+      "seed": 512154,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 14,
+      "par": 12,
+      "difficulty": "superHard",
+      "sulfurLines": true,
+      "magicianArrival": 13
+    },
+    {
+      "id": "098",
+      "scene": "orchard098",
+      "textKey": "orchard098",
+      "board": [
+        "OCS...W",
+        "CSSSCWS",
+        "..S=lOW",
+        "SuuPrOC",
+        "WWOaW..",
+        "OOOWa#3O",
+        "O...OSW"
+      ],
+      "openingValues": {
+        "F4": 3,
+        "C6": 4,
+        "D6": 4
+      },
+      "goals": {
+        "a": 17,
+        "u": 10,
+        "4": 1,
+        "#": 1
+      },
+      "seed": 515407,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 15,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "priestessArrival": 25
+    },
+    {
+      "id": "099",
+      "scene": "orchard099",
+      "textKey": "orchard099",
+      "board": [
+        ".SCWW.",
+        "WuWWWC",
+        "CuECWS",
+        "Cri=WO",
+        ".CaaC.",
+        "..SS.."
+      ],
+      "openingValues": {
+        "D3": 6
+      },
+      "goals": {
+        "a": 14,
+        "u": 9,
+        "6": 1,
+        "r": 2
+      },
+      "seed": 518660,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 19,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "empressArrival": 21
+    },
+    {
+      "id": "100",
+      "scene": "orchard100",
+      "textKey": "orchard100",
+      "board": [
+        "..OSWO..",
+        ".OaaOOW.",
+        "SWWCuuWO",
+        "WW=ESrOO",
+        ".WCCOCW.",
+        "..COOS..",
+        ".CO..CW.",
+        "OOW..WWW"
+      ],
+      "openingValues": {
+        "E4": 5,
+        "B5": 4,
+        "F6": 6,
+        "G2": 3
+      },
+      "goals": {
+        "a": 13,
+        "u": 10,
+        "4": 1,
+        "r": 2
+      },
+      "seed": 521913,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 7,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 18,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "empressArrival": 23
     }
   ]
 }

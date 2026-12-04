@@ -23,22 +23,23 @@ void main() {
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
   });
-  for (final edition in CardEdition.values) {
-    testWidgets('earn and place a reserve card on Android in ${edition.name}', (
-      tester,
-    ) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      addTearDown(() => debugDefaultTargetPlatformOverride = null);
-      tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(360, 740);
-      addTearDown(tester.view.reset);
-      await checkArcanaReserve(
-        tester,
-        edition: edition,
-        loadedArt: art,
-        loadedCatalog: catalog,
-      );
-    });
+  for (final reducedMotion in [false, true]) {
+    testWidgets(
+      'earn and place a reserve card on Android (reduced motion: $reducedMotion)',
+      (tester) async {
+        debugDefaultTargetPlatformOverride = TargetPlatform.android;
+        addTearDown(() => debugDefaultTargetPlatformOverride = null);
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 740);
+        addTearDown(tester.view.reset);
+        await checkArcanaReserve(
+          tester,
+          reducedMotion: reducedMotion,
+          loadedArt: art,
+          loadedCatalog: catalog,
+        );
+      },
+    );
   }
   testWidgets(
     'card taps tolerate drift and drags cannot fire on return',
@@ -155,11 +156,6 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(393, 852);
     addTearDown(tester.view.reset);
-    await replayElementChapter(
-      tester,
-      CardEdition.scenic,
-      loadedArt: art,
-      loadedCatalog: catalog,
-    );
+    await replayElementChapter(tester, loadedArt: art, loadedCatalog: catalog);
   });
 }

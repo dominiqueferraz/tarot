@@ -3,8 +3,10 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/gestures.dart' show kTouchSlop;
+import 'package:flutter/gestures.dart' show kLongPressTimeout, kTouchSlop;
+import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -28,12 +30,18 @@ import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'tableau_art.dart';
 
+part 'arcana_wheel.dart';
 part 'element_help.dart';
 part 'element_reserve_bar.dart';
+part 'element_archive_art.dart';
+part 'element_orchard_art.dart';
 part 'element_magician_art.dart';
 
 String elementName(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
+  if (tile.frozen) {
+    return s.labelWithDetail(s.archiveIce, elementName(s, tile.cardSuit!));
+  }
   if (tile.cardSuit case final suit?) {
     return rankedPieceName(s, Suit.read(suit.symbol), tile.rank);
   }
@@ -50,6 +58,15 @@ String elementName(AppLocalizations s, ElementTile tile) {
         : s.elementSulfurKindled;
   }
   return switch (tile) {
+    ElementTile.copperOre => s.orchardOre,
+    ElementTile.moltenCopper => s.orchardMolten,
+    ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.empress => s.empressCard,
+    ElementTile.press => s.orchardPress,
+    ElementTile.mercury => s.archiveMercury,
+    ElementTile.cracked => s.archiveCracked,
+    ElementTile.priestessRow => s.archiveBookRow,
+    ElementTile.priestessColumn => s.archiveBookColumn,
     ElementTile.stone => s.elementStone,
     ElementTile.wild => s.elementWild,
     ElementTile.magician => s.winterMagician,
@@ -67,6 +84,9 @@ String elementGoalName(AppLocalizations s, ElementTile tile) {
     ElementTile.two => s.helpTwoTitle,
     ElementTile.three => s.helpThreeTitle,
     ElementTile.four => s.helpFourTitle,
+    ElementTile.five => s.archiveFive,
+    ElementTile.six => s.orchardSix,
+    ElementTile.copperOre => s.orchardCopper,
     _ => elementName(s, tile),
   };
 }
@@ -160,6 +180,36 @@ void showElementHelp(
       (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
     if (revealed.contains(HelpMechanic.arcanaReserve))
       (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
+    if (revealed.contains(HelpMechanic.elementMercury))
+      (HelpMechanic.elementMercury, s.archiveMercury, s.archiveMercuryRule),
+    if (revealed.contains(HelpMechanic.elementIce))
+      (
+        HelpMechanic.elementIce,
+        s.archiveIce,
+        revealed.contains(HelpMechanic.elementPriestess)
+            ? '${s.archiveIceRule} ${s.archiveIceBook}'
+            : s.archiveIceRule,
+      ),
+    if (revealed.contains(HelpMechanic.elementFive))
+      (HelpMechanic.elementFive, s.archiveFive, s.archiveFiveRule),
+    if (revealed.contains(HelpMechanic.elementPriestess))
+      (
+        HelpMechanic.elementPriestess,
+        s.highPriestessCard,
+        s.archivePriestessRule,
+      ),
+    if (revealed.contains(HelpMechanic.elementCracked))
+      (HelpMechanic.elementCracked, s.archiveCracked, s.archiveCrackedRule),
+    if (revealed.contains(HelpMechanic.elementCopper))
+      (HelpMechanic.elementCopper, s.orchardCopper, s.orchardCopperRule),
+    if (revealed.contains(HelpMechanic.elementRoot))
+      (HelpMechanic.elementRoot, s.orchardRoot, s.orchardRootRule),
+    if (revealed.contains(HelpMechanic.elementSix))
+      (HelpMechanic.elementSix, s.orchardSix, s.orchardSixRule),
+    if (revealed.contains(HelpMechanic.elementEmpress))
+      (HelpMechanic.elementEmpress, s.empressCard, s.orchardGrowRule),
+    if (revealed.contains(HelpMechanic.elementPress))
+      (HelpMechanic.elementPress, s.orchardPress, s.orchardPressRule),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
@@ -183,6 +233,7 @@ void showElementHelp(
                   Text(s.reserveDrawRule),
                 if (topic == null) Text(s.elementGuidedStars),
                 if (topic == HelpMechanic.elementSalt) const SaltStages(),
+                if (topic == HelpMechanic.elementCopper) _CopperStages(artwork),
                 if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
               ],
             ),
@@ -355,7 +406,7 @@ class ElementPage extends StatefulWidget {
 }
 
 class _ElementPageState extends State<ElementPage>
-    with SingleTickerProviderStateMixin {
+    with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
   bool withinTapSlop = false;
   late var deal = ElementDeal(widget.puzzle);
@@ -365,6 +416,8 @@ class _ElementPageState extends State<ElementPage>
   bool leaving = false, allowPop = false;
   final focus = FocusNode();
   ElementStroke? firing;
+  MercurySpread? spreading;
+  bool settlingBeforeSpread = false;
   bool settling = false;
   bool shuffled = false;
   int? _cascadeChoiceCell;
@@ -385,8 +438,82 @@ class _ElementPageState extends State<ElementPage>
     return deal.inspect(deal.level.reserveLesson[deal.moves]);
   }
 
-  void _place(int cell) {
-    final card = _placing;
+  final _surfaceKey = GlobalKey();
+  final _boardBoxKey = GlobalKey();
+  final _wheelKey = GlobalKey<_ArcanaWheelState>();
+  Timer? _reserveHold;
+  Rect? _wheelAnchor;
+  int? _wheelCell;
+
+  void _openWheel(Rect globalAnchor, {int? cell}) {
+    final box = _surfaceKey.currentContext!.findRenderObject() as RenderBox;
+    setState(() {
+      _wheelAnchor =
+          box.globalToLocal(globalAnchor.topLeft) & globalAnchor.size;
+      _wheelCell = cell;
+      path = [];
+    });
+  }
+
+  void _openCellWheel(int cell) {
+    if (!hasReserve ||
+        resolving ||
+        !deal.canPlaceArcana(cell) ||
+        ModalRoute.of(context)?.isCurrent != true) {
+      return;
+    }
+    final board = _boardBoxKey.currentContext!.findRenderObject() as RenderBox;
+    final pitch = board.size.width / deal.size.columns;
+    final corner = Offset(
+      deal.size.columnOf(cell) * pitch,
+      deal.size.rowOf(cell) * pitch,
+    );
+    _openWheel(board.localToGlobal(corner) & Size.square(pitch), cell: cell);
+  }
+
+  void _closeWheel() {
+    if (_wheelAnchor == null) return;
+    setState(() {
+      _wheelAnchor = null;
+      _wheelCell = null;
+      path = [];
+      pointer = null;
+    });
+    focus.requestFocus();
+  }
+
+  void _chooseArcana(DisplayCard card) {
+    final cell = _wheelCell;
+    final tile = widget.earnedArcana.firstWhere(
+      (tile) => _displayCard(tile) == card,
+    );
+    _closeWheel();
+    if (cell != null) {
+      _place(cell, tile);
+    } else {
+      setState(() {
+        _placing = _placing == tile ? null : tile;
+        _feedbackCell = null;
+      });
+    }
+  }
+
+  @override
+  void didChangeMetrics() {
+    _reserveHold?.cancel();
+    _closeWheel();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed) {
+      _reserveHold?.cancel();
+      _closeWheel();
+    }
+  }
+
+  void _place(int cell, [ElementTile? chosen]) {
+    final card = chosen ?? _placing;
     if (card == null || resolving || !widget.reserve!.place(deal, cell, card)) {
       return;
     }
@@ -398,7 +525,10 @@ class _ElementPageState extends State<ElementPage>
   }
 
   bool get resolving =>
-      firing != null || settling || _cascadeChoiceCell != null;
+      firing != null ||
+      spreading != null ||
+      settling ||
+      _cascadeChoiceCell != null;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
   static const normalFall = Duration(milliseconds: 220);
   static const formationFall = Duration(milliseconds: 440);
@@ -409,6 +539,7 @@ class _ElementPageState extends State<ElementPage>
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
@@ -428,6 +559,8 @@ class _ElementPageState extends State<ElementPage>
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _reserveHold?.cancel();
     _gaugeTimer?.cancel();
     evaporation.dispose();
     focus.dispose();
@@ -435,6 +568,10 @@ class _ElementPageState extends State<ElementPage>
   }
 
   Future<void> leave() async {
+    if (_wheelAnchor != null) {
+      _closeWheel();
+      return;
+    }
     if (leaving || resolving) return;
     leaving = true;
     final s = AppLocalizations.of(context)!;
@@ -543,7 +680,7 @@ class _ElementPageState extends State<ElementPage>
         action.cascades &&
         GameMotion.isFast(context) &&
         !widget.helpProgress.revealed.contains(HelpMechanic.elementCascade);
-    final played = deal.play(route);
+    final played = deal.play(route, showSpread: animate);
     if (played) {
       final roll = hasReserve
           ? widget.reserve!.resolve(
@@ -572,11 +709,37 @@ class _ElementPageState extends State<ElementPage>
         _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
       }
       firing = null;
-      settling = played && animate;
+      spreading = played ? deal.lastSpread : null;
+      settlingBeforeSpread = spreading != null;
+      settling = spreading == null && played && animate;
       shuffled = action?.kind == ElementMove.renew;
       path = [];
       pointer = null;
     });
+    if (spreading != null) {
+      evaporation.duration = GameMotion.durationOf(context, normalFall);
+      try {
+        await evaporation.forward(from: 0).orCancel;
+      } on TickerCanceled {
+        return;
+      }
+      if (!mounted) return;
+      setState(() => settlingBeforeSpread = false);
+      evaporation.duration = GameMotion.durationOf(
+        context,
+        const Duration(milliseconds: 440),
+      );
+      try {
+        await evaporation.forward(from: 0).orCancel;
+      } on TickerCanceled {
+        return;
+      }
+      if (!mounted) return;
+      setState(() {
+        spreading = null;
+        settling = deal.fallRows.values.any((rows) => rows > 0);
+      });
+    }
     if (settling) {
       try {
         evaporation.duration = GameMotion.durationOf(
@@ -633,6 +796,16 @@ class _ElementPageState extends State<ElementPage>
                   deal.stars,
                   followedByFragment: widget.fragment != null,
                 ),
+              if (deal.won && widget.puzzle.scene == PuzzleScene.archive075)
+                Image.asset(
+                  'assets/art/orchard-road.webp',
+                  semanticLabel: s.archiveRoadFound,
+                ),
+              if (deal.won && widget.puzzle.scene == PuzzleScene.orchard100)
+                Image.asset(
+                  'assets/art/orchard-lamp.webp',
+                  semanticLabel: s.orchardLampLit,
+                ),
               if (deal.won && widget.fragment != null)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -660,7 +833,9 @@ class _ElementPageState extends State<ElementPage>
                       child: ElementGlyph(_award!, widget.artwork),
                     ),
                     Flexible(
-                      child: Text(s.reserveEarned(elementName(s, _award!))),
+                      child: Text(
+                        s.reserveEarned(_displayCard(_award!).title(s)!),
+                      ),
                     ),
                   ],
                 ),
@@ -743,6 +918,8 @@ class _ElementPageState extends State<ElementPage>
     if (path.isEmpty &&
         (deal.board[i].numbered ||
             deal.board[i] == ElementTile.fool ||
+            deal.board[i].priestess ||
+            deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.magician)) {
       visit(i);
       commit();
@@ -810,6 +987,18 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltEncloseHint,
       s.elementSaltDiamondHint,
     ][deal.moves],
+    _ when widget.puzzle.id == '051' =>
+      deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
+    _ when widget.puzzle.id == '056' =>
+      deal.moves == 0 ? s.archiveIceRule : s.archiveIceCorner,
+    _ when widget.puzzle.id == '061' => s.archiveFiveRule,
+    _ when widget.puzzle.id == '076' => s.orchardCopperHint,
+    _ when widget.puzzle.id == '081' => s.orchardRootHint,
+    _ when widget.puzzle.id == '086' => s.orchardSixRule,
+    _ when widget.puzzle.id == '096' => s.orchardPressHint,
+    ElementMove.grow => s.orchardGrowHint,
+    ElementMove.sweep => s.archivePriestessRule,
+    ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark => s.elementSparkHint,
     ElementMove.tap
@@ -852,6 +1041,8 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.tap => switch (deal.board[action.path.first].rank) {
       2 => s.elementTwo,
       3 => s.elementThree,
+      5 => s.archiveFiveRule,
+      6 => s.orchardSixRule,
       _ => s.elementFour,
     },
   };
@@ -865,133 +1056,187 @@ class _ElementPageState extends State<ElementPage>
       onPopInvokedWithResult: (popped, _) {
         if (!popped) leave();
       },
-      child: IllustratedBoardLayout(
-        puzzle: puzzle,
-        artwork: widget.artwork,
-        phase: int.parse(puzzle.id),
-        title: puzzleWords(s, puzzle.textKey).title,
-        objective: elementObjective(s, puzzle),
-        animation: puzzle.scene == PuzzleScene.winter050 ? evaporation : null,
-        feedback: () => deal.won && puzzle.scene == PuzzleScene.winter050
-            ? const {
-                TargetLabel.harbourLamp: (
-                  kind: TargetKind.lantern,
-                  progress: 1.0,
-                  pulse: 0.0,
-                ),
-              }
-            : const {},
-        onBack: leave,
-        onHelp: () => showElementHelp(
-          context,
-          {...widget.helpProgress.revealed, ..._lessonTopics},
-          widget.artwork,
-          widget.catalog,
-        ),
-        frameBelowHeaderStatus: hasReserve,
-        headerStatus: hasReserve
-            ? _ReserveBar(
+      child: Stack(
+        key: _surfaceKey,
+        fit: StackFit.expand,
+        children: [
+          ExcludeSemantics(
+            excluding: _wheelAnchor != null,
+            child: ExcludeFocus(
+              excluding: _wheelAnchor != null,
+              child: IllustratedBoardLayout(
+                puzzle: puzzle,
                 artwork: widget.artwork,
-                reserve: widget.reserve!,
-                chance: _rolledChance ?? widget.reserve!.chance,
-                cards: widget.earnedArcana,
-                selected: _placing,
-                enabled:
-                    !resolving &&
-                    !deal.finished &&
-                    deal.lesson == null &&
-                    deal.board.any((tile) => tile.pip) &&
-                    pointer == null &&
-                    path.isEmpty,
-                onSelect: (card) {
-                  setState(() {
-                    _placing = _placing == card ? null : card;
-                    _feedbackCell = null;
-                  });
-                  focus.requestFocus();
-                },
+                phase: int.parse(puzzle.id),
+                title: puzzleWords(s, puzzle.textKey).title,
+                objective: elementObjective(s, puzzle),
+                animation: puzzle.scene == PuzzleScene.winter050
+                    ? evaporation
+                    : null,
+                feedback: () =>
+                    deal.won && puzzle.scene == PuzzleScene.winter050
+                    ? const {
+                        TargetLabel.harbourLamp: (
+                          kind: TargetKind.lantern,
+                          progress: 1.0,
+                          pulse: 0.0,
+                        ),
+                      }
+                    : const {},
+                onBack: leave,
                 onHelp: () => showElementHelp(
                   context,
-                  {...widget.helpProgress.revealed, HelpMechanic.arcanaReserve},
+                  {...widget.helpProgress.revealed, ..._lessonTopics},
                   widget.artwork,
                   widget.catalog,
-                  startAt: HelpMechanic.arcanaReserve,
                 ),
-              )
-            : const SizedBox.shrink(),
-        minimumRailWidth: deal.level.goals.keys.any((tile) => tile.numbered)
-            ? BoardStyle.controlSize * (deal.level.goals.length + 1) +
-                  BoardStyle.trayInset * 2
-            : 0,
-        rail: SizedBox(
-          height: BoardStyle.compactStatusHeight,
-          child: Row(
-            children: [
-              Expanded(
-                child: Align(
-                  alignment: Alignment.centerLeft,
-                  child: BoardReadout(
-                    key: const Key('board-suits-background'),
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 8,
-                      vertical: 4,
-                    ),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: ElementGoals(
-                        puzzle,
-                        widget.artwork,
-                        compact: true,
-                        progress: currentRefill?.progress ?? deal.progress,
+                frameBelowHeaderStatus: hasReserve,
+                headerStatus: hasReserve
+                    ? _ReserveBar(
+                        reserve: widget.reserve!,
+                        chance: _rolledChance ?? widget.reserve!.chance,
+                        cards: widget.earnedArcana,
+                        selected: _placing,
+                        onOpen: (anchor) {
+                          if (pointer == null && path.isEmpty) {
+                            _openWheel(anchor);
+                          }
+                        },
+                        onHelp: () => showElementHelp(
+                          context,
+                          {
+                            ...widget.helpProgress.revealed,
+                            HelpMechanic.arcanaReserve,
+                          },
+                          widget.artwork,
+                          widget.catalog,
+                          startAt: HelpMechanic.arcanaReserve,
+                        ),
+                      )
+                    : const SizedBox.shrink(),
+                minimumRailWidth:
+                    deal.level.goals.keys.any((tile) => tile.numbered)
+                    ? BoardStyle.controlSize * (deal.level.goals.length + 1) +
+                          BoardStyle.trayInset * 2
+                    : 0,
+                rail: SizedBox(
+                  height: BoardStyle.compactStatusHeight,
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: BoardReadout(
+                            key: const Key('board-suits-background'),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: ElementGoals(
+                                puzzle,
+                                widget.artwork,
+                                compact: true,
+                                progress:
+                                    currentRefill?.progress ?? deal.progress,
+                              ),
+                            ),
+                          ),
+                        ),
                       ),
-                    ),
+                      const SizedBox(width: 6),
+                      BoardMovesCounter(remaining: deal.remaining),
+                    ],
                   ),
                 ),
-              ),
-              const SizedBox(width: 6),
-              BoardMovesCounter(remaining: deal.remaining),
-            ],
-          ),
-        ),
-        board: (width, _) {
-          final pitch = width / deal.size.columns;
-          return Stack(
-            children: [
-              Focus(
-                focusNode: focus,
-                canRequestFocus: _cascadeChoiceCell == null,
-                onKeyEvent: key,
-                child: _board(pitch, s),
-              ),
-              if (_cascadeChoiceCell case final cell?) ...[
-                const Positioned.fill(child: ModalBarrier(dismissible: false)),
-                if (!settling)
-                  Positioned.fill(
-                    child: GuideHint(
-                      placement: (
-                        x: deal.size.columnOf(cell) + .5,
-                        y: deal.size.rowOf(cell) + .15,
-                        tail: HintTail.bottom,
+                board: (width, _) {
+                  final pitch = width / deal.size.columns;
+                  return Stack(
+                    children: [
+                      Focus(
+                        focusNode: focus,
+                        canRequestFocus: _cascadeChoiceCell == null,
+                        onKeyEvent: key,
+                        child: KeyedSubtree(
+                          key: _boardBoxKey,
+                          child: _board(pitch, s),
+                        ),
                       ),
-                      pitch: pitch,
-                      explanation: s.slowModeQuestion,
-                      actions: [
-                        DialogAction(
-                          label: s.fastSpeed,
-                          kind: DialogActionKind.secondary,
-                          onPressed: () => _answerSlowMode(false),
+                      if (_cascadeChoiceCell case final cell?) ...[
+                        const Positioned.fill(
+                          child: ModalBarrier(dismissible: false),
                         ),
-                        DialogAction(
-                          label: s.slowSpeed,
-                          onPressed: () => _answerSlowMode(true),
-                        ),
+                        if (!settling)
+                          Positioned.fill(
+                            child: GuideHint(
+                              placement: (
+                                x: deal.size.columnOf(cell) + .5,
+                                y: deal.size.rowOf(cell) + .15,
+                                tail: HintTail.bottom,
+                              ),
+                              pitch: pitch,
+                              explanation: s.slowModeQuestion,
+                              actions: [
+                                DialogAction(
+                                  label: s.fastSpeed,
+                                  kind: DialogActionKind.secondary,
+                                  onPressed: () => _answerSlowMode(false),
+                                ),
+                                DialogAction(
+                                  label: s.slowSpeed,
+                                  onPressed: () => _answerSlowMode(true),
+                                ),
+                              ],
+                            ),
+                          ),
                       ],
+                    ],
+                  );
+                },
+              ),
+            ),
+          ),
+          if (_wheelAnchor case final anchor?)
+            Positioned.fill(
+              child: CallbackShortcuts(
+                bindings: {
+                  const SingleActivator(LogicalKeyboardKey.escape): _closeWheel,
+                },
+                child: Focus(
+                  autofocus: true,
+                  child: AbsorbPointer(
+                    absorbing: pointer != null,
+                    child: ArcanaWheel(
+                      key: _wheelKey,
+                      anchor: anchor,
+                      stock: {
+                        for (final tile in widget.earnedArcana)
+                          _displayCard(tile): widget.reserve!.count(tile),
+                      },
+                      selected: _placing == null
+                          ? null
+                          : _displayCard(_placing!),
+                      canPlace:
+                          !resolving &&
+                          deal.board.asMap().keys.any(deal.canPlaceArcana),
+                      powerFor: (card) => switch (card) {
+                        DisplayCard.fool => s.reserveFoolPower,
+                        DisplayCard.magician => s.reserveMagicianPower,
+                        DisplayCard.highPriestess => s.reservePriestessPower,
+                        DisplayCard.empress => s.reserveEmpressPower,
+                        _ => throw StateError(
+                          'Missing reserve power for ${card.name}',
+                        ),
+                      },
+                      onChoose: _chooseArcana,
+                      onCancel: _closeWheel,
                     ),
                   ),
-              ],
-            ],
-          );
-        },
+                ),
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -1017,7 +1262,12 @@ class _ElementPageState extends State<ElementPage>
   Widget _firingGlyph(int cell, double pitch, ElementStroke action) {
     final resolution = action.resolutions[_wave];
     final refill = resolution.refillBefore;
-    final tile = (refill?.board ?? deal.board)[cell];
+    final tile =
+        _wave == 0 &&
+            action.kind == ElementMove.crackFire &&
+            cell == action.path.last
+        ? deal.board[action.path.first].filledCard(action.path.length - 1)
+        : (refill?.board ?? deal.board)[cell];
     final glyph = ElementGlyph(tile, widget.artwork);
     final phase = evaporation;
     if (_falling) {
@@ -1062,6 +1312,18 @@ class _ElementPageState extends State<ElementPage>
       );
     }
     if (action.kind == ElementMove.make) return glyph;
+    if (action.kind == ElementMove.grow && action.cells.contains(cell)) {
+      return Stack(
+        fit: StackFit.expand,
+        children: [
+          FadeTransition(opacity: ReverseAnimation(phase), child: glyph),
+          FadeTransition(
+            opacity: phase,
+            child: ElementGlyph(tile.grown!, widget.artwork),
+          ),
+        ],
+      );
+    }
     if (_wave == 0 &&
         action.kind == ElementMove.transmute &&
         resolution.targets.contains(cell) &&
@@ -1096,6 +1358,8 @@ class _ElementPageState extends State<ElementPage>
     final card =
         tile.numbered ||
         tile == ElementTile.fool ||
+        tile == ElementTile.empress ||
+        tile.priestess ||
         tile == ElementTile.magician;
     final dissolve = phase.drive(
       CurveTween(curve: Interval(card ? .26 : .36, .96)),
@@ -1148,6 +1412,20 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _settlingGlyph(int cell, double pitch, ElementTile tile) {
     final glyph = ElementGlyph(tile, widget.artwork);
+    if (settlingBeforeSpread) {
+      final rows = spreading!.falls[cell] ?? 0;
+      return AnimatedBuilder(
+        animation: evaporation,
+        child: glyph,
+        builder: (_, child) => Transform.translate(
+          offset: Offset(
+            0,
+            -pitch * rows * (1 - Curves.easeOut.transform(evaporation.value)),
+          ),
+          child: child,
+        ),
+      );
+    }
     if (settling && shuffled) {
       return FadeTransition(opacity: evaporation, child: glyph);
     }
@@ -1213,7 +1491,7 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
-    final tiles = currentRefill?.board ?? deal.board;
+    final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
     final guided = !resolving && path.isEmpty
         ? (deal.lesson == null ? _suggestion : deal.inspect(deal.lesson!))
@@ -1232,10 +1510,13 @@ class _ElementPageState extends State<ElementPage>
     final burst = switch (firing?.kind) {
       ElementMove.rectangle ||
       ElementMove.diamond ||
+      ElementMove.sweep ||
+      ElementMove.crackFire ||
       ElementMove.tap => 'numbered-card-burst',
       ElementMove.renew => 'fool-shuffle-burst',
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
+      ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
     };
     final watchedSulfur = guided != null && widget.puzzle.id == '025'
@@ -1247,12 +1528,19 @@ class _ElementPageState extends State<ElementPage>
                 cell,
           }
         : const <int>{};
-    final highlighted = !_falling && origin != null && tiles[origin].numbered
+    final highlighted =
+        !_falling &&
+            origin != null &&
+            (tiles[origin].numbered ||
+                tiles[origin].priestess ||
+                firing?.kind == ElementMove.crackFire)
         ? shot!.footprint
         : displayed?.hasAreaEffect == true
         ? areaPreview
         : preview?.cells ?? watchedSulfur;
-    final filling = displayed?.kind == ElementMove.make;
+    final filling =
+        displayed?.kind == ElementMove.make ||
+        displayed?.kind == ElementMove.crackFire;
     final arrowEnds = filling
         ? [displayed!.path.last]
         : preview?.kind == ElementMove.trace
@@ -1267,7 +1555,37 @@ class _ElementPageState extends State<ElementPage>
         currentRefill?.wallStrength[i] ?? deal.wallStrengthAt(i);
     ElementTile shapeAt(int i) =>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
+    final roots = currentRefill?.rooted ?? deal.rooted;
+    final presses = currentRefill?.presses ?? deal.presses;
+    ElementTile? growthAt(int i) =>
+        preview?.kind == ElementMove.grow && preview!.cells.contains(i)
+        ? tiles[i].grown
+        : null;
+    final threats = resolving ? const <int, int>{} : deal.mercuryThreats;
     String cellName(int i) {
+      if (roots.contains(i)) {
+        return s.labelWithDetail(s.orchardRoot, elementName(s, tiles[i]));
+      }
+      if (growthAt(i) case final promoted?) {
+        final growth = s.labelWithDetail(
+          s.orchardGrow,
+          elementName(s, promoted),
+        );
+        return presses.contains(i)
+            ? s.labelWithDetail(s.orchardClamped, growth)
+            : growth;
+      }
+      if (presses.contains(i)) {
+        if (tiles[i].numbered) {
+          return s.labelWithDetail(s.orchardClamped, elementName(s, tiles[i]));
+        }
+        return arrowEnds.contains(i)
+            ? s.labelWithDetail(s.orchardPress, s.elementDestination)
+            : s.orchardPress;
+      }
+      if (threats.containsValue(i)) {
+        return s.labelWithDetail(elementName(s, tiles[i]), s.archiveThreat);
+      }
       if (firing case final action?
           when !_falling &&
               _wave == action.resolutions.length - 1 &&
@@ -1309,9 +1627,11 @@ class _ElementPageState extends State<ElementPage>
       key: const Key('element-board'),
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
-        if (_placing != null ||
+        if (_wheelAnchor != null ||
+            _placing != null ||
             deal.finished ||
             firing != null ||
+            spreading != null ||
             pointer != null) {
           return;
         }
@@ -1335,12 +1655,31 @@ class _ElementPageState extends State<ElementPage>
         previousSample = at;
         withinTapSlop = true;
         visit(cell);
+        _reserveHold?.cancel();
+        if (hasReserve && deal.canPlaceArcana(cell)) {
+          _reserveHold = Timer(kLongPressTimeout, () {
+            if (mounted && pointer == e.pointer && withinTapSlop) {
+              _openCellWheel(cell);
+            }
+          });
+        }
       },
       onPointerMove: (e) {
-        if (e.pointer == pointer) sampleTo(e.localPosition);
+        if (e.pointer != pointer) return;
+        if (_wheelAnchor != null) {
+          _wheelKey.currentState?.track(e.position);
+        } else {
+          sampleTo(e.localPosition);
+          if (!withinTapSlop) _reserveHold?.cancel();
+        }
       },
       onPointerCancel: (e) {
         if (e.pointer == pointer) {
+          _reserveHold?.cancel();
+          if (_wheelAnchor != null) {
+            _closeWheel();
+            return;
+          }
           setState(() {
             pointer = null;
             path = [];
@@ -1349,6 +1688,12 @@ class _ElementPageState extends State<ElementPage>
       },
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
+        _reserveHold?.cancel();
+        if (_wheelAnchor != null) {
+          _wheelKey.currentState?.release(e.position, dismissOnMiss: true);
+          _closeWheel();
+          return;
+        }
         sampleTo(e.localPosition);
         if (!withinTapSlop && path.length == 1) {
           setState(() {
@@ -1374,6 +1719,22 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
+              for (final entry in threats.entries)
+                Positioned(
+                  left: pitch * size.columnOf(entry.value),
+                  top: pitch * size.rowOf(entry.value),
+                  width: pitch,
+                  height: pitch,
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: ValueKey('mercury-threat-${entry.key}'),
+                      painter: _ThreatMark(
+                        size.columnOf(entry.key) - size.columnOf(entry.value),
+                        size.rowOf(entry.key) - size.rowOf(entry.value),
+                      ),
+                    ),
+                  ),
+                ),
               for (var i = 0; i < deal.board.length; i++)
                 Positioned(
                   left: pitch * size.columnOf(i),
@@ -1388,6 +1749,10 @@ class _ElementPageState extends State<ElementPage>
                         tiles[i] != ElementTile.water &&
                         tiles[i] != ElementTile.stone,
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
+                    onLongPress:
+                        hasReserve && deal.canPlaceArcana(i) && !resolving
+                        ? () => _openCellWheel(i)
+                        : null,
                     onTap:
                         (_placing != null && !deal.canPlaceArcana(i)) ||
                             tiles[i] == ElementTile.water ||
@@ -1416,29 +1781,44 @@ class _ElementPageState extends State<ElementPage>
                       ),
                       child: tiles[i] == ElementTile.stone
                           ? _wallCell(i, tiles, wallStrengthAt(i))
-                          : Padding(
-                              padding: EdgeInsets.all(pitch * .10),
-                              child: firing != null
-                                  ? _firingGlyph(i, pitch, firing!)
-                                  : lift && areaPreview.contains(i)
-                                  ? TweenAnimationBuilder<double>(
-                                      tween: Tween(begin: 1, end: 1.12),
-                                      duration: GameMotion.durationOf(
-                                        context,
-                                        const Duration(milliseconds: 220),
-                                      ),
-                                      curve: Curves.easeOutCubic,
-                                      builder: (_, scale, child) =>
-                                          Transform.scale(
-                                            scale: scale,
-                                            child: child,
-                                          ),
-                                      child: ElementGlyph(
-                                        shapeAt(i),
+                          : CustomPaint(
+                              foregroundPainter: _OrchardFastening.forCell(
+                                i,
+                                roots,
+                                presses,
+                              ),
+                              child: Padding(
+                                padding: EdgeInsets.all(pitch * .10),
+                                child: firing != null
+                                    ? _firingGlyph(i, pitch, firing!)
+                                    : growthAt(i) != null
+                                    ? ElementGlyph(
+                                        growthAt(i)!,
                                         widget.artwork,
-                                      ),
-                                    )
-                                  : _settlingGlyph(i, pitch, shapeAt(i)),
+                                        key: ValueKey(
+                                          'grow-preview-${size.cellLabel(i)}',
+                                        ),
+                                      )
+                                    : lift && areaPreview.contains(i)
+                                    ? TweenAnimationBuilder<double>(
+                                        tween: Tween(begin: 1, end: 1.12),
+                                        duration: GameMotion.durationOf(
+                                          context,
+                                          const Duration(milliseconds: 220),
+                                        ),
+                                        curve: Curves.easeOutCubic,
+                                        builder: (_, scale, child) =>
+                                            Transform.scale(
+                                              scale: scale,
+                                              child: child,
+                                            ),
+                                        child: ElementGlyph(
+                                          shapeAt(i),
+                                          widget.artwork,
+                                        ),
+                                      )
+                                    : _settlingGlyph(i, pitch, shapeAt(i)),
+                              ),
                             ),
                     ),
                   ),
@@ -1462,6 +1842,20 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
+              if (spreading case final spread? when !settlingBeforeSpread)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: const Key('mercury-spread'),
+                      painter: _MercuryReaction(
+                        spread,
+                        evaporation,
+                        pitch,
+                        size.columns,
+                      ),
+                    ),
+                  ),
+                ),
               if (firing case final action? when !_falling && burst != null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -1515,13 +1909,15 @@ class _ElementPageState extends State<ElementPage>
                     placement: _hintPlacement([
                       _placing == null
                           ? _feedbackCell!
-                          : deal.board.indexWhere((tile) => tile.pip),
+                          : deal.board.asMap().keys.firstWhere(
+                              deal.canPlaceArcana,
+                            ),
                     ]),
                     explanation: _placing != null
                         ? s.reservePlace
                         : _award == null
                         ? s.reserveMiss
-                        : s.reserveAward(elementName(s, _award!)),
+                        : s.reserveAward(_displayCard(_award!).title(s)!),
                   ),
                 ),
               if (guided != null)
@@ -1529,7 +1925,9 @@ class _ElementPageState extends State<ElementPage>
                   child: GuideHint(
                     pitch: pitch,
                     placement: _hintPlacement(
-                      guided.kind == ElementMove.tap
+                      (guided.kind == ElementMove.tap ||
+                              guided.kind == ElementMove.sweep ||
+                              guided.kind == ElementMove.grow)
                           ? [
                               guided.path.first,
                               ...guided.resolutions.first.footprint,
@@ -1556,6 +1954,23 @@ class ElementGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (tile == ElementTile.water) return const SizedBox.shrink();
+    if (tile.frozen) {
+      return CustomPaint(
+        foregroundPainter: const _ArchiveMark(ElementTile.frozenCup),
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: ElementGlyph(tile.cardSuit!, artwork),
+        ),
+      );
+    }
+    if (tile.isCopper || tile == ElementTile.empress) {
+      return CustomPaint(painter: _OrchardMark(tile));
+    }
+    if (tile == ElementTile.mercury ||
+        tile == ElementTile.cracked ||
+        tile.priestess) {
+      return CustomPaint(painter: _ArchiveMark(tile));
+    }
     if (tile.pip) {
       return CustomPaint(
         painter: SuitPainter(artwork, {Suit.read(tile.symbol)}),
@@ -1666,7 +2081,10 @@ class _CardBurst extends CustomPainter {
       }
       return;
     }
-    if (action.kind == ElementMove.transmute) return;
+    if (action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.grow) {
+      return;
+    }
     if (resolution.origin == null) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);

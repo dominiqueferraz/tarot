@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
-import 'dart:ui' show ImageByteFormat, PictureRecorder, SemanticsAction;
+import 'dart:ui'
+    show ImageByteFormat, ImageDescriptor, PictureRecorder, SemanticsAction;
 
 import 'package:flutter/foundation.dart'
     show LicenseEntryWithLineBreaks, LicenseRegistry;
@@ -334,6 +335,8 @@ void main() {
         containsAll({
           Art.fool.path,
           Art.magician.path,
+          Art.archivist.path,
+          Art.empress.path,
           for (final scene in PuzzleScene.values)
             GameplayPainting.assetFor(scene),
         }),
@@ -348,16 +351,31 @@ void main() {
           reason: name,
         );
         if (name == 'elements') {
-          expect(catalog.puzzles.length, 50);
+          expect(catalog.puzzles.length, 100);
           for (final puzzle in catalog.puzzles) {
             final expected = int.parse(puzzle.id) < 25
                 ? Art.fool
+                : puzzle.scene.isArchive
+                ? Art.archivist
+                : puzzle.scene.isOrchard
+                ? Art.empress
                 : Art.magician;
-            expect(
-              GameplayComposition.forScene(puzzle.scene).character,
-              expected,
-              reason: puzzle.id,
-            );
+            final composition = GameplayComposition.forScene(puzzle.scene);
+            expect(composition.character, expected, reason: puzzle.id);
+            if (puzzle.scene.hasLandscapePainting) {
+              final buffer = await rootBundle.loadBuffer(
+                GameplayPainting.assetFor(puzzle.scene),
+              );
+              addTearDown(buffer.dispose);
+              final image = await ImageDescriptor.encoded(buffer);
+              addTearDown(image.dispose);
+              expect(image.width / image.height, 1.5, reason: puzzle.id);
+              expect(
+                composition.imageAspectRatio,
+                image.width / image.height,
+                reason: puzzle.id,
+              );
+            }
           }
           expect(catalog.unlockedIndex('cleared:024'), 24);
         }
@@ -827,37 +845,28 @@ void main() {
       tester.view.devicePixelRatio = 1;
       addTearDown(tester.view.resetPhysicalSize);
       addTearDown(tester.view.resetDevicePixelRatio);
-      for (final edition in CardEdition.values) {
-        double? width;
-        for (final puzzle in catalog.puzzles) {
-          final phase = puzzle.id;
-          await tester.pumpWidget(
-            TarotSquaredApp(
-              key: ValueKey((edition, phase)),
-              catalog: catalog,
-              artwork: artwork,
-              initialLanguage: 'en',
-              initialCardEdition: edition,
-              unlockedPuzzle: phase,
-            ),
-          );
-          await openPhase(tester, phase);
-          final grid = tester.getRect(find.byKey(const Key('fool-grid')));
-          if (width == null) {
-            expect(grid.width, greaterThanOrEqualTo(350), reason: '$edition');
-            width = grid.width;
-          }
-          expect(
-            grid.width,
-            lessThanOrEqualTo(width + .01),
-            reason: '$edition $phase',
-          );
-          expect(
-            grid.size.aspectRatio,
-            closeTo(puzzle.size.aspectRatio, .0001),
-          );
-          expect(grid.bottom, lessThan(viewport.height));
+      double? width;
+      for (final puzzle in catalog.puzzles) {
+        final phase = puzzle.id;
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            key: ValueKey(phase),
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            initialCardEdition: CardEdition.scenic,
+            unlockedPuzzle: phase,
+          ),
+        );
+        await openPhase(tester, phase);
+        final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+        if (width == null) {
+          expect(grid.width, greaterThanOrEqualTo(350), reason: phase);
+          width = grid.width;
         }
+        expect(grid.width, lessThanOrEqualTo(width + .01), reason: phase);
+        expect(grid.size.aspectRatio, closeTo(puzzle.size.aspectRatio, .0001));
+        expect(grid.bottom, lessThan(viewport.height));
       }
     },
   );
@@ -998,65 +1007,72 @@ void main() {
     }
   });
 
-  testWidgets('the Magician approaches 025 from beside the painted trail', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(360, 740);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
-        catalog: launchCatalogs['element']!,
-        artwork: artwork,
-        initialLanguage: 'en',
-        unlockedPuzzle: '025',
-      ),
-    );
-    await tester.tap(find.text(english.play));
-    await tester.pumpAndSettle();
+  for (final (phase, art) in [
+    ('025', Art.walkingMagician),
+    ('051', Art.walkingPopess),
+    ('076', Art.walkingEmpress),
+  ]) {
+    testWidgets(
+      'the chapter figure approaches $phase from beside the painted trail',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 740);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.resetPhysicalSize);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            initialCardEdition: CardEdition.scenic,
+            catalog: launchCatalogs['element']!,
+            artwork: artwork,
+            initialLanguage: 'en',
+            unlockedPuzzle: phase,
+          ),
+        );
+        await tester.tap(find.text(english.play));
+        await tester.pumpAndSettle();
 
-    final viewport = find.byType(SingleChildScrollView);
-    final controller = tester
-        .widget<SingleChildScrollView>(viewport)
-        .controller!;
-    final start = controller.offset;
-    final trail = find.byKey(const Key('campaign-trail'));
-    final marker = find.byKey(const Key('phase-medallion-025'));
-    const art = Art.walkingMagician;
-    final figure = find.image(AssetImage(art.path));
-    final shadow = find.byWidgetPredicate(
-      (w) =>
-          w is CustomPaint &&
-          w.painter is FoolFootingPainter &&
-          (w.painter as FoolFootingPainter).character == art,
+        final viewport = find.byType(SingleChildScrollView);
+        final controller = tester
+            .widget<SingleChildScrollView>(viewport)
+            .controller!;
+        final start = controller.offset;
+        final trail = find.byKey(const Key('campaign-trail'));
+        final marker = find.byKey(Key('phase-medallion-$phase'));
+        final figure = find.image(AssetImage(art.path));
+        final shadow = find.ancestor(
+          of: figure,
+          matching: find.byWidgetPredicate(
+            (w) => w is CustomPaint && w.painter is PathFootingPainter,
+          ),
+        );
+        var previousHeight = 0.0;
+        for (final delta in [300.0, 150.0, 0.0]) {
+          controller.jumpTo(start - delta);
+          await tester.pumpAndSettle();
+          final rect = tester.getRect(figure);
+          final boot =
+              rect.topLeft + art.pivot * (rect.height / art.rasterSize.height);
+          expect(tester.getRect(shadow), rect);
+          expect(
+            tester.getRect(viewport).contains(boot),
+            isTrue,
+            reason:
+                'The planted boot should be visible $delta pixels before $phase.',
+          );
+          expect(boot.dx, greaterThan(tester.getCenter(marker).dx));
+          expect(rect.height, greaterThan(previousHeight));
+          expect(rect.right, lessThanOrEqualTo(tester.getRect(viewport).right));
+          expect(await trailAlphaAt(tester, trail, boot), 0);
+          final aheadOfToe = Offset(rect.left - rect.width * .06, boot.dy);
+          expect(await trailAlphaAt(tester, trail, aheadOfToe), 0);
+          previousHeight = rect.height;
+        }
+        await tester.tap(marker);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('phase-preview')), findsOneWidget);
+      },
     );
-    var previousHeight = 0.0;
-    for (final delta in [300.0, 150.0, 0.0]) {
-      controller.jumpTo(start - delta);
-      await tester.pumpAndSettle();
-      final rect = tester.getRect(figure);
-      final boot =
-          rect.topLeft + art.pivot * (rect.height / art.rasterSize.height);
-      expect(tester.getRect(shadow), rect);
-      expect(
-        tester.getRect(viewport).contains(boot),
-        isTrue,
-        reason: 'The planted boot should be visible $delta pixels before 025.',
-      );
-      expect(boot.dx, greaterThan(tester.getCenter(marker).dx));
-      expect(rect.height, greaterThan(previousHeight));
-      expect(rect.right, lessThanOrEqualTo(tester.getRect(viewport).right));
-      expect(await trailAlphaAt(tester, trail, boot), 0);
-      final aheadOfToe = Offset(rect.left - rect.width * .06, boot.dy);
-      expect(await trailAlphaAt(tester, trail, aheadOfToe), 0);
-      previousHeight = rect.height;
-    }
-    await tester.tap(marker);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('phase-preview')), findsOneWidget);
-  });
+  }
 
   testWidgets('only unlocked campaign phases open launch dialogs', (
     tester,
@@ -1497,136 +1513,130 @@ void main() {
     expect(find.text(english.foolFragments(1, 10)), findsOneWidget);
   });
 
-  for (final edition in CardEdition.values) {
-    testWidgets('the ${edition.name} debug switch bypasses campaign locks', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(360, 740);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final progressSaves = <String>[];
-      final helpSaves = <List<String>>[];
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          initialCardEdition: edition,
-          initialLanguage: 'en',
-          catalog: catalog,
-          artwork: artwork,
-          saveProgress: (id, _) async => progressSaves.add(id),
-          saveHelp: (mechanics) async => helpSaves.add(mechanics),
-        ),
+  testWidgets('the debug switch bypasses campaign locks', (tester) async {
+    tester.view.physicalSize = const Size(360, 740);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    final progressSaves = <String>[];
+    final helpSaves = <List<String>>[];
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        initialLanguage: 'en',
+        catalog: catalog,
+        artwork: artwork,
+        saveProgress: (id, _) async => progressSaves.add(id),
+        saveHelp: (mechanics) async => helpSaves.add(mechanics),
+      ),
+    );
+
+    final settings = find.byTooltip(english.settings);
+    final toggle = find.widgetWithText(
+      SwitchListTile,
+      english.playLockedLevels,
+    );
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+    const debugOptions = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
+    expect(
+      tester
+          .widget<SwitchListTile>(
+            find.widgetWithText(SwitchListTile, english.slowMode),
+          )
+          .value,
+      isFalse,
+    );
+    if (!debugOptions) {
+      expect(toggle, findsNothing);
+      return;
+    }
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
+
+    await openPhase(tester, '002');
+    expect(find.byKey(const Key('fool-grid')), findsOneWidget);
+    for (final trace in campaignClears['002']!) {
+      await dragStroke(tester, trace, size: catalog.puzzles[1].size);
+    }
+    expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
+    expect(progressSaves, isEmpty);
+    expect(helpSaves, isEmpty);
+    await tester.tap(find.text(english.returnToPath));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(english.home));
+    await tester.pumpAndSettle();
+
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(toggle);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+
+    final phase = find.byKey(const Key('phase-002'));
+    await tester.ensureVisible(phase);
+    await tester.pumpAndSettle();
+    final semantics = tester.getSemantics(phase).getSemanticsData();
+    expect(semantics.value, english.lockedPhase);
+    expect(semantics.hasAction(SemanticsAction.tap), isFalse);
+  });
+
+  testWidgets('the path shows recorded star ratings', (tester) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        initialLanguage: 'pt',
+        catalog: catalog,
+        artwork: artwork,
+        unlockedPuzzle: '005',
+        savedStars: const {'001': 1, '002': 2, '003': 3},
+      ),
+    );
+    await tester.tap(find.text(portuguese.play));
+    await tester.pumpAndSettle();
+    for (final (id, rating) in [
+      ('001', 1),
+      ('002', 2),
+      ('003', 3),
+      ('004', 0),
+      ('005', 0),
+      ('006', 0),
+    ]) {
+      final marker = find.byKey(Key('phase-$id'));
+      final pin = find.byKey(Key('phase-medallion-$id'));
+      await tester.ensureVisible(marker);
+      await tester.pumpAndSettle();
+      final filled = find.descendant(
+        of: marker,
+        matching: paintedIcon(TrailArt.star),
       );
-
-      final settings = find.byTooltip(english.settings);
-      final toggle = find.widgetWithText(
-        SwitchListTile,
-        english.playLockedLevels,
+      final outlined = find.descendant(
+        of: marker,
+        matching: paintedIcon(TrailArt.emptyStar),
       );
-      await tester.tap(settings);
-      await tester.pumpAndSettle();
-      const debugOptions = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
-      expect(
-        tester
-            .widget<SwitchListTile>(
-              find.widgetWithText(SwitchListTile, english.slowMode),
-            )
-            .value,
-        isFalse,
-      );
-      if (!debugOptions) {
-        expect(toggle, findsNothing);
-        return;
-      }
-      expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-
-      await openPhase(tester, '002');
-      expect(find.byKey(const Key('fool-grid')), findsOneWidget);
-      for (final trace in campaignClears['002']!) {
-        await dragStroke(tester, trace, size: catalog.puzzles[1].size);
-      }
-      expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
-      expect(progressSaves, isEmpty);
-      expect(helpSaves, isEmpty);
-      await tester.tap(find.text(english.returnToPath));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip(english.home));
-      await tester.pumpAndSettle();
-
-      await tester.tap(settings);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(toggle);
-      await tester.tap(toggle);
-      await tester.pumpAndSettle();
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(english.play));
-      await tester.pumpAndSettle();
-
-      final phase = find.byKey(const Key('phase-002'));
-      await tester.ensureVisible(phase);
-      await tester.pumpAndSettle();
-      final semantics = tester.getSemantics(phase).getSemanticsData();
-      expect(semantics.value, english.lockedPhase);
-      expect(semantics.hasAction(SemanticsAction.tap), isFalse);
-    });
-
-    testWidgets('the ${edition.name} path shows recorded star ratings', (
-      tester,
-    ) async {
-      tester.view.physicalSize = const Size(360, 640);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          initialCardEdition: edition,
-          initialLanguage: 'pt',
-          catalog: catalog,
-          artwork: artwork,
-          unlockedPuzzle: '005',
-          savedStars: const {'001': 1, '002': 2, '003': 3},
-        ),
-      );
-      await tester.tap(find.text(portuguese.play));
-      await tester.pumpAndSettle();
-      for (final (id, rating) in [
-        ('001', 1),
-        ('002', 2),
-        ('003', 3),
-        ('004', 0),
-        ('005', 0),
-        ('006', 0),
-      ]) {
-        final marker = find.byKey(Key('phase-$id'));
-        final pin = find.byKey(Key('phase-medallion-$id'));
-        await tester.ensureVisible(marker);
-        await tester.pumpAndSettle();
-        final filled = find.descendant(
-          of: marker,
-          matching: paintedIcon(TrailArt.star),
+      expect(filled, findsNWidgets(rating), reason: id);
+      expect(outlined, findsNWidgets(rating == 0 ? 0 : 3 - rating));
+      if (rating > 0) {
+        expect(
+          tester.getSemantics(marker).getSemanticsData().value,
+          portuguese.starRating(rating),
         );
-        final outlined = find.descendant(
-          of: marker,
-          matching: paintedIcon(TrailArt.emptyStar),
+        expect(
+          tester.getCenter(filled.first).dy,
+          greaterThan(tester.getCenter(pin).dy),
         );
-        expect(filled, findsNWidgets(rating), reason: id);
-        expect(outlined, findsNWidgets(rating == 0 ? 0 : 3 - rating));
-        if (rating > 0) {
-          expect(
-            tester.getSemantics(marker).getSemanticsData().value,
-            portuguese.starRating(rating),
-          );
-          expect(
-            tester.getCenter(filled.first).dy,
-            greaterThan(tester.getCenter(pin).dy),
-          );
-        }
       }
-    });
-  }
+    }
+  });
 
   testWidgets('water is taught on the single Lamplighter board', (
     tester,
@@ -2045,53 +2055,49 @@ void main() {
     );
   });
 
-  for (final edition in CardEdition.values) {
-    testWidgets('Market Day Coins jump the lamp in ${edition.name}', (
-      tester,
-    ) async {
-      final catalog = (await tester.runAsync(
-        () async => PuzzleCatalog.parse(
-          await rootBundle.loadString('assets/puzzles/marks.json'),
-        ),
-      ))!;
-      final puzzle = catalog.puzzles.singleWhere((level) => level.id == '010');
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          initialCardEdition: edition,
-          catalog: catalog,
-          artwork: artwork,
-          initialLanguage: 'en',
-          unlockedPuzzle: puzzle.id,
-        ),
-      );
-      await openPhase(tester, puzzle.id);
-      await dragStroke(tester, 'A2 E2 E6 A6 A2', size: puzzle.size);
-      await dragStroke(tester, 'C2 C3 C4 C5', size: puzzle.size);
+  testWidgets('Market Day Coins jump the lamp', (tester) async {
+    final catalog = (await tester.runAsync(
+      () async => PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/marks.json'),
+      ),
+    ))!;
+    final puzzle = catalog.puzzles.singleWhere((level) => level.id == '010');
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+        unlockedPuzzle: puzzle.id,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    await dragStroke(tester, 'A2 E2 E6 A6 A2', size: puzzle.size);
+    await dragStroke(tester, 'C2 C3 C4 C5', size: puzzle.size);
 
-      String progress(String cell) => tester
-          .widget<Text>(find.byKey(Key('target-value-$cell')))
-          .data!
-          .replaceFirst('\n', '/');
-      expect(
-        progress('C3'),
-        english.targetProgress(
-          0,
-          puzzle.targets[puzzle.size.parseCell('C3')]!.quota,
-        ),
-      );
-      expect(
-        progress('C5'),
-        english.targetProgress(
-          4,
-          puzzle.targets[puzzle.size.parseCell('C5')]!.quota,
-        ),
-      );
-      expect(
-        find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 2)),
-        findsOneWidget,
-      );
-    });
-  }
+    String progress(String cell) => tester
+        .widget<Text>(find.byKey(Key('target-value-$cell')))
+        .data!
+        .replaceFirst('\n', '/');
+    expect(
+      progress('C3'),
+      english.targetProgress(
+        0,
+        puzzle.targets[puzzle.size.parseCell('C3')]!.quota,
+      ),
+    );
+    expect(
+      progress('C5'),
+      english.targetProgress(
+        4,
+        puzzle.targets[puzzle.size.parseCell('C5')]!.quota,
+      ),
+    );
+    expect(
+      find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 2)),
+      findsOneWidget,
+    );
+  });
 
   testWidgets('tap two neighboring cards to rank up the second', (
     tester,
@@ -2469,6 +2475,10 @@ void main() {
   ) async {
     for (final (width, card, numeral, title) in [
       (70.0, DisplayCard.moon, 'XVIII', 'THE MOON'),
+      (70.0, DisplayCard.highPriestess, 'II', 'THE POPESS'),
+      (70.0, DisplayCard.hierophant, 'V', 'THE POPE'),
+      (70.0, DisplayCard.lovers, 'VI', 'THE LOVER'),
+      (70.0, DisplayCard.tower, 'XVI', 'THE HOUSE OF GOD'),
       (184.0, DisplayCard.thirteen, 'XIII', null),
       (184.0, DisplayCard.fool, null, 'THE FOOL'),
     ]) {
@@ -2710,66 +2720,62 @@ void main() {
     expect(find.byKey(const Key('open-power-deck')), findsNothing);
   });
 
-  for (final edition in CardEdition.values) {
-    for (final name in ['element', 'marker archive', 'ranked archive']) {
-      testWidgets(
-        'launch dialogs show only play information in ${edition.name} ($name)',
-        (tester) async {
-          tester.view.physicalSize = const Size(320, 740);
-          tester.view.devicePixelRatio = 1;
-          addTearDown(tester.view.resetPhysicalSize);
-          addTearDown(tester.view.resetDevicePixelRatio);
-          final platform = tester.platformDispatcher;
-          addTearDown(platform.clearTextScaleFactorTestValue);
-          final lives = LifePool();
-          addTearDown(lives.dispose);
+  for (final name in ['element', 'marker archive', 'ranked archive']) {
+    testWidgets('launch dialogs show only play information ($name)', (
+      tester,
+    ) async {
+      tester.view.physicalSize = const Size(320, 740);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      final platform = tester.platformDispatcher;
+      addTearDown(platform.clearTextScaleFactorTestValue);
+      final lives = LifePool();
+      addTearDown(lives.dispose);
 
-          for (final locale in AppLocalizations.supportedLocales) {
-            for (final (index, puzzle)
-                in launchCatalogs[name]!.puzzles.indexed) {
-              await tester.pumpWidget(
-                MaterialApp(
-                  locale: locale,
-                  localizationsDelegates: const [
-                    AppLocalizations.delegate,
-                    ...GlobalMaterialLocalizations.delegates,
-                  ],
-                  supportedLocales: AppLocalizations.supportedLocales,
-                  home: CardEditionScope(
-                    edition: edition,
-                    child: PhasePreview(
-                      puzzle: puzzle,
-                      phaseNumber: index + 1,
-                      artwork: artwork,
-                      lives: lives,
-                      onPlay: () {},
-                    ),
-                  ),
+      for (final locale in AppLocalizations.supportedLocales) {
+        for (final (index, puzzle) in launchCatalogs[name]!.puzzles.indexed) {
+          await tester.pumpWidget(
+            MaterialApp(
+              locale: locale,
+              localizationsDelegates: const [
+                AppLocalizations.delegate,
+                ...GlobalMaterialLocalizations.delegates,
+              ],
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: CardEditionScope(
+                edition: CardEdition.scenic,
+                child: PhasePreview(
+                  puzzle: puzzle,
+                  phaseNumber: index + 1,
+                  artwork: artwork,
+                  lives: lives,
+                  onPlay: () {},
                 ),
-              );
-              await tester.pumpAndSettle();
-              BoardUiHarness.verifyLaunch(
-                tester,
-                puzzle,
-                index + 1,
-                label: '$name ${puzzle.id} ${locale.languageCode}',
-              );
-              if (name == 'element' && index == 0) {
-                platform.textScaleFactorTestValue = 1.6;
-                await tester.pumpAndSettle();
-                BoardUiHarness.verifyLaunch(
-                  tester,
-                  puzzle,
-                  index + 1,
-                  label: '$name ${puzzle.id} ${locale.languageCode} large text',
-                );
-                platform.clearTextScaleFactorTestValue();
-              }
-            }
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+          BoardUiHarness.verifyLaunch(
+            tester,
+            puzzle,
+            index + 1,
+            label: '$name ${puzzle.id} ${locale.languageCode}',
+          );
+          if (name == 'element' && index == 0) {
+            platform.textScaleFactorTestValue = 1.6;
+            await tester.pumpAndSettle();
+            BoardUiHarness.verifyLaunch(
+              tester,
+              puzzle,
+              index + 1,
+              label: '$name ${puzzle.id} ${locale.languageCode} large text',
+            );
+            platform.clearTextScaleFactorTestValue();
           }
-        },
-      );
-    }
+        }
+      }
+    });
   }
 
   testWidgets('Market Day shares its story goal with the launch dialog', (

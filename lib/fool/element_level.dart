@@ -36,12 +36,45 @@ enum ElementTile {
   burning('h'),
   stone('#'),
   magician('M'),
-  wild('*');
+  wild('*'),
+  mercury('m'),
+  cracked('!'),
+  priestessRow('P'),
+  priestessColumn('Q'),
+  frozenWand('w', wand),
+  frozenCup('j', cup),
+  frozenSword('s', sword),
+  frozenCoin('o', coin),
+  five('5', null, 5),
+  wand5('W5', wand, 5),
+  cup5('C5', cup, 5),
+  sword5('S5', sword, 5),
+  coin5('O5', coin, 5),
+  copperOre('r'),
+  moltenCopper('l'),
+  copperIngot('i'),
+  rootedWand('A', wand),
+  rootedCup('B', cup),
+  rootedSword('D', sword),
+  rootedCoin('G', coin),
+  six('6', null, 6),
+  wand6('W6', wand, 6),
+  cup6('C6', cup, 6),
+  sword6('S6', sword, 6),
+  coin6('O6', coin, 6),
+  empress('E'),
+  press('=');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
+  bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
+  bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
+  bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
+  bool get agesAfterMove => element || isCopper || priestess;
+  bool get priestess => this == priestessRow || this == priestessColumn;
+  bool get blankCard => this == blank || this == cracked || this == press;
   bool get pip => index <= coin.index;
   bool get grain => index >= salt.index && index <= fractured.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
@@ -50,11 +83,15 @@ enum ElementTile {
       ? salt
       : isSulfur
       ? sulfur
+      : isCopper
+      ? copperOre
       : this;
   ElementTile get goalKey => switch (rank) {
     2 => two,
     3 => three,
     4 => four,
+    5 => five,
+    6 => six,
     _ => base,
   };
   int get hits => switch (this) {
@@ -63,6 +100,11 @@ enum ElementTile {
     _ => 1,
   };
   ElementTile get aged => switch (this) {
+    priestessRow => priestessColumn,
+    priestessColumn => priestessRow,
+    copperOre => moltenCopper,
+    moltenCopper => copperIngot,
+    copperIngot => coin,
     sulfur => kindling,
     kindling => kindled,
     kindled => burning,
@@ -77,6 +119,15 @@ enum ElementTile {
   bool get numbered => rank > 0;
   ElementTile filledCard(int rank) =>
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
+  ElementTile? get grown {
+    if (pip) return filledCard(2);
+    if (!numbered || rank >= 6) return null;
+    if (cardSuit case final suit?) return suit.filledCard(rank + 1);
+    return values.firstWhere(
+      (tile) => tile.cardSuit == null && tile.rank == rank + 1,
+    );
+  }
+
   static ElementTile read(String value) => values.firstWhere(
     (tile) => tile.symbol == value,
     orElse: () => throw FormatException('Unknown element tile: $value'),
@@ -84,17 +135,36 @@ enum ElementTile {
 }
 
 class ElementLevel {
+  static bool archiveLevel(Map<String, Object?> data) =>
+      (int.tryParse(data['id'] as String? ?? '') ?? 0) >= 51;
   ElementLevel(
     Map<String, Object?> data,
     this.size,
     List<ElementTile> tiles, [
     this.stones = const {},
-  ]) : opening = List.unmodifiable(tiles.map((tile) => tile.base)),
+  ]) : roots = Set.unmodifiable({
+         for (final (cell, tile) in tiles.indexed)
+           if (tile.rooted) cell,
+       }),
+       opening = List.unmodifiable(
+         tiles.map(
+           (tile) => tile.grain || (tile.isSulfur && !archiveLevel(data))
+               ? tile.base
+               : tile.rooted
+               ? tile.cardSuit!
+               : tile,
+         ),
+       ),
        goals = Map.unmodifiable(
          (data['goals'] as Map<String, dynamic>).map(
            (key, value) => MapEntry(ElementTile.read(key), value as int),
          ),
        ),
+       archive = archiveLevel(data),
+       optionalGuide = data['optionalGuide'] as bool? ?? false,
+       copperEvery = data['copperEvery'] as int? ?? 0,
+       empressArrival = data['empressArrival'] as int? ?? 0,
+       priestessArrival = data['priestessArrival'] as int? ?? 0,
        seed = data['seed'] as int,
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
@@ -115,14 +185,28 @@ class ElementLevel {
               tile != ElementTile.salt &&
               tile != ElementTile.sulfur &&
               tile != ElementTile.stone &&
+              tile != ElementTile.mercury &&
+              tile != ElementTile.copperOre &&
               !(tile.numbered && tile.cardSuit == null && tile.rank <= maxRank),
         ) ||
         goals.containsKey(ElementTile.salt) && saltEvery == 0 ||
         opening.any((tile) => tile.grain) && saltEvery == 0 ||
         guide.any((path) => path.isEmpty) ||
-        !{0, 3, 4}.contains(maxRank) ||
+        !{0, 3, 4, 5, 6}.contains(maxRank) ||
         saltEvery < 0 ||
         sulfurEvery < 0 ||
+        copperEvery < 0 ||
+        empressArrival < 0 ||
+        empressArrival > 0 &&
+            {
+              foolArrival,
+              magicianArrival,
+              priestessArrival,
+            }.contains(empressArrival) ||
+        priestessArrival < 0 ||
+        priestessArrival > 0 &&
+            (priestessArrival == magicianArrival ||
+                priestessArrival == foolArrival) ||
         magicianArrival < 0 ||
         magicianArrival > 0 && magicianArrival == foolArrival ||
         foolArrival < 0) {
@@ -134,7 +218,13 @@ class ElementLevel {
   final Map<ElementTile, int> goals;
   final Map<int, int> stones;
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
-  final bool sulfurLines;
+  final bool sulfurLines, archive, optionalGuide;
+  final int priestessArrival, copperEvery, empressArrival;
+  final Set<int> roots;
+  late final Set<int> presses = Set.unmodifiable({
+    for (final (cell, tile) in opening.indexed)
+      if (tile == ElementTile.press) cell,
+  });
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
   final List<List<int>> guide, reserveLesson;
 

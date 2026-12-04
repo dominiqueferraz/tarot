@@ -71,7 +71,10 @@ ElementRun probeElementLevel(
                     m.kind == ElementMove.make ||
                     m.kind == ElementMove.tap ||
                     m.kind == ElementMove.renew ||
-                    m.kind == ElementMove.transmute,
+                    m.kind == ElementMove.transmute ||
+                    m.kind == ElementMove.sweep ||
+                    m.kind == ElementMove.grow ||
+                    m.kind == ElementMove.crackFire,
               )
               .toList()
             ..shuffle(random);

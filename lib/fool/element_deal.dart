@@ -13,12 +13,17 @@ enum ElementMove {
   renew,
   spark,
   transmute,
+  sweep,
+  crackFire,
+  grow,
 }
 
 typedef ElementRefill = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Map<int, int> wallStrength,
+  Set<int> rooted,
+  Set<int> presses,
   List<int> armed,
   Map<ElementTile, int> progress,
 });
@@ -29,6 +34,14 @@ typedef ElementResolution = ({
   Set<int> disappearing,
   ElementRefill? refillBefore,
 });
+typedef MercurySpread = ({
+  List<ElementTile> board,
+  Map<int, int> falls,
+  Set<int> converted,
+  Set<int> flames,
+  Set<int> explosions,
+});
+
 typedef _CascadeTail = ({ElementDeal state, Set<int> cells, Set<int> ageing});
 
 class ElementStroke {
@@ -74,16 +87,20 @@ class ElementDeal {
   ElementDeal(this.puzzle)
     : level = puzzle.elements!,
       board = [...puzzle.elements!.opening],
+      rooted = Set.of(puzzle.elements!.roots),
+      presses = Set.of(puzzle.elements!.presses),
       _wallStrength = Map.of(puzzle.elements!.stones),
       _seed = puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
   final ElementLevel level;
   final List<ElementTile> board;
+  final Set<int> rooted, presses;
   final progress = <ElementTile, int>{};
   int moves = 0, arrivals = 0;
   final fallRows = <int, int>{};
   int? formedAt;
+  MercurySpread? lastSpread;
   late final blankLimit = math.min(
     4,
     (board.length - puzzle.masked.length + 13) ~/ 14,
@@ -100,11 +117,13 @@ class ElementDeal {
   bool get finished => won || remaining == 0;
   bool canPlaceArcana(int cell) =>
       !finished &&
-      lesson == null &&
+      (lesson == null || level.optionalGuide) &&
       cell >= 0 &&
       cell < board.length &&
-      board[cell].pip;
-  int get freeMoves => math.max(0, moves - level.guide.length);
+      board[cell].pip &&
+      !rooted.contains(cell);
+  int get freeMoves =>
+      level.optionalGuide ? moves : math.max(0, moves - level.guide.length);
   int get stars => !won
       ? 0
       : freeMoves <= puzzle.par
@@ -228,6 +247,10 @@ class ElementDeal {
 
   bool _extends(List<int> path, int cell) {
     final first = board[path.first], next = board[cell];
+    if (first.isCopper || next.isCopper) return first.isCopper && next.isCopper;
+    if (first == ElementTile.mercury || next == ElementTile.mercury) {
+      return first == next;
+    }
     if (next == ElementTile.wild || first.tracesWith(next)) return true;
     return level.sulfurLines && first.element && next.element;
   }
@@ -246,12 +269,12 @@ class ElementDeal {
       if (!o.diamond)
         for (final i in o.area)
           if (board[i].pip ||
-              board[i] == ElementTile.blank ||
+              board[i].blankCard ||
               board[i] == ElementTile.wild ||
               (corner.element && corner.tracesWith(board[i])))
             i,
       for (final i in o.inside)
-        if (board[i].element) i,
+        if (board[i].element || board[i].isCopper || board[i].priestess) i,
     };
     final kind = o.diamond ? ElementMove.diamond : ElementMove.rectangle;
     final cards = {
@@ -331,6 +354,7 @@ class ElementDeal {
     final pips = <int>[], spare = <int>[];
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
+      if (rooted.contains(i) || presses.contains(i)) continue;
       if (tile.pip) {
         pips.add(i);
       } else if (tile != ElementTile.water &&
@@ -414,12 +438,18 @@ class ElementDeal {
 
   List<int> get _shuffleCells => [
     for (var i = 0; i < board.length; i++)
-      if (board[i] != ElementTile.water && board[i] != ElementTile.stone) i,
+      if (board[i] != ElementTile.water &&
+          board[i] != ElementTile.stone &&
+          !rooted.contains(i) &&
+          !presses.contains(i))
+        i,
   ];
 
-  void _shuffleBoard() {
+  void _shuffleBoard(Set<int> ageing) {
     final cells = _shuffleCells;
-    final pieces = [for (final i in cells) board[i]];
+    final pieces = List.of(cells);
+    final before = List.of(board);
+    final oldAgeing = Set.of(ageing);
     final random = math.Random(_seed ^ moves);
     final shapes = outlines.where((o) => !_blocked(o)).toList();
     final candidate = List.of(board);
@@ -427,12 +457,18 @@ class ElementDeal {
     for (var sample = 0; sample < 12; sample++) {
       pieces.shuffle(random);
       for (var j = 0; j < cells.length; j++) {
-        candidate[cells[j]] = pieces[j];
+        candidate[cells[j]] = before[pieces[j]];
       }
       final score = _opportunities(candidate, shapes);
       if (score > bestScore) {
         bestScore = score;
         board.setAll(0, candidate);
+        ageing
+          ..clear()
+          ..addAll({
+            for (var j = 0; j < cells.length; j++)
+              if (oldAgeing.contains(pieces[j])) cells[j],
+          });
       }
     }
     fallRows.clear();
@@ -444,6 +480,26 @@ class ElementDeal {
     }
     final start = path.first, tile = board[start];
     if (path.length == 1) {
+      if (tile == ElementTile.empress) {
+        final targets = {
+          for (final cell in size.neighbours(start))
+            if (!rooted.contains(cell) && board[cell].grown != null) cell,
+        };
+        return targets.isEmpty
+            ? null
+            : _simple(ElementMove.grow, path, targets, start);
+      }
+      if (tile.priestess) {
+        final row = tile == ElementTile.priestessRow;
+        return _resolve(ElementMove.sweep, path, {
+          for (var i = 0; i < board.length; i++)
+            if ((row
+                    ? size.rowOf(i) == size.rowOf(start)
+                    : size.columnOf(i) == size.columnOf(start)) &&
+                board[i] != ElementTile.water)
+              i,
+        }, {});
+      }
       if (tile == ElementTile.magician) {
         final targets = _ballTargets(start);
         if (targets.length < 4) return null;
@@ -466,23 +522,44 @@ class ElementDeal {
       }
       return null;
     }
-    if ((!tile.pip && !tile.element) || path.toSet().length != path.length) {
+    if ((!tile.pip &&
+            !tile.element &&
+            !tile.isCopper &&
+            tile != ElementTile.mercury) ||
+        path.toSet().length != path.length) {
       return null;
     }
-    final fillsCard = board[path.last] == ElementTile.blank;
+    final fillsCard = board[path.last].blankCard;
     final pipCount = path.length - (fillsCard ? 1 : 0);
     if (fillsCard && (!tile.pip || pipCount < 2 || pipCount > level.maxRank)) {
       return null;
     }
     for (var i = 1; i < path.length; i++) {
-      if ((i < pipCount && !_extends(path, path[i])) ||
+      if ((i < pipCount &&
+              !_extends(path, path[i]) &&
+              !(i == path.length - 1 &&
+                  board[path[i]].frozen &&
+                  board[path[i]].cardSuit == tile)) ||
           !size.neighbours(path[i - 1]).contains(path[i])) {
         return null;
       }
     }
-    return fillsCard
-        ? _simple(ElementMove.make, path, path.toSet(), null)
-        : _trace(path);
+    return fillsCard ? _fill(path) : _trace(path);
+  }
+
+  ElementStroke _fill(List<int> path) {
+    if (board[path.last] != ElementTile.cracked) {
+      return _simple(ElementMove.make, path, path.toSet(), null);
+    }
+    final ready = ElementDeal(puzzle).._copySupplyAndBoard(this);
+    ready.board[path.last] = board[path.first].filledCard(path.length - 1);
+    return ready._resolve(
+      ElementMove.crackFire,
+      path,
+      path.take(path.length - 1).toSet(),
+      {path.last},
+      prepared: true,
+    );
   }
 
   ElementStroke _trace(List<int> path) {
@@ -511,6 +588,7 @@ class ElementDeal {
           if (tile == ElementTile.water) break;
           if (!path.contains(i) &&
               (tile.element ||
+                  tile.isCopper ||
                   tile.pip ||
                   tile.numbered ||
                   tile == ElementTile.stone ||
@@ -540,13 +618,15 @@ class ElementDeal {
         sparkHits: hits,
       );
     }
-    return board[path.first].element
+    return board[path.first].element || board[path.first].isCopper
         ? _resolve(ElementMove.trace, path, cells, {})
         : _simple(ElementMove.trace, path, cells, null);
   }
 
   Set<int> _expiring(Set<int> cleared, Set<int>? ageing) {
-    if (level.sulfurEvery == 0 && !level.openingHasSulfur) return const {};
+    if (level.archive || level.sulfurEvery == 0 && !level.openingHasSulfur) {
+      return const {};
+    }
     return {
       for (var i = 0; i < board.length; i++)
         if (board[i] == ElementTile.burning &&
@@ -595,6 +675,8 @@ class ElementDeal {
         final reaches = switch (rank) {
           2 => dx.abs() + dy.abs() == 1,
           3 => dx.abs() == 1 && dy.abs() == 1,
+          5 => math.max(dx.abs(), dy.abs()) == 1,
+          6 => dx != 0 && dx.abs() == dy.abs(),
           _ => (dx == 0) != (dy == 0),
         };
         if (!reaches) continue;
@@ -613,6 +695,7 @@ class ElementDeal {
     List<int> path,
     Set<int> shapeCells,
     Set<int> cards, {
+    bool prepared = false,
     List<List<int>> rays = const [],
     Map<int, int> sparkHits = const {},
   }) {
@@ -621,7 +704,7 @@ class ElementDeal {
     var active = this;
     var ageing = <int>{};
     ElementRefill? refill;
-    var isShape = kind != ElementMove.tap;
+    var isShape = kind != ElementMove.tap && kind != ElementMove.crackFire;
     while (true) {
       final origin = isShape ? null : pending.removeAt(0);
       final footprint = origin == null
@@ -631,12 +714,16 @@ class ElementDeal {
           ? footprint
           : footprint.where((cell) {
               final tile = active.board[cell];
-              return tile.numbered ||
+              return tile.frozen ||
+                  tile.isCopper ||
+                  tile == ElementTile.mercury ||
+                  tile.numbered ||
                   tile.pip ||
                   tile.element ||
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild;
             }).toSet();
+      if (prepared && stages.isEmpty) targets.addAll(shapeCells);
       final clear = <int>{?origin};
       for (final cell in targets) {
         if (active.board[cell].numbered) {
@@ -652,14 +739,14 @@ class ElementDeal {
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
       stages.add((
-        origin: origin,
+        origin: kind == ElementMove.sweep && isShape ? path.first : origin,
         targets: targets,
         footprint: footprint,
         disappearing: {
           for (final cell in clear)
             if (active.board[cell] == ElementTile.stone
                 ? active.wallStrengthAt(cell) <= damage
-                : active.board[cell].hits == 1)
+                : active.board[cell].hits == 1 && !active.board[cell].frozen)
               cell,
           ...expire,
         },
@@ -675,16 +762,25 @@ class ElementDeal {
           sparkLines: rays,
           sparkHits: sparkHits,
           stoneDamage: damage,
-          tail: identical(active, this)
+          tail: identical(active, this) && !prepared
               ? null
-              : (state: active, cells: clear, ageing: ageing),
+              : (
+                  state: active,
+                  cells: clear,
+                  ageing: prepared && identical(active, this)
+                      ? {
+                          for (var i = 0; i < board.length; i++)
+                            if (board[i].agesAfterMove) i,
+                        }
+                      : ageing,
+                ),
         );
       }
       if (identical(active, this)) {
         active = ElementDeal(puzzle).._copySupplyAndBoard(this);
         ageing = {
           for (var i = 0; i < board.length; i++)
-            if (board[i].element) i,
+            if (board[i].agesAfterMove) i,
         };
       }
       final destinations = <int, int>{};
@@ -694,7 +790,9 @@ class ElementDeal {
         clear,
         ageOnly: const {},
         stoneDamage: damage,
-        traceForms: isShape ? active._wildForms(path) : const {},
+        traceForms: isShape || prepared && stages.length == 1
+            ? active._wildForms(path)
+            : const {},
         destinations: destinations,
       );
       pending = [for (final cell in pending) destinations[cell]!];
@@ -706,6 +804,8 @@ class ElementDeal {
         board: List.of(active.board),
         falls: Map.of(active.fallRows),
         wallStrength: Map.of(active._wallStrength),
+        rooted: Set.of(active.rooted),
+        presses: Set.of(active.presses),
         armed: List.of(pending),
         progress: Map.of(active.progress),
       );
@@ -715,6 +815,12 @@ class ElementDeal {
 
   void _copySupplyAndBoard(ElementDeal other) {
     board.setAll(0, other.board);
+    rooted
+      ..clear()
+      ..addAll(other.rooted);
+    presses
+      ..clear()
+      ..addAll(other.presses);
     _wallStrength
       ..clear()
       ..addAll(other._wallStrength);
@@ -730,17 +836,20 @@ class ElementDeal {
   Iterable<int> cardDestinations(List<int> pips) sync* {
     if (pips.length < 2 ||
         !board[pips.first].pip ||
+        board[pips.last].frozen ||
         pips.length > level.maxRank) {
       return;
     }
     for (final i in size.neighbours(pips.last)) {
-      if (board[i] == ElementTile.blank) yield i;
+      if (board[i].blankCard) yield i;
     }
   }
 
   bool followsLesson(ElementStroke stroke) {
     final expected = lesson;
-    if (expected == null) return true;
+    if (expected == null || level.optionalGuide) {
+      return true;
+    }
     if (expected.length > 1 && expected.first == expected.last) {
       final corners =
           size.rectangleCorners(stroke.path) ??
@@ -770,22 +879,33 @@ class ElementDeal {
     }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (tile.numbered || tile == ElementTile.fool) yield inspect([i])!;
-      if (tile == ElementTile.magician) {
+      if (tile.numbered || tile.priestess || tile == ElementTile.fool) {
+        yield inspect([i])!;
+      }
+      if (tile == ElementTile.magician || tile == ElementTile.empress) {
         final action = inspect([i]);
         if (action != null) yield action;
       }
-      if (tile.pip || tile.element) yield* _traces([i], traceDepth);
+      if (tile.pip ||
+          tile.element ||
+          tile.isCopper ||
+          tile == ElementTile.mercury) {
+        yield* _traces([i], traceDepth);
+      }
     }
   }
 
   Iterable<ElementStroke> _traces(List<int> path, int depth) sync* {
     for (final end in cardDestinations(path)) {
       final next = [...path, end];
-      yield _simple(ElementMove.make, next, next.toSet(), null);
+      yield _fill(next);
     }
     if (path.length >= depth) return;
     for (final i in size.neighbours(path.last)) {
+      if (board[i].frozen && board[i].cardSuit == board[path.first]) {
+        yield _trace([...path, i]);
+        continue;
+      }
       if (!_extends(path, i) || path.contains(i)) continue;
       final next = [...path, i];
       yield _trace(next);
@@ -799,6 +919,8 @@ class ElementDeal {
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
     if (arrivals == level.foolArrival) return ElementTile.fool;
+    if (arrivals == level.priestessArrival) return ElementTile.priestessRow;
+    if (arrivals == level.empressArrival) return ElementTile.empress;
     if (arrivals == level.magicianArrival) return ElementTile.magician;
     if (level.sulfurEvery > 0 &&
         (columnDraw + x * 2) % level.sulfurEvery == 0) {
@@ -811,6 +933,9 @@ class ElementDeal {
         grains < (board.length - puzzle.masked.length) ~/ 3 &&
         (columnDraw + x) % level.saltEvery < 2) {
       return ElementTile.salt;
+    }
+    if (level.copperEvery > 0 && (columnDraw + x) % level.copperEvery == 0) {
+      return ElementTile.copperOre;
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
     if (level.maxRank > 0) {
@@ -829,24 +954,37 @@ class ElementDeal {
     return suit;
   }
 
-  bool play(List<int> path) {
+  bool play(List<int> path, {bool showSpread = false}) {
     if (finished) return false;
     final stroke = inspect(path);
     if (stroke == null || !followsLesson(stroke)) return false;
     final tail = stroke._tail;
-    final traceForms = tail == null
+    final traceForms =
+        tail == null || stroke.kind == ElementMove.crackFire && !stroke.cascades
         ? _wildForms(path)
         : const <int, ElementTile>{};
     if (tail != null) _copySupplyAndBoard(tail.state);
+    final survivors = level.archive
+        ? (tail?.ageing ??
+                  {
+                    for (var i = 0; i < board.length; i++)
+                      if (board[i].agesAfterMove) i,
+                  })
+              .difference(stroke._finalClear)
+        : const <int>{};
+    final destinations = level.archive ? <int, int>{} : null;
     final incoming = _clearAndDrop(
       stroke.kind,
       path,
       stroke._finalClear,
-      ageOnly: tail?.ageing,
+      ageOnly: level.archive ? const {} : tail?.ageing,
+      destinations: destinations,
       stoneDamage: stroke.stoneDamage,
       traceForms: traceForms,
     );
-    if (stroke.kind == ElementMove.renew) _shuffleBoard();
+    final ages = {for (final i in survivors) ?destinations?[i]};
+    if (stroke.kind == ElementMove.renew) _shuffleBoard(ages);
+    if (level.archive) _finishArchiveMove(ages, incoming, showSpread);
     moves++;
     if (!finished && lesson == null) {
       if (moves % 3 != 0 &&
@@ -875,6 +1013,95 @@ class ElementDeal {
     return true;
   }
 
+  Map<int, int> get mercuryThreats => {
+    for (var i = 0; i < board.length; i++)
+      if (board[i] == ElementTile.mercury)
+        i: ?size
+            .neighbours(i)
+            .where((j) => board[j].pip && !rooted.contains(j))
+            .firstOrNull,
+  };
+
+  void _finishArchiveMove(Set<int> ageing, Set<int> incoming, bool showSpread) {
+    final converted = mercuryThreats.values.toSet();
+    final burning = <int>{};
+    var touchesSalt = false;
+    for (var i = 0; i < board.length; i++) {
+      if (board[i] != ElementTile.mercury) continue;
+      for (final j in size.neighbours(i)) {
+        touchesSalt |= board[j].grain;
+        if (board[j] == ElementTile.burning) burning.add(j);
+      }
+    }
+    if (touchesSalt) {
+      for (var i = 0; i < board.length; i++) {
+        if (board[i].grain) converted.add(i);
+      }
+      for (final center in burning) {
+        for (var dx = -1; dx <= 1; dx++) {
+          for (var dy = -1; dy <= 1; dy++) {
+            final i = size.cellAt(
+              size.columnOf(center) + dx,
+              size.rowOf(center) + dy,
+            );
+            if (i != null && board[i].pip && !rooted.contains(i)) {
+              converted.add(i);
+            }
+          }
+        }
+      }
+    }
+    final expire = {
+      if (touchesSalt) ...burning,
+      for (final i in ageing)
+        if (board[i] == ElementTile.burning) i,
+    };
+    lastSpread = showSpread && (converted.isNotEmpty || expire.isNotEmpty)
+        ? (
+            board: List.of(board),
+            falls: Map.of(fallRows),
+            converted: converted,
+            flames: expire,
+            explosions: touchesSalt ? burning : const <int>{},
+          )
+        : null;
+    for (final i in converted) {
+      board[i] = ElementTile.mercury;
+    }
+    for (final i in ageing) {
+      board[i] = board[i].aged;
+    }
+    if (expire.isEmpty) {
+      if (lastSpread != null) fallRows.clear();
+      return;
+    }
+    final destinations = <int, int>{};
+    final priorFalls = Map.of(fallRows);
+    final formed = formedAt;
+    final drawn = _clearAndDrop(
+      ElementMove.trace,
+      const [],
+      expire,
+      stoneDamage: 0,
+      traceForms: const {},
+      ageOnly: const {},
+      destinations: destinations,
+      collect: false,
+    );
+    formedAt = destinations[formed];
+    if (lastSpread == null) {
+      for (final entry in destinations.entries) {
+        fallRows[entry.value] =
+            (fallRows[entry.value] ?? 0) + (priorFalls[entry.key] ?? 0);
+      }
+    }
+    final moved = {for (final i in incoming) ?destinations[i]};
+    incoming
+      ..clear()
+      ..addAll(moved)
+      ..addAll(drawn);
+  }
+
   Map<int, ElementTile> _wildForms(List<int> path) => {
     for (final i in path)
       if (board[i] == ElementTile.wild) i: inheritedTile(path, i),
@@ -886,6 +1113,7 @@ class ElementDeal {
     Set<int> clear, {
     required int stoneDamage,
     required Map<int, ElementTile> traceForms,
+    bool collect = true,
     Set<int>? ageOnly,
     Map<int, int>? destinations,
   }) {
@@ -894,7 +1122,8 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) {
-        if (tile.element && (ageOnly == null || ageOnly.contains(i))) {
+        if ((tile.element || tile.priestess) &&
+            (ageOnly == null || ageOnly.contains(i))) {
           if (tile == ElementTile.burning) {
             holes.add(i);
           } else {
@@ -903,9 +1132,17 @@ class ElementDeal {
         }
         continue;
       }
+      if (kind == ElementMove.grow) {
+        board[i] = tile.grown!;
+        continue;
+      }
       if (transmute) {
         board[i] = ElementTile.wild;
         held.add(i);
+        continue;
+      }
+      if (tile.frozen) {
+        board[i] = tile.cardSuit!;
         continue;
       }
       if (tile == ElementTile.stone) {
@@ -921,12 +1158,14 @@ class ElementDeal {
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
-        if (level.goals.containsKey(key)) {
+        if (collect && level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
       }
     }
-    if (kind == ElementMove.renew || transmute && !held.contains(path.first)) {
+    if (kind == ElementMove.renew ||
+        kind == ElementMove.grow ||
+        transmute && !held.contains(path.first)) {
       holes.add(path.first);
     }
     held.addAll(_wallStrength.keys);
@@ -935,14 +1174,23 @@ class ElementDeal {
       final end = path.last;
       holes.remove(end);
       board[end] = board[path.first].filledCard(path.length - 1);
+      if (presses.contains(end)) formedAt = end;
     }
+    rooted.removeAll(holes);
+    presses.removeAll(holes);
+    held.addAll(rooted);
+    held.addAll(presses);
     fallRows.clear();
+    for (final cell in held) {
+      destinations?[cell] = cell;
+      if (presses.contains(cell)) fallRows[cell] = 0;
+    }
     final incoming = <int>{};
     var grains = board.indexed
         .where((p) => !holes.contains(p.$1) && p.$2.grain)
         .length;
     var blanks = board.indexed
-        .where((p) => !holes.contains(p.$1) && p.$2 == ElementTile.blank)
+        .where((p) => !holes.contains(p.$1) && p.$2.blankCard)
         .length;
     for (var x = 0; x < size.columns; x++) {
       final cells = <int>[
@@ -1044,6 +1292,10 @@ class ElementDeal {
     var suit = ElementTile.wand, score = 100;
     for (final o in candidates) {
       for (final t in ElementTile.values.take(4)) {
+        if (rooted.isNotEmpty &&
+            o.path.any((i) => rooted.contains(i) && board[i] != t)) {
+          continue;
+        }
         final n = cost(o, t);
         if (n < score) {
           score = n;
@@ -1061,7 +1313,8 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       if (!board[i].pip) continue;
       for (final j in size.neighbours(i)) {
-        if (board[j].pip || board[j] == ElementTile.blank) {
+        if (!rooted.contains(j) &&
+            (board[j].pip || board[j] == ElementTile.blank)) {
           board[j] = board[i];
           return;
         }
@@ -1072,11 +1325,15 @@ class ElementDeal {
       final adjacent = size
           .neighbours(i)
           .where(
-            (j) => !puzzle.masked.contains(j) && board[j] != ElementTile.stone,
+            (j) =>
+                !puzzle.masked.contains(j) &&
+                board[j] != ElementTile.stone &&
+                !rooted.contains(j) &&
+                !presses.contains(j),
           )
           .firstOrNull;
       final donor = board.indexed
-          .where((p) => p.$1 != i && p.$2.pip)
+          .where((p) => p.$1 != i && p.$2.pip && !rooted.contains(p.$1))
           .firstOrNull;
       if (adjacent != null && donor != null) {
         board[donor.$1] = board[adjacent];
@@ -1089,7 +1346,8 @@ class ElementDeal {
 
   int gains(ElementStroke action) {
     if (action.kind == ElementMove.renew ||
-        action.kind == ElementMove.transmute) {
+        action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.grow) {
       return 0;
     }
     final counts = <ElementTile, int>{};
@@ -1101,7 +1359,7 @@ class ElementDeal {
     }
     for (final cell in action._finalClear) {
       final t = (tail?.state.board ?? board)[cell];
-      if (t.grain && t.hits > 1) continue;
+      if (t.frozen || t.grain && t.hits > 1) continue;
       if (t == ElementTile.stone &&
           (tail?.state ?? this).wallStrengthAt(cell) > action.stoneDamage) {
         continue;

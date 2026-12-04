@@ -144,6 +144,14 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsMagician);
 
+  bool get _ownsPriestess => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsPriestess);
+
+  bool get _ownsEmpress => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsEmpress);
+
   void _showJourney() {
     showFoolJourney(
       context,
@@ -154,6 +162,8 @@ class _CampaignPageState extends State<CampaignPage> {
           .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
       newBeginnings: widget.catalog.puzzles.first.elements != null,
       hasMagician: _ownsMagician,
+      hasPriestess: _ownsPriestess,
+      hasEmpress: _ownsEmpress,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -254,7 +264,12 @@ class _CampaignPageState extends State<CampaignPage> {
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
     final earnsFool = firstClear && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
-    final Future<void> Function(BuildContext)? reward = earnsMagician
+    final Future<void> Function(BuildContext)? reward =
+        firstClear && puzzle.awardsEmpress
+        ? (context) => showEmpressAward(context)
+        : firstClear && puzzle.awardsPriestess
+        ? (context) => showPriestessAward(context)
+        : earnsMagician
         ? (context) => showMagicianAward(context)
         : earnsLink || earnsFool
         ? (context) => showFoolJourney(
@@ -290,6 +305,8 @@ class _CampaignPageState extends State<CampaignPage> {
                     .any((p) => p.awardsFool))
                   ElementTile.fool,
                 if (_ownsMagician) ElementTile.magician,
+                if (_ownsPriestess) ElementTile.priestessRow,
+                if (_ownsEmpress) ElementTile.empress,
               ],
               onClear: cleared,
               onTrace: widget.audio?.trace,
@@ -382,24 +399,38 @@ class _CampaignPageState extends State<CampaignPage> {
                                     progress.unlockedIndex,
                                     puzzles.length - 1,
                                   );
-                            final winter = puzzles[index].scene.isWinter;
+                            final chapters = [
+                              (
+                                strings.foolChapter,
+                                strings.foolPrologueSubtitle,
+                              ),
+                              if (hasWinter)
+                                (strings.winterMagician, strings.winterCity),
+                              if (puzzles.any((p) => p.scene.isArchive))
+                                (
+                                  strings.highPriestessCard,
+                                  strings.archiveChapter,
+                                ),
+                              if (puzzles.any((p) => p.scene.isOrchard))
+                                (strings.empressCard, strings.orchardChapter),
+                            ];
+                            final scene = puzzles[index].scene;
+                            final title = scene.isOrchard
+                                ? strings.empressCard
+                                : scene.isArchive
+                                ? strings.highPriestessCard
+                                : scene.isWinter
+                                ? strings.winterMagician
+                                : strings.foolChapter;
                             return _journeyButton(
                               strings,
                               IndexedStack(
-                                index: winter ? 1 : 0,
+                                index: chapters.indexWhere(
+                                  (c) => c.$1 == title,
+                                ),
                                 sizing: StackFit.passthrough,
                                 children: [
-                                  for (final (title, subtitle) in [
-                                    (
-                                      strings.foolChapter,
-                                      strings.foolPrologueSubtitle,
-                                    ),
-                                    if (hasWinter)
-                                      (
-                                        strings.winterMagician,
-                                        strings.winterCity,
-                                      ),
-                                  ])
+                                  for (final (title, subtitle) in chapters)
                                     StoryPlaque(
                                       title: title,
                                       subtitle: subtitle,
@@ -477,7 +508,8 @@ class _CampaignPageState extends State<CampaignPage> {
                     math.min(30, route.lowerMargin * .55),
                 child: FoolSprite(width: foolWidth),
               ),
-              if (route.magicianIndex > 0) _magicianEntrance(route),
+              for (final entrance in route.entrances.entries)
+                _chapterEntrance(route, entrance.key, entrance.value),
               for (final (index, puzzle) in puzzles.indexed)
                 _phase(
                   strings,
@@ -494,16 +526,14 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
-  Widget _magicianEntrance(_IllustratedRoute route) {
-    const art = Art.walkingMagician;
-    final footing =
-        route.bendAfter(route.magicianIndex - 1) + Offset(route.width * .11, 0);
+  Widget _chapterEntrance(_IllustratedRoute route, int index, Art art) {
+    final footing = route.bendAfter(index - 1) + Offset(route.width * .11, 0);
     final height = math.min(route.phaseSpacing * .85, route.width * .41);
     return ListenableBuilder(
       listenable: _scroll,
       child: IgnorePointer(
         child: CustomPaint(
-          painter: const FoolFootingPainter(character: art),
+          painter: PathFootingPainter(art),
           child: Image.asset(art.path, excludeFromSemantics: true),
         ),
       ),
@@ -735,10 +765,18 @@ double _mountainBand(double viewportHeight, double remaining) =>
     (remaining / _trailFadeDepth).clamp(0.0, 1.0);
 
 class _IllustratedRoute {
+  static const _pathPoses = {
+    PuzzleScene.winter025: Art.walkingMagician,
+    PuzzleScene.archive051: Art.walkingPopess,
+    PuzzleScene.orchard076: Art.walkingEmpress,
+  };
+
   _IllustratedRoute(this.viewport, List<PuzzleDefinition> puzzles)
-    : magicianIndex = puzzles.indexWhere(
-        (p) => p.scene == PuzzleScene.winter025,
-      ),
+    : entrances = {
+        for (final (index, puzzle) in puzzles.indexed)
+          if (index > 0 && _pathPoses[puzzle.scene] != null)
+            index: _pathPoses[puzzle.scene]!,
+      },
       width = math.min(viewport.width, CampaignStyle.maxWidth),
       phaseSpacing = math.min(
         CampaignStyle.phaseSpacing,
@@ -771,17 +809,20 @@ class _IllustratedRoute {
   }
 
   final Size viewport;
-  final int magicianIndex;
+  final Map<int, Art> entrances;
 
   double visibleTop(ScrollController scroll) =>
       height - viewport.height - (scroll.hasClients ? scroll.offset : 0);
 
   Offset bendAfter(int index) {
-    final turn = index + 1 == magicianIndex
-        ? .20
-        : (index.isEven ? .095 : -.078);
-    return Offset.lerp(stops[index], stops[index + 1], .48)! +
-        Offset(width * turn, 0);
+    final midpoint = Offset.lerp(stops[index], stops[index + 1], .48)!;
+    if (entrances.containsKey(index + 1)) {
+      return Offset(
+        math.min(midpoint.dx + width * .20, width * .64),
+        midpoint.dy,
+      );
+    }
+    return midpoint + Offset(width * (index.isEven ? .095 : -.078), 0);
   }
 
   double depthAt(double y, double visibleTop) =>

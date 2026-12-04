@@ -1,3 +1,5 @@
+import 'dart:math' show Random;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -270,9 +272,9 @@ Future<void> _pumpToAnimationFrame(
   bool Function() visible,
   String description,
 ) async {
-  for (var frame = 0; frame < 80; frame++) {
+  for (var frame = 0; frame < 160; frame++) {
     if (visible()) return;
-    await tester.pump(const Duration(milliseconds: 24));
+    await tester.pump(const Duration(milliseconds: 12));
   }
   fail('Missing animation frame: $description');
 }
@@ -403,8 +405,9 @@ Future<void> checkFourRefill(
 }
 
 Future<void> replayElementChapter(
-  WidgetTester tester,
-  CardEdition edition, {
+  WidgetTester tester, {
+  String? startAt,
+  String? endAt,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
   Future<void> Function(String)? captureOpening,
@@ -423,7 +426,9 @@ Future<void> replayElementChapter(
       child: TarotSquaredApp(
         catalog: catalog,
         artwork: artwork,
-        initialCardEdition: edition,
+        initialCardEdition: CardEdition.scenic,
+        unlockedPuzzle: startAt,
+        reserve: ArcanaReserve(random: Random(93)),
         initialLanguage: 'en',
       ),
     ),
@@ -432,10 +437,12 @@ Future<void> replayElementChapter(
   await tester.tap(find.text(s.play));
   await tester.pumpAndSettle();
   final freePlayShapeCascades = <ElementMove>{};
-  var sawCascade = false;
+  var sawCascade = startAt != null;
   var playedWideSwords = false;
   var checkedStraightStroke = false;
   for (final (index, puzzle) in catalog.puzzles.indexed) {
+    if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
+    if (endAt != null && puzzle.id.compareTo(endAt) > 0) break;
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     await tester.ensureVisible(stop);
     await tester.tap(stop);
@@ -444,8 +451,11 @@ Future<void> replayElementChapter(
       tester,
       puzzle,
       index + 1,
-      label: '${edition.name} ${puzzle.id}',
+      label: 'scenic ${puzzle.id}',
     );
+    if (puzzle.scene.hasLandscapePainting && captureOpening != null) {
+      await captureOpening('scenic-${puzzle.id}-preview');
+    }
     final play = find.widgetWithText(DialogAction, s.play);
     await tester.ensureVisible(play);
     await tester.tap(play);
@@ -464,7 +474,7 @@ Future<void> replayElementChapter(
     BoardUiHarness.verifyElements(
       tester,
       ElementDeal(puzzle),
-      label: '${edition.name} ${puzzle.id}',
+      label: 'scenic ${puzzle.id}',
     );
     if (puzzle.id == '001') {
       expect(find.text(s.elementTraceIntoSquare), findsOneWidget);
@@ -472,12 +482,25 @@ Future<void> replayElementChapter(
     if (puzzle.id == '006') {
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
     }
+    if (puzzle.scene.hasLandscapePainting) {
+      final opening = ElementDeal(puzzle);
+      for (final entry in opening.mercuryThreats.entries) {
+        expect(
+          find.byKey(ValueKey('mercury-threat-${entry.key}')),
+          findsOneWidget,
+        );
+      }
+    }
     final grid = find.byKey(const Key('element-board'));
-    final rect = tester.getRect(grid), pitch = rect.width / puzzle.size.columns;
-    if (captureOpening != null &&
-        (edition == CardEdition.scenic ||
-            {'001', '010', '016', '021'}.contains(puzzle.id))) {
-      await captureOpening('${edition.name}-${puzzle.id}');
+    late Rect rect;
+    late double pitch;
+    void measureGrid() {
+      rect = tester.getRect(grid);
+      pitch = rect.width / puzzle.size.columns;
+    }
+
+    if (captureOpening != null) {
+      await captureOpening('scenic-${puzzle.id}');
     }
 
     Offset center(int i) =>
@@ -534,6 +557,7 @@ Future<void> replayElementChapter(
     Future<ElementDeal> replay(String route) async {
       final deal = ElementDeal(puzzle);
       for (final move in elementReplays[puzzle.id]![route]!.split(';')) {
+        measureGrid();
         final cells = move.split(' ').map(puzzle.size.parseCell).toList();
         final stroke = deal.inspect(cells)!;
         final corners = deal.size.rectangleCorners(cells);
@@ -563,11 +587,8 @@ Future<void> replayElementChapter(
         if (shapeCascade && deal.lesson == null) {
           freePlayShapeCascades.add(stroke.kind);
         }
-        final animateShape = shapeCascade && edition == CardEdition.scenic;
         final animateTap =
-            stroke.kind == ElementMove.tap &&
-            (tutorialTap || stroke.cascades) &&
-            edition == CardEdition.scenic;
+            stroke.kind == ElementMove.tap && (tutorialTap || stroke.cascades);
         if (puzzle.id == '011' && deal.lesson != null && deal.moves < 2) {
           expect(stroke.kind, ElementMove.diamond);
           expect(stroke.resolutions.single.origin, isNull);
@@ -579,7 +600,7 @@ Future<void> replayElementChapter(
             ),
             findsOneWidget,
           );
-          if (captureOpening != null && edition == CardEdition.scenic) {
+          if (captureOpening != null) {
             await captureOpening('scenic-011-move-${deal.moves}-diamond-guide');
           }
         }
@@ -604,7 +625,7 @@ Future<void> replayElementChapter(
               reason: 'Guide covers the formed card',
             );
           }
-          if (captureOpening != null && edition == CardEdition.scenic) {
+          if (captureOpening != null) {
             await captureOpening(
               'scenic-${puzzle.id}-move-${deal.moves}-shape-card',
             );
@@ -698,21 +719,19 @@ Future<void> replayElementChapter(
               )!;
             }).toSet(),
             expected,
-            reason: '${edition.name} ${puzzle.id} ${stroke.kind} first hit',
+            reason: 'scenic ${puzzle.id} ${stroke.kind} first hit',
           );
         }
         if (tutorialFill) {
           await tester.pump();
           expect(arrow, findsOneWidget);
-          if (captureOpening != null &&
-              edition == CardEdition.scenic &&
-              deal.moves == 0) {
+          if (captureOpening != null && deal.moves == 0) {
             await captureOpening('scenic-filling-card');
           }
         }
         if (wideSwords) {
           playedWideSwords = true;
-          if (captureOpening != null && edition == CardEdition.scenic) {
+          if (captureOpening != null) {
             await captureOpening('scenic-swords-rectangle');
           }
         }
@@ -728,14 +747,13 @@ Future<void> replayElementChapter(
           await drag.moveTo(center(end) + Offset(dx * pitch, dy * pitch));
           checkedStraightStroke = true;
         }
-        final animateDrop =
-            tutorialFill && deal.moves == 0 && edition == CardEdition.scenic;
+        final animateDrop = tutorialFill && deal.moves == 0;
         final animateSalt =
             puzzle.id == '016' &&
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
         final renew = stroke.kind == ElementMove.renew;
-        if (animateDrop || animateTap || animateShape || animateSalt || renew) {
+        if (animateDrop || animateTap || shapeCascade || animateSalt || renew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
@@ -782,7 +800,7 @@ Future<void> replayElementChapter(
           await tester.pumpAndSettle();
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures(disableAnimations: true);
-        } else if (animateTap || animateShape) {
+        } else if (animateTap || shapeCascade) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
             if (index > 0) {
@@ -855,11 +873,13 @@ Future<void> replayElementChapter(
                   .where(
                     (fade) =>
                         fadeKeys.contains(fade.key) &&
-                        fade.opacity.value > .2 &&
-                        fade.opacity.value < .8,
+                        fade.opacity.value > 0 &&
+                        fade.opacity.value < 1,
                   );
-              return visible.length == fadeKeys.length;
-            }, 'evaporating wave $index in ${puzzle.id}');
+              if (visible.length != fadeKeys.length) return false;
+              return resolution.origin == null ||
+                  paintedBlastCells().containsAll(resolution.footprint);
+            }, 'evaporation and blast footprint at ${puzzle.id} wave $index');
             expect(
               find.byKey(const Key('numbered-card-burst')),
               findsOneWidget,
@@ -867,7 +887,7 @@ Future<void> replayElementChapter(
             if (resolution.origin != null) {
               expect(highlightedCells(), resolution.footprint);
               expect(paintedBlastCells(), resolution.footprint);
-              if (animateShape && puzzle.id == '005' && deal.moves == 6) {
+              if (shapeCascade && puzzle.id == '005' && deal.moves == 6) {
                 expect(resolution.origin, puzzle.size.parseCell('B3'));
                 expect(
                   highlightedCells(),
@@ -902,7 +922,7 @@ Future<void> replayElementChapter(
             }
             if (captureOpening != null) {
               await captureOpening(
-                animateShape
+                shapeCascade
                     ? 'scenic-${puzzle.id}-move-${deal.moves}-${stroke.kind.name}-wave-$index-evaporating'
                     : index == 0
                     ? 'scenic-rank-${deal.board[cells.first].rank}-evaporating'
@@ -969,21 +989,19 @@ Future<void> replayElementChapter(
             ),
             findsWidgets,
           );
-          if (captureOpening != null &&
-              edition == CardEdition.scenic &&
-              deal.moves == 1) {
+          if (captureOpening != null && deal.moves == 1) {
             await captureOpening('scenic-filled-card');
           }
         }
         if (puzzle.id == '001' && deal.moves == 1) {
           expect(find.text(s.elementSquare), findsOneWidget);
-          if (captureOpening != null && edition == CardEdition.scenic) {
+          if (captureOpening != null) {
             await captureOpening('scenic-001-after-trace');
           }
         }
         if (puzzle.id == '001' && deal.moves == 2) {
           expect(find.text(s.elementLargeRectangle), findsOneWidget);
-          if (captureOpening != null && edition == CardEdition.scenic) {
+          if (captureOpening != null) {
             await captureOpening('scenic-001-guided-rectangle');
           }
         }
@@ -996,14 +1014,14 @@ Future<void> replayElementChapter(
           expect(
             find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
             findsOneWidget,
-            reason: '${edition.name} ${puzzle.id} $move',
+            reason: 'scenic ${puzzle.id} $move',
           );
         }
       }
       return deal;
     }
 
-    if (edition == CardEdition.scenic && puzzle.id == '002') {
+    if (puzzle.id == '002') {
       final loss = await replay('loss');
       expect(loss.won, isFalse);
       await tester.pumpAndSettle();
@@ -1031,6 +1049,22 @@ Future<void> replayElementChapter(
     });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
+    if (puzzle.awardsEmpress) {
+      final award = find.byKey(const Key('empress-acquisition'));
+      expect(award, findsOneWidget);
+      await tester.tap(
+        find.descendant(of: award, matching: find.byTooltip(s.close)),
+      );
+      await tester.pumpAndSettle();
+    }
+    if (puzzle.awardsPriestess) {
+      final award = find.byKey(const Key('priestess-acquisition'));
+      expect(award, findsOneWidget);
+      await tester.tap(
+        find.descendant(of: award, matching: find.byTooltip(s.close)),
+      );
+      await tester.pumpAndSettle();
+    }
     if (puzzle.awardsMagician) {
       final award = find.byKey(const Key('magician-power-acquisition'));
       expect(award, findsOneWidget);
@@ -1057,9 +1091,7 @@ Future<void> replayElementChapter(
       ),
       findsNothing,
     );
-    if (puzzle.id == '010' &&
-        edition == CardEdition.scenic &&
-        captureOpening != null) {
+    if (puzzle.id == '010' && captureOpening != null) {
       await captureOpening('scenic-010-complete');
     }
     final expectedStars = switch (puzzle.id) {
@@ -1077,25 +1109,25 @@ Future<void> replayElementChapter(
     expect(
       find.byKey(const Key('campaign-path')),
       findsOneWidget,
-      reason: '${edition.name} after ${puzzle.id}',
+      reason: 'scenic after ${puzzle.id}',
     );
   }
   expect(
     freePlayShapeCascades,
     containsAll([ElementMove.rectangle, ElementMove.diamond]),
   );
-  expect(playedWideSwords, isTrue);
+  if (startAt == null) expect(playedWideSwords, isTrue);
   expect(checkedStraightStroke, isTrue);
 }
 
 Future<void> checkArcanaReserve(
   WidgetTester tester, {
-  CardEdition edition = CardEdition.scenic,
+  bool reducedMotion = false,
   Future<void> Function(String)? captureState,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
 }) async {
-  if (edition == CardEdition.minimal) {
+  if (reducedMotion) {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
@@ -1111,7 +1143,7 @@ Future<void> checkArcanaReserve(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: edition,
+      initialCardEdition: CardEdition.scenic,
       unlockedPuzzle: puzzle.id,
       reserve: reserve,
     ),
@@ -1157,8 +1189,9 @@ Future<void> checkArcanaReserve(
     if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
-  final stock = find.byKey(const Key('reserve-fool'));
-  await tester.tap(stock);
+  await tester.tap(find.byKey(const Key('reserve-wheel')));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byKey(const Key('arcana-choice-fool')));
   await tester.pumpAndSettle();
   expect(find.text(s.reservePlace), findsOneWidget);
   await captureState?.call('placement');

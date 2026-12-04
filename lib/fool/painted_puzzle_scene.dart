@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
-import '../design_tokens.dart';
+import '../visuals.dart' show BoardStyle, PaperSurface, paper;
 import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
@@ -200,6 +200,8 @@ class _GameplayPaintingState extends State<GameplayPainting> {
           key: _world,
           fit: StackFit.expand,
           children: [
+            if (widget.scene.hasLandscapePainting)
+              const PaperSurface(child: SizedBox.expand()),
             if (image != null)
               IgnorePointer(
                 child: RepaintBoundary(
@@ -245,9 +247,13 @@ class GameplayComposition {
     this.foolLight,
     this.framingTop,
     this.character = Art.fool,
+    this.imageAspectRatio = _portraitAspect,
   });
 
-  static const imageAspectRatio = 944 / 1680;
+  static const _portraitAspect = 944 / 1680;
+  final double imageAspectRatio;
+
+  bool get isLandscape => imageAspectRatio > 1;
 
   final Rect foreground;
   final Map<TargetLabel, Rect> goals;
@@ -263,6 +269,27 @@ class GameplayComposition {
   double get _subjectCenter => (_subjectTop + foolFeet) / 2;
 
   static GameplayComposition forScene(PuzzleScene scene) {
+    if (scene.hasLandscapePainting) {
+      const aspect = 3 / 2;
+      const stageHeight = .19 * aspect / _portraitAspect;
+      final figure = _landscapeFigurePlacements[scene]!;
+      final top = figure.feet - figure.height;
+      return GameplayComposition(
+        Rect.fromLTRB(0, top - .035, 1, figure.feet + .035),
+        {},
+        foolHead: Rect.fromLTWH(
+          figure.left,
+          top,
+          figure.height * .8,
+          figure.height * .25,
+        ),
+        foolFeet: figure.feet,
+        foolLeft: figure.left,
+        character: scene.isArchive ? Art.archivist : Art.empress,
+        framingTop: figure.feet - stageHeight,
+        imageAspectRatio: aspect,
+      );
+    }
     if (!scene.isWinter) return _gameplayCompositions[scene]!;
     final archive = scene == PuzzleScene.winter050;
     const archiveSign = Rect.fromLTWH(.38, .296, .106, .064);
@@ -333,11 +360,6 @@ class GameplayComposition {
     final sprite = character;
     final scale = figure.height / sprite.rasterSize.height;
     final pivot = sprite.pivot * scale;
-    canvas.save();
-    canvas.translate(figure.left, figure.top);
-    FoolFootingPainter(character: character).paint(canvas, figure.size);
-    canvas.restore();
-
     artwork.paint(
       canvas,
       sprite,
@@ -365,17 +387,19 @@ class GameplayComposition {
     final top = header?.bottom ?? stage.top;
     final midpoint = (top + window.bottom) / 2;
     final fullHeight = image.height * window.width / image.width;
+    final topOfFigure = isLandscape ? foolHead.top : _subjectTop;
     final height = fitSubject
         ? math.min(
             fullHeight,
             math.max(1.0, window.bottom - top - 2 * BoardStyle.spacing) /
-                (foolFeet - _subjectTop),
+                (foolFeet - topOfFigure),
           )
         : fullHeight;
+    final width = isLandscape ? height * image.aspectRatio : window.width;
     return Rect.fromLTWH(
-      window.left,
-      midpoint - _subjectCenter * height,
-      window.width,
+      window.center.dx - width / 2,
+      midpoint - (topOfFigure + foolFeet) / 2 * height,
+      width,
       height,
     );
   }
@@ -418,6 +442,30 @@ class _SceneryPainter extends CustomPainter {
       ..filterQuality = FilterQuality.medium;
     canvas.save();
     canvas.clipRect(Offset.zero & size);
+    if (composition.isLandscape) {
+      canvas.saveLayer(painting, Paint());
+      canvas.drawImageRect(image, source, painting, brush);
+      canvas.drawRect(
+        painting,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = ui.Gradient.linear(
+            painting.topCenter,
+            painting.bottomCenter,
+            const [
+              Color(0x00FFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0x00FFFFFF),
+            ],
+            const [0, .14, .87, 1],
+          ),
+      );
+      canvas.restore();
+      composition.paintFool(canvas, artwork, painting);
+      canvas.restore();
+      return;
+    }
     canvas.drawImageRect(image, source, painting, brush);
     if (painting.top > 0) {
       canvas.drawImageRect(
@@ -431,12 +479,7 @@ class _SceneryPainter extends CustomPainter {
       canvas.drawImageRect(
         image,
         Rect.fromLTWH(0, source.height - 1, source.width, 1),
-        Rect.fromLTRB(
-          painting.left,
-          painting.bottom,
-          painting.right,
-          size.height,
-        ),
+        Rect.fromLTRB(painting.left, painting.bottom, painting.right, size.height),
         brush,
       );
     }

@@ -21,6 +21,8 @@ Future<void> showFoolJourney(
   bool acquiring = false,
   bool newBeginnings = false,
   bool hasMagician = false,
+  bool hasPriestess = false,
+  bool hasEmpress = false,
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -155,6 +157,66 @@ Future<void> showFoolJourney(
             ),
           ],
           if (hasMagician) const _MagicianCard(),
+          if (hasPriestess) const _ArchivistCard(),
+          if (hasEmpress) _empressCard,
+        ],
+      ),
+    ),
+  );
+}
+
+class _ArchivistCard extends StatelessWidget {
+  const _ArchivistCard();
+  @override
+  Widget build(BuildContext context) => Center(
+    child: SizedBox(
+      width: 156,
+      child: TarotCardFace(
+        title: AppLocalizations.of(context)!.highPriestessCard,
+        numeral: 'II',
+        illustration: Image.asset(Art.archivist.path, fit: BoxFit.contain),
+      ),
+    ),
+  );
+}
+
+Future<void> showPriestessAward(BuildContext context) {
+  final s = AppLocalizations.of(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (_) => PaperDialog(
+      key: const Key('priestess-acquisition'),
+      title: s.highPriestessCard,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const _ArchivistCard(),
+          Text(s.archivePriestessRule, textAlign: TextAlign.center),
+        ],
+      ),
+    ),
+  );
+}
+
+const _empressCard = Center(
+  child: SizedBox(
+    width: 156,
+    child: DisplayCardFace(card: DisplayCard.empress),
+  ),
+);
+
+Future<void> showEmpressAward(BuildContext context) {
+  final s = AppLocalizations.of(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (_) => PaperDialog(
+      key: const Key('empress-acquisition'),
+      title: s.empressCard,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _empressCard,
+          Text(s.orchardGrowRule, textAlign: TextAlign.center),
         ],
       ),
     ),

@@ -120,11 +120,17 @@ class _MechanicPagesState extends State<MechanicPages> {
                 onPressed: selected > 0 ? () => select(selected - 1) : null,
                 icon: const Icon(Icons.chevron_left),
               ),
-              Semantics(
-                liveRegion: true,
-                child: Text(
-                  '${s.puzzleIndex(selected + 1)} / ${s.puzzleIndex(lessons.length)}',
-                  style: boardValueType(16),
+              Flexible(
+                flex: 5,
+                child: Semantics(
+                  liveRegion: true,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      '${s.puzzleIndex(selected + 1)} / ${s.puzzleIndex(lessons.length)}',
+                      style: boardValueType(16),
+                    ),
+                  ),
                 ),
               ),
               IconButton(

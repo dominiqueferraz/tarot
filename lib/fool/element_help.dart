@@ -4,6 +4,8 @@ class _HelpMove {
   _HelpMove(ElementDeal deal, this.stroke)
     : puzzle = deal.puzzle,
       before = List.of(deal.board),
+      beforeRoots = Set.of(deal.rooted),
+      beforePresses = Set.of(deal.presses),
       wildcardShapes = {
         for (final cell in stroke.path)
           if (deal.board[cell] == ElementTile.wild)
@@ -15,6 +17,8 @@ class _HelpMove {
       } {
     deal.play(stroke.path);
     after = List.of(deal.board);
+    afterRoots = Set.of(deal.rooted);
+    afterPresses = Set.of(deal.presses);
     afterStrength = {
       for (final cell in deal.level.stones.keys)
         cell: deal.wallStrengthAt(cell),
@@ -24,6 +28,8 @@ class _HelpMove {
   final PuzzleDefinition puzzle;
   final ElementStroke stroke;
   final List<ElementTile> before;
+  final Set<int> beforeRoots, beforePresses;
+  late final Set<int> afterRoots, afterPresses;
   final Map<int, ElementTile> wildcardShapes;
   late final List<ElementTile> after;
   late final Map<int, int> falls, afterStrength;
@@ -56,6 +62,8 @@ class _HelpMove {
             switch (tile.rank) {
               2 => HelpMechanic.elementTwo,
               3 => HelpMechanic.elementThree,
+              5 => HelpMechanic.elementFive,
+              6 => HelpMechanic.elementSix,
               _ => HelpMechanic.elementFour,
             },
           if (action.cascades) HelpMechanic.elementCascade,
@@ -82,6 +90,19 @@ class _HelpMove {
               action.cells.any((i) => deal.board[i] == ElementTile.stone))
             HelpMechanic.elementStone,
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
+          if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
+          if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (action.kind == ElementMove.grow) HelpMechanic.elementEmpress,
+          if (action.kind == ElementMove.make &&
+              deal.presses.contains(route.last))
+            HelpMechanic.elementPress,
+          if (puzzle.id == '051' && deal.moves == 0)
+            HelpMechanic.elementMercury,
+          if (deal.board[route.last].frozen) HelpMechanic.elementIce,
+          if (action.kind == ElementMove.tap && tile.rank == 5)
+            HelpMechanic.elementFive,
+          if (action.kind == ElementMove.sweep) HelpMechanic.elementPriestess,
+          if (action.kind == ElementMove.crackFire) HelpMechanic.elementCracked,
           if (action.kind == ElementMove.transmute)
             HelpMechanic.elementMagician,
         };
@@ -111,7 +132,8 @@ class _HelpMove {
   late final window = _window();
   math.Rectangle<int> _window() {
     final grid = puzzle.size;
-    if (stroke.kind == ElementMove.renew) {
+    if (stroke.kind == ElementMove.renew ||
+        {'051', '076', '081'}.contains(puzzle.id)) {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {
@@ -156,6 +178,10 @@ class _ElementDemo extends StatelessWidget {
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
     final board = landed ? move.after : refill?.board ?? move.before;
+    final roots = landed ? move.afterRoots : refill?.rooted ?? move.beforeRoots;
+    final presses = landed
+        ? move.afterPresses
+        : refill?.presses ?? move.beforePresses;
     final wallStrength = landed
         ? move.afterStrength
         : refill?.wallStrength ?? move.beforeStrength;
@@ -163,6 +189,19 @@ class _ElementDemo extends StatelessWidget {
     final targets = wave?.footprint ?? action.cells;
     final origin = wave?.origin;
     final path = action.path;
+    ElementTile tileAt(int cell, int drawn) {
+      if (landed) return board[cell];
+      if (action.kind == ElementMove.grow &&
+          time >= .12 &&
+          action.cells.contains(cell)) {
+        return board[cell].grown!;
+      }
+      if (path.take(drawn).contains(cell)) {
+        return move.wildcardShapes[cell] ?? board[cell];
+      }
+      return board[cell];
+    }
+
     final scale = MediaQuery.textScalerOf(context).scale(1);
     return ExcludeSemantics(
       child: LayoutBuilder(
@@ -267,17 +306,21 @@ class _ElementDemo extends StatelessWidget {
                                             phase: phase,
                                           ),
                                         )
-                                      : Padding(
-                                          padding: EdgeInsets.all(pitch * .11),
-                                          child: ElementGlyph(
-                                            !landed &&
-                                                    path
-                                                        .take(last + 1)
-                                                        .contains(i)
-                                                ? move.wildcardShapes[i] ??
-                                                      board[i]
-                                                : board[i],
-                                            artwork,
+                                      : CustomPaint(
+                                          foregroundPainter:
+                                              _OrchardFastening.forCell(
+                                                i,
+                                                roots,
+                                                presses,
+                                              ),
+                                          child: Padding(
+                                            padding: EdgeInsets.all(
+                                              pitch * .11,
+                                            ),
+                                            child: ElementGlyph(
+                                              tileAt(i, last + 1),
+                                              artwork,
+                                            ),
                                           ),
                                         ),
                                 ),
@@ -458,11 +501,12 @@ class _ReservePlacementDemo extends StatelessWidget {
                 child: Row(
                   spacing: 5,
                   children: [
-                    SizedBox.square(
+                    const SizedBox.square(
                       dimension: 30,
-                      child: ElementGlyph(ElementTile.fool, artwork),
+                      child: ArcanaSymbol(DisplayCard.fool),
                     ),
                     Text(placed ? '0' : '1', style: boardValueType(16)),
+                    const Icon(Icons.expand_more_rounded, size: 17, color: ink),
                   ],
                 ),
               ),

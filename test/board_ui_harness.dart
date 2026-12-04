@@ -67,6 +67,22 @@ final class BoardUiHarness {
     final painting = inside(find.byType(PaintedPuzzleScene));
     expect(painting, findsOneWidget, reason: label);
     final artBounds = tester.getRect(painting);
+    if (puzzle.scene.hasLandscapePainting) {
+      final scene = GameplayComposition.forScene(puzzle.scene);
+      final bounds = scene.foolVerticalBoundsIn(
+        scene.previewPainting(artBounds.size),
+      );
+      expect(
+        bounds.top,
+        greaterThan(0),
+        reason: '$label character head in preview',
+      );
+      expect(
+        bounds.bottom,
+        lessThan(artBounds.height),
+        reason: '$label character feet in preview',
+      );
+    }
     final phrase = inside(find.byKey(const Key('phase-story-goal')));
     final phraseBounds = tester.getRect(phrase);
     expect(phraseBounds.width, artBounds.width, reason: label);
@@ -298,7 +314,7 @@ final class BoardUiHarness {
     final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
     final composition = GameplayComposition.forScene(puzzle.scene);
     final painting = composition.place(
-      const Size(944, 1680),
+      Size(composition.imageAspectRatio, 1),
       stage,
       window,
       header: header,
@@ -338,7 +354,21 @@ final class BoardUiHarness {
         reason: '$label Archive sign above tray',
       );
     }
-    expect(painting.width, closeTo(screen.width, .01), reason: label);
+    if (puzzle.scene.hasLandscapePainting) {
+      expect(
+        painting.width / painting.height,
+        closeTo(1.5, .001),
+        reason: label,
+      );
+      expect(painting.center.dx, closeTo(screen.width / 2, .01), reason: label);
+      expect(
+        painting.width,
+        lessThanOrEqualTo(screen.width + .01),
+        reason: label,
+      );
+    } else {
+      expect(painting.width, closeTo(screen.width, .01), reason: label);
+    }
     expect(
       tester.getRect(grid).top,
       greaterThan(tray.top + screen.top),

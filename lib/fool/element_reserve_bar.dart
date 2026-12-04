@@ -2,28 +2,25 @@ part of 'element_page.dart';
 
 class _ReserveBar extends StatelessWidget {
   const _ReserveBar({
-    required this.artwork,
     required this.reserve,
     required this.chance,
     required this.cards,
     required this.selected,
-    required this.enabled,
-    required this.onSelect,
+    required this.onOpen,
     required this.onHelp,
   });
 
-  final Artwork artwork;
   final ArcanaReserve reserve;
   final int chance;
   final List<ElementTile> cards;
   final ElementTile? selected;
-  final bool enabled;
-  final ValueChanged<ElementTile> onSelect;
+  final ValueChanged<Rect> onOpen;
   final VoidCallback onHelp;
 
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
+    final visible = cards.skip(math.max(0, cards.length - 4)).toList();
     final state = switch (chance) {
       0 => s.reserveEmpty,
       < 35 => s.reserveLow,
@@ -44,7 +41,7 @@ class _ReserveBar extends StatelessWidget {
                 key: const Key('reserve-gauge'),
                 tooltip: s.labelWithDetail(s.reserveTitle, state),
                 onPressed: onHelp,
-                style: IconButton.styleFrom(minimumSize: const Size.square(48)),
+                style: IconButton.styleFrom(fixedSize: const Size.square(48)),
                 icon: TweenAnimationBuilder<double>(
                   duration: MediaQuery.disableAnimationsOf(context)
                       ? Duration.zero
@@ -59,49 +56,77 @@ class _ReserveBar extends StatelessWidget {
                 margin: const EdgeInsets.symmetric(horizontal: 3),
                 color: rule,
               ),
-              for (final card in cards)
-                Semantics(
-                  selected: card == selected,
-                  child: TextButton(
-                    key: ValueKey('reserve-${card.name}'),
-                    onPressed: enabled && reserve.count(card) > 0
-                        ? () => onSelect(card)
-                        : null,
-                    style: TextButton.styleFrom(
-                      backgroundColor: selected == card ? celadonWash : null,
-                      foregroundColor: ink,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(6),
-                        side: card == selected
-                            ? const BorderSide(color: washIndigo)
-                            : BorderSide.none,
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 7),
-                      minimumSize: const Size(52, 48),
-                    ),
-                    child: Semantics(
-                      label: s.reserveStock(
-                        elementName(s, card),
-                        reserve.count(card),
-                      ),
-                      excludeSemantics: true,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        spacing: 5,
-                        children: [
+              Builder(
+                builder: (buttonContext) => TextButton(
+                  key: const Key('reserve-wheel'),
+                  style: TextButton.styleFrom(
+                    minimumSize: const Size(86, 48),
+                    padding: const EdgeInsets.symmetric(horizontal: 3),
+                    backgroundColor: selected == null ? null : celadonWash,
+                  ),
+                  onPressed: () {
+                    final box = buttonContext.findRenderObject() as RenderBox;
+                    final center = box.localToGlobal(
+                      box.size.center(Offset.zero),
+                    );
+                    onOpen(
+                      Rect.fromCenter(center: center, width: 38, height: 38),
+                    );
+                  },
+                  child: Semantics(
+                    label: selected == null
+                        ? s.reserveChoose
+                        : s.labelWithDetail(
+                            s.reserveChoose,
+                            s.reserveStock(
+                              elementName(s, selected!),
+                              reserve.count(selected!),
+                            ),
+                          ),
+                    excludeSemantics: true,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        if (selected case final card?) ...[
                           SizedBox.square(
-                            dimension: 28,
-                            child: ElementGlyph(card, artwork),
+                            dimension: 34,
+                            child: ArcanaSymbol(_displayCard(card)),
                           ),
-                          Text(
-                            '${reserve.count(card)}',
-                            style: boardValueType(16),
+                          SizedBox(
+                            width: 27,
+                            child: FittedBox(
+                              fit: BoxFit.scaleDown,
+                              child: Text(
+                                s.puzzleIndex(reserve.count(card)),
+                                style: boardValueType(16),
+                              ),
+                            ),
                           ),
-                        ],
-                      ),
+                        ] else
+                          SizedBox(
+                            width: 100,
+                            height: 32,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                for (final card in visible)
+                                  SizedBox.square(
+                                    dimension: 25,
+                                    child: ArcanaSymbol(_displayCard(card)),
+                                  ),
+                              ],
+                            ),
+                          ),
+                        const Icon(
+                          Icons.expand_more_rounded,
+                          size: 18,
+                          color: ink,
+                        ),
+                      ],
                     ),
                   ),
                 ),
+              ),
             ],
           ),
         ),
@@ -142,3 +167,12 @@ class _ReserveGauge extends StatelessWidget {
     ),
   );
 }
+
+DisplayCard _displayCard(ElementTile tile) => switch (tile) {
+  ElementTile.fool => DisplayCard.fool,
+  ElementTile.magician => DisplayCard.magician,
+  ElementTile.priestessRow ||
+  ElementTile.priestessColumn => DisplayCard.highPriestess,
+  ElementTile.empress => DisplayCard.empress,
+  _ => throw ArgumentError.value(tile, 'tile'),
+};

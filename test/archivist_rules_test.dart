@@ -1,0 +1,295 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+import 'archivist_replays.dart';
+
+void main() {
+  final data = jsonDecode(
+    File('assets/puzzles/elements.json').readAsStringSync(),
+  ) as Map;
+  ElementDeal fixture(Map<String, ElementTile> pieces) {
+    final level = {
+      ...(data['puzzles'] as List).singleWhere((p) => p['id'] == '075') as Map,
+      'board': List.filled(6, 'CCCCCC'),
+      'lesson': [],
+      'openingValues': {},
+      'goals': {'a': 99, 'u': 99, 'm': 99, '3': 99, '5': 99},
+      'saltEvery': 99,
+      'sulfurEvery': 99,
+      'priestessArrival': 0,
+      'foolArrival': 0,
+      'magicianArrival': 0,
+    };
+    final puzzle = PuzzleCatalog.parse(
+      jsonEncode({
+        ...data,
+        'diamondFrom': level['id'],
+        'puzzles': [level],
+      }),
+    ).puzzles.single;
+    final d = ElementDeal(puzzle);
+    for (final entry in pieces.entries) {
+      d.board[d.size.parseCell(entry.key)] = entry.value;
+    }
+    return d;
+  }
+
+  List<int> path(ElementDeal d, String s) =>
+      s.split(' ').map(d.size.parseCell).toList();
+
+  test(
+    'simultaneous contacts use one snapshot across all beads and Salt stages',
+    () {
+      final d = fixture({
+        'B6': ElementTile.mercury,
+        'A6': ElementTile.crystal,
+        'D6': ElementTile.mercury,
+        'E6': ElementTile.burning,
+        'A4': ElementTile.salt,
+        'A3': ElementTile.fractured,
+        'A2': ElementTile.semi,
+        'D5': ElementTile.cup3,
+      });
+      expect(d.inspect(path(d, 'A6 B6')), isNull);
+      expect(d.inspect(path(d, 'D6 E6')), isNull);
+      expect(d.mercuryThreats[d.size.parseCell('B6')], d.size.parseCell('C6'));
+      expect(d.play(path(d, 'F1 F2')), isTrue);
+      expect(d.board.where((t) => t.grain), isEmpty);
+      for (final loc in [
+        'A6',
+        'A4',
+        'A3',
+        'A2',
+        'B6',
+        'C6',
+        'D6',
+        'F6',
+        'F5',
+      ]) {
+        expect(
+          d.board[d.size.parseCell(loc)],
+          ElementTile.mercury,
+          reason: loc,
+        );
+      }
+      expect(d.board[d.size.parseCell('D5')], ElementTile.cup3);
+      expect(d.board[d.size.parseCell('B5')], ElementTile.cup);
+      expect(d.board.contains(ElementTile.burning), isFalse);
+      expect(d.progress, isEmpty);
+    },
+  );
+
+  test('a bead contacts Salt only after its supporting pip clears', () {
+    final d = fixture({
+      'B6': ElementTile.cup2,
+      'C5': ElementTile.mercury,
+      'D6': ElementTile.chipped,
+      'F6': ElementTile.salt,
+    });
+    expect(d.play(path(d, 'B6'), showSpread: true), isTrue);
+    final spread = d.lastSpread!;
+    expect(spread.board[d.size.parseCell('C6')], ElementTile.mercury);
+    expect(spread.converted, containsAll(path(d, 'D6 F6')));
+    expect(spread.explosions, isEmpty);
+    expect(d.progress[ElementTile.salt], isNull);
+  });
+
+  test('one spread and one quarter turn even when a Five fires a chain', () {
+    final d = fixture({
+      'A6': ElementTile.mercury,
+      'D6': ElementTile.priestessRow,
+      'E2': ElementTile.cup5,
+      'F3': ElementTile.sword2,
+    });
+    final tap = path(d, 'E2');
+    final shot = d.inspect(tap)!;
+    expect(
+      shot.resolutions.first.footprint,
+      path(d, 'D1 E1 F1 D2 F2 D3 E3 F3').toSet(),
+    );
+    expect(shot.resolutions.length, 2);
+    expect(d.play(tap), isTrue);
+    expect(d.progress[ElementTile.five], 1);
+    expect(d.board.where((t) => t == ElementTile.mercury).length, 2);
+    expect(d.board[d.size.parseCell('D6')], ElementTile.priestessColumn);
+    expect(d.moves, 1);
+  });
+
+  test(
+    'matching terminal trace, numbered hit and sweep each leave the thawed pip',
+    () {
+      for (final route in ['B6 C6', 'C5', 'A6']) {
+        final d = fixture({
+          'C6': ElementTile.frozenCup,
+          'A6': ElementTile.priestessRow,
+          'C5': ElementTile.wand2,
+          'D6': ElementTile.wand,
+        });
+        expect(d.inspect(path(d, 'D6 C6')), isNull);
+        expect(d.inspect(path(d, 'B6 C6 D6')), isNull);
+        expect(d.play(path(d, route)), isTrue);
+        expect(d.board[d.size.parseCell('C6')], ElementTile.cup);
+      }
+    },
+  );
+
+  test('the cracked blank fires once at its original height before the pip below falls', () {
+    final d = fixture({
+      'C3': ElementTile.cracked,
+      'B2': ElementTile.mercury,
+      'C4': ElementTile.cup,
+      'B4': ElementTile.cup,
+      'A4': ElementTile.cup,
+    });
+    final stroke = path(d, 'A4 B4 C4 C3');
+    final shot = d.inspect(stroke)!;
+    expect(shot.kind, ElementMove.crackFire);
+    expect(shot.resolutions.single.origin, d.size.parseCell('C3'));
+    expect(shot.firstImpact, containsAll(path(d, 'B2 A4 B4 C4')));
+    expect(shot.resolutions.single.footprint, path(d, 'B2 D2 B4 D4').toSet());
+    expect(d.play(stroke), isTrue);
+    expect(d.progress[ElementTile.mercury], 1);
+    expect(d.progress[ElementTile.three], 1);
+    expect(d.board.any((t) => t.rank == 3), isFalse);
+    expect(d.moves, 1);
+  });
+
+  test(
+    'a missed opportunity can cost all Salt and still leave a winning refill',
+    () {
+      final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+          .where((p) => p.scene.isArchive);
+      for (final p in puzzles) {
+        final route = archivistReplays[p.id]!['spillRecovery'];
+        if (route == null) continue;
+        var recovered = false;
+        final d = ElementDeal(p);
+        for (final move in route.split(';')) {
+          final cells = path(d, move);
+          final action = d.inspect(cells)!;
+          final missed =
+              d.lesson == null &&
+              d.options().any((other) => d.gains(other) > d.gains(action));
+          expect(d.play(cells, showSpread: true), isTrue);
+          final spread = d.lastSpread;
+          recovered |=
+              missed &&
+              spread != null &&
+              spread.converted.any((i) => spread.board[i].grain) &&
+              (d.progress[ElementTile.salt] ?? 0) <
+                  d.level.goals[ElementTile.salt]!;
+        }
+        expect((recovered, d.won), (true, true), reason: p.id);
+      }
+    },
+  );
+
+  test('every archive deal retries from its opening and reproduces its winning supply', () {
+    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .where((p) => p.scene.isArchive);
+    final silhouettes = <String>{};
+    for (final p in puzzles) {
+      final l = p.elements!;
+      final shape = l.opening
+          .map(
+            (t) => t == ElementTile.water
+                ? '.'
+                : t == ElementTile.stone
+                ? '#'
+                : 'x',
+          )
+          .join();
+      expect(silhouettes.add('${p.size.columns}:$shape'), isTrue, reason: p.id);
+      final loss = ElementDeal(p);
+      for (final step in archivistReplays[p.id]!['loss']!.split(';')) {
+        expect(loss.play(path(loss, step)), isTrue);
+      }
+      expect(loss.remaining, 0);
+      expect(loss.won, isFalse);
+      final fresh = ElementDeal(p), retry = ElementDeal(p);
+      for (final step in archivistReplays[p.id]!['clear']!.split(';')) {
+        final stroke = path(retry, step);
+        expect(retry.play(stroke, showSpread: true), isTrue);
+        expect(fresh.play(stroke), isTrue);
+        expect(retry.board, fresh.board, reason: p.id);
+        expect(retry.progress, fresh.progress);
+        expect(retry.arrivals, fresh.arrivals);
+        expect(retry.mercuryThreats, fresh.mercuryThreats);
+      }
+      expect(retry.won, isTrue);
+    }
+  });
+
+  test('each dealt trump can be used or saved in free play', () {
+    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .where((p) => p.scene.isArchive);
+    for (final p in puzzles) {
+      for (final (name, offered, kind) in [
+        ('Fool', p.elements!.foolArrival > 0, ElementMove.renew),
+        ('Magician', p.elements!.magicianArrival > 0, ElementMove.transmute),
+        ('Priestess', p.elements!.priestessArrival > 0, ElementMove.sweep),
+      ]) {
+        if (!offered) continue;
+        for (final fire in [true, false]) {
+          final d = ElementDeal(p);
+          var seen = false, used = false;
+          final key = fire ? 'with$name' : 'without$name';
+          for (final step in archivistReplays[p.id]![key]!.split(';')) {
+            final s = path(d, step);
+            if (d.lesson == null) {
+              seen |= d.board.any(
+                (t) => switch (kind) {
+                  ElementMove.sweep => t.priestess,
+                  ElementMove.renew => t == ElementTile.fool,
+                  _ => t == ElementTile.magician,
+                },
+              );
+              used |= d.inspect(s)!.kind == kind;
+            }
+            expect(d.play(s), isTrue);
+          }
+          expect(
+            (seen, used, d.won),
+            (true, fire, true),
+            reason: '${p.id} $key',
+          );
+        }
+      }
+    }
+  });
+
+  test('the teaching windows offer a choice of orientation and of fill', () {
+    final catalog = PuzzleCatalog.parse(jsonEncode(data));
+    ElementDeal open(String id) =>
+        ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
+    final now = open('066'), later = open('066');
+    expect(
+      now.inspect(path(now, 'C4'))!.firstImpact,
+      contains(now.size.parseCell('E4')),
+    );
+    expect(now.play(path(now, 'C4')), isTrue);
+    expect(now.progress[ElementTile.sulfur], greaterThan(0));
+    expect(later.play(path(later, 'A2 A3')), isTrue);
+    expect(
+      later.board[later.size.parseCell('C4')],
+      ElementTile.priestessColumn,
+    );
+    expect(
+      later.inspect(path(later, 'C4'))!.firstImpact,
+      contains(later.size.parseCell('C6')),
+    );
+    for (final (s, hit) in [('A4 B4 C4 D4', 'E5'), ('E1 D1 D2 D3 D4', 'F4')]) {
+      final d = open('071');
+      expect(
+        d.inspect(path(d, s))!.firstImpact,
+        contains(d.size.parseCell(hit)),
+      );
+      expect(d.play(path(d, s)), isTrue);
+    }
+  });
+}

@@ -53,7 +53,7 @@ void main() {
             final gain = d.gains(action);
             miss = d.options(traceDepth: 7).any((alt) => d.gains(alt) > gain);
           }
-          if (d.lesson == null) freeMoves++;
+          if (d.lesson == null || d.level.optionalGuide) freeMoves++;
           expect(d.play(path), isTrue, reason: '${p.id} ${entry.key} $text');
           expect(
             d.board.where((tile) => tile == ElementTile.blank).length,
@@ -996,13 +996,13 @@ void main() {
 
   test('openings and drops use fresh Salt and unlocked suited cards', () {
     for (final puzzle in catalog.puzzles) {
-      final d = ElementDeal(puzzle);
-      expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
-      expect(d.board.any((t) => t.numbered), d.level.maxRank > 0);
+      final opening = ElementDeal(puzzle);
+      expect(opening.board.where((t) => t.grain), everyElement(ElementTile.salt));
+      expect(opening.board.any((t) => t.numbered), opening.level.maxRank > 0);
       var droppedSalt = false, droppedCard = false;
       void checkDrop(List<ElementTile> board, Map<int, int> falls) {
         for (final entry in falls.entries) {
-          if (entry.value <= d.size.rowOf(entry.key)) continue;
+          if (entry.value <= puzzle.size.rowOf(entry.key)) continue;
           final tile = board[entry.key];
           if (tile.grain) {
             droppedSalt = true;
@@ -1010,24 +1010,28 @@ void main() {
           }
           if (tile.numbered) {
             droppedCard = true;
-            expect(tile.rank, inInclusiveRange(2, d.level.maxRank));
+            expect(tile.rank, inInclusiveRange(2, opening.level.maxRank));
             expect(tile.cardSuit?.pip, isTrue);
           }
         }
       }
 
-      for (final move in elementReplays[puzzle.id]!['clear']!.split(';')) {
-        final path = move.split(' ').map(d.size.parseCell).toList();
-        for (final stage in d.inspect(path)!.resolutions) {
-          if (stage.refillBefore case final refill?) {
-            checkDrop(refill.board, refill.falls);
+      final routes = elementReplays[puzzle.id]!;
+      for (final route in [routes['clear']!, routes['loss']!]) {
+        final deal = ElementDeal(puzzle);
+        for (final move in route.split(';')) {
+          final path = move.split(' ').map(puzzle.size.parseCell).toList();
+          for (final stage in deal.inspect(path)!.resolutions) {
+            if (stage.refillBefore case final refill?) {
+              checkDrop(refill.board, refill.falls);
+            }
           }
+          expect(deal.play(path), isTrue);
+          checkDrop(deal.board, deal.fallRows);
         }
-        expect(d.play(path), isTrue);
-        checkDrop(d.board, d.fallRows);
       }
-      expect(droppedSalt, d.level.saltEvery > 0, reason: puzzle.id);
-      expect(droppedCard, d.level.maxRank > 0, reason: puzzle.id);
+      expect(droppedSalt, opening.level.saltEvery > 0, reason: puzzle.id);
+      expect(droppedCard, opening.level.maxRank > 0, reason: puzzle.id);
     }
   });
 

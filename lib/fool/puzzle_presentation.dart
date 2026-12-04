@@ -12,6 +12,206 @@ import 'tableau_art.dart';
   AppLocalizations strings,
   PuzzleTextKey key,
 ) => switch (key) {
+  PuzzleTextKey.archive051 => (
+    title: strings.archive051Title,
+    objective: strings.archive051Objective,
+  ),
+  PuzzleTextKey.archive052 => (
+    title: strings.archive052Title,
+    objective: strings.archive052Objective,
+  ),
+  PuzzleTextKey.archive053 => (
+    title: strings.archive053Title,
+    objective: strings.archive053Objective,
+  ),
+  PuzzleTextKey.archive054 => (
+    title: strings.archive054Title,
+    objective: strings.archive054Objective,
+  ),
+  PuzzleTextKey.archive055 => (
+    title: strings.archive055Title,
+    objective: strings.archive055Objective,
+  ),
+  PuzzleTextKey.archive056 => (
+    title: strings.archive056Title,
+    objective: strings.archive056Objective,
+  ),
+  PuzzleTextKey.archive057 => (
+    title: strings.archive057Title,
+    objective: strings.archive057Objective,
+  ),
+  PuzzleTextKey.archive058 => (
+    title: strings.archive058Title,
+    objective: strings.archive058Objective,
+  ),
+  PuzzleTextKey.archive059 => (
+    title: strings.archive059Title,
+    objective: strings.archive059Objective,
+  ),
+  PuzzleTextKey.archive060 => (
+    title: strings.archive060Title,
+    objective: strings.archive060Objective,
+  ),
+  PuzzleTextKey.archive061 => (
+    title: strings.archive061Title,
+    objective: strings.archive061Objective,
+  ),
+  PuzzleTextKey.archive062 => (
+    title: strings.archive062Title,
+    objective: strings.archive062Objective,
+  ),
+  PuzzleTextKey.archive063 => (
+    title: strings.archive063Title,
+    objective: strings.archive063Objective,
+  ),
+  PuzzleTextKey.archive064 => (
+    title: strings.archive064Title,
+    objective: strings.archive064Objective,
+  ),
+  PuzzleTextKey.archive065 => (
+    title: strings.archive065Title,
+    objective: strings.archive065Objective,
+  ),
+  PuzzleTextKey.archive066 => (
+    title: strings.archive066Title,
+    objective: strings.archive066Objective,
+  ),
+  PuzzleTextKey.archive067 => (
+    title: strings.archive067Title,
+    objective: strings.archive067Objective,
+  ),
+  PuzzleTextKey.archive068 => (
+    title: strings.archive068Title,
+    objective: strings.archive068Objective,
+  ),
+  PuzzleTextKey.archive069 => (
+    title: strings.archive069Title,
+    objective: strings.archive069Objective,
+  ),
+  PuzzleTextKey.archive070 => (
+    title: strings.archive070Title,
+    objective: strings.archive070Objective,
+  ),
+  PuzzleTextKey.archive071 => (
+    title: strings.archive071Title,
+    objective: strings.archive071Objective,
+  ),
+  PuzzleTextKey.archive072 => (
+    title: strings.archive072Title,
+    objective: strings.archive072Objective,
+  ),
+  PuzzleTextKey.archive073 => (
+    title: strings.archive073Title,
+    objective: strings.archive073Objective,
+  ),
+  PuzzleTextKey.archive074 => (
+    title: strings.archive074Title,
+    objective: strings.archive074Objective,
+  ),
+  PuzzleTextKey.archive075 => (
+    title: strings.archive075Title,
+    objective: strings.archive075Objective,
+  ),
+  PuzzleTextKey.orchard076 => (
+    title: strings.orchard076Title,
+    objective: strings.orchard076Objective,
+  ),
+  PuzzleTextKey.orchard077 => (
+    title: strings.orchard077Title,
+    objective: strings.orchard077Objective,
+  ),
+  PuzzleTextKey.orchard078 => (
+    title: strings.orchard078Title,
+    objective: strings.orchard078Objective,
+  ),
+  PuzzleTextKey.orchard079 => (
+    title: strings.orchard079Title,
+    objective: strings.orchard079Objective,
+  ),
+  PuzzleTextKey.orchard080 => (
+    title: strings.orchard080Title,
+    objective: strings.orchard080Objective,
+  ),
+  PuzzleTextKey.orchard081 => (
+    title: strings.orchard081Title,
+    objective: strings.orchard081Objective,
+  ),
+  PuzzleTextKey.orchard082 => (
+    title: strings.orchard082Title,
+    objective: strings.orchard082Objective,
+  ),
+  PuzzleTextKey.orchard083 => (
+    title: strings.orchard083Title,
+    objective: strings.orchard083Objective,
+  ),
+  PuzzleTextKey.orchard084 => (
+    title: strings.orchard084Title,
+    objective: strings.orchard084Objective,
+  ),
+  PuzzleTextKey.orchard085 => (
+    title: strings.orchard085Title,
+    objective: strings.orchard085Objective,
+  ),
+  PuzzleTextKey.orchard086 => (
+    title: strings.orchard086Title,
+    objective: strings.orchard086Objective,
+  ),
+  PuzzleTextKey.orchard087 => (
+    title: strings.orchard087Title,
+    objective: strings.orchard087Objective,
+  ),
+  PuzzleTextKey.orchard088 => (
+    title: strings.orchard088Title,
+    objective: strings.orchard088Objective,
+  ),
+  PuzzleTextKey.orchard089 => (
+    title: strings.orchard089Title,
+    objective: strings.orchard089Objective,
+  ),
+  PuzzleTextKey.orchard090 => (
+    title: strings.orchard090Title,
+    objective: strings.orchard090Objective,
+  ),
+  PuzzleTextKey.orchard091 => (
+    title: strings.orchard091Title,
+    objective: strings.orchard091Objective,
+  ),
+  PuzzleTextKey.orchard092 => (
+    title: strings.orchard092Title,
+    objective: strings.orchard092Objective,
+  ),
+  PuzzleTextKey.orchard093 => (
+    title: strings.orchard093Title,
+    objective: strings.orchard093Objective,
+  ),
+  PuzzleTextKey.orchard094 => (
+    title: strings.orchard094Title,
+    objective: strings.orchard094Objective,
+  ),
+  PuzzleTextKey.orchard095 => (
+    title: strings.orchard095Title,
+    objective: strings.orchard095Objective,
+  ),
+  PuzzleTextKey.orchard096 => (
+    title: strings.orchard096Title,
+    objective: strings.orchard096Objective,
+  ),
+  PuzzleTextKey.orchard097 => (
+    title: strings.orchard097Title,
+    objective: strings.orchard097Objective,
+  ),
+  PuzzleTextKey.orchard098 => (
+    title: strings.orchard098Title,
+    objective: strings.orchard098Objective,
+  ),
+  PuzzleTextKey.orchard099 => (
+    title: strings.orchard099Title,
+    objective: strings.orchard099Objective,
+  ),
+  PuzzleTextKey.orchard100 => (
+    title: strings.orchard100Title,
+    objective: strings.orchard100Objective,
+  ),
   PuzzleTextKey.firstEmber => (
     title: strings.firstEmberTitle,
     objective: strings.firstEmberObjective,
@@ -316,6 +516,7 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       2 => 'two',
       3 => 'three',
       4 => 'four',
+      6 => 'six',
       _ => 'five',
     }, suitName(strings, suit));
 

@@ -14,6 +14,16 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 Earned trumps also enter the [Arcana reserve](mechanics.md#arcana-reserve) through cascades after its debut.
 
+## The Popess in the element campaign
+
+The archivist’s open book sweeps the indicated row or column. The player can collect a burning piece immediately or let the book turn toward another goal. [Timing and hit rules](mechanics.md#playable-city-archive)
+
+At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album. A second book enters that deal through the refill. Selected later deals list `priestessArrival` in the [catalog](../assets/puzzles/elements.json). The [saved routes](../test/archivist_replays.dart) exercise both using and saving a dealt book.
+
+## The Empress in the element campaign
+
+A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. Later supplies and the Arcana reserve can return the trump. [Grow and the press](mechanics.md#playable-orchard)
+
 ## Designing a power
 
 A power must pass all six tests.
@@ -31,17 +41,17 @@ The following table records the ranked campaign and later designs. The playable 
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 
-The Fool’s canes and the Magician’s use of the mark are adopted. The Lovers’ power is open. The other powers are **Proposed** and need approval before their debuts.
+The Fool’s canes and the Magician’s use of the mark are adopted. The Lover’s power is open. The other powers are **Proposed** and need approval before their debuts.
 
 | Trump | Earned | Power | The decision |
 |---|---:|---|---|
 | **0 · Fool** | 016 | Clearing the Fool replaces four board cells with canes. A cane swept into another cane triggers a perpendicular sweep. | Line up a cane sweep with a marker and cards of its suit. See [cane scoring](mechanics.md#the-fool-and-canes). |
 | **I · Magician** · Transmute | 025 | Its neighbours take the stroke's mark. | Fire with a suit to build a trace, or with a rank to build corners |
-| **II · High Priestess** · Turn the Page | 051 | Every card in its row turns to its partner suit: Wands with Swords, Cups with Coins. | Which row to turn, and before or after using it |
+| **II · Popess** · Turn the Page | 051 | Every card in its row turns to its partner suit: Wands with Swords, Cups with Coins. | Which row to turn, and before or after using it |
 | **III · Empress** · Grow | 071 | Every card with the stroke's mark rises one rank. | Choose the suit or rank to grow across the board |
 | **IV · Emperor** · Foundation | 091 | Cards in its row hold still for two strokes. Cards above rest on them. | Clear beneath a row without losing it |
-| **V · Hierophant** · Rite | 111 | Your next delivery repeats its target's power. | Save it for the target whose power matters most |
-| **VI · Lovers** | 131 | To be designed | |
+| **V · Pope** · Rite | 111 | Your next delivery repeats its target's power. | Save it for the target whose power matters most |
+| **VI · Lover** | 131 | To be designed | |
 | **VII · Chariot** · Charge | 151 | Clears the rest of its row. | Open a whole lane |
 | **VIII · Justice** · Equalize | 171 | Every card in its row takes the row's most common rank. Ties go to the lower rank. | Line up rank corners across a row |
 | **IX · Hermit** · Lantern | 191 | Your next card can jump any distance in a straight line. | Bring one lone card home from far away |
@@ -51,7 +61,7 @@ The Fool’s canes and the Magician’s use of the mark are adopted. The Lovers�
 | **XIII** · Reap | 271 | Every card of the lowest rank on the board clears. | Reap when the low cards are the ones in the way |
 | **XIV · Temperance** · Decant | 291 | For three strokes, a card drawn into a filled target fills the nearest unfinished one. | Use an easy target to feed a hard one |
 | **XV · Devil** · Bargain | 311 | Your next delivery fills double. Then the cards around the target become blank stones. | Take the pips and live with the stones |
-| **XVI · Tower** · Breach | 331 | Its column clears, with any stones, thorns or cracked walls. | Open one column and lose its cards |
+| **XVI · House of God** · Breach | 331 | Its column clears, with any stones, thorns or cracked walls. | Open one column and lose its cards |
 | **XVII · Star** · Guide | 351 | The next refill brings one card with the stroke's mark to every column that refills. | Choose the mark, then make the gaps |
 | **XVIII · Moon** · Reflect | 371 | Its row is mirrored left to right. Fixed objects stay. | Move a card across the board in one stroke |
 | **XIX · Sun** · Illuminate | 391 | Every unfinished target in its row and column fills one. | Drop it to the crossing of two targets |
@@ -94,4 +104,4 @@ A trump is a small framed card face with its numeral and one silhouette from its
 | Wheel turns clockwise | It turns counterclockwise |
 | Strength holds moving targets | Rouse steps them once now |
 | Star guides the next refill | Dam holds the next refill back one stroke |
-| Tower clears a column | Rebuild returns the last cleared column |
+| House of God clears a column | Rebuild returns the last cleared column |

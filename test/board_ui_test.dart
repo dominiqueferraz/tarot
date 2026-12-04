@@ -72,151 +72,145 @@ void main() {
     artwork = await Artwork.load();
   });
 
-  for (final edition in CardEdition.values) {
-    for (final locale in AppLocalizations.supportedLocales) {
-      testWidgets(
-        'element board composition in ${edition.name} / ${locale.languageCode}',
-        (tester) async {
-          _prepareView(tester);
-          final strings = lookupAppLocalizations(locale);
-          final errands = <String>{};
-          for (final puzzle in elements.puzzles) {
-            _resize(tester, _phone);
-            await tester.pumpWidget(
-              TarotSquaredApp(
-                key: ValueKey(puzzle.id),
-                catalog: elements,
-                artwork: artwork,
-                initialCardEdition: edition,
-                initialLanguage: locale.languageCode,
-                unlockedPuzzle: puzzle.id,
-              ),
-            );
-            await openPhase(tester, puzzle.id, strings: strings);
-            final objective = elementObjective(strings, puzzle);
-            expect(
-              errands.add(objective),
-              isTrue,
-              reason: 'Each stop has its own errand: ${puzzle.id}',
-            );
-            expect(find.text(objective), findsOneWidget);
-            final deal = ElementDeal(puzzle);
-            for (final viewport in [_phone, _compact, _largeText, _tablet]) {
-              _resize(tester, viewport);
-              await tester.pumpAndSettle();
-              BoardUiHarness.verifyElements(
-                tester,
-                deal,
-                label:
-                    '${edition.name} ${locale.languageCode} ${puzzle.id} ${viewport.name}',
-              );
-            }
-          }
-        },
-      );
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('element board composition / ${locale.languageCode}', (
+      tester,
+    ) async {
+      _prepareView(tester);
+      final strings = lookupAppLocalizations(locale);
+      final errands = <String>{};
+      for (final puzzle in elements.puzzles) {
+        _resize(tester, _phone);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            key: ValueKey(puzzle.id),
+            catalog: elements,
+            artwork: artwork,
+            initialCardEdition: CardEdition.scenic,
+            initialLanguage: locale.languageCode,
+            unlockedPuzzle: puzzle.id,
+          ),
+        );
+        await openPhase(tester, puzzle.id, strings: strings);
+        final objective = elementObjective(strings, puzzle);
+        expect(
+          errands.add(objective),
+          isTrue,
+          reason: 'Each stop has its own errand: ${puzzle.id}',
+        );
+        expect(find.text(objective), findsOneWidget);
+        final deal = ElementDeal(puzzle);
+        for (final viewport in [_phone, _compact, _largeText, _tablet]) {
+          _resize(tester, viewport);
+          await tester.pumpAndSettle();
+          BoardUiHarness.verifyElements(
+            tester,
+            deal,
+            label:
+                'scenic ${locale.languageCode} ${puzzle.id} ${viewport.name}',
+          );
+        }
+      }
+    });
 
-      testWidgets(
-        'suit requests switch and keep the final suit in ${edition.name} / ${locale.languageCode}',
-        (tester) async {
-          _prepareView(tester);
-          _resize(tester, _phone);
-          final puzzle = rankedCatalog.puzzles.firstWhere(
-            (puzzle) => puzzle.id == '006',
-          );
-          final strings = lookupAppLocalizations(locale);
-          final target = puzzle.targets[puzzle.size.parseCell('C4')]!;
-          await tester.pumpWidget(
-            TarotSquaredApp(
-              catalog: rankedCatalog,
-              artwork: artwork,
-              initialCardEdition: edition,
-              initialLanguage: locale.languageCode,
-              unlockedPuzzle: puzzle.id,
-            ),
-          );
-          await openPhase(tester, puzzle.id, strings: strings);
-          final icon = find.byKey(const Key('target-suit-C4'));
-          void expectSuit(Suit suit, int progress) {
-            final painter =
-                tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
-            expect(painter.suit, suit);
-            expect(painter.rank, 1);
-            expect(
-              find.bySemanticsLabel(
+    testWidgets(
+      'suit requests switch and keep the final suit / ${locale.languageCode}',
+      (tester) async {
+        _prepareView(tester);
+        _resize(tester, _phone);
+        final puzzle = rankedCatalog.puzzles.firstWhere(
+          (puzzle) => puzzle.id == '006',
+        );
+        final strings = lookupAppLocalizations(locale);
+        final target = puzzle.targets[puzzle.size.parseCell('C4')]!;
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: rankedCatalog,
+            artwork: artwork,
+            initialCardEdition: CardEdition.scenic,
+            initialLanguage: locale.languageCode,
+            unlockedPuzzle: puzzle.id,
+          ),
+        );
+        await openPhase(tester, puzzle.id, strings: strings);
+        final icon = find.byKey(const Key('target-suit-C4'));
+        void expectSuit(Suit suit, int progress) {
+          final painter =
+              tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
+          expect(painter.suit, suit);
+          expect(painter.rank, 1);
+          expect(
+            find.bySemanticsLabel(
+              strings.labelWithDetail(
+                'C4',
                 strings.labelWithDetail(
-                  'C4',
+                  targetName(strings, target.label),
                   strings.labelWithDetail(
-                    targetName(strings, target.label),
-                    strings.labelWithDetail(
-                      suitName(strings, suit),
-                      strings.targetProgress(progress, target.quota),
-                    ),
+                    suitName(strings, suit),
+                    strings.targetProgress(progress, target.quota),
                   ),
                 ),
               ),
-              findsOneWidget,
-            );
-          }
+            ),
+            findsOneWidget,
+          );
+        }
 
-          expectSuit(Suit.coin, 0);
-          final route = marksReplays[puzzle.id]!.clear.split('/');
-          await dragStroke(tester, route[0], size: puzzle.size);
-          expectSuit(Suit.cup, 1);
-          expect(find.byKey(const Key('puzzle-suit-cup')), findsOneWidget);
-          await dragStroke(tester, route[1], size: puzzle.size);
-          expectSuit(Suit.coin, 2);
-          for (final step in route.skip(2)) {
-            await dragStroke(tester, step, size: puzzle.size);
-          }
-          expect(find.bySemanticsLabel(strings.starRating(3)), findsOneWidget);
-          expect(icon, findsNothing);
-          expect(find.byKey(const Key('puzzle-suit-coin')), findsOneWidget);
-          expect(find.byKey(const Key('puzzle-suit-cup')), findsNothing);
-        },
-      );
+        expectSuit(Suit.coin, 0);
+        final route = marksReplays[puzzle.id]!.clear.split('/');
+        await dragStroke(tester, route[0], size: puzzle.size);
+        expectSuit(Suit.cup, 1);
+        expect(find.byKey(const Key('puzzle-suit-cup')), findsOneWidget);
+        await dragStroke(tester, route[1], size: puzzle.size);
+        expectSuit(Suit.coin, 2);
+        for (final step in route.skip(2)) {
+          await dragStroke(tester, step, size: puzzle.size);
+        }
+        expect(find.bySemanticsLabel(strings.starRating(3)), findsOneWidget);
+        expect(icon, findsNothing);
+        expect(find.byKey(const Key('puzzle-suit-coin')), findsOneWidget);
+        expect(find.byKey(const Key('puzzle-suit-cup')), findsNothing);
+      },
+    );
 
-      testWidgets(
-        'board UI contract for ${edition.name} / ${locale.languageCode}',
-        (tester) async {
-          _prepareView(tester);
-          final strings = lookupAppLocalizations(locale);
-          final painted = <(Suit, int)>{};
-          for (final puzzle in catalog.puzzles) {
-            _resize(tester, _phone);
-            await tester.pumpWidget(
-              TarotSquaredApp(
-                key: ValueKey(puzzle.id),
-                catalog: catalog,
-                artwork: artwork,
-                initialCardEdition: edition,
-                initialLanguage: locale.languageCode,
-                unlockedPuzzle: puzzle.id,
-              ),
+    testWidgets('board UI contract for ${locale.languageCode}', (tester) async {
+      _prepareView(tester);
+      final strings = lookupAppLocalizations(locale);
+      final painted = <(Suit, int)>{};
+      for (final puzzle in catalog.puzzles) {
+        _resize(tester, _phone);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            key: ValueKey(puzzle.id),
+            catalog: catalog,
+            artwork: artwork,
+            initialCardEdition: CardEdition.scenic,
+            initialLanguage: locale.languageCode,
+            unlockedPuzzle: puzzle.id,
+          ),
+        );
+        await openPhase(tester, puzzle.id, strings: strings);
+        final deal = PuzzleDeal(puzzle);
+        for (final viewport in [_phone, _compact, _largeText, _tablet]) {
+          _resize(tester, viewport);
+          await tester.pumpAndSettle();
+          BoardUiHarness(
+            tester,
+            deal,
+            'scenic ${locale.languageCode} ${puzzle.id} ${viewport.name}',
+          ).verify();
+        }
+        for (final entry in puzzle.targets.entries) {
+          final target = entry.value;
+          if (painted.add((target.suit, target.rank))) {
+            final marker = find.byKey(
+              Key('target-suit-${puzzle.size.cellLabel(entry.key)}'),
             );
-            await openPhase(tester, puzzle.id, strings: strings);
-            final deal = PuzzleDeal(puzzle);
-            for (final viewport in [_phone, _compact, _largeText, _tablet]) {
-              _resize(tester, viewport);
-              await tester.pumpAndSettle();
-              BoardUiHarness(
-                tester,
-                deal,
-                '${edition.name} ${locale.languageCode} ${puzzle.id} ${viewport.name}',
-              ).verify();
-            }
-            for (final entry in puzzle.targets.entries) {
-              final target = entry.value;
-              if (painted.add((target.suit, target.rank))) {
-                final marker = find.byKey(
-                  Key('target-suit-${puzzle.size.cellLabel(entry.key)}'),
-                );
-                await _expectPaintedSuit(tester, marker);
-              }
-            }
+            await _expectPaintedSuit(tester, marker);
           }
-        },
-      );
-    }
+        }
+      }
+    });
   }
 
   testWidgets('a moving marker keeps its suit and counter in its new cell', (

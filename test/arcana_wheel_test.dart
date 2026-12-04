@@ -1,0 +1,357 @@
+import 'dart:ui' show SemanticsAction;
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/main.dart';
+
+import 'app_test.dart' show openPhase;
+
+Future<void> checkEarnedWheel(
+  WidgetTester tester,
+  CardEdition edition, {
+  required Artwork art,
+  required PuzzleCatalog catalog,
+  Future<void> Function(String position)? capture,
+}) async {
+  final s = lookupAppLocalizations(const Locale('en'));
+  final reserve = ArcanaReserve(saved: ['0', '1', '0', '2', '3']);
+  final app = TarotSquaredApp(
+    catalog: catalog,
+    artwork: art,
+    initialLanguage: 'en',
+    initialCardEdition: edition,
+    unlockedPuzzle: '093',
+    reserve: reserve,
+  );
+  await tester.pumpWidget(
+    capture == null
+        ? app
+        : RepaintBoundary(
+            key: const Key('campaign-replay-surface'),
+            child: app,
+          ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, '093');
+  final board = tester.getRect(find.byKey(const Key('element-board')));
+  final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
+  final pitch = board.width / puzzle.size.columns;
+  final opening = puzzle.elements!.opening;
+  Offset center(int cell) =>
+      board.topLeft +
+      Offset(
+        (puzzle.size.columnOf(cell) + .5) * pitch,
+        (puzzle.size.rowOf(cell) + .5) * pitch,
+      );
+  Finder option(DisplayCard card) =>
+      find.byKey(ValueKey('arcana-choice-${card.name}'));
+  final legal = [
+    for (var i = 0; i < opening.length; i++)
+      if (opening[i].pip && !puzzle.elements!.roots.contains(i)) i,
+  ];
+  final destinations = <int>{
+    for (final corner in [
+      board.topLeft,
+      board.topRight,
+      board.bottomLeft,
+      board.bottomRight,
+      board.center,
+    ])
+      legal.reduce(
+        (a, b) => (center(a) - corner).distance < (center(b) - corner).distance
+            ? a
+            : b,
+      ),
+  };
+  final outside = opening.indexWhere((t) => !t.pip);
+  final rejected = await tester.startGesture(center(outside));
+  await tester.pump(const Duration(milliseconds: 650));
+  expect(find.byType(ArcanaWheel), findsNothing);
+  await rejected.cancel();
+  await tester.pumpAndSettle();
+  final moving = await tester.startGesture(center(destinations.first));
+  await moving.moveBy(Offset(0, pitch));
+  await tester.pump(const Duration(milliseconds: 650));
+  expect(find.byType(ArcanaWheel), findsNothing);
+  await moving.cancel();
+  await tester.pumpAndSettle();
+  final interrupted = await tester.startGesture(center(destinations.first));
+  await tester.pump(const Duration(milliseconds: 650));
+  await tester.pumpAndSettle();
+  await interrupted.moveTo(tester.getCenter(option(DisplayCard.empress)));
+  await interrupted.cancel();
+  await tester.pumpAndSettle();
+  expect(find.byType(ArcanaWheel), findsNothing);
+  expect(reserve.count(ElementTile.empress), 3);
+  for (final cell in destinations) {
+    final held = await tester.startGesture(center(cell));
+    await tester.pump(const Duration(milliseconds: 650));
+    await tester.pumpAndSettle();
+    expect(find.byType(ArcanaWheel), findsOneWidget);
+    expect(find.byType(Dialog), findsNothing);
+    expect(
+      (tester.getCenter(find.byKey(const Key('arcana-wheel-origin'))) -
+              center(cell))
+          .distance,
+      lessThan(.01),
+    );
+    expect(find.byIcon(Icons.lock_outline), findsNWidgets(18));
+    for (final card in DisplayCard.values) {
+      final rect = tester.getRect(option(card));
+      expect(
+        (Offset.zero &
+                (tester.view.physicalSize / tester.view.devicePixelRatio))
+            .contains(rect.center),
+        isTrue,
+      );
+    }
+    await held.moveTo(tester.getCenter(option(DisplayCard.magician)));
+    await tester.pump();
+    expect(find.text(s.magicianCard), findsOneWidget);
+    expect(find.text(DisplayCard.magician.numeral), findsOneWidget);
+    final count = find.byKey(const Key('arcana-reserve-count'));
+    expect(
+      find.descendant(of: count, matching: find.text('0')),
+      findsOneWidget,
+    );
+    expect(
+      tester.getCenter(count).dx,
+      greaterThan(tester.getCenter(find.text(s.magicianCard)).dx),
+    );
+    expect(
+      tester.getTopLeft(find.text(s.inReserve)).dy,
+      greaterThanOrEqualTo(tester.getBottomLeft(count).dy),
+    );
+    expect(find.text(s.reserveMagicianPower), findsOneWidget);
+    if (cell == destinations.last) await capture?.call('centre');
+    final cancelAt = [
+      center(cell),
+      tester.getCenter(option(DisplayCard.emperor)),
+      tester.getCenter(option(DisplayCard.magician)),
+    ][destinations.toList().indexOf(cell) % 3];
+    await held.moveTo(cancelAt);
+    await held.up();
+    await tester.pumpAndSettle();
+    expect(find.byType(ArcanaWheel), findsNothing);
+    expect(reserve.count(ElementTile.empress), 3);
+  }
+  final dest = destinations.first;
+  final held = await tester.startGesture(center(dest));
+  await tester.pump(const Duration(milliseconds: 650));
+  await tester.pumpAndSettle();
+  for (final (card, power) in [
+    (DisplayCard.fool, s.reserveFoolPower),
+    (DisplayCard.highPriestess, s.reservePriestessPower),
+    (DisplayCard.empress, s.reserveEmpressPower),
+  ]) {
+    await held.moveTo(tester.getCenter(option(card)));
+    await tester.pump();
+    expect(find.text(power), findsOneWidget);
+  }
+  await capture?.call('edge');
+  await held.up();
+  await tester.pumpAndSettle();
+  expect(find.byType(ArcanaWheel), findsNothing);
+  expect(reserve.count(ElementTile.empress), 2);
+  expect(find.text(s.reservePlace), findsNothing);
+  expect(
+    find.bySemanticsLabel(
+      s.labelWithDetail(puzzle.size.cellLabel(dest), s.empressCard),
+    ),
+    findsOneWidget,
+  );
+  expect(tester.getRect(find.byKey(const Key('element-board'))), board);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  late Artwork art;
+  late PuzzleCatalog catalog;
+  setUpAll(() async {
+    art = await Artwork.load();
+    catalog = PuzzleCatalog.parse(
+      await rootBundle.loadString(PuzzleCatalog.assetPath),
+    );
+  });
+  testWidgets('earned Arcana selection and placement', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(393, 852);
+    addTearDown(tester.view.reset);
+    await checkEarnedWheel(
+      tester,
+      CardEdition.scenic,
+      art: art,
+      catalog: catalog,
+    );
+  });
+
+  for (final locale in AppLocalizations.supportedLocales) {
+    testWidgets('locked and empty reserve symbols in ${locale.languageCode}', (
+      tester,
+    ) async {
+      final s = lookupAppLocalizations(locale);
+      final stock = <DisplayCard, int>{};
+      Future<void> open() async {
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: locale,
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ArcanaWheel(
+              anchor: const Rect.fromLTWH(30, 70, 36, 36),
+              stock: stock,
+              canPlace: false,
+              onChoose: (_) => fail('Unexpected placement'),
+              onCancel: () {},
+              powerFor: (card) {
+                expect(stock.containsKey(card), isTrue);
+                return card.name;
+              },
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+      }
+
+      await open();
+      expect(find.text(s.reserveAllLocked), findsOneWidget);
+      for (final card in DisplayCard.values) {
+        final node = tester.getSemantics(
+          find.bySemanticsLabel(
+            s.labelWithDetail(card.title(s) ?? card.numeral, s.lockedPhase),
+          ),
+        );
+        expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isFalse);
+      }
+      stock.addAll({DisplayCard.fool: 1, DisplayCard.magician: 0});
+      await open();
+      final empty = find.byKey(const Key('arcana-choice-magician'));
+      final held = await tester.startGesture(tester.getCenter(empty));
+      await tester.pump();
+      expect(find.text('magician').hitTestable(), findsOneWidget);
+      await held.cancel();
+      await tester.tap(find.byKey(const Key('arcana-choice-fool')));
+      await tester.pumpAndSettle();
+      expect(find.byType(ArcanaWheel), findsOneWidget);
+      expect(find.text('fool').hitTestable(), findsOneWidget);
+    });
+  }
+
+  test('every Arcana can be reached from each board position', () {
+    for (final size in [
+      const Size(320, 568),
+      const Size(393, 852),
+      const Size(700, 320),
+      const Size(820, 1180),
+    ]) {
+      final bounds = (Offset.zero & size).deflate(6);
+      for (final side in [32.0, 48.0, 64.0]) {
+        for (var x = side / 2; x < size.width; x += side) {
+          for (var y = side / 2; y < size.height; y += side) {
+            final anchor = Rect.fromCenter(
+              center: Offset(x, y),
+              width: side,
+              height: side,
+            );
+            final layout = ArcanaWheelLayout(bounds, anchor);
+            expect(layout.target, greaterThanOrEqualTo(44));
+            expect(layout.caption.width, greaterThan(70));
+            expect(layout.caption.height, greaterThan(24));
+            expect(layout.caption.overlaps(anchor), isFalse);
+            final wheelWithGap = Rect.fromCircle(
+              center: layout.center,
+              radius: layout.diameter / 2 + ArcanaWheelLayout.panelGap,
+            );
+            expect(layout.caption.overlaps(wheelWithGap), isFalse);
+            expect(layout.hit(anchor.center), isNull);
+            for (final entry in layout.centers.entries) {
+              expect(
+                layout.hit(entry.value),
+                entry.key,
+                reason: '$size $anchor',
+              );
+              expect(
+                bounds
+                    .inflate(.001)
+                    .contains(
+                      entry.value +
+                          Offset(layout.target / 2, layout.target / 2),
+                    ),
+                isTrue,
+              );
+              expect(
+                bounds
+                    .inflate(.001)
+                    .contains(
+                      entry.value -
+                          Offset(layout.target / 2, layout.target / 2),
+                    ),
+                isTrue,
+              );
+            }
+          }
+        }
+      }
+    }
+  });
+  testWidgets(
+    'all 22 Arcana have separate reachable symbols at compact width',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 640);
+      addTearDown(tester.view.reset);
+      final stock = {for (final card in DisplayCard.values) card: 1};
+      DisplayCard? picked;
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            ...GlobalMaterialLocalizations.delegates,
+          ],
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ArcanaWheel(
+            anchor: const Rect.fromLTWH(140, 300, 40, 40),
+            stock: stock,
+            canPlace: true,
+            powerFor: (c) => c.name,
+            onCancel: () {},
+            onChoose: (card) => picked = card,
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final centers = <Offset>[];
+      for (final card in DisplayCard.values) {
+        final button = find.byKey(ValueKey('arcana-choice-${card.name}'));
+        expect(button.hitTestable(), findsOneWidget);
+        expect(tester.getSize(button), const Size.square(48));
+        final center = tester.getCenter(button);
+        expect(
+          centers.every((other) => (center - other).distance >= 48),
+          isTrue,
+          reason: card.name,
+        );
+        centers.add(center);
+        expect(
+          find.descendant(of: button, matching: find.byType(ArcanaSymbol)),
+          findsOneWidget,
+        );
+      }
+      await tester.tap(find.byKey(const Key('arcana-choice-world')));
+      await tester.pumpAndSettle();
+      expect(picked, DisplayCard.world);
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

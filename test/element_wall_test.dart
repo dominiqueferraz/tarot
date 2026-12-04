@@ -169,12 +169,11 @@ void main() {
     expect(deal.play(route), isTrue);
   }
 
-  for (final edition in CardEdition.values) {
+  for (final fast in [false, true]) {
     testWidgets(
-      'walls split, crumble and refill as the count drops in ${edition.name}',
+      'walls split, crumble and refill as the count drops (fast mode: $fast)',
       (tester) async {
-        final fast = edition == CardEdition.minimal;
-        final deal = await open(tester, '031', edition, fast: fast);
+        final deal = await open(tester, '031', CardEdition.scenic, fast: fast);
         final face = tester.getRect(wall('C3'));
         expect(face.left, closeTo(tester.getRect(wall('B3')).right, .001));
         final step =
@@ -240,7 +239,7 @@ void main() {
         BoardUiHarness.verifyElements(
           tester,
           deal,
-          label: '031 ${edition.name} walls cleared',
+          label: '031 walls cleared (fast mode: $fast)',
         );
       },
     );

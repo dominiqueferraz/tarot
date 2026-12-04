@@ -21,7 +21,7 @@ The default catalog opens with four one-pip suits. Players trace matching pips t
 | Salt | The first alchemical element. Fresh Salt crystallises as moves pass. Its stage determines how many hits it takes to clear. |
 | The Fool | Tap the cap to spend the Fool and shuffle every movable piece after the ordinary ageing and refill. The shuffle samples random arrangements and favours legal square and diamond outlines, rectangles, straight lines and turning traces. Water and standing walls keep their positions. [New Beginnings and supply](trumps.md#the-fool-in-the-redesign) |
 
-**Move limits and stars.** Each paid stroke uses one move. The opening ten deals allow room to practise and recover. Later deals follow the [campaign clear-rate targets](product-requirements.md#challenge-hints-and-fairness). In the element campaign, mandatory lesson moves advance the board, score objectives and spend turns. Count only moves the player chooses when awarding stars. A clear at or under par by that count earns three stars. A clear within half the remaining distance from par to the move limit, rounded up, earns two. Any other clear earns one. Keep the best rating on replay.
+**Move limits and stars.** Each paid stroke uses one move. The opening ten deals allow room to practise and recover. Later deals follow the [campaign clear-rate targets](product-requirements.md#challenge-hints-and-fairness). In the element campaign, mandatory lesson moves advance the board, score objectives and spend turns. Count only moves the player chooses when awarding stars. An optional opening counts even when the player follows the suggestion. A clear at or under par by that count earns three stars. A clear within half the remaining distance from par to the move limit, rounded up, earns two. Any other clear earns one. Keep the best rating on replay.
 
 **Campaign goals.** Levels 001–015 ask for Aces of the marked suits. Each pip cleared advances its suit by one, including pips caught in an area effect. From Salt’s introduction at 016, every board asks for Salt and at least one unlocked numbered rank. From Sulfur’s introduction at 025, every board asks for both elements and a numbered rank. Some boards also require stones. Aces still trace, form shapes and fill blanks throughout the campaign.
 
@@ -33,7 +33,7 @@ The default catalog opens with four one-pip suits. Players trace matching pips t
 
 **Supply and turn order.** Resolve the stroke and its card chain, credit the marked goals, then age surviving unhit Salt. Settle columns past water and refill from the level's fixed seed. A numbered card forms at the trace endpoint, then falls with its column into spaces opened below it. Openings and refills allow one blank per fourteen playable cells, rounded up, to a maximum of four. From 005, at most one blank is dealt in each eleven draws. From 005, draw 17 of each 23 draws offers a numbered card of an unlocked rank and suit. A scheduled Fool takes priority, followed by Salt in its lanes. Every grain in the opening or refill starts fresh. Surviving unhit grains age once per player move, including a move with several refills. Salt levels feed their inner columns in short groups, with pips in the adjoining columns to build corners. When two successive clears use the same square, the refill breaks a third immediate repeat if a fresh corner permits it. Retry restores the entire opening and supply.
 
-**Proposed later numbered areas.** Five circles the origin and Six extends the Three. A footprint to try for Six is two cells along each diagonal. The ring for Five and the footprints for Seven and Ten are open. The Two through Four clear pips and hit Salt within their footprints.
+The archive introduces the Five’s ring and the orchard introduces the Six’s longer diagonals. The footprints for Seven and Ten are open.
 
 Eight reaches the first three cells in each of the four orthogonal directions. Nine reaches the first three cells along each of the four diagonals.
 
@@ -53,7 +53,37 @@ The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign) drops four 
 
 The reserve opens at 041 and stays available on later deals and replays. Each committed stroke with at least two successive resolution waves gets one reward roll. Count a hit for each targeted cell in each wave, including another hit on the same cell after a refill. Two waves add 20 percentage points to the saved chance. At least three waves or twelve hits add 35. At least four waves or twenty-four hits add 50. Use the highest applicable tier. Roll after adding the gain. A full gauge guarantees one card. On a win, reset the gauge. When the player owns the current level’s chapter trump and at least one other trump, award the chapter trump half the time. Divide the other half equally among the other owned trumps. If the chapter trump is still locked, draw uniformly from the owned trumps. A sole owned trump receives every award. Replays use the chapter of the level being replayed. A miss retains the increased chance. The reward roll uses randomness independent of the board supply.
 
-The card-shaped gauge fills with ochre ink. It shows no numbers. Store the chance and card counts together after each roll or placement. Both survive leaving, losing, retrying and restarting the app. Reset Levels clears both. Select a reserve card during free play and tap any highlighted ordinary suit pip to replace it, including on the deal that awarded it. Placement spends one copy and leaves the move count, goals, ageing and refill untouched. The placed card fires by its usual tap. Authored routes and difficulty are calibrated with an empty reserve.
+The card-shaped gauge fills with ochre ink. It shows no numbers. Store the chance and card counts together after each roll or placement. Both survive leaving, losing, retrying and restarting the app. Reset Levels clears both. During free play, hold an ordinary replaceable suit pip to open the Arcana wheel at that cell. The board fades around the original pip. Near an edge the wheel shifts inward and the pip stays marked. All 22 symbols have fixed positions in Marseille order across two rings. Locks mark unearned Arcana. Earned symbols show their stock, including zero. Slide to an earned symbol to read its power, then lift on a stocked symbol to replace the original pip. Lifting on the pip, a lock, an empty stock or between symbols cancels the placement. The symbols above the illustration also open the wheel for inspection or tap-by-tap selection followed by tapping a highlighted pip. Placement spends one copy and leaves the move count, goals, ageing and refill untouched. The placed card fires by its usual tap. Authored routes and difficulty are calibrated with an empty reserve.
+
+## Playable City Archive
+
+**Paid move.** Resolve the stroke and each armed card with its own fall and refill. On archive boards the Fool also shuffles before the spread. Read the settled board once for Mercury. Apply the combined changes, then age surviving Salt and Sulfur and turn each surviving book once. Refill the holes left by flames. Pieces dealt during this move begin ageing or turning on the next one. A damaged grain keeps its breaking stage. Each collected piece and each fired rank advances its ordinary goal once.
+
+**Mercury.** A bead has one state. Trace two or more orthogonally adjoining beads, hit them with a numbered card or sweep them with the book to collect them. A bead cannot join a mixed trace, inherit a wildcard or anchor an outline. At each spread, every bead selects its first ordinary suit pip to the left, right, above or below, in that order. A chevron points into that pip from the bead’s side. Moving a pip or bead can change the selection before the spread.
+
+Inspect all four sides of every bead in the same snapshot. Any Salt contact converts every grain, including damaged and fully crystallised Salt. When that spread also contacts burning Sulfur, consume every contacted flame and convert the ordinary pips in the eight cells around each. Union the selected cells first. Newly converted beads wait until the following paid move. Conversion and burning earn zero collection credit. Salt and Sulfur keep arriving from the authored supply.
+
+**Ice.** The pip under an ice cover shows its suit. Enter it as the last step of a matching open suit trace. A numbered footprint or the book’s line can also break the cover. The breaking hit leaves the pip alive, ready for another stroke or a later hit in the chain. An iced pip cannot start a trace, form an outline corner, fill a blank, or be contaminated.
+
+**Five.** Five matching pips entering a blank form a suited Five under the usual filling rules. A Five hits all eight neighbours. The Four still reaches two cells along each orthogonal axis. Each hit arms numbered cards for the normal settle-and-fire sequence.
+
+**Cracked blank.** Accept the same suits and ranks as an ordinary blank. Consume the traced pips and fire the newly formed card from the blank’s original cell in the first wave. Then settle. Any other armed cards fire from their landing cells. Count the new card once toward its rank objective.
+
+**Book.** The open pages indicate the live axis. Press to preview the full line, then release to spend the Popess. A horizontal book sweeps its row and a vertical book sweeps its column. Water stays fixed, a wall takes one hit and an ice cover absorbs the breaking hit. Arm numbered cards before the fall. After another paid action, each surviving book turns a quarter turn, including a reserve book on an earlier replay. [Award and supply](trumps.md#the-popess-in-the-element-campaign)
+
+## Playable orchard
+
+The orchard uses the archive’s settled-board turn order. Fresh arrivals first age on a later paid move. Conversions and promotions earn no collection or rank credit.
+
+**Copper.** An ore chunk melts after one surviving paid move, becomes an ingot on the second and an ordinary Coin pip on the third. Collect any Copper stage with an orthogonally connected Copper trace, an enclosing shape, a numbered hit or a book sweep. Each collected piece advances its Copper goal once. A third-turn Coin can complete a Coin shape or fill a blank. The next Mercury spread can threaten it like any other ordinary pip.
+
+**Root-bound pip.** Roots keep a pip at its board coordinate through falls. It still matches its suit, anchors an outline and clears under an ordinary hit. The root also holds the pip through a shuffle and keeps it out of Mercury spread, Grow, Magician transformation and reserve placement. Clearing the root-bound pip frees its cell.
+
+**Six.** Trace six matching pips into a blank to make a Six. It reaches one and two cells along all four diagonals. Hit numbered cards join the existing chain and fire from their landing cells.
+
+**Grow.** Hold the Empress to preview the eligible pips and numbered cards immediately above, below, left and right of her. Release to spend her and raise each eligible neighbour one rank, up to Six. Promoted pips become suited Twos. Promoted cards retain their suits and fire later by the usual rules. A filled press can grow in place. A tap without an eligible neighbour spends nothing.
+
+**Press blank.** A pair of clamps marks a fixed blank. It accepts the same matching fills as an ordinary blank. The resulting card stays clamped at the same coordinate through falls and can wait, be tapped or be armed by another hit. It fires once from the press, freeing that cell. A cracked blank still fires immediately.
 
 ## The core in one page
 
@@ -257,7 +287,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The element catalog contains the Fool prologue and the [Magician playtest](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
+The element catalog contains the Fool, Magician, Popess and Empress chapters in the [playable catalog](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
 
 | Rule | Playtest build | Shipped campaign |
 |---|---|---|

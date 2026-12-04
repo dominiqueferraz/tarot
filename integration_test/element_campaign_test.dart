@@ -74,18 +74,16 @@ void main() {
     debugPrint('Board screenshot ${output.path}');
   }
 
-  for (final edition in CardEdition.values) {
-    testWidgets(
-      'earn and place a reserve card in ${edition.name}',
-      (tester) => checkArcanaReserve(
-        tester,
-        edition: edition,
-        captureState: capture
-            ? (state) => captureOpening('${edition.name}-reserve-$state', gestureFrame: tester)
-            : null,
-      ),
-    );
-  }
+  testWidgets(
+    'earn and place a reserve card',
+    (tester) => checkArcanaReserve(
+      tester,
+      captureState: capture
+          ? (state) =>
+                captureOpening('scenic-reserve-$state', gestureFrame: tester)
+          : null,
+    ),
+  );
   testWidgets(
     'card taps tolerate drift and drags cannot fire on return',
     checkCardTaps,
@@ -213,10 +211,13 @@ void main() {
       }
       if (id == '025') BoardUiHarness.verifySulfurGuide(tester, deal);
       if (id == '046') {
-        final wildcardTrace = deal.options(traceDepth: 2).firstWhere(
-          (move) => move.kind == ElementMove.trace &&
-              deal.board[move.path.last] == ElementTile.wild,
-        );
+        final wildcardTrace = deal
+            .options(traceDepth: 2)
+            .firstWhere(
+              (move) =>
+                  move.kind == ElementMove.trace &&
+                  deal.board[move.path.last] == ElementTile.wild,
+            );
         await trace(wildcardTrace.path);
         expect(usedWildcard, true);
       }
@@ -249,28 +250,26 @@ void main() {
       }
     });
   }
-  for (final edition in CardEdition.values) {
-    testWidgets(
-      'plays the Fool and Magician paths in ${edition.name}',
-      (tester) => replayElementChapter(
-        tester,
-        edition,
-        captureOpening: capture
-            ? (name) => captureOpening(
-                name,
-                gestureFrame:
-                    name.endsWith('-complete') ||
-                        name.endsWith('-diamond-guide') ||
-                        name.endsWith('-card') ||
-                        name.endsWith('-evaporating') ||
-                        name.endsWith('-falling') ||
-                        name.endsWith('-after-trace') ||
-                        name.endsWith('-rectangle')
-                    ? tester
-                    : null,
-              )
-            : null,
-      ),
-    );
-  }
+  testWidgets(
+    'plays the Fool and Magician paths',
+    (tester) => replayElementChapter(
+      tester,
+      endAt: '050',
+      captureOpening: capture
+          ? (name) => captureOpening(
+              name,
+              gestureFrame:
+                  name.endsWith('-complete') ||
+                      name.endsWith('-diamond-guide') ||
+                      name.endsWith('-card') ||
+                      name.endsWith('-evaporating') ||
+                      name.endsWith('-falling') ||
+                      name.endsWith('-after-trace') ||
+                      name.endsWith('-rectangle')
+                  ? tester
+                  : null,
+            )
+          : null,
+    ),
+  );
 }

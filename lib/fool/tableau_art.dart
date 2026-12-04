@@ -669,6 +669,14 @@ void _paintPips(
       Offset(-spread, spread),
       Offset(spread, spread),
     ],
+    6 => const [
+      Offset(-spread, -fiveSpread),
+      Offset(spread, -fiveSpread),
+      Offset(-spread, 0),
+      Offset(spread, 0),
+      Offset(-spread, fiveSpread),
+      Offset(spread, fiveSpread),
+    ],
     _ => const [
       Offset(-fiveSpread, -fiveSpread),
       Offset(fiveSpread, -fiveSpread),
@@ -680,7 +688,7 @@ void _paintPips(
   final extent = switch (rank) {
     1 => .68,
     2 => .42,
-    5 => .25,
+    5 || 6 => .25,
     _ => .40,
   };
   final silhouette = _suitSilhouette(suit);

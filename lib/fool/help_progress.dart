@@ -42,12 +42,35 @@ enum HelpMechanic {
   elementSpark,
   elementMagician,
   elementRankGoals,
-  arcanaReserve;
+  arcanaReserve,
+  elementMercury,
+  elementIce,
+  elementFive,
+  elementPriestess,
+  elementCracked,
+  elementCopper,
+  elementRoot,
+  elementSix,
+  elementEmpress,
+  elementPress;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements!;
     return {
       if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
+      if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
+        elementCopper,
+      if (level.roots.isNotEmpty) elementRoot,
+      if (level.maxRank >= 6) elementSix,
+      if (level.opening.contains(ElementTile.empress) ||
+          level.empressArrival > 0)
+        elementEmpress,
+      if (level.opening.contains(ElementTile.press)) elementPress,
+      if (level.opening.contains(ElementTile.mercury)) elementMercury,
+      if (level.opening.any((tile) => tile.frozen)) elementIce,
+      if (level.maxRank >= 5) elementFive,
+      if (level.opening.any((tile) => tile.priestess)) elementPriestess,
+      if (level.opening.contains(ElementTile.cracked)) elementCracked,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
       if (level.maxRank > 0) ...{
@@ -78,6 +101,20 @@ enum HelpMechanic {
   ) {
     final tile = stroke == null ? null : deal.board[stroke.path.first];
     return {
+      if (deal.board.any((tile) => tile.isCopper)) elementCopper,
+      if (deal.rooted.isNotEmpty) elementRoot,
+      if (deal.board.any((tile) => tile.rank == 6) ||
+          (stroke?.kind == ElementMove.make && stroke!.path.length == 7))
+        elementSix,
+      if (deal.board.contains(ElementTile.empress)) elementEmpress,
+      if (deal.presses.isNotEmpty) elementPress,
+      if (deal.board.contains(ElementTile.mercury)) elementMercury,
+      if (deal.board.any((tile) => tile.frozen)) elementIce,
+      if (deal.board.any((tile) => tile.rank == 5) ||
+          (stroke?.kind == ElementMove.make && stroke!.path.length == 6))
+        elementFive,
+      if (deal.board.any((tile) => tile.priestess)) elementPriestess,
+      if (deal.board.contains(ElementTile.cracked)) elementCracked,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
       if (deal.board.any((tile) => tile.grain)) elementSalt,
       if (deal.board.contains(ElementTile.fool)) elementFool,

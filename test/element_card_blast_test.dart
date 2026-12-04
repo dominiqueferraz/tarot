@@ -12,46 +12,51 @@ void main() {
   final catalog = jsonDecode(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ) as Map<String, dynamic>;
-  PuzzleDefinition fixture({int? wallStrength}) => PuzzleCatalog.parse(
-    jsonEncode({
-      'version': 3,
-      'rules': catalog['rules'],
-      'diamondFrom': '001',
-      'puzzles': [
-        {
-          'id': '001',
-          'scene': 'farBank',
-          'textKey': 'gatedCrossing',
-          'moves': 18,
-          'par': 16,
-          'board': [
-            'WWWWWW..',
-            'WWWWWWWW',
-            'WWWWWWWW',
-            wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
-            'WWWW.WWW',
-            'WWWWWWWW',
-            '..WWWWWW',
-            '..WWWWWW',
+  PuzzleDefinition fixture({int? wallStrength, int maxRank = 4}) =>
+      PuzzleCatalog.parse(
+        jsonEncode({
+          'version': 3,
+          'rules': catalog['rules'],
+          'diamondFrom': '001',
+          'puzzles': [
+            {
+              'id': '001',
+              'scene': 'farBank',
+              'textKey': 'gatedCrossing',
+              'moves': 18,
+              'par': 16,
+              'board': [
+                'WWWWWW..',
+                'WWWWWWWW',
+                'WWWWWWWW',
+                wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
+                'WWWW.WWW',
+                'WWWWWWWW',
+                '..WWWWWW',
+                '..WWWWWW',
+              ],
+              'goals': {'W': 26, 'C': 26, 'a': 43, 'u': 1, '#': 1},
+              'seed': 194906,
+              'maxRank': maxRank,
+              'saltEvery': 4,
+              'foolArrival': 32,
+              'lesson': [],
+            },
           ],
-          'goals': {'W': 26, 'C': 26, 'a': 43, 'u': 1, '#': 1},
-          'seed': 194906,
-          'maxRank': 4,
-          'saltEvery': 4,
-          'foolArrival': 32,
-          'lesson': [],
-        },
-      ],
-    }),
-  ).puzzles.single;
+        }),
+      ).puzzles.single;
   final puzzle = fixture();
   final at = puzzle.size.parseCell;
   final atC4 = {
+    6: {'A2', 'B3', 'D3', 'E2', 'B5', 'D5', 'A6', 'E6'},
+    5: {'B3', 'C3', 'D3', 'B4', 'D4', 'B5', 'C5', 'D5'},
     2: {'C3', 'B4', 'D4', 'C5'},
     3: {'B3', 'D3', 'B5', 'D5'},
     4: {'C2', 'C3', 'A4', 'B4', 'D4', 'E4', 'C5', 'C6'},
   };
   final atG2 = {
+    6: {'F1', 'F3', 'H3', 'E4'},
+    5: {'F1', 'F2', 'H2', 'F3', 'G3', 'H3'},
     2: {'F2', 'H2', 'G3'},
     3: {'F1', 'F3', 'H3'},
     4: {'E2', 'F2', 'H2', 'G3', 'G4'},
@@ -61,6 +66,8 @@ void main() {
     ElementTile.two,
     ElementTile.three,
     ElementTile.four,
+    ElementTile.five,
+    ElementTile.six,
     for (final suit in [
       ElementTile.wand,
       ElementTile.cup,
@@ -118,7 +125,7 @@ void main() {
             expect(refill.board[at('C4')], card);
           }
           final settled = refill?.board ?? deal.board;
-          final blank = at(card.rank == 3 ? 'B5' : 'B4');
+          final blank = at([3, 6].contains(card.rank) ? 'B5' : 'B4');
           expect(settled[blank], ElementTile.blank);
           expect(shot.origin, at('C4'));
           expect(shot.footprint, footprint);
@@ -140,8 +147,17 @@ void main() {
       final suit = card.cardSuit;
       if (suit != null) {
         test('filling a blank produces the same blast', () {
-          final deal = ElementDeal(puzzle);
-          final pips = ['A2', 'A3', 'B3', 'C3'].skip(4 - card.rank).map(at);
+          final deal = ElementDeal(
+            card.rank > 4 ? fixture(maxRank: card.rank) : puzzle,
+          );
+          final pips = [
+            'B1',
+            'B2',
+            'A2',
+            'A3',
+            'B3',
+            'C3',
+          ].skip(6 - card.rank).map(at);
           for (final cell in pips) {
             deal.board[cell] = suit;
           }
@@ -192,7 +208,7 @@ void main() {
   });
 
   for (final tile in ElementTile.values.where(
-    (t) => !t.numbered && t != ElementTile.water,
+    (t) => !t.numbered && !t.rooted && t != ElementTile.water,
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
       final deal = tile == ElementTile.stone
@@ -204,15 +220,27 @@ void main() {
       final shot = deal.inspect([origin])!.resolutions.single;
       expect(shot.footprint, contains(target));
       final affected = switch (tile) {
-        ElementTile.blank || ElementTile.fool || ElementTile.magician => false,
+        ElementTile.blank ||
+        ElementTile.cracked ||
+        ElementTile.press ||
+        ElementTile.empress ||
+        ElementTile.fool ||
+        ElementTile.magician ||
+        ElementTile.priestessRow ||
+        ElementTile.priestessColumn => false,
         _ => true,
       };
       expect(shot.targets.contains(target), affected);
-      expect(shot.disappearing.contains(target), affected && tile.hits == 1);
+      expect(
+        shot.disappearing.contains(target),
+        affected && !tile.frozen && tile.hits == 1,
+      );
       expect(deal.play([origin]), isTrue);
       expect(deal.progress[ElementTile.wand], tile == ElementTile.wand ? 4 : 3);
       if (!affected) {
-        expect(deal.board[target], tile);
+        expect(deal.board[target], tile.priestess ? tile.aged : tile);
+      } else if (tile.frozen) {
+        expect(deal.board[target], tile.cardSuit);
       } else if (tile.grain) {
         expect(deal.progress[ElementTile.salt] ?? 0, tile.hits == 1 ? 1 : 0);
         if (tile.hits > 1) expect(deal.board[target].hits, tile.hits - 1);

@@ -1,8 +1,8 @@
 # Campaign
 
-One numbering, one schedule and one sheet per chapter. [Mechanics](mechanics.md) holds the rules and [level notes](levels/README.md) hold the levels.
+The schedules below record each campaign’s level numbers and chapter boundaries. [Mechanics](mechanics.md) holds the rules and [level notes](levels/README.md) hold the levels.
 
-## Shape
+## Ranked campaign shape
 
 | Part | Levels | Chapters | Debuts |
 |---|---|---|---|
@@ -43,6 +43,34 @@ The first Magician playtest keeps all 26 levels, including a practice stretch at
 
 In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. Each level has its own painted urban setting, shown in the preview and during play.
 
+### Playable Popess schedule
+
+The lit sign at 050 leads inside the City Archive. The Popess is a non-binary Asian archivist. They help the traveller match a survey to the Empress’s letter and restore a map of the road to the orchard. The chapter occupies 051–075. The Empress meets the traveller at the orchard gate at 076. [Archive level notes](levels/02-the-popess.md)
+
+| Level | First playable appearance |
+|---|---|
+| 051 | Mercury and its Salt and burning Sulfur reactions |
+| 056 | Breakable ice over a suit pip |
+| 061 | Rank Five and its surrounding ring |
+| 066 | The Popess and their turning book. Award the trump on the first clear. |
+| 071 | Cracked blanks |
+| 072–074 | Cracked-blank practice and combinations |
+| 075 | Encounter. Uncover the road map. |
+
+### Playable Empress schedule
+
+The Empress is a masculine-presenting Arab trans woman who rules the royal orchard. She receives the traveller at its gate. The route follows the nursery, waterworks and pressing shed to the lamp beneath the mother tree. The Emperor follows at 101. [Orchard level notes](levels/03-the-empress.md)
+
+| Level | First playable appearance |
+|---|---|
+| 076 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
+| 081 | Root-bound suit pips |
+| 086 | Rank Six and its long diagonals |
+| 091 | The Empress and Grow. Award the trump on the first clear. |
+| 096 | Press blank and its fixed firing position |
+| 097–099 | Practice, combinations and mastery |
+| 100 | Encounter. Light the mother tree’s lamp. |
+
 ### Ranked campaign schedule
 
 The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
@@ -60,15 +88,15 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 | 036 | Target powers | Target |
 | 041 | Blank stones | Card |
 | 046 | Directional targets | Target |
-| 051 | The High Priestess | Trump |
+| 051 | The Popess | Trump |
 | 061 | Stone walls | Obstacle |
 | 071 | The Empress | Trump |
 | 081 | Fading targets | Target |
 | 091 | The Emperor | Trump |
 | 101 | Stone shelves | Obstacle |
-| 111 | The Hierophant | Trump |
+| 111 | The Pope | Trump |
 | 121 | Pages | Card |
-| 131 | The Lovers | Trump |
+| 131 | The Lover | Trump |
 | 141 | Queens | Card |
 | 151 | The Chariot | Trump |
 | 161 | Knights | Card |
@@ -87,7 +115,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 | 291 | Temperance | Trump |
 | 301 | Elemental dignities | Card |
 | 311 | The Devil | Trump |
-| 331 | The Tower | Trump |
+| 331 | The House of God | Trump |
 | 351 | The Star | Trump |
 | 371 | The Moon | Trump |
 | 391 | The Sun | Trump |
@@ -96,7 +124,7 @@ The schedule lists the first playable appearance of each mechanic. Unlisted leve
 
 ## Writing a chapter
 
-1. **Teach and award the trump.** Use the debut in the schedule. From 051 this is the chapter opener. [Awarding a trump](trumps.md#awarding-a-trump)
+1. **Teach and award the trump.** Use the debut in the schedule. In the ranked design from 051, this is the chapter opener. [Awarding a trump](trumps.md#awarding-a-trump)
 2. **Extend a system.** Each chapter names the system it deepens and keeps that system's objects and names.
 3. **Reprise.** At least three levels per chapter bring back an earlier trump or board rule. Give each debut a nearby free-play reprise, then bring it back with a different decision. Rotate the rules that carry the main decision across the chapter. Use winning routes to check that each planned reprise appears in free play.
 4. **Twist.** One level shows a consequence nobody expected.
@@ -143,7 +171,9 @@ The element campaign follows the [planned Magician schedule](#planned-magician-s
 - **Reserve.** Palette stamps that print a suit on the next arrival.
 - **Levels.** [The Magician's levels](levels/01-the-magician.md)
 
-### II · The High Priestess · 051–070
+### II · The Popess · 051–070
+
+This sheet records the ranked design. The playable City Archive has its own [chapter sheet for 051–075](levels/02-the-popess.md).
 
 - **Trump.** Turn the Page, at 051.
 - **Other debuts.** Stone walls 061
@@ -154,11 +184,13 @@ The element campaign follows the [planned Magician schedule](#planned-magician-s
 
 ### III · The Empress · 071–090
 
+These numbers belong to the ranked design. The orchard follows the City Archive at 076 in the [element campaign](#playable-empress-schedule).
+
 - **Trump.** Grow, at 071.
 - **Other debuts.** Fading targets 081
 - **System.** Rank.
 - **Story.** An orchard's troughs and lamps need tending. Feed the young growth, save enough for the harvest and water the old tree.
-- **Level ideas.** Seed corn: growing the suit also moves cards out of reach. The heavy harvest: several growths reach the far lamp. Encounter, the orchard keeper: water the roots, then light the fruit lamp.
+- **Level ideas.** Seed corn: growing the suit also moves cards out of reach. The heavy harvest: several growths reach the far lamp. For the audience with the Empress, water the roots and light the fruit lamp.
 - **Reserve.** Seed beds with a growth order.
 
 ### IV · The Emperor · 091–110
@@ -170,7 +202,7 @@ The element campaign follows the [planned Magician schedule](#planned-magician-s
 - **Level ideas.** Keep a row at firing height while its supports clear. Two floors: use the upper lane before opening the lower. Encounter, the bridge builder: repair both ends.
 - **Reserve.** Sealed chambers and retracting shelves.
 
-### V · The Hierophant · 111–130
+### V · The Pope · 111–130
 
 - **Trump.** Rite, at 111.
 - **Other debuts.** Court cards, the Pages 121
@@ -179,7 +211,7 @@ The element campaign follows the [planned Magician schedule](#planned-magician-s
 - **Level ideas.** Prepare the large second stroke before ringing the first. A Page falls through the loft to the low bell. Encounter, the bell ringer: call travellers back to the road.
 - **Reserve.** Bells that remember a sequence.
 
-### VI · The Lovers · 131–150
+### VI · The Lover · 131–150
 
 - **Trump.** Power to be designed for 131.
 - **Other debuts.** Court cards, the Queens 141
@@ -269,7 +301,7 @@ The element campaign follows the [planned Magician schedule](#planned-magician-s
 - **Level ideas.** Take the triple fill where the stones do least harm. Clear the stones left by the last bargain. Encounter, the toll collector: free the ferryman.
 - **Reserve.** Chained relics that descend together.
 
-### XVI · The Tower · 331–350
+### XVI · The House of God · 331–350
 
 - **Trump.** Breach, at 331.
 - **Other debuts.** None

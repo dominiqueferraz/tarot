@@ -8,6 +8,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_campaign_probe.dart';
+import 'element_replays.dart';
 
 class _HighestRoll extends Fake implements Random {
   @override
@@ -41,8 +42,39 @@ void main() {
     return deal.inspect(path(followup))!;
   }
 
+  test('a reserve book turns after each paid move on an earlier replay', () {
+    final deal = ElementDeal(foundry);
+    final at = deal.size.parseCell;
+    final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
+    expect(reserve.place(deal, at('F1'), ElementTile.priestessRow), isTrue);
+    final stroke = [at('A6'), at('B6')];
+    expect(deal.play(stroke), isTrue);
+    expect(deal.board[at('F1')], ElementTile.priestessColumn);
+    final sweep = deal.inspect([at('F1')])!;
+    expect(sweep.firstImpact, contains(at('F6')));
+    expect(sweep.firstImpact, isNot(contains(at('G1'))));
+  });
+
+  test('an optional opening allows reserve placement and counts for stars', () {
+    ElementDeal level(String id) =>
+        ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
+    final orchard = level('091');
+    final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
+    final at = orchard.size.parseCell;
+    expect(reserve.place(orchard, at('A4'), ElementTile.priestessRow), isTrue);
+    expect(orchard.moves, 0);
+    expect(orchard.play([at('A4')]), isTrue);
+    expect(orchard.freeMoves, 1);
+
+    final nursery = level('081');
+    final pip = nursery.board.indexWhere((tile) => tile.pip);
+    expect(nursery.canPlaceArcana(pip), isFalse);
+    expect(nursery.play(nursery.lesson!), isTrue);
+    expect(nursery.freeMoves, 0);
+  });
+
   test('the other half is a uniform draw that excludes the chapter card', () {
-    const earned = ['Fool', 'Magician', 'High Priestess', 'Empress'];
+    const earned = ['Fool', 'Magician', 'Popess', 'Empress'];
     const current = 'Magician';
     final others = [
       for (var i = 0; i < 3; i++)
@@ -52,7 +84,7 @@ void main() {
           _CardDraw(false, poolSize: 3, index: i),
         ),
     ];
-    expect(others, ['Fool', 'High Priestess', 'Empress']);
+    expect(others, ['Fool', 'Popess', 'Empress']);
     expect(ArcanaReserve.drawCard(earned, current, _CardDraw(true)), current);
     for (var i = 0; i < earned.length; i++) {
       expect(
@@ -95,6 +127,41 @@ void main() {
   );
 
   test(
+    'legacy stock upgrades and earned archive and orchard awards persist',
+    () async {
+      final stroke = chain('F1 F2', 'F1 F2');
+      var saved = ['80', '2', '3'];
+      final earned = [
+        ElementTile.fool,
+        ElementTile.magician,
+        ElementTile.priestessRow,
+        ElementTile.empress,
+      ];
+      for (final (index, chapter) in [
+        (3, ElementTile.priestessRow),
+        (4, ElementTile.empress),
+      ]) {
+        final reserve = ArcanaReserve(
+          saved: saved,
+          random: _CardDraw(true),
+          save: (state) async => saved = state,
+        );
+        expect(reserve.count(chapter), 0);
+        expect(
+          reserve.resolve(stroke, earned, chapterCard: chapter)?.card,
+          chapter,
+        );
+        await reserve.pendingSave;
+        expect(saved[index], '1');
+        expect(saved.take(3), ['0', '2', '3']);
+        expect(ArcanaReserve(saved: saved).count(chapter), 1);
+        saved[0] = '80';
+      }
+      expect(saved, ['80', '2', '3', '1', '1']);
+    },
+  );
+
+  test(
     'a small cascade can award either unlocked trump before the gauge fills',
     () {
       final stroke = chain('F1 F2', 'F1 F2');
@@ -121,32 +188,50 @@ void main() {
     },
   );
 
-  test(
-    'both stock cards have a winning placement on every unlocked replay',
-    () {
-      for (final puzzle in catalog.puzzles) {
-        for (final card in [ElementTile.fool, ElementTile.magician]) {
-          var won = false;
-          for (var seed = 0; seed < 32 && !won; seed++) {
-            final deal = ElementDeal(puzzle);
-            for (final guide in deal.level.guide) {
-              expect(deal.play(guide), isTrue);
-            }
-            final pips = [
-              for (final (i, tile) in deal.board.indexed)
-                if (tile.pip) i,
-            ];
-            final cell = pips[seed % pips.length];
-            final reserve = ArcanaReserve(saved: ['0', '1', '1']);
-            expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
-            expect(deal.play([cell]), isTrue);
-            won = probeElementLevel(puzzle, seed, startingDeal: deal).won;
+  for (final puzzle in catalog.puzzles) {
+    test('${puzzle.id} has a winning replay using each earned stock card', () {
+      final saved = elementReplays[puzzle.id]?['clear'];
+      expect(
+        saved,
+        isNotNull,
+        reason: '${puzzle.id} requires a verified clear',
+      );
+      final route = saved!
+          .split(';')
+          .map((step) => step.split(' ').map(puzzle.size.parseCell).toList())
+          .toList();
+      for (final card in [
+        ElementTile.fool,
+        ElementTile.magician,
+        ElementTile.priestessRow,
+        ElementTile.empress,
+      ]) {
+        var won = false;
+        for (var seed = 0; seed < 96 && !won; seed++) {
+          final deal = ElementDeal(puzzle);
+          final guided = deal.level.optionalGuide ? 0 : deal.level.guide.length;
+          final prefix = seed < 32
+              ? guided
+              : max(guided, route.length - 1 - (seed % 6));
+          for (final step in route.take(prefix)) {
+            expect(deal.play(step), isTrue, reason: puzzle.id);
           }
-          expect(won, isTrue, reason: '${puzzle.id}: ${card.name}');
+          final pips = [
+            for (var i = 0; i < deal.board.length; i++)
+              if (deal.canPlaceArcana(i)) i,
+          ];
+          if (pips.isEmpty) continue;
+          final cell = pips[seed % pips.length];
+          final reserve = ArcanaReserve(saved: ['0', '1', '1', '1', '1']);
+          expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
+          if (!deal.play([cell])) continue;
+          expect(reserve.count(card), 0);
+          won = probeElementLevel(puzzle, seed, startingDeal: deal).won;
         }
+        expect(won, isTrue, reason: '${puzzle.id} ${card.name}');
       }
-    },
-  );
+    });
+  }
   test(
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {

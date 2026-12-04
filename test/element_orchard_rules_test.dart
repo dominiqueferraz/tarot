@@ -1,0 +1,263 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/fool/stroke.dart';
+
+void main() {
+  final rules = jsonDecode(
+    File(PuzzleCatalog.assetPath).readAsStringSync(),
+  )['rules'];
+  const size = BoardSize(6, 6);
+  final at = size.parseCell;
+  ElementDeal fixture(
+    Map<String, String> pieces, {
+    int copperEvery = 0,
+    int empressArrival = 0,
+  }) {
+    final board = List.filled(36, 'C');
+    final ranks = <String, int>{};
+    for (final entry in pieces.entries) {
+      board[at(entry.key)] = entry.value[0];
+      if (entry.value.length > 1) {
+        ranks[entry.key] = int.parse(entry.value.substring(1));
+      }
+    }
+    return ElementDeal(
+      PuzzleCatalog.parse(
+        jsonEncode({
+          'version': 3,
+          'diamondFrom': '100',
+          'rules': rules,
+          'puzzles': [
+            {
+              'id': '100',
+              'scene': 'farBank',
+              'textKey': 'gatedCrossing',
+              'moves': 30,
+              'par': 18,
+              'board': [
+                for (var y = 0; y < 6; y++)
+                  board.sublist(y * 6, (y + 1) * 6).join(),
+              ],
+              'openingValues': ranks,
+              'seed': 4567,
+              'lesson': [],
+              'goals': {'r': 40, '2': 50, '3': 50, '6': 50},
+              'maxRank': 6,
+              'saltEvery': 0,
+              'foolArrival': 0,
+              'copperEvery': copperEvery,
+              'empressArrival': empressArrival,
+            },
+          ],
+        }),
+      ).puzzles.single,
+    );
+  }
+
+  List<int> route(String s) => s.split(' ').map(at).toList();
+
+  test('Copper ages once after the move, fresh draws wait, and conversion can complete a Coin corner', () {
+    final deal = fixture({
+      'A6': 'r',
+      'B6': 'i',
+      'B5': 'O',
+      'C5': 'O',
+      'C6': 'O',
+    }, copperEvery: 1);
+    expect(deal.inspect(route('B5 C5 C6 B6 B5')), isNull);
+    expect(deal.play(route('F1 F2')), isTrue);
+    expect(deal.board[at('A6')], ElementTile.moltenCopper);
+    expect(deal.board[at('F1')], ElementTile.copperOre);
+    expect(deal.board[at('B6')], ElementTile.coin);
+    expect(deal.inspect(route('B5 C5 C6 B6 B5'))!.kind, ElementMove.rectangle);
+    expect(deal.play(route('E1 E2')), isTrue);
+    expect(deal.board[at('F1')], ElementTile.moltenCopper);
+    expect(deal.board[at('A6')], ElementTile.copperIngot);
+    expect(deal.play(route('D1 D2')), isTrue);
+    expect(deal.board[at('A6')], ElementTile.coin);
+    expect(deal.progress, isEmpty);
+  });
+  test('mixed Copper stages collect as Copper before ageing and never mix with salts or pips', () {
+    final deal = fixture({'A5': 'r', 'A6': 'i', 'B6': 'l', 'B5': 'W'});
+    expect(deal.inspect(route('A5 B5')), isNull);
+    expect(deal.inspect(route('A5 A6 B6 B5 A5')), isNull);
+    expect(deal.inspect(route('A5 B6')), isNull);
+    deal.board[at('B5')] = ElementTile.salt;
+    expect(deal.inspect(route('A5 B5')), isNull);
+    expect(deal.play(route('A5 A6 B6')), isTrue);
+    expect(deal.progress, {ElementTile.copperOre: 3});
+  });
+  test('a Six reaches two diagonal steps and its chain ages surviving Copper just once', () {
+    final deal = fixture({
+      'C3': 'S6',
+      'E5': 'W2',
+      'D4': 'l',
+      'B4': 'i',
+      'F6': 'r',
+    });
+    final turn = deal.inspect(route('C3'))!;
+    expect(
+      turn.resolutions.first.footprint,
+      route('A1 B2 D2 E1 A5 B4 D4 E5').toSet(),
+    );
+    expect(turn.resolutions.length, greaterThanOrEqualTo(2));
+    expect(deal.play(route('C3')), isTrue);
+    expect(deal.moves, 1);
+    expect(deal.progress[ElementTile.copperOre], 2);
+    expect(deal.progress[ElementTile.six], 1);
+    expect(deal.progress[ElementTile.two], greaterThanOrEqualTo(1));
+    expect(deal.board[at('F6')], ElementTile.moltenCopper);
+  });
+  test('Mercury reads the ordinary pips before an ingot becomes one', () {
+    final deal = fixture({'B6': 'm', 'A6': 'i', 'C6': 'r', 'B5': 'l'});
+    expect(deal.mercuryThreats[at('B6')], isNull);
+    expect(deal.play(route('F1 F2')), isTrue);
+    expect(deal.board[at('A6')], ElementTile.coin);
+    expect(deal.mercuryThreats[at('B6')], at('A6'));
+    expect(deal.play(route('E1 E2')), isTrue);
+    expect(deal.board[at('A6')], ElementTile.mercury);
+    expect(deal.progress, isEmpty);
+  });
+  test('a rooted pip stays while the column falls past it and clears as a rectangle corner', () {
+    final deal = fixture({'C3': 'B', 'C2': 'W'});
+    expect(deal.canPlaceArcana(at('C3')), isFalse);
+    expect(deal.play(route('C5 C6')), isTrue);
+    expect(deal.rooted, {at('C3')});
+    expect(deal.board[at('C3')], ElementTile.cup);
+    expect(deal.board[at('C5')], ElementTile.wand);
+    expect(deal.fallRows[at('C5')], 3);
+    expect(deal.play(route('A3 C3 C4 A4 A3')), isTrue);
+    expect(deal.rooted, isEmpty);
+  });
+  test('unfilled press and rooted pip survive the Fool shuffle in place', () {
+    final deal = fixture({'A1': 'F', 'B4': 'A', 'C3': '='});
+    expect(deal.play(route('A1')), isTrue);
+    expect(deal.board[at('B4')], ElementTile.wand);
+    expect(deal.board[at('C3')], ElementTile.press);
+    expect(deal.rooted, {at('B4')});
+    expect(deal.presses, {at('C3')});
+  });
+  test('Grow previews eligible neighbours, preserves suit, settles and spends one move without rank credit', () {
+    final deal = fixture({
+      'C5': 'E',
+      'C4': 'W',
+      'B5': 'W4',
+      'C6': 'O5',
+      'D5': 'B',
+    });
+    final stroke = deal.inspect(route('C5'))!;
+    expect(stroke.kind, ElementMove.grow);
+    expect(stroke.cells, route('C4 B5 C6').toSet());
+    expect(deal.gains(stroke), 0);
+    expect(deal.play(route('C5')), isTrue);
+    expect(deal.moves, 1);
+    expect(deal.board.contains(ElementTile.empress), isFalse);
+    expect(deal.board[at('C5')], ElementTile.wand2);
+    expect(deal.board[at('B5')], ElementTile.wand5);
+    expect(deal.board[at('C6')], ElementTile.coin6);
+    expect(deal.board[at('D5')], ElementTile.cup);
+    expect(deal.rooted, {at('D5')});
+    expect(deal.progress, isEmpty);
+  });
+  test('Grow with a capped Six, a root, ice and a press leaves the board, move budget and supply intact', () {
+    final deal = fixture({
+      'C5': 'E',
+      'C4': '=',
+      'B5': 'w',
+      'C6': 'O6',
+      'D5': 'B',
+    });
+    final before = [...deal.board];
+    expect(deal.inspect(route('C5')), isNull);
+    expect(deal.play(route('C5')), isFalse);
+    expect(deal.board, before);
+    expect(deal.moves, 0);
+    expect(deal.arrivals, 0);
+  });
+  test('the same fill falls from a plain blank but waits in the press through a queued chain', () {
+    final plain = fixture({'C3': '_'});
+    final press = fixture({'C3': '='});
+    final fill = route('A4 B4 C4 C3');
+    expect(plain.play(fill), isTrue);
+    expect(press.play(fill), isTrue);
+    expect(plain.formedAt, at('C4'));
+    expect(press.formedAt, at('C3'));
+    expect(press.presses, {at('C3')});
+    expect(press.board[at('C3')], ElementTile.cup3);
+    expect(press.progress, isEmpty);
+    press.board[at('D4')] = ElementTile.wand3;
+    final chain = press.inspect(route('D4'))!;
+    final queued = chain.resolutions[1];
+    expect(queued.origin, at('C3'));
+    expect(queued.refillBefore!.falls[at('C3')], 0);
+    expect(queued.refillBefore!.presses, {at('C3')});
+    expect(queued.footprint, route('B2 D2 B4 D4').toSet());
+    expect(press.play(route('D4')), isTrue);
+    expect(press.presses, isEmpty);
+    expect(press.progress[ElementTile.three], 2);
+  });
+  test('the press holds a formed card through a subsequent flame fall, and cannot be used for reserve placement', () {
+    final deal = fixture({'C3': '=', 'C6': 'h'});
+    expect(deal.play(route('A4 B4 C4 C3'), showSpread: true), isTrue);
+    expect(deal.formedAt, at('C3'));
+    expect(deal.canPlaceArcana(at('C3')), isFalse);
+    expect(deal.board[at('C3')], ElementTile.cup3);
+    expect(deal.presses, {at('C3')});
+  });
+  test(
+    'the Priestess sweeps Copper and an empty press with ordinary hit rules',
+    () {
+      final deal = fixture({'A3': 'P', 'C3': '=', 'D3': 'l'});
+      final sweep = deal.inspect(route('A3'))!;
+      expect(sweep.cells, containsAll(route('C3 D3')));
+      expect(deal.play(route('A3')), isTrue);
+      expect(deal.progress[ElementTile.copperOre], 1);
+      expect(deal.presses, isEmpty);
+    },
+  );
+  test(
+    'a rectangle encloses an ingot and a press, and credits only the Copper',
+    () {
+      final deal = fixture({'B3': '=', 'C3': 'i'});
+      expect(deal.play(route('A2 D2 D4 A4 A2')), isTrue);
+      expect(deal.progress, {ElementTile.copperOre: 1});
+      expect(deal.presses, isEmpty);
+    },
+  );
+  test('reserve placement respects anchors and Grow promotes a pressed Three in place', () {
+    final deal = fixture({'B5': 'B', 'C3': '=', 'A6': 'r'});
+    final reserve = ArcanaReserve(saved: ['0', '0', '0', '0', '1']);
+    expect(reserve.place(deal, at('B5'), ElementTile.empress), isFalse);
+    expect(reserve.place(deal, at('C3'), ElementTile.empress), isFalse);
+    expect(deal.play(route('A4 B4 C4 C3')), isTrue);
+    expect(reserve.place(deal, at('C3'), ElementTile.empress), isFalse);
+    expect(reserve.count(ElementTile.empress), 1);
+    expect(reserve.place(deal, at('D3'), ElementTile.empress), isTrue);
+    expect(deal.moves, 1);
+    expect(deal.board[at('A6')], ElementTile.moltenCopper);
+    expect(deal.inspect(route('D3'))!.cells, contains(at('C3')));
+    expect(deal.play(route('D3')), isTrue);
+    expect(deal.moves, 2);
+    expect(reserve.count(ElementTile.empress), 0);
+    expect(deal.board[at('C3')], ElementTile.cup4);
+    expect(deal.presses, {at('C3')});
+    expect(deal.board[at('A6')], ElementTile.copperIngot);
+  });
+  test('the Empress arrives on the authored refill and a retry repeats it', () {
+    final one = fixture({}, empressArrival: 1);
+    final two = fixture({}, empressArrival: 1);
+    for (final deal in [one, two]) {
+      expect(deal.play(route('A1 A2')), isTrue);
+      expect(deal.board.where((t) => t == ElementTile.empress), hasLength(1));
+      expect(deal.board[at('A2')], ElementTile.empress);
+    }
+    expect(one.board, two.board);
+    expect(one.arrivals, two.arrivals);
+  });
+}

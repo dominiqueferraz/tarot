@@ -113,16 +113,13 @@ class FoolSprite extends StatelessWidget {
   final double width;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    painter: const FoolFootingPainter(),
-    child: Image.asset(
-      Art.fool.path,
-      width: width,
-      height: width / Art.fool.rasterSize.aspectRatio,
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-      excludeFromSemantics: true,
-    ),
+  Widget build(BuildContext context) => Image.asset(
+    Art.fool.path,
+    width: width,
+    height: width / Art.fool.rasterSize.aspectRatio,
+    fit: BoxFit.contain,
+    filterQuality: FilterQuality.medium,
+    excludeFromSemantics: true,
   );
 }
 
