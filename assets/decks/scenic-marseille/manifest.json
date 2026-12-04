@@ -31,7 +31,7 @@
       "suit": null,
       "rank": 2,
       "number": "II",
-      "title": "The High Priestess",
+      "title": "The Popess",
       "artwork": "illustrations/02-the-high-priestess.webp"
     },
     {
@@ -58,7 +58,7 @@
       "suit": null,
       "rank": 5,
       "number": "V",
-      "title": "The Hierophant",
+      "title": "The Pope",
       "artwork": "illustrations/05-the-hierophant.webp"
     },
     {
@@ -67,7 +67,7 @@
       "suit": null,
       "rank": 6,
       "number": "VI",
-      "title": "The Lovers",
+      "title": "The Lover",
       "artwork": "illustrations/06-the-lovers.webp"
     },
     {
@@ -157,7 +157,7 @@
       "suit": null,
       "rank": 16,
       "number": "XVI",
-      "title": "The Tower",
+      "title": "The House of God",
       "artwork": "illustrations/16-the-tower.webp"
     },
     {

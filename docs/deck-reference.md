@@ -18,17 +18,19 @@ The original Portuguese sheet is the source for the Marseille Major Arcana. It i
 
 Use Jean Dodal's Lyon pack, dated 1701–1715 by the BnF, as this inventory's historical reference. Details vary among Marseille prints. The game retains its own Marseille-based artwork, Justice VIII, Strength XI and untitled XIII. Read the numbered cards through their suit emblems, quantities, divisions and ornament. For example, crossed batons can suggest routes and curved swords can suggest boundaries. The board arrangements below are adaptations of the pip patterns. [BnF catalogue record](https://catalogue.bnf.fr/ark:/12148/cb40918567t) · [Original card scans held by the BnF](https://commons.wikimedia.org/wiki/Category:Jeu_de_tarot_de_Marseille_destin%C3%A9_%C3%A0_l%27exportation_-_jeu_de_cartes,_estampe_-_btv1b10537343h)
 
+The English card titles use Popess for *La Papesse*, Pope for *Le Pape*, Lover for *L’Amoureux* and the literal House of God for *La Maison Dieu*. Card XIII has no title. [French titles and English translations in the Conver–Ben-Dov booklet](https://cbdtarot.com/dload/cbdlwb.pdf#page=5)
+
 ### Marseille · Major Arcana
 
 | Card | Usable motifs | Candidate for future levels |
 |---|---|---|
 | Fool · unnumbered | Traveller, walking staff, shoulder bundle, animal at his heels | Use two fixed trail markers to guide the traveller and pack animal past the gap. One shape with a free corner can light both. |
 | I · Magician | Worktable, raised baton, vessels, counters and small implements, table legs | A workbench accepts tools from distinct lanes and changes the suit of the next piece that lands on its stamp. Clear a table support to bring a stored tool into reach. |
-| II · High Priestess | Open book, facing pages, veil or drapery, seat and headdress | Make paired page panels that expose one suit or gate at a time. A seal holds one leaf in place while its partner turns. |
+| II · Popess | Open book, facing pages, veil or drapery, seat and headdress | Make paired page panels that expose one suit or gate at a time. A seal holds one leaf in place while its partner turns. |
 | III · Empress | Eagle shield, sceptre, crown, throne | Put a sceptre-shaped feed post beside a seed plot. The shield protects a grown piece while the player clears its neighbours. |
 | IV · Emperor | Throne, sceptre, eagle shield, crossed legs and solid seat | Build a shelf on supports. Its shield arrests a falling piece, and the space below it becomes a measured chamber. |
-| V · Hierophant | Crozier, raised blessing hand, two attendants, tiered headpiece | Use a crozier-shaped signal post to route two actions to the attendants in order. An inscribed bell can report the accepted sequence. |
-| VI · Lovers | Three figures, blindfolded winged archer, bow and arrow | Aim at one of two paired latches. Both must receive their marked actions within the same stroke window. Use the arrow to mark which latch the stroke reaches. |
+| V · Pope | Crozier, raised blessing hand, two attendants, tiered headpiece | Use a crozier-shaped signal post to route two actions to the attendants in order. An inscribed bell can report the accepted sequence. |
+| VI · Lover | Three figures, blindfolded winged archer, bow and arrow | Aim at one of two paired latches. Both must receive their marked actions within the same stroke window. Use the arrow to mark which latch the stroke reaches. |
 | VII · Chariot | Wheeled car, two horses, canopy and its posts, shield on the car | Put cargo on a cart whose two approaches meet at a switch. A canopy post can narrow a lane. Clear a wheel stop before releasing the cart. |
 | VIII · Justice | Balance beam and pans, sword, winged seated judge | Load the two pans to a stated balance. The beam tilts a runner's rail. The sword can release a stop when the right pan is level. |
 | IX · Hermit | Lamp or lantern, staff, cloak and solitary figure | Put the lantern on a fixed light post. A screen stops its beam. Shift the staff-shaped support to open a sightline while leaving shade on a second cell. |
@@ -38,7 +40,7 @@ Use Jean Dodal's Lyon pack, dated 1701–1715 by the BnF, as this inventory's hi
 | XIII · Untitled | Skeleton, scythe, dark ground and scattered heads or limbs | Use scythe-shaped clearing lanes and stubble squares. Clear a marked crop for its support effect and let the stubble supply a known replacement. |
 | XIV · Temperance | Winged figure, two vessels, stream between them, high and low positions | Pour between basins with distinct capacities. An overflow channel connects them. The decision is how much to transfer while keeping both within their marks. |
 | XV · Devil | Winged figure, face on the torso, pedestal, raised implement, two tethered figures, cords | Tie two loose loads to a post so one can hold the other above a socket. The second face can show the shared load. Cut the tether once both loads have safe destinations. |
-| XVI · Tower | Masonry, openings, displaced crown, upward burst, falling figures, scattered drops | Separate a removable keystone from the foundation. Once it clears, the crown and rubble fall into marked cells and open a route. |
+| XVI · House of God | Masonry, openings, displaced crown, upward burst, falling figures, scattered drops | Separate a removable keystone from the foundation. Once it clears, the crown and rubble fall into marked cells and open a route. |
 | XVII · Star | Large star and smaller stars, two ewers, water and bank, vegetation and bird | Divide one pour between a stream channel and a seed bed. A star marker records a completed branch. A bird can carry a relic between two fixed perches. |
 | XVIII · Moon | Frontal moon, rays and drops, two towers, two canids, pool and crustacean | Use two light sockets to control guarded banks. A Cup action lures the crustacean from the pool toward a marked exit. Use reflected light to affect the far tower. |
 | XIX · Sun | Sun and rays, two figures, low wall and falling drops | Let the wall cast a grid shadow. Open a window to charge one yard while protecting a seedling or freeing the route between the two figures. |
