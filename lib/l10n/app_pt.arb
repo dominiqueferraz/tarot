@@ -8,7 +8,7 @@
   "reserveAllLocked": "Conquiste um arcano para usar seu poder.",
   "reserveChoose": "Escolha um arcano",
   "reserveMagicianAward": "A Maga já pode entrar na sua reserva. No capítulo dela, metade das cartas que você ganhar será a Maga.",
-  "reservePlacementRule": "Segure o símbolo de naipe simples que deseja substituir. Deslize até um arcano conquistado para ler seu poder. Solte sobre um arcano com estoque para colocá-lo sem gastar uma jogada ou volte ao naipe para cancelar. Os cadeados indicam arcanos ainda não conquistados. Você também pode tocar nos símbolos acima do tabuleiro, escolher um arcano e tocar em um naipe destacado.",
+  "reservePlacementRule": "Segure o símbolo de naipe simples que deseja substituir. Deslize até um arcano conquistado para ler seu poder. Solte sobre um arcano com estoque para colocá-lo sem gastar uma jogada ou volte ao naipe para cancelar. Os cadeados indicam arcanos ainda não conquistados. Você também pode tocar no medidor no topo do tabuleiro, escolher um arcano e tocar em um naipe destacado.",
   "reservePlacementTitle": "Como colocar um Arcano",
   "reserveDrawRule": "Se você só tem um Arcano, toda recompensa será essa carta. Com vários Arcanos, metade dos sorteios dá a carta do capítulo da fase, e os outros Arcanos dividem a outra metade igualmente. Se a carta do capítulo ainda estiver bloqueada, todos os Arcanos desbloqueados têm a mesma chance.",
   "reserveEarned": "{card} entrou na sua reserva",

@@ -174,7 +174,7 @@ void main() {
     );
   });
   testWidgets(
-    'reserve stock digits keep the orchard grid and stock buttons in place',
+    'the board gauge stays beside the move counter as reserve stock changes',
     (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(393, 852);
@@ -199,16 +199,34 @@ void main() {
         final geometry = {
           for (final key in [
             'element-board',
-            'arcana-reserve-tray',
-            'reserve-wheel',
+            'board-moves-background',
+            'puzzle-board-tray',
             'reserve-gauge',
           ])
             key: tester.getRect(find.byKey(ValueKey(key))),
         };
+        final gauge = geometry['reserve-gauge']!;
+        expect(geometry['puzzle-board-tray']!.contains(gauge.center), isTrue);
+        expect(gauge.bottom, lessThanOrEqualTo(geometry['element-board']!.top));
+        expect(
+          gauge.right,
+          lessThanOrEqualTo(geometry['board-moves-background']!.left),
+        );
+        expect(find.byType(ArcanaSymbol), findsNothing);
         if (previous != null) {
           expect(geometry, previous, reason: 'count $count');
         }
         previous = geometry;
+        tester.view.physicalSize = const Size(320, 640);
+        await tester.pumpAndSettle();
+        final compactGauge = tester.getRect(
+          find.byKey(const Key('reserve-gauge')),
+        );
+        final compactMoves = tester.getRect(
+          find.byKey(const Key('board-moves-background')),
+        );
+        expect(compactGauge.bottom, lessThanOrEqualTo(compactMoves.top));
+        tester.view.physicalSize = const Size(393, 852);
         expect(tester.takeException(), isNull);
       }
     },
@@ -256,7 +274,7 @@ void main() {
       await tester.ensureVisible(play);
       await tester.tap(play);
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('reserve-wheel')));
+      await tester.tap(find.byKey(const Key('reserve-gauge')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('arcana-choice-empress')), findsOneWidget);
       await tester.tap(find.byKey(const Key('arcana-wheel-origin')));

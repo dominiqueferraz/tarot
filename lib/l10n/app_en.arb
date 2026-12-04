@@ -8,7 +8,7 @@
   "reserveAllLocked": "Earn an Arcana to use its power.",
   "reserveChoose": "Choose an Arcana",
   "reserveMagicianAward": "The Magician can now join your reserve. In her chapter, she appears in half your card rewards.",
-  "reservePlacementRule": "Hold the plain suit pip you want to replace. Slide to an earned symbol to read its power. Lift on a stocked symbol to place it for free, or return to the pip to cancel. Locks mark unearned Arcana. You can also tap the symbols above the board, choose an Arcana, then tap a highlighted pip.",
+  "reservePlacementRule": "Hold the plain suit pip you want to replace. Slide to an earned symbol to read its power. Lift on a stocked symbol to place it for free, or return to the pip to cancel. Locks mark unearned Arcana. You can also tap the gauge at the top of the board, choose an Arcana, then tap a highlighted pip.",
   "reservePlacementTitle": "Placing an Arcana",
   "reserveDrawRule": "If you own one Arcana, every reward is that card. With several, the level’s chapter card gets half the draws and the others share the rest equally. If the chapter card is locked, each unlocked card is equally likely.",
   "reserveEarned": "{card} added to your reserve",

@@ -1051,6 +1051,22 @@ class _ElementPageState extends State<ElementPage>
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final puzzle = widget.puzzle;
+    final countersWidth =
+        BoardStyle.controlSize * (deal.level.goals.length + 1) +
+        BoardStyle.trayInset * 2;
+    final padding = MediaQuery.paddingOf(context);
+    const insets = IllustratedBoardLayout.safeInsets;
+    final availableRailWidth =
+        MediaQuery.sizeOf(context).width -
+        math.max(insets.left, padding.left) -
+        math.max(insets.right, padding.right) -
+        2 * BoardStyle.trayInset;
+    final stackGauge =
+        hasReserve &&
+        availableRailWidth < countersWidth + BoardStyle.statusHeight;
+    final railHeight = !hasReserve
+        ? BoardStyle.compactStatusHeight
+        : BoardStyle.statusHeight + (stackGauge ? BoardReadout.height : 0);
     return PopScope(
       canPop: allowPop,
       onPopInvokedWithResult: (popped, _) {
@@ -1090,37 +1106,17 @@ class _ElementPageState extends State<ElementPage>
                   widget.artwork,
                   widget.catalog,
                 ),
-                frameBelowHeaderStatus: hasReserve,
-                headerStatus: hasReserve
-                    ? _ReserveBar(
-                        reserve: widget.reserve!,
-                        chance: _rolledChance ?? widget.reserve!.chance,
-                        cards: widget.earnedArcana,
-                        selected: _placing,
-                        onOpen: (anchor) {
-                          if (pointer == null && path.isEmpty) {
-                            _openWheel(anchor);
-                          }
-                        },
-                        onHelp: () => showElementHelp(
-                          context,
-                          {
-                            ...widget.helpProgress.revealed,
-                            HelpMechanic.arcanaReserve,
-                          },
-                          widget.artwork,
-                          widget.catalog,
-                          startAt: HelpMechanic.arcanaReserve,
-                        ),
-                      )
-                    : const SizedBox.shrink(),
+                fitSubject: hasReserve,
+                statusHeight: railHeight,
                 minimumRailWidth:
                     deal.level.goals.keys.any((tile) => tile.numbered)
-                    ? BoardStyle.controlSize * (deal.level.goals.length + 1) +
-                          BoardStyle.trayInset * 2
+                    ? countersWidth +
+                          (hasReserve && !stackGauge
+                              ? BoardStyle.statusHeight
+                              : 0)
                     : 0,
                 rail: SizedBox(
-                  height: BoardStyle.compactStatusHeight,
+                  height: railHeight,
                   child: Row(
                     children: [
                       Expanded(
@@ -1146,7 +1142,22 @@ class _ElementPageState extends State<ElementPage>
                         ),
                       ),
                       const SizedBox(width: 6),
-                      BoardMovesCounter(remaining: deal.remaining),
+                      Flex(
+                        direction: stackGauge ? Axis.vertical : Axis.horizontal,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          if (hasReserve)
+                            _ReserveGaugeButton(
+                              chance: _rolledChance ?? widget.reserve!.chance,
+                              onOpen: (anchor) {
+                                if (pointer == null && path.isEmpty) {
+                                  _openWheel(anchor);
+                                }
+                              },
+                            ),
+                          BoardMovesCounter(remaining: deal.remaining),
+                        ],
+                      ),
                     ],
                   ),
                 ),

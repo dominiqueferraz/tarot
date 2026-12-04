@@ -595,18 +595,6 @@ class _WheelBackdrop extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2;
     canvas.drawRRect(hole, pen);
-    final delta = layout.center - layout.anchor.center;
-    if (delta.distance > layout.diameter / 2) {
-      final unit = delta / delta.distance;
-      final start =
-          layout.anchor.center +
-          unit *
-              math.min(
-                layout.anchor.width / (2 * unit.dx.abs()),
-                layout.anchor.height / (2 * unit.dy.abs()),
-              );
-      canvas.drawLine(start, layout.center - unit * layout.diameter / 2, pen);
-    }
   }
 
   @override

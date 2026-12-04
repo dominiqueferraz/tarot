@@ -35,7 +35,7 @@ class IllustratedBoardLayout extends StatefulWidget {
     required this.onHelp,
     required this.rail,
     required this.board,
-    this.frameBelowHeaderStatus = false,
+    this.fitSubject = false,
     this.headerStatus = const SizedBox.shrink(),
     this.statusHeight = BoardStyle.compactStatusHeight,
     this.minimumRailWidth = 0,
@@ -45,13 +45,15 @@ class IllustratedBoardLayout extends StatefulWidget {
     super.key,
   });
 
+  static const safeInsets = EdgeInsets.fromLTRB(7, 5, 7, 9);
+
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final int phase;
   final String title, objective;
   final VoidCallback onBack, onHelp;
   final Widget headerStatus, rail;
-  final bool frameBelowHeaderStatus;
+  final bool fitSubject;
   final double statusHeight, minimumRailWidth;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
@@ -79,12 +81,12 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         artwork: widget.artwork,
         artAnchor: _artAnchor,
         headerAnchor: _headerAnchor,
-        fitSubject: widget.frameBelowHeaderStatus,
+        fitSubject: widget.fitSubject,
         trayAnchor: _trayAnchor,
         feedback: widget.feedback,
         animation: widget.animation,
         child: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
+          minimum: IllustratedBoardLayout.safeInsets,
           child: LayoutBuilder(
             builder: (context, viewport) {
               const diameter = 60.0;
@@ -102,9 +104,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                     child: SizedBox(
                       width: double.infinity,
                       child: StoryPlaque(
-                        key: widget.frameBelowHeaderStatus
-                            ? null
-                            : _headerAnchor,
+                        key: _headerAnchor,
                         title: widget.title,
                         subtitle: widget.objective,
                         titleSize: compactTitle ? 19 : 25,
@@ -168,11 +168,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                           final canFitTargetPitch =
                               maxBoardWidth >=
                               widget.puzzle.size.columns * targetPitch;
-                          final sceneChromeHeight =
-                              widget.frameBelowHeaderStatus
-                              ? 0.0
-                              : BoardStyle.headingStatusHeight +
-                                    BoardStyle.sceneGap;
+                          const sceneChromeHeight =
+                              BoardStyle.headingStatusHeight +
+                              BoardStyle.sceneGap;
                           final minimumPitch = screen.width >= 580
                               ? 36.0
                               : 22.0;
@@ -253,7 +251,6 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     required double trailingBleed,
   }) {
     final status = ConstrainedBox(
-      key: widget.frameBelowHeaderStatus ? _headerAnchor : null,
       constraints: const BoxConstraints(
         minHeight: BoardStyle.headingStatusHeight,
       ),

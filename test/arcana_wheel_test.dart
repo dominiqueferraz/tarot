@@ -41,6 +41,7 @@ Future<void> checkEarnedWheel(
   );
   await tester.pumpAndSettle();
   await openPhase(tester, '093');
+  await capture?.call('board');
   final board = tester.getRect(find.byKey(const Key('element-board')));
   final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
   final pitch = board.width / puzzle.size.columns;
@@ -169,6 +170,7 @@ Future<void> checkEarnedWheel(
     findsOneWidget,
   );
   expect(tester.getRect(find.byKey(const Key('element-board'))), board);
+  await capture?.call('placed');
 }
 
 void main() {

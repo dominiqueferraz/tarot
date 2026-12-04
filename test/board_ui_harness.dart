@@ -321,14 +321,6 @@ final class BoardUiHarness {
       fitSubject: world.fitSubject,
     );
     final figure = composition.foolVerticalBoundsIn(painting);
-    final reserve = find.byKey(const Key('arcana-reserve-tray'));
-    if (reserve.evaluate().isNotEmpty) {
-      expect(
-        figure.top,
-        greaterThanOrEqualTo(tester.getRect(reserve).bottom - screen.top + 5),
-        reason: '$label character below Arcana reserve',
-      );
-    }
     expect(
       figure.top,
       greaterThan(header.bottom),

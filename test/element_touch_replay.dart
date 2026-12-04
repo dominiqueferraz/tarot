@@ -13,7 +13,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
-import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
@@ -1152,11 +1151,9 @@ Future<void> checkArcanaReserve(
   await openPhase(tester, puzzle.id);
   final s = lookupAppLocalizations(const Locale('en'));
   expect(find.text(s.reserveSetup), findsOneWidget);
-  final tray = tester.getRect(find.byKey(const Key('arcana-reserve-tray')));
-  final plaque = tester.getRect(find.byType(StoryPlaque));
-  expect(tray.top - plaque.bottom, closeTo(8, .01));
-  await tester.tap(find.byKey(const Key('reserve-gauge')));
+  await tester.tap(find.byTooltip(s.howToPlay));
   await tester.pumpAndSettle();
+  await selectHelpLesson(tester, s, s.reserveTitle);
   expect(find.text(s.howToPlay), findsOneWidget);
   expect(find.text(s.reserveTitle).hitTestable(), findsOneWidget);
   await captureState?.call('help-earn');
@@ -1189,7 +1186,7 @@ Future<void> checkArcanaReserve(
     if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
-  await tester.tap(find.byKey(const Key('reserve-wheel')));
+  await tester.tap(find.byKey(const Key('reserve-gauge')));
   await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('arcana-choice-fool')));
   await tester.pumpAndSettle();
