@@ -37,9 +37,34 @@ void main() {
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
-    'the first cascade asks about slow mode after the cards fire',
-    (tester) =>
-        checkFirstCascadeSpeed(tester, loadedArt: art, loadedCatalog: catalog),
+    'accepted powers give one light impact through the first cascade',
+    (tester) async {
+      final impacts = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        (call) async {
+          if (call.method == 'HapticFeedback.vibrate') {
+            impacts.add(call.arguments);
+          }
+          return null;
+        },
+      );
+      addTearDown(
+        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          SystemChannels.platform,
+          null,
+        ),
+      );
+      await checkFirstCascadeSpeed(
+        tester,
+        loadedArt: art,
+        loadedCatalog: catalog,
+      );
+      expect(impacts, [
+        'HapticFeedbackType.lightImpact',
+        'HapticFeedbackType.lightImpact',
+      ]);
+    },
   );
   testWidgets(
     'forming a Four during Sulfur burnout uses a normal refill',

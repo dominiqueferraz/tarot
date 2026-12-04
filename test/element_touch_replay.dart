@@ -235,6 +235,10 @@ Future<void> checkFirstCascadeSpeed(
     for (final cell in path.skip(1)) {
       await gesture.moveTo(center(cell));
     }
+    if (cascade && captureFrame != null) {
+      await tester.pumpAndSettle();
+      await captureFrame('first-cascade-held-preview');
+    }
     await gesture.up();
     await tester.pumpAndSettle();
     expect(deal.play(path), isTrue);
@@ -669,6 +673,31 @@ Future<void> replayElementChapter(
             await tester.pump();
             expect(arrow, findsOneWidget);
           }
+        }
+        if (stroke.hasAreaEffect) {
+          await tester.pump();
+          final first = stroke.resolutions.first;
+          final expected = {...first.targets, ...first.disappearing};
+          final selected = find.descendant(
+            of: grid,
+            matching: find.byWidgetPredicate(
+              (w) => w is Semantics && w.properties.selected == true,
+            ),
+          );
+          expect(
+            selected.evaluate().map((e) {
+              final box = e.renderObject! as RenderBox;
+              final at =
+                  box.localToGlobal(box.size.center(Offset.zero)) -
+                  rect.topLeft;
+              return puzzle.size.cellAt(
+                (at.dx / pitch).floor(),
+                (at.dy / pitch).floor(),
+              )!;
+            }).toSet(),
+            expected,
+            reason: '${edition.name} ${puzzle.id} ${stroke.kind} first hit',
+          );
         }
         if (tutorialFill) {
           await tester.pump();

@@ -50,6 +50,11 @@ class ElementStroke {
   final Map<int, int> sparkHits;
   final int stoneDamage;
   bool get cascades => resolutions.length > 1;
+  bool get hasAreaEffect =>
+      kind != ElementMove.trace && kind != ElementMove.make;
+  Set<int> get firstImpact => resolutions.isEmpty
+      ? cells
+      : {...resolutions.first.targets, ...resolutions.first.disappearing};
   final ElementMove kind;
   final List<int> path;
   final Set<int> cells;
@@ -401,11 +406,13 @@ class ElementDeal {
     return best;
   }
 
+  List<int> get _shuffleCells => [
+    for (var i = 0; i < board.length; i++)
+      if (board[i] != ElementTile.water && board[i] != ElementTile.stone) i,
+  ];
+
   void _shuffleBoard() {
-    final cells = [
-      for (var i = 0; i < board.length; i++)
-        if (board[i] != ElementTile.water && board[i] != ElementTile.stone) i,
-    ];
+    final cells = _shuffleCells;
     final pieces = [for (final i in cells) board[i]];
     final random = math.Random(_seed ^ moves);
     final shapes = outlines.where((o) => !_blocked(o)).toList();
@@ -559,7 +566,9 @@ class ElementDeal {
           ? [
               (
                 origin: origin,
-                targets: cells,
+                targets: kind == ElementMove.renew
+                    ? _shuffleCells.toSet()
+                    : cells,
                 footprint: cells,
                 disappearing: {
                   if (origin != null) origin else ...cells,

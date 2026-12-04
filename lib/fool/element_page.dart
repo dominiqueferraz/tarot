@@ -426,16 +426,13 @@ class _ElementPageState extends State<ElementPage>
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
-    if (!deal.finished &&
-        route.length > 1 &&
-        action != null &&
-        deal.followsLesson(action)) {
-      widget.onTrace?.call();
+    final accepted =
+        !deal.finished && action != null && deal.followsLesson(action);
+    if (accepted) {
+      if (route.length > 1) widget.onTrace?.call();
+      if (action.hasAreaEffect) HapticFeedback.lightImpact();
     }
-    if (animate &&
-        action != null &&
-        action.resolutions.isNotEmpty &&
-        deal.followsLesson(action)) {
+    if (animate && accepted && action.resolutions.isNotEmpty) {
       final hitDuration = GameMotion.durationOf(
         context,
         Duration(
@@ -942,7 +939,9 @@ class _ElementPageState extends State<ElementPage>
         ),
       );
     }
-    if (action.kind == ElementMove.renew && cell != action.path.first) {
+    if (action.kind == ElementMove.renew &&
+        cell != action.path.first &&
+        resolution.targets.contains(cell)) {
       return FadeTransition(opacity: ReverseAnimation(phase), child: glyph);
     }
     if (tile.grain && resolution.targets.contains(cell)) {
@@ -964,10 +963,10 @@ class _ElementPageState extends State<ElementPage>
         child: glyph,
         builder: (context, child) {
           final t = phase.value, fade = dissolve.value;
-          final scale =
-              1 + (card ? .20 : .10) * math.sin(t * math.pi) - fade * .42;
+          final lift = math.sin(math.pi * const Interval(0, .56).transform(t));
+          final scale = 1 + (card ? .20 : .14) * lift - fade * .42;
           return FractionalTranslation(
-            translation: Offset(0, -fade * (card ? .38 : .24)),
+            translation: Offset(0, -.07 * lift - fade * (card ? .38 : .24)),
             child: Transform.rotate(
               angle: card ? -.22 * fade : 0,
               child: Transform.scale(scale: scale, child: child),
@@ -1076,8 +1075,13 @@ class _ElementPageState extends State<ElementPage>
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
     final displayed = guided ?? preview;
-    final guidedSweep =
-        guided?.kind == ElementMove.diamond && !guided!.cascades;
+    final areaPreview =
+        displayed != null &&
+            displayed.hasAreaEffect &&
+            deal.followsLesson(displayed)
+        ? displayed.firstImpact
+        : const <int>{};
+    final lift = preview != null && !MediaQuery.disableAnimationsOf(context);
     final shot = firing?.resolutions[_wave];
     final origin = shot?.origin;
     final burst = switch (firing?.kind) {
@@ -1089,15 +1093,6 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.transmute => 'magician-drop',
       ElementMove.trace || ElementMove.make || null => null,
     };
-    final tapPreview = displayed?.kind == ElementMove.tap
-        ? displayed!.resolutions.first.footprint
-        : null;
-    final sparkPreview = displayed?.kind == ElementMove.spark
-        ? <int>{
-            ...displayed!.path,
-            for (final line in displayed.sparkLines) ...line.skip(1),
-          }
-        : null;
     final watchedSulfur = guided != null && widget.puzzle.id == '025'
         ? {
             ...guided.burnouts,
@@ -1109,16 +1104,9 @@ class _ElementPageState extends State<ElementPage>
         : const <int>{};
     final highlighted = !_falling && origin != null && tiles[origin].numbered
         ? shot!.footprint
-        : sparkPreview ??
-              tapPreview ??
-              preview?.cells ??
-              (guidedSweep
-                  ? guided.cells
-                  : guided != null && guided.cascades
-                  ? guided.cells
-                        .where((cell) => deal.board[cell].numbered)
-                        .toSet()
-                  : watchedSulfur);
+        : displayed?.hasAreaEffect == true
+        ? areaPreview
+        : preview?.cells ?? watchedSulfur;
     final filling = displayed?.kind == ElementMove.make;
     final arrowEnds = filling
         ? [displayed!.path.last]
@@ -1244,6 +1232,7 @@ class _ElementPageState extends State<ElementPage>
                   height: pitch,
                   child: Semantics(
                     container: tiles[i] == ElementTile.stone,
+                    selected: areaPreview.contains(i) ? true : null,
                     button:
                         tiles[i] != ElementTile.water &&
                         tiles[i] != ElementTile.stone,
@@ -1259,7 +1248,9 @@ class _ElementPageState extends State<ElementPage>
                           : DecorationPosition.background,
                       decoration: BoxDecoration(
                         color: highlighted.contains(i)
-                            ? const Color(0x70F6CC61)
+                            ? areaPreview.contains(i)
+                                  ? const Color(0x45F6CC61)
+                                  : const Color(0x70F6CC61)
                             : null,
                         border:
                             focus.hasFocus &&
@@ -1275,6 +1266,24 @@ class _ElementPageState extends State<ElementPage>
                               padding: EdgeInsets.all(pitch * .10),
                               child: firing != null
                                   ? _firingGlyph(i, pitch, firing!)
+                                  : lift && areaPreview.contains(i)
+                                  ? TweenAnimationBuilder<double>(
+                                      tween: Tween(begin: 1, end: 1.12),
+                                      duration: GameMotion.durationOf(
+                                        context,
+                                        const Duration(milliseconds: 220),
+                                      ),
+                                      curve: Curves.easeOutCubic,
+                                      builder: (_, scale, child) =>
+                                          Transform.scale(
+                                            scale: scale,
+                                            child: child,
+                                          ),
+                                      child: ElementGlyph(
+                                        shapeAt(i),
+                                        widget.artwork,
+                                      ),
+                                    )
                                   : _settlingGlyph(i, pitch, shapeAt(i)),
                             ),
                     ),
@@ -1504,21 +1513,6 @@ class _CardBurst extends CustomPainter {
           ..strokeWidth = pitch * .041
           ..color = core.withValues(alpha: fade);
         canvas.drawLine(tail, tip, brush);
-        if (travel > .82) {
-          final radius = pitch * (.07 + .17 * t);
-          brush
-            ..strokeWidth = pitch * .033
-            ..color = ink.withValues(alpha: fade);
-          for (var k = 0; k < 4; k++) {
-            final angle = math.pi * (.25 + k * .5);
-            final dir = Offset(math.cos(angle), math.sin(angle));
-            canvas.drawLine(
-              target + dir * radius,
-              target + dir * (radius + pitch * .09),
-              brush,
-            );
-          }
-        }
       }
     }
     if (index + 1 < action.resolutions.length &&
