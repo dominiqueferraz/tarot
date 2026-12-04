@@ -31,7 +31,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 094 · Picking Ladder. Reach the last pear on the high branch. | Timing | Salt, Sulfur, Sixes | Fire the Three diagonally before the high fruit falls, or grow it into a Four that reaches along the ladder. The ready Six opens a different long diagonal. |
 | 095 · Basket Court. Pack the last crate before dusk. | Rest | Salt, Sulfur, Threes | Fill the ordinary blank with the three Cups below the crates or close the Coin rectangle first. The choice changes the cards available to pack the fruit. |
 | 096 · The Cider Press. Clamp a card where its shot will count. | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
-| 097 · Blighted Row. Save the fruit along the silvered row. | Mastery | Salt, Sulfur, Fives, Copper | The paired beads threaten the blighted row. The Five’s ring or the long Four can hit the pocket, or the player can trace the beads and leave the cards and copper for another move. |
+| 097 · Blighted Row. Save the fruit along the silvered row. | Mastery | Salt, Sulfur, Fives, Copper | The Five at D4 reaches the cooling ingot at E5 and the Four at E3. Fire it directly, or bend a spark through the powders to set off that chain and harvest the ingot on the same stroke. |
 | 098 · Lamp Walk. Open the lane to the unlit lamp. | Reprise | Salt, Sulfur, Fours, stone | Keep the book for its next column while the press holds a fill, or spend the row and use the long Four at the foot of the lamp walk to reach the stone. |
 | 099 · Root Cellar. Carry the last ingots out of the cellar. | Mastery | Salt, Sulfur, Sixes, Copper | The Wand at C2 can feed a Five on the press along C2–D2–E2–E3–E4–D4. Grow at C3 first and that opening Wand becomes a Two while the metal cools. |
 | 100 · The Mother Tree. Light the lamp beneath the old pear tree. | Encounter | Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |
@@ -63,7 +63,7 @@ The optional lessons at 076, 091 and 096 accept either opening choice. The nurse
 | 094 | 14 / 16 / 16 / 30 | `F4 F3` → `E4` | 12 Salt | E4 (Salt, Six) |
 | 095 | 12 / 15 / 15 / 24 | `D5` → `B2 E2 E5 B5 B2` | 3 Salt, 2 Sulfur | D5 (Sulfur, Three) |
 | 096 | 11 / 11 / 15 / 20 | `D4` → `A3 B3 C3 C4` | 6 Salt, 6 Sulfur | D4 (Sulfur, Four, stone) |
-| 097 | 6 / 9 / 9 / 14 | `E3` → `C2 C3 D3` | 1 Salt, 2 Sulfur | E3 (Salt, Sulfur, Copper, Five) |
+| 097 | 6 / 9 / 8 / 15 | `E3` → `C2 D2 D3 C3` | 1 Salt | D2 D3 C3 C2 (Salt, Sulfur, Five, Copper) |
 | 098 | 13 / 14 / 15 / 29 | `D4` → `C6` | 1 Salt | D6 (Salt, Four, stone) |
 | 099 | 9 / 11 / 11 / 19 | `C5 B5 B4` → `C1 C2 C3` | 1 Salt | C1 E1 E3 C3 C1 (Salt, Six) |
 | 100 | 7 / 9 / 10 / 18 | `C3 B3 B4 C4` → `C2 D2` | 4 Salt, 1 Sulfur | E2 G4 E6 C4 E2 (Salt, Sulfur, Copper) |
@@ -95,10 +95,12 @@ Two independent limited-scan cohorts use seeds 0–511 and 10000–10511. The fi
 | 094 | Normal | 27 | 368 | 386 | 87 |
 | 095 | Normal | 21 | 390 | 394 | 109 |
 | 096 | Hard | 18 | 262 | 258 | 104 |
-| 097 | Super Hard | 12 | 135 | 131 | 85 |
+| 097 | Extra Hard | 12 | 121 | 114 | 36 |
 | 098 | Normal | 25 | 394 | 376 | 109 |
 | 099 | Hard | 16 | 261 | 250 | 72 |
 | 100 | Hard | 16 | 232 | 240 | 63 |
+
+On 097, a separate full-board player always takes the greatest immediate goal progress. It clears 34 of 128 attempts with shuffled ties and loses with ties taken in engine order.
 
 ## Dealt trumps
 
@@ -114,7 +116,7 @@ Each pair below starts with a fresh deal. The first route spends an available tr
 | 092 | Empress | 14 / 8 | E6 on move 13 |
 | 093 | Empress | 13 / 9 | B4 on move 6 |
 | 094 | Empress | 18 / 14 | A3 on move 9 |
-| 097 | Magician | 9 / 6 | F7 on move 4 |
+| 097 | Magician | 7 / 6 | E6 on move 6 |
 | 098 | Popess | 13 / 17 | C4 on move 12 |
 | 099 | Empress | 9 / 9 | C5 on move 4 |
 | 100 | Empress | 11 / 7 | D4 on move 1 |
@@ -138,6 +140,8 @@ The board tests exercise the five teaching decisions, both encounter openings an
 ## Board and device checks
 
 The native iPhone replay covers all 25 orchard levels by touch, including the five debut gestures and Grow’s preview before release. At 100 it checks that harvesting the Copper and growing the Six each light the mother tree’s lamp. [iOS orchard replay](../../integration_test/orchard_campaign_test.dart)
+
+The revised Blighted Row cleared in six moves by touch on iPhone 17 (iOS 27.0) in Scenic and Minimal.
 
 The archive and orchard share a harness that checks the dimensions of the shipped paintings and the framing of each figure on the board and in its preview. The original iPhone 17 art review covered 25 boards and 25 previews per edition. At 076, 081, 086, 091, 096 and 100, the sampled playfield region matched the earlier Scenic capture pixel for pixel. [Shared board harness](../../test/board_ui_harness.dart) · [Painting asset checks](../../test/app_test.dart)
 

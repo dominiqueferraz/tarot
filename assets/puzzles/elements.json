@@ -3174,16 +3174,16 @@
         ".WOCCCO"
       ],
       "openingValues": {
-        "E4": 5,
         "F2": 2,
         "F4": 2,
-        "E3": 4
+        "E3": 4,
+        "D4": 5
       },
       "goals": {
-        "a": 12,
-        "u": 12,
+        "a": 11,
+        "u": 8,
         "5": 1,
-        "r": 3
+        "r": 2
       },
       "seed": 512154,
       "maxRank": 6,
@@ -3192,7 +3192,7 @@
       "copperEvery": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 14,
+      "moves": 15,
       "par": 12,
       "difficulty": "superHard",
       "sulfurLines": true,

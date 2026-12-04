@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -77,6 +78,35 @@ void main() {
     expect(d.play([at('B5')]), isTrue);
     expect(d.progress[ElementTile.copperOre], 1);
     expect(d.progress[ElementTile.six], 1);
+  });
+
+  test('097 keeps immediate scoring below the Extra Hard clear ceiling', () {
+    bool clears(Random? tieBreaker) {
+      final d = deal(97);
+      while (!d.finished) {
+        final options = d.options(traceDepth: 4).toList();
+        if (tieBreaker != null) options.shuffle(tieBreaker);
+        var best = options.first;
+        var bestGain = d.gains(best);
+        for (final move in options.skip(1)) {
+          final gain = d.gains(move);
+          if (gain > bestGain) {
+            best = move;
+            bestGain = gain;
+          }
+        }
+        expect(d.play(best.path), isTrue);
+      }
+      return d.won;
+    }
+
+    expect(clears(null), isFalse);
+    const attempts = 128;
+    var wins = 0;
+    for (var seed = 0; seed < attempts; seed++) {
+      if (clears(Random(seed))) wins++;
+    }
+    expect(wins / attempts, lessThanOrEqualTo(.30));
   });
 
   for (final number in [91, 100]) {
