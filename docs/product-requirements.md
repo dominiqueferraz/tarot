@@ -2,15 +2,15 @@
 
 What Tarot Squared has to be, look like and prove. Rules live in [mechanics](mechanics.md). Powers live in [trumps](trumps.md). The order of play lives in the [campaign](campaign.md), and each level's purpose in the [level notes](levels/README.md). [All documents](README.md)
 
-The playable Fool prologue centres on one-pip suits, shapes and alchemical elements. The shared presentation, cadence and balance rules below apply. Ranked target, rank-up and delivery requirements describe the archived catalog. [Playable Fool prologue](mechanics.md#playable-fool-prologue)
+The element campaign spans the Fool and the Magician (001–050). It centres on suit traces, shapes, numbered cards and alchemical elements. The archived catalogs also support target play. Adjacent rank-ups, jumps and pip deliveries belong to the ranked rules. [Playable Fool prologue](mechanics.md#playable-fool-prologue)
 
-**Tarot Squared is a game about drawing paths and shapes through a changing field of tarot cards.** A player scans for what cards share, a suit or a rank, and decides what to trace, what to enclose and where to aim. The cards that leave make room for the next opportunity.
+**Tarot Squared is a game about drawing paths and shapes through a changing field of tarot cards.** A player spots matching pips, decides what to trace or enclose, and looks for numbered cards that can set off a chain. The cards that leave make room for the next opportunity.
 
 Design for a player who enjoys spotting a chain on a phone. The first level works with the sound off and without knowing tarot.
 
 ## Principles
 
-1. **One backbone.** Every stroke joins what cards share, a suit or a rank. Traces deliver or clear cards, adjacent rank-ups combine pips, and shapes arrange the board. A rule taught once keeps working the same way.
+1. **One backbone.** A trace clears matching pips or gathers elements. A shape can clear its area and fire the numbered cards it encloses. A rule taught once keeps working the same way.
 2. **Depth from combinations.** Add a rule only when the known ones stop giving new decisions.
 3. **Powers are on the board.** A trump is a card the player can see, move and spend. Nothing is armed from a hand.
 4. **Deterministic and unhurried.** The same choices give the same result. Nothing on the board runs on a clock.
@@ -20,9 +20,9 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 
 | Scale | The loop | Where the delight comes from |
 |---|---|---|
-| **The stroke** | Spot what cards share → draw → release → the board answers | The best strokes do two things at once, like a delivery whose power sets up the next jump |
+| **The stroke** | Spot what cards share → draw → release → the board answers | The best strokes do two things at once, like a rectangle that collects Salt and sets off a numbered card |
 | **The board** | Read the goal → take an opportunity → read the fall → adapt | Finding another use for a card or trump while there is still time |
-| **The chapter** | Meet a new trump → learn where it is worth firing → use it in an encounter | The power becomes part of the deck, and the place changes |
+| **The chapter** | Meet a new trump → learn where it is worth firing → use it on a later board | A familiar power opens a new move in a different layout |
 | **The campaign** | Learn a rule → meet it in new combinations → meet the next | Using familiar things in a way that is new but predictable |
 
 **Rules that protect the loop**
@@ -38,7 +38,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 
 ## Several ways to clear a level
 
-Aim for three different approaches on an ordinary level and two on a tightly measured one or an encounter. Count approaches by what the player does differently with a target, card, fall or trump. Every clear within the limit earns the same progress. Par and extra stars reward efficiency. After a plausible weak move, a clear should still be reachable within the limit.
+Aim for three different approaches on an ordinary level and two on a tightly measured board or a chapter finale. Count approaches by what the player does differently with a target, card, fall or trump. Every clear within the limit earns the same progress. Par and extra stars reward efficiency. After a plausible weak move, a clear should still be reachable within the limit.
 
 ## The play surface
 
@@ -46,15 +46,15 @@ Use visible text for labels, controls, titles, values, a short puzzle objective 
 
 Use the board’s ivory paper and worn ink outline for dialogs and deal results. Separate the outer edge and the fine inner frame with the board’s paper gutter. Use the same frame and bordered close control for launch, help, lives, leaving, Settings, reset confirmation, and the Fool’s journey. Settings uses an unframed heading above its Game, Display and Sound tabs. Put the level medallion beside the title in launch, leave and result dialogs. Set dialog hearts directly on the paper. Use pale paper readouts for progress and fragments. Use indigo for primary actions, pale paper for secondary actions and muted persimmon for destructive confirmations. Fill the selected Settings tab with indigo. Keep action targets at least 48 logical pixels high and let them stack when the available width requires it. Use a localized close control at the top right when it provides a way to dismiss the dialog. Omit it when a labeled action provides the only way forward or back.
 
-**How to play.** Keep the title generic. Reveal Trace with the first card, Targets and Jumps with the first delivery, Shapes with the first square, Requests at 006, Trumps at 011, Powers at 016, Pivots at 031 and Diamonds at 036. Give each owned trump its own entry. Save revealed rules across retries, replays and launches. Reset Levels also resets the guide. Pair each rule with a small board diagram and a brief caption. Explain directional, fading and simultaneous targets once the player has met them. Give each revealed lesson a swipeable page with an animated board demonstration. Keep the title, close control, page arrows and an index of revealed lessons accessible. Show a still demonstration with reduced motion. In the element campaign, add lessons as their hints or pieces appear and retain them on the path and on replay. Use the same localized explanations in every deck theme.
+**How to play.** Keep the title generic. Reveal lessons as the player meets each rule. In the ranked archive, requests begin at 006, diamonds at 011 and the Fool at 016. Give each owned trump its own entry. Save revealed rules across retries, replays and launches. Reset Levels also resets the guide. Pair each rule with a small board diagram and a brief caption. Explain directional, fading and simultaneous targets once the player has met them. Give each revealed lesson a swipeable page with an animated board demonstration. Keep the title, close control, page arrows and an index of revealed lessons accessible. Show a still demonstration with reduced motion. In the element campaign, add lessons as their hints or pieces appear and retain them on the path and on replay. Use the same localized explanations in every deck theme.
 
 A clear shows the earned stars with equal space above and below the row, any earned reward, and one action. **Return to path** takes the player back to the campaign map and brings the newly unlocked puzzle into view. The player chooses a marker to open its launch dialog.
 
 **Orientation.** The mobile app uses upright portrait on iOS and Android. If the system supplies a wider window, center the same portrait viewport and keep the current puzzle in place.
 
 **Board sizes.** The reference board is **six columns by six rows**. Each board fixes its own footprint from the start of the board to the end. In portrait, fit square cells to the available width and height using slim gutters and a compact status rail. Reserve space above illustrated boards for the chapter character’s full figure and the active fixtures before sizing the grid. Wide and short boards can use the full available width. Taller grids and larger accessibility text can constrain the board by height.
-- **Footprint.** Each deal can choose its width and height independently. For portrait play, check reference sizes from 4 × 4 through 8 × 10. From 041, a board can use ruined stone walls to shape its playable area, such as at a quay, tower or riverbank. Upright courses of weathered stone and crumbling joints fill each wall cell and carry the illustrated terrain into the board. Chipped stone and rubble can extend across the grid lines, leaving nearby suit symbols clear. Walls block their assigned cells and carry accessible coordinate labels.
-- **Supply.** Measured boards default to 6 × 6 or smaller, so every piece can matter. Open boards and encounters may use the larger footprints for room to breathe.
+- **Footprint.** Each deal can choose its width and height independently. For portrait play, check reference sizes from 4 × 4 through 8 × 10. From 031, an element board can use breakable stone walls to shape its playable area, such as at a quay, tower or riverbank. Upright courses of weathered stone and crumbling joints fill each wall cell and carry the illustrated terrain into the board. Chipped stone and rubble can extend across the grid lines, leaving nearby suit symbols clear. Walls block their assigned cells and carry accessible coordinate labels.
+- **Supply.** Measured boards default to 6 × 6 or smaller, so every piece can matter. Open boards and chapter finales may use the larger footprints for room to breathe.
 - **Campaign mix.** Market Day at 010 introduces the 8 × 10 footprint. From 010 onward, use boards with six or seven columns and six or seven rows most often. Mix in compact boards for focused puzzles and roughly two or three larger boards per ten levels. Vary the gaps between larger boards as you author each chapter. Each numbered level keeps its footprint across entry, replay and retry.
 - **The limit is legibility.** Every cell must stay visible during tracing. Every piece must still pass the thumb-size recognition test on a narrow phone, which means cells of roughly 42 points or more across at eight columns. A card at the rank limit must be readable at that size.
 - **Size never earns a tier.** A bigger board is not a harder board. Like more colours, size alone never raises the rating.
@@ -63,22 +63,21 @@ Early levels arrange generous groups around a small number of targets. Leave use
 
 Put a quiet paper tableau in a full-screen illustrated landscape. Paint the live characters and fixtures directly into that landscape so it shows the effect of a move in the same world. Use the same storybook title plate, trail and card controls, paper board, and fine grid rules across puzzles. Set Return to Path and How to Play on worn ivory paper panels at the screen edges. Use the established watercolor suit silhouettes, with a cream-centered lozenge on the worn gold coin. Paint the settings as minimalist Japanese ink and light color on warm ivory paper. Use muted indigo, celadon, weathered ochre and occasional faded persimmon. Use the original board’s broken ink edge around the tray and counters, with a visible paper gutter between that edge and the finer grid frame. End the paper at the outer ink edge. Give the title its own worn outer ink line and a quieter inner rule with a visible paper gap. The move count and scoring suits sit on the tableau above the cells in matching pale-paper readouts with a worn ink edge. The move readout shows only the number and turns terracotta for the last four moves. The scoring suits keep their usual symbols. The move count has a localized accessibility label for the remaining moves. Use tabular sans-serif numerals for moves and progress, balanced padding around the move count, a quiet paper grid, and a clear outer rule. Keep progress within its target cell in a separate label. Stack the current value above the quota when an inline count would be too small to read. Center an enlarged level medallion over the top edge of the puzzle title plaque. Leave a visible gap between the Fool’s head and the title plaque. Keep his cap and face above the board. Align the banks of a stream, a tower window or the top of a shaft with the board feature it belongs to. A player should recognize a Cup by its bowl and a Wand by its cut branch at thumb size. Preserve the deck’s Marseille numbering and untitled XIII. Use English for the default card faces, interface, documentation and source text. Keep future translations in locale-specific resources.
 
-On a phone, the goal, every row, the illustration and any lasting power must be readable during play. Show a lasting power as its trump silhouette and remaining strokes in the status rail. Mouse, touch and keyboard all give access to the same paths, cancellation and retry after failure.
+On a phone, the goal, every row and the illustration must be readable during play. Mouse, touch and keyboard all give access to the same paths, cancellation and retry after failure.
 
 ### Cards on the board
 
 - **Ordinary cards** repeat their suit emblem to show rank, in a clear arrangement inside one cell. The suit silhouette stays recognizable at thumb size.
 - **Targets** keep their object artwork on a lightly tinted tile with a darker outline, with the scoring suit over its upper-right corner and progress below.
 - **Trumps** are small framed faces. [Appearance](trumps.md#appearance)
-- **Blank stones** are plain tiles with a fine rule.
-- **Court cards** add a small rank silhouette to the suit emblem: cap, horse's head, veil and crown.
+- **Blank cards** show where a suit trace can end to form a numbered card.
 - **Every type** passes the thumb-size and non-colour tests and carries a localized accessible label. New types add to the current emblems and palette. They don't restyle them.
 
 ### Scoring display
 
 In the playable Fool prologue, each goal pairs its artwork with the number remaining. Show Salt as a pale pile of grains with its alchemical symbol in the upper-right corner. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the same jester’s cap for the playable Fool in both editions.
 
-For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. When a lasting power is active, align its silhouette with the symbols and use the same gap before it. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
+For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 
 ### Board obstacles
 
@@ -88,11 +87,11 @@ Level 002 introduces water gaps as its only obstacle. A water cell blocks an ord
 
 **Opening footprints.** Keep 001 intact for the first tracing lesson. Give 002 an interior pool the player can enclose, 003 corner cutouts, 004 a side inlet and 005 a short channel. These are four distinct numbered levels with their own fixed layouts. Keep using irregular footprints in later chapters. Vary whether a gap changes the aim lane, the route around the board or the rectangle that fits. Keep the existing stroke and refill rules through these changes.
 
-Water is the only board obstacle before the Magician chapter. Later obstacles each use a debut slot, and so does any new way to clear a known obstacle. Give a removal a visible payoff, and give fixed and breakable stone distinct markings. [Obstacle rules](mechanics.md#later-board-rules) · [Schedule](campaign.md#schedule)
+Water is the only board obstacle before the Magician chapter. Later obstacles each use a debut slot, and so does any new way to clear a known obstacle. Give a removal a visible payoff, and give fixed and breakable stone distinct markings. [Obstacle rules](mechanics.md#water-and-obstacles) · [Schedule](campaign.md#schedule)
 
 ### One scene, one puzzle state
 
-Every outcome that affects success has an address on the grid: a cell, a marked stretch of track, an edge exit or a visible link between fixtures. The illustration gives that outcome scale, expression and sound. The move resolver supplies one ordered sequence of events to both views. The illustration has no separate physics, input, timer or victory condition.
+Show each outcome where it happens on the grid, whether a card fires, a target moves along its track or two linked targets gain progress. The illustration gives that outcome scale, expression and sound. The move resolver supplies one ordered sequence of events to both views. The illustration has no separate physics, input, timer or victory condition.
 
 In Scenic and Minimal, paint the chapter character, terrain and goal fixtures together with a shared perspective. Set each figure’s scale and footing against the doors, steps or other landmarks in its own painting. Carry the sharp terrain from the painting behind the board to the screen edges. Keep the horizon level and scale the painting uniformly. Place the figure’s weight-bearing foot and its contact shadow on the painted walking surface, align fixture feedback to the painted object and frame both above the board. Leave a visible stretch of dry walking surface ahead of the leading boot. As progress reaches a target, its fixture lights, fills or briefly pulses in place. With reduced motion, the fixture shows the new state immediately. Moving targets and their current values are tracked on the grid.
 
@@ -153,19 +152,8 @@ Choose the quotas and move budget together. Keep the opening goals small enough 
 
 - **First-attempt loss rate.** Record one unaided attempt per player per deal revision. Divide move-limit losses by resolved first attempts, which are wins plus move-limit losses. Record quits, facilitated attempts and retries separately. Report raw counts with the percentage and the revision, and keep experienced-player evidence separate when the cohorts differ.
 - **Guided deals.** The move limit includes paid tutorial strokes. Test guided deals with newcomers.
-- **Keep the restart cheap.** Encounters checkpoint at their phase change.
 
-**Where difficulty comes from**, gentlest first: the rank mix, the terrain around targets, the number of goals, switching suit requests, terrain, card types that block, moving and fading targets, and layers. Wilds ease a board, so [supply limits](trumps.md#supply-limits) hold trumps back.
-
-### Layers on hard levels
-
-A layer is a second set of conditions coupled to the board. Normal levels have none, Hard have one, Extra Hard have two set against each other.
-
-- **Inner constraint**, printed on the frame or goal. *Path:* every stroke turns, or none is longer than three. *Order:* play suits in a printed cycle. *Conservation:* never strand a suit. *Run:* ranks rise or fall along a trace. *The reading:* a small framed window ends showing a printed arrangement.
-- **Upper scene.** The illustration gets a state track with one position per column, moved only by addressed board events.
-- **Rules.** At most two couplings. Each layer can be read alone. No layer meets a rule in the chapter that introduces it.
-
-Each layer family needs approval and a debut slot.
+**Where difficulty comes from.** In the element campaign, vary the shape of the board, the mix of goals, how many moves remain before Salt hardens or Sulfur burns away, and the cards available for a chain. In the archives, the rank mix, target placement, switching suit requests, moving targets and fading progress also affect difficulty.
 
 ## Level validation
 
@@ -173,8 +161,8 @@ Validate each new or changed level before promoting it. When a shared rule chang
 
 1. **Replay the level.** Use the shipped catalog, rules and turn order from a fresh attempt. Record a clear, a materially different approach, a recovery from a weak move, a losing line, and a finish on the last move where the calibration calls for one.
 2. **Check the trumps.** Record a clear that fires a dealt trump and one that doesn't, with move counts and the decision it changes. On an awarding level, replay two different firings that both clear. If such a level needs its trump, write the one-line reason and test aims, shapes, diamonds and refill against it.
-3. **Check the strokes.** In the element prologue check suit quotas, open suit traces, the fall into the first square, wide and tall rectangles, diamond suit sweeps, arrows into eligible blank cards, the filled card’s suit and rank, suited numbered cards in openings and refills, numbered footprints, fresh Salt arrivals, mixed-stage Salt traces and corners, Salt rectangles, board-wide Salt diamonds, progressive damage and the Fool shuffle. On Magician deals verify separated wildcard landings and the traces and outlines they make available. In the ranked catalog confirm one-suit and four-suit corners at mixed ranks, trump corners, adjacent rank-up with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests, powers, pivots, and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening.
-4. **Check timing and completion.** Exercise the relevant movement, gate, fade, lasting power and refill boundary. Meeting all goals ends the level on that stroke.
+3. **Check the strokes.** In the element prologue check suit quotas, open suit traces, the fall into the first square, wide and tall rectangles, diamond suit sweeps, arrows into eligible blank cards, the filled card’s suit and rank, suited numbered cards in openings and refills, numbered footprints, fresh Salt arrivals, mixed-stage Salt traces and corners, Salt rectangles, board-wide Salt diamonds, progressive damage and the Fool shuffle. On Magician deals verify separated wildcard landings and the traces and outlines they make available. In the ranked catalog confirm one-suit and four-suit corners at mixed ranks, trump corners, adjacent rank-up with a remainder, jumps at every rank, blocked jumps, deliveries, refusals, requests and strokes that would change nothing. Check that the rank mix stays inside its planned rates after twenty strokes as well as at the opening. The ranked rules tests also exercise target powers and pivots. [Ranked rules tests](../test/marks_test.dart)
+4. **Check timing and completion.** Check that surviving elements age once per paid move and the board refills after each card in a chain. On target boards, check movement, gates and fading when enabled. Meeting all goals ends the level on that stroke.
 
 5. **Play through the app.** For a new or changed playable level, exercise the path preview, board gestures, objective and progress feedback, and win return to the path in Scenic and Minimal. Confirm that the same input has the same outcome in each theme. For levels with water, check the live board’s silhouette and test gestures along the shoreline, attempted crossings, enclosing rectangles, and the fall near gaps. Confirm replay and retry use the level’s fixed layout. Check failure and retry when that flow changes. For a shared presentation change, verify the affected states across themes, including each supported scoring-suit combination when suit indicators or connectors change. Run `bin/flutter analyze` and `bin/test` for app changes, and check the affected mobile platforms for native build, input, or layout changes.
 6. **Record the evidence.** Keep reference routes in the replay tests and the level notes. Record each route, its paid moves and final state, whether it meets par or uses the last move, and the test or playtest that verified it. Include theme and device coverage for app checks, and identify any coverage gaps. Derive par and the move limit from achieved clears and recovery room. A successful replay establishes a route and its cost. Claims about the shortest route or first-time-player difficulty require evidence specific to those claims. [Level notes](levels/README.md) · [Campaign difficulty harness](../test/campaign_difficulty_test.dart) · [App replays](../integration_test/first_deal_test.dart)
@@ -201,15 +189,13 @@ The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed
 
 **Campaign path.** Play opens an illustrated route that starts at the bottom and winds upward past numbered markers with their puzzle names. At 025 the Magician approaches from the right. Keep a visible strip of ground between her leading boot and the bend as the map scrolls, with her shadow beneath the boot. Show the player's best saved rating as filled and outlined stars below each rated marker. A clear made before ratings were saved gains a rating when the player clears the level again. The house icon returns to Home. Place the puzzle's How to Play button next to Home and open the same guide with the player's revealed topics. Place a card icon beside **The Fool** and the subtitle **Prologue** below. Tapping the title panel opens the framed Fool card from the player's selected deck. Its earned pieces settle into the illustration. Keep the image visible through the translucent unearned slots. Reduced motion places the pieces directly. Unlocked trail markers open a launch dialog over the map. Its content is the level number and title, illustration, full-width story goal on one line, exact targets, move limit, difficulty, the lives display, and Play and close controls. Teach mechanics with the live board and How to Play. Use the same goal on the puzzle screen. Give each playable stop a short errand in the chapter character’s voice. The Fool finds adventure in everyday mishaps along the river. The Magician treats the winter city as her workshop. Show every set of target counters in a full-width strip beneath the illustration. Pair each named target with its opening scoring suit and show its quota beside it. Locked stops display a lock and have no action. The number from the Path stays visible over the title during play.
 
-**Album.** Earned trumps live in an illustrated album, with their power and the levels that deal them. A clear and its award are saved together, exactly once, through replay, offline resume and device restore. Nothing is bought, drawn at random or spent between levels.
-
-**Deck shelf (proposed).** A level built around an edition's artwork unlocks that edition in the album. Editions change artwork only. [Deck reference](deck-reference.md)
+**Album.** The first clear of an awarding level earns its reward. In the element campaign, earning the Magician adds her card to the Fool’s journey display. Save each award with its clear so replaying a level preserves the reward.
 
 **Lives.** Show whole and broken hearts on the path, in launch previews, in the lives dialog, in exit confirmations and in failed results. While lives are recovering, show the earliest refill under the hearts in minutes and seconds. At zero lives, disable Play. Failed results show lives and the available actions without repeating suit totals.
 
-## Stories and encounters
+## Chapter stories
 
-Show the story where the puzzle resolves. The final level of each chapter has a figure or place ask for something in the chapter's rules. An encounter can change conditions between two visible phases on the same board. Show both goals, carry state across the transition, and keep dialogue skippable and replayable. Across 001–010, win dialogs reveal the Fool's journey. Use 70 × 120 mm proportions for displayed tarot faces. Avoid real-time combat.
+Show the story where the puzzle resolves. The final level of each chapter has a figure or place ask for something in the chapter's rules. Across 001–010, win dialogs reveal the Fool's journey. Use 70 × 120 mm proportions for displayed tarot faces. Avoid real-time combat.
 
 ## Production
 
@@ -221,19 +207,19 @@ Show the story where the puzzle resolves. The final level of each chapter has a 
 
 ## Commercial model and success criteria
 
-Proposed launch model: a free chapter through the first encounter, then a permanent campaign unlock. Later, complete story volumes. Restarts, hints and trumps are always included. Never sell moves, lives or restarts.
+Proposed launch model: a free first chapter, then a permanent campaign unlock. Later, complete story volumes. Restarts, hints and trumps are always included. Never sell moves, lives or restarts.
 
 | Gate | Evidence needed |
 |---|---|
 | Can a newcomer read the board? | Of ten new players, at least eight clear 001 on their first attempt with only the built-in guide, and can say why a corner fits |
-| Do players see suit **and** rank? | After 001, watch for unaided rank shapes. By 005, most players use both |
-| Do players understand rank-up? | After five levels, players can choose an adjacent pair and predict its destination rank and remainder |
-| Are jumps understood? | By 003, players jump over cards unprompted and can say how far a Three goes |
-| Are requests understood? | At 006, players can read the suit each pan wants after a hit |
-| Do powers change plans? | At 016, players fire a target partly for what it does to the board |
-| Are trumps understood? | After 011, players say what the Fool did, and choose to delay or lower one by 014 |
+| Can players make and fire a numbered card? | At 005, watch whether they can finish a suit trace in a blank and predict which cells the resulting card will hit |
+| Do players understand rank-up? | After five levels in the ranked archive, players can choose an adjacent pair and predict its destination rank and remainder |
+| Are jumps understood? | By 003 in the ranked archive, players jump over cards unprompted and can say how far a Three goes |
+| Are suit requests understood? | At 006 in the ranked archive, players can read the suit each pan wants after a hit |
+| Do powers change plans? | On a ranked test board with target powers enabled, players choose a delivery for its effect on nearby cards |
+| Are trumps understood? | After 021 in the element campaign, players can explain the Fool’s shuffle and choose when to use him on a later board |
 | Is the board less easy? | Compare legal shapes per turn, moves to clear and first-attempt losses with the previous rules |
-| Does it stay readable? | Inspect Threes, then Fives, on a narrow phone at eight columns |
+| Does it stay readable? | Inspect Threes and Fours on a narrow phone at eight columns |
 | Do players see choices? | Record how players used the key card and whether they changed plans after a fall |
 | Is difficulty genuine? | Log unhinted first attempts, moves used, stars, abandonment and explanations |
 | Can production scale? | Hours per accepted level across the Fool and the Magician |
