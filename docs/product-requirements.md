@@ -99,7 +99,7 @@ Start an effect at the touched card, carry it through its target, and let the ar
 
 ### Campaign audio
 
-Settings → Sound has separate Music and Sound effects levels. Both start at zero and persist between launches. Adjusting a slider previews that channel. During a deal, play the current level’s 30-second instrumental loop and the short ceramic chime on accepted traces. Pause for backgrounding and audio interruptions. Resume the current loop from its held position when the app is foregrounded and the platform permits it. Leaving a deal releases its loop.
+Settings → Sound has separate Music and Sound effects levels. Both start at zero and persist between launches. Adjusting a slider previews that channel. During a deal, play the current level’s 30-second instrumental loop and the short ceramic chime on accepted traces. Pause for backgrounding and audio interruptions. Resume the current loop from its held position when the app is foregrounded and the platform permits it. Music enters over 120 ms. Leaving a deal, backgrounding or a temporary focus loss releases audible voices over 180 ms while the audio device can still play. If the platform has already silenced output, hold the loop immediately. On an allowed return, fade the same loop up from silence at its held position. Interrupted trace chimes end.
 
 | Fool levels | Music | Magician levels | Music |
 |---|---|---|---|
@@ -108,6 +108,21 @@ Settings → Sound has separate Music and Sound effects levels. Both start at ze
 | 011–015 | Cast Off! · fiddle, ferry bell and a quickened refrain | 035–039 | Pilot Light · shuffle and short metallic flourishes |
 | 016–020 | The Counterweight · low pedal, hollow taps and a single whistle call | 040–044 | Missed Cue · pit march, false finale and a solo theremin entrance |
 | 021–024 | Far Bank · the opening tune returns in three-part harmony | 045–050 | Before the Sign Is Lit · three marimba strokes against two bass pulses and an approaching bell |
+
+Each Popess cue uses bass clarinet, viola and piano. Each Empress cue uses flute, fiddle and acoustic guitar. Each loop follows its five places in order.
+
+| Levels | Cue and form | Five scenes in playing order |
+|---|---|---|
+| 051–055 | Silver in the Margins · free-time bass clarinet miniature | High piano notes scatter like beads across the ledger. One low note answers in the niche. Two short keystrokes lift the parcel latch. Viola joins the clarinet at the wax cabinet. The ledger call descends onto the returns shelf. |
+| 056–060 | Frost on the Pane · suspended piano prelude | Widely spaced piano notes hang at the window over a held clarinet and viola fifth. Two short replies open the specimen drawer. Piano and clarinet mark the surveyor’s measure. The notes descend the cold stair. Viola carries the turn from E minor to E major in the warming room. |
+| 061–065 | Brass Dividers · five-beat clockwork | Short piano and viola strokes tick three plus two around the compass. The dividers open and close in alternating notes. A long bass-clarinet phrase weighs down the scales. Gaps swallow the mechanism inside its case. The ticking returns with a bright major third at the sun table. |
+| 066–070 | The Facing Page · slow canon | Viola reads the first line and bass clarinet enters a page behind. A low piano chord supports the folio stand. The lines cross between the two aisles. The lower voice picks up the upper voice’s stitch in the binding loft. Both settle into A at the tea alcove. |
+| 071–075 | Ink Becomes a Road · accelerating piano prelude | Two separated notes split the seal. The piano copies a clarinet phrase one octave down. Even strokes mark the margin ruler. An older viola line emerges through increasingly quick piano rolls. The rolls stop and the clarinet opens the map onto the orchard’s G-major harmony. |
+| 076–080 | Through the Pear Gate · strummed 6/8 dance | A rising flute call opens the gate. Repeated fiddle triplets plant the nursery rows. The guitar spreads one quiet chord beneath the high flute in Frost Hollow. The strum returns as the tune ducks under the branches. The flute lands on G at the royal porch. |
+| 081–085 | Water at the Roots · fingerstyle guitar miniature | A low D holds the nursery bed under a fiddle phrase. Flute climbs the espalier with the upper strings. Thumb and melody divide into two streams at the fork. Four even thumb strokes drive the pump. The fiddle settles against the open bass beneath the pear-bench awning. |
+| 086–090 | Wind in the Grafts · fiddle reel with a stop-time break | Quick bow strokes lift over the windbreak. Two matching runs fit the graft together. The reel pauses for a guitar drop and a flute reply at the cistern. A high run shakes the net loose and brings back the reel. A longer, lower phrase sits down at the noonday table. |
+| 091–095 | A Basket for the Crown · processional and harvest dance | A lone fiddle opens the audience. Low guitar answers the scion phrase. Short plucks enter at the copper arbor. Flute and fiddle climb the picking ladder over a new two-beat accent. The accents fall away as fiddle and guitar put down the baskets. |
+| 096–100 | Lamp Under the Mother Tree · lullaby | Two muted guitar notes turn the press. The gate call darkens in the blighted row. Three low guitar notes mark the lamp walk. The fiddle descends to its lower strings in the root cellar. The call rises over a C-to-G cadence, and the flute holds the last light under the tree. |
 
 ## Teaching
 

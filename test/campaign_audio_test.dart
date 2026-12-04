@@ -32,16 +32,28 @@ void main() {
         ('pilot-light', 5),
         ('missed-cue', 5),
         ('before-the-sign-is-lit', 6),
+        ('silver-in-the-margins', 5),
+        ('frost-on-the-pane', 5),
+        ('brass-dividers', 5),
+        ('the-facing-page', 5),
+        ('ink-becomes-a-road', 5),
+        ('through-the-pear-gate', 5),
+        ('water-at-the-roots', 5),
+        ('wind-in-the-grafts', 5),
+        ('a-basket-for-the-crown', 5),
+        ('lamp-under-the-mother-tree', 5),
       ])
         ...List.filled(count, name),
     ];
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    for (final (index, name) in names.indexed) {
-      expect(campaignCue(index + 1), name);
+    expect(catalog.puzzles.length, names.length);
+    for (final (index, puzzle) in catalog.puzzles.indexed) {
+      final name = names[index];
+      expect(campaignCue(int.parse(puzzle.id)), name);
       expect(manifest.listAssets(), contains('assets/audio/$name.flac'));
     }
     expect(campaignCue(0), isNull);
-    expect(campaignCue(51), isNull);
+    expect(campaignCue(names.length + 1), isNull);
   });
 
   testWidgets('sound sliders restore and save each volume independently', (

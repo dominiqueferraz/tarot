@@ -20,6 +20,16 @@ String? campaignCue(int phase) => switch (phase) {
   >= 35 && <= 39 => 'pilot-light',
   >= 40 && <= 44 => 'missed-cue',
   >= 45 && <= 50 => 'before-the-sign-is-lit',
+  >= 51 && <= 55 => 'silver-in-the-margins',
+  >= 56 && <= 60 => 'frost-on-the-pane',
+  >= 61 && <= 65 => 'brass-dividers',
+  >= 66 && <= 70 => 'the-facing-page',
+  >= 71 && <= 75 => 'ink-becomes-a-road',
+  >= 76 && <= 80 => 'through-the-pear-gate',
+  >= 81 && <= 85 => 'water-at-the-roots',
+  >= 86 && <= 90 => 'wind-in-the-grafts',
+  >= 91 && <= 95 => 'a-basket-for-the-crown',
+  >= 96 && <= 100 => 'lamp-under-the-mother-tree',
   _ => null,
 };
 
@@ -28,6 +38,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
 
   final Future<void> Function(AudioLevels)? save;
   static const _mixHeadroomGain = 0.88;
+  static const _attackTime = Duration(milliseconds: 120);
   static const _releaseTime = Duration(milliseconds: 180);
   final _engine = SoLoud.instance;
   Future<void> _pending = Future.value();
@@ -38,6 +49,8 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   String? _cue, _loaded;
   AudioSource? _music, _effect;
   SoundHandle? _loop;
+  double? _musicGain;
+  bool _pauseRequested = false;
   Completer<void>? _release;
   Timer? _previewTimer;
   bool? _previewMusic;
@@ -111,13 +124,15 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   void foreground(bool active) {
     if (_foreground == active) return;
     _foreground = active;
-    if (!active) _clearPreview();
-    _update();
+    if (active) {
+      _update();
+    } else {
+      _suspend();
+    }
   }
 
   void _onInterruption(AudioInterruptionEvent event) {
     if (event.begin) {
-      _clearPreview();
       if (defaultTargetPlatform == TargetPlatform.android &&
           event.type == AudioInterruptionType.unknown) {
         _needsGesture = true;
@@ -126,18 +141,24 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       } else {
         _interrupted = true;
       }
-    } else if (_interrupted) {
-      _interrupted = false;
-      if (event.type == AudioInterruptionType.unknown) _needsGesture = true;
-      _active = false;
-    } else {
+      _suspend();
       return;
     }
+    if (!_interrupted) return;
+    _interrupted = false;
+    if (event.type == AudioInterruptionType.unknown) _needsGesture = true;
+    _active = false;
+    _update();
+  }
+
+  void _suspend() {
+    _pauseRequested = true;
+    _clearPreview();
     _update();
   }
 
   void _update() {
-    if (_release case final release? when !_audible) {
+    if (_release case final release? when _closed || _needsGesture) {
       if (!release.isCompleted) release.complete();
     }
     _pending = _pending.then((_) => _sync()).catchError((Object error) {
@@ -152,37 +173,60 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   }
 
   Future<void> _sync() async {
-    if (_audible) {
-      final releasing = [
-        if (_loop case final loop?
-            when (_loaded != _track || !_wantMusic) && !_engine.getPause(loop))
-          loop,
-        if (!_wantEffects) ...?_effect?.handles,
+    while (true) {
+      final suspend = _pauseRequested || !_audible;
+      _pauseRequested = false;
+      final loop = _loop;
+      final pauseLoop =
+          loop != null &&
+          (suspend || _loaded != _track || !_wantMusic) &&
+          !_engine.getPause(loop);
+      final hits = [
+        if (suspend || !_wantEffects)
+          ...?_effect?.handles.where(_engine.getIsValidVoiceHandle),
       ];
-      if (releasing.isNotEmpty) {
-        for (final handle in releasing) {
-          _engine.fadeVolume(handle, 0, _releaseTime);
+      if (!pauseLoop && hits.isEmpty) break;
+
+      if (!_closed &&
+          !_needsGesture &&
+          _engine.getAudioDeviceState() == AudioDeviceState.started) {
+        if (pauseLoop) {
+          _engine.fadeVolume(loop, 0, _releaseTime);
+          _engine.schedulePause(loop, _releaseTime);
+        }
+        for (final hit in hits) {
+          _engine.fadeVolume(hit, 0, _releaseTime);
+          _engine.scheduleStop(hit, _releaseTime);
         }
         final release = _release = Completer<void>();
         await release.future.timeout(_releaseTime, onTimeout: () {});
+        if (!release.isCompleted &&
+            ((pauseLoop && !_engine.getPause(loop)) ||
+                hits.any(_engine.getIsValidVoiceHandle)) &&
+            _engine.getAudioDeviceState() == AudioDeviceState.started) {
+          await release.future.timeout(
+            const Duration(milliseconds: 60),
+            onTimeout: () {},
+          );
+        }
         _release = null;
       }
+      if (pauseLoop) {
+        _engine.setPause(loop, true);
+        _engine.setVolume(loop, 0);
+        _musicGain = null;
+      }
+      await Future.wait(
+        hits.where(_engine.getIsValidVoiceHandle).map(_engine.stop),
+      );
     }
     final track = _track;
     if (_loaded != track || _closed) {
       if (_music case final source?) await _engine.disposeSource(source);
       _music = null;
       _loop = null;
+      _musicGain = null;
       _loaded = null;
-    }
-    if (!_audible || !_wantMusic) {
-      if (_loop case final loop?) _engine.setPause(loop, true);
-    }
-    if (!_audible || !_wantEffects) {
-      _effectRequested = false;
-      if (_effect case final source? when source.handles.isNotEmpty) {
-        await Future.wait(source.handles.toList().map(_engine.stop));
-      }
     }
     if (!_audible || (!_wantMusic && !_wantEffects)) {
       if (_active && (!_interrupted || _closed || _cue == null)) {
@@ -211,8 +255,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       _interruptions = session.interruptionEventStream.listen(_onInterruption);
       _unplugged = session.becomingNoisyEventStream.listen((_) {
         _needsGesture = true;
-        _clearPreview();
-        _update();
+        _suspend();
       });
     }
     if (!_audible) return;
@@ -231,11 +274,14 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       _loaded = track;
       if (_track != track || !_audible || !_wantMusic) return;
       final volume = value.music / 100;
-      if (_loop case final loop?) {
-        _engine.setVolume(loop, volume);
-        if (_engine.getPause(loop)) _engine.setPause(loop, false);
-      } else {
-        _loop = _engine.play(_music!, volume: volume, looping: true);
+      final loop = _loop ??= _engine.play(_music!, volume: 0, looping: true);
+      if (_engine.getPause(loop)) {
+        _engine.setVolume(loop, 0);
+        _engine.setPause(loop, false);
+      }
+      if (_musicGain != volume) {
+        _engine.fadeVolume(loop, volume, _attackTime);
+        _musicGain = volume;
       }
       if (_previewMusic == true) {
         _previewTimer ??= Timer(const Duration(seconds: 6), stopPreview);

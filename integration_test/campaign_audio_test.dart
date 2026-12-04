@@ -1,3 +1,5 @@
+import 'dart:io' show sleep;
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
@@ -22,7 +24,7 @@ void main() {
   Future<void> until(bool Function() done) async {
     final limit = DateTime.now().add(const Duration(seconds: 12));
     while (!done() && DateTime.now().isBefore(limit)) {
-      await Future<void>.delayed(const Duration(milliseconds: 40));
+      await Future<void>.delayed(const Duration(milliseconds: 15));
     }
     expect(done(), isTrue);
   }
@@ -45,11 +47,11 @@ void main() {
         );
       }
 
-      audio.enter(45);
+      audio.enter(51);
       expect(audio.value, silentLevels);
       expect(engine.isInitialized, isFalse);
       audio.setLevels((music: 60, effects: 25));
-      const track = 'before-the-sign-is-lit';
+      const track = 'silver-in-the-margins';
       await until(
         () =>
             engine.isInitialized &&
@@ -61,15 +63,38 @@ void main() {
         final handle = cue.handles.single;
         expect(engine.getLength(cue).inMilliseconds, 30000);
         expect(engine.getLooping(handle), isTrue);
+        final gain = audio.value.music / 100;
+        await until(() => (engine.getVolume(handle) - gain).abs() < .001);
         engine.seek(handle, const Duration(milliseconds: 29700));
         expect(engine.getPosition(handle).inMilliseconds, greaterThan(29000));
-        await until(() => engine.getPosition(handle).inMilliseconds < 1500);
+        await until(() {
+          expect(engine.getVolume(handle), closeTo(gain, .001));
+          return engine.getPosition(handle).inMilliseconds < 1500;
+        });
+        final wrapped = engine.getPosition(handle);
+        await until(() => engine.getPosition(handle) > wrapped);
         expect(cue.handles.single, handle);
       }
 
+      Future<void> verifyAttack() async {
+        await until(() {
+          final gain = engine.getVolume(loop);
+          return gain > 0 && gain < .59;
+        });
+        await until(() => (engine.getVolume(loop) - .60).abs() < .001);
+      }
+
+      Future<void> verifyRelease(SoundHandle handle, double from) async {
+        await until(() {
+          final gain = engine.getVolume(handle);
+          return gain > 0 && gain < from - .01;
+        });
+      }
+
+      await verifyAttack();
       await verifyWrap(music);
       expect(engine.getGlobalVolume(), closeTo(.88, .001));
-      audio.enter(50);
+      audio.enter(55);
       audio.trace();
       await until(() => source('trace-complete')?.handles.isNotEmpty ?? false);
       expect(music.handles.single, loop);
@@ -91,29 +116,71 @@ void main() {
       expect(engine.getVolume(loop), closeTo(.60, .01));
       engine.seek(loop, const Duration(seconds: 11));
       audio.foreground(false);
+      await verifyRelease(loop, .60);
       await until(() => engine.getPause(loop));
+      expect(engine.getVolume(loop), 0);
       final pausedAt = engine.getPosition(loop);
       expect(pausedAt.inMilliseconds, greaterThanOrEqualTo(11000));
       await Future<void>.delayed(const Duration(milliseconds: 150));
       expect(engine.getPosition(loop), pausedAt);
       audio.foreground(true);
       await until(() => !engine.getPause(loop));
+      await verifyAttack();
       await until(() => engine.getPosition(loop) > pausedAt);
       if (defaultTargetPlatform == TargetPlatform.iOS) {
+        audio.trace();
+        await until(() => chime.handles.isNotEmpty);
+        final hit = chime.handles.single;
         await interruption(true);
-        await until(() => engine.getPause(loop));
+        await Future.wait([verifyRelease(loop, .60), verifyRelease(hit, .40)]);
+        final releasingAt = engine.getPosition(loop);
+        sleep(const Duration(milliseconds: 450));
+        expect(engine.getPause(loop), isTrue);
+        expect(
+          engine.getPosition(loop) - releasingAt,
+          lessThan(const Duration(milliseconds: 250)),
+        );
+        expect(engine.getIsValidVoiceHandle(hit), isFalse);
+        await until(() => chime.handles.isEmpty);
+        expect(engine.getVolume(loop), 0);
         final interruptedAt = engine.getPosition(loop);
         audio.foreground(false);
         await interruption(false);
         await Future<void>.delayed(const Duration(milliseconds: 100));
         expect(engine.getPause(loop), isTrue);
         audio.foreground(true);
+        await verifyAttack();
         await until(() => engine.getPosition(loop) > interruptedAt);
         expect(music.handles.single, loop);
+
+        await interruption(true);
+        await verifyRelease(loop, .60);
+        await interruption(false);
+        await until(() => (engine.getVolume(loop) - .60).abs() < .001);
+        expect(engine.getPause(loop), isFalse);
+        expect(music.handles.single, loop);
+        expect(chime.handles, isEmpty);
+
+        await engine.stopAudioDevice(force: true);
+        final stoppedAt = engine.getPosition(loop);
+        await interruption(true);
+        await until(() => engine.getPause(loop));
+        expect(engine.getVolume(loop), 0);
+        expect(engine.getPosition(loop), stoppedAt);
+        await interruption(false);
+        await verifyAttack();
+        await until(() => engine.getPosition(loop) > stoppedAt);
+
         await interruption(true);
         await until(() => engine.getPause(loop));
         await interruption(false, shouldResume: false);
         await Future<void>.delayed(const Duration(milliseconds: 150));
+        expect(engine.getPause(loop), isTrue);
+        final deniedAt = engine.getPosition(loop);
+        audio.foreground(false);
+        audio.foreground(true);
+        await Future<void>.delayed(const Duration(milliseconds: 200));
+        expect(engine.getPosition(loop), deniedAt);
         expect(engine.getPause(loop), isTrue);
       }
       audio.setLevels((music: 0, effects: 40));
@@ -128,9 +195,11 @@ void main() {
       audio.setLevels((music: 55, effects: 0));
       await until(() => source('the-fools-step')?.handles.isNotEmpty ?? false);
       expect(source('trace-complete')!.handles, isEmpty);
-      for (final phase in [1, 6, 11, 16, 21, 25, 30, 35, 40]) {
-        audio.enter(phase);
+      final checked = {track};
+      for (var phase = 1; phase <= 100; phase++) {
         final name = campaignCue(phase)!;
+        if (!checked.add(name)) continue;
+        audio.enter(phase);
         await until(() => source(name)?.handles.isNotEmpty ?? false);
         await verifyWrap(source(name)!);
         expect(
@@ -138,14 +207,15 @@ void main() {
           hasLength(1),
         );
       }
-      final departing = source('missed-cue')!.handles.single;
+      final finalCue = campaignCue(100)!;
+      final departing = source(finalCue)!.handles.single;
       audio.leave();
       await until(() {
         if (!engine.getIsValidVoiceHandle(departing)) return false;
         final gain = engine.getVolume(departing);
         return gain > 0 && gain < .54;
       });
-      await until(() => source('missed-cue') == null);
+      await until(() => source(finalCue) == null);
       audio.dispose();
       await until(() => !engine.isInitialized);
     },
