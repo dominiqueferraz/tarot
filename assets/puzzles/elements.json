@@ -2252,8 +2252,8 @@
         "C3": 3
       },
       "goals": {
-        "a": 23,
-        "u": 20,
+        "a": 25,
+        "u": 25,
         "3": 1
       },
       "seed": 229791,
@@ -2262,9 +2262,9 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 17,
-      "par": 15,
-      "difficulty": "hard",
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
       "sulfurLines": true
     },
     {

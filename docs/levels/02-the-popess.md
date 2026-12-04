@@ -61,7 +61,7 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 | 067 | 9 / 9 / 11 / 12 | `B2 C2` → `B2 C2 D2` | 2 sulfur | 143 / 118 | 56 |
 | 068 | 8 / 8 / 11 / 17 | `D5 D4 C4` → `B2 C2` | 1 salt | 252 / 260 | 80 |
 | 069 | 9 / 13 / 17 / 19 | `E2` → `B2 C2 D2` | 2 salt, 9 sulfur | 243 / 266 | 58 |
-| 070 | 10 / 11 / 12 / 17 | `F2` → `C2 D3 C4 B3 C2` | 1 sulfur | 244 / 252 | 74 |
+| 070 | 11 / 12 / 13 / 24 | `F2` → `C2 D3 C4 B3 C2` | 1 sulfur | 396 / 392 | 106 |
 | 071 | 14 / 14 / 18 / 24 | `C3 D3 D2 D1 C1` → `A2 D2 D4 A4 A2` | 10 salt, 4 sulfur | 383 / 392 | 69 |
 | 072 | 10 / 13 / 13 / 24 | `F2` → `B2 C2` | 1 salt | 380 / 381 | 87 |
 | 073 | 13 / 14 / 15 / 25 | `E2` → `D1 D2 D3 D4` | 3 salt | 399 / 397 | 84 |
@@ -90,6 +90,8 @@ These costs are paid moves to clear when using or saving the offered trump. At 0
 At 075 the containment clear starts with G5–G6 and finishes in 11 paid moves. The eight-move route opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.
 
 ## Board and device checks
+
+The rebalanced Tea Alcove cleared in 11 moves by touch on iPhone 17 (iOS 27.0) in Scenic and Minimal.
 
 The native iPhone replay follows each level from 051 to 075, from the preview through the winning gesture and back to the path. At 051 it checks the marked pip before the paid move and the Mercury explosion after settling. At 075 it checks the map reveal after both the containment and cracked-blank routes. The original iPhone 17 art review covered 25 phase previews and 25 playable boards per edition. At 066 the original and revised iPhone captures matched pixel for pixel inside the puzzle grid. [iOS archive replay](../../integration_test/archivist_campaign_test.dart)
 
