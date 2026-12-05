@@ -462,70 +462,86 @@ class _ReserveCascadeDemo extends StatelessWidget {
 }
 
 class _ReservePlacementDemo extends StatelessWidget {
-  const _ReservePlacementDemo(this.artwork);
+  const _ReservePlacementDemo(this.artwork, {this.card = ElementTile.fool});
   final Artwork artwork;
+  final ElementTile card;
 
   @override
   Widget build(BuildContext context) {
     final still = MediaQuery.disableAnimationsOf(context);
     final time = LessonMotion.of(context);
-    final placed = still || time >= .68;
-    final choosing = still || time >= .20;
-    Widget cell(ElementTile original, {bool destination = false}) {
-      final highlighted = choosing && original.pip && (!placed || destination);
-      return Container(
-        width: 44,
-        height: 44,
-        padding: const EdgeInsets.all(5),
-        decoration: BoxDecoration(
-          color: highlighted ? paleGold : BoardStyle.lightCell,
-          border: Border.all(color: BoardStyle.gridInk, width: .8),
-        ),
-        child: ElementGlyph(
-          destination && placed ? ElementTile.fool : original,
-          artwork,
-        ),
-      );
-    }
-
+    final open = still || (time >= .22 && time < .82);
+    final placed = !still && time >= .82;
+    const bounds = Rect.fromLTWH(0, 0, 308, 308);
+    final pip = Rect.fromCenter(center: bounds.center, width: 48, height: 48);
+    final layout = ArcanaWheelLayout(bounds, pip);
+    final awarded = _displayCard(card);
+    final target = layout.centers[awarded]!;
+    final tip = Offset.lerp(
+      pip.center,
+      target,
+      still ? 1 : ((time - .34) / .38).clamp(0, 1),
+    )!;
     return ExcludeSemantics(
-      child: Center(
+      child: SizedBox(
+        height: 196,
         child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            spacing: 12,
-            children: [
-              StoryPaper(
-                padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
-                child: Row(
-                  spacing: 5,
-                  children: [
-                    const SizedBox.square(
-                      dimension: 30,
-                      child: ArcanaSymbol(DisplayCard.fool),
+          fit: BoxFit.contain,
+          child: SizedBox.fromSize(
+            size: bounds.size,
+            child: Stack(
+              children: [
+                Positioned.fromRect(
+                  rect: pip,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: paleGold,
+                      border: Border.all(color: BoardStyle.gridInk),
                     ),
-                    Text(placed ? '0' : '1', style: boardValueType(16)),
-                    const Icon(Icons.expand_more_rounded, size: 17, color: ink),
-                  ],
+                    child: Padding(
+                      padding: const EdgeInsets.all(4),
+                      child: ElementGlyph(
+                        placed ? card : ElementTile.cup,
+                        artwork,
+                      ),
+                    ),
+                  ),
                 ),
-              ),
-              const Icon(Icons.arrow_forward, color: mutedInk, size: 20),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    children: [
-                      cell(ElementTile.cup, destination: true),
-                      cell(ElementTile.salt),
-                    ],
+                if (open) ...[
+                  Positioned.fill(
+                    child: CustomPaint(painter: _WheelBackdrop(layout, 1)),
                   ),
-                  Row(
-                    children: [cell(ElementTile.blank), cell(ElementTile.wand)],
-                  ),
+                  for (final entry in layout.centers.entries)
+                    Positioned.fromRect(
+                      rect: Rect.fromCenter(
+                        center: entry.value,
+                        width: layout.target,
+                        height: layout.target,
+                      ),
+                      child: _WheelSymbol(
+                        card: entry.key,
+                        count: entry.key == awarded ? 1 : null,
+                        selected: entry.key == awarded,
+                      ),
+                    ),
                 ],
-              ),
-            ],
+                if (!placed)
+                  Positioned.fill(
+                    child: CustomPaint(
+                      painter: _HelpGesture(
+                        [pip.center, tip],
+                        tip,
+                        true,
+                        const [],
+                        false,
+                        0,
+                        pip.width,
+                        artwork,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
       ),

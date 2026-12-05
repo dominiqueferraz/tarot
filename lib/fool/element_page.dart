@@ -421,7 +421,7 @@ class _ElementPageState extends State<ElementPage>
   bool settling = false;
   bool shuffled = false;
   int? _cascadeChoiceCell;
-  ElementTile? _placing, _award;
+  ElementTile? _placing, _award, _wheelLesson;
   int? _feedbackCell, _rolledChance;
   Timer? _gaugeTimer;
   bool _suggestCascade = false;
@@ -519,6 +519,7 @@ class _ElementPageState extends State<ElementPage>
     }
     setState(() {
       _placing = null;
+      _wheelLesson = null;
       _suggestCascade = false;
       _feedbackCell = null;
     });
@@ -624,6 +625,7 @@ class _ElementPageState extends State<ElementPage>
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
     if (accepted) {
+      _wheelLesson = null;
       if (_suggestCascade &&
           (deal.moves + 1 >= deal.level.reserveLesson.length ||
               !listEquals(route, deal.level.reserveLesson[deal.moves]))) {
@@ -692,6 +694,7 @@ class _ElementPageState extends State<ElementPage>
       if (roll != null) {
         _gaugeTimer?.cancel();
         _award = roll.card;
+        _wheelLesson = roll.teachWheel ? roll.card : null;
         _rolledChance = roll.card == null ? null : roll.chance;
         if (!_explainedChance || roll.card != null) _feedbackCell = route.last;
         _explainedChance = true;
@@ -768,7 +771,21 @@ class _ElementPageState extends State<ElementPage>
   }
 
   void _finishDeal() {
-    if (!deal.finished) return;
+    if (!deal.finished) {
+      final card = _wheelLesson;
+      if (card != null && !deal.board.asMap().keys.any(deal.canPlaceArcana)) {
+        _wheelLesson = null;
+        final s = AppLocalizations.of(context)!;
+        showDialog<void>(
+          context: context,
+          builder: (_) => PaperDialog(
+            title: s.reservePlacementTitle,
+            content: _awardLesson(s, card),
+          ),
+        );
+      }
+      return;
+    }
     if (deal.won) {
       widget.onClear(deal.stars);
     } else {
@@ -824,7 +841,9 @@ class _ElementPageState extends State<ElementPage>
                     Flexible(child: Text(s.journeyFragmentFound)),
                   ],
                 ),
-              if (_feedbackCell != null && _award != null)
+              if (_feedbackCell != null &&
+                  _award != null &&
+                  _wheelLesson == null)
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -839,6 +858,7 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ],
                 ),
+              if (_wheelLesson case final card?) _awardLesson(s, card),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
           ),
@@ -865,6 +885,7 @@ class _ElementPageState extends State<ElementPage>
         setState(() {
           deal = ElementDeal(widget.puzzle);
           _placing = null;
+          _wheelLesson = null;
           _feedbackCell = null;
           _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
         });
@@ -873,6 +894,17 @@ class _ElementPageState extends State<ElementPage>
       }
     });
   }
+
+  Widget _awardLesson(AppLocalizations s, ElementTile card) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      LessonMotion(
+        active: true,
+        child: _ReservePlacementDemo(widget.artwork, card: card),
+      ),
+      Text(s.reserveAward(_displayCard(card).title(s)!)),
+    ],
+  );
 
   void visit(int cell, {bool adjacentOnly = false}) {
     if (path.isEmpty) {
@@ -1221,6 +1253,10 @@ class _ElementPageState extends State<ElementPage>
                     child: ArcanaWheel(
                       key: _wheelKey,
                       anchor: anchor,
+                      lessonCard: _wheelLesson == null
+                          ? null
+                          : _displayCard(_wheelLesson!),
+                      held: _wheelCell != null && pointer != null,
                       stock: {
                         for (final tile in widget.earnedArcana)
                           _displayCard(tile): widget.reserve!.count(tile),
@@ -1504,7 +1540,15 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
-    final guided = !resolving && path.isEmpty
+    final holdCell =
+        _wheelLesson != null &&
+            !resolving &&
+            path.isEmpty &&
+            _wheelAnchor == null &&
+            _placing == null
+        ? deal.board.asMap().keys.where(deal.canPlaceArcana).firstOrNull
+        : null;
+    final guided = holdCell == null && !resolving && path.isEmpty
         ? (deal.lesson == null ? _suggestion : deal.inspect(deal.lesson!))
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
@@ -1839,13 +1883,16 @@ class _ElementPageState extends State<ElementPage>
                   child: CustomPaint(
                     painter: _InkPath(
                       [
-                        for (final i in guided?.path ?? path)
+                        for (final i
+                            in holdCell != null
+                                ? [holdCell]
+                                : guided?.path ?? path)
                           Offset(
                             (size.columnOf(i) + .5) * pitch,
                             (size.rowOf(i) + .5) * pitch,
                           ),
                       ],
-                      guided != null,
+                      guided != null || holdCell != null,
                       filling,
                       pitch,
                       widget.artwork,
@@ -1912,23 +1959,28 @@ class _ElementPageState extends State<ElementPage>
                     onPanUpdate: (_) {},
                   ),
                 ),
-              if (_placing != null ||
+              if (holdCell != null ||
+                  _placing != null ||
                   _feedbackCell != null && !resolving && !deal.finished)
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
                     placement: _hintPlacement([
                       _placing == null
-                          ? _feedbackCell!
+                          ? holdCell ?? _feedbackCell!
                           : deal.board.asMap().keys.firstWhere(
                               deal.canPlaceArcana,
                             ),
                     ]),
                     explanation: _placing != null
                         ? s.reservePlace
+                        : holdCell != null
+                        ? s.reserveHoldLesson(
+                            _displayCard(_wheelLesson!).title(s)!,
+                          )
                         : _award == null
                         ? s.reserveMiss
-                        : s.reserveAward(_displayCard(_award!).title(s)!),
+                        : s.reserveEarned(_displayCard(_award!).title(s)!),
                   ),
                 ),
               if (guided != null)

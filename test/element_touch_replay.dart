@@ -1122,6 +1122,7 @@ Future<void> replayElementChapter(
 Future<void> checkArcanaReserve(
   WidgetTester tester, {
   bool reducedMotion = false,
+  int priorAwards = 0,
   Future<void> Function(String)? captureState,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -1136,7 +1137,9 @@ Future<void> checkArcanaReserve(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
   final deal = ElementDeal(puzzle);
-  final reserve = ArcanaReserve(saved: ['85', '0', '0']);
+  final reserve = ArcanaReserve(
+    saved: ['85', '0', '0', '0', '0', 'wheel=$priorAwards'],
+  );
   await tester.pumpWidget(
     TarotSquaredApp(
       catalog: catalog,
@@ -1186,8 +1189,50 @@ Future<void> checkArcanaReserve(
     if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
+  if (deal.finished) {
+    expect(find.text(s.reserveAward(s.foolChapter)), findsOneWidget);
+    expect(find.byType(ArcanaSymbol), findsWidgets);
+    expect(find.widgetWithText(DialogAction, s.retry), findsOneWidget);
+    await tester.tap(find.widgetWithText(DialogAction, s.retry));
+    await tester.pumpAndSettle();
+    expect(find.text(s.reserveAward(s.foolChapter)), findsNothing);
+    expect(reserve.count(ElementTile.fool), 1);
+    return;
+  }
+  final teaching = priorAwards < 2;
+  expect(
+    find.text(s.reserveHoldLesson(s.foolChapter)),
+    teaching ? findsOneWidget : findsNothing,
+  );
+  final dest = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
+  if (teaching) {
+    await captureState?.call('hold');
+    final held = await tester.startGesture(center(dest));
+    await tester.pump(const Duration(milliseconds: 650));
+    await tester.pumpAndSettle();
+    expect(find.text(s.reserveSlideLesson), findsOneWidget);
+    await captureState?.call('slide');
+    if (reducedMotion) {
+      await held.moveTo(
+        tester.getCenter(find.byKey(const Key('arcana-choice-fool'))),
+      );
+      await held.up();
+      await tester.pumpAndSettle();
+      expect(reserve.count(ElementTile.fool), 0);
+      expect(find.text(s.reserveHoldLesson(s.foolChapter)), findsNothing);
+      return;
+    }
+    await held.up();
+    await tester.pumpAndSettle();
+    expect(reserve.count(ElementTile.fool), 1);
+    expect(find.text(s.reserveHoldLesson(s.foolChapter)), findsOneWidget);
+  }
   await tester.tap(find.byKey(const Key('reserve-gauge')));
   await tester.pumpAndSettle();
+  expect(
+    find.text(s.reserveTapLesson),
+    teaching ? findsOneWidget : findsNothing,
+  );
   await tester.tap(find.byKey(const Key('arcana-choice-fool')));
   await tester.pumpAndSettle();
   expect(find.text(s.reservePlace), findsOneWidget);
@@ -1197,7 +1242,6 @@ Future<void> checkArcanaReserve(
   );
   await tester.pumpAndSettle();
   expect(reserve.count(ElementTile.fool), 1);
-  final dest = deal.board.indexWhere((t) => t.pip);
   await tester.tapAt(center(dest));
   await tester.pumpAndSettle();
   expect(reserve.count(ElementTile.fool), 0);

@@ -171,6 +171,8 @@ class ArcanaWheel extends StatefulWidget {
     required this.onChoose,
     required this.onCancel,
     this.selected,
+    this.lessonCard,
+    this.held = false,
     super.key,
   });
   final Rect anchor;
@@ -179,7 +181,8 @@ class ArcanaWheel extends StatefulWidget {
   final String Function(DisplayCard) powerFor;
   final ValueChanged<DisplayCard> onChoose;
   final VoidCallback onCancel;
-  final DisplayCard? selected;
+  final DisplayCard? selected, lessonCard;
+  final bool held;
 
   @override
   State<ArcanaWheel> createState() => _ArcanaWheelState();
@@ -228,6 +231,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
           );
           layout = ArcanaWheelLayout(bounds, widget.anchor);
           final active = focused;
+          final lesson = widget.lessonCard;
           final outer = (layout.diameter - layout.target) / 2;
           return BlockSemantics(
             child: Listener(
@@ -297,6 +301,18 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                       height: layout.target,
                       child: choice(s, entry.key),
                     ),
+                  if (lesson != null && widget.held && active == null)
+                    Positioned.fill(
+                      child: IgnorePointer(
+                        child: CustomPaint(
+                          painter: _CardArrow(
+                            layout.anchor.center,
+                            layout.centers[lesson]!,
+                            layout.target,
+                          ),
+                        ),
+                      ),
+                    ),
                   Positioned.fromRect(
                     rect: layout.caption,
                     child: Center(
@@ -342,7 +358,11 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                                   const SizedBox(height: 8),
                                   Text(
                                     active == null
-                                        ? (widget.stock.isEmpty
+                                        ? (lesson != null
+                                              ? (widget.held
+                                                    ? s.reserveSlideLesson
+                                                    : s.reserveTapLesson)
+                                              : widget.stock.isEmpty
                                               ? s.reserveAllLocked
                                               : s.reserveWheelHint)
                                         : widget.powerFor(active),
@@ -386,8 +406,61 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
     final count = widget.stock[card];
     final name = card.title(s) ?? card.numeral;
     final selected = card == focused;
-    final symbol = SizedBox.expand(
-      key: ValueKey('arcana-choice-${card.name}'),
+    return Semantics(
+      button: true,
+      enabled: count != null,
+      selected: selected,
+      sortKey: OrdinalSortKey(card.index.toDouble()),
+      label: count == null
+          ? s.labelWithDetail(name, s.lockedPhase)
+          : s.reserveStock(name, count),
+      hint: count == null ? null : widget.powerFor(card),
+      onTap: count == null ? null : () => selectCard(card),
+      excludeSemantics: true,
+      child: FocusableActionDetector(
+        enabled: count != null,
+        onShowFocusHighlight: (show) {
+          if (show) preview(card);
+        },
+        actions: {
+          ActivateIntent: CallbackAction<ActivateIntent>(
+            onInvoke: (_) {
+              selectCard(card);
+              return null;
+            },
+          ),
+        },
+        child: _WheelSymbol(
+          key: ValueKey('arcana-choice-${card.name}'),
+          card: card,
+          count: count,
+          selected: selected || (focused == null && card == widget.lessonCard),
+        ),
+      ),
+    );
+  }
+
+  void selectCard(DisplayCard card) {
+    preview(card);
+    if (widget.canPlace && (widget.stock[card] ?? 0) > 0) widget.onChoose(card);
+  }
+}
+
+class _WheelSymbol extends StatelessWidget {
+  const _WheelSymbol({
+    required this.card,
+    required this.count,
+    required this.selected,
+    super.key,
+  });
+  final DisplayCard card;
+  final int? count;
+  final bool selected;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    return SizedBox.expand(
       child: Container(
         padding: const EdgeInsets.all(2.5),
         decoration: BoxDecoration(
@@ -429,13 +502,13 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                       ),
                       padding: const EdgeInsets.symmetric(horizontal: 4),
                       decoration: BoxDecoration(
-                        color: count > 0 ? washIndigo : mutedInk,
+                        color: count! > 0 ? washIndigo : mutedInk,
                         borderRadius: BorderRadius.circular(6),
                       ),
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: Text(
-                          s.puzzleIndex(count),
+                          s.puzzleIndex(count!),
                           style: boardValueType(13).copyWith(color: ricePaper),
                         ),
                       ),
@@ -445,38 +518,6 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
         ),
       ),
     );
-    return Semantics(
-      button: true,
-      enabled: count != null,
-      selected: selected,
-      sortKey: OrdinalSortKey(card.index.toDouble()),
-      label: count == null
-          ? s.labelWithDetail(name, s.lockedPhase)
-          : s.reserveStock(name, count),
-      hint: count == null ? null : widget.powerFor(card),
-      onTap: count == null ? null : () => selectCard(card),
-      excludeSemantics: true,
-      child: FocusableActionDetector(
-        enabled: count != null,
-        onShowFocusHighlight: (show) {
-          if (show) preview(card);
-        },
-        actions: {
-          ActivateIntent: CallbackAction<ActivateIntent>(
-            onInvoke: (_) {
-              selectCard(card);
-              return null;
-            },
-          ),
-        },
-        child: symbol,
-      ),
-    );
-  }
-
-  void selectCard(DisplayCard card) {
-    preview(card);
-    if (widget.canPlace && (widget.stock[card] ?? 0) > 0) widget.onChoose(card);
   }
 }
 

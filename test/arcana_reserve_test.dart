@@ -157,7 +157,44 @@ void main() {
         expect(ArcanaReserve(saved: saved).count(chapter), 1);
         saved[0] = '80';
       }
-      expect(saved, ['80', '2', '3', '1', '1']);
+      expect(saved, ['80', '2', '3', '1', '1', 'wheel=2']);
+    },
+  );
+
+  test(
+    'wheel lessons count wins across placements, restarts and reset',
+    () async {
+      final stroke = chain('F1 F2', 'F1 F2');
+      var saved = <String>[];
+      ArcanaReserve restore() => ArcanaReserve(
+        saved: saved,
+        random: _HighestRoll(),
+        save: (snapshot) async => saved = snapshot,
+      );
+      Future<void> award(ArcanaReserve reserve, {required bool teaches}) async {
+        for (var roll = 1; roll <= 5; roll++) {
+          final result = reserve.resolve(stroke, [
+            ElementTile.fool,
+          ], chapterCard: null)!;
+          expect(result.card, roll == 5 ? ElementTile.fool : null);
+          expect(result.teachWheel, roll == 5 && teaches);
+        }
+        final deal = ElementDeal(foundry);
+        expect(
+          reserve.place(
+            deal,
+            deal.board.asMap().keys.firstWhere(deal.canPlaceArcana),
+            ElementTile.fool,
+          ),
+          isTrue,
+        );
+        await reserve.pendingSave;
+      }
+
+      await award(restore(), teaches: true);
+      await award(restore(), teaches: true);
+      await award(restore(), teaches: false);
+      await award(restore()..reset(), teaches: true);
     },
   );
 
@@ -283,7 +320,7 @@ void main() {
       restored.resolve(stroke, [
         ElementTile.fool,
       ], chapterCard: foundry.chapterArcana),
-      (chance: 100, card: ElementTile.fool),
+      (chance: 100, card: ElementTile.fool, teachWheel: true),
     );
     expect(restored.chance, 0);
     await restored.pendingSave;

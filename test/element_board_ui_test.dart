@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
@@ -17,15 +19,19 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork art;
   late PuzzleCatalog catalog;
+  late String catalogSource;
   setUpAll(() async {
     art = await Artwork.load();
-    catalog = PuzzleCatalog.parse(
-      await rootBundle.loadString(PuzzleCatalog.assetPath),
-    );
+    catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    catalog = PuzzleCatalog.parse(catalogSource);
   });
-  for (final reducedMotion in [false, true]) {
+  for (final (priorAwards, reducedMotion) in [
+    (0, false),
+    (1, true),
+    (2, true),
+  ]) {
     testWidgets(
-      'earn and place a reserve card on Android (reduced motion: $reducedMotion)',
+      'earn and place a reserve card on Android after $priorAwards prior awards',
       (tester) async {
         debugDefaultTargetPlatformOverride = TargetPlatform.android;
         addTearDown(() => debugDefaultTargetPlatformOverride = null);
@@ -35,12 +41,28 @@ void main() {
         await checkArcanaReserve(
           tester,
           reducedMotion: reducedMotion,
+          priorAwards: priorAwards,
           loadedArt: art,
           loadedCatalog: catalog,
         );
       },
     );
   }
+  testWidgets('last-move award demonstrates the wheel in the result', (
+    tester,
+  ) async {
+    final data = jsonDecode(catalogSource) as Map;
+    final foundry =
+        (data['puzzles'] as List).singleWhere((p) => p['id'] == '041') as Map;
+    foundry['moves'] = 2;
+    foundry['par'] = 2;
+    await checkArcanaReserve(
+      tester,
+      reducedMotion: true,
+      loadedArt: art,
+      loadedCatalog: PuzzleCatalog.parse(jsonEncode(data)),
+    );
+  });
   testWidgets(
     'card taps tolerate drift and drags cannot fire on return',
     (tester) => checkCardTaps(tester, loadedArt: art, loadedCatalog: catalog),

@@ -14,6 +14,13 @@ class ArcanaReserve {
       for (final (index, value) in saved.skip(1).take(_cards.length).indexed) {
         _counts[_cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
+      final marker = saved.last;
+      _wheelAwards =
+          (marker.startsWith('wheel=')
+              ? int.tryParse(marker.substring(6))
+              : null) ??
+          _counts.values.fold<int>(0, (total, count) => total + count);
+      _wheelAwards = _wheelAwards.clamp(0, 2);
     }
   }
 
@@ -28,6 +35,7 @@ class ArcanaReserve {
   final Future<void> Function(List<String>)? save;
   final Random _random;
   final _counts = <ElementTile, int>{};
+  int _wheelAwards = 0;
   int _chance = 0;
   int get chance => _chance;
   int count(ElementTile card) => _counts[card] ?? 0;
@@ -42,7 +50,7 @@ class ArcanaReserve {
     return 20;
   }
 
-  ({int chance, ElementTile? card})? resolve(
+  ({int chance, ElementTile? card, bool teachWheel})? resolve(
     ElementStroke stroke,
     List<ElementTile> earned, {
     required ElementTile? chapterCard,
@@ -51,13 +59,18 @@ class ArcanaReserve {
     if (increase == 0 || earned.isEmpty) return null;
     final chance = min(100, _chance + increase);
     ElementTile? card;
+    var teachWheel = false;
     if (chance == 100 || _random.nextInt(100) < chance) {
       card = drawCard(earned, chapterCard, _random);
       _counts[card] = count(card) + 1;
+      if (_wheelAwards < 2) {
+        _wheelAwards++;
+        teachWheel = true;
+      }
     }
     _chance = card == null ? chance : 0;
     _persist();
-    return (chance: chance, card: card);
+    return (chance: chance, card: card, teachWheel: teachWheel);
   }
 
   @visibleForTesting
@@ -85,11 +98,16 @@ class ArcanaReserve {
 
   void reset() {
     _counts.clear();
+    _wheelAwards = 0;
     _chance = 0;
   }
 
   void _persist() {
-    final snapshot = ['$_chance', for (final card in _cards) '${count(card)}'];
+    final snapshot = [
+      '$_chance',
+      for (final card in _cards) '${count(card)}',
+      'wheel=$_wheelAwards',
+    ];
     pendingSave = pendingSave.then((_) async {
       try {
         await save?.call(snapshot);
