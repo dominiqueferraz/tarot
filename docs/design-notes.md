@@ -77,7 +77,7 @@ The first playtest found 001 and 002 asked for too much thought, so that iterati
 
 - Lower rows feel stranded when arrivals ignore the settled position. Refill should keep useful matches low on the board.
 - Presses near a tile's edge can be read as a corner or a side. Keep both readings until the outline closes, and test both directions.
-- Showing the resulting board before release reveals the fall. Preview the stroke, its cards and its trump effects only.
+- Keep the current pieces visible during a held stroke. On element boards, fill the first effect in gold, outline later hit locations in teal and number the cells where cards will fire after a refill. For the Fool, outline the movable squares that will shuffle after the fall. Use a small purple diamond for the final Mercury reaction or burnout on archive and orchard boards. Overlapping marks share a cell. On release, a brief wash of light travels through the struck cells. Each refill separates the waves, and a silver glint follows the settled Mercury reaction.
 - Charging a target and a lasting effect are different payoffs. Show each in its own way.
 
 ## Principles for deeper levels

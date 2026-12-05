@@ -75,6 +75,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   List<int> _path = [];
   List<int> _outline = [];
   bool _drawingRectangle = false;
+  bool _feltShape = false;
   Stroke? _preview;
   int? _rankSource;
   Offset? _tapOrigin;
@@ -338,6 +339,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   void _clearGesture() {
+    _feltShape = false;
     _path = [];
     _outline = [];
     _drawingRectangle = false;
@@ -441,7 +443,21 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _outline = [_path.single];
       _drawingRectangle = false;
     }
-    _preview = _deal.inspect(_path, armLink: _linkArmed);
+    _showPreview(_deal.inspect(_path, armLink: _linkArmed));
+  }
+
+  void _showPreview(Stroke? stroke) {
+    if (stroke != null && stroke.isShape) {
+      if (!_deal.followsGuide(stroke)) {
+        _preview = null;
+        return;
+      }
+      if (!_feltShape) {
+        _feltShape = true;
+        HapticFeedback.lightImpact();
+      }
+    }
+    _preview = stroke;
   }
 
   bool _visitRectangle(int cell) {
@@ -494,7 +510,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (closes) _outline = outline;
     _drawingRectangle = true;
     _path = List.of(outline);
-    _preview = shape;
+    _showPreview(shape);
     return true;
   }
 

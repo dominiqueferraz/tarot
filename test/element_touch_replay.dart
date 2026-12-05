@@ -195,6 +195,103 @@ Future<void> checkSlowMode(
   }
 }
 
+Future<void> checkShapeClosure(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final artwork = loadedArt ?? await Artwork.load();
+  final s = lookupAppLocalizations(const Locale('en'));
+  var impacts = 0;
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'HapticFeedback.vibrate' &&
+        call.arguments == 'HapticFeedbackType.lightImpact') {
+      impacts++;
+    }
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  for (final id in ['001', '011']) {
+    final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        key: ValueKey(id),
+        catalog: catalog,
+        artwork: artwork,
+        initialCardEdition: CardEdition.scenic,
+        initialLanguage: 'en',
+        unlockedPuzzle: id,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, id);
+    final rect = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = rect.width / deal.size.columns;
+    Offset center(int cell) =>
+        rect.topLeft +
+        Offset(
+          (deal.size.columnOf(cell) + .5) * pitch,
+          (deal.size.rowOf(cell) + .5) * pitch,
+        );
+    if (id == '001') {
+      final setup = deal.lesson!;
+      final drag = await tester.startGesture(center(setup.first));
+      await drag.moveTo(center(setup.last));
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(deal.play(setup), isTrue);
+    }
+    final path = deal.lesson!;
+    final targets = deal.inspect(path)!.firstImpact;
+    for (final cancel in [true, false]) {
+      final before = impacts;
+      final drag = await tester.startGesture(center(path.first));
+      for (final cell in path.skip(1).take(path.length - 2)) {
+        await drag.moveTo(center(cell));
+      }
+      await tester.pump();
+      expect(impacts, before);
+      await drag.moveTo(center(path.last));
+      await tester.pump();
+      expect(impacts, before + 1);
+      final lit = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.selected == true &&
+            w.properties.value?.contains(s.previewFirstHit) == true,
+      );
+      expect(
+        lit.evaluate().map((e) {
+          final box = e.renderObject! as RenderBox;
+          final pos =
+              box.localToGlobal(box.size.center(Offset.zero)) - rect.topLeft;
+          return deal.size.cellAt(
+            (pos.dx / pitch).floor(),
+            (pos.dy / pitch).floor(),
+          )!;
+        }).toSet(),
+        targets,
+      );
+      await drag.moveTo(center(path[1]));
+      await tester.pumpAndSettle();
+      expect(impacts, before + 1);
+      if (cancel) {
+        await drag.cancel();
+      } else {
+        await drag.up();
+      }
+      await tester.pumpAndSettle();
+      expect(impacts, before + 1);
+    }
+  }
+}
+
 Future<void> checkFirstCascadeSpeed(
   WidgetTester tester, {
   Artwork? loadedArt,
@@ -238,9 +335,18 @@ Future<void> checkFirstCascadeSpeed(
     for (final cell in path.skip(1)) {
       await gesture.moveTo(center(cell));
     }
-    if (cascade && captureFrame != null) {
+    if (cascade) {
       await tester.pumpAndSettle();
-      await captureFrame('first-cascade-held-preview');
+      final wave = deal.inspect(path)!.resolutions[1];
+      final origin = center(wave.origin!);
+      final marker = find.byWidgetPredicate(
+        (w) =>
+            w is Semantics &&
+            w.properties.value?.contains(s.previewFires('2')) == true,
+      );
+      expect(marker, findsOneWidget);
+      expect((tester.getCenter(marker) - origin).distance, lessThan(.1));
+      await captureFrame?.call('first-cascade-held-preview');
     }
     await gesture.up();
     await tester.pumpAndSettle();
@@ -696,10 +802,19 @@ Future<void> replayElementChapter(
             expect(arrow, findsOneWidget);
           }
         }
-        if (stroke.hasAreaEffect) {
+        if (deal.followsLesson(stroke)) {
           await tester.pump();
-          final first = stroke.resolutions.first;
-          final expected = {...first.targets, ...first.disappearing};
+          final reaction = deal.previewSpread(stroke);
+          final expected = {
+            ...stroke.firstImpact,
+            for (final wave in stroke.resolutions.skip(1)) ...{
+              ...wave.targets,
+              ...wave.disappearing,
+              ?wave.origin,
+            },
+            ...?reaction?.converted,
+            ...?reaction?.flames,
+          };
           final selected = find.descendant(
             of: grid,
             matching: find.byWidgetPredicate(
@@ -718,7 +833,7 @@ Future<void> replayElementChapter(
               )!;
             }).toSet(),
             expected,
-            reason: 'scenic ${puzzle.id} ${stroke.kind} first hit',
+            reason: 'scenic ${puzzle.id} ${stroke.kind} held preview',
           );
         }
         if (tutorialFill) {
@@ -825,6 +940,16 @@ Future<void> replayElementChapter(
                 findsNothing,
               );
               expect(falling, findsOneWidget);
+              for (final cell in refill.armed) {
+                final label = puzzle.size.cellLabel(cell);
+                expect(
+                  find.descendant(
+                    of: find.byKey(Key('armed-fall-$label')),
+                    matching: find.byKey(Key('charged-card-$label')),
+                  ),
+                  findsOneWidget,
+                );
+              }
               expect(highlightedCells(), isEmpty);
               final dy = tester.getCenter(glyph).dy;
               expect(landed, resolution.origin);
@@ -883,6 +1008,19 @@ Future<void> replayElementChapter(
               find.byKey(const Key('numbered-card-burst')),
               findsOneWidget,
             );
+            if (index + 1 < stroke.resolutions.length) {
+              final refill = stroke.resolutions[index + 1].refillBefore!;
+              for (final cell in refill.armed) {
+                final before =
+                    cell - (refill.falls[cell] ?? 0) * puzzle.size.columns;
+                expect(
+                  find.byKey(
+                    Key('charged-card-${puzzle.size.cellLabel(before)}'),
+                  ),
+                  findsOneWidget,
+                );
+              }
+            }
             if (resolution.origin != null) {
               expect(highlightedCells(), resolution.footprint);
               expect(paintedBlastCells(), resolution.footprint);

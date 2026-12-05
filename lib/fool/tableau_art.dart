@@ -193,7 +193,7 @@ class TableauPainter extends CustomPainter {
         );
         canvas.restore();
         final stroke = preview;
-        if (stroke != null && stroke.isDiamond) {
+        if (stroke != null && stroke.isShape) {
           for (final cell in stroke.cleared) {
             canvas.drawCircle(_center(cell), 39, _pen(traceCopper, 3));
           }

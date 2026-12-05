@@ -43,7 +43,7 @@ Eight reaches the first three cells in each of the four orthogonal directions. N
 
 **Sulfur.** Collect adjacent Sulfur in a trace, enclose it in a shape or hit it with a numbered card. A collected piece counts once toward its quota. A surviving piece kindles after two paid moves and burns away in a blue flame after four. A piece that burns away earns no collection credit.
 
-**Mixed traces.** Trace through adjoining Salt and Sulfur to hit the traced grains and collect the traced Sulfur. Each straight segment sends a spark forward from its end. A spark picks one eligible piece along its line if there is one. Water stops the spark. A stone can be hit and blocks the cells beyond it. A struck numbered card fires under the usual chain rules. A struck stone takes the trace’s line damage. [Stone obstacles](#water-and-obstacles)
+**Mixed traces.** Trace through adjoining Salt and Sulfur to hit the traced grains and collect the traced Sulfur. Each straight segment sends a spark forward from its end. Choose one eligible piece per line from the board as traced. Resolve the trace and all its spark hits in the same wave, then settle and refill before firing any cards they armed. Water stops the spark. A stone can be hit and blocks the cells beyond it. A struck numbered card fires under the usual chain rules. A struck stone takes the trace’s line damage. [Stone obstacles](#water-and-obstacles)
 
 ### Wildcard balls
 

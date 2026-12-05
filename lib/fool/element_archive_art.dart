@@ -163,6 +163,28 @@ class _MercuryReaction extends CustomPainter {
   Offset center(int i) =>
       Offset((i % columns + .5) * pitch, (i ~/ columns + .5) * pitch);
 
+  final light = _ImpactLight(const Color(0xFF92ADC6));
+  late final arrivals = _arrivals();
+
+  Map<int, double> _arrivals() {
+    final sources = [
+      for (final (i, tile) in spread.board.indexed)
+        if (tile == ElementTile.mercury || spread.explosions.contains(i))
+          center(i),
+    ];
+    return {
+      for (final i in spread.converted)
+        i:
+            .16 +
+            .09 *
+                sources.fold<double>(
+                  3,
+                  (nearest, source) =>
+                      math.min(nearest, (center(i) - source).distance / pitch),
+                ),
+    };
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     final t = Curves.easeOut.transform(phase.value);
@@ -181,7 +203,9 @@ class _MercuryReaction extends CustomPainter {
     }
     for (final i in spread.converted) {
       canvas.save();
-      final side = pitch * .8 * t;
+      final local = ((phase.value - arrivals[i]!) / .50).clamp(0.0, 1.0);
+      light.paint(canvas, center(i), pitch, local);
+      final side = pitch * .8 * Curves.easeOut.transform(local);
       canvas.translate(center(i).dx - side / 2, center(i).dy - side / 2);
       const _ArchiveMark(ElementTile.mercury).paint(canvas, Size.square(side));
       canvas.restore();
@@ -190,5 +214,8 @@ class _MercuryReaction extends CustomPainter {
 
   @override
   bool shouldRepaint(_MercuryReaction old) =>
-      old.spread != spread || old.pitch != pitch;
+      old.spread != spread ||
+      old.pitch != pitch ||
+      old.columns != columns ||
+      old.phase != phase;
 }

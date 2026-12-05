@@ -58,7 +58,16 @@ void main() {
       expect(d.inspect(path(d, 'A6 B6')), isNull);
       expect(d.inspect(path(d, 'D6 E6')), isNull);
       expect(d.mercuryThreats[d.size.parseCell('B6')], d.size.parseCell('C6'));
-      expect(d.play(path(d, 'F1 F2')), isTrue);
+      final route = path(d, 'F1 F2');
+      final before = List.of(d.board);
+      final predicted = d.previewSpread(d.inspect(route)!)!;
+      expect(d.board, before);
+      expect(d.moves, 0);
+      expect(d.lastSpread, isNull);
+      expect(d.play(route, showSpread: true), isTrue);
+      expect(d.lastSpread!.converted, predicted.converted);
+      expect(d.lastSpread!.flames, predicted.flames);
+      expect(d.lastSpread!.explosions, predicted.explosions);
       expect(d.board.where((t) => t.grain), isEmpty);
       for (final loc in [
         'A6',

@@ -632,7 +632,7 @@ class _ElementPageState extends State<ElementPage>
         _suggestCascade = false;
       }
       if (route.length > 1) widget.onTrace?.call();
-      if (action.hasAreaEffect) HapticFeedback.lightImpact();
+      if (action.hasAreaEffect && !action.isShape) HapticFeedback.lightImpact();
     }
     if (animate && accepted && action.resolutions.isNotEmpty) {
       final hitDuration = GameMotion.durationOf(
@@ -930,15 +930,17 @@ class _ElementPageState extends State<ElementPage>
     if (adjacentOnly && distance > 1) return;
     final step = dy.sign * size.columns + dx.sign;
     final segment = [for (var n = 1; n <= distance; n++) path.last + n * step];
+    ElementStroke? closed;
     for (final next in segment) {
       if (!path.contains(next)) continue;
-      if (next != cell ||
-          next != path.first ||
-          deal.inspect([...path, ...segment]) == null) {
-        return;
-      }
+      if (next != cell || next != path.first) return;
+      closed = deal.inspect([...path, ...segment]);
+      if (closed == null) return;
     }
     setState(() => path.addAll(segment));
+    if (closed != null && closed.isShape && deal.followsLesson(closed)) {
+      HapticFeedback.lightImpact();
+    }
   }
 
   void accessibleVisit(int i) {
@@ -1306,7 +1308,12 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
-  Widget _firingGlyph(int cell, double pitch, ElementStroke action) {
+  Widget _firingGlyph(
+    int cell,
+    double pitch,
+    ElementStroke action,
+    int? queued,
+  ) {
     final resolution = action.resolutions[_wave];
     final refill = resolution.refillBefore;
     final tile =
@@ -1315,24 +1322,38 @@ class _ElementPageState extends State<ElementPage>
             cell == action.path.last
         ? deal.board[action.path.first].filledCard(action.path.length - 1)
         : (refill?.board ?? deal.board)[cell];
-    final glyph = ElementGlyph(tile, widget.artwork);
     final phase = evaporation;
+    final armed = refill?.armed.indexOf(cell) ?? -1;
+    final firingNow = !_falling && resolution.origin == cell;
+    Widget glyph = ElementGlyph(tile, widget.artwork);
+    if (tile.numbered &&
+        action.cascades &&
+        (armed >= 0 || queued != null || firingNow)) {
+      final initial = armed == 0 || firingNow
+          ? 1.0
+          : armed > 0
+          ? .42
+          : 0.0;
+      final end = _falling
+          ? initial
+          : queued == 0
+          ? 1.0
+          : queued != null
+          ? .42
+          : 0.0;
+      glyph = CustomPaint(
+        key: ValueKey('charged-card-${deal.size.cellLabel(cell)}'),
+        foregroundPainter: _CardCharge(phase, initial, end, firingNow),
+        child: glyph,
+      );
+    }
     if (_falling) {
       final drop = refill!.falls[cell] ?? 0;
-      final armed = refill.armed.contains(cell);
       return AnimatedBuilder(
         animation: phase,
-        child: armed
-            ? DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(pitch * .12),
-                  border: Border.all(color: const Color(0xFF176B76), width: 2),
-                ),
-                child: glyph,
-              )
-            : glyph,
+        child: glyph,
         builder: (context, child) => Transform.translate(
-          key: armed
+          key: armed >= 0
               ? ValueKey('armed-fall-${deal.size.cellLabel(cell)}')
               : null,
           offset: Offset(
@@ -1553,15 +1574,49 @@ class _ElementPageState extends State<ElementPage>
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
     final displayed = guided ?? preview;
-    final areaPreview =
-        displayed != null &&
-            displayed.hasAreaEffect &&
-            deal.followsLesson(displayed)
-        ? displayed.firstImpact
+    final held = preview != null && deal.followsLesson(preview)
+        ? preview
+        : null;
+    final shuffle = held?.kind == ElementMove.renew
+        ? held!.resolutions.first.targets
         : const <int>{};
-    final lift = preview != null && !MediaQuery.disableAnimationsOf(context);
+    final areaPreview = held?.kind == ElementMove.renew
+        ? held!.resolutions.first.disappearing
+        : held?.firstImpact ??
+              (guided != null &&
+                      guided.hasAreaEffect &&
+                      deal.followsLesson(guided)
+                  ? guided.firstImpact
+                  : const <int>{});
+    final laterWaves = <int, List<int>>{};
+    final firingWaves = <int, List<int>>{};
+    if (held != null) {
+      for (final (index, wave) in held.resolutions.indexed.skip(1)) {
+        for (final i in {...wave.targets, ...wave.disappearing, ?wave.origin}) {
+          (laterWaves[i] ??= []).add(index + 1);
+        }
+        if (wave.origin case final cell?) {
+          (firingWaves[cell] ??= []).add(index + 1);
+        }
+      }
+    }
+    final spread = held == null ? null : deal.previewSpread(held);
+    final reactions = <int>{...?spread?.converted, ...?spread?.flames};
+    final firstHitColor = held == null
+        ? const Color(0x45F6CC61)
+        : const Color(0x86E8B040);
+    final lift =
+        held?.hasAreaEffect == true && !MediaQuery.disableAnimationsOf(context);
     final shot = firing?.resolutions[_wave];
     final origin = shot?.origin;
+    final nextRefill = firing != null && _wave + 1 < firing!.resolutions.length
+        ? firing!.resolutions[_wave + 1].refillBefore
+        : null;
+    final queued = <int, int>{
+      if (nextRefill != null && !_falling)
+        for (final (order, landed) in nextRefill.armed.indexed)
+          landed - (nextRefill.falls[landed] ?? 0) * size.columns: order,
+    };
     final burst = switch (firing?.kind) {
       ElementMove.rectangle ||
       ElementMove.diamond ||
@@ -1590,7 +1645,7 @@ class _ElementPageState extends State<ElementPage>
                 tiles[origin].priestess ||
                 firing?.kind == ElementMove.crackFire)
         ? shot!.footprint
-        : displayed?.hasAreaEffect == true
+        : held != null || displayed?.hasAreaEffect == true
         ? areaPreview
         : preview?.cells ?? watchedSulfur;
     final filling =
@@ -1616,7 +1671,9 @@ class _ElementPageState extends State<ElementPage>
         preview?.kind == ElementMove.grow && preview!.cells.contains(i)
         ? tiles[i].grown
         : null;
-    final threats = resolving ? const <int, int>{} : deal.mercuryThreats;
+    final threats = resolving || held != null
+        ? const <int, int>{}
+        : deal.mercuryThreats;
     String cellName(int i) {
       if (roots.contains(i)) {
         return s.labelWithDetail(s.orchardRoot, elementName(s, tiles[i]));
@@ -1798,7 +1855,24 @@ class _ElementPageState extends State<ElementPage>
                   height: pitch,
                   child: Semantics(
                     container: tiles[i] == ElementTile.stone,
-                    selected: areaPreview.contains(i) ? true : null,
+                    selected:
+                        areaPreview.contains(i) ||
+                            laterWaves.containsKey(i) ||
+                            shuffle.contains(i) ||
+                            reactions.contains(i)
+                        ? true
+                        : null,
+                    value: held == null
+                        ? null
+                        : [
+                            if (areaPreview.contains(i)) s.previewFirstHit,
+                            if (laterWaves[i] case final waves?)
+                              s.previewLaterHit(waves.join(', ')),
+                            if (firingWaves[i] case final waves?)
+                              s.previewFires(waves.join(', ')),
+                            if (shuffle.contains(i)) s.previewShuffle,
+                            if (reactions.contains(i)) s.previewReaction,
+                          ].join('. '),
                     button:
                         (_placing == null || deal.canPlaceArcana(i)) &&
                         tiles[i] != ElementTile.water &&
@@ -1823,7 +1897,7 @@ class _ElementPageState extends State<ElementPage>
                             ? const Color(0x60F6CC61)
                             : highlighted.contains(i)
                             ? areaPreview.contains(i)
-                                  ? const Color(0x45F6CC61)
+                                  ? firstHitColor
                                   : const Color(0x70F6CC61)
                             : null,
                         border:
@@ -1845,7 +1919,7 @@ class _ElementPageState extends State<ElementPage>
                               child: Padding(
                                 padding: EdgeInsets.all(pitch * .10),
                                 child: firing != null
-                                    ? _firingGlyph(i, pitch, firing!)
+                                    ? _firingGlyph(i, pitch, firing!, queued[i])
                                     : growthAt(i) != null
                                     ? ElementGlyph(
                                         growthAt(i)!,
@@ -1900,6 +1974,24 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
+              for (final i in {...laterWaves.keys, ...shuffle, ...reactions})
+                Positioned(
+                  left: pitch * size.columnOf(i),
+                  top: pitch * size.rowOf(i),
+                  width: pitch,
+                  height: pitch,
+                  child: IgnorePointer(
+                    child: ExcludeSemantics(
+                      child: _CascadeMark(
+                        pitch: pitch,
+                        laterHit:
+                            laterWaves.containsKey(i) || shuffle.contains(i),
+                        firingWaves: firingWaves[i] ?? const [],
+                        reaction: reactions.contains(i),
+                      ),
+                    ),
+                  ),
+                ),
               if (spreading case final spread? when !settlingBeforeSpread)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -2010,6 +2102,77 @@ class _ElementPageState extends State<ElementPage>
   }
 }
 
+class _CascadeMark extends StatelessWidget {
+  const _CascadeMark({
+    required this.pitch,
+    required this.laterHit,
+    required this.firingWaves,
+    required this.reaction,
+  });
+
+  final double pitch;
+  final bool laterHit, reaction;
+  final List<int> firingWaves;
+
+  @override
+  Widget build(BuildContext context) {
+    const teal = Color(0xFF23636A);
+    return Padding(
+      padding: EdgeInsets.all(pitch * .06),
+      child: Stack(
+        children: [
+          if (laterHit)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: teal, width: pitch * .044),
+                  borderRadius: BorderRadius.circular(pitch * .14),
+                ),
+              ),
+            ),
+          if (firingWaves.isNotEmpty)
+            Align(
+              alignment: Alignment.topRight,
+              child: Container(
+                height: pitch * .35,
+                constraints: BoxConstraints(minWidth: pitch * .35),
+                padding: EdgeInsets.symmetric(horizontal: pitch * .05),
+                decoration: BoxDecoration(
+                  color: teal,
+                  borderRadius: BorderRadius.circular(pitch * .09),
+                ),
+                child: FittedBox(
+                  child: Text(
+                    firingWaves.join('·'),
+                    style: const TextStyle(
+                      color: Color(0xFFFFFAE9),
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          if (reaction)
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Transform.rotate(
+                angle: math.pi / 4,
+                child: Container(
+                  width: pitch * .22,
+                  height: pitch * .22,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF69476D),
+                    border: Border.all(color: const Color(0xFFFFFAE9)),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
 class ElementGlyph extends StatelessWidget {
   const ElementGlyph(this.tile, this.artwork, {super.key});
   final ElementTile tile;
@@ -2099,6 +2262,93 @@ class ElementGlyph extends StatelessWidget {
   }
 }
 
+class _ImpactLight {
+  _ImpactLight(Color tint)
+    : wash = Paint()
+        ..shader = ui.Gradient.radial(
+          Offset.zero,
+          1,
+          [const Color(0xFFFFF3CA), tint, tint.withValues(alpha: 0)],
+          const [0, .48, 1],
+        );
+
+  final Paint wash;
+  final Paint glint = Paint();
+  static final star = Path()
+    ..moveTo(0, -1)
+    ..quadraticBezierTo(.09, -.12, .72, 0)
+    ..quadraticBezierTo(.09, .12, 0, 1)
+    ..quadraticBezierTo(-.09, .12, -.72, 0)
+    ..quadraticBezierTo(-.09, -.12, 0, -1)
+    ..close();
+
+  void paint(Canvas canvas, Offset at, double pitch, double phase) {
+    if (phase <= 0 || phase >= 1) return;
+    final strength = math.sin(math.pi * phase);
+    final radius = pitch * (.32 + .32 * phase);
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.save();
+    canvas.scale(radius);
+    wash.color = const Color(0xFFFFFFFF).withValues(alpha: .68 * strength);
+    canvas.drawCircle(Offset.zero, 1, wash);
+    canvas.restore();
+    canvas.translate(pitch * .22, -pitch * .22);
+    canvas.scale(pitch * .19 * strength);
+    glint.color = const Color(0xFFFFF8DF).withValues(alpha: strength);
+    canvas.drawPath(star, glint);
+    canvas.restore();
+  }
+}
+
+class _CardCharge extends CustomPainter {
+  _CardCharge(this.phase, this.start, this.end, this.firing)
+    : super(repaint: phase);
+
+  final Animation<double> phase;
+  final double start, end;
+  final bool firing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = phase.value;
+    final change = firing
+        ? const Interval(.22, .56).transform(t)
+        : const Interval(.40, .78, curve: Curves.easeOut).transform(t);
+    final light = ui.lerpDouble(start, end, change)!;
+    if (light <= 0) return;
+    final h = math.min(size.height, size.width / .73);
+    final rim = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: size.center(Offset.zero),
+        width: h * .73,
+        height: h,
+      ),
+      Radius.circular(h * .08),
+    );
+    final brush = Paint()..style = PaintingStyle.stroke;
+    canvas.drawRRect(
+      rim,
+      brush
+        ..strokeWidth = h * (.08 + .05 * light)
+        ..color = const Color(0xFF93531F).withValues(alpha: .85 * light),
+    );
+    canvas.drawRRect(
+      rim,
+      brush
+        ..strokeWidth = h * .065
+        ..color = const Color(0xFFFFE69A).withValues(alpha: light),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CardCharge old) =>
+      old.phase != phase ||
+      old.start != start ||
+      old.end != end ||
+      old.firing != firing;
+}
+
 class _CardBurst extends CustomPainter {
   _CardBurst(this.action, this.index, this.progress, this.pitch, this.columns)
     : super(repaint: progress);
@@ -2110,6 +2360,14 @@ class _CardBurst extends CustomPainter {
 
   Offset center(int cell) =>
       Offset((cell % columns + .5) * pitch, (cell ~/ columns + .5) * pitch);
+
+  late final light = _ImpactLight(
+    index == 0 && action.kind == ElementMove.spark
+        ? const Color(0xFF84CDE9)
+        : index.isEven
+        ? const Color(0xFFF1BC58)
+        : const Color(0xFF70CDBB),
+  );
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2128,7 +2386,32 @@ class _CardBurst extends CustomPainter {
         : const Color(0xFFB9F4E5);
     final brush = Paint()..strokeCap = StrokeCap.round;
     final resolution = action.resolutions[index];
-    if (index == 0 && action.kind == ElementMove.spark) {
+    final from = center(resolution.origin ?? action.path.first);
+    final reachCells = action.kind == ElementMove.renew
+        ? resolution.targets
+        : resolution.footprint;
+    final furthest = reachCells.fold<double>(
+      pitch,
+      (reach, cell) => math.max(reach, (center(cell) - from).distance),
+    );
+    final spark = index == 0 && action.kind == ElementMove.spark;
+    final cardBurst =
+        resolution.origin != null &&
+        (index > 0 ||
+            action.kind == ElementMove.tap ||
+            action.kind == ElementMove.crackFire);
+    if (!spark) {
+      for (final cell in resolution.targets) {
+        final at = center(cell);
+        final arrival = action.isShape && index == 0
+            ? .10
+            : cardBurst
+            ? .46
+            : .10 + .42 * (at - from).distance / furthest;
+        light.paint(canvas, at, pitch, (t - arrival) / .46);
+      }
+    }
+    if (spark) {
       for (final hit in action.sparkHits.entries) {
         final from = center(hit.key), to = center(hit.value);
         final tip = Offset.lerp(from, to, travel)!;
@@ -2136,19 +2419,20 @@ class _CardBurst extends CustomPainter {
           ..strokeWidth = pitch * .08
           ..color = const Color(0xFF226C95).withValues(alpha: fade);
         canvas.drawLine(Offset.lerp(from, tip, t * .72)!, tip, brush);
+        light.paint(canvas, from, pitch, t / .40);
+        light.paint(canvas, to, pitch, (t - .55) / .45);
         canvas.drawCircle(
           tip,
           pitch * .075,
           brush..color = const Color(0xFFBDEDFF).withValues(alpha: fade),
         );
       }
-      return;
     }
     if (action.kind == ElementMove.transmute ||
         action.kind == ElementMove.grow) {
       return;
     }
-    if (resolution.origin == null) {
+    if (resolution.origin == null && !spark) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);
       canvas.drawPath(
@@ -2170,10 +2454,19 @@ class _CardBurst extends CustomPainter {
         ..color = ink.withValues(alpha: .92 * fade);
       canvas.drawCircle(from, pitch * (.18 + .40 * t), brush);
       if (action.kind == ElementMove.renew) return;
+      final advance = cardBurst
+          ? const Interval(.22, .46).transform(t)
+          : const Interval(.10, .52).transform(t);
+      final front = furthest * advance;
       for (final cell in resolution.footprint) {
-        final target = center(cell), delta = target - from;
-        final tip = from + delta * travel;
-        final tail = from + delta * (travel * t * .82);
+        final delta = center(cell) - from;
+        final reach = cardBurst
+            ? advance
+            : delta.distance == 0
+            ? 1.0
+            : math.min(1.0, front / delta.distance);
+        final tip = from + delta * reach;
+        final tail = from + delta * (reach * t * .82);
         brush
           ..style = PaintingStyle.stroke
           ..strokeWidth = pitch * .105
@@ -2183,26 +2476,6 @@ class _CardBurst extends CustomPainter {
           ..strokeWidth = pitch * .041
           ..color = core.withValues(alpha: fade);
         canvas.drawLine(tail, tip, brush);
-      }
-    }
-    if (index + 1 < action.resolutions.length &&
-        action.resolutions[index + 1].refillBefore != null &&
-        t > .5) {
-      final pulse = (t - .5) * 2;
-      final halo = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = pitch * .055
-        ..color =
-            (index.isEven ? const Color(0xFF176B76) : const Color(0xFFA24B20))
-                .withValues(alpha: pulse);
-      final refill = action.resolutions[index + 1].refillBefore!;
-      for (final next in refill.armed) {
-        final drop = refill.falls[next] ?? 0;
-        canvas.drawCircle(
-          center(next - drop * columns),
-          pitch * (.54 - .28 * pulse),
-          halo,
-        );
       }
     }
   }

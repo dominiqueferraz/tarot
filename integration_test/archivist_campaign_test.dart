@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart' show ValueKey;
-import 'package:flutter/widgets.dart' show Key, Offset;
+import 'package:flutter/widgets.dart' show Key, Offset, Semantics;
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart' show RepaintBoundary;
 import 'package:flutter_test/flutter_test.dart';
@@ -40,12 +40,15 @@ void main() {
     );
     final d = ElementDeal(catalog.puzzles[50]);
     await tester.pumpWidget(
-      TarotSquaredApp(
-        catalog: catalog,
-        artwork: await Artwork.load(),
-        initialCardEdition: CardEdition.scenic,
-        initialLanguage: 'en',
-        unlockedPuzzle: '051',
+      RepaintBoundary(
+        key: const Key('campaign-replay-surface'),
+        child: TarotSquaredApp(
+          catalog: catalog,
+          artwork: await Artwork.load(),
+          initialCardEdition: CardEdition.scenic,
+          initialLanguage: 'en',
+          unlockedPuzzle: '051',
+        ),
       ),
     );
     await tester.pumpAndSettle();
@@ -60,6 +63,31 @@ void main() {
     await drag.moveTo(center('A2'));
     await tester.pump();
     expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
+    final route = ['A1', 'A2'].map(d.size.parseCell).toList();
+    expect(d.play(route, showSpread: true), isTrue);
+    final spread = d.lastSpread!;
+    final predicted = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          w.properties.value?.contains(english.previewReaction) == true,
+    );
+    expect(
+      predicted,
+      findsNWidgets({...spread.converted, ...spread.flames}.length),
+    );
+    for (final i in {...spread.converted, ...spread.flames}) {
+      final point = center(d.size.cellLabel(i));
+      expect(
+        predicted.evaluate().any(
+          (e) =>
+              (tester.getCenter(find.byWidget(e.widget)) - point).distance < .1,
+        ),
+        isTrue,
+      );
+    }
+    if (const bool.fromEnvironment('CAPTURE_TAROT_UI')) {
+      await captureCampaignBoard(tester, 'held-archive-reaction');
+    }
     await drag.up();
     final reaction = find.byKey(const Key('mercury-spread'));
     for (var frame = 0; frame < 40 && reaction.evaluate().isEmpty; frame++) {

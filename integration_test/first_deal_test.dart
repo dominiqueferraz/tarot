@@ -108,7 +108,7 @@ void main() {
     board.verify();
     await _replayMove(tester, deal, 'D4 D1 E1 E4 D4');
     expect(deal.moves, 8);
-    expect(deal.progressAt(marker), 19);
+    expect(deal.progressAt(marker), 20);
     board.verify();
   });
 
@@ -753,9 +753,16 @@ Future<void> _replayMove(
     path,
     rankUp: rankUp,
     beforeRelease: () {
+      if (turn!.stroke.isShape) {
+        expect(
+          _tableau(tester).preview?.cleared,
+          turn.stroke.cleared,
+          reason: step,
+        );
+      }
       if (puzzle.rankLimit != null) {
         final preview = _tableau(tester).preview;
-        expect(preview?.gains, turn!.stroke.gains, reason: step);
+        expect(preview?.gains, turn.stroke.gains, reason: step);
         expect(preview?.card, turn.stroke.card, reason: step);
         expect(preview?.delivery, turn.stroke.delivery, reason: step);
         expect(preview?.aimedCell, turn.stroke.delivery?.cell, reason: step);
@@ -763,7 +770,7 @@ Future<void> _replayMove(
       }
       if (!puzzle.groupsTraces) return;
       final tableau = _tableau(tester);
-      expect(tableau.preview?.merge, turn!.stroke.merge, reason: step);
+      expect(tableau.preview?.merge, turn.stroke.merge, reason: step);
       for (final delivery in turn.stroke.deliveries.entries) {
         final label = size.cellLabel(delivery.key);
         expect(

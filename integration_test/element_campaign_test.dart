@@ -100,8 +100,14 @@ void main() {
     'the first cascade asks about slow mode after the cards fire',
     (tester) => checkFirstCascadeSpeed(
       tester,
-      captureFrame: capture ? captureOpening : null,
+      captureFrame: capture
+          ? (name) => captureOpening(name, gestureFrame: tester)
+          : null,
     ),
+  );
+  testWidgets(
+    'square and diamond targets light on the single closure haptic',
+    checkShapeClosure,
   );
   testWidgets(
     'forming a Four during Sulfur burnout uses a normal refill',

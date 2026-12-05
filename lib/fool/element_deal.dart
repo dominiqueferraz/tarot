@@ -63,6 +63,8 @@ class ElementStroke {
   final Map<int, int> sparkHits;
   final int stoneDamage;
   bool get cascades => resolutions.length > 1;
+  bool get isShape =>
+      kind == ElementMove.rectangle || kind == ElementMove.diamond;
   bool get hasAreaEffect =>
       kind != ElementMove.trace && kind != ElementMove.make;
   Set<int> get firstImpact => resolutions.isEmpty
@@ -958,6 +960,44 @@ class ElementDeal {
     if (finished) return false;
     final stroke = inspect(path);
     if (stroke == null || !followsLesson(stroke)) return false;
+    final incoming = _settleStroke(stroke, showSpread: showSpread);
+    moves++;
+    if (!finished && lesson == null) {
+      if (moves % 3 != 0 &&
+          stroke.kind != ElementMove.renew &&
+          stroke.kind != ElementMove.transmute) {
+        _guideRefill(incoming, stroke);
+      }
+      if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
+        final corners = size.rectangleCorners(stroke.path)!;
+        if (corners.every(_lastCorners.contains) &&
+            corners.every(
+              (i) => board[i].pip && board[i] == board[corners.first],
+            )) {
+          final change = corners.where(incoming.contains).firstOrNull;
+          if (change != null) {
+            board[change] =
+                ElementTile.values[(board[change].index + 1 + _seed % 3) % 4];
+          }
+        }
+      }
+      _lastCorners = stroke.kind == ElementMove.rectangle
+          ? size.rectangleCorners(stroke.path)!.toSet()
+          : const {};
+      if (options(traceDepth: 2).isEmpty) _restoreMove(incoming);
+    }
+    return true;
+  }
+
+  MercurySpread? previewSpread(ElementStroke stroke) {
+    if (!level.archive) return null;
+    final copy = ElementDeal(puzzle).._copySupplyAndBoard(this);
+    copy._settleStroke(stroke, showSpread: true);
+    return copy.lastSpread;
+  }
+
+  Set<int> _settleStroke(ElementStroke stroke, {required bool showSpread}) {
+    final path = stroke.path;
     final tail = stroke._tail;
     final traceForms =
         tail == null || stroke.kind == ElementMove.crackFire && !stroke.cascades
@@ -985,32 +1025,7 @@ class ElementDeal {
     final ages = {for (final i in survivors) ?destinations?[i]};
     if (stroke.kind == ElementMove.renew) _shuffleBoard(ages);
     if (level.archive) _finishArchiveMove(ages, incoming, showSpread);
-    moves++;
-    if (!finished && lesson == null) {
-      if (moves % 3 != 0 &&
-          stroke.kind != ElementMove.renew &&
-          stroke.kind != ElementMove.transmute) {
-        _guideRefill(incoming, stroke);
-      }
-      if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
-        final corners = size.rectangleCorners(stroke.path)!;
-        if (corners.every(_lastCorners.contains) &&
-            corners.every(
-              (i) => board[i].pip && board[i] == board[corners.first],
-            )) {
-          final change = corners.where(incoming.contains).firstOrNull;
-          if (change != null) {
-            board[change] =
-                ElementTile.values[(board[change].index + 1 + _seed % 3) % 4];
-          }
-        }
-      }
-      _lastCorners = stroke.kind == ElementMove.rectangle
-          ? size.rectangleCorners(stroke.path)!.toSet()
-          : const {};
-      if (options(traceDepth: 2).isEmpty) _restoreMove(incoming);
-    }
-    return true;
+    return incoming;
   }
 
   Map<int, int> get mercuryThreats => {

@@ -200,13 +200,16 @@ class PuzzleDeal {
         );
   }
 
+  bool followsGuide(Stroke stroke) {
+    final lesson = guide;
+    return lesson == null || _matchesGuide(stroke, lesson);
+  }
+
   Turn? play(List<int> path, {bool armLink = false, bool rankUp = false}) {
     if (finished) return null;
     final stroke = inspect(path, armLink: armLink, rankUp: rankUp);
     final lesson = guide;
-    if (stroke == null || (lesson != null && !_matchesGuide(stroke, lesson))) {
-      return null;
-    }
+    if (stroke == null || !followsGuide(stroke)) return null;
     final before = board;
     final valuesBefore = values;
     final powersBefore = powers;
