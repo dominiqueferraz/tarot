@@ -89,9 +89,13 @@ class _HelpMove {
           if (action.kind == ElementMove.tap &&
               action.cells.any((i) => deal.board[i] == ElementTile.stone))
             HelpMechanic.elementStone,
+          if (puzzle.id == '101' &&
+              action.cells.any((i) => deal.board[i].isIron))
+            HelpMechanic.elementIron,
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (action.kind == ElementMove.order) HelpMechanic.elementEmperor,
           if (action.kind == ElementMove.grow) HelpMechanic.elementEmpress,
           if (action.kind == ElementMove.make &&
               deal.presses.contains(route.last))
@@ -304,6 +308,14 @@ class _ElementDemo extends StatelessWidget {
                                             action: landed ? null : action,
                                             wave: index,
                                             phase: phase,
+                                          ),
+                                        )
+                                      : board[i].isIron
+                                      ? CustomPaint(
+                                          painter: _IronBarrier.at(
+                                            board,
+                                            i,
+                                            grid,
                                           ),
                                         )
                                       : CustomPaint(

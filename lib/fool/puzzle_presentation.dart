@@ -208,6 +208,86 @@ import 'tableau_art.dart';
     title: strings.orchard099Title,
     objective: strings.orchard099Objective,
   ),
+  PuzzleTextKey.bridge101 => (
+    title: strings.bridge101Title,
+    objective: strings.bridge101Objective,
+  ),
+  PuzzleTextKey.bridge102 => (
+    title: strings.bridge102Title,
+    objective: strings.bridge102Objective,
+  ),
+  PuzzleTextKey.bridge103 => (
+    title: strings.bridge103Title,
+    objective: strings.bridge103Objective,
+  ),
+  PuzzleTextKey.bridge104 => (
+    title: strings.bridge104Title,
+    objective: strings.bridge104Objective,
+  ),
+  PuzzleTextKey.bridge105 => (
+    title: strings.bridge105Title,
+    objective: strings.bridge105Objective,
+  ),
+  PuzzleTextKey.bridge106 => (
+    title: strings.bridge106Title,
+    objective: strings.bridge106Objective,
+  ),
+  PuzzleTextKey.bridge107 => (
+    title: strings.bridge107Title,
+    objective: strings.bridge107Objective,
+  ),
+  PuzzleTextKey.bridge108 => (
+    title: strings.bridge108Title,
+    objective: strings.bridge108Objective,
+  ),
+  PuzzleTextKey.bridge109 => (
+    title: strings.bridge109Title,
+    objective: strings.bridge109Objective,
+  ),
+  PuzzleTextKey.bridge110 => (
+    title: strings.bridge110Title,
+    objective: strings.bridge110Objective,
+  ),
+  PuzzleTextKey.bridge111 => (
+    title: strings.bridge111Title,
+    objective: strings.bridge111Objective,
+  ),
+  PuzzleTextKey.bridge112 => (
+    title: strings.bridge112Title,
+    objective: strings.bridge112Objective,
+  ),
+  PuzzleTextKey.bridge113 => (
+    title: strings.bridge113Title,
+    objective: strings.bridge113Objective,
+  ),
+  PuzzleTextKey.bridge114 => (
+    title: strings.bridge114Title,
+    objective: strings.bridge114Objective,
+  ),
+  PuzzleTextKey.bridge115 => (
+    title: strings.bridge115Title,
+    objective: strings.bridge115Objective,
+  ),
+  PuzzleTextKey.bridge116 => (
+    title: strings.bridge116Title,
+    objective: strings.bridge116Objective,
+  ),
+  PuzzleTextKey.bridge117 => (
+    title: strings.bridge117Title,
+    objective: strings.bridge117Objective,
+  ),
+  PuzzleTextKey.bridge118 => (
+    title: strings.bridge118Title,
+    objective: strings.bridge118Objective,
+  ),
+  PuzzleTextKey.bridge119 => (
+    title: strings.bridge119Title,
+    objective: strings.bridge119Objective,
+  ),
+  PuzzleTextKey.bridge120 => (
+    title: strings.bridge120Title,
+    objective: strings.bridge120Objective,
+  ),
   PuzzleTextKey.orchard100 => (
     title: strings.orchard100Title,
     objective: strings.orchard100Objective,

@@ -24,6 +24,12 @@ At 066 the opening book faces the burning Sulfur. A matching trace at the left e
 
 A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. Later supplies and the Arcana reserve can return the trump. [Grow and the press](mechanics.md#playable-orchard)
 
+## The Emperor in the element campaign
+
+**Order.** Tap the Emperor to arm every numbered card on the board, of every suit. The crown is spent when at least one card can fire. Resolve cards in board order, top to bottom and left to right, settling between blasts. Each armed card fires once from its current position. An overlapping blast cannot queue the same card twice. A newly dealt card can join the chain if a later blast hits it.
+
+The first clear at 111 awards the Emperor. Selected subsequent deals supply him and earned copies can enter the Arcana reserve. [Bridge schedule](campaign.md#playable-emperor-schedule)
+
 ## Designing a power
 
 A power must pass all six tests.

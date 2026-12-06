@@ -30,6 +30,8 @@ enum Art {
   ),
   fool('fool', Size(66 * 761 / 1307, 66), anchor: Offset(33 * 761 / 1307, 65)),
   archivist('archivist', Size(66 * 385 / 820, 66)),
+  emperor('emperor', Size(66 * 449 / 820, 66)),
+  walkingEmperor('emperor-walking', Size(557, 820), anchor: Offset(104, 815)),
   empress('empress', Size(66 * 367 / 820, 66)),
   magician('magician', Size(66 * 412 / 820, 66)),
   walkingMagician('magician-walking', Size(523, 820), anchor: Offset(60, 814)),

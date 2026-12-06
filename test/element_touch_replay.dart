@@ -1179,15 +1179,17 @@ Future<void> replayElementChapter(
       );
     }
     final deal = await replay(switch (puzzle.id) {
-      '012' || '018' => 'alternate',
+      '012' || '018' || '109' => 'alternate',
       '021' || '024' => 'withFool',
       '025' || '046' => 'lastMove',
       _ => 'clear',
     });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
-    if (puzzle.awardsEmpress) {
-      final award = find.byKey(const Key('empress-acquisition'));
+    if (puzzle.awardsEmpress || puzzle.awardsEmperor) {
+      final award = find.byKey(
+        Key(puzzle.awardsEmperor ? 'emperor-acquisition' : 'empress-acquisition'),
+      );
       expect(award, findsOneWidget);
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),

@@ -63,7 +63,10 @@ enum ElementTile {
   sword6('S6', sword, 6),
   coin6('O6', coin, 6),
   empress('E'),
-  press('=');
+  emperor('R'),
+  press('='),
+  iron('I'),
+  warpedIron('J');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -71,6 +74,7 @@ enum ElementTile {
   final String symbol;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
+  bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get agesAfterMove => element || isCopper || priestess;
   bool get priestess => this == priestessRow || this == priestessColumn;
@@ -92,11 +96,11 @@ enum ElementTile {
     4 => four,
     5 => five,
     6 => six,
-    _ => base,
+    _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
     crystal => 3,
-    semi || forming || chipped => 2,
+    semi || forming || chipped || iron => 2,
     _ => 1,
   };
   ElementTile get aged => switch (this) {
@@ -163,6 +167,7 @@ class ElementLevel {
        archive = archiveLevel(data),
        optionalGuide = data['optionalGuide'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
+       emperorArrival = data['emperorArrival'] as int? ?? 0,
        empressArrival = data['empressArrival'] as int? ?? 0,
        priestessArrival = data['priestessArrival'] as int? ?? 0,
        seed = data['seed'] as int,
@@ -185,6 +190,7 @@ class ElementLevel {
               tile != ElementTile.salt &&
               tile != ElementTile.sulfur &&
               tile != ElementTile.stone &&
+              tile != ElementTile.iron &&
               tile != ElementTile.mercury &&
               tile != ElementTile.copperOre &&
               !(tile.numbered && tile.cardSuit == null && tile.rank <= maxRank),
@@ -196,6 +202,14 @@ class ElementLevel {
         saltEvery < 0 ||
         sulfurEvery < 0 ||
         copperEvery < 0 ||
+        emperorArrival < 0 ||
+        emperorArrival > 0 &&
+            {
+              foolArrival,
+              magicianArrival,
+              priestessArrival,
+              empressArrival,
+            }.contains(emperorArrival) ||
         empressArrival < 0 ||
         empressArrival > 0 &&
             {
@@ -217,9 +231,13 @@ class ElementLevel {
   final List<ElementTile> opening;
   final Map<ElementTile, int> goals;
   final Map<int, int> stones;
+  late final Set<int> ironCells = Set.unmodifiable({
+    for (final (cell, tile) in opening.indexed)
+      if (tile.isIron) cell,
+  });
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
   final bool sulfurLines, archive, optionalGuide;
-  final int priestessArrival, copperEvery, empressArrival;
+  final int priestessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)

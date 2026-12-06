@@ -1,6 +1,6 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Where things live
 

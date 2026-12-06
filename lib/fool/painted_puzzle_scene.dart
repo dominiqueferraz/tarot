@@ -285,7 +285,11 @@ class GameplayComposition {
         ),
         foolFeet: figure.feet,
         foolLeft: figure.left,
-        character: scene.isArchive ? Art.archivist : Art.empress,
+        character: scene.isBridge
+            ? Art.emperor
+            : scene.isArchive
+            ? Art.archivist
+            : Art.empress,
         framingTop: figure.feet - stageHeight,
         imageAspectRatio: aspect,
       );

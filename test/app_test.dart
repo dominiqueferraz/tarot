@@ -337,6 +337,8 @@ void main() {
           Art.magician.path,
           Art.archivist.path,
           Art.empress.path,
+          Art.emperor.path,
+          Art.walkingEmperor.path,
           for (final scene in PuzzleScene.values)
             GameplayPainting.assetFor(scene),
         }),
@@ -351,12 +353,14 @@ void main() {
           reason: name,
         );
         if (name == 'elements') {
-          expect(catalog.puzzles.length, 100);
+          expect(catalog.puzzles.length, 120);
           for (final puzzle in catalog.puzzles) {
             final expected = int.parse(puzzle.id) < 25
                 ? Art.fool
                 : puzzle.scene.isArchive
                 ? Art.archivist
+                : puzzle.scene.isBridge
+                ? Art.emperor
                 : puzzle.scene.isOrchard
                 ? Art.empress
                 : Art.magician;

@@ -87,6 +87,12 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Press blank.** A pair of clamps marks a fixed blank. It accepts the same matching fills as an ordinary blank. The resulting card stays clamped at the same coordinate through falls and can wait, be tapped or be armed by another hit. It fires once from the press, freeing that cell. A cracked blank still fires immediately.
 
+## Playable bridge
+
+**Iron.** Each Iron segment occupies a fixed cell. Orthogonally adjacent segments join immediately. A trace or the edge of an outline cannot pass through a segment. A hit from a numbered card, a mixed-element spark, the Popess’s sweep or a Mercury–Sulfur explosion bends it. A second hit destroys it and opens the cell to the fall. A bent segment still blocks the passage. Independent blasts during one move deal separate hits. Only destruction advances the Iron goal.
+
+**Order.** The bridge introduces the Emperor’s trump. [Activation and firing order](trumps.md#the-emperor-in-the-element-campaign)
+
 ## The core in one page
 
 The following rules describe the archived ranked catalog.

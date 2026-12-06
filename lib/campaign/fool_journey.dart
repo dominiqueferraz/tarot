@@ -23,6 +23,7 @@ Future<void> showFoolJourney(
   bool hasMagician = false,
   bool hasPriestess = false,
   bool hasEmpress = false,
+  bool hasEmperor = false,
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -158,7 +159,8 @@ Future<void> showFoolJourney(
           ],
           if (hasMagician) const _MagicianCard(),
           if (hasPriestess) const _ArchivistCard(),
-          if (hasEmpress) _empressCard,
+          if (hasEmpress) _albumCard(DisplayCard.empress),
+          if (hasEmperor) _albumCard(DisplayCard.emperor),
         ],
       ),
     ),
@@ -198,30 +200,40 @@ Future<void> showPriestessAward(BuildContext context) {
   );
 }
 
-const _empressCard = Center(
-  child: SizedBox(
-    width: 156,
-    child: DisplayCardFace(card: DisplayCard.empress),
-  ),
+Widget _albumCard(DisplayCard card) => Center(
+  child: SizedBox(width: 156, child: DisplayCardFace(card: card)),
 );
 
-Future<void> showEmpressAward(BuildContext context) {
-  final s = AppLocalizations.of(context)!;
-  return showDialog<void>(
-    context: context,
-    builder: (_) => PaperDialog(
-      key: const Key('empress-acquisition'),
-      title: s.empressCard,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _empressCard,
-          Text(s.orchardGrowRule, textAlign: TextAlign.center),
-        ],
-      ),
+Future<void> showEmpressAward(BuildContext context) => _showCardAward(
+  context,
+  DisplayCard.empress,
+  AppLocalizations.of(context)!.orchardGrowRule,
+);
+
+Future<void> showEmperorAward(BuildContext context) => _showCardAward(
+  context,
+  DisplayCard.emperor,
+  AppLocalizations.of(context)!.emperorOrderRule,
+);
+
+Future<void> _showCardAward(
+  BuildContext context,
+  DisplayCard card,
+  String rule,
+) => showDialog<void>(
+  context: context,
+  builder: (_) => PaperDialog(
+    key: Key('${card.name}-acquisition'),
+    title: card.title(AppLocalizations.of(context)!)!,
+    content: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _albumCard(card),
+        Text(rule, textAlign: TextAlign.center),
+      ],
     ),
-  );
-}
+  ),
+);
 
 class _MagicianCard extends StatelessWidget {
   const _MagicianCard();

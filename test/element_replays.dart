@@ -1,4 +1,5 @@
 import 'archivist_replays.dart';
+import 'bridge_replays.dart';
 import 'magician_replays.dart';
 import 'orchard_replays.dart';
 
@@ -499,4 +500,5 @@ const elementReplays = <String, Map<String, String>>{
   ...magicianReplays,
   ...archivistReplays,
   ...orchardReplays,
+  ...bridgeReplays,
 };

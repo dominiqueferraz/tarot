@@ -1,0 +1,114 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+void main() {
+  final rules = jsonDecode(
+    File(PuzzleCatalog.assetPath).readAsStringSync(),
+  )['rules'];
+  ElementDeal fixture(List<String> rows, {Map<String, int> ranks = const {}}) {
+    return ElementDeal(
+      PuzzleCatalog.parse(
+        jsonEncode({
+          'version': 3,
+          'rules': rules,
+          'diamondFrom': '101',
+          'puzzles': [
+            {
+              'id': '101',
+              'scene': 'farBank',
+              'textKey': 'gatedCrossing',
+              'board': rows,
+              'openingValues': ranks,
+              'lesson': [],
+              'goals': {'I': 2},
+              'moves': 20,
+              'par': 10,
+              'seed': 4567,
+              'maxRank': 6,
+              'saltEvery': 5,
+              'foolArrival': 0,
+              'sulfurLines': true,
+            },
+          ],
+        }),
+      ).puzzles.single,
+    );
+  }
+
+  test('Iron stays fixed and blocks shape edges before and after one hit', () {
+    final deal = fixture(['CCCCC', 'CCCCC', 'CCICC', 'CCICC', 'CCPCC']);
+    final at = deal.size.parseCell;
+    final route = ['A3', 'E3', 'E5', 'A5', 'A3'].map(at).toList();
+    expect(deal.inspect(route), isNull);
+    expect(deal.canPlaceArcana(at('C3')), isFalse);
+    expect(deal.inspect([at('C3'), at('C4')]), isNull);
+    expect(deal.play([at('C1'), at('C2')]), isTrue);
+    expect(deal.board[at('C3')], ElementTile.iron);
+    expect(deal.board[at('C4')], ElementTile.iron);
+    expect(deal.board[at('C5')], ElementTile.priestessColumn);
+    final sweep = deal.inspect([at('C5')])!;
+    expect(deal.gains(sweep), 0);
+    expect(deal.play([at('C5')]), isTrue);
+    expect(deal.board[at('C3')], ElementTile.warpedIron);
+    expect(deal.board[at('C4')], ElementTile.warpedIron);
+    expect(deal.inspect(route), isNull);
+    expect(deal.progress, isEmpty);
+  });
+
+  test(
+    'each ranked blast strikes once and a chain can break one linked segment',
+    () {
+      final deal = fixture(
+        ['CCCCC', 'CCCCC', 'CCCCC', 'COCCC', 'CWIIC'],
+        ranks: {'B4': 5, 'B5': 2},
+      );
+      final at = deal.size.parseCell;
+      final target = at('C5');
+      final move = deal.inspect([at('B4')])!;
+      expect(move.resolutions, hasLength(2));
+      expect(move.resolutions.first.disappearing, isNot(contains(target)));
+      expect(
+        move.resolutions.last.refillBefore!.board[target],
+        ElementTile.warpedIron,
+      );
+      expect(move.resolutions.last.disappearing, contains(target));
+      expect(deal.gains(move), 1);
+      expect(deal.play([at('B4')]), isTrue);
+      expect(deal.moves, 1);
+      expect(deal.board[target].isIron, isFalse);
+      expect(deal.board[at('D5')], ElementTile.iron);
+      expect(deal.progress[ElementTile.iron], 1);
+    },
+  );
+
+  test('a mixed-element spark stops at Iron and bends its first segment', () {
+    final deal = fixture(['CCCCC', 'CCCCC', 'auIIC', 'CCCCC', 'CCCCC']);
+    final at = deal.size.parseCell;
+    final path = [at('A3'), at('B3')];
+    final spark = deal.inspect(path)!;
+    expect(spark.sparkHits, {at('B3'): at('C3')});
+    expect(deal.play(path), isTrue);
+    expect(deal.board[at('C3')], ElementTile.warpedIron);
+    expect(deal.board[at('D3')], ElementTile.iron);
+  });
+
+  test(
+    'two overlapping Mercury–Sulfur explosions each hit the Iron they reach',
+    () {
+      final deal = fixture(['CCCCC', 'CCmCC', 'CahCC', 'CmhIC', 'CCmCC']);
+      final at = deal.size.parseCell;
+      final route = [at('A1'), at('A2')];
+      final forecast = deal.previewSpread(deal.inspect(route)!)!;
+      expect(forecast.ironHits, {at('D4')});
+      expect(deal.gains(deal.inspect(route)!), 1);
+      expect(deal.play(route, showSpread: true), isTrue);
+      expect(deal.progress[ElementTile.iron], 1);
+      expect(deal.board[at('D4')].isIron, isFalse);
+    },
+  );
+}

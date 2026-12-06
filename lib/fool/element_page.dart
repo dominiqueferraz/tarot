@@ -28,6 +28,7 @@ import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
+import 'stroke.dart' show BoardSize;
 import 'tableau_art.dart';
 
 part 'arcana_wheel.dart';
@@ -36,6 +37,7 @@ part 'element_reserve_bar.dart';
 part 'element_archive_art.dart';
 part 'element_orchard_art.dart';
 part 'element_magician_art.dart';
+part 'element_iron_art.dart';
 
 String elementName(AppLocalizations s, ElementTile tile) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
@@ -61,12 +63,15 @@ String elementName(AppLocalizations s, ElementTile tile) {
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.emperor => s.emperorCard,
     ElementTile.empress => s.empressCard,
     ElementTile.press => s.orchardPress,
     ElementTile.mercury => s.archiveMercury,
     ElementTile.cracked => s.archiveCracked,
     ElementTile.priestessRow => s.archiveBookRow,
     ElementTile.priestessColumn => s.archiveBookColumn,
+    ElementTile.iron => s.bridgeIron,
+    ElementTile.warpedIron => s.bridgeWarpedIron,
     ElementTile.stone => s.elementStone,
     ElementTile.wild => s.elementWild,
     ElementTile.magician => s.winterMagician,
@@ -210,6 +215,10 @@ void showElementHelp(
       (HelpMechanic.elementEmpress, s.empressCard, s.orchardGrowRule),
     if (revealed.contains(HelpMechanic.elementPress))
       (HelpMechanic.elementPress, s.orchardPress, s.orchardPressRule),
+    if (revealed.contains(HelpMechanic.elementIron))
+      (HelpMechanic.elementIron, s.bridgeIron, s.bridgeIronRule),
+    if (revealed.contains(HelpMechanic.elementEmperor))
+      (HelpMechanic.elementEmperor, s.emperorOrder, s.emperorOrderRule),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
@@ -823,6 +832,11 @@ class _ElementPageState extends State<ElementPage>
                   'assets/art/orchard-lamp.webp',
                   semanticLabel: s.orchardLampLit,
                 ),
+              if (deal.won && widget.puzzle.scene == PuzzleScene.bridge120)
+                Image.asset(
+                  'assets/art/bridge-crossing.webp',
+                  semanticLabel: s.bridgeCartCrossed,
+                ),
               if (deal.won && widget.fragment != null)
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -954,6 +968,7 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.fool ||
             deal.board[i].priestess ||
             deal.board[i] == ElementTile.empress ||
+            deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
       visit(i);
       commit();
@@ -1029,7 +1044,10 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '076' => s.orchardCopperHint,
     _ when widget.puzzle.id == '081' => s.orchardRootHint,
     _ when widget.puzzle.id == '086' => s.orchardSixRule,
+    _ when widget.puzzle.id == '101' =>
+      deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
+    ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
     ElementMove.sweep => s.archivePriestessRule,
     ElementMove.crackFire => s.archiveCrackedRule,
@@ -1273,6 +1291,7 @@ class _ElementPageState extends State<ElementPage>
                         DisplayCard.fool => s.reserveFoolPower,
                         DisplayCard.magician => s.reserveMagicianPower,
                         DisplayCard.highPriestess => s.reservePriestessPower,
+                        DisplayCard.emperor => s.emperorOrderRule,
                         DisplayCard.empress => s.reserveEmpressPower,
                         _ => throw StateError(
                           'Missing reserve power for ${card.name}',
@@ -1427,6 +1446,7 @@ class _ElementPageState extends State<ElementPage>
         tile.numbered ||
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
+        tile == ElementTile.emperor ||
         tile.priestess ||
         tile == ElementTile.magician;
     final dissolve = phase.drive(
@@ -1530,6 +1550,31 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  Widget _ironCell(int cell, List<ElementTile> tiles) {
+    final label = deal.size.cellLabel(cell);
+    Widget section(double bend) => CustomPaint(
+      key: ValueKey('iron-barrier-$label'),
+      painter: _IronBarrier.at(tiles, cell, deal.size, bend: bend),
+    );
+    final wave = firing?.resolutions[_wave];
+    if (_falling || wave == null || !wave.targets.contains(cell)) {
+      return section(0);
+    }
+    final bending = AnimatedBuilder(
+      animation: evaporation,
+      builder: (_, _) =>
+          section(const Interval(.1, .65).transform(evaporation.value)),
+    );
+    if (!wave.disappearing.contains(cell)) return bending;
+    return FadeTransition(
+      key: ValueKey('evaporate-$label'),
+      opacity: ReverseAnimation(
+        evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
+      ),
+      child: bending,
+    );
+  }
+
   Widget _wallCell(int cell, List<ElementTile> tiles, int remaining) {
     final action = firing;
     Widget wall(double phase) => CustomPaint(
@@ -1588,6 +1633,12 @@ class _ElementPageState extends State<ElementPage>
                       deal.followsLesson(guided)
                   ? guided.firstImpact
                   : const <int>{});
+    final orderedCards = displayed?.kind == ElementMove.order
+        ? [
+            for (final (i, tile) in tiles.indexed)
+              if (tile.numbered) i,
+          ]
+        : const <int>[];
     final laterWaves = <int, List<int>>{};
     final firingWaves = <int, List<int>>{};
     if (held != null) {
@@ -1601,7 +1652,11 @@ class _ElementPageState extends State<ElementPage>
       }
     }
     final spread = held == null ? null : deal.previewSpread(held);
-    final reactions = <int>{...?spread?.converted, ...?spread?.flames};
+    final reactions = <int>{
+      ...?spread?.converted,
+      ...?spread?.flames,
+      ...?spread?.ironHits,
+    };
     final firstHitColor = held == null
         ? const Color(0x45F6CC61)
         : const Color(0x86E8B040);
@@ -1620,6 +1675,7 @@ class _ElementPageState extends State<ElementPage>
     final burst = switch (firing?.kind) {
       ElementMove.rectangle ||
       ElementMove.diamond ||
+      ElementMove.order ||
       ElementMove.sweep ||
       ElementMove.crackFire ||
       ElementMove.tap => 'numbered-card-burst',
@@ -1854,9 +1910,10 @@ class _ElementPageState extends State<ElementPage>
                   width: pitch,
                   height: pitch,
                   child: Semantics(
-                    container: tiles[i] == ElementTile.stone,
+                    container: tiles[i] == ElementTile.stone || tiles[i].isIron,
                     selected:
-                        areaPreview.contains(i) ||
+                        orderedCards.contains(i) ||
+                            areaPreview.contains(i) ||
                             laterWaves.containsKey(i) ||
                             shuffle.contains(i) ||
                             reactions.contains(i)
@@ -1868,7 +1925,9 @@ class _ElementPageState extends State<ElementPage>
                             if (areaPreview.contains(i)) s.previewFirstHit,
                             if (laterWaves[i] case final waves?)
                               s.previewLaterHit(waves.join(', ')),
-                            if (firingWaves[i] case final waves?)
+                            if (orderedCards.contains(i))
+                              s.previewFires('${orderedCards.indexOf(i) + 1}')
+                            else if (firingWaves[i] case final waves?)
                               s.previewFires(waves.join(', ')),
                             if (shuffle.contains(i)) s.previewShuffle,
                             if (reactions.contains(i)) s.previewReaction,
@@ -1876,7 +1935,8 @@ class _ElementPageState extends State<ElementPage>
                     button:
                         (_placing == null || deal.canPlaceArcana(i)) &&
                         tiles[i] != ElementTile.water &&
-                        tiles[i] != ElementTile.stone,
+                        tiles[i] != ElementTile.stone &&
+                        !tiles[i].isIron,
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
                     onLongPress:
                         hasReserve && deal.canPlaceArcana(i) && !resolving
@@ -1885,11 +1945,12 @@ class _ElementPageState extends State<ElementPage>
                     onTap:
                         (_placing != null && !deal.canPlaceArcana(i)) ||
                             tiles[i] == ElementTile.water ||
-                            tiles[i] == ElementTile.stone
+                            tiles[i] == ElementTile.stone ||
+                            tiles[i].isIron
                         ? null
                         : () => accessibleVisit(i),
                     child: DecoratedBox(
-                      position: tiles[i] == ElementTile.stone
+                      position: tiles[i] == ElementTile.stone || tiles[i].isIron
                           ? DecorationPosition.foreground
                           : DecorationPosition.background,
                       decoration: BoxDecoration(
@@ -1910,6 +1971,8 @@ class _ElementPageState extends State<ElementPage>
                       ),
                       child: tiles[i] == ElementTile.stone
                           ? _wallCell(i, tiles, wallStrengthAt(i))
+                          : tiles[i].isIron
+                          ? _ironCell(i, tiles)
                           : CustomPaint(
                               foregroundPainter: _OrchardFastening.forCell(
                                 i,
@@ -1920,6 +1983,22 @@ class _ElementPageState extends State<ElementPage>
                                 padding: EdgeInsets.all(pitch * .10),
                                 child: firing != null
                                     ? _firingGlyph(i, pitch, firing!, queued[i])
+                                    : orderedCards.contains(i)
+                                    ? CustomPaint(
+                                        key: ValueKey(
+                                          'order-preview-${size.cellLabel(i)}',
+                                        ),
+                                        foregroundPainter: _CardCharge(
+                                          const AlwaysStoppedAnimation(0),
+                                          .85,
+                                          .85,
+                                          false,
+                                        ),
+                                        child: ElementGlyph(
+                                          tiles[i],
+                                          widget.artwork,
+                                        ),
+                                      )
                                     : growthAt(i) != null
                                     ? ElementGlyph(
                                         growthAt(i)!,
@@ -2082,6 +2161,7 @@ class _ElementPageState extends State<ElementPage>
                     placement: _hintPlacement(
                       (guided.kind == ElementMove.tap ||
                               guided.kind == ElementMove.sweep ||
+                              guided.kind == ElementMove.order ||
                               guided.kind == ElementMove.grow)
                           ? [
                               guided.path.first,
@@ -2189,6 +2269,10 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
+    if (tile == ElementTile.emperor) {
+      return const ArcanaSymbol(DisplayCard.emperor);
+    }
+    if (tile.isIron) return CustomPaint(painter: _IronBarrier(tile));
     if (tile.isCopper || tile == ElementTile.empress) {
       return CustomPaint(painter: _OrchardMark(tile));
     }
@@ -2398,6 +2482,7 @@ class _CardBurst extends CustomPainter {
     final cardBurst =
         resolution.origin != null &&
         (index > 0 ||
+            action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
             action.kind == ElementMove.crackFire);
     if (!spark) {

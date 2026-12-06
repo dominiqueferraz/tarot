@@ -224,6 +224,7 @@ void main() {
         ElementTile.cracked ||
         ElementTile.press ||
         ElementTile.empress ||
+        ElementTile.emperor ||
         ElementTile.fool ||
         ElementTile.magician ||
         ElementTile.priestessRow ||

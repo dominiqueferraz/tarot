@@ -79,6 +79,7 @@ DisplayCard _displayCard(ElementTile tile) => switch (tile) {
   ElementTile.magician => DisplayCard.magician,
   ElementTile.priestessRow ||
   ElementTile.priestessColumn => DisplayCard.highPriestess,
+  ElementTile.emperor => DisplayCard.emperor,
   ElementTile.empress => DisplayCard.empress,
   _ => throw ArgumentError.value(tile, 'tile'),
 };

@@ -74,6 +74,7 @@ ElementRun probeElementLevel(
                     m.kind == ElementMove.transmute ||
                     m.kind == ElementMove.sweep ||
                     m.kind == ElementMove.grow ||
+                    m.kind == ElementMove.order ||
                     m.kind == ElementMove.crackFire,
               )
               .toList()
@@ -176,4 +177,23 @@ ElementRun probeElementLevel(
     outlineMoves: outlineMoves,
     outlineGain: outlineGain,
   );
+}
+
+bool clearsByImmediateScore(PuzzleDefinition puzzle, {Random? tieBreaker}) {
+  final d = ElementDeal(puzzle);
+  while (!d.finished) {
+    final options = d.options(traceDepth: 4).toList();
+    if (tieBreaker != null) options.shuffle(tieBreaker);
+    var best = options.first;
+    var bestGain = d.gains(best);
+    for (final move in options.skip(1)) {
+      final gain = d.gains(move);
+      if (gain > bestGain) {
+        best = move;
+        bestGain = gain;
+      }
+    }
+    if (!d.play(best.path)) throw StateError('Illegal scoring move');
+  }
+  return d.won;
 }

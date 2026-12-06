@@ -41,7 +41,7 @@ void main() {
       final catalog = PuzzleCatalog.parse(
         await rootBundle.loadString(PuzzleCatalog.assetPath),
       );
-      final level = catalog.puzzles.last;
+      final level = catalog.puzzles.singleWhere((p) => p.id == '100');
       await tester.pumpWidget(
         RepaintBoundary(
           key: const Key('campaign-replay-surface'),

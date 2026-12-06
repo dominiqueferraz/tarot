@@ -127,12 +127,34 @@ enum PuzzleScene {
   orchard097,
   orchard098,
   orchard099,
-  orchard100;
+  orchard100,
+  bridge101,
+  bridge102,
+  bridge103,
+  bridge104,
+  bridge105,
+  bridge106,
+  bridge107,
+  bridge108,
+  bridge109,
+  bridge110,
+  bridge111,
+  bridge112,
+  bridge113,
+  bridge114,
+  bridge115,
+  bridge116,
+  bridge117,
+  bridge118,
+  bridge119,
+  bridge120;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
-  bool get hasLandscapePainting => isArchive || isOrchard;
+  bool get isBridge => index >= bridge101.index && index <= bridge120.index;
+
+  bool get hasLandscapePainting => isArchive || isOrchard || isBridge;
 
   bool get isWinter => index >= winter025.index && index <= winter050.index;
 }
@@ -247,6 +269,26 @@ enum PuzzleTextKey {
   orchard098,
   orchard099,
   orchard100,
+  bridge101,
+  bridge102,
+  bridge103,
+  bridge104,
+  bridge105,
+  bridge106,
+  bridge107,
+  bridge108,
+  bridge109,
+  bridge110,
+  bridge111,
+  bridge112,
+  bridge113,
+  bridge114,
+  bridge115,
+  bridge116,
+  bridge117,
+  bridge118,
+  bridge119,
+  bridge120,
 }
 
 enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
@@ -700,10 +742,12 @@ class PuzzleDefinition {
     >= 25 && <= 50 => ElementTile.magician,
     >= 51 && <= 75 => ElementTile.priestessRow,
     >= 76 && <= 100 => ElementTile.empress,
+    >= 101 && <= 120 => ElementTile.emperor,
     _ => null,
   };
 
   bool get awardsPriestess => elements != null && id == "066";
+  bool get awardsEmperor => elements != null && id == "111";
   bool get awardsEmpress => elements != null && id == "091";
   bool get awardsMagician => elements != null && id == "046";
 

@@ -152,6 +152,10 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsEmpress);
 
+  bool get _ownsEmperor => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsEmperor);
+
   void _showJourney() {
     showFoolJourney(
       context,
@@ -164,6 +168,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasMagician: _ownsMagician,
       hasPriestess: _ownsPriestess,
       hasEmpress: _ownsEmpress,
+      hasEmperor: _ownsEmperor,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -265,7 +270,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final earnsFool = firstClear && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsEmpress
+        firstClear && puzzle.awardsEmperor
+        ? (context) => showEmperorAward(context)
+        : firstClear && puzzle.awardsEmpress
         ? (context) => showEmpressAward(context)
         : firstClear && puzzle.awardsPriestess
         ? (context) => showPriestessAward(context)
@@ -307,6 +314,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 if (_ownsMagician) ElementTile.magician,
                 if (_ownsPriestess) ElementTile.priestessRow,
                 if (_ownsEmpress) ElementTile.empress,
+                if (_ownsEmperor) ElementTile.emperor,
               ],
               onClear: cleared,
               onTrace: widget.audio?.trace,
@@ -413,9 +421,13 @@ class _CampaignPageState extends State<CampaignPage> {
                                 ),
                               if (puzzles.any((p) => p.scene.isOrchard))
                                 (strings.empressCard, strings.orchardChapter),
+                              if (puzzles.any((p) => p.scene.isBridge))
+                                (strings.emperorCard, strings.bridgeChapter),
                             ];
                             final scene = puzzles[index].scene;
-                            final title = scene.isOrchard
+                            final title = scene.isBridge
+                                ? strings.emperorCard
+                                : scene.isOrchard
                                 ? strings.empressCard
                                 : scene.isArchive
                                 ? strings.highPriestessCard
@@ -769,6 +781,7 @@ class _IllustratedRoute {
     PuzzleScene.winter025: Art.walkingMagician,
     PuzzleScene.archive051: Art.walkingPopess,
     PuzzleScene.orchard076: Art.walkingEmpress,
+    PuzzleScene.bridge101: Art.walkingEmperor,
   };
 
   _IllustratedRoute(this.viewport, List<PuzzleDefinition> puzzles)

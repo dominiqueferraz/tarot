@@ -39,6 +39,7 @@ enum HelpMechanic {
   elementFour,
   elementSulfur,
   elementStone,
+  elementIron,
   elementSpark,
   elementMagician,
   elementRankGoals,
@@ -51,6 +52,7 @@ enum HelpMechanic {
   elementCopper,
   elementRoot,
   elementSix,
+  elementEmperor,
   elementEmpress,
   elementPress;
 
@@ -62,6 +64,9 @@ enum HelpMechanic {
         elementCopper,
       if (level.roots.isNotEmpty) elementRoot,
       if (level.maxRank >= 6) elementSix,
+      if (level.opening.contains(ElementTile.emperor) ||
+          level.emperorArrival > 0)
+        elementEmperor,
       if (level.opening.contains(ElementTile.empress) ||
           level.empressArrival > 0)
         elementEmpress,
@@ -87,6 +92,7 @@ enum HelpMechanic {
       if (level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
         elementSulfur,
+      if (level.ironCells.isNotEmpty) elementIron,
       if (level.opening.contains(ElementTile.stone)) elementStone,
       if (level.sulfurLines) elementSpark,
       if (level.opening.contains(ElementTile.magician) ||
@@ -106,6 +112,7 @@ enum HelpMechanic {
       if (deal.board.any((tile) => tile.rank == 6) ||
           (stroke?.kind == ElementMove.make && stroke!.path.length == 7))
         elementSix,
+      if (deal.board.contains(ElementTile.emperor)) elementEmperor,
       if (deal.board.contains(ElementTile.empress)) elementEmpress,
       if (deal.presses.isNotEmpty) elementPress,
       if (deal.board.contains(ElementTile.mercury)) elementMercury,
@@ -120,6 +127,7 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.fool)) elementFool,
       if (deal.level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (deal.board.any((tile) => tile.isSulfur)) elementSulfur,
+      if (deal.level.ironCells.isNotEmpty) elementIron,
       if (deal.board.contains(ElementTile.stone)) elementStone,
       if (stroke?.kind == ElementMove.spark) elementSpark,
       if (deal.board.contains(ElementTile.magician)) elementMagician,

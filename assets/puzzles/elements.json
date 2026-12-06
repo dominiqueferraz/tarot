@@ -3307,6 +3307,723 @@
       "difficulty": "hard",
       "sulfurLines": true,
       "empressArrival": 23
+    },
+    {
+      "id": "101",
+      "scene": "bridge101",
+      "textKey": "bridge101",
+      "board": [
+        "WO..OS",
+        "_uOWCO",
+        "CWuISW",
+        "SWCIWW",
+        "OCWIaa",
+        "OWCCSW"
+      ],
+      "openingValues": {
+        "C4": 2,
+        "E4": 2
+      },
+      "goals": {
+        "a": 20,
+        "u": 12,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 162042,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "C4",
+        "E4"
+      ],
+      "moves": 25,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "102",
+      "scene": "bridge102",
+      "textKey": "bridge102",
+      "board": [
+        ".WOWSC",
+        "SCCaCO",
+        "OIIua.",
+        "SOWSu_",
+        "OCCSCO",
+        "..CSSC"
+      ],
+      "openingValues": {
+        "D4": 3,
+        "B4": 2
+      },
+      "goals": {
+        "a": 15,
+        "u": 9,
+        "3": 1,
+        "I": 1
+      },
+      "seed": 163643,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "103",
+      "scene": "bridge103",
+      "textKey": "bridge103",
+      "board": [
+        "CCS.SWC",
+        "CCOOWCS",
+        "WW...CC",
+        "CjaaICW",
+        "O_uuIOW",
+        "CS...OO",
+        "CSW.COS"
+      ],
+      "openingValues": {
+        "G4": 4,
+        "F5": 2
+      },
+      "goals": {
+        "a": 14,
+        "u": 9,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 165244,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "par": 19,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "104",
+      "scene": "bridge104",
+      "textKey": "bridge104",
+      "board": [
+        ".SOCWOS.",
+        "CuaWOWWO",
+        "OOaCOS_W",
+        "CuI..WCS",
+        "CCISCriW",
+        ".SOWCWW.",
+        "WS....CW"
+      ],
+      "openingValues": {
+        "B3": 3,
+        "E5": 4
+      },
+      "goals": {
+        "a": 10,
+        "u": 6,
+        "3": 1,
+        "I": 1,
+        "r": 1
+      },
+      "seed": 166845,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 18,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "105",
+      "scene": "bridge105",
+      "textKey": "bridge105",
+      "board": [
+        "OS...",
+        "WCOOC",
+        "SaSOu",
+        "SaIIu",
+        ".CWCC",
+        ".CW.."
+      ],
+      "openingValues": {
+        "C3": 2,
+        "D3": 5
+      },
+      "goals": {
+        "a": 19,
+        "u": 12,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 168446,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "106",
+      "scene": "bridge106",
+      "textKey": "bridge106",
+      "board": [
+        "SC..CCC",
+        "OuuSWOS",
+        "CCCIIIO",
+        "..C=_SW",
+        "OaaWCCO",
+        "CWOWS..",
+        ".OWS..."
+      ],
+      "openingValues": {
+        "D5": 4,
+        "F2": 3
+      },
+      "goals": {
+        "a": 15,
+        "u": 10,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 170047,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "par": 24,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "107",
+      "scene": "bridge107",
+      "textKey": "bridge107",
+      "board": [
+        "SO..WW",
+        "CSCSCC",
+        "SCIISW",
+        "CC..SS",
+        "CBuu!C",
+        "SWaaSW",
+        "..SS.."
+      ],
+      "openingValues": {
+        "B2": 6,
+        "E2": 3
+      },
+      "goals": {
+        "a": 12,
+        "u": 8,
+        "6": 1,
+        "I": 1
+      },
+      "seed": 171648,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "108",
+      "scene": "bridge108",
+      "textKey": "bridge108",
+      "board": [
+        "..SCO..",
+        ".OSCOS.",
+        "CaaIOOS",
+        "SSWIhPO",
+        ".W_OuuC",
+        "..OOOSC",
+        "OCWWSWC"
+      ],
+      "openingValues": {
+        "D6": 4,
+        "C2": 3
+      },
+      "goals": {
+        "a": 15,
+        "u": 11,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 173249,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "priestessArrival": 18
+    },
+    {
+      "id": "109",
+      "scene": "bridge109",
+      "textKey": "bridge109",
+      "board": [
+        "OOO..CWC",
+        "OCC!SOWS",
+        "CCuuCOSS",
+        "OI.OS.WC",
+        "SIOOOIIW",
+        "CWSaaWCW",
+        "WCO..SOC",
+        ".OC..WC."
+      ],
+      "openingValues": {
+        "D5": 4,
+        "B3": 2,
+        "G4": 3,
+        "E5": 5
+      },
+      "goals": {
+        "a": 9,
+        "u": 6,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 178242,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 10,
+      "par": 8,
+      "difficulty": "superHard",
+      "sulfurLines": true
+    },
+    {
+      "id": "110",
+      "scene": "bridge110",
+      "textKey": "bridge110",
+      "board": [
+        "..WW..",
+        ".W_uS.",
+        "CWCuSC",
+        "WWOIIW",
+        ".SaaS.",
+        "...W.."
+      ],
+      "openingValues": {
+        "E3": 2,
+        "C3": 5
+      },
+      "goals": {
+        "a": 17,
+        "u": 11,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 176451,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "111",
+      "scene": "bridge111",
+      "textKey": "bridge111",
+      "board": [
+        "OWO.SWO",
+        "OOWOWuO",
+        "CaIauSS",
+        "COIRIIO",
+        "O_COOWC",
+        "CW...CW"
+      ],
+      "openingValues": {
+        "C2": 2,
+        "A4": 4,
+        "F3": 3,
+        "E5": 5
+      },
+      "goals": {
+        "a": 20,
+        "u": 13,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 178052,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 25,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "optionalGuide": true,
+      "emperorArrival": 23
+    },
+    {
+      "id": "112",
+      "scene": "bridge112",
+      "textKey": "bridge112",
+      "board": [
+        ".SWCOW",
+        "CCCWOu",
+        "CR_IIu",
+        "W..SCS",
+        "COCaaW",
+        "SOWOWW"
+      ],
+      "openingValues": {
+        "D2": 2,
+        "E4": 2
+      },
+      "goals": {
+        "a": 11,
+        "u": 7,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 179653,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "emperorArrival": 23
+    },
+    {
+      "id": "113",
+      "scene": "bridge113",
+      "textKey": "bridge113",
+      "board": [
+        "COOS..W",
+        "OWRCOOO",
+        "..COOaa",
+        "WCuIuSW",
+        "CCSII..",
+        "SC=OWOO",
+        ".CCCCWC"
+      ],
+      "openingValues": {
+        "F4": 4,
+        "B2": 6,
+        "D6": 3
+      },
+      "goals": {
+        "a": 12,
+        "u": 8,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 181254,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 19,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "114",
+      "scene": "bridge114",
+      "textKey": "bridge114",
+      "board": [
+        "..CWOO..",
+        ".CCCOWO.",
+        "CRSCICSO",
+        "OS..IIOO",
+        "SuuaaP_C",
+        ".CCOSSC.",
+        "WWS..SSS",
+        "OC....OS"
+      ],
+      "openingValues": {
+        "G2": 6,
+        "C2": 3
+      },
+      "goals": {
+        "a": 10,
+        "u": 7,
+        "6": 1,
+        "I": 1
+      },
+      "seed": 182855,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "emperorArrival": 23
+    },
+    {
+      "id": "115",
+      "scene": "bridge115",
+      "textKey": "bridge115",
+      "board": [
+        ".CCCC.",
+        "WWOCOW",
+        "CORI!C",
+        ".SWIuu",
+        "..aaOO"
+      ],
+      "openingValues": {
+        "B2": 3,
+        "E2": 3
+      },
+      "goals": {
+        "a": 12,
+        "u": 7,
+        "3": 1,
+        "I": 1
+      },
+      "seed": 184456,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "116",
+      "scene": "bridge116",
+      "textKey": "bridge116",
+      "board": [
+        "CWO...W",
+        "OCWOSCC",
+        ".IIIWCC",
+        "OASWS_W",
+        "SSauRO.",
+        "WWauCSW",
+        "..OO..."
+      ],
+      "openingValues": {
+        "B2": 4,
+        "E4": 3
+      },
+      "goals": {
+        "a": 9,
+        "u": 7,
+        "4": 1,
+        "I": 1
+      },
+      "seed": 186057,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 19,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "117",
+      "scene": "bridge117",
+      "textKey": "bridge117",
+      "board": [
+        "..SOSW.",
+        ".CWEWWr",
+        "WRCOOIi",
+        "WO...IS",
+        "Cuu=WIS",
+        "COWaaS.",
+        ".WWO..."
+      ],
+      "openingValues": {
+        "E3": 5,
+        "E5": 4
+      },
+      "goals": {
+        "a": 8,
+        "u": 6,
+        "5": 1,
+        "I": 1,
+        "r": 1
+      },
+      "seed": 188241,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 15,
+      "par": 13,
+      "difficulty": "superHard",
+      "sulfurLines": true
+    },
+    {
+      "id": "118",
+      "scene": "bridge118",
+      "textKey": "bridge118",
+      "board": [
+        "SW....OS",
+        "SSS..WWW",
+        "CSuuS_SW",
+        "WIICOIIW",
+        "WO.SW.OC",
+        "OSCRaaDW",
+        ".SSWSSW.",
+        "..SWOS.."
+      ],
+      "openingValues": {
+        "D4": 4,
+        "F2": 6,
+        "B3": 2
+      },
+      "goals": {
+        "a": 10,
+        "u": 6,
+        "4": 1,
+        "I": 2
+      },
+      "seed": 189259,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 20,
+      "par": 17,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "emperorArrival": 23
+    },
+    {
+      "id": "119",
+      "scene": "bridge119",
+      "textKey": "bridge119",
+      "board": [
+        "W....O",
+        "SWOSRW",
+        "SWIICC",
+        ".W_SC.",
+        "CaauuO",
+        "OS..SC"
+      ],
+      "openingValues": {
+        "C2": 2,
+        "D2": 2
+      },
+      "goals": {
+        "a": 11,
+        "u": 6,
+        "2": 1,
+        "I": 1
+      },
+      "seed": 190860,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 30,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "120",
+      "scene": "bridge120",
+      "textKey": "bridge120",
+      "board": [
+        "SCC..CWC",
+        "SOOWOCCW",
+        "SaaWuu.i",
+        "SIIROIIr",
+        "OW.WO.WS",
+        "WWW=SCWW",
+        ".CS..WC.",
+        "SOW..WWW"
+      ],
+      "openingValues": {
+        "E4": 4,
+        "A3": 5,
+        "F2": 6,
+        "G5": 5
+      },
+      "goals": {
+        "a": 9,
+        "u": 6,
+        "4": 1,
+        "I": 3
+      },
+      "seed": 192461,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 12,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 20,
+      "par": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "emperorArrival": 23
     }
   ]
 }

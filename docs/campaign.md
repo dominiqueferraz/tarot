@@ -71,6 +71,18 @@ The Empress is a masculine-presenting Arab trans woman who rules the royal orcha
 | 097–099 | Practice, combinations and mastery |
 | 100 | Encounter. Light the mother tree’s lamp. |
 
+### Playable Emperor schedule
+
+The Emperor is a Black man overseeing repairs to the road bridge. The orchard cart waits at the gatehouse while the crew works across the piers, the hoist and the eastern abutment. [Bridge level notes](levels/04-the-emperor.md)
+
+| Level | First playable appearance |
+|---|---|
+| 101 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
+| 102–110 | Practise opening gaps with existing blasts. |
+| 111 | The Emperor and Order. Award the trump on the first clear. |
+| 112–119 | Compare individual shots with calling Order. |
+| 120 | Encounter. Open the road for the first orchard cart. |
+
 ### Ranked campaign schedule
 
 The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.
@@ -194,6 +206,8 @@ These numbers belong to the ranked design. The orchard follows the City Archive 
 - **Reserve.** Seed beds with a growth order.
 
 ### IV · The Emperor · 091–110
+
+This sheet records the ranked design. The playable bridge uses [Order at 111](#playable-emperor-schedule).
 
 - **Trump.** Foundation, at 091.
 - **Other debuts.** Stone shelves 101

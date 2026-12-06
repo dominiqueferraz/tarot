@@ -16,6 +16,7 @@ enum ElementMove {
   sweep,
   crackFire,
   grow,
+  order,
 }
 
 typedef ElementRefill = ({
@@ -40,6 +41,7 @@ typedef MercurySpread = ({
   Set<int> converted,
   Set<int> flames,
   Set<int> explosions,
+  Set<int> ironHits,
 });
 
 typedef _CascadeTail = ({ElementDeal state, Set<int> cells, Set<int> ageing});
@@ -75,7 +77,11 @@ class ElementStroke {
   final Set<int> cells;
   Set<int> get _finalClear =>
       _tail?.cells ??
-      (kind == ElementMove.tap ? {...cells, path.first} : cells);
+      switch (kind) {
+        ElementMove.tap => {...cells, path.first},
+        ElementMove.order => {...cells, path.first, resolutions.first.origin!},
+        _ => cells,
+      };
 }
 
 class ElementOutline {
@@ -190,9 +196,16 @@ class ElementDeal {
 
   bool _blocked(ElementOutline shape) =>
       _wallStrength.isNotEmpty &&
-      _wallStrength.keys.any(
-        (cell) => shape.area.contains(cell) && !shape.inside.contains(cell),
-      );
+          _wallStrength.keys.any(
+            (cell) => shape.area.contains(cell) && !shape.inside.contains(cell),
+          ) ||
+      level.ironCells.isNotEmpty &&
+          level.ironCells.any(
+            (cell) =>
+                board[cell].isIron &&
+                shape.area.contains(cell) &&
+                !shape.inside.contains(cell),
+          );
 
   bool _matching(ElementOutline shape, [List<int>? traced]) {
     if (_blocked(shape)) return false;
@@ -361,6 +374,7 @@ class ElementDeal {
         pips.add(i);
       } else if (tile != ElementTile.water &&
           tile != ElementTile.stone &&
+          !tile.isIron &&
           tile != ElementTile.wild) {
         spare.add(i);
       }
@@ -442,6 +456,7 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++)
       if (board[i] != ElementTile.water &&
           board[i] != ElementTile.stone &&
+          !board[i].isIron &&
           !rooted.contains(i) &&
           !presses.contains(i))
         i,
@@ -482,6 +497,15 @@ class ElementDeal {
     }
     final start = path.first, tile = board[start];
     if (path.length == 1) {
+      if (tile == ElementTile.emperor) {
+        final cards = {
+          for (var i = 0; i < board.length; i++)
+            if (board[i].numbered) i,
+        };
+        return cards.isEmpty
+            ? null
+            : _resolve(ElementMove.order, path, {}, cards);
+      }
       if (tile == ElementTile.empress) {
         final targets = {
           for (final cell in size.neighbours(start))
@@ -593,11 +617,12 @@ class ElementDeal {
                   tile.isCopper ||
                   tile.pip ||
                   tile.numbered ||
+                  tile.isIron ||
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild)) {
             ray.add(i);
           }
-          if (tile == ElementTile.stone) break;
+          if (tile == ElementTile.stone || tile.isIron) break;
           x += dx;
           y += dy;
         }
@@ -692,6 +717,17 @@ class ElementDeal {
     return cells;
   }
 
+  Map<int, int> _ironSparkHits(Map<int, int> sparks) {
+    if (sparks.isEmpty || level.ironCells.isEmpty) return const {};
+    final hits = <int, int>{};
+    for (final cell in sparks.values) {
+      if (board[cell].isIron) {
+        hits.update(cell, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    return hits;
+  }
+
   ElementStroke _resolve(
     ElementMove kind,
     List<int> path,
@@ -702,11 +738,15 @@ class ElementDeal {
     Map<int, int> sparkHits = const {},
   }) {
     final stages = <ElementResolution>[];
+    final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
     var active = this;
     var ageing = <int>{};
     ElementRefill? refill;
-    var isShape = kind != ElementMove.tap && kind != ElementMove.crackFire;
+    var isShape =
+        kind != ElementMove.tap &&
+        kind != ElementMove.crackFire &&
+        kind != ElementMove.order;
     while (true) {
       final origin = isShape ? null : pending.removeAt(0);
       final footprint = origin == null
@@ -722,11 +762,15 @@ class ElementDeal {
                   tile.numbered ||
                   tile.pip ||
                   tile.element ||
+                  tile.isIron ||
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild;
             }).toSet();
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
-      final clear = <int>{?origin};
+      final clear = <int>{
+        ?origin,
+        if (kind == ElementMove.order && stages.isEmpty) path.first,
+      };
       for (final cell in targets) {
         if (active.board[cell].numbered) {
           if (!pending.contains(cell)) pending.add(cell);
@@ -748,7 +792,9 @@ class ElementDeal {
           for (final cell in clear)
             if (active.board[cell] == ElementTile.stone
                 ? active.wallStrengthAt(cell) <= damage
-                : active.board[cell].hits == 1 && !active.board[cell].frozen)
+                : active.board[cell].hits <=
+                          (isShape ? ironSparks[cell] ?? 1 : 1) &&
+                      !active.board[cell].frozen)
               cell,
           ...expire,
         },
@@ -791,6 +837,7 @@ class ElementDeal {
         path,
         clear,
         ageOnly: const {},
+        ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
         traceForms: isShape || prepared && stages.length == 1
             ? active._wildForms(path)
@@ -884,7 +931,9 @@ class ElementDeal {
       if (tile.numbered || tile.priestess || tile == ElementTile.fool) {
         yield inspect([i])!;
       }
-      if (tile == ElementTile.magician || tile == ElementTile.empress) {
+      if (tile == ElementTile.magician ||
+          tile == ElementTile.empress ||
+          tile == ElementTile.emperor) {
         final action = inspect([i]);
         if (action != null) yield action;
       }
@@ -922,6 +971,7 @@ class ElementDeal {
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
     if (arrivals == level.foolArrival) return ElementTile.fool;
     if (arrivals == level.priestessArrival) return ElementTile.priestessRow;
+    if (arrivals == level.emperorArrival) return ElementTile.emperor;
     if (arrivals == level.empressArrival) return ElementTile.empress;
     if (arrivals == level.magicianArrival) return ElementTile.magician;
     if (level.sulfurEvery > 0 &&
@@ -1020,6 +1070,7 @@ class ElementDeal {
       ageOnly: level.archive ? const {} : tail?.ageing,
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
+      ironHits: tail == null ? _ironSparkHits(stroke.sparkHits) : const {},
       traceForms: traceForms,
     );
     final ages = {for (final i in survivors) ?destinations?[i]};
@@ -1041,6 +1092,7 @@ class ElementDeal {
     final converted = mercuryThreats.values.toSet();
     final burning = <int>{};
     var touchesSalt = false;
+    final ironHits = <int, int>{};
     for (var i = 0; i < board.length; i++) {
       if (board[i] != ElementTile.mercury) continue;
       for (final j in size.neighbours(i)) {
@@ -1059,6 +1111,9 @@ class ElementDeal {
               size.columnOf(center) + dx,
               size.rowOf(center) + dy,
             );
+            if (i != null && board[i].isIron) {
+              ironHits.update(i, (n) => n + 1, ifAbsent: () => 1);
+            }
             if (i != null && board[i].pip && !rooted.contains(i)) {
               converted.add(i);
             }
@@ -1078,6 +1133,7 @@ class ElementDeal {
             converted: converted,
             flames: expire,
             explosions: touchesSalt ? burning : const <int>{},
+            ironHits: ironHits.keys.toSet(),
           )
         : null;
     for (final i in converted) {
@@ -1096,7 +1152,8 @@ class ElementDeal {
     final drawn = _clearAndDrop(
       ElementMove.trace,
       const [],
-      expire,
+      {...expire, ...ironHits.keys},
+      ironHits: ironHits,
       stoneDamage: 0,
       traceForms: const {},
       ageOnly: const {},
@@ -1129,6 +1186,7 @@ class ElementDeal {
     required int stoneDamage,
     required Map<int, ElementTile> traceForms,
     bool collect = true,
+    Map<int, int> ironHits = const {},
     Set<int>? ageOnly,
     Map<int, int>? destinations,
   }) {
@@ -1160,6 +1218,10 @@ class ElementDeal {
         board[i] = tile.cardSuit!;
         continue;
       }
+      if (tile.isIron && tile.hits > (ironHits[i] ?? 1)) {
+        board[i] = ElementTile.warpedIron;
+        continue;
+      }
       if (tile == ElementTile.stone) {
         final remaining = _wallStrength[i]! - stoneDamage;
         if (remaining > 0) {
@@ -1173,7 +1235,7 @@ class ElementDeal {
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
-        if (collect && level.goals.containsKey(key)) {
+        if ((collect || tile.isIron) && level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
       }
@@ -1184,6 +1246,9 @@ class ElementDeal {
       holes.add(path.first);
     }
     held.addAll(_wallStrength.keys);
+    held.addAll(
+      level.ironCells.where((i) => board[i].isIron && !holes.contains(i)),
+    );
     formedAt = null;
     if (kind == ElementMove.make) {
       final end = path.last;
@@ -1343,6 +1408,7 @@ class ElementDeal {
             (j) =>
                 !puzzle.masked.contains(j) &&
                 board[j] != ElementTile.stone &&
+                !board[j].isIron &&
                 !rooted.contains(j) &&
                 !presses.contains(j),
           )
@@ -1360,6 +1426,17 @@ class ElementDeal {
   }
 
   int gains(ElementStroke action) {
+    if (level.goals.containsKey(ElementTile.iron) &&
+        board.contains(ElementTile.mercury) &&
+        board.contains(ElementTile.burning)) {
+      final settled = ElementDeal(puzzle).._copySupplyAndBoard(this);
+      settled._settleStroke(action, showSpread: false);
+      return level.goals.entries.fold(0, (total, goal) {
+        final before = math.min(progress[goal.key] ?? 0, goal.value);
+        final after = math.min(settled.progress[goal.key] ?? 0, goal.value);
+        return total + after - before;
+      });
+    }
     if (action.kind == ElementMove.renew ||
         action.kind == ElementMove.transmute ||
         action.kind == ElementMove.grow) {
@@ -1372,9 +1449,16 @@ class ElementDeal {
         counts[goal] = (tail.state.progress[goal] ?? 0) - (progress[goal] ?? 0);
       }
     }
+    final ironSparks = tail == null
+        ? _ironSparkHits(action.sparkHits)
+        : const <int, int>{};
     for (final cell in action._finalClear) {
       final t = (tail?.state.board ?? board)[cell];
-      if (t.frozen || t.grain && t.hits > 1) continue;
+      if (t.frozen ||
+          t.grain && t.hits > 1 ||
+          t.isIron && t.hits > (ironSparks[cell] ?? 1)) {
+        continue;
+      }
       if (t == ElementTile.stone &&
           (tail?.state ?? this).wallStrengthAt(cell) > action.stoneDamage) {
         continue;

@@ -47,11 +47,11 @@ void main() {
         );
       }
 
-      audio.enter(51);
+      audio.enter(111);
       expect(audio.value, silentLevels);
       expect(engine.isInitialized, isFalse);
       audio.setLevels((music: 60, effects: 25));
-      const track = 'silver-in-the-margins';
+      const track = 'at-his-word';
       await until(
         () =>
             engine.isInitialized &&
@@ -94,7 +94,7 @@ void main() {
       await verifyAttack();
       await verifyWrap(music);
       expect(engine.getGlobalVolume(), closeTo(.88, .001));
-      audio.enter(55);
+      audio.enter(115);
       audio.trace();
       await until(() => source('trace-complete')?.handles.isNotEmpty ?? false);
       expect(music.handles.single, loop);
@@ -196,7 +196,7 @@ void main() {
       await until(() => source('the-fools-step')?.handles.isNotEmpty ?? false);
       expect(source('trace-complete')!.handles, isEmpty);
       final checked = {track};
-      for (var phase = 1; phase <= 100; phase++) {
+      for (var phase = 1; phase <= 120; phase++) {
         final name = campaignCue(phase)!;
         if (!checked.add(name)) continue;
         audio.enter(phase);
@@ -207,7 +207,9 @@ void main() {
           hasLength(1),
         );
       }
-      final finalCue = campaignCue(100)!;
+      final finalCue = campaignCue(120)!;
+      audio.enter(120);
+      await until(() => source(finalCue)?.handles.isNotEmpty ?? false);
       final departing = source(finalCue)!.handles.single;
       audio.leave();
       await until(() {

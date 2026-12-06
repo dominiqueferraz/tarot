@@ -29,6 +29,7 @@ class ArcanaReserve {
     ElementTile.magician,
     ElementTile.priestessRow,
     ElementTile.empress,
+    ElementTile.emperor,
   ];
 
   static const debut = '041';

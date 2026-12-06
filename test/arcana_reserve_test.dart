@@ -55,6 +55,16 @@ void main() {
     expect(sweep.firstImpact, isNot(contains(at('G1'))));
   });
 
+  test('orchard saves unlock the bridge without granting the Emperor', () {
+    final progress = catalog.unlockedIndex('cleared:100');
+    expect(catalog.puzzles[progress].id, '101');
+    expect(catalog.puzzles.take(progress).any((p) => p.awardsEmperor), isFalse);
+    final reserve = ArcanaReserve(saved: ['30', '1', '2', '3', '4', 'wheel=2']);
+    expect(reserve.count(ElementTile.empress), 4);
+    expect(reserve.count(ElementTile.emperor), 0);
+    expect(reserve.chance, 30);
+  });
+
   test('an optional opening allows reserve placement and counts for stars', () {
     ElementDeal level(String id) =>
         ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
@@ -136,10 +146,12 @@ void main() {
         ElementTile.magician,
         ElementTile.priestessRow,
         ElementTile.empress,
+        ElementTile.emperor,
       ];
       for (final (index, chapter) in [
         (3, ElementTile.priestessRow),
         (4, ElementTile.empress),
+        (5, ElementTile.emperor),
       ]) {
         final reserve = ArcanaReserve(
           saved: saved,
@@ -157,7 +169,7 @@ void main() {
         expect(ArcanaReserve(saved: saved).count(chapter), 1);
         saved[0] = '80';
       }
-      expect(saved, ['80', '2', '3', '1', '1', 'wheel=2']);
+      expect(saved, ['80', '2', '3', '1', '1', '1', 'wheel=2']);
     },
   );
 
@@ -242,6 +254,7 @@ void main() {
         ElementTile.magician,
         ElementTile.priestessRow,
         ElementTile.empress,
+        ElementTile.emperor,
       ]) {
         var won = false;
         for (var seed = 0; seed < 96 && !won; seed++) {
@@ -253,13 +266,23 @@ void main() {
           for (final step in route.take(prefix)) {
             expect(deal.play(step), isTrue, reason: puzzle.id);
           }
-          final pips = [
-            for (var i = 0; i < deal.board.length; i++)
-              if (deal.canPlaceArcana(i)) i,
-          ];
-          if (pips.isEmpty) continue;
-          final cell = pips[seed % pips.length];
-          final reserve = ArcanaReserve(saved: ['0', '1', '1', '1', '1']);
+          int? pickPip() {
+            final pips = [
+              for (var i = 0; i < deal.board.length; i++)
+                if (deal.canPlaceArcana(i)) i,
+            ];
+            return pips.isEmpty ? null : pips[seed % pips.length];
+          }
+
+          final reserve = ArcanaReserve(saved: ['0', '1', '1', '1', '1', '1']);
+          if (card == ElementTile.emperor && deal.level.maxRank == 0) {
+            final grow = pickPip();
+            if (grow == null) continue;
+            expect(reserve.place(deal, grow, ElementTile.empress), isTrue);
+            if (!deal.play([grow])) continue;
+          }
+          final cell = pickPip();
+          if (cell == null) continue;
           expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
           if (!deal.play([cell])) continue;
           expect(reserve.count(card), 0);
