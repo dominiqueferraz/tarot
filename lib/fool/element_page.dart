@@ -920,12 +920,18 @@ class _ElementPageState extends State<ElementPage>
     ],
   );
 
+  int? get previousCell => path.length > 1 ? path[path.length - 2] : null;
+
   void visit(int cell, {bool adjacentOnly = false}) {
     if (path.isEmpty) {
       setState(() {
         _feedbackCell = null;
         path.add(cell);
       });
+      return;
+    }
+    if (cell == previousCell) {
+      setState(() => path.removeLast());
       return;
     }
     final size = deal.size;
@@ -1794,10 +1800,12 @@ class _ElementPageState extends State<ElementPage>
       for (var step = 1; step <= steps; step++) {
         final at = start + delta * (step / steps);
         final x = at.dx / pitch, y = at.dy / pitch;
-        if ((x - x.floor() - .5).abs() <= .38 &&
-            (y - y.floor() - .5).abs() <= .38) {
-          final cell = size.cellAt(x.floor(), y.floor());
-          if (cell != null) visit(cell, adjacentOnly: true);
+        final cell = size.cellAt(x.floor(), y.floor());
+        if (cell == null) continue;
+        if (cell == previousCell ||
+            (x - x.floor() - .5).abs() <= .38 &&
+                (y - y.floor() - .5).abs() <= .38) {
+          visit(cell, adjacentOnly: true);
         }
       }
       previousSample = end;

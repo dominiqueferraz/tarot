@@ -72,8 +72,18 @@ Future<void> checkQuickTraces(
 
   final next = await tester.startGesture(center('C7'));
   await next.moveTo(center('E7'));
-  await next.moveTo(center('C7'));
+  await next.moveTo(center('C7') + Offset(.47 * pitch, 0));
   await next.up();
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final corrected = await tester.startGesture(center('C7'));
+  await corrected.moveTo(center('F7'));
+  await corrected.moveTo(center('E7'));
+  await corrected.up();
   expect(
     deal.play('C7 D7 E7'.split(' ').map(puzzle.size.parseCell).toList()),
     isTrue,
@@ -252,6 +262,10 @@ Future<void> checkShapeClosure(
     for (final cancel in [true, false]) {
       final before = impacts;
       final drag = await tester.startGesture(center(path.first));
+      if (id == '011') {
+        await drag.moveTo(center(path.first) + Offset(0, pitch));
+        await drag.moveTo(center(path.first));
+      }
       for (final cell in path.skip(1).take(path.length - 2)) {
         await drag.moveTo(center(cell));
       }
@@ -278,16 +292,20 @@ Future<void> checkShapeClosure(
         }).toSet(),
         targets,
       );
-      await drag.moveTo(center(path[1]));
-      await tester.pumpAndSettle();
+      await drag.moveTo(center(path[path.length - 2]));
+      await tester.pump();
+      expect(lit, findsNothing);
       expect(impacts, before + 1);
       if (cancel) {
         await drag.cancel();
       } else {
+        await drag.moveTo(center(path.last));
+        await tester.pump();
+        expect(lit, findsWidgets);
         await drag.up();
       }
       await tester.pumpAndSettle();
-      expect(impacts, before + 1);
+      expect(impacts, cancel ? before + 1 : before + 2);
     }
   }
 }

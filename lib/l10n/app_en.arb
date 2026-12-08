@@ -300,7 +300,7 @@
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",
   "elementTraceIntoSquare": "Trace the two Wands to let a Cup drop into the corner.",
   "elementGuidedStars": "Every move uses a turn. Moves you choose count toward stars, even when you follow an optional hint.",
-  "elementTrace": "Trace two or more adjacent pips of one suit to clear them. Visit each pip once.",
+  "elementTrace": "Trace two or more adjacent pips of one suit to clear them. Slide back along the line to undo.",
   "elementCardRule": "Blank and numbered cards can start on the board or drop in. Trace matching pips into a neighbouring blank to fill it. Their suit and number set the card. Each pip counts toward its suit goal. Tap it where it lands. A blast fills an ordinary blank with the firing suit, one rank lower. A Two leaves one pip. A later blast can fire the new card.",
   "elementAbsorbHint": "Tap the Two. Its cross fills the blank one rank lower, with one Sword.",
   "elementFillTwo": "Fill the blank with two Swords. Watch the Two drop.",
