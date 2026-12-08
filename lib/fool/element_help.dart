@@ -195,6 +195,7 @@ class _ElementDemo extends StatelessWidget {
     final path = action.path;
     ElementTile tileAt(int cell, int drawn) {
       if (landed) return board[cell];
+      if (wave?.absorbed[cell] case final tile? when phase >= .5) return tile;
       if (action.kind == ElementMove.grow &&
           time >= .12 &&
           action.cells.contains(cell)) {

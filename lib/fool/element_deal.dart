@@ -33,6 +33,7 @@ typedef ElementResolution = ({
   Set<int> targets,
   Set<int> footprint,
   Set<int> disappearing,
+  Map<int, ElementTile> absorbed,
   ElementRefill? refillBefore,
 });
 typedef MercurySpread = ({
@@ -71,7 +72,11 @@ class ElementStroke {
       kind != ElementMove.trace && kind != ElementMove.make;
   Set<int> get firstImpact => resolutions.isEmpty
       ? cells
-      : {...resolutions.first.targets, ...resolutions.first.disappearing};
+      : {
+          ...resolutions.first.targets,
+          ...resolutions.first.absorbed.keys,
+          ...resolutions.first.disappearing,
+        };
   final ElementMove kind;
   final List<int> path;
   final Set<int> cells;
@@ -683,6 +688,7 @@ class ElementDeal {
                     ? _shuffleCells.toSet()
                     : cells,
                 footprint: cells,
+                absorbed: const {},
                 disappearing: {
                   if (origin != null) origin else ...cells,
                   ...expire,
@@ -766,6 +772,15 @@ class ElementDeal {
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild;
             }).toSet();
+      final firingCard = origin == null ? null : active.board[origin];
+      final absorbed = <int, ElementTile>{
+        if (firingCard?.cardSuit case final suit?)
+          for (final cell in footprint)
+            if (active.board[cell] == ElementTile.blank)
+              cell: firingCard!.rank == 2
+                  ? suit
+                  : suit.filledCard(firingCard.rank - 1),
+      };
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
       final clear = <int>{
         ?origin,
@@ -788,6 +803,7 @@ class ElementDeal {
         origin: kind == ElementMove.sweep && isShape ? path.first : origin,
         targets: targets,
         footprint: footprint,
+        absorbed: absorbed,
         disappearing: {
           for (final cell in clear)
             if (active.board[cell] == ElementTile.stone
@@ -836,6 +852,7 @@ class ElementDeal {
         kind,
         path,
         clear,
+        absorbed: absorbed,
         ageOnly: const {},
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
@@ -1067,6 +1084,7 @@ class ElementDeal {
       stroke.kind,
       path,
       stroke._finalClear,
+      absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
       ageOnly: level.archive ? const {} : tail?.ageing,
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
@@ -1186,12 +1204,16 @@ class ElementDeal {
     required int stoneDamage,
     required Map<int, ElementTile> traceForms,
     bool collect = true,
+    Map<int, ElementTile> absorbed = const {},
     Map<int, int> ironHits = const {},
     Set<int>? ageOnly,
     Map<int, int>? destinations,
   }) {
     final holes = <int>{}, held = <int>{};
     final transmute = kind == ElementMove.transmute;
+    for (final entry in absorbed.entries) {
+      board[entry.key] = entry.value;
+    }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) {

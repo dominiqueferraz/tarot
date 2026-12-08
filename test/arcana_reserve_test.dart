@@ -257,7 +257,7 @@ void main() {
         ElementTile.emperor,
       ]) {
         var won = false;
-        for (var seed = 0; seed < 96 && !won; seed++) {
+        for (var seed = 0; seed < 160 && !won; seed++) {
           final deal = ElementDeal(puzzle);
           final guided = deal.level.optionalGuide ? 0 : deal.level.guide.length;
           final prefix = seed < 32

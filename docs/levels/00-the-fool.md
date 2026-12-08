@@ -12,7 +12,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 002 · Lamplighter | Debut | Swords and Coins | Trace a square on dry ground enclosing water and pips of both scoring suits. |
 | 003 · High Water | Practice | Cups and Coins | Choose between a small square of a scoring suit and a larger square enclosing more of the other suit. |
 | 004 · Quay Cord | Combination | Wands and Swords | Save a shared corner to finish the scarcer suit. |
-| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it to clear all four neighbours. Place a second Two at E3. Fill F4 with three Cups to count them toward the Cups goal, then tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A6 to D9. The Three of Swords on its right edge drops from D8 to D9 in the refill and fires diagonally from there. |
+| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it. Three neighbours clear and the blank at C4 becomes a Sword pip. Place a second Two at E3. Fill F4 with three Cups to count them toward the Cups goal, then tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A6 to D9. The Three of Swords on its right edge drops from D8 to D9 in the refill and fires diagonally from there. |
 | 006 · A Fair Fare | Practice | Cups and Wands | Choose an opening without a guide. The Cups square from E1 to H4 can fire the Three of Coins at F4 into both scoring suits. The player can also tap the card or trace pips. |
 | 007 · Quay at Dusk | Practice | Swords and Wands | Choose which blank receives the traced pips to place the footprint beside the other scoring suit. |
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
@@ -46,32 +46,34 @@ Each row follows two saved plays. The loss column names the counters still short
 | 002 | Swords | Coins trace D1–E1 | Rectangle A1–B5 |
 | 003 | Cups | Wands trace B5–B6 | Rectangle B1–D2 |
 | 004 | Wands | Coins trace C4–C5 | Square C1–F4 |
-| 005 | Cups | Wands trace A5–A6 | Rectangle B1–C7 |
+| 005 | 15 Coins | Rectangle F1–G5 | Rectangle A6–F7 |
 | 006 | Wands | Square E1–H4 | Wands trace F1–E3 |
 | 007 | Wands | Square B4–D6 | Rectangle D1–E5 |
 | 008 | Swords and Coins | Wands trace C4–C3 | Square B3–E6 |
 | 009 | Cups and Coins | Swords trace H8–G7 | Square C4–F7 |
 | 010 | Swords | 2 Wands into the blank at F7 | Square B4–F8 |
-| 011 | Cups and Wands | Coins trace A4–C4 | Rectangle B1–C4 |
-| 012 | Swords | Cups trace D1–C1 | Diamond D1–D5 |
-| 013 | Swords | Rectangle C1–F2 | Cups trace D1–C1 |
+| 011 | 8 Cups | Square C4–F7 | Rectangle D1–F6 |
+| 012 | 9 Swords | B2 → B3 → C3 → C4 | Rectangle B1–C5 |
+| 013 | 3 Cups, 5 Swords | Rectangle C2–E3 | Diamond E1–E3 |
 | 014 | Wands | Rectangle A2–B4 | Rectangle A1–C2 |
-| 015 | Coins | Swords trace A2–A1 | Rectangle C3–F4 |
+| 015 | 4 Coins | Swords trace A2–A1 | Rectangle C3–F4 |
 | 016 | 8 Salt | Rectangle E1–H3 | Rectangle E1–H6 |
-| 017 | 4 Salt | F2 → F3 | Rectangle A2–D5 |
+| 017 | 10 Salt | F2 → F3 | Rectangle A2–D5 |
 | 018 | 2 Salt | H5 → H4 → H3 → G3 | Rectangle A2–G5 |
-| 019 | 6 Salt | Rectangle A1–D5 | Rectangle A1–G4 |
-| 020 | 13 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
+| 019 | 4 Salt | F3 → F4 → F5 → G5 | Square C1–G5 |
+| 020 | 3 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
 | 021 | 8 Salt | F3 → H3 → H6 → F6 → F3 | F4 → G5 → F6 → E5 → F4 |
 | 022 | 19 Salt | E2 → E3 → E4 → E5 | E5 |
-| 023 | 3 Salt | F4 → F5 → G5 | F3 |
+| 023 | 5 Salt | A3 → B3 → C3 → C2 → C1 | C2 → C1 |
 | 024 | 2 Salt | C3 → C4 → B4 | C2 → G2 → G8 → C8 → C2 |
 
 The second Fool on 021 has winning shuffles at F3 on move 10 and G6 on move 13. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
 
 ### Balance evidence
 
-The budgets account for numbered-card drops, opening cards, Salt traces and Salt shapes. In the separate verification runs, limited-scan play cleared all 256 attempts on each opening board and 269 of 512 attempts on Hard 024. The Cups quota on 005 includes the five Cups used in its guided fills. On 011 and 016, the required openings leave at most 21 and 19 player-chosen moves respectively, so every clear earns three stars. On 006 and 007, the three-star thresholds are one move lower after counting card fills. The touch replay checks optional shape-triggered card blasts on 012 and 018.
+The blast-absorption revision cleared levels 001–120 by touch in Scenic on an iPhone 18 Pro simulator (iOS 27.0). The first firing replay on 005 checks that the hint leaves C4 visible and that a Sword pip occupies it after the refill. The cascade regression follows a blank that becomes a Two, falls, takes a second card’s hit and fires into another blank. [Tutorial replay](../../test/element_touch_replay.dart) · [Blast regression](../../test/element_card_blast_test.dart)
+
+The budgets account for blast absorption on ordinary blanks, numbered-card drops, opening cards, Salt traces and Salt shapes. In the separate verification runs, limited-scan play cleared all 256 attempts on each opening board and 263 of 512 attempts on Hard 024. The Cups quota on 005 includes the five Cups used in its guided fills. On 011 and 016, the required openings leave at most 23 and 19 player-chosen moves respectively, so every clear earns three stars. On 006 and 007, the three-star thresholds are one move lower after counting card fills. The touch replay checks optional shape-triggered card blasts on 012 and 018.
 
 The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. The first ten boards use onboarding budgets. From 011, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 

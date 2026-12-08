@@ -35,7 +35,16 @@ void main() {
                 '..WWWWWW',
                 '..WWWWWW',
               ],
-              'goals': {'W': 26, 'C': 26, 'a': 43, 'u': 1, '#': 1},
+              'goals': {
+                'W': 26,
+                'C': 26,
+                'a': 43,
+                'u': 1,
+                '#': 1,
+                '2': 1,
+                '3': 1,
+                '4': 1,
+              },
               'seed': 194906,
               'maxRank': maxRank,
               'saltEvery': 4,
@@ -127,6 +136,14 @@ void main() {
           final settled = refill?.board ?? deal.board;
           final blank = at([3, 6].contains(card.rank) ? 'B5' : 'B4');
           expect(settled[blank], ElementTile.blank);
+          final suit = card.cardSuit;
+          expect(shot.absorbed, {
+            if (suit != null)
+              for (final cell in footprint.where(
+                (i) => settled[i] == ElementTile.blank,
+              ))
+                cell: card.rank == 2 ? suit : suit.filledCard(card.rank - 1),
+          });
           expect(shot.origin, at('C4'));
           expect(shot.footprint, footprint);
           expect(
@@ -185,6 +202,39 @@ void main() {
     });
   }
 
+  test(
+    'a blank falls as a Two, then another blast sets it off in the same move',
+    () {
+      final deal = ElementDeal(puzzle);
+      deal.board[at('C4')] = ElementTile.cup3;
+      deal.board[at('B3')] = ElementTile.blank;
+      deal.board[at('D3')] = ElementTile.wand4;
+      deal.board[at('A4')] = ElementTile.blank;
+
+      final waves = deal.inspect([at('C4')])!.resolutions;
+      expect(waves.map((wave) => wave.origin), ['C4', 'D4', 'B4'].map(at));
+      expect(waves.first.absorbed, {at('B3'): ElementTile.cup2});
+      final firstFall = waves[1].refillBefore!;
+      expect(firstFall.armed, [at('D4')]);
+      expect(firstFall.falls[at('B4')], 1);
+      expect(firstFall.board[at('B4')], ElementTile.cup2);
+      expect(firstFall.progress[ElementTile.two], isNull);
+      expect(waves[1].targets, contains(at('B4')));
+      final nextFall = waves[2].refillBefore!;
+      expect(nextFall.armed, [at('B4')]);
+      expect(nextFall.board[at('B4')], ElementTile.cup2);
+      expect(waves[2].footprint, ['A4', 'C4', 'B3', 'B5'].map(at).toSet());
+      expect(waves[2].absorbed, {at('A4'): ElementTile.cup});
+
+      expect(deal.play([at('C4')]), isTrue);
+      expect(deal.progress[ElementTile.two], 1);
+      expect(deal.progress[ElementTile.three], 1);
+      expect(deal.progress[ElementTile.four], 1);
+      expect(deal.board[at('A4')], ElementTile.cup);
+      expect(deal.moves, 1);
+    },
+  );
+
   test('a newly dealt Three joins the chain and fires after its own fall', () {
     final deal = ElementDeal(puzzle);
     deal.board[at('D2')] = ElementTile.sword4;
@@ -219,7 +269,7 @@ void main() {
       deal.board[target] = tile;
       final shot = deal.inspect([origin])!.resolutions.single;
       expect(shot.footprint, contains(target));
-      final affected = switch (tile) {
+      final damaged = switch (tile) {
         ElementTile.blank ||
         ElementTile.cracked ||
         ElementTile.press ||
@@ -231,14 +281,17 @@ void main() {
         ElementTile.priestessColumn => false,
         _ => true,
       };
-      expect(shot.targets.contains(target), affected);
+      expect(shot.targets.contains(target), damaged);
       expect(
         shot.disappearing.contains(target),
-        affected && !tile.frozen && tile.hits == 1,
+        damaged && !tile.frozen && tile.hits == 1,
       );
       expect(deal.play([origin]), isTrue);
       expect(deal.progress[ElementTile.wand], tile == ElementTile.wand ? 4 : 3);
-      if (!affected) {
+      if (tile == ElementTile.blank) {
+        expect(shot.absorbed, {target: ElementTile.sword});
+        expect(deal.board[target], ElementTile.sword);
+      } else if (!damaged) {
         expect(deal.board[target], tile.priestess ? tile.aged : tile);
       } else if (tile.frozen) {
         expect(deal.board[target], tile.cardSuit);
@@ -248,7 +301,7 @@ void main() {
       } else if (tile.isSulfur) {
         expect(deal.progress[ElementTile.sulfur], 1);
       } else if (tile == ElementTile.wild) {
-        expect(deal.progress, {ElementTile.wand: 3});
+        expect(deal.progress, {ElementTile.wand: 3, ElementTile.two: 1});
       } else if (tile == ElementTile.stone) {
         expect(deal.wallStrengthAt(target), 0);
         expect(deal.board[target], isNot(ElementTile.stone));

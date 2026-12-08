@@ -330,6 +330,13 @@ Future<void> checkFirstCascadeSpeed(
     final path = deal.lesson!;
     final cascade = deal.inspect(path)!.cascades;
     expect(offer, findsNothing);
+    if (deal.moves == 1) {
+      expect(find.text(s.elementAbsorbHint), findsOneWidget);
+      final blank = puzzle.size.parseCell('C4');
+      final bubble = tester.getRect(find.byKey(const Key('fool-help-bubble')));
+      expect(bubble.contains(center(blank)), isFalse);
+      await captureFrame?.call('blank-before-first-blast');
+    }
     if (cascade) expect(find.text(s.elementCascadeHint), findsOneWidget);
     final gesture = await tester.startGesture(center(path.first));
     for (final cell in path.skip(1)) {
@@ -351,6 +358,15 @@ Future<void> checkFirstCascadeSpeed(
     await gesture.up();
     await tester.pumpAndSettle();
     expect(deal.play(path), isTrue);
+    if (deal.moves == 2) {
+      expect(
+        find.bySemanticsLabel(
+          s.labelWithDetail('C4', elementName(s, ElementTile.sword)),
+        ),
+        findsOneWidget,
+      );
+      await captureFrame?.call('blank-after-first-blast');
+    }
     if (cascade) {
       expect(offer, findsOneWidget);
       expect(board.contains(tester.getCenter(offer)), isTrue);
@@ -809,6 +825,7 @@ Future<void> replayElementChapter(
             ...stroke.firstImpact,
             for (final wave in stroke.resolutions.skip(1)) ...{
               ...wave.targets,
+              ...wave.absorbed.keys,
               ...wave.disappearing,
               ?wave.origin,
             },
@@ -1188,7 +1205,9 @@ Future<void> replayElementChapter(
     await tester.pumpAndSettle();
     if (puzzle.awardsEmpress || puzzle.awardsEmperor) {
       final award = find.byKey(
-        Key(puzzle.awardsEmperor ? 'emperor-acquisition' : 'empress-acquisition'),
+        Key(
+          puzzle.awardsEmperor ? 'emperor-acquisition' : 'empress-acquisition',
+        ),
       );
       expect(award, findsOneWidget);
       await tester.tap(

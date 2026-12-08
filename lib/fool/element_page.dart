@@ -1088,6 +1088,8 @@ class _ElementPageState extends State<ElementPage>
                 : s.elementFillThree)
           : s.elementMake,
     ElementMove.renew => s.elementRenew,
+    ElementMove.tap when widget.puzzle.id == '005' && deal.moves == 1 =>
+      s.elementAbsorbHint,
     ElementMove.tap when action.cascades =>
       widget.puzzle.id == '005' ? s.elementCascadeHint : s.elementCardChainHint,
     ElementMove.tap => switch (deal.board[action.path.first].rank) {
@@ -1399,14 +1401,19 @@ class _ElementPageState extends State<ElementPage>
       );
     }
     if (action.kind == ElementMove.make) return glyph;
-    if (action.kind == ElementMove.grow && action.cells.contains(cell)) {
+    final transformed =
+        resolution.absorbed[cell] ??
+        (action.kind == ElementMove.grow && action.cells.contains(cell)
+            ? tile.grown
+            : null);
+    if (transformed != null) {
       return Stack(
         fit: StackFit.expand,
         children: [
           FadeTransition(opacity: ReverseAnimation(phase), child: glyph),
           FadeTransition(
             opacity: phase,
-            child: ElementGlyph(tile.grown!, widget.artwork),
+            child: ElementGlyph(transformed, widget.artwork),
           ),
         ],
       );
@@ -1643,7 +1650,12 @@ class _ElementPageState extends State<ElementPage>
     final firingWaves = <int, List<int>>{};
     if (held != null) {
       for (final (index, wave) in held.resolutions.indexed.skip(1)) {
-        for (final i in {...wave.targets, ...wave.disappearing, ?wave.origin}) {
+        for (final i in {
+          ...wave.targets,
+          ...wave.absorbed.keys,
+          ...wave.disappearing,
+          ?wave.origin,
+        }) {
           (laterWaves[i] ??= []).add(index + 1);
         }
         if (wave.origin case final cell?) {

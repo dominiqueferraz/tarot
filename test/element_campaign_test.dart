@@ -399,10 +399,10 @@ void main() {
                 deal.size.rowOf(landing) + dy,
               )!,
       ];
-      expect(tap.cells, containsAll(targets));
+      expect(tap.firstImpact, containsAll(targets));
       expect(
         targets.where((i) => deal.board[i].pip),
-        hasLength(diagonal ? 3 : 4),
+        hasLength(3),
       );
       expect(tap.resolutions, hasLength(diagonal ? 2 : 1));
       if (diagonal) {
@@ -417,9 +417,9 @@ void main() {
           tap.resolutions.last.disappearing,
           containsAll(['D4', 'F4', 'E3', 'E5'].map(at)),
         );
-        expect(refill.board[at('E3')], ElementTile.cup);
+        expect(refill.board[at('E3')], ElementTile.coin);
         expect(refill.board[at('E5')], ElementTile.cup);
-        expect(refill.board[at('F4')], ElementTile.wand);
+        expect(refill.board[at('F4')], ElementTile.cup);
         final cups = deal.progress[ElementTile.cup] ?? 0;
         final coins = deal.progress[ElementTile.coin] ?? 0;
         final retry = ElementDeal(deal.puzzle);
@@ -430,15 +430,19 @@ void main() {
         expect(retry.play([landing]), isTrue);
         expect(deal.play([landing]), isTrue);
         expect(deal.progress[ElementTile.cup], cups + 3);
-        expect(deal.progress[ElementTile.coin], coins + 2);
+        expect(deal.progress[ElementTile.coin], coins + 3);
         expect(deal.moves, retry.moves);
         expect(deal.board, retry.board);
         expect(deal.progress, retry.progress);
         expect(deal.arrivals, retry.arrivals);
         continue;
       }
+      final blank = deal.size.parseCell('C4');
+      expect(deal.board[blank], ElementTile.blank);
+      expect(tap.resolutions.single.absorbed, {blank: ElementTile.sword});
       final moves = deal.moves;
       expect(deal.play([landing]), isTrue);
+      expect(deal.board[blank], ElementTile.sword);
       expect(deal.moves, moves + 1);
     }
     expect(ElementDeal(deal.puzzle).board, deal.level.opening);
@@ -624,7 +628,7 @@ void main() {
         card,
       );
       if (tile == ElementTile.cup2) {
-        expect(shot.refillBefore!.board[at('B2')], ElementTile.blank);
+        expect(shot.refillBefore!.board[at('B2')], ElementTile.sword);
         expect(shot.footprint, {'B2', 'A3', 'C3', 'B4'}.map(at).toSet());
       } else {
         expect(shot.footprint, {'C8', 'E8'}.map(at).toSet());
@@ -635,7 +639,7 @@ void main() {
       }
       expect(deal.play(path), isTrue);
       expect(deal.moves, step + 1);
-      expect(deal.board.contains(tile), isFalse);
+      expect(shot.disappearing, contains(landing));
     }
   });
   test('011 teaches two diamond sweeps before a diamond starts a cascade', () {

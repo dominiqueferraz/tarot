@@ -47,32 +47,32 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 
 | Level | Clear / alternate / recovery, moves | Win on final move | Loss still needs | Limited-scan wins, calibration / verification |
 |---|---:|---:|---|---:|
-| 025 | 15 / 15 / 15 | 25 | 3 Sulfur | 387 / 404 |
+| 025 | 15 / 15 / 15 | 25 | 1 Salt, 3 Sulfur | 372 / 400 |
 | 026 | 9 / 15 / 10 | 27 | 5 Sulfur | 388 / 384 |
-| 027 | 12 / 12 / 14 | 25 | 1 Salt | 388 / 396 |
-| 028 | 14 / 14 / 14 | 32 | 15 Sulfur | 373 / 401 |
-| 029 | 19 / 20 / 21 | 35 | 22 Salt, 9 Sulfur | 384 / 401 |
-| 030 | 13 / 13 / 15 | 28 | 3 Salt | 379 / 390 |
-| 031 | 12 / 12 / 12 | 25 | 1 Four | 389 / 385 |
-| 032 | 9 / 10 / 12 | 27 | 1 stone | 392 / 370 |
-| 033 | 12 / 13 / 13 | 33 | 1 Two | 375 / 383 |
-| 034 | 12 / 15 / 17 | 30 | 1 Salt | 387 / 398 |
-| 035 | 8 / 9 / 10 | 18 | 5 Salt, 1 Sulfur | 245 / 243 |
-| 036 | 15 / 17 / 17 | 35 | 6 Salt, 2 Sulfur | 383 / 396 |
-| 037 | 12 / 13 / 14 | 27 | 4 Sulfur | 376 / 360 |
-| 038 | 11 / 13 / 13 | 28 | 6 Salt | 402 / 373 |
-| 039 | 18 / 18 / 19 | 31 | 7 Salt | 379 / 399 |
-| 040 | 12 / 12 / 12 | 27 | 2 Salt | 392 / 409 |
-| 041 | 12 / 13 / 16 | 28 | 4 Salt | 381 / 376 |
-| 042 | 12 / 14 / 13 | 26 | 7 Salt | 383 / 381 |
-| 043 | 12 / 14 / 13 | 25 | 1 Sulfur | 372 / 364 |
-| 044 | 8 / 9 / 13 | 28 | 1 wall | 388 / 398 |
-| 045 | 10 / 10 / 12 | 20 | 6 Salt, 7 Sulfur | 255 / 237 |
-| 046 | 14 / 15 / 15 | 26 | 6 Salt | 360 / 383 |
-| 047 | 12 / 13 / 15 | 25 | 2 Salt | 387 / 379 |
-| 048 | 11 / 11 / 12 | 26 | 11 Salt | 377 / 367 |
-| 049 | 7 / 7 / 9 | 12 | 1 wall | 117 / 119 |
-| 050 | 9 / 10 / 11 | 19 | 1 Salt | 244 / 233 |
+| 027 | 12 / 12 / 14 | 25 | 1 Salt | 399 / 395 |
+| 028 | 14 / 14 / 14 | 32 | 15 Sulfur | 384 / 400 |
+| 029 | 19 / 20 / 21 | 35 | 9 Salt, 3 Sulfur | 397 / 406 |
+| 030 | 13 / 13 / 15 | 28 | 8 Salt | 381 / 398 |
+| 031 | 12 / 12 / 12 | 25 | 1 Four | 375 / 376 |
+| 032 | 11 / 12 / 12 | 24 | 3 Salt | 377 / 400 |
+| 033 | 12 / 13 / 13 | 33 | 1 Two | 367 / 361 |
+| 034 | 12 / 15 / 17 | 31 | 1 stone | 390 / 368 |
+| 035 | 8 / 9 / 10 | 18 | 5 Salt, 1 Sulfur | 244 / 243 |
+| 036 | 15 / 17 / 17 | 35 | 6 Salt, 2 Sulfur | 383 / 402 |
+| 037 | 12 / 13 / 14 | 27 | 4 Sulfur | 384 / 367 |
+| 038 | 10 / 13 / 13 | 28 | 3 Salt, 1 stone | 409 / 377 |
+| 039 | 18 / 18 / 19 | 31 | 7 Salt | 382 / 399 |
+| 040 | 12 / 12 / 12 | 27 | 1 stone | 392 / 390 |
+| 041 | 12 / 13 / 16 | 28 | 4 Salt | 389 / 375 |
+| 042 | 11 / 14 / 13 | 26 | 7 Salt | 391 / 398 |
+| 043 | 11 / 14 / 13 | 25 | 3 Salt, 8 Sulfur | 380 / 381 |
+| 044 | 8 / 9 / 13 | 27 | 1 Three | 401 / 397 |
+| 045 | 10 / 10 / 12 | 20 | 6 Salt, 7 Sulfur | 250 / 244 |
+| 046 | 13 / 15 / 15 | 26 | 6 Salt | 370 / 383 |
+| 047 | 12 / 14 / 15 | 25 | 3 Salt | 405 / 400 |
+| 048 | 11 / 11 / 12 | 26 | 11 Salt | 376 / 375 |
+| 049 | 7 / 7 / 9 | 12 | 1 stone | 122 / 116 |
+| 050 | 9 / 10 / 11 | 19 | 1 Salt | 240 / 234 |
 
 On 025, the final-move replay spends four turns on the Sulfur lesson and 21 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 25 on player choices, earning two stars. Both replays displayed and saved those ratings in Scenic and Minimal on an iPhone 18 Pro simulator (iOS 27.0).
 
@@ -80,7 +80,7 @@ In 049 both seven-move clears break the two walls in one move. The nine-move rec
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 
-Saved routes clear with the Fool spent or saved in 34 or 28 moves on 029, 24 or 19 on 040, and 26 or 20 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 23 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
+Saved routes clear with the Fool spent or saved in 34 or 28 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
 ### App verification
 
