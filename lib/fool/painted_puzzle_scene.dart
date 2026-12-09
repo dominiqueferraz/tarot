@@ -78,7 +78,7 @@ class _PreviewFoolPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) =>
-      composition.paintFool(canvas, artwork, Offset.zero & size);
+      composition.paintCharacter(canvas, artwork, Offset.zero & size);
 
   @override
   bool shouldRepaint(_PreviewFoolPainter oldDelegate) =>
@@ -352,16 +352,18 @@ class GameplayComposition {
 
   Rect previewPainting(Size window) {
     final height = window.width / imageAspectRatio;
-    final top = (window.height / 2 - foreground.center.dy * height).clamp(
-      math.min(0.0, window.height - height),
-      0.0,
-    );
+    final centeredTop = window.height / 2 - foreground.center.dy * height;
+    final groundTop = window.height - (foolFeet + .025) * height;
+    final top = math
+        .min(centeredTop, groundTop)
+        .clamp(math.min(0.0, window.height - height), 0.0);
     return Rect.fromLTWH(0, top.toDouble(), window.width, height);
   }
 
-  void paintFool(Canvas canvas, Artwork artwork, Rect painting) {
+  void paintCharacter(Canvas canvas, Artwork artwork, Rect painting) {
     final figure = _foolBounds(painting);
     final sprite = character;
+    sprite.paintFooting(canvas, figure);
     final scale = figure.height / sprite.rasterSize.height;
     final pivot = sprite.pivot * scale;
     artwork.paint(
@@ -462,11 +464,11 @@ class _SceneryPainter extends CustomPainter {
               Color(0xFFFFFFFF),
               Color(0x00FFFFFF),
             ],
-            const [0, .14, .87, 1],
+            [0, .14, math.max(.87, composition.foolFeet + .025), 1],
           ),
       );
       canvas.restore();
-      composition.paintFool(canvas, artwork, painting);
+      composition.paintCharacter(canvas, artwork, painting);
       canvas.restore();
       return;
     }
@@ -483,11 +485,16 @@ class _SceneryPainter extends CustomPainter {
       canvas.drawImageRect(
         image,
         Rect.fromLTWH(0, source.height - 1, source.width, 1),
-        Rect.fromLTRB(painting.left, painting.bottom, painting.right, size.height),
+        Rect.fromLTRB(
+          painting.left,
+          painting.bottom,
+          painting.right,
+          size.height,
+        ),
         brush,
       );
     }
-    composition.paintFool(canvas, artwork, painting);
+    composition.paintCharacter(canvas, artwork, painting);
     canvas.restore();
   }
 

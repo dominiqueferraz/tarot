@@ -67,22 +67,20 @@ final class BoardUiHarness {
     final painting = inside(find.byType(PaintedPuzzleScene));
     expect(painting, findsOneWidget, reason: label);
     final artBounds = tester.getRect(painting);
-    if (puzzle.scene.hasLandscapePainting) {
-      final scene = GameplayComposition.forScene(puzzle.scene);
-      final bounds = scene.foolVerticalBoundsIn(
-        scene.previewPainting(artBounds.size),
-      );
-      expect(
-        bounds.top,
-        greaterThan(0),
-        reason: '$label character head in preview',
-      );
-      expect(
-        bounds.bottom,
-        lessThan(artBounds.height),
-        reason: '$label character feet in preview',
-      );
-    }
+    final scene = GameplayComposition.forScene(puzzle.scene);
+    final bounds = scene.foolVerticalBoundsIn(
+      scene.previewPainting(artBounds.size),
+    );
+    expect(
+      bounds.top,
+      greaterThan(0),
+      reason: '$label character head in preview',
+    );
+    expect(
+      bounds.bottom,
+      lessThan(artBounds.height),
+      reason: '$label character feet in preview',
+    );
     final phrase = inside(find.byKey(const Key('phase-story-goal')));
     final phraseBounds = tester.getRect(phrase);
     expect(phraseBounds.width, artBounds.width, reason: label);

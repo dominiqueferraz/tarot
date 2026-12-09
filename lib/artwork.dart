@@ -28,12 +28,41 @@ enum Art {
     anchor: Offset.zero,
     folder: 'decks/illustrated-marseille/illustrations',
   ),
-  fool('fool', Size(66 * 761 / 1307, 66), anchor: Offset(33 * 761 / 1307, 65)),
-  archivist('archivist', Size(66 * 385 / 820, 66)),
-  emperor('emperor', Size(66 * 449 / 820, 66)),
-  walkingEmperor('emperor-walking', Size(557, 820), anchor: Offset(104, 815)),
-  empress('empress', Size(66 * 367 / 820, 66)),
-  magician('magician', Size(66 * 412 / 820, 66)),
+  fool(
+    'fool',
+    Size(66 * 761 / 1307, 66),
+    anchor: Offset(33 * 761 / 1307, 65),
+    soles: [(Offset(.25, .990), .12), (Offset(.76, .996), .32)],
+  ),
+  archivist(
+    'archivist',
+    Size(66 * 385 / 820, 66),
+    soles: [(Offset(.35, .996), .15), (Offset(.61, .990), .26)],
+  ),
+  emperor(
+    'emperor',
+    Size(66 * 449 / 820, 66),
+    soles: [(Offset(.28, .998), .16), (Offset(.69, .991), .28)],
+  ),
+  walkingEmperor(
+    'emperor-walking',
+    Size(557, 820),
+    anchor: Offset(124, 819),
+    soles: [
+      (Offset(124 / 557, 819 / 820), .11),
+      (Offset(417 / 557, 817 / 820), .13),
+    ],
+  ),
+  empress(
+    'empress',
+    Size(66 * 367 / 820, 66),
+    soles: [(Offset(.33, .997), .19), (Offset(.66, .984), .33)],
+  ),
+  magician(
+    'magician',
+    Size(66 * 412 / 820, 66),
+    soles: [(Offset(.33, .996), .16), (Offset(.72, .975), .24)],
+  ),
   walkingMagician('magician-walking', Size(523, 820), anchor: Offset(60, 814)),
   walkingPopess('archivist-walking', Size(524, 820), anchor: Offset(52, 815)),
   walkingEmpress('empress-walking', Size(501, 820), anchor: Offset(57, 815)),
@@ -57,14 +86,66 @@ enum Art {
   gridInk('board-grid-ink', Size(717, 869)),
   water('river-water', Size.square(100));
 
-  const Art(this.file, this.rasterSize, {this.anchor, this.folder = 'art'});
+  const Art(
+    this.file,
+    this.rasterSize, {
+    this.anchor,
+    this.folder = 'art',
+    this.soles = const [],
+  });
 
   final String file, folder;
   final Size rasterSize;
   final Offset? anchor;
 
+  final List<(Offset, double)> soles;
+
   Offset get pivot => anchor ?? rasterSize.center(Offset.zero);
   String get path => 'assets/$folder/$file.webp';
+
+  void paintFooting(Canvas canvas, Rect bounds) {
+    final contacts = soles.isEmpty
+        ? [
+            (
+              Offset(pivot.dx / rasterSize.width, pivot.dy / rasterSize.height),
+              .20,
+            ),
+          ]
+        : soles;
+    final ink = switch (this) {
+      Art.magician || Art.walkingMagician => const Color(0xFF5C606F),
+      Art.archivist || Art.walkingPopess => const Color(0xFF50494E),
+      _ => const Color(0xFF59432F),
+    };
+    final wash = Paint()
+      ..color = ink.withValues(alpha: .32)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, bounds.height * .013);
+    final contact = Paint()
+      ..color = ink.withValues(alpha: .59)
+      ..maskFilter = MaskFilter.blur(BlurStyle.normal, bounds.height * .0035);
+
+    for (final (sole, width) in contacts) {
+      final center =
+          bounds.topLeft +
+          Offset(sole.dx * bounds.width, sole.dy * bounds.height);
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: center.translate(bounds.height * .016, 0),
+          width: width * bounds.width + bounds.height * .10,
+          height: bounds.height * .036,
+        ),
+        wash,
+      );
+      canvas.drawOval(
+        Rect.fromCenter(
+          center: center,
+          width: width * bounds.width,
+          height: bounds.height * .012,
+        ),
+        contact,
+      );
+    }
+  }
 }
 
 class PathFootingPainter extends CustomPainter {
@@ -73,33 +154,8 @@ class PathFootingPainter extends CustomPainter {
   final Art art;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    const umber = Color(0xFF534333);
-    void shadow(
-      double x,
-      double y,
-      double width,
-      double height,
-      double opacity,
-      double blur,
-    ) {
-      canvas.drawOval(
-        Rect.fromCenter(
-          center: Offset(x * size.width, y * size.height),
-          width: width * size.width,
-          height: height * size.height,
-        ),
-        Paint()
-          ..color = umber.withValues(alpha: opacity)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, blur * size.height),
-      );
-    }
-
-    final x = art.pivot.dx / art.rasterSize.width;
-    final y = art.pivot.dy / art.rasterSize.height;
-    shadow(x + .16, y - .003, .55, .025, .18, .010);
-    shadow(x, y, .19, .012, .56, .0027);
-  }
+  void paint(Canvas canvas, Size size) =>
+      art.paintFooting(canvas, Offset.zero & size);
 
   @override
   bool shouldRepaint(PathFootingPainter oldDelegate) => oldDelegate.art != art;
