@@ -3,7 +3,8 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
-import 'package:flutter/gestures.dart' show kLongPressTimeout, kTouchSlop;
+import 'package:flutter/gestures.dart'
+    show PointerEvent, kLongPressTimeout, kTouchSlop;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -28,6 +29,7 @@ import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
+import 'shape_haptics.dart';
 import 'stroke.dart' show BoardSize;
 import 'tableau_art.dart';
 
@@ -420,6 +422,7 @@ class _ElementPageState extends State<ElementPage>
   bool withinTapSlop = false;
   late var deal = ElementDeal(widget.puzzle);
   List<int> path = [];
+  final _shapeHaptics = ShapeHaptics();
   int? pointer;
   var keyboardCell = 0;
   bool leaving = false, allowPop = false;
@@ -626,7 +629,7 @@ class _ElementPageState extends State<ElementPage>
     });
   }
 
-  Future<void> commit() async {
+  Future<void> commit({Duration? releasedAt}) async {
     if (resolving || _placing != null) return;
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
@@ -641,8 +644,13 @@ class _ElementPageState extends State<ElementPage>
         _suggestCascade = false;
       }
       if (route.length > 1) widget.onTrace?.call();
-      if (action.hasAreaEffect && !action.isShape) HapticFeedback.lightImpact();
+      if (action.isShape) {
+        _shapeHaptics.release(releasedAt);
+      } else if (action.hasAreaEffect) {
+        HapticFeedback.lightImpact();
+      }
     }
+    _shapeHaptics.update(false);
     if (animate && accepted && action.resolutions.isNotEmpty) {
       final hitDuration = GameMotion.durationOf(
         context,
@@ -922,8 +930,9 @@ class _ElementPageState extends State<ElementPage>
 
   int? get previousCell => path.length > 1 ? path[path.length - 2] : null;
 
-  void visit(int cell, {bool adjacentOnly = false}) {
+  void visit(int cell, {bool adjacentOnly = false, Duration? sampledAt}) {
     if (path.isEmpty) {
+      _shapeHaptics.update(false);
       setState(() {
         _feedbackCell = null;
         path.add(cell);
@@ -931,6 +940,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     if (cell == previousCell) {
+      _shapeHaptics.update(false);
       setState(() => path.removeLast());
       return;
     }
@@ -959,7 +969,7 @@ class _ElementPageState extends State<ElementPage>
     }
     setState(() => path.addAll(segment));
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
-      HapticFeedback.lightImpact();
+      _shapeHaptics.update(true, at: sampledAt);
     }
   }
 
@@ -1789,7 +1799,8 @@ class _ElementPageState extends State<ElementPage>
       return elementName(s, shape);
     }
 
-    void sampleTo(Offset end) {
+    void sampleTo(PointerEvent event) {
+      final end = event.localPosition;
       final start = previousSample!;
       final delta = end - start;
       if (withinTapSlop) {
@@ -1805,7 +1816,7 @@ class _ElementPageState extends State<ElementPage>
         if (cell == previousCell ||
             (x - x.floor() - .5).abs() <= .38 &&
                 (y - y.floor() - .5).abs() <= .38) {
-          visit(cell, adjacentOnly: true);
+          visit(cell, adjacentOnly: true, sampledAt: event.timeStamp);
         }
       }
       previousSample = end;
@@ -1857,7 +1868,7 @@ class _ElementPageState extends State<ElementPage>
         if (_wheelAnchor != null) {
           _wheelKey.currentState?.track(e.position);
         } else {
-          sampleTo(e.localPosition);
+          sampleTo(e);
           if (!withinTapSlop) _reserveHold?.cancel();
         }
       },
@@ -1868,6 +1879,7 @@ class _ElementPageState extends State<ElementPage>
             _closeWheel();
             return;
           }
+          _shapeHaptics.update(false);
           setState(() {
             pointer = null;
             path = [];
@@ -1882,7 +1894,7 @@ class _ElementPageState extends State<ElementPage>
           _closeWheel();
           return;
         }
-        sampleTo(e.localPosition);
+        sampleTo(e);
         if (!withinTapSlop && path.length == 1) {
           setState(() {
             pointer = null;
@@ -1890,7 +1902,7 @@ class _ElementPageState extends State<ElementPage>
           });
           return;
         }
-        commit();
+        commit(releasedAt: e.timeStamp);
       },
       child: SizedBox(
         width: w,

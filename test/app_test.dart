@@ -1719,6 +1719,17 @@ void main() {
   testWidgets('ranked gestures lock their axis and keep a square straight', (
     tester,
   ) async {
+    const light = 'HapticFeedbackType.lightImpact';
+    const medium = 'HapticFeedbackType.mediumImpact';
+    final impacts = <Object?>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
     final ranked = fixture(
       ['WSWCL', 'CSWWO', 'WOWWW', 'CCSWO', 'OOCSO'],
       [
@@ -1758,8 +1769,12 @@ void main() {
         .single;
     void expectPath(String route) =>
         expect(tableau().path, cells(route, size: puzzle.size));
-    Future<void> move(TestGesture gesture, String label) async {
-      await gesture.moveTo(center(label));
+    Future<void> move(
+      TestGesture gesture,
+      String label, {
+      Duration timeStamp = Duration.zero,
+    }) async {
+      await gesture.moveTo(center(label), timeStamp: timeStamp);
       await tester.pump();
     }
 
@@ -1780,6 +1795,7 @@ void main() {
     await move(gesture, 'C3');
     await move(gesture, 'D2');
     expect(tableau().preview?.isDiamond, isTrue);
+    expect(impacts, [light]);
     await move(gesture, 'C3');
     expectPath('D2 E3 D4 C3');
     expect(tableau().preview, isNull);
@@ -1830,10 +1846,14 @@ void main() {
     await move(gesture, 'A1');
     expect(tableau().preview, isNull);
     expect(tableau().path.last, puzzle.size.parseCell('A1'));
-    await move(gesture, 'B1');
+    const reclosedAt = Duration(milliseconds: 100);
+    const hold = Duration(milliseconds: 200);
+    await move(gesture, 'B1', timeStamp: reclosedAt);
     expect(tableau().preview?.isRectangle, isTrue);
-    await gesture.up();
+    expect(impacts, [light, light, light]);
+    await gesture.up(timeStamp: reclosedAt + hold);
     await tester.pumpAndSettle();
+    expect(impacts, [light, light, light, medium]);
     expect(
       find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
       findsOneWidget,

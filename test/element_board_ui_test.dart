@@ -107,9 +107,9 @@ void main() {
     },
   );
   testWidgets(
-    'square and diamond targets light on the single closure haptic',
+    'square and diamond haptics follow closure and held release',
     (tester) =>
-        checkShapeClosure(tester, loadedArt: art, loadedCatalog: catalog),
+        checkShapeHaptics(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
     'forming a Four during Sulfur burnout uses a normal refill',

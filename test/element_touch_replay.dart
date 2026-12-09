@@ -205,7 +205,7 @@ Future<void> checkSlowMode(
   }
 }
 
-Future<void> checkShapeClosure(
+Future<void> checkShapeHaptics(
   WidgetTester tester, {
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -215,23 +215,30 @@ Future<void> checkShapeClosure(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
-  var impacts = 0;
+  const light = 'HapticFeedbackType.lightImpact';
+  const medium = 'HapticFeedbackType.mediumImpact';
+  const closedAt = Duration(milliseconds: 100);
+  const backedOutAt = Duration(milliseconds: 450);
+  const reclosedAt = Duration(milliseconds: 500);
+  final impacts = <Object?>[];
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-    if (call.method == 'HapticFeedback.vibrate' &&
-        call.arguments == 'HapticFeedbackType.lightImpact') {
-      impacts++;
-    }
+    if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
     return null;
   });
   addTearDown(
     () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
   );
-  for (final id in ['001', '011']) {
+  for (final (id, holdMilliseconds) in [
+    ('001', 149),
+    ('001', 150),
+    ('011', 149),
+    ('011', 150),
+  ]) {
     final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
     await tester.pumpWidget(
       TarotSquaredApp(
-        key: ValueKey(id),
+        key: ValueKey((id, holdMilliseconds)),
         catalog: catalog,
         artwork: artwork,
         initialCardEdition: CardEdition.scenic,
@@ -260,7 +267,7 @@ Future<void> checkShapeClosure(
     final path = deal.lesson!;
     final targets = deal.inspect(path)!.firstImpact;
     for (final cancel in [true, false]) {
-      final before = impacts;
+      impacts.clear();
       final drag = await tester.startGesture(center(path.first));
       if (id == '011') {
         await drag.moveTo(center(path.first) + Offset(0, pitch));
@@ -270,10 +277,10 @@ Future<void> checkShapeClosure(
         await drag.moveTo(center(cell));
       }
       await tester.pump();
-      expect(impacts, before);
-      await drag.moveTo(center(path.last));
+      expect(impacts, isEmpty);
+      await drag.moveTo(center(path.last), timeStamp: closedAt);
       await tester.pump();
-      expect(impacts, before + 1);
+      expect(impacts, [light]);
       final lit = find.byWidgetPredicate(
         (w) =>
             w is Semantics &&
@@ -292,20 +299,33 @@ Future<void> checkShapeClosure(
         }).toSet(),
         targets,
       );
-      await drag.moveTo(center(path[path.length - 2]));
-      await tester.pump();
-      expect(lit, findsNothing);
-      expect(impacts, before + 1);
+      await tester.pump(backedOutAt - closedAt);
+      expect(impacts, [light]);
       if (cancel) {
-        await drag.cancel();
+        await drag.cancel(timeStamp: backedOutAt);
       } else {
-        await drag.moveTo(center(path.last));
+        await drag.moveTo(
+          center(path[path.length - 2]),
+          timeStamp: backedOutAt,
+        );
+        await tester.pump();
+        expect(lit, findsNothing);
+        expect(impacts, [light]);
+        await drag.moveTo(center(path.last), timeStamp: reclosedAt);
         await tester.pump();
         expect(lit, findsWidgets);
-        await drag.up();
+        expect(impacts, [light, light]);
+        final hold = Duration(milliseconds: holdMilliseconds);
+        await tester.pump(hold);
+        expect(impacts, [light, light]);
+        await drag.up(timeStamp: reclosedAt + hold);
       }
       await tester.pumpAndSettle();
-      expect(impacts, cancel ? before + 1 : before + 2);
+      expect(impacts, [
+        light,
+        if (!cancel) light,
+        if (!cancel && holdMilliseconds == 150) medium,
+      ]);
     }
   }
 }
