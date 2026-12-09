@@ -18,7 +18,6 @@ class BoardFootprintPainter extends CustomPainter {
   final double devicePixelRatio;
 
   static const _frame = Color(0xFFC3BCAF);
-  static const _shore = Color(0xFF496568);
 
   ({List<double> xs, List<double> ys}) _edges(Size size) {
     double snap(double value) =>
@@ -102,76 +101,54 @@ class BoardFootprintPainter extends CustomPainter {
         rect: water.getBounds(),
         image: artwork.image(Art.water),
         fit: BoxFit.cover,
+        colorFilter: ColorFilter.mode(
+          celadonWash.withValues(alpha: .60),
+          BlendMode.srcOver,
+        ),
         filterQuality: FilterQuality.medium,
       );
       canvas.restore();
     }
 
-    final line = Paint()..isAntiAlias = false;
+    final line = Paint()
+      ..isAntiAlias = false
+      ..color = BoardStyle.gridInk;
     for (var cell = 0; cell < grid.cellCount; cell++) {
       if (waterCells.contains(cell)) continue;
       final column = grid.columnOf(cell);
       final row = grid.rowOf(cell);
       final left = xs[column];
       final top = ys[row];
-      final right = xs[column + 1];
-      final bottom = ys[row + 1];
-      final west = grid.cellAt(column - 1, row);
       final north = grid.cellAt(column, row - 1);
-      final east = grid.cellAt(column + 1, row);
-      final south = grid.cellAt(column, row + 1);
+      final west = grid.cellAt(column - 1, row);
 
-      if (north == null || waterCells.contains(north)) {
-        line.color = north == null ? _frame : _shore;
+      if (north != null && !waterCells.contains(north)) {
         canvas.drawRect(
-          north == null
-              ? Rect.fromLTRB(left, top, right, top + frameRule)
-              : Rect.fromLTRB(left, top - frameRule, right, top),
-          line,
-        );
-      } else {
-        line.color = BoardStyle.gridInk;
-        canvas.drawRect(Rect.fromLTRB(left, top, right, top + gridRule), line);
-      }
-      if (west == null || waterCells.contains(west)) {
-        line.color = west == null ? _frame : _shore;
-        canvas.drawRect(
-          west == null
-              ? Rect.fromLTRB(left, top, left + frameRule, bottom)
-              : Rect.fromLTRB(left - frameRule, top, left, bottom),
-          line,
-        );
-      } else {
-        line.color = BoardStyle.gridInk;
-        canvas.drawRect(
-          Rect.fromLTRB(left, top, left + gridRule, bottom),
+          Rect.fromLTRB(left, top, xs[column + 1], top + gridRule),
           line,
         );
       }
-      if (east == null || waterCells.contains(east)) {
-        line.color = east == null ? _frame : _shore;
+      if (west != null && !waterCells.contains(west)) {
         canvas.drawRect(
-          east == null
-              ? Rect.fromLTRB(right - frameRule, top, right, bottom)
-              : Rect.fromLTRB(right, top, right + frameRule, bottom),
-          line,
-        );
-      }
-      if (south == null || waterCells.contains(south)) {
-        line.color = south == null ? _frame : _shore;
-        canvas.drawRect(
-          south == null
-              ? Rect.fromLTRB(left, bottom - frameRule, right, bottom)
-              : Rect.fromLTRB(left, bottom, right, bottom + frameRule),
+          Rect.fromLTRB(left, top, left + gridRule, ys[row + 1]),
           line,
         );
       }
     }
+    final bounds = Offset.zero & size;
     canvas.save();
-    canvas.clipPath(playableClip(size, size), doAntiAlias: false);
+    canvas.clipRect(bounds, doAntiAlias: false);
+    canvas.drawRect(
+      bounds.deflate(frameRule / 2),
+      Paint()
+        ..isAntiAlias = false
+        ..color = _frame
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = frameRule,
+    );
     paintImage(
       canvas: canvas,
-      rect: (Offset.zero & size).inflate(1.5),
+      rect: bounds.inflate(1.5),
       image: artwork.image(Art.gridInk),
       scale: 2,
       centerSlice: const Rect.fromLTRB(8, 8, 350.5, 426.5),
