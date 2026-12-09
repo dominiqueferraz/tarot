@@ -1,0 +1,89 @@
+import 'dart:math' as math;
+import 'dart:ui';
+
+import 'stroke.dart';
+
+bool sweepStroke(
+  BoardSize size,
+  List<int> path,
+  Offset start,
+  Offset end, {
+  required bool allowsDiamonds,
+  required bool Function(int cell) visit,
+}) {
+  if (start == end) return false;
+  var changed = false;
+  final delta = end - start;
+  var progress = 0.0;
+  while (true) {
+    final tip = path.last;
+    final previous = path.length > 1 ? path[path.length - 2] : null;
+    final closed = previous != null && tip == path.first;
+    final x = size.columnOf(tip), y = size.rowOf(tip);
+    final hits = <({int cell, double entry})>[];
+    for (var dy = -1; dy <= 1; dy++) {
+      for (var dx = -1; dx <= 1; dx++) {
+        final cell = size.cellAt(x + dx, y + dy);
+        if (cell == null || cell == tip) continue;
+        final backtrack = cell == previous;
+        if (!backtrack &&
+            (closed ||
+                size.nextStrokeAxis(
+                      path,
+                      cell,
+                      allowsDiamonds: allowsDiamonds,
+                    ) ==
+                    null ||
+                cell != path.first && path.contains(cell))) {
+          continue;
+        }
+        final center = Offset(x + dx + .5, y + dy + .5);
+        final entry = _strokeEntry(
+          start - center,
+          delta,
+          progress,
+          edge: backtrack ? .5 : .49,
+          corner: previous == null ? .52 : .72,
+        );
+        if (entry != null) hits.add((cell: cell, entry: entry));
+      }
+    }
+    hits.sort((a, b) => a.entry.compareTo(b.entry));
+    double? nextEntry;
+    for (final hit in hits) {
+      if (!visit(hit.cell)) continue;
+      nextEntry = hit.entry;
+      break;
+    }
+    if (nextEntry == null) return changed;
+    changed = true;
+    progress = nextEntry;
+  }
+}
+
+double? _strokeEntry(
+  Offset start,
+  Offset delta,
+  double progress, {
+  required double edge,
+  required double corner,
+}) {
+  var enter = progress, exit = 1.0;
+  for (final (position, motion, limit) in [
+    (start.dx, delta.dx, edge),
+    (start.dy, delta.dy, edge),
+    (start.dx + start.dy, delta.dx + delta.dy, corner),
+    (start.dx - start.dy, delta.dx - delta.dy, corner),
+  ]) {
+    if (motion == 0) {
+      if (position.abs() > limit) return null;
+      continue;
+    }
+    final a = (-limit - position) / motion;
+    final b = (limit - position) / motion;
+    enter = math.max(enter, math.min(a, b));
+    exit = math.min(exit, math.max(a, b));
+    if (enter > exit) return null;
+  }
+  return enter;
+}

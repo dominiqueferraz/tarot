@@ -52,10 +52,17 @@ Future<void> checkQuickTraces(
         );
   }
 
-  final trace = await tester.startGesture(center('A4'), pointer: 41);
-  await trace.moveTo(center('B4'));
+  final nearTopEdge = Offset(0, -.46 * pitch);
+  final trace = await tester.startGesture(
+    center('A4') + nearTopEdge,
+    pointer: 41,
+  );
+  await trace.moveTo(center('B4') + nearTopEdge);
+  final otherFinger = await tester.startGesture(center('A7'), pointer: 42);
+  await otherFinger.moveTo(center('C7'));
+  await otherFinger.up();
   await trace.updateWithCustomEvent(
-    PointerUpEvent(pointer: 41, position: center('F4')),
+    PointerUpEvent(pointer: 41, position: center('F4') + nearTopEdge),
   );
   expect(
     deal.play(
@@ -71,7 +78,7 @@ Future<void> checkQuickTraces(
   );
 
   final next = await tester.startGesture(center('C7'));
-  await next.moveTo(center('E7'));
+  await next.moveTo(center('F7') + Offset(pitch, 0));
   await next.moveTo(center('C7') + Offset(.47 * pitch, 0));
   await next.up();
   await tester.pumpAndSettle();
@@ -264,68 +271,87 @@ Future<void> checkShapeHaptics(
       await tester.pumpAndSettle();
       expect(deal.play(setup), isTrue);
     }
-    final path = deal.lesson!;
-    final targets = deal.inspect(path)!.firstImpact;
-    for (final cancel in [true, false]) {
-      impacts.clear();
-      final drag = await tester.startGesture(center(path.first));
-      if (id == '011') {
-        await drag.moveTo(center(path.first) + Offset(0, pitch));
-        await drag.moveTo(center(path.first));
-      }
-      for (final cell in path.skip(1).take(path.length - 2)) {
-        await drag.moveTo(center(cell));
-      }
-      await tester.pump();
-      expect(impacts, isEmpty);
-      await drag.moveTo(center(path.last), timeStamp: closedAt);
-      await tester.pump();
-      expect(impacts, [light]);
-      final lit = find.byWidgetPredicate(
-        (w) =>
-            w is Semantics &&
-            w.properties.selected == true &&
-            w.properties.value?.contains(s.previewFirstHit) == true,
-      );
-      expect(
-        lit.evaluate().map((e) {
-          final box = e.renderObject! as RenderBox;
-          final pos =
-              box.localToGlobal(box.size.center(Offset.zero)) - rect.topLeft;
-          return deal.size.cellAt(
-            (pos.dx / pitch).floor(),
-            (pos.dy / pitch).floor(),
-          )!;
-        }).toSet(),
-        targets,
-      );
-      await tester.pump(backedOutAt - closedAt);
-      expect(impacts, [light]);
-      if (cancel) {
-        await drag.cancel(timeStamp: backedOutAt);
-      } else {
-        await drag.moveTo(
-          center(path[path.length - 2]),
-          timeStamp: backedOutAt,
-        );
+    final count = id == '011' ? 2 : 1;
+    for (var lesson = 0; lesson < count; lesson++) {
+      final path = deal.lesson!;
+      final targets = deal.inspect(path)!.firstImpact;
+      for (final cancel in [true, false]) {
+        impacts.clear();
+        final offset = id == '011' ? Offset(.46 * pitch, 0) : Offset.zero;
+        Offset point(int cell) => center(cell) + offset;
+        final drag = await tester.startGesture(point(path.first));
+        if (id == '011') {
+          await drag.moveTo(point(path.first) + Offset(0, pitch));
+          await drag.moveTo(point(path.first));
+        }
+        for (var i = 1; i < path.length - 1; i++) {
+          final from = point(path[i - 1]), to = point(path[i]);
+          if (cancel) {
+            for (var sample = 1; sample < 12; sample++) {
+              await drag.moveTo(Offset.lerp(from, to, sample / 12)!);
+            }
+          }
+          await drag.moveTo(to);
+        }
         await tester.pump();
-        expect(lit, findsNothing);
+        expect(impacts, isEmpty);
+        await drag.moveTo(point(path.last), timeStamp: closedAt);
+        await tester.pump();
         expect(impacts, [light]);
-        await drag.moveTo(center(path.last), timeStamp: reclosedAt);
-        await tester.pump();
-        expect(lit, findsWidgets);
-        expect(impacts, [light, light]);
-        final hold = Duration(milliseconds: holdMilliseconds);
-        await tester.pump(hold);
-        expect(impacts, [light, light]);
-        await drag.up(timeStamp: reclosedAt + hold);
+        final lit = find.byWidgetPredicate(
+          (w) =>
+              w is Semantics &&
+              w.properties.selected == true &&
+              w.properties.value?.contains(s.previewFirstHit) == true,
+        );
+        expect(
+          lit.evaluate().map((e) {
+            final box = e.renderObject! as RenderBox;
+            final pos =
+                box.localToGlobal(box.size.center(Offset.zero)) - rect.topLeft;
+            return deal.size.cellAt(
+              (pos.dx / pitch).floor(),
+              (pos.dy / pitch).floor(),
+            )!;
+          }).toSet(),
+          targets,
+        );
+        await tester.pump(backedOutAt - closedAt);
+        expect(impacts, [light]);
+        if (cancel) {
+          await drag.cancel(timeStamp: backedOutAt);
+        } else {
+          final previous = path[path.length - 2];
+          final last = path.last;
+          final dx =
+              (deal.size.columnOf(previous) - deal.size.columnOf(last)).sign;
+          final dy = (deal.size.rowOf(previous) - deal.size.rowOf(last)).sign;
+          final behindEnd = point(last) + Offset(dx * pitch, dy * pitch);
+          await drag.moveTo(behindEnd, timeStamp: backedOutAt);
+          await tester.pump();
+          expect(lit, findsNothing);
+          expect(impacts, [light]);
+          await drag.moveTo(point(path.last), timeStamp: reclosedAt);
+          await tester.pump();
+          expect(lit, findsWidgets);
+          expect(impacts, [light, light]);
+          final hold = Duration(milliseconds: holdMilliseconds);
+          await tester.pump(hold);
+          expect(impacts, [light, light]);
+          await drag.up(timeStamp: reclosedAt + hold);
+        }
+        await tester.pumpAndSettle();
+        expect(impacts, [
+          light,
+          if (!cancel) light,
+          if (!cancel && holdMilliseconds == 150) medium,
+        ]);
       }
-      await tester.pumpAndSettle();
-      expect(impacts, [
-        light,
-        if (!cancel) light,
-        if (!cancel && holdMilliseconds == 150) medium,
-      ]);
+      expect(deal.play(path), isTrue);
+      expect(
+        find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+        findsOneWidget,
+      );
     }
   }
 }

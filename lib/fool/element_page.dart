@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart'
-    show PointerEvent, kLongPressTimeout, kTouchSlop;
+    show PointerEvent, kLongPressTimeout, kPrimaryButton, kTouchSlop;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -31,6 +31,7 @@ import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'shape_haptics.dart';
 import 'stroke.dart' show BoardSize;
+import 'stroke_input.dart';
 import 'tableau_art.dart';
 
 part 'arcana_wheel.dart';
@@ -489,7 +490,7 @@ class _ElementPageState extends State<ElementPage>
       _wheelAnchor = null;
       _wheelCell = null;
       path = [];
-      pointer = null;
+      _endPointer();
     });
     focus.requestFocus();
   }
@@ -510,18 +511,30 @@ class _ElementPageState extends State<ElementPage>
     }
   }
 
-  @override
-  void didChangeMetrics() {
+  void _endPointer() {
     _reserveHold?.cancel();
-    _closeWheel();
+    pointer = null;
+    previousSample = null;
+  }
+
+  void _cancelPointer() {
+    if (_wheelAnchor != null) {
+      _closeWheel();
+    } else if (pointer != null) {
+      _shapeHaptics.update(false);
+      setState(() {
+        _endPointer();
+        path = [];
+      });
+    }
   }
 
   @override
+  void didChangeMetrics() => _cancelPointer();
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) {
-      _reserveHold?.cancel();
-      _closeWheel();
-    }
+    if (state != AppLifecycleState.resumed) _cancelPointer();
   }
 
   void _place(int cell, [ElementTile? chosen]) {
@@ -586,6 +599,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     if (leaving || resolving) return;
+    _cancelPointer();
     leaving = true;
     final s = AppLocalizations.of(context)!;
     final go =
@@ -928,21 +942,17 @@ class _ElementPageState extends State<ElementPage>
     ],
   );
 
-  int? get previousCell => path.length > 1 ? path[path.length - 2] : null;
-
-  void visit(int cell, {bool adjacentOnly = false, Duration? sampledAt}) {
+  bool _visit(int cell, {Duration? sampledAt}) {
     if (path.isEmpty) {
       _shapeHaptics.update(false);
-      setState(() {
-        _feedbackCell = null;
-        path.add(cell);
-      });
-      return;
+      _feedbackCell = null;
+      path.add(cell);
+      return true;
     }
-    if (cell == previousCell) {
+    if (path.length > 1 && path[path.length - 2] == cell) {
       _shapeHaptics.update(false);
-      setState(() => path.removeLast());
-      return;
+      path.removeLast();
+      return true;
     }
     final size = deal.size;
     if (path.length > 1 && path.last == path.first ||
@@ -952,25 +962,25 @@ class _ElementPageState extends State<ElementPage>
               allowsDiamonds: deal.puzzle.allowsDiamonds,
             ) ==
             null) {
-      return;
+      return false;
     }
     final dx = size.columnOf(cell) - size.columnOf(path.last);
     final dy = size.rowOf(cell) - size.rowOf(path.last);
     final distance = math.max(dx.abs(), dy.abs());
-    if (adjacentOnly && distance > 1) return;
     final step = dy.sign * size.columns + dx.sign;
     final segment = [for (var n = 1; n <= distance; n++) path.last + n * step];
     ElementStroke? closed;
     for (final next in segment) {
       if (!path.contains(next)) continue;
-      if (next != cell || next != path.first) return;
+      if (next != cell || next != path.first) return false;
       closed = deal.inspect([...path, ...segment]);
-      if (closed == null) return;
+      if (closed == null) return false;
     }
-    setState(() => path.addAll(segment));
+    path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
       _shapeHaptics.update(true, at: sampledAt);
     }
+    return true;
   }
 
   void accessibleVisit(int i) {
@@ -986,12 +996,12 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
-      visit(i);
+      setState(() => _visit(i));
       commit();
     } else if (path.isNotEmpty && i == path.last) {
       commit();
     } else {
-      visit(i);
+      setState(() => _visit(i));
       if (path.length >= 5 && path.last == path.first) commit();
     }
   }
@@ -1802,24 +1812,22 @@ class _ElementPageState extends State<ElementPage>
     void sampleTo(PointerEvent event) {
       final end = event.localPosition;
       final start = previousSample!;
-      final delta = end - start;
       if (withinTapSlop) {
-        if (delta.distance <= math.min(kTouchSlop, pitch / 2)) return;
+        if ((end - start).distance <= math.min(kTouchSlop, pitch / 2)) return;
         withinTapSlop = false;
-      }
-      final steps = (delta.distance / (pitch * .25)).ceil();
-      for (var step = 1; step <= steps; step++) {
-        final at = start + delta * (step / steps);
-        final x = at.dx / pitch, y = at.dy / pitch;
-        final cell = size.cellAt(x.floor(), y.floor());
-        if (cell == null) continue;
-        if (cell == previousCell ||
-            (x - x.floor() - .5).abs() <= .38 &&
-                (y - y.floor() - .5).abs() <= .38) {
-          visit(cell, adjacentOnly: true, sampledAt: event.timeStamp);
-        }
+        _reserveHold?.cancel();
       }
       previousSample = end;
+      if (sweepStroke(
+        size,
+        path,
+        start / pitch,
+        end / pitch,
+        allowsDiamonds: deal.puzzle.allowsDiamonds,
+        visit: (cell) => _visit(cell, sampledAt: event.timeStamp),
+      )) {
+        setState(() {});
+      }
     }
 
     return Listener(
@@ -1829,9 +1837,12 @@ class _ElementPageState extends State<ElementPage>
         if (_wheelAnchor != null ||
             _placing != null ||
             deal.finished ||
+            leaving ||
             firing != null ||
             spreading != null ||
-            pointer != null) {
+            _cascadeChoiceCell != null ||
+            pointer != null ||
+            (e.buttons & kPrimaryButton) == 0) {
           return;
         }
         final at = e.localPosition;
@@ -1849,11 +1860,13 @@ class _ElementPageState extends State<ElementPage>
           settling = false;
         }
         focus.requestFocus();
-        pointer = e.pointer;
-        path = [];
-        previousSample = at;
-        withinTapSlop = true;
-        visit(cell);
+        setState(() {
+          pointer = e.pointer;
+          path = [];
+          previousSample = at;
+          withinTapSlop = true;
+          _visit(cell);
+        });
         _reserveHold?.cancel();
         if (hasReserve && deal.canPlaceArcana(cell)) {
           _reserveHold = Timer(kLongPressTimeout, () {
@@ -1869,37 +1882,22 @@ class _ElementPageState extends State<ElementPage>
           _wheelKey.currentState?.track(e.position);
         } else {
           sampleTo(e);
-          if (!withinTapSlop) _reserveHold?.cancel();
         }
       },
       onPointerCancel: (e) {
-        if (e.pointer == pointer) {
-          _reserveHold?.cancel();
-          if (_wheelAnchor != null) {
-            _closeWheel();
-            return;
-          }
-          _shapeHaptics.update(false);
-          setState(() {
-            pointer = null;
-            path = [];
-          });
-        }
+        if (e.pointer == pointer) _cancelPointer();
       },
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
-        _reserveHold?.cancel();
         if (_wheelAnchor != null) {
           _wheelKey.currentState?.release(e.position, dismissOnMiss: true);
           _closeWheel();
           return;
         }
         sampleTo(e);
+        _endPointer();
         if (!withinTapSlop && path.length == 1) {
-          setState(() {
-            pointer = null;
-            path = [];
-          });
+          setState(() => path = []);
           return;
         }
         commit(releasedAt: e.timeStamp);
