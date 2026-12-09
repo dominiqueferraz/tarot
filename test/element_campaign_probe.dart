@@ -18,7 +18,7 @@ typedef ElementRun = ({
 enum ElementPlayStyle { search, local, beginner }
 
 double elementWinTarget(PuzzleDefinition puzzle) {
-  if (int.parse(puzzle.id) <= 10) return 1;
+  if (int.parse(puzzle.id) <= 11) return 1;
   return switch (puzzle.difficulty) {
     PuzzleDifficulty.normal => .75,
     PuzzleDifficulty.hard => .50,

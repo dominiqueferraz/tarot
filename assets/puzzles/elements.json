@@ -326,10 +326,11 @@
         "G1": 2
       },
       "goals": {
-        "C": 61,
-        "W": 55
+        "C": 40,
+        "W": 35
       },
-      "seed": 97778,
+      "seed": 98527,
+      "diamondPractice": true,
       "maxRank": 3,
       "saltEvery": 0,
       "foolArrival": 0,
@@ -339,7 +340,7 @@
         "E2 G4 E6 C4 E2"
       ],
       "moves": 26,
-      "par": 23,
+      "par": 15,
       "difficulty": "normal"
     },
     {

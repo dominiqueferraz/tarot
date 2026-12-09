@@ -1030,7 +1030,7 @@ class ElementDeal {
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     moves++;
     if (!finished && lesson == null) {
-      if (moves % 3 != 0 &&
+      if ((moves % 3 != 0 || level.diamondPractice) &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         _guideRefill(incoming, stroke);
@@ -1327,7 +1327,17 @@ class ElementDeal {
   void _guideRefill(Set<int> incoming, ElementStroke previous) {
     ElementOutline? best;
     ElementTile? mark;
-    var bestScore = -100;
+    var bestScore = -100, bestPriority = 0;
+    final onlyDiamonds = moves % 3 == 0;
+    final scoringSuits = level.diamondPractice
+        ? level.goals.entries
+              .where(
+                (goal) =>
+                    goal.key.pip && (progress[goal.key] ?? 0) < goal.value,
+              )
+              .map((goal) => goal.key)
+              .toList()
+        : const <ElementTile>[];
     final previousCorners = switch (previous.kind) {
       ElementMove.rectangle => size.rectangleCorners(previous.path),
       ElementMove.diamond => size.diamondCorners(previous.path),
@@ -1335,7 +1345,8 @@ class ElementDeal {
     };
     for (final o in outlines) {
       final corners = o.path.take(4);
-      if (_blocked(o) ||
+      if (onlyDiamonds && !o.diamond ||
+          _blocked(o) ||
           !corners.any(incoming.contains) ||
           corners.any((i) => !board[i].pip)) {
         continue;
@@ -1345,7 +1356,10 @@ class ElementDeal {
           .map((i) => board[i])
           .toSet();
       if (fixed.length > 1) continue;
-      final suit = fixed.firstOrNull ?? board[o.path.first];
+      final suit =
+          fixed.firstOrNull ??
+          (o.diamond ? scoringSuits.firstOrNull : null) ??
+          board[o.path.first];
       final salt = o.inside.where((i) => board[i].grain).length;
       final repeated =
           level.saltEvery > 0 &&
@@ -1356,7 +1370,14 @@ class ElementDeal {
           salt * 8 -
           o.area.length ~/ 5 +
           ((_seed ^ o.path.first ^ o.path[2]) % 9);
-      if (score > bestScore) {
+      final priority = !level.diamondPractice || !o.diamond
+          ? 0
+          : scoringSuits.contains(suit)
+          ? 2
+          : 1;
+      if (priority > bestPriority ||
+          priority == bestPriority && score > bestScore) {
+        bestPriority = priority;
         bestScore = score;
         best = o;
         mark = suit;

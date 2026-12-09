@@ -34,7 +34,8 @@ void main() {
       final reference = runs['clear']!.split(';').length;
       expect(reference, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
-      final opening = int.parse(p.id) <= 10;
+      final target = elementWinTarget(p);
+      final opening = target == 1;
       if (opening) expect(p.difficulty, PuzzleDifficulty.normal);
       final (minMoves, maxMoves) = switch (p.difficulty) {
         PuzzleDifficulty.normal => (24, 36),
@@ -70,7 +71,7 @@ void main() {
           _ => 1,
         };
         expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');
-        if (!d.won) expect(d.remaining, 0);
+        if (!d.won || entry.key == 'lastMove') expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
         if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
         if (entry.key == 'withoutFool') expect(taps, 0);
@@ -105,7 +106,6 @@ void main() {
           );
         }
       }
-      final target = elementWinTarget(p);
       final local = <ElementRun>[];
       var verifiedStars = '', medianMoves = 0;
       String checkAttempts(ElementPlayStyle style) {
@@ -642,41 +642,72 @@ void main() {
       expect(shot.disappearing, contains(landing));
     }
   });
-  test('011 teaches two diamond sweeps before a diamond starts a cascade', () {
-    final deal = ElementDeal(catalog.puzzles[10]), at = deal.size.parseCell;
-    for (final (suit, span) in [(ElementTile.cup, 3), (ElementTile.wand, 5)]) {
-      final path = deal.lesson!, shape = deal.inspect(path)!;
-      expect(shape.kind, ElementMove.diamond);
-      expect(deal.board[path.first], suit);
-      expect(deal.size.rowOf(path[2]) - deal.size.rowOf(path.first) + 1, span);
-      expect(shape.resolutions.single.origin, isNull);
-      expect(shape.cells, {
-        for (var i = 0; i < deal.board.length; i++)
-          if (deal.board[i] == suit) i,
-      });
-      final tips = path.take(4).toList();
-      expect(shape.cells.any((i) => !deal.size.coversDiamond(tips, i)), isTrue);
+  test(
+    '011 teaches diamond sweeps and cascades, then deals practice diamonds',
+    () {
+      final deal = ElementDeal(catalog.puzzles[10]), at = deal.size.parseCell;
+      for (final (suit, span) in [
+        (ElementTile.cup, 3),
+        (ElementTile.wand, 5),
+      ]) {
+        final path = deal.lesson!, shape = deal.inspect(path)!;
+        expect(shape.kind, ElementMove.diamond);
+        expect(deal.board[path.first], suit);
+        expect(
+          deal.size.rowOf(path[2]) - deal.size.rowOf(path.first) + 1,
+          span,
+        );
+        expect(shape.resolutions.single.origin, isNull);
+        expect(shape.cells, {
+          for (var i = 0; i < deal.board.length; i++)
+            if (deal.board[i] == suit) i,
+        });
+        final tips = path.take(4).toList();
+        expect(
+          shape.cells.any((i) => !deal.size.coversDiamond(tips, i)),
+          isTrue,
+        );
+        expect(deal.play(path), isTrue);
+        expect(
+          deal.board,
+          containsAll([ElementTile.sword3, ElementTile.coin2]),
+        );
+        expect(deal.progress[suit], shape.cells.length);
+      }
+      final path = deal.lesson!, cascade = deal.inspect(path)!;
+      expect(cascade.kind, ElementMove.diamond);
+      expect(deal.board[path.first], ElementTile.sword);
+      expect(deal.board[at('F4')], ElementTile.sword3);
+      expect(deal.board[at('G3')], ElementTile.coin2);
+      final three = cascade.resolutions[1], two = cascade.resolutions[2];
+      expect(three.refillBefore!.armed, [at('F6')]);
+      expect(three.refillBefore!.board[at('G7')], ElementTile.coin2);
+      expect(three.origin, at('F6'));
+      expect(three.targets, contains(at('G7')));
+      expect(two.refillBefore!.armed, [at('G7')]);
+      expect(two.origin, at('G7'));
       expect(deal.play(path), isTrue);
-      expect(deal.board, containsAll([ElementTile.sword3, ElementTile.coin2]));
-      expect(deal.progress[suit], shape.cells.length);
-    }
-    final path = deal.lesson!, cascade = deal.inspect(path)!;
-    expect(cascade.kind, ElementMove.diamond);
-    expect(deal.board[path.first], ElementTile.sword);
-    expect(deal.board[at('F4')], ElementTile.sword3);
-    expect(deal.board[at('G3')], ElementTile.coin2);
-    final three = cascade.resolutions[1], two = cascade.resolutions[2];
-    expect(three.refillBefore!.armed, [at('F6')]);
-    expect(three.refillBefore!.board[at('G7')], ElementTile.coin2);
-    expect(three.origin, at('F6'));
-    expect(three.targets, contains(at('G7')));
-    expect(two.refillBefore!.armed, [at('G7')]);
-    expect(two.origin, at('G7'));
-    expect(deal.play(path), isTrue);
-    expect(deal.lesson, isNull);
-    expect(deal.moves, 3);
-    expect(cascade.resolutions, hasLength(3));
-  });
+      expect(deal.lesson, isNull);
+      expect(deal.moves, 3);
+      expect(cascade.resolutions, hasLength(3));
+      for (final (route, suit) in [
+        ('F1 G2 F3 E2 F1', ElementTile.cup),
+        ('B1 C2 B3 A2 B1', ElementTile.wand),
+        ('B1 C2 B3 A2 B1', ElementTile.cup),
+      ]) {
+        final practice = route.split(' ').map(at).toList();
+        expect(deal.inspect(practice)!.kind, ElementMove.diamond);
+        expect(deal.board[practice.first], suit);
+        expect(
+          practice
+              .take(4)
+              .any((tip) => (deal.fallRows[tip] ?? 0) > deal.size.rowOf(tip)),
+          isTrue,
+        );
+        expect(deal.play(practice), isTrue);
+      }
+    },
+  );
 
   test('a rectangle queues edge and interior cards ahead of a card hit by its first blast', () {
     final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;

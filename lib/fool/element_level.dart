@@ -165,6 +165,7 @@ class ElementLevel {
          ),
        ),
        archive = archiveLevel(data),
+       diamondPractice = data['diamondPractice'] as bool? ?? false,
        optionalGuide = data['optionalGuide'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        emperorArrival = data['emperorArrival'] as int? ?? 0,
@@ -236,7 +237,7 @@ class ElementLevel {
       if (tile.isIron) cell,
   });
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
-  final bool sulfurLines, archive, optionalGuide;
+  final bool sulfurLines, archive, diamondPractice, optionalGuide;
   final int priestessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
