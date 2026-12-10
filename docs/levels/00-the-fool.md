@@ -42,30 +42,30 @@ Each row follows two saved plays. The loss column names the counters still short
 
 | Level | Short at the limit | Lower-scoring move | Next scoring move in the recovery |
 |---|---|---|---|
-| 001 | Wands | Rectangle A2–C5 | Rectangle A2–F4 |
-| 002 | Swords | Coins trace D1–E1 | Rectangle A1–B5 |
-| 003 | Cups | Wands trace B5–B6 | Rectangle B1–D2 |
-| 004 | Wands | Coins trace C4–C5 | Square C1–F4 |
+| 001 | 10 Wands | Rectangle A2–C5 | Rectangle A2–F4 |
+| 002 | 2 Coins | Coins trace D1–E1 | Rectangle A1–B5 |
+| 003 | 14 Cups | Wands trace B5–B6 | Rectangle B1–D2 |
+| 004 | 8 Wands | Coins trace C4–C5 | Square C1–F4 |
 | 005 | 15 Coins | Rectangle F1–G5 | Rectangle A6–F7 |
-| 006 | Wands | Square E1–H4 | Wands trace F1–E3 |
-| 007 | Wands | Square B4–D6 | Rectangle D1–E5 |
-| 008 | Swords and Coins | Wands trace C4–C3 | Square B3–E6 |
-| 009 | Cups and Coins | Swords trace H8–G7 | Square C4–F7 |
-| 010 | Swords | 2 Wands into the blank at F7 | Square B4–F8 |
-| 011 | 1 Cup | Wands trace C5 → C4 → B4 | Cups diamond F1–F3 |
-| 012 | 9 Swords | B2 → B3 → C3 → C4 | Rectangle B1–C5 |
-| 013 | 3 Cups, 5 Swords | Rectangle C2–E3 | Diamond E1–E3 |
-| 014 | Wands | Rectangle A2–B4 | Rectangle A1–C2 |
-| 015 | 4 Coins | Swords trace A2–A1 | Rectangle C3–F4 |
-| 016 | 8 Salt | Rectangle E1–H3 | Rectangle E1–H6 |
-| 017 | 10 Salt | F2 → F3 | Rectangle A2–D5 |
+| 006 | 5 Wands | Square E1–H4 | Wands trace F1–E3 |
+| 007 | 6 Wands | Square B4–D6 | Rectangle D1–E5 |
+| 008 | 10 Swords, 3 Coins | Wands trace C4–C3 | Square B3–E6 |
+| 009 | 21 Cups, 7 Coins | Swords trace H8–G7 | Square C4–F7 |
+| 010 | 12 Swords | 2 Wands into the blank at F7 | Square B4–F8 |
+| 011 | 11 Cups, 4 Wands | Wands trace C5 → C4 → B4 | Cups diamond F1–F3 |
+| 012 | 5 Swords | B2 C2 C3 C4 | B4 |
+| 013 | 1 Cup, 8 Swords | C1 C2 C3 | E4 F4 F3 |
+| 014 | 2 Wands | D2 F2 F3 D3 D2 | B1 D1 D4 B4 B1 |
+| 015 | 2 Coins | Swords trace A2–A1 | Rectangle C3–F4 |
+| 016 | 15 Salt, 1 Two | Rectangle E1–H3 | Rectangle E1–H6 |
+| 017 | 6 Salt | F2 → F3 | Rectangle A2–D5 |
 | 018 | 2 Salt | H5 → H4 → H3 → G3 | Rectangle A2–G5 |
-| 019 | 4 Salt | F3 → F4 → F5 → G5 | Square C1–G5 |
-| 020 | 3 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
-| 021 | 8 Salt | F3 → H3 → H6 → F6 → F3 | F4 → G5 → F6 → E5 → F4 |
-| 022 | 19 Salt | E2 → E3 → E4 → E5 | E5 |
-| 023 | 5 Salt | A3 → B3 → C3 → C2 → C1 | C2 → C1 |
-| 024 | 2 Salt | C3 → C4 → B4 | C2 → G2 → G8 → C8 → C2 |
+| 019 | 3 Salt | F3 → F4 → F5 → G5 | Square C1–G5 |
+| 020 | 1 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
+| 021 | 4 Salt | F3 → H3 → H6 → F6 → F3 | F4 → G5 → F6 → E5 → F4 |
+| 022 | 3 Salt | E2 → E3 → E4 → E5 | E5 |
+| 023 | 6 Salt | A3 → B3 → C3 → C2 → C1 | C2 → C1 |
+| 024 | 14 Salt | C3 → C4 → B4 | C2 → G2 → G8 → C8 → C2 |
 
 The second Fool on 021 has winning shuffles at F3 on move 10 and G6 on move 13. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
 
@@ -73,9 +73,9 @@ The second Fool on 021 has winning shuffles at F3 on move 10 and G6 on move 13. 
 
 The blast-absorption revision cleared levels 001–120 by touch in Scenic on an iPhone 18 Pro simulator (iOS 27.0). The first firing replay on 005 checks that the hint leaves C4 visible and that a Sword pip occupies it after the refill. The cascade regression follows a blank that becomes a Two, falls, takes a second card’s hit and fires into another blank. [Tutorial replay](../../test/element_touch_replay.dart) · [Blast regression](../../test/element_card_blast_test.dart)
 
-The budgets account for blast absorption on ordinary blanks, numbered-card drops, opening cards, Salt traces and Salt shapes. In the blast-absorption revision, the separate verification runs cleared all 256 limited-scan attempts on each of the first ten boards and 263 of 512 attempts on Hard 024. The Cups quota on 005 includes the five Cups used in its guided fills. On 016, the required opening leaves at most 19 player-chosen moves, so every clear earns three stars. On 006 and 007, the three-star thresholds are one move lower after counting card fills. The touch replay checks optional shape-triggered card blasts on 012 and 018.
+The calibration samples vary both what a player notices and what they choose. On 012–015 the refill can complete a diamond of an unfinished suit on every third turn. The [campaign calibration](README.md#playable-campaign-calibration) measures how often one is available. The limited-scan player looks for a diamond on one turn in four. The checker also records wins achieved entirely with orthogonal strokes and card actions after the guide.
 
-On 011, three independent diamonds and a rectangle clear in seven moves total. The rectangle-only free play route clears in eight total, and the Wands trace recovery clears in ten. All three routes earn three stars. The losing route misses one Cup, and the last-move clear earns one star. Across 256 limited-scan simulations, 1,243 of 1,577 settled free-play boards had a diamond with a newly dealt tip, up from 708 of 5,162 on the previous deal. The Scenic touch replay for levels 001–050 passed on an iPhone 18 Pro simulator running iOS 27.0. [Saved routes](../../test/element_replays.dart)
+On 011, three independent diamonds and a rectangle clear in seven moves total. The rectangle-only free play route clears in eight total, and the Wands trace recovery clears in ten. All three routes earn three stars. The saved last-move clear earns one star. [Saved routes](../../test/element_replays.dart)
 
 The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. Onboarding runs through The Crossing. From 012, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 

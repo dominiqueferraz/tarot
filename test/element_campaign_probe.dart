@@ -13,6 +13,9 @@ typedef ElementRun = ({
   int traceGain,
   int outlineMoves,
   int outlineGain,
+  int freeBoards,
+  int targetDiamondBoards,
+  int freeDiamonds,
 });
 
 enum ElementPlayStyle { search, local, beginner }
@@ -37,6 +40,8 @@ ElementRun probeElementLevel(
   var recovered = false, renewals = 0;
   var missedVisibleGain = false;
   var traceMoves = 0, traceGain = 0, outlineMoves = 0, outlineGain = 0;
+  var freeBoards = 0, targetDiamondBoards = 0, freeDiamonds = 0;
+  final suitGoals = deal.level.goals.keys.where((t) => t.pip).toSet();
   while (!deal.finished) {
     final options = deal
         .options(traceDepth: seed % 5 == 0 ? 7 : 4)
@@ -54,13 +59,27 @@ ElementRun probeElementLevel(
         'No playable stroke for ${puzzle.id} after ${route.length} moves',
       );
     }
+    if (deal.lesson == null) {
+      freeBoards++;
+      if (puzzle.allowsDiamonds &&
+          suitGoals.isNotEmpty &&
+          options.any((move) {
+            if (move.kind != ElementMove.diamond) return false;
+            final suit = deal.board[move.path.first];
+            return suitGoals.contains(suit) &&
+                (deal.progress[suit] ?? 0) < deal.level.goals[suit]!;
+          })) {
+        targetDiamondBoards++;
+      }
+    }
     if (style != ElementPlayStyle.search && deal.lesson == null) {
+      final seesDiamonds = random.nextInt(4) == 0;
       final shapes =
           options
               .where(
                 (m) =>
                     m.kind == ElementMove.rectangle ||
-                    m.kind == ElementMove.diamond,
+                    seesDiamonds && m.kind == ElementMove.diamond,
               )
               .toList()
             ..shuffle(random);
@@ -87,6 +106,9 @@ ElementRun probeElementLevel(
               )
               .toList()
             ..shuffle(random);
+      if (!seesDiamonds && shapes.isEmpty && cards.isEmpty && traces.isEmpty) {
+        shapes.addAll(options.where((m) => m.kind == ElementMove.diamond));
+      }
       options
         ..clear()
         ..addAll(shapes.take(style == ElementPlayStyle.beginner ? 1 : 3))
@@ -142,13 +164,14 @@ ElementRun probeElementLevel(
         choice = i;
       }
     }
-    if (style == ElementPlayStyle.beginner &&
+    if (style != ElementPlayStyle.search &&
         deal.lesson == null &&
-        random.nextInt(4) == 0) {
+        random.nextInt(style == ElementPlayStyle.beginner ? 4 : 6) == 0) {
       choice = random.nextInt(options.length);
     }
     final move = options[choice];
     if (deal.lesson == null) {
+      if (move.kind == ElementMove.diamond) freeDiamonds++;
       if (move.kind == ElementMove.trace || move.kind == ElementMove.spark) {
         traceMoves++;
         traceGain += gains[choice];
@@ -176,6 +199,9 @@ ElementRun probeElementLevel(
     traceGain: traceGain,
     outlineMoves: outlineMoves,
     outlineGain: outlineGain,
+    targetDiamondBoards: targetDiamondBoards,
+    freeBoards: freeBoards,
+    freeDiamonds: freeDiamonds,
   );
 }
 

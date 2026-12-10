@@ -121,6 +121,7 @@ class ElementDeal {
   final Map<int, int> _wallStrength;
   int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
   int _seed;
+  int _scorelessMoves = 0;
   Set<int> _lastCorners = const {};
   late final _columnArrivals = List.filled(size.columns, 0);
   BoardSize get size => level.size;
@@ -1027,13 +1028,37 @@ class ElementDeal {
     if (finished) return false;
     final stroke = inspect(path);
     if (stroke == null || !followsLesson(stroke)) return false;
+    final trackRecovery =
+        puzzle.difficulty == PuzzleDifficulty.normal && lesson == null;
+    final hasSuitGoals = level.goals.keys.any((tile) => tile.pip);
+    final before = trackRecovery ? _remainingGoals : 0;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
+    _scorelessMoves = trackRecovery && _remainingGoals == before
+        ? _scorelessMoves + 1
+        : 0;
     moves++;
+    final helpRefill =
+        _scorelessMoves >= 2 ||
+        _scorelessMoves == 1 &&
+            moves % 3 == 2 &&
+            !level.diamondPractice &&
+            hasSuitGoals;
     if (!finished && lesson == null) {
-      if ((moves % 3 != 0 || level.diamondPractice) &&
+      final practiceDiamonds =
+          level.diamondPractice ||
+          trackRecovery &&
+              puzzle.allowsDiamonds &&
+              moves % 3 == 0 &&
+              hasSuitGoals;
+      if ((moves % 3 != 0 || practiceDiamonds || helpRefill) &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
-        _guideRefill(incoming, stroke);
+        _guideRefill(
+          incoming,
+          stroke,
+          helpRefill: helpRefill,
+          practiceDiamonds: practiceDiamonds,
+        );
       }
       if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
         final corners = size.rectangleCorners(stroke.path)!;
@@ -1324,12 +1349,22 @@ class ElementDeal {
     return incoming;
   }
 
-  void _guideRefill(Set<int> incoming, ElementStroke previous) {
+  int get _remainingGoals => level.goals.entries.fold(
+    0,
+    (sum, goal) => sum + math.max(0, goal.value - (progress[goal.key] ?? 0)),
+  );
+
+  void _guideRefill(
+    Set<int> incoming,
+    ElementStroke previous, {
+    required bool helpRefill,
+    required bool practiceDiamonds,
+  }) {
     ElementOutline? best;
     ElementTile? mark;
     var bestScore = -100, bestPriority = 0;
-    final onlyDiamonds = moves % 3 == 0;
-    final scoringSuits = level.diamondPractice
+    final onlyDiamonds = moves % 3 == 0 && !helpRefill;
+    final scoringSuits = practiceDiamonds || helpRefill
         ? level.goals.entries
               .where(
                 (goal) =>
@@ -1358,7 +1393,7 @@ class ElementDeal {
       if (fixed.length > 1) continue;
       final suit =
           fixed.firstOrNull ??
-          (o.diamond ? scoringSuits.firstOrNull : null) ??
+          (o.diamond || helpRefill ? scoringSuits.firstOrNull : null) ??
           board[o.path.first];
       final salt = o.inside.where((i) => board[i].grain).length;
       final repeated =
@@ -1370,17 +1405,46 @@ class ElementDeal {
           salt * 8 -
           o.area.length ~/ 5 +
           ((_seed ^ o.path.first ^ o.path[2]) % 9);
-      final priority = !level.diamondPractice || !o.diamond
-          ? 0
-          : scoringSuits.contains(suit)
-          ? 2
-          : 1;
+      var priority = 0;
+      if (helpRefill) {
+        final advancesGoal =
+            scoringSuits.contains(suit) ||
+            o.inside.any((cell) {
+              final key = board[cell].goalKey;
+              return (progress[key] ?? 0) < (level.goals[key] ?? 0);
+            });
+        if (advancesGoal) priority += 2;
+        final preferDiamond = moves % 3 == 0;
+        if (puzzle.allowsDiamonds && o.diamond == preferDiamond) priority++;
+      } else if (practiceDiamonds && o.diamond) {
+        priority = scoringSuits.contains(suit) ? 2 : 1;
+      }
       if (priority > bestPriority ||
           priority == bestPriority && score > bestScore) {
         bestPriority = priority;
         bestScore = score;
         best = o;
         mark = suit;
+      }
+    }
+    if (helpRefill && scoringSuits.isNotEmpty && bestPriority < 2) {
+      for (final cell in incoming) {
+        if (!board[cell].pip) continue;
+        for (final neighbour in size.neighbours(cell)) {
+          if (scoringSuits.contains(board[neighbour])) {
+            board[cell] = board[neighbour];
+            return;
+          }
+        }
+      }
+      for (final cell in incoming) {
+        if (!board[cell].pip) continue;
+        for (final neighbour in size.neighbours(cell)) {
+          if (incoming.contains(neighbour) && board[neighbour].pip) {
+            board[cell] = board[neighbour] = scoringSuits.first;
+            return;
+          }
+        }
       }
     }
     if (best != null) {

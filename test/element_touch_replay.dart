@@ -973,13 +973,19 @@ Future<void> replayElementChapter(
               const FakeAccessibilityFeatures(disableAnimations: true);
         } else if (animateSalt) {
           await tester.pump();
-          await tester.pump(
-            GameMotion.durationOf(
-              motionContext,
-              const Duration(milliseconds: 180),
-            ),
+          final grains = stroke.cells.where((cell) => deal.board[cell].grain);
+          await _pumpToAnimationFrame(
+            tester,
+            () => grains.every((cell) {
+              final label = puzzle.size.cellLabel(cell);
+              final layer = find.byKey(Key('evaporate-$label'));
+              if (layer.evaluate().length != 1) return false;
+              final opacity = tester.widget<FadeTransition>(layer).opacity.value;
+              return opacity > 0 && opacity < 1;
+            }),
+            'Salt dissolving on ${puzzle.id}, move ${deal.moves + 1}',
           );
-          for (final cell in stroke.cells.where((i) => deal.board[i].grain)) {
+          for (final cell in grains) {
             final label = puzzle.size.cellLabel(cell);
             expect(find.byKey(Key('salt-vapour-$label')), findsOneWidget);
             final fades = find.descendant(

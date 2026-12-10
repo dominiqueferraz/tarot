@@ -286,7 +286,7 @@
   "elementLargeDiamondHint": "Cierra el rombo grande de Bastos para eliminar todos los Bastos.",
   "elementDiamondCascadeHint": "Cierra el rombo de Espadas. El Tres de dentro activa el Dos.",
   "elementSquare": "Cierra un cuadrado con cuatro esquinas del mismo palo.",
-  "elementRectangleRule": "Cierra un cuadrado o rectángulo con cuatro esquinas del mismo palo. Retira los símbolos del interior y del borde.",
+  "elementRectangleRule": "Cierra un cuadrado o rectángulo con cuatro esquinas del mismo palo. Retira los símbolos del interior y del borde. En los niveles de dificultad Normal, si varias jugadas no te acercan a los objetivos, busca una nueva combinación entre los símbolos que caen.",
   "elementWaterRule": "Dibuja el contorno en tierra firme. Puede rodear agua.",
   "elementLargeRectangle": "Cierra el rectángulo grande por las cuatro Espadas.",
   "elementStrokeDirection": "Si empiezas en horizontal o vertical, sigue por filas y columnas. Si empiezas en diagonal, sigue en diagonal.",

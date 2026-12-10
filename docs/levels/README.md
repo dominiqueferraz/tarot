@@ -14,6 +14,23 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
 
+## Playable campaign calibration
+
+The same simulated players tried the previous and revised deals with decision seeds starting at 30000, held apart from the calibration and verification cohorts. The onboarding sample uses beginners. Later rows use limited-scan players who look for diamonds on one in four free turns and sometimes choose a weaker move. Each attempt starts with an empty reserve. [Player profiles and acceptance bands](../product-requirements.md#level-validation)
+
+| Difficulty | Levels | Attempts per revision | Previous clears | Revised clears |
+|---|---:|---:|---:|---:|
+| Onboarding 001–011 | 11 | 2,816 | 2,816 (100.0%) | 2,816 (100.0%) |
+| Normal from 012 | 76 | 38,912 | 22,087 (56.8%) | 28,993 (74.5%) |
+| Hard | 26 | 13,312 | 4,777 (35.9%) | 6,684 (50.2%) |
+| Extra Hard | 7 | 3,584 | 519 (14.5%) | 874 (24.4%) |
+
+All 120 boards met their individual targets in both standard cohorts. In the additional sample above, 115 stayed inside their bands. Four Normal boards fell below the 70% lower bound. They were 029 (69.3%), 060 (68.9%), 094 (68.6%) and 111 (69.3%). Level 101 reached 80.1%. These five are the first candidates for unaided playtests.
+
+On 012–015, the share of free turns offering a diamond of an unfinished suit rose from 7.0% to 16.7%. Across later Normal levels, players who passed up visible goal progress at least once cleared 55.3% of the previous deals and 73.5% of the revised deals. Every Normal board also cleared without a free-play diamond. The per-board calibration report records misses, diamond availability, moves and stars. Unaided human first attempts remain unmeasured. [Campaign checks](../../test/element_campaign_test.dart)
+
+The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simulator running iOS 27.0. They exercised level previews, board gestures, progress and the return to the path. The host suite also exercised the campaign at Android phone dimensions.
+
 ## Entry
 
 | Field | Question |

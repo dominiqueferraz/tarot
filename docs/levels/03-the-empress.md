@@ -42,31 +42,31 @@ The optional lessons at 076, 091 and 096 accept either opening choice. The nurse
 
 | Level | Clear / alternate / recovery / last move | Recovery miss → stronger available stroke | Goals still owed on loss | Scoring stroke in recovery |
 |---|---:|---|---|---|
-| 076 | 8 / 12 / 15 / 28 | `B4 C4 D4` → `B3 B4 C4` | 4 Salt | E4 (Three, Copper) |
-| 077 | 9 / 9 / 11 / 30 | `D2 E2` → `D2 E2 E3` | 2 Salt | A2 E2 E4 A4 A2 (Sulfur) |
-| 078 | 12 / 16 / 17 / 29 | `D4` → `C4 C5 D5` | 8 Salt | D5 C5 (Sulfur, Salt) |
-| 079 | 12 / 13 / 18 / 32 | `E1 F2 E3 D2 E1` → `C1 C2` | 7 Salt | E1 H4 E7 B4 E1 (Salt, Sulfur) |
-| 080 | 13 / 15 / 22 / 31 | `B2 C2` → `B2 C2 C3` | 1 Salt | E4 (Two, Sulfur) |
-| 081 | 13 / 14 / 15 / 24 | `B2 C2` → `B1 B2 C2` | 4 Salt | B2 B1 C1 (Salt) |
-| 082 | 12 / 12 / 18 / 29 | `G3 G2 F2` → `E1` | 1 Copper | E1 (Sulfur) |
-| 083 | 7 / 7 / 9 / 14 | `B2 C2 C3` → `B2 C2 C3 B3` | 5 Salt, 3 Sulfur | B2 C3 B4 A3 B2 (Sulfur) |
-| 084 | 8 / 9 / 10 / 16 | `G6 F6 E6` → `B2 C2` | 2 Salt | B6 G6 G8 B8 B6 (Four) |
-| 085 | 12 / 13 / 16 / 31 | `B2 D2 D4 B4 B2` → `C4 C5 D5` | 7 Salt | C4 C5 D5 E5 (Salt, Sulfur) |
-| 086 | 11 / 12 / 13 / 26 | `D4 F4 F7 D7 D4` → `C1 C2` | 3 Salt, 2 Copper | D1 (Sulfur, Salt) |
-| 087 | 10 / 11 / 13 / 18 | `A1 D1 D3 A3 A1` → `B2 C2 C3` | 4 Salt, 2 Sulfur | A4 B4 C4 D4 (Sulfur, Three) |
-| 088 | 4 / 5 / 6 / 9 | `C5 B5 B6 C6 D6 D5 E5` → `B6 B5 C5 C6 D6 D5 E5` | 4 Salt | F1 F2 (Salt, Sulfur, Mercury, Copper, Two) |
-| 089 | 14 / 16 / 21 / 32 | `B4` → `D4 E4 E5` | 1 Salt | B2 B1 (Salt, Sulfur) |
-| 090 | 12 / 15 / 15 / 30 | `F4 E4 E3 E2` → `D3` | 1 Salt | B3 E3 E4 B4 B3 (Sulfur, Copper, Five) |
+| 076 | 8 / 12 / 15 / 31 | `B4 C4 D4` → `B3 B4 C4` | 1 Copper | E4 (Three, Copper) |
+| 077 | 7 / 9 / 11 / 33 | `D2 E2` → `D2 E2 E3` | 1 Salt | A2 E2 E4 A4 A2 (Sulfur) |
+| 078 | 12 / 16 / 17 / 33 | `D4` → `C4 C5 D5` | 1 Sulfur | D5 C5 (Sulfur, Salt) |
+| 079 | 12 / 13 / 18 / 35 | `E1 F2 E3 D2 E1` → `C1 C2` | 5 Salt | E1 H4 E7 B4 E1 (Salt, Sulfur) |
+| 080 | 13 / 15 / 22 / 36 | `D1 E1 E5 D5 D1` → `F2 F3` | 6 Salt | B1 E1 E4 B4 B1 (Sulfur, Two) |
+| 081 | 13 / 14 / 15 / 27 | `B2 C2` → `B1 B2 C2` | 17 Salt | B2 B1 C1 (Salt) |
+| 082 | 12 / 12 / 18 / 32 | `G3 G2 F2` → `E1` | 1 Copper | E1 (Sulfur) |
+| 083 | 6 / 7 / 9 / 15 | `B2 C2 C3` → `B2 C2 C3 B3` | 5 Salt | B2 C3 B4 A3 B2 (Sulfur) |
+| 084 | 8 / 9 / 10 / 18 | `G6 F6 E6` → `B2 C2` | 1 Salt | B6 G6 G8 B8 B6 (Four) |
+| 085 | 12 / 13 / 16 / 35 | `B2 D2 D4 B4 B2` → `C4 C5 D5` | 7 Salt | C4 C5 D5 E5 (Salt, Sulfur) |
+| 086 | 11 / 12 / 13 / 28 | `D4 F4 F7 D7 D4` → `C1 C2` | 2 Salt | D1 (Sulfur, Salt) |
+| 087 | 10 / 11 / 13 / 20 | `A1 D1 D3 A3 A1` → `B2 C2 C3` | 1 Salt, 2 Sulfur | A4 B4 C4 D4 (Sulfur, Three) |
+| 088 | 4 / 5 / 6 / 10 | `C5 B5 B6 C6 D6 D5 E5` → `B6 B5 C5 C6 D6 D5 E5` | 3 Salt | F1 F2 (Salt, Sulfur, Mercury, Copper, Two) |
+| 089 | 15 / 15 / 21 / 35 | `B2` → `B1 C1` | 9 Salt | G2 H2 (Sulfur) |
+| 090 | 12 / 15 / 15 / 33 | `F4 E4 E3 E2` → `D3` | 1 Salt | B3 E3 E4 B4 B3 (Sulfur, Copper, Five) |
 | 091 | 9 / 24 / 11 / 36 | `F5` → `B2 C2` | 1 stone | B4 E4 E6 B6 B4 (Three, Sulfur) |
-| 092 | 8 / 12 / 14 / 26 | `C3 F3 F6 C6 C3` → `C2 D2 D3` | 7 Salt | F5 F4 (Salt, Sulfur) |
-| 093 | 9 / 12 / 12 / 31 | `C3 B3` → `B6` | 1 Copper | B6 (Four, Sulfur) |
-| 094 | 14 / 16 / 16 / 30 | `C1 D1 D2` → `B3 C3` | 12 Salt | E4 (Sulfur, Salt, Six) |
-| 095 | 12 / 15 / 15 / 24 | `D5` → `B2 E2 E5 B5 B2` | 3 Salt, 2 Sulfur | E5 (Sulfur) |
-| 096 | 11 / 11 / 15 / 20 | `D4` → `A3 B3 C3 C4` | 6 Salt, 6 Sulfur | A5 G5 G6 A6 A5 (Sulfur) |
-| 097 | 6 / 9 / 8 / 15 | `E3` → `C2 D2 D3 C3` | 1 Salt | F3 (Salt, Sulfur) |
-| 098 | 12 / 14 / 15 / 29 | `D4` → `C6` | 1 Salt | D6 (Salt, Four, stone) |
-| 099 | 9 / 11 / 11 / 19 | `C5 B5 B4` → `C1 C2 C3` | 1 Salt | B1 C1 C2 B2 B1 (Salt) |
-| 100 | 7 / 9 / 10 / 18 | `C3 B3 B4 C4` → `C2 D2` | 4 Salt, 1 Sulfur | C4 (Salt, Four) |
+| 092 | 8 / 12 / 14 / 28 | `C3 F3 F6 C6 C3` → `C2 D2 D3` | 8 Salt | F5 F4 (Salt, Sulfur) |
+| 093 | 9 / 12 / 12 / 35 | `C3 B3` → `B6` | 1 Copper | B6 (Four, Sulfur) |
+| 094 | 14 / 16 / 16 / 33 | `C1 D1 D2` → `B3 C3` | 13 Salt | E4 (Sulfur, Salt, Six) |
+| 095 | 10 / 15 / 15 / 27 | `D5` → `B2 E2 E5 B5 B2` | 1 Salt, 1 Sulfur | E5 (Sulfur) |
+| 096 | 11 / 11 / 15 / 22 | `D4` → `A3 B3 C3 C4` | 3 Salt | A5 G5 G6 A6 A5 (Sulfur) |
+| 097 | 6 / 8 / 7 / 15 | `C2 C3 D3` → `D2 D3 C3 C2` | 8 Salt, 1 Copper | D1 E1 E5 D5 D1 (Salt, Sulfur, Copper, Five) |
+| 098 | 12 / 14 / 15 / 32 | `D4` → `C6` | 4 Salt | D6 (Salt, Four, stone) |
+| 099 | 8 / 11 / 11 / 21 | `C5 B5 B4` → `C1 C2 C3` | 2 Salt, 4 Sulfur | B1 C1 C2 B2 B1 (Salt) |
+| 100 | 7 / 9 / 10 / 21 | `C3 B3 B4 C4` → `C2 D2` | 5 Salt, 1 Copper | C4 (Salt, Four) |
 
 ## First-attempt simulation
 
@@ -74,33 +74,33 @@ Two independent limited-scan cohorts use seeds 0–511 and 10000–10511. The fi
 
 | Level | Tier | Par | First 512 clears | Second 512 clears | Full-board clears / 128 |
 |---|---|---:|---:|---:|---:|
-| 076 | Normal | 22 | 408 | 400 | 110 |
-| 077 | Normal | 23 | 387 | 390 | 104 |
-| 078 | Normal | 25 | 386 | 388 | 102 |
-| 079 | Normal | 26 | 388 | 399 | 108 |
-| 080 | Normal | 26 | 394 | 370 | 98 |
-| 081 | Normal | 21 | 391 | 395 | 98 |
-| 082 | Normal | 24 | 390 | 406 | 102 |
-| 083 | Super Hard | 12 | 136 | 151 | 99 |
-| 084 | Hard | 13 | 265 | 270 | 84 |
-| 085 | Normal | 26 | 384 | 380 | 108 |
-| 086 | Normal | 22 | 386 | 380 | 102 |
-| 087 | Hard | 16 | 259 | 270 | 71 |
-| 088 | Super Hard | 7 | 143 | 146 | 73 |
-| 089 | Normal | 28 | 378 | 368 | 95 |
-| 090 | Normal | 26 | 389 | 369 | 107 |
-| 091 | Normal | 24 | 368 | 386 | 101 |
-| 092 | Normal | 23 | 381 | 383 | 103 |
-| 093 | Normal | 24 | 402 | 401 | 109 |
-| 094 | Normal | 26 | 374 | 393 | 89 |
-| 095 | Normal | 21 | 399 | 393 | 110 |
-| 096 | Hard | 18 | 269 | 277 | 102 |
-| 097 | Extra Hard | 12 | 125 | 119 | 36 |
-| 098 | Normal | 25 | 401 | 381 | 108 |
-| 099 | Hard | 16 | 264 | 247 | 73 |
-| 100 | Hard | 16 | 243 | 250 | 61 |
+| 076 | Normal | 24 | 388 | 395 | 110 |
+| 077 | Normal | 27 | 394 | 362 | 106 |
+| 078 | Normal | 29 | 377 | 380 | 107 |
+| 079 | Normal | 30 | 388 | 374 | 109 |
+| 080 | Normal | 31 | 380 | 401 | 107 |
+| 081 | Normal | 24 | 381 | 385 | 103 |
+| 082 | Normal | 27 | 375 | 364 | 109 |
+| 083 | Super Hard | 13 | 144 | 131 | 110 |
+| 084 | Hard | 15 | 245 | 258 | 103 |
+| 085 | Normal | 29 | 375 | 374 | 110 |
+| 086 | Normal | 24 | 374 | 377 | 107 |
+| 087 | Hard | 18 | 273 | 274 | 84 |
+| 088 | Super Hard | 8 | 118 | 135 | 87 |
+| 089 | Normal | 31 | 378 | 394 | 109 |
+| 090 | Normal | 29 | 394 | 398 | 108 |
+| 091 | Normal | 26 | 394 | 392 | 107 |
+| 092 | Normal | 24 | 378 | 378 | 106 |
+| 093 | Normal | 27 | 387 | 392 | 110 |
+| 094 | Normal | 29 | 372 | 364 | 102 |
+| 095 | Normal | 23 | 380 | 378 | 110 |
+| 096 | Hard | 19 | 256 | 264 | 108 |
+| 097 | Extra Hard | 12 | 113 | 128 | 32 |
+| 098 | Normal | 28 | 377 | 359 | 109 |
+| 099 | Hard | 18 | 275 | 267 | 89 |
+| 100 | Hard | 18 | 278 | 264 | 92 |
 
-On 097, a separate full-board player always takes the greatest immediate goal progress. It clears 34 of 128 attempts with shuffled ties and loses with ties taken in engine order.
+On 097, a separate full-board player always takes the greatest immediate goal progress. It clears 18 of 128 attempts with shuffled ties and loses with ties taken in engine order.
 
 ## Dealt trumps
 
@@ -111,12 +111,12 @@ Each pair below starts with a fresh deal. The first route spends an available tr
 | 079 | Fool | 12 / 13 | C2 on move 4 |
 | 084 | Popess | 8 / 10 | C3 on move 2 |
 | 087 | Magician | 12 / 10 | A6 on move 7 |
-| 089 | Fool | 15 / 14 | B2 on move 3 |
+| 089 | Fool | 18 / 16 | B2 on move 3 |
 | 091 | Empress | 12 / 9 | D6 on move 10 |
 | 092 | Empress | 14 / 8 | E6 on move 13 |
 | 093 | Empress | 13 / 9 | B4 on move 6 |
 | 094 | Empress | 18 / 14 | A3 on move 9 |
-| 097 | Magician | 7 / 6 | E6 on move 6 |
+| 097 | Magician | 10 / 10 | E6 on move 4 |
 | 098 | Popess | 13 / 19 | C4 on move 12 |
 | 099 | Empress | 9 / 9 | C5 on move 4 |
 | 100 | Empress | 11 / 7 | D4 on move 1 |
@@ -127,7 +127,7 @@ Each pair below starts with a fresh deal. The first route spends an available tr
 |---|---|---:|
 | 076 | Gather the metal pair at C5–D5. | 12 |
 | 076 | Sort the Cups, then outline the Coin rectangle with its newly matured corner. | 13 |
-| 091 | Fire the original Five immediately. | 13 |
+| 091 | Fire the original Five immediately. | 17 |
 | 091 | Grow at D4, then send the Six at E4 to the distant Three. | 11 |
 | 091 | Harvest first, then use the Empress after she falls to D5. | 25 |
 | 096 | Clamp the Four, clear underneath it, then tap the same cell to break the stone. | 14 |

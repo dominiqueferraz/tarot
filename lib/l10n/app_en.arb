@@ -294,7 +294,7 @@
   "elementLargeDiamondHint": "Close the larger Wands diamond to clear every Wand.",
   "elementDiamondCascadeHint": "Close the Swords diamond. The Three inside sets off the Two.",
   "elementSquare": "Close a square with four corners of one suit.",
-  "elementRectangleRule": "Close a square or rectangle with four corners of one suit. It clears pips inside and along its edges.",
+  "elementRectangleRule": "Close a square or rectangle with four corners of one suit. It clears pips inside and along its edges. On Normal deals, if several moves miss your goals, look for a new match among the falling pips.",
   "elementWaterRule": "Keep the outline on dry ground. It can enclose water.",
   "elementLargeRectangle": "Close the large rectangle through the four Swords.",
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",

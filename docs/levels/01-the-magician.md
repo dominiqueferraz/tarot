@@ -47,40 +47,40 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 
 | Level | Clear / alternate / recovery, moves | Win on final move | Loss still needs | Limited-scan wins, calibration / verification |
 |---|---:|---:|---|---:|
-| 025 | 15 / 15 / 15 | 25 | 1 Salt, 3 Sulfur | 372 / 400 |
-| 026 | 9 / 15 / 10 | 27 | 5 Sulfur | 388 / 384 |
-| 027 | 12 / 12 / 14 | 25 | 1 Salt | 399 / 395 |
-| 028 | 14 / 14 / 14 | 32 | 15 Sulfur | 384 / 400 |
-| 029 | 19 / 20 / 21 | 35 | 9 Salt, 3 Sulfur | 397 / 406 |
-| 030 | 13 / 13 / 15 | 28 | 8 Salt | 381 / 398 |
-| 031 | 12 / 12 / 12 | 25 | 1 Four | 375 / 376 |
-| 032 | 11 / 12 / 12 | 24 | 3 Salt | 377 / 400 |
-| 033 | 12 / 13 / 13 | 33 | 1 Two | 367 / 361 |
-| 034 | 12 / 15 / 17 | 31 | 1 stone | 390 / 368 |
-| 035 | 8 / 9 / 10 | 18 | 5 Salt, 1 Sulfur | 244 / 243 |
-| 036 | 15 / 17 / 17 | 35 | 6 Salt, 2 Sulfur | 383 / 402 |
-| 037 | 12 / 13 / 14 | 27 | 4 Sulfur | 384 / 367 |
-| 038 | 10 / 13 / 13 | 28 | 3 Salt, 1 stone | 409 / 377 |
-| 039 | 18 / 18 / 19 | 31 | 7 Salt | 382 / 399 |
-| 040 | 12 / 12 / 12 | 27 | 1 stone | 392 / 390 |
-| 041 | 12 / 13 / 16 | 28 | 4 Salt | 389 / 375 |
-| 042 | 11 / 14 / 13 | 26 | 7 Salt | 391 / 398 |
-| 043 | 11 / 14 / 13 | 25 | 3 Salt, 8 Sulfur | 380 / 381 |
-| 044 | 8 / 9 / 13 | 27 | 1 Three | 401 / 397 |
-| 045 | 10 / 10 / 12 | 20 | 6 Salt, 7 Sulfur | 250 / 244 |
-| 046 | 13 / 15 / 15 | 26 | 6 Salt | 370 / 383 |
-| 047 | 12 / 14 / 15 | 25 | 3 Salt | 405 / 400 |
-| 048 | 11 / 11 / 12 | 26 | 11 Salt | 376 / 375 |
-| 049 | 7 / 7 / 9 | 12 | 1 stone | 122 / 116 |
-| 050 | 9 / 10 / 11 | 19 | 1 Salt | 240 / 234 |
+| 025 | 15 / 15 / 15 | 28 | 1 Sulfur | 377 / 372 |
+| 026 | 9 / 15 / 10 | 32 | 11 Sulfur | 376 / 391 |
+| 027 | 12 / 12 / 14 | 27 | 14 Salt, 8 Sulfur | 382 / 360 |
+| 028 | 12 / 14 / 14 | 36 | 10 Sulfur | 386 / 409 |
+| 029 | 16 / 20 / 21 | 33 | 4 Salt | 364 / 396 |
+| 030 | 13 / 13 / 15 | 31 | 7 Salt, 1 Sulfur | 400 / 381 |
+| 031 | 12 / 12 / 12 | 28 | 1 Four | 386 / 391 |
+| 032 | 11 / 12 / 12 | 27 | 1 Salt | 391 / 393 |
+| 033 | 11 / 13 / 13 | 36 | 11 Salt | 379 / 392 |
+| 034 | 12 / 15 / 17 | 33 | 4 Salt | 377 / 380 |
+| 035 | 8 / 9 / 10 | 21 | 1 stone | 254 / 258 |
+| 036 | 15 / 16 / 15 | 34 | 3 Salt | 389 / 376 |
+| 037 | 12 / 13 / 14 | 31 | 3 Sulfur | 389 / 382 |
+| 038 | 12 / 13 / 13 | 36 | 2 Salt | 394 / 400 |
+| 039 | 16 / 18 / 19 | 35 | 3 Salt | 407 / 377 |
+| 040 | 12 / 12 / 12 | 29 | 2 Salt | 377 / 390 |
+| 041 | 12 / 13 / 16 | 31 | 1 Three | 390 / 380 |
+| 042 | 11 / 14 / 13 | 30 | 5 Salt, 1 stone | 389 / 390 |
+| 043 | 11 / 14 / 13 | 28 | 4 Salt | 390 / 385 |
+| 044 | 8 / 9 / 13 | 30 | 5 Salt, 1 stone | 385 / 389 |
+| 045 | 10 / 10 / 12 | 24 | 2 Salt, 8 Sulfur | 266 / 265 |
+| 046 | 13 / 15 / 15 | 28 | 3 Salt | 376 / 378 |
+| 047 | 12 / 14 / 15 | 27 | 3 Salt | 404 / 396 |
+| 048 | 11 / 11 / 12 | 30 | 2 Salt | 389 / 394 |
+| 049 | 7 / 7 / 9 | 14 | 1 stone | 142 / 124 |
+| 050 | 9 / 10 / 11 | 22 | 20 Salt, 5 Sulfur, 1 stone | 254 / 253 |
 
-On 025, the final-move replay spends four turns on the Sulfur lesson and 21 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 25 on player choices, earning two stars. Both replays displayed and saved those ratings in Scenic and Minimal on an iPhone 18 Pro simulator (iOS 27.0).
+On 025, the final-move replay spends four turns on the Sulfur lesson and 24 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 27 on player choices, earning two stars. The touch replay checks the ratings on the result screen and after returning to the path.
 
-In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move twelve. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
+In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move fourteen. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 
-Saved routes clear with the Fool spent or saved in 34 or 28 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
+Saved routes clear with the Fool spent or saved in 28 or 20 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
 ### App verification
 

@@ -20,8 +20,8 @@ void main() {
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
   final summary = <String>[
-    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3)',
-    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
+    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3) | Free turns offering an unfinished suit diamond | Clears without a free-play diamond | Clears after passing up visible progress',
+    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
   ];
   tearDownAll(() {
     final file = File('build/element-difficulty.md');
@@ -201,8 +201,22 @@ void main() {
       final goals = p.elements!.goals.entries
           .map((e) => '${e.value} ${e.key.name}')
           .join(' + ');
+      var targetDiamonds = '—';
+      if (p.allowsDiamonds && p.elements!.goals.keys.any((t) => t.pip)) {
+        final offered = local.fold(0, (n, run) => n + run.targetDiamondBoards);
+        final turns = local.fold(0, (n, run) => n + run.freeBoards);
+        expect(offered / turns, greaterThanOrEqualTo(.10), reason: p.id);
+        targetDiamonds = '$offered/$turns';
+      }
+      final withoutDiamonds = local
+          .where((r) => r.freeDiamonds == 0 && r.won)
+          .length;
+      if (p.difficulty == PuzzleDifficulty.normal) {
+        expect(withoutDiamonds, greaterThan(0), reason: p.id);
+      }
+      final missed = local.where((r) => r.recovered);
       summary.add(
-        "${p.id} | $goals | $reference | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars",
+        "${p.id} | $goals | $reference | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length}",
       );
     });
   }
@@ -259,6 +273,37 @@ void main() {
     expect(deal.play(square), isTrue);
     expect(deal.progress[ElementTile.wand], greaterThan(2));
     expect(deal.progress[ElementTile.cup], greaterThan(0));
+  });
+
+  test('scoreless traces on 012 refill an unfinished suit within reach', () {
+    for (final (misses, opportunity, suit, kind) in [
+      (['D1 C1 B1', 'D4 D3'], 'D1 E1', ElementTile.sword, ElementMove.trace),
+      (
+        ['D1 C1', 'C5 B5', 'D4 D3'],
+        'D1 F3 D5 B3 D1',
+        ElementTile.coin,
+        ElementMove.diamond,
+      ),
+    ]) {
+      final deal = ElementDeal(
+        catalog.puzzles.singleWhere((p) => p.id == '012'),
+      );
+      List<int> path(String stroke) =>
+          stroke.split(' ').map(deal.size.parseCell).toList();
+      for (final miss in misses) {
+        expect(deal.gains(deal.inspect(path(miss))!), 0);
+        expect(deal.play(path(miss)), isTrue);
+      }
+      final cells = path(opportunity);
+      expect(
+        deal.fallRows[cells.first],
+        greaterThan(deal.size.rowOf(cells.first)),
+      );
+      expect(deal.board[cells.first], suit);
+      expect(deal.inspect(cells)?.kind, kind);
+      expect(deal.play(cells), isTrue);
+      expect(deal.progress[suit], greaterThan(0));
+    }
   });
 
   test('the first remaining segment sets the allowed directions', () {

@@ -286,7 +286,7 @@
   "elementLargeDiamondHint": "Feche o losango maior de Paus para remover todos os Paus.",
   "elementDiamondCascadeHint": "Feche o losango de Espadas. O Três lá dentro ativa o Dois.",
   "elementSquare": "Feche um quadrado com quatro cantos do mesmo naipe.",
-  "elementRectangleRule": "Feche um quadrado ou retângulo com quatro cantos do mesmo naipe. Os símbolos de dentro e das bordas saem do tabuleiro.",
+  "elementRectangleRule": "Feche um quadrado ou retângulo com quatro cantos do mesmo naipe. Os símbolos de dentro e das bordas saem do tabuleiro. Nas fases de dificuldade Normal, se várias jogadas não avançarem os objetivos, procure uma nova combinação entre os símbolos que caem.",
   "elementWaterRule": "Trace o contorno em terra firme. Ele pode cercar água.",
   "elementLargeRectangle": "Feche o retângulo grande passando pelas quatro Espadas.",
   "elementStrokeDirection": "Se começar na horizontal ou na vertical, siga pelas linhas e colunas. Se começar na diagonal, continue nas diagonais.",
