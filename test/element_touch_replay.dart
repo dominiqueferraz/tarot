@@ -651,7 +651,7 @@ Future<void> replayElementChapter(
       await selectHelpLesson(tester, s, s.elementBlank);
       expect(find.text(s.elementRectangleAbsorption), findsOneWidget);
       await selectHelpLesson(tester, s, s.helpDiamondsTitle);
-      expect(find.textContaining(s.elementDiamondAbsorption), findsOneWidget);
+      expect(find.text(s.elementDiamondAbsorption), findsNothing);
       await tester.tap(find.byTooltip(s.close));
       await tester.pumpAndSettle();
     }
@@ -804,6 +804,12 @@ Future<void> replayElementChapter(
               find.byKey(const Key('fool-help-bubble')),
             );
             expect(bubble.contains(center(blank)), isFalse);
+            await tester.tap(find.byTooltip(s.howToPlay));
+            await tester.pumpAndSettle();
+            await selectHelpLesson(tester, s, s.helpDiamondsTitle);
+            expect(find.text(s.elementDiamondAbsorption), findsOneWidget);
+            await tester.tap(find.byTooltip(s.close));
+            await tester.pumpAndSettle();
           }
           if (captureOpening != null) {
             await captureOpening('scenic-011-move-${deal.moves}-diamond-guide');

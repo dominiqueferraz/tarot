@@ -29,10 +29,13 @@ enum HelpMechanic {
   elementShapes,
   elementWater,
   elementBlank,
+  elementBlastBlank,
+  elementShapeBlank,
   elementTwo,
   elementThree,
   elementCascade,
   elementDiamond,
+  elementDiamondBlank,
   elementSalt,
   elementSaltShapes,
   elementFool,
@@ -70,22 +73,30 @@ enum HelpMechanic {
       if (level.opening.contains(ElementTile.empress) ||
           level.empressArrival > 0)
         elementEmpress,
-      if (level.opening.contains(ElementTile.press)) elementPress,
+      if (level.presses.isNotEmpty) elementPress,
       if (level.opening.contains(ElementTile.mercury)) elementMercury,
       if (level.opening.any((tile) => tile.frozen)) elementIce,
       if (level.maxRank >= 5) elementFive,
-      if (level.opening.any((tile) => tile.priestess)) elementPriestess,
+      if (level.opening.any((tile) => tile.priestess) ||
+          level.priestessArrival > 0)
+        elementPriestess,
       if (level.opening.contains(ElementTile.cracked)) elementCracked,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
       if (level.maxRank > 0) ...{
         elementBlank,
+        elementBlastBlank,
+        elementShapeBlank,
         elementTwo,
         elementThree,
         elementCascade,
       },
       if (puzzle.allowsDiamonds) elementDiamond,
-      if (level.saltEvery > 0) ...{elementSalt, elementSaltShapes},
+      if (puzzle.allowsDiamonds && level.maxRank > 0) elementDiamondBlank,
+      if (level.opening.any((tile) => tile.grain) || level.saltEvery > 0) ...{
+        elementSalt,
+        elementSaltShapes,
+      },
       if (level.foolArrival > 0 || level.opening.contains(ElementTile.fool))
         elementFool,
       if (level.maxRank >= 4) elementFour,
@@ -106,20 +117,23 @@ enum HelpMechanic {
     ElementStroke? stroke,
   ) {
     final tile = stroke == null ? null : deal.board[stroke.path.first];
+    final madeRank =
+        stroke?.kind == ElementMove.make ||
+            stroke?.kind == ElementMove.crackFire
+        ? stroke!.path.length - 1
+        : 0;
+    bool showsRank(int rank) =>
+        madeRank == rank || deal.board.any((tile) => tile.rank == rank);
     return {
       if (deal.board.any((tile) => tile.isCopper)) elementCopper,
       if (deal.rooted.isNotEmpty) elementRoot,
-      if (deal.board.any((tile) => tile.rank == 6) ||
-          (stroke?.kind == ElementMove.make && stroke!.path.length == 7))
-        elementSix,
+      if (showsRank(6)) elementSix,
       if (deal.board.contains(ElementTile.emperor)) elementEmperor,
       if (deal.board.contains(ElementTile.empress)) elementEmpress,
       if (deal.presses.isNotEmpty) elementPress,
       if (deal.board.contains(ElementTile.mercury)) elementMercury,
       if (deal.board.any((tile) => tile.frozen)) elementIce,
-      if (deal.board.any((tile) => tile.rank == 5) ||
-          (stroke?.kind == ElementMove.make && stroke!.path.length == 6))
-        elementFive,
+      if (showsRank(5)) elementFive,
       if (deal.board.any((tile) => tile.priestess)) elementPriestess,
       if (deal.board.contains(ElementTile.cracked)) elementCracked,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
@@ -133,16 +147,21 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.magician)) elementMagician,
       if (stroke?.kind == ElementMove.rectangle) elementShapes,
       if (stroke?.kind == ElementMove.diamond) elementDiamond,
-      if (tile?.grain == true &&
-          (stroke?.kind == ElementMove.rectangle ||
-              stroke?.kind == ElementMove.diamond))
-        elementSaltShapes,
-      if (stroke?.kind == ElementMove.make) elementBlank,
-      if (stroke?.kind == ElementMove.tap) ...{
-        if (tile?.rank == 2) elementTwo,
-        if (tile?.rank == 3) elementThree,
-        if (tile?.rank == 4) elementFour,
-      },
+      if (tile?.grain == true && stroke?.isShape == true) elementSaltShapes,
+      if (deal.board.contains(ElementTile.blank) || madeRank > 0) elementBlank,
+      if (stroke?.resolutions.any(
+            (wave) => wave.origin != null && wave.absorbed.isNotEmpty,
+          ) ==
+          true)
+        elementBlastBlank,
+      if (stroke?.isShape == true &&
+          stroke!.resolutions.first.absorbed.isNotEmpty)
+        stroke.kind == ElementMove.diamond
+            ? elementDiamondBlank
+            : elementShapeBlank,
+      if (showsRank(2)) elementTwo,
+      if (showsRank(3)) elementThree,
+      if (showsRank(4)) elementFour,
       if (stroke?.cascades == true) elementCascade,
     };
   }
@@ -199,6 +218,14 @@ class HelpProgress {
                ...HelpMechanic.forCue(lesson.cue),
            },
        } {
+    if (catalog.puzzles.first.elements != null) {
+      final reachable = {
+        for (final puzzle in catalog.puzzles.take(clearedCount + 1))
+          ...HelpMechanic.completedElements(puzzle),
+      };
+      _revealed.retainAll(reachable);
+      return;
+    }
     final firstLink = catalog.puzzles.indexWhere(
       (puzzle) => puzzle.linkHand != null,
     );

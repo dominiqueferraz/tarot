@@ -132,9 +132,8 @@ void showElementHelp(
   BuildContext context,
   Set<HelpMechanic> revealed,
   Artwork artwork,
-  PuzzleCatalog catalog, {
-  HelpMechanic? startAt,
-}) {
+  PuzzleCatalog catalog,
+) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
     (null, s.helpTraceTab, s.elementTrace),
@@ -158,7 +157,7 @@ void showElementHelp(
       (
         HelpMechanic.elementDiamond,
         s.helpDiamondsTitle,
-        '${s.elementDiamond} ${s.elementDiamondAbsorption} ${s.elementStrokeDirection}',
+        '${s.elementDiamond} ${s.elementStrokeDirection}',
       ),
     if (revealed.contains(HelpMechanic.elementRankGoals))
       (
@@ -184,10 +183,10 @@ void showElementHelp(
       (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
     if (revealed.contains(HelpMechanic.elementSpark))
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
-    if (revealed.contains(HelpMechanic.elementMagician))
-      (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
     if (revealed.contains(HelpMechanic.arcanaReserve))
       (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
+    if (revealed.contains(HelpMechanic.elementMagician))
+      (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
     if (revealed.contains(HelpMechanic.elementMercury))
       (HelpMechanic.elementMercury, s.archiveMercury, s.archiveMercuryRule),
     if (revealed.contains(HelpMechanic.elementIce))
@@ -201,11 +200,7 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementFive))
       (HelpMechanic.elementFive, s.archiveFive, s.archiveFiveRule),
     if (revealed.contains(HelpMechanic.elementPriestess))
-      (
-        HelpMechanic.elementPriestess,
-        s.highPriestessCard,
-        s.archivePriestessRule,
-      ),
+      (HelpMechanic.elementPriestess, s.highPriestessCard, s.archiveBookHelp),
     if (revealed.contains(HelpMechanic.elementCracked))
       (HelpMechanic.elementCracked, s.archiveCracked, s.archiveCrackedRule),
     if (revealed.contains(HelpMechanic.elementCopper))
@@ -226,33 +221,65 @@ void showElementHelp(
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
     context: context,
-    builder: (context) => MechanicPages(
-      [
-        for (final (topic, title, caption) in rules)
-          (
-            title,
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                if (examples[topic] case final example?)
-                  if (topic == HelpMechanic.arcanaReserve)
-                    _ReserveCascadeDemo(example, artwork)
-                  else
-                    _ElementDemo(example, artwork),
-                Text(caption),
-                if (topic == HelpMechanic.elementBlank)
-                  Text(s.elementRectangleAbsorption),
+    builder: (context) => MechanicPages([
+      for (final (topic, title, caption) in rules) ...[
+        (
+          title,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            spacing: 12,
+            children: [
+              if (examples[topic]?.first case final example?)
                 if (topic == HelpMechanic.arcanaReserve)
-                  Text(s.reserveDrawRule),
-                if (topic == null) Text(s.elementGuidedStars),
-                if (topic == HelpMechanic.elementSalt) const SaltStages(),
-                if (topic == HelpMechanic.elementCopper) _CopperStages(artwork),
-                if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
+                  _ReserveCascadeDemo(example, artwork)
+                else
+                  _ElementDemo(example, artwork),
+              Text(caption),
+              for (final example
+                  in (examples[topic] ?? const <_HelpMove>[]).skip(1))
+                _ElementDemo(example, artwork),
+              if (topic == null) ...[
+                Text(s.elementGoalRule),
+                Text(s.elementGuidedStars),
               ],
-            ),
+              if (topic == HelpMechanic.elementBlank) ...[
+                if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
+                  if (examples[HelpMechanic.elementBlastBlank]?.first
+                      case final demo?)
+                    _ElementDemo(demo, artwork),
+                  Text(s.elementBlastAbsorption),
+                ],
+                if (revealed.contains(HelpMechanic.elementShapeBlank)) ...[
+                  if (examples[HelpMechanic.elementShapeBlank]?.first
+                      case final demo?)
+                    _ElementDemo(demo, artwork),
+                  Text(s.elementRectangleAbsorption),
+                ],
+              ],
+              if (topic == HelpMechanic.elementCascade &&
+                  revealed.contains(HelpMechanic.elementMercury))
+                Text(s.elementReactionPreview),
+              if (topic == HelpMechanic.elementDiamond) ...[
+                if (revealed.contains(HelpMechanic.elementDiamondBlank)) ...[
+                  if (examples[HelpMechanic.elementDiamondBlank]?.first
+                      case final demo?)
+                    _ElementDemo(demo, artwork),
+                  Text(s.elementDiamondAbsorption),
+                ],
+                if (revealed.contains(HelpMechanic.elementSalt))
+                  Text(s.elementDiamondElements),
+              ],
+              if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
+              if (topic == HelpMechanic.elementMagician)
+                Text(s.elementWildcardRule),
+              if (topic == HelpMechanic.elementIce) Text(s.archiveIceLimits),
+              if (topic == HelpMechanic.elementSalt) const SaltStages(),
+              if (topic == HelpMechanic.elementCopper) _CopperStages(artwork),
+              if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
+            ],
           ),
-        if (revealed.contains(HelpMechanic.arcanaReserve))
+        ),
+        if (topic == HelpMechanic.arcanaReserve)
           (
             s.reservePlacementTitle,
             Column(
@@ -265,11 +292,7 @@ void showElementHelp(
             ),
           ),
       ],
-      initialPage: math.max(
-        0,
-        rules.indexWhere((entry) => entry.$1 == startAt),
-      ),
-    ),
+    ]),
   );
 }
 
@@ -820,6 +843,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     if (deal.won) {
+      widget.helpProgress.reveal(HelpMechanic.completedElements(widget.puzzle));
       widget.onClear(deal.stars);
     } else {
       widget.lives.loseLife();

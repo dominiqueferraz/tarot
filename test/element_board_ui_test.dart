@@ -3,7 +3,9 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' show MaterialLocalizations;
+import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
@@ -115,6 +117,80 @@ void main() {
     'forming a Four during Sulfur burnout uses a normal refill',
     (tester) => checkFourRefill(tester, loadedArt: art, loadedCatalog: catalog),
   );
+  test('saved help cannot expose a future teaching level', () {
+    const orderedDebuts = {
+      1: [HelpMechanic.elementShapes],
+      2: [HelpMechanic.elementWater],
+      5: [
+        HelpMechanic.elementBlank,
+        HelpMechanic.elementBlastBlank,
+        HelpMechanic.elementShapeBlank,
+        HelpMechanic.elementTwo,
+        HelpMechanic.elementThree,
+        HelpMechanic.elementCascade,
+      ],
+      11: [HelpMechanic.elementDiamond, HelpMechanic.elementDiamondBlank],
+      16: [
+        HelpMechanic.elementRankGoals,
+        HelpMechanic.elementSalt,
+        HelpMechanic.elementSaltShapes,
+      ],
+      21: [HelpMechanic.elementFool],
+      23: [HelpMechanic.elementFour],
+      25: [HelpMechanic.elementSulfur],
+      31: [HelpMechanic.elementStone],
+      36: [HelpMechanic.elementSpark],
+      41: [HelpMechanic.arcanaReserve],
+      46: [HelpMechanic.elementMagician],
+      51: [HelpMechanic.elementMercury],
+      56: [HelpMechanic.elementIce],
+      61: [HelpMechanic.elementFive],
+      66: [HelpMechanic.elementPriestess],
+      71: [HelpMechanic.elementCracked],
+      76: [HelpMechanic.elementCopper],
+      81: [HelpMechanic.elementRoot],
+      86: [HelpMechanic.elementSix],
+      91: [HelpMechanic.elementEmpress],
+      96: [HelpMechanic.elementPress],
+      101: [HelpMechanic.elementIron],
+      111: [HelpMechanic.elementEmperor],
+    };
+    final saved = [for (final topic in HelpMechanic.values) topic.name];
+    final taught = <HelpMechanic>{};
+    for (var cleared = 0; cleared < catalog.puzzles.length; cleared++) {
+      final current = orderedDebuts[cleared + 1] ?? const [];
+      expect(
+        HelpProgress(catalog: catalog, clearedCount: cleared).revealed,
+        taught,
+        reason: 'after clearing level $cleared',
+      );
+      taught.addAll(current);
+      expect(
+        HelpProgress(
+          catalog: catalog,
+          clearedCount: cleared,
+          saved: saved,
+        ).revealed,
+        taught,
+        reason: 'saved help at level ${cleared + 1}',
+      );
+    }
+  });
+  test('blank absorption appears as the lesson demonstrates it', () {
+    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '005'));
+    Set<HelpMechanic> currentTopics() =>
+        HelpMechanic.elementLesson(deal, deal.inspect(deal.lesson!));
+
+    expect(currentTopics(), contains(HelpMechanic.elementBlank));
+    expect(currentTopics(), isNot(contains(HelpMechanic.elementBlastBlank)));
+    expect(currentTopics(), isNot(contains(HelpMechanic.elementShapeBlank)));
+    final taught = <HelpMechanic>{};
+    for (var route = deal.lesson; route != null; route = deal.lesson) {
+      taught.addAll(currentTopics());
+      expect(deal.play(route), isTrue);
+    }
+    expect(taught, contains(HelpMechanic.elementBlastBlank));
+  });
   testWidgets('each revealed mechanic has a navigable board demonstration', (
     tester,
   ) async {
@@ -124,7 +200,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.scenic,
-        unlockedPuzzle: '024',
+        unlockedPuzzle: '120',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -149,6 +225,24 @@ void main() {
       s.helpSaltShapesTitle,
       s.foolChapter,
       s.helpFourTitle,
+      s.elementSulfur,
+      s.elementStone,
+      s.elementSpark,
+      s.reserveTitle,
+      s.reservePlacementTitle,
+      s.elementTransmute,
+      s.archiveMercury,
+      s.archiveIce,
+      s.archiveFive,
+      s.highPriestessCard,
+      s.archiveCracked,
+      s.orchardCopper,
+      s.orchardRoot,
+      s.orchardSix,
+      s.empressCard,
+      s.orchardPress,
+      s.bridgeIron,
+      s.emperorOrder,
     ];
     for (final (page, title) in titles.indexed) {
       expect(
@@ -169,6 +263,7 @@ void main() {
     }
     await tester.tap(find.byTooltip(s.helpIndex));
     await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text(s.elementWater));
     await tester.tap(find.text(s.elementWater));
     await tester.pumpAndSettle();
     expect(find.text(s.elementWaterRule), findsOneWidget);

@@ -35,12 +35,18 @@ class _HelpMove {
   late final Map<int, int> falls, afterStrength;
   final Map<int, int> beforeStrength;
 
-  static final _catalogs = Expando<Map<HelpMechanic?, _HelpMove>>();
-  static Map<HelpMechanic?, _HelpMove> examples(PuzzleCatalog catalog) =>
+  static final _catalogs = Expando<Map<HelpMechanic?, List<_HelpMove>>>();
+  static Map<HelpMechanic?, List<_HelpMove>> examples(PuzzleCatalog catalog) =>
       _catalogs[catalog] ??= _read(catalog);
 
-  static Map<HelpMechanic?, _HelpMove> _read(PuzzleCatalog catalog) {
-    final examples = <HelpMechanic?, _HelpMove>{};
+  static Map<HelpMechanic?, List<_HelpMove>> _read(PuzzleCatalog catalog) {
+    final examples = <HelpMechanic?, List<_HelpMove>>{};
+    final debuts = <HelpMechanic, PuzzleDefinition>{};
+    for (final puzzle in catalog.puzzles.where((p) => p.elements != null)) {
+      for (final topic in HelpMechanic.completedElements(puzzle)) {
+        debuts.putIfAbsent(topic, () => puzzle);
+      }
+    }
     for (final puzzle in catalog.puzzles.where(
       (p) => p.elements != null && p.elements!.guide.isNotEmpty,
     )) {
@@ -58,6 +64,12 @@ class _HelpMove {
               ))
             HelpMechanic.elementWater,
           if (action.kind == ElementMove.make) HelpMechanic.elementBlank,
+          if (action.kind == ElementMove.tap &&
+              action.resolutions.first.absorbed.isNotEmpty)
+            HelpMechanic.elementBlastBlank,
+          if (action.kind == ElementMove.rectangle &&
+              action.resolutions.first.absorbed.isNotEmpty)
+            HelpMechanic.elementShapeBlank,
           if (action.kind == ElementMove.tap)
             switch (tile.rank) {
               2 => HelpMechanic.elementTwo,
@@ -77,12 +89,14 @@ class _HelpMove {
           }))
             HelpMechanic.elementRankGoals,
           if (action.kind == ElementMove.diamond) HelpMechanic.elementDiamond,
+          if (action.kind == ElementMove.diamond &&
+              action.resolutions.first.absorbed.isNotEmpty)
+            HelpMechanic.elementDiamondBlank,
           if (action.kind == ElementMove.trace &&
               tile.grain &&
               route.any((i) => deal.board[i].hits > 1))
             HelpMechanic.elementSalt,
-          if (action.kind == ElementMove.rectangle && tile.grain)
-            HelpMechanic.elementSaltShapes,
+          if (action.isShape && tile.grain) HelpMechanic.elementSaltShapes,
           if (action.kind == ElementMove.renew) HelpMechanic.elementFool,
           if (action.kind == ElementMove.trace && tile.isSulfur)
             HelpMechanic.elementSulfur,
@@ -112,20 +126,36 @@ class _HelpMove {
         };
         final move = _HelpMove(deal, action);
         for (final topic in topics) {
-          examples.putIfAbsent(topic, () => move);
+          if (topic != null && debuts[topic] != puzzle) continue;
+          final lesson = examples.putIfAbsent(topic, () => []);
+          if (lesson.isEmpty) {
+            lesson.add(move);
+          } else if (lesson.first.puzzle == puzzle) {
+            if (topic == HelpMechanic.elementIron ||
+                (topic == HelpMechanic.elementSaltShapes &&
+                    action.kind == ElementMove.diamond)) {
+              lesson.add(move);
+            }
+          }
         }
-        if (action.kind == ElementMove.diamond &&
-            action.resolutions.first.absorbed.isNotEmpty &&
-            examples[HelpMechanic.elementDiamond]!
-                .stroke
-                .resolutions
-                .first
-                .absorbed
-                .isEmpty) {
-          examples[HelpMechanic.elementDiamond] = move;
-        }
-        if (move.wildcardShapes.isNotEmpty) {
-          examples[HelpMechanic.elementMagician] = move;
+        if (action.kind == ElementMove.transmute &&
+            debuts[HelpMechanic.elementMagician] == puzzle &&
+            examples[HelpMechanic.elementMagician]!.length == 1 &&
+            deal.lesson == null &&
+            !deal.finished) {
+          final wildcard = deal
+              .options(traceDepth: 2)
+              .where(
+                (move) =>
+                    move.kind == ElementMove.trace &&
+                    deal.board[move.path.last] == ElementTile.wild,
+              )
+              .firstOrNull;
+          if (wildcard != null) {
+            examples[HelpMechanic.elementMagician]!.add(
+              _HelpMove(deal, wildcard),
+            );
+          }
         }
       }
     }
@@ -137,7 +167,9 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
-        if (stroke.cascades) examples[HelpMechanic.arcanaReserve] = move;
+        if (stroke.cascades) {
+          examples.putIfAbsent(HelpMechanic.arcanaReserve, () => [move]);
+        }
       }
     }
     return examples;
