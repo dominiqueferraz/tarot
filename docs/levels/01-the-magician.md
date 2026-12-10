@@ -47,32 +47,32 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 
 | Level | Clear / alternate / recovery, moves | Win on final move | Loss still needs | Limited-scan wins, calibration / verification |
 |---|---:|---:|---|---:|
-| 025 | 15 / 15 / 15 | 28 | 1 Sulfur | 377 / 372 |
-| 026 | 9 / 15 / 10 | 32 | 11 Sulfur | 376 / 391 |
-| 027 | 12 / 12 / 14 | 27 | 14 Salt, 8 Sulfur | 382 / 360 |
-| 028 | 12 / 14 / 14 | 36 | 10 Sulfur | 386 / 409 |
-| 029 | 16 / 20 / 21 | 33 | 4 Salt | 364 / 396 |
-| 030 | 13 / 13 / 15 | 31 | 7 Salt, 1 Sulfur | 400 / 381 |
-| 031 | 12 / 12 / 12 | 28 | 1 Four | 386 / 391 |
-| 032 | 11 / 12 / 12 | 27 | 1 Salt | 391 / 393 |
-| 033 | 11 / 13 / 13 | 36 | 11 Salt | 379 / 392 |
-| 034 | 12 / 15 / 17 | 33 | 4 Salt | 377 / 380 |
-| 035 | 8 / 9 / 10 | 21 | 1 stone | 254 / 258 |
-| 036 | 15 / 16 / 15 | 34 | 3 Salt | 389 / 376 |
-| 037 | 12 / 13 / 14 | 31 | 3 Sulfur | 389 / 382 |
-| 038 | 12 / 13 / 13 | 36 | 2 Salt | 394 / 400 |
-| 039 | 16 / 18 / 19 | 35 | 3 Salt | 407 / 377 |
-| 040 | 12 / 12 / 12 | 29 | 2 Salt | 377 / 390 |
-| 041 | 12 / 13 / 16 | 31 | 1 Three | 390 / 380 |
-| 042 | 11 / 14 / 13 | 30 | 5 Salt, 1 stone | 389 / 390 |
-| 043 | 11 / 14 / 13 | 28 | 4 Salt | 390 / 385 |
-| 044 | 8 / 9 / 13 | 30 | 5 Salt, 1 stone | 385 / 389 |
-| 045 | 10 / 10 / 12 | 24 | 2 Salt, 8 Sulfur | 266 / 265 |
-| 046 | 13 / 15 / 15 | 28 | 3 Salt | 376 / 378 |
-| 047 | 12 / 14 / 15 | 27 | 3 Salt | 404 / 396 |
-| 048 | 11 / 11 / 12 | 30 | 2 Salt | 389 / 394 |
-| 049 | 7 / 7 / 9 | 14 | 1 stone | 142 / 124 |
-| 050 | 9 / 10 / 11 | 22 | 20 Salt, 5 Sulfur, 1 stone | 254 / 253 |
+| 025 | 13 / 16 / 15 | 24 | 8 Salt, 7 Sulfur | 398 / 391 |
+| 026 | 8 / 15 / 10 | 32 | 7 Sulfur | 404 / 399 |
+| 027 | 13 / 14 / 14 | 27 | 2 Salt | 371 / 373 |
+| 028 | 10 / 14 / 14 | 36 | 13 Sulfur | 359 / 374 |
+| 029 | 16 / 20 / 21 | 33 | 3 Sulfur | 371 / 379 |
+| 030 | 14 / 14 / 15 | 31 | 7 Salt, 1 Sulfur | 401 / 384 |
+| 031 | 11 / 12 / 13 | 28 | 1 Salt | 394 / 398 |
+| 032 | 10 / 12 / 12 | 27 | 12 Salt | 401 / 396 |
+| 033 | 8 / 13 / 13 | 36 | 1 Sulfur | 386 / 360 |
+| 034 | 13 / 15 / 17 | 33 | 4 Salt | 386 / 381 |
+| 035 | 7 / 9 / 10 | 21 | 1 stone | 268 / 274 |
+| 036 | 14 / 16 / 15 | 34 | 3 Salt | 380 / 359 |
+| 037 | 13 / 14 / 14 | 31 | 2 Sulfur | 403 / 395 |
+| 038 | 13 / 13 / 13 | 35 | 3 Salt | 389 / 399 |
+| 039 | 17 / 18 / 19 | 35 | 3 Salt | 401 / 371 |
+| 040 | 12 / 13 / 12 | 29 | 2 Salt | 401 / 402 |
+| 041 | 12 / 12 / 16 | 30 | 2 Three | 397 / 383 |
+| 042 | 14 / 14 / 14 | 30 | 2 Salt, 1 stone | 382 / 380 |
+| 043 | 12 / 14 / 13 | 28 | 2 Salt | 403 / 397 |
+| 044 | 9 / 9 / 13 | 29 | 1 stone | 371 / 400 |
+| 045 | 10 / 11 / 12 | 23 | 1 Salt, 1 Sulfur | 248 / 235 |
+| 046 | 13 / 15 / 15 | 26 | 5 Salt | 386 / 393 |
+| 047 | 13 / 14 / 15 | 26 | 2 Salt | 370 / 373 |
+| 048 | 10 / 11 / 12 | 30 | 4 Salt | 391 / 375 |
+| 049 | 7 / 7 / 9 | 13 | 1 stone | 116 / 104 |
+| 050 | 9 / 10 / 11 | 22 | 17 Salt, 3 Sulfur | 242 / 241 |
 
 On 025, the final-move replay spends four turns on the Sulfur lesson and 24 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 27 on player choices, earning two stars. The touch replay checks the ratings on the result screen and after returning to the path.
 
@@ -80,7 +80,7 @@ In 049 both seven-move clears break the two walls in one move. The nine-move rec
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 
-Saved routes clear with the Fool spent or saved in 28 or 20 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at G4 on move 5 or E5 on move 9 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
+Saved routes clear with the Fool spent or saved in 28 or 20 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at E6 on move 11 or E4 on move 4 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
 ### App verification
 
@@ -96,29 +96,29 @@ The Magician's power gives its neighbours the stroke's mark. Fire it with a suit
 
 | Level | Title | Role | Goals | Decision |
 |---|---|---|---|---|
-| 025 | The Fourth Tool | **Debut: the Magician.** Guided, award. Limit Five | Wands at the workshop lamp | Fire with a suit to join the lane, or with a rank to close a shape |
-| 026 | First Impressions | Practice | Wands | Use one transmutation to open a delivery lane |
-| 027 | Wet Ink | Practice | Cups, Coins | Which cluster to turn |
-| 028 | Too Much Red | Reprise | A pan with switching requests and a fixed-suit lamp | Turn neighbours for the current request while keeping the lamp’s lane |
-| 029 | Four on the Table | Practice | Fours of Wands | Reach Four in one chain or two |
-| 030 | Small Change | Rest | Fives of Coins | Long chains make Fives quickly |
-| 031 | Two Inks | **Debut: pivot traces.** Guided | Swords and Cups | Change suit on a shared rank to reach the cord |
-| 032 | Blank Margin | Practice | Wands, Coins | Pivot now or keep the suit for a longer card |
-| 033 | The Paperweight | Practice | Cups | Weigh cards to one rank, then pivot through them |
-| 034 | Misprint | Combination | Two suits, Magician in supply | Turn neighbours to a rank to open a pivot |
-| 035 | A Counterfeit | Hard | Threes and Fours of Coins | Spend the Magician on a lane or a pivot |
-| 036 | The Printer's Frame | **Debut: target powers.** Guided | Wands | Raise ranks around the lamp to open longer jumps |
-| 037 | Right to Left | Practice | Cups | Choose which suit to clear before the next delivery |
-| 038 | The Narrow Counter | Reprise | Coins and Swords on opposite sides of a water gap | Choose between a short delivery and building enough reach to leap the gap |
-| 039 | Proof Sheet | Rest | Wands | An open board with even ranks |
-| 040 | Against the Grain | Reprise, twist | One fixed target and one moving target | Use a diamond to shift cards away from the current berth and build a lane into the next one |
-| 041 | Loose Stones | **Debut: blank stones.** Guided | Swords | Clear stones inside shapes, or jump over them |
-| 042 | Back Room | Practice | Cups, Wands | Stones split the groups but not the jumps |
-| 043 | The Sill | Practice | Fives of Cups | Build high cards in a narrow lane |
-| 044 | Guest at the Door | Reprise | Coins, the Fool in supply | Clear blank stones with a shape to set up a Coin-bearing cane sweep |
-| 045 | The Tray | Hard | Three goals | Stones and one Magician |
-| 046 | The Printer's Lamp | **Debut: directional targets.** Guided | Wands from one side | Come round to enter from behind |
-| 047 | One Way In | Practice | Cups from one side | Pivot to turn the last segment |
-| 048 | Two Doors | Combination | Two directional targets | One fall lines up both |
-| 049 | The Printer's Error | Super Hard | Directional pan, lamp | One target's power spoils the other's lane |
-| 050 | The Sign Painter | Hard, encounter | Light the roadside sign, clear its tray | The whole chapter on one board |
+| 025 | 13 / 16 / 15 | 24 | 8 Salt, 7 Sulfur | 398 / 391 |
+| 026 | 8 / 15 / 10 | 32 | 7 Sulfur | 404 / 399 |
+| 027 | 13 / 14 / 14 | 27 | 2 Salt | 371 / 373 |
+| 028 | 10 / 14 / 14 | 36 | 13 Sulfur | 359 / 374 |
+| 029 | 16 / 20 / 21 | 33 | 3 Sulfur | 371 / 379 |
+| 030 | 14 / 14 / 15 | 31 | 7 Salt, 1 Sulfur | 401 / 384 |
+| 031 | 11 / 12 / 13 | 28 | 1 Salt | 394 / 398 |
+| 032 | 10 / 12 / 12 | 27 | 12 Salt | 401 / 396 |
+| 033 | 8 / 13 / 13 | 36 | 1 Sulfur | 386 / 360 |
+| 034 | 13 / 15 / 17 | 33 | 4 Salt | 386 / 381 |
+| 035 | 7 / 9 / 10 | 21 | 1 stone | 268 / 274 |
+| 036 | 14 / 16 / 15 | 34 | 3 Salt | 380 / 359 |
+| 037 | 13 / 14 / 14 | 31 | 2 Sulfur | 403 / 395 |
+| 038 | 13 / 13 / 13 | 35 | 3 Salt | 389 / 399 |
+| 039 | 17 / 18 / 19 | 35 | 3 Salt | 401 / 371 |
+| 040 | 12 / 13 / 12 | 29 | 2 Salt | 401 / 402 |
+| 041 | 12 / 12 / 16 | 30 | 2 Three | 397 / 383 |
+| 042 | 14 / 14 / 14 | 30 | 2 Salt, 1 stone | 382 / 380 |
+| 043 | 12 / 14 / 13 | 28 | 2 Salt | 403 / 397 |
+| 044 | 9 / 9 / 13 | 29 | 1 stone | 371 / 400 |
+| 045 | 10 / 11 / 12 | 23 | 1 Salt, 1 Sulfur | 248 / 235 |
+| 046 | 13 / 15 / 15 | 26 | 5 Salt | 386 / 393 |
+| 047 | 13 / 14 / 15 | 26 | 2 Salt | 370 / 373 |
+| 048 | 10 / 11 / 12 | 30 | 4 Salt | 391 / 375 |
+| 049 | 7 / 7 / 9 | 13 | 1 stone | 116 / 104 |
+| 050 | 9 / 10 / 11 | 22 | 17 Salt, 3 Sulfur | 242 / 241 |

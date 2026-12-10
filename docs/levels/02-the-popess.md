@@ -42,31 +42,31 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 
 | Level | Clear / alternate / recovery / final | Recovery miss → stronger opportunity | Outstanding on loss | Limited scan, first / second | Full board |
 |---|---:|---|---|---:|---:|
-| 051 | 9 / 10 / 12 / 17 | `A1 D1 D4 A4 A1` → `F2 F3` | 5 salt, 8 sulfur | 254 / 248 | 85 |
-| 052 | 8 / 10 / 10 / 24 | `D2 C2 B2` → `B2 C2 D2 D3` | 11 salt, 5 sulfur | 233 / 249 | 109 |
-| 053 | 11 / 14 / 14 / 26 | `B2 C2` → `B2 C2 D2` | 4 sulfur | 384 / 377 | 108 |
-| 054 | 7 / 10 / 11 / 19 | `E1 G1 G3 E3 E1` → `B2 C2 D2 D3` | 3 salt | 238 / 233 | 54 |
-| 055 | 13 / 18 / 25 / 35 | `D1 F3 D5 B3 D1` → `B2 C2 D2 D3` | 1 salt | 403 / 401 | 108 |
-| 056 | 14 / 14 / 18 / 26 | `A2 A3 A4 B4 C4` → `D1` | 16 salt, 5 sulfur | 383 / 364 | 103 |
-| 057 | 8 / 9 / 12 / 21 | `B5 B4 C4 C3` → `B5 B4 C4 C3 D3` | 10 salt, 4 sulfur | 259 / 265 | 106 |
-| 058 | 12 / 12 / 16 / 27 | `C1 D1 D4 C4 C1` → `F1 G1` | 5 salt | 379 / 387 | 102 |
-| 059 | 15 / 15 / 17 / 32 | `B2 C2 D2` → `B2 C2 D2 D3` | 2 salt, 1 sulfur | 396 / 375 | 108 |
-| 060 | 10 / 17 / 24 / 27 | `C3 B3 B2 C2` → `B2 C2 D2 D3 C3 B3` | 12 salt, 1 sulfur | 373 / 382 | 106 |
-| 061 | 16 / 16 / 18 / 27 | `E1` → `C1 D1` | 8 salt, 1 sulfur | 373 / 373 | 109 |
-| 062 | 13 / 14 / 18 / 33 | `D3 D2 C2 B2` → `B2 C2 D2` | 6 salt | 394 / 395 | 108 |
-| 063 | 14 / 17 / 19 / 36 | `C2 D2` → `B2 C2 D2` | 1 salt | 386 / 406 | 110 |
-| 064 | 9 / 10 / 13 / 24 | `B3` → `F1 G1 H1` | 3 sulfur | 241 / 263 | 69 |
-| 065 | 14 / 16 / 22 / 36 | `E2` → `B2 C2 D2` | 1 salt | 387 / 374 | 92 |
-| 066 | 10 / 12 / 14 / 20 | `B3 C3` → `B3 C3 D3` | 5 salt, 3 sulfur | 267 / 279 | 90 |
-| 067 | 9 / 9 / 11 / 13 | `B2 C2` → `B2 C2 D2` | 12 salt, 4 sulfur | 118 / 121 | 72 |
-| 068 | 7 / 8 / 11 / 21 | `D5 D4 C4` → `B2 C2` | 11 salt, 1 sulfur | 253 / 266 | 101 |
-| 069 | 9 / 13 / 17 / 21 | `C1 B1 B2 C2` → `B1 C1 C2 B2` | 18 salt | 239 / 260 | 81 |
-| 070 | 12 / 12 / 13 / 28 | `F2` → `C2 D3 C4 B3 C2` | 7 sulfur | 373 / 384 | 109 |
-| 071 | 14 / 14 / 18 / 26 | `A2 D2 D4 A4 A2` → `A1 B1` | 3 salt | 370 / 369 | 82 |
-| 072 | 10 / 13 / 13 / 27 | `F2` → `B2 C2` | 2 salt | 379 / 370 | 104 |
-| 073 | 13 / 14 / 15 / 27 | `E2` → `D1 D2 D3 D4` | 2 salt, 3 sulfur | 372 / 361 | 103 |
-| 074 | 7 / 10 / 11 / 24 | `B2 C2` → `F2 H2 H3 F3 F2` | 2 salt | 256 / 268 | 29 |
-| 075 | 7 / 9 / 10 / 24 | `B3 C3 C2 B2` → `B2 B3 C3 C2` | 5 salt, 1 sulfur | 254 / 263 | 85 |
+| 051 | 9 / 10 / 12 / 16 | `A1 D1 D4 A4 A1` → `F2 F3` | 5 salt, 6 sulfur | 254 / 237 | 86 |
+| 052 | 9 / 10 / 10 / 24 | `D2 C2 B2` → `B2 C2 D2 D3` | 11 salt, 5 sulfur | 239 / 248 | 109 |
+| 053 | 11 / 14 / 14 / 26 | `A1 E1 E5 A5 A1` → `D2 C2 C3 B3 B4 B5` | 1 salt | 378 / 402 | 108 |
+| 054 | 8 / 10 / 11 / 19 | `B3 C3 D3 D2 C2` → `B2 C2 D2 D3 C3 C4` | 12 salt, 3 sulfur | 256 / 248 | 61 |
+| 055 | 14 / 18 / 25 / 35 | `B3 D3 D5 B5 B3` → `B2 F2 F4 B4 B2` | 1 salt | 395 / 397 | 108 |
+| 056 | 13 / 14 / 18 / 26 | `A2 A3 A4 B4 C4` → `D1` | 16 salt, 5 sulfur | 391 / 369 | 102 |
+| 057 | 9 / 9 / 12 / 21 | `B3` → `B2 C2 D2` | 8 salt, 3 sulfur | 260 / 276 | 107 |
+| 058 | 12 / 13 / 16 / 27 | `D5 D4 D3 D2` → `D2 G2 G3 D3 D2` | 5 salt | 388 / 387 | 98 |
+| 059 | 15 / 15 / 17 / 32 | `E2` → `B2 C2 D2` | 2 salt, 1 sulfur | 407 / 391 | 108 |
+| 060 | 11 / 17 / 24 / 27 | `C3 B3 B2 C2` → `B2 C2 D2 D3 C3 B3` | 12 salt, 1 sulfur | 383 / 390 | 106 |
+| 061 | 15 / 16 / 18 / 27 | `E1` → `C1 D1` | 12 salt, 1 sulfur | 398 / 370 | 108 |
+| 062 | 13 / 14 / 18 / 33 | `E3` → `B2 C2` | 3 salt | 401 / 392 | 107 |
+| 063 | 14 / 17 / 19 / 36 | `C2 D2` → `B2 C2 D2` | 13 salt, 8 sulfur | 404 / 399 | 110 |
+| 064 | 8 / 11 / 13 / 24 | `F1 G1 G5 F5 F1` → `B2 C2` | 6 salt, 1 sulfur | 243 / 274 | 74 |
+| 065 | 15 / 16 / 22 / 36 | `D3 D2 C2 B2` → `B2 C2 D2 D3` | 1 salt | 379 / 376 | 91 |
+| 066 | 10 / 17 / 14 / 20 | `B3 C3` → `B3 C3 D3` | 5 salt, 3 sulfur | 264 / 278 | 91 |
+| 067 | 8 / 9 / 11 / 13 | `D3 D2 C2 B2` → `B2 C2 D2 D3` | 12 salt, 4 sulfur | 129 / 136 | 71 |
+| 068 | 7 / 8 / 11 / 21 | `C6 C5 C4` → `B2 C2` | 4 salt | 255 / 265 | 102 |
+| 069 | 9 / 13 / 17 / 21 | `C1 B1 B2 C2` → `B1 C1 C2 B2` | 18 salt | 250 / 281 | 80 |
+| 070 | 12 / 12 / 13 / 28 | `F2` → `C2 D3 C4 B3 C2` | 7 sulfur | 383 / 407 | 109 |
+| 071 | 14 / 24 / 18 / 25 | `A2 D2 D4 A4 A2` → `A1 B1` | 1 salt | 371 / 396 | 91 |
+| 072 | 11 / 13 / 13 / 27 | `A4 B4 C4 D4` → `F2 F3` | 2 salt | 386 / 376 | 105 |
+| 073 | 13 / 14 / 15 / 28 | `C5 D5 D4` → `D1 D2 D3 D4` | 10 salt | 382 / 406 | 106 |
+| 074 | 7 / 10 / 11 / 23 | `A6 E6 E8 A8 A6` → `B2 C2` | 15 salt, 6 sulfur | 253 / 276 | 30 |
+| 075 | 7 / 9 / 10 / 21 | `B6` → `D1 D2 D3 D4` | 1 sulfur | 255 / 267 | 81 |
 
 ### Recovery after contamination
 
@@ -74,20 +74,20 @@ Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose every grain 
 
 ## Trump reprises
 
-These costs are paid moves to clear when using or saving the offered trump. At 066 the use/save comparison concerns the returning book. The opening also clears in 15 moves when the traveller waits for the column. At 071 the four-Wand seal opening clears in 18.
+These costs are paid moves to clear when using or saving the offered trump. At 066 the use/save comparison concerns the returning book. The opening also clears in 15 moves when the traveller waits for the column. At 071 the four-Wand seal opening clears in 20.
 
 | Level | Trump | Use / save |
 |---|---|---:|
-| 054 | Fool | 9 / 7 |
+| 054 | Fool | 9 / 8 |
 | 058 | Magician | 16 / 14 |
 | 063 | Fool | 25 / 18 |
 | 066 | Popess | 10 / 13 |
 | 067 | Popess | 9 / 9 |
 | 069 | Magician | 14 / 9 |
 | 073 | Popess | 13 / 14 |
-| 075 | Popess | 8 / 9 |
+| 075 | Popess | 9 / 9 |
 
-At 075 the containment clear starts with G5–G6 and finishes in 11 paid moves. The eight-move route opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.
+At 075 the containment clear starts with G5–G6 and finishes in 10 paid moves. The other ten-move route opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.
 
 ## Board and device checks
 

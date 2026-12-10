@@ -704,6 +704,9 @@ void main() {
           span,
         );
         expect(shape.resolutions.single.origin, isNull);
+        expect(shape.resolutions.single.absorbed, {
+          if (suit == ElementTile.wand) at('D6'): ElementTile.wand2,
+        });
         expect(shape.cells, {
           for (var i = 0; i < deal.board.length; i++)
             if (deal.board[i] == suit) i,
@@ -719,27 +722,36 @@ void main() {
           containsAll([ElementTile.sword3, ElementTile.coin2]),
         );
         expect(deal.progress[suit], shape.cells.length);
+        if (suit == ElementTile.wand) {
+          expect(deal.board[at('D6')], ElementTile.wand2);
+        }
       }
       final path = deal.lesson!, cascade = deal.inspect(path)!;
       expect(cascade.kind, ElementMove.diamond);
       expect(deal.board[path.first], ElementTile.sword);
       expect(deal.board[at('F4')], ElementTile.sword3);
       expect(deal.board[at('G3')], ElementTile.coin2);
-      final three = cascade.resolutions[1], two = cascade.resolutions[2];
+      expect(cascade.resolutions.first.absorbed, {
+        at('E4'): ElementTile.sword2,
+      });
+      final [_, three, swords, coins] = cascade.resolutions;
       expect(three.refillBefore!.armed, [at('F6')]);
       expect(three.refillBefore!.board[at('G7')], ElementTile.coin2);
       expect(three.origin, at('F6'));
       expect(three.targets, contains(at('G7')));
-      expect(two.refillBefore!.armed, [at('G7')]);
-      expect(two.origin, at('G7'));
+      expect(three.refillBefore!.board[at('E7')], ElementTile.sword2);
+      expect(three.targets, contains(at('E7')));
+      expect(swords.refillBefore!.armed, [at('E7'), at('G7')]);
+      expect(swords.origin, at('E7'));
+      expect(coins.refillBefore!.armed, [at('G7')]);
+      expect(coins.origin, at('G7'));
       expect(deal.play(path), isTrue);
       expect(deal.lesson, isNull);
       expect(deal.moves, 3);
-      expect(cascade.resolutions, hasLength(3));
       for (final (route, suit) in [
         ('F1 G2 F3 E2 F1', ElementTile.cup),
-        ('B1 C2 B3 A2 B1', ElementTile.wand),
-        ('B1 C2 B3 A2 B1', ElementTile.cup),
+        ('F1 G2 F3 E2 F1', ElementTile.cup),
+        ('F1 G2 F3 E2 F1', ElementTile.wand),
       ]) {
         final practice = route.split(' ').map(at).toList();
         expect(deal.inspect(practice)!.kind, ElementMove.diamond);

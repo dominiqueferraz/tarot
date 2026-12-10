@@ -158,7 +158,7 @@ void showElementHelp(
       (
         HelpMechanic.elementDiamond,
         s.helpDiamondsTitle,
-        '${s.elementDiamond} ${s.elementStrokeDirection}',
+        '${s.elementDiamond} ${s.elementDiamondAbsorption} ${s.elementStrokeDirection}',
       ),
     if (revealed.contains(HelpMechanic.elementRankGoals))
       (
@@ -241,6 +241,8 @@ void showElementHelp(
                   else
                     _ElementDemo(example, artwork),
                 Text(caption),
+                if (topic == HelpMechanic.elementBlank)
+                  Text(s.elementRectangleAbsorption),
                 if (topic == HelpMechanic.arcanaReserve)
                   Text(s.reserveDrawRule),
                 if (topic == null) Text(s.elementGuidedStars),
@@ -2197,7 +2199,11 @@ class _ElementPageState extends State<ElementPage>
                               guided.path.first,
                               ...guided.resolutions.first.footprint,
                             ]
-                          : [...guided.path, ...watchedSulfur],
+                          : [
+                              ...guided.path,
+                              ...?guided.resolutions.firstOrNull?.absorbed.keys,
+                              ...watchedSulfur,
+                            ],
                     ),
                     explanation: _suggestCascade && deal.lesson == null
                         ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)

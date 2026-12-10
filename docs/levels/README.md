@@ -16,7 +16,18 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 ## Playable campaign calibration
 
-The same simulated players tried the previous and revised deals with decision seeds starting at 30000, held apart from the calibration and verification cohorts. The onboarding sample uses beginners. Later rows use limited-scan players who look for diamonds on one in four free turns and sometimes choose a weaker move. Each attempt starts with an empty reserve. [Player profiles and acceptance bands](../product-requirements.md#level-validation)
+With shape absorption, all 120 boards met their individual clear-rate bands in both standard simulated cohorts. The onboarding figures use beginner decisions. The remaining figures use limited-scan decisions. Each saved reference, alternate, recovery, and loss replays from a fresh deal. [Calibration tests](../../test/element_campaign_test.dart)
+
+| Difficulty | Attempts per cohort | Calibration clears | Verification clears |
+|---|---:|---:|---:|
+| Onboarding 001–011 | 2,816 | 2,816 (100.0%) | 2,816 (100.0%) |
+| Normal from 012 | 38,912 | 29,505 (75.8%) | 29,380 (75.5%) |
+| Hard | 13,312 | 6,668 (50.1%) | 6,772 (50.9%) |
+| Extra Hard | 3,584 | 895 (25.0%) | 885 (24.7%) |
+
+### Earlier held-out playtest simulation
+
+Before shape absorption, the same simulated players tried two revisions of the deals with decision seeds starting at 30000, held apart from the calibration and verification cohorts. The onboarding sample uses beginners. Later rows use limited-scan players who look for diamonds on one in four free turns and sometimes choose a weaker move. Each attempt starts with an empty reserve. [Player profiles and acceptance bands](../product-requirements.md#level-validation)
 
 | Difficulty | Levels | Attempts per revision | Previous clears | Revised clears |
 |---|---:|---:|---:|---:|
@@ -33,7 +44,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 ## Winning move orders
 
-All 120 playable levels cleared after a different scoring or setup stroke at each of the 1,185 free decisions on their reference clears. On 99 levels, two independent scoring strokes could trade places on the first free turn. The other 21 offered a winning opening choice and a scoring pair that could trade places later. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 21 paid moves. Tapping the Two first led to a clear in 24. All 120 levels also had a pair of goals the player could finish in either order. On 005 the lesson leaves Cups one short, but the player can still finish Coins first.
+With shape absorption, all 120 playable levels cleared after a different scoring or setup stroke at each of the 1,201 free decisions on their reference clears. On 99 levels, two independent scoring strokes could trade places on the first free turn. The other 21 offered a winning opening choice and a scoring pair that could trade places later. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 19 paid moves. Tapping the Two first led to a clear in 20. All 120 levels also had a pair of goals the player could finish in either order. On 005 the lesson leaves Cups one short, but the player can still finish Coins first.
 
 Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 

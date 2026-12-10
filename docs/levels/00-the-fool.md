@@ -18,7 +18,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
 | 009 · Night Fishing | Reprise | Cups and Coins | Keep a Three for a refill or tap now to complete the nearer quota. |
 | 010 · Market Day | Combination | All four suits | Use a large square for several counters, then trace whichever suit the square missed. |
-| 011 · The Crossing | Debut | Cups and Wands | Close the small Cups diamond, then the larger Wands diamond. Each clears its suit across the board. Close the Swords diamond around the Three of Swords at F4. It drops to F6 and fires into the Two of Coins at G7. After the guide, the board presents a Cups diamond to try independently. |
+| 011 · The Crossing | Debut | Cups and Wands | Close the small Cups diamond, then the larger Wands diamond. Each clears its suit across the board. The Wands diamond also fills the blank at D6 with a Two of Wands. Close the Swords diamond around the Three of Swords at F4. It drops to F6 and fires into the newly filled Two of Swords at E7 and the Two of Coins at G7. After the guide, the board presents a Cups diamond to try independently. |
 | 012 · The Ferry Bell | Practice | Swords and Coins | Choose the diamond suit according to the less complete counter, or close the square from B2 to E5 once a card reaches its edge at B4. |
 | 013 · The Upper Basin | Reprise | Cups and Swords | Use the sweep on one bank to prepare a square on the other. |
 | 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
@@ -46,28 +46,28 @@ Each row follows two saved plays. The loss column names the counters still short
 | 002 | 2 Coins | Coins trace D1–E1 | Rectangle A1–B5 |
 | 003 | 14 Cups | Wands trace B5–B6 | Rectangle B1–D2 |
 | 004 | 8 Wands | Coins trace C4–C5 | Square C1–F4 |
-| 005 | 15 Coins | Rectangle F1–G5 | Rectangle A6–F7 |
+| 005 | 15 Coins | F3 H3 H6 F6 F3 | B6 C6 D6 |
 | 006 | 5 Wands | Square E1–H4 | Wands trace F1–E3 |
-| 007 | 6 Wands | Square B4–D6 | Rectangle D1–E5 |
-| 008 | 10 Swords, 3 Coins | Wands trace C4–C3 | Square B3–E6 |
-| 009 | 21 Cups, 7 Coins | Swords trace H8–G7 | Square C4–F7 |
-| 010 | 12 Swords | 2 Wands into the blank at F7 | Square B4–F8 |
-| 011 | 11 Cups, 4 Wands | Wands trace C5 → C4 → B4 | Cups diamond F1–F3 |
-| 012 | 5 Swords | B2 C2 C3 C4 | B4 |
-| 013 | 1 Cup, 8 Swords | C1 C2 C3 | E4 F4 F3 |
-| 014 | 2 Wands | D2 F2 F3 D3 D2 | B1 D1 D4 B4 B1 |
-| 015 | 2 Coins | Swords trace A2–A1 | Rectangle C3–F4 |
-| 016 | 15 Salt, 1 Two | Rectangle E1–H3 | Rectangle E1–H6 |
-| 017 | 6 Salt | F2 → F3 | Rectangle A2–D5 |
-| 018 | 2 Salt | H5 → H4 → H3 → G3 | Rectangle A2–G5 |
-| 019 | 3 Salt | F3 → F4 → F5 → G5 | Square C1–G5 |
-| 020 | 1 Salt | Rectangle A1–H5 | F4 → G4 → G5 → F5 → F6 |
-| 021 | 4 Salt | F3 → H3 → H6 → F6 → F3 | F4 → G5 → F6 → E5 → F4 |
-| 022 | 3 Salt | E2 → E3 → E4 → E5 | E5 |
-| 023 | 6 Salt | A3 → B3 → C3 → C2 → C1 | C2 → C1 |
-| 024 | 14 Salt | C3 → C4 → B4 | C2 → G2 → G8 → C8 → C2 |
+| 007 | 6 Wands | D3 E3 E4 D4 D3 | E4 E3 F3 F2 G2 |
+| 008 | 10 Swords, 3 Coins | E3 F3 F4 F5 | A3 F3 F6 A6 A3 |
+| 009 | 21 Cups, 7 Coins | A5 B5 B6 | B1 H1 H2 B2 B1 |
+| 010 | 12 Swords | B2 C2 C7 B7 B2 | F5 G5 G6 |
+| 011 | 5 Cups, 6 Wands | D7 | B1 C1 C4 B4 B1 |
+| 012 | 7 Swords | B2 C2 C3 C4 | B4 |
+| 013 | 4 Swords | E4 F4 | C1 E1 E3 C3 C1 |
+| 014 | 5 Wands | D5 | C4 B4 B5 |
+| 015 | 3 Coins | D1 D2 | A1 D1 D4 A4 A1 |
+| 016 | 10 Salt | E1 H1 H4 E4 E1 | C1 H1 H6 C6 C1 |
+| 017 | 2 Salt | A1 C1 C6 A6 A1 | A3 E3 E6 A6 A3 |
+| 018 | 9 Salt | D2 F4 D6 B4 D2 | B2 G2 G4 B4 B2 |
+| 019 | 5 Salt | A1 D1 D5 A5 A1 | A1 G1 G4 A4 A1 |
+| 020 | 10 Salt | A2 D2 D3 A3 A2 | A1 H1 H5 A5 A1 |
+| 021 | 2 Salt | C2 B2 A2 | H5 |
+| 022 | 5 Salt | B1 E1 E4 B4 B1 | B4 B3 C3 C4 |
+| 023 | 1 Salt | C1 C2 B2 | C3 |
+| 024 | 7 Salt | B4 C4 C3 | C2 G2 G8 C8 C2 |
 
-The second Fool on 021 has winning shuffles at F3 on move 10 and G6 on move 13. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
+The second Fool on 021 has winning shuffles at G5 on moves 15 and 14. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
 
 ### Balance evidence
 
@@ -75,7 +75,7 @@ The blast-absorption revision cleared levels 001–120 by touch in Scenic on an 
 
 The calibration samples vary both what a player notices and what they choose. On 012–015 the refill can complete a diamond of an unfinished suit on every third turn. The [campaign calibration](README.md#playable-campaign-calibration) measures how often one is available. The limited-scan player looks for a diamond on one turn in four. The checker also records wins achieved entirely with orthogonal strokes and card actions after the guide.
 
-On 011, three independent diamonds and a rectangle clear in seven moves total. The rectangle-only free play route clears in eight total, and the Wands trace recovery clears in ten. All three routes earn three stars. The saved last-move clear earns one star. [Saved routes](../../test/element_replays.dart)
+On 011, the seven-move clear uses a free-play diamond. The eight-move alternative uses orthogonal strokes and a tap after the guide. The ten-move recovery starts by tapping the Two at D7. All three routes earn three stars. The last-move clear takes 26 paid moves and earns one star. [Saved routes](../../test/element_replays.dart)
 
 The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. Onboarding runs through The Crossing. From 012, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 

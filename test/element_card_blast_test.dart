@@ -202,6 +202,55 @@ void main() {
     });
   }
 
+  for (final (name, path, edge) in [
+    ('rectangle', 'B2 F2 F4 B4 B2', 'C2'),
+    ('diamond', 'D1 F3 D5 B3 D1', 'C2'),
+  ]) {
+    for (final suit in [ElementTile.cup, ElementTile.salt]) {
+      test(
+        '$name with ${suit.name} corners resolves ordinary and cracked blanks',
+        () {
+          final d = ElementDeal(puzzle);
+          final corners = path.split(' ').map(at).toList();
+          for (final cell in corners) {
+            d.board[cell] = suit;
+          }
+          final inside = at('D3'), outside = at('G3'), cracked = at('C3');
+          for (final cell in [inside, at(edge), outside]) {
+            d.board[cell] = ElementTile.blank;
+          }
+          d.board[cracked] = ElementTile.cracked;
+          final action = d.inspect(corners)!;
+          final wave = action.resolutions.single;
+          expect(wave.absorbed, {
+            if (suit.pip) inside: ElementTile.cup2,
+            if (suit.pip) at(edge): ElementTile.cup2,
+          });
+          expect(
+            wave.disappearing.intersection({
+              inside,
+              at(edge),
+              outside,
+              cracked,
+            }),
+            isEmpty,
+          );
+          expect(d.play(corners), isTrue);
+          expect(d.progress[ElementTile.two], isNull);
+          expect(
+            d.board.where((tile) => tile == ElementTile.cracked),
+            hasLength(1),
+          );
+          expect(
+            d.board.where((tile) => tile == ElementTile.cup2),
+            hasLength(suit.pip ? 2 : 0),
+          );
+          expect(d.board[outside], ElementTile.blank);
+        },
+      );
+    }
+  }
+
   test(
     'a blank falls as a Two, then another blast sets it off in the same move',
     () {

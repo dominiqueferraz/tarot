@@ -645,6 +645,16 @@ Future<void> replayElementChapter(
     await tester.ensureVisible(play);
     await tester.tap(play);
     await tester.pumpAndSettle();
+    if (puzzle.id == '011') {
+      await tester.tap(find.byTooltip(s.howToPlay));
+      await tester.pumpAndSettle();
+      await selectHelpLesson(tester, s, s.elementBlank);
+      expect(find.text(s.elementRectangleAbsorption), findsOneWidget);
+      await selectHelpLesson(tester, s, s.helpDiamondsTitle);
+      expect(find.textContaining(s.elementDiamondAbsorption), findsOneWidget);
+      await tester.tap(find.byTooltip(s.close));
+      await tester.pumpAndSettle();
+    }
     if (puzzle.id == '017') {
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
@@ -785,6 +795,16 @@ Future<void> replayElementChapter(
             ),
             findsOneWidget,
           );
+          if (deal.moves == 1) {
+            final blank = deal.size.parseCell('D6');
+            expect(stroke.resolutions.single.absorbed, {
+              blank: ElementTile.wand2,
+            });
+            final bubble = tester.getRect(
+              find.byKey(const Key('fool-help-bubble')),
+            );
+            expect(bubble.contains(center(blank)), isFalse);
+          }
           if (captureOpening != null) {
             await captureOpening('scenic-011-move-${deal.moves}-diamond-guide');
           }

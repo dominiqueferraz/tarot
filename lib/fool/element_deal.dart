@@ -290,7 +290,6 @@ class ElementDeal {
       if (!o.diamond)
         for (final i in o.area)
           if (board[i].pip ||
-              board[i].blankCard ||
               board[i] == ElementTile.wild ||
               (corner.element && corner.tracesWith(board[i])))
             i,
@@ -302,7 +301,17 @@ class ElementDeal {
       for (final i in o.area)
         if (board[i].numbered) i,
     };
-    return _resolve(kind, path, cells, cards);
+    return _resolve(
+      kind,
+      path,
+      cells,
+      cards,
+      shapeAbsorption: {
+        if (corner.pip)
+          for (final i in o.area)
+            if (board[i] == ElementTile.blank) i: corner.filledCard(2),
+      },
+    );
   }
 
   static const _saltMark = 1 << 4, _sulfurMark = 1 << 5;
@@ -741,6 +750,7 @@ class ElementDeal {
     Set<int> shapeCells,
     Set<int> cards, {
     bool prepared = false,
+    Map<int, ElementTile> shapeAbsorption = const {},
     List<List<int>> rays = const [],
     Map<int, int> sparkHits = const {},
   }) {
@@ -775,6 +785,7 @@ class ElementDeal {
             }).toSet();
       final firingCard = origin == null ? null : active.board[origin];
       final absorbed = <int, ElementTile>{
+        if (origin == null) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)
           for (final cell in footprint)
             if (active.board[cell] == ElementTile.blank)

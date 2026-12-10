@@ -114,6 +114,16 @@ class _HelpMove {
         for (final topic in topics) {
           examples.putIfAbsent(topic, () => move);
         }
+        if (action.kind == ElementMove.diamond &&
+            action.resolutions.first.absorbed.isNotEmpty &&
+            examples[HelpMechanic.elementDiamond]!
+                .stroke
+                .resolutions
+                .first
+                .absorbed
+                .isEmpty) {
+          examples[HelpMechanic.elementDiamond] = move;
+        }
         if (move.wildcardShapes.isNotEmpty) {
           examples[HelpMechanic.elementMagician] = move;
         }
@@ -146,6 +156,7 @@ class _HelpMove {
       for (final wave in stroke.resolutions) ...{
         ?wave.origin,
         ...wave.footprint,
+        ...wave.absorbed.keys,
       },
     };
     final xs = cells.map(grid.columnOf), ys = cells.map(grid.rowOf);
@@ -190,7 +201,9 @@ class _ElementDemo extends StatelessWidget {
         ? move.afterStrength
         : refill?.wallStrength ?? move.beforeStrength;
     final clear = wave?.disappearing ?? action.cells;
-    final targets = wave?.footprint ?? action.cells;
+    final targets = wave == null
+        ? action.cells
+        : {...wave.footprint, ...wave.absorbed.keys};
     final origin = wave?.origin;
     final path = action.path;
     ElementTile tileAt(int cell, int drawn) {

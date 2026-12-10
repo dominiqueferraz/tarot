@@ -222,12 +222,13 @@ void main() {
     },
   );
   test(
-    'a rectangle encloses an ingot and a press, and credits only the Copper',
+    'a rectangle collects an ingot and leaves an enclosed press blank fixed',
     () {
       final deal = fixture({'B3': '=', 'C3': 'i'});
       expect(deal.play(route('A2 D2 D4 A4 A2')), isTrue);
       expect(deal.progress, {ElementTile.copperOre: 1});
-      expect(deal.presses, isEmpty);
+      expect(deal.presses, {at('B3')});
+      expect(deal.board[at('B3')], ElementTile.press);
     },
   );
   test('reserve placement respects anchors and Grow promotes a pressed Three in place', () {

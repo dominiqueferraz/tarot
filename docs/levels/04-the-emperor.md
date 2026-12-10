@@ -35,33 +35,33 @@ Each saved route starts from a fresh deal. The four move counts are paid strokes
 
 | Level | Tier | Base par | Clear / alternate / recovery / last-move | Recoverable miss → higher-scoring option | Outstanding at limit | Clears per 512, calibration / verification |
 |---|---|---:|---|---|---|---|
-| 101 | Normal | 23 | 11 / 12 / 14 / 27 | C2 B2 A2 → E1 F1 | 5 salt, 2 sulfur | 388 / 403 |
-| 102 | Normal | 24 | 8 / 14 / 14 / 29 | E4 E3 D3 D2 → D2 D3 E3 E4 | 2 salt | 382 / 397 |
-| 103 | Normal | 22 | 8 / 10 / 11 / 29 | C5 C4 D4 → C4 D4 D5 C5 | 1 iron | 387 / 376 |
-| 104 | Hard | 15 | 6 / 9 / 13 / 20 | B3 → B2 C2 C3 | 1 iron | 262 / 253 |
-| 105 | Normal | 25 | 11 / 12 / 13 / 29 | D3 → B2 E2 E5 B5 B2 | 4 salt | 377 / 368 |
-| 106 | Normal | 26 | 10 / 12 / 14 / 30 | C5 B5 → D5 | 1 salt | 369 / 390 |
-| 107 | Hard | 19 | 8 / 9 / 11 / 23 | D5 C5 C6 D6 → A2 F2 F5 A5 A2 | 1 iron | 256 / 255 |
-| 108 | Normal | 23 | 8 / 11 / 10 / 27 | C3 B3 → E4 E5 F5 | 2 salt | 374 / 383 |
-| 109 | Extra Hard | 10 | 7 / 7 / 9 / 12 | D4 E4 E5 D5 D6 → F1 F2 | 4 salt | 151 / 140 |
-| 110 | Normal | 27 | 11 / 12 / 12 / 33 | B4 → B2 B3 | 6 salt | 382 / 368 |
-| 111 | Normal | 23 | 12 / 12 / 14 / 27 | A2 D2 D5 A5 A2 → F1 F2 | 4 salt, 3 sulfur | 376 / 359 |
-| 112 | Normal | 24 | 10 / 10 / 15 / 30 | D2 → F2 F3 | 1 iron | 377 / 393 |
-| 113 | Hard | 18 | 8 / 9 / 10 / 21 | F4 → C2 | 2 salt | 250 / 241 |
-| 114 | Hard | 15 | 6 / 7 / 9 / 18 | C5 D5 E5 → B5 C5 D5 | 1 iron | 239 / 255 |
-| 115 | Normal | 24 | 9 / 13 / 13 / 29 | E2 → E4 F4 | 8 salt | 374 / 362 |
-| 116 | Hard | 17 | 7 / 10 / 10 / 20 | C5 C6 D6 → C5 D5 D6 C6 | 1 iron | 253 / 246 |
-| 117 | Extra Hard | 12 | 7 / 9 / 10 / 15 | D6 → F1 F2 | 1 copper | 118 / 127 |
-| 118 | Hard | 18 | 9 / 10 / 11 / 21 | D4 → D6 | 2 salt, 1 iron | 241 / 258 |
-| 119 | Normal | 22 | 8 / 10 / 12 / 30 | C2 → B5 C5 | 2 salt | 365 / 379 |
-| 120 | Hard | 18 | 7 / 8 / 11 / 23 | A6 B6 C6 D6 → F2 | 1 salt, 1 sulfur | 259 / 263 |
+| 101 | Normal | 23 | 11 / 12 / 14 / 27 | C2 B2 A2 → E1 F1 | 2 salt | 392 / 401 |
+| 102 | Normal | 24 | 9 / 14 / 14 / 29 | D4 → D2 D3 E3 | 2 salt | 388 / 396 |
+| 103 | Normal | 22 | 9 / 10 / 11 / 29 | A6 A5 B5 → G4 | 1 iron | 388 / 376 |
+| 104 | Hard | 16 | 7 / 9 / 13 / 20 | B3 → B2 C2 C3 | 1 iron | 271 / 252 |
+| 105 | Normal | 25 | 11 / 13 / 13 / 29 | D3 → B2 E2 E5 B5 B2 | 4 salt | 377 / 368 |
+| 106 | Normal | 26 | 10 / 12 / 14 / 30 | F1 E1 → B2 C2 | 1 salt | 374 / 390 |
+| 107 | Hard | 21 | 7 / 9 / 11 / 24 | D5 C5 C6 D6 → A2 F2 F5 A5 A2 | 5 salt | 241 / 265 |
+| 108 | Normal | 23 | 11 / 11 / 11 / 27 | F4 → B3 C3 | 2 salt | 395 / 400 |
+| 109 | Extra Hard | 12 | 8 / 8 / 9 / 14 | E5 → D5 | 3 salt | 150 / 134 |
+| 110 | Normal | 27 | 11 / 12 / 12 / 33 | B4 → B2 B3 | 6 salt | 391 / 373 |
+| 111 | Normal | 22 | 10 / 16 / 14 / 27 | B4 B3 C3 C2 → B2 C2 C3 B3 B4 B5 | 6 salt, 1 sulfur | 407 / 365 |
+| 112 | Normal | 25 | 10 / 10 / 15 / 30 | D2 → F2 F3 | 1 iron | 377 / 396 |
+| 113 | Hard | 18 | 8 / 9 / 10 / 21 | F4 → C2 | 2 salt | 256 / 244 |
+| 114 | Hard | 15 | 6 / 7 / 9 / 18 | C5 D5 E5 → B5 C5 D5 | 1 iron | 244 / 259 |
+| 115 | Normal | 24 | 9 / 13 / 13 / 29 | E2 → E4 F4 | 8 salt | 375 / 363 |
+| 116 | Hard | 17 | 7 / 10 / 10 / 20 | C5 C6 D6 → C5 D5 D6 C6 | 1 iron | 253 / 247 |
+| 117 | Extra Hard | 12 | 7 / 9 / 10 / 15 | D6 → F1 F2 | 1 copper | 114 / 124 |
+| 118 | Hard | 18 | 9 / 10 / 11 / 21 | D4 → D6 | 2 salt, 1 iron | 246 / 259 |
+| 119 | Normal | 23 | 8 / 10 / 12 / 30 | C2 → B5 C5 | 2 salt | 367 / 382 |
+| 120 | Hard | 18 | 9 / 8 / 11 / 23 | A6 B6 C6 D6 → F2 | 1 salt, 1 sulfur | 255 / 262 |
 
 The saved power routes compare firing a dealt trump with holding it through the clear. On 111 Order can fire on the opening move, fire after the Three has shifted the board, or stay unused. The Extra Hard checks replay the highest immediately scoring move in board order, then repeat with 128 shuffled tie breaks. [Bridge deal tests](../../test/bridge_deals_test.dart)
 
 | Level | Dealt trump | Moves using / saving |
 |---|---|---|
-| 108 | Popess | 8 / 11 |
-| 111 | Emperor | 13 / 13 |
+| 108 | Popess | 11 / 12 |
+| 111 | Emperor | 13 / 18 |
 | 112 | Emperor | 10 / 13 |
 | 113 | Emperor | 8 / 13 |
 | 114 | Emperor | 7 / 8 |
