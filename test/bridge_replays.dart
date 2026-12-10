@@ -271,6 +271,8 @@ const bridgeReplays = <String, Map<String, String>>{
         'D5 C5;B2;C1 D2 C3 B2 C1;C3 C2 B2 A2;C4;E2 F2 F3 E3 E4;B1 B2 B3 C3;C2 B2;B2 B1 C1',
     'withoutEmperor':
         'D5 C5;B2;C1 D2 C3 B2 C1;A2 B2 C2;F5 E5 E4;B2 F2 F4 B4 B2;C3 C2 B2;C3 C2 B2 B3;D1 D2 C2;C2',
+    'orderShortcut':
+        'D5 C5;B2;C1 D2 C3 B2 C1;C3 C2 B2 A2;C4;E2 F2 F3 E3 E4;B1 B2 B3 C3;B1 B2 C2',
   },
   '116': {
     'clear':
@@ -334,6 +336,8 @@ const bridgeReplays = <String, Map<String, String>>{
         'D6;E6 F6;G2 F2 F3 E3;E4;A1 B1;B6 B7 C7 D7 E7 F7 F6;C2 B2 B3;F2 F3 E3;B3 B2',
     'withoutEmperor':
         'F2;E6 F6;G2 F2 F3 E3;B3;D4 E4 E5 E6 F6;F4 E4 E3 F3 F2;E3 H3 H6 E6 E3;H3;E3 H3 H6 E6 E3;G1 G2 G3 F3',
+    'orderShortcut':
+        'D6;E6 F6;G2 F2 F3 E3;E4;B2 C2 C3 B3 B2;B1 B2 B3 C3;A5 B5 B4;C2 B2 B1',
   },
   '119': {
     'clear':

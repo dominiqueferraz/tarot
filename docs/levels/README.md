@@ -31,6 +31,12 @@ On 012–015, the share of free turns offering a diamond of an unfinished suit r
 
 The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simulator running iOS 27.0. They exercised level previews, board gestures, progress and the return to the path. The host suite also exercised the campaign at Android phone dimensions.
 
+## Winning move orders
+
+All 120 playable levels cleared after a different scoring or setup stroke at each of the 1,185 free decisions on their reference clears. On 99 levels, two independent scoring strokes could trade places on the first free turn. The other 21 offered a winning opening choice and a scoring pair that could trade places later. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 21 paid moves. Tapping the Two first led to a clear in 24. All 120 levels also had a pair of goals the player could finish in either order. On 005 the lesson leaves Cups one short, but the player can still finish Coins first.
+
+Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+
 ## Entry
 
 | Field | Question |

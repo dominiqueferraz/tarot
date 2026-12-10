@@ -32,6 +32,7 @@ void main() {
     test('element deal ${p.id} clears, recovers and loses on its budget', () {
       final runs = elementReplays[p.id]!;
       final reference = runs['clear']!.split(';').length;
+      final fastest = fastestElementClear(runs);
       expect(reference, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
       final target = elementWinTarget(p);
@@ -101,7 +102,7 @@ void main() {
         if (probe.won) {
           expect(
             probe.route.length,
-            greaterThanOrEqualTo(reference),
+            greaterThanOrEqualTo(fastest),
             reason: 'seed $seed',
           );
         }
@@ -124,7 +125,7 @@ void main() {
             clears++;
             expect(
               run.route.length,
-              greaterThanOrEqualTo(reference),
+              greaterThanOrEqualTo(fastest),
               reason: '${p.id} ${style.name} seed $seed found a faster clear',
             );
           }
@@ -216,7 +217,7 @@ void main() {
       }
       final missed = local.where((r) => r.recovered);
       summary.add(
-        "${p.id} | $goals | $reference | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length}",
+        "${p.id} | $goals | $fastest | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length}",
       );
     });
   }

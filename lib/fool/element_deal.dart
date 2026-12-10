@@ -934,9 +934,13 @@ class ElementDeal {
         expected.indexed.every((p) => p.$2 == stroke.path[p.$1]);
   }
 
-  Iterable<ElementStroke> options({int traceDepth = 4}) sync* {
+  Iterable<ElementStroke> options({
+    int traceDepth = 4,
+    bool followOptionalGuide = true,
+  }) sync* {
     if (finished) return;
-    if (lesson case final route?) {
+    if (lesson case final route?
+        when !level.optionalGuide || followOptionalGuide) {
       final action = inspect(route);
       if (action != null) yield action;
       return;

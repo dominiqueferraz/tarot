@@ -20,6 +20,9 @@ const orchardReplays = <String, Map<String, String>>{
         'C5 D5;E4;A3 F3 F5 A5 A3;C5 B5 B4 C4;C3 C4;F5 F4 E4 D4;F1 F2;A3 D3 D5 A5 A3;B5 C5;'
         'B1 B2 B3 C3 C4;B1 B2;B1',
     'completeCoinCorner': 'E1 F1;A3 C3 C5 A5 A3;E4;D5 C5 B5;F2 F1;A3 D3 D5 A5 A3;B5 C5 C4 D4;B1 B2 A2;C5 B5;C3 C4;A3 D3 D5 A5 A3;B4 B5 C5;C4 C3 B3 B2',
+    'orderShortcut':
+        'E1 F1;B3 B4 C4 D4;A3 F3 F5 A5 A3;C4 B4 B3;B1 B2 B3 C3 C4 C5 B5;C5 C4 B4 B3 B2;'
+        'A1 B1 B2',
   },
   '077': {
     'clear':
@@ -89,6 +92,9 @@ const orchardReplays = <String, Map<String, String>>{
         'D4 D3;D2 E2 E3 E4;F4 E4 D4 C4;D2 F2 F5 D5 D2;F2 E2;C3 C2 B2;C4 C3 C2 B2;C2 C3 C4;'
         'C1 E3 C5 A3 C1;E1 E2 E3 F3;D4 D3;F2 E2;C5 C4;C1 B1;C4 C5;D4 D3 D2;E3 E4 E5;E3 D3;'
         'C3 D3;C1 E1 E4 C4 C1;E1 E2;D2 C2;D2 D1;C4 C5',
+    'orderShortcut':
+        'D3 C3 C2 B2;E3;C1 D2 C3 B2 C1;A3 B3 C3;A2 E2 E4 A4 A2;C4 C3 B3 A3;B3 B4 C4;'
+        'C3 C2 B2 B1;B1 C2 B3 A2 B1;E1 D1 C1 C2;C2 B2 B1;B2 B1 C1',
   },
   '081': {
     'clear':
@@ -344,6 +350,10 @@ const orchardReplays = <String, Map<String, String>>{
         'C4 D4;A3 D3 D4 A4 A3;C2 C1 B1',
     'withEmpress': 'D5;E2 D2 D3 D4 D5;D5;B1;B2 D2 D4 B4 B2;C2 C3 B3 B2;D1 C1;B2;A3;B3;A1 D1 D3 A3 A1;B3 D3 D5 B5 B3;C4 C5 B5 B4;B3 B2 C2 C3;B1 B2 C2;A1 D1 D3 A3 A1;B1 B2 C2 C3;C1 C2',
     'withoutEmpress': 'E4;F3 E3 E4 D4;B1 C1;B3 E3 E5 B5 B3;B2 B1 C1 C2 D2;B1 C1 C5 B5 B1;C5 B5 B4 B3 B2 A2;C1 C2 B2 B3 B4;B3 B2 B1;A1 C1 C3 A3 A1;B3 C3 C2 B2;C2 C3;A1 D1 D2 A2 A1;B1 C1',
+    'orderShortcut':
+        'E4;F3 E3 E4 D4;B1 C1;B3 E3 E5 B5 B3;B2 B1 C1 C2 D2;B1 C1 C5 B5 B1;'
+        'C5 B5 B4 B3 B2 A2;C1 C2 B2 B3 B4;B3 B2 B1;A1 C1 C3 A3 A1;C3 C2 B2 A2;'
+        'B1 D1 D4 B4 B1;B1 C1 C2 B2 B1',
   },
   '095': {
     'clear':

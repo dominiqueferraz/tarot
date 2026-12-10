@@ -1,7 +1,14 @@
+import 'dart:math';
+
 import 'archivist_replays.dart';
 import 'bridge_replays.dart';
 import 'magician_replays.dart';
 import 'orchard_replays.dart';
+
+int fastestElementClear(Map<String, String> routes) => routes.entries
+    .where((entry) => entry.key != 'loss')
+    .map((entry) => entry.value.split(';').length)
+    .reduce(min);
 
 const elementReplays = <String, Map<String, String>>{
   '001': {
@@ -54,6 +61,10 @@ const elementReplays = <String, Map<String, String>>{
         'D6 C6;D2 E2;E4 E5;E4 E3;D3 D4;C5 C4;C5 C4;B1 B2;D3 D4;E2 E3;E3 D3;E5 F5',
   },
   '005': {
+    'goalOrder':
+        'A4 B4 B3;B4;E1 E2 E3;F1 F2 F3 F4;F4;A3 B3 B2;A1 C1 C3 A3 A1;A6 D6 D9 A9 A6;'
+        'C6 B6 B5 A5;C4 D4;F3 F4 G4;C5 C4;C1 B1;F6 F7 F8;D5 D4;H5 H6;G3 H3 H4;H4 H3;'
+        'C8 C9;A2 A1;G4 H4;H4 H3;G6 F6 F5 E5',
     'clear':
         'A4 B4 B3;B4;E1 E2 E3;F1 F2 F3 F4;F4;A3 B3 B2;A1 C1 C3 A3 A1;A6 D6 D9 A9 A6;'
         'F1 G1 G5 F5 F1;A6 F6 F7 A7 A6;A5 G5 G6 A6 A5;E1 F1 F5 E5 E1',
@@ -278,6 +289,11 @@ const elementReplays = <String, Map<String, String>>{
         'B4 F4 F6 B6 B4;A3 D3 D6 A6 A3;B1 F1 F6 B6 B1;A1 D1 D6 A6 A1',
   },
   '018': {
+    'goalOrder':
+        'C4 C5 B5;C2 H2 H6 C6 C2;B4 C4 C3;F4 F5;F1 F2 G2 G3;E2;G3 F3 F2;A2 G2 G5 A5 A2;'
+        'A2 G2 G5 A5 A2;A1 F1 F5 A5 A1;B1 F1 F5 B5 B1;B4 G4 G5 B5 B4;A1 D1 D3 A3 A1;'
+        'A1 D1 D4 A4 A1;A1 D1 D5 A5 A1;C3 B3 B2;G3 G2;F2 G2 G3 G4;B2 H2 H4 B4 B2;'
+        'G6 G5 G4 G3;B2 B3 C3 C4;A1 D1 D4 A4 A1',
     'clear':
         'B5 C5 C4;C2 H2 H6 C6 C2;B4 C4 C3;F5 F4;G3 G2 F2 F1;E2;F2 F3 G3;H5 H4 H3 G3;'
         'A2 G2 G5 A5 A2;B1 F1 F5 B5 B1;A2 G2 G5 A5 A2;B2 G2 G5 B5 B2;B1 F1 F5 B5 B1;'
@@ -330,6 +346,10 @@ const elementReplays = <String, Map<String, String>>{
         'F3 G3 G4 F4 F3;A2 D2 D4 A4 A2;G4 G3;B4 C4 C6 B6 B4;D6;A3 D3 D6 A6 A3',
   },
   '020': {
+    'goalOrder':
+        'C4 C5 B5;D5 D4;A2 A3;D1 E1;C1 C2 B2;B1 C1;C1 B1;B2;A1 H1 H5 A5 A1;'
+        'B4 G4 G5 B5 B4;B1 G1 G5 B5 B1;B1 G1 G5 B5 B1;B1 G1 G5 B5 B1;F2 F3 G3 G2;'
+        'B5 C5 C4;C1 B1 B2 C2;A1 F1 F3 A3 A1;B1 C1 C2;F3 F2;C2',
     'clear':
         'D2 F4 D6 B4 D2;B2 G2 G4 B4 B2;G1 F1 F2;F1 H1 H5 F5 F1;C1 G1 G5 C5 C1;'
         'B1 G1 G5 B5 B1;B4 F4 F5 B5 B4;C1 G1 G5 C5 C1;C1 G1 G5 C5 C1;C1 F1 F6 C6 C1;'
@@ -395,6 +415,10 @@ const elementReplays = <String, Map<String, String>>{
         'F3 G3 G6 F6 F3;F3 F4 E4 E5;G1 G2 F2 F1;G6;B4 C4 C3;C4 C3;H6 H5 G5;G3 G4 H4 H3;'
         'C1 H1 H3 C3 C1;F2 F1 G1 G2;C4 C3 C2;C2 C1;E1 G1 G6 E6 E1;F4 F5 F6 G6;F4 G4 G3 F3;'
         'G1 F1 F2 G2;C1 H1 H4 C4 C1;F1 G1 G5 F5 F1',
+    'orderShortcut':
+        'A2;F3 H3 H6 F6 F3;G6 G5 H5 H6;F4 G5 F6 E5 F4;F1 H1 H5 F5 F1;A1 H1 H5 A5 A1;'
+        'E1 H1 H4 E4 E1;F4 G5 F6 E5 F4;E2 H2 H5 E5 E2;A1 D1 D5 A5 A1;C1 G1 G5 C5 C1;'
+        'C1 G1 G5 C5 C1',
   },
   '022': {
     'clear':
@@ -458,6 +482,10 @@ const elementReplays = <String, Map<String, String>>{
         'E2 H2 H3 E3 E2;H3;A1 B1 B6 A6 A1;B3 C3 C5 B5 B3;C3 G3 G4 C4 C3;A3 D3 D5 A5 A3;C1;'
         'B1 C1 C5 B5 B1;E4 E5 F5 G5;B4 B5 B6;B2;B2 C2 C3 B3 B2;F3 F2 G2 G1;F2 G2 G5 F5 F2;'
         'F3 G3 G5 F5 F3',
+    'orderShortcut':
+        'A5 B5 C5 D5 E5;E5;D5 D4 D3 E3 F3;D3 E4 D5 C4 D3;E1 H1 H6 E6 E1;E1 H1 H4 E4 E1;'
+        'E2 H2 H6 E6 E2;F1 G1 G6 F6 F1;E1 H1 H6 E6 E1;F2 G2 G6 F6 F2;E2 H2 H6 E6 E2;'
+        'F1 G1 G5 F5 F1;E1 H1 H5 E5 E1',
   },
   '024': {
     'clear':
