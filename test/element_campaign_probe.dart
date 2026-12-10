@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 typedef ElementRun = ({
@@ -16,6 +17,7 @@ typedef ElementRun = ({
   int freeBoards,
   int targetDiamondBoards,
   int freeDiamonds,
+  int longestSuitDrought,
 });
 
 enum ElementPlayStyle { search, local, beginner }
@@ -42,6 +44,8 @@ ElementRun probeElementLevel(
   var traceMoves = 0, traceGain = 0, outlineMoves = 0, outlineGain = 0;
   var freeBoards = 0, targetDiamondBoards = 0, freeDiamonds = 0;
   final suitGoals = deal.level.goals.keys.where((t) => t.pip).toSet();
+  final missingSuitTurns = <ElementTile, int>{};
+  var longestSuitDrought = 0;
   while (!deal.finished) {
     final options = deal
         .options(traceDepth: seed % 5 == 0 ? 7 : 4)
@@ -61,6 +65,19 @@ ElementRun probeElementLevel(
     }
     if (deal.lesson == null) {
       freeBoards++;
+      for (final suit in suitGoals) {
+        if ((deal.progress[suit] ?? 0) >= deal.level.goals[suit]! ||
+            deal.board.contains(suit)) {
+          missingSuitTurns.remove(suit);
+        } else {
+          final turns = missingSuitTurns.update(
+            suit,
+            (turns) => turns + 1,
+            ifAbsent: () => 1,
+          );
+          longestSuitDrought = max(longestSuitDrought, turns);
+        }
+      }
       if (puzzle.allowsDiamonds &&
           suitGoals.isNotEmpty &&
           options.any((move) {
@@ -202,6 +219,7 @@ ElementRun probeElementLevel(
     targetDiamondBoards: targetDiamondBoards,
     freeBoards: freeBoards,
     freeDiamonds: freeDiamonds,
+    longestSuitDrought: longestSuitDrought,
   );
 }
 

@@ -37,6 +37,8 @@ The default catalog opens with four one-pip suits. Players trace matching pips t
 
 On Normal deals, after two consecutive free moves that leave all unfinished counters unchanged, the refill looks for a scoring shape with at least one newly dealt pip. It can also do this on the second turn of each three-turn cycle after one miss on a suit-quota board. From the diamond debut, Normal suit-quota boards also try to complete a diamond of an unfinished suit when a free-play stroke ends on a multiple of three. The dedicated diamond lesson favours its practice shapes throughout free play. The recovery refill favours rectangles on two turns of the cycle and diamonds on the third once unlocked. When it can form neither an outline of an unfinished suit nor an outline around a needed piece, it tries an adjacent pair of a needed suit. These adjustments use incoming pips. Shuffle and Transmute keep their own placements.
 
+On Normal suit-quota boards, the final free-play refill also checks each unfinished suit that had fewer than two Aces before the move. If the suit is still short, it tries to form an adjacent pair using at least one incoming Ace. If a pair cannot fit and the suit is absent, it tries to deal one Ace. These adjustments apply when another counter advances too. They only change incoming Aces and leave at least two Aces of any other unfinished suit they draw from.
+
 The archive introduces the Five’s ring and the orchard introduces the Six’s longer diagonals. The footprints for Seven and Ten are open.
 
 Eight reaches the first three cells in each of the four orthogonal directions. Nine reaches the first three cells along each of the four diagonals.

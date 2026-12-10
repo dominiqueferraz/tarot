@@ -1046,6 +1046,9 @@ class ElementDeal {
     final trackRecovery =
         puzzle.difficulty == PuzzleDifficulty.normal && lesson == null;
     final hasSuitGoals = level.goals.keys.any((tile) => tile.pip);
+    final scarceSuits = trackRecovery && hasSuitGoals
+        ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
+        : const <ElementTile>[];
     final before = trackRecovery ? _remainingGoals : 0;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     _scorelessMoves = trackRecovery && _remainingGoals == before
@@ -1065,15 +1068,19 @@ class ElementDeal {
               puzzle.allowsDiamonds &&
               moves % 3 == 0 &&
               hasSuitGoals;
-      if ((moves % 3 != 0 || practiceDiamonds || helpRefill) &&
-          stroke.kind != ElementMove.renew &&
+      if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
-        _guideRefill(
-          incoming,
-          stroke,
-          helpRefill: helpRefill,
-          practiceDiamonds: practiceDiamonds,
-        );
+        if (moves % 3 != 0 || practiceDiamonds || helpRefill) {
+          _guideRefill(
+            incoming,
+            stroke,
+            helpRefill: helpRefill,
+            practiceDiamonds: practiceDiamonds,
+          );
+        }
+        if (scarceSuits.isNotEmpty) {
+          _restoreScarceSuits(incoming, scarceSuits);
+        }
       }
       if (level.saltEvery > 0 && stroke.kind == ElementMove.rectangle) {
         final corners = size.rectangleCorners(stroke.path)!;
@@ -1369,6 +1376,48 @@ class ElementDeal {
     (sum, goal) => sum + math.max(0, goal.value - (progress[goal.key] ?? 0)),
   );
 
+  Iterable<ElementTile> get _unfinishedSuits => level.goals.entries
+      .where((goal) => goal.key.pip && (progress[goal.key] ?? 0) < goal.value)
+      .map((goal) => goal.key);
+
+  int _pipCount(ElementTile suit) => board.where((tile) => tile == suit).length;
+
+  void _restoreScarceSuits(Set<int> incoming, List<ElementTile> scarce) {
+    final needed = _unfinishedSuits.toSet();
+    for (final suit in scarce.where(needed.contains)) {
+      final count = _pipCount(suit);
+      if (count >= 2) continue;
+      final donors = incoming.where((cell) {
+        final pip = board[cell];
+        return pip.pip &&
+            pip != suit &&
+            (!needed.contains(pip) || _pipCount(pip) > 2);
+      }).toSet();
+      final besideSuit = donors
+          .where((cell) => size.neighbours(cell).any((i) => board[i] == suit))
+          .firstOrNull;
+      if (besideSuit != null) {
+        board[besideSuit] = suit;
+        continue;
+      }
+      final pair = [
+        for (final cell in donors)
+          for (final next in size.neighbours(cell))
+            if (donors.contains(next) &&
+                (board[cell] != board[next] ||
+                    !needed.contains(board[cell]) ||
+                    _pipCount(board[cell]) > 3))
+              (cell, next),
+      ].firstOrNull;
+      if (pair != null) {
+        final (first, second) = pair;
+        board[first] = board[second] = suit;
+      } else if (donors.firstOrNull case final spare? when count == 0) {
+        board[spare] = suit;
+      }
+    }
+  }
+
   void _guideRefill(
     Set<int> incoming,
     ElementStroke previous, {
@@ -1380,13 +1429,7 @@ class ElementDeal {
     var bestScore = -100, bestPriority = 0;
     final onlyDiamonds = moves % 3 == 0 && !helpRefill;
     final scoringSuits = practiceDiamonds || helpRefill
-        ? level.goals.entries
-              .where(
-                (goal) =>
-                    goal.key.pip && (progress[goal.key] ?? 0) < goal.value,
-              )
-              .map((goal) => goal.key)
-              .toList()
+        ? _unfinishedSuits.toList()
         : const <ElementTile>[];
     final previousCorners = switch (previous.kind) {
       ElementMove.rectangle => size.rectangleCorners(previous.path),

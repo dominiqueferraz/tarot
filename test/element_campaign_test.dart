@@ -20,8 +20,8 @@ void main() {
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
   final summary = <String>[
-    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3) | Free turns offering an unfinished suit diamond | Clears without a free-play diamond | Clears after passing up visible progress',
-    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
+    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3) | Free turns offering an unfinished suit diamond | Clears without a free-play diamond | Clears after passing up visible progress | Longest unfinished-suit drought (turns)',
+    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
   ];
   tearDownAll(() {
     final file = File('build/element-difficulty.md');
@@ -92,9 +92,18 @@ void main() {
       if (p.elements!.saltEvery > 0) {
         expect(repeats, lessThanOrEqualTo((reference * .45).ceil()));
       }
+      final hasSuitGoals = p.elements!.goals.keys.any((tile) => tile.pip);
+      var longestSuitDrought = 0;
+      void recordSupply(ElementRun run) {
+        if (run.longestSuitDrought > longestSuitDrought) {
+          longestSuitDrought = run.longestSuitDrought;
+        }
+      }
+
       var eligible = 0, wins = 0;
       for (var seed = 0; seed < 128; seed++) {
         final probe = probeElementLevel(p, seed);
+        recordSupply(probe);
         if (seed % 7 != 6 && seed % 4 != 1) {
           eligible++;
           if (probe.won) wins++;
@@ -118,6 +127,7 @@ void main() {
           var clears = 0;
           for (var seed = firstSeed; seed < firstSeed + count; seed++) {
             final run = probeElementLevel(p, seed, style: style);
+            recordSupply(run);
             if (style == ElementPlayStyle.local) local.add(run);
             ratings[run.stars]++;
             if (!run.won) continue;
@@ -175,6 +185,10 @@ void main() {
 
       final scanning = checkAttempts(ElementPlayStyle.local);
       final beginner = opening ? checkAttempts(ElementPlayStyle.beginner) : '—';
+      if (hasSuitGoals) {
+        expect(longestSuitDrought, lessThanOrEqualTo(1), reason: p.id);
+      }
+      final suitDrought = hasSuitGoals ? '$longestSuitDrought' : '—';
       final afterGuide = ElementDeal(p);
       while (afterGuide.lesson != null) {
         expect(afterGuide.play(afterGuide.lesson!), isTrue);
@@ -203,7 +217,7 @@ void main() {
           .map((e) => '${e.value} ${e.key.name}')
           .join(' + ');
       var targetDiamonds = '—';
-      if (p.allowsDiamonds && p.elements!.goals.keys.any((t) => t.pip)) {
+      if (p.allowsDiamonds && hasSuitGoals) {
         final offered = local.fold(0, (n, run) => n + run.targetDiamondBoards);
         final turns = local.fold(0, (n, run) => n + run.freeBoards);
         expect(offered / turns, greaterThanOrEqualTo(.10), reason: p.id);
@@ -217,10 +231,44 @@ void main() {
       }
       final missed = local.where((r) => r.recovered);
       summary.add(
-        "${p.id} | $goals | $fastest | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length}",
+        "${p.id} | $goals | $fastest | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length} | $suitDrought",
       );
     });
   }
+  test('Bank Path refills absent Coins even while Cups score', () {
+    final puzzle = catalog.puzzles.firstWhere((p) => p.id == '015');
+    final deal = ElementDeal(puzzle);
+    final prefix =
+        'C3 F3 F4 C4 C3;D5 C5;D1 E1 E3 D3 D1;A1 D1 D4 A4 A1;'
+        'B2 E2 E5 B5 B2;C4 B4 B5 C5;C1 E1 E2 C2 C1;C2 C3 B3;'
+        'C1 C2 C3;B3;D2 C2 B2 B3;F3 E3';
+    for (final step in prefix.split(';')) {
+      expect(
+        deal.play(step.split(' ').map(puzzle.size.parseCell).toList()),
+        isTrue,
+      );
+    }
+    expect(deal.progress[ElementTile.coin], 20);
+    expect(deal.board, isNot(contains(ElementTile.coin)));
+    final cups = deal.progress[ElementTile.cup]!;
+    expect(
+      deal.play(['D1', 'E1', 'F1'].map(puzzle.size.parseCell).toList()),
+      isTrue,
+    );
+    expect(deal.progress[ElementTile.cup], greaterThan(cups));
+    expect(deal.progress[ElementTile.coin], 20);
+    expect(
+      deal
+          .options(traceDepth: 2)
+          .any(
+            (move) =>
+                move.kind == ElementMove.trace &&
+                deal.board[move.path.first] == ElementTile.coin,
+          ),
+      isTrue,
+    );
+  });
+
   test('element debuts carry their goals and unlocked card ranks forward', () {
     for (final puzzle in catalog.puzzles) {
       final number = int.parse(puzzle.id);

@@ -55,8 +55,8 @@ Each row follows two saved plays. The loss column names the counters still short
 | 011 | 5 Cups, 6 Wands | D7 | B1 C1 C4 B4 B1 |
 | 012 | 7 Swords | B2 C2 C3 C4 | B4 |
 | 013 | 4 Swords | E4 F4 | C1 E1 E3 C3 C1 |
-| 014 | 5 Wands | D5 | C4 B4 B5 |
-| 015 | 3 Coins | D1 D2 | A1 D1 D4 A4 A1 |
+| 014 | 1 Wand, 1 Sword | D5 | C4 B4 B5 |
+| 015 | 3 Coins | A4 B4 C4 | E1 D1 D2 |
 | 016 | 10 Salt | E1 H1 H4 E4 E1 | C1 H1 H6 C6 C1 |
 | 017 | 2 Salt | A1 C1 C6 A6 A1 | A3 E3 E6 A6 A3 |
 | 018 | 9 Salt | D2 F4 D6 B4 D2 | B2 G2 G4 B4 B2 |
