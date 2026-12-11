@@ -3109,18 +3109,22 @@
       },
       "goals": {
         "a": 20,
-        "u": 27,
+        "u": 13,
         "3": 1
       },
       "seed": 505648,
       "maxRank": 6,
       "saltEvery": 5,
       "sulfurEvery": 5,
+      "sulfurStock": 3,
       "copperEvery": 15,
       "foolArrival": 0,
-      "lesson": [],
+      "lesson": [
+        "C4 D4"
+      ],
+      "optionalGuide": true,
       "moves": 24,
-      "par": 21,
+      "par": 20,
       "difficulty": "normal",
       "sulfurLines": true
     },

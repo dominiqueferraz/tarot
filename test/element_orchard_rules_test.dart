@@ -18,6 +18,9 @@ void main() {
     Map<String, String> pieces, {
     int copperEvery = 0,
     int empressArrival = 0,
+    int sulfurEvery = 0,
+    int? sulfurStock,
+    Map<String, int> goals = const {'r': 40, '2': 50, '3': 50, '6': 50},
   }) {
     final board = List.filled(36, 'C');
     final ranks = <String, int>{};
@@ -47,11 +50,13 @@ void main() {
               'openingValues': ranks,
               'seed': 4567,
               'lesson': [],
-              'goals': {'r': 40, '2': 50, '3': 50, '6': 50},
+              'goals': goals,
               'maxRank': 6,
               'saltEvery': 0,
               'foolArrival': 0,
               'copperEvery': copperEvery,
+              'sulfurEvery': sulfurEvery,
+              'sulfurStock': ?sulfurStock,
               'empressArrival': empressArrival,
             },
           ],
@@ -61,6 +66,28 @@ void main() {
   }
 
   List<int> route(String s) => s.split(' ').map(at).toList();
+
+  test('Sulfur refills wait for room in the collectible stock', () {
+    final deal = fixture(
+      {'A5': 'u', 'A6': 'u'},
+      sulfurEvery: 1,
+      sulfurStock: 2,
+      goals: const {'u': 80},
+    );
+
+    expect(deal.play(route('F1 F2')), isTrue);
+    expect(deal.board.where((tile) => tile.isSulfur), hasLength(2));
+    expect(deal.board[at('A5')], ElementTile.kindling);
+    expect(deal.board[at('A6')], ElementTile.kindling);
+
+    expect(deal.play(route('A5 A6')), isTrue);
+    expect(deal.progress[ElementTile.sulfur], 2);
+    expect(deal.board.where((tile) => tile.isSulfur), hasLength(2));
+    expect(
+      deal.board.where((tile) => tile == ElementTile.sulfur),
+      hasLength(2),
+    );
+  });
 
   test('Copper ages once after the move, fresh draws wait, and conversion can complete a Coin corner', () {
     final deal = fixture({

@@ -1010,7 +1010,7 @@ class ElementDeal {
   int _owed(ElementTile goal) =>
       (level.goals[goal] ?? 0) - (progress[goal] ?? 0);
 
-  ElementTile _arrival(int x, int grains, int blanks) {
+  ElementTile _arrival(int x, int grains, int blanks, int sulfur) {
     arrivals++;
     final columnDraw = _columnArrivals[x]++;
 
@@ -1024,7 +1024,10 @@ class ElementDeal {
       ElementTile.sulfur,
       level.sulfurEvery,
     );
-    if (sulfurEvery > 0 && (columnDraw + x * 2) % sulfurEvery == 0) {
+    final sulfurStock = level.sulfurStock;
+    if (sulfurEvery > 0 &&
+        (sulfurStock == null || sulfur < sulfurStock) &&
+        (columnDraw + x * 2) % sulfurEvery == 0) {
       return ElementTile.sulfur;
     }
     final lane = x % 4;
@@ -1192,8 +1195,15 @@ class ElementDeal {
         board[slots.first] = board[slots.first].filledCard(goal.rank);
         return;
       }
-      final limit = (board.length - puzzle.masked.length) ~/ 2;
-      final available = board.where((tile) => tile.goalKey == goal).length;
+      final stock = goal == ElementTile.sulfur ? level.sulfurStock : null;
+      final limit = stock ?? (board.length - puzzle.masked.length) ~/ 2;
+      final available = board
+          .where(
+            (tile) =>
+                tile.goalKey == goal &&
+                (stock == null || tile != ElementTile.burning),
+          )
+          .length;
       if (available >= limit) continue;
       for (final cell in slots) {
         if (size.neighbours(cell).any((i) {
@@ -1457,6 +1467,16 @@ class ElementDeal {
     var blanks = board.indexed
         .where((p) => !holes.contains(p.$1) && p.$2.blankCard)
         .length;
+    var sulfur = level.sulfurStock == null
+        ? 0
+        : board.indexed
+              .where(
+                (p) =>
+                    !holes.contains(p.$1) &&
+                    p.$2.isSulfur &&
+                    p.$2 != ElementTile.burning,
+              )
+              .length;
     for (var x = 0; x < size.columns; x++) {
       final cells = <int>[
         for (var y = size.rows - 1; y >= 0; y--)
@@ -1475,10 +1495,11 @@ class ElementDeal {
           }
           fallRows[cells[j]] = size.rowOf(cells[j]) - size.rowOf(sources[j]);
         } else {
-          final tile = _arrival(x, grains, blanks);
+          final tile = _arrival(x, grains, blanks, sulfur);
           board[cells[j]] = tile;
           fallRows[cells[j]] = size.rowOf(cells[j]) + 1 + j - pieces.length;
           if (tile.grain) grains++;
+          if (tile == ElementTile.sulfur) sulfur++;
           if (tile == ElementTile.blank) blanks++;
           incoming.add(cells[j]);
         }
