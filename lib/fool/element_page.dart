@@ -990,17 +990,17 @@ class _ElementPageState extends State<ElementPage>
             null) {
       return false;
     }
-    final dx = size.columnOf(cell) - size.columnOf(path.last);
-    final dy = size.rowOf(cell) - size.rowOf(path.last);
-    final distance = math.max(dx.abs(), dy.abs());
-    final step = dy.sign * size.columns + dx.sign;
-    final segment = [for (var n = 1; n <= distance; n++) path.last + n * step];
+    final segment = size.alignedSteps(path.last, cell).toList();
+    final extended = [...path, ...segment];
     ElementStroke? closed;
     for (final next in segment) {
       if (!path.contains(next)) continue;
       if (next != cell || next != path.first) return false;
-      closed = deal.inspect([...path, ...segment]);
+      closed = deal.inspect(extended);
       if (closed == null) return false;
+    }
+    if (closed == null && !deal.canContinueElementStroke(extended)) {
+      return false;
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {

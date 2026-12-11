@@ -80,6 +80,16 @@ class BoardSize {
     return next;
   }
 
+  Iterable<int> alignedSteps(int from, int to) sync* {
+    final dx = columnOf(to) - columnOf(from);
+    final dy = rowOf(to) - rowOf(from);
+    final distance = dx == 0 ? dy.abs() : dx.abs();
+    final step = dy.sign * columns + dx.sign;
+    for (var index = 1; index <= distance; index++) {
+      yield from + index * step;
+    }
+  }
+
   Iterable<int> neighbours(int cell) sync* {
     final column = columnOf(cell);
     final row = rowOf(cell);

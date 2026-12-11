@@ -90,10 +90,27 @@ class ElementStroke {
 }
 
 class ElementOutline {
-  ElementOutline(this.path, this.area, this.inside, this.diamond);
+  ElementOutline(this.path, this.area, this.inside, this.diamond, this._size);
   final List<int> path;
   final Set<int> area, inside;
   final bool diamond;
+  final BoardSize _size;
+  late final _perimeter = [
+    for (var i = 1; i < path.length; i++)
+      ..._size.alignedSteps(path[i - 1], path[i]),
+  ];
+
+  bool _startsWith(List<int> stroke) {
+    final start = _perimeter.indexOf(stroke.first);
+    if (start < 0 || stroke.length > _perimeter.length) return false;
+    return [1, -1].any(
+      (direction) => stroke.indexed.every(
+        (step) =>
+            _perimeter[(start + direction * step.$1) % _perimeter.length] ==
+            step.$2,
+      ),
+    );
+  }
 }
 
 class ElementDeal {
@@ -199,7 +216,13 @@ class ElementDeal {
       if (!edge) inside.add(cell);
       area.add(cell);
     }
-    return ElementOutline([...corners, corners.first], area, inside, diamond);
+    return ElementOutline(
+      [...corners, corners.first],
+      area,
+      inside,
+      diamond,
+      size,
+    );
   }
 
   bool _blocked(ElementOutline shape) =>
@@ -276,6 +299,29 @@ class ElementDeal {
     }
     if (next == ElementTile.wild || first.tracesWith(next)) return true;
     return level.sulfurLines && first.element && next.element;
+  }
+
+  bool canContinueElementStroke(List<int> path) {
+    final first = board[path.first];
+    if (!first.element && !first.isCopper && first != ElementTile.mercury) {
+      return true;
+    }
+    if (path.indexed
+        .skip(1)
+        .every(
+          (step) =>
+              _extends(path, step.$2) &&
+              size.neighbours(path[step.$1 - 1]).contains(step.$2),
+        )) {
+      return true;
+    }
+    return outlines.any(
+      (outline) =>
+          outline.area.contains(path.first) &&
+          !outline.inside.contains(path.first) &&
+          outline._startsWith(path) &&
+          _matching(outline),
+    );
   }
 
   ElementStroke _shape(ElementOutline o, List<int> path) {

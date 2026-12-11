@@ -67,6 +67,30 @@ void main() {
 
   List<int> route(String s) => s.split(' ').map(at).toList();
 
+  test('element strokes can follow either side of a valid outline', () {
+    final deal = fixture({});
+    for (final (kind, corners, outline) in [
+      (ElementMove.rectangle, 'B2 D2 D4 B4', 'C2 D2 D3 D4 C4 B4 B3 B2 C2'),
+      (ElementMove.diamond, 'C1 E3 C5 A3', 'D2 E3 D4 C5 B4 A3 B2 C1 D2'),
+    ]) {
+      deal.board.fillRange(0, deal.board.length, ElementTile.wand);
+      final path = route(outline);
+      deal.board[path.first] = ElementTile.salt;
+      for (final cell in route(corners)) {
+        deal.board[cell] = ElementTile.salt;
+      }
+      for (final trace in [path, path.reversed.toList()]) {
+        for (var length = 2; length < trace.length; length++) {
+          expect(
+            deal.canContinueElementStroke(trace.take(length).toList()),
+            isTrue,
+          );
+        }
+        expect(deal.inspect(trace)?.kind, kind);
+      }
+    }
+  });
+
   test('Sulfur refills wait for room in the collectible stock', () {
     final deal = fixture(
       {'A5': 'u', 'A6': 'u'},

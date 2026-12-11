@@ -74,6 +74,23 @@ void main() {
     (tester) =>
         checkQuickTraces(tester, loadedArt: art, loadedCatalog: catalog),
   );
+  for (final entry in longElementTraces.entries) {
+    testWidgets('long ${entry.key} traces survive a stray cell at a turn', (
+      tester,
+    ) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.android;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(393, 852);
+      addTearDown(tester.view.reset);
+      await checkLongElementTrace(
+        tester,
+        entry.value,
+        loadedArt: art,
+        loadedCatalogSource: catalogSource,
+      );
+    });
+  }
   testWidgets(
     'Slow Mode saves the setting and slows down a Salt trace',
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),

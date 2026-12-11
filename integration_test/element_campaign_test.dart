@@ -92,6 +92,12 @@ void main() {
     'quick traces survive sparse events and refill',
     checkQuickTraces,
   );
+  for (final entry in longElementTraces.entries) {
+    testWidgets(
+      'long ${entry.key} traces survive a stray cell at a turn',
+      (tester) => checkLongElementTrace(tester, entry.value),
+    );
+  }
   testWidgets(
     'Slow Mode saves the setting and slows down a Salt trace',
     checkSlowMode,

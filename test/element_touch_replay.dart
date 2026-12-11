@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' show Random;
 
 import 'package:flutter/services.dart';
@@ -19,6 +20,109 @@ import 'package:tarot_squared/main.dart';
 import 'app_test.dart' show openPhase, selectHelpLesson;
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
+
+const longElementTraces = {
+  'Salt': 'aaaaaaaaaaaa',
+  'Sulfur': 'uvkuvkuvkuvk',
+  'Salt and Sulfur': 'auavkauavkau',
+  'Mercury': 'mmmmmmmmmmmm',
+  'Copper': 'rlirlirlirli',
+};
+
+Future<void> checkLongElementTrace(
+  WidgetTester tester,
+  String chain, {
+  Artwork? loadedArt,
+  String? loadedCatalogSource,
+}) async {
+  const id = '100';
+  const route = [
+    'B2',
+    'C2',
+    'D2',
+    'D3',
+    'D4',
+    'C4',
+    'B4',
+    'B5',
+    'B6',
+    'C6',
+    'D6',
+    'E6',
+  ];
+  final source = jsonDecode(
+    loadedCatalogSource ?? await rootBundle.loadString(PuzzleCatalog.assetPath),
+  );
+  final catalog = PuzzleCatalog.parse(
+    jsonEncode({
+      'version': 3,
+      'diamondFrom': id,
+      'rules': source['rules'],
+      'puzzles': [
+        {
+          'id': id,
+          'scene': 'farBank',
+          'textKey': 'gatedCrossing',
+          'moves': 20,
+          'par': 12,
+          'board': [
+            'CCCCCC',
+            '.${chain.substring(0, 3)}W.',
+            'CCC${chain[3]}OC',
+            'C${chain[6]}${chain[5]}${chain[4]}CC',
+            'C${chain[7]}CCCC',
+            'C${chain.substring(8)}C',
+          ],
+          'seed': 4567,
+          'lesson': [],
+          'goals': {'a': 30, 'u': 30, 'm': 30, 'r': 30},
+          'maxRank': 6,
+          'saltEvery': 5,
+          'foolArrival': 0,
+          'sulfurLines': true,
+        },
+      ],
+    }),
+  );
+  final puzzle = catalog.puzzles.single;
+  final deal = ElementDeal(puzzle);
+  final trace = route.map(deal.size.parseCell).toList();
+  expect(deal.play(trace), isTrue);
+
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: CardEdition.scenic,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, id);
+  final rect = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = rect.width / puzzle.size.columns;
+  Offset center(String label) {
+    final cell = puzzle.size.parseCell(label);
+    return rect.topLeft +
+        Offset(
+          (puzzle.size.columnOf(cell) + .5) * pitch,
+          (puzzle.size.rowOf(cell) + .5) * pitch,
+        );
+  }
+
+  final gesture = await tester.startGesture(center(route.first));
+  await gesture.moveTo(center('D2'));
+  await gesture.moveTo(center('D2') + Offset(.66, .28) * pitch);
+  await gesture.moveTo(center('D3') + Offset(.66, -.15) * pitch);
+  await gesture.moveTo(center('D3'));
+  await gesture.moveTo(center('D4'));
+  await gesture.moveTo(center('B4'));
+  await gesture.moveTo(center('B6'));
+  await gesture.moveTo(center(route.last));
+  await gesture.up();
+  await tester.pumpAndSettle();
+  BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+}
 
 Future<void> checkQuickTraces(
   WidgetTester tester, {
@@ -1012,7 +1116,10 @@ Future<void> replayElementChapter(
               final label = puzzle.size.cellLabel(cell);
               final layer = find.byKey(Key('evaporate-$label'));
               if (layer.evaluate().length != 1) return false;
-              final opacity = tester.widget<FadeTransition>(layer).opacity.value;
+              final opacity = tester
+                  .widget<FadeTransition>(layer)
+                  .opacity
+                  .value;
               return opacity > 0 && opacity < 1;
             }),
             'Salt dissolving on ${puzzle.id}, move ${deal.moves + 1}',
