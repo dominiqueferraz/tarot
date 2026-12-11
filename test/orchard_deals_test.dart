@@ -1,12 +1,11 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_campaign_probe.dart';
+import 'element_play_calibration.dart';
 import 'orchard_replays.dart';
 
 void main() {
@@ -81,14 +80,20 @@ void main() {
     expect(d.progress[ElementTile.six], 1);
   });
 
-  test('097 keeps immediate scoring below the Extra Hard clear ceiling', () {
-    expect(clearsByImmediateScore(levels[96]), isFalse);
-    const attempts = 128;
-    var wins = 0;
-    for (var seed = 0; seed < attempts; seed++) {
-      if (clearsByImmediateScore(levels[96], tieBreaker: Random(seed))) wins++;
-    }
-    expect(wins / attempts, lessThanOrEqualTo(.30));
+  test('097 keeps average-player clears in Extra Hard range', () {
+    final puzzle = levels[96];
+    final attempts = [
+      for (var seed = 10000; seed < 10256; seed++)
+        simulateElementPlayer(
+          puzzle,
+          seed,
+          ElementPlayer.average,
+          authoredLimit: puzzle.limit,
+        ),
+    ];
+    final interval = ElementCohort(attempts, puzzle).interval(puzzle.limit);
+    expect(interval.$1, lessThanOrEqualTo(.30));
+    expect(interval.$2, greaterThanOrEqualTo(.20));
   });
 
   for (final number in [91, 100]) {

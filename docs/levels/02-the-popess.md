@@ -1,5 +1,7 @@
 # II · The Popess · 051–075
 
+The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+
 The traveller follows the light at the City Archive into the care of a non-binary Asian archivist. The survey, the seed packets and the Empress’s correspondence provide separate clues. At 075 the restored map reveals the road to the Empress’s orchard. The next chapter begins at 076.
 
 The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. Each room has its own standing position for the archivist, shared by the phase preview and the board.
@@ -36,7 +38,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. |
 | 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
 
-## Replays
+## Earlier replays
 
 The [coordinate replays](../../test/archivist_replays.dart) start from a fresh deal. The four move counts below are the reference clear, alternate opening, recovery, and final-move win. Each loss spends the full limit. The missed stroke in the recovery earns less immediate progress than the alternative shown. Both independent limited-scan cohorts contain 512 attempts. The full-board column counts all 128 search probes, including their deliberately weak play styles.
 

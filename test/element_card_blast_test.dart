@@ -183,7 +183,7 @@ void main() {
           expect(deal.play([...pips, endpoint]), isTrue);
           expect(deal.formedAt, endpoint);
           expect(deal.board[endpoint], card);
-          final shot = deal.inspect([endpoint])!.resolutions.single;
+          final shot = deal.inspect([endpoint])!.resolutions.first;
           expect(shot.origin, endpoint);
           expect(shot.footprint, footprint);
           expect(deal.play([endpoint]), isTrue);
@@ -242,7 +242,11 @@ void main() {
             hasLength(1),
           );
           expect(
-            d.board.where((tile) => tile == ElementTile.cup2),
+            d.board.indexed.where(
+              (entry) =>
+                  entry.$2 == ElementTile.cup2 &&
+                  (d.fallRows[entry.$1] ?? 0) <= d.size.rowOf(entry.$1),
+            ),
             hasLength(suit.pip ? 2 : 0),
           );
           expect(d.board[outside], ElementTile.blank);

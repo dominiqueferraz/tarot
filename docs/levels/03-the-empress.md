@@ -1,5 +1,7 @@
 # III · The Empress · 076–100
 
+The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+
 The traveller follows the archive map past the gate and through the pear orchard. The Empress receives the traveller at the gate of her estate. At her request, the traveller restores the waterworks, brings in the harvest and lights the lamp under the Mother Tree at 100. The Emperor follows at 101.
 
 The crowned Empress stands with her orb-tipped sceptre raised and her other hand on her eagle shield. Her square-shouldered indigo coat follows the shape of her chest and hips over straight trousers. Her boots meet the same ground in the preview and on the board.

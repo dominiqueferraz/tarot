@@ -97,8 +97,9 @@ class ElementOutline {
 }
 
 class ElementDeal {
-  ElementDeal(this.puzzle)
-    : level = puzzle.elements!,
+  ElementDeal(this.puzzle, {int? refillBudget})
+    : _refillBudget = refillBudget ?? puzzle.limit,
+      level = puzzle.elements!,
       board = [...puzzle.elements!.opening],
       rooted = Set.of(puzzle.elements!.roots),
       presses = Set.of(puzzle.elements!.presses),
@@ -106,6 +107,7 @@ class ElementDeal {
       _seed = puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
+  final int _refillBudget;
   final ElementLevel level;
   final List<ElementTile> board;
   final Set<int> rooted, presses;
@@ -401,7 +403,7 @@ class ElementDeal {
     bool touching(int i, int j) =>
         (size.columnOf(i) - size.columnOf(j)).abs() <= 1 &&
         (size.rowOf(i) - size.rowOf(j)).abs() <= 1;
-    final preview = ElementDeal(puzzle);
+    final preview = ElementDeal(puzzle, refillBudget: _refillBudget);
     for (var sample = 0; sample < 24; sample++) {
       pips.shuffle(random);
       final candidates = [
@@ -592,7 +594,8 @@ class ElementDeal {
     if (board[path.last] != ElementTile.cracked) {
       return _simple(ElementMove.make, path, path.toSet(), null);
     }
-    final ready = ElementDeal(puzzle).._copySupplyAndBoard(this);
+    final ready = ElementDeal(puzzle, refillBudget: _refillBudget)
+      .._copySupplyAndBoard(this);
     ready.board[path.last] = board[path.first].filledCard(path.length - 1);
     return ready._resolve(
       ElementMove.crackFire,
@@ -853,7 +856,8 @@ class ElementDeal {
         );
       }
       if (identical(active, this)) {
-        active = ElementDeal(puzzle).._copySupplyAndBoard(this);
+        active = ElementDeal(puzzle, refillBudget: _refillBudget)
+          .._copySupplyAndBoard(this);
         ageing = {
           for (var i = 0; i < board.length; i++)
             if (board[i].agesAfterMove) i,
@@ -948,6 +952,7 @@ class ElementDeal {
   Iterable<ElementStroke> options({
     int traceDepth = 4,
     bool followOptionalGuide = true,
+    bool includeShapes = true,
   }) sync* {
     if (finished) return;
     if (lesson case final route?
@@ -956,8 +961,10 @@ class ElementDeal {
       if (action != null) yield action;
       return;
     }
-    for (final shape in outlines) {
-      if (_matching(shape)) yield _shape(shape, _shapePath(shape));
+    if (includeShapes) {
+      for (final shape in outlines) {
+        if (_matching(shape)) yield _shape(shape, _shapePath(shape));
+      }
     }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
@@ -997,6 +1004,12 @@ class ElementDeal {
     }
   }
 
+  int _goalRefillInterval(ElementTile goal, int interval) =>
+      interval > 3 && lesson == null && _owed(goal) > 0 ? 3 : interval;
+
+  int _owed(ElementTile goal) =>
+      (level.goals[goal] ?? 0) - (progress[goal] ?? 0);
+
   ElementTile _arrival(int x, int grains, int blanks) {
     arrivals++;
     final columnDraw = _columnArrivals[x]++;
@@ -1007,16 +1020,20 @@ class ElementDeal {
     if (arrivals == level.emperorArrival) return ElementTile.emperor;
     if (arrivals == level.empressArrival) return ElementTile.empress;
     if (arrivals == level.magicianArrival) return ElementTile.magician;
-    if (level.sulfurEvery > 0 &&
-        (columnDraw + x * 2) % level.sulfurEvery == 0) {
+    final sulfurEvery = _goalRefillInterval(
+      ElementTile.sulfur,
+      level.sulfurEvery,
+    );
+    if (sulfurEvery > 0 && (columnDraw + x * 2) % sulfurEvery == 0) {
       return ElementTile.sulfur;
     }
     final lane = x % 4;
     final innerLane = lane == 1 || lane == 2;
-    if (level.saltEvery > 0 &&
+    final saltEvery = _goalRefillInterval(ElementTile.salt, level.saltEvery);
+    if (saltEvery > 0 &&
         innerLane &&
         grains < (board.length - puzzle.masked.length) ~/ 3 &&
-        (columnDraw + x) % level.saltEvery < 2) {
+        (columnDraw + x) % saltEvery < 2) {
       return ElementTile.salt;
     }
     if (level.copperEvery > 0 && (columnDraw + x) % level.copperEvery == 0) {
@@ -1043,8 +1060,9 @@ class ElementDeal {
     if (finished) return false;
     final stroke = inspect(path);
     if (stroke == null || !followsLesson(stroke)) return false;
+    final freePlay = lesson == null;
     final trackRecovery =
-        puzzle.difficulty == PuzzleDifficulty.normal && lesson == null;
+        puzzle.difficulty == PuzzleDifficulty.normal && freePlay;
     final hasSuitGoals = level.goals.keys.any((tile) => tile.pip);
     final scarceSuits = trackRecovery && hasSuitGoals
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
@@ -1098,14 +1116,112 @@ class ElementDeal {
       _lastCorners = stroke.kind == ElementMove.rectangle
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
+      if (freePlay) _supportNextMove(incoming);
       if (options(traceDepth: 2).isEmpty) _restoreMove(incoming);
     }
     return true;
   }
 
+  void _supportNextMove(Set<int> incoming) {
+    final refillMoves = math.max(1, _refillBudget - moves);
+    final needed = <ElementTile, int>{
+      for (final goal in level.goals.keys)
+        if (_owed(goal) > 0 &&
+            (goal.numbered ||
+                goal == ElementTile.salt && level.saltEvery > 0 ||
+                goal == ElementTile.sulfur && level.sulfurEvery > 0 ||
+                goal == ElementTile.copperOre && level.copperEvery > 0))
+          goal: goal.numbered
+              ? 1
+              : math.min(3, (_owed(goal) / refillMoves).ceil()),
+    };
+    if (needed.isEmpty) return;
+    final slots = incoming.where((i) => board[i].pip).toSet();
+    if (slots.isEmpty) return;
+
+    final strongest = <ElementTile, int>{};
+    for (final stroke in options(traceDepth: 3, includeShapes: false)) {
+      if (stroke.kind == ElementMove.grow ||
+          stroke.kind == ElementMove.renew ||
+          stroke.kind == ElementMove.transmute) {
+        continue;
+      }
+      final advances = <ElementTile, int>{};
+      void credit(ElementTile tile) {
+        final goal = tile.goalKey;
+        if (needed.containsKey(goal) &&
+            !tile.frozen &&
+            tile != ElementTile.burning &&
+            (!tile.grain || tile.hits == 1) &&
+            (!tile.numbered || stroke.kind == ElementMove.tap)) {
+          advances.update(goal, (n) => n + 1, ifAbsent: () => 1);
+        }
+      }
+
+      for (final cell in stroke.cells) {
+        credit(board[cell]);
+      }
+      if (stroke.kind == ElementMove.tap) credit(board[stroke.path.first]);
+      for (final entry in advances.entries) {
+        strongest.update(
+          entry.key,
+          (n) => math.max(n, entry.value),
+          ifAbsent: () => entry.value,
+        );
+      }
+      if (needed.entries.every((e) => (strongest[e.key] ?? 0) >= e.value)) {
+        return;
+      }
+    }
+    final dry =
+        needed.keys
+            .where((goal) => (strongest[goal] ?? 0) < needed[goal]!)
+            .toList()
+          ..sort((a, b) {
+            final score = (strongest[a] ?? 0).compareTo(strongest[b] ?? 0);
+            if (score != 0) return score;
+            final load = (_owed(b) * level.goals[a]!).compareTo(
+              _owed(a) * level.goals[b]!,
+            );
+            return load != 0 ? load : a.index.compareTo(b.index);
+          });
+
+    for (final goal in dry) {
+      if (goal.numbered) {
+        if (board.any((tile) => tile.rank == goal.rank)) continue;
+        board[slots.first] = board[slots.first].filledCard(goal.rank);
+        return;
+      }
+      final limit = (board.length - puzzle.masked.length) ~/ 2;
+      final available = board.where((tile) => tile.goalKey == goal).length;
+      if (available >= limit) continue;
+      for (final cell in slots) {
+        if (size.neighbours(cell).any((i) {
+          final tile = board[i];
+          return tile != ElementTile.burning && tile.goalKey == goal;
+        })) {
+          board[cell] = goal;
+          return;
+        }
+      }
+      if (available + 2 > limit) continue;
+      for (final cell in slots) {
+        final neighbour = size
+            .neighbours(cell)
+            .where(slots.contains)
+            .firstOrNull;
+        if (neighbour != null) {
+          board[cell] = board[neighbour] = goal;
+          return;
+        }
+      }
+    }
+  }
+
   MercurySpread? previewSpread(ElementStroke stroke) {
     if (!level.archive) return null;
-    final copy = ElementDeal(puzzle).._copySupplyAndBoard(this);
+    final copy = ElementDeal(puzzle, refillBudget: _refillBudget)
+      .._copySupplyAndBoard(this);
     copy._settleStroke(stroke, showSpread: true);
     return copy.lastSpread;
   }
@@ -1594,7 +1710,8 @@ class ElementDeal {
     if (level.goals.containsKey(ElementTile.iron) &&
         board.contains(ElementTile.mercury) &&
         board.contains(ElementTile.burning)) {
-      final settled = ElementDeal(puzzle).._copySupplyAndBoard(this);
+      final settled = ElementDeal(puzzle, refillBudget: _refillBudget)
+        .._copySupplyAndBoard(this);
       settled._settleStroke(action, showSpread: false);
       return level.goals.entries.fold(0, (total, goal) {
         final before = math.min(progress[goal.key] ?? 0, goal.value);

@@ -42,6 +42,14 @@ void main() {
     return deal.inspect(path(followup))!;
   }
 
+  ElementStroke suggestedCascade() {
+    final deal = ElementDeal(foundry);
+    final routes = deal.level.reserveLesson;
+    expect(routes, hasLength(2));
+    expect(deal.play(routes.first), isTrue);
+    return deal.inspect(routes.last)!;
+  }
+
   test('a reserve book turns after each paid move on an earlier replay', () {
     final deal = ElementDeal(foundry);
     final at = deal.size.parseCell;
@@ -111,7 +119,7 @@ void main() {
   test(
     'the chapter half follows the played level across the chapter boundary',
     () {
-      final stroke = chain('F1 F2', 'F1 F2');
+      final stroke = suggestedCascade();
       const earned = [ElementTile.fool, ElementTile.magician];
       for (final (id, chapter, other) in [
         ('024', ElementTile.fool, ElementTile.magician),
@@ -139,7 +147,7 @@ void main() {
   test(
     'legacy stock upgrades and earned archive and orchard awards persist',
     () async {
-      final stroke = chain('F1 F2', 'F1 F2');
+      final stroke = suggestedCascade();
       var saved = ['80', '2', '3'];
       final earned = [
         ElementTile.fool,
@@ -176,7 +184,7 @@ void main() {
   test(
     'wheel lessons count wins across placements, restarts and reset',
     () async {
-      final stroke = chain('F1 F2', 'F1 F2');
+      final stroke = suggestedCascade();
       var saved = <String>[];
       ArcanaReserve restore() => ArcanaReserve(
         saved: saved,
@@ -213,7 +221,7 @@ void main() {
   test(
     'a small cascade can award either unlocked trump before the gauge fills',
     () {
-      final stroke = chain('F1 F2', 'F1 F2');
+      final stroke = suggestedCascade();
       final awards = <ElementTile>{};
       var misses = 0;
       for (var seed = 0; seed < 128; seed++) {
@@ -257,12 +265,21 @@ void main() {
         ElementTile.emperor,
       ]) {
         var won = false;
-        for (var seed = 0; seed < 160 && !won; seed++) {
+        const attemptsPerPass = 160;
+        for (
+          var attempt = 0;
+          attempt < 2 * attemptsPerPass && !won;
+          attempt++
+        ) {
+          final seed = attempt % attemptsPerPass;
           final deal = ElementDeal(puzzle);
           final guided = deal.level.optionalGuide ? 0 : deal.level.guide.length;
-          final prefix = seed < 32
+          var prefix = seed < 32
               ? guided
               : max(guided, route.length - 1 - (seed % 6));
+          if (attempt >= attemptsPerPass) {
+            prefix = guided + seed % max(1, route.length - guided);
+          }
           for (final step in route.take(prefix)) {
             expect(deal.play(step), isTrue, reason: puzzle.id);
           }
@@ -271,7 +288,9 @@ void main() {
               for (var i = 0; i < deal.board.length; i++)
                 if (deal.canPlaceArcana(i)) i,
             ];
-            return pips.isEmpty ? null : pips[seed % pips.length];
+            if (pips.isEmpty) return null;
+            final pick = attempt < attemptsPerPass ? seed : seed ~/ 3;
+            return pips[pick % pips.length];
           }
 
           final reserve = ArcanaReserve(saved: ['0', '1', '1', '1', '1', '1']);
@@ -295,8 +314,8 @@ void main() {
   test(
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
-      final setup = chain('F1 F2', 'F1 F2');
-      final strong = chain('D4 D5 E5', 'D1 F1 F6 D6 D1');
+      final setup = suggestedCascade();
+      final strong = chain('A5 A4 A3 A2 B2', 'A3 C3 C6 A6 A3');
       expect(setup.kind, ElementMove.spark);
       expect(ArcanaReserve.gain(setup), 20);
       expect(
@@ -307,7 +326,7 @@ void main() {
   );
 
   test('misses survive restoration and guarantee an unlocked card on the fifth small cascade', () async {
-    final stroke = chain('F1 F2', 'F1 F2');
+    final stroke = suggestedCascade();
     var saved = <String>[];
     ArcanaReserve restore() => ArcanaReserve(
       saved: saved,
@@ -316,7 +335,7 @@ void main() {
     );
     final reserve = restore();
     final simple = ElementDeal(foundry);
-    final path = ['F1', 'F2'].map(simple.size.parseCell).toList();
+    final path = simple.level.reserveLesson.first;
     expect(
       reserve.resolve(simple.inspect(path)!, [
         ElementTile.fool,

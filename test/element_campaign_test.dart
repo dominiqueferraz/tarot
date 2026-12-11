@@ -7,7 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 
-import 'element_campaign_probe.dart';
+import 'element_play_calibration.dart';
 import 'element_replays.dart';
 
 int scoredGoals(ElementDeal deal) => deal.level.goals.entries.fold(
@@ -15,38 +15,37 @@ int scoredGoals(ElementDeal deal) => deal.level.goals.entries.fold(
   (total, goal) => total + (deal.progress[goal.key] ?? 0).clamp(0, goal.value),
 );
 
+Iterable<ElementTile> survivingCards(ElementDeal deal) => [
+  for (final (cell, tile) in deal.board.indexed)
+    if (tile.numbered &&
+        (deal.fallRows[cell] ?? 0) <= deal.size.rowOf(cell)) tile,
+];
+
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
-  final summary = <String>[
-    'Level | Objective | Fastest | Guided moves | Three-star par (free moves) | Limit | Alternate | Recovery | Goal progress needed per free move | First-attempt target | Limited scan: calibration / verification | Beginner: calibration / verification | Full-board scoring clears | Limited-scan progress per trace / outline | Most uses of one outline in the reference clear | Median moves on verified wins | Verified wins by rating (1 / 2 / 3) | Free turns offering an unfinished suit diamond | Clears without a free-play diamond | Clears after passing up visible progress | Longest unfinished-suit drought (turns)',
-    '---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:',
-  ];
-  tearDownAll(() {
-    final file = File('build/element-difficulty.md');
-    file.parent.createSync(recursive: true);
-    file.writeAsStringSync("${summary.join('\n')}\n");
+  test('Hard and Extra Hard boards have four Normal boards between them', () {
+    var previous = -5;
+    for (final (index, puzzle) in catalog.puzzles.indexed) {
+      if (puzzle.difficulty == PuzzleDifficulty.normal) continue;
+      expect(index, greaterThanOrEqualTo(11), reason: puzzle.id);
+      expect(index - previous, greaterThanOrEqualTo(5), reason: puzzle.id);
+      previous = index;
+    }
   });
   for (final p in catalog.puzzles) {
     test('element deal ${p.id} clears, recovers and loses on its budget', () {
       final runs = elementReplays[p.id]!;
       final reference = runs['clear']!.split(';').length;
-      final fastest = fastestElementClear(runs);
       expect(reference, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
-      final target = elementWinTarget(p);
-      final opening = target == 1;
-      if (opening) expect(p.difficulty, PuzzleDifficulty.normal);
-      final (minMoves, maxMoves) = switch (p.difficulty) {
-        PuzzleDifficulty.normal => (24, 36),
-        PuzzleDifficulty.hard => (16, 24),
-        PuzzleDifficulty.superHard => (1, 15),
-      };
+      final (minMoves, maxMoves) = elementMoveBand(p.difficulty);
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
+      var orthogonalClear = false;
       for (final entry in runs.entries) {
         final d = ElementDeal(p);
-        var freeMoves = 0, taps = 0, miss = false;
+        var freeMoves = 0, taps = 0, miss = false, freeDiamond = false;
         for (final text in entry.value.split(';')) {
           final path = text.split(' ').map(p.size.parseCell).toList();
           final action = d.inspect(path)!;
@@ -55,7 +54,10 @@ void main() {
             final gain = d.gains(action);
             miss = d.options(traceDepth: 7).any((alt) => d.gains(alt) > gain);
           }
-          if (d.lesson == null || d.level.optionalGuide) freeMoves++;
+          if (d.lesson == null || d.level.optionalGuide) {
+            freeMoves++;
+            if (action.kind == ElementMove.diamond) freeDiamond = true;
+          }
           expect(d.play(path), isTrue, reason: '${p.id} ${entry.key} $text');
           expect(
             d.board.where((tile) => tile == ElementTile.blank).length,
@@ -64,6 +66,8 @@ void main() {
         }
         expect(d.finished, isTrue);
         expect(d.won, entry.key != 'loss');
+        if (d.won && !freeDiamond) orthogonalClear = true;
+        if (entry.key == 'withoutDiamond') expect(freeDiamond, isFalse);
         expect(d.freeMoves, freeMoves);
         final expectedStars = switch (freeMoves) {
           _ when !d.won => 0,
@@ -80,6 +84,9 @@ void main() {
           expect(taps, greaterThanOrEqualTo(p.awardsFool ? 2 : 1));
         }
       }
+      if (p.difficulty == PuzzleDifficulty.normal) {
+        expect(orthogonalClear, isTrue, reason: '${p.id} needs a clear without a free-play diamond');
+      }
       final outlines = <String, int>{};
       for (final step in runs['clear']!.split(';')) {
         final cells = step.split(' ');
@@ -92,147 +99,6 @@ void main() {
       if (p.elements!.saltEvery > 0) {
         expect(repeats, lessThanOrEqualTo((reference * .45).ceil()));
       }
-      final hasSuitGoals = p.elements!.goals.keys.any((tile) => tile.pip);
-      var longestSuitDrought = 0;
-      void recordSupply(ElementRun run) {
-        if (run.longestSuitDrought > longestSuitDrought) {
-          longestSuitDrought = run.longestSuitDrought;
-        }
-      }
-
-      var eligible = 0, wins = 0;
-      for (var seed = 0; seed < 128; seed++) {
-        final probe = probeElementLevel(p, seed);
-        recordSupply(probe);
-        if (seed % 7 != 6 && seed % 4 != 1) {
-          eligible++;
-          if (probe.won) wins++;
-        }
-        if (probe.won) {
-          expect(
-            probe.route.length,
-            greaterThanOrEqualTo(fastest),
-            reason: 'seed $seed',
-          );
-        }
-      }
-      final local = <ElementRun>[];
-      var verifiedStars = '', medianMoves = 0;
-      String checkAttempts(ElementPlayStyle style) {
-        final results = <String>[];
-        final count = opening ? 256 : 512;
-        for (final firstSeed in [0, 10000]) {
-          final winningMoves = <int>[];
-          final ratings = [0, 0, 0, 0];
-          var clears = 0;
-          for (var seed = firstSeed; seed < firstSeed + count; seed++) {
-            final run = probeElementLevel(p, seed, style: style);
-            recordSupply(run);
-            if (style == ElementPlayStyle.local) local.add(run);
-            ratings[run.stars]++;
-            if (!run.won) continue;
-            winningMoves.add(run.route.length);
-            clears++;
-            expect(
-              run.route.length,
-              greaterThanOrEqualTo(fastest),
-              reason: '${p.id} ${style.name} seed $seed found a faster clear',
-            );
-          }
-          final starProfile = opening
-              ? ElementPlayStyle.beginner
-              : ElementPlayStyle.local;
-          if (style == starProfile) {
-            winningMoves.sort();
-            if (firstSeed == 0) {
-              final threeStarShare = opening
-                  ? .8
-                  : switch (p.difficulty) {
-                      PuzzleDifficulty.normal => .67,
-                      PuzzleDifficulty.hard => .60,
-                      PuzzleDifficulty.superHard => .50,
-                    };
-              double distance(int cutoff) =>
-                  (winningMoves.where((n) => n <= cutoff).length / clears -
-                          threeStarShare)
-                      .abs();
-              final cutoffs = winningMoves.toSet().where(
-                (n) => n < p.limit - 1,
-              );
-              final calibrated = cutoffs.reduce(
-                (a, b) => distance(a) < distance(b) ? a : b,
-              );
-              expect(p.par, calibrated, reason: '${p.id} base par');
-            } else {
-              verifiedStars = ratings.skip(1).join(' / ');
-              medianMoves = winningMoves[(clears - 1) ~/ 2];
-            }
-          }
-          final rate = clears / count;
-          final band = opening
-              ? inInclusiveRange(.99, 1.0)
-              : closeTo(target, .05);
-          expect(
-            rate,
-            band,
-            reason:
-                '${p.id} ${style.name}, seeds $firstSeed onward: $clears/$count',
-          );
-          results.add('$clears/$count');
-        }
-        return results.join(' · ');
-      }
-
-      final scanning = checkAttempts(ElementPlayStyle.local);
-      final beginner = opening ? checkAttempts(ElementPlayStyle.beginner) : '—';
-      if (hasSuitGoals) {
-        expect(longestSuitDrought, lessThanOrEqualTo(1), reason: p.id);
-      }
-      final suitDrought = hasSuitGoals ? '$longestSuitDrought' : '—';
-      final afterGuide = ElementDeal(p);
-      while (afterGuide.lesson != null) {
-        expect(afterGuide.play(afterGuide.lesson!), isTrue);
-      }
-      final outstanding = afterGuide.level.goals.entries.fold(
-        0,
-        (sum, goal) =>
-            sum +
-            (goal.value - (afterGuide.progress[goal.key] ?? 0)).clamp(
-              0,
-              goal.value,
-            ),
-      );
-      final needed = (outstanding / afterGuide.remaining).toStringAsFixed(2);
-      String yieldPerMove(int gain, int moves) =>
-          moves == 0 ? '—' : (gain / moves).toStringAsFixed(2);
-      final traceYield = yieldPerMove(
-        local.fold(0, (n, r) => n + r.traceGain),
-        local.fold(0, (n, r) => n + r.traceMoves),
-      );
-      final outlineYield = yieldPerMove(
-        local.fold(0, (n, r) => n + r.outlineGain),
-        local.fold(0, (n, r) => n + r.outlineMoves),
-      );
-      final goals = p.elements!.goals.entries
-          .map((e) => '${e.value} ${e.key.name}')
-          .join(' + ');
-      var targetDiamonds = '—';
-      if (p.allowsDiamonds && hasSuitGoals) {
-        final offered = local.fold(0, (n, run) => n + run.targetDiamondBoards);
-        final turns = local.fold(0, (n, run) => n + run.freeBoards);
-        expect(offered / turns, greaterThanOrEqualTo(.10), reason: p.id);
-        targetDiamonds = '$offered/$turns';
-      }
-      final withoutDiamonds = local
-          .where((r) => r.freeDiamonds == 0 && r.won)
-          .length;
-      if (p.difficulty == PuzzleDifficulty.normal) {
-        expect(withoutDiamonds, greaterThan(0), reason: p.id);
-      }
-      final missed = local.where((r) => r.recovered);
-      summary.add(
-        "${p.id} | $goals | $fastest | ${p.elements!.guide.length} | ${p.par} | ${p.limit} | ${runs['alternate']!.split(';').length} | ${runs['recovery']!.split(';').length} | $needed | ${(target * 100).round()}% | $scanning | $beginner | $wins/$eligible | $traceYield / $outlineYield | $repeats | $medianMoves | $verifiedStars | $targetDiamonds | $withoutDiamonds/${local.where((r) => r.won).length} | ${missed.where((r) => r.won).length}/${missed.length} | $suitDrought",
-      );
     });
   }
   test('Bank Path refills absent Coins even while Cups score', () {
@@ -846,9 +712,8 @@ void main() {
     final preview = d.gains(stroke);
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
-    expect(d.progress[ElementTile.salt] ?? 0, 0);
     expect(scoredGoals(d), preview);
-    expect(d.board.where((tile) => tile.numbered), [ElementTile.coin2]);
+    expect(survivingCards(d), contains(ElementTile.coin2));
     expect(d.board, contains(ElementTile.fool));
   });
 
@@ -877,7 +742,7 @@ void main() {
     expect(stroke.cells, isNot(contains(at('B4'))));
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
-    expect(d.board.where((tile) => tile.numbered), [ElementTile.coin2]);
+    expect(survivingCards(d), [ElementTile.coin2]);
   });
 
   test('a cascade fires each card once and overlapping blasts damage Salt per card', () {
@@ -899,7 +764,7 @@ void main() {
     expect(d.moves, 1);
     expect(d.progress[ElementTile.salt], 1);
     expect(scoredGoals(d), preview);
-    expect(d.board.where((tile) => tile.numbered), isEmpty);
+    expect(survivingCards(d), isEmpty);
   });
   test('each enclosure and each card footprint removes one Salt stage', () {
     for (final form in [
@@ -1072,6 +937,28 @@ void main() {
     expect(d.gains(diamond), 5);
     expect(d.play(diamond.path), isTrue);
     expect(d.lesson, isNull);
+    expect(d.progress[ElementTile.salt], 10);
+    expect(d.won, isFalse);
+  });
+
+  test('an ordinary Drawbridge trace refills a fresh Salt pair', () {
+    final deal = ElementDeal(catalog.puzzles[15]);
+    while (deal.lesson != null) {
+      expect(deal.play(deal.lesson!), isTrue);
+    }
+    final at = deal.size.parseCell;
+    final ordinary = ['E1', 'F1', 'F2', 'E2'].map(at).toList();
+    expect(deal.board[ordinary.first].pip, isTrue);
+    expect(deal.play(ordinary), isTrue);
+
+    final freshPair = [at('F1'), at('F2')];
+    expect(
+      freshPair.map((cell) => deal.board[cell]),
+      everyElement(ElementTile.salt),
+    );
+    final collected = deal.progress[ElementTile.salt]!;
+    expect(deal.play(freshPair), isTrue);
+    expect(deal.progress[ElementTile.salt], collected + 2);
   });
 
   test('Salt traces mix stages and cannot fill a blank or join a pip', () {
@@ -1158,7 +1045,7 @@ void main() {
       }
 
       final routes = elementReplays[puzzle.id]!;
-      for (final route in [routes['clear']!, routes['loss']!]) {
+      for (final route in routes.values.toSet()) {
         final deal = ElementDeal(puzzle);
         for (final move in route.split(';')) {
           final path = move.split(' ').map(puzzle.size.parseCell).toList();

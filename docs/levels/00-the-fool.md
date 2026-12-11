@@ -1,5 +1,7 @@
 # The Fool · 001–024
 
+The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+
 The playable prologue runs from The Fool’s Step to Far Bank. The archived ranked campaign is documented below.
 
 ## Fool redesign
@@ -57,9 +59,9 @@ Each row follows two saved plays. The loss column names the counters still short
 | 013 | 4 Swords | E4 F4 | C1 E1 E3 C3 C1 |
 | 014 | 1 Wand, 1 Sword | D5 | C4 B4 B5 |
 | 015 | 3 Coins | A4 B4 C4 | E1 D1 D2 |
-| 016 | 10 Salt | E1 H1 H4 E4 E1 | C1 H1 H6 C6 C1 |
-| 017 | 2 Salt | A1 C1 C6 A6 A1 | A3 E3 E6 A6 A3 |
-| 018 | 9 Salt | D2 F4 D6 B4 D2 | B2 G2 G4 B4 B2 |
+| 016 | 5 Salt | H4 H5 G5 F5 | E5 E4 |
+| 017 | 1 Two | F2 F3 | A2 F2 F5 A5 A2 |
+| 018 | 4 Salt | C5 C4 | C2 H2 H6 C6 C2 |
 | 019 | 5 Salt | A1 D1 D5 A5 A1 | A1 G1 G4 A4 A1 |
 | 020 | 10 Salt | A2 D2 D3 A3 A2 | A1 H1 H5 A5 A1 |
 | 021 | 2 Salt | C2 B2 A2 | H5 |
@@ -69,7 +71,7 @@ Each row follows two saved plays. The loss column names the counters still short
 
 The second Fool on 021 has winning shuffles at G5 on moves 15 and 14. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
 
-### Balance evidence
+### Earlier balance evidence
 
 The blast-absorption revision cleared levels 001–120 by touch in Scenic on an iPhone 18 Pro simulator (iOS 27.0). The first firing replay on 005 checks that the hint leaves C4 visible and that a Sword pip occupies it after the refill. The cascade regression follows a blank that becomes a Two, falls, takes a second card’s hit and fires into another blank. [Tutorial replay](../../test/element_touch_replay.dart) · [Blast regression](../../test/element_card_blast_test.dart)
 
@@ -77,7 +79,16 @@ The calibration samples vary both what a player notices and what they choose. On
 
 On 011, the seven-move clear uses a free-play diamond. The eight-move alternative uses orthogonal strokes and a tap after the guide. The ten-move recovery starts by tapping the Two at D7. All three routes earn three stars. The last-move clear takes 26 paid moves and earns one star. [Saved routes](../../test/element_replays.dart)
 
-The current budgets include wide and tall rectangles among the available scoring moves. The saved routes replay a three-star clear, an alternate clear, a recovery after passing up a scoring move and a loss at the move limit for each level. The checker compares limited-scan play with full-board scoring and flags faster clears from either style. The report shows progress per free move, typical moves to win and the count of verified clears earning each star rating. Onboarding runs through The Crossing. From 012, Far Bank uses the Hard target and the other boards use Normal. The checker verifies each board against its [first-attempt target](../product-requirements.md#challenge-hints-and-fairness). The test writes the goals, budgets, scoring-probe clears and outline repetition for each deal to `build/element-difficulty.md`. Human first-attempt loss rates require playtests. [Replay fixtures](../../test/element_replays.dart) · [Balance checks](../../test/element_campaign_test.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
+Salt appears more often in refills on its first three boards. At the Drawbridge, an ordinary suit trace just after the lesson deals a fresh pair at F1–F2. Six ordinary suit traces produced four fresh grains in two traceable pairs. The same choice policy produced zero fresh Salt across six traces with the previous supply. The guide still clears ten Salt and fires two Twos. [Supply regression](../../test/element_campaign_test.dart)
+
+The average-player holdout clears 194 of 256 attempts at the Drawbridge, 195 on The Broken Road and 205 on Across the Channel. The previous deals cleared 59, 47 and 42 times respectively. The holdout 90th percentile for the longest Salt drought fell from three to two turns on 016, two to one on 017, and three to two on 018. The learner holdout cleared 114, 89 and 79 times. [Campaign calibration](README.md#playable-campaign-calibration)
+
+The reference, alternate and recovery take 14, 15 and 15 moves on 016, 10, 11 and 11 on 017, and 10 each on 018. Each board has a saved loss, a last-move win and wins that complete the Salt and rank counters in opposite orders. [Saved routes](../../test/element_replays.dart)
+
+
+All three revised boards cleared by touch in Scenic on the background iPhone 18 Pro simulator running iOS 27.0. [Touch replay](../../integration_test/element_campaign_test.dart)
+
+Saved routes replay a three-star clear, an alternate clear, a recovery after a missed scoring opportunity and a loss at the move limit for each level. Onboarding runs through The Crossing. From 012, Far Bank uses the Hard target and the other boards use Normal. The [calibration report](README.md#playable-campaign-calibration) compares those authored tiers to simulated play. Human first-attempt difficulty requires playtests. [Replay fixtures](../../test/element_replays.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
 
 ## Ranked archive
 

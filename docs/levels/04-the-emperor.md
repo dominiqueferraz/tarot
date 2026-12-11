@@ -1,5 +1,7 @@
 # IV · The Emperor · 101–120
 
+The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
 ## Authored playtest deals
@@ -29,7 +31,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 | 119 · Cart Inspection. Inspect the orchard cart’s wheels. | Rest | 2 | Pack three Wands into C4 before calling Order, or collect both powders along row 5 while the two Twos wait above the grille. |
 | 120 · The First Crossing. Open the bridge for the first orchard cart. | Encounter | 4 | Fill the press at D6 with two Wands and include it in the next Order. Calling from D4 immediately instead breaks both eastern sections and bends both western sections. The Iron quota requires an opening on each bank. |
 
-## Replay and calibration evidence
+## Earlier replay and calibration evidence
 
 Each saved route starts from a fresh deal. The four move counts are paid strokes and include the guide. The clear, alternate and recovery each meet every goal. The fourth win and the loss use the entire move allowance. The miss column compares an actual stroke on the winning recovery route to a higher-scoring option available on that turn. The final column counts wins by the limited-scan player for seeds 0–511 and 10000–10511. [Saved strokes](../../test/bridge_replays.dart) · [Replay and calibration checks](../../test/element_campaign_test.dart)
 

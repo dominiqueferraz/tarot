@@ -16,16 +16,26 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 ## Playable campaign calibration
 
-All 120 boards met their individual clear-rate bands in both standard simulated cohorts. The onboarding figures use beginner decisions. The remaining figures use limited-scan decisions. Each saved reference, alternate, recovery, and loss replays from a fresh deal. [Calibration tests](../../test/element_campaign_test.dart)
+Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets and par, observed difficulty, and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
+
+### Shared refill and difficulty spacing
+
+Levels 024, 035, 049, 054, 067, 075, 083, 088, 097, 104, 109 and 117 retain the two higher difficulty tiers. At least four Normal levels separate them. The shared refill and short-move check use the same rules throughout the campaign. The calibration report has the current budgets and replay counts. The latest pass raised the move allowances and reduced suit quotas on 012–015. It reduced Salt quotas on 052, 068, 074 and 091 and lowered wall durability on 068 and 091. No board is flagged below its clear-rate band in both simulated cohorts. Twenty-three are flagged above their bands. Level 016 clears in 87.1% of average-player attempts and 57.8% of learner attempts. [Refill rules](../mechanics.md#playable-fool-prologue) · [Difficulty targets](../product-requirements.md#challenge-hints-and-fairness)
+
+On the development Mac, 6,196 AOT Dart turns per variant produced 95th-percentile times of 0.08 ms for denser refills alone, 0.22 ms with a one-move check, and 1.14 ms when projecting three candidate branches a second move ahead. The timing covers move resolution in the engine. The playable engine uses the one-move check.
+
+### Earlier score-aware calibration
+
+All 120 boards met their individual clear-rate bands in the previous score-aware cohorts. Those players evaluated resolved cascades when choosing among sampled moves. The onboarding sample used the narrower scan. The remaining levels used the wider scan.
 
 | Difficulty | Attempts per cohort | Calibration clears | Verification clears |
 |---|---:|---:|---:|
 | Onboarding 001–011 | 2,816 | 2,816 (100.0%) | 2,816 (100.0%) |
-| Normal from 012 | 38,912 | 29,482 (75.8%) | 29,385 (75.5%) |
+| Normal from 012 | 38,912 | 29,475 (75.7%) | 29,385 (75.5%) |
 | Hard | 13,312 | 6,668 (50.1%) | 6,772 (50.9%) |
 | Extra Hard | 3,584 | 895 (25.0%) | 885 (24.7%) |
 
-Across 17,280 simulated attempts at 001–015, the longest run of turns with zero Aces of an unfinished suit fell from ten turns to one. The earlier refills left a suit absent for consecutive turns on 008 and 011–015. The Bank Path cleared in 387 of 512 calibration attempts and 398 of 512 verification attempts with the revised supply and quotas. [Calibration tests](../../test/element_campaign_test.dart)
+Across 17,280 simulated attempts at 001–015, the longest run of turns with zero Aces of an unfinished suit fell from ten turns to one. The earlier refills left a suit absent for consecutive turns on 008 and 011–015. The Bank Path cleared in 387 of 512 calibration attempts and 398 of 512 verification attempts after the supply and quota revision.
 
 ### Earlier held-out playtest simulation
 

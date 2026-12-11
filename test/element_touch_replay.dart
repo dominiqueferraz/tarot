@@ -507,7 +507,13 @@ Future<void> checkFourRefill(
     return drag;
   }
 
-  for (final route in ['B2 D2 D5 B5 B2', 'C1 C2', 'E4 E3']) {
+  for (final route in [
+    'D5 C5 B5 A5',
+    'B5 C5',
+    'B3 F3 F5 B5 B3',
+    'D6 E6',
+    'C4 D4 E4',
+  ]) {
     final path = cells(route);
     await (await trace(path)).up();
     expect(deal.play(path), isTrue, reason: route);
@@ -518,18 +524,18 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('F3 E3 D3 C3 C2');
+  final path = cells('E3 E4 E5 F5 F4');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('B5')});
+  expect(stroke.burnouts, {size.parseCell('B4')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-C2'));
+  final arrow = find.byKey(const Key('card-arrow-F4'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-B5'));
+  final flame = find.byKey(const Key('sulfur-flame-B4'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     await tester.pump(
@@ -552,7 +558,7 @@ Future<void> checkFourRefill(
   await captureFrame?.call('030-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('C3');
+  final landing = size.parseCell('F5');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -560,7 +566,7 @@ Future<void> checkFourRefill(
   final destination = find.byWidgetPredicate(
     (w) =>
         w is Semantics &&
-        w.properties.label == s.labelWithDetail('C3', elementName(s, tile)),
+        w.properties.label == s.labelWithDetail('F5', elementName(s, tile)),
   );
   final card = find.descendant(
     of: destination,
@@ -571,7 +577,7 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from C2 to C3');
+  }, 'formed Four falling from F4 to F5');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
@@ -1349,11 +1355,15 @@ Future<void> replayElementChapter(
       await captureOpening('scenic-010-complete');
     }
     final expectedStars = switch (puzzle.id) {
-      '025' => 3,
-      '046' => 2,
+      '025' => 2,
+      '046' => 1,
       _ => deal.stars,
     };
-    expect(find.bySemanticsLabel(s.starRating(expectedStars)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(s.starRating(expectedStars)),
+      findsOneWidget,
+      reason: puzzle.id,
+    );
     expect(find.byType(DialogCloseButton), findsNothing);
     final back = find.widgetWithText(DialogAction, s.returnToPath);
     await tester.ensureVisible(back);
@@ -1434,10 +1444,11 @@ Future<void> checkArcanaReserve(
         (deal.size.columnOf(i) + .5) * pitch,
         (deal.size.rowOf(i) + .5) * pitch,
       );
-  final path = ['F1', 'F2'].map(deal.size.parseCell).toList();
-  for (var i = 0; i < 2; i++) {
+  for (final (i, path) in deal.level.reserveLesson.indexed) {
     final stroke = await tester.startGesture(center(path.first));
-    await stroke.moveTo(center(path.last));
+    for (final cell in path.skip(1)) {
+      await stroke.moveTo(center(cell));
+    }
     await stroke.up();
     await tester.pumpAndSettle();
     expect(deal.play(path), isTrue);

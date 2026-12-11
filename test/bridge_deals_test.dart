@@ -1,5 +1,4 @@
 import 'dart:io';
-import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -7,7 +6,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'bridge_replays.dart';
-import 'element_campaign_probe.dart';
+import 'element_play_calibration.dart';
 
 void main() {
   final levels = PuzzleCatalog.parse(
@@ -89,13 +88,19 @@ void main() {
           .skip(100)
           .take(20)
           .where((p) => p.difficulty == PuzzleDifficulty.superHard)) {
-    test('${puzzle.id} resists firing the highest-scoring move each time', () {
-      expect(clearsByImmediateScore(puzzle), isFalse);
-      final wins = List.generate(
-        128,
-        (seed) => clearsByImmediateScore(puzzle, tieBreaker: Random(seed)),
-      ).where((won) => won).length;
-      expect(wins / 128, lessThanOrEqualTo(.30));
+    test('${puzzle.id} keeps average-player clears in Extra Hard range', () {
+      final attempts = [
+        for (var seed = 10000; seed < 10256; seed++)
+          simulateElementPlayer(
+            puzzle,
+            seed,
+            ElementPlayer.average,
+            authoredLimit: puzzle.limit,
+          ),
+      ];
+      final interval = ElementCohort(attempts, puzzle).interval(puzzle.limit);
+      expect(interval.$1, lessThanOrEqualTo(.30));
+      expect(interval.$2, greaterThanOrEqualTo(.20));
     });
   }
 }
