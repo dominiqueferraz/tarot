@@ -139,6 +139,13 @@ enum ElementTile {
 }
 
 class ElementLevel {
+  static const stagedSupplyLimit = 15;
+  static const stagedElements = {
+    ElementTile.salt,
+    ElementTile.sulfur,
+    ElementTile.copperOre,
+  };
+
   static bool archiveLevel(Map<String, Object?> data) =>
       (int.tryParse(data['id'] as String? ?? '') ?? 0) >= 51;
   ElementLevel(
@@ -167,6 +174,7 @@ class ElementLevel {
        archive = archiveLevel(data),
        diamondPractice = data['diamondPractice'] as bool? ?? false,
        optionalGuide = data['optionalGuide'] as bool? ?? false,
+       stagedRefills = data['stagedRefills'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        emperorArrival = data['emperorArrival'] as int? ?? 0,
        empressArrival = data['empressArrival'] as int? ?? 0,
@@ -199,6 +207,16 @@ class ElementLevel {
         ) ||
         goals.containsKey(ElementTile.salt) && saltEvery == 0 ||
         opening.any((tile) => tile.grain) && saltEvery == 0 ||
+        stagedRefills &&
+            (opening.any(
+                  (tile) => tile.numbered && goals.containsKey(tile.goalKey),
+                ) ||
+                stagedElements.any(
+                  (element) =>
+                      (goals[element] ?? 0) > stagedSupplyLimit ||
+                      opening.where((tile) => tile.goalKey == element).length >
+                          stagedSupplyLimit,
+                )) ||
         guide.any((path) => path.isEmpty) ||
         !{0, 3, 4, 5, 6}.contains(maxRank) ||
         saltEvery < 0 ||
@@ -241,7 +259,11 @@ class ElementLevel {
   });
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
   final int? sulfurStock;
-  final bool sulfurLines, archive, diamondPractice, optionalGuide;
+  final bool sulfurLines,
+      archive,
+      diamondPractice,
+      optionalGuide,
+      stagedRefills;
   final int priestessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({

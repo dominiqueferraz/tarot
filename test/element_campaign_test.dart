@@ -17,8 +17,8 @@ int scoredGoals(ElementDeal deal) => deal.level.goals.entries.fold(
 
 Iterable<ElementTile> survivingCards(ElementDeal deal) => [
   for (final (cell, tile) in deal.board.indexed)
-    if (tile.numbered &&
-        (deal.fallRows[cell] ?? 0) <= deal.size.rowOf(cell)) tile,
+    if (tile.numbered && (deal.fallRows[cell] ?? 0) <= deal.size.rowOf(cell))
+      tile,
 ];
 
 void main() {
@@ -85,7 +85,11 @@ void main() {
         }
       }
       if (p.difficulty == PuzzleDifficulty.normal) {
-        expect(orthogonalClear, isTrue, reason: '${p.id} needs a clear without a free-play diamond');
+        expect(
+          orthogonalClear,
+          isTrue,
+          reason: '${p.id} needs a clear without a free-play diamond',
+        );
       }
       final outlines = <String, int>{};
       for (final step in runs['clear']!.split(';')) {
@@ -360,10 +364,7 @@ void main() {
               )!,
       ];
       expect(tap.firstImpact, containsAll(targets));
-      expect(
-        targets.where((i) => deal.board[i].pip),
-        hasLength(3),
-      );
+      expect(targets.where((i) => deal.board[i].pip), hasLength(3));
       expect(tap.resolutions, hasLength(diagonal ? 2 : 1));
       if (diagonal) {
         final at = deal.size.parseCell,
@@ -1022,24 +1023,101 @@ void main() {
     expect(d.board.where((t) => t.grain), everyElement(ElementTile.salt));
   });
 
-  test('openings and drops use fresh Salt and unlocked suited cards', () {
+  test('repeating one Salt corridor falls short on the Broken Road', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '017');
+    for (var left = 0; left < puzzle.size.columns - 1; left++) {
+      final deal = ElementDeal(puzzle);
+      while (!deal.finished) {
+        final local = deal.options(traceDepth: 4).where((stroke) {
+          return stroke.path.every((cell) {
+            final column = deal.size.columnOf(cell);
+            return column == left || column == left + 1;
+          });
+        }).toList()..sort((a, b) => deal.gains(b).compareTo(deal.gains(a)));
+        if (local.isEmpty) break;
+        expect(deal.play(local.first.path), isTrue);
+      }
+      expect(deal.moves, greaterThan(0), reason: 'columns starting at $left');
+      expect(
+        deal.progress[ElementTile.salt] ?? 0,
+        lessThan(deal.level.goals[ElementTile.salt]!),
+        reason: 'columns starting at $left',
+      );
+    }
+  });
+
+  test('staged boards keep an element budget across the deal', () {
+    for (final puzzle in catalog.puzzles.where(
+      (p) => p.elements!.stagedRefills,
+    )) {
+      for (final entry in elementReplays[puzzle.id]!.entries) {
+        final deal = ElementDeal(puzzle);
+        final supplied = {
+          for (final element in ElementLevel.stagedElements)
+            element: deal.board.where((tile) => tile.goalKey == element).length,
+        };
+        void checkStock(List<ElementTile> board, Map<int, int> falls) {
+          if (puzzle.id == '017') {
+            expect(board.where((tile) => tile.grain), hasLength(lessThan(5)));
+          }
+          for (final arrival in falls.entries) {
+            final goal = board[arrival.key].goalKey;
+            if (arrival.value > puzzle.size.rowOf(arrival.key) &&
+                supplied.containsKey(goal)) {
+              supplied.update(goal, (count) => count + 1);
+            }
+          }
+        }
+
+        for (final move in entry.value.split(';')) {
+          final path = move.split(' ').map(puzzle.size.parseCell).toList();
+          for (final wave in deal.inspect(path)!.resolutions) {
+            if (wave.refillBefore case final refill?) {
+              checkStock(refill.board, refill.falls);
+            }
+          }
+          expect(deal.play(path), isTrue);
+          checkStock(deal.board, deal.fallRows);
+        }
+        for (final amount in supplied.entries) {
+          final minimum = deal.won ? deal.level.goals[amount.key] ?? 0 : 0;
+          expect(
+            amount.value,
+            inInclusiveRange(minimum, ElementLevel.stagedSupplyLimit),
+            reason: '${puzzle.id} ${entry.key} ${amount.key.name}',
+          );
+        }
+      }
+    }
+  });
+
+  test('drops use their authored Salt stages and unlocked suited cards', () {
     for (final puzzle in catalog.puzzles) {
       final opening = ElementDeal(puzzle);
-      expect(opening.board.where((t) => t.grain), everyElement(ElementTile.salt));
-      expect(opening.board.any((t) => t.numbered), opening.level.maxRank > 0);
-      var droppedSalt = false, droppedCard = false;
+      expect(
+        opening.board.where((t) => t.grain),
+        everyElement(ElementTile.salt),
+      );
+      if (!opening.level.stagedRefills) {
+        expect(opening.board.any((t) => t.numbered), opening.level.maxRank > 0);
+      }
+      final saltStages = <ElementTile>{};
+      var droppedCard = false;
       void checkDrop(List<ElementTile> board, Map<int, int> falls) {
         for (final entry in falls.entries) {
           if (entry.value <= puzzle.size.rowOf(entry.key)) continue;
           final tile = board[entry.key];
           if (tile.grain) {
-            droppedSalt = true;
-            expect(tile, ElementTile.salt);
+            saltStages.add(tile);
+            if (!opening.level.stagedRefills) expect(tile, ElementTile.salt);
           }
           if (tile.numbered) {
             droppedCard = true;
             expect(tile.rank, inInclusiveRange(2, opening.level.maxRank));
             expect(tile.cardSuit?.pip, isTrue);
+            if (opening.level.stagedRefills) {
+              expect(opening.level.goals.containsKey(tile.goalKey), isFalse);
+            }
           }
         }
       }
@@ -1058,27 +1136,51 @@ void main() {
           checkDrop(deal.board, deal.fallRows);
         }
       }
-      expect(droppedSalt, opening.level.saltEvery > 0, reason: puzzle.id);
-      expect(droppedCard, opening.level.maxRank > 0, reason: puzzle.id);
+      expect(
+        saltStages.isNotEmpty,
+        opening.level.saltEvery > 0,
+        reason: puzzle.id,
+      );
+      if (opening.level.stagedRefills && opening.level.saltEvery > 0) {
+        expect(saltStages, contains(ElementTile.salt), reason: puzzle.id);
+        expect(
+          saltStages.any((tile) => tile.hits > 1),
+          isTrue,
+          reason: puzzle.id,
+        );
+      }
+      final eligibleRanks = Iterable<int>.generate(opening.level.maxRank + 1)
+          .skip(2)
+          .where(
+            (rank) =>
+                !opening.level.stagedRefills ||
+                opening.level.goals.keys.every((goal) => goal.rank != rank),
+          );
+      expect(droppedCard, eligibleRanks.isNotEmpty, reason: puzzle.id);
     }
   });
 
-  test('the Fool lesson shuffles the full board and retry repeats the outcome', () {
-    final d = ElementDeal(catalog.puzzles[20]), retry = ElementDeal(d.puzzle);
-    final before = List.of(d.board);
-    final tap = d.lesson!;
-    expect(d.inspect(tap)!.kind, ElementMove.renew);
-    expect(d.play(tap), true);
-    expect(retry.play(tap), true);
-    expect(d.board, retry.board);
-    expect(d.board.indexed.where((e) => e.$2 != before[e.$1]).length,
-        greaterThan(d.board.length ~/ 2));
-    expect(d.board.where((t) => t.grain), everyElement(ElementTile.settling));
-    expect(d.progress, isEmpty);
-    expect(d.lesson, isNull);
-    expect(ElementTile.salt.aged.aged, ElementTile.semi);
-    expect(ElementTile.semi.aged.aged, ElementTile.crystal);
-    expect(ElementTile.chipped.aged, ElementTile.chipped);
-    expect(ElementTile.fractured.aged, ElementTile.fractured);
-  });
+  test(
+    'the Fool lesson shuffles the full board and retry repeats the outcome',
+    () {
+      final d = ElementDeal(catalog.puzzles[20]), retry = ElementDeal(d.puzzle);
+      final before = List.of(d.board);
+      final tap = d.lesson!;
+      expect(d.inspect(tap)!.kind, ElementMove.renew);
+      expect(d.play(tap), true);
+      expect(retry.play(tap), true);
+      expect(d.board, retry.board);
+      expect(
+        d.board.indexed.where((e) => e.$2 != before[e.$1]).length,
+        greaterThan(d.board.length ~/ 2),
+      );
+      expect(d.board.where((t) => t.grain), everyElement(ElementTile.settling));
+      expect(d.progress, isEmpty);
+      expect(d.lesson, isNull);
+      expect(ElementTile.salt.aged.aged, ElementTile.semi);
+      expect(ElementTile.semi.aged.aged, ElementTile.crystal);
+      expect(ElementTile.chipped.aged, ElementTile.chipped);
+      expect(ElementTile.fractured.aged, ElementTile.fractured);
+    },
+  );
 }

@@ -20,6 +20,7 @@ void main() {
     int empressArrival = 0,
     int sulfurEvery = 0,
     int? sulfurStock,
+    bool stagedRefills = false,
     Map<String, int> goals = const {'r': 40, '2': 50, '3': 50, '6': 50},
   }) {
     final board = List.filled(36, 'C');
@@ -57,6 +58,7 @@ void main() {
               'copperEvery': copperEvery,
               'sulfurEvery': sulfurEvery,
               'sulfurStock': ?sulfurStock,
+              'stagedRefills': stagedRefills,
               'empressArrival': empressArrival,
             },
           ],
@@ -90,6 +92,30 @@ void main() {
       }
     }
   });
+
+  test(
+    'staged refills deliver usable forms of Sulfur and Copper in small batches',
+    () {
+      final deal = fixture(
+        {},
+        sulfurEvery: 1,
+        copperEvery: 1,
+        stagedRefills: true,
+        goals: const {'u': 12, 'r': 12},
+      );
+      expect(deal.play(route('A1 F1 F6 A6 A1')), isTrue);
+
+      final sulfur = deal.board.where((tile) => tile.isSulfur);
+      final copper = deal.board.where((tile) => tile.isCopper);
+      expect(sulfur, hasLength(3));
+      expect(sulfur, containsAll([ElementTile.sulfur, ElementTile.kindling]));
+      expect(copper, hasLength(3));
+      expect(
+        copper,
+        containsAll([ElementTile.moltenCopper, ElementTile.copperIngot]),
+      );
+    },
+  );
 
   test('Sulfur refills wait for room in the collectible stock', () {
     final deal = fixture(

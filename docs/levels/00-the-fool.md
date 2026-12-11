@@ -26,7 +26,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
 | 015 · The Bank Path | Rest | Cups and Coins | Choose between two generous opening shapes, then finish the second suit after refill. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. Trace the Salt diamond from G4 to G6 to hit the remaining grains on both banks. |
-| 017 · The Broken Road | Practice | Salt, Twos | Collect the fresh cluster early or fire a Two beside a hardening grain to advance both goals. |
+| 017 · The Broken Road | Practice | Salt, Twos | Start with two pairs of Salt on opposite banks. Make Twos from blanks with traces or shapes, then use their blasts or a broad outline on the bank with the next grains. |
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
@@ -84,6 +84,8 @@ Salt appears more often in refills on its first three boards. At the Drawbridge,
 The average-player holdout clears 194 of 256 attempts at the Drawbridge, 195 on The Broken Road and 205 on Across the Channel. The previous deals cleared 59, 47 and 42 times respectively. The holdout 90th percentile for the longest Salt drought fell from three to two turns on 016, two to one on 017, and three to two on 018. The learner holdout cleared 114, 89 and 79 times. [Campaign calibration](README.md#playable-campaign-calibration)
 
 The reference, alternate and recovery take 14, 15 and 15 moves on 016, 10, 11 and 11 on 017, and 10 each on 018. Each board has a saved loss, a last-move win and wins that complete the Salt and rank counters in opposite orders. [Saved routes](../../test/element_replays.dart)
+
+With staged refills, The Broken Road's reference, alternate and recovery take five, eight and six moves. The saved wins see eight or nine grains in the whole deal and at most four on the board together. Average-player simulations cleared 190 and 202 of 256 attempts. Learner simulations cleared 140 and 138. [Current replays](../../test/element_replays.dart) · [Calibration baseline](../../test/element_calibration_baseline.json)
 
 
 All three revised boards cleared by touch in Scenic on the background iPhone 18 Pro simulator running iOS 27.0. [Touch replay](../../integration_test/element_campaign_test.dart)

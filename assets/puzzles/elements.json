@@ -496,26 +496,27 @@
       "textKey": "brokenRoad",
       "board": [
         "C_O_SSO",
-        "SWaSSaS",
+        "SWOSSaS",
         "CaSSOaW",
-        "SaaCWOa",
-        "SCCSCSa",
+        "SaOCWOS",
+        "SCCSCSC",
         "COCWOCO"
       ],
       "goals": {
-        "a": 63,
-        "2": 7
+        "a": 5,
+        "2": 3
       },
       "seed": 143493,
       "maxRank": 3,
-      "saltEvery": 3,
+      "stagedRefills": true,
+      "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 31,
-      "par": 26,
+      "moves": 30,
+      "par": 21,
       "difficulty": "normal",
       "openingValues": {
-        "E4": 2
+        "E4": 3
       }
     },
     {
@@ -3105,17 +3106,18 @@
         ".WCCS."
       ],
       "openingValues": {
-        "D5": 3
+        "D5": 2
       },
       "goals": {
-        "a": 20,
-        "u": 13,
+        "a": 5,
+        "u": 5,
         "3": 1
       },
       "seed": 505648,
       "maxRank": 6,
-      "saltEvery": 5,
-      "sulfurEvery": 5,
+      "stagedRefills": true,
+      "saltEvery": 4,
+      "sulfurEvery": 7,
       "sulfurStock": 3,
       "copperEvery": 15,
       "foolArrival": 0,
@@ -3123,8 +3125,8 @@
         "C4 D4"
       ],
       "optionalGuide": true,
-      "moves": 24,
-      "par": 20,
+      "moves": 32,
+      "par": 23,
       "difficulty": "normal",
       "sulfurLines": true
     },

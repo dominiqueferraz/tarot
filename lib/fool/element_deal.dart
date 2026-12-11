@@ -141,6 +141,11 @@ class ElementDeal {
   int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
   int _seed;
   int _scorelessMoves = 0;
+  int _saltArrivals = 0;
+  late final _elementSupply = {
+    for (final element in ElementLevel.stagedElements)
+      element: level.opening.where((tile) => tile.goalKey == element).length,
+  };
   Set<int> _lastCorners = const {};
   late final _columnArrivals = List.filled(size.columns, 0);
   BoardSize get size => level.size;
@@ -954,6 +959,8 @@ class ElementDeal {
       ..addAll(other._wallStrength);
     _seed = other._seed;
     arrivals = other.arrivals;
+    _saltArrivals = other._saltArrivals;
+    if (level.stagedRefills) _elementSupply.addAll(other._elementSupply);
     _columnArrivals.setAll(0, other._columnArrivals);
     moves = other.moves;
     progress
@@ -1051,12 +1058,53 @@ class ElementDeal {
   }
 
   int _goalRefillInterval(ElementTile goal, int interval) =>
-      interval > 3 && lesson == null && _owed(goal) > 0 ? 3 : interval;
+      interval > 3 && lesson == null && !_mixedRefill && _owed(goal) > 0
+      ? 3
+      : interval;
 
   int _owed(ElementTile goal) =>
       (level.goals[goal] ?? 0) - (progress[goal] ?? 0);
 
-  ElementTile _arrival(int x, int grains, int blanks, int sulfur) {
+  bool get _mixedRefill => level.stagedRefills && lesson == null;
+  int get _saltStock =>
+      _mixedRefill ? 4 : (board.length - puzzle.masked.length) ~/ 3;
+  int? get _sulfurStock => level.sulfurStock ?? (_mixedRefill ? 3 : null);
+  int _remainingElementSupply(ElementTile element) => level.stagedRefills
+      ? ElementLevel.stagedSupplyLimit - _elementSupply[element]!
+      : board.length;
+  late final _ranksInRefill = [
+    for (var rank = 2; rank <= level.maxRank; rank++)
+      if (!level.goals.keys.any((goal) => goal.rank == rank)) rank,
+  ];
+
+  bool _saltLane(int column) {
+    if (_mixedRefill) {
+      final leftBank = column * 2 < size.columns;
+      return leftBank == (level.seed + _saltArrivals ~/ 2).isEven;
+    }
+    final lane = column % 4;
+    return lane == 1 || lane == 2;
+  }
+
+  ElementTile _refillTile(ElementTile element, int slot) {
+    if (level.stagedRefills) {
+      _elementSupply.update(element, (count) => count + 1);
+    }
+    if (!_mixedRefill) return element;
+    if (element == ElementTile.salt) _saltArrivals++;
+    final draw = ((_seed >>> 24) + slot * 3) % 8;
+    return switch (element) {
+      ElementTile.salt when draw == 0 => ElementTile.crystal,
+      ElementTile.salt when draw <= 3 => ElementTile.semi,
+      ElementTile.sulfur when draw == 0 => ElementTile.kindled,
+      ElementTile.sulfur when draw <= 2 => ElementTile.kindling,
+      ElementTile.copperOre when draw == 0 => ElementTile.copperIngot,
+      ElementTile.copperOre when draw <= 2 => ElementTile.moltenCopper,
+      _ => element,
+    };
+  }
+
+  ElementTile _arrival(int x, int grains, int blanks, int sulfur, int copper) {
     arrivals++;
     final columnDraw = _columnArrivals[x]++;
 
@@ -1070,36 +1118,50 @@ class ElementDeal {
       ElementTile.sulfur,
       level.sulfurEvery,
     );
-    final sulfurStock = level.sulfurStock;
+    final sulfurStock = _sulfurStock;
     if (sulfurEvery > 0 &&
+        _remainingElementSupply(ElementTile.sulfur) > 0 &&
         (sulfurStock == null || sulfur < sulfurStock) &&
         (columnDraw + x * 2) % sulfurEvery == 0) {
-      return ElementTile.sulfur;
+      return _refillTile(ElementTile.sulfur, x);
     }
-    final lane = x % 4;
-    final innerLane = lane == 1 || lane == 2;
+    final saltLane = _saltLane(x);
     final saltEvery = _goalRefillInterval(ElementTile.salt, level.saltEvery);
     if (saltEvery > 0 &&
-        innerLane &&
-        grains < (board.length - puzzle.masked.length) ~/ 3 &&
-        (columnDraw + x) % saltEvery < 2) {
-      return ElementTile.salt;
+        _remainingElementSupply(ElementTile.salt) > 0 &&
+        saltLane &&
+        grains < _saltStock &&
+        (columnDraw + x) % saltEvery < (_mixedRefill ? 1 : 2)) {
+      return _refillTile(ElementTile.salt, x);
     }
-    if (level.copperEvery > 0 && (columnDraw + x) % level.copperEvery == 0) {
-      return ElementTile.copperOre;
+    if (level.copperEvery > 0 &&
+        _remainingElementSupply(ElementTile.copperOre) > 0 &&
+        (!_mixedRefill || copper < 3) &&
+        (columnDraw + x) % level.copperEvery == 0) {
+      return _refillTile(ElementTile.copperOre, x);
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
     if (level.maxRank > 0) {
       if (arrivals % 23 == 17) {
-        return suit.filledCard(2 + (_seed >> 20) % (level.maxRank - 1));
+        final draw = _seed >> 20;
+        if (!level.stagedRefills) {
+          return suit.filledCard(2 + draw % (level.maxRank - 1));
+        }
+        if (_ranksInRefill.isNotEmpty) {
+          return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
+        }
       }
-      if ((level.saltEvery == 0 || innerLane) &&
-          blanks < blankLimit &&
-          arrivals % 11 == 5) {
+      final needsBlank =
+          _mixedRefill &&
+          blanks == 0 &&
+          level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
+      if (blanks < blankLimit &&
+          (needsBlank ||
+              (level.saltEvery == 0 || saltLane) && arrivals % 11 == 5)) {
         return ElementTile.blank;
       }
     }
-    if (level.saltEvery > 0 && !innerLane && columnDraw % 6 != 5) {
+    if (level.saltEvery > 0 && !saltLane && columnDraw % 6 != 5) {
       return ElementTile.values[(level.seed + x ~/ 4) % 4];
     }
     return suit;
@@ -1176,12 +1238,14 @@ class ElementDeal {
     final needed = <ElementTile, int>{
       for (final goal in level.goals.keys)
         if (_owed(goal) > 0 &&
-            (goal.numbered ||
+            (goal.numbered && !level.stagedRefills ||
                 goal == ElementTile.salt && level.saltEvery > 0 ||
                 goal == ElementTile.sulfur && level.sulfurEvery > 0 ||
                 goal == ElementTile.copperOre && level.copperEvery > 0))
           goal: goal.numbered
               ? 1
+              : _mixedRefill && goal == ElementTile.salt
+              ? math.min(2, _owed(goal))
               : math.min(3, (_owed(goal) / refillMoves).ceil()),
     };
     if (needed.isEmpty) return;
@@ -1201,7 +1265,7 @@ class ElementDeal {
         if (needed.containsKey(goal) &&
             !tile.frozen &&
             tile != ElementTile.burning &&
-            (!tile.grain || tile.hits == 1) &&
+            (!tile.grain || tile.hits == 1 || _mixedRefill) &&
             (!tile.numbered || stroke.kind == ElementMove.tap)) {
           advances.update(goal, (n) => n + 1, ifAbsent: () => 1);
         }
@@ -1241,7 +1305,14 @@ class ElementDeal {
         board[slots.first] = board[slots.first].filledCard(goal.rank);
         return;
       }
-      final stock = goal == ElementTile.sulfur ? level.sulfurStock : null;
+      final supply = _remainingElementSupply(goal);
+      if (supply < 1) continue;
+      final stock = switch (goal) {
+        ElementTile.sulfur => _sulfurStock,
+        ElementTile.salt when _mixedRefill => _saltStock,
+        ElementTile.copperOre when _mixedRefill => 3,
+        _ => null,
+      };
       final limit = stock ?? (board.length - puzzle.masked.length) ~/ 2;
       final available = board
           .where(
@@ -1251,23 +1322,34 @@ class ElementDeal {
           )
           .length;
       if (available >= limit) continue;
-      for (final cell in slots) {
+      final candidates = _mixedRefill && goal == ElementTile.salt
+          ? slots.where((i) => _saltLane(size.columnOf(i))).toSet()
+          : slots;
+      for (final cell in candidates) {
         if (size.neighbours(cell).any((i) {
           final tile = board[i];
           return tile != ElementTile.burning && tile.goalKey == goal;
         })) {
-          board[cell] = goal;
+          board[cell] = _refillTile(goal, cell);
           return;
         }
       }
       if (available + 2 > limit) continue;
-      for (final cell in slots) {
+      if (_mixedRefill && goal == ElementTile.salt && _saltArrivals.isOdd) {
+        if (candidates.firstOrNull case final cell?) {
+          board[cell] = _refillTile(goal, cell);
+          return;
+        }
+      }
+      if (supply < 2) continue;
+      for (final cell in candidates) {
         final neighbour = size
             .neighbours(cell)
-            .where(slots.contains)
+            .where(candidates.contains)
             .firstOrNull;
         if (neighbour != null) {
-          board[cell] = board[neighbour] = goal;
+          board[cell] = _refillTile(goal, cell);
+          board[neighbour] = _refillTile(goal, neighbour);
           return;
         }
       }
@@ -1513,7 +1595,7 @@ class ElementDeal {
     var blanks = board.indexed
         .where((p) => !holes.contains(p.$1) && p.$2.blankCard)
         .length;
-    var sulfur = level.sulfurStock == null
+    var sulfur = _sulfurStock == null
         ? 0
         : board.indexed
               .where(
@@ -1523,6 +1605,11 @@ class ElementDeal {
                     p.$2 != ElementTile.burning,
               )
               .length;
+    var copper = _mixedRefill
+        ? board.indexed
+              .where((p) => !holes.contains(p.$1) && p.$2.isCopper)
+              .length
+        : 0;
     for (var x = 0; x < size.columns; x++) {
       final cells = <int>[
         for (var y = size.rows - 1; y >= 0; y--)
@@ -1541,11 +1628,12 @@ class ElementDeal {
           }
           fallRows[cells[j]] = size.rowOf(cells[j]) - size.rowOf(sources[j]);
         } else {
-          final tile = _arrival(x, grains, blanks, sulfur);
+          final tile = _arrival(x, grains, blanks, sulfur, copper);
           board[cells[j]] = tile;
           fallRows[cells[j]] = size.rowOf(cells[j]) + 1 + j - pieces.length;
           if (tile.grain) grains++;
-          if (tile == ElementTile.sulfur) sulfur++;
+          if (tile.isSulfur) sulfur++;
+          if (tile.isCopper) copper++;
           if (tile == ElementTile.blank) blanks++;
           incoming.add(cells[j]);
         }
