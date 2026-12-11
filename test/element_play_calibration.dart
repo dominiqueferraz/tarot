@@ -11,31 +11,7 @@ const calibrationSeeds = [0, 10000];
 
 const _clearRateLow = 'clear rate low';
 const _clearRateHigh = 'clear rate high';
-const _reviewedAboveBandBoards = {
-  '016',
-  '030',
-  '031',
-  '051',
-  '060',
-  '061',
-  '062',
-  '066',
-  '076',
-  '083',
-  '084',
-  '087',
-  '090',
-  '092',
-  '094',
-  '095',
-  '099',
-  '101',
-  '102',
-  '105',
-  '106',
-  '108',
-  '116',
-};
+const _reviewedAboveBandBoards = {'016'};
 
 enum ElementPlayer { learner, average }
 

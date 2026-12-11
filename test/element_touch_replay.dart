@@ -1301,6 +1301,8 @@ Future<void> replayElementChapter(
       '012' || '018' || '109' => 'alternate',
       '021' || '024' => 'withFool',
       '025' || '046' => 'lastMove',
+      '071' => 'longFill',
+      '079' => 'recovery',
       _ => 'clear',
     });
     expect(deal.won, isTrue);
