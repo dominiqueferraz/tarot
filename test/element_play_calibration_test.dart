@@ -1,6 +1,7 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-import 'dart:isolate';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -99,17 +100,65 @@ String _attemptDetails(ElementCalibrationResult result) {
       '| $noDiamond/${wins.length} | $suitDrought | $diamondAvailability |';
 }
 
-Future<List<ElementCalibrationResult>> _measureShard(
-  String catalog,
-  int shard,
+Future<List<ElementCalibrationResult>> _measureAll(
+  ElementCalibration calibration,
   int workers,
-) => Isolate.run(() {
-  final calibration = ElementCalibration(catalog);
-  return [
-    for (var i = shard; i < calibration.catalog.puzzles.length; i += workers)
-      calibration.measure(i),
+) async {
+  final dart = '${Platform.environment['FLUTTER_ROOT']}/bin/dart';
+  final scratch = await Directory.systemTemp.createTemp('calibration');
+  final kernel = '${scratch.path}/worker.dill';
+  final compiled = await Process.run(dart, [
+    'compile',
+    'kernel',
+    'test/element_calibration_worker.dart',
+    '-o',
+    kernel,
+  ]);
+  if (compiled.exitCode != 0) throw StateError('${compiled.stderr}');
+  final boards = calibration.catalog.puzzles.length;
+  final jobs = [
+    for (var index = boards - 1; index >= 0; index--)
+      for (final profile in ElementPlayer.values)
+        for (final seed in calibrationSeeds) (index, profile, seed),
   ];
-});
+  final attempts = <(int, ElementPlayer, int), List<ElementAttempt>>{};
+  var next = 0;
+  Future<void> work() async {
+    final process = await Process.start(dart, [kernel]);
+    process.stderr.listen(stderr.add);
+    final replies = StreamIterator(
+      process.stdout.transform(utf8.decoder).transform(const LineSplitter()),
+    );
+    while (next < jobs.length) {
+      final job = jobs[next++];
+      final (index, profile, seed) = job;
+      process.stdin.writeln('$index ${profile.name} $seed');
+      await process.stdin.flush();
+      if (!await replies.moveNext()) {
+        throw StateError('Calibration worker stopped at board ${index + 1}');
+      }
+      attempts[job] = [
+        for (final attempt in jsonDecode(replies.current) as List)
+          decodeElementAttempt(attempt as Map<String, dynamic>),
+      ];
+    }
+    await process.stdin.close();
+    await process.exitCode;
+  }
+
+  try {
+    await Future.wait([for (var w = 0; w < workers; w++) work()]);
+  } finally {
+    await scratch.delete(recursive: true);
+  }
+  return [
+    for (var index = 0; index < boards; index++)
+      calibration.assemble(
+        index,
+        (profile, seed) => attempts[(index, profile, seed)]!,
+      ),
+  ];
+}
 
 void main() {
   final catalog = File(PuzzleCatalog.assetPath).readAsStringSync();
@@ -277,12 +326,8 @@ void main() {
     final baseline = jsonDecode(
       File(baselinePath).readAsStringSync(),
     ) as Map<String, dynamic>;
-    const workers = 4;
-    final shards = await Future.wait([
-      for (var shard = 0; shard < workers; shard++)
-        _measureShard(catalog, shard, workers),
-    ]);
-    final results = shards.expand((shard) => shard).toList()
+    final workers = max(4, Platform.numberOfProcessors - 2);
+    final results = (await _measureAll(calibration, workers))
       ..sort(
         (a, b) => int.parse(a.puzzle.id).compareTo(int.parse(b.puzzle.id)),
       );

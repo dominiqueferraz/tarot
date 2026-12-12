@@ -316,6 +316,46 @@ ElementAttempt simulateElementPlayer(
   );
 }
 
+Map<String, Object?> encodeElementAttempt(ElementAttempt attempt) {
+  Map<String, int> tiles(Map<ElementTile, int> counts) => {
+    for (final MapEntry(:key, :value) in counts.entries) key.name: value,
+  };
+  return {
+    'clearTurn': attempt.clearTurn,
+    'guidedTurns': attempt.guidedTurns,
+    'missing': tiles(attempt.missing),
+    'dryTurns': tiles(attempt.dryTurns),
+    'absentTurns': tiles(attempt.absentTurns),
+    'unavailableTurns': tiles(attempt.unavailableTurns),
+    'missedTurns': attempt.missedTurns,
+    'diamonds': attempt.diamonds,
+    'longestSuitDrought': attempt.longestSuitDrought,
+    'freeTurns': attempt.freeTurns,
+    'targetDiamondTurns': attempt.targetDiamondTurns,
+  };
+}
+
+ElementAttempt decodeElementAttempt(Map<String, dynamic> json) {
+  Map<ElementTile, int> tiles(String key) => {
+    for (final MapEntry(:key, :value)
+        in (json[key] as Map<String, dynamic>).entries)
+      ElementTile.values.byName(key): value as int,
+  };
+  return (
+    clearTurn: json['clearTurn'] as int?,
+    guidedTurns: json['guidedTurns'] as int,
+    missing: tiles('missing'),
+    dryTurns: tiles('dryTurns'),
+    absentTurns: tiles('absentTurns'),
+    unavailableTurns: tiles('unavailableTurns'),
+    missedTurns: json['missedTurns'] as int,
+    diamonds: json['diamonds'] as int,
+    longestSuitDrought: json['longestSuitDrought'] as int,
+    freeTurns: json['freeTurns'] as int,
+    targetDiamondTurns: json['targetDiamondTurns'] as int,
+  );
+}
+
 class ElementCalibration {
   ElementCalibration(String json)
     : catalog = PuzzleCatalog.parse(json),
@@ -353,10 +393,16 @@ class ElementCalibration {
     ];
   }
 
-  ElementCalibrationResult measure(int index) {
+  ElementCalibrationResult measure(int index) =>
+      assemble(index, (profile, seed) => sample(index, profile, seed));
+
+  ElementCalibrationResult assemble(
+    int index,
+    List<ElementAttempt> Function(ElementPlayer profile, int seed) attempts,
+  ) {
     final puzzle = catalog.puzzles[index];
     ElementCohort cohort(ElementPlayer profile, int seed) =>
-        ElementCohort(sample(index, profile, seed), puzzle);
+        ElementCohort(attempts(profile, seed), puzzle);
     return ElementCalibrationResult(
       typical: cohort(ElementPlayer.average, calibrationSeeds[0]),
       learner: cohort(ElementPlayer.learner, calibrationSeeds[0]),
