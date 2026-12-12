@@ -148,8 +148,8 @@ void main() {
     );
     for (final step in [
       ...(row['lesson'] as List).cast<String>(),
-      'H2 G2 F2 F3',
-      'D3 E4 D5 C4 D3',
+      'C3 C2',
+      'E3 D3 D4 C4 C3',
     ]) {
       expect(
         first.play(step.split(' ').map(first.size.parseCell).toList()),
@@ -163,7 +163,7 @@ void main() {
     second.board.setAll(0, first.board);
     second.progress.addAll(first.progress);
 
-    final path = 'E1 H1 H6 E6 E1'.split(' ').map(first.size.parseCell).toList();
+    final path = 'C3 D4 C5 B4 C3'.split(' ').map(first.size.parseCell).toList();
     final move = first.inspect(path)!;
     final other = second.inspect(path)!;
     expect(move.cascades, isTrue);

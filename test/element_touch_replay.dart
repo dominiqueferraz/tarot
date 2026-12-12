@@ -1031,6 +1031,10 @@ Future<void> replayElementChapter(
             },
             ...?reaction?.converted,
             ...?reaction?.flames,
+            ...?reaction?.ironHits,
+            if (stroke.kind == ElementMove.order)
+              for (final (i, tile) in deal.board.indexed)
+                if (tile.numbered) i,
           };
           final selected = find.descendant(
             of: grid,
@@ -1407,7 +1411,7 @@ Future<void> replayElementChapter(
     final deal = await replay(switch (puzzle.id) {
       '012' || '018' || '109' => 'alternate',
       '021' || '024' => 'withFool',
-      '025' || '046' => 'lastMove',
+      '044' || '046' => 'lastMove',
       '071' => 'longFill',
       '079' => 'recovery',
       _ => 'clear',
@@ -1464,8 +1468,8 @@ Future<void> replayElementChapter(
       await captureOpening('scenic-010-complete');
     }
     final expectedStars = switch (puzzle.id) {
-      '025' => 2,
-      '046' => 1,
+      '044' => 1,
+      '046' => 2,
       _ => deal.stars,
     };
     expect(

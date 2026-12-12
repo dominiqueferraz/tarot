@@ -154,7 +154,7 @@
   "archiveThreat": "Próximo objetivo del Mercurio",
   "archiveMercuryHint": "Observa el palo marcado. Cuando la gota toca Sal y Azufre en llamas, la llama estalla.",
   "archiveMercuryTrace": "Une las gotas plateadas para contener el derrame.",
-  "archiveMercuryRule": "Cuando las piezas se asientan, cada gota convierte en mercurio el primer símbolo vecino que encuentre. Comprueba izquierda, derecha, arriba y abajo, en ese orden. Si alguna gota toca sal, se convierten todos los granos. Si una gota también toca una llama azul de azufre, la llama estalla y convierte en mercurio los símbolos comunes de alrededor. Une gotas adyacentes o golpéalas con una carta para recogerlas.",
+  "archiveMercuryRule": "Cuando las piezas se asientan, cada gota convierte en mercurio el primer símbolo vecino que encuentre. Comprueba izquierda, derecha, arriba y abajo, en ese orden. Cada grano de sal que toca una gota también se convierte. Si una gota también toca una llama azul de azufre, la llama estalla y convierte en mercurio los símbolos comunes de alrededor. Une gotas adyacentes o golpéalas con una carta para recogerlas.",
   "archiveIceBook": "El libro abierto también rompe el hielo al barrer su línea.",
   "archiveIceRule": "Termina un trazo del mismo palo en el hielo. El hielo se rompe y el palo queda. Las cartas numeradas también rompen el hielo.",
   "archiveIceLimits": "El símbolo cubierto solo puede cerrar un trazo del mismo palo. Cuando se rompa el hielo, úsalo en una figura o para rellenar una carta en blanco.",

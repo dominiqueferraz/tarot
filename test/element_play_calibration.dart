@@ -45,6 +45,7 @@ class _Player {
     lapse = (learner ? .20 : .10) + (1 - confidence) * .16;
     temperature = (learner ? .70 : .45) + (1 - confidence) * .45;
     diamondChance = (learner ? .10 : .24) + confidence * .12;
+    chainBlur = (learner ? 4.5 : 3.5) + (1 - confidence) * 2;
     shapePreference = random.nextDouble() * .6 - .3;
     cardPreference = random.nextDouble() * .6 - .3;
   }
@@ -52,7 +53,7 @@ class _Player {
   final ElementPlayer style;
   final Random random;
   late final int shapes, traces, cards;
-  late final double lapse, temperature, diamondChance;
+  late final double lapse, temperature, diamondChance, chainBlur;
   late final double shapePreference, cardPreference;
 
   List<ElementStroke> notice(List<ElementStroke> options) {
@@ -80,7 +81,11 @@ class _Player {
       }
     }
     outlines.shuffle(random);
-    chains.shuffle(random);
+    final reach = {
+      for (final chain in chains)
+        chain: chain.cells.length + _gaussian(random) * chainBlur,
+    };
+    chains.sort((a, b) => reach[b]!.compareTo(reach[a]!));
     actions.shuffle(random);
     final noticed = [
       ...outlines.take(shapes),
@@ -106,6 +111,12 @@ class _Player {
     return options.last;
   }
 }
+
+double _gaussian(Random random) =>
+    sqrt(-2 * log(1 - random.nextDouble())) * cos(2 * pi * random.nextDouble());
+
+int elementTraceReach(ElementPlayer style, Map<ElementTile, int> remaining) =>
+    max(style == ElementPlayer.learner ? 7 : 8, elementScanDepth(remaining));
 
 Map<ElementTile, int> _remaining(ElementDeal deal) => {
   for (final goal in deal.level.goals.entries)
@@ -202,7 +213,7 @@ ElementAttempt simulateElementPlayer(
       final remaining = _remaining(deal);
       final options = deal
           .options(
-            traceDepth: elementScanDepth(remaining),
+            traceDepth: elementTraceReach(style, remaining),
             followOptionalGuide: false,
           )
           .toList();
@@ -437,7 +448,7 @@ class ElementCalibrationResult {
   double get clearTarget => onboarding
       ? .99
       : switch (puzzle.difficulty) {
-          PuzzleDifficulty.normal => .75,
+          PuzzleDifficulty.normal => .80,
           PuzzleDifficulty.hard => .50,
           PuzzleDifficulty.superHard => .25,
         };
@@ -486,8 +497,8 @@ class ElementCalibrationResult {
       : switch (typicalRate) {
           < .20 => 'Below Extra Hard band',
           < .375 => 'Extra Hard',
-          < .625 => 'Hard',
-          <= .80 => 'Normal',
+          < .65 => 'Hard',
+          <= .85 => 'Normal',
           _ => 'Above Normal band',
         };
 

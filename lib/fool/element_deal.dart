@@ -141,6 +141,7 @@ class ElementDeal {
   int wallStrengthAt(int cell) => _wallStrength[cell] ?? 0;
   int _seed;
   int _scorelessMoves = 0;
+  int _lastRescue = -100;
   int _saltArrivals = 0;
   late final _elementSupply = {
     for (final element in ElementLevel.stagedElements)
@@ -1178,15 +1179,17 @@ class ElementDeal {
     final scarceSuits = trackRecovery && hasSuitGoals
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
-    final before = trackRecovery ? _remainingGoals : 0;
+    final before = freePlay ? _remainingGoals : 0;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
-    _scorelessMoves = trackRecovery && _remainingGoals == before
+    _scorelessMoves = freePlay && _remainingGoals == before
         ? _scorelessMoves + 1
         : 0;
     moves++;
+    final rescue = freePlay && _behindPace;
     final helpRefill =
-        _scorelessMoves >= 2 ||
-        _scorelessMoves == 1 &&
+        rescue ||
+        trackRecovery &&
+            _scorelessMoves == 1 &&
             moves % 3 == 2 &&
             !level.diamondPractice &&
             hasSuitGoals;
@@ -1199,7 +1202,11 @@ class ElementDeal {
               hasSuitGoals;
       if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
-        if (moves % 3 != 0 || practiceDiamonds || helpRefill) {
+        if (rescue &&
+            moves - _lastRescue >= _pace.cooldown &&
+            _rescueRefill(incoming, stroke)) {
+          _lastRescue = moves;
+        } else if (moves % 3 != 0 || practiceDiamonds || helpRefill) {
           _guideRefill(
             incoming,
             stroke,
@@ -1239,10 +1246,11 @@ class ElementDeal {
       for (final goal in level.goals.keys)
         if (_owed(goal) > 0 &&
             (goal.numbered && !level.stagedRefills ||
+                _breakable(goal) ||
                 goal == ElementTile.salt && level.saltEvery > 0 ||
                 goal == ElementTile.sulfur && level.sulfurEvery > 0 ||
                 goal == ElementTile.copperOre && level.copperEvery > 0))
-          goal: goal.numbered
+          goal: goal.numbered || _breakable(goal)
               ? 1
               : _mixedRefill && goal == ElementTile.salt
               ? math.min(2, _owed(goal))
@@ -1271,7 +1279,7 @@ class ElementDeal {
         }
       }
 
-      for (final cell in stroke.cells) {
+      for (final cell in {...stroke.cells, ...stroke.sparkHits.values}) {
         credit(board[cell]);
       }
       if (stroke.kind == ElementMove.tap) credit(board[stroke.path.first]);
@@ -1300,6 +1308,10 @@ class ElementDeal {
           });
 
     for (final goal in dry) {
+      if (_breakable(goal)) {
+        if (_dropBreaker(slots, goal)) return;
+        continue;
+      }
       if (goal.numbered) {
         if (board.any((tile) => tile.rank == goal.rank)) continue;
         board[slots.first] = board[slots.first].filledCard(goal.rank);
@@ -1354,6 +1366,187 @@ class ElementDeal {
         }
       }
     }
+  }
+
+  bool _breakable(ElementTile goal) =>
+      _droppableRanks.isNotEmpty &&
+      (goal == ElementTile.stone || goal == ElementTile.iron);
+
+  List<int> get _droppableRanks => level.stagedRefills
+      ? _ranksInRefill
+      : [for (var rank = 2; rank <= math.min(6, level.maxRank); rank++) rank];
+
+  bool _dropBreaker(Set<int> slots, ElementTile goal) {
+    final targets = goal == ElementTile.stone
+        ? _wallStrength.keys.toSet()
+        : level.ironCells.where((i) => board[i].isIron).toSet();
+    for (final cell in slots) {
+      final pip = board[cell];
+      for (final rank in _droppableRanks) {
+        board[cell] = pip.filledCard(rank);
+        if (_cardFootprint(cell).any(targets.contains)) return true;
+      }
+      board[cell] = pip;
+    }
+    return false;
+  }
+
+  ({double margin, int scoreless, int cooldown, double value}) get _pace =>
+      switch (puzzle.difficulty) {
+        PuzzleDifficulty.normal => (
+          margin: .05,
+          scoreless: 2,
+          cooldown: 1,
+          value: 2,
+        ),
+        PuzzleDifficulty.hard => (
+          margin: .15,
+          scoreless: 3,
+          cooldown: 2,
+          value: 3,
+        ),
+        PuzzleDifficulty.superHard => (
+          margin: .25,
+          scoreless: 3,
+          cooldown: 3,
+          value: 3,
+        ),
+      };
+
+  bool get _behindPace {
+    if (_scorelessMoves >= _pace.scoreless) return true;
+    final goals = level.goals.entries.where((goal) => goal.value > 0).toList();
+    if (goals.isEmpty) return false;
+    final done =
+        goals.fold(
+          0.0,
+          (sum, goal) =>
+              sum + math.min(1.0, (progress[goal.key] ?? 0) / goal.value),
+        ) /
+        goals.length;
+    return done + _pace.margin < moves / _refillBudget;
+  }
+
+  double _need(ElementTile tile, int cell) {
+    if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;
+    final key = tile.goalKey;
+    if (_owed(key) <= 0) return 0;
+    if (tile == ElementTile.stone) return 1 / math.max(1, wallStrengthAt(cell));
+    return tile.grain || tile.isIron ? 1 / tile.hits : 1;
+  }
+
+  bool _rescueRefill(Set<int> incoming, ElementStroke previous) {
+    final slots = incoming
+        .where((i) => board[i].pip && !rooted.contains(i))
+        .toSet();
+    if (slots.isEmpty) return false;
+    final previousCorners = switch (previous.kind) {
+      ElementMove.rectangle => size.rectangleCorners(previous.path),
+      ElementMove.diamond => size.diamondCorners(previous.path),
+      _ => null,
+    };
+    final saltReady =
+        level.saltEvery > 0 &&
+        _owed(ElementTile.salt) > 0 &&
+        _remainingElementSupply(ElementTile.salt) > 0;
+    final grains = [
+      for (var i = 0; i < board.length; i++)
+        if (board[i].grain) i,
+    ];
+    final saltRoom = math.min(
+      _remainingElementSupply(ElementTile.salt),
+      (_mixedRefill ? _saltStock : (board.length - puzzle.masked.length) ~/ 2) -
+          grains.length,
+    );
+    ElementOutline? best;
+    ElementTile? bestMark;
+    var bestValue = _pace.value;
+    for (final o in outlines) {
+      final corners = o.path.take(4).toList();
+      if (_blocked(o) ||
+          !corners.any(slots.contains) ||
+          corners.any((i) => !slots.contains(i) && rooted.contains(i)) ||
+          previousCorners != null && corners.every(previousCorners.contains)) {
+        continue;
+      }
+      final fixed = {
+        for (final i in corners)
+          if (!slots.contains(i)) board[i].grain ? ElementTile.salt : board[i],
+      };
+      if (fixed.length > 1) continue;
+      final marks = fixed.isEmpty
+          ? [..._unfinishedSuits, if (saltReady) ElementTile.salt]
+          : [fixed.single];
+      for (final mark in marks) {
+        if (!mark.pip && (mark != ElementTile.salt || !saltReady)) continue;
+        final changes = corners
+            .where((i) => slots.contains(i) && board[i] != mark)
+            .length;
+        if (mark == ElementTile.salt && changes > saltRoom) continue;
+        double value = -.25 * changes;
+        double add(int cell) {
+          final tile = corners.contains(cell) && slots.contains(cell)
+              ? mark
+              : board[cell];
+          if (tile.grain && mark.pip && !o.inside.contains(cell)) return 0;
+          if (tile.pip && (!o.area.contains(cell) && tile != mark)) return 0;
+          return _need(tile, cell);
+        }
+
+        final reach = <int>{
+          ...o.area,
+          if (o.diamond && mark == ElementTile.salt) ...grains,
+          if (o.diamond && mark.pip)
+            for (var i = 0; i < board.length; i++)
+              if (board[i] == mark) i,
+        };
+        for (final cell in reach) {
+          value += add(cell);
+        }
+        if (value > bestValue) {
+          bestValue = value;
+          best = o;
+          bestMark = mark;
+        }
+      }
+    }
+    if (best != null) {
+      for (final cell in best.path.take(4).where(slots.contains)) {
+        if (board[cell] == bestMark ||
+            bestMark == ElementTile.salt && board[cell].grain) {
+          continue;
+        }
+        board[cell] = bestMark == ElementTile.salt
+            ? _refillTile(ElementTile.salt, cell)
+            : bestMark!;
+      }
+      return true;
+    }
+    if (_droppableRanks.isEmpty || board.any((tile) => tile.numbered)) {
+      return false;
+    }
+    int? cardCell;
+    var cardRank = 0;
+    var cardValue = _pace.value;
+    for (final cell in slots) {
+      final pip = board[cell];
+      for (final rank in _droppableRanks) {
+        board[cell] = pip.filledCard(rank);
+        var value = _need(board[cell], cell);
+        for (final i in _cardFootprint(cell)) {
+          value += _need(board[i], i);
+        }
+        if (value > cardValue) {
+          cardValue = value;
+          cardCell = cell;
+          cardRank = rank;
+        }
+      }
+      board[cell] = pip;
+    }
+    if (cardCell == null) return false;
+    board[cardCell] = board[cardCell].filledCard(cardRank);
+    return true;
   }
 
   MercurySpread? previewSpread(ElementStroke stroke) {
@@ -1415,14 +1608,14 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       if (board[i] != ElementTile.mercury) continue;
       for (final j in size.neighbours(i)) {
-        touchesSalt |= board[j].grain;
+        if (board[j].grain) {
+          touchesSalt = true;
+          converted.add(j);
+        }
         if (board[j] == ElementTile.burning) burning.add(j);
       }
     }
     if (touchesSalt) {
-      for (var i = 0; i < board.length; i++) {
-        if (board[i].grain) converted.add(i);
-      }
       for (final center in burning) {
         for (var dx = -1; dx <= 1; dx++) {
           for (var dy = -1; dy <= 1; dy++) {

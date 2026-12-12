@@ -195,14 +195,9 @@ void main() {
   });
 
   test('scoreless traces on 012 refill an unfinished suit within reach', () {
-    for (final (misses, opportunity, suit, kind) in [
-      (['D1 C1 B1', 'D4 D3'], 'D1 E1', ElementTile.sword, ElementMove.trace),
-      (
-        ['D1 C1', 'C5 B5', 'D4 D3'],
-        'D1 F3 D5 B3 D1',
-        ElementTile.coin,
-        ElementMove.diamond,
-      ),
+    for (final misses in [
+      ['D1 C1 B1', 'D4 D3'],
+      ['D1 C1', 'C5 B5', 'D4 D3'],
     ]) {
       final deal = ElementDeal(
         catalog.puzzles.singleWhere((p) => p.id == '012'),
@@ -213,15 +208,14 @@ void main() {
         expect(deal.gains(deal.inspect(path(miss))!), 0);
         expect(deal.play(path(miss)), isTrue);
       }
-      final cells = path(opportunity);
-      expect(
-        deal.fallRows[cells.first],
-        greaterThan(deal.size.rowOf(cells.first)),
+      final rescue = deal.options().where(
+        (stroke) =>
+            deal.gains(stroke) > 0 &&
+            stroke.path.any(
+              (cell) => (deal.fallRows[cell] ?? 0) > deal.size.rowOf(cell),
+            ),
       );
-      expect(deal.board[cells.first], suit);
-      expect(deal.inspect(cells)?.kind, kind);
-      expect(deal.play(cells), isTrue);
-      expect(deal.progress[suit], greaterThan(0));
+      expect(rescue, isNotEmpty, reason: misses.join(';'));
     }
   });
 

@@ -62,16 +62,16 @@ The saved power routes compare firing a dealt trump with holding it through the 
 
 | Level | Dealt trump | Moves using / saving |
 |---|---|---|
-| 108 | Popess | 11 / 12 |
-| 111 | Emperor | 13 / 18 |
-| 112 | Emperor | 10 / 13 |
-| 113 | Emperor | 8 / 13 |
-| 114 | Emperor | 7 / 8 |
-| 114 | Popess | 7 / 7 |
-| 115 | Emperor | 9 / 10 |
-| 116 | Emperor | 8 / 7 |
-| 117 | Emperor | 11 / 11 |
-| 117 | Empress | 10 / 11 |
-| 118 | Emperor | 9 / 10 |
-| 119 | Emperor | 11 / 11 |
-| 120 | Emperor | 8 / 11 |
+| 108 | Popess | 14 / 22 |
+| 111 | Emperor | 16 / 16 |
+| 112 | Emperor | 13 / 22 |
+| 113 | Emperor | 14 / 17 |
+| 114 | Emperor | 15 / 19 |
+| 114 | Popess | 17 / 12 |
+| 115 | Emperor | 13 / 17 |
+| 116 | Emperor | 14 / 13 |
+| 117 | Emperor | 10 / 8 |
+| 117 | Empress | 9 / 8 |
+| 118 | Emperor | 15 / 14 |
+| 119 | Emperor | 16 / 16 |
+| 120 | Emperor | 15 / 17 |

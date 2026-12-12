@@ -44,35 +44,35 @@ The optional lessons at 076, 091 and 096 accept either opening choice. The nurse
 
 | Level | Clear / alternate / recovery / last move | Recovery miss → stronger available stroke | Goals still owed on loss | Scoring stroke in recovery |
 |---|---:|---|---|---|
-| 076 | 8 / 13 / 15 / 31 | `B3 B4 C4` → `B3 B4 C4 D4` | 1 Copper | C3 F3 F5 C5 C3 (Sulfur) |
-| 077 | 7 / 9 / 11 / 33 | `D2 E2` → `D2 E2 E3` | 1 Salt | A2 E2 E4 A4 A2 (Sulfur) |
-| 078 | 12 / 16 / 17 / 33 | `D4` → `C4 C5 D5` | 1 Sulfur | D5 C5 (Sulfur, Salt) |
-| 079 | 11 / 13 / 18 / 35 | `E5 F5 F6 G6` → `C1 C2 B2 B3 B4 A4` | 7 Salt, 4 Sulfur | B2 G2 G3 B3 B2 (Salt) |
-| 080 | 13 / 15 / 22 / 36 | `D3 C3` → `B2 C2 C3` | 6 Salt | E4 (Two) |
-| 081 | 11 / 14 / 15 / 27 | `B5 B4` → `B1` | 5 Salt, 2 Sulfur | B1 C1 C6 B6 B1 (Salt, Sulfur, Four) |
-| 082 | 11 / 12 / 18 / 33 | `B3 E3 E5 B5 B3` → `D3` | 1 Copper | B1 G1 G3 B3 B1 (Sulfur, Salt) |
-| 083 | 6 / 7 / 9 / 15 | `B2 C2 C3` → `B2 C2 C3 B3` | 5 Salt | B2 C3 B4 A3 B2 (Sulfur) |
-| 084 | 8 / 9 / 10 / 19 | `G6 F6 E6` → `B2 C2` | 16 Salt, 4 Sulfur | C3 (Salt, Sulfur) |
-| 085 | 13 / 13 / 16 / 35 | `B2 D2 D4 B4 B2` → `C4 C5 D5` | 7 Salt | C1 D1 (Sulfur) |
-| 086 | 11 / 12 / 13 / 28 | `B3 B2 B1 C1` → `D2 C2 C1 B1 B2 B3` | 2 Salt | B2 C2 C7 B7 B2 (Sulfur, Salt) |
-| 087 | 9 / 11 / 13 / 20 | `B1 B2` → `D1 D2 D3 D4` | 1 Salt, 1 Sulfur | B3 B2 (Salt, Sulfur) |
-| 088 | 4 / 5 / 6 / 10 | `C5 B5 B6 C6 D6 D5 E5` → `B6 B5 C5 C6 D6 D5 E5` | 3 Salt | F1 F2 (Salt, Sulfur, Mercury, Copper, Two) |
-| 089 | 14 / 15 / 21 / 35 | `G6 F6 F5 F4` → `B4` | 9 Salt | E5 E4 D4 (Salt, Sulfur, Four) |
-| 090 | 12 / 16 / 15 / 32 | `D2 E2 E1 F1` → `B2 C2` | 3 Salt | C5 C4 (Salt) |
-| 091 | 10 / 24 / 11 / 36 | `F5` → `B2 C2` | 1 Copper | B4 E4 E6 B6 B4 (Three, Sulfur) |
-| 092 | 10 / 13 / 14 / 29 | `C3 F3 F6 C6 C3` → `C2 D2 D3` | 9 Salt | E1 F1 F5 E5 E1 (Salt, Two, Sulfur) |
-| 093 | 10 / 12 / 12 / 35 | `C3 B3` → `B6` | 2 Copper | B6 (Four, Sulfur) |
-| 094 | 15 / 16 / 17 / 34 | `C5 C4 D4` → `C1 B1 B2` | 11 Salt, 1 Sulfur | C2 C1 B1 A1 (Sulfur, Salt) |
-| 095 | 10 / 15 / 15 / 24 | `C4 B4` → `B1 C1 C2` | 7 Sulfur | D3 F3 F4 D4 D3 (Sulfur, Salt) |
-| 096 | 11 / 22 / 15 / 22 | `A3 B3 C3` → `A3 B3 C3 C4` | 2 Sulfur | A3 G3 G6 A6 A3 (Sulfur, Salt, Four, stone) |
-| 097 | 6 / 8 / 7 / 15 | `C2 C3 D3` → `D2 D3 C3 C2` | 8 Salt, 1 Copper | D1 E1 E5 D5 D1 (Salt, Sulfur, Copper, Five) |
-| 098 | 12 / 14 / 15 / 33 | `D4` → `C6` | 1 Salt | D6 (Salt, Four, stone) |
-| 099 | 8 / 11 / 11 / 21 | `C5 B5 B4` → `C1 C2 C3` | 2 Salt, 4 Sulfur | B1 C1 C2 B2 B1 (Salt) |
-| 100 | 9 / 9 / 10 / 21 | `C3 B3 B4 C4` → `C2 D2` | 5 Salt, 1 Copper | C4 (Salt, Four) |
+| 076 | 8 / 9 / 12 / 24 | `F3 F2 E2` → `E2 F2 F3` | 6 Salt | D3 C3 C4 (Salt, Sulfur, Copper) |
+| 077 | 8 / 14 / 20 / 25 | `D6 D5 D4 E4 F4` → `A5 B5` | 3 Salt | D2 D3 (Sulfur) |
+| 078 | 15 / 17 / 23 / 28 | `C3 E3 E6 C6 C3` → `B1 C1` | 6 Salt | C3 C2 D2 (Salt, Sulfur) |
+| 079 | 13 / 14 / 17 / 26 | `B3 B2 C2 C1 D1` → `F5 E5 D5 C5 C4 B4 B3` | 2 Salt | B4 C4 C5 D5 E5 (Salt, Sulfur) |
+| 080 | 10 / 20 / 17 / 25 | `C3 B3 B2 C2 D2` → `B1 C1` | 5 Salt | C1 B1 B2 B3 C3 (Salt, Sulfur) |
+| 081 | 17 / 22 / 24 / 27 | `A2 B2 B3` → `B1 B2 A2` | 7 Salt | B2 B3 (Salt, Sulfur) |
+| 082 | 11 / 14 / 16 / 28 | `D1 C1 C2` → `E1 D1 C1 C2` | 3 Salt, 1 Copper | C2 E2 E5 C5 C2 (Sulfur) |
+| 083 | 6 / 7 / 9 / 9 | `B3 C3 C2` → `B2 B3 C3` | 1 Four | D4 D3 C3 C2 B2 (Salt, Sulfur) |
+| 084 | 12 / 22 / 19 / 24 | `C4 B4` → `B1 C1` | 6 Salt | B1 C1 C2 B2 (Salt, Sulfur) |
+| 085 | 9 / 11 / 13 / 25 | `B2 C2 C1 D1` → `D1 C1 C2 B2` | 1 Sulfur | B2 C2 C1 (Salt, Sulfur) |
+| 086 | 12 / 16 / 18 / 27 | `D2 C2` → `D1 D2 C2` | 1 Copper | D2 C2 C1 (Salt, Sulfur) |
+| 087 | 13 / 18 / 15 / 24 | `B3 B2 B1 A1` → `A1 B1 B2 B3` | 5 Sulfur, 1 Three | A1 B1 B2 (Salt, Sulfur) |
+| 088 | 4 / 6 / 5 / 10 | `D2 C2 B2 B3 B4` → `F5` | 1 Mercury | F5 (Sulfur, Two, Copper, Mercury) |
+| 089 | 13 / 16 / 22 / 29 | `B5 B4 B3 B2 B1` → `A1 B1 B2 B3 B4` | 1 Salt | A1 B1 B2 B3 (Salt, Sulfur) |
+| 090 | 9 / 13 / 12 / 24 | `C2 C1` → `C1 C2 B2` | 2 Salt | B2 C2 C1 (Salt, Sulfur) |
+| 091 | 10 / 12 / 16 / 26 | `B5 E5 E6 B6 B5` → `D1 E1` | 1 Copper | C3 B3 B4 (Salt, Sulfur) |
+| 092 | 9 / 19 / 13 / 24 | `B4 B3 C3 C4 D4` → `C5 B5 B4 B3 C3 C4 D4` | 3 Salt | B1 C1 C2 B2 B3 (Salt, Sulfur) |
+| 093 | 7 / 19 / 10 / 33 | `B6 B5 B4 B3 A3` → `D1 C1 C2 B2 B3 B4 B5` | 1 Copper | C2 B2 B3 B4 B5 (Salt, Sulfur) |
+| 094 | 13 / 19 / 26 / 26 | `D5` → `E4` | 7 Salt | F4 F5 (Salt, Sulfur) |
+| 095 | 7 / 7 / 7 / 32 | `C6 C5 B5 B4` → `C3 C4` | 1 Three | B1 D1 D4 B4 B1 (Sulfur) |
+| 096 | 14 / 20 / 26 / 27 | `B2 B1 C1` → `C2` | 9 Salt, 4 Sulfur | B2 B1 C1 (Salt, Sulfur) |
+| 097 | 9 / 14 / 13 / 15 | `E1 F1 F7 E7 E1` → `E2 F2 F3` | 4 Salt | D1 E1 E6 D6 D1 (Sulfur) |
+| 098 | 10 / 16 / 14 / 24 | `B1 B2 C2 C3` → `A1 B1 B2 C2 C3` | 1 Salt | C3 C2 B2 B1 A1 (Salt, Sulfur, Four) |
+| 099 | 11 / 19 / 19 / 24 | `D5` → `B1 B2` | 2 Salt | B2 B1 C1 (Salt, Sulfur, Copper) |
+| 100 | 10 / 11 / 11 / 24 | `D6 E6 E5 F5 F4` → `B5` | 1 Four | F1 F2 F3 (Salt, Sulfur) |
 
-## First-attempt simulation
+## Earlier first-attempt simulation
 
-Two independent limited-scan cohorts use seeds 0–511 and 10000–10511. The final column uses the full-board search across seeds 0–127. These are simulated clear rates. The calibration harness also records the verified star split and median, score per trace and outline, and outline repetition. [Difficulty profiles](../product-requirements.md#level-validation)
+Two independent limited-scan cohorts use seeds 0–511 and 10000–10511. The final column uses the full-board search across seeds 0–127. These simulated clear rates predate the December 2026 rebalance, and the calibration baseline records the current rates. The calibration harness also records the verified star split and median, score per trace and outline, and outline repetition. [Difficulty profiles](../product-requirements.md#level-validation)
 
 | Level | Tier | Par | First 512 clears | Second 512 clears | Full-board clears / 128 |
 |---|---|---:|---:|---:|---:|
@@ -110,32 +110,32 @@ Each pair below starts with a fresh deal. The first route spends an available tr
 
 | Level | Trump | Fire / save, paid moves | First free-play firing |
 |---|---|---:|---|
-| 079 | Fool | 14 / 13 | E7 on move 11 |
-| 084 | Popess | 8 / 10 | C3 on move 1 |
-| 087 | Magician | 13 / 10 | C6 on move 6 |
-| 089 | Fool | 18 / 16 | B2 on move 3 |
-| 091 | Empress | 12 / 10 | D6 on move 10 |
-| 092 | Empress | 14 / 10 | E6 on move 9 |
-| 093 | Empress | 13 / 10 | D6 on move 4 |
-| 094 | Empress | 18 / 15 | D5 on move 7 |
-| 097 | Magician | 10 / 10 | E6 on move 4 |
-| 098 | Popess | 13 / 19 | C4 on move 12 |
-| 099 | Empress | 9 / 9 | C5 on move 4 |
-| 100 | Empress | 11 / 9 | D4 on move 1 |
+| 079 | Fool | 23 / 18 | D6 on move 3 |
+| 084 | Popess | 18 / 17 | C3 on move 1 |
+| 087 | Magician | 15 / 17 | C2 on move 3 |
+| 089 | Fool | 29 / 16 | B5 on move 3 |
+| 091 | Empress | 14 / 13 | D4 on move 1 |
+| 092 | Empress | 16 / 19 | C4 on move 1 |
+| 093 | Empress | 12 / 11 | D5 on move 1 |
+| 094 | Empress | 20 / 16 | D4 on move 1 |
+| 097 | Magician | 10 / 13 | E6 on move 2 |
+| 098 | Popess | 16 / 14 | D4 on move 1 |
+| 099 | Empress | 17 / 15 | C3 on move 1 |
+| 100 | Empress | 9 / 11 | D4 on move 1 |
 
 ## Branching clears
 
 | Place | Opening choice | Paid moves to clear |
 |---|---|---:|
-| 076 | Gather the metal pair at C5–D5. | 12 |
-| 076 | Sort the Cups, then outline the Coin rectangle with its newly matured corner. | 13 |
+| 076 | Gather the metal pair at C5–D5. | 14 |
+| 076 | Sort the Cups, then outline the Coin rectangle with its newly matured corner. | 15 |
 | 091 | Fire the original Five immediately. | 17 |
-| 091 | Grow at D4, then send the Six at E4 to the distant Three. | 11 |
-| 091 | Harvest first, then use the Empress after she falls to D5. | 25 |
-| 096 | Clamp the Four, clear underneath it, then tap the same cell to break the stone. | 13 |
-| 096 | Fill the ordinary blank using the same Wands. | 18 |
-| 100 | Fire the Five at E4 to gather the Copper at F4. | 13 |
-| 100 | Grow at D4, then fire the promoted Six into the ready Three at G2. | 11 |
+| 091 | Grow at D4, then send the Six at E4 to the distant Three. | 16 |
+| 091 | Harvest first, then use the Empress after she falls to D5. | 12 |
+| 096 | Clamp the Four, clear underneath it, then tap the same cell to break the stone. | 20 |
+| 096 | Fill the ordinary blank using the same Wands. | 25 |
+| 100 | Fire the Five at E4 to gather the Copper at F4. | 12 |
+| 100 | Grow at D4, then fire the promoted Six into the ready Three at G2. | 14 |
 
 The board tests exercise the five teaching decisions, both encounter openings and deterministic replay of all 25 losing lines. First-time human sessions still need to assess how easily a player reads the ingot’s last turn, the rooted corner, the press and the near-versus-far choice before committing. [Orchard board tests](../../test/orchard_deals_test.dart) · [Orchard rule tests](../../test/element_orchard_rules_test.dart)
 

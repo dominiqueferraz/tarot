@@ -40,36 +40,36 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 
 Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, the opening grains and incoming groups of Salt are fresh. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
 
-Each row follows two saved plays. The loss column names the counters still short at the move limit. The recovery columns identify a move that passed up a larger immediate gain and the next move that scored on the way to a win. The coordinates are for those board states. Rectangles use opposite corners and diamonds use opposite tips. Arrows show the order of cells in a trace.
+Each row follows two saved plays. The loss column names the counters still short at the move limit. The recovery columns identify a move that passed up a larger immediate gain and the next move that scored on the way to a win. The coordinates are for those board states and list each stroke’s cells in order.
 
 | Level | Short at the limit | Lower-scoring move | Next scoring move in the recovery |
 |---|---|---|---|
-| 001 | 10 Wands | Rectangle A2–C5 | Rectangle A2–F4 |
-| 002 | 2 Coins | Coins trace D1–E1 | Rectangle A1–B5 |
-| 003 | 14 Cups | Wands trace B5–B6 | Rectangle B1–D2 |
-| 004 | 8 Wands | Coins trace C4–C5 | Square C1–F4 |
-| 005 | 15 Coins | F3 H3 H6 F6 F3 | B6 C6 D6 |
-| 006 | 5 Wands | Square E1–H4 | Wands trace F1–E3 |
-| 007 | 6 Wands | D3 E3 E4 D4 D3 | E4 E3 F3 F2 G2 |
-| 008 | 10 Swords, 3 Coins | E3 F3 F4 F5 | A3 F3 F6 A6 A3 |
-| 009 | 21 Cups, 7 Coins | A5 B5 B6 | B1 H1 H2 B2 B1 |
+| 001 | 8 Wands | A2 C2 C5 A5 A2 | A2 F2 F4 A4 A2 |
+| 002 | 1 Sword | D1 E1 | A1 B1 B5 A5 A1 |
+| 003 | 18 Coins | B5 B6 | B1 D1 D2 B2 B1 |
+| 004 | 2 Wands | C4 C5 | C1 F1 F4 C4 C1 |
+| 005 | 3 Coins | F3 H3 H6 F6 F3 | B6 C6 D6 |
+| 006 | 10 Wands | E1 H1 H4 E4 E1 | G6 G5 H5 |
+| 007 | 2 Swords | D3 E3 E4 D4 D3 | E4 E3 F3 F2 G2 |
+| 008 | 20 Swords, 20 Coins | E3 F3 F4 F5 | A3 F3 F6 A6 A3 |
+| 009 | 7 Cups, 21 Coins | A5 B5 B6 | B1 H1 H2 B2 B1 |
 | 010 | 12 Swords | B2 C2 C7 B7 B2 | F5 G5 G6 |
-| 011 | 5 Cups, 6 Wands | D7 | B1 C1 C4 B4 B1 |
-| 012 | 7 Swords | B2 C2 C3 C4 | B4 |
-| 013 | 4 Swords | E4 F4 | C1 E1 E3 C3 C1 |
-| 014 | 1 Wand, 1 Sword | D5 | C4 B4 B5 |
-| 015 | 3 Coins | A4 B4 C4 | E1 D1 D2 |
-| 016 | 5 Salt | H4 H5 G5 F5 | E5 E4 |
-| 017 | 1 Two | F2 F3 | A2 F2 F5 A5 A2 |
-| 018 | 4 Salt | C5 C4 | C2 H2 H6 C6 C2 |
-| 019 | 5 Salt | A1 D1 D5 A5 A1 | A1 G1 G4 A4 A1 |
-| 020 | 10 Salt | A2 D2 D3 A3 A2 | A1 H1 H5 A5 A1 |
-| 021 | 2 Salt | C2 B2 A2 | H5 |
-| 022 | 5 Salt | B1 E1 E4 B4 B1 | B4 B3 C3 C4 |
-| 023 | 1 Salt | C1 C2 B2 | C3 |
-| 024 | 7 Salt | B4 C4 C3 | C2 G2 G8 C8 C2 |
+| 011 | 1 Cup | D7 | B1 C1 C4 B4 B1 |
+| 012 | 3 Swords | B2 C2 C3 C4 | B4 |
+| 013 | 9 Cups | B1 C1 C3 B3 B1 | E2 D2 D1 C1 |
+| 014 | 3 Wands, 3 Swords | D4 C4 C5 | B1 C1 C2 B2 B1 |
+| 015 | 2 Coins | C1 C2 | C1 E1 E3 C3 C1 |
+| 016 | 4 Salt | H5 G5 F5 E5 E4 | E4 F4 F3 |
+| 017 | 1 Salt | A2 C2 C3 A3 A2 | A1 F1 F6 A6 A1 |
+| 018 | 1 Three | D2 F4 D6 B4 D2 | B2 G2 G4 B4 B2 |
+| 019 | 1 Three | D1 | B2 C2 C1 |
+| 020 | 1 Three | B5 C5 | B1 C1 |
+| 021 | 4 Salt | F3 H3 H6 F6 F3 | G1 G2 F2 F3 |
+| 022 | 2 Salt | C4 C3 C2 C1 B1 | B2 D2 D6 B6 B2 |
+| 023 | 11 Salt | F2 G2 G3 | F1 G1 G5 F5 F1 |
+| 024 | 6 Salt | B1 C1 C2 B2 | B1 C1 C4 B4 B1 |
 
-The second Fool on 021 has winning shuffles at G5 on moves 15 and 14. Those routes clear in 22 and 27 moves. Saving him clears in 24. On 022, spending or saving the Fool clears in 25 or 20 moves. On 024 the corresponding clears take 19 or 13 moves.
+The second Fool on 021 has winning shuffles at H1 on move 4 and B1 on move 11. Those routes clear in 25 and 18 moves. Saving him clears in 20. On 022, spending or saving the Fool clears in 24 or 12 moves. On 024 the corresponding clears take 12 or 9 moves.
 
 ### Earlier balance evidence
 

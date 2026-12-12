@@ -72,24 +72,24 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 
 ### Recovery after contamination
 
-Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose every grain on the settled board and meet the remaining Salt quota from later supplies.
+Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose the grains touching Mercury and meet the remaining Salt quota from later supplies.
 
 ## Trump reprises
 
-These costs are paid moves to clear when using or saving the offered trump. At 066 the use/save comparison concerns the returning book. The opening also clears in 15 moves when the traveller waits for the column. At 071 the four-Wand seal opening clears in 20.
+These costs are paid moves to clear when using or saving the offered trump. At 066 the use/save comparison concerns the returning book. The opening also clears in 23 moves when the traveller waits for the column. At 071 the four-Wand seal opening clears in 21.
 
 | Level | Trump | Use / save |
 |---|---|---:|
-| 054 | Fool | 9 / 8 |
-| 058 | Magician | 16 / 14 |
-| 063 | Fool | 25 / 18 |
-| 066 | Popess | 10 / 13 |
-| 067 | Popess | 9 / 9 |
-| 069 | Magician | 14 / 9 |
-| 073 | Popess | 13 / 14 |
-| 075 | Popess | 9 / 9 |
+| 054 | Fool | 17 / 19 |
+| 058 | Magician | 18 / 19 |
+| 063 | Fool | 18 / 22 |
+| 066 | Popess | 19 / 16 |
+| 067 | Popess | 10 / 14 |
+| 069 | Magician | 17 / 17 |
+| 073 | Popess | 21 / 27 |
+| 075 | Popess | 15 / 14 |
 
-At 075 the containment clear starts with G5–G6 and finishes in 10 paid moves. The other ten-move route opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.
+At 075 the containment clear starts with G5–G6 and finishes in 17 paid moves. The other route takes 16. It opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.
 
 ## Board and device checks
 

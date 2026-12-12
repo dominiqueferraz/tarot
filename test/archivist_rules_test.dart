@@ -68,18 +68,10 @@ void main() {
       expect(d.lastSpread!.converted, predicted.converted);
       expect(d.lastSpread!.flames, predicted.flames);
       expect(d.lastSpread!.explosions, predicted.explosions);
-      expect(d.board.where((t) => t.grain), isEmpty);
-      for (final loc in [
-        'A6',
-        'A4',
-        'A3',
-        'A2',
-        'B6',
-        'C6',
-        'D6',
-        'F6',
-        'F5',
-      ]) {
+      for (final loc in ['A4', 'A3', 'A2']) {
+        expect(d.board[d.size.parseCell(loc)].grain, isTrue, reason: loc);
+      }
+      for (final loc in ['A6', 'B6', 'C6', 'D6', 'F6', 'F5']) {
         expect(
           d.board[d.size.parseCell(loc)],
           ElementTile.mercury,
@@ -103,7 +95,8 @@ void main() {
     expect(d.play(path(d, 'B6'), showSpread: true), isTrue);
     final spread = d.lastSpread!;
     expect(spread.board[d.size.parseCell('C6')], ElementTile.mercury);
-    expect(spread.converted, containsAll(path(d, 'D6 F6')));
+    expect(spread.converted, contains(d.size.parseCell('D6')));
+    expect(spread.converted, isNot(contains(d.size.parseCell('F6'))));
     expect(spread.explosions, isEmpty);
     expect(d.progress[ElementTile.salt], isNull);
   });
@@ -168,35 +161,32 @@ void main() {
     expect(d.moves, 1);
   });
 
-  test(
-    'a missed opportunity can cost all Salt and still leave a winning refill',
-    () {
-      final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
-          .where((p) => p.scene.isArchive);
-      for (final p in puzzles) {
-        final route = archivistReplays[p.id]!['spillRecovery'];
-        if (route == null) continue;
-        var recovered = false;
-        final d = ElementDeal(p);
-        for (final move in route.split(';')) {
-          final cells = path(d, move);
-          final action = d.inspect(cells)!;
-          final missed =
-              d.lesson == null &&
-              d.options().any((other) => d.gains(other) > d.gains(action));
-          expect(d.play(cells, showSpread: true), isTrue);
-          final spread = d.lastSpread;
-          recovered |=
-              missed &&
-              spread != null &&
-              spread.converted.any((i) => spread.board[i].grain) &&
-              (d.progress[ElementTile.salt] ?? 0) <
-                  d.level.goals[ElementTile.salt]!;
-        }
-        expect((recovered, d.won), (true, true), reason: p.id);
+  test('a missed opportunity can cost Salt to Mercury and still leave a winning refill', () {
+    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .where((p) => p.scene.isArchive);
+    for (final p in puzzles) {
+      final route = archivistReplays[p.id]!['spillRecovery'];
+      if (route == null) continue;
+      var recovered = false;
+      final d = ElementDeal(p);
+      for (final move in route.split(';')) {
+        final cells = path(d, move);
+        final action = d.inspect(cells)!;
+        final missed =
+            d.lesson == null &&
+            d.options().any((other) => d.gains(other) > d.gains(action));
+        expect(d.play(cells, showSpread: true), isTrue);
+        final spread = d.lastSpread;
+        recovered |=
+            missed &&
+            spread != null &&
+            spread.converted.any((i) => spread.board[i].grain) &&
+            (d.progress[ElementTile.salt] ?? 0) <
+                d.level.goals[ElementTile.salt]!;
       }
-    },
-  );
+      expect((recovered, d.won), (true, true), reason: p.id);
+    }
+  });
 
   test('every archive deal retries from its opening and reproduces its winning supply', () {
     final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
