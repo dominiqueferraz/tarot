@@ -740,13 +740,13 @@ class PuzzleDefinition {
   ElementTile? get chapterArcana => switch (int.tryParse(id) ?? 0) {
     >= 1 && <= 24 => ElementTile.fool,
     >= 25 && <= 50 => ElementTile.magician,
-    >= 51 && <= 75 => ElementTile.priestessRow,
+    >= 51 && <= 75 => ElementTile.popessRow,
     >= 76 && <= 100 => ElementTile.empress,
     >= 101 && <= 120 => ElementTile.emperor,
     _ => null,
   };
 
-  bool get awardsPriestess => elements != null && id == "066";
+  bool get awardsPopess => elements != null && id == "066";
   bool get awardsEmperor => elements != null && id == "111";
   bool get awardsEmpress => elements != null && id == "091";
   bool get awardsMagician => elements != null && id == "046";

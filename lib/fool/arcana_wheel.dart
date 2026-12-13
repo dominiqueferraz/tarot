@@ -16,8 +16,8 @@ class ArcanaSymbol extends StatelessWidget {
         DisplayCard.magician => const CustomPaint(
           painter: _ElementMark(ElementTile.wild),
         ),
-        DisplayCard.highPriestess => const CustomPaint(
-          painter: _ArchiveMark(ElementTile.priestessRow),
+        DisplayCard.popess => const CustomPaint(
+          painter: _ArchiveMark(ElementTile.popessRow),
         ),
         DisplayCard.empress => const CustomPaint(
           painter: _OrchardMark(ElementTile.empress),
@@ -40,7 +40,11 @@ class ArcanaSymbol extends StatelessWidget {
 }
 
 class ArcanaWheelLayout {
-  ArcanaWheelLayout(Rect bounds, this.anchor) {
+  ArcanaWheelLayout(
+    Rect bounds,
+    this.anchor, [
+    DeckTradition tradition = DeckTradition.marseille,
+  ]) {
     diameter = math.min(308.0, bounds.shortestSide);
     Offset clampTo(Rect r, Offset p) =>
         Offset(p.dx.clamp(r.left, r.right), p.dy.clamp(r.top, r.bottom));
@@ -108,7 +112,12 @@ class ArcanaWheelLayout {
     }
 
     ring(DisplayCard.values.sublist(0, 8), inner);
-    ring(DisplayCard.values.sublist(8), outer);
+    ring(
+      DisplayCard.values.sublist(
+        8,
+      )..sort((a, b) => tradition.position(a).compareTo(tradition.position(b))),
+      outer,
+    );
 
     final dial = Rect.fromCircle(center: center, radius: radius + panelGap);
     final bands = [
@@ -229,7 +238,11 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
             box.maxWidth - padding.right - 6,
             box.maxHeight - padding.bottom - 6,
           );
-          layout = ArcanaWheelLayout(bounds, widget.anchor);
+          layout = ArcanaWheelLayout(
+            bounds,
+            widget.anchor,
+            DeckTradition.of(context),
+          );
           final active = focused;
           final lesson = widget.lessonCard;
           final outer = (layout.diameter - layout.target) / 2;
@@ -404,13 +417,16 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
 
   Widget choice(AppLocalizations s, DisplayCard card) {
     final count = widget.stock[card];
-    final name = card.title(s) ?? card.numeral;
+    final name =
+        card.localizedTitle(context) ?? DeckTradition.of(context).numeral(card);
     final selected = card == focused;
     return Semantics(
       button: true,
       enabled: count != null,
       selected: selected,
-      sortKey: OrdinalSortKey(card.index.toDouble()),
+      sortKey: OrdinalSortKey(
+        DeckTradition.of(context).position(card).toDouble(),
+      ),
       label: count == null
           ? s.labelWithDetail(name, s.lockedPhase)
           : s.reserveStock(name, count),
@@ -530,13 +546,14 @@ class _ArcanaPowerTitle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    final title = card.title(s);
-    final stockLabel = s.reserveStock(title ?? card.numeral, count);
+    final title = card.localizedTitle(context);
+    final numeral = DeckTradition.of(context).numeral(card);
+    final stockLabel = s.reserveStock(title ?? numeral, count);
     return Semantics(
       header: true,
       excludeSemantics: true,
-      label: title != null && card.numeral.isNotEmpty
-          ? s.labelWithDetail(card.numeral, stockLabel)
+      label: title != null && numeral.isNotEmpty
+          ? s.labelWithDetail(numeral, stockLabel)
           : stockLabel,
       child: Row(
         children: [
@@ -550,12 +567,12 @@ class _ArcanaPowerTitle extends StatelessWidget {
               color: washIndigo,
               border: Border.all(color: gold, width: 1.5),
             ),
-            child: card.numeral.isEmpty
+            child: numeral.isEmpty
                 ? ArcanaSymbol(card)
                 : FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(
-                      card.numeral,
+                      numeral,
                       style: boardValueType(18)
                           .copyWith(color: ricePaper, height: 1),
                     ),

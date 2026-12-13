@@ -122,7 +122,7 @@ class _ArchiveMark extends CustomPainter {
           ..strokeWidth = .055,
       );
     } else {
-      if (tile == ElementTile.priestessColumn) canvas.rotate(math.pi / 2);
+      if (tile == ElementTile.popessColumn) canvas.rotate(math.pi / 2);
       final book = Path()
         ..moveTo(-.45, -.22)
         ..quadraticBezierTo(-.18, -.31, 0, -.16)

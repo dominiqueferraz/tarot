@@ -246,7 +246,10 @@ class _CopperStages extends StatelessWidget {
                   dimension: 36,
                   child: ElementGlyph(tile, artwork),
                 ),
-                Text(elementName(s, tile), textAlign: TextAlign.center),
+                Text(
+                  elementName(s, tile, DeckTradition.of(context)),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),

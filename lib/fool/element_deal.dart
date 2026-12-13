@@ -348,7 +348,7 @@ class ElementDeal {
               (corner.element && corner.tracesWith(board[i])))
             i,
       for (final i in o.inside)
-        if (board[i].element || board[i].isCopper || board[i].priestess) i,
+        if (board[i].element || board[i].isCopper || board[i].popess) i,
     };
     final kind = o.diamond ? ElementMove.diamond : ElementMove.rectangle;
     final cards = {
@@ -584,8 +584,8 @@ class ElementDeal {
             ? null
             : _simple(ElementMove.grow, path, targets, start);
       }
-      if (tile.priestess) {
-        final row = tile == ElementTile.priestessRow;
+      if (tile.popess) {
+        final row = tile == ElementTile.popessRow;
         return _resolve(ElementMove.sweep, path, {
           for (var i = 0; i < board.length; i++)
             if ((row
@@ -1022,7 +1022,7 @@ class ElementDeal {
     }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (tile.numbered || tile.priestess || tile == ElementTile.fool) {
+      if (tile.numbered || tile.popess || tile == ElementTile.fool) {
         yield inspect([i])!;
       }
       if (tile == ElementTile.magician ||
@@ -1111,7 +1111,7 @@ class ElementDeal {
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
     if (arrivals == level.foolArrival) return ElementTile.fool;
-    if (arrivals == level.priestessArrival) return ElementTile.priestessRow;
+    if (arrivals == level.popessArrival) return ElementTile.popessRow;
     if (arrivals == level.emperorArrival) return ElementTile.emperor;
     if (arrivals == level.empressArrival) return ElementTile.empress;
     if (arrivals == level.magicianArrival) return ElementTile.magician;
@@ -1711,7 +1711,7 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) {
-        if ((tile.element || tile.priestess) &&
+        if ((tile.element || tile.popess) &&
             (ageOnly == null || ageOnly.contains(i))) {
           if (tile == ElementTile.burning) {
             holes.add(i);

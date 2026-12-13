@@ -27,7 +27,7 @@ class ArcanaReserve {
   static const _cards = [
     ElementTile.fool,
     ElementTile.magician,
-    ElementTile.priestessRow,
+    ElementTile.popessRow,
     ElementTile.empress,
     ElementTile.emperor,
   ];

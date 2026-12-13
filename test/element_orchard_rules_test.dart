@@ -288,7 +288,7 @@ void main() {
     expect(deal.presses, {at('C3')});
   });
   test(
-    'the Priestess sweeps Copper and an empty press with ordinary hit rules',
+    'the Popess sweeps Copper and an empty press with ordinary hit rules',
     () {
       final deal = fixture({'A3': 'P', 'C3': '=', 'D3': 'l'});
       final sweep = deal.inspect(route('A3'))!;

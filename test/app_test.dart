@@ -2499,8 +2499,8 @@ void main() {
   ) async {
     for (final (width, card, numeral, title) in [
       (70.0, DisplayCard.moon, 'XVIII', 'THE MOON'),
-      (70.0, DisplayCard.highPriestess, 'II', 'THE POPESS'),
-      (70.0, DisplayCard.hierophant, 'V', 'THE POPE'),
+      (70.0, DisplayCard.popess, 'II', 'THE POPESS'),
+      (70.0, DisplayCard.pope, 'V', 'THE POPE'),
       (70.0, DisplayCard.lovers, 'VI', 'THE LOVER'),
       (70.0, DisplayCard.tower, 'XVI', 'THE HOUSE OF GOD'),
       (184.0, DisplayCard.thirteen, 'XIII', null),

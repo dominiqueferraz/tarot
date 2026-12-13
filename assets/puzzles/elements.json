@@ -2131,7 +2131,7 @@
       "par": 21,
       "difficulty": "normal",
       "sulfurLines": true,
-      "priestessArrival": 17,
+      "popessArrival": 17,
       "optionalGuide": true
     },
     {
@@ -2166,7 +2166,7 @@
       "par": 12,
       "difficulty": "superHard",
       "sulfurLines": true,
-      "priestessArrival": 17
+      "popessArrival": 17
     },
     {
       "id": "068",
@@ -2366,7 +2366,7 @@
       "par": 25,
       "difficulty": "normal",
       "sulfurLines": true,
-      "priestessArrival": 17
+      "popessArrival": 17
     },
     {
       "id": "074",
@@ -2435,7 +2435,7 @@
       "par": 15,
       "difficulty": "hard",
       "sulfurLines": true,
-      "priestessArrival": 17
+      "popessArrival": 17
     },
     {
       "id": "076",
@@ -2738,7 +2738,7 @@
       "par": 21,
       "difficulty": "normal",
       "sulfurLines": true,
-      "priestessArrival": 18
+      "popessArrival": 18
     },
     {
       "id": "085",
@@ -3240,7 +3240,7 @@
       "par": 21,
       "difficulty": "normal",
       "sulfurLines": true,
-      "priestessArrival": 25
+      "popessArrival": 25
     },
     {
       "id": "099",
@@ -3595,7 +3595,7 @@
       "par": 22,
       "difficulty": "normal",
       "sulfurLines": true,
-      "priestessArrival": 18
+      "popessArrival": 18
     },
     {
       "id": "109",

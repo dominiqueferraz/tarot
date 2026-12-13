@@ -50,7 +50,7 @@ enum HelpMechanic {
   elementMercury,
   elementIce,
   elementFive,
-  elementPriestess,
+  elementPopess,
   elementCracked,
   elementCopper,
   elementRoot,
@@ -77,9 +77,8 @@ enum HelpMechanic {
       if (level.opening.contains(ElementTile.mercury)) elementMercury,
       if (level.opening.any((tile) => tile.frozen)) elementIce,
       if (level.maxRank >= 5) elementFive,
-      if (level.opening.any((tile) => tile.priestess) ||
-          level.priestessArrival > 0)
-        elementPriestess,
+      if (level.opening.any((tile) => tile.popess) || level.popessArrival > 0)
+        elementPopess,
       if (level.opening.contains(ElementTile.cracked)) elementCracked,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
@@ -134,7 +133,7 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.mercury)) elementMercury,
       if (deal.board.any((tile) => tile.frozen)) elementIce,
       if (showsRank(5)) elementFive,
-      if (deal.board.any((tile) => tile.priestess)) elementPriestess,
+      if (deal.board.any((tile) => tile.popess)) elementPopess,
       if (deal.board.contains(ElementTile.cracked)) elementCracked,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
       if (deal.board.any((tile) => tile.grain)) elementSalt,
@@ -207,7 +206,10 @@ class HelpProgress {
     this.save,
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
-           if (saved.contains(mechanic.name)) mechanic,
+           if (saved.contains(mechanic.name) ||
+               (mechanic == HelpMechanic.elementPopess &&
+                   saved.contains("elementPriestess")))
+             mechanic,
          for (final puzzle in catalog.puzzles.take(clearedCount))
            if (puzzle.elements != null)
              ...HelpMechanic.completedElements(puzzle)

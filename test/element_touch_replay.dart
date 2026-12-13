@@ -1430,8 +1430,8 @@ Future<void> replayElementChapter(
       );
       await tester.pumpAndSettle();
     }
-    if (puzzle.awardsPriestess) {
-      final award = find.byKey(const Key('priestess-acquisition'));
+    if (puzzle.awardsPopess) {
+      final award = find.byKey(const Key('popess-acquisition'));
       expect(award, findsOneWidget);
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),

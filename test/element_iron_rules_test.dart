@@ -50,7 +50,7 @@ void main() {
     expect(deal.play([at('C1'), at('C2')]), isTrue);
     expect(deal.board[at('C3')], ElementTile.iron);
     expect(deal.board[at('C4')], ElementTile.iron);
-    expect(deal.board[at('C5')], ElementTile.priestessColumn);
+    expect(deal.board[at('C5')], ElementTile.popessColumn);
     final sweep = deal.inspect([at('C5')])!;
     expect(deal.gains(sweep), 0);
     expect(deal.play([at('C5')]), isTrue);

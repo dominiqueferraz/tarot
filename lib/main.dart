@@ -28,6 +28,7 @@ const _helpProgressKey = 'revealedHelpMechanics';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
+const _deckTraditionKey = 'deckTradition';
 const _cardEditionKey = 'cardEdition';
 const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
@@ -37,6 +38,7 @@ Future<void> main() async {
   var volumes = silentLevels;
   String? savedLanguage;
   CardEdition? savedEdition;
+  var savedTradition = DeckTradition.marseille;
   var fastMode = GameMotion.defaultFast;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
@@ -114,6 +116,16 @@ Future<void> main() async {
     debugPrint('Could not read the card theme: ${error.code}');
   }
   try {
+    final id = await preferences.getString(_deckTraditionKey);
+    savedTradition =
+        DeckTradition.values
+            .where((tradition) => tradition.name == id)
+            .firstOrNull ??
+        DeckTradition.marseille;
+  } on PlatformException catch (error) {
+    debugPrint('Could not read deck type: ${error.code}');
+  }
+  try {
     fastMode =
         await preferences.getBool(_fastModeKey) ?? GameMotion.defaultFast;
   } on PlatformException catch (error) {
@@ -141,6 +153,9 @@ Future<void> main() async {
       ]),
       initialFastMode: fastMode,
       saveFastMode: (enabled) => preferences.setBool(_fastModeKey, enabled),
+      initialDeckTradition: savedTradition,
+      saveDeckTradition: (tradition) =>
+          preferences.setString(_deckTraditionKey, tradition.name),
       initialCardEdition: savedEdition,
       saveCardEdition: (edition) =>
           preferences.setString(_cardEditionKey, edition.id),
@@ -207,6 +222,8 @@ class TarotSquaredApp extends StatefulWidget {
     this.initialFastMode = GameMotion.defaultFast,
     this.saveFastMode,
     this.saveLanguage,
+    this.initialDeckTradition = DeckTradition.marseille,
+    this.saveDeckTradition,
     this.initialCardEdition,
     this.saveCardEdition,
     required this.catalog,
@@ -230,6 +247,8 @@ class TarotSquaredApp extends StatefulWidget {
   final bool initialFastMode;
   final Future<void> Function(bool)? saveFastMode;
   final Future<void> Function(String)? saveLanguage;
+  final DeckTradition initialDeckTradition;
+  final Future<void> Function(DeckTradition)? saveDeckTradition;
   final CardEdition? initialCardEdition;
   final Future<void> Function(CardEdition)? saveCardEdition;
   final PuzzleCatalog catalog;
@@ -255,6 +274,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
+  late DeckTradition _tradition = widget.initialDeckTradition;
+  Future<void> _pendingTraditionSave = Future.value();
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final _reserve = widget.reserve ?? ArcanaReserve();
   late final LifePool _lives;
@@ -324,6 +345,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         await widget.saveFastMode?.call(enabled);
       } on PlatformException catch (error) {
         debugPrint('Could not save Fast Mode: ${error.code}');
+      }
+    });
+  }
+
+  void _selectTradition(DeckTradition tradition) {
+    if (_tradition == tradition) return;
+    setState(() => _tradition = tradition);
+    _pendingTraditionSave = _pendingTraditionSave.then((_) async {
+      try {
+        await widget.saveDeckTradition?.call(tradition);
+      } on PlatformException catch (error) {
+        debugPrint('Could not save deck type: ${error.code}');
       }
     });
   }
@@ -412,6 +445,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ),
       builder: (context, child) => _PortraitViewport(
         child: CardEditionScope(
+          tradition: _tradition,
+          onTraditionChanged: _selectTradition,
           edition: _cardEdition ?? CardEdition.scenic,
           child: GameMotion(
             fast: _fastMode,
@@ -613,7 +648,11 @@ class _SettingsDialog extends StatelessWidget {
   final ValueChanged<CardEdition> onCardEditionSelected;
   final ValueNotifier<bool>? playLockedLevels;
 
-  static const names = {'en': 'English', 'pt': 'Português', 'es': 'Español'};
+  static const languageNames = {
+    'en': 'English',
+    'pt': 'Português',
+    'es': 'Español',
+  };
 
   Future<void> _chooseEdition(BuildContext context, CardEdition edition) async {
     final chosen = await Navigator.of(context).push<CardEdition>(
@@ -721,7 +760,9 @@ class _SettingsDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
-    final edition = CardEditionScope.of(context);
+    final cards = context
+        .dependOnInheritedWidgetOfExactType<CardEditionScope>()!;
+    final edition = cards.edition;
     final motion = GameMotion.of(context);
     const rowPadding = EdgeInsets.symmetric(horizontal: 10);
     final game = ListView(
@@ -802,7 +843,7 @@ class _SettingsDialog extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
           child: Text(strings.language, style: boardValueType(18)),
         ),
-        for (final entry in names.entries)
+        for (final entry in languageNames.entries)
           ListTile(
             minTileHeight: 48,
             contentPadding: rowPadding,
@@ -824,6 +865,30 @@ class _SettingsDialog extends StatelessWidget {
                 ? const Icon(Icons.check_rounded, color: washIndigo, size: 21)
                 : null,
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+          ),
+        const Divider(height: 1, color: rule),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
+          child: Text(strings.deckType, style: boardValueType(18)),
+        ),
+        for (final tradition in DeckTradition.values)
+          ListTile(
+            key: ValueKey(tradition),
+            contentPadding: rowPadding,
+            title: Text(
+              tradition.label(strings),
+              style: labelType.copyWith(fontSize: 15, letterSpacing: 0),
+            ),
+            selected: cards.tradition == tradition,
+            selectedColor: washIndigo,
+            selectedTileColor: celadonWash,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(6),
+            ),
+            trailing: cards.tradition == tradition
+                ? const Icon(Icons.check_rounded, color: washIndigo, size: 21)
+                : null,
+            onTap: () => cards.onTraditionChanged?.call(tradition),
           ),
       ],
     );
@@ -851,6 +916,7 @@ class _SettingsDialog extends StatelessWidget {
       child: Builder(
         builder: (context) {
           final animation = DefaultTabController.of(context).animation!;
+          const displayHeight = 440.0;
           final gameHeight = playLockedLevels == null ? 240.0 : 296.0;
           return AnimatedBuilder(
             animation: animation,
@@ -868,8 +934,10 @@ class _SettingsDialog extends StatelessWidget {
               scrollContent: false,
               bodyHeight: MediaQuery.textScalerOf(context).scale(
                 animation.value <= 1
-                    ? gameHeight + (264 - gameHeight) * animation.value
-                    : 264 + (190 - 264) * (animation.value - 1),
+                    ? gameHeight +
+                          (displayHeight - gameHeight) * animation.value
+                    : displayHeight +
+                          (190 - displayHeight) * (animation.value - 1),
               ),
               headerExtra: DecoratedBox(
                 decoration: BoxDecoration(

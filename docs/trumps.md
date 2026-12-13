@@ -18,7 +18,7 @@ Earned trumps also enter the [Arcana reserve](mechanics.md#arcana-reserve) throu
 
 The archivist’s open book sweeps the indicated row or column. The player can collect a burning piece immediately or let the book turn toward another goal. [Timing and hit rules](mechanics.md#playable-city-archive)
 
-At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album. A second book enters that deal through the refill. Selected later deals list `priestessArrival` in the [catalog](../assets/puzzles/elements.json). The [saved routes](../test/archivist_replays.dart) exercise both using and saving a dealt book.
+At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album. A second book enters that deal through the refill. Selected later deals list `popessArrival` in the [catalog](../assets/puzzles/elements.json). The [saved routes](../test/archivist_replays.dart) exercise both using and saving a dealt book.
 
 ## The Empress in the element campaign
 

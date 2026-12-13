@@ -21,7 +21,7 @@ void main() {
       'goals': {'a': 99, 'u': 99, 'm': 99, '3': 99, '5': 99},
       'saltEvery': 99,
       'sulfurEvery': 99,
-      'priestessArrival': 0,
+      'popessArrival': 0,
       'foolArrival': 0,
       'magicianArrival': 0,
     };
@@ -104,7 +104,7 @@ void main() {
   test('one spread and one quarter turn even when a Five fires a chain', () {
     final d = fixture({
       'A6': ElementTile.mercury,
-      'D6': ElementTile.priestessRow,
+      'D6': ElementTile.popessRow,
       'E2': ElementTile.cup5,
       'F3': ElementTile.sword2,
     });
@@ -118,7 +118,7 @@ void main() {
     expect(d.play(tap), isTrue);
     expect(d.progress[ElementTile.five], 1);
     expect(d.board.where((t) => t == ElementTile.mercury).length, 2);
-    expect(d.board[d.size.parseCell('D6')], ElementTile.priestessColumn);
+    expect(d.board[d.size.parseCell('D6')], ElementTile.popessColumn);
     expect(d.moves, 1);
   });
 
@@ -128,7 +128,7 @@ void main() {
       for (final route in ['B6 C6', 'C5', 'A6']) {
         final d = fixture({
           'C6': ElementTile.frozenCup,
-          'A6': ElementTile.priestessRow,
+          'A6': ElementTile.popessRow,
           'C5': ElementTile.wand2,
           'D6': ElementTile.wand,
         });
@@ -231,7 +231,7 @@ void main() {
       for (final (name, offered, kind) in [
         ('Fool', p.elements!.foolArrival > 0, ElementMove.renew),
         ('Magician', p.elements!.magicianArrival > 0, ElementMove.transmute),
-        ('Priestess', p.elements!.priestessArrival > 0, ElementMove.sweep),
+        ('Popess', p.elements!.popessArrival > 0, ElementMove.sweep),
       ]) {
         if (!offered) continue;
         for (final fire in [true, false]) {
@@ -243,7 +243,7 @@ void main() {
             if (d.lesson == null) {
               seen |= d.board.any(
                 (t) => switch (kind) {
-                  ElementMove.sweep => t.priestess,
+                  ElementMove.sweep => t.popess,
                   ElementMove.renew => t == ElementTile.fool,
                   _ => t == ElementTile.magician,
                 },
@@ -274,10 +274,7 @@ void main() {
     expect(now.play(path(now, 'C4')), isTrue);
     expect(now.progress[ElementTile.sulfur], greaterThan(0));
     expect(later.play(path(later, 'A2 A3')), isTrue);
-    expect(
-      later.board[later.size.parseCell('C4')],
-      ElementTile.priestessColumn,
-    );
+    expect(later.board[later.size.parseCell('C4')], ElementTile.popessColumn);
     expect(
       later.inspect(path(later, 'C4'))!.firstImpact,
       contains(later.size.parseCell('C6')),

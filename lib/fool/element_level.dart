@@ -39,8 +39,8 @@ enum ElementTile {
   wild('*'),
   mercury('m'),
   cracked('!'),
-  priestessRow('P'),
-  priestessColumn('Q'),
+  popessRow('P'),
+  popessColumn('Q'),
   frozenWand('w', wand),
   frozenCup('j', cup),
   frozenSword('s', sword),
@@ -76,8 +76,8 @@ enum ElementTile {
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
-  bool get agesAfterMove => element || isCopper || priestess;
-  bool get priestess => this == priestessRow || this == priestessColumn;
+  bool get agesAfterMove => element || isCopper || popess;
+  bool get popess => this == popessRow || this == popessColumn;
   bool get blankCard => this == blank || this == cracked || this == press;
   bool get pip => index <= coin.index;
   bool get grain => index >= salt.index && index <= fractured.index;
@@ -104,8 +104,8 @@ enum ElementTile {
     _ => 1,
   };
   ElementTile get aged => switch (this) {
-    priestessRow => priestessColumn,
-    priestessColumn => priestessRow,
+    popessRow => popessColumn,
+    popessColumn => popessRow,
     copperOre => moltenCopper,
     moltenCopper => copperIngot,
     copperIngot => coin,
@@ -178,7 +178,7 @@ class ElementLevel {
        copperEvery = data['copperEvery'] as int? ?? 0,
        emperorArrival = data['emperorArrival'] as int? ?? 0,
        empressArrival = data['empressArrival'] as int? ?? 0,
-       priestessArrival = data['priestessArrival'] as int? ?? 0,
+       popessArrival = data['popessArrival'] as int? ?? 0,
        seed = data['seed'] as int,
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
@@ -229,7 +229,7 @@ class ElementLevel {
             {
               foolArrival,
               magicianArrival,
-              priestessArrival,
+              popessArrival,
               empressArrival,
             }.contains(emperorArrival) ||
         empressArrival < 0 ||
@@ -237,12 +237,12 @@ class ElementLevel {
             {
               foolArrival,
               magicianArrival,
-              priestessArrival,
+              popessArrival,
             }.contains(empressArrival) ||
-        priestessArrival < 0 ||
-        priestessArrival > 0 &&
-            (priestessArrival == magicianArrival ||
-                priestessArrival == foolArrival) ||
+        popessArrival < 0 ||
+        popessArrival > 0 &&
+            (popessArrival == magicianArrival ||
+                popessArrival == foolArrival) ||
         magicianArrival < 0 ||
         magicianArrival > 0 && magicianArrival == foolArrival ||
         foolArrival < 0) {
@@ -264,7 +264,7 @@ class ElementLevel {
       diamondPractice,
       optionalGuide,
       stagedRefills;
-  final int priestessArrival, copperEvery, empressArrival, emperorArrival;
+  final int popessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)

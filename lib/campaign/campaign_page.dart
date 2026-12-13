@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
@@ -144,9 +145,9 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsMagician);
 
-  bool get _ownsPriestess => widget.catalog.puzzles
+  bool get _ownsPopess => widget.catalog.puzzles
       .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsPriestess);
+      .any((puzzle) => puzzle.awardsPopess);
 
   bool get _ownsEmpress => widget.catalog.puzzles
       .take(_unlockedIndex)
@@ -166,7 +167,7 @@ class _CampaignPageState extends State<CampaignPage> {
           .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
       newBeginnings: widget.catalog.puzzles.first.elements != null,
       hasMagician: _ownsMagician,
-      hasPriestess: _ownsPriestess,
+      hasPopess: _ownsPopess,
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
       foolAcquired: widget.catalog.puzzles
@@ -274,8 +275,8 @@ class _CampaignPageState extends State<CampaignPage> {
         ? (context) => showEmperorAward(context)
         : firstClear && puzzle.awardsEmpress
         ? (context) => showEmpressAward(context)
-        : firstClear && puzzle.awardsPriestess
-        ? (context) => showPriestessAward(context)
+        : firstClear && puzzle.awardsPopess
+        ? (context) => showPopessAward(context)
         : earnsMagician
         ? (context) => showMagicianAward(context)
         : earnsLink || earnsFool
@@ -312,7 +313,7 @@ class _CampaignPageState extends State<CampaignPage> {
                     .any((p) => p.awardsFool))
                   ElementTile.fool,
                 if (_ownsMagician) ElementTile.magician,
-                if (_ownsPriestess) ElementTile.priestessRow,
+                if (_ownsPopess) ElementTile.popessRow,
                 if (_ownsEmpress) ElementTile.empress,
                 if (_ownsEmperor) ElementTile.emperor,
               ],
@@ -416,7 +417,7 @@ class _CampaignPageState extends State<CampaignPage> {
                                 (strings.winterMagician, strings.winterCity),
                               if (puzzles.any((p) => p.scene.isArchive))
                                 (
-                                  strings.highPriestessCard,
+                                  DeckTradition.of(context).popess(strings),
                                   strings.archiveChapter,
                                 ),
                               if (puzzles.any((p) => p.scene.isOrchard))
@@ -430,7 +431,7 @@ class _CampaignPageState extends State<CampaignPage> {
                                 : scene.isOrchard
                                 ? strings.empressCard
                                 : scene.isArchive
-                                ? strings.highPriestessCard
+                                ? DeckTradition.of(context).popess(strings)
                                 : scene.isWinter
                                 ? strings.winterMagician
                                 : strings.foolChapter;

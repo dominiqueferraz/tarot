@@ -77,8 +77,7 @@ class _ReserveGauge extends StatelessWidget {
 DisplayCard _displayCard(ElementTile tile) => switch (tile) {
   ElementTile.fool => DisplayCard.fool,
   ElementTile.magician => DisplayCard.magician,
-  ElementTile.priestessRow ||
-  ElementTile.priestessColumn => DisplayCard.highPriestess,
+  ElementTile.popessRow || ElementTile.popessColumn => DisplayCard.popess,
   ElementTile.emperor => DisplayCard.emperor,
   ElementTile.empress => DisplayCard.empress,
   _ => throw ArgumentError.value(tile, 'tile'),

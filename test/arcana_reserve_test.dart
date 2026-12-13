@@ -54,10 +54,10 @@ void main() {
     final deal = ElementDeal(foundry);
     final at = deal.size.parseCell;
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
-    expect(reserve.place(deal, at('F1'), ElementTile.priestessRow), isTrue);
+    expect(reserve.place(deal, at('F1'), ElementTile.popessRow), isTrue);
     final stroke = [at('A6'), at('B6')];
     expect(deal.play(stroke), isTrue);
-    expect(deal.board[at('F1')], ElementTile.priestessColumn);
+    expect(deal.board[at('F1')], ElementTile.popessColumn);
     final sweep = deal.inspect([at('F1')])!;
     expect(sweep.firstImpact, contains(at('F6')));
     expect(sweep.firstImpact, isNot(contains(at('G1'))));
@@ -79,7 +79,7 @@ void main() {
     final orchard = level('091');
     final reserve = ArcanaReserve(saved: ['0', '0', '0', '1', '0']);
     final at = orchard.size.parseCell;
-    expect(reserve.place(orchard, at('A4'), ElementTile.priestessRow), isTrue);
+    expect(reserve.place(orchard, at('A4'), ElementTile.popessRow), isTrue);
     expect(orchard.moves, 0);
     expect(orchard.play([at('A4')]), isTrue);
     expect(orchard.freeMoves, 1);
@@ -152,12 +152,12 @@ void main() {
       final earned = [
         ElementTile.fool,
         ElementTile.magician,
-        ElementTile.priestessRow,
+        ElementTile.popessRow,
         ElementTile.empress,
         ElementTile.emperor,
       ];
       for (final (index, chapter) in [
-        (3, ElementTile.priestessRow),
+        (3, ElementTile.popessRow),
         (4, ElementTile.empress),
         (5, ElementTile.emperor),
       ]) {
@@ -260,7 +260,7 @@ void main() {
       for (final card in [
         ElementTile.fool,
         ElementTile.magician,
-        ElementTile.priestessRow,
+        ElementTile.popessRow,
         ElementTile.empress,
         ElementTile.emperor,
       ]) {

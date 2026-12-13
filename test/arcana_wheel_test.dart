@@ -150,7 +150,7 @@ Future<void> checkEarnedWheel(
   await tester.pumpAndSettle();
   for (final (card, power) in [
     (DisplayCard.fool, s.reserveFoolPower),
-    (DisplayCard.highPriestess, s.reservePriestessPower),
+    (DisplayCard.popess, s.reservePopessPower),
     (DisplayCard.empress, s.reserveEmpressPower),
   ]) {
     await held.moveTo(tester.getCenter(option(card)));

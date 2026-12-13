@@ -4,6 +4,21 @@ This is an authoring inventory for all 78 cards in each tradition. The motif col
 
 Use a fixed fixture for an addressable source, receiver, store, gate, switch or support. Give moving creatures and figures a cell or marked route that a fixture can affect. Shape and spacing can supply the level layout or its win condition. For each selected motif, specify the initiating stroke, the visible state change and the decision it creates. Reuse the [existing rules and turn order](mechanics.md). A motif that needs a new rule needs approval and a [schedule](campaign.md#schedule) slot.
 
+## Deck type
+
+Settings → Display offers two Major Arcana traditions. The choice applies across languages and both artwork themes. Internally, II and V remain the Popess and the Pope. Campaign order, suits and powers stay the same.
+
+| Tarot de Marseille (default) | Rider–Waite–Smith |
+|---|---|
+| The Fool (unnumbered) | 0 · The Fool |
+| II · The Popess | II · The High Priestess |
+| V · The Pope | V · The Hierophant |
+| VI · The Lover | VI · The Lovers |
+| VIII · Justice | VIII · Strength |
+| XI · Strength | XI · Justice |
+| XIII (untitled) | XIII · Death |
+| XVI · The House of God | XVI · The Tower |
+
 ## Deck artwork references
 
 - **Marseille with abstract courts.** The 78-card edition extends the original Major Arcana with Marseille-style pips and 16 geometric court cards. It uses Justice VIII, Strength XI and an untitled XIII. [Full sheet](../assets/decks/marseille-abstract-courts/sheets/full-deck.png) · [Card manifest](../assets/decks/marseille-abstract-courts/manifest.json)
@@ -16,7 +31,7 @@ The original Portuguese sheet is the source for the Marseille Major Arcana. It i
 
 ## Marseille tarot · reference and use
 
-Use Jean Dodal's Lyon pack, dated 1701–1715 by the BnF, as this inventory's historical reference. Details vary among Marseille prints. The game retains its own Marseille-based artwork, Justice VIII, Strength XI and untitled XIII. Read the numbered cards through their suit emblems, quantities, divisions and ornament. For example, crossed batons can suggest routes and curved swords can suggest boundaries. The board arrangements below are adaptations of the pip patterns. [BnF catalogue record](https://catalogue.bnf.fr/ark:/12148/cb40918567t) · [Original card scans held by the BnF](https://commons.wikimedia.org/wiki/Category:Jeu_de_tarot_de_Marseille_destin%C3%A9_%C3%A0_l%27exportation_-_jeu_de_cartes,_estampe_-_btv1b10537343h)
+Use Jean Dodal's Lyon pack, dated 1701–1715 by the BnF, as this inventory's historical reference. Details vary among Marseille prints. The game uses its own Marseille-based artwork for both [deck types](#deck-type). Read the numbered cards through their suit emblems, quantities, divisions and ornament. For example, crossed batons can suggest routes and curved swords can suggest boundaries. The board arrangements below are adaptations of the pip patterns. [BnF catalogue record](https://catalogue.bnf.fr/ark:/12148/cb40918567t) · [Original card scans held by the BnF](https://commons.wikimedia.org/wiki/Category:Jeu_de_tarot_de_Marseille_destin%C3%A9_%C3%A0_l%27exportation_-_jeu_de_cartes,_estampe_-_btv1b10537343h)
 
 The English card titles use Popess for *La Papesse*, Pope for *Le Pape*, Lover for *L’Amoureux* and the literal House of God for *La Maison Dieu*. Card XIII has no title. [French titles and English translations in the Conver–Ben-Dov booklet](https://cbdtarot.com/dload/cbdlwb.pdf#page=5)
 

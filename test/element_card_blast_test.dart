@@ -330,8 +330,8 @@ void main() {
         ElementTile.emperor ||
         ElementTile.fool ||
         ElementTile.magician ||
-        ElementTile.priestessRow ||
-        ElementTile.priestessColumn => false,
+        ElementTile.popessRow ||
+        ElementTile.popessColumn => false,
         _ => true,
       };
       expect(shot.targets.contains(target), damaged);
@@ -345,7 +345,7 @@ void main() {
         expect(shot.absorbed, {target: ElementTile.sword});
         expect(deal.board[target], ElementTile.sword);
       } else if (!damaged) {
-        expect(deal.board[target], tile.priestess ? tile.aged : tile);
+        expect(deal.board[target], tile.popess ? tile.aged : tile);
       } else if (tile.frozen) {
         expect(deal.board[target], tile.cardSuit);
       } else if (tile.grain) {

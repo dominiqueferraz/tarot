@@ -36,14 +36,50 @@ enum CardEdition {
   String majorArt(DisplayCard card) => '$_illustrations/${card.file}.webp';
 }
 
+enum DeckTradition {
+  marseille,
+  riderWaiteSmith;
+
+  static DeckTradition of(BuildContext context) =>
+      context
+          .dependOnInheritedWidgetOfExactType<CardEditionScope>()
+          ?.tradition ??
+      marseille;
+
+  int position(DisplayCard card) => switch (card) {
+    DisplayCard.justice when this == riderWaiteSmith => 11,
+    DisplayCard.strength when this == riderWaiteSmith => 8,
+    _ => card.index,
+  };
+
+  String numeral(DisplayCard card) {
+    if (this == riderWaiteSmith && card == DisplayCard.fool) return '0';
+    return DisplayCard.values[position(card)].numeral;
+  }
+
+  String label(AppLocalizations s) =>
+      this == marseille ? s.marseilleDeck : s.riderWaiteSmithDeck;
+
+  String popess(AppLocalizations s) =>
+      this == marseille ? s.popessCard : s.highPriestessCard;
+  String pope(AppLocalizations s) =>
+      this == marseille ? s.popeCard : s.hierophantCard;
+  String shortPopess(AppLocalizations s) =>
+      this == marseille ? s.popessName : s.highPriestessName;
+}
+
 class CardEditionScope extends InheritedWidget {
   const CardEditionScope({
     required this.edition,
+    this.tradition = DeckTradition.marseille,
+    this.onTraditionChanged,
     required super.child,
     super.key,
   });
 
   final CardEdition edition;
+  final DeckTradition tradition;
+  final ValueChanged<DeckTradition>? onTraditionChanged;
 
   static CardEdition of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<CardEditionScope>()?.edition ??
@@ -51,16 +87,16 @@ class CardEditionScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(CardEditionScope oldWidget) =>
-      edition != oldWidget.edition;
+      edition != oldWidget.edition || tradition != oldWidget.tradition;
 }
 
 enum DisplayCard {
   fool('00-the-fool', ''),
   magician('01-the-magician', 'I'),
-  highPriestess('02-the-high-priestess', 'II'),
+  popess('02-the-high-priestess', 'II'),
   empress('03-the-empress', 'III'),
   emperor('04-the-emperor', 'IV'),
-  hierophant('05-the-hierophant', 'V'),
+  pope('05-the-hierophant', 'V'),
   lovers('06-the-lovers', 'VI'),
   chariot('07-the-chariot', 'VII'),
   justice('08-justice', 'VIII'),
@@ -83,24 +119,36 @@ enum DisplayCard {
   final String file;
   final String numeral;
 
-  String? title(AppLocalizations strings) => switch (this) {
+  String? localizedTitle(BuildContext context) =>
+      title(AppLocalizations.of(context)!, DeckTradition.of(context));
+
+  String? title(
+    AppLocalizations strings, [
+    DeckTradition tradition = DeckTradition.marseille,
+  ]) => switch (this) {
     fool => strings.foolChapter,
     magician => strings.magicianCard,
-    highPriestess => strings.highPriestessCard,
+    popess => tradition.popess(strings),
     empress => strings.empressCard,
     emperor => strings.emperorCard,
-    hierophant => strings.hierophantCard,
-    lovers => strings.loversCard,
+    pope => tradition.pope(strings),
+    lovers =>
+      tradition == DeckTradition.marseille
+          ? strings.loversCard
+          : strings.riderLoversCard,
     chariot => strings.chariotCard,
     justice => strings.justiceCard,
     hermit => strings.hermitCard,
     wheelOfFortune => strings.wheelOfFortuneCard,
     strength => strings.strengthCard,
     hangedMan => strings.hangedManCard,
-    thirteen => null,
+    thirteen => tradition == DeckTradition.marseille ? null : strings.deathCard,
     temperance => strings.temperanceCard,
     devil => strings.devilCard,
-    tower => strings.towerCard,
+    tower =>
+      tradition == DeckTradition.marseille
+          ? strings.towerCard
+          : strings.riderTowerCard,
     star => strings.starCard,
     moon => strings.moon,
     sun => strings.sunCard,
@@ -119,8 +167,8 @@ class DisplayCardFace extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = edition ?? CardEditionScope.of(context);
     return TarotCardFace(
-      title: card.title(AppLocalizations.of(context)!),
-      numeral: card.numeral,
+      title: card.localizedTitle(context),
+      numeral: DeckTradition.of(context).numeral(card),
       illustration: CardArtwork(asset: style.majorArt(card)),
     );
   }

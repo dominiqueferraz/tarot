@@ -42,7 +42,11 @@ part 'element_orchard_art.dart';
 part 'element_magician_art.dart';
 part 'element_iron_art.dart';
 
-String elementName(AppLocalizations s, ElementTile tile) {
+String elementName(
+  AppLocalizations s,
+  ElementTile tile, [
+  DeckTradition tradition = DeckTradition.marseille,
+]) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
   if (tile.frozen) {
     return s.labelWithDetail(s.archiveIce, elementName(s, tile.cardSuit!));
@@ -71,8 +75,8 @@ String elementName(AppLocalizations s, ElementTile tile) {
     ElementTile.press => s.orchardPress,
     ElementTile.mercury => s.archiveMercury,
     ElementTile.cracked => s.archiveCracked,
-    ElementTile.priestessRow => s.archiveBookRow,
-    ElementTile.priestessColumn => s.archiveBookColumn,
+    ElementTile.popessRow => s.archiveBookRow(tradition.shortPopess(s)),
+    ElementTile.popessColumn => s.archiveBookColumn(tradition.shortPopess(s)),
     ElementTile.iron => s.bridgeIron,
     ElementTile.warpedIron => s.bridgeWarpedIron,
     ElementTile.stone => s.elementStone,
@@ -193,14 +197,18 @@ void showElementHelp(
       (
         HelpMechanic.elementIce,
         s.archiveIce,
-        revealed.contains(HelpMechanic.elementPriestess)
+        revealed.contains(HelpMechanic.elementPopess)
             ? '${s.archiveIceRule} ${s.archiveIceBook}'
             : s.archiveIceRule,
       ),
     if (revealed.contains(HelpMechanic.elementFive))
       (HelpMechanic.elementFive, s.archiveFive, s.archiveFiveRule),
-    if (revealed.contains(HelpMechanic.elementPriestess))
-      (HelpMechanic.elementPriestess, s.highPriestessCard, s.archiveBookHelp),
+    if (revealed.contains(HelpMechanic.elementPopess))
+      (
+        HelpMechanic.elementPopess,
+        DeckTradition.of(context).popess(s),
+        s.archiveBookHelp,
+      ),
     if (revealed.contains(HelpMechanic.elementCracked))
       (HelpMechanic.elementCracked, s.archiveCracked, s.archiveCrackedRule),
     if (revealed.contains(HelpMechanic.elementCopper))
@@ -214,7 +222,11 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementPress))
       (HelpMechanic.elementPress, s.orchardPress, s.orchardPressRule),
     if (revealed.contains(HelpMechanic.elementIron))
-      (HelpMechanic.elementIron, s.bridgeIron, s.bridgeIronRule),
+      (
+        HelpMechanic.elementIron,
+        s.bridgeIron,
+        s.bridgeIronRule(DeckTradition.of(context).shortPopess(s)),
+      ),
     if (revealed.contains(HelpMechanic.elementEmperor))
       (HelpMechanic.elementEmperor, s.emperorOrder, s.emperorOrderRule),
   ];
@@ -314,7 +326,10 @@ class SaltStages extends StatelessWidget {
             child: Column(
               children: [
                 SizedBox.square(dimension: 36, child: _SaltGlyph(tile.hits)),
-                Text(elementName(s, tile), textAlign: TextAlign.center),
+                Text(
+                  elementName(s, tile, DeckTradition.of(context)),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),
@@ -915,7 +930,9 @@ class _ElementPageState extends State<ElementPage>
                     ),
                     Flexible(
                       child: Text(
-                        s.reserveEarned(_displayCard(_award!).title(s)!),
+                        s.reserveEarned(
+                          _displayCard(_award!).localizedTitle(context)!,
+                        ),
                       ),
                     ),
                   ],
@@ -964,7 +981,7 @@ class _ElementPageState extends State<ElementPage>
         active: true,
         child: _ReservePlacementDemo(widget.artwork, card: card),
       ),
-      Text(s.reserveAward(_displayCard(card).title(s)!)),
+      Text(s.reserveAward(_displayCard(card).localizedTitle(context)!)),
     ],
   );
 
@@ -1018,7 +1035,7 @@ class _ElementPageState extends State<ElementPage>
     if (path.isEmpty &&
         (deal.board[i].numbered ||
             deal.board[i] == ElementTile.fool ||
-            deal.board[i].priestess ||
+            deal.board[i].popess ||
             deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
@@ -1101,7 +1118,7 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
     ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
-    ElementMove.sweep => s.archivePriestessRule,
+    ElementMove.sweep => s.archivePopessRule,
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark => s.elementSparkHint,
@@ -1344,7 +1361,7 @@ class _ElementPageState extends State<ElementPage>
                       powerFor: (card) => switch (card) {
                         DisplayCard.fool => s.reserveFoolPower,
                         DisplayCard.magician => s.reserveMagicianPower,
-                        DisplayCard.highPriestess => s.reservePriestessPower,
+                        DisplayCard.popess => s.reservePopessPower,
                         DisplayCard.emperor => s.emperorOrderRule,
                         DisplayCard.empress => s.reserveEmpressPower,
                         _ => throw StateError(
@@ -1506,7 +1523,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
-        tile.priestess ||
+        tile.popess ||
         tile == ElementTile.magician;
     final dissolve = phase.drive(
       CurveTween(curve: Interval(card ? .26 : .36, .96)),
@@ -1762,7 +1779,7 @@ class _ElementPageState extends State<ElementPage>
         !_falling &&
             origin != null &&
             (tiles[origin].numbered ||
-                tiles[origin].priestess ||
+                tiles[origin].popess ||
                 firing?.kind == ElementMove.crackFire)
         ? shot!.footprint
         : held != null || displayed?.hasAreaEffect == true
@@ -1794,9 +1811,13 @@ class _ElementPageState extends State<ElementPage>
     final threats = resolving || held != null
         ? const <int, int>{}
         : deal.mercuryThreats;
+    final tradition = DeckTradition.of(context);
     String cellName(int i) {
       if (roots.contains(i)) {
-        return s.labelWithDetail(s.orchardRoot, elementName(s, tiles[i]));
+        return s.labelWithDetail(
+          s.orchardRoot,
+          elementName(s, tiles[i], tradition),
+        );
       }
       if (growthAt(i) case final promoted?) {
         final growth = s.labelWithDetail(
@@ -1809,14 +1830,20 @@ class _ElementPageState extends State<ElementPage>
       }
       if (presses.contains(i)) {
         if (tiles[i].numbered) {
-          return s.labelWithDetail(s.orchardClamped, elementName(s, tiles[i]));
+          return s.labelWithDetail(
+            s.orchardClamped,
+            elementName(s, tiles[i], tradition),
+          );
         }
         return arrowEnds.contains(i)
             ? s.labelWithDetail(s.orchardPress, s.elementDestination)
             : s.orchardPress;
       }
       if (threats.containsValue(i)) {
-        return s.labelWithDetail(elementName(s, tiles[i]), s.archiveThreat);
+        return s.labelWithDetail(
+          elementName(s, tiles[i], tradition),
+          s.archiveThreat,
+        );
       }
       if (firing case final action?
           when !_falling &&
@@ -1830,9 +1857,9 @@ class _ElementPageState extends State<ElementPage>
       }
       final shape = shapeAt(i);
       if (tiles[i] == ElementTile.wild && shape != ElementTile.wild) {
-        return s.elementWildShape(elementName(s, shape));
+        return s.elementWildShape(elementName(s, shape, tradition));
       }
-      return elementName(s, shape);
+      return elementName(s, shape, tradition);
     }
 
     void sampleTo(PointerEvent event) {
@@ -2203,11 +2230,14 @@ class _ElementPageState extends State<ElementPage>
                         ? s.reservePlace
                         : holdCell != null
                         ? s.reserveHoldLesson(
-                            _displayCard(_wheelLesson!).title(s)!,
+                            _displayCard(_wheelLesson!)
+                                .localizedTitle(context)!,
                           )
                         : _award == null
                         ? s.reserveMiss
-                        : s.reserveEarned(_displayCard(_award!).title(s)!),
+                        : s.reserveEarned(
+                            _displayCard(_award!).localizedTitle(context)!,
+                          ),
                   ),
                 ),
               if (guided != null)
@@ -2338,7 +2368,7 @@ class ElementGlyph extends StatelessWidget {
     }
     if (tile == ElementTile.mercury ||
         tile == ElementTile.cracked ||
-        tile.priestess) {
+        tile.popess) {
       return CustomPaint(painter: _ArchiveMark(tile));
     }
     if (tile.pip) {

@@ -578,11 +578,11 @@ const archivistReplays = <String, Map<String, String>>{
         'A2 A3;D3 D2 C2 B2 A2;E3;E2 E3;E2 E1 D1;D1;F1 E1 D1 C1 B1;A1 B1 C1 D1;A1 B1;A1 B1;A1 B1;'
         'B1 A1;A1 B1;A1 B1;B2 E2 E4 B4 B2;A1 B1 C1 C2 D2;B1 B2 C2 C3 B3;B4 C4 C3 B3 B2;'
         'C3 B3 B2 A2;E1 D1 C1 C2 B2;B1 F1 F2 B2 B1;A1 E1 E5 A5 A1;B5 B4 B3 C3 C4',
-    'withPriestess':
+    'withPopess':
         'C4;D4 D3 C3 B3;D1 C1 B1 B2 A2;C1;B3 B2 B1;B3 B2;B3 B2;B1 B2 B3;B1 B2 B3 B4;'
         'B1 B2 B3 B4 B5;B1 B2 B3 B4;B5 B4 B3 B2;B1 B2 B3 B4 B5;B1 B2 B3 B4;B1 B2 B3 B4 B5;'
         'B1 B2 B3 B4;B5 B4 B3 B2;A1 D1 D4 A4 A1;C5',
-    'withoutPriestess':
+    'withoutPopess':
         'C2 D2 D3;D1 E2 D3 C2 D1;C2 C3 D3 E3 E4;E1 F1 F2 E2;E2 F2 F1;F2 F1 E1;B1 E1 E4 B4 B1;'
         'D4 C4 C3 B3 B2;A1 B1 B2 C2 D2;B3 B2 B1 C1 C2;B1 B2 C2 C1 D1;C1 B1 B2 B3 B4;C2;'
         'B5 B4 C4 C3 C2;C2 C3 B3 B2;C2 B2 B1',
@@ -621,10 +621,10 @@ const archivistReplays = <String, Map<String, String>>{
         'B2 C2 D2 D3;E3 D3;E1 D1;B2 F2 F4 B4 B2;C2 D2 D3 D4 E4 E3;A1 D1 D5 A5 A1;'
         'A5 B5 C5 C4 D4 D5;D1 C1 C2 B2 B3;A3 B3 B2 C2 C1 D1;B3 B2 C2 C1 D1;A1 D1 D4 A4 A1;'
         'A4 B4 B3 C3 C2 C1;B2 B1 C1',
-    'withPriestess':
+    'withPopess':
         'C4;D4 D3 C3;D1 C1 C2 B2 B1;A2 A1 B1 B2;C1 B1 B2 B3 C3;B1 C1 C2 B2 B3;A1 B1 B2 B3 C3;'
         'A1 D1 D5 A5 A1;A1 D1 D5 A5 A1;B1 C1 C6 B6 B1',
-    'withoutPriestess':
+    'withoutPopess':
         'B2 C2 D2 D3;E2 E3 D3;D1 E1;E1 D1;A1 D1 D5 A5 A1;A2 D2 D5 A5 A2;B4 C4 C3 B3 B2;'
         'D3 C3 C2 B2 B3;E1 D1 C1 B1 B2;B2 B1 C1 D1;A1 D1 D5 A5 A1;C2 E4 C6 A4 C2;C2 C3 C4 B4 B3;'
         'B1 B2 B3 C3 C4',
@@ -868,12 +868,12 @@ const archivistReplays = <String, Map<String, String>>{
         'C2 C3 B3 B2 B1;B3 C3 C2 B2 B1;C2 C3 B3 B2 B1 A1;A1 B1 B2 C2 C3 B3;B4 C4 C3 B3 B2 A2;'
         'C5 C4 B4 B3 B2 C2;C5 C4 B4 B3 B2 C2;B1 B2 C2 C3 B3 B4;C5 B5 B4 B3 B2 C2;'
         'C6 B6 B5 B4 B3 B2;B2 B1;B7;A1 B1 B2;D1 F1 F3 D3 D1;B1 B2 C2;A2 D2 D6 A6 A2',
-    'withPriestess':
+    'withPopess':
         'D1 D2 D3 D4;B2 C2 C3 C4 D4;D1;D1 F3 D5 B3 D1;A3 B3 B4 B5 C5;C4 B4 B3 B2 C2;'
         'A2 B2 B3 C3 D3;B5 B4 B3 B2 C2;B4 B3 B2 C2;B5 B4 B3 B2 C2;B5 B4 B3 B2 C2;B5 B4 B3 B2 C2;'
         'B1 B2 B3 B4 B5;B6 B5 B4 B3 B2;B1 B2 B3 B4 B5;B1 B2 B3 B4 B5;B1 B2 B3 B4 B5;'
         'B6 B5 B4 B3 B2;B6 B5 B4 B3 B2;B3 B4;B4 B3',
-    'withoutPriestess':
+    'withoutPopess':
         'A4 B4 C4 D4;C2 C3 C4;C3 C4 C5;C5 C4 C3 B3;C5 C4 C3 B3;B1 A1 A2 B2;B2 A2 A1 B1;'
         'A1 A2 B2 B1;B2 B1 A1;C2 B2 B1 A1;C2 B2 B1;B2 B1 A1;B2 B1 A1;A1 B1 B2;B3 B2 B1 A1;'
         'A1 B1 B2 B3;C4 B4 B3 B2;C4 B4 B3 B2;B1 B2 B3 B4 C4;A1 B1 B2 B3 B4;B5 B4 B3 B2 C2;'
@@ -954,11 +954,11 @@ const archivistReplays = <String, Map<String, String>>{
         'A2 A3 A4 B4 C4 D4;C1 B1 B2;E1 G1 G3 E3 E1;A1 G1 G3 A3 A1;A1 B1 C1 C2 B2;'
         'B1 C1 C2 B2 B3 C3 D3;A1 B1 B2 C2 C1 D1;C1 B1 B2 B3 B4 B5;C1 B1 B2 B3 B4 B5 C5;'
         'A1 B1 B2 B3 B4 B5 C5;B5 B4 B3 B2;G1 F1 F2 G2;G2 F2 F1;G6 G5 F5 E5 E4 F4',
-    'withPriestess':
+    'withPopess':
         'B6;B5 B4 C4 C3;A1 B1 B2 C2 D2;B2 B1 C1;B1 C1 D1 E1 F1;B2 B1 C1;A1 E1 E6 A6 A1;'
         'B4 C4 C3 B3 B2;A3 B3 B2 B1 C1;A1 B1 B2 B3 B4;B5 B4 B3 B2 C2;A1 E1 E6 A6 A1;C4 C3 B3 B2;'
         'B2 B1 C1 C2 C3;A2 D2 D5 A5 A2',
-    'withoutPriestess':
+    'withoutPopess':
         'C3 C2 B2 B3;B2 C2 C1 B1;B3 B2 B1 C1;B2 B1 C1 D1 E1;A1 C1 C4 A4 A1;B4 B3 C3 C2 B2;'
         'B4 C4 C3 B3 B2;A2 B2 B3 C3;D1 C1 B1 B2 B3;A1 B1 B2 B3 B4;B1 B2 B3 B4 B5;B6 B5 B4 B3 B2;'
         'A1 C1 C6 A6 A1;G6 G5',

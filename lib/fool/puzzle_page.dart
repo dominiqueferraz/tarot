@@ -975,6 +975,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         symbol: const LinkSymbol(),
         card: TarotCardFace(
           key: const Key('deck-fool-card'),
+          numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
           title: strings.foolChapter,
           illustration: const DisplayCardArt(card: DisplayCard.fool),
         ),

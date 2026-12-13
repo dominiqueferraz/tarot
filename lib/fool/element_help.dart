@@ -119,7 +119,7 @@ class _HelpMove {
           if (deal.board[route.last].frozen) HelpMechanic.elementIce,
           if (action.kind == ElementMove.tap && tile.rank == 5)
             HelpMechanic.elementFive,
-          if (action.kind == ElementMove.sweep) HelpMechanic.elementPriestess,
+          if (action.kind == ElementMove.sweep) HelpMechanic.elementPopess,
           if (action.kind == ElementMove.crackFire) HelpMechanic.elementCracked,
           if (action.kind == ElementMove.transmute)
             HelpMechanic.elementMagician,

@@ -21,7 +21,7 @@ Future<void> showFoolJourney(
   bool acquiring = false,
   bool newBeginnings = false,
   bool hasMagician = false,
-  bool hasPriestess = false,
+  bool hasPopess = false,
   bool hasEmpress = false,
   bool hasEmperor = false,
 }) {
@@ -59,6 +59,7 @@ Future<void> showFoolJourney(
                 constraints: const BoxConstraints(maxWidth: 156),
                 child: TarotCardFace(
                   key: const Key('acquired-fool-card'),
+                  numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
                   title: strings.foolChapter,
                   illustration: TweenAnimationBuilder<double>(
                     tween: Tween(begin: 0, end: 1),
@@ -120,6 +121,7 @@ Future<void> showFoolJourney(
               constraints: const BoxConstraints(maxWidth: 172),
               child: TarotCardFace(
                 key: const Key('fool-fragment-target'),
+                numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
                 title: strings.foolChapter,
                 illustration: TweenAnimationBuilder<double>(
                   tween: Tween(begin: 0, end: 1),
@@ -158,7 +160,7 @@ Future<void> showFoolJourney(
             ),
           ],
           if (hasMagician) const _MagicianCard(),
-          if (hasPriestess) const _ArchivistCard(),
+          if (hasPopess) const _ArchivistCard(),
           if (hasEmpress) _albumCard(DisplayCard.empress),
           if (hasEmperor) _albumCard(DisplayCard.emperor),
         ],
@@ -174,7 +176,7 @@ class _ArchivistCard extends StatelessWidget {
     child: SizedBox(
       width: 156,
       child: TarotCardFace(
-        title: AppLocalizations.of(context)!.highPriestessCard,
+        title: DisplayCard.popess.localizedTitle(context),
         numeral: 'II',
         illustration: Image.asset(Art.archivist.path, fit: BoxFit.contain),
       ),
@@ -182,18 +184,18 @@ class _ArchivistCard extends StatelessWidget {
   );
 }
 
-Future<void> showPriestessAward(BuildContext context) {
+Future<void> showPopessAward(BuildContext context) {
   final s = AppLocalizations.of(context)!;
   return showDialog<void>(
     context: context,
     builder: (_) => PaperDialog(
-      key: const Key('priestess-acquisition'),
-      title: s.highPriestessCard,
+      key: const Key('popess-acquisition'),
+      title: DeckTradition.of(context).popess(s),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           const _ArchivistCard(),
-          Text(s.archivePriestessRule, textAlign: TextAlign.center),
+          Text(s.archivePopessRule, textAlign: TextAlign.center),
         ],
       ),
     ),
@@ -224,7 +226,7 @@ Future<void> _showCardAward(
   context: context,
   builder: (_) => PaperDialog(
     key: Key('${card.name}-acquisition'),
-    title: card.title(AppLocalizations.of(context)!)!,
+    title: card.localizedTitle(context)!,
     content: Column(
       mainAxisSize: MainAxisSize.min,
       children: [
