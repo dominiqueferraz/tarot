@@ -78,6 +78,7 @@ DisplayCard _displayCard(ElementTile tile) => switch (tile) {
   ElementTile.fool => DisplayCard.fool,
   ElementTile.magician => DisplayCard.magician,
   ElementTile.popessRow || ElementTile.popessColumn => DisplayCard.popess,
+  ElementTile.pope => DisplayCard.pope,
   ElementTile.emperor => DisplayCard.emperor,
   ElementTile.empress => DisplayCard.empress,
   _ => throw ArgumentError.value(tile, 'tile'),

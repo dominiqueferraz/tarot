@@ -70,6 +70,8 @@ String elementName(
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.tin => s.foundryTin,
+    ElementTile.pope => tradition.pope(s),
     ElementTile.emperor => s.emperorCard,
     ElementTile.empress => s.empressCard,
     ElementTile.press => s.orchardPress,
@@ -98,6 +100,7 @@ String elementGoalName(AppLocalizations s, ElementTile tile) {
     ElementTile.four => s.helpFourTitle,
     ElementTile.five => s.archiveFive,
     ElementTile.six => s.orchardSix,
+    ElementTile.seven => s.foundrySeven,
     ElementTile.copperOre => s.orchardCopper,
     _ => elementName(s, tile),
   };
@@ -229,6 +232,12 @@ void showElementHelp(
       ),
     if (revealed.contains(HelpMechanic.elementEmperor))
       (HelpMechanic.elementEmperor, s.emperorOrder, s.emperorOrderRule),
+    if (revealed.contains(HelpMechanic.elementTin))
+      (HelpMechanic.elementTin, s.foundryTin, s.foundryTinRule),
+    if (revealed.contains(HelpMechanic.elementSeven))
+      (HelpMechanic.elementSeven, s.foundrySeven, s.foundrySevenRule),
+    if (revealed.contains(HelpMechanic.elementPope))
+      (HelpMechanic.elementPope, s.foundryRite, s.foundryRiteRule),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
@@ -409,7 +418,7 @@ class ElementGoals extends StatelessWidget {
             children: [
               SizedBox.square(
                 dimension: narrow
-                    ? 22
+                    ? 20
                     : compact
                     ? 24
                     : 30,
@@ -897,6 +906,11 @@ class _ElementPageState extends State<ElementPage>
                   'assets/art/orchard-lamp.webp',
                   semanticLabel: s.orchardLampLit,
                 ),
+              if (deal.won && widget.puzzle.scene == PuzzleScene.foundry140)
+                Image.asset(
+                  'assets/art/foundry-bells.webp',
+                  semanticLabel: s.foundryBells,
+                ),
               if (deal.won && widget.puzzle.scene == PuzzleScene.bridge120)
                 Image.asset(
                   'assets/art/bridge-crossing.webp',
@@ -1115,6 +1129,8 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '076' => s.orchardCopperHint,
     _ when widget.puzzle.id == '081' => s.orchardRootHint,
     _ when widget.puzzle.id == '086' => s.orchardSixRule,
+    _ when widget.puzzle.id == '121' => s.foundryTinHint,
+    _ when widget.puzzle.id == '131' => s.foundryRiteHint,
     _ when widget.puzzle.id == '101' =>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
@@ -1168,6 +1184,7 @@ class _ElementPageState extends State<ElementPage>
       3 => s.elementThree,
       5 => s.archiveFiveRule,
       6 => s.orchardSixRule,
+      7 => s.foundrySevenRule,
       _ => s.elementFour,
     },
   };
@@ -1364,6 +1381,7 @@ class _ElementPageState extends State<ElementPage>
                         DisplayCard.fool => s.reserveFoolPower,
                         DisplayCard.magician => s.reserveMagicianPower,
                         DisplayCard.popess => s.reservePopessPower,
+                        DisplayCard.pope => s.foundryRiteRule,
                         DisplayCard.emperor => s.emperorOrderRule,
                         DisplayCard.empress => s.reserveEmpressPower,
                         _ => throw StateError(
@@ -1525,6 +1543,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
+        tile == ElementTile.pope ||
         tile.popess ||
         tile == ElementTile.magician;
     final dissolve = phase.drive(
@@ -1726,10 +1745,11 @@ class _ElementPageState extends State<ElementPage>
           ...wave.absorbed.keys,
           ...wave.disappearing,
           ?wave.origin,
+          ?wave.echoOrigin,
         }) {
           (laterWaves[i] ??= []).add(index + 1);
         }
-        if (wave.origin case final cell?) {
+        if ((wave.echoOrigin ?? wave.origin) case final cell?) {
           (firingWaves[cell] ??= []).add(index + 1);
         }
       }
@@ -1779,10 +1799,11 @@ class _ElementPageState extends State<ElementPage>
         : const <int>{};
     final highlighted =
         !_falling &&
-            origin != null &&
-            (tiles[origin].numbered ||
-                tiles[origin].popess ||
-                firing?.kind == ElementMove.crackFire)
+            (shot?.echoOrigin != null ||
+                origin != null &&
+                    (tiles[origin].numbered ||
+                        tiles[origin].popess ||
+                        firing?.kind == ElementMove.crackFire))
         ? shot!.footprint
         : held != null || displayed?.hasAreaEffect == true
         ? areaPreview
@@ -2361,6 +2382,10 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
+    if (tile == ElementTile.pope) return const ArcanaSymbol(DisplayCard.pope);
+    if (tile == ElementTile.tin) {
+      return SvgPicture.asset('assets/art/tin.svg', fit: BoxFit.contain);
+    }
     if (tile == ElementTile.emperor) {
       return const ArcanaSymbol(DisplayCard.emperor);
     }
@@ -2554,15 +2579,19 @@ class _CardBurst extends CustomPainter {
       curve: Curves.easeOutCubic,
     ).transform(t);
     final fade = 1 - const Interval(.66, 1).transform(t);
-    final ink = index.isEven
+    final echo = action.resolutions[index].echoOrigin;
+    final ink = echo != null
+        ? const Color(0xFFB47C17)
+        : index.isEven
         ? const Color(0xFFA24B20)
         : const Color(0xFF176B76);
-    final core = index.isEven
+    final core = echo != null || index.isEven
         ? const Color(0xFFFFE0A0)
         : const Color(0xFFB9F4E5);
     final brush = Paint()..strokeCap = StrokeCap.round;
     final resolution = action.resolutions[index];
-    final from = center(resolution.origin ?? action.path.first);
+    final source = echo ?? resolution.origin;
+    final from = center(source ?? action.path.first);
     final reachCells = action.kind == ElementMove.renew
         ? resolution.targets
         : resolution.footprint;
@@ -2572,7 +2601,7 @@ class _CardBurst extends CustomPainter {
     );
     final spark = index == 0 && action.kind == ElementMove.spark;
     final cardBurst =
-        resolution.origin != null &&
+        source != null &&
         (index > 0 ||
             action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
@@ -2609,7 +2638,7 @@ class _CardBurst extends CustomPainter {
         action.kind == ElementMove.grow) {
       return;
     }
-    if (resolution.origin == null && !spark) {
+    if (source == null && !spark) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);
       canvas.drawPath(
@@ -2623,7 +2652,7 @@ class _CardBurst extends CustomPainter {
         ..color = ink.withValues(alpha: fade);
       canvas.drawPath(outline, brush);
     }
-    if (resolution.origin case final origin?) {
+    if (source case final origin?) {
       final from = center(origin);
       brush
         ..style = PaintingStyle.stroke

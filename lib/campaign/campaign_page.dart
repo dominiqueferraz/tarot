@@ -153,6 +153,10 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsEmpress);
 
+  bool get _ownsPope => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsPope);
+
   bool get _ownsEmperor => widget.catalog.puzzles
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsEmperor);
@@ -170,6 +174,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasPopess: _ownsPopess,
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
+      hasPope: _ownsPope,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -271,7 +276,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final earnsFool = firstClear && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsEmperor
+        firstClear && puzzle.awardsPope
+        ? showPopeAward
+        : firstClear && puzzle.awardsEmperor
         ? (context) => showEmperorAward(context)
         : firstClear && puzzle.awardsEmpress
         ? (context) => showEmpressAward(context)
@@ -316,6 +323,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 if (_ownsPopess) ElementTile.popessRow,
                 if (_ownsEmpress) ElementTile.empress,
                 if (_ownsEmperor) ElementTile.emperor,
+                if (_ownsPope) ElementTile.pope,
               ],
               onClear: cleared,
               onTrace: widget.audio?.trace,
@@ -424,9 +432,16 @@ class _CampaignPageState extends State<CampaignPage> {
                                 (strings.empressCard, strings.orchardChapter),
                               if (puzzles.any((p) => p.scene.isBridge))
                                 (strings.emperorCard, strings.bridgeChapter),
+                              if (puzzles.any((p) => p.scene.isFoundry))
+                                (
+                                  DeckTradition.of(context).pope(strings),
+                                  strings.foundryChapter,
+                                ),
                             ];
                             final scene = puzzles[index].scene;
-                            final title = scene.isBridge
+                            final title = scene.isFoundry
+                                ? DeckTradition.of(context).pope(strings)
+                                : scene.isBridge
                                 ? strings.emperorCard
                                 : scene.isOrchard
                                 ? strings.empressCard
@@ -783,6 +798,7 @@ class _IllustratedRoute {
     PuzzleScene.archive051: Art.walkingPopess,
     PuzzleScene.orchard076: Art.walkingEmpress,
     PuzzleScene.bridge101: Art.walkingEmperor,
+    PuzzleScene.foundry121: Art.walkingPope,
   };
 
   _IllustratedRoute(this.viewport, List<PuzzleDefinition> puzzles)

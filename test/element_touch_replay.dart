@@ -742,6 +742,9 @@ Future<void> replayElementChapter(
     if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
     if (endAt != null && puzzle.id.compareTo(endAt) > 0) break;
     final stop = find.byKey(Key('phase-${puzzle.id}'));
+    if (puzzle.id == '121') {
+      await captureOpening?.call('scenic-121-path');
+    }
     await tester.ensureVisible(stop);
     await tester.tap(stop);
     await tester.pumpAndSettle();
@@ -1031,6 +1034,7 @@ Future<void> replayElementChapter(
               ...wave.absorbed.keys,
               ...wave.disappearing,
               ?wave.origin,
+              ?wave.echoOrigin,
             },
             ...?reaction?.converted,
             ...?reaction?.flames,
@@ -1150,7 +1154,20 @@ Future<void> replayElementChapter(
         } else if (animateTap || shapeCascade) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
-            if (index > 0) {
+            if (resolution.echoOrigin case final cell?) {
+              expect(resolution.origin, isNull);
+              expect(stroke.resolutions[index - 1].origin, cell);
+              expect(resolution.refillBefore, isNotNull);
+              await _pumpToAnimationFrame(
+                tester,
+                () => find
+                    .byKey(const Key('numbered-card-burst'))
+                    .evaluate()
+                    .isEmpty,
+                'fall before the repeat at ${puzzle.id} wave $index',
+              );
+              expect(highlightedCells(), isEmpty);
+            } else if (index > 0) {
               final refill = resolution.refillBefore!;
               final landed = refill.armed.first;
               final falling = find.byKey(
@@ -1234,7 +1251,8 @@ Future<void> replayElementChapter(
                         fade.opacity.value < 1,
                   );
               if (visible.length != fadeKeys.length) return false;
-              return resolution.origin == null ||
+              return resolution.origin == null &&
+                      resolution.echoOrigin == null ||
                   paintedBlastCells().containsAll(resolution.footprint);
             }, 'evaporation and blast footprint at ${puzzle.id} wave $index');
             expect(
@@ -1254,7 +1272,7 @@ Future<void> replayElementChapter(
                 );
               }
             }
-            if (resolution.origin != null) {
+            if (resolution.origin != null || resolution.echoOrigin != null) {
               expect(highlightedCells(), resolution.footprint);
               expect(paintedBlastCells(), resolution.footprint);
               if (shapeCascade && puzzle.id == '005' && deal.moves == 6) {
@@ -1421,10 +1439,14 @@ Future<void> replayElementChapter(
     });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
-    if (puzzle.awardsEmpress || puzzle.awardsEmperor) {
+    if (puzzle.awardsEmpress || puzzle.awardsEmperor || puzzle.awardsPope) {
       final award = find.byKey(
         Key(
-          puzzle.awardsEmperor ? 'emperor-acquisition' : 'empress-acquisition',
+          puzzle.awardsPope
+              ? 'pope-acquisition'
+              : puzzle.awardsEmperor
+              ? 'emperor-acquisition'
+              : 'empress-acquisition',
         ),
       );
       expect(award, findsOneWidget);
@@ -1467,8 +1489,8 @@ Future<void> replayElementChapter(
       ),
       findsNothing,
     );
-    if (puzzle.id == '010' && captureOpening != null) {
-      await captureOpening('scenic-010-complete');
+    if (puzzle.id == '010' || puzzle.id == '140') {
+      await captureOpening?.call('scenic-${puzzle.id}-complete');
     }
     final expectedStars = switch (puzzle.id) {
       '044' => 1,

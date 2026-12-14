@@ -83,6 +83,20 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 | 112–119 | Compare individual shots with calling Order. |
 | 120 | Encounter. Open the road for the first orchard cart. |
 
+### Playable Pope schedule
+
+Beyond the bridge, the traveller helps the Pope cast two bells and carry them up the tower. The foundry keeps the bridge’s ten-level spacing. Seven raises the existing rank limit between the two debuts. [Foundry level notes](levels/05-the-pope.md)
+
+| Level | First appearance or milestone |
+|---|---|
+| 121 | Tin. A guided Two strikes Tin in line with Copper. |
+| 122–125 | Collect metals before the Copper cools into Coins. |
+| 126 | Seven. Show it on the board and require a firing in the targets. Leave the opening free. |
+| 127–130 | Fill a blank, use Grow and time the pour. |
+| 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
+| 132–139 | Aim the repeat through falling pieces, Iron and the hoist. Revisit the Popess and the Emperor. |
+| 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
+
 ### Ranked campaign schedule
 
 The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.

@@ -39,6 +39,17 @@ enum Art {
     Size(66 * 385 / 820, 66),
     soles: [(Offset(.35, .996), .15), (Offset(.61, .990), .26)],
   ),
+  pope(
+    'pope',
+    Size(66 * 388 / 820, 66),
+    soles: [(Offset(.36, .993), .16), (Offset(.60, .984), .26)],
+  ),
+  walkingPope(
+    'pope-walking',
+    Size(496, 820),
+    anchor: Offset(65, 810),
+    soles: [(Offset(.12, .98), .22), (Offset(.81, .99), .13)],
+  ),
   emperor(
     'emperor',
     Size(66 * 449 / 820, 66),

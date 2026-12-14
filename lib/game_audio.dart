@@ -34,6 +34,10 @@ String? campaignCue(int phase) => switch (phase) {
   >= 106 && <= 110 => 'weight-on-the-arch',
   >= 111 && <= 115 => 'at-his-word',
   >= 116 && <= 120 => 'the-span-holds',
+  >= 121 && <= 125 => 'tin-and-copper',
+  >= 126 && <= 130 => 'seven-measures',
+  >= 131 && <= 135 => 'the-rite',
+  >= 136 && <= 140 => 'the-first-peal',
   _ => null,
 };
 

@@ -30,6 +30,7 @@ typedef ElementRefill = ({
 });
 typedef ElementResolution = ({
   int? origin,
+  int? echoOrigin,
   Set<int> targets,
   Set<int> footprint,
   Set<int> disappearing,
@@ -341,6 +342,7 @@ class ElementDeal {
             i,
       for (final i in o.area)
         if (board[i].traceableElement ||
+            board[i] == ElementTile.tin ||
             board[i].isIron ||
             !o.diamond && (board[i].pip || board[i] == ElementTile.wild))
           i,
@@ -580,7 +582,10 @@ class ElementDeal {
       if (tile == ElementTile.empress) {
         final targets = {
           for (final cell in size.neighbours(start))
-            if (!rooted.contains(cell) && board[cell].grown != null) cell,
+            if (!rooted.contains(cell) &&
+                (board[cell].rank != 6 || level.maxRank >= 7) &&
+                board[cell].grown != null)
+              cell,
         };
         return targets.isEmpty
             ? null
@@ -684,6 +689,7 @@ class ElementDeal {
           if (!path.contains(i) &&
               (tile.element ||
                   tile.isCopper ||
+                  tile == ElementTile.tin ||
                   tile.pip ||
                   tile.numbered ||
                   tile.isIron ||
@@ -748,6 +754,7 @@ class ElementDeal {
           ? [
               (
                 origin: origin,
+                echoOrigin: null,
                 targets: kind == ElementMove.renew
                     ? _shuffleCells.toSet()
                     : cells,
@@ -774,6 +781,7 @@ class ElementDeal {
           3 => dx.abs() == 1 && dy.abs() == 1,
           5 => math.max(dx.abs(), dy.abs()) == 1,
           6 => dx != 0 && dx.abs() == dy.abs(),
+          7 => ((dx == 0) != (dy == 0)) || dx.abs() == 1 && dy.abs() == 1,
           _ => (dx == 0) != (dy == 0),
         };
         if (!reaches) continue;
@@ -798,6 +806,23 @@ class ElementDeal {
     return hits;
   }
 
+  Set<int> _resonance(Set<int> hits) {
+    if (!level.hasTin) return hits;
+    final tin = hits.where((i) => board[i] == ElementTile.tin).toList();
+    if (tin.isEmpty) return hits;
+    return {
+      ...hits,
+      for (var i = 0; i < board.length; i++)
+        if ((board[i].isCopper || board[i] == ElementTile.tin) &&
+            tin.any(
+              (source) =>
+                  size.rowOf(source) == size.rowOf(i) ||
+                  size.columnOf(source) == size.columnOf(i),
+            ))
+          i,
+    };
+  }
+
   ElementStroke _resolve(
     ElementMove kind,
     List<int> path,
@@ -811,6 +836,7 @@ class ElementDeal {
     final stages = <ElementResolution>[];
     final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
+    ({int origin, ElementTile card, Set<int> cells})? echo;
     var active = this;
     var ageing = <int>{};
     ElementRefill? refill;
@@ -819,16 +845,26 @@ class ElementDeal {
         kind != ElementMove.crackFire &&
         kind != ElementMove.order;
     while (true) {
-      final origin = isShape ? null : pending.removeAt(0);
-      final footprint = origin == null
-          ? {...shapeCells, ...cards}
-          : active._cardFootprint(origin);
-      final targets = origin == null
-          ? footprint
-          : footprint.where((cell) {
+      final repeat = echo;
+      echo = null;
+      final origin = isShape || repeat != null ? null : pending.removeAt(0);
+      final blast =
+          repeat?.cells ??
+          (origin == null
+              ? {...shapeCells, ...cards}
+              : active._cardFootprint(origin));
+      final direct = isShape
+          ? kind == ElementMove.sweep
+                ? blast
+                      .where((i) => active.board[i] != ElementTile.pope)
+                      .toSet()
+                : blast
+          : blast.where((cell) {
               final tile = active.board[cell];
-              return tile.frozen ||
+              return (tile == ElementTile.pope && repeat == null) ||
+                  tile.frozen ||
                   tile.isCopper ||
+                  tile == ElementTile.tin ||
                   tile == ElementTile.mercury ||
                   tile.numbered ||
                   tile.pip ||
@@ -837,9 +873,18 @@ class ElementDeal {
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild;
             }).toSet();
-      final firingCard = origin == null ? null : active.board[origin];
+      final firingCard =
+          repeat?.card ?? (origin == null ? null : active.board[origin]);
+      if (origin != null &&
+          direct.any((i) => active.board[i] == ElementTile.pope)) {
+        echo = (origin: origin, card: active.board[origin], cells: blast);
+      }
+      final targets = active._resonance(direct);
+      final footprint = identical(targets, direct)
+          ? blast
+          : {...blast, ...targets};
       final absorbed = <int, ElementTile>{
-        if (origin == null) ...shapeAbsorption,
+        if (isShape) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)
           for (final cell in footprint)
             if (active.board[cell] == ElementTile.blank)
@@ -859,13 +904,12 @@ class ElementDeal {
           clear.add(cell);
         }
       }
-      final damage = origin == null
-          ? math.max(1, rays.length)
-          : active.board[origin].rank;
-      final expire = pending.isEmpty
+      final damage = firingCard?.rank ?? math.max(1, rays.length);
+      final expire = pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
       stages.add((
+        echoOrigin: repeat?.origin,
         origin: kind == ElementMove.sweep && isShape ? path.first : origin,
         targets: targets,
         footprint: footprint,
@@ -882,7 +926,7 @@ class ElementDeal {
         },
         refillBefore: refill,
       ));
-      if (pending.isEmpty) {
+      if (pending.isEmpty && echo == null) {
         return ElementStroke._(
           kind,
           path,
@@ -1108,6 +1152,7 @@ class ElementDeal {
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
     if (arrivals == level.foolArrival) return ElementTile.fool;
     if (arrivals == level.popessArrival) return ElementTile.popessRow;
+    if (arrivals == level.popeArrival) return ElementTile.pope;
     if (arrivals == level.emperorArrival) return ElementTile.emperor;
     if (arrivals == level.empressArrival) return ElementTile.empress;
     if (arrivals == level.magicianArrival) return ElementTile.magician;
@@ -1130,6 +1175,9 @@ class ElementDeal {
         grains < _saltStock &&
         (columnDraw + x) % saltEvery < (_mixedRefill ? 1 : 2)) {
       return _refillTile(ElementTile.salt, x);
+    }
+    if (level.tinEvery > 0 && (columnDraw + 3 * x + 1) % level.tinEvery == 0) {
+      return ElementTile.tin;
     }
     if (level.copperEvery > 0 &&
         _remainingElementSupply(ElementTile.copperOre) > 0 &&
@@ -1370,7 +1418,7 @@ class ElementDeal {
 
   List<int> get _droppableRanks => level.stagedRefills
       ? _ranksInRefill
-      : [for (var rank = 2; rank <= math.min(6, level.maxRank); rank++) rank];
+      : [for (var rank = 2; rank <= level.maxRank; rank++) rank];
 
   bool _dropBreaker(Set<int> slots, ElementTile goal) {
     final targets = goal == ElementTile.stone

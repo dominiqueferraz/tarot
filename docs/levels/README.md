@@ -1,6 +1,6 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Where things live
 
@@ -8,7 +8,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 |---|---|
 | Board, supply, goals, moves, par, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -35,6 +35,8 @@ Each average-player figure combines two cohorts of 256 attempts per board. Every
 | Extra Hard | 7 | 24.7% | 21.7–27.7% |
 
 The learner profile still calls for playtests on 016, 018, 021, 022, 024, 043, 053, 071, 073 and 081. Watch whether players notice grains on outline edges and choose to soften them before the final hit. The learner clear rate drops by more than 25 points on 012, 024, 053, 067, 081, 083, 086, 088 and 097. On 027, 055 and 097 the suggested budgets missed their holdout targets, so retain the measured budgets in the catalog. [Reviewed cohorts](../../test/element_calibration_baseline.json)
+
+The [foundry playtest](05-the-pope.md) extends the same spacing through 140. Hard deals at 124 and 138 flank an Extra Hard deal at 129. The foundry introduces no new tier or result condition.
 
 ### Earlier shared refill and difficulty spacing
 

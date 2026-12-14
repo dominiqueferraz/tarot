@@ -30,6 +30,12 @@ A golden pear with a green leaf marks her board piece and reserve symbol. The fi
 
 The first clear at 111 awards the Emperor. Selected subsequent deals supply him and earned copies can enter the Arcana reserve. [Bridge schedule](campaign.md#playable-emperor-schedule)
 
+## The Pope in the element campaign
+
+**Rite.** A numbered blast that hits the triple cross spends it automatically. Let the pieces fall and refill, then repeat that blast once from the original cell before resolving other armed cards. Keep the firing suit, rank and footprint. The new centre stays in place. Resolve the hits against the new board, including blank absorption, Tin and newly armed cards. Count the numbered card once and age survivors once for the whole move.
+
+Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 131 awards the Pope. Later supplies and the Arcana reserve can return the trump. [Foundry schedule](campaign.md#playable-pope-schedule)
+
 ## Designing a power
 
 A power must pass all six tests.

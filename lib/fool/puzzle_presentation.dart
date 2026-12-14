@@ -284,6 +284,86 @@ import 'tableau_art.dart';
     title: strings.bridge119Title,
     objective: strings.bridge119Objective,
   ),
+  PuzzleTextKey.foundry121 => (
+    title: strings.foundry121Title,
+    objective: strings.foundry121Objective,
+  ),
+  PuzzleTextKey.foundry122 => (
+    title: strings.foundry122Title,
+    objective: strings.foundry122Objective,
+  ),
+  PuzzleTextKey.foundry123 => (
+    title: strings.foundry123Title,
+    objective: strings.foundry123Objective,
+  ),
+  PuzzleTextKey.foundry124 => (
+    title: strings.foundry124Title,
+    objective: strings.foundry124Objective,
+  ),
+  PuzzleTextKey.foundry125 => (
+    title: strings.foundry125Title,
+    objective: strings.foundry125Objective,
+  ),
+  PuzzleTextKey.foundry126 => (
+    title: strings.foundry126Title,
+    objective: strings.foundry126Objective,
+  ),
+  PuzzleTextKey.foundry127 => (
+    title: strings.foundry127Title,
+    objective: strings.foundry127Objective,
+  ),
+  PuzzleTextKey.foundry128 => (
+    title: strings.foundry128Title,
+    objective: strings.foundry128Objective,
+  ),
+  PuzzleTextKey.foundry129 => (
+    title: strings.foundry129Title,
+    objective: strings.foundry129Objective,
+  ),
+  PuzzleTextKey.foundry130 => (
+    title: strings.foundry130Title,
+    objective: strings.foundry130Objective,
+  ),
+  PuzzleTextKey.foundry131 => (
+    title: strings.foundry131Title,
+    objective: strings.foundry131Objective,
+  ),
+  PuzzleTextKey.foundry132 => (
+    title: strings.foundry132Title,
+    objective: strings.foundry132Objective,
+  ),
+  PuzzleTextKey.foundry133 => (
+    title: strings.foundry133Title,
+    objective: strings.foundry133Objective,
+  ),
+  PuzzleTextKey.foundry134 => (
+    title: strings.foundry134Title,
+    objective: strings.foundry134Objective,
+  ),
+  PuzzleTextKey.foundry135 => (
+    title: strings.foundry135Title,
+    objective: strings.foundry135Objective,
+  ),
+  PuzzleTextKey.foundry136 => (
+    title: strings.foundry136Title,
+    objective: strings.foundry136Objective,
+  ),
+  PuzzleTextKey.foundry137 => (
+    title: strings.foundry137Title,
+    objective: strings.foundry137Objective,
+  ),
+  PuzzleTextKey.foundry138 => (
+    title: strings.foundry138Title,
+    objective: strings.foundry138Objective,
+  ),
+  PuzzleTextKey.foundry139 => (
+    title: strings.foundry139Title,
+    objective: strings.foundry139Objective,
+  ),
+  PuzzleTextKey.foundry140 => (
+    title: strings.foundry140Title,
+    objective: strings.foundry140Objective,
+  ),
   PuzzleTextKey.bridge120 => (
     title: strings.bridge120Title,
     objective: strings.bridge120Objective,
@@ -597,6 +677,7 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       3 => 'three',
       4 => 'four',
       6 => 'six',
+      7 => 'seven',
       _ => 'five',
     }, suitName(strings, suit));
 

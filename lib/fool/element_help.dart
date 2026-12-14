@@ -76,6 +76,7 @@ class _HelpMove {
               3 => HelpMechanic.elementThree,
               5 => HelpMechanic.elementFive,
               6 => HelpMechanic.elementSix,
+              7 => HelpMechanic.elementSeven,
               _ => HelpMechanic.elementFour,
             },
           if (action.cascades) HelpMechanic.elementCascade,
@@ -110,6 +111,10 @@ class _HelpMove {
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
           if (action.kind == ElementMove.order) HelpMechanic.elementEmperor,
+          if (action.cells.any((i) => deal.board[i] == ElementTile.tin))
+            HelpMechanic.elementTin,
+          if (action.resolutions.any((wave) => wave.echoOrigin != null))
+            HelpMechanic.elementPope,
           if (action.kind == ElementMove.grow) HelpMechanic.elementEmpress,
           if (action.kind == ElementMove.make &&
               deal.presses.contains(route.last))
@@ -170,6 +175,16 @@ class _HelpMove {
         if (stroke.cascades) {
           examples.putIfAbsent(HelpMechanic.arcanaReserve, () => [move]);
         }
+      }
+    }
+    final seven = debuts[HelpMechanic.elementSeven];
+    if (seven != null) {
+      final deal = ElementDeal(seven);
+      final cell = deal.board.indexWhere((tile) => tile.rank == 7);
+      if (cell >= 0) {
+        examples[HelpMechanic.elementSeven] = [
+          _HelpMove(deal, deal.inspect([cell])!),
+        ];
       }
     }
     return examples;
@@ -236,7 +251,7 @@ class _ElementDemo extends StatelessWidget {
     final targets = wave == null
         ? action.cells
         : {...wave.footprint, ...wave.absorbed.keys};
-    final origin = wave?.origin;
+    final origin = wave?.echoOrigin ?? wave?.origin;
     final path = action.path;
     ElementTile tileAt(int cell, int drawn) {
       if (landed) return board[cell];

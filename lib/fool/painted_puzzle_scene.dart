@@ -285,7 +285,9 @@ class GameplayComposition {
         ),
         foolFeet: figure.feet,
         foolLeft: figure.left,
-        character: scene.isBridge
+        character: scene.isFoundry
+            ? Art.pope
+            : scene.isBridge
             ? Art.emperor
             : scene.isArchive
             ? Art.archivist

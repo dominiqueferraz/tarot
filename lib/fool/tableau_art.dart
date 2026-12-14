@@ -669,7 +669,8 @@ void _paintPips(
       Offset(-spread, spread),
       Offset(spread, spread),
     ],
-    6 => const [
+    6 || 7 => [
+      if (rank == 7) Offset.zero,
       Offset(-spread, -fiveSpread),
       Offset(spread, -fiveSpread),
       Offset(-spread, 0),
@@ -689,6 +690,7 @@ void _paintPips(
     1 => .68,
     2 => .42,
     5 || 6 => .25,
+    7 => .235,
     _ => .40,
   };
   final silhouette = _suitSilhouette(suit);

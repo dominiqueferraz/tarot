@@ -46,6 +46,10 @@ void main() {
         ('weight-on-the-arch', 5),
         ('at-his-word', 5),
         ('the-span-holds', 5),
+        ('tin-and-copper', 5),
+        ('seven-measures', 5),
+        ('the-rite', 5),
+        ('the-first-peal', 5),
       ])
         ...List.filled(count, name),
     ];

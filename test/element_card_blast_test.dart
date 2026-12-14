@@ -71,12 +71,15 @@ void main() {
     4: {'E2', 'F2', 'H2', 'G3', 'G4'},
   };
 
+  atC4[7] = atC4[3]!.union(atC4[4]!);
+  atG2[7] = atG2[3]!.union(atG2[4]!);
   final numberedCards = {
     ElementTile.two,
     ElementTile.three,
     ElementTile.four,
     ElementTile.five,
     ElementTile.six,
+    ElementTile.seven,
     for (final suit in [
       ElementTile.wand,
       ElementTile.cup,
@@ -168,13 +171,14 @@ void main() {
             card.rank > 4 ? fixture(maxRank: card.rank) : puzzle,
           );
           final pips = [
+            'A1',
             'B1',
             'B2',
             'A2',
             'A3',
             'B3',
             'C3',
-          ].skip(6 - card.rank).map(at);
+          ].skip(7 - card.rank).map(at);
           for (final cell in pips) {
             deal.board[cell] = suit;
           }
@@ -320,7 +324,9 @@ void main() {
       final origin = at('C4'), target = at('B4');
       deal.board[origin] = ElementTile.sword2;
       deal.board[target] = tile;
-      final shot = deal.inspect([origin])!.resolutions.single;
+      final waves = deal.inspect([origin])!.resolutions;
+      expect(waves, hasLength(tile == ElementTile.pope ? 2 : 1));
+      final shot = waves.first;
       expect(shot.footprint, contains(target));
       final damaged = switch (tile) {
         ElementTile.blank ||
@@ -340,7 +346,22 @@ void main() {
         damaged && !tile.frozen && tile.hits == 1,
       );
       expect(deal.play([origin]), isTrue);
-      expect(deal.progress[ElementTile.wand], tile == ElementTile.wand ? 4 : 3);
+      if (tile == ElementTile.pope) {
+        expect(waves.last.echoOrigin, origin);
+        expect(waves.last.footprint, shot.footprint);
+        expect(deal.progress[ElementTile.two], 1);
+        final landed = waves.last.refillBefore!.board;
+        final wands = shot.footprint.where(
+          (i) => landed[i] == ElementTile.wand,
+        );
+        expect(wands, hasLength(3));
+        expect(deal.progress[ElementTile.wand], 3 + wands.length);
+      } else {
+        expect(
+          deal.progress[ElementTile.wand],
+          tile == ElementTile.wand ? 4 : 3,
+        );
+      }
       if (tile == ElementTile.blank) {
         expect(shot.absorbed, {target: ElementTile.sword});
         expect(deal.board[target], ElementTile.sword);

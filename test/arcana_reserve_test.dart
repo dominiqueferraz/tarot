@@ -144,42 +144,41 @@ void main() {
     },
   );
 
-  test(
-    'legacy stock upgrades and earned archive and orchard awards persist',
-    () async {
-      final stroke = suggestedCascade();
-      var saved = ['80', '2', '3'];
-      final earned = [
-        ElementTile.fool,
-        ElementTile.magician,
-        ElementTile.popessRow,
-        ElementTile.empress,
-        ElementTile.emperor,
-      ];
-      for (final (index, chapter) in [
-        (3, ElementTile.popessRow),
-        (4, ElementTile.empress),
-        (5, ElementTile.emperor),
-      ]) {
-        final reserve = ArcanaReserve(
-          saved: saved,
-          random: _CardDraw(true),
-          save: (state) async => saved = state,
-        );
-        expect(reserve.count(chapter), 0);
-        expect(
-          reserve.resolve(stroke, earned, chapterCard: chapter)?.card,
-          chapter,
-        );
-        await reserve.pendingSave;
-        expect(saved[index], '1');
-        expect(saved.take(3), ['0', '2', '3']);
-        expect(ArcanaReserve(saved: saved).count(chapter), 1);
-        saved[0] = '80';
-      }
-      expect(saved, ['80', '2', '3', '1', '1', '1', 'wheel=2']);
-    },
-  );
+  test('legacy stock upgrades and earned chapter awards persist', () async {
+    final stroke = suggestedCascade();
+    var saved = ['80', '2', '3'];
+    final earned = [
+      ElementTile.fool,
+      ElementTile.magician,
+      ElementTile.popessRow,
+      ElementTile.empress,
+      ElementTile.emperor,
+      ElementTile.pope,
+    ];
+    for (final (index, chapter) in [
+      (3, ElementTile.popessRow),
+      (4, ElementTile.empress),
+      (5, ElementTile.emperor),
+      (6, ElementTile.pope),
+    ]) {
+      final reserve = ArcanaReserve(
+        saved: saved,
+        random: _CardDraw(true),
+        save: (state) async => saved = state,
+      );
+      expect(reserve.count(chapter), 0);
+      expect(
+        reserve.resolve(stroke, earned, chapterCard: chapter)?.card,
+        chapter,
+      );
+      await reserve.pendingSave;
+      expect(saved[index], '1');
+      expect(saved.take(3), ['0', '2', '3']);
+      expect(ArcanaReserve(saved: saved).count(chapter), 1);
+      saved[0] = '80';
+    }
+    expect(saved, ['80', '2', '3', '1', '1', '1', '1', 'wheel=2']);
+  });
 
   test(
     'wheel lessons count wins across placements, restarts and reset',
@@ -263,6 +262,7 @@ void main() {
         ElementTile.popessRow,
         ElementTile.empress,
         ElementTile.emperor,
+        ElementTile.pope,
       ]) {
         var won = false;
         const attemptsPerPass = 160;
@@ -293,8 +293,11 @@ void main() {
             return pips[pick % pips.length];
           }
 
-          final reserve = ArcanaReserve(saved: ['0', '1', '1', '1', '1', '1']);
-          if (card == ElementTile.emperor && deal.level.maxRank == 0) {
+          final reserve = ArcanaReserve(
+            saved: ['0', '1', '1', '1', '1', '1', '1'],
+          );
+          if ((card == ElementTile.emperor || card == ElementTile.pope) &&
+              deal.level.maxRank == 0) {
             final grow = pickPip();
             if (grow == null) continue;
             expect(reserve.place(deal, grow, ElementTile.empress), isTrue);
@@ -303,7 +306,15 @@ void main() {
           final cell = pickPip();
           if (cell == null) continue;
           expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
-          if (!deal.play([cell])) continue;
+          if (card == ElementTile.pope) {
+            final trigger = deal
+                .options()
+                .where((a) => a.resolutions.any((w) => w.echoOrigin != null))
+                .firstOrNull;
+            if (trigger == null || !deal.play(trigger.path)) continue;
+          } else if (!deal.play([cell])) {
+            continue;
+          }
           expect(reserve.count(card), 0);
           won = probeElementLevel(puzzle, seed, startingDeal: deal).won;
         }

@@ -24,6 +24,7 @@ Future<void> showFoolJourney(
   bool hasPopess = false,
   bool hasEmpress = false,
   bool hasEmperor = false,
+  bool hasPope = false,
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
@@ -163,6 +164,7 @@ Future<void> showFoolJourney(
           if (hasPopess) const _ArchivistCard(),
           if (hasEmpress) _albumCard(DisplayCard.empress),
           if (hasEmperor) _albumCard(DisplayCard.emperor),
+          if (hasPope) _albumCard(DisplayCard.pope),
         ],
       ),
     ),
@@ -210,6 +212,12 @@ Future<void> showEmpressAward(BuildContext context) => _showCardAward(
   context,
   DisplayCard.empress,
   AppLocalizations.of(context)!.orchardGrowRule,
+);
+
+Future<void> showPopeAward(BuildContext context) => _showCardAward(
+  context,
+  DisplayCard.pope,
+  AppLocalizations.of(context)!.foundryRiteRule,
 );
 
 Future<void> showEmperorAward(BuildContext context) => _showCardAward(

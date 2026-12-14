@@ -4031,6 +4031,767 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "emperorArrival": 23
+    },
+    {
+      "id": "121",
+      "scene": "foundry121",
+      "textKey": "foundry121",
+      "board": [
+        ".taCCu.",
+        "_uauCWO",
+        "rCOtCtr",
+        "OuaCOOa",
+        "aWOWCS_",
+        "SrWtWSO"
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E5": 4,
+        "B5": 3
+      },
+      "goals": {
+        "a": 61,
+        "u": 35,
+        "2": 1,
+        "t": 8,
+        "r": 5
+      },
+      "seed": 290568,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [
+        "C3"
+      ],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "122",
+      "scene": "foundry122",
+      "textKey": "foundry122",
+      "board": [
+        "aSrS_O",
+        "CauOCO",
+        "rCtrtu",
+        ".WOua.",
+        "StSOOa",
+        "SatOWW",
+        "WCOOu_"
+      ],
+      "openingValues": {
+        "B3": 2,
+        "E5": 4,
+        "D2": 5
+      },
+      "goals": {
+        "a": 56,
+        "u": 18,
+        "2": 1,
+        "t": 9,
+        "r": 5
+      },
+      "seed": 291295,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "par": 23,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "123",
+      "scene": "foundry123",
+      "textKey": "foundry123",
+      "board": [
+        "WS_rS..",
+        "OSaWCC.",
+        "SaaWuWt",
+        "rWatuti",
+        "CCWSO_S",
+        "OWStrCS",
+        "uaOluSW"
+      ],
+      "openingValues": {
+        "D3": 5,
+        "C6": 3,
+        "B2": 4
+      },
+      "goals": {
+        "a": 62,
+        "u": 45,
+        "5": 1,
+        "t": 12,
+        "r": 8
+      },
+      "seed": 292022,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "124",
+      "scene": "foundry124",
+      "textKey": "foundry124",
+      "board": [
+        ".WuWOSa",
+        ".SCOSOW",
+        ".OaCkWO",
+        "_tutChS",
+        "OCWOtOO",
+        "W_WCOC.",
+        "OaOOSO.",
+        "uWutaa."
+      ],
+      "openingValues": {
+        "E4": 4,
+        "C6": 5,
+        "B2": 3
+      },
+      "goals": {
+        "a": 54,
+        "u": 33,
+        "4": 1,
+        "t": 7
+      },
+      "seed": 292749,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 16,
+      "par": 14,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "125",
+      "scene": "foundry125",
+      "textKey": "foundry125",
+      "board": [
+        "uC..SC",
+        "SWWCuO",
+        "WtSCta",
+        "OuaaOW",
+        "Ct_aOW",
+        "u_taCW"
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E5": 3,
+        "D2": 2
+      },
+      "goals": {
+        "a": 55,
+        "u": 38,
+        "2": 1,
+        "t": 7
+      },
+      "seed": 293476,
+      "maxRank": 6,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "126",
+      "scene": "foundry126",
+      "textKey": "foundry126",
+      "board": [
+        ".OrCOO.",
+        "CCOtuCS",
+        "COaWuOS",
+        "urWWStC",
+        "COuCata",
+        "O_aCCCO",
+        ".S_tar."
+      ],
+      "openingValues": {
+        "D4": 7,
+        "B5": 3,
+        "E6": 2
+      },
+      "goals": {
+        "a": 70,
+        "u": 39,
+        "7": 1,
+        "t": 10,
+        "r": 5
+      },
+      "seed": 294203,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "127",
+      "scene": "foundry127",
+      "textKey": "foundry127",
+      "board": [
+        "aWWuSCu",
+        "aWWWW_S",
+        "WOWWWWW",
+        "OtuO_W.",
+        "tWStW..",
+        "OtOCWSa",
+        "CCOCuCW",
+        "OCWaaOO"
+      ],
+      "openingValues": {
+        "B5": 5,
+        "E6": 4
+      },
+      "goals": {
+        "a": 63,
+        "u": 47,
+        "7": 1,
+        "t": 11
+      },
+      "seed": 294930,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "128",
+      "scene": "foundry128",
+      "textKey": "foundry128",
+      "board": [
+        ".OaCu_C.",
+        ".SWaatS.",
+        "OatSuSOS",
+        "uOES_WCC",
+        "WWOSOOrO",
+        "SrOtarOt",
+        "SSOuOCCO"
+      ],
+      "openingValues": {
+        "D4": 6,
+        "F4": 4,
+        "C2": 5
+      },
+      "goals": {
+        "a": 79,
+        "u": 50,
+        "7": 1,
+        "t": 10,
+        "r": 6
+      },
+      "seed": 295657,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "129",
+      "scene": "foundry129",
+      "textKey": "foundry129",
+      "board": [
+        "aW_Ca..",
+        "CCtatr.",
+        "auSWSWa",
+        "WCiWutu",
+        "SSrCS_W",
+        ".CtOCrS",
+        "..SSuCO"
+      ],
+      "openingValues": {
+        "B2": 4,
+        "D4": 6,
+        "E5": 5
+      },
+      "goals": {
+        "a": 41,
+        "u": 26,
+        "4": 1,
+        "t": 5,
+        "r": 5
+      },
+      "seed": 296384,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 11,
+      "par": 9,
+      "difficulty": "superHard",
+      "sulfurLines": true
+    },
+    {
+      "id": "130",
+      "scene": "foundry130",
+      "textKey": "foundry130",
+      "board": [
+        ".SOO_.",
+        ".uuSW.",
+        "_tOWtu",
+        "WOtSOO",
+        "aaaCCS",
+        "WCCWtO",
+        "auOaWS"
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E4": 3,
+        "B6": 2
+      },
+      "goals": {
+        "a": 65,
+        "u": 42,
+        "3": 1,
+        "t": 6
+      },
+      "seed": 297111,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 22,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "131",
+      "scene": "foundry131",
+      "textKey": "foundry131",
+      "board": [
+        "..WOu..",
+        ".SWCCO.",
+        "CCaCuCa",
+        "atOVOWt",
+        "_CaSutC",
+        "utSWCOS",
+        "a_OCSWO"
+      ],
+      "openingValues": {
+        "C4": 2,
+        "E4": 4,
+        "F6": 5
+      },
+      "goals": {
+        "a": 63,
+        "u": 36,
+        "2": 1,
+        "t": 8
+      },
+      "seed": 297838,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [
+        "C4"
+      ],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "optionalGuide": true,
+      "popeArrival": 16
+    },
+    {
+      "id": "132",
+      "scene": "foundry132",
+      "textKey": "foundry132",
+      "board": [
+        "OCaWCWS",
+        "WtCOaaO",
+        "CtCVStS",
+        "CWa_WCu",
+        "uSaSt_u",
+        "..OCu.."
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E4": 5,
+        "D6": 3
+      },
+      "goals": {
+        "a": 64,
+        "u": 42,
+        "5": 1,
+        "t": 11
+      },
+      "seed": 298565,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "133",
+      "scene": "foundry133",
+      "textKey": "foundry133",
+      "board": [
+        "Oa_SSW_",
+        "StVCWtu",
+        "CtIIIOa",
+        ".SICIS.",
+        "SSOWWOa",
+        "CtSWOOa",
+        "SOWOaOu",
+        "OSuOOuO"
+      ],
+      "openingValues": {
+        "D2": 5,
+        "B4": 4,
+        "F4": 4
+      },
+      "goals": {
+        "a": 64,
+        "u": 43,
+        "5": 1,
+        "t": 9,
+        "I": 4
+      },
+      "seed": 299292,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "134",
+      "scene": "foundry134",
+      "textKey": "foundry134",
+      "board": [
+        "OCC..WOC",
+        "_COtWSua",
+        "taaSuSCO",
+        "StSWVOCC",
+        "CWaWuCSS",
+        "OCSC_tuC",
+        ".WWCaWO."
+      ],
+      "openingValues": {
+        "D4": 7,
+        "B2": 5,
+        "F3": 4
+      },
+      "goals": {
+        "a": 63,
+        "u": 44,
+        "7": 1,
+        "t": 12
+      },
+      "seed": 300019,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "135",
+      "scene": "foundry135",
+      "textKey": "foundry135",
+      "board": [
+        "S_rSWaS",
+        "W.StS.S",
+        "SaaSWtS",
+        "WraPStu",
+        "WCWuCrW",
+        "u.OtC.C",
+        "SC_uCSa"
+      ],
+      "openingValues": {
+        "C2": 5,
+        "E6": 3,
+        "B5": 4
+      },
+      "goals": {
+        "a": 55,
+        "u": 27,
+        "4": 1,
+        "t": 8,
+        "r": 4
+      },
+      "seed": 300746,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 21,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "136",
+      "scene": "foundry136",
+      "textKey": "foundry136",
+      "board": [
+        "...O_OC",
+        "CtWCWta",
+        "uSSaO_u",
+        "SWV.SSC",
+        "SaO.SOW",
+        "aCCSCWu",
+        "utCSCtC",
+        "aOOC..."
+      ],
+      "openingValues": {
+        "B4": 4,
+        "E5": 6,
+        "C6": 5
+      },
+      "goals": {
+        "a": 51,
+        "u": 33,
+        "6": 1,
+        "t": 9
+      },
+      "seed": 301473,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 19,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "137",
+      "scene": "foundry137",
+      "textKey": "foundry137",
+      "board": [
+        "WCOS_CO",
+        "SaOSOtC",
+        ".WWtCaa",
+        ".WW=Vt.",
+        "WOuWSW.",
+        "uSSaCW_",
+        "auSuCtC"
+      ],
+      "openingValues": {
+        "D2": 5,
+        "F6": 3,
+        "B5": 4
+      },
+      "goals": {
+        "a": 63,
+        "u": 42,
+        "4": 1,
+        "t": 8
+      },
+      "seed": 302200,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "138",
+      "scene": "foundry138",
+      "textKey": "foundry138",
+      "board": [
+        ".OOSCaC.",
+        "COCtC_OW",
+        "CrCuVStt",
+        "aaOCSaaO",
+        "uuR.WtCW",
+        "rOWSrCSW",
+        "._CCCuW."
+      ],
+      "openingValues": {
+        "C3": 4,
+        "D4": 5,
+        "G5": 7,
+        "B6": 2
+      },
+      "goals": {
+        "a": 59,
+        "u": 38,
+        "4": 1,
+        "t": 11,
+        "r": 5
+      },
+      "seed": 302927,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "par": 15,
+      "difficulty": "hard",
+      "sulfurLines": true
+    },
+    {
+      "id": "139",
+      "scene": "foundry139",
+      "textKey": "foundry139",
+      "board": [
+        "WSWSS..",
+        "SaSuCSW",
+        "CtSWWta",
+        "WuSVC_u",
+        "_rarWiS",
+        "aCWtOrO",
+        "WtSWauW",
+        "..SWCOS"
+      ],
+      "openingValues": {
+        "C3": 5,
+        "E4": 7,
+        "B6": 4
+      },
+      "goals": {
+        "a": 75,
+        "u": 51,
+        "7": 1,
+        "t": 14,
+        "r": 9
+      },
+      "seed": 303654,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
+    },
+    {
+      "id": "140",
+      "scene": "foundry140",
+      "textKey": "foundry140",
+      "board": [
+        ".WSWWCa.",
+        ".OStCCa.",
+        "OSuu_COW",
+        "OtCCVtOr",
+        "uCCOaSOC",
+        "Cr=OaOtS",
+        "OSarSSOC",
+        "SO_..OWu"
+      ],
+      "openingValues": {
+        "D4": 7,
+        "F6": 5,
+        "C2": 4,
+        "G3": 3
+      },
+      "goals": {
+        "a": 78,
+        "u": 55,
+        "7": 1,
+        "t": 16,
+        "r": 9
+      },
+      "seed": 304381,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "copperEvery": 10,
+      "tinEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 20,
+      "difficulty": "normal",
+      "sulfurLines": true
     }
   ]
 }

@@ -339,6 +339,8 @@ void main() {
           Art.empress.path,
           Art.emperor.path,
           Art.walkingEmperor.path,
+          Art.pope.path,
+          Art.walkingPope.path,
           for (final scene in PuzzleScene.values)
             GameplayPainting.assetFor(scene),
         }),
@@ -353,12 +355,14 @@ void main() {
           reason: name,
         );
         if (name == 'elements') {
-          expect(catalog.puzzles.length, 120);
+          expect(catalog.puzzles.length, 140);
           for (final puzzle in catalog.puzzles) {
             final expected = int.parse(puzzle.id) < 25
                 ? Art.fool
                 : puzzle.scene.isArchive
                 ? Art.archivist
+                : puzzle.scene.isFoundry
+                ? Art.pope
                 : puzzle.scene.isBridge
                 ? Art.emperor
                 : puzzle.scene.isOrchard
@@ -1015,6 +1019,7 @@ void main() {
     ('025', Art.walkingMagician),
     ('051', Art.walkingPopess),
     ('076', Art.walkingEmpress),
+    ('121', Art.walkingPope),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',
