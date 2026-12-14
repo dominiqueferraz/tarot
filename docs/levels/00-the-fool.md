@@ -59,17 +59,30 @@ Each row follows two saved plays. The loss column names the counters still short
 | 013 | 9 Cups | B1 C1 C3 B3 B1 | E2 D2 D1 C1 |
 | 014 | 3 Wands, 3 Swords | D4 C4 C5 | B1 C1 C2 B2 B1 |
 | 015 | 2 Coins | C1 C2 | C1 E1 E3 C3 C1 |
-| 016 | 4 Salt | H5 G5 F5 E5 E4 | E4 F4 F3 |
-| 017 | 1 Salt | A2 C2 C3 A3 A2 | A1 F1 F6 A6 A1 |
-| 018 | 1 Three | D2 F4 D6 B4 D2 | B2 G2 G4 B4 B2 |
-| 019 | 1 Three | D1 | B2 C2 C1 |
-| 020 | 1 Three | B5 C5 | B1 C1 |
-| 021 | 4 Salt | F3 H3 H6 F6 F3 | G1 G2 F2 F3 |
-| 022 | 2 Salt | C4 C3 C2 C1 B1 | B2 D2 D6 B6 B2 |
-| 023 | 11 Salt | F2 G2 G3 | F1 G1 G5 F5 F1 |
-| 024 | 6 Salt | B1 C1 C2 B2 | B1 C1 C4 B4 B1 |
 
-The second Fool on 021 has winning shuffles at H1 on move 4 and B1 on move 11. Those routes clear in 25 and 18 moves. Saving him clears in 20. On 022, spending or saving the Fool clears in 24 or 12 moves. On 024 the corresponding clears take 12 or 9 moves.
+### Replays with element hits on the outline
+
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+
+| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
+|---|---|---|---|
+| 016 | 15 / 15 / 15 | `E1 H1 H3 E3 E1` → `E1 H1 H3 E3 E1` | 24 · 14 Salt |
+| 017 | 5 / 8 / 7 | `C3 B3 B4` → `B3 E3 E5 B5 B3` | 24 · 1 Salt |
+| 018 | 9 / 13 / 9 | `E2 H2 H6 E6 E2` → `B2 G2 G5 B5 B2` | 27 · 1 Salt |
+| 019 | 13 / 16 / 13 | `A2 E2 E5 A5 A2` → `A1 D1 D4 A4 A1` | 24 · 1 Three |
+| 020 | 11 / 12 / 12 | `E5` → `C4 C5 B5` | 24 · 9 Salt |
+| 021 | 13 / 14 / 13 | `H5` → `E2 H2 H6 E6 E2` | 27 · 7 Salt |
+| 022 | 13 / 16 / 13 | `E3 F3` → `B1 F1 F6 B6 B1` | 26 · 1 Salt, 1 Three |
+| 023 | 10 / 16 / 11 | `F1 G1 G4 F4 F1` → `F1 G1 G5 F5 F1` | 27 · 1 Four |
+| 024 | 8 / 10 / 10 | `E6 H6 H7 E7 E6` → `B3 H3 H6 B6 B3` | 19 · 1 Salt |
+
+| Level | Trump | Use / save, paid moves | Firing cell and turn |
+|---|---|---|---|
+| 021 | Fool | 25 or 21 / 17 | H1 on move 4 or B1 on move 10 |
+| 022 | Fool | 12 / 15 | D5 on move 3 |
+| 024 | Fool | 11 / 8 | D6 on move 3 |
+
+On 021 the guide uses the opening Fool. Both alternatives spend the second Fool. The saving route keeps him.
 
 ### Earlier balance evidence
 

@@ -8,7 +8,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 |---|---|
 | Board, supply, goals, moves, par, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -18,7 +18,25 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets and par, observed difficulty, and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
-### Shared refill and difficulty spacing
+### Element hits on outlines
+
+A shape can reach elements along an edge as well as in the interior. This changed the fall and the next available strokes. All 105 boards from 016 through 120 were replayed and recalibrated. On 88 boards, move limits, par or Salt goals changed. Where a shorter limit alone left a board too easy, the revised quota asks for more grains. The opening, seed, supply schedule, guides, other goals and assigned tiers are unchanged. The staged deals still cap the total stock across all cascades.
+
+Each chapter records the paid moves for its reference, alternate, recovery and last-move wins, the missed scoring chance, the shortfall on loss and the costs of using and saving trumps. The replay files also keep both goal orders. On 105, for example, taking Iron before Sulfur costs 12 strokes. Taking Sulfur first costs 22. [Bridge routes](../../test/bridge_replays.dart)
+
+The Scenic touch replay passed on levels 001–120 in the 393 × 852 Android widget test and on the iPhone 18 Pro simulator. It checks the preview, gestures, progress and return to the path. After interruptions during the combined iOS run, levels 001–050 and 076–100 passed in separate runs. Android coverage was limited to the widget test.
+
+Each average-player figure combines two cohorts of 256 attempts per board. Every affected board falls within five percentage points of its assigned target. These are simulations. Human first attempts remain unmeasured.
+
+| Tier | Boards | Mean clear rate | Range |
+|---|---:|---:|---:|
+| Normal | 93 | 80.9% | 75.6–85.0% |
+| Hard | 5 | 51.5% | 49.8–54.7% |
+| Extra Hard | 7 | 24.7% | 21.7–27.7% |
+
+The learner profile still calls for playtests on 016, 018, 021, 022, 024, 043, 053, 071, 073 and 081. Watch whether players notice grains on outline edges and choose to soften them before the final hit. The learner clear rate drops by more than 25 points on 012, 024, 053, 067, 081, 083, 086, 088 and 097. On 027, 055 and 097 the suggested budgets missed their holdout targets, so retain the measured budgets in the catalog. [Reviewed cohorts](../../test/element_calibration_baseline.json)
+
+### Earlier shared refill and difficulty spacing
 
 Levels 024, 035, 049, 054, 067, 075, 083, 088, 097, 104, 109 and 117 retain the two higher difficulty tiers. At least four Normal levels separate them. The campaign uses a shared refill and short-move check. Levels 017 and 095 use its staged refill settings. The calibration report has the current budgets and replay counts. The December 2026 pass followed the per-touch Mercury rule, longer noticed traces and the pace rescue. It raised most quotas from 012, about 1.5 to 3 times on many boards, set limits of 26 on 052, 068, 091, 107 and 120, and set each par from the candidate. Every board now sits inside its tier band: Normal boards average 80.5% (76–84%), Hard boards 52%, and Extra Hard boards 25%. Learner rates are reviewed findings on 012, 016, 024, 067, 073, 083, 088 and 097. [Refill rules](../mechanics.md#playable-fool-prologue) · [Difficulty targets](../product-requirements.md#challenge-hints-and-fairness)
 
@@ -56,7 +74,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 ## Winning move orders
 
-All 120 playable levels cleared after a different scoring or setup stroke at each of the 1,200 free decisions on their reference clears. On 99 levels, two independent scoring strokes could trade places on the first free turn. The other 21 offered a winning opening choice and a scoring pair that could trade places later. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 19 paid moves. Tapping the Two first led to a clear in 20. All 120 levels also had a pair of goals the player could finish in either order. On 005 the lesson leaves Cups one short, but the player can still finish Coins first.
+Across the 120 reference clears, each of the 1,466 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places and two goals that could be finished in either order. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 23 paid moves. Tapping the Two first led to a clear in 18.
 
 Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 

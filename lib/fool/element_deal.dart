@@ -255,10 +255,11 @@ class ElementDeal {
         }
       }
     }
-    if (!mark.pip && !mark.element) return false;
+    if (!mark.pip && !mark.traceableElement) return false;
     for (final i in shape.path.take(4)) {
       final tile = board[i];
       if (tile == ElementTile.wild) {
+        if (!mark.pip && !mark.element) return false;
         if (traced != null && !mark.tracesWith(inheritedTile(traced, i))) {
           return false;
         }
@@ -299,17 +300,14 @@ class ElementDeal {
 
   bool _extends(List<int> path, int cell) {
     final first = board[path.first], next = board[cell];
-    if (first.isCopper || next.isCopper) return first.isCopper && next.isCopper;
-    if (first == ElementTile.mercury || next == ElementTile.mercury) {
-      return first == next;
-    }
-    if (next == ElementTile.wild || first.tracesWith(next)) return true;
+    if (next == ElementTile.wild) return first.pip || first.element;
+    if (first.tracesWith(next)) return true;
     return level.sulfurLines && first.element && next.element;
   }
 
   bool canContinueElementStroke(List<int> path) {
     final first = board[path.first];
-    if (!first.element && !first.isCopper && first != ElementTile.mercury) {
+    if (!first.traceableElement) {
       return true;
     }
     if (path.indexed
@@ -341,14 +339,13 @@ class ElementDeal {
           if (corner.tracesWith(board[i]) ||
               board[i] == ElementTile.wild && o.path.contains(i))
             i,
-      if (!o.diamond)
-        for (final i in o.area)
-          if (board[i].pip ||
-              board[i] == ElementTile.wild ||
-              (corner.element && corner.tracesWith(board[i])))
-            i,
+      for (final i in o.area)
+        if (board[i].traceableElement ||
+            board[i].isIron ||
+            !o.diamond && (board[i].pip || board[i] == ElementTile.wild))
+          i,
       for (final i in o.inside)
-        if (board[i].element || board[i].isCopper || board[i].popess) i,
+        if (board[i].popess) i,
     };
     final kind = o.diamond ? ElementMove.diamond : ElementMove.rectangle;
     final cards = {
@@ -370,7 +367,8 @@ class ElementDeal {
 
   static const _saltMark = 1 << 4, _sulfurMark = 1 << 5;
   static const _elementMarks = _saltMark | _sulfurMark;
-  static const _allMarks = (1 << 6) - 1;
+  static const _wildMarks = (1 << 6) - 1;
+  static const _copperMark = 1 << 6, _mercuryMark = 1 << 7;
   static final _traceMarks = [
     for (final tile in ElementTile.values)
       tile.pip
@@ -379,8 +377,12 @@ class ElementDeal {
           ? _saltMark
           : tile.isSulfur
           ? _sulfurMark
+          : tile.isCopper
+          ? _copperMark
+          : tile == ElementTile.mercury
+          ? _mercuryMark
           : tile == ElementTile.wild
-          ? _allMarks
+          ? _wildMarks
           : 0,
   ];
 
@@ -390,7 +392,7 @@ class ElementDeal {
     for (final shape in shapes) {
       final p = shape.path;
       final match = marks[p[0]] & marks[p[1]] & marks[p[2]] & marks[p[3]];
-      if (match == 0 || match == _allMarks) continue;
+      if (match == 0 || match == _wildMarks) continue;
       final square =
           size.columnOf(p[1]) - size.columnOf(p[0]) ==
           size.rowOf(p[2]) - size.rowOf(p[1]);
@@ -408,8 +410,8 @@ class ElementDeal {
     int trace(int first, int middle, int last) {
       final common = first & middle & last;
       return common != 0 &&
-              common != _allMarks &&
-              (first != _allMarks || last != _allMarks)
+              common != _wildMarks &&
+              (first != _wildMarks || last != _wildMarks)
           ? 1
           : 0;
     }
@@ -420,8 +422,8 @@ class ElementDeal {
       final x = size.columnOf(i), width = size.columns;
       final right = x + 1 < width ? marks[i + 1] : 0;
       final below = i + width < marks.length ? marks[i + width] : 0;
-      if ((center & right) != 0 && (center & right) != _allMarks) score++;
-      if ((center & below) != 0 && (center & below) != _allMarks) score++;
+      if ((center & right) != 0 && (center & right) != _wildMarks) score++;
+      if ((center & below) != 0 && (center & below) != _wildMarks) score++;
       final left = x > 0 ? marks[i - 1] : 0;
       final above = i >= width ? marks[i - width] : 0;
       score += 2 * (trace(left, center, right) + trace(above, center, below));
@@ -617,10 +619,7 @@ class ElementDeal {
       }
       return null;
     }
-    if ((!tile.pip &&
-            !tile.element &&
-            !tile.isCopper &&
-            tile != ElementTile.mercury) ||
+    if ((!tile.pip && !tile.traceableElement) ||
         path.toSet().length != path.length) {
       return null;
     }
@@ -1031,10 +1030,7 @@ class ElementDeal {
         final action = inspect([i]);
         if (action != null) yield action;
       }
-      if (tile.pip ||
-          tile.element ||
-          tile.isCopper ||
-          tile == ElementTile.mercury) {
+      if (tile.pip || tile.traceableElement) {
         yield* _traces([i], traceDepth);
       }
     }
@@ -1488,7 +1484,6 @@ class ElementDeal {
           final tile = corners.contains(cell) && slots.contains(cell)
               ? mark
               : board[cell];
-          if (tile.grain && mark.pip && !o.inside.contains(cell)) return 0;
           if (tile.pip && (!o.area.contains(cell) && tile != mark)) return 0;
           return _need(tile, cell);
         }
@@ -1917,7 +1912,7 @@ class ElementDeal {
           fixed.firstOrNull ??
           (o.diamond || helpRefill ? scoringSuits.firstOrNull : null) ??
           board[o.path.first];
-      final salt = o.inside.where((i) => board[i].grain).length;
+      final salt = o.area.where((i) => board[i].grain).length;
       final repeated =
           level.saltEvery > 0 &&
           previousCorners != null &&
@@ -1931,8 +1926,12 @@ class ElementDeal {
       if (helpRefill) {
         final advancesGoal =
             scoringSuits.contains(suit) ||
-            o.inside.any((cell) {
-              final key = board[cell].goalKey;
+            o.area.any((cell) {
+              final tile = board[cell];
+              if (!o.inside.contains(cell) && !tile.traceableElement) {
+                return false;
+              }
+              final key = tile.goalKey;
               return (progress[key] ?? 0) < (level.goals[key] ?? 0);
             });
         if (advancesGoal) priority += 2;

@@ -31,6 +31,51 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 | 119 · Cart Inspection. Inspect the orchard cart’s wheels. | Rest | 2 | Pack three Wands into C4 before calling Order, or collect both powders along row 5 while the two Twos wait above the grille. |
 | 120 · The First Crossing. Open the bridge for the first orchard cart. | Encounter | 4 | Fill the press at D6 with two Wands and include it in the next Order. Calling from D4 immediately instead breaks both eastern sections and bends both western sections. The Iron quota requires an opening on each bank. |
 
+## Replays with element hits on the outline
+
+[Saved strokes](../../test/bridge_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+
+| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
+|---|---|---|---|
+| 101 | 14 / 14 / 14 | `B4 F4 F6 B6 B4` → `C2` | 24 · 1 Salt |
+| 102 | 18 / 22 / 22 | `E3 D3 D2` → `D4` | 24 · 1 Salt |
+| 103 | 14 / 23 / 20 | `B2 A2 A1` → `C1 B1` | 24 · 1 Iron |
+| 104 | 13 / 16 / 16 | `B3` → `B4 B3 C3` | 16 · 1 Iron |
+| 105 | 12 / 19 / 14 | `B5 B4 B3 C3 C4` → `B2 D2 D5 B5 B2` | 24 · 22 Salt |
+| 106 | 9 / 12 / 12 | `D2 C2 C3 B3 B2` → `B3 C3 C2 B2 B1` | 24 · 1 Salt |
+| 107 | 14 / 14 / 14 | `A4 B4 B5 A5 A4` → `B4` | 25 · 1 Salt |
+| 108 | 17 / 21 / 20 | `D6` → `F2 E2 E3` | 24 · 10 Salt |
+| 109 | 6 / 8 / 6 | `H5 H6` → `A3 H3 H6 A6 A3` | 10 · 1 Salt |
+| 110 | 12 / 16 / 16 | `B4 B3 C3 C2 B2` → `C2 C3 B3 B4` | 24 · 1 Iron |
+| 111 | 14 / 17 / 17 | `F3` → `D3 E3` | 24 · 1 Salt |
+| 112 | 15 / 15 / 15 | `D5 D4` → `F4 F3` | 25 · 1 Salt |
+| 113 | 14 / 20 / 20 | `B7 C7 C6` → `F4` | 24 · 19 Salt, 14 Sulfur, 1 Four, 1 Iron |
+| 114 | 9 / 19 / 15 | `C1 C2 B2 B3` → `C1 C2 B2 B3 B4` | 24 · 1 Iron |
+| 115 | 8 / 14 / 17 | `F4 F3` → `E4 F4 F3` | 24 · 1 Salt |
+| 116 | 11 / 14 / 14 | `B1 B2 B3 B4 B5` → `B6 B5 B4 B3 B2` | 24 · 8 Salt |
+| 117 | 8 / 8 / 11 | `G2 G3` → `E5` | 11 · 2 Salt, 4 Sulfur, 1 Iron, 2 Copper |
+| 118 | 12 / 14 / 14 | `F2` → `B3` | 24 · 1 Salt |
+| 119 | 10 / 15 / 18 | `C2 B2` → `D2 C2 B2` | 26 · 1 Salt |
+| 120 | 11 / 14 / 16 | `G1 G2 F2` → `G1 G2 F2` | 25 · 1 Iron |
+
+| Level | Trump | Use / save, paid moves | Firing cell and turn |
+|---|---|---|---|
+| 108 | Popess | 13 / 23 | E4 on move 4 |
+| 111 | Emperor | 16 or 15 / 12 | D4 on move 1 or D5 on move 2 |
+| 112 | Emperor | 17 / 23 | E1 on move 12 |
+| 113 | Emperor | 15 / 17 | C2 on move 1 |
+| 114 | Popess | 18 / 12 | B4 on move 2 |
+| 114 | Emperor | 15 / 19 | B8 on move 14 |
+| 115 | Emperor | 13 / 17 | C3 on move 1 |
+| 116 | Emperor | 14 / 13 | E5 on move 1 |
+| 117 | Empress | 9 / 8 | B3 on move 2 |
+| 117 | Emperor | 10 / 8 | B3 on move 1 |
+| 118 | Emperor | 15 / 14 | B7 on move 15 |
+| 119 | Emperor | 16 / 18 | E2 on move 1 |
+| 120 | Emperor | 15 / 17 | D4 on move 1 |
+
+On 105 a rectangle from B2 to E5 hits both segments and sets off the cards that break through. The alternate goal order starts with B3–B4 and C5–C6 and finishes Sulfur before Iron.
+
 ## Earlier replay and calibration evidence
 
 Each saved route starts from a fresh deal. The four move counts are paid strokes and include the guide. The clear, alternate and recovery each meet every goal. The fourth win and the loss use the entire move allowance. The miss column compares an actual stroke on the winning recovery route to a higher-scoring option available on that turn. The final column counts wins by the limited-scan player for seeds 0–511 and 10000–10511. [Saved strokes](../../test/bridge_replays.dart) · [Replay and calibration checks](../../test/element_campaign_test.dart)

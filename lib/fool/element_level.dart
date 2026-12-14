@@ -83,6 +83,7 @@ enum ElementTile {
   bool get grain => index >= salt.index && index <= fractured.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
   bool get element => grain || isSulfur;
+  bool get traceableElement => element || isCopper || this == mercury;
   ElementTile get base => grain
       ? salt
       : isSulfur
@@ -119,7 +120,7 @@ enum ElementTile {
     _ => this,
   };
   bool tracesWith(ElementTile other) =>
-      element ? other.base == base : pip && this == other;
+      traceableElement ? other.base == base : pip && this == other;
   bool get numbered => rank > 0;
   ElementTile filledCard(int rank) =>
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);

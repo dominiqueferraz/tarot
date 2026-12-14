@@ -43,6 +43,52 @@ The 041 hints point out the gold gauge during the two-stroke example. How to Pla
 
 The independent practice stretch begins at 042. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece in free play. Record the level and what the player tried before proposing another practice board.
 
+### Replays with element hits on the outline
+
+[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+
+| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
+|---|---|---|---|
+| 025 | 14 / 17 / 14 | `D4 D3` → `A1 D1 D4 A4 A1` | 24 · 4 Salt |
+| 026 | 11 / 15 / 15 | `C3` → `C5 B5` | 24 · 4 Salt |
+| 027 | 12 / 12 / 12 | `C7 C6 B6` → `B6` | 24 · 2 Salt |
+| 028 | 10 / 13 / 10 | `B1 F1 F6 B6 B1` → `B1 G1 G5 B5 B1` | 24 · 7 Salt, 4 Sulfur |
+| 029 | 12 / 15 / 15 | `C5 D5` → `B4` | 28 · 1 Salt |
+| 030 | 14 / 15 / 14 | `D5 C5 B5` → `B1 C1 C4 B4 B1` | 24 · 1 Salt |
+| 031 | 14 / 14 / 14 | `D2 E2 E5 D5 D2` → `D3 E3 E6 D6 D3` | 24 · 1 Salt |
+| 032 | 12 / 12 / 12 | `F1 G1 G5 F5 F1` → `F1 G1 G4 F4 F1` | 25 · 29 Salt, 14 Sulfur, 2 Twos, 1 wall |
+| 033 | 8 / 16 / 10 | `A1 D1 D2 A2 A1` → `B3 B4` | 24 · 1 Salt |
+| 034 | 13 / 16 / 13 | `C2 B2 B3 B4` → `D5` | 28 · 15 Salt |
+| 035 | 12 / 13 / 12 | `E7 E6 F6 F5 F4` → `B1 G1 G2 B2 B1` | 19 · 1 wall |
+| 036 | 21 / 23 / 21 | `B4 E4 E7 B7 B4` → `C2 C3 B3 B2` | 26 · 3 Salt, 1 Sulfur |
+| 037 | 18 / 22 / 22 | `B2 B3 C3` → `C1 B1 B2 B3` | 25 · 6 Salt |
+| 038 | 20 / 21 / 20 | `E4 G6 E8 C6 E4` → `E1 H1 H3 E3 E1` | 32 · 62 Salt, 33 Sulfur, 2 Twos, 1 wall |
+| 039 | 18 / 21 / 21 | `B2 D2 D5 B5 B2` → `B1 C1 C4 B4 B1` | 27 · 1 Salt |
+| 040 | 12 / 16 / 16 | `A3 A2 B2` → `A1 D1 D6 A6 A1` | 26 · 1 Salt, 1 wall |
+| 041 | 15 / 15 / 15 | `A4 D4 D5 A5 A4` → `D1 F1 F6 D6 D1` | 24 · 50 Salt, 16 Sulfur, 2 Threes |
+| 042 | 19 / 26 / 20 | `D7 D6` → `E2 E3 F3` | 28 · 1 wall |
+| 043 | 13 / 16 / 16 | `G6 F6 E6` → `A2 E2 E6 A6 A2` | 24 · 1 Salt |
+| 044 | 16 / 18 / 16 | `E5 D5 D4 D3 C3` → `D3` | 26 · 1 Salt |
+| 045 | 16 / 22 / 22 | `B3 B4 C4` → `C5 D6 C7 B6 C5` | 24 · 1 Salt |
+| 046 | 15 / 18 / 18 | `E2 E1 F1` → `B3 B2` | 24 · 2 Salt |
+| 047 | 18 / 20 / 18 | `E7 E6 D6` → `F2 E2 E1 D1 D2 C2 C1` | 26 · 4 Salt |
+| 048 | 15 / 16 / 18 | `B2 B3 B4` → `B2 B3 B4` | 27 · 1 Salt |
+| 049 | 10 / 14 / 10 | `B4` → `B3 C3 C7 B7 B3` | 14 · 1 wall |
+| 050 | 14 / 15 / 14 | `B3 C3` → `E5` | 24 · 1 Salt |
+
+| Level | Trump | Use / save, paid moves | Firing cell and turn |
+|---|---|---|---|
+| 029 | Fool | 17 / 12 | B7 on move 8 |
+| 040 | Fool | 18 / 17 | E1 on move 3 |
+| 044 | Fool | 22 / 20 | B6 on move 7 |
+| 046 | Magician | 16 or 15 / 24 | E2 on move 3 or E2 on move 4 |
+| 047 | Magician | 18 / 26 | A1 on move 5 |
+| 048 | Magician | 25 / 27 | G2 on move 2 |
+| 049 | Magician | 11 / 14 | B1 on move 4 |
+| 050 | Magician | 18 / 12 | B2 on move 4 |
+
+On 046 the comparison starts after the required Transmute. On 049 the recorded loss clears all other goals and leaves both studs on E5 intact.
+
 ### Earlier replay and balance evidence
 
 Each row starts from a fresh deal with its fixed seed. The first two routes choose different openings after the guide. The recovery passes up available progress and reaches a later scoring stroke. The loss reaches the move limit with the listed quotas outstanding. Every deal also has a saved win on its final move. The reported two independent samples each use 512 limited-scan players. The full-board search ran 128 additional seeds per level. These simulations measure the authored boards. Unaided first attempts are still needed to decide whether the path needs extra practice levels. [Chapter routes](../../test/magician_replays.dart) · [Calibration rules](../../test/element_campaign_test.dart)

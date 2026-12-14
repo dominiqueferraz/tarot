@@ -38,6 +38,49 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. |
 | 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
 
+## Replays with element hits on the outline
+
+[Saved strokes](../../test/archivist_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+
+| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
+|---|---|---|---|
+| 051 | 11 / 13 / 12 | `A5 A6 B6 C6` → `A1 B1 B4 A4 A1` | 24 · 14 Salt, 1 Two |
+| 052 | 15 / 18 / 15 | `A1 E1 E2 A2 A1` → `G5 G4` | 24 · 1 Salt |
+| 053 | 21 / 22 / 22 | `B2 B3 B4 B5` → `D3 C3 B3 B2 B1` | 24 · 1 Sulfur |
+| 054 | 14 / 17 / 14 | `D2 F4 D6 B4 D2` → `B2 G2 G4 B4 B2` | 18 · 7 Salt |
+| 055 | 15 / 18 / 18 | `D2 C2 B2` → `B2 F2 F4 B4 B2` | 24 · 7 Salt |
+| 056 | 17 / 17 / 17 | `B3 C3 C6 B6 B3` → `B5 C5 C4 B4` | 24 · 1 Salt |
+| 057 | 13 / 16 / 17 | `B3` → `B1 B2 B3 B4 B5` | 25 · 1 Salt |
+| 058 | 14 / 15 / 15 | `C3` → `D4 C4 C3 B3 B2 B1` | 24 · 62 Salt, 40 Sulfur, 1 Three |
+| 059 | 16 / 19 / 19 | `E2` → `E1 E2 E3` | 24 · 1 Sulfur |
+| 060 | 16 / 19 / 19 | `C4 C3 D3 D2` → `B2 C2 C3 B3` | 24 · 1 Salt |
+| 061 | 14 / 16 / 15 | `G1 F1 E1 E2` → `G1 F1 E1 D1` | 27 · 1 Salt |
+| 062 | 16 / 17 / 17 | `F2` → `E4` | 24 · 1 Salt |
+| 063 | 18 / 22 / 18 | `E1` → `D5 C5 C4 B4 B3 B2` | 28 · 3 Salt |
+| 064 | 9 / 12 / 12 | `F1 G1 G5 F5 F1` → `F2 G2 G5 F5 F2` | 24 · 1 Salt |
+| 065 | 15 / 19 / 14 | `E2` → `B2 C2` | 27 · 2 Salt |
+| 066 | 12 / 13 / 14 | `E1 E2 E3 D3` → `E1 D1 C1 C2` | 24 · 1 Salt |
+| 067 | 8 / 10 / 10 | `A2 E2 E3 A3 A2` → `D1 C1` | 12 · 1 Salt |
+| 068 | 16 / 16 / 16 | `D4 D5 C5 C4` → `B1 C1 C7 B7 B1` | 24 · 1 Salt, 2 Sulfur |
+| 069 | 15 / 16 / 18 | `A2 D2 D7 A7 A2` → `B1 C1 C4 B4 B1` | 24 · 8 Salt, 1 Two |
+| 070 | 13 / 22 / 22 | `C1 B1 B2 C2` → `D1 E2 D3 C2 D1` | 24 · 5 Salt |
+| 071 | 18 / 26 / 26 | `D1 D2 D3 D4` → `F2` | 26 · 8 Salt |
+| 072 | 17 / 18 / 18 | `A4 B4 C4 D4` → `C2 C3 C4` | 24 · 2 Salt |
+| 073 | 19 / 21 / 23 | `A4 B4 C4 C5 D5 D4` → `B3 C3 C2` | 26 · 2 Salt |
+| 074 | 14 / 16 / 14 | `B7 B6 B5` → `B1 C1 C4 B4 B1` | 24 · 36 Salt, 35 Sulfur, 1 Four |
+| 075 | 13 / 17 / 13 | `F1` → `B3 B2 B1 C1 D1` | 19 · 1 Salt, 8 Sulfur |
+
+| Level | Trump | Use / save, paid moves | Firing cell and turn |
+|---|---|---|---|
+| 054 | Fool | 18 / 11 | H2 on move 2 |
+| 058 | Magician | 21 / 16 | F2 on move 2 |
+| 063 | Fool | 18 / 22 | E1 on move 3 |
+| 066 | Popess | 17 or 18 / 14 | D1 on move 3 or D3 on move 4 |
+| 067 | Popess | 11 / 10 | C4 on move 1 |
+| 069 | Magician | 18 / 23 | B1 on move 6 |
+| 073 | Popess | 26 / 26 | A2 on move 4 |
+| 075 | Popess | 15 / 16 | B6 on move 1 |
+
 ## Earlier replays
 
 The [coordinate replays](../../test/archivist_replays.dart) start from a fresh deal. The four move counts below are the reference clear, alternate opening, recovery, and final-move win. Each loss spends the full limit. The missed stroke in the recovery earns less immediate progress than the alternative shown. Both independent limited-scan cohorts contain 512 attempts. The full-board column counts all 128 search probes, including their deliberately weak play styles.
@@ -74,7 +117,7 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 
 Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose the grains touching Mercury and meet the remaining Salt quota from later supplies.
 
-## Trump reprises
+## Earlier trump reprises
 
 These costs are paid moves to clear when using or saving the offered trump. At 066 the use/save comparison concerns the returning book. The opening also clears in 23 moves when the traveller waits for the column. At 071 the four-Wand seal opening clears in 21.
 

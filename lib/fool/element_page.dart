@@ -278,9 +278,11 @@ void showElementHelp(
                     _ElementDemo(demo, artwork),
                   Text(s.elementDiamondAbsorption),
                 ],
-                if (revealed.contains(HelpMechanic.elementSalt))
-                  Text(s.elementDiamondElements),
               ],
+              if ((topic == HelpMechanic.elementShapes ||
+                      topic == HelpMechanic.elementDiamond) &&
+                  revealed.contains(HelpMechanic.elementSalt))
+                Text(s.elementShapeHits),
               if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
               if (topic == HelpMechanic.elementMagician)
                 Text(s.elementWildcardRule),

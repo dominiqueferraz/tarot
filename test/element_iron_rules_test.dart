@@ -40,6 +40,23 @@ void main() {
     );
   }
 
+  test('an enclosing shape bends Iron and breaks already bent Iron', () {
+    for (final outline in ['A1 E1 E5 A5 A1', 'C1 E3 C5 A3 C1']) {
+      final deal = fixture(['CCCCC', 'CCCCC', 'CCIJC', 'CCCCC', 'CCCCC']);
+      final at = deal.size.parseCell;
+      final path = outline.split(' ').map(at).toList();
+      final move = deal.inspect(path)!;
+      expect(move.firstImpact, containsAll([at('C3'), at('D3')]));
+      expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
+      expect(move.resolutions.single.disappearing, contains(at('D3')));
+      expect(deal.gains(move), 1);
+      expect(deal.play(path), isTrue);
+      expect(deal.board[at('C3')], ElementTile.warpedIron);
+      expect(deal.board[at('D3')].isIron, isFalse);
+      expect(deal.progress[ElementTile.iron], 1);
+    }
+  });
+
   test('Iron stays fixed and blocks shape edges before and after one hit', () {
     final deal = fixture(['CCCCC', 'CCCCC', 'CCICC', 'CCICC', 'CCPCC']);
     final at = deal.size.parseCell;

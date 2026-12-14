@@ -17,6 +17,7 @@ void main() {
   ElementDeal fixture(
     Map<String, String> pieces, {
     int copperEvery = 0,
+    int saltEvery = 0,
     int empressArrival = 0,
     int sulfurEvery = 0,
     int? sulfurStock,
@@ -53,7 +54,7 @@ void main() {
               'lesson': [],
               'goals': goals,
               'maxRank': 6,
-              'saltEvery': 0,
+              'saltEvery': saltEvery,
               'foolArrival': 0,
               'copperEvery': copperEvery,
               'sulfurEvery': sulfurEvery,
@@ -68,6 +69,104 @@ void main() {
   }
 
   List<int> route(String s) => s.split(' ').map(at).toList();
+
+  for (final (name, outline, edge) in [
+    ('square', 'A1 E1 E5 A5 A1', 'C1'),
+    ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
+    ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
+  ]) {
+    test('a $name hits each element on the edge and inside exactly once', () {
+      final path = route(outline);
+      for (final corner in [
+        ElementTile.wand,
+        ElementTile.cup,
+        ElementTile.sword,
+        ElementTile.coin,
+        ElementTile.crystal,
+        ElementTile.kindled,
+        ElementTile.mercury,
+        ElementTile.moltenCopper,
+      ]) {
+        final deal = fixture(
+          {},
+          saltEvery: 7,
+          goals: {'a': 20, 'u': 20, 'm': 20, 'r': 20},
+        );
+        for (final cell in path) {
+          deal.board[cell] = corner;
+        }
+        deal.board[at(edge)] = ElementTile.crystal;
+        deal.board[at('C3')] = ElementTile.semi;
+        deal.board[at('B2')] = ElementTile.sulfur;
+        deal.board[at('B4')] = ElementTile.mercury;
+        deal.board[at('D4')] = ElementTile.copperIngot;
+        deal.board[at('F6')] = corner.base;
+        final move = deal.inspect(path)!;
+        final sweep = name == 'diamond';
+        expect(
+          move.firstImpact,
+          containsAll([at(edge), ...route('C3 B2 B4 D4')]),
+        );
+        expect(move.cells.contains(at('F6')), sweep);
+        expect(move.resolutions.single.disappearing, isNot(contains(at(edge))));
+        expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
+        expect(deal.play(path), isTrue);
+        expect(
+          deal.board.where((t) => t == ElementTile.chipped),
+          hasLength(corner.grain ? 5 : 1),
+        );
+        expect(
+          deal.board.where((t) => t == ElementTile.fractured),
+          hasLength(1),
+        );
+        for (final goal in deal.level.goals.keys) {
+          final corners = corner.base == goal && !corner.grain ? 4 : 0;
+          final extra = sweep && corner.base == goal ? 1 : 0;
+          expect(
+            deal.progress[goal] ?? 0,
+            (goal.grain ? 0 : 1) + corners + extra,
+            reason: '$corner, $goal',
+          );
+        }
+      }
+    });
+  }
+
+  test('an edge grain takes a second hit from the card the square arms', () {
+    final deal = fixture({'B5': 'C2'}, saltEvery: 7, goals: {'a': 10});
+    final grain = at('C5');
+    deal.board[grain] = ElementTile.semi;
+    final path = route('A1 E1 E5 A5 A1');
+    final move = deal.inspect(path)!;
+    final [square, blast] = move.resolutions;
+    expect(square.targets, contains(grain));
+    expect(square.disappearing, isNot(contains(grain)));
+    expect(blast.refillBefore!.board[grain], ElementTile.fractured);
+    expect(blast.disappearing, contains(grain));
+    final refill = blast.refillBefore!;
+    expect(refill.progress[ElementTile.salt], isNull);
+    final collected = blast.disappearing.where((i) => refill.board[i].grain);
+    expect(deal.gains(move), collected.length);
+    expect(deal.play(path), isTrue);
+    expect(deal.progress[ElementTile.salt], collected.length);
+  });
+
+  test('Copper and Mercury outlines require four matching pieces', () {
+    for (final corner in [ElementTile.copperOre, ElementTile.mercury]) {
+      final deal = fixture({});
+      final path = route('A1 E1 E5 A5 A1');
+      for (final cell in path) {
+        deal.board[cell] = corner;
+      }
+      if (corner.isCopper) deal.board[path[1]] = ElementTile.copperIngot;
+      expect(deal.canContinueElementStroke(route('A1 B1 C1 D1 E1 E2')), isTrue);
+      expect(deal.inspect(path)?.kind, ElementMove.rectangle);
+      for (final other in [ElementTile.wild, ElementTile.salt]) {
+        deal.board[path[2]] = other;
+        expect(deal.inspect(path), isNull);
+      }
+    }
+  });
 
   test('element strokes can follow either side of a valid outline', () {
     final deal = fixture({});
