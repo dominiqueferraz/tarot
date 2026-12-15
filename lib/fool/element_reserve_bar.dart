@@ -5,9 +5,7 @@ class _ReserveGaugeButton extends StatelessWidget {
     required this.chance,
     required this.chapter,
     required this.onOpen,
-    required this.height,
   });
-  final double height;
 
   final int chance;
   final ChapterPainting chapter;
@@ -41,10 +39,10 @@ class _ReserveGaugeButton extends StatelessWidget {
               ? Duration.zero
               : const Duration(milliseconds: 300),
           tween: Tween(end: chance / 100),
-          builder: (_, fill, _) => SizedBox(
+          builder: (_, fill, _) => _ReserveGauge(
+            fill,
+            chapter: chapter,
             key: const Key('reserve-gauge-face'),
-            height: height,
-            child: FittedBox(child: _ReserveGauge(fill, chapter)),
           ),
         ),
       ),
@@ -53,39 +51,32 @@ class _ReserveGaugeButton extends StatelessWidget {
 }
 
 class _ReserveGauge extends StatelessWidget {
-  const _ReserveGauge(this.fill, [this.chapter = ChapterPainting.magician]);
+  const _ReserveGauge(
+    this.fill, {
+    this.chapter = ChapterPainting.magician,
+    super.key,
+  });
   final ChapterPainting chapter;
   final double fill;
 
   @override
-  Widget build(BuildContext context) => Container(
-    width: 23,
-    height: 32,
-    clipBehavior: Clip.antiAlias,
-    decoration: BoxDecoration(
-      color: Colors.white,
-      borderRadius: BorderRadius.circular(10),
-      border: Border.all(color: chapter.accent, width: .8),
-    ),
-    padding: const EdgeInsets.all(1),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(9),
-      child: Stack(
-        alignment: Alignment.center,
-        children: [
-          Positioned.fill(
-            child: Align(
-              alignment: Alignment.bottomCenter,
-              child: FractionallySizedBox(
-                widthFactor: 1,
-                heightFactor: fill,
-                child: const ColoredBox(color: Color(0xFFD9A24A)),
-              ),
+  Widget build(BuildContext context) => BoardControlFace(
+    chapter: chapter,
+    child: Stack(
+      alignment: Alignment.center,
+      children: [
+        Positioned.fill(
+          child: Align(
+            alignment: Alignment.bottomCenter,
+            child: FractionallySizedBox(
+              widthFactor: 1,
+              heightFactor: fill,
+              child: const ColoredBox(color: Color(0xFFD9A24A)),
             ),
           ),
-          const Icon(Icons.auto_awesome, color: ink, size: 15),
-        ],
-      ),
+        ),
+        const Icon(Icons.auto_awesome, color: ink, size: 20),
+      ],
     ),
   );
 }

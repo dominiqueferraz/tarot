@@ -761,12 +761,7 @@ class _CampaignPageState extends State<CampaignPage> {
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
                             title,
-                            style: displayType(16).copyWith(
-                              color: chapter?.ink ?? ink,
-                              height: 1.1,
-                              letterSpacing: 0,
-                              fontWeight: FontWeight.w600,
-                            ),
+                            style: headingType(16, color: chapter?.ink ?? ink),
                           ),
                         ),
                       ),

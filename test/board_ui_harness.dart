@@ -370,6 +370,17 @@ final class BoardUiHarness {
     final frame = find.byType(GameplayPainting);
     final world = tester.widget<GameplayPainting>(frame);
     _verifyHeadline(tester, find.byKey(world.headerAnchor), label);
+    final chapter =
+        ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
+        ChapterPainting.fool;
+    final heading = tester.widget<StoryPlaque>(find.byKey(world.headerAnchor));
+    expect(heading.borderColor, chapter.accent, reason: label);
+    expect(heading.titleColor, chapter.ink, reason: label);
+    expect(
+      tester.widget<ChapterMedallion>(find.byType(ChapterMedallion)).chapter,
+      chapter,
+      reason: label,
+    );
     expect(world.scene, puzzle.scene, reason: label);
     final screen = tester.getRect(frame);
     final viewport = tester.getRect(find.byType(Scaffold).last);
@@ -385,7 +396,6 @@ final class BoardUiHarness {
         .shift(-screen.topLeft);
     if (puzzle.elements != null) {
       final level = int.parse(puzzle.id);
-      final chapter = ChapterPainting.forLevel(level)!;
       expect(world.asset, chapter.asset(level), reason: label);
       final bounds = ChapterPainting.frame(
         header,
@@ -500,6 +510,71 @@ final class BoardUiHarness {
     }
   }
 
+  static ({Rect moves, Rect readout, Rect link}) _verifyBoardTop(
+    WidgetTester tester,
+    Rect bounds,
+    String label,
+  ) {
+    final moves = tester.getRect(
+      find.byKey(const Key('board-moves-background')),
+    );
+    final readout = tester.getRect(
+      find.byKey(const Key('board-suits-background')),
+    );
+    final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+    for (final inset in [
+      bounds.left - tray.left,
+      tray.right - bounds.right,
+      tray.bottom - bounds.bottom,
+    ]) {
+      expect(inset, closeTo(BoardStyle.trayInset, .01), reason: label);
+    }
+    for (final key in ['board-suits-background', 'board-moves-background']) {
+      final readout = tester.widget<BoardReadout>(find.byKey(Key(key)));
+      expect(readout.borderColor, isNotNull, reason: label);
+      _verifyWhiteReadout(tester, find.byKey(Key(key)), label);
+    }
+    expect(
+      readout.left,
+      closeTo(tray.left + BoardStyle.trayInset, .01),
+      reason: label,
+    );
+    expect(
+      moves.right,
+      closeTo(tray.right - BoardStyle.trayInset, .01),
+      reason: label,
+    );
+    expect(
+      readout.top - tray.top,
+      closeTo(bounds.top - readout.bottom, .01),
+      reason: label,
+    );
+    expect(moves.top, closeTo(readout.top, .01), reason: label);
+    expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
+    expect(moves.width, closeTo(56, .01), reason: label);
+    expect(moves.height, closeTo(44, .01), reason: label);
+    expect(
+      _readoutStyle(
+        tester,
+        find.byKey(const Key('board-moves')),
+        label,
+      ).fontSize,
+      22,
+      reason: label,
+    );
+    final link = tester.getRect(find.byKey(const Key('board-readout-link')));
+    expect(link.width, closeTo(BoardStyle.statusHeight, .01), reason: label);
+    expect(link.height, closeTo(BoardStyle.statusHeight, .01), reason: label);
+    expect(link.left, closeTo(readout.right, .01), reason: label);
+    expect(link.right, closeTo(moves.left, .01), reason: label);
+    expect(link.center.dy, closeTo(moves.center.dy, .01), reason: label);
+    final rail = tester.getRect(find.byKey(const Key('board-rail')));
+    expect(rail.height, closeTo(BoardStyle.statusHeight, .01), reason: label);
+    expect(rail.left, closeTo(bounds.left, .01), reason: label);
+    expect(rail.right, closeTo(bounds.right, .01), reason: label);
+    return (moves: moves, readout: readout, link: link);
+  }
+
   static void verifyElements(
     WidgetTester tester,
     ElementDeal deal, {
@@ -537,47 +612,14 @@ final class BoardUiHarness {
       final style = _readoutStyle(tester, amount, label);
       expect(style.fontFamily, moveStyle.fontFamily, reason: label);
     }
-    final moves = tester.getRect(
-      find.byKey(const Key('board-moves-background')),
-    );
-    final readout = tester.getRect(
-      find.byKey(const Key('board-suits-background')),
-    );
-    final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
-    for (final inset in [
-      bounds.left - tray.left,
-      tray.right - bounds.right,
-      tray.bottom - bounds.bottom,
-    ]) {
-      expect(inset, closeTo(BoardStyle.trayInset, .01), reason: label);
-    }
-    for (final key in ['board-suits-background', 'board-moves-background']) {
-      final readout = tester.widget<BoardReadout>(find.byKey(Key(key)));
-      expect(readout.borderColor, isNotNull, reason: label);
-      _verifyWhiteReadout(tester, find.byKey(Key(key)), label);
-    }
-    expect(
-      readout.left,
-      closeTo(tray.left + BoardStyle.trayInset, .01),
-      reason: label,
-    );
-    expect(
-      moves.right,
-      closeTo(tray.right - BoardStyle.trayInset, .01),
-      reason: label,
-    );
-    expect(
-      readout.top - tray.top,
-      closeTo(bounds.top - readout.bottom, .01),
-      reason: label,
-    );
-    expect(moves.top, closeTo(readout.top, .01), reason: label);
-    expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
+    final (:moves, :readout, :link) = _verifyBoardTop(tester, bounds, label);
     final gauge = find.byKey(const Key('reserve-gauge'));
     if (gauge.evaluate().isNotEmpty) {
       final gaugeFace = find.byKey(const Key('reserve-gauge-face'));
       _verifyWhiteReadout(tester, gaugeFace, label);
       final face = tester.getRect(gaugeFace);
+      expect(tester.getRect(gauge), rectMoreOrLessEquals(link), reason: label);
+      expect(face.center, offsetMoreOrLessEquals(link.center), reason: label);
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);
@@ -661,9 +703,8 @@ final class BoardUiHarness {
     }
 
     final moves = find.byKey(const Key('board-moves'));
-    final moveBadge = tester.getRect(
-      find.byKey(const Key('board-moves-background')),
-    );
+    final top = _verifyBoardTop(tester, bounds, label);
+    final moveBadge = top.moves;
     final moveText = tester.getRect(moves);
     final moveStyle = _readoutStyle(tester, moves, '$label move count');
     expect(
@@ -671,7 +712,6 @@ final class BoardUiHarness {
       strings.puzzleIndex(deal.movesLeft),
       reason: label,
     );
-    expect(moveStyle.fontSize, 20, reason: label);
     expect(moveStyle.height, closeTo(1.06, .001), reason: label);
     expect(
       moveText.left - moveBadge.left,
@@ -696,9 +736,7 @@ final class BoardUiHarness {
       bounds.top,
     );
     final suitPanel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-    final suitBadge = tester.getRect(
-      find.byKey(const Key('board-suits-background')),
-    );
+    final suitBadge = top.readout;
     _inside(suitPanel, suitBadge, 'suit panel');
     _inside(suitBadge, rail, 'suit rail');
     expect(
@@ -706,7 +744,6 @@ final class BoardUiHarness {
       closeTo(suitBadge.right - suitPanel.right, .01),
       reason: label,
     );
-    expect(suitBadge.height, closeTo(BoardReadout.height, .01), reason: label);
     expect(suitBadge.right, lessThan(moveBadge.left), reason: label);
     _inside(moveBadge, rail, 'move badge');
     _inside(moveText, moveBadge, 'move text');
@@ -754,7 +791,18 @@ final class BoardUiHarness {
         greaterThanOrEqualTo(suitPanel.right),
         reason: label,
       );
-      expect(deckBounds.right, lessThan(moveBadge.left), reason: label);
+      expect(
+        deckBounds,
+        rectMoreOrLessEquals(top.link, epsilon: .01),
+        reason: label,
+      );
+      final face = find.byKey(const Key('power-deck-face'));
+      _verifyWhiteReadout(tester, face, label);
+      expect(
+        tester.getRect(face).height,
+        closeTo(moveBadge.height, .01),
+        reason: label,
+      );
     } else {
       expect(deck, findsNothing, reason: label);
     }

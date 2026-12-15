@@ -96,12 +96,7 @@ class PaperDialog extends StatelessWidget {
                 children: [heading, extra],
               ),
         content: DefaultTextStyle.merge(
-          style: labelType.copyWith(
-            color: chapter.ink,
-            fontSize: 15,
-            height: 1.32,
-            letterSpacing: .15,
-          ),
+          style: bodyType.copyWith(color: chapter.ink),
           child: content,
         ),
         actions: actions,
@@ -301,7 +296,7 @@ class DialogAction extends StatelessWidget {
         ),
         minimumSize: const Size(0, 48),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        textStyle: boardValueType(16),
+        textStyle: buttonType(context, 16),
         elevation: 0,
       ),
       child: Text(label, textAlign: TextAlign.center),

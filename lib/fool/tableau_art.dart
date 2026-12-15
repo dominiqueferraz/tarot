@@ -812,12 +812,10 @@ class SuitPainter extends CustomPainter {
       artwork != oldDelegate.artwork || !setEquals(suits, oldDelegate.suits);
 }
 
-Rect _suitSilhouette(Suit suit) => switch (suit) {
-  Suit.wand => const Rect.fromLTRB(-20.41, -22.53, 21.29, 23.59),
-  Suit.cup => const Rect.fromLTRB(-17.73, -22.45, 17.91, 24.09),
-  Suit.sword => const Rect.fromLTRB(-21.59, -22.97, 20.85, 23.34),
-  Suit.coin => const Rect.fromLTRB(-20.11, -20.19, 19.95, 20.36),
-};
+Rect _suitSilhouette(Suit suit) {
+  final art = _suitArt(suit);
+  return (-art.pivot & art.rasterSize).deflate(.55);
+}
 
 class ScoringSuitPainter extends CustomPainter {
   const ScoringSuitPainter(this.artwork, this.suit);

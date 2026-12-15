@@ -150,7 +150,7 @@ class _EditionChoice extends StatelessWidget {
                   height: MediaQuery.textScalerOf(context).scale(19),
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: Text(label, maxLines: 1, style: boardValueType(16)),
+                    child: Text(label, maxLines: 1, style: controlType(16)),
                   ),
                 ),
                 SizedBox.square(

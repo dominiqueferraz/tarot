@@ -9,7 +9,6 @@ import '../visuals.dart';
 import 'chapter_painting.dart';
 import 'painted_puzzle_scene.dart';
 import 'puzzle_definition.dart';
-import 'puzzle_help.dart';
 
 Key gameplaySceneKey(PuzzleScene scene) => ValueKey(switch (scene) {
   PuzzleScene.ridge => 'fool-ridge',
@@ -33,11 +32,12 @@ class IllustratedBoardLayout extends StatefulWidget {
     required this.objective,
     required this.onBack,
     required this.onHelp,
-    required this.rail,
+    required this.goals,
+    required this.remaining,
+    this.control,
     required this.board,
     this.fitSubject = false,
     this.headerStatus = const SizedBox.shrink(),
-    this.statusHeight = BoardStyle.compactStatusHeight,
     this.minimumRailWidth = 0,
     this.feedback = GameplayPainting.noFeedback,
     this.animation,
@@ -52,9 +52,12 @@ class IllustratedBoardLayout extends StatefulWidget {
   final int phase;
   final String title, objective;
   final VoidCallback onBack, onHelp;
-  final Widget headerStatus, rail;
+  final Widget headerStatus;
+  final Widget Function(double width) goals;
+  final int remaining;
+  final Widget? control;
   final bool fitSubject;
-  final double statusHeight, minimumRailWidth;
+  final double minimumRailWidth;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
@@ -71,10 +74,11 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
-    final trailingBleed = StoryEdgeControl.insetOf(context, leading: false);
     final screen = MediaQuery.sizeOf(context);
-    final composition = GameplayComposition.forScene(widget.puzzle.scene);
+    final archive = widget.puzzle.elements == null;
+    final chapter = archive
+        ? ChapterPainting.fool
+        : ChapterPainting.forLevel(widget.phase) ?? ChapterPainting.fool;
     return Scaffold(
       body: GameplayPainting(
         scene: widget.puzzle.scene,
@@ -88,177 +92,101 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         animation: widget.animation,
         child: SafeArea(
           minimum: IllustratedBoardLayout.safeInsets,
-          child: LayoutBuilder(
-            builder: (context, viewport) {
-              final chapter = widget.puzzle.elements == null
-                  ? null
-                  : ChapterPainting.forLevel(widget.phase);
-              if (chapter != null) {
-                return Column(
-                  children: [
-                    _chapterHeader(strings, chapter),
-                    Expanded(
-                      child: LayoutBuilder(
-                        builder: (context, box) =>
-                            _chapterTableau(chapter, box, screen.width),
-                      ),
+          child: Column(
+            children: [
+              ChapterTheme(
+                chapter: chapter,
+                child: _chapterHeader(strings, chapter),
+              ),
+              if (archive)
+                Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      minHeight: BoardStyle.headingStatusHeight,
+                      maxWidth: BoardStyle.headerWidth - 24,
                     ),
-                  ],
-                );
-              }
-              const diameter = 60.0;
-              const plaqueTop = diameter - 9;
-              final compactTitle = viewport.maxWidth < 330;
-              final insetFromHeaderWidth = math.max(
-                0.0,
-                (viewport.maxWidth - BoardStyle.headerWidth) / 2,
-              );
-              final heading = Stack(
-                alignment: Alignment.topCenter,
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: plaqueTop),
-                    child: SizedBox(
-                      width: double.infinity,
-                      child: StoryPlaque(
-                        key: _headerAnchor,
-                        title: widget.title,
-                        subtitle: widget.objective,
-                        singleLine: true,
-                        titleSize: compactTitle ? 19 : 25,
-                        horizontalPadding: compactTitle ? 9 : 15,
-                        subtitleStyle: compactTitle
-                            ? labelType.copyWith(
-                                color: const Color(0xFF6A4930),
-                                fontSize: 13,
-                              )
-                            : null,
-                      ),
-                    ),
+                    child: widget.headerStatus,
                   ),
-                  StagePin(
-                    number: strings.puzzleIndex(widget.phase),
-                    label: strings.puzzleNumber(widget.phase),
-                    current: true,
-                    diameter: diameter,
-                    key: const Key('puzzle-phase-number'),
+                ),
+              Expanded(
+                child: Padding(
+                  padding: archive
+                      ? const EdgeInsets.only(top: 3, bottom: 7)
+                      : EdgeInsets.zero,
+                  child: LayoutBuilder(
+                    builder: (context, box) => archive
+                        ? _archiveTableau(box, screen)
+                        : _chapterTableau(chapter, box, screen.width),
                   ),
-                ],
-              );
-              return Column(
-                children: [
-                  _navigation(
-                    strings,
-                    heading: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: compactTitle ? 6 : BoardStyle.spacing,
-                      ),
-                      child: heading,
-                    ),
-                    plaqueTop: plaqueTop,
-                    controlsBesidePin:
-                        viewport.maxWidth < 460 &&
-                        widget.puzzle.elements != null,
-                    leadingBleed: leadingBleed + insetFromHeaderWidth,
-                    trailingBleed: trailingBleed + insetFromHeaderWidth,
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 3, bottom: 7),
-                      child: LayoutBuilder(
-                        builder: (context, box) {
-                          const inset = BoardStyle.trayInset;
-                          final maxBoardWidth = box.maxWidth - 2 * inset;
-                          final vertical = math.max(
-                            2.0,
-                            box.maxHeight -
-                                widget.statusHeight -
-                                BoardStyle.sceneGap -
-                                2 * inset,
-                          );
-                          final portraitGap = composition.portraitGapFor(
-                            screen.width,
-                            widget.puzzle.targets.values.map(
-                              (target) => target.label,
-                            ),
-                          );
-                          const targetPitch =
-                              BoardStyle.portraitTargetCellPitch;
-                          final canFitTargetPitch =
-                              maxBoardWidth >=
-                              widget.puzzle.size.columns * targetPitch;
-                          const sceneChromeHeight =
-                              BoardStyle.headingStatusHeight +
-                              BoardStyle.sceneGap;
-                          final minimumPitch = screen.width >= 580
-                              ? 36.0
-                              : 22.0;
-                          final subjectGap = composition.portraitGapFor(
-                            screen.width,
-                            const [],
-                          );
-                          final sceneLimit = widget.puzzle.elements == null
-                              ? vertical * .56
-                              : (vertical -
-                                        widget.puzzle.size.rows * minimumPitch)
-                                    .clamp(vertical * .20, vertical * .56);
-                          final minimumSceneReserve =
-                              (subjectGap - sceneChromeHeight).clamp(
-                                vertical * .20,
-                                sceneLimit,
-                              );
-                          final maximumSceneReserve =
-                              (canFitTargetPitch
-                                      ? vertical -
-                                            widget.puzzle.size.rows *
-                                                targetPitch
-                                      : vertical)
-                                  .clamp(minimumSceneReserve, sceneLimit);
-                          final sceneReserve = (portraitGap - sceneChromeHeight)
-                              .clamp(minimumSceneReserve, maximumSceneReserve);
-                          final boardWidth = math.max(
-                            1.0,
-                            math.min(
-                              maxBoardWidth,
-                              (vertical - sceneReserve) *
-                                  widget.puzzle.size.aspectRatio,
-                            ),
-                          );
-                          final boardHeight =
-                              boardWidth / widget.puzzle.size.aspectRatio;
-                          final sceneHeight = vertical - boardHeight;
-                          final resultOnBoard =
-                              boardHeight >= BoardStyle.resultMinHeight &&
-                              boardWidth >= BoardStyle.resultMinWidth;
-                          final board = _tableau(
-                            math.max(1.0, sceneHeight),
-                            boardWidth,
-                            showResult: widget.result != null && resultOnBoard,
-                          );
-                          final content = Align(
-                            alignment: Alignment.topCenter,
-                            child: board,
-                          );
-                          return widget.result != null && !resultOnBoard
-                              ? Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    content,
-                                    BlockSemantics(child: widget.result!()),
-                                  ],
-                                )
-                              : content;
-                        },
-                      ),
-                    ),
-                  ),
-                ],
-              );
-            },
+                ),
+              ),
+            ],
           ),
         ),
       ),
     );
+  }
+
+  Widget _archiveTableau(BoxConstraints box, Size screen) {
+    final composition = GameplayComposition.forScene(widget.puzzle.scene);
+    const inset = BoardStyle.trayInset;
+    final maxBoardWidth = box.maxWidth - 2 * inset;
+    final vertical = math.max(
+      2.0,
+      box.maxHeight - BoardStyle.statusHeight - BoardStyle.sceneGap - 2 * inset,
+    );
+    final portraitGap = composition.portraitGapFor(
+      screen.width,
+      widget.puzzle.targets.values.map((target) => target.label),
+    );
+    const targetPitch = BoardStyle.portraitTargetCellPitch;
+    final canFitTargetPitch =
+        maxBoardWidth >= widget.puzzle.size.columns * targetPitch;
+    const sceneChromeHeight =
+        BoardStyle.headingStatusHeight + BoardStyle.sceneGap;
+    final subjectGap = composition.portraitGapFor(screen.width, const []);
+    final sceneLimit = vertical * .56;
+    final minimumSceneReserve = (subjectGap - sceneChromeHeight).clamp(
+      vertical * .20,
+      sceneLimit,
+    );
+    final maximumSceneReserve =
+        (canFitTargetPitch
+                ? vertical - widget.puzzle.size.rows * targetPitch
+                : vertical)
+            .clamp(minimumSceneReserve, sceneLimit);
+    final sceneReserve = (portraitGap - sceneChromeHeight).clamp(
+      minimumSceneReserve,
+      maximumSceneReserve,
+    );
+    final boardWidth = math.max(
+      1.0,
+      math.min(
+        maxBoardWidth,
+        (vertical - sceneReserve) * widget.puzzle.size.aspectRatio,
+      ),
+    );
+    final boardHeight = boardWidth / widget.puzzle.size.aspectRatio;
+    final sceneHeight = vertical - boardHeight;
+    final resultOnBoard =
+        boardHeight >= BoardStyle.resultMinHeight &&
+        boardWidth >= BoardStyle.resultMinWidth;
+    final board = _tableau(
+      math.max(1.0, sceneHeight),
+      boardWidth,
+      showResult: widget.result != null && resultOnBoard,
+    );
+    final content = Align(alignment: Alignment.topCenter, child: board);
+    return widget.result != null && !resultOnBoard
+        ? Stack(
+            fit: StackFit.expand,
+            children: [
+              content,
+              BlockSemantics(child: widget.result!()),
+            ],
+          )
+        : content;
   }
 
   Widget _chapterHeader(AppLocalizations strings, ChapterPainting chapter) {
@@ -329,6 +257,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                 titleColor: chapter.ink,
                 borderColor: chapter.accent,
                 horizontalPadding: 6,
+                topPadding: compact ? 10 : 13,
                 subtitleStyle: labelType.copyWith(
                   color: chapter.ink.withValues(alpha: .92),
                   fontSize: 14,
@@ -350,11 +279,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                       fit: BoxFit.scaleDown,
                       child: Text(
                         strings.puzzleIndex(widget.phase),
-                        style: displayType(33).copyWith(
-                          height: 1.1,
-                          color: const Color(0xFFFFFFFF),
-                          fontWeight: FontWeight.w700,
-                        ),
+                        style: displayType(
+                          33,
+                        ).copyWith(height: 1.1, color: const Color(0xFFFFFFFF)),
                       ),
                     ),
                   ),
@@ -375,7 +302,10 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     const inset = BoardStyle.trayInset;
     final grid = widget.puzzle.size;
     final available =
-        box.maxHeight - widget.statusHeight - 2 * inset - BoardStyle.sceneGap;
+        box.maxHeight -
+        BoardStyle.statusHeight -
+        2 * inset -
+        BoardStyle.sceneGap;
     final minPitch = screenWidth >= 580 ? 36.0 : 22.0;
     final preferred = math.min(
       screenWidth / ChapterPainting.aspectRatio,
@@ -394,12 +324,26 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       box.maxWidth - 2 * inset,
       (available - reserve) * grid.aspectRatio,
     );
-    final gap = available - boardWidth / grid.aspectRatio;
+    return _tableau(
+      available - boardWidth / grid.aspectRatio,
+      boardWidth,
+      chapter: chapter,
+      showResult: false,
+    );
+  }
+
+  Widget _tableau(
+    double sceneHeight,
+    double boardWidth, {
+    ChapterPainting chapter = ChapterPainting.fool,
+    required bool showResult,
+  }) {
+    const inset = BoardStyle.trayInset;
     return Column(
       children: [
         SizedBox(
           key: gameplaySceneKey(widget.puzzle.scene),
-          height: gap,
+          height: sceneHeight,
           width: boardWidth,
           child: SizedBox.expand(key: _artAnchor),
         ),
@@ -415,16 +359,36 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             ),
             child: Padding(
               key: _trayAnchor,
-              padding: const EdgeInsets.fromLTRB(inset, 0, inset, inset),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: inset / 2),
-                    child: widget.rail,
+              padding: const EdgeInsets.all(BoardStyle.trayInkInset),
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(12.5),
+                  border: Border.all(
+                    color: chapter.accent.withValues(alpha: .45),
+                    width: .7,
                   ),
-                  widget.board(boardWidth, false),
-                ],
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    inset - BoardStyle.trayInkInset,
+                    inset / 2 - BoardStyle.trayInkInset,
+                    inset - BoardStyle.trayInkInset,
+                    inset - BoardStyle.trayInkInset,
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      _BoardRail(
+                        chapter: chapter,
+                        goals: widget.goals,
+                        remaining: widget.remaining,
+                        control: widget.control,
+                      ),
+                      const SizedBox(height: inset / 2),
+                      widget.board(boardWidth, showResult),
+                    ],
+                  ),
+                ),
               ),
             ),
           ),
@@ -432,125 +396,79 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       ],
     );
   }
+}
 
-  Widget _navigation(
-    AppLocalizations strings, {
-    required Widget heading,
-    required double plaqueTop,
-    required bool controlsBesidePin,
-    required double leadingBleed,
-    required double trailingBleed,
-  }) {
-    final status = ConstrainedBox(
-      constraints: const BoxConstraints(
-        minHeight: BoardStyle.headingStatusHeight,
-      ),
-      child: widget.headerStatus,
-    );
-    final back = StoryEdgeControl(
-      paperPanel: true,
-      leading: true,
-      bleed: leadingBleed,
-      child: IconButton(
-        tooltip: strings.returnToPath,
-        onPressed: widget.onBack,
-        style: IconButton.styleFrom(
-          fixedSize: const Size.square(BoardStyle.controlSize),
-          padding: EdgeInsets.zero,
-          foregroundColor: ink,
-        ),
-        icon: const Icon(Icons.route_outlined, size: 30),
-      ),
-    );
-    final help = StoryEdgeControl(
-      paperPanel: true,
-      leading: false,
-      bleed: trailingBleed,
-      child: PuzzleHelpButton(onPressed: widget.onHelp),
-    );
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
-        child: Column(
-          children: [
-            if (controlsBesidePin)
-              Stack(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(
-                      top: BoardStyle.controlSize + 12 - plaqueTop,
-                    ),
-                    child: heading,
-                  ),
-                  Align(alignment: AlignmentDirectional.topStart, child: back),
-                  Align(alignment: AlignmentDirectional.topEnd, child: help),
-                ],
-              )
-            else
-              Row(
-                children: [
-                  Padding(
-                    padding: EdgeInsets.only(top: plaqueTop),
-                    child: back,
-                  ),
-                  Expanded(child: heading),
-                  Padding(
-                    padding: EdgeInsets.only(top: plaqueTop),
-                    child: help,
-                  ),
-                ],
-              ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              child: status,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
+class _BoardRail extends StatelessWidget {
+  const _BoardRail({
+    required this.chapter,
+    required this.goals,
+    required this.remaining,
+    required this.control,
+  });
 
-  Widget _tableau(
-    double sceneHeight,
-    double boardWidth, {
-    required bool showResult,
-  }) {
+  final ChapterPainting chapter;
+  final Widget Function(double width) goals;
+  final int remaining;
+  final Widget? control;
+
+  @override
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final urgent = remaining < 5;
     return SizedBox(
-      width:
-          math.max(boardWidth, widget.minimumRailWidth) +
-          2 * BoardStyle.trayInset,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
+      key: const Key('board-rail'),
+      height: BoardStyle.statusHeight,
+      child: Row(
         children: [
-          SizedBox(
-            key: gameplaySceneKey(widget.puzzle.scene),
-            width: boardWidth,
-            height: sceneHeight,
-            child: SizedBox.expand(key: _artAnchor),
-          ),
-          const SizedBox(height: BoardStyle.sceneGap),
-          StoryPaper(
-            key: const Key('puzzle-board-tray'),
-            child: Padding(
-              key: _trayAnchor,
-              padding: const EdgeInsets.fromLTRB(
-                BoardStyle.trayInset,
-                BoardStyle.trayInkInset,
-                BoardStyle.trayInset,
-                BoardStyle.trayInset,
+          Expanded(
+            child: BoardReadout(
+              key: const Key('board-suits-background'),
+              borderColor: chapter.accent,
+              readoutHeight: BoardStyle.readoutHeight,
+              padding: const EdgeInsets.symmetric(
+                horizontal: BoardStyle.goalInset,
+                vertical: 4,
               ),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      vertical:
-                          (BoardStyle.trayInset - BoardStyle.trayInkInset) / 2,
+              child: LayoutBuilder(
+                builder: (context, constraints) => FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: goals(constraints.maxWidth),
+                ),
+              ),
+            ),
+          ),
+          CustomPaint(
+            key: const Key('board-readout-link'),
+            painter: _ReadoutLink(chapter.accent),
+            child: SizedBox.square(
+              dimension: BoardStyle.statusHeight,
+              child: control,
+            ),
+          ),
+          SizedBox(
+            width: BoardStyle.moveWidth,
+            child: Semantics(
+              label: strings.movesRemaining(remaining),
+              excludeSemantics: true,
+              child: BoardReadout(
+                key: const Key('board-moves-background'),
+                urgent: urgent,
+                borderColor: chapter.accent,
+                readoutHeight: BoardStyle.readoutHeight,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    strings.puzzleIndex(remaining),
+                    style: boardValueType(
+                      22,
+                      color: urgent ? rust : chapter.ink,
                     ),
-                    child: widget.rail,
+                    key: const Key('board-moves'),
+                    maxLines: 1,
+                    softWrap: false,
                   ),
-                  widget.board(boardWidth, showResult),
-                ],
+                ),
               ),
             ),
           ),
@@ -560,44 +478,36 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   }
 }
 
-class BoardMovesCounter extends StatelessWidget {
-  const BoardMovesCounter({
-    required this.remaining,
-    this.chapter,
-    this.readoutHeight = BoardReadout.height,
-    super.key,
-  });
-  final double readoutHeight;
-  final int remaining;
-  final ChapterPainting? chapter;
+class _ReadoutLink extends CustomPainter {
+  const _ReadoutLink(this.color);
+
+  final Color color;
+
   @override
-  Widget build(BuildContext context) {
-    final urgent = remaining < 5;
-    final strings = AppLocalizations.of(context)!;
-    final color = urgent ? rust : chapter?.ink ?? const Color(0xFF51311F);
-    return Semantics(
-      label: strings.movesRemaining(remaining),
-      excludeSemantics: true,
-      child: BoardReadout(
-        key: const Key('board-moves-background'),
-        urgent: urgent,
-        borderColor: chapter?.accent,
-        readoutHeight: readoutHeight,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: Text(
-            strings.puzzleIndex(remaining),
-            style: boardValueType(
-              20 * readoutHeight / BoardReadout.height,
-              color: color,
-            ),
-            key: const Key('board-moves'),
-            maxLines: 1,
-            softWrap: false,
-          ),
-        ),
-      ),
+  void paint(Canvas canvas, Size size) {
+    final pen = Paint()
+      ..color = color.withValues(alpha: .8)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = .8;
+    final paper = Paint()..color = Colors.white;
+    canvas.drawLine(
+      size.centerLeft(Offset.zero),
+      size.centerRight(Offset.zero),
+      pen,
     );
+    final inset = (size.width - BoardControlFace.width) / 4;
+    for (final x in [inset, size.width - inset]) {
+      final diamond = Path()
+        ..moveTo(x, size.height / 2 - 3.25)
+        ..relativeLineTo(2.5, 3.25)
+        ..relativeLineTo(-2.5, 3.25)
+        ..relativeLineTo(-2.5, -3.25)
+        ..close();
+      canvas.drawPath(diamond, paper);
+      canvas.drawPath(diamond, pen);
+    }
   }
+
+  @override
+  bool shouldRepaint(_ReadoutLink oldDelegate) => color != oldDelegate.color;
 }

@@ -388,10 +388,11 @@ class ElementGoals extends StatelessWidget {
     this.artwork, {
     this.progress,
     this.compact = false,
-    this.twoRows = false,
+    this.availableWidth,
     super.key,
   });
-  final bool compact, twoRows;
+  final bool compact;
+  final double? availableWidth;
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Map<ElementTile, int>? progress;
@@ -399,8 +400,13 @@ class ElementGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final goals = puzzle.elements!.goals.entries;
+    final width = availableWidth;
+    final doubleDigits = goals.where((goal) => goal.value >= 10).length;
+    final minimumRowWidth = goals.length * 33 + doubleDigits * 14;
+    final twoRows =
+        width != null && goals.length > 1 && width < minimumRowWidth;
     final narrow =
-        twoRows ||
+        width != null ||
         compact && goals.length >= 5 && MediaQuery.sizeOf(context).width < 360;
     final counters = goals.map((goal) {
       final remaining = (goal.value - (progress?[goal.key] ?? 0)).clamp(
@@ -418,11 +424,18 @@ class ElementGoals extends StatelessWidget {
           children: [
             SizedBox.square(
               dimension: narrow
-                  ? 20
+                  ? BoardStyle.goalIconSize
                   : compact
                   ? 24
                   : 30,
-              child: ElementGlyph(goal.key, artwork),
+              child: width != null && goal.key.pip
+                  ? CustomPaint(
+                      painter: ScoringSuitPainter(
+                        artwork,
+                        Suit.read(goal.key.symbol),
+                      ),
+                    )
+                  : ElementGlyph(goal.key, artwork),
             ),
             SizedBox(width: narrow ? 2 : 3),
             Text(
@@ -450,14 +463,14 @@ class ElementGoals extends StatelessWidget {
             counters.sublist(0, split),
             counters.sublist(split),
           ])
-            Row(mainAxisSize: MainAxisSize.min, spacing: 7, children: row),
+            Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: row),
         ],
       );
     }
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: narrow
-          ? 3
+          ? 4
           : compact
           ? 7
           : 16,
@@ -1224,22 +1237,8 @@ class _ElementPageState extends State<ElementPage>
     final puzzle = widget.puzzle;
     final chapter =
         ChapterPainting.forLevel(int.parse(puzzle.id)) ?? ChapterPainting.fool;
-    const goalPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
-    const minimumGoalWidth = 48.0;
-    const movesWidth = 64.0;
-    final goalCount = deal.level.goals.length;
-    final goalColumns = hasReserve ? (goalCount + 1) ~/ 2 : goalCount;
-    final countersWidth =
-        goalColumns * minimumGoalWidth +
-        goalPadding.horizontal +
-        movesWidth +
-        (hasReserve ? BoardStyle.statusHeight : BoardStyle.spacing);
-    final readoutHeight = hasReserve
-        ? BoardStyle.statusHeight - 4
-        : BoardReadout.height;
-    final railHeight = hasReserve
-        ? BoardStyle.statusHeight
-        : BoardStyle.compactStatusHeight;
+    final goalColumns = (deal.level.goals.length + 1) ~/ 2;
+    final countersWidth = BoardStyle.railFixedWidth + goalColumns * 48;
     return PopScope(
       canPop: allowPop,
       onPopInvokedWithResult: (popped, _) {
@@ -1280,72 +1279,26 @@ class _ElementPageState extends State<ElementPage>
                   widget.catalog,
                 ),
                 fitSubject: hasReserve,
-                statusHeight: railHeight,
                 minimumRailWidth: countersWidth,
-                rail: SizedBox(
-                  height: railHeight,
-                  child: LayoutBuilder(
-                    builder: (context, constraints) {
-                      final twoRows =
-                          hasReserve &&
-                          constraints.maxWidth <
-                              deal.level.goals.length * minimumGoalWidth +
-                                  goalPadding.horizontal +
-                                  BoardStyle.statusHeight +
-                                  movesWidth;
-                      return Row(
-                        children: [
-                          Expanded(
-                            child: Align(
-                              alignment: Alignment.centerLeft,
-                              child: BoardReadout(
-                                key: const Key('board-suits-background'),
-                                borderColor: chapter.accent,
-                                readoutHeight: readoutHeight,
-                                padding: goalPadding,
-                                child: SizedBox(
-                                  height: readoutHeight - goalPadding.vertical,
-                                  child: FittedBox(
-                                    child: ElementGoals(
-                                      puzzle,
-                                      widget.artwork,
-                                      compact: true,
-                                      twoRows: twoRows,
-                                      progress:
-                                          currentRefill?.progress ??
-                                          deal.progress,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                          if (hasReserve)
-                            _ReserveGaugeButton(
-                              chapter: chapter,
-                              height: readoutHeight,
-                              chance: _rolledChance ?? widget.reserve!.chance,
-                              onOpen: (anchor) {
-                                if (pointer == null && path.isEmpty) {
-                                  _openWheel(anchor);
-                                }
-                              },
-                            )
-                          else
-                            const SizedBox(width: BoardStyle.spacing),
-                          SizedBox(
-                            width: hasReserve ? movesWidth : null,
-                            child: BoardMovesCounter(
-                              chapter: chapter,
-                              remaining: deal.remaining,
-                              readoutHeight: readoutHeight,
-                            ),
-                          ),
-                        ],
-                      );
-                    },
-                  ),
+                remaining: deal.remaining,
+                goals: (width) => ElementGoals(
+                  puzzle,
+                  widget.artwork,
+                  compact: true,
+                  availableWidth: width,
+                  progress: currentRefill?.progress ?? deal.progress,
                 ),
+                control: hasReserve
+                    ? _ReserveGaugeButton(
+                        chapter: chapter,
+                        chance: _rolledChance ?? widget.reserve!.chance,
+                        onOpen: (anchor) {
+                          if (pointer == null && path.isEmpty) {
+                            _openWheel(anchor);
+                          }
+                        },
+                      )
+                    : null,
                 board: (width, _) {
                   final pitch = width / deal.size.columns;
                   return Stack(
@@ -2466,14 +2419,18 @@ class ElementGlyph extends StatelessWidget {
         excludeFromSemantics: true,
       );
     }
+    final chapter = ChapterTheme.of(context);
     return Center(
       child: AspectRatio(
         aspectRatio: .73,
         child: DecoratedBox(
           decoration: BoxDecoration(
-            color: paper,
+            color: Color.lerp(Colors.white, chapter.tint, .42),
             borderRadius: BorderRadius.circular(3),
-            border: Border.all(color: rule, width: 1.5),
+            border: Border.all(
+              color: Color.lerp(chapter.accent, rule, .55)!,
+              width: 1.35,
+            ),
           ),
           child: tile.cardSuit != null
               ? Padding(
@@ -2493,7 +2450,10 @@ class ElementGlyph extends StatelessWidget {
                     vertical: 2,
                   ),
                   child: FittedBox(
-                    child: Text(tile.symbol, style: boardValueType(28)),
+                    child: Text(
+                      tile.symbol,
+                      style: boardValueType(28, color: chapter.ink),
+                    ),
                   ),
                 )
               : null,

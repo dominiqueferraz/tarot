@@ -502,6 +502,50 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   }
 
+  testWidgets('display headings and UI text keep their faces across screens', (
+    tester,
+  ) async {
+    TextStyle styleOf(String text) {
+      final label = find.text(text);
+      return DefaultTextStyle.of(tester.element(label)).style
+          .merge(tester.widget<Text>(label).style);
+    }
+
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: launchCatalogs['element']!,
+        artwork: artwork,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.scenic,
+      ),
+    );
+    await tester.pumpAndSettle();
+    final title = styleOf(english.appTitle);
+    final control = styleOf(english.play);
+    expect(title.fontFamily, 'Baskerville');
+    expect(title.fontWeight, FontWeight.w700);
+    expect(control.fontFamily, isNotNull);
+    expect(control.fontFamily, isNot(title.fontFamily));
+    await tester.tap(find.byTooltip(english.settings));
+    await tester.pumpAndSettle();
+    expect(styleOf(english.settings).fontFamily, title.fontFamily);
+    expect(styleOf(english.slowMode).fontFamily, control.fontFamily);
+    await tester.tap(find.text(english.settingsDisplay));
+    await tester.pumpAndSettle();
+    expect(styleOf(english.language).fontFamily, title.fontFamily);
+    expect(styleOf(english.deckType).fontFamily, title.fontFamily);
+    expect(styleOf(english.cardTheme).fontFamily, control.fontFamily);
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
+    await openPhase(tester, '001');
+    expect(styleOf(english.foolsStepTitle).fontFamily, title.fontFamily);
+    final moves = find.byKey(const Key('board-moves'));
+    final counter = DefaultTextStyle.of(tester.element(moves)).style
+        .merge(tester.widget<Text>(moves).style);
+    expect(counter.fontFamily, control.fontFamily);
+    expect(counter.fontFeatures, contains(const FontFeature.tabularFigures()));
+  }, variant: TargetPlatformVariant.mobile());
+
   testWidgets(
     'chooses Minimal before Home and switches to Scenic in Settings',
     (tester) async {
@@ -825,15 +869,10 @@ void main() {
           final plaque = tester.getRect(
             find.widgetWithText(StoryPlaque, words.title),
           );
-          final panels = find.byKey(const Key('header-edge-fill'));
-          expect(
-            plaque.left - tester.getRect(panels.first).right,
-            greaterThanOrEqualTo(6),
-          );
-          expect(
-            tester.getRect(panels.last).left - plaque.right,
-            greaterThanOrEqualTo(6),
-          );
+          final back = tester.getRect(find.byTooltip(english.returnToPath));
+          final help = tester.getRect(find.byTooltip(english.howToPlay));
+          expect(back.right, closeTo(plaque.left, .01));
+          expect(help.left, closeTo(plaque.right, .01));
           final visibleTop = tester
               .getBottomLeft(find.text(words.objective))
               .dy;
@@ -925,6 +964,74 @@ void main() {
       expect(short.bottom, lessThan(690 - 34));
     },
   );
+
+  testWidgets('only the gauge face changes on a Market Day replay', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const surface = Key('market-replay');
+    const density = 2.0;
+    Future<({ByteData rgba, int width, int height})> board(
+      String unlocked,
+    ) async {
+      await tester.pumpWidget(
+        RepaintBoundary(
+          key: surface,
+          child: TarotSquaredApp(
+            key: ValueKey(unlocked),
+            catalog: launchCatalogs['element']!,
+            artwork: artwork,
+            initialLanguage: 'en',
+            initialCardEdition: CardEdition.scenic,
+            unlockedPuzzle: unlocked,
+          ),
+        ),
+      );
+      await openPhase(tester, '010');
+      final scene = find.byType(GameplayPainting);
+      await tester.runAsync(
+        () => precacheImage(
+          AssetImage(tester.widget<GameplayPainting>(scene).asset),
+          tester.element(scene),
+        ),
+      );
+      await tester.pumpAndSettle();
+      return capture(tester, find.byKey(surface), density: density);
+    }
+
+    final first = await board('010');
+    expect(find.byKey(const Key('reserve-gauge')), findsNothing);
+    final tray = find.byKey(const Key('puzzle-board-tray'));
+    final bounds = tester.getRect(tray);
+    final gridTop = tester
+        .getTopLeft(find.byKey(const Key('element-board')))
+        .dy;
+    final replay = await board('042');
+    expect(tester.getRect(tray), bounds);
+    final gauge = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
+    var changed = 0;
+    for (var y = (bounds.top * density).ceil(); y < gridTop * density; y++) {
+      for (
+        var x = (bounds.left * density).ceil();
+        x < bounds.right * density;
+        x++
+      ) {
+        final offset = (y * first.width + x) * 4;
+        if (first.rgba.getUint32(offset) == replay.rgba.getUint32(offset)) {
+          continue;
+        }
+        changed++;
+        expect(
+          gauge.inflate(.5).contains(Offset(x / density, y / density)),
+          isTrue,
+          reason: 'Board detail changed at ($x, $y)',
+        );
+      }
+    }
+    expect(changed, greaterThan(0));
+  });
 
   testWidgets('portrait terrain surrounds the board in both editions', (
     tester,
@@ -1569,13 +1676,13 @@ void main() {
       tester.getCenter(find.byTooltip(english.howToPlay)).dy,
       closeTo(plaque.center.dy, .01),
     );
-    expect(edgePanels, findsNWidgets(2));
-    final leadingPanel = tester.getRect(edgePanels.first);
-    final trailingPanel = tester.getRect(edgePanels.last);
-    expect(leadingPanel.left, closeTo(0, .01));
-    expect(trailingPanel.right, closeTo(360, .01));
-    expect(plaque.left - leadingPanel.right, greaterThanOrEqualTo(10));
-    expect(trailingPanel.left - plaque.right, greaterThanOrEqualTo(10));
+    expect(edgePanels, findsNothing);
+    final backButton = tester.getRect(find.byTooltip(english.returnToPath));
+    final helpButton = tester.getRect(find.byTooltip(english.howToPlay));
+    expect(backButton.right, closeTo(plaque.left, .01));
+    expect(helpButton.left, closeTo(plaque.right, .01));
+    expect(backButton.left, closeTo(8, .01));
+    expect(helpButton.right, closeTo(352, .01));
     final returnToPath = find.byTooltip(english.returnToPath);
     expect(tester.getSize(returnToPath).width, greaterThanOrEqualTo(56));
     expect(

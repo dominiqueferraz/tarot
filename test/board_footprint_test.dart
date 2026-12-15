@@ -98,6 +98,29 @@ void main() {
     },
   );
 
+  test('suit art fits its painted bounds without distortion', () {
+    for (final art in [Art.cup, Art.wand, Art.sword, Art.coin]) {
+      final image = artwork.image(art);
+      expect(
+        image.width / image.height,
+        closeTo(art.rasterSize.aspectRatio, .001),
+        reason: art.name,
+      );
+    }
+  });
+
+  test('chapter grid intersections stand out from the fine rules', () async {
+    final puzzle = PuzzleCatalog.parse(
+      File('assets/puzzles/elements.json').readAsStringSync(),
+    ).puzzles.first;
+    final pixels = await _pixels(puzzle, devicePixelRatio: 2);
+    final dot = pixels(200, 200);
+    final line = pixels(200, 250);
+    expect(dot >> 24, lessThan(line >> 24));
+    expect(line >> 24, lessThan(255));
+    expect(dot >> 24, greaterThan((dot >> 8) & 255));
+  });
+
   test(
     'water gaps have light diagonal strokes on an otherwise white grid',
     () async {

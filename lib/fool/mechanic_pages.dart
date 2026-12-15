@@ -69,7 +69,7 @@ class _MechanicPagesState extends State<MechanicPages> {
                       children: [
                         for (final (i, lesson) in lessons.indexed)
                           ListTile(
-                            title: Text(lesson.$1, style: boardValueType(17)),
+                            title: Text(lesson.$1, style: controlType(17)),
                             selected: i == selected,
                             trailing: i == selected
                                 ? const PaintedIcon(TrailArt.check, size: 21)
@@ -93,7 +93,7 @@ class _MechanicPagesState extends State<MechanicPages> {
                             child: Text(
                               lessons[i].$1,
                               textAlign: TextAlign.center,
-                              style: boardValueType(21, color: chapter.ink),
+                              style: headingType(21, color: chapter.ink),
                             ),
                           ),
                           const SizedBox(height: 10),

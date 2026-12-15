@@ -29,8 +29,12 @@ abstract final class BoardStyle {
   static const sceneGap = 4.0;
   static const trayInset = 9.0;
   static const trayInkInset = 3.5;
-  static const compactStatusHeight = 40.0;
   static const statusHeight = 48.0;
+  static const readoutHeight = statusHeight - 4;
+  static const moveWidth = 56.0;
+  static const goalInset = 8.0;
+  static const goalIconSize = 20.0;
+  static const railFixedWidth = moveWidth + statusHeight + 2 * goalInset;
   static const headingStatusHeight = 24.0;
   static const portraitTargetCellPitch = 40.0;
 

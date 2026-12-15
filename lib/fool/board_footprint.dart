@@ -68,13 +68,17 @@ class BoardFootprintPainter extends CustomPainter {
     final gaps = Path();
     canvas.drawRect(bounds, Paint()..color = const Color(0xFFFFFFFF));
     final line = Paint()
-      ..strokeWidth = .72
-      ..color = const Color(0xFFD9D9DD);
+      ..strokeWidth = .7
+      ..color = chapter.accent.withValues(alpha: .36);
+    final dot = Paint()..color = chapter.accent.withValues(alpha: .78);
     for (var i = 1; i < xs.length - 1; i++) {
       canvas.drawLine(Offset(xs[i], 0), Offset(xs[i], size.height), line);
     }
     for (var j = 1; j < ys.length - 1; j++) {
       canvas.drawLine(Offset(0, ys[j]), Offset(size.width, ys[j]), line);
+      for (var i = 1; i < xs.length - 1; i++) {
+        canvas.drawCircle(Offset(xs[i], ys[j]), .9, dot);
+      }
     }
     for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
       final col = grid.columnOf(cell);

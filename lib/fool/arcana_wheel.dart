@@ -358,11 +358,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   if (active == null)
-                                    Text(
-                                      s.reserveTitle,
-                                      style: boardValueType(18)
-                                          .copyWith(color: ink),
-                                    )
+                                    Text(s.reserveTitle, style: headingType(20))
                                   else
                                     _ArcanaPowerTitle(
                                       card: active,
@@ -379,13 +375,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                                               ? s.reserveAllLocked
                                               : s.reserveWheelHint)
                                         : widget.powerFor(active),
-                                    style: labelType.copyWith(
-                                      color: ink,
-                                      fontSize: 16,
-                                      fontWeight: FontWeight.w500,
-                                      height: 1.32,
-                                      letterSpacing: 0,
-                                    ),
+                                    style: bodyType,
                                   ),
                                 ],
                               ),
@@ -573,7 +563,7 @@ class _ArcanaPowerTitle extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                     child: Text(
                       numeral,
-                      style: boardValueType(18)
+                      style: displayType(18)
                           .copyWith(color: ricePaper, height: 1),
                     ),
                   ),
@@ -582,11 +572,7 @@ class _ArcanaPowerTitle extends StatelessWidget {
           Expanded(
             child: title == null
                 ? const SizedBox.shrink()
-                : Text(
-                    title,
-                    style: boardValueType(20)
-                        .copyWith(color: ink, height: 1.12),
-                  ),
+                : Text(title, style: headingType(20)),
           ),
           const SizedBox(width: 8),
           Column(

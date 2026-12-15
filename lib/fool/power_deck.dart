@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../illustrated_chrome.dart';
 import '../visuals.dart';
+import 'chapter_painting.dart';
 
 class DeckPower {
   const DeckPower({
@@ -23,8 +24,6 @@ class DeckPower {
 
 class PowerDeck extends StatelessWidget {
   const PowerDeck({required this.label, required this.powers, super.key});
-
-  static const faceWidth = 38.0;
 
   final String label;
   final List<DeckPower> powers;
@@ -61,7 +60,7 @@ class PowerDeck extends StatelessWidget {
                     children: [
                       power.symbol,
                       Flexible(
-                        child: Text(power.command, style: boardValueType(19)),
+                        child: Text(power.command, style: controlType(19)),
                       ),
                     ],
                   ),
@@ -72,17 +71,13 @@ class PowerDeck extends StatelessWidget {
             ),
           ),
       ],
-      icon: Container(
+      icon: BoardControlFace(
         key: const Key('power-deck-face'),
-        width: faceWidth,
-        height: 32,
-        alignment: Alignment.center,
-        decoration: BoxDecoration(
-          color: armed ? paleGold : paper,
-          border: Border.all(color: const Color(0xFF99774D)),
-          borderRadius: BorderRadius.circular(6),
+        chapter: ChapterTheme.of(context),
+        child: ColoredBox(
+          color: armed ? paleGold : Colors.white,
+          child: Center(child: StoryCards(selected: armed, scale: .62)),
         ),
-        child: StoryCards(selected: armed, scale: .68),
       ),
       style: IconButton.styleFrom(
         fixedSize: const Size.square(BoardStyle.statusHeight),

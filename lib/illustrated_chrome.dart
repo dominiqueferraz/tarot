@@ -314,15 +314,11 @@ class StagePin extends StatelessWidget {
                 semanticsLabel: label,
                 maxLines: 1,
                 softWrap: false,
-                style:
-                    displayType(
-                      diameter *
-                          CampaignStyle.phaseNumberSize /
-                          CampaignStyle.medallion,
-                    ).copyWith(
-                      color: current ? paper : outline,
-                      fontWeight: FontWeight.w700,
-                    ),
+                style: displayType(
+                  diameter *
+                      CampaignStyle.phaseNumberSize /
+                      CampaignStyle.medallion,
+                ).copyWith(color: current ? paper : outline),
               ),
             ),
           ),
@@ -424,11 +420,10 @@ class StoryPlaque extends StatelessWidget {
 
     final heading = line(
       title,
-      displayType(titleSize).copyWith(
+      headingType(
+        titleSize,
         color: titleColor ?? const Color(0xFF412720),
-        fontWeight: FontWeight.w700,
-        height: 1,
-      ),
+      ).copyWith(height: 1),
     );
     final content = Column(
       key: animateTitle ? ValueKey(title) : null,
@@ -589,6 +584,31 @@ class StoryReadout extends StatelessWidget {
       borderRadius: BorderRadius.circular(9),
     ),
     child: Padding(padding: padding, child: child),
+  );
+}
+
+class BoardControlFace extends StatelessWidget {
+  const BoardControlFace({
+    required this.chapter,
+    required this.child,
+    super.key,
+  });
+
+  static const width = 30.0;
+  final ChapterPainting chapter;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: width,
+    height: BoardStyle.readoutHeight,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(13),
+      border: Border.all(color: chapter.accent, width: .85),
+    ),
+    padding: const EdgeInsets.all(1.5),
+    child: ClipRRect(borderRadius: BorderRadius.circular(11), child: child),
   );
 }
 

@@ -11,23 +11,6 @@ import 'puzzle_presentation.dart';
 import 'stroke.dart';
 import 'tableau_art.dart';
 
-class PuzzleHelpButton extends StatelessWidget {
-  const PuzzleHelpButton({required this.onPressed, super.key});
-
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: AppLocalizations.of(context)!.howToPlay,
-    onPressed: onPressed,
-    style: IconButton.styleFrom(
-      fixedSize: const Size.square(BoardStyle.controlSize),
-      padding: EdgeInsets.zero,
-    ),
-    icon: const StoryCards(help: true, scale: 1.28),
-  );
-}
-
 class PuzzleHelp extends StatelessWidget {
   const PuzzleHelp({
     required this.puzzle,
@@ -430,7 +413,7 @@ class PuzzleHelp extends StatelessWidget {
     mainAxisSize: MainAxisSize.min,
     spacing: 5,
     children: [
-      Text(heading, style: boardValueType(15)),
+      Text(heading, style: headingType(15)),
       diagram,
     ],
   );

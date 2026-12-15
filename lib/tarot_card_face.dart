@@ -28,8 +28,7 @@ class TarotCardFace extends StatelessWidget {
         final corners = BorderRadius.circular(box.maxWidth * .028);
         final artCorners = BorderRadius.circular(inset / 2);
         final outline = Border.all(color: _outline, width: box.maxWidth * .009);
-        final caption = displayType(15)
-            .copyWith(color: _ink, fontWeight: FontWeight.w700);
+        final caption = displayType(15).copyWith(color: _ink);
         return DecoratedBox(
           decoration: BoxDecoration(
             color: _paper,

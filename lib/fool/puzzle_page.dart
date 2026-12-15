@@ -779,8 +779,27 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       feedback: _paintedFeedback,
       animation: _sceneFrames,
       headerStatus: _headerStatus(strings, _visibleLink),
-      statusHeight: _statusHeight,
-      rail: _statusRail(strings),
+      remaining: _deal.movesLeft,
+      goals: (width) => ScoringSuits(
+        artwork: widget.artwork,
+        suits: {
+          for (final entry in _puzzle.targets.entries)
+            if (!entry.value.isExact)
+              entry.value.suitAt(_displayProgress(entry.key)) ??
+                  entry.value.requestSuits.last,
+        },
+        rankedCards: {
+          for (final target in _puzzle.targets.values)
+            if (target.isExact)
+              (suit: target.suit, rank: target.requirements.values.single),
+        },
+        strings: strings,
+        size: BoardStyle.goalIconSize,
+        maxWidth: width,
+      ),
+      control: _turn == null && _deal.linkAvailable
+          ? _powerDeck(strings)
+          : null,
       board: (width, showResult) =>
           _boardSurface(strings, width, showResult: showResult),
       result: _showResult ? () => _result(strings) : null,
@@ -953,16 +972,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     ),
   );
 
-  Widget _headerTag(Widget child) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: paper,
-      border: Border.all(color: const Color(0xFF99774D)),
-      borderRadius: BorderRadius.circular(6),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
-      child: child,
-    ),
+  Widget _headerTag(Widget child) => StoryReadout(
+    background: Colors.white,
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4),
+    child: child,
   );
 
   Widget _powerDeck(AppLocalizations strings) => PowerDeck(
@@ -984,97 +997,6 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       ),
     ],
   );
-
-  double get _statusHeight => _puzzle.linkHand == null
-      ? BoardStyle.compactStatusHeight
-      : BoardStyle.statusHeight;
-
-  Widget _statusRail(AppLocalizations strings) {
-    final showDeck = _turn == null && _deal.linkAvailable;
-    final height = _statusHeight;
-    const moveGap = 6.0;
-    const suitInset = 12.0;
-    const deckGap =
-        ScoringSuits.symbolGap -
-        (BoardStyle.statusHeight - PowerDeck.faceWidth) / 2;
-    return SizedBox(
-      height: height,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 4),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final width = constraints.maxWidth;
-            final movesText = TextPainter(
-              text: TextSpan(
-                text: strings.puzzleIndex(_deal.movesLeft),
-                style: boardValueType(20),
-              ),
-              textDirection: Directionality.of(context),
-              textScaler: MediaQuery.textScalerOf(context),
-            )..layout();
-            final movesWidth = math.min(
-              width * .40,
-              movesText.width.ceilToDouble() + 24,
-            );
-            movesText.dispose();
-            final deckWidth = showDeck ? height + deckGap : 0.0;
-            final suitsWidth = math.max(
-              0.0,
-              width - movesWidth - deckWidth - moveGap - 2 * suitInset,
-            );
-            return Row(
-              children: [
-                BoardReadout(
-                  key: const Key('board-suits-background'),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: suitInset - 1,
-                  ),
-                  child: ScoringSuits(
-                    artwork: widget.artwork,
-                    suits: {
-                      for (final entry in _puzzle.targets.entries)
-                        if (!entry.value.isExact)
-                          entry.value.suitAt(_displayProgress(entry.key)) ??
-                              entry.value.requestSuits.last,
-                    },
-                    rankedCards: {
-                      for (final target in _puzzle.targets.values)
-                        if (target.isExact)
-                          (
-                            suit: target.suit,
-                            rank: target.requirements.values.single,
-                          ),
-                    },
-                    strings: strings,
-                    size: 26,
-                    maxWidth: suitsWidth,
-                  ),
-                ),
-                if (showDeck) ...[
-                  const SizedBox(width: deckGap),
-                  SizedBox.square(
-                    dimension: height,
-                    child: _powerDeck(strings),
-                  ),
-                ],
-                const SizedBox(width: moveGap),
-                Expanded(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: AlignmentDirectional.centerEnd,
-                    child: _movesCounter(strings),
-                  ),
-                ),
-              ],
-            );
-          },
-        ),
-      ),
-    );
-  }
-
-  Widget _movesCounter(AppLocalizations strings) =>
-      BoardMovesCounter(remaining: _deal.movesLeft);
 
   Widget _boardSurface(
     AppLocalizations strings,

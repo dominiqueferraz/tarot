@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -434,6 +435,10 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ],
       theme: ThemeData(
         useMaterial3: true,
+        fontFamily: Typography.material2021(platform: defaultTargetPlatform)
+            .black
+            .bodyMedium!
+            .fontFamily,
         colorScheme: const ColorScheme.light(
           primary: ink,
           onPrimary: paper,
@@ -709,7 +714,7 @@ class _HomePlay extends StatelessWidget {
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(color: ChapterPainting.fool.accent),
       ),
-      textStyle: boardValueType(26),
+      textStyle: buttonType(context, 26),
     ),
     child: Container(
       height: 52,
@@ -865,7 +870,7 @@ class _SettingsDialog extends StatelessWidget {
           activeTrackColor: ChapterTheme.of(context).ink,
           activeThumbColor: ricePaper,
           contentPadding: rowPadding,
-          title: Text(strings.slowMode, style: boardValueType(20)),
+          title: Text(strings.slowMode, style: controlType(18)),
           subtitle: Text(
             strings.slowModeDescription,
             style: labelType.copyWith(
@@ -889,7 +894,7 @@ class _SettingsDialog extends StatelessWidget {
               value: value,
               onChanged: (value) => setting.value = value,
             ),
-            child: Text(strings.playLockedLevels, style: boardValueType(20)),
+            child: Text(strings.playLockedLevels, style: controlType(18)),
           ),
         ],
         const Divider(height: 1, color: rule),
@@ -898,7 +903,7 @@ class _SettingsDialog extends StatelessWidget {
           title: Text(
             MaterialLocalizations.of(context)
                 .aboutListTileTitle(strings.appTitle),
-            style: boardValueType(18),
+            style: controlType(18),
           ),
           trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _showAbout(context),
@@ -906,10 +911,7 @@ class _SettingsDialog extends StatelessWidget {
         const Divider(height: 1, color: rule),
         ListTile(
           contentPadding: rowPadding,
-          title: Text(
-            strings.resetLevels,
-            style: boardValueType(17, color: rust),
-          ),
+          title: Text(strings.resetLevels, style: controlType(18, color: rust)),
           trailing: const PaintedIcon(TrailArt.reset, size: 23),
           onTap: () => _confirmReset(context),
         ),
@@ -922,10 +924,14 @@ class _SettingsDialog extends StatelessWidget {
         ListTile(
           contentPadding: rowPadding,
           leading: const StoryCards(),
-          title: Text(strings.cardTheme, style: boardValueType(20)),
+          title: Text(strings.cardTheme, style: controlType(18)),
           subtitle: Text(
             edition.label(strings),
-            style: labelType.copyWith(color: mutedInk),
+            style: labelType.copyWith(
+              color: mutedInk,
+              fontWeight: FontWeight.w400,
+              letterSpacing: 0,
+            ),
           ),
           trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _chooseEdition(context, edition),
@@ -933,20 +939,13 @@ class _SettingsDialog extends StatelessWidget {
         const Divider(height: 1, color: rule),
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
-          child: Text(strings.language, style: boardValueType(18)),
+          child: Text(strings.language, style: headingType(20)),
         ),
         for (final entry in languageNames.entries)
           ListTile(
             minTileHeight: 48,
             contentPadding: rowPadding,
-            title: Text(
-              entry.value,
-              style: labelType.copyWith(
-                fontSize: 15,
-                letterSpacing: 0,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
+            title: Text(entry.value, style: bodyType),
             selected: entry.key == language,
             selectedColor: ChapterTheme.of(context).ink,
             selectedTileColor: celadonWash,
@@ -961,16 +960,13 @@ class _SettingsDialog extends StatelessWidget {
         const Divider(height: 1, color: rule),
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
-          child: Text(strings.deckType, style: boardValueType(18)),
+          child: Text(strings.deckType, style: headingType(20)),
         ),
         for (final tradition in DeckTradition.values)
           ListTile(
             key: ValueKey(tradition),
             contentPadding: rowPadding,
-            title: Text(
-              tradition.label(strings),
-              style: labelType.copyWith(fontSize: 15, letterSpacing: 0),
-            ),
+            title: Text(tradition.label(strings), style: bodyType),
             selected: cards.tradition == tradition,
             selectedColor: ChapterTheme.of(context).ink,
             selectedTileColor: celadonWash,
@@ -1019,7 +1015,7 @@ class _SettingsDialog extends StatelessWidget {
                 padding: const EdgeInsetsDirectional.only(start: 8),
                 child: Text(
                   strings.settings,
-                  style: displayType(32).copyWith(fontWeight: FontWeight.w700),
+                  style: headingType(29, color: ChapterTheme.of(context).ink),
                 ),
               ),
               pinHeader: true,
@@ -1043,7 +1039,7 @@ class _SettingsDialog extends StatelessWidget {
                     labelPadding: const EdgeInsets.symmetric(horizontal: 4),
                     labelColor: ricePaper,
                     unselectedLabelColor: ink,
-                    labelStyle: boardValueType(17),
+                    labelStyle: buttonType(context, 17),
                     dividerHeight: 0,
                     indicatorSize: TabBarIndicatorSize.tab,
                     indicator: BoxDecoration(
@@ -1090,8 +1086,8 @@ class _VolumeControl extends StatelessWidget {
           padding: const EdgeInsets.only(top: 5),
           child: Row(
             children: [
-              Expanded(child: Text(label, style: boardValueType(18))),
-              Text(percentage, style: labelType),
+              Expanded(child: Text(label, style: controlType(18))),
+              Text(percentage, style: boardValueType(15)),
             ],
           ),
         ),

@@ -517,7 +517,10 @@ class _ReserveCascadeDemo extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             spacing: 4,
             children: [
-              _ReserveGauge(.8 + .2 * gain),
+              SizedBox(
+                height: 32,
+                child: FittedBox(child: _ReserveGauge(.8 + .2 * gain)),
+              ),
               const PaintedIcon(TrailArt.down, size: 18),
               Opacity(
                 opacity: gain,

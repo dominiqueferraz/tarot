@@ -11,6 +11,7 @@ TextStyle displayType(double size) => TextStyle(
   fontFamilyFallback: const ['Noto Serif', 'serif'],
   color: ink,
   fontSize: size,
+  fontWeight: FontWeight.w700,
   height: .94,
   letterSpacing: -.032 * size,
 );
@@ -22,15 +23,30 @@ const labelType = TextStyle(
   letterSpacing: .45,
 );
 
-TextStyle boardValueType(double size, {Color color = ink}) =>
-    labelType.copyWith(
-      color: color,
-      fontSize: size,
-      height: 1.06,
-      fontWeight: FontWeight.w700,
-      letterSpacing: .08,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
+TextStyle headingType(double size, {Color color = ink}) =>
+    displayType(size).copyWith(color: color, height: 1.12);
+
+final bodyType = labelType.copyWith(
+  fontSize: 15,
+  height: 1.32,
+  letterSpacing: .15,
+);
+
+TextStyle controlType(double size, {Color color = ink}) => labelType.copyWith(
+  color: color,
+  fontSize: size,
+  height: 1.06,
+  fontWeight: FontWeight.w700,
+  letterSpacing: .08,
+);
+
+TextStyle buttonType(BuildContext context, double size) =>
+    Theme.of(context).textTheme.labelLarge!.merge(controlType(size));
+
+TextStyle boardValueType(double size, {Color color = ink}) => controlType(
+  size,
+  color: color,
+).copyWith(fontFeatures: const [FontFeature.tabularFigures()]);
 
 class PaperSurface extends StatelessWidget {
   const PaperSurface({required this.child, super.key});
@@ -66,7 +82,7 @@ class PlayAction extends StatelessWidget {
       minimumSize: const Size(0, 56),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       shape: const RoundedRectangleBorder(),
-      textStyle: boardValueType(18),
+      textStyle: buttonType(context, 18),
       backgroundColor: ink,
       foregroundColor: paper,
     ),

@@ -80,7 +80,7 @@ class _LicensesPageState extends State<LicensesPage> {
                   14,
                   6,
                 ),
-                title: Text(name, style: boardValueType(21)),
+                title: Text(name, style: controlType(18)),
                 subtitle: Text(
                   material.licensesPackageDetailText(entries.length),
                   style: labelType.copyWith(color: mutedInk),
@@ -126,7 +126,7 @@ class _PackageLicensesPage extends StatelessWidget {
               if (paragraph.indent == LicenseParagraph.centeredIndent)
                 Text(
                   paragraph.text,
-                  style: boardValueType(17),
+                  style: headingType(17),
                   textAlign: TextAlign.center,
                 )
               else
@@ -136,9 +136,8 @@ class _PackageLicensesPage extends StatelessWidget {
                   ),
                   child: Text(
                     paragraph.text,
-                    style: const TextStyle(
-                      color: ink,
-                      fontSize: 15,
+                    style: bodyType.copyWith(
+                      fontWeight: FontWeight.w400,
                       height: 1.5,
                     ),
                   ),
