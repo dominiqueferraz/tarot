@@ -1232,6 +1232,11 @@ List<String> _boardRows(List<Object?> rows) {
       'The board needs nonempty rows of equal width.',
     );
   }
+  if (first.length > 8 || rows.length > 8) {
+    throw const FormatException(
+      'Boards may have at most 8 columns and 8 rows.',
+    );
+  }
   return rows.cast<String>();
 }
 

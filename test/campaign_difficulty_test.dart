@@ -243,17 +243,17 @@ void main() {
     final deal = PuzzleDeal(puzzle);
     for (final outline in [
       'A2 G2 G8 A8 A2',
-      'A3 G3 G9 A9 A3',
-      'A6 D6 D9 A9 A6',
-      'D6 G6 G9 D9 D6',
+      'A3 G3 G8 A8 A3',
+      'A6 D6 D8 A8 A6',
+      'D6 G6 G8 D8 D6',
     ]) {
       final path = outline.split(' ').map(puzzle.size.parseCell).toList();
       expect(deal.inspect(path), isNull, reason: outline);
     }
-    final forming = _playStep(deal, 'B9 C9')!;
+    final forming = _playStep(deal, 'C7 D7')!;
     expect(forming.stroke.merge?.value, 2);
-    final delivery = _playStep(deal, 'B9 C9')!;
-    final pan = puzzle.size.parseCell('D9');
+    final delivery = _playStep(deal, 'C7 D7')!;
+    final pan = puzzle.size.parseCell('E7');
     expect(delivery.stroke.gains, {pan: 1});
   });
 

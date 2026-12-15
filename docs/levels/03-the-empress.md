@@ -8,7 +8,7 @@ The crowned Empress stands with her orb-tipped sceptre raised and her other hand
 
 ## Authored playtest deals
 
-Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur, Copper, ordinary blanks and unlocked numbered cards. The added metal lets a player recover a missed Copper harvest. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)
+Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur, Copper, ordinary blanks and unlocked numbered cards outside the goals. The added metal lets a player recover a missed Copper harvest. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)
 
 | Place and errand | Role | Goals | Decision and payoff |
 |---|---|---|---|
@@ -44,48 +44,48 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 076 | 7★★★ | 9★★★ | 12★★★ | C5 → D3 C3 C4 | 24★† | 1 Salt | 7★★★ | 15★★ / 12★★★ |
-| 077 | 5★★★ | 5★★★ | 6★★★ | E2 D2 D3 → A2 E2 E4 A4 A2 | 25★† | 1 Salt | 5★★★ | 25★† / 5★★★ |
-| 078 | 7★★★ | 9★★★ | 10★★★ | A4 B4 C4 C3 → C3 C2 | 26★† | 1 Salt | 7★★★ | 26★† / 10★★★ |
-| 079 | 5★★★ | 5★★★ | 7★★★ | C1 C2 → C1 E1 E2 C2 C1 | 26★† | 1 Salt | 5★★★ | 26★† / 5★★★ |
-| 080 | 8★★★ | 8★★★ | 14★★ | D3 C3 C2 B2 → B1 C1 C2 | 24★† | 1 Salt | 8★★★ | 9★★★ / 14★★ |
-| 081 | 8★★★ | 10★★★ | 20★★ | E5 → B2 B1 | 24★† | 1 Salt | 8★★★ | 13★★★ / 24★† |
-| 082 | 5★★★ | 6★★★ | 8★★★ | E6 E5 E4 D4 → D1 | 24★† | 1 Copper | 5★★★ | 7★★★ / 5★★★ |
-| 083 | 5★★★ | 7★★★ | 6★★★ | D4 D3 E3 → C1 B1 | 15★† | 1 Four | 5★★★ | 9★★ / 6★★★ |
-| 084 | 6★★★ | 8★★★ | 10★★★ | C3 → C3 C4 B4 B3 | 24★† | 1 Salt | 6★★★ | 24★† / 10★★★ |
-| 085 | 10★★★ | 10★★★ | 13★★ | B3 D3 D5 B5 B3 → C5 B5 | 24★† | 1 Salt | 10★★★ | 24★† / 14★★ |
-| 086 | 8★★★ | 10★★★ | 12★★★ | A3 E3 E4 A4 A3 → C4 C3 | 24★† | 1 Salt | 8★★★ | 8★★★ / 12★★★ |
-| 087 | 7★★★ | 7★★★ | 8★★★ | B4 → B1 A1 A2 A3 | 24★† | 1 Salt | 7★★★ | 24★† / 7★★★ |
-| 088 | 4★★★ | 5★★★ | 5★★★ | E5 D5 D6 C6 B6 → E5 | 12★† | 1 Mercury | 4★★★ | 5★★★ / 4★★★ |
-| 089 | 5★★★ | 6★★★ | 6★★★ | B3 → C2 E2 E6 C6 C2 | 26★† | 1 Salt | 5★★★ | 8★★★ / 6★★★ |
-| 090 | 6★★★ | 6★★★ | 12★★★ | B2 D2 D4 B4 B2 → D2 C2 C3 | 24★† | 1 Salt | 6★★★ | 12★★★ / 7★★★ |
-| 091 | 6★★★ | 7★★★ | 11★★★ | B4 A4 → B2 | 24★† | 1 Salt | 6★★★ | 11★★★ / 11★★★ |
-| 092 | 6★★★ | 6★★★ | 10★★★ | F3 F2 → F1 F2 | 24★† | 1 Salt | 6★★★ | 7★★★ / 10★★★ |
-| 093 | 7★★★ | 8★★★ | 9★★★ | C2 B2 → B2 C2 | 28★† | 1 Copper | 7★★★ | 7★★★ / 9★★★ |
-| 094 | 8★★★ | 9★★★ | 16★★ | D6 → F5 F6 | 24★† | 1 Salt | 8★★★ | 11★★★ / 12★★★ |
-| 095 | 5★★★ | 32★† | 5★★★ | D3 C3 C2 B2 → A2 C2 C5 A5 A2 | 32★† | 1 Three | — | 5★★★ / 9★★★ |
-| 096 | 7★★★ | 7★★★ | 8★★★ | A3 C3 C4 A4 A3 → B1 B2 | 25★† | 1 Sulfur | 7★★★ | 8★★★ / 8★★★ |
-| 097 | 5★★★ | 5★★★ | 7★★ | B1 C1 C2 → F5 G5 G7 F7 F5 | 12★† | 1 Salt | 5★★★ | 8★★ / 7★★ |
-| 098 | 8★★★ | 6★★★ | 7★★★ | D6 → B2 B1 A1 | 24★† | 1 Sulfur | 6★★★ | 8★★★ / 6★★★ |
-| 099 | 7★★★ | 7★★★ | 9★★★ | D1 E1 E2 E3 E4 D4 → A3 E3 E4 A4 A3 | 24★† | 1 Salt | 7★★★ | 8★★★ / 7★★★ |
-| 100 | 7★★★ | 9★★★ | 9★★★ | G2 → E4 | 24★† | 1 Copper | 7★★★ | 12★★★ / 7★★★ |
+| 076 | 9★★★ | 11★★★ | 9★★★ | E4 D4 D5 C5 → C5 | 32★† | 10 Salt, 5 Sulfur, 3 Threes, 2 Copper | 9★★★ | 12★★★ / 10★★★ |
+| 077 | 9★★★ | 11★★★ | 9★★★ | D4 E4 F4 → E1 E2 | 31★† | 3 Salt, 4 Sulfur, 2 Twos | 9★★★ | 11★★★ / 11★★★ |
+| 078 | 9★★★ | 9★★★ | 9★★★ | D4 → C5 D5 | 32★† | 9 Salt, 7 Sulfur, 2 Threes | 9★★★ | 11★★★ / 10★★★ |
+| 079 | 7★★★ | 8★★★ | 7★★★ | F2 E2 D2 C2 C1 → E3 E2 D2 | 31★† | 8 Salt, 6 Sulfur, 3 Fours | 7★★★ | 10★★★ / 31★† |
+| 080 | 9★★★ | 27★† | 9★★★ | E2 D2 D1 → D2 | 27★† | 5 Salt, 7 Sulfur, 2 Twos | 9★★★ | 12★★★ / 14★★ |
+| 081 | 12★★★ | 12★★★ | 12★★★ | E1 D1 D2 C2 B2 → A2 D2 D6 A6 A2 | 36★† | 8 Salt, 9 Sulfur, 3 Fours | 12★★★ | 15★★★ / 14★★★ |
+| 082 | 7★★★ | 12★★★ | 7★★★ | G1 G2 F2 F3 → F3 | 28★† | 7 Salt, 5 Sulfur, 3 Threes, 4 Copper | 7★★★ | 9★★★ / 8★★★ |
+| 083 | 5★★★ | 6★★★ | 5★★★ | C7 → A1 B1 C1 C2 | 15★† | 7 Salt, 4 Sulfur, 3 Fours | 5★★★ | 8★★ / 6★★★ |
+| 084 | 8★★★ | 9★★★ | 8★★★ | D3 D2 D1 E1 F1 → C8 | 33★† | 10 Salt, 8 Sulfur, 3 Fours | 8★★★ | 11★★★ / 9★★★ |
+| 085 | 11★★★ | 13★★★ | 11★★★ | D1 D2 D3 E3 → B2 C2 D2 D3 | 31★† | 10 Salt, 10 Sulfur, 2 Threes | 11★★★ | 19★★ / 17★★ |
+| 086 | 8★★★ | 30★† | 10★★★ | D1 F3 D5 B3 D1 → C5 | 30★† | 9 Salt, 6 Sulfur, 2 Sixs, 3 Copper | 8★★★ | 11★★★ / 11★★★ |
+| 087 | 9★★★ | 9★★★ | 9★★★ | A4 B4 C4 D4 → C1 D1 D2 | 35★† | 10 Salt, 10 Sulfur, 3 Threes | 9★★★ | 11★★★ / 10★★★ |
+| 088 | 7★★★ | 9★★ | 7★★★ | E5 D5 D6 C6 → E3 | 14★† | 1 Mercury | 7★★★ | 13★ / 13★ |
+| 089 | 6★★★ | 8★★★ | 6★★★ | D2 E2 E3 E4 F4 → F4 | 32★† | 7 Salt, 6 Sulfur, 3 Fours | 6★★★ | 9★★★ / 8★★★ |
+| 090 | 7★★★ | 29★† | 7★★★ | D5 D4 D3 D2 D1 C1 → C3 C2 D2 | 29★† | 7 Salt, 4 Sulfur, 2 Fives, 3 Copper | 7★★★ | 9★★★ / 12★★★ |
+| 091 | 10★★★ | 8★★★ | 9★★★ | B2 B3 B4 A4 → B3 B2 | 30★† | 2 Salt, 5 Sulfur, 2 walls, 2 Threes, 1 Copper | 8★★★ | 10★★★ / 8★★★ |
+| 092 | 5★★★ | 6★★★ | 6★★★ | E2 F2 F1 → D1 F1 F5 D5 D1 | 24★† | 10 Salt, 6 Sulfur, 3 Twos | 5★★★ | 9★★★ / 6★★★ |
+| 093 | 14★★★ | 36★† | 10★★★ | A5 B5 B4 A4 A3 → A5 | 36★† | 7 Salt, 1 Sulfur, 3 Fours, 2 Copper | 10★★★ | 15★★★ / 10★★★ |
+| 094 | 9★★★ | 9★★★ | 9★★★ | E6 → F5 F4 G4 | 32★† | 12 Salt, 5 Sulfur, 3 Sixs | 9★★★ | 9★★★ / 14★★★ |
+| 095 | 13★★★ | 16★★ | 8★★★ | E1 D1 C1 C2 → B3 | 28★† | 5 Salt, 5 Sulfur, 3 Threes | — | 16★★ / 9★★★ |
+| 096 | 11★★★ | 11★★★ | 11★★★ | E4 E3 D3 D2 C2 → C2 | 36★† | 10 Salt, 10 Sulfur, 3 Fours, 3 walls | 11★★★ | 16★★★ / 15★★★ |
+| 097 | 4★★★ | 8★★ | 4★★★ | D4 D3 E3 E2 E1 D1 → D3 | 14★† | 6 Salt, 4 Sulfur, 3 Fives, 3 Copper | 4★★★ | 4★★★ / 4★★★ |
+| 098 | 7★★★ | 8★★★ | 7★★★ | A2 B2 C2 C3 D3 → B1 B2 C2 C3 | 36★† | 6 Salt, 6 Sulfur, 3 Fours, 3 walls | 7★★★ | 7★★★ / 9★★★ |
+| 099 | 6★★★ | 8★★★ | 8★★★ | C2 → B4 B3 | 36★† | 1 Salt, 2 Sulfur, 1 Six, 2 Copper | 6★★★ | 10★★★ / 10★★★ |
+| 100 | 11★★★ | 12★★★ | 11★★★ | D4 → E4 | 35★† | 8 Salt, 6 Sulfur, 3 Fours, 3 Copper | 11★★★ | 14★★★ / 12★★★ |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 079 | Fool | 6★★★ | 5★★★ | C3 on move 3 |
-| 084 | Popess | 6★★★ | 8★★★ | C3 on move 1 |
-| 087 | Magician | 7★★★ | 7★★★ | A2 on move 4 |
-| 089 | Fool | 6★★★ | 5★★★ | B3 on move 3 |
-| 091 | Empress | 24★† or 24★† | 6★★★ | D4 on move 1 or D5 on move 3 |
-| 092 | Empress | 6★★★ | 6★★★ | C4 on move 1 |
-| 093 | Empress | 7★★★ | 8★★★ | D6 on move 2 |
-| 094 | Empress | 9★★★ | 8★★★ | D4 on move 1 |
-| 097 | Magician | 5★★★ | 5★★★ | F2 on move 3 |
-| 098 | Popess | 6★★★ | 6★★★ | D4 on move 1 |
-| 099 | Empress | 7★★★ | 7★★★ | C3 on move 1 |
-| 100 | Empress | 7★★★ | 10★★★ | D4 on move 1 |
+| 079 | Fool | 15★★★ | 7★★★ | E6 on move 2 |
+| 084 | Popess | 8★★★ | 9★★★ | C8 on move 4 |
+| 087 | Magician | 15★★★ | 9★★★ | C4 on move 14 |
+| 089 | Fool | 10★★★ | 6★★★ | B3 on move 3 |
+| 091 | Empress | 10★★★ or 30★† | 8★★★ | D5 on move 3 or D4 on move 24 |
+| 092 | Empress | 6★★★ | 5★★★ | C4 on move 1 |
+| 093 | Empress | 14★★★ | 10★★★ | C2 on move 11 |
+| 094 | Empress | 10★★★ | 9★★★ | D4 on move 1 |
+| 097 | Magician | 5★★★ | 4★★★ | A3 on move 2 |
+| 098 | Popess | 7★★★ | 7★★★ | D6 on move 3 |
+| 099 | Empress | 13★★★ | 6★★★ | D3 on move 10 |
+| 100 | Empress | 11★★★ | 12★★★ | D4 on move 1 |
 
 ## Earlier paid moves and replay evidence
 

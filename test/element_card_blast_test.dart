@@ -12,48 +12,49 @@ void main() {
   final catalog = jsonDecode(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ) as Map<String, dynamic>;
-  PuzzleDefinition fixture({int? wallStrength, int maxRank = 4}) =>
-      PuzzleCatalog.parse(
-        jsonEncode({
-          'version': 3,
-          'rules': catalog['rules'],
-          'diamondFrom': '001',
-          'puzzles': [
-            {
-              'id': '001',
-              'scene': 'farBank',
-              'textKey': 'gatedCrossing',
-              'moves': 18,
-              'par': 16,
-              'board': [
-                'WWWWWW..',
-                'WWWWWWWW',
-                'WWWWWWWW',
-                wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
-                'WWWW.WWW',
-                'WWWWWWWW',
-                '..WWWWWW',
-                '..WWWWWW',
-              ],
-              'goals': {
-                'W': 26,
-                'C': 26,
-                'a': 43,
-                'u': 1,
-                '#': 1,
-                '2': 1,
-                '3': 1,
-                '4': 1,
-              },
-              'seed': 194906,
-              'maxRank': maxRank,
-              'saltEvery': 4,
-              'foolArrival': 32,
-              'lesson': [],
-            },
+  PuzzleDefinition fixture({
+    int? wallStrength,
+    int maxRank = 4,
+    bool rankGoals = true,
+  }) => PuzzleCatalog.parse(
+    jsonEncode({
+      'version': 3,
+      'rules': catalog['rules'],
+      'diamondFrom': '001',
+      'puzzles': [
+        {
+          'id': '001',
+          'scene': 'farBank',
+          'textKey': 'gatedCrossing',
+          'moves': 18,
+          'par': 16,
+          'board': [
+            'WWWWWW..',
+            'WWWWWWWW',
+            'WWWWWWWW',
+            wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
+            'WWWW.WWW',
+            'WWWWWWWW',
+            '..WWWWWW',
+            '..WWWWWW',
           ],
-        }),
-      ).puzzles.single;
+          'goals': {
+            'W': 26,
+            'C': 26,
+            'a': 43,
+            'u': 1,
+            '#': 1,
+            if (rankGoals) ...{'2': 1, '3': 1, '4': 1},
+          },
+          'seed': 194906,
+          'maxRank': maxRank,
+          'saltEvery': 4,
+          'foolArrival': 32,
+          'lesson': [],
+        },
+      ],
+    }),
+  ).puzzles.single;
   final puzzle = fixture();
   final at = puzzle.size.parseCell;
   final atC4 = {
@@ -361,8 +362,18 @@ void main() {
     },
   );
 
-  test('a newly dealt Three joins the chain and fires after its own fall', () {
+  test('completing a rank does not return it to the cascade supply', () {
     final deal = ElementDeal(puzzle);
+    deal.progress[ElementTile.three] = deal.level.goals[ElementTile.three]!;
+    deal.board[at('D2')] = ElementTile.sword4;
+    final path = ['A1', 'D1', 'D5', 'A5', 'A1'].map(at).toList();
+    final waves = deal.inspect(path)!.resolutions;
+    expect(waves, hasLength(2));
+    expect(waves[1].refillBefore!.board[at('D3')].numbered, isFalse);
+  });
+
+  test('a non-target Three joins the chain and fires after its own fall', () {
+    final deal = ElementDeal(fixture(rankGoals: false));
     deal.board[at('D2')] = ElementTile.sword4;
     final path = ['A1', 'D1', 'D5', 'A5', 'A1'].map(at).toList();
     final waves = deal.inspect(path)!.resolutions;

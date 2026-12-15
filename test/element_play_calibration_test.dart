@@ -198,29 +198,19 @@ void main() {
   });
 
   test('visible scores are independent of upcoming cascade refills', () {
-    final raw = jsonDecode(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final raw = jsonDecode(catalog) as Map<String, dynamic>;
     final row = (raw['puzzles'] as List)
         .cast<Map<String, dynamic>>()
-        .singleWhere((row) => row['id'] == '023');
+        .singleWhere((row) => row['id'] == '063');
     final first = ElementDeal(
-      calibration.catalog.puzzles.singleWhere((p) => p.id == '023'),
+      calibration.catalog.puzzles.singleWhere((p) => p.id == '063'),
     );
-    for (final step in [...(row['lesson'] as List).cast<String>(), 'G1 G2']) {
-      expect(
-        first.play(step.split(' ').map(first.size.parseCell).toList()),
-        isTrue,
-      );
-    }
     row['seed'] = 1;
     final alternative = PuzzleCatalog.parse(jsonEncode(raw)).puzzles
-        .singleWhere((p) => p.id == '023');
-    final second = ElementDeal(alternative)..moves = first.moves;
-    second.board.setAll(0, first.board);
-    second.progress.addAll(first.progress);
-
-    final path = 'E1 G1 G4 E4 E1'.split(' ').map(first.size.parseCell).toList();
+        .singleWhere((p) => p.id == '063');
+    final second = ElementDeal(alternative);
+    expect(second.board, first.board);
+    final path = 'B2 C2 D2'.split(' ').map(first.size.parseCell).toList();
     final move = first.inspect(path)!;
     final other = second.inspect(path)!;
     expect(move.cascades, isTrue);

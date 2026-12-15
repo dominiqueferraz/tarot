@@ -1221,17 +1221,12 @@ class ElementDeal {
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
     if (level.maxRank > 0) {
-      if (arrivals % 23 == 17) {
+      if (arrivals % 23 == 17 && _ranksInRefill.isNotEmpty) {
         final draw = _seed >> 20;
-        if (!level.stagedRefills) {
-          return suit.filledCard(2 + draw % (level.maxRank - 1));
-        }
-        if (_ranksInRefill.isNotEmpty) {
-          return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
-        }
+        return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
       }
       final needsBlank =
-          _mixedRefill &&
+          lesson == null &&
           blanks == 0 &&
           level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
       if (blanks < blankLimit &&
@@ -1312,7 +1307,10 @@ class ElementDeal {
       _lastCorners = stroke.kind == ElementMove.rectangle
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
-      if (freePlay) _supportNextMove(incoming);
+      if (freePlay) {
+        _supportNextMove(incoming);
+        _supportCardTrace(incoming);
+      }
       if (options(traceDepth: 2).isEmpty) _restoreMove(incoming);
     }
     return true;
@@ -1323,12 +1321,11 @@ class ElementDeal {
     final needed = <ElementTile, int>{
       for (final goal in level.goals.keys)
         if (_owed(goal) > 0 &&
-            (goal.numbered && !level.stagedRefills ||
-                _breakable(goal) ||
+            (_breakable(goal) ||
                 goal == ElementTile.salt && level.saltEvery > 0 ||
                 goal == ElementTile.sulfur && level.sulfurEvery > 0 ||
                 goal == ElementTile.copperOre && level.copperEvery > 0))
-          goal: goal.numbered || _breakable(goal)
+          goal: _breakable(goal)
               ? 1
               : _mixedRefill && goal == ElementTile.salt
               ? math.min(2, _owed(goal))
@@ -1390,11 +1387,6 @@ class ElementDeal {
         if (_dropBreaker(slots, goal)) return;
         continue;
       }
-      if (goal.numbered) {
-        if (board.any((tile) => tile.rank == goal.rank)) continue;
-        board[slots.first] = board[slots.first].filledCard(goal.rank);
-        return;
-      }
       final supply = _remainingElementSupply(goal);
       if (supply < 1) continue;
       final stock = switch (goal) {
@@ -1446,13 +1438,59 @@ class ElementDeal {
     }
   }
 
-  bool _breakable(ElementTile goal) =>
-      _droppableRanks.isNotEmpty &&
-      (goal == ElementTile.stone || goal == ElementTile.iron);
+  void _supportCardTrace(Set<int> incoming) {
+    if (incoming.isEmpty || level.goals.keys.every((g) => g.rank < 3)) return;
+    final ranks = [
+      for (final goal in level.goals.keys)
+        if (goal.numbered &&
+            _owed(goal) > 0 &&
+            !board.any((tile) => tile.rank == goal.rank))
+          goal.rank,
+    ];
+    if (ranks.isEmpty) return;
+    final slots = incoming.where((i) => board[i].pip).toSet();
+    if (slots.isEmpty) return;
+    final blanks = [
+      for (var i = 0; i < board.length; i++)
+        if (board[i].blankCard) i,
+    ];
+    final path = <int>[];
+    bool extend(int cell, int length, ElementTile? suit) {
+      if (length == 0) {
+        for (final i in path) {
+          if (slots.contains(i)) board[i] = suit ?? board[path.first];
+        }
+        return true;
+      }
+      for (final i in size.neighbours(cell)) {
+        if (!board[i].pip || path.contains(i)) continue;
+        final fixed = !slots.contains(i);
+        if (fixed && suit != null && board[i] != suit) continue;
+        path.add(i);
+        if (extend(i, length - 1, fixed ? board[i] : suit)) return true;
+        path.removeLast();
+      }
+      return false;
+    }
 
-  List<int> get _droppableRanks => level.stagedRefills
-      ? _ranksInRefill
-      : [for (var rank = 2; rank <= level.maxRank; rank++) rank];
+    for (final rank in ranks) {
+      for (final blank in blanks) {
+        if (extend(blank, rank, null)) return;
+      }
+      if (blanks.length < blankLimit) {
+        for (final cell in slots) {
+          final tile = board[cell];
+          board[cell] = ElementTile.blank;
+          if (extend(cell, rank, null)) return;
+          board[cell] = tile;
+        }
+      }
+    }
+  }
+
+  bool _breakable(ElementTile goal) =>
+      _ranksInRefill.isNotEmpty &&
+      (goal == ElementTile.stone || goal == ElementTile.iron);
 
   bool _dropBreaker(Set<int> slots, ElementTile goal) {
     final targets = goal == ElementTile.stone
@@ -1460,7 +1498,7 @@ class ElementDeal {
         : level.ironCells.where((i) => board[i].isIron).toSet();
     for (final cell in slots) {
       final pip = board[cell];
-      for (final rank in _droppableRanks) {
+      for (final rank in _ranksInRefill) {
         board[cell] = pip.filledCard(rank);
         if (_cardFootprint(cell).any(targets.contains)) return true;
       }
@@ -1598,7 +1636,7 @@ class ElementDeal {
       }
       return true;
     }
-    if (_droppableRanks.isEmpty || board.any((tile) => tile.numbered)) {
+    if (_ranksInRefill.isEmpty || board.any((tile) => tile.numbered)) {
       return false;
     }
     int? cardCell;
@@ -1606,7 +1644,7 @@ class ElementDeal {
     var cardValue = _pace.value;
     for (final cell in slots) {
       final pip = board[cell];
-      for (final rank in _droppableRanks) {
+      for (final rank in _ranksInRefill) {
         board[cell] = pip.filledCard(rank);
         var value = _need(board[cell], cell);
         for (final i in _cardFootprint(cell)) {

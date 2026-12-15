@@ -14,7 +14,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 002 · Lamplighter | Debut | Swords and Coins | Trace a square on dry ground enclosing water and pips of both scoring suits. |
 | 003 · High Water | Practice | Cups and Coins | Choose between a small square of a scoring suit and a larger square enclosing more of the other suit. |
 | 004 · Quay Cord | Combination | Wands and Swords | Save a shared corner to finish the scarcer suit. |
-| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it. Three neighbours clear and the blank at C4 becomes a Sword pip. Place a second Two at E3. Fill F4 with three Cups to count them toward the Cups goal, then tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A6 to D9. The Three of Swords on its right edge drops from D8 to D9 in the refill and fires diagonally from there. |
+| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it. Three neighbours clear and the blank at C4 becomes a Sword pip. Place a second Two at E3. Fill F4 with three Cups to count them toward the Cups goal, then tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A5 to D8. The Three of Swords on its right edge drops from D7 to D8 in the refill and fires diagonally from there. |
 | 006 · A Fair Fare | Practice | Cups and Wands | Choose an opening without a guide. The Cups square from E1 to H4 can fire the Three of Coins at F4 into both scoring suits. The player can also tap the card or trace pips. |
 | 007 · Quay at Dusk | Practice | Swords and Wands | Choose which blank receives the traced pips to place the footprint beside the other scoring suit. |
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
@@ -38,7 +38,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, build more cards of the marked ranks on the board. From 016, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
 
 ### Replay evidence
 
@@ -50,34 +50,34 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 002 | 6★★★ | 6★★★ | 7★★★ | D1 E1 → A1 B1 B5 A5 A1 | — | 1 Sword | — | — |
 | 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 18 Coins | — | — |
 | 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 2 Wands | — | — |
-| 005 | 12★★★ | 12★★★ | 12★★★ | F3 H3 H6 F6 F3 → B6 C6 D6 | — | 3 Coins | — | — |
+| 005 | 12★★★ | 13★★★ | 12★★★ | F1 G1 G5 F5 F1 → B5 B6 C6 D6 | — | 5 Coins | 12★★★ | 12★★★ / 27★★ |
 | 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 10 Wands | — | — |
 | 007 | 6★★★ | 6★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 2 Swords | — | — |
 | 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
 | 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 7 Cups, 21 Coins | — | — |
-| 010 | 3★★★ | 4★★★ | 5★★★ | B3 A3 → D4 H4 H5 D5 D4 | 24★† | 1 Sword | 3★★★ | 5★★★ / 6★★★ |
+| 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
 | 011 | 7★★★ | 7★★★ | 9★★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
 | 012 | 10★★★ | 11★★★ | 13★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 1 Sword | 14★★ | 19★ / 10★★★ |
 | 013 | 10★★★ | 13★★ | 13★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 1 Sword | 13★★ | 16★★ / 10★★★ |
 | 014 | 9★★★ | 10★★★ | 11★★★ | A2 C2 C5 A5 A2 → B3 B2 A2 A3 | 24★† | 1 Sword | 9★★★ | 20★ / 10★★★ |
 | 015 | 9★★★ | 11★★★ | 12★★★ | A1 D1 D2 A2 A1 → C1 F1 F4 C4 C1 | 24★† | 1 Coin | 9★★★ | 15★★ / 11★★★ |
-| 016 | 12★★★ | 13★★★ | 14★★★ | H4 H5 G5 F5 → E4 | 24★★† | 1 Salt | 12★★★ | 18★★★ / 12★★★ |
-| 017 | 5★★★ | 8★★★ | 7★★★ | C3 B3 B4 → B3 E3 E5 B5 B3 | 24★† | 1 Salt | — | 5★★★ / 7★★★ |
-| 018 | 4★★★ | 5★★★ | 6★★★ | A3 D3 D4 A4 A3 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 7★★★ / 6★★★ |
-| 019 | 4★★★ | 6★★★ | 10★★★ | A2 E2 E5 A5 A2 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 5★★★ / 10★★★ |
-| 020 | 6★★★ | 6★★★ | 8★★★ | A4 H4 H5 A5 A4 → E2 H2 H4 E4 E2 | 24★† | 1 Salt | 6★★★ | 10★★★ / 8★★★ |
-| 021 | 9★★★ | 10★★★ | 10★★★ | E2 H2 H6 E6 E2 → H6 | 27★† | 1 Two | 9★★★ | 27★† / 10★★★ |
-| 022 | 5★★★ | 8★★★ | 10★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 26★† | 1 Salt | 5★★★ | 26★† / 6★★★ |
-| 023 | 7★★★ | 8★★★ | 11★★★ | D3 D4 D5 → B1 C1 | 27★† | 1 Salt | 7★★★ | 13★★★ / 11★★★ |
-| 024 | 3★★★ | 4★★★ | 5★★★ | D7 D6 C6 → F4 | 19★† | 1 Four | 3★★★ | 19★† / 5★★★ |
+| 016 | 13★★★ | 14★★★ | 14★★★ | H2 G2 F2 → C1 H1 H6 C6 C1 | 24★★† | 10 Salt, 2 Twos | 13★★★ | 14★★★ / 15★★★ |
+| 017 | 4★★★ | 13★★ | 4★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 8 Salt, 3 Twos | — | 5★★★ / 5★★★ |
+| 018 | 7★★★ | 8★★★ | 7★★★ | A2 A1 B1 B2 → A2 D2 D3 A3 A2 | 28★† | 13 Salt, 3 Threes | 8★★★ | 10★★★ / 8★★★ |
+| 019 | 8★★★ | 9★★★ | 8★★★ | D1 D2 D3 C3 → A1 D1 D4 A4 A1 | 36★† | 13 Salt, 3 Twos, 2 Threes | 8★★★ | 9★★★ / 8★★★ |
+| 020 | 8★★★ | 10★★★ | 8★★★ | G5 H5 H4 G4 → C1 G1 G6 C6 C1 | 30★† | 18 Salt, 3 Threes | 10★★★ | 12★★★ / 10★★★ |
+| 021 | 9★★★ | 12★★★ | 9★★★ | F3 H3 H6 F6 F3 → C2 F2 F6 C6 C2 | 25★† | 13 Salt, 3 Twos | 9★★★ | 13★★★ / 13★★★ |
+| 022 | 8★★★ | 31★† | 8★★★ | E2 E3 E4 E5 → F1 F2 | 31★† | 16 Salt, 3 Threes | 8★★★ | 10★★★ / 9★★★ |
+| 023 | 11★★★ | 10★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 32★† | 11 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
+| 024 | 7★★★ | 9★★★ | 7★★★ | A6 A5 B5 B6 C6 → C6 | 23★† | 8 Salt, 3 Twos, 3 Fours | 7★★★ | 9★★★ / 7★★★ |
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 23★ or 14★★★ | 9★★★ | H1 on move 4 or G3 on move 10 |
-| 022 | Fool | 7★★★ | 5★★★ | C3 on move 4 |
-| 024 | Fool | 5★★★ | 4★★★ | B4 on move 4 |
+| 021 | Fool | 10★★★ or 13★★★ | 11★★★ | G1 on move 5 or H1 on move 6 |
+| 022 | Fool | 25★ | 8★★★ | B3 on move 6 |
+| 024 | Fool | 11★★★ | 7★★★ | D4 on move 3 |
 
 On 021 the opening shuffle is compulsory. The comparison tracks the second Fool.
 
@@ -138,7 +138,7 @@ Saved routes replay a three-star clear, an alternate clear, a recovery after a m
 - **001–002.** The first board guides an adjacent rank-up, an aim, a leap, a one-suit square and a four-suit rectangle. The second board teaches a leap across water and an outline around it.
 - **006.** The guide aims a Coin into the west pan, then aims a Cup into that same pan after its suit symbol changes.
 - **011.** Four Cups of mixed ranks close the diamond. All Cups clear across the board.
-- **016.** Clears 001–010 award the ten journey fragments. The Drawbridge guide fires the Fool, then sweeps through a second cane. Its first clear adds the Fool to the album.
+- **016.** Clears 001–010 award the ten journey fragments. The Drawbridge guide fires the Fool, sweeps through a second cane and delivers three Cups along E6–E5–D5. Its first clear adds the Fool to the album.
 - **021.** An aimed delivery fills the lantern at its current berth. The next stroke targets its new berth. The movement and displaced card settle after the refill.
 - **025.** [The Magician](01-the-magician.md) begins the next chapter.
 
@@ -177,7 +177,7 @@ The Normal boards use the rebalanced pip goals, suit requests, move limits, par 
 | 021 | 7 | 15 | 16 | 18 | 27 · 9/50 |
 | 022 | 10 | 17 | 18 | 21 | 26 · 0/50 |
 | 023 | 3 | 20 | 20 | 19 | 24 · 0/10 · 0/40 |
-| 024 | — | 12 | 15 | 22 | 22 · 0/40 · 21/30 |
+| 024 | — | 13 | 15 | 22 | 22 · 11/40 · 30/30 |
 
 ### Free-play reprises
 
@@ -196,10 +196,10 @@ Far Bank has six berths on a canal that bends from the upper right to the lower 
 
 | Catalog and level | Reference clear | Alternate and recovery | Final-move clear and loss | Winning progress |
 |---|---:|---|---:|---|
-| Shipped 024 | 11 | 11 after an opening setup | 22 | 28 Coin pips |
+| Shipped 024 | 10 | 11 at D4, 10 after opening with A4 B4 B5 A5 A4 | 20 | 28 Coin pips |
 | Shipped 025 | 16 with Link | 17 without Link, 17 after a mid-deal miss | 22 | 16 Coin, 41 Wand and 48 Sword pips |
 
-The saved runs cover aiming into a moving berth and preparing a later one. The iPhone 17e simulator on iOS 27.0 replayed the reference clears and returned to the path in Scenic, Minimal and Abstract. Ranked Far Bank keeps the cord prerequisite. Its reference uses the Fool and canes, its alternate leaves the Fool on board, and its recovery clears on the final move. It has a 40-pip fare and a 22-move limit. Simulated clear rates are 52–57% in the shipped deals and 60% in ranked Far Bank. [Shipped routes](../../test/campaign_replays.dart) · [Ranked routes](../../test/marks_replays.dart) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
+In the marker archive, moving the canal up one row keeps both banks accessible. The 20-move limit restores Hard pacing and leaves 10 moves to spare on the recovery route. The two main clears finish at D5 and D4. The losing line spends all moves without scoring. Ranked Far Bank keeps the cord prerequisite. The reference uses the Fool and canes, the alternate leaves the Fool on board, and the recovery clears on the final move after opening with A1 C1 C3 A3 A1. The shorter layout uses a fresh ranked supply and gives one more move for par. The simulated clear rate was 65% in each archive. [Shipped routes](../../test/campaign_replays.dart) · [Ranked routes](../../test/marks_replays.dart) · [Difficulty ledger](../../test/campaign_difficulty_debt.dart)
 
 ### Cane sweeps
 
@@ -212,6 +212,10 @@ The references for 016–023 replayed through touch input on an iPhone 18 Pro si
 A fixed free-play stroke after each guide was replayed across 128 refill seeds on each debut board. The test verifies that 001 forms a new square and 011 forms a new diamond on roughly half of eligible refills. The sample counts shapes completed by a newly dealt card. [Shape practice rules](../mechanics.md#gravity-and-supply) · [Refill checks](../../test/marks_test.dart)
 
 ## Shipped calibration record
+
+The Drawbridge now asks for three Cups at the inlet. The revised guide and supply preserve the second basin after the three-Cup delivery. The [archive replay](../../test/campaign_replays.dart) and [difficulty check](../../test/campaign_difficulty_test.dart) cover the change.
+
+The revised Market Day moves the Cup inlet to H4 and the Coin pan to E7. A player can trace C7 D7 twice to make and deliver a Two. The revised supply gives the pan approaches from both sides. The [saved routes](../../test/campaign_replays.dart) clear in 19 and 21 moves and recover in 20 after opening with C6 C7. The last-move win and loss both take 27 moves. The loss ends with 4 Wand points, all Cups and no payments. The [difficulty check](../../test/campaign_difficulty_test.dart) found the 19-move delivery route. The revised par and limit keep the previous margin of two moves to par and eight to the limit. Simulated players cleared 80% of attempts.
 
 Under the previous rules, these verified clears leave more spare moves than the Normal target. They predate this revision and will be replaced. Level numbers are the shipped ones.
 

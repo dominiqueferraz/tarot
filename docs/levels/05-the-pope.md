@@ -4,7 +4,7 @@ The traveller brings Tin and Copper to the casting floor. After the pour, the Po
 
 ## Authored playtest deals
 
-Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears in the supply on the boards that request it. Iron stays fixed until broken. All four suits, blanks and unlocked ranks use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 121 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
+Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears in the supply on the boards that request it. Iron stays fixed until broken. All four suits, blanks and unlocked ranks outside the goals use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 121 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
 
 | Place and errand | Role | Rank and extra goals | Trump | Decision and payoff |
 |---|---|---|---|---|
@@ -35,47 +35,47 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 121 | 5★★★ | 6★★★ | 24★† | B3 B4 → G5 | 24★† | 1 Salt | 5★★★ | 24★† / 8★★★ |
-| 122 | 6★★★ | 7★★★ | 11★★★ | C4 D4 E4 → D4 | 26★† | 1 Salt | 6★★★ | 7★★★ / 11★★★ |
-| 123 | 6★★★ | 7★★★ | 9★★★ | C1 C2 D2 → B1 | 24★† | 1 Sulfur | 7★★★ | 24★† / 6★★★ |
-| 124 | 3★★★ | 4★★★ | 12★★ | A5 D5 D7 A7 A5 → C1 D1 D6 C6 C1 | 16★† | 1 Sulfur | 3★★★ | 3★★★ / 14★ |
-| 125 | 7★★★ | 7★★★ | 12★★★ | E5 → F2 F1 | 24★† | 1 Sulfur | 7★★★ | 10★★★ / 12★★★ |
-| 126 | 8★★★ | 8★★★ | 10★★★ | F5 G5 → F5 G5 | 24★† | 1 Salt | 8★★★ | 24★† / 8★★★ |
-| 127 | 6★★★ | 7★★★ | 8★★★ | C2 E2 E3 C3 C2 → C2 | 24★† | 1 Sulfur | 7★★★ | 8★★★ / 6★★★ |
-| 128 | 6★★★ | 7★★★ | 7★★★ | C4 → C3 | 24★† | 1 Sulfur | 7★★★ | 7★★★ / 8★★★ |
-| 129 | 6★★★ | 10★★ | 7★★★ | E6 E5 D5 C5 → D6 C6 | 15★† | 1 Salt | 6★★★ | 13★ / 8★★ |
-| 130 | 5★★★ | 5★★★ | 7★★★ | C5 B5 A5 → A3 D3 D6 A6 A3 | 24★† | 1 Tin | 5★★★ | 16★★ / 5★★★ |
-| 131 | 6★★★ | 7★★★ | 7★★★ | B6 A6 A7 → B2 B3 C3 | 24★† | 1 Tin | 6★★★ | 15★★ / 7★★★ |
-| 132 | 7★★★ | 11★★★ | 13★★ | D3 D2 C2 → D2 G2 G4 D4 D2 | 24★† | 1 Sulfur | 7★★★ | 11★★★ / 11★★★ |
-| 133 | 6★★★ | 7★★★ | 17★★ | B4 → B5 G5 G6 B6 B5 | 28★† | 1 Salt | 6★★★ | 7★★★ / 21★★ |
-| 134 | 5★★★ | 6★★★ | 12★★★ | B5 F5 F7 B7 B5 → A3 | 24★† | 1 Sulfur | 5★★★ | 6★★★ / 12★★★ |
-| 135 | 5★★★ | 5★★★ | 12★★★ | D4 → C3 | 24★† | 1 Sulfur | 5★★★ | 24★† / 12★★★ |
-| 136 | 7★★★ | 8★★★ | 10★★★ | B8 C8 → E5 | 24★† | 1 Six | 7★★★ | 8★★★ / 10★★★ |
-| 137 | 5★★★ | 6★★★ | 16★★ | D6 D7 → B6 | 28★† | 1 Salt | 5★★★ | 7★★★ / 16★★ |
-| 138 | 6★★★ | 8★★★ | 9★★ | C2 E2 E7 C7 C2 → C7 | 17★† | 1 Sulfur | 6★★★ | 17★† / 9★★ |
-| 139 | 5★★★ | 9★★★ | 10★★★ | A2 C2 C7 A7 A2 → A2 C2 C5 A5 A2 | 26★† | 1 Sulfur | 5★★★ | 12★★★ / 6★★★ |
-| 140 | 7★★★ | 7★★★ | 8★★★ | F4 F3 → A4 D4 D6 A6 A4 | 24★† | 1 Sulfur | 7★★★ | 24★† / 8★★★ |
+| 121 | 6★★★ | 8★★★ | 8★★★ | E2 D2 C2 → C2 | 26★† | 7 Salt, 7 Sulfur, 2 Twos, 3 Tin, 3 Copper | 6★★★ | 11★★★ / 19★★ |
+| 122 | 10★★★ | 20★★ | 10★★★ | C3 C4 C5 → B6 B5 B4 | 29★† | 2 Salt, 3 Twos, 7 Tin | 10★★★ | 12★★★ / 28★ |
+| 123 | 7★★★ | 10★★★ | 7★★★ | B3 B2 A2 A3 A4 B4 → B4 | 36★† | 5 Salt, 7 Sulfur, 3 Fives, 3 Tin, 5 Copper | 10★★★ | 14★★★ / 7★★★ |
+| 124 | 6★★★ | 6★★★ | 6★★★ | E8 E7 E6 F6 F5 → F6 | 22★† | 8 Salt, 5 Sulfur, 3 Fours, 5 Tin | 6★★★ | 12★★ / 7★★★ |
+| 125 | 6★★★ | 24★ | 8★★★ | C5 C4 C3 → D5 | 25★† | 7 Salt, 3 Sulfur, 1 Two, 3 Tin | 6★★★ | 13★★ / 9★★★ |
+| 126 | 6★★★ | 36★† | 6★★★ | F1 E1 D1 D2 E2 E3 D3 D4 → D4 | 36★† | 3 Salt, 3 Sulfur, 2 Sevens, 3 Copper | 6★★★ | 36★† / 8★★★ |
+| 127 | 5★★★ | 7★★★ | 5★★★ | C1 B1 B2 C2 D2 E2 E3 E4 → C6 | 28★† | 6 Salt, 5 Sulfur, 3 Sevens, 8 Tin | 5★★★ | 7★★★ / 7★★★ |
+| 128 | 8★★★ | 9★★★ | 8★★★ | D6 D5 D4 D3 C3 C4 B4 B3 → B4 | 36★† | 7 Salt, 4 Sulfur, 3 Sevens, 8 Tin, 4 Copper | 8★★★ | 18★★★ / 8★★★ |
+| 129 | 6★★★ | 6★★★ | 6★★★ | F6 → B3 F3 F6 B6 B3 | 12★† | 6 Salt, 6 Sulfur, 3 Fours, 3 Tin, 3 Copper | 6★★★ | 6★★★ / 6★★★ |
+| 130 | 10★★★ | 30★† | 10★★★ | E4 → B4 B3 B2 B1 | 30★† | 5 Salt, 3 Threes, 3 Tin | 10★★★ | 17★★ / 12★★★ |
+| 131 | 7★★★ | 7★★★ | 9★★★ | E3 E2 F2 → E2 | 24★† | 4 Salt, 5 Sulfur, 3 Twos, 4 Tin | 7★★★ | 11★★★ / 12★★★ |
+| 132 | 9★★★ | 18★★★ | 9★★★ | D5 → G5 F5 F4 | 36★† | 6 Salt, 5 Sulfur, 3 Fives, 1 Tin | 9★★★ | 9★★★ / 13★★★ |
+| 133 | 7★★★ | 30★ | 7★★★ | F2 E2 D2 D1 C1 B1 → B1 | 35★† | 1 Salt, 4 Sulfur, 3 Fives, 5 Tin, 4 Iron | 7★★★ | 10★★★ / 7★★★ |
+| 134 | 6★★★ | 19★★ | 6★★★ | E5 E4 E3 F3 F2 G2 G1 F1 → C2 G2 G5 C5 C2 | 34★† | 9 Salt, 6 Sulfur, 3 Sevens, 5 Tin | 6★★★ | 19★★ / 9★★★ |
+| 135 | 8★★★ | 29★ | 9★★★ | C6 C5 C4 C3 B3 → B3 | 31★† | 3 Salt, 4 Sulfur, 2 Fours, 5 Tin, 2 Copper | 8★★★ | 9★★★ / 10★★★ |
+| 136 | 8★★★ | 8★★★ | 8★★★ | E3 → C2 G2 G7 C7 C2 | 32★† | 9 Salt, 5 Sulfur, 3 Sixs, 6 Tin | 8★★★ | 8★★★ / 8★★★ |
+| 137 | 9★★★ | 10★★★ | 9★★★ | E5 D5 C5 C4 B4 → B1 E1 E6 B6 B1 | 29★† | 3 Salt | 9★★★ | 28★ / 9★★★ |
+| 138 | 7★★★ | 22★† | 7★★★ | G4 F4 E4 E3 E2 → D4 | 22★† | 10 Salt, 9 Sulfur, 3 Fours, 5 Tin, 5 Copper | 7★★★ | 14★★ / 8★★★ |
+| 139 | 6★★★ | 7★★★ | 6★★★ | A2 B2 C2 D2 D3 D4 C4 C5 → B1 E1 E7 B7 B1 | 36★† | 7 Salt, 5 Sulfur, 3 Sevens, 4 Tin, 4 Copper | 6★★★ | 9★★★ / 8★★★ |
+| 140 | 6★★★ | 10★★★ | 6★★★ | H3 G3 G2 G1 F1 E1 D1 C1 → B1 D1 D7 B7 B1 | 34★† | 6 Salt, 7 Sulfur, 3 Sevens, 6 Tin, 7 Copper | 6★★★ | 7★★★ / 7★★★ |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 128 | Empress | 6★★★ | 7★★★ | C4 on move 1 |
-| 131 | Rite | 6★★★ or 7★★★ | 10★★★ | C4 on move 1 or E4 on move 1 |
-| 132 | Rite | 7★★★ | 17★★ | E4 on move 1 |
-| 133 | Rite | 6★★★ | 9★★★ | D2 on move 1 |
-| 134 | Rite | 5★★★ | 23★ | D4 on move 1 |
-| 135 | Popess | 5★★★ | 5★★★ | D4 on move 1 |
-| 136 | Rite | 7★★★ | 13★★ | B4 on move 1 |
-| 137 | Rite | 5★★★ | 6★★★ | D5 on move 2 |
-| 138 | Rite | 6★★★ | 8★★★ | C3 on move 1 |
-| 138 | Emperor | 6★★★ | 8★★★ | C5 on move 1 |
-| 139 | Rite | 5★★★ | 9★★★ | E4 on move 1 |
-| 140 | Rite | 7★★★ | 13★★ | D4 on move 1 |
+| 128 | Empress | 9★★★ | 8★★★ | C4 on move 1 |
+| 131 | Rite | 7★★★ or 15★★ | 11★★★ | C4 on move 1 or E4 on move 1 |
+| 132 | Rite | 9★★★ | 18★★★ | E4 on move 1 |
+| 133 | Rite | 7★★★ | 30★ | D2 on move 1 |
+| 134 | Rite | 6★★★ | 25★★ | D4 on move 1 |
+| 135 | Popess | 8★★★ | 10★★★ | D5 on move 2 |
+| 136 | Rite | 8★★★ | 16★★★ | B4 on move 1 |
+| 137 | Rite | 9★★★ | 23★ | E6 on move 4 |
+| 138 | Rite | 7★★★ | 22★† | C3 on move 1 |
+| 138 | Emperor | 7★★★ | 22★† | C5 on move 1 |
+| 139 | Rite | 6★★★ | 20★★ | C6 on move 1 |
+| 140 | Rite | 6★★★ | 17★★★ | D7 on move 1 |
 
-On 127 the seven-pip fill clears in 6 moves. On 131 the first shot from C4 triggers a repeat and the returning cross repeats C6 on move six. On 138 using both Order and Rite clears in 6 moves.
+On 127 the seven-pip fill clears in five moves. On 131 the nine-move route repeats E4 on move one and F3 on move six. On 138 using both Order and Rite clears in seven moves.
 
-## Playtest checks
+## Earlier playtest checks
 
 The [campaign calibration](README.md#playable-campaign-calibration) uses two simulated cohorts of 256 attempts per profile per deal. The chapter retains all difficulty tiers. Two ordinary pips trade places on 139 to break up the fast opening sequence.
 

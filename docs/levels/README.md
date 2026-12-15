@@ -18,6 +18,31 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
+### Building requested ranks
+
+The [campaign](../../assets/puzzles/elements.json) revision raised starting quotas on 117 boards. All 140 playable deals pass the [minimum quota checks](../../test/element_campaign_test.dart). The [archive check](../../test/fool_deal_test.dart) includes the revised Drawbridge. The rank supply change affects 016–140. Move limits changed on 113 boards. All tiers, seeds and board dimensions stayed the same.
+
+The [card checks](../../test/element_campaign_test.dart) inspect the arrivals before each blast and after the final fall on saved routes. The [move-order checks](../../test/element_move_orders_test.dart) exercise alternatives after the compulsory strokes. The [English Scenic touch replay](../../test/element_touch_replay.dart) covered all 140 levels at 393 × 852 Android widget dimensions. A separate iOS simulator run played the five-goal deal on 042 through to the win screen.
+
+The two cohorts together give 512 simulated attempts per profile per level. From 012, the average player cleared 80.3% on the 114 Normal boards, 51.1% on the seven Hard boards and 26.4% on the eight Extra Hard boards. The combined estimates on 030, 088 and 098 were above their target bands. Those on 107 and 113 were below. None failed the two-cohort interval check. On 049 the saved six-move clear earns three stars, though no average-player holdout win did.
+
+The [simulated player](../../test/element_play_calibration.dart) can notice a matching fill when paying attention to a rank. To measure how much this matters, the comparison below repeats the same seeds on the same deals using the earlier random sample of card actions. Each figure counts average-player wins out of 512. Long builds are the main risk to check with human players.
+
+| Level | Matching fill in view when focused | Random card actions |
+|---|---:|---:|
+| 042 | 428 | 407 |
+| 086 | 421 | 224 |
+| 127 | 393 | 197 |
+| 140 | 429 | 151 |
+
+The results below describe earlier versions of the deals.
+
+### Earlier board size revision
+
+The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives on all four free reference turns in 005 and 010 and all six in 050. Each supports a pair of independent scoring strokes in either order and opposite goal completion orders. Both simulated profiles cleared all 512 attempts on each of the two opening boards. On 050 the average profile cleared 226 of 256 calibration attempts and 213 of 256 holdout attempts. The combined 85.7% was just above the Normal band. The holdout was within it and the recommended limit matched the existing one. These are simulated results.
+
+On the iPhone 17e test simulator (iOS 27.0), touch replays cleared 005, 010 and 050 and the three resized archive boards in English Scenic mode and returned to the path. The full playable campaign also passed the [Android widget replay](../../test/element_board_ui_test.dart) at 393 × 852.
+
 ### Element shapes and ordinary blanks
 
 The [shape fill](../mechanics.md#playable-fool-prologue) revision keeps every quota, guide stroke and refill seed. The Salt lesson on 016 now includes an edge blank. Four Normal levels initially cleared slightly above 85% across the two average-player cohorts. Swapping two opening pips on 052 and 131 or trimming one move on 057 and 085 kept the reference clears and brought all four back into range.

@@ -175,12 +175,15 @@ void main() {
       (tester) async {
         final deal = await open(tester, '031', CardEdition.scenic, fast: fast);
         final face = tester.getRect(wall('C3'));
-        expect(face.left, closeTo(tester.getRect(wall('B3')).right, .001));
-        final step =
-            tester.getSize(find.byKey(const Key('element-board'))).width /
-            deal.size.columns;
-        expect(face.width, closeTo(step, .001));
-        expect(face.height, closeTo(step, .001));
+        final board = tester.getRect(find.byKey(const Key('element-board')));
+        final step = board.width / deal.size.columns;
+        final cell =
+            board.topLeft + Offset(2 * step, 2 * step) & Size.square(step);
+        expect(face, rectMoreOrLessEquals(cell.deflate(step * .05)));
+        expect(
+          face.left - tester.getRect(wall('B3')).right,
+          closeTo(step * .10, .001),
+        );
         for (final (i, label) in ['A1', 'B1', 'C1', 'D1', 'E1', 'F1'].indexed) {
           final state = await marks(tester, label);
           expect(state.intact, hasLength(i + 1));
@@ -259,6 +262,6 @@ void main() {
     expect((await marks(tester, 'C5')).transparent, greaterThan(0));
     await tester.pumpAndSettle();
     expectRefilled(tester, deal, 'C5');
-    expectRemaining(tester, 0);
+    expectRemaining(tester, 2);
   });
 }

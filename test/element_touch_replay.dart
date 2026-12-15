@@ -1489,7 +1489,7 @@ Future<void> replayElementChapter(
       await captureOpening?.call('scenic-${puzzle.id}-complete');
     }
     final expectedStars = switch (puzzle.id) {
-      '021' => 1,
+      '021' => 3,
       '109' => 2,
       '044' || '046' => 1,
       _ => deal.stars,

@@ -163,16 +163,16 @@
       "id": "010",
       "scene": "breadStall",
       "textKey": "marketDay",
-      "board": ["OCC.SWWO", "WWW.CCSO", "CLO.WSOO", "WWWCSOCC", "OCSCCCCC", ".OWWWCLC", "COSWWCCC", "WOOWCOW.", "OOOL.CCC", "C.SOO.S."],
+      "board": ["OCC.SWWO", "WWW.CCSO", "CLO.WSOO", "WWWCSOCL", "OCSCCCCC", ".WOOWCCO", "CSOOLOOC", "OOOC.CCC"],
       "targets": [
         {"cell": "B3", "suit": "W", "quota": 31, "label": "marketLamp"},
-        {"cell": "G6", "suit": "C", "quota": 31, "label": "marketInlet"},
-        {"cell": "D9", "label": "paymentPan", "requirements": {"O": 2}, "quota": 6}
+        {"cell": "H4", "suit": "C", "quota": 31, "label": "marketInlet"},
+        {"cell": "E7", "label": "paymentPan", "requirements": {"O": 2}, "quota": 5}
       ],
-      "moves": 29,
+      "moves": 27,
       "difficulty": "normal",
-      "par": 23,
-      "refill": {"type": "ribbons", "seed": 57, "columns": ["WWCOCWC", "WSWCOOO", "WCWOOCOO", "WSOCOOOO", "COWSCCWC", "CSCOCWWC", "WCOSCCWC", "SCCOWCWC"]}
+      "par": 21,
+      "refill": {"type": "ribbons", "seed": 57, "columns": ["WWCOCWC", "WSCWOOO", "WCSOOOWO", "WSOCOOOO", "COOSCOCW", "OSCOCOWC", "WCOOCCOC", "SCCOWCWC"]}
     },
     {
       "id": "011",
@@ -246,10 +246,10 @@
       "id": "016",
       "scene": "drawbridge",
       "textKey": "drawbridge",
-      "board": ["SWWCC", ".SSCC", "LSWCW", "WSWCC", "WSLCC", ".WSCC", "WSWCC"],
+      "board": ["SWWCC", ".SSCW", "LSWCC", "WSWCC", "WSLCC", ".WSCC", "WSWCC"],
       "targets": [
-        {"cell": "A3", "suit": "C", "quota": 2, "label": "drawbridgeInlet"},
-        {"cell": "C5", "suit": "C", "quota": 84, "label": "landingBasin"}
+        {"cell": "A3", "suit": "C", "quota": 3, "label": "drawbridgeInlet"},
+        {"cell": "C5", "suit": "C", "quota": 85, "label": "landingBasin"}
       ],
       "moves": 28,
       "difficulty": "normal",
@@ -257,7 +257,7 @@
       "refill": {"type": "ribbons", "seed": 31, "columns": ["WS", "WS", "SW", "COC", "CCC"]},
       "guide": [
         {"cue": "linkSquare", "path": "A3 C3 C5 A5 A3", "hint": [2.3, 5.15, "top"], "arrivals": ["WS", "WSW", "WS", "", ""]},
-        {"cue": "linkedAim", "path": "E5 D5", "hint": [4.0, 4.1, "bottom"], "arrivals": ["", "", "", "C", "C"]}
+        {"cue": "linkedAim", "path": "E6 E5 D5", "hint": [4.0, 4.1, "bottom"], "arrivals": ["", "", "", "C", "CC"]}
       ],
       "link": "loaned"
     },
@@ -365,13 +365,13 @@
       "id": "024",
       "scene": "farBank",
       "textKey": "farBank",
-      "board": ["COOWWS.", "SOSCC..", "WWSO..O", "OOO..OO", "SOO..CO", "WWO..CC", "OW..OSW", "W..OOCW", "..WCOOC"],
-      "target": {"cell": "E4", "suit": "O", "quota": 28, "label": "skiffFare"},
-      "moves": 22,
+      "board": ["COOWWS.", "SOSCC..", "OOO..OO", "SOO..CO", "WWO..CC", "OW..OSW", "W..OOCW", "..WCOOC"],
+      "target": {"cell": "E3", "suit": "O", "quota": 28, "label": "skiffFare"},
+      "moves": 20,
       "difficulty": "hard",
-      "par": 17,
+      "par": 16,
       "refill": {"type": "ribbons", "seed": 0, "columns": ["OOW", "OSOOW", "OOOWC", "OSC", "OOWSO", "COOW", "OOCSW"]},
-      "markerCircuit": {"cells": "E4 E5 E6 D6 D5 D4"}
+      "markerCircuit": {"cells": "E3 E4 E5 D5 D4 D3"}
     },
     {
       "id": "025",

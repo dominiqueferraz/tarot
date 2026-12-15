@@ -81,14 +81,14 @@ void main() {
   test('the remaining wall at E5 keeps Compositors’ Gallery open', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '049');
     final deal = ElementDeal(puzzle);
-    expect(deal.level.goals[ElementTile.stone], 2);
+    expect(deal.level.goals[ElementTile.stone], 3);
     for (final stroke in magicianReplays['049']!['loss']!.split(';')) {
       final path = stroke.split(' ').map(deal.size.parseCell).toList();
       expect(deal.play(path), isTrue, reason: stroke);
     }
     expect(deal.wallStrengthAt(deal.size.parseCell('C3')), 0);
     expect(deal.wallStrengthAt(deal.size.parseCell('E5')), 2);
-    expect(deal.progress[ElementTile.stone], 1);
+    expect(deal.progress[ElementTile.stone], 2);
     for (final goal in deal.level.goals.entries) {
       if (goal.key == ElementTile.stone) continue;
       expect(deal.progress[goal.key], greaterThanOrEqualTo(goal.value));

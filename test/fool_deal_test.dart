@@ -92,6 +92,23 @@ PuzzleDefinition _linkBoard({
 );
 
 void main() {
+  test('archive targets start at three or more', () {
+    for (final file in ['fool', 'marks']) {
+      final levels = PuzzleCatalog.parse(
+        File('assets/puzzles/$file.json').readAsStringSync(),
+      );
+      for (final puzzle in levels.puzzles) {
+        for (final target in puzzle.targets.values) {
+          expect(
+            target.quota,
+            greaterThanOrEqualTo(3),
+            reason: '$file ${puzzle.id} ${target.label}',
+          );
+        }
+      }
+    }
+  });
+
   test(
     'campaign keeps one opening per numbered level and stages the lessons',
     () {
@@ -143,6 +160,26 @@ void main() {
     },
   );
 
+  test('catalogs reject a ninth column or row, including water', () {
+    for (final board in [
+      ['WLWWWWWW.'],
+      ['WL', ...List.filled(7, 'WW'), '..'],
+    ]) {
+      expect(
+        () => _puzzle(board, [
+          {'cell': 'B1', 'suit': 'W', 'quota': 1, 'label': 'trailMarker'},
+        ]),
+        throwsA(
+          isA<FormatException>().having(
+            (error) => error.message,
+            'message',
+            contains('8 columns and 8 rows'),
+          ),
+        ),
+      );
+    }
+  });
+
   test('larger boards recur irregularly with mid-sized boards most common', () {
     final stretch = catalog.puzzles.skip(9);
     expect(
@@ -151,7 +188,7 @@ void main() {
           if (puzzle.size.cellCount > 49)
             (puzzle.id, puzzle.size.columns, puzzle.size.rows),
       ],
-      [('010', 8, 10), ('018', 8, 8), ('024', 7, 9)],
+      [('010', 8, 8), ('018', 8, 8), ('024', 7, 8)],
     );
     expect(
       stretch.where((puzzle) {
@@ -473,7 +510,7 @@ void main() {
       expect(deal.play(puzzle.guide.first.path, armLink: true), isNotNull);
       expect(inlets.map(deal.progressAt), [0, 0]);
       expect(deal.play(puzzle.guide[1].path), isNotNull);
-      expect(inlets.map(deal.progressAt), [2, 2]);
+      expect(inlets.map(deal.progressAt), [3, 3]);
       expect(deal.guide, isNull);
       expect(deal.won, isFalse);
       for (final route in campaignClears[puzzle.id]!.skip(

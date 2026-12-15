@@ -59,7 +59,7 @@ void main() {
       expect(segment, findsNothing);
       expect(
         tester.widget<Text>(find.byKey(const Key('goal-remaining-I'))).data,
-        '0',
+        '2',
       );
       expect(tester.takeException(), isNull);
     },

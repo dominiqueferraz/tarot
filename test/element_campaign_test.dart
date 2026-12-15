@@ -160,8 +160,22 @@ void main() {
       final number = int.parse(puzzle.id);
       final level = puzzle.elements!;
       final goals = level.goals;
+      expect(
+        level.stones.length,
+        greaterThanOrEqualTo(goals[ElementTile.stone] ?? 0),
+        reason: puzzle.id,
+      );
+      expect(
+        level.ironCells.length,
+        greaterThanOrEqualTo(goals[ElementTile.iron] ?? 0),
+        reason: puzzle.id,
+      );
       final ranks = goals.keys.where((tile) => tile.numbered);
-      expect(goals.values, everyElement(greaterThan(0)), reason: puzzle.id);
+      expect(
+        goals.values,
+        everyElement(greaterThanOrEqualTo(3)),
+        reason: puzzle.id,
+      );
       expect(
         goals.containsKey(ElementTile.salt),
         number >= 16,
@@ -180,6 +194,11 @@ void main() {
       expect(ranks, isNotEmpty, reason: puzzle.id);
       for (final rank in ranks) {
         expect(rank.cardSuit, isNull, reason: puzzle.id);
+        expect(
+          level.opening.where((tile) => tile.rank == rank.rank).length,
+          lessThan(goals[rank]!),
+          reason: puzzle.id,
+        );
         expect(
           rank.rank,
           inInclusiveRange(2, level.maxRank),
@@ -333,9 +352,9 @@ void main() {
   });
   test('the Market Day field and the suit-to-card lesson survive a retry', () {
     final market = catalog.puzzles[9];
-    expect((market.size.columns, market.size.rows), (8, 10));
+    expect((market.size.columns, market.size.rows), (8, 8));
     final deal = ElementDeal(catalog.puzzles[4]);
-    expect((deal.size.columns, deal.size.rows), (8, 9));
+    expect((deal.size.columns, deal.size.rows), (8, 8));
     for (final (step, rank) in [2, 2, 3].indexed) {
       final trace = deal.lesson!;
       final endpoint = trace.last;
@@ -576,7 +595,7 @@ void main() {
   test('both guided squares fire a card beyond their outline', () {
     for (final (id, step, kind, span, source, tile, targets) in [
       ('005', 6, ElementMove.rectangle, 3, 'B3', ElementTile.cup2, ['B4']),
-      ('005', 7, ElementMove.rectangle, 4, 'D8', ElementTile.sword3, ['E8']),
+      ('005', 7, ElementMove.rectangle, 4, 'D7', ElementTile.sword3, ['E7']),
     ]) {
       final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
       final deal = ElementDeal(puzzle), at = puzzle.size.parseCell;
@@ -602,7 +621,7 @@ void main() {
         expect(shot.refillBefore!.board[at('B2')], ElementTile.sword);
         expect(shot.footprint, {'B2', 'A3', 'C3', 'B4'}.map(at).toSet());
       } else {
-        expect(shot.footprint, {'C8', 'E8'}.map(at).toSet());
+        expect(shot.footprint, {'C7', 'E7'}.map(at).toSet());
       }
       for (final cell in targets.map(at)) {
         expect(shape.resolutions.first.disappearing, isNot(contains(cell)));
@@ -1185,9 +1204,11 @@ void main() {
             droppedCard = true;
             expect(tile.rank, inInclusiveRange(2, opening.level.maxRank));
             expect(tile.cardSuit?.pip, isTrue);
-            if (opening.level.stagedRefills) {
-              expect(opening.level.goals.containsKey(tile.goalKey), isFalse);
-            }
+            expect(
+              opening.level.goals.containsKey(tile.goalKey),
+              isFalse,
+              reason: '${puzzle.id} dealt ${tile.name}',
+            );
           }
         }
       }
@@ -1223,7 +1244,6 @@ void main() {
           .skip(2)
           .where(
             (rank) =>
-                !opening.level.stagedRefills ||
                 opening.level.goals.keys.every((goal) => goal.rank != rank),
           );
       expect(droppedCard, eligibleRanks.isNotEmpty, reason: puzzle.id);

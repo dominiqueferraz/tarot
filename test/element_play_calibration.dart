@@ -72,7 +72,10 @@ class _Player {
   late final double lapse, temperature, diamondChance, chainBlur;
   late final double shapePreference, cardPreference;
 
-  List<ElementStroke> notice(List<ElementStroke> options) {
+  List<ElementStroke> notice(
+    List<ElementStroke> options,
+    Set<ElementTile> focus,
+  ) {
     final seeDiamond = random.nextDouble() < diamondChance;
     final outlines = <ElementStroke>[], chains = <ElementStroke>[];
     final actions = <ElementStroke>[];
@@ -103,6 +106,13 @@ class _Player {
     };
     chains.sort((a, b) => reach[b]!.compareTo(reach[a]!));
     actions.shuffle(random);
+    final buildIndex = actions.indexWhere(
+      (action) =>
+          (action.kind == ElementMove.make ||
+              action.kind == ElementMove.crackFire) &&
+          focus.any((goal) => goal.rank == action.path.length - 1),
+    );
+    if (buildIndex >= cards) actions[0] = actions[buildIndex];
     final noticed = [
       ...outlines.take(shapes),
       ...chains.take(traces),
@@ -256,7 +266,7 @@ ElementAttempt simulateElementPlayer(
       }
       final focus = elementGoalFocus(remaining, style, attention);
       final noticed = [
-        for (final stroke in player.notice(options))
+        for (final stroke in player.notice(options, focus))
           (
             stroke: stroke,
             advances: visibleElementAdvances(deal, stroke, remaining),

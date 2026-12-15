@@ -11,7 +11,7 @@ const campaignDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   '007': {DifficultyCheck.approaches: 1, DifficultyCheck.loopShare: 0.550},
   '008': {DifficultyCheck.drought: 6},
   '009': {DifficultyCheck.approaches: 1, DifficultyCheck.loopShare: 0.525},
-  '010': {DifficultyCheck.approaches: 1, DifficultyCheck.loopShare: 0.515},
+  '010': {DifficultyCheck.approaches: 1},
   '011': {DifficultyCheck.threeStars: 0.667, DifficultyCheck.approaches: 1},
   '012': {DifficultyCheck.approaches: 1, DifficultyCheck.loopShare: 0.613},
   '014': {DifficultyCheck.approaches: 1, DifficultyCheck.loopShare: 0.580},
@@ -20,12 +20,7 @@ const campaignDifficultyDebt = <String, Map<DifficultyCheck, num>>{
   '021': {DifficultyCheck.approaches: 1},
   '022': {DifficultyCheck.approaches: 1},
   '023': {DifficultyCheck.loopShare: 0.691},
-  '024': {
-    DifficultyCheck.clears: 0.56667,
-    DifficultyCheck.approaches: 1,
-    DifficultyCheck.drought: 6,
-    DifficultyCheck.outcomeSpread: 0.59091,
-  },
+  '024': {DifficultyCheck.approaches: 1},
   '025': {
     DifficultyCheck.clears: 0.51667,
     DifficultyCheck.supplySwing: 0.17094,

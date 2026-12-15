@@ -17,8 +17,17 @@ ElementRun probeElementLevel(
   final route = <List<int>>[];
   var recovered = false;
   while (!deal.finished) {
+    final missingRanks = {
+      for (final goal in deal.level.goals.entries)
+        if (goal.key.numbered && (deal.progress[goal.key] ?? 0) < goal.value)
+          goal.key.rank,
+    };
+    final ranksToMake = {
+      for (final rank in missingRanks)
+        if (!deal.board.any((tile) => tile.rank == rank)) rank,
+    };
     final options = deal
-        .options(traceDepth: seed % 5 == 0 ? 7 : 4)
+        .options(traceDepth: seed % 5 == 0 ? 7 : ranksToMake.fold(4, max))
         .where(
           (move) =>
               deal.lesson != null ||
@@ -70,6 +79,17 @@ ElementRun probeElementLevel(
       if (!seesDiamonds && shapes.isEmpty && cards.isEmpty && traces.isEmpty) {
         shapes.addAll(options.where((m) => m.kind == ElementMove.diamond));
       }
+      final build = cards
+          .where(
+            (move) =>
+                move.kind == ElementMove.make &&
+                ranksToMake.contains(move.path.length - 1),
+          )
+          .firstOrNull;
+      if (build != null) {
+        cards.remove(build);
+        cards.insert(0, build);
+      }
       options
         ..clear()
         ..addAll(shapes.take(3))
@@ -82,15 +102,6 @@ ElementRun probeElementLevel(
         style == ElementPlayStyle.search &&
         (seed % 7 == 6 ||
             seed % 4 == 1 && !recovered && gains.any((n) => n < bestGain));
-    final missingRanks = {
-      for (final goal in deal.level.goals.entries)
-        if (goal.key.numbered && (deal.progress[goal.key] ?? 0) < goal.value)
-          goal.key.rank,
-    };
-    final ranksToMake = {
-      for (final rank in missingRanks)
-        if (!deal.board.any((tile) => tile.rank == rank)) rank,
-    };
     var best = -double.infinity, choice = 0;
     for (var i = 0; i < options.length; i++) {
       final move = options[i];

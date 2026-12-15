@@ -37,44 +37,44 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 101 | 9★★★ | 10★★★ | 12★★★ | B4 F4 F6 B6 B4 → B1 B2 C2 | 24★† | 1 Salt | 9★★★ | 24★† / 12★★★ |
-| 102 | 7★★★ | 7★★★ | 8★★★ | E3 D3 D2 → D4 | 24★† | 1 Salt | 7★★★ | 15★★ / 7★★★ |
-| 103 | 5★★★ | 12★★★ | 7★★★ | C2 C1 → A2 B2 | 26★† | 1 Iron | 5★★★ | 6★★★ / 7★★★ |
-| 104 | 6★★★ | 8★★★ | 9★★★ | B3 → B4 B3 C3 | 18★† | 1 Sulfur | 8★★★ | 9★★★ / 10★★ |
-| 105 | 7★★★ | 9★★★ | 11★★★ | D5 D4 D3 C3 C2 → C3 | 24★† | 1 Salt | 7★★★ | 9★★★ / 10★★★ |
-| 106 | 6★★★ | 8★★★ | 9★★★ | B5 C5 C4 D4 → D2 C2 C3 B3 | 24★† | 1 Salt | 7★★★ | 20★ / 7★★★ |
-| 107 | 5★★★ | 6★★★ | 12★★★ | A4 B4 B5 A5 A4 → B4 | 25★† | 1 Iron | 5★★★ | 6★★★ / 12★★★ |
-| 108 | 5★★★ | 6★★★ | 7★★★ | C4 → B2 | 25★† | 1 Salt | 6★★★ | 11★★★ / 7★★★ |
-| 109 | 7★★★ | 8★★ | 8★★ | H5 H6 → A3 H3 H6 A6 A3 | 14★† | 1 Sulfur | 7★★★ | 9★★ / 8★★ |
-| 110 | 8★★★ | 10★★★ | 12★★★ | B2 B3 → C4 | 24★† | 1 Salt | 10★★★ | 24★† / 12★★★ |
-| 111 | 8★★★ | 9★★★ | 12★★★ | A2 D2 D5 A5 A2 → A3 D3 D5 A5 A3 | 24★† | 1 Sulfur | 8★★★ | 18★★ / 12★★★ |
-| 112 | 6★★★ | 8★★★ | 9★★★ | A3 A2 B2 C2 C3 → B3 | 25★† | 1 Iron | 6★★★ | 25★† / 6★★★ |
-| 113 | 6★★★ | 8★★★ | 9★★★ | B7 C7 C6 → F4 | 24★† | 1 Iron | 6★★★ | 9★★★ / 8★★★ |
-| 114 | 5★★★ | 5★★★ | 8★★★ | F7 G7 H7 H8 → G4 | 24★† | 1 Iron | 5★★★ | 24★† / 8★★★ |
-| 115 | 10★★★ | 10★★★ | 12★★★ | E2 E3 → C1 D1 E1 E2 F2 | 24★† | 1 Salt | 10★★★ | 11★★★ / 10★★★ |
-| 116 | 6★★★ | 7★★★ | 7★★★ | E5 → A1 B1 C1 C2 | 24★† | 1 Iron | 6★★★ | 7★★★ / 6★★★ |
-| 117 | 6★★★ | 7★★ | 9★★ | E6 E5 D5 → E1 D1 | 13★† | 1 Iron | 6★★★ | 8★★ / 12★ |
-| 118 | 5★★★ | 6★★★ | 18★★ | E4 E5 E6 → B5 B6 | 26★† | 1 Iron | 5★★★ | 7★★★ / 24★ |
-| 119 | 9★★★ | 9★★★ | 12★★★ | D4 → B2 | 26★† | 1 Sulfur | 9★★★ | 15★★ / 12★★★ |
-| 120 | 5★★★ | 5★★★ | 8★★★ | A6 B6 B5 → B1 B2 | 27★† | 1 Iron | 5★★★ | 6★★★ / 8★★★ |
+| 101 | 9★★★ | 11★★★ | 9★★★ | C2 B2 A2 → C2 B2 B3 C3 | 24★† | 7 Salt, 7 Sulfur, 2 Iron | 9★★★ | 11★★★ / 10★★★ |
+| 102 | 11★★★ | 11★★★ | 11★★★ | D2 D3 E3 → E1 D1 C1 | 32★† | 10 Salt, 8 Sulfur, 3 Threes, 3 Iron | 11★★★ | 14★★★ / 15★★★ |
+| 103 | 5★★★ | 5★★★ | 5★★★ | F2 G2 G3 G4 F4 → F4 | 36★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Iron | 5★★★ | 5★★★ / 5★★★ |
+| 104 | 8★★★ | 8★★★ | 8★★★ | B3 → C4 C3 C2 B2 | 21★† | 6 Salt, 4 Sulfur, 3 Threes, 3 Iron, 3 Copper | 8★★★ | 8★★★ / 12★★ |
+| 105 | 10★★★ | 15★★★ | 10★★★ | B3 → D2 C2 C3 | 30★† | 5 Salt, 10 Sulfur, 2 Twos, 1 Iron | 10★★★ | 16★★ / 11★★★ |
+| 106 | 18★★★ | 9★★★ | 9★★★ | D6 D5 C5 C4 D4 → C3 D3 D5 C5 C3 | 36★† | 3 Salt, 2 Sulfur, 3 Fours, 3 Iron | 9★★★ | 11★★★ / 12★★★ |
+| 107 | 8★★★ | 30★ | 8★★★ | E4 → E3 | 36★† | 2 Salt, 1 Sulfur, 3 Sixs, 3 Iron | 8★★★ | 10★★★ / 9★★★ |
+| 108 | 9★★★ | 10★★★ | 9★★★ | C3 B3 → C1 E1 E6 C6 C1 | 35★† | 7 Salt, 5 Sulfur, 3 Fours, 3 Iron | 9★★★ | 10★★★ / 11★★★ |
+| 109 | 5★★★ | 10★★ | 5★★★ | C3 D3 E3 E2 F2 → F2 | 14★† | 6 Salt, 5 Sulfur, 3 Fours, 3 Iron | 5★★★ | 11★ / 6★★★ |
+| 110 | 12★★★ | 14★★★ | 13★★★ | B2 C2 C3 → C3 | 31★† | 4 Salt, 8 Sulfur, 1 Two, 2 Iron | 12★★★ | 14★★★ / 13★★★ |
+| 111 | 9★★★ | 17★★ | 9★★★ | B1 B2 C2 → D5 | 27★† | 10 Salt, 9 Sulfur, 2 Twos, 1 Iron | 9★★★ | 11★★★ / 10★★★ |
+| 112 | 7★★★ | 9★★★ | 8★★★ | A2 D2 D3 A3 A2 → A3 B3 C3 C2 | 25★† | 6 Salt, 7 Sulfur, 1 Two, 3 Iron | 7★★★ | 7★★★ / 12★★★ |
+| 113 | 13★★★ | 9★★★ | 9★★★ | C4 D4 D3 D2 C2 → A1 B1 C1 C2 | 36★† | 8 Salt, 7 Sulfur, 3 Fours, 3 Iron | 9★★★ | 9★★★ / 15★★★ |
+| 114 | 8★★★ | 13★★★ | 8★★★ | E1 D1 C1 C2 C3 B3 A3 → A3 | 36★† | 7 Salt, 5 Sulfur, 3 Sixs, 3 Iron | 8★★★ | 14★★★ / 8★★★ |
+| 115 | 10★★★ | 18★★ | 11★★★ | C5 D5 → D5 C5 | 27★† | 1 Salt, 4 Sulfur, 1 Three, 3 Iron | 10★★★ | 11★★★ / 11★★★ |
+| 116 | 9★★★ | 24★★ | 9★★★ | B5 → A1 B1 C1 C2 | 36★† | 7 Salt, 7 Sulfur, 3 Fours, 3 Iron | 9★★★ | 23★★ / 14★★★ |
+| 117 | 4★★★ | 5★★★ | 5★★★ | E1 F1 F2 G2 G3 → F2 | 14★† | 4 Salt, 4 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 6★★★ / 10★★ |
+| 118 | 8★★★ | 9★★★ | 8★★★ | F8 F7 E7 D7 D6 → E3 | 33★† | 7 Salt, 4 Sulfur, 3 Fours, 3 Iron | 8★★★ | 13★★★ / 12★★★ |
+| 119 | 9★★★ | 9★★★ | 9★★★ | A3 A2 B2 → B2 | 28★† | 6 Salt, 2 Sulfur, 2 Twos, 2 Iron | 9★★★ | 14★★★ / 11★★★ |
+| 120 | 14★★★ | 9★★★ | 10★★★ | E6 → F3 | 31★† | 7 Salt, 5 Sulfur, 3 Fours, 3 Iron | 9★★★ | 10★★★ / 9★★★ |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 108 | Popess | 5★★★ | 6★★★ | F4 on move 1 |
-| 111 | Emperor | 12★★★ or 18★★ | 8★★★ | D4 on move 1 or D4 on move 4 |
-| 112 | Emperor | 6★★★ | 8★★★ | B3 on move 1 |
-| 113 | Emperor | 6★★★ | 8★★★ | C2 on move 1 |
-| 114 | Popess | 5★★★ | 5★★★ | F5 on move 1 |
-| 114 | Emperor | 5★★★ | 6★★★ | B3 on move 1 |
-| 115 | Emperor | 10★★★ | 10★★★ | C3 on move 1 |
-| 116 | Emperor | 6★★★ | 9★★★ | E5 on move 5 |
-| 117 | Empress | 7★★ | 6★★★ | D3 on move 2 |
-| 117 | Emperor | 7★★ | 6★★★ | B3 on move 1 |
-| 118 | Emperor | 5★★★ | 6★★★ | D6 on move 1 |
-| 119 | Emperor | 10★★★ | 9★★★ | E2 on move 1 |
-| 120 | Emperor | 5★★★ | 5★★★ | D4 on move 1 |
+| 108 | Popess | 9★★★ | 10★★★ | F5 on move 4 |
+| 111 | Emperor | 17★★ or 11★★★ | 14★★ | D4 on move 1 or B4 on move 11 |
+| 112 | Emperor | 7★★★ | 9★★★ | B3 on move 1 |
+| 113 | Emperor | 9★★★ | 13★★★ | C2 on move 1 |
+| 114 | Popess | 8★★★ | 11★★★ | F5 on move 8 |
+| 114 | Emperor | 8★★★ | 13★★★ | B3 on move 1 |
+| 115 | Emperor | 10★★★ | 18★★ | C3 on move 1 |
+| 116 | Emperor | 9★★★ | 10★★★ | E6 on move 7 |
+| 117 | Empress | 13★ | 4★★★ | D6 on move 3 |
+| 117 | Emperor | 4★★★ | 7★★★ | B3 on move 1 |
+| 118 | Emperor | 8★★★ | 10★★★ | D6 on move 1 |
+| 119 | Emperor | 9★★★ | 28★† | E3 on move 2 |
+| 120 | Emperor | 9★★★ | 14★★★ | D4 on move 1 |
 
 ## Earlier replay and calibration evidence
 

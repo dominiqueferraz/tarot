@@ -89,10 +89,10 @@ const campaignCalibration = <String, Calibration>{
     lastMoveWin: true,
   ),
   '010': Calibration(
+    19,
     21,
-    23,
-    29,
-    Recovery(1, 'C8 B8 B7 B6', finishBy: 22),
+    27,
+    Recovery(1, 'C6 C7', finishBy: 20),
     lastMoveWin: true,
   ),
   '011': Calibration(
@@ -187,10 +187,10 @@ const campaignCalibration = <String, Calibration>{
     lastMoveWin: true,
   ),
   '024': Calibration(
-    9,
-    17,
-    22,
-    Recovery(1, 'A3 C3 C5 A5 A3', finishBy: 17),
+    10,
+    16,
+    20,
+    Recovery(1, 'A4 B4 B5 A5 A4', finishBy: 10),
     lastMoveWin: true,
   ),
   '025': Calibration(

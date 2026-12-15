@@ -76,7 +76,7 @@ void main() {
       expect(l.guide.isNotEmpty, i == 121 || i == 131);
       expect(l.maxRank, i < 126 ? 6 : 7);
     }
-    expect(puzzles[125].elements!.goals[ElementTile.seven], 1);
+    expect(puzzles[125].elements!.goals[ElementTile.seven], 3);
     expect(puzzles[125].elements!.opening.any((t) => t.rank == 7), isTrue);
     expect(catalog.unlockedIndex('cleared:120'), 120);
   });
