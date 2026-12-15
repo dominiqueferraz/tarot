@@ -1,6 +1,6 @@
 # I · The Magician · 025–050
 
-The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
 
 ## Element campaign
 
@@ -24,7 +24,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Use the line alongside the channel to reach the near stone, or fire a Three from across it. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Twos | Collect the Sulfur before the Cups rectangle or enclose it together with Salt and the Two. |
 | 040 · Sawmill Court | Twist | Salt, Sulfur, Threes, stone | Let a mixed trace break the near stone or use the Fool to find a new approach to the stone. |
-| 041 · Type Foundry | Debut · Arcana reserve | Salt, Sulfur, Threes | Trace the Swords at F1–F2, then trace the elements that fall there. Their spark fires a Two and raises the chance of earning a Fool. Players can also fill the blank or collect the elements before they age. |
+| 041 · Type Foundry | Debut · Arcana reserve | Salt, Sulfur, Threes | Trace the Wands at A3–B3, then follow D3–D2–C2–B2. The spark sets off a card and raises the chance of earning a Fool. Players can also fill the blank or collect the elements before they age. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Twos, Threes, stone | Break the stone from the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Reprise | Salt, Sulfur, Fours | Commit four Wands to a blank near the sill or spend the ready Four while both elements are in reach. |
 | 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
@@ -43,49 +43,51 @@ The 041 hints point out the gold gauge during the two-stroke example. How to Pla
 
 The independent practice stretch begins at 042. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece in free play. Record the level and what the player tried before proposing another practice board.
 
-### Replays with element hits on the outline
+### Replay evidence
 
-[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
-| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
-|---|---|---|---|
-| 025 | 14 / 17 / 14 | `D4 D3` → `A1 D1 D4 A4 A1` | 24 · 4 Salt |
-| 026 | 11 / 15 / 15 | `C3` → `C5 B5` | 24 · 4 Salt |
-| 027 | 12 / 12 / 12 | `C7 C6 B6` → `B6` | 24 · 2 Salt |
-| 028 | 10 / 13 / 10 | `B1 F1 F6 B6 B1` → `B1 G1 G5 B5 B1` | 24 · 7 Salt, 4 Sulfur |
-| 029 | 12 / 15 / 15 | `C5 D5` → `B4` | 28 · 1 Salt |
-| 030 | 14 / 15 / 14 | `D5 C5 B5` → `B1 C1 C4 B4 B1` | 24 · 1 Salt |
-| 031 | 14 / 14 / 14 | `D2 E2 E5 D5 D2` → `D3 E3 E6 D6 D3` | 24 · 1 Salt |
-| 032 | 12 / 12 / 12 | `F1 G1 G5 F5 F1` → `F1 G1 G4 F4 F1` | 25 · 29 Salt, 14 Sulfur, 2 Twos, 1 wall |
-| 033 | 8 / 16 / 10 | `A1 D1 D2 A2 A1` → `B3 B4` | 24 · 1 Salt |
-| 034 | 13 / 16 / 13 | `C2 B2 B3 B4` → `D5` | 28 · 15 Salt |
-| 035 | 12 / 13 / 12 | `E7 E6 F6 F5 F4` → `B1 G1 G2 B2 B1` | 19 · 1 wall |
-| 036 | 21 / 23 / 21 | `B4 E4 E7 B7 B4` → `C2 C3 B3 B2` | 26 · 3 Salt, 1 Sulfur |
-| 037 | 18 / 22 / 22 | `B2 B3 C3` → `C1 B1 B2 B3` | 25 · 6 Salt |
-| 038 | 20 / 21 / 20 | `E4 G6 E8 C6 E4` → `E1 H1 H3 E3 E1` | 32 · 62 Salt, 33 Sulfur, 2 Twos, 1 wall |
-| 039 | 18 / 21 / 21 | `B2 D2 D5 B5 B2` → `B1 C1 C4 B4 B1` | 27 · 1 Salt |
-| 040 | 12 / 16 / 16 | `A3 A2 B2` → `A1 D1 D6 A6 A1` | 26 · 1 Salt, 1 wall |
-| 041 | 15 / 15 / 15 | `A4 D4 D5 A5 A4` → `D1 F1 F6 D6 D1` | 24 · 50 Salt, 16 Sulfur, 2 Threes |
-| 042 | 19 / 26 / 20 | `D7 D6` → `E2 E3 F3` | 28 · 1 wall |
-| 043 | 13 / 16 / 16 | `G6 F6 E6` → `A2 E2 E6 A6 A2` | 24 · 1 Salt |
-| 044 | 16 / 18 / 16 | `E5 D5 D4 D3 C3` → `D3` | 26 · 1 Salt |
-| 045 | 16 / 22 / 22 | `B3 B4 C4` → `C5 D6 C7 B6 C5` | 24 · 1 Salt |
-| 046 | 15 / 18 / 18 | `E2 E1 F1` → `B3 B2` | 24 · 2 Salt |
-| 047 | 18 / 20 / 18 | `E7 E6 D6` → `F2 E2 E1 D1 D2 C2 C1` | 26 · 4 Salt |
-| 048 | 15 / 16 / 18 | `B2 B3 B4` → `B2 B3 B4` | 27 · 1 Salt |
-| 049 | 10 / 14 / 10 | `B4` → `B3 C3 C7 B7 B3` | 14 · 1 wall |
-| 050 | 14 / 15 / 14 | `B3 C3` → `E5` | 24 · 1 Salt |
+| Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
+|---|---:|---:|---:|---|---:|---|---:|---|
+| 025 | 12★★★ | 13★★★ | 14★★★ | B1 D1 D6 B6 B1 → B6 | 26★† | 1 Sulfur | 12★★★ | 12★★★ / 12★★★ |
+| 026 | 7★★★ | 9★★★ | 9★★★ | E1 D1 → A4 E4 E5 A5 A4 | 26★† | 1 Sulfur | 9★★★ | 14★★ / 9★★★ |
+| 027 | 8★★★ | 8★★★ | 10★★★ | A3 B3 C3 D3 E3 → E3 | 24★† | 1 Salt | 8★★★ | 24★† / 10★★★ |
+| 028 | 6★★★ | 6★★★ | 7★★★ | B1 C1 → C2 H2 H6 C6 C2 | 24★† | 1 Salt | 6★★★ | 9★★★ / 7★★★ |
+| 029 | 5★★★ | 6★★★ | 13★★★ | C5 D5 → B4 | 26★† | 1 Salt | 5★★★ | 16★★ / 6★★★ |
+| 030 | 5★★★ | 6★★★ | 13★★ | D5 C5 → B1 F1 F3 B3 B1 | 24★† | 1 Two | 5★★★ | 9★★★ / 6★★★ |
+| 031 | 7★★★ | 7★★★ | 11★★★ | D2 E2 E5 D5 D2 → D3 E3 E6 D6 D3 | 24★† | 1 Salt | 7★★★ | 10★★★ / 11★★★ |
+| 032 | 5★★★ | 5★★★ | 7★★★ | F1 G1 G5 F5 F1 → D1 F3 D5 B3 D1 | 25★† | 1 Salt | 5★★★ | 9★★★ / 5★★★ |
+| 033 | 6★★★ | 6★★★ | 8★★★ | D2 → D1 F1 F4 D4 D1 | 24★† | 1 Two | 6★★★ | 24★† / 6★★★ |
+| 034 | 9★★★ | 9★★★ | 12★★★ | C2 B2 B3 B4 → D5 | 28★† | 1 Salt | 9★★★ | 13★★★ / 12★★★ |
+| 035 | 6★★★ | 7★★★ | 14★★ | E1 → C1 | 19★† | 1 Salt | 6★★★ | 19★† / 14★★ |
+| 036 | 7★★★ | 7★★★ | 9★★★ | B4 E4 E7 B7 B4 → B4 C4 C3 | 26★† | 1 Salt | 7★★★ | 24★ / 9★★★ |
+| 037 | 7★★★ | 10★★★ | 11★★★ | B2 B3 C3 → B3 B2 | 24★† | 1 Salt | 7★★★ | 22★ / 11★★★ |
+| 038 | 8★★★ | 8★★★ | 12★★★ | E4 G6 E8 C6 E4 → E1 H1 H3 E3 E1 | 31★† | 1 Salt | 8★★★ | 17★★ / 10★★★ |
+| 039 | 10★★★ | 10★★★ | 14★★ | C5 C6 D6 E6 → C1 D1 D6 C6 C1 | 25★† | 1 Sulfur | 7★★★ | 10★★★ / 14★★ |
+| 040 | 6★★★ | 7★★★ | 9★★★ | B3 A3 A2 → B3 | 24★† | 1 Sulfur | 7★★★ | 10★★★ / 9★★★ |
+| 041 | 7★★★ | 8★★★ | 12★★★ | B5 C5 D5 E5 → E5 | 24★† | 1 Salt | 7★★★ | 15★★ / 12★★★ |
+| 042 | 6★★★ | 9★★★ | 11★★★ | D7 D6 D5 C5 → D3 | 24★† | 1 wall | 6★★★ | 9★★★ / 6★★★ |
+| 043 | 5★★★ | 6★★★ | 11★★★ | D6 E6 F6 G6 H6 → H6 | 24★† | 1 Sulfur | 5★★★ | 24★† / 11★★★ |
+| 044 | 7★★★ | 8★★★ | 9★★★ | D6 C6 C5 → B1 C1 D1 | 26★† | 1 Salt | 7★★★ | 26★† / 9★★★ |
+| 045 | 6★★★ | 6★★★ | 9★★★ | B3 B4 C4 → C5 D6 C7 B6 C5 | 24★† | 1 Sulfur | 6★★★ | 9★★★ / 7★★★ |
+| 046 | 7★★★ | 9★★★ | 11★★★ | G4 D4 D2 G2 G4 → B4 C4 C3 B3 | 24★† | 1 Sulfur | 7★★★ | 19★★ / 7★★★ |
+| 047 | 7★★★ | 7★★★ | 13★★★ | E7 E6 D6 → B1 D1 D7 B7 B1 | 26★† | 1 Salt | 7★★★ | 26★† / 13★★★ |
+| 048 | 7★★★ | 9★★★ | 11★★★ | B5 B6 C6 D6 D7 → A6 C6 C7 A7 A6 | 29★† | 1 Salt | 7★★★ | 19★★ / 11★★★ |
+| 049 | 5★★★ | 6★★★ | 6★★★ | B4 → A3 F3 F7 A7 A3 | 13★† | 1 wall | 5★★★ | 13★† / 6★★★ |
+| 050 | 6★★★ | 7★★★ | 19★ | C3 C4 → E6 | 24★† | 1 Salt | 6★★★ | 8★★★ / 20★ |
 
-| Level | Trump | Use / save, paid moves | Firing cell and turn |
-|---|---|---|---|
-| 029 | Fool | 17 / 12 | B7 on move 8 |
-| 040 | Fool | 18 / 17 | E1 on move 3 |
-| 044 | Fool | 22 / 20 | B6 on move 7 |
-| 046 | Magician | 16 or 15 / 24 | E2 on move 3 or E2 on move 4 |
-| 047 | Magician | 18 / 26 | A1 on move 5 |
-| 048 | Magician | 25 / 27 | G2 on move 2 |
-| 049 | Magician | 11 / 14 | B1 on move 4 |
-| 050 | Magician | 18 / 12 | B2 on move 4 |
+### Power choices
+
+| Level | Trump | Used | Saved | First free firing or repeated card |
+|---|---|---:|---:|---|
+| 029 | Fool | 6★★★ | 5★★★ | B1 on move 3 |
+| 040 | Fool | 9★★★ | 6★★★ | C2 on move 4 |
+| 044 | Fool | 8★★★ | 7★★★ | C1 on move 4 |
+| 046 | Magician | 11★★★ or 10★★★ | 7★★★ | E2 on move 3 or E1 on move 4 |
+| 047 | Magician | 7★★★ | 9★★★ | E2 on move 2 |
+| 048 | Magician | 9★★★ | 7★★★ | D2 on move 4 |
+| 049 | Magician | 7★★ | 6★★★ | A4 on move 4 |
+| 050 | Magician | 6★★★ | 7★★★ | F1 on move 3 |
 
 On 046 the comparison starts after the required Transmute. On 049 the recorded loss clears all other goals and leaves both studs on E5 intact.
 

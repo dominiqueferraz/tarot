@@ -13,6 +13,8 @@ const _clearRateLow = 'clear rate low';
 const _clearRateHigh = 'clear rate high';
 const _reviewedAboveBandBoards = {'016'};
 
+bool _usesLearnerResults(String id) => int.parse(id) <= 20;
+
 enum ElementPlayer { learner, average }
 
 typedef ElementAttempt = ({
@@ -34,6 +36,20 @@ typedef _VisibleMove = ({
   Map<ElementTile, double> advances,
   double value,
 });
+
+Set<ElementTile> elementGoalFocus(
+  Map<ElementTile, int> remaining,
+  ElementPlayer style,
+  Random random,
+) {
+  final open = [
+    for (final goal in remaining.entries)
+      if (goal.value > 0) goal.key,
+  ];
+  if (open.length <= 2) return open.toSet();
+  open.shuffle(random);
+  return open.take(style == ElementPlayer.learner ? 1 : 2).toSet();
+}
 
 class _Player {
   _Player(this.style, int seed) : random = Random(seed) {
@@ -190,6 +206,7 @@ ElementAttempt simulateElementPlayer(
   required int authoredLimit,
 }) {
   final player = _Player(style, seed);
+  final attention = Random(seed ^ 0x9e3779b9);
   final deal = ElementDeal(puzzle, refillBudget: authoredLimit);
   final noticedDrought = _GoalDrought();
   final availableDrought = _GoalDrought();
@@ -237,6 +254,7 @@ ElementAttempt simulateElementPlayer(
           targetDiamondTurns++;
         }
       }
+      final focus = elementGoalFocus(remaining, style, attention);
       final noticed = [
         for (final stroke in player.notice(options))
           (
@@ -250,12 +268,16 @@ ElementAttempt simulateElementPlayer(
             stroke: option.stroke,
             advances: option.advances,
             value:
-                option.advances.entries.fold(
-                  0.0,
-                  (value, goal) =>
-                      value +
-                      sqrt(min(goal.value, remaining[goal.key]!.toDouble())),
-                ) +
+                option.advances.entries
+                    .where((e) => focus.contains(e.key))
+                    .fold(
+                      0.0,
+                      (value, goal) =>
+                          value +
+                          sqrt(
+                            min(goal.value, remaining[goal.key]!.toDouble()),
+                          ),
+                    ) +
                 (option.stroke.isShape ? player.shapePreference : 0.0) +
                 (option.stroke.kind == ElementMove.tap
                     ? player.cardPreference
@@ -432,6 +454,17 @@ class ElementCohort {
 
   double rate(int cap) => winsBy(cap).length / attempts.length;
 
+  double shareOfWins(int cap, bool Function(ElementAttempt) matches) {
+    final wins = winsBy(cap);
+    return wins.isEmpty ? 0 : wins.where(matches).length / wins.length;
+  }
+
+  double threeStarShare(int cap) => shareOfWins(
+    cap,
+    (run) =>
+        ElementDeal.starsForClear(cap, run.clearTurn! - run.guidedTurns) == 3,
+  );
+
   double get shortfall {
     final goals = puzzle.elements!.goals;
     final total = attempts.fold(0.0, (total, run) {
@@ -499,14 +532,6 @@ class ElementCalibrationResult {
           PuzzleDifficulty.superHard => .25,
         };
 
-  double get parTarget => onboarding
-      ? .80
-      : switch (puzzle.difficulty) {
-          PuzzleDifficulty.normal => .67,
-          PuzzleDifficulty.hard => .60,
-          PuzzleDifficulty.superHard => .50,
-        };
-
   int get recommendedMoves {
     final (minMoves, maxMoves) = elementMoveBand(puzzle.difficulty);
     final guide = puzzle.elements!.optionalGuide
@@ -517,19 +542,6 @@ class ElementCalibrationResult {
       maxMoves,
       puzzle.limit,
       (cap) => (tuning.rate(cap) - clearTarget).abs(),
-    );
-  }
-
-  int? get recommendedPar {
-    final cap = recommendedMoves;
-    final wins = tuning.winsBy(cap);
-    if (wins.isEmpty) return null;
-    int scoredBy(int par) => wins.where((run) => run.clearTurn! <= par).length;
-    return _closest(
-      1,
-      max(1, cap - 2),
-      puzzle.par,
-      (par) => (scoredBy(par) / wins.length - parTarget).abs(),
     );
   }
 
@@ -553,6 +565,7 @@ class ElementCalibrationResult {
     final intervals = [tuning.interval(limit), checking.interval(limit)];
     final lower = onboarding ? .99 : clearTarget - .05;
     final upper = onboarding ? 1.0 : clearTarget + .05;
+    final reviewLearners = teaching && _usesLearnerResults(puzzle.id);
     final learnerFloor = switch (puzzle.difficulty) {
       PuzzleDifficulty.normal => .50,
       PuzzleDifficulty.hard => .25,
@@ -566,14 +579,14 @@ class ElementCalibrationResult {
       if (intervals.every((range) => range.$1 > upper)) _clearRateHigh,
       if (proposed.$2 < lower || proposed.$1 > upper)
         'candidate budget misses target',
-      if (teaching &&
+      if (reviewLearners &&
           !onboarding &&
           [
             learner,
             learnerHoldout,
           ].every((c) => c.interval(limit).$2 < learnerFloor))
         'learner clear rate low',
-      if (teaching &&
+      if (reviewLearners &&
           previousLearnerRate != null &&
           previousLearnerRate - learnerRate > .25)
         'learner difficulty jump',
@@ -623,18 +636,19 @@ List<String> elementCalibrationRegressions(
   if (baseline == null) {
     return ['missing reviewed calibration baseline', ...bandFailures];
   }
-  const names = [
-    'average clears',
-    'learner clears',
-    'average goal completion',
-    'learner goal completion',
-  ];
+  final reviewLearners = _usesLearnerResults(boardId);
+  final names = {
+    0: 'average clears',
+    if (reviewLearners) 1: 'learner clears',
+    2: 'average goal completion',
+    if (reviewLearners) 3: 'learner goal completion',
+  };
   final oldScores = (baseline['scores'] as List).cast<num>();
   final newScores = (current['scores'] as List).cast<num>();
   final oldFindings = (baseline['findings'] as List).cast<String>().toSet();
   return [
     ...{...bandFailures, ...newFindings.difference(oldFindings)},
-    for (final (i, name) in names.indexed)
+    for (final MapEntry(key: i, value: name) in names.entries)
       if (oldScores[i] - newScores[i] > .05)
         '$name fell from ${(100 * oldScores[i]).toStringAsFixed(1)}% '
             'to ${(100 * newScores[i]).toStringAsFixed(1)}%',

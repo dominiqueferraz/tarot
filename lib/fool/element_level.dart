@@ -193,6 +193,7 @@ class ElementLevel {
        seed = data['seed'] as int,
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
+       saltStock = data['saltStock'] as int?,
        foolArrival = data['foolArrival'] as int,
        sulfurEvery = data['sulfurEvery'] as int? ?? 0,
        sulfurStock = data['sulfurStock'] as int?,
@@ -232,6 +233,8 @@ class ElementLevel {
         guide.any((path) => path.isEmpty) ||
         !{0, 3, 4, 5, 6, 7}.contains(maxRank) ||
         saltEvery < 0 ||
+        saltStock != null &&
+            (saltEvery == 0 || stagedRefills || saltStock! < 2) ||
         sulfurEvery < 0 ||
         (sulfurStock ?? 1) <= 0 ||
         sulfurStock != null && sulfurEvery == 0 ||
@@ -280,7 +283,7 @@ class ElementLevel {
       if (tile.isIron) cell,
   });
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
-  final int? sulfurStock;
+  final int? saltStock, sulfurStock;
   final bool sulfurLines,
       archive,
       diamondPractice,

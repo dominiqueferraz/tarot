@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
 
 The traveller follows the archive map past the gate and through the pear orchard. The Empress receives the traveller at the gate of her estate. At her request, the traveller restores the waterworks, brings in the harvest and lights the lamp under the Mother Tree at 100. The Emperor follows at 101.
 
@@ -38,52 +38,54 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 099 · Root Cellar. Carry the last ingots out of the cellar. | Mastery | Salt, Sulfur, Sixes, Copper | The Wand at C2 can feed a Five on the press along C2–D2–E2–E3–E4–D4. Grow at C3 first and that opening Wand becomes a Two while the metal cools. |
 | 100 · The Mother Tree. Light the lamp beneath the old pear tree. | Encounter | Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |
 
-## Replays with element hits on the outline
+## Replay evidence
 
-[Saved strokes](../../test/orchard_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+[Saved strokes](../../test/orchard_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
-| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
-|---|---|---|---|
-| 076 | 11 / 24 / 13 | `E4` → `A3 E3 E5 A5 A3` | 24 · 11 Salt |
-| 077 | 13 / 13 / 13 | `E2 D2 D3` → `D1 D2 D3 E3` | 25 · 2 Salt |
-| 078 | 15 / 17 / 15 | `C2` → `A2 B2 B1 C1 C2 C3` | 26 · 1 Salt |
-| 079 | 15 / 22 / 18 | `B5 B4 B3 B2` → `B4 B3 C3 D3` | 26 · 1 Sulfur |
-| 080 | 10 / 20 / 17 | `C3 B3 B2 C2 D2` → `C1 B1 B2 B3 C3` | 24 · 5 Salt |
-| 081 | 23 / 23 / 23 | `E5` → `E5 E6` | 26 · 12 Salt |
-| 082 | 15 / 16 / 16 | `A5 A6` → `A3 E3 E6 A6 A3` | 24 · 47 Salt, 23 Sulfur, 1 Three, 4 Copper |
-| 083 | 6 / 7 / 9 | `B3 C3 C2` → `D4 D3 C3 C2 B2` | 9 · 1 Four |
-| 084 | 14 / 18 / 14 | `C3` → `C1 F1 F6 C6 C1` | 24 · 12 Salt |
-| 085 | 9 / 11 / 13 | `E5 D5 C5 C4` → `B2 C2 C1 D1` | 25 · 30 Salt, 20 Sulfur, 1 Three |
-| 086 | 16 / 21 / 16 | `B1 B2 C2` → `B4 C4` | 24 · 1 Copper |
-| 087 | 15 / 18 / 16 | `A3 B3 B2 B1 C1 C2` → `E4 A4 A2 E2 E4` | 24 · 2 Salt |
-| 088 | 4 / 6 / 5 | `D2 C2 B2 B3 B4` → `F5` | 10 · 1 Mercury |
-| 089 | 13 / 16 / 22 | `B5 B4 B3 B2 B1` → `A1 B1 B2 B3` | 26 · 1 Salt |
-| 090 | 10 / 22 / 18 | `D4 C4 C3 B3 B2` → `B4 C4 C3 B3 A3` | 24 · 23 Salt, 9 Sulfur, 1 Five, 3 Copper |
-| 091 | 10 / 12 / 16 | `B5 E5 E6 B6 B5` → `C3 B3 B4` | 24 · 1 Copper |
-| 092 | 14 / 19 / 15 | `B2 D2 D4 B4 B2` → `B1 D1 D4 B4 B1` | 24 · 11 Salt |
-| 093 | 7 / 19 / 10 | `B6 B5 B4 B3 A3` → `C2 B2 B3 B4 B5` | 28 · 1 Copper |
-| 094 | 15 / 20 / 15 | `B1 B2 C2` → `C1 B1 B2 B3 C3` | 24 · 1 Salt |
-| 095 | 5 / 32 / 5 | `D3 C3 C2 B2` → `A2 C2 C5 A5 A2` | 32 · 1 Three |
-| 096 | 18 / 25 / 20 | `A5 G5 G6 A6 A5` → `C2 C3 B3 B2` | 25 · 9 Salt |
-| 097 | 9 / 11 / 9 | `E3 D3 C3 C4` → `A1 B1 C1 C2` | 12 · 1 Salt |
-| 098 | 13 / 15 / 17 | `B5 C5 C4` → `B4 C4 C3` | 24 · 1 Salt |
-| 099 | 15 / 19 / 15 | `B1 B2 B3` → `B4 B3 B2 B1` | 24 · 23 Salt, 6 Sulfur, 1 Six, 2 Copper |
-| 100 | 21 / 21 / 21 | `B5` → `E4` | 24 · 7 Salt |
+| Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
+|---|---:|---:|---:|---|---:|---|---:|---|
+| 076 | 7★★★ | 9★★★ | 12★★★ | C5 → D3 C3 C4 | 24★† | 1 Salt | 7★★★ | 15★★ / 12★★★ |
+| 077 | 5★★★ | 5★★★ | 6★★★ | E2 D2 D3 → A2 E2 E4 A4 A2 | 25★† | 1 Salt | 5★★★ | 25★† / 5★★★ |
+| 078 | 7★★★ | 9★★★ | 10★★★ | A4 B4 C4 C3 → C3 C2 | 26★† | 1 Salt | 7★★★ | 26★† / 10★★★ |
+| 079 | 5★★★ | 5★★★ | 7★★★ | C1 C2 → C1 E1 E2 C2 C1 | 26★† | 1 Salt | 5★★★ | 26★† / 5★★★ |
+| 080 | 8★★★ | 8★★★ | 14★★ | D3 C3 C2 B2 → B1 C1 C2 | 24★† | 1 Salt | 8★★★ | 9★★★ / 14★★ |
+| 081 | 8★★★ | 10★★★ | 20★★ | E5 → B2 B1 | 24★† | 1 Salt | 8★★★ | 13★★★ / 24★† |
+| 082 | 5★★★ | 6★★★ | 8★★★ | E6 E5 E4 D4 → D1 | 24★† | 1 Copper | 5★★★ | 7★★★ / 5★★★ |
+| 083 | 5★★★ | 7★★★ | 6★★★ | D4 D3 E3 → C1 B1 | 15★† | 1 Four | 5★★★ | 9★★ / 6★★★ |
+| 084 | 6★★★ | 8★★★ | 10★★★ | C3 → C3 C4 B4 B3 | 24★† | 1 Salt | 6★★★ | 24★† / 10★★★ |
+| 085 | 10★★★ | 10★★★ | 13★★ | B3 D3 D5 B5 B3 → C5 B5 | 25★† | 1 Salt | 10★★★ | 25★† / 14★★ |
+| 086 | 8★★★ | 10★★★ | 12★★★ | A3 E3 E4 A4 A3 → C4 C3 | 24★† | 1 Salt | 8★★★ | 8★★★ / 12★★★ |
+| 087 | 7★★★ | 7★★★ | 8★★★ | B4 → B1 A1 A2 A3 | 24★† | 1 Salt | 7★★★ | 24★† / 7★★★ |
+| 088 | 4★★★ | 5★★★ | 5★★★ | E5 D5 D6 C6 B6 → E5 | 12★† | 1 Mercury | 4★★★ | 5★★★ / 4★★★ |
+| 089 | 5★★★ | 6★★★ | 6★★★ | B3 → C2 E2 E6 C6 C2 | 26★† | 1 Salt | 5★★★ | 8★★★ / 6★★★ |
+| 090 | 6★★★ | 6★★★ | 12★★★ | B2 D2 D4 B4 B2 → D2 C2 C3 | 24★† | 1 Salt | 6★★★ | 12★★★ / 7★★★ |
+| 091 | 6★★★ | 7★★★ | 11★★★ | B4 A4 → B2 | 24★† | 1 Salt | 6★★★ | 11★★★ / 11★★★ |
+| 092 | 6★★★ | 6★★★ | 10★★★ | F3 F2 → F1 F2 | 24★† | 1 Salt | 6★★★ | 7★★★ / 10★★★ |
+| 093 | 7★★★ | 8★★★ | 9★★★ | C2 B2 → B2 C2 | 28★† | 1 Copper | 7★★★ | 7★★★ / 9★★★ |
+| 094 | 8★★★ | 9★★★ | 16★★ | D6 → F5 F6 | 24★† | 1 Salt | 8★★★ | 11★★★ / 12★★★ |
+| 095 | 5★★★ | 32★† | 5★★★ | D3 C3 C2 B2 → A2 C2 C5 A5 A2 | 32★† | 1 Three | — | 5★★★ / 9★★★ |
+| 096 | 7★★★ | 7★★★ | 8★★★ | A3 C3 C4 A4 A3 → B1 B2 | 25★† | 1 Sulfur | 7★★★ | 8★★★ / 8★★★ |
+| 097 | 5★★★ | 5★★★ | 7★★ | B1 C1 C2 → F5 G5 G7 F7 F5 | 12★† | 1 Salt | 5★★★ | 8★★ / 7★★ |
+| 098 | 8★★★ | 6★★★ | 7★★★ | D6 → B2 B1 A1 | 24★† | 1 Sulfur | 6★★★ | 8★★★ / 6★★★ |
+| 099 | 7★★★ | 7★★★ | 9★★★ | D1 E1 E2 E3 E4 D4 → A3 E3 E4 A4 A3 | 24★† | 1 Salt | 7★★★ | 8★★★ / 7★★★ |
+| 100 | 7★★★ | 9★★★ | 9★★★ | G2 → E4 | 24★† | 1 Copper | 7★★★ | 12★★★ / 7★★★ |
 
-| Level | Trump | Use / save, paid moves | Firing cell and turn |
-|---|---|---|---|
-| 079 | Fool | 18 / 17 | C5 on move 5 |
-| 084 | Popess | 15 / 19 | C3 on move 1 |
-| 087 | Magician | 21 / 16 | C1 on move 3 |
-| 089 | Fool | 19 / 16 | B5 on move 3 |
-| 091 | Empress | 14 or 12 / 16 | D4 on move 1 or D5 on move 2 |
-| 092 | Empress | 14 / 23 | C4 on move 1 |
-| 093 | Empress | 9 / 11 | D5 on move 1 |
-| 094 | Empress | 19 / 16 | D4 on move 1 |
-| 097 | Magician | 9 / 9 | E6 on move 2 |
-| 098 | Popess | 15 / 14 | E3 on move 8 |
-| 099 | Empress | 23 / 23 | C3 on move 1 |
-| 100 | Empress | 22 / 18 | D4 on move 1 |
+## Power choices
+
+| Level | Trump | Used | Saved | First free firing or repeated card |
+|---|---|---:|---:|---|
+| 079 | Fool | 6★★★ | 5★★★ | C3 on move 3 |
+| 084 | Popess | 6★★★ | 8★★★ | C3 on move 1 |
+| 087 | Magician | 7★★★ | 7★★★ | A2 on move 4 |
+| 089 | Fool | 6★★★ | 5★★★ | B3 on move 3 |
+| 091 | Empress | 24★† or 24★† | 6★★★ | D4 on move 1 or D5 on move 3 |
+| 092 | Empress | 6★★★ | 6★★★ | C4 on move 1 |
+| 093 | Empress | 7★★★ | 8★★★ | D6 on move 2 |
+| 094 | Empress | 9★★★ | 8★★★ | D4 on move 1 |
+| 097 | Magician | 5★★★ | 5★★★ | F2 on move 3 |
+| 098 | Popess | 6★★★ | 6★★★ | D4 on move 1 |
+| 099 | Empress | 7★★★ | 7★★★ | C3 on move 1 |
+| 100 | Empress | 7★★★ | 10★★★ | D4 on move 1 |
 
 ## Earlier paid moves and replay evidence
 

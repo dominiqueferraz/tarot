@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
 
 The playable prologue runs from The Fool’s Step to Far Bank. The archived ranked campaign is documented below.
 
@@ -38,51 +38,48 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, the opening grains and incoming groups of Salt are fresh. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
 
-Each row follows two saved plays. The loss column names the counters still short at the move limit. The recovery columns identify a move that passed up a larger immediate gain and the next move that scored on the way to a win. The coordinates are for those board states and list each stroke’s cells in order.
+### Replay evidence
 
-| Level | Short at the limit | Lower-scoring move | Next scoring move in the recovery |
-|---|---|---|---|
-| 001 | 8 Wands | A2 C2 C5 A5 A2 | A2 F2 F4 A4 A2 |
-| 002 | 1 Sword | D1 E1 | A1 B1 B5 A5 A1 |
-| 003 | 18 Coins | B5 B6 | B1 D1 D2 B2 B1 |
-| 004 | 2 Wands | C4 C5 | C1 F1 F4 C4 C1 |
-| 005 | 3 Coins | F3 H3 H6 F6 F3 | B6 C6 D6 |
-| 006 | 10 Wands | E1 H1 H4 E4 E1 | G6 G5 H5 |
-| 007 | 2 Swords | D3 E3 E4 D4 D3 | E4 E3 F3 F2 G2 |
-| 008 | 20 Swords, 20 Coins | E3 F3 F4 F5 | A3 F3 F6 A6 A3 |
-| 009 | 7 Cups, 21 Coins | A5 B5 B6 | B1 H1 H2 B2 B1 |
-| 010 | 12 Swords | B2 C2 C7 B7 B2 | F5 G5 G6 |
-| 011 | 1 Cup | D7 | B1 C1 C4 B4 B1 |
-| 012 | 3 Swords | B2 C2 C3 C4 | B4 |
-| 013 | 9 Cups | B1 C1 C3 B3 B1 | E2 D2 D1 C1 |
-| 014 | 3 Wands, 3 Swords | D4 C4 C5 | B1 C1 C2 B2 B1 |
-| 015 | 2 Coins | C1 C2 | C1 E1 E3 C3 C1 |
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
-### Replays with element hits on the outline
+| Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
+|---|---:|---:|---:|---|---:|---|---:|---|
+| 001 | 7★★★ | 7★★★ | 7★★★ | A2 C2 C5 A5 A2 → A2 F2 F4 A4 A2 | — | 8 Wands | — | — |
+| 002 | 6★★★ | 6★★★ | 7★★★ | D1 E1 → A1 B1 B5 A5 A1 | — | 1 Sword | — | — |
+| 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 18 Coins | — | — |
+| 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 2 Wands | — | — |
+| 005 | 12★★★ | 12★★★ | 12★★★ | F3 H3 H6 F6 F3 → B6 C6 D6 | — | 3 Coins | — | — |
+| 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 10 Wands | — | — |
+| 007 | 6★★★ | 6★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 2 Swords | — | — |
+| 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
+| 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 7 Cups, 21 Coins | — | — |
+| 010 | 3★★★ | 4★★★ | 5★★★ | B3 A3 → D4 H4 H5 D5 D4 | 24★† | 1 Sword | 3★★★ | 5★★★ / 6★★★ |
+| 011 | 7★★★ | 7★★★ | 9★★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
+| 012 | 10★★★ | 11★★★ | 13★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 1 Sword | 14★★ | 19★ / 10★★★ |
+| 013 | 10★★★ | 13★★ | 13★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 1 Sword | 13★★ | 16★★ / 10★★★ |
+| 014 | 9★★★ | 10★★★ | 11★★★ | A2 C2 C5 A5 A2 → B3 B2 A2 A3 | 24★† | 1 Sword | 9★★★ | 20★ / 10★★★ |
+| 015 | 9★★★ | 11★★★ | 12★★★ | A1 D1 D2 A2 A1 → C1 F1 F4 C4 C1 | 24★† | 1 Coin | 9★★★ | 15★★ / 11★★★ |
+| 016 | 12★★★ | 12★★★ | 14★★★ | E3 E2 E1 F1 → E4 H4 H5 E5 E4 | 24★★† | 1 Salt | 12★★★ | 14★★★ / 12★★★ |
+| 017 | 5★★★ | 8★★★ | 7★★★ | C3 B3 B4 → B3 E3 E5 B5 B3 | 24★† | 1 Salt | — | 5★★★ / 7★★★ |
+| 018 | 4★★★ | 5★★★ | 6★★★ | A3 D3 D4 A4 A3 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 7★★★ / 6★★★ |
+| 019 | 4★★★ | 6★★★ | 10★★★ | A2 E2 E5 A5 A2 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 5★★★ / 10★★★ |
+| 020 | 6★★★ | 6★★★ | 8★★★ | A4 H4 H5 A5 A4 → E2 H2 H4 E4 E2 | 24★† | 1 Salt | 6★★★ | 10★★★ / 8★★★ |
+| 021 | 9★★★ | 10★★★ | 10★★★ | E2 H2 H6 E6 E2 → H6 | 27★† | 1 Two | 9★★★ | 27★† / 10★★★ |
+| 022 | 5★★★ | 8★★★ | 10★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 26★† | 1 Salt | 5★★★ | 26★† / 6★★★ |
+| 023 | 7★★★ | 8★★★ | 11★★★ | D3 D4 D5 → B1 C1 | 27★† | 1 Salt | 7★★★ | 13★★★ / 11★★★ |
+| 024 | 3★★★ | 4★★★ | 5★★★ | D7 D6 C6 → F4 | 19★† | 1 Four | 3★★★ | 19★† / 5★★★ |
 
-[Saved strokes](../../test/element_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+### Power choices
 
-| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
-|---|---|---|---|
-| 016 | 15 / 15 / 15 | `E1 H1 H3 E3 E1` → `E1 H1 H3 E3 E1` | 24 · 14 Salt |
-| 017 | 5 / 8 / 7 | `C3 B3 B4` → `B3 E3 E5 B5 B3` | 24 · 1 Salt |
-| 018 | 9 / 13 / 9 | `E2 H2 H6 E6 E2` → `B2 G2 G5 B5 B2` | 27 · 1 Salt |
-| 019 | 13 / 16 / 13 | `A2 E2 E5 A5 A2` → `A1 D1 D4 A4 A1` | 24 · 1 Three |
-| 020 | 11 / 12 / 12 | `E5` → `C4 C5 B5` | 24 · 9 Salt |
-| 021 | 13 / 14 / 13 | `H5` → `E2 H2 H6 E6 E2` | 27 · 7 Salt |
-| 022 | 13 / 16 / 13 | `E3 F3` → `B1 F1 F6 B6 B1` | 26 · 1 Salt, 1 Three |
-| 023 | 10 / 16 / 11 | `F1 G1 G4 F4 F1` → `F1 G1 G5 F5 F1` | 27 · 1 Four |
-| 024 | 8 / 10 / 10 | `E6 H6 H7 E7 E6` → `B3 H3 H6 B6 B3` | 19 · 1 Salt |
+| Level | Trump | Used | Saved | First free firing or repeated card |
+|---|---|---:|---:|---|
+| 021 | Fool | 23★ or 14★★★ | 9★★★ | H1 on move 4 or G3 on move 10 |
+| 022 | Fool | 7★★★ | 5★★★ | C3 on move 4 |
+| 024 | Fool | 5★★★ | 4★★★ | B4 on move 4 |
 
-| Level | Trump | Use / save, paid moves | Firing cell and turn |
-|---|---|---|---|
-| 021 | Fool | 25 or 21 / 17 | H1 on move 4 or B1 on move 10 |
-| 022 | Fool | 12 / 15 | D5 on move 3 |
-| 024 | Fool | 11 / 8 | D6 on move 3 |
-
-On 021 the guide uses the opening Fool. Both alternatives spend the second Fool. The saving route keeps him.
+On 021 the opening shuffle is compulsory. The comparison tracks the second Fool.
 
 ### Earlier balance evidence
 

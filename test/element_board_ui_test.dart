@@ -57,7 +57,6 @@ void main() {
     final foundry =
         (data['puzzles'] as List).singleWhere((p) => p['id'] == '041') as Map;
     foundry['moves'] = 2;
-    foundry['par'] = 2;
     await checkArcanaReserve(
       tester,
       reducedMotion: true,

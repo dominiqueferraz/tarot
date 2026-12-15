@@ -34,11 +34,27 @@ void main() {
       previous = index;
     }
   });
+  test('star thresholds require at least half or a quarter remaining', () {
+    for (final (limit, free, expected) in [
+      (24, 12, 3),
+      (24, 13, 2),
+      (24, 18, 2),
+      (24, 19, 1),
+      (15, 7, 3),
+      (15, 8, 2),
+      (15, 11, 2),
+      (15, 12, 1),
+      (15, 15, 1),
+    ]) {
+      expect(ElementDeal.starsForClear(limit, free), expected);
+    }
+  });
   for (final p in catalog.puzzles) {
     test('element deal ${p.id} clears, recovers and loses on its budget', () {
       final runs = elementReplays[p.id]!;
       final reference = runs['clear']!.split(';').length;
-      expect(reference, lessThanOrEqualTo(p.par));
+      final credit = p.elements!.optionalGuide ? 0 : p.elements!.guide.length;
+      expect(reference - credit, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
       final (minMoves, maxMoves) = elementMoveBand(p.difficulty);
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
@@ -71,8 +87,8 @@ void main() {
         expect(d.freeMoves, freeMoves);
         final expectedStars = switch (freeMoves) {
           _ when !d.won => 0,
-          _ when freeMoves <= p.par => 3,
-          _ when freeMoves <= p.par + ((p.limit - p.par) / 2).ceil() => 2,
+          _ when freeMoves <= p.limit ~/ 2 => 3,
+          _ when freeMoves <= (3 * p.limit) ~/ 4 => 2,
           _ => 1,
         };
         expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');
@@ -936,25 +952,43 @@ void main() {
     expect(d.won, isFalse);
   });
 
-  test('an ordinary Drawbridge trace refills a fresh Salt pair', () {
-    final deal = ElementDeal(catalog.puzzles[15]);
-    while (deal.lesson != null) {
-      expect(deal.play(deal.lesson!), isTrue);
-    }
-    final at = deal.size.parseCell;
-    final ordinary = ['E1', 'F1', 'F2', 'E2'].map(at).toList();
-    expect(deal.board[ordinary.first].pip, isTrue);
-    expect(deal.play(ordinary), isTrue);
+  test(
+    'the Drawbridge pauses Salt refills while the guide leaves surplus grains',
+    () {
+      final deal = ElementDeal(catalog.puzzles[15]);
+      while (deal.lesson != null) {
+        expect(deal.play(deal.lesson!), isTrue);
+      }
+      final at = deal.size.parseCell;
+      final ordinary = ['E1', 'F1', 'F2', 'E2'].map(at).toList();
+      expect(deal.board[ordinary.first].pip, isTrue);
+      expect(deal.play(ordinary), isTrue);
 
-    final freshPair = [at('F1'), at('F2')];
-    expect(
-      freshPair.map((cell) => deal.board[cell]),
-      everyElement(ElementTile.salt),
-    );
-    final collected = deal.progress[ElementTile.salt]!;
-    expect(deal.play(freshPair), isTrue);
-    expect(deal.progress[ElementTile.salt], collected + 2);
-  });
+      expect(deal.board.where((tile) => tile.grain), hasLength(10));
+      expect(deal.level.saltStock, 4);
+    },
+  );
+
+  test(
+    'an ordinary suit trace refills a fresh Salt pair with room in stock',
+    () {
+      final deal = ElementDeal(
+        catalog.puzzles.singleWhere((p) => p.id == '033'),
+      );
+      final at = deal.size.parseCell;
+      final ordinary = [at('B2'), at('B1')];
+      expect(deal.board[ordinary.first].pip, isTrue);
+      expect(deal.play(ordinary), isTrue);
+      final freshPair = [at('B2'), at('B1')];
+      expect(
+        freshPair.map((cell) => deal.board[cell]),
+        everyElement(ElementTile.salt),
+      );
+      final collected = deal.progress[ElementTile.salt] ?? 0;
+      expect(deal.play(freshPair), isTrue);
+      expect(deal.progress[ElementTile.salt], collected + 2);
+    },
+  );
 
   test('Salt traces mix stages and cannot fill a blank or join a pip', () {
     for (final puzzle in catalog.puzzles.skip(20)) {
@@ -1082,6 +1116,38 @@ void main() {
           );
         }
       }
+    }
+  });
+
+  test('crowded element boards keep individual quotas small', () {
+    for (final puzzle in catalog.puzzles) {
+      final goals = puzzle.elements!.goals;
+      if (goals.length < 3) continue;
+      if (goals.length == 3 && !goals.containsKey(ElementTile.salt)) continue;
+      final cap = goals.length >= 4 ? 10 : 13;
+      expect(
+        goals.values,
+        everyElement(lessThanOrEqualTo(cap)),
+        reason: puzzle.id,
+      );
+    }
+  });
+
+  test('ordinary refills stop supplying completed Salt and Sulfur goals', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '140');
+    final deal = ElementDeal(puzzle);
+    for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
+      deal.progress[goal] = deal.level.goals[goal]!;
+    }
+    for (var turn = 0; turn < 5; turn++) {
+      final path = <int>[];
+      for (final (i, tile) in deal.board.indexed) {
+        if (tile == ElementTile.water) continue;
+        deal.board[i] = ElementTile.cup;
+        if (deal.size.rowOf(i) == 2) path.add(i);
+      }
+      expect(deal.play(path), isTrue);
+      expect(deal.board.any((tile) => tile.grain || tile.isSulfur), isFalse);
     }
   });
 

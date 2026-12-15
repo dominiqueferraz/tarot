@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-The replay counts and balance tables on this page precede the shared refill. Use the [current campaign report](README.md#playable-campaign-calibration) for revised tiers, limits and replay evidence.
+The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
 
 The traveller follows the light at the City Archive into the care of a non-binary Asian archivist. The survey, the seed packets and the Empress’s correspondence provide separate clues. At 075 the restored map reveals the road to the Empress’s orchard. The next chapter begins at 076.
 
@@ -38,48 +38,52 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. |
 | 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
 
-## Replays with element hits on the outline
+## Replay evidence
 
-[Saved strokes](../../test/archivist_replays.dart) start with an empty reserve. The first three counts are paid moves to win, including the guide. The reference earns three stars. The last column gives the paid moves for both a last-move win and a loss, followed by the goals still short on the loss. [Campaign checks](../../test/element_campaign_test.dart) · [Move orders](../../test/element_move_orders_test.dart)
+[Saved strokes](../../test/archivist_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
-| Level | Clear / alternate / recovery | Miss → next scoring stroke | Last move · loss shortfall |
-|---|---|---|---|
-| 051 | 11 / 13 / 12 | `A5 A6 B6 C6` → `A1 B1 B4 A4 A1` | 24 · 14 Salt, 1 Two |
-| 052 | 15 / 18 / 15 | `A1 E1 E2 A2 A1` → `G5 G4` | 24 · 1 Salt |
-| 053 | 21 / 22 / 22 | `B2 B3 B4 B5` → `D3 C3 B3 B2 B1` | 24 · 1 Sulfur |
-| 054 | 14 / 17 / 14 | `D2 F4 D6 B4 D2` → `B2 G2 G4 B4 B2` | 18 · 7 Salt |
-| 055 | 15 / 18 / 18 | `D2 C2 B2` → `B2 F2 F4 B4 B2` | 24 · 7 Salt |
-| 056 | 17 / 17 / 17 | `B3 C3 C6 B6 B3` → `B5 C5 C4 B4` | 24 · 1 Salt |
-| 057 | 13 / 16 / 17 | `B3` → `B1 B2 B3 B4 B5` | 25 · 1 Salt |
-| 058 | 14 / 15 / 15 | `C3` → `D4 C4 C3 B3 B2 B1` | 24 · 62 Salt, 40 Sulfur, 1 Three |
-| 059 | 16 / 19 / 19 | `E2` → `E1 E2 E3` | 24 · 1 Sulfur |
-| 060 | 16 / 19 / 19 | `C4 C3 D3 D2` → `B2 C2 C3 B3` | 24 · 1 Salt |
-| 061 | 14 / 16 / 15 | `G1 F1 E1 E2` → `G1 F1 E1 D1` | 27 · 1 Salt |
-| 062 | 16 / 17 / 17 | `F2` → `E4` | 24 · 1 Salt |
-| 063 | 18 / 22 / 18 | `E1` → `D5 C5 C4 B4 B3 B2` | 28 · 3 Salt |
-| 064 | 9 / 12 / 12 | `F1 G1 G5 F5 F1` → `F2 G2 G5 F5 F2` | 24 · 1 Salt |
-| 065 | 15 / 19 / 14 | `E2` → `B2 C2` | 27 · 2 Salt |
-| 066 | 12 / 13 / 14 | `E1 E2 E3 D3` → `E1 D1 C1 C2` | 24 · 1 Salt |
-| 067 | 8 / 10 / 10 | `A2 E2 E3 A3 A2` → `D1 C1` | 12 · 1 Salt |
-| 068 | 16 / 16 / 16 | `D4 D5 C5 C4` → `B1 C1 C7 B7 B1` | 24 · 1 Salt, 2 Sulfur |
-| 069 | 15 / 16 / 18 | `A2 D2 D7 A7 A2` → `B1 C1 C4 B4 B1` | 24 · 8 Salt, 1 Two |
-| 070 | 13 / 22 / 22 | `C1 B1 B2 C2` → `D1 E2 D3 C2 D1` | 24 · 5 Salt |
-| 071 | 18 / 26 / 26 | `D1 D2 D3 D4` → `F2` | 26 · 8 Salt |
-| 072 | 17 / 18 / 18 | `A4 B4 C4 D4` → `C2 C3 C4` | 24 · 2 Salt |
-| 073 | 19 / 21 / 23 | `A4 B4 C4 C5 D5 D4` → `B3 C3 C2` | 26 · 2 Salt |
-| 074 | 14 / 16 / 14 | `B7 B6 B5` → `B1 C1 C4 B4 B1` | 24 · 36 Salt, 35 Sulfur, 1 Four |
-| 075 | 13 / 17 / 13 | `F1` → `B3 B2 B1 C1 D1` | 19 · 1 Salt, 8 Sulfur |
+| Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
+|---|---:|---:|---:|---|---:|---|---:|---|
+| 051 | 7★★★ | 9★★★ | 11★★★ | D1 D2 E2 → E2 | 24★† | 1 Salt | 7★★★ | 9★★★ / 7★★★ |
+| 052 | 5★★★ | 8★★★ | 7★★★ | A1 E1 E2 A2 A1 → A1 D1 D6 A6 A1 | 24★† | 1 Salt | 5★★★ | 11★★★ / 5★★★ |
+| 053 | 8★★★ | 9★★★ | 12★★★ | A4 B4 C4 → B4 | 24★† | 1 Sulfur | 8★★★ | 10★★★ / 10★★★ |
+| 054 | 6★★★ | 7★★★ | 8★★★ | D2 F4 D6 B4 D2 → B1 G1 G7 B7 B1 | 17★† | 1 Sulfur | 7★★★ | 9★★ / 6★★★ |
+| 055 | 5★★★ | 6★★★ | 10★★★ | D2 F4 D6 B4 D2 → C2 B2 B1 | 24★† | 1 Sulfur | 5★★★ | 6★★★ / 10★★★ |
+| 056 | 7★★★ | 8★★★ | 10★★★ | B5 C5 C4 B4 → B4 | 24★† | 1 Salt | 7★★★ | 24★† / 10★★★ |
+| 057 | 6★★★ | 7★★★ | 8★★★ | B2 C2 → C1 D1 D5 C5 C1 | 29★† | 1 Salt | 6★★★ | 8★★★ / 6★★★ |
+| 058 | 9★★★ | 10★★★ | 11★★★ | C1 D1 D5 C5 C1 → C1 E1 E6 C6 C1 | 24★† | 1 Salt | 9★★★ | 11★★★ / 9★★★ |
+| 059 | 8★★★ | 11★★★ | 13★★ | E2 → B1 E1 E3 B3 B1 | 24★† | 1 Salt | 8★★★ | 14★★ / 13★★ |
+| 060 | 6★★★ | 8★★★ | 10★★★ | C4 C3 D3 D2 → B3 B2 C2 | 24★† | 1 Two | 6★★★ | 10★★★ / 9★★★ |
+| 061 | 8★★★ | 9★★★ | 10★★★ | B2 D2 D5 B5 B2 → A1 D1 D5 A5 A1 | 26★† | 1 Salt | 8★★★ | 25★ / 26★† |
+| 062 | 6★★★ | 7★★★ | 8★★★ | B1 C1 C2 B2 → E1 | 24★† | 1 Salt | 6★★★ | 10★★★ / 8★★★ |
+| 063 | 7★★★ | 8★★★ | 16★★ | D4 → E1 D1 | 28★† | 1 Sulfur | 7★★★ | 28★† / 10★★★ |
+| 064 | 7★★★ | 7★★★ | 14★★ | A2 A1 → B1 A1 A2 | 24★† | 1 Salt | 7★★★ | 24★† / 14★★ |
+| 065 | 10★★★ | 11★★★ | 13★★★ | D4 C4 C5 → E1 D1 | 27★† | 1 Sulfur | 10★★★ | 27★† / 13★★★ |
+| 066 | 5★★★ | 9★★★ | 11★★★ | C5 → C3 | 24★† | 1 Sulfur | 5★★★ | 24★† / 8★★★ |
+| 067 | 6★★★ | 7★★ | 6★★★ | A2 E2 E3 A3 A2 → B1 D1 D6 B6 B1 | 13★† | 1 Salt | 6★★★ | 10★ / 12★ |
+| 068 | 6★★★ | 7★★★ | 7★★★ | D4 D5 C5 C4 → B3 | 24★† | 1 Sulfur | 6★★★ | 24★† / 24★† |
+| 069 | 6★★★ | 7★★★ | 9★★★ | E3 F3 → D1 | 24★† | 1 Salt | 6★★★ | 24★† / 7★★★ |
+| 070 | 9★★★ | 16★★ | 20★ | B2 B3 → B1 E1 E4 B4 B1 | 24★† | 1 Salt | 9★★★ | 24★† / 10★★★ |
+| 071 | 7★★★ | 7★★★ | 8★★★ | D1 D2 D3 D4 → F2 | 24★† | 1 Sulfur | 7★★★ | 24★† / 7★★★ |
+| 072 | 7★★★ | 9★★★ | 14★★ | C6 C5 C4 D4 → E2 E3 F3 | 24★† | 1 Sulfur | 7★★★ | 24★† / 14★★ |
+| 073 | 6★★★ | 7★★★ | 11★★★ | D3 → E2 D2 D3 | 24★† | 1 Salt | 6★★★ | 11★★★ / 6★★★ |
+| 074 | 5★★★ | 5★★★ | 17★★ | E8 E7 → G3 G4 | 24★† | 1 Four | 5★★★ | 24★† / 18★★ |
+| 075 | 7★★★ | 8★★★ | 10★★ | C2 B2 B3 C3 → G5 G6 | 19★† | 1 Sulfur | 7★★★ | 9★★★ / 8★★★ |
 
-| Level | Trump | Use / save, paid moves | Firing cell and turn |
-|---|---|---|---|
-| 054 | Fool | 18 / 11 | H2 on move 2 |
-| 058 | Magician | 21 / 16 | F2 on move 2 |
-| 063 | Fool | 18 / 22 | E1 on move 3 |
-| 066 | Popess | 17 or 18 / 14 | D1 on move 3 or D3 on move 4 |
-| 067 | Popess | 11 / 10 | C4 on move 1 |
-| 069 | Magician | 18 / 23 | B1 on move 6 |
-| 073 | Popess | 26 / 26 | A2 on move 4 |
-| 075 | Popess | 15 / 16 | B6 on move 1 |
+## Power choices
+
+| Level | Trump | Used | Saved | First free firing or repeated card |
+|---|---|---:|---:|---|
+| 054 | Fool | 6★★★ | 9★★ | H5 on move 5 |
+| 058 | Magician | 9★★★ | 9★★★ | F2 on move 2 |
+| 063 | Fool | 8★★★ | 7★★★ | D1 on move 3 |
+| 066 | Popess | 24★† or 13★★ | 5★★★ | C4 on move 1 or C4 on move 5 |
+| 067 | Popess | 9★★ | 6★★★ | C4 on move 1 |
+| 069 | Magician | 7★★★ | 6★★★ | D3 on move 3 |
+| 073 | Popess | 7★★★ | 6★★★ | C3 on move 3 |
+| 075 | Popess | 7★★★ | 8★★★ | B6 on move 1 |
+
+On 066 the column route costs 13 moves. On 071 the long fill clears in 7 moves.
 
 ## Earlier replays
 

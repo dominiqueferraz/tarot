@@ -612,14 +612,10 @@ Future<void> checkFourRefill(
   }
 
   for (final route in [
-    'A5 B5 C5',
-    'F5 E5 E4',
-    'D2 C2',
-    'B5 C5',
-    'B2 C2',
-    'E5',
-    'C6 C5',
-    'D1 D2',
+    'B1 F1 F3 B3 B1',
+    'B5 C5 D5',
+    'B3 A3',
+    'E1 F2 E3 D2 E1',
   ]) {
     final path = cells(route);
     await (await trace(path)).up();
@@ -631,18 +627,18 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('E5 E4 E3 F3 F2');
+  final path = cells('E3 D3 D2 D1 C1');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('C4')});
+  expect(stroke.burnouts, {size.parseCell('C5')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-F2'));
+  final arrow = find.byKey(const Key('card-arrow-C1'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-C4'));
+  final flame = find.byKey(const Key('sulfur-flame-C5'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     await tester.pump(
@@ -665,7 +661,7 @@ Future<void> checkFourRefill(
   await captureFrame?.call('030-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('F3');
+  final landing = size.parseCell('C2');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -673,7 +669,7 @@ Future<void> checkFourRefill(
   final destination = find.byWidgetPredicate(
     (w) =>
         w is Semantics &&
-        w.properties.label == s.labelWithDetail('F3', elementName(s, tile)),
+        w.properties.label == s.labelWithDetail('C2', elementName(s, tile)),
   );
   final card = find.descendant(
     of: destination,
@@ -684,7 +680,7 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from F2 to F3');
+  }, 'formed Four falling from C1 to C2');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
@@ -1493,8 +1489,9 @@ Future<void> replayElementChapter(
       await captureOpening?.call('scenic-${puzzle.id}-complete');
     }
     final expectedStars = switch (puzzle.id) {
-      '044' => 1,
-      '046' => 2,
+      '021' => 1,
+      '109' => 2,
+      '044' || '046' => 1,
       _ => deal.stars,
     };
     expect(

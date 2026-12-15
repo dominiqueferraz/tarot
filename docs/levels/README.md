@@ -6,7 +6,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 | Information | Home |
 |---|---|
-| Board, supply, goals, moves, par, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
+| Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
 | Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
@@ -16,27 +16,39 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 ## Playable campaign calibration
 
-Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets and par, observed difficulty, and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
+Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
-### Element hits on outlines
+### Divided attention and smaller goals
 
-A shape can reach elements along an edge as well as in the interior. This changed the fall and the next available strokes. All 105 boards from 016 through 120 were replayed and recalibrated. On 88 boards, move limits, par or Salt goals changed. Where a shorter limit alone left a board too easy, the revised quota asks for more grains. The opening, seed, supply schedule, guides, other goals and assigned tiers are unchanged. The staged deals still cap the total stock across all cascades.
+The calibration covers all 140 boards. Targets changed on 130. The 73 boards with Salt and four or five goals now ask for seven to ten grains apiece. Every counter on those boards is at most ten. On 010 the four suit goals also fell to nine or ten each. Two pips trade places on 010 and on 139. The refill seeds changed on 018, 024 and 067. Compulsory guides and difficulty tiers stayed fixed. The optional reserve example on 041 leaves the wall available for the placement lesson. [Refill rules](../mechanics.md#playable-fool-prologue)
 
-Each chapter records the paid moves for its reference, alternate, recovery and last-move wins, the missed scoring chance, the shortfall on loss and the costs of using and saving trumps. The replay files also keep both goal orders. On 105, for example, taking Iron before Sulfur costs 12 strokes. Taking Sulfur first costs 22. [Bridge routes](../../test/bridge_replays.dart)
+To check visible Salt, replay the 73 crowded Salt boards on both revisions using the average-player profile and decision seeds 61500–61531. Count all grains, including hardened ones, before each free decision. Mean stock fell from 8.08 grains across 45,546 decisions to 4.43 across 38,496. On 140 it fell from 14.14 to 3.20.
 
-The Scenic touch replay passed on levels 001–120 in the 393 × 852 Android widget test and on the iPhone 18 Pro simulator. It checks the preview, gestures, progress and return to the path. After interruptions during the combined iOS run, levels 001–050 and 076–100 passed in separate runs. Android coverage was limited to the widget test.
+The [profiles](../../test/element_play_calibration.dart) split their attention while several counters are open. Both start with an empty reserve. Each win rate below combines two cohorts of 256 simulated attempts per board. Every learner attempt on 001–011 cleared. All 129 subsequent boards finished within five percentage points of their assigned win rate. Human first attempts remain unmeasured.
 
-Each average-player figure combines two cohorts of 256 attempts per board. Every affected board falls within five percentage points of its assigned target. These are simulations. Human first attempts remain unmeasured.
+| Tier from 012 | Boards | Average-player wins | Learner wins | Three stars among average-player holdout wins |
+|---|---:|---:|---:|---:|
+| Normal | 114 | 81.5% | 57.2% | 7,880 / 24,058 (32.8%) |
+| Hard | 7 | 52.3% | 23.8% | 133 / 972 (13.7%) |
+| Extra Hard | 8 | 26.8% | 9.7% | 60 / 563 (10.7%) |
 
-| Tier | Boards | Mean clear rate | Range |
-|---|---:|---:|---:|
-| Normal | 93 | 80.9% | 75.6–85.0% |
-| Hard | 5 | 51.5% | 49.8–54.7% |
-| Extra Hard | 7 | 24.7% | 21.7–27.7% |
+Each reference clear earns three stars under the [remaining-move rule](../mechanics.md#playable-fool-prologue). The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#playtest-checks) cover 129 and 140.
 
-The learner profile still calls for playtests on 016, 018, 021, 022, 024, 043, 053, 071, 073 and 081. Watch whether players notice grains on outline edges and choose to soften them before the final hit. The learner clear rate drops by more than 25 points on 012, 024, 053, 067, 081, 083, 086, 088 and 097. On 027, 055 and 097 the suggested budgets missed their holdout targets, so retain the measured budgets in the catalog. [Reviewed cohorts](../../test/element_calibration_baseline.json)
+Learner results influence balance through 020. From 021, the [reviewed baseline](../../test/element_calibration_baseline.json) retains the learner scores for comparison. From 012 we compare average-player wins with the tier targets. The five later boards previously flagged for learner drops (024, 067, 083, 088 and 097) kept their deals.
 
-The [foundry playtest](05-the-pope.md) extends the same spacing through 140. Hard deals at 124 and 138 flank an Extra Hard deal at 129. The foundry introduces no new tier or result condition.
+On 012, reducing both suit goals softened the transition from onboarding. On 018, a smaller Salt goal and a different refill sequence raised learner wins at the same average-player win rate. On 020, a smaller goal and less frequent Salt helped both profiles. All three kept their 24 moves. The paired counts below use the same 512 decision seeds per profile before and after the changes.
+
+| Level | Learner wins before → after | Average-player wins before → after | Median paid moves on average-player wins | Three stars among average-player wins |
+|---|---:|---:|---:|---:|
+| 012 | 359 → 392 | 411 → 435 | 19 | 14 / 435 |
+| 018 | 246 → 275 | 431 → 431 | 12 | 239 / 431 |
+| 020 | 229 → 289 | 421 → 428 | 14 | 181 / 428 |
+
+In these cohorts, one average-player win on 018 took four moves. No wins on 012 or 020 took four or fewer. [Saved routes](00-the-fool.md#replay-evidence)
+
+A separate check used decision seeds 78000–78499. Learner wins rose from 334 to 394 on 012, 248 to 288 on 018 and 256 to 272 on 020. Average-player wins reached 433, 428 and 403 out of 500 respectively. The first two results sit slightly above the Normal range. Both confidence intervals overlap the range, and both boards met the target across the standard cohorts.
+
+The Scenic touch replay on a background iPhone 18 Pro simulator running iOS 27.0 covered 001–140 in English across several runs. Before the learner adjustments, the rating pass repeated 008–024, 067–099 and 121–140, covering the earlier quota and supply changes. It checked the level preview, board gestures, progress, result and return to the path. The Android-sized widget replay at 393 × 852 passed all 140 levels before the learner adjustments. After those adjustments the same widget replay passed 011–020 in Scenic, including the three revised boards. Physical devices and the Android runtime remain untested.
 
 ### Earlier shared refill and difficulty spacing
 
@@ -76,7 +88,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 ## Winning move orders
 
-Across the 120 reference clears, each of the 1,466 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places and two goals that could be finished in either order. On 111, for example, tracing D3–E3 and tapping the Two at C2 led to a clear in 23 paid moves. Tapping the Two first led to a clear in 18.
+Across the 140 reference clears, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
 Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 

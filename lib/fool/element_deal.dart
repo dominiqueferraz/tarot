@@ -164,13 +164,15 @@ class ElementDeal {
       !rooted.contains(cell);
   int get freeMoves =>
       level.optionalGuide ? moves : math.max(0, moves - level.guide.length);
-  int get stars => !won
-      ? 0
-      : freeMoves <= puzzle.par
-      ? 3
-      : freeMoves <= (puzzle.par + puzzle.limit + 1) ~/ 2
-      ? 2
-      : 1;
+  int get stars => won ? starsForClear(puzzle.limit, freeMoves) : 0;
+
+  static int starsForClear(int limit, int freeMoves) {
+    final left = limit - freeMoves;
+    if (left * 2 >= limit) return 3;
+    if (left * 4 >= limit) return 2;
+    return 1;
+  }
+
   List<int>? get lesson =>
       moves < level.guide.length ? level.guide[moves] : null;
 
@@ -1099,16 +1101,22 @@ class ElementDeal {
   }
 
   int _goalRefillInterval(ElementTile goal, int interval) =>
-      interval > 3 && lesson == null && !_mixedRefill && _owed(goal) > 0
-      ? 3
+      lesson == null &&
+          !level.stagedRefills &&
+          level.goals.containsKey(goal) &&
+          _owed(goal) <= 0
+      ? 0
       : interval;
 
   int _owed(ElementTile goal) =>
       (level.goals[goal] ?? 0) - (progress[goal] ?? 0);
 
   bool get _mixedRefill => level.stagedRefills && lesson == null;
-  int get _saltStock =>
-      _mixedRefill ? 4 : (board.length - puzzle.masked.length) ~/ 3;
+  int get _saltStock {
+    if (lesson != null) return (board.length - puzzle.masked.length) ~/ 3;
+    return level.saltStock ?? (_mixedRefill ? 4 : 6);
+  }
+
   int? get _sulfurStock => level.sulfurStock ?? (_mixedRefill ? 3 : null);
   int _remainingElementSupply(ElementTile element) => level.stagedRefills
       ? ElementLevel.stagedSupplyLimit - _elementSupply[element]!
@@ -1365,7 +1373,7 @@ class ElementDeal {
       if (supply < 1) continue;
       final stock = switch (goal) {
         ElementTile.sulfur => _sulfurStock,
-        ElementTile.salt when _mixedRefill => _saltStock,
+        ElementTile.salt => _saltStock,
         ElementTile.copperOre when _mixedRefill => 3,
         _ => null,
       };
@@ -1499,8 +1507,7 @@ class ElementDeal {
     ];
     final saltRoom = math.min(
       _remainingElementSupply(ElementTile.salt),
-      (_mixedRefill ? _saltStock : (board.length - puzzle.masked.length) ~/ 2) -
-          grains.length,
+      _saltStock - grains.length,
     );
     ElementOutline? best;
     ElementTile? bestMark;

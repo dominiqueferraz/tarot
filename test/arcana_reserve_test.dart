@@ -326,7 +326,7 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain('A5 A4 A3 A2 B2', 'A3 C3 C6 A6 A3');
+      final strong = chain('D4 D5', 'D1 F1 F6 D6 D1');
       expect(setup.kind, ElementMove.spark);
       expect(ArcanaReserve.gain(setup), 20);
       expect(

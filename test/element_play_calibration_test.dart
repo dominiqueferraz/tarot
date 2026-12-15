@@ -27,20 +27,6 @@ String _turns(ElementCohort cohort, int cap) {
   ].map((quantile) => turns[(quantile * turns.length).ceil() - 1]).join(' / ');
 }
 
-String _parShare(
-  ElementCohort cohort,
-  int cap,
-  int? par, {
-  bool credit = false,
-}) {
-  final wins = cohort.winsBy(cap);
-  if (wins.isEmpty || par == null) return '—';
-  final underPar = wins.where((run) {
-    return run.clearTurn! - (credit ? run.guidedTurns : 0) <= par;
-  }).length;
-  return _percent(underPar / wins.length);
-}
-
 String _attemptDetails(ElementCalibrationResult result) {
   final puzzle = result.puzzle;
   final opening = ElementDeal(puzzle);
@@ -165,6 +151,32 @@ void main() {
   final calibration = ElementCalibration(catalog);
   const baselinePath = 'test/element_calibration_baseline.json';
 
+  test('attention follows unfinished counters as a crowded deal clears', () {
+    final remaining = {
+      ElementTile.salt: 7,
+      ElementTile.sulfur: 5,
+      ElementTile.seven: 1,
+      ElementTile.tin: 4,
+      ElementTile.copperOre: 0,
+    };
+    for (final profile in ElementPlayer.values) {
+      final random = Random(17), replay = Random(17);
+      final seen = <ElementTile>{};
+      for (var turn = 0; turn < 24; turn++) {
+        final focus = elementGoalFocus(remaining, profile, random);
+        expect(focus, elementGoalFocus(remaining, profile, replay));
+        expect(focus, hasLength(profile == ElementPlayer.learner ? 1 : 2));
+        seen.addAll(focus);
+      }
+      expect(seen, remaining.keys.where((g) => remaining[g]! > 0).toSet());
+      final pair = {...remaining, ElementTile.salt: 0, ElementTile.tin: 0};
+      expect(elementGoalFocus(pair, profile, random), {
+        ElementTile.sulfur,
+        ElementTile.seven,
+      });
+    }
+  });
+
   test('Salt softening is visible progress even before the counter moves', () {
     final puzzle = calibration.catalog.puzzles.firstWhere((p) => p.id == '016');
     final deal = ElementDeal(puzzle);
@@ -195,10 +207,7 @@ void main() {
     final first = ElementDeal(
       calibration.catalog.puzzles.singleWhere((p) => p.id == '023'),
     );
-    for (final step in [
-      ...(row['lesson'] as List).cast<String>(),
-      'E1 G1 G4 E4 E1',
-    ]) {
+    for (final step in [...(row['lesson'] as List).cast<String>(), 'G1 G2']) {
       expect(
         first.play(step.split(' ').map(first.size.parseCell).toList()),
         isTrue,
@@ -211,7 +220,7 @@ void main() {
     second.board.setAll(0, first.board);
     second.progress.addAll(first.progress);
 
-    final path = 'F1 G1 G5 F5 F1'.split(' ').map(first.size.parseCell).toList();
+    final path = 'E1 G1 G4 E4 E1'.split(' ').map(first.size.parseCell).toList();
     final move = first.inspect(path)!;
     final other = second.inspect(path)!;
     expect(move.cascades, isTrue);
@@ -222,17 +231,12 @@ void main() {
     );
   });
 
-  test(
-    'move and par candidates come from tuning and are judged on holdout',
-    () {
-      final puzzle = calibration.catalog.puzzles.firstWhere(
-        (p) => p.id == '016',
-      );
-      ElementCohort cohort(List<int?> turns) => ElementCohort([
+  ElementCohort cohort(PuzzleDefinition puzzle, List<int?> turns) =>
+      ElementCohort([
         for (final turn in turns)
           (
             clearTurn: turn,
-            guidedTurns: 8,
+            guidedTurns: puzzle.elements!.guide.length,
             missing: const {},
             dryTurns: const {},
             absentTurns: const {},
@@ -240,39 +244,42 @@ void main() {
             missedTurns: 0,
             diamonds: 0,
             longestSuitDrought: 0,
-            freeTurns: (turn ?? puzzle.limit) - 8,
+            freeTurns: (turn ?? puzzle.limit) - puzzle.elements!.guide.length,
             targetDiamondTurns: 0,
           ),
       ], puzzle);
-      final tuning = cohort([
-        ...List.filled(50, 24),
-        ...List.filled(14, 25),
-        ...List.filled(11, 32),
-        ...List.filled(25, null),
-      ]);
-      final holdout = cohort([
-        ...List.filled(10, 24),
-        ...List.filled(20, 32),
-        ...List.filled(70, null),
-      ]);
-      final result = ElementCalibrationResult(
-        typical: tuning,
-        learner: tuning,
-        holdout: holdout,
-        learnerHoldout: holdout,
-        teaching: false,
-      );
-      expect(result.recommendedMoves, 32);
-      expect(result.recommendedPar, 24);
-      expect(result.observedTier, 'Extra Hard');
-      expect(result.findings(), contains('candidate budget misses target'));
-    },
-  );
+
+  test('win-rate tuning and stars with tutorial credit are separate', () {
+    final puzzle = calibration.catalog.puzzles.firstWhere((p) => p.id == '016');
+    final tuning = cohort(puzzle, [
+      ...List.filled(50, 24),
+      ...List.filled(14, 25),
+      ...List.filled(11, 32),
+      ...List.filled(25, null),
+    ]);
+    final holdout = cohort(puzzle, [
+      ...List.filled(10, 24),
+      ...List.filled(20, 32),
+      ...List.filled(70, null),
+    ]);
+    final result = ElementCalibrationResult(
+      typical: tuning,
+      learner: tuning,
+      holdout: holdout,
+      learnerHoldout: holdout,
+      teaching: false,
+    );
+    expect(result.recommendedMoves, 32);
+    expect(tuning.threeStarShare(32), closeTo(50 / 75, 1e-9));
+    expect(holdout.threeStarShare(32), closeTo(10 / 30, 1e-9));
+    expect(result.observedTier, 'Extra Hard');
+    expect(result.findings(), contains('candidate budget misses target'));
+  });
 
   test('regressions catch worsening losses when clear rates are flat', () {
     expect(
       elementCalibrationRegressions(
-        '121',
+        '020',
         {
           'scores': [0.50, 0.0, 0.85, 0.85],
           'findings': ['learner clear rate low'],
@@ -287,6 +294,43 @@ void main() {
         'learner goal completion fell from 85.0% to 75.0%',
       ],
     );
+  });
+
+  test('learner findings and score checks end after 020', () {
+    for (final id in ['020', '021']) {
+      final puzzle = calibration.catalog.puzzles.singleWhere((p) => p.id == id);
+      final losses = cohort(puzzle, List.filled(256, null));
+      final result = ElementCalibrationResult(
+        typical: losses,
+        learner: losses,
+        holdout: losses,
+        learnerHoldout: losses,
+        teaching: true,
+      );
+      final findings = result.findings(previousLearnerRate: 1);
+      expect(findings, contains('clear rate low'));
+      expect(findings.contains('learner clear rate low'), id == '020');
+      expect(findings.contains('learner difficulty jump'), id == '020');
+      expect(
+        elementCalibrationRegressions(
+          id,
+          {
+            'scores': [.8, .7, .9, .8],
+            'findings': <String>[],
+          },
+          {
+            'scores': [.7, .5, .8, .6],
+            'findings': <String>[],
+          },
+        ),
+        [
+          'average clears fell from 80.0% to 70.0%',
+          if (id == '020') 'learner clears fell from 70.0% to 50.0%',
+          'average goal completion fell from 90.0% to 80.0%',
+          if (id == '020') 'learner goal completion fell from 80.0% to 60.0%',
+        ],
+      );
+    }
   });
 
   test('a new board needs a reviewed calibration baseline', () {
@@ -337,15 +381,20 @@ void main() {
       '',
       'Each profile has $calibrationAttempts attempts per cohort. The two cohorts use '
           'decision seeds starting at ${calibrationSeeds[0]} and ${calibrationSeeds[1]}. '
+          'With three or more unfinished goals, the average player focuses on two '
+          'and the learner on one. Both can advance other goals incidentally. '
+          'Three-star and short wins are shares of holdout wins at the authored limit. '
+          'Only compulsory guide strokes are credited for stars. '
           'Observed tiers use average clears at the authored cap. Candidate caps preserve '
           'the authored tier and its refill behaviour. Candidates are fitted on calibration '
           'seeds and checked against holdout seeds. The forecast keeps refill pacing at '
-          'the authored cap. Changing that cap needs a fresh calibration. Rates are simulated.',
+          'the authored cap. Changing that cap needs a fresh calibration. '
+          'Learner results inform calibration through 020 and are descriptive from 021. Rates are simulated.',
       '',
-      '| Level | Authored tier | Cap / base par | Saved fastest / recovery | Average-player clears | Learner clears '
-          '| Observed tier | Candidate cap / par | Candidate holdout clears / base par share '
-          '| Holdout clear moves (25th / median / 90th) | Awarded three stars | Review |',
-      '|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---|',
+      '| Level | Authored tier | Cap / three-star moves | Saved fastest / recovery | Average-player clears | Learner clears '
+          '| Observed tier | Candidate cap | Candidate holdout clears '
+          '| Holdout clear moves (25th / median / 90th) | Three-star wins | Wins in ≤4 moves | Review |',
+      '|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|',
     ];
     final details = [
       '',
@@ -385,7 +434,7 @@ void main() {
       }
       final findings = (snapshot['findings']! as List<String>).join(', ');
       final cap = puzzle.limit;
-      final candidate = result.recommendedMoves, par = result.recommendedPar;
+      final candidate = result.recommendedMoves;
       final authoredTier = result.onboarding
           ? 'onboarding'
           : puzzle.difficulty.name;
@@ -402,9 +451,10 @@ void main() {
         '| ${fastest ?? "—"} / ${recovery ?? "—"} '
         '| ${_clears(result.typical, cap)} · ${_clears(result.holdout, cap)} '
         '| ${_clears(result.learner, cap)} · ${_clears(result.learnerHoldout, cap)} '
-        '| ${result.observedTier} | $candidate / ${par ?? "—"} '
-        '| ${_clears(result.checking, candidate)} / ${_parShare(result.checking, candidate, par)} '
-        '| ${_turns(result.checking, cap)} | ${_parShare(result.checking, cap, puzzle.par, credit: true)} '
+        '| ${result.observedTier} | $candidate '
+        '| ${_clears(result.checking, candidate)} '
+        '| ${_turns(result.checking, cap)} | ${_percent(result.checking.threeStarShare(cap))} '
+        '| ${_percent(result.checking.shareOfWins(cap, (run) => run.clearTurn! <= 4))} '
         '| ${findings.isEmpty ? "—" : findings} |',
       );
       details.add(_attemptDetails(result));

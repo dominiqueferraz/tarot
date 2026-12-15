@@ -31,64 +31,62 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 
 ## Replay evidence
 
-[Saved strokes](../../test/foundry_replays.dart) start with an empty reserve. Counts are paid moves. A star marks a win at or below par. A dagger marks a win on the last move. The miss column pairs a weaker choice in the recovery route with the next scoring stroke. The loss column gives the unfinished counters at the limit. The two order routes complete a pair of targets in opposite orders. [Route checks](../../test/foundry_deals_test.dart) · [Free choices and independent strokes](../../test/element_move_orders_test.dart)
+[Saved strokes](../../test/foundry_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
-| Deal | Clear | Alternate | Recovery | Miss → response | Last move | Loss | No diamond | Goal orders |
+| Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 121 | 16★ | 24† | 22 | F2 G2 G3 F3 → B2 C2 C3 D3 | 24† | 24, short 1 Tin | 16★ | 19★ / 23 |
-| 122 | 16★ | 21★ | 21★ | E5 → C1 C2 D2 | 26† | 26, short 1 Tin | 17★ | 24 / 21★ |
-| 123 | 11★ | 14★ | 14★ | D3 → C1 C2 | 24† | 24, short 1 Salt | 12★ | 12★ / 16★ |
-| 124 | 8★ | 11★ | 9★ | B2 F2 F5 B5 B2 → B1 F1 F4 B4 B1 | 16† | 16, short 1 Salt | 8★ | 15 / 15 |
-| 125 | 13★ | 23 | 23 | C4 D4 D5 D6 → E2 D2 C2 | 24† | 24, short 1 Tin | 13★ | 19★ / 24† |
-| 126 | 14★ | 22 | 22 | C2 D2 D5 C5 C2 → C1 F1 F4 C4 C1 | 24† | 24, short 1 Salt | 14★ | 24† / 22 |
-| 127 | 11★ | 17★ | 17★ | C1 C2 D2 D3 E3 F3 F4 E4 → E4 | 24† | 24, short 1 Tin | 11★ | 16★ / 15★ |
-| 128 | 12★ | 16★ | 16★ | C4 → C3 | 24† | 24, short 1 Salt | 12★ | 15★ / 14★ |
-| 129 | 8★ | 10 | 10 | C3 B3 B4 C4 → C2 B2 B3 C3 | 11† | 11, short 1 Salt | 10 | 10 / 11† |
-| 130 | 16★ | 23 | 21★ | B5 B4 B3 C3 → C3 B3 B4 B5 | 24† | 24, short 1 Tin | 16★ | 23 / 24† |
-| 131 | 11★ | 18★ | 18★ | A3 B3 → A6 A7 | 24† | 24, short 1 Salt | 11★ | 14★ / 24† |
-| 132 | 11★ | 24† | 11★ | D1 C1 B1 B2 → A1 G1 G5 A5 A1 | 24† | 24, short 1 Salt | 11★ | 18★ / 23 |
-| 133 | 16★ | 23 | 21 | C3 B3 B4 B5 → C1 B1 B2 C2 | 24† | 24, short 1 Tin | 16★ | 24† / 18★ |
-| 134 | 11★ | 14★ | 17★ | C1 C2 B2 B3 → C6 C5 B5 B6 | 24† | 24, short 1 Salt | 11★ | 21★ / 15★ |
-| 135 | 15★ | 22 | 17★ | D4 → C3 | 24† | 24, short 1 Tin | 15★ | 23 / 22 |
-| 136 | 11★ | 20 | 20 | A8 A7 A6 → B5 A5 A4 A3 | 24† | 24, short 1 Tin | 15★ | 14★ / 24† |
-| 137 | 15★ | 24† | 19★ | A1 B1 C1 D1 → C1 G1 G3 C3 C1 | 24† | 24, short 1 Tin | 15★ | 19★ / 24† |
-| 138 | 10★ | 15★ | 12★ | B4 B3 B2 C2 → B2 G2 G6 B6 B2 | 17† | 17, short 1 Tin | 10★ | 17† / 11★ |
-| 139 | 13★ | 17★ | 17★ | B6 → E4 | 24† | 24, short 1 Tin | 13★ | 16★ / 13★ |
-| 140 | 11★ | 24† | 21 | F6 → C4 F4 F5 C5 C4 | 24† | 24, short 1 Tin | 11★ | 24† / 24† |
+| 121 | 5★★★ | 6★★★ | 24★† | B3 B4 → G5 | 24★† | 1 Salt | 5★★★ | 24★† / 8★★★ |
+| 122 | 6★★★ | 7★★★ | 11★★★ | C4 D4 E4 → D4 | 26★† | 1 Salt | 6★★★ | 7★★★ / 11★★★ |
+| 123 | 6★★★ | 7★★★ | 9★★★ | D6 D5 D4 D3 → B2 F2 F3 B3 B2 | 24★† | 1 Sulfur | 7★★★ | 24★† / 6★★★ |
+| 124 | 3★★★ | 4★★★ | 12★★ | A5 D5 D7 A7 A5 → C1 D1 D6 C6 C1 | 16★† | 1 Sulfur | 3★★★ | 3★★★ / 14★ |
+| 125 | 7★★★ | 7★★★ | 12★★★ | E5 → F2 F1 | 24★† | 1 Sulfur | 7★★★ | 10★★★ / 12★★★ |
+| 126 | 8★★★ | 8★★★ | 10★★★ | F5 G5 → F5 G5 | 24★† | 1 Salt | 8★★★ | 24★† / 8★★★ |
+| 127 | 6★★★ | 7★★★ | 8★★★ | C2 E2 E3 C3 C2 → C2 | 24★† | 1 Sulfur | 7★★★ | 8★★★ / 6★★★ |
+| 128 | 6★★★ | 7★★★ | 7★★★ | C4 → C3 | 24★† | 1 Sulfur | 7★★★ | 7★★★ / 8★★★ |
+| 129 | 6★★★ | 10★★ | 7★★★ | E6 E5 D5 C5 → D6 C6 | 15★† | 1 Salt | 6★★★ | 13★ / 8★★ |
+| 130 | 5★★★ | 5★★★ | 7★★★ | C5 B5 A5 → A3 D3 D6 A6 A3 | 24★† | 1 Tin | 5★★★ | 16★★ / 5★★★ |
+| 131 | 6★★★ | 7★★★ | 7★★★ | B6 A6 A7 → B2 B3 C3 | 24★† | 1 Tin | 6★★★ | 15★★ / 7★★★ |
+| 132 | 7★★★ | 11★★★ | 13★★ | D3 D2 C2 → D2 G2 G4 D4 D2 | 24★† | 1 Sulfur | 7★★★ | 11★★★ / 11★★★ |
+| 133 | 6★★★ | 7★★★ | 17★★ | B4 → B5 G5 G6 B6 B5 | 28★† | 1 Salt | 6★★★ | 7★★★ / 21★★ |
+| 134 | 5★★★ | 6★★★ | 12★★★ | B5 F5 F7 B7 B5 → A3 | 24★† | 1 Sulfur | 5★★★ | 6★★★ / 12★★★ |
+| 135 | 5★★★ | 5★★★ | 12★★★ | D4 → C3 | 24★† | 1 Sulfur | 5★★★ | 24★† / 12★★★ |
+| 136 | 7★★★ | 8★★★ | 10★★★ | B8 C8 → E5 | 24★† | 1 Six | 7★★★ | 8★★★ / 10★★★ |
+| 137 | 5★★★ | 6★★★ | 16★★ | D6 D7 → B6 | 28★† | 1 Salt | 5★★★ | 7★★★ / 16★★ |
+| 138 | 6★★★ | 8★★★ | 9★★ | C2 E2 E7 C7 C2 → C7 | 17★† | 1 Sulfur | 6★★★ | 17★† / 9★★ |
+| 139 | 5★★★ | 9★★★ | 10★★★ | A2 C2 C7 A7 A2 → A2 C2 C5 A5 A2 | 26★† | 1 Sulfur | 5★★★ | 12★★★ / 6★★★ |
+| 140 | 7★★★ | 7★★★ | 8★★★ | F4 F3 → A4 D4 D6 A6 A4 | 24★† | 1 Sulfur | 7★★★ | 24★† / 8★★★ |
 
 ## Power choices
 
-| Deal | Power | Used | Left unused |
-|---|---|---:|---:|
-| 128 | Grow | 13★ | 12★ |
-| 131 | Rite | 11★ | 18★ |
-| 132 | Rite | 11★ | 23 |
-| 133 | Rite | 16★ | 24† |
-| 134 | Rite | 11★ | 21★ |
-| 135 | Book | 15★ | 15★ |
-| 136 | Rite | 11★ | 15★ |
-| 137 | Rite | 15★ | 17★ |
-| 138 | Rite | 10★ | 17† |
-| 138 | Order | 10★ | 11★ |
-| 139 | Rite | 13★ | 15★ |
-| 140 | Rite | 11★ | 19★ |
+| Level | Trump | Used | Saved | First free firing or repeated card |
+|---|---|---:|---:|---|
+| 128 | Empress | 6★★★ | 7★★★ | C4 on move 1 |
+| 131 | Rite | 6★★★ or 7★★★ | 10★★★ | C4 on move 1 or E4 on move 1 |
+| 132 | Rite | 7★★★ | 17★★ | E4 on move 1 |
+| 133 | Rite | 6★★★ | 9★★★ | D2 on move 1 |
+| 134 | Rite | 5★★★ | 23★ | D4 on move 1 |
+| 135 | Popess | 5★★★ | 5★★★ | D4 on move 1 |
+| 136 | Rite | 7★★★ | 13★★ | B4 on move 1 |
+| 137 | Rite | 5★★★ | 6★★★ | D5 on move 2 |
+| 138 | Rite | 6★★★ | 8★★★ | C3 on move 1 |
+| 138 | Emperor | 6★★★ | 8★★★ | C5 on move 1 |
+| 139 | Rite | 5★★★ | 9★★★ | E4 on move 1 |
+| 140 | Rite | 7★★★ | 13★★ | D4 on move 1 |
 
-On 127 the seven-pip fill route clears in 11. On 131 the first shot from C4 clears in 15 and the first shot from E4 in 22. The route with two repeats clears in 11. On 138 the combined Order and Rite route clears in 10. These are achieved routes. The [difficulty report](README.md#playable-campaign-calibration) uses simulated attempts. Human first attempts remain unmeasured.
+On 127 the seven-pip fill clears in 6 moves. On 131 the first shot from C4 triggers a repeat and the returning cross repeats C6 on move six. On 138 using both Order and Rite clears in 6 moves.
 
 ## Playtest checks
 
-The calibration covers the rule that a shape hits each element on its edge or inside it once. Tin on an edge also gathers aligned metals. Rebalancing changed the quotas and par while keeping all twenty layouts, deal seeds, move limits and difficulty tiers. The [move-order checks](../../test/element_move_orders_test.dart) require a winning alternative at every free decision on the reference route and independent scoring strokes in both orders.
-
-Each profile played two cohorts of 256 attempts per deal. With the same opening and supply, the profiles differ in the strokes they notice and how often they choose weaker moves.
+The [campaign calibration](README.md#playable-campaign-calibration) uses two simulated cohorts of 256 attempts per profile per deal. The chapter retains all difficulty tiers. Two ordinary pips trade places on 139 to break up the fast opening sequence.
 
 | Tier | Deals | Average-player clears | Learner clears |
 |---|---:|---:|---:|
-| Normal | 17 | 81.7% | 52.6% |
-| Hard | 2 | 49.0% | 20.1% |
-| Extra Hard | 1 | 26.8% | 6.2% |
+| Normal | 17 | 80.5% | 55.7% |
+| Hard | 2 | 52.3% | 27.5% |
+| Extra Hard | 1 | 23.4% | 6.4% |
 
-On 129 the average-player profile cleared 137 of 512 attempts (26.8%). Only 4 of 72 holdout wins earned three stars (5.6%). Par stays at nine to preserve all three ratings within eleven moves. The reference route takes eight moves, the recovery takes ten and the last-move win takes eleven. Check the three-star rate in playtests.
+On 129 the five goals are eight Salt, nine Sulfur, one Four, five Tin and five Copper. A player has 15 moves. The six-move reference and seven-move recovery both earn three stars. The deal cleared in 120 of 512 average-player attempts (23.4%) and 33 of 512 learner attempts (6.4%). Of the 120 average-player wins, 27 earned three stars, 44 earned two and 49 earned one. The median win took 11 moves.
 
-On 133 the average-player profile cleared 422 of 512 attempts (82.4%) and the learner cleared 264 (51.6%). On 140 the average-player profile cleared 404 of 512 attempts (78.9%) and the learner cleared 223 (43.6%). Watch how often first-time players connect the cross to the incoming metal on the final deal.
+On 139 the revised opening and supply gave 409 wins in 512 average-player attempts. The median was 15 moves. None of those wins took four moves or fewer.
 
-The [foundry device replay](../../integration_test/foundry_campaign_test.dart) passed on an iPhone 18 Pro simulator running iOS 27.0, in English with the Scenic deck. It checks the preview, gestures, targets, first-clear award, win and return to the path. The chapter shares its scenery and gameplay with Minimal. The [Android-sized widget replay](../../test/element_board_ui_test.dart) also cleared all 140 boards at 393 × 852. Physical devices and the Android runtime remain unchecked.
+On 140 the five goals fell from 78 Salt, 55 Sulfur, one Seven, 16 Tin and nine Copper to ten Salt, ten Sulfur, one Seven, eight Tin and seven Copper. There are 24 moves and three stars require finishing in twelve. It cleared in 421 of 512 average-player attempts (82.2%) and 258 of 512 learner attempts (50.4%). The median average-player win took 16 moves. Of the 421 wins, 78 earned three stars, 201 earned two and 142 earned one.

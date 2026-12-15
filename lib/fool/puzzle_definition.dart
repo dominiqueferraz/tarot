@@ -896,7 +896,7 @@ class PuzzleDefinition {
         scene: PuzzleScene.values.byName(scene),
         textKey: PuzzleTextKey.values.byName(_field<String>(data, 'textKey')),
         difficulty: PuzzleDifficulty.values.byName(difficulty),
-        par: _boundedInt(data['par'], 1, limit, 'par'),
+        par: limit ~/ 2,
         opening: List.unmodifiable(
           level.opening.map(
             (t) => t.pip || t.cardSuit != null
