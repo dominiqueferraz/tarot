@@ -22,6 +22,7 @@ import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
@@ -334,6 +335,11 @@ void main() {
         manifest.listAssets(),
         containsAll({
           Art.fool.path,
+          for (final chapter in ChapterPainting.values) chapter.pathAsset,
+          Art.walkingFool.path,
+          Art.walkingMagician.path,
+          Art.walkingPopess.path,
+          Art.walkingEmpress.path,
           Art.magician.path,
           Art.archivist.path,
           Art.empress.path,
@@ -534,13 +540,15 @@ void main() {
       expect(tester.widget<FilledButton>(next).onPressed, isNull);
       await tester.tap(find.byKey(const Key('card-edition-minimal')));
       await tester.pumpAndSettle();
-      expect(find.byIcon(Icons.check_circle_rounded), findsOneWidget);
+      expect(paintedIcon(TrailArt.check), findsOneWidget);
       await tester.tap(next);
       await tester.pumpAndSettle();
       expect(find.text(english.appTitle), findsOneWidget);
       expect(saved, [CardEdition.minimal]);
       await tester.tap(find.byTooltip(english.settings));
       await tester.pumpAndSettle();
+      expect(paintedIcon(TrailArt.reset), findsOneWidget);
+      expect(paintedIcon(TrailArt.next), findsOneWidget);
       await tester.tap(find.text(english.settingsDisplay));
       await tester.pumpAndSettle();
       expect(find.text(english.minimalCards), findsOneWidget);
@@ -1015,6 +1023,122 @@ void main() {
     }
   });
 
+  testWidgets('Home keeps the Fool between the title and Play', (tester) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPadding);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    for (final (size, top, bottom, scale) in [
+      (const Size(320, 640), 20.0, 12.0, 1.0),
+      (const Size(390, 844), 47.0, 34.0, 1.5),
+      (const Size(375, 667), 20.0, 0.0, 1.0),
+      (const Size(768, 1024), 24.0, 20.0, 1.0),
+      (const Size(834, 1194), 24.0, 20.0, 1.0),
+    ]) {
+      tester.view.physicalSize = size;
+      tester.view.padding = FakeViewPadding(top: top, bottom: bottom);
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          catalog: launchCatalogs['element']!,
+          artwork: artwork,
+          initialLanguage: 'en',
+        ),
+      );
+      await tester.pumpAndSettle();
+      final title = tester.getRect(find.byType(StoryPlaque));
+      final settings = tester.getRect(find.byTooltip(english.settings));
+      final play = tester.getRect(
+        find.widgetWithText(FilledButton, english.play),
+      );
+      final fool = tester.getRect(find.byType(FoolSprite));
+      expect(settings.top, greaterThanOrEqualTo(top));
+      expect(settings.bottom, lessThan(title.top));
+      expect(title.center.dx, closeTo(size.width / 2, .01));
+      final backgroundHeight = size.width * 2 > size.height
+          ? size.width * 2
+          : size.height;
+      final doorTop =
+          backgroundHeight * .368 - (backgroundHeight - size.height) * .66;
+      expect(title.bottom, lessThan(doorTop));
+      expect(fool.top, greaterThan(title.bottom));
+      expect(fool.bottom, lessThan(play.top));
+      expect(play.bottom, lessThanOrEqualTo(size.height - bottom));
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets(
+    'Home and the opening Path share the clay Fool and chapter icons',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialCardEdition: CardEdition.scenic,
+          catalog: launchCatalogs['element']!,
+          artwork: artwork,
+          initialLanguage: 'en',
+        ),
+      );
+      void verifyIcon(TrailArt art) {
+        final icon = paintedIcon(art);
+        expect(icon, findsWidgets);
+        expect(
+          find.descendant(of: icon, matching: find.byType(CustomPaint)),
+          findsWidgets,
+        );
+        expect(
+          find.descendant(of: icon, matching: find.byType(Image)),
+          findsNothing,
+        );
+      }
+
+      expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
+      verifyIcon(TrailArt.settings);
+      expect(
+        tester
+            .widget<IllustratedWorld>(find.byType(IllustratedWorld))
+            .landscape
+            .asset,
+        'home-stairway',
+      );
+      await tester.tap(find.text(english.play));
+      await tester.pumpAndSettle();
+      expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
+      expect(find.image(AssetImage(Art.fool.path)), findsNothing);
+      final left = tester
+          .getTopLeft(find.byKey(const Key('header-edge-fill')))
+          .dx;
+      final right = tester
+          .getTopLeft(find.byKey(const Key('view-fool-journey')))
+          .dx;
+      final hearts = paintedIcon(TrailArt.life);
+      final row = tester
+          .getRect(hearts.first)
+          .expandToInclude(tester.getRect(hearts.last));
+      expect(row.center.dx, closeTo((left + right) / 2, .01));
+      expect(row.width, greaterThan((right - left) * .88));
+      for (final art in [TrailArt.home, TrailArt.help]) {
+        final icon = tester.getRect(paintedIcon(art));
+        expect(icon.width, greaterThanOrEqualTo(44));
+        expect(row.top - icon.bottom, inInclusiveRange(0, 16));
+      }
+      for (final art in [
+        TrailArt.home,
+        TrailArt.help,
+        TrailArt.cards,
+        TrailArt.life,
+      ]) {
+        verifyIcon(art);
+      }
+    },
+  );
+
   for (final (phase, art) in [
     ('025', Art.walkingMagician),
     ('051', Art.walkingPopess),
@@ -1055,10 +1179,45 @@ void main() {
             (w) => w is CustomPaint && w.painter is PathFootingPainter,
           ),
         );
+        final chapter = ChapterPainting.forLevel(int.parse(phase))!;
+        final spacing = start / (chapter.first - 1);
+        for (final t in [.25, .5, .75, .25]) {
+          controller.jumpTo(start - (1 - t) * spacing);
+          await tester.pumpAndSettle();
+          final theme = tester
+              .element(trail)
+              .getInheritedWidgetOfExactType<ChapterTheme>()!;
+          final blend = theme.blend!;
+          final amount = t * t * (3 - 2 * t);
+          expect(blend.from, ChapterPainting.values[chapter.index - 1]);
+          expect(blend.to, chapter);
+          expect(blend.amount, closeTo(amount, .001));
+          expect(
+            tester.widget<Opacity>(find.byKey(ValueKey(chapter))).opacity,
+            closeTo(amount, .001),
+          );
+          expect(
+            tester.widget<Opacity>(find.byKey(ValueKey(blend.from))).opacity,
+            1,
+          );
+          expect(tester.widget<StagePin>(marker).chapter, chapter);
+        }
         var previousHeight = 0.0;
         for (final delta in [300.0, 150.0, 0.0]) {
           controller.jumpTo(start - delta);
           await tester.pumpAndSettle();
+          final palette = tester
+              .element(trail)
+              .getInheritedWidgetOfExactType<ChapterTheme>()!;
+          if (delta == 0) {
+            expect(palette.chapter, chapter);
+          } else if (delta == 300) {
+            expect(
+              palette.chapter,
+              ChapterPainting.forLevel(chapter.first - 1),
+            );
+          }
+          expect(tester.widget<StagePin>(marker).chapter, chapter);
           final rect = tester.getRect(figure);
           final boot =
               rect.topLeft + art.pivot * (rect.height / art.rasterSize.height);
@@ -1126,7 +1285,7 @@ void main() {
         );
         expect(text.width, lessThan(pin.width * .7));
         if (locked) {
-          final lock = tester.getRect(find.byIcon(Icons.lock_rounded));
+          final lock = tester.getRect(paintedIcon(TrailArt.lock));
           expect(lock.top, greaterThanOrEqualTo(text.bottom - .01));
           expect(lock.bottom, lessThan(pin.bottom));
         } else {
@@ -1172,7 +1331,7 @@ void main() {
     final homeButton = find.byTooltip(english.home);
     final help = find.byTooltip(english.howToPlay);
     expect(tester.getRect(help).left - tester.getRect(homeButton).right, 8);
-    expect(controls.right - tester.getRect(help).right, 18);
+    expect(controls.right - tester.getRect(help).right, 15);
     final hearts = paintedIcon(TrailArt.life);
     expect(hearts, findsNWidgets(LifePool.capacity));
     final heartRow = tester
@@ -1305,7 +1464,7 @@ void main() {
         CampaignStyle.phaseNumberSize,
       );
       expect(
-        find.descendant(of: marker, matching: find.byIcon(Icons.lock_rounded)),
+        find.descendant(of: marker, matching: paintedIcon(TrailArt.lock)),
         locked ? findsOneWidget : findsNothing,
       );
     }
@@ -1342,16 +1501,16 @@ void main() {
       matching: find.byType(StagePin),
     );
     expect(
-      tester.getCenter(previewPin).dx,
+      tester.getTopRight(previewPin).dx,
       lessThan(tester.getCenter(title).dx),
     );
     expect(
-      tester.getCenter(previewPin).dy,
-      closeTo(tester.getCenter(title).dy, .01),
+      tester.getBottomLeft(previewPin).dy,
+      lessThan(tester.getTopLeft(title).dy),
     );
     expect(find.text(english.close), findsNothing);
     expect(
-      find.descendant(of: close, matching: find.byIcon(Icons.close)),
+      find.descendant(of: close, matching: paintedIcon(TrailArt.close)),
       findsOneWidget,
     );
     expect(tester.getSize(close), const Size.square(48));
@@ -3297,6 +3456,13 @@ void main() {
       await tester.tap(help);
       await tester.pumpAndSettle();
       expect(helpText(english.helpRefillBody), findsOneWidget);
+      for (final art in [
+        TrailArt.helpIndex,
+        TrailArt.previous,
+        TrailArt.next,
+      ]) {
+        expect(paintedIcon(art), findsOneWidget);
+      }
       await tester.tap(find.byTooltip(english.helpIndex));
       await tester.pumpAndSettle();
       expect(helpText(english.helpAimTab), findsNWidgets(step >= 4 ? 1 : 0));
@@ -3488,7 +3654,7 @@ void main() {
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo(center.dx, .01));
       expect(row.top, greaterThan(navigation.bottom));
-      expect(row.height, closeTo(refilling ? 16 : 19, .01));
+      expect(row.height, closeTo(24, .01));
       if (refilling) {
         final caption = tester.getRect(countdown);
         expect(caption.center.dx, closeTo(center.dx, .01));
@@ -3499,13 +3665,13 @@ void main() {
       }
     }
 
-    expect(sizes(), List.filled(LifePool.capacity, 19));
+    expect(sizes(), List.filled(LifePool.capacity, 24));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
 
     lives.loseLife();
     await tester.pumpAndSettle();
-    expect(sizes(), List.filled(LifePool.capacity, 16));
+    expect(sizes(), List.filled(LifePool.capacity, 24));
     expectCentered(refilling: true);
 
     tester.view.physicalSize = const Size(390, 844);
@@ -3515,7 +3681,7 @@ void main() {
 
     now = now.add(const Duration(minutes: 20));
     await tester.pump(const Duration(seconds: 1));
-    expect(sizes(), List.filled(LifePool.capacity, 19));
+    expect(sizes(), List.filled(LifePool.capacity, 24));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
   });

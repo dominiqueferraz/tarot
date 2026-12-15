@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'dialogs.dart';
 import 'illustrated_chrome.dart';
+import 'fool/chapter_painting.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'lives.dart';
 import 'visuals.dart';
@@ -33,17 +34,14 @@ class LivesIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final status = LifeStatus(
-      lives: lives,
-      compact: onPath,
-      onPath: onPath,
-      inDialog: !onPath,
-    );
+    final status = LifeStatus(lives: lives, onPath: onPath, inDialog: !onPath);
     return TextButton(
       onPressed: () => _showDetails(context, strings),
       style: TextButton.styleFrom(
         minimumSize: const Size(0, 48),
-        padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+        padding: onPath
+            ? EdgeInsets.zero
+            : const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
       ),
       child: onPath
           ? ConstrainedBox(
@@ -58,7 +56,6 @@ class LivesIndicator extends StatelessWidget {
 class LifeStatus extends StatelessWidget {
   const LifeStatus({
     required this.lives,
-    this.compact = false,
     this.showDepletedLabel = false,
     this.onPath = false,
     this.inDialog = false,
@@ -66,12 +63,9 @@ class LifeStatus extends StatelessWidget {
   });
 
   final LifePool lives;
-  final bool compact;
   final bool showDepletedLabel;
   final bool inDialog;
   final bool onPath;
-
-  static const _compactSlotSize = 20.0;
 
   String _countdown(AppLocalizations strings, int seconds) {
     final minutes = (seconds ~/ 60).toString().padLeft(2, '0');
@@ -89,34 +83,20 @@ class LifeStatus extends StatelessWidget {
       listenable: lives,
       builder: (context, child) {
         final remaining = lives.remaining;
-        final full = remaining == LifePool.capacity;
         final icons = [
           for (var i = 0; i < LifePool.capacity; i++)
             PaintedIcon(
               i < remaining ? TrailArt.life : TrailArt.spentLife,
-              size: compact ? (full ? 19 : 16) : 26,
+              size: onPath ? 24 : 26,
             ),
         ];
-        final slots = compact
-            ? [
-                for (final icon in icons)
-                  SizedBox(
-                    width: _compactSlotSize,
-                    child: Center(heightFactor: 1, child: icon),
-                  ),
-              ]
-            : icons;
         final hearts = onPath
-            ? Row(
-                mainAxisSize: MainAxisSize.min,
-                spacing: compact ? 0 : 2,
-                children: slots,
-              )
+            ? Row(mainAxisSize: MainAxisSize.min, children: icons)
             : Wrap(
                 alignment: WrapAlignment.center,
-                spacing: compact ? 0 : 8,
+                spacing: 8,
                 runSpacing: 4,
-                children: slots,
+                children: icons,
               );
         final heartRow = Semantics(
           label: strings.livesRemaining(remaining, LifePool.capacity),
@@ -131,16 +111,21 @@ class LifeStatus extends StatelessWidget {
             heartRow,
             if (lives.secondsUntilNext case final seconds?)
               Padding(
-                padding: EdgeInsets.only(top: compact ? 2 : 6),
+                padding: EdgeInsets.only(top: onPath ? 2 : 6),
                 child: Text(
                   _countdown(strings, seconds),
                   textAlign: TextAlign.center,
                   style: onPath
-                      ? boardValueType(12, color: washIndigo)
+                      ? boardValueType(
+                          12,
+                          color:
+                              ChapterTheme.paletteOf(context)?.ink ??
+                              washIndigo,
+                        )
                       : inDialog
                       ? boardValueType(17)
                       : labelType.copyWith(
-                          fontSize: compact ? 11 : 14,
+                          fontSize: 14,
                           letterSpacing: 0,
                           fontFeatures: const [FontFeature.tabularFigures()],
                         ),

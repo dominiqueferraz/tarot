@@ -193,7 +193,7 @@ class PuzzleHelp extends StatelessWidget {
             const [0, 1],
           ),
         ),
-        const Icon(Icons.arrow_forward_rounded, size: 20, color: ink),
+        const PaintedIcon(TrailArt.forward, size: 20),
         Expanded(
           child: _diagram(
             rankedPieceName(strings, Suit.coin, 2),

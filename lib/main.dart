@@ -9,6 +9,7 @@ import 'artwork.dart';
 import 'campaign/campaign_page.dart';
 import 'card_edition_page.dart';
 import 'dialogs.dart';
+import 'fool/chapter_painting.dart';
 import 'display_card.dart';
 import 'fool/arcana_reserve.dart';
 import 'fool/help_progress.dart';
@@ -457,24 +458,27 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ),
       home: _cardEdition == null
           ? CardEditionPage(onSelected: _selectCardEdition)
-          : _HomePage(
-              audio: _audio,
-              onLanguageSelected: _selectLanguage,
-              onCardEditionSelected: _selectCardEdition,
-              onResetLevels: _resetLevels,
-              playLockedLevels: _playLockedLevels,
-              onPlay: (context) => Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (context) => CampaignPage(
-                    audio: _audio,
-                    catalog: widget.catalog,
-                    artwork: widget.artwork,
-                    lives: _lives,
-                    progress: _progress,
-                    helpProgress: _helpProgress,
-                    reserve: _reserve,
-                    onClear: _recordClear,
-                    allowLockedLevels: _playLockedLevels?.value ?? false,
+          : ChapterTheme(
+              chapter: ChapterPainting.fool,
+              child: _HomePage(
+                audio: _audio,
+                onLanguageSelected: _selectLanguage,
+                onCardEditionSelected: _selectCardEdition,
+                onResetLevels: _resetLevels,
+                playLockedLevels: _playLockedLevels,
+                onPlay: (context) => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (context) => CampaignPage(
+                      audio: _audio,
+                      catalog: widget.catalog,
+                      artwork: widget.artwork,
+                      lives: _lives,
+                      progress: _progress,
+                      helpProgress: _helpProgress,
+                      reserve: _reserve,
+                      onClear: _recordClear,
+                      allowLockedLevels: _playLockedLevels?.value ?? false,
+                    ),
                   ),
                 ),
               ),
@@ -553,58 +557,139 @@ class _HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
+    const alignment = Alignment(0, .32);
     return Scaffold(
       body: IllustratedWorld(
         landscape: StoryLandscape.titleScreen,
-        alignment: const Alignment(0, -.30),
-        child: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(18, 8, 18, 18),
-          child: LayoutBuilder(
-            builder: (context, viewport) {
-              final titleWidth = (viewport.maxWidth * .91).clamp(150.0, 420.0);
-              final foolWidth = math.min(
-                viewport.maxWidth * .49,
-                viewport.maxHeight * .27,
-              );
-              final title = SizedBox(
-                width: titleWidth,
-                child: StoryPlaque(
-                  title: strings.appTitle,
-                  titleSize: (titleWidth * .127).clamp(29.0, 53.0),
+        alignment: alignment,
+        child: LayoutBuilder(
+          builder: (context, viewport) {
+            final size = viewport.biggest;
+            final safe = MediaQuery.paddingOf(context);
+            final width = size.width - safe.horizontal;
+            final artHeight = math.max(size.height, size.width * 2);
+            final art = alignment.inscribe(
+              Size(artHeight / 2, artHeight),
+              Offset.zero & size,
+            );
+            final doorTop = art.top + art.height * .368;
+            final ground = art.top + art.height * .8;
+            final titleWidth = math
+                .min(width * .85, size.height * .45)
+                .clamp(150.0, 510.0);
+            final crest = (titleWidth * .15).clamp(39.0, 65.0);
+            final titleSize = titleWidth * .134;
+            final titleTop = math.max(
+              safe.top + 56 - crest / 2,
+              math.min(
+                size.height * .155,
+                doorTop - titleSize - crest * 1.08 - 32,
+              ),
+            );
+            final foolWidth = math.min(width * .49, size.height * .27);
+            final spaceBelow = size.height - ground - foolWidth * .07;
+            final playBottom = math.max(
+              safe.bottom + 8,
+              math.min(size.height * .065, spaceBelow - 72),
+            );
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                Positioned(
+                  left: safe.left + width * .055,
+                  bottom: math.max(spaceBelow, playBottom + 68),
+                  child: FoolSprite(width: foolWidth, art: Art.walkingFool),
                 ),
-              );
-              final play = SizedBox(
-                width: (titleWidth * .61).clamp(146.0, 224.0),
-                child: _HomePlay(
-                  label: strings.play,
-                  onPressed: () => onPlay(context),
-                ),
-              );
-              return Stack(
-                fit: StackFit.expand,
-                children: [
-                  Align(
-                    alignment: const Alignment(-.59, .24),
-                    child: FoolSprite(width: foolWidth),
+                Positioned(
+                  top: titleTop,
+                  left: (size.width - titleWidth) / 2,
+                  width: titleWidth,
+                  child: Stack(
+                    alignment: Alignment.topCenter,
+                    children: [
+                      Padding(
+                        padding: EdgeInsets.only(top: crest / 2),
+                        child: SizedBox(
+                          width: titleWidth,
+                          child: StoryPlaque(
+                            title: strings.appTitle,
+                            borderColor: ChapterPainting.fool.accent,
+                            titleColor: ChapterPainting.fool.ink,
+                            titleSize: titleSize,
+                            topPadding: crest * .58,
+                            singleLine: true,
+                          ),
+                        ),
+                      ),
+                      SizedBox.square(
+                        dimension: crest,
+                        child: ChapterMedallion(
+                          chapter: ChapterPainting.fool,
+                          child: CustomPaint(painter: const _HomeStar()),
+                        ),
+                      ),
+                    ],
                   ),
-                  Align(alignment: const Alignment(0, -.83), child: title),
-                  Align(alignment: const Alignment(0, .75), child: play),
-                  Align(
-                    alignment: AlignmentDirectional.topEnd,
-                    child: TrailButton(
-                      tooltip: strings.settings,
-                      onPressed: () => _showSettings(context),
-                      icon: const Icon(Icons.settings_outlined, size: 22),
+                ),
+                Positioned(
+                  top: safe.top + 6,
+                  right: safe.right + 14,
+                  child: TrailButton(
+                    tooltip: strings.settings,
+                    onPressed: () => _showSettings(context),
+                    icon: const PaintedIcon(TrailArt.settings, size: 29),
+                    diameter: 42,
+                  ),
+                ),
+                Positioned(
+                  bottom: playBottom,
+                  left: 0,
+                  right: 0,
+                  child: Center(
+                    child: SizedBox(
+                      width: (width * .54).clamp(160.0, 270.0),
+                      child: _HomePlay(
+                        label: strings.play,
+                        onPressed: () => onPlay(context),
+                      ),
                     ),
                   ),
-                ],
-              );
-            },
-          ),
+                ),
+              ],
+            );
+          },
         ),
       ),
     );
   }
+}
+
+class _HomeStar extends CustomPainter {
+  const _HomeStar();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = size.center(Offset.zero);
+    final radius = size.shortestSide * .39;
+    final points = [
+      for (var i = 0; i < 8; i++)
+        center +
+            Offset.fromDirection(
+              i * math.pi / 4,
+              i.isEven ? radius : radius * .32,
+            ),
+    ];
+    final pen = Paint();
+    for (var i = 0; i < 8; i++) {
+      canvas.drawPath(
+        Path()..addPolygon([center, points[i], points[(i + 1) % 8]], true),
+        pen..color = i.isEven ? Colors.white : ChapterPainting.fool.tint,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_HomeStar oldDelegate) => false;
 }
 
 class _HomePlay extends StatelessWidget {
@@ -614,23 +699,30 @@ class _HomePlay extends StatelessWidget {
   final VoidCallback onPressed;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: const ShapeDecoration(
-      shape: StadiumBorder(),
-      shadows: [BoxShadow(color: Color(0xB3553524), offset: Offset(0, 4))],
-    ),
-    child: FilledButton(
-      onPressed: onPressed,
-      style: FilledButton.styleFrom(
-        minimumSize: const Size(0, 57),
-        backgroundColor: const Color(0xFFB54C31),
-        foregroundColor: const Color(0xFFFFEDC0),
-        shape: const StadiumBorder(
-          side: BorderSide(color: Color(0xFFE8BB6A), width: 2.5),
-        ),
-        textStyle: boardValueType(27),
+  Widget build(BuildContext context) => FilledButton(
+    onPressed: onPressed,
+    style: FilledButton.styleFrom(
+      padding: const EdgeInsets.all(5),
+      backgroundColor: ChapterPainting.fool.ink,
+      foregroundColor: Colors.white,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: ChapterPainting.fool.accent),
       ),
-      child: Text(label),
+      textStyle: boardValueType(26),
+    ),
+    child: Container(
+      height: 52,
+      alignment: Alignment.center,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(11),
+        border: Border.all(
+          color: ChapterPainting.fool.tint.withValues(alpha: .65),
+          width: .8,
+        ),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+      child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
     ),
   );
 }
@@ -717,7 +809,7 @@ class _SettingsDialog extends StatelessWidget {
             title: strings.resetLevelsTitle,
             closeEnabled: !saving,
             content: DialogNote(
-              icon: const Icon(Icons.restart_alt_rounded, size: 22, color: ink),
+              icon: const PaintedIcon(TrailArt.reset, size: 23),
               text: failed
                   ? strings.resetLevelsFailed
                   : strings.resetLevelsWarning,
@@ -770,7 +862,7 @@ class _SettingsDialog extends StatelessWidget {
       padding: EdgeInsets.zero,
       children: [
         SwitchListTile(
-          activeTrackColor: washIndigo,
+          activeTrackColor: ChapterTheme.of(context).ink,
           activeThumbColor: ricePaper,
           contentPadding: rowPadding,
           title: Text(strings.slowMode, style: boardValueType(20)),
@@ -790,7 +882,7 @@ class _SettingsDialog extends StatelessWidget {
           ValueListenableBuilder(
             valueListenable: setting,
             builder: (context, value, child) => SwitchListTile(
-              activeTrackColor: washIndigo,
+              activeTrackColor: ChapterTheme.of(context).ink,
               activeThumbColor: ricePaper,
               contentPadding: rowPadding,
               title: child,
@@ -808,7 +900,7 @@ class _SettingsDialog extends StatelessWidget {
                 .aboutListTileTitle(strings.appTitle),
             style: boardValueType(18),
           ),
-          trailing: const Icon(Icons.chevron_right_rounded, color: washIndigo),
+          trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _showAbout(context),
         ),
         const Divider(height: 1, color: rule),
@@ -818,7 +910,7 @@ class _SettingsDialog extends StatelessWidget {
             strings.resetLevels,
             style: boardValueType(17, color: rust),
           ),
-          trailing: const Icon(Icons.restart_alt, color: rust, size: 23),
+          trailing: const PaintedIcon(TrailArt.reset, size: 23),
           onTap: () => _confirmReset(context),
         ),
       ],
@@ -835,7 +927,7 @@ class _SettingsDialog extends StatelessWidget {
             edition.label(strings),
             style: labelType.copyWith(color: mutedInk),
           ),
-          trailing: const Icon(Icons.chevron_right_rounded, color: washIndigo),
+          trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _chooseEdition(context, edition),
         ),
         const Divider(height: 1, color: rule),
@@ -856,13 +948,13 @@ class _SettingsDialog extends StatelessWidget {
               ),
             ),
             selected: entry.key == language,
-            selectedColor: washIndigo,
+            selectedColor: ChapterTheme.of(context).ink,
             selectedTileColor: celadonWash,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(6),
             ),
             trailing: entry.key == language
-                ? const Icon(Icons.check_rounded, color: washIndigo, size: 21)
+                ? const PaintedIcon(TrailArt.check, size: 21)
                 : null,
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
           ),
@@ -880,13 +972,13 @@ class _SettingsDialog extends StatelessWidget {
               style: labelType.copyWith(fontSize: 15, letterSpacing: 0),
             ),
             selected: cards.tradition == tradition,
-            selectedColor: washIndigo,
+            selectedColor: ChapterTheme.of(context).ink,
             selectedTileColor: celadonWash,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(6),
             ),
             trailing: cards.tradition == tradition
-                ? const Icon(Icons.check_rounded, color: washIndigo, size: 21)
+                ? const PaintedIcon(TrailArt.check, size: 21)
                 : null,
             onTap: () => cards.onTraditionChanged?.call(tradition),
           ),
@@ -941,9 +1033,9 @@ class _SettingsDialog extends StatelessWidget {
               ),
               headerExtra: DecoratedBox(
                 decoration: BoxDecoration(
-                  color: paper,
+                  color: ChapterTheme.of(context).mist,
                   borderRadius: BorderRadius.circular(9),
-                  border: Border.all(color: rule),
+                  border: Border.all(color: ChapterTheme.of(context).accent),
                 ),
                 child: Padding(
                   padding: const EdgeInsets.all(3),
@@ -955,7 +1047,7 @@ class _SettingsDialog extends StatelessWidget {
                     dividerHeight: 0,
                     indicatorSize: TabBarIndicatorSize.tab,
                     indicator: BoxDecoration(
-                      color: washIndigo,
+                      color: ChapterTheme.of(context).ink,
                       borderRadius: BorderRadius.circular(6),
                     ),
                     tabs: [
@@ -1009,7 +1101,7 @@ class _VolumeControl extends StatelessWidget {
             value: volume.toDouble(),
             max: 100,
             divisions: 20,
-            activeColor: washIndigo,
+            activeColor: ChapterTheme.of(context).ink,
             semanticFormatterCallback: (value) => '${value.round()}%',
             onChanged: (value) => onChanged(value.round()),
             onChangeEnd: (_) => onChangeEnd(),

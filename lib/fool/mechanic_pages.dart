@@ -2,9 +2,11 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 
+import '../chapter_icon.dart';
 import '../dialogs.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
+import 'chapter_painting.dart';
 
 class MechanicPages extends StatefulWidget {
   const MechanicPages(this.lessons, {this.initialPage = 0, super.key});
@@ -52,6 +54,7 @@ class _MechanicPagesState extends State<MechanicPages> {
     final s = AppLocalizations.of(context)!;
     final material = MaterialLocalizations.of(context);
     final lessons = widget.lessons;
+    final chapter = ChapterTheme.of(context);
     return PaperDialog(
       title: s.howToPlay,
       pinHeader: true,
@@ -69,7 +72,7 @@ class _MechanicPagesState extends State<MechanicPages> {
                             title: Text(lesson.$1, style: boardValueType(17)),
                             selected: i == selected,
                             trailing: i == selected
-                                ? const Icon(Icons.check, color: washIndigo)
+                                ? const PaintedIcon(TrailArt.check, size: 21)
                                 : null,
                             onTap: () => select(i),
                           ),
@@ -90,7 +93,7 @@ class _MechanicPagesState extends State<MechanicPages> {
                             child: Text(
                               lessons[i].$1,
                               textAlign: TextAlign.center,
-                              style: boardValueType(21),
+                              style: boardValueType(21, color: chapter.ink),
                             ),
                           ),
                           const SizedBox(height: 10),
@@ -109,7 +112,7 @@ class _MechanicPagesState extends State<MechanicPages> {
               IconButton(
                 tooltip: s.helpIndex,
                 isSelected: indexOpen,
-                icon: const Icon(Icons.format_list_bulleted_rounded),
+                icon: const PaintedIcon(TrailArt.helpIndex),
                 onPressed: () => indexOpen
                     ? select(selected)
                     : setState(() => indexOpen = true),
@@ -118,7 +121,7 @@ class _MechanicPagesState extends State<MechanicPages> {
               IconButton(
                 tooltip: material.previousPageTooltip,
                 onPressed: selected > 0 ? () => select(selected - 1) : null,
-                icon: const Icon(Icons.chevron_left),
+                icon: PaintedIcon(TrailArt.previous, enabled: selected > 0),
               ),
               Flexible(
                 flex: 5,
@@ -138,7 +141,10 @@ class _MechanicPagesState extends State<MechanicPages> {
                 onPressed: selected + 1 < lessons.length
                     ? () => select(selected + 1)
                     : null,
-                icon: const Icon(Icons.chevron_right),
+                icon: PaintedIcon(
+                  TrailArt.next,
+                  enabled: selected + 1 < lessons.length,
+                ),
               ),
             ],
           ),

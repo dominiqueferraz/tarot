@@ -5,11 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'artwork.dart';
+import 'chapter_icon.dart';
+import 'fool/chapter_painting.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
+export 'chapter_icon.dart';
+
 enum StoryLandscape {
-  titleScreen('title-world'),
+  titleScreen('home-stairway'),
   journey('fool-campaign');
 
   const StoryLandscape(this.asset);
@@ -38,12 +42,25 @@ class IllustratedWorld extends StatelessWidget {
   Widget build(BuildContext context) {
     final location = 'assets/art/${landscape.asset}.webp';
     final horizon = horizonInViewport;
+    final chapter = ChapterTheme.maybeOf(context);
+    if (landscape == StoryLandscape.journey && chapter != null) {
+      return AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.dark,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            _PathLandscape(chapter, ChapterTheme.themeOf(context)?.blend),
+            child,
+          ],
+        ),
+      );
+    }
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: horizon == null
           ? DecoratedBox(
               decoration: BoxDecoration(
-                color: const Color(0xFF66988C),
+                color: ChapterPainting.fool.tint,
                 image: DecorationImage(
                   image: AssetImage(location),
                   fit: BoxFit.cover,
@@ -64,6 +81,45 @@ class IllustratedWorld extends StatelessWidget {
                 child,
               ],
             ),
+    );
+  }
+}
+
+class _PathLandscape extends StatelessWidget {
+  const _PathLandscape(this.chapter, this.blend);
+
+  final ChapterPainting chapter;
+  final PathBlend? blend;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = blend?.from ?? chapter;
+    return ColoredBox(
+      color: blend?.mist ?? chapter.mist,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          for (final scene in ChapterPainting.values)
+            if ((scene.index - chapter.index).abs() <= 1 ||
+                scene == base ||
+                scene == blend?.to)
+              Opacity(
+                key: ValueKey(scene),
+                opacity: scene == base
+                    ? 1
+                    : scene == blend?.to
+                    ? blend!.amount
+                    : 0,
+                child: Image.asset(
+                  scene.pathAsset,
+                  fit: BoxFit.cover,
+                  alignment: const Alignment(0, -.66),
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
+                ),
+              ),
+        ],
+      ),
     );
   }
 }
@@ -108,62 +164,22 @@ class _ValleyHorizon extends FlowDelegate {
 }
 
 class FoolSprite extends StatelessWidget {
-  const FoolSprite({required this.width, super.key});
+  const FoolSprite({required this.width, this.art = Art.fool, super.key});
+  final Art art;
 
   final double width;
 
   @override
   Widget build(BuildContext context) => CustomPaint(
-    painter: const PathFootingPainter(Art.fool),
+    painter: PathFootingPainter(art),
     child: Image.asset(
-      Art.fool.path,
+      art.path,
       width: width,
-      height: width / Art.fool.rasterSize.aspectRatio,
+      height: width / art.rasterSize.aspectRatio,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.medium,
       excludeFromSemantics: true,
     ),
-  );
-}
-
-enum TrailArt {
-  currentSeal('seal-current'),
-  openSeal('seal-open'),
-  lockedSeal('seal-locked'),
-  home('home'),
-  cards('cards'),
-  help('help'),
-  life('life'),
-  spentLife('spent-life'),
-  lock('lock'),
-  star('star'),
-  emptyStar('empty-star');
-
-  const TrailArt(this.file);
-  final String file;
-  String get path => 'assets/art/trail-$file.webp';
-}
-
-class PaintedIcon extends StatelessWidget {
-  const PaintedIcon(
-    this.art, {
-    required this.size,
-    this.fit = BoxFit.contain,
-    super.key,
-  });
-
-  final TrailArt art;
-  final double size;
-  final BoxFit fit;
-
-  @override
-  Widget build(BuildContext context) => Image.asset(
-    art.path,
-    width: size,
-    height: size,
-    fit: fit,
-    filterQuality: FilterQuality.medium,
-    excludeFromSemantics: true,
   );
 }
 
@@ -196,6 +212,71 @@ class ResultStars extends StatelessWidget {
   );
 }
 
+class ChapterMedallion extends StatelessWidget {
+  const ChapterMedallion({
+    required this.chapter,
+    required this.child,
+    this.current = true,
+    this.locked = false,
+    super.key,
+  });
+
+  final ChapterPainting chapter;
+  final Widget child;
+  final bool current, locked;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: ShapeDecoration(
+      shape: OvalBorder(
+        side: BorderSide(
+          color: current ? chapter.ink : chapter.accent,
+          width: current ? 1.3 : .9,
+        ),
+      ),
+      gradient: current
+          ? LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [
+                Color.lerp(chapter.mist, chapter.accent, .56)!,
+                chapter.accent,
+                chapter.ink,
+              ],
+            )
+          : null,
+      color: current
+          ? null
+          : locked
+          ? chapter.mist
+          : Colors.white,
+      shadows: const [
+        BoxShadow(
+          color: Color(0x26000000),
+          blurRadius: 2,
+          offset: Offset(0, 1),
+        ),
+      ],
+    ),
+    child: Padding(
+      padding: const EdgeInsets.all(3.5),
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          shape: OvalBorder(
+            side: BorderSide(
+              color: current
+                  ? const Color(0x9AFFFFFF)
+                  : chapter.accent.withValues(alpha: .34),
+              width: .8,
+            ),
+          ),
+        ),
+        child: child,
+      ),
+    ),
+  );
+}
+
 class StagePin extends StatelessWidget {
   const StagePin({
     required this.number,
@@ -204,6 +285,7 @@ class StagePin extends StatelessWidget {
     this.locked = false,
     this.current = false,
     this.onPath = false,
+    this.chapter,
     super.key,
   });
 
@@ -213,10 +295,12 @@ class StagePin extends StatelessWidget {
   final bool locked;
   final bool current;
   final bool onPath;
+  final ChapterPainting? chapter;
 
   @override
   Widget build(BuildContext context) {
-    const outline = Color(0xFF4C3528);
+    final palette = chapter ?? ChapterTheme.maybeOf(context);
+    final outline = palette?.ink ?? const Color(0xFF4C3528);
     final face = Padding(
       padding: EdgeInsets.symmetric(horizontal: diameter * .22, vertical: 5),
       child: Column(
@@ -242,17 +326,21 @@ class StagePin extends StatelessWidget {
               ),
             ),
           ),
-          if (locked)
-            onPath
-                ? const Icon(Icons.lock_rounded, size: 14, color: outline)
-                : const PaintedIcon(TrailArt.lock, size: 14),
+          if (locked) PaintedIcon(TrailArt.lock, size: 14, chapter: palette),
         ],
       ),
     );
     return SizedBox(
       width: diameter * CampaignStyle.medallionAspectRatio,
       height: diameter,
-      child: onPath
+      child: palette != null
+          ? ChapterMedallion(
+              chapter: palette,
+              current: current,
+              locked: locked,
+              child: face,
+            )
+          : onPath
           ? DecoratedBox(
               decoration: ShapeDecoration(
                 color: current
@@ -275,14 +363,15 @@ class StagePin extends StatelessWidget {
           : Stack(
               fit: StackFit.expand,
               children: [
-                PaintedIcon(
+                Image.asset(
                   current
-                      ? TrailArt.currentSeal
+                      ? 'assets/art/trail-seal-current.webp'
                       : locked
-                      ? TrailArt.lockedSeal
-                      : TrailArt.openSeal,
-                  size: diameter,
+                      ? 'assets/art/trail-seal-locked.webp'
+                      : 'assets/art/trail-seal-open.webp',
                   fit: BoxFit.fill,
+                  filterQuality: FilterQuality.medium,
+                  excludeFromSemantics: true,
                 ),
                 face,
               ],
@@ -298,8 +387,12 @@ class StoryPlaque extends StatelessWidget {
     this.subtitleStyle,
     this.leading,
     this.titleSize = 30,
+    this.titleColor,
+    this.borderColor,
     this.singleLine = false,
     this.horizontalPadding = 15,
+    this.topPadding = 13,
+    this.animateTitle = false,
     super.key,
   });
 
@@ -308,8 +401,11 @@ class StoryPlaque extends StatelessWidget {
   final TextStyle? subtitleStyle;
   final Widget? leading;
   final double titleSize;
+  final Color? titleColor, borderColor;
   final bool singleLine;
   final double horizontalPadding;
+  final double topPadding;
+  final bool animateTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -329,12 +425,13 @@ class StoryPlaque extends StatelessWidget {
     final heading = line(
       title,
       displayType(titleSize).copyWith(
-        color: const Color(0xFF412720),
+        color: titleColor ?? const Color(0xFF412720),
         fontWeight: FontWeight.w700,
         height: 1,
       ),
     );
     final content = Column(
+      key: animateTitle ? ValueKey(title) : null,
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -364,6 +461,38 @@ class StoryPlaque extends StatelessWidget {
         ],
       ],
     );
+    if (borderColor case final color?) {
+      return Container(
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFFFF),
+          border: Border.all(color: color),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        padding: const EdgeInsets.all(4),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            border: Border.all(color: color.withValues(alpha: .36), width: .75),
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              topPadding,
+              horizontalPadding,
+              10,
+            ),
+            child: animateTitle && !MediaQuery.disableAnimationsOf(context)
+                ? AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 160),
+                    switchInCurve: const Interval(.42, 1),
+                    switchOutCurve: const Interval(.42, 1),
+                    child: content,
+                  )
+                : content,
+          ),
+        ),
+      );
+    }
     return CustomPaint(
       painter: const _PlaquePainter(),
       child: Padding(
@@ -444,17 +573,19 @@ class StoryReadout extends StatelessWidget {
   const StoryReadout({
     required this.child,
     this.padding = const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+    this.background,
     super.key,
   });
 
   final Widget child;
   final EdgeInsetsGeometry padding;
+  final Color? background;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0xFFF3F0E5),
-      border: Border.all(color: rule, width: .8),
+      color: background ?? ChapterTheme.of(context).mist,
+      border: Border.all(color: ChapterTheme.of(context).accent, width: .8),
       borderRadius: BorderRadius.circular(9),
     ),
     child: Padding(padding: padding, child: child),
@@ -467,6 +598,7 @@ class BoardReadout extends StatelessWidget {
     this.padding = const EdgeInsets.symmetric(horizontal: 9),
     this.urgent = false,
     this.readoutHeight = height,
+    this.borderColor,
     super.key,
   });
 
@@ -474,38 +606,52 @@ class BoardReadout extends StatelessWidget {
   static const paperColor = Color(0xFFFAF7EF);
 
   final double readoutHeight;
+  final Color? borderColor;
   final bool urgent;
   final EdgeInsetsGeometry padding;
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: paperColor,
-      borderRadius: BorderRadius.circular(height / 2),
-    ),
-    child: DecoratedBox(
-      position: DecorationPosition.foreground,
+  Widget build(BuildContext context) {
+    final content = SizedBox(
+      height: readoutHeight,
+      child: Padding(
+        padding: padding,
+        child: Center(widthFactor: 1, child: child),
+      ),
+    );
+    if (borderColor case final color?) {
+      return DecoratedBox(
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(readoutHeight / 2),
+          border: Border.all(color: urgent ? rust : color, width: .85),
+        ),
+        child: content,
+      );
+    }
+    return DecoratedBox(
       decoration: BoxDecoration(
-        image: DecorationImage(
-          image: const AssetImage('assets/art/board-readout-ink.webp'),
-          colorFilter: urgent
-              ? const ColorFilter.mode(rust, BlendMode.srcIn)
-              : null,
-          scale: 2.5,
-          fit: BoxFit.fill,
-          centerSlice: const Rect.fromLTRB(15, 14, 33, 16),
-        ),
+        color: paperColor,
+        borderRadius: BorderRadius.circular(height / 2),
       ),
-      child: SizedBox(
-        height: readoutHeight,
-        child: Padding(
-          padding: padding,
-          child: Center(widthFactor: 1, child: child),
+      child: DecoratedBox(
+        position: DecorationPosition.foreground,
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: const AssetImage('assets/art/board-readout-ink.webp'),
+            colorFilter: urgent
+                ? const ColorFilter.mode(rust, BlendMode.srcIn)
+                : null,
+            scale: 2.5,
+            fit: BoxFit.fill,
+            centerSlice: const Rect.fromLTRB(15, 14, 33, 16),
+          ),
         ),
+        child: content,
       ),
-    ),
-  );
+    );
+  }
 }
 
 class StoryEmblem extends StatelessWidget {
@@ -519,9 +665,9 @@ class StoryEmblem extends StatelessWidget {
     child: SizedBox.square(
       dimension: diameter,
       child: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Color(0xFFDBCA9F),
+          color: ChapterTheme.of(context).tint,
         ),
         child: Center(child: child),
       ),
@@ -553,6 +699,7 @@ class StoryEdgeControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final chapter = ChapterTheme.paletteOf(context);
     const edge = Radius.circular(15);
     final innerStart = leading ? Radius.zero : edge;
     final innerEnd = leading ? edge : Radius.zero;
@@ -560,13 +707,32 @@ class StoryEdgeControl extends StatelessWidget {
       clipBehavior: Clip.none,
       children: [
         PositionedDirectional(
-          start: leading ? -bleed : 0,
-          end: leading ? 0 : -bleed,
+          start: chapter != null
+              ? 0
+              : leading
+              ? -bleed
+              : 0,
+          end: chapter != null
+              ? -24
+              : leading
+              ? 0
+              : -bleed,
           top: 0,
           bottom: 0,
           child: IgnorePointer(
             key: const Key('header-edge-fill'),
-            child: paperPanel
+            child: chapter != null
+                ? Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 4),
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: chapter.mist,
+                        border: Border.all(color: chapter.accent),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                    ),
+                  )
+                : paperPanel
                 ? const CustomPaint(painter: _PlaquePainter())
                 : DecoratedBox(
                     decoration: BoxDecoration(
@@ -619,34 +785,46 @@ class TrailButton extends StatelessWidget {
   final double? diameter;
 
   @override
-  Widget build(BuildContext context) => IconButton(
-    tooltip: tooltip,
-    onPressed: onPressed,
-    style: IconButton.styleFrom(
-      fixedSize: Size.square(
-        diameter == null ? kMinInteractiveDimension : diameter! + 6,
-      ),
-      padding: EdgeInsets.zero,
-      foregroundColor: const Color(0xFF493024),
-    ),
-    icon: SizedBox.square(
-      dimension: diameter ?? 38,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          color: const Color(0xFFE6B765),
-          shape: BoxShape.circle,
-          border: Border.all(color: const Color(0xFF68492C), width: 1.5),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFF8C5C38),
-              offset: const Offset(0, 2),
-            ),
-          ],
+  Widget build(BuildContext context) {
+    final chapter = ChapterTheme.maybeOf(context);
+    return IconButton(
+      tooltip: tooltip,
+      onPressed: onPressed,
+      style: IconButton.styleFrom(
+        fixedSize: Size.square(
+          diameter == null ? kMinInteractiveDimension : diameter! + 6,
         ),
-        child: Center(child: icon),
+        padding: EdgeInsets.zero,
+        foregroundColor: const Color(0xFF493024),
       ),
-    ),
-  );
+      icon: SizedBox.square(
+        dimension: diameter ?? 38,
+        child: DecoratedBox(
+          decoration: chapter != null
+              ? BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(11),
+                  border: Border.all(color: chapter.accent),
+                )
+              : BoxDecoration(
+                  color: const Color(0xFFE6B765),
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: const Color(0xFF68492C),
+                    width: 1.5,
+                  ),
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF8C5C38),
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+          child: Center(child: icon),
+        ),
+      ),
+    );
+  }
 }
 
 class StoryCards extends StatelessWidget {
@@ -665,12 +843,19 @@ class StoryCards extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: 36 * scale,
     height: 40 * scale,
-    child: Image.asset(
-      (help ? TrailArt.help : TrailArt.cards).path,
-      color: selected ? const Color(0x55EDB956) : null,
-      colorBlendMode: BlendMode.srcATop,
-      filterQuality: FilterQuality.medium,
-      excludeFromSemantics: true,
-    ),
+    child: ChapterTheme.maybeOf(context) != null && !selected
+        ? Center(
+            child: PaintedIcon(
+              help ? TrailArt.help : TrailArt.cards,
+              size: 30 * scale,
+            ),
+          )
+        : Image.asset(
+            help ? 'assets/art/trail-help.webp' : 'assets/art/trail-cards.webp',
+            color: selected ? const Color(0x55EDB956) : null,
+            colorBlendMode: BlendMode.srcATop,
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+          ),
   );
 }

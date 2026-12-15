@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import '../artwork.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
+import '../fool/chapter_painting.dart';
 import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_help.dart';
@@ -89,6 +90,25 @@ class _CampaignPageState extends State<CampaignPage> {
     super.dispose();
   }
 
+  Widget _withChapter(
+    PuzzleDefinition puzzle,
+    Widget child, {
+    PathBlend? blend,
+  }) {
+    final chapter = ChapterPainting.forLevel(
+      ChapterPainting.levelFor(puzzle) ?? 0,
+    );
+    return chapter == null
+        ? child
+        : ChapterTheme(chapter: chapter, blend: blend, child: child);
+  }
+
+  double _position(int unlocked) =>
+      (_scroll.hasClients && _scroll.position.hasContentDimensions
+              ? _scroll.offset / _phaseSpacing
+              : unlocked.toDouble())
+          .clamp(0.0, widget.catalog.puzzles.length - 1.0);
+
   Future<void> _openPreview(int phase) async {
     if (!_canPlay(phase, _unlockedIndex) ||
         ModalRoute.of(context)?.isCurrent != true) {
@@ -165,7 +185,7 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsEmperor);
 
-  void _showJourney() {
+  void _showJourney(BuildContext context) {
     showFoolJourney(
       context,
       widget.artwork,
@@ -185,56 +205,47 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
-  Widget _journeyButton(AppLocalizations strings, Widget title) => Tooltip(
+  Widget _journeyButton(
+    BuildContext context,
+    AppLocalizations strings,
+    Widget title,
+  ) => Tooltip(
     message: _ownsMagician ? strings.trumpAlbum : strings.openFoolCard,
     child: TextButton(
       key: const Key('view-fool-journey'),
       style: TextButton.styleFrom(padding: EdgeInsets.zero),
-      onPressed: _showJourney,
+      onPressed: () => _showJourney(context),
       child: SizedBox.expand(child: title),
     ),
   );
 
-  Widget _pathHeader({
-    required Widget controls,
-    required Widget title,
-    double controlsWidth = _pathControlsWidth,
-  }) => IntrinsicHeight(
-    child: Row(
-      crossAxisAlignment: CrossAxisAlignment.stretch,
-      spacing: _pathHeaderSpacing,
-      children: [
-        SizedBox(width: controlsWidth, child: controls),
-        Expanded(child: title),
-      ],
-    ),
-  );
-
-  Widget _pathControls(AppLocalizations strings) {
-    void openHome() => Navigator.of(context).pop();
+  Widget _pathControls(BuildContext context, AppLocalizations strings) {
+    Widget control(TrailArt art, String label, VoidCallback action) =>
+        IconButton(
+          tooltip: label,
+          onPressed: action,
+          style: IconButton.styleFrom(
+            fixedSize: const Size(56, 48),
+            padding: EdgeInsets.zero,
+          ),
+          icon: PaintedIcon(art, size: 46),
+        );
 
     return Column(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 4,
+      spacing: 3,
       children: [
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          spacing: _pathControlSpacing,
+          spacing: 8,
           children: [
-            IconButton(
-              tooltip: strings.home,
-              onPressed: openHome,
-              style: IconButton.styleFrom(
-                fixedSize: const Size.square(kMinInteractiveDimension),
-                padding: EdgeInsets.zero,
-              ),
-              icon: const PaintedIcon(TrailArt.home, size: 40),
+            control(
+              TrailArt.home,
+              strings.home,
+              () => Navigator.of(context).pop(),
             ),
-            SizedBox(
-              width: kMinInteractiveDimension,
-              child: PuzzleHelpButton(onPressed: _showHelp),
-            ),
+            control(TrailArt.help, strings.howToPlay, () => _showHelp(context)),
           ],
         ),
         LivesIndicator(lives: widget.lives, onPath: true),
@@ -242,7 +253,7 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
-  void _showHelp() {
+  void _showHelp(BuildContext context) {
     final puzzles = widget.catalog.puzzles;
     final current = math.min(_unlockedIndex, puzzles.length - 1);
     if (puzzles[current].elements != null) {
@@ -304,35 +315,38 @@ class _CampaignPageState extends State<CampaignPage> {
     void cleared(int stars) => widget.onClear(puzzle, stars);
     return MaterialPageRoute(
       builder: (context) => puzzle.elements != null
-          ? ElementPage(
-              catalog: widget.catalog,
-              puzzle: puzzle,
-              helpProgress: helpProgress,
-              artwork: widget.artwork,
-              lives: widget.lives,
-              reserve:
-                  !locked &&
-                      (puzzle.id == ArcanaReserve.debut ||
-                          widget.helpProgress.revealed.contains(
-                            HelpMechanic.arcanaReserve,
-                          ))
-                  ? widget.reserve
-                  : null,
-              earnedArcana: [
-                if (widget.catalog.puzzles
-                    .take(_unlockedIndex)
-                    .any((p) => p.awardsFool))
-                  ElementTile.fool,
-                if (_ownsMagician) ElementTile.magician,
-                if (_ownsPopess) ElementTile.popessRow,
-                if (_ownsEmpress) ElementTile.empress,
-                if (_ownsEmperor) ElementTile.emperor,
-                if (_ownsPope) ElementTile.pope,
-              ],
-              onClear: cleared,
-              onTrace: widget.audio?.trace,
-              fragment: fragmentReward,
-              reward: reward,
+          ? _withChapter(
+              puzzle,
+              ElementPage(
+                catalog: widget.catalog,
+                puzzle: puzzle,
+                helpProgress: helpProgress,
+                artwork: widget.artwork,
+                lives: widget.lives,
+                reserve:
+                    !locked &&
+                        (puzzle.id == ArcanaReserve.debut ||
+                            widget.helpProgress.revealed.contains(
+                              HelpMechanic.arcanaReserve,
+                            ))
+                    ? widget.reserve
+                    : null,
+                earnedArcana: [
+                  if (widget.catalog.puzzles
+                      .take(_unlockedIndex)
+                      .any((p) => p.awardsFool))
+                    ElementTile.fool,
+                  if (_ownsMagician) ElementTile.magician,
+                  if (_ownsPopess) ElementTile.popessRow,
+                  if (_ownsEmpress) ElementTile.empress,
+                  if (_ownsEmperor) ElementTile.emperor,
+                  if (_ownsPope) ElementTile.pope,
+                ],
+                onClear: cleared,
+                onTrace: widget.audio?.trace,
+                fragment: fragmentReward,
+                reward: reward,
+              ),
             )
           : PuzzlePage(
               puzzle: puzzle,
@@ -355,152 +369,195 @@ class _CampaignPageState extends State<CampaignPage> {
     final hasWinter = puzzles.any((p) => p.scene.isWinter);
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
     final bottomInset = math.max(9.0, MediaQuery.paddingOf(context).bottom);
+    final map = ValueListenableBuilder<CampaignProgress>(
+      valueListenable: widget.progress,
+      builder: (context, progress, _) => LayoutBuilder(
+        builder: (context, view) =>
+            _buildIllustratedMap(strings, puzzles, progress, view.biggest),
+      ),
+    );
     return Scaffold(
       key: const Key('campaign-path'),
-      body: IllustratedWorld(
-        landscape: StoryLandscape.journey,
-        horizonAnimation: _scroll,
-        horizonInViewport: (size) {
-          if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) {
-            return size.height * .24;
-          }
-          final position = _scroll.position;
-          final remaining = position.maxScrollExtent - position.pixels;
-          return size.height -
-              bottomInset -
-              position.viewportDimension +
-              _mountainBand(position.viewportDimension, remaining);
+      body: ListenableBuilder(
+        listenable: _scroll,
+        builder: (context, child) {
+          final position = _position(_unlockedIndex);
+          return _withChapter(
+            puzzles[position.round()],
+            child!,
+            blend: PathBlend.at(puzzles, position),
+          );
         },
-        child: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
-          child: LayoutBuilder(
-            builder: (context, frame) {
-              const controlsWidth = _pathControlsWidth + _pathHelpCardInset;
-              const titleInset = controlsWidth + _pathHeaderSpacing;
-              final titleWidth = frame.maxWidth - titleInset;
-              final titleCenter =
-                  titleWidth / 2 +
-                  (Directionality.of(context) == TextDirection.ltr
-                      ? titleInset
-                      : 0);
-              return ValueListenableBuilder<CampaignProgress>(
-                valueListenable: widget.progress,
-                builder: (context, progress, child) => CustomPaint(
-                  key: const Key('campaign-trail'),
-                  painter: _TrailPainter(
-                    scroll: _scroll,
-                    puzzles: puzzles,
-                    unlocked: progress.unlockedIndex,
-                    titleCenter: titleCenter,
-                  ),
-                  child: Column(
-                    children: [
-                      _pathHeader(
-                        controlsWidth: controlsWidth,
-                        controls: StoryEdgeControl(
-                          paperPanel: true,
-                          leading: true,
-                          bleed: leadingBleed,
-                          padding: const EdgeInsetsDirectional.fromSTEB(
-                            _pathControlsInset,
-                            6,
-                            _pathControlsInset + _pathHelpCardInset,
-                            6,
-                          ),
-                          child: _pathControls(strings),
-                        ),
-                        title: ListenableBuilder(
-                          listenable: _scroll,
-                          builder: (context, _) {
-                            final index = _scroll.hasClients
-                                ? (_scroll.offset / _phaseSpacing)
-                                      .round()
-                                      .clamp(0, puzzles.length - 1)
-                                : math.min(
-                                    progress.unlockedIndex,
-                                    puzzles.length - 1,
-                                  );
-                            final chapters = [
-                              (
-                                strings.foolChapter,
-                                strings.foolPrologueSubtitle,
+        child: IllustratedWorld(
+          landscape: StoryLandscape.journey,
+          horizonAnimation: _scroll,
+          horizonInViewport: (size) {
+            if (!_scroll.hasClients || !_scroll.position.hasContentDimensions) {
+              return size.height * .24;
+            }
+            final position = _scroll.position;
+            final remaining = position.maxScrollExtent - position.pixels;
+            return size.height -
+                bottomInset -
+                position.viewportDimension +
+                _mountainBand(position.viewportDimension, remaining);
+          },
+          child: SafeArea(
+            minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
+            child: LayoutBuilder(
+              builder: (context, frame) {
+                final chapter = ChapterTheme.paletteOf(context);
+                final controlsPadding = chapter == null
+                    ? const EdgeInsetsDirectional.fromSTEB(3, 10, 15, 2)
+                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 1);
+                final gap = chapter == null ? 12.0 : 0.0;
+                final controlsWidth = 120 + controlsPadding.horizontal;
+                final titleInset = controlsWidth + gap;
+                final titleWidth = frame.maxWidth - titleInset;
+                final titleCenter =
+                    titleWidth / 2 +
+                    (Directionality.of(context) == TextDirection.ltr
+                        ? titleInset
+                        : 0);
+                return ValueListenableBuilder<CampaignProgress>(
+                  valueListenable: widget.progress,
+                  child: map,
+                  builder: (context, progress, child) => CustomPaint(
+                    key: const Key('campaign-trail'),
+                    painter: _TrailPainter(
+                      chapter: chapter,
+                      scroll: _scroll,
+                      puzzles: puzzles,
+                      unlocked: progress.unlockedIndex,
+                      titleCenter: titleCenter,
+                    ),
+                    child: Column(
+                      children: [
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            spacing: gap,
+                            children: [
+                              SizedBox(
+                                width: controlsWidth,
+                                child: StoryEdgeControl(
+                                  paperPanel: true,
+                                  leading: true,
+                                  bleed: leadingBleed,
+                                  padding: controlsPadding,
+                                  child: _pathControls(context, strings),
+                                ),
                               ),
-                              if (hasWinter)
-                                (strings.winterMagician, strings.winterCity),
-                              if (puzzles.any((p) => p.scene.isArchive))
-                                (
-                                  DeckTradition.of(context).popess(strings),
-                                  strings.archiveChapter,
-                                ),
-                              if (puzzles.any((p) => p.scene.isOrchard))
-                                (strings.empressCard, strings.orchardChapter),
-                              if (puzzles.any((p) => p.scene.isBridge))
-                                (strings.emperorCard, strings.bridgeChapter),
-                              if (puzzles.any((p) => p.scene.isFoundry))
-                                (
-                                  DeckTradition.of(context).pope(strings),
-                                  strings.foundryChapter,
-                                ),
-                            ];
-                            final scene = puzzles[index].scene;
-                            final title = scene.isFoundry
-                                ? DeckTradition.of(context).pope(strings)
-                                : scene.isBridge
-                                ? strings.emperorCard
-                                : scene.isOrchard
-                                ? strings.empressCard
-                                : scene.isArchive
-                                ? DeckTradition.of(context).popess(strings)
-                                : scene.isWinter
-                                ? strings.winterMagician
-                                : strings.foolChapter;
-                            return _journeyButton(
-                              strings,
-                              IndexedStack(
-                                index: chapters.indexWhere(
-                                  (c) => c.$1 == title,
-                                ),
-                                sizing: StackFit.passthrough,
-                                children: [
-                                  for (final (title, subtitle) in chapters)
-                                    StoryPlaque(
-                                      title: title,
-                                      subtitle: subtitle,
-                                      subtitleStyle: _pathSubtitleStyle
-                                          .copyWith(
-                                            color: const Color(0xFF6A4930),
+                              Expanded(
+                                child: ListenableBuilder(
+                                  listenable: _scroll,
+                                  builder: (context, _) {
+                                    final index = _position(
+                                      progress.unlockedIndex,
+                                    ).round();
+                                    final chapters = [
+                                      (
+                                        strings.foolChapter,
+                                        strings.foolPrologueSubtitle,
+                                      ),
+                                      if (hasWinter)
+                                        (
+                                          strings.winterMagician,
+                                          strings.winterCity,
+                                        ),
+                                      if (puzzles.any((p) => p.scene.isArchive))
+                                        (
+                                          DeckTradition.of(context)
+                                              .popess(strings),
+                                          strings.archiveChapter,
+                                        ),
+                                      if (puzzles.any((p) => p.scene.isOrchard))
+                                        (
+                                          strings.empressCard,
+                                          strings.orchardChapter,
+                                        ),
+                                      if (puzzles.any((p) => p.scene.isBridge))
+                                        (
+                                          strings.emperorCard,
+                                          strings.bridgeChapter,
+                                        ),
+                                      if (puzzles.any((p) => p.scene.isFoundry))
+                                        (
+                                          DeckTradition.of(context)
+                                              .pope(strings),
+                                          strings.foundryChapter,
+                                        ),
+                                    ];
+                                    final scene = puzzles[index].scene;
+                                    final title = scene.isFoundry
+                                        ? DeckTradition.of(context)
+                                              .pope(strings)
+                                        : scene.isBridge
+                                        ? strings.emperorCard
+                                        : scene.isOrchard
+                                        ? strings.empressCard
+                                        : scene.isArchive
+                                        ? DeckTradition.of(context)
+                                              .popess(strings)
+                                        : scene.isWinter
+                                        ? strings.winterMagician
+                                        : strings.foolChapter;
+                                    final selected = chapters.indexWhere(
+                                      (c) => c.$1 == title,
+                                    );
+                                    Widget plaque((String, String) entry) =>
+                                        StoryPlaque(
+                                          title: entry.$1,
+                                          titleColor: chapter?.ink,
+                                          singleLine: chapter != null,
+                                          borderColor: chapter?.accent,
+                                          horizontalPadding: chapter == null
+                                              ? 15
+                                              : 8,
+                                          subtitle: entry.$2,
+                                          subtitleStyle: _pathSubtitleStyle
+                                              .copyWith(
+                                                color:
+                                                    chapter?.ink ??
+                                                    const Color(0xFF6A4930),
+                                              ),
+                                          leading: const PaintedIcon(
+                                            TrailArt.cards,
+                                            size: _pathCardIconSize,
                                           ),
-                                      leading: const PaintedIcon(
-                                        TrailArt.cards,
-                                        size: _pathCardIconSize,
-                                      ),
-                                      titleSize: (titleWidth * .16).clamp(
-                                        23.0,
-                                        34.0,
-                                      ),
-                                    ),
-                                ],
+                                          titleSize: (titleWidth * .16).clamp(
+                                            23.0,
+                                            34.0,
+                                          ),
+                                          animateTitle: chapter != null,
+                                        );
+                                    return _journeyButton(
+                                      context,
+                                      strings,
+                                      chapter == null
+                                          ? IndexedStack(
+                                              index: selected,
+                                              sizing: StackFit.passthrough,
+                                              children: chapters
+                                                  .map(plaque)
+                                                  .toList(),
+                                            )
+                                          : plaque(chapters[selected]),
+                                    );
+                                  },
+                                ),
                               ),
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: _mapHeaderGap),
-                      Expanded(
-                        child: LayoutBuilder(
-                          builder: (context, view) => _buildIllustratedMap(
-                            strings,
-                            puzzles,
-                            progress,
-                            view.biggest,
+                            ],
                           ),
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: _mapHeaderGap),
+                        Expanded(child: child!),
+                      ],
+                    ),
                   ),
-                ),
-              );
-            },
+                );
+              },
+            ),
           ),
         ),
       ),
@@ -517,11 +574,12 @@ class _CampaignPageState extends State<CampaignPage> {
     _phaseSpacing = route.phaseSpacing;
     const foolClearance = CampaignStyle.medallionWidth / 2 + 14;
     final foolLeftLimit = route.stops.first.dx - foolClearance;
+    final fool = puzzles.first.elements == null ? Art.fool : Art.walkingFool;
     final foolWidth = math.min(
       math.min(route.width * .26, math.max(1.0, foolLeftLimit - 6)),
-      viewport.height * .31 * Art.fool.rasterSize.aspectRatio,
+      viewport.height * .31 * fool.rasterSize.aspectRatio,
     );
-    final foolHeight = foolWidth / Art.fool.rasterSize.aspectRatio;
+    final foolHeight = foolWidth / fool.rasterSize.aspectRatio;
     return SingleChildScrollView(
       controller: _scroll,
       reverse: true,
@@ -538,7 +596,7 @@ class _CampaignPageState extends State<CampaignPage> {
                     route.stops.first.dy -
                     foolHeight +
                     math.min(30, route.lowerMargin * .55),
-                child: FoolSprite(width: foolWidth),
+                child: FoolSprite(width: foolWidth, art: fool),
               ),
               for (final entrance in route.entrances.entries)
                 _chapterEntrance(route, entrance.key, entrance.value),
@@ -606,6 +664,9 @@ class _CampaignPageState extends State<CampaignPage> {
     required _IllustratedRoute route,
   }) {
     final title = puzzleWords(strings, puzzle.textKey).title;
+    final chapter = ChapterPainting.forLevel(
+      ChapterPainting.levelFor(puzzle) ?? 0,
+    );
     const tapHeight = CampaignStyle.medallion + 22;
     const labelHeight = 29.0;
     final locked = !_canPlay(index, progress.unlockedIndex);
@@ -676,6 +737,7 @@ class _CampaignPageState extends State<CampaignPage> {
                         children: [
                           Center(
                             child: _pin(
+                              chapter: chapter,
                               phaseId: puzzle.id,
                               number: strings.puzzleIndex(index + 1),
                               locked: locked,
@@ -683,7 +745,10 @@ class _CampaignPageState extends State<CampaignPage> {
                             ),
                           ),
                           if (stars != null)
-                            Positioned(bottom: 0, child: _PathStars(stars)),
+                            Positioned(
+                              bottom: 0,
+                              child: _PathStars(stars, chapter),
+                            ),
                         ],
                       ),
                     ),
@@ -692,10 +757,12 @@ class _CampaignPageState extends State<CampaignPage> {
                       child: FittedBox(
                         fit: BoxFit.scaleDown,
                         child: BoardReadout(
+                          borderColor: chapter?.accent,
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
                             title,
                             style: displayType(16).copyWith(
+                              color: chapter?.ink ?? ink,
                               height: 1.1,
                               letterSpacing: 0,
                               fontWeight: FontWeight.w600,
@@ -715,6 +782,7 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   Widget _pin({
+    required ChapterPainting? chapter,
     required String phaseId,
     required String number,
     required bool locked,
@@ -722,6 +790,7 @@ class _CampaignPageState extends State<CampaignPage> {
   }) {
     final pin = StagePin(
       onPath: true,
+      chapter: chapter,
       key: Key('phase-medallion-$phaseId'),
       number: number,
       locked: locked,
@@ -729,7 +798,7 @@ class _CampaignPageState extends State<CampaignPage> {
     );
     return current
         ? CustomPaint(
-            painter: const _CurrentStopRing(),
+            painter: _CurrentStopRing(chapter),
             child: Padding(padding: _CurrentStopRing.padding, child: pin),
           )
         : pin;
@@ -737,16 +806,17 @@ class _CampaignPageState extends State<CampaignPage> {
 }
 
 class _PathStars extends StatelessWidget {
-  const _PathStars(this.stars);
+  const _PathStars(this.stars, this.chapter);
+  final ChapterPainting? chapter;
 
   final int stars;
 
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: ricePaper,
+      color: chapter?.mist ?? ricePaper,
       borderRadius: BorderRadius.circular(13),
-      border: Border.all(color: mutedInk),
+      border: Border.all(color: chapter?.accent ?? mutedInk),
     ),
     child: Padding(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
@@ -766,7 +836,8 @@ class _PathStars extends StatelessWidget {
 }
 
 class _CurrentStopRing extends CustomPainter {
-  const _CurrentStopRing();
+  const _CurrentStopRing(this.chapter);
+  final ChapterPainting? chapter;
 
   static const padding = EdgeInsets.all(10);
 
@@ -774,24 +845,24 @@ class _CurrentStopRing extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final rim = padding.deflateRect(Offset.zero & size).inflate(3.2);
     final ink = Paint()
-      ..color = const Color(0xBB98532F)
+      ..color = chapter?.accent ?? const Color(0xBB98532F)
       ..style = PaintingStyle.stroke
       ..strokeCap = StrokeCap.round
       ..strokeWidth = 1.3;
+    if (chapter != null) {
+      canvas.drawOval(rim, ink);
+      return;
+    }
     canvas.drawArc(rim, .27, 3.8, false, ink);
     canvas.drawArc(rim.deflate(.6), 4.38, 1.72, false, ink);
   }
 
   @override
-  bool shouldRepaint(_CurrentStopRing oldDelegate) => false;
+  bool shouldRepaint(_CurrentStopRing oldDelegate) =>
+      oldDelegate.chapter != chapter;
 }
 
-const _pathHeaderSpacing = 12.0;
 const _pathCardIconSize = 34.0;
-const _pathControlSpacing = 8.0;
-const _pathControlsInset = 3.0;
-const _pathHelpCardInset = 12.0;
-const _pathControlsWidth = 116.0;
 final _pathSubtitleStyle = labelType.copyWith(
   fontSize: 21,
   height: 1.12,
@@ -891,12 +962,14 @@ class _IllustratedRoute {
 
 class _TrailPainter extends CustomPainter {
   _TrailPainter({
+    required this.chapter,
     required this.scroll,
     required this.puzzles,
     required this.unlocked,
     required this.titleCenter,
   }) : super(repaint: scroll);
 
+  final ChapterPalette? chapter;
   final ScrollController scroll;
   final List<PuzzleDefinition> puzzles;
   final int unlocked;
@@ -954,6 +1027,8 @@ class _TrailPainter extends CustomPainter {
       _drawTrail(
         canvas,
         segment,
+        chapter: chapter,
+        bottom: visibleBottom,
         cleared: i > 0 && i <= 2 * unlocked,
         leadIn: i == 0,
         fadeTop: fadeTop,
@@ -965,6 +1040,7 @@ class _TrailPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_TrailPainter oldDelegate) =>
+      oldDelegate.chapter != chapter ||
       oldDelegate.unlocked != unlocked ||
       oldDelegate.titleCenter != titleCenter ||
       oldDelegate.puzzles != puzzles ||
@@ -974,24 +1050,38 @@ class _TrailPainter extends CustomPainter {
 void _drawTrail(
   Canvas canvas,
   Path segment, {
+  required ChapterPalette? chapter,
   required bool cleared,
   required bool leadIn,
   required double fadeTop,
+  required double bottom,
   required double Function(double) depthAt,
 }) {
-  Paint wash(Color color) => Paint()
-    ..shader = ui.Gradient.linear(Offset(0, fadeTop), Offset(0, fadeTop + 10), [
-      color.withValues(alpha: 0),
-      color,
-    ]);
+  Paint wash(Color color) {
+    final clear = color.withValues(alpha: 0);
+    final span = math.max(bottom - fadeTop, 1.0);
+    return Paint()
+      ..shader = ui.Gradient.linear(
+        Offset(0, fadeTop),
+        Offset(0, fadeTop + span),
+        [clear, color, color, chapter == null ? color : clear],
+        [0, math.min(10 / span, .25), 1 - math.min(60 / span, .25), 1],
+      );
+  }
+
   final soil = wash(
-    cleared ? const Color(0xB5BE9668) : const Color(0xAADEC399),
+    chapter != null
+        ? Color.lerp(chapter.mist, chapter.accent, cleared ? .48 : .23)!
+        : cleared
+        ? const Color(0xB5BE9668)
+        : const Color(0xAADEC399),
   );
-  final shoulder = wash(const Color(0x555F533D))
-    ..style = PaintingStyle.stroke
-    ..strokeCap = StrokeCap.round
-    ..strokeWidth = 1.1;
-  final paleInk = wash(const Color(0xB4F9EACB))
+  final shoulder =
+      wash(chapter?.accent.withValues(alpha: .52) ?? const Color(0x555F533D))
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 1.1;
+  final paleInk = wash(chapter?.mist ?? const Color(0xB4F9EACB))
     ..style = PaintingStyle.stroke
     ..strokeCap = StrokeCap.round;
   final grain = wash(const Color(0xA48D734F))
@@ -1013,13 +1103,25 @@ void _drawTrail(
           ? (metric.length * i / count / 27).clamp(0.0, 1.0)
           : 1.0;
       final width = (.72 + 13 * depth * depth) * emergence;
-      final edge =
-          width *
-          (.07 * math.sin(p.dy * .18) +
-              .045 * math.sin(p.dx * .53 + p.dy * .31));
+      final edge = chapter != null
+          ? 0.0
+          : width *
+                (.07 * math.sin(p.dy * .18) +
+                    .045 * math.sin(p.dx * .53 + p.dy * .31));
       left.add(p - normal * (width + edge));
       right.add(p + normal * (width - edge * .6));
       if (i == 0) continue;
+      if (chapter != null) {
+        if (i == 1) {
+          edgeMarks.moveTo(right.first.dx, right.first.dy);
+          final start = Offset.lerp(left.first, right.first, .16)!;
+          wornGround.moveTo(start.dx, start.dy);
+        }
+        edgeMarks.lineTo(right[i].dx, right[i].dy);
+        final stripe = Offset.lerp(left[i], right[i], .16)!;
+        wornGround.lineTo(stripe.dx, stripe.dy);
+        continue;
+      }
       if (math.sin(p.dy * .12) + math.cos(p.dx * .21) > -.15) {
         edgeMarks.moveTo(right[i - 1].dx, right[i - 1].dy);
         edgeMarks.lineTo(right[i].dx, right[i].dy);

@@ -20,6 +20,7 @@ import '../lives_indicator.dart';
 import '../visuals.dart';
 import 'arcana_reserve.dart';
 import 'board_footprint.dart';
+import 'chapter_painting.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'fool_fragments.dart';
@@ -427,7 +428,13 @@ class ElementGoals extends StatelessWidget {
             Text(
               s.puzzleIndex(remaining),
               key: ValueKey('goal-remaining-${goal.key.symbol}'),
-              style: boardValueType(compact ? 17 : 19),
+              style: boardValueType(
+                compact ? 17 : 19,
+                color:
+                    ChapterPainting.forLevel(int.tryParse(puzzle.id) ?? 0)
+                        ?.ink ??
+                    ink,
+              ),
             ),
           ],
         ),
@@ -1215,29 +1222,21 @@ class _ElementPageState extends State<ElementPage>
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final puzzle = widget.puzzle;
-    final countersWidth =
-        BoardStyle.controlSize * (deal.level.goals.length + 1) +
-        BoardStyle.trayInset * 2;
-    final padding = MediaQuery.paddingOf(context);
-    const insets = IllustratedBoardLayout.safeInsets;
-    final availableRailWidth =
-        MediaQuery.sizeOf(context).width -
-        math.max(insets.left, padding.left) -
-        math.max(insets.right, padding.right) -
-        2 * BoardStyle.trayInset;
+    final chapter =
+        ChapterPainting.forLevel(int.parse(puzzle.id)) ?? ChapterPainting.fool;
     const goalPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
     const minimumGoalWidth = 48.0;
     const movesWidth = 64.0;
+    final goalCount = deal.level.goals.length;
+    final goalColumns = hasReserve ? (goalCount + 1) ~/ 2 : goalCount;
+    final countersWidth =
+        goalColumns * minimumGoalWidth +
+        goalPadding.horizontal +
+        movesWidth +
+        (hasReserve ? BoardStyle.statusHeight : BoardStyle.spacing);
     final readoutHeight = hasReserve
         ? BoardStyle.statusHeight - 4
         : BoardReadout.height;
-    final twoRows =
-        hasReserve &&
-        availableRailWidth <
-            deal.level.goals.length * minimumGoalWidth +
-                goalPadding.horizontal +
-                BoardStyle.statusHeight +
-                movesWidth;
     final railHeight = hasReserve
         ? BoardStyle.statusHeight
         : BoardStyle.compactStatusHeight;
@@ -1282,57 +1281,69 @@ class _ElementPageState extends State<ElementPage>
                 ),
                 fitSubject: hasReserve,
                 statusHeight: railHeight,
-                minimumRailWidth:
-                    deal.level.goals.keys.any((tile) => tile.numbered)
-                    ? countersWidth + (hasReserve ? BoardStyle.statusHeight : 0)
-                    : 0,
+                minimumRailWidth: countersWidth,
                 rail: SizedBox(
                   height: railHeight,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: BoardReadout(
-                            key: const Key('board-suits-background'),
-                            readoutHeight: readoutHeight,
-                            padding: goalPadding,
-                            child: SizedBox(
-                              height: readoutHeight - goalPadding.vertical,
-                              child: FittedBox(
-                                child: ElementGoals(
-                                  puzzle,
-                                  widget.artwork,
-                                  compact: true,
-                                  twoRows: twoRows,
-                                  progress:
-                                      currentRefill?.progress ?? deal.progress,
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final twoRows =
+                          hasReserve &&
+                          constraints.maxWidth <
+                              deal.level.goals.length * minimumGoalWidth +
+                                  goalPadding.horizontal +
+                                  BoardStyle.statusHeight +
+                                  movesWidth;
+                      return Row(
+                        children: [
+                          Expanded(
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: BoardReadout(
+                                key: const Key('board-suits-background'),
+                                borderColor: chapter.accent,
+                                readoutHeight: readoutHeight,
+                                padding: goalPadding,
+                                child: SizedBox(
+                                  height: readoutHeight - goalPadding.vertical,
+                                  child: FittedBox(
+                                    child: ElementGoals(
+                                      puzzle,
+                                      widget.artwork,
+                                      compact: true,
+                                      twoRows: twoRows,
+                                      progress:
+                                          currentRefill?.progress ??
+                                          deal.progress,
+                                    ),
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                      ),
-                      if (hasReserve)
-                        _ReserveGaugeButton(
-                          height: readoutHeight,
-                          chance: _rolledChance ?? widget.reserve!.chance,
-                          onOpen: (anchor) {
-                            if (pointer == null && path.isEmpty) {
-                              _openWheel(anchor);
-                            }
-                          },
-                        )
-                      else
-                        const SizedBox(width: BoardStyle.spacing),
-                      SizedBox(
-                        width: hasReserve ? movesWidth : null,
-                        child: BoardMovesCounter(
-                          remaining: deal.remaining,
-                          readoutHeight: readoutHeight,
-                        ),
-                      ),
-                    ],
+                          if (hasReserve)
+                            _ReserveGaugeButton(
+                              chapter: chapter,
+                              height: readoutHeight,
+                              chance: _rolledChance ?? widget.reserve!.chance,
+                              onOpen: (anchor) {
+                                if (pointer == null && path.isEmpty) {
+                                  _openWheel(anchor);
+                                }
+                              },
+                            )
+                          else
+                            const SizedBox(width: BoardStyle.spacing),
+                          SizedBox(
+                            width: hasReserve ? movesWidth : null,
+                            child: BoardMovesCounter(
+                              chapter: chapter,
+                              remaining: deal.remaining,
+                              readoutHeight: readoutHeight,
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 board: (width, _) {

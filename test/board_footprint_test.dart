@@ -5,6 +5,7 @@ import 'dart:ui';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
+import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 late Artwork artwork;
@@ -22,6 +23,105 @@ void main() {
       File('assets/puzzles/marks.json').readAsStringSync(),
     );
   });
+
+  test(
+    'chapter panoramas change every five levels and at each finale',
+    () async {
+      final campaign = PuzzleCatalog.parse(
+        File('assets/puzzles/elements.json').readAsStringSync(),
+      );
+      final assets = <String>{};
+      String? previous;
+      for (final puzzle in campaign.puzzles) {
+        final level = ChapterPainting.levelFor(puzzle)!;
+        final chapter = ChapterPainting.forLevel(level)!;
+        final asset = chapter.asset(level);
+        if (level == chapter.last || (level - chapter.first) % 5 == 0) {
+          expect(assets.add(asset), isTrue, reason: puzzle.id);
+          final buffer = await ImmutableBuffer.fromAsset(asset);
+          final image = await ImageDescriptor.encoded(buffer);
+          expect(image.width, greaterThanOrEqualTo(1668));
+          expect(image.width / image.height, ChapterPainting.aspectRatio);
+          image.dispose();
+          buffer.dispose();
+        } else {
+          expect(asset, previous, reason: puzzle.id);
+        }
+        previous = asset;
+      }
+      expect(assets, hasLength(34));
+      expect(ChapterPainting.levelFor(catalog.puzzles.first), isNull);
+      expect(ChapterPainting.levelFor(ranked.puzzles.first), isNull);
+    },
+  );
+
+  test(
+    'chapter art continues past both edges and fades into the page',
+    () async {
+      final source = PictureRecorder();
+      Canvas(source).drawColor(const Color(0xFF222222), BlendMode.src);
+      final solid = source.endRecording();
+      final image = await solid.toImage(200, 100);
+      solid.dispose();
+      final output = PictureRecorder();
+      final canvas = Canvas(output);
+      canvas.drawColor(const Color(0xFFFFFFFF), BlendMode.src);
+      ChapterPainting.paint(
+        canvas,
+        image,
+        const Rect.fromLTWH(10, 50, 200, 100),
+        220,
+      );
+      final picture = output.endRecording();
+      final frame = await picture.toImage(220, 200);
+      final bytes = (await frame.toByteData(format: ImageByteFormat.rawRgba))!;
+      int red(int x, int y) => bytes.getUint8((y * 220 + x) * 4);
+      for (final x in [1, 110, 218]) {
+        expect(red(x, 100), closeTo(34, 2));
+        for (final y in [0, 199]) {
+          expect(red(x, y), 255);
+        }
+        for (final y in [42, 158]) {
+          expect(red(x, y), lessThan(120));
+        }
+        for (var y = 1; y < 200; y++) {
+          expect(
+            (red(x, y) - red(x, y - 1)).abs(),
+            lessThan(14),
+            reason: 'pixel $x, $y',
+          );
+        }
+      }
+      image.dispose();
+      picture.dispose();
+      frame.dispose();
+    },
+  );
+
+  test(
+    'water gaps have light diagonal strokes on an otherwise white grid',
+    () async {
+      final puzzle = PuzzleCatalog.parse(
+        File('assets/puzzles/elements.json').readAsStringSync(),
+      ).puzzles[2];
+      final pixels = await _pixels(puzzle);
+      final cell = puzzle.masked.firstWhere(puzzle.isWaterGap);
+      final x = puzzle.size.columnOf(cell) * 100 + 10;
+      final y = puzzle.size.rowOf(cell) * 100 + 10;
+      final samples = [for (int d = 0; d < 36; d++) pixels(x + d, y)];
+      expect(samples.toSet(), hasLength(greaterThan(1)));
+      expect(
+        samples.where((value) => value == 0xFFFFFFFF).length,
+        greaterThan(18),
+      );
+      for (int d = 0; d < 36; d++) {
+        expect(pixels(x + d + 1, y - 1), samples[d]);
+        expect(samples[d] >> 24, greaterThan(200));
+      }
+      expect(pixels(150, 150), 0xFFFFFFFF);
+      expect(pixels(250, 150), 0xFFFFFFFF);
+    },
+  );
 
   test(
     'the muted wash reaches the grid edge and keeps joined gaps seamless',

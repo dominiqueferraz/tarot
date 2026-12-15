@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'fool/chapter_painting.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
@@ -11,6 +12,7 @@ class PaperDialog extends StatelessWidget {
     this.actions = const [],
     this.titleContent,
     this.titleLeading,
+    this.titlePin,
     this.singleLineTitle = false,
     this.headerExtra,
     this.illustratedHeader,
@@ -25,6 +27,7 @@ class PaperDialog extends StatelessWidget {
   final String title;
   final Widget? titleContent;
   final Widget? titleLeading;
+  final StagePin? titlePin;
   final bool singleLineTitle;
   final Widget? headerExtra;
   final Widget Function(Widget controls)? illustratedHeader;
@@ -38,20 +41,41 @@ class PaperDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
+    final overlap = (titlePin?.diameter ?? 0) / 2;
+    final plaque = titleContent == null
+        ? StoryPlaque(
+            title: title,
+            titleSize: 29,
+            borderColor: chapter.accent,
+            titleColor: chapter.ink,
+            leading: titleLeading,
+            singleLine: singleLineTitle,
+            topPadding: titlePin == null ? 13 : overlap + 5,
+          )
+        : Semantics(header: true, child: titleContent);
     final controls = Row(
       spacing: 6,
       children: [
         Expanded(
-          child: titleContent == null
-              ? StoryPlaque(
-                  title: title,
-                  titleSize: 29,
-                  leading: titleLeading,
-                  singleLine: singleLineTitle,
-                )
-              : Semantics(header: true, child: titleContent),
+          child: titlePin == null
+              ? plaque
+              : Stack(
+                  fit: StackFit.passthrough,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(top: overlap),
+                      child: plaque,
+                    ),
+                    Positioned(left: 20, top: 0, child: titlePin!),
+                  ],
+                ),
         ),
-        if (showCloseButton) DialogCloseButton(enabled: closeEnabled),
+        if (showCloseButton)
+          Padding(
+            padding: EdgeInsets.only(top: overlap),
+            child: DialogCloseButton(enabled: closeEnabled),
+          ),
       ],
     );
     final heading = illustratedHeader?.call(controls) ?? controls;
@@ -73,6 +97,7 @@ class PaperDialog extends StatelessWidget {
               ),
         content: DefaultTextStyle.merge(
           style: labelType.copyWith(
+            color: chapter.ink,
             fontSize: 15,
             height: 1.32,
             letterSpacing: .15,
@@ -114,6 +139,7 @@ class DialogCloseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
     final close = enabled
         ? onPressed ?? () => Navigator.of(context).maybePop()
         : null;
@@ -124,18 +150,20 @@ class DialogCloseButton extends StatelessWidget {
       style: IconButton.styleFrom(
         minimumSize: const Size.square(48),
         padding: EdgeInsets.zero,
-        foregroundColor: washIndigo,
+        foregroundColor: chapter.ink,
         disabledForegroundColor: rule,
       ),
       icon: DecoratedBox(
         decoration: BoxDecoration(
-          color: ricePaper,
-          shape: BoxShape.circle,
-          border: Border.all(color: enabled ? washIndigo : rule, width: 1.3),
+          color: chapter.mist,
+          borderRadius: BorderRadius.circular(10),
+          border: Border.all(color: enabled ? chapter.accent : rule, width: .9),
         ),
-        child: const SizedBox.square(
+        child: SizedBox.square(
           dimension: 34,
-          child: Center(child: Icon(Icons.close, size: 20)),
+          child: Center(
+            child: PaintedIcon(TrailArt.close, size: 20, enabled: enabled),
+          ),
         ),
       ),
     );
@@ -163,62 +191,77 @@ class DialogPanel extends StatelessWidget {
   final double? bodyHeight;
 
   @override
-  Widget build(BuildContext context) => ConstrainedBox(
-    constraints: const BoxConstraints(maxWidth: 358),
-    child: StoryPaper(
-      padding: const EdgeInsets.all(BoardStyle.trayInset),
-      child: DecoratedBox(
-        position: DecorationPosition.foreground,
-        decoration: const BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage('assets/art/board-grid-ink.webp'),
-            scale: 2,
-            fit: BoxFit.fill,
-            centerSlice: Rect.fromLTRB(8, 8, 350.5, 426.5),
+  Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
+    return ChapterTheme(
+      chapter: chapter,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 358),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(17),
+            border: Border.all(color: chapter.accent),
           ),
-        ),
-        child: Material(
-          type: MaterialType.transparency,
           child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: sectionSpacing,
-              children: [
-                if (pinHeader) ?header,
-                Flexible(
-                  child: SizedBox(
-                    height: bodyHeight,
-                    child: !scrollContent
-                        ? content
-                        : SingleChildScrollView(
-                            child: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              crossAxisAlignment: CrossAxisAlignment.stretch,
-                              spacing: sectionSpacing,
-                              children: [if (!pinHeader) ?header, content],
-                            ),
-                          ),
+            padding: const EdgeInsets.all(BoardStyle.trayInset),
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(9),
+                border: Border.all(
+                  color: chapter.accent.withValues(alpha: .55),
+                  width: .8,
+                ),
+              ),
+              child: Material(
+                type: MaterialType.transparency,
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    spacing: sectionSpacing,
+                    children: [
+                      if (pinHeader) ?header,
+                      Flexible(
+                        child: SizedBox(
+                          height: bodyHeight,
+                          child: !scrollContent
+                              ? content
+                              : SingleChildScrollView(
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
+                                    spacing: sectionSpacing,
+                                    children: [
+                                      if (!pinHeader) ?header,
+                                      content,
+                                    ],
+                                  ),
+                                ),
+                        ),
+                      ),
+                      if (actions.length == 1)
+                        actions.single
+                      else if (actions.isNotEmpty)
+                        OverflowBar(
+                          alignment: MainAxisAlignment.spaceBetween,
+                          overflowAlignment: OverflowBarAlignment.end,
+                          spacing: 8,
+                          overflowSpacing: 8,
+                          children: actions,
+                        ),
+                    ],
                   ),
                 ),
-                if (actions.length == 1)
-                  actions.single
-                else if (actions.isNotEmpty)
-                  OverflowBar(
-                    alignment: MainAxisAlignment.spaceBetween,
-                    overflowAlignment: OverflowBarAlignment.end,
-                    spacing: 8,
-                    overflowSpacing: 8,
-                    children: actions,
-                  ),
-              ],
+              ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
 }
 
 enum DialogActionKind { primary, secondary, destructive }
@@ -237,9 +280,10 @@ class DialogAction extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
     final (background, foreground, border) = switch (kind) {
-      DialogActionKind.primary => (washIndigo, ricePaper, washIndigo),
-      DialogActionKind.secondary => (ricePaper, ink, rule),
+      DialogActionKind.primary => (chapter.ink, Colors.white, chapter.ink),
+      DialogActionKind.secondary => (chapter.mist, chapter.ink, chapter.accent),
       DialogActionKind.destructive => (
         const Color(0xFF934735),
         ricePaper,

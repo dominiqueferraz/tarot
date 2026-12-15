@@ -156,11 +156,7 @@ class _EditionChoice extends StatelessWidget {
                 SizedBox.square(
                   dimension: 17,
                   child: selected
-                      ? const Icon(
-                          Icons.check_circle_rounded,
-                          size: 17,
-                          color: washIndigo,
-                        )
+                      ? const PaintedIcon(TrailArt.check, size: 17)
                       : null,
                 ),
               ],

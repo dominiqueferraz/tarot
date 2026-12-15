@@ -40,6 +40,8 @@ flutter:
     - assets/puzzles/
     - assets/art/
     - assets/art/scenes/
+    - assets/art/chapters/
+    - assets/art/path/
 
 hooks:
   user_defines:

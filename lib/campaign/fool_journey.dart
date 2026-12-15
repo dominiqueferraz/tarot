@@ -4,7 +4,6 @@ import '../artwork.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
-import '../fool/power_deck.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../tarot_card_face.dart';
@@ -46,7 +45,10 @@ Future<void> showFoolJourney(
           ? StoryPlaque(
               key: const Key('link-title-box'),
               title: strings.linkPower,
-              leading: const StoryEmblem(diameter: 32, child: LinkSymbol()),
+              leading: const StoryEmblem(
+                diameter: 32,
+                child: PaintedIcon(TrailArt.link, size: 26),
+              ),
               titleSize: 27,
             )
           : null,

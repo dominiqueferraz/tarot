@@ -7,6 +7,7 @@ import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
+import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -30,6 +31,20 @@ final class BoardUiHarness {
   final String label;
 
   static final grid = find.byKey(const Key('fool-grid'));
+
+  static void _verifyWhiteReadout(
+    WidgetTester tester,
+    Finder item,
+    String label,
+  ) {
+    final surface = find
+        .descendant(of: item, matching: find.byType(DecoratedBox))
+        .first;
+    final decoration =
+        tester.widget<DecoratedBox>(surface).decoration as BoxDecoration;
+    expect(decoration.color, const Color(0xFFFFFFFF), reason: label);
+    expect(decoration.border, isNotNull, reason: label);
+  }
 
   static void _verifyHeadline(
     WidgetTester tester,
@@ -77,7 +92,25 @@ final class BoardUiHarness {
     Finder inside(Finder finder) =>
         find.descendant(of: preview, matching: finder);
     final body = inside(find.text(objective));
-    _verifyHeadline(tester, inside(find.byType(StoryPlaque)), label);
+    final heading = inside(find.byType(StoryPlaque));
+    _verifyHeadline(tester, heading, label);
+    final frame = tester.getRect(heading);
+    final pin = tester.getRect(inside(find.byType(StagePin)));
+    final title = tester.getRect(
+      find.descendant(of: heading, matching: find.text(words.title)),
+    );
+    expect(pin.left - frame.left, closeTo(20, .01), reason: label);
+    expect(title.center.dx, closeTo(frame.center.dx, .01), reason: label);
+    expect(pin.center.dy, closeTo(frame.top, .01), reason: label);
+    expect(pin.bottom, lessThan(title.top), reason: label);
+    expect(pin.width, greaterThan(pin.height), reason: label);
+    for (final art in [TrailArt.close, TrailArt.moves, TrailArt.difficulty]) {
+      expect(
+        inside(find.byWidgetPredicate((w) => w is PaintedIcon && w.art == art)),
+        findsOneWidget,
+        reason: label,
+      );
+    }
     expect(objective.trim(), isNotEmpty, reason: label);
     expect(body.hitTestable(), findsOneWidget, reason: label);
     final paragraph = tester.renderObject<RenderParagraph>(body);
@@ -87,20 +120,35 @@ final class BoardUiHarness {
     final painting = inside(find.byType(PaintedPuzzleScene));
     expect(painting, findsOneWidget, reason: label);
     final artBounds = tester.getRect(painting);
-    final scene = GameplayComposition.forScene(puzzle.scene);
-    final bounds = scene.foolVerticalBoundsIn(
-      scene.previewPainting(artBounds.size),
-    );
-    expect(
-      bounds.top,
-      greaterThan(0),
-      reason: '$label character head in preview',
-    );
-    expect(
-      bounds.bottom,
-      lessThan(artBounds.height),
-      reason: '$label character feet in preview',
-    );
+    final level = ChapterPainting.levelFor(puzzle);
+    final chapter = ChapterPainting.forLevel(level ?? 0);
+    if (chapter != null) {
+      final plaque = tester.widget<StoryPlaque>(
+        inside(find.byType(StoryPlaque)),
+      );
+      expect(plaque.borderColor, chapter.accent, reason: label);
+      expect(plaque.titleColor, chapter.ink, reason: label);
+      expect(
+        artBounds.size.aspectRatio,
+        closeTo(ChapterPainting.aspectRatio, .001),
+        reason: label,
+      );
+    } else {
+      final scene = GameplayComposition.forScene(puzzle.scene);
+      final bounds = scene.foolVerticalBoundsIn(
+        scene.previewPainting(artBounds.size),
+      );
+      expect(
+        bounds.top,
+        greaterThan(0),
+        reason: '$label character head in preview',
+      );
+      expect(
+        bounds.bottom,
+        lessThan(artBounds.height),
+        reason: '$label character feet in preview',
+      );
+    }
     final phrase = inside(find.byKey(const Key('phase-story-goal')));
     final phraseBounds = tester.getRect(phrase);
     expect(phraseBounds.width, artBounds.width, reason: label);
@@ -122,6 +170,9 @@ final class BoardUiHarness {
         difficultyName(strings, puzzle.difficulty),
       ),
     );
+    for (final field in [objectives, moveLimit, difficulty]) {
+      _verifyWhiteReadout(tester, field, label);
+    }
     final statsBounds = tester
         .getRect(moveLimit)
         .expandToInclude(tester.getRect(difficulty));
@@ -141,7 +192,9 @@ final class BoardUiHarness {
     final image = find.descendant(of: painting, matching: find.byType(Image));
     expect(
       tester.widget<Image>(image).image,
-      AssetImage(GameplayPainting.assetFor(puzzle.scene)),
+      AssetImage(
+        chapter?.asset(level!) ?? GameplayPainting.assetFor(puzzle.scene),
+      ),
       reason: label,
     );
     expect(
@@ -330,55 +383,78 @@ final class BoardUiHarness {
     final tray = tester
         .getRect(find.byKey(world.trayAnchor))
         .shift(-screen.topLeft);
-    final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
-    final composition = GameplayComposition.forScene(puzzle.scene);
-    final painting = composition.place(
-      Size(composition.imageAspectRatio, 1),
-      stage,
-      window,
-      header: header,
-      fitSubject: world.fitSubject,
-    );
-    final figure = composition.foolVerticalBoundsIn(painting);
-    expect(
-      figure.top,
-      greaterThan(header.bottom),
-      reason: '$label character below header',
-    );
-    expect(
-      figure.bottom,
-      lessThan(tray.top),
-      reason: '$label character above tray',
-    );
-    if (puzzle.scene == PuzzleScene.winter050) {
-      final sign = composition.goals[TargetLabel.harbourLamp]!;
-      final signTop = painting.top + sign.top * painting.height;
-      final signBottom = painting.top + sign.bottom * painting.height;
-      expect(
-        signTop,
-        greaterThan(header.bottom),
-        reason: '$label Archive sign below header',
+    if (puzzle.elements != null) {
+      final level = int.parse(puzzle.id);
+      final chapter = ChapterPainting.forLevel(level)!;
+      expect(world.asset, chapter.asset(level), reason: label);
+      final bounds = ChapterPainting.frame(
+        header,
+        Rect.fromLTWH(0, 0, screen.width, tray.top),
       );
+      expect(bounds.top, greaterThan(header.bottom), reason: label);
+      expect(bounds.bottom, lessThan(tray.top), reason: label);
       expect(
-        signBottom,
-        lessThan(tray.top),
-        reason: '$label Archive sign above tray',
-      );
-    }
-    if (puzzle.scene.hasLandscapePainting) {
-      expect(
-        painting.width / painting.height,
-        closeTo(1.5, .001),
-        reason: label,
-      );
-      expect(painting.center.dx, closeTo(screen.width / 2, .01), reason: label);
-      expect(
-        painting.width,
+        bounds.width,
         lessThanOrEqualTo(screen.width + .01),
         reason: label,
       );
+      expect(bounds.size.aspectRatio, closeTo(2, .001), reason: label);
+      expect(bounds.center.dx, closeTo(screen.width / 2, .01), reason: label);
     } else {
-      expect(painting.width, closeTo(screen.width, .01), reason: label);
+      final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
+      final composition = GameplayComposition.forScene(puzzle.scene);
+      final painting = composition.place(
+        Size(composition.imageAspectRatio, 1),
+        stage,
+        window,
+        header: header,
+        fitSubject: world.fitSubject,
+      );
+      final figure = composition.foolVerticalBoundsIn(painting);
+      expect(
+        figure.top,
+        greaterThan(header.bottom),
+        reason: '$label character below header',
+      );
+      expect(
+        figure.bottom,
+        lessThan(tray.top),
+        reason: '$label character above tray',
+      );
+      if (puzzle.scene == PuzzleScene.winter050) {
+        final sign = composition.goals[TargetLabel.harbourLamp]!;
+        final signTop = painting.top + sign.top * painting.height;
+        final signBottom = painting.top + sign.bottom * painting.height;
+        expect(
+          signTop,
+          greaterThan(header.bottom),
+          reason: '$label Archive sign below header',
+        );
+        expect(
+          signBottom,
+          lessThan(tray.top),
+          reason: '$label Archive sign above tray',
+        );
+      }
+      if (puzzle.scene.hasLandscapePainting) {
+        expect(
+          painting.width / painting.height,
+          closeTo(1.5, .001),
+          reason: label,
+        );
+        expect(
+          painting.center.dx,
+          closeTo(screen.width / 2, .01),
+          reason: label,
+        );
+        expect(
+          painting.width,
+          lessThanOrEqualTo(screen.width + .01),
+          reason: label,
+        );
+      } else {
+        expect(painting.width, closeTo(screen.width, .01), reason: label);
+      }
     }
     expect(
       tester.getRect(grid).top,
@@ -468,6 +544,18 @@ final class BoardUiHarness {
       find.byKey(const Key('board-suits-background')),
     );
     final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+    for (final inset in [
+      bounds.left - tray.left,
+      tray.right - bounds.right,
+      tray.bottom - bounds.bottom,
+    ]) {
+      expect(inset, closeTo(BoardStyle.trayInset, .01), reason: label);
+    }
+    for (final key in ['board-suits-background', 'board-moves-background']) {
+      final readout = tester.widget<BoardReadout>(find.byKey(Key(key)));
+      expect(readout.borderColor, isNotNull, reason: label);
+      _verifyWhiteReadout(tester, find.byKey(Key(key)), label);
+    }
     expect(
       readout.left,
       closeTo(tray.left + BoardStyle.trayInset, .01),
@@ -479,7 +567,7 @@ final class BoardUiHarness {
       reason: label,
     );
     expect(
-      readout.top - tray.top - BoardStyle.trayInkInset,
+      readout.top - tray.top,
       closeTo(bounds.top - readout.bottom, .01),
       reason: label,
     );
@@ -487,7 +575,9 @@ final class BoardUiHarness {
     expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
     final gauge = find.byKey(const Key('reserve-gauge'));
     if (gauge.evaluate().isNotEmpty) {
-      final face = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
+      final gaugeFace = find.byKey(const Key('reserve-gauge-face'));
+      _verifyWhiteReadout(tester, gaugeFace, label);
+      final face = tester.getRect(gaugeFace);
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);

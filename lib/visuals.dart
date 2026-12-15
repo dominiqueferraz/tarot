@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'artwork.dart';
+import 'chapter_icon.dart';
 import 'design_tokens.dart';
 
 export 'design_tokens.dart';
@@ -73,9 +74,7 @@ class PlayAction extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Flexible(child: Text(label)),
-        Icon(
-          onPressed == null ? Icons.lock_outline : Icons.arrow_forward_rounded,
-        ),
+        PaintedIcon(onPressed == null ? TrailArt.lock : TrailArt.forward),
       ],
     ),
   );

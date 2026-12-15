@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
 import '../visuals.dart' show BoardStyle, PaperSurface, paper;
+import 'chapter_painting.dart';
 import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
@@ -26,6 +27,7 @@ typedef PaintedTargetFeedback = ({
 class PaintedPuzzleScene extends StatelessWidget {
   const PaintedPuzzleScene({
     required this.scene,
+    this.level,
     required this.artwork,
     super.key,
   });
@@ -33,10 +35,22 @@ class PaintedPuzzleScene extends StatelessWidget {
   static const aspectRatio = 1.85;
 
   final PuzzleScene scene;
+  final int? level;
   final Artwork artwork;
 
   @override
   Widget build(BuildContext context) {
+    final chapter = ChapterPainting.forLevel(level ?? 0);
+    if (chapter != null) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(9),
+        child: Image.asset(
+          chapter.asset(level!),
+          fit: BoxFit.contain,
+          excludeFromSemantics: true,
+        ),
+      );
+    }
     final composition = GameplayComposition.forScene(scene);
     return ClipRRect(
       borderRadius: BorderRadius.circular(9),
@@ -88,6 +102,7 @@ class _PreviewFoolPainter extends CustomPainter {
 class GameplayPainting extends StatefulWidget {
   const GameplayPainting({
     required this.scene,
+    this.level,
     required this.artwork,
     required this.artAnchor,
     required this.headerAnchor,
@@ -101,10 +116,14 @@ class GameplayPainting extends StatefulWidget {
 
   static Map<TargetLabel, PaintedTargetFeedback> noFeedback() => const {};
 
+  String get asset => chapter?.asset(level!) ?? assetFor(scene);
+  ChapterPainting? get chapter => ChapterPainting.forLevel(level ?? 0);
+
   static String assetFor(PuzzleScene scene) =>
       'assets/art/scenes/${scene.name}-plate.webp';
 
   final PuzzleScene scene;
+  final int? level;
   final Artwork artwork;
   final GlobalKey artAnchor;
   final GlobalKey headerAnchor;
@@ -133,11 +152,11 @@ class _GameplayPaintingState extends State<GameplayPainting> {
   @override
   void didUpdateWidget(GameplayPainting oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (widget.scene != oldWidget.scene) _resolve();
+    if (widget.asset != oldWidget.asset) _resolve();
   }
 
   void _resolve() {
-    final stream = AssetImage(GameplayPainting.assetFor(widget.scene))
+    final stream = AssetImage(widget.asset)
         .resolve(createLocalImageConfiguration(context));
     if (stream.key == _stream?.key) return;
     _stream?.removeListener(_listener);
@@ -189,9 +208,11 @@ class _GameplayPaintingState extends State<GameplayPainting> {
   Widget build(BuildContext context) {
     final composition = GameplayComposition.forScene(widget.scene);
     final image = _picture?.image;
+    final chapter = widget.chapter;
     final evening =
-        widget.scene == PuzzleScene.nightFishing ||
-        widget.scene == PuzzleScene.landingLight;
+        chapter == null &&
+        (widget.scene == PuzzleScene.nightFishing ||
+            widget.scene == PuzzleScene.landingLight);
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: evening ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       child: ColoredBox(
@@ -200,7 +221,18 @@ class _GameplayPaintingState extends State<GameplayPainting> {
           key: _world,
           fit: StackFit.expand,
           children: [
-            if (widget.scene.hasLandscapePainting)
+            if (chapter != null)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [chapter.sky, chapter.tint, chapter.ground],
+                    stops: const [0, .35, 1],
+                  ),
+                ),
+              )
+            else if (widget.scene.hasLandscapePainting)
               const PaperSurface(child: SizedBox.expand()),
             if (image != null)
               IgnorePointer(
@@ -211,11 +243,12 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                       composition,
                       widget.artwork,
                       _stage,
+                      chapter,
                     ),
                   ),
                 ),
               ),
-            if (image != null && widget.animation != null)
+            if (chapter == null && image != null && widget.animation != null)
               IgnorePointer(
                 child: RepaintBoundary(
                   child: CustomPaint(
@@ -421,7 +454,14 @@ class GameplayComposition {
 }
 
 class _SceneryPainter extends CustomPainter {
-  const _SceneryPainter(this.image, this.composition, this.artwork, this.stage);
+  const _SceneryPainter(
+    this.image,
+    this.composition,
+    this.artwork,
+    this.stage,
+    this.chapter,
+  );
+  final ChapterPainting? chapter;
 
   final ui.Image image;
   final GameplayComposition composition;
@@ -432,6 +472,14 @@ class _SceneryPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final anchor = stage(size);
     if (size.isEmpty || anchor == null || anchor.stage.isEmpty) return;
+    if (chapter != null) {
+      final rect = ChapterPainting.frame(
+        anchor.header ?? anchor.stage.topLeft & Size.zero,
+        anchor.window,
+      );
+      if (!rect.isEmpty) ChapterPainting.paint(canvas, image, rect, size.width);
+      return;
+    }
     final source = Rect.fromLTWH(
       0,
       0,

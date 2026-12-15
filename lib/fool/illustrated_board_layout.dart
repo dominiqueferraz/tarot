@@ -6,6 +6,7 @@ import '../artwork.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
+import 'chapter_painting.dart';
 import 'painted_puzzle_scene.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_help.dart';
@@ -77,6 +78,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     return Scaffold(
       body: GameplayPainting(
         scene: widget.puzzle.scene,
+        level: ChapterPainting.levelFor(widget.puzzle),
         artwork: widget.artwork,
         artAnchor: _artAnchor,
         headerAnchor: _headerAnchor,
@@ -88,6 +90,22 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
           minimum: IllustratedBoardLayout.safeInsets,
           child: LayoutBuilder(
             builder: (context, viewport) {
+              final chapter = widget.puzzle.elements == null
+                  ? null
+                  : ChapterPainting.forLevel(widget.phase);
+              if (chapter != null) {
+                return Column(
+                  children: [
+                    _chapterHeader(strings, chapter),
+                    Expanded(
+                      child: LayoutBuilder(
+                        builder: (context, box) =>
+                            _chapterTableau(chapter, box, screen.width),
+                      ),
+                    ),
+                  ],
+                );
+              }
               const diameter = 60.0;
               const plaqueTop = diameter - 9;
               final compactTitle = viewport.maxWidth < 330;
@@ -243,6 +261,178 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     );
   }
 
+  Widget _chapterHeader(AppLocalizations strings, ChapterPainting chapter) {
+    final compact = MediaQuery.sizeOf(context).height < 720;
+    final size = compact ? 50.0 : 58.0;
+    final plaqueHeight = compact ? 76.0 : 94.0;
+    final offset = size - 13;
+    Widget control(String tooltip, VoidCallback action, Widget icon) {
+      return IconButton(
+        tooltip: tooltip,
+        onPressed: action,
+        style: IconButton.styleFrom(
+          foregroundColor: chapter.ink,
+          fixedSize: const Size.square(BoardStyle.controlSize),
+          padding: EdgeInsets.zero,
+        ),
+        icon: icon,
+      );
+    }
+
+    return ConstrainedBox(
+      constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
+      child: SizedBox(
+        width: double.infinity,
+        height: offset + plaqueHeight,
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            Positioned.fill(
+              top: offset,
+              child: Center(
+                child: Container(
+                  height: compact ? 60 : 68,
+                  decoration: BoxDecoration(
+                    color: chapter.mist,
+                    border: Border.all(color: chapter.accent),
+                    borderRadius: BorderRadius.circular(14),
+                  ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      control(
+                        strings.returnToPath,
+                        widget.onBack,
+                        const Icon(Icons.route_outlined, size: 28),
+                      ),
+                      control(
+                        strings.howToPlay,
+                        widget.onHelp,
+                        const StoryCards(help: true, scale: .94),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              top: offset,
+              bottom: 0,
+              left: 57,
+              right: 57,
+              child: StoryPlaque(
+                key: _headerAnchor,
+                title: widget.title,
+                subtitle: widget.objective,
+                singleLine: true,
+                titleSize: compact ? 20 : 24,
+                titleColor: chapter.ink,
+                borderColor: chapter.accent,
+                horizontalPadding: 6,
+                subtitleStyle: labelType.copyWith(
+                  color: chapter.ink.withValues(alpha: .92),
+                  fontSize: 14,
+                  letterSpacing: .05,
+                ),
+              ),
+            ),
+            Semantics(
+              label: strings.puzzleNumber(widget.phase),
+              excludeSemantics: true,
+              child: SizedBox.square(
+                key: const Key('puzzle-phase-number'),
+                dimension: size,
+                child: ChapterMedallion(
+                  chapter: chapter,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        strings.puzzleIndex(widget.phase),
+                        style: displayType(33).copyWith(
+                          height: 1.1,
+                          color: const Color(0xFFFFFFFF),
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _chapterTableau(
+    ChapterPainting chapter,
+    BoxConstraints box,
+    double screenWidth,
+  ) {
+    const inset = BoardStyle.trayInset;
+    final grid = widget.puzzle.size;
+    final available =
+        box.maxHeight - widget.statusHeight - 2 * inset - BoardStyle.sceneGap;
+    final minPitch = screenWidth >= 580 ? 36.0 : 22.0;
+    final preferred = math.min(
+      screenWidth / ChapterPainting.aspectRatio,
+      available * .48,
+    );
+    final minGridHeight = math.max(
+      grid.rows * minPitch,
+      math.min(widget.minimumRailWidth, box.maxWidth - 2 * inset) /
+          grid.aspectRatio,
+    );
+    final reserve = math.min(
+      preferred,
+      math.max(available * .18, available - minGridHeight),
+    );
+    final boardWidth = math.min(
+      box.maxWidth - 2 * inset,
+      (available - reserve) * grid.aspectRatio,
+    );
+    final gap = available - boardWidth / grid.aspectRatio;
+    return Column(
+      children: [
+        SizedBox(
+          key: gameplaySceneKey(widget.puzzle.scene),
+          height: gap,
+          width: boardWidth,
+          child: SizedBox.expand(key: _artAnchor),
+        ),
+        const SizedBox(height: BoardStyle.sceneGap),
+        SizedBox(
+          key: const Key('puzzle-board-tray'),
+          width: boardWidth + 2 * inset,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: const Color(0xFFFFFFFF),
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: chapter.accent, width: .85),
+            ),
+            child: Padding(
+              key: _trayAnchor,
+              padding: const EdgeInsets.fromLTRB(inset, 0, inset, inset),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: inset / 2),
+                    child: widget.rail,
+                  ),
+                  widget.board(boardWidth, false),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _navigation(
     AppLocalizations strings, {
     required Widget heading,
@@ -373,22 +563,25 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
 class BoardMovesCounter extends StatelessWidget {
   const BoardMovesCounter({
     required this.remaining,
+    this.chapter,
     this.readoutHeight = BoardReadout.height,
     super.key,
   });
   final double readoutHeight;
   final int remaining;
+  final ChapterPainting? chapter;
   @override
   Widget build(BuildContext context) {
     final urgent = remaining < 5;
     final strings = AppLocalizations.of(context)!;
-    final color = urgent ? rust : const Color(0xFF51311F);
+    final color = urgent ? rust : chapter?.ink ?? const Color(0xFF51311F);
     return Semantics(
       label: strings.movesRemaining(remaining),
       excludeSemantics: true,
       child: BoardReadout(
         key: const Key('board-moves-background'),
         urgent: urgent,
+        borderColor: chapter?.accent,
         readoutHeight: readoutHeight,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: FittedBox(

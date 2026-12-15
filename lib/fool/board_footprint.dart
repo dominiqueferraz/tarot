@@ -4,6 +4,7 @@ import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
 import '../design_tokens.dart';
+import 'chapter_painting.dart';
 import 'puzzle_definition.dart';
 
 class BoardFootprintPainter extends CustomPainter {
@@ -60,9 +61,58 @@ class BoardFootprintPainter extends CustomPainter {
     return path;
   }
 
+  void _paintChapter(Canvas canvas, Size size, ChapterPainting chapter) {
+    final (:xs, :ys) = _edges(size);
+    final bounds = Offset.zero & size;
+    final grid = puzzle.size;
+    final gaps = Path();
+    canvas.drawRect(bounds, Paint()..color = const Color(0xFFFFFFFF));
+    final line = Paint()
+      ..strokeWidth = .72
+      ..color = const Color(0xFFD9D9DD);
+    for (var i = 1; i < xs.length - 1; i++) {
+      canvas.drawLine(Offset(xs[i], 0), Offset(xs[i], size.height), line);
+    }
+    for (var j = 1; j < ys.length - 1; j++) {
+      canvas.drawLine(Offset(0, ys[j]), Offset(size.width, ys[j]), line);
+    }
+    for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
+      final col = grid.columnOf(cell);
+      final row = grid.rowOf(cell);
+      gaps.addRect(Rect.fromLTRB(xs[col], ys[row], xs[col + 1], ys[row + 1]));
+    }
+    if (!gaps.getBounds().isEmpty) {
+      canvas.save();
+      canvas.clipPath(gaps, doAntiAlias: false);
+      canvas.drawColor(const Color(0xFFFFFFFF), BlendMode.srcOver);
+      final hatch = Paint()
+        ..color = chapter.accent.withValues(alpha: .27)
+        ..strokeWidth = .5;
+      for (double x = 0; x < size.width + size.height; x += 6) {
+        canvas.drawLine(
+          Offset(x, 0),
+          Offset(x - size.height, size.height),
+          hatch,
+        );
+      }
+      canvas.restore();
+    }
+    canvas.drawRect(
+      bounds.deflate(.4),
+      Paint()
+        ..color = chapter.accent
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = .8,
+    );
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
+    final chapter = ChapterPainting.forLevel(
+      ChapterPainting.levelFor(puzzle) ?? 0,
+    );
+    if (chapter != null) return _paintChapter(canvas, size, chapter);
     final grid = puzzle.size;
     final pixel = 1 / devicePixelRatio;
     final gridRule =

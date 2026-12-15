@@ -3,12 +3,14 @@ part of 'element_page.dart';
 class _ReserveGaugeButton extends StatelessWidget {
   const _ReserveGaugeButton({
     required this.chance,
+    required this.chapter,
     required this.onOpen,
     required this.height,
   });
   final double height;
 
   final int chance;
+  final ChapterPainting chapter;
   final ValueChanged<Rect> onOpen;
 
   @override
@@ -42,7 +44,7 @@ class _ReserveGaugeButton extends StatelessWidget {
           builder: (_, fill, _) => SizedBox(
             key: const Key('reserve-gauge-face'),
             height: height,
-            child: FittedBox(child: _ReserveGauge(fill)),
+            child: FittedBox(child: _ReserveGauge(fill, chapter)),
           ),
         ),
       ),
@@ -51,7 +53,8 @@ class _ReserveGaugeButton extends StatelessWidget {
 }
 
 class _ReserveGauge extends StatelessWidget {
-  const _ReserveGauge(this.fill);
+  const _ReserveGauge(this.fill, [this.chapter = ChapterPainting.magician]);
+  final ChapterPainting chapter;
   final double fill;
 
   @override
@@ -60,16 +63,9 @@ class _ReserveGauge extends StatelessWidget {
     height: 32,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      color: BoardReadout.paperColor,
+      color: Colors.white,
       borderRadius: BorderRadius.circular(10),
-    ),
-    foregroundDecoration: const BoxDecoration(
-      image: DecorationImage(
-        image: AssetImage('assets/art/board-readout-ink.webp'),
-        scale: 3.75,
-        fit: BoxFit.fill,
-        centerSlice: Rect.fromLTRB(10, 9.5, 22, 10.5),
-      ),
+      border: Border.all(color: chapter.accent, width: .8),
     ),
     padding: const EdgeInsets.all(1),
     child: ClipRRect(

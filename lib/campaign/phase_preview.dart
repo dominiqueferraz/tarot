@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../artwork.dart';
 import '../dialogs.dart';
 import '../fool/element_page.dart';
+import '../fool/chapter_painting.dart';
 import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_presentation.dart';
@@ -33,14 +34,14 @@ class PhasePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, puzzle.textKey);
-    return PaperDialog(
+    final dialog = PaperDialog(
       key: const Key('phase-preview'),
       title: words.title,
       singleLineTitle: true,
-      titleLeading: StagePin(
+      titlePin: StagePin(
         number: strings.puzzleIndex(phaseNumber),
         label: strings.puzzleNumber(phaseNumber),
-        diameter: 38,
+        diameter: 42,
         current: true,
       ),
       illustratedHeader: (controls) =>
@@ -81,6 +82,12 @@ class PhasePreview extends StatelessWidget {
         ),
       ],
     );
+    final chapter = ChapterPainting.forLevel(
+      ChapterPainting.levelFor(puzzle) ?? 0,
+    );
+    return chapter == null
+        ? dialog
+        : ChapterTheme(chapter: chapter, child: dialog);
   }
 }
 
@@ -164,10 +171,10 @@ class _PhaseStats extends StatelessWidget {
     spacing: 8,
     children: [
       Expanded(
-        child: _PreviewReadout(icon: Icons.route_rounded, label: moves),
+        child: _PreviewReadout(icon: TrailArt.moves, label: moves),
       ),
       Expanded(
-        child: _PreviewReadout(icon: Icons.terrain_rounded, label: difficulty),
+        child: _PreviewReadout(icon: TrailArt.difficulty, label: difficulty),
       ),
     ],
   );
@@ -176,23 +183,22 @@ class _PhaseStats extends StatelessWidget {
 class _PreviewReadout extends StatelessWidget {
   const _PreviewReadout({required this.icon, required this.label});
 
-  final IconData icon;
+  final TrailArt icon;
   final String label;
 
   @override
   Widget build(BuildContext context) => StoryReadout(
+    background: Colors.white,
     child: Row(
       mainAxisAlignment: MainAxisAlignment.center,
       spacing: 6,
       children: [
-        StoryEmblem(
-          child: Icon(icon, size: 16, color: const Color(0xFF465E66)),
-        ),
+        PaintedIcon(icon, size: 19),
         Flexible(
           child: Text(
             label,
             textAlign: TextAlign.center,
-            style: boardValueType(16),
+            style: boardValueType(16, color: ChapterTheme.of(context).ink),
           ),
         ),
       ],
@@ -219,15 +225,19 @@ class _PreviewArt extends StatelessWidget {
       controls,
       AspectRatio(
         key: const Key('phase-illustration'),
-        aspectRatio: PaintedPuzzleScene.aspectRatio,
+        aspectRatio: puzzle.elements == null
+            ? PaintedPuzzleScene.aspectRatio
+            : ChapterPainting.aspectRatio,
         child: PaintedPuzzleScene(
           key: const Key('phase-scene'),
           scene: puzzle.scene,
+          level: ChapterPainting.levelFor(puzzle),
           artwork: artwork,
         ),
       ),
       StoryReadout(
         key: const Key('phase-objectives'),
+        background: Colors.white,
         child: puzzle.elements == null
             ? _PhaseTargets(artwork: artwork, puzzle: puzzle)
             : ElementGoals(puzzle, artwork, compact: true),

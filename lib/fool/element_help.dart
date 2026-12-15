@@ -518,7 +518,7 @@ class _ReserveCascadeDemo extends StatelessWidget {
             spacing: 4,
             children: [
               _ReserveGauge(.8 + .2 * gain),
-              const Icon(Icons.arrow_downward, size: 18, color: mutedInk),
+              const PaintedIcon(TrailArt.down, size: 18),
               Opacity(
                 opacity: gain,
                 child: SizedBox.square(

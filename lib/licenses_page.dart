@@ -85,7 +85,7 @@ class _LicensesPageState extends State<LicensesPage> {
                   material.licensesPackageDetailText(entries.length),
                   style: labelType.copyWith(color: mutedInk),
                 ),
-                trailing: const Icon(Icons.chevron_right, color: washIndigo),
+                trailing: const PaintedIcon(TrailArt.next, size: 21),
                 onTap: () => Navigator.of(context).push(
                   MaterialPageRoute<void>(
                     builder: (context) =>
@@ -181,7 +181,7 @@ class _LicenseFrame extends StatelessWidget {
                         tooltip: MaterialLocalizations.of(context)
                             .backButtonTooltip,
                         onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const BackButtonIcon(),
+                        icon: const PaintedIcon(TrailArt.previous),
                       ),
                       Expanded(
                         child: StoryPlaque(
