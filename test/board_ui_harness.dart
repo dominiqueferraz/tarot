@@ -8,6 +8,7 @@ import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
+import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -396,7 +397,7 @@ final class BoardUiHarness {
         .shift(-screen.topLeft);
     if (puzzle.elements != null) {
       final level = int.parse(puzzle.id);
-      expect(world.asset, chapter.asset(level), reason: label);
+      expect(world.asset, ChapterPanorama.forLevel(level).asset, reason: label);
       final bounds = ChapterPainting.frame(
         header,
         Rect.fromLTWH(0, 0, screen.width, tray.top),

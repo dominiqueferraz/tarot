@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../artwork.dart';
 import '../visuals.dart' show BoardStyle, PaperSurface, paper;
 import 'chapter_painting.dart';
+import 'chapter_panorama.dart';
 import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
@@ -116,7 +117,9 @@ class GameplayPainting extends StatefulWidget {
 
   static Map<TargetLabel, PaintedTargetFeedback> noFeedback() => const {};
 
-  String get asset => chapter?.asset(level!) ?? assetFor(scene);
+  ChapterPanorama? get panorama =>
+      chapter == null ? null : ChapterPanorama.forLevel(level!);
+  String get asset => panorama?.asset ?? assetFor(scene);
   ChapterPainting? get chapter => ChapterPainting.forLevel(level ?? 0);
 
   static String assetFor(PuzzleScene scene) =>
@@ -243,7 +246,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                       composition,
                       widget.artwork,
                       _stage,
-                      chapter,
+                      widget.panorama,
                     ),
                   ),
                 ),
@@ -459,9 +462,9 @@ class _SceneryPainter extends CustomPainter {
     this.composition,
     this.artwork,
     this.stage,
-    this.chapter,
+    this.panorama,
   );
-  final ChapterPainting? chapter;
+  final ChapterPanorama? panorama;
 
   final ui.Image image;
   final GameplayComposition composition;
@@ -472,12 +475,14 @@ class _SceneryPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final anchor = stage(size);
     if (size.isEmpty || anchor == null || anchor.stage.isEmpty) return;
-    if (chapter != null) {
+    if (panorama case final scene?) {
       final rect = ChapterPainting.frame(
         anchor.header ?? anchor.stage.topLeft & Size.zero,
         anchor.window,
       );
-      if (!rect.isEmpty) ChapterPainting.paint(canvas, image, rect, size.width);
+      if (!rect.isEmpty) {
+        scene.paint(canvas, image, rect, size.width);
+      }
       return;
     }
     final source = Rect.fromLTWH(

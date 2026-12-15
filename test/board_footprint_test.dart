@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
+import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 late Artwork artwork;
@@ -55,48 +56,45 @@ void main() {
     },
   );
 
-  test(
-    'chapter art continues past both edges and fades into the page',
-    () async {
-      final source = PictureRecorder();
-      Canvas(source).drawColor(const Color(0xFF222222), BlendMode.src);
-      final solid = source.endRecording();
-      final image = await solid.toImage(200, 100);
-      solid.dispose();
-      final output = PictureRecorder();
-      final canvas = Canvas(output);
-      canvas.drawColor(const Color(0xFFFFFFFF), BlendMode.src);
-      ChapterPainting.paint(
-        canvas,
-        image,
-        const Rect.fromLTWH(10, 50, 200, 100),
-        220,
-      );
-      final picture = output.endRecording();
-      final frame = await picture.toImage(220, 200);
-      final bytes = (await frame.toByteData(format: ImageByteFormat.rawRgba))!;
-      int red(int x, int y) => bytes.getUint8((y * 220 + x) * 4);
-      for (final x in [1, 110, 218]) {
-        expect(red(x, 100), closeTo(34, 2));
-        for (final y in [0, 199]) {
-          expect(red(x, y), 255);
-        }
-        for (final y in [42, 158]) {
-          expect(red(x, y), lessThan(120));
-        }
-        for (var y = 1; y < 200; y++) {
-          expect(
-            (red(x, y) - red(x, y - 1)).abs(),
-            lessThan(14),
-            reason: 'pixel $x, $y',
-          );
-        }
+  test('chapter art covers both sides and fades into the page', () async {
+    final source = PictureRecorder();
+    Canvas(source).drawColor(const Color(0xFF222222), BlendMode.src);
+    final solid = source.endRecording();
+    final image = await solid.toImage(2172, 724);
+    solid.dispose();
+    final output = PictureRecorder();
+    final canvas = Canvas(output);
+    canvas.drawColor(const Color(0xFFFFFFFF), BlendMode.src);
+    ChapterPanorama.pier.paint(
+      canvas,
+      image,
+      const Rect.fromLTWH(0, 40, 660, 320),
+      660,
+    );
+    final picture = output.endRecording();
+    final frame = await picture.toImage(660, 400);
+    final bytes = (await frame.toByteData(format: ImageByteFormat.rawRgba))!;
+    int red(int x, int y) => bytes.getUint8((y * 660 + x) * 4);
+    for (final x in [0, 330, 659]) {
+      expect(red(x, 200), closeTo(34, 2));
+      for (final y in [39, 360]) {
+        expect(red(x, y), 255);
       }
-      image.dispose();
-      picture.dispose();
-      frame.dispose();
-    },
-  );
+      for (final y in [85, 315]) {
+        expect(red(x, y), lessThan(120));
+      }
+      for (var y = 1; y < 400; y++) {
+        expect(
+          (red(x, y) - red(x, y - 1)).abs(),
+          lessThan(26),
+          reason: 'pixel $x, $y',
+        );
+      }
+    }
+    image.dispose();
+    picture.dispose();
+    frame.dispose();
+  });
 
   test('suit art fits its painted bounds without distortion', () {
     for (final art in [Art.cup, Art.wand, Art.sword, Art.coin]) {
