@@ -1,7 +1,12 @@
 part of 'element_page.dart';
 
 class _ReserveGaugeButton extends StatelessWidget {
-  const _ReserveGaugeButton({required this.chance, required this.onOpen});
+  const _ReserveGaugeButton({
+    required this.chance,
+    required this.onOpen,
+    required this.height,
+  });
+  final double height;
 
   final int chance;
   final ValueChanged<Rect> onOpen;
@@ -34,7 +39,11 @@ class _ReserveGaugeButton extends StatelessWidget {
               ? Duration.zero
               : const Duration(milliseconds: 300),
           tween: Tween(end: chance / 100),
-          builder: (_, fill, _) => _ReserveGauge(fill),
+          builder: (_, fill, _) => SizedBox(
+            key: const Key('reserve-gauge-face'),
+            height: height,
+            child: FittedBox(child: _ReserveGauge(fill)),
+          ),
         ),
       ),
     );
@@ -51,25 +60,36 @@ class _ReserveGauge extends StatelessWidget {
     height: 32,
     clipBehavior: Clip.antiAlias,
     decoration: BoxDecoration(
-      color: paper,
-      border: Border.all(color: ink, width: 1.5),
-      borderRadius: BorderRadius.circular(4),
+      color: BoardReadout.paperColor,
+      borderRadius: BorderRadius.circular(10),
     ),
-    child: Stack(
-      alignment: Alignment.center,
-      children: [
-        Positioned.fill(
-          child: Align(
-            alignment: Alignment.bottomCenter,
-            child: FractionallySizedBox(
-              widthFactor: 1,
-              heightFactor: fill,
-              child: const ColoredBox(color: Color(0xFFD9A24A)),
+    foregroundDecoration: const BoxDecoration(
+      image: DecorationImage(
+        image: AssetImage('assets/art/board-readout-ink.webp'),
+        scale: 3.75,
+        fit: BoxFit.fill,
+        centerSlice: Rect.fromLTRB(10, 9.5, 22, 10.5),
+      ),
+    ),
+    padding: const EdgeInsets.all(1),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(9),
+      child: Stack(
+        alignment: Alignment.center,
+        children: [
+          Positioned.fill(
+            child: Align(
+              alignment: Alignment.bottomCenter,
+              child: FractionallySizedBox(
+                widthFactor: 1,
+                heightFactor: fill,
+                child: const ColoredBox(color: Color(0xFFD9A24A)),
+              ),
             ),
           ),
-        ),
-        const Icon(Icons.auto_awesome, color: ink, size: 15),
-      ],
+          const Icon(Icons.auto_awesome, color: ink, size: 15),
+        ],
+      ),
     ),
   );
 }

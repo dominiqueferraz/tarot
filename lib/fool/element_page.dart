@@ -383,9 +383,10 @@ class ElementGoals extends StatelessWidget {
     this.artwork, {
     this.progress,
     this.compact = false,
+    this.twoRows = false,
     super.key,
   });
-  final bool compact;
+  final bool compact, twoRows;
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Map<ElementTile, int>? progress;
@@ -394,7 +395,54 @@ class ElementGoals extends StatelessWidget {
     final s = AppLocalizations.of(context)!;
     final goals = puzzle.elements!.goals.entries;
     final narrow =
+        twoRows ||
         compact && goals.length >= 5 && MediaQuery.sizeOf(context).width < 360;
+    final counters = goals.map((goal) {
+      final remaining = (goal.value - (progress?[goal.key] ?? 0)).clamp(
+        0,
+        goal.value,
+      );
+      final name = elementGoalName(s, goal.key);
+      return Semantics(
+        label: goal.key.numbered
+            ? s.elementRankGoalRemaining(name, remaining)
+            : s.elementGoalRemaining(name, remaining),
+        excludeSemantics: true,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox.square(
+              dimension: narrow
+                  ? 20
+                  : compact
+                  ? 24
+                  : 30,
+              child: ElementGlyph(goal.key, artwork),
+            ),
+            SizedBox(width: narrow ? 2 : 3),
+            Text(
+              s.puzzleIndex(remaining),
+              key: ValueKey('goal-remaining-${goal.key.symbol}'),
+              style: boardValueType(compact ? 17 : 19),
+            ),
+          ],
+        ),
+      );
+    }).toList();
+    if (twoRows) {
+      final split = (counters.length + 1) ~/ 2;
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 2,
+        children: [
+          for (final row in [
+            counters.sublist(0, split),
+            counters.sublist(split),
+          ])
+            Row(mainAxisSize: MainAxisSize.min, spacing: 7, children: row),
+        ],
+      );
+    }
     return Wrap(
       alignment: WrapAlignment.center,
       spacing: narrow
@@ -402,38 +450,7 @@ class ElementGoals extends StatelessWidget {
           : compact
           ? 7
           : 16,
-      children: goals.map((goal) {
-        final remaining = (goal.value - (progress?[goal.key] ?? 0)).clamp(
-          0,
-          goal.value,
-        );
-        final name = elementGoalName(s, goal.key);
-        return Semantics(
-          label: goal.key.numbered
-              ? s.elementRankGoalRemaining(name, remaining)
-              : s.elementGoalRemaining(name, remaining),
-          excludeSemantics: true,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              SizedBox.square(
-                dimension: narrow
-                    ? 20
-                    : compact
-                    ? 24
-                    : 30,
-                child: ElementGlyph(goal.key, artwork),
-              ),
-              SizedBox(width: narrow ? 2 : 3),
-              Text(
-                s.puzzleIndex(remaining),
-                key: ValueKey('goal-remaining-${goal.key.symbol}'),
-                style: boardValueType(compact ? 17 : 19),
-              ),
-            ],
-          ),
-        );
-      }).toList(),
+      children: counters,
     );
   }
 }
@@ -1203,12 +1220,22 @@ class _ElementPageState extends State<ElementPage>
         math.max(insets.left, padding.left) -
         math.max(insets.right, padding.right) -
         2 * BoardStyle.trayInset;
-    final stackGauge =
+    const goalPadding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
+    const minimumGoalWidth = 48.0;
+    const movesWidth = 64.0;
+    final readoutHeight = hasReserve
+        ? BoardStyle.statusHeight - 4
+        : BoardReadout.height;
+    final twoRows =
         hasReserve &&
-        availableRailWidth < countersWidth + BoardStyle.statusHeight;
-    final railHeight = !hasReserve
-        ? BoardStyle.compactStatusHeight
-        : BoardStyle.statusHeight + (stackGauge ? BoardReadout.height : 0);
+        availableRailWidth <
+            deal.level.goals.length * minimumGoalWidth +
+                goalPadding.horizontal +
+                BoardStyle.statusHeight +
+                movesWidth;
+    final railHeight = hasReserve
+        ? BoardStyle.statusHeight
+        : BoardStyle.compactStatusHeight;
     return PopScope(
       canPop: allowPop,
       onPopInvokedWithResult: (popped, _) {
@@ -1252,10 +1279,7 @@ class _ElementPageState extends State<ElementPage>
                 statusHeight: railHeight,
                 minimumRailWidth:
                     deal.level.goals.keys.any((tile) => tile.numbered)
-                    ? countersWidth +
-                          (hasReserve && !stackGauge
-                              ? BoardStyle.statusHeight
-                              : 0)
+                    ? countersWidth + (hasReserve ? BoardStyle.statusHeight : 0)
                     : 0,
                 rail: SizedBox(
                   height: railHeight,
@@ -1266,39 +1290,42 @@ class _ElementPageState extends State<ElementPage>
                           alignment: Alignment.centerLeft,
                           child: BoardReadout(
                             key: const Key('board-suits-background'),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 8,
-                              vertical: 4,
-                            ),
-                            child: FittedBox(
-                              fit: BoxFit.scaleDown,
-                              child: ElementGoals(
-                                puzzle,
-                                widget.artwork,
-                                compact: true,
-                                progress:
-                                    currentRefill?.progress ?? deal.progress,
+                            readoutHeight: readoutHeight,
+                            padding: goalPadding,
+                            child: SizedBox(
+                              height: readoutHeight - goalPadding.vertical,
+                              child: FittedBox(
+                                child: ElementGoals(
+                                  puzzle,
+                                  widget.artwork,
+                                  compact: true,
+                                  twoRows: twoRows,
+                                  progress:
+                                      currentRefill?.progress ?? deal.progress,
+                                ),
                               ),
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(width: 6),
-                      Flex(
-                        direction: stackGauge ? Axis.vertical : Axis.horizontal,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          if (hasReserve)
-                            _ReserveGaugeButton(
-                              chance: _rolledChance ?? widget.reserve!.chance,
-                              onOpen: (anchor) {
-                                if (pointer == null && path.isEmpty) {
-                                  _openWheel(anchor);
-                                }
-                              },
-                            ),
-                          BoardMovesCounter(remaining: deal.remaining),
-                        ],
+                      if (hasReserve)
+                        _ReserveGaugeButton(
+                          height: readoutHeight,
+                          chance: _rolledChance ?? widget.reserve!.chance,
+                          onOpen: (anchor) {
+                            if (pointer == null && path.isEmpty) {
+                              _openWheel(anchor);
+                            }
+                          },
+                        )
+                      else
+                        const SizedBox(width: BoardStyle.spacing),
+                      SizedBox(
+                        width: hasReserve ? movesWidth : null,
+                        child: BoardMovesCounter(
+                          remaining: deal.remaining,
+                          readoutHeight: readoutHeight,
+                        ),
                       ),
                     ],
                   ),

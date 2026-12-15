@@ -337,10 +337,24 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             key: const Key('puzzle-board-tray'),
             child: Padding(
               key: _trayAnchor,
-              padding: const EdgeInsets.all(BoardStyle.trayInset),
+              padding: const EdgeInsets.fromLTRB(
+                BoardStyle.trayInset,
+                BoardStyle.trayInkInset,
+                BoardStyle.trayInset,
+                BoardStyle.trayInset,
+              ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
-                children: [widget.rail, widget.board(boardWidth, showResult)],
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      vertical:
+                          (BoardStyle.trayInset - BoardStyle.trayInkInset) / 2,
+                    ),
+                    child: widget.rail,
+                  ),
+                  widget.board(boardWidth, showResult),
+                ],
               ),
             ),
           ),
@@ -351,7 +365,12 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
 }
 
 class BoardMovesCounter extends StatelessWidget {
-  const BoardMovesCounter({required this.remaining, super.key});
+  const BoardMovesCounter({
+    required this.remaining,
+    this.readoutHeight = BoardReadout.height,
+    super.key,
+  });
+  final double readoutHeight;
   final int remaining;
   @override
   Widget build(BuildContext context) {
@@ -364,13 +383,20 @@ class BoardMovesCounter extends StatelessWidget {
       child: BoardReadout(
         key: const Key('board-moves-background'),
         urgent: urgent,
+        readoutHeight: readoutHeight,
         padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Text(
-          strings.puzzleIndex(remaining),
-          style: boardCounterType(20, color: color),
-          key: const Key('board-moves'),
-          maxLines: 1,
-          softWrap: false,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            strings.puzzleIndex(remaining),
+            style: boardCounterType(
+              20 * readoutHeight / BoardReadout.height,
+              color: color,
+            ),
+            key: const Key('board-moves'),
+            maxLines: 1,
+            softWrap: false,
+          ),
         ),
       ),
     );

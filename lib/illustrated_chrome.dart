@@ -443,11 +443,14 @@ class BoardReadout extends StatelessWidget {
     required this.child,
     this.padding = const EdgeInsets.symmetric(horizontal: 9),
     this.urgent = false,
+    this.readoutHeight = height,
     super.key,
   });
 
   static const height = 32.0;
+  static const paperColor = Color(0xFFFAF7EF);
 
+  final double readoutHeight;
   final bool urgent;
   final EdgeInsetsGeometry padding;
   final Widget child;
@@ -455,7 +458,7 @@ class BoardReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
-      color: const Color(0xFFFAF7EF),
+      color: paperColor,
       borderRadius: BorderRadius.circular(height / 2),
     ),
     child: DecoratedBox(
@@ -472,7 +475,7 @@ class BoardReadout extends StatelessWidget {
         ),
       ),
       child: SizedBox(
-        height: height,
+        height: readoutHeight,
         child: Padding(
           padding: padding,
           child: Center(widthFactor: 1, child: child),

@@ -225,7 +225,8 @@ void main() {
         final compactMoves = tester.getRect(
           find.byKey(const Key('board-moves-background')),
         );
-        expect(compactGauge.bottom, lessThanOrEqualTo(compactMoves.top));
+        expect(compactGauge.right, lessThanOrEqualTo(compactMoves.left));
+        expect(compactGauge.center.dy, closeTo(compactMoves.center.dy, .01));
         tester.view.physicalSize = const Size(393, 852);
         expect(tester.takeException(), isNull);
       }

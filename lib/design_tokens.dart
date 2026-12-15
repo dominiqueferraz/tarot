@@ -28,6 +28,7 @@ abstract final class BoardStyle {
   static const gridGutter = 6.0;
   static const sceneGap = 4.0;
   static const trayInset = 9.0;
+  static const trayInkInset = 3.5;
   static const compactStatusHeight = 40.0;
   static const statusHeight = 48.0;
   static const headingStatusHeight = 24.0;

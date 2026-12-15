@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
+import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
@@ -436,7 +437,42 @@ final class BoardUiHarness {
     final readout = tester.getRect(
       find.byKey(const Key('board-suits-background')),
     );
+    final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+    expect(
+      readout.left,
+      closeTo(tray.left + BoardStyle.trayInset, .01),
+      reason: label,
+    );
+    expect(
+      moves.right,
+      closeTo(tray.right - BoardStyle.trayInset, .01),
+      reason: label,
+    );
+    expect(
+      readout.top - tray.top - BoardStyle.trayInkInset,
+      closeTo(bounds.top - readout.bottom, .01),
+      reason: label,
+    );
+    expect(moves.top, closeTo(readout.top, .01), reason: label);
+    expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
+    final gauge = find.byKey(const Key('reserve-gauge'));
+    if (gauge.evaluate().isNotEmpty) {
+      final face = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
+      expect(face.top, closeTo(moves.top, .01), reason: label);
+      expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
+      expect(readout.right, lessThan(face.left), reason: label);
+      expect(
+        tester.getRect(gauge).right,
+        closeTo(moves.left, .01),
+        reason: label,
+      );
+    }
     final counters = tester.getRect(goals);
+    expect(
+      counters.center,
+      offsetMoreOrLessEquals(readout.center, epsilon: .01),
+      reason: label,
+    );
     for (final rank in deal.level.goals.keys.where((tile) => tile.numbered)) {
       final icon = find.descendant(
         of: goals,
