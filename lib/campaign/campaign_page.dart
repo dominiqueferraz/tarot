@@ -56,6 +56,10 @@ class CampaignPage extends StatefulWidget {
 }
 
 class _CampaignPageState extends State<CampaignPage> {
+  static const _stopWidth = 170.0;
+
+  static double _stopScale(double depth) => .73 + .27 * depth;
+
   final _scroll = ScrollController();
   var _phaseSpacing = CampaignStyle.phaseSpacing;
 
@@ -511,7 +515,7 @@ class _CampaignPageState extends State<CampaignPage> {
   ) {
     final route = _IllustratedRoute(viewport, puzzles);
     _phaseSpacing = route.phaseSpacing;
-    const foolClearance = CampaignStyle.medallion / 2 + 14;
+    const foolClearance = CampaignStyle.medallionWidth / 2 + 14;
     final foolLeftLimit = route.stops.first.dx - foolClearance;
     final foolWidth = math.min(
       math.min(route.width * .26, math.max(1.0, foolLeftLimit - 6)),
@@ -555,7 +559,7 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   Widget _chapterEntrance(_IllustratedRoute route, int index, Art art) {
-    final footing = route.bendAfter(index - 1) + Offset(route.width * .11, 0);
+    final bend = route.bendAfter(index - 1);
     final height = math.min(route.phaseSpacing * .85, route.width * .41);
     return ListenableBuilder(
       listenable: _scroll,
@@ -567,17 +571,25 @@ class _CampaignPageState extends State<CampaignPage> {
       ),
       builder: (context, child) {
         final visibleTop = route.visibleTop(_scroll);
-        final boot = route.project(footing, visibleTop);
-        final depth = route.depthAt(footing.dy, visibleTop);
+        final ground = route.project(bend, visibleTop);
+        final depth = route.depthAt(bend.dy, visibleTop);
         final scale = height * depth / art.rasterSize.height;
-        final origin = boot - art.pivot * scale;
+        final besideTrail = ground.dx + route.width * .075 * depth;
+        final width = art.rasterSize.width * scale;
+        final stop = route.stops[index];
+        final labelRight =
+            route.project(stop, visibleTop).dx +
+            _stopWidth * _stopScale(route.depthAt(stop.dy, visibleTop)) / 2;
         final horizon =
             visibleTop + _mountainBand(route.viewport.height, visibleTop);
-        final opacity = ((boot.dy - horizon) / 32).clamp(0.0, 1.0);
+        final opacity = ((ground.dy - horizon) / 32).clamp(0.0, 1.0);
         return Positioned(
-          left: origin.dx,
-          top: origin.dy,
-          width: art.rasterSize.width * scale,
+          left: math.min(
+            route.width - width,
+            math.max(besideTrail, labelRight + 4),
+          ),
+          top: ground.dy - art.pivot.dy * scale,
+          width: width,
           height: art.rasterSize.height * scale,
           child: Opacity(opacity: opacity, child: child),
         );
@@ -595,7 +607,6 @@ class _CampaignPageState extends State<CampaignPage> {
   }) {
     final title = puzzleWords(strings, puzzle.textKey).title;
     const tapHeight = CampaignStyle.medallion + 22;
-    const titleWidth = 170.0;
     const labelHeight = 29.0;
     final locked = !_canPlay(index, progress.unlockedIndex);
     final current = index == progress.unlockedIndex;
@@ -605,9 +616,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
-      left: stop.dx - titleWidth / 2,
+      left: stop.dx - _stopWidth / 2,
       top: stop.dy - tapHeight / 2,
-      width: titleWidth,
+      width: _stopWidth,
       height: tapHeight + labelHeight,
       child: ListenableBuilder(
         listenable: _scroll,
@@ -623,7 +634,7 @@ class _CampaignPageState extends State<CampaignPage> {
               child: Opacity(
                 opacity: opacity,
                 child: Transform.scale(
-                  scale: .73 + .27 * depth,
+                  scale: _stopScale(depth),
                   transformHitTests: false,
                   origin: const Offset(0, -labelHeight / 2),
                   child: child,
@@ -719,7 +730,7 @@ class _CampaignPageState extends State<CampaignPage> {
     return current
         ? CustomPaint(
             painter: const _CurrentStopRing(),
-            child: Padding(padding: const EdgeInsets.all(10), child: pin),
+            child: Padding(padding: _CurrentStopRing.padding, child: pin),
           )
         : pin;
   }
@@ -757,13 +768,11 @@ class _PathStars extends StatelessWidget {
 class _CurrentStopRing extends CustomPainter {
   const _CurrentStopRing();
 
+  static const padding = EdgeInsets.all(10);
+
   @override
   void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final rim = Rect.fromCircle(
-      center: center,
-      radius: CampaignStyle.medallion / 2 + 3.2,
-    );
+    final rim = padding.deflateRect(Offset.zero & size).inflate(3.2);
     final ink = Paint()
       ..color = const Color(0xBB98532F)
       ..style = PaintingStyle.stroke
@@ -783,8 +792,11 @@ const _pathControlSpacing = 8.0;
 const _pathControlsInset = 3.0;
 const _pathHelpCardInset = 12.0;
 const _pathControlsWidth = 116.0;
-final _pathSubtitleStyle = displayType(21)
-    .copyWith(fontWeight: FontWeight.w600, height: 1.12, letterSpacing: .15);
+final _pathSubtitleStyle = labelType.copyWith(
+  fontSize: 21,
+  height: 1.12,
+  letterSpacing: .15,
+);
 const _mapHeaderGap = 12.0;
 const _trailFadeDepth = 34.0;
 

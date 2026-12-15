@@ -901,6 +901,7 @@ class _ElementPageState extends State<ElementPage>
         barrierDismissible: false,
         builder: (c) => PaperDialog(
           showCloseButton: false,
+          singleLineTitle: deal.won,
           title: deal.won
               ? puzzleWords(s, widget.puzzle.textKey).title
               : s.movesRemaining(0),
@@ -2364,10 +2365,7 @@ class _CascadeMark extends StatelessWidget {
                 child: FittedBox(
                   child: Text(
                     firingWaves.join('·'),
-                    style: const TextStyle(
-                      color: Color(0xFFFFFAE9),
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: boardValueType(14, color: const Color(0xFFFFFAE9)),
                   ),
                 ),
               ),

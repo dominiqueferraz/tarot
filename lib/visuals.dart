@@ -14,21 +14,22 @@ TextStyle displayType(double size) => TextStyle(
   letterSpacing: -.032 * size,
 );
 
-TextStyle boardValueType(double size, {Color color = ink}) =>
-    displayType(size).copyWith(
-      color: color,
-      height: 1.05,
-      fontWeight: FontWeight.w700,
-      letterSpacing: .08,
-      fontFeatures: const [FontFeature.tabularFigures()],
-    );
-
 const labelType = TextStyle(
   color: ink,
   fontSize: 13,
   fontWeight: FontWeight.w600,
   letterSpacing: .45,
 );
+
+TextStyle boardValueType(double size, {Color color = ink}) =>
+    labelType.copyWith(
+      color: color,
+      fontSize: size,
+      height: 1.06,
+      fontWeight: FontWeight.w700,
+      letterSpacing: .08,
+      fontFeatures: const [FontFeature.tabularFigures()],
+    );
 
 class PaperSurface extends StatelessWidget {
   const PaperSurface({required this.child, super.key});
@@ -64,7 +65,7 @@ class PlayAction extends StatelessWidget {
       minimumSize: const Size(0, 56),
       padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
       shape: const RoundedRectangleBorder(),
-      textStyle: labelType.copyWith(fontSize: 18),
+      textStyle: boardValueType(18),
       backgroundColor: ink,
       foregroundColor: paper,
     ),

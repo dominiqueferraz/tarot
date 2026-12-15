@@ -40,14 +40,6 @@ Rect targetCellRect(Rect bounds, double pitch, {Offset origin = Offset.zero}) =>
       origin.dy + bounds.bottom * pitch,
     );
 
-TextStyle boardCounterType(double size, {Color color = ink}) => TextStyle(
-  color: color,
-  fontSize: size,
-  fontWeight: FontWeight.w700,
-  height: 1.06,
-  fontFeatures: const [FontFeature.tabularFigures()],
-);
-
 Map<int, BoardTargetPlacement> boardTargetPlacements(
   BuildContext context,
   AppLocalizations strings,
@@ -62,7 +54,7 @@ Map<int, BoardTargetPlacement> boardTargetPlacements(
   bool fits(PuzzleTarget target, BoardTargetPlacement placement) {
     painter.text = TextSpan(
       text: strings.targetProgress(target.quota, target.quota),
-      style: DefaultTextStyle.of(context).style.merge(boardCounterType(11)),
+      style: DefaultTextStyle.of(context).style.merge(boardValueType(11)),
     );
     painter.layout();
     return painter.width + 4 <= pitch * placement.counterBounds.width;
@@ -128,7 +120,7 @@ class BoardTargetCounter extends StatelessWidget {
                 key: valueKey,
                 textAlign: TextAlign.center,
                 textScaler: TextScaler.noScaling,
-                style: boardCounterType(
+                style: boardValueType(
                   size,
                   color: color,
                 ).copyWith(height: stacked ? 1.18 : 1.06),

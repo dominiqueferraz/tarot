@@ -1019,6 +1019,7 @@ void main() {
     ('025', Art.walkingMagician),
     ('051', Art.walkingPopess),
     ('076', Art.walkingEmpress),
+    ('101', Art.walkingEmperor),
     ('121', Art.walkingPope),
   ]) {
     testWidgets(
@@ -1069,6 +1070,13 @@ void main() {
                 'The planted boot should be visible $delta pixels before $phase.',
           );
           expect(boot.dx, greaterThan(tester.getCenter(marker).dx));
+          if (phase == '101') {
+            final name = find.descendant(
+              of: find.byKey(const Key('phase-101')),
+              matching: find.text(english.bridge101Title),
+            );
+            expect(tester.getRect(name).right, lessThan(rect.left));
+          }
           expect(rect.height, greaterThan(previousHeight));
           expect(rect.right, lessThanOrEqualTo(tester.getRect(viewport).right));
           expect(await trailAlphaAt(tester, trail, boot), 0);
@@ -1082,6 +1090,51 @@ void main() {
       },
     );
   }
+
+  testWidgets('level medallions keep one oval shape across digit counts', (
+    tester,
+  ) async {
+    for (final number in ['9', '99', '100', '111', '140']) {
+      for (final (diameter, onPath, current, locked) in [
+        (CampaignStyle.medallion, true, true, false),
+        (CampaignStyle.medallion, true, false, false),
+        (CampaignStyle.medallion, true, false, true),
+        (60.0, false, true, false),
+        (38.0, false, true, false),
+      ]) {
+        await tester.pumpWidget(
+          MaterialApp(
+            home: Center(
+              child: StagePin(
+                number: number,
+                diameter: diameter,
+                onPath: onPath,
+                current: current,
+                locked: locked,
+              ),
+            ),
+          ),
+        );
+        final pin = tester.getRect(find.byType(StagePin));
+        final text = tester.getRect(find.text(number));
+        expect(pin.height, diameter);
+        expect(text.center.dx, closeTo(pin.center.dx, .01));
+        expect(pin.width, greaterThan(pin.height));
+        expect(
+          pin.width / pin.height,
+          closeTo(CampaignStyle.medallionAspectRatio, .001),
+        );
+        expect(text.width, lessThan(pin.width * .7));
+        if (locked) {
+          final lock = tester.getRect(find.byIcon(Icons.lock_rounded));
+          expect(lock.top, greaterThanOrEqualTo(text.bottom - .01));
+          expect(lock.bottom, lessThan(pin.bottom));
+        } else {
+          expect(text.center.dy, closeTo(pin.center.dy, .01));
+        }
+      }
+    }
+  });
 
   testWidgets('only unlocked campaign phases open launch dialogs', (
     tester,
@@ -1234,7 +1287,7 @@ void main() {
     expect(delta.dx.abs(), greaterThan(44));
     expect(
       tester.getSize(firstMarker),
-      const Size.square(CampaignStyle.medallion),
+      const Size(CampaignStyle.medallionWidth, CampaignStyle.medallion),
     );
     final foolOnPath = tester.getRect(find.byType(FoolSprite));
     expect(foolOnPath.right, lessThan(tester.getRect(firstMarker).left));
@@ -1267,20 +1320,19 @@ void main() {
     expect(find.byType(ModalBarrier), findsWidgets);
     expect(find.byKey(const Key('campaign-path')), findsOneWidget);
     final close = find.byTooltip(english.close);
-    expect(
-      tester
-          .widget<Text>(find.text(english.moveLimit(foolsStep.limit)))
-          .style
-          ?.fontFamily,
-      'Baskerville',
-    );
-    expect(
-      tester
-          .widget<Text>(find.text(english.normalDifficulty))
-          .style
-          ?.fontFamily,
-      'Baskerville',
-    );
+    final storyFont = DefaultTextStyle.of(
+      tester.element(find.text(english.foolsStepObjective)),
+    ).style.fontFamily;
+    for (final label in [
+      english.moveLimit(foolsStep.limit),
+      english.normalDifficulty,
+    ]) {
+      final field = find.text(label);
+      final style = DefaultTextStyle.of(tester.element(field)).style
+          .merge(tester.widget<Text>(field).style);
+      expect(style.fontFamily, storyFont);
+      expect(style.fontFeatures, contains(const FontFeature.tabularFigures()));
+    }
     final title = find.descendant(
       of: preview,
       matching: find.text(english.foolsStepTitle),

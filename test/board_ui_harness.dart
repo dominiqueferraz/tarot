@@ -31,6 +31,24 @@ final class BoardUiHarness {
 
   static final grid = find.byKey(const Key('fool-grid'));
 
+  static void _verifyHeadline(
+    WidgetTester tester,
+    Finder plaque,
+    String label,
+  ) {
+    final widget = tester.widget<StoryPlaque>(plaque);
+    for (final text in [widget.title, ?widget.subtitle]) {
+      final line = find.descendant(of: plaque, matching: find.text(text));
+      final paragraph = tester.renderObject<RenderParagraph>(line);
+      expect(paragraph.maxLines, 1, reason: '$label $text');
+      expect(paragraph.didExceedMaxLines, isFalse, reason: '$label $text');
+      final bounds = tester.getRect(plaque);
+      final actual = tester.getRect(line);
+      expect(actual.left, greaterThanOrEqualTo(bounds.left), reason: label);
+      expect(actual.right, lessThanOrEqualTo(bounds.right), reason: label);
+    }
+  }
+
   TableauPainter get painter => tester
       .widgetList<CustomPaint>(
         find.descendant(of: grid, matching: find.byType(CustomPaint)),
@@ -59,6 +77,7 @@ final class BoardUiHarness {
     Finder inside(Finder finder) =>
         find.descendant(of: preview, matching: finder);
     final body = inside(find.text(objective));
+    _verifyHeadline(tester, inside(find.byType(StoryPlaque)), label);
     expect(objective.trim(), isNotEmpty, reason: label);
     expect(body.hitTestable(), findsOneWidget, reason: label);
     final paragraph = tester.renderObject<RenderParagraph>(body);
@@ -297,6 +316,7 @@ final class BoardUiHarness {
   ) {
     final frame = find.byType(GameplayPainting);
     final world = tester.widget<GameplayPainting>(frame);
+    _verifyHeadline(tester, find.byKey(world.headerAnchor), label);
     expect(world.scene, puzzle.scene, reason: label);
     final screen = tester.getRect(frame);
     final viewport = tester.getRect(find.byType(Scaffold).last);
@@ -431,6 +451,16 @@ final class BoardUiHarness {
     expect(goals, findsOneWidget, reason: label);
     verifyCountdown(tester, deal, goals);
     verifyScene(tester, deal.puzzle, grid, label);
+    final moveStyle = _readoutStyle(
+      tester,
+      find.byKey(const Key('board-moves')),
+      label,
+    );
+    for (final tile in deal.level.goals.keys) {
+      final amount = find.byKey(ValueKey('goal-remaining-${tile.symbol}'));
+      final style = _readoutStyle(tester, amount, label);
+      expect(style.fontFamily, moveStyle.fontFamily, reason: label);
+    }
     final moves = tester.getRect(
       find.byKey(const Key('board-moves-background')),
     );
@@ -545,7 +575,7 @@ final class BoardUiHarness {
       find.byKey(const Key('board-moves-background')),
     );
     final moveText = tester.getRect(moves);
-    final moveStyle = _readoutStyle(moves, 'move count');
+    final moveStyle = _readoutStyle(tester, moves, '$label move count');
     expect(
       tester.widget<Text>(moves).data,
       strings.puzzleIndex(deal.movesLeft),
@@ -672,7 +702,11 @@ final class BoardUiHarness {
       );
       final markerPainter =
           tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
-      final counterStyle = _readoutStyle(value, '$key target count');
+      final counterStyle = _readoutStyle(
+        tester,
+        value,
+        '$label $key target count',
+      );
       final progress = deal.progressAt(cell);
 
       expect(markerPainter.suit, target.suit, reason: '$label $key');
@@ -774,22 +808,26 @@ final class BoardUiHarness {
     expect(tester.takeException(), isNull, reason: label);
   }
 
-  TextStyle _readoutStyle(Finder finder, String name) {
+  static TextStyle _readoutStyle(
+    WidgetTester tester,
+    Finder finder,
+    String name,
+  ) {
     final text = tester.widget<Text>(finder);
     expect(
       text.style?.fontFamily,
       isNull,
-      reason: '$label $name inherits the UI font',
+      reason: '$name inherits the UI font',
     );
     final style = DefaultTextStyle.of(tester.element(finder)).style
         .merge(text.style);
-    expect(style.fontWeight, FontWeight.w700, reason: '$label $name');
+    expect(style.fontWeight, FontWeight.w700, reason: name);
     expect(
       style.fontFeatures,
       contains(const FontFeature.tabularFigures()),
-      reason: '$label $name',
+      reason: name,
     );
-    expect(style.fontFamily, isNot('Baskerville'), reason: '$label $name');
+    expect(style.fontFamily, isNot('Baskerville'), reason: name);
     return style;
   }
 

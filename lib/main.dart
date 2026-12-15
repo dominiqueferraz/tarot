@@ -628,7 +628,7 @@ class _HomePlay extends StatelessWidget {
         shape: const StadiumBorder(
           side: BorderSide(color: Color(0xFFE8BB6A), width: 2.5),
         ),
-        textStyle: displayType(27).copyWith(fontWeight: FontWeight.w700),
+        textStyle: boardValueType(27),
       ),
       child: Text(label),
     ),

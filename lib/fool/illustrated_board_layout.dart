@@ -9,7 +9,6 @@ import '../visuals.dart';
 import 'painted_puzzle_scene.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_help.dart';
-import 'target_counter.dart';
 
 Key gameplaySceneKey(PuzzleScene scene) => ValueKey(switch (scene) {
   PuzzleScene.ridge => 'fool-ridge',
@@ -107,6 +106,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                         key: _headerAnchor,
                         title: widget.title,
                         subtitle: widget.objective,
+                        singleLine: true,
                         titleSize: compactTitle ? 19 : 25,
                         horizontalPadding: compactTitle ? 9 : 15,
                         subtitleStyle: compactTitle
@@ -139,7 +139,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                     ),
                     plaqueTop: plaqueTop,
                     controlsBesidePin:
-                        compactTitle && widget.puzzle.elements != null,
+                        viewport.maxWidth < 460 &&
+                        widget.puzzle.elements != null,
                     leadingBleed: leadingBleed + insetFromHeaderWidth,
                     trailingBleed: trailingBleed + insetFromHeaderWidth,
                   ),
@@ -285,7 +286,12 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             if (controlsBesidePin)
               Stack(
                 children: [
-                  heading,
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: BoardStyle.controlSize + 12 - plaqueTop,
+                    ),
+                    child: heading,
+                  ),
                   Align(alignment: AlignmentDirectional.topStart, child: back),
                   Align(alignment: AlignmentDirectional.topEnd, child: help),
                 ],
@@ -389,7 +395,7 @@ class BoardMovesCounter extends StatelessWidget {
           fit: BoxFit.scaleDown,
           child: Text(
             strings.puzzleIndex(remaining),
-            style: boardCounterType(
+            style: boardValueType(
               20 * readoutHeight / BoardReadout.height,
               color: color,
             ),

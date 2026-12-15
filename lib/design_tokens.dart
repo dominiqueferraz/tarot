@@ -57,6 +57,8 @@ abstract final class CampaignStyle {
   static const lowerMargin = 160.0;
   static const upperMargin = 110.0;
   static const medallion = 62.0;
+  static const medallionAspectRatio = 1.32;
+  static const medallionWidth = medallion * medallionAspectRatio;
   static const phaseNumberSize = 34.0;
 }
 

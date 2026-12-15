@@ -145,17 +145,23 @@ enum TrailArt {
 }
 
 class PaintedIcon extends StatelessWidget {
-  const PaintedIcon(this.art, {required this.size, super.key});
+  const PaintedIcon(
+    this.art, {
+    required this.size,
+    this.fit = BoxFit.contain,
+    super.key,
+  });
 
   final TrailArt art;
   final double size;
+  final BoxFit fit;
 
   @override
   Widget build(BuildContext context) => Image.asset(
     art.path,
     width: size,
     height: size,
-    fit: BoxFit.contain,
+    fit: fit,
     filterQuality: FilterQuality.medium,
     excludeFromSemantics: true,
   );
@@ -212,7 +218,7 @@ class StagePin extends StatelessWidget {
   Widget build(BuildContext context) {
     const outline = Color(0xFF4C3528);
     final face = Padding(
-      padding: const EdgeInsets.all(5),
+      padding: EdgeInsets.symmetric(horizontal: diameter * .22, vertical: 5),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -222,6 +228,8 @@ class StagePin extends StatelessWidget {
               child: Text(
                 number,
                 semanticsLabel: label,
+                maxLines: 1,
+                softWrap: false,
                 style:
                     displayType(
                       diameter *
@@ -241,22 +249,24 @@ class StagePin extends StatelessWidget {
         ],
       ),
     );
-    return SizedBox.square(
-      dimension: diameter,
+    return SizedBox(
+      width: diameter * CampaignStyle.medallionAspectRatio,
+      height: diameter,
       child: onPath
           ? DecoratedBox(
-              decoration: BoxDecoration(
+              decoration: ShapeDecoration(
                 color: current
                     ? const Color(0xFFC54F2F)
                     : locked
                     ? const Color(0xFFF6E6BF)
                     : paleGold,
-                shape: BoxShape.circle,
-                border: Border.all(
-                  color: current ? const Color(0xFFF2BC53) : outline,
-                  width: current ? 3 : 2,
+                shape: OvalBorder(
+                  side: BorderSide(
+                    color: current ? const Color(0xFFF2BC53) : outline,
+                    width: current ? 3 : 2,
+                  ),
                 ),
-                boxShadow: const [
+                shadows: const [
                   BoxShadow(color: Color(0x804C3528), offset: Offset(0, 2.5)),
                 ],
               ),
@@ -272,6 +282,7 @@ class StagePin extends StatelessWidget {
                       ? TrailArt.lockedSeal
                       : TrailArt.openSeal,
                   size: diameter,
+                  fit: BoxFit.fill,
                 ),
                 face,
               ],
@@ -287,6 +298,7 @@ class StoryPlaque extends StatelessWidget {
     this.subtitleStyle,
     this.leading,
     this.titleSize = 30,
+    this.singleLine = false,
     this.horizontalPadding = 15,
     super.key,
   });
@@ -296,14 +308,27 @@ class StoryPlaque extends StatelessWidget {
   final TextStyle? subtitleStyle;
   final Widget? leading;
   final double titleSize;
+  final bool singleLine;
   final double horizontalPadding;
 
   @override
   Widget build(BuildContext context) {
-    final heading = Text(
+    Widget line(String text, TextStyle style) {
+      final label = Text(
+        text,
+        textAlign: singleLine ? TextAlign.start : TextAlign.center,
+        style: style,
+        maxLines: singleLine ? 1 : null,
+        softWrap: singleLine ? false : null,
+      );
+      return singleLine
+          ? FittedBox(fit: BoxFit.scaleDown, child: label)
+          : label;
+    }
+
+    final heading = line(
       title,
-      textAlign: TextAlign.center,
-      style: displayType(titleSize).copyWith(
+      displayType(titleSize).copyWith(
         color: const Color(0xFF412720),
         fontWeight: FontWeight.w700,
         height: 1,
@@ -328,11 +353,9 @@ class StoryPlaque extends StatelessWidget {
         ),
         if (subtitle case final text?) ...[
           const SizedBox(height: 5),
-          Text(
+          line(
             text,
-            textAlign: TextAlign.center,
-            style:
-                subtitleStyle ??
+            subtitleStyle ??
                 labelType.copyWith(
                   color: const Color(0xFF6A4930),
                   letterSpacing: .1,

@@ -36,6 +36,7 @@ class PhasePreview extends StatelessWidget {
     return PaperDialog(
       key: const Key('phase-preview'),
       title: words.title,
+      singleLineTitle: true,
       titleLeading: StagePin(
         number: strings.puzzleIndex(phaseNumber),
         label: strings.puzzleNumber(phaseNumber),
@@ -58,7 +59,6 @@ class PhasePreview extends StatelessWidget {
                   : elementObjective(strings, puzzle),
               maxLines: 1,
               softWrap: false,
-              textAlign: TextAlign.center,
             ),
           ),
           _PhaseStats(

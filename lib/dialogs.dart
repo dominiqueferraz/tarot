@@ -11,6 +11,7 @@ class PaperDialog extends StatelessWidget {
     this.actions = const [],
     this.titleContent,
     this.titleLeading,
+    this.singleLineTitle = false,
     this.headerExtra,
     this.illustratedHeader,
     this.showCloseButton = true,
@@ -24,6 +25,7 @@ class PaperDialog extends StatelessWidget {
   final String title;
   final Widget? titleContent;
   final Widget? titleLeading;
+  final bool singleLineTitle;
   final Widget? headerExtra;
   final Widget Function(Widget controls)? illustratedHeader;
   final bool showCloseButton;
@@ -41,7 +43,12 @@ class PaperDialog extends StatelessWidget {
       children: [
         Expanded(
           child: titleContent == null
-              ? StoryPlaque(title: title, titleSize: 29, leading: titleLeading)
+              ? StoryPlaque(
+                  title: title,
+                  titleSize: 29,
+                  leading: titleLeading,
+                  singleLine: singleLineTitle,
+                )
               : Semantics(header: true, child: titleContent),
         ),
         if (showCloseButton) DialogCloseButton(enabled: closeEnabled),

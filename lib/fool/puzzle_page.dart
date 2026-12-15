@@ -1007,7 +1007,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
             final movesText = TextPainter(
               text: TextSpan(
                 text: strings.puzzleIndex(_deal.movesLeft),
-                style: boardCounterType(20),
+                style: boardValueType(20),
               ),
               textDirection: Directionality.of(context),
               textScaler: MediaQuery.textScalerOf(context),
@@ -1433,6 +1433,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         : strings.movesRemaining(0);
     final heading = StoryPlaque(
       title: title,
+      singleLine: _deal.won,
       titleSize: 25,
       leading: _levelPin(strings, 38),
     );
