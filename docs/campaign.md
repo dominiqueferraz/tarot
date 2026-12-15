@@ -23,7 +23,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | 002 | Fixed water gaps. Keep the two-suit objective. |
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a larger Swords square to fire a Three. Suited shapes can now fill ordinary blanks. |
 | 011 | Diamonds. Clear the tips’ suit across the board and hit each element on or inside the diamond once. First practise the sweep with a small Cups diamond and a larger Wands diamond that turns its edge blank into a Two. A third diamond triggers a Three, which sets off two Twos. |
-| 016 | Fresh Salt enters the opening and refill. The goals ask for Salt and Twos. Trace adjacent grains, fire the Twos, then close a Salt square and a Salt diamond. |
+| 016 | Fresh Salt enters the opening and refill. The goals ask for Salt and Twos. Trace adjacent grains, fire the Twos, then close a Salt square and a Salt diamond. The square demonstrates [how element corners fill a blank](mechanics.md#playable-fool-prologue). |
 | 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
 | 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
 

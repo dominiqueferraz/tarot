@@ -276,6 +276,9 @@ void main() {
         findsWidgets,
         reason: title,
       );
+      if (title == s.elementBlank || title == s.helpSaltShapesTitle) {
+        expect(find.text(s.elementCornerAbsorption), findsOneWidget);
+      }
       if (page == 0) {
         await tester.drag(find.byType(PageView), const Offset(-350, 0));
       } else if (page < titles.length - 1) {

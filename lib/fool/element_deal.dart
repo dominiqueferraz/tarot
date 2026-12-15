@@ -331,6 +331,31 @@ class ElementDeal {
     );
   }
 
+  ElementTile? _nearestPip(int cell) {
+    final column = size.columnOf(cell);
+    final row = size.rowOf(cell);
+    final limit = math.max(size.columns, size.rows);
+    for (var radius = 1; radius < limit; radius++) {
+      var x = column;
+      var y = row - radius;
+      for (final (direction, steps) in [
+        (BoardDirection.east, radius),
+        (BoardDirection.south, 2 * radius),
+        (BoardDirection.west, 2 * radius),
+        (BoardDirection.north, 2 * radius),
+        (BoardDirection.east, radius),
+      ]) {
+        for (var step = 0; step < steps; step++) {
+          final index = size.cellAt(x, y);
+          if (index != null && board[index].pip) return board[index];
+          x += direction.dx;
+          y += direction.dy;
+        }
+      }
+    }
+    return null;
+  }
+
   ElementStroke _shape(ElementOutline o, List<int> path) {
     final first = o.path.first;
     final corner = board[first] == ElementTile.wild
@@ -362,9 +387,10 @@ class ElementDeal {
       cells,
       cards,
       shapeAbsorption: {
-        if (corner.pip)
-          for (final i in o.area)
-            if (board[i] == ElementTile.blank) i: corner.filledCard(2),
+        for (final i in o.area)
+          if (board[i] == ElementTile.blank)
+            if ((corner.pip ? corner : _nearestPip(i)) case final suit?)
+              i: suit.filledCard(2),
       },
     );
   }

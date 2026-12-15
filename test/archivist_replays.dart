@@ -161,19 +161,18 @@ const archivistReplays = <String, Map<String, String>>{
     'loss':
         'B2 C2 D2;C1 B1;D1 C1;C1 D1;C1 D1;D1 C1;E4 D4;D1;D5 C5 C4;B3;E2 D2;A5 A4;'
         'D3 C3 B3;A6 A5 A4 B4;B4;F2;D2 E2;G1 F1;C3 C2 C1 D1;E1 E2 E3;A4 A5 A6;'
-        'D1 E1 E7 D7 D1;E2 E1;B1 E1 E2 B2 B1;D1 C1 C2;E2;C1 E1 E4 C4 C1;E4 E5 E6;'
-        'C3 D3 D5 C5 C3',
+        'D1 E1 E7 D7 D1;E2 E1;B1 E1 E2 B2 B1;D1 C1 C2;E2;C1 E1 E4 C4 C1;F2',
     'lastMove':
         'B2 C2 D2;B1 C1 D1;D1 C1;C1 D1;C1 D1;B3;B1 A1;D5 C5 C4;B2 B3 C3;D5 D6;A4 A5;'
         'A3 A4 A5;D1 E1 E3 D3 D1;D1 C1;A3 A4;E3 E2;A3 A4;D5 D6;C2 D2 E2;F5;D1 E1 E2;'
-        'A5 A6;E4 E5;E1 E2 E3;E3 E2 F2;F5;F1 E1 E2;E1 F1 F2 E2;C6',
+        'A5 A6;E4 E5;E1 E2 E3;E3 E2 F2;F5;F1 E1 E2;C6',
     'withoutDiamond': 'B2 C2 D2;B3;A1 B1 B2 C2;B1 C1 D1;D1 C1 B1;A1 B1',
     'goalOrder': 'D2 C2;D1 C1 B1;D1 C1;D1 C1;C1 D1;D1 C1;C1 D1;B3',
     'reverseGoalOrder': 'B2 C2 D2;B3;A1 B1 B2 C2;B1 C1 D1;D1 C1 B1;A1 B1',
     'spillRecovery':
         'B2 C2 D2;B1 C1 D1;D1 C1;C1 D1;C1 D1;B3;B1 A1;D5 C5 C4;B2 B3 C3;D5 D6;A4 A5;'
         'A3 A4 A5;D1 E1 E3 D3 D1;D1 C1;A3 A4;E3 E2;A3 A4;D5 D6;C2 D2 E2;F5;D1 E1 E2;'
-        'A5 A6;E4 E5;E1 E2 E3;E3 E2 F2;F5;F1 E1 E2;E1 F1 F2 E2;C6',
+        'A5 A6;E4 E5;E1 E2 E3;E3 E2 F2;F5;F1 E1 E2;C6',
   },
   '058': {
     'clear':

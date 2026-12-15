@@ -277,6 +277,10 @@ void showElementHelp(
                   Text(s.elementRectangleAbsorption),
                 ],
               ],
+              if ((topic == HelpMechanic.elementBlank ||
+                      topic == HelpMechanic.elementSaltShapes) &&
+                  revealed.contains(HelpMechanic.elementSaltShapes))
+                Text(s.elementCornerAbsorption),
               if (topic == HelpMechanic.elementCascade &&
                   revealed.contains(HelpMechanic.elementMercury))
                 Text(s.elementReactionPreview),

@@ -445,7 +445,7 @@
         ".CaSaSWC",
         "WWaWWOaa",
         "OaSCWSCS",
-        "Oaa.WaaW",
+        "Oaa._aaW",
         "WOWWaaSa",
         "W.CSCSaC"
       ],
@@ -1625,10 +1625,10 @@
       "board": [
         "WSOCWSC",
         "WaauWS.",
-        "SWWuWC.",
+        "SWWuSC.",
         "WS_OOSm",
         "SWSCa.m",
-        "OOSO.S."
+        "OOSO.W."
       ],
       "openingValues": {
         "F2": 3,
@@ -1815,7 +1815,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 29,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 4
@@ -2772,7 +2772,7 @@
       "copperEvery": 15,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 25,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -4443,8 +4443,8 @@
         ".SWCCO.",
         "CCaCuCa",
         "atOVOWt",
-        "_CaSutC",
-        "utSWCOS",
+        "_CaSutS",
+        "utSWCOC",
         "a_OCSWO"
       ],
       "openingValues": {

@@ -207,6 +207,7 @@ void main() {
   }
 
   for (final (name, path, edge) in [
+    ('square', 'B2 F2 F6 B6 B2', 'C2'),
     ('rectangle', 'B2 F2 F4 B4 B2', 'C2'),
     ('diamond', 'D1 F3 D5 B3 D1', 'C2'),
   ]) {
@@ -224,11 +225,13 @@ void main() {
             d.board[cell] = ElementTile.blank;
           }
           d.board[cracked] = ElementTile.cracked;
+          d.board[at('C1')] = ElementTile.sword;
+          d.board[at('D2')] = ElementTile.coin;
           final action = d.inspect(corners)!;
           final wave = action.resolutions.single;
           expect(wave.absorbed, {
-            if (suit.pip) inside: ElementTile.cup2,
-            if (suit.pip) at(edge): ElementTile.cup2,
+            inside: suit.pip ? ElementTile.cup2 : ElementTile.coin2,
+            at(edge): suit.pip ? ElementTile.cup2 : ElementTile.sword2,
           });
           expect(
             wave.disappearing.intersection({
@@ -246,18 +249,84 @@ void main() {
             hasLength(1),
           );
           expect(
-            d.board.indexed.where(
-              (entry) =>
-                  entry.$2 == ElementTile.cup2 &&
-                  (d.fallRows[entry.$1] ?? 0) <= d.size.rowOf(entry.$1),
-            ),
-            hasLength(suit.pip ? 2 : 0),
+            d.board.indexed
+                .where(
+                  (entry) =>
+                      entry.$2.numbered &&
+                      (d.fallRows[entry.$1] ?? 0) <= d.size.rowOf(entry.$1),
+                )
+                .map((entry) => entry.$2),
+            unorderedEquals(wave.absorbed.values),
           );
           expect(d.board[outside], ElementTile.blank);
         },
       );
     }
   }
+
+  test('element fills scan each square ring clockwise from north', () {
+    final d = ElementDeal(puzzle);
+    final path = 'B2 F2 F4 B4 B2'.split(' ').map(at).toList();
+    final center = at('D3');
+    for (var i = 0; i < d.board.length; i++) {
+      if (d.board[i].pip) d.board[i] = ElementTile.sulfur;
+    }
+    d.board[center] = ElementTile.blank;
+    d.board[at('C3')] = ElementTile.press;
+    d.board[at('D2')] = ElementTile.frozenCoin;
+    d.board[at('E2')] = ElementTile.sword3;
+    d.board[at('E3')] = ElementTile.wild;
+    Map<int, ElementTile> fills() =>
+        d.inspect(path)!.resolutions.first.absorbed;
+    expect(fills(), isEmpty);
+    d.board[at('C1')] = ElementTile.wand;
+    expect(fills(), {center: ElementTile.wand2});
+    d.board[at('F3')] = ElementTile.cup;
+    expect(fills(), {center: ElementTile.cup2});
+    d.board[at('D1')] = ElementTile.coin;
+    expect(fills(), {center: ElementTile.coin2});
+    d.board[at('C2')] = ElementTile.sword;
+    expect(fills(), {center: ElementTile.sword2});
+    d.board[at('E4')] = ElementTile.wand;
+    expect(fills(), {center: ElementTile.wand2});
+  });
+
+  test('a top-edge blank skips off-board cells and never wraps rows', () {
+    final d = ElementDeal(puzzle);
+    final path = 'A1 D1 D3 A3 A1'.split(' ').map(at).toList();
+    for (final cell in path) {
+      d.board[cell] = ElementTile.mercury;
+    }
+    d.board[at('B1')] = ElementTile.blank;
+    d.board[at('C1')] = ElementTile.sword;
+    d.board[at('A2')] = ElementTile.blank;
+    d.board[at('H1')] = ElementTile.coin;
+    d.board[at('B2')] = ElementTile.mercury;
+    d.board[at('B3')] = ElementTile.mercury;
+    expect(d.inspect(path)!.resolutions.single.absorbed, {
+      at('B1'): ElementTile.sword2,
+      at('A2'): ElementTile.sword2,
+    });
+  });
+
+  test('a Two made by an element square fires only after a later hit', () {
+    final d = ElementDeal(puzzle);
+    final path = 'B2 D2 D4 B4 B2'.split(' ').map(at).toList();
+    for (final cell in path) {
+      d.board[cell] = ElementTile.copperOre;
+    }
+    d.board[at('C2')] = ElementTile.cup2;
+    d.board[at('C3')] = ElementTile.blank;
+    final waves = d.inspect(path)!.resolutions;
+    expect(waves.first.absorbed, {at('C3'): ElementTile.wand2});
+    expect(waves[1].refillBefore!.armed, [at('C3')]);
+    expect(waves[1].refillBefore!.board[at('C4')], ElementTile.wand2);
+    expect(waves[1].refillBefore!.progress[ElementTile.two], isNull);
+    expect(waves[1].targets, contains(at('C4')));
+    expect(waves.last.origin, at('C4'));
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.two], 2);
+  });
 
   test(
     'a blank falls as a Two, then another blast sets it off in the same move',

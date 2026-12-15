@@ -210,6 +210,12 @@ void main() {
         expect(find.text(strings.elementSaltHint), findsOneWidget);
       }
       while (deal.lesson != null) {
+        if (capture && id == '016' && deal.moves >= 6) {
+          await captureOpening(
+            'scenic-016-salt-guide-${deal.moves + 1}',
+            gestureFrame: tester,
+          );
+        }
         if (id == '025') {
           BoardUiHarness.verifySulfurGuide(tester, deal);
           if (capture) {

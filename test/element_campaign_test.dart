@@ -929,6 +929,14 @@ void main() {
           ElementMove.rectangle,
         ][turn],
       );
+      if (stroke.isShape) {
+        expect(d.board[at('E3')], ElementTile.wand);
+        expect(d.board[at('E4')], ElementTile.blank);
+        expect(stroke.resolutions.single.absorbed, {
+          at('E4'): ElementTile.wand2,
+        });
+        expect(stroke.firstImpact, contains(at('E4')));
+      }
       final gain = d.gains(stroke);
       final previous = d.progress[ElementTile.salt] ?? 0;
       final before = scoredGoals(d);
@@ -939,6 +947,8 @@ void main() {
         [2, 0, 0, 1, 0, 0, 2][turn],
       );
     }
+    expect(d.board[at('E4')], ElementTile.wand2);
+    expect(d.progress[ElementTile.two], 2);
     final diamond = d.inspect(d.lesson!)!;
     expect(diamond.kind, ElementMove.diamond);
     expect(diamond.cells, {

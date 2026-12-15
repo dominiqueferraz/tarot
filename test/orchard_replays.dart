@@ -220,17 +220,16 @@ const orchardReplays = <String, Map<String, String>>{
         'D1 D2;D2 F2 F4 D4 D2;D1 E1 E2 D2',
     'loss':
         'B3 C3 D3;C2 C1;E6 D6;D5 D4;B3 B4;C6 D6;C5 C6;C4;C1 D1;D1 C1;C1 D1;D1 C1;D1 C1;'
-        'D5 C5 B5 B4;D5 C5;D1 C1;D1 C1;D4 D3;D1;D1 E1 E3 D3 D1;B2 B3;E3 D3;D1 C1;D1 C1;'
-        'D2 D3 C3',
+        'D5 C5 B5 B4;D5 C5;D1 C1;D1 C1;D4 D3;D1;D1 E1 E3 D3 D1;B2 B3;E3 D3;D1 C1;D1 C1',
     'lastMove':
         'C4 C5 D5 E5;D1 C1 C2;D1 C1;C1 D1;D5 D4 E4;C1 D1;D3;C2 B2;B2 B3;B2 B3;B2 B3 B4;'
         'B2;E3 D3;D5 C5 C4;C6 C5;E2 D2;E1 D1 C1;E1 D1 C1;F2 F3;D3 E3;B2 C2;E2 D2 C2 C1;'
-        'C1 D1 E1 E2;E1 D1;D1',
+        'C1 D1 E1 E2;D3',
     'withoutDiamond': 'C4 C5 D5;D1 C1 C2;C2 D2;C1 C2 B2;C2;C3 C2 B2;B2 C2 C3;C3 C4;C1 C2;C2 C1',
     'goalOrder':
         'C4 C5 D5 E5;D1 C1 C2;D1 C1;D1 C1;D1;C1 D1;D1 C1;C1 D1;C1 D1;E2 E1;'
         'D2 F2 F3 D3 D2;E3 E2 F2;D4 D5 E5 E4;D1 E1;E2 D2;B3 A3;C5 C4;F2 E2;C5 B5;C6 C5;'
-        'D6 D5 D4;D3 D2 C2 C3;D3 D2;C2 D2 D4 C4 C2;F2 E2 E3',
+        'D6 D5 D4;D3 D2 C2 C3;D3 D2;E3 E2',
     'reverseGoalOrder':
         'E5 D5 C5 C4;C2 B2;B2 D2 D5 B5 B2;C1 C2;D3 C3 C2;C3 C2 B2;C1 C2 B2;D3 E3 E4;'
         'D3 D2;D3;C2 C3 B3 B4;C3 C2 C1 D1;E5;E1 D1',

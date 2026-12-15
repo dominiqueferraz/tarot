@@ -18,6 +18,24 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
+### Element shapes and ordinary blanks
+
+The [shape fill](../mechanics.md#playable-fool-prologue) revision keeps every quota, guide stroke and refill seed. The Salt lesson on 016 now includes an edge blank. Four Normal levels initially cleared slightly above 85% across the two average-player cohorts. Swapping two opening pips on 052 and 131 or trimming one move on 057 and 085 kept the reference clears and brought all four back into range.
+
+| Level | Change | Average wins with the new rule before adjustment | Average wins after adjustment | Learner wins after adjustment |
+|---|---|---:|---:|---:|
+| 016 | Blank at E4 | 410 | 412 | 288 |
+| 052 | Exchange E3 and F6 | 438 | 431 | 333 |
+| 057 | One fewer move | 438 | 432 | 337 |
+| 085 | One fewer move | 437 | 419 | 308 |
+| 131 | Exchange G5 and G6 | 436 | 432 | 354 |
+
+Each count is out of 512 simulated attempts. All 140 boards met their applicable target across both cohorts combined. The 114 Normal boards from 012 averaged 81.6% wins, the seven Hard boards 52.5% and the eight Extra Hard boards 26.8%. On 131 exchanging G5 and G6 preserved more learner wins than exchanging D7 and F4, which gave 321 learner wins and 434 average-player wins. Human first attempts remain unmeasured.
+
+All 1,237 saved routes reached their recorded outcomes. The [move-order checks](../../test/element_move_orders_test.dart) verified alternate winning moves, independent scoring strokes in both orders and opposite goal orders where applicable. On 016 the Salt trace at F5–G5–H5–H4 followed by tapping the new Two at E4 led to a 17-move clear. Playing the Two first led to a 14-move clear.
+
+The English Scenic [touch replay](../../test/element_touch_replay.dart) checked the preview, gestures, progress, result and return to the path on 001–140 at 393 × 852 Android widget dimensions. On a background iPhone simulator running iOS 27.0, the same checks passed for 016, 024, 052, 057, 085, 123 and 131 across several runs. After the final G5–G6 swap on 131, the iPhone replay repeated 123 and 131, and the widget replay repeated 085 and 131. Physical devices and the Android runtime were not tested.
+
 ### Divided attention and smaller goals
 
 The calibration covers all 140 boards. Targets changed on 130. The 73 boards with Salt and four or five goals now ask for seven to ten grains apiece. Every counter on those boards is at most ten. On 010 the four suit goals also fell to nine or ten each. Two pips trade places on 010 and on 139. The refill seeds changed on 018, 024 and 067. Compulsory guides and difficulty tiers stayed fixed. The optional reserve example on 041 leaves the wall available for the placement lesson. [Refill rules](../mechanics.md#playable-fool-prologue)

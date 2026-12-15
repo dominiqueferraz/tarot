@@ -25,7 +25,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 013 · The Upper Basin | Reprise | Cups and Swords | Use the sweep on one bank to prepare a square on the other. |
 | 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
 | 015 · The Bank Path | Rest | Cups and Coins | Choose between two generous opening shapes, then finish the second suit after refill. |
-| 016 · The Drawbridge | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. Trace the Salt diamond from G4 to G6 to hit the remaining grains on both banks. |
+| 016 · The Drawbridge | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands before the pip clears. Trace the Salt diamond from G4 to G6 to hit the remaining grains on both banks. |
 | 017 · The Broken Road | Practice | Salt, Twos | Start with two pairs of Salt on opposite banks. Make Twos from blanks with traces or shapes, then use their blasts or a broad outline on the bank with the next grains. |
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
@@ -61,7 +61,7 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 013 | 10★★★ | 13★★ | 13★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 1 Sword | 13★★ | 16★★ / 10★★★ |
 | 014 | 9★★★ | 10★★★ | 11★★★ | A2 C2 C5 A5 A2 → B3 B2 A2 A3 | 24★† | 1 Sword | 9★★★ | 20★ / 10★★★ |
 | 015 | 9★★★ | 11★★★ | 12★★★ | A1 D1 D2 A2 A1 → C1 F1 F4 C4 C1 | 24★† | 1 Coin | 9★★★ | 15★★ / 11★★★ |
-| 016 | 12★★★ | 12★★★ | 14★★★ | E3 E2 E1 F1 → E4 H4 H5 E5 E4 | 24★★† | 1 Salt | 12★★★ | 14★★★ / 12★★★ |
+| 016 | 12★★★ | 13★★★ | 14★★★ | H4 H5 G5 F5 → E4 | 24★★† | 1 Salt | 12★★★ | 18★★★ / 12★★★ |
 | 017 | 5★★★ | 8★★★ | 7★★★ | C3 B3 B4 → B3 E3 E5 B5 B3 | 24★† | 1 Salt | — | 5★★★ / 7★★★ |
 | 018 | 4★★★ | 5★★★ | 6★★★ | A3 D3 D4 A4 A3 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 7★★★ / 6★★★ |
 | 019 | 4★★★ | 6★★★ | 10★★★ | A2 E2 E5 A5 A2 → A1 D1 D4 A4 A1 | 24★† | 1 Salt | 4★★★ | 5★★★ / 10★★★ |

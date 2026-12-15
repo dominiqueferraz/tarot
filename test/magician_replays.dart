@@ -74,8 +74,8 @@ const magicianReplays = <String, Map<String, String>>{
         'C2 D2 D1;E5 E6;E7 E6 E5;E1 E2;D5 D4 C4',
     'lastMove':
         'E5 D5;D1;D2 G2 G5 D5 D2;B4 C4;D2 G2 G5 D5 D2;A4 G4 G6 A6 A4;B3 F3 F4 B4 B3;'
-        'E3 E4 E5;E1 D1 D2 D3 C3;C3;A1 D1 D3 A3 A1;B3;F2 F3;D5 D4;D6;D6 D7 C7;A2 A1;'
-        'E4 E3 E2 E1;A2 F2 F3 A3 A2;E2 E1 D1 C1;A1 A2 B2;D4 G4 G7 D7 D4;E5 E4;C4',
+        'E3 E4 E5;C3;A1 D1 D2 A2 A1;B1 F1 F7 B7 B1;D3 D4;D5 D4 D3;D5 D4 D3;E5 E6 F6;'
+        'F1 F2;E7 E6;D1 E1 F1;E4;B7 B6;E2 D2 D3;F1;E4 E5;B7 C7',
     'withoutDiamond':
         'C2 D2;A1 D1 D3 A3 A1;B1 C1;C4;A1 D1 D3 A3 A1;B2 A2;A2 D2 D4 A4 A2;'
         'A1 D1 D4 A4 A1',
@@ -92,7 +92,8 @@ const magicianReplays = <String, Map<String, String>>{
   },
   '028': {
     'clear': 'B1 G1 G6 B6 B1;C2 C3;C1 G1 G7 C7 C1;B1 C1 C6 B6 B1;B2;B4 B5 B6',
-    'alternate': 'B2 G2 G6 B6 B2;F7;A2 F2 F6 A6 A2;B1 C1 C6 B6 B1;B1 C1 C6 B6 B1;D1 H1 H2 D2 D1',
+    'alternate':
+        'B2 G2 G6 B6 B2;F7;A2 F2 F6 A6 A2;B1 C1 C6 B6 B1;B1 C1 C6 B6 B1;A3',
     'recovery':
         'B2 G2 G6 B6 B2;D1 H1 H2 D2 D1;B1 C1 C2;B1 C1;C2 H2 H6 C6 C2;C4 C5;'
         'C1 H1 H7 C7 C1',
@@ -114,7 +115,8 @@ const magicianReplays = <String, Map<String, String>>{
     'reverseGoalOrder':
         'B2 G2 G6 B6 B2;D1 H1 H2 D2 D1;B1 C1 C2;B1 C1;C2 H2 H6 C6 C2;C4 C5;'
         'C1 H1 H7 C7 C1',
-    'reprise': 'B2 G2 G6 B6 B2;F7;A2 F2 F6 A6 A2;B1 C1 C6 B6 B1;B1 C1 C6 B6 B1;D1 H1 H2 D2 D1',
+    'reprise':
+        'B2 G2 G6 B6 B2;F7;A2 F2 F6 A6 A2;B1 C1 C6 B6 B1;B1 C1 C6 B6 B1;A3',
   },
   '029': {
     'clear':
@@ -192,8 +194,8 @@ const magicianReplays = <String, Map<String, String>>{
     'alternate':
         'A5 F5 F7 A7 A5;D1 G1 G5 D5 D1;E7;A2 E2 E7 A7 A2;A2 D2 D5 A5 A2',
     'recovery':
-        'F1 G1 G5 F5 F1;D1 F3 D5 B3 D1;B2 G2 G5 B5 B2;C4 E4 E7 C7 C4;E2 E3 E4 E5;'
-        'E1 G1 G5 E5 E1;A2 F2 F7 A7 A2',
+        'F1 G1 G5 F5 F1;D1 F3 D5 B3 D1;B2 G2 G5 B5 B2;C4 E4 E7 C7 C4;E2 E3 E4 E5;A2 B2;'
+        'B2 D2 D7 B7 B2',
     'loss':
         'A7 A6 A5;E6 E7;A2 B2 B7 A7 A2;F7 E7;E5 D5;F5 E5;D1 G4 D7 A4 D1;G3 G4;E6;F2 F1;'
         'F2 G2;A2 A3;A3 A4;B2 B3;A2;E4 E3 E2 E1;C5 C6 D6;D5 C5 C4;A7;F3 E3;D3 E3;'
