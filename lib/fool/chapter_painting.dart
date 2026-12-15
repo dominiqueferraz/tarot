@@ -1,5 +1,3 @@
-import 'dart:ui' as ui;
-
 import 'package:flutter/widgets.dart';
 
 import 'puzzle_definition.dart';
@@ -120,101 +118,6 @@ enum ChapterPainting implements ChapterPalette {
       space.size,
     );
     return Alignment.center.inscribe(fit.destination, space);
-  }
-
-  static void paint(Canvas canvas, ui.Image image, Rect rect, double width) {
-    final bleed = (rect.height * .34).clamp(36.0, 110.0);
-    final panorama = Rect.fromLTRB(
-      0,
-      rect.top - bleed,
-      width,
-      rect.bottom + bleed,
-    );
-    final transform = Matrix4.identity()
-      ..translateByDouble(rect.left, rect.top, 0, 1)
-      ..scaleByDouble(
-        rect.width / image.width,
-        rect.height / image.height,
-        1,
-        1,
-      );
-    final shader = ui.ImageShader(
-      image,
-      TileMode.clamp,
-      TileMode.clamp,
-      transform.storage,
-      filterQuality: FilterQuality.medium,
-    );
-    void mask(Rect area, double length) {
-      const white = Color(0xFFFFFFFF);
-      const clear = Color(0x00FFFFFF);
-      final d = length / area.height;
-      canvas.drawRect(
-        area,
-        Paint()
-          ..blendMode = BlendMode.dstIn
-          ..shader = ui.Gradient.linear(
-            area.topCenter,
-            area.bottomCenter,
-            const [
-              clear,
-              Color(0x23FFFFFF),
-              Color(0xD8FFFFFF),
-              white,
-              white,
-              Color(0xD8FFFFFF),
-              Color(0x23FFFFFF),
-              clear,
-            ],
-            [0, d * .25, d * .75, d, 1 - d, 1 - d * .75, 1 - d * .25, 1],
-          ),
-      );
-    }
-
-    canvas.save();
-    canvas.clipRect(panorama);
-    canvas.saveLayer(panorama, Paint());
-    final sigma = bleed * .14;
-    canvas.drawRect(
-      panorama,
-      Paint()
-        ..shader = shader
-        ..imageFilter = ui.ImageFilter.blur(
-          sigmaX: sigma,
-          sigmaY: sigma,
-          tileMode: TileMode.clamp,
-        ),
-    );
-    final sharp = rect.left <= 3
-        ? Rect.fromLTRB(0, rect.top, width, rect.bottom)
-        : rect;
-    canvas.saveLayer(sharp, Paint());
-    canvas.drawRect(sharp, Paint()..shader = shader);
-    mask(sharp, rect.height * .09);
-    if (rect.left > 3) {
-      final d = (rect.left / rect.width).clamp(.01, .06);
-      canvas.drawRect(
-        rect,
-        Paint()
-          ..blendMode = BlendMode.dstIn
-          ..shader = ui.Gradient.linear(
-            rect.centerLeft,
-            rect.centerRight,
-            const [
-              Color(0x00FFFFFF),
-              Color(0xFFFFFFFF),
-              Color(0xFFFFFFFF),
-              Color(0x00FFFFFF),
-            ],
-            [0, d, 1 - d, 1],
-          ),
-      );
-    }
-    canvas.restore();
-    mask(panorama, bleed + rect.height * .055);
-    canvas.restore();
-    canvas.restore();
-    shader.dispose();
   }
 }
 

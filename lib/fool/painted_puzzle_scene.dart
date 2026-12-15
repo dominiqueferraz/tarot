@@ -7,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import '../artwork.dart';
 import '../visuals.dart' show BoardStyle, PaperSurface, paper;
 import 'chapter_painting.dart';
+import 'chapter_panorama.dart';
 import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
@@ -110,7 +111,9 @@ class GameplayPainting extends StatefulWidget {
 
   static Map<TargetLabel, PaintedTargetFeedback> noFeedback() => const {};
 
-  String get asset => chapter?.asset(level!) ?? assetFor(scene);
+  ChapterPanorama? get panorama =>
+      chapter == null ? null : ChapterPanorama.forLevel(level!);
+  String get asset => panorama?.asset ?? assetFor(scene);
   ChapterPainting? get chapter => ChapterPainting.forLevel(level ?? 0);
 
   static String assetFor(PuzzleScene scene) =>
@@ -231,7 +234,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                       composition,
                       widget.artwork,
                       _stage,
-                      chapter,
+                      widget.panorama,
                     ),
                   ),
                 ),
@@ -435,9 +438,9 @@ class _SceneryPainter extends CustomPainter {
     this.composition,
     this.artwork,
     this.stage,
-    this.chapter,
+    this.panorama,
   );
-  final ChapterPainting? chapter;
+  final ChapterPanorama? panorama;
 
   final ui.Image image;
   final GameplayComposition composition;
@@ -448,12 +451,14 @@ class _SceneryPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final anchor = stage(size);
     if (size.isEmpty || anchor == null || anchor.stage.isEmpty) return;
-    if (chapter != null) {
+    if (panorama case final scene?) {
       final rect = ChapterPainting.frame(
         anchor.header ?? anchor.stage.topLeft & Size.zero,
         anchor.window,
       );
-      if (!rect.isEmpty) ChapterPainting.paint(canvas, image, rect, size.width);
+      if (!rect.isEmpty) {
+        scene.paint(canvas, image, rect, size.width);
+      }
       return;
     }
     final source = Rect.fromLTWH(
@@ -498,7 +503,7 @@ class _SceneryPainter extends CustomPainter {
       return;
     }
     if (painting.left > 0.01) {
-      ChapterPainting.paint(canvas, image, painting, size.width);
+      _paintArchive(canvas, image, painting, size.width);
       composition.paintCharacter(canvas, artwork, painting);
       canvas.restore();
       return;
@@ -527,6 +532,106 @@ class _SceneryPainter extends CustomPainter {
     }
     composition.paintCharacter(canvas, artwork, painting);
     canvas.restore();
+  }
+
+  static void _paintArchive(
+    Canvas canvas,
+    ui.Image image,
+    Rect rect,
+    double width,
+  ) {
+    final bleed = (rect.height * .34).clamp(36.0, 110.0);
+    final panorama = Rect.fromLTRB(
+      0,
+      rect.top - bleed,
+      width,
+      rect.bottom + bleed,
+    );
+    final transform = Matrix4.identity()
+      ..translateByDouble(rect.left, rect.top, 0, 1)
+      ..scaleByDouble(
+        rect.width / image.width,
+        rect.height / image.height,
+        1,
+        1,
+      );
+    final shader = ui.ImageShader(
+      image,
+      TileMode.clamp,
+      TileMode.clamp,
+      transform.storage,
+      filterQuality: FilterQuality.medium,
+    );
+    void mask(Rect area, double length) {
+      const white = Color(0xFFFFFFFF);
+      const clear = Color(0x00FFFFFF);
+      final d = length / area.height;
+      canvas.drawRect(
+        area,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = ui.Gradient.linear(
+            area.topCenter,
+            area.bottomCenter,
+            const [
+              clear,
+              Color(0x23FFFFFF),
+              Color(0xD8FFFFFF),
+              white,
+              white,
+              Color(0xD8FFFFFF),
+              Color(0x23FFFFFF),
+              clear,
+            ],
+            [0, d * .25, d * .75, d, 1 - d, 1 - d * .75, 1 - d * .25, 1],
+          ),
+      );
+    }
+
+    canvas.save();
+    canvas.clipRect(panorama);
+    canvas.saveLayer(panorama, Paint());
+    final sigma = bleed * .14;
+    canvas.drawRect(
+      panorama,
+      Paint()
+        ..shader = shader
+        ..imageFilter = ui.ImageFilter.blur(
+          sigmaX: sigma,
+          sigmaY: sigma,
+          tileMode: TileMode.clamp,
+        ),
+    );
+    final sharp = rect.left <= 3
+        ? Rect.fromLTRB(0, rect.top, width, rect.bottom)
+        : rect;
+    canvas.saveLayer(sharp, Paint());
+    canvas.drawRect(sharp, Paint()..shader = shader);
+    mask(sharp, rect.height * .09);
+    if (rect.left > 3) {
+      final d = (rect.left / rect.width).clamp(.01, .06);
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..blendMode = BlendMode.dstIn
+          ..shader = ui.Gradient.linear(
+            rect.centerLeft,
+            rect.centerRight,
+            const [
+              Color(0x00FFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0xFFFFFFFF),
+              Color(0x00FFFFFF),
+            ],
+            [0, d, 1 - d, 1],
+          ),
+      );
+    }
+    canvas.restore();
+    mask(panorama, bleed + rect.height * .055);
+    canvas.restore();
+    canvas.restore();
+    shader.dispose();
   }
 
   @override
