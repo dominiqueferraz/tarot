@@ -183,6 +183,36 @@ class FoolSprite extends StatelessWidget {
   );
 }
 
+class CampaignStars extends StatelessWidget {
+  const CampaignStars(this.stars, this.chapter, {super.key});
+  final ChapterPainting? chapter;
+
+  final int stars;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: chapter?.mist ?? ricePaper,
+      borderRadius: BorderRadius.circular(13),
+      border: Border.all(color: chapter?.accent ?? mutedInk),
+    ),
+    child: Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 3,
+        children: [
+          for (var index = 0; index < 3; index++)
+            PaintedIcon(
+              index < stars ? TrailArt.star : TrailArt.emptyStar,
+              size: 22,
+            ),
+        ],
+      ),
+    ),
+  );
+}
+
 class ResultStars extends StatelessWidget {
   const ResultStars(this.stars, {this.followedByFragment = false, super.key});
   final bool followedByFragment;

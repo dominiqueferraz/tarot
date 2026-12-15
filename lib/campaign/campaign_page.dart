@@ -119,6 +119,8 @@ class _CampaignPageState extends State<CampaignPage> {
       builder: (context) => PhasePreview(
         puzzle: widget.catalog.puzzles[phase],
         phaseNumber: phase + 1,
+        bestStars:
+            widget.progress.value.stars[widget.catalog.puzzles[phase].id],
         artwork: widget.artwork,
         lives: widget.lives,
         onPlay: () => Navigator.of(context).pop(true),
@@ -747,7 +749,7 @@ class _CampaignPageState extends State<CampaignPage> {
                           if (stars != null)
                             Positioned(
                               bottom: 0,
-                              child: _PathStars(stars, chapter),
+                              child: CampaignStars(stars, chapter),
                             ),
                         ],
                       ),
@@ -798,36 +800,6 @@ class _CampaignPageState extends State<CampaignPage> {
           )
         : pin;
   }
-}
-
-class _PathStars extends StatelessWidget {
-  const _PathStars(this.stars, this.chapter);
-  final ChapterPainting? chapter;
-
-  final int stars;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: chapter?.mist ?? ricePaper,
-      borderRadius: BorderRadius.circular(13),
-      border: Border.all(color: chapter?.accent ?? mutedInk),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 3,
-        children: [
-          for (var index = 0; index < 3; index++)
-            PaintedIcon(
-              index < stars ? TrailArt.star : TrailArt.emptyStar,
-              size: 22,
-            ),
-        ],
-      ),
-    ),
-  );
 }
 
 class _CurrentStopRing extends CustomPainter {

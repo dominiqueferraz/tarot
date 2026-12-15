@@ -502,49 +502,53 @@ void main() {
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   }
 
-  testWidgets('display headings and UI text keep their faces across screens', (
-    tester,
-  ) async {
-    TextStyle styleOf(String text) {
-      final label = find.text(text);
-      return DefaultTextStyle.of(tester.element(label)).style
-          .merge(tester.widget<Text>(label).style);
-    }
+  testWidgets(
+    'headings, controls and counters use the same serif across screens',
+    (tester) async {
+      TextStyle styleOf(String text) {
+        final label = find.text(text);
+        return DefaultTextStyle.of(tester.element(label)).style
+            .merge(tester.widget<Text>(label).style);
+      }
 
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        catalog: launchCatalogs['element']!,
-        artwork: artwork,
-        initialLanguage: 'en',
-        initialCardEdition: CardEdition.scenic,
-      ),
-    );
-    await tester.pumpAndSettle();
-    final title = styleOf(english.appTitle);
-    final control = styleOf(english.play);
-    expect(title.fontFamily, 'Baskerville');
-    expect(title.fontWeight, FontWeight.w700);
-    expect(control.fontFamily, isNotNull);
-    expect(control.fontFamily, isNot(title.fontFamily));
-    await tester.tap(find.byTooltip(english.settings));
-    await tester.pumpAndSettle();
-    expect(styleOf(english.settings).fontFamily, title.fontFamily);
-    expect(styleOf(english.slowMode).fontFamily, control.fontFamily);
-    await tester.tap(find.text(english.settingsDisplay));
-    await tester.pumpAndSettle();
-    expect(styleOf(english.language).fontFamily, title.fontFamily);
-    expect(styleOf(english.deckType).fontFamily, title.fontFamily);
-    expect(styleOf(english.cardTheme).fontFamily, control.fontFamily);
-    await tester.tap(find.byTooltip(english.close));
-    await tester.pumpAndSettle();
-    await openPhase(tester, '001');
-    expect(styleOf(english.foolsStepTitle).fontFamily, title.fontFamily);
-    final moves = find.byKey(const Key('board-moves'));
-    final counter = DefaultTextStyle.of(tester.element(moves)).style
-        .merge(tester.widget<Text>(moves).style);
-    expect(counter.fontFamily, control.fontFamily);
-    expect(counter.fontFeatures, contains(const FontFeature.tabularFigures()));
-  }, variant: TargetPlatformVariant.mobile());
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: launchCatalogs['element']!,
+          artwork: artwork,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.scenic,
+        ),
+      );
+      await tester.pumpAndSettle();
+      final title = styleOf(english.appTitle);
+      final control = styleOf(english.play);
+      expect(title.fontFamily, 'Baskerville');
+      expect(title.fontWeight, FontWeight.w700);
+      expect(control.fontFamily, title.fontFamily);
+      await tester.tap(find.byTooltip(english.settings));
+      await tester.pumpAndSettle();
+      expect(styleOf(english.settings).fontFamily, title.fontFamily);
+      expect(styleOf(english.slowMode).fontFamily, control.fontFamily);
+      await tester.tap(find.text(english.settingsDisplay));
+      await tester.pumpAndSettle();
+      expect(styleOf(english.language).fontFamily, title.fontFamily);
+      expect(styleOf(english.deckType).fontFamily, title.fontFamily);
+      expect(styleOf(english.cardTheme).fontFamily, control.fontFamily);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      await openPhase(tester, '001');
+      expect(styleOf(english.foolsStepTitle).fontFamily, title.fontFamily);
+      final moves = find.byKey(const Key('board-moves'));
+      final counter = DefaultTextStyle.of(tester.element(moves)).style
+          .merge(tester.widget<Text>(moves).style);
+      expect(counter.fontFamily, control.fontFamily);
+      expect(
+        counter.fontFeatures,
+        contains(const FontFeature.tabularFigures()),
+      );
+    },
+    variant: TargetPlatformVariant.mobile(),
+  );
 
   testWidgets(
     'chooses Minimal before Home and switches to Scenic in Settings',
@@ -798,8 +802,21 @@ void main() {
         );
         expect(figure.top, greaterThan(title.bottom), reason: reason);
         expect(figure.bottom, lessThan(tray.top), reason: reason);
-        expect(painting.left, window.left, reason: reason);
-        expect(painting.right, closeTo(window.right, .01), reason: reason);
+        expect(
+          painting.center.dx,
+          closeTo(window.center.dx, .01),
+          reason: reason,
+        );
+        expect(
+          painting.width,
+          lessThanOrEqualTo(window.width + .01),
+          reason: reason,
+        );
+        expect(
+          painting.size.aspectRatio,
+          closeTo(image.aspectRatio, .001),
+          reason: reason,
+        );
         final target = switch (puzzle.id) {
           '010' => TargetLabel.marketInlet,
           '023' => TargetLabel.floatingBarrel,
@@ -919,7 +936,7 @@ void main() {
           expect(grid.width, greaterThanOrEqualTo(350), reason: phase);
           width = grid.width;
         }
-        expect(grid.width, lessThanOrEqualTo(width + .01), reason: phase);
+        expect(grid.width, closeTo(width, .01), reason: phase);
         expect(grid.size.aspectRatio, closeTo(puzzle.size.aspectRatio, .0001));
         expect(grid.bottom, lessThan(viewport.height));
       }
@@ -948,90 +965,104 @@ void main() {
 
       final grid = find.byKey(const Key('fool-grid'));
       final regular = tester.getRect(grid);
-      expect(regular.left, closeTo(7 + BoardStyle.trayInset, .01));
+      expect(regular.left, closeTo(6 + BoardStyle.trayInset, .01));
       expect(regular.right, closeTo(402 - regular.left, .01));
-      expect(regular.size.aspectRatio, closeTo(.8, .0001));
+      expect(regular.size.aspectRatio, closeTo(1, .0001));
 
       final moves = find.byKey(const Key('board-moves'));
-      expect(tester.widget<Text>(moves).data, '29');
-      expect(find.bySemanticsLabel(english.movesRemaining(29)), findsOneWidget);
+      expect(tester.widget<Text>(moves).data, '27');
+      expect(find.bySemanticsLabel(english.movesRemaining(27)), findsOneWidget);
 
-      tester.view.physicalSize = const Size(402, 690);
+      tester.view.physicalSize = const Size(402, 630);
       await tester.pumpAndSettle();
       final short = tester.getRect(grid);
       expect(short.width, lessThan(regular.width));
       expect(short.size.aspectRatio, closeTo(regular.size.aspectRatio, .0001));
-      expect(short.bottom, lessThan(690 - 34));
+      expect(short.bottom, lessThan(630 - 34));
     },
   );
 
-  testWidgets('only the gauge face changes on a Market Day replay', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    const surface = Key('market-replay');
-    const density = 2.0;
-    Future<({ByteData rgba, int width, int height})> board(
-      String unlocked,
-    ) async {
-      await tester.pumpWidget(
-        RepaintBoundary(
-          key: surface,
-          child: TarotSquaredApp(
-            key: ValueKey(unlocked),
-            catalog: launchCatalogs['element']!,
-            artwork: artwork,
-            initialLanguage: 'en',
-            initialCardEdition: CardEdition.scenic,
-            unlockedPuzzle: unlocked,
+  testWidgets(
+    'Market Day goals make room for the gauge without moving the grid or moves',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      const surface = Key('market-replay');
+      const density = 2.0;
+      Future<({ByteData rgba, int width, int height})> board(
+        String unlocked,
+      ) async {
+        await tester.pumpWidget(
+          RepaintBoundary(
+            key: surface,
+            child: TarotSquaredApp(
+              key: ValueKey(unlocked),
+              catalog: launchCatalogs['element']!,
+              artwork: artwork,
+              initialLanguage: 'en',
+              initialCardEdition: CardEdition.scenic,
+              unlockedPuzzle: unlocked,
+            ),
           ),
-        ),
-      );
-      await openPhase(tester, '010');
-      final scene = find.byType(GameplayPainting);
-      await tester.runAsync(
-        () => precacheImage(
-          AssetImage(tester.widget<GameplayPainting>(scene).asset),
-          tester.element(scene),
-        ),
-      );
-      await tester.pumpAndSettle();
-      return capture(tester, find.byKey(surface), density: density);
-    }
-
-    final first = await board('010');
-    expect(find.byKey(const Key('reserve-gauge')), findsNothing);
-    final tray = find.byKey(const Key('puzzle-board-tray'));
-    final bounds = tester.getRect(tray);
-    final gridTop = tester
-        .getTopLeft(find.byKey(const Key('element-board')))
-        .dy;
-    final replay = await board('042');
-    expect(tester.getRect(tray), bounds);
-    final gauge = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
-    var changed = 0;
-    for (var y = (bounds.top * density).ceil(); y < gridTop * density; y++) {
-      for (
-        var x = (bounds.left * density).ceil();
-        x < bounds.right * density;
-        x++
-      ) {
-        final offset = (y * first.width + x) * 4;
-        if (first.rgba.getUint32(offset) == replay.rgba.getUint32(offset)) {
-          continue;
-        }
-        changed++;
-        expect(
-          gauge.inflate(.5).contains(Offset(x / density, y / density)),
-          isTrue,
-          reason: 'Board detail changed at ($x, $y)',
         );
+        await openPhase(tester, '010');
+        final scene = find.byType(GameplayPainting);
+        await tester.runAsync(
+          () => precacheImage(
+            AssetImage(tester.widget<GameplayPainting>(scene).asset),
+            tester.element(scene),
+          ),
+        );
+        await tester.pumpAndSettle();
+        return capture(tester, find.byKey(surface), density: density);
       }
-    }
-    expect(changed, greaterThan(0));
-  });
+
+      final first = await board('010');
+      expect(find.byKey(const Key('reserve-gauge')), findsNothing);
+      final tray = find.byKey(const Key('puzzle-board-tray'));
+      final bounds = tester.getRect(tray);
+      final gridTop = tester
+          .getTopLeft(find.byKey(const Key('element-board')))
+          .dy;
+      final goals = find.byKey(const Key('board-goals'));
+      final moves = find.byKey(const Key('board-moves-background'));
+      final firstGoals = tester.getRect(goals);
+      final firstMoves = tester.getRect(moves);
+      final replay = await board('042');
+      expect(tester.getRect(moves), firstMoves);
+      expect(tester.getRect(goals).width, closeTo(firstGoals.width - 46, .01));
+      expect(
+        tester.getTopLeft(find.byKey(const Key('element-board'))).dy,
+        gridTop,
+      );
+      expect(tester.getRect(tray), bounds);
+      final gauge = tester.getRect(find.byKey(const Key('reserve-gauge-face')));
+      var changed = 0;
+      for (var y = (bounds.top * density).ceil(); y < gridTop * density; y++) {
+        for (
+          var x = (bounds.left * density).ceil();
+          x < bounds.right * density;
+          x++
+        ) {
+          final offset = (y * first.width + x) * 4;
+          if (first.rgba.getUint32(offset) == replay.rgba.getUint32(offset)) {
+            continue;
+          }
+          changed++;
+          expect(
+            firstGoals
+                .expandToInclude(gauge)
+                .inflate(.5)
+                .contains(Offset(x / density, y / density)),
+            isTrue,
+            reason: 'Board detail changed at ($x, $y)',
+          );
+        }
+      }
+      expect(changed, greaterThan(0));
+    },
+  );
 
   testWidgets('portrait terrain surrounds the board in both editions', (
     tester,
@@ -1609,11 +1640,11 @@ void main() {
     );
     expect(
       tester.getTopRight(previewPin).dx,
-      lessThan(tester.getCenter(title).dx),
+      lessThan(tester.getTopLeft(title).dx),
     );
     expect(
-      tester.getBottomLeft(previewPin).dy,
-      lessThan(tester.getTopLeft(title).dy),
+      tester.getCenter(previewPin).dy,
+      closeTo(tester.getCenter(title).dy, .01),
     );
     expect(find.text(english.close), findsNothing);
     expect(
@@ -1913,7 +1944,9 @@ void main() {
     expect(semantics.hasAction(SemanticsAction.tap), isFalse);
   });
 
-  testWidgets('the path shows recorded star ratings', (tester) async {
+  testWidgets('the path and launch dialog show recorded star ratings', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -1961,6 +1994,28 @@ void main() {
           tester.getCenter(filled.first).dy,
           greaterThan(tester.getCenter(pin).dy),
         );
+      }
+      if (id == '002' || id == '005') {
+        await tester.tap(marker);
+        await tester.pumpAndSettle();
+        final preview = find.byType(PhasePreview);
+        expect(
+          tester.widget<PhasePreview>(preview).bestStars,
+          rating == 0 ? null : rating,
+        );
+        expect(
+          find.descendant(of: preview, matching: paintedIcon(TrailArt.star)),
+          findsNWidgets(rating),
+        );
+        expect(
+          find.descendant(
+            of: preview,
+            matching: paintedIcon(TrailArt.emptyStar),
+          ),
+          findsNWidgets(rating == 0 ? 0 : 3 - rating),
+        );
+        await tester.tap(find.byTooltip(portuguese.close));
+        await tester.pumpAndSettle();
       }
     }
   });

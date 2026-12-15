@@ -103,6 +103,15 @@ void main() {
         for (final viewport in [_phone, _compact, _largeText, _tablet]) {
           _resize(tester, viewport);
           await tester.pumpAndSettle();
+          if (viewport != _tablet) {
+            final grid = tester.getRect(find.byKey(const Key('element-board')));
+            expect(grid.left, closeTo(16, .01), reason: puzzle.id);
+            expect(
+              grid.right,
+              closeTo(viewport.size.width - 16, .01),
+              reason: puzzle.id,
+            );
+          }
           BoardUiHarness.verifyElements(
             tester,
             deal,

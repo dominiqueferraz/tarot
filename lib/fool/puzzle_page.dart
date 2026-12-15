@@ -797,8 +797,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         size: BoardStyle.goalIconSize,
         maxWidth: width,
       ),
-      control: _turn == null && _deal.linkAvailable
-          ? _powerDeck(strings)
+      control: _deal.linkAvailable
+          ? IgnorePointer(ignoring: _turn != null, child: _powerDeck(strings))
           : null,
       board: (width, showResult) =>
           _boardSurface(strings, width, showResult: showResult),

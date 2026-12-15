@@ -279,7 +279,7 @@ Open 001–003 with Aces and use Aces for their guided arrivals, so their lesson
 
 Water is on boards from 002. A water cell blocks traces and outlines. A shape can enclose it, and cards fall past it. It is the only obstacle before the Magician. [Board silhouette](product-requirements.md#board-obstacles)
 
-**Stone obstacles in the element campaign.** Masonry covers each blocked cell to all four edges and corners. The level sets the number of pale mortar studs on each section. Each pip of damage splits one stud, leaving a dark crack in its place. The intact studs show how many more pips it takes to bring down the wall. A numbered card deals its rank in damage. A Sulfur trace that hits the wall deals one point per straight segment. When the last stud splits, the masonry breaks apart and disappears. Pieces fall into the opened cell during the usual refill. The wall objective shows the number of walls still to crumble and drops by one for each broken wall.
+**Stone obstacles in the element campaign.** A standing wall blocks its entire cell. The level sets the number of pale mortar studs on each section. Each pip of damage splits one stud, leaving a dark crack in its place. The intact studs show how many more pips it takes to bring down the wall. A numbered card deals its rank in damage. A Sulfur trace that hits the wall deals one point per straight segment. When the last stud splits, the masonry breaks apart and disappears. Pieces fall into the opened cell during the usual refill. The wall objective shows the number of walls still to crumble and drops by one for each broken wall.
 
 ## Later board rules
 

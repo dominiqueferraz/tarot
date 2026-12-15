@@ -355,7 +355,7 @@ class _ElementDemo extends StatelessWidget {
                                       ? 1 - phase
                                       : 1,
                                   child: board[i] == ElementTile.stone
-                                      ? CustomPaint(
+                                      ? _wallFace(
                                           painter: _StoneWall.at(
                                             artwork,
                                             board,

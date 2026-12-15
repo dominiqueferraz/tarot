@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -435,10 +434,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ],
       theme: ThemeData(
         useMaterial3: true,
-        fontFamily: Typography.material2021(platform: defaultTargetPlatform)
-            .black
-            .bodyMedium!
-            .fontFamily,
+        fontFamily: appSerif,
+        fontFamilyFallback: serifFallbacks,
         colorScheme: const ColorScheme.light(
           primary: ink,
           onPrimary: paper,

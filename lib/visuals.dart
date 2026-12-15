@@ -6,9 +6,12 @@ import 'design_tokens.dart';
 
 export 'design_tokens.dart';
 
+const appSerif = 'Baskerville';
+const serifFallbacks = ['Noto Serif', 'serif'];
+
 TextStyle displayType(double size) => TextStyle(
-  fontFamily: 'Baskerville',
-  fontFamilyFallback: const ['Noto Serif', 'serif'],
+  fontFamily: appSerif,
+  fontFamilyFallback: serifFallbacks,
   color: ink,
   fontSize: size,
   fontWeight: FontWeight.w700,
@@ -17,6 +20,8 @@ TextStyle displayType(double size) => TextStyle(
 );
 
 const labelType = TextStyle(
+  fontFamily: appSerif,
+  fontFamilyFallback: serifFallbacks,
   color: ink,
   fontSize: 13,
   fontWeight: FontWeight.w600,

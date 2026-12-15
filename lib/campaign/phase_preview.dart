@@ -21,6 +21,7 @@ class PhasePreview extends StatelessWidget {
     required this.artwork,
     required this.lives,
     required this.onPlay,
+    this.bestStars,
     super.key,
   });
 
@@ -29,66 +30,192 @@ class PhasePreview extends StatelessWidget {
   final Artwork artwork;
   final LifePool lives;
   final VoidCallback onPlay;
+  final int? bestStars;
 
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final words = puzzleWords(strings, puzzle.textKey);
-    final dialog = PaperDialog(
-      key: const Key('phase-preview'),
-      title: words.title,
-      singleLineTitle: true,
-      titlePin: StagePin(
-        number: strings.puzzleIndex(phaseNumber),
-        label: strings.puzzleNumber(phaseNumber),
-        diameter: 42,
-        current: true,
-      ),
-      illustratedHeader: (controls) =>
-          _PreviewArt(puzzle: puzzle, artwork: artwork, controls: controls),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        spacing: DialogPanel.sectionSpacing,
-        children: [
-          FittedBox(
-            key: const Key('phase-story-goal'),
-            fit: BoxFit.scaleDown,
-            child: Text(
-              puzzle.elements == null
-                  ? words.objective
-                  : elementObjective(strings, puzzle),
-              maxLines: 1,
-              softWrap: false,
+    final level = ChapterPainting.levelFor(puzzle);
+    final chapter =
+        ChapterPainting.forLevel(level ?? 0) ?? ChapterPainting.fool;
+    final line = BorderSide(
+      color: chapter.accent.withValues(alpha: .48),
+      width: .75,
+    );
+    return ChapterTheme(
+      chapter: chapter,
+      child: PaperDialog(
+        key: const Key('phase-preview'),
+        title: words.title,
+        pinHeader: true,
+        titleContent: Row(
+          key: const Key('phase-heading'),
+          spacing: 6,
+          children: [
+            StagePin(
+              number: strings.puzzleIndex(phaseNumber),
+              label: strings.puzzleNumber(phaseNumber),
+              diameter: 38,
+              current: true,
             ),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  words.title,
+                  maxLines: 1,
+                  softWrap: false,
+                  style: headingType(27, color: chapter.ink),
+                ),
+              ),
+            ),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 10,
+          children: [
+            Stack(
+              alignment: Alignment.bottomCenter,
+              children: [
+                Padding(
+                  padding: EdgeInsets.only(bottom: bestStars == null ? 0 : 13),
+                  child: AspectRatio(
+                    key: const Key('phase-illustration'),
+                    aspectRatio: level == null
+                        ? PaintedPuzzleScene.aspectRatio
+                        : ChapterPainting.aspectRatio,
+                    child: PaintedPuzzleScene(
+                      key: const Key('phase-scene'),
+                      scene: puzzle.scene,
+                      level: level,
+                      artwork: artwork,
+                    ),
+                  ),
+                ),
+                if (bestStars case final stars?)
+                  Semantics(
+                    label: strings.starRating(stars),
+                    excludeSemantics: true,
+                    child: CampaignStars(stars, chapter),
+                  ),
+              ],
+            ),
+            FittedBox(
+              key: const Key('phase-story-goal'),
+              fit: BoxFit.scaleDown,
+              child: Text(
+                puzzle.elements == null
+                    ? words.objective
+                    : elementObjective(strings, puzzle),
+                style: bodyType.copyWith(
+                  fontSize: 18,
+                  fontStyle: FontStyle.italic,
+                  color: chapter.ink,
+                ),
+                maxLines: 1,
+                softWrap: false,
+              ),
+            ),
+            DecoratedBox(
+              key: const Key('phase-objectives'),
+              decoration: BoxDecoration(
+                border: Border(top: line, bottom: line),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 9),
+                child: puzzle.elements == null
+                    ? _PhaseTargets(artwork: artwork, puzzle: puzzle)
+                    : Center(
+                        child: ElementGoals(puzzle, artwork, preview: true),
+                      ),
+              ),
+            ),
+            Row(
+              children: [
+                Expanded(
+                  child: _PreviewReadout(
+                    icon: TrailArt.moves,
+                    label: strings.moveLimit(puzzle.limit),
+                  ),
+                ),
+                SizedBox(
+                  height: 24,
+                  child: VerticalDivider(
+                    width: 12,
+                    thickness: line.width,
+                    color: line.color,
+                  ),
+                ),
+                Expanded(
+                  child: _PreviewReadout(
+                    icon: TrailArt.difficulty,
+                    label: difficultyName(strings, puzzle.difficulty),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+        actions: [
+          ListenableBuilder(
+            listenable: lives,
+            builder: (context, child) {
+              final waiting = lives.remaining == 0;
+              final action = DialogAction(
+                label: waiting ? strings.noLivesLeft : strings.play,
+                onPressed: waiting ? null : onPlay,
+              );
+              final hearts = LivesIndicator(lives: lives);
+              if (lives.secondsUntilNext != null) {
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  mainAxisSize: MainAxisSize.min,
+                  spacing: 8,
+                  children: [hearts, action],
+                );
+              }
+              return Row(
+                spacing: 12,
+                children: [
+                  Expanded(flex: 3, child: hearts),
+                  Expanded(flex: 2, child: action),
+                ],
+              );
+            },
           ),
-          _PhaseStats(
-            moves: strings.moveLimit(puzzle.limit),
-            difficulty: difficultyName(strings, puzzle.difficulty),
-          ),
-          LivesIndicator(lives: lives),
         ],
       ),
-      actions: [
-        ListenableBuilder(
-          listenable: lives,
-          builder: (context, child) {
-            final waiting = lives.remaining == 0;
-            return DialogAction(
-              label: waiting ? strings.noLivesLeft : strings.play,
-              onPressed: waiting ? null : onPlay,
-            );
-          },
-        ),
-      ],
     );
-    final chapter = ChapterPainting.forLevel(
-      ChapterPainting.levelFor(puzzle) ?? 0,
-    );
-    return chapter == null
-        ? dialog
-        : ChapterTheme(chapter: chapter, child: dialog);
   }
+}
+
+class _PreviewReadout extends StatelessWidget {
+  const _PreviewReadout({required this.icon, required this.label});
+
+  final TrailArt icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: 6,
+    children: [
+      PaintedIcon(icon, size: 26),
+      Flexible(
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: boardValueType(17, color: ChapterTheme.of(context).ink),
+          ),
+        ),
+      ),
+    ],
+  );
 }
 
 class _PhaseTargets extends StatelessWidget {
@@ -158,90 +285,4 @@ class _PhaseTargets extends StatelessWidget {
       ],
     );
   }
-}
-
-class _PhaseStats extends StatelessWidget {
-  const _PhaseStats({required this.moves, required this.difficulty});
-
-  final String moves;
-  final String difficulty;
-
-  @override
-  Widget build(BuildContext context) => Row(
-    spacing: 8,
-    children: [
-      Expanded(
-        child: _PreviewReadout(icon: TrailArt.moves, label: moves),
-      ),
-      Expanded(
-        child: _PreviewReadout(icon: TrailArt.difficulty, label: difficulty),
-      ),
-    ],
-  );
-}
-
-class _PreviewReadout extends StatelessWidget {
-  const _PreviewReadout({required this.icon, required this.label});
-
-  final TrailArt icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => StoryReadout(
-    background: Colors.white,
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 6,
-      children: [
-        PaintedIcon(icon, size: 19),
-        Flexible(
-          child: Text(
-            label,
-            textAlign: TextAlign.center,
-            style: boardValueType(16, color: ChapterTheme.of(context).ink),
-          ),
-        ),
-      ],
-    ),
-  );
-}
-
-class _PreviewArt extends StatelessWidget {
-  const _PreviewArt({
-    required this.puzzle,
-    required this.artwork,
-    required this.controls,
-  });
-
-  final PuzzleDefinition puzzle;
-  final Artwork artwork;
-  final Widget controls;
-
-  @override
-  Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.stretch,
-    spacing: 7,
-    children: [
-      controls,
-      AspectRatio(
-        key: const Key('phase-illustration'),
-        aspectRatio: puzzle.elements == null
-            ? PaintedPuzzleScene.aspectRatio
-            : ChapterPainting.aspectRatio,
-        child: PaintedPuzzleScene(
-          key: const Key('phase-scene'),
-          scene: puzzle.scene,
-          level: ChapterPainting.levelFor(puzzle),
-          artwork: artwork,
-        ),
-      ),
-      StoryReadout(
-        key: const Key('phase-objectives'),
-        background: Colors.white,
-        child: puzzle.elements == null
-            ? _PhaseTargets(artwork: artwork, puzzle: puzzle)
-            : ElementGoals(puzzle, artwork, compact: true),
-      ),
-    ],
-  );
 }

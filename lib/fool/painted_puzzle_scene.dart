@@ -11,12 +11,7 @@ import 'puzzle_definition.dart';
 
 part 'gameplay_compositions.dart';
 
-typedef _GameplayStage = ({
-  Rect stage,
-  Rect window,
-  Rect? header,
-  bool fitSubject,
-});
+typedef _GameplayStage = ({Rect stage, Rect window, Rect? header});
 
 typedef PaintedTargetFeedback = ({
   TargetKind kind,
@@ -106,7 +101,6 @@ class GameplayPainting extends StatefulWidget {
     required this.artwork,
     required this.artAnchor,
     required this.headerAnchor,
-    required this.fitSubject,
     required this.trayAnchor,
     this.feedback = noFeedback,
     this.animation,
@@ -127,7 +121,6 @@ class GameplayPainting extends StatefulWidget {
   final Artwork artwork;
   final GlobalKey artAnchor;
   final GlobalKey headerAnchor;
-  final bool fitSubject;
   final GlobalKey trayAnchor;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
   final Listenable? animation;
@@ -196,12 +189,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
     final header = headerBox is RenderBox && headerBox.hasSize
         ? headerBox.localToGlobal(Offset.zero, ancestor: world) & headerBox.size
         : null;
-    return (
-      stage: stage,
-      window: window,
-      header: header,
-      fitSubject: widget.fitSubject,
-    );
+    return (stage: stage, window: window, header: header);
   }
 
   @override
@@ -355,19 +343,16 @@ class GameplayComposition {
     );
   }
 
-  double portraitGapFor(double width, Iterable<TargetLabel> targets) {
+  double get _subjectHeight {
     final center = _subjectCenter;
-    final imageHeight = width / imageAspectRatio;
     var extent = (foolFeet - _subjectTop) / 2;
-    for (final label in targets) {
-      final goal = goals[label];
-      if (goal == null) continue;
+    for (final goal in goals.values) {
       extent = math.max(
         extent,
         math.max(center - goal.top, goal.bottom - center),
       );
     }
-    return 2 * (extent * imageHeight + BoardStyle.spacing);
+    return 2 * extent;
   }
 
   Rect headBoundsIn(Rect painting) {
@@ -418,28 +403,19 @@ class GameplayComposition {
     bottom: painting.top + foolFeet * painting.height,
   );
 
-  Rect place(
-    Size image,
-    Rect stage,
-    Rect window, {
-    Rect? header,
-    bool fitSubject = false,
-  }) {
+  Rect place(Size image, Rect stage, Rect window, {Rect? header}) {
     final top = header?.bottom ?? stage.top;
     final midpoint = (top + window.bottom) / 2;
     final fullHeight = image.height * window.width / image.width;
-    final topOfFigure = isLandscape ? foolHead.top : _subjectTop;
-    final height = fitSubject
-        ? math.min(
-            fullHeight,
-            math.max(1.0, window.bottom - top - 2 * BoardStyle.spacing) /
-                (foolFeet - topOfFigure),
-          )
-        : fullHeight;
-    final width = isLandscape ? height * image.aspectRatio : window.width;
+    final height = math.min(
+      fullHeight,
+      math.max(1.0, window.bottom - top - 2 * BoardStyle.spacing) /
+          _subjectHeight,
+    );
+    final width = height * image.aspectRatio;
     return Rect.fromLTWH(
       window.center.dx - width / 2,
-      midpoint - (topOfFigure + foolFeet) / 2 * height,
+      midpoint - _subjectCenter * height,
       width,
       height,
     );
@@ -491,7 +467,6 @@ class _SceneryPainter extends CustomPainter {
       anchor.stage,
       anchor.window,
       header: anchor.header,
-      fitSubject: anchor.fitSubject,
     );
     final brush = Paint()
       ..isAntiAlias = false
@@ -518,6 +493,12 @@ class _SceneryPainter extends CustomPainter {
           ),
       );
       canvas.restore();
+      composition.paintCharacter(canvas, artwork, painting);
+      canvas.restore();
+      return;
+    }
+    if (painting.left > 0.01) {
+      ChapterPainting.paint(canvas, image, painting, size.width);
       composition.paintCharacter(canvas, artwork, painting);
       canvas.restore();
       return;
@@ -575,7 +556,6 @@ class _GoalLightPainter extends CustomPainter {
       anchor.stage,
       anchor.window,
       header: anchor.header,
-      fitSubject: anchor.fitSubject,
     );
     for (final MapEntry(key: label, value: state) in feedback().entries) {
       final region = composition.goals[label];

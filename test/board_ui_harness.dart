@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart'
-    show MaterialLocalizations, Scaffold;
+    show MaterialLocalizations, Scaffold, VerticalDivider;
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,17 +92,19 @@ final class BoardUiHarness {
     Finder inside(Finder finder) =>
         find.descendant(of: preview, matching: finder);
     final body = inside(find.text(objective));
-    final heading = inside(find.byType(StoryPlaque));
-    _verifyHeadline(tester, heading, label);
+    final heading = inside(find.byKey(const Key('phase-heading')));
     final frame = tester.getRect(heading);
     final pin = tester.getRect(inside(find.byType(StagePin)));
-    final title = tester.getRect(
-      find.descendant(of: heading, matching: find.text(words.title)),
+    final titleText = find.descendant(
+      of: heading,
+      matching: find.text(words.title),
     );
-    expect(pin.left - frame.left, closeTo(20, .01), reason: label);
-    expect(title.center.dx, closeTo(frame.center.dx, .01), reason: label);
-    expect(pin.center.dy, closeTo(frame.top, .01), reason: label);
-    expect(pin.bottom, lessThan(title.top), reason: label);
+    final title = tester.getRect(titleText);
+    expect(tester.widget<Text>(titleText).maxLines, 1, reason: label);
+    expect(pin.left, closeTo(frame.left, .01), reason: label);
+    expect(pin.right, lessThan(title.left), reason: label);
+    expect(title.right, lessThanOrEqualTo(frame.right + .01), reason: label);
+    expect(pin.center.dy, closeTo(title.center.dy, .01), reason: label);
     expect(pin.width, greaterThan(pin.height), reason: label);
     for (final art in [TrailArt.close, TrailArt.moves, TrailArt.difficulty]) {
       expect(
@@ -123,11 +125,11 @@ final class BoardUiHarness {
     final level = ChapterPainting.levelFor(puzzle);
     final chapter = ChapterPainting.forLevel(level ?? 0);
     if (chapter != null) {
-      final plaque = tester.widget<StoryPlaque>(
-        inside(find.byType(StoryPlaque)),
+      expect(
+        tester.widget<Text>(titleText).style!.color,
+        chapter.ink,
+        reason: label,
       );
-      expect(plaque.borderColor, chapter.accent, reason: label);
-      expect(plaque.titleColor, chapter.ink, reason: label);
       expect(
         artBounds.size.aspectRatio,
         closeTo(ChapterPainting.aspectRatio, .001),
@@ -159,35 +161,46 @@ final class BoardUiHarness {
     );
     final objectives = inside(find.byKey(const Key('phase-objectives')));
     final objectiveBounds = tester.getRect(objectives);
-    expect(objectiveBounds.top, greaterThan(artBounds.bottom), reason: label);
     expect(objectiveBounds.width, artBounds.width, reason: label);
-    final moveLimit = inside(
-      find.widgetWithText(StoryReadout, strings.moveLimit(puzzle.limit)),
+    expect(phraseBounds.top, greaterThan(artBounds.bottom), reason: label);
+    expect(
+      objectiveBounds.top,
+      greaterThan(phraseBounds.bottom),
+      reason: label,
     );
-    final difficulty = inside(
-      find.widgetWithText(
-        StoryReadout,
-        difficultyName(strings, puzzle.difficulty),
-      ),
+    final moves = tester.getRect(
+      inside(find.text(strings.moveLimit(puzzle.limit))),
     );
-    for (final field in [objectives, moveLimit, difficulty]) {
-      _verifyWhiteReadout(tester, field, label);
-    }
-    final statsBounds = tester
-        .getRect(moveLimit)
-        .expandToInclude(tester.getRect(difficulty));
+    final difficulty = tester.getRect(
+      inside(find.text(difficultyName(strings, puzzle.difficulty))),
+    );
+    expect(moves.top, greaterThan(objectiveBounds.bottom), reason: label);
+    expect(moves.right, lessThan(difficulty.left), reason: label);
+    expect(moves.center.dy, closeTo(difficulty.center.dy, .01), reason: label);
     final livesArea = tester.getRect(inside(find.byType(LivesIndicator)));
     final scrollArea = tester.getRect(
       inside(find.byType(SingleChildScrollView)),
     );
     final action = tester.getRect(inside(find.byType(DialogAction)));
-    for (final gap in [
-      phraseBounds.top - objectiveBounds.bottom,
-      statsBounds.top - phraseBounds.bottom,
-      livesArea.top - statsBounds.bottom,
-      action.top - scrollArea.bottom,
-    ]) {
-      expect(gap, closeTo(DialogPanel.sectionSpacing, .01), reason: label);
+    expect(action.top, greaterThan(scrollArea.bottom), reason: label);
+    expect(livesArea.top, greaterThan(scrollArea.bottom), reason: label);
+    expect(action.overlaps(livesArea), isFalse, reason: label);
+    expect(livesArea.height, greaterThanOrEqualTo(48), reason: label);
+    expect(action.height, greaterThanOrEqualTo(48), reason: label);
+    expect(
+      inside(find.byType(DialogAction)).hitTestable(),
+      findsOneWidget,
+      reason: label,
+    );
+    final rating = tester.widget<PhasePreview>(preview).bestStars;
+    if (rating == null) {
+      expect(inside(find.byType(CampaignStars)), findsNothing, reason: label);
+    } else {
+      expect(
+        tester.widget<CampaignStars>(inside(find.byType(CampaignStars))).stars,
+        rating,
+        reason: label,
+      );
     }
     final image = find.descendant(of: painting, matching: find.byType(Image));
     expect(
@@ -206,7 +219,10 @@ final class BoardUiHarness {
     expect(
       inside(
         find.byWidgetPredicate(
-          (w) => w is CustomPaint && w.painter is BoardFootprintPainter,
+          (widget) =>
+              widget is CustomPaint &&
+              (widget.painter is BoardFootprintPainter ||
+                  widget.painter is TableauPainter),
         ),
       ),
       findsNothing,
@@ -418,7 +434,6 @@ final class BoardUiHarness {
         stage,
         window,
         header: header,
-        fitSubject: world.fitSubject,
       );
       final figure = composition.foolVerticalBoundsIn(painting);
       expect(
@@ -446,25 +461,17 @@ final class BoardUiHarness {
           reason: '$label Archive sign above tray',
         );
       }
-      if (puzzle.scene.hasLandscapePainting) {
-        expect(
-          painting.width / painting.height,
-          closeTo(1.5, .001),
-          reason: label,
-        );
-        expect(
-          painting.center.dx,
-          closeTo(screen.width / 2, .01),
-          reason: label,
-        );
-        expect(
-          painting.width,
-          lessThanOrEqualTo(screen.width + .01),
-          reason: label,
-        );
-      } else {
-        expect(painting.width, closeTo(screen.width, .01), reason: label);
-      }
+      expect(
+        painting.size.aspectRatio,
+        closeTo(composition.imageAspectRatio, .001),
+        reason: label,
+      );
+      expect(painting.center.dx, closeTo(screen.width / 2, .01), reason: label);
+      expect(
+        painting.width,
+        lessThanOrEqualTo(screen.width + .01),
+        reason: label,
+      );
     }
     expect(
       tester.getRect(grid).top,
@@ -479,6 +486,10 @@ final class BoardUiHarness {
     Finder goals,
   ) {
     final strings = AppLocalizations.of(tester.element(goals))!;
+    expect(
+      find.descendant(of: goals, matching: find.byType(VerticalDivider)),
+      findsNWidgets(deal.level.goals.length - 1),
+    );
     for (final goal in deal.level.goals.entries) {
       final count = (goal.value - (deal.progress[goal.key] ?? 0)).clamp(
         0,
@@ -500,6 +511,16 @@ final class BoardUiHarness {
         matching: find.byKey(ValueKey('goal-remaining-${goal.key.symbol}')),
       );
       expect(tester.widget<Text>(remaining).data, strings.puzzleIndex(count));
+      final glyph = tester.getRect(
+        find.descendant(
+          of: counter,
+          matching: find.byKey(ValueKey('goal-icon-${goal.key.symbol}')),
+        ),
+      );
+      final value = tester.getRect(remaining);
+      expect(glyph.center.dx, closeTo(value.center.dx, .01));
+      expect(value.top, greaterThanOrEqualTo(glyph.bottom - .01));
+      expect(value.height, greaterThanOrEqualTo(14));
       if (goal.key.numbered) {
         final icon = tester.widget<ElementGlyph>(
           find.descendant(of: counter, matching: find.byType(ElementGlyph)),
@@ -510,7 +531,7 @@ final class BoardUiHarness {
     }
   }
 
-  static ({Rect moves, Rect readout, Rect link}) _verifyBoardTop(
+  static ({Rect moves, Rect readout, Rect? control}) _verifyBoardTop(
     WidgetTester tester,
     Rect bounds,
     String label,
@@ -518,22 +539,59 @@ final class BoardUiHarness {
     final moves = tester.getRect(
       find.byKey(const Key('board-moves-background')),
     );
-    final readout = tester.getRect(
-      find.byKey(const Key('board-suits-background')),
-    );
+    final readout = tester.getRect(find.byKey(const Key('board-goals')));
     final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+    final screen = tester.getRect(find.byType(GameplayPainting));
+    expect(tray.center.dx, closeTo(screen.center.dx, .01), reason: label);
+    expect(
+      tray.width,
+      lessThanOrEqualTo(screen.width - 12 + .01),
+      reason: label,
+    );
     for (final inset in [
+      readout.top - tray.top,
+      bounds.top - readout.bottom,
       bounds.left - tray.left,
       tray.right - bounds.right,
       tray.bottom - bounds.bottom,
     ]) {
-      expect(inset, closeTo(BoardStyle.trayInset, .01), reason: label);
+      expect(inset, closeTo(10, .01), reason: label);
     }
-    for (final key in ['board-suits-background', 'board-moves-background']) {
-      final readout = tester.widget<BoardReadout>(find.byKey(Key(key)));
-      expect(readout.borderColor, isNotNull, reason: label);
-      _verifyWhiteReadout(tester, find.byKey(Key(key)), label);
+    if (tray.width < screen.width - 12 - .01) {
+      final world = tester.widget<GameplayPainting>(
+        find.byType(GameplayPainting),
+      );
+      final art = tester.getRect(find.byKey(world.artAnchor));
+      expect(
+        art.height,
+        lessThanOrEqualTo(BoardStyle.minSceneHeight + .01),
+        reason: label,
+      );
     }
+    final counter = find.byKey(const Key('board-moves'));
+    final number = int.parse(tester.widget<Text>(counter).data!);
+    final chapter = ChapterTheme.of(tester.element(counter));
+    final face =
+        tester
+                .widget<DecoratedBox>(
+                  find
+                      .descendant(
+                        of: find.byKey(const Key('board-moves-background')),
+                        matching: find.byType(DecoratedBox),
+                      )
+                      .first,
+                )
+                .decoration
+            as BoxDecoration;
+    expect(face.shape, BoxShape.circle, reason: label);
+    expect(face.color, number < 5 ? rust : chapter.ink, reason: label);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('board-goals')),
+        matching: find.byType(BoardReadout),
+      ),
+      findsNothing,
+    );
     expect(
       readout.left,
       closeTo(tray.left + BoardStyle.trayInset, .01),
@@ -544,35 +602,29 @@ final class BoardUiHarness {
       closeTo(tray.right - BoardStyle.trayInset, .01),
       reason: label,
     );
-    expect(
-      readout.top - tray.top,
-      closeTo(bounds.top - readout.bottom, .01),
-      reason: label,
-    );
     expect(moves.top, closeTo(readout.top, .01), reason: label);
     expect(moves.bottom, closeTo(readout.bottom, .01), reason: label);
-    expect(moves.width, closeTo(56, .01), reason: label);
+    expect(moves.width, closeTo(44, .01), reason: label);
     expect(moves.height, closeTo(44, .01), reason: label);
-    expect(
-      _readoutStyle(
-        tester,
-        find.byKey(const Key('board-moves')),
-        label,
-      ).fontSize,
-      22,
-      reason: label,
-    );
-    final link = tester.getRect(find.byKey(const Key('board-readout-link')));
-    expect(link.width, closeTo(BoardStyle.statusHeight, .01), reason: label);
-    expect(link.height, closeTo(BoardStyle.statusHeight, .01), reason: label);
-    expect(link.left, closeTo(readout.right, .01), reason: label);
-    expect(link.right, closeTo(moves.left, .01), reason: label);
-    expect(link.center.dy, closeTo(moves.center.dy, .01), reason: label);
+    final style = _readoutStyle(tester, counter, label);
+    expect(style.fontSize, 23, reason: label);
+    expect(style.color, const Color(0xFFFFFFFF), reason: label);
+    final slot = find.byKey(const Key('board-control'));
+    final control = slot.evaluate().isEmpty ? null : tester.getRect(slot);
+    if (control != null) {
+      expect(control.width, closeTo(48, .01), reason: label);
+      expect(control.height, closeTo(48, .01), reason: label);
+      expect(control.left - readout.right, closeTo(2, .01), reason: label);
+      expect(moves.left - control.right, closeTo(12, .01), reason: label);
+      expect(control.center.dy, closeTo(moves.center.dy, .01), reason: label);
+    } else {
+      expect(moves.left - readout.right, closeTo(16, .01), reason: label);
+    }
     final rail = tester.getRect(find.byKey(const Key('board-rail')));
     expect(rail.height, closeTo(BoardStyle.statusHeight, .01), reason: label);
-    expect(rail.left, closeTo(bounds.left, .01), reason: label);
-    expect(rail.right, closeTo(bounds.right, .01), reason: label);
-    return (moves: moves, readout: readout, link: link);
+    expect(rail.left, closeTo(readout.left, .01), reason: label);
+    expect(rail.right, closeTo(moves.right, .01), reason: label);
+    return (moves: moves, readout: readout, control: control);
   }
 
   static void verifyElements(
@@ -612,22 +664,32 @@ final class BoardUiHarness {
       final style = _readoutStyle(tester, amount, label);
       expect(style.fontFamily, moveStyle.fontFamily, reason: label);
     }
-    final (:moves, :readout, :link) = _verifyBoardTop(tester, bounds, label);
+    final (:moves, :readout, :control) = _verifyBoardTop(tester, bounds, label);
     final gauge = find.byKey(const Key('reserve-gauge'));
     if (gauge.evaluate().isNotEmpty) {
       final gaugeFace = find.byKey(const Key('reserve-gauge-face'));
       _verifyWhiteReadout(tester, gaugeFace, label);
       final face = tester.getRect(gaugeFace);
-      expect(tester.getRect(gauge), rectMoreOrLessEquals(link), reason: label);
-      expect(face.center, offsetMoreOrLessEquals(link.center), reason: label);
+      expect(
+        tester.getRect(gauge),
+        rectMoreOrLessEquals(control!),
+        reason: label,
+      );
+      expect(
+        face.center,
+        offsetMoreOrLessEquals(control.center),
+        reason: label,
+      );
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);
       expect(
         tester.getRect(gauge).right,
-        closeTo(moves.left, .01),
+        closeTo(moves.left - 12, .01),
         reason: label,
       );
+    } else {
+      expect(control, isNull, reason: label);
     }
     final counters = tester.getRect(goals);
     expect(
@@ -651,7 +713,7 @@ final class BoardUiHarness {
       final amount = tester.getRect(
         find.byKey(ValueKey('goal-remaining-${rank.symbol}')),
       );
-      expect(face.top - readout.top, greaterThanOrEqualTo(3.9), reason: label);
+      expect(face.top, closeTo(readout.top, .01), reason: label);
       expect(
         readout.bottom - face.bottom,
         greaterThanOrEqualTo(3.9),
@@ -663,7 +725,12 @@ final class BoardUiHarness {
         greaterThanOrEqualTo(1.4),
         reason: label,
       );
-      expect(amount.left - face.right, greaterThanOrEqualTo(3), reason: label);
+      expect(
+        amount.top,
+        greaterThanOrEqualTo(face.bottom - .01),
+        reason: label,
+      );
+      expect(amount.center.dx, closeTo(face.center.dx, .01), reason: label);
       expect(amount.height, greaterThanOrEqualTo(14), reason: label);
     }
     expect(counters.right, lessThan(moves.left), reason: label);
@@ -730,9 +797,9 @@ final class BoardUiHarness {
     );
 
     final rail = Rect.fromLTRB(
-      bounds.left,
+      top.readout.left,
       safeWindow.top,
-      bounds.right,
+      top.moves.right,
       bounds.top,
     );
     final suitPanel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
@@ -793,7 +860,7 @@ final class BoardUiHarness {
       );
       expect(
         deckBounds,
-        rectMoreOrLessEquals(top.link, epsilon: .01),
+        rectMoreOrLessEquals(top.control!, epsilon: .01),
         reason: label,
       );
       final face = find.byKey(const Key('power-deck-face'));
@@ -952,11 +1019,6 @@ final class BoardUiHarness {
     String name,
   ) {
     final text = tester.widget<Text>(finder);
-    expect(
-      text.style?.fontFamily,
-      isNull,
-      reason: '$name inherits the UI font',
-    );
     final style = DefaultTextStyle.of(tester.element(finder)).style
         .merge(text.style);
     expect(style.fontWeight, FontWeight.w700, reason: name);
@@ -965,7 +1027,7 @@ final class BoardUiHarness {
       contains(const FontFeature.tabularFigures()),
       reason: name,
     );
-    expect(style.fontFamily, isNot('Baskerville'), reason: name);
+    expect(style.fontFamily, 'Baskerville', reason: name);
     return style;
   }
 

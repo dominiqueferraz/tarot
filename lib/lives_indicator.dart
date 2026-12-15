@@ -48,7 +48,7 @@ class LivesIndicator extends StatelessWidget {
               constraints: const BoxConstraints(maxWidth: 128),
               child: status,
             )
-          : status,
+          : FittedBox(fit: BoxFit.scaleDown, child: status),
     );
   }
 }

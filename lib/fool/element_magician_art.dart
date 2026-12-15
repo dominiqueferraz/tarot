@@ -116,6 +116,13 @@ class _ElementMark extends CustomPainter {
   bool shouldRepaint(_ElementMark old) => old.tile != tile;
 }
 
+Widget _wallFace({Key? key, required _StoneWall painter}) =>
+    FractionallySizedBox(
+      widthFactor: .9,
+      heightFactor: .9,
+      child: CustomPaint(key: key, painter: painter),
+    );
+
 class _StoneWall extends CustomPainter {
   const _StoneWall(
     this.artwork, {

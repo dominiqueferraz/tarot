@@ -387,94 +387,89 @@ class ElementGoals extends StatelessWidget {
     this.puzzle,
     this.artwork, {
     this.progress,
-    this.compact = false,
-    this.availableWidth,
+    this.preview = false,
     super.key,
   });
-  final bool compact;
-  final double? availableWidth;
+
+  final bool preview;
+
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final Map<ElementTile, int>? progress;
+
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    final goals = puzzle.elements!.goals.entries;
-    final width = availableWidth;
-    final doubleDigits = goals.where((goal) => goal.value >= 10).length;
-    final minimumRowWidth = goals.length * 33 + doubleDigits * 14;
-    final twoRows =
-        width != null && goals.length > 1 && width < minimumRowWidth;
-    final narrow =
-        width != null ||
-        compact && goals.length >= 5 && MediaQuery.sizeOf(context).width < 360;
-    final counters = goals.map((goal) {
-      final remaining = (goal.value - (progress?[goal.key] ?? 0)).clamp(
-        0,
-        goal.value,
-      );
-      final name = elementGoalName(s, goal.key);
-      return Semantics(
-        label: goal.key.numbered
-            ? s.elementRankGoalRemaining(name, remaining)
-            : s.elementGoalRemaining(name, remaining),
-        excludeSemantics: true,
+    final chapter = ChapterTheme.of(context);
+    final goals = puzzle.elements!.goals;
+    return ConstrainedBox(
+      constraints: BoxConstraints(
+        maxWidth: goals.length * (preview ? 88.0 : 80.0),
+      ),
+      child: SizedBox(
+        height: preview ? 60 : BoardStyle.readoutHeight,
         child: Row(
-          mainAxisSize: MainAxisSize.min,
           children: [
-            SizedBox.square(
-              dimension: narrow
-                  ? BoardStyle.goalIconSize
-                  : compact
-                  ? 24
-                  : 30,
-              child: width != null && goal.key.pip
-                  ? CustomPaint(
-                      painter: ScoringSuitPainter(
-                        artwork,
-                        Suit.read(goal.key.symbol),
-                      ),
-                    )
-                  : ElementGlyph(goal.key, artwork),
-            ),
-            SizedBox(width: narrow ? 2 : 3),
-            Text(
-              s.puzzleIndex(remaining),
-              key: ValueKey('goal-remaining-${goal.key.symbol}'),
-              style: boardValueType(
-                compact ? 17 : 19,
-                color:
-                    ChapterPainting.forLevel(int.tryParse(puzzle.id) ?? 0)
-                        ?.ink ??
-                    ink,
-              ),
-            ),
+            for (final (index, goal) in goals.entries.indexed) ...[
+              if (index > 0)
+                VerticalDivider(
+                  width: 1,
+                  thickness: .75,
+                  indent: preview ? 5 : 10,
+                  endIndent: preview ? 5 : 10,
+                  color: chapter.accent.withValues(alpha: preview ? .55 : .43),
+                ),
+              Expanded(child: _goal(s, chapter, goal.key, goal.value)),
+            ],
           ],
         ),
-      );
-    }).toList();
-    if (twoRows) {
-      final split = (counters.length + 1) ~/ 2;
-      return Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 2,
+      ),
+    );
+  }
+
+  Widget _goal(
+    AppLocalizations s,
+    ChapterPainting chapter,
+    ElementTile tile,
+    int quota,
+  ) {
+    final remaining = (quota - (progress?[tile] ?? 0)).clamp(0, quota);
+    final name = elementGoalName(s, tile);
+    return Semantics(
+      label: tile.numbered
+          ? s.elementRankGoalRemaining(name, remaining)
+          : s.elementGoalRemaining(name, remaining),
+      excludeSemantics: true,
+      child: Column(
         children: [
-          for (final row in [
-            counters.sublist(0, split),
-            counters.sublist(split),
-          ])
-            Row(mainAxisSize: MainAxisSize.min, spacing: 4, children: row),
+          SizedBox.square(
+            key: ValueKey('goal-icon-${tile.symbol}'),
+            dimension: preview ? 34 : BoardStyle.goalIconSize,
+            child: tile.pip
+                ? CustomPaint(
+                    painter: ScoringSuitPainter(
+                      artwork,
+                      Suit.read(tile.symbol),
+                    ),
+                  )
+                : ElementGlyph(tile, artwork),
+          ),
+          Expanded(
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                s.puzzleIndex(remaining),
+                key: ValueKey('goal-remaining-${tile.symbol}'),
+                style: boardValueType(
+                  preview ? 22 : 18,
+                  color: chapter.ink,
+                ).copyWith(height: 1),
+                maxLines: 1,
+              ),
+            ),
+          ),
         ],
-      );
-    }
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: narrow
-          ? 4
-          : compact
-          ? 7
-          : 16,
-      children: counters,
+      ),
     );
   }
 }
@@ -1237,8 +1232,6 @@ class _ElementPageState extends State<ElementPage>
     final puzzle = widget.puzzle;
     final chapter =
         ChapterPainting.forLevel(int.parse(puzzle.id)) ?? ChapterPainting.fool;
-    final goalColumns = (deal.level.goals.length + 1) ~/ 2;
-    final countersWidth = BoardStyle.railFixedWidth + goalColumns * 48;
     return PopScope(
       canPop: allowPop,
       onPopInvokedWithResult: (popped, _) {
@@ -1278,14 +1271,10 @@ class _ElementPageState extends State<ElementPage>
                   widget.artwork,
                   widget.catalog,
                 ),
-                fitSubject: hasReserve,
-                minimumRailWidth: countersWidth,
                 remaining: deal.remaining,
-                goals: (width) => ElementGoals(
+                goals: (_) => ElementGoals(
                   puzzle,
                   widget.artwork,
-                  compact: true,
-                  availableWidth: width,
                   progress: currentRefill?.progress ?? deal.progress,
                 ),
                 control: hasReserve
@@ -1670,7 +1659,7 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _wallCell(int cell, List<ElementTile> tiles, int remaining) {
     final action = firing;
-    Widget wall(double phase) => CustomPaint(
+    Widget wall(double phase) => _wallFace(
       key: ValueKey('stone-wall-${deal.size.cellLabel(cell)}'),
       painter: _StoneWall.at(
         widget.artwork,

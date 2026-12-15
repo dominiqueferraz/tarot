@@ -12,10 +12,8 @@ class PaperDialog extends StatelessWidget {
     this.actions = const [],
     this.titleContent,
     this.titleLeading,
-    this.titlePin,
     this.singleLineTitle = false,
     this.headerExtra,
-    this.illustratedHeader,
     this.showCloseButton = true,
     this.closeEnabled = true,
     this.pinHeader = false,
@@ -27,10 +25,8 @@ class PaperDialog extends StatelessWidget {
   final String title;
   final Widget? titleContent;
   final Widget? titleLeading;
-  final StagePin? titlePin;
   final bool singleLineTitle;
   final Widget? headerExtra;
-  final Widget Function(Widget controls)? illustratedHeader;
   final bool showCloseButton;
   final bool closeEnabled;
   final bool pinHeader;
@@ -42,7 +38,6 @@ class PaperDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chapter = ChapterTheme.of(context);
-    final overlap = (titlePin?.diameter ?? 0) / 2;
     final plaque = titleContent == null
         ? StoryPlaque(
             title: title,
@@ -51,34 +46,16 @@ class PaperDialog extends StatelessWidget {
             titleColor: chapter.ink,
             leading: titleLeading,
             singleLine: singleLineTitle,
-            topPadding: titlePin == null ? 13 : overlap + 5,
+            horizontalPadding: titleLeading == null ? 15 : 8,
           )
         : Semantics(header: true, child: titleContent);
-    final controls = Row(
+    final heading = Row(
       spacing: 6,
       children: [
-        Expanded(
-          child: titlePin == null
-              ? plaque
-              : Stack(
-                  fit: StackFit.passthrough,
-                  children: [
-                    Padding(
-                      padding: EdgeInsets.only(top: overlap),
-                      child: plaque,
-                    ),
-                    Positioned(left: 20, top: 0, child: titlePin!),
-                  ],
-                ),
-        ),
-        if (showCloseButton)
-          Padding(
-            padding: EdgeInsets.only(top: overlap),
-            child: DialogCloseButton(enabled: closeEnabled),
-          ),
+        Expanded(child: plaque),
+        if (showCloseButton) DialogCloseButton(enabled: closeEnabled),
       ],
     );
-    final heading = illustratedHeader?.call(controls) ?? controls;
     final extra = headerExtra;
     return Dialog(
       backgroundColor: Colors.transparent,
@@ -199,7 +176,7 @@ class DialogPanel extends StatelessWidget {
             border: Border.all(color: chapter.accent),
           ),
           child: Padding(
-            padding: const EdgeInsets.all(BoardStyle.trayInset),
+            padding: const EdgeInsets.all(9),
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(9),
