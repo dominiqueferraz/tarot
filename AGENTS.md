@@ -12,7 +12,8 @@
 - Whenever a code change alters a mechanic's rules, rebalance all affected boards.
 - Apply the level validation rules in `docs/product-requirements.md#level-validation` to new or changed levels and to existing levels affected by shared rule changes.
 - Add comments to code or tests only when required or when the user explicitly approves an unusual need.
-- Run `bin/flutter analyze` and `bin/test` for app changes. Check on the affected mobile platforms when changing native builds, input or layout.
+- For app changes, run `bin/flutter analyze` and pass the relevant test files to `bin/test`. Check on the affected mobile platforms when changing native builds, input or layout.
+- Run difficulty and calibration tests only when the change can affect calibration, such as changes to levels, move budgets, scoring, gameplay rules, refills or the calibration code itself. For unrelated changes, including layout, artwork and wording, skip these tests even during promotion. Avoid bare `bin/test` in those cases because it runs the calibration suites.
 - Run automated tests on a separate simulator in the background. Leave the user’s playtest simulator available for their work. Keep the test simulator hidden and avoid bringing Simulator to the foreground. Reuse a compatible booted test simulator when available. Otherwise, boot a compatible existing test simulator before creating a new one.
 
 ## Git
