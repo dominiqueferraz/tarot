@@ -197,6 +197,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
 
   @override
   Widget build(BuildContext context) {
+    MediaQuery.paddingOf(context);
     final composition = GameplayComposition.forScene(widget.scene);
     final image = _picture?.image;
     final chapter = widget.chapter;
@@ -213,16 +214,7 @@ class _GameplayPaintingState extends State<GameplayPainting> {
           fit: StackFit.expand,
           children: [
             if (chapter != null)
-              DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [chapter.sky, chapter.tint, chapter.ground],
-                    stops: const [0, .35, 1],
-                  ),
-                ),
-              )
+              ColoredBox(color: chapter.tint)
             else if (widget.scene.hasLandscapePainting)
               const PaperSurface(child: SizedBox.expand()),
             if (image != null)
@@ -452,12 +444,12 @@ class _SceneryPainter extends CustomPainter {
     final anchor = stage(size);
     if (size.isEmpty || anchor == null || anchor.stage.isEmpty) return;
     if (panorama case final scene?) {
-      final rect = ChapterPainting.frame(
+      final rect = scene.frame(
         anchor.header ?? anchor.stage.topLeft & Size.zero,
         anchor.window,
       );
       if (!rect.isEmpty) {
-        scene.paint(canvas, image, rect, size.width);
+        scene.paint(canvas, image, rect);
       }
       return;
     }

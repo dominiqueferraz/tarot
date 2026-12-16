@@ -983,6 +983,58 @@ void main() {
   );
 
   testWidgets(
+    'changing safe insets alone repaints the scene inside the new gap',
+    (tester) async {
+      tester.view.physicalSize = const Size(393, 852);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: launchCatalogs['element']!,
+          artwork: artwork,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.scenic,
+          unlockedPuzzle: '010',
+        ),
+      );
+      await openPhase(tester, '010');
+      final scene = find.byType(GameplayPainting);
+      final world = tester.widget<GameplayPainting>(scene);
+      await tester.runAsync(
+        () => precacheImage(AssetImage(world.asset), tester.element(scene)),
+      );
+      await tester.pumpAndSettle();
+      final layer = find
+          .descendant(of: scene, matching: find.byType(RepaintBoundary))
+          .first;
+      final before = await capture(tester, layer);
+      tester.view.padding = const FakeViewPadding(top: 62, bottom: 34);
+      await tester.pumpAndSettle();
+      final after = await capture(tester, layer);
+      expect(after.width, before.width);
+      expect(after.height, before.height);
+      final header = tester.getRect(find.byKey(world.headerAnchor));
+      final tray = tester.getRect(find.byKey(world.trayAnchor));
+      var cleared = 0;
+      var painted = 0;
+      for (var y = 0; y < after.height; y++) {
+        for (var x = 0; x < after.width; x++) {
+          final index = (y * after.width + x) * 4 + 3;
+          final alpha = after.rgba.getUint8(index);
+          if (y < header.bottom || y >= tray.top) {
+            if (before.rgba.getUint8(index) > 0) cleared++;
+            if (alpha != 0) fail('Painting outside new safe area at $x,$y');
+          } else if (alpha > 200) {
+            painted++;
+          }
+        }
+      }
+      expect(cleared, greaterThan(0));
+      expect(painted, greaterThan(0));
+    },
+  );
+
+  testWidgets(
     'Market Day goals make room for the gauge without moving the grid or moves',
     (tester) async {
       tester.view.physicalSize = const Size(390, 844);

@@ -415,8 +415,9 @@ final class BoardUiHarness {
         .shift(-screen.topLeft);
     if (puzzle.elements != null) {
       final level = int.parse(puzzle.id);
-      expect(world.asset, ChapterPanorama.forLevel(level).asset, reason: label);
-      final bounds = ChapterPainting.frame(
+      final scene = ChapterPanorama.forLevel(level);
+      expect(world.asset, scene.asset, reason: label);
+      final bounds = scene.frame(
         header,
         Rect.fromLTWH(0, 0, screen.width, tray.top),
       );
@@ -427,7 +428,11 @@ final class BoardUiHarness {
         lessThanOrEqualTo(screen.width + .01),
         reason: label,
       );
-      expect(bounds.size.aspectRatio, closeTo(2, .001), reason: label);
+      expect(
+        bounds.size.aspectRatio,
+        greaterThanOrEqualTo(scene.subjectAspect - .001),
+        reason: label,
+      );
       expect(bounds.center.dx, closeTo(screen.width / 2, .01), reason: label);
     } else {
       final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
