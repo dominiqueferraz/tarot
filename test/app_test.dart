@@ -1456,7 +1456,12 @@ void main() {
         }
         await tester.tap(marker);
         await tester.pumpAndSettle();
-        expect(find.byKey(const Key('phase-preview')), findsOneWidget);
+        final preview = find.byKey(const Key('phase-preview'));
+        expect(preview, findsOneWidget);
+        expect(
+          ModalRoute.of(tester.element(preview))!.barrierColor,
+          chapter.tint.withValues(alpha: .80),
+        );
       },
     );
   }
@@ -3238,6 +3243,25 @@ void main() {
             label: '$name ${puzzle.id} ${locale.languageCode}',
           );
           if (name == 'element' && index == 0) {
+            final cards = find.descendant(
+              of: find.byType(RotationTransition),
+              matching: find.byType(Container),
+            );
+            expect(cards, findsNWidgets(2));
+            final panel = tester.getRect(find.byType(DialogPanel));
+            final screen = Offset.zero & tester.view.physicalSize;
+            for (final card in [cards.first, cards.last]) {
+              final corners = [
+                tester.getTopLeft(card),
+                tester.getTopRight(card),
+                tester.getBottomLeft(card),
+                tester.getBottomRight(card),
+              ];
+              for (final corner in corners) {
+                expect(screen.contains(corner), isTrue);
+                expect(panel.contains(corner), isFalse);
+              }
+            }
             platform.textScaleFactorTestValue = 1.6;
             await tester.pumpAndSettle();
             BoardUiHarness.verifyLaunch(

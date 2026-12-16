@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui show Gradient;
+import 'dart:ui' as ui show Gradient, ImageFilter;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
@@ -114,16 +114,23 @@ class _CampaignPageState extends State<CampaignPage> {
         ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
+    final puzzle = widget.catalog.puzzles[phase];
+    final chapter =
+        ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
+        ChapterPainting.fool;
     final play = await showDialog<bool>(
       context: context,
-      builder: (context) => PhasePreview(
-        puzzle: widget.catalog.puzzles[phase],
-        phaseNumber: phase + 1,
-        bestStars:
-            widget.progress.value.stars[widget.catalog.puzzles[phase].id],
-        artwork: widget.artwork,
-        lives: widget.lives,
-        onPlay: () => Navigator.of(context).pop(true),
+      barrierColor: chapter.tint.withValues(alpha: .80),
+      builder: (context) => BackdropFilter(
+        filter: ui.ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
+        child: PhasePreview(
+          puzzle: puzzle,
+          phaseNumber: phase + 1,
+          bestStars: widget.progress.value.stars[puzzle.id],
+          artwork: widget.artwork,
+          lives: widget.lives,
+          onPlay: () => Navigator.of(context).pop(true),
+        ),
       ),
     );
     if (!mounted) return;
@@ -133,7 +140,7 @@ class _CampaignPageState extends State<CampaignPage> {
       final before = _unlockedIndex;
       final reducedMotion = MediaQuery.disableAnimationsOf(context);
       final audio = widget.audio;
-      audio?.enter(int.tryParse(widget.catalog.puzzles[phase].id) ?? 0);
+      audio?.enter(int.tryParse(puzzle.id) ?? 0);
       try {
         await Navigator.of(context).push(_puzzleRoute(phase));
       } finally {

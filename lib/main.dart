@@ -567,7 +567,7 @@ class _HomePage extends StatelessWidget {
           final safe = MediaQuery.paddingOf(context);
           final width = size.width - safe.horizontal;
           final playBottom = math.max(safe.bottom + 8, size.height * .065);
-          final playTop = size.height - playBottom - _HomePlay.height;
+          final playTop = size.height - playBottom - PlayAction.height;
           final titleWidth = math
               .min(width * .85, size.height * .45)
               .clamp(150.0, 510.0);
@@ -646,7 +646,7 @@ class _HomePage extends StatelessWidget {
                 child: Center(
                   child: SizedBox(
                     width: (width * .54).clamp(160.0, 270.0),
-                    child: _HomePlay(
+                    child: PlayAction(
                       label: strings.play,
                       onPressed: () => onPlay(context),
                     ),
@@ -659,42 +659,6 @@ class _HomePage extends StatelessWidget {
       ),
     );
   }
-}
-
-class _HomePlay extends StatelessWidget {
-  const _HomePlay({required this.label, required this.onPressed});
-
-  static const height = 62.0;
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => FilledButton(
-    onPressed: onPressed,
-    style: FilledButton.styleFrom(
-      padding: const EdgeInsets.all(5),
-      backgroundColor: ChapterPainting.fool.ink,
-      foregroundColor: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(16),
-        side: BorderSide(color: ChapterPainting.fool.accent),
-      ),
-      textStyle: buttonType(context, 26),
-    ),
-    child: Container(
-      height: height - 10,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(11),
-        border: Border.all(
-          color: ChapterPainting.fool.tint.withValues(alpha: .65),
-          width: .8,
-        ),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-      child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
-    ),
-  );
 }
 
 class _SettingsDialog extends StatelessWidget {

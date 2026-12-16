@@ -11,6 +11,7 @@ class PaperDialog extends StatelessWidget {
     required this.content,
     this.actions = const [],
     this.titleContent,
+    this.backdrop,
     this.titleLeading,
     this.singleLineTitle = false,
     this.headerExtra,
@@ -24,6 +25,7 @@ class PaperDialog extends StatelessWidget {
 
   final String title;
   final Widget? titleContent;
+  final Widget? backdrop;
   final Widget? titleLeading;
   final bool singleLineTitle;
   final Widget? headerExtra;
@@ -57,27 +59,38 @@ class PaperDialog extends StatelessWidget {
       ],
     );
     final extra = headerExtra;
+    final panel = DialogPanel(
+      pinHeader: pinHeader,
+      scrollContent: scrollContent,
+      bodyHeight: bodyHeight,
+      header: extra == null
+          ? heading
+          : Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              spacing: 7,
+              children: [heading, extra],
+            ),
+      content: DefaultTextStyle.merge(
+        style: bodyType.copyWith(color: chapter.ink),
+        child: content,
+      ),
+      actions: actions,
+    );
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: const EdgeInsets.all(14),
-      child: DialogPanel(
-        pinHeader: pinHeader,
-        scrollContent: scrollContent,
-        bodyHeight: bodyHeight,
-        header: extra == null
-            ? heading
-            : Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                spacing: 7,
-                children: [heading, extra],
-              ),
-        content: DefaultTextStyle.merge(
-          style: bodyType.copyWith(color: chapter.ink),
-          child: content,
-        ),
-        actions: actions,
-      ),
+      insetPadding: backdrop == null
+          ? const EdgeInsets.all(14)
+          : const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+      child: backdrop == null
+          ? panel
+          : Stack(
+              clipBehavior: Clip.none,
+              children: [
+                Positioned.fill(child: IgnorePointer(child: backdrop)),
+                panel,
+              ],
+            ),
     );
   }
 }
@@ -244,15 +257,24 @@ class DialogAction extends StatelessWidget {
     required this.onPressed,
     this.kind = DialogActionKind.primary,
     super.key,
-  });
+  }) : _play = false;
+
+  const DialogAction.play({
+    required this.label,
+    required this.onPressed,
+    super.key,
+  }) : kind = DialogActionKind.primary,
+       _play = true;
 
   final String label;
   final VoidCallback? onPressed;
   final DialogActionKind kind;
+  final bool _play;
 
   @override
   Widget build(BuildContext context) {
     final chapter = ChapterTheme.of(context);
+    if (_play) return PlayAction(label: label, onPressed: onPressed);
     final (background, foreground, border) = switch (kind) {
       DialogActionKind.primary => (chapter.ink, Colors.white, chapter.ink),
       DialogActionKind.secondary => (chapter.mist, chapter.ink, chapter.accent),

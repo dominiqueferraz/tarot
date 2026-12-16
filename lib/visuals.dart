@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'artwork.dart';
-import 'chapter_icon.dart';
 import 'design_tokens.dart';
+import 'fool/chapter_painting.dart';
 
 export 'design_tokens.dart';
 
@@ -77,26 +77,42 @@ class PaperSurface extends StatelessWidget {
 class PlayAction extends StatelessWidget {
   const PlayAction({required this.label, required this.onPressed, super.key});
 
+  static const height = 62.0;
   final String label;
   final VoidCallback? onPressed;
 
   @override
-  Widget build(BuildContext context) => FilledButton(
-    onPressed: onPressed,
-    style: FilledButton.styleFrom(
-      minimumSize: const Size(0, 56),
-      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 12),
-      shape: const RoundedRectangleBorder(),
-      textStyle: buttonType(context, 18),
-      backgroundColor: ink,
-      foregroundColor: paper,
-    ),
-    child: Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Flexible(child: Text(label)),
-        PaintedIcon(onPressed == null ? TrailArt.lock : TrailArt.forward),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
+    return FilledButton(
+      onPressed: onPressed,
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.all(5),
+        backgroundColor: chapter.ink,
+        foregroundColor: Colors.white,
+        disabledBackgroundColor: chapter.mist,
+        disabledForegroundColor: chapter.ink.withValues(alpha: .68),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: chapter.accent),
+        ),
+        textStyle: buttonType(context, 26),
+      ),
+      child: Container(
+        height: height - 10,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(11),
+          border: Border.all(
+            color: onPressed == null
+                ? chapter.accent.withValues(alpha: .35)
+                : chapter.tint.withValues(alpha: .65),
+            width: .8,
+          ),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+        child: FittedBox(fit: BoxFit.scaleDown, child: Text(label)),
+      ),
+    );
+  }
 }

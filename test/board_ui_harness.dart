@@ -180,15 +180,22 @@ final class BoardUiHarness {
     expect(moves.top, greaterThan(objectiveBounds.bottom), reason: label);
     expect(moves.right, lessThan(difficulty.left), reason: label);
     expect(moves.center.dy, closeTo(difficulty.center.dy, .01), reason: label);
-    final livesArea = tester.getRect(inside(find.byType(LivesIndicator)));
+    final livesControl = inside(find.byType(LivesIndicator));
+    final livesArea = tester.getRect(livesControl);
     final scrollArea = tester.getRect(
       inside(find.byType(SingleChildScrollView)),
     );
     final action = tester.getRect(inside(find.byType(DialogAction)));
     expect(action.top, greaterThan(scrollArea.bottom), reason: label);
     expect(livesArea.top, greaterThan(scrollArea.bottom), reason: label);
-    expect(action.overlaps(livesArea), isFalse, reason: label);
-    expect(livesArea.height, greaterThanOrEqualTo(48), reason: label);
+    expect(action.top, greaterThan(livesArea.bottom), reason: label);
+    expect(action.center.dx, closeTo(artBounds.center.dx, .01), reason: label);
+    expect(livesArea.center.dx, closeTo(action.center.dx, .01), reason: label);
+    expect(
+      tester.getSize(livesControl).height,
+      greaterThanOrEqualTo(48),
+      reason: label,
+    );
     expect(action.height, greaterThanOrEqualTo(48), reason: label);
     expect(
       inside(find.byType(DialogAction)).hitTestable(),

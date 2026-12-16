@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -48,6 +50,7 @@ class PhasePreview extends StatelessWidget {
       child: PaperDialog(
         key: const Key('phase-preview'),
         title: words.title,
+        backdrop: _Deck(chapter),
         pinHeader: true,
         titleContent: Row(
           key: const Key('phase-heading'),
@@ -56,7 +59,7 @@ class PhasePreview extends StatelessWidget {
             StagePin(
               number: strings.puzzleIndex(phaseNumber),
               label: strings.puzzleNumber(phaseNumber),
-              diameter: 38,
+              diameter: 42,
               current: true,
             ),
             Expanded(
@@ -66,7 +69,11 @@ class PhasePreview extends StatelessWidget {
                   words.title,
                   maxLines: 1,
                   softWrap: false,
-                  style: headingType(27, color: chapter.ink),
+                  style: headingType(30, color: chapter.ink).copyWith(
+                    shadows: [
+                      Shadow(color: chapter.tint, offset: const Offset(0, 1.5)),
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -81,17 +88,20 @@ class PhasePreview extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(bottom: bestStars == null ? 0 : 13),
+                  padding: EdgeInsets.only(bottom: bestStars == null ? 0 : 21),
                   child: AspectRatio(
                     key: const Key('phase-illustration'),
                     aspectRatio: level == null
                         ? PaintedPuzzleScene.aspectRatio
                         : ChapterPainting.aspectRatio,
-                    child: PaintedPuzzleScene(
-                      key: const Key('phase-scene'),
-                      scene: puzzle.scene,
-                      level: level,
-                      artwork: artwork,
+                    child: CustomPaint(
+                      foregroundPainter: _SceneFrame(chapter),
+                      child: PaintedPuzzleScene(
+                        key: const Key('phase-scene'),
+                        scene: puzzle.scene,
+                        level: level,
+                        artwork: artwork,
+                      ),
                     ),
                   ),
                 ),
@@ -141,12 +151,16 @@ class PhasePreview extends StatelessWidget {
                     label: strings.moveLimit(puzzle.limit),
                   ),
                 ),
-                SizedBox(
-                  height: 24,
-                  child: VerticalDivider(
-                    width: 12,
-                    thickness: line.width,
-                    color: line.color,
+                Transform.rotate(
+                  angle: math.pi / 4,
+                  child: SizedBox.square(
+                    dimension: 7,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        color: paleGold,
+                        border: Border.all(color: chapter.accent, width: .8),
+                      ),
+                    ),
                   ),
                 ),
                 Expanded(
@@ -164,24 +178,18 @@ class PhasePreview extends StatelessWidget {
             listenable: lives,
             builder: (context, child) {
               final waiting = lives.remaining == 0;
-              final action = DialogAction(
-                label: waiting ? strings.noLivesLeft : strings.play,
-                onPressed: waiting ? null : onPlay,
-              );
-              final hearts = LivesIndicator(lives: lives);
-              if (lives.secondsUntilNext != null) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 8,
-                  children: [hearts, action],
-                );
-              }
-              return Row(
-                spacing: 12,
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                spacing: 4,
                 children: [
-                  Expanded(flex: 3, child: hearts),
-                  Expanded(flex: 2, child: action),
+                  LivesIndicator(lives: lives),
+                  FractionallySizedBox(
+                    widthFactor: .76,
+                    child: DialogAction.play(
+                      label: waiting ? strings.noLivesLeft : strings.play,
+                      onPressed: waiting ? null : onPlay,
+                    ),
+                  ),
                 ],
               );
             },
@@ -190,6 +198,106 @@ class PhasePreview extends StatelessWidget {
       ),
     );
   }
+}
+
+class _Deck extends StatelessWidget {
+  const _Deck(this.chapter);
+
+  final ChapterPainting chapter;
+
+  @override
+  Widget build(BuildContext context) {
+    const tilt = 4.5 / 360;
+    final animation = MediaQuery.disableAnimationsOf(context)
+        ? null
+        : ModalRoute.of(context)?.animation;
+    Widget card(double turns, Color face, Color inset) {
+      return RotationTransition(
+        turns: animation == null
+            ? AlwaysStoppedAnimation(turns)
+            : animation
+                  .drive(CurveTween(curve: Curves.easeOutCubic))
+                  .drive(Tween(begin: 0.0, end: turns)),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17),
+            color: face,
+            border: Border.all(color: chapter.ink),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x48000000),
+                blurRadius: 10,
+                offset: Offset(0, 5),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(3),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: inset, width: .75),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        card(-tilt, chapter.accent, paleGold),
+        card(tilt, chapter.tint, chapter.accent),
+      ],
+    );
+  }
+}
+
+class _SceneFrame extends CustomPainter {
+  const _SceneFrame(this.chapter);
+
+  final ChapterPainting chapter;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final edge = RRect.fromRectAndRadius(
+      Offset.zero & size,
+      const Radius.circular(9),
+    );
+    final outline = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..color = chapter.ink
+      ..strokeWidth = .7;
+    final gilt = Paint()..color = paleGold;
+    final rays = Path();
+    for (var i = 1; i < 8; i++) {
+      final angle = math.pi * i / 16;
+      rays.addPolygon([
+        Offset.fromDirection(angle - .085, 11),
+        Offset.fromDirection(angle, i.isEven ? 16 : 22),
+        Offset.fromDirection(angle + .085, 11),
+      ], true);
+    }
+    canvas.save();
+    canvas.clipRRect(edge);
+    for (final x in [1.0, -1.0]) {
+      for (final y in [1.0, -1.0]) {
+        canvas.save();
+        canvas.translate(x < 0 ? size.width : 0, y < 0 ? size.height : 0);
+        canvas.scale(x, y);
+        canvas.drawPath(rays, gilt);
+        canvas.drawPath(rays, outline);
+        canvas.drawCircle(Offset.zero, 9, gilt);
+        canvas.drawCircle(Offset.zero, 9, outline);
+        canvas.restore();
+      }
+    }
+    canvas.restore();
+    canvas.drawRRect(edge.deflate(.5), outline..strokeWidth = 1);
+  }
+
+  @override
+  bool shouldRepaint(_SceneFrame oldDelegate) => chapter != oldDelegate.chapter;
 }
 
 class _PreviewReadout extends StatelessWidget {
