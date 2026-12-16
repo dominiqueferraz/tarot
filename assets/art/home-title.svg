@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 360 160">
+  <defs>
+    <radialGradient id="glow">
+      <stop stop-color="#fffce6"/>
+      <stop offset="1" stop-color="#fff6da" stop-opacity="0"/>
+    </radialGradient>
+    <path id="spark" d="M0 -8 Q1 -1 6 0 Q1 1 0 8 Q-1 1 -6 0 Q-1 -1 0 -8"/>
+    <g id="rays">
+      <path d="M170 27 L164 11 L168 28 M160 34 L143 15 L158 36 M152 42 L126 29 L151 44 M149 50 L104 45 L149 52" fill="#fff8df"/>
+      <path d="M174 24 L172 14 M164 29 L158 20 M156 37 L138 24 M150 46 L133 41" fill="none" stroke="#a9523c" stroke-width=".85"/>
+      <use xlink:href="#spark" x="113" y="28" fill="#fffdf1"/>
+      <use xlink:href="#spark" transform="translate(81 43) scale(.65)" fill="#fffae9"/>
+      <circle cx="97" cy="34" r="1.3" fill="#fffdef"/>
+      <circle cx="135" cy="14" r="1.5" fill="#fffaee"/>
+    </g>
+  </defs>
+  <ellipse cx="180" cy="56" rx="139" ry="56" fill="url(#glow)"/>
+  <use xlink:href="#rays"/>
+  <use xlink:href="#rays" transform="translate(360 0) scale(-1 1)"/>
+  <path d="M178 25 L180 1 L182 25" fill="#fff8df"/>
+  <rect x="2" y="54" width="356" height="106" rx="14" fill="#ad6b56" opacity=".45"/>
+  <rect x="2" y="52" width="356" height="105" rx="14" fill="#fffcf9" stroke="#9b604e" stroke-width="1.5"/>
+  <rect x="7" y="57" width="346" height="95" rx="10" fill="none" stroke="#c58f7e" stroke-width=".8"/>
+  <use xlink:href="#spark" x="23" y="106" fill="#b57e6e"/>
+  <use xlink:href="#spark" x="337" y="106" fill="#b57e6e"/>
+  <path d="M38 69 Q102 69 144 62 Q114 70 38 69 M322 69 Q258 69 216 62 Q246 70 322 69" fill="#cd9781"/>
+</svg>

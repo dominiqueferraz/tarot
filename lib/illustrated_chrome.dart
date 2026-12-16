@@ -26,6 +26,7 @@ class IllustratedWorld extends StatelessWidget {
     required this.landscape,
     required this.child,
     this.alignment = Alignment.topCenter,
+    this.fit = BoxFit.cover,
     this.horizonInViewport,
     this.horizonAnimation,
     super.key,
@@ -34,6 +35,7 @@ class IllustratedWorld extends StatelessWidget {
   final StoryLandscape landscape;
   final Widget child;
   final Alignment alignment;
+  final BoxFit fit;
 
   final double Function(Size)? horizonInViewport;
   final Listenable? horizonAnimation;
@@ -63,7 +65,7 @@ class IllustratedWorld extends StatelessWidget {
                 color: ChapterPainting.fool.tint,
                 image: DecorationImage(
                   image: AssetImage(location),
-                  fit: BoxFit.cover,
+                  fit: fit,
                   alignment: alignment,
                 ),
               ),

@@ -29,6 +29,7 @@ import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 import 'package:tarot_squared/fool/tableau_art.dart';
 import 'package:tarot_squared/fool/target_counter.dart';
+import 'package:tarot_squared/home_title.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
@@ -1213,52 +1214,72 @@ void main() {
     }
   });
 
-  testWidgets('Home keeps the Fool between the title and Play', (tester) async {
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    addTearDown(tester.view.resetPadding);
-    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-    for (final (size, top, bottom, scale) in [
-      (const Size(320, 640), 20.0, 12.0, 1.0),
-      (const Size(390, 844), 47.0, 34.0, 1.5),
-      (const Size(375, 667), 20.0, 0.0, 1.0),
-      (const Size(768, 1024), 24.0, 20.0, 1.0),
-      (const Size(834, 1194), 24.0, 20.0, 1.0),
-    ]) {
-      tester.view.physicalSize = size;
-      tester.view.padding = FakeViewPadding(top: top, bottom: bottom);
-      tester.platformDispatcher.textScaleFactorTestValue = scale;
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
-          catalog: launchCatalogs['element']!,
-          artwork: artwork,
-          initialLanguage: 'en',
-        ),
-      );
-      await tester.pumpAndSettle();
-      final title = tester.getRect(find.byType(StoryPlaque));
-      final settings = tester.getRect(find.byTooltip(english.settings));
-      final play = tester.getRect(
-        find.widgetWithText(FilledButton, english.play),
-      );
-      final fool = tester.getRect(find.byType(FoolSprite));
-      expect(settings.top, greaterThanOrEqualTo(top));
-      expect(settings.bottom, lessThan(title.top));
-      expect(title.center.dx, closeTo(size.width / 2, .01));
-      final backgroundHeight = size.width * 2 > size.height
-          ? size.width * 2
-          : size.height;
-      final doorTop =
-          backgroundHeight * .368 - (backgroundHeight - size.height) * .66;
-      expect(title.bottom, lessThan(doorTop));
-      expect(fool.top, greaterThan(title.bottom));
-      expect(fool.bottom, lessThan(play.top));
-      expect(play.bottom, lessThanOrEqualTo(size.height - bottom));
-      expect(tester.takeException(), isNull);
-    }
-  });
+  testWidgets(
+    'Home centers the doorway and landing between the title and Play',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      for (final (size, top, bottom, scale) in [
+        (const Size(320, 568), 20.0, 0.0, 1.0),
+        (const Size(402, 874), 62.0, 34.0, 1.0),
+        (const Size(600, 600), 24.0, 20.0, 1.0),
+        (const Size(320, 640), 20.0, 12.0, 1.0),
+        (const Size(390, 844), 47.0, 34.0, 1.5),
+        (const Size(375, 667), 20.0, 0.0, 1.0),
+        (const Size(768, 1024), 24.0, 20.0, 1.0),
+        (const Size(834, 1194), 24.0, 20.0, 1.0),
+      ]) {
+        tester.view.physicalSize = size;
+        tester.view.padding = FakeViewPadding(top: top, bottom: bottom);
+        tester.platformDispatcher.textScaleFactorTestValue = scale;
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            initialCardEdition: CardEdition.scenic,
+            catalog: launchCatalogs['element']!,
+            artwork: artwork,
+            initialLanguage: 'en',
+          ),
+        );
+        await tester.pumpAndSettle();
+        final title = tester.getRect(find.byType(HomeTitle));
+        final lettering = tester.getRect(find.text(english.appTitle));
+        final settings = tester.getRect(find.byTooltip(english.settings));
+        final play = tester.getRect(
+          find.widgetWithText(FilledButton, english.play),
+        );
+        final fool = tester.getRect(find.byType(FoolSprite));
+        expect(settings.top, greaterThanOrEqualTo(top));
+        final plaqueTop = title.top + title.width * HomeTitle.plaqueTop;
+        expect(settings.bottom, lessThan(plaqueTop));
+        final crest = tester.getRect(find.byType(ChapterMedallion));
+        expect(crest.center.dx, closeTo(title.center.dx, .01));
+        expect(crest.bottom, lessThan(lettering.top));
+        expect(title.top, greaterThanOrEqualTo(top));
+        expect(title.contains(lettering.topLeft), isTrue);
+        expect(title.contains(lettering.bottomRight), isTrue);
+        expect(lettering.center.dx, closeTo(title.center.dx, .01));
+        expect(title.center.dx, closeTo(size.width / 2, .01));
+        final painting = tester.getRect(find.byType(IllustratedWorld));
+        expect(painting.top, lessThanOrEqualTo(.01));
+        expect(painting.bottom, greaterThanOrEqualTo(size.height - .01));
+        final doorTop = painting.top + painting.height * .368;
+        final landing = painting.top + painting.height * .8;
+        final upperGap = doorTop - title.bottom;
+        final lowerGap = play.top - landing;
+        expect(upperGap, greaterThan(8));
+        expect(lowerGap - upperGap, inInclusiveRange(0, size.height * .03));
+        final sole = fool.top + fool.height * Art.walkingFool.soles.last.$1.dy;
+        expect(sole, closeTo(landing, 1));
+        expect(fool.top, greaterThan(title.bottom));
+        expect(fool.bottom, lessThan(play.top));
+        expect(play.bottom, lessThanOrEqualTo(size.height - bottom));
+        expect(tester.takeException(), isNull);
+      }
+    },
+  );
 
   testWidgets(
     'Home and the opening Path share the clay Fool and chapter icons',

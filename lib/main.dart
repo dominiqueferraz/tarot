@@ -15,6 +15,7 @@ import 'fool/arcana_reserve.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'game_audio.dart';
+import 'home_title.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'licenses_page.dart';
@@ -559,144 +560,111 @@ class _HomePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    const alignment = Alignment(0, .32);
     return Scaffold(
-      body: IllustratedWorld(
-        landscape: StoryLandscape.titleScreen,
-        alignment: alignment,
-        child: LayoutBuilder(
-          builder: (context, viewport) {
-            final size = viewport.biggest;
-            final safe = MediaQuery.paddingOf(context);
-            final width = size.width - safe.horizontal;
-            final artHeight = math.max(size.height, size.width * 2);
-            final art = alignment.inscribe(
-              Size(artHeight / 2, artHeight),
-              Offset.zero & size,
-            );
-            final doorTop = art.top + art.height * .368;
-            final ground = art.top + art.height * .8;
-            final titleWidth = math
-                .min(width * .85, size.height * .45)
-                .clamp(150.0, 510.0);
-            final crest = (titleWidth * .15).clamp(39.0, 65.0);
-            final titleSize = titleWidth * .134;
-            final titleTop = math.max(
-              safe.top + 56 - crest / 2,
-              math.min(
-                size.height * .155,
-                doorTop - titleSize - crest * 1.08 - 32,
+      body: LayoutBuilder(
+        builder: (context, viewport) {
+          final size = viewport.biggest;
+          final safe = MediaQuery.paddingOf(context);
+          final width = size.width - safe.horizontal;
+          final playBottom = math.max(safe.bottom + 8, size.height * .065);
+          final playTop = size.height - playBottom - _HomePlay.height;
+          final titleWidth = math
+              .min(width * .85, size.height * .45)
+              .clamp(150.0, 510.0);
+          final titleHeight = titleWidth / HomeTitle.size.aspectRatio;
+
+          const door = .368;
+          const landing = .8;
+          const sceneSpan = landing - door;
+          const sceneMiddle = (landing + door) / 2;
+          final gap = size.height * .04;
+          final titleTop = math.max(
+            safe.top + math.max(4.0, 62 - titleWidth * HomeTitle.plaqueTop),
+            math.min(
+              size.height * .115,
+              playTop - titleHeight - size.width * 2 * sceneSpan - 2 * gap,
+            ),
+          );
+          final titleBottom = titleTop + titleHeight;
+          final opticalLift = gap * .3;
+          final center = (titleBottom + playTop) / 2 - opticalLift;
+          final availableHeight = (playTop - titleBottom - 2 * gap) / sceneSpan;
+          final artHeight = math.max(
+            math.min(size.width * 2, availableHeight),
+            math.max(
+              center / sceneMiddle,
+              (size.height - center) / (1 - sceneMiddle),
+            ),
+          );
+          final artTop = center - artHeight * sceneMiddle;
+          final ground = artTop + artHeight * landing;
+          final foolWidth = math.min(width * .49, size.height * .27);
+          const walking = Art.walkingFool;
+          final footOffset =
+              walking.pivot.dy * foolWidth / walking.rasterSize.width;
+
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              Positioned(
+                top: artTop,
+                height: artHeight,
+                left: 0,
+                right: 0,
+                child: IllustratedWorld(
+                  landscape: StoryLandscape.titleScreen,
+                  fit: artHeight < size.width * 2 ? BoxFit.fill : BoxFit.cover,
+                  alignment: Alignment.center,
+                  child: const SizedBox.expand(),
+                ),
               ),
-            );
-            final foolWidth = math.min(width * .49, size.height * .27);
-            final spaceBelow = size.height - ground - foolWidth * .07;
-            final playBottom = math.max(
-              safe.bottom + 8,
-              math.min(size.height * .065, spaceBelow - 72),
-            );
-            return Stack(
-              fit: StackFit.expand,
-              children: [
-                Positioned(
-                  left: safe.left + width * .055,
-                  bottom: math.max(spaceBelow, playBottom + 68),
-                  child: FoolSprite(width: foolWidth, art: Art.walkingFool),
+              Positioned(
+                left: safe.left + width * .055,
+                top: ground - footOffset,
+                child: FoolSprite(width: foolWidth, art: walking),
+              ),
+              Positioned(
+                top: titleTop,
+                left: safe.left + (width - titleWidth) / 2,
+                width: titleWidth,
+                child: HomeTitle(title: strings.appTitle),
+              ),
+              Positioned(
+                top: safe.top + 6,
+                right: safe.right + 14,
+                child: TrailButton(
+                  tooltip: strings.settings,
+                  onPressed: () => _showSettings(context),
+                  icon: const PaintedIcon(TrailArt.settings, size: 29),
+                  diameter: 42,
                 ),
-                Positioned(
-                  top: titleTop,
-                  left: (size.width - titleWidth) / 2,
-                  width: titleWidth,
-                  child: Stack(
-                    alignment: Alignment.topCenter,
-                    children: [
-                      Padding(
-                        padding: EdgeInsets.only(top: crest / 2),
-                        child: SizedBox(
-                          width: titleWidth,
-                          child: StoryPlaque(
-                            title: strings.appTitle,
-                            borderColor: ChapterPainting.fool.accent,
-                            titleColor: ChapterPainting.fool.ink,
-                            titleSize: titleSize,
-                            topPadding: crest * .58,
-                            singleLine: true,
-                          ),
-                        ),
-                      ),
-                      SizedBox.square(
-                        dimension: crest,
-                        child: ChapterMedallion(
-                          chapter: ChapterPainting.fool,
-                          child: CustomPaint(painter: const _HomeStar()),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Positioned(
-                  top: safe.top + 6,
-                  right: safe.right + 14,
-                  child: TrailButton(
-                    tooltip: strings.settings,
-                    onPressed: () => _showSettings(context),
-                    icon: const PaintedIcon(TrailArt.settings, size: 29),
-                    diameter: 42,
-                  ),
-                ),
-                Positioned(
-                  bottom: playBottom,
-                  left: 0,
-                  right: 0,
-                  child: Center(
-                    child: SizedBox(
-                      width: (width * .54).clamp(160.0, 270.0),
-                      child: _HomePlay(
-                        label: strings.play,
-                        onPressed: () => onPlay(context),
-                      ),
+              ),
+              Positioned(
+                bottom: playBottom,
+                left: safe.left,
+                right: safe.right,
+                child: Center(
+                  child: SizedBox(
+                    width: (width * .54).clamp(160.0, 270.0),
+                    child: _HomePlay(
+                      label: strings.play,
+                      onPressed: () => onPlay(context),
                     ),
                   ),
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-class _HomeStar extends CustomPainter {
-  const _HomeStar();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = size.center(Offset.zero);
-    final radius = size.shortestSide * .39;
-    final points = [
-      for (var i = 0; i < 8; i++)
-        center +
-            Offset.fromDirection(
-              i * math.pi / 4,
-              i.isEven ? radius : radius * .32,
-            ),
-    ];
-    final pen = Paint();
-    for (var i = 0; i < 8; i++) {
-      canvas.drawPath(
-        Path()..addPolygon([center, points[i], points[(i + 1) % 8]], true),
-        pen..color = i.isEven ? Colors.white : ChapterPainting.fool.tint,
-      );
-    }
-  }
-
-  @override
-  bool shouldRepaint(_HomeStar oldDelegate) => false;
-}
-
 class _HomePlay extends StatelessWidget {
   const _HomePlay({required this.label, required this.onPressed});
 
+  static const height = 62.0;
   final String label;
   final VoidCallback onPressed;
 
@@ -714,7 +682,7 @@ class _HomePlay extends StatelessWidget {
       textStyle: buttonType(context, 26),
     ),
     child: Container(
-      height: 52,
+      height: height - 10,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(11),
