@@ -693,9 +693,16 @@ final class BoardUiHarness {
       expect(control, isNull, reason: label);
     }
     final counters = tester.getRect(goals);
+    final first = deal.level.goals.keys.first;
+    final firstIcon = find.byKey(ValueKey('goal-icon-${first.symbol}'));
     expect(
-      counters.center,
-      offsetMoreOrLessEquals(readout.center, epsilon: .01),
+      tester.getRect(firstIcon).center.dx - bounds.left,
+      lessThanOrEqualTo(BoardStyle.readoutHeight / 2 + .01),
+      reason: label,
+    );
+    expect(
+      counters.centerLeft,
+      offsetMoreOrLessEquals(readout.centerLeft, epsilon: .01),
       reason: label,
     );
     for (final rank in deal.level.goals.keys.where((tile) => tile.numbered)) {
@@ -807,11 +814,7 @@ final class BoardUiHarness {
     final suitBadge = top.readout;
     _inside(suitPanel, suitBadge, 'suit panel');
     _inside(suitBadge, rail, 'suit rail');
-    expect(
-      suitPanel.left - suitBadge.left,
-      closeTo(suitBadge.right - suitPanel.right, .01),
-      reason: label,
-    );
+    expect(suitPanel.left, closeTo(bounds.left, .01), reason: label);
     expect(suitBadge.right, lessThan(moveBadge.left), reason: label);
     _inside(moveBadge, rail, 'move badge');
     _inside(moveText, moveBadge, 'move text');

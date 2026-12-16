@@ -404,7 +404,7 @@ class ElementGoals extends StatelessWidget {
     final goals = puzzle.elements!.goals;
     return ConstrainedBox(
       constraints: BoxConstraints(
-        maxWidth: goals.length * (preview ? 88.0 : 80.0),
+        maxWidth: goals.length * (preview ? 88.0 : BoardStyle.readoutHeight),
       ),
       child: SizedBox(
         height: preview ? 60 : BoardStyle.readoutHeight,

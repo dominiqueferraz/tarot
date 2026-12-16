@@ -144,6 +144,11 @@ void main() {
         await openPhase(tester, puzzle.id, strings: strings);
         final icon = find.byKey(const Key('target-suit-C4'));
         void expectSuit(Suit suit, int progress) {
+          final panel = tester.getRect(
+            find.byKey(const Key('fool-suit-panel')),
+          );
+          final grid = tester.getRect(find.byKey(const Key('fool-grid')));
+          expect(panel.left, closeTo(grid.left, .01));
           final painter =
               tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
           expect(painter.suit, suit);

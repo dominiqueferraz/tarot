@@ -349,8 +349,10 @@ class _BoardRail extends StatelessWidget {
               key: const Key('board-goals'),
               height: BoardStyle.readoutHeight,
               child: LayoutBuilder(
-                builder: (context, constraints) =>
-                    Center(child: goals(constraints.maxWidth)),
+                builder: (context, constraints) => Align(
+                  alignment: Alignment.centerLeft,
+                  child: goals(constraints.maxWidth),
+                ),
               ),
             ),
           ),
