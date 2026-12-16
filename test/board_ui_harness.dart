@@ -423,24 +423,54 @@ final class BoardUiHarness {
     if (puzzle.elements != null) {
       final level = int.parse(puzzle.id);
       final scene = ChapterPanorama.forLevel(level);
-      expect(world.asset, scene.asset, reason: label);
-      final bounds = scene.frame(
-        header,
-        Rect.fromLTWH(0, 0, screen.width, tray.top),
+      final landscape = screen.width > screen.height;
+      expect(world.asset, scene.assetFor(landscape), reason: label);
+      final wide = stage.right < tray.left;
+      final bounds = GameViewport.isLarge(screen.size)
+          ? scene.stageFrame(stage, screen.size)
+          : scene.frame(
+              header,
+              Rect.fromLTWH(0, 0, screen.width, tray.top),
+              centerX: stage.center.dx,
+            );
+      final view = scene.framing(
+        bounds,
+        viewport: screen.size,
+        subjectWidth: stage.width,
+      );
+      final focus = landscape ? scene.wide : scene.near;
+      final scale = view.destination.width / view.source.width;
+      final center =
+          view.destination.left + (focus.center.dx - view.source.left) * scale;
+      expect(center, closeTo(header.center.dx, .01), reason: label);
+      final paintedWidth = focus.width * scale;
+      final paintedHeight = focus.height * scale;
+      expect(
+        paintedWidth,
+        lessThanOrEqualTo(stage.width - 5.99),
+        reason: label,
+      );
+      expect(
+        paintedHeight,
+        lessThanOrEqualTo(bounds.height * .8 + .01),
+        reason: label,
+      );
+      expect(
+        paintedWidth >= stage.width - 6.01 ||
+            paintedHeight >= bounds.height * .8 - .01,
+        isTrue,
+        reason: label,
       );
       expect(bounds.top, greaterThan(header.bottom), reason: label);
-      expect(bounds.bottom, lessThan(tray.top), reason: label);
-      expect(
-        bounds.width,
-        lessThanOrEqualTo(screen.width + .01),
-        reason: label,
-      );
-      expect(
-        bounds.size.aspectRatio,
-        greaterThanOrEqualTo(scene.subjectAspect - .001),
-        reason: label,
-      );
-      expect(bounds.center.dx, closeTo(screen.width / 2, .01), reason: label);
+      expect(bounds.center.dx, closeTo(header.center.dx, .01), reason: label);
+      if (wide) {
+        expect(stage.right, lessThan(tray.left), reason: label);
+        expect(center + paintedWidth / 2, lessThan(tray.left), reason: label);
+        expect(bounds.bottom, lessThan(screen.height), reason: label);
+      } else {
+        expect(bounds.bottom, lessThan(tray.top), reason: label);
+        expect(bounds.center.dx, closeTo(tray.center.dx, .01), reason: label);
+      }
     } else {
       final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
       final composition = GameplayComposition.forScene(puzzle.scene);
@@ -557,7 +587,21 @@ final class BoardUiHarness {
     final readout = tester.getRect(find.byKey(const Key('board-goals')));
     final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
     final screen = tester.getRect(find.byType(GameplayPainting));
-    expect(tray.center.dx, closeTo(screen.center.dx, .01), reason: label);
+    final world = tester.widget<GameplayPainting>(
+      find.byType(GameplayPainting),
+    );
+    final padding = MediaQuery.paddingOf(
+      tester.element(find.byType(GameplayPainting)),
+    );
+    final safeCenter = screen.center.dx + (padding.left - padding.right) / 2;
+    final art = tester.getRect(find.byKey(world.artAnchor));
+    final wide = art.right < tray.left;
+    if (wide) {
+      expect(tray.center.dx, greaterThan(safeCenter), reason: label);
+      expect(tray.right, lessThan(screen.right - padding.right), reason: label);
+    } else {
+      expect(tray.center.dx, closeTo(safeCenter, .01), reason: label);
+    }
     expect(
       tray.width,
       lessThanOrEqualTo(screen.width - 12 + .01),
@@ -572,11 +616,17 @@ final class BoardUiHarness {
     ]) {
       expect(inset, closeTo(10, .01), reason: label);
     }
-    if (tray.width < screen.width - 12 - .01) {
-      final world = tester.widget<GameplayPainting>(
-        find.byType(GameplayPainting),
-      );
-      final art = tester.getRect(find.byKey(world.artAnchor));
+    if (world.chapter != null && GameViewport.isLarge(screen.size)) {
+      expect(bounds.size.longestSide, lessThanOrEqualTo(480.01), reason: label);
+      expect(art.height, greaterThanOrEqualTo(53.99), reason: label);
+      if (wide) {
+        expect(
+          (art.left + tray.right) / 2,
+          closeTo(safeCenter, .01),
+          reason: label,
+        );
+      }
+    } else if (tray.width < screen.width - padding.horizontal - 12 - .01) {
       expect(
         art.height,
         lessThanOrEqualTo(BoardStyle.minSceneHeight + .01),

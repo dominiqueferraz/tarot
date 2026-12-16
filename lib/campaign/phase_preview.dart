@@ -49,6 +49,7 @@ class PhasePreview extends StatelessWidget {
       chapter: chapter,
       child: PaperDialog(
         key: const Key('phase-preview'),
+        maxWidth: GameViewport.previewWidth(MediaQuery.sizeOf(context)),
         title: words.title,
         backdrop: _Deck(chapter),
         pinHeader: true,

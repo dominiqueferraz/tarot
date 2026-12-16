@@ -1226,6 +1226,9 @@ void main() {
         (const Size(320, 568), 20.0, 0.0, 1.0),
         (const Size(402, 874), 62.0, 34.0, 1.0),
         (const Size(600, 600), 24.0, 20.0, 1.0),
+        (const Size(650, 650), 24.0, 20.0, 1.0),
+        (const Size(951, 669), 24.0, 24.0, 1.0),
+        (const Size(1194, 834), 24.0, 20.0, 1.0),
         (const Size(320, 640), 20.0, 12.0, 1.0),
         (const Size(390, 844), 47.0, 34.0, 1.5),
         (const Size(375, 667), 20.0, 0.0, 1.0),
@@ -1280,6 +1283,109 @@ void main() {
       }
     },
   );
+
+  testWidgets('Duo foreground follows each horizontal safe area inset', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(466, 678);
+    addTearDown(tester.view.reset);
+    for (final (left, right) in [(0.0, 84.0), (84.0, 0.0), (16.0, 62.0)]) {
+      tester.view.padding = FakeViewPadding(
+        left: left,
+        right: right,
+        bottom: 34,
+      );
+      final safeLeft = left;
+      final safeRight = tester.view.physicalSize.width - right;
+      final center = (safeLeft + safeRight) / 2;
+      void inside(Finder finder) {
+        final bounds = tester.getRect(finder);
+        expect(bounds.left, greaterThanOrEqualTo(safeLeft));
+        expect(bounds.right, lessThanOrEqualTo(safeRight));
+      }
+
+      void centered(Finder finder) {
+        inside(finder);
+        expect(tester.getCenter(finder).dx, closeTo(center, .01));
+      }
+
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(right),
+          initialCardEdition: CardEdition.scenic,
+          catalog: launchCatalogs['element']!,
+          artwork: artwork,
+          initialLanguage: 'en',
+        ),
+      );
+      await tester.pumpAndSettle();
+      centered(find.byType(HomeTitle));
+      inside(find.byTooltip(english.settings));
+      final play = find.text(english.play);
+      centered(play);
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      centered(find.byKey(const Key('campaign-trail')));
+      await tester.tap(find.byKey(const Key('phase-001')));
+      await tester.pumpAndSettle();
+      centered(find.byType(DialogPanel));
+      final preview = tester.getRect(find.byType(DialogPanel));
+      expect(
+        preview.width,
+        closeTo(math.min(358.0, safeRight - safeLeft - 52), .01),
+      );
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      centered(find.byKey(const Key('element-board')));
+      centered(find.byType(StoryPlaque));
+      inside(find.byTooltip(english.howToPlay));
+      inside(find.byTooltip(english.returnToPath));
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('large Path titles stay aligned with the trail across rotation', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialCardEdition: CardEdition.scenic,
+        catalog: launchCatalogs['element']!,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await tester.tap(find.text(english.play));
+    await tester.pumpAndSettle();
+    for (final size in [
+      const Size(669, 951),
+      const Size(951, 669),
+      const Size(1024, 1366),
+    ]) {
+      tester.view.physicalSize = size;
+      tester.view.padding = const FakeViewPadding(
+        left: 36,
+        top: 24,
+        bottom: 20,
+      );
+      await tester.pumpAndSettle();
+      final center = (size.width + 36) / 2;
+      final trail = tester.getRect(find.byKey(const Key('campaign-trail')));
+      final title = tester.getRect(find.byKey(const Key('view-fool-journey')));
+      final controls = tester
+          .getRect(find.byTooltip(english.home))
+          .expandToInclude(tester.getRect(find.byTooltip(english.howToPlay)));
+      final lives = tester.getRect(find.byType(LivesIndicator));
+      expect(trail.center.dx, closeTo(center, .01));
+      expect(title.center.dx, closeTo(center, .01));
+      expect(controls.right, lessThanOrEqualTo(title.left));
+      expect(lives.left, greaterThanOrEqualTo(title.right));
+      expect((controls.center.dx + lives.center.dx) / 2, closeTo(center, .01));
+    }
+  });
 
   testWidgets(
     'Home and the opening Path share the clay Fool and chapter icons',

@@ -228,7 +228,7 @@ class _CampaignPageState extends State<CampaignPage> {
     ),
   );
 
-  Widget _pathControls(BuildContext context, AppLocalizations strings) {
+  Widget _pathNavigation(BuildContext context, AppLocalizations strings) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
         IconButton(
           tooltip: label,
@@ -240,25 +240,79 @@ class _CampaignPageState extends State<CampaignPage> {
           icon: PaintedIcon(art, size: 46),
         );
 
-    return Column(
-      mainAxisSize: MainAxisSize.min,
+    return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 3,
+      spacing: 8,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          spacing: 8,
+        control(TrailArt.home, strings.home, () => Navigator.of(context).pop()),
+        control(TrailArt.help, strings.howToPlay, () => _showHelp(context)),
+      ],
+    );
+  }
+
+  Widget _pathHeader(
+    BuildContext context,
+    AppLocalizations strings, {
+    required ChapterPalette? balanced,
+    required EdgeInsetsDirectional padding,
+    required double bleed,
+    required double titleWidth,
+    required Widget title,
+  }) {
+    final navigation = _pathNavigation(context, strings);
+    final lives = LivesIndicator(lives: widget.lives, onPath: true);
+    final plaque = SizedBox(width: titleWidth, child: title);
+    if (balanced != null) {
+      Widget side(Widget child) => SizedBox(
+        width: 120 + padding.horizontal,
+        child: Center(child: child),
+      );
+      return IntrinsicHeight(
+        child: Stack(
           children: [
-            control(
-              TrailArt.home,
-              strings.home,
-              () => Navigator.of(context).pop(),
+            Positioned.fill(
+              top: 4,
+              bottom: 4,
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  color: balanced.mist,
+                  border: Border.all(color: balanced.accent),
+                  borderRadius: BorderRadius.circular(14),
+                ),
+              ),
             ),
-            control(TrailArt.help, strings.howToPlay, () => _showHelp(context)),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [side(navigation), plaque, side(lives)],
+            ),
           ],
         ),
-        LivesIndicator(lives: widget.lives, onPath: true),
-      ],
+      );
+    }
+    return IntrinsicHeight(
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          SizedBox(
+            width: 120 + padding.horizontal,
+            child: StoryEdgeControl(
+              paperPanel: true,
+              leading: true,
+              bleed: bleed,
+              padding: padding,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                mainAxisAlignment: MainAxisAlignment.center,
+                spacing: 3,
+                children: [navigation, lives],
+              ),
+            ),
+          ),
+          const Spacer(),
+          plaque,
+        ],
+      ),
     );
   }
 
@@ -377,7 +431,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final puzzles = widget.catalog.puzzles;
     final hasWinter = puzzles.any((p) => p.scene.isWinter);
     final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
-    final bottomInset = math.max(9.0, MediaQuery.paddingOf(context).bottom);
+    final large = GameViewport.isLarge(MediaQuery.sizeOf(context));
+    final safe = MediaQuery.paddingOf(context);
+    final bottomInset = math.max(9.0, safe.bottom);
     final map = ValueListenableBuilder<CampaignProgress>(
       valueListenable: widget.progress,
       builder: (context, progress, _) => LayoutBuilder(
@@ -412,7 +468,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 _mountainBand(position.viewportDimension, remaining);
           },
           child: SafeArea(
-            minimum: const EdgeInsets.fromLTRB(7, 5, 7, 9),
+            minimum: EdgeInsets.fromLTRB(safe.left + 7, 5, safe.right + 7, 9),
             child: LayoutBuilder(
               builder: (context, frame) {
                 final chapter = ChapterTheme.paletteOf(context);
@@ -422,12 +478,22 @@ class _CampaignPageState extends State<CampaignPage> {
                 final gap = chapter == null ? 12.0 : 0.0;
                 final controlsWidth = 120 + controlsPadding.horizontal;
                 final titleInset = controlsWidth + gap;
-                final titleWidth = frame.maxWidth - titleInset;
-                final titleCenter =
-                    titleWidth / 2 +
-                    (Directionality.of(context) == TextDirection.ltr
-                        ? titleInset
-                        : 0);
+                final balance =
+                    large &&
+                    chapter != null &&
+                    frame.maxWidth >= 2 * titleInset + 240;
+                final titleWidth = balance
+                    ? math.min(
+                        frame.maxWidth - 2 * titleInset,
+                        BoardStyle.headerWidth,
+                      )
+                    : frame.maxWidth - titleInset;
+                final titleCenter = balance
+                    ? frame.maxWidth / 2
+                    : titleWidth / 2 +
+                          (Directionality.of(context) == TextDirection.ltr
+                              ? titleInset
+                              : 0);
                 return ValueListenableBuilder<CampaignProgress>(
                   valueListenable: widget.progress,
                   child: map,
@@ -442,121 +508,87 @@ class _CampaignPageState extends State<CampaignPage> {
                     ),
                     child: Column(
                       children: [
-                        IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            spacing: gap,
-                            children: [
-                              SizedBox(
-                                width: controlsWidth,
-                                child: StoryEdgeControl(
-                                  paperPanel: true,
-                                  leading: true,
-                                  bleed: leadingBleed,
-                                  padding: controlsPadding,
-                                  child: _pathControls(context, strings),
+                        _pathHeader(
+                          context,
+                          strings,
+                          balanced: balance ? chapter : null,
+                          padding: controlsPadding,
+                          bleed: leadingBleed,
+                          titleWidth: titleWidth,
+                          title: ListenableBuilder(
+                            listenable: _scroll,
+                            builder: (context, _) {
+                              final index = _position(progress.unlockedIndex)
+                                  .round();
+                              final chapters = [
+                                (
+                                  strings.foolChapter,
+                                  strings.foolPrologueSubtitle,
                                 ),
-                              ),
-                              Expanded(
-                                child: ListenableBuilder(
-                                  listenable: _scroll,
-                                  builder: (context, _) {
-                                    final index = _position(
-                                      progress.unlockedIndex,
-                                    ).round();
-                                    final chapters = [
-                                      (
-                                        strings.foolChapter,
-                                        strings.foolPrologueSubtitle,
-                                      ),
-                                      if (hasWinter)
-                                        (
-                                          strings.winterMagician,
-                                          strings.winterCity,
-                                        ),
-                                      if (puzzles.any((p) => p.scene.isArchive))
-                                        (
-                                          DeckTradition.of(context)
-                                              .popess(strings),
-                                          strings.archiveChapter,
-                                        ),
-                                      if (puzzles.any((p) => p.scene.isOrchard))
-                                        (
-                                          strings.empressCard,
-                                          strings.orchardChapter,
-                                        ),
-                                      if (puzzles.any((p) => p.scene.isBridge))
-                                        (
-                                          strings.emperorCard,
-                                          strings.bridgeChapter,
-                                        ),
-                                      if (puzzles.any((p) => p.scene.isFoundry))
-                                        (
-                                          DeckTradition.of(context)
-                                              .pope(strings),
-                                          strings.foundryChapter,
-                                        ),
-                                    ];
-                                    final scene = puzzles[index].scene;
-                                    final title = scene.isFoundry
-                                        ? DeckTradition.of(context)
-                                              .pope(strings)
-                                        : scene.isBridge
-                                        ? strings.emperorCard
-                                        : scene.isOrchard
-                                        ? strings.empressCard
-                                        : scene.isArchive
-                                        ? DeckTradition.of(context)
-                                              .popess(strings)
-                                        : scene.isWinter
-                                        ? strings.winterMagician
-                                        : strings.foolChapter;
-                                    final selected = chapters.indexWhere(
-                                      (c) => c.$1 == title,
-                                    );
-                                    Widget plaque((String, String) entry) =>
-                                        StoryPlaque(
-                                          title: entry.$1,
-                                          titleColor: chapter?.ink,
-                                          singleLine: chapter != null,
-                                          borderColor: chapter?.accent,
-                                          horizontalPadding: chapter == null
-                                              ? 15
-                                              : 8,
-                                          subtitle: entry.$2,
-                                          subtitleStyle: _pathSubtitleStyle
-                                              .copyWith(
-                                                color:
-                                                    chapter?.ink ??
-                                                    const Color(0xFF6A4930),
-                                              ),
-                                          leading: const PaintedIcon(
-                                            TrailArt.cards,
-                                            size: _pathCardIconSize,
-                                          ),
-                                          titleSize: (titleWidth * .16).clamp(
-                                            23.0,
-                                            34.0,
-                                          ),
-                                          animateTitle: chapter != null,
-                                        );
-                                    return _journeyButton(
-                                      context,
-                                      strings,
-                                      chapter == null
-                                          ? IndexedStack(
-                                              index: selected,
-                                              sizing: StackFit.passthrough,
-                                              children: chapters
-                                                  .map(plaque)
-                                                  .toList(),
-                                            )
-                                          : plaque(chapters[selected]),
-                                    );
-                                  },
+                                if (hasWinter)
+                                  (strings.winterMagician, strings.winterCity),
+                                if (puzzles.any((p) => p.scene.isArchive))
+                                  (
+                                    DeckTradition.of(context).popess(strings),
+                                    strings.archiveChapter,
+                                  ),
+                                if (puzzles.any((p) => p.scene.isOrchard))
+                                  (strings.empressCard, strings.orchardChapter),
+                                if (puzzles.any((p) => p.scene.isBridge))
+                                  (strings.emperorCard, strings.bridgeChapter),
+                                if (puzzles.any((p) => p.scene.isFoundry))
+                                  (
+                                    DeckTradition.of(context).pope(strings),
+                                    strings.foundryChapter,
+                                  ),
+                              ];
+                              final scene = puzzles[index].scene;
+                              final title = scene.isFoundry
+                                  ? DeckTradition.of(context).pope(strings)
+                                  : scene.isBridge
+                                  ? strings.emperorCard
+                                  : scene.isOrchard
+                                  ? strings.empressCard
+                                  : scene.isArchive
+                                  ? DeckTradition.of(context).popess(strings)
+                                  : scene.isWinter
+                                  ? strings.winterMagician
+                                  : strings.foolChapter;
+                              final selected = chapters.indexWhere(
+                                (c) => c.$1 == title,
+                              );
+                              Widget plaque(
+                                (String, String) entry,
+                              ) => StoryPlaque(
+                                title: entry.$1,
+                                titleColor: chapter?.ink,
+                                singleLine: chapter != null,
+                                borderColor: chapter?.accent,
+                                horizontalPadding: chapter == null ? 15 : 8,
+                                subtitle: entry.$2,
+                                subtitleStyle: _pathSubtitleStyle.copyWith(
+                                  color:
+                                      chapter?.ink ?? const Color(0xFF6A4930),
                                 ),
-                              ),
-                            ],
+                                leading: const PaintedIcon(
+                                  TrailArt.cards,
+                                  size: _pathCardIconSize,
+                                ),
+                                titleSize: (titleWidth * .16).clamp(23.0, 34.0),
+                                animateTitle: chapter != null,
+                              );
+                              return _journeyButton(
+                                context,
+                                strings,
+                                chapter == null
+                                    ? IndexedStack(
+                                        index: selected,
+                                        sizing: StackFit.passthrough,
+                                        children: chapters.map(plaque).toList(),
+                                      )
+                                    : plaque(chapters[selected]),
+                              );
+                            },
                           ),
                         ),
                         const SizedBox(height: _mapHeaderGap),

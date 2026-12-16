@@ -43,8 +43,6 @@ class IllustratedBoardLayout extends StatefulWidget {
     super.key,
   });
 
-  static const safeInsets = EdgeInsets.fromLTRB(6, 5, 6, 9);
-
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final int phase;
@@ -70,55 +68,131 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
+    final safe = MediaQuery.paddingOf(context);
     final archive = widget.puzzle.elements == null;
     final chapter = archive
         ? ChapterPainting.fool
         : ChapterPainting.forLevel(widget.phase) ?? ChapterPainting.fool;
+    final header = ChapterTheme(
+      chapter: chapter,
+      child: _chapterHeader(strings, chapter),
+    );
     return Scaffold(
       body: GameplayPainting(
         scene: widget.puzzle.scene,
         level: ChapterPainting.levelFor(widget.puzzle),
         artwork: widget.artwork,
         artAnchor: _artAnchor,
+        landscape: MediaQuery.orientationOf(context) == Orientation.landscape,
         headerAnchor: _headerAnchor,
         trayAnchor: _trayAnchor,
         feedback: widget.feedback,
         animation: widget.animation,
         child: SafeArea(
-          minimum: IllustratedBoardLayout.safeInsets,
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 1),
-                child: ChapterTheme(
-                  chapter: chapter,
-                  child: _chapterHeader(strings, chapter),
-                ),
-              ),
-              if (archive)
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: ConstrainedBox(
-                    constraints: const BoxConstraints(
-                      minHeight: BoardStyle.headingStatusHeight,
-                      maxWidth: BoardStyle.headerWidth - 24,
+          minimum: EdgeInsets.fromLTRB(safe.left + 6, 5, safe.right + 6, 9),
+          child: _large
+              ? LayoutBuilder(
+                  builder: (context, box) =>
+                      _largeBoard(chapter, box.biggest, header),
+                )
+              : Column(
+                  children: [
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 1),
+                      child: header,
                     ),
-                    child: widget.headerStatus,
-                  ),
+                    if (archive)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(
+                            minHeight: BoardStyle.headingStatusHeight,
+                            maxWidth: BoardStyle.headerWidth - 24,
+                          ),
+                          child: widget.headerStatus,
+                        ),
+                      ),
+                    Expanded(
+                      child: Padding(
+                        padding: archive
+                            ? const EdgeInsets.only(top: 3, bottom: 7)
+                            : EdgeInsets.zero,
+                        child: LayoutBuilder(
+                          builder: (context, box) => _boardArea(chapter, box),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
-              Expanded(
-                child: Padding(
-                  padding: archive
-                      ? const EdgeInsets.only(top: 3, bottom: 7)
-                      : EdgeInsets.zero,
-                  child: LayoutBuilder(
-                    builder: (context, box) => _boardArea(chapter, box),
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
+      ),
+    );
+  }
+
+  Widget _scene(double width, double height) => SizedBox(
+    key: gameplaySceneKey(widget.puzzle.scene),
+    height: height,
+    width: width,
+    child: SizedBox.expand(key: _artAnchor),
+  );
+
+  Widget _largeBoard(ChapterPainting chapter, Size safe, Widget header) {
+    final grid = widget.puzzle.size;
+    const inset = BoardStyle.trayInset;
+    const rail = BoardStyle.readoutHeight + 3 * inset;
+    final preferredCell = math.min(
+      BoardStyle.maxCellSide,
+      BoardStyle.maxGridSide / math.max(grid.columns, grid.rows),
+    );
+    const painting = Size(540, 300);
+    final gap = ((safe.shortestSide - 520) * .08).clamp(0.0, 28.0);
+    final height = safe.height - 2 * gap;
+    final stackSpace = height - _headingHeight - rail - 2 * gap;
+    final rowSpace = safe.width * .91 - 2 * inset - 2 * gap;
+    final stackScale =
+        stackSpace / (preferredCell * grid.rows + painting.height);
+    final rowScale = rowSpace / (preferredCell * grid.columns + painting.width);
+    final split = rowSpace >= 620 && rowScale > stackScale;
+    final scale = split ? rowScale : stackScale;
+    final maxGridHeight = split
+        ? height - rail
+        : stackSpace - BoardStyle.minSceneHeight;
+    final minCell = math.max(42.0, BoardStyle.resultMinWidth / grid.columns);
+    final cell = math.min(
+      maxGridHeight / grid.rows,
+      math.min(preferredCell, math.max(minCell, preferredCell * scale)),
+    );
+    final boardWidth = cell * grid.columns;
+    final artWidth = split
+        ? math.min(600.0, rowSpace - boardWidth)
+        : math.min(780.0, safe.width - 2 * gap);
+    final artHeight = math.min(
+      artWidth / PaintedPuzzleScene.aspectRatio,
+      split ? height - _headingHeight - gap : stackSpace - cell * grid.rows,
+    );
+    final artGap =
+        !split && GameViewport.isPortraitTablet(MediaQuery.sizeOf(context))
+        ? math.min(gap, BoardStyle.sceneGap)
+        : gap;
+    final illustration = SizedBox(
+      width: artWidth,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: artGap,
+        children: [header, _scene(artWidth, artHeight + 2 * (gap - artGap))],
+      ),
+    );
+    final tray = _tray(
+      boardWidth,
+      chapter: chapter,
+      showResult: widget.result != null,
+    );
+    return Center(
+      child: Flex(
+        direction: split ? Axis.horizontal : Axis.vertical,
+        mainAxisSize: MainAxisSize.min,
+        spacing: split ? 2 * gap : artGap,
+        children: [illustration, tray],
       ),
     );
   }
@@ -134,24 +208,30 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     final reserved = widget.puzzle.elements == null
         ? BoardStyle.headingStatusHeight
         : 0.0;
+    final gridSpace = available - (_inlineNumber ? _numberOffset : 0.0);
     final minScene = math.min(
       BoardStyle.minSceneHeight - reserved,
-      available * .2,
+      gridSpace * .2,
     );
     final boardWidth = math.min(
       box.maxWidth - 2 * inset,
-      (available - minScene) * grid.aspectRatio,
+      (gridSpace - minScene) * grid.aspectRatio,
     );
     final boardHeight = boardWidth / grid.aspectRatio;
     final sceneHeight = available - boardHeight;
     final resultOnBoard =
         boardHeight >= BoardStyle.resultMinHeight &&
         boardWidth >= BoardStyle.resultMinWidth;
-    final board = _tableau(
-      sceneHeight,
-      boardWidth,
-      chapter: chapter,
-      showResult: widget.result != null && resultOnBoard,
+    final board = Column(
+      children: [
+        _scene(boardWidth, sceneHeight),
+        const SizedBox(height: BoardStyle.sceneGap),
+        _tray(
+          boardWidth,
+          chapter: chapter,
+          showResult: widget.result != null && resultOnBoard,
+        ),
+      ],
     );
     final content = Align(alignment: Alignment.topCenter, child: board);
     return widget.result != null && !resultOnBoard
@@ -165,11 +245,48 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         : content;
   }
 
+  bool get _large =>
+      GameViewport.isLarge(MediaQuery.sizeOf(context)) &&
+      widget.puzzle.elements != null;
+  bool get _compact => MediaQuery.sizeOf(context).height < 720;
+  double get _medallion => _compact ? 50 : 58;
+  bool get _inlineNumber =>
+      widget.puzzle.elements != null &&
+      !_large &&
+      _compact &&
+      MediaQuery.paddingOf(context).horizontal > 0;
+  double get _numberOffset => _medallion - 13;
+  double get _headingHeight =>
+      (_inlineNumber ? 0 : _numberOffset) + (_compact ? 76 : 94);
+
   Widget _chapterHeader(AppLocalizations strings, ChapterPainting chapter) {
-    final compact = MediaQuery.sizeOf(context).height < 720;
-    final size = compact ? 50.0 : 58.0;
-    final plaqueHeight = compact ? 76.0 : 94.0;
-    final offset = size - 13;
+    final large = _large;
+    final compact = _compact;
+    final inline = _inlineNumber;
+    final offset = inline ? 0.0 : _numberOffset;
+    final number = Semantics(
+      label: strings.puzzleNumber(widget.phase),
+      excludeSemantics: true,
+      child: SizedBox.square(
+        key: const Key('puzzle-phase-number'),
+        dimension: inline ? 28 : _medallion,
+        child: ChapterMedallion(
+          chapter: chapter,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                strings.puzzleIndex(widget.phase),
+                style: displayType(33)
+                    .copyWith(height: 1.1, color: const Color(0xFFFFFFFF)),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+
     Widget control(String tooltip, VoidCallback action, Widget icon) {
       return IconButton(
         tooltip: tooltip,
@@ -187,7 +304,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
       child: SizedBox(
         width: double.infinity,
-        height: offset + plaqueHeight,
+        height: _headingHeight,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -226,52 +343,34 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
               right: 57,
               child: StoryPlaque(
                 key: _headerAnchor,
+                leading: inline ? number : null,
                 title: widget.title,
                 subtitle: widget.objective,
                 singleLine: true,
-                titleSize: compact ? 20 : 24,
+                titleSize: large ? (compact ? 23 : 29) : (compact ? 20 : 24),
                 titleColor: chapter.ink,
                 borderColor: chapter.accent,
                 horizontalPadding: 6,
-                topPadding: compact ? 10 : 13,
+                topPadding: inline
+                    ? 5
+                    : compact
+                    ? 10
+                    : 13,
                 subtitleStyle: labelType.copyWith(
                   color: chapter.ink.withValues(alpha: .92),
-                  fontSize: 14,
+                  fontSize: large ? 17 : 14,
                   letterSpacing: .05,
                 ),
               ),
             ),
-            Semantics(
-              label: strings.puzzleNumber(widget.phase),
-              excludeSemantics: true,
-              child: SizedBox.square(
-                key: const Key('puzzle-phase-number'),
-                dimension: size,
-                child: ChapterMedallion(
-                  chapter: chapter,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 4),
-                    child: FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: Text(
-                        strings.puzzleIndex(widget.phase),
-                        style: displayType(
-                          33,
-                        ).copyWith(height: 1.1, color: const Color(0xFFFFFFFF)),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-            ),
+            if (!inline) number,
           ],
         ),
       ),
     );
   }
 
-  Widget _tableau(
-    double sceneHeight,
+  Widget _tray(
     double boardWidth, {
     required ChapterPainting chapter,
     required bool showResult,
@@ -279,45 +378,34 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     const inset = BoardStyle.trayInset;
     const railGap =
         inset - (BoardStyle.statusHeight - BoardStyle.readoutHeight) / 2;
-    return Column(
-      children: [
-        SizedBox(
-          key: gameplaySceneKey(widget.puzzle.scene),
-          height: sceneHeight,
-          width: boardWidth,
-          child: SizedBox.expand(key: _artAnchor),
+    return SizedBox(
+      key: const Key('puzzle-board-tray'),
+      width: boardWidth + 2 * inset,
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFFFFF),
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: chapter.accent, width: .85),
         ),
-        const SizedBox(height: BoardStyle.sceneGap),
-        SizedBox(
-          key: const Key('puzzle-board-tray'),
-          width: boardWidth + 2 * inset,
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: const Color(0xFFFFFFFF),
-              borderRadius: BorderRadius.circular(18),
-              border: Border.all(color: chapter.accent, width: .85),
-            ),
-            child: Padding(
-              key: _trayAnchor,
-              padding: const EdgeInsets.fromLTRB(inset, railGap, inset, inset),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _BoardRail(
-                    chapter: chapter,
-                    goals: widget.goals,
-                    remaining: widget.remaining,
-                    control: widget.control,
-                  ),
-                  const SizedBox(height: railGap),
-                  widget.board(boardWidth, showResult),
-                ],
+        child: Padding(
+          key: _trayAnchor,
+          padding: const EdgeInsets.fromLTRB(inset, railGap, inset, inset),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _BoardRail(
+                chapter: chapter,
+                goals: widget.goals,
+                remaining: widget.remaining,
+                control: widget.control,
               ),
-            ),
+              const SizedBox(height: railGap),
+              widget.board(boardWidth, showResult),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 }

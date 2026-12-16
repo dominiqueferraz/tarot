@@ -5,172 +5,307 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
 
-Future<Image> decode(String path) async {
-  final codec = await instantiateImageCodec(await File(path).readAsBytes());
-  try {
-    return (await codec.getNextFrame()).image;
-  } finally {
-    codec.dispose();
-  }
-}
-
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final scenes = <String, ChapterPanorama>{
-    for (var level = 1; level <= 140; level++)
-      ChapterPanorama.forLevel(level).asset: ChapterPanorama.forLevel(level),
-  };
+  test(
+    'both editions keep each launch setting and every chapter finale in play',
+    () {
+      expect(
+        ChapterPanorama.values.map((scene) => scene.assetFor(false)).toSet(),
+        hasLength(34),
+      );
+      for (final chapter in ChapterPainting.values) {
+        for (int level = chapter.first; level <= chapter.last; level++) {
+          final scene = ChapterPanorama.forLevel(level);
+          expect(scene.chapter, chapter);
+          expect(
+            scene.assetFor(false),
+            chapter.asset(level).replaceFirst('/chapters/', '/panoramas/'),
+          );
+        }
+      }
+    },
+  );
 
-  test('gameplay and launch settings change together, including finales', () {
-    expect(scenes, hasLength(34));
-    for (final chapter in ChapterPainting.values) {
-      for (int level = chapter.first; level <= chapter.last; level++) {
-        final scene = ChapterPanorama.forLevel(level);
-        expect(scene.chapter, chapter);
-        expect(
-          scene.asset,
-          chapter.asset(level).replaceFirst('/chapters/', '/panoramas/'),
+  test(
+    'side insets keep the subject over the grid and scenery across the screen',
+    () {
+      const window = Rect.fromLTWH(0, 0, 466, 399);
+      for (final center in [191.0, 275.0]) {
+        final header = Rect.fromCenter(
+          center: Offset(center, 65),
+          width: 250,
+          height: 76,
         );
+        for (final scene in ChapterPanorama.values) {
+          final frame = scene.frame(header, window, centerX: center);
+          expect(frame.center.dx, center);
+          expect(frame.left, lessThanOrEqualTo(window.left));
+          expect(frame.right, greaterThanOrEqualTo(window.right));
+          expect(frame.top, header.bottom + 3);
+          expect(frame.bottom, window.bottom - 3);
+        }
+      }
+    },
+  );
+
+  test('both views maximize the subject inside the slot with room to fade', () {
+    for (final scene in ChapterPanorama.values) {
+      for (final (width, stage, landscape) in [
+        (320.0, const Rect.fromLTWH(16, 165, 288, 60), false),
+        (402.0, const Rect.fromLTWH(16, 201, 370, 195), false),
+        (466.0, const Rect.fromLTWH(22, 120, 338, 62), false),
+        (669.0, const Rect.fromLTWH(55, 180, 559, 285), false),
+        (834.0, const Rect.fromLTWH(27, 175, 780, 420), false),
+        (1024.0, const Rect.fromLTWH(122, 175, 780, 420), false),
+        (951.0, const Rect.fromLTWH(49, 172, 432, 242), true),
+        (1194.0, const Rect.fromLTWH(69, 200, 580, 320), true),
+        (1366.0, const Rect.fromLTWH(129, 230, 600, 336), true),
+      ]) {
+        final viewport = Size(width, landscape ? 669 : 1210);
+        final frame = scene.stageFrame(stage, viewport);
+        final view = scene.framing(
+          frame,
+          viewport: viewport,
+          subjectWidth: stage.width,
+        );
+        final source = view.source;
+        final dest = view.destination;
+        final focus = landscape ? scene.wide : scene.near;
+        final reason = '${scene.name} at $width';
+        final scale = dest.width / source.width;
+        expect(
+          (Offset.zero & ChapterPanorama.sheet).inflate(.001).intersect(source),
+          source,
+          reason: reason,
+        );
+        expect(source.intersect(focus), focus, reason: reason);
+        expect(
+          focus.top - source.top,
+          greaterThanOrEqualTo(source.height * .10 - .001),
+          reason: reason,
+        );
+        expect(
+          source.bottom - focus.bottom,
+          greaterThanOrEqualTo(source.height * .10 - .001),
+          reason: reason,
+        );
+        expect(
+          source.center.dy,
+          closeTo(focus.center.dy, .001),
+          reason: reason,
+        );
+        final widthLeft = stage.width - 6 - focus.width * scale;
+        final heightLeft = frame.height * .8 - focus.height * scale;
+        expect(widthLeft, greaterThanOrEqualTo(-.001), reason: reason);
+        expect(heightLeft, greaterThanOrEqualTo(-.001), reason: reason);
+        expect(widthLeft < .001 || heightLeft < .001, isTrue, reason: reason);
+        expect(
+          dest.height / source.height,
+          closeTo(scale, .001),
+          reason: reason,
+        );
+        expect(
+          dest.top,
+          greaterThanOrEqualTo(stage.top + 2.999),
+          reason: reason,
+        );
+        expect(
+          dest.bottom,
+          lessThanOrEqualTo(stage.bottom - 2.999),
+          reason: reason,
+        );
+        final center = dest.left + (focus.center.dx - source.left) * scale;
+        expect(center, closeTo(stage.center.dx, .001), reason: reason);
+        expect(focus.width * scale, lessThan(stage.width), reason: reason);
+        if (stage.height > 100) {
+          expect(dest.left, lessThanOrEqualTo(.001), reason: reason);
+          expect(
+            dest.right,
+            greaterThanOrEqualTo(width - .001),
+            reason: reason,
+          );
+        }
       }
     }
   });
 
   test(
-    'proportional crops retain the central subject between both clearances',
+    'all gameplay textures decode and fade above and below the subject',
     () async {
-      const header = Rect.fromLTWH(64, 47, 262, 139);
-      for (final scene in scenes.values) {
-        final data = await ImmutableBuffer.fromFilePath(scene.asset);
-        final descriptor = await ImageDescriptor.encoded(data);
-        final size = Size(
-          descriptor.width.toDouble(),
-          descriptor.height.toDouble(),
+      final assets = <String>{};
+      for (final scene in ChapterPanorama.values) {
+        final preview = scene.chapter.asset(scene.start);
+        final previewCodec = await instantiateImageCodec(
+          await File(preview).readAsBytes(),
         );
-        descriptor.dispose();
-        data.dispose();
-        expect(size.longestSide, lessThanOrEqualTo(4096), reason: scene.asset);
-        for (final (width, height) in [
-          (320.0, 79.0),
-          (390.0, 126 + 1 / 3),
-          (430.0, 317.0),
-          (834.0, 52.0),
-          (1024.0, 52.0),
-          for (int i = 13; i <= 240; i++) (i * 10.0, 100.0),
-        ]) {
-          final window = Rect.fromLTWH(0, 0, width, header.bottom + height + 6);
-          final frame = scene.frame(header, window);
-          final (:source, :destination) = scene.framing(frame, size);
-          final reason = '${scene.asset} at $width × $height';
-          expect(
-            source.center.dx,
-            closeTo(size.width / 2, .001),
-            reason: reason,
+        final painting = (await previewCodec.getNextFrame()).image;
+        previewCodec.dispose();
+        await _checkPaper(painting, scene.paperColor, preview);
+        painting.dispose();
+        for (final landscape in [false, true]) {
+          final path = scene.assetFor(landscape);
+          expect(assets.add(path), isTrue);
+          final codec = await instantiateImageCodec(
+            await File(path).readAsBytes(),
           );
+          final image = (await codec.getNextFrame()).image;
+          codec.dispose();
+          await _checkPaper(image, scene.paperColor, path);
           expect(
-            source.size.aspectRatio,
-            greaterThanOrEqualTo(scene.subjectAspect - .001),
-            reason: reason,
+            Size(image.width.toDouble(), image.height.toDouble()),
+            ChapterPanorama.sheet,
           );
-          expect(
-            source.size.aspectRatio,
-            closeTo(destination.size.aspectRatio, .001),
-            reason: reason,
+          final frame = landscape
+              ? const Rect.fromLTWH(-240, 5, 1200, 210)
+              : const Rect.fromLTWH(0, 5, 390, 186);
+          final subjectWidth = landscape ? 420.0 : 370.0;
+          final view = scene.framing(
+            frame,
+            viewport: landscape ? const Size(1200, 800) : const Size(390, 844),
+            subjectWidth: subjectWidth,
           );
-          expect(source.left, greaterThanOrEqualTo(-.001), reason: reason);
-          expect(
-            source.bottom,
-            lessThanOrEqualTo(size.height + .001),
-            reason: reason,
+          final recording = PictureRecorder();
+          scene.paint(
+            Canvas(recording),
+            image,
+            frame,
+            viewport: landscape ? const Size(1200, 800) : const Size(390, 844),
+            subjectWidth: subjectWidth,
           );
-          expect(
-            destination.center.dx,
-            closeTo(width / 2, .001),
-            reason: reason,
+          final pic = recording.endRecording();
+          final result = await pic.toImage(
+            frame.right.floor(),
+            frame.bottom.ceil() + 5,
           );
-          expect(
-            destination.top,
-            greaterThanOrEqualTo(header.bottom + 2.999),
-            reason: reason,
-          );
-          expect(
-            destination.bottom,
-            lessThanOrEqualTo(window.bottom - 2.999),
-            reason: reason,
-          );
-          expect(
-            destination.width,
-            lessThanOrEqualTo(width + .001),
-            reason: reason,
-          );
-          if (source.width < size.width - .001) {
-            expect(destination.width, closeTo(width, .001), reason: reason);
+          final pixels = (await result.toByteData(
+            format: ImageByteFormat.rawRgba,
+          ))!;
+          final strip = view.destination;
+          for (final x in [0, frame.center.dx.floor(), result.width - 1]) {
+            int alpha(int y) => pixels.getUint8((y * result.width + x) * 4 + 3);
+            expect(alpha(0), 0);
+            expect(alpha(result.height - 1), 0);
+            final middle = alpha(strip.center.dy.floor());
+            if (scene == ChapterPanorama.curtain &&
+                x != frame.center.dx.floor()) {
+              expect(middle, lessThan(25), reason: '$path at $x');
+            } else {
+              expect(middle, 255, reason: path);
+            }
+            for (final edge in [strip.top.floor(), strip.bottom.ceil() - 1]) {
+              expect(
+                alpha(edge),
+                lessThanOrEqualTo(24),
+                reason: '$path at $x, $edge',
+              );
+            }
           }
+          result.dispose();
+          pic.dispose();
+          image.dispose();
         }
       }
+      expect(assets, hasLength(68));
     },
   );
 
-  test(
-    'phone and tablet views fade into the tint without bleeding across crops',
-    () async {
-      final fades = <String>{};
-      for (final scene in scenes.values) {
-        final image = await decode(scene.asset);
-        for (final (width, height) in [(390, 186), (375, 52), (1024, 52)]) {
-          final frame = Rect.fromLTWH(
-            0,
-            2,
-            width.toDouble(),
-            height.toDouble(),
-          );
-          final recorder = PictureRecorder();
-          scene.paint(Canvas(recorder), image, frame);
-          final picture = recorder.endRecording();
-          final output = await picture.toImage(width, height + 4);
-          final pixels = (await output.toByteData(
-            format: ImageByteFormat.rawRgba,
-          ))!;
-          output.dispose();
-          picture.dispose();
-          int alpha(int x, int y) => pixels.getUint8((y * width + x) * 4 + 3);
-          final reason = '${scene.asset} at $width × $height';
-          expect(
-            alpha(width ~/ 2, height ~/ 2 + 2),
-            greaterThan(230),
-            reason: reason,
-          );
-          for (final y in [1, 2, height + 1, height + 2]) {
-            final tint = scene.chapter.tint.toARGB32();
-            int maxChange = 0;
-            int maxAlpha = 0;
-            for (var x = 0; x < width; x++) {
-              final a = alpha(x, y);
-              if (a > maxAlpha) maxAlpha = a;
-              for (int c = 0; c < 3; c++) {
-                final channel = (tint >> (16 - c * 8)) & 255;
-                final diff =
-                    (pixels.getUint8((y * width + x) * 4 + c) -
-                            (a * channel / 255).round())
-                        .abs();
-                if (diff > maxChange) maxChange = diff;
-              }
-            }
-            expect(maxAlpha, lessThanOrEqualTo(24), reason: '$reason edge $y');
-            expect(maxChange, lessThanOrEqualTo(3), reason: '$reason edge $y');
-          }
-          if (width == 390) {
-            final signature = [
-              for (var x = 5; x < width; x += 10) ...[
-                alpha(x, 17),
-                alpha(x, height - 13),
-              ],
-            ];
-            expect(fades.add(signature.join(',')), isTrue, reason: reason);
+  test('sky and ground fade gradually while ink stays legible', () async {
+    for (final (width, height) in [(390, 186), (390, 80), (1024, 52)]) {
+      final scene = ChapterPanorama.lamplight;
+      final frame = Rect.fromLTWH(0, 0, width.toDouble(), height.toDouble());
+      final view = scene.framing(
+        frame,
+        viewport: Size(width.toDouble(), 1366),
+        subjectWidth: frame.width,
+      );
+      final source = PictureRecorder();
+      Canvas(source)
+        ..drawColor(const Color(0xFFE0DAD5), BlendMode.src)
+        ..drawRect(
+          Rect.fromCenter(
+            center: view.source.center,
+            width: view.source.width / 4,
+            height: view.source.height,
+          ),
+          Paint()..color = const Color(0xFF403035),
+        );
+      final original = source.endRecording();
+      final image = await original.toImage(4096, 887);
+      final recording = PictureRecorder();
+      scene.paint(
+        Canvas(recording)..scale(2),
+        image,
+        frame,
+        viewport: Size(width.toDouble(), 1366),
+        subjectWidth: frame.width,
+      );
+      final picture = recording.endRecording();
+      final result = await picture.toImage(width * 2, height * 2);
+      final data = (await result.toByteData(format: ImageByteFormat.rawRgba))!;
+      for (final top in [true, false]) {
+        final edge = top ? view.destination.top : view.destination.bottom;
+        int alpha(int x, double depth) {
+          final y = edge + (top ? depth : -depth) * view.destination.height;
+          return data.getUint8(((y * 2).floor() * result.width + x) * 4 + 3);
+        }
+
+        for (final x in [
+          (width - view.destination.width * .6).round(),
+          (width + view.destination.width * .6).round(),
+        ]) {
+          expect(alpha(x, .01), lessThan(10));
+          expect(alpha(x, .05), lessThan(65));
+          expect(alpha(x, .12), inInclusiveRange(15, 180));
+          expect(alpha(x, .45), 255);
+          if (height == 52) {
+            expect(alpha(x, .12), lessThan(65));
+            expect(alpha(x, .25), inInclusiveRange(115, 200));
+          } else if (height == 186) {
+            expect(alpha(x, .12), inInclusiveRange(60, 90));
+            expect(alpha(x, .25), inInclusiveRange(220, 245));
+            expect(alpha(x, .33), 255);
           }
         }
-        image.dispose();
+        expect(alpha(width, .08), greaterThan(245));
       }
-    },
-  );
+      if (height == 52) {
+        expect(view.destination.left, greaterThan(0));
+        expect(view.destination.right, lessThan(frame.right));
+
+        int sideAlpha(double fraction) {
+          final x = view.destination.left + fraction * view.destination.width;
+          return data.getUint8(
+            (height * result.width + (x * 2).floor()) * 4 + 3,
+          );
+        }
+
+        expect(sideAlpha(.01), lessThan(10));
+        expect(sideAlpha(.06), inInclusiveRange(115, 140));
+        expect(sideAlpha(.12), 255);
+        expect(sideAlpha(.94), inInclusiveRange(115, 140));
+        expect(sideAlpha(.99), lessThan(10));
+      }
+      result.dispose();
+      picture.dispose();
+      image.dispose();
+      original.dispose();
+    }
+  });
+}
+
+Future<void> _checkPaper(Image image, Color paper, String path) async {
+  final pixels = (await image.toByteData(format: ImageByteFormat.rawRgba))!;
+  final channels = [paper.r, paper.g, paper.b];
+  for (final y in [0, image.height - 1]) {
+    final start = (y * image.width + image.width ~/ 2) * 4;
+    for (var i = 0; i < channels.length; i++) {
+      expect(
+        pixels.getUint8(start + i),
+        closeTo((channels[i] * 255).round(), 3),
+        reason: '$path at row $y',
+      );
+    }
+  }
 }

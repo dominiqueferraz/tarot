@@ -447,7 +447,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         scaffoldBackgroundColor: paper,
         splashFactory: InkRipple.splashFactory,
       ),
-      builder: (context, child) => _PortraitViewport(
+      builder: (context, child) => _GameViewport(
         child: CardEditionScope(
           tradition: _tradition,
           onTraditionChanged: _selectTradition,
@@ -490,15 +490,17 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 }
 
-class _PortraitViewport extends StatelessWidget {
-  const _PortraitViewport({required this.child});
+class _GameViewport extends StatelessWidget {
+  const _GameViewport({required this.child});
 
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
     final media = MediaQuery.of(context);
-    final needsPortraitFrame = media.size.width > media.size.height;
+    final needsPortraitFrame =
+        !GameViewport.isLarge(media.size) &&
+        media.size.width > media.size.height;
     final height = math.max(640.0, media.size.height);
     final viewport = needsPortraitFrame
         ? media

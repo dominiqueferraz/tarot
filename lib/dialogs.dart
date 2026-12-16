@@ -20,6 +20,7 @@ class PaperDialog extends StatelessWidget {
     this.pinHeader = false,
     this.scrollContent = true,
     this.bodyHeight,
+    this.maxWidth = 358,
     super.key,
   }) : assert(scrollContent || pinHeader);
 
@@ -34,6 +35,7 @@ class PaperDialog extends StatelessWidget {
   final bool pinHeader;
   final bool scrollContent;
   final double? bodyHeight;
+  final double maxWidth;
   final Widget content;
   final List<Widget> actions;
 
@@ -63,6 +65,7 @@ class PaperDialog extends StatelessWidget {
       pinHeader: pinHeader,
       scrollContent: scrollContent,
       bodyHeight: bodyHeight,
+      maxWidth: maxWidth,
       header: extra == null
           ? heading
           : Column(
@@ -163,6 +166,7 @@ class DialogPanel extends StatelessWidget {
     this.pinHeader = false,
     this.scrollContent = true,
     this.bodyHeight,
+    this.maxWidth = 358,
     super.key,
   }) : assert(scrollContent || pinHeader);
 
@@ -174,6 +178,7 @@ class DialogPanel extends StatelessWidget {
   final bool pinHeader;
   final bool scrollContent;
   final double? bodyHeight;
+  final double maxWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -181,7 +186,7 @@ class DialogPanel extends StatelessWidget {
     return ChapterTheme(
       chapter: chapter,
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 358),
+        constraints: BoxConstraints(maxWidth: maxWidth),
         child: DecoratedBox(
           decoration: BoxDecoration(
             color: Colors.white,

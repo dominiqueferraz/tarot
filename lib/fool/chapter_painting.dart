@@ -17,6 +17,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF633E34),
     Color(0xFF9B604E),
     Color(0xFFF8EFEB),
+    Color(0xFFF8F2F0),
+    Color(0xFFEBD5CE),
   ),
   magician(
     25,
@@ -25,6 +27,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF503959),
     Color(0xFF805988),
     Color(0xFFF6EFF8),
+    Color(0xFFF7EFF8),
+    Color(0xFFE7D7E8),
   ),
   popess(
     51,
@@ -33,6 +37,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF294649),
     Color(0xFF4C7678),
     Color(0xFFEDF5F4),
+    Color(0xFFF1F6F6),
+    Color(0xFFD6E4E4),
   ),
   empress(
     76,
@@ -41,6 +47,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF41492E),
     Color(0xFF6B794C),
     Color(0xFFF4F5EB),
+    Color(0xFFF6F6EF),
+    Color(0xFFE0E2D4),
   ),
   emperor(
     101,
@@ -49,6 +57,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF3E3C49),
     Color(0xFF686579),
     Color(0xFFF1F0F4),
+    Color(0xFFF0EFF2),
+    Color(0xFFD4D3D9),
   ),
   pope(
     121,
@@ -57,6 +67,8 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFF61363E),
     Color(0xFF9C5A65),
     Color(0xFFF8EAED),
+    Color(0xFFF7ECEF),
+    Color(0xFFE6D3D7),
   );
 
   const ChapterPainting(
@@ -66,11 +78,14 @@ enum ChapterPainting implements ChapterPalette {
     this.ink,
     this.accent,
     this.mist,
+    this.sky,
+    this.ground,
   );
 
   final int first, last;
   @override
   final Color tint, ink, accent, mist;
+  final Color sky, ground;
   String get pathAsset => 'assets/art/path/$name.webp';
   static const aspectRatio = 2.0;
 

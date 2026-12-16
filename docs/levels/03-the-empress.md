@@ -4,9 +4,9 @@ The replay evidence below uses the [current campaign calibration](README.md#play
 
 The traveller follows the archive map past the gate and through the pear orchard. The Empress receives the traveller at the gate of her estate. At her request, the traveller restores the waterworks, brings in the harvest and lights the lamp under the Mother Tree at 100. The Emperor follows at 101.
 
-The Empress wears a gold crown above dark curls. Her embroidered sage court coat follows her natural waist, with a flat ivory belt and a square buckle centered on the jacket opening. The eagle shield rests on a curled leaf or a stair.
+The Empress wears a gold crown above dark curls. Her open sage court coat reveals an unbelted waistcoat with one vertical row of gold buttons. She carries an eagle shield.
 
-At Orchard Gate she reaches for a single pear. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she extends her sceptre toward a pear branch. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
+At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
 ## Authored playtest deals
 

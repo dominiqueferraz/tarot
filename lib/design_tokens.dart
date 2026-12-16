@@ -14,6 +14,19 @@ const washIndigo = Color(0xFF465E66);
 const celadonWash = Color(0xFFE4E9DF);
 const traceCopper = Color(0xFFBA592F);
 
+abstract final class GameViewport {
+  static bool isLarge(Size size) => size.shortestSide >= 600;
+
+  static bool isPortraitTablet(Size size) =>
+      size.width > 740 && size.height > size.width;
+
+  static double previewWidth(Size size) => !isLarge(size)
+      ? 358
+      : size.width > 740
+      ? 576
+      : 466;
+}
+
 abstract final class BoardStyle {
   static const lightCell = Color(0xFFF9F6EC);
   static const shadedCell = Color(0xFFF5F2E9);
@@ -27,6 +40,8 @@ abstract final class BoardStyle {
   static const resultMinWidth = 250.0;
   static const gridGutter = 6.0;
   static const sceneGap = 4.0;
+  static const maxCellSide = 72.0;
+  static const maxGridSide = 480.0;
   static const trayInset = 10.0;
   static const minSceneHeight = 54.0;
   static const statusHeight = 48.0;

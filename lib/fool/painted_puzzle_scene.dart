@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 
 import '../artwork.dart';
-import '../visuals.dart' show BoardStyle, PaperSurface, paper;
+import '../visuals.dart' show BoardStyle, GameViewport, PaperSurface, paper;
 import 'chapter_painting.dart';
 import 'chapter_panorama.dart';
 import 'puzzle_definition.dart';
@@ -40,10 +40,14 @@ class PaintedPuzzleScene extends StatelessWidget {
     if (chapter != null) {
       return ClipRRect(
         borderRadius: BorderRadius.circular(9),
-        child: Image.asset(
-          chapter.asset(level!),
-          fit: BoxFit.contain,
-          excludeFromSemantics: true,
+        child: ColoredBox(
+          color: ChapterPanorama.forLevel(level!).paperColor,
+          child: Image.asset(
+            chapter.asset(level!),
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+            excludeFromSemantics: true,
+          ),
         ),
       );
     }
@@ -101,6 +105,7 @@ class GameplayPainting extends StatefulWidget {
     this.level,
     required this.artwork,
     required this.artAnchor,
+    required this.landscape,
     required this.headerAnchor,
     required this.trayAnchor,
     this.feedback = noFeedback,
@@ -113,7 +118,7 @@ class GameplayPainting extends StatefulWidget {
 
   ChapterPanorama? get panorama =>
       chapter == null ? null : ChapterPanorama.forLevel(level!);
-  String get asset => panorama?.asset ?? assetFor(scene);
+  String get asset => panorama?.assetFor(landscape) ?? assetFor(scene);
   ChapterPainting? get chapter => ChapterPainting.forLevel(level ?? 0);
 
   static String assetFor(PuzzleScene scene) =>
@@ -123,6 +128,7 @@ class GameplayPainting extends StatefulWidget {
   final int? level;
   final Artwork artwork;
   final GlobalKey artAnchor;
+  final bool landscape;
   final GlobalKey headerAnchor;
   final GlobalKey trayAnchor;
   final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
@@ -214,7 +220,20 @@ class _GameplayPaintingState extends State<GameplayPainting> {
           fit: StackFit.expand,
           children: [
             if (chapter != null)
-              ColoredBox(color: chapter.tint)
+              DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      chapter.sky,
+                      widget.panorama!.paperColor,
+                      chapter.ground,
+                    ],
+                    stops: const [0, .35, 1],
+                  ),
+                ),
+              )
             else if (widget.scene.hasLandscapePainting)
               const PaperSurface(child: SizedBox.expand()),
             if (image != null)
@@ -444,12 +463,21 @@ class _SceneryPainter extends CustomPainter {
     final anchor = stage(size);
     if (size.isEmpty || anchor == null || anchor.stage.isEmpty) return;
     if (panorama case final scene?) {
-      final rect = scene.frame(
-        anchor.header ?? anchor.stage.topLeft & Size.zero,
-        anchor.window,
-      );
+      final rect = GameViewport.isLarge(size)
+          ? scene.stageFrame(anchor.stage, size)
+          : scene.frame(
+              anchor.header ?? anchor.stage.topLeft & Size.zero,
+              anchor.window,
+              centerX: anchor.stage.center.dx,
+            );
       if (!rect.isEmpty) {
-        scene.paint(canvas, image, rect);
+        scene.paint(
+          canvas,
+          image,
+          rect,
+          viewport: size,
+          subjectWidth: anchor.stage.width,
+        );
       }
       return;
     }

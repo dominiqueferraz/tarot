@@ -40,7 +40,8 @@ void main() {
           expect(assets.add(asset), isTrue, reason: puzzle.id);
           final buffer = await ImmutableBuffer.fromAsset(asset);
           final image = await ImageDescriptor.encoded(buffer);
-          expect(image.width, greaterThanOrEqualTo(1668));
+          expect(image.width, 2732);
+          expect(image.height, 1366);
           expect(image.width / image.height, ChapterPainting.aspectRatio);
           image.dispose();
           buffer.dispose();
