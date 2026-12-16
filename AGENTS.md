@@ -16,6 +16,15 @@
 - Run difficulty and calibration tests only when the change can affect calibration, such as changes to levels, move budgets, scoring, gameplay rules, refills or the calibration code itself. For unrelated changes, including layout, artwork and wording, skip these tests even during promotion. Avoid bare `bin/test` in those cases because it runs the calibration suites.
 - Run automated tests on a separate simulator in the background. Leave the user’s playtest simulator available for their work. Keep the test simulator hidden and avoid bringing Simulator to the foreground. Reuse a compatible booted test simulator when available. Otherwise, boot a compatible existing test simulator before creating a new one.
 
+## Local storage
+
+- Use `bin/storage apk` for local ARM64 debug APKs. Keep cross-architecture checks and releases on their normal build commands.
+- Share a pool of test simulators and emulators across games. Leave the user's playtest device free. Reuse the same compatible test device across runs, preferring one already booted and idle. Boot an existing one in the background before creating another. Create one only if none is suitable. Avoid simultaneous tests on one device. Shut down only devices you started and only when idle. Preserve saved games.
+- For each completed app feature or visible fix, include one clear, legible screenshot from the running app inline in the final response. Show the change in use. Keep the image accessible after worktree cleanup. Use the writable output directory provided for the task when available.
+- Leave bulk capture flags off. Only save additional visualisations when explicitly requested or strictly necessary. Report tooling-only changes in text. Preserve existing linked files and regression baselines.
+- If a file is essential for a check, run the check in disposable scratch with `bin/storage capture -- COMMAND`. Clean up device-side copies as well. Do not persist intermediate frames, videos, HTML reports, galleries, contact sheets or ZIP files unless they are required deliverables. Reference shared artwork once instead of embedding it in every page.
+- Keep original art, recovery files, signed archives, symbols and build history safe outside disposable directories. Use existing writable locations for routine checks. Skip optional cleanup if it would need extra access. Preview caches with `bin/storage clean` before retiring a checkout. Run `bin/storage clean --apply` only on an idle checkout after inspecting the candidates. Check ignored and untracked files before removing a worktree. Never clear a whole build tree or shared cache indiscriminately.
+
 ## Git
 
 - Work in a `codex/*` branch or worktree unless the user explicitly authorizes work on `main`. Get explicit authorization before promoting to `main`, pushing or opening a pull request.

@@ -55,17 +55,31 @@ bin/flutter devices
 - On iOS, run `bin/flutter run --flavor 'Tarot Squared' -d <device-id>` to select the app's Xcode scheme.
 - Add `--dart-define=TAROT_DEBUG_OPTIONS=true` to a playtest build to show **Play locked levels** in the **Game** tab of Settings. It starts on at each launch. Playing ahead leaves campaign and help progress intact and uses the normal lives rules. `bin/archive` disables debug options.
 - The element campaign is the default. Select an earlier catalog with `--dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json` or `--dart-define=PUZZLE_CATALOG=assets/puzzles/marks.json`. The element campaign saves its own progression and stars.
-- On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/flutter build apk --debug`. Android release signing is pending.
+- On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/storage apk`. Android release signing is pending.
 
 The earlier difficulty checkers cover the archived catalogs in `bin/test`. For a ranked level, run `bin/test test/ranked_difficulty_test.dart --plain-name 'ranked difficulty 006' --reporter expanded`. Use `test/campaign_difficulty_test.dart` with `--plain-name 'difficulty 006'` for the shipped catalog. Full runs write `build/ranked-difficulty.txt` and `build/campaign-difficulty.txt`. Review [saved ranked routes](test/marks_replays.dart), [shipped routes](test/campaign_replays.dart), and [calibration rules](docs/product-requirements.md#level-validation) alongside the profiles.
 
-The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the catalog matrix across languages, portrait phone and tablet layouts, and large text. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The harness checks that the paintings fill the gameplay viewport and that the chapter character fits between the plaque and the tray. The redesigned and archived levels use the same scene checks during device replays. Build with `--dart-define=CAPTURE_TAROT_UI=true` when running the element integration test to capture the archived reference levels and redesigned openings.
+The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the catalog matrix across languages, portrait phone and tablet layouts, and large text. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The harness checks that the paintings fill the gameplay viewport and that the chapter character fits between the plaque and the tray. The redesigned and archived levels use the same scene checks during device replays. Only if visual evidence is required, use `--dart-define=CAPTURE_TAROT_UI=true` to capture the archived reference levels and redesigned openings.
 
 For the playable element campaign, run `bin/test test/element_play_calibration_test.dart` to generate the 140-level difficulty report at `build/element-difficulty.md`. On a separate iPhone simulator, run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for levels 001–050. With the same flags, run `integration_test/archivist_campaign_test.dart` for 051–075, `integration_test/orchard_campaign_test.dart` for 076–100, `integration_test/bridge_campaign_test.dart` for 101–120 and `integration_test/foundry_campaign_test.dart` for 121–140. Each suite replays the shared gameplay once. The archive suite also checks Mercury’s marked pip and the map reveal. The orchard suite checks all five debut gestures, the Grow preview and the mother tree’s lamp. The Android device command omits the flavor.
 
-The element UI tests replay the Four made during Sulfur burnout on level 030 and check the refill before and after the card lands. The device replay can capture the burnout, fall and settled board with `--dart-define=CAPTURE_TAROT_UI=true`.
+The element UI tests replay the Four made during Sulfur burnout on level 030 and check the refill before and after the card lands. Keep device replay captures disabled unless required for that check.
 
 For the archived campaign on iOS, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json --flavor 'Tarot Squared' -d <device-id>` to replay all 25 levels and check retry, language and card acquisition. On Android, run `bin/test integration_test/first_deal_test.dart --dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json -d <device-id>`.
+
+## Local storage
+
+Include one screenshot of each completed app feature or visible fix in the final response. Show the running app and keep the image accessible after worktree cleanup. Leave bulk capture flags off. Save other visualisations only when explicitly requested or strictly necessary.
+
+If a check needs temporary files, run `bin/storage capture -- COMMAND`. It runs in a fresh working directory with `CAPTURE_DIR` and `TMPDIR` pointing there. Use absolute paths for tools outside that directory. Inspect the results within the command. The directory is removed on success or failure. Files on devices and writes to other locations are outside its scope.
+
+For a feature screenshot, choose a new subdirectory under the task’s writable output directory outside the checkout. Use `bin/storage capture --keep NAME DESTINATION -- COMMAND`. The command must create the named file in the temporary directory. Only explicitly named PNG, JPG and WebP files are copied to a new destination outside the checkout. Keep originals and baselines separate.
+
+Use `bin/storage apk` for ARM64 or add `--target android-x64` for x86-64. It keeps the installable `build/app/outputs/flutter-apk/app-debug.apk`. After a verified build in Git, it removes idle generated debug native libraries and an identical Gradle APK when safe. Use `--keep-intermediates` for incremental debugging. Use normal Flutter commands for releases and multi-architecture checks.
+
+The Gradle wrapper uses the binary distribution. Matching Flutter launcher and SDK versions share one compiled tool across worktrees under `~/Library/Caches/GameArtifacts/flutter-tool`. If the shared cache is read-only, the launcher reuses a matching snapshot or builds in `.dart_tool/flutter-tool`. Xcode archive intermediates are temporary. The verified archive and build history survive cleanup.
+
+Preview checkout-specific caches and Xcode intermediates with `bin/storage clean`. Inspect the list and run `bin/storage clean --apply` only while idle. Cleanup uses Git and `lsof`. Storage commands warn below 75 GiB free.
 
 ## Archive for iOS
 
@@ -79,7 +93,7 @@ Run `bin/flutter build ios --release --config-only --flavor 'Tarot Squared'` to 
 DEVELOPMENT_TEAM = YOUR_TEAM_ID
 ```
 
-Run `bin/archive` with Python 3 and Xcode installed. Xcode can update the development provisioning profile during the archive. The command checks the embedded profile and verifies the code signature before reporting success. Add `--open` to open the result in Organizer for distribution. Archives are written to `build/ios/archives/`.
+Run `bin/archive` with Python 3 and Xcode installed. Xcode can update the development provisioning profile during the archive. The command checks the embedded profile and verifies the code signature before reporting success. Add `--open` to open the result in Organizer for distribution. Archives are written to `~/Developer/GameArtifacts/group.kleinfour.games.tarot/archives/`.
 
 The next build number starts from the highest build number saved in the current checkout, saved in the primary checkout, or recorded for a verified signed archive. It adds one for each `bin/test` run that observed compilation and hasn’t been counted in a previous archive, plus one for the archive itself. Worktrees share the counter through `build/ios/archive-history.jsonl` in the primary checkout. A verified signed archive saves the new build number to the current checkout’s `pubspec.yaml`.
 
