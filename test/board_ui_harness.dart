@@ -60,6 +60,8 @@ final class BoardUiHarness {
       expect(paragraph.didExceedMaxLines, isFalse, reason: '$label $text');
       final bounds = tester.getRect(plaque);
       final actual = tester.getRect(line);
+      expect(actual.top, greaterThanOrEqualTo(bounds.top), reason: label);
+      expect(actual.bottom, lessThanOrEqualTo(bounds.bottom), reason: label);
       expect(actual.left, greaterThanOrEqualTo(bounds.left), reason: label);
       expect(actual.right, lessThanOrEqualTo(bounds.right), reason: label);
     }

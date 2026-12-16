@@ -455,33 +455,43 @@ class StoryPlaque extends StatelessWidget {
         color: titleColor ?? const Color(0xFF412720),
       ).copyWith(height: 1),
     );
+    Widget fitLine(Widget child, int flex) => singleLine && subtitle != null
+        ? Flexible(flex: flex, child: child)
+        : child;
+
     final content = Column(
       key: animateTitle ? ValueKey(title) : null,
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Semantics(
-          header: true,
-          child: leading == null
-              ? heading
-              : Row(
-                  mainAxisSize: MainAxisSize.min,
-                  spacing: 6,
-                  children: [
-                    leading!,
-                    Flexible(child: heading),
-                  ],
-                ),
+        fitLine(
+          Semantics(
+            header: true,
+            child: leading == null
+                ? heading
+                : Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 6,
+                    children: [
+                      leading!,
+                      Flexible(child: heading),
+                    ],
+                  ),
+          ),
+          3,
         ),
         if (subtitle case final text?) ...[
           const SizedBox(height: 5),
-          line(
-            text,
-            subtitleStyle ??
-                labelType.copyWith(
-                  color: const Color(0xFF6A4930),
-                  letterSpacing: .1,
-                ),
+          fitLine(
+            line(
+              text,
+              subtitleStyle ??
+                  labelType.copyWith(
+                    color: const Color(0xFF6A4930),
+                    letterSpacing: .1,
+                  ),
+            ),
+            2,
           ),
         ],
       ],

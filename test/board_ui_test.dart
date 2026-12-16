@@ -45,6 +45,12 @@ const _largeText = (
   padding: FakeViewPadding(top: 62, bottom: 34),
   textScale: 1.35,
 );
+const _accessibility = (
+  name: 'compact with double text size',
+  size: Size(320, 640),
+  padding: FakeViewPadding(top: 20, bottom: 12),
+  textScale: 2.0,
+);
 const _tablet = (
   name: 'portrait tablet',
   size: Size(834, 1194),
@@ -100,7 +106,13 @@ void main() {
         );
         expect(find.text(objective), findsOneWidget);
         final deal = ElementDeal(puzzle);
-        for (final viewport in [_phone, _compact, _largeText, _tablet]) {
+        for (final viewport in [
+          _phone,
+          _compact,
+          _largeText,
+          _accessibility,
+          _tablet,
+        ]) {
           _resize(tester, viewport);
           await tester.pumpAndSettle();
           if (viewport != _tablet) {
@@ -205,7 +217,13 @@ void main() {
         );
         await openPhase(tester, puzzle.id, strings: strings);
         final deal = PuzzleDeal(puzzle);
-        for (final viewport in [_phone, _compact, _largeText, _tablet]) {
+        for (final viewport in [
+          _phone,
+          _compact,
+          _largeText,
+          _accessibility,
+          _tablet,
+        ]) {
           _resize(tester, viewport);
           await tester.pumpAndSettle();
           BoardUiHarness(
