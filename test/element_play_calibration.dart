@@ -472,7 +472,8 @@ class ElementCohort {
   double threeStarShare(int cap) => shareOfWins(
     cap,
     (run) =>
-        ElementDeal.starsForClear(cap, run.clearTurn! - run.guidedTurns) == 3,
+        ElementDeal.starsForClear(puzzle, run.clearTurn! - run.guidedTurns) ==
+        3,
   );
 
   double get shortfall {
@@ -518,6 +519,28 @@ class ElementCohort {
   }
 }
 
+class ElementStarRates {
+  ElementStarRates(Iterable<ElementCohort> cohorts) {
+    for (final cohort in cohorts) {
+      final puzzle = cohort.puzzle;
+      attempts += cohort.attempts.length;
+      for (final run in cohort.winsBy(puzzle.limit)) {
+        final stars = ElementDeal.starsForClear(
+          puzzle,
+          run.clearTurn! - run.guidedTurns,
+        );
+        counts[stars]++;
+      }
+    }
+  }
+
+  int attempts = 0;
+  final counts = [0, 0, 0, 0];
+  int get wins => counts[1] + counts[2] + counts[3];
+  double share(int stars) => wins == 0 ? 0 : counts[stars] / wins;
+  double get perAttempt => attempts == 0 ? 0 : counts[3] / attempts;
+}
+
 class ElementCalibrationResult {
   ElementCalibrationResult({
     required this.typical,
@@ -542,11 +565,33 @@ class ElementCalibrationResult {
           PuzzleDifficulty.superHard => .25,
         };
 
+  double get threeStarTarget => switch (puzzle.difficulty) {
+    PuzzleDifficulty.normal => .30,
+    PuzzleDifficulty.hard => .20,
+    PuzzleDifficulty.superHard => .10,
+  };
+
+  static const twoStarTarget = .45;
+
+  (int, int) get recommendedStars {
+    final last = puzzle.limit - puzzle.compulsoryMoves;
+    final wins = tuning.winsBy(puzzle.limit);
+    if (wins.isEmpty) throw StateError('No calibration wins on ${puzzle.id}');
+    int cutoff(int first, int end, double target) =>
+        _closest(first, end, end, (moves) {
+          final count = wins
+              .where((run) => run.clearTurn! - run.guidedTurns <= moves)
+              .length;
+          return (count / wins.length - target).abs();
+        });
+    final three = cutoff(1, last - 2, threeStarTarget);
+    final two = cutoff(three + 1, last - 1, threeStarTarget + twoStarTarget);
+    return (three, two);
+  }
+
   int get recommendedMoves {
     final (minMoves, maxMoves) = elementMoveBand(puzzle.difficulty);
-    final guide = puzzle.elements!.optionalGuide
-        ? 0
-        : puzzle.elements!.guide.length;
+    final guide = puzzle.compulsoryMoves;
     return _closest(
       min(maxMoves, max(minMoves, guide + 1)),
       maxMoves,

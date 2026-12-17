@@ -146,6 +146,39 @@ Future<List<ElementCalibrationResult>> _measureAll(
   ];
 }
 
+Iterable<String> _starSummary(
+  List<ElementCalibrationResult> results,
+  List<String> regressions,
+) sync* {
+  for (final name in [
+    'onboarding',
+    ...PuzzleDifficulty.values.map((tier) => tier.name),
+  ]) {
+    final boards = results.where(
+      (r) => (r.onboarding ? 'onboarding' : r.puzzle.difficulty.name) == name,
+    );
+    final rates = ElementStarRates(boards.map((b) => b.checking));
+    final target = boards.first.threeStarTarget;
+    for (final (rating, share, goal) in [
+      ('three stars', rates.share(3), target),
+      (
+        'at least two stars',
+        rates.share(3) + rates.share(2),
+        target + ElementCalibrationResult.twoStarTarget,
+      ),
+    ]) {
+      if ((share - goal).abs() > .05 + 1e-9) {
+        regressions.add(
+          '$name $rating ${_percent(share)}, target ${_percent(goal)}',
+        );
+      }
+    }
+    yield '| $name | ${rates.wins}/${rates.attempts} '
+        '| ${rates.counts[3]}/${rates.attempts} (${_percent(rates.perAttempt)}) '
+        '| ${_percent(rates.share(3))} | ${_percent(rates.share(2))} | ${_percent(rates.share(1))} |';
+  }
+}
+
 void main() {
   final catalog = File(PuzzleCatalog.assetPath).readAsStringSync();
   final calibration = ElementCalibration(catalog);
@@ -226,7 +259,7 @@ void main() {
         for (final turn in turns)
           (
             clearTurn: turn,
-            guidedTurns: puzzle.elements!.guide.length,
+            guidedTurns: puzzle.compulsoryMoves,
             missing: const {},
             dryTurns: const {},
             absentTurns: const {},
@@ -234,21 +267,22 @@ void main() {
             missedTurns: 0,
             diamonds: 0,
             longestSuitDrought: 0,
-            freeTurns: (turn ?? puzzle.limit) - puzzle.elements!.guide.length,
+            freeTurns: (turn ?? puzzle.limit) - puzzle.compulsoryMoves,
             targetDiamondTurns: 0,
           ),
       ], puzzle);
 
   test('win-rate tuning and stars with tutorial credit are separate', () {
     final puzzle = calibration.catalog.puzzles.firstWhere((p) => p.id == '016');
+    final atPar = puzzle.par + puzzle.compulsoryMoves;
     final tuning = cohort(puzzle, [
-      ...List.filled(50, 24),
-      ...List.filled(14, 25),
+      ...List.filled(50, atPar),
+      ...List.filled(14, atPar + 1),
       ...List.filled(11, 32),
       ...List.filled(25, null),
     ]);
     final holdout = cohort(puzzle, [
-      ...List.filled(10, 24),
+      ...List.filled(10, atPar),
       ...List.filled(20, 32),
       ...List.filled(70, null),
     ]);
@@ -264,6 +298,30 @@ void main() {
     expect(holdout.threeStarShare(32), closeTo(10 / 30, 1e-9));
     expect(result.observedTier, 'Extra Hard');
     expect(result.findings(), contains('candidate budget misses target'));
+  });
+
+  test('cutoffs use tuning wins, credit required moves and keep holdout independent', () {
+    final puzzle = calibration.catalog.puzzles.singleWhere(
+      (p) => p.id == '016',
+    );
+    final guide = puzzle.compulsoryMoves;
+    final tuning = cohort(puzzle, [
+      ...List.filled(6, guide + 5),
+      ...List.filled(9, guide + 6),
+      ...List.filled(5, guide + 7),
+      ...List.filled(5, null),
+    ]);
+    final holdout = cohort(puzzle, List.filled(25, puzzle.limit));
+    final result = ElementCalibrationResult(
+      typical: tuning,
+      learner: holdout,
+      holdout: holdout,
+      learnerHoldout: holdout,
+      teaching: false,
+    );
+    expect(result.threeStarTarget, .30);
+    expect(result.recommendedStars, (5, 6));
+    expect(ElementStarRates([holdout]).share(1), 1);
   });
 
   test('regressions catch worsening losses when clear rates are flat', () {
@@ -381,7 +439,18 @@ void main() {
           'the authored cap. Changing that cap needs a fresh calibration. '
           'Learner results inform calibration through 020 and are descriptive from 021. Rates are simulated.',
       '',
-      '| Level | Authored tier | Cap / three-star moves | Saved fastest / recovery | Average-player clears | Learner clears '
+      '## Star ratings',
+      '',
+      'The first cohort sets the cutoffs. Holdout wins below use learners through 011 and average players thereafter. '
+          'Both cutoffs count chosen moves only. The three rating shares use wins as their denominator.',
+      '',
+      '| Tier | Wins / attempts | Three stars / attempts | Three stars / wins | Two stars / wins | One star / wins |',
+      '|---|---:|---:|---:|---:|---:|',
+      ..._starSummary(results, regressions),
+      '',
+      '## Board results',
+      '',
+      '| Level | Authored tier | Cap / three-star moves / two-star moves | Saved fastest / recovery | Average-player clears | Learner clears '
           '| Observed tier | Candidate cap | Candidate holdout clears '
           '| Holdout clear moves (25th / median / 90th) | Three-star wins | Wins in ≤4 moves | Review |',
       '|---|---|---:|---:|---:|---:|---|---:|---:|---:|---:|---:|---|',
@@ -428,6 +497,12 @@ void main() {
       final authoredTier = result.onboarding
           ? 'onboarding'
           : puzzle.difficulty.name;
+      final cutoffs = result.recommendedStars;
+      if ((puzzle.par, puzzle.twoStarMoves) != cutoffs) {
+        regressions.add(
+          '${puzzle.id} star cutoffs ${puzzle.par}/${puzzle.twoStarMoves}, calibrated $cutoffs',
+        );
+      }
       final replays = elementReplays[puzzle.id];
       final fastest = replays?['clear'] == null
           ? null
@@ -437,7 +512,7 @@ void main() {
         regressions.add('${puzzle.id} missing clear or recovery replay');
       }
       summary.add(
-        '| ${puzzle.id} | $authoredTier | $cap / ${puzzle.par} '
+        '| ${puzzle.id} | $authoredTier | $cap / ${puzzle.par} / ${puzzle.twoStarMoves} '
         '| ${fastest ?? "—"} / ${recovery ?? "—"} '
         '| ${_clears(result.typical, cap)} · ${_clears(result.holdout, cap)} '
         '| ${_clears(result.learner, cap)} · ${_clears(result.learnerHoldout, cap)} '

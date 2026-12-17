@@ -740,6 +740,7 @@ class PuzzleDefinition {
     required this.limit,
     required this.difficulty,
     required this.par,
+    required this.twoStarMoves,
     required this.refill,
     required this.guide,
     required this.linkHand,
@@ -767,6 +768,7 @@ class PuzzleDefinition {
   final int limit;
   final PuzzleDifficulty difficulty;
   final int par;
+  final int twoStarMoves;
   final Refill refill;
   final List<GuideMove> guide;
   final LinkHand? linkHand;
@@ -778,6 +780,9 @@ class PuzzleDefinition {
   final bool pivots;
 
   final ElementLevel? elements;
+
+  int get compulsoryMoves =>
+      elements?.optionalGuide == false ? elements!.guide.length : 0;
 
   ElementTile? get chapterArcana => switch (int.tryParse(id) ?? 0) {
     >= 1 && <= 24 => ElementTile.fool,
@@ -888,6 +893,10 @@ class PuzzleDefinition {
       }
       final level = ElementLevel(data, size, tiles, Map.unmodifiable(stones));
       final limit = _boundedInt(data['moves'], 1, 99, 'moves');
+      final par = data.containsKey('par')
+          ? _boundedInt(data['par'], 1, limit, 'par')
+          : limit ~/ 2;
+      final chosen = limit - (level.optionalGuide ? 0 : level.guide.length);
       return PuzzleDefinition._(
         elements: level,
         id: id,
@@ -896,7 +905,15 @@ class PuzzleDefinition {
         scene: PuzzleScene.values.byName(scene),
         textKey: PuzzleTextKey.values.byName(_field<String>(data, 'textKey')),
         difficulty: PuzzleDifficulty.values.byName(difficulty),
-        par: limit ~/ 2,
+        par: par,
+        twoStarMoves: data.containsKey('twoStarMoves')
+            ? _boundedInt(
+                data['twoStarMoves'],
+                par + 1,
+                chosen - 1,
+                'twoStarMoves',
+              )
+            : (par + limit) ~/ 2,
         opening: List.unmodifiable(
           level.opening.map(
             (t) => t.pip || t.cardSuit != null
@@ -1175,6 +1192,7 @@ class PuzzleDefinition {
         'Refill shape practice requires an enabled ranked shape.',
       );
     }
+    final par = _boundedInt(data['par'], 1, moveLimit, 'par');
     return PuzzleDefinition._(
       id: id,
       scene: _named(PuzzleScene.values, scene, (value) => value.name, 'scene'),
@@ -1209,7 +1227,8 @@ class PuzzleDefinition {
         (value) => value.name,
         'difficulty',
       ),
-      par: _boundedInt(data['par'], 1, moveLimit, 'par'),
+      par: par,
+      twoStarMoves: (par + moveLimit + 1) ~/ 2,
       refill: refill,
       guide: guide,
       linkHand: linkHand,

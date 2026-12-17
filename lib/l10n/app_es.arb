@@ -344,7 +344,6 @@
   "elementLargeRectangle": "Cierra el rectángulo grande por las cuatro Espadas.",
   "elementStrokeDirection": "Si empiezas en horizontal o vertical, sigue por filas y columnas. Si empiezas en diagonal, sigue en diagonal.",
   "elementTraceIntoSquare": "Une los dos Bastos para que una Copa caiga en la esquina.",
-  "elementGuidedStars": "Termina con al menos la mitad de los turnos para ganar tres estrellas, o un cuarto para ganar dos. Las demás victorias dan una. Solo se devuelven los turnos obligatorios del tutorial al puntuar.",
   "elementGoalRule": "Los símbolos retirados cuentan para el objetivo de su palo. Los contadores muestran lo que falta. Completa todos los objetivos antes de agotar las jugadas.",
   "elementTrace": "Une dos o más símbolos del mismo palo por filas o columnas. Las piezas de arriba caen y entran otras nuevas. Vuelve al inicio para cambiar de dirección o suelta allí para cancelar.",
   "elementCardRule": "Une dos o más símbolos del mismo palo y termina en una carta en blanco adyacente. La nueva carta toma el palo y el valor de esos símbolos, que cuentan para el objetivo del palo. Toca la carta donde caiga.",

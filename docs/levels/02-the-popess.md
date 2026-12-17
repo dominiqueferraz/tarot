@@ -47,7 +47,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 051 | 8★★★ | 10★★★ | 9★★★ | F4 → F2 F3 | 27★† | 9 Salt, 8 Sulfur, 3 Twos | 8★★★ | 8★★★ / 9★★★ |
 | 052 | 8★★★ | 11★★★ | 8★★★ | A1 B1 B2 C2 → A1 C1 C5 A5 A1 | 28★† | 10 Salt, 10 Sulfur, 3 Threes | 8★★★ | 8★★★ / 11★★★ |
 | 053 | 8★★★ | 10★★★ | 8★★★ | B1 B2 B3 C3 C4 → C4 | 32★† | 10 Salt, 10 Sulfur, 3 walls, 3 Fours | 8★★★ | 14★★★ / 12★★★ |
-| 054 | 8★★★ | 9★★ | 8★★★ | D1 G1 G3 D3 D1 → G3 G2 F2 F3 | 17★† | 12 Salt, 12 Sulfur, 3 Twos | 8★★★ | 13★ / 12★★ |
+| 054 | 8★★★ | 9★★★ | 8★★★ | D1 G1 G3 D3 D1 → G3 G2 F2 F3 | 17★† | 12 Salt, 12 Sulfur, 3 Twos | 8★★★ | 13★★ / 12★★ |
 | 055 | 7★★★ | 8★★★ | 7★★★ | E3 E2 D2 C2 → D2 | 30★† | 8 Salt, 8 Sulfur, 3 Threes | 8★★★ | 11★★★ / 8★★★ |
 | 056 | 11★★★ | 11★★★ | 11★★★ | D6 D5 D4 D3 C3 → A2 D2 D3 A3 A2 | 34★† | 9 Salt, 6 Sulfur, 3 Fours | 11★★★ | 11★★★ / 11★★★ |
 | 057 | 8★★★ | 9★★★ | 8★★★ | C2 B2 → B3 | 36★† | 10 Salt, 5 Sulfur, 3 Fours | 8★★★ | 14★★★ / 14★★★ |
@@ -74,7 +74,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 054 | Fool | 15★ | 8★★★ | D1 on move 4 |
+| 054 | Fool | 15★★ | 8★★★ | D1 on move 4 |
 | 058 | Magician | 10★★★ | 9★★★ | F4 on move 3 |
 | 063 | Fool | 36★† | 9★★★ | F2 on move 4 |
 | 066 | Popess | 6★★★ or 6★★★ | 7★★★ | C4 on move 6 or C5 on move 2 |

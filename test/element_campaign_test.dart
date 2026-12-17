@@ -34,19 +34,39 @@ void main() {
       previous = index;
     }
   });
-  test('star thresholds require at least half or a quarter remaining', () {
-    for (final (limit, free, expected) in [
-      (24, 12, 3),
-      (24, 13, 2),
-      (24, 18, 2),
-      (24, 19, 1),
-      (15, 7, 3),
-      (15, 8, 2),
-      (15, 11, 2),
-      (15, 12, 1),
-      (15, 15, 1),
-    ]) {
-      expect(ElementDeal.starsForClear(limit, free), expected);
+  test('the catalog rejects overlapping cutoffs or no one-star finish', () {
+    final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
+    final row = data['puzzles'].first;
+    for (final invalid in [row['par'], row['moves'] - row['lesson'].length]) {
+      row['twoStarMoves'] = invalid;
+      expect(
+        () => PuzzleCatalog.parse(jsonEncode(data)),
+        throwsFormatException,
+      );
+    }
+  });
+  test('each board has distinct star cutoffs after compulsory credit', () {
+    for (final puzzle in catalog.puzzles) {
+      final last = puzzle.limit - puzzle.compulsoryMoves;
+      expect(puzzle.par, inInclusiveRange(1, last - 2), reason: puzzle.id);
+      expect(
+        puzzle.twoStarMoves,
+        inInclusiveRange(puzzle.par + 1, last - 1),
+        reason: puzzle.id,
+      );
+      for (final (free, expected) in [
+        (puzzle.par, 3),
+        (puzzle.par + 1, 2),
+        (puzzle.twoStarMoves, 2),
+        (puzzle.twoStarMoves + 1, 1),
+        (last, 1),
+      ]) {
+        expect(
+          ElementDeal.starsForClear(puzzle, free),
+          expected,
+          reason: puzzle.id,
+        );
+      }
     }
   });
   for (final p in catalog.puzzles) {
@@ -87,8 +107,8 @@ void main() {
         expect(d.freeMoves, freeMoves);
         final expectedStars = switch (freeMoves) {
           _ when !d.won => 0,
-          _ when freeMoves <= p.limit ~/ 2 => 3,
-          _ when freeMoves <= (3 * p.limit) ~/ 4 => 2,
+          _ when freeMoves <= p.par => 3,
+          _ when freeMoves <= p.twoStarMoves => 2,
           _ => 1,
         };
         expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');

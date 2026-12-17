@@ -38,13 +38,13 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 121 | 6★★★ | 8★★★ | 8★★★ | E2 D2 C2 → C2 | 26★† | 7 Salt, 7 Sulfur, 2 Twos, 3 Tin, 3 Copper | 6★★★ | 11★★★ / 19★★ |
 | 122 | 10★★★ | 20★★ | 10★★★ | C3 C4 C5 → B6 B5 B4 | 29★† | 2 Salt, 3 Twos, 7 Tin | 10★★★ | 12★★★ / 28★ |
 | 123 | 7★★★ | 10★★★ | 7★★★ | B3 B2 A2 A3 A4 B4 → B4 | 36★† | 5 Salt, 7 Sulfur, 3 Fives, 3 Tin, 5 Copper | 10★★★ | 14★★★ / 7★★★ |
-| 124 | 6★★★ | 6★★★ | 6★★★ | E8 E7 E6 F6 F5 → F6 | 22★† | 8 Salt, 5 Sulfur, 3 Fours, 5 Tin | 6★★★ | 12★★ / 7★★★ |
-| 125 | 6★★★ | 24★ | 8★★★ | C5 C4 C3 → D5 | 25★† | 7 Salt, 3 Sulfur, 1 Two, 3 Tin | 6★★★ | 13★★ / 9★★★ |
+| 124 | 6★★★ | 6★★★ | 6★★★ | E8 E7 E6 F6 F5 → F6 | 22★† | 8 Salt, 5 Sulfur, 3 Fours, 5 Tin | 6★★★ | 12★★★ / 7★★★ |
+| 125 | 6★★★ | 24★ | 8★★★ | C5 C4 C3 → D5 | 25★† | 7 Salt, 3 Sulfur, 1 Two, 3 Tin | 6★★★ | 13★★★ / 9★★★ |
 | 126 | 6★★★ | 36★† | 6★★★ | F1 E1 D1 D2 E2 E3 D3 D4 → D4 | 36★† | 3 Salt, 3 Sulfur, 2 Sevens, 3 Copper | 6★★★ | 36★† / 8★★★ |
 | 127 | 5★★★ | 7★★★ | 5★★★ | C1 B1 B2 C2 D2 E2 E3 E4 → C6 | 28★† | 6 Salt, 5 Sulfur, 3 Sevens, 8 Tin | 5★★★ | 7★★★ / 7★★★ |
-| 128 | 8★★★ | 9★★★ | 8★★★ | D6 D5 D4 D3 C3 C4 B4 B3 → B4 | 36★† | 7 Salt, 4 Sulfur, 3 Sevens, 8 Tin, 4 Copper | 8★★★ | 18★★★ / 8★★★ |
+| 128 | 8★★★ | 9★★★ | 8★★★ | D6 D5 D4 D3 C3 C4 B4 B3 → B4 | 36★† | 7 Salt, 4 Sulfur, 3 Sevens, 8 Tin, 4 Copper | 8★★★ | 18★★ / 8★★★ |
 | 129 | 6★★★ | 6★★★ | 6★★★ | F6 → B3 F3 F6 B6 B3 | 12★† | 6 Salt, 6 Sulfur, 3 Fours, 3 Tin, 3 Copper | 6★★★ | 6★★★ / 6★★★ |
-| 130 | 10★★★ | 30★† | 10★★★ | E4 → B4 B3 B2 B1 | 30★† | 5 Salt, 3 Threes, 3 Tin | 10★★★ | 17★★ / 12★★★ |
+| 130 | 10★★★ | 30★† | 10★★★ | E4 → B4 B3 B2 B1 | 30★† | 5 Salt, 3 Threes, 3 Tin | 10★★★ | 17★★★ / 12★★★ |
 | 131 | 7★★★ | 7★★★ | 9★★★ | E3 E2 F2 → E2 | 24★† | 4 Salt, 5 Sulfur, 3 Twos, 4 Tin | 7★★★ | 11★★★ / 12★★★ |
 | 132 | 9★★★ | 18★★★ | 9★★★ | D5 → G5 F5 F4 | 36★† | 6 Salt, 5 Sulfur, 3 Fives, 1 Tin | 9★★★ | 9★★★ / 13★★★ |
 | 133 | 7★★★ | 30★ | 7★★★ | F2 E2 D2 D1 C1 B1 → B1 | 35★† | 1 Salt, 4 Sulfur, 3 Fives, 5 Tin, 4 Iron | 7★★★ | 10★★★ / 7★★★ |
@@ -52,7 +52,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 135 | 8★★★ | 29★ | 9★★★ | C6 C5 C4 C3 B3 → B3 | 31★† | 3 Salt, 4 Sulfur, 2 Fours, 5 Tin, 2 Copper | 8★★★ | 9★★★ / 10★★★ |
 | 136 | 8★★★ | 8★★★ | 8★★★ | E3 → C2 G2 G7 C7 C2 | 32★† | 9 Salt, 5 Sulfur, 3 Sixs, 6 Tin | 8★★★ | 8★★★ / 8★★★ |
 | 137 | 9★★★ | 10★★★ | 9★★★ | E5 D5 C5 C4 B4 → B1 E1 E6 B6 B1 | 29★† | 3 Salt | 9★★★ | 28★ / 9★★★ |
-| 138 | 7★★★ | 22★† | 7★★★ | G4 F4 E4 E3 E2 → D4 | 22★† | 10 Salt, 9 Sulfur, 3 Fours, 5 Tin, 5 Copper | 7★★★ | 14★★ / 8★★★ |
+| 138 | 7★★★ | 22★† | 7★★★ | G4 F4 E4 E3 E2 → D4 | 22★† | 10 Salt, 9 Sulfur, 3 Fours, 5 Tin, 5 Copper | 7★★★ | 14★★★ / 8★★★ |
 | 139 | 6★★★ | 7★★★ | 6★★★ | A2 B2 C2 D2 D3 D4 C4 C5 → B1 E1 E7 B7 B1 | 36★† | 7 Salt, 5 Sulfur, 3 Sevens, 4 Tin, 4 Copper | 6★★★ | 9★★★ / 8★★★ |
 | 140 | 6★★★ | 10★★★ | 6★★★ | H3 G3 G2 G1 F1 E1 D1 C1 → B1 D1 D7 B7 B1 | 34★† | 6 Salt, 7 Sulfur, 3 Sevens, 6 Tin, 7 Copper | 6★★★ | 7★★★ / 7★★★ |
 
@@ -67,7 +67,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 134 | Rite | 6★★★ | 25★★ | D4 on move 1 |
 | 135 | Popess | 8★★★ | 10★★★ | D5 on move 2 |
 | 136 | Rite | 8★★★ | 16★★★ | B4 on move 1 |
-| 137 | Rite | 9★★★ | 23★ | E6 on move 4 |
+| 137 | Rite | 9★★★ | 23★★ | E6 on move 4 |
 | 138 | Rite | 7★★★ | 22★† | C3 on move 1 |
 | 138 | Emperor | 7★★★ | 22★† | C5 on move 1 |
 | 139 | Rite | 6★★★ | 20★★ | C6 on move 1 |

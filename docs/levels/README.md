@@ -6,7 +6,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 | Information | Home |
 |---|---|
-| Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
+| Board, supply, goals, moves, star cutoffs, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
 | Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
@@ -17,6 +17,21 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 ## Playable campaign calibration
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
+
+### Star ratings by difficulty
+
+The [calibration run](../../test/element_play_calibration_test.dart) fits both cutoffs on the first 256 attempts per board. These results use the other 256 attempts. Ratings are shares of simulated wins. The deal layouts, goals, move limits and refill seeds stayed fixed.
+
+| Boards and profile | Wins / attempts | Three stars | Two stars | One star |
+|---|---:|---:|---:|---:|
+| 001–011 · learner | 2,816 / 2,816 | 32.5% | 45.2% | 22.3% |
+| Normal from 012 · average | 23,691 / 29,184 | 32.7% | 44.4% | 22.8% |
+| Hard · average | 933 / 1,792 | 24.9% | 42.6% | 32.6% |
+| Extra Hard · average | 589 / 2,048 | 9.3% | 50.1% | 40.6% |
+
+On 013 the same 512 attempts still produce 418 wins. Three-star wins rise from 8 to 138. Another 194 earn two stars and 86 earn one. The chapter tables reflect the ratings of the saved routes. Human first attempts and reactions to the awards remain unmeasured.
+
+The [English Scenic touch replay](../../test/element_touch_replay.dart) verified the win rating and return to the path on all 140 boards at 393 × 852 Android widget dimensions. After removing the rating explanation, the help checks passed in the widget suite and on 013 in English Scenic on an iPhone 17e simulator running iOS 27.0. Physical devices and the Android runtime were not checked.
 
 ### The Fool’s shuffle
 
@@ -30,7 +45,7 @@ The [campaign](../../assets/puzzles/elements.json) revision raised starting quot
 
 The [card checks](../../test/element_campaign_test.dart) inspect the arrivals before each blast and after the final fall on saved routes. The [move-order checks](../../test/element_move_orders_test.dart) exercise alternatives after the compulsory strokes. The [English Scenic touch replay](../../test/element_touch_replay.dart) covered all 140 levels at 393 × 852 Android widget dimensions. A separate iOS simulator run played the five-goal deal on 042 through to the win screen.
 
-The two cohorts together give 512 simulated attempts per profile per level. From 012, the average player cleared 80.3% on the 114 Normal boards, 51.1% on the seven Hard boards and 26.4% on the eight Extra Hard boards. The combined estimates on 030, 088 and 098 were above their target bands. Those on 107 and 113 were below. None failed the two-cohort interval check. On 049 the saved six-move clear earns three stars, though no average-player holdout win did.
+The two cohorts together give 512 simulated attempts per profile per level. From 012, the average player cleared 80.3% on the 114 Normal boards, 51.1% on the seven Hard boards and 26.4% on the eight Extra Hard boards. The combined estimates on 030, 088 and 098 were above their target bands. Those on 107 and 113 were below. None failed the two-cohort interval check. Before fitting level-specific cutoffs, the saved six-move clear on 049 earned three stars, though no average-player holdout win did.
 
 The [simulated player](../../test/element_play_calibration.dart) can notice a matching fill when paying attention to a rank. To measure how much this matters, the comparison below repeats the same seeds on the same deals using the earlier random sample of card actions. Each figure counts average-player wins out of 512. Long builds are the main risk to check with human players.
 
@@ -81,7 +96,7 @@ The [profiles](../../test/element_play_calibration.dart) split their attention w
 | Hard | 7 | 52.3% | 23.8% | 133 / 972 (13.7%) |
 | Extra Hard | 8 | 26.8% | 9.7% | 60 / 563 (10.7%) |
 
-Each reference clear earns three stars under the [remaining-move rule](../mechanics.md#playable-fool-prologue). The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#playtest-checks) cover 129 and 140.
+Each reference clear earned three stars under the previous remaining-move rule. The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#playtest-checks) cover 129 and 140.
 
 Learner results influence balance through 020. From 021, the [reviewed baseline](../../test/element_calibration_baseline.json) retains the learner scores for comparison. From 012 we compare average-player wins with the tier targets. The five later boards previously flagged for learner drops (024, 067, 083, 088 and 097) kept their deals.
 

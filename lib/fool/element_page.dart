@@ -260,10 +260,7 @@ void showElementHelp(
               for (final example
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
-              if (topic == null) ...[
-                Text(s.elementGoalRule),
-                Text(s.elementGuidedStars),
-              ],
+              if (topic == null) Text(s.elementGoalRule),
               if (topic == HelpMechanic.elementBlank) ...[
                 if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
                   if (examples[HelpMechanic.elementBlastBlank]?.first

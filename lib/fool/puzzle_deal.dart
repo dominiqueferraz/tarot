@@ -107,9 +107,7 @@ class PuzzleDeal {
   int get guideLength => puzzle.guide.length;
   int get stars => !won
       ? 0
-      : (moves <= puzzle.par
-            ? 3
-            : (moves <= (puzzle.par + puzzle.limit + 1) ~/ 2 ? 2 : 1));
+      : (moves <= puzzle.par ? 3 : (moves <= puzzle.twoStarMoves ? 2 : 1));
 
   bool get linkAvailable => puzzle.linkHand != null && !_linkSpent && !finished;
 

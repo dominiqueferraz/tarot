@@ -344,7 +344,6 @@
   "elementLargeRectangle": "Feche o retângulo grande passando pelas quatro Espadas.",
   "elementStrokeDirection": "Se começar na horizontal ou na vertical, siga pelas linhas e colunas. Se começar na diagonal, continue nas diagonais.",
   "elementTraceIntoSquare": "Ligue os dois Paus para que uma Copa caia no canto.",
-  "elementGuidedStars": "Termine com metade das jogadas ou mais para ganhar três estrelas, ou um quarto para ganhar duas. Outras vitórias valem uma. Só as jogadas obrigatórias do tutorial são devolvidas na pontuação.",
   "elementGoalRule": "Os símbolos removidos avançam o objetivo do seu naipe. Os contadores mostram o que falta. Cumpra todos os objetivos antes de ficar sem jogadas.",
   "elementTrace": "Ligue dois ou mais símbolos do mesmo naipe por linhas ou colunas. As peças de cima caem e entram novas peças. Volte ao início para mudar de direção ou solte ali para cancelar.",
   "elementCardRule": "Ligue dois ou mais símbolos do mesmo naipe e termine em uma carta em branco vizinha. A nova carta recebe o naipe e o valor desses símbolos, que avançam o objetivo do naipe. Toque na carta onde ela pousar.",

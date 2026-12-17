@@ -170,14 +170,12 @@ class ElementDeal {
       cell < board.length &&
       board[cell].pip &&
       !rooted.contains(cell);
-  int get freeMoves =>
-      level.optionalGuide ? moves : math.max(0, moves - level.guide.length);
-  int get stars => won ? starsForClear(puzzle.limit, freeMoves) : 0;
+  int get freeMoves => math.max(0, moves - puzzle.compulsoryMoves);
+  int get stars => won ? starsForClear(puzzle, freeMoves) : 0;
 
-  static int starsForClear(int limit, int freeMoves) {
-    final left = limit - freeMoves;
-    if (left * 2 >= limit) return 3;
-    if (left * 4 >= limit) return 2;
+  static int starsForClear(PuzzleDefinition puzzle, int freeMoves) {
+    if (freeMoves <= puzzle.par) return 3;
+    if (freeMoves <= puzzle.twoStarMoves) return 2;
     return 1;
   }
 

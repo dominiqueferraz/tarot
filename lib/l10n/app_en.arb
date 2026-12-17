@@ -352,7 +352,6 @@
   "elementLargeRectangle": "Close the large rectangle through the four Swords.",
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",
   "elementTraceIntoSquare": "Trace the two Wands to let a Cup drop into the corner.",
-  "elementGuidedStars": "Keep half your moves for three stars or a quarter for two. Any other win earns one. Required tutorial moves are credited back. Optional hints count as usual.",
   "elementGoalRule": "Cleared pips count toward their suit’s goal. The counters show what remains. Finish every goal before you run out of moves.",
   "elementTrace": "Join two or more matching pips along rows or columns. The pieces above fall and new pieces drop in. Backtrack to the start to change direction or lift there to cancel.",
   "elementCardRule": "Trace two or more matching pips into a neighbouring blank. The new card takes their suit and rank. The pips count toward their suit goal. Tap the card where it lands.",
