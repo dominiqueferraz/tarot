@@ -158,13 +158,28 @@ Iterable<String> _starSummary(
       (r) => (r.onboarding ? 'onboarding' : r.puzzle.difficulty.name) == name,
     );
     final rates = ElementStarRates(boards.map((b) => b.checking));
-    final target = boards.first.threeStarTarget;
+    double weightedTarget(double Function(ElementCalibrationResult) target) =>
+        boards.fold<double>(
+          0,
+          (sum, board) =>
+              sum +
+              target(board) * board.checking.winsBy(board.puzzle.limit).length,
+        ) /
+        rates.wins;
+    for (final board in boards) {
+      final share = board.checking.threeStarShare(board.puzzle.limit);
+      if (share < board.threeStarFloor) {
+        regressions.add(
+          '${board.puzzle.id} three stars ${_percent(share)}, minimum ${_percent(board.threeStarFloor)}',
+        );
+      }
+    }
     for (final (rating, share, goal) in [
-      ('three stars', rates.share(3), target),
+      ('three stars', rates.share(3), weightedTarget((b) => b.threeStarTarget)),
       (
         'at least two stars',
         rates.share(3) + rates.share(2),
-        target + ElementCalibrationResult.twoStarTarget,
+        weightedTarget((b) => b.atLeastTwoTarget),
       ),
     ]) {
       if ((share - goal).abs() > .05 + 1e-9) {
@@ -300,6 +315,33 @@ void main() {
     expect(result.findings(), contains('candidate budget misses target'));
   });
 
+  test('three-star targets ease onboarding and decline to fixed floors', () {
+    final previous = <PuzzleDifficulty, double>{};
+    for (final puzzle in calibration.catalog.puzzles) {
+      final sample = cohort(puzzle, [puzzle.limit]);
+      final result = ElementCalibrationResult(
+        typical: sample,
+        learner: sample,
+        holdout: sample,
+        learnerHoldout: sample,
+        teaching: false,
+      );
+      final floor = switch (puzzle.difficulty) {
+        PuzzleDifficulty.normal => .75,
+        PuzzleDifficulty.hard => .50,
+        PuzzleDifficulty.superHard => .25,
+      };
+      final target = result.threeStarTarget;
+      expect(
+        target,
+        inInclusiveRange(floor, previous[puzzle.difficulty] ?? floor + .15),
+      );
+      if (int.parse(puzzle.id) <= 11) expect(target, .90);
+      if (puzzle.id == '140') expect(target, closeTo(.771, 1e-9));
+      previous[puzzle.difficulty] = target;
+    }
+  });
+
   test('cutoffs use tuning wins, credit required moves and keep holdout independent', () {
     final puzzle = calibration.catalog.puzzles.singleWhere(
       (p) => p.id == '016',
@@ -307,8 +349,9 @@ void main() {
     final guide = puzzle.compulsoryMoves;
     final tuning = cohort(puzzle, [
       ...List.filled(6, guide + 5),
-      ...List.filled(9, guide + 6),
-      ...List.filled(5, guide + 7),
+      ...List.filled(12, guide + 6),
+      guide + 7,
+      guide + 8,
       ...List.filled(5, null),
     ]);
     final holdout = cohort(puzzle, List.filled(25, puzzle.limit));
@@ -319,8 +362,8 @@ void main() {
       learnerHoldout: holdout,
       teaching: false,
     );
-    expect(result.threeStarTarget, .30);
-    expect(result.recommendedStars, (5, 6));
+    expect(result.threeStarTarget, closeTo(.895, 1e-9));
+    expect(result.recommendedStars, (6, 7));
     expect(ElementStarRates([holdout]).share(1), 1);
   });
 

@@ -1426,7 +1426,8 @@ Future<void> replayElementChapter(
       );
     }
     final deal = await replay(switch (puzzle.id) {
-      '012' || '018' || '109' => 'alternate',
+      '012' || '018' => 'alternate',
+      '109' => 'goalOrder',
       '021' || '024' => 'withFool',
       '044' || '046' => 'lastMove',
       '071' => 'longFill',

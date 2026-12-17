@@ -565,13 +565,19 @@ class ElementCalibrationResult {
           PuzzleDifficulty.superHard => .25,
         };
 
-  double get threeStarTarget => switch (puzzle.difficulty) {
-    PuzzleDifficulty.normal => .30,
-    PuzzleDifficulty.hard => .20,
-    PuzzleDifficulty.superHard => .10,
+  double get threeStarFloor => switch (puzzle.difficulty) {
+    PuzzleDifficulty.normal => .75,
+    PuzzleDifficulty.hard => .50,
+    PuzzleDifficulty.superHard => .25,
   };
 
-  static const twoStarTarget = .45;
+  double get threeStarTarget {
+    if (onboarding) return .90;
+    final remaining = max(0, 161 - int.parse(puzzle.id));
+    return threeStarFloor + remaining / 1000;
+  }
+
+  double get atLeastTwoTarget => (2 + threeStarTarget) / 3;
 
   (int, int) get recommendedStars {
     final last = puzzle.limit - puzzle.compulsoryMoves;
@@ -584,8 +590,14 @@ class ElementCalibrationResult {
               .length;
           return (count / wins.length - target).abs();
         });
-    final three = cutoff(1, last - 2, threeStarTarget);
-    final two = cutoff(three + 1, last - 1, threeStarTarget + twoStarTarget);
+    final moves = [for (final run in wins) run.clearTurn! - run.guidedTurns]
+      ..sort();
+    final minimum = moves[(wins.length * threeStarFloor * 1.05).ceil() - 1];
+    if (minimum > last - 2) {
+      throw StateError('No room for all three ratings on ${puzzle.id}');
+    }
+    final three = cutoff(max(1, minimum), last - 2, threeStarTarget);
+    final two = cutoff(three + 1, last - 1, atLeastTwoTarget);
     return (three, two);
   }
 

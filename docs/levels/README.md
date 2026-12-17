@@ -28,16 +28,18 @@ Both cohorts combined gave 79.9% average-player clears on Normal from 012, 50.3%
 
 ### Star ratings by difficulty
 
-The [calibration run](../../test/element_play_calibration_test.dart) fits the two cutoffs using 256 attempts per board. At least one cutoff changed on 97 boards. These results use the other 256 attempts. Star shares count wins only.
+The [calibration run](../../test/element_play_calibration_test.dart) fits both cutoffs using 256 attempts per board and checks them on a second set of 256. All 140 boards now allow more moves for each cutoff. Move limits, layouts, goals and supplies stayed the same. The table counts stars among wins. The last column shows the lowest three-star share on a single board in the group.
 
-| Boards and profile | Wins / attempts | Three stars | Two stars | One star |
-|---|---:|---:|---:|---:|
-| 001–011 · learner | 2,816 / 2,816 | 32.6% | 44.0% | 23.5% |
-| Normal from 012 · average | 23,580 / 29,184 | 31.5% | 45.0% | 23.5% |
-| Hard · average | 922 / 1,792 | 23.6% | 43.0% | 33.4% |
-| Extra Hard · average | 541 / 2,048 | 8.3% | 48.8% | 42.9% |
+| Boards and profile | Wins / attempts | Three stars | Two stars | One star | Lowest three-star share |
+|---|---:|---:|---:|---:|---:|
+| 001–011 · learner | 2,816 / 2,816 | 92.0% | 5.5% | 2.5% | 87.9% on 007 |
+| Normal from 012 · average | 23,580 / 29,184 | 84.8% | 9.7% | 5.5% | 75.7% on 099 |
+| Hard · average | 922 / 1,792 | 61.0% | 27.4% | 11.6% | 53.7% on 075 |
+| Extra Hard · average | 541 / 2,048 | 35.5% | 44.7% | 19.8% | 26.2% on 067 |
 
-On 013 the two average cohorts cleared 417 of 512 attempts, down from 418. Of those wins, 141 earned three stars, 191 earned two and 85 earned one. Three stars still take at most 18 moves and two stars take 19–22. The limit remains 24. Human first attempts and reactions to the awards remain unmeasured.
+On Normal boards, the three-star share fell from 88.2% on 012–050 to 84.1% on 051–100 and 82.1% on 101–140. Individual boards vary because wins with the same move count receive the same award. These results describe simulated play. Human first attempts and reactions to the awards remain unmeasured.
+
+On 109 the ten-move alternate route now earns three stars. The [touch replay](../../test/element_touch_replay.dart) uses the eleven-move goal-order route to check two stars. The last-move routes on 044 and 046 still earn one.
 
 The 1,239 saved routes reached their recorded outcomes. The [move-order checks](../../test/element_move_orders_test.dart) verified winning alternatives at all 1,096 free decisions on the reference clears. The [English Scenic touch replay](../../test/element_touch_replay.dart) checked all 140 boards at 393 × 852 Android widget dimensions. On an iPhone 17e simulator running iOS 27.0, the English Scenic replay of 132 showed Sulfur at A1 and a Coin at A2 after two Sulfur pairs. Physical devices and the Android runtime were not checked.
 
