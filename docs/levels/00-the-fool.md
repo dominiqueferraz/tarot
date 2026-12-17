@@ -30,7 +30,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2 to shuffle both banks. Choose a stroke on the new board, then decide when to use the returning Fool. Earn the Fool on the first clear. |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Find the Wands and Swords squares on the right and the Swords and Salt diamonds on the left. Decide when to use the returning Fool. Earn the Fool on the first clear. |
 | 022 · Slack Water | Practice | Salt, Threes | Line up a Three with two grains. If the Fool arrives, choose whether to shuffle before spending the Three. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
@@ -66,20 +66,20 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 018 | 7★★★ | 8★★★ | 7★★★ | A2 A1 B1 B2 → A2 D2 D3 A3 A2 | 28★† | 13 Salt, 3 Threes | 8★★★ | 10★★★ / 8★★★ |
 | 019 | 8★★★ | 9★★★ | 8★★★ | D1 D2 D3 C3 → A1 D1 D4 A4 A1 | 36★† | 13 Salt, 3 Twos, 2 Threes | 8★★★ | 9★★★ / 8★★★ |
 | 020 | 8★★★ | 10★★★ | 8★★★ | G5 H5 H4 G4 → C1 G1 G6 C6 C1 | 30★† | 18 Salt, 3 Threes | 10★★★ | 12★★★ / 10★★★ |
-| 021 | 9★★★ | 12★★★ | 9★★★ | F3 H3 H6 F6 F3 → C2 F2 F6 C6 C2 | 25★† | 13 Salt, 3 Twos | 9★★★ | 13★★★ / 13★★★ |
+| 021 | 6★★★ | 5★★★ | 6★★★ | C1 D2 C3 B2 C1 → C4 D5 C6 B5 C4 | 25★† | 5 Salt, 3 Twos | 11★★★ | 6★★★ / 5★★★ |
 | 022 | 8★★★ | 31★† | 8★★★ | E2 E3 E4 E5 → F1 F2 | 31★† | 16 Salt, 3 Threes | 8★★★ | 10★★★ / 9★★★ |
 | 023 | 11★★★ | 10★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 32★† | 11 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
-| 024 | 7★★★ | 9★★★ | 7★★★ | A6 A5 B5 B6 C6 → C6 | 23★† | 8 Salt, 3 Twos, 3 Fours | 7★★★ | 9★★★ / 7★★★ |
+| 024 | 7★★★ | 9★★★ | 7★★★ | A6 A5 B5 B6 C6 → C6 | 23★† | 1 Four | 7★★★ | 9★★★ / 7★★★ |
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 10★★★ or 13★★★ | 11★★★ | G1 on move 5 or H1 on move 6 |
-| 022 | Fool | 25★ | 8★★★ | B3 on move 6 |
+| 021 | Fool | 8★★★ or 9★★★ | 5★★★ | E6 on move 5 or H1 on move 6 |
+| 022 | Fool | 11★★★ | 8★★★ | B3 on move 6 |
 | 024 | Fool | 11★★★ | 7★★★ | D4 on move 3 |
 
-On 021 the opening shuffle is compulsory. The comparison tracks the second Fool.
+On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. Starting with the Salt diamond collects eight grains and leads to a six-move clear. The Swords diamond takes one grain and leads to a five-move clear. The [shuffle checks](../../test/element_campaign_test.dart) also replay the same opening without compulsory guidance across 256 supply seeds. In 131 cases the Fool adds a small shape. The other 125 keep both small-shape counts.
 
 ### Earlier balance evidence
 

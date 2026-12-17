@@ -147,7 +147,7 @@ const magicianReplays = <String, Map<String, String>>{
         'F6 F5 F4;D3 E3 E2 F2;E2 E3 F3;A4 A5;B1 B2;D1 D2 D3 C3;D3 D4;F3 F2;'
         'E3 F3 F2;E7 F7;B6 A6 A5;A3 A2 A1;E4 E5 E6;D6 D7;F3 F2 E2;E6;D2 E2 E1;'
         'F2 E2 E3;D3 D2;D5 D4;A3 A2 A1;D3 D4;D1 D2 D3 D4;F5;D6 D5 D4 D3;'
-        'F3 F2 E2;E6 E7;F7 F6;A4;B3 C3 D3',
+        'F3 F2 E2;E6 E7;F7 F6;A4;B4 E4 E7 B7 B4',
     'lastMove':
         'C5 D5;B4;B6 C6;C4 C3;C2 D2 D4 C4 C2;F4 F3;B4 C4 C3 D3;E3 E4;C1 C2;'
         'A2 F2 F4 A4 A2;E1 D1 D2;A1 D1 D3 A3 A1;F4 F5;A2 A3 A4;B4 B5;C2 C1;'
@@ -163,8 +163,9 @@ const magicianReplays = <String, Map<String, String>>{
         'B4;B2 E2 E7 B7 B2;A3 E3 E6 A6 A3;C1 D1 D2 C2;A2 D2 D6 A6 A2;'
         'E1 D1 C1 B1;B1;B1 E1 E4 B4 B1;B5',
     'withFool':
-        'B4;B2 E2 E7 B7 B2;B1;B1 D1 D5 B5 B1;D2;C2 E2 E7 C7 C2;A1 D1 D5 A5 A1;'
-        'A5;E4 D4 D3 C3;C3;A3 D3 D6 A6 A3',
+        'B4;B2 E2 E7 B7 B2;B1;A3 E3 E6 A6 A3;B5 B6 B7;B1 E1 E6 B6 B1;'
+        'A2 E2 E5 A5 A2;A2 D2 D6 A6 A2;B2 C2 C7 B7 B2;B5 B4 B3 C3;'
+        'A1 D1 D6 A6 A1',
     'withoutFool':
         'B4;B2 E2 E7 B7 B2;A3 E3 E6 A6 A3;D2 D1 C1 C2;A2 D2 D6 A6 A2;B3 C3;'
         'D1 C1 C2 B2;B1 E1 E4 B4 B1',
@@ -485,8 +486,9 @@ const magicianReplays = <String, Map<String, String>>{
     'loss':
         'G3 G2 F2;G5 G6;G6 F6;A2 A3;D2 D1;D7 E7 F7;E1 E2 D2 C2;G5 G4;F7 E7;'
         'D2 C2 B2;E2 E1 F1;G3 G4 G5;E5 D5;F5 E5;C3 D3 D2 D1 C1;D5 E5;D2 D1;'
-        'D2 D3;E2 E1;D5;D2;D5 D6 C6;B5 B4;B1 B2;A1 A2 B2;D1 D2 D3;D5 D4;C3 D3;'
-        'C4 B4;F1;B3 B2 B1 C1;A5 A6;E5 E6;F2 E2',
+        'D2 D3;E2 E1;D5;A1 E1 E4 A4 A1;A2 D2 D4 A4 A2;A1 D1 D5 A5 A1;G4;D3;'
+        'B1 E1 E6 B6 B1;A3 A4 B4;E2 G2 G4 E4 E2;E2 G2 G4 E4 E2;C4 C3 C2 C1;'
+        'C3 F3 F5 C5 C3;A2 D2 D5 A5 A2;B2 D2 D5 B5 B2;D5',
     'lastMove':
         'C4 C3 D3 E3;A3 A2;G3 G2 F2;A2 A1;G4 G3;A2 D2 D6 A6 A2;F2 F3 G3;B4;'
         'B6 B5;B5 B6;C2 C3 C4;A2 D2 D5 A5 A2;A1 D1 D2 A2 A1;B4 B5 A5;C7 B7 B6;'
@@ -502,9 +504,9 @@ const magicianReplays = <String, Map<String, String>>{
         'B3 C3 D3 E3;D5;D2 D3 C3 B3;A3 E3 E4 A4 A3;A3 D3 D6 A6 A3;'
         'C1 E1 E6 C6 C1;D5 D6 D7 C7;D7;C4 E4 E7 C7 C4;C2 E2 E4 C4 C2',
     'withFool':
-        'C4 C3 D3 E3;D5;E1;B6 C6 C7 B7;B1 C1;B7;B2 C2;C1 C2 B2 B1;B2;B3;E1;'
-        'A1 D1 D6 A6 A1;A1 D1 D6 A6 A1;A4 D4 D6 A6 A4;A1 D1 D6 A6 A1;'
-        'A1 D1 D4 A4 A1;B3 G3 G6 B6 B3;E2 G4 E6 C4 E2',
+        'C4 C3 D3 E3;D5;E1;D6 F6 F7 D7 D6;D3 D2 D1;D3 D4;E5 E4 E3 E2;E5;'
+        'E1 D1 D2;A1 B1;A1 B1;E2;E4 E3 F3 F2;E1 F1 F6 E6 E1;E2 G2 G7 E7 E2;'
+        'E5 E6 E7 D7 C7;C7',
     'withoutFool':
         'C4 C3 D3 E3;D5;A4 A3 A2 B2;A2 D2 D6 A6 A2;A1 D1 D5 A5 A1;'
         'A1 D1 D5 A5 A1',
@@ -617,22 +619,22 @@ const magicianReplays = <String, Map<String, String>>{
         'D4 D3 C3 B3;C1 B1;C5;B1 B2;C2 C1 B1;C2 C1 B1;D3 C3;C1 C2 C3 B3;'
         'A2 F2 F5 A5 A2;F1 F2 E2;E1 F1 F4 E4 E1;D3 D2;C5;A3 A4 A5;F3 F2;D6 D5;'
         'B2 B1;A2 B2 B1;C1 D1 D3 C3 C1;D1 D2;B2 C2 D2 D1;E6 E7;E4 E3 E2;E5 E4;'
-        'D1 E1 E2 E3;D1 E1;D7;D3 D2;B5 B4;F5 F4 E4;B1 B2 B3 A3;A2 B2 B3 C3;E6;'
-        'A2 A3 B3 C3;A2 D2 D5 A5 A2',
+        'D1 E1 E2 E3;D1 E1;D7;E3 F3 F6 E6 E3;E3 E2 E1 F1;E2 E3 E4;'
+        'D1 E1 E7 D7 D1;F5;B1 C1 D1 E1;A2 C2 C5 A5 A2;C1 F1 F3 C3 C1',
     'recovery':
         'E5 D5 D4;B1 C1;C1 B1;D5 D4 D3 E3;E3;B6;D1 C1 B1 B2;B1 D1 D6 B6 B1;'
         'A6 A5 B5 B6;B6;A2 D2 D6 A6 A2',
     'loss':
         'A5 A4 A3;F3 E3;F3 F4;A3 A4;E1 E2;C2 D2 E2;C2 C1;E7 E6 F6;E2 E3 E4 F4;'
-        'F3 F2;E7;A2 A3;D3;D2 E2;F2 F3;C5 B5 B6;B5 B6;E3 E2;D7 E7 E6 F6;'
-        'D2 E2 E1 F1;E2 E1;E3 E2;C1 D1;A5;A6 A7;A6;A7 A6 A5;E1 E2;D2 D1 E1 E2;'
-        'B5 A5 A6;E3 E2;A6;B2 A2;A2 A3;F6 F5',
+        'F3 F2;E7;A2 A3;D3;C3 B3;E6 E5;C3 B3;E5 F5;A5 A6;F1 E1;B5 B6 B7 A7;'
+        'D6 D7;C2 B2;B2 A2 A3;C1 B1;F1 E1;E2 D2;D1 E1 E2;E2 F2;F2 F1;A2;B7;'
+        'E2 E1;B3 B2;E1 E2;E3 E2',
     'lastMove':
         'D4 D3 C3 B3;C1 B1;C5;B1 B2;C2 C1 B1;C2 C1 B1;D3 C3;C1 C2 C3 B3;'
         'A2 F2 F5 A5 A2;F1 F2 E2;E1 F1 F4 E4 E1;D3 D2;C5;A3 A4 A5;F3 F2;D6 D5;'
         'B2 B1;A2 B2 B1;C1 D1 D3 C3 C1;D1 D2;B2 C2 D2 D1;E6 E7;E4 E3 E2;E5 E4;'
-        'D1 E1 E2 E3;D1 E1;D7;D3 D2;B5 B4;F5 F4 E4;B1 B2 B3 A3;A2 B2 B3 C3;E6;'
-        'A2 A3 B3 C3;A2 D2 D5 A5 A2',
+        'D1 E1 E2 E3;D1 E1;D7;E3 F3 F6 E6 E3;E3 E2 E1 F1;E2 E3 E4;'
+        'D1 E1 E7 D7 D1;F5;B1 C1 D1 E1;A2 C2 C5 A5 A2;C1 F1 F3 C3 C1',
     'withoutDiamond':
         'E5 D5 D4;B1 C1;C1 B1;D5 D4 D3 E3;E3;B6;D1 C1 B1 B2;B1 D1 D6 B6 B1;'
         'A6 A5 B5 B6;B6;A2 D2 D6 A6 A2',
@@ -646,8 +648,8 @@ const magicianReplays = <String, Map<String, String>>{
         'D4 D3 C3 B3;C1 B1;C5;B1 B2;C2 C1 B1;C2 C1 B1;D3 C3;C1 C2 C3 B3;'
         'A2 F2 F5 A5 A2;F1 F2 E2;E1 F1 F4 E4 E1;D3 D2;C5;A3 A4 A5;F3 F2;D6 D5;'
         'B2 B1;A2 B2 B1;C1 D1 D3 C3 C1;D1 D2;B2 C2 D2 D1;E6 E7;E4 E3 E2;E5 E4;'
-        'D1 E1 E2 E3;D1 E1;D7;D3 D2;B5 B4;F5 F4 E4;B1 B2 B3 A3;A2 B2 B3 C3;E6;'
-        'A2 A3 B3 C3;A2 D2 D5 A5 A2',
+        'D1 E1 E2 E3;D1 E1;D7;E3 F3 F6 E6 E3;E3 E2 E1 F1;E2 E3 E4;'
+        'D1 E1 E7 D7 D1;F5;B1 C1 D1 E1;A2 C2 C5 A5 A2;C1 F1 F3 C3 C1',
     'withoutFool':
         'E5 D5 D4;B1 C1;C1 B1;D5 D4 D3 E3;E3;B6;D1 C1 B1 B2;B1 D1 D6 B6 B1;'
         'A6 A5 B5 B6;B6;A2 D2 D6 A6 A2',

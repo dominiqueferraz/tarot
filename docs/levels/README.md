@@ -18,6 +18,12 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
+### The Fool’s shuffle
+
+The ten deals with a scheduled Fool kept their openings, supply seeds, goals and move limits. The [calibration](../../test/element_play_calibration_test.dart) found no regressions against the previous baseline across 140 levels. On 021 the average profile cleared 419 of 512 attempts, up from 391. The learner profile cleared 237, down from 262. From 021 the average profile sets the budget. Human first attempts remain unmeasured.
+
+The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all five free decisions on 021’s reference route. The English Scenic iPad simulator replay checked the launch, the guided tap and the Salt diamond. The [touch replay](../../test/element_board_ui_test.dart) cleared all 140 levels in English Scenic at 393 × 852 Android widget dimensions. [Opening choices and replay counts](00-the-fool.md#power-choices)
+
 ### Building requested ranks
 
 The [campaign](../../assets/puzzles/elements.json) revision raised starting quotas on 117 boards. All 140 playable deals pass the [minimum quota checks](../../test/element_campaign_test.dart). The [archive check](../../test/fool_deal_test.dart) includes the revised Drawbridge. The rank supply change affects 016–140. Move limits changed on 113 boards. All tiers, seeds and board dimensions stayed the same.

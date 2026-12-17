@@ -76,10 +76,10 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 079 | Fool | 15★★★ | 7★★★ | E6 on move 2 |
+| 079 | Fool | 10★★★ | 7★★★ | E6 on move 2 |
 | 084 | Popess | 8★★★ | 9★★★ | C8 on move 4 |
 | 087 | Magician | 15★★★ | 9★★★ | C4 on move 14 |
-| 089 | Fool | 10★★★ | 6★★★ | B3 on move 3 |
+| 089 | Fool | 9★★★ | 6★★★ | B3 on move 3 |
 | 091 | Empress | 10★★★ or 30★† | 8★★★ | D5 on move 3 or D4 on move 24 |
 | 092 | Empress | 6★★★ | 5★★★ | C4 on move 1 |
 | 093 | Empress | 14★★★ | 10★★★ | C2 on move 11 |

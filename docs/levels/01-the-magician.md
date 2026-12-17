@@ -53,7 +53,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 026 | 7★★★ | 8★★★ | 7★★★ | D3 D4 C4 C5 → B2 D2 D7 B7 B2 | 30★† | 10 Salt, 9 Sulfur, 3 Threes | 8★★★ | 7★★★ / 8★★★ |
 | 027 | 9★★★ | 12★★★ | 9★★★ | A3 A4 A5 A6 B6 → A1 E1 E6 A6 A1 | 36★† | 13 Salt, 12 Sulfur, 3 Fours | 9★★★ | 16★★★ / 12★★★ |
 | 028 | 8★★★ | 8★★★ | 8★★★ | H1 H2 G2 F2 → F2 | 28★† | 12 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 11★★★ |
-| 029 | 8★★★ | 30★† | 8★★★ | D2 D1 C1 C2 → A2 D2 D6 A6 A2 | 30★† | 9 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 9★★★ |
+| 029 | 8★★★ | 30★† | 8★★★ | D2 D1 C1 C2 → A2 D2 D6 A6 A2 | 30★† | 8 Salt, 9 Sulfur, 2 Threes | 8★★★ | 10★★★ / 9★★★ |
 | 030 | 4★★★ | 10★★★ | 9★★★ | D4 D5 C5 → C1 D1 D6 C6 C1 | 24★† | 7 Salt, 2 Sulfur, 3 Twos | 4★★★ | 24★† / 10★★★ |
 | 031 | 9★★★ | 11★★★ | 9★★★ | C5 D5 E5 E4 F4 → F4 | 33★† | 8 Salt, 4 Sulfur, 2 Fours, 1 wall | 9★★★ | 12★★★ / 10★★★ |
 | 032 | 8★★★ | 9★★★ | 8★★★ | C2 D3 C4 B3 C2 → D1 G4 D7 A4 D1 | 31★† | 8 Salt, 7 Sulfur, 3 Twos, 3 walls | 11★★★ | 11★★★ / 13★★★ |
@@ -64,7 +64,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 037 | 8★★★ | 21★★ | 8★★★ | A4 A5 B5 B6 → A1 B1 B2 | 30★† | 9 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 10★★★ |
 | 038 | 9★★★ | 10★★★ | 9★★★ | E2 E3 F3 → F2 H2 H4 F4 F2 | 36★† | 10 Salt, 9 Sulfur, 3 Twos, 3 walls | 9★★★ | 11★★★ / 11★★★ |
 | 039 | 8★★★ | 12★★★ | 8★★★ | B3 B2 B1 → B3 | 27★† | 10 Salt, 6 Sulfur | 8★★★ | 11★★★ / 9★★★ |
-| 040 | 6★★★ | 10★★★ | 6★★★ | A4 A3 A2 B2 → A2 D2 D6 A6 A2 | 34★† | 10 Salt, 9 Sulfur, 3 Threes, 3 walls | 6★★★ | 14★★★ / 10★★★ |
+| 040 | 6★★★ | 10★★★ | 6★★★ | A4 A3 A2 B2 → A2 D2 D6 A6 A2 | 34★† | 2 Sulfur | 6★★★ | 14★★★ / 10★★★ |
 | 041 | 8★★★ | 9★★★ | 8★★★ | A4 A3 A2 B2 → A2 D2 D5 A5 A2 | 30★† | 10 Salt, 8 Sulfur, 2 Threes | 8★★★ | 10★★★ / 9★★★ |
 | 042 | 10★★★ | 13★★★ | 10★★★ | C5 → B2 A2 | 29★† | 7 Salt, 5 Sulfur, 2 Twos, 3 Threes, 3 walls | 10★★★ | 15★★ / 18★★ |
 | 043 | 9★★★ | 11★★★ | 9★★★ | A3 A4 B4 B5 B6 → B4 B5 | 31★† | 12 Salt, 12 Sulfur, 3 Fours | 9★★★ | 9★★★ / 10★★★ |
@@ -81,7 +81,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
 | 029 | Fool | 11★★★ | 8★★★ | B1 on move 3 |
-| 040 | Fool | 18★★ | 6★★★ | E1 on move 3 |
+| 040 | Fool | 17★★★ | 6★★★ | E1 on move 3 |
 | 044 | Fool | 35★† | 11★★★ | D7 on move 27 |
 | 046 | Magician | 19★★ or 7★★★ | 8★★★ | E5 on move 12 or E2 on move 3 |
 | 047 | Magician | 12★★★ | 8★★★ | D1 on move 4 |

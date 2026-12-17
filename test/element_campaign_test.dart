@@ -1259,6 +1259,26 @@ void main() {
       expect(d.inspect(tap)!.kind, ElementMove.renew);
       expect(d.play(tap), true);
       expect(retry.play(tap), true);
+      expect(d.arrivals, 1);
+      expect(
+        d.board,
+        unorderedEquals([
+          for (final tile in before)
+            if (tile == ElementTile.fool) ElementTile.coin else tile.aged,
+        ]),
+      );
+      for (final (text, kind, gain) in [
+        ('G3 H3 H4 G4 G3', ElementMove.rectangle, 0),
+        ('F5 G5 G6 F6 F5', ElementMove.rectangle, 0),
+        ('C1 D2 C3 B2 C1', ElementMove.diamond, 1),
+        ('C4 D5 C6 B5 C4', ElementMove.diamond, 8),
+      ]) {
+        final shape = d.inspect(
+          text.split(' ').map(d.size.parseCell).toList(),
+        )!;
+        expect(shape.kind, kind);
+        expect(d.gains(shape), gain);
+      }
       expect(d.board, retry.board);
       expect(
         d.board.indexed.where((e) => e.$2 != before[e.$1]).length,
@@ -1271,6 +1291,66 @@ void main() {
       expect(ElementTile.semi.aged.aged, ElementTile.crystal);
       expect(ElementTile.chipped.aged, ElementTile.chipped);
       expect(ElementTile.fractured.aged, ElementTile.fractured);
+    },
+  );
+  test(
+    'the free Fool rearranges the same stock and helps about half the time',
+    () {
+      final data =
+          jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync()) as Map;
+      final level = data['puzzles'][20] as Map;
+      level['lesson'] = [];
+      data['puzzles'] = [level];
+      data['diamondFrom'] = '021';
+
+      List<int> opportunities(ElementDeal d) {
+        var squares = 0,
+            diamonds = 0,
+            smallSquares = 0,
+            smallDiamonds = 0,
+            bestGain = 0;
+        for (final move in d.options(traceDepth: 2).where((m) => m.isShape)) {
+          final gain = d.gains(move);
+          if (gain > bestGain) bestGain = gain;
+          final p = move.path;
+          final width = d.size.columnOf(p[1]) - d.size.columnOf(p.first);
+          if (move.kind == ElementMove.diamond) {
+            diamonds++;
+            if (width == 1) smallDiamonds++;
+          } else if (width == d.size.rowOf(p[2]) - d.size.rowOf(p.first)) {
+            squares++;
+            if (width == 1) smallSquares++;
+          }
+        }
+        return [smallSquares, smallDiamonds, squares, diamonds, bestGain];
+      }
+
+      var improved = 0;
+      for (var seed = 1; seed <= 256; seed++) {
+        level['seed'] = seed;
+        final puzzle = PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
+        final deal = ElementDeal(puzzle), base = ElementDeal(puzzle);
+        final cap = deal.board.indexOf(ElementTile.fool);
+        for (final (i, tile) in base.board.indexed) {
+          base.board[i] = tile == ElementTile.fool
+              ? ElementTile.values[seed % 4]
+              : tile.aged;
+        }
+        expect(deal.play([cap]), isTrue);
+        expect(deal.arrivals, 1);
+        expect(deal.board, unorderedEquals(base.board), reason: 'seed $seed');
+        expect(deal.board, isNot(base.board));
+        final before = opportunities(base), after = opportunities(deal);
+        for (var i = 0; i < before.length; i++) {
+          expect(
+            after[i],
+            greaterThanOrEqualTo(before[i]),
+            reason: 'seed $seed',
+          );
+        }
+        if (after[0] + after[1] > before[0] + before[1]) improved++;
+      }
+      expect(improved, inInclusiveRange(110, 146));
     },
   );
 }

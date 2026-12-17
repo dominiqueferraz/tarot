@@ -452,42 +452,37 @@ const elementReplays = <String, Map<String, String>>{
   },
   '021': {
     'clear':
-        'A2;A3 A2 B2 C2;A1 B1;F3 H3 H6 F6 F3;G1;C2 F2 F6 C6 C2;C2 C1;C2 C1;'
-        'C1 G1 G6 C6 C1',
-    'alternate':
-        'A2;A2 B2 C2;H5;H2 H3 H4;E2 H2 H6 E6 E2;E3 E2 F2;E1 G1 G3 E3 E1;'
-        'D4 H4 H6 D6 D4;E6 F6;E1 H1 H6 E6 E1;D1 H1 H6 D6 D1;E1 H1 H5 E5 E1',
+        'A2;C4 D5 C6 B5 C4;C2 F2 F5 C5 C2;C1 F1 F5 C5 C1;H3 G3 G4 F4;'
+        'E1 H1 H4 E4 E1',
+    'alternate': 'A2;C1 D2 C3 B2 C1;C1 G1 G5 C5 C1;A1 G1 G6 A6 A1;B1 B2 C2 C3',
     'recovery':
-        'A2;A3 A2 B2 C2;A1 B1;F3 H3 H6 F6 F3;G1;C2 F2 F6 C6 C2;C2 C1;C2 C1;'
-        'C1 G1 G6 C6 C1',
+        'A2;C1 D2 C3 B2 C1;C4 D5 C6 B5 C4;C1 G1 G5 C5 C1;C4 F4 F6 C6 C4;'
+        'A1 E1 E6 A6 A1',
     'loss':
-        'A2;G4 F4;G5 G4 H4 H3;A4 B4 B5 B6;A2 B2 B1;A1 B1 C1;F6 G6 H6;B2 A2;'
-        'F4 E4;E4 F4;C5 C6;A4 A3;A2 A1;E3 F3;E3 F3;F1 G1 G2;A5 A6;A3 A2 A1;'
-        'E3 D3;B6 A6;H5 G5;G1 G2 F2;H1;G1 G2;G5 F5',
+        'A2;C4 D5 C6 B5 C4;C4 C3;E3 E2;A4 A5;H4 H3;A2 B2;C4 B4;F6 F5;C1 D1;'
+        'G6 G5;E6 F6;E3 E4;H5 H4;H2 G2;G6 H6;G1 H1;F1 E1;H1 H2;H5 G5;G1 H1;'
+        'H1 H2;H3 G3;F1 F2;H2 H3',
     'lastMove':
-        'A2;A2 B2;C5 G5 G6 C6 C5;H5;E6 E5;D1 G1 G2 D2 D1;E1 H1 H2 E2 E1;'
-        'A2 G2 G5 A5 A2;D5 C5;C5 B5;G5 F5;A1 C1 C6 A6 A1;B4 A4 A3;G3 G2 H2;'
-        'E5 D5;A6 A5;H2 H3 G3;G3 F3;E1 E2 E3 E4;F3 E3 E4 E5;H1 H2 G2;E4 E3 E2;'
-        'A1 F1 F6 A6 A1;E1 G1 G3 E3 E1;E1 H1 H5 E5 E1',
+        'A2;H1;F1 G1 G6 F6 F1;F3 F4 F5;F5;G3 G2;H1 H2 G2 G1;C1 G1 G3 C3 C1;G1;'
+        'F1 H1 H6 F6 F1;B1 C1;E3 H3 H4 E4 E3;B1 A1 A2;E2 E1 F1 G1;'
+        'A1 H1 H6 A6 A1;C6 C5 C4;H4 G4 G5;B6 C6 D6;E1 G3 E5 C3 E1;'
+        'A4 C4 C5 A5 A4;E6 D6 C6 B6;E2 H2 H4 E4 E2;D6;A1 D1 D5 A5 A1;'
+        'A1 G1 G5 A5 A1',
     'withoutDiamond':
-        'A2;A3 A2 B2 C2;A1 B1;F3 H3 H6 F6 F3;G1;C2 F2 F6 C6 C2;C2 C1;C2 C1;'
-        'C1 G1 G6 C6 C1',
+        'A2;E6 E5;F5 F6;C2 F2 F6 C6 C2;A4 E4 E5 A5 A4;E2 E1;H4 G4 F4;'
+        'C3 F3 F6 C6 C3;A1 D1 D2 A2 A1;E4 H4 H6 E6 E4;E1 H1 H2 E2 E1',
     'goalOrder':
-        'A2;A3 A2 B2 C2;H5;A1 B1;B1 A1;B1 A1;B1 A1;H2 H3 H4;E2 H2 H6 E6 E2;'
-        'E1 H1 H3 E3 E1;E2 G2 G4 E4 E2;G4 G5 G6;G6',
+        'A2;C4 D5 C6 B5 C4;C2 F2 F5 C5 C2;C1 F1 F5 C5 C1;H3 G3 G4 F4;'
+        'E1 H1 H4 E4 E1',
     'reverseGoalOrder':
-        'A2;C2 B2 A2 A3;B1 A1;G3 H3 H6 G6 G3;G5 G6 H6;H6;D4 H4 H6 D6 D4;'
-        'D3 D2 C2;A2 D2 D6 A6 A2;D6 E6 E5 F5;F5 E5 E6;D1 G1 G2 D2 D1;'
-        'E1 G1 G3 E3 E1',
+        'A2;C1 D2 C3 B2 C1;C1 G1 G5 C5 C1;A1 G1 G6 A6 A1;B1 B2 C2 C3',
     'otherFiring':
-        'A2;C2 B2 A2 A3;A1 B1;B1 A1;G3 H3 H6 G6 G3;H1;H6 H5 H4;D1 E1 E6 D6 D1;'
-        'H5 H6;H1 H2 H3;G2;H3 H2 G2;E1 H1 H4 E4 E1',
+        'A2;C4 D5 C6 B5 C4;C4 C5 D5;D5;H1;H1;E1 H1 H2 E2 E1;C1 H1 H2 C2 C1;'
+        'C1 F1 F3 C3 C1',
     'saveSecondFool':
-        'A2;A3 A2 B2 C2;F3 H3 H6 F6 F3;B1 A1;F2 H2 H5 F5 F2;D4 G4 G6 D6 D4;'
-        'F3 F4;F2 F1;D2 D1 C1;A1 D1 D6 A6 A1;C1 H1 H3 C3 C1',
+        'A2;C1 D2 C3 B2 C1;C1 G1 G5 C5 C1;A1 G1 G6 A6 A1;B1 B2 C2 C3',
     'withFool':
-        'A2;A3 A2 B2 C2;B1 A1;F3 H3 H6 F6 F3;G1;C2 F2 F6 C6 C2;C1 C2;D6;'
-        'C1 G1 G6 C6 C1;F5',
+        'A2;C4 D5 C6 B5 C4;C2 F2 F5 C5 C2;C1 F1 F5 C5 C1;E6;H1;C2 B2 A2;A2',
   },
   '022': {
     'clear':
@@ -524,10 +519,7 @@ const elementReplays = <String, Map<String, String>>{
         'D4 D3 D2 D1;A2 F2 F4 A4 A2;A2 D2 D4 A4 A2',
     'withFool':
         'C2 G2 G4 C4 C2;G3 F3 F2;F1 F2;E2 E3 E4 E5;B1 E1 E4 B4 B1;B3;'
-        'C1 E1 E5 C5 C1;B4 A4 A3 A2;A4;B1 D1 D5 B5 B1;F1 G1;D1 E1 E2;'
-        'D1 G1 G5 D5 D1;F5;D5 D4 D3 D2;E1 F1 F2;E5 E4 E3;E2 F2 F5 E5 E2;F5;'
-        'C2 F2 F5 C5 C2;B2 F2 F4 B4 B2;E3 E2 E1 D1;A1 D1 D2 A2 A1;'
-        'A1 E1 E2 A2 A1;A2 C2 C6 A6 A2',
+        'B3 C4 B5 A4 B3;A6;C3 G3 G6 C6 C3;F4 E4 D4 C4;C4',
     'withoutFool':
         'C2 G2 G4 C4 C2;G3 F3 F2;E2 E3 E4 E5;F1 F2;F1 F2;B1 F1 F6 B6 B1;'
         'C3 D3 D2 D1;A2 F2 F4 A4 A2',
@@ -575,8 +567,8 @@ const elementReplays = <String, Map<String, String>>{
         'C1 E1 E4 C4 C1;A1 D1 D6 A6 A1',
     'loss':
         'F7 G7;H2 H3;A6 B6 C6;E6 E7;H7 H6;G4 F4;G6 F6;B1 A1;F3 F2;F4 F3 F2 F1;'
-        'F4;C4 C3;G8 F8 E8;A2 B2 C2;C3 C4;B1 A1;B3 B2 A2;B1;G3 F3;D5 D4;B2 C2;'
-        'A1 B1;B1 B2',
+        'F4;C4 C3;G8 F8 E8;A2 B2 C2;C3 C4;B1 A1;B3 B2 A2;B1;A2 F2 F6 A6 A2;'
+        'C1 D1 E1 E2 F2;C1 F1 F8 C8 C1;D1 G4 D7 A4 D1;E3 E4 F4 G4 G5',
     'lastMove':
         'B4 C4 C3;C2 G2 G8 C8 C2;D4 D3 D2 D1;E1 F1 F2 E2 E1;B2 C2 C6 B6 B2;'
         'C4 C3 C2 B2 B3;D5 D6 C6 B6;B3 C3;E2 D2;C1 D1 D2 E2;E2 F2 G2 H2;'
@@ -592,9 +584,8 @@ const elementReplays = <String, Map<String, String>>{
         'A2 D2 D5 A5 A2;A2 F2 F4 A4 A2;A6 A5 B5 B6 C6;C6;D5 D4 D3 D2 C2;'
         'C1 E1 E4 C4 C1;A1 D1 D6 A6 A1',
     'withFool':
-        'A2 D2 D5 A5 A2;A1 F1 F4 A4 A1;D4;C2 F2 F7 C7 C2;B2 H2 H6 B6 B2;'
-        'E2 H2 H4 E4 E2;D8 E8 E7 F7 F6;C2 H2 H7 C7 C2;D6 D5 D4 C4 C3;'
-        'A2 H2 H6 A6 A2;B5',
+        'A2 D2 D5 A5 A2;A1 F1 F4 A4 A1;D4;F3;G4;G5 G6 F6;D7 C7 C8 D8 E8;'
+        'C3 H3 H6 C6 C3;E8;F1 F2 F3 G3 G4;F2 G2 G8 F8 F2',
     'withoutFool':
         'A2 D2 D5 A5 A2;A2 F2 F4 A4 A2;A6 A5 B5 B6 C6;C6;D5 D4 D3 D2 C2;'
         'C1 E1 E4 C4 C1;A1 D1 D6 A6 A1',

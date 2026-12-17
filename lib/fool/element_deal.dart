@@ -114,6 +114,14 @@ class ElementOutline {
   }
 }
 
+typedef _Opportunities = ({
+  int score,
+  int squares,
+  int diamonds,
+  int smallSquares,
+  int smallDiamonds,
+});
+
 class ElementDeal {
   ElementDeal(this.puzzle, {int? refillBudget})
     : _refillBudget = refillBudget ?? puzzle.limit,
@@ -416,9 +424,16 @@ class ElementDeal {
           : 0,
   ];
 
-  int _opportunities(List<ElementTile> tiles, List<ElementOutline> shapes) {
+  _Opportunities _opportunities(
+    List<ElementTile> tiles,
+    List<ElementOutline> shapes,
+  ) {
     final marks = [for (final tile in tiles) _traceMarks[tile.index]];
-    var score = 0;
+    var score = 0,
+        squares = 0,
+        diamonds = 0,
+        smallSquares = 0,
+        smallDiamonds = 0;
     for (final shape in shapes) {
       final p = shape.path;
       final match = marks[p[0]] & marks[p[1]] & marks[p[2]] & marks[p[3]];
@@ -426,6 +441,13 @@ class ElementDeal {
       final square =
           size.columnOf(p[1]) - size.columnOf(p[0]) ==
           size.rowOf(p[2]) - size.rowOf(p[1]);
+      if (shape.diamond) {
+        diamonds++;
+        if (shape.area.length == 5) smallDiamonds++;
+      } else if (square) {
+        squares++;
+        if (shape.area.length == 4) smallSquares++;
+      }
       score += shape.diamond
           ? 12
           : square
@@ -463,7 +485,13 @@ class ElementDeal {
           trace(right, center, above) +
           trace(right, center, below);
     }
-    return score;
+    return (
+      score: score,
+      squares: squares,
+      diamonds: diamonds,
+      smallSquares: smallSquares,
+      smallDiamonds: smallDiamonds,
+    );
   }
 
   Set<int> _ballTargets(int start) {
@@ -519,7 +547,7 @@ class ElementDeal {
         stoneDamage: 1,
         traceForms: const {},
       );
-      final score = _opportunities(preview.board, shapes);
+      final score = _opportunities(preview.board, shapes).score;
       if (contacts < fewestContacts || score > bestScore) {
         best = chosen;
         bestScore = score;
@@ -563,33 +591,144 @@ class ElementDeal {
         i,
   ];
 
-  void _shuffleBoard(Set<int> ageing) {
+  void _shuffleBoard(Set<int> ageing, Set<int> incoming) {
     final cells = _shuffleCells;
-    final pieces = List.of(cells);
-    final before = List.of(board);
-    final oldAgeing = Set.of(ageing);
     final random = math.Random(_seed ^ moves);
+    final teaching = puzzle.awardsFool && lesson != null;
+    final improve = random.nextBool() || teaching;
     final shapes = outlines.where((o) => !_blocked(o)).toList();
-    final candidate = List.of(board);
-    var bestScore = -1;
-    for (var sample = 0; sample < 12; sample++) {
-      pieces.shuffle(random);
-      for (var j = 0; j < cells.length; j++) {
-        candidate[cells[j]] = before[pieces[j]];
+    final preview = ElementDeal(puzzle, refillBudget: _refillBudget);
+    final sources = List.generate(board.length, (i) => i);
+
+    Set<int> remap(Set<int> original) => {
+      for (var i = 0; i < sources.length; i++)
+        if (original.contains(sources[i])) i,
+    };
+
+    _Opportunities evaluate() {
+      preview._copySupplyAndBoard(this);
+      for (final i in cells) {
+        preview.board[i] = board[sources[i]];
       }
-      final score = _opportunities(candidate, shapes);
-      if (score > bestScore) {
-        bestScore = score;
-        board.setAll(0, candidate);
-        ageing
-          ..clear()
-          ..addAll({
-            for (var j = 0; j < cells.length; j++)
-              if (oldAgeing.contains(pieces[j])) cells[j],
-          });
+      if (level.archive) {
+        preview._finishArchiveMove(remap(ageing), remap(incoming), false);
+      }
+      preview.moves++;
+      return _opportunities(preview.board, shapes);
+    }
+
+    int bestGain() {
+      var gain = 0;
+      for (final shape in shapes) {
+        if (preview._matching(shape)) {
+          final move = preview._shape(shape, preview._shapePath(shape));
+          gain = math.max(gain, preview.gains(move));
+        }
+      }
+      return gain;
+    }
+
+    final base = evaluate();
+    final initialGain = bestGain();
+    final compact = [
+      for (final shape in shapes)
+        if ((shape.area.length == 4 ||
+                shape.diamond && shape.area.length == 5) &&
+            shape.path.every(cells.contains))
+          shape,
+    ];
+    final diamonds = compact.where((o) => o.diamond).toList();
+    final squares = compact.where((o) => !o.diamond).toList();
+    final pieces = List.of(cells);
+    void complete(List<ElementOutline> shapes) {
+      if (shapes.isEmpty) return;
+      final shape = shapes[random.nextInt(shapes.length)];
+      final mark = teaching && shape.diamond
+          ? ElementTile.salt
+          : board[sources[shape.path.first]].base;
+      if (!mark.pip && !mark.traceableElement) return;
+      for (final corner in shape.path.take(4)) {
+        if (mark.tracesWith(board[sources[corner]])) continue;
+        final donor = pieces
+            .where(
+              (i) =>
+                  !shape.path.contains(i) && mark.tracesWith(board[sources[i]]),
+            )
+            .firstOrNull;
+        if (donor == null) return;
+        final swap = sources[corner];
+        sources[corner] = sources[donor];
+        sources[donor] = swap;
+      }
+    }
+
+    List<int>? best;
+    bool consider() {
+      if (cells.every((i) => board[i] == board[sources[i]])) return false;
+      final result = evaluate();
+      if (result.score < base.score ||
+          result.squares < base.squares ||
+          result.diamonds < base.diamonds ||
+          result.smallSquares < base.smallSquares ||
+          result.smallDiamonds < base.smallDiamonds) {
+        return false;
+      }
+      final extra =
+          result.smallSquares > base.smallSquares ||
+          result.smallDiamonds > base.smallDiamonds;
+      if (!improve && extra || bestGain() < initialGain) return false;
+      best = List.of(sources);
+      return teaching
+          ? result.smallSquares > 0 && result.smallDiamonds > 0
+          : !improve || extra;
+    }
+
+    for (var sample = 0; sample < 64; sample++) {
+      pieces.shuffle(random);
+      final count = teaching || sample < 12
+          ? cells.length
+          : math.min(cells.length, 2 + sample % 4);
+      for (final i in cells) {
+        sources[i] = i;
+      }
+      for (var j = 0; j < count; j++) {
+        sources[pieces[j]] = pieces[(j + 1) % count];
+      }
+      if (teaching) {
+        complete(squares);
+        complete(diamonds);
+      } else if (improve) {
+        complete(compact);
+      }
+      if (consider()) break;
+    }
+    if (best == null) {
+      for (final i in cells) {
+        sources[i] = i;
+      }
+      for (final a in cells) {
+        for (final b in cells) {
+          if (a >= b || board[a] == board[b]) continue;
+          sources[a] = b;
+          sources[b] = a;
+          consider();
+          sources[a] = a;
+          sources[b] = b;
+          if (best != null) break;
+        }
+        if (best != null) break;
       }
     }
     fallRows.clear();
+    if (best == null) return;
+    sources.setAll(0, best!);
+    board.setAll(0, [for (final i in sources) board[i]]);
+    for (final set in [ageing, incoming]) {
+      final moved = remap(set);
+      set
+        ..clear()
+        ..addAll(moved);
+    }
   }
 
   ElementStroke? inspect(List<int> path) {
@@ -1307,11 +1446,17 @@ class ElementDeal {
       _lastCorners = stroke.kind == ElementMove.rectangle
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
-      if (freePlay) {
+      if (freePlay && stroke.kind != ElementMove.renew) {
         _supportNextMove(incoming);
         _supportCardTrace(incoming);
       }
-      if (options(traceDepth: 2).isEmpty) _restoreMove(incoming);
+      if (options(traceDepth: 2).isEmpty) {
+        if (stroke.kind == ElementMove.renew) {
+          _restorePair(preservePieces: true);
+        } else {
+          _restoreMove(incoming);
+        }
+      }
     }
     return true;
   }
@@ -1700,7 +1845,7 @@ class ElementDeal {
       traceForms: traceForms,
     );
     final ages = {for (final i in survivors) ?destinations?[i]};
-    if (stroke.kind == ElementMove.renew) _shuffleBoard(ages);
+    if (stroke.kind == ElementMove.renew) _shuffleBoard(ages, incoming);
     if (level.archive) _finishArchiveMove(ages, incoming, showSpread);
     return incoming;
   }
@@ -1925,6 +2070,9 @@ class ElementDeal {
             y * size.columns + x,
       ];
       final sources = cells.where((i) => !holes.contains(i)).toList();
+      if (kind == ElementMove.renew) {
+        cells.setAll(0, [...sources, ...cells.where(holes.contains)]);
+      }
       final pieces = [for (final i in sources) board[i]];
       for (var j = 0; j < cells.length; j++) {
         if (j < pieces.length) {
@@ -2147,8 +2295,14 @@ class ElementDeal {
         }
       }
     }
+    _restorePair(preservePieces: false);
+  }
+
+  void _restorePair({required bool preservePieces}) {
     for (var i = 0; i < board.length; i++) {
-      if (!board[i].pip) continue;
+      if (!board[i].pip && !(preservePieces && board[i].traceableElement)) {
+        continue;
+      }
       final adjacent = size
           .neighbours(i)
           .where(
@@ -2161,11 +2315,16 @@ class ElementDeal {
           )
           .firstOrNull;
       final donor = board.indexed
-          .where((p) => p.$1 != i && p.$2.pip && !rooted.contains(p.$1))
+          .where(
+            (p) =>
+                p.$1 != i &&
+                !rooted.contains(p.$1) &&
+                (preservePieces ? board[i].tracesWith(p.$2) : p.$2.pip),
+          )
           .firstOrNull;
       if (adjacent != null && donor != null) {
         board[donor.$1] = board[adjacent];
-        board[adjacent] = board[i];
+        board[adjacent] = preservePieces ? donor.$2 : board[i];
         return;
       }
     }

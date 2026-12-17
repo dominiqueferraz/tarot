@@ -100,10 +100,9 @@ const orchardReplays = <String, Map<String, String>>{
         'B3 G3 G5 B5 B3;C1 C2 C3;D1;F2 E2 D2 C2 C1;E3 E2 D2;G2 F2 E2 D2 D3;'
         'C3 F3 F7 C7 C3',
     'loss':
-        'A4 B4;D1 C1;F2 E2;B2 C2;F4 F3;F5 G5 G6;B5 A5;G2;G2;E1 E2;'
-        'E2 G4 E6 C4 E2;C4 C5;E6 D6 C6;F3 E3;H4 G4;D6;E5 E6 D6 D5 C5;E2 E1 D1;'
-        'E7 D7;E1 E2;E7 D7 D6 E6;D6 D7;D5 E5;E2 E3;A3 B3;D1 E1;B3 C3;E1 D1;'
-        'E3 D3 C3;F2;E6 E5',
+        'A4 B4;D1 C1;F2 E2;B2 C2;F4 F3;F5 G5 G6;B5 A5;G2;F4 G4;B3 A3;G3 G4;'
+        'F2 F3;F5 G5;B6 C6;C1 C2;E2 E1;F4 F5;E1 E2;C6 C7;G5 G4;C2 C1;C3 C4;'
+        'H5 G5;D7 C7;D1 D2;C2 C1 D1;B3 C3;D1 C1;G3 G4;F2 G2;F3 F2',
     'lastMove':
         'B3 G3 G5 B5 B3;D1;B4 B5;E2 E1;F1 E1 E2;E2 D2;D3 E3;F2 F1;F2 E2;'
         'G2 F2 F1;C1 D1;E5 E6 D6;D2 D1;E2 D2;E5 D5;F1 E1 E2;B4 A4;E1;F5 G5;'
@@ -121,8 +120,8 @@ const orchardReplays = <String, Map<String, String>>{
         'D3 D2 E2 E1;D3 D2 D1 C1;E3 E2 D2 D3 C3;B4 A4;F6 E6;B4 B5;C3;F2 F1;'
         'F2 G2;G2 F2 F3 E3 D3;C6 C5;D3',
     'withFool':
-        'E1 H4 E7 B4 E1;E6;D1 D2;F4 F3;E2 E1 F1 F2 G2;H3;E3;C1 D1 D2;F2;'
-        'A3 G3 G5 A5 A3;B4 C4 C5;C4 C5;B2 E2 E3 B3 B2;B3 B2;B2 B3',
+        'E1 H4 E7 B4 E1;E6;C3 G3 G6 C6 C3;D5;C3 B3 B2;H3 H4 H5;C5 B5 B4 B3 A3;'
+        'A3;C5 C4 B4 A4 A5;B4',
     'withoutFool':
         'B3 G3 G5 B5 B3;C1 C2 C3;D1;F2 E2 D2 C2 C1;E3 E2 D2;G2 F2 E2 D2 D3;'
         'C3 F3 F7 C7 C3',
@@ -401,9 +400,9 @@ const orchardReplays = <String, Map<String, String>>{
     'recovery': 'D5 E5 E4 D4;D2 E2 E3 E4 F4;F4;G1 H1 H2 G2 F2;F2;E1 E2 F2 G2',
     'loss':
         'G6 F6 F5;F4 G4 H4;B1 C1;B3 C3;C4 C3 C2;A8 B8;E1 F1;E1 F1 F2 E2 E1;'
-        'C1 C2;A1;A2 C2 C3 A3 A2;D6 C6 C7;F4 G4;G1 G2;C2 D2;E2 D2 D3;A1 B1;'
-        'C1 B1;E6 F6;F2 G2 G1;G5 G4 H4;B6 C6;C5 B5 B6;A2 A1;F1 G1;A1 A2 A3;'
-        'B4 A4;D7 D6;B2 A2;D3 D4;A2 A1;B2 B1',
+        'C1 C2;A1;D8 C8;G5 H5;A2 A3;G4 H4;A1 A2;B7 A7;F2 E2;F2 E2;D4 D3;A2 A1;'
+        'H7 H8;C1 B1;D6 E6;G6 H6;H8 G8;A7 B7;H5 H4;B6 C6;E2 F2;H7 H6;A3 A4;'
+        'D3 D2',
     'lastMove':
         'D5 E5 E4 D4;B1 A1;E4 E3;F6 E6;A8 B8;C8 B8;D4 F4 F6 D6 D4;E5 E6;F2 E2;'
         'B1 C1 C2 B2;E1 E2;C5 C6;A4 A3;D4 D3 D2;C3 D3;E6 E5 E4;F2 E2 E1;'
@@ -419,8 +418,8 @@ const orchardReplays = <String, Map<String, String>>{
         'D5 E5 E4 D4;B2 B1 A1;D6 E6 F6 F5 F4;E1 E2 F2 F1;E1 F1;F6;'
         'F1 E1 E2 F2 G2;G2',
     'withFool':
-        'D5 E5 E4 D4;A1 B1 B2;B3;C2 E2 E6 C6 C2;C7 D7;C4 C5;D3 D2 C2 B2 B1;B2;'
-        'B2 A2 A1 B1 C1;C1',
+        'D5 E5 E4 D4;A1 B1 B2;B3;D4 H4 H6 D6 D4;G1 F1 F2;F1 G1;C2 D2 E2 F2 F1;'
+        'F2;G5',
     'withoutFool':
         'D5 E5 E4 D4;D2 E2 E3 E4 F4;F4;G1 H1 H2 G2 F2;F2;E1 E2 F2 G2',
   },
