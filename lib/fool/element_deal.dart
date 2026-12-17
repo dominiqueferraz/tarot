@@ -122,6 +122,8 @@ typedef _Opportunities = ({
   int smallDiamonds,
 });
 
+typedef _RefillRun = ({ElementTile? tile, int count});
+
 class ElementDeal {
   ElementDeal(this.puzzle, {int? refillBudget})
     : _refillBudget = refillBudget ?? puzzle.limit,
@@ -158,6 +160,14 @@ class ElementDeal {
   };
   Set<int> _lastCorners = const {};
   late final _columnArrivals = List.filled(size.columns, 0);
+  late final _columnRuns = List<_RefillRun>.filled(size.columns, (
+    tile: null,
+    count: 0,
+  ));
+  _RefillRun _uniformMoves = (tile: null, count: 0);
+  ElementTile? _waveTile;
+  bool _mixedWave = false;
+
   BoardSize get size => level.size;
   int get remaining => puzzle.limit - moves;
   bool get won =>
@@ -609,7 +619,12 @@ class ElementDeal {
         preview.board[i] = board[sources[i]];
       }
       if (level.archive) {
-        preview._finishArchiveMove(remap(ageing), remap(incoming), false);
+        preview._finishArchiveMove(
+          remap(ageing),
+          remap(incoming),
+          false,
+          shuffled: true,
+        );
       }
       preview.moves++;
       return _opportunities(preview.board, shapes);
@@ -1124,7 +1139,7 @@ class ElementDeal {
         };
       }
       final destinations = <int, int>{};
-      active._clearAndDrop(
+      final drawn = active._clearAndDrop(
         kind,
         path,
         clear,
@@ -1137,6 +1152,7 @@ class ElementDeal {
             : const {},
         destinations: destinations,
       );
+      if (lesson == null) active._limitRefills(drawn);
       pending = [for (final cell in pending) destinations[cell]!];
       ageing = {
         for (final cell in ageing)
@@ -1171,6 +1187,10 @@ class ElementDeal {
     _saltArrivals = other._saltArrivals;
     if (level.stagedRefills) _elementSupply.addAll(other._elementSupply);
     _columnArrivals.setAll(0, other._columnArrivals);
+    _columnRuns.setAll(0, other._columnRuns);
+    _uniformMoves = other._uniformMoves;
+    _waveTile = other._waveTile;
+    _mixedWave = other._mixedWave;
     moves = other.moves;
     progress
       ..clear()
@@ -1378,6 +1398,44 @@ class ElementDeal {
     return suit;
   }
 
+  void _limitRefills(Set<int> incoming) {
+    for (final cell in incoming) {
+      final x = size.columnOf(cell);
+      final run = _columnRuns[x];
+      var tile = board[cell].base;
+      final avoid =
+          !_mixedWave &&
+              _uniformMoves.count >= 2 &&
+              (_waveTile == null || _waveTile == _uniformMoves.tile) &&
+              cell == incoming.last
+          ? _uniformMoves.tile
+          : null;
+      if ((tile.pip ||
+              tile.element ||
+              tile.isCopper ||
+              tile == ElementTile.tin) &&
+          (tile == avoid || run.tile == tile && run.count >= 4)) {
+        if (level.stagedRefills && _elementSupply.containsKey(tile)) {
+          _elementSupply.update(tile, (n) => n - 1);
+          if (tile == ElementTile.salt) _saltArrivals--;
+        }
+        var next = (_seed + cell + moves) % 4;
+        while (ElementTile.values[next] == tile ||
+            ElementTile.values[next] == avoid ||
+            run.count >= 4 && run.tile == ElementTile.values[next]) {
+          next = (next + 1) % 4;
+        }
+        board[cell] = tile = ElementTile.values[next];
+      }
+      _columnRuns[x] = (
+        tile: tile,
+        count: run.tile == tile ? run.count + 1 : 1,
+      );
+      _waveTile ??= tile;
+      if (_waveTile != tile) _mixedWave = true;
+    }
+  }
+
   bool play(List<int> path, {bool showSpread = false}) {
     if (finished) return false;
     final stroke = inspect(path);
@@ -1448,12 +1506,26 @@ class ElementDeal {
         _supportNextMove(incoming);
         _supportCardTrace(incoming);
       }
-      if (options(traceDepth: 2).isEmpty) {
-        if (stroke.kind == ElementMove.renew) {
-          _restorePair(preservePieces: true);
-        } else {
-          _restoreMove(incoming);
-        }
+    }
+    if (freePlay) {
+      if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
+      final uniform = _mixedWave ? null : _waveTile;
+      _uniformMoves = (
+        tile: uniform,
+        count: uniform == null
+            ? 0
+            : _uniformMoves.tile == uniform
+            ? _uniformMoves.count + 1
+            : 1,
+      );
+      _waveTile = null;
+      _mixedWave = false;
+    }
+    if (!finished && lesson == null && options(traceDepth: 2).isEmpty) {
+      if (stroke.kind == ElementMove.renew) {
+        _restorePair(preservePieces: true);
+      } else {
+        _restoreMove(incoming);
       }
     }
     return true;
@@ -1843,8 +1915,18 @@ class ElementDeal {
       traceForms: traceForms,
     );
     final ages = {for (final i in survivors) ?destinations?[i]};
-    if (stroke.kind == ElementMove.renew) _shuffleBoard(ages, incoming);
-    if (level.archive) _finishArchiveMove(ages, incoming, showSpread);
+    if (stroke.kind == ElementMove.renew) {
+      if (lesson == null) _limitRefills(incoming);
+      _shuffleBoard(ages, incoming);
+    }
+    if (level.archive) {
+      _finishArchiveMove(
+        ages,
+        incoming,
+        showSpread,
+        shuffled: stroke.kind == ElementMove.renew,
+      );
+    }
     return incoming;
   }
 
@@ -1857,7 +1939,12 @@ class ElementDeal {
             .firstOrNull,
   };
 
-  void _finishArchiveMove(Set<int> ageing, Set<int> incoming, bool showSpread) {
+  void _finishArchiveMove(
+    Set<int> ageing,
+    Set<int> incoming,
+    bool showSpread, {
+    required bool shuffled,
+  }) {
     final converted = mercuryThreats.values.toSet();
     final burning = <int>{};
     var touchesSalt = false;
@@ -1889,6 +1976,18 @@ class ElementDeal {
           }
         }
       }
+    }
+    if (!shuffled && lesson == null && incoming.any(converted.contains)) {
+      final columns = incoming
+          .where(converted.contains)
+          .map(size.columnOf)
+          .toSet();
+      final exposed = incoming
+          .where((cell) => columns.contains(size.columnOf(cell)))
+          .toSet();
+      _limitRefills(exposed);
+      incoming.removeAll(exposed);
+      return _finishArchiveMove(ageing, incoming, showSpread, shuffled: false);
     }
     final expire = {
       if (touchesSalt) ...burning,
@@ -1929,6 +2028,7 @@ class ElementDeal {
       destinations: destinations,
       collect: false,
     );
+    if (shuffled && lesson == null) _limitRefills(drawn);
     formedAt = destinations[formed];
     if (lastSpread == null) {
       for (final entry in destinations.entries) {

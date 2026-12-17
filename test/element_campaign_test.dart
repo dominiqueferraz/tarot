@@ -141,6 +141,60 @@ void main() {
       }
     });
   }
+  test('a fifth Wand in a column is replaced across separate clears', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '016');
+    final deal = ElementDeal(puzzle);
+    for (final path in deal.level.guide) {
+      expect(deal.play(path), isTrue);
+    }
+    final arrivals = <ElementTile>[];
+    for (final step in [
+      'D2 E2 F2 F1 G1 H1 H2',
+      'B1 C1 D1',
+      'A2 A3',
+      'E4',
+      'E3 E4 E5 D5',
+    ]) {
+      final path = step.split(' ').map(deal.size.parseCell).toList();
+      expect(deal.play(path), isTrue);
+      for (final MapEntry(key: cell, value: fall) in deal.fallRows.entries) {
+        if (deal.size.columnOf(cell) == 4 && fall > deal.size.rowOf(cell)) {
+          arrivals.add(deal.board[cell]);
+        }
+      }
+    }
+    expect(arrivals.take(4), List.filled(4, ElementTile.wand));
+    expect(arrivals[4].pip, isTrue);
+    expect(arrivals[4], isNot(ElementTile.wand));
+  });
+
+  test('two full Sulfur refills can repeat and a third one varies', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '132');
+    final deal = ElementDeal(puzzle);
+    for (final step in [
+      'E2 F2',
+      'F1 G1',
+      'A3 A4',
+      'C4 C5',
+      'A2 A3',
+      'A1 A2',
+      'A1 A2',
+    ]) {
+      final before = deal.arrivals;
+      expect(
+        deal.play(step.split(' ').map(deal.size.parseCell).toList()),
+        isTrue,
+      );
+      if (deal.moves < 5) continue;
+      expect(deal.arrivals - before, 2);
+      final pair = [
+        for (final cell in ['A1', 'A2']) deal.board[deal.size.parseCell(cell)],
+      ];
+      expect(pair.where((t) => t.isSulfur), hasLength(deal.moves == 7 ? 1 : 2));
+      if (deal.moves == 7) expect(pair.any((t) => t.pip), isTrue);
+    }
+  });
+
   test('Bank Path refills absent Coins even while Cups score', () {
     final puzzle = catalog.puzzles.firstWhere((p) => p.id == '015');
     final deal = ElementDeal(puzzle);

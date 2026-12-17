@@ -46,38 +46,38 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 001 | 7★★★ | 7★★★ | 7★★★ | A2 C2 C5 A5 A2 → A2 F2 F4 A4 A2 | — | 8 Wands | — | — |
+| 001 | 7★★★ | 7★★★ | 7★★★ | A2 C2 C5 A5 A2 → A2 F2 F4 A4 A2 | — | 1 Cup | — | — |
 | 002 | 6★★★ | 6★★★ | 7★★★ | D1 E1 → A1 B1 B5 A5 A1 | — | 1 Sword | — | — |
-| 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 18 Coins | — | — |
-| 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 2 Wands | — | — |
+| 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 1 Cup | — | — |
+| 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 1 Wand | — | — |
 | 005 | 12★★★ | 13★★★ | 12★★★ | F1 G1 G5 F5 F1 → B5 B6 C6 D6 | — | 5 Coins | 12★★★ | 12★★★ / 27★ |
-| 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 10 Wands | — | — |
-| 007 | 6★★★ | 6★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 2 Swords | — | — |
+| 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 1 Wand | — | — |
+| 007 | 6★★★ | 7★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 4 Wands | — | — |
 | 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
-| 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 7 Cups, 21 Coins | — | — |
+| 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 1 Cup | — | — |
 | 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
 | 011 | 7★★★ | 7★★★ | 9★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
 | 012 | 10★★★ | 11★★★ | 13★★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 1 Sword | 14★★★ | 19★★ / 10★★★ |
 | 013 | 10★★★ | 13★★★ | 13★★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 1 Sword | 13★★★ | 16★★★ / 10★★★ |
-| 014 | 9★★★ | 10★★★ | 11★★★ | A2 C2 C5 A5 A2 → B3 B2 A2 A3 | 24★† | 1 Sword | 9★★★ | 20★★ / 10★★★ |
-| 015 | 9★★★ | 11★★★ | 12★★★ | A1 D1 D2 A2 A1 → C1 F1 F4 C4 C1 | 24★† | 1 Coin | 9★★★ | 15★★★ / 11★★★ |
-| 016 | 13★★★ | 14★★★ | 14★★★ | H2 G2 F2 → C1 H1 H6 C6 C1 | 24★† | 10 Salt, 2 Twos | 13★★★ | 14★★★ / 15★★★ |
-| 017 | 4★★★ | 13★★ | 4★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 8 Salt, 3 Twos | — | 5★★★ / 5★★★ |
-| 018 | 7★★★ | 8★★★ | 7★★★ | A2 A1 B1 B2 → A2 D2 D3 A3 A2 | 28★† | 13 Salt, 3 Threes | 8★★★ | 10★★★ / 8★★★ |
-| 019 | 8★★★ | 9★★★ | 8★★★ | D1 D2 D3 C3 → A1 D1 D4 A4 A1 | 36★† | 13 Salt, 3 Twos, 2 Threes | 8★★★ | 9★★★ / 8★★★ |
-| 020 | 8★★★ | 10★★★ | 8★★★ | G5 H5 H4 G4 → C1 G1 G6 C6 C1 | 30★† | 18 Salt, 3 Threes | 10★★★ | 12★★★ / 10★★★ |
-| 021 | 6★★★ | 5★★★ | 6★★★ | C1 D2 C3 B2 C1 → C4 D5 C6 B5 C4 | 25★† | 5 Salt, 3 Twos | 11★★★ | 6★★★ / 5★★★ |
-| 022 | 8★★★ | 31★† | 8★★★ | E2 E3 E4 E5 → F1 F2 | 31★† | 16 Salt, 3 Threes | 8★★★ | 10★★★ / 9★★★ |
-| 023 | 11★★★ | 10★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 32★† | 11 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
-| 024 | 7★★★ | 9★★★ | 7★★★ | A6 A5 B5 B6 C6 → C6 | 23★† | 1 Four | 7★★★ | 9★★★ / 7★★★ |
+| 014 | 9★★★ | 10★★★ | 9★★★ | D4 C4 C5 → B1 C1 C2 B2 B1 | 24★† | 1 Sword | 9★★★ | 20★★ / 10★★★ |
+| 015 | 9★★★ | 11★★★ | 9★★★ | C1 C2 → C1 E1 E3 C3 C1 | 24★† | 1 Coin | 9★★★ | 15★★★ / 11★★★ |
+| 016 | 12★★★ | 12★★★ | 12★★★ | H4 H5 G5 F5 → F2 H2 H3 F3 F2 | 24★† | 10 Salt, 2 Twos | 12★★★ | 15★★★ / 14★★★ |
+| 017 | 4★★★ | 4★★★ | 4★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 8 Salt, 3 Twos | — | 5★★★ / 5★★★ |
+| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 28★† | 1 Three | 8★★★ | 12★★★ / 28★† |
+| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 36★† | 1 Three | 9★★★ | 36★† / 9★★★ |
+| 020 | 12★★★ | 10★★★ | 10★★★ | A3 A2 A1 B1 → A1 G1 G2 A2 A1 | 30★† | 1 Three | 9★★★ | 12★★★ / 10★★★ |
+| 021 | 6★★★ | 5★★★ | 6★★★ | C1 D2 C3 B2 C1 → C1 G1 G5 C5 C1 | 25★† | 1 Two | 11★★★ | 6★★★ / 5★★★ |
+| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 31★† | 1 Three | 10★★★ | 19★★ / 23★★ |
+| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 32★† | 1 Four | 10★★★ | 10★★★ / 11★★★ |
+| 024 | 6★★★ | 9★★★ | 13★★★ | C3 C4 B4 → A2 D2 D5 A5 A2 | 23★† | 1 Four | 6★★★ | 9★★★ / 9★★★ |
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 8★★★ or 9★★★ | 5★★★ | E6 on move 5 or H1 on move 6 |
-| 022 | Fool | 11★★★ | 8★★★ | B3 on move 6 |
-| 024 | Fool | 11★★★ | 7★★★ | D4 on move 3 |
+| 021 | Fool | 8★★★ or 25★† | 5★★★ | E6 on move 5 or F3 on move 10 |
+| 022 | Fool | 25★★ | 10★★★ | F6 on move 7 |
+| 024 | Fool | 13★★★ | 6★★★ | C4 on move 4 |
 
 On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. Starting with the Salt diamond collects eight grains and leads to a six-move clear. The Swords diamond takes one grain and leads to a five-move clear. The [shuffle checks](../../test/element_campaign_test.dart) also replay the same opening without compulsory guidance across 256 supply seeds. In 131 cases the Fool adds a small shape. The other 125 keep both small-shape counts.
 
