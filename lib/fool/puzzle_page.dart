@@ -17,6 +17,7 @@ import '../tarot_card_face.dart';
 import '../visuals.dart';
 import 'fool_fragments.dart';
 import 'guide_hint.dart';
+import 'active_deal.dart';
 import 'help_progress.dart';
 import 'illustrated_board_layout.dart';
 import 'painted_puzzle_scene.dart';
@@ -40,6 +41,7 @@ typedef _TraceStep = ({
 
 class PuzzlePage extends StatefulWidget {
   const PuzzlePage({
+    this.active,
     required this.puzzle,
     required this.phaseNumber,
     required this.artwork,
@@ -53,6 +55,7 @@ class PuzzlePage extends StatefulWidget {
   });
 
   final VoidCallback? onTrace;
+  final ActiveDeal? active;
   final PuzzleDefinition puzzle;
   final int phaseNumber;
   final Artwork artwork;
@@ -67,7 +70,7 @@ class PuzzlePage extends StatefulWidget {
 }
 
 class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
-  late var _deal = PuzzleDeal(widget.puzzle);
+  late var _deal = widget.active?.ranked ?? PuzzleDeal(widget.puzzle);
   PuzzleDefinition get _puzzle => widget.puzzle;
   BoardSize get _size => _puzzle.size;
   bool get _animatesClear => _puzzle.scene != PuzzleScene.quay;
@@ -289,7 +292,8 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _fallMotion.stop();
     _sceneMotion.reset();
     setState(() {
-      _deal = PuzzleDeal(_puzzle);
+      widget.active?.restart();
+      _deal = widget.active?.ranked ?? PuzzleDeal(_puzzle);
       _linkArmed = false;
       _turn = null;
       _keyboardCell = null;
@@ -359,6 +363,9 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     final turn = _preview == null
         ? null
         : _deal.play(_path, armLink: _linkArmed, rankUp: rankUp);
+    if (turn != null) {
+      widget.active?.move(_path, link: _linkArmed, rank: rankUp);
+    }
     if (turn?.stroke.isShape == true) _shapeHaptics.release(releasedAt);
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
@@ -808,7 +815,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       canPop: _deal.finished,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
-          if (!_deal.finished) widget.lives.loseLife();
+          if (!_deal.finished) {
+            widget.active?.clear();
+            widget.lives.loseLife();
+          }
         } else {
           _returnToPath();
         }

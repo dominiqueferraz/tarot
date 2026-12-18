@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'artwork.dart';
+import 'fool/active_deal.dart';
 import 'campaign/campaign_page.dart';
 import 'card_edition_page.dart';
 import 'dialogs.dart';
@@ -51,6 +52,13 @@ Future<void> main() async {
     await rootBundle.loadString(PuzzleCatalog.assetPath),
   );
   final redesigned = catalog.puzzles.first.elements != null;
+  final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
+  String? savedDeal;
+  try {
+    savedDeal = await preferences.getString(activeKey);
+  } on PlatformException catch (error) {
+    debugPrint('Could not read active deal: ${error.code}');
+  }
   final progressKey = redesigned ? 'elementCampaignProgress' : _progressKey;
   final helpKey = redesigned ? 'elementCampaignHelp' : _helpProgressKey;
   try {
@@ -174,6 +182,7 @@ Future<void> main() async {
       saveHelp: (mechanics) => preferences.setStringList(helpKey, mechanics),
       resetProgress: () => preferences.clear(
         allowList: {
+          activeKey,
           progressKey,
           if (!redesigned) _legacyProgressKey,
           if (!redesigned) _oldFarBankClearKey,
@@ -185,6 +194,10 @@ Future<void> main() async {
         saved: savedReserve,
         save: (state) => preferences.setStringList(_reserveKey, state),
       ),
+      savedDeal: savedDeal,
+      saveDeal: (value) => value == null
+          ? preferences.remove(activeKey)
+          : preferences.setString(activeKey, value),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),
@@ -237,6 +250,8 @@ class TarotSquaredApp extends StatefulWidget {
     this.saveHelp,
     this.resetProgress,
     this.reserve,
+    this.savedDeal,
+    this.saveDeal,
     this.savedLives,
     this.saveLives,
     this.lifeClock,
@@ -262,6 +277,8 @@ class TarotSquaredApp extends StatefulWidget {
   final Future<void> Function(List<String>)? saveHelp;
   final Future<void> Function()? resetProgress;
   final ArcanaReserve? reserve;
+  final String? savedDeal;
+  final Future<void> Function(String?)? saveDeal;
   final List<String>? savedLives;
   final Future<void> Function(List<String>)? saveLives;
   final DateTime Function()? lifeClock;
@@ -280,6 +297,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Future<void> _pendingTraditionSave = Future.value();
   late CardEdition? _cardEdition = widget.initialCardEdition;
   late final _reserve = widget.reserve ?? ArcanaReserve();
+  late String? _pendingDeal = widget.savedDeal;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
   late final _progress = ValueNotifier<CampaignProgress>((
@@ -401,6 +419,36 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     });
   }
 
+  void _openCampaign(BuildContext context) {
+    final saved = _pendingDeal;
+    _pendingDeal = null;
+    final resume = saved == null
+        ? null
+        : ActiveDeal.restore(
+            saved,
+            widget.catalog,
+            _progress.value.unlockedIndex,
+            widget.saveDeal,
+          );
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (context) => CampaignPage(
+          resume: resume,
+          saveDeal: widget.saveDeal,
+          audio: _audio,
+          catalog: widget.catalog,
+          artwork: widget.artwork,
+          lives: _lives,
+          progress: _progress,
+          helpProgress: _helpProgress,
+          reserve: _reserve,
+          onClear: _recordClear,
+          allowLockedLevels: _playLockedLevels?.value ?? false,
+        ),
+      ),
+    );
+  }
+
   Future<bool> _resetLevels() async {
     await Future.wait([
       _pendingProgressSave,
@@ -414,6 +462,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       return false;
     }
     if (mounted) {
+      _pendingDeal = null;
       _helpProgress.reset();
       _reserve.reset();
       _lives.reset();
@@ -469,21 +518,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
                 onCardEditionSelected: _selectCardEdition,
                 onResetLevels: _resetLevels,
                 playLockedLevels: _playLockedLevels,
-                onPlay: (context) => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (context) => CampaignPage(
-                      audio: _audio,
-                      catalog: widget.catalog,
-                      artwork: widget.artwork,
-                      lives: _lives,
-                      progress: _progress,
-                      helpProgress: _helpProgress,
-                      reserve: _reserve,
-                      onClear: _recordClear,
-                      allowLockedLevels: _playLockedLevels?.value ?? false,
-                    ),
-                  ),
-                ),
+                onPlay: _openCampaign,
               ),
             ),
     );

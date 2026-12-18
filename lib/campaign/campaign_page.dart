@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../fool/active_deal.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/chapter_painting.dart';
@@ -37,11 +38,15 @@ class CampaignPage extends StatefulWidget {
     required this.helpProgress,
     required this.onClear,
     this.allowLockedLevels = false,
+    this.resume,
+    this.saveDeal,
     this.audio,
     this.reserve,
     super.key,
   });
 
+  final ActiveDeal? resume;
+  final Future<void> Function(String?)? saveDeal;
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final LifePool lives;
@@ -74,6 +79,10 @@ class _CampaignPageState extends State<CampaignPage> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!_scroll.hasClients) return;
+      final resume = widget.resume;
+      if (resume != null) {
+        _play(widget.catalog.puzzles.indexOf(resume.puzzle), resume);
+      }
       _scroll.jumpTo(
         math.min(
           math.min(_unlockedIndex, widget.catalog.puzzles.length - 1) *
@@ -137,34 +146,40 @@ class _CampaignPageState extends State<CampaignPage> {
     if (play == true &&
         _canPlay(phase, _unlockedIndex) &&
         widget.lives.remaining > 0) {
-      final before = _unlockedIndex;
-      final reducedMotion = MediaQuery.disableAnimationsOf(context);
-      final audio = widget.audio;
-      audio?.enter(int.tryParse(puzzle.id) ?? 0);
-      try {
-        await Navigator.of(context).push(_puzzleRoute(phase));
-      } finally {
-        audio?.leave();
-      }
-      if (!mounted || !_scroll.hasClients) return;
-      final unlocked = _unlockedIndex;
-      if (unlocked > before) {
-        final offset = math.min(
-          math.min(unlocked, widget.catalog.puzzles.length - 1) * _phaseSpacing,
-          _scroll.position.maxScrollExtent,
+      await _play(phase, ActiveDeal(puzzle, widget.saveDeal)..checkpoint());
+    }
+  }
+
+  Future<void> _play(int phase, ActiveDeal active) async {
+    final puzzle = active.puzzle;
+    final before = _unlockedIndex;
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final audio = widget.audio;
+    audio?.enter(int.tryParse(puzzle.id) ?? 0);
+    try {
+      await Navigator.of(context).push(_puzzleRoute(phase, active));
+    } finally {
+      audio?.leave();
+      await active.pending;
+    }
+    if (!mounted || !_scroll.hasClients) return;
+    final unlocked = _unlockedIndex;
+    if (unlocked > before) {
+      final offset = math.min(
+        math.min(unlocked, widget.catalog.puzzles.length - 1) * _phaseSpacing,
+        _scroll.position.maxScrollExtent,
+      );
+      if (reducedMotion) {
+        _scroll.jumpTo(offset);
+      } else {
+        await _scroll.animateTo(
+          offset,
+          duration: GameMotion.durationOf(
+            context,
+            const Duration(milliseconds: 380),
+          ),
+          curve: Curves.easeOutCubic,
         );
-        if (reducedMotion) {
-          _scroll.jumpTo(offset);
-        } else {
-          await _scroll.animateTo(
-            offset,
-            duration: GameMotion.durationOf(
-              context,
-              const Duration(milliseconds: 380),
-            ),
-            curve: Curves.easeOutCubic,
-          );
-        }
       }
     }
   }
@@ -336,7 +351,7 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
-  MaterialPageRoute<void> _puzzleRoute(int phase) {
+  MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {
     final puzzle = widget.catalog.puzzles[phase];
     final locked = phase > _unlockedIndex;
     final helpProgress = locked
@@ -381,6 +396,7 @@ class _CampaignPageState extends State<CampaignPage> {
           ? _withChapter(
               puzzle,
               ElementPage(
+                active: active,
                 catalog: widget.catalog,
                 puzzle: puzzle,
                 helpProgress: helpProgress,
@@ -412,6 +428,7 @@ class _CampaignPageState extends State<CampaignPage> {
               ),
             )
           : PuzzlePage(
+              active: active,
               puzzle: puzzle,
               phaseNumber: phase + 1,
               artwork: widget.artwork,

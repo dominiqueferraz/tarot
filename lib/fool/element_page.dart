@@ -25,6 +25,7 @@ import 'element_deal.dart';
 import 'element_level.dart';
 import 'fool_fragments.dart';
 import 'guide_hint.dart';
+import 'active_deal.dart';
 import 'help_progress.dart';
 import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
@@ -473,6 +474,7 @@ class ElementGoals extends StatelessWidget {
 
 class ElementPage extends StatefulWidget {
   const ElementPage({
+    this.active,
     required this.puzzle,
     required this.artwork,
     required this.lives,
@@ -486,6 +488,7 @@ class ElementPage extends StatefulWidget {
     this.earnedArcana = const [],
     super.key,
   });
+  final ActiveDeal? active;
   final PuzzleDefinition puzzle;
   final Artwork artwork;
   final LifePool lives;
@@ -505,7 +508,7 @@ class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
   bool withinTapSlop = false;
-  late var deal = ElementDeal(widget.puzzle);
+  late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
   final _shapeHaptics = ShapeHaptics();
   int? pointer;
@@ -626,6 +629,7 @@ class _ElementPageState extends State<ElementPage>
     if (card == null || resolving || !widget.reserve!.place(deal, cell, card)) {
       return;
     }
+    widget.active?.place(card, cell);
     setState(() {
       _placing = null;
       _wheelLesson = null;
@@ -720,7 +724,10 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
 
-    if (!deal.finished) widget.lives.loseLife();
+    if (!deal.finished) {
+      widget.active?.clear();
+      widget.lives.loseLife();
+    }
     setState(() => allowPop = true);
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) Navigator.pop(context);
@@ -819,6 +826,17 @@ class _ElementPageState extends State<ElementPage>
           });
         }
       }
+      if (deal.finished) {
+        if (deal.won) {
+          widget.helpProgress.reveal(
+            HelpMechanic.completedElements(widget.puzzle),
+          );
+          widget.onClear(deal.stars);
+        } else {
+          widget.lives.loseLife();
+        }
+      }
+      widget.active?.move(route);
       widget.helpProgress.reveal(learned);
       _revealLesson();
     }
@@ -900,12 +918,6 @@ class _ElementPageState extends State<ElementPage>
         );
       }
       return;
-    }
-    if (deal.won) {
-      widget.helpProgress.reveal(HelpMechanic.completedElements(widget.puzzle));
-      widget.onClear(deal.stars);
-    } else {
-      widget.lives.loseLife();
     }
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
@@ -1012,7 +1024,8 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       if (retry == true) {
         setState(() {
-          deal = ElementDeal(widget.puzzle);
+          widget.active?.restart();
+          deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _placing = null;
           _wheelLesson = null;
           _feedbackCell = null;

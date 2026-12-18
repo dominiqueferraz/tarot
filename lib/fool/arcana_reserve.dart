@@ -11,8 +11,8 @@ class ArcanaReserve {
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
       _chance = (int.tryParse(saved.first) ?? 0).clamp(0, 99);
-      for (final (index, value) in saved.skip(1).take(_cards.length).indexed) {
-        _counts[_cards[index]] = max(0, int.tryParse(value) ?? 0);
+      for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
+        _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
       final marker = saved.last;
       _wheelAwards =
@@ -24,7 +24,7 @@ class ArcanaReserve {
     }
   }
 
-  static const _cards = [
+  static const cards = [
     ElementTile.fool,
     ElementTile.magician,
     ElementTile.popessRow,
@@ -107,7 +107,7 @@ class ArcanaReserve {
   void _persist() {
     final snapshot = [
       '$_chance',
-      for (final card in _cards) '${count(card)}',
+      for (final card in cards) '${count(card)}',
       'wheel=$_wheelAwards',
     ];
     pendingSave = pendingSave.then((_) async {

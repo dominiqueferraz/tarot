@@ -328,6 +328,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 - **Attempt.** Every level has a move limit and a par. A committed stroke is final. There is no Undo.
 - **Stars.** One for a clear, two within par plus half the slack rounded up, three at or under par. A clear under par earns a distinct mark. One star is enough to advance.
+- **Resuming a deal.** The game reopens on Home. Play resumes the unfinished board after the last accepted move or reserve placement. Closing the app costs no life. Hearts continue to recover while away. Confirming departure, finishing the deal or resetting levels clears the saved board.
 - **Lives.** The campaign shares five. Failing a level, or confirming departure from an unfinished one, spends one. Each returns after 20 minutes on its own timer, with the app closed too. Playing and retrying need a life.
 - **Retry** appears after a failure and restores the opening board, supply and progress.
 - **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Clears 001–010 award the Fool's journey fragments. Reset Levels resets campaign and help progress and refills every life.
