@@ -38,12 +38,22 @@ bool sweepStroke(
           continue;
         }
         final center = Offset(x + dx + .5, y + dy + .5);
+        final straight =
+            previous != null &&
+            !backtrack &&
+            cell != path.first &&
+            x - size.columnOf(previous) == dx &&
+            y - size.rowOf(previous) == dy;
         final entry = _strokeEntry(
           start - center,
           delta,
           progress,
           edge: backtrack ? .5 : .49,
-          corner: previous == null ? .52 : .72,
+          corner: previous == null
+              ? .52
+              : straight
+              ? .86
+              : .72,
         );
         if (entry != null) hits.add((cell: cell, entry: entry));
       }

@@ -116,7 +116,8 @@ Future<void> checkLongElementTrace(
   await gesture.moveTo(center('D3') + Offset(.66, -.15) * pitch);
   await gesture.moveTo(center('D3'));
   await gesture.moveTo(center('D4'));
-  await gesture.moveTo(center('B4'));
+  await gesture.moveTo(center('C4') - Offset(.2 * pitch, 0));
+  await gesture.moveTo(center('B5') - Offset(0, .2 * pitch));
   await gesture.moveTo(center('B6'));
   await gesture.moveTo(center(route.last));
   await gesture.up();
