@@ -110,7 +110,25 @@ Start an effect at the touched card, carry it through its target, and let the ar
 
 ### Campaign audio
 
-Settings → Sound has separate Music and Sound effects levels. Both start at zero and persist between launches. Adjusting a slider previews that channel. During a deal, play the current level’s 30-second instrumental loop and the short ceramic chime on accepted traces. Pause for backgrounding and audio interruptions. Resume the current loop from its held position when the app is foregrounded and the platform permits it. Music enters over 120 ms. Leaving a deal, backgrounding or a temporary focus loss releases audible voices over 180 ms while the audio device can still play. If the platform has already silenced output, hold the loop immediately. On an allowed return, fade the same loop up from silence at its held position. Interrupted trace chimes end.
+Settings → Sound has separate Music and Sound effects levels. Both start at zero and persist between launches. Adjusting a slider previews that channel. Apply 60% gain to the music slider’s output during previews and deals. During a deal, play the current level’s 30-second instrumental loop and the short ceramic chime on accepted traces. Pause for backgrounding and audio interruptions. Resume the current loop from its held position when the app is foregrounded and the platform permits it. Music enters over 120 ms. Leaving a deal, backgrounding or a temporary focus loss releases audible voices over 180 ms while the audio device can still play. If the platform has already silenced output, hold the loop immediately. On an allowed return, fade the same loop up from silence at its held position. Interrupted effects end.
+
+Keep the original ceramic chime for suit traces. Synthesize the other playable campaign effects on the device when effects are enabled. Reuse the sounds and tune them to the current music. Keep static scenery, fixed water gaps, cancelled gestures and idle holds silent.
+
+| Interaction | Sound |
+|---|---|
+| Stroke | A quiet cue marks backtracking, legal shape closure or a rejected stroke. On release, distinguish a rectangle or square from a diamond. |
+| Cards | Give a single numbered card a low pop that varies with rank. Distinguish filling, absorption, immediate firing from a cracked blank, the press and a wildcard. |
+| Salt and Sulfur | Scatter fine grains for Salt and let a glassy tone emerge as it crystallises. Give Sulfur a short hiss, a rising crackle as it kindles, a quick spark and a longer rush at burnout. |
+| Mercury | Use a pair of droplets for collection, a rising ripple for spread and a low burst for an explosion. |
+| Copper, Iron and Tin | Distinguish collecting Copper, melting, forming an ingot and becoming a Coin. Let Iron bend low and break with a metallic reply. Let Tin ring once for the whole resonance. |
+| Obstacles | Distinguish hitting stone, opening a wall, breaking ice and releasing a root. |
+| Trumps | Give the Fool a paper shuffle, the Magician a rising shimmer, the Popess a page sweep, the Empress a swelling chord, the Emperor two drum strokes and the Pope a bell with a soft echo. |
+| Reserve | Mark charging, an award, opening the wheel, changing selection and successful placement. |
+| Deal | A cleared deal finishes on a soft octave and a failed deal falls a fourth. Retry uses the shuffle. |
+
+A cascading numbered card starts the phrase immediately. Other moves keep their opening sound and start the phrase on the first follow-up wave. Play one note per wave as it fires after any refill. Two gentle pops with different attacks and pitch bends trade short calls and answers, with softer passing notes and a longer final note on the tonic. Choose the phrase from the number of waves and vary it on successive chains. Choose a five-note palette at the start of the chain using the level’s music and its current section. Hold it through the last wave. Use the opening palette with music muted. Follow the board’s speed. With reduced motion, play the closing wave for the whole chain.
+
+Allow four concurrent effect voices in addition to music. Reserve two for a lead and its fading predecessor. Space lead attacks at least 100 ms apart and fade the old lead over 65 ms. Use one quieter detail voice at 30% gain with at least 135 ms between starts, and one motion voice at 16% with at least 175 ms between starts. Choose one material or obstacle accent for the entire chain, timed to its wave. Give the Pope’s repeat precedence over Tin. Leave intermediate refills silent. Use a quiet settlement cue only on a single wave with no other detail or spread. Drop excess sounds instead of queuing them. Keep play and music uninterrupted.
 
 | Fool levels | Music | Magician levels | Music |
 |---|---|---|---|

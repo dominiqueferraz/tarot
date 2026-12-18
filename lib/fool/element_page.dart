@@ -11,6 +11,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../campaign/cascade_audio.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../illustrated_chrome.dart';
@@ -21,6 +22,7 @@ import '../visuals.dart';
 import 'arcana_reserve.dart';
 import 'board_footprint.dart';
 import 'chapter_painting.dart';
+import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'fool_fragments.dart';
@@ -479,7 +481,8 @@ class ElementPage extends StatefulWidget {
     required this.artwork,
     required this.lives,
     required this.onClear,
-    this.onTrace,
+    this.onSound,
+    this.musicPosition,
     required this.helpProgress,
     required this.catalog,
     this.reward,
@@ -495,7 +498,8 @@ class ElementPage extends StatefulWidget {
   final HelpProgress helpProgress;
   final PuzzleCatalog catalog;
   final ValueChanged<int> onClear;
-  final VoidCallback? onTrace;
+  final ValueChanged<BoardNote>? onSound;
+  final Duration Function()? musicPosition;
   final Future<void> Function(BuildContext)? reward;
   final FoolFragment? fragment;
   final ArcanaReserve? reserve;
@@ -510,6 +514,9 @@ class _ElementPageState extends State<ElementPage>
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
+  late final _cascadeSounds = CascadeSounds(
+    int.tryParse(widget.puzzle.id) ?? 0,
+  );
   final _shapeHaptics = ShapeHaptics();
   int? pointer;
   var keyboardCell = 0;
@@ -545,7 +552,23 @@ class _ElementPageState extends State<ElementPage>
   Rect? _wheelAnchor;
   int? _wheelCell;
 
+  void _playSound(BoardSound sound, {SoundLayer layer = SoundLayer.motion}) {
+    widget.onSound?.call(
+      _cascadeSounds.effect(
+        sound,
+        widget.musicPosition?.call() ?? Duration.zero,
+        layer: layer,
+      ),
+    );
+  }
+
+  void _playWave(WaveAudio wave) {
+    widget.onSound?.call(wave.lead);
+    if (wave.detail case final detail?) widget.onSound?.call(detail);
+  }
+
   void _openWheel(Rect globalAnchor, {int? cell}) {
+    _playSound(BoardSound.wheel);
     final box = _surfaceKey.currentContext!.findRenderObject() as RenderBox;
     setState(() {
       _wheelAnchor =
@@ -591,6 +614,7 @@ class _ElementPageState extends State<ElementPage>
     if (cell != null) {
       _place(cell, tile);
     } else {
+      _playSound(BoardSound.select, layer: SoundLayer.detail);
       setState(() {
         _placing = _placing == tile ? null : tile;
         _feedbackCell = null;
@@ -630,6 +654,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     widget.active?.place(card, cell);
+    _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
       _placing = null;
       _wheelLesson = null;
@@ -741,6 +766,7 @@ class _ElementPageState extends State<ElementPage>
     final action = deal.inspect(route);
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
+    late final List<WaveAudio> sounds;
     if (accepted) {
       _wheelLesson = null;
       if (_suggestCascade &&
@@ -748,12 +774,19 @@ class _ElementPageState extends State<ElementPage>
               !listEquals(route, deal.level.reserveLesson[deal.moves]))) {
         _suggestCascade = false;
       }
-      if (route.length > 1) widget.onTrace?.call();
+      sounds = _cascadeSounds.stroke(
+        deal,
+        action,
+        widget.musicPosition?.call() ?? Duration.zero,
+      );
+      _playWave(animate ? sounds.first : sounds.last);
       if (action.isShape) {
         _shapeHaptics.release(releasedAt);
       } else if (action.hasAreaEffect) {
         HapticFeedback.lightImpact();
       }
+    } else if (!deal.finished && (route.length > 1 || action != null)) {
+      _playSound(BoardSound.miss);
     }
     _shapeHaptics.update(false);
     if (animate && accepted && action.resolutions.isNotEmpty) {
@@ -790,6 +823,7 @@ class _ElementPageState extends State<ElementPage>
             _wave = index;
             _falling = false;
           });
+          if (index > 0) _playWave(sounds[index]);
           evaporation.duration = hitDuration;
           await evaporation.forward(from: 0).orCancel;
         }
@@ -813,6 +847,17 @@ class _ElementPageState extends State<ElementPage>
               chapterCard: widget.puzzle.chapterArcana,
             )
           : null;
+      if (roll?.card != null) {
+        _playSound(BoardSound.award, layer: SoundLayer.detail);
+      } else if (roll != null) {
+        _playSound(BoardSound.charge);
+      } else if (animate &&
+          !deal.finished &&
+          sounds.length == 1 &&
+          sounds.first.detail == null &&
+          deal.lastSpread == null) {
+        if (settlementSound(deal) case final sound?) _playSound(sound);
+      }
       if (roll != null) {
         _gaugeTimer?.cancel();
         _award = roll.card;
@@ -861,6 +906,13 @@ class _ElementPageState extends State<ElementPage>
       }
       if (!mounted) return;
       setState(() => settlingBeforeSpread = false);
+      if (_cascadeSounds.spread(
+            spreading!,
+            widget.musicPosition?.call() ?? Duration.zero,
+          )
+          case final note?) {
+        widget.onSound?.call(note);
+      }
       evaporation.duration = GameMotion.durationOf(
         context,
         const Duration(milliseconds: 440),
@@ -919,6 +971,12 @@ class _ElementPageState extends State<ElementPage>
       }
       return;
     }
+    widget.onSound?.call(
+      _cascadeSounds.effect(
+        deal.won ? BoardSound.clear : BoardSound.fail,
+        widget.musicPosition?.call() ?? Duration.zero,
+      ),
+    );
     WidgetsBinding.instance.addPostFrameCallback((_) async {
       if (!mounted) return;
       final s = AppLocalizations.of(context)!;
@@ -1023,6 +1081,7 @@ class _ElementPageState extends State<ElementPage>
       );
       if (!mounted) return;
       if (retry == true) {
+        _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
@@ -1057,6 +1116,7 @@ class _ElementPageState extends State<ElementPage>
     }
     if (path.length > 1 && path[path.length - 2] == cell) {
       _shapeHaptics.update(false);
+      _playSound(BoardSound.undo);
       path.removeLast();
       return true;
     }
@@ -1084,6 +1144,7 @@ class _ElementPageState extends State<ElementPage>
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
+      _playSound(BoardSound.ready);
       _shapeHaptics.update(true, at: sampledAt);
     }
     return true;
@@ -1383,6 +1444,7 @@ class _ElementPageState extends State<ElementPage>
                           'Missing reserve power for ${card.name}',
                         ),
                       },
+                      onFocusCard: () => _playSound(BoardSound.select),
                       onChoose: _chooseArcana,
                       onCancel: _closeWheel,
                     ),

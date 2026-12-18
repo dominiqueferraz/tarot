@@ -1,11 +1,23 @@
+import 'dart:typed_data';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/effect_synth.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/help_progress.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/l10n/generated/app_localizations.dart';
+import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/game_audio.dart';
 import 'package:tarot_squared/main.dart';
+
+import 'element_replays.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -54,6 +66,7 @@ void main() {
         ...List.filled(count, name),
     ];
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    expect(manifest.listAssets(), contains('assets/audio/trace-complete.flac'));
     expect(catalog.puzzles.length, names.length);
     for (final (index, puzzle) in catalog.puzzles.indexed) {
       final name = names[index];
@@ -63,6 +76,243 @@ void main() {
     expect(campaignCue(0), isNull);
     expect(campaignCue(names.length + 1), isNull);
   });
+
+  test('generated sounds have clean ends and leave room for the music', () {
+    final waves = synthesizeEffects();
+    expect(waves.keys, unorderedEquals(BoardSound.values.skip(1)));
+    for (final entry in waves.entries) {
+      final data = ByteData.sublistView(entry.value);
+      expect(data.getUint32(40, Endian.little), data.lengthInBytes - 44);
+      expect(data.getUint32(24, Endian.little), 44100);
+      expect(data.getInt16(44, Endian.little), 0);
+      expect(data.getInt16(data.lengthInBytes - 2, Endian.little), 0);
+      var peak = 0;
+      for (var i = 44; i < data.lengthInBytes; i += 4) {
+        final amplitude = data.getInt16(i, Endian.little).abs();
+        if (amplitude > peak) peak = amplitude;
+      }
+      expect(peak, inInclusiveRange(1000, 10000), reason: entry.key.name);
+    }
+    expect(
+      waves[BoardSound.ceramicEnd]!.length,
+      greaterThan(waves[BoardSound.ceramic]!.length),
+    );
+    expect(
+      waves[BoardSound.bubbleEnd]!.length,
+      greaterThan(waves[BoardSound.bubble]!.length),
+    );
+  });
+
+  test('board effects follow the current key and keep the original trace', () {
+    final player = CascadeSounds(71);
+    for (final sound in [
+      BoardSound.card,
+      BoardSound.shape,
+      BoardSound.grow,
+      BoardSound.clear,
+      BoardSound.fail,
+    ]) {
+      expect(player.effect(sound, Duration.zero).semitones, 0);
+      expect(player.effect(sound, const Duration(seconds: 26)).semitones, 5);
+    }
+    expect(
+      player.effect(BoardSound.trace, const Duration(seconds: 26)).speed,
+      1,
+    );
+  });
+
+  test('wave sounds follow the resolved campaign moves and refills', () {
+    final heard = <BoardSound>{};
+    final moves = <ElementMove>{};
+    for (final puzzle in catalog.puzzles) {
+      final player = CascadeSounds(int.parse(puzzle.id));
+      final deal = ElementDeal(puzzle);
+      for (final text in elementReplays[puzzle.id]!['clear']!.split(';')) {
+        final path = text.split(' ').map(puzzle.size.parseCell).toList();
+        final move = deal.inspect(path)!;
+        moves.add(move.kind);
+        final waves = player.stroke(deal, move, Duration.zero);
+        expect(
+          waves.length,
+          move.resolutions.isEmpty ? 1 : move.resolutions.length,
+        );
+        expect(
+          waves.where((wave) => wave.detail != null).length,
+          lessThanOrEqualTo(1),
+        );
+        for (final wave in waves) {
+          expect(wave.lead.layer, SoundLayer.lead);
+          heard.add(wave.lead.sound);
+          if (wave.detail case final detail?) {
+            expect(detail.layer, SoundLayer.detail);
+            expect(detail.sound, isNot(wave.lead.sound));
+            heard.add(detail.sound);
+          }
+        }
+        expect(deal.play(path, showSpread: true), isTrue, reason: puzzle.id);
+        if (settlementSound(deal) case final sound?) heard.add(sound);
+        if (deal.lastSpread case final spread?) {
+          heard.add(player.spread(spread, Duration.zero)!.sound);
+        }
+      }
+      expect(deal.won, isTrue, reason: puzzle.id);
+    }
+    final archive = ElementDeal(catalog.puzzles[55]);
+    final book = archive.board.indexWhere((tile) => tile.pip);
+    archive.board[book] = ElementTile.popessRow;
+    final sweep = CascadeSounds(56)
+        .stroke(archive, archive.inspect([book])!, Duration.zero);
+    expect(sweep.first.lead.sound, BoardSound.sweepRow);
+    heard.add(sweep.first.lead.sound);
+    final quarry = ElementDeal(catalog.puzzles[30]);
+    final column = quarry.size.parseCell('C1');
+    quarry.board[column] = ElementTile.popessColumn;
+    final hit = CascadeSounds(31)
+        .stroke(quarry, quarry.inspect([column])!, Duration.zero);
+    expect(hit.first.detail?.sound, BoardSound.stone);
+    heard.add(hit.first.detail!.sound);
+    expect(moves, containsAll(ElementMove.values));
+    expect(BoardSound.values.toSet().difference(heard), {
+      BoardSound.clear,
+      BoardSound.fail,
+      BoardSound.wheel,
+      BoardSound.select,
+      BoardSound.place,
+      BoardSound.award,
+      BoardSound.charge,
+      BoardSound.undo,
+      BoardSound.miss,
+      BoardSound.ready,
+    });
+  });
+
+  test('phrases answer in both voices and land on the cue tonic', () {
+    for (var phase = 1; phase <= 140; phase++) {
+      final key = campaignMusic(phase)!.$2;
+      final picker = CascadeSounds(phase);
+      for (var length = 1; length <= 32; length++) {
+        final notes = picker.phrase(length);
+        expect(notes, hasLength(length));
+        expect(notes.last.semitones, key.semitones[2]);
+        expect(
+          notes.last.sound,
+          isIn([BoardSound.bubbleEnd, BoardSound.ceramicEnd]),
+        );
+        for (final note in notes.take(length - 1)) {
+          expect(note.sound, isIn([BoardSound.ceramic, BoardSound.bubble]));
+          expect(note.semitones, isIn(key.semitones));
+        }
+        if (length >= 2) {
+          expect(
+            notes.map((n) => n.sound.asset.split('-').first).toSet(),
+            hasLength(2),
+          );
+        }
+      }
+    }
+    final pope = CascadeSounds(140);
+    expect(pope.phrase(8).map((n) => n.semitones), [-2, 0, 3, 0, -2, 3, 5, 3]);
+    expect(pope.phrase(3).map((n) => n.semitones), [0, -2, 3]);
+    expect(CascadeSounds(1).phrase(3).last.semitones, 5);
+  });
+
+  test('phrases follow key changes and reset when the loop wraps', () {
+    for (final (phase, second, before, after) in [
+      (35, 15, CascadeKey.e, CascadeKey.g),
+      (56, 25, CascadeKey.em, CascadeKey.e),
+      (61, 24, CascadeKey.gm, CascadeKey.g),
+      (71, 25, CascadeKey.c, CascadeKey.g),
+      (116, 13, CascadeKey.dm, CascadeKey.d),
+    ]) {
+      expect(campaignMusic(phase, Duration(seconds: second - 1))!.$2, before);
+      expect(campaignMusic(phase, Duration(seconds: second))!.$2, after);
+      expect(
+        campaignMusic(phase, const Duration(seconds: 30)),
+        campaignMusic(phase),
+      );
+    }
+    expect(
+      CascadeSounds(71).phrase(2, const Duration(seconds: 26)).last.semitones,
+      5,
+    );
+  });
+
+  for (final reduced in [false, true]) {
+    testWidgets(
+      'first cascade sounds follow the board with reduced motion $reduced',
+      (tester) async {
+        tester.view.physicalSize = const Size(390, 844);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        final puzzle = catalog.puzzles[4];
+        final deal = ElementDeal(puzzle);
+        final sounds = <BoardNote>[];
+        final lives = LifePool();
+        addTearDown(lives.dispose);
+        await tester.pumpWidget(
+          MaterialApp(
+            localizationsDelegates: const [
+              AppLocalizations.delegate,
+              ...GlobalMaterialLocalizations.delegates,
+            ],
+            home: MediaQuery(
+              data: MediaQueryData.fromView(tester.view)
+                  .copyWith(disableAnimations: reduced),
+              child: ElementPage(
+                puzzle: puzzle,
+                artwork: artwork,
+                lives: lives,
+                onClear: (_) {},
+                onSound: sounds.add,
+                helpProgress: HelpProgress(catalog: catalog, clearedCount: 4),
+                catalog: catalog,
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final board = tester.getRect(find.byKey(const Key('element-board')));
+        final pitch = board.width / puzzle.size.columns;
+        Offset center(int i) =>
+            board.topLeft +
+            Offset(puzzle.size.columnOf(i) + .5, puzzle.size.rowOf(i) + .5) *
+                pitch;
+        while (deal.lesson != null) {
+          final path = deal.lesson!;
+          final action = deal.inspect(path)!;
+          sounds.clear();
+          final gesture = await tester.startGesture(center(path.first));
+          for (final cell in path.skip(1)) {
+            await gesture.moveTo(center(cell));
+          }
+          expect(sounds, isEmpty);
+          await gesture.up();
+          await tester.pumpAndSettle();
+          if (action.cascades) {
+            expect(
+              sounds
+                  .where((n) => n.layer == SoundLayer.lead)
+                  .map((n) => n.sound),
+              [if (!reduced) BoardSound.ceramic, BoardSound.bubbleEnd],
+            );
+            return;
+          }
+          expect(
+            sounds.where((n) => n.layer == SoundLayer.lead).map((n) => n.sound),
+            [
+              action.kind == ElementMove.make
+                  ? BoardSound.fill
+                  : path.length == 1
+                  ? BoardSound.card
+                  : BoardSound.trace,
+            ],
+          );
+          expect(deal.play(path), isTrue);
+        }
+        fail('Expected the guided cascade on 005');
+      },
+    );
+  }
 
   testWidgets('sound sliders restore and save each volume independently', (
     tester,

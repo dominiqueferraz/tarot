@@ -144,6 +144,16 @@ class ElementDeal {
   final fallRows = <int, int>{};
   int? formedAt;
   MercurySpread? lastSpread;
+  Set<ElementTile>? _aged;
+  Set<ElementTile> get lastAged => _aged ?? const {};
+
+  void _age(int cell) {
+    final tile = board[cell];
+    final next = tile.aged;
+    if (next != tile) _aged?.add(next);
+    board[cell] = next;
+  }
+
   late final blankLimit = math.min(
     4,
     (board.length - puzzle.masked.length + 13) ~/ 14,
@@ -1448,6 +1458,7 @@ class ElementDeal {
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
+    _aged = showSpread ? <ElementTile>{} : null;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     _scorelessMoves = freePlay && _remainingGoals == before
         ? _scorelessMoves + 1
@@ -2008,7 +2019,7 @@ class ElementDeal {
       board[i] = ElementTile.mercury;
     }
     for (final i in ageing) {
-      board[i] = board[i].aged;
+      _age(i);
     }
     if (expire.isEmpty) {
       if (lastSpread != null) fallRows.clear();
@@ -2073,7 +2084,7 @@ class ElementDeal {
           if (tile == ElementTile.burning) {
             holes.add(i);
           } else {
-            board[i] = tile.aged;
+            _age(i);
           }
         }
         continue;

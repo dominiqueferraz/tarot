@@ -1,51 +1,26 @@
 import 'dart:async';
+import 'dart:isolate';
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_soloud/flutter_soloud.dart';
 
+import 'campaign/cascade_audio.dart';
+import 'campaign/effect_synth.dart';
+
+export 'campaign/cascade_audio.dart';
+
 typedef AudioLevels = ({int music, int effects});
 
 const silentLevels = (music: 0, effects: 0);
-
-String? campaignCue(int phase) => switch (phase) {
-  >= 1 && <= 5 => 'the-fools-step',
-  >= 6 && <= 10 => 'quay-at-dusk',
-  >= 11 && <= 15 => 'cast-off',
-  >= 16 && <= 20 => 'the-counterweight',
-  >= 21 && <= 24 => 'far-bank',
-  >= 25 && <= 29 => 'sleight-of-hand',
-  >= 30 && <= 34 => 'the-hidden-passage',
-  >= 35 && <= 39 => 'pilot-light',
-  >= 40 && <= 44 => 'missed-cue',
-  >= 45 && <= 50 => 'before-the-sign-is-lit',
-  >= 51 && <= 55 => 'silver-in-the-margins',
-  >= 56 && <= 60 => 'frost-on-the-pane',
-  >= 61 && <= 65 => 'brass-dividers',
-  >= 66 && <= 70 => 'the-facing-page',
-  >= 71 && <= 75 => 'ink-becomes-a-road',
-  >= 76 && <= 80 => 'through-the-pear-gate',
-  >= 81 && <= 85 => 'water-at-the-roots',
-  >= 86 && <= 90 => 'wind-in-the-grafts',
-  >= 91 && <= 95 => 'a-basket-for-the-crown',
-  >= 96 && <= 100 => 'lamp-under-the-mother-tree',
-  >= 101 && <= 105 => 'iron-at-the-gate',
-  >= 106 && <= 110 => 'weight-on-the-arch',
-  >= 111 && <= 115 => 'at-his-word',
-  >= 116 && <= 120 => 'the-span-holds',
-  >= 121 && <= 125 => 'tin-and-copper',
-  >= 126 && <= 130 => 'seven-measures',
-  >= 131 && <= 135 => 'the-rite',
-  >= 136 && <= 140 => 'the-first-peal',
-  _ => null,
-};
 
 class GameAudio extends ValueNotifier<AudioLevels> {
   GameAudio([super.value = silentLevels, this.save]);
 
   final Future<void> Function(AudioLevels)? save;
   static const _mixHeadroomGain = 0.88;
+  static const _musicMixGain = 0.60;
   static const _attackTime = Duration(milliseconds: 120);
   static const _releaseTime = Duration(milliseconds: 180);
   final _engine = SoLoud.instance;
@@ -55,14 +30,21 @@ class GameAudio extends ValueNotifier<AudioLevels> {
   StreamSubscription<AudioInterruptionEvent>? _interruptions;
   StreamSubscription<void>? _unplugged;
   String? _cue, _loaded;
-  AudioSource? _music, _effect;
+  AudioSource? _music;
+  final _effects = <BoardSound, AudioSource>{};
+  final _clock = Stopwatch()..start();
+  final _lastStart = <SoundLayer, int>{};
+  final _voices = <SoundHandle, BoardNote>{};
+  final _fading = <SoundHandle>{};
+  Iterable<SoundHandle> get _hits =>
+      _voices.keys.where(_engine.getIsValidVoiceHandle);
   SoundHandle? _loop;
   double? _musicGain;
   bool _pauseRequested = false;
   Completer<void>? _release;
   Timer? _previewTimer;
   bool? _previewMusic;
-  bool _effectRequested = false;
+  final _requested = <SoundLayer, BoardNote>{};
   bool _foreground = true, _interrupted = false, _needsGesture = false;
   bool _active = false, _closed = false;
 
@@ -75,6 +57,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
 
   void setLevels(AudioLevels levels) {
     if (value == levels) return;
+    if (levels.effects == 0) _requested.clear();
     value = levels;
     _saving = _saving.then((_) async {
       try {
@@ -99,9 +82,23 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     _update();
   }
 
-  void trace() {
+  Duration musicPosition() {
+    final loop = _loop;
+    if (!_audible ||
+        !_wantMusic ||
+        loop == null ||
+        _loaded != _cue ||
+        !_engine.getIsValidVoiceHandle(loop)) {
+      return Duration.zero;
+    }
+    return _engine.getPosition(loop);
+  }
+
+  void trace() => playEffect(const BoardNote(BoardSound.trace));
+
+  void playEffect(BoardNote sound) {
     if (!_audible || !_wantEffects) return;
-    _effectRequested = true;
+    _requested[sound.layer] = sound;
     _update();
   }
 
@@ -113,7 +110,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     }
     _needsGesture = false;
     _previewMusic = music;
-    _effectRequested = !music;
+    if (!music) _requested[SoundLayer.lead] = const BoardNote(BoardSound.trace);
     _update();
   }
 
@@ -121,7 +118,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     _previewTimer?.cancel();
     _previewTimer = null;
     _previewMusic = null;
-    _effectRequested = false;
+    _requested.clear();
   }
 
   void stopPreview() {
@@ -189,10 +186,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
           loop != null &&
           (suspend || _loaded != _track || !_wantMusic) &&
           !_engine.getPause(loop);
-      final hits = [
-        if (suspend || !_wantEffects)
-          ...?_effect?.handles.where(_engine.getIsValidVoiceHandle),
-      ];
+      final hits = [if (suspend || !_wantEffects) ..._hits];
       if (!pauseLoop && hits.isEmpty) break;
 
       if (!_closed &&
@@ -281,7 +275,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       _music ??= await _load(track);
       _loaded = track;
       if (_track != track || !_audible || !_wantMusic) return;
-      final volume = value.music / 100;
+      final volume = value.music / 100 * _musicMixGain;
       final loop = _loop ??= _engine.play(_music!, volume: 0, looping: true);
       if (_engine.getPause(loop)) {
         _engine.setVolume(loop, 0);
@@ -296,19 +290,59 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       }
     }
     if (_wantEffects && _audible) {
-      _effect ??= await _load('trace-complete');
-      if (!_wantEffects || !_audible) return;
-      final volume = value.effects / 100;
-      for (final hit in _effect!.handles) {
-        _engine.setVolume(hit, volume);
-      }
-      if (_effectRequested) {
-        _effectRequested = false;
-        _engine.play(_effect!, volume: volume);
-        if (_previewMusic == false) {
-          _previewTimer ??= Timer(const Duration(seconds: 2), stopPreview);
+      if (_effects.length < BoardSound.values.length) {
+        _effects[BoardSound.trace] ??= await _load(BoardSound.trace.asset);
+        final waves = await Isolate.run(synthesizeEffects);
+        for (final entry in waves.entries) {
+          if (_closed) return;
+          _effects[entry.key] ??= await _engine.loadMem(
+            'synth/${entry.key.asset}.wav',
+            entry.value,
+          );
         }
+        if (!_wantEffects || !_audible) return;
       }
+      if (_previewMusic == false) {
+        _previewTimer ??= Timer(const Duration(seconds: 2), stopPreview);
+      }
+      _mixEffects();
+    }
+  }
+
+  void _mixEffects() {
+    _voices.removeWhere((handle, _) => !_engine.getIsValidVoiceHandle(handle));
+    _fading.removeWhere((handle) => !_voices.containsKey(handle));
+    double volume(BoardNote note) =>
+        value.effects / 100 * note.gain * note.layer.gain;
+    for (final entry in _voices.entries) {
+      if (!_fading.contains(entry.key)) {
+        _engine.setVolume(entry.key, volume(entry.value));
+      }
+    }
+    for (final layer in SoundLayer.values) {
+      final note = _requested.remove(layer);
+      if (note == null) continue;
+      final now = _clock.elapsedMilliseconds;
+      if (now - (_lastStart[layer] ?? -layer.spacing) < layer.spacing) continue;
+      final active = _voices.entries
+          .where((e) => e.value.layer == layer)
+          .toList();
+      if (active.length >= layer.limit) continue;
+      for (final entry in active) {
+        const tail = Duration(milliseconds: 65);
+        _engine.fadeVolume(entry.key, 0, tail);
+        _engine.scheduleStop(entry.key, tail);
+        _fading.add(entry.key);
+      }
+      final handle = _engine.play(
+        _effects[note.sound]!,
+        volume: volume(note),
+        paused: true,
+      );
+      _voices[handle] = note;
+      _lastStart[layer] = now;
+      _engine.setRelativePlaySpeed(handle, note.speed);
+      _engine.setPause(handle, false);
     }
   }
 
@@ -321,7 +355,9 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       _pending.then((_) async {
         await _interruptions?.cancel();
         await _unplugged?.cancel();
-        if (_effect case final source?) await _engine.disposeSource(source);
+        for (final source in _effects.values) {
+          await _engine.disposeSource(source);
+        }
         if (_session != null && _engine.isInitialized) _engine.deinit();
       }),
     );

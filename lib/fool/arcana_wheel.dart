@@ -179,6 +179,7 @@ class ArcanaWheel extends StatefulWidget {
     required this.powerFor,
     required this.onChoose,
     required this.onCancel,
+    this.onFocusCard,
     this.selected,
     this.lessonCard,
     this.held = false,
@@ -190,6 +191,7 @@ class ArcanaWheel extends StatefulWidget {
   final String Function(DisplayCard) powerFor;
   final ValueChanged<DisplayCard> onChoose;
   final VoidCallback onCancel;
+  final VoidCallback? onFocusCard;
   final DisplayCard? selected, lessonCard;
   final bool held;
 
@@ -208,7 +210,9 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
   }
 
   void preview(DisplayCard? card) {
-    if (focused != card) setState(() => focused = card);
+    if (focused == card) return;
+    if (card != null) widget.onFocusCard?.call();
+    setState(() => focused = card);
   }
 
   void track(Offset global) => preview(at(global));
