@@ -67,6 +67,26 @@ class BoardFootprintPainter extends CustomPainter {
     final grid = puzzle.size;
     final gaps = Path();
     canvas.drawRect(bounds, Paint()..color = const Color(0xFFFFFFFF));
+    for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
+      final col = grid.columnOf(cell);
+      final row = grid.rowOf(cell);
+      gaps.addRect(Rect.fromLTRB(xs[col], ys[row], xs[col + 1], ys[row + 1]));
+    }
+    if (!gaps.getBounds().isEmpty) {
+      canvas.save();
+      canvas.clipPath(gaps, doAntiAlias: false);
+      final hatch = Paint()
+        ..color = chapter.accent.withValues(alpha: .27)
+        ..strokeWidth = .5;
+      for (double x = 0; x < size.width + size.height; x += 6) {
+        canvas.drawLine(
+          Offset(x, 0),
+          Offset(x - size.height, size.height),
+          hatch,
+        );
+      }
+      canvas.restore();
+    }
     final line = Paint()
       ..strokeWidth = .7
       ..color = chapter.accent.withValues(alpha: .36);
@@ -79,27 +99,6 @@ class BoardFootprintPainter extends CustomPainter {
       for (var i = 1; i < xs.length - 1; i++) {
         canvas.drawCircle(Offset(xs[i], ys[j]), .9, dot);
       }
-    }
-    for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
-      final col = grid.columnOf(cell);
-      final row = grid.rowOf(cell);
-      gaps.addRect(Rect.fromLTRB(xs[col], ys[row], xs[col + 1], ys[row + 1]));
-    }
-    if (!gaps.getBounds().isEmpty) {
-      canvas.save();
-      canvas.clipPath(gaps, doAntiAlias: false);
-      canvas.drawColor(const Color(0xFFFFFFFF), BlendMode.srcOver);
-      final hatch = Paint()
-        ..color = chapter.accent.withValues(alpha: .27)
-        ..strokeWidth = .5;
-      for (double x = 0; x < size.width + size.height; x += 6) {
-        canvas.drawLine(
-          Offset(x, 0),
-          Offset(x - size.height, size.height),
-          hatch,
-        );
-      }
-      canvas.restore();
     }
     canvas.drawRect(
       bounds.deflate(.4),

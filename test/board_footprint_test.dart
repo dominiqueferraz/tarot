@@ -104,6 +104,15 @@ void main() {
     },
   );
 
+  test('adjacent hatched gaps share the normal grid and dots', () async {
+    final puzzle = PuzzleCatalog.parse(
+      File('assets/puzzles/elements.json').readAsStringSync(),
+    ).puzzles[3];
+    final pixels = await _pixels(puzzle);
+    expect(pixels(100, 250), pixels(400, 250));
+    expect(pixels(100, 200), pixels(400, 200));
+  });
+
   test(
     'the muted wash reaches the grid edge and keeps joined gaps seamless',
     () async {
