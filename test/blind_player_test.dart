@@ -57,6 +57,80 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
+  test('learners share decisions through 015 before average play diverges', () {
+    for (final seed in [0, 7, 10000]) {
+      final players = [
+        for (final persona in [
+          Persona.beginner,
+          Persona.casual,
+          Persona.average,
+        ])
+          BlindPlayer(persona, seed),
+      ];
+      var diverged = false;
+      for (final (i, puzzle) in puzzles.take(30).indexed) {
+        List<List<int>> history(BlindPlayer player) {
+          player.beginDeal(seed);
+          final paths = <List<int>>[];
+          playBlind(
+            puzzle,
+            player,
+            onTurn: (_, move, _, _) => paths.add(move.path),
+          );
+          return paths;
+        }
+
+        final learner = history(players.first);
+        expect(history(players[1]), learner, reason: puzzle.id);
+        final average = history(players.last);
+        if (i < 15) {
+          expect(average, learner, reason: puzzle.id);
+        } else if (!equals(learner).matches(average, {})) {
+          diverged = true;
+        }
+      }
+      expect(diverged, isTrue);
+    }
+  });
+
+  test('practice requires visible progress and retries count only once', () {
+    final lesson = visible(ElementDeal(puzzles.first));
+    final free = visible(ElementDeal(puzzles[11]));
+    int capacity(BlindPlayer player) {
+      var largest = 0;
+      for (var seed = 0; seed < 32; seed++) {
+        final copy = player.fork()..beginDeal(seed);
+        final paths = <List<int>>[];
+        copy.choose(free, considered: paths);
+        if (paths.length > largest) largest = paths.length;
+      }
+      return largest;
+    }
+
+    final player = BlindPlayer(Persona.average, 0);
+    for (var i = 0; i < 30; i++) {
+      player.beginDeal(i);
+      player.choose(lesson);
+      player.observe(lesson.goals);
+    }
+    expect(capacity(player), 7);
+    for (var i = 0; i < 30; i++) {
+      player.beginDeal(i, retry: true);
+      player.choose(lesson);
+      player.observe({});
+    }
+    expect(capacity(player), 7);
+    final trained = player.fork();
+    for (var i = 0; i < 29; i++) {
+      trained.beginDeal(i);
+      trained.choose(lesson);
+      trained.observe({});
+      if (i == 14) expect(capacity(trained), 8);
+    }
+    expect(capacity(trained), 9);
+    expect(capacity(player), 7);
+  });
+
   test('the stamp example is visible once and the reserve is absent', () {
     final deal = ElementDeal(puzzles[40]);
     final view = visible(deal);
@@ -100,7 +174,7 @@ void main() {
         player.beginDeal(seed);
         final paths = <List<int>>[];
         final move = player.choose(next, considered: paths);
-        expect(paths.length, lessThanOrEqualTo(3));
+        expect(paths.length, lessThanOrEqualTo(7));
         if (move!.last == 16 && move.length == 5) n++;
       }
       return n;
@@ -523,7 +597,7 @@ void main() {
       sparks: false,
       anchored: <int>{},
     );
-    int fills(bool engaged) {
+    int fours(bool engaged) {
       var built = 0;
       for (var seed = 0; seed < 256; seed++) {
         final player = BlindPlayer(
@@ -533,15 +607,16 @@ void main() {
         );
         final move = player.choose(view)!;
         if (move.last == 4) {
-          expect(move, [0, 1, 2, 3, 4]);
-          built++;
+          expect(move.length, inInclusiveRange(3, 5));
+          expect(move, [for (var i = 5 - move.length; i <= 4; i++) i]);
+          if (move.length == 5) built++;
         }
       }
       return built;
     }
 
-    final interested = fills(true);
-    expect(interested, greaterThan(fills(false)));
+    final interested = fours(true);
+    expect(interested, greaterThan(fours(false)));
     expect(interested, lessThan(256));
   });
 

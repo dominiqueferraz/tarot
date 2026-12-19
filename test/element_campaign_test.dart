@@ -198,9 +198,15 @@ void main() {
     expect(arrivals[4], isNot(ElementTile.coin));
   });
 
-  PuzzleDefinition refillFixture(String id, int moves, Map<String, int> goals) {
+  PuzzleDefinition refillFixture(
+    String id,
+    int moves,
+    Map<String, int> goals, {
+    List<String>? board,
+  }) {
     final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
     final row = (data['puzzles'] as List).singleWhere((row) => row['id'] == id);
+    if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
     row.remove('saltStock');
     row['moves'] = moves;
@@ -228,7 +234,12 @@ void main() {
   );
 
   test('Salt blocked after a cascade takes a seeded fresh gap on retry', () {
-    final puzzle = refillFixture('019', 24, {'a': 13, '2': 6, '3': 3});
+    final puzzle = refillFixture(
+      '019',
+      24,
+      {'a': 13, '2': 6, '3': 3},
+      board: ['S_C_OW_', 'SCaSSaS', 'WaSSCCa', 'CaaOWOa', 'SSOSSWC', 'CCOC.Sa'],
+    );
     final at = puzzle.size.parseCell;
     List<ElementTile> replay() {
       final deal = ElementDeal(puzzle);

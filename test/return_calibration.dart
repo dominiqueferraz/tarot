@@ -123,6 +123,7 @@ Visit visit(
       seed * 100000 + index * 10 + retry,
       interest: index >= 99 ? 50 : 25,
       rust: rust,
+      retry: retry > 0,
     );
     final d = window == null
         ? TrialDeal(puzzle, h, retry)

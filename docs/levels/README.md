@@ -20,6 +20,45 @@ Run `bin/test test/element_play_calibration_test.dart` to generate `build/elemen
 
 ### Blind campaign audit for 001–160
 
+With the [progressive player model](../product-requirements.md#experimental-calibration-review), all 160 levels are in range after revising five Salt deals. In 81,920 first attempts, average players cleared 99.85% of tutorials, 81.08% of Normal deals, 50.41% of Hard deals and 25.46% of Extra Hard deals.
+
+### Five Salt deals in The Fool
+
+On the previous boards, 682 of 683 losses left Salt unfinished. In 678 of those 682 losses the player could still see a grain at the start of the last turn. While Salt was owed, the board started 91.7% of turns at or above its live Salt limit and 1.1% with no Salt. Reaching that limit leaves no room for another arrival until one is collected. Extra refill opportunities alone have limited effect while those grains harden. In particular, 019 had a fully crystallised grain on 70.6% of turns with Salt outstanding.
+
+The search varied footprint, quota, moves, Salt interval and live limit. It retained the rank goals, starting cards, unlocks, tiers and deal seeds. Each revised board extends the original by one row or column. The [Fool replay table](00-the-fool.md#replay-evidence) verifies alternatives separately. The audit and fresh columns use 512 average players each, with fresh decision seeds 50000–50255 and 60000–60255. The deal streams stayed fixed.
+
+| Level | Before | Audit | Fresh | Visits with a productive 3+ wave combo before → after | Main change |
+|---|---:|---:|---:|---:|---|
+| 013 | 74.22% | 81.25% | 78.12% | 54.88% → 85.94% | A sixth row extends the lower basin. Both opening Salt pairs have three-star routes. |
+| 015 | 74.61% | 83.59% | 80.86% | 48.24% → 59.96% | A seventh column gives the right pair another approach. Three grains can remain in play. |
+| 018 | 71.48% | 78.52% | 81.25% | 84.38% → 86.91% | A longer channel adds room for shapes. The refill interval drops from 14 to 13. |
+| 019 | 72.46% | 78.32% | 82.23% | 86.91% → 88.28% | Four live grains and a longer refill interval leave more room for the two rank goals. |
+| 020 | 73.83% | 81.25% | 81.25% | 89.45% → 88.48% | A third live grain and a shorter budget reduce the time spent finishing Salt alone. |
+
+Across 2,560 matched visits per revision, turns with only Salt outstanding fell from 10.77 to 8.78 per visit. The average number of goal units removed by combos of three or more waves rose from 2.58 to 3.53. Distinct gesture types per visit rose from 5.09 to 5.15. On 020 they dipped from 5.12 to 5.05, while long combos collected 4.03 units per visit, up from 3.50. The number of winning first paths on 020 stayed at 40, counting direction separately. These are simulation results.
+
+The engraved English app replay covered launch, gestures, counters and return to the path on 013–024 at 393 × 852 logical pixels. The iPhone Duo simulator also verified the opening Salt trace at B1–C1 on 013. The other four revised boards were checked in Flutter.
+
+### Initial audit with the progressive player model
+
+The [progressive player model](../product-requirements.md#experimental-calibration-review) was audited against the unchanged connected Salt catalog. Two groups of 256 average players made 81,920 simulated first attempts. Of 160 combined estimates, 155 were in range. Five fell below the Normal floor of 75%. None met the stricter criterion for a confirmed miss in both groups. The per-level test still fails on the five point estimates.
+
+| Group | Deals | Wins / attempts | Clear rate | In range |
+|---|---:|---:|---:|---:|
+| Tutorial | 26 | 13,292 / 13,312 | 99.85% | 26 |
+| Normal | 114 | 47,163 / 58,368 | 80.80% | 109 |
+| Hard | 11 | 2,834 / 5,632 | 50.32% | 11 |
+| Extra Hard | 9 | 1,173 / 4,608 | 25.46% | 9 |
+
+Salt remained unfinished in 131 of 132 losses on 013 (74.22% clears), all 130 on 015 (74.61%), all 146 on 018 (71.48%), all 141 on 019 (72.46%) and all 134 on 020 (73.83%). A loss can leave other counters unfinished too.
+
+A separate comparison used the same 512 decision seeds for each profile through 030. Beginners and average players matched on each attempt through 015, clearing 99.91% of 001–011 and 76.22% of 012–015. Across 016–030 the beginner rate was 77.84% and the average rate 82.21%. At 024 the rates were 36.52% and 49.41%, at 026 they were 72.66% and 80.86%, and at 029 they were 71.48% and 77.54%. The ordinary choice report still samples 128 players per profile. These simulations measure model behaviour and need comparison with human play.
+
+### Earlier connected Salt comparison
+
+The following Salt, setup, refill and beginner transition results predate the progressive player model.
+
 The [blind campaign player](../../test/blind_difficulty.dart) remembers lessons and practice across one visit to each deal. The two groups of 256 players made 81,920 first attempts. All 160 combined estimates met their individual targets.
 
 | Group | Deals | Before connected Salt | Wins / attempts after | After | Lowest to highest after |

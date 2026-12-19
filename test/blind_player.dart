@@ -52,22 +52,40 @@ Set<int> diamondHits(View view, Tile tip, Iterable<int> area) => {
     if (!view.board[i].pip) i,
 };
 
-enum Persona {
-  beginner(4, 1, .30, .25, 0),
-  casual(5, 1, .52, .16, .2),
-  average(7, 2, .70, .09, .45),
-  experienced(8, 3, .87, .04, .75),
-  expert(10, 8, .98, .01, 1);
+enum Persona { beginner, casual, average, experienced, expert }
 
-  const Persona(
+class _Skill {
+  const _Skill(
+    this.capacity,
     this.depth,
     this.focus,
     this.attention,
     this.lapse,
     this.planning,
   );
-  final int depth, focus;
+  final int capacity, depth, focus;
   final double attention, lapse, planning;
+
+  static _Skill learned(int practice, Persona persona) {
+    if (persona == Persona.expert) return const _Skill(60, 10, 8, .98, .01, 1);
+    if (persona == Persona.experienced) {
+      return const _Skill(20, 8, 3, .87, .04, .75);
+    }
+    final shared = min(15, practice) / 15;
+    final advantage = switch (persona) {
+      Persona.average => ((practice - 14) / 15).clamp(0.0, 1.0),
+      Persona.casual => .4 * ((practice - 29) / 20).clamp(0.0, 1.0),
+      _ => 0.0,
+    };
+    return _Skill(
+      7 + shared.round() + advantage.round(),
+      6 + shared.round(),
+      2,
+      .60 + .06 * shared + .04 * advantage,
+      .13 - .02 * shared - .02 * advantage,
+      .30 + .08 * shared + .07 * advantage,
+    );
+  }
 }
 
 typedef _Shape = ({
@@ -167,6 +185,9 @@ final class BlindPlayer {
   Random _attentionDraw;
   Random _random;
   double _rust = 0;
+  int _practisedDeals = 0;
+  bool _madeProgress = false;
+  late _Skill _skill = _Skill.learned(_practisedDeals, persona);
 
   final _lessons = <String>{};
   final _blastTargets = <Tile>{};
@@ -174,18 +195,30 @@ final class BlindPlayer {
   int _dealsSinceLesson = 0;
 
   BlindPlayer fork() => BlindPlayer(persona, 0, interest: _interest)
+    .._practisedDeals = _practisedDeals
+    .._madeProgress = _madeProgress
     .._practice.addAll(_practice)
     .._lessons.addAll(_lessons)
     .._blastTargets.addAll(_blastTargets)
     .._recent = _recent
     .._dealsSinceLesson = _dealsSinceLesson;
 
-  void beginDeal(int seed, {int? interest, double rust = 0}) {
+  void beginDeal(
+    int seed, {
+    int? interest,
+    double rust = 0,
+    bool retry = false,
+  }) {
     if (!(rust >= 0 && rust <= 1)) {
       throw RangeError('Rust must be between zero and one');
     }
     _rust = rust;
-    if (++_dealsSinceLesson > 2) _recent = null;
+    if (!retry) {
+      if (_madeProgress) _practisedDeals++;
+      _madeProgress = false;
+      _skill = _Skill.learned(_practisedDeals, persona);
+      if (++_dealsSinceLesson > 2) _recent = null;
+    }
     if (interest != null) {
       _interest = RangeError.checkValueInInterval(interest, 0, 100);
     }
@@ -203,6 +236,7 @@ final class BlindPlayer {
     if (before == null) return;
     for (final goal in before.keys) {
       if ((left[goal] ?? 0) < before[goal]!) {
+        _madeProgress = true;
         _practice[goal] = min(20, (_practice[goal] ?? 0) + 1);
       }
     }
@@ -227,7 +261,7 @@ final class BlindPlayer {
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
   }) {
-    final p = persona, board = view.board, size = view.size;
+    final p = _skill, board = view.board, size = view.size;
     _before = view.goals;
     if (view.hint case final hint? when rejected.isEmpty) {
       _learn(view, hint);
@@ -245,9 +279,7 @@ final class BlindPlayer {
     final planning = p.planning * (1 - .8 * _rust);
     final focus = goals
         .take(
-          goals.length <= 2 && p != Persona.beginner
-              ? 2
-              : max(1, (p.focus * (1 - .85 * _rust)).round()),
+          goals.length <= 2 ? 2 : max(1, (p.focus * (1 - .85 * _rust)).round()),
         )
         .toSet();
     final attention = min(
@@ -261,7 +293,7 @@ final class BlindPlayer {
         (_lessons.contains('diamond')
             ? max(attention * attention, recall)
             : attention * attention);
-    final capacity = [3, 5, 9, 20, 60][p.index];
+    final capacity = p.capacity;
     final limit = min(
       capacity,
       (5 + (capacity - 5) * pow(1 - _rust, 2)).round(),

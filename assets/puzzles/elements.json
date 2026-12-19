@@ -369,18 +369,19 @@
         "SOW_WC",
         ".CWCWS",
         "WCOWaS",
-        "SCSOaW"
+        "SCSOaW",
+        "WCCOCS"
       ],
       "goals": {
-        "a": 9,
+        "a": 10,
         "3": 3
       },
       "seed": 119974,
       "maxRank": 3,
-      "saltEvery": 7,
+      "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 31,
       "difficulty": "normal",
       "openingValues": {
         "D4": 3,
@@ -421,14 +422,14 @@
       "scene": "bankPath",
       "textKey": "bankPath",
       "board": [
-        "S_CSCa",
-        "SO_SOa",
-        "WWOCWO",
-        "aaOWSO",
-        ".SOOS."
+        "S_CSCaS",
+        "SO_SOaS",
+        "WWOCWOW",
+        "aaOWSOW",
+        ".SOOS.W"
       ],
       "goals": {
-        "a": 10,
+        "a": 13,
         "3": 3
       },
       "seed": 136019,
@@ -436,13 +437,13 @@
       "saltEvery": 6,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 25,
+      "moves": 24,
       "difficulty": "normal",
       "openingValues": {
         "B3": 3,
         "E2": 3
       },
-      "saltStock": 2
+      "saltStock": 3
     },
     {
       "id": "016",
@@ -517,18 +518,19 @@
         "WaCWOaSC",
         "SWaOaWaS",
         "WaaOWWCW",
-        "..OWWWCO"
+        "..OWWWCO",
+        ".SOOWSCO"
       ],
       "goals": {
-        "a": 16,
+        "a": 17,
         "3": 3
       },
       "seed": 146558,
       "maxRank": 3,
-      "saltEvery": 14,
+      "saltEvery": 13,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 31,
       "difficulty": "normal",
       "openingValues": {
         "H4": 3,
@@ -546,25 +548,26 @@
         "WaSSCCa",
         "CaaOWOa",
         "SSOSSWC",
-        "CCOC.Sa"
+        "CCOC.Sa",
+        "WCOOCCW"
       ],
       "goals": {
-        "a": 10,
+        "a": 13,
         "2": 4,
         "3": 3
       },
       "seed": 142359,
       "maxRank": 3,
-      "saltEvery": 4,
+      "saltEvery": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 30,
       "difficulty": "normal",
       "openingValues": {
         "E4": 2,
         "C5": 3
       },
-      "saltStock": 3
+      "saltStock": 4
     },
     {
       "id": "020",
@@ -576,24 +579,25 @@
         "WaCWOaSC",
         "SWaOaWaS",
         "WaaOWWCW",
-        "..OWWWC."
+        "..OWWWC.",
+        ".SOCOCWO"
       ],
       "goals": {
-        "a": 10,
+        "a": 12,
         "3": 3
       },
       "seed": 147641,
       "maxRank": 3,
-      "saltEvery": 10,
+      "saltEvery": 11,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 25,
       "difficulty": "normal",
       "openingValues": {
         "E5": 3,
         "C1": 3
       },
-      "saltStock": 2
+      "saltStock": 3
     },
     {
       "id": "021",

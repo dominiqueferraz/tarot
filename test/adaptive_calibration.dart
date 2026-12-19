@@ -318,7 +318,11 @@ Table simulate(
               '$prefix${puzzle.id},${puzzle.difficulty.name},${persona.name},${system.name}';
           final r = rows.putIfAbsent(key, () => List.filled(23, 0));
           for (var retry = 0; retry < 3; retry++) {
-            player.beginDeal(n * 100000 + i * 10 + retry, interest: interest);
+            player.beginDeal(
+              n * 100000 + i * 10 + retry,
+              interest: interest,
+              retry: retry > 0,
+            );
             final deal = TrialDeal(puzzle, history, retry)..run(player);
             if (retry == 0) {
               final old = history.changes;
