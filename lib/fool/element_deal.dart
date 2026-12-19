@@ -1585,11 +1585,11 @@ class ElementDeal {
       if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         if (rescue &&
-            moves - _lastRescue >= _pace.cooldown &&
-            _rescueRefill(incoming, stroke)) {
+            moves - _lastRescue >= refillPace.cooldown &&
+            rescueRefill(incoming, stroke)) {
           _lastRescue = moves;
         } else if (moves % 3 != 0 || practiceDiamonds || helpRefill) {
-          _guideRefill(
+          guideRefill(
             incoming,
             stroke,
             helpRefill: helpRefill,
@@ -1617,8 +1617,8 @@ class ElementDeal {
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
       if (freePlay && stroke.kind != ElementMove.renew) {
-        _supportNextMove(incoming);
-        _supportCardTrace(incoming);
+        supportNextMove(incoming);
+        supportCardTrace(incoming);
       }
     }
     if (freePlay) {
@@ -1648,7 +1648,7 @@ class ElementDeal {
     return true;
   }
 
-  void _supportNextMove(Set<int> incoming) {
+  void supportNextMove(Set<int> incoming) {
     final refillMoves = math.max(1, _refillBudget - moves);
     final needed = <ElementTile, int>{
       for (final goal in level.goals.keys)
@@ -1770,7 +1770,7 @@ class ElementDeal {
     }
   }
 
-  void _supportCardTrace(Set<int> incoming) {
+  void supportCardTrace(Set<int> incoming) {
     if (incoming.isEmpty || level.goals.keys.every((g) => g.rank < 3)) return;
     final ranks = [
       for (final goal in level.goals.keys)
@@ -1839,7 +1839,7 @@ class ElementDeal {
     return false;
   }
 
-  ({double margin, int scoreless, int cooldown, double value}) get _pace =>
+  ({double margin, int scoreless, int cooldown, double value}) get refillPace =>
       switch (puzzle.difficulty) {
         PuzzleDifficulty.normal => (
           margin: .05,
@@ -1862,7 +1862,7 @@ class ElementDeal {
       };
 
   bool get _behindPace {
-    if (_scorelessMoves >= _pace.scoreless) return true;
+    if (_scorelessMoves >= refillPace.scoreless) return true;
     final goals = level.goals.entries.where((goal) => goal.value > 0).toList();
     if (goals.isEmpty) return false;
     final done =
@@ -1872,10 +1872,10 @@ class ElementDeal {
               sum + math.min(1.0, (progress[goal.key] ?? 0) / goal.value),
         ) /
         goals.length;
-    return done + _pace.margin < moves / _refillBudget;
+    return done + refillPace.margin < moves / _refillBudget;
   }
 
-  double _need(ElementTile tile, int cell) {
+  double refillNeed(ElementTile tile, int cell) {
     if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;
     final key = tile.goalKey;
     if (_owed(key) <= 0) return 0;
@@ -1883,7 +1883,7 @@ class ElementDeal {
     return tile.grain || tile.isIron ? 1 / tile.hits : 1;
   }
 
-  bool _rescueRefill(Set<int> incoming, ElementStroke previous) {
+  bool rescueRefill(Set<int> incoming, ElementStroke previous) {
     final slots = incoming
         .where((i) => board[i].pip && !rooted.contains(i))
         .toSet();
@@ -1907,7 +1907,7 @@ class ElementDeal {
     );
     ElementOutline? best;
     ElementTile? bestMark;
-    var bestValue = _pace.value;
+    var bestValue = refillPace.value;
     for (final o in outlines) {
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
@@ -1936,7 +1936,7 @@ class ElementDeal {
               ? mark
               : board[cell];
           if (tile.pip && (!o.area.contains(cell) && tile != mark)) return 0;
-          return _need(tile, cell);
+          return refillNeed(tile, cell);
         }
 
         final reach = <int>{
@@ -1973,14 +1973,14 @@ class ElementDeal {
     }
     int? cardCell;
     var cardRank = 0;
-    var cardValue = _pace.value;
+    var cardValue = refillPace.value;
     for (final cell in slots) {
       final pip = board[cell];
       for (final rank in _ranksInRefill) {
         board[cell] = pip.filledCard(rank);
-        var value = _need(board[cell], cell);
+        var value = refillNeed(board[cell], cell);
         for (final i in _cardFootprint(cell)) {
-          value += _need(board[i], i);
+          value += refillNeed(board[i], i);
         }
         if (value > cardValue) {
           cardValue = value;
@@ -2358,7 +2358,7 @@ class ElementDeal {
     }
   }
 
-  void _guideRefill(
+  void guideRefill(
     Set<int> incoming,
     ElementStroke previous, {
     required bool helpRefill,

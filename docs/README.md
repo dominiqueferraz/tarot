@@ -2,7 +2,7 @@
 
 | Document | Answers |
 |---|---|
-| [Product requirements](product-requirements.md) | What the game must be, look like and prove |
+| [Product requirements](product-requirements.md) | What the game must be, look like and prove, including the [experimental calibration review](product-requirements.md#experimental-calibration-review) |
 | [Mechanics](mechanics.md) | Every rule, its status, and what the app still plays differently |
 | [Trumps](trumps.md) | The 22 powers and how trumps are supplied |
 | [Campaign](campaign.md) | Level numbering, the debut schedule and one sheet per chapter |
