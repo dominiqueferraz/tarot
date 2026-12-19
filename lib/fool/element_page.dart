@@ -1807,11 +1807,8 @@ class _ElementPageState extends State<ElementPage>
     final held = preview != null && deal.followsLesson(preview)
         ? preview
         : null;
-    final shuffle = held?.kind == ElementMove.renew
-        ? held!.resolutions.first.targets
-        : const <int>{};
     final areaPreview = held?.kind == ElementMove.renew
-        ? held!.resolutions.first.disappearing
+        ? held!.resolutions.first.disappearing.difference(held.burnouts)
         : held?.firstImpact ??
               (guided != null &&
                       guided.hasAreaEffect &&
@@ -1829,9 +1826,7 @@ class _ElementPageState extends State<ElementPage>
     if (held != null) {
       for (final (index, wave) in held.resolutions.indexed.skip(1)) {
         for (final i in {
-          ...wave.targets,
-          ...wave.absorbed.keys,
-          ...wave.disappearing,
+          ...held.waveImpact(index),
           ?wave.origin,
           ?wave.echoOrigin,
         }) {
@@ -1843,11 +1838,13 @@ class _ElementPageState extends State<ElementPage>
       }
     }
     final spread = held == null ? null : deal.previewSpread(held);
-    final reactions = <int>{
-      ...?spread?.converted,
-      ...?spread?.flames,
-      ...?spread?.ironHits,
-    };
+    final shuffle = held?.kind == ElementMove.renew
+        ? {
+            for (final i in held!.resolutions.first.targets)
+              if (tiles[i] != ElementTile.burning) i,
+          }
+        : const <int>{};
+    final reactions = <int>{...?spread?.converted, ...?spread?.ironHits};
     final firstHitColor = held == null
         ? const Color(0x45F6CC61)
         : const Color(0x86E8B040);

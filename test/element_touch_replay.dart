@@ -1055,20 +1055,20 @@ Future<void> replayElementChapter(
           final reaction = deal.previewSpread(stroke);
           final expected = {
             ...stroke.firstImpact,
-            for (final wave in stroke.resolutions.skip(1)) ...{
-              ...wave.targets,
-              ...wave.absorbed.keys,
-              ...wave.disappearing,
+            for (final (index, wave) in stroke.resolutions.indexed.skip(1)) ...{
+              ...stroke.waveImpact(index),
               ?wave.origin,
               ?wave.echoOrigin,
             },
             ...?reaction?.converted,
-            ...?reaction?.flames,
             ...?reaction?.ironHits,
             if (stroke.kind == ElementMove.order)
               for (final (i, tile) in deal.board.indexed)
                 if (tile.numbered) i,
           };
+          if (stroke.kind == ElementMove.renew) {
+            expected.removeWhere((i) => deal.board[i] == ElementTile.burning);
+          }
           final selected = find.descendant(
             of: grid,
             matching: find.byWidgetPredicate(

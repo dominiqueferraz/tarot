@@ -37,6 +37,29 @@ ElementDeal _deal(
 }
 
 void main() {
+  test('a distant burnout is separate from every open trace', () {
+    for (final pair in ['uu', 'aa', 'WW']) {
+      final deal = _deal(['${pair}CO', 'SSWC', 'OWSu']);
+      deal.board[11] = ElementTile.burning;
+      final stroke = deal.inspect([0, 1])!;
+      expect(stroke.firstImpact, {0, 1});
+      expect(stroke.burnouts, {11});
+      expect(deal.play(stroke.path), isTrue);
+      expect(deal.progress[ElementTile.sulfur] ?? 0, pair == 'uu' ? 2 : 0);
+    }
+  });
+
+  test('a falling burnout preserves the earlier hit', () {
+    final deal = _deal(['CCCu', 'W2WW', 'WWWW', 'WWWW']);
+    final at = deal.size.parseCell;
+    deal.board[at('D1')] = ElementTile.burning;
+    final path = ['A2', 'D2', 'D4', 'A4', 'A2'].map(at).toList();
+    final stroke = deal.inspect(path)!;
+    expect(stroke.firstImpact, contains(at('D4')));
+    expect(stroke.burnouts, {at('D4')});
+    expect(stroke.waveImpact(1), isNot(contains(at('D4'))));
+  });
+
   test('forming a rank earns credit only when the formed card fires', () {
     for (final rank in [2, 3, 4]) {
       final d = _deal(['WWWW_', 'SCOOC', 'OWOWS'], goals: {'$rank': 2});

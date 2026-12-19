@@ -114,6 +114,15 @@ void main() {
       final move = deal.inspect(path)!;
       final pointer = await trace(tester, deal, path);
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
+      for (final cell in move.burnouts) {
+        final pos = deal.size.cellLabel(cell);
+        expect(find.byKey(ValueKey('sulfur-flame-$pos')), findsNothing);
+        final piece = tester.widget<Semantics>(
+          label(strings.labelWithDetail(pos, strings.elementSulfurKindled)),
+        );
+        expect(piece.properties.selected, isNot(true));
+        expect(piece.properties.value, isEmpty);
+      }
       await pointer.up();
       await tester.pump();
       for (final cell in move.burnouts) {

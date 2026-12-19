@@ -76,13 +76,19 @@ class ElementStroke {
       kind == ElementMove.rectangle || kind == ElementMove.diamond;
   bool get hasAreaEffect =>
       kind != ElementMove.trace && kind != ElementMove.make;
-  Set<int> get firstImpact => resolutions.isEmpty
-      ? cells
-      : {
-          ...resolutions.first.targets,
-          ...resolutions.first.absorbed.keys,
-          ...resolutions.first.disappearing,
-        };
+  Set<int> get firstImpact => resolutions.isEmpty ? cells : waveImpact(0);
+
+  Set<int> waveImpact(int index) {
+    final wave = resolutions[index];
+    final impact = {
+      ...wave.targets,
+      ...wave.absorbed.keys,
+      ...wave.disappearing,
+    };
+    if (index == resolutions.length - 1) impact.removeAll(burnouts);
+    return impact;
+  }
+
   final ElementMove kind;
   final List<int> path;
   final Set<int> cells;
