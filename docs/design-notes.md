@@ -4,6 +4,8 @@ Observations, principles and research behind the [requirements](product-requirem
 
 ## Why the backbone changed
 
+This section records the move from the marker catalog to the ranked design. The [playable element campaign](mechanics.md#playable-fool-prologue) has its own rules for traces, ranks and trumps.
+
 Measured on the 25 shipped boards under the previous rules and on random boards, November 2026.
 
 - **Any-suit squares ignored the board.** From 006, opening boards averaged about 38 legal squares. About two of those had four matching suits.
@@ -44,7 +46,7 @@ Four versions of scoring were built and measured on the playtest boards.
 | Rank is reach: a made card flies to a target, exact distance counts double | Balanced in automated play. Playtested as too confusing: direction, distance and sums in one gesture. |
 | **Draw into targets, rank is jump, clear-only shapes** | Current |
 
-## Measurements of the current rules
+## Early measurements of ranked play
 
 Early campaign probes on an earlier revision of the [playtest catalog](../assets/puzzles/marks.json), ranks 60/25/15, limit Three.
 
@@ -77,7 +79,7 @@ The first playtest found 001 and 002 asked for too much thought, so that iterati
 
 - Lower rows feel stranded when arrivals ignore the settled position. Refill should keep useful matches low on the board.
 - Presses near a tile's edge can be read as a corner or a side. Keep both readings until the outline closes, and test both directions.
-- Keep the current pieces visible during a held stroke. On element boards, fill the first effect in gold, outline later hit locations in teal and number the cells where cards will fire after a refill. For the Fool, outline the movable squares that will shuffle after the fall. Use a small purple diamond for the final Mercury reaction or burnout on archive and orchard boards. Overlapping marks share a cell. On release, a brief wash of light travels through the struck cells. Each refill separates the waves, and a silver glint follows the settled Mercury reaction.
+- Keep the current pieces visible during a held stroke. The [element preview](product-requirements.md#one-scene-one-puzzle-state) shows the first impact. Players see the later firings and automatic Sulfur burnouts as the move resolves.
 - Charging a target and a lasting effect are different payoffs. Show each in its own way.
 
 ## Principles for deeper levels

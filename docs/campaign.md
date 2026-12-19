@@ -30,19 +30,19 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
 
-### Planned Magician schedule for the element campaign
+### Playable Magician schedule
 
 | Level | First appearance |
 |---|---|
 | 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
 | 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
-| 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). Fill the marked card with a matching trace. |
+| 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 
-The first Magician playtest keeps all 26 levels, including a practice stretch at 042–045. Bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
+The [26 playable deals](levels/01-the-magician.md#element-campaign) include a practice stretch at 042–045. They bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
 
-In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. Each level has its own painted urban setting, shown in the preview and during play.
+In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. The preview and board share a painting for each group of five levels. The finale at 050 has its own painting.
 
 ### Playable Popess schedule
 
@@ -202,7 +202,7 @@ The current prologue follows the [playable schedule](#playable-fool-schedule). T
 
 ### I · The Magician · 025–050
 
-The element campaign follows the [planned Magician schedule](#planned-magician-schedule-for-the-element-campaign). The following sheet records the ranked design.
+The element campaign follows the [playable Magician schedule](#playable-magician-schedule). The following sheet records the ranked design.
 
 - **Trump.** Transmute, at 025.
 - **Other debuts.** Pivot traces 031 · target powers 036 · blank stones 041 · directional targets 046. Rank limit rises to Five at 025.

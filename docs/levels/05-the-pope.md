@@ -11,15 +11,15 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 121 · The Tin Merchant. Gather Tin for our bells. | Tin debut | 2, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
 | 122 · Weighing Scales. Balance the two pans. | Practice | 2, Copper | — | The Two at B3 hits Tin beside Copper. The Four at E5 reaches up the right column and starts the fall on the other side. |
 | 123 · The Copper Store. Bring me the last of the Copper. | Combination | 5, Copper | — | Fire the Five at D3 while the metals still line up, or soften the powder at B3–C3. Waiting can turn an ingot into a Coin. |
-| 124 · Furnace Mouth. Feed the fire before it dies. | Hard | 4 | — | Fire E4 before the hot Sulfur burns out, or close the lower rectangle from A5 to F7 to set off the Five and save the Four. |
+| 124 · Furnace Mouth. Feed the hungry furnace. | Hard | 4 | — | Fire E4 before the hot Sulfur burns out, or close the lower rectangle from A5 to F7 to set off the Five and save the Four. |
 | 125 · The Pewter Cup. Mend my old cup. | Rest | 2 | — | Trace the Salt from D5 towards B4, or start at C4 and take the lower grains first. Each fall leaves a different approach to the Twos. |
-| 126 · Seven Measures. Fire a Seven to test the mould. | Rank rise | 7, Copper | — | D4 shows the Seven requested by the tray. Fire it across the Tin lines, or take the Cups at B2–A2 and see which metals fall into reach. |
+| 126 · Seven Measures. Test the mould with a Seven. | Rank rise | 7, Copper | — | D4 shows the Seven requested by the tray. Fire it across the Tin lines, or take the Cups at B2–A2 and see which metals fall into reach. |
 | 127 · The Clay Mould. Shape the lip of the bell. | Practice | 7 | — | Feed seven Wands into F2 or E4. The higher shot reaches the top row. E4 reaches the lower Tin. The ready Five trades that setup for an immediate ring. |
 | 128 · The Bronze Pour. Fill the mould with bronze. | Grow reprise | 7, Copper | Grow | Use C4 to turn D4 into a Seven before the pour, or close the lower rectangle from C5 to H7 and look for a later Seven. |
 | 129 · The Cooling Pit. Cool the bronze in the trough. | Extra Hard | 4, Copper | — | B2 reaches the Tin on row 2 before the ingot changes. The Six at D4 reaches the lower metal and arms the Four, which then fires from its landing cell. |
 | 130 · The Founder’s Lunch. Share a loaf with the crew. | Rest | 3 | — | The Two at C3 opens the left side. Collecting A5–C5 first can drop the Three closer to the remaining Tin. |
 | 131 · The Rite. Let one bell answer another. | Rite debut | 2 | Rite ×2 | Fire the Two at C4 for rank credit and a close repeat, or the Four at E4 for a wider reach. A later cross gives another chance. |
-| 132 · The Side Chapel. Test the echo in the chapel. | Practice | 5 | Rite | E4 repeats a Five around the cross. The Two at C3 reaches it from the other side but leaves the Five to collect its own rank later. |
+| 132 · The Side Chapel. Ask the chapel for an echo. | Practice | 5 | Rite | E4 repeats a Five around the cross. The Two at C3 reaches it from the other side but leaves the Five to collect its own rank later. |
 | 133 · The Iron Grille. Open the way to the tower. | Combination | 5, Iron | Rite | D2 repeats over the Iron and breaks the centre of the grille. B4 bends a side bar first, keeping the Five available above it. |
 | 134 · The Painted Ceiling. Send a note up to the stars. | Combination | 7 | Rite | D4 can repeat the Seven as the ceiling fills again. Taking B1–C1 first changes the left side and keeps that blast available. |
 | 135 · The Cloister. Call the crew in from the garden. | Book reprise | 4, Copper | Book | Sweep row 4 from D4 while Copper is still present, or close A1–D3 first to fire the Five and turn the book towards the stairs. |
@@ -27,7 +27,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 137 · The Bell Frame. Fasten the oak beams. | Press reprise | 4 | Rite | Build a Four in D4 from the Wands beside the press. It will stay aligned with the cross. The ready Four at B5 can clear space sooner. |
 | 138 · The Great Hoist. Raise the heavier bell. | Hard | 4, Copper | Order and Rite | Order at C5 queues the whole hoist. Firing the Seven at G5 first leaves control over when the other cards reach the cross. |
 | 139 · The Silent Tower. Free the clapper before dawn. | Reprise | 7, Copper | Rite | The Seven at E4 can sound twice while Copper is still present. The Four at B6 collects metal first but moves the pieces above. |
-| 140 · The First Peal. Ring the bells at dawn. | Encounter | 7, Copper | Rite | Put the Seven and cross on the top edge of the A4–G7 rectangle, or start with the Five at F6 to change the fall before the bells ring. |
+| 140 · The First Peal. Ring in the morning! | Encounter | 7, Copper | Rite | Put the Seven and cross on the top edge of the A4–G7 rectangle, or start with the Five at F6 to change the fall before the bells ring. |
 
 ## Replay evidence
 

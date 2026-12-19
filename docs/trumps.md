@@ -1,6 +1,6 @@
 # Trumps
 
-The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trumps) says how they are earned, dropped, traced and fired. This page gives each one its power.
+The element campaign includes seven board trumps, from the Fool through the Lovers. Their powers and supply are described below. The [Arcana reserve](mechanics.md#arcana-reserve) lets players place earned copies. The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
@@ -12,7 +12,7 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 **Transmute.** Tap the Magician. She leaves four wildcard balls spread across the board where they can help build the next stroke. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
-Earned trumps also enter the [Arcana reserve](mechanics.md#arcana-reserve) through cascades after its debut.
+The first clear of 046 earns the Magician. Later supplies can deal her, and cascades can award copies through the [Arcana reserve](mechanics.md#arcana-reserve).
 
 ## The Popess in the element campaign
 
@@ -53,7 +53,7 @@ A power must pass all six tests.
 
 ## The powers
 
-The following table records the ranked campaign and later designs. The playable prologue uses New Beginnings.
+The table and supply limits below describe the ranked design. For playable awards and reprisals, use the seven entries above.
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 
@@ -90,9 +90,9 @@ The Fool’s canes and the Magician’s use of the mark are adopted. The ranked 
 
 ## Supply limits
 
-Wild cards make boards easier, so each level controls them.
+These limits apply to the ranked design. The element campaign uses authored arrivals and the Arcana reserve.
 
-- **Kinds.** At most one kind of trump on a Normal level, two on Hard and Super Hard. Courts and trumps share this limit.
+- **Kinds.** At most one kind of trump on a Normal level, two on Hard and Extra Hard. Courts and trumps share this limit.
 - **Count.** At most one trump on the board at a time on Normal and two on Hard, counting the opening board. The supply skips a trump arrival while the board is at its limit.
 - **Frequency.** Start at about one trump in 40 arrivals and adjust from play.
 - **Never required after its own level.** A level can be cleared with ordinary strokes if its trump arrives late. The awarding level is the exception: it may be built around its first firing.
@@ -107,7 +107,9 @@ Wild cards make boards easier, so each level controls them.
 
 ## Appearance
 
-A trump is a small framed card face with its numeral and one silhouette from its own illustration, in the player's chosen deck. The frame separates it from suit cards at a glance. A lasting power shows its silhouette and remaining strokes in the status rail. Every trump must pass the thumb-size and non-colour tests.
+The element board uses distinct symbols for the seven powers. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
+
+In the ranked design, a trump is a small framed card face with its numeral and one silhouette from its illustration. The frame separates it from suit cards at a glance. A lasting power shows its silhouette and remaining strokes in the status rail. Every trump must pass the thumb-size and non-colour tests.
 
 ## Reversed trumps
 

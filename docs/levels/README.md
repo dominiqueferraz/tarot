@@ -18,7 +18,26 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
-### Move budgets and ratings
+The [experimental calibration review](../product-requirements.md#experimental-calibration-review) covers blind players, adaptive refills and returns after an absence. These comparisons run separately from the baseline check.
+
+### Reviewed baseline for 001–160
+
+The [baseline](../../test/element_calibration_baseline.json) records both profiles for every [element deal](../../assets/puzzles/elements.json). Group the deals by their authored difficulty and use the profile that sets each budget. Each level contributes two cohorts of 256 attempts. Multiply its recorded clear rate by 512 and sum the wins in each group.
+
+| Levels and tier | Profile | Deals | Simulated wins / attempts | Clear rate |
+|---|---|---:|---:|---:|
+| 001–011 · onboarding | Learner | 11 | 5,632 / 5,632 | 100% |
+| 012–160 · Normal | Average | 130 | 50,606 / 66,560 | 76.0% |
+| 012–160 · Hard | Average | 10 | 2,615 / 5,120 | 51.1% |
+| 012–160 · Extra Hard | Average | 9 | 1,125 / 4,608 | 24.4% |
+
+The figures combine saved simulation results across revisions. The seven [replay files](#where-things-live) contain 1,454 routes, including a clear, an alternate, a recovery and a loss for every deal. Chapter tables give the individual routes. See [The Two Banks](06-the-lovers.md#calibration) for the river deals.
+
+## Earlier campaign studies
+
+Each study describes the boards, rules and artwork at the time. References to Scenic, Minimal and Abstract identify historical runs. Current builds use the [engraved deck](../deck-reference.md#engraved-deck).
+
+### Move budgets and ratings through 140
 
 The Normal target from 012 fell from 80% to 75%. Of the 114 Normal boards in this range, 28 lost one move, 40 lost two, 15 lost three and two lost four. At the 24-move minimum, 012–015 ask for more suit progress, 017 and 030 ask for more Salt and 092 asks for one more Two. The other 22 Normal boards keep their goals and move limits. Onboarding, Hard and Extra Hard retain their goals, limits and clear targets. All boards use the [remaining-move rule](../mechanics.md#playable-fool-prologue).
 
@@ -120,7 +139,7 @@ The [profiles](../../test/element_play_calibration.dart) split their attention w
 | Hard | 7 | 52.3% | 23.8% | 133 / 972 (13.7%) |
 | Extra Hard | 8 | 26.8% | 9.7% | 60 / 563 (10.7%) |
 
-Each reference clear earned three stars under the previous remaining-move rule. The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#playtest-checks) cover 129 and 140.
+Each reference clear earned three stars under the previous remaining-move rule. The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#earlier-playtest-checks) cover 129 and 140.
 
 Learner results influence balance through 020. From 021, the [reviewed baseline](../../test/element_calibration_baseline.json) retains the learner scores for comparison. From 012 we compare average-player wins with the tier targets. The five later boards previously flagged for learner drops (024, 067, 083, 088 and 097) kept their deals.
 
@@ -176,9 +195,9 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 ## Winning move orders
 
-Across the 140 reference clears, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
+In the earlier 001–140 study, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
-Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 
 ## Entry
 
@@ -199,10 +218,10 @@ Chapter files show level, title, role, goals and decision in a table. Add the re
 
 ## Making a level
 
-1. **Start from the decision.** Choose one thing to manage: a changing suit request, a jump to line up, a corner to finish, a trump to lower, a moving target to meet.
+1. **Start from the decision.** Choose a corner to finish, a rank to build, a chain to time or a trump to spend.
 2. **Place the goals and a few cards around it.** Building backward from a satisfying fall works well.
-3. **Set the lanes.** Check how many cards can enter each target, and from how far. Use goals that are multiples of five.
-4. **Set the suit and rank mix.** [Choosing a rank mix](../mechanics.md#choosing-a-rank-mix)
+3. **Set the lanes.** Check where pieces can fall and which goals a single stroke can advance. Set quotas with the [difficulty and move budget](../product-requirements.md#challenge-hints-and-fairness).
+4. **Set the supply.** Check [rank goals and refills](../mechanics.md#playable-fool-prologue) for element deals or [choose a rank mix](../mechanics.md#choosing-a-rank-mix) for ranked deals.
 5. **Make at least two approaches work.** Aim for three on ordinary levels. Approaches differ in the target, resource, fall or power they use.
 6. **Play a weak move and carry on.** Keep a recovery within the limit.
 7. **Validate it.** [Level validation](../product-requirements.md#level-validation)

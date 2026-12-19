@@ -2,10 +2,11 @@
 
 | Document | Answers |
 |---|---|
+| [Project README](../README.md) | How to author a board, run the app, check a change and archive a build |
 | [Product requirements](product-requirements.md) | What the game must be, look like and prove, including the [experimental calibration review](product-requirements.md#experimental-calibration-review) |
-| [Mechanics](mechanics.md) | Every rule, its status, and what the app still plays differently |
-| [Trumps](trumps.md) | The 22 powers and how trumps are supplied |
-| [Campaign](campaign.md) | Level numbering, the debut schedule and one sheet per chapter |
+| [Mechanics](mechanics.md) | Playable rules, turn order and differences between the archives |
+| [Trumps](trumps.md) | Seven playable powers, their supply and the 22-card ranked design |
+| [Campaign](campaign.md) | Playable chapter schedules and the longer ranked plan |
 | [Level notes](levels/README.md) | The entry every level uses, one file per chapter |
 | [Deck reference](deck-reference.md) | Card motifs and artwork sources |
 | [Design notes](design-notes.md) | Decisions, open questions, principles and research |

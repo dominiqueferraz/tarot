@@ -4,7 +4,7 @@ The replay evidence below uses the [current campaign calibration](README.md#play
 
 The traveller follows the light at the City Archive into the care of a non-binary Asian archivist. The survey, the seed packets and the Empress’s correspondence provide separate clues. At 075 the restored map reveals the road to the Empress’s orchard. The next chapter begins at 076.
 
-The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. Each room has its own standing position for the archivist, shared by the phase preview and the board.
+The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
 ## Authored deals
 

@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank. The archived rank
 
 ## Fool redesign
 
-All 24 levels are authored. They have fixed openings, deterministic refills, move limits and par. The early boards ask for marked suits. At the drawbridge the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+All 24 levels are authored. They have fixed openings, deterministic refills and move limits. The early boards ask for marked suits. At the drawbridge the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
@@ -30,8 +30,8 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. Earn the Fool on the first clear. |
-| 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3, then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4 and charges the gauge. If the Fool arrives, choose whether to shuffle before spending the Three. |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
+| 022 · Slack Water | Reserve practice | Salt, Threes | The optional example starts with C3–D3. Then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4 and charges the gauge. If the Fool arrives, choose whether to shuffle before spending the Three. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
@@ -106,7 +106,7 @@ Saved routes replay a three-star clear, an alternate clear, a recovery after a m
 
 ## Ranked archive
 
-## Levels
+### Levels
 
 | Level | Puzzle | Goal and decision |
 |---|---|---|
@@ -213,13 +213,13 @@ The references for 016–023 replayed through touch input on an iPhone 18 Pro si
 
 A fixed free-play stroke after each guide was replayed across 128 refill seeds on each debut board. The test verifies that 001 forms a new square and 011 forms a new diamond on roughly half of eligible refills. The sample counts shapes completed by a newly dealt card. [Shape practice rules](../mechanics.md#gravity-and-supply) · [Refill checks](../../test/marks_test.dart)
 
-## Shipped calibration record
+## Marker archive calibration record
 
 The Drawbridge now asks for three Cups at the inlet. The revised guide and supply preserve the second basin after the three-Cup delivery. The [archive replay](../../test/campaign_replays.dart) and [difficulty check](../../test/campaign_difficulty_test.dart) cover the change.
 
 The revised Market Day moves the Cup inlet to H4 and the Coin pan to E7. A player can trace C7 D7 twice to make and deliver a Two. The revised supply gives the pan approaches from both sides. The [saved routes](../../test/campaign_replays.dart) clear in 19 and 21 moves and recover in 20 after opening with C6 C7. The last-move win and loss both take 27 moves. The loss ends with 4 Wand points, all Cups and no payments. The [difficulty check](../../test/campaign_difficulty_test.dart) found the 19-move delivery route. The revised par and limit keep the previous margin of two moves to par and eight to the limit. Simulated players cleared 80% of attempts.
 
-Under the previous rules, these verified clears leave more spare moves than the Normal target. They predate this revision and will be replaced. Level numbers are the shipped ones.
+Under the previous rules, these verified clears leave more spare moves than the Normal target. Level numbers refer to the [marker catalog](../../assets/puzzles/fool.json).
 
 | Level | Fastest verified clear | Par | Limit |
 |---|---:|---:|---:|

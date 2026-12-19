@@ -4,7 +4,7 @@ The replay evidence below uses the [current campaign calibration](README.md#play
 
 ## Element campaign
 
-These 26 authored playtest deals follow the Magician through a winter city, from its gate to the City Archive. Each location has its own board and illustration. Four debut boards have required guides. Type Foundry offers an optional trace. Layout, arrivals, goals and budgets live in the [element catalog](../../assets/puzzles/elements.json). [Debut schedule](../campaign.md#planned-magician-schedule-for-the-element-campaign) · [Level entry](README.md#entry)
+These 26 authored playtest deals follow the Magician through a winter city, from its gate to the City Archive. Each location has its own board. The [chapter paintings](../../lib/fool/chapter_painting.dart) change at 025, 030, 035, 040, 045 and 050. Four debut boards have required guides. Type Foundry offers an optional trace. Layout, arrivals, goals and budgets live in the [element catalog](../../assets/puzzles/elements.json). [Debut schedule](../campaign.md#playable-magician-schedule) · [Level entry](README.md#entry)
 
 | Level and title | Role | Goals | Decision and payoff |
 |---|---|---|---|
@@ -28,16 +28,16 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Twos, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Reprise | Salt, Sulfur, Fours | Commit four Wands to a blank near the sill or spend the ready Four while both elements are in reach. |
 | 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
-| 045 · Paint Merchants’ Hall | Hard | Salt, Sulfur, Twos, stone | Open the nearer side of the tray with a short cross or steer the explosive trace toward the other stone. |
+| 045 · Paint Merchants’ Hall | Combination | Salt, Sulfur, Twos, stone | Open the nearer side of the tray with a short cross or steer the explosive trace toward the other stone. |
 | 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then choose how to use the four balls. Later balls can extend an element trace or help fill a blank for the Two goal. |
 | 047 · Metro Entrance | Practice | Salt, Sulfur, Twos | Enter a ball from Sulfur to collect it, or enter from a pip to extend a trace toward a blank and make a Two. |
 | 048 · Two Doors | Combination | Salt, Sulfur, Fours, stone | Use one bank’s wildcard to finish the mixed trace, or remove the opposite stone with the long cross. |
-| 049 · Compositors’ Gallery | Super Hard | Salt, Sulfur, Twos, Threes, three walls | The Three at B4 can break the wall at C3 immediately. Plan hits on E5 and C6 or catch several walls in a card chain. |
+| 049 · Compositors’ Gallery | Extra Hard | Salt, Sulfur, Twos, Threes, three walls | The Three at B4 can break the wall at C3 immediately. Plan hits on E5 and C6 or catch several walls in a card chain. |
 | 050 · The Sign Painter | Encounter | Salt, Sulfur, Fours, stone | Break open the tray and gather Salt and Sulfur to light the Archive sign. Fire a Four down the long lane or use a wildcard to carry a mixed trace. |
 
 ### Supply and reprises
 
-Four suits, blank cards and unmarked ranks from Two through Four remain in the supply throughout. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
+The supply includes all four suits, ordinary blanks and ranks from Two through Four outside each deal’s goals. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
 
 How to Play illustrates the cascade, explains the chapter draw and shows how to place a saved card. The first clear of 046 explains the Magician’s share of future rewards in her chapter. A saved card can be placed and fired during the deal that awarded it. The [reserve regression tests](../../test/arcana_reserve_test.dart) exercise a winning replay with each earned trump across the playable campaign. Use the ordinary campaign calibration for an empty reserve.
 
@@ -136,11 +136,11 @@ The free-play reprises include the diamond around a Three at the tram depot (026
 
 Saved routes clear with the Fool spent or saved in 28 or 20 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at E6 on move 11 or E4 on move 4 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
-### App verification
+### Earlier app verification
 
 The revised nine-move clear for 050 was replayed by touch on iPhone 17 (iOS 27.0) in Scenic and Minimal.
 
-After the trump changes, the iPhone 17e simulator on iOS 27.0 cleared 001–050 by touch in Scenic and Minimal, including both power introductions and first-clear awards. All 539 host tests passed, including the campaign replay at Android phone dimensions. The earlier rank-goal audit checked 1,516 card firings across 207 saved routes. The layout matrix covers both decks, three languages and four viewports. Native Android testing remains open. [Device replays](../../integration_test/element_campaign_test.dart) · [Layout checks](../../test/board_ui_test.dart)
+After the trump changes, the iPhone 17e simulator on iOS 27.0 cleared 001–050 by touch in Scenic and Minimal, including both power introductions and first-clear awards. All 539 host tests passed, including the campaign replay at Android phone dimensions. The earlier rank-goal audit checked 1,516 card firings across 207 saved routes. The layout matrix at the time covered both decks, three languages and four viewports. Native Android testing remains open. [Device replays](../../integration_test/element_campaign_test.dart) · [Layout checks](../../test/board_ui_test.dart)
 
 ## Ranked campaign
 
@@ -150,29 +150,29 @@ The Magician's power gives its neighbours the stroke's mark. Fire it with a suit
 
 | Level | Title | Role | Goals | Decision |
 |---|---|---|---|---|
-| 025 | 13 / 16 / 15 | 24 | 8 Salt, 7 Sulfur | 398 / 391 |
-| 026 | 8 / 15 / 10 | 32 | 7 Sulfur | 404 / 399 |
-| 027 | 13 / 14 / 14 | 27 | 2 Salt | 371 / 373 |
-| 028 | 10 / 14 / 14 | 36 | 13 Sulfur | 359 / 374 |
-| 029 | 16 / 20 / 21 | 33 | 3 Sulfur | 371 / 379 |
-| 030 | 14 / 14 / 15 | 31 | 7 Salt, 1 Sulfur | 401 / 384 |
-| 031 | 11 / 12 / 13 | 28 | 1 Salt | 394 / 398 |
-| 032 | 10 / 12 / 12 | 27 | 12 Salt | 401 / 396 |
-| 033 | 8 / 13 / 13 | 36 | 1 Sulfur | 386 / 360 |
-| 034 | 13 / 15 / 17 | 33 | 4 Salt | 386 / 381 |
-| 035 | 7 / 9 / 10 | 21 | 1 stone | 268 / 274 |
-| 036 | 14 / 16 / 15 | 34 | 3 Salt | 380 / 359 |
-| 037 | 13 / 14 / 14 | 31 | 2 Sulfur | 403 / 395 |
-| 038 | 13 / 13 / 13 | 35 | 3 Salt | 389 / 399 |
-| 039 | 17 / 18 / 19 | 35 | 3 Salt | 401 / 371 |
-| 040 | 12 / 13 / 12 | 29 | 2 Salt | 401 / 402 |
-| 041 | 12 / 12 / 16 | 30 | 2 Three | 397 / 383 |
-| 042 | 14 / 14 / 14 | 30 | 2 Salt, 1 stone | 382 / 380 |
-| 043 | 12 / 14 / 13 | 28 | 2 Salt | 403 / 397 |
-| 044 | 9 / 9 / 13 | 29 | 1 stone | 371 / 400 |
-| 045 | 10 / 11 / 12 | 23 | 1 Salt, 1 Sulfur | 248 / 235 |
-| 046 | 13 / 15 / 15 | 26 | 5 Salt | 386 / 393 |
-| 047 | 13 / 14 / 15 | 26 | 2 Salt | 370 / 373 |
-| 048 | 10 / 11 / 12 | 30 | 4 Salt | 391 / 375 |
-| 049 | 7 / 7 / 9 | 13 | 1 stone | 116 / 104 |
-| 050 | 9 / 10 / 11 | 22 | 17 Salt, 3 Sulfur | 242 / 241 |
+| 025 | The Fourth Tool | **Debut: the Magician.** Guided, award. Limit Five | Wands at the workshop lamp | Fire with a suit to join the lane, or with a rank to close a shape |
+| 026 | First Impressions | Practice | Wands | Use one transmutation to open a delivery lane |
+| 027 | Wet Ink | Practice | Cups, Coins | Which cluster to turn |
+| 028 | Too Much Red | Reprise | A pan with switching requests and a fixed-suit lamp | Turn neighbours for the current request while keeping the lamp’s lane |
+| 029 | Four on the Table | Practice | Fours of Wands | Reach Four in one chain or two |
+| 030 | Small Change | Rest | Fives of Coins | Long chains make Fives quickly |
+| 031 | Two Inks | **Debut: pivot traces.** Guided | Swords and Cups | Change suit on a shared rank to reach the cord |
+| 032 | Blank Margin | Practice | Wands, Coins | Pivot now or keep the suit for a longer card |
+| 033 | The Paperweight | Practice | Cups | Weigh cards to one rank, then pivot through them |
+| 034 | Misprint | Combination | Two suits, Magician in supply | Turn neighbours to a rank to open a pivot |
+| 035 | A Counterfeit | Hard | Threes and Fours of Coins | Spend the Magician on a lane or a pivot |
+| 036 | The Printer's Frame | **Debut: target powers.** Guided | Wands | Raise ranks around the lamp to open longer jumps |
+| 037 | Right to Left | Practice | Cups | Choose which suit to clear before the next delivery |
+| 038 | The Narrow Counter | Reprise | Coins and Swords on opposite sides of a water gap | Choose between a short delivery and building enough reach to leap the gap |
+| 039 | Proof Sheet | Rest | Wands | An open board with even ranks |
+| 040 | Against the Grain | Reprise, twist | One fixed target and one moving target | Use a diamond to shift cards away from the current berth and build a lane into the next one |
+| 041 | Loose Stones | **Debut: blank stones.** Guided | Swords | Clear stones inside shapes, or jump over them |
+| 042 | Back Room | Practice | Cups, Wands | Stones split the groups but not the jumps |
+| 043 | The Sill | Practice | Fives of Cups | Build high cards in a narrow lane |
+| 044 | Guest at the Door | Reprise | Coins, the Fool in supply | Clear blank stones with a shape to set up a Coin-bearing cane sweep |
+| 045 | The Tray | Hard | Three goals | Stones and one Magician |
+| 046 | The Printer's Lamp | **Debut: directional targets.** Guided | Wands from one side | Come round to enter from behind |
+| 047 | One Way In | Practice | Cups from one side | Pivot to turn the last segment |
+| 048 | Two Doors | Combination | Two directional targets | One fall lines up both |
+| 049 | The Printer's Error | Extra Hard | Directional pan, lamp | One target's power spoils the other's lane |
+| 050 | The Sign Painter | Hard, encounter | Light the roadside sign, clear its tray | The whole chapter on one board |
