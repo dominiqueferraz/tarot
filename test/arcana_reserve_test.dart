@@ -43,7 +43,12 @@ void main() {
     return deal.inspect(path(followup))!;
   }
 
-  ElementStroke smallCascade() => chain('B4 C5 B6 A5 B4', 'C3 D3 D5 C5 C3');
+  ElementStroke smallCascade() {
+    final d = ElementDeal(slackWater);
+    d.board[d.size.parseCell('A1')] = ElementTile.cup2;
+    d.board[d.size.parseCell('B1')] = ElementTile.cup2;
+    return d.inspect([d.size.parseCell('A1')])!;
+  }
 
   ElementStroke suggestedCascade() {
     final deal = ElementDeal(slackWater);
@@ -343,7 +348,7 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain('F1 F2', 'B1 F1 F6 B6 B1');
+      final strong = chain('D2 E2 E1', 'C1 D1 D3 C3 C1');
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(smallCascade()), 20);

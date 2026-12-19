@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
+For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
 The traveller follows the archive map past the gate and through the pear orchard. The Empress receives the traveller at the gate of her estate. At her request, the traveller restores the waterworks, brings in the harvest and lights the lamp under the Mother Tree at 100. The Emperor follows at 101.
 
@@ -33,7 +33,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 092 · Scion Rack. Pick a shoot with royal blood. | Practice | Salt, Sulfur, Twos | Preserve the two Cups near the rooted Coin to keep an enclosure, or spend Grow to make small numbered cards around the rack. |
 | 093 · Copper Arbor. Gather the copper while it’s hot. | Combination | Salt, Sulfur, Fours, Copper | Grow a loose pip beside the copper arbor into a Two. The Three below the Empress offers a diagonal shot while the copper still counts toward the harvest. |
 | 094 · Picking Ladder. Pick the pear with lofty ambitions. | Timing | Salt, Sulfur, Sixes | Fire the Three diagonally before the high fruit falls, or grow it into a Four that reaches along the ladder. The ready Six opens a different long diagonal. |
-| 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | The optional hint shows how to collect the adjacent Sulfur before it burns. Use the B2–E5 Coin rectangle to reach both elements. C5 now leaves a Wand under the Sulfur for the next fall. Fill a blank to make the required Three. Sulfur refills wait until there is room in the stock. |
+| 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | The optional hint shows how to collect the adjacent Sulfur before it burns. Use the B2–E5 Coin rectangle to clear Coins before working on the elements. |
 | 096 · The Cider Press. Fill the clamped blank. Squeeze gently! | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
 | 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Sulfur, Fives, Copper | The Five at D4 reaches the cooling ingot at E5 and the Four at E3. Fire it directly, or bend a spark through the powders to set off that chain and harvest the ingot on the same stroke. |
 | 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Salt, Sulfur, Fours, stone | Keep the book for its next column while the press holds a fill, or spend the row and use the long Four at the foot of the lamp walk to reach the stone. |
@@ -46,48 +46,48 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 076 | 10★★★ | 13★★★ | 12★★★ | D3 C3 B3 B2 → F5 F4 | 30★† | 6 Salt, 5 Sulfur, 3 Threes | 23★★ | 18★★★ / 23★★ |
-| 077 | 16★★★ | 13★★★ | 14★★★ | D4 E4 F4 → E3 E2 F2 | 25★† | 1 Sulfur, 3 Twos | 14★★★ | 16★★★ / 14★★★ |
-| 078 | 19★★★ | 13★★★ | 11★★★ | D4 → C5 D5 | 30★† | 2 Threes | 17★★★ | 13★★★ / 17★★★ |
-| 079 | 9★★★ | 15★★★ | 15★★★ | C1 C2 C3 → C4 | 27★† | 11 Salt, 6 Sulfur, 5 Fours | 26★ | 15★★★ / 15★★★ |
-| 080 | 13★★★ | 17★★ | 16★★★ | F5 E5 E4 → B2 C2 C3 D3 | 24★† | 4 Twos | 18★★ | 22★ / 18★★ |
-| 081 | 15★★★ | 17★★★ | 12★★★ | E6 F6 F7 E7 E6 → A2 C2 C4 A4 A2 | 36★† | 2 Sulfur, 3 Fours | 18★★★ | 18★★★ / 15★★★ |
-| 082 | 10★★★ | 21★★★ | 14★★★ | B3 C3 C4 → D2 C2 C3 | 32★† | 5 Threes | 13★★★ | 17★★★ / 13★★★ |
-| 083 | 10★★★ | 9★★★ | 12★★ | C7 → C3 C2 B2 | 15★† | 6 Salt, 5 Sulfur, 4 Fours | 9★★★ | 9★★★ / 10★★★ |
-| 084 | 12★★★ | 24★★ | 16★★★ | G4 G5 F5 F6 F7 → C8 | 30★† | 9 Salt, 7 Sulfur, 6 Fours | 27★ | 24★★ / 16★★★ |
-| 085 | 18★★★ | 19★★★ | 17★★★ | D2 D3 C3 B3 → B2 D2 D5 B5 B2 | 30★† | 1 Salt, 5 Sulfur, 6 Threes | 18★★★ | 17★★★ / 24★★ |
-| 086 | 8★★★ | 11★★★ | 8★★★ | B2 E2 E4 B4 B2 → B3 C3 C7 B7 B3 | 36★† | 1 Salt, 2 Sixs | 17★★★ | 12★★★ / 8★★★ |
-| 087 | 8★★★ | 16★★★ | 14★★★ | A4 B4 C4 D4 → C1 D1 D2 | 24★† | 10 Salt, 6 Sulfur, 1 Three | 21★ | 16★★★ / 14★★★ |
-| 088 | 7★★★ | 11★ | 9★★ | D6 D5 → B5 C5 C6 B6 | 13★† | 2 Twos | 12★ | 13★† / 12★ |
-| 089 | 17★★★ | 28★ | 13★★★ | D2 E2 E3 E4 F4 → F4 | 29★† | 12 Salt, 8 Sulfur, 6 Fours | 21★★ | 17★★★ / 21★★ |
-| 090 | 8★★★ | 19★★ | 15★★★ | E2 E3 E4 → E2 E3 E4 | 24★† | 1 Five | 19★★ | 12★★★ / 24★† |
-| 091 | 15★★★ | 19★★ | 14★★★ | A4 B4 B3 C3 → E4 | 25★† | 3 Threes | 15★★★ | 25★† / 15★★★ |
-| 092 | 19★★★ | 27★ | 16★★★ | C4 → B1 C1 C6 B6 B1 | 29★† | 5 Twos | 19★★★ | 19★★★ / 19★★★ |
-| 093 | 14★★★ | 17★★★ | 12★★★ | G4 G5 → B6 | 28★† | 3 Fours | 14★★★ | 17★★★ / 14★★★ |
-| 094 | 13★★★ | 16★★★ | 20★★★ | F5 F6 → E6 | 33★† | 2 Sulfur, 3 Sixs | 13★★★ | 14★★★ / 18★★★ |
-| 095 | 10★★★ | 14★★★ | 14★★★ | E1 D1 C1 C2 → B3 | 24★† | 4 Threes | — | 14★★★ / 16★★★ |
-| 096 | 19★★★ | 23★★ | 17★★★ | E5 → A5 G5 G6 A6 A5 | 30★† | 3 Sulfur, 5 Fours, 1 wall | 19★★★ | 12★★★ / 19★★★ |
-| 097 | 6★★★ | 6★★★ | 10★ | C1 C2 → D3 | 11★† | 2 Salt, 1 Sulfur, 1 Five | 6★★★ | 6★★★ / 10★ |
-| 098 | 12★★★ | 20★★★ | 17★★★ | A1 B1 B2 → B1 B2 C2 C3 | 30★† | 3 Fours | 29★ | 15★★★ / 26★ |
-| 099 | 7★★★ | 26★★ | 18★★★ | C2 → B4 B3 | 34★† | 3 Sixs | 31★ | 32★ / 31★ |
-| 100 | 10★★★ | 14★★★ | 18★★★ | D4 → E4 | 27★† | 8 Salt, 3 Sulfur, 5 Fours, 2 Copper | 18★★★ | 22★ / 16★★★ |
+| 076 | 16★★★ | 15★★★ | 12★★★ | E4 E3 D3 C3 → B3 F3 F5 B5 B3 | 29★† | 8 Salt, 8 Sulfur, 4 Threes | 17★★★ | 12 / 15 |
+| 077 | 16★★★ | 12★★★ | 14★★★ | D4 E4 F4 → E3 E2 F2 | 26★† | 1 Sulfur, 3 Twos, 2 Copper | 14★★★ | 26 / 16 |
+| 078 | 13★★★ | 15★★★ | 14★★★ | D4 → C5 D5 | 30★† | 7 Salt, 3 Threes | 17★★★ | 17 / 15 |
+| 079 | 15★★★ | 17★★★ | 17★★★ | B3 G3 G5 B5 B3 → C2 C3 C4 B4 | 28★† | 12 Salt, 7 Sulfur, 6 Fours | 24★ | 24 / 17 |
+| 080 | 16★★★ | 23★ | 19★★ | F5 E5 E4 → B2 C2 C3 D3 | 24★† | 9 Salt, 6 Sulfur, 6 Twos | 19★★ | 23 / 16 |
+| 081 | 11★★★ | 12★★★ | 12★★★ | B3 B4 → B3 B4 B5 C5 | 36★† | 5 Salt, 6 Sulfur, 3 Fours | 12★★★ | 12 / 11 |
+| 082 | 16★★★ | 17★★★ | 17★★★ | B3 E3 E5 B5 B3 → E1 G1 G3 E3 E1 | 32★† | 9 Salt, 5 Sulfur, 6 Threes, 4 Copper | 19★★★ | 17 / 16 |
+| 083 | 9★★★ | 9★★★ | 12★ | C7 → C3 C2 B2 | 14★† | 8 Salt, 5 Sulfur, 4 Fours | 9★★★ | 10 / 9 |
+| 084 | 18★★★ | 19★★★ | 18★★★ | C1 F1 F8 C8 C1 → D1 E2 D3 C2 D1 | 30★† | 12 Salt, 10 Sulfur, 6 Fours | 17★★★ | 19 / 18 |
+| 085 | 18★★★ | 18★★★ | 19★★★ | D2 D3 C3 B3 → D3 C3 C2 | 31★† | 12 Salt, 6 Sulfur, 7 Threes | 25★ | 18 / 18 |
+| 086 | 8★★★ | 10★★★ | 8★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 36★† | 7 Salt, 3 Sulfur, 2 Sixs, 3 Copper | 9★★★ | 36 / 8 |
+| 087 | 15★★★ | 12★★★ | 13★★★ | A2 D2 D3 A3 A2 → C3 B3 B2 C2 | 26★† | 10 Salt, 10 Sulfur, 4 Threes | 14★★★ | 12 / 15 |
+| 088 | 8★★★ | 10★ | 9★★ | D6 D5 → B5 C5 C6 B6 | 12★† | 2 Twos | 12★† | 9 / 10 |
+| 089 | 14★★★ | 14★★★ | 15★★★ | D2 E2 E3 E4 F4 → F4 | 29★† | 12 Salt, 8 Sulfur, 6 Fours | 21★★ | 14 / 14 |
+| 090 | 8★★★ | 16★★★ | 14★★★ | E2 E3 E4 → E2 E3 E4 | 24★† | 3 Fives | 16★★★ | 12 / 8 |
+| 091 | 15★★★ | 18★★ | 16★★★ | A4 B4 B3 C3 → E4 | 25★† | 3 Threes, 1 Copper | 15★★★ | 18 / 15 |
+| 092 | 21★★★ | 29★ | 27★ | C4 → B1 C1 C6 B6 B1 | 33★† | 10 Salt, 12 Sulfur, 8 Twos | 22★★★ | 20 / 21 |
+| 093 | 14★★★ | 15★★★ | 16★★★ | G4 G5 → B6 | 28★† | 4 Salt, 2 Sulfur, 3 Fours, 5 Copper | 14★★★ | 15 / 14 |
+| 094 | 17★★★ | 22★★★ | 17★★★ | F5 F6 → E6 | 33★† | 7 Salt, 10 Sulfur, 3 Sixs | 18★★★ | 22 / 17 |
+| 095 | 11★★★ | 18★★ | 14★★★ | B4 C4 D4 E4 → C3 C2 D2 | 24★† | 5 Salt, 6 Sulfur, 5 Threes | — | 24 / 11 |
+| 096 | 15★★★ | 16★★★ | 17★★★ | D1 D2 C2 B2 B1 → C1 D1 D2 C2 C1 | 30★† | 9 Salt, 10 Sulfur, 6 Fours, 3 Walls | 17★★★ | 15 / 15 |
+| 097 | 7★★★ | 11★† | 11★† | C1 C2 → D3 | 11★† | 7 Salt, 7 Sulfur, 2 Fives, 4 Copper | 10★ | 11 / 7 |
+| 098 | 15★★★ | 20★★★ | 16★★★ | A1 B1 B2 → B1 B2 C2 C3 | 30★† | 3 Fours | 22★★ | 20 / 15 |
+| 099 | 10★★★ | 14★★★ | 17★★★ | C2 → B4 B3 | 34★† | 2 Sulfur, 3 Sixs | 12★★★ | 14 / 10 |
+| 100 | 14★★★ | 17★★★ | 18★★★ | D4 → E4 | 27★† | 8 Salt, 3 Sulfur, 5 Fours, 2 Copper | 18★★★ | 17 / 17 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 079 | Fool | 15★★★ | 26★ | G4 on move 9 |
-| 084 | Popess | 27★ | 23★★ | C8 on move 4 |
-| 087 | Magician | 21★ | 17★★ | B1 on move 3 |
-| 089 | Fool | 28★ | 21★★ | D7 on move 10 |
-| 091 | Empress | 25★† or 14★★★ | 15★★★ | D4 on move 1 or D6 on move 13 |
-| 092 | Empress | 19★★★ | 19★★★ | C4 on move 1 |
-| 093 | Empress | 14★★★ | 17★★★ | D5 on move 2 |
-| 094 | Empress | 19★★★ | 13★★★ | F5 on move 18 |
-| 097 | Magician | 6★★★ | 10★ | A3 on move 2 |
-| 098 | Popess | 29★ | 19★★★ | F7 on move 16 |
-| 099 | Empress | 31★ | 10★★★ | C4 on move 3 |
-| 100 | Empress | 15★★★ | 25★ | A8 on move 8 |
+| 079 | Fool | 19★★ | 22★★ | F1 on move 2 |
+| 084 | Popess | 19★★★ | 16★★★ | C6 on move 3 |
+| 087 | Magician | 17★★★ | 12★★★ | D4 on move 3 |
+| 089 | Fool | 16★★★ | 20★★ | H1 on move 2 |
+| 091 | Empress | 21★ or 17★★ | 15★★★ | D4 on move 1 or B4 on move 6 |
+| 092 | Empress | 20★★★ | 25★★ | C4 on move 1 |
+| 093 | Empress | 15★★★ | 17★★★ | D5 on move 2 |
+| 094 | Empress | 20★★★ | 16★★★ | F5 on move 13 |
+| 097 | Magician | 11★† | 9★ | A3 on move 2 |
+| 098 | Popess | 22★★ | 19★★★ | F7 on move 16 |
+| 099 | Empress | 10★★★ | 11★★★ | C4 on move 3 |
+| 100 | Empress | 16★★★ | 18★★★ | D5 on move 5 |
 
 ## Earlier paid moves and replay evidence
 

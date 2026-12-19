@@ -20,9 +20,18 @@ Run `bin/test test/element_play_calibration_test.dart` to generate `build/elemen
 
 ### Blind campaign audit for 001–160
 
-With the [progressive player model](../product-requirements.md#experimental-calibration-review), all 160 levels are in range after revising five Salt deals. In 81,920 first attempts, average players cleared 99.85% of tutorials, 81.08% of Normal deals, 50.41% of Hard deals and 25.46% of Extra Hard deals.
+The [blind campaign audit](../../test/element_play_calibration_test.dart) ran two groups of 256 players through the revised campaign. Each group carried its practice forward. All 160 levels met their target ranges across 81,920 first attempts.
 
-### Five Salt deals in The Fool
+| Group | Wins | Attempts | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 13,276 | 13,312 | 99.73% |
+| Normal | 46,302 | 58,368 | 79.33% |
+| Hard | 2,838 | 5,632 | 50.39% |
+| Extra Hard | 1,147 | 4,608 | 24.89% |
+
+[Campaign replays](../../test/element_campaign_test.dart) verified a three-star reference clear, a different clear, recovery after a weaker stroke and a loss on every board. The [move-order tests](../../test/element_move_orders_test.dart) verified an alternative at every free reference turn and two scoring moves playable in either order. The goal-order column gives the lengths of opposing finishes from that check when two goals remain. Run it to regenerate `build/element-move-orders.md` with the full strokes.
+
+### Earlier study of five Salt deals in The Fool
 
 On the previous boards, 682 of 683 losses left Salt unfinished. In 678 of those 682 losses the player could still see a grain at the start of the last turn. While Salt was owed, the board started 91.7% of turns at or above its live Salt limit and 1.1% with no Salt. Reaching that limit leaves no room for another arrival until one is collected. Extra refill opportunities alone have limited effect while those grains harden. In particular, 019 had a fully crystallised grain on 70.6% of turns with Salt outstanding.
 

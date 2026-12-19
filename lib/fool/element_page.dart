@@ -285,28 +285,10 @@ void showElementHelp(
                     _ElementDemo(demo, artwork),
                   Text(s.elementBlastAbsorption),
                 ],
-                if (revealed.contains(HelpMechanic.elementShapeBlank)) ...[
-                  if (examples[HelpMechanic.elementShapeBlank]?.first
-                      case final demo?)
-                    _ElementDemo(demo, artwork),
-                  Text(s.elementRectangleAbsorption),
-                ],
               ],
-              if ((topic == HelpMechanic.elementBlank ||
-                      topic == HelpMechanic.elementSaltShapes) &&
-                  revealed.contains(HelpMechanic.elementSaltShapes))
-                Text(s.elementCornerAbsorption),
               if (topic == HelpMechanic.elementCascade &&
                   revealed.contains(HelpMechanic.elementMercury))
                 Text(s.elementReactionPreview),
-              if (topic == HelpMechanic.elementDiamond) ...[
-                if (revealed.contains(HelpMechanic.elementDiamondBlank)) ...[
-                  if (examples[HelpMechanic.elementDiamondBlank]?.first
-                      case final demo?)
-                    _ElementDemo(demo, artwork),
-                  Text(s.elementDiamondAbsorption),
-                ],
-              ],
               if ((topic == HelpMechanic.elementShapes ||
                       topic == HelpMechanic.elementDiamond) &&
                   revealed.contains(HelpMechanic.elementSalt))
@@ -1298,11 +1280,8 @@ class _ElementPageState extends State<ElementPage>
           : widget.puzzle.id == '001' && deal.moves == 2
           ? s.elementLargeRectangle
           : s.elementSquare,
-    ElementMove.diamond when widget.puzzle.id == '016' => switch (deal.moves) {
-      0 => s.elementSmallDiamondHint,
-      1 => s.elementLargeDiamondHint,
-      _ => s.elementDiamondCascadeHint,
-    },
+    ElementMove.diamond when widget.puzzle.id == '016' =>
+      s.elementSmallDiamondHint,
     ElementMove.diamond => s.elementDiamond,
     ElementMove.trace =>
       widget.puzzle.id == '001' ? s.elementTraceIntoSquare : s.elementTrace,
@@ -1910,6 +1889,8 @@ class _ElementPageState extends State<ElementPage>
                   ]
                 : [
                     ...guided.path,
+                    if (guided.kind == ElementMove.rectangle)
+                      ...guided.cells.where((i) => deal.board[i].numbered),
                     if (guided.kind == ElementMove.trace) ...guided.cells,
                     ...?guided.resolutions.firstOrNull?.absorbed.keys,
                     ...watchedSulfur,

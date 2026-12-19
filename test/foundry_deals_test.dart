@@ -111,16 +111,20 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('$shape hits Tin on its edge and inside, once per metal', () {
+    test('$shape leaves Tin and its aligned metals untouched', () {
       final d = board({edge: 't', 'C3': 't', 'C7': 'i', 'G3': 'r', 'G6': 't'});
       final at = d.size.parseCell;
       final route = stroke.split(' ').map(at).toList();
       final wave = d.inspect(route)!.resolutions.single;
-      expect(wave.targets, containsAll([edge, 'C3', 'C7', 'G3'].map(at)));
-      expect(wave.targets, isNot(contains(at('G6'))));
+      expect(
+        wave.targets.intersection(
+          {edge, 'C3', 'C7', 'G3', 'G6'}.map(at).toSet(),
+        ),
+        isEmpty,
+      );
       expect(d.play(route), isTrue);
-      expect(d.progress[ElementTile.tin], 2);
-      expect(d.progress[ElementTile.copperOre], 2);
+      expect(d.progress[ElementTile.tin], isNull);
+      expect(d.progress[ElementTile.copperOre], isNull);
     });
   }
 

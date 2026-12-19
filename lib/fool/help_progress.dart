@@ -30,12 +30,10 @@ enum HelpMechanic {
   elementWater,
   elementBlank,
   elementBlastBlank,
-  elementShapeBlank,
   elementTwo,
   elementThree,
   elementCascade,
   elementDiamond,
-  elementDiamondBlank,
   elementSalt,
   elementSaltShapes,
   elementFool,
@@ -101,13 +99,11 @@ enum HelpMechanic {
       if (level.maxRank > 0) ...{
         elementBlank,
         elementBlastBlank,
-        elementShapeBlank,
         elementTwo,
         elementThree,
         elementCascade,
       },
       if (puzzle.allowsDiamonds) elementDiamond,
-      if (puzzle.allowsDiamonds && level.maxRank > 0) elementDiamondBlank,
       if (level.opening.any((tile) => tile.grain) || level.saltEvery > 0) ...{
         elementSalt,
         elementSaltShapes,
@@ -176,11 +172,6 @@ enum HelpMechanic {
           ) ==
           true)
         elementBlastBlank,
-      if (stroke?.isShape == true &&
-          stroke!.resolutions.first.absorbed.isNotEmpty)
-        stroke.kind == ElementMove.diamond
-            ? elementDiamondBlank
-            : elementShapeBlank,
       if (showsRank(2)) elementTwo,
       if (showsRank(3)) elementThree,
       if (showsRank(4)) elementFour,

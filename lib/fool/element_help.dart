@@ -67,9 +67,6 @@ class _HelpMove {
           if (action.kind == ElementMove.tap &&
               action.resolutions.first.absorbed.isNotEmpty)
             HelpMechanic.elementBlastBlank,
-          if (action.kind == ElementMove.rectangle &&
-              action.resolutions.first.absorbed.isNotEmpty)
-            HelpMechanic.elementShapeBlank,
           if (action.kind == ElementMove.tap)
             switch (tile.rank) {
               2 => HelpMechanic.elementTwo,
@@ -91,9 +88,6 @@ class _HelpMove {
           }))
             HelpMechanic.elementRankGoals,
           if (action.kind == ElementMove.diamond) HelpMechanic.elementDiamond,
-          if (action.kind == ElementMove.diamond &&
-              action.resolutions.first.absorbed.isNotEmpty)
-            HelpMechanic.elementDiamondBlank,
           if (action.kind == ElementMove.trace &&
               tile.grain &&
               route.any((i) => deal.board[i].hits > 1))

@@ -49,7 +49,7 @@ void main() {
       final move = deal.inspect(path)!;
       expect(
         move.firstImpact,
-        'A1 B1 C1 E1 C2 B3 C3 D3 C4 A5 B5'.split(' ').map(at).toSet(),
+        'A1 B1 C1 E1 C3 A5 B5'.split(' ').map(at).toSet(),
       );
       expect(deal.gains(move), 1);
       expect(deal.play(path), isTrue);
@@ -65,12 +65,19 @@ void main() {
     },
   );
 
-  test('an enclosing shape bends Iron and breaks already bent Iron', () {
+  test('only Purification directly hits enclosed Iron', () {
     for (final outline in ['A1 E1 E5 A5 A1', 'C1 E3 C5 A3 C1']) {
       final deal = fixture(['CCCCC', 'CCCCC', 'CCIJC', 'CCCCC', 'CCCCC']);
       final at = deal.size.parseCell;
       final path = outline.split(' ').map(at).toList();
       final move = deal.inspect(path)!;
+      if (move.kind == ElementMove.rectangle) {
+        expect(move.firstImpact.intersection({at('C3'), at('D3')}), isEmpty);
+        expect(deal.play(path), isTrue);
+        expect(deal.board[at('C3')], ElementTile.iron);
+        expect(deal.board[at('D3')], ElementTile.warpedIron);
+        continue;
+      }
       expect(move.firstImpact, containsAll([at('C3'), at('D3')]));
       expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
       expect(move.resolutions.single.disappearing, contains(at('D3')));

@@ -201,7 +201,6 @@ void main() {
       5: [
         HelpMechanic.elementBlank,
         HelpMechanic.elementBlastBlank,
-        HelpMechanic.elementShapeBlank,
         HelpMechanic.elementTwo,
         HelpMechanic.elementThree,
         HelpMechanic.elementCascade,
@@ -211,7 +210,7 @@ void main() {
         HelpMechanic.elementSalt,
         HelpMechanic.elementSaltShapes,
       ],
-      16: [HelpMechanic.elementDiamond, HelpMechanic.elementDiamondBlank],
+      16: [HelpMechanic.elementDiamond],
       21: [HelpMechanic.elementFool],
       22: [HelpMechanic.arcanaReserve],
       23: [HelpMechanic.elementFour],
@@ -260,6 +259,29 @@ void main() {
       );
     }
   });
+  testWidgets('002 labels the hatched cell as a fixed obstacle', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: '002',
+      ),
+    );
+    await openPhase(tester, '002');
+    final s = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(s.elementWaterRule), findsOneWidget);
+    final obstacle = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          w.properties.label == s.labelWithDetail('C3', 'Obstacle'),
+    );
+    expect(obstacle, findsOneWidget);
+    expect(tester.widget<Semantics>(obstacle).properties.onTap, isNull);
+  });
   test('blank absorption appears as the lesson demonstrates it', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '005'));
     Set<HelpMechanic> currentTopics() =>
@@ -267,7 +289,6 @@ void main() {
 
     expect(currentTopics(), contains(HelpMechanic.elementBlank));
     expect(currentTopics(), isNot(contains(HelpMechanic.elementBlastBlank)));
-    expect(currentTopics(), isNot(contains(HelpMechanic.elementShapeBlank)));
     final taught = <HelpMechanic>{};
     for (var route = deal.lesson; route != null; route = deal.lesson) {
       taught.addAll(currentTopics());
@@ -345,9 +366,7 @@ void main() {
         findsWidgets,
         reason: title,
       );
-      if (title == s.elementBlank || title == s.helpSaltShapesTitle) {
-        expect(find.text(s.elementCornerAbsorption), findsOneWidget);
-      }
+
       if (page == 0) {
         await tester.drag(find.byType(PageView), const Offset(-350, 0));
       } else if (page < titles.length - 1) {

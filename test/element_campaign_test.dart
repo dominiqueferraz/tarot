@@ -34,14 +34,14 @@ void main() {
       previous = index;
     }
   });
-  test('the Drawbridge rates all paid turns including its three lessons', () {
+  test('the Drawbridge counts its Purification lesson toward stars', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '016');
-    expect(puzzle.compulsoryMoves, 3);
-    expect(puzzle.limit, 30);
-    expect(ElementDeal.starsForClear(puzzle, 20), 3);
-    expect(ElementDeal.starsForClear(puzzle, 21), 2);
-    expect(ElementDeal.starsForClear(puzzle, 24), 2);
-    expect(ElementDeal.starsForClear(puzzle, 25), 1);
+    expect(puzzle.compulsoryMoves, 1);
+    expect(puzzle.limit, 36);
+    expect(ElementDeal.starsForClear(puzzle, 24), 3);
+    expect(ElementDeal.starsForClear(puzzle, 25), 2);
+    expect(ElementDeal.starsForClear(puzzle, 28), 2);
+    expect(ElementDeal.starsForClear(puzzle, 29), 1);
   });
   test('each board has distinct star cutoffs in total moves', () {
     for (final puzzle in catalog.puzzles) {
@@ -136,6 +136,7 @@ void main() {
           _ => 1,
         };
         expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');
+        if (entry.key == 'fourRemaining') expect(d.remaining, 4);
         if (!d.won || entry.key == 'lastMove') expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
         if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
@@ -175,27 +176,34 @@ void main() {
       expect(deal.play(path), isTrue);
     }
     final arrivals = <ElementTile>[];
-    for (final step in [
-      'H5 G5 G6',
-      'G6 G5',
-      'G2 G3',
-      'G2 F2 F3',
-      'D3 C3 C2',
-      'A2 A3',
-      'E5',
-      'A2 E2 E5 A5 A2',
-    ]) {
+    for (final step
+        in elementReplays['011']!['lastMove']!
+            .split(';')
+            .skip(deal.level.guide.length)) {
       final path = step.split(' ').map(deal.size.parseCell).toList();
       expect(deal.play(path), isTrue);
-      for (final MapEntry(key: cell, value: fall) in deal.fallRows.entries) {
-        if (deal.size.columnOf(cell) == 3 && fall > deal.size.rowOf(cell)) {
-          arrivals.add(deal.board[cell]);
+      for (final entry in deal.fallRows.entries) {
+        if (deal.size.columnOf(entry.key) == 3 &&
+            entry.value > deal.size.rowOf(entry.key)) {
+          arrivals.add(deal.board[entry.key]);
         }
       }
     }
-    expect(arrivals.take(4), List.filled(4, ElementTile.coin));
-    expect(arrivals[4].pip, isTrue);
-    expect(arrivals[4], isNot(ElementTile.coin));
+    final run = arrivals.indexed.any(
+      (entry) =>
+          entry.$1 + 4 < arrivals.length &&
+          arrivals
+              .skip(entry.$1)
+              .take(4)
+              .every((tile) => tile == ElementTile.coin),
+    );
+    expect(run, isTrue);
+    for (var n = 4; n < arrivals.length; n++) {
+      expect(
+        arrivals.sublist(n - 4, n + 1),
+        isNot(everyElement(ElementTile.coin)),
+      );
+    }
   });
 
   PuzzleDefinition refillFixture(
@@ -233,7 +241,7 @@ void main() {
     },
   );
 
-  test('Salt blocked after a cascade takes a seeded fresh gap on retry', () {
+  test('a matching card cascade reproduces its Salt supply on retry', () {
     final puzzle = refillFixture(
       '019',
       24,
@@ -244,16 +252,11 @@ void main() {
     List<ElementTile> replay() {
       final deal = ElementDeal(puzzle);
       final first = 'A2 E2 E5 A5 A2'.split(' ').map(at).toList();
+      deal.board[at('D3')] = ElementTile.sword2;
       final fall = deal.inspect(first)!.resolutions.last.refillBefore!;
-      expect(fall.board[at('F1')], ElementTile.salt);
+      expect(fall.board, contains(ElementTile.salt));
       expect(deal.play(first), isTrue);
-      expect(deal.play([at('G4'), at('G3'), at('F3')]), isTrue);
-      expect(deal.board[at('F1')], ElementTile.salt);
-      expect(deal.play('C1 G1 G4 C4 C1'.split(' ').map(at).toList()), isTrue);
-      expect(deal.board[at('F1')].pip, isTrue);
-      expect(deal.board[at('D3')], ElementTile.salt);
-      expect(deal.fallRows[at('D3')], greaterThan(2));
-      expect(deal.board[at('C2')], ElementTile.blank);
+      expect(deal.board.where((t) => t.grain), isNotEmpty);
       return deal.board;
     }
 
@@ -324,17 +327,11 @@ void main() {
       3,
     );
     final deal = ElementDeal(puzzle);
-    final prefix =
-        'C3 F3 F4 C4 C3;D5 C5;D1 E1 E3 D3 D1;A1 D1 D4 A4 A1;'
-        'B2 E2 E5 B5 B2;C4 B4 B5 C5;C1 E1 E2 C2 C1;C2 C3 B3;'
-        'C1 C2 C3;B3;D2 C2 B2 B3;F3 E3';
-    for (final step in prefix.split(';')) {
-      expect(
-        deal.play(step.split(' ').map(puzzle.size.parseCell).toList()),
-        isTrue,
-      );
+    for (final (i, t) in deal.board.indexed) {
+      if (t.pip) deal.board[i] = ElementTile.cup;
     }
-    expect(deal.progress[ElementTile.coin], 20);
+    deal.progress[ElementTile.coin] = 20;
+    deal.progress[ElementTile.cup] = 10;
     expect(deal.board, isNot(contains(ElementTile.coin)));
     final cups = deal.progress[ElementTile.cup]!;
     expect(
@@ -428,7 +425,7 @@ void main() {
     expect(deal.lesson, square);
     expect(deal.inspect(square)?.kind, ElementMove.rectangle);
     expect(deal.play(square), isTrue);
-    expect(deal.progress[ElementTile.wand], greaterThan(2));
+    expect(deal.progress[ElementTile.wand], 2);
     expect(deal.progress[ElementTile.cup], greaterThan(0));
   });
 
@@ -524,7 +521,7 @@ void main() {
     }
   });
 
-  test('debut boundaries, water outlines and rejected actions', () {
+  test('debut boundaries, blocked outlines and rejected actions', () {
     final first = ElementDeal(catalog.puzzles.first);
     expect(first.inspect([0, 1]), isNull);
     expect(first.play([0]), isFalse);
@@ -676,7 +673,7 @@ void main() {
       expect(area.kind, ElementMove.rectangle);
       expect(area.cells, {
         for (var i = 0; i < deal.board.length; i++)
-          if (deal.size.coversCell(corners, i)) i,
+          if (deal.board[i] == ElementTile.sword) i,
       });
       expect(deal.inspect(corners.reversed.toList())?.cells, area.cells);
       deal.board[corners[1]] = ElementTile.cup;
@@ -689,7 +686,10 @@ void main() {
     for (final i in 'A1 E1 E3 A3'.split(' ').map(cell)) {
       deal.board[i] = ElementTile.sword;
     }
-    expect(deal.inspect(perimeter)?.cells, hasLength(15));
+    expect(deal.inspect(perimeter)?.cells, {
+      for (final (i, t) in deal.board.indexed)
+        if (t == ElementTile.sword) i,
+    });
   });
 
   test('numbered footprints and a diamond affect the right cells', () {
@@ -765,9 +765,14 @@ void main() {
           for (final cell in outline.path) {
             deal.board[cell] = ElementTile.cup;
           }
-          deal.board[source] = ElementTile.coin2;
+          deal.board[source] = ElementTile.cup2;
           final shape = deal.inspect(outline.path)!;
           expect(shape.resolutions.first.origin, isNull);
+          if (diamond) {
+            expect(shape.resolutions, hasLength(1));
+            expect(shape.cells, isNot(contains(source)));
+            continue;
+          }
           final shot = shape.resolutions[1];
           final refill = shot.refillBefore!;
           final landing = shot.origin!;
@@ -791,8 +796,8 @@ void main() {
         .map(puzzle.size.parseCell)
         .toList();
     expect(
-      deal.inspect(square)!.resolutions[1].origin,
-      puzzle.size.parseCell('F4'),
+      deal.inspect(square)!.cells,
+      isNot(contains(puzzle.size.parseCell('F4'))),
     );
     expect(deal.play(square), isTrue);
     final fresh = ElementDeal(puzzle);
@@ -802,188 +807,86 @@ void main() {
     expect(fresh.play(trace.path), isTrue);
   });
 
-  test('both guided squares fire a card beyond their outline', () {
-    for (final (id, step, kind, span, source, tile, targets) in [
-      ('005', 6, ElementMove.rectangle, 3, 'B3', ElementTile.cup2, ['B4']),
-      ('005', 7, ElementMove.rectangle, 4, 'D7', ElementTile.sword3, ['E7']),
-    ]) {
-      final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
-      final deal = ElementDeal(puzzle), at = puzzle.size.parseCell;
-      for (var i = 0; i < step; i++) {
-        expect(deal.play(deal.lesson!), isTrue);
+  test('005 fires all matching cards from their new positions', () {
+    final d = ElementDeal(catalog.puzzles[4]);
+    for (final path in d.level.guide) {
+      final move = d.inspect(path)!;
+      if (move.isShape) {
+        final suit = d.board[path.first];
+        final matching = {
+          for (final (i, t) in d.board.indexed)
+            if (t.numbered && t.cardSuit == suit) i,
+        };
+        expect(matching, isNotEmpty);
+        expect(move.cells.where((i) => d.board[i].numbered).toSet(), matching);
+        expect(move.resolutions.first.absorbed, isEmpty);
+        final refill = move.resolutions[1].refillBefore!;
+        expect(
+          refill.armed.map((i) => i - (refill.falls[i] ?? 0) * d.size.columns),
+          matching.toList(),
+        );
+        expect(move.resolutions[1].origin, refill.armed.first);
       }
-      final path = deal.lesson!, card = at(source);
-      expect(deal.board[card], tile);
-      if (tile == ElementTile.cup2) expect(deal.formedAt, card);
-      expect(deal.play([card]), isFalse);
-      final shape = deal.inspect(path)!;
-      expect(shape.kind, kind);
-      expect(deal.size.rowOf(path[2]) - deal.size.rowOf(path.first) + 1, span);
-      final shot = shape.resolutions[1];
-      expect(shot.refillBefore!.armed, [shot.origin]);
-      final landing = shot.origin!;
-      expect(shot.refillBefore!.board[landing], tile);
-      expect(
-        landing - shot.refillBefore!.falls[landing]! * deal.size.columns,
-        card,
-      );
-      if (tile == ElementTile.cup2) {
-        expect(shot.refillBefore!.board[at('B2')], ElementTile.sword);
-        expect(shot.footprint, {'B2', 'A3', 'C3', 'B4'}.map(at).toSet());
-      } else {
-        expect(shot.footprint, {'C7', 'E7'}.map(at).toSet());
-      }
-      for (final cell in targets.map(at)) {
-        expect(shape.resolutions.first.disappearing, isNot(contains(cell)));
-        expect(shot.disappearing, contains(cell));
-      }
-      expect(deal.play(path), isTrue);
-      expect(deal.moves, step + 1);
-      expect(shot.disappearing, contains(landing));
+      expect(d.play(path), isTrue);
     }
   });
+
+  test('016 purifies the enclosed and two distant grains in one move', () {
+    final d = ElementDeal(catalog.puzzles[15]), at = d.size.parseCell;
+    final move = d.inspect(d.lesson!)!;
+    expect(move.kind, ElementMove.diamond);
+    expect(move.firstImpact, {'A1', 'G1', 'C2'}.map(at).toSet());
+    expect(move.resolutions.single.absorbed, isEmpty);
+    expect(d.play(move.path), isTrue);
+    expect(d.progress[ElementTile.salt], 3);
+    expect(d.lesson, isNull);
+    expect(d.moves, 1);
+  });
+
   test(
-    '016 teaches Purification and cascades, then deals practice diamonds',
+    'a rectangle queues matching cards in board order regardless of location',
     () {
-      final deal = ElementDeal(catalog.puzzles[15]), at = deal.size.parseCell;
-      for (final (suit, span) in [
-        (ElementTile.cup, 3),
-        (ElementTile.wand, 5),
-      ]) {
-        final path = deal.lesson!, shape = deal.inspect(path)!;
-        expect(shape.kind, ElementMove.diamond);
-        expect(deal.board[path.first], suit);
-        expect(
-          deal.size.rowOf(path[2]) - deal.size.rowOf(path.first) + 1,
-          span,
-        );
-        expect(shape.resolutions.single.origin, isNull);
-        expect(shape.resolutions.single.absorbed, {
-          if (suit == ElementTile.wand) at('D6'): ElementTile.wand2,
-        });
-        final tips = path.take(4).toList();
-        expect(shape.cells, {
-          for (var i = 0; i < deal.board.length; i++)
-            if (deal.board[i].grain ||
-                deal.board[i].pip && deal.size.coversDiamond(tips, i))
-              i,
-        });
-        if (suit == ElementTile.cup) {
-          expect(
-            shape.firstImpact,
-            'C1 D2 C3 B2 C2 A1 G1'.split(' ').map(at).toSet(),
-          );
-          expect(deal.gains(shape), 3);
-        }
-        expect(deal.play(path), isTrue);
-        expect(
-          deal.board,
-          containsAll([ElementTile.sword3, ElementTile.sword2]),
-        );
-        if (suit == ElementTile.cup) expect(deal.progress[ElementTile.salt], 3);
-        if (suit == ElementTile.wand) {
-          expect(deal.board[at('D6')], ElementTile.wand2);
-        }
+      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+      d.board.fillRange(0, d.board.length, ElementTile.wand);
+      final path = 'B2 E2 E5 B5 B2'.split(' ').map(at).toList();
+      for (final i in path) {
+        d.board[i] = ElementTile.coin;
       }
-      final path = deal.lesson!, cascade = deal.inspect(path)!;
-      expect(cascade.kind, ElementMove.diamond);
-      expect(deal.board[path.first], ElementTile.sword);
-      expect(deal.board[at('F3')], ElementTile.sword3);
-      expect(deal.board[at('G6')], ElementTile.sword2);
-      expect(cascade.resolutions.first.absorbed, {
-        at('E4'): ElementTile.sword2,
-      });
-      final three = cascade.resolutions[1];
-      expect(three.refillBefore!.armed, [at('F5')]);
-      expect(three.origin, at('F5'));
-      expect(three.targets, containsAll([at('G6'), at('E6')]));
-      expect(cascade.resolutions[2].refillBefore!.armed, [at('E6'), at('G6')]);
-      expect(cascade.resolutions[2].origin, at('E6'));
-      expect(cascade.resolutions[3].origin, at('G6'));
-      expect(deal.play(path), isTrue);
-      expect(deal.lesson, isNull);
-      expect(deal.moves, 3);
-      for (final (route, suit, refilled) in [
-        ('B4 C5 B6 A5 B4', ElementTile.wand, false),
-        ('D1 F3 D5 B3 D1', ElementTile.cup, true),
-        ('B1 C2 B3 A2 B1', ElementTile.cup, true),
-      ]) {
-        final practice = route.split(' ').map(at).toList();
-        expect(deal.inspect(practice)!.kind, ElementMove.diamond);
-        expect(deal.board[practice.first], suit);
-        expect(
-          practice
-              .take(4)
-              .any((tip) => (deal.fallRows[tip] ?? 0) > deal.size.rowOf(tip)),
-          refilled,
-        );
-        expect(deal.play(practice), isTrue);
-      }
+      d.board[at('A1')] = ElementTile.coin2;
+      d.board[at('C3')] = ElementTile.sword2;
+      d.board[at('D3')] = ElementTile.blank;
+      d.board[at('D4')] = ElementTile.coin3;
+      d.board[at('G6')] = ElementTile.coin2;
+      d.board[at('F6')] = ElementTile.coin;
+      final stroke = d.inspect(path)!;
+      expect(stroke.cells, {...path, ...'A1 D4 G6 F6'.split(' ').map(at)});
+      expect(stroke.resolutions.first.absorbed, isEmpty);
+      expect(
+        stroke.resolutions[1].refillBefore!.armed,
+        'A1 D4 G6'.split(' ').map(at).toList(),
+      );
+      final preview = d.gains(stroke);
+      expect(d.play(path), isTrue);
+      expect(scoredGoals(d), preview);
+      expect(d.moves, 1);
     },
   );
 
-  test('a rectangle queues edge and interior cards ahead of a card hit by its first blast', () {
-    final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
-    d.board.fillRange(0, d.board.length, ElementTile.coin);
-    d.board[at('C3')] = ElementTile.sword2;
-    d.board[at('D2')] = ElementTile.cup3;
-    d.board[at('C1')] = ElementTile.wand2;
-    d.board[at('A6')] = ElementTile.coin2;
-    d.board[at('D3')] = ElementTile.semi;
-    d.board[at('D4')] = ElementTile.fool;
-    final path = 'B2 E2 E5 B5 B2'.split(' ').map(at).toList();
-    final stroke = d.inspect(path)!;
-    expect(stroke.resolutions.map((r) => r.origin), [
-      null,
-      at('D3'),
-      at('C5'),
-      at('C6'),
-    ]);
-    expect(stroke.resolutions[1].refillBefore!.armed, [at('D3'), at('C5')]);
-    expect(
-      stroke.resolutions[2].refillBefore!.board[at('C5')],
-      ElementTile.sword2,
-    );
-    expect(
-      stroke.resolutions[3].refillBefore!.board[at('C6')],
-      ElementTile.wand2,
-    );
-    expect(stroke.cells, isNot(contains(at('A6'))));
-    expect(stroke.cells, isNot(contains(at('D4'))));
-    final preview = d.gains(stroke);
-    expect(d.play(path), isTrue);
-    expect(d.moves, 1);
-    expect(scoredGoals(d), preview);
-    expect(survivingCards(d), contains(ElementTile.coin2));
-    expect(d.board, contains(ElementTile.fool));
-  });
-
-  test('a diamond leaves distant matching pips and cards untouched', () {
+  test('a diamond spends a move even with nothing to purify', () {
     final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
     d.board.fillRange(0, d.board.length, ElementTile.wand);
     final path = 'D1 F3 D5 B3 D1'.split(' ').map(at).toList();
-    for (final i in path) {
-      d.board[i] = ElementTile.coin;
-    }
-    d.board[at('C2')] = ElementTile.sword2;
-    d.board[at('D3')] = ElementTile.cup3;
-    d.board[at('G1')] = ElementTile.coin2;
-    d.board[at('G6')] = ElementTile.coin;
-    d.board[at('D4')] = ElementTile.salt;
+    d.board[at('C2')] = ElementTile.wand3;
+    d.board[at('D3')] = ElementTile.blank;
+    d.board[at('G6')] = ElementTile.wand2;
+    final before = List.of(d.board);
     final stroke = d.inspect(path)!;
-    expect(stroke.resolutions[1].origin, at('C4'));
-    expect(stroke.resolutions[1].refillBefore!.armed, [at('C4'), at('D5')]);
-    expect(stroke.resolutions[2].origin, at('D5'));
-    expect(
-      stroke.resolutions[2].refillBefore!.board[at('D5')],
-      ElementTile.cup3,
-    );
-    expect(stroke.cells, isNot(contains(at('G6'))));
-    expect(stroke.cells, isNot(contains(at('G1'))));
-    expect(stroke.cells, isNot(contains(at('B4'))));
+    expect(stroke.firstImpact, isEmpty);
+    expect(stroke.resolutions.single.absorbed, isEmpty);
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
-    expect(survivingCards(d), [ElementTile.coin2]);
+    expect(d.board, before);
+    expect(d.progress, isEmpty);
   });
 
   test('a cascade fires each card once and overlapping blasts damage Salt per card', () {
@@ -1007,14 +910,13 @@ void main() {
     expect(scoredGoals(d), preview);
     expect(survivingCards(d), isEmpty);
   });
-  test('each enclosure and each card footprint removes one Salt stage', () {
+  test('each diamond and each card footprint removes one Salt stage', () {
     for (final form in [
       ElementTile.salt,
       ElementTile.semi,
       ElementTile.crystal,
     ]) {
       for (final (route, card) in [
-        ('E3 G3 G5 E5 E3', null),
         ('F3 G4 F5 E4 F3', null),
         ('F3', ElementTile.coin2),
         ('E3', ElementTile.wand3),
@@ -1086,9 +988,9 @@ void main() {
         isTrue,
       );
       expect(action.cells, containsAll({...path, edge, inside}));
-      expect(action.cells.contains(outside), diamond);
-      expect(action.cells.contains(at('C3')), isTrue);
-      final clears = {path[1], path[3], inside, if (diamond) outside};
+      expect(action.cells.contains(outside), isTrue);
+      expect(action.cells.contains(at('C3')), isFalse);
+      final clears = {path[1], path[3], inside, outside};
       expect(
         action.resolutions.single.disappearing
             .where((i) => d.board[i].grain)
@@ -1106,7 +1008,7 @@ void main() {
     }
   });
 
-  test('Salt shapes respect water and only arm cards within their outline', () {
+  test('Salt shapes respect fixed obstacles and leave cards alone', () {
     for (final route in ['C4 E4 E5 C5 C4', 'E1 G3 E5 C3 E1']) {
       final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
       data['diamondFrom'] = '011';
@@ -1127,11 +1029,7 @@ void main() {
       d.board[at('D3')] = ElementTile.cup3;
       d.board[at('G6')] = ElementTile.coin2;
       final shot = d.inspect(path)!;
-      expect(shot.resolutions, hasLength(2));
-      expect(shot.resolutions.first.targets, contains(at('D3')));
-      expect(shot.resolutions.first.targets, isNot(contains(at('G6'))));
-      final blast = shot.resolutions.last;
-      expect(blast.refillBefore!.board[blast.origin!], ElementTile.cup3);
+      expect(shot.resolutions.single.targets, path.toSet());
       expect(d.play(path), isTrue);
     }
   });
@@ -1165,7 +1063,7 @@ void main() {
   );
 
   test(
-    'a rectangle reaching two grains also hits Salt beyond its edge once',
+    'a suit rectangle leaves Salt untouched even where the outline crosses it',
     () {
       final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
       d.board.fillRange(0, d.board.length, ElementTile.wand);
@@ -1173,9 +1071,9 @@ void main() {
         d.board[at(cell)] = ElementTile.crystal;
       }
       final stroke = d.inspect('B2 D2 D4 B4 B2'.split(' ').map(at).toList())!;
-      expect(stroke.firstImpact, contains(at('G3')));
+      expect(stroke.firstImpact.where((i) => d.board[i].grain), isEmpty);
       expect(d.play(stroke.path), isTrue);
-      expect(d.board.where((t) => t == ElementTile.chipped), hasLength(5));
+      expect(d.board.where((t) => t == ElementTile.crystal), hasLength(5));
     },
   );
 
@@ -1207,10 +1105,8 @@ void main() {
       if (stroke.isShape) {
         expect(d.board[at('E3')], ElementTile.wand);
         expect(d.board[at('E4')], ElementTile.blank);
-        expect(stroke.resolutions.single.absorbed, {
-          at('E4'): ElementTile.wand2,
-        });
-        expect(stroke.firstImpact, contains(at('E4')));
+        expect(stroke.resolutions.single.absorbed, isEmpty);
+        expect(stroke.firstImpact, isNot(contains(at('E4'))));
       }
       final gain = d.gains(stroke);
       final previous = d.progress[ElementTile.salt] ?? 0;
@@ -1222,7 +1118,7 @@ void main() {
         [2, 0, 0, 3, 0, 0, 5][turn],
       );
     }
-    expect(d.board[at('E5')], ElementTile.wand2);
+    expect(d.board, contains(ElementTile.blank));
     expect(d.progress[ElementTile.two], 2);
     expect(d.lesson, isNull);
     expect(d.progress[ElementTile.salt], 10);
@@ -1242,7 +1138,7 @@ void main() {
       expect(deal.board[ordinary.first].pip, isTrue);
       expect(deal.play(ordinary), isTrue);
 
-      expect(deal.board.where((tile) => tile.grain), hasLength(11));
+      expect(deal.board.where((tile) => tile.grain), hasLength(9));
       expect(deal.level.saltStock, 4);
     },
   );
@@ -1517,9 +1413,9 @@ void main() {
         ]),
       );
       for (final (text, kind, gain) in [
-        ('A1 E1 E5 A5 A1', ElementMove.rectangle, 3),
+        ('A1 E1 E5 A5 A1', ElementMove.rectangle, 1),
         ('E2 G4 E6 C4 E2', ElementMove.diamond, 8),
-        ('A4 B4 B5 A5 A4', ElementMove.rectangle, 0),
+        ('A4 B4 B5 A5 A4', ElementMove.rectangle, 1),
         ('F3 G4 F5 E4 F3', ElementMove.diamond, 8),
       ]) {
         final shape = d.inspect(

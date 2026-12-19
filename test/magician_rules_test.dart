@@ -50,7 +50,7 @@ void main() {
   });
 
   test('a falling burnout preserves the earlier hit', () {
-    final deal = _deal(['CCCu', 'W2WW', 'WWWW', 'WWWW']);
+    final deal = _deal(['CCCu', 'WWWW', 'WWWW', 'WWWW'], cards: {'B2': 2});
     final at = deal.size.parseCell;
     deal.board[at('D1')] = ElementTile.burning;
     final path = ['A2', 'D2', 'D4', 'A4', 'A2'].map(at).toList();
@@ -84,12 +84,12 @@ void main() {
   });
 
   test(
-    'enclosed cards advance their rank once per firing after every fall',
+    'matching cards advance their rank once per firing after every fall',
     () {
       final d = _deal(
-        ['W2W', 'O3O', 'WWW'],
+        ['WWW', 'OWO', 'WWW'],
         goals: {'2': 2, '3': 1},
-        cards: {'B3': 2},
+        cards: {'B1': 2, 'B2': 3, 'B3': 2},
       );
       final path = [
         'A1',

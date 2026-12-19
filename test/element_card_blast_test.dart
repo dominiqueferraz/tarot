@@ -103,7 +103,7 @@ void main() {
     group(card.name, () {
       final footprint = atC4[card.rank]!.map(at).toSet();
       for (final trigger in _Trigger.values) {
-        test('${trigger.name} fires the full footprint from C4', () {
+        test('${trigger.name} respects suit and firing rules at C4', () {
           final deal = ElementDeal(puzzle);
           final source = at(trigger == _Trigger.tap ? 'C4' : 'C3');
           deal.board[source] = card;
@@ -126,7 +126,31 @@ void main() {
             }
           }
 
+          if (trigger == _Trigger.square && card.cardSuit != null) {
+            final mark = card.cardSuit!;
+            for (final (i, tile) in deal.board.indexed) {
+              if (tile.pip) {
+                deal.board[i] = mark == ElementTile.wand
+                    ? ElementTile.cup
+                    : ElementTile.wand;
+              }
+            }
+            for (final cell in [...path, at('C4')]) {
+              deal.board[cell] = mark;
+            }
+            deal.board[at('B1')] = ElementTile.wand;
+            deal.board[at('B3')] = ElementTile.blank;
+          }
           final stroke = deal.inspect(path)!;
+          if (trigger == _Trigger.diamond ||
+              trigger == _Trigger.square && card.cardSuit == null) {
+            expect(stroke.resolutions.single.origin, isNull);
+            expect(stroke.cells, isNot(contains(source)));
+            expect(deal.play(path), isTrue);
+            expect(deal.moves, 1);
+            expect(deal.board, contains(card));
+            return;
+          }
           expect(
             stroke.resolutions,
             hasLength(trigger == _Trigger.tap ? 1 : 2),
@@ -164,7 +188,7 @@ void main() {
           final earlierWands = refill?.progress[ElementTile.wand] ?? 0;
           expect(deal.play(path), isTrue);
           expect(deal.moves, 1);
-          expect(deal.progress[ElementTile.wand], earlierWands + wands);
+          expect(deal.progress[ElementTile.wand] ?? 0, earlierWands + wands);
         });
       }
 
@@ -218,7 +242,7 @@ void main() {
   ]) {
     for (final suit in [ElementTile.cup, ElementTile.salt]) {
       test(
-        '$name with ${suit.name} corners resolves ordinary and cracked blanks',
+        '$name with ${suit.name} corners leaves ordinary and cracked blanks alone',
         () {
           final d = ElementDeal(puzzle);
           final corners = path.split(' ').map(at).toList();
@@ -234,104 +258,21 @@ void main() {
           d.board[at('D2')] = ElementTile.coin;
           final action = d.inspect(corners)!;
           final wave = action.resolutions.single;
-          expect(wave.absorbed, {
-            inside: suit.pip ? ElementTile.cup2 : ElementTile.coin2,
-            at(edge): suit.pip ? ElementTile.cup2 : ElementTile.sword2,
-          });
+          expect(wave.absorbed, isEmpty);
           expect(
-            wave.disappearing.intersection({
-              inside,
-              at(edge),
-              outside,
-              cracked,
-            }),
+            wave.targets.intersection({inside, at(edge), outside, cracked}),
             isEmpty,
           );
           expect(d.play(corners), isTrue);
-          expect(d.progress[ElementTile.two], isNull);
           expect(
-            d.board.where((tile) => tile == ElementTile.cracked),
-            hasLength(1),
+            d.board.where((tile) => tile == ElementTile.blank).length,
+            greaterThanOrEqualTo(3),
           );
-          expect(
-            d.board.indexed
-                .where(
-                  (entry) =>
-                      entry.$2.numbered &&
-                      (d.fallRows[entry.$1] ?? 0) <= d.size.rowOf(entry.$1),
-                )
-                .map((entry) => entry.$2),
-            unorderedEquals(wave.absorbed.values),
-          );
-          expect(d.board[outside], ElementTile.blank);
+          expect(d.board, contains(ElementTile.cracked));
         },
       );
     }
   }
-
-  test('element fills scan each square ring clockwise from north', () {
-    final d = ElementDeal(puzzle);
-    final path = 'B2 F2 F4 B4 B2'.split(' ').map(at).toList();
-    final center = at('D3');
-    for (var i = 0; i < d.board.length; i++) {
-      if (d.board[i].pip) d.board[i] = ElementTile.sulfur;
-    }
-    d.board[center] = ElementTile.blank;
-    d.board[at('C3')] = ElementTile.press;
-    d.board[at('D2')] = ElementTile.frozenCoin;
-    d.board[at('E2')] = ElementTile.sword3;
-    d.board[at('E3')] = ElementTile.wild;
-    Map<int, ElementTile> fills() =>
-        d.inspect(path)!.resolutions.first.absorbed;
-    expect(fills(), isEmpty);
-    d.board[at('C1')] = ElementTile.wand;
-    expect(fills(), {center: ElementTile.wand2});
-    d.board[at('F3')] = ElementTile.cup;
-    expect(fills(), {center: ElementTile.cup2});
-    d.board[at('D1')] = ElementTile.coin;
-    expect(fills(), {center: ElementTile.coin2});
-    d.board[at('C2')] = ElementTile.sword;
-    expect(fills(), {center: ElementTile.sword2});
-    d.board[at('E4')] = ElementTile.wand;
-    expect(fills(), {center: ElementTile.wand2});
-  });
-
-  test('a top-edge blank skips off-board cells and never wraps rows', () {
-    final d = ElementDeal(puzzle);
-    final path = 'A1 D1 D3 A3 A1'.split(' ').map(at).toList();
-    for (final cell in path) {
-      d.board[cell] = ElementTile.mercury;
-    }
-    d.board[at('B1')] = ElementTile.blank;
-    d.board[at('C1')] = ElementTile.sword;
-    d.board[at('A2')] = ElementTile.blank;
-    d.board[at('H1')] = ElementTile.coin;
-    d.board[at('B2')] = ElementTile.mercury;
-    d.board[at('B3')] = ElementTile.mercury;
-    expect(d.inspect(path)!.resolutions.single.absorbed, {
-      at('B1'): ElementTile.sword2,
-      at('A2'): ElementTile.sword2,
-    });
-  });
-
-  test('a Two made by an element square fires only after a later hit', () {
-    final d = ElementDeal(puzzle);
-    final path = 'B2 D2 D4 B4 B2'.split(' ').map(at).toList();
-    for (final cell in path) {
-      d.board[cell] = ElementTile.copperOre;
-    }
-    d.board[at('C2')] = ElementTile.cup2;
-    d.board[at('C3')] = ElementTile.blank;
-    final waves = d.inspect(path)!.resolutions;
-    expect(waves.first.absorbed, {at('C3'): ElementTile.wand2});
-    expect(waves[1].refillBefore!.armed, [at('C3')]);
-    expect(waves[1].refillBefore!.board[at('C4')], ElementTile.wand2);
-    expect(waves[1].refillBefore!.progress[ElementTile.two], isNull);
-    expect(waves[1].targets, contains(at('C4')));
-    expect(waves.last.origin, at('C4'));
-    expect(d.play(path), isTrue);
-    expect(d.progress[ElementTile.two], 2);
-  });
 
   test(
     'a blank falls as a Two, then another blast sets it off in the same move',
@@ -369,7 +310,12 @@ void main() {
   test('completing a rank does not return it to the cascade supply', () {
     final deal = ElementDeal(puzzle);
     deal.progress[ElementTile.three] = deal.level.goals[ElementTile.three]!;
-    deal.board[at('D2')] = ElementTile.sword4;
+    deal.board[at('D2')] = ElementTile.wand4;
+    for (final (i, tile) in deal.board.indexed) {
+      if (tile.pip && (i % 8 > 3 || i ~/ 8 > 4)) {
+        deal.board[i] = ElementTile.cup;
+      }
+    }
     final path = ['A1', 'D1', 'D5', 'A5', 'A1'].map(at).toList();
     final waves = deal.inspect(path)!.resolutions;
     expect(waves, hasLength(2));
@@ -378,7 +324,12 @@ void main() {
 
   test('a non-target Three joins the chain and fires after its own fall', () {
     final deal = ElementDeal(fixture(rankGoals: false));
-    deal.board[at('D2')] = ElementTile.sword4;
+    deal.board[at('D2')] = ElementTile.wand4;
+    for (final (i, tile) in deal.board.indexed) {
+      if (tile.pip && (i % 8 > 3 || i ~/ 8 > 4)) {
+        deal.board[i] = ElementTile.cup;
+      }
+    }
     final path = ['A1', 'D1', 'D5', 'A5', 'A1'].map(at).toList();
     final waves = deal.inspect(path)!.resolutions;
     expect(waves, hasLength(3));

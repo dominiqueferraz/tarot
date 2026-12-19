@@ -20,12 +20,12 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | Level | First appearance |
 |---|---|
 | 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Both traces and shapes count toward the two suit quotas. |
-| 002 | Fixed water gaps. Keep the two-suit objective. |
-| 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a larger Swords square to fire a Three. Suited shapes can now fill ordinary blanks. |
-| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to [fill a blank](mechanics.md#playable-fool-prologue). |
-| 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. A larger Wands diamond fills a blank and a Swords diamond starts a cascade. |
+| 002 | Fixed hatched obstacles. Keep the two-suit objective. |
+| 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
+| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
+| 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
 | 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
-| 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Salt rectangle around a Three to charge the gauge. |
+| 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Wands rectangle to charge the gauge. |
 | 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
 
 Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
@@ -40,7 +40,7 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 
-The [26 playable deals](levels/01-the-magician.md#element-campaign) include a practice stretch at 042–045. They bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
+The [26 playable deals](levels/01-the-magician.md#element-campaign) include a practice stretch at 042–045. They bring back suit traces, fixed obstacles, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.
 
 In winter the woman Magician leads the journey through a city of workshops, civic buildings and print shops to the municipal archive. The preview and board share a painting for each group of five levels. The finale at 050 has its own painting.
 

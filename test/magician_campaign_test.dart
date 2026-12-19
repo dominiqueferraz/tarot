@@ -57,7 +57,7 @@ void main() {
     expect(wild.options().any((s) => s.path.last == stamp), isFalse);
   });
 
-  test('shapes and blasts fill only matching stamps', () {
+  test('shapes leave stamps blank and only matching blasts fill them', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '041');
     final at = puzzle.size.parseCell;
     final stamp = at('B2');
@@ -70,7 +70,7 @@ void main() {
       final expected = suit == ElementTile.wand ? ElementTile.wand2 : null;
       expect(
         deal.inspect(rectangle)!.resolutions.first.absorbed[stamp],
-        expected,
+        isNull,
       );
       deal.board[at('A3')] = suit.filledCard(3);
       expect(
@@ -151,11 +151,23 @@ void main() {
               entry.key == '041' ? 3 : 4,
             );
           }
-          if (const {'026', '028', '030', '033'}.contains(entry.key)) {
-            expect(
-              stroke.resolutions.any((stage) => stage.origin != null),
-              isTrue,
-            );
+          if (stroke.isShape) {
+            expect(stroke.cascades, isFalse);
+            if (stroke.kind == ElementMove.diamond) {
+              expect(
+                stroke.cells.every(
+                  (i) =>
+                      deal.board[i].grain || deal.board[i] == ElementTile.stone,
+                ),
+                isTrue,
+              );
+            } else {
+              final mark = deal.board[stroke.path.first];
+              expect(
+                stroke.cells.every((i) => mark.tracesWith(deal.board[i])),
+                isTrue,
+              );
+            }
           }
           if (entry.key == '037') expect(stroke.sparkLines.length, 3);
         });

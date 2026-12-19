@@ -111,7 +111,7 @@ void main() {
     tester,
   ) async {
     final deal = await open(tester, '038');
-    final route = 'E4 G6 E8 C6 E4'.split(' ').map(deal.size.parseCell).toList();
+    final route = [deal.size.parseCell('F5')];
     final action = deal.inspect(route)!;
     final chain = [
       for (final wave in action.resolutions)

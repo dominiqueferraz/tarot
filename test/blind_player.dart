@@ -39,17 +39,14 @@ String gesture(View view, List<int> path) {
   return first.traceableElement ? first.base.name : 'trace';
 }
 
-Set<int> diamondHits(View view, Tile tip, Iterable<int> area) => {
+Set<int> diamondHits(View view) => {
   for (final (i, t) in view.board.indexed)
-    if (tip.tracesWith(t) ||
-        t.grain ||
+    if (t.grain ||
         t.isIron ||
         t.frozen ||
         t == Tile.stone ||
         view.anchored.contains(i) && t.pip)
       i,
-  for (final i in area)
-    if (!view.board[i].pip) i,
 };
 
 enum Persona { beginner, casual, average, experienced, expert }
@@ -90,7 +87,6 @@ class _Skill {
 
 typedef _Shape = ({
   List<int> corners,
-  List<int> area,
   List<int> edge,
   bool diamond,
 });
@@ -110,34 +106,29 @@ class _Grid {
       final x = i % w, y = i ~/ w;
       for (var a = 1; a < w - x; a++) {
         for (var b = 1; b < h - y; b++) {
-          final area = <int>[], edge = <int>[];
+          final edge = <int>[];
           for (var u = 0; u <= a; u++) {
             for (var v = 0; v <= b; v++) {
               final j = i + u + w * v;
-              area.add(j);
               if (u == 0 || v == 0 || u == a || v == b) edge.add(j);
             }
           }
           yield (
             corners: [i, i + a, i + a + b * w, i + b * w],
-            area: area,
             edge: edge,
             diamond: false,
           );
         }
         if (a > x || y + 2 * a >= h) continue;
         final center = i + a * w;
-        final area = <int>[], edge = <int>[];
+        final edge = <int>[];
         for (var v = -a; v <= a; v++) {
           final reach = a - v.abs();
-          for (var u = -reach; u <= reach; u++) {
-            area.add(center + u + v * w);
-            if (u.abs() == reach) edge.add(area.last);
-          }
+          edge.add(center - reach + v * w);
+          if (reach > 0) edge.add(center + reach + v * w);
         }
         yield (
           corners: [i, center + a, center + a * w, center - a],
-          area: area,
           edge: edge,
           diamond: true,
         );
@@ -453,8 +444,14 @@ final class BlindPlayer {
       }
       final path = [...c.skip(start), ...c.take(start), c[start]];
       final hits = shape.diamond
-          ? diamondHits(view, t, shape.area)
-          : shape.area;
+          ? diamondHits(view)
+          : <int>{
+              for (final (i, tile) in view.board.indexed)
+                if (t.tracesWith(tile) ||
+                    tile.numbered && tile.cardSuit == t ||
+                    tile == Tile.wild && c.contains(i))
+                  i,
+            };
       consider(path, hits, shape: true, diamond: shape.diamond);
     }
     final w = size.columns;

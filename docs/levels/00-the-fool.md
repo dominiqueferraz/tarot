@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-The replay evidence below uses the [current campaign calibration](README.md#playable-campaign-calibration). Tables under earlier revisions describe those deals only.
+For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
 The playable prologue runs from The Fool’s Step to Far Bank. The archived ranked campaign is documented below.
 
@@ -10,28 +10,28 @@ All 24 levels are authored. They have fixed openings, deterministic refills and 
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
-| 001 · The Fool’s Step | Debut | Cups and Wands | Trace the two Wands at A4 and B4. The Cup at A3 drops into A4. Close the square from A2 to C4 to clear both Cups and Wands. Then trace the large Swords rectangle from A1 to F4. |
-| 002 · Lamplighter | Debut | Swords and Coins | Trace a square on dry ground enclosing water and pips of both scoring suits. |
-| 003 · High Water | Practice | Cups and Coins | Choose between a small square of a scoring suit and a larger square enclosing more of the other suit. |
+| 001 · The Fool’s Step | Debut | Cups and Wands | Trace A4–B4 to drop a Cup into A4. Close the Cups square, then the wide Swords rectangle. Compare their board-wide matches. |
+| 002 · Lamplighter | Debut | Swords and Coins | Trace the Swords square around the hatched obstacle. Notice the distant Swords that clear and the Coins that remain. |
+| 003 · High Water | Practice | Cups and Coins | Choose the corner suit whose sweep helps the less complete counter. |
 | 004 · Quay Cord | Combination | Wands and Swords | Save a shared corner to finish the scarcer suit. |
-| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Trace two Swords into the blank at B3. Watch the Two drop to B4, then tap it. Three neighbours clear and the blank at C4 becomes a Sword pip. Place a second Two at E3. Fill F4 with three Cups to count them toward the Cups goal, then tap the Three. Its diagonals arm the Two and clear the Coin below it. The board refills, the Two drops to E4, then its cross fires from E4. Trace two Cups into B2 and let the Two fall to B3. Close the three-cell-wide Cups square from A1 to C3 to fire it into B4. Immediately close the four-cell-wide Swords square from A5 to D8. The Three of Swords on its right edge drops from D7 to D8 in the refill and fires diagonally from there. |
-| 006 · A Fair Fare | Practice | Cups and Wands | Choose an opening without a guide. The Cups square from E1 to H4 can fire the Three of Coins at F4 into both scoring suits. The player can also tap the card or trace pips. |
+| 005 · The Ferryman’s Fare | Debut | Coins and Cups | Make and fire the Two at B4. Watch a blast fill a blank and a chain fire after a fall. Build the Cups Two and close the Cups square, then the Swords rectangle. |
+| 006 · A Fair Fare | Practice | Cups and Wands | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
 | 007 · Quay at Dusk | Practice | Swords and Wands | Choose which blank receives the traced pips to place the footprint beside the other scoring suit. |
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
 | 009 · Night Fishing | Reprise | Cups and Coins | Keep a Three for a refill or tap now to complete the nearer quota. |
-| 010 · Market Day | Combination | All four suits | Use a large square for several counters, then trace whichever suit the square missed. |
-| 011 · The Crossing | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, link B3–B4. The connected grain at C4 softens too. Tap the Two at A3 to collect all three. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands that falls to E5. |
+| 010 · Market Day | Combination | All four suits | Choose the order of the four suits. Look for new matching corners after each sweep. |
+| 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
 | 012 · The Ferry Bell | Practice | Salt, Twos | Clear the Salt at C2–D2 or A3–A4 before it hardens. Keep the Two at B4 for the lower pair. |
 | 013 · The Upper Basin | Reprise | Salt, Threes | Choose between the top pair at B1–C1 and the lower pair at E4–E5. Save a blank for a Three. |
 | 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
 | 015 · The Bank Path | Rest | Salt, Threes | Work from F1–F2 or A4–B4, then build a Three near the remaining grains. |
-| 016 · The Drawbridge | Debut | Salt, Twos | The hint names the diamond power, Purification. Close the Cups diamond to hit C2 inside and A1 and G1 outside. Close the larger Wands diamond. Each clears the pips on its edge and inside it. The Wands diamond also fills the blank at D6 with a Two of Wands. Close the Swords diamond around the Three of Swords at F3. It drops to F5 and fires into the newly filled Two of Swords at E6 and the Two of Swords at G6. Try the Wands diamond around B5 independently. |
-| 017 · The Broken Road | Practice | Salt, Twos | Start with two pairs of Salt on opposite banks. Make Twos from blanks with traces or shapes, then use their blasts or a broad outline on the bank with the next grains. |
-| 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting every grain of Salt. |
+| 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
+| 017 · The Broken Road | Practice | Salt, Twos | Work the Salt pairs on opposite banks. Trace into blanks to make Twos. |
+| 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1. Use the diamond for Salt and fire the card separately. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
-| 022 · Slack Water | Reserve practice | Salt, Threes | The optional example starts with C3–D3. Then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4. The shared Salt hits bring the gauge increase to 35 percentage points. If the Fool arrives, choose whether to shuffle before spending the Three. |
+| 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3 and close A2–E2–E4–A4–A2. The Wands rectangle fires a matching card to charge the reserve. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
@@ -46,42 +46,42 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 001 | 7★★★ | 7★★★ | 7★★★ | A2 C2 C5 A5 A2 → A2 F2 F4 A4 A2 | — | 1 Cup | — | — |
-| 002 | 6★★★ | 6★★★ | 7★★★ | D1 E1 → A1 B1 B5 A5 A1 | — | 1 Sword | — | — |
-| 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 1 Cup | — | — |
-| 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 1 Wand | — | — |
-| 005 | 12★★★ | 13★★★ | 12★★★ | F1 G1 G5 F5 F1 → B5 B6 C6 D6 | — | 5 Coins | 12★★★ | 12★★★ / 27★★ |
-| 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 1 Wand | — | — |
-| 007 | 6★★★ | 7★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 4 Wands | — | — |
-| 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
-| 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 1 Cup | — | — |
-| 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
-| 011 | 16★★★ | 12★★★ | 11★★★ | A3 A2 → E1 H1 H6 E6 E1 | 36★† | 1 Two | 14★★★ | 31★ / 10★★★ |
-| 012 | 7★★★ | 13★★★ | 20★★ | E2 D2 C2 → C2 | 28★† | 4 Salt, 2 Twos | 20★★ | 17★★★ / 20★★ |
-| 013 | 14★★★ | 10★★★ | 19★★★ | B4 B3 → E4 E5 | 31★† | 5 Salt | 14★★★ | 19★★★ / 14★★★ |
-| 014 | 18★★★ | 10★★★ | 20★★★ | F5 E5 → B1 B2 | 34★† | 8 Salt, 1 Two | 26★★ | 13★★★ / 11★★★ |
-| 015 | 12★★★ | 11★★★ | 12★★★ | C5 C4 → A4 B4 | 24★† | 7 Salt, 1 Three | 12★★★ | 22★ / 11★★★ |
-| 016 | 6★★★ | 6★★★ | 6★★★ | D7 C7 → F1 F2 G2 G3 | 30★† | 6 Salt, 1 Two | 6★★★ | 14★★★ / 6★★★ |
-| 017 | 10★★★ | 20★ | 10★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 11 Salt, 6 Twos | — | 15★★★ / 20★ |
-| 018 | 15★★★ | 11★★★ | 17★★★ | H4 → B2 | 31★† | 7 Salt | 23★★ | 11★★★ / 15★★★ |
-| 019 | 13★★★ | 25★ | 17★★★ | A4 B4 B3 → C5 | 30★† | 4 Salt | 14★★★ | 23★★ / 9★★★ |
-| 020 | 9★★★ | 9★★★ | 9★★★ | E2 E3 → B1 H1 H5 B5 B1 | 25★† | 1 Salt | 5★★★ | 24★ / 14★★★ |
-| 021 | 9★★★ | 7★★★ | 11★★★ | A4 B4 B5 A5 A4 → F4 F5 E5 E4 | 36★† | 3 Twos | 7★★★ | 15★★★ / 12★★★ |
-| 022 | 20★★★ | 20★★★ | 15★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 34★† | 2 Salt | 32★ | 10★★★ / 20★★★ |
-| 023 | 7★★★ | 7★★★ | 7★★★ | E2 E3 E4 E5 F5 → F5 | 36★† | 1 Four | 14★★★ | 17★★★ / 9★★★ |
-| 024 | 4★★★ | 10★★★ | 4★★★ | A4 A5 B5 B6 C6 → C2 G2 G8 C8 C2 | 20★† | 2 Fours | 4★★★ | 11★★★ / 17★ |
+| 001 | 9★★★ | 8★★★ | 9★★★ | A2 B2 → C1 D1 D5 C5 C1 | — | 7 Cups | — | 9 / 9 |
+| 002 | 12★★★ | 11★★★ | 11★★★ | B4 B5 → A5 C5 C6 A6 A5 | — | 4 Swords | — | 11 / 12 |
+| 003 | 7★★★ | 5★★★ | 9★★★ | B5 B6 → D3 D2 D1 C1 | — | 13 Coins | — | 9 / 7 |
+| 004 | 9★★★ | 7★★★ | 7★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 2 Swords | — | 7 / 9 |
+| 005 | 10★★★ | 10★★★ | 11★★★ | A7 B7 → F1 G1 G2 F2 F1 | — | 5 Coins | 10★★★ | 17 / 10 |
+| 006 | 3★★★ | 3★★★ | 3★★★ | H4 H3 → B2 G2 G4 B4 B2 | — | 2 Wands | — | 9 / 3 |
+| 007 | 8★★★ | 7★★★ | 7★★★ | C3 C2 → C1 D1 D2 C2 C1 | — | 3 Wands | — | 7 / 8 |
+| 008 | 3★★★ | 3★★★ | 4★★★ | C5 C6 → C1 D1 D2 C2 C1 | 26★† | 4 Swords | 3★★★ | 11 / 3 |
+| 009 | 10★★★ | 6★★★ | 7★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 18 Cups | — | 6 / 10 |
+| 010 | 5★★★ | 5★★★ | 5★★★ | H6 H7 → D7 E7 E8 D8 D7 | 24★† | 9 Swords | 5★★★ | 24 / 5 |
+| 011 | 18★★★ | 14★★★ | 15★★★ | A3 A2 → B2 E2 E3 B3 B2 | 36★† | 5 Salt, 2 Twos | 16★★★ | 31 / 18 |
+| 012 | 7★★★ | 12★★★ | 25★ | B2 B1 C1 → C2 | 29★† | 5 Salt, 3 Twos | 22★★ | 12 / 7 |
+| 013 | 6★★★ | 7★★★ | 14★★★ | B4 B3 → E4 E5 | 36★† | 3 Salt | 7★★★ | 14 / 6 |
+| 014 | 4★★★ | 7★★★ | 7★★★ | F5 E5 → E5 | 36★† | 5 Salt, 3 Twos | 9★★★ | 7 / 4 |
+| 015 | 11★★★ | 13★★★ | 11★★★ | C5 C4 → A4 B4 | 32★† | 8 Salt, 3 Threes | 11★★★ | 9 / 11 |
+| 016 | 16★★★ | 12★★★ | 16★★★ | B5 B6 → D1 E1 | 36★† | 12 Salt, 4 Twos | 14★★★ | 15 / 16 |
+| 017 | 12★★★ | 13★★★ | 17★★★ | A2 G2 G4 A4 A2 → B3 F3 F4 B4 B3 | 29★† | 11 Salt, 5 Twos | 17★★★ | 24 / 12 |
+| 018 | 12★★★ | 14★★★ | 16★★★ | H4 → B2 | 31★† | 14 Salt, 3 Threes | 17★★★ | 13 / 12 |
+| 019 | 17★★★ | 20★★★ | 13★★★ | A4 B4 B3 → C5 | 35★† | 10 Salt, 4 Twos, 3 Threes | 13★★★ | 20 / 17 |
+| 020 | 6★★★ | 9★★★ | 11★★★ | A3 A2 → C3 | 34★† | 8 Salt, 3 Threes | 15★★★ | 9 / 6 |
+| 021 | 11★★★ | 14★★★ | 14★★★ | A4 B4 B5 A5 A4 → D5 | 36★† | 11 Salt, 3 Twos | 14★★★ | 14 / 11 |
+| 022 | 7★★★ | 13★★★ | 15★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 36★† | 3 Threes | 7★★★ | 13 / 7 |
+| 023 | 8★★★ | 7★★★ | 7★★★ | E3 E4 E5 → C2 E4 C6 A4 C2 | 36★† | 3 Salt, 2 Fours | 13★★★ | 36 / 8 |
+| 024 | 10★★★ | 11★★★ | 9★★★ | A2 D2 D5 A5 A2 → D3 F5 D7 B5 D3 | 22★† | 6 Salt, 3 Twos, 3 Fours | 10★★★ | 11 / 10 |
 
-On 016 the additional `fourRemaining` replay completes both goals on move 26, including the three compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.
+The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 5★★★ or 12★★★ | 9★★★ | E1 on move 4 or D1 on move 3 |
-| 022 | Fool | 20★★★ | 28★ | E6 on move 19 |
-| 024 | Fool | 17★ | 4★★★ | B2 on move 7 |
+| 021 | Fool | 8★★★ or 11★★★ | 9★★★ | C2 on move 6 or E2 on move 7 |
+| 022 | Fool | 8★★★ | 6★★★ | C2 on move 4 |
+| 024 | Fool | 14★★★ | 9★★★ | E4 on move 5 |
 
-On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. The Salt diamond collects eight grains and sets up a five-move clear using the second Fool. The Swords square leads to a seven-move route without diamonds. [Shuffle checks](../../test/element_campaign_test.dart)
+At 021, compare the second Fool with saving it after the compulsory opening shuffle. The Salt diamond hits every grain. The Swords square arms matching cards.
 
 ### Earlier balance evidence
 

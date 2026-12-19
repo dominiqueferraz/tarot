@@ -8,9 +8,9 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 
 | Place and errand | Role | Rank and extra goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
-| 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. The C3–F6 rectangle gathers five Salt. Tracing C2–C3 instead keeps the lower Coins together. |
+| 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
 | 142 · The Far Bank. Flash a hello across the river. | Practice | 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
-| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Send a spark up or down the left bank. A5–A4 opens the A2–G3 rectangle across both roots and brings both Fours into the chain. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Send a spark up or down the left bank. A5–A4 opens the A2–G3 rectangle for a suit sweep. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | 2 | Transmute | Use F3 to prepare wildcards, fire E3 for two Twos, or start with A5 to open A2–F5 around four Silver. |
 | 146 · Eight Oars. Try the new oars. | Rank rise | 4 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
@@ -35,28 +35,28 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
-| 141 | 15★★★ | 15★★★ | 7★★★ | D2 D3 C3 → B3 | 36★ | 1 Two | 8★★★ |
-| 142 | 18★★★ | 14★★★ | 12★★★ | C6 B6 A6 A7 → F4 | 32★ | 4 Salt, 1 Sulfur, 2 Threes | 30★ |
-| 143 | 10★★★ | 14★★★ | 9★★★ | A4 A5 → A2 G2 G3 A3 A2 | 34★ | 8 Salt, 4 Fours, 3 Silver | 31★ |
-| 144 | 13★★★ | 11★★★ | 12★★★ | C3 → F3 | 22★ | 8 Salt, 6 Sulfur, 5 Fives, 4 Silver, 3 Iron | 16★★ |
-| 145 | 16★★★ | 15★★★ | 10★★★ | A5 → A2 F2 F5 A5 A2 | 28★ | 2 Twos | 16★★★ |
-| 146 | 9★★★ | 30★ | 11★★★ | B2 A2 A3 A4 B4 B5 → B3 | 30★ | 4 Fours | 28★ |
-| 147 | 13★★★ | 17★★★ | 8★★★ | F2 F3 → D1 F1 F7 D7 D1 | 35★ | 1 Salt | 9★★★ |
-| 148 | 13★★★ | 28★ | 12★★★ | G3 → F4 | 29★ | 2 Fours | 13★★★ |
-| 149 | 5★★★ | 7★★★ | 10★★ | B2 A2 A3 → D3 | 13★ | 1 Sulfur | 5★★★ |
-| 150 | 11★★★ | 34★ | 13★★★ | E3 D3 C3 B3 → B1 G1 G5 B5 B1 | 36★ | 9 Salt, 5 Fives, 2 Silver, 3 Iron | 10★★★ |
-| 151 | 14★★★ | 11★★★ | 12★★★ | C2 D2 E2 F2 F3 F4 → D4 D2 | 34★ | 1 Five | 25★★ |
-| 152 | 13★★★ | 27★★ | 16★★★ | C1 D1 → F7 | 35★ | 5 Salt, 3 Threes | 18★★★ |
-| 153 | 8★★★ | 10★★★ | 17★★★ | C3 D4 C5 B4 C3 → H4 | 28★ | 2 Salt, 3 Fives | 27★ |
-| 154 | 8★★★ | 9★★★ | 9★★★ | C5 F3 → B7 B6 A6 | 16★ | 7 Salt, 6 Sulfur, 4 Fours, 3 Silver | 9★★★ |
-| 155 | 20★★★ | 22★★ | 11★★★ | B7 B6 B5 B4 → A5 A4 B4 C4 C5 | 31★ | 4 Salt, 6 Sulfur, 3 Twos | 20★★★ |
-| 156 | 6★★★ | 10★★★ | 8★★★ | A2 G2 G3 A3 A2 → B2 D2 D5 B5 B2 | 25★ | 8 Salt, 7 Sulfur, 4 Sixs, 5 Silver | 21★ |
-| 157 | 8★★★ | 17★★★ | 14★★★ | C4 C7 → E4 | 27★ | 4 Twos | 8★★★ |
-| 158 | 13★★★ | 14★★★ | 16★★★ | G3 F3 → C4 A4 | 34★ | 4 Salt, 4 Sulfur, 6 Silver, 4 Sixs | 15★★★ |
-| 159 | 5★★★ | 8★★★ | 5★★★ | G2 H2 → G3 | 22★ | 2 Salt, 4 Sulfur, 1 Four | 18★ |
-| 160 | 8★★★ | 7★★★ | 22★ | E3 → C1 G1 G5 C5 C1 | 25★ | 2 Fours | 12★★★ |
+| 141 | 10★★★ | 10★★★ | 11★★★ | C3 F3 F6 C6 C3 → D2 E2 | 36★† | 1 Two | 11★★★ |
+| 142 | 18★★★ | 19★★★ | 11★★★ | C6 B6 A6 A7 → F4 | 34★† | 9 Salt, 9 Sulfur, 2 Threes, 3 Silver | 28★ |
+| 143 | 10★★★ | 19★★★ | 18★★★ | A4 A5 → A2 G2 G3 A3 A2 | 34★† | 9 Salt, 8 Sulfur, 4 Fours, 5 Silver | 23★★ |
+| 144 | 9★★★ | 13★★★ | 14★★★ | C3 → F3 | 23★† | 8 Salt, 6 Sulfur, 5 Fives, 4 Silver, 2 Iron | 12★★★ |
+| 145 | 15★★★ | 18★★★ | 18★★★ | A5 → E3 | 29★† | 2 Salt, 2 Sulfur, 3 Twos, 2 Silver | 16★★★ |
+| 146 | 12★★★ | 28★ | 9★★★ | B2 A2 A3 A4 B4 B5 → B3 | 31★† | 5 Salt, 4 Sulfur, 5 Fours, 4 Silver | 12★★★ |
+| 147 | 7★★★ | 15★★★ | 10★★★ | F2 F3 → D1 F1 F7 D7 D1 | 35★† | 4 Salt, 1 Sulfur, 1 Six | 9★★★ |
+| 148 | 15★★★ | 23★★★ | 14★★★ | F5 E5 E4 E3 F3 → F4 | 35★† | 8 Salt, 6 Sulfur, 2 Fours, 4 Silver, 3 Copper | 14★★★ |
+| 149 | 7★★★ | 7★★★ | 11★★ | B2 A2 A3 → D3 | 14★† | 6 Salt, 4 Sulfur, 3 Twos, 2 Silver | 11★★ |
+| 150 | 13★★★ | 15★★★ | 15★★★ | E3 D3 C3 B3 → B1 G1 G5 B5 B1 | 36★† | 9 Salt, 5 Fives, 2 Silver, 3 Iron | 19★★★ |
+| 151 | 12★★★ | 14★★★ | 16★★★ | B2 B3 A3 A4 B4 B5 → D4 B5 | 34★† | 4 Salt, 4 Fives | 16★★★ |
+| 152 | 14★★★ | 16★★★ | 15★★★ | C1 D1 → F7 | 35★† | 5 Salt, 4 Threes | 17★★★ |
+| 153 | 8★★★ | 17★★★ | 13★★★ | C3 D4 C5 B4 C3 → H4 | 29★† | 2 Salt, 3 Fives | 15★★★ |
+| 154 | 7★★★ | 11★★ | 9★★★ | C5 F3 → B7 B6 A6 | 16★† | 3 Salt, 1 Sulfur, 4 Fours, 1 Silver | 11★★ |
+| 155 | 13★★★ | 19★★★ | 14★★★ | B7 B6 B5 B4 → A5 A4 B4 C4 C5 | 31★† | 6 Salt, 9 Sulfur, 3 Twos | 12★★★ |
+| 156 | 7★★★ | 11★★★ | 7★★★ | A1 F1 F3 A3 A1 → A2 G2 G3 A3 A2 | 26★† | 8 Salt, 7 Sulfur, 4 Sixs, 5 Silver | 8★★★ |
+| 157 | 15★★★ | 20★★ | 11★★★ | C4 C7 → E4 | 29★† | 5 Twos | 13★★★ |
+| 158 | 10★★★ | 22★★★ | 18★★★ | G3 F3 → C4 A4 | 36★† | 1 Salt, 3 Sulfur, 6 Silver, 4 Sixs | 20★★★ |
+| 159 | 8★★★ | 11★★★ | 9★★★ | G2 H2 → G3 | 23★† | 6 Salt, 1 Sulfur, 4 Fours, 5 Silver, 3 Iron | 11★★★ |
+| 160 | 9★★★ | 13★★★ | 14★★★ | E3 → D2 | 26★† | 8 Salt, 9 Sulfur, 3 Fours, 6 Silver | 13★★★ |
 
-## Free choices
+## Earlier free choices before board-wide sweeps
 
 [Move-order tests](../../test/element_move_orders_test.dart) seek a winning alternative at every free step of the clear. The swap column gives the paid turn, two scoring strokes and the lengths of the two wins when their order changes. The goal column identifies counters completed in opposite orders by the two saved routes. Trump columns give winning lengths using and saving each power separately. On 151 the two opening aims are B2–E4 and E4–F6.
 
@@ -83,7 +83,7 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 159 | 1 · C4 D2 / H2 H3 H4 · 11 / 12 | Sulfur / Four · 8 / 5 | Order · 13 / 5, Attraction · 19 / 16 |
 | 160 | 1 · B7 B6 B5 / G5 G6 · 10 / 13 | Four / Sulfur · 10 / 7 | Attraction · 23 / 13, Rite · 10 / 19 |
 
-## Calibration
+## Earlier calibration before board-wide sweeps
 
 The [campaign audit](../../test/blind_difficulty.dart) counts first attempts by 512 blind average players carrying lesson memory. Fastest gives the shortest saved win. The final column counts three-star wins as a share of all wins.
 

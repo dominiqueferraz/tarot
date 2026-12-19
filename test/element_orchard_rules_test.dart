@@ -75,7 +75,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('a $name hits each element on the edge and inside exactly once', () {
+    test('a $name hits only its matching element or Purification targets', () {
       final path = route(outline);
       for (final corner in [
         ElementTile.wand,
@@ -102,52 +102,39 @@ void main() {
         deal.board[at('D4')] = ElementTile.copperIngot;
         deal.board[at('F6')] = corner.base;
         final move = deal.inspect(path)!;
-        expect(
-          move.firstImpact,
-          containsAll([at(edge), ...route('C3 B2 B4 D4')]),
-        );
-        final distantSalt = name == 'diamond' && corner.grain;
-        expect(move.cells.contains(at('F6')), distantSalt);
-        expect(move.resolutions.single.disappearing, isNot(contains(at(edge))));
-        expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
-        expect(deal.play(path), isTrue);
-        expect(
-          deal.board.where((t) => t == ElementTile.chipped),
-          hasLength(corner.grain ? 5 : 1),
-        );
-        expect(
-          deal.board.where((t) => t == ElementTile.fractured),
-          hasLength(1),
-        );
-        for (final goal in deal.level.goals.keys) {
-          final corners = corner.base == goal && !corner.grain ? 4 : 0;
-          expect(
-            deal.progress[goal] ?? 0,
-            (goal.grain ? (distantSalt ? 1 : 0) : 1) + corners,
-            reason: '$corner, $goal',
-          );
+        final expected = {
+          for (final (i, tile) in deal.board.indexed)
+            if (name == 'diamond' ? tile.grain : corner.tracesWith(tile)) i,
+        };
+        expect(move.firstImpact, expected);
+        final collected = <ElementTile, int>{};
+        for (final i in expected) {
+          final tile = deal.board[i];
+          if (tile.hits == 1 && deal.level.goals.containsKey(tile.goalKey)) {
+            collected.update(tile.goalKey, (v) => v + 1, ifAbsent: () => 1);
+          }
         }
+        expect(deal.play(path), isTrue);
+        expect(deal.progress, collected);
       }
     });
   }
 
-  test('an edge grain takes a second hit from the card the square arms', () {
+  test('only the matching card blast hits an unrelated grain', () {
     final deal = fixture({'B5': 'C2'}, saltEvery: 7, goals: {'a': 10});
+    final path = route('A1 E1 E5 A5 A1');
+    for (final i in path) {
+      deal.board[i] = ElementTile.wand;
+    }
+    deal.board[at('B5')] = ElementTile.wand2;
     final grain = at('C5');
     deal.board[grain] = ElementTile.semi;
-    final path = route('A1 E1 E5 A5 A1');
-    final move = deal.inspect(path)!;
-    final [square, blast] = move.resolutions;
-    expect(square.targets, contains(grain));
-    expect(square.disappearing, isNot(contains(grain)));
-    expect(blast.refillBefore!.board[grain], ElementTile.fractured);
-    expect(blast.disappearing, contains(grain));
-    final refill = blast.refillBefore!;
-    expect(refill.progress[ElementTile.salt], isNull);
-    final collected = blast.disappearing.where((i) => refill.board[i].grain);
-    expect(deal.gains(move), collected.length);
+    final [square, blast] = deal.inspect(path)!.resolutions;
+    expect(square.targets, isNot(contains(grain)));
+    expect(blast.targets, contains(grain));
+    expect(blast.disappearing, isNot(contains(grain)));
     expect(deal.play(path), isTrue);
-    expect(deal.progress[ElementTile.salt], collected.length);
+    expect(deal.board, contains(ElementTile.fractured));
   });
 
   test('Copper and Mercury outlines require four matching pieces', () {
@@ -312,16 +299,19 @@ void main() {
     expect(deal.board[at('A6')], ElementTile.coin);
     expect(deal.progress, isEmpty);
   });
-  test('Copper stages trace together before sparks unlock and never mix with pips', () {
-    final deal = fixture({'A5': 'r', 'A6': 'i', 'B6': 'l', 'B5': 'W'});
-    expect(deal.inspect(route('A5 B5')), isNull);
-    expect(deal.inspect(route('A5 A6 B6 B5 A5')), isNull);
-    expect(deal.inspect(route('A5 B6')), isNull);
-    deal.board[at('B5')] = ElementTile.salt;
-    expect(deal.inspect(route('A5 B5')), isNull);
-    expect(deal.play(route('A5 A6 B6')), isTrue);
-    expect(deal.progress, {ElementTile.copperOre: 3});
-  });
+  test(
+    'Copper stages trace together before sparks unlock and never mix with pips',
+    () {
+      final deal = fixture({'A5': 'r', 'A6': 'i', 'B6': 'l', 'B5': 'W'});
+      expect(deal.inspect(route('A5 B5')), isNull);
+      expect(deal.inspect(route('A5 A6 B6 B5 A5')), isNull);
+      expect(deal.inspect(route('A5 B6')), isNull);
+      deal.board[at('B5')] = ElementTile.salt;
+      expect(deal.inspect(route('A5 B5')), isNull);
+      expect(deal.play(route('A5 A6 B6')), isTrue);
+      expect(deal.progress, {ElementTile.copperOre: 3});
+    },
+  );
   test('a Six reaches two diagonal steps and its chain ages surviving Copper just once', () {
     final deal = fixture({
       'C3': 'S6',
@@ -454,8 +444,12 @@ void main() {
     'a rectangle collects an ingot and leaves an enclosed press blank fixed',
     () {
       final deal = fixture({'B3': '=', 'C3': 'i'});
-      expect(deal.play(route('A2 D2 D4 A4 A2')), isTrue);
-      expect(deal.progress, {ElementTile.copperOre: 1});
+      final path = route('A2 D2 D4 A4 A2');
+      for (final i in path) {
+        deal.board[i] = ElementTile.copperOre;
+      }
+      expect(deal.play(path), isTrue);
+      expect(deal.progress, {ElementTile.copperOre: 5});
       expect(deal.presses, {at('B3')});
       expect(deal.board[at('B3')], ElementTile.press);
     },

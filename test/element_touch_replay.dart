@@ -403,7 +403,7 @@ Future<void> checkShapeHaptics(
       await tester.pumpAndSettle();
       expect(deal.play(setup), isTrue);
     }
-    final count = id == '016' ? 2 : 1;
+    const count = 1;
     for (var lesson = 0; lesson < count; lesson++) {
       final path = deal.lesson!;
       final targets = deal.inspect(path)!.firstImpact;
@@ -808,9 +808,7 @@ Future<void> replayElementChapter(
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
       await selectHelpLesson(tester, s, s.elementBlank);
-      expect(find.text(s.elementRectangleAbsorption), findsOneWidget);
       await selectHelpLesson(tester, s, s.helpDiamondsTitle);
-      expect(find.text(s.elementDiamondAbsorption), findsNothing);
       await tester.tap(find.byTooltip(s.close));
       await tester.pumpAndSettle();
     }
@@ -935,53 +933,25 @@ Future<void> replayElementChapter(
             deal.lesson != null &&
             stroke.kind == ElementMove.tap;
         final shapeCascade =
-            stroke.cascades &&
-            (stroke.kind == ElementMove.rectangle ||
-                stroke.kind == ElementMove.diamond);
+            stroke.cascades && stroke.kind == ElementMove.rectangle;
         if (shapeCascade && deal.lesson == null) {
           freePlayShapeCascades.add(stroke.kind);
         }
         final animateTap =
             stroke.kind == ElementMove.tap && (tutorialTap || stroke.cascades);
-        if (puzzle.id == '016' && deal.lesson != null && deal.moves < 2) {
+        if (puzzle.id == '016' && deal.lesson != null) {
           expect(stroke.kind, ElementMove.diamond);
           expect(stroke.resolutions.single.origin, isNull);
-          expect(
-            find.text(
-              deal.moves == 0
-                  ? s.elementSmallDiamondHint
-                  : s.elementLargeDiamondHint,
-            ),
-            findsOneWidget,
-          );
-          if (deal.moves == 1) {
-            final blank = deal.size.parseCell('D6');
-            expect(stroke.resolutions.single.absorbed, {
-              blank: ElementTile.wand2,
-            });
-            final bubble = tester.getRect(
-              find.byKey(const Key('fool-help-bubble')),
-            );
-            expect(bubble.contains(center(blank)), isFalse);
-            await tester.tap(find.byTooltip(s.howToPlay));
-            await tester.pumpAndSettle();
-            await selectHelpLesson(tester, s, s.helpDiamondsTitle);
-            expect(find.text(s.elementDiamondAbsorption), findsOneWidget);
-            await tester.tap(find.byTooltip(s.close));
-            await tester.pumpAndSettle();
-          }
+          expect(find.text(s.elementSmallDiamondHint), findsOneWidget);
+          expect(stroke.resolutions.single.absorbed, isEmpty);
           if (captureOpening != null) {
             await captureOpening('scenic-016-move-${deal.moves}-diamond-guide');
           }
         }
-        if (deal.lesson != null &&
-            shapeCascade &&
-            {'005', '016'}.contains(puzzle.id)) {
-          final hint = switch (puzzle.id) {
-            '005' =>
-              deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
-            _ => s.elementDiamondCascadeHint,
-          };
+        if (deal.lesson != null && shapeCascade && puzzle.id == '005') {
+          final hint = deal.moves == 7
+              ? s.elementSquareCardHint
+              : s.elementFireYourTwo;
           expect(find.text(hint), findsOneWidget);
           final bubble = tester.getRect(
             find.byKey(const Key('fool-help-bubble')),
@@ -1317,11 +1287,14 @@ Future<void> replayElementChapter(
             if (resolution.origin != null || resolution.echoOrigin != null) {
               expect(highlightedCells(), resolution.footprint);
               expect(paintedBlastCells(), resolution.footprint);
-              if (shapeCascade && puzzle.id == '005' && deal.moves == 6) {
-                expect(resolution.origin, puzzle.size.parseCell('B3'));
+              if (shapeCascade &&
+                  puzzle.id == '005' &&
+                  deal.moves == 6 &&
+                  index == 1) {
+                expect(resolution.origin, puzzle.size.parseCell('B4'));
                 expect(
                   highlightedCells(),
-                  {'B2', 'A3', 'C3', 'B4'}.map(puzzle.size.parseCell).toSet(),
+                  {'B3', 'A4', 'C4', 'B5'}.map(puzzle.size.parseCell).toSet(),
                 );
               }
               if (tutorialTap && stroke.cascades && index == 1) {
@@ -1533,12 +1506,7 @@ Future<void> replayElementChapter(
     if (puzzle.id == '010' || puzzle.id == '140') {
       await captureOpening?.call('scenic-${puzzle.id}-complete');
     }
-    final expectedStars = switch (puzzle.id) {
-      '021' => 3,
-      '109' => 2,
-      '016' || '044' || '046' => 1,
-      _ => deal.stars,
-    };
+    final expectedStars = puzzle.id == '016' ? 1 : deal.stars;
     expect(
       find.bySemanticsLabel(s.starRating(expectedStars)),
       findsOneWidget,
@@ -1556,10 +1524,7 @@ Future<void> replayElementChapter(
       reason: 'scenic after ${puzzle.id}',
     );
   }
-  expect(
-    freePlayShapeCascades,
-    containsAll([ElementMove.rectangle, ElementMove.diamond]),
-  );
+  expect(freePlayShapeCascades, {ElementMove.rectangle});
   if (startAt == null) expect(playedWideSwords, isTrue);
   expect(checkedStraightStroke, isTrue);
 }
