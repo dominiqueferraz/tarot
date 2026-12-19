@@ -94,7 +94,7 @@ void main() {
           catalog: catalog,
           artwork: art,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: puzzle.id,
           savedDeal: saved,
           saveDeal: (value) async {

@@ -31,7 +31,7 @@ void main() {
       TarotSquaredApp(
         catalog: catalog,
         artwork: art,
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         unlockedPuzzle: id,
       ),

@@ -189,7 +189,7 @@ void main() {
     addTearDown(tester.view.reset);
     await checkEarnedWheel(
       tester,
-      CardEdition.scenic,
+      CardEdition.engraved,
       art: art,
       catalog: catalog,
     );

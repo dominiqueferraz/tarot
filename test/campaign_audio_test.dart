@@ -341,7 +341,7 @@ void main() {
     final saved = <AudioLevels>[];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialVolumes: (music: 20, effects: 40),

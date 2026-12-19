@@ -28,7 +28,7 @@ void main() {
       tester,
       await Artwork.load(),
       catalog,
-      CardEdition.scenic,
+      CardEdition.engraved,
     );
   });
   for (final route in ['harvest', 'grow']) {
@@ -49,7 +49,7 @@ void main() {
             catalog: catalog,
             artwork: await Artwork.load(),
             unlockedPuzzle: level.id,
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             initialLanguage: 'en',
           ),
         ),
@@ -100,7 +100,7 @@ void main() {
           catalog: catalog,
           artwork: await Artwork.load(),
           unlockedPuzzle: '091',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           initialLanguage: 'en',
         ),
       ),

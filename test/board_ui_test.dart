@@ -112,7 +112,7 @@ void main() {
           catalog: elements,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: puzzle.id,
         ),
       );
@@ -181,7 +181,7 @@ void main() {
         catalog: elements,
         artwork: artwork,
         initialLanguage: 'en',
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         unlockedPuzzle: '042',
       ),
     );
@@ -274,7 +274,7 @@ void main() {
           catalog: elements,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: id,
         ),
       );
@@ -316,7 +316,7 @@ void main() {
             key: ValueKey(puzzle.id),
             catalog: elements,
             artwork: artwork,
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             initialLanguage: locale.languageCode,
             unlockedPuzzle: puzzle.id,
           ),
@@ -373,7 +373,7 @@ void main() {
           TarotSquaredApp(
             catalog: rankedCatalog,
             artwork: artwork,
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             initialLanguage: locale.languageCode,
             unlockedPuzzle: puzzle.id,
           ),
@@ -435,7 +435,7 @@ void main() {
             key: ValueKey(puzzle.id),
             catalog: catalog,
             artwork: artwork,
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             initialLanguage: locale.languageCode,
             unlockedPuzzle: puzzle.id,
           ),
@@ -481,7 +481,7 @@ void main() {
       TarotSquaredApp(
         catalog: catalog,
         artwork: artwork,
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         unlockedPuzzle: puzzle.id,
       ),

@@ -172,27 +172,12 @@ Future<void> showFoolJourney(
               ),
             ),
           ],
-          if (hasMagician) const _MagicianCard(),
-          if (hasPopess) const _ArchivistCard(),
+          if (hasMagician) _albumCard(DisplayCard.magician),
+          if (hasPopess) _albumCard(DisplayCard.popess),
           if (hasEmpress) _albumCard(DisplayCard.empress),
           if (hasEmperor) _albumCard(DisplayCard.emperor),
           if (hasPope) _albumCard(DisplayCard.pope),
         ],
-      ),
-    ),
-  );
-}
-
-class _ArchivistCard extends StatelessWidget {
-  const _ArchivistCard();
-  @override
-  Widget build(BuildContext context) => Center(
-    child: SizedBox(
-      width: 156,
-      child: TarotCardFace(
-        title: DisplayCard.popess.localizedTitle(context),
-        numeral: 'II',
-        illustration: Image.asset(Art.archivist.path, fit: BoxFit.contain),
       ),
     ),
   );
@@ -208,7 +193,7 @@ Future<void> showPopessAward(BuildContext context) {
       content: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const _ArchivistCard(),
+          _albumCard(DisplayCard.popess),
           Text(s.archivePopessRule, textAlign: TextAlign.center),
         ],
       ),
@@ -257,22 +242,6 @@ Future<void> _showCardAward(
   ),
 );
 
-class _MagicianCard extends StatelessWidget {
-  const _MagicianCard();
-
-  @override
-  Widget build(BuildContext context) => Center(
-    child: ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 156),
-      child: TarotCardFace(
-        title: AppLocalizations.of(context)!.winterMagician,
-        numeral: 'I',
-        illustration: Image.asset(Art.magician.path, fit: BoxFit.contain),
-      ),
-    ),
-  );
-}
-
 Future<void> showMagicianAward(BuildContext context) {
   final strings = AppLocalizations.of(context)!;
   return showDialog<void>(
@@ -284,7 +253,7 @@ Future<void> showMagicianAward(BuildContext context) {
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          const _MagicianCard(),
+          _albumCard(DisplayCard.magician),
           Text(strings.elementMagicianHint, textAlign: TextAlign.center),
           Text(strings.reserveMagicianAward, textAlign: TextAlign.center),
         ],

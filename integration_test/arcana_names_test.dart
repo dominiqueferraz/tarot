@@ -9,10 +9,10 @@ void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
   testWidgets(
-    'changes deck type in Display settings',
+    'Display settings omit deck selection in every language',
     (tester) => checkNames(
       tester,
-      capture: const bool.fromEnvironment('CAPTURE_TAROT_UI')
+      capture: const bool.fromEnvironment('CAPTURE_DISPLAY_SETTINGS')
           ? (name) => captureCampaignBoard(tester, name)
           : null,
     ),

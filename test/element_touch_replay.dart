@@ -94,7 +94,7 @@ Future<void> checkLongElementTrace(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
     ),
   );
   await tester.pumpAndSettle();
@@ -140,7 +140,7 @@ Future<void> checkQuickTraces(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
       unlockedPuzzle: puzzle.id,
     ),
   );
@@ -223,7 +223,7 @@ Future<void> checkCardTaps(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
       unlockedPuzzle: puzzle.id,
     ),
   );
@@ -273,7 +273,7 @@ Future<void> checkSlowMode(
         key: ValueKey(slow),
         catalog: catalog,
         artwork: art,
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         unlockedPuzzle: '016',
         initialFastMode: savedFast,
@@ -353,7 +353,7 @@ Future<void> checkShapeHaptics(
         key: ValueKey((id, holdMilliseconds)),
         catalog: catalog,
         artwork: artwork,
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         unlockedPuzzle: id,
       ),
@@ -478,7 +478,7 @@ Future<void> checkFirstCascadeSpeed(
     TarotSquaredApp(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
       initialLanguage: 'en',
       unlockedPuzzle: puzzle.id,
       saveFastMode: (value) async => savedFast = value,
@@ -585,7 +585,7 @@ Future<void> checkFourRefill(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
       unlockedPuzzle: puzzle.id,
     ),
   );
@@ -734,7 +734,7 @@ Future<void> replayElementChapter(
       child: TarotSquaredApp(
         catalog: catalog,
         artwork: artwork,
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         unlockedPuzzle: startAt,
         reserve: ArcanaReserve(random: Random(93)),
         initialLanguage: 'en',
@@ -1554,7 +1554,7 @@ Future<void> checkArcanaReserve(
       catalog: catalog,
       artwork: loadedArt ?? await Artwork.load(),
       initialLanguage: 'en',
-      initialCardEdition: CardEdition.scenic,
+      initialCardEdition: CardEdition.engraved,
       unlockedPuzzle: puzzle.id,
       reserve: reserve,
     ),

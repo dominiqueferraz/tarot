@@ -414,33 +414,33 @@ void main() {
     },
   );
 
-  test('loads both complete illustrated card editions', () async {
+  test('bundles only the complete engraved deck', () async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final available = manifest.listAssets().toSet();
-    for (final (edition, file) in [
-      (CardEdition.scenic, 'assets/decks/scenic-marseille/manifest.json'),
-      (CardEdition.minimal, 'assets/decks/illustrated-marseille/manifest.json'),
-    ]) {
-      final document =
-          jsonDecode(await rootBundle.loadString(file)) as Map<String, dynamic>;
-      final cards = document['cards'] as List<dynamic>;
-      final artwork = [
-        for (final card in cards)
-          Uri.parse(file).resolve(card['artwork'] as String).path,
-      ];
-      expect(artwork.toSet(), hasLength(78));
-      expect(artwork.every(available.contains), isTrue);
-      expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
-      expect(artwork.first, edition.journeyArt.path);
+    const edition = CardEdition.engraved;
+    const file = 'assets/decks/engraved/manifest.json';
+    expect(
+      available.where((path) => path.startsWith('assets/decks/')),
+      everyElement(startsWith('assets/decks/engraved/')),
+    );
+    final document =
+        jsonDecode(await rootBundle.loadString(file)) as Map<String, dynamic>;
+    final cards = document['cards'] as List<dynamic>;
+    final artwork = [
+      for (final card in cards)
+        Uri.parse(file).resolve(card['artwork'] as String).path,
+    ];
+    expect(artwork.toSet(), hasLength(78));
+    expect(artwork.every(available.contains), isTrue);
+    expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
+    expect(artwork.first, edition.journeyArt.path);
+    for (final path in artwork) {
+      final buffer = await rootBundle.loadBuffer(path);
+      addTearDown(buffer.dispose);
+      final image = await ImageDescriptor.encoded(buffer);
+      addTearDown(image.dispose);
+      expect((image.width, image.height), (384, 576), reason: path);
     }
-  });
-
-  test('resolves previous theme preferences to their illustrated edition', () {
-    expect(CardEdition.fromId('abstract'), CardEdition.scenic);
-    expect(CardEdition.fromId('minimalist'), CardEdition.scenic);
-    expect(CardEdition.fromId('restrained'), CardEdition.minimal);
-    expect(CardEdition.fromId(null), isNull);
-    expect(CardEdition.fromId('unknown'), isNull);
   });
 
   for (final strings in [english, portuguese, spanish]) {
@@ -454,7 +454,7 @@ void main() {
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           initialLanguage: strings.localeName,
           catalog: catalog,
           artwork: artwork,
@@ -517,7 +517,7 @@ void main() {
           catalog: launchCatalogs['element']!,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
         ),
       );
       await tester.pumpAndSettle();
@@ -533,8 +533,8 @@ void main() {
       await tester.tap(find.text(english.settingsDisplay));
       await tester.pumpAndSettle();
       expect(styleOf(english.language).fontFamily, title.fontFamily);
-      expect(styleOf(english.deckType).fontFamily, title.fontFamily);
-      expect(styleOf(english.cardTheme).fontFamily, control.fontFamily);
+      expect(find.text(english.deckType), findsNothing);
+      expect(find.text(english.cardTheme), findsNothing);
       await tester.tap(find.byTooltip(english.close));
       await tester.pumpAndSettle();
       await openPhase(tester, '001');
@@ -551,69 +551,18 @@ void main() {
     variant: TargetPlatformVariant.mobile(),
   );
 
-  testWidgets(
-    'chooses Minimal before Home and switches to Scenic in Settings',
-    (tester) async {
-      tester.view.physicalSize = const Size(320, 700);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      final saved = <CardEdition>[];
-      await tester.pumpWidget(
-        TarotSquaredApp(
-          catalog: catalog,
-          artwork: artwork,
-          initialLanguage: 'en',
-          saveCardEdition: (edition) async => saved.add(edition),
-        ),
-      );
-      expect(find.text(english.chooseCardTheme), findsOneWidget);
-      expect(find.text(english.play), findsNothing);
-      expect(find.byType(IllustratedWorld), findsNothing);
-      expect(find.byKey(const Key('card-edition-abstract')), findsNothing);
-      final sizes = <Size>{};
-      for (final edition in CardEdition.values) {
-        final preview = find.byKey(ValueKey('theme-preview-${edition.id}'));
-        sizes.add(tester.getSize(preview));
-        final image = find.descendant(
-          of: preview,
-          matching: find.byType(CardArtwork),
-        );
-        expect(
-          tester.widget<CardArtwork>(image).asset,
-          edition.majorArt(DisplayCard.fool),
-        );
-      }
-      expect(sizes, hasLength(1));
-      final next = find.widgetWithText(FilledButton, english.continueFromTheme);
-      expect(tester.widget<FilledButton>(next).onPressed, isNull);
-      await tester.tap(find.byKey(const Key('card-edition-minimal')));
-      await tester.pumpAndSettle();
-      expect(paintedIcon(TrailArt.check), findsOneWidget);
-      await tester.tap(next);
-      await tester.pumpAndSettle();
-      expect(find.text(english.appTitle), findsOneWidget);
-      expect(saved, [CardEdition.minimal]);
-      await tester.tap(find.byTooltip(english.settings));
-      await tester.pumpAndSettle();
-      expect(paintedIcon(TrailArt.reset), findsOneWidget);
-      expect(paintedIcon(TrailArt.next), findsOneWidget);
-      await tester.tap(find.text(english.settingsDisplay));
-      await tester.pumpAndSettle();
-      expect(find.text(english.minimalCards), findsOneWidget);
-      await tester.tap(find.text(english.cardTheme));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const Key('card-edition-scenic')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(english.useDeck));
-      await tester.pumpAndSettle();
-      expect(saved, [CardEdition.minimal, CardEdition.scenic]);
-      expect(find.text(english.scenicCards), findsOneWidget);
-      await tester.tap(find.byTooltip(english.close));
-      await tester.pumpAndSettle();
-      expect(find.byType(IllustratedWorld), findsOneWidget);
-    },
-  );
+  testWidgets('opens Home directly without a theme prompt', (tester) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: artwork,
+        initialLanguage: 'en',
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text(english.play), findsOneWidget);
+    expect(find.text(english.chooseCardTheme), findsNothing);
+  });
 
   testWidgets('tall and wide boards draw and accept edge traces', (
     tester,
@@ -653,7 +602,7 @@ void main() {
       final size = rectangular.puzzles.single.size;
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           key: ValueKey(marker),
           catalog: rectangular,
           artwork: artwork,
@@ -711,7 +660,7 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -761,7 +710,7 @@ void main() {
       await tester.pumpWidget(
         TarotSquaredApp(
           key: ValueKey(puzzle.id),
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
@@ -846,7 +795,7 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         await tester.pumpWidget(
           TarotSquaredApp(
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             catalog: catalog,
             artwork: artwork,
             initialLanguage: 'en',
@@ -927,7 +876,7 @@ void main() {
             catalog: catalog,
             artwork: artwork,
             initialLanguage: 'en',
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             unlockedPuzzle: phase,
           ),
         );
@@ -958,7 +907,7 @@ void main() {
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: '010',
         ),
       );
@@ -994,7 +943,7 @@ void main() {
           catalog: launchCatalogs['element']!,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: '010',
         ),
       );
@@ -1054,7 +1003,7 @@ void main() {
               catalog: launchCatalogs['element']!,
               artwork: artwork,
               initialLanguage: 'en',
-              initialCardEdition: CardEdition.scenic,
+              initialCardEdition: CardEdition.engraved,
               unlockedPuzzle: unlocked,
             ),
           ),
@@ -1117,7 +1066,7 @@ void main() {
     },
   );
 
-  testWidgets('portrait terrain surrounds the board in both editions', (
+  testWidgets('portrait terrain surrounds the board on both deals', (
     tester,
   ) async {
     const viewport = Size(390, 844);
@@ -1129,8 +1078,8 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     for (final (edition, phase) in [
-      (CardEdition.scenic, '003'),
-      (CardEdition.minimal, '004'),
+      (CardEdition.engraved, '003'),
+      (CardEdition.engraved, '004'),
     ]) {
       await tester.pumpWidget(
         RepaintBoundary(
@@ -1184,7 +1133,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -1240,7 +1189,7 @@ void main() {
         tester.platformDispatcher.textScaleFactorTestValue = scale;
         await tester.pumpWidget(
           TarotSquaredApp(
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             catalog: launchCatalogs['element']!,
             artwork: artwork,
             initialLanguage: 'en',
@@ -1313,7 +1262,7 @@ void main() {
       await tester.pumpWidget(
         TarotSquaredApp(
           key: ValueKey(right),
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: launchCatalogs['element']!,
           artwork: artwork,
           initialLanguage: 'en',
@@ -1352,7 +1301,7 @@ void main() {
     addTearDown(tester.view.reset);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: launchCatalogs['element']!,
         artwork: artwork,
         initialLanguage: 'en',
@@ -1396,7 +1345,7 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: launchCatalogs['element']!,
           artwork: artwork,
           initialLanguage: 'en',
@@ -1482,7 +1431,7 @@ void main() {
         addTearDown(tester.view.resetDevicePixelRatio);
         await tester.pumpWidget(
           TarotSquaredApp(
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             catalog: launchCatalogs['element']!,
             artwork: artwork,
             initialLanguage: 'en',
@@ -1636,7 +1585,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -1944,7 +1893,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -1980,7 +1929,7 @@ void main() {
     Future<void> start(String saved, {Map<String, int> stars = const {}}) =>
         tester.pumpWidget(
           TarotSquaredApp(
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             key: ValueKey(saved),
             catalog: catalog,
             artwork: artwork,
@@ -2076,7 +2025,7 @@ void main() {
     final helpSaves = <List<String>>[];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         catalog: catalog,
         artwork: artwork,
@@ -2149,7 +2098,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'pt',
         catalog: catalog,
         artwork: artwork,
@@ -2222,7 +2171,7 @@ void main() {
     final puzzle = catalog.puzzles[1];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         unlockedPuzzle: '002',
@@ -2266,7 +2215,7 @@ void main() {
     final puzzle = catalog.puzzles.singleWhere((puzzle) => puzzle.id == '006');
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2315,7 +2264,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2447,7 +2396,7 @@ void main() {
       final deal = PuzzleDeal(puzzle);
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: ranked,
           artwork: artwork,
           initialLanguage: 'en',
@@ -2503,7 +2452,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2602,7 +2551,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2662,7 +2611,7 @@ void main() {
     final puzzle = catalog.puzzles.singleWhere((level) => level.id == '010');
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2710,7 +2659,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2761,7 +2710,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2805,7 +2754,7 @@ void main() {
     final puzzle = ranked.puzzles.single;
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: ranked,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2876,7 +2825,7 @@ void main() {
     final hint = find.text(english.guideDiamond(english.swords));
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -2942,7 +2891,7 @@ void main() {
       final saves = <String>[];
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
@@ -3008,7 +2957,7 @@ void main() {
       final saves = <String>[];
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           catalog: ranked,
           artwork: artwork,
           initialLanguage: 'en',
@@ -3114,7 +3063,7 @@ void main() {
     final saved = <String>[];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -3181,7 +3130,7 @@ void main() {
     Future<void> launch() async {
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           key: UniqueKey(),
           catalog: catalog,
           artwork: artwork,
@@ -3283,7 +3232,7 @@ void main() {
     final puzzle = catalog.puzzles[10];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'pt',
@@ -3342,7 +3291,7 @@ void main() {
               ],
               supportedLocales: AppLocalizations.supportedLocales,
               home: CardEditionScope(
-                edition: CardEdition.scenic,
+                edition: CardEdition.engraved,
                 child: PhasePreview(
                   puzzle: puzzle,
                   phaseNumber: index + 1,
@@ -3401,7 +3350,7 @@ void main() {
     final puzzle = catalog.puzzles[9];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'es',
@@ -3475,7 +3424,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -3512,7 +3461,7 @@ void main() {
     ]) {
       await tester.pumpWidget(
         TarotSquaredApp(
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           key: ValueKey(count),
           catalog: multiSuitFixture(suits),
           artwork: artwork,
@@ -3743,7 +3692,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: catalog,
         artwork: artwork,
         initialLanguage: 'en',
@@ -3992,7 +3941,7 @@ void main() {
 
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         catalog: catalog,
         artwork: artwork,
@@ -4090,7 +4039,7 @@ void main() {
     var saves = 0;
     Future<void> launch() => tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         catalog: quickCatalog,
         artwork: artwork,
         initialLanguage: 'en',

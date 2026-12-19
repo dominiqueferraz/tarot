@@ -45,7 +45,7 @@ void main() {
         child: TarotSquaredApp(
           catalog: catalog,
           artwork: await Artwork.load(),
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           initialLanguage: 'en',
           unlockedPuzzle: '051',
         ),
@@ -116,7 +116,7 @@ void main() {
           child: TarotSquaredApp(
             catalog: catalog,
             artwork: await Artwork.load(),
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             initialLanguage: 'en',
             unlockedPuzzle: '075',
           ),

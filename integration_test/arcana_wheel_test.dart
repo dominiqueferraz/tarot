@@ -14,7 +14,7 @@ void main() {
   testWidgets('holds a pip and places the Empress', (tester) async {
     await checkEarnedWheel(
       tester,
-      CardEdition.scenic,
+      CardEdition.engraved,
       art: await Artwork.load(),
       catalog: PuzzleCatalog.parse(
         await rootBundle.loadString(PuzzleCatalog.assetPath),

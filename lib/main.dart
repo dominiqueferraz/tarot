@@ -8,7 +8,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'artwork.dart';
 import 'fool/active_deal.dart';
 import 'campaign/campaign_page.dart';
-import 'card_edition_page.dart';
 import 'dialogs.dart';
 import 'fool/chapter_painting.dart';
 import 'display_card.dart';
@@ -31,8 +30,6 @@ const _helpProgressKey = 'revealedHelpMechanics';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
-const _deckTraditionKey = 'deckTradition';
-const _cardEditionKey = 'cardEdition';
 const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
 Future<void> main() async {
@@ -40,8 +37,6 @@ Future<void> main() async {
   final preferences = SharedPreferencesAsync();
   var volumes = silentLevels;
   String? savedLanguage;
-  CardEdition? savedEdition;
-  var savedTradition = DeckTradition.marseille;
   var fastMode = GameMotion.defaultFast;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
@@ -117,25 +112,6 @@ Future<void> main() async {
     debugPrint('Could not read lives: ${error.code}');
   }
   try {
-    final savedId = await preferences.getString(_cardEditionKey);
-    savedEdition = CardEdition.fromId(savedId);
-    if (savedEdition != null && savedEdition.id != savedId) {
-      await preferences.setString(_cardEditionKey, savedEdition.id);
-    }
-  } on PlatformException catch (error) {
-    debugPrint('Could not read the card theme: ${error.code}');
-  }
-  try {
-    final id = await preferences.getString(_deckTraditionKey);
-    savedTradition =
-        DeckTradition.values
-            .where((tradition) => tradition.name == id)
-            .firstOrNull ??
-        DeckTradition.marseille;
-  } on PlatformException catch (error) {
-    debugPrint('Could not read deck type: ${error.code}');
-  }
-  try {
     fastMode =
         await preferences.getBool(_fastModeKey) ?? GameMotion.defaultFast;
   } on PlatformException catch (error) {
@@ -163,12 +139,6 @@ Future<void> main() async {
       ]),
       initialFastMode: fastMode,
       saveFastMode: (enabled) => preferences.setBool(_fastModeKey, enabled),
-      initialDeckTradition: savedTradition,
-      saveDeckTradition: (tradition) =>
-          preferences.setString(_deckTraditionKey, tradition.name),
-      initialCardEdition: savedEdition,
-      saveCardEdition: (edition) =>
-          preferences.setString(_cardEditionKey, edition.id),
       saveLanguage: (language) => preferences.setString(_languageKey, language),
       catalog: catalog,
       artwork: artwork,
@@ -237,10 +207,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.initialFastMode = GameMotion.defaultFast,
     this.saveFastMode,
     this.saveLanguage,
-    this.initialDeckTradition = DeckTradition.marseille,
-    this.saveDeckTradition,
-    this.initialCardEdition,
-    this.saveCardEdition,
+    this.initialCardEdition = CardEdition.engraved,
     required this.catalog,
     required this.artwork,
     this.unlockedPuzzle,
@@ -264,10 +231,7 @@ class TarotSquaredApp extends StatefulWidget {
   final bool initialFastMode;
   final Future<void> Function(bool)? saveFastMode;
   final Future<void> Function(String)? saveLanguage;
-  final DeckTradition initialDeckTradition;
-  final Future<void> Function(DeckTradition)? saveDeckTradition;
-  final CardEdition? initialCardEdition;
-  final Future<void> Function(CardEdition)? saveCardEdition;
+  final CardEdition initialCardEdition;
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final String? unlockedPuzzle;
@@ -293,9 +257,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
-  late DeckTradition _tradition = widget.initialDeckTradition;
-  Future<void> _pendingTraditionSave = Future.value();
-  late CardEdition? _cardEdition = widget.initialCardEdition;
   late final _reserve = widget.reserve ?? ArcanaReserve();
   late String? _pendingDeal = widget.savedDeal;
   late final LifePool _lives;
@@ -311,7 +272,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     save: widget.saveHelp,
   );
   Future<void> _pendingProgressSave = Future.value();
-  Future<void> _pendingCardEditionSave = Future.value();
 
   @override
   void initState() {
@@ -369,30 +329,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     });
   }
 
-  void _selectTradition(DeckTradition tradition) {
-    if (_tradition == tradition) return;
-    setState(() => _tradition = tradition);
-    _pendingTraditionSave = _pendingTraditionSave.then((_) async {
-      try {
-        await widget.saveDeckTradition?.call(tradition);
-      } on PlatformException catch (error) {
-        debugPrint('Could not save deck type: ${error.code}');
-      }
-    });
-  }
-
-  void _selectCardEdition(CardEdition edition) {
-    if (_cardEdition == edition) return;
-    setState(() => _cardEdition = edition);
-    _pendingCardEditionSave = _pendingCardEditionSave.then((_) async {
-      try {
-        await widget.saveCardEdition?.call(edition);
-      } on PlatformException catch (error) {
-        debugPrint('Could not save the card theme: ${error.code}');
-      }
-    });
-  }
-
   void _recordClear(PuzzleDefinition puzzle, int stars) {
     final index = widget.catalog.puzzles.indexOf(puzzle);
     final progress = _progress.value;
@@ -425,7 +361,6 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       builder: (context) => _SettingsDialog(
         audio: _audio,
         onResetLevels: home ? _resetLevels : null,
-        onCardEditionSelected: _selectCardEdition,
         playLockedLevels: home ? _playLockedLevels : null,
       ),
     );
@@ -512,9 +447,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       ),
       builder: (context, child) => _GameViewport(
         child: CardEditionScope(
-          tradition: _tradition,
-          onTraditionChanged: _selectTradition,
-          edition: _cardEdition ?? CardEdition.scenic,
+          edition: widget.initialCardEdition,
           child: GameMotion(
             fast: _fastMode,
             onFastModeChanged: _setFastMode,
@@ -522,12 +455,10 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           ),
         ),
       ),
-      home: _cardEdition == null
-          ? CardEditionPage(onSelected: _selectCardEdition)
-          : ChapterTheme(
-              chapter: ChapterPainting.fool,
-              child: _HomePage(onPlay: _openCampaign),
-            ),
+      home: ChapterTheme(
+        chapter: ChapterPainting.fool,
+        child: _HomePage(onPlay: _openCampaign),
+      ),
     );
   }
 }
@@ -684,12 +615,10 @@ class _SettingsDialog extends StatelessWidget {
   const _SettingsDialog({
     required this.audio,
     required this.onResetLevels,
-    required this.onCardEditionSelected,
     required this.playLockedLevels,
   });
 
   final Future<bool> Function()? onResetLevels;
-  final ValueChanged<CardEdition> onCardEditionSelected;
   final ValueNotifier<bool>? playLockedLevels;
 
   static const languageNames = {
@@ -697,18 +626,6 @@ class _SettingsDialog extends StatelessWidget {
     'pt': 'Português',
     'es': 'Español',
   };
-
-  Future<void> _chooseEdition(BuildContext context, CardEdition edition) async {
-    final chosen = await Navigator.of(context).push<CardEdition>(
-      MaterialPageRoute(
-        builder: (context) => CardEditionPage(
-          initialEdition: edition,
-          onSelected: (value) => Navigator.of(context).pop(value),
-        ),
-      ),
-    );
-    if (context.mounted && chosen != null) onCardEditionSelected(chosen);
-  }
 
   void _showAbout(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
@@ -804,9 +721,6 @@ class _SettingsDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final language = Localizations.localeOf(context).languageCode;
-    final cards = context
-        .dependOnInheritedWidgetOfExactType<CardEditionScope>()!;
-    final edition = cards.edition;
     final motion = GameMotion.of(context);
     const rowPadding = EdgeInsets.symmetric(horizontal: 10);
     final game = ListView(
@@ -873,22 +787,6 @@ class _SettingsDialog extends StatelessWidget {
       primary: false,
       padding: EdgeInsets.zero,
       children: [
-        ListTile(
-          contentPadding: rowPadding,
-          leading: const StoryCards(),
-          title: Text(strings.cardTheme, style: controlType(18)),
-          subtitle: Text(
-            edition.label(strings),
-            style: labelType.copyWith(
-              color: mutedInk,
-              fontWeight: FontWeight.w400,
-              letterSpacing: 0,
-            ),
-          ),
-          trailing: const PaintedIcon(TrailArt.next, size: 21),
-          onTap: () => _chooseEdition(context, edition),
-        ),
-        const Divider(height: 1, color: rule),
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
           child: Text(strings.language, style: headingType(20)),
@@ -908,27 +806,6 @@ class _SettingsDialog extends StatelessWidget {
                 ? const PaintedIcon(TrailArt.check, size: 21)
                 : null,
             onTap: () => Navigator.of(context).pop(Locale(entry.key)),
-          ),
-        const Divider(height: 1, color: rule),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
-          child: Text(strings.deckType, style: headingType(20)),
-        ),
-        for (final tradition in DeckTradition.values)
-          ListTile(
-            key: ValueKey(tradition),
-            contentPadding: rowPadding,
-            title: Text(tradition.label(strings), style: bodyType),
-            selected: cards.tradition == tradition,
-            selectedColor: ChapterTheme.of(context).ink,
-            selectedTileColor: celadonWash,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
-            ),
-            trailing: cards.tradition == tradition
-                ? const PaintedIcon(TrailArt.check, size: 21)
-                : null,
-            onTap: () => cards.onTraditionChanged?.call(tradition),
           ),
       ],
     );

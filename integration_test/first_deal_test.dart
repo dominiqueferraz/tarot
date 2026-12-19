@@ -91,7 +91,7 @@ void main() {
     final catalog = await _loadCatalog();
     final puzzle = catalog.puzzles.first;
     final deal = PuzzleDeal(puzzle);
-    await launch(tester, catalog, CardEdition.scenic);
+    await launch(tester, catalog, CardEdition.engraved);
     await _openPreview(tester, puzzle);
     await _play(tester);
     for (final step in puzzle.guide) {
@@ -103,7 +103,7 @@ void main() {
     }
     await _replayMove(tester, deal, 'D1 D2');
     final marker = puzzle.size.parseCell('E4');
-    final board = BoardUiHarness(tester, deal, CardEdition.scenic.name);
+    final board = BoardUiHarness(tester, deal, CardEdition.engraved.name);
     expect(deal.progressAt(marker), 13);
     board.verify();
     await _replayMove(tester, deal, 'D4 D1 E1 E4 D4');
@@ -117,7 +117,7 @@ void main() {
     await launch(
       tester,
       catalog,
-      CardEdition.scenic,
+      CardEdition.engraved,
       unlockedPuzzle: catalog.puzzles.last.id,
     );
     for (final puzzle in catalog.puzzles) {
@@ -193,13 +193,13 @@ void main() {
     final ranked = PuzzleCatalog.parse(
       await rootBundle.loadString('assets/puzzles/marks.json'),
     );
-    await launch(tester, shipped, CardEdition.scenic, unlockedPuzzle: '025');
+    await launch(tester, shipped, CardEdition.engraved, unlockedPuzzle: '025');
     for (final id in ['024', '025']) {
       final puzzle = shipped.puzzles.singleWhere((puzzle) => puzzle.id == id);
       await replaySkiff(puzzle, campaignClears[id]!, 'shipped');
     }
     await tester.pumpWidget(const SizedBox.shrink());
-    await launch(tester, ranked, CardEdition.scenic, unlockedPuzzle: '024');
+    await launch(tester, ranked, CardEdition.engraved, unlockedPuzzle: '024');
     await replaySkiff(
       ranked.puzzles.last,
       marksReplays['024']!.clear.split('/'),
@@ -211,7 +211,7 @@ void main() {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString('assets/puzzles/marks.json'),
     );
-    await launch(tester, catalog, CardEdition.scenic);
+    await launch(tester, catalog, CardEdition.engraved);
     for (final puzzle in catalog.puzzles) {
       final deal = PuzzleDeal(puzzle);
       final stop = find.byKey(Key('phase-${puzzle.id}'));
@@ -297,7 +297,7 @@ void main() {
     await launch(
       tester,
       catalog,
-      CardEdition.scenic,
+      CardEdition.engraved,
       saveProgress: (id, stars) async {
         saves.add(id);
         ratings.addAll(stars);
@@ -427,7 +427,7 @@ void main() {
     await launch(
       tester,
       catalog,
-      CardEdition.minimal,
+      CardEdition.engraved,
       unlockedPuzzle: lamp.id,
       saveLives: (state) async => saves.add(state),
     );
@@ -482,9 +482,9 @@ void main() {
     final first = find.byKey(const Key('phase-001'));
     final next = find.byKey(const Key('phase-002'));
 
-    Future<void> openPath(CardEdition edition) async {
+    Future<void> openPath(String edition) async {
       await tester.pumpWidget(const SizedBox.shrink());
-      await preferences.setString(editionKey, edition.id);
+      await preferences.setString(editionKey, edition);
       await app.main();
       await tester.pumpAndSettle();
       await tester.tap(find.text(_english.play));
@@ -493,7 +493,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await openPath(CardEdition.scenic);
+    await openPath('scenic');
     expect(tester.getSemantics(first).getSemanticsData().value, isEmpty);
     final puzzle = (await _loadCatalog()).puzzles.first;
     final deal = PuzzleDeal(puzzle);
@@ -520,7 +520,7 @@ void main() {
       content: find.byKey(_pathKey),
     );
 
-    await openPath(CardEdition.minimal);
+    await openPath('minimal');
     expect(
       tester.getSemantics(first).getSemanticsData().value,
       _english.starRating(3),
@@ -562,24 +562,20 @@ void main() {
         }
       });
       await preferences.setString(languageKey, 'en');
-      for (final previous in ['abstract', 'minimalist']) {
+      for (final previous in ['abstract', 'minimalist', 'scenic', 'minimal']) {
         await preferences.setString(editionKey, previous);
         await app.main();
         await tester.pumpAndSettle();
         expect(find.text(_english.play), findsOneWidget);
-        expect(await preferences.getString(editionKey), 'scenic');
+        expect(await preferences.getString(editionKey), previous);
         await tester.pumpWidget(const SizedBox.shrink());
       }
       await preferences.setString(editionKey, '');
       await preferences.remove(fastModeKey);
       await app.main();
       await tester.pumpAndSettle();
-      expect(find.byKey(const Key('card-edition-page')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('card-edition-minimal')));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text(_english.continueFromTheme));
-      await tester.pumpAndSettle();
-      expect(await preferences.getString(editionKey), 'minimal');
+      expect(find.text(_english.play), findsOneWidget);
+      expect(find.byKey(const Key('card-edition-page')), findsNothing);
       await tester.tap(find.byTooltip(_english.settings));
       await tester.pumpAndSettle();
       final slowMode = find.widgetWithText(SwitchListTile, _english.slowMode);

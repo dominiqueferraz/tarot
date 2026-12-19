@@ -57,7 +57,7 @@ void main() {
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
-          initialCardEdition: CardEdition.scenic,
+          initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: puzzle.id,
         ),
       );

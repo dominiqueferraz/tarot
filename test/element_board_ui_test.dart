@@ -218,7 +218,7 @@ void main() {
         catalog: catalog,
         artwork: art,
         initialLanguage: 'en',
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         unlockedPuzzle: '140',
       ),
     );

@@ -16,17 +16,11 @@ class AppAssets {
 }
 
 enum Art {
-  scenicFoolCard(
+  engravedFoolCard(
     '00-the-fool',
     Size(384, 576),
     anchor: Offset.zero,
-    folder: 'decks/scenic-marseille/illustrations',
-  ),
-  minimalFoolCard(
-    '00-the-fool',
-    Size(384, 576),
-    anchor: Offset.zero,
-    folder: 'decks/illustrated-marseille/illustrations',
+    folder: 'decks/engraved/illustrations',
   ),
   fool(
     'fool',

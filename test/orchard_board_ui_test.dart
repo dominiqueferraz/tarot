@@ -188,7 +188,7 @@ void main() {
             artwork: art,
             unlockedPuzzle: '093',
             initialLanguage: 'en',
-            initialCardEdition: CardEdition.scenic,
+            initialCardEdition: CardEdition.engraved,
             reserve: ArcanaReserve(
               saved: ['0', for (var i = 0; i < 4; i++) '$count'],
             ),
@@ -233,11 +233,11 @@ void main() {
     },
   );
   testWidgets('copper, roots, Six, Grow and press gestures', (tester) async {
-    await checkOrchardGestures(tester, art, catalog, CardEdition.scenic);
+    await checkOrchardGestures(tester, art, catalog, CardEdition.engraved);
   });
   for (final (language, edition) in [
-    ('pt', CardEdition.scenic),
-    ('es', CardEdition.minimal),
+    ('pt', CardEdition.engraved),
+    ('es', CardEdition.engraved),
   ]) {
     testWidgets('orchard album and lessons in $language', (tester) async {
       tester.view.devicePixelRatio = 1;

@@ -1,5 +1,3 @@
-import 'package:flutter_svg/flutter_svg.dart';
-
 import 'package:material_ui/material_ui.dart';
 
 import 'artwork.dart';
@@ -7,31 +5,11 @@ import 'l10n/generated/app_localizations.dart';
 import 'tarot_card_face.dart';
 
 enum CardEdition {
-  scenic('scenic', 'scenic-marseille'),
-  minimal('minimal', 'illustrated-marseille');
+  engraved;
 
-  const CardEdition(this.id, this.folder);
+  Art get journeyArt => Art.engravedFoolCard;
 
-  final String id;
-  final String folder;
-
-  static CardEdition? fromId(String? id) => switch (id) {
-    'restrained' => minimal,
-    'abstract' || 'minimalist' => scenic,
-    _ => values.where((edition) => edition.id == id).firstOrNull,
-  };
-
-  String label(AppLocalizations strings) => switch (this) {
-    scenic => strings.scenicCards,
-    minimal => strings.minimalCards,
-  };
-
-  Art get journeyArt => switch (this) {
-    scenic => Art.scenicFoolCard,
-    minimal => Art.minimalFoolCard,
-  };
-
-  String get _illustrations => 'assets/decks/$folder/illustrations';
+  String get _illustrations => 'assets/decks/engraved/illustrations';
 
   String majorArt(DisplayCard card) => '$_illustrations/${card.file}.webp';
 }
@@ -57,9 +35,6 @@ enum DeckTradition {
     return DisplayCard.values[position(card)].numeral;
   }
 
-  String label(AppLocalizations s) =>
-      this == marseille ? s.marseilleDeck : s.riderWaiteSmithDeck;
-
   String popess(AppLocalizations s) =>
       this == marseille ? s.popessCard : s.highPriestessCard;
   String pope(AppLocalizations s) =>
@@ -72,18 +47,16 @@ class CardEditionScope extends InheritedWidget {
   const CardEditionScope({
     required this.edition,
     this.tradition = DeckTradition.marseille,
-    this.onTraditionChanged,
     required super.child,
     super.key,
   });
 
   final CardEdition edition;
   final DeckTradition tradition;
-  final ValueChanged<DeckTradition>? onTraditionChanged;
 
   static CardEdition of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<CardEditionScope>()?.edition ??
-      CardEdition.scenic;
+      CardEdition.engraved;
 
   @override
   bool updateShouldNotify(CardEditionScope oldWidget) =>
@@ -194,26 +167,14 @@ class CardArtwork extends StatelessWidget {
   @override
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
-      final margin = box.biggest.shortestSide * .032;
-      final pixelWidth =
-          ((box.maxWidth - 2 * margin) * MediaQuery.devicePixelRatioOf(context))
-              .ceil();
-      final artwork = asset.endsWith('.svg')
-          ? SvgPicture.asset(
-              asset,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            )
-          : Image.asset(
-              asset,
-              cacheWidth: pixelWidth > 0 ? pixelWidth : null,
-              filterQuality: FilterQuality.high,
-              fit: BoxFit.contain,
-              excludeFromSemantics: true,
-            );
-      return ColoredBox(
-        color: const Color(0xFFF3DCB2),
-        child: Padding(padding: EdgeInsets.all(margin), child: artwork),
+      final pixelWidth = (box.maxWidth * MediaQuery.devicePixelRatioOf(context))
+          .ceil();
+      return Image.asset(
+        asset,
+        cacheWidth: pixelWidth > 0 ? pixelWidth : null,
+        filterQuality: FilterQuality.high,
+        fit: BoxFit.fill,
+        excludeFromSemantics: true,
       );
     },
   );

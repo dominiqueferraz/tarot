@@ -22,72 +22,51 @@ Future<void> checkNames(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath)),
     ),
   ))!;
-  final saved = <DeckTradition>[];
   for (final language in ['en', 'pt', 'es']) {
     final s = lookupAppLocalizations(Locale(language));
-    final initial = saved.lastOrNull ?? DeckTradition.marseille;
     await tester.pumpWidget(
       RepaintBoundary(
         key: const Key('campaign-replay-surface'),
         child: TarotSquaredApp(
           key: ValueKey(language),
           initialLanguage: language,
-          initialCardEdition: CardEdition.scenic,
-          initialDeckTradition: initial,
-          saveDeckTradition: (value) async => saved.add(value),
+          initialCardEdition: CardEdition.engraved,
           artwork: art,
           catalog: catalog,
         ),
       ),
     );
     await tester.pumpAndSettle();
+    expect(find.text(s.play), findsOneWidget);
+    expect(find.text(s.chooseCardTheme), findsNothing);
     await tester.tap(find.byTooltip(s.settings));
     await tester.pumpAndSettle();
     await tester.tap(find.text(s.settingsDisplay));
     await tester.pumpAndSettle();
-    final alternative = find.byKey(
-      const ValueKey(DeckTradition.riderWaiteSmith),
-    );
     expect(find.text(s.language), findsOneWidget);
-    await tester.drag(find.text(s.language), const Offset(0, -230));
-    await tester.pumpAndSettle();
-    expect(
-      tester.widget<ListTile>(find.byKey(ValueKey(initial))).selected,
-      isTrue,
-    );
-    expect(find.text(s.deckType), findsOneWidget);
-    expect(find.text(s.marseilleDeck), findsOneWidget);
-    expect(find.text(s.riderWaiteSmithDeck), findsOneWidget);
-    if (language == 'en') await capture?.call('deck-marseille');
-    await tester.tap(alternative);
-    await tester.pumpAndSettle();
-    if (language == 'en') await capture?.call('deck-rider-waite-smith');
-    expect(saved, [DeckTradition.riderWaiteSmith]);
-    final context = tester.element(alternative);
-    expect(DisplayCard.popess.localizedTitle(context), s.highPriestessCard);
-    expect(DisplayCard.pope.localizedTitle(context), s.hierophantCard);
+    expect(find.text(s.cardTheme), findsNothing);
+    expect(find.text(s.deckType), findsNothing);
+    expect(find.text(s.marseilleDeck), findsNothing);
+    expect(find.text(s.riderWaiteSmithDeck), findsNothing);
+    if (language == 'en') await capture?.call('display-language');
+    final context = tester.element(find.text(s.language));
+    expect(DisplayCard.popess.localizedTitle(context), s.popessCard);
+    expect(DisplayCard.pope.localizedTitle(context), s.popeCard);
     expect(
       elementName(s, ElementTile.popessColumn, DeckTradition.of(context)),
-      contains(s.highPriestessName),
+      contains(s.popessName),
     );
-    expect(DisplayCard.lovers.localizedTitle(context), s.riderLoversCard);
-    expect(DisplayCard.thirteen.localizedTitle(context), s.deathCard);
-    expect(DisplayCard.tower.localizedTitle(context), s.riderTowerCard);
+    expect(DisplayCard.thirteen.localizedTitle(context), isNull);
     final deck = DeckTradition.of(context);
-    expect(deck.numeral(DisplayCard.fool), '0');
-    expect(deck.numeral(DisplayCard.strength), 'VIII');
-    expect(deck.numeral(DisplayCard.justice), 'XI');
-    if (language == 'es') {
-      await tester.tap(find.byKey(const ValueKey(DeckTradition.marseille)));
-      await tester.pumpAndSettle();
-      expect(saved.last, DeckTradition.marseille);
-    }
+    expect(deck.numeral(DisplayCard.fool), isEmpty);
+    expect(deck.numeral(DisplayCard.strength), 'XI');
+    expect(deck.numeral(DisplayCard.justice), 'VIII');
   }
 }
 
 void main() {
   for (final (deck, folder) in [
-    (DeckTradition.marseille, 'scenic-marseille'),
+    (DeckTradition.marseille, 'engraved'),
     (DeckTradition.riderWaiteSmith, 'rider-waite-smith'),
   ]) {
     test('Major Arcana match the $folder reference', () {
@@ -106,7 +85,7 @@ void main() {
   }
 
   testWidgets(
-    'selects and restores the deck type across languages',
+    'uses Marseille without a deck choice across languages',
     checkNames,
   );
 }

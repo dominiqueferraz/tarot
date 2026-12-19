@@ -310,7 +310,7 @@ void main() {
     final stringsSaved = <AudioLevels>[];
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         artwork: artwork,
         catalog: catalog,
@@ -371,7 +371,7 @@ void main() {
     final puzzle = catalog.puzzles.firstWhere((p) => p.id == '136');
     await tester.pumpWidget(
       TarotSquaredApp(
-        initialCardEdition: CardEdition.scenic,
+        initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         initialFastMode: false,
         initialVolumes: (music: 35, effects: 45),
