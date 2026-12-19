@@ -4,7 +4,7 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 ## The Fool in the redesign
 
-**New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for small squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
+**New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
 **Supply.** The guide opens with a single tap on the Fool, then the player chooses a move on the shuffled board. The Fool returns once in the refill for independent practice. The first clear awards him. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 

@@ -391,7 +391,7 @@
   "elementSaltSoftenCardHint": "Tap the Two to soften the grain below it again.",
   "elementSaltEncloseHint": "Join the Salt corners. Each grain on or inside takes one hit. The Wand above the blank makes it a Two of Wands.",
   "elementSaltDiamondHint": "Join the four Salt tips. Every grain on the board takes one hit.",
-  "elementRenew": "Tap the Fool to rearrange the pieces in play. Look for small squares and diamonds.",
+  "elementRenew": "Tap the Fool to rearrange the pieces in play. Look for large squares and diamonds.",
   "@guideAdjacentRankUp": {"placeholders": {"piece": {"type": "String"}}},
   "@helpRankUpBody": {"placeholders": {"limit": {"type": "int"}}},
   "helpRankedTraceBody": "Trace through 2 or more cards of one suit. Gather their pips to jump and aim. Release away from a target to clear the traced cards.",

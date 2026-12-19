@@ -1348,14 +1348,14 @@ void main() {
         d.board,
         unorderedEquals([
           for (final tile in before)
-            if (tile == ElementTile.fool) ElementTile.coin else tile.aged,
+            if (tile == ElementTile.fool) ElementTile.cup else tile.aged,
         ]),
       );
       for (final (text, kind, gain) in [
-        ('G3 H3 H4 G4 G3', ElementMove.rectangle, 0),
-        ('F5 G5 G6 F6 F5', ElementMove.rectangle, 0),
-        ('C1 D2 C3 B2 C1', ElementMove.diamond, 1),
-        ('C4 D5 C6 B5 C4', ElementMove.diamond, 8),
+        ('A1 E1 E5 A5 A1', ElementMove.rectangle, 3),
+        ('E2 G4 E6 C4 E2', ElementMove.diamond, 8),
+        ('A4 B4 B5 A5 A4', ElementMove.rectangle, 0),
+        ('F3 G4 F5 E4 F3', ElementMove.diamond, 8),
       ]) {
         final shape = d.inspect(
           text.split(' ').map(d.size.parseCell).toList(),
