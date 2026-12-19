@@ -49,7 +49,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 025 | 11★★★ | 13★★★ | 11★★★ | B1 D1 D6 B6 B1 → B6 | 27★† | 10 Salt, 8 Sulfur, 3 Twos | 11★★★ | 13★★★ / 12★★★ |
+| 025 | 11★★★ | 13★★★ | 11★★★ | B1 D1 D6 B6 B1 → B6 | 27★† | 9 Salt, 8 Sulfur, 3 Twos | 11★★★ | 13★★★ / 12★★★ |
 | 026 | 8★★★ | 9★★★ | 15★★★ | C3 D3 D4 C4 C3 → D5 | 27★† | 10 Salt, 9 Sulfur, 3 Threes | 8★★★ | 27★† / 21★★ |
 | 027 | 11★★★ | 12★★★ | 12★★★ | A3 B3 C3 D3 E3 → E3 | 33★† | 13 Salt, 12 Sulfur, 3 Fours | 11★★★ | 20★★★ / 23★★ |
 | 028 | 8★★★ | 7★★★ | 8★★★ | H1 H2 G2 F2 → F2 | 26★† | 12 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 11★★★ |
@@ -75,6 +75,8 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 048 | 8★★★ | 10★★★ | 8★★★ | D2 D1 C1 C2 B2 → C2 | 32★† | 1 Four | 8★★★ | 29★ / 27★ |
 | 049 | 6★★★ | 9★★★ | 7★★★ | A4 A5 A6 A7 → A7 | 15★† | 1 wall | 6★★★ | 7★★★ / 6★★★ |
 | 050 | 7★★★ | 8★★★ | 7★★★ | E5 → C4 E6 C8 A6 C4 | 34★† | 1 Four | 8★★★ | 8★★★ / 7★★★ |
+
+On 025, Salt remained unfinished in 134 of 256 learner holdout attempts, compared with 32 for Sulfur and six for Twos. Reducing Salt from ten to nine kept the four guided turns and 23 free turns. Across two sets of 256 simulated attempts per profile, average clears rose from 388 to 402 and learner clears from 213 to 244. The revised last-move route collects the ninth Salt with the A4–D5 rectangle. All seven free reference turns have winning alternatives. Swapping F1 G1 and the B1–D6 rectangle gives 15- and 16-move clears. A focused Scenic replay on an iPhone 17e simulator (iOS 27.0) verified the preview, Sulfur guide, counters, 11-move win and return to the path. The compact Duo layout allows the subtitle to wrap and failed the single-line check before play. [Calibration baseline](../../test/element_calibration_baseline.json) · [Replay checks](../../test/element_campaign_test.dart)
 
 ### Power choices
 
