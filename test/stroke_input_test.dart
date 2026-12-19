@@ -23,6 +23,22 @@ void main() {
     return path;
   }
 
+  test('a short swipe can finish off centre in the adjacent cell', () {
+    for (final end in [const Offset(1.22, 1.2), const Offset(.8, 2.22)]) {
+      expect(trace([const Offset(.5, 1.5), end]), [
+        size.parseCell('A2'),
+        size.parseCell(end.dx > 1 ? 'B2' : 'A3'),
+      ]);
+    }
+  });
+
+  test('an off-centre diagonal passes the adjacent side cell', () {
+    expect(trace(const [Offset(.7, 1.5), Offset(1.7, 2.5)]), [
+      size.parseCell('A2'),
+      size.parseCell('B3'),
+    ]);
+  });
+
   test('a sparse turn includes every cell through the bend', () {
     const start = Offset(.5, 1.5);
     const end = Offset(2.5, 4.5);

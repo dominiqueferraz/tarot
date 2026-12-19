@@ -205,6 +205,19 @@ Future<void> checkQuickTraces(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
     findsOneWidget,
   );
+  final short = await tester.startGesture(center('B5'), pointer: 43);
+  await short.updateWithCustomEvent(
+    PointerUpEvent(
+      pointer: 43,
+      position: center('B6') + Offset(.30 * pitch, -.28 * pitch),
+    ),
+  );
+  expect(deal.play(['B5', 'B6'].map(puzzle.size.parseCell).toList()), isTrue);
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
   BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
 }
 

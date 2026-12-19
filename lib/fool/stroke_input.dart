@@ -44,12 +44,15 @@ bool sweepStroke(
             cell != path.first &&
             x - size.columnOf(previous) == dx &&
             y - size.rowOf(previous) == dy;
+        final alongAxis =
+            dx == 0 && delta.dy * dy >= 2 * delta.dx.abs() ||
+            dy == 0 && delta.dx * dx >= 2 * delta.dy.abs();
         final entry = _strokeEntry(
           start - center,
           delta,
           progress,
           edge: backtrack ? .5 : .49,
-          corner: previous == null
+          corner: previous == null && !alongAxis
               ? .52
               : straight
               ? .86
