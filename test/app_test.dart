@@ -794,6 +794,172 @@ void main() {
     }
   });
 
+  testWidgets('level medallions adapt to short screens with side insets', (
+    tester,
+  ) async {
+    final campaign = launchCatalogs['element']!;
+    const screens = [
+      (Size(320, 568), FakeViewPadding(top: 20)),
+      (Size(360, 640), FakeViewPadding(top: 24, bottom: 24)),
+      (Size(384, 674), FakeViewPadding(left: 36, top: 24, bottom: 24)),
+      (Size(384, 674), FakeViewPadding(right: 36, top: 24, bottom: 24)),
+      (Size(466, 678), FakeViewPadding(left: 84, bottom: 34)),
+      (Size(466, 678), FakeViewPadding(right: 84, bottom: 34)),
+      (Size(402, 719), FakeViewPadding(left: 36, top: 24, bottom: 24)),
+      (Size(402, 720), FakeViewPadding(left: 36, top: 24, bottom: 24)),
+      (Size(402, 874), FakeViewPadding(top: 62, bottom: 34)),
+      (Size(674, 384), FakeViewPadding(left: 36, bottom: 24)),
+      (Size(599, 840), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(600, 840), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(674, 720), FakeViewPadding(right: 36, top: 24, bottom: 24)),
+      (Size(720, 674), FakeViewPadding(right: 36, top: 24, bottom: 24)),
+      (Size(834, 1194), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(1194, 834), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(1366, 1024), FakeViewPadding(top: 24, bottom: 20)),
+    ];
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final level100TextHeights = <(Size, FakeViewPadding), double>{};
+    for (final id in ['011', '099', '100', '101']) {
+      final phase = int.parse(id);
+      final puzzle = campaign.puzzles.singleWhere((puzzle) => puzzle.id == id);
+      final words = puzzleWords(english, puzzle.textKey);
+      tester.view.physicalSize = const Size(402, 874);
+      tester.view.resetPadding();
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(id),
+          catalog: campaign,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: id,
+        ),
+      );
+      await openPhase(tester, id);
+      for (final (size, padding) in screens) {
+        tester.view.physicalSize = size;
+        tester.view.padding = padding;
+        await tester.pumpAndSettle();
+        final reason =
+            'Level $id at $size, side insets ${padding.left}/${padding.right}';
+        final badge = find.byKey(const Key('puzzle-phase-number'));
+        final number = tester.getRect(
+          find.descendant(
+            of: badge,
+            matching: find.text(english.puzzleIndex(phase)),
+          ),
+        );
+        final medallion = tester.getRect(badge);
+        final heading = find.widgetWithText(StoryPlaque, words.title);
+        final plaque = tester.getRect(heading);
+        final title = tester.getRect(find.text(words.title));
+        final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+        final scene = find.byType(GameplayPainting);
+        final frame = tester.getRect(scene);
+        final media = MediaQuery.of(tester.element(scene));
+        final safeBottom =
+            frame.bottom -
+            media.padding.bottom * frame.height / media.size.height;
+        final inline =
+            media.size.shortestSide < 600 &&
+            media.size.height < 720 &&
+            media.padding.horizontal > 0;
+        if (inline) {
+          expect(medallion.center.dx, lessThan(plaque.left), reason: reason);
+          expect(
+            medallion.right - plaque.left,
+            greaterThanOrEqualTo(14.99),
+            reason: reason,
+          );
+          final objective = tester.getRect(
+            find.descendant(
+              of: heading,
+              matching: find.text(
+                tester.widget<StoryPlaque>(heading).subtitle!,
+              ),
+            ),
+          );
+          expect(
+            title.left - medallion.right,
+            greaterThanOrEqualTo(5),
+            reason: reason,
+          );
+          expect(
+            objective.left - medallion.right,
+            greaterThanOrEqualTo(5),
+            reason: reason,
+          );
+          final mapControl = find.byTooltip(english.returnToPath);
+          final map = tester.getRect(mapControl);
+          final mapIcon = tester.getRect(
+            find.descendant(
+              of: mapControl,
+              matching: find.byIcon(Icons.route_outlined),
+            ),
+          );
+          expect(
+            medallion.left - map.right,
+            inInclusiveRange(0, 2),
+            reason: reason,
+          );
+          expect(
+            medallion.left - mapIcon.right,
+            inInclusiveRange(6, 8),
+            reason: reason,
+          );
+          expect(
+            medallion.center.dy,
+            closeTo(plaque.center.dy, .01),
+            reason: reason,
+          );
+        } else {
+          expect(
+            medallion.center.dx,
+            closeTo(plaque.center.dx, .01),
+            reason: reason,
+          );
+          expect(medallion.center.dy, lessThan(plaque.top), reason: reason);
+          expect(
+            medallion.bottom - plaque.top,
+            closeTo(21 * frame.height / media.size.height, .01),
+            reason: reason,
+          );
+          expect(medallion.bottom, lessThan(title.top), reason: reason);
+        }
+        expect(medallion.contains(number.topLeft), isTrue, reason: reason);
+        expect(medallion.contains(number.bottomRight), isTrue, reason: reason);
+        if (phase == 100) level100TextHeights[(size, padding)] = number.height;
+        if (phase == 101) {
+          expect(
+            number.height,
+            lessThan(level100TextHeights[(size, padding)]!),
+            reason: reason,
+          );
+        }
+        expect(tray.overlaps(plaque), isFalse, reason: reason);
+        expect(
+          tray.bottom,
+          lessThanOrEqualTo(safeBottom + .01),
+          reason: reason,
+        );
+        for (final label in [
+          english.returnToPath,
+          english.settings,
+          english.howToPlay,
+        ]) {
+          final control = find.byTooltip(label).hitTestable();
+          expect(control, findsOneWidget, reason: reason);
+          expect(
+            tester.getRect(control).overlaps(medallion),
+            isFalse,
+            reason: reason,
+          );
+        }
+        expect(tester.takeException(), isNull, reason: reason);
+      }
+    }
+  });
+
   for (final phase in ['019', '020', '021']) {
     testWidgets(
       'keeps phase $phase artwork clear of the board on compact screens',

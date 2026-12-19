@@ -421,6 +421,7 @@ class StoryPlaque extends StatelessWidget {
     this.wrapSubtitle = false,
     this.horizontalPadding = 15,
     this.topPadding = 13,
+    this.bottomPadding = 10,
     this.animateTitle = false,
     super.key,
   });
@@ -435,6 +436,7 @@ class StoryPlaque extends StatelessWidget {
   final bool wrapSubtitle;
   final double horizontalPadding;
   final double topPadding;
+  final double bottomPadding;
   final bool animateTitle;
 
   @override
@@ -530,7 +532,7 @@ class StoryPlaque extends StatelessWidget {
               horizontalPadding,
               topPadding,
               horizontalPadding,
-              10,
+              bottomPadding,
             ),
             child: animateTitle && !MediaQuery.disableAnimationsOf(context)
                 ? AnimatedSwitcher(

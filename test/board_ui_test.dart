@@ -292,7 +292,8 @@ void main() {
       );
       expect(grid.size.longestSide, lessThanOrEqualTo(480.01), reason: reason);
       expect(number.right < tray.left, split, reason: reason);
-      final top = split ? tray.top : number.top;
+      final header = tester.getRect(find.byKey(const Key('puzzle-header')));
+      final top = split ? tray.top : header.top;
       expect(
         top - 24,
         closeTo(window.height - 20 - tray.bottom, .01),
