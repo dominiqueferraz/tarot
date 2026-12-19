@@ -182,6 +182,27 @@ void main() {
     expect(find.byType(SulfurStages), findsOneWidget);
   });
 
+  testWidgets('Copper, Sulfur and Salt spark together in the orchard', (
+    tester,
+  ) async {
+    final deal = await open(tester, '076');
+    final path = 'D5 C5 C4 B4 B3'.split(' ').map(deal.size.parseCell).toList();
+    expect(deal.inspect(path)!.sparkLines, hasLength(4));
+    final pointer = await trace(tester, deal, path);
+    await pointer.up();
+    await tester.pump();
+    expect(find.byKey(const Key('sulfur-sparks')), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(deal.play(path), isTrue);
+    for (final tile in [
+      ElementTile.copperOre,
+      ElementTile.salt,
+      ElementTile.sulfur,
+    ]) {
+      expect(deal.progress[tile], greaterThan(0));
+    }
+  });
+
   testWidgets('mixed stroke shows its sparks and opens the cracked stone', (
     tester,
   ) async {

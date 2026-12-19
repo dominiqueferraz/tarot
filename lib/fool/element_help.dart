@@ -419,6 +419,11 @@ class _ElementDemo extends StatelessWidget {
                         child: CustomPaint(
                           painter: _HelpGesture(
                             lines,
+                            {
+                              ...path,
+                              ...action.cells,
+                              ...targets,
+                            }.map(at).toList(),
                             tip,
                             time < .54,
                             phase == 0
@@ -454,6 +459,7 @@ class _ElementDemo extends StatelessWidget {
 class _HelpGesture extends CustomPainter {
   _HelpGesture(
     this.line,
+    this.occupied,
     this.tip,
     this.tracing,
     this.rays,
@@ -462,7 +468,7 @@ class _HelpGesture extends CustomPainter {
     this.pitch,
     this.artwork,
   );
-  final List<Offset> line;
+  final List<Offset> line, occupied;
   final List<(Offset, Offset)> rays;
   final bool spark;
   final Offset tip;
@@ -480,12 +486,7 @@ class _HelpGesture extends CustomPainter {
     if (tracing) {
       canvas.drawPath(Path()..addPolygon(line, false), brush);
       canvas.drawCircle(tip, pitch * .25, brush);
-      artwork.paint(
-        canvas,
-        Art.hand,
-        origin: tip + Offset(1, pitch * .09),
-        scale: pitch / 95,
-      );
+      _paintGuideHand(canvas, size, artwork, tip, pitch, occupied);
     }
     if (!tracing) {
       brush.color = (spark ? blue : traceCopper).withValues(
@@ -620,6 +621,7 @@ class _ReservePlacementDemo extends StatelessWidget {
                     child: CustomPaint(
                       painter: _HelpGesture(
                         [pip.center, tip],
+                        [pip.center],
                         tip,
                         true,
                         const [],

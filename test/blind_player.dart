@@ -1,21 +1,56 @@
 import 'dart:math';
 
-import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
-import 'package:tarot_squared/fool/stroke.dart' show BoardSize;
+import 'blind_view.dart';
 
-typedef Tile = ElementTile;
-typedef View = ({
-  BoardSize size,
-  List<Tile> board,
-  Map<Tile, int> goals,
-  int moves,
-  List<int>? hint,
-  bool optional,
-  int rank,
-  bool diamonds,
-  bool sparks,
-  Set<int> anchored,
-});
+export 'blind_view.dart';
+
+String gesture(View view, List<int> path) {
+  final first = view.board[path.first];
+  final last = view.board[path.last];
+  if (path.length == 1) {
+    return first.numbered
+        ? 'tap'
+        : first.popess
+        ? 'book'
+        : first.name;
+  }
+  if (path.first == path.last) {
+    final w = view.size.columns;
+    return path.first ~/ w == path[1] ~/ w || path.first % w == path[1] % w
+        ? 'rectangle'
+        : 'diamond';
+  }
+  if (first == Tile.lovers || last == Tile.lovers) return 'attraction';
+  if (last.blankCard) {
+    return last.stamped
+        ? 'stamp'
+        : last == Tile.blank
+        ? 'fill'
+        : last.name;
+  }
+  if (last.frozen) return 'ice';
+  if (first.traceableElement &&
+      path.any(
+        (i) =>
+            view.board[i].traceableElement && view.board[i].base != first.base,
+      )) {
+    return 'spark';
+  }
+  return first.traceableElement ? first.base.name : 'trace';
+}
+
+Set<int> diamondHits(View view, Tile tip, Iterable<int> area) => {
+  for (final (i, t) in view.board.indexed)
+    if (tip.tracesWith(t) ||
+        t.grain ||
+        t.isIron ||
+        t.frozen ||
+        t == Tile.stone ||
+        view.anchored.contains(i) && t.pip)
+      i,
+  for (final i in area)
+    if (!view.board[i].pip) i,
+};
 
 enum Persona {
   beginner(4, 1, .30, .25, 0),
@@ -44,7 +79,7 @@ typedef _Shape = ({
 
 class _Grid {
   _Grid(this.size);
-  final BoardSize size;
+  final VisibleSize size;
   late final near = List.generate(
     size.cellCount,
     (i) => size.neighbours(i).toList(),
@@ -93,30 +128,68 @@ class _Grid {
   }
 }
 
-class BlindPlayer {
+List<int> _blast(View view, int origin, int i, {required bool estimate}) {
+  final size = view.size, w = size.columns, t = view.board[i];
+  final radius = t.rank == 8 ? 3 : 2;
+  final hits = [i];
+  if (estimate) {
+    for (var dy = -radius; dy <= radius; dy++) {
+      for (var dx = -radius; dx <= radius; dx++) {
+        final a = dx.abs(), b = dy.abs();
+        final cross = (a == 0) != (b == 0);
+        final reaches = switch (t.rank) {
+          2 => a + b == 1,
+          3 => a == 1 && b == 1,
+          4 || 8 => cross,
+          5 => max(a, b) == 1,
+          6 => a == b && a > 0,
+          _ => cross || a == 1 && b == 1,
+        };
+        if (reaches) {
+          final cell = size.cellAt(origin % w + dx, origin ~/ w + dy);
+          if (cell != null && cell != i) hits.add(cell);
+        }
+      }
+    }
+  }
+
+  return hits;
+}
+
+final class BlindPlayer {
   BlindPlayer(this.persona, int seed, {int interest = 0})
     : assert(interest >= 0 && interest <= 100),
       _interest = interest,
       _attentionDraw = Random(seed ^ 0xace),
-      random = Random(seed);
+      _random = Random(seed);
   final Persona persona;
   int _interest;
   Random _attentionDraw;
-  Random random;
+  Random _random;
   double _rust = 0;
 
-  BlindPlayer fork() =>
-      BlindPlayer(persona, 0, interest: _interest).._practice.addAll(_practice);
+  final _lessons = <String>{};
+  final _blastTargets = <Tile>{};
+  String? _recent;
+  int _dealsSinceLesson = 0;
+
+  BlindPlayer fork() => BlindPlayer(persona, 0, interest: _interest)
+    .._practice.addAll(_practice)
+    .._lessons.addAll(_lessons)
+    .._blastTargets.addAll(_blastTargets)
+    .._recent = _recent
+    .._dealsSinceLesson = _dealsSinceLesson;
 
   void beginDeal(int seed, {int? interest, double rust = 0}) {
     if (!(rust >= 0 && rust <= 1)) {
       throw RangeError('Rust must be between zero and one');
     }
     _rust = rust;
+    if (++_dealsSinceLesson > 2) _recent = null;
     if (interest != null) {
       _interest = RangeError.checkValueInInterval(interest, 0, 100);
     }
-    random = Random(seed);
+    _random = Random(seed);
     _attentionDraw = Random(seed ^ 0xace);
     _before = null;
   }
@@ -136,19 +209,39 @@ class BlindPlayer {
     _before = null;
   }
 
-  List<int>? choose(View view, {List<List<int>> rejected = const []}) {
+  void _learn(View view, List<int> hint) {
+    final kind = gesture(view, hint);
+    _recent = kind;
+    _dealsSinceLesson = 0;
+    _lessons.add(kind);
+    if (kind != 'tap') return;
+    const targets = {Tile.tin, Tile.silver, Tile.pope, Tile.iron, Tile.stone};
+    for (final cell in _blast(view, hint.first, hint.first, estimate: true)) {
+      final target = view.board[cell].goalKey;
+      if (targets.contains(target)) _blastTargets.add(target);
+    }
+  }
+
+  List<int>? choose(
+    View view, {
+    List<List<int>> rejected = const [],
+    List<List<int>>? considered,
+  }) {
     final p = persona, board = view.board, size = view.size;
     _before = view.goals;
+    if (view.hint case final hint? when rejected.isEmpty) {
+      _learn(view, hint);
+    }
     if (view.hint != null &&
         rejected.isEmpty &&
-        (!view.optional || random.nextDouble() < .85 - .4 * p.planning)) {
+        (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
     }
     final grid = _grids.putIfAbsent((
       size.columns,
       size.rows,
     ), () => _Grid(size));
-    final goals = view.goals.keys.toList()..shuffle(random);
+    final goals = view.goals.keys.toList()..shuffle(_random);
     final planning = p.planning * (1 - .8 * _rust);
     final focus = goals
         .take(
@@ -162,7 +255,12 @@ class BlindPlayer {
       p.attention + (_practice[goals.first] ?? 0) * .003,
     );
     final depth = max(p.depth, goals.map((g) => g.rank).reduce(max));
-    final seeDiamond = random.nextDouble() < attention * attention;
+    final recall = attention * (1 - .7 * _rust);
+    final seeDiamond =
+        _random.nextDouble() <
+        (_lessons.contains('diamond')
+            ? max(attention * attention, recall)
+            : attention * attention);
     final capacity = [3, 5, 9, 20, 60][p.index];
     final limit = min(
       capacity,
@@ -172,9 +270,12 @@ class BlindPlayer {
     ({List<int> path, double score})? retained;
     final interested =
         _interest > 0 && _attentionDraw.nextDouble() < _interest / 100;
+    ({List<int> path, double score})? remembered;
+    final recallLesson = _lessons.isNotEmpty && _random.nextDouble() < recall;
+    var rememberedPriority = 0, matches = 0;
     var priority = 0;
     var seen = 0;
-    final lapse = random.nextDouble() < p.lapse + .14 * _rust;
+    final lapse = _random.nextDouble() < p.lapse + .14 * _rust;
     double best = -1;
     List<int>? choice;
     final counts = List.filled(Tile.values.length, 0);
@@ -184,6 +285,7 @@ class BlindPlayer {
       double setup = 0,
       bool shape = false,
       bool diamond = false,
+      bool demonstrated = false,
       int challenge = 0,
     }) {
       if (rejected.any(
@@ -201,17 +303,52 @@ class BlindPlayer {
           path.length > 5 && !shape;
       final noticed =
           (!diamond || seeDiamond) &&
-          random.nextDouble() <
+          _random.nextDouble() <
               attention * (1 - _rust * (advanced ? .70 : .20));
       final slot = noticed
-          ? (++seen <= limit ? seen - 1 : random.nextInt(seen))
+          ? (++seen <= limit ? seen - 1 : _random.nextInt(seen))
           : 0;
       final retain = interested && noticed && !lapse && challenge > priority;
-      if (slot >= limit && !retain) return;
+      final kind = recallLesson && noticed && !lapse
+          ? gesture(view, path)
+          : null;
+      final familiar = kind != null && _lessons.contains(kind);
+      final learnedFill =
+          familiar &&
+          board[path.last].blankCard &&
+          focus.any((g) => g.numbered && g.rank == path.length - 1);
+      var remember = false;
+      if (familiar) {
+        final target = board[path.first];
+        final relevant =
+            learnedFill && view.moves > 1 ||
+            (target.numbered || target.traceableElement) &&
+                focus.contains(target.goalKey);
+        final weight = kind == _recent || demonstrated
+            ? 3
+            : relevant
+            ? 2
+            : 1;
+        if (weight > rememberedPriority) {
+          rememberedPriority = weight;
+          matches = 0;
+        }
+        if (weight == rememberedPriority) {
+          remember = ++matches == 1 || _random.nextInt(matches) == 0;
+        }
+      }
+      if (slot >= limit && !retain && !remember) return;
       if (!noticed && samples.isNotEmpty) return;
       var value = 0.0;
       var volume = 0;
-      for (final i in hits) {
+      final affected = hits.toSet();
+      final salt = affected.where((i) => board[i].grain).toList();
+      while (salt.isNotEmpty) {
+        for (final cell in grid.near[salt.removeLast()]) {
+          if (board[cell].grain && affected.add(cell)) salt.add(cell);
+        }
+      }
+      for (final i in affected) {
         final t = board[i];
         if (t == Tile.water) continue;
         volume++;
@@ -224,18 +361,21 @@ class BlindPlayer {
       for (final g in focus) {
         counts[g.index] = 0;
       }
+      final setupWeight = learnedFill ? max(.5, planning) : planning;
       final score = noticed
           ? 1 +
                 (lapse
-                    ? random.nextDouble()
+                    ? _random.nextDouble()
                     : sqrt(value) +
                           volume * .035 +
-                          setup * (view.moves > 1 ? planning : 0) +
+                          setup * (view.moves > 1 ? setupWeight : 0) +
                           (shape ? .2 : 0) +
-                          random.nextDouble() * (1.25 - attention))
-          : random.nextDouble();
+                          (demonstrated && familiar ? .35 : 0) +
+                          _random.nextDouble() * (1.25 - attention))
+          : _random.nextDouble();
       if (noticed) {
         final entry = (path: List<int>.of(path), score: score);
+        if (remember) remembered = entry;
         if (retain) {
           retained = entry;
           priority = challenge;
@@ -281,44 +421,26 @@ class BlindPlayer {
       }
       final path = [...c.skip(start), ...c.take(start), c[start]];
       final hits = shape.diamond
-          ? <int>{
-              for (var j = 0; j < board.length; j++)
-                if (t.tracesWith(board[j])) j,
-              for (final j in shape.area)
-                if (!board[j].pip) j,
-            }
+          ? diamondHits(view, t, shape.area)
           : shape.area;
       consider(path, hits, shape: true, diamond: shape.diamond);
     }
     final w = size.columns;
     void considerCard(int origin, int i) {
-      final t = board[i];
-      final radius = t.rank == 8 ? 3 : 2;
-      final hits = [i];
-      if (planning > 0) {
-        for (var dy = -radius; dy <= radius; dy++) {
-          for (var dx = -radius; dx <= radius; dx++) {
-            final a = dx.abs(), b = dy.abs();
-            final cross = (a == 0) != (b == 0);
-            final reaches = switch (t.rank) {
-              2 => a + b == 1,
-              3 => a == 1 && b == 1,
-              4 || 8 => cross,
-              5 => max(a, b) == 1,
-              6 => a == b && a > 0,
-              _ => cross || a == 1 && b == 1,
-            };
-            if (reaches) {
-              final cell = size.cellAt(origin % w + dx, origin ~/ w + dy);
-              if (cell != null && cell != i) hits.add(cell);
-            }
-          }
-        }
-      }
+      final hits = _blast(
+        view,
+        origin,
+        i,
+        estimate: planning > 0 || recallLesson && _lessons.contains('tap'),
+      );
+      final demonstrated =
+          _blastTargets.isNotEmpty &&
+          hits.any((j) => _blastTargets.contains(board[j].goalKey));
       final chained = hits.where((j) => j != i && board[j].numbered).length;
       consider(
         origin == i ? [i] : [origin, i],
         hits,
+        demonstrated: demonstrated,
         setup: chained * .3,
         challenge: origin != i || chained > 0 ? 1 : 0,
       );
@@ -371,8 +493,19 @@ class BlindPlayer {
             consider([...path, j], path, setup: .4);
           } else if (path.length < depth &&
               (t.tracesWith(next) ||
-                  next == Tile.wild && (t.pip || t.element) ||
-                  view.sparks && t.element && next.element)) {
+                  next == Tile.wild &&
+                      (t.pip ||
+                          t.element &&
+                              !path.any(
+                                (i) =>
+                                    board[i].isCopper ||
+                                    board[i] == Tile.mercury,
+                              )) ||
+                  view.sparks &&
+                      t.traceableElement &&
+                      next.traceableElement &&
+                      (next.element ||
+                          !path.any((i) => board[i] == Tile.wild)))) {
             path.add(j);
             var setup = 0.0;
             if (planning >= .75 && view.moves > 1) {
@@ -392,9 +525,11 @@ class BlindPlayer {
             final spark =
                 interested &&
                 view.sparks &&
-                t.element &&
+                t.traceableElement &&
                 path.any(
-                  (cell) => board[cell].base != t.base && board[cell].element,
+                  (cell) =>
+                      board[cell].base != t.base &&
+                      board[cell].traceableElement,
                 );
             consider(path, path, setup: setup, challenge: spark ? 1 : 0);
             trace();
@@ -405,9 +540,13 @@ class BlindPlayer {
 
       trace();
     }
+    if (remembered != null && !samples.contains(remembered)) {
+      samples.last = remembered!;
+    }
     if (retained != null && !samples.contains(retained)) {
       samples[0] = retained!;
     }
+    considered?.addAll(samples.map((sample) => sample.path));
     for (final sample in samples) {
       if (sample.score > best) {
         best = sample.score;

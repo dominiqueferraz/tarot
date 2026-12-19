@@ -5,7 +5,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_play_calibration.dart';
 import 'orchard_replays.dart';
 
 void main() {
@@ -78,22 +77,6 @@ void main() {
     expect(d.play([at('B5')]), isTrue);
     expect(d.progress[ElementTile.copperOre], 1);
     expect(d.progress[ElementTile.six], 1);
-  });
-
-  test('097 keeps average-player clears in Extra Hard range', () {
-    final puzzle = levels[96];
-    final attempts = [
-      for (var seed = 10000; seed < 10256; seed++)
-        simulateElementPlayer(
-          puzzle,
-          seed,
-          ElementPlayer.average,
-          authoredLimit: puzzle.limit,
-        ),
-    ];
-    final interval = ElementCohort(attempts, puzzle).interval(puzzle.limit);
-    expect(interval.$1, lessThanOrEqualTo(.30));
-    expect(interval.$2, greaterThanOrEqualTo(.20));
   });
 
   for (final number in [91, 100]) {

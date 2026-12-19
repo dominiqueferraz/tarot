@@ -1,0 +1,170 @@
+typedef View = ({
+  VisibleSize size,
+  List<Tile> board,
+  Map<Tile, int> goals,
+  int moves,
+  List<int>? hint,
+  bool optional,
+  int rank,
+  bool diamonds,
+  bool sparks,
+  Set<int> anchored,
+});
+
+final class VisibleSize {
+  const VisibleSize(this.columns, this.rows);
+
+  final int columns;
+  final int rows;
+
+  int get cellCount => columns * rows;
+  String cellLabel(int cell) {
+    var column = columnOf(cell) + 1;
+    var letters = '';
+    while (column > 0) {
+      column--;
+      letters = String.fromCharCode(65 + column % 26) + letters;
+      column ~/= 26;
+    }
+    return '$letters${rowOf(cell) + 1}';
+  }
+
+  int columnOf(int cell) => cell % columns;
+  int rowOf(int cell) => cell ~/ columns;
+
+  int? cellAt(int column, int row) {
+    if (column < 0 || column >= columns || row < 0 || row >= rows) {
+      return null;
+    }
+    return row * columns + column;
+  }
+
+  Iterable<int> neighbours(int cell) sync* {
+    final column = columnOf(cell);
+    final row = rowOf(cell);
+    if (column > 0) yield cell - 1;
+    if (column < columns - 1) yield cell + 1;
+    if (row > 0) yield cell - columns;
+    if (row < rows - 1) yield cell + columns;
+  }
+}
+
+enum Tile {
+  wand,
+  cup,
+  sword,
+  coin,
+  water,
+  blank,
+  two(null, 2),
+  three(null, 3),
+  four(null, 4),
+  fool,
+  salt,
+  semi,
+  crystal,
+  wand2(wand, 2),
+  wand3(wand, 3),
+  wand4(wand, 4),
+  cup2(cup, 2),
+  cup3(cup, 3),
+  cup4(cup, 4),
+  sword2(sword, 2),
+  sword3(sword, 3),
+  sword4(sword, 4),
+  coin2(coin, 2),
+  coin3(coin, 3),
+  coin4(coin, 4),
+  sulfur,
+  kindled,
+  stone,
+  magician,
+  wild,
+  mercury,
+  cracked,
+  popessRow,
+  popessColumn,
+  frozenWand(wand),
+  frozenCup(cup),
+  frozenSword(sword),
+  frozenCoin(coin),
+  five(null, 5),
+  wand5(wand, 5),
+  cup5(cup, 5),
+  sword5(sword, 5),
+  coin5(coin, 5),
+  copperOre,
+  moltenCopper,
+  copperIngot,
+  six(null, 6),
+  wand6(wand, 6),
+  cup6(cup, 6),
+  sword6(sword, 6),
+  coin6(coin, 6),
+  empress,
+  emperor,
+  press,
+  iron,
+  warpedIron,
+  tin,
+  pope,
+  seven(null, 7),
+  wand7(wand, 7),
+  cup7(cup, 7),
+  sword7(sword, 7),
+  coin7(coin, 7),
+  silver,
+  lovers,
+  eight(null, 8),
+  wand8(wand, 8),
+  cup8(cup, 8),
+  sword8(sword, 8),
+  coin8(coin, 8),
+  stampedWand(wand),
+  stampedCup(cup),
+  stampedSword(sword),
+  stampedCoin(coin);
+
+  const Tile([this.cardSuit, this.rank = 0]);
+  final Tile? cardSuit;
+  final int rank;
+  bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
+  bool get isIron => this == iron || this == warpedIron;
+  bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
+  bool get popess => this == popessRow || this == popessColumn;
+  bool get stamped => index >= stampedWand.index && index <= stampedCoin.index;
+  bool get blankCard =>
+      this == blank || stamped || this == cracked || this == press;
+  bool acceptsTrace(Tile suit) => blankCard && (!stamped || cardSuit == suit);
+  bool absorbs(Tile suit) => this == blank || stamped && cardSuit == suit;
+  bool get pip => index <= coin.index;
+  bool get grain => index >= salt.index && index <= crystal.index;
+  bool get isSulfur => index >= sulfur.index && index <= kindled.index;
+  bool get element => grain || isSulfur;
+  bool get traceableElement => element || isCopper || this == mercury;
+  Tile get base => grain
+      ? salt
+      : isSulfur
+      ? sulfur
+      : isCopper
+      ? copperOre
+      : this;
+  Tile get goalKey => switch (rank) {
+    2 => two,
+    3 => three,
+    4 => four,
+    5 => five,
+    6 => six,
+    7 => seven,
+    8 => eight,
+    _ => isIron ? iron : base,
+  };
+  int get hits => switch (this) {
+    crystal => 3,
+    semi || iron => 2,
+    _ => 1,
+  };
+  bool tracesWith(Tile other) =>
+      traceableElement ? other.base == base : pip && this == other;
+  bool get numbered => rank > 0;
+}

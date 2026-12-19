@@ -20,7 +20,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills and 
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
 | 009 · Night Fishing | Reprise | Cups and Coins | Keep a Three for a refill or tap now to complete the nearer quota. |
 | 010 · Market Day | Combination | All four suits | Use a large square for several counters, then trace whichever suit the square missed. |
-| 011 · The Crossing | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands before the pip clears. |
+| 011 · The Crossing | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, link B3–B4. The connected grain at C4 softens too. Tap the Two at A3 to collect all three. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands that falls to E5. |
 | 012 · The Ferry Bell | Practice | Salt, Twos | Clear the Salt at C2–D2 or A3–A4 before it hardens. Keep the Two at B4 for the lower pair. |
 | 013 · The Upper Basin | Reprise | Salt, Threes | Choose between the top pair at B1–C1 and the lower pair at E4–E5. Save a blank for a Three. |
 | 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
@@ -31,7 +31,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills and 
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
-| 022 · Slack Water | Reserve practice | Salt, Threes | The optional example starts with C3–D3. Then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4 and charges the gauge. If the Fool arrives, choose whether to shuffle before spending the Three. |
+| 022 · Slack Water | Reserve practice | Salt, Threes | The optional example starts with C3–D3. Then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4. The shared Salt hits bring the gauge increase to 35 percentage points. If the Fool arrives, choose whether to shuffle before spending the Three. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
@@ -56,20 +56,20 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
 | 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 1 Cup | — | — |
 | 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
-| 011 | 10★★★ | 10★★★ | 10★★★ | A3 A2 → C1 H1 H6 C6 C1 | 32★† | 8 Salt, 2 Twos | 11★★★ | 10★★★ / 11★★★ |
-| 012 | 9★★★ | 12★★★ | 10★★★ | D3 D4 → A4 A3 | 31★† | 7 Salt, 3 Twos | 12★★★ | 12★★★ / 26★ |
-| 013 | 9★★★ | 9★★★ | 9★★★ | B4 B3 → E4 E5 | 29★† | 7 Salt, 3 Threes | 9★★★ | 9★★★ / 29★ |
-| 014 | 8★★★ | 8★★★ | 10★★★ | F5 E5 → B1 B2 | 27★† | 9 Salt, 3 Twos | 10★★★ | 10★★★ / 6★★★ |
-| 015 | 18★★★ | 9★★★ | 10★★★ | C5 C4 → A4 B4 | 32★† | 7 Salt, 3 Threes | 9★★★ | 9★★★ / 32★ |
-| 016 | 6★★★ | 6★★★ | 6★★★ | D7 C7 → F1 F2 G2 G3 | 30★† | 6 Salt, 1 Two | 6★★★ | 6★★★ / 26★ |
-| 017 | 5★★★ | 10★★★ | 5★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 9 Salt, 3 Twos | — | 8★★★ / 22★ |
-| 018 | 9★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 4 Salt, 2 Threes | 8★★★ | 21★ / 25★ |
-| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 34★† | 2 Salt, 2 Twos, 2 Threes | 9★★★ | 24★★ / 27★★ |
-| 020 | 8★★★ | 8★★★ | 9★★★ | E2 E3 → B1 H1 H5 B5 B1 | 28★† | 11 Salt, 2 Threes | 9★★★ | 8★★★ / 16★★★ |
-| 021 | 9★★★ | 8★★★ | 7★★★ | A4 B4 B5 A5 A4 → F4 F5 E5 E4 | 24★† | 4 Salt | 8★★★ | 8★★★ / 8★★★ |
-| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 4 Salt, 2 Threes | 10★★★ | 19★★★ / 23★★ |
-| 023 | 11★★★ | 9★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 4 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
-| 024 | 6★★★ | 9★★★ | 13★★★ | C3 C4 B4 → A2 D2 D5 A5 A2 | 23★† | 1 Four | 6★★★ | 9★★★ / 9★★★ |
+| 011 | 16★★★ | 12★★★ | 11★★★ | A3 A2 → E1 H1 H6 E6 E1 | 36★† | 1 Two | 14★★★ | 31★ / 10★★★ |
+| 012 | 7★★★ | 13★★★ | 20★★ | E2 D2 C2 → C2 | 28★† | 4 Salt, 2 Twos | 20★★ | 17★★★ / 20★★ |
+| 013 | 18★★★ | 8★★★ | 14★★★ | B4 B3 → E4 E5 | 34★† | 1 Salt | 10★★★ | 10★★★ / 10★★★ |
+| 014 | 18★★★ | 10★★★ | 20★★★ | F5 E5 → B1 B2 | 34★† | 8 Salt, 1 Two | 26★★ | 13★★★ / 11★★★ |
+| 015 | 7★★★ | 12★★★ | 14★★★ | C5 C4 → A4 B4 | 25★† | 8 Salt | 15★★★ | 10★★★ / 15★★★ |
+| 016 | 6★★★ | 6★★★ | 6★★★ | D7 C7 → F1 F2 G2 G3 | 30★† | 6 Salt, 1 Two | 6★★★ | 14★★★ / 6★★★ |
+| 017 | 10★★★ | 20★ | 10★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 11 Salt, 6 Twos | — | 15★★★ / 20★ |
+| 018 | 15★★★ | 21★★ | 13★★★ | H4 → B2 | 30★† | 7 Salt | 24★★ | 11★★★ / 15★★★ |
+| 019 | 15★★★ | 17★★★ | 16★★★ | A4 B4 B3 → C5 | 31★† | 1 Salt | 16★★★ | 17★★★ / 15★★★ |
+| 020 | 4★★★ | 6★★★ | 6★★★ | E2 E3 → B1 H1 H5 B5 B1 | 30★† | 1 Salt | 4★★★ | 10★★★ / 9★★★ |
+| 021 | 9★★★ | 7★★★ | 11★★★ | A4 B4 B5 A5 A4 → F4 F5 E5 E4 | 36★† | 3 Twos | 7★★★ | 15★★★ / 12★★★ |
+| 022 | 20★★★ | 20★★★ | 15★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 34★† | 2 Salt | 32★ | 10★★★ / 20★★★ |
+| 023 | 7★★★ | 7★★★ | 7★★★ | E2 E3 E4 E5 F5 → F5 | 36★† | 1 Four | 14★★★ | 17★★★ / 9★★★ |
+| 024 | 4★★★ | 10★★★ | 4★★★ | A4 A5 B5 B6 C6 → C2 G2 G8 C8 C2 | 20★† | 2 Fours | 4★★★ | 11★★★ / 17★ |
 
 On 016 the additional `fourRemaining` replay completes both goals on move 26, including the three compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.
 
@@ -77,11 +77,11 @@ On 016 the additional `fourRemaining` replay completes both goals on move 26, in
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 5★★★ / 8★★★ | 10★★★ | E1 on move 4 after the diamond or D1 on move 3 after the square |
-| 022 | Fool | 25★ | 10★★★ | F6 on move 7 |
-| 024 | Fool | 10★★★ | 6★★★ | C4 on move 4 |
+| 021 | Fool | 5★★★ or 12★★★ | 9★★★ | E1 on move 4 or D1 on move 3 |
+| 022 | Fool | 20★★★ | 28★ | E6 on move 19 |
+| 024 | Fool | 17★ | 4★★★ | B2 on move 7 |
 
-On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. The Salt diamond collects eight grains and sets up a five-move clear using the second Fool. The Swords square leads to an eight-move route without diamonds. [Shuffle checks](../../test/element_campaign_test.dart)
+On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. The Salt diamond collects eight grains and sets up a five-move clear using the second Fool. The Swords square leads to a seven-move route without diamonds. [Shuffle checks](../../test/element_campaign_test.dart)
 
 ### Earlier balance evidence
 
@@ -99,7 +99,7 @@ The average-player holdout clears 194 of 256 attempts at the Drawbridge, 195 on 
 
 The reference, alternate and recovery take 14, 15 and 15 moves on 016, 10, 11 and 11 on 017, and 10 each on 018. Each board has a saved loss, a last-move win and wins that complete the Salt and rank counters in opposite orders. [Saved routes](../../test/element_replays.dart)
 
-With staged refills, The Broken Road's reference, alternate and recovery take five, eight and six moves. The saved wins see eight or nine grains in the whole deal and at most four on the board together. Average-player simulations cleared 190 and 202 of 256 attempts. Learner simulations cleared 140 and 138. [Current replays](../../test/element_replays.dart) · [Calibration baseline](../../test/element_calibration_baseline.json)
+With staged refills, The Broken Road's reference, alternate and recovery take five, eight and six moves. The saved wins see eight or nine grains in the whole deal and at most four on the board together. Average-player simulations cleared 190 and 202 of 256 attempts. Learner simulations cleared 140 and 138. [Current replays](../../test/element_replays.dart)
 
 
 All three revised boards cleared by touch in Scenic on the background iPhone 18 Pro simulator running iOS 27.0. [Touch replay](../../integration_test/element_campaign_test.dart)

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
-import 'package:tarot_squared/fool/stroke.dart';
 
 import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
@@ -17,7 +16,7 @@ View line(
   Map<Tile, int> goals = const {Tile.two: 1},
   List<int>? hint,
 }) => (
-  size: BoardSize(tiles.length, 1),
+  size: VisibleSize(tiles.length, 1),
   board: tiles,
   goals: goals,
   moves: moves,
@@ -116,11 +115,17 @@ void main() {
     for (final system in System.values) {
       final deal = TrialDeal(puzzles[48], History(system)..support = 2, 2);
       for (final goal in deal.level.goals.keys.where((g) => g.numbered)) {
-        deal.evidence[goal] = RankEvidence()..missed = 5;
+        deal.evidence[goal.visibleTile] = RankEvidence()..missed = 5;
       }
-      final player = GuideCheck(deal);
-      deal.run(player);
-      expect(player.freeTurns, greaterThan(0));
+      var freeTurns = 0;
+      deal.run(
+        BlindPlayer(Persona.beginner, 37),
+        onView: (view) {
+          expect(view.hint, deal.lesson);
+          if (view.hint == null) freeTurns++;
+        },
+      );
+      expect(freeTurns, greaterThan(0));
     }
   });
   test(
@@ -165,16 +170,4 @@ void main() {
       }
     },
   );
-}
-
-class GuideCheck extends BlindPlayer {
-  GuideCheck(this.deal) : super(Persona.beginner, 37);
-  final TrialDeal deal;
-  int freeTurns = 0;
-  @override
-  List<int>? choose(View view, {List<List<int>> rejected = const []}) {
-    expect(view.hint, deal.lesson);
-    if (view.hint == null) freeTurns++;
-    return super.choose(view, rejected: rejected);
-  }
 }

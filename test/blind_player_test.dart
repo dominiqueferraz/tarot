@@ -3,20 +3,393 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
-import 'package:tarot_squared/fool/stroke.dart';
 
 import 'blind_calibration.dart';
+import 'blind_journey.dart' show JourneyDeal;
+import 'blind_metrics.dart';
 import 'blind_player.dart';
 
 void main() {
+  test('the player runs with only visible data and the Dart SDK', () async {
+    final scratch = Directory.systemTemp.createTempSync('blind-player-');
+    addTearDown(() => scratch.deleteSync(recursive: true));
+    for (final name in ['blind_player.dart', 'blind_view.dart']) {
+      final source = File('test/$name').readAsStringSync();
+      final directives = RegExp(r'\b(?:import|export|part)\b[^;]*;')
+          .allMatches(source)
+          .map((m) => m[0]);
+      expect(
+        directives,
+        name == 'blind_player.dart'
+            ? [
+                "import 'dart:math';",
+                "import 'blind_view.dart';",
+                "export 'blind_view.dart';",
+              ]
+            : isEmpty,
+      );
+      File('${scratch.path}/$name').writeAsStringSync(source);
+    }
+    File('${scratch.path}/packages.json')
+        .writeAsStringSync('{"configVersion":2,"packages":[]}');
+    File('${scratch.path}/play.dart').writeAsStringSync("""
+import 'blind_player.dart';
+
+void main() {
+  final View view = (
+    size: const VisibleSize(3,1),board: const [Tile.cup,Tile.cup,Tile.cup],
+    goals: const {Tile.cup: 2},moves: 1,hint:null,optional:false,
+    rank:2,diamonds:false,sparks:false,anchored:const <int>{},
+  );
+  if (BlindPlayer(Persona.average,7).choose(view) == null) throw StateError('No trace');
+}
+""");
+    final result = await Process.run(
+      '${Platform.environment['FLUTTER_ROOT']}/bin/dart',
+      ['--packages=packages.json', 'play.dart'],
+      workingDirectory: scratch.path,
+    );
+    expect(result.exitCode, 0, reason: result.stderr.toString());
+  });
+
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
+
+  test('the stamp example is visible once and the reserve is absent', () {
+    final deal = ElementDeal(puzzles[40]);
+    final view = visible(deal);
+    expect(view.hint, deal.level.suggestions.first);
+    expect(view.optional, isTrue);
+    expect(gesture(view, view.hint!), 'stamp');
+    expect(() => view.hint!.clear(), throwsUnsupportedError);
+    expect(deal.play(view.hint!), isTrue);
+    expect(visible(deal).hint, isNull);
+    expect(visible(ElementDeal(puzzles[21])).hint, isNull);
+  });
+
+  test('a taught fill transfers to new cells, suits and ranks within the attention limit', () {
+    final lesson = visible(ElementDeal(puzzles[4]));
+    final fresh = BlindPlayer(Persona.beginner, 0);
+    final trained = fresh.fork();
+    expect(trained.choose(lesson), lesson.hint);
+    final next = (
+      size: const VisibleSize(6, 3),
+      board: [
+        ...List.filled(12, Tile.coin2),
+        Tile.sword,
+        Tile.sword,
+        Tile.sword,
+        Tile.sword,
+        Tile.blank,
+        Tile.water,
+      ],
+      goals: {Tile.four: 1},
+      moves: 6,
+      hint: null,
+      optional: false,
+      rank: 4,
+      diamonds: false,
+      sparks: false,
+      anchored: <int>{},
+    );
+    int builds(BlindPlayer player) {
+      var n = 0;
+      for (var seed = 0; seed < 256; seed++) {
+        player.beginDeal(seed);
+        final paths = <List<int>>[];
+        final move = player.choose(next, considered: paths);
+        expect(paths.length, lessThanOrEqualTo(3));
+        if (move!.last == 16 && move.length == 5) n++;
+      }
+      return n;
+    }
+
+    final copy = trained.fork();
+    final count = builds(trained);
+    expect(builds(copy), count);
+    expect(count, greaterThan(builds(fresh)));
+    expect(count, lessThan(256));
+    expect(builds(fresh), builds(BlindPlayer(Persona.beginner, 0)));
+  });
+
+  test('watching a diamond increases recognition without unlocking it', () {
+    final player = BlindPlayer(Persona.casual, 0);
+    final lesson = visible(ElementDeal(puzzles[15]));
+    expect(player.choose(lesson), lesson.hint);
+    const x = Tile.water, c = Tile.coin;
+    int spotted(BlindPlayer bot, bool enabled) {
+      final view = (
+        size: const VisibleSize(3, 3),
+        board: [x, c, x, c, x, c, x, c, x],
+        goals: {c: 1},
+        moves: 5,
+        hint: null,
+        optional: false,
+        rank: 3,
+        diamonds: enabled,
+        sparks: false,
+        anchored: <int>{},
+      );
+      var count = 0;
+      for (var seed = 0; seed < 256; seed++) {
+        bot.beginDeal(seed);
+        final paths = <List<int>>[];
+        bot.choose(view, considered: paths);
+        if (paths.isNotEmpty) count++;
+      }
+      return count;
+    }
+
+    expect(spotted(player, false), 0);
+    expect(
+      spotted(player, true),
+      greaterThan(spotted(BlindPlayer(Persona.casual, 0), true)),
+    );
+  });
+
+  test(
+    'a demonstrated blast target transfers independently of a generic tap',
+    () {
+      final view = (
+        size: const VisibleSize(5, 5),
+        board: List.filled(25, Tile.coin2)..[12] = Tile.pope,
+        goals: {Tile.salt: 1},
+        moves: 5,
+        hint: null,
+        optional: false,
+        rank: 7,
+        diamonds: true,
+        sparks: true,
+        anchored: <int>{},
+      );
+      int aimed(int lesson) {
+        final player = BlindPlayer(Persona.casual, 0);
+        player.choose(visible(ElementDeal(puzzles[lesson - 1])));
+        var hits = 0;
+        for (int seed = 0; seed < 256; seed++) {
+          player.beginDeal(seed);
+          final paths = <List<int>>[];
+          player.choose(view, considered: paths);
+          if (paths.any((p) => {7, 11, 13, 17}.contains(p.first))) hits++;
+        }
+        return hits;
+      }
+
+      expect(aimed(131), greaterThan(aimed(121)));
+    },
+  );
+
+  test('journey observation leaves persistent blind decisions unchanged', () {
+    final player = BlindPlayer(Persona.average, 7);
+    final control = BlindPlayer(Persona.average, 7);
+    var longest = 0;
+    for (final puzzle in puzzles) {
+      player.beginDeal(7);
+      control.beginDeal(7);
+      final deal = JourneyDeal();
+      final run = playBlind(puzzle, player, onTurn: deal.record);
+      final plain = playBlind(puzzle, control);
+      expect(run.left, plain.left);
+      expect(run.moves, plain.moves);
+      expect(run.stars, plain.stars);
+      expect(run.choices.opening, plain.choices.opening);
+      expect(run.choices.used, plain.choices.used);
+      expect(deal.guided + deal.free, run.moves);
+      expect(deal.actions.keys.toSet(), run.choices.used);
+      expect(deal.actions.keys, containsAll(deal.unaided));
+      if (puzzle.elements!.guide.isEmpty &&
+          puzzle.elements!.suggestions.isEmpty) {
+        expect(deal.unaided, run.choices.used);
+      }
+      expect(deal.triggers.values.fold(0, (a, b) => a + b), deal.combos);
+      expect(deal.peak >= 3, deal.big > 0);
+      expect(deal.first == 0, deal.combos == 0);
+      expect(deal.productive, lessThanOrEqualTo(deal.combos));
+      expect(deal.comboUnits, greaterThanOrEqualTo(deal.productive));
+      expect(
+        deal.comboUnits + deal.otherUnits,
+        deal.progress.values.fold<int>(0, (a, b) => a + b),
+      );
+      if (deal.guided == 0) {
+        final quota = puzzle.elements!.goals.values.fold<int>(
+          0,
+          (a, b) => a + b,
+        );
+        final left = run.left.values.fold<int>(0, (a, b) => a + b);
+        expect(deal.comboUnits + deal.otherUnits, quota - left);
+      }
+      if (deal.peak > longest) longest = deal.peak;
+    }
+    expect(longest, greaterThanOrEqualTo(3));
+  });
+
+  test(
+    'blind snapshots collapse indistinguishable stages and hide future lessons',
+    () {
+      final deal = ElementDeal(puzzles.last);
+      deal.board.setAll(0, [
+        ElementTile.settling,
+        ElementTile.fractured,
+        ElementTile.forming,
+        ElementTile.chipped,
+        ElementTile.kindling,
+        ElementTile.burning,
+      ]);
+      final v = visible(deal);
+      expect(v.board.take(6), [
+        Tile.salt,
+        Tile.salt,
+        Tile.semi,
+        Tile.semi,
+        Tile.sulfur,
+        Tile.kindled,
+      ]);
+      deal.board.setAll(0, [
+        ElementTile.salt,
+        ElementTile.salt,
+        ElementTile.semi,
+        ElementTile.semi,
+        ElementTile.sulfur,
+        ElementTile.kindled,
+      ]);
+      final equivalent = visible(deal);
+      expect(v.board, equivalent.board);
+      for (final persona in Persona.values) {
+        expect(
+          BlindPlayer(persona, 47).choose(v),
+          BlindPlayer(persona, 47).choose(equivalent),
+        );
+      }
+      expect(v.optional, isFalse);
+      expect(v.hint, isNull);
+      expect(() => v.anchored.clear(), throwsUnsupportedError);
+    },
+  );
+
+  test('Purification estimates one hit per visible target including distant obstacles', () {
+    final view = (
+      size: const VisibleSize(5, 3),
+      board: [
+        Tile.cup,
+        Tile.cup,
+        Tile.wand,
+        Tile.salt,
+        Tile.semi,
+        Tile.cup,
+        Tile.crystal,
+        Tile.cup,
+        Tile.iron,
+        Tile.warpedIron,
+        Tile.frozenSword,
+        Tile.cup,
+        Tile.stone,
+        Tile.wand,
+        Tile.sulfur,
+      ],
+      goals: {Tile.salt: 3},
+      moves: 5,
+      hint: null,
+      optional: false,
+      rank: 3,
+      diamonds: true,
+      sparks: false,
+      anchored: {13},
+    );
+    expect(diamondHits(view, Tile.cup, [1, 5, 6, 7, 11]), {
+      0,
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+    });
+    final spark = (
+      size: view.size,
+      board: [...view.board.take(13), Tile.salt, Tile.sulfur],
+      goals: view.goals,
+      moves: view.moves,
+      hint: null,
+      optional: false,
+      rank: view.rank,
+      diamonds: true,
+      sparks: true,
+      anchored: <int>{},
+    );
+    final forward = Choices()..record(spark, [13, 14]);
+    final back = Choices()..record(spark, [14, 13]);
+    expect(forward.used, {'spark'});
+    expect(forward.opening, isNot(back.opening));
+    expect(gesture(view, [1, 5, 11, 7, 1]), 'diamond');
+    expect(gesture(view, [1, 7, 11, 5, 1]), 'diamond');
+  });
+
+  test('a blind player can discover a Copper and Mercury spark from visible pieces', () {
+    final view = (
+      size: const VisibleSize(3, 3),
+      board: [Tile.mercury, Tile.copperIngot, ...List.filled(7, Tile.water)],
+      goals: {Tile.mercury: 1, Tile.copperOre: 1},
+      moves: 3,
+      hint: null,
+      optional: false,
+      rank: 6,
+      diamonds: true,
+      sparks: true,
+      anchored: <int>{},
+    );
+    final path = BlindPlayer(Persona.average, 0).choose(view)!;
+    expect(path, unorderedEquals([0, 1]));
+    expect(gesture(view, path), 'spark');
+  });
+
+  test('choice statistics count attempts, merge equivalent openings and exclude forced play', () {
+    final forced = visible(ElementDeal(puzzles.first));
+    final v = visible(ElementDeal(puzzles.last));
+    final w = v.size.columns;
+    final a = Choices()..record(forced, forced.hint!);
+    expect(a.opening, isNull);
+    expect(a.used, isEmpty);
+    a.record(v, [1, 2, w + 2, w + 1, 1]);
+    a.record(v, [2, 1, w + 1, w + 2, 2]);
+    final b = Choices()..record(v, [w + 1, w + 2, 2, 1, w + 1]);
+    final c = Choices()..record(v, [1, w, 2 * w + 1, w + 2, 1]);
+    final stats = ChoiceStats()
+      ..add(a, true, 6)
+      ..add(b, false, 20);
+    stats.merge(
+      ChoiceStats()
+        ..add(b, true, 8)
+        ..add(c, true, 10),
+    );
+    expect(stats.columns(4, 1, 3), [
+      'diamond=1 rectangle=3',
+      'diamond=1 rectangle=2',
+      2,
+      2,
+      'rectangle@B1-C1-B2-C2',
+      '0.6667',
+      '0.6667',
+      '1.0000',
+      '7.0000',
+      '10.0000',
+      '0.5000',
+      '1.8899',
+    ]);
+    expect(ChoiceStats().columns(1, 0, 0).skip(5).take(5), everyElement(''));
+  });
 
   test('forced hints are followed and snapshots survive engine turns', () {
     final deal = ElementDeal(puzzles.first);
     final snapshot = visible(deal);
-    final opening = List.of(deal.board);
+    final opening = List.of(deal.board.map((t) => t.visibleTile));
     for (final p in Persona.values) {
       expect(BlindPlayer(p, 12).choose(snapshot), deal.lesson);
     }
@@ -27,6 +400,34 @@ void main() {
     expect(() => snapshot.goals.clear(), throwsUnsupportedError);
     expect(() => snapshot.hint!.clear(), throwsUnsupportedError);
   });
+
+  test(
+    'deal draws preserve lessons and cannot inform free opening decisions',
+    () {
+      final a = blindDeals(source, 73);
+      final b = blindDeals(source, 174);
+      final repeat = blindDeals(source, 73);
+      for (final (i, puzzle) in puzzles.indexed) {
+        final first = a[i].elements!;
+        expect(first.seed, repeat[i].elements!.seed);
+        expect(first.opening, puzzle.elements!.opening);
+        if (first.guide.isNotEmpty) {
+          expect(first.seed, puzzle.elements!.seed);
+          continue;
+        }
+        expect(first.seed, isNot(b[i].elements!.seed));
+        final left = visible(ElementDeal(a[i]));
+        final right = visible(ElementDeal(b[i]));
+        for (final profile in Persona.values) {
+          expect(
+            BlindPlayer(profile, 42).choose(left),
+            BlindPlayer(profile, 42).choose(right),
+            reason: puzzle.id,
+          );
+        }
+      }
+    },
+  );
 
   test('a different hidden refill seed cannot change the first choice', () {
     final index = puzzles.indexWhere((p) => p.elements!.guide.isEmpty);
@@ -52,7 +453,7 @@ void main() {
       bool diamonds = false,
     }) {
       final view = (
-        size: const BoardSize(3, 3),
+        size: const VisibleSize(3, 3),
         board: board,
         goals: {Tile.cup: 3},
         moves: 5,
@@ -103,7 +504,7 @@ void main() {
 
   test('interest keeps long builds in contention without forcing them', () {
     final view = (
-      size: const BoardSize(6, 3),
+      size: const VisibleSize(6, 3),
       board: [
         Tile.cup,
         Tile.cup,

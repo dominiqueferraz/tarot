@@ -327,6 +327,20 @@ Future<void> checkSlowMode(
     }
     await tester.pumpAndSettle();
     expect(find.text(s.elementSaltAgeHint), findsOneWidget);
+    final a2 = board.topLeft + Offset(.5 * pitch, 1.5 * pitch);
+    final swipe = await tester.startGesture(a2);
+    await swipe.moveTo(a2 + Offset(pitch, 0));
+    await swipe.up();
+    await tester.pumpAndSettle();
+    expect(find.text(s.elementSaltHalfHint), findsOneWidget);
+    final hint = tester.getRect(find.byKey(const Key('fool-help-bubble')));
+    for (final cell in [
+      const Offset(1.5, 2.5),
+      const Offset(1.5, 3.5),
+      const Offset(2.5, 3.5),
+    ]) {
+      expect(hint.contains(board.topLeft + cell * pitch), isFalse);
+    }
   }
 }
 

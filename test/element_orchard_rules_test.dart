@@ -312,7 +312,7 @@ void main() {
     expect(deal.board[at('A6')], ElementTile.coin);
     expect(deal.progress, isEmpty);
   });
-  test('mixed Copper stages collect as Copper before ageing and never mix with salts or pips', () {
+  test('Copper stages trace together before sparks unlock and never mix with pips', () {
     final deal = fixture({'A5': 'r', 'A6': 'i', 'B6': 'l', 'B5': 'W'});
     expect(deal.inspect(route('A5 B5')), isNull);
     expect(deal.inspect(route('A5 A6 B6 B5 A5')), isNull);

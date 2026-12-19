@@ -6,7 +6,6 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'bridge_replays.dart';
-import 'element_play_calibration.dart';
 
 void main() {
   final levels = PuzzleCatalog.parse(
@@ -15,7 +14,7 @@ void main() {
 
   test('the gatehouse opens a free-play rectangle across the grille', () {
     final deal = ElementDeal(levels[100]), at = deal.size.parseCell;
-    final rectangle = 'B4 F4 F6 B6 B4'.split(' ').map(at).toList();
+    final rectangle = 'C2 E2 E4 C4 C2'.split(' ').map(at).toList();
     expect(deal.inspect(rectangle), isNull);
     expect(deal.play(deal.lesson!), isTrue);
     expect(deal.board[at('D4')].hits, 1);
@@ -82,25 +81,4 @@ void main() {
     expect(firings('otherFiring').first, greaterThan(1));
     expect(firings('withoutEmperor'), isEmpty);
   });
-
-  for (final puzzle
-      in levels
-          .skip(100)
-          .take(20)
-          .where((p) => p.difficulty == PuzzleDifficulty.superHard)) {
-    test('${puzzle.id} keeps average-player clears in Extra Hard range', () {
-      final attempts = [
-        for (var seed = 10000; seed < 10256; seed++)
-          simulateElementPlayer(
-            puzzle,
-            seed,
-            ElementPlayer.average,
-            authoredLimit: puzzle.limit,
-          ),
-      ];
-      final interval = ElementCohort(attempts, puzzle).interval(puzzle.limit);
-      expect(interval.$1, lessThanOrEqualTo(.30));
-      expect(interval.$2, greaterThanOrEqualTo(.20));
-    });
-  }
 }

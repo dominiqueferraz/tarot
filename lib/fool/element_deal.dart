@@ -74,8 +74,9 @@ class ElementStroke {
   bool get cascades => resolutions.length > 1;
   bool get isShape =>
       kind == ElementMove.rectangle || kind == ElementMove.diamond;
-  bool get hasAreaEffect =>
-      kind != ElementMove.trace && kind != ElementMove.make;
+  bool get hasAreaEffect => kind == ElementMove.trace
+      ? cells.length > path.length
+      : kind != ElementMove.make;
   Set<int> get firstImpact => resolutions.isEmpty ? cells : waveImpact(0);
 
   Set<int> waveImpact(int index) {
@@ -360,9 +361,18 @@ class ElementDeal {
 
   bool _extends(List<int> path, int cell) {
     final first = board[path.first], next = board[cell];
-    if (next == ElementTile.wild) return first.pip || first.element;
+    if (next == ElementTile.wild) {
+      return first.pip ||
+          first.element &&
+              !path.any(
+                (i) => board[i].isCopper || board[i] == ElementTile.mercury,
+              );
+    }
     if (first.tracesWith(next)) return true;
-    return level.sulfurLines && first.element && next.element;
+    return level.sulfurLines &&
+        first.traceableElement &&
+        next.traceableElement &&
+        (next.element || !path.any((i) => board[i] == ElementTile.wild));
   }
 
   bool canContinueElementStroke(List<int> path) {
@@ -460,6 +470,7 @@ class ElementDeal {
 
   static const _saltMark = 1 << 4, _sulfurMark = 1 << 5;
   static const _elementMarks = _saltMark | _sulfurMark;
+  static const _mixedMark = 1 << 8;
   static const _wildMarks = (1 << 6) - 1;
   static const _copperMark = 1 << 6, _mercuryMark = 1 << 7;
   static final _traceMarks = [
@@ -511,7 +522,8 @@ class ElementDeal {
     }
     if (level.sulfurLines) {
       for (var i = 0; i < marks.length; i++) {
-        if ((marks[i] & _elementMarks) != 0) marks[i] |= _elementMarks;
+        if (tiles[i].traceableElement) marks[i] |= _mixedMark;
+        if (tiles[i].element) marks[i] |= _elementMarks;
       }
     }
     int trace(int first, int middle, int last) {
@@ -916,9 +928,12 @@ class ElementDeal {
   ElementStroke _trace(List<int> path) {
     final cells = path.toSet();
     if (level.sulfurLines &&
-        board[path.first].element &&
-        path.any((i) => board[i].isSulfur) &&
-        path.any((i) => board[i].grain)) {
+        board[path.first].traceableElement &&
+        path.any(
+          (i) =>
+              board[i].traceableElement &&
+              board[i].base != board[path.first].base,
+        )) {
       final rays = <List<int>>[];
       final hits = <int, int>{};
       final cards = <int>{};
@@ -938,8 +953,7 @@ class ElementDeal {
           final tile = board[i];
           if (tile == ElementTile.water) break;
           if (!path.contains(i) &&
-              (tile.element ||
-                  tile.isCopper ||
+              (tile.traceableElement ||
                   tile == ElementTile.silver ||
                   tile == ElementTile.tin ||
                   tile.pip ||
@@ -1063,6 +1077,21 @@ class ElementDeal {
   int reflectionOf(int cell) =>
       cell + size.columns - 1 - 2 * size.columnOf(cell);
 
+  Set<int> _connectedSalt(Set<int> hits) {
+    final pending = [
+      for (final i in hits)
+        if (board[i].grain) i,
+    ];
+    if (pending.isEmpty) return hits;
+    final result = {...hits};
+    while (pending.isNotEmpty) {
+      for (final cell in size.neighbours(pending.removeLast())) {
+        if (board[cell].grain && result.add(cell)) pending.add(cell);
+      }
+    }
+    return result;
+  }
+
   Set<int> _resonance(Set<int> hits) {
     if (!level.hasTin) return hits;
     final tin = hits.where((i) => board[i] == ElementTile.tin).toList();
@@ -1164,10 +1193,11 @@ class ElementDeal {
         }
         if (reflections != null) direct.addAll(reflections.values);
       }
-      final targets = active._resonance(direct);
-      final footprint = reflections == null && identical(targets, direct)
+      final resonant = active._resonance(direct);
+      final targets = active._connectedSalt(resonant);
+      final footprint = reflections == null && identical(resonant, direct)
           ? blast
-          : {...blast, ...targets};
+          : {...blast, ...resonant};
       final absorbed = <int, ElementTile>{
         if (isShape) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)

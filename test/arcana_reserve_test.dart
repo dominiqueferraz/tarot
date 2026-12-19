@@ -37,11 +37,13 @@ void main() {
     (p) => p.id == ArcanaReserve.debut,
   );
   ElementStroke chain(String opening, String followup) {
-    final deal = ElementDeal(foundry);
+    final deal = ElementDeal(slackWater);
     List<int> path(String s) => s.split(' ').map(deal.size.parseCell).toList();
     expect(deal.play(path(opening)), isTrue);
     return deal.inspect(path(followup))!;
   }
+
+  ElementStroke smallCascade() => chain('B4 C5 B6 A5 B4', 'C3 D3 D5 C5 C3');
 
   ElementStroke suggestedCascade() {
     final deal = ElementDeal(slackWater);
@@ -186,7 +188,7 @@ void main() {
   test(
     'wheel lessons count wins across placements, restarts and reset',
     () async {
-      final stroke = suggestedCascade();
+      final stroke = smallCascade();
       var saved = <String>[];
       ArcanaReserve restore() => ArcanaReserve(
         saved: saved,
@@ -223,7 +225,7 @@ void main() {
   test(
     'a small cascade can award either unlocked trump before the gauge fills',
     () {
-      final stroke = suggestedCascade();
+      final stroke = smallCascade();
       final awards = <ElementTile>{};
       var misses = 0;
       for (var seed = 0; seed < 128; seed++) {
@@ -341,10 +343,11 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain('D4 D5', 'D1 F1 F6 D6 D1');
+      final strong = chain('F1 F2', 'B1 F1 F6 B6 B1');
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
-      expect(ArcanaReserve.gain(setup), 20);
+      expect(ArcanaReserve.gain(smallCascade()), 20);
+      expect(ArcanaReserve.gain(setup), 35);
       expect(
         ArcanaReserve.gain(strong),
         greaterThan(ArcanaReserve.gain(setup)),
@@ -353,7 +356,7 @@ void main() {
   );
 
   test('misses survive restoration and guarantee an unlocked card on the fifth small cascade', () async {
-    final stroke = suggestedCascade();
+    final stroke = smallCascade();
     var saved = <String>[];
     ArcanaReserve restore() => ArcanaReserve(
       saved: saved,

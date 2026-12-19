@@ -162,7 +162,7 @@ void main() {
     final h = History(System.adaptive)..support = -2;
     final d = ReturnDeal(puzzle, h, 0, ReturnWindow(60))..dry = 1;
     final key = d.level.goals.keys.firstWhere((g) => g.numbered);
-    d.evidence[key] = RankEvidence()..missed = 1;
+    d.evidence[key.visibleTile] = RankEvidence()..missed = 1;
     d.prepare(visible(d), [0]);
     expect(d.levelShift, 1);
     expect(h.support, -2);

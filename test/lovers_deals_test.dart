@@ -5,7 +5,6 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'element_play_calibration.dart';
 import 'lovers_replays.dart';
 
 void main() {
@@ -65,11 +64,11 @@ void main() {
     );
     expect(first.board[at('G3')], ElementTile.sulfur);
     final eight = chapter.firstWhere((p) => p.id == '146').elements!;
-    expect(eight.goals[ElementTile.eight], 3);
+    expect(eight.goals.containsKey(ElementTile.eight), isFalse);
     expect(eight.opening.any((tile) => tile.rank == 8), isTrue);
   });
 
-  test('Attraction forecasts one firing of the chosen rank', () {
+  test('Attraction fires the chosen rank in either direction', () {
     final deal = ElementDeal(chapter.firstWhere((p) => p.awardsLovers));
     final move = deal.inspect(deal.lesson!)!;
     expect(move.kind, ElementMove.attract);
@@ -77,11 +76,9 @@ void main() {
     final reverse = ElementDeal(deal.puzzle);
     final back = move.path.reversed.toList();
     expect(reverse.inspect(back)!.firstImpact, move.firstImpact);
-    expect(
-      visibleElementAdvances(deal, move, deal.level.goals)[ElementTile.five],
-      1,
-    );
+    expect(deal.board[move.attractedCard].rank, 5);
     expect(deal.play(move.path), isTrue);
+    expect(deal.progress[ElementTile.five], greaterThanOrEqualTo(1));
     expect(reverse.play(back), isTrue);
     expect(deal.moves, 1);
     expect(reverse.moves, deal.moves);
@@ -96,6 +93,7 @@ void main() {
       final aims = <int>{};
       final powers = {
         ElementTile.lovers: 'L',
+        ElementTile.magician: 'M',
         ElementTile.pope: 'V',
         ElementTile.empress: 'E',
         ElementTile.emperor: 'R',
@@ -120,6 +118,7 @@ void main() {
             if (puzzle.awardsLovers && d.moves == 0) aims.add(m.attractedCard);
             used.add(ElementTile.lovers);
           }
+          if (m.kind == ElementMove.transmute) used.add(ElementTile.magician);
           if (m.kind == ElementMove.order) used.add(ElementTile.emperor);
           if (m.kind == ElementMove.grow) used.add(ElementTile.empress);
           if (m.kind == ElementMove.sweep) used.add(ElementTile.popessRow);

@@ -1,0 +1,137 @@
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+
+import 'blind_player.dart';
+
+extension VisiblePiece on ElementTile {
+  Tile get visibleTile => _tiles[index];
+}
+
+final _tiles = [
+  for (final t in ElementTile.values)
+    switch (t) {
+      ElementTile.wand => Tile.wand,
+      ElementTile.cup => Tile.cup,
+      ElementTile.sword => Tile.sword,
+      ElementTile.coin => Tile.coin,
+      ElementTile.water => Tile.water,
+      ElementTile.blank => Tile.blank,
+      ElementTile.two => Tile.two,
+      ElementTile.three => Tile.three,
+      ElementTile.four => Tile.four,
+      ElementTile.fool => Tile.fool,
+      ElementTile.salt => Tile.salt,
+      ElementTile.settling => Tile.salt,
+      ElementTile.semi => Tile.semi,
+      ElementTile.forming => Tile.semi,
+      ElementTile.crystal => Tile.crystal,
+      ElementTile.chipped => Tile.semi,
+      ElementTile.fractured => Tile.salt,
+      ElementTile.wand2 => Tile.wand2,
+      ElementTile.wand3 => Tile.wand3,
+      ElementTile.wand4 => Tile.wand4,
+      ElementTile.cup2 => Tile.cup2,
+      ElementTile.cup3 => Tile.cup3,
+      ElementTile.cup4 => Tile.cup4,
+      ElementTile.sword2 => Tile.sword2,
+      ElementTile.sword3 => Tile.sword3,
+      ElementTile.sword4 => Tile.sword4,
+      ElementTile.coin2 => Tile.coin2,
+      ElementTile.coin3 => Tile.coin3,
+      ElementTile.coin4 => Tile.coin4,
+      ElementTile.sulfur => Tile.sulfur,
+      ElementTile.kindling => Tile.sulfur,
+      ElementTile.kindled => Tile.kindled,
+      ElementTile.burning => Tile.kindled,
+      ElementTile.stone => Tile.stone,
+      ElementTile.magician => Tile.magician,
+      ElementTile.wild => Tile.wild,
+      ElementTile.mercury => Tile.mercury,
+      ElementTile.cracked => Tile.cracked,
+      ElementTile.popessRow => Tile.popessRow,
+      ElementTile.popessColumn => Tile.popessColumn,
+      ElementTile.frozenWand => Tile.frozenWand,
+      ElementTile.frozenCup => Tile.frozenCup,
+      ElementTile.frozenSword => Tile.frozenSword,
+      ElementTile.frozenCoin => Tile.frozenCoin,
+      ElementTile.five => Tile.five,
+      ElementTile.wand5 => Tile.wand5,
+      ElementTile.cup5 => Tile.cup5,
+      ElementTile.sword5 => Tile.sword5,
+      ElementTile.coin5 => Tile.coin5,
+      ElementTile.copperOre => Tile.copperOre,
+      ElementTile.moltenCopper => Tile.moltenCopper,
+      ElementTile.copperIngot => Tile.copperIngot,
+      ElementTile.rootedWand => Tile.wand,
+      ElementTile.rootedCup => Tile.cup,
+      ElementTile.rootedSword => Tile.sword,
+      ElementTile.rootedCoin => Tile.coin,
+      ElementTile.six => Tile.six,
+      ElementTile.wand6 => Tile.wand6,
+      ElementTile.cup6 => Tile.cup6,
+      ElementTile.sword6 => Tile.sword6,
+      ElementTile.coin6 => Tile.coin6,
+      ElementTile.empress => Tile.empress,
+      ElementTile.emperor => Tile.emperor,
+      ElementTile.press => Tile.press,
+      ElementTile.iron => Tile.iron,
+      ElementTile.warpedIron => Tile.warpedIron,
+      ElementTile.tin => Tile.tin,
+      ElementTile.pope => Tile.pope,
+      ElementTile.seven => Tile.seven,
+      ElementTile.wand7 => Tile.wand7,
+      ElementTile.cup7 => Tile.cup7,
+      ElementTile.sword7 => Tile.sword7,
+      ElementTile.coin7 => Tile.coin7,
+      ElementTile.silver => Tile.silver,
+      ElementTile.lovers => Tile.lovers,
+      ElementTile.eight => Tile.eight,
+      ElementTile.wand8 => Tile.wand8,
+      ElementTile.cup8 => Tile.cup8,
+      ElementTile.sword8 => Tile.sword8,
+      ElementTile.coin8 => Tile.coin8,
+      ElementTile.stampedWand => Tile.stampedWand,
+      ElementTile.stampedCup => Tile.stampedCup,
+      ElementTile.stampedSword => Tile.stampedSword,
+      ElementTile.stampedCoin => Tile.stampedCoin,
+    },
+];
+
+Map<Tile, int> visibleGoals(Map<ElementTile, int> goals) => {
+  for (final e in goals.entries) e.key.visibleTile: e.value,
+};
+
+double quotaShortfall(Map<ElementTile, int> goals, Map<Tile, int> left) =>
+    goals.entries.fold<double>(
+      0,
+      (sum, e) => sum + (left[e.key.visibleTile] ?? 0) / e.value,
+    ) /
+    goals.length;
+
+Map<Tile, int> remaining(ElementDeal d) => Map<Tile, int>.unmodifiable({
+  for (final g in d.level.goals.entries)
+    if (g.value > (d.progress[g.key] ?? 0))
+      g.key.visibleTile: g.value - (d.progress[g.key] ?? 0),
+});
+
+View visible(ElementDeal d, [Map<Tile, int>? counters]) {
+  final suggestion =
+      d.moves == 0 &&
+          d.level.suggestions.isNotEmpty &&
+          d.board[d.level.suggestions.first.last].stamped
+      ? d.level.suggestions.first
+      : null;
+  final hint = d.lesson ?? suggestion;
+  return (
+    size: VisibleSize(d.size.columns, d.size.rows),
+    board: List<Tile>.unmodifiable(d.board.map((t) => t.visibleTile)),
+    goals: counters ?? remaining(d),
+    moves: d.remaining,
+    hint: hint == null ? null : List.unmodifiable(hint),
+    optional: d.lesson != null ? d.level.optionalGuide : suggestion != null,
+    rank: d.level.maxRank,
+    diamonds: d.puzzle.allowsDiamonds,
+    sparks: d.level.sulfurLines,
+    anchored: Set.unmodifiable({...d.rooted, ...d.presses}),
+  );
+}

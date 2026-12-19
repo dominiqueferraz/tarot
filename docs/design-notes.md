@@ -2,6 +2,22 @@
 
 Observations, principles and research behind the [requirements](product-requirements.md) and [mechanics](mechanics.md). Nothing here is a rule.
 
+## Stochastic balancing
+
+Treat each proposed layout, budget and difficulty as one candidate. Hold them and the supply seed fixed while sampling player decisions. The [calibration report](product-requirements.md#experimental-calibration-review) measures how often different approaches actually succeed. A replay proves one path works. It does not estimate how likely someone is to find it.
+
+**Compare variants.** Draw from eligible cells, footprints and budgets within a board’s teaching purpose. Preserve unlocks, guided strokes and the chapter’s characteristic decisions. For a proposed tier change, check spacing across chapter boundaries and test the actual deal with that tier. Keep the [size mix and legibility limits](product-requirements.md#board-obstacles) in view. A size change alone cannot justify a harder tag. Use matched random decisions and compare the same player profiles across variants. Repeat with independent decisions after selecting a candidate. Address a sharp accessibility regression or a difficulty miss before considering gains in variety. The replay suite checks the chosen board separately. A new successful approach can replace a stale fixture.
+
+**Check the benefit of a combo.** Count how many units actually leave the tray on a free turn. Compare cascades with other turns, including those that score zero. Count each turn once, even when it crosses several counters. A late combo can have little left to collect. Compare the share of productive combos, the absolute number per attempt and the remaining counters together. Separate a visible opportunity to build a card from a player actually tracing it into a blank.
+
+**Review existing exceptions.** Tin singles out metals and Mercury treats Salt and burning Sulfur differently. Rite echoes a numbered blast within the same gesture. These are priorities for an interaction review under the [element design requirements](product-requirements.md#challenge-hints-and-fairness). A winning route with the gestures reversed checks the level. It cannot establish symmetry of an individual effect.
+
+**Look for competing plans.** Compare the spread of winning opening types as well as the cells involved. A hundred different mixed traces can still amount to a single strategy. Look at how often the leading opening wins and what its alternatives cost. A popular tutorial hint or an attractive rest-level move can be useful. Check the next unaided deals before diagnosing dominance.
+
+**Keep challenge and recovery together.** Inspect clear rates, three-star rates, counter droughts and recoveries from missed chances. Compare casual and experienced players separately. A smaller gap caused by making the game frustrating for experienced players is no improvement. Check real sessions for perceived fairness, memorable combinations and desire to retry. The simulation measures proxies for those experiences.
+
+**Stress-test random outcomes.** Separately sample alternative deal seeds to locate boards whose difficulty depends heavily on a lucky fall. Keep guided supplies fixed. Compare the distribution and the worst draws with the original. This is an offline sensitivity check. The game continues to use its authored seed.
+
 ## Why the backbone changed
 
 This section records the move from the marker catalog to the ranked design. The [playable element campaign](mechanics.md#playable-fool-prologue) has its own rules for traces, ranks and trumps.

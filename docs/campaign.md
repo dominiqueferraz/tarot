@@ -22,7 +22,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Both traces and shapes count toward the two suit quotas. |
 | 002 | Fixed water gaps. Keep the two-suit objective. |
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a larger Swords square to fire a Three. Suited shapes can now fill ordinary blanks. |
-| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, fire Twos and close a Salt square to [fill a blank](mechanics.md#playable-fool-prologue). |
+| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to [fill a blank](mechanics.md#playable-fool-prologue). |
 | 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. A larger Wands diamond fills a blank and a Swords diamond starts a cascade. |
 | 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
 | 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Salt rectangle around a Three to charge the gauge. |
@@ -36,7 +36,7 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 |---|---|
 | 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
-| 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
+| 036 | Salt and Sulfur teach sparks. Any mixed element trace sends a spark along each straight segment. |
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 
@@ -92,7 +92,7 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 |---|---|
 | 121 | Tin. A guided Two strikes Tin in line with Copper. |
 | 122–125 | Collect metals before the Copper cools into Coins. |
-| 126 | Seven. Show it on the board and require a firing in the targets. Leave the opening free. |
+| 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
 | 127–130 | Fill a blank, use Grow and time the pour. |
 | 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
 | 132–139 | Aim the repeat through falling pieces, Iron and the hoist. Revisit the Popess and the Emperor. |
@@ -106,7 +106,7 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 |---|---|
 | 141 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
 | 142–145 | Choose between direct hits and reflected hits on different shorelines. |
-| 146 | Eight raises the rank limit. Show one in play and request it in the tray. Free opening. |
+| 146 | Eight raises the rank limit. Show one in play as an optional shot. Free opening. |
 | 147–150 | Make long traces or build chains around the landings. |
 | 151 | The Lovers and Attraction. Offer a drag from a Five to the heart. Award the card on the first clear even if the suggestion was skipped. |
 | 152–159 | Mix earlier trumps, elements and obstacles into open deals. |

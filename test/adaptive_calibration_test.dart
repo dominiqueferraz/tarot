@@ -6,6 +6,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'adaptive_calibration.dart';
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'campaign_targets.dart';
 import 'rank_opportunities.dart';
 
 void main() {
@@ -26,7 +27,7 @@ void main() {
       }
       deal.prepare(visible(deal), [0]);
       expect(deal.levelShift, system == System.current ? 0 : 1);
-      h.record(target(puzzles.first, 0), 0, goals, goals);
+      h.record(CampaignTarget.forPuzzle(puzzles.first).rate, 0, goals, goals);
       expect(h.errors.length, h.remembers ? 1 : 0);
     }
   });

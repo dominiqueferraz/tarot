@@ -6,111 +6,258 @@ import 'dart:math';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'blind_adapter.dart';
+import 'blind_metrics.dart';
 import 'blind_player.dart';
+import 'calibration_profiles.dart';
+import 'campaign_targets.dart';
 
-Map<Tile, int> remaining(ElementDeal d) => {
-  for (final g in d.level.goals.entries)
-    if (g.value > (d.progress[g.key] ?? 0))
-      g.key: g.value - (d.progress[g.key] ?? 0),
-};
+export 'blind_adapter.dart';
 
-View visible(ElementDeal d) => (
-  size: d.size,
-  board: List.unmodifiable(d.board),
-  goals: Map.unmodifiable(remaining(d)),
-  moves: d.remaining,
-  hint: d.lesson == null ? null : List.unmodifiable(d.lesson!),
-  optional: d.level.optionalGuide,
-  rank: d.level.maxRank,
-  diamonds: d.puzzle.allowsDiamonds,
-  sparks: d.level.sulfurLines,
-  anchored: Set.unmodifiable({...d.rooted, ...d.presses}),
+typedef Result = ({
+  Choices choices,
+  int stars,
+  int moves,
+  int rejected,
+  Map<Tile, int> left,
+});
+typedef TurnObserver = void Function(
+  View before,
+  ElementStroke stroke,
+  Map<Tile, int> after,
+  Set<String> considered,
 );
-
-typedef Result = ({int stars, int moves, int rejected, Map<Tile, int> left});
-Result playBlind(PuzzleDefinition puzzle, BlindPlayer player) {
+Result playBlind(
+  PuzzleDefinition puzzle,
+  BlindPlayer player, {
+  TurnObserver? onTurn,
+  bool recordChoices = true,
+}) {
   final d = ElementDeal(puzzle);
+  final choices = Choices();
+  var left = remaining(d);
   var misses = 0;
   while (!d.finished) {
-    final view = visible(d);
+    final view = visible(d, left);
     final rejected = <List<int>>[];
     while (true) {
-      final path = player.choose(view, rejected: rejected);
+      final paths = onTurn == null ? null : <List<int>>[];
+      final path = player.choose(view, rejected: rejected, considered: paths);
       if (path == null || rejected.length >= 32) {
         throw StateError(
           'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
         );
       }
-      if (d.play(path)) break;
+      final stroke = onTurn == null ? null : d.inspect(path);
+      if (d.play(path)) {
+        left = remaining(d);
+        if (onTurn != null) {
+          onTurn(view, stroke!, left, {
+            for (final p in paths!) gesture(view, p),
+          });
+        }
+        if (recordChoices) choices.record(view, path);
+        break;
+      }
       rejected.add(path);
       misses++;
     }
-    player.observe(remaining(d));
+    player.observe(left);
   }
-  return (stars: d.stars, moves: d.moves, rejected: misses, left: remaining(d));
-}
-
-class Stats {
-  int wins = 0, moves = 0, rejected = 0, three = 0;
-  final blockers = <Tile, int>{};
-  void add(Result r) {
-    rejected += r.rejected;
-    if (r.stars > 0) {
-      wins++;
-      moves += r.moves;
-    }
-    if (r.stars == 3) three++;
-    for (final key in r.left.keys) {
-      blockers[key] = (blockers[key] ?? 0) + 1;
-    }
-  }
-
-  void merge(Stats s) {
-    wins += s.wins;
-    moves += s.moves;
-    rejected += s.rejected;
-    three += s.three;
-    for (final e in s.blockers.entries) {
-      blockers[e.key] = (blockers[e.key] ?? 0) + e.value;
-    }
-  }
-}
-
-List<Stats> batch(int start, int end, bool campaign, int interest) {
-  final puzzles = PuzzleCatalog.parse(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
-  final totals = List.generate(
-    puzzles.length * Persona.values.length,
-    (_) => Stats(),
+  return (
+    choices: choices,
+    stars: d.stars,
+    moves: d.moves,
+    rejected: misses,
+    left: left,
   );
-  for (var n = start; n < end; n++) {
-    final seed = n.isEven ? n ~/ 2 : 10000 + n ~/ 2;
-    for (final p in Persona.values) {
-      final persistent = BlindPlayer(p, seed, interest: interest);
-      for (final (i, puzzle) in puzzles.indexed) {
-        persistent.beginDeal(seed);
-        totals[i * Persona.values.length + p.index].add(
-          playBlind(
+}
+
+class ProfileStats {
+  final sample = DifficultySample();
+  final choices = ChoiceStats();
+  double shortfall = 0;
+  int rejected = 0;
+
+  int get wins => sample.turns.length;
+
+  void add(Result result, PuzzleDefinition puzzle) {
+    sample.add(result);
+    choices.add(result.choices, result.stars > 0, result.moves);
+    rejected += result.rejected;
+    if (result.left.isNotEmpty) {
+      shortfall += quotaShortfall(puzzle.elements!.goals, result.left);
+    }
+  }
+
+  void merge(ProfileStats other) {
+    sample.merge(other.sample);
+    choices.merge(other.choices);
+    rejected += other.rejected;
+    shortfall += other.shortfall;
+  }
+}
+
+List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
+  if (dealSeed == null) return PuzzleCatalog.parse(source).puzzles;
+  final data = jsonDecode(source) as Map<String, dynamic>;
+  for (final row in (data['puzzles'] as List).cast<Map<String, dynamic>>()) {
+    if ((row['lesson'] as List).isNotEmpty) continue;
+    final id = int.parse(row['id'] as String);
+    row['seed'] = Random((dealSeed << 16) ^ id).nextInt(1 << 31);
+  }
+  return PuzzleCatalog.parse(jsonEncode(data)).puzzles;
+}
+
+class DifficultySample {
+  final turns = <int>[];
+  final unfinished = <Tile, int>{};
+  int threeStars = 0;
+
+  void add(Result result) {
+    if (result.stars > 0) turns.add(result.moves);
+    if (result.stars == 3) threeStars++;
+    for (final goal in result.left.keys) {
+      unfinished[goal] = (unfinished[goal] ?? 0) + 1;
+    }
+  }
+
+  void merge(DifficultySample other) {
+    turns.addAll(other.turns);
+    threeStars += other.threeStars;
+    for (final e in other.unfinished.entries) {
+      unfinished[e.key] = (unfinished[e.key] ?? 0) + e.value;
+    }
+  }
+}
+
+class Reports {
+  Reports(int length, {required bool audit, required bool profiles})
+    : cohorts = [
+        if (audit)
+          for (final _ in calibrationSeeds)
+            List.generate(length, (_) => DifficultySample()),
+      ],
+      choices = List.generate(
+        profiles ? length * Persona.values.length : 0,
+        (_) => ProfileStats(),
+      );
+
+  final List<List<DifficultySample>> cohorts;
+  final List<ProfileStats> choices;
+
+  void merge(Reports other) {
+    for (final (i, group) in other.cohorts.indexed) {
+      for (final (j, sample) in group.indexed) {
+        cohorts[i][j].merge(sample);
+      }
+    }
+    for (final (i, stats) in other.choices.indexed) {
+      choices[i].merge(stats);
+    }
+  }
+}
+
+final auditAttempts = calibrationAttempts * calibrationSeeds.length;
+const profileAttempts = 128;
+
+Reports _batch(
+  int worker,
+  int workers,
+  int count,
+  bool audit,
+  bool campaign,
+  int interest,
+  int? dealSeed,
+) {
+  final puzzles = blindDeals(
+    File(PuzzleCatalog.assetPath).readAsStringSync(),
+    dealSeed,
+  );
+  final reports = Reports(puzzles.length, audit: audit, profiles: count > 0);
+  void run(int offset, int length, bool profiles) {
+    final end = offset + (worker + 1) * length ~/ workers;
+    for (var n = offset + worker * length ~/ workers; n < end; n++) {
+      final group = n % calibrationSeeds.length;
+      final seed = calibrationSeeds[group] + n ~/ calibrationSeeds.length;
+      for (final p in profiles ? Persona.values : const [Persona.average]) {
+        final persistent = campaign
+            ? BlindPlayer(p, seed, interest: interest)
+            : null;
+        for (final (i, puzzle) in puzzles.indexed) {
+          if (!p.appliesTo(puzzle.id)) break;
+          persistent?.beginDeal(seed);
+          final result = playBlind(
             puzzle,
-            campaign ? persistent : BlindPlayer(p, seed, interest: interest),
-          ),
-        );
+            persistent ?? BlindPlayer(p, seed, interest: interest),
+            recordChoices: profiles,
+          );
+          if (profiles) {
+            reports.choices[i * Persona.values.length + p.index].add(
+              result,
+              puzzle,
+            );
+          }
+          if (audit && p == Persona.average) {
+            reports.cohorts[group][i].add(result);
+          }
+        }
       }
     }
   }
-  return totals;
+
+  run(0, count, true);
+  if (audit) run(count, auditAttempts - count, false);
+  return reports;
+}
+
+Future<Reports> runReports(
+  int count, {
+  bool audit = false,
+  bool campaign = true,
+  int interest = 0,
+  int? dealSeed,
+}) async {
+  if (count < (audit ? 0 : 2) || count > auditAttempts || count.isOdd) {
+    throw ArgumentError(
+      'Use an even attempt count between 2 and $auditAttempts',
+    );
+  }
+  if (audit && (!campaign || interest != 0 || dealSeed != null)) {
+    throw ArgumentError('The audit requires ordinary campaign play');
+  }
+  final workers = min(
+    audit ? auditAttempts : count,
+    max(1, Platform.numberOfProcessors - 4),
+  );
+  final batches = await Future.wait([
+    for (var i = 0; i < workers; i++)
+      Isolate.run(
+        () => _batch(i, workers, count, audit, campaign, interest, dealSeed),
+      ),
+  ]);
+  final reports = batches.first;
+  for (final part in batches.skip(1)) {
+    reports.merge(part);
+  }
+  return reports;
 }
 
 Future<void> main(List<String> args) async {
   final count = int.parse(args.first);
-  if (count < 2 || count > 512 || count.isOdd) {
-    throw ArgumentError('Use an even attempt count between 2 and 512');
-  }
   final campaign = args.contains('--campaign');
+  int? dealSeed;
   var interest = 0;
   for (final arg in args.skip(1)) {
     if (arg == '--campaign') continue;
+    if (arg.startsWith('--deal-seed=')) {
+      dealSeed = RangeError.checkValueInInterval(
+        int.parse(arg.substring('--deal-seed='.length)),
+        0,
+        0x7fffffff,
+      );
+      continue;
+    }
     if (!arg.startsWith('--interest=')) {
       throw ArgumentError('Unknown option $arg');
     }
@@ -119,56 +266,94 @@ Future<void> main(List<String> args) async {
   if (interest < 0 || interest > 100) {
     throw ArgumentError('Interest must be between 0 and 100');
   }
-  final workers = min(count, max(1, Platform.numberOfProcessors - 4));
-  final batches = await Future.wait([
-    for (var i = 0; i < workers; i++)
-      Isolate.run(
-        () => batch(
-          i * count ~/ workers,
-          (i + 1) * count ~/ workers,
-          campaign,
-          interest,
-        ),
-      ),
-  ]);
-  final totals = batches.first;
-  for (final part in batches.skip(1)) {
-    for (final (i, s) in part.indexed) {
-      totals[i].merge(s);
-    }
-  }
+
+  final reports = await runReports(
+    count,
+    campaign: campaign,
+    interest: interest,
+    dealSeed: dealSeed,
+  );
+  stdout.write(
+    choiceReport(
+      reports.choices,
+      count,
+      campaign: campaign,
+      interest: interest,
+      dealSeed: dealSeed,
+    ),
+  );
+}
+
+String choiceReport(
+  List<ProfileStats> totals,
+  int count, {
+  bool campaign = true,
+  int interest = 0,
+  int? dealSeed,
+}) {
+  final output = StringBuffer();
   final puzzles = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
-  final baseline = jsonDecode(
-    File('test/element_calibration_baseline.json').readAsStringSync(),
-  );
-  stdout.writeln(
-    'level,tier,mode,persona,attempts,wins,three_stars,winning_moves,rejected,baseline_average,baseline_learner,unfinished',
+  output.writeln(
+    'level,tier,mode,persona,attempts,wins,three_stars,winning_moves,rejected,unfinished,'
+    'usage,winning_families,families,winning_openings,leader,win_share,leader_rate,other_rate,leader_moves,other_moves,experienced_minus_casual,effective_families,quota_completion,beginner_review',
   );
   for (final (i, puzzle) in puzzles.indexed) {
-    final scores = baseline[puzzle.id]['scores'];
     for (final p in Persona.values) {
+      if (!p.appliesTo(puzzle.id)) continue;
       final s = totals[i * Persona.values.length + p.index];
-      stdout.writeln(
+      final review = <String>[];
+      if (p == Persona.beginner &&
+          puzzles
+              .skip(max(0, i - 2))
+              .take(min(3, i + 1))
+              .any(
+                (p) =>
+                    p.elements!.guide.isNotEmpty ||
+                    p.elements!.suggestions.isNotEmpty,
+              )) {
+        final floor = switch (puzzle.difficulty) {
+          PuzzleDifficulty.normal => .50,
+          PuzzleDifficulty.hard => .25,
+          PuzzleDifficulty.superHard => .10,
+        };
+        if (s.wins / count < floor) review.add('low');
+        if (i > 0 &&
+            totals[(i - 1) * Persona.values.length + p.index].wins - s.wins >
+                count * .25) {
+          review.add('drop');
+        }
+      }
+      output.writeln(
         [
           puzzle.id,
           puzzle.difficulty.name,
           [
             campaign ? 'campaign' : 'isolated',
+            if (dealSeed != null)
+              puzzle.elements!.guide.isEmpty ? 'deal$dealSeed' : 'guided-fixed',
             if (interest > 0) 'interest$interest',
           ].join('-'),
           p.name,
           count,
           s.wins,
-          s.three,
-          s.moves,
+          s.sample.threeStars,
+          s.sample.turns.fold<int>(0, (sum, moves) => sum + moves),
           s.rejected,
-          scores[0],
-          scores[1],
-          s.blockers.entries.map((e) => '${e.key.name}=${e.value}').join(' '),
+          s.sample.unfinished.entries
+              .map((e) => '${e.key.name}=${e.value}')
+              .join(' '),
+          ...s.choices.columns(
+            count,
+            totals[i * Persona.values.length + Persona.casual.index].wins,
+            totals[i * Persona.values.length + Persona.experienced.index].wins,
+          ),
+          (1 - s.shortfall / count).toStringAsFixed(4),
+          review.join(' '),
         ].join(','),
       );
     }
   }
+  return output.toString();
 }

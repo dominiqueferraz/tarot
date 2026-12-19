@@ -7,7 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 
-import 'element_play_calibration.dart';
+import 'campaign_targets.dart';
 import 'element_replays.dart';
 
 int scoredGoals(ElementDeal deal) => deal.level.goals.entries.fold(
@@ -83,19 +83,33 @@ void main() {
   for (final p in catalog.puzzles) {
     test('element deal ${p.id} clears, recovers and loses on its budget', () {
       final runs = elementReplays[p.id]!;
+      expect(
+        runs.keys,
+        containsAll(['clear', 'alternate', 'recovery', 'loss']),
+      );
       final reference = runs['clear']!.split(';').length;
       expect(reference, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
       final (minMoves, maxMoves) = elementMoveBand(p.difficulty);
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
+      if (int.parse(p.id) > 41 && p.elements!.opening.any((t) => t.stamped)) {
+        expect(runs, contains('fillStamp'));
+      }
       var orthogonalClear = false;
       for (final entry in runs.entries) {
         final d = ElementDeal(p);
+        var filledStamp = false, transmuted = false;
         var freeMoves = 0, taps = 0, miss = false, freeDiamond = false;
         for (final text in entry.value.split(';')) {
           final path = text.split(' ').map(p.size.parseCell).toList();
           final action = d.inspect(path)!;
           if (action.kind == ElementMove.renew) taps++;
+          if (d.lesson == null && action.kind == ElementMove.transmute) {
+            transmuted = true;
+          }
+          if (action.kind == ElementMove.make && d.board[path.last].stamped) {
+            filledStamp = true;
+          }
           if (entry.key == 'recovery' && d.lesson == null && !miss) {
             final gain = d.gains(action);
             miss = d.options(traceDepth: 7).any((alt) => d.gains(alt) > gain);
@@ -125,6 +139,9 @@ void main() {
         if (!d.won || entry.key == 'lastMove') expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
         if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
+        if (entry.key == 'fillStamp') expect(filledStamp, isTrue);
+        if (entry.key == 'withMagician') expect(transmuted, isTrue);
+        if (entry.key == 'withoutMagician') expect(transmuted, isFalse);
         if (entry.key == 'withoutFool') expect(taps, 0);
         if (entry.key == 'withFool') {
           expect(taps, greaterThanOrEqualTo(p.awardsFool ? 2 : 1));
@@ -159,16 +176,14 @@ void main() {
     }
     final arrivals = <ElementTile>[];
     for (final step in [
-      'H4 H5 G5 G4',
-      'G5 F5',
-      'E4',
-      'F2 F3 G3',
-      'A4 A3 A2',
-      'F3 G3',
-      'C5 D5',
+      'H5 G5 G6',
+      'G6 G5',
+      'G2 G3',
+      'G2 F2 F3',
+      'D3 C3 C2',
       'A2 A3',
-      'A3 A2',
-      'C1 E1 E6 C6 C1',
+      'E5',
+      'A2 E2 E5 A5 A2',
     ]) {
       final path = step.split(' ').map(deal.size.parseCell).toList();
       expect(deal.play(path), isTrue);
@@ -183,10 +198,21 @@ void main() {
     expect(arrivals[4], isNot(ElementTile.coin));
   });
 
+  PuzzleDefinition refillFixture(String id, int moves, Map<String, int> goals) {
+    final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
+    final row = (data['puzzles'] as List).singleWhere((row) => row['id'] == id);
+    row['saltEvery'] = 5;
+    row.remove('saltStock');
+    row['moves'] = moves;
+    row['goals'] = goals;
+    return PuzzleCatalog.parse(jsonEncode(data)).puzzles
+        .singleWhere((p) => p.id == id);
+  }
+
   test(
     'mixed refills cannot put Salt in the same gaps three moves running',
     () {
-      final puzzle = catalog.puzzles.singleWhere((p) => p.id == '022');
+      final puzzle = refillFixture('022', 30, {'a': 18, '3': 5});
       final deal = ElementDeal(puzzle);
       final at = deal.size.parseCell;
       for (final step in ['A2 E2 E4 A4 A2', 'G4 F4 F3', 'G1 F1 F2', 'F2 F1']) {
@@ -202,7 +228,7 @@ void main() {
   );
 
   test('Salt blocked after a cascade takes a seeded fresh gap on retry', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '019');
+    final puzzle = refillFixture('019', 24, {'a': 13, '2': 6, '3': 3});
     final at = puzzle.size.parseCell;
     List<ElementTile> replay() {
       final deal = ElementDeal(puzzle);
@@ -362,6 +388,9 @@ void main() {
           lessThan(goals[rank]!),
           reason: puzzle.id,
         );
+        if (int.parse(puzzle.id) <= 160) {
+          expect(rank.rank, lessThanOrEqualTo(6), reason: puzzle.id);
+        }
         expect(
           rank.rank,
           inInclusiveRange(2, level.maxRank),
@@ -1096,6 +1125,49 @@ void main() {
     }
   });
 
+  test(
+    'touching several grains shares one hit around bends but never diagonally',
+    () {
+      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+      d.board.fillRange(0, d.board.length, ElementTile.wand);
+      for (final cell in ['B6', 'C6', 'D6', 'D5', 'E5', 'F4', 'G6', 'A5']) {
+        d.board[at(cell)] = ElementTile.crystal;
+      }
+      d.board[at('E5')] = ElementTile.semi;
+      d.board[at('D5')] = ElementTile.salt;
+      final stroke = d.inspect([at('B6'), at('C6')])!;
+      expect(stroke.hasAreaEffect, isTrue);
+      expect(
+        stroke.firstImpact,
+        ['B6', 'C6', 'D6', 'D5', 'E5'].map(at).toSet(),
+      );
+      expect(stroke.resolutions.single.disappearing, {at('D5')});
+      expect(d.gains(stroke), 1);
+      expect(d.play(stroke.path), isTrue);
+      expect(d.progress[ElementTile.salt], 1);
+      for (final cell in ['B6', 'C6', 'D6']) {
+        expect(d.board[at(cell)], ElementTile.chipped);
+      }
+      expect(d.board[at('E5')], ElementTile.fractured);
+      expect(d.board[at('F4')], ElementTile.crystal);
+    },
+  );
+
+  test(
+    'a rectangle reaching two grains also hits Salt beyond its edge once',
+    () {
+      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+      d.board.fillRange(0, d.board.length, ElementTile.wand);
+      for (final cell in ['C3', 'D3', 'E3', 'F3', 'G3']) {
+        d.board[at(cell)] = ElementTile.crystal;
+      }
+      final stroke = d.inspect('B2 D2 D4 B4 B2'.split(' ').map(at).toList())!;
+      expect(stroke.firstImpact, contains(at('G3')));
+      expect(d.play(stroke.path), isTrue);
+      expect(d.board.where((t) => t == ElementTile.chipped), hasLength(5));
+    },
+  );
+
   test('the Salt lesson follows one full crystal down to a scored grain', () {
     final d = ElementDeal(catalog.puzzles[10]), at = d.size.parseCell;
     for (final (turn, expected) in [
@@ -1136,13 +1208,13 @@ void main() {
       expect(scoredGoals(d) - before, gain);
       expect(
         (d.progress[ElementTile.salt] ?? 0) - previous,
-        [2, 0, 0, 1, 0, 0, 2][turn],
+        [2, 0, 0, 3, 0, 0, 5][turn],
       );
     }
-    expect(d.board[at('E4')], ElementTile.wand2);
+    expect(d.board[at('E5')], ElementTile.wand2);
     expect(d.progress[ElementTile.two], 2);
     expect(d.lesson, isNull);
-    expect(d.progress[ElementTile.salt], 5);
+    expect(d.progress[ElementTile.salt], 10);
     expect(d.inspect('G4 H5 G6 F5 G4'.split(' ').map(at).toList()), isNull);
     expect(d.won, isFalse);
   });
@@ -1155,11 +1227,11 @@ void main() {
         expect(deal.play(deal.lesson!), isTrue);
       }
       final at = deal.size.parseCell;
-      final ordinary = ['E1', 'E2'].map(at).toList();
+      final ordinary = ['A2', 'A3'].map(at).toList();
       expect(deal.board[ordinary.first].pip, isTrue);
       expect(deal.play(ordinary), isTrue);
 
-      expect(deal.board.where((tile) => tile.grain), hasLength(14));
+      expect(deal.board.where((tile) => tile.grain), hasLength(11));
       expect(deal.level.saltStock, 4);
     },
   );

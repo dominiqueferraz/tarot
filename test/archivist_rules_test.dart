@@ -18,7 +18,7 @@ void main() {
       'board': List.filled(6, 'CCCCCC'),
       'lesson': [],
       'openingValues': {},
-      'goals': {'a': 99, 'u': 99, 'm': 99, '3': 99, '5': 99},
+      'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99, '3': 99, '5': 99},
       'saltEvery': 99,
       'sulfurEvery': 99,
       'popessArrival': 0,
@@ -42,6 +42,64 @@ void main() {
   List<int> path(ElementDeal d, String s) =>
       s.split(' ').map(d.size.parseCell).toList();
 
+  test('each pair of traceable elements sparks in either direction', () {
+    const elements = [
+      ElementTile.salt,
+      ElementTile.burning,
+      ElementTile.mercury,
+      ElementTile.moltenCopper,
+    ];
+    for (final a in elements) {
+      for (final b in elements) {
+        if (a == b) continue;
+        final d = fixture({'C2': a, 'D2': b});
+        final stroke = path(d, 'C2 D2');
+        expect(d.canContinueElementStroke(stroke), isTrue);
+        final action = d.inspect(stroke)!;
+        expect(action.kind, ElementMove.spark);
+        expect(action.sparkLines.single, path(d, 'D2 E2 F2'));
+        expect(d.play(stroke), isTrue);
+        expect(d.progress[a.base], 1);
+        expect(d.progress[b.base], 1);
+      }
+    }
+  });
+
+  test(
+    'a four-element turn sends one spark per segment and can hit Mercury',
+    () {
+      final d = fixture({
+        'B2': ElementTile.copperIngot,
+        'C2': ElementTile.mercury,
+        'D2': ElementTile.salt,
+        'D3': ElementTile.sulfur,
+        'E2': ElementTile.mercury,
+        'F2': ElementTile.water,
+      });
+      final stroke = path(d, 'B2 C2 D2 D3');
+      final action = d.inspect(stroke)!;
+      expect(action.sparkLines, [path(d, 'D2 E2'), path(d, 'D3 D4 D5 D6')]);
+      expect(d.play(stroke), isTrue);
+      expect(d.progress[ElementTile.mercury], 2);
+    },
+  );
+
+  test('stages and wildcards never create another element', () {
+    final d = fixture({
+      'B2': ElementTile.copperOre,
+      'C2': ElementTile.moltenCopper,
+      'D2': ElementTile.copperIngot,
+      'B3': ElementTile.salt,
+      'C3': ElementTile.wild,
+      'D3': ElementTile.crystal,
+    });
+    expect(d.inspect(path(d, 'B2 C2 D2'))!.kind, ElementMove.trace);
+    expect(d.inspect(path(d, 'B3 C3 D3'))!.kind, ElementMove.trace);
+    expect(d.inspect(path(d, 'B3 C3 C2')), isNull);
+    expect(d.inspect(path(d, 'C2 C3 B3')), isNull);
+    expect(d.inspect(path(d, 'B2 C2 C3 B3 B2')), isNull);
+  });
+
   test(
     'simultaneous contacts use one snapshot across all beads and Salt stages',
     () {
@@ -55,8 +113,8 @@ void main() {
         'A2': ElementTile.semi,
         'D5': ElementTile.cup3,
       });
-      expect(d.inspect(path(d, 'A6 B6')), isNull);
-      expect(d.inspect(path(d, 'D6 E6')), isNull);
+      expect(d.inspect(path(d, 'A6 B6'))!.kind, ElementMove.spark);
+      expect(d.inspect(path(d, 'D6 E6'))!.kind, ElementMove.spark);
       expect(d.mercuryThreats[d.size.parseCell('B6')], d.size.parseCell('C6'));
       final route = path(d, 'F1 F2');
       final before = List.of(d.board);

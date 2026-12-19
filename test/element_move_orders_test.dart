@@ -5,6 +5,8 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
 
@@ -59,6 +61,41 @@ class _MoveOrders {
   }
 
   List<List<int>>? _clear(List<List<int>> prefix, {ElementDeal? setupFrom}) {
+    if (setupFrom != null) {
+      final board = _replay(prefix);
+      if (board.finished) return null;
+      final followUps =
+          board
+              .options(traceDepth: 7)
+              .where(
+                (m) =>
+                    board.gains(m) > 0 &&
+                    _setsUpScore(setupFrom, board, m.path),
+              )
+              .toList()
+            ..sort((a, b) => board.gains(b).compareTo(board.gains(a)));
+      for (final move in followUps) {
+        final route = _clear([...prefix, move.path]);
+        if (route != null) return route;
+      }
+      return null;
+    }
+    for (var seed = 0; seed < 3; seed++) {
+      final deal = _replay(prefix);
+      final player = BlindPlayer(Persona.expert, seed);
+      final route = [...prefix];
+      while (!deal.finished) {
+        final path = player.choose(visible(deal));
+        if (path == null || deal.inspect(path) == null) break;
+        if (!deal.play(path)) break;
+        player.observe(remaining(deal));
+        route.add(path);
+      }
+      if (deal.won) {
+        if (route.length < fastest.length) fastest = route;
+        return route;
+      }
+    }
     for (var seed = 0; seed < 16; seed++) {
       final deal = _replay(prefix);
       final result = probeElementLevel(
@@ -68,11 +105,6 @@ class _MoveOrders {
         style: ElementPlayStyle.local,
       );
       if (!result.won) continue;
-      if (setupFrom != null &&
-          (result.route.isEmpty ||
-              !_setsUpScore(setupFrom, _replay(prefix), result.route.first))) {
-        continue;
-      }
       final route = [...prefix, ...result.route];
       if (route.length < fastest.length) fastest = route;
       return route;

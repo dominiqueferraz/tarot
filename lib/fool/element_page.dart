@@ -1892,6 +1892,31 @@ class _ElementPageState extends State<ElementPage>
                 cell,
           }
         : const <int>{};
+    final guidePlacement = holdCell != null
+        ? _hintPlacement([holdCell])
+        : guided == null
+        ? null
+        : _hintPlacement(
+            (guided.kind == ElementMove.tap ||
+                    guided.kind == ElementMove.sweep ||
+                    guided.kind == ElementMove.order ||
+                    guided.kind == ElementMove.grow)
+                ? [
+                    guided.path.first,
+                    ...guided.resolutions.first.footprint,
+                    ...guided.resolutions.first.targets.where(
+                      (i) => deal.board[i].grain,
+                    ),
+                  ]
+                : [
+                    ...guided.path,
+                    if (guided.kind == ElementMove.trace) ...guided.cells,
+                    ...?guided.resolutions.firstOrNull?.absorbed.keys,
+                    ...watchedSulfur,
+                  ],
+          );
+    Offset centerOf(int i) =>
+        Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
     final highlighted =
         !_falling &&
             (shot?.echoOrigin != null ||
@@ -2261,12 +2286,24 @@ class _ElementPageState extends State<ElementPage>
                             in holdCell != null
                                 ? [holdCell]
                                 : guided?.path ?? path)
-                          Offset(
-                            (size.columnOf(i) + .5) * pitch,
-                            (size.rowOf(i) + .5) * pitch,
-                          ),
+                          centerOf(i),
                       ],
-                      guided != null || holdCell != null,
+                      guidePlacement?.tail,
+                      guidePlacement == null
+                          ? const []
+                          : {
+                              ...?guided?.path,
+                              ...?guided?.cells,
+                              ...?guided?.resolutions.firstOrNull?.footprint,
+                              ...?guided
+                                  ?.resolutions
+                                  .firstOrNull
+                                  ?.absorbed
+                                  .keys,
+                              ...highlighted,
+                              ...watchedSulfur,
+                              ?holdCell,
+                            }.map(centerOf).toList(),
                       aimed,
                       pitch,
                       widget.artwork,
@@ -2445,21 +2482,7 @@ class _ElementPageState extends State<ElementPage>
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
-                    placement: _hintPlacement(
-                      (guided.kind == ElementMove.tap ||
-                              guided.kind == ElementMove.sweep ||
-                              guided.kind == ElementMove.order ||
-                              guided.kind == ElementMove.grow)
-                          ? [
-                              guided.path.first,
-                              ...guided.resolutions.first.footprint,
-                            ]
-                          : [
-                              ...guided.path,
-                              ...?guided.resolutions.firstOrNull?.absorbed.keys,
-                              ...watchedSulfur,
-                            ],
-                    ),
+                    placement: guidePlacement!,
                     explanation:
                         _showSuggestions &&
                             widget.puzzle.id == ArcanaReserve.debut
@@ -3043,16 +3066,64 @@ class _CardArrow extends CustomPainter {
       start != old.start || end != old.end || pitch != old.pitch;
 }
 
+void _paintGuideHand(
+  Canvas canvas,
+  Size size,
+  Artwork artwork,
+  Offset target,
+  double pitch,
+  List<Offset> occupied, {
+  HintTail? tail,
+}) {
+  const sides = {
+    HintTail.top: Offset(0, 1),
+    HintTail.left: Offset(1, 0),
+    HintTail.right: Offset(-1, 0),
+    HintTail.bottom: Offset(0, -1),
+  };
+  for (final side in sides.entries) {
+    if (side.key == tail) continue;
+    final direction = side.value;
+    final center = target + direction * (pitch * .84);
+    final vertical = direction.dx == 0;
+    final bounds = Rect.fromCenter(
+      center: center,
+      width: pitch * (vertical ? .36 : .62),
+      height: pitch * (vertical ? .62 : .36),
+    );
+    if (!(Offset.zero & size).contains(bounds.topLeft) ||
+        !(Offset.zero & size).contains(bounds.bottomRight) ||
+        occupied.any(
+          (cell) => bounds.overlaps(
+            Rect.fromCenter(center: cell, width: pitch, height: pitch),
+          ),
+        )) {
+      continue;
+    }
+    final tip = target + direction * (pitch * .56);
+    canvas.save();
+    canvas.translate(tip.dx, tip.dy);
+    canvas.rotate(direction.direction - math.pi / 2);
+    artwork.paint(canvas, Art.hand, scale: pitch / 100);
+    canvas.restore();
+    return;
+  }
+}
+
 class _InkPath extends CustomPainter {
   const _InkPath(
     this.points,
-    this.guide,
+    this.tail,
+    this.occupied,
     this.filling,
     this.pitch,
     this.artwork,
   );
   final List<Offset> points;
-  final bool guide, filling;
+  final HintTail? tail;
+  final List<Offset> occupied;
+  bool get guide => tail != null;
+  final bool filling;
   final Artwork artwork;
   final double pitch;
   @override
@@ -3076,16 +3147,7 @@ class _InkPath extends CustomPainter {
     final guidedTap = guide && points.length == 1;
     c.drawCircle(points.first, pitch * (guidedTap ? .41 : .23), pen);
     if (guide) {
-      artwork.paint(
-        c,
-        Art.hand,
-        origin:
-            points.first +
-            (guidedTap
-                ? Offset(pitch * .23, pitch * .29)
-                : Offset(pitch * .10, pitch * .13)),
-        scale: pitch / 100,
-      );
+      _paintGuideHand(c, s, artwork, points.first, pitch, occupied, tail: tail);
     }
     if (guide && !filling && points.length > 1) {
       final a = points.first, b = points[1], delta = b - a;

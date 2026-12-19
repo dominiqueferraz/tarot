@@ -16,24 +16,205 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 ## Playable campaign calibration
 
-Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
+Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-The [experimental calibration review](../product-requirements.md#experimental-calibration-review) covers blind players, adaptive refills and returns after an absence. These comparisons run separately from the baseline check.
+### Blind campaign audit for 001–160
 
-### Reviewed baseline for 001–160
+The [blind campaign player](../../test/blind_difficulty.dart) remembers lessons and practice across one visit to each deal. The two groups of 256 players made 81,920 first attempts. All 160 combined estimates met their individual targets.
 
-The [baseline](../../test/element_calibration_baseline.json) records both profiles for every [element deal](../../assets/puzzles/elements.json). Group the deals by their authored difficulty and use the profile that sets each budget. Each level contributes two cohorts of 256 attempts. Multiply its recorded clear rate by 512 and sum the wins in each group.
+| Group | Deals | Before connected Salt | Wins / attempts after | After | Lowest to highest after |
+|---|---:|---:|---:|---:|---:|
+| Tutorials | 26 | 99.86% | 13,295 / 13,312 | 99.87% | 99.22–100.00% |
+| Normal | 114 | 80.64% | 47,391 / 58,368 | 81.19% | 76.37–84.96% |
+| Hard | 11 | 50.20% | 2,832 / 5,632 | 50.28% | 45.90–53.13% |
+| Extra Hard | 9 | 24.78% | 1,173 / 4,608 | 25.46% | 21.48–29.69% |
 
-| Levels and tier | Profile | Deals | Simulated wins / attempts | Clear rate |
-|---|---|---:|---:|---:|
-| 001–011 · onboarding | Learner | 11 | 5,631 / 5,632 | 99.98% |
-| 012–160 · Normal | Average | 130 | 52,607 / 66,560 | 79.0% |
-| 012–160 · Hard | Average | 10 | 2,784 / 5,120 | 54.4% |
-| 012–160 · Extra Hard | Average | 9 | 1,221 / 4,608 | 26.5% |
+With [connected Salt](../mechanics.md#playable-fool-prologue) on the previous catalog, 92 levels exceeded their upper bounds and two fell below their lower bounds. The final revision adjusted 98 levels, changing quotas on 61, budgets on 66, Salt intervals on 20 and Salt stock limits on six. Some boards needed more than one change. Every layout, lesson path, goal type, difficulty label and refill seed stayed the same. Candidate comparisons used simulated decisions. Saved solutions verify play separately. The fixed decision groups were rerun during tuning, so these results describe the calibrated sample.
 
-The learner profile cleared 511 of 512 attempts on the guided Salt lesson at 011 and 320 on the first independent board at 012. The move to independent Salt and rank goals reduced learner clears on 013 and 015 to 51.4% and 49.4%. At 016 the Cups diamond demonstrates [Purification](../mechanics.md#playable-fool-prologue) on three grains, followed by a blank fill and a cascade.
+### Setup and refill sensitivity
 
-The figures use the same rules across all seven chapters. The seven [replay files](#where-things-live) contain 1,456 routes, including a clear, an alternate, a recovery and a loss for every deal. Chapter tables give the individual routes. See [The Two Banks](06-the-lovers.md#calibration) for the river deals.
+Run `dart test/blind_variants.dart 32 > build/variants.csv`. Each of eight draws pairs the same 32 blind players across three campaigns. The first uses the catalog. The second varies the deal seed on 148 boards, retaining the original stream for multi-step lessons whose later strokes may rely on a particular fall. The third uses the second campaign’s streams and exchanges two different unnumbered suits on each of 132 boards without scripted lessons. This preserves the suit counts and all special pieces. The seed can also affect shuffles and other random effects. The changed flags distinguish direct variation from earlier learning. These experiments run outside the app.
+
+Sample within the chapter’s existing rules. Try changes to budget and quotas together. On teaching boards, test the availability of an extra matching card or a slower supply before lengthening a sequence. Compare results on the same decision seeds, preferring levels with several viable openings and frequent goal progress inside long combos. Recheck the full campaign after selecting candidates. Keep the replay evidence independent of selection.
+
+| Simulation | Tutorials | Normal | Hard | Extra Hard |
+|---|---:|---:|---:|---:|
+| Authored | 99.8% | 81.1% | 50.0% | 26.0% |
+| Varied stream | 99.8% | 81.3% | 51.8% | 26.6% |
+| Varied stream and opening | 99.8% | 81.0% | 52.1% | 27.3% |
+
+The largest deviation with varied streams was 035 at 66.80% against its 50% target. The authored bands do not guarantee the same difficulty for every draw.
+
+Across 38,400 paired visits per revision on 011–160, the share with at least one free combo of three or more waves advancing a goal changed from 78.17% to 77.80%. Those long combos removed 4.82 to 4.89 goal units per visit. The mean number of productive combos changed from 2.89 to 2.83 and the mean number of distinct free gesture types from 6.58 to 6.47. These are simulated actions. Player satisfaction still needs human testing.
+
+The calibration test writes `build/element-choices.csv` from 128 campaign attempts per blind profile and level. Both reports run without saved solutions. The [campaign replays](../../test/element_campaign_test.dart) and [move-order checks](../../test/element_move_orders_test.dart) verify regressions separately.
+
+The [experimental calibration review](../product-requirements.md#experimental-calibration-review) covers blind players, adaptive refills and returns after an absence. Adaptive and return experiments run separately from the campaign audit.
+
+### Beginner transitions and replay coverage
+
+Across 2,560 first attempts on 011–030, blind beginner wins changed from 533 to 681. At 012 they changed from 37 to 23 out of 128. At 022 they changed from 0 to 16. The simulation skips the optional reserve example there. Inspect the profile rows for individual transitions even outside the beginner review window.
+
+The English Flutter app harness exercised all 150 Salt levels using the engraved deck, including launch, gestures, progress, stars and return to the path. The Tarot Duo Tests simulator also exercised the shared Salt hint at 011 on iOS. The seven [replay files](#where-things-live) contain 1,469 routes, including a clear, alternate, recovery and loss for each deal.
+
+### Earlier transfer from guided to independent play
+
+Run the [journey collector](../../test/blind_journey.dart) with 128 seeds per profile. On turns without any displayed example, `noticed` lists gesture types in the sampled options and `unaided` lists types actually played. Both are sets per visit. A fallback gesture can be played when the sample is empty. Count visits with a gesture at least once, including losses. A mechanism that can trigger passively, such as Rite, has no separate gesture count.
+
+The comparison below uses identical deals and decision seeds before and after adding [lesson memory](../product-requirements.md#experimental-calibration-review). It includes the visible suggestion at 041 and all subsequent changes to practice and board state. Model changes affect how often players clear and how many turns they have to use a gesture. These simulations do not establish human success rates.
+
+| Profile and unprompted gesture | Visits | Considered before → after | Used before → after |
+|---|---:|---:|---:|
+| Beginner · fill on 006–010 | 640 | 635 → 619 | 541 → 491 |
+| Beginner · diamond on 017–020 | 512 | 31 → 131 | 23 → 118 |
+| Casual · diamond on 017–020 | 512 | 116 → 266 | 104 → 245 |
+| Casual · stamp on 042–050 | 1,152 | 88 → 111 | 35 → 58 |
+| Casual · ice trace on 057–060 | 512 | 204 → 184 | 106 → 81 |
+| Casual · cracked blank on 072–075 | 512 | 489 → 488 | 319 → 398 |
+
+A visit can lack a matching opportunity. For example, the stamp figures include every visit in the window, even on deals without a stamp. Consideration can fall when another move takes a slot or the player clears sooner. The ice figures count deliberate traces only.
+
+On 012–030 blind beginners made a requested rank by direct fill in 1,910 of 2,432 visits, up from 1,471. Clears rose from 155 to 370. On 024 only two of 128 cleared. On 031–160 casual clears rose from 4,745 to 9,877 of 16,640 and average clears rose from 12,415 to 15,106. The large change warrants comparison with human first attempts before using these profiles to change budgets. The separate difficulty calibration still sets the budgets.
+
+### Rank goals and learner checks before lesson memory
+
+Levels 126, 127, 128, 134, 139, 140, 146, 149, 157 and 160 now request a Two, Three or Four in place of a Seven or Eight. The high cards remain available. The following comparison uses 128 first visits to each board per profile, with practice carried from 001. Both versions use the same decision seeds. Budgets also changed, so the comparison measures the whole revision. Builds count attempts with a direct fill of a still-needed rank. A card supplied by a shape or changed by Grow is outside that count.
+
+| Blind campaign profile | Builds / 1,280 | Clears / 1,280 | Productive combos / all combos | Goal units per combo | Three or more waves |
+|---|---:|---:|---:|---:|---:|
+| Casual | 222 → 915 | 179 → 282 | 4,194 / 5,682 → 4,410 / 5,304 | 3.81 → 4.09 | 3,463 → 3,304 |
+| Average | 539 → 1,196 | 559 → 935 | 4,356 / 7,292 → 4,964 / 6,200 | 3.09 → 3.71 | 4,466 → 3,895 |
+
+Sum the decreases in unfinished counters across all free combos and divide by the number of those combos. Other free strokes removed 0.41 units for casual players and 0.62 for average players on the revised boards. These are observed differences between chosen actions. They do not isolate the effect of an extra wave. The decline in long combos is a cost to watch. On 149 only six casual attempts cleared the Extra Hard deal.
+
+The learner check now covers 001–030. With one fewer Salt on 021, learner clears rose from 209 to 237 out of 512. One more move and a different refill seed on 024 raised clears from 162 to 208. Two extra moves on 026 raised clears from 217 to 256. The existing learner jump on 012 remains the only review flag. Across all 160 deals the move-order check found a winning alternative at each of 1,245 free reference decisions. The background iPhone touch replay cleared all 13 changed deals. Before lesson memory the separate blind beginner profile saw only 4, 0 and 2 clears in 128 visits to those boards. That version sampled three gestures and gave no value to deliberate setup. Keep this failure visible alongside the calibrated learner results. The casual profile keeps its practice after 030. Persistence here means continuing after losses, without assuming extra foresight or a return from a hiatus.
+
+### Mechanic distribution across 001–160
+
+After the five opening changes below, a second pass compared all 160 deals. The Fool chapter keeps its guided progression. In the six later chapters, 22 deals bring back one familiar component apiece. The new placements keep every objective, first lesson, refill seed and chapter power. A stamped blank can move before the matching trace reaches it. Each new stamp has a winning fill in the replay tests.
+
+Count a mechanic once per opening, regardless of how many cells it occupies. The gap counts consecutive boards without it after its debut, including the run through 160. The last column counts average blind attempts using a matching free gesture at least once across the campaign. A wall can break in several ways, so it has no dedicated gesture count.
+
+| Mechanic | Openings before → after | Longest gap before → after | Attempts using gesture before → after |
+|---|---:|---:|---:|
+| Suit stamp | 1 → 8 | 119 → 31 | 76 → 267 |
+| Stone wall | 30 → 34 | 62 → 20 | — |
+| Ice | 10 → 13 | 56 → 23 | 376 → 491 |
+| Cracked blank | 11 → 14 | 39 → 25 | 995 → 1,222 |
+| Mercury | 12 → 13 | 58 → 37 | — |
+| Roots | 10 → 11 | 24 → 17 | — |
+| Tin | 21 → 22 | 12 → 7 | — |
+
+Transmute on 123 and the Fool on 142 can both be saved for the whole board. The average player used them in 92 and 43 of 128 attempts respectively. Count these separately from trumps offered later by the supply.
+
+**Choosing the deals.** Sample locations among eligible cells on unguided levels. Compare the unchanged deal and candidates with the same decision seeds. Look for different winning starts, casual clears, three-star finishes and actual use of the returning mechanic. For footprint trials, sample an edge and a connected pair of pips, or shorten a board while preserving its key cells. Draw nearby budgets within the tier band. Try higher difficulty only where the four-Normal spacing allows it and a delayed decision justifies it. Recheck every candidate at its own cap because supply pacing can change. Select the catalog before generating replay proofs. The draws happen during authoring. The numbered deals stay stable on retry.
+
+| Level | Footprint | Moves | Tier | Average calibration wins / 512 |
+|---|---|---|---|---:|
+| 043 | 8×7 → 8×8 | 32 → 24 | Normal → Hard | 237 |
+| 110 | 6×6 → 6×7 | 29 → 28 | Normal | 406 |
+| 119 | 6×6 → 7×6 | 26 → 27 | Normal | 389 |
+| 130 | 6×7 → 7×7 | 28 → 29 | Normal | 413 |
+| 136 | 7×8 → 7×7 | 29 → 28 | Normal | 372 |
+| 147 | 6×8 | 36 → 35 | Normal | 418 |
+| 148 | 8×7 → 8×6 | 36 → 35 | Normal | 413 |
+
+On 043 spending the long Wand row on a Four changes which Wands can reach the stamp after the fall. The Hard deal cleared in 122 and 115 average attempts across the two cohorts. Learners cleared only 76 of 512. The 24-move Hard trial on the original footprint of 062 cleared in 185 of 512, so it stayed Normal. The campaign uses 12 footprints and 22 distinct move limits.
+
+**Blind campaign check.** With 128 attempts per profile per level, average wins went from 15,496 to 15,359 of 20,480. Casual wins went from 6,889 to 6,868. The average profile’s mean effective number of winning opening types stayed at 3.70. The leading opening’s mean share rose from 21.8% to 22.0%. Practice carries over between boards. Treat these as simulated comparisons. They cannot establish player satisfaction.
+
+Check the difficulty jump at 043 and the stamp on 139 in human play. Only four average attempts filled that stamp. On 147 average wins fell by 22 of 128 even though the effective number of winning opening types rose from 3.84 to 4.43. The calibration and campaign profiles have different attention and practice models.
+
+The move-order checks found a winning alternative at all 1,229 free decisions on the 160 reference clears before the rank changes. The Scenic touch check on the background Tarot Duo Tests iPhone covered each revised board, including the preview, gestures, completion and return to the path.
+
+### Combos on a single trip through 001–160 before the rank changes
+
+Run `dart test/blind_journey.dart 128 | python3 test/summarize_journey.py > build/journey-windows.csv`. The [collector](../../test/blind_journey.dart) follows beginners through 030 and the four other profiles through 160, retaining practice and taking one attempt per level even after a loss. The [summary](../../test/summarize_journey.py) computes windows of 1, 5, 10 and 20 levels within each journey before averaging across journeys. Add `--vary-seeds` after 128 to draw fresh decision seeds at every stop. Both modes keep the authored refills and omit the reserve. The standard mode matches the campaign comparison above.
+
+Each free stroke that the game presents as a cascade counts as one combo. The first wave counts towards length. A shape followed by one firing therefore counts as two waves. Report three or more waves as a separate measure of longer chains. Count a combo as productive if at least one unfinished counter advances over the stroke. This can miss useful setups. Required guide turns are separate. Optional suggestions count as free play. The player gets no forecast of the cascade from this instrumentation.
+
+For the average profile, each percentage below counts attempts including losses. Early means a combo in the first five free turns. Quiet means at least ten consecutive free turns without one, even on a board with a long combo earlier. Longer attempts have more opportunities for both. The first four levels precede card building.
+
+| Chapter | Clear | Any combo | 3+ waves | Early | Quiet | Combos per attempt |
+|---|---:|---:|---:|---:|---:|---:|
+| Fool | 91.0% | 78.2% | 59.5% | 42.2% | 46.7% | 2.1 |
+| Magician | 70.7% | 98.4% | 83.5% | 44.9% | 54.0% | 3.3 |
+| Popess | 68.8% | 98.3% | 78.2% | 41.8% | 58.4% | 3.1 |
+| Empress | 78.8% | 93.8% | 67.0% | 46.2% | 60.6% | 2.7 |
+| Emperor | 77.6% | 97.1% | 75.4% | 52.1% | 62.2% | 2.8 |
+| Pope | 64.4% | 98.9% | 89.0% | 74.8% | 45.9% | 4.2 |
+| Lovers | 72.3% | 99.9% | 92.3% | 88.9% | 43.2% | 4.2 |
+| Campaign | 75.0% | 94.7% | 77.3% | 54.4% | 53.3% | 3.1 |
+
+**Where to playtest.** Focus on the transition from the archive to the orchard. On 071–075, 74 of 128 casual journeys lost all five first attempts. Across 076–080 average players won 595 of 640 attempts but only 272 produced three waves. Keep the lesson on 076 and the rest on 080. Try an earlier payoff for a deliberate fill on 077. At 083, only 13 of 128 average attempts produced three waves. Fours were unfinished in 75 of the 83 average losses. Test a route from the rooted outline into a fill that creates the next Four.
+
+On 107 only 12 of 128 average attempts had an early combo and only 131 of 329 combos advanced a counter. The Six quota was unfinished in 52 of 53 losses. Try leaving a six-pip path to the cracked blank after the first chain. At 139 every average attempt reached three waves, with seven combos per attempt and only 53 wins. The Seven quota remained unfinished in 73 of 75 losses. Check whether Rite can help earn a needed Seven. On 126 every one of the 66 average losses still needed Sevens, even though 126 of 128 attempts reached three waves.
+
+**Variety and difficulty.** Rectangles and numbered taps started 57,864 of 64,459 average combos. Rectangles alone started 80.1% on 016–025. Taps started 66.0% on 098–107. Repeating a gesture can reinforce a lesson. Check whether the player has a reason to alternate between triggers later. A three-wave combo occurred in 76.5% of average wins and 79.6% of average losses. This measures exposure to a possible highlight, not enjoyment or the likelihood that a player will return. Casual players saw ten quiet turns in 77.6% of attempts, compared with 20.6% for experienced players. Observe each group separately.
+
+**Decision seed check.** Changing the decision seed at every level left 076–080 as the lowest five-level stretch for three-wave combos after onboarding (42.8% against 42.5%). On 071–075, 76 of 128 casual journeys lost all five attempts with fresh draws. Forced progression lets us examine later boards even after failures. It does not predict how often people will retry or give up.
+
+The window columns `trigger_share` and `progress_share` measure the largest share from a single gesture type within each journey, zero when there were no events. Progress counts individual units of quota gained. `multiple_options` measures turns with two or more gesture types in the player's sample. These can still lead to similar outcomes. `stalled` counts attempts with three consecutive free turns without quota progress, including deliberate setups. `stalled_win` and `near_limit_win` are shares of all attempts. The latter counts wins with at most two moves left. `all_losses` measures whole windows.
+
+### Element interactions on the same journeys
+
+A long chain can still leave the player needing a specific card. Of 5,121 average losses, 3,470 ended with at least one required rank unfinished. In 2,764 of those losses, the player had already triggered three or more waves. The corresponding counts with independent decision draws were 3,514 and 2,771 of 5,098. The window columns `rank_unfinished` and `chain_and_rank_unfinished` use all attempts as the denominator. Count each failed attempt once even when several ranks remain.
+
+The offline interaction study followed casual, average and experienced players on the standard seeds. Results below use average players. Co-occurrence means both pieces were present before a free stroke at least once. Joint credit means both counters advanced on the same stroke. A secondary hit can occur even where a counter is absent or already complete.
+
+- **Salt and Sulfur.** Of 34,843 mixed traces, 26,442 advanced multiple goals. Only 2,640 hit a numbered card with a spark. These traces usually pay off through collection.
+- **Tin and Copper.** The two appeared together in 1,408 attempts. Tin reached additional Copper in 1,345 and both counters advanced together in 1,214. The additional Copper was outside the original hit set, including reflections.
+- **Silver.** A reflection armed a numbered card outside the initial hit set and queue in 1,151 of 2,560 attempts with Silver. Of 1,564 such strokes, 1,186 reached three waves. On 153 Silver reached Tin in 90 of 128 attempts, but no Tin line added another piece. On 148 a reflection reached Tin and resonance added metal in the same stroke in 48 attempts. These effects can overlap without the reflection being the sole cause.
+- **Mercury.** Mercury converted Salt in 754 of 1,664 attempts with a bead present. The combined Salt and burning Sulfur effect occurred in 262 attempts. Mercury and Iron never appeared together before a free stroke and no explosion hit Iron.
+
+**Matched tests in a disposable engine copy.** For each unguided board, fork the incoming practice state and reset the same decision seed. Compare a single modified effect with the normal deal. Carry only normal practice forward. All 61,440 normal deals matched the unmodified journeys on stars, moves, combos and long combos. The comparisons include subsequent differences in decisions and falls. They are screening results from fixed boards, not player ratings or adopted rules.
+
+| Effect withheld | Unguided deals | Average clears with → without | Attempts with 3+ waves with → without |
+|---|---:|---:|---:|
+| Silver reflections | 18 | 71.1% → 66.2% | 92.2% → 89.8% |
+| Tin lines | 20 | 64.9% → 61.7% | 90.4% → 88.3% |
+| Rite echoes | 10 | 58.4% → 55.5% | 96.7% → 93.1% |
+
+On 11 unguided Mercury deals the trial that protected one-hit Salt from conversion raised average clears from 50.2% to 53.3%. Explosion exposure fell from 14.2% to 10.0%. On 027, 055, 072, 074, 075, 077, 083, 107, 122, 126, 139, 148 and 157, choosing randomly among numbered cards on each spark line when available raised card-hit exposure from 11.2% to 27.3%. Three-wave exposure stayed at 66.7%. On 075 it rose from 50.0% to 63.3%, while on 074 it fell from 85.2% to 79.7%. Test local placement first. Keep the distinction between a reliable source of progress, a dramatic chain and a hazard that creates pressure.
+
+### Earlier five opening changes across 001–160
+
+The [blind campaign comparison](../product-requirements.md#experimental-calibration-review) used 128 attempts per profile on the catalog at `8d689bf` and again after the five opening changes. Both runs used the same corrected Purification estimate. Practice carries between levels, so later differences can include earlier learning. No move limits, goals or live supply seeds changed. Each pair below runs from the original to the revised opening. Opening measures use the average blind profile.
+
+| Level | Casual wins | Average wins | Effective opening types | Leading opening’s share of wins |
+|---|---:|---:|---:|---:|
+| 026 | 15 → 13 | 89 → 89 | 4.30 → 5.47 | 27% → 19% |
+| 060 | 45 → 62 | 106 → 100 | 1.00 → 1.23 | 9% → 7% |
+| 095 | 33 → 46 | 117 → 120 | 2.56 → 2.55 | 74% → 75% |
+| 140 | 12 → 11 | 42 → 59 | 4.42 → 4.32 | 31% → 20% |
+| 145 | 75 → 78 | 116 → 119 | 4.00 → 3.85 | 19% → 15% |
+
+**Independent check.** Each profile also played 512 isolated attempts on each version of these levels. Use the first 512 draws of Dart’s `Random(20261219).nextInt(1 << 30) + 50000` with a single generator, reusing that sequence across boards, versions and profiles. Both comparisons used zero extra interest in complex moves.
+
+- **026.** The new rectangle accounted for 44 of 381 average wins. Effective types rose from 4.49 to 5.30. Casual wins fell from 62 to 51. Check whether the extra opening distracts new players.
+- **060.** Average attempts using diamonds rose from 76 to 145. Sparks still opened 396 of 411 wins. This is a change in mid-deal play more than in opening strategy.
+- **095.** Casual wins rose from 148 to 168. The Sulfur suggestion remains popular on this rest level.
+- **140.** The improvement in campaign wins did not repeat in isolation. Average wins went from 201 to 198. Experts opened 499 of 512 wins with the same rectangle on both versions. The encounter still needs human review.
+- **145.** Average players used Transmute on 328 attempts and won 485 deals, up from 467 wins. Only 15 wins opened with the Magician. Players usually saved the power for later.
+
+The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative at all 1,240 free decisions on the 160 reference clears. The five changed deals passed English touch replays with the engraved deck on the Tarot Duo Tests iPhone simulator, including preview, gameplay and return to the path. Human satisfaction was not measured.
+
+### Blind deal sensitivity
+
+The [independent draw experiment](../product-requirements.md#experimental-calibration-review) used `dart test/blind_calibration.dart 32 --campaign --deal-seed=73` and repeated with 174, 275 and 376. All five profiles visited every level. The 28 levels with guides kept their seeds. Among the 132 remaining levels the median range between the highest and lowest average-profile clear rates was 12.5 percentage points. Fourteen levels spanned at least 25 points. Each sample is small and earlier deals can change practice.
+
+Follow up the two widest ranges and four revised deals with fresh average blind players. Use decision seeds 20000–20511, no interest bonus and the same four deal draws. The counts below are wins out of 512 per column.
+
+| Level | Authored | 73 | 174 | 275 | 376 |
+|---|---:|---:|---:|---:|---:|
+| 043 | 141 | 152 | 135 | 134 | 141 |
+| 136 | 374 | 349 | 285 | 406 | 338 |
+| 139 | 244 | 216 | 200 | 225 | 198 |
+| 144 | 328 | 317 | 327 | 293 | 318 |
+| 147 | 351 | 337 | 300 | 361 | 353 |
+| 156 | 339 | 236 | 379 | 338 | 310 |
+
+At 144 the range narrowed to 34/512, or 6.6 percentage points. At 156 it remained 143/512, or 27.9 points. The shorter staircase on 136 also varied by 121/512, or 23.6 points. Both are sensitive to the refill draw. The 043 results stayed low across all draws. Its first decision and budget deserve playtesting. The [stochastic comparison](../design-notes.md#stochastic-balancing) uses a different decision model from the tier check above.
 
 ## Earlier campaign studies
 
@@ -47,7 +228,7 @@ Across both cohorts the average profile cleared 44,146 of 58,368 Normal attempts
 
 The learner profile also cleared 240 of 512 on 017 and 254 of 512 on 018. In the average profile’s holdout, 62 of the 63 losses on 017 left Salt unfinished. On 018, 41 of 63 losses left Threes unfinished. These simulations identify counters to watch when players first meet the new Salt deals.
 
-The [calibration report](../../test/element_play_calibration_test.dart) counts these ratings among wins on the second set of decision seeds. The rates describe simulated play. The move budget alone sets each star cutoff.
+The earlier calibration report counted these ratings among wins on the second set of decision seeds. The rates describe simulated play. The move budget alone sets each star cutoff.
 
 | Boards and profile | Wins / attempts | Three stars | Two stars | One star |
 |---|---:|---:|---:|---:|
@@ -80,7 +261,7 @@ Both cohorts combined gave 79.9% average-player clears on Normal from 012, 50.3%
 
 ### Earlier Fool shuffle results
 
-The ten deals with a scheduled Fool kept their openings, supply seeds, goals and move limits. The [calibration](../../test/element_play_calibration_test.dart) found no regressions against the previous baseline across 140 levels. On 021 the average profile cleared 419 of 512 attempts, up from 391. The learner profile cleared 237, down from 262. From 021 the average profile sets the budget. Human first attempts remain unmeasured.
+The ten deals with a scheduled Fool kept their openings, supply seeds, goals and move limits. The earlier calibration found no regressions against the previous baseline across 140 levels. On 021 the average profile cleared 419 of 512 attempts, up from 391. The learner profile cleared 237, down from 262. From 021 the average profile sets the budget. Human first attempts remain unmeasured.
 
 The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all five free decisions on 021’s reference route. The English Scenic iPad simulator replay checked the launch, the guided tap and the Salt diamond. The [touch replay](../../test/element_board_ui_test.dart) cleared all 140 levels in English Scenic at 393 × 852 Android widget dimensions. [Opening choices and replay counts](00-the-fool.md#power-choices)
 
@@ -92,7 +273,7 @@ The [card checks](../../test/element_campaign_test.dart) inspect the arrivals be
 
 The two cohorts together give 512 simulated attempts per profile per level. From 012, the average player cleared 80.3% on the 114 Normal boards, 51.1% on the seven Hard boards and 26.4% on the eight Extra Hard boards. The combined estimates on 030, 088 and 098 were above their target bands. Those on 107 and 113 were below. None failed the two-cohort interval check. Before fitting level-specific cutoffs, the saved six-move clear on 049 earned three stars, though no average-player holdout win did.
 
-The [simulated player](../../test/element_play_calibration.dart) can notice a matching fill when paying attention to a rank. To measure how much this matters, the comparison below repeats the same seeds on the same deals using the earlier random sample of card actions. Each figure counts average-player wins out of 512. Long builds are the main risk to check with human players.
+The simulated player in that study could notice a matching fill when paying attention to a rank. To measure how much this matters, the comparison below repeats the same seeds on the same deals using the earlier random sample of card actions. Each figure counts average-player wins out of 512. Long builds are the main risk to check with human players.
 
 | Level | Matching fill in view when focused | Random card actions |
 |---|---:|---:|
@@ -133,7 +314,7 @@ The calibration covers all 140 boards. Targets changed on 130. The 73 boards wit
 
 To check visible Salt, replay the 73 crowded Salt boards on both revisions using the average-player profile and decision seeds 61500–61531. Count all grains, including hardened ones, before each free decision. Mean stock fell from 8.08 grains across 45,546 decisions to 4.43 across 38,496. On 140 it fell from 14.14 to 3.20.
 
-The [profiles](../../test/element_play_calibration.dart) split their attention while several counters are open. Both start with an empty reserve. Each win rate below combines two cohorts of 256 simulated attempts per board. Every learner attempt on 001–011 cleared. All 129 subsequent boards finished within five percentage points of their assigned win rate. Human first attempts remain unmeasured.
+The two earlier profiles split their attention while several counters are open. Both start with an empty reserve. Each win rate below combines two cohorts of 256 simulated attempts per board. Every learner attempt on 001–011 cleared. All 129 subsequent boards finished within five percentage points of their assigned win rate. Human first attempts remain unmeasured.
 
 | Tier from 012 | Boards | Average-player wins | Learner wins | Three stars among average-player holdout wins |
 |---|---:|---:|---:|---:|
@@ -143,7 +324,7 @@ The [profiles](../../test/element_play_calibration.dart) split their attention w
 
 Each reference clear earned three stars under the previous remaining-move rule. The tier targets measure wins of any rating. Across the 140 average-player holdouts, 69 of 28,409 wins took four paid moves or fewer. On 010, 024 and 139 those counts fell from 48, 16 and 33 in the first small-quota pass to 3, 7 and 0 with the revised deals. The [foundry results](05-the-pope.md#earlier-playtest-checks) cover 129 and 140.
 
-Learner results influence balance through 020. From 021, the [reviewed baseline](../../test/element_calibration_baseline.json) retains the learner scores for comparison. From 012 we compare average-player wins with the tier targets. The five later boards previously flagged for learner drops (024, 067, 083, 088 and 097) kept their deals.
+This earlier review used learner results through 020 and retained later learner scores for comparison. From 012 we compare average-player wins with the tier targets. The five later boards previously flagged for learner drops (024, 067, 083, 088 and 097) kept their deals.
 
 On 012, reducing both suit goals softened the transition from onboarding. On 018, a smaller Salt goal and a different refill sequence raised learner wins at the same average-player win rate. On 020, a smaller goal and less frequent Salt helped both profiles. All three kept their 24 moves. The paired counts below use the same 512 decision seeds per profile before and after the changes.
 

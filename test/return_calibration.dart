@@ -5,8 +5,9 @@ import 'dart:math';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
-import 'blind_calibration.dart' show remaining;
+import 'blind_adapter.dart';
 import 'blind_player.dart';
+import 'campaign_targets.dart';
 
 enum Recovery {
   intact(0, 0),
@@ -131,14 +132,13 @@ Visit visit(
       stars = d.stars;
       final left = remaining(d);
       if (left.keys.any((g) => g.numbered)) rankLoss = 1;
-      h.record(target(puzzle, index), stars, d.level.goals, left);
-      final shortfall =
-          d.level.goals.entries.fold<double>(
-            0,
-            (sum, e) => sum + (left[e.key] ?? 0) / e.value,
-          ) /
-          d.level.goals.length;
-      window?.finish(stars, shortfall);
+      h.record(
+        CampaignTarget.forPuzzle(puzzle).rate,
+        stars,
+        visibleGoals(d.level.goals),
+        left,
+      );
+      window?.finish(stars, quotaShortfall(d.level.goals, left));
     }
     missed += d.missed;
     taken += d.taken;

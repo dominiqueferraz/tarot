@@ -3,21 +3,16 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
-import 'blind_calibration.dart' show visible, remaining;
+import 'blind_adapter.dart';
 import 'blind_player.dart';
+import 'calibration_profiles.dart';
+import 'campaign_targets.dart';
 import 'rank_opportunities.dart';
 
 enum System { current, reactive, adaptive, personalised }
-
-double target(PuzzleDefinition puzzle, int index) => index < 11
-    ? .99
-    : switch (puzzle.difficulty) {
-        PuzzleDifficulty.normal => .75,
-        PuzzleDifficulty.hard => .5,
-        PuzzleDifficulty.superHard => .25,
-      };
 
 class History {
   History(this.system);
@@ -141,7 +136,7 @@ class TrialDeal extends ElementDeal {
     final done =
         level.goals.entries.fold<double>(
           0,
-          (sum, g) => sum + 1 - (view.goals[g.key] ?? 0) / g.value,
+          (sum, g) => sum + 1 - (view.goals[g.key.visibleTile] ?? 0) / g.value,
         ) /
         level.goals.length;
     final progress = moves / puzzle.limit;
@@ -172,8 +167,8 @@ class TrialDeal extends ElementDeal {
   }
 
   @override
-  double refillNeed(Tile tile, int cell) =>
-      super.refillNeed(tile, cell) * (1 + weight(tile.goalKey));
+  double refillNeed(ElementTile tile, int cell) =>
+      super.refillNeed(tile, cell) * (1 + weight(tile.goalKey.visibleTile));
 
   void track(void Function() apply) {
     if (changed) {
@@ -231,6 +226,7 @@ class TrialDeal extends ElementDeal {
   void supportCardTrace(Set<int> incoming) {
     final ranks = level.goals.keys
         .where((t) => t.numbered && (progress[t] ?? 0) < level.goals[t]!)
+        .map((t) => t.visibleTile)
         .toList();
     final shortage =
         history.remembers &&
@@ -252,9 +248,10 @@ class TrialDeal extends ElementDeal {
     track(() => super.supportCardTrace(incoming));
   }
 
-  void run(BlindPlayer player) {
+  void run(BlindPlayer player, {void Function(View)? onView}) {
     while (!finished) {
       final view = visible(this);
+      onView?.call(view);
       final options = opportunities(view);
       final rejected = <List<int>>[];
       changed = false;
@@ -314,6 +311,7 @@ Table simulate(
         final player = BlindPlayer(persona, n);
         final history = History(system);
         for (final (i, puzzle) in puzzles.indexed) {
+          if (!persona.appliesTo(puzzle.id)) break;
           final interest = i >= 99 ? 50 : 25;
           final prefix = individual ? '$n,' : '';
           final key =
@@ -326,9 +324,9 @@ Table simulate(
               final old = history.changes;
               final left = remaining(deal);
               history.record(
-                target(puzzle, i),
+                CampaignTarget.forPuzzle(puzzle).rate,
                 deal.stars,
-                deal.level.goals,
+                visibleGoals(deal.level.goals),
                 left,
                 evidence: deal.evidence,
               );
