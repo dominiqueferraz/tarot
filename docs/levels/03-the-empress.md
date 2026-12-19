@@ -42,33 +42,33 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 
 ## Replay evidence
 
-[Saved strokes](../../test/orchard_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/orchard_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 076 | 9★★★ | 11★★★ | 9★★★ | D3 C3 B3 B2 → F5 F4 | 32★† | 10 Salt, 5 Sulfur, 3 Threes, 2 Copper | 9★★★ | 12★★★ / 10★★★ |
-| 077 | 9★★★ | 11★★★ | 9★★★ | D4 E4 F4 → E1 E2 | 31★† | 3 Salt, 4 Sulfur, 2 Twos | 9★★★ | 11★★★ / 11★★★ |
-| 078 | 9★★★ | 9★★★ | 9★★★ | D4 → C5 D5 | 31★† | 1 Three | 9★★★ | 11★★★ / 10★★★ |
-| 079 | 7★★★ | 8★★★ | 7★★★ | F2 E2 D2 C2 C1 → E3 E2 D2 | 31★† | 8 Salt, 6 Sulfur, 3 Fours | 7★★★ | 10★★★ / 7★★★ |
-| 080 | 9★★★ | 27★† | 9★★★ | E2 D2 D1 → D2 | 27★† | 5 Salt, 7 Sulfur, 2 Twos | 9★★★ | 27★† / 9★★★ |
-| 081 | 13★★★ | 14★★★ | 18★★★ | B4 → B5 B4 | 36★† | 8 Salt, 9 Sulfur, 3 Fours | 13★★★ | 15★★★ / 14★★★ |
-| 082 | 7★★★ | 12★★★ | 7★★★ | G1 G2 F2 F3 → F3 | 28★† | 7 Salt, 5 Sulfur, 3 Threes, 4 Copper | 7★★★ | 9★★★ / 8★★★ |
+| 076 | 9★★★ | 11★★★ | 9★★★ | D3 C3 B3 B2 → F5 F4 | 31★† | 10 Salt, 5 Sulfur, 3 Threes, 2 Copper | 9★★★ | 12★★★ / 10★★★ |
+| 077 | 9★★★ | 11★★★ | 9★★★ | D4 E4 F4 → E1 E2 | 29★† | 3 Salt, 4 Sulfur, 2 Twos | 9★★★ | 11★★★ / 11★★★ |
+| 078 | 9★★★ | 9★★★ | 9★★★ | D4 → C5 D5 | 29★† | 1 Three | 9★★★ | 11★★★ / 10★★★ |
+| 079 | 7★★★ | 8★★★ | 7★★★ | F2 E2 D2 C2 C1 → E3 E2 D2 | 29★† | 8 Salt, 6 Sulfur, 3 Fours | 7★★★ | 10★★★ / 7★★★ |
+| 080 | 9★★★ | 19★★ | 9★★★ | E2 D2 D1 → D2 | 25★† | 6 Salt, 7 Sulfur, 2 Twos | 9★★★ | 13★★★ / 13★★★ |
+| 081 | 13★★★ | 14★★★ | 18★★★ | B4 → B5 B4 | 35★† | 8 Salt, 9 Sulfur, 3 Fours | 13★★★ | 15★★★ / 14★★★ |
+| 082 | 7★★★ | 12★★★ | 7★★★ | G1 G2 F2 F3 → F3 | 27★† | 7 Salt, 5 Sulfur, 3 Threes, 4 Copper | 7★★★ | 9★★★ / 8★★★ |
 | 083 | 5★★★ | 6★★★ | 5★★★ | C7 → A1 B1 C1 C2 | 15★† | 7 Salt, 4 Sulfur, 3 Fours | 5★★★ | 8★★★ / 6★★★ |
-| 084 | 8★★★ | 9★★★ | 8★★★ | D3 D2 D1 E1 F1 → C8 | 33★† | 10 Salt, 8 Sulfur, 3 Fours | 8★★★ | 11★★★ / 9★★★ |
-| 085 | 11★★★ | 13★★★ | 11★★★ | D1 D2 D3 E3 → B2 C2 D2 D3 | 31★† | 10 Salt, 10 Sulfur, 2 Threes | 11★★★ | 19★★★ / 17★★★ |
+| 084 | 8★★★ | 9★★★ | 8★★★ | D3 D2 D1 E1 F1 → C8 | 31★† | 10 Salt, 8 Sulfur, 3 Fours | 8★★★ | 11★★★ / 9★★★ |
+| 085 | 11★★★ | 13★★★ | 11★★★ | D1 D2 D3 E3 → B2 C2 D2 D3 | 30★† | 10 Salt, 10 Sulfur, 2 Threes | 11★★★ | 19★★★ / 17★★★ |
 | 086 | 8★★★ | 11★★★ | 11★★★ | D4 E4 E3 D3 D2 E2 F2 → F3 F4 | 30★† | 1 Six | 8★★★ | 11★★★ / 11★★★ |
-| 087 | 9★★★ | 9★★★ | 9★★★ | A4 B4 C4 D4 → C1 D1 D2 | 35★† | 10 Salt, 10 Sulfur, 3 Threes | 9★★★ | 11★★★ / 10★★★ |
+| 087 | 9★★★ | 9★★★ | 9★★★ | A4 B4 C4 D4 → C1 D1 D2 | 32★† | 10 Salt, 10 Sulfur, 3 Threes | 9★★★ | 11★★★ / 10★★★ |
 | 088 | 7★★★ | 8★★★ | 7★★★ | D6 D5 → B5 C5 C6 B6 | 13★† | 1 Two | 7★★★ | 13★† / 8★★★ |
-| 089 | 6★★★ | 8★★★ | 6★★★ | D2 E2 E3 E4 F4 → F4 | 32★† | 7 Salt, 6 Sulfur, 3 Fours | 6★★★ | 9★★★ / 8★★★ |
-| 090 | 7★★★ | 11★★★ | 7★★★ | D5 D4 D3 D2 D1 C1 → C3 C2 D2 | 29★† | 7 Salt, 4 Sulfur, 2 Fives, 3 Copper | 7★★★ | 9★★★ / 12★★★ |
-| 091 | 10★★★ | 8★★★ | 9★★★ | D4 C4 C3 B3 → B2 | 30★† | 2 Salt, 5 Sulfur, 2 walls, 2 Threes, 1 Copper | 8★★★ | 10★★★ / 8★★★ |
-| 092 | 5★★★ | 6★★★ | 6★★★ | C4 → B1 C1 C6 B6 B1 | 24★† | 10 Salt, 6 Sulfur, 3 Twos | 5★★★ | 6★★★ / 5★★★ |
-| 093 | 10★★★ | 11★★★ | 10★★★ | G4 G5 → B6 | 36★† | 1 Four | 10★★★ | 36★† / 10★★★ |
-| 094 | 9★★★ | 9★★★ | 9★★★ | E6 → F5 F4 G4 | 36★† | 1 Six | 9★★★ | 9★★★ / 14★★★ |
-| 095 | 13★★★ | 9★★★ | 8★★★ | E1 D1 C1 C2 → B3 | 30★† | 1 Three | — | 12★★★ / 13★★★ |
+| 089 | 6★★★ | 8★★★ | 6★★★ | D2 E2 E3 E4 F4 → F4 | 29★† | 7 Salt, 6 Sulfur, 3 Fours | 6★★★ | 9★★★ / 8★★★ |
+| 090 | 7★★★ | 11★★★ | 7★★★ | D5 D4 D3 D2 D1 C1 → C3 C2 D2 | 27★† | 8 Salt, 5 Sulfur, 2 Fives, 3 Copper | 7★★★ | 9★★★ / 12★★★ |
+| 091 | 10★★★ | 8★★★ | 9★★★ | D4 C4 C3 B3 → B2 | 28★† | 3 Salt, 5 Sulfur, 2 walls, 2 Threes, 1 Copper | 8★★★ | 10★★★ / 8★★★ |
+| 092 | 5★★★ | 6★★★ | 6★★★ | C4 → B1 C1 C6 B6 B1 | 24★† | 10 Salt, 6 Sulfur, 4 Twos | 5★★★ | 6★★★ / 5★★★ |
+| 093 | 10★★★ | 11★★★ | 10★★★ | G4 G5 → B6 | 34★† | 1 Four | 10★★★ | 33★ / 29★ |
+| 094 | 9★★★ | 9★★★ | 9★★★ | E6 → F5 F4 G4 | 34★† | 1 Six | 9★★★ | 9★★★ / 14★★★ |
+| 095 | 13★★★ | 9★★★ | 8★★★ | E1 D1 C1 C2 → B3 | 28★† | 1 Three | — | 12★★★ / 13★★★ |
 | 096 | 11★★★ | 11★★★ | 11★★★ | E4 E3 D3 D2 C2 → C2 | 36★† | 10 Salt, 10 Sulfur, 3 Fours, 3 walls | 11★★★ | 11★★★ / 11★★★ |
-| 097 | 4★★★ | 9★★ | 4★★★ | D4 D3 E3 E2 E1 D1 → D3 | 14★† | 1 Five | 4★★★ | 6★★★ / 4★★★ |
-| 098 | 7★★★ | 8★★★ | 7★★★ | A2 B2 C2 C3 D3 → B1 B2 C2 C3 | 32★† | 1 Four | 7★★★ | 7★★★ / 9★★★ |
+| 097 | 4★★★ | 9★★★ | 4★★★ | D4 D3 E3 E2 E1 D1 → D3 | 14★† | 1 Five | 4★★★ | 6★★★ / 4★★★ |
+| 098 | 7★★★ | 8★★★ | 7★★★ | A2 B2 C2 C3 D3 → B1 B2 C2 C3 | 30★† | 1 Four | 7★★★ | 7★★★ / 9★★★ |
 | 099 | 6★★★ | 8★★★ | 8★★★ | C2 → B4 B3 | 36★† | 1 Salt, 2 Sulfur, 1 Six, 2 Copper | 6★★★ | 10★★★ / 10★★★ |
 | 100 | 11★★★ | 12★★★ | 11★★★ | D4 → E4 | 35★† | 8 Salt, 6 Sulfur, 3 Fours, 3 Copper | 11★★★ | 14★★★ / 12★★★ |
 
@@ -80,7 +80,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 084 | Popess | 8★★★ | 9★★★ | C8 on move 4 |
 | 087 | Magician | 14★★★ | 7★★★ | B1 on move 3 |
 | 089 | Fool | 9★★★ | 6★★★ | B3 on move 3 |
-| 091 | Empress | 19★★★ or 23★★ | 8★★★ | D4 on move 1 or D6 on move 19 |
+| 091 | Empress | 19★★ or 23★ | 8★★★ | D4 on move 1 or D6 on move 19 |
 | 092 | Empress | 5★★★ | 5★★★ | C4 on move 1 |
 | 093 | Empress | 10★★★ | 11★★★ | D5 on move 2 |
 | 094 | Empress | 10★★★ | 9★★★ | D4 on move 1 |

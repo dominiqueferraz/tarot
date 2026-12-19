@@ -6,7 +6,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 | Information | Home |
 |---|---|
-| Board, supply, goals, moves, star cutoffs, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
+| Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
 | Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
 | What the level is for | The chapter file here |
@@ -18,30 +18,34 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Whenever you add a playable board, run `bin/test test/element_play_calibration_test.dart` to generate `build/element-difficulty.md` and `build/element-calibration-candidate.json`. The report shows both player profiles, authored and estimated move budgets, observed difficulty, star ratings, short wins and findings for each board. Use the holdout and play observations to review a design change, then review the candidate baseline before updating the affected rows. [Calibration rules](../product-requirements.md#level-validation) · [Checker](../../test/element_play_calibration_test.dart)
 
-### Refill streaks
+### Move budgets and ratings
+
+The Normal target from 012 fell from 80% to 75%. Of the 114 Normal boards in this range, 28 lost one move, 40 lost two, 15 lost three and two lost four. At the 24-move minimum, 012–015 ask for more suit progress, 017 and 030 ask for more Salt and 092 asks for one more Two. The other 22 Normal boards keep their goals and move limits. Onboarding, Hard and Extra Hard retain their goals, limits and clear targets. All boards use the [remaining-move rule](../mechanics.md#playable-fool-prologue).
+
+Across both cohorts the average profile cleared 44,209 of 58,368 Normal attempts from 012 (75.7%, previously 79.9%). Of 114 boards, 113 landed in the 70–80% band. On 012 the average profile cleared 410 of 512 (80.08%). The two samples were 202 and 208 wins out of 256. The learner profile dropped from 512 of 512 on 011 to 331 of 512 on 012 (64.6%). Keep this transition under review in human playtests. Further increases to the Sword goal risk widening that gap. The board already uses the minimum move limit.
+
+The learner profile also cleared 240 of 512 on 017 and 252 of 512 on 018. In the average profile’s holdout, 62 of the 63 losses on 017 left Salt unfinished. On 018, 41 of 63 losses left Threes unfinished. These simulations identify counters to watch when players first meet the new Salt deals.
+
+The [calibration report](../../test/element_play_calibration_test.dart) counts these ratings among wins on the second set of decision seeds. The rates describe simulated play. The move budget alone sets each star cutoff.
+
+| Boards and profile | Wins / attempts | Three stars | Two stars | One star |
+|---|---:|---:|---:|---:|
+| 001–011 · learner | 2,816 / 2,816 | 98.5% | 1.3% | 0.2% |
+| Normal from 012 · average | 22,414 / 29,184 | 43.7% | 24.2% | 32.1% |
+| Hard · average | 922 / 1,792 | 29.1% | 22.7% | 48.3% |
+| Extra Hard · average | 541 / 2,048 | 27.9% | 21.6% | 50.5% |
+
+The [replay checks](../../test/element_campaign_test.dart) cover 1,240 routes. The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all 1,098 free decisions on the 140 reference clears. Each board has a verified three-star route.
+
+The [touch replay](../../test/element_touch_replay.dart) passed on all 140 boards in English with the Scenic deck at 393 × 852 Android widget dimensions. This run did not cover native devices or other decks. It checks one star for the 20-move Drawbridge clear and for last-move wins on 044 and 046. It checks two stars for the eleven-move route on 109 and three for the Fool route on 021.
+
+### Earlier refill streaks
 
 The [supply rules](../mechanics.md#playable-fool-prologue) keep the guided moves, board layouts and refill seeds fixed. In 64 simulated attempts per level, 7,549 of 8,960 attempts previously had a run of at least five identical Aces in one column. The longest run was 29. Another measure counted moves where every arrival matched. Three consecutive moves with the same uniform refill occurred in 126 attempts. With the limits in place neither pattern appeared in the sample. The longest column run was four, and the longest sequence of uniform refills was two moves. The comparison used learner decisions through 020 and average decisions thereafter, with seeds 0–31 and 10000–10031. Each run began with an empty reserve. These counts measure the dealt pieces, including arrivals before Mercury spreads.
 
 The recalibration changed 18 move limits and adjusted the supply on nine boards. On 030 the Sulfur goal rose from six to seven. On 113 the Salt goal fell from eight to five. The other goals stayed fixed. On 107 the first trial cleared in 64.8% of average attempts. More frequent Salt brought it back to 76.6%.
 
 Both cohorts combined gave 79.9% average-player clears on Normal from 012, 50.3% on Hard and 24.8% on Extra Hard. The corresponding rates before the refill limits were 80.4%, 51.2% and 26.4%. Each level finished within its tier’s band across the two cohorts combined.
-
-### Star ratings by difficulty
-
-The [calibration run](../../test/element_play_calibration_test.dart) fits both cutoffs using 256 attempts per board and checks them on a second set of 256. All 140 boards now allow more moves for each cutoff. Move limits, layouts, goals and supplies stayed the same. The table counts stars among wins. The last column shows the lowest three-star share on a single board in the group.
-
-| Boards and profile | Wins / attempts | Three stars | Two stars | One star | Lowest three-star share |
-|---|---:|---:|---:|---:|---:|
-| 001–011 · learner | 2,816 / 2,816 | 92.0% | 5.5% | 2.5% | 87.9% on 007 |
-| Normal from 012 · average | 23,580 / 29,184 | 84.8% | 9.7% | 5.5% | 75.7% on 099 |
-| Hard · average | 922 / 1,792 | 61.0% | 27.4% | 11.6% | 53.7% on 075 |
-| Extra Hard · average | 541 / 2,048 | 35.5% | 44.7% | 19.8% | 26.2% on 067 |
-
-On Normal boards, the three-star share fell from 88.2% on 012–050 to 84.1% on 051–100 and 82.1% on 101–140. Individual boards vary because wins with the same move count receive the same award. These results describe simulated play. Human first attempts and reactions to the awards remain unmeasured.
-
-On 109 the ten-move alternate route now earns three stars. The [touch replay](../../test/element_touch_replay.dart) uses the eleven-move goal-order route to check two stars. The last-move routes on 044 and 046 still earn one.
-
-The 1,239 saved routes reached their recorded outcomes. The [move-order checks](../../test/element_move_orders_test.dart) verified winning alternatives at all 1,096 free decisions on the reference clears. The [English Scenic touch replay](../../test/element_touch_replay.dart) checked all 140 boards at 393 × 852 Android widget dimensions. On an iPhone 17e simulator running iOS 27.0, the English Scenic replay of 132 showed Sulfur at A1 and a Coin at A2 after two Sulfur pairs. Physical devices and the Android runtime were not checked.
 
 ### Earlier Fool shuffle results
 

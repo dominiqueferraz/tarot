@@ -893,10 +893,6 @@ class PuzzleDefinition {
       }
       final level = ElementLevel(data, size, tiles, Map.unmodifiable(stones));
       final limit = _boundedInt(data['moves'], 1, 99, 'moves');
-      final par = data.containsKey('par')
-          ? _boundedInt(data['par'], 1, limit, 'par')
-          : limit ~/ 2;
-      final chosen = limit - (level.optionalGuide ? 0 : level.guide.length);
       return PuzzleDefinition._(
         elements: level,
         id: id,
@@ -905,15 +901,8 @@ class PuzzleDefinition {
         scene: PuzzleScene.values.byName(scene),
         textKey: PuzzleTextKey.values.byName(_field<String>(data, 'textKey')),
         difficulty: PuzzleDifficulty.values.byName(difficulty),
-        par: par,
-        twoStarMoves: data.containsKey('twoStarMoves')
-            ? _boundedInt(
-                data['twoStarMoves'],
-                par + 1,
-                chosen - 1,
-                'twoStarMoves',
-              )
-            : (par + limit) ~/ 2,
+        par: limit * 2 ~/ 3,
+        twoStarMoves: limit * 4 ~/ 5,
         opening: List.unmodifiable(
           level.opening.map(
             (t) => t.pip || t.cardSuit != null

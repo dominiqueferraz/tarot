@@ -34,27 +34,38 @@ void main() {
       previous = index;
     }
   });
-  test('the catalog rejects overlapping cutoffs or no one-star finish', () {
-    final data = jsonDecode(File(PuzzleCatalog.assetPath).readAsStringSync());
-    final row = data['puzzles'].first;
-    for (final invalid in [row['par'], row['moves'] - row['lesson'].length]) {
-      row['twoStarMoves'] = invalid;
-      expect(
-        () => PuzzleCatalog.parse(jsonEncode(data)),
-        throwsFormatException,
-      );
-    }
+  test('the Drawbridge rates all paid turns including its eight lessons', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '016');
+    expect(puzzle.compulsoryMoves, 8);
+    expect(puzzle.limit, 24);
+    expect(ElementDeal.starsForClear(puzzle, 16), 3);
+    expect(ElementDeal.starsForClear(puzzle, 17), 2);
+    expect(ElementDeal.starsForClear(puzzle, 19), 2);
+    expect(ElementDeal.starsForClear(puzzle, 20), 1);
   });
-  test('each board has distinct star cutoffs after compulsory credit', () {
+  test('each board has distinct star cutoffs in total moves', () {
     for (final puzzle in catalog.puzzles) {
-      final last = puzzle.limit - puzzle.compulsoryMoves;
+      final last = puzzle.limit;
+      for (var used = 1; used <= last; used++) {
+        final left = last - used;
+        final expected = left * 3 >= last
+            ? 3
+            : left * 5 >= last
+            ? 2
+            : 1;
+        expect(
+          ElementDeal.starsForClear(puzzle, used),
+          expected,
+          reason: '${puzzle.id} at $used',
+        );
+      }
       expect(puzzle.par, inInclusiveRange(1, last - 2), reason: puzzle.id);
       expect(
         puzzle.twoStarMoves,
         inInclusiveRange(puzzle.par + 1, last - 1),
         reason: puzzle.id,
       );
-      for (final (free, expected) in [
+      for (final (moves, expected) in [
         (puzzle.par, 3),
         (puzzle.par + 1, 2),
         (puzzle.twoStarMoves, 2),
@@ -62,7 +73,7 @@ void main() {
         (last, 1),
       ]) {
         expect(
-          ElementDeal.starsForClear(puzzle, free),
+          ElementDeal.starsForClear(puzzle, moves),
           expected,
           reason: puzzle.id,
         );
@@ -73,8 +84,7 @@ void main() {
     test('element deal ${p.id} clears, recovers and loses on its budget', () {
       final runs = elementReplays[p.id]!;
       final reference = runs['clear']!.split(';').length;
-      final credit = p.elements!.optionalGuide ? 0 : p.elements!.guide.length;
-      expect(reference - credit, lessThanOrEqualTo(p.par));
+      expect(reference, lessThanOrEqualTo(p.par));
       expect(runs['alternate'], isNot(runs['clear']));
       final (minMoves, maxMoves) = elementMoveBand(p.difficulty);
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
@@ -105,10 +115,10 @@ void main() {
         if (d.won && !freeDiamond) orthogonalClear = true;
         if (entry.key == 'withoutDiamond') expect(freeDiamond, isFalse);
         expect(d.freeMoves, freeMoves);
-        final expectedStars = switch (freeMoves) {
+        final expectedStars = switch (d.moves) {
           _ when !d.won => 0,
-          _ when freeMoves <= p.par => 3,
-          _ when freeMoves <= p.twoStarMoves => 2,
+          _ when d.moves <= p.par => 3,
+          _ when d.moves <= p.twoStarMoves => 2,
           _ => 1,
         };
         expect(d.stars, expectedStars, reason: '${p.id} ${entry.key}');

@@ -19,7 +19,6 @@ enum ElementPlayer { learner, average }
 
 typedef ElementAttempt = ({
   int? clearTurn,
-  int guidedTurns,
   Map<ElementTile, int> missing,
   Map<ElementTile, int> dryTurns,
   Map<ElementTile, int> absentTurns,
@@ -223,7 +222,7 @@ ElementAttempt simulateElementPlayer(
   final pieceDrought = _GoalDrought();
   final suitAbsent = <ElementTile, int>{};
   var longestSuitDrought = 0, freeTurns = 0, targetDiamondTurns = 0;
-  var guidedTurns = 0, missedTurns = 0, diamonds = 0;
+  var missedTurns = 0, diamonds = 0;
   Map<ElementTile, int>? missingAtLimit;
   while (!deal.finished) {
     final lesson = deal.lesson;
@@ -235,7 +234,6 @@ ElementAttempt simulateElementPlayer(
     List<int> path;
     if (guided) {
       path = lesson;
-      if (!deal.level.optionalGuide) guidedTurns++;
     } else {
       final remaining = _remaining(deal);
       final options = deal
@@ -335,7 +333,6 @@ ElementAttempt simulateElementPlayer(
   }
   return (
     clearTurn: deal.won ? deal.moves : null,
-    guidedTurns: guidedTurns,
     missing: missingAtLimit ?? _remaining(deal),
     dryTurns: noticedDrought.longest,
     absentTurns: pieceDrought.longest,
@@ -354,7 +351,6 @@ Map<String, Object?> encodeElementAttempt(ElementAttempt attempt) {
   };
   return {
     'clearTurn': attempt.clearTurn,
-    'guidedTurns': attempt.guidedTurns,
     'missing': tiles(attempt.missing),
     'dryTurns': tiles(attempt.dryTurns),
     'absentTurns': tiles(attempt.absentTurns),
@@ -375,7 +371,6 @@ ElementAttempt decodeElementAttempt(Map<String, dynamic> json) {
   };
   return (
     clearTurn: json['clearTurn'] as int?,
-    guidedTurns: json['guidedTurns'] as int,
     missing: tiles('missing'),
     dryTurns: tiles('dryTurns'),
     absentTurns: tiles('absentTurns'),
@@ -471,9 +466,7 @@ class ElementCohort {
 
   double threeStarShare(int cap) => shareOfWins(
     cap,
-    (run) =>
-        ElementDeal.starsForClear(puzzle, run.clearTurn! - run.guidedTurns) ==
-        3,
+    (run) => ElementDeal.starsForClear(puzzle, run.clearTurn!) == 3,
   );
 
   double get shortfall {
@@ -525,10 +518,7 @@ class ElementStarRates {
       final puzzle = cohort.puzzle;
       attempts += cohort.attempts.length;
       for (final run in cohort.winsBy(puzzle.limit)) {
-        final stars = ElementDeal.starsForClear(
-          puzzle,
-          run.clearTurn! - run.guidedTurns,
-        );
+        final stars = ElementDeal.starsForClear(puzzle, run.clearTurn!);
         counts[stars]++;
       }
     }
@@ -560,46 +550,10 @@ class ElementCalibrationResult {
   double get clearTarget => onboarding
       ? .99
       : switch (puzzle.difficulty) {
-          PuzzleDifficulty.normal => .80,
+          PuzzleDifficulty.normal => .75,
           PuzzleDifficulty.hard => .50,
           PuzzleDifficulty.superHard => .25,
         };
-
-  double get threeStarFloor => switch (puzzle.difficulty) {
-    PuzzleDifficulty.normal => .75,
-    PuzzleDifficulty.hard => .50,
-    PuzzleDifficulty.superHard => .25,
-  };
-
-  double get threeStarTarget {
-    if (onboarding) return .90;
-    final remaining = max(0, 161 - int.parse(puzzle.id));
-    return threeStarFloor + remaining / 1000;
-  }
-
-  double get atLeastTwoTarget => (2 + threeStarTarget) / 3;
-
-  (int, int) get recommendedStars {
-    final last = puzzle.limit - puzzle.compulsoryMoves;
-    final wins = tuning.winsBy(puzzle.limit);
-    if (wins.isEmpty) throw StateError('No calibration wins on ${puzzle.id}');
-    int cutoff(int first, int end, double target) =>
-        _closest(first, end, end, (moves) {
-          final count = wins
-              .where((run) => run.clearTurn! - run.guidedTurns <= moves)
-              .length;
-          return (count / wins.length - target).abs();
-        });
-    final moves = [for (final run in wins) run.clearTurn! - run.guidedTurns]
-      ..sort();
-    final minimum = moves[(wins.length * threeStarFloor * 1.05).ceil() - 1];
-    if (minimum > last - 2) {
-      throw StateError('No room for all three ratings on ${puzzle.id}');
-    }
-    final three = cutoff(max(1, minimum), last - 2, threeStarTarget);
-    final two = cutoff(three + 1, last - 1, atLeastTwoTarget);
-    return (three, two);
-  }
 
   int get recommendedMoves {
     final (minMoves, maxMoves) = elementMoveBand(puzzle.difficulty);
@@ -622,8 +576,8 @@ class ElementCalibrationResult {
       : switch (typicalRate) {
           < .20 => 'Below Extra Hard band',
           < .375 => 'Extra Hard',
-          < .65 => 'Hard',
-          <= .85 => 'Normal',
+          < .625 => 'Hard',
+          <= .80 => 'Normal',
           _ => 'Above Normal band',
         };
 

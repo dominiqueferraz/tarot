@@ -45,36 +45,36 @@ The independent practice stretch begins at 042. Track whether players can choose
 
 ### Replay evidence
 
-[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/magician_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 025 | 11★★★ | 13★★★ | 11★★★ | B1 D1 D6 B6 B1 → B6 | 27★† | 10 Salt, 8 Sulfur, 3 Twos | 11★★★ | 13★★★ / 12★★★ |
-| 026 | 8★★★ | 9★★★ | 15★★★ | C3 D3 D4 C4 C3 → D5 | 30★† | 10 Salt, 9 Sulfur, 3 Threes | 8★★★ | 30★† / 8★★★ |
-| 027 | 11★★★ | 12★★★ | 12★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 13 Salt, 12 Sulfur, 3 Fours | 11★★★ | 36★† / 12★★★ |
-| 028 | 8★★★ | 7★★★ | 8★★★ | H1 H2 G2 F2 → F2 | 28★† | 12 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 11★★★ |
-| 029 | 10★★★ | 12★★★ | 17★★★ | B1 → A3 E3 E6 A6 A3 | 30★† | 1 Three | 10★★★ | 11★★★ / 30★† |
-| 030 | 4★★★ | 9★★★ | 8★★★ | C3 C2 → C2 | 24★† | 7 Salt, 3 Sulfur, 3 Twos | 4★★★ | 15★★ / 14★★ |
-| 031 | 9★★★ | 11★★★ | 9★★★ | C5 D5 E5 E4 F4 → F4 | 33★† | 8 Salt, 4 Sulfur, 2 Fours, 1 wall | 9★★★ | 11★★★ / 9★★★ |
-| 032 | 8★★★ | 9★★★ | 8★★★ | C2 D3 C4 B3 C2 → D1 G4 D7 A4 D1 | 31★† | 8 Salt, 7 Sulfur, 3 Twos, 3 walls | 11★★★ | 11★★★ / 13★★★ |
-| 033 | 9★★★ | 15★★★ | 9★★★ | B7 A7 A6 → E4 D4 | 28★† | 4 Salt, 7 Sulfur, 2 Twos, 3 Threes | 9★★★ | 10★★★ / 10★★★ |
-| 034 | 7★★★ | 8★★★ | 7★★★ | H1 G1 F1 F2 G2 → E1 H1 H3 E3 E1 | 27★† | 1 Four | 7★★★ | 27★† / 7★★★ |
+| 026 | 8★★★ | 9★★★ | 15★★★ | C3 D3 D4 C4 C3 → D5 | 27★† | 10 Salt, 9 Sulfur, 3 Threes | 8★★★ | 27★† / 21★★ |
+| 027 | 11★★★ | 12★★★ | 12★★★ | A3 B3 C3 D3 E3 → E3 | 33★† | 13 Salt, 12 Sulfur, 3 Fours | 11★★★ | 20★★★ / 23★★ |
+| 028 | 8★★★ | 7★★★ | 8★★★ | H1 H2 G2 F2 → F2 | 26★† | 12 Salt, 10 Sulfur, 3 Threes | 8★★★ | 10★★★ / 11★★★ |
+| 029 | 10★★★ | 12★★★ | 17★★★ | B1 → A3 E3 E6 A6 A3 | 27★† | 1 Three | 10★★★ | 20★★ / 27★† |
+| 030 | 4★★★ | 10★★★ | 8★★★ | C3 C2 → C2 | 24★† | 9 Salt, 3 Sulfur, 3 Twos | 4★★★ | 14★★★ / 7★★★ |
+| 031 | 9★★★ | 11★★★ | 9★★★ | C5 D5 E5 E4 F4 → F4 | 31★† | 1 Salt, 1 Four | 9★★★ | 11★★★ / 9★★★ |
+| 032 | 8★★★ | 9★★★ | 8★★★ | C2 D3 C4 B3 C2 → D1 G4 D7 A4 D1 | 30★† | 8 Salt, 7 Sulfur, 3 Twos, 3 walls | 11★★★ | 11★★★ / 13★★★ |
+| 033 | 9★★★ | 15★★★ | 9★★★ | B7 A7 A6 → E4 D4 | 27★† | 4 Salt, 7 Sulfur, 2 Twos, 3 Threes | 9★★★ | 10★★★ / 10★★★ |
+| 034 | 7★★★ | 8★★★ | 7★★★ | H1 G1 F1 F2 G2 → E1 H1 H3 E3 E1 | 26★† | 1 Four | 7★★★ | 14★★★ / 24★ |
 | 035 | 7★★★ | 8★★★ | 7★★★ | E6 E5 F5 F4 → C4 | 21★† | 8 Salt, 7 Sulfur, 3 Threes, 3 walls | 8★★★ | 9★★★ / 10★★★ |
-| 036 | 6★★★ | 11★★★ | 6★★★ | B4 E4 E7 B7 B4 → A4 E4 E5 A5 A4 | 36★† | 6 Salt, 6 Sulfur, 3 Threes, 2 walls | 6★★★ | 16★★★ / 14★★★ |
-| 037 | 8★★★ | 14★★★ | 8★★★ | A4 A5 B5 B6 → A1 B1 B2 | 30★† | 1 Three | 8★★★ | 10★★★ / 10★★★ |
-| 038 | 8★★★ | 8★★★ | 11★★★ | E4 G6 E8 C6 E4 → A6 F6 F8 A8 A6 | 36★† | 1 Sulfur | 8★★★ | 11★★★ / 8★★★ |
+| 036 | 6★★★ | 11★★★ | 6★★★ | B4 E4 E7 B7 B4 → A4 E4 E5 A5 A4 | 33★† | 6 Salt, 6 Sulfur, 3 Threes, 2 walls | 6★★★ | 16★★★ / 14★★★ |
+| 037 | 8★★★ | 14★★★ | 8★★★ | A4 A5 B5 B6 → A1 B1 B2 | 28★† | 1 Sulfur, 2 Threes | 8★★★ | 10★★★ / 10★★★ |
+| 038 | 8★★★ | 8★★★ | 11★★★ | E4 G6 E8 C6 E4 → A6 F6 F8 A8 A6 | 33★† | 1 Sulfur | 8★★★ | 11★★★ / 8★★★ |
 | 039 | 8★★★ | 12★★★ | 8★★★ | B3 B2 B1 → B3 | 27★† | 1 Two | 8★★★ | 11★★★ / 9★★★ |
-| 040 | 6★★★ | 11★★★ | 6★★★ | A4 A3 A2 B2 → A2 D2 D6 A6 A2 | 34★† | 1 Salt | 6★★★ | 11★★★ / 6★★★ |
-| 041 | 8★★★ | 9★★★ | 8★★★ | A4 A3 A2 B2 → A2 D2 D5 A5 A2 | 30★† | 10 Salt, 8 Sulfur, 2 Threes | 8★★★ | 9★★★ / 24★★ |
-| 042 | 11★★★ | 13★★★ | 13★★★ | E3 E2 D2 → B4 | 29★† | 1 Three | 11★★★ | 29★† / 13★★★ |
-| 043 | 10★★★ | 12★★★ | 16★★★ | D6 E6 F6 G6 H6 → H6 | 33★† | 1 Four | 10★★★ | 33★† / 16★★★ |
-| 044 | 11★★★ | 13★★★ | 11★★★ | D5 D4 D3 E3 → E3 | 35★† | 1 Three | 11★★★ | 15★★★ / 14★★★ |
+| 040 | 6★★★ | 11★★★ | 6★★★ | A4 A3 A2 B2 → A2 D2 D6 A6 A2 | 32★† | 1 Salt | 6★★★ | 11★★★ / 6★★★ |
+| 041 | 8★★★ | 9★★★ | 8★★★ | A4 A3 A2 B2 → A2 D2 D5 A5 A2 | 28★† | 10 Salt, 9 Sulfur, 2 Threes | 8★★★ | 9★★★ / 24★ |
+| 042 | 11★★★ | 13★★★ | 13★★★ | E3 E2 D2 → B4 | 26★† | 1 Three | 11★★★ | 20★★ / 14★★★ |
+| 043 | 10★★★ | 12★★★ | 16★★★ | D6 E6 F6 G6 H6 → H6 | 32★† | 1 Four | 10★★★ | 29★ / 21★★★ |
+| 044 | 11★★★ | 13★★★ | 11★★★ | D5 D4 D3 E3 → E3 | 32★† | 1 Three | 11★★★ | 15★★★ / 14★★★ |
 | 045 | 6★★★ | 7★★★ | 14★★★ | E4 → A4 E4 E7 A7 A4 | 28★† | 1 wall | 6★★★ | 14★★★ / 6★★★ |
 | 046 | 7★★★ | 19★★ | 7★★★ | E2 → G4 A4 A2 G2 G4 | 24★† | 13 Salt, 10 Sulfur, 3 Twos | 7★★★ | 12★★★ / 10★★★ |
-| 047 | 8★★★ | 10★★★ | 10★★★ | A3 B3 B4 → B4 | 31★† | 1 Salt | 8★★★ | 10★★★ / 8★★★ |
-| 048 | 8★★★ | 10★★★ | 8★★★ | D2 D1 C1 C2 B2 → C2 | 36★† | 1 Four | 8★★★ | 35★ / 8★★★ |
-| 049 | 6★★★ | 9★★ | 7★★★ | A4 A5 A6 A7 → A7 | 15★† | 1 wall | 6★★★ | 7★★★ / 6★★★ |
-| 050 | 7★★★ | 8★★★ | 7★★★ | E5 → C4 E6 C8 A6 C4 | 36★† | 1 Four | 8★★★ | 8★★★ / 7★★★ |
+| 047 | 8★★★ | 10★★★ | 10★★★ | A3 B3 B4 → B4 | 27★† | 1 Salt | 8★★★ | 10★★★ / 8★★★ |
+| 048 | 8★★★ | 10★★★ | 8★★★ | D2 D1 C1 C2 B2 → C2 | 32★† | 1 Four | 8★★★ | 29★ / 27★ |
+| 049 | 6★★★ | 9★★★ | 7★★★ | A4 A5 A6 A7 → A7 | 15★† | 1 wall | 6★★★ | 7★★★ / 6★★★ |
+| 050 | 7★★★ | 8★★★ | 7★★★ | E5 → C4 E6 C8 A6 C4 | 34★† | 1 Four | 8★★★ | 8★★★ / 7★★★ |
 
 ### Power choices
 

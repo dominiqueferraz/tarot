@@ -1428,6 +1428,7 @@ Future<void> replayElementChapter(
     }
     final deal = await replay(switch (puzzle.id) {
       '012' || '018' => 'alternate',
+      '016' => 'fourRemaining',
       '109' => 'goalOrder',
       '021' || '024' => 'withFool',
       '044' || '046' => 'lastMove',
@@ -1493,7 +1494,7 @@ Future<void> replayElementChapter(
     final expectedStars = switch (puzzle.id) {
       '021' => 3,
       '109' => 2,
-      '044' || '046' => 1,
+      '016' || '044' || '046' => 1,
       _ => deal.stars,
     };
     expect(

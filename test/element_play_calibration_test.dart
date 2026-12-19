@@ -146,10 +146,7 @@ Future<List<ElementCalibrationResult>> _measureAll(
   ];
 }
 
-Iterable<String> _starSummary(
-  List<ElementCalibrationResult> results,
-  List<String> regressions,
-) sync* {
+Iterable<String> _starSummary(List<ElementCalibrationResult> results) sync* {
   for (final name in [
     'onboarding',
     ...PuzzleDifficulty.values.map((tier) => tier.name),
@@ -158,36 +155,6 @@ Iterable<String> _starSummary(
       (r) => (r.onboarding ? 'onboarding' : r.puzzle.difficulty.name) == name,
     );
     final rates = ElementStarRates(boards.map((b) => b.checking));
-    double weightedTarget(double Function(ElementCalibrationResult) target) =>
-        boards.fold<double>(
-          0,
-          (sum, board) =>
-              sum +
-              target(board) * board.checking.winsBy(board.puzzle.limit).length,
-        ) /
-        rates.wins;
-    for (final board in boards) {
-      final share = board.checking.threeStarShare(board.puzzle.limit);
-      if (share < board.threeStarFloor) {
-        regressions.add(
-          '${board.puzzle.id} three stars ${_percent(share)}, minimum ${_percent(board.threeStarFloor)}',
-        );
-      }
-    }
-    for (final (rating, share, goal) in [
-      ('three stars', rates.share(3), weightedTarget((b) => b.threeStarTarget)),
-      (
-        'at least two stars',
-        rates.share(3) + rates.share(2),
-        weightedTarget((b) => b.atLeastTwoTarget),
-      ),
-    ]) {
-      if ((share - goal).abs() > .05 + 1e-9) {
-        regressions.add(
-          '$name $rating ${_percent(share)}, target ${_percent(goal)}',
-        );
-      }
-    }
     yield '| $name | ${rates.wins}/${rates.attempts} '
         '| ${rates.counts[3]}/${rates.attempts} (${_percent(rates.perAttempt)}) '
         '| ${_percent(rates.share(3))} | ${_percent(rates.share(2))} | ${_percent(rates.share(1))} |';
@@ -274,7 +241,6 @@ void main() {
         for (final turn in turns)
           (
             clearTurn: turn,
-            guidedTurns: puzzle.compulsoryMoves,
             missing: const {},
             dryTurns: const {},
             absentTurns: const {},
@@ -287,9 +253,9 @@ void main() {
           ),
       ], puzzle);
 
-  test('win-rate tuning and stars with tutorial credit are separate', () {
+  test('win-rate tuning and stars are separate', () {
     final puzzle = calibration.catalog.puzzles.firstWhere((p) => p.id == '016');
-    final atPar = puzzle.par + puzzle.compulsoryMoves;
+    final atPar = puzzle.par;
     final tuning = cohort(puzzle, [
       ...List.filled(50, atPar),
       ...List.filled(14, atPar + 1),
@@ -315,8 +281,7 @@ void main() {
     expect(result.findings(), contains('candidate budget misses target'));
   });
 
-  test('three-star targets ease onboarding and decline to fixed floors', () {
-    final previous = <PuzzleDifficulty, double>{};
+  test('only Normal changes to a 75 percent target after onboarding', () {
     for (final puzzle in calibration.catalog.puzzles) {
       final sample = cohort(puzzle, [puzzle.limit]);
       final result = ElementCalibrationResult(
@@ -326,45 +291,17 @@ void main() {
         learnerHoldout: sample,
         teaching: false,
       );
-      final floor = switch (puzzle.difficulty) {
-        PuzzleDifficulty.normal => .75,
-        PuzzleDifficulty.hard => .50,
-        PuzzleDifficulty.superHard => .25,
-      };
-      final target = result.threeStarTarget;
       expect(
-        target,
-        inInclusiveRange(floor, previous[puzzle.difficulty] ?? floor + .15),
+        result.clearTarget,
+        int.parse(puzzle.id) <= 11
+            ? .99
+            : switch (puzzle.difficulty) {
+                PuzzleDifficulty.normal => .75,
+                PuzzleDifficulty.hard => .50,
+                PuzzleDifficulty.superHard => .25,
+              },
       );
-      if (int.parse(puzzle.id) <= 11) expect(target, .90);
-      if (puzzle.id == '140') expect(target, closeTo(.771, 1e-9));
-      previous[puzzle.difficulty] = target;
     }
-  });
-
-  test('cutoffs use tuning wins, credit required moves and keep holdout independent', () {
-    final puzzle = calibration.catalog.puzzles.singleWhere(
-      (p) => p.id == '016',
-    );
-    final guide = puzzle.compulsoryMoves;
-    final tuning = cohort(puzzle, [
-      ...List.filled(6, guide + 5),
-      ...List.filled(12, guide + 6),
-      guide + 7,
-      guide + 8,
-      ...List.filled(5, null),
-    ]);
-    final holdout = cohort(puzzle, List.filled(25, puzzle.limit));
-    final result = ElementCalibrationResult(
-      typical: tuning,
-      learner: holdout,
-      holdout: holdout,
-      learnerHoldout: holdout,
-      teaching: false,
-    );
-    expect(result.threeStarTarget, closeTo(.895, 1e-9));
-    expect(result.recommendedStars, (6, 7));
-    expect(ElementStarRates([holdout]).share(1), 1);
   });
 
   test('regressions catch worsening losses when clear rates are flat', () {
@@ -475,7 +412,6 @@ void main() {
           'With three or more unfinished goals, the average player focuses on two '
           'and the learner on one. Both can advance other goals incidentally. '
           'Three-star and short wins are shares of holdout wins at the authored limit. '
-          'Only compulsory guide strokes are credited for stars. '
           'Observed tiers use average clears at the authored cap. Candidate caps preserve '
           'the authored tier and its refill behaviour. Candidates are fitted on calibration '
           'seeds and checked against holdout seeds. The forecast keeps refill pacing at '
@@ -484,12 +420,12 @@ void main() {
       '',
       '## Star ratings',
       '',
-      'The first cohort sets the cutoffs. Holdout wins below use learners through 011 and average players thereafter. '
-          'Both cutoffs count chosen moves only. The three rating shares use wins as their denominator.',
+      'Holdout wins below use learners through 011 and average players thereafter. '
+          'Stars use the fraction of the total budget remaining. The three rating shares use wins as their denominator.',
       '',
       '| Tier | Wins / attempts | Three stars / attempts | Three stars / wins | Two stars / wins | One star / wins |',
       '|---|---:|---:|---:|---:|---:|',
-      ..._starSummary(results, regressions),
+      ..._starSummary(results),
       '',
       '## Board results',
       '',
@@ -540,12 +476,6 @@ void main() {
       final authoredTier = result.onboarding
           ? 'onboarding'
           : puzzle.difficulty.name;
-      final cutoffs = result.recommendedStars;
-      if ((puzzle.par, puzzle.twoStarMoves) != cutoffs) {
-        regressions.add(
-          '${puzzle.id} star cutoffs ${puzzle.par}/${puzzle.twoStarMoves}, calibrated $cutoffs',
-        );
-      }
       final replays = elementReplays[puzzle.id];
       final fastest = replays?['clear'] == null
           ? null

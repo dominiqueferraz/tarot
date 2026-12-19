@@ -42,7 +42,7 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 
 ### Replay evidence
 
-[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars show the result after credit for required guide strokes. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -50,33 +50,35 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 002 | 6★★★ | 6★★★ | 7★★★ | D1 E1 → A1 B1 B5 A5 A1 | — | 1 Sword | — | — |
 | 003 | 5★★★ | 5★★★ | 5★★★ | B5 B6 → B1 D1 D2 B2 B1 | — | 1 Cup | — | — |
 | 004 | 6★★★ | 6★★★ | 6★★★ | C4 C5 → C1 F1 F4 C4 C1 | — | 1 Wand | — | — |
-| 005 | 12★★★ | 13★★★ | 12★★★ | F1 G1 G5 F5 F1 → B5 B6 C6 D6 | — | 5 Coins | 12★★★ | 12★★★ / 27★ |
+| 005 | 12★★★ | 13★★★ | 12★★★ | F1 G1 G5 F5 F1 → B5 B6 C6 D6 | — | 5 Coins | 12★★★ | 12★★★ / 27★★ |
 | 006 | 4★★★ | 5★★★ | 5★★★ | E1 H1 H4 E4 E1 → G6 G5 H5 | — | 1 Wand | — | — |
 | 007 | 6★★★ | 7★★★ | 7★★★ | D3 E3 E4 D4 D3 → E4 E3 F3 F2 G2 | — | 4 Wands | — | — |
 | 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
 | 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 1 Cup | — | — |
 | 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
-| 011 | 7★★★ | 7★★★ | 9★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
-| 012 | 10★★★ | 11★★★ | 13★★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 1 Sword | 14★★★ | 19★★ / 10★★★ |
-| 013 | 10★★★ | 13★★★ | 13★★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 1 Sword | 13★★★ | 16★★★ / 10★★★ |
-| 014 | 9★★★ | 10★★★ | 9★★★ | D4 C4 C5 → B1 C1 C2 B2 B1 | 24★† | 1 Sword | 9★★★ | 20★★ / 10★★★ |
-| 015 | 9★★★ | 11★★★ | 9★★★ | C1 C2 → C1 E1 E3 C3 C1 | 24★† | 1 Coin | 9★★★ | 15★★★ / 11★★★ |
+| 011 | 7★★★ | 7★★★ | 9★★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
+| 012 | 11★★★ | 12★★★ | 14★★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 3 Swords | 16★★★ | 13★★★ / 21★ |
+| 013 | 10★★★ | 14★★★ | 14★★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 3 Swords | 15★★★ | 24★† / 20★ |
+| 014 | 9★★★ | 10★★★ | 9★★★ | D4 C4 C5 → B1 C1 C2 B2 B1 | 24★† | 3 Swords | 9★★★ | 24★† / 14★★★ |
+| 015 | 9★★★ | 11★★★ | 9★★★ | C1 C2 → C1 E1 E3 C3 C1 | 24★† | 5 Coins | 9★★★ | 23★ / 24★† |
 | 016 | 12★★★ | 12★★★ | 12★★★ | H4 H5 G5 F5 → F2 H2 H3 F3 F2 | 24★† | 10 Salt, 2 Twos | 12★★★ | 15★★★ / 14★★★ |
-| 017 | 4★★★ | 4★★★ | 4★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 8 Salt, 3 Twos | — | 5★★★ / 5★★★ |
-| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 28★† | 1 Three | 8★★★ | 12★★★ / 28★† |
-| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 36★† | 1 Three | 9★★★ | 36★† / 9★★★ |
-| 020 | 12★★★ | 10★★★ | 10★★★ | A3 A2 A1 B1 → A1 G1 G2 A2 A1 | 30★† | 1 Three | 9★★★ | 12★★★ / 10★★★ |
-| 021 | 6★★★ | 5★★★ | 6★★★ | C1 D2 C3 B2 C1 → C1 G1 G5 C5 C1 | 25★† | 1 Two | 11★★★ | 6★★★ / 5★★★ |
-| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 31★† | 1 Three | 10★★★ | 19★★ / 23★★ |
-| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 32★† | 1 Four | 10★★★ | 10★★★ / 11★★★ |
+| 017 | 5★★★ | 7★★★ | 5★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 9 Salt, 3 Twos | — | 12★★★ / 23★ |
+| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 1 Three | 8★★★ | 21★ / 25★ |
+| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 34★† | 1 Three | 9★★★ | 24★★ / 27★★ |
+| 020 | 12★★★ | 10★★★ | 10★★★ | A3 A2 A1 B1 → A1 G1 G2 A2 A1 | 28★† | 1 Three | 9★★★ | 12★★★ / 10★★★ |
+| 021 | 6★★★ | 5★★★ | 6★★★ | C1 D2 C3 B2 C1 → C1 G1 G5 C5 C1 | 24★† | 1 Two | 11★★★ | 6★★★ / 5★★★ |
+| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 1 Three | 10★★★ | 19★★★ / 23★★ |
+| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 1 Four | 10★★★ | 10★★★ / 11★★★ |
 | 024 | 6★★★ | 9★★★ | 13★★★ | C3 C4 B4 → A2 D2 D5 A5 A2 | 23★† | 1 Four | 6★★★ | 9★★★ / 9★★★ |
+
+On 016 the additional `fourRemaining` replay completes both goals on move 20, including the eight compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 8★★★ or 25★† | 5★★★ | E6 on move 5 or F3 on move 10 |
-| 022 | Fool | 25★★ | 10★★★ | F6 on move 7 |
+| 021 | Fool | 8★★★ or 16★★★ | 5★★★ | E6 on move 5 or F3 on move 10 |
+| 022 | Fool | 25★ | 10★★★ | F6 on move 7 |
 | 024 | Fool | 13★★★ | 6★★★ | C4 on move 4 |
 
 On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. Starting with the Salt diamond collects eight grains and leads to a six-move clear. The Swords diamond takes one grain and leads to a five-move clear. The [shuffle checks](../../test/element_campaign_test.dart) also replay the same opening without compulsory guidance across 256 supply seeds. In 131 cases the Fool adds a small shape. The other 125 keep both small-shape counts.

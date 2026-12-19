@@ -191,11 +191,11 @@ class ElementDeal {
       board[cell].pip &&
       !rooted.contains(cell);
   int get freeMoves => math.max(0, moves - puzzle.compulsoryMoves);
-  int get stars => won ? starsForClear(puzzle, freeMoves) : 0;
+  int get stars => won ? starsForClear(puzzle, moves) : 0;
 
-  static int starsForClear(PuzzleDefinition puzzle, int freeMoves) {
-    if (freeMoves <= puzzle.par) return 3;
-    if (freeMoves <= puzzle.twoStarMoves) return 2;
+  static int starsForClear(PuzzleDefinition puzzle, int moves) {
+    if (moves <= puzzle.par) return 3;
+    if (moves <= puzzle.twoStarMoves) return 2;
     return 1;
   }
 
