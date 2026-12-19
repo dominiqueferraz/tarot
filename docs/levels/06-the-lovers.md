@@ -9,25 +9,25 @@ Each deal asks for Salt, Sulfur, Silver and three firings of the listed rank, in
 | Place and errand | Role | Rank and extra goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
 | 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. The C3–F6 rectangle gathers five Salt. Tracing C2–C3 instead keeps the lower Coins together. |
-| 142 · The Far Bank. Signal across the river. | Practice | 3 | — | The B5–F6 rectangle starts a chain that fires a Three. A shallow rectangle at A1–D2 takes two more Salt. Extend it to D3 to finish Salt and Silver together. |
-| 143 · The Garden Path. Clear the way to the shore. | Reversal | 4 | — | Send a spark up or down the left bank. A5–A4 opens the A2–G3 rectangle across both roots and brings both Fours into the chain. |
-| 144 · The Slipway. Make room for the ferry. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
-| 145 · Still Water. Find the lost tools. | Rest | 2 | — | E3 starts a chain worth two Twos. A5 first keeps them available and opens A2–F5 around four Silver. |
-| 146 · Eight Oars. Test the Eight. | Rank rise | 8 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
-| 147 · The Long Landing. Lay the last planks. | Practice | 6 | — | The tall A1–D7 rectangle reaches Sulfur across the channel through B4. Clear B1–B2 first to change the fall and save two Salt for later. |
-| 148 · The Winch. Repair the winch. | Combination | 4, Copper | — | G3 reflects into the Four at B4 and collects Copper through Tin. Shift D6–D7 first to leave a taller rectangle around the winch. |
-| 149 · The Mooring. Secure the rope. | Extra Hard | 8 | Grow | Feed three or four Wands into E2. Grow at C3 raises D3 to an Eight. Saving Grow gives the long Wand trace room to make an Eight instead. |
-| 150 · Two Shores. Ready both landings. | Reprise | 5, Iron | Book | Sweep D3 to arm cards across the bank and break two Iron, or fire C3 first to bend F2 by reflection before the book turns. |
-| 151 · The Invitation. Draw the cards closer. | Attraction debut | 5 | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
-| 152 · A Silver Thread. Tie the line. | Practice | 3 | Attraction | Bring the Six at G4 to D4 for diagonal reach across both inlets, or send a spark down the right edge before spending the trump. |
+| 142 · The Far Bank. Flash a hello across the river. | Practice | 3 | — | The B5–F6 rectangle starts a chain that fires a Three. A shallow rectangle at A1–D2 takes two more Salt. Extend it to D3 to finish Salt and Silver together. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Send a spark up or down the left bank. A5–A4 opens the A2–G3 rectangle across both roots and brings both Fours into the chain. |
+| 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
+| 145 · Still Water. Look under that cloud for our tools. | Rest | 2 | — | E3 starts a chain worth two Twos. A5 first keeps them available and opens A2–F5 around four Silver. |
+| 146 · Eight Oars. Fire an Eight. All oars together! | Rank rise | 8 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
+| 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Practice | 6 | — | The tall A1–D7 rectangle reaches Sulfur across the channel through B4. Clear B1–B2 first to change the fall and save two Salt for later. |
+| 148 · The Winch. Mend the winch. I’ll do the groaning. | Combination | 4, Copper | — | G3 reflects into the Four at B4 and collects Copper through Tin. Shift D6–D7 first to leave a taller rectangle around the winch. |
+| 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | 8 | Grow | Feed three or four Wands into E2. Grow at C3 raises D3 to an Eight. Saving Grow gives the long Wand trace room to make an Eight instead. |
+| 150 · Two Shores. Ready both docks for a first date. | Reprise | 5, Iron | Book | Sweep D3 to arm cards across the bank and break two Iron, or fire C3 first to bend F2 by reflection before the book turns. |
+| 151 · The Invitation. Draw the cards close for a dance. | Attraction debut | 5 | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
+| 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | 3 | Attraction | Bring the Six at G4 to D4 for diagonal reach across both inlets, or send a spark down the right edge before spending the trump. |
 | 153 · The Ferry Bell. Call the boat home. | Combination | 5 | Attraction | Fire C5 locally before drawing H3 to F3. Drawing C5 first changes what G2 reflects onto and saves the other Five. |
-| 154 · The Beacon. Light the river beacon. | Hard | 4 | Attraction | E3–C2 catches Sulfur at A3 through G3. Bringing the Five at F3 to C5 instead rescues the burning piece beside it and fires two Fours. |
-| 155 · Loose Knots. Untangle the ropes. | Twist | 2 | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
-| 156 · Against the Current. Pull us upstream. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
-| 157 · A Promise. Carry the message across. | Reprise | 7 | Attraction, Rite | Draw either Seven to C4. C7 brings a second Seven into the chain, while B3 leaves F4 ready for a follow-up. |
-| 158 · The Last Bend. Steer past the reeds. | Combination | 6 | Grow, Attraction | Send G3–F3 through Salt and Sulfur to fire one Six, or draw A4 to C4 immediately and keep the Empress for the next fall. |
-| 159 · Nearing Home. Guide us to the landing. | Hard | 4, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. The longer H4–G2 spark leaves a Four to draw against the Iron before using Order. |
-| 160 · The River Dance. Bring us together. | Encounter | 8 | Attraction, Rite | F5 reaches the Five at C6 by reflection. Drawing F5 to D4 instead fires both Eights and opens a long Cup trace into C3. |
+| 154 · The Beacon. Light our way. The stars are late. | Hard | 4 | Attraction | E3–C2 catches Sulfur at A3 through G3. Bringing the Five at F3 to C5 instead rescues the burning piece beside it and fires two Fours. |
+| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | 2 | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
+| 156 · Against the Current. Pull together. The river disagrees. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
+| 157 · A Promise. Take my word across the water. | Reprise | 7 | Attraction, Rite | Draw either Seven to C4. C7 brings a second Seven into the chain, while B3 leaves F4 ready for a follow-up. |
+| 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | 6 | Grow, Attraction | Send G3–F3 through Salt and Sulfur to fire one Six, or draw A4 to C4 immediately and keep the Empress for the next fall. |
+| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | 4, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. The longer H4–G2 spark leaves a Four to draw against the Iron before using Order. |
+| 160 · The River Dance. Take my hand. Let the river lead. | Encounter | 8 | Attraction, Rite | F5 reaches the Five at C6 by reflection. Drawing F5 to D4 instead fires both Eights and opens a long Cup trace into C3. |
 
 ## Replay evidence
 
