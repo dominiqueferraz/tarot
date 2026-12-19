@@ -102,6 +102,41 @@ The first playtest found 001 and 002 asked for too much thought, so that iterati
 | Spend or save | Use a trump as a wild card now, or for its power later |
 | Swap across | Trade two cards' places by tracing them |
 
+## Future mechanics from the diamond discussion
+
+These are unscheduled proposals for the element campaign. [Purification](mechanics.md#playable-fool-prologue) is the chosen diamond effect. Any new mechanic needs approval before it enters the [campaign schedule](campaign.md#schedule).
+
+### Ways to earn a suit sweep
+
+The reward would clear every pip of one suit. Look for patterns a player can spot and draw in one continuous stroke before the refill. The counts below are starting points for playtests.
+
+| Idea | Gesture | Question to test |
+|---|---|---|
+| Long trace | Connect six or more matching pips along any winding path. | Is it worth saving a pair to connect two groups later? |
+| Procession | Trace five matching pips in a straight line. | Do irregular boards offer enough long lanes? |
+| Crown | Trace an L with three matching pips on each arm, sharing the elbow. | Can players spot all four orientations near the edges? |
+| Staircase | Connect six matching pips, alternating horizontal and vertical steps in a rising or falling zigzag. | Is the pattern readable in either direction? |
+| Seal | Close a square or rectangle whose centre pip matches its four corners. | How often does a useful enclosure have a single centre cell? |
+| Double Square | Close a non-square rectangle. Try limiting it to a 2∶1 ratio measured in gaps between corners. | Would unrestricted rectangles make a sweep more common than a local clear? |
+| Matching perimeter | Close an outline with matching pips along every side. Ordinary enclosures need only matching corners. | How should a 2×2 square work when its corners are the entire perimeter? |
+| Gate | Trace three sides of a rectangle in a U. Try requiring a fifth match at the base midpoint. | Can players distinguish an intentional Gate from an unfinished rectangle? |
+
+Three ideas have unresolved gesture problems. **Cross (Benediction)** would send four rays from a matching centre. Drawing both axes as separate moves lets a refill interrupt the pattern. **Conjunction** would reward two matching squares sharing one corner, but tracing both revisits that corner. **Hourglass** would connect four corners through a matching centre in a bow tie. Its crossing makes it ambiguous whether the trace selects the centre twice.
+
+### Other rewards considered for diamonds
+
+These effects could be explored independently of the original trigger. A rare shape should offer an advantage while leaving a viable route for players who overlook it.
+
+| Idea | Possible effect |
+|---|---|
+| Creation | Place a numbered card of the tips’ suit at the centre. Larger shapes could earn higher ranks up to the highest unlocked rank. The centre position matters for a later blast. |
+| Charge Arcana | Fill the Arcana reserve immediately. |
+| Free move | Resolve the stroke without spending a move. |
+| Transmutation | Convert enclosed pieces to the tips’ suit. Decide which pieces can change and how this differs from the Magician’s power. |
+| Consecration | Raise every enclosed numbered card by one rank. Decide whether the upgrade precedes firing. |
+| Summoning | Bring an already earned trump onto the board. |
+| Amplification | Double the next stroke’s effect. Define how repeated hits interact with falls and cascades. |
+
 ## Research
 
 ### Lessons from comparable games

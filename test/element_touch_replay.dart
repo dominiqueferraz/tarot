@@ -288,7 +288,7 @@ Future<void> checkSlowMode(
         artwork: art,
         initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
-        unlockedPuzzle: '016',
+        unlockedPuzzle: '011',
         initialFastMode: savedFast,
         saveFastMode: (value) async => savedFast = value,
       ),
@@ -304,7 +304,7 @@ Future<void> checkSlowMode(
     expect(savedFast, !slow);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
-    await openPhase(tester, '016');
+    await openPhase(tester, '011');
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / 8;
     final c1 = board.topLeft + Offset(2.5 * pitch, .5 * pitch);
@@ -357,8 +357,8 @@ Future<void> checkShapeHaptics(
   for (final (id, holdMilliseconds) in [
     ('001', 149),
     ('001', 150),
-    ('011', 149),
-    ('011', 150),
+    ('016', 149),
+    ('016', 150),
   ]) {
     final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
     await tester.pumpWidget(
@@ -389,16 +389,16 @@ Future<void> checkShapeHaptics(
       await tester.pumpAndSettle();
       expect(deal.play(setup), isTrue);
     }
-    final count = id == '011' ? 2 : 1;
+    final count = id == '016' ? 2 : 1;
     for (var lesson = 0; lesson < count; lesson++) {
       final path = deal.lesson!;
       final targets = deal.inspect(path)!.firstImpact;
       for (final cancel in [true, false]) {
         impacts.clear();
-        final offset = id == '011' ? Offset(.46 * pitch, 0) : Offset.zero;
+        final offset = id == '016' ? Offset(.46 * pitch, 0) : Offset.zero;
         Offset point(int cell) => center(cell) + offset;
         final drag = await tester.startGesture(point(path.first));
-        if (id == '011') {
+        if (id == '016') {
           await drag.moveTo(point(path.first) + Offset(0, pitch));
           await drag.moveTo(point(path.first));
         }
@@ -626,10 +626,13 @@ Future<void> checkFourRefill(
   }
 
   for (final route in [
-    'B1 F1 F3 B3 B1',
-    'B5 C5 D5',
-    'B3 A3',
-    'E1 F2 E3 D2 E1',
+    'D5 C5 B5 A5',
+    'B5 C5',
+    'F5 E5',
+    'E1 F1',
+    'F3 E3 E4 E5',
+    'D3 C3',
+    'E5',
   ]) {
     final path = cells(route);
     await (await trace(path)).up();
@@ -641,18 +644,18 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('E3 D3 D2 D1 C1');
+  final path = cells('C5 D5 D4 D3 C3');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('C5')});
+  expect(stroke.burnouts, {size.parseCell('E5')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-C1'));
+  final arrow = find.byKey(const Key('card-arrow-C3'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-C5'));
+  final flame = find.byKey(const Key('sulfur-flame-E5'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     await tester.pump(
@@ -675,7 +678,7 @@ Future<void> checkFourRefill(
   await captureFrame?.call('030-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('C2');
+  final landing = size.parseCell('C4');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -683,7 +686,7 @@ Future<void> checkFourRefill(
   final destination = find.byWidgetPredicate(
     (w) =>
         w is Semantics &&
-        w.properties.label == s.labelWithDetail('C2', elementName(s, tile)),
+        w.properties.label == s.labelWithDetail('C4', elementName(s, tile)),
   );
   final card = find.descendant(
     of: destination,
@@ -694,7 +697,7 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from C1 to C2');
+  }, 'formed Four falling from C3 to C4');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
@@ -787,7 +790,7 @@ Future<void> replayElementChapter(
     await tester.tap(play);
     await tester.pumpAndSettle();
     if (puzzle.awardsFool) await continueFromFool(tester);
-    if (puzzle.id == '011') {
+    if (puzzle.id == '016') {
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
       await selectHelpLesson(tester, s, s.elementBlank);
@@ -926,7 +929,7 @@ Future<void> replayElementChapter(
         }
         final animateTap =
             stroke.kind == ElementMove.tap && (tutorialTap || stroke.cascades);
-        if (puzzle.id == '011' && deal.lesson != null && deal.moves < 2) {
+        if (puzzle.id == '016' && deal.lesson != null && deal.moves < 2) {
           expect(stroke.kind, ElementMove.diamond);
           expect(stroke.resolutions.single.origin, isNull);
           expect(
@@ -954,12 +957,12 @@ Future<void> replayElementChapter(
             await tester.pumpAndSettle();
           }
           if (captureOpening != null) {
-            await captureOpening('scenic-011-move-${deal.moves}-diamond-guide');
+            await captureOpening('scenic-016-move-${deal.moves}-diamond-guide');
           }
         }
         if (deal.lesson != null &&
             shapeCascade &&
-            {'005', '011'}.contains(puzzle.id)) {
+            {'005', '016'}.contains(puzzle.id)) {
           final hint = switch (puzzle.id) {
             '005' =>
               deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
@@ -1013,7 +1016,7 @@ Future<void> replayElementChapter(
           Key('card-arrow-${puzzle.size.cellLabel(cells.last)}'),
         );
         if (tutorialFill) expect(arrow, findsOneWidget);
-        if (puzzle.id == '016' && deal.lesson != null) {
+        if (puzzle.id == '011' && deal.lesson != null) {
           final hints = [
             s.elementSaltHint,
             s.elementSaltAgeHint,
@@ -1022,7 +1025,6 @@ Future<void> replayElementChapter(
             s.elementSaltCrystalHint,
             s.elementSaltSoftenCardHint,
             s.elementSaltEncloseHint,
-            s.elementSaltDiamondHint,
           ];
           expect(find.text(hints[deal.moves]), findsOneWidget);
         }
@@ -1034,7 +1036,7 @@ Future<void> replayElementChapter(
           expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
         }
         for (final i in cells.skip(1)) {
-          if (puzzle.id == '011' && deal.moves == 0 && i == cells[2]) {
+          if (puzzle.id == '016' && deal.moves == 0 && i == cells[2]) {
             final dx =
                 (puzzle.size.columnOf(i) - puzzle.size.columnOf(cells[1])).sign;
             await drag.moveTo(center(cells[1]) + Offset(dx * pitch, 0));
@@ -1117,7 +1119,7 @@ Future<void> replayElementChapter(
         }
         final animateDrop = tutorialFill && deal.moves == 0;
         final animateSalt =
-            puzzle.id == '016' &&
+            puzzle.id == '011' &&
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
         final renew = stroke.kind == ElementMove.renew;

@@ -26,12 +26,14 @@ The [baseline](../../test/element_calibration_baseline.json) records both profil
 
 | Levels and tier | Profile | Deals | Simulated wins / attempts | Clear rate |
 |---|---|---:|---:|---:|
-| 001–011 · onboarding | Learner | 11 | 5,632 / 5,632 | 100% |
-| 012–160 · Normal | Average | 130 | 50,606 / 66,560 | 76.0% |
-| 012–160 · Hard | Average | 10 | 2,615 / 5,120 | 51.1% |
-| 012–160 · Extra Hard | Average | 9 | 1,125 / 4,608 | 24.4% |
+| 001–011 · onboarding | Learner | 11 | 5,631 / 5,632 | 99.98% |
+| 012–160 · Normal | Average | 130 | 52,607 / 66,560 | 79.0% |
+| 012–160 · Hard | Average | 10 | 2,784 / 5,120 | 54.4% |
+| 012–160 · Extra Hard | Average | 9 | 1,221 / 4,608 | 26.5% |
 
-The figures combine saved simulation results across revisions. The seven [replay files](#where-things-live) contain 1,454 routes, including a clear, an alternate, a recovery and a loss for every deal. Chapter tables give the individual routes. See [The Two Banks](06-the-lovers.md#calibration) for the river deals.
+The learner profile cleared 511 of 512 attempts on the guided Salt lesson at 011 and 320 on the first independent board at 012. The move to independent Salt and rank goals reduced learner clears on 013 and 015 to 51.4% and 49.4%. At 016 the Cups diamond demonstrates [Purification](../mechanics.md#playable-fool-prologue) on three grains, followed by a blank fill and a cascade.
+
+The figures use the same rules across all seven chapters. The seven [replay files](#where-things-live) contain 1,456 routes, including a clear, an alternate, a recovery and a loss for every deal. Chapter tables give the individual routes. See [The Two Banks](06-the-lovers.md#calibration) for the river deals.
 
 ## Earlier campaign studies
 

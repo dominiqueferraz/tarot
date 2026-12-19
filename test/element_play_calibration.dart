@@ -11,7 +11,6 @@ const calibrationSeeds = [0, 10000];
 
 const _clearRateLow = 'clear rate low';
 const _clearRateHigh = 'clear rate high';
-const _reviewedAboveBandBoards = {'016'};
 
 bool _usesLearnerResults(String id) => int.parse(id) <= 20;
 
@@ -655,9 +654,7 @@ List<String> elementCalibrationRegressions(
   final newFindings = (current['findings'] as List).cast<String>().toSet();
   final bandFailures = [
     if (newFindings.contains(_clearRateLow)) _clearRateLow,
-    if (newFindings.contains(_clearRateHigh) &&
-        !_reviewedAboveBandBoards.contains(boardId))
-      _clearRateHigh,
+    if (newFindings.contains(_clearRateHigh)) _clearRateHigh,
   ];
   if (baseline == null) {
     return ['missing reviewed calibration baseline', ...bandFailures];

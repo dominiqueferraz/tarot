@@ -413,23 +413,28 @@ class ElementDeal {
     return null;
   }
 
+  Iterable<int> get _purificationTargets sync* {
+    yield* _wallStrength.keys;
+    yield* rooted;
+    for (var i = 0; i < board.length; i++) {
+      if (board[i].grain || board[i].isIron || board[i].frozen) yield i;
+    }
+  }
+
   ElementStroke _shape(ElementOutline o, List<int> path) {
     final first = o.path.first;
     final corner = board[first] == ElementTile.wild
         ? inheritedTile(path, first)
         : board[first];
     final cells = <int>{
-      if (o.diamond)
-        for (var i = 0; i < board.length; i++)
-          if (corner.tracesWith(board[i]) ||
-              board[i] == ElementTile.wild && o.path.contains(i))
-            i,
+      if (o.diamond) ..._purificationTargets,
       for (final i in o.area)
         if (board[i].traceableElement ||
             board[i] == ElementTile.silver ||
             board[i] == ElementTile.tin ||
             board[i].isIron ||
-            !o.diamond && (board[i].pip || board[i] == ElementTile.wild))
+            board[i].pip ||
+            board[i] == ElementTile.wild)
           i,
       for (final i in o.inside)
         if (board[i].popess) i,
@@ -594,7 +599,9 @@ class ElementDeal {
         ElementMove.transmute,
         [start],
         chosen,
-        expired: preview._ageBeforeFall(preview._ageingPieces.difference(chosen)),
+        expired: preview._ageBeforeFall(
+          preview._ageingPieces.difference(chosen),
+        ),
         stoneDamage: 1,
         traceForms: const {},
       );
@@ -1905,6 +1912,7 @@ class ElementDeal {
       _remainingElementSupply(ElementTile.salt),
       _saltStock - grains.length,
     );
+    final obstacles = _purificationTargets.toList();
     ElementOutline? best;
     ElementTile? bestMark;
     var bestValue = refillPace.value;
@@ -1935,17 +1943,10 @@ class ElementDeal {
           final tile = corners.contains(cell) && slots.contains(cell)
               ? mark
               : board[cell];
-          if (tile.pip && (!o.area.contains(cell) && tile != mark)) return 0;
           return refillNeed(tile, cell);
         }
 
-        final reach = <int>{
-          ...o.area,
-          if (o.diamond && mark == ElementTile.salt) ...grains,
-          if (o.diamond && mark.pip)
-            for (var i = 0; i < board.length; i++)
-              if (board[i] == mark) i,
-        };
+        final reach = <int>{...o.area, if (o.diamond) ...obstacles};
         for (final cell in reach) {
           value += add(cell);
         }

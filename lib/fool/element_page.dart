@@ -1249,7 +1249,7 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
-    _ when widget.puzzle.id == '016' => [
+    _ when widget.puzzle.id == '011' => [
       s.elementSaltHint,
       s.elementSaltAgeHint,
       s.elementSaltHalfHint,
@@ -1257,7 +1257,6 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltCrystalHint,
       s.elementSaltSoftenCardHint,
       s.elementSaltEncloseHint,
-      s.elementSaltDiamondHint,
     ][deal.moves],
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when widget.puzzle.id == '051' =>
@@ -1299,7 +1298,7 @@ class _ElementPageState extends State<ElementPage>
           : widget.puzzle.id == '001' && deal.moves == 2
           ? s.elementLargeRectangle
           : s.elementSquare,
-    ElementMove.diamond when widget.puzzle.id == '011' => switch (deal.moves) {
+    ElementMove.diamond when widget.puzzle.id == '016' => switch (deal.moves) {
       0 => s.elementSmallDiamondHint,
       1 => s.elementLargeDiamondHint,
       _ => s.elementDiamondCascadeHint,

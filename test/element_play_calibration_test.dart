@@ -387,7 +387,9 @@ void main() {
     expect(elementCalibrationRegressions('121', belowBand, belowBand), [
       'clear rate low',
     ]);
-    expect(elementCalibrationRegressions('016', aboveBand, aboveBand), isEmpty);
+    expect(elementCalibrationRegressions('016', aboveBand, aboveBand), [
+      'clear rate high',
+    ]);
     expect(elementCalibrationRegressions('016', belowBand, belowBand), [
       'clear rate low',
     ]);

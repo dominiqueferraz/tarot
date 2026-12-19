@@ -102,12 +102,12 @@ void main() {
         deal.board[at('D4')] = ElementTile.copperIngot;
         deal.board[at('F6')] = corner.base;
         final move = deal.inspect(path)!;
-        final sweep = name == 'diamond';
         expect(
           move.firstImpact,
           containsAll([at(edge), ...route('C3 B2 B4 D4')]),
         );
-        expect(move.cells.contains(at('F6')), sweep);
+        final distantSalt = name == 'diamond' && corner.grain;
+        expect(move.cells.contains(at('F6')), distantSalt);
         expect(move.resolutions.single.disappearing, isNot(contains(at(edge))));
         expect(move.resolutions.single.disappearing, isNot(contains(at('C3'))));
         expect(deal.play(path), isTrue);
@@ -121,10 +121,9 @@ void main() {
         );
         for (final goal in deal.level.goals.keys) {
           final corners = corner.base == goal && !corner.grain ? 4 : 0;
-          final extra = sweep && corner.base == goal ? 1 : 0;
           expect(
             deal.progress[goal] ?? 0,
-            (goal.grain ? 0 : 1) + corners + extra,
+            (goal.grain ? (distantSalt ? 1 : 0) : 1) + corners,
             reason: '$corner, $goal',
           );
         }
@@ -244,27 +243,30 @@ void main() {
   });
 
   for (final element in ElementLevel.stagedElements) {
-    test('a second blast leaves incoming ${element.name} at its dealt stage', () {
-      final deal = fixture(
-        {'C4': 'C2', 'D4': 'C2'},
-        sulfurEvery: element.isSulfur ? 1 : 0,
-        saltEvery: element.grain ? 1 : 0,
-        copperEvery: element.isCopper ? 1 : 0,
-        goals: {element.symbol: 12},
-      );
-      deal.board[at('F6')] = element;
-      final tap = route('C4');
-      final waves = deal.inspect(tap)!.resolutions;
-      expect(waves, hasLength(2));
-      final refill = waves.last.refillBefore!;
-      expect(refill.board[at('B1')], element);
-      expect(refill.board[at('F6')], element);
+    test(
+      'a second blast leaves incoming ${element.name} at its dealt stage',
+      () {
+        final deal = fixture(
+          {'C4': 'C2', 'D4': 'C2'},
+          sulfurEvery: element.isSulfur ? 1 : 0,
+          saltEvery: element.grain ? 1 : 0,
+          copperEvery: element.isCopper ? 1 : 0,
+          goals: {element.symbol: 12},
+        );
+        deal.board[at('F6')] = element;
+        final tap = route('C4');
+        final waves = deal.inspect(tap)!.resolutions;
+        expect(waves, hasLength(2));
+        final refill = waves.last.refillBefore!;
+        expect(refill.board[at('B1')], element);
+        expect(refill.board[at('F6')], element);
 
-      expect(deal.play(tap), isTrue);
-      expect(deal.board[at('B1')], element);
-      expect(deal.board[at('F6')], element.aged);
-      expect(deal.moves, 1);
-    });
+        expect(deal.play(tap), isTrue);
+        expect(deal.board[at('B1')], element);
+        expect(deal.board[at('F6')], element.aged);
+        expect(deal.moves, 1);
+      },
+    );
   }
 
   test('Sulfur refills wait for room in the collectible stock', () {

@@ -206,12 +206,12 @@ void main() {
         HelpMechanic.elementThree,
         HelpMechanic.elementCascade,
       ],
-      11: [HelpMechanic.elementDiamond, HelpMechanic.elementDiamondBlank],
-      16: [
+      11: [
         HelpMechanic.elementRankGoals,
         HelpMechanic.elementSalt,
         HelpMechanic.elementSaltShapes,
       ],
+      16: [HelpMechanic.elementDiamond, HelpMechanic.elementDiamondBlank],
       21: [HelpMechanic.elementFool],
       22: [HelpMechanic.arcanaReserve],
       23: [HelpMechanic.elementFour],

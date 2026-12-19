@@ -36,18 +36,18 @@ Each deal asks for Salt, Sulfur, Silver and three firings of the listed rank, in
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
 | 141 | 8★★★ | 9★★★ | 8★★★ | G2 G3 → B2 G2 G6 B6 B2 | 28★ | 6 Salt, 7 Sulfur, 2 Twos, 3 Silver | 8★★★ |
-| 142 | 9★★★ | 8★★★ | 8★★★ | B2 C2 C1 B1 → B2 | 36★ | 2 Salt, 3 Threes | 8★★★ |
-| 143 | 5★★★ | 5★★★ | 5★★★ | A4 A5 → A2 G2 G3 A3 A2 | 34★ | 8 Salt, 2 Sulfur, 2 Fours, 3 Silver | 5★★★ |
+| 142 | 9★★★ | 8★★★ | 8★★★ | B2 C2 C1 B1 → B2 | 36★ | 7 Salt, 3 Sulfur, 3 Threes | 8★★★ |
+| 143 | 5★★★ | 6★★★ | 5★★★ | A4 A5 → A2 G2 G3 A3 A2 | 34★ | 8 Salt, 2 Fours, 3 Silver | 5★★★ |
 | 144 | 8★★★ | 8★★★ | 8★★★ | C3 → F3 | 24★ | 6 Salt, 6 Sulfur, 3 Fives, 4 Silver, 2 Iron | 8★★★ |
-| 145 | 6★★★ | 11★★★ | 8★★★ | C3 B3 B2 A2 → A1 B1 B3 A3 A1 | 32★ | 6 Salt, 5 Sulfur, 2 Twos | 6★★★ |
+| 145 | 6★★★ | 11★★★ | 8★★★ | C3 B3 B2 A2 → A1 B1 B3 A3 A1 | 28★ | 6 Salt, 6 Sulfur, 2 Twos | 6★★★ |
 | 146 | 5★★★ | 5★★★ | 5★★★ | C2 D2 D6 C6 C2 → A3 H3 H6 A6 A3 | 36★ | 1 Eight | 5★★★ |
 | 147 | 5★★★ | 6★★★ | 5★★★ | B1 B2 → A1 D1 D7 A7 A1 | 36★ | 8 Salt, 3 Sixes, 3 Silver | 5★★★ |
 | 148 | 7★★★ | 7★★★ | 7★★★ | G3 → F7 F6 | 36★ | 6 Salt, 1 Four | 7★★★ |
 | 149 | 5★★★ | 12★★ | 5★★★ | G4 G3 F3 E3 E2 → D2 G2 G5 D5 D2 | 15★ | 1 Eight | 5★★★ |
-| 150 | 3★★★ | 6★★★ | 3★★★ | E3 D3 C3 B3 → B1 G1 G5 B5 B1 | 36★ | 7 Salt, 2 Fives, 3 Iron | 3★★★ |
+| 150 | 3★★★ | 6★★★ | 3★★★ | E3 D3 C3 B3 → B1 G1 G5 B5 B1 | 36★ | 7 Salt, 2 Fives, 2 Silver, 3 Iron | 3★★★ |
 | 151 | 7★★★ | 7★★★ | 7★★★ | F1 E1 D1 D2 C2 C1 → C2 | 36★ | 2 Fives, 1 Silver | 7★★★ |
 | 152 | 8★★★ | 8★★★ | 8★★★ | C3 C4 B4 B3 → A5 | 35★ | 5 Salt, 6 Sulfur, 3 Threes, 3 Silver | 8★★★ |
-| 153 | 5★★★ | 6★★★ | 5★★★ | C5 → F3 H3 | 35★ | 5 Salt, 4 Sulfur, 4 Silver, 3 Fives | 5★★★ |
+| 153 | 5★★★ | 6★★★ | 5★★★ | C5 → F3 H3 | 35★ | 2 Sulfur, 4 Silver, 3 Fives | 5★★★ |
 | 154 | 4★★★ | 4★★★ | 4★★★ | C5 F3 → B7 B6 A6 | 20★ | 7 Salt, 4 Sulfur, 2 Fours, 3 Silver | 4★★★ |
 | 155 | 6★★★ | 7★★★ | 6★★★ | B7 B6 B5 B4 → A5 A4 B4 C4 C5 | 34★ | 5 Salt, 5 Sulfur, 1 Two, 5 Silver | 6★★★ |
 | 156 | 5★★★ | 6★★★ | 5★★★ | A2 G2 G3 A3 A2 → B2 D2 D5 B5 B2 | 28★ | 8 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 5★★★ |
@@ -63,52 +63,52 @@ Each deal asks for Salt, Sulfur, Silver and three firings of the listed rank, in
 | Level | Turn · strokes · lengths | Goal pair · lengths | Trump · used / saved |
 |---|---|---|---|
 | 141 | 2 · A2 B2 / E2 · 13 / 27 | Salt / Silver · 12 / 10 | — |
-| 142 | 4 · C2 / G4 · 11 / 11 | Sulfur / Silver · 19 / 9 | — |
-| 143 | 1 · D4 / F2 · 18 / 9 | Four / Sulfur · 9 / 11 | — |
-| 144 | 1 · B4 C4 C7 B7 B4 / F3 · 5 / 12 | Iron / Five · 9 / 12 | — |
+| 142 | 4 · C2 / G4 · 11 / 11 | Sulfur / Salt · 19 / 9 | — |
+| 143 | 1 · D4 / F2 · 9 / 9 | Sulfur / Salt · 9 / 10 | — |
+| 144 | 1 · B4 C4 C7 B7 B4 / F3 · 5 / 8 | Iron / Five · 22 / 12 | — |
 | 145 | 1 · E3 / B4 A4 · 10 / 15 | Sulfur / Two · 13 / 6 | — |
-| 146 | 1 · F2 / B6 · 10 / 11 | Sulfur / Salt · 8 / 8 | — |
-| 147 | 1 · F2 F3 / B1 E1 E2 B2 B1 · 8 / 9 | Six / Sulfur · 16 / 6 | — |
-| 148 | 1 · G3 / H4 H5 · 17 / 16 | Salt / Sulfur · 8 / 13 | — |
-| 149 | 1 · D3 / F2 G2 · 12 / 15 | Salt / Silver · 12 / 14 | Grow · 5 / 8 |
-| 150 | 1 · G6 / C3 · 18 / 18 | Salt / Silver · 10 / 3 | Book · 3 / 6 |
+| 146 | 1 · F2 / B6 · 15 / 11 | Sulfur / Salt · 8 / 8 | — |
+| 147 | 1 · F2 F3 / B1 E1 E2 B2 B1 · 8 / 9 | Six / Salt · 16 / 6 | — |
+| 148 | 1 · G3 / H4 H5 · 11 / 14 | Sulfur / Four · 8 / 13 | — |
+| 149 | 1 · D3 / F2 G2 · 12 / 15 | Salt / Silver · 12 / 14 | Grow · 5 / 9 |
+| 150 | 1 · G6 / C3 · 18 / 13 | Salt / Silver · 10 / 3 | Book · 3 / 6 |
 | 151 | 1 · B5 G5 G6 B6 B5 / A4 B4 · 14 / 14 | Five / Sulfur · 11 / 9 | Attraction · 7 / 12 |
 | 152 | 1 · D4 G4 / F7 · 16 / 11 | Silver / Salt · 10 / 9 | Attraction · 8 / 10 |
 | 153 | 1 · F3 H3 / A2 · 14 / 14 | Sulfur / Salt · 7 / 6 | Attraction · 5 / 7 |
 | 154 | 1 · C5 C2 / F3 · 12 / 9 | Salt / Sulfur · 4 / 5 | Attraction · 4 / 5 |
-| 155 | 1 · E3 C6 / B6 B7 · 23 / 13 | Silver / Sulfur · 6 / 10 | Attraction · 6 / 7 |
+| 155 | 1 · E3 C6 / B6 B7 · 33 / 13 | Silver / Salt · 6 / 10 | Attraction · 6 / 7 |
 | 156 | 1 · D4 E5 / G4 · 13 / 12 | Sulfur / Six · 15 / 8 | Attraction · 5 / 8 |
 | 157 | 1 · C4 B3 / F4 · 12 / 17 | Seven / Salt · 4 / 10 | Attraction · 4 / 14, Rite · 4 / 6 |
-| 158 | 1 · G3 F3 / A1 A2 · 18 / 17 | Sulfur / Silver · 7 / 7 | Grow · 9 / 7, Attraction · 7 / 9 |
+| 158 | 1 · G3 F3 / A1 A2 · 18 / 14 | Sulfur / Silver · 7 / 7 | Grow · 9 / 7, Attraction · 7 / 9 |
 | 159 | 1 · C4 D2 / H2 H3 H4 · 8 / 15 | Iron / Salt · 8 / 7 | Order · 6 / 5, Attraction · 5 / 6 |
-| 160 | 1 · B2 / G5 G6 · 7 / 12 | Eight / Sulfur · 11 / 8 | Attraction · 5 / 6, Rite · 5 / 17 |
+| 160 | 1 · B2 / G5 G6 · 7 / 12 | Eight / Sulfur · 12 / 8 | Attraction · 5 / 6, Rite · 5 / 17 |
 
 ## Calibration
 
-[Calibration](../../test/element_play_calibration_test.dart) uses two cohorts of 256 simulated attempts per profile. The average and learner columns count wins out of 512. Fastest is the shortest saved winning replay, with no claim of optimality. Average clears on 141, 150, 151 and 156 slightly exceed 80%. None of these deals has both cohort confidence intervals above the Normal band. The last two columns show shares of average-player holdout wins. These figures measure simulations only.
+[Calibration](../../test/element_play_calibration_test.dart) uses two cohorts of 256 simulated attempts per profile. The average and learner columns count wins out of 512. Fastest is the shortest saved winning replay, with no claim of optimality. The last two columns show shares of average-player holdout wins. These figures measure simulations only.
 
 | Level | Tier | Average | Learner | Fastest | Three stars | ≤4 paid moves |
 |---|---:|---:|---:|---:|---:|---:|
-| 141 | Normal | 410 | 283 | 8 | 43.2% | 0.0% |
-| 142 | Normal | 396 | 289 | 8 | 47.3% | 0.0% |
-| 143 | Normal | 396 | 281 | 5 | 54.4% | 0.0% |
-| 144 | Hard | 300 | 148 | 5 | 39.2% | 0.0% |
-| 145 | Normal | 404 | 293 | 6 | 55.6% | 0.0% |
-| 146 | Normal | 395 | 355 | 5 | 74.4% | 0.5% |
-| 147 | Normal | 393 | 305 | 5 | 65.3% | 0.0% |
-| 148 | Normal | 391 | 265 | 7 | 60.4% | 0.0% |
-| 149 | Extra Hard | 113 | 43 | 5 | 47.5% | 1.7% |
-| 150 | Normal | 420 | 242 | 3 | 48.6% | 0.5% |
-| 151 | Normal | 418 | 346 | 7 | 66.7% | 0.0% |
-| 152 | Normal | 405 | 260 | 8 | 53.5% | 0.0% |
-| 153 | Normal | 394 | 277 | 5 | 59.2% | 0.0% |
-| 154 | Hard | 256 | 115 | 4 | 53.3% | 1.5% |
-| 155 | Normal | 402 | 292 | 6 | 56.8% | 0.0% |
-| 156 | Normal | 410 | 252 | 5 | 38.9% | 0.0% |
-| 157 | Normal | 401 | 301 | 4 | 72.6% | 0.0% |
-| 158 | Normal | 407 | 262 | 7 | 53.7% | 0.0% |
-| 159 | Hard | 258 | 155 | 5 | 30.9% | 0.0% |
-| 160 | Normal | 407 | 316 | 4 | 68.3% | 0.0% |
+| 141 | Normal | 415 | 275 | 8 | 44.4% | 0.0% |
+| 142 | Normal | 414 | 289 | 8 | 49.3% | 0.0% |
+| 143 | Normal | 418 | 286 | 5 | 55.6% | 0.0% |
+| 144 | Hard | 314 | 153 | 5 | 42.9% | 0.0% |
+| 145 | Normal | 382 | 237 | 6 | 38.7% | 0.0% |
+| 146 | Normal | 408 | 360 | 5 | 72.6% | 0.5% |
+| 147 | Normal | 408 | 322 | 5 | 64.3% | 0.0% |
+| 148 | Normal | 419 | 282 | 7 | 62.5% | 0.0% |
+| 149 | Extra Hard | 119 | 48 | 5 | 44.4% | 1.6% |
+| 150 | Normal | 434 | 236 | 3 | 53.8% | 0.5% |
+| 151 | Normal | 422 | 345 | 7 | 65.9% | 0.0% |
+| 152 | Normal | 417 | 269 | 8 | 53.6% | 0.0% |
+| 153 | Normal | 419 | 293 | 5 | 64.7% | 0.0% |
+| 154 | Hard | 285 | 126 | 4 | 49.3% | 1.3% |
+| 155 | Normal | 430 | 309 | 6 | 58.8% | 0.0% |
+| 156 | Normal | 418 | 249 | 5 | 44.8% | 0.0% |
+| 157 | Normal | 407 | 312 | 4 | 70.6% | 0.0% |
+| 158 | Normal | 421 | 280 | 7 | 57.6% | 0.0% |
+| 159 | Hard | 263 | 158 | 5 | 32.1% | 0.0% |
+| 160 | Normal | 406 | 324 | 4 | 72.1% | 0.0% |
 
 The shortest saved win at 150 opens with the horizontal book, then encloses B1–G5 and fires E4. At 154, 157 and 160 a relocated card can lead into a four-move win. These routes depend on the landing cells of armed cards. The holdout column above tracks how often such short wins occur.
 

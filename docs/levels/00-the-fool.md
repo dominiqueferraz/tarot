@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank. The archived rank
 
 ## Fool redesign
 
-All 24 levels are authored. They have fixed openings, deterministic refills and move limits. The early boards ask for marked suits. At the drawbridge the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+All 24 levels are authored. They have fixed openings, deterministic refills and move limits. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
@@ -20,14 +20,14 @@ All 24 levels are authored. They have fixed openings, deterministic refills and 
 | 008 · The Broken Jetty | Combination | Swords, Coins and Cups | Use the cross at the bend or the diagonals across the banks to reach the suit furthest from its quota. |
 | 009 · Night Fishing | Reprise | Cups and Coins | Keep a Three for a refill or tap now to complete the nearer quota. |
 | 010 · Market Day | Combination | All four suits | Use a large square for several counters, then trace whichever suit the square missed. |
-| 011 · The Crossing | Debut | Cups and Wands | Close the small Cups diamond, then the larger Wands diamond. Each clears its suit across the board. The Wands diamond also fills the blank at D6 with a Two of Wands. Close the Swords diamond around the Three of Swords at F4. It drops to F6 and fires into the newly filled Two of Swords at E7 and the Two of Coins at G7. After the guide, the board presents a Cups diamond to try independently. |
-| 012 · The Ferry Bell | Practice | Swords and Coins | Choose the diamond suit according to the less complete counter, or close the square from B2 to E5 once a card reaches its edge at B4. |
-| 013 · The Upper Basin | Reprise | Cups and Swords | Use the sweep on one bank to prepare a square on the other. |
-| 014 · The Night Cord | Twist | Wands, Swords and Cups | Choose which of the three suits to sweep with a diamond before it takes a useful corner. |
-| 015 · The Bank Path | Rest | Cups and Coins | Choose between two generous opening shapes, then finish the second suit after refill. |
-| 016 · The Drawbridge | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands before the pip clears. Trace the Salt diamond from G4 to G6 to hit the remaining grains on both banks. |
+| 011 · The Crossing | Debut | Salt, Twos | Trace fresh grains at C1–C2. After tracing the Wands, trace the semi-crystallised pair at B3–B4 and tap the Two at A3 to clear B3. Trace the fully crystallised grains at F4–G4, tap the Two at F3 and close the Salt square from E2 to H5 to finish the grain at F4. The Wand at E3 turns the blank at E4 into a Two of Wands before the pip clears. |
+| 012 · The Ferry Bell | Practice | Salt, Twos | Clear the Salt at C2–D2 or A3–A4 before it hardens. Keep the Two at B4 for the lower pair. |
+| 013 · The Upper Basin | Reprise | Salt, Threes | Choose between the top pair at B1–C1 and the lower pair at E4–E5. Save a blank for a Three. |
+| 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
+| 015 · The Bank Path | Rest | Salt, Threes | Work from F1–F2 or A4–B4, then build a Three near the remaining grains. |
+| 016 · The Drawbridge | Debut | Salt, Twos | The hint names the diamond power, Purification. Close the Cups diamond to hit C2 inside and A1 and G1 outside. Close the larger Wands diamond. Each clears the pips on its edge and inside it. The Wands diamond also fills the blank at D6 with a Two of Wands. Close the Swords diamond around the Three of Swords at F3. It drops to F5 and fires into the newly filled Two of Swords at E6 and the Two of Swords at G6. Try the Wands diamond around B5 independently. |
 | 017 · The Broken Road | Practice | Salt, Twos | Start with two pairs of Salt on opposite banks. Make Twos from blanks with traces or shapes, then use their blasts or a broad outline on the bank with the next grains. |
-| 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting Salt across the board. |
+| 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1 and let the card fall to D3. The diamond can fire an enclosed card while hitting every grain of Salt. |
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
@@ -38,7 +38,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills and 
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 016, build more cards of the marked ranks on the board. From 016, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
 
 ### Replay evidence
 
@@ -56,34 +56,36 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 008 | 4★★★ | 4★★★ | 5★★★ | B2 D2 D3 B3 B2 → C2 C1 D1 | 26★† | 1 Sword | 4★★★ | 21★ / 5★★★ |
 | 009 | 5★★★ | 5★★★ | 6★★★ | A5 B5 B6 → B1 H1 H2 B2 B1 | — | 1 Cup | — | — |
 | 010 | 4★★★ | 5★★★ | 4★★★ | H6 H7 → E1 H1 H7 E7 E1 | 24★† | 7 Swords | 4★★★ | 4★★★ / 20★ |
-| 011 | 7★★★ | 7★★★ | 9★★★ | B4 C4 C6 B6 B4 → D2 F2 F6 D6 D2 | 26★† | 1 Cup | 7★★★ | 7★★★ / 7★★★ |
-| 012 | 11★★★ | 12★★★ | 14★★★ | B4 → B1 C1 C3 B3 B1 | 24★† | 3 Swords | 16★★★ | 13★★★ / 21★ |
-| 013 | 10★★★ | 14★★★ | 14★★★ | C1 → D1 E2 D3 C2 D1 | 24★† | 3 Swords | 15★★★ | 24★† / 20★ |
-| 014 | 9★★★ | 10★★★ | 9★★★ | D4 C4 C5 → B1 C1 C2 B2 B1 | 24★† | 3 Swords | 9★★★ | 24★† / 14★★★ |
-| 015 | 9★★★ | 11★★★ | 9★★★ | C1 C2 → C1 E1 E3 C3 C1 | 24★† | 5 Coins | 9★★★ | 23★ / 24★† |
-| 016 | 12★★★ | 12★★★ | 12★★★ | H4 H5 G5 F5 → F2 H2 H3 F3 F2 | 24★† | 10 Salt, 2 Twos | 12★★★ | 15★★★ / 14★★★ |
-| 017 | 5★★★ | 7★★★ | 5★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 9 Salt, 3 Twos | — | 12★★★ / 23★ |
-| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 4 Salt, 2 Threes | 8★★★ | 21★ / 25★ |
+| 011 | 10★★★ | 10★★★ | 10★★★ | A3 A2 → C1 H1 H6 C6 C1 | 32★† | 8 Salt, 2 Twos | 11★★★ | 10★★★ / 11★★★ |
+| 012 | 9★★★ | 12★★★ | 10★★★ | D3 D4 → A4 A3 | 31★† | 7 Salt, 3 Twos | 12★★★ | 12★★★ / 26★ |
+| 013 | 9★★★ | 9★★★ | 9★★★ | B4 B3 → E4 E5 | 29★† | 7 Salt, 3 Threes | 9★★★ | 9★★★ / 29★ |
+| 014 | 8★★★ | 8★★★ | 10★★★ | F5 E5 → B1 B2 | 27★† | 9 Salt, 3 Twos | 10★★★ | 10★★★ / 6★★★ |
+| 015 | 18★★★ | 9★★★ | 10★★★ | C5 C4 → A4 B4 | 32★† | 7 Salt, 3 Threes | 9★★★ | 9★★★ / 32★ |
+| 016 | 6★★★ | 6★★★ | 6★★★ | D7 C7 → F1 F2 G2 G3 | 30★† | 6 Salt, 1 Two | 6★★★ | 6★★★ / 26★ |
+| 017 | 5★★★ | 10★★★ | 5★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 9 Salt, 3 Twos | — | 8★★★ / 22★ |
+| 018 | 9★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 4 Salt, 2 Threes | 8★★★ | 21★ / 25★ |
 | 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 34★† | 2 Salt, 2 Twos, 2 Threes | 9★★★ | 24★★ / 27★★ |
-| 020 | 12★★★ | 10★★★ | 10★★★ | B3 → D6 | 28★† | 8 Salt, 2 Threes | 9★★★ | 12★★★ / 10★★★ |
-| 021 | 6★★★ | 8★★★ | 7★★★ | A4 B4 B5 A5 A4 → E2 G4 E6 C4 E2 | 24★† | 2 Salt | 8★★★ | 6★★★ / 8★★★ |
-| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 5 Salt, 2 Threes | 10★★★ | 19★★★ / 23★★ |
-| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 4 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
+| 020 | 8★★★ | 8★★★ | 9★★★ | E2 E3 → B1 H1 H5 B5 B1 | 28★† | 11 Salt, 2 Threes | 9★★★ | 8★★★ / 16★★★ |
+| 021 | 9★★★ | 8★★★ | 7★★★ | A4 B4 B5 A5 A4 → F4 F5 E5 E4 | 24★† | 4 Salt | 8★★★ | 8★★★ / 8★★★ |
+| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 4 Salt, 2 Threes | 10★★★ | 19★★★ / 23★★ |
+| 023 | 11★★★ | 9★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 4 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
 | 024 | 6★★★ | 9★★★ | 13★★★ | C3 C4 B4 → A2 D2 D5 A5 A2 | 23★† | 1 Four | 6★★★ | 9★★★ / 9★★★ |
 
-On 016 the additional `fourRemaining` replay completes both goals on move 20, including the eight compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.
+On 016 the additional `fourRemaining` replay completes both goals on move 26, including the three compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.
 
 ### Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 021 | Fool | 8★★★ either way | 6★★★ | D1 on move 7 after the diamond or move 3 after the square |
+| 021 | Fool | 5★★★ / 8★★★ | 10★★★ | E1 on move 4 after the diamond or D1 on move 3 after the square |
 | 022 | Fool | 25★ | 10★★★ | F6 on move 7 |
-| 024 | Fool | 13★★★ | 6★★★ | C4 on move 4 |
+| 024 | Fool | 10★★★ | 6★★★ | C4 on move 4 |
 
-On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. Starting with the Salt diamond collects eight grains and leads to a six-move clear. The Swords square takes three grains and leads to an eight-move clear without diamonds. At the unchanged 24-move limit, the average player cleared 200/256 calibration attempts and 207/256 holdout attempts. The learner cleared 145/256 holdout attempts. The [shuffle checks](../../test/element_campaign_test.dart) also replay the same opening without compulsory guidance across 256 supply seeds. In 131 cases the Fool adds a small shape. The other 125 keep both small-shape counts.
+On 021 the opening shuffle is compulsory. The comparison tracks the second Fool. The Salt diamond collects eight grains and sets up a five-move clear using the second Fool. The Swords square leads to an eight-move route without diamonds. [Shuffle checks](../../test/element_campaign_test.dart)
 
 ### Earlier balance evidence
+
+The results below predate the swap of Salt and diamonds at 011 and 016.
 
 The blast-absorption revision cleared levels 001–120 by touch in Scenic on an iPhone 18 Pro simulator (iOS 27.0). The first firing replay on 005 checks that the hint leaves C4 visible and that a Sword pip occupies it after the refill. The cascade regression follows a blank that becomes a Two, falls, takes a second card’s hit and fires into another blank. [Tutorial replay](../../test/element_touch_replay.dart) · [Blast regression](../../test/element_card_blast_test.dart)
 

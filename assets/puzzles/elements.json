@@ -9,7 +9,7 @@
     "refillOtherPairWeight": 1,
     "refillAimWeight": 4
   },
-  "diamondFrom": "011",
+  "diamondFrom": "016",
   "puzzles": [
     {
       "id": "001",
@@ -300,145 +300,6 @@
       "scene": "theCrossing",
       "textKey": "theCrossing",
       "board": [
-        "WSCSCOO",
-        "WCSC_SW",
-        "CWCW.SW",
-        "WWCOSCS",
-        "WCCWWO.",
-        "SCW_SSS",
-        "CWWOSWS"
-      ],
-      "openingValues": {
-        "F2": 3,
-        "G1": 2
-      },
-      "goals": {
-        "C": 32,
-        "W": 29
-      },
-      "seed": 98554,
-      "diamondPractice": true,
-      "maxRank": 3,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "lesson": [
-        "C1 D2 C3 B2 C1",
-        "C3 E5 C7 A5 C3",
-        "E2 G4 E6 C4 E2"
-      ],
-      "moves": 26,
-      "difficulty": "normal"
-    },
-    {
-      "id": "012",
-      "scene": "ferryBell",
-      "textKey": "ferryBell",
-      "board": [
-        "OCCCSW",
-        ".OOSWS",
-        "COOWOO",
-        "OS_WS.",
-        "OWWOW_"
-      ],
-      "goals": {
-        "S": 27,
-        "O": 23
-      },
-      "seed": 102603,
-      "maxRank": 3,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "openingValues": {
-        "B4": 2
-      }
-    },
-    {
-      "id": "013",
-      "scene": "sluice",
-      "textKey": "upperBasin",
-      "board": [
-        "CSWWC_",
-        "SOW_WC",
-        ".CWCWS",
-        "WCOWSS",
-        "SCSOWW"
-      ],
-      "goals": {
-        "C": 24,
-        "S": 25
-      },
-      "seed": 119974,
-      "maxRank": 3,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "openingValues": {
-        "D4": 3
-      }
-    },
-    {
-      "id": "014",
-      "scene": "nightCord",
-      "textKey": "nightCord",
-      "board": [
-        "WCSC.C",
-        "SWCOCO",
-        "SC_OWO",
-        "SCWCC.",
-        "WSW_WW"
-      ],
-      "goals": {
-        "W": 24,
-        "S": 25,
-        "C": 22
-      },
-      "seed": 92606,
-      "maxRank": 3,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "openingValues": {
-        "E3": 2
-      }
-    },
-    {
-      "id": "015",
-      "scene": "bankPath",
-      "textKey": "bankPath",
-      "board": [
-        "S_CSCO",
-        "SO_SOS",
-        "WWOCWO",
-        "SSOWSO",
-        ".SOOS."
-      ],
-      "goals": {
-        "C": 27,
-        "O": 25
-      },
-      "seed": 136019,
-      "maxRank": 3,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "openingValues": {
-        "B3": 3
-      }
-    },
-    {
-      "id": "016",
-      "scene": "drawbridge",
-      "textKey": "drawbridge",
-      "board": [
         ".CaSaSWC",
         "WWaWWOaa",
         "OaSCWSCS",
@@ -447,7 +308,7 @@
         "W.CSCSaC"
       ],
       "goals": {
-        "a": 20,
+        "a": 13,
         "2": 4
       },
       "seed": 179751,
@@ -461,15 +322,157 @@
         "A3",
         "F4 G4",
         "F3",
-        "E2 H2 H5 E5 E2",
-        "G4 H5 G6 F5 G4"
+        "E2 H2 H5 E5 E2"
       ],
-      "moves": 24,
+      "moves": 32,
       "difficulty": "normal",
       "openingValues": {
         "A3": 2,
         "F3": 2
       },
+      "saltStock": 4
+    },
+    {
+      "id": "012",
+      "scene": "ferryBell",
+      "textKey": "ferryBell",
+      "board": [
+        "OCCCSW",
+        ".OaaWS",
+        "aOOWOO",
+        "aS_WS.",
+        "OWWOW_"
+      ],
+      "goals": {
+        "a": 7,
+        "2": 3
+      },
+      "seed": 102603,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 31,
+      "difficulty": "normal",
+      "openingValues": {
+        "B4": 2
+      },
+      "saltStock": 4
+    },
+    {
+      "id": "013",
+      "scene": "sluice",
+      "textKey": "upperBasin",
+      "board": [
+        "CaaWC_",
+        "SOW_WC",
+        ".CWCWS",
+        "WCOWaS",
+        "SCSOaW"
+      ],
+      "goals": {
+        "a": 7,
+        "3": 3
+      },
+      "seed": 119974,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "difficulty": "normal",
+      "openingValues": {
+        "D4": 3
+      },
+      "saltStock": 4
+    },
+    {
+      "id": "014",
+      "scene": "nightCord",
+      "textKey": "nightCord",
+      "board": [
+        "WaSC.C",
+        "SaCOCa",
+        "SC_OWa",
+        "SCWCC.",
+        "WSW_WW"
+      ],
+      "goals": {
+        "a": 9,
+        "2": 3
+      },
+      "seed": 92606,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 27,
+      "difficulty": "normal",
+      "openingValues": {
+        "E3": 2
+      },
+      "saltStock": 4
+    },
+    {
+      "id": "015",
+      "scene": "bankPath",
+      "textKey": "bankPath",
+      "board": [
+        "S_CSCa",
+        "SO_SOa",
+        "WWOCWO",
+        "aaOWSO",
+        ".SOOS."
+      ],
+      "goals": {
+        "a": 7,
+        "3": 3
+      },
+      "seed": 136019,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 32,
+      "difficulty": "normal",
+      "openingValues": {
+        "B3": 3
+      },
+      "saltStock": 4
+    },
+    {
+      "id": "016",
+      "scene": "drawbridge",
+      "textKey": "drawbridge",
+      "board": [
+        "aSCSSOa",
+        "WCaC_SW",
+        "CWCW.SW",
+        "WWCOSCS",
+        "WCCWWO.",
+        "SCW_SSS",
+        "CWWOSWS"
+      ],
+      "openingValues": {
+        "F3": 3,
+        "G6": 2
+      },
+      "goals": {
+        "a": 16,
+        "2": 4
+      },
+      "seed": 99933,
+      "diamondPractice": true,
+      "maxRank": 3,
+      "saltEvery": 4,
+      "foolArrival": 0,
+      "lesson": [
+        "C1 D2 C3 B2 C1",
+        "C3 E5 C7 A5 C3",
+        "E2 G4 E6 C4 E2"
+      ],
+      "moves": 30,
+      "difficulty": "normal",
       "saltStock": 4
     },
     {
@@ -596,7 +599,7 @@
         "SOSO_C_C"
       ],
       "goals": {
-        "a": 13,
+        "a": 15,
         "2": 3
       },
       "seed": 166649,
@@ -1165,7 +1168,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -1655,7 +1658,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 26,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -2444,7 +2447,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 19,
+      "moves": 20,
       "difficulty": "hard",
       "sulfurLines": true,
       "popessArrival": 17,
@@ -3025,7 +3028,7 @@
         "E3": 2
       },
       "goals": {
-        "a": 10,
+        "a": 11,
         "u": 8,
         "2": 4
       },
@@ -4493,7 +4496,7 @@
       "goals": {
         "a": 10,
         "u": 10,
-        "2": 3,
+        "2": 4,
         "t": 8
       },
       "seed": 297838,
@@ -4506,7 +4509,7 @@
       "lesson": [
         "C4"
       ],
-      "moves": 24,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -5059,7 +5062,7 @@
       "silverEvery": 9,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 28,
       "par": 26,
       "twoStarMoves": 29,
       "difficulty": "normal",
