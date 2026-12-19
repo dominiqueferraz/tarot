@@ -414,6 +414,10 @@ void main() {
       expect(shot.footprint, contains(target));
       final damaged = switch (tile) {
         ElementTile.blank ||
+        ElementTile.stampedWand ||
+        ElementTile.stampedCup ||
+        ElementTile.stampedSword ||
+        ElementTile.stampedCoin ||
         ElementTile.cracked ||
         ElementTile.press ||
         ElementTile.empress ||
@@ -447,7 +451,7 @@ void main() {
           tile == ElementTile.wand ? 4 : 3,
         );
       }
-      if (tile == ElementTile.blank) {
+      if (tile == ElementTile.blank || tile == ElementTile.stampedSword) {
         expect(shot.absorbed, {target: ElementTile.sword});
         expect(deal.board[target], ElementTile.sword);
       } else if (!damaged) {
