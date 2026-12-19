@@ -6,6 +6,7 @@ import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../dialogs.dart';
 import '../fool/active_deal.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
@@ -243,23 +244,29 @@ class _CampaignPageState extends State<CampaignPage> {
     ),
   );
 
+  static const _navigationWidth = 3 * 48.0;
+
   Widget _pathNavigation(BuildContext context, AppLocalizations strings) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
         IconButton(
           tooltip: label,
           onPressed: action,
           style: IconButton.styleFrom(
-            fixedSize: const Size(56, 48),
+            fixedSize: const Size.square(48),
             padding: EdgeInsets.zero,
           ),
-          icon: PaintedIcon(art, size: 46),
+          icon: PaintedIcon(art, size: art == TrailArt.settings ? 34 : 46),
         );
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
-      spacing: 8,
       children: [
         control(TrailArt.home, strings.home, () => Navigator.of(context).pop()),
+        control(
+          TrailArt.settings,
+          strings.settings,
+          () => SettingsScope.show(context),
+        ),
         control(TrailArt.help, strings.howToPlay, () => _showHelp(context)),
       ],
     );
@@ -279,7 +286,7 @@ class _CampaignPageState extends State<CampaignPage> {
     final plaque = SizedBox(width: titleWidth, child: title);
     if (balanced != null) {
       Widget side(Widget child) => SizedBox(
-        width: 120 + padding.horizontal,
+        width: _navigationWidth + padding.horizontal,
         child: Center(child: child),
       );
       return IntrinsicHeight(
@@ -310,7 +317,7 @@ class _CampaignPageState extends State<CampaignPage> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           SizedBox(
-            width: 120 + padding.horizontal,
+            width: _navigationWidth + padding.horizontal,
             child: StoryEdgeControl(
               paperPanel: true,
               leading: true,
@@ -494,7 +501,8 @@ class _CampaignPageState extends State<CampaignPage> {
                     ? const EdgeInsetsDirectional.fromSTEB(3, 10, 15, 2)
                     : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 1);
                 final gap = chapter == null ? 12.0 : 0.0;
-                final controlsWidth = 120 + controlsPadding.horizontal;
+                final controlsWidth =
+                    _navigationWidth + controlsPadding.horizontal;
                 final titleInset = controlsWidth + gap;
                 final balance =
                     large &&

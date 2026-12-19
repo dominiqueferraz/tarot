@@ -419,6 +419,20 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     });
   }
 
+  Future<void> _showSettings(BuildContext context, {bool home = false}) async {
+    final chosen = await showDialog<Locale>(
+      context: context,
+      builder: (context) => _SettingsDialog(
+        audio: _audio,
+        onResetLevels: home ? _resetLevels : null,
+        onCardEditionSelected: _selectCardEdition,
+        playLockedLevels: home ? _playLockedLevels : null,
+      ),
+    );
+    _audio.stopPreview();
+    if (mounted && chosen != null) await _selectLanguage(chosen);
+  }
+
   void _openCampaign(BuildContext context) {
     final saved = _pendingDeal;
     _pendingDeal = null;
@@ -504,7 +518,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           child: GameMotion(
             fast: _fastMode,
             onFastModeChanged: _setFastMode,
-            child: child!,
+            child: SettingsScope(open: _showSettings, child: child!),
           ),
         ),
       ),
@@ -512,14 +526,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           ? CardEditionPage(onSelected: _selectCardEdition)
           : ChapterTheme(
               chapter: ChapterPainting.fool,
-              child: _HomePage(
-                audio: _audio,
-                onLanguageSelected: _selectLanguage,
-                onCardEditionSelected: _selectCardEdition,
-                onResetLevels: _resetLevels,
-                playLockedLevels: _playLockedLevels,
-                onPlay: _openCampaign,
-              ),
+              child: _HomePage(onPlay: _openCampaign),
             ),
     );
   }
@@ -564,35 +571,9 @@ class _GameViewport extends StatelessWidget {
 }
 
 class _HomePage extends StatelessWidget {
-  final GameAudio audio;
-  const _HomePage({
-    required this.audio,
-    required this.onLanguageSelected,
-    required this.onCardEditionSelected,
-    required this.onResetLevels,
-    required this.playLockedLevels,
-    required this.onPlay,
-  });
+  const _HomePage({required this.onPlay});
 
-  final Future<void> Function(Locale) onLanguageSelected;
-  final ValueChanged<CardEdition> onCardEditionSelected;
-  final Future<bool> Function() onResetLevels;
-  final ValueNotifier<bool>? playLockedLevels;
   final void Function(BuildContext) onPlay;
-
-  Future<void> _showSettings(BuildContext context) async {
-    final chosen = await showDialog<Locale>(
-      context: context,
-      builder: (context) => _SettingsDialog(
-        audio: audio,
-        onResetLevels: onResetLevels,
-        onCardEditionSelected: onCardEditionSelected,
-        playLockedLevels: playLockedLevels,
-      ),
-    );
-    audio.stopPreview();
-    if (context.mounted && chosen != null) await onLanguageSelected(chosen);
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -671,7 +652,7 @@ class _HomePage extends StatelessWidget {
                 right: safe.right + 14,
                 child: TrailButton(
                   tooltip: strings.settings,
-                  onPressed: () => _showSettings(context),
+                  onPressed: () => SettingsScope.show(context, home: true),
                   icon: const PaintedIcon(TrailArt.settings, size: 29),
                   diameter: 42,
                 ),
@@ -707,7 +688,7 @@ class _SettingsDialog extends StatelessWidget {
     required this.playLockedLevels,
   });
 
-  final Future<bool> Function() onResetLevels;
+  final Future<bool> Function()? onResetLevels;
   final ValueChanged<CardEdition> onCardEditionSelected;
   final ValueNotifier<bool>? playLockedLevels;
 
@@ -799,7 +780,7 @@ class _SettingsDialog extends StatelessWidget {
                     : () async {
                         if (saving) return;
                         setState(() => saving = true);
-                        final reset = await onResetLevels();
+                        final reset = await onResetLevels!();
                         if (!context.mounted) return;
                         if (reset) {
                           Navigator.of(context).pop(true);
@@ -874,13 +855,18 @@ class _SettingsDialog extends StatelessWidget {
           trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _showAbout(context),
         ),
-        const Divider(height: 1, color: rule),
-        ListTile(
-          contentPadding: rowPadding,
-          title: Text(strings.resetLevels, style: controlType(18, color: rust)),
-          trailing: const PaintedIcon(TrailArt.reset, size: 23),
-          onTap: () => _confirmReset(context),
-        ),
+        if (onResetLevels != null) ...[
+          const Divider(height: 1, color: rule),
+          ListTile(
+            contentPadding: rowPadding,
+            title: Text(
+              strings.resetLevels,
+              style: controlType(18, color: rust),
+            ),
+            trailing: const PaintedIcon(TrailArt.reset, size: 23),
+            onTap: () => _confirmReset(context),
+          ),
+        ],
       ],
     );
     final display = ListView(
@@ -971,7 +957,11 @@ class _SettingsDialog extends StatelessWidget {
         builder: (context) {
           final animation = DefaultTabController.of(context).animation!;
           const displayHeight = 440.0;
-          final gameHeight = playLockedLevels == null ? 240.0 : 296.0;
+          final gameHeight = onResetLevels == null
+              ? 184.0
+              : playLockedLevels == null
+              ? 240.0
+              : 296.0;
           return AnimatedBuilder(
             animation: animation,
             child: TabBarView(children: [game, display, sound]),

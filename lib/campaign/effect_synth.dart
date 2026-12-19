@@ -4,18 +4,11 @@ import 'dart:typed_data';
 import 'cascade_audio.dart';
 
 enum _Voice {
-  clear(.008, .09, .0038, .54, .197, .156),
-  round(.012, .22, .005, .34, .222, .173);
+  clear(.008, .09, .0038, .54),
+  round(.012, .22, .005, .34);
 
-  const _Voice(
-    this.glide,
-    this.bend,
-    this.attack,
-    this.overtone,
-    this.shortGain,
-    this.longGain,
-  );
-  final double glide, bend, attack, overtone, shortGain, longGain;
+  const _Voice(this.glide, this.bend, this.attack, this.overtone);
+  final double glide, bend, attack, overtone;
 
   double sample(double time, double ratio, bool held) {
     if (time <= 0) return 0;
@@ -33,7 +26,7 @@ enum _Voice {
         min(1.0, (duration - time) / .023);
     final body = sin(phase) + overtone * sin(2 * phase) * exp(-time / .048);
     final texture = .085 * sin(3 * phase) * exp(-time / .018);
-    return (held ? longGain : shortGain) * envelope * (body + texture);
+    return envelope * (body + texture);
   }
 }
 
@@ -153,7 +146,6 @@ class _Sound {
 
   Uint8List render(BoardSound sound) {
     const d = 293.665;
-    var peak = .16;
     switch (sound) {
       case BoardSound.trace:
         throw ArgumentError('The trace chime is a recording');
@@ -168,7 +160,7 @@ class _Sound {
             ? _Voice.clear
             : _Voice.round;
         add(0, held ? .38 : .20, (t, u) => voice.sample(t, 1, held));
-        return _wav(samples, frames, 1);
+
       case BoardSound.card:
         brush(0, .086, 320, 2100, 1.4);
         tone(.019, 255, .09, .32, end: 130);
@@ -191,7 +183,6 @@ class _Sound {
       case BoardSound.absorb:
         tone(0, 180, .155, .48, end: 615, attack: .053, decay: 1.7);
         brush(0, .15, 380, 1900, .65, crest: .8);
-        peak = .11;
       case BoardSound.shuffle:
         for (final delay in [0.0, .051, .092, .128, .158, .187, .211]) {
           brush(delay, .068, 530, 2300, 1, crest: .18);
@@ -235,7 +226,6 @@ class _Sound {
           brush(at, .086, 70, 950, 1.25, crest: .09);
         }
         bell(.146, d, .275, level: .52);
-        peak = .2;
       case BoardSound.rite:
         bell(0, d * 1.5, .62, partial: 2.02);
         bell(.163, d * 1.5, .425, level: .33, partial: 2.02);
@@ -246,7 +236,6 @@ class _Sound {
       case BoardSound.salt:
         grains(0, 17, .147, 1610, length: .021);
         brush(0, .16, 990, 3500, .66);
-        peak = .135;
       case BoardSound.crystal:
         bell(0, d * 3, .30, partial: 1.5);
         bell(.063, d * 4, .32, level: .58, partial: 1.5);
@@ -267,7 +256,6 @@ class _Sound {
         brush(0, length, 90, 640, 2.5, crest: crest);
         grains(0, count, length * .86, 790, length: .014);
         if (sound == BoardSound.spark) tone(0, 1260, .075, .39, end: 340);
-        peak = .139;
       case BoardSound.mercury:
         drop(0, 458, 1);
         drop(.086, 292, .79);
@@ -281,7 +269,6 @@ class _Sound {
         brush(0, .265, 55, 1200, 2.5, crest: .085);
         grains(.018, 8, .13, 580);
         drop(.145, 243, .5);
-        peak = .21;
       case BoardSound.copper:
         bell(0, d, .24, partial: 2.43);
         brush(0, .04, 100, 1750, .96, crest: .19);
@@ -307,7 +294,6 @@ class _Sound {
       case BoardSound.ice:
         tone(0, 974, .092, .69, end: 1500);
         grains(.026, 10, .111, 2020, length: .052);
-        peak = .124;
       case BoardSound.root:
         for (final at in [0.0, .046, .119]) {
           brush(at, .071, 135, 1420, 1.2, crest: .3);
@@ -326,7 +312,6 @@ class _Sound {
       case BoardSound.refill:
         brush(0, .12, 260, 1460, 1, crest: .55);
         brush(.039, .097, 620, 2050, .61, crest: .65);
-        peak = .105;
       case BoardSound.wheel:
         brush(0, .18, 200, 1940, .96);
         tone(0, 240, .185, .3, end: 485, attack: .027, decay: 2.4);
@@ -342,7 +327,6 @@ class _Sound {
         tone(0, 242, .117, .54, end: 395, attack: .018);
       case BoardSound.undo:
         brush(0, .088, 610, 2420, 1, crest: .76);
-        peak = .095;
       case BoardSound.miss:
         tone(0, 188, .097, 1, end: 120);
         tone(.063, 146, .10, .55, end: 96);
@@ -357,11 +341,24 @@ class _Sound {
         tone(0, d, .28, .8, attack: .023, decay: 3);
         tone(.152, d * .75, .364, .73, attack: .04, decay: 3);
     }
-    var maxValue = 0.0;
+    const window = _rate ~/ 10;
+    var peak = 0.0, energy = 0.0, maxEnergy = 0.0;
     for (var i = 0; i < frames; i++) {
-      maxValue = max(maxValue, samples[i].abs());
+      final sample = samples[i];
+      peak = max(peak, sample.abs());
+      energy += sample * sample;
+      if (i >= window) {
+        final previous = samples[i - window];
+        energy -= previous * previous;
+      }
+      maxEnergy = max(maxEnergy, energy);
     }
-    return _wav(samples, frames, peak / maxValue);
+    final target = switch (sound) {
+      BoardSound.undo || BoardSound.miss || BoardSound.ready => .032,
+      _ => .045,
+    };
+    final gain = min(.24 / peak, target / sqrt(maxEnergy / window));
+    return _wav(samples, frames, gain);
   }
 }
 

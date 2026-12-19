@@ -418,6 +418,7 @@ class StoryPlaque extends StatelessWidget {
     this.titleColor,
     this.borderColor,
     this.singleLine = false,
+    this.wrapSubtitle = false,
     this.horizontalPadding = 15,
     this.topPadding = 13,
     this.animateTitle = false,
@@ -431,13 +432,25 @@ class StoryPlaque extends StatelessWidget {
   final double titleSize;
   final Color? titleColor, borderColor;
   final bool singleLine;
+  final bool wrapSubtitle;
   final double horizontalPadding;
   final double topPadding;
   final bool animateTitle;
 
   @override
   Widget build(BuildContext context) {
-    Widget line(String text, TextStyle style) {
+    Widget line(String text, TextStyle style, {bool wrap = false}) {
+      if (wrap) {
+        return LayoutBuilder(
+          builder: (context, box) => FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: box.maxWidth,
+              child: Text(text, textAlign: TextAlign.center, style: style),
+            ),
+          ),
+        );
+      }
       final label = Text(
         text,
         textAlign: singleLine ? TextAlign.start : TextAlign.center,
@@ -480,7 +493,7 @@ class StoryPlaque extends StatelessWidget {
                     ],
                   ),
           ),
-          3,
+          wrapSubtitle ? 2 : 3,
         ),
         if (subtitle case final text?) ...[
           const SizedBox(height: 5),
@@ -492,8 +505,9 @@ class StoryPlaque extends StatelessWidget {
                     color: const Color(0xFF6A4930),
                     letterSpacing: .1,
                   ),
+              wrap: wrapSubtitle,
             ),
-            2,
+            wrapSubtitle ? 3 : 2,
           ),
         ],
       ],

@@ -5,6 +5,22 @@ import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
+class SettingsScope extends InheritedWidget {
+  const SettingsScope({required this.open, required super.child, super.key});
+
+  final void Function(BuildContext, {bool home}) open;
+
+  static void show(BuildContext context, {bool home = false}) {
+    context.getInheritedWidgetOfExactType<SettingsScope>()!.open(
+      context,
+      home: home,
+    );
+  }
+
+  @override
+  bool updateShouldNotify(SettingsScope oldWidget) => open != oldWidget.open;
+}
+
 class PaperDialog extends StatelessWidget {
   const PaperDialog({
     required this.title,

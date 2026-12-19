@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:isolate';
+import 'dart:math' as math;
 
 import 'package:audio_session/audio_session.dart';
 import 'package:flutter/foundation.dart';
@@ -15,11 +16,14 @@ typedef AudioLevels = ({int music, int effects});
 
 const silentLevels = (music: 0, effects: 0);
 
+double sliderGain(int percent) => math.pow(percent / 100, 1.66).toDouble();
+
 class GameAudio extends ValueNotifier<AudioLevels> {
   GameAudio([super.value = silentLevels, this.save]);
 
   final Future<void> Function(AudioLevels)? save;
   static const _mixHeadroomGain = 0.88;
+  static const _traceMixGain = .24;
   static const _musicMixGain = 0.60;
   static const _attackTime = Duration(milliseconds: 120);
   static const _releaseTime = Duration(milliseconds: 180);
@@ -275,7 +279,7 @@ class GameAudio extends ValueNotifier<AudioLevels> {
       _music ??= await _load(track);
       _loaded = track;
       if (_track != track || !_audible || !_wantMusic) return;
-      final volume = value.music / 100 * _musicMixGain;
+      final volume = sliderGain(value.music) * _musicMixGain;
       final loop = _loop ??= _engine.play(_music!, volume: 0, looping: true);
       if (_engine.getPause(loop)) {
         _engine.setVolume(loop, 0);
@@ -313,7 +317,10 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     _voices.removeWhere((handle, _) => !_engine.getIsValidVoiceHandle(handle));
     _fading.removeWhere((handle) => !_voices.containsKey(handle));
     double volume(BoardNote note) =>
-        value.effects / 100 * note.gain * note.layer.gain;
+        sliderGain(value.effects) *
+        note.gain *
+        note.layer.gain *
+        (note.sound == BoardSound.trace ? _traceMixGain : 1);
     for (final entry in _voices.entries) {
       if (!_fading.contains(entry.key)) {
         _engine.setVolume(entry.key, volume(entry.value));

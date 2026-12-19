@@ -1439,7 +1439,7 @@ void main() {
           .getRect(hearts.first)
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo((left + right) / 2, .01));
-      expect(row.width, greaterThan((right - left) * .88));
+      expect(row.width, closeTo(5 * 24, .01));
       for (final art in [TrailArt.home, TrailArt.help]) {
         final icon = tester.getRect(paintedIcon(art));
         expect(icon.width, greaterThanOrEqualTo(44));
@@ -1453,6 +1453,16 @@ void main() {
       ]) {
         verifyIcon(art);
       }
+      verifyIcon(TrailArt.settings);
+      await tester.tap(find.byTooltip(english.settings));
+      await tester.pumpAndSettle();
+      expect(find.text(english.resetLevels), findsNothing);
+      await tester.tap(find.text(english.settingsSound));
+      await tester.pumpAndSettle();
+      expect(find.text(english.musicVolume), findsOneWidget);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('phase-001')), findsOneWidget);
     },
   );
 
@@ -1652,7 +1662,9 @@ void main() {
     expect(controls.left, closeTo(0, .01));
     final homeButton = find.byTooltip(english.home);
     final help = find.byTooltip(english.howToPlay);
-    expect(tester.getRect(help).left - tester.getRect(homeButton).right, 8);
+    final settings = tester.getRect(find.byTooltip(english.settings));
+    expect(settings.left, tester.getRect(homeButton).right);
+    expect(settings.right, tester.getRect(help).left);
     expect(controls.right - tester.getRect(help).right, 15);
     final hearts = paintedIcon(TrailArt.life);
     expect(hearts, findsNWidgets(LifePool.capacity));

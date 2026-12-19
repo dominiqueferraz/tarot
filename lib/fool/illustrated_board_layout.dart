@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../dialogs.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../visuals.dart';
@@ -293,13 +294,26 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         onPressed: action,
         style: IconButton.styleFrom(
           foregroundColor: chapter.ink,
-          fixedSize: const Size.square(BoardStyle.controlSize),
+          fixedSize: inline
+              ? const Size.square(48)
+              : const Size.square(BoardStyle.controlSize),
           padding: EdgeInsets.zero,
         ),
         icon: icon,
       );
     }
 
+    final settings = Builder(
+      builder: (context) => IconButton(
+        tooltip: strings.settings,
+        onPressed: () => SettingsScope.show(context),
+        style: IconButton.styleFrom(
+          fixedSize: const Size.square(48),
+          padding: EdgeInsets.zero,
+        ),
+        icon: const PaintedIcon(TrailArt.settings, size: 32),
+      ),
+    );
     return ConstrainedBox(
       constraints: const BoxConstraints(maxWidth: BoardStyle.headerWidth),
       child: SizedBox(
@@ -321,15 +335,26 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      control(
-                        strings.returnToPath,
-                        widget.onBack,
-                        const Icon(Icons.route_outlined, size: 28),
+                      Row(
+                        children: [
+                          control(
+                            strings.returnToPath,
+                            widget.onBack,
+                            const Icon(Icons.route_outlined, size: 28),
+                          ),
+                          if (inline)
+                            SizedBox(width: 48, child: Center(child: number)),
+                        ],
                       ),
-                      control(
-                        strings.howToPlay,
-                        widget.onHelp,
-                        const StoryCards(help: true, scale: .94),
+                      Row(
+                        children: [
+                          if (inline) settings,
+                          control(
+                            strings.howToPlay,
+                            widget.onHelp,
+                            const StoryCards(help: true, scale: .94),
+                          ),
+                        ],
                       ),
                     ],
                   ),
@@ -339,14 +364,14 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             Positioned(
               top: offset,
               bottom: 0,
-              left: 57,
-              right: 57,
+              left: inline ? 97 : 57,
+              right: inline ? 97 : 57,
               child: StoryPlaque(
                 key: _headerAnchor,
-                leading: inline ? number : null,
                 title: widget.title,
                 subtitle: widget.objective,
                 singleLine: true,
+                wrapSubtitle: inline,
                 titleSize: large ? (compact ? 23 : 29) : (compact ? 20 : 24),
                 titleColor: chapter.ink,
                 borderColor: chapter.accent,
@@ -358,12 +383,18 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                     : 13,
                 subtitleStyle: labelType.copyWith(
                   color: chapter.ink.withValues(alpha: .92),
-                  fontSize: large ? 17 : 14,
+                  fontSize: inline
+                      ? 12
+                      : large
+                      ? 17
+                      : 14,
+                  height: inline ? 1.1 : null,
                   letterSpacing: .05,
                 ),
               ),
             ),
             if (!inline) number,
+            if (!inline) Positioned(right: 5, top: 0, child: settings),
           ],
         ),
       ),

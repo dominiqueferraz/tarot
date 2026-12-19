@@ -86,12 +86,24 @@ void main() {
       expect(data.getUint32(24, Endian.little), 44100);
       expect(data.getInt16(44, Endian.little), 0);
       expect(data.getInt16(data.lengthInBytes - 2, Endian.little), 0);
-      var peak = 0;
+      const window = 4410;
+      var peak = 0, energy = 0, maxEnergy = 0;
       for (var i = 44; i < data.lengthInBytes; i += 4) {
         final amplitude = data.getInt16(i, Endian.little).abs();
         if (amplitude > peak) peak = amplitude;
+        energy += amplitude * amplitude;
+        if (i >= 44 + window * 4) {
+          final previous = data.getInt16(i - window * 4, Endian.little);
+          energy -= previous * previous;
+        }
+        if (energy > maxEnergy) maxEnergy = energy;
       }
-      expect(peak, inInclusiveRange(1000, 10000), reason: entry.key.name);
+      expect(peak, inInclusiveRange(1000, 7865), reason: entry.key.name);
+      expect(
+        maxEnergy / window / (32767 * 32767),
+        inInclusiveRange(.031 * .031, .046 * .046),
+        reason: entry.key.name,
+      );
     }
     expect(
       waves[BoardSound.ceramicEnd]!.length,
@@ -313,6 +325,15 @@ void main() {
       },
     );
   }
+
+  test('volume midpoint attenuates both channels by about 10 dB', () {
+    expect(sliderGain(0), 0);
+    expect(sliderGain(50), closeTo(.316, .001));
+    expect(sliderGain(100), 1);
+    for (var level = 1; level <= 100; level++) {
+      expect(sliderGain(level), greaterThan(sliderGain(level - 1)));
+    }
+  });
 
   testWidgets('sound sliders restore and save each volume independently', (
     tester,

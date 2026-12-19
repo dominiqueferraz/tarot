@@ -63,7 +63,7 @@ void main() {
       );
       final music = source(track)!;
       final loop = music.handles.single;
-      double musicGain() => audio.value.music / 100 * .60;
+      double musicGain() => sliderGain(audio.value.music) * .60;
       Future<void> verifyWrap(AudioSource cue) async {
         final handle = cue.handles.single;
         expect(engine.getLength(cue).inMilliseconds, 30000);
@@ -105,7 +105,7 @@ void main() {
       expect(music.handles.single, loop);
       expect(
         engine.getVolume(source('trace-complete')!.handles.single),
-        closeTo(.25, .01),
+        closeTo(sliderGain(25) * .24, .001),
       );
       final chime = source('trace-complete')!;
       final firstHit = chime.handles.single;
@@ -136,11 +136,11 @@ void main() {
       final refill = source('refill')!.handles.single;
       expect(
         engine.getVolume(tin),
-        closeTo(.25 * SoundLayer.detail.gain, .001),
+        closeTo(sliderGain(25) * SoundLayer.detail.gain, .001),
       );
       expect(
         engine.getVolume(refill),
-        closeTo(.25 * SoundLayer.motion.gain, .001),
+        closeTo(sliderGain(25) * SoundLayer.motion.gain, .001),
       );
       expect(
         engine.activeSounds.expand((s) => s.handles).length,
@@ -158,7 +158,8 @@ void main() {
       expect(source('turn')!.handles, isEmpty);
       await until(
         () =>
-            (engine.getVolume(cascade.handles.single) - .4 * phrase.first.gain)
+            (engine.getVolume(cascade.handles.single) -
+                    sliderGain(40) * phrase.first.gain)
                 .abs() <
             .01,
       );
@@ -166,7 +167,10 @@ void main() {
       audio.playEffect(phrase.last);
       final end = source('bubble-end')!;
       await until(() => end.handles.isNotEmpty);
-      expect(engine.getVolume(end.handles.single), closeTo(.36, .001));
+      expect(
+        engine.getVolume(end.handles.single),
+        closeTo(sliderGain(40) * .9, .001),
+      );
       await until(() => end.handles.isEmpty);
       final player = CascadeSounds(115);
       for (final sound in [
@@ -204,7 +208,7 @@ void main() {
         await interruption(true);
         await Future.wait([
           verifyRelease(loop, musicGain()),
-          verifyRelease(hit, .40),
+          verifyRelease(hit, sliderGain(40) * .24),
         ]);
         final releasingAt = engine.getPosition(loop);
         sleep(const Duration(milliseconds: 450));
@@ -331,6 +335,20 @@ void main() {
     await tester.pumpAndSettle();
     await openPhase(tester, '001');
     await until(() => source('the-fools-step')?.handles.isNotEmpty ?? false);
+    final loop = source('the-fools-step')!.handles.single;
+    await tester.tap(find.byTooltip('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sound'));
+    await tester.pumpAndSettle();
+    tester.widget<Slider>(sliders.first).onChanged!(100);
+    await tester.pump();
+    await until(() => (engine.getVolume(loop) - .60).abs() < .001);
+    tester.widget<Slider>(sliders.first).onChanged!(50);
+    await tester.pump();
+    await until(() => (engine.getVolume(loop) - .19).abs() < .001);
+    await tester.tap(find.byTooltip('Close'));
+    await tester.pumpAndSettle();
+    expect(source('the-fools-step')!.handles.single, loop);
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / catalog.puzzles.first.size.columns;
     final first = board.topLeft + Offset(pitch * .5, pitch * 3.5);
