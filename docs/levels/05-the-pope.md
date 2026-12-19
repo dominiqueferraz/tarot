@@ -40,7 +40,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 123 | 9★★★ | 10★★★ | 16★★★ | D3 → D2 E2 E4 D4 D2 | 34★† | 1 Five | 10★★★ | 10★★★ / 19★★★ |
 | 124 | 6★★★ | 6★★★ | 6★★★ | E8 E7 E6 F6 F5 → F6 | 22★† | 8 Salt, 5 Sulfur, 3 Fours, 5 Tin | 6★★★ | 9★★★ / 6★★★ |
 | 125 | 7★★★ | 24★ | 8★★★ | C5 C4 C3 → D5 | 25★† | 1 Two | 7★★★ | 13★★★ / 9★★★ |
-| 126 | 6★★★ | 6★★★ | 9★★★ | A4 D4 D5 A5 A4 → C4 D4 D6 C6 C4 | 36★† | 1 Seven | 6★★★ | 9★★★ / 9★★★ |
+| 126 | 6★★★ | 7★★★ | 9★★★ | A4 D4 D5 A5 A4 → C4 D4 D6 C6 C4 | 36★† | 1 Seven | 6★★★ | 9★★★ / 9★★★ |
 | 127 | 6★★★ | 7★★★ | 6★★★ | C1 B1 B2 C2 D2 E2 E3 E4 → C6 | 30★† | 1 Seven | 6★★★ | 7★★★ / 6★★★ |
 | 128 | 5★★★ | 9★★★ | 9★★★ | C4 → F4 | 36★† | 7 Salt, 4 Sulfur, 3 Sevens, 8 Tin, 4 Copper | 5★★★ | 5★★★ / 9★★★ |
 | 129 | 6★★★ | 6★★★ | 6★★★ | B2 → B3 | 12★† | 6 Salt, 6 Sulfur, 3 Fours, 3 Tin, 3 Copper | 6★★★ | 12★† / 7★★★ |
@@ -50,7 +50,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 133 | 7★★★ | 9★★★ | 15★★★ | B4 → F4 | 33★† | 1 Five | 7★★★ | 27★ / 15★★★ |
 | 134 | 6★★★ | 9★★★ | 6★★★ | E5 E4 E3 F3 F2 G2 G1 F1 → C2 G2 G5 C5 C2 | 33★† | 9 Salt, 6 Sulfur, 3 Sevens, 5 Tin | 6★★★ | 23★★ / 15★★★ |
 | 135 | 8★★★ | 10★★★ | 9★★★ | C6 C5 C4 C3 B3 → B3 | 30★† | 4 Salt, 5 Sulfur, 2 Fours, 5 Tin, 2 Copper | 8★★★ | 9★★★ / 10★★★ |
-| 136 | 8★★★ | 6★★★ | 15★★★ | E5 → A2 G2 G3 A3 A2 | 29★† | 1 Six | 8★★★ | 16★★★ / 8★★★ |
+| 136 | 8★★★ | 7★★★ | 15★★★ | E5 → A2 G2 G3 A3 A2 | 29★† | 1 Six | 8★★★ | 16★★★ / 8★★★ |
 | 137 | 10★★★ | 10★★★ | 10★★★ | E6 → A1 E1 E2 A2 A1 | 27★† | 1 Four | 10★★★ | 17★★★ / 12★★★ |
 | 138 | 10★★★ | 22★ | 11★★★ | C2 E2 E7 C7 C2 → G5 | 23★† | 1 Four | 10★★★ | 22★ / 11★★★ |
 | 139 | 6★★★ | 7★★★ | 11★★★ | A2 C2 C7 A7 A2 → C2 G2 G7 C7 C2 | 36★† | 1 Seven | 6★★★ | 11★★★ / 11★★★ |
@@ -66,7 +66,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 133 | Rite | 7★★★ | 9★★★ | D2 on move 2 |
 | 134 | Rite | 6★★★ | 25★★ | D4 on move 1 |
 | 135 | Popess | 8★★★ | 10★★★ | D5 on move 2 |
-| 136 | Rite | 6★★★ | 16★★★ | C7 on move 2 |
+| 136 | Rite | 7★★★ | 16★★★ | C7 on move 2 |
 | 137 | Rite | 10★★★ | 17★★★ | D5 on move 2 |
 | 138 | Rite | 10★★★ | 22★ | C3 on move 1 |
 | 138 | Emperor | 10★★★ | 22★ | C5 on move 1 |

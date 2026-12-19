@@ -22,22 +22,32 @@ Whenever you add a playable board, run `bin/test test/element_play_calibration_t
 
 The Normal target from 012 fell from 80% to 75%. Of the 114 Normal boards in this range, 28 lost one move, 40 lost two, 15 lost three and two lost four. At the 24-move minimum, 012–015 ask for more suit progress, 017 and 030 ask for more Salt and 092 asks for one more Two. The other 22 Normal boards keep their goals and move limits. Onboarding, Hard and Extra Hard retain their goals, limits and clear targets. All boards use the [remaining-move rule](../mechanics.md#playable-fool-prologue).
 
-Across both cohorts the average profile cleared 44,209 of 58,368 Normal attempts from 012 (75.7%, previously 79.9%). Of 114 boards, 113 landed in the 70–80% band. On 012 the average profile cleared 410 of 512 (80.08%). The two samples were 202 and 208 wins out of 256. The learner profile dropped from 512 of 512 on 011 to 331 of 512 on 012 (64.6%). Keep this transition under review in human playtests. Further increases to the Sword goal risk widening that gap. The board already uses the minimum move limit.
+Across both cohorts the average profile cleared 44,146 of 58,368 Normal attempts from 012 (75.6%). Of 114 boards, 113 landed in the 70–80% band. On 012 the average profile cleared 410 of 512 (80.08%). The two samples were 202 and 208 wins out of 256. The learner profile dropped from 512 of 512 on 011 to 331 of 512 on 012 (64.6%). Keep this transition under review in human playtests. Further increases to the Sword goal risk widening that gap. The board already uses the minimum move limit.
 
-The learner profile also cleared 240 of 512 on 017 and 252 of 512 on 018. In the average profile’s holdout, 62 of the 63 losses on 017 left Salt unfinished. On 018, 41 of 63 losses left Threes unfinished. These simulations identify counters to watch when players first meet the new Salt deals.
+The learner profile also cleared 240 of 512 on 017 and 254 of 512 on 018. In the average profile’s holdout, 62 of the 63 losses on 017 left Salt unfinished. On 018, 41 of 63 losses left Threes unfinished. These simulations identify counters to watch when players first meet the new Salt deals.
 
 The [calibration report](../../test/element_play_calibration_test.dart) counts these ratings among wins on the second set of decision seeds. The rates describe simulated play. The move budget alone sets each star cutoff.
 
 | Boards and profile | Wins / attempts | Three stars | Two stars | One star |
 |---|---:|---:|---:|---:|
 | 001–011 · learner | 2,816 / 2,816 | 98.5% | 1.3% | 0.2% |
-| Normal from 012 · average | 22,414 / 29,184 | 43.7% | 24.2% | 32.1% |
-| Hard · average | 922 / 1,792 | 29.1% | 22.7% | 48.3% |
-| Extra Hard · average | 541 / 2,048 | 27.9% | 21.6% | 50.5% |
+| Normal from 012 · average | 22,396 / 29,184 | 43.8% | 24.1% | 32.1% |
+| Hard · average | 923 / 1,792 | 28.8% | 22.8% | 48.4% |
+| Extra Hard · average | 542 / 2,048 | 28.6% | 21.2% | 50.2% |
 
-The [replay checks](../../test/element_campaign_test.dart) cover 1,240 routes. The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all 1,098 free decisions on the 140 reference clears. Each board has a verified three-star route.
+The [replay checks](../../test/element_campaign_test.dart) cover 1,240 routes. The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all 1,101 free decisions on the 140 reference clears. Each board has a verified three-star route.
 
 The [touch replay](../../test/element_touch_replay.dart) passed on all 140 boards in English with the Scenic deck at 393 × 852 Android widget dimensions. This run did not cover native devices or other decks. It checks one star for the 20-move Drawbridge clear and for last-move wins on 044 and 046. It checks two stars for the eleven-move route on 109 and three for the Fool route on 021.
+
+### Salt in the same gaps
+
+On 022, play `A2 E2 E4 A4 A2;G4 F4 F3;G1 F1 F2;F2 F1`. Both F1 and F2 receive Salt on moves two and three. G1 receives a Sword on move three. The [refill check](../../test/element_campaign_test.dart) verifies that both gaps change on move four. The Scenic Flutter widget test at 393 × 852 showed a Coin at F1 and a Sword at F2. On 019, play `A2 E2 E5 A5 A2;G4 G3 F3;C1 G1 G4 C4 C1`. The first cascade and the second move both send Salt to F1. The third move offers 15 fresh gaps. The Scenic touch replay showed the grain at D3, a Coin at F1 and the blank still at C2.
+
+The [supply experiment](../mechanics.md#playable-fool-prologue) used the campaign at `2ea9d1d`, before the revisions to 021 and 025. It kept openings, quotas, budgets and seeds fixed. Across the nine standard Salt deals from 016 through 025, the average player cleared 3,370 of 4,608 attempts with the two-move limit alone. Randomly distributing ordinary Salt among all eligible incoming gaps reduced clears to 3,011. Moving grains only between cells with the same number of adjacent grains gave 3,042 clears. Redirecting only blocked grains gave 3,373. The comparison used both calibration cohorts and excluded the staged supply on 017.
+
+Across 123 standard Salt deals, redirecting blocked grains produced four fewer average-player clears in 62,976 attempts than the two-move limit alone. The largest shifts were seven more clears on 096 and seven fewer on 107, each out of 512. The mean absolute change per board was 0.27 percentage points.
+
+In a separate check across those deals, 81 of 1,968 attempts redirected at least one grain. Of 84 redirected grains, 69 had multiple possible destinations. This sample used the average profile with decision seeds 10000–10015 and stopped at the authored limit or a win.
 
 ### Earlier refill streaks
 

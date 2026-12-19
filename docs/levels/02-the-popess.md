@@ -44,7 +44,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 051 | 8★★★ | 10★★★ | 9★★★ | F4 → F2 F3 | 25★† | 9 Salt, 8 Sulfur, 3 Twos | 8★★★ | 8★★★ / 9★★★ |
+| 051 | 9★★★ | 10★★★ | 9★★★ | F4 → F2 F3 | 25★† | 9 Salt, 8 Sulfur, 3 Twos | 9★★★ | 9★★★ / 25★† |
 | 052 | 8★★★ | 11★★★ | 8★★★ | A1 B1 B2 C2 → A1 C1 C5 A5 A1 | 26★† | 10 Salt, 10 Sulfur, 3 Threes | 8★★★ | 8★★★ / 11★★★ |
 | 053 | 9★★★ | 10★★★ | 11★★★ | B1 B2 B3 C3 C4 → C4 | 31★† | 1 Four | 9★★★ | 12★★★ / 11★★★ |
 | 054 | 8★★★ | 9★★★ | 8★★★ | D3 D2 C2 C3 → D1 G1 G3 D3 D1 | 17★† | 12 Salt, 12 Sulfur, 3 Twos | 8★★★ | 13★★ / 12★★ |
@@ -61,9 +61,9 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 065 | 11★★★ | 14★★★ | 11★★★ | E4 E3 D3 D2 D1 → C2 | 31★† | 1 Four | 11★★★ | 13★★★ / 13★★★ |
 | 066 | 6★★★ | 9★★★ | 6★★★ | C5 → B1 E1 E4 B4 B1 | 25★† | 1 Two | 6★★★ | 6★★★ / 15★★★ |
 | 067 | 6★★★ | 7★★★ | 7★★★ | B2 C2 D2 D3 → F2 E2 | 14★† | 6 Salt, 4 Sulfur, 3 Threes | 6★★★ | 13★ / 7★★★ |
-| 068 | 8★★★ | 10★★★ | 8★★★ | A2 B2 B3 B4 C4 → C4 | 36★† | 9 Salt, 10 Sulfur, 3 walls, 3 Fours | 8★★★ | 10★★★ / 8★★★ |
+| 068 | 8★★★ | 10★★★ | 8★★★ | B1 B2 B3 B4 C4 → C4 | 36★† | 9 Salt, 10 Sulfur, 3 walls, 3 Fours | 8★★★ | 10★★★ / 8★★★ |
 | 069 | 6★★★ | 7★★★ | 8★★★ | E3 E2 F2 → D4 F4 F5 D5 D4 | 25★† | 1 Salt | 6★★★ | 18★★ / 15★★★ |
-| 070 | 7★★★ | 8★★★ | 8★★★ | F2 → C1 D1 E1 F1 | 26★† | 1 Three | 8★★★ | 8★★★ / 7★★★ |
+| 070 | 7★★★ | 8★★★ | 8★★★ | F2 → C1 D1 E1 F1 | 26★† | 3 Salt, 4 Sulfur, 2 Threes | 8★★★ | 8★★★ / 7★★★ |
 | 071 | 8★★★ | 10★★★ | 10★★★ | F3 F2 → A2 D2 D5 A5 A2 | 33★† | 1 Four | 8★★★ | 10★★★ / 10★★★ |
 | 072 | 10★★★ | 11★★★ | 10★★★ | B4 C4 D4 → B3 C3 D3 D2 | 26★† | 1 Two | 10★★★ | 13★★★ / 13★★★ |
 | 073 | 8★★★ | 8★★★ | 8★★★ | C6 C5 B5 A5 → A1 B1 B2 | 30★† | 1 Salt | 8★★★ | 13★★★ / 8★★★ |

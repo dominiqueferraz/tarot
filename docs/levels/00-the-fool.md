@@ -63,12 +63,12 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 015 | 9★★★ | 11★★★ | 9★★★ | C1 C2 → C1 E1 E3 C3 C1 | 24★† | 5 Coins | 9★★★ | 23★ / 24★† |
 | 016 | 12★★★ | 12★★★ | 12★★★ | H4 H5 G5 F5 → F2 H2 H3 F3 F2 | 24★† | 10 Salt, 2 Twos | 12★★★ | 15★★★ / 14★★★ |
 | 017 | 5★★★ | 7★★★ | 5★★★ | A3 B3 B4 → A1 F1 F6 A6 A1 | 24★† | 9 Salt, 3 Twos | — | 12★★★ / 23★ |
-| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 1 Three | 8★★★ | 21★ / 25★ |
-| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 34★† | 1 Three | 9★★★ | 24★★ / 27★★ |
-| 020 | 12★★★ | 10★★★ | 10★★★ | A3 A2 A1 B1 → A1 G1 G2 A2 A1 | 28★† | 1 Three | 9★★★ | 12★★★ / 10★★★ |
+| 018 | 8★★★ | 8★★★ | 12★★★ | H4 → B2 | 26★† | 4 Salt, 2 Threes | 8★★★ | 21★ / 25★ |
+| 019 | 9★★★ | 9★★★ | 9★★★ | A4 B4 B3 → A1 F1 F4 A4 A1 | 34★† | 2 Salt, 2 Twos, 2 Threes | 9★★★ | 24★★ / 27★★ |
+| 020 | 12★★★ | 10★★★ | 10★★★ | B3 → D6 | 28★† | 8 Salt, 2 Threes | 9★★★ | 12★★★ / 10★★★ |
 | 021 | 6★★★ | 8★★★ | 7★★★ | A4 B4 B5 A5 A4 → E2 G4 E6 C4 E2 | 24★† | 2 Salt | 8★★★ | 6★★★ / 8★★★ |
-| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 1 Three | 10★★★ | 19★★★ / 23★★ |
-| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 1 Four | 10★★★ | 10★★★ / 11★★★ |
+| 022 | 10★★★ | 12★★★ | 17★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 5 Salt, 2 Threes | 10★★★ | 19★★★ / 23★★ |
+| 023 | 11★★★ | 12★★★ | 10★★★ | E4 E3 E2 F2 F3 → E1 G1 G3 E3 E1 | 31★† | 4 Salt, 2 Fours | 10★★★ | 10★★★ / 11★★★ |
 | 024 | 6★★★ | 9★★★ | 13★★★ | C3 C4 B4 → A2 D2 D5 A5 A2 | 23★† | 1 Four | 6★★★ | 9★★★ / 9★★★ |
 
 On 016 the additional `fourRemaining` replay completes both goals on move 20, including the eight compulsory strokes. The [touch replay](../../test/element_touch_replay.dart) checks that the result shows one star with four moves left.

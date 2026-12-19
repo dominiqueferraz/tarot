@@ -178,6 +178,46 @@ void main() {
     expect(arrivals[4], isNot(ElementTile.wand));
   });
 
+  test(
+    'mixed refills cannot put Salt in the same gaps three moves running',
+    () {
+      final puzzle = catalog.puzzles.singleWhere((p) => p.id == '022');
+      final deal = ElementDeal(puzzle);
+      final at = deal.size.parseCell;
+      for (final step in ['A2 E2 E4 A4 A2', 'G4 F4 F3', 'G1 F1 F2', 'F2 F1']) {
+        expect(deal.play(step.split(' ').map(at).toList()), isTrue);
+        if (deal.moves < 2) continue;
+        for (final cell in [at('F1'), at('F2')]) {
+          expect(deal.fallRows[cell], greaterThan(deal.size.rowOf(cell)));
+          expect(deal.board[cell].grain, deal.moves < 4);
+        }
+        if (deal.moves == 3) expect(deal.board[at('G1')].pip, isTrue);
+      }
+    },
+  );
+
+  test('Salt blocked after a cascade takes a seeded fresh gap on retry', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '019');
+    final at = puzzle.size.parseCell;
+    List<ElementTile> replay() {
+      final deal = ElementDeal(puzzle);
+      final first = 'A2 E2 E5 A5 A2'.split(' ').map(at).toList();
+      final fall = deal.inspect(first)!.resolutions.last.refillBefore!;
+      expect(fall.board[at('F1')], ElementTile.salt);
+      expect(deal.play(first), isTrue);
+      expect(deal.play([at('G4'), at('G3'), at('F3')]), isTrue);
+      expect(deal.board[at('F1')], ElementTile.salt);
+      expect(deal.play('C1 G1 G4 C4 C1'.split(' ').map(at).toList()), isTrue);
+      expect(deal.board[at('F1')].pip, isTrue);
+      expect(deal.board[at('D3')], ElementTile.salt);
+      expect(deal.fallRows[at('D3')], greaterThan(2));
+      expect(deal.board[at('C2')], ElementTile.blank);
+      return deal.board;
+    }
+
+    expect(replay(), replay());
+  });
+
   test('two full Sulfur refills can repeat and a third one varies', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '132');
     final deal = ElementDeal(puzzle);

@@ -191,6 +191,9 @@ class ElementDeal {
     tile: null,
     count: 0,
   ));
+  Set<int> _previousSalt = const {};
+  Set<int> _repeatedSalt = const {};
+  var _saltThisMove = <int>{};
   _RefillRun _uniformMoves = (tile: null, count: 0);
   ElementTile? _waveTile;
   bool _mixedWave = false;
@@ -1209,6 +1212,11 @@ class ElementDeal {
     if (level.stagedRefills) _elementSupply.addAll(other._elementSupply);
     _columnArrivals.setAll(0, other._columnArrivals);
     _columnRuns.setAll(0, other._columnRuns);
+    _previousSalt = other._previousSalt;
+    _repeatedSalt = other._repeatedSalt;
+    _saltThisMove
+      ..clear()
+      ..addAll(other._saltThisMove);
     _uniformMoves = other._uniformMoves;
     _waveTile = other._waveTile;
     _mixedWave = other._mixedWave;
@@ -1431,11 +1439,15 @@ class ElementDeal {
               cell == incoming.last
           ? _uniformMoves.tile
           : null;
+      final repeatsSalt =
+          tile == ElementTile.salt && _repeatedSalt.contains(cell);
       if ((tile.pip ||
               tile.element ||
               tile.isCopper ||
               tile == ElementTile.tin) &&
-          (tile == avoid || run.tile == tile && run.count >= 4)) {
+          (repeatsSalt ||
+              tile == avoid ||
+              run.tile == tile && run.count >= 4)) {
         if (level.stagedRefills && _elementSupply.containsKey(tile)) {
           _elementSupply.update(tile, (n) => n - 1);
           if (tile == ElementTile.salt) _saltArrivals--;
@@ -1448,6 +1460,7 @@ class ElementDeal {
         }
         board[cell] = tile = ElementTile.values[next];
       }
+      if (tile == ElementTile.salt) _saltThisMove.add(cell);
       _columnRuns[x] = (
         tile: tile,
         count: run.tile == tile ? run.count + 1 : 1,
@@ -1531,6 +1544,9 @@ class ElementDeal {
     }
     if (freePlay) {
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
+      _repeatedSalt = _saltThisMove.intersection(_previousSalt);
+      _previousSalt = _saltThisMove;
+      _saltThisMove = <int>{};
       final uniform = _mixedWave ? null : _waveTile;
       _uniformMoves = (
         tile: uniform,
@@ -2195,6 +2211,22 @@ class ElementDeal {
           if (tile == ElementTile.blank) blanks++;
           incoming.add(cells[j]);
         }
+      }
+    }
+    if (lesson == null && !level.stagedRefills && _repeatedSalt.isNotEmpty) {
+      final blocked = incoming.where(
+        (i) => _repeatedSalt.contains(i) && board[i].grain,
+      );
+      for (final cell in blocked) {
+        final targets = [
+          for (final i in incoming)
+            if (board[i].pip && !_previousSalt.contains(i)) i,
+        ];
+        if (targets.isEmpty) break;
+        final target =
+            targets[math.Random(_seed ^ cell).nextInt(targets.length)];
+        board[cell] = board[target];
+        board[target] = ElementTile.salt;
       }
     }
     return incoming;

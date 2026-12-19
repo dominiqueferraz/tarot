@@ -27,8 +27,8 @@ const foundryReplays = <String, Map<String, String>>{
         'B3;D3;C3 D3 D5 C5 C3;A1 F1 F2 A2 A1;B1 D1 D6 B6 B1;B6 B5 B4;C4 C3 B3;'
         'B1 E1 E4 B4 B1;D7 D6 C6;C5',
     'alternate':
-        'E5;B3;B1 C1 C2;D1 E1 E3 D3 D1;C1 C2 D2;E2 E1;E2 E1;B2 E2 E7 B7 B2;B4;D1 D2 E2;'
-        'D3',
+        'E5;B3;B1 C1 C2;D1 E1 E3 D3 D1;C1 C2 D2;E2 E1;E2 E1;B2 E2 E7 B7 B2;B4;'
+        'B7 B6 B5 A5;B1 E1 E5 B5 B1',
     'recovery':
         'B3;D3;C3 D3 D5 C5 C3;A1 F1 F2 A2 A1;B1 D1 D6 B6 B1;C3 C4 C5;B6 B5 B4;C5;'
         'D4 D5 C5;C5',
@@ -138,7 +138,9 @@ const foundryReplays = <String, Map<String, String>>{
   },
   '126': {
     'clear': 'D4;A2 F2 F5 A5 A2;C1 B1 B2;F1 E1 D1 D2 E2 E3 D3 C3;C2 D2 D6 C6 C2;C6 B6',
-    'alternate': 'B5;A2 F2 F6 A6 A2;A4 D4 D6 A6 A4;C7 C6 B6 A6;D2 E2 E1 F1 F2 F3 G3 G2;G3',
+    'alternate':
+        'B5;A2 F2 F6 A6 A2;A3 B3 B2 B1;A4 D4 D6 A6 A4;A3 D3 D6 A6 A3;'
+        'E7 E6 F6 F5 F4 F3 F2 G2;G2',
     'recovery':
         'D4;A2 F2 F5 A5 A2;A4 D4 D5 A5 A4;F1 E1 E2 D2 D3 D4 D5 C5;C4 D4 D6 C6 C4;'
         'A2 D2 D4 A4 A2;B6 B5;A3 D3 D5 A5 A3;C7',
@@ -403,7 +405,8 @@ const foundryReplays = <String, Map<String, String>>{
   },
   '136': {
     'clear': 'B4;A6 A7 B7;A2 C2 C7 A7 A2;C2 F2 F7 C7 C2;F1 G1 G2 F2 E2 E3 F3;F3;G1;E3',
-    'alternate': 'E3;C2 G2 G7 C7 C2;C4 B4 B3;B3 B2 C2;E1 E2 E3 F3 F2 F1 G1;G1',
+    'alternate':
+        'E3;C2 G2 G7 C7 C2;C4 B4 B3;A2 D2 D3 A3 A2;C3 D3 D2 D1 E1 F1 G1;C3 C2;G1',
     'recovery':
         'B4;E5;A2 G2 G3 A3 A2;A2 C2 C4 A4 A2;B3 C3 C8 B8 B3;E6 D6 C6;B7;E4;C4;'
         'A2 C2 C6 A6 A2;C4 C3 D3 D2 D1 E1 F1;E1 G1 G7 E7 E1;B6 A6 A5 B5 C5;A4;B8 A8 A7',
@@ -423,7 +426,8 @@ const foundryReplays = <String, Map<String, String>>{
         'A5 B5 B6 B7;C3 B3 B2 C2;C3;C3 B3 B2 C2;A6 E6 E7 A7 A6;B3 B4 C4 C3;C8;'
         'C3 G3 G7 C7 C3;F6;G7',
     'reverseGoalOrder': 'B4;A6 A7 B7;A2 C2 C7 A7 A2;C2 F2 F7 C7 C2;F1 G1 G2 F2 E2 E3 F3;F3;G1;E3',
-    'withRite': 'E3;C2 G2 G7 C7 C2;C4 B4 B3;B3 B2 C2;E1 E2 E3 F3 F2 F1 G1;G1',
+    'withRite':
+        'E3;C2 G2 G7 C7 C2;C4 B4 B3;A2 D2 D3 A3 A2;C3 D3 D2 D1 E1 F1 G1;C3 C2;G1',
     'withoutRite':
         'E3;E5;G1;E1 F1 F2;A3 A2 B2;A3 A2 B2;A2 B2 C2;B2;F1 G1;G5;C2 B2;C4 C3 C2;F6;C3;'
         'E3 F3 F5 E5 E3;F7',
