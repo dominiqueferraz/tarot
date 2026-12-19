@@ -216,6 +216,57 @@ void main() {
     },
   );
 
+  test('a Sulfur trace can refill with kindled powder beside a burnout', () {
+    final deal = fixture(
+      {'F5': 'u', 'F6': 'u'},
+      sulfurEvery: 1,
+      stagedRefills: true,
+      goals: const {'u': 12},
+    );
+    deal.board[at('F4')] = ElementTile.burning;
+    final trace = route('F5 F6');
+    final preview = deal.previewSpread(deal.inspect(trace)!)!;
+    expect(preview.flames, {at('F6')});
+    expect(preview.board[at('F2')], ElementTile.kindled);
+
+    expect(deal.play(trace, showSpread: true), isTrue);
+    expect(deal.lastSpread!.flames, preview.flames);
+    expect(deal.progress[ElementTile.sulfur], 2);
+    expect(deal.board[at('F3')], ElementTile.kindled);
+    expect(deal.lastAged, isEmpty);
+
+    expect(deal.play(route('A5 A6'), showSpread: true), isTrue);
+    expect(deal.board[at('F3')], ElementTile.burning);
+    expect(deal.lastSpread, isNull);
+    expect(deal.play(route('B5 B6'), showSpread: true), isTrue);
+    expect(deal.lastSpread!.flames, contains(at('F3')));
+    expect(deal.progress[ElementTile.sulfur], 2);
+  });
+
+  for (final element in ElementLevel.stagedElements) {
+    test('a second blast leaves incoming ${element.name} at its dealt stage', () {
+      final deal = fixture(
+        {'C4': 'C2', 'D4': 'C2'},
+        sulfurEvery: element.isSulfur ? 1 : 0,
+        saltEvery: element.grain ? 1 : 0,
+        copperEvery: element.isCopper ? 1 : 0,
+        goals: {element.symbol: 12},
+      );
+      deal.board[at('F6')] = element;
+      final tap = route('C4');
+      final waves = deal.inspect(tap)!.resolutions;
+      expect(waves, hasLength(2));
+      final refill = waves.last.refillBefore!;
+      expect(refill.board[at('B1')], element);
+      expect(refill.board[at('F6')], element);
+
+      expect(deal.play(tap), isTrue);
+      expect(deal.board[at('B1')], element);
+      expect(deal.board[at('F6')], element.aged);
+      expect(deal.moves, 1);
+    });
+  }
+
   test('Sulfur refills wait for room in the collectible stock', () {
     final deal = fixture(
       {'A5': 'u', 'A6': 'u'},

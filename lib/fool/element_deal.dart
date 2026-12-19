@@ -154,6 +154,23 @@ class ElementDeal {
     board[cell] = next;
   }
 
+  Set<int> get _ageingPieces => {
+    for (var i = 0; i < board.length; i++)
+      if (board[i].agesAfterMove) i,
+  };
+
+  Set<int> _ageBeforeFall(Set<int> survivors) {
+    final expired = <int>{};
+    for (final cell in survivors) {
+      if (board[cell] == ElementTile.burning) {
+        expired.add(cell);
+      } else {
+        _age(cell);
+      }
+    }
+    return expired;
+  }
+
   late final blankLimit = math.min(
     4,
     (board.length - puzzle.masked.length + 13) ~/ 14,
@@ -562,6 +579,7 @@ class ElementDeal {
         ElementMove.transmute,
         [start],
         chosen,
+        expired: preview._ageBeforeFall(preview._ageingPieces.difference(chosen)),
         stoneDamage: 1,
         traceForms: const {},
       );
@@ -1132,10 +1150,7 @@ class ElementDeal {
                   state: active,
                   cells: clear,
                   ageing: prepared && identical(active, this)
-                      ? {
-                          for (var i = 0; i < board.length; i++)
-                            if (board[i].agesAfterMove) i,
-                        }
+                      ? _ageingPieces
                       : ageing,
                 ),
         );
@@ -1143,10 +1158,7 @@ class ElementDeal {
       if (identical(active, this)) {
         active = ElementDeal(puzzle, refillBudget: _refillBudget)
           .._copySupplyAndBoard(this);
-        ageing = {
-          for (var i = 0; i < board.length; i++)
-            if (board[i].agesAfterMove) i,
-        };
+        ageing = _ageingPieces;
       }
       final destinations = <int, int>{};
       final drawn = active._clearAndDrop(
@@ -1154,7 +1166,6 @@ class ElementDeal {
         path,
         clear,
         absorbed: absorbed,
-        ageOnly: const {},
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
         traceForms: isShape || prepared && stages.length == 1
@@ -1905,21 +1916,15 @@ class ElementDeal {
         ? _wildForms(path)
         : const <int, ElementTile>{};
     if (tail != null) _copySupplyAndBoard(tail.state);
-    final survivors = level.archive
-        ? (tail?.ageing ??
-                  {
-                    for (var i = 0; i < board.length; i++)
-                      if (board[i].agesAfterMove) i,
-                  })
-              .difference(stroke._finalClear)
-        : const <int>{};
+    final clear = stroke._finalClear;
+    final survivors = (tail?.ageing ?? _ageingPieces).difference(clear);
     final destinations = level.archive ? <int, int>{} : null;
     final incoming = _clearAndDrop(
       stroke.kind,
       path,
-      stroke._finalClear,
+      clear,
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
-      ageOnly: level.archive ? const {} : tail?.ageing,
+      expired: level.archive ? const {} : _ageBeforeFall(survivors),
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
       ironHits: tail == null ? _ironSparkHits(stroke.sparkHits) : const {},
@@ -2035,7 +2040,6 @@ class ElementDeal {
       ironHits: ironHits,
       stoneDamage: 0,
       traceForms: const {},
-      ageOnly: const {},
       destinations: destinations,
       collect: false,
     );
@@ -2068,27 +2072,17 @@ class ElementDeal {
     bool collect = true,
     Map<int, ElementTile> absorbed = const {},
     Map<int, int> ironHits = const {},
-    Set<int>? ageOnly,
+    Set<int> expired = const {},
     Map<int, int>? destinations,
   }) {
-    final holes = <int>{}, held = <int>{};
+    final holes = {...expired}, held = <int>{};
     final transmute = kind == ElementMove.transmute;
     for (final entry in absorbed.entries) {
       board[entry.key] = entry.value;
     }
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (!clear.contains(i)) {
-        if ((tile.element || tile.popess) &&
-            (ageOnly == null || ageOnly.contains(i))) {
-          if (tile == ElementTile.burning) {
-            holes.add(i);
-          } else {
-            _age(i);
-          }
-        }
-        continue;
-      }
+      if (!clear.contains(i)) continue;
       if (kind == ElementMove.grow) {
         board[i] = tile.grown!;
         continue;

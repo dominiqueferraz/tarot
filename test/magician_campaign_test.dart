@@ -27,6 +27,52 @@ void main() {
     expect(deal.won, isTrue, reason: '$id $route');
   }
 
+  test('City Gate burns only the original Sulfur during the lesson', () {
+    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '025'));
+    final at = deal.size.parseCell;
+    final original = {'D4', 'E4', 'F5'}.map(at).toSet();
+    for (final path in deal.level.guide) {
+      final stroke = deal.inspect(path)!;
+      expect(stroke.burnouts, deal.moves == 3 ? original : isEmpty);
+      expect(deal.play(path, showSpread: true), isTrue);
+      expect(deal.progress[ElementTile.sulfur], 2);
+      if (deal.moves == 3) expect(deal.board[at('F1')], ElementTile.sulfur);
+    }
+    expect(deal.board[at('F2')], ElementTile.kindling);
+  });
+
+  test('City Gate refills supply fresh elements throughout every route', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '025');
+    for (final route in magicianReplays['025']!.values.toSet()) {
+      final deal = ElementDeal(puzzle);
+      void check(List<ElementTile> board, Map<int, int> falls) {
+        for (final fall in falls.entries) {
+          final cell = fall.key;
+          if (fall.value <= deal.size.rowOf(cell)) continue;
+          final tile = board[cell];
+          if (tile.element) {
+            expect(
+              tile,
+              tile.base,
+              reason: 'Move ${deal.moves} at ${deal.size.cellLabel(cell)}',
+            );
+          }
+        }
+      }
+
+      for (final step in route.split(';')) {
+        final path = step.split(' ').map(deal.size.parseCell).toList();
+        for (final wave in deal.inspect(path)!.resolutions) {
+          if (wave.refillBefore case final refill?) {
+            check(refill.board, refill.falls);
+          }
+        }
+        expect(deal.play(path), isTrue);
+        check(deal.board, deal.fallRows);
+      }
+    }
+  });
+
   test(
     'winning workshop reprises use the earlier cards, shapes and traces',
     () {
