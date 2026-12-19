@@ -1029,7 +1029,7 @@ void main() {
         return capture(tester, find.byKey(surface), density: density);
       }
 
-      final first = await board('010');
+      final first = await board('021');
       expect(find.byKey(const Key('reserve-gauge')), findsNothing);
       final tray = find.byKey(const Key('puzzle-board-tray'));
       final bounds = tester.getRect(tray);
@@ -1040,7 +1040,7 @@ void main() {
       final moves = find.byKey(const Key('board-moves-background'));
       final firstGoals = tester.getRect(goals);
       final firstMoves = tester.getRect(moves);
-      final replay = await board('042');
+      final replay = await board('022');
       expect(tester.getRect(moves), firstMoves);
       expect(tester.getRect(goals).width, closeTo(firstGoals.width - 46, .01));
       expect(

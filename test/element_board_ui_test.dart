@@ -115,9 +115,9 @@ void main() {
     tester,
   ) async {
     final data = jsonDecode(catalogSource) as Map;
-    final foundry =
-        (data['puzzles'] as List).singleWhere((p) => p['id'] == '041') as Map;
-    foundry['moves'] = 2;
+    final slackWater =
+        (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
+    slackWater['moves'] = 2;
     await checkArcanaReserve(
       tester,
       reducedMotion: true,
@@ -213,11 +213,12 @@ void main() {
         HelpMechanic.elementSaltShapes,
       ],
       21: [HelpMechanic.elementFool],
+      22: [HelpMechanic.arcanaReserve],
       23: [HelpMechanic.elementFour],
       25: [HelpMechanic.elementSulfur],
       31: [HelpMechanic.elementStone],
       36: [HelpMechanic.elementSpark],
-      41: [HelpMechanic.arcanaReserve],
+      41: [HelpMechanic.elementStamped],
       46: [HelpMechanic.elementMagician],
       51: [HelpMechanic.elementMercury],
       56: [HelpMechanic.elementIce],
@@ -307,12 +308,13 @@ void main() {
       s.elementSalt,
       s.helpSaltShapesTitle,
       s.foolChapter,
+      s.reserveTitle,
+      s.reservePlacementTitle,
       s.helpFourTitle,
       s.elementSulfur,
       s.elementStone,
       s.elementSpark,
-      s.reserveTitle,
-      s.reservePlacementTitle,
+      s.elementStamped,
       s.elementTransmute,
       s.archiveMercury,
       s.archiveIce,

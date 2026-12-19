@@ -34,7 +34,7 @@ class ArcanaReserve {
     ElementTile.lovers,
   ];
 
-  static const debut = '041';
+  static const debut = '022';
   final Future<void> Function(List<String>)? save;
   final Random _random;
   final _counts = <ElementTile, int>{};

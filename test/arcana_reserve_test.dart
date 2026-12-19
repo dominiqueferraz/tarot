@@ -32,7 +32,8 @@ void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
-  final foundry = catalog.puzzles.firstWhere(
+  final foundry = catalog.puzzles.firstWhere((p) => p.id == '041');
+  final slackWater = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
   ElementStroke chain(String opening, String followup) {
@@ -43,8 +44,8 @@ void main() {
   }
 
   ElementStroke suggestedCascade() {
-    final deal = ElementDeal(foundry);
-    final routes = deal.level.reserveLesson;
+    final deal = ElementDeal(slackWater);
+    final routes = deal.level.suggestions;
     expect(routes, hasLength(2));
     expect(deal.play(routes.first), isTrue);
     return deal.inspect(routes.last)!;
@@ -341,7 +342,8 @@ void main() {
     () {
       final setup = suggestedCascade();
       final strong = chain('D4 D5', 'D1 F1 F6 D6 D1');
-      expect(setup.kind, ElementMove.spark);
+      expect(slackWater.id, '022');
+      expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(setup), 20);
       expect(
         ArcanaReserve.gain(strong),
@@ -359,8 +361,8 @@ void main() {
       save: (state) async => saved = state,
     );
     final reserve = restore();
-    final simple = ElementDeal(foundry);
-    final path = simple.level.reserveLesson.first;
+    final simple = ElementDeal(slackWater);
+    final path = simple.level.suggestions.first;
     expect(
       reserve.resolve(simple.inspect(path)!, [
         ElementTile.fool,

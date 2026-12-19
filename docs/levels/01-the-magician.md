@@ -4,7 +4,7 @@ The replay evidence below uses the [current campaign calibration](README.md#play
 
 ## Element campaign
 
-These 26 authored playtest deals follow the Magician through a winter city, from its gate to the City Archive. Each location has its own board and illustration. Four debut boards have required guides. The fifth, Type Foundry, offers a two-stroke example the player can follow or skip. Layout, arrivals, goals and budgets live in the [element catalog](../../assets/puzzles/elements.json). [Debut schedule](../campaign.md#planned-magician-schedule-for-the-element-campaign) · [Level entry](README.md#entry)
+These 26 authored playtest deals follow the Magician through a winter city, from its gate to the City Archive. Each location has its own board and illustration. Four debut boards have required guides. Type Foundry offers an optional trace. Layout, arrivals, goals and budgets live in the [element catalog](../../assets/puzzles/elements.json). [Debut schedule](../campaign.md#planned-magician-schedule-for-the-element-campaign) · [Level entry](README.md#entry)
 
 | Level and title | Role | Goals | Decision and payoff |
 |---|---|---|---|
@@ -24,7 +24,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Use the line alongside the channel to reach the near stone, or fire a Three from across it. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Twos | Collect the Sulfur before the Cups rectangle or enclose it together with Salt and the Two. |
 | 040 · Sawmill Court | Twist | Salt, Sulfur, Threes, stone | Let a mixed trace break the near stone or use the Fool to find a new approach to the stone. |
-| 041 · Type Foundry | Debut · Arcana reserve | Salt, Sulfur, Threes | Trace the Wands at A3–B3, then follow D3–D2–C2–B2. The spark sets off the opening Three at D1 and raises the chance of earning a Fool. Players can also fill the blank or collect the elements before they age. |
+| 041 · Type Foundry | Debut · Suit-stamped blank | Salt, Sulfur, Threes | Trace A4–A3–A2–B2 to make a Three of Wands on the stamp. Alternatively, use two Wands for a shorter fill or build a Three in the ordinary blank at E5. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Twos, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Reprise | Salt, Sulfur, Fours | Commit four Wands to a blank near the sill or spend the ready Four while both elements are in reach. |
 | 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
@@ -39,7 +39,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 
 Four suits, blank cards and unmarked ranks from Two through Four remain in the supply throughout. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
 
-The 041 hints point out the gold gauge during the two-stroke example. How to Play illustrates the cascade, explains the chapter draw and shows how to place a saved card. The first clear of 046 explains the Magician’s share of future rewards in her chapter. A saved card can be placed and fired during the deal that awarded it. The [reserve regression tests](../../test/arcana_reserve_test.dart) exercise a winning replay with each earned trump on all 50 boards. Use the ordinary campaign calibration for an empty reserve.
+How to Play illustrates the cascade, explains the chapter draw and shows how to place a saved card. The first clear of 046 explains the Magician’s share of future rewards in her chapter. A saved card can be placed and fired during the deal that awarded it. The [reserve regression tests](../../test/arcana_reserve_test.dart) exercise a winning replay with each earned trump across the playable campaign. Use the ordinary campaign calibration for an empty reserve.
 
 The independent practice stretch begins at 042. Track whether players can choose their own mixed trace, clear a stone with a numbered card, and recognize a good time to spend the Fool before the wildcard debut. At 047, check whether players can enter a wildcard from their intended piece in free play. Record the level and what the player tried before proposing another practice board.
 
@@ -65,7 +65,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 038 | 8★★★ | 8★★★ | 11★★★ | E4 G6 E8 C6 E4 → A6 F6 F8 A8 A6 | 33★† | 1 Sulfur | 8★★★ | 11★★★ / 8★★★ |
 | 039 | 8★★★ | 12★★★ | 8★★★ | C4 → D1 E1 E6 D6 D1 | 27★† | 1 Two | 8★★★ | 11★★★ / 9★★★ |
 | 040 | 6★★★ | 11★★★ | 6★★★ | A4 A3 A2 B2 → A2 D2 D6 A6 A2 | 32★† | 1 Salt | 6★★★ | 11★★★ / 6★★★ |
-| 041 | 8★★★ | 9★★★ | 8★★★ | A4 A3 A2 B2 → A2 D2 D5 A5 A2 | 28★† | 10 Salt, 9 Sulfur, 2 Threes | 8★★★ | 9★★★ / 24★ |
+| 041 | 8★★★ | 9★★★ | 8★★★ | A4 A3 A2 B2 → A2 D2 D5 A5 A2 | 29★† | 9 Salt, 8 Sulfur | 8★★★ | 9★★★ / 24★ |
 | 042 | 11★★★ | 13★★★ | 13★★★ | E3 E2 D2 → B4 | 26★† | 1 Three | 11★★★ | 20★★ / 14★★★ |
 | 043 | 10★★★ | 12★★★ | 16★★★ | D6 E6 F6 G6 H6 → H6 | 32★† | 1 Four | 10★★★ | 29★ / 21★★★ |
 | 044 | 11★★★ | 13★★★ | 11★★★ | D5 D4 D3 E3 → E3 | 32★† | 1 Three | 11★★★ | 15★★★ / 14★★★ |
@@ -92,6 +92,8 @@ On 025, Salt remained unfinished in 134 of 256 learner holdout attempts, compare
 | 050 | Magician | 8★★★ | 7★★★ | D1 on move 3 |
 
 On 046 the comparison starts after the required Transmute. On 049 the recorded loss clears all other goals and leaves both studs on E5 intact.
+
+With the stamp at B2, average players cleared 367 of 512 simulated deals at 28 moves (71.7%). At 29 moves they cleared 198 of 256 and 196 of 256 (77.0% combined), closer to the Normal target. Learners cleared 131 and 134 of 256 at the revised limit. The [reviewed baseline](../../test/element_calibration_baseline.json) uses that limit. The alternate openings, two goal orders and recovery still clear with an empty reserve.
 
 ### Earlier replay and balance evidence
 

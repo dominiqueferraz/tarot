@@ -169,14 +169,16 @@ class _HelpMove {
       }
     }
     for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements?.reserveLesson.isNotEmpty == true,
+      (p) => p.elements?.suggestions.isNotEmpty == true,
     )) {
       final deal = ElementDeal(puzzle);
-      for (final path in deal.level.reserveLesson) {
+      for (final path in deal.level.suggestions) {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
-        if (stroke.cascades) {
+        if (move.before[path.last].stamped) {
+          examples.putIfAbsent(HelpMechanic.elementStamped, () => [move]);
+        } else if (stroke.cascades) {
           examples.putIfAbsent(HelpMechanic.arcanaReserve, () => [move]);
         }
       }

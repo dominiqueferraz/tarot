@@ -431,14 +431,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 helpProgress: helpProgress,
                 artwork: widget.artwork,
                 lives: widget.lives,
-                reserve:
-                    !locked &&
-                        (puzzle.id == ArcanaReserve.debut ||
-                            widget.helpProgress.revealed.contains(
-                              HelpMechanic.arcanaReserve,
-                            ))
-                    ? widget.reserve
-                    : null,
+                reserve: locked ? null : widget.reserve,
                 earnedArcana: [
                   if (widget.catalog.puzzles
                       .take(_unlockedIndex)

@@ -80,7 +80,11 @@ enum ElementTile {
   wand8('W8', wand, 8),
   cup8('C8', cup, 8),
   sword8('S8', sword, 8),
-  coin8('O8', coin, 8);
+  coin8('O8', coin, 8),
+  stampedWand('H', wand),
+  stampedCup('K', cup),
+  stampedSword('Y', sword),
+  stampedCoin('N', coin);
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -92,7 +96,13 @@ enum ElementTile {
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get agesAfterMove => element || isCopper || popess;
   bool get popess => this == popessRow || this == popessColumn;
-  bool get blankCard => this == blank || this == cracked || this == press;
+  bool get stamped => index >= stampedWand.index && index <= stampedCoin.index;
+  bool get blankCard =>
+      this == blank || stamped || this == cracked || this == press;
+  bool acceptsTrace(ElementTile suit) =>
+      blankCard && (!stamped || cardSuit == suit);
+  bool absorbs(ElementTile suit) =>
+      this == blank || stamped && cardSuit == suit;
   bool get pip => index <= coin.index;
   bool get grain => index >= salt.index && index <= fractured.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
@@ -210,10 +220,7 @@ class ElementLevel {
        magicianArrival = data['magicianArrival'] as int? ?? 0,
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
-       reserveLesson = _paths(
-         data['reserveLesson'] as List? ?? const [],
-         size,
-       ) {
+       suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
     if (goals.isEmpty ||
         goals.values.any((n) => n <= 0) ||
         goals.keys.any(
@@ -322,7 +329,7 @@ class ElementLevel {
   });
   late final bool hasTin = tinEvery > 0 || opening.contains(ElementTile.tin);
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
-  final List<List<int>> guide, reserveLesson;
+  final List<List<int>> guide, suggestions;
 
   static List<List<int>> _paths(List paths, BoardSize size) =>
       List.unmodifiable(

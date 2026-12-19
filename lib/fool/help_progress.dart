@@ -51,6 +51,7 @@ enum HelpMechanic {
   elementIce,
   elementFive,
   elementPopess,
+  elementStamped,
   elementCracked,
   elementCopper,
   elementRoot,
@@ -93,6 +94,7 @@ enum HelpMechanic {
       if (level.maxRank >= 5) elementFive,
       if (level.opening.any((tile) => tile.popess) || level.popessArrival > 0)
         elementPopess,
+      if (level.opening.any((tile) => tile.stamped)) elementStamped,
       if (level.opening.contains(ElementTile.cracked)) elementCracked,
       elementShapes,
       if (puzzle.masked.any(puzzle.isWaterGap)) elementWater,
@@ -154,6 +156,7 @@ enum HelpMechanic {
       if (deal.board.any((tile) => tile.frozen)) elementIce,
       if (showsRank(5)) elementFive,
       if (deal.board.any((tile) => tile.popess)) elementPopess,
+      if (deal.board.any((tile) => tile.stamped)) elementStamped,
       if (deal.board.contains(ElementTile.cracked)) elementCracked,
       if (deal.puzzle.masked.any(deal.puzzle.isWaterGap)) elementWater,
       if (deal.board.any((tile) => tile.grain)) elementSalt,

@@ -446,9 +446,9 @@ class ElementDeal {
       cards,
       shapeAbsorption: {
         for (final i in o.area)
-          if (board[i] == ElementTile.blank)
+          if (board[i].blankCard)
             if ((corner.pip ? corner : _nearestPip(i)) case final suit?)
-              i: suit.filledCard(2),
+              if (board[i].absorbs(suit)) i: suit.filledCard(2),
       },
     );
   }
@@ -870,7 +870,11 @@ class ElementDeal {
     }
     final fillsCard = board[path.last].blankCard;
     final pipCount = path.length - (fillsCard ? 1 : 0);
-    if (fillsCard && (!tile.pip || pipCount < 2 || pipCount > level.maxRank)) {
+    if (fillsCard &&
+        (!tile.pip ||
+            !board[path.last].acceptsTrace(tile) ||
+            pipCount < 2 ||
+            pipCount > level.maxRank)) {
       return null;
     }
     for (var i = 1; i < path.length; i++) {
@@ -1161,7 +1165,7 @@ class ElementDeal {
         if (isShape) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)
           for (final cell in footprint)
-            if (active.board[cell] == ElementTile.blank)
+            if (active.board[cell].absorbs(suit))
               cell: firingCard!.rank == 2
                   ? suit
                   : suit.filledCard(firingCard.rank - 1),
@@ -1298,7 +1302,7 @@ class ElementDeal {
       return;
     }
     for (final i in size.neighbours(pips.last)) {
-      if (board[i].blankCard) yield i;
+      if (board[i].acceptsTrace(board[pips.first])) yield i;
     }
   }
 
@@ -1803,7 +1807,7 @@ class ElementDeal {
 
     for (final rank in ranks) {
       for (final blank in blanks) {
-        if (extend(blank, rank, null)) return;
+        if (extend(blank, rank, board[blank].cardSuit)) return;
       }
       if (blanks.length < blankLimit) {
         for (final cell in slots) {

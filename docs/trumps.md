@@ -6,7 +6,7 @@ The 22 Major Arcana are pieces on the board. [The trump rule](mechanics.md#trump
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. The Fool returns once in the refill for independent practice. The first clear saves him in the album without repeating the introduction. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
+**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. The Fool returns once in the refill for independent practice. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
 
 ## The Magician in the redesign
 

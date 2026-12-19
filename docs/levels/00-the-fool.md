@@ -31,7 +31,7 @@ All 24 levels are authored. They have fixed openings, deterministic refills, mov
 | 019 · Lamp and Line | Reprise | Salt, Twos, Threes | Choose which rank to fire first. A Two reaches an adjacent grain and a Three can catch grains on opposite diagonals. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. Earn the Fool on the first clear. |
-| 022 · Slack Water | Practice | Salt, Threes | Line up a Three with two grains. If the Fool arrives, choose whether to shuffle before spending the Three. |
+| 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3, then close C3–F3–F4–C4–C3. The Salt rectangle fires the Three at D4 and charges the gauge. If the Fool arrives, choose whether to shuffle before spending the Three. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Twos, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
 

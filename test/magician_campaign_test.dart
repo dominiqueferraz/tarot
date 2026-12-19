@@ -27,6 +27,59 @@ void main() {
     expect(deal.won, isTrue, reason: '$id $route');
   }
 
+  test('each stamped blank has a distinct catalog symbol', () {
+    for (final tile in ElementTile.values.where((tile) => tile.stamped)) {
+      expect(ElementTile.read(tile.symbol), tile);
+    }
+  });
+
+  test('Type Foundry offers a matching Three and rejects other suits', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '041');
+    final deal = ElementDeal(puzzle);
+    final path = deal.level.suggestions.single;
+    final stamp = deal.size.parseCell('B2');
+    expect(path.last, stamp);
+    expect(deal.board[stamp], ElementTile.stampedWand);
+    expect(deal.inspect(path)!.kind, ElementMove.make);
+    expect(deal.lesson, isNull);
+    expect(deal.play(path), isTrue);
+    expect(deal.board[stamp], ElementTile.wand3);
+
+    final wild = ElementDeal(puzzle);
+    wild.board[path[1]] = ElementTile.wild;
+    expect(wild.inspect(path)!.kind, ElementMove.make);
+    wild.board[stamp] = ElementTile.stampedCup;
+    expect(wild.inspect(path), isNull);
+    expect(
+      wild.cardDestinations(path.take(3).toList()),
+      isNot(contains(stamp)),
+    );
+    expect(wild.options().any((s) => s.path.last == stamp), isFalse);
+  });
+
+  test('shapes and blasts fill only matching stamps', () {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '041');
+    final at = puzzle.size.parseCell;
+    final stamp = at('B2');
+    final rectangle = 'A2 C2 C3 A3 A2'.split(' ').map(at).toList();
+    for (final suit in ElementTile.values.where((t) => t.pip)) {
+      final deal = ElementDeal(puzzle);
+      for (final cell in rectangle) {
+        deal.board[cell] = suit;
+      }
+      final expected = suit == ElementTile.wand ? ElementTile.wand2 : null;
+      expect(
+        deal.inspect(rectangle)!.resolutions.first.absorbed[stamp],
+        expected,
+      );
+      deal.board[at('A3')] = suit.filledCard(3);
+      expect(
+        deal.inspect([at('A3')])!.resolutions.first.absorbed[stamp],
+        expected,
+      );
+    }
+  });
+
   test('City Gate burns only the original Sulfur during the lesson', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '025'));
     final at = deal.size.parseCell;

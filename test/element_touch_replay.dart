@@ -1567,7 +1567,8 @@ Future<void> checkArcanaReserve(
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
-    saved: ['85', '0', '0', '0', '0', 'wheel=$priorAwards'],
+    saved: ['0', '0', '0', '0', '0', 'wheel=$priorAwards'],
+    random: Random(1),
   );
   await tester.pumpWidget(
     TarotSquaredApp(
@@ -1583,6 +1584,10 @@ Future<void> checkArcanaReserve(
   await openPhase(tester, puzzle.id);
   final s = lookupAppLocalizations(const Locale('en'));
   expect(find.text(s.reserveSetup), findsOneWidget);
+  expect(
+    find.byTooltip(s.labelWithDetail(s.reserveTitle, s.reserveEmpty)),
+    findsOneWidget,
+  );
   await tester.tap(find.byTooltip(s.howToPlay));
   await tester.pumpAndSettle();
   await selectHelpLesson(tester, s, s.reserveTitle);
@@ -1608,7 +1613,7 @@ Future<void> checkArcanaReserve(
         (deal.size.columnOf(i) + .5) * pitch,
         (deal.size.rowOf(i) + .5) * pitch,
       );
-  for (final (i, path) in deal.level.reserveLesson.indexed) {
+  for (final (i, path) in deal.level.suggestions.indexed) {
     final stroke = await tester.startGesture(center(path.first));
     for (final cell in path.skip(1)) {
       await stroke.moveTo(center(cell));
@@ -1667,9 +1672,7 @@ Future<void> checkArcanaReserve(
   await tester.pumpAndSettle();
   expect(find.text(s.reservePlace), findsOneWidget);
   await captureState?.call('placement');
-  await tester.tapAt(
-    center(deal.board.indexWhere((t) => t == ElementTile.stone)),
-  );
+  await tester.tapAt(center(deal.board.indexWhere((t) => !t.pip)));
   await tester.pumpAndSettle();
   expect(reserve.count(ElementTile.fool), 1);
   await tester.tapAt(center(dest));

@@ -25,6 +25,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | 011 | Diamonds. Clear the tips’ suit across the board and hit each element on or inside the diamond once. First practise the sweep with a small Cups diamond and a larger Wands diamond that turns its edge blank into a Two. A third diamond triggers a Three, which sets off two Twos. |
 | 016 | Fresh Salt enters the opening and refill. The goals ask for Salt and Twos. Trace adjacent grains, fire the Twos, then close a Salt square and a Salt diamond. The square demonstrates [how element corners fill a blank](mechanics.md#playable-fool-prologue). |
 | 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
+| 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Salt rectangle around a Three to charge the gauge. |
 | 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
 
 Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
@@ -36,7 +37,7 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 | 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
 | 036 | Mixed Salt and Sulfur traces send sparks along their straight segments. |
-| 041 | The [Arcana reserve](mechanics.md#arcana-reserve). Use a mixed trace to set off a numbered card and roll for an earned trump. |
+| 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). Fill the marked card with a matching trace. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 
 The first Magician playtest keeps all 26 levels, including a practice stretch at 042–045. Bring back suit traces, water, blanks, numbered cards and their chains, rectangles, diamonds, crystallising Salt and the Fool. Follow the [element and rank goal progression](mechanics.md#playable-fool-prologue) throughout the chapter. Use winning routes to verify those decisions after each guide. During unaided playtests, record where players first use a new rule independently, which familiar moves they still choose, and where repeated failures suggest another practice level. Review the spacing before inserting levels.

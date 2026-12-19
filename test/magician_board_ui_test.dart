@@ -73,6 +73,40 @@ void main() {
     (w) => w is Semantics && w.properties.label == text,
   );
 
+  testWidgets('the stamped blank shows its suit and accepts the guided fill', (
+    tester,
+  ) async {
+    final deal = await open(tester, '041');
+    final path = deal.level.suggestions.single;
+    expect(find.text(strings.elementStampedHint), findsOneWidget);
+    expect(
+      label(
+        strings.labelWithDetail(
+          'B2',
+          strings.labelWithDetail(
+            elementName(strings, ElementTile.stampedWand),
+            strings.elementDestination,
+          ),
+        ),
+      ),
+      findsOneWidget,
+    );
+    final pointer = await trace(tester, deal, path);
+    expect(find.text(strings.elementStampedHint), findsNothing);
+    await pointer.up();
+    await tester.pumpAndSettle();
+    expect(
+      label(
+        strings.labelWithDetail('B2', elementName(strings, ElementTile.wand3)),
+      ),
+      findsOneWidget,
+    );
+    await tester.tap(find.byTooltip(strings.howToPlay));
+    await tester.pumpAndSettle();
+    await selectHelpLesson(tester, strings, strings.elementStamped);
+    expect(find.text(strings.elementStampedRule), findsOneWidget);
+  });
+
   testWidgets('a chained Two counts toward its rank on the aqueduct board', (
     tester,
   ) async {

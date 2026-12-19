@@ -52,6 +52,9 @@ String elementName(
   DeckTradition tradition = DeckTradition.marseille,
 ]) {
   if (tile.pip) return suitName(s, Suit.read(tile.symbol));
+  if (tile.stamped) {
+    return s.labelWithDetail(s.elementStamped, elementName(s, tile.cardSuit!));
+  }
   if (tile.frozen) {
     return s.labelWithDetail(s.archiveIce, elementName(s, tile.cardSuit!));
   }
@@ -189,6 +192,8 @@ void showElementHelp(
       ),
     if (revealed.contains(HelpMechanic.elementFool))
       (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
+    if (revealed.contains(HelpMechanic.arcanaReserve))
+      (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
     if (revealed.contains(HelpMechanic.elementFour))
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
     if (revealed.contains(HelpMechanic.elementSulfur))
@@ -197,8 +202,8 @@ void showElementHelp(
       (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
     if (revealed.contains(HelpMechanic.elementSpark))
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
-    if (revealed.contains(HelpMechanic.arcanaReserve))
-      (HelpMechanic.arcanaReserve, s.reserveTitle, s.reserveRule),
+    if (revealed.contains(HelpMechanic.elementStamped))
+      (HelpMechanic.elementStamped, s.elementStamped, s.elementStampedRule),
     if (revealed.contains(HelpMechanic.elementMagician))
       (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
     if (revealed.contains(HelpMechanic.elementMercury))
@@ -540,18 +545,22 @@ class _ElementPageState extends State<ElementPage>
   ElementTile? _placing, _award, _wheelLesson;
   int? _feedbackCell, _rolledChance;
   Timer? _gaugeTimer;
-  bool _suggestCascade = false;
+  bool _showSuggestions = false;
   bool _explainedChance = false;
   bool get hasReserve =>
       widget.reserve != null && widget.earnedArcana.isNotEmpty;
 
+  bool get _canSuggest =>
+      deal.level.suggestions.isNotEmpty &&
+      (widget.puzzle.id != ArcanaReserve.debut || hasReserve);
+
   ElementStroke? get _suggestion {
-    if (!_suggestCascade ||
-        deal.moves >= deal.level.reserveLesson.length ||
+    if (!_showSuggestions ||
+        deal.moves >= deal.level.suggestions.length ||
         _placing != null) {
       return null;
     }
-    return deal.inspect(deal.level.reserveLesson[deal.moves]);
+    return deal.inspect(deal.level.suggestions[deal.moves]);
   }
 
   final _surfaceKey = GlobalKey();
@@ -667,7 +676,7 @@ class _ElementPageState extends State<ElementPage>
     setState(() {
       _placing = null;
       _wheelLesson = null;
-      _suggestCascade = false;
+      _showSuggestions = false;
       _feedbackCell = null;
     });
   }
@@ -688,7 +697,7 @@ class _ElementPageState extends State<ElementPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
+    _showSuggestions = _canSuggest;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
   }
@@ -778,10 +787,10 @@ class _ElementPageState extends State<ElementPage>
     late final List<WaveAudio> sounds;
     if (accepted) {
       _wheelLesson = null;
-      if (_suggestCascade &&
-          (deal.moves + 1 >= deal.level.reserveLesson.length ||
-              !listEquals(route, deal.level.reserveLesson[deal.moves]))) {
-        _suggestCascade = false;
+      if (_showSuggestions &&
+          (deal.moves + 1 >= deal.level.suggestions.length ||
+              !listEquals(route, deal.level.suggestions[deal.moves]))) {
+        _showSuggestions = false;
       }
       sounds = _cascadeSounds.stroke(
         deal,
@@ -1097,7 +1106,7 @@ class _ElementPageState extends State<ElementPage>
           _placing = null;
           _wheelLesson = null;
           _feedbackCell = null;
-          _suggestCascade = hasReserve && deal.level.reserveLesson.isNotEmpty;
+          _showSuggestions = _canSuggest;
         });
       } else {
         await leave();
@@ -1250,6 +1259,7 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltEncloseHint,
       s.elementSaltDiamondHint,
     ][deal.moves],
+    _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when widget.puzzle.id == '051' =>
       deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
     _ when widget.puzzle.id == '056' =>
@@ -1962,7 +1972,14 @@ class _ElementPageState extends State<ElementPage>
               action.burnouts.contains(i)) {
         return s.elementSulfurFlame;
       }
-      if (aimed && arrowEnds.contains(i)) return s.elementDestination;
+      if (aimed && arrowEnds.contains(i)) {
+        return tiles[i].stamped
+            ? s.labelWithDetail(
+                elementName(s, tiles[i], tradition),
+                s.elementDestination,
+              )
+            : s.elementDestination;
+      }
       if (tiles[i] == ElementTile.stone) {
         return s.elementStoneRemaining(wallStrengthAt(i));
       }
@@ -2444,7 +2461,9 @@ class _ElementPageState extends State<ElementPage>
                               ...watchedSulfur,
                             ],
                     ),
-                    explanation: _suggestCascade && deal.lesson == null
+                    explanation:
+                        _showSuggestions &&
+                            widget.puzzle.id == ArcanaReserve.debut
                         ? (deal.moves == 0 ? s.reserveSetup : s.reserveCascade)
                         : hint(s, guided),
                   ),
@@ -2604,7 +2623,18 @@ class ElementGlyph extends StatelessWidget {
               width: 1.35,
             ),
           ),
-          child: tile.cardSuit != null
+          child: tile.stamped
+              ? Center(
+                  child: FractionallySizedBox(
+                    widthFactor: .84,
+                    heightFactor: .68,
+                    child: Opacity(
+                      opacity: .62,
+                      child: ElementGlyph(tile.cardSuit!, artwork),
+                    ),
+                  ),
+                )
+              : tile.cardSuit != null
               ? Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 1),
                   child: CustomPaint(

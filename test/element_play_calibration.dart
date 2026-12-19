@@ -409,7 +409,7 @@ class ElementCalibration {
       .any(
         (p) =>
             p.elements!.guide.isNotEmpty ||
-            p.elements!.reserveLesson.isNotEmpty,
+            p.elements!.suggestions.isNotEmpty,
       );
 
   List<ElementAttempt> sample(int index, ElementPlayer profile, int firstSeed) {

@@ -495,12 +495,12 @@ const magicianReplays = <String, Map<String, String>>{
     'loss':
         'A4 A3 B3;A6 B6;C2 D2;F1 F2;B6 A6;B3 A3;G3 G4;E4 F4;A2 A3 A4 B4;'
         'A2 B2 B3 A3 A2;E4 D4 D5 E5;A3 A2;G3 G4;F1 G1 G2;F4;E1 E2;D2;D2 C2;D1 E1 F1;'
-        'C1 D1;F2 F1 G1 G2;E1 E2;E2 E1;G2;C1 D1;F2 G2 G3;D1 C1;G2 F2',
+        'C1 D1;F2 F1 G1 G2;E1 E2;E2 E1;G2;C1 D1;F2 G2 G3;D1 C1;G2 F2;E4',
     'lastMove':
         'C2 D2 D3;B3 D3 D5 B5 B3;A3 D3 D5 A5 A3;C4 C5 D5;C5 C6;D5 D6 E6;E2;D2 E2 E3;'
         'A3 E3 E5 A5 A3;E1 E2;E1 D1 D2;D1 D2;B2 B3;B3 D3 D4 B4 B3;E4 E5 F5 G5;E2 F2;'
         'E2 F2;E1 E2 D2;D1 G1 G4 D4 D1;B2 B3 A3 A2;D3 D4;D1 D2 C2 B2 B3;B3 B4 A4 A5;'
-        'D1 E1 E4 D4 D1;B2 C2;D1 E1;B2 A2 A3 B3;A2 F2 F3 A3 A2',
+        'D1 E1 E4 D4 D1;B2 C2;D1 E1;B2 A2 A3 B3;E2 E1;B5',
     'withoutDiamond':
         'D3 D2;C1 D1 E1;A4 A3 A2 B2;A2 D2 D5 A5 A2;A5 B5 C5 C4;B4 B3 A3 A4;C1 C2 B2 B3;'
         'A4',
