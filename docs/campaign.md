@@ -97,6 +97,20 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 | 132–139 | Aim the repeat through falling pieces, Iron and the hoist. Revisit the Popess and the Emperor. |
 | 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
 
+### Playable Lovers schedule
+
+The bells lead the traveller to a river crossing. An older boatbuilder and her husband, the ferryman, use a mirror to signal across the water. They put the two landings back in service and celebrate with a dance. [The Two Banks](levels/06-the-lovers.md)
+
+| Level | First appearance or milestone |
+|---|---|
+| 141 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
+| 142–145 | Choose between direct hits and reflected hits on different shorelines. |
+| 146 | Eight raises the rank limit. Show one in play and request it in the tray. Free opening. |
+| 147–150 | Make long traces or build chains around the landings. |
+| 151 | The Lovers and Attraction. Offer a drag from a Five to the heart. Award the card on the first clear even if the suggestion was skipped. |
+| 152–159 | Mix earlier trumps, elements and obstacles into open deals. |
+| 160 | The River Dance. Finish a regular deal with its own painting. |
+
 ### Ranked campaign schedule
 
 The schedule lists the first playable appearance of each mechanic. Unlisted levels practise and combine learned rules. Tree trunks and broken flooring are held in reserve. From 061 the placement is a draft, and a rule marked Proposed in [mechanics](mechanics.md#later-board-rules) or [trumps](trumps.md) still needs approval before its slot.

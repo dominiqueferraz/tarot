@@ -284,6 +284,86 @@ import 'tableau_art.dart';
     title: strings.bridge119Title,
     objective: strings.bridge119Objective,
   ),
+  PuzzleTextKey.lovers141 => (
+    title: strings.lovers141Title,
+    objective: strings.lovers141Objective,
+  ),
+  PuzzleTextKey.lovers142 => (
+    title: strings.lovers142Title,
+    objective: strings.lovers142Objective,
+  ),
+  PuzzleTextKey.lovers143 => (
+    title: strings.lovers143Title,
+    objective: strings.lovers143Objective,
+  ),
+  PuzzleTextKey.lovers144 => (
+    title: strings.lovers144Title,
+    objective: strings.lovers144Objective,
+  ),
+  PuzzleTextKey.lovers145 => (
+    title: strings.lovers145Title,
+    objective: strings.lovers145Objective,
+  ),
+  PuzzleTextKey.lovers146 => (
+    title: strings.lovers146Title,
+    objective: strings.lovers146Objective,
+  ),
+  PuzzleTextKey.lovers147 => (
+    title: strings.lovers147Title,
+    objective: strings.lovers147Objective,
+  ),
+  PuzzleTextKey.lovers148 => (
+    title: strings.lovers148Title,
+    objective: strings.lovers148Objective,
+  ),
+  PuzzleTextKey.lovers149 => (
+    title: strings.lovers149Title,
+    objective: strings.lovers149Objective,
+  ),
+  PuzzleTextKey.lovers150 => (
+    title: strings.lovers150Title,
+    objective: strings.lovers150Objective,
+  ),
+  PuzzleTextKey.lovers151 => (
+    title: strings.lovers151Title,
+    objective: strings.lovers151Objective,
+  ),
+  PuzzleTextKey.lovers152 => (
+    title: strings.lovers152Title,
+    objective: strings.lovers152Objective,
+  ),
+  PuzzleTextKey.lovers153 => (
+    title: strings.lovers153Title,
+    objective: strings.lovers153Objective,
+  ),
+  PuzzleTextKey.lovers154 => (
+    title: strings.lovers154Title,
+    objective: strings.lovers154Objective,
+  ),
+  PuzzleTextKey.lovers155 => (
+    title: strings.lovers155Title,
+    objective: strings.lovers155Objective,
+  ),
+  PuzzleTextKey.lovers156 => (
+    title: strings.lovers156Title,
+    objective: strings.lovers156Objective,
+  ),
+  PuzzleTextKey.lovers157 => (
+    title: strings.lovers157Title,
+    objective: strings.lovers157Objective,
+  ),
+  PuzzleTextKey.lovers158 => (
+    title: strings.lovers158Title,
+    objective: strings.lovers158Objective,
+  ),
+  PuzzleTextKey.lovers159 => (
+    title: strings.lovers159Title,
+    objective: strings.lovers159Objective,
+  ),
+  PuzzleTextKey.lovers160 => (
+    title: strings.lovers160Title,
+    objective: strings.lovers160Objective,
+  ),
   PuzzleTextKey.foundry121 => (
     title: strings.foundry121Title,
     objective: strings.foundry121Objective,
@@ -678,6 +758,7 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       4 => 'four',
       6 => 'six',
       7 => 'seven',
+      8 => 'eight',
       _ => 'five',
     }, suitName(strings, suit));
 

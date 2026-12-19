@@ -73,7 +73,14 @@ enum ElementTile {
   wand7('W7', wand, 7),
   cup7('C7', cup, 7),
   sword7('S7', sword, 7),
-  coin7('O7', coin, 7);
+  coin7('O7', coin, 7),
+  silver('z'),
+  lovers('L'),
+  eight('8', null, 8),
+  wand8('W8', wand, 8),
+  cup8('C8', cup, 8),
+  sword8('S8', sword, 8),
+  coin8('O8', coin, 8);
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -105,6 +112,7 @@ enum ElementTile {
     5 => five,
     6 => six,
     7 => seven,
+    8 => eight,
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
@@ -134,7 +142,7 @@ enum ElementTile {
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
   ElementTile? get grown {
     if (pip) return filledCard(2);
-    if (!numbered || rank >= 7) return null;
+    if (!numbered || rank >= 8) return null;
     if (cardSuit case final suit?) return suit.filledCard(rank + 1);
     return values.firstWhere(
       (tile) => tile.cardSuit == null && tile.rank == rank + 1,
@@ -186,6 +194,8 @@ class ElementLevel {
        stagedRefills = data['stagedRefills'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        popeArrival = data['popeArrival'] as int? ?? 0,
+       silverEvery = data['silverEvery'] as int? ?? 0,
+       loversArrival = data['loversArrival'] as int? ?? 0,
        tinEvery = data['tinEvery'] as int? ?? 0,
        emperorArrival = data['emperorArrival'] as int? ?? 0,
        empressArrival = data['empressArrival'] as int? ?? 0,
@@ -214,6 +224,7 @@ class ElementLevel {
               tile != ElementTile.stone &&
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
+              tile != ElementTile.silver &&
               tile != ElementTile.mercury &&
               tile != ElementTile.copperOre &&
               !(tile.numbered && tile.cardSuit == null && tile.rank <= maxRank),
@@ -231,7 +242,7 @@ class ElementLevel {
                           stagedSupplyLimit,
                 )) ||
         guide.any((path) => path.isEmpty) ||
-        !{0, 3, 4, 5, 6, 7}.contains(maxRank) ||
+        !{0, 3, 4, 5, 6, 7, 8}.contains(maxRank) ||
         saltEvery < 0 ||
         saltStock != null &&
             (saltEvery == 0 || stagedRefills || saltStock! < 2) ||
@@ -240,6 +251,17 @@ class ElementLevel {
         sulfurStock != null && sulfurEvery == 0 ||
         copperEvery < 0 ||
         tinEvery < 0 ||
+        silverEvery < 0 ||
+        loversArrival < 0 ||
+        loversArrival > 0 &&
+            {
+              foolArrival,
+              magicianArrival,
+              popessArrival,
+              empressArrival,
+              emperorArrival,
+              popeArrival,
+            }.contains(loversArrival) ||
         popeArrival < 0 ||
         popeArrival > 0 &&
             {
@@ -289,7 +311,9 @@ class ElementLevel {
       diamondPractice,
       optionalGuide,
       stagedRefills;
-  final int tinEvery, popeArrival;
+  final int tinEvery, popeArrival, silverEvery, loversArrival;
+  late final bool hasSilver =
+      silverEvery > 0 || opening.contains(ElementTile.silver);
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({

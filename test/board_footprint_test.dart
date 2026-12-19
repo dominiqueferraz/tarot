@@ -2,7 +2,9 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:flutter/painting.dart' show AssetImage, ImageConfiguration;
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/fool/board_footprint.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
@@ -50,9 +52,41 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(34));
+      expect(assets, hasLength(39));
       expect(ChapterPainting.levelFor(catalog.puzzles.first), isNull);
       expect(ChapterPainting.levelFor(ranked.puzzles.first), isNull);
+    },
+  );
+
+  test(
+    'the Lovers resolve full artwork at phone and tablet densities',
+    () async {
+      final assets = {
+        Art.walkingLovers.path: Art.walkingLovers.rasterSize,
+        ChapterPainting.lovers.pathAsset: const Size(887, 1774),
+        for (final level in [141, 146, 151, 156, 160]) ...{
+          ChapterPainting.lovers.asset(level): const Size(2732, 1366),
+          for (final wide in [false, true])
+            ChapterPanorama.forLevel(level).assetFor(wide):
+                ChapterPanorama.sheet,
+        },
+      };
+      for (final entry in assets.entries) {
+        for (final density in [2.0, 3.0]) {
+          final key = await AssetImage(entry.key)
+              .obtainKey(ImageConfiguration(devicePixelRatio: density));
+          expect(key.name, entry.key);
+          final buffer = await key.bundle.loadBuffer(key.name);
+          final image = await ImageDescriptor.encoded(buffer);
+          expect(
+            Size(image.width.toDouble(), image.height.toDouble()),
+            entry.value,
+            reason: key.name,
+          );
+          image.dispose();
+          buffer.dispose();
+        }
+      }
     },
   );
 

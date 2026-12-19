@@ -62,6 +62,10 @@ void main() {
         ('seven-measures', 5),
         ('the-rite', 5),
         ('the-first-peal', 5),
+        ('silver-on-the-water', 5),
+        ('two-shores', 5),
+        ('the-invitation', 5),
+        ('where-the-rivers-meet', 5),
       ])
         ...List.filled(count, name),
     ];
@@ -133,6 +137,27 @@ void main() {
     );
   });
 
+  test('the Lovers use one opening pluck and one Silver reply per chain', () {
+    for (final phase in [141, 151]) {
+      final deal = ElementDeal(catalog.puzzles[phase - 1]);
+      final move = deal.inspect(deal.lesson!)!;
+      final waves = CascadeSounds(phase).stroke(deal, move, Duration.zero);
+      expect(
+        waves.first.lead.sound,
+        phase == 141 ? BoardSound.card : BoardSound.attraction,
+      );
+      expect(waves.first.detail?.sound, BoardSound.silver);
+      if (phase == 151) {
+        final reverse = deal.inspect(move.path.reversed.toList())!;
+        final other = CascadeSounds(phase).stroke(deal, reverse, Duration.zero);
+        expect(other.first.lead.sound, BoardSound.attraction);
+        expect(other.first.detail?.sound, BoardSound.silver);
+        expect(other.first.lead.speed, waves.first.lead.speed);
+      }
+      expect(waves.skip(1).every((wave) => wave.detail == null), isTrue);
+    }
+  });
+
   test('wave sounds follow the resolved campaign moves and refills', () {
     final heard = <BoardSound>{};
     final moves = <ElementMove>{};
@@ -199,7 +224,7 @@ void main() {
   });
 
   test('phrases answer in both voices and land on the cue tonic', () {
-    for (var phase = 1; phase <= 140; phase++) {
+    for (var phase = 1; phase <= catalog.puzzles.length; phase++) {
       final key = campaignMusic(phase)!.$2;
       final picker = CascadeSounds(phase);
       for (var length = 1; length <= 32; length++) {
@@ -235,6 +260,8 @@ void main() {
       (61, 24, CascadeKey.gm, CascadeKey.g),
       (71, 25, CascadeKey.c, CascadeKey.g),
       (116, 13, CascadeKey.dm, CascadeKey.d),
+      (156, 12, CascadeKey.dm, CascadeKey.f),
+      (160, 12, CascadeKey.dm, CascadeKey.f),
     ]) {
       expect(campaignMusic(phase, Duration(seconds: second - 1))!.$2, before);
       expect(campaignMusic(phase, Duration(seconds: second))!.$2, after);

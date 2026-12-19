@@ -36,6 +36,7 @@ extension ElementAudio on CascadeSounds {
             : BoardSound.sweepColumn,
       ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
+      ElementMove.attract => BoardSound.attraction,
     };
     final count = move.resolutions.isEmpty ? 1 : move.resolutions.length;
     final offset = opening == BoardSound.card ? 0 : 1;
@@ -53,7 +54,11 @@ extension ElementAudio on CascadeSounds {
               opening,
               position,
               degree: opening == BoardSound.card ? (rank - 2).clamp(0, 4) : 2,
-              gain: opening == BoardSound.card && rank == 7 ? 1.12 : 1,
+              gain: switch ((opening, rank)) {
+                (BoardSound.card, 7) => 1.12,
+                (BoardSound.card, 8) => 1.2,
+                _ => 1,
+              },
             );
       final detail = _detail(deal, move, wave, board, index);
       return (
@@ -111,7 +116,8 @@ BoardSound? _detail(
   for (final cell in targets) {
     final tile = board[cell];
     final gone = wave?.disappearing.contains(cell) ?? true;
-    if (tile == ElementTile.tin) return BoardSound.tin;
+    if (tile == ElementTile.silver) return BoardSound.silver;
+    if (tile == ElementTile.tin) hits.add(BoardSound.tin);
     if (tile.isIron) hits.add(gone ? BoardSound.breakIron : BoardSound.bend);
     if (tile == ElementTile.stone) {
       hits.add(gone ? BoardSound.breakStone : BoardSound.stone);
@@ -133,6 +139,7 @@ BoardSound? _detail(
 
 const _accents = [
   BoardSound.rite,
+  BoardSound.silver,
   BoardSound.tin,
   BoardSound.press,
   BoardSound.breakIron,

@@ -74,6 +74,8 @@ String elementName(
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.silver => s.loversSilver,
+    ElementTile.lovers => s.riderLoversCard,
     ElementTile.tin => s.foundryTin,
     ElementTile.pope => tradition.pope(s),
     ElementTile.emperor => s.emperorCard,
@@ -105,6 +107,7 @@ String elementGoalName(AppLocalizations s, ElementTile tile) {
     ElementTile.five => s.archiveFive,
     ElementTile.six => s.orchardSix,
     ElementTile.seven => s.foundrySeven,
+    ElementTile.eight => s.loversEight,
     ElementTile.copperOre => s.orchardCopper,
     _ => elementName(s, tile),
   };
@@ -242,6 +245,12 @@ void showElementHelp(
       (HelpMechanic.elementSeven, s.foundrySeven, s.foundrySevenRule),
     if (revealed.contains(HelpMechanic.elementPope))
       (HelpMechanic.elementPope, s.foundryRite, s.foundryRiteRule),
+    if (revealed.contains(HelpMechanic.elementSilver))
+      (HelpMechanic.elementSilver, s.loversSilver, s.loversSilverRule),
+    if (revealed.contains(HelpMechanic.elementEight))
+      (HelpMechanic.elementEight, s.loversEight, s.loversEightRule),
+    if (revealed.contains(HelpMechanic.elementLovers))
+      (HelpMechanic.elementLovers, s.loversAttraction, s.loversAttractionRule),
   ];
   final examples = _HelpMove.examples(catalog);
   showDialog<void>(
@@ -1114,6 +1123,15 @@ class _ElementPageState extends State<ElementPage>
       path.add(cell);
       return true;
     }
+    final first = deal.board[path.first];
+    if (first == ElementTile.lovers || first.numbered) {
+      final target = deal.board[cell];
+      final matches = first.numbered
+          ? target == ElementTile.lovers
+          : target.numbered;
+      path = [path.first, if (matches) cell];
+      return true;
+    }
     if (path.length > 1 && path[path.length - 2] == cell) {
       _shapeHaptics.update(false);
       _playSound(BoardSound.undo);
@@ -1169,7 +1187,10 @@ class _ElementPageState extends State<ElementPage>
       commit();
     } else {
       setState(() => _visit(i));
-      if (path.length >= 5 && path.last == path.first) commit();
+      if (path.length >= 5 && path.last == path.first ||
+          path.length == 2 && deal.board[path.first] == ElementTile.lovers) {
+        commit();
+      }
     }
   }
 
@@ -1242,6 +1263,8 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '101' =>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
+    _ when widget.puzzle.id == '141' => s.loversSilverHint,
+    ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
     ElementMove.sweep => s.archivePopessRule,
@@ -1293,6 +1316,7 @@ class _ElementPageState extends State<ElementPage>
       5 => s.archiveFiveRule,
       6 => s.orchardSixRule,
       7 => s.foundrySevenRule,
+      8 => s.loversEightRule,
       _ => s.elementFour,
     },
   };
@@ -1437,6 +1461,7 @@ class _ElementPageState extends State<ElementPage>
                         DisplayCard.fool => s.reserveFoolPower,
                         DisplayCard.magician => s.reserveMagicianPower,
                         DisplayCard.popess => s.reservePopessPower,
+                        DisplayCard.lovers => s.loversAttractionRule,
                         DisplayCard.pope => s.foundryRiteRule,
                         DisplayCard.emperor => s.emperorOrderRule,
                         DisplayCard.empress => s.reserveEmpressPower,
@@ -1482,6 +1507,11 @@ class _ElementPageState extends State<ElementPage>
     int? queued,
   ) {
     final resolution = action.resolutions[_wave];
+    if (_wave == 0 &&
+        action.kind == ElementMove.attract &&
+        action.path.contains(cell)) {
+      return const SizedBox.shrink();
+    }
     final refill = resolution.refillBefore;
     final tile =
         _wave == 0 &&
@@ -1600,6 +1630,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
+        tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
         tile.popess ||
         tile == ElementTile.magician;
@@ -1835,6 +1866,7 @@ class _ElementPageState extends State<ElementPage>
     final burst = switch (firing?.kind) {
       ElementMove.rectangle ||
       ElementMove.diamond ||
+      ElementMove.attract ||
       ElementMove.order ||
       ElementMove.sweep ||
       ElementMove.crackFire ||
@@ -1860,6 +1892,7 @@ class _ElementPageState extends State<ElementPage>
                 origin != null &&
                     (tiles[origin].numbered ||
                         tiles[origin].popess ||
+                        firing?.kind == ElementMove.attract ||
                         firing?.kind == ElementMove.crackFire))
         ? shot!.footprint
         : held != null || displayed?.hasAreaEffect == true
@@ -1868,12 +1901,13 @@ class _ElementPageState extends State<ElementPage>
     final filling =
         displayed?.kind == ElementMove.make ||
         displayed?.kind == ElementMove.crackFire;
-    final arrowEnds = filling
+    final aimed = filling || displayed?.kind == ElementMove.attract;
+    final arrowEnds = aimed
         ? [displayed!.path.last]
         : preview?.kind == ElementMove.trace
         ? deal.cardDestinations(path).toList()
         : const <int>[];
-    final arrowStart = filling
+    final arrowStart = aimed
         ? displayed!.path[displayed.path.length - 2]
         : path.lastOrNull;
     Offset center(int i) =>
@@ -1931,7 +1965,7 @@ class _ElementPageState extends State<ElementPage>
               action.burnouts.contains(i)) {
         return s.elementSulfurFlame;
       }
-      if (arrowEnds.contains(i)) return s.elementDestination;
+      if (aimed && arrowEnds.contains(i)) return s.elementDestination;
       if (tiles[i] == ElementTile.stone) {
         return s.elementStoneRemaining(wallStrengthAt(i));
       }
@@ -1951,6 +1985,16 @@ class _ElementPageState extends State<ElementPage>
         _reserveHold?.cancel();
       }
       previousSample = end;
+      if (path.isNotEmpty &&
+          (deal.board[path.first] == ElementTile.lovers ||
+              deal.board[path.first].numbered)) {
+        final cell = size.cellAt(
+          (end.dx / pitch).floor(),
+          (end.dy / pitch).floor(),
+        );
+        setState(() => _visit(cell ?? path.first));
+        return;
+      }
       if (sweepStroke(
         size,
         path,
@@ -2029,7 +2073,8 @@ class _ElementPageState extends State<ElementPage>
         }
         sampleTo(e);
         _endPointer();
-        if (!withinTapSlop && path.length == 1) {
+        if (path.length == 1 &&
+            (!withinTapSlop || deal.board[path.first] == ElementTile.lovers)) {
           setState(() => path = []);
           return;
         }
@@ -2209,7 +2254,7 @@ class _ElementPageState extends State<ElementPage>
                           ),
                       ],
                       guided != null || holdCell != null,
-                      filling,
+                      aimed,
                       pitch,
                       widget.artwork,
                     ),
@@ -2248,6 +2293,48 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
+              if (firing case final action?
+                  when _wave == 0 && action.kind == ElementMove.attract)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: AnimatedBuilder(
+                      animation: evaporation,
+                      child: ElementGlyph(
+                        deal.board[action.attractedCard],
+                        widget.artwork,
+                      ),
+                      builder: (_, child) {
+                        final t = evaporation.value;
+                        final at = Offset.lerp(
+                          center(action.attractedCard),
+                          center(action.attractionHeart),
+                          const Interval(
+                            0,
+                            .25,
+                            curve: Curves.easeOut,
+                          ).transform(t),
+                        )!;
+                        return Stack(
+                          children: [
+                            Positioned.fromRect(
+                              rect: Rect.fromCenter(
+                                center: at,
+                                width: pitch * .8,
+                                height: pitch * .8,
+                              ),
+                              child: Opacity(
+                                key: const Key('attracted-card'),
+                                opacity:
+                                    1 - const Interval(.46, .84).transform(t),
+                                child: child,
+                              ),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                ),
               if (firing case final action? when !_falling && burst != null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -2263,6 +2350,27 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
+              if (!_falling)
+                for (final reflection
+                    in (shot ?? displayed?.resolutions.firstOrNull)
+                            ?.reflections
+                            .entries ??
+                        const <MapEntry<int, int>>[])
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: CustomPaint(
+                        key: ValueKey(
+                          'reflection-${size.cellLabel(reflection.key)}',
+                        ),
+                        painter: _Reflection(
+                          center(reflection.key),
+                          center(reflection.value),
+                          pitch,
+                          shot == null ? null : evaporation,
+                        ),
+                      ),
+                    ),
+                  ),
               if (arrowStart != null)
                 for (final end in arrowEnds)
                   Positioned.fill(
@@ -2435,6 +2543,12 @@ class ElementGlyph extends StatelessWidget {
           child: ElementGlyph(tile.cardSuit!, artwork),
         ),
       );
+    }
+    if (tile == ElementTile.silver) {
+      return SvgPicture.asset('assets/art/silver.svg', fit: BoxFit.contain);
+    }
+    if (tile == ElementTile.lovers) {
+      return const ArcanaSymbol(DisplayCard.lovers);
     }
     if (tile == ElementTile.pope) return const ArcanaSymbol(DisplayCard.pope);
     if (tile == ElementTile.tin) {
@@ -2664,6 +2778,7 @@ class _CardBurst extends CustomPainter {
     final cardBurst =
         source != null &&
         (index > 0 ||
+            action.kind == ElementMove.attract ||
             action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
             action.kind == ElementMove.crackFire);
@@ -2799,6 +2914,70 @@ class _SaltGlyph extends StatelessWidget {
     fit: BoxFit.contain,
     excludeFromSemantics: true,
   );
+}
+
+class _Reflection extends CustomPainter {
+  _Reflection(this.from, this.to, this.pitch, this.progress)
+    : super(repaint: progress);
+  final Animation<double>? progress;
+  final Offset from, to;
+  final double pitch;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final direction = (to - from) / (to - from).distance;
+    for (final (width, color) in [
+      (.065, Colors.white),
+      (.032, const Color(0xff516778)),
+    ]) {
+      pen
+        ..color = color
+        ..strokeWidth = pitch * width;
+      canvas.drawLine(
+        from + direction * pitch * .32,
+        to - direction * pitch * .38,
+        pen,
+      );
+      canvas.drawArc(
+        Rect.fromCircle(center: to, radius: pitch * .39),
+        math.pi * .27,
+        math.pi * 1.46,
+        false,
+        pen,
+      );
+    }
+    if (progress case final animation?) {
+      final t = const Interval(.26, .82).transform(animation.value);
+      if (t <= 0 || t >= 1) return;
+      final at = Offset.lerp(from, to, t)!;
+      final radius = pitch * .21 * math.sin(math.pi * t);
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      canvas.scale(radius);
+      canvas.drawPath(
+        _ImpactLight.star,
+        pen
+          ..strokeWidth = .20
+          ..color = const Color(0xff516778),
+      );
+      canvas.drawPath(
+        _ImpactLight.star,
+        pen
+          ..style = PaintingStyle.fill
+          ..color = Colors.white,
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Reflection old) =>
+      old.from != from ||
+      old.to != to ||
+      old.pitch != pitch ||
+      old.progress != progress;
 }
 
 class _CardArrow extends CustomPainter {

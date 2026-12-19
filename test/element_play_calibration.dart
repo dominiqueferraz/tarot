@@ -191,6 +191,9 @@ Map<ElementTile, double> visibleElementAdvances(
     add(goal, stroke.kind == ElementMove.make ? .35 : 1);
   }
   for (final cell in stroke.cells) {
+    if (stroke.kind == ElementMove.attract && cell == stroke.attractedCard) {
+      continue;
+    }
     final tile = deal.board[cell];
     if (tile.numbered) {
       if (stroke.hasAreaEffect) add(tile.goalKey, .65);
@@ -204,6 +207,8 @@ Map<ElementTile, double> visibleElementAdvances(
   }
   if (stroke.kind == ElementMove.tap) {
     add(deal.board[stroke.path.first].goalKey, 1);
+  } else if (stroke.kind == ElementMove.attract) {
+    add(deal.board[stroke.attractedCard].goalKey, 1);
   }
   return result;
 }

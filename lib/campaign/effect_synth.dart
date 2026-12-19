@@ -226,6 +226,11 @@ class _Sound {
           brush(at, .086, 70, 950, 1.25, crest: .09);
         }
         bell(.146, d, .275, level: .52);
+      case BoardSound.attraction:
+        pluck(0, d, .18, 1);
+        tone(.027, d * .75, .16, .56, attack: .022, end: d * 2, decay: 1.6);
+        brush(.03, .14, 640, 3800, .18);
+        tone(.175, d * 2, .14, .20);
       case BoardSound.rite:
         bell(0, d * 1.5, .62, partial: 2.02);
         bell(.163, d * 1.5, .425, level: .33, partial: 2.02);
@@ -282,6 +287,9 @@ class _Sound {
         for (final (i, offset) in [0.0, .087, .142, .179].indexed) {
           bell(offset, 880, .13, level: 1 - i * .21, partial: 1.63);
         }
+      case BoardSound.silver:
+        bell(0, d * 4, .15, partial: 2.49);
+        bell(.083, d * 6, .205, level: .45, partial: 2);
       case BoardSound.tin:
         bell(0, d * 2, .245, partial: 2.18);
         bell(.048, d * 3, .27, level: .61, partial: 1.68);

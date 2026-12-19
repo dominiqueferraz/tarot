@@ -13,7 +13,7 @@ void main() {
     () {
       expect(
         ChapterPanorama.values.map((scene) => scene.assetFor(false)).toSet(),
-        hasLength(34),
+        hasLength(39),
       );
       for (final chapter in ChapterPainting.values) {
         for (int level = chapter.first; level <= chapter.last; level++) {
@@ -207,7 +207,7 @@ void main() {
           image.dispose();
         }
       }
-      expect(assets, hasLength(68));
+      expect(assets, hasLength(78));
     },
   );
 

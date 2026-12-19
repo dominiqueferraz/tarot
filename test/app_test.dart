@@ -348,8 +348,9 @@ void main() {
           Art.walkingEmperor.path,
           Art.pope.path,
           Art.walkingPope.path,
+          Art.walkingLovers.path,
           for (final scene in PuzzleScene.values)
-            GameplayPainting.assetFor(scene),
+            if (!scene.isLovers) GameplayPainting.assetFor(scene),
         }),
       );
       for (final name in ['elements', 'marks', 'fool']) {
@@ -362,8 +363,16 @@ void main() {
           reason: name,
         );
         if (name == 'elements') {
-          expect(catalog.puzzles.length, 140);
+          expect(catalog.puzzles.length, 160);
           for (final puzzle in catalog.puzzles) {
+            if (puzzle.scene.isLovers) {
+              final level = int.parse(puzzle.id);
+              expect(
+                manifest.listAssets(),
+                contains(ChapterPainting.forLevel(level)!.asset(level)),
+              );
+              continue;
+            }
             final expected = int.parse(puzzle.id) < 25
                 ? Art.fool
                 : puzzle.scene.isArchive
@@ -1421,6 +1430,7 @@ void main() {
     ('076', Art.walkingEmpress),
     ('101', Art.walkingEmperor),
     ('121', Art.walkingPope),
+    ('141', Art.walkingLovers),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',

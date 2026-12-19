@@ -4862,6 +4862,819 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "saltStock": 4
+    },
+    {
+      "id": "141",
+      "scene": "lovers141",
+      "textKey": "lovers141",
+      "board": [
+        "..CauC..",
+        "uWCCCCCO",
+        "WzSCSSuz",
+        "uCO..aC_",
+        "zOOC_aOS",
+        "OOSaWSOW"
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E2": 6,
+        "H5": 3,
+        "D5": 4
+      },
+      "goals": {
+        "a": 9,
+        "u": 8,
+        "2": 3,
+        "z": 5
+      },
+      "seed": 848753,
+      "maxRank": 7,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 8,
+      "foolArrival": 0,
+      "lesson": [
+        "C3"
+      ],
+      "moves": 28,
+      "par": 23,
+      "twoStarMoves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "142",
+      "scene": "lovers142",
+      "textKey": "lovers142",
+      "board": [
+        "CuOa..W",
+        "CCWS..O",
+        "uzWazaS",
+        "Wa..uOu",
+        "OSWOCSO",
+        "SSSSSSz",
+        "_O_WCWC"
+      ],
+      "openingValues": {
+        "C3": 3,
+        "F4": 7,
+        "A5": 2,
+        "E5": 4
+      },
+      "goals": {
+        "a": 7,
+        "u": 8,
+        "3": 3,
+        "z": 5
+      },
+      "seed": 764037,
+      "maxRank": 7,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 32,
+      "twoStarMoves": 35,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "143",
+      "scene": "lovers143",
+      "textKey": "lovers143",
+      "board": [
+        ".CWWSO.",
+        "COW__OS",
+        "OASOWBS",
+        "azWWazC",
+        "u.CSu.O",
+        "CCOuCzS",
+        "WuaWOaO"
+      ],
+      "openingValues": {
+        "C3": 4,
+        "D4": 5,
+        "D7": 3,
+        "F2": 4
+      },
+      "goals": {
+        "a": 9,
+        "u": 8,
+        "4": 3,
+        "z": 6
+      },
+      "seed": 473726,
+      "maxRank": 7,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 8,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 34,
+      "par": 27,
+      "twoStarMoves": 30,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "144",
+      "scene": "lovers144",
+      "textKey": "lovers144",
+      "board": [
+        ".zz_OuuO",
+        "..OSIuCW",
+        "SaOzIOOz",
+        "CCCSISCO",
+        "SSC_WSCW",
+        "OuaaSSO.",
+        "aCCOWO.."
+      ],
+      "openingValues": {
+        "C3": 5,
+        "F3": 7,
+        "B5": 2,
+        "E5": 5
+      },
+      "goals": {
+        "a": 7,
+        "u": 6,
+        "5": 3,
+        "z": 4,
+        "I": 3
+      },
+      "seed": 306240,
+      "maxRank": 7,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 8,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "par": 18,
+      "twoStarMoves": 22,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "145",
+      "scene": "lovers145",
+      "textKey": "lovers145",
+      "board": [
+        "CSu.Cz.",
+        "aCCzSO.",
+        "OCCzOWu",
+        "uaa_OW_",
+        "OSWuWOW",
+        ".OWSa.."
+      ],
+      "openingValues": {
+        "E3": 2,
+        "E4": 4,
+        "A5": 5,
+        "E2": 3
+      },
+      "goals": {
+        "a": 7,
+        "u": 8,
+        "2": 3,
+        "z": 4
+      },
+      "seed": 968208,
+      "maxRank": 7,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 32,
+      "par": 26,
+      "twoStarMoves": 29,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "146",
+      "scene": "lovers146",
+      "textKey": "lovers146",
+      "board": [
+        ".SuC.CSS",
+        "WWzCCWzS",
+        "WWOazWO_",
+        "WW_CaSWO",
+        "uWWWWOaC",
+        "WOuWWCSu",
+        "CSWW.WO."
+      ],
+      "openingValues": {
+        "D4": 8,
+        "C3": 5,
+        "F2": 8,
+        "B6": 2
+      },
+      "goals": {
+        "a": 8,
+        "u": 7,
+        "8": 3,
+        "z": 5
+      },
+      "seed": 431401,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 11,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 26,
+      "twoStarMoves": 32,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "147",
+      "scene": "lovers147",
+      "textKey": "lovers147",
+      "board": [
+        "WWCWWC",
+        "OWWaWa",
+        "_W.SCu",
+        "Cz.WuW",
+        "OuCCza",
+        "z_.CSO",
+        "WuCWWW",
+        "CWW.aC"
+      ],
+      "openingValues": {
+        "C5": 6,
+        "D3": 8,
+        "E7": 3,
+        "A5": 4,
+        "C8": 6
+      },
+      "goals": {
+        "a": 8,
+        "u": 8,
+        "6": 3,
+        "z": 5
+      },
+      "seed": 442229,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 28,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "148",
+      "scene": "lovers148",
+      "textKey": "lovers148",
+      "board": [
+        "..OSSOS.",
+        ".WuzWtOa",
+        "O_rWOCW_",
+        "SSOOrazu",
+        "OSSCSrSu",
+        "SOzWtWC.",
+        ".aSWau.."
+      ],
+      "openingValues": {
+        "D3": 4,
+        "G3": 8,
+        "B5": 5,
+        "D5": 3,
+        "B4": 4
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "4": 3,
+        "z": 4,
+        "r": 4
+      },
+      "seed": 882462,
+      "maxRank": 8,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 30,
+      "twoStarMoves": 34,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4,
+      "copperEvery": 8,
+      "tinEvery": 10
+    },
+    {
+      "id": "149",
+      "scene": "lovers149",
+      "textKey": "lovers149",
+      "board": [
+        "aW.aOaC",
+        "OO.S_au",
+        "_SEOWWW",
+        "zzCCOWW",
+        "uOWSSWS",
+        "WuWWWWS",
+        "SzW...u"
+      ],
+      "openingValues": {
+        "D3": 7,
+        "B3": 8,
+        "C5": 8
+      },
+      "goals": {
+        "a": 7,
+        "u": 5,
+        "8": 3,
+        "z": 3
+      },
+      "seed": 217257,
+      "maxRank": 8,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 15,
+      "par": 9,
+      "twoStarMoves": 13,
+      "difficulty": "superHard",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "150",
+      "scene": "lovers150",
+      "textKey": "lovers150",
+      "board": [
+        "Su_WW_OC",
+        "SuzOOIOC",
+        ".WOPOWO.",
+        ".SSaCzu.",
+        "aOISWzaz",
+        "SCISCuSC",
+        "COO..OaW"
+      ],
+      "openingValues": {
+        "C3": 5,
+        "E3": 8,
+        "G6": 5,
+        "C4": 3
+      },
+      "goals": {
+        "a": 7,
+        "u": 6,
+        "5": 3,
+        "z": 5,
+        "I": 3
+      },
+      "seed": 382100,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 30,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "151",
+      "scene": "lovers151",
+      "textKey": "lovers151",
+      "board": [
+        "..SOCC..",
+        ".SWSSCS.",
+        "OSuzaWSC",
+        "uaS_LzzO",
+        "OSOuWSSu",
+        ".SWaSSS.",
+        "aSS..zC_"
+      ],
+      "openingValues": {
+        "B2": 5,
+        "F3": 8,
+        "C5": 4,
+        "F6": 3
+      },
+      "goals": {
+        "a": 9,
+        "u": 8,
+        "5": 3,
+        "z": 5
+      },
+      "seed": 404376,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 8,
+      "foolArrival": 0,
+      "lesson": [
+        "B2 E4"
+      ],
+      "moves": 36,
+      "par": 29,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4,
+      "optionalGuide": true,
+      "loversArrival": 24
+    },
+    {
+      "id": "152",
+      "scene": "lovers152",
+      "textKey": "lovers152",
+      "board": [
+        ".OCaOuC",
+        "WuCW.aa",
+        "WzWW.Su",
+        "S_CLSzC",
+        "WC.uOzO",
+        "Wa.WCOO",
+        "OSS_CC."
+      ],
+      "openingValues": {
+        "C3": 3,
+        "F7": 8,
+        "A5": 5,
+        "G4": 6
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "3": 3,
+        "z": 4
+      },
+      "seed": 368759,
+      "maxRank": 8,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 35,
+      "par": 30,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "153",
+      "scene": "lovers153",
+      "textKey": "lovers153",
+      "board": [
+        "CCW..OO_",
+        "OWS..uzu",
+        "CzOC_LCC",
+        "WSCuCCWS",
+        "aSCCSCua",
+        "S.aaOS.W",
+        "CSzWCzWS"
+      ],
+      "openingValues": {
+        "A2": 8,
+        "E4": 7,
+        "C5": 5,
+        "H3": 5
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "z": 5,
+        "5": 3
+      },
+      "seed": 119734,
+      "maxRank": 8,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 35,
+      "par": 29,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "154",
+      "scene": "lovers154",
+      "textKey": "lovers154",
+      "board": [
+        "COO.OC_",
+        "WzCWOuO",
+        "uSvaLSz",
+        ".OW.aW.",
+        "SSLWuCz",
+        "WhauSzC",
+        "_OC.aCS"
+      ],
+      "openingValues": {
+        "C2": 4,
+        "F3": 5,
+        "B5": 8,
+        "E6": 4
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "4": 3,
+        "z": 4
+      },
+      "seed": 563641,
+      "maxRank": 8,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 20,
+      "par": 13,
+      "twoStarMoves": 17,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "155",
+      "scene": "lovers155",
+      "textKey": "lovers155",
+      "board": [
+        "Cu.aCa.",
+        "Ou.CSzS",
+        "SzCCLCC",
+        "CaC=_OC",
+        "Ca!WSz_",
+        "OuWC.OS",
+        ".uCW.SS"
+      ],
+      "openingValues": {
+        "C3": 2,
+        "E5": 2,
+        "C6": 4,
+        "D2": 6
+      },
+      "goals": {
+        "a": 7,
+        "u": 8,
+        "2": 3,
+        "z": 6
+      },
+      "seed": 343421,
+      "maxRank": 8,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 34,
+      "par": 27,
+      "twoStarMoves": 30,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "156",
+      "scene": "lovers156",
+      "textKey": "lovers156",
+      "board": [
+        "OOCCWS..",
+        "SzCS_zC.",
+        "OSWaWSzu",
+        "WSCLSSSC",
+        "CSOuWuWS",
+        ".W_CamaW",
+        "..SaCCuW"
+      ],
+      "openingValues": {
+        "C2": 6,
+        "G4": 8,
+        "E5": 6,
+        "B5": 3
+      },
+      "goals": {
+        "a": 8,
+        "u": 7,
+        "6": 3,
+        "z": 5
+      },
+      "seed": 677362,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "par": 24,
+      "twoStarMoves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "157",
+      "scene": "lovers157",
+      "textKey": "lovers157",
+      "board": [
+        "..SuSS.",
+        ".OOuVuO",
+        "SWz_aWC",
+        "CCLzSCS",
+        "SS.SaWO",
+        "uOz..SO",
+        "_SOaaCS"
+      ],
+      "openingValues": {
+        "B3": 7,
+        "F4": 8,
+        "C7": 7,
+        "F5": 5
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "7": 3,
+        "z": 4
+      },
+      "seed": 617141,
+      "maxRank": 8,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 10,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 28,
+      "twoStarMoves": 32,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "158",
+      "scene": "lovers158",
+      "textKey": "lovers158",
+      "board": [
+        "u..S_OS",
+        "uOOESOW",
+        "OWzCSau",
+        "COLOCS.",
+        ".WWazOu",
+        "zOWWOWW",
+        "aWWW_WS"
+      ],
+      "openingValues": {
+        "C2": 5,
+        "D3": 6,
+        "F4": 8,
+        "A4": 6
+      },
+      "goals": {
+        "a": 7,
+        "u": 7,
+        "z": 5,
+        "6": 3
+      },
+      "seed": 574868,
+      "maxRank": 8,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 35,
+      "par": 30,
+      "twoStarMoves": 33,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "159",
+      "scene": "lovers159",
+      "textKey": "lovers159",
+      "board": [
+        "aC.CS._S",
+        "OWCWRWua",
+        "OzCSIOSu",
+        "CzLOIOzu",
+        "zCCuIW_W",
+        "CSCWaCCW",
+        "C.OSOW.a"
+      ],
+      "openingValues": {
+        "D2": 4,
+        "G3": 8,
+        "C5": 7,
+        "G6": 3
+      },
+      "goals": {
+        "a": 7,
+        "u": 6,
+        "4": 3,
+        "z": 4,
+        "I": 3
+      },
+      "seed": 623995,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 8,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 22,
+      "par": 18,
+      "twoStarMoves": 20,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
+    },
+    {
+      "id": "160",
+      "scene": "lovers160",
+      "textKey": "lovers160",
+      "board": [
+        ".CCW_CC.",
+        "SSCCaCSC",
+        "uOCOWzWW",
+        "Sz_LVCCC",
+        "OaOSWSaS",
+        "OuSwSzuS",
+        ".aW..SW.",
+        "..zuOS.."
+      ],
+      "openingValues": {
+        "B2": 8,
+        "F5": 7,
+        "E3": 8,
+        "C6": 5
+      },
+      "goals": {
+        "a": 9,
+        "u": 9,
+        "8": 3,
+        "z": 6
+      },
+      "seed": 328092,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "sulfurEvery": 5,
+      "silverEvery": 9,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 35,
+      "par": 28,
+      "twoStarMoves": 32,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 4
     }
   ]
 }

@@ -177,6 +177,8 @@ void main() {
         BoardSound.card,
         BoardSound.shape,
         BoardSound.grow,
+        BoardSound.silver,
+        BoardSound.attraction,
         BoardSound.clear,
         BoardSound.fail,
       ]) {
@@ -273,7 +275,7 @@ void main() {
       await until(() => source('the-fools-step')?.handles.isNotEmpty ?? false);
       expect(source('trace-complete')!.handles, isEmpty);
       final checked = {track};
-      for (var phase = 1; phase <= 140; phase++) {
+      for (var phase = 1; phase <= 160; phase++) {
         final name = campaignCue(phase)!;
         if (!checked.add(name)) continue;
         audio.enter(phase);
@@ -284,8 +286,8 @@ void main() {
           hasLength(1),
         );
       }
-      final finalCue = campaignCue(140)!;
-      audio.enter(140);
+      final finalCue = campaignCue(160)!;
+      audio.enter(160);
       await until(() => source(finalCue)?.handles.isNotEmpty ?? false);
       final departing = source(finalCue)!.handles.single;
       audio.leave();

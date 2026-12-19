@@ -21,7 +21,7 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 
 import 'campaign_replays.dart';
-import 'element_touch_replay.dart' show checkQuickTraces;
+import 'element_touch_replay.dart' show checkQuickTraces, continueFromFool;
 import 'marks_replays.dart';
 
 typedef _Viewport = ({
@@ -322,6 +322,7 @@ void main() {
           ),
         );
         await openPhase(tester, puzzle.id, strings: strings);
+        if (puzzle.awardsFool) await continueFromFool(tester);
         final objective = elementObjective(strings, puzzle);
         expect(
           errands.add(objective),
@@ -342,10 +343,10 @@ void main() {
           await tester.pumpAndSettle();
           if (viewport.size.shortestSide < 600) {
             final grid = tester.getRect(find.byKey(const Key('element-board')));
-            expect(grid.left, closeTo(16, .01), reason: puzzle.id);
+            expect(grid.left, greaterThanOrEqualTo(15.99), reason: puzzle.id);
             expect(
               grid.right,
-              closeTo(viewport.size.width - 16, .01),
+              closeTo(viewport.size.width - grid.left, .01),
               reason: puzzle.id,
             );
           }

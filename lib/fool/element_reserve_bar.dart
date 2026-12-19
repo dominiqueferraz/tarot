@@ -85,6 +85,7 @@ DisplayCard _displayCard(ElementTile tile) => switch (tile) {
   ElementTile.fool => DisplayCard.fool,
   ElementTile.magician => DisplayCard.magician,
   ElementTile.popessRow || ElementTile.popessColumn => DisplayCard.popess,
+  ElementTile.lovers => DisplayCard.lovers,
   ElementTile.pope => DisplayCard.pope,
   ElementTile.emperor => DisplayCard.emperor,
   ElementTile.empress => DisplayCard.empress,

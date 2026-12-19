@@ -167,16 +167,37 @@ enum PuzzleScene {
   foundry137,
   foundry138,
   foundry139,
-  foundry140;
+  foundry140,
+  lovers141,
+  lovers142,
+  lovers143,
+  lovers144,
+  lovers145,
+  lovers146,
+  lovers147,
+  lovers148,
+  lovers149,
+  lovers150,
+  lovers151,
+  lovers152,
+  lovers153,
+  lovers154,
+  lovers155,
+  lovers156,
+  lovers157,
+  lovers158,
+  lovers159,
+  lovers160;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
   bool get isBridge => index >= bridge101.index && index <= bridge120.index;
 
+  bool get isLovers => index >= lovers141.index && index <= lovers160.index;
   bool get isFoundry => index >= foundry121.index && index <= foundry140.index;
   bool get hasLandscapePainting =>
-      isFoundry || isArchive || isOrchard || isBridge;
+      isLovers || isFoundry || isArchive || isOrchard || isBridge;
 
   bool get isWinter => index >= winter025.index && index <= winter050.index;
 }
@@ -331,6 +352,26 @@ enum PuzzleTextKey {
   foundry138,
   foundry139,
   foundry140,
+  lovers141,
+  lovers142,
+  lovers143,
+  lovers144,
+  lovers145,
+  lovers146,
+  lovers147,
+  lovers148,
+  lovers149,
+  lovers150,
+  lovers151,
+  lovers152,
+  lovers153,
+  lovers154,
+  lovers155,
+  lovers156,
+  lovers157,
+  lovers158,
+  lovers159,
+  lovers160,
 }
 
 enum TargetKind { marker, lantern, inlet, cord, pan, bell, barrel, skiff }
@@ -791,10 +832,12 @@ class PuzzleDefinition {
     >= 76 && <= 100 => ElementTile.empress,
     >= 101 && <= 120 => ElementTile.emperor,
     >= 121 && <= 140 => ElementTile.pope,
+    >= 141 && <= 160 => ElementTile.lovers,
     _ => null,
   };
 
   bool get awardsPopess => elements != null && id == "066";
+  bool get awardsLovers => elements != null && id == "151";
   bool get awardsPope => elements != null && id == "131";
   bool get awardsEmperor => elements != null && id == "111";
   bool get awardsEmpress => elements != null && id == "091";

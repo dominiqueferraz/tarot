@@ -97,6 +97,18 @@ enum Art {
     anchor: Offset(79, 971),
     soles: [(Offset(.132, .971), .175), (Offset(.72, .971), .086)],
   ),
+  walkingLovers(
+    'lovers-walking',
+    Size(1358, 1159),
+    anchor: Offset(96, 1134),
+    soles: [
+      (Offset(.071, .978), .10),
+      (Offset(.332, .971), .045),
+      (Offset(.472, .978), .095),
+      (Offset(.707, .972), .045),
+      (Offset(.879, .978), .078),
+    ],
+  ),
   wand('wand', Size(42.25, 48)),
   cup('cup', Size(38.88, 46.8)),
   sword('sword', Size(47.13, 48)),

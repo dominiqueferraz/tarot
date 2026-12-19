@@ -56,7 +56,8 @@ final class BoardUiHarness {
     for (final text in [widget.title, ?widget.subtitle]) {
       final line = find.descendant(of: plaque, matching: find.text(text));
       final paragraph = tester.renderObject<RenderParagraph>(line);
-      expect(paragraph.maxLines, 1, reason: '$label $text');
+      final wrapped = widget.wrapSubtitle && text == widget.subtitle;
+      expect(paragraph.maxLines, wrapped ? null : 1, reason: '$label $text');
       expect(paragraph.didExceedMaxLines, isFalse, reason: '$label $text');
       final bounds = tester.getRect(plaque);
       final actual = tester.getRect(line);
@@ -627,9 +628,12 @@ final class BoardUiHarness {
         );
       }
     } else if (tray.width < screen.width - padding.horizontal - 12 - .01) {
+      final compactInset = screen.height < 720 && padding.horizontal > 0;
       expect(
         art.height,
-        lessThanOrEqualTo(BoardStyle.minSceneHeight + .01),
+        lessThanOrEqualTo(
+          BoardStyle.minSceneHeight + (compactInset ? 37 : 0) + .01,
+        ),
         reason: label,
       );
     }

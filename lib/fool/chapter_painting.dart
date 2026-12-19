@@ -69,6 +69,16 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFFF8EAED),
     Color(0xFFF7ECEF),
     Color(0xFFE6D3D7),
+  ),
+  lovers(
+    141,
+    160,
+    Color(0xFFEFD9DF),
+    Color(0xFF50142B),
+    Color(0xFF872441),
+    Color(0xFFFAEEF2),
+    Color(0xFFFFF8F9),
+    Color(0xFFEED6DE),
   );
 
   const ChapterPainting(
@@ -86,6 +96,7 @@ enum ChapterPainting implements ChapterPalette {
   @override
   final Color tint, ink, accent, mist;
   final Color sky, ground;
+
   String get pathAsset => 'assets/art/path/$name.webp';
   static const aspectRatio = 2.0;
 

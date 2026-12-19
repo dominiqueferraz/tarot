@@ -204,7 +204,9 @@ class _GameplayPaintingState extends State<GameplayPainting> {
   @override
   Widget build(BuildContext context) {
     MediaQuery.paddingOf(context);
-    final composition = GameplayComposition.forScene(widget.scene);
+    final composition = widget.chapter == null
+        ? GameplayComposition.forScene(widget.scene)
+        : null;
     final image = _picture?.image;
     final chapter = widget.chapter;
     final evening =
@@ -250,7 +252,9 @@ class _GameplayPaintingState extends State<GameplayPainting> {
                   ),
                 ),
               ),
-            if (chapter == null && image != null && widget.animation != null)
+            if (composition != null &&
+                image != null &&
+                widget.animation != null)
               IgnorePointer(
                 child: RepaintBoundary(
                   child: CustomPaint(
@@ -454,7 +458,7 @@ class _SceneryPainter extends CustomPainter {
   final ChapterPanorama? panorama;
 
   final ui.Image image;
-  final GameplayComposition composition;
+  final GameplayComposition? composition;
   final Artwork artwork;
   final _GameplayStage? Function(Size) stage;
 
@@ -481,6 +485,7 @@ class _SceneryPainter extends CustomPainter {
       }
       return;
     }
+    final composition = this.composition!;
     final source = Rect.fromLTWH(
       0,
       0,

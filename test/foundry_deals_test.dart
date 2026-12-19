@@ -42,7 +42,7 @@ void main() {
 
   test('the foundry keeps its debuts separate and each shoreline distinct', () {
     final shores = <String>{};
-    expect(puzzles.length, 140);
+    expect(puzzles.length, greaterThanOrEqualTo(140));
     for (final p in puzzles) {
       final i = int.parse(p.id), l = p.elements!;
       if (i < 121) expect(l.hasTin, isFalse);
@@ -51,7 +51,7 @@ void main() {
         expect(l.popeArrival, 0);
         expect(l.opening, isNot(contains(ElementTile.pope)));
       }
-      if (i < 121) continue;
+      if (i < 121 || i > 140) continue;
       expect(
         shores.add('${p.size.rows}x${p.size.columns}:${p.masked}'),
         isTrue,

@@ -77,6 +77,7 @@ class _HelpMove {
               5 => HelpMechanic.elementFive,
               6 => HelpMechanic.elementSix,
               7 => HelpMechanic.elementSeven,
+              8 => HelpMechanic.elementEight,
               _ => HelpMechanic.elementFour,
             },
           if (action.cascades) HelpMechanic.elementCascade,
@@ -110,6 +111,9 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
+          if (action.cells.any((i) => deal.board[i] == ElementTile.silver))
+            HelpMechanic.elementSilver,
           if (action.kind == ElementMove.order) HelpMechanic.elementEmperor,
           if (action.cells.any((i) => deal.board[i] == ElementTile.tin))
             HelpMechanic.elementTin,
@@ -177,12 +181,16 @@ class _HelpMove {
         }
       }
     }
-    final seven = debuts[HelpMechanic.elementSeven];
-    if (seven != null) {
-      final deal = ElementDeal(seven);
-      final cell = deal.board.indexWhere((tile) => tile.rank == 7);
+    for (final (topic, rank) in [
+      (HelpMechanic.elementSeven, 7),
+      (HelpMechanic.elementEight, 8),
+    ]) {
+      final puzzle = debuts[topic];
+      if (puzzle == null) continue;
+      final deal = ElementDeal(puzzle);
+      final cell = deal.board.indexWhere((tile) => tile.rank == rank);
       if (cell >= 0) {
-        examples[HelpMechanic.elementSeven] = [
+        examples[topic] = [
           _HelpMove(deal, deal.inspect([cell])!),
         ];
       }
@@ -255,6 +263,10 @@ class _ElementDemo extends StatelessWidget {
     final path = action.path;
     ElementTile tileAt(int cell, int drawn) {
       if (landed) return board[cell];
+      if (action.kind == ElementMove.attract && index == 0 && phase > 0) {
+        if (cell == action.attractionHeart) return board[action.attractedCard];
+        if (cell == action.attractedCard) return ElementTile.water;
+      }
       if (wave?.absorbed[cell] case final tile? when phase >= .5) return tile;
       if (action.kind == ElementMove.grow &&
           time >= .12 &&

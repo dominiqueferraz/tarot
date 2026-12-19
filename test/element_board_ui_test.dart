@@ -15,6 +15,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/display_card.dart';
 
+import 'app_test.dart' show openPhase;
 import 'element_touch_replay.dart';
 
 void main() {
@@ -27,6 +28,66 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
+  for (final cardFirst in [true, false]) {
+    testWidgets(
+      'Attraction can be cancelled or aimed again with cardFirst=$cardFirst',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(390, 844);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: art,
+            initialLanguage: 'en',
+            initialCardEdition: CardEdition.engraved,
+            unlockedPuzzle: '151',
+          ),
+        );
+        await openPhase(tester, '151');
+        final grid = tester.getRect(find.byKey(const Key('element-board')));
+        final pitch = grid.width / 8;
+        final heart = grid.topLeft + Offset(4.5, 3.5) * pitch;
+        final five = grid.topLeft + Offset(1.5, 1.5) * pitch;
+        int remaining() => int.parse(
+          tester.widget<Text>(find.byKey(const Key('board-moves'))).data!,
+        );
+        final before = remaining();
+        await tester.tapAt(heart);
+        await tester.pumpAndSettle();
+        final start = cardFirst ? five : heart;
+        final end = cardFirst ? heart : five;
+        for (final cancel in [true, false]) {
+          final drag = await tester.startGesture(start);
+          await drag.moveTo(end);
+          await tester.pump();
+          expect(tester.takeException(), isNull);
+          if (cancel) {
+            await drag.cancel();
+          } else {
+            await drag.moveTo(start);
+            await drag.up();
+          }
+          await tester.pumpAndSettle();
+          expect(remaining(), before);
+        }
+        final drag = await tester.startGesture(start);
+        await drag.moveTo(grid.topLeft + Offset(5.5, 5.5) * pitch);
+        await tester.pump();
+        await drag.moveTo(end);
+        await tester.pump();
+        await drag.up();
+        await tester.pump();
+        final moving = find.byKey(const Key('attracted-card'));
+        expect(tester.getCenter(moving), five);
+        await tester.pump(const Duration(milliseconds: 120));
+        expect((tester.getCenter(moving) - heart).distance, lessThan(.01));
+        expect(find.byKey(const Key('reflection-D3')), findsOneWidget);
+        await tester.pumpAndSettle();
+        expect(remaining(), before - 1);
+      },
+    );
+  }
   for (final (priorAwards, reducedMotion) in [
     (0, false),
     (1, true),
@@ -173,6 +234,9 @@ void main() {
       121: [HelpMechanic.elementTin],
       126: [HelpMechanic.elementSeven],
       131: [HelpMechanic.elementPope],
+      141: [HelpMechanic.elementSilver],
+      146: [HelpMechanic.elementEight],
+      151: [HelpMechanic.elementLovers],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -219,7 +283,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '140',
+        unlockedPuzzle: '160',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -265,6 +329,9 @@ void main() {
       s.foundryTin,
       s.foundrySeven,
       s.foundryRite,
+      s.loversSilver,
+      s.loversEight,
+      s.loversAttraction,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

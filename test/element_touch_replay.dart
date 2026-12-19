@@ -728,6 +728,7 @@ Future<void> continueFromFool(WidgetTester tester) async {
 Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
+  bool fastMode = GameMotion.defaultFast,
   String? endAt,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -749,6 +750,7 @@ Future<void> replayElementChapter(
         artwork: artwork,
         initialCardEdition: CardEdition.engraved,
         unlockedPuzzle: startAt,
+        initialFastMode: fastMode,
         reserve: ArcanaReserve(random: Random(93)),
         initialLanguage: 'en',
       ),
@@ -1454,7 +1456,7 @@ Future<void> replayElementChapter(
       );
     }
     final deal = await replay(switch (puzzle.id) {
-      '012' || '018' => 'alternate',
+      '012' || '018' || '143' => 'alternate',
       '016' => 'fourRemaining',
       '109' => 'goalOrder',
       '021' || '024' => 'withFool',
@@ -1465,10 +1467,15 @@ Future<void> replayElementChapter(
     });
     expect(deal.won, isTrue);
     await tester.pumpAndSettle();
-    if (puzzle.awardsEmpress || puzzle.awardsEmperor || puzzle.awardsPope) {
+    if (puzzle.awardsEmpress ||
+        puzzle.awardsEmperor ||
+        puzzle.awardsPope ||
+        puzzle.awardsLovers) {
       final award = find.byKey(
         Key(
-          puzzle.awardsPope
+          puzzle.awardsLovers
+              ? 'lovers-acquisition'
+              : puzzle.awardsPope
               ? 'pope-acquisition'
               : puzzle.awardsEmperor
               ? 'emperor-acquisition'

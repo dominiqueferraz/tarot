@@ -33,7 +33,7 @@ A counter marked Three asks the player to fire Threes of any suit. A tap, an enc
 
 **Blanks in shapes.** A square, rectangle or diamond can fill each ordinary blank on its perimeter or inside it. Suited corners give every such blank a Two of that suit. With element corners, choose the suit separately for each blank before anything clears. Start directly above the blank and search clockwise around its eight neighbours. If none is a suit pip, repeat on successively larger square rings, starting directly above each time. The first pip anywhere on the board, even outside the shape, gives the Two its suit. Skip gaps and all other pieces. If no pip exists, the blank stays blank. Cracked and press blanks still require a trace. The new Twos form before the first fall and refill. They earn goal credit only when fired, which can happen if a later blast reaches them in the same move.
 
-**Element hits.** Every square, rectangle and diamond hits each element on its outline or inside it once, regardless of the corners. A matching diamond sweep includes the tips and enclosed pieces in that same hit. Remove one layer of Salt, bend or break Iron, and collect Sulfur, Mercury, Copper or Tin in one hit. Only the final hit counts toward collection. Each subsequent card blast can hit the same piece again. Each pip cleared counts once even where effects overlap.
+**Element hits.** Every square, rectangle and diamond hits each element on its outline or inside it once, regardless of the corners. A matching diamond sweep includes the tips and enclosed pieces in that same hit. Remove one layer of Salt, bend or break Iron, and collect Sulfur, Mercury, Copper, Tin or Silver in one hit. Only the final hit counts toward collection. Each subsequent card blast can hit the same piece again. Each pip cleared counts once even where effects overlap.
 
 **Pointer tracking.** Follow the cells the stroke crosses in order, including between touch or mouse updates and at release. Crossing a cell near its edge can extend the stroke. A corner skim alone does not choose its direction. A canceled pointer, loss of app focus or a change to the board’s screen geometry discards the held stroke without spending a turn.
 
@@ -59,7 +59,7 @@ Boards with staged refills give the player a small stock of elements to work wit
 
 On Normal suit-quota boards, the final free-play refill also checks each unfinished suit that had fewer than two Aces before the move. If the suit is still short, it tries to form an adjacent pair using at least one incoming Ace. If a pair cannot fit and the suit is absent, it tries to deal one Ace. These adjustments apply when another counter advances too. They only change incoming Aces and leave at least two Aces of any other unfinished suit they draw from.
 
-The archive introduces the Five’s ring and the orchard introduces the Six’s longer diagonals. The foundry adds Seven. Ten’s footprint remains open.
+The archive introduces the Five’s ring and the orchard introduces the Six’s longer diagonals. The foundry adds Seven and the river adds Eight. Ten’s footprint remains open.
 
 Eight reaches the first three cells in each of the four orthogonal directions. Nine reaches the first three cells along each of the four diagonals.
 
@@ -109,7 +109,7 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Six.** Trace six matching pips into a blank to make a Six. It reaches one and two cells along all four diagonals. Hit numbered cards join the existing chain and fire from their landing cells.
 
-**Grow.** Hold the Empress to preview the eligible pips and numbered cards immediately above, below, left and right of her. Release to spend her and raise each eligible neighbour one rank, up to Six in the orchard and Seven once that rank unlocks. Promoted pips become suited Twos. Promoted cards retain their suits and fire later by the usual rules. A filled press can grow in place. A tap without an eligible neighbour spends nothing.
+**Grow.** Hold the Empress to preview the eligible pips and numbered cards immediately above, below, left and right of her. Release to spend her and raise each eligible neighbour one rank, up to Six in the orchard, Seven in the foundry and Eight once unlocked. Promoted pips become suited Twos. Promoted cards retain their suits and fire later by the usual rules. A filled press can grow in place. A tap without an eligible neighbour spends nothing.
 
 **Press blank.** A pair of clamps marks a fixed blank. It accepts the same matching fills as an ordinary blank. The resulting card stays clamped at the same coordinate through falls and can wait, be tapped or be armed by another hit. It fires once from the press, freeing that cell. A cracked blank still fires immediately.
 
@@ -126,6 +126,18 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 **Seven.** The Seven combines Three and Four in one blast. Hit the four adjacent diagonals and the first two cells in each orthogonal direction, up to twelve neighbours. All four suits can arrive in supply or form from seven matching pips entering an ordinary, cracked or press blank. Grow can raise a Six. A suited Seven hitting an ordinary blank leaves a suited Six.
 
 **Rite.** A numbered blast hitting the Pope repeats automatically once after refill, before the next armed card. Apply Tin to the new hits independently. The repeat is a wave in the same stroke and earns no second rank credit. [Trigger and turn order](trumps.md#the-pope-in-the-element-campaign)
+
+## Playable river crossing
+
+**Silver.** A falling silver disc cannot join a trace or serve as a corner. Hit it with a shape, spark, numbered blast or book sweep. Collect it and hit the cell in the same row equally far from the opposite edge. Use the full grid width including gaps. Take every reflection from the board before anything falls. A centre disc simply collects itself. Water, blanks, trumps and the firing card receive no reflected hit.
+
+A reflection clears a pip or wildcard, breaks ice, damages a barrier or element, or arms a numbered card for the usual chain. A reflected wall hit carries the wave’s damage. Reflected Tin resonates normally. Silver collected by reflection alone gives no further reflection. Merge overlapping targets before applying the wave. A later blast or Rite evaluates the newly settled board afresh.
+
+**Eight.** Fill a blank with eight pips, grow a Seven or use a dealt Eight under the existing rank supply rules. A suited Eight leaves a Seven of its suit in each ordinary blank it hits. Its reach is listed with the other numbered footprints above.
+
+**Attraction.** Drag any numbered card, including a filled press, to the Lovers’ heart or drag from the heart to the card. Intervening pieces and water do not block selection. Highlight its first impact from the heart. Release at the opposite endpoint to spend the trump and one move. A drag back to its start, a missed target or cancellation spends nothing. Tapping the heart does nothing. Tapping a numbered card still fires it in place. Accessible activation selects the heart and then the card.
+
+Vacate the source, move the card to the heart and fire it there before gravity. Keep its suit, rank and normal firing credit. Remove both pieces in that first wave. No other stroke spends the Lovers. Resolve absorption, reflections, Tin, Rite, armed cards and falls as usual. Age survivors once. [Award and supply](trumps.md#the-lovers-in-the-element-campaign)
 
 ## The core in one page
 
@@ -335,7 +347,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The element catalog contains the Fool, Magician, Popess, Empress, Emperor and Pope chapters in the [playable catalog](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
+The element catalog contains the Fool, Magician, Popess, Empress, Emperor, Pope and Lovers chapters in the [playable catalog](../assets/puzzles/elements.json). The archived marker catalog has levels 001–025 under the previous rules, recorded in full in this file at commit b77073e. The engine plays the new rules when a catalog sets `rankLimit`. The [playtest catalog](../assets/puzzles/marks.json) implements levels 001–024, through the end of the Fool’s prologue. Aiming, shapes and leaping open at 001, water at 002, switching suit requests at 006, diamonds at 011, the Fool and canes at 016, and moving targets at 021. The Magician is scheduled for 025. Recheck every shipped level before promoting the rules. [Run the playtest](../README.md#run-and-check)
 
 | Rule | Playtest build | Shipped campaign |
 |---|---|---|

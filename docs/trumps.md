@@ -36,11 +36,15 @@ The first clear at 111 awards the Emperor. Selected subsequent deals supply him 
 
 Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 131 awards the Pope. Later supplies and the Arcana reserve can return the trump. [Foundry schedule](campaign.md#playable-pope-schedule)
 
+## The Lovers in the element campaign
+
+**Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 151 adds the pair to the album as a single trump. Later deals can supply the heart and the reserve can award it for use on replays. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
+
 ## Designing a power
 
 A power must pass all six tests.
 
-1. **It needs no aim and no choice.** It reads the trump's cell, the stroke's mark and the board.
+1. **It needs no separate choice.** Read the trump’s cell, the stroke’s mark and the board. Only Attraction uses the two ends of the drag.
 2. **It can be predicted.** While a stroke includes a trump, mark the cells and targets its power will touch.
 3. **It bends one core rule or moves one kind of thing.** Say it in one short sentence.
 4. **Place and time matter.** Firing it here or there, now or later, gives different results.
@@ -53,7 +57,7 @@ The following table records the ranked campaign and later designs. The playable 
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 
-The Fool’s canes and the Magician’s use of the mark are adopted. The Lover’s power is open. The other powers are **Proposed** and need approval before their debuts.
+The Fool’s canes and the Magician’s use of the mark are adopted. The ranked Lover’s delivery power is open. The other powers are **Proposed** and need approval before their debuts.
 
 | Trump | Earned | Power | The decision |
 |---|---:|---|---|

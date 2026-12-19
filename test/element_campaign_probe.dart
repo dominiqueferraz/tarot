@@ -64,6 +64,7 @@ ElementRun probeElementLevel(
                     m.kind == ElementMove.sweep ||
                     m.kind == ElementMove.grow ||
                     m.kind == ElementMove.order ||
+                    m.kind == ElementMove.attract ||
                     m.kind == ElementMove.crackFire,
               )
               .toList()

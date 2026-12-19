@@ -216,6 +216,10 @@ class _CampaignPageState extends State<CampaignPage> {
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsEmpress);
 
+  bool get _ownsLovers => widget.catalog.puzzles
+      .take(_unlockedIndex)
+      .any((puzzle) => puzzle.awardsLovers);
+
   bool get _ownsPope => widget.catalog.puzzles
       .take(_unlockedIndex)
       .any((puzzle) => puzzle.awardsPope);
@@ -238,6 +242,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
       hasPope: _ownsPope,
+      hasLovers: _ownsLovers,
       foolAcquired: widget.catalog.puzzles
           .take(_unlockedIndex)
           .any((puzzle) => puzzle.awardsFool),
@@ -391,7 +396,9 @@ class _CampaignPageState extends State<CampaignPage> {
         firstClear && puzzle.elements == null && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsPope
+        firstClear && puzzle.awardsLovers
+        ? showLoversAward
+        : firstClear && puzzle.awardsPope
         ? showPopeAward
         : firstClear && puzzle.awardsEmperor
         ? (context) => showEmperorAward(context)
@@ -442,6 +449,7 @@ class _CampaignPageState extends State<CampaignPage> {
                   if (_ownsEmpress) ElementTile.empress,
                   if (_ownsEmperor) ElementTile.emperor,
                   if (_ownsPope) ElementTile.pope,
+                  if (_ownsLovers) ElementTile.lovers,
                 ],
                 onClear: cleared,
                 onSound: widget.audio?.playEffect,
@@ -582,9 +590,16 @@ class _CampaignPageState extends State<CampaignPage> {
                                     DeckTradition.of(context).pope(strings),
                                     strings.foundryChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isLovers))
+                                  (
+                                    strings.riderLoversCard,
+                                    strings.loversChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final title = scene.isFoundry
+                              final title = scene.isLovers
+                                  ? strings.riderLoversCard
+                                  : scene.isFoundry
                                   ? DeckTradition.of(context).pope(strings)
                                   : scene.isBridge
                                   ? strings.emperorCard
@@ -700,7 +715,12 @@ class _CampaignPageState extends State<CampaignPage> {
 
   Widget _chapterEntrance(_IllustratedRoute route, int index, Art art) {
     final bend = route.bendAfter(index - 1);
-    final height = math.min(route.phaseSpacing * .85, route.width * .41);
+    final height = math.min(
+      route.phaseSpacing * .85,
+      art == Art.walkingLovers
+          ? route.width * .27 / art.rasterSize.aspectRatio
+          : route.width * .41,
+    );
     return ListenableBuilder(
       listenable: _scroll,
       child: IgnorePointer(
@@ -929,6 +949,7 @@ class _IllustratedRoute {
     PuzzleScene.orchard076: Art.walkingEmpress,
     PuzzleScene.bridge101: Art.walkingEmperor,
     PuzzleScene.foundry121: Art.walkingPope,
+    PuzzleScene.lovers141: Art.walkingLovers,
   };
 
   _IllustratedRoute(this.viewport, List<PuzzleDefinition> puzzles)

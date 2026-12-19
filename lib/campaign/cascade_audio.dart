@@ -57,6 +57,13 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
     >= 126 && <= 130 => ('seven-measures', CascadeKey.dm),
     >= 131 && <= 135 => ('the-rite', CascadeKey.dm),
     >= 136 && <= 140 => ('the-first-peal', CascadeKey.f),
+    >= 141 && <= 145 => ('silver-on-the-water', CascadeKey.f),
+    >= 146 && <= 150 => ('two-shores', CascadeKey.dm),
+    >= 151 && <= 155 => ('the-invitation', CascadeKey.am),
+    >= 156 && <= 160 => (
+      'where-the-rivers-meet',
+      second < 12 ? CascadeKey.dm : CascadeKey.f,
+    ),
     _ => null,
   };
 }
@@ -141,7 +148,9 @@ enum BoardSound {
   charge('charge'),
   undo('undo'),
   miss('miss'),
-  ready('ready');
+  ready('ready'),
+  silver('silver'),
+  attraction('attraction');
 
   const BoardSound(this.asset);
   final String asset;

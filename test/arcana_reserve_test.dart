@@ -154,12 +154,14 @@ void main() {
       ElementTile.empress,
       ElementTile.emperor,
       ElementTile.pope,
+      ElementTile.lovers,
     ];
     for (final (index, chapter) in [
       (3, ElementTile.popessRow),
       (4, ElementTile.empress),
       (5, ElementTile.emperor),
       (6, ElementTile.pope),
+      (7, ElementTile.lovers),
     ]) {
       final reserve = ArcanaReserve(
         saved: saved,
@@ -177,7 +179,7 @@ void main() {
       expect(ArcanaReserve(saved: saved).count(chapter), 1);
       saved[0] = '80';
     }
-    expect(saved, ['80', '2', '3', '1', '1', '1', '1', 'wheel=2']);
+    expect(saved, ['80', '2', '3', '1', '1', '1', '1', '1', 'wheel=2']);
   });
 
   test(
@@ -263,6 +265,7 @@ void main() {
         ElementTile.empress,
         ElementTile.emperor,
         ElementTile.pope,
+        ElementTile.lovers,
       ]) {
         var won = false;
         const attemptsPerPass = 160;
@@ -294,9 +297,11 @@ void main() {
           }
 
           final reserve = ArcanaReserve(
-            saved: ['0', '1', '1', '1', '1', '1', '1'],
+            saved: ['0', for (final _ in ArcanaReserve.cards) '1'],
           );
-          if ((card == ElementTile.emperor || card == ElementTile.pope) &&
+          if ((card == ElementTile.emperor ||
+                  card == ElementTile.pope ||
+                  card == ElementTile.lovers) &&
               deal.level.maxRank == 0) {
             final grow = pickPip();
             if (grow == null) continue;
@@ -306,7 +311,16 @@ void main() {
           final cell = pickPip();
           if (cell == null) continue;
           expect(reserve.place(deal, cell, card), isTrue, reason: puzzle.id);
-          if (card == ElementTile.pope) {
+          if (card == ElementTile.lovers) {
+            final targets = [
+              for (final (i, t) in deal.board.indexed)
+                if (t.numbered) i,
+            ];
+            if (targets.isEmpty ||
+                !deal.play([cell, targets[seed % targets.length]])) {
+              continue;
+            }
+          } else if (card == ElementTile.pope) {
             final trigger = deal
                 .options()
                 .where((a) => a.resolutions.any((w) => w.echoOrigin != null))
