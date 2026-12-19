@@ -28,7 +28,9 @@ Future<void> showFoolJourney(
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
   final journeyArt = CardEditionScope.of(context).journeyArt;
+  final introduction = acquiring && foolAcquired && newBeginnings;
   return showDialog<void>(
+    barrierDismissible: !introduction,
     context: context,
     builder: (context) => PaperDialog(
       key: Key(
@@ -36,6 +38,14 @@ Future<void> showFoolJourney(
             ? (foolAcquired ? 'fool-power-acquisition' : 'link-acquisition')
             : 'fool-journey',
       ),
+      showCloseButton: !introduction,
+      actions: [
+        if (introduction)
+          DialogAction(
+            label: strings.continueFromTheme,
+            onPressed: () => Navigator.of(context).pop(),
+          ),
+      ],
       title: hasMagician
           ? strings.trumpAlbum
           : linkAcquired

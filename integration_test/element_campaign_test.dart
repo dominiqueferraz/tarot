@@ -166,6 +166,7 @@ void main() {
       await tester.ensureVisible(play);
       await tester.tap(play);
       await tester.pumpAndSettle();
+      if (puzzle.awardsFool) await continueFromFool(tester);
       BoardUiHarness.verifyElements(tester, deal, label: 'Guided level $id');
       final board = tester.getRect(find.byKey(const Key('element-board')));
       final pitch = board.width / deal.size.columns;

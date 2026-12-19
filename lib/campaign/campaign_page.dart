@@ -147,6 +147,20 @@ class _CampaignPageState extends State<CampaignPage> {
     if (play == true &&
         _canPlay(phase, _unlockedIndex) &&
         widget.lives.remaining > 0) {
+      if (puzzle.elements != null &&
+          puzzle.awardsFool &&
+          phase == _unlockedIndex &&
+          !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
+        await showFoolJourney(
+          context,
+          widget.artwork,
+          _earnedFragments(),
+          foolAcquired: true,
+          acquiring: true,
+          newBeginnings: true,
+        );
+        if (!mounted) return;
+      }
       await _play(phase, ActiveDeal(puzzle, widget.saveDeal)..checkpoint());
     }
   }
@@ -373,7 +387,8 @@ class _CampaignPageState extends State<CampaignPage> {
     final firstClear = phase == _unlockedIndex;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
-    final earnsFool = firstClear && puzzle.awardsFool;
+    final earnsFool =
+        firstClear && puzzle.elements == null && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
         firstClear && puzzle.awardsPope

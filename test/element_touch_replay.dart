@@ -699,6 +699,19 @@ Future<void> checkFourRefill(
   await captureFrame?.call('030-four-settled');
 }
 
+Future<void> continueFromFool(WidgetTester tester) async {
+  final award = find.byKey(const Key('fool-power-acquisition'));
+  expect(award, findsOneWidget);
+  final s = AppLocalizations.of(tester.element(award))!;
+  expect(find.byKey(const Key('acquired-fool-card')), findsOneWidget);
+  expect(find.text(s.elementRenew), findsOneWidget);
+  expect(find.byType(ElementPage, skipOffstage: false), findsNothing);
+  await tester.tap(find.widgetWithText(DialogAction, s.continueFromTheme));
+  await tester.pumpAndSettle();
+  expect(award, findsNothing);
+  expect(find.byKey(const Key('element-board')), findsOneWidget);
+}
+
 Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
@@ -758,6 +771,7 @@ Future<void> replayElementChapter(
     await tester.ensureVisible(play);
     await tester.tap(play);
     await tester.pumpAndSettle();
+    if (puzzle.awardsFool) await continueFromFool(tester);
     if (puzzle.id == '011') {
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
@@ -1472,15 +1486,7 @@ Future<void> replayElementChapter(
       );
       await tester.pumpAndSettle();
     }
-    if (puzzle.awardsFool) {
-      final award = find.byKey(const Key('fool-power-acquisition'));
-      expect(award, findsOneWidget);
-      expect(find.text(s.elementRenew), findsOneWidget);
-      await tester.tap(
-        find.descendant(of: award, matching: find.byTooltip(s.close)),
-      );
-      await tester.pumpAndSettle();
-    }
+    expect(find.byKey(const Key('fool-power-acquisition')), findsNothing);
     expect(
       find.descendant(
         of: find.byType(PaperDialog),
