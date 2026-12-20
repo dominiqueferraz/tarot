@@ -10,9 +10,21 @@ import 'puzzle_deal.dart';
 
 class ActiveDeal {
   ActiveDeal(this.puzzle, this.save)
-    : elements = puzzle.elements == null ? null : ElementDeal(puzzle),
+    : _version = puzzle.elements == null ? 1 : 3,
+      elements = puzzle.elements == null ? null : ElementDeal(puzzle),
       ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null;
 
+  ActiveDeal._restore(
+    this.puzzle,
+    this.save,
+    this._version,
+    PuzzleDefinition board,
+  ) : elements = board.elements == null
+          ? null
+          : ElementDeal(board, legacyRefills: _version == 1),
+      ranked = board.elements == null ? PuzzleDeal(board) : null;
+
+  int _version;
   final PuzzleDefinition puzzle;
   final Future<void> Function(String?)? save;
   ElementDeal? elements;
@@ -27,10 +39,17 @@ class ActiveDeal {
     Future<void> Function(String?)? save,
   ) {
     try {
-      if (jsonDecode(source) case [1, String id, List actions]) {
+      if (jsonDecode(source) case [int version, String id, List actions]
+          when version >= 1 && version <= 3) {
         final phase = catalog.puzzles.indexWhere((p) => p.id == id);
         if (phase < 0 || phase > unlocked) return null;
-        final active = ActiveDeal(catalog.puzzles[phase], save);
+        final puzzle = catalog.puzzles[phase];
+        final active = ActiveDeal._restore(
+          puzzle,
+          save,
+          version,
+          catalog.savedDealPuzzle(puzzle, version),
+        );
         for (final action in actions) {
           if (!active._replay(action)) return null;
           active._actions.add(action);
@@ -83,13 +102,16 @@ class ActiveDeal {
   }
 
   void restart() {
-    if (elements != null) elements = ElementDeal(puzzle);
+    if (elements != null) {
+      elements = ElementDeal(puzzle);
+      _version = 3;
+    }
     if (ranked != null) ranked = PuzzleDeal(puzzle);
     _actions.clear();
     checkpoint();
   }
 
-  void checkpoint() => _write(jsonEncode([1, puzzle.id, _actions]));
+  void checkpoint() => _write(jsonEncode([_version, puzzle.id, _actions]));
   void clear() => _write(null);
 
   void _write(String? value) {

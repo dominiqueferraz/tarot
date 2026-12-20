@@ -137,7 +137,7 @@ typedef _Opportunities = ({
 typedef _RefillRun = ({ElementTile? tile, int count});
 
 class ElementDeal {
-  ElementDeal(this.puzzle, {int? refillBudget})
+  ElementDeal(this.puzzle, {int? refillBudget, this.legacyRefills = false})
     : _refillBudget = refillBudget ?? puzzle.limit,
       level = puzzle.elements!,
       board = [...puzzle.elements!.opening],
@@ -147,6 +147,7 @@ class ElementDeal {
       _seed = puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
+  final bool legacyRefills;
   final int _refillBudget;
   final ElementLevel level;
   final List<ElementTile> board;
@@ -1653,7 +1654,7 @@ class ElementDeal {
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
       if (freePlay && stroke.kind != ElementMove.renew) {
-        supportNextMove(incoming);
+        if (!_easeOffRefillHelp) supportNextMove(incoming);
         supportCardTrace(incoming);
       }
     }
@@ -1907,17 +1908,29 @@ class ElementDeal {
 
   bool get _behindPace {
     if (_scorelessMoves >= refillPace.scoreless) return true;
-    final goals = level.goals.entries.where((goal) => goal.value > 0).toList();
-    if (goals.isEmpty) return false;
-    final done =
-        goals.fold(
-          0.0,
-          (sum, goal) =>
-              sum + math.min(1.0, (progress[goal.key] ?? 0) / goal.value),
-        ) /
-        goals.length;
-    return done + refillPace.margin < moves / _refillBudget;
+    return _goalCompletion + refillPace.margin < moves / _refillBudget;
   }
+
+  double get _goalCompletion =>
+      level.goals.entries.fold(
+        0.0,
+        (sum, goal) =>
+            sum + math.min(1.0, (progress[goal.key] ?? 0) / goal.value),
+      ) /
+      level.goals.length;
+
+  bool get _easeOffRefillHelp =>
+      !legacyRefills &&
+      !level.diamondPractice &&
+      !level.stagedRefills &&
+      freeMoves >= 4 &&
+      freeMoves % 4 == 0 &&
+      _scorelessMoves == 0 &&
+      _goalCompletion - moves / _refillBudget > .25 &&
+      level.goals.entries.every(
+        (goal) =>
+            (progress[goal.key] ?? 0) / goal.value >= moves / _refillBudget,
+      );
 
   double refillNeed(ElementTile tile, int cell) {
     if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;

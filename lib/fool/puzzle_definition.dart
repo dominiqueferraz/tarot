@@ -1292,7 +1292,7 @@ List<String> _boardRows(List<Object?> rows) {
 }
 
 class PuzzleCatalog {
-  const PuzzleCatalog._(this.puzzles);
+  const PuzzleCatalog._(this.puzzles, this._savedDeals);
 
   static const assetPath = String.fromEnvironment(
     'PUZZLE_CATALOG',
@@ -1300,6 +1300,10 @@ class PuzzleCatalog {
   );
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;
+  final Map<(int, String), PuzzleDefinition> _savedDeals;
+
+  PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) =>
+      _savedDeals[(version, current.id)] ?? current;
 
   factory PuzzleCatalog.parse(String source) {
     final data = _object(jsonDecode(source), 'catalog');
@@ -1319,6 +1323,10 @@ class PuzzleCatalog {
       );
     }
     final puzzles = <PuzzleDefinition>[];
+    final savedDeals = <(int, String), PuzzleDefinition>{};
+    final savedDealOverrides = data['savedDealOverrides'] == null
+        ? const <String, Object?>{}
+        : _object(data['savedDealOverrides'], 'saved deal overrides');
     final ids = <String>{};
     final diamondFrom = data['diamondFrom'] == null
         ? null
@@ -1352,6 +1360,22 @@ class PuzzleCatalog {
           );
         }
         puzzles.add(puzzle);
+        for (final (version, overrides) in savedDealOverrides.entries.map(
+          (entry) => (
+            int.parse(entry.key),
+            _object(entry.value, 'saved deal version'),
+          ),
+        )) {
+          if (overrides[puzzle.id] case final override?) {
+            savedDeals[(version, puzzle.id)] = PuzzleDefinition._read(
+              {...definition, ..._object(override, 'saved deal puzzle')},
+              rules,
+              allowsDiamonds: allowsDiamonds,
+              allowsMixedSquares: allowsMixedSquares,
+              rankLimit: rankLimit,
+            );
+          }
+        }
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');
       }
@@ -1365,7 +1389,10 @@ class PuzzleCatalog {
     if (puzzles.isEmpty) {
       throw const FormatException('The catalog needs a puzzle.');
     }
-    return PuzzleCatalog._(List.unmodifiable(puzzles));
+    return PuzzleCatalog._(
+      List.unmodifiable(puzzles),
+      Map.unmodifiable(savedDeals),
+    );
   }
 
   PuzzleDefinition? next(PuzzleDefinition puzzle) {

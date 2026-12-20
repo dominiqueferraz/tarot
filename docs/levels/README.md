@@ -18,7 +18,21 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Blind campaign audit for 001–160
+### Default adaptive refills
+
+The [reduction in refill assistance when playing ahead of pace](../mechanics.md#playable-fool-prologue) is part of the normal campaign. Rebalancing changed move limits or quotas on 17 deals. Two matched cohorts of 256 simulated average players placed every level within its target band. First-attempt clears were 76.51%, with three-star clears at 27.07% of all attempts. The saved routes cover the current refills, with the previous budgets and targets retained for resuming in-progress deals.
+
+### Campaign goals with one card counter
+
+The [playable goal rule](../mechanics.md#playable-fool-prologue) changed the first ten boards and five later deals. Before Salt debuts, the goals use a single Ace suit. On the five later boards, the elements available at that point already had counters. Adjusting their quotas kept the existing element variety and debut schedule. Play across the revised campaign also led to one extra move on 020 and 034.
+
+The blind audit ran both 256-player cohorts through 160 boards in order. All 160 combined estimates fell within their target bands. The five boards with revised numbered-card goals cleared at 76.56% (019), 51.76% (024), 82.62% (033), 79.30% (042) and 24.41% (049).
+
+### Earlier comparison of refill assistance
+
+Two matched cohorts of 256 simulated average players attempted all 160 deals with each setting. Before rebalancing, with the [reduction in refill assistance](../mechanics.md#playable-fool-prologue) enabled, first-attempt clears fell from 76.39% to 76.07%. Three-star clears as a share of all attempts fell from 27.21% to 26.61%. Of 160 boards, 16 crossed a standard-setting band boundary in the combined estimate. The largest drop was 4.10 percentage points on 123. This measures the simulated campaign. Human playtesting remains separate.
+
+### Earlier blind campaign audit for 001–160
 
 With the [revised free-play refills](../mechanics.md#playable-fool-prologue), the [blind campaign audit](../../test/element_play_calibration_test.dart) ran two cohorts of 256 average players through all 160 deals in order. Practice carried forward. All 160 combined estimates fell within their target ranges across 81,920 first attempts.
 

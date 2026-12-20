@@ -45,6 +45,54 @@ void main() {
     );
   });
 
+  test('adaptive refill differences survive resume and retry', () async {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '027');
+    String? saved;
+    final adaptive = ActiveDeal(puzzle, (value) async {
+      saved = value;
+    });
+    String? legacySave;
+    final standard = ActiveDeal.restore('[1,"027",[]]', catalog, 26, (
+      value,
+    ) async {
+      legacySave = value;
+    })!;
+    final opening = ['A3 B3 C3 D3 E3', 'E3', 'B4 C4', 'B1 C1'];
+    for (final (i, stroke) in opening.indexed) {
+      final path = stroke.split(' ').map(puzzle.size.parseCell).toList();
+      expect(adaptive.elements!.play(path), isTrue);
+      expect(standard.elements!.play(path), isTrue);
+      adaptive.move(path);
+      standard.move(path);
+      if (i < opening.length - 1) {
+        expect(adaptive.elements!.board, standard.elements!.board);
+      }
+    }
+    expect(adaptive.elements!.board, isNot(standard.elements!.board));
+    expect(adaptive.elements!.progress, standard.elements!.progress);
+    await adaptive.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 26, null)!;
+    expect(restored.elements!.board, adaptive.elements!.board);
+    expect(restored.elements!.legacyRefills, isFalse);
+    await standard.pending;
+    final legacy = ActiveDeal.restore(legacySave!, catalog, 26, null)!;
+    expect(legacy.elements!.board, standard.elements!.board);
+    legacy.restart();
+    expect(legacy.elements!.legacyRefills, isFalse);
+    restored.restart();
+    expect(restored.elements!.board, puzzle.elements!.opening);
+    expect(restored.elements!.legacyRefills, isFalse);
+  });
+
+  test('resuming keeps the saved quota and retry uses the current quota', () {
+    final active = ActiveDeal.restore('[2,"013",[]]', catalog, 12, null)!;
+    expect(active.elements!.level.goals[ElementTile.salt], 6);
+    expect(active.elements!.puzzle.limit, 35);
+    active.restart();
+    expect(active.elements!.level.goals[ElementTile.salt], 5);
+    expect(active.elements!.puzzle.limit, 32);
+  });
+
   test('a placed reserve card survives without spending it again', () async {
     String? saved;
     final active = ActiveDeal(catalog.puzzles[40], (value) async {

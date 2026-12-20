@@ -385,6 +385,8 @@ void main() {
         greaterThanOrEqualTo(goals[ElementTile.iron] ?? 0),
         reason: puzzle.id,
       );
+      final cardGoals = goals.keys.where((tile) => tile.pip || tile.numbered);
+      expect(cardGoals, hasLength(1), reason: puzzle.id);
       final ranks = goals.keys.where((tile) => tile.numbered);
       expect(
         goals.values,
@@ -437,13 +439,12 @@ void main() {
     expect(deal.board[corner], ElementTile.wand);
     expect(deal.inspect(deal.lesson!)?.kind, ElementMove.trace);
     expect(deal.play(deal.lesson!), isTrue);
-    expect(deal.progress, {ElementTile.wand: 2});
+    expect(deal.progress, isEmpty);
     expect(deal.board[corner], ElementTile.cup);
     expect(deal.fallRows[corner], 1);
     expect(deal.lesson, square);
     expect(deal.inspect(square)?.kind, ElementMove.rectangle);
     expect(deal.play(square), isTrue);
-    expect(deal.progress[ElementTile.wand], 2);
     expect(deal.progress[ElementTile.cup], greaterThan(0));
   });
 
@@ -635,7 +636,6 @@ void main() {
         expect(refill.board[at('E5')], ElementTile.cup);
         expect(refill.board[at('F4')], ElementTile.cup);
         final cups = deal.progress[ElementTile.cup] ?? 0;
-        final coins = deal.progress[ElementTile.coin] ?? 0;
         final retry = ElementDeal(deal.puzzle);
         while (retry.moves < deal.moves) {
           retry.play(retry.lesson!);
@@ -644,7 +644,7 @@ void main() {
         expect(retry.play([landing]), isTrue);
         expect(deal.play([landing]), isTrue);
         expect(deal.progress[ElementTile.cup], cups + 3);
-        expect(deal.progress[ElementTile.coin], coins + 3);
+        expect(deal.progress, isNot(contains(ElementTile.coin)));
         expect(deal.moves, retry.moves);
         expect(deal.board, retry.board);
         expect(deal.progress, retry.progress);

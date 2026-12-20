@@ -16,7 +16,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Collect the early Sulfur pair or sweep Swords. Tap the Two when its neighbours are useful. |
 | 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire a Four across two cells into the three-stud wall. Use the reopened lane to reach the remaining goals. |
 | 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Either remove a two-stud wall in a single close hit or aim a Four through the long lane to the four-stud sill. |
-| 033 · Engravers’ Arcade | Combination | Salt, Sulfur, Twos, Threes | Choose when to sweep Coins and when to fire the Two. |
+| 033 · Engravers’ Arcade | Combination | Salt, Sulfur, Twos | Choose when to sweep Coins and when to fire the Two. |
 | 034 · Canal Locks | Reprise | Salt, Sulfur, Fours, stone | Choose the short channel with a card chain or arrange a straight shot past the pool. |
 | 035 · Municipal Press | Hard | Salt, Sulfur, Threes, stone | Spend the available card on the nearer stone or wait for the other lane to serve both element goals. |
 | 036 · Gasworks | Debut · explosive trace | Salt, Sulfur, Threes, stone | Turn from Salt through Sulfur and back to Salt. The downward spark splits both studs on the wall below the bend. |
@@ -25,14 +25,14 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Twos | Collect Sulfur before it burns out, or use the Cups rectangle to change the board first. |
 | 040 · Sawmill Court | Twist | Salt, Sulfur, Threes, stone | Let a mixed trace break the near stone or use the Fool to find a new approach to the stone. |
 | 041 · Type Foundry | Debut · Suit-stamped blank | Salt, Sulfur, Threes | Trace A4–A3–A2–B2 to make a Three of Wands on the stamp. Alternatively, use two Wands for a shorter fill or build a Three in the ordinary blank at E5. |
-| 042 · Theatre Backstage | Combination | Salt, Sulfur, Twos, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
+| 042 · Theatre Backstage | Combination | Salt, Sulfur, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Hard · reprise | Salt, Sulfur, Fours | Fill H6 and fire the Four immediately, or open the rectangle from B2 to F6 and keep the Wand stamp at G4 for a later fill. The lower Coins give the courtyard a second landing. |
 | 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
 | 045 · Paint Merchants’ Hall | Combination | Salt, Sulfur, Twos, stone | Open the nearer side of the tray with a short cross or steer the explosive trace toward the other stone. |
 | 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then choose how to use the four balls. Later balls can extend an element trace or help fill a blank for the Two goal. |
 | 047 · Metro Entrance | Practice | Salt, Sulfur, Twos | Enter a ball from Sulfur to collect it, or enter from a pip to extend a trace toward a blank and make a Two. |
 | 048 · Two Doors | Combination | Salt, Sulfur, Fours, stone | Use one bank’s wildcard to finish the mixed trace, or remove the opposite stone with the long cross. |
-| 049 · Compositors’ Gallery | Extra Hard | Salt, Sulfur, Twos, Threes, three walls | The Three at B4 can break the wall at C3 immediately. Plan hits on E5 and C6 or catch several walls in a card chain. |
+| 049 · Compositors’ Gallery | Extra Hard | Salt, Sulfur, Threes, three walls | The Three at B4 can break the wall at C3 immediately. Plan hits on E5 and C6 or catch several walls in a card chain. |
 | 050 · The Sign Painter | Encounter | Salt, Sulfur, Fours, stone | Break open the tray and gather Salt and Sulfur to light the Archive sign. Fire a Four down the long lane or use a wildcard to carry a mixed trace. |
 
 ### Supply and reprises
@@ -49,32 +49,32 @@ The independent practice stretch begins at 042. Track whether players can choose
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 025 | 12★★★ | 19★★★ | 13★★★ | D3 D4 → C3 | 36★† | 3 Salt, 2 Sulfur, 3 Twos | 19★★★ | 13 / 19 |
-| 026 | 13★★★ | 17★★★ | 15★★★ | C2 D2 D4 C4 C2 → C4 | 36★† | 10 Salt, 6 Sulfur, 3 Threes | 13★★★ | 17 / 13 |
-| 027 | 10★★★ | 19★★★ | 10★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 4 Salt, 9 Sulfur, 3 Fours | 10★★★ | 19 / 10 |
-| 028 | 19★★★ | 18★★★ | 15★★★ | B2 G2 G6 B6 B2 → D2 E3 D4 C3 D2 | 29★† | 13 Salt, 11 Sulfur, 3 Threes | 17★★★ | 18 / 19 |
-| 029 | 17★★★ | 13★★★ | 26★★ | D2 D1 C1 C2 → C2 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 14★★★ | 13 / 17 |
-| 030 | 17★★★ | 27★ | 24★★ | B2 D2 D5 B5 B2 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 30 / 17 |
-| 031 | 18★★★ | 9★★★ | 8★★★ | G5 F5 → A1 E1 E2 A2 A1 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 1 Wall | 9★★★ | 9 / 18 |
-| 032 | 16★★★ | 21★★★ | 19★★★ | D2 E2 → D1 D2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 18★★★ | 21 / 16 |
-| 033 | 15★★★ | 18★★★ | 20★★★ | B2 D2 D5 B5 B2 → A5 D5 D7 A7 A5 | 30★† | 9 Sulfur, 2 Twos, 2 Threes | 19★★★ | 18 / 15 |
-| 034 | 18★★★ | 15★★★ | 16★★★ | C4 B4 B3 B2 A2 → B2 F2 F3 B3 B2 | 28★† | 7 Salt, 9 Sulfur, 3 Fours | 23★ | 15 / 18 |
-| 035 | 13★★★ | 11★★★ | 15★★ | E6 E5 F5 F4 → C6 D6 E6 | 21★† | 8 Salt, 7 Sulfur, 4 Threes, 3 Walls | 15★★ | 11 / 13 |
-| 036 | 13★★★ | 11★★★ | 6★★★ | F2 F1 E1 E2 → E4 | 31★† | 3 Salt, 3 Threes | 7★★★ | 11 / 13 |
+| 025 | 12★★★ | 19★★★ | 13★★★ | D3 D4 → C3 | 36★† | 3 Salt, 2 Sulfur, 3 Twos | 19★★★ | 14 / 19 |
+| 026 | 13★★★ | 36★† | 13★★★ | F4 E4 E3 D3 → D3 | 36★† | 10 Salt, 6 Sulfur, 3 Threes | 30★ | 36 / 13 |
+| 027 | 11★★★ | 20★★★ | 11★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 4 Salt, 9 Sulfur, 3 Fours | 11★★★ | 20 / 11 |
+| 028 | 15★★★ | 29★ | 15★★★ | B2 G2 G6 B6 B2 → D2 E3 D4 C3 D2 | 30★† | 13 Salt, 11 Sulfur, 3 Threes | 18★★★ | 17 / 16 |
+| 029 | 13★★★ | 17★★★ | 17★★★ | D2 D1 C1 C2 → A2 B2 B5 A5 A2 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 13★★★ | 23 / 15 |
+| 030 | 17★★★ | 27★ | 24★★ | B2 D2 D5 B5 B2 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 22 / 30 |
+| 031 | 9★★★ | 36★† | 9★★★ | D5 D6 C6 B6 B5 → B4 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 1 Wall | 9★★★ | 9 / 8 |
+| 032 | 16★★★ | 19★★★ | 19★★★ | D2 E2 → D1 D2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 32★ | 16 / 16 |
+| 033 | 15★★★ | 16★★★ | 15★★★ | B2 D2 D6 B6 B2 → A5 D5 D7 A7 A5 | 34★† | 12 Salt, 10 Sulfur, 4 Twos | 16★★★ | 15 / 16 |
+| 034 | 19★★★ | 13★★★ | 19★★★ | D2 E2 → D5 | 29★† | 3 Sulfur | — | 13 / 19 |
+| 035 | 13★★★ | 15★★ | 15★★ | E6 E5 F5 F4 → C6 D6 E6 | 21★† | 8 Salt, 7 Sulfur, 4 Threes, 3 Walls | 15★★ | 13 / 21 |
+| 036 | 13★★★ | 11★★★ | 6★★★ | F2 F1 E1 E2 → E4 | 31★† | 3 Salt, 3 Threes | 7★★★ | 31 / 8 |
 | 037 | 17★★★ | 18★★★ | 21★★ | B4 B5 → E5 F6 E7 D6 E5 | 30★† | 13 Salt, 11 Sulfur, 5 Threes | 17★★★ | 27 / 17 |
-| 038 | 16★★★ | 20★★ | 26★ | E8 F8 → F1 F2 | 29★† | 2 Salt, 6 Sulfur, 3 Twos | 19★★★ | 15 / 20 |
-| 039 | 15★★★ | 16★★★ | 15★★★ | B3 D3 D5 B5 B3 → C2 C3 | 26★† | 10 Salt, 10 Sulfur, 6 Twos | 20★★ | 20 / 15 |
-| 040 | 13★★★ | 14★★★ | 20★★★ | D2 C2 B2 B3 → B3 | 30★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 14★★★ | 14 / 13 |
-| 041 | 17★★★ | 20★★ | 16★★★ | B3 A3 A2 B2 → E1 F1 F2 E2 | 29★† | 12 Salt, 11 Sulfur, 6 Threes | 19★★★ | 29 / 17 |
-| 042 | 16★★★ | 25★ | 21★★ | D7 D6 D5 E5 → E4 | 30★† | 10 Salt, 9 Sulfur, 7 Twos, 3 Threes, 3 Walls | 18★★★ | 25 / 16 |
-| 043 | 14★★★ | 18★★ | 15★★★ | D6 E6 F6 G6 H6 → B3 C3 C4 | 24★† | 8 Salt, 13 Sulfur, 3 Fours | 15★★★ | 15 / 14 |
-| 044 | 16★★★ | 16★★★ | 18★★ | D5 D4 D3 E3 → E3 | 26★† | 10 Salt, 10 Sulfur, 4 Threes, 3 Walls | 16★★★ | 16 / 16 |
-| 045 | 19★★★ | 20★★★ | 21★★ | E4 → B4 C4 D4 | 30★† | 10 Salt, 2 Sulfur, 8 Twos, 3 Walls | 24★★ | 20 / 19 |
-| 046 | 15★★★ | 15★★★ | 15★★★ | F2 F6 D6 D2 F2 → G2 F2 F3 G3 | 32★† | 11 Salt, 10 Sulfur, 3 Twos | 15★★★ | 15 / 15 |
-| 047 | 18★★★ | 22★★★ | 25★★ | A2 F2 F3 A3 A2 → D3 D4 C4 | 33★† | 13 Salt, 10 Sulfur, 5 Twos | 25★★ | 22 / 18 |
-| 048 | 12★★★ | 13★★★ | 18★★ | E6 → F3 F2 | 26★† | 2 Salt, 6 Sulfur, 4 Fours, 2 Walls | 18★★ | 18 / 12 |
-| 049 | 10★★★ | 15★† | 13★ | D4 C4 C5 B5 → B5 | 15★† | 1 Wall | 15★† | 15 / 10 |
-| 050 | 13★★★ | 16★★★ | 21★★ | E6 → C6 C7 B7 | 29★† | 5 Salt, 4 Sulfur, 4 Fours | 13★★★ | 21 / 13 |
+| 038 | 16★★★ | 26★ | 26★ | E8 F8 → F1 F2 | 29★† | 4 Salt, 7 Sulfur, 3 Twos, 1 Wall | 19★★★ | 25 / 16 |
+| 039 | 15★★★ | 16★★★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 26★† | 10 Salt, 10 Sulfur, 6 Twos | 15★★★ | 26 / 16 |
+| 040 | 13★★★ | 14★★★ | 20★★★ | D2 C2 B2 B3 → B3 | 30★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 14★★★ | 22 / 14 |
+| 041 | 16★★★ | 20★★ | 16★★★ | B3 A3 A2 B2 → E1 F1 F2 E2 | 29★† | 12 Salt, 11 Sulfur, 6 Threes | 19★★★ | 21 / 25 |
+| 042 | 15★★★ | 17★★★ | 15★★★ | D7 D6 D5 E5 → E4 | 28★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 28 / 15 |
+| 043 | 14★★★ | 15★★★ | 15★★★ | D6 E6 F6 G6 H6 → B3 C3 C4 | 24★† | 8 Salt, 13 Sulfur, 3 Fours | 15★★★ | 16 / 15 |
+| 044 | 16★★★ | 16★★★ | 16★★★ | D3 D4 D5 E5 → C5 | 26★† | 10 Salt, 10 Sulfur, 4 Threes, 3 Walls | 16★★★ | 22 / 26 |
+| 045 | 20★★★ | 21★★ | 21★★ | E4 → B4 C4 D4 | 30★† | 10 Salt, 2 Sulfur, 8 Twos, 3 Walls | 24★★ | 22 / 23 |
+| 046 | 15★★★ | 32★† | 15★★★ | G4 D4 D2 G2 G4 → B2 B1 C1 | 32★† | 11 Salt, 10 Sulfur, 3 Twos | 15★★★ | 32 / 15 |
+| 047 | 19★★★ | 25★★ | 25★★ | A2 F2 F3 A3 A2 → D3 D4 C4 | 33★† | 13 Salt, 10 Sulfur, 5 Twos | 25★★ | 33 / 19 |
+| 048 | 12★★★ | 13★★★ | 18★★ | E6 → F3 F2 | 26★† | 2 Salt, 6 Sulfur, 4 Fours, 2 Walls | 18★★ | 12 / 19 |
+| 049 | 9★★★ | 9★★★ | 15★† | D3 → B5 | 15★† | 1 Wall | — | 9 / 12 |
+| 050 | 13★★★ | 21★★ | 21★★ | E6 → C6 C7 B7 | 29★† | 5 Salt, 4 Sulfur, 4 Fours | 13★★★ | 21 / 13 |
 
 The revised Sulfur lesson retains the four compulsory moves. Salt and Sulfur can then be finished in either order.
 
@@ -83,12 +83,12 @@ The revised Sulfur lesson retains the four compulsory moves. Salt and Sulfur can
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
 | 029 | Fool | 23★★★ | 15★★★ | A1 on move 4 |
-| 040 | Fool | 21★★ | 22★★ | F1 on move 3 |
+| 040 | Fool | 19★★★ | 22★★ | F1 on move 3 |
 | 044 | Fool | 15★★★ | 22★ | D5 on move 7 |
 | 046 | Magician | 14★★★ or 19★★★ | 18★★★ | B1 on move 5 or B2 on move 4 |
-| 047 | Magician | 22★★★ | 18★★★ | D1 on move 4 |
-| 048 | Magician | 20★★ | 19★★ | E5 on move 5 |
-| 049 | Magician | 14★ | 14★ | C2 on move 3 |
+| 047 | Magician | 20★★★ | 27★ | D1 on move 4 |
+| 048 | Magician | 15★★★ | 19★★ | E5 on move 5 |
+| 049 | Magician | 12★★ | 9★★★ | D2 on move 4 |
 | 050 | Magician | 14★★★ | 19★★★ | D1 on move 3 |
 
 On 046 the comparison starts after the required Transmute. The recorded loss on 049 leaves one wall.
