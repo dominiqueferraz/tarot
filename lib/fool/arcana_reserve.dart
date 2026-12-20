@@ -46,7 +46,7 @@ class ArcanaReserve {
 
   static int gain(ElementStroke stroke) {
     final waves = stroke.resolutions;
-    if (waves.length < 2) return 0;
+    if (waves.length < 2) return stroke.isShape ? 10 : 0;
     final hits = waves.fold(0, (sum, wave) => sum + wave.targets.length);
     if (waves.length >= 4 || hits >= 24) return 50;
     if (waves.length >= 3 || hits >= 12) return 35;

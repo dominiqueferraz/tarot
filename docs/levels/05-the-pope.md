@@ -45,7 +45,7 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 | 128 | 14★★★ | 14★★★ | 15★★★ | E2 D2 → F4 | 36★† | 6 Salt, 5 Sulfur, 3 Threes, 2 Tin, 3 Copper | 28★★ | 15 / 14 |
 | 129 | 8★★★ | 10★★ | 8★★★ | C1 D1 D2 E2 F2 → F2 | 14★† | 6 Salt, 6 Sulfur, 5 Fours, 3 Tin, 3 Copper | 8★★★ | 8 / 8 |
 | 130 | 16★★★ | 16★★★ | 16★★★ | C5 B5 A5 → C1 B1 B2 | 29★† | 3 Salt, 1 Sulfur, 5 Threes, 5 Tin | 16★★★ | 16 / 16 |
-| 131 | 16★★★ | 16★★★ | 17★★★ | A7 A6 → F3 F2 E2 | 30★† | 5 Sulfur, 3 Twos, 2 Tin | 18★★★ | 17 / 15 |
+| 131 | 17★★★ | 24★★ | 24★★ | E4 F4 F3 → E7 | 31★† | 2 Salt, 6 Sulfur, 3 Twos, 2 Tin | 24★★ | 31 / 17 |
 | 132 | 14★★★ | 35★† | 14★★★ | C3 → E4 | 35★† | 4 Salt, 2 Fives, 3 Tin | 14★★★ | 35 / 14 |
 | 133 | 10★★★ | 8★★★ | 13★★★ | B4 → F4 | 30★† | 2 Fives | 20★★★ | 20 / 13 |
 | 134 | 22★★★ | 23★★ | 23★★ | H2 G2 → B3 C3 | 33★† | 6 Salt, 5 Sulfur, 6 Fours, 9 Tin | 23★★ | 23 / 22 |

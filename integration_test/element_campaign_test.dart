@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
@@ -10,6 +11,7 @@ import 'package:integration_test/integration_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
@@ -133,6 +135,91 @@ void main() {
           : null,
     ),
   );
+  testWidgets('an empty diamond clears its tips and charges the gauge', (
+    tester,
+  ) async {
+    final data = jsonDecode(
+      await rootBundle.loadString(PuzzleCatalog.assetPath),
+    ) as Map<String, dynamic>;
+    final rows = (data['puzzles'] as List).take(22).toList();
+    final fixture = rows.last as Map<String, dynamic>;
+    fixture
+      ..remove('suggestions')
+      ..remove('openingValues')
+      ..remove('saltStock')
+      ..addAll({
+        'board': [
+          'CSWCOCS',
+          'OCWSWSC',
+          'CWCWWOO',
+          'SSWWSCC',
+          'CSSOWSO',
+          'OSOCCWC',
+        ],
+        'goals': {'W': 18, 'O': 12},
+        'saltEvery': 0,
+        'maxRank': 3,
+      });
+    final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
+    final puzzle = catalog.puzzles.last;
+    final reserve = ArcanaReserve(saved: ['90', '0', '0', 'wheel=2']);
+    final deal = ElementDeal(puzzle);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: await Artwork.load(),
+        initialLanguage: 'en',
+        unlockedPuzzle: puzzle.id,
+        reserve: reserve,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    final route = [
+      'C2',
+      'D3',
+      'C4',
+      'B3',
+      'C2',
+    ].map(deal.size.parseCell).toList();
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    Offset center(int cell) =>
+        board.topLeft +
+        Offset(
+          (deal.size.columnOf(cell) + .5) * pitch,
+          (deal.size.rowOf(cell) + .5) * pitch,
+        );
+    final moves = find.byKey(const Key('board-moves'));
+    expect(tester.widget<Text>(moves).data, '${puzzle.limit}');
+    final drag = await tester.startGesture(center(route.first));
+    for (final cell in route.skip(1)) {
+      await drag.moveTo(center(cell));
+    }
+    await drag.up();
+    await tester.pump();
+    expect(tester.widget<Text>(moves).data, '${puzzle.limit - 1}');
+    await tester.pumpAndSettle();
+    expect(deal.play(route), isTrue);
+    expect(deal.arrivals, 4);
+    expect(reserve.count(ElementTile.fool), 1);
+    expect(reserve.chance, 0);
+    final strings = lookupAppLocalizations(const Locale('en'));
+    final notice = find.text(strings.reserveEarned(strings.foolChapter));
+    expect(notice, findsOneWidget);
+    expect(
+      tester.getRect(notice).bottom,
+      lessThan(tester.getRect(find.byKey(const Key('reserve-gauge'))).top),
+    );
+    expect(find.byType(ElementPage), findsOneWidget);
+    BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
+    const screenshot = String.fromEnvironment('DIAMOND_SCREENSHOT');
+    if (screenshot.isNotEmpty) {
+      final bytes = await binding.takeScreenshot('diamond-trace');
+      final output = File(screenshot);
+      await output.writeAsBytes(bytes);
+      debugPrint('Board screenshot ${output.path}');
+    }
+  });
   testWidgets('plays the Drawbridge and Magician guides by touch', (
     tester,
   ) async {

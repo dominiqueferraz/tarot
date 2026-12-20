@@ -1,44 +1,44 @@
 # Trumps
 
-The element campaign includes seven board trumps, from the Fool through the Lovers. Their powers and supply are described below. The [Arcana reserve](mechanics.md#arcana-reserve) lets players place earned copies. The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes seven board trumps, from the Fool through the Lovers. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. The Fool returns once in the refill for independent practice. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction. Selected later deals include him at one authored refill position. Their saved routes include a clear that uses him and one that saves him.
+**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
 
 ## The Magician in the redesign
 
 **Transmute.** Tap the Magician. She leaves four wildcard balls spread across the board where they can help build the next stroke. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
-The first clear of 046 earns the Magician. Later supplies can deal her, and cascades can award copies through the [Arcana reserve](mechanics.md#arcana-reserve).
+The first clear of 046 earns the Magician.
 
 ## The Popess in the element campaign
 
 The archivist’s open book sweeps the indicated row or column. The player can collect a burning piece immediately or let the book turn toward another goal. [Timing and hit rules](mechanics.md#playable-city-archive)
 
-At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album. A second book enters that deal through the refill. Selected later deals list `popessArrival` in the [catalog](../assets/puzzles/elements.json). The [saved routes](../test/archivist_replays.dart) exercise both using and saving a dealt book.
+At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album.
 
 ## The Empress in the element campaign
 
-A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. Later supplies and the Arcana reserve can return the trump. [Grow and the press](mechanics.md#playable-orchard)
+A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. [Grow and the press](mechanics.md#playable-orchard)
 
 ## The Emperor in the element campaign
 
 **Order.** Tap the Emperor to arm every numbered card on the board, of every suit. The crown is spent when at least one card can fire. Resolve cards in board order, top to bottom and left to right, settling between blasts. Each armed card fires once from its current position. An overlapping blast cannot queue the same card twice. A newly dealt card can join the chain if a later blast hits it.
 
-The first clear at 111 awards the Emperor. Selected subsequent deals supply him and earned copies can enter the Arcana reserve. [Bridge schedule](campaign.md#playable-emperor-schedule)
+The first clear at 111 awards the Emperor. [Bridge schedule](campaign.md#playable-emperor-schedule)
 
 ## The Pope in the element campaign
 
 **Rite.** A numbered blast that hits the triple cross spends it automatically. Let the pieces fall and refill, then repeat that blast once from the original cell before resolving other armed cards. Keep the firing suit, rank and footprint. The new centre stays in place. Resolve the hits against the new board, including blank absorption, Tin and newly armed cards. Count the numbered card once and age survivors once for the whole move.
 
-Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 131 awards the Pope. Later supplies and the Arcana reserve can return the trump. [Foundry schedule](campaign.md#playable-pope-schedule)
+Several crosses caught together give one repeat. A repeat cannot spend another cross. Taps, outlines and book sweeps leave the cross available. Any real numbered card that they set off can trigger it. The player never selects a past action. The first clear at 131 awards the Pope. [Foundry schedule](campaign.md#playable-pope-schedule)
 
 ## The Lovers in the element campaign
 
-**Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 151 adds the pair to the album as a single trump. Later deals can supply the heart and the reserve can award it for use on replays. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
+**Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 151 adds the pair to the album as a single trump. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
 
 ## Designing a power
 
@@ -90,7 +90,7 @@ The Fool’s canes and the Magician’s use of the mark are adopted. The ranked 
 
 ## Supply limits
 
-These limits apply to the ranked design. The element campaign uses authored arrivals and the Arcana reserve.
+These limits apply to the ranked design. For element campaign supply, see the opening of this reference.
 
 - **Kinds.** At most one kind of trump on a Normal level, two on Hard and Extra Hard. Courts and trumps share this limit.
 - **Count.** At most one trump on the board at a time on Normal and two on Hard, counting the opening board. The supply skips a trump arrival while the board is at its limit.

@@ -141,6 +141,7 @@ class ElementDeal {
     this.puzzle, {
     int? refillBudget,
     this.legacyRefills = false,
+    this.legacyPowerMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements!,
@@ -154,6 +155,8 @@ class ElementDeal {
 
   final PuzzleDefinition puzzle;
   final bool legacyRefills;
+  final int legacyPowerMoves;
+  bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
   final ElementLevel level;
@@ -416,12 +419,11 @@ class ElementDeal {
 
   ElementStroke _shape(ElementOutline o, List<int> path) {
     if (o.diamond) {
-      return _resolve(
-        ElementMove.diamond,
-        path,
-        _purificationTargets.toSet(),
-        {},
-      );
+      final targets = _purificationTargets.toSet();
+      if (targets.isEmpty && !_legacyPowerRules) {
+        targets.addAll(o.path.take(4));
+      }
+      return _resolve(ElementMove.diamond, path, targets, {});
     }
     final mark = inheritedTile(path, o.path.first);
     return _resolve(
@@ -554,7 +556,7 @@ class ElementDeal {
     bool touching(int i, int j) =>
         (size.columnOf(i) - size.columnOf(j)).abs() <= 1 &&
         (size.rowOf(i) - size.rowOf(j)).abs() <= 1;
-    final preview = ElementDeal(puzzle, refillBudget: _refillBudget);
+    final preview = _previewDeal();
     for (var sample = 0; sample < 24; sample++) {
       pips.shuffle(random);
       final candidates = [
@@ -639,7 +641,7 @@ class ElementDeal {
     final teaching = puzzle.awardsFool && lesson != null;
     final improve = random.nextBool() || teaching;
     final shapes = outlines.where((o) => !_blocked(o)).toList();
-    final preview = ElementDeal(puzzle, refillBudget: _refillBudget);
+    final preview = _previewDeal();
     final sources = List.generate(board.length, (i) => i);
 
     Set<int> remap(Set<int> original) => {
@@ -788,8 +790,7 @@ class ElementDeal {
             tile.numbered && board[path.last] == ElementTile.lovers)) {
       final heart = tile.numbered ? path.last : start;
       final card = tile.numbered ? start : path.last;
-      final ready = ElementDeal(puzzle, refillBudget: _refillBudget)
-        .._copySupplyAndBoard(this);
+      final ready = _previewDeal().._copySupplyAndBoard(this);
       ready.board[heart] = board[card];
       ready.board[card] = ElementTile.lovers;
       return ready._resolve(
@@ -885,8 +886,7 @@ class ElementDeal {
     if (board[path.last] != ElementTile.cracked) {
       return _simple(ElementMove.make, path, path.toSet(), null);
     }
-    final ready = ElementDeal(puzzle, refillBudget: _refillBudget)
-      .._copySupplyAndBoard(this);
+    final ready = _previewDeal().._copySupplyAndBoard(this);
     ready.board[path.last] = board[path.first].filledCard(path.length - 1);
     return ready._resolve(
       ElementMove.crackFire,
@@ -1256,8 +1256,7 @@ class ElementDeal {
         );
       }
       if (!finishing && identical(active, this)) {
-        active = ElementDeal(puzzle, refillBudget: _refillBudget)
-          .._copySupplyAndBoard(this);
+        active = _previewDeal().._copySupplyAndBoard(this);
         ageing = _ageingPieces;
       }
       final destinations = <int, int>{};
@@ -1296,6 +1295,12 @@ class ElementDeal {
       isShape = false;
     }
   }
+
+  ElementDeal _previewDeal() => ElementDeal(
+    puzzle,
+    refillBudget: _refillBudget,
+    legacyPowerMoves: legacyPowerMoves,
+  );
 
   void _copySupplyAndBoard(ElementDeal other) {
     board.setAll(0, other.board);
@@ -1477,13 +1482,15 @@ class ElementDeal {
     final columnDraw = _columnArrivals[x]++;
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
-    if (arrivals == level.foolArrival) return ElementTile.fool;
-    if (arrivals == level.popessArrival) return ElementTile.popessRow;
-    if (arrivals == level.loversArrival) return ElementTile.lovers;
-    if (arrivals == level.popeArrival) return ElementTile.pope;
-    if (arrivals == level.emperorArrival) return ElementTile.emperor;
-    if (arrivals == level.empressArrival) return ElementTile.empress;
-    if (arrivals == level.magicianArrival) return ElementTile.magician;
+    if (_legacyPowerRules) {
+      if (arrivals == level.foolArrival) return ElementTile.fool;
+      if (arrivals == level.popessArrival) return ElementTile.popessRow;
+      if (arrivals == level.loversArrival) return ElementTile.lovers;
+      if (arrivals == level.popeArrival) return ElementTile.pope;
+      if (arrivals == level.emperorArrival) return ElementTile.emperor;
+      if (arrivals == level.empressArrival) return ElementTile.empress;
+      if (arrivals == level.magicianArrival) return ElementTile.magician;
+    }
     final sulfurEvery = _goalRefillInterval(
       ElementTile.sulfur,
       level.sulfurEvery,
@@ -2091,8 +2098,7 @@ class ElementDeal {
 
   MercurySpread? previewSpread(ElementStroke stroke) {
     if (!level.archive) return null;
-    final copy = ElementDeal(puzzle, refillBudget: _refillBudget)
-      .._copySupplyAndBoard(this);
+    final copy = _previewDeal().._copySupplyAndBoard(this);
     copy._settleStroke(stroke, showSpread: true);
     return copy.lastSpread;
   }
@@ -2650,8 +2656,7 @@ class ElementDeal {
     if (level.goals.containsKey(ElementTile.iron) &&
         board.contains(ElementTile.mercury) &&
         board.contains(ElementTile.burning)) {
-      final settled = ElementDeal(puzzle, refillBudget: _refillBudget)
-        .._copySupplyAndBoard(this);
+      final settled = _previewDeal().._copySupplyAndBoard(this);
       settled._settleStroke(action, showSpread: false);
       return level.goals.entries.fold(0, (total, goal) {
         final before = math.min(progress[goal.key] ?? 0, goal.value);

@@ -85,11 +85,7 @@ class _Skill {
   }
 }
 
-typedef _Shape = ({
-  List<int> corners,
-  List<int> edge,
-  bool diamond,
-});
+typedef _Shape = ({List<int> corners, List<int> edge, bool diamond});
 
 class _Grid {
   _Grid(this.size);
@@ -443,8 +439,9 @@ final class BlindPlayer {
         continue;
       }
       final path = [...c.skip(start), ...c.take(start), c[start]];
+      final purification = shape.diamond ? diamondHits(view) : const <int>{};
       final hits = shape.diamond
-          ? diamondHits(view)
+          ? (purification.isEmpty ? c.toSet() : purification)
           : <int>{
               for (final (i, tile) in view.board.indexed)
                 if (t.tracesWith(tile) ||

@@ -387,6 +387,27 @@ void main() {
     expect(ArcanaReserve(saved: saved).chance, 52.5);
   });
 
+  test('a square and a targetless diamond each charge the gauge once', () {
+    final deal = ElementDeal(slackWater);
+    deal.board.fillRange(0, deal.board.length, ElementTile.wand);
+    final reserve = ArcanaReserve(random: _HighestRoll());
+    for (final (move, path, chance) in [
+      (ElementMove.rectangle, 'B2 C2 C3 B3 B2', 10),
+      (ElementMove.diamond, 'C1 D2 C3 B2 C1', 20),
+    ]) {
+      final stroke = deal.inspect(
+        path.split(' ').map(deal.size.parseCell).toList(),
+      )!;
+      expect(stroke.kind, move);
+      expect(stroke.resolutions, hasLength(1));
+      expect(
+        reserve.resolve(stroke, [ElementTile.fool], chapterCard: null)!.chance,
+        chance,
+      );
+    }
+    expect(reserve.count(ElementTile.fool), 0);
+  });
+
   test('misses survive restoration and guarantee an unlocked card on the fifth small cascade', () async {
     final stroke = smallCascade();
     var saved = <String>[];

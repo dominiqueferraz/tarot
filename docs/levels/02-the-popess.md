@@ -28,7 +28,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 064 · Instrument Case | Combination | Salt, Sulfur, Fours | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
 | 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
 | 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
-| 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The returning book can reach the other end of the stand after a turn. |
+| 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The opening book can reach the other end of the stand after a turn. |
 | 068 · Two Aisles | Combination | Salt, Sulfur, stone, Fours | Fill the blank from the lower aisle, or send a straight spark through the powder before the long Four breaks the wall. |
 | 069 · Binding Loft | Reprise | Salt, Sulfur, Twos | Thaw the binding corner to close the sheet. The Magician can supply a missing match elsewhere in the loft. |
 | 070 · Tea Alcove | Rest | Salt, Sulfur, Threes | Use the diamond around the teacup or leave it intact. Three Coins can reach the stamp at F3 from F2 through G2 and G3. |
@@ -47,40 +47,35 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 051 | 12★★★ | 16★★★ | 16★★★ | A1 D1 D3 A3 A1 → F1 F2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 14★★★ | 12 / 14 |
 | 052 | 12★★★ | 11★★★ | 11★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 5 Salt, 7 Sulfur, 5 Threes | 12★★★ | 21 / 24 |
 | 053 | 16★★★ | 21★★ | 16★★★ | A2 B2 B3 B4 C4 → C4 | 30★† | 4 Salt, 4 Sulfur, 4 Fours | 21★★ | 21 / 16 |
-| 054 | 13★★★ | 15★★ | 16★★ | D3 D2 C2 C3 → C3 B3 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 21★ | 21 / 20 |
+| 054 | 13★★★ | 16★★ | 13★★★ | D3 D2 C2 C3 → B2 C2 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 16★★ | 16 / 13 |
 | 055 | 12★★★ | 22★ | 22★ | B3 E3 E5 B5 B3 → B5 C5 D5 D4 | 25★† | 5 Salt, 6 Sulfur, 5 Threes | 25★† | 18 / 20 |
 | 056 | 8★★★ | 11★★★ | 9★★★ | A2 A3 → C4 D4 D3 | 34★† | 3 Salt, 5 Sulfur, 3 Fours | 11★★★ | 12 / 11 |
 | 057 | 8★★★ | 10★★★ | 10★★★ | C2 B2 → B3 | 31★† | 2 Salt, 3 Fours | 15★★★ | 14 / 19 |
-| 058 | 16★★★ | 20★★★ | 16★★★ | C2 G2 G5 C5 C2 → G1 F1 | 33★† | 13 Salt, 11 Sulfur, 4 Threes | 16★★★ | 20 / 16 |
+| 058 | 17★★★ | 21★★★ | 17★★★ | C2 G2 G5 C5 C2 → G1 F1 | 33★† | 13 Salt, 11 Sulfur, 4 Threes | 31★ | 21 / 17 |
 | 059 | 18★★★ | 23★★ | 23★★ | B2 C2 D2 → B1 C1 | 34★† | 11 Salt, 12 Sulfur, 6 Fours | 23★★ | 28 / 23 |
 | 060 | 17★★★ | 17★★★ | 17★★★ | C3 C2 D2 D3 → B2 C2 | 31★† | 9 Salt, 7 Sulfur, 5 Twos | 21★★ | 31 / 17 |
 | 061 | 10★★★ | 10★★★ | 10★★★ | D5 D4 → E1 | 36★† | 2 Salt, 4 Sulfur, 2 Fives | 6★★★ | 10 / 18 |
 | 062 | 10★★★ | 29★ | 10★★★ | F3 E3 D3 D4 C4 C3 → B1 C2 B3 A2 B1 | 34★† | 6 Salt, 2 Sulfur, 2 Fives | 29★ | 10 / 29 |
-| 063 | 13★★★ | 20★★★ | 16★★★ | E1 D1 D2 C2 B2 → B2 | 36★† | 8 Salt, 5 Sulfur, 2 Walls, 4 Fours | 27★★ | 27 / 20 |
+| 063 | 20★★★ | 14★★★ | 20★★★ | D1 D2 C2 C3 C4 → C4 | 36★† | 8 Salt, 4 Sulfur, 1 Wall, 4 Fours | 20★★★ | 14 / 20 |
 | 064 | 16★★★ | 18★★★ | 17★★★ | B3 → B3 B4 | 30★† | 12 Salt, 11 Sulfur, 6 Fours | 20★★★ | 19 / 20 |
 | 065 | 18★★★ | 22★★ | 22★★ | E2 → E2 E1 D1 | 28★† | 9 Salt, 11 Sulfur, 5 Fours | 18★★★ | 18 / 18 |
-| 066 | 14★★★ | 19★★★ | 16★★★ | C5 → C1 | 31★† | 1 Salt, 4 Twos | 23★★ | 17 / 15 |
-| 067 | 8★★★ | 12★★ | 13★ | D3 D2 D1 C1 → C4 | 15★† | 4 Salt, 4 Sulfur, 3 Threes | 7★★★ | 9 / 8 |
+| 066 | 16★★★ | 17★★★ | 17★★★ | F1 E1 D1 → C1 D1 | 31★† | 5 Salt, 6 Sulfur, 4 Twos | 17★★★ | 17 / 16 |
+| 067 | 8★★★ | 12★★ | 12★★ | D3 D2 D1 C1 → C4 | 15★† | 4 Salt, 4 Sulfur, 3 Threes | 8★★★ | 9 / 8 |
 | 068 | 14★★★ | 27★† | 16★★★ | F3 → A2 E2 E3 A3 A2 | 27★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 27 / 14 |
-| 069 | 18★★★ | 17★★★ | 18★★★ | D2 C2 C1 → E3 E2 | 28★† | 12 Salt, 10 Sulfur, 6 Twos | 18★★★ | 17 / 18 |
+| 069 | 16★★★ | 23★ | 16★★★ | D2 C2 C1 → E3 E2 | 28★† | 12 Salt, 10 Sulfur, 6 Twos | 16★★★ | 28 / 16 |
 | 070 | 16★★★ | 21★★ | 16★★★ | F2 → A2 B2 B1 | 29★† | 13 Salt, 11 Sulfur, 5 Threes | 16★★★ | 22 / 29 |
 | 071 | 15★★★ | 11★★★ | 21★★★ | E1 D1 → F2 G3 F4 E3 F2 | 33★† | 4 Salt, 7 Sulfur, 2 Fours | 11★★★ | 21 / 11 |
 | 072 | 16★★★ | 23★★ | 16★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 5 Twos | 16★★★ | 29 / 23 |
-| 073 | 17★★★ | 19★★★ | 18★★★ | A6 A5 → C2 B2 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 17★★★ | 19 / 17 |
+| 073 | 18★★★ | 16★★★ | 18★★★ | A6 A5 → C2 B2 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 18★★★ | 16 / 18 |
 | 074 | 12★★★ | 13★★★ | 13★★★ | E1 D1 D2 D3 D4 → B2 B3 A3 | 26★† | 12 Salt, 6 Sulfur, 5 Fours | 17★★★ | 17 / 26 |
-| 075 | 10★★★ | 17★† | 17★† | G5 G6 → F7 E7 E6 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 12★★ | 17 / 12 |
+| 075 | 10★★★ | 15★ | 15★ | G5 G6 → F7 E7 E6 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 15★ | 15 / 10 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 054 | Fool | 20★ | 21★ | A3 on move 3 |
-| 058 | Magician | 15★★★ | 27★ | C1 on move 6 |
-| 063 | Fool | 20★★★ | 19★★★ | B2 on move 3 |
-| 066 | Popess | 17★★★ or 17★★★ | 15★★★ | C6 on move 4 or C5 on move 10 |
-| 067 | Popess | 10★★★ | 11★★ | C4 on move 3 |
-| 069 | Magician | 17★★★ | 27★ | C1 on move 4 |
-| 073 | Popess | 20★★★ | 17★★★ | B2 on move 5 |
+| 066 | Popess | 16★★★ | 26★ | C6 on move 4 |
+| 067 | Popess | 10★★★ | 12★★ | C4 on move 3 |
 | 075 | Popess | 12★★ | 13★★ | B6 on move 1 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.
@@ -127,13 +122,8 @@ These costs are paid moves to clear when using or saving the offered trump. At 0
 
 | Level | Trump | Use / save |
 |---|---|---:|
-| 054 | Fool | 17 / 19 |
-| 058 | Magician | 18 / 19 |
-| 063 | Fool | 18 / 22 |
 | 066 | Popess | 19 / 16 |
 | 067 | Popess | 10 / 14 |
-| 069 | Magician | 17 / 17 |
-| 073 | Popess | 21 / 27 |
 | 075 | Popess | 15 / 14 |
 
 At 075 the containment clear starts with G5–G6 and finishes in 17 paid moves. The other route takes 16. It opens by firing three Cups from D4 and uses the Popess. The restored map appears on either clear.

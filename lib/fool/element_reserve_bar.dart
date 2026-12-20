@@ -5,9 +5,13 @@ class _ReserveGaugeButton extends StatelessWidget {
     required this.chance,
     required this.chapter,
     required this.onOpen,
+    required this.awardTooltip,
+    this.award,
   });
 
   final double chance;
+  final GlobalKey<TooltipState> awardTooltip;
+  final String? award;
   final ChapterPainting chapter;
   final ValueChanged<Rect> onOpen;
 
@@ -21,7 +25,7 @@ class _ReserveGaugeButton extends StatelessWidget {
       < 100 => s.reserveHigh,
       _ => s.reserveFull,
     };
-    return Semantics(
+    final gauge = Semantics(
       hint: s.reserveChoose,
       child: IconButton(
         key: const Key('reserve-gauge'),
@@ -47,6 +51,15 @@ class _ReserveGaugeButton extends StatelessWidget {
         ),
       ),
     );
+    return award == null
+        ? gauge
+        : Tooltip(
+            key: awardTooltip,
+            message: award!,
+            preferBelow: false,
+            triggerMode: TooltipTriggerMode.manual,
+            child: gauge,
+          );
   }
 }
 

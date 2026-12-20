@@ -148,10 +148,7 @@ void main() {
       expect(deal.inspect([crown])!.resolutions, hasLength(1));
       expect(deal.play([crown]), isTrue);
       expect(deal.board[crown], isNot(ElementTile.emperor));
-      expect(
-        deal.board.where((tile) => tile == ElementTile.emperor),
-        hasLength(1),
-      );
+      expect(deal.board, isNot(contains(ElementTile.emperor)));
       expect(deal.progress[ElementTile.two], 1);
     },
   );

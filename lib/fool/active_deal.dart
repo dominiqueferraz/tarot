@@ -11,7 +11,8 @@ import 'puzzle_deal.dart';
 
 class ActiveDeal {
   ActiveDeal(this.puzzle, this.save, {this.refillRandom})
-    : _version = puzzle.elements == null ? 1 : 3,
+    : _legacyPowerMoves = 0,
+      _boardVersion = puzzle.elements == null ? 1 : 5,
       ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null {
     if (puzzle.elements != null) _startElements();
   }
@@ -19,15 +20,18 @@ class ActiveDeal {
   ActiveDeal._restore(
     this.puzzle,
     this.save,
-    this._version,
+    this._boardVersion,
     PuzzleDefinition board,
     this.refillRandom, {
     int? refillSeed,
-  }) : elements = board.elements == null
+    required int legacyPowerMoves,
+  }) : _legacyPowerMoves = legacyPowerMoves,
+       elements = board.elements == null
            ? null
            : ElementDeal(
                board,
-               legacyRefills: _version == 1,
+               legacyRefills: _boardVersion == 1,
+               legacyPowerMoves: legacyPowerMoves,
                refillSeed: refillSeed,
              ),
        ranked = board.elements == null ? PuzzleDeal(board) : null;
@@ -39,11 +43,13 @@ class ActiveDeal {
     final seed = random == null
         ? null
         : puzzle.elements!.chooseRefillSeed(random);
-    _version = seed == null ? 3 : 4;
+    _boardVersion = 5;
+    _legacyPowerMoves = 0;
     elements = ElementDeal(puzzle, refillSeed: seed);
   }
 
-  int _version;
+  int _boardVersion;
+  int _legacyPowerMoves;
   final PuzzleDefinition puzzle;
   final Future<void> Function(String?)? save;
   ElementDeal? elements;
@@ -59,19 +65,36 @@ class ActiveDeal {
     Random? refillRandom,
   }) {
     try {
-      final (version, id, actions, refillSeed) = switch (jsonDecode(source)) {
+      final (
+        version,
+        id,
+        actions,
+        refillSeed,
+        legacyMoves,
+      ) = switch (jsonDecode(source)) {
         [int version, String id, List actions]
             when version >= 1 && version <= 3 =>
-          (version, id, actions, null),
-        [4, String id, List actions, int seed]
-            when seed >= 0 && seed < 0x100000000 =>
-          (4, id, actions, seed),
+          (version, id, actions, null, _paidMoves(actions)),
+        [4, String id, List actions, int seed] when _validSeed(seed) => (
+          4,
+          id,
+          actions,
+          seed,
+          _paidMoves(actions),
+        ),
+        [5, String id, List actions, int? seed, int version, int moves]
+            when (seed == null || _validSeed(seed)) &&
+                version >= 1 &&
+                version <= 5 &&
+                moves >= 0 &&
+                moves <= _paidMoves(actions) =>
+          (version, id, actions, seed, moves),
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       if (phase < 0 || phase > unlocked) return null;
       final puzzle = catalog.puzzles[phase];
-      if (version == 4 && puzzle.elements == null) return null;
+      if (version >= 4 && puzzle.elements == null) return null;
       final active = ActiveDeal._restore(
         puzzle,
         save,
@@ -79,6 +102,7 @@ class ActiveDeal {
         catalog.savedDealPuzzle(puzzle, version),
         refillRandom,
         refillSeed: refillSeed,
+        legacyPowerMoves: legacyMoves,
       );
       for (final action in actions) {
         if (!active._replay(action)) return null;
@@ -89,6 +113,11 @@ class ActiveDeal {
       return null;
     }
   }
+
+  static bool _validSeed(int seed) => seed >= 0 && seed < 0x100000000;
+
+  static int _paidMoves(List actions) =>
+      actions.where((action) => action is List && action.length == 3).length;
 
   bool _replay(Object? action) {
     final deal = elements;
@@ -140,10 +169,14 @@ class ActiveDeal {
 
   void checkpoint() => _write(
     jsonEncode([
-      _version,
+      elements == null ? _boardVersion : 5,
       puzzle.id,
       _actions,
-      if (_version == 4) elements!.refillSeed,
+      if (elements case final deal?) ...[
+        deal.refillSeed,
+        _boardVersion,
+        _legacyPowerMoves,
+      ],
     ]),
   );
   void clear() => _write(null);

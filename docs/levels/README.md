@@ -18,6 +18,10 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Diamond and Arcana supply revision
+
+The [diamond and reserve rules](../mechanics.md#arcana-reserve) changed shape resolution and removed trumps from ordinary refills. The empty-reserve campaign audit recorded 77.58% clears over 81,920 simulated first attempts. All 160 boards met their target bands. Rebalancing changed the Salt quota on 024 and the move limits on 046, 048, 050, 091–093, 108, 112, 114, 118 and 131. Checkpoints from earlier versions keep their original quotas and move limits. The old diamond and trump arrival rules reconstruct moves already saved, then the current rules apply. [Campaign audit](../../test/element_play_calibration_test.dart) · [Catalog](../../assets/puzzles/elements.json)
+
 ### Varied free-play refills
 
 Both 256-player cohorts used the [same seed selection as the app](../mechanics.md#playable-fool-prologue). All 160 deals met their target bands over 81,920 simulated first attempts. The overall clear rate was 77.41%, with three-star clears on 27.33% of attempts. The catalog uses calibrated seed sets on 45 deals. Six deals also needed a quota or move-limit change. Saved routes use the authored seed so their board states can be replayed exactly.

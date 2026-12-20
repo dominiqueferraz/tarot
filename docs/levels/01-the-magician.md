@@ -12,7 +12,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 026 · Tram Depot | Practice | Salt, Sulfur, Threes | Use the diamond to collect Salt, or fire the Three separately. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | Fill the blank with four Wands and use the long cross, or take the two element clusters separately. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | Choose between a wide Cups sweep, a diamond for Salt and the two Sulfur clusters. |
-| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Threes | Let Salt age while taking Sulfur, or shuffle the board with the Fool after a card clears an opening. |
+| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Threes | Let Salt age while taking Sulfur, or fire a Three to open another route. |
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Collect the early Sulfur pair or sweep Swords. Tap the Two when its neighbours are useful. |
 | 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire a Four across two cells into the three-stud wall. Use the reopened lane to reach the remaining goals. |
 | 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Either remove a two-stud wall in a single close hit or aim a Four through the long lane to the four-stud sill. |
@@ -37,7 +37,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 
 ### Supply and reprises
 
-The supply includes all four suits, ordinary blanks and ranks from Two through Four outside each deal’s goals. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Fool returns in Clockmakers’ Square, Sawmill Court and Hotel Vestibule. The Magician opens her teaching board in the printshop and returns through the later supplies. Paths and openings stay fixed for retry.
+The supply includes all four suits, ordinary blanks and ranks from Two through Four outside each deal’s goals. Salt and Sulfur enter fresh. Walls stay in their cells until they crumble. The Magician opens her teaching board in the printshop. See [trump supply](../trumps.md) for later placements. Paths and openings stay fixed for retry.
 
 How to Play illustrates the cascade, explains the chapter draw and shows how to place a saved card. The first clear of 046 explains the Magician’s share of future rewards in her chapter. A saved card can be placed and fired during the deal that awarded it. The [reserve regression tests](../../test/arcana_reserve_test.dart) exercise a winning replay with each earned trump across the playable campaign. Use the ordinary campaign calibration for an empty reserve.
 
@@ -53,7 +53,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 026 | 13★★★ | 36★† | 13★★★ | F4 E4 E3 D3 → D3 | 36★† | 10 Salt, 6 Sulfur, 3 Threes | 30★ | 36 / 13 |
 | 027 | 11★★★ | 20★★★ | 11★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 4 Salt, 9 Sulfur, 3 Fours | 11★★★ | 20 / 11 |
 | 028 | 15★★★ | 29★ | 15★★★ | B2 G2 G6 B6 B2 → D2 E3 D4 C3 D2 | 30★† | 13 Salt, 11 Sulfur, 3 Threes | 18★★★ | 17 / 16 |
-| 029 | 13★★★ | 17★★★ | 17★★★ | D2 D1 C1 C2 → A2 B2 B5 A5 A2 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 13★★★ | 23 / 15 |
+| 029 | 12★★★ | 19★★★ | 12★★★ | E4 D4 → B4 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 12★★★ | 19 / 12 |
 | 030 | 17★★★ | 27★ | 24★★ | B2 D2 D5 B5 B2 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 22 / 30 |
 | 031 | 9★★★ | 36★† | 9★★★ | D5 D6 C6 B6 B5 → B4 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 1 Wall | 9★★★ | 9 / 8 |
 | 032 | 16★★★ | 19★★★ | 19★★★ | D2 E2 → D1 D2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 32★ | 16 / 16 |
@@ -64,34 +64,21 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 037 | 17★★★ | 18★★★ | 21★★ | B4 B5 → E5 F6 E7 D6 E5 | 30★† | 13 Salt, 11 Sulfur, 5 Threes | 17★★★ | 27 / 17 |
 | 038 | 16★★★ | 26★ | 26★ | E8 F8 → F1 F2 | 29★† | 4 Salt, 7 Sulfur, 3 Twos, 1 Wall | 19★★★ | 25 / 16 |
 | 039 | 15★★★ | 16★★★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 26★† | 10 Salt, 10 Sulfur, 6 Twos | 15★★★ | 26 / 16 |
-| 040 | 13★★★ | 14★★★ | 20★★★ | D2 C2 B2 B3 → B3 | 30★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 14★★★ | 22 / 14 |
+| 040 | 17★★★ | 22★★ | 16★★★ | E4 → D5 | 30★† | 10 Salt, 9 Sulfur, 5 Threes, 2 Walls | 16★★★ | 22 / 17 |
 | 041 | 16★★★ | 20★★ | 16★★★ | B3 A3 A2 B2 → E1 F1 F2 E2 | 29★† | 12 Salt, 11 Sulfur, 6 Threes | 19★★★ | 21 / 25 |
 | 042 | 15★★★ | 17★★★ | 15★★★ | D7 D6 D5 E5 → E4 | 28★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 28 / 15 |
 | 043 | 14★★★ | 15★★★ | 15★★★ | D6 E6 F6 G6 H6 → B3 C3 C4 | 24★† | 8 Salt, 13 Sulfur, 3 Fours | 15★★★ | 16 / 15 |
-| 044 | 16★★★ | 16★★★ | 16★★★ | D3 D4 D5 E5 → C5 | 26★† | 10 Salt, 10 Sulfur, 4 Threes, 3 Walls | 16★★★ | 22 / 26 |
+| 044 | 16★★★ | 26★† | 16★★★ | B3 C3 D3 E3 → D1 C1 C2 B2 | 26★† | 1 Wall | 16★★★ | 26 / 16 |
 | 045 | 20★★★ | 21★★ | 21★★ | E4 → B4 C4 D4 | 30★† | 10 Salt, 2 Sulfur, 8 Twos, 3 Walls | 24★★ | 22 / 23 |
-| 046 | 15★★★ | 32★† | 15★★★ | G4 D4 D2 G2 G4 → B2 B1 C1 | 32★† | 11 Salt, 10 Sulfur, 3 Twos | 15★★★ | 32 / 15 |
-| 047 | 19★★★ | 25★★ | 25★★ | A2 F2 F3 A3 A2 → D3 D4 C4 | 33★† | 13 Salt, 10 Sulfur, 5 Twos | 25★★ | 33 / 19 |
-| 048 | 12★★★ | 13★★★ | 18★★ | E6 → F3 F2 | 26★† | 2 Salt, 6 Sulfur, 4 Fours, 2 Walls | 18★★ | 12 / 19 |
-| 049 | 9★★★ | 9★★★ | 15★† | D3 → B5 | 15★† | 1 Wall | — | 9 / 12 |
-| 050 | 13★★★ | 21★★ | 21★★ | E6 → C6 C7 B7 | 29★† | 5 Salt, 4 Sulfur, 4 Fours | 13★★★ | 21 / 13 |
+| 046 | 13★★★ | 23★★★ | 13★★★ | G4 D4 D2 G2 G4 → B2 B1 C1 | 36★† | 11 Salt, 4 Sulfur, 3 Twos | 13★★★ | 36 / 13 |
+| 047 | 21★★★ | 17★★★ | 17★★★ | B3 → A3 B3 | 33★† | 13 Salt, 10 Sulfur, 5 Twos | 17★★★ | 17 / 21 |
+| 048 | 13★★★ | 18★★ | 18★★ | E6 → F3 F2 | 25★† | 5 Salt, 7 Sulfur, 4 Fours, 2 Walls | 18★★ | 18 / 13 |
+| 049 | 9★★★ | 10★★★ | 15★† | D3 → B5 | 15★† | 1 Wall | — | 10 / 9 |
+| 050 | 17★★★ | 21★★ | 21★★ | E6 → C6 C7 B7 | 31★† | 5 Salt, 4 Sulfur, 4 Fours | 15★★★ | 21 / 17 |
 
 The revised Sulfur lesson retains the four compulsory moves. Salt and Sulfur can then be finished in either order.
 
-### Power choices
-
-| Level | Trump | Used | Saved | First free firing or repeated card |
-|---|---|---:|---:|---|
-| 029 | Fool | 23★★★ | 15★★★ | A1 on move 4 |
-| 040 | Fool | 19★★★ | 22★★ | F1 on move 3 |
-| 044 | Fool | 15★★★ | 22★ | D5 on move 7 |
-| 046 | Magician | 14★★★ or 19★★★ | 18★★★ | B1 on move 5 or B2 on move 4 |
-| 047 | Magician | 20★★★ | 27★ | D1 on move 4 |
-| 048 | Magician | 15★★★ | 19★★ | E5 on move 5 |
-| 049 | Magician | 12★★ | 9★★★ | D2 on move 4 |
-| 050 | Magician | 14★★★ | 19★★★ | D1 on move 3 |
-
-On 046 the comparison starts after the required Transmute. The recorded loss on 049 leaves one wall.
+The printshop opens with the Magician and the guided Transmute. A saved route uses one of her wildcards to clear the deal. The recorded loss on 049 leaves one wall. [Campaign replays](../../test/magician_campaign_test.dart)
 
 ### Earlier replay and balance evidence
 
@@ -126,13 +113,12 @@ Each row starts from a fresh deal with its fixed seed. The first two routes choo
 | 049 | 7 / 7 / 9 | 13 | 1 stone | 116 / 104 |
 | 050 | 9 / 10 / 11 | 22 | 17 Salt, 3 Sulfur | 242 / 241 |
 
-On 025, the final-move replay spends four turns on the Sulfur lesson and 24 on player choices, earning three stars. On 046, the final-move replay spends one turn on the Magician lesson and 27 on player choices, earning two stars. The touch replay checks the ratings on the result screen and after returning to the path.
+On 025, the final-move replay spends four turns on the Sulfur lesson and 24 on player choices, earning three stars. On 046, the final-move replay starts with the guided Transmute. The touch replay checks the ratings on the result screen and after returning to the path.
 
 In 049 both seven-move clears break the two walls in one move. The nine-move recovery breaks C3 on move one and E5 on move six. The saved loss meets both element quotas and fires both required ranks, leaving E5 standing after move fourteen. On an iPhone 17 simulator (iOS 27.0), the opening Two split two of C3’s three studs. Firing the opening Three crumbled C3 and a Cup fell into its place. The nine-move recovery counted down from two walls to zero in Scenic and Minimal.
 
 The free-play reprises include the diamond around a Three at the tram depot (026), a four-Wand fill and immediate tap in the apothecaries’ arcade (027), the three-segment explosive trace on Switchback Street (037), a three-Wand fill and tap in the type foundry (041), and the four-Wand fill and tap in the courtyard (043). Other recorded openings put a numbered card inside a rectangle in the washhouse (028), reading room (030) and engravers’ arcade (033).
 
-Saved routes clear with the Fool spent or saved in 28 or 20 moves on 029, 24 or 21 on 040, and 23 or 17 on 044. In the printshop (046), firing the returning Magician at E6 on move 11 or E4 on move 4 leads to clears in 24 or 22 moves. Saving her clears in 20. The corresponding counts for using a ball from the Magician or saving her are 17 or 19 on 047, 23 or 23 on 048, 9 or 12 on 049, and 17 or 16 on 050. [Free-play reprise checks](../../test/magician_campaign_test.dart)
 
 ### Earlier app verification
 

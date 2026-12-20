@@ -287,9 +287,21 @@ void main() {
         .where((p) => p.scene.isArchive);
     for (final p in puzzles) {
       for (final (name, offered, kind) in [
-        ('Fool', p.elements!.foolArrival > 0, ElementMove.renew),
-        ('Magician', p.elements!.magicianArrival > 0, ElementMove.transmute),
-        ('Popess', p.elements!.popessArrival > 0, ElementMove.sweep),
+        (
+          'Fool',
+          p.elements!.opening.contains(ElementTile.fool),
+          ElementMove.renew,
+        ),
+        (
+          'Magician',
+          p.elements!.opening.contains(ElementTile.magician),
+          ElementMove.transmute,
+        ),
+        (
+          'Popess',
+          p.elements!.opening.any((tile) => tile.popess),
+          ElementMove.sweep,
+        ),
       ]) {
         if (!offered) continue;
         for (final fire in [true, false]) {
@@ -298,7 +310,7 @@ void main() {
           final key = fire ? 'with$name' : 'without$name';
           for (final step in archivistReplays[p.id]![key]!.split(';')) {
             final s = path(d, step);
-            if (d.lesson == null) {
+            if (d.lesson == null || d.level.optionalGuide) {
               seen |= d.board.any(
                 (t) => switch (kind) {
                   ElementMove.sweep => t.popess,

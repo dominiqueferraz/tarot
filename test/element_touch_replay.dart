@@ -666,8 +666,9 @@ Future<void> checkClosingCascade(
       () => burst.evaluate().isNotEmpty,
       'the closing blast before the result',
     );
-    await tester.pump(const Duration(milliseconds: 145));
     expect(burst, findsOneWidget);
+    final moves = find.byKey(const Key('board-moves'));
+    expect(tester.widget<Text>(moves).data, '0');
     expect(find.byType(PaperDialog), findsNothing);
     await captureFrame?.call('closing-cascade-falling');
   }
@@ -1534,10 +1535,9 @@ Future<void> replayElementChapter(
       );
     }
     final deal = await replay(switch (puzzle.id) {
-      '012' || '018' || '143' => 'alternate',
+      '012' || '018' || '024' || '143' => 'alternate',
       '016' => 'fourRemaining',
       '109' => 'goalOrder',
-      '021' || '024' => 'withFool',
       '044' || '046' => 'lastMove',
       '071' => 'longFill',
       '079' => 'recovery',
@@ -1694,19 +1694,27 @@ Future<void> checkArcanaReserve(
     if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
+  final tooltip = find.text(s.reserveEarned(s.foolChapter));
+  if (!deal.finished) {
+    expect(tooltip, findsOneWidget);
+    expect(
+      tester.getRect(tooltip).bottom,
+      lessThan(tester.getRect(find.byKey(const Key('reserve-gauge'))).top),
+    );
+  }
   if (deal.finished) {
-    expect(find.text(s.reserveAward(s.foolChapter)), findsOneWidget);
+    expect(find.text(s.reserveAward), findsOneWidget);
     expect(find.byType(ArcanaSymbol), findsWidgets);
     expect(find.widgetWithText(DialogAction, s.retry), findsOneWidget);
     await tester.tap(find.widgetWithText(DialogAction, s.retry));
     await tester.pumpAndSettle();
-    expect(find.text(s.reserveAward(s.foolChapter)), findsNothing);
+    expect(find.text(s.reserveAward), findsNothing);
     expect(reserve.count(ElementTile.fool), 1);
     return;
   }
   final teaching = priorAwards < 2;
   expect(
-    find.text(s.reserveHoldLesson(s.foolChapter)),
+    find.text(s.reserveHoldLesson),
     teaching ? findsOneWidget : findsNothing,
   );
   final dest = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
@@ -1724,13 +1732,13 @@ Future<void> checkArcanaReserve(
       await held.up();
       await tester.pumpAndSettle();
       expect(reserve.count(ElementTile.fool), 0);
-      expect(find.text(s.reserveHoldLesson(s.foolChapter)), findsNothing);
+      expect(find.text(s.reserveHoldLesson), findsNothing);
       return;
     }
     await held.up();
     await tester.pumpAndSettle();
     expect(reserve.count(ElementTile.fool), 1);
-    expect(find.text(s.reserveHoldLesson(s.foolChapter)), findsOneWidget);
+    expect(find.text(s.reserveHoldLesson), findsOneWidget);
   }
   await tester.tap(find.byKey(const Key('reserve-gauge')));
   await tester.pumpAndSettle();

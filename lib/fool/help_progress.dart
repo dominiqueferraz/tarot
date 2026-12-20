@@ -73,25 +73,18 @@ enum HelpMechanic {
       if (level.roots.isNotEmpty) elementRoot,
       if (level.hasSilver) elementSilver,
       if (level.maxRank >= 8) elementEight,
-      if (level.opening.contains(ElementTile.lovers) || level.loversArrival > 0)
-        elementLovers,
+      if (level.opening.contains(ElementTile.lovers)) elementLovers,
       if (level.hasTin) elementTin,
       if (level.maxRank >= 7) elementSeven,
-      if (level.opening.contains(ElementTile.pope) || level.popeArrival > 0)
-        elementPope,
+      if (level.opening.contains(ElementTile.pope)) elementPope,
       if (level.maxRank >= 6) elementSix,
-      if (level.opening.contains(ElementTile.emperor) ||
-          level.emperorArrival > 0)
-        elementEmperor,
-      if (level.opening.contains(ElementTile.empress) ||
-          level.empressArrival > 0)
-        elementEmpress,
+      if (level.opening.contains(ElementTile.emperor)) elementEmperor,
+      if (level.opening.contains(ElementTile.empress)) elementEmpress,
       if (level.presses.isNotEmpty) elementPress,
       if (level.opening.contains(ElementTile.mercury)) elementMercury,
       if (level.opening.any((tile) => tile.frozen)) elementIce,
       if (level.maxRank >= 5) elementFive,
-      if (level.opening.any((tile) => tile.popess) || level.popessArrival > 0)
-        elementPopess,
+      if (level.opening.any((tile) => tile.popess)) elementPopess,
       if (level.opening.any((tile) => tile.stamped)) elementStamped,
       if (level.opening.contains(ElementTile.cracked)) elementCracked,
       elementShapes,
@@ -108,8 +101,7 @@ enum HelpMechanic {
         elementSalt,
         elementSaltShapes,
       },
-      if (level.foolArrival > 0 || level.opening.contains(ElementTile.fool))
-        elementFool,
+      if (level.opening.contains(ElementTile.fool)) elementFool,
       if (level.maxRank >= 4) elementFour,
       if (level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
@@ -117,9 +109,7 @@ enum HelpMechanic {
       if (level.ironCells.isNotEmpty) elementIron,
       if (level.opening.contains(ElementTile.stone)) elementStone,
       if (level.sulfurLines) elementSpark,
-      if (level.opening.contains(ElementTile.magician) ||
-          level.magicianArrival > 0)
-        elementMagician,
+      if (level.opening.contains(ElementTile.magician)) elementMagician,
     };
   }
 

@@ -104,7 +104,7 @@ void main() {
           final path = text.split(' ').map(p.size.parseCell).toList();
           final action = d.inspect(path)!;
           if (action.kind == ElementMove.renew) taps++;
-          if (d.lesson == null && action.kind == ElementMove.transmute) {
+          if (action.kind == ElementMove.transmute) {
             transmuted = true;
           }
           if (action.kind == ElementMove.make && d.board[path.last].stamped) {
@@ -139,13 +139,12 @@ void main() {
         if (entry.key == 'fourRemaining') expect(d.remaining, 4);
         if (!d.won || entry.key == 'lastMove') expect(d.remaining, 0);
         if (entry.key == 'recovery') expect(miss, isTrue);
-        if (entry.key == 'otherFiring' && p.awardsFool) expect(taps, 2);
         if (entry.key == 'fillStamp') expect(filledStamp, isTrue);
         if (entry.key == 'withMagician') expect(transmuted, isTrue);
         if (entry.key == 'withoutMagician') expect(transmuted, isFalse);
         if (entry.key == 'withoutFool') expect(taps, 0);
         if (entry.key == 'withFool') {
-          expect(taps, greaterThanOrEqualTo(p.awardsFool ? 2 : 1));
+          expect(taps, greaterThanOrEqualTo(1));
         }
         final progress = Map.of(d.progress);
         final moves = d.moves;
@@ -911,21 +910,24 @@ void main() {
     },
   );
 
-  test('a diamond spends a move even with nothing to purify', () {
+  test('a diamond without targets clears its four tips for one move', () {
     final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
     d.board.fillRange(0, d.board.length, ElementTile.wand);
-    final path = 'D1 F3 D5 B3 D1'.split(' ').map(at).toList();
+    final path = 'D1 E2 F3 E4 D5 C4 B3 C2 D1'.split(' ').map(at).toList();
+    final tips = {'D1', 'F3', 'D5', 'B3'}.map(at).toSet();
     d.board[at('C2')] = ElementTile.wand3;
     d.board[at('D3')] = ElementTile.blank;
     d.board[at('G6')] = ElementTile.wand2;
-    final before = List.of(d.board);
     final stroke = d.inspect(path)!;
-    expect(stroke.firstImpact, isEmpty);
+    expect(stroke.kind, ElementMove.diamond);
+    expect(stroke.firstImpact, tips);
+    expect(stroke.resolutions.single.disappearing, tips);
     expect(stroke.resolutions.single.absorbed, isEmpty);
     expect(d.play(path), isTrue);
     expect(d.moves, 1);
-    expect(d.board, before);
-    expect(d.progress, isEmpty);
+    expect(d.remaining, d.puzzle.limit - 1);
+    expect(d.arrivals, 4);
+    expect(d.board, containsAll([ElementTile.wand3, ElementTile.wand2]));
   });
 
   test('a cascade fires each card once and overlapping blasts damage Salt per card', () {

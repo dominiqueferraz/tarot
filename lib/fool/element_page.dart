@@ -530,7 +530,8 @@ class _ElementPageState extends State<ElementPage>
   ElementTile? _placing, _award, _wheelLesson;
   int? _feedbackCell;
   double? _rolledChance;
-  Timer? _gaugeTimer;
+  Timer? _gaugeTimer, _awardTimer;
+  final _awardTooltip = GlobalKey<TooltipState>();
   bool _showSuggestions = false;
   bool _explainedChance = false;
   bool get hasReserve =>
@@ -705,6 +706,7 @@ class _ElementPageState extends State<ElementPage>
     WidgetsBinding.instance.removeObserver(this);
     _reserveHold?.cancel();
     _gaugeTimer?.cancel();
+    _awardTimer?.cancel();
     evaporation.dispose();
     focus.dispose();
     super.dispose();
@@ -977,14 +979,25 @@ class _ElementPageState extends State<ElementPage>
       roll.card == null ? BoardSound.charge : BoardSound.award,
       layer: roll.card == null ? SoundLayer.motion : SoundLayer.detail,
     );
-    if (halfRate && roll.card == null && _award != null) return true;
+    if (halfRate &&
+        roll.card == null &&
+        (_award != null || _wheelLesson != null)) {
+      return true;
+    }
     _gaugeTimer?.cancel();
-    _award = roll.card;
     _wheelLesson = roll.teachWheel ? roll.card : null;
     _rolledChance = roll.card == null ? null : roll.chance;
-    if (!_explainedChance || roll.card != null) _feedbackCell = cell;
+    if (!_explainedChance && roll.card == null) _feedbackCell = cell;
     _explainedChance = true;
-    if (roll.card != null) {
+    if (roll.card case final card?) {
+      _award = card;
+      _awardTimer?.cancel();
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _awardTooltip.currentState?.ensureTooltipVisible();
+      });
+      _awardTimer = Timer(const Duration(milliseconds: 2400), () {
+        if (mounted) setState(() => _award = null);
+      });
       _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
         if (mounted) setState(() => _rolledChance = null);
       });
@@ -1086,25 +1099,6 @@ class _ElementPageState extends State<ElementPage>
                     Flexible(child: Text(s.journeyFragmentFound)),
                   ],
                 ),
-              if (_feedbackCell != null &&
-                  _award != null &&
-                  _wheelLesson == null)
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SizedBox.square(
-                      dimension: 32,
-                      child: ElementGlyph(_award!, widget.artwork),
-                    ),
-                    Flexible(
-                      child: Text(
-                        s.reserveEarned(
-                          _displayCard(_award!).localizedTitle(context)!,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
               if (_wheelLesson case final card?) _awardLesson(s, card),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
@@ -1129,12 +1123,16 @@ class _ElementPageState extends State<ElementPage>
       );
       if (!mounted) return;
       if (retry == true) {
+        _gaugeTimer?.cancel();
+        _awardTimer?.cancel();
         _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _placing = null;
           _wheelLesson = null;
+          _award = null;
+          _rolledChance = null;
           _feedbackCell = null;
           _showSuggestions = _canSuggest;
         });
@@ -1151,7 +1149,7 @@ class _ElementPageState extends State<ElementPage>
         active: true,
         child: _ReservePlacementDemo(widget.artwork, card: card),
       ),
-      Text(s.reserveAward(_displayCard(card).localizedTitle(context)!)),
+      Text(s.reserveAward),
     ],
   );
 
@@ -1406,7 +1404,8 @@ class _ElementPageState extends State<ElementPage>
                   widget.artwork,
                   widget.catalog,
                 ),
-                remaining: deal.remaining,
+                remaining:
+                    deal.remaining - (firing != null && !deal.finished ? 1 : 0),
                 goals: (_) => ElementGoals(
                   puzzle,
                   widget.artwork,
@@ -1416,6 +1415,12 @@ class _ElementPageState extends State<ElementPage>
                     ? _ReserveGaugeButton(
                         chapter: chapter,
                         chance: _rolledChance ?? widget.reserve!.chance,
+                        awardTooltip: _awardTooltip,
+                        award: _award == null
+                            ? null
+                            : s.reserveEarned(
+                                _displayCard(_award!).localizedTitle(context)!,
+                              ),
                         onOpen: (anchor) {
                           if (pointer == null && path.isEmpty) {
                             _openWheel(anchor);
@@ -2500,15 +2505,8 @@ class _ElementPageState extends State<ElementPage>
                     explanation: _placing != null
                         ? s.reservePlace
                         : holdCell != null
-                        ? s.reserveHoldLesson(
-                            _displayCard(_wheelLesson!)
-                                .localizedTitle(context)!,
-                          )
-                        : _award == null
-                        ? s.reserveMiss
-                        : s.reserveEarned(
-                            _displayCard(_award!).localizedTitle(context)!,
-                          ),
+                        ? s.reserveHoldLesson
+                        : s.reserveMiss,
                   ),
                 ),
               if (guided != null)

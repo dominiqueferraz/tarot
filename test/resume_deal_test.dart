@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter/services.dart';
@@ -85,6 +86,64 @@ void main() {
     expect(restored.elements!.board, puzzle.elements!.opening);
     expect(restored.elements!.legacyRefills, isFalse);
   });
+
+  test(
+    'an older checkpoint keeps its past refill and uses current rules next',
+    () async {
+      final source = jsonDecode(
+        await rootBundle.loadString(PuzzleCatalog.assetPath),
+      ) as Map<String, dynamic>;
+      final puzzle = PuzzleCatalog.parse(
+        jsonEncode({
+          ...source,
+          'diamondFrom': '022',
+          'puzzles': [
+            {
+              'id': '022',
+              'scene': 'acrossTheWeir',
+              'textKey': 'slackWater',
+              'board': ['WOCSO', 'COWOC', 'WWOWS', 'CSWCC', 'SWCCC'],
+              'goals': {'W': 18, 'C': 12},
+              'seed': 10,
+              'maxRank': 0,
+              'saltEvery': 0,
+              'foolArrival': 1,
+              'magicianArrival': 3,
+              'lesson': [],
+              'moves': 30,
+            },
+          ],
+        }),
+      );
+      final size = puzzle.puzzles.single.size;
+      final past = ['E4', 'E5'].map(size.parseCell).toList();
+      final next = ['C2', 'D3', 'C4', 'B3', 'C2'].map(size.parseCell).toList();
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([
+          3,
+          '022',
+          [
+            [past, false, false],
+          ],
+        ]),
+        puzzle,
+        0,
+        (value) async => saved = value,
+      )!;
+      final deal = active.elements!;
+      expect(deal.board, contains(ElementTile.fool));
+      expect(deal.board, isNot(contains(ElementTile.magician)));
+      expect(deal.play(next), isTrue);
+      expect(deal.arrivals, 6);
+      expect(deal.board, isNot(contains(ElementTile.magician)));
+      active.move(next);
+      await active.pending;
+      final resumed = ActiveDeal.restore(saved!, puzzle, 0, null)!.elements!;
+      expect(resumed.board, deal.board);
+      expect(resumed.remaining, deal.remaining);
+    },
+  );
 
   test('resuming keeps the saved quota and retry uses the current quota', () {
     final active = ActiveDeal.restore('[2,"013",[]]', catalog, 12, null)!;

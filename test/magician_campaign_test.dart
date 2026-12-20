@@ -175,17 +175,12 @@ void main() {
     },
   );
 
-  test('each winter Fool supply clears with a shuffle or while saving it', () {
-    for (final id in ['029', '040', '044']) {
-      for (final route in ['withFool', 'withoutFool']) {
-        var seen = false, shuffles = 0;
-        replay(id, route, (deal, action) {
-          seen |= deal.board.contains(ElementTile.fool);
-          if (action.kind == ElementMove.renew) shuffles++;
-        });
-        expect(seen, isTrue, reason: '$id $route');
-        expect(shuffles, route == 'withFool' ? 1 : 0, reason: '$id $route');
-      }
+  test('workshop refills do not deal powers', () {
+    const trumps = [ElementTile.fool, ElementTile.magician];
+    for (final id in ['029', '040', '044', '047', '048', '049', '050']) {
+      replay(id, 'clear', (deal, _) {
+        expect(deal.board.where(trumps.contains), isEmpty, reason: id);
+      });
     }
   });
 
@@ -208,32 +203,19 @@ void main() {
     expect(deal.won, isFalse);
   });
 
-  test('the first Transmute and the returning Magician have winning uses', () {
-    final awardFirings = <(int, int)>{};
-    for (final id in ['046', '047', '048', '049', '050']) {
-      for (final route in [
-        'withMagician',
-        'withoutMagician',
-        if (id == '046') 'otherFiring',
-      ]) {
-        var offered = false, fired = false, usedBall = false;
-        replay(id, route, (deal, action) {
-          if (deal.lesson != null) return;
-          offered |= deal.board.contains(ElementTile.magician);
-          if (fired) {
-            usedBall |= action.path.any(
-              (c) => deal.board[c] == ElementTile.wild,
-            );
-          }
-          if (action.kind != ElementMove.transmute) return;
-          fired = true;
-          if (id == '046') awardFirings.add((deal.moves, action.path.first));
-        });
-        expect(offered, isTrue, reason: '$id $route');
-        expect(fired, route != 'withoutMagician', reason: '$id $route');
-        if (fired) expect(usedBall, isTrue, reason: '$id $route');
+  test('the opening Transmute leads to a clear using a wildcard', () {
+    var fired = false, usedBall = false;
+    replay('046', 'withMagician', (deal, action) {
+      if (fired) {
+        expect(deal.board, isNot(contains(ElementTile.magician)));
+        usedBall |= action.path.any((c) => deal.board[c] == ElementTile.wild);
       }
-    }
-    expect(awardFirings, hasLength(2));
+      if (action.kind == ElementMove.transmute) {
+        expect(deal.moves, 0);
+        fired = true;
+      }
+    });
+    expect(fired, isTrue);
+    expect(usedBall, isTrue);
   });
 }

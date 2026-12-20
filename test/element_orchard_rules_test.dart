@@ -473,13 +473,12 @@ void main() {
     expect(deal.presses, {at('C3')});
     expect(deal.board[at('A6')], ElementTile.copperIngot);
   });
-  test('the Empress arrives on the authored refill and a retry repeats it', () {
+  test('ordinary refills and retries never supply the Empress', () {
     final one = fixture({}, empressArrival: 1);
     final two = fixture({}, empressArrival: 1);
     for (final deal in [one, two]) {
       expect(deal.play(route('A1 A2')), isTrue);
-      expect(deal.board.where((t) => t == ElementTile.empress), hasLength(1));
-      expect(deal.board[at('A2')], ElementTile.empress);
+      expect(deal.board, isNot(contains(ElementTile.empress)));
     }
     expect(one.board, two.board);
     expect(one.arrivals, two.arrivals);

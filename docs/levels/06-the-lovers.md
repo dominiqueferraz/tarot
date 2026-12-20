@@ -4,7 +4,7 @@ The boatbuilder and ferryman restore the crossing between the two banks. [Campai
 
 ## Authored deals
 
-Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any suit. Extra targets appear beside the rank. The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits, blanks and unlocked ranks outside the goals can fall. The rank ceiling rises from Seven to Eight at 146. Only the first shot of 141 is compulsory. The 151 guide is optional and its refill offers a second copy of the Lovers. The encounter uses ordinary goals.
+Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any suit. Extra targets appear beside the rank. The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits, blanks and unlocked ranks outside the goals can fall. The rank ceiling rises from Seven to Eight at 146. Only the first shot of 141 is compulsory. The 151 guide is optional. The encounter uses ordinary goals.
 
 | Place and errand | Role | Rank and extra goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
@@ -45,7 +45,7 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 148 | 11★★★ | 33★ | 15★★★ | F5 E5 E4 E3 F3 → F4 | 36★† | 4 Salt, 6 Sulfur, 2 Fours, 3 Copper | 15★★★ |
 | 149 | 7★★★ | 7★★★ | 11★ | B2 A2 A3 → D3 | 13★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 9★★ |
 | 150 | 13★★★ | 14★★★ | 13★★★ | F3 F4 E4 E3 D3 C3 → B4 | 36★† | 9 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 14★★★ |
-| 151 | 11★★★ | 19★★★ | 13★★★ | E4 E3 → C2 F2 F3 C3 C2 | 34★† | 6 Salt, 3 Sulfur, 3 Fives | 11★★★ |
+| 151 | 15★★★ | 23★★ | 23★★ | C3 C2 → F5 | 34★† | 2 Salt, 4 Sulfur, 3 Fives, 3 Silver | 23★★ |
 | 152 | 16★★★ | 36★† | 16★★★ | F3 F4 G4 G5 → G5 | 36★† | 4 Salt, 6 Sulfur, 5 Threes | 16★★★ |
 | 153 | 11★★★ | 11★★★ | 11★★★ | C5 B5 B4 → F3 | 31★† | 5 Salt, 2 Fives | 8★★★ |
 | 154 | 9★★★ | 13★ | 10★★★ | C5 F3 → B7 B6 A6 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 12★★ |

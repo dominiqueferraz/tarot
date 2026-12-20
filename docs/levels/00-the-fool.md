@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank. The archived rank
 
 ## Fool redesign
 
-All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
@@ -30,15 +30,15 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1. Use the diamond for Salt and fire the card separately. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Choose between a Salt trace and preparing a Three. A Two can still hit an adjacent grain. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. Decide when to use the returning Fool. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3 and close A2–E2–E4–A4–A2. The Wands rectangle fires a matching card to charge the reserve. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
-| 024 · Far Bank | Encounter | Salt, Fours | Choose whether to keep a Salt cluster or use the Fool to rearrange both banks. Keep a Two for the near bank or use a Four to reach deeper into it. |
+| 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Later Fool arrivals are specified in the supply for 022 and 024. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Other levels draw from the pieces already introduced.
 
 ### Replay evidence
 
@@ -61,27 +61,19 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 013 | 7★★★ | 8★★★ | 21★★★ | B4 B3 → E4 E5 | 32★† | 3 Salt, 3 Threes | 7★★★ | 25 / 8 |
 | 014 | 4★★★ | 7★★★ | 8★★★ | F5 E5 → E5 | 35★† | 5 Salt, 3 Twos | 10★★★ | 5 / 10 |
 | 015 | 10★★★ | 31★ | 10★★★ | C5 C4 → A4 B4 | 32★† | 8 Salt, 3 Threes | 10★★★ | 8 / 31 |
-| 016 | 12★★★ | 12★★★ | 16★★★ | B5 B6 → D1 E1 | 36★† | 10 Salt, 4 Twos | 12★★★ | 35 / 12 |
+| 016 | 12★★★ | 12★★★ | 16★★★ | B5 B6 → D1 E1 | 36★† | 10 Salt, 4 Twos | 12★★★ | 21 / 12 |
 | 017 | 15★★★ | 23★★ | 15★★★ | A2 G2 G4 A4 A2 → B3 F3 F4 B4 B3 | 31★† | 10 Salt, 5 Twos | 27★ | 18 / 27 |
-| 018 | 9★★★ | 13★★★ | 9★★★ | D5 E6 D7 C6 D5 → A4 D4 D5 A5 A4 | 34★† | 11 Salt, 3 Threes | 20★★★ | 13 / 9 |
+| 018 | 10★★★ | 13★★★ | 13★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 34★† | 11 Salt, 3 Threes | 20★★★ | 13 / 10 |
 | 019 | 10★★★ | 10★★★ | 10★★★ | C5 → D4 E5 D6 C5 D4 | — | 1 Salt | 33★ | 33 / 10 |
 | 020 | 4★★★ | 9★★★ | 9★★★ | A3 A2 → C3 | — | 7 Salt, 3 Threes | 14★★★ | 9 / 13 |
-| 021 | 10★★★ | 13★★★ | 14★★★ | A4 B4 B5 A5 A4 → D5 | 36★† | 9 Salt, 3 Twos | 13★★★ | 13 / 10 |
-| 022 | 7★★★ | 21★★ | 19★★★ | A2 D2 D3 A3 A2 → G4 F4 F3 | 30★† | 1 Salt, 3 Threes | 9★★★ | 10 / 7 |
+| 021 | 10★★★ | 14★★★ | 14★★★ | A4 B4 B5 A5 A4 → D5 | 36★† | 9 Salt, 3 Twos | 13★★★ | 14 / 10 |
+| 022 | 7★★★ | 9★★★ | 7★★★ | D3 D2 E2 E1 → B2 B1 | 30★† | 1 Salt, 3 Threes | 9★★★ | 10 / 7 |
 | 023 | 8★★★ | 7★★★ | 10★★★ | E3 E4 E5 → F3 E3 | 31★† | 3 Salt, 2 Fours | 13★★★ | 7 / 9 |
-| 024 | 9★★★ | 7★★★ | 7★★★ | F6 F7 G7 G6 G5 → E2 | 23★† | 10 Salt, 3 Fours | — | 7 / 9 |
+| 024 | 7★★★ | 7★★★ | 7★★★ | F6 F7 G7 G6 G5 → E2 | 23★† | 11 Salt, 3 Fours | — | 9 / 23 |
 
 The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.
 
-### Power choices
-
-| Level | Trump | Used | Saved | First free firing or repeated card |
-|---|---|---:|---:|---|
-| 021 | Fool | 12★★★ or 11★★★ | 8★★★ | A2 on move 8 or D2 on move 5 |
-| 022 | Fool | 14★★★ | 10★★★ | E2 on move 4 |
-| 024 | Fool | 9★★★ | 7★★★ | E4 on move 4 |
-
-At 021, compare the second Fool with saving it after the compulsory opening shuffle. The Salt diamond hits every grain. The Swords square arms matching cards.
+The Landing Light opens with the Fool. Subsequent placements use the [Arcana reserve](../mechanics.md#arcana-reserve).
 
 ### Earlier balance evidence
 
