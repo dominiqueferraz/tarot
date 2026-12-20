@@ -7,7 +7,7 @@ class _ReserveGaugeButton extends StatelessWidget {
     required this.onOpen,
   });
 
-  final int chance;
+  final double chance;
   final ChapterPainting chapter;
   final ValueChanged<Rect> onOpen;
 

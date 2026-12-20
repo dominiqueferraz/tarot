@@ -57,6 +57,58 @@ void main() {
   ).puzzles.single;
   final puzzle = fixture();
   final at = puzzle.size.parseCell;
+  for (final win in [true, false]) {
+    test(
+      'closing cascade keeps the ${win ? 'win' : 'loss'} and stops drawing',
+      () {
+        final deal = ElementDeal(fixture(rankGoals: false));
+        for (final label in ['A1', 'D1', 'H2', 'A6', 'D6', 'H8']) {
+          deal.board[at(label)] = ElementTile.wand4;
+        }
+        expect(deal.finishCascade(), isNull);
+        if (win) deal.progress.addAll(deal.level.goals);
+        deal.moves = win ? 4 : deal.puzzle.limit;
+        final moves = deal.moves;
+        final stars = deal.stars;
+        final progress = Map.of(deal.progress);
+        final openings = deal.board.where((tile) => tile.numbered).length;
+        final vacancies = deal.board
+            .where((tile) => tile == ElementTile.water)
+            .length;
+
+        final closing = deal.finishCascade()!;
+        final waves = closing.resolutions;
+        final frames = waves.map((wave) => wave.refillBefore!).toList();
+        expect(
+          frames.first.armed,
+          ['A1', 'D1', 'H2', 'A6', 'D6', 'H8'].map(at),
+        );
+        expect(
+          waves.where((wave) => wave.origin != null).length,
+          greaterThan(openings),
+        );
+        int emptyCells(List<ElementTile> board) =>
+            board.where((tile) => tile == ElementTile.water).length;
+        expect(
+          frames.take(4).map((frame) => emptyCells(frame.board)),
+          everyElement(vacancies),
+        );
+        var empty = vacancies;
+        for (final frame in frames.skip(4)) {
+          expect(emptyCells(frame.board), greaterThan(empty));
+          empty = emptyCells(frame.board);
+        }
+        expect(emptyCells(deal.board), greaterThan(empty));
+        expect(deal.board.any((tile) => tile.numbered), isFalse);
+        expect(deal.finishCascade(), isNull);
+        expect(deal.won, win);
+        expect(deal.moves, moves);
+        expect(deal.stars, stars);
+        expect(deal.progress, progress);
+      },
+    );
+  }
+
   final atC4 = {
     6: {'A2', 'B3', 'D3', 'E2', 'B5', 'D5', 'A6', 'E6'},
     5: {'B3', 'C3', 'D3', 'B4', 'D4', 'B5', 'C5', 'D5'},

@@ -528,7 +528,8 @@ class _ElementPageState extends State<ElementPage>
   bool shuffled = false;
   int? _cascadeChoiceCell;
   ElementTile? _placing, _award, _wheelLesson;
-  int? _feedbackCell, _rolledChance;
+  int? _feedbackCell;
+  double? _rolledChance;
   Timer? _gaugeTimer;
   bool _showSuggestions = false;
   bool _explainedChance = false;
@@ -793,47 +794,7 @@ class _ElementPageState extends State<ElementPage>
     }
     _shapeFeedback.update(null);
     if (animate && accepted && action.resolutions.isNotEmpty) {
-      final hitDuration = GameMotion.durationOf(
-        context,
-        Duration(
-          milliseconds: switch (action.kind) {
-            ElementMove.trace => 320,
-            ElementMove.renew => 620,
-            _ => 460,
-          },
-        ),
-      );
-      final refillDuration = GameMotion.durationOf(
-        context,
-        const Duration(milliseconds: 400),
-      );
-      setState(() {
-        firing = action;
-        path = [];
-        pointer = null;
-      });
-      try {
-        for (final (index, resolution) in action.resolutions.indexed) {
-          if (resolution.refillBefore != null) {
-            setState(() {
-              _wave = index;
-              _falling = true;
-            });
-            evaporation.duration = refillDuration;
-            await evaporation.forward(from: 0).orCancel;
-          }
-          setState(() {
-            _wave = index;
-            _falling = false;
-          });
-          if (index > 0) _playWave(sounds[index]);
-          evaporation.duration = hitDuration;
-          await evaporation.forward(from: 0).orCancel;
-        }
-      } on TickerCanceled {
-        return;
-      }
-      if (!mounted) return;
+      if (!await _animateResolutions(action, sounds) || !mounted) return;
     }
     final learned = HelpMechanic.elementLesson(deal, action);
     final askAboutSpeed =
@@ -843,36 +804,14 @@ class _ElementPageState extends State<ElementPage>
         !widget.helpProgress.revealed.contains(HelpMechanic.elementCascade);
     final played = deal.play(route, showSpread: animate);
     if (played) {
-      final roll = hasReserve
-          ? widget.reserve!.resolve(
-              action!,
-              widget.earnedArcana,
-              chapterCard: widget.puzzle.chapterArcana,
-            )
-          : null;
-      if (roll?.card != null) {
-        _playSound(BoardSound.award, layer: SoundLayer.detail);
-      } else if (roll != null) {
-        _playSound(BoardSound.charge);
-      } else if (animate &&
+      final rolled = _rollReserve(action!, route.last);
+      if (!rolled &&
+          animate &&
           !deal.finished &&
           sounds.length == 1 &&
           sounds.first.detail == null &&
           deal.lastSpread == null) {
         if (settlementSound(deal) case final sound?) _playSound(sound);
-      }
-      if (roll != null) {
-        _gaugeTimer?.cancel();
-        _award = roll.card;
-        _wheelLesson = roll.teachWheel ? roll.card : null;
-        _rolledChance = roll.card == null ? null : roll.chance;
-        if (!_explainedChance || roll.card != null) _feedbackCell = route.last;
-        _explainedChance = true;
-        if (roll.card != null) {
-          _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
-            if (mounted) setState(() => _rolledChance = null);
-          });
-        }
       }
       if (deal.finished) {
         if (deal.won) {
@@ -889,9 +828,6 @@ class _ElementPageState extends State<ElementPage>
       _revealLesson();
     }
     setState(() {
-      if (played && askAboutSpeed) {
-        _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
-      }
       firing = null;
       spreading = played ? deal.lastSpread : null;
       settlingBeforeSpread = spreading != null;
@@ -944,7 +880,116 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
-    if (played && _cascadeChoiceCell == null) _finishDeal();
+    if (!played) return;
+    if (deal.finishCascade() case final finale?) {
+      shuffled = false;
+      final sounds = _cascadeSounds.stroke(
+        deal,
+        finale,
+        widget.musicPosition?.call() ?? Duration.zero,
+      );
+      _playWave(animate ? sounds.first : sounds.last);
+      if (animate) {
+        if (!await _animateResolutions(finale, sounds) || !mounted) return;
+        setState(() {
+          firing = null;
+          settling = true;
+        });
+        evaporation.duration = GameMotion.durationOf(context, normalFall);
+        try {
+          await evaporation.forward(from: 0).orCancel;
+        } on TickerCanceled {
+          return;
+        }
+        if (!mounted) return;
+      }
+      setState(() {
+        settling = false;
+        _rollReserve(finale, route.last, halfRate: true);
+      });
+    }
+    if (askAboutSpeed) {
+      setState(() {
+        _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
+      });
+    } else {
+      _finishDeal();
+    }
+  }
+
+  Future<bool> _animateResolutions(
+    ElementStroke action,
+    List<WaveAudio> sounds,
+  ) async {
+    final hitDuration = GameMotion.durationOf(
+      context,
+      Duration(
+        milliseconds: switch (action.kind) {
+          ElementMove.trace => 320,
+          ElementMove.renew => 620,
+          _ => 460,
+        },
+      ),
+    );
+    final refillDuration = GameMotion.durationOf(
+      context,
+      const Duration(milliseconds: 400),
+    );
+    setState(() {
+      firing = action;
+      path = [];
+      pointer = null;
+    });
+    try {
+      for (final (index, resolution) in action.resolutions.indexed) {
+        if (resolution.refillBefore?.falls.isNotEmpty == true) {
+          setState(() {
+            _wave = index;
+            _falling = true;
+          });
+          evaporation.duration = refillDuration;
+          await evaporation.forward(from: 0).orCancel;
+        }
+        setState(() {
+          _wave = index;
+          _falling = false;
+        });
+        if (index > 0) _playWave(sounds[index]);
+        evaporation.duration = hitDuration;
+        await evaporation.forward(from: 0).orCancel;
+      }
+    } on TickerCanceled {
+      return false;
+    }
+    return true;
+  }
+
+  bool _rollReserve(ElementStroke action, int cell, {bool halfRate = false}) {
+    if (!hasReserve) return false;
+    final roll = widget.reserve!.resolve(
+      action,
+      widget.earnedArcana,
+      chapterCard: widget.puzzle.chapterArcana,
+      halfRate: halfRate,
+    );
+    if (roll == null) return false;
+    _playSound(
+      roll.card == null ? BoardSound.charge : BoardSound.award,
+      layer: roll.card == null ? SoundLayer.motion : SoundLayer.detail,
+    );
+    if (halfRate && roll.card == null && _award != null) return true;
+    _gaugeTimer?.cancel();
+    _award = roll.card;
+    _wheelLesson = roll.teachWheel ? roll.card : null;
+    _rolledChance = roll.card == null ? null : roll.chance;
+    if (!_explainedChance || roll.card != null) _feedbackCell = cell;
+    _explainedChance = true;
+    if (roll.card != null) {
+      _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
+        if (mounted) setState(() => _rolledChance = null);
+      });
+    }
+    return true;
   }
 
   void _answerSlowMode(bool slow) {

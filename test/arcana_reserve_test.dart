@@ -362,6 +362,31 @@ void main() {
     },
   );
 
+  test('half-rate cascade charges persist without rounding', () async {
+    var saved = <String>[];
+    final reserve = ArcanaReserve(
+      random: _HighestRoll(),
+      save: (snapshot) async => saved = snapshot,
+    );
+    const earned = [ElementTile.fool];
+    for (final (stroke, expected) in [
+      (smallCascade(), 10.0),
+      (suggestedCascade(), 27.5),
+      (chain(['A2 D2 D3 A3 A2', 'D3 D4 D5 E5'], 'A2 D2 D5 A5 A2'), 52.5),
+    ]) {
+      final roll = reserve.resolve(
+        stroke,
+        earned,
+        chapterCard: ElementTile.fool,
+        halfRate: true,
+      )!;
+      expect(roll.chance, expected);
+      expect(roll.card, isNull);
+    }
+    await reserve.pendingSave;
+    expect(ArcanaReserve(saved: saved).chance, 52.5);
+  });
+
   test('misses survive restoration and guarantee an unlocked card on the fifth small cascade', () async {
     final stroke = smallCascade();
     var saved = <String>[];

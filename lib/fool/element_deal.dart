@@ -1081,12 +1081,34 @@ class ElementDeal {
     };
   }
 
+  ElementStroke? finishCascade() {
+    if (!finished) return null;
+    final cards = _numberedCells.toSet();
+    if (cards.isEmpty) return null;
+    return _resolve(ElementMove.tap, [cards.first], {}, cards, finishing: true);
+  }
+
+  Iterable<int> get _numberedCells => board.indexed
+      .where((entry) => entry.$2.numbered)
+      .map((entry) => entry.$1);
+
+  ElementRefill _refillFrame(List<int> armed, Map<int, int> falls) => (
+    board: List.of(board),
+    falls: Map.of(falls),
+    wallStrength: Map.of(_wallStrength),
+    rooted: Set.of(rooted),
+    presses: Set.of(presses),
+    armed: List.of(armed),
+    progress: Map.of(progress),
+  );
+
   ElementStroke _resolve(
     ElementMove kind,
     List<int> path,
     Set<int> shapeCells,
     Set<int> cards, {
     bool prepared = false,
+    bool finishing = false,
     List<List<int>> rays = const [],
     Map<int, int> sparkHits = const {},
   }) {
@@ -1096,7 +1118,7 @@ class ElementDeal {
     ({int origin, ElementTile card, Set<int> cells})? echo;
     var active = this;
     var ageing = <int>{};
-    ElementRefill? refill;
+    ElementRefill? refill = finishing ? _refillFrame(pending, const {}) : null;
     var isShape =
         kind != ElementMove.tap &&
         kind != ElementMove.crackFire &&
@@ -1190,7 +1212,7 @@ class ElementDeal {
         }
       }
       final damage = firingCard?.rank ?? math.max(1, rays.length);
-      final expire = pending.isEmpty && echo == null
+      final expire = !finishing && pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
       stages.add((
@@ -1212,7 +1234,7 @@ class ElementDeal {
         },
         refillBefore: refill,
       ));
-      if (pending.isEmpty && echo == null) {
+      if (!finishing && pending.isEmpty && echo == null) {
         return ElementStroke._(
           kind,
           path,
@@ -1233,7 +1255,7 @@ class ElementDeal {
                 ),
         );
       }
-      if (identical(active, this)) {
+      if (!finishing && identical(active, this)) {
         active = ElementDeal(puzzle, refillBudget: _refillBudget)
           .._copySupplyAndBoard(this);
         ageing = _ageingPieces;
@@ -1246,6 +1268,8 @@ class ElementDeal {
         absorbed: absorbed,
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
+        refill: !finishing || stages.length <= 3,
+        score: !finishing,
         traceForms: isShape || prepared && stages.length == 1
             ? active._wildForms(path)
             : const {},
@@ -1253,19 +1277,22 @@ class ElementDeal {
       );
       if (lesson == null) active._limitRefills(drawn);
       pending = [for (final cell in pending) destinations[cell]!];
+      if (finishing) {
+        pending = {...pending, ..._numberedCells}.toList();
+        if (pending.isEmpty && echo == null) {
+          return ElementStroke._(
+            kind,
+            path,
+            stages.first.targets,
+            resolutions: stages,
+          );
+        }
+      }
       ageing = {
         for (final cell in ageing)
           if (!clear.contains(cell)) destinations[cell]!,
       };
-      refill = (
-        board: List.of(active.board),
-        falls: Map.of(active.fallRows),
-        wallStrength: Map.of(active._wallStrength),
-        rooted: Set.of(active.rooted),
-        presses: Set.of(active.presses),
-        armed: List.of(pending),
-        progress: Map.of(active.progress),
-      );
+      refill = active._refillFrame(pending, active.fallRows);
       isShape = false;
     }
   }
@@ -2232,12 +2259,20 @@ class ElementDeal {
     required int stoneDamage,
     required Map<int, ElementTile> traceForms,
     bool collect = true,
+    bool refill = true,
+    bool score = true,
     Map<int, ElementTile> absorbed = const {},
     Map<int, int> ironHits = const {},
     Set<int> expired = const {},
     Map<int, int>? destinations,
   }) {
-    final holes = {...expired}, held = <int>{};
+    final holes = {
+          ...expired,
+          if (!refill)
+            for (final (cell, tile) in board.indexed)
+              if (tile == ElementTile.water) cell,
+        },
+        held = <int>{};
     final transmute = kind == ElementMove.transmute;
     for (final entry in absorbed.entries) {
       board[entry.key] = entry.value;
@@ -2275,7 +2310,7 @@ class ElementDeal {
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
-        if ((collect || tile.isIron) && level.goals.containsKey(key)) {
+        if (score && (collect || tile.isIron) && level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
       }
@@ -2347,7 +2382,7 @@ class ElementDeal {
             formedAt = cells[j];
           }
           fallRows[cells[j]] = size.rowOf(cells[j]) - size.rowOf(sources[j]);
-        } else {
+        } else if (refill) {
           final tile = _arrival(x, grains, blanks, sulfur, copper);
           board[cells[j]] = tile;
           fallRows[cells[j]] = size.rowOf(cells[j]) + 1 + j - pieces.length;
@@ -2356,6 +2391,8 @@ class ElementDeal {
           if (tile.isCopper) copper++;
           if (tile == ElementTile.blank) blanks++;
           incoming.add(cells[j]);
+        } else {
+          board[cells[j]] = ElementTile.water;
         }
       }
     }

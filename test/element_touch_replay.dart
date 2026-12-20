@@ -599,6 +599,89 @@ Future<void> _pumpToAnimationFrame(
   fail('Missing animation frame: $description');
 }
 
+Future<void> checkClosingCascade(
+  WidgetTester tester, {
+  bool win = false,
+  bool reducedMotion = false,
+  Artwork? loadedArt,
+  String? loadedCatalogSource,
+  Future<void> Function(String)? captureFrame,
+}) async {
+  if (reducedMotion) {
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  }
+  final source = jsonDecode(
+    loadedCatalogSource ?? await rootBundle.loadString(PuzzleCatalog.assetPath),
+  );
+  final item = (source['puzzles'] as List).singleWhere(
+    (p) => p['id'] == '022',
+  ) as Map<String, dynamic>;
+  item
+    ..remove('suggestions')
+    ..remove('openingValues')
+    ..remove('saltStock')
+    ..addAll({
+      'moves': 1,
+      'par': 1,
+      'board': [
+        'WWCSOCW',
+        'CW3WO3S',
+        'SOWCOOW',
+        'CS2WO2W',
+        'WOCSCWS',
+        'W2WCCO2',
+      ],
+      'goals': {'W': win ? 2 : 50},
+      'saltEvery': 0,
+      'foolArrival': 0,
+    });
+  final catalog = PuzzleCatalog.parse(jsonEncode(source));
+  final reserve = ArcanaReserve(random: Random(2));
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: 'en',
+      initialCardEdition: CardEdition.engraved,
+      unlockedPuzzle: '022',
+      reserve: reserve,
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, '022');
+
+  final board = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = board.width / 7;
+  final trace = await tester.startGesture(
+    board.topLeft + Offset(.5, .5) * pitch,
+  );
+  await trace.moveTo(board.topLeft + Offset(1.5, .5) * pitch);
+  await trace.up();
+  final burst = find.byKey(const Key('numbered-card-burst'));
+  if (!reducedMotion) {
+    await _pumpToAnimationFrame(
+      tester,
+      () => burst.evaluate().isNotEmpty,
+      'the closing blast before the result',
+    );
+    await tester.pump(const Duration(milliseconds: 145));
+    expect(burst, findsOneWidget);
+    expect(find.byType(PaperDialog), findsNothing);
+    await captureFrame?.call('closing-cascade-falling');
+  }
+  await tester.pumpAndSettle();
+  final s = lookupAppLocalizations(const Locale('en'));
+  expect(find.widgetWithText(DialogAction, s.returnToPath), findsOneWidget);
+  expect(
+    find.widgetWithText(DialogAction, s.retry),
+    win ? findsNothing : findsOneWidget,
+  );
+  expect(burst, findsNothing);
+  expect(reserve.chance, 25);
+}
+
 Future<void> checkFourRefill(
   WidgetTester tester, {
   Artwork? loadedArt,

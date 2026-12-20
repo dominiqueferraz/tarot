@@ -75,6 +75,15 @@ void main() {
   }
 
   testWidgets(
+    'the closing cascade fires before the results',
+    (tester) => checkClosingCascade(
+      tester,
+      captureFrame: const bool.fromEnvironment('CAPTURE_CLOSING_CASCADE')
+          ? (name) => captureOpening(name, gestureFrame: tester)
+          : null,
+    ),
+  );
+  testWidgets(
     'earn and place a reserve card',
     (tester) => checkArcanaReserve(
       tester,

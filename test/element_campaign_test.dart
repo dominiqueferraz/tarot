@@ -147,6 +147,13 @@ void main() {
         if (entry.key == 'withFool') {
           expect(taps, greaterThanOrEqualTo(p.awardsFool ? 2 : 1));
         }
+        final progress = Map.of(d.progress);
+        final moves = d.moves;
+        d.finishCascade();
+        expect(d.board.any((tile) => tile.numbered), isFalse);
+        expect(d.progress, progress);
+        expect(d.moves, moves);
+        expect(d.stars, expectedStars);
       }
       if (p.difficulty == PuzzleDifficulty.normal) {
         expect(

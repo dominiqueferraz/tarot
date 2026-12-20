@@ -10,7 +10,7 @@ class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
-      _chance = (int.tryParse(saved.first) ?? 0).clamp(0, 99);
+      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.5);
       for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
         _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
@@ -39,8 +39,8 @@ class ArcanaReserve {
   final Random _random;
   final _counts = <ElementTile, int>{};
   int _wheelAwards = 0;
-  int _chance = 0;
-  int get chance => _chance;
+  double _chance = 0;
+  double get chance => _chance;
   int count(ElementTile card) => _counts[card] ?? 0;
   Future<void> pendingSave = Future.value();
 
@@ -53,17 +53,19 @@ class ArcanaReserve {
     return 20;
   }
 
-  ({int chance, ElementTile? card, bool teachWheel})? resolve(
+  ({double chance, ElementTile? card, bool teachWheel})? resolve(
     ElementStroke stroke,
     List<ElementTile> earned, {
     required ElementTile? chapterCard,
+    bool halfRate = false,
   }) {
-    final increase = gain(stroke);
+    final increase = gain(stroke) * (halfRate ? .5 : 1.0);
     if (increase == 0 || earned.isEmpty) return null;
-    final chance = min(100, _chance + increase);
+    final chance = min(100.0, _chance + increase);
+    final scale = chance == chance.truncate() ? 1 : 2;
     ElementTile? card;
     var teachWheel = false;
-    if (chance == 100 || _random.nextInt(100) < chance) {
+    if (chance == 100 || _random.nextInt(100 * scale) < chance * scale) {
       card = drawCard(earned, chapterCard, _random);
       _counts[card] = count(card) + 1;
       if (_wheelAwards < 2) {
@@ -107,7 +109,7 @@ class ArcanaReserve {
 
   void _persist() {
     final snapshot = [
-      '$_chance',
+      _chance.toStringAsFixed(_chance == _chance.truncate() ? 0 : 1),
       for (final card in cards) '${count(card)}',
       'wheel=$_wheelAwards',
     ];

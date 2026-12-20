@@ -111,6 +111,24 @@ void main() {
       },
     );
   }
+  testWidgets(
+    'the last move runs the closing cascade before a loss',
+    (tester) => checkClosingCascade(
+      tester,
+      loadedArt: art,
+      loadedCatalogSource: catalogSource,
+    ),
+  );
+  testWidgets(
+    'a closing win still charges the gauge with reduced motion',
+    (tester) => checkClosingCascade(
+      tester,
+      win: true,
+      reducedMotion: true,
+      loadedArt: art,
+      loadedCatalogSource: catalogSource,
+    ),
+  );
   testWidgets('last-move award demonstrates the wheel in the result', (
     tester,
   ) async {
