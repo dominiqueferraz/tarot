@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+import argparse
+import csv
+import json
+from pathlib import Path
+import sys
+
+FIELDS = (
+    'attempt_id', 'started_at', 'catalog', 'catalog_sha256', 'version',
+    'build_number', 'platform', 'level', 'difficulty', 'entry', 'outcome',
+    'locked', 'previously_cleared', 'layout_seed', 'refill_seed', 'move_limit',
+    'initial_moves', 'final_moves', 'recorded_moves', 'guided_moves',
+    'rejected_strokes', 'reserve_placements', 'resumes', 'stars',
+    'longest_scoreless_run', 'remaining_goals',
+)
+
+
+def read_attempts(paths):
+    latest = {}
+    for path in paths:
+        payload = json.loads(path.read_text(encoding='utf-8'))
+        if payload['schemaVersion'] != 1:
+            raise ValueError(f'{path}: unsupported playthrough export version')
+        for attempt in payload['attempts']:
+            identifier = attempt['id']
+            previous = latest.get(identifier)
+            if previous is None or len(attempt['events']) > len(previous['events']):
+                latest[identifier] = attempt
+    return sorted(latest.values(), key=lambda attempt: (attempt['startedAt'], attempt['id']))
+
+
+def summarize(attempt):
+    level = attempt['level']
+    goals = level['goals']
+    build = attempt['build']
+    initial = state = attempt['initial']
+    moves = guided = rejected = placements = resumes = drought = longest = 0
+    for event in attempt['events']:
+        kind = event['type']
+        after = event.get('state', state)
+        if kind == 'move':
+            moves += 1
+            guided += event['guided']
+            advanced = any(
+                min(after['progress'][goal], quota) > min(state['progress'][goal], quota)
+                for goal, quota in goals.items()
+            )
+            drought = 0 if advanced or event['guided'] else drought + 1
+            longest = max(longest, drought)
+        elif kind == 'rejected':
+            rejected += 1
+        elif kind == 'reserve':
+            placements += 1
+        elif kind == 'resume':
+            resumes += 1
+        state = after
+    remaining = {
+        goal: quota - state['progress'][goal]
+        for goal, quota in goals.items()
+        if state['progress'][goal] < quota
+    }
+    return {
+        'attempt_id': attempt['id'],
+        'started_at': attempt['startedAt'],
+        'catalog': build['catalog'],
+        'catalog_sha256': build.get('catalogSha256'),
+        'version': build.get('version'),
+        'build_number': build.get('buildNumber'),
+        'platform': build.get('platform'),
+        'level': level['id'],
+        'difficulty': level['difficulty'],
+        'entry': attempt['entry'],
+        'outcome': attempt['outcome'],
+        'locked': level['locked'],
+        'previously_cleared': level['previouslyCleared'],
+        'layout_seed': level.get('layoutSeed'),
+        'refill_seed': level.get('refillSeed'),
+        'move_limit': level['moveLimit'],
+        'initial_moves': initial['moves'],
+        'final_moves': state['moves'],
+        'recorded_moves': moves,
+        'guided_moves': guided,
+        'rejected_strokes': rejected,
+        'reserve_placements': placements,
+        'resumes': resumes,
+        'stars': state['stars'],
+        'longest_scoreless_run': longest,
+        'remaining_goals': json.dumps(remaining, separators=(',', ':')),
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description='Summarize Tarot playthrough exports as CSV.')
+    parser.add_argument('exports', nargs='+', type=Path)
+    args = parser.parse_args()
+    try:
+        attempts = read_attempts(args.exports)
+        writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS)
+        writer.writeheader()
+        writer.writerows(summarize(attempt) for attempt in attempts)
+    except (OSError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f'{error}\n')
+
+
+if __name__ == '__main__':
+    main()

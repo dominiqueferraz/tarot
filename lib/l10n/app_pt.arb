@@ -784,5 +784,9 @@
   "printersErrorTitle": "A galeria dos tipógrafos",
   "printersErrorObjective": "Solte os tipos. As letras se rebelaram!",
   "signPainterTitle": "A pintora de letreiros",
-  "signPainterObjective": "Acenda meu sol. Vou emprestá-lo ao inverno."
+  "signPainterObjective": "Acenda meu sol. Vou emprestá-lo ao inverno.",
+  "exportPlaythroughs": "Exportar partidas",
+  "playthroughsExported": "Partidas exportadas.",
+  "noPlaythroughs": "Nenhuma partida registrada ainda.",
+  "exportPlaythroughsFailed": "Não foi possível exportar as partidas."
 }

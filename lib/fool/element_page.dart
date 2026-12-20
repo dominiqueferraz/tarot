@@ -770,6 +770,7 @@ class _ElementPageState extends State<ElementPage>
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
+    final guided = deal.lesson != null && !deal.level.optionalGuide;
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
     late final List<WaveAudio> sounds;
@@ -825,9 +826,16 @@ class _ElementPageState extends State<ElementPage>
           widget.lives.loseLife();
         }
       }
-      widget.active?.move(route);
+      widget.active?.move(
+        route,
+        kind: action.kind.name,
+        guided: guided,
+        waves: action.resolutions.length,
+      );
       widget.helpProgress.reveal(learned);
       _revealLesson();
+    } else if (!deal.finished) {
+      widget.active?.reject(route, guideMismatch: action != null);
     }
     setState(() {
       firing = null;

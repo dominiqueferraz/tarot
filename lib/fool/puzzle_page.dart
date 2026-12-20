@@ -365,11 +365,20 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
 
   void _commit({bool rankUp = false, Duration? releasedAt}) {
     if (!_acceptsInput || _path.isEmpty) return;
+    final guided = _deal.guide != null;
     final turn = _preview == null
         ? null
         : _deal.play(_path, armLink: _linkArmed, rankUp: rankUp);
     if (turn != null) {
-      widget.active?.move(_path, link: _linkArmed, rank: rankUp);
+      widget.active?.move(
+        _path,
+        link: _linkArmed,
+        rank: rankUp,
+        kind: rankUp ? 'rankUp' : turn.stroke.shape?.name,
+        guided: guided,
+      );
+    } else {
+      widget.active?.reject(_path, guideMismatch: guided && _preview != null);
     }
     if (turn?.stroke.isShape == true) _shapeFeedback.release(releasedAt);
     if (turn == null && _path.length > 1) {

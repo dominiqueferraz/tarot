@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:crypto/crypto.dart';
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,6 +11,8 @@ import 'artwork.dart';
 import 'fool/active_deal.dart';
 import 'campaign/campaign_page.dart';
 import 'dialogs.dart';
+import 'diagnostics/playthrough_export.dart';
+import 'diagnostics/playthrough_log.dart';
 import 'fool/chapter_painting.dart';
 import 'display_card.dart';
 import 'fool/arcana_reserve.dart';
@@ -43,9 +47,8 @@ Future<void> main() async {
   List<String>? savedHelp;
   List<String>? savedLives;
   List<String>? savedReserve;
-  final catalog = PuzzleCatalog.parse(
-    await rootBundle.loadString(PuzzleCatalog.assetPath),
-  );
+  final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+  final catalog = PuzzleCatalog.parse(catalogSource);
   final redesigned = catalog.puzzles.first.elements != null;
   final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
   String? savedDeal;
@@ -132,6 +135,17 @@ Future<void> main() async {
   runApp(
     TarotSquaredApp(
       initialLanguage: savedLanguage,
+      playthroughs: PlaythroughLog(
+        build: {
+          'catalog': PuzzleCatalog.assetPath,
+          'catalogSha256': sha256
+              .convert(utf8.encode(catalogSource))
+              .toString(),
+          'version': appBuildName,
+          'buildNumber': appBuildNumber,
+          'platform': defaultTargetPlatform.name,
+        },
+      ),
       refillRandom: math.Random(),
       initialVolumes: volumes,
       saveVolumes: (v) => preferences.setStringList('audioVolumes', [
@@ -220,6 +234,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.reserve,
     this.savedDeal,
     this.saveDeal,
+    this.playthroughs,
     this.refillRandom,
     this.savedLives,
     this.saveLives,
@@ -244,6 +259,7 @@ class TarotSquaredApp extends StatefulWidget {
   final Future<void> Function()? resetProgress;
   final ArcanaReserve? reserve;
   final String? savedDeal;
+  final PlaythroughLog? playthroughs;
   final Future<void> Function(String?)? saveDeal;
   final math.Random? refillRandom;
   final List<String>? savedLives;
@@ -365,6 +381,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         audio: _audio,
         onResetLevels: home ? _resetLevels : null,
         playLockedLevels: home ? _playLockedLevels : null,
+        playthroughs: home ? widget.playthroughs : null,
       ),
     );
     _audio.stopPreview();
@@ -388,6 +405,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
         builder: (context) => CampaignPage(
           resume: resume,
           saveDeal: widget.saveDeal,
+          playthroughs: widget.playthroughs,
           refillRandom: widget.refillRandom,
           audio: _audio,
           catalog: widget.catalog,
@@ -621,10 +639,12 @@ class _SettingsDialog extends StatelessWidget {
     required this.audio,
     required this.onResetLevels,
     required this.playLockedLevels,
+    required this.playthroughs,
   });
 
   final Future<bool> Function()? onResetLevels;
   final ValueNotifier<bool>? playLockedLevels;
+  final PlaythroughLog? playthroughs;
 
   static const languageNames = {
     'en': 'English',
@@ -763,6 +783,8 @@ class _SettingsDialog extends StatelessWidget {
             child: Text(strings.playLockedLevels, style: controlType(18)),
           ),
         ],
+        if (playthroughs case final log?)
+          PlaythroughExport(log: log, padding: rowPadding),
         const Divider(height: 1, color: rule),
         ListTile(
           contentPadding: rowPadding,
@@ -839,11 +861,12 @@ class _SettingsDialog extends StatelessWidget {
         builder: (context) {
           final animation = DefaultTabController.of(context).animation!;
           const displayHeight = 440.0;
-          final gameHeight = onResetLevels == null
+          final baseGameHeight = onResetLevels == null
               ? 184.0
               : playLockedLevels == null
               ? 240.0
               : 296.0;
+          final gameHeight = baseGameHeight + (playthroughs == null ? 0 : 60);
           return AnimatedBuilder(
             animation: animation,
             child: TabBarView(children: [game, display, sound]),

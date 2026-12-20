@@ -840,5 +840,9 @@
   "printersErrorTitle": "Compositors’ Gallery",
   "printersErrorObjective": "Free the type. The letters are revolting!",
   "signPainterTitle": "The Sign Painter",
-  "signPainterObjective": "Light my sun. Winter can borrow it."
+  "signPainterObjective": "Light my sun. Winter can borrow it.",
+  "exportPlaythroughs": "Export playthroughs",
+  "playthroughsExported": "Playthroughs exported.",
+  "noPlaythroughs": "No playthroughs recorded yet.",
+  "exportPlaythroughsFailed": "Could not export playthroughs."
 }

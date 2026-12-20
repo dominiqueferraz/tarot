@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../dialogs.dart';
+import '../diagnostics/playthrough_log.dart';
 import '../fool/active_deal.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
@@ -41,6 +42,7 @@ class CampaignPage extends StatefulWidget {
     this.allowLockedLevels = false,
     this.resume,
     this.saveDeal,
+    this.playthroughs,
     this.refillRandom,
     this.audio,
     this.reserve,
@@ -48,6 +50,7 @@ class CampaignPage extends StatefulWidget {
   });
 
   final ActiveDeal? resume;
+  final PlaythroughLog? playthroughs;
   final Future<void> Function(String?)? saveDeal;
   final math.Random? refillRandom;
   final PuzzleCatalog catalog;
@@ -84,7 +87,11 @@ class _CampaignPageState extends State<CampaignPage> {
       if (!_scroll.hasClients) return;
       final resume = widget.resume;
       if (resume != null) {
-        _play(widget.catalog.puzzles.indexOf(resume.puzzle), resume);
+        _play(
+          widget.catalog.puzzles.indexOf(resume.puzzle),
+          resume,
+          resumed: true,
+        );
       }
       _scroll.jumpTo(
         math.min(
@@ -165,21 +172,41 @@ class _CampaignPageState extends State<CampaignPage> {
       }
       await _play(
         phase,
-        ActiveDeal(puzzle, widget.saveDeal, refillRandom: widget.refillRandom)
-          ..checkpoint(),
+        ActiveDeal(puzzle, widget.saveDeal, refillRandom: widget.refillRandom),
       );
     }
   }
 
-  Future<void> _play(int phase, ActiveDeal active) async {
+  Future<void> _play(
+    int phase,
+    ActiveDeal active, {
+    bool resumed = false,
+  }) async {
     final puzzle = active.puzzle;
     final before = _unlockedIndex;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    final log = widget.playthroughs;
+    if (log != null) {
+      await active.recordWith(
+        log,
+        resumed: resumed,
+        locked: phase > before,
+        previouslyCleared: phase < before,
+        reserve: phase > before || puzzle.elements == null
+            ? null
+            : widget.reserve,
+      );
+      if (!mounted) return;
+      active.checkpoint();
+    } else if (!resumed) {
+      active.checkpoint();
+    }
     final audio = widget.audio;
     audio?.enter(int.tryParse(puzzle.id) ?? 0);
     try {
       await Navigator.of(context).push(_puzzleRoute(phase, active));
     } finally {
+      active.leaveRecording();
       audio?.leave();
       await active.pending;
     }

@@ -76,6 +76,7 @@ bin/flutter devices
 
 - On iOS, run `bin/flutter run --flavor 'Tarot Squared' -d <device-id>` to select the app's Xcode scheme.
 - Add `--dart-define=TAROT_DEBUG_OPTIONS=true` to a playtest build to show **Play locked levels** in the **Game** tab of Settings. It starts on at each launch. Playing ahead leaves campaign and help progress intact and uses the normal lives rules. `bin/archive` disables debug options.
+- For human calibration, see [recording and exporting playthroughs](docs/playthrough-diagnostics.md).
 - The element campaign is the default. Select an earlier catalog with `--dart-define=PUZZLE_CATALOG=assets/puzzles/fool.json` or `--dart-define=PUZZLE_CATALOG=assets/puzzles/marks.json`. The element campaign saves its own progression and stars.
 - On Android, run `bin/flutter run -d <device-id>`. To build a debug APK, run `bin/storage apk`. Android release signing is pending.
 

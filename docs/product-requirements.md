@@ -330,7 +330,7 @@ The [calibration ledger](../test/campaign_difficulty_debt.dart) records reviewed
 
 ## Home, path and album
 
-**Settings.** Offer the same gear on Home, between Home and Help on the Path and beside the level heading in play. Keep progress reset and the playtest unlock switch on Home only. The Game tab contains Slow Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Display tab offers language selection. The Sound tab controls [music and effects](#campaign-audio).
+**Settings.** Offer the same gear on Home, between Home and Help on the Path and beside the level heading in play. Keep progress reset and the playtest unlock switch on Home only. The Game tab contains Slow Mode, the playtest-only **Play locked levels** switch, and the progress reset. Home also offers [playthrough diagnostics](playthrough-diagnostics.md) in the Game tab. The Display tab offers language selection. The Sound tab controls [music and effects](#campaign-audio).
 
 **Slow Mode.** All builds use fast animations by default. Turning on Slow Mode halves their speed. After the first chain reaction finishes at fast speed, a tutorial bubble explains the slower speed and asks the player to choose Fast or Slow. The next hint appears once the player answers. The game remembers the chosen speed. The device’s reduced-motion setting takes precedence.
 
