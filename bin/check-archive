@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+
+swift bin/check-audio.swift assets/audio/*.flac
+bin/flutter gen-l10n
+exec bin/flutter test \
+  test/archive_content_test.dart \
+  test/campaign_audio_test.dart \
+  test/chapter_panorama_test.dart \
+  test/app_test.dart \
+  test/arcana_names_test.dart \
+  test/element_campaign_test.dart \
+  test/guide_hint_test.dart

@@ -1,0 +1,47 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/chapter_panorama.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final readme = File('README.md').readAsStringSync();
+
+  test('local README links resolve', () {
+    for (final link in RegExp(r'\]\(([^)]+)\)').allMatches(readme)) {
+      final uri = Uri.parse(link[1]!);
+      if (uri.hasScheme || uri.path.isEmpty) continue;
+      final path = Uri.decodeComponent(uri.path);
+      expect(
+        FileSystemEntity.typeSync(path),
+        isNot(FileSystemEntityType.notFound),
+        reason: path,
+      );
+    }
+  });
+
+  test('README and paintings cover the playable campaign', () async {
+    final catalog = PuzzleCatalog.parse(
+      await rootBundle.loadString('assets/puzzles/elements.json'),
+    );
+    expect(
+      readme,
+      contains('through ${catalog.puzzles.length} playable levels'),
+    );
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final assets = manifest.listAssets().toSet();
+    for (final puzzle in catalog.puzzles) {
+      final level = int.parse(puzzle.id);
+      final scene = ChapterPanorama.forLevel(level);
+      for (final path in [
+        scene.chapter.asset(level),
+        scene.assetFor(false),
+        scene.assetFor(true),
+      ]) {
+        expect(assets.contains(path), isTrue, reason: path);
+      }
+    }
+  });
+}
