@@ -137,17 +137,24 @@ typedef _Opportunities = ({
 typedef _RefillRun = ({ElementTile? tile, int count});
 
 class ElementDeal {
-  ElementDeal(this.puzzle, {int? refillBudget, this.legacyRefills = false})
-    : _refillBudget = refillBudget ?? puzzle.limit,
-      level = puzzle.elements!,
-      board = [...puzzle.elements!.opening],
-      rooted = Set.of(puzzle.elements!.roots),
-      presses = Set.of(puzzle.elements!.presses),
-      _wallStrength = Map.of(puzzle.elements!.stones),
-      _seed = puzzle.elements!.seed;
+  ElementDeal(
+    this.puzzle, {
+    int? refillBudget,
+    this.legacyRefills = false,
+    this.refillSeed,
+  }) : _refillBudget = refillBudget ?? puzzle.limit,
+       level = puzzle.elements!,
+       board = [...puzzle.elements!.opening],
+       rooted = Set.of(puzzle.elements!.roots),
+       presses = Set.of(puzzle.elements!.presses),
+       _wallStrength = Map.of(puzzle.elements!.stones),
+       _seed =
+           (puzzle.elements!.guide.isEmpty ? refillSeed : null) ??
+           puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
   final bool legacyRefills;
+  final int? refillSeed;
   final int _refillBudget;
   final ElementLevel level;
   final List<ElementTile> board;
@@ -1689,6 +1696,9 @@ class ElementDeal {
       } else {
         _restoreMove(incoming);
       }
+    }
+    if (!freePlay && lesson == null && refillSeed != null) {
+      _seed = refillSeed!;
     }
     return true;
   }

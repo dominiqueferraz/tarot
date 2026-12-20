@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'stroke.dart';
 
 enum ElementTile {
@@ -211,6 +213,9 @@ class ElementLevel {
        empressArrival = data['empressArrival'] as int? ?? 0,
        popessArrival = data['popessArrival'] as int? ?? 0,
        seed = data['seed'] as int,
+       refillSeeds = List.unmodifiable(
+         (data['refillSeeds'] as List? ?? const []).cast<int>(),
+       ),
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
        saltStock = data['saltStock'] as int?,
@@ -221,7 +226,10 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
-    if (goals.isEmpty ||
+    if (refillSeeds.any((seed) => seed < 0 || seed >= 0x100000000) ||
+        refillSeeds.toSet().length != refillSeeds.length ||
+        refillSeeds.length == 1 ||
+        goals.isEmpty ||
         goals.values.any((n) => n <= 0) ||
         goals.keys.any(
           (tile) =>
@@ -306,6 +314,7 @@ class ElementLevel {
   final BoardSize size;
   final List<ElementTile> opening;
   final Map<ElementTile, int> goals;
+  final List<int> refillSeeds;
   final Map<int, int> stones;
   late final Set<int> ironCells = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)
@@ -330,6 +339,10 @@ class ElementLevel {
   late final bool hasTin = tinEvery > 0 || opening.contains(ElementTile.tin);
   late final bool openingHasSulfur = opening.any((tile) => tile.isSulfur);
   final List<List<int>> guide, suggestions;
+
+  int chooseRefillSeed(Random random) => refillSeeds.isEmpty
+      ? random.nextInt(0x100000000)
+      : refillSeeds[random.nextInt(refillSeeds.length)];
 
   static List<List<int>> _paths(List paths, BoardSize size) =>
       List.unmodifiable(

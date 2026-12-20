@@ -109,13 +109,12 @@ const archivistReplays = <String, Map<String, String>>{
         'B5 A5 A4;B3',
     'loss':
         'B5 A5;E4 E5 E6;A7 B7 B8;G8 G7;C4 C3;E8 E7;E6 F6;D1;G2 H2;D7 E7;A7 A8;'
-        'E5 F5;G2 F2;G2 H2;A4 A3;F7 F8;F5 E5;B4 C4;H2 G2;D3 D2;G8 F8;C8 D8;'
-        'G3 F3',
+        'E5 F5;G2 F2;G2 H2;A4 A3;F7 F8;F5 E5;B4 C4;H2 G2;D3 D2;G8 F8;C8 D8',
     'lastMove':
         'C3 B3 B2 C2;B1 D1 D8 B8 B1;G1 F1;G1 F1;B3 B4 B5;D5 D4 C4;D1 D2 D3 D4;'
         'E7 G7 G8 E8 E7;C2 C3 B3 B4;C4 C5 C6;C6;C7 C6 C5;C1 E1 E3 C3 C1;'
-        'E6 F6 F8 E8 E6;E5 H5 H7 E7 E5;B5 D5 D8 B8 B5;A7 B7;E3;G1;'
-        'E5 H5 H6 E6 E5;A5 D5 D6 A6 A5;D8;B4 G4 G8 B8 B4',
+        'E6 F6 F8 E8 E6;E5 H5 H7 E7 E5;B5 D5 D8 B8 B5;A7 B7;E3;G1;E5 H5 H6 E6 E5;'
+        'A5 D5 D6 A6 A5;B3 G3 G8 B8 B3',
     'withoutDiamond':
         'D3 D2 C2 C3;B2 C2;E4 E5 E6;A4 E4 E6 A6 A4;D1 D2;D4 D3 C3;D4 D3 D2 D1;'
         'E1 D1;D1 E1;D1 E1;D1 E1;C2 B2 B3;C3;D3 C3 C2;C3;B2 B3 B4;D4 D3 C3;'
@@ -302,14 +301,14 @@ const archivistReplays = <String, Map<String, String>>{
     'loss':
         'D2 C2;E7 E6;C3 B3 B2;B6 B5;F1 F2;C6 D6 E6;D2 C2;D5 C5 B5;E7 F7;F1 F2;'
         'A5 A4;E1 E2 F2;B2 B1;D1 C1;D2 C2;F1 E1;A4 A3;E1 D1;B1 C1;E5 D5;D4 C4;'
-        'D5 D6;C2 D2;A3 A4;E3 E2;D5 D4;E2 E1;D5 D4;D2 D1;D4 D5;D5 D6;E2 E1;'
-        'D3 D2',
+        'D5 D6;C2 D2;A3 A4;E3 E2;D5 D4;E2 E1;D5 D4;D2 D1;D4 D5;D5 D6;E2 E1;D3 D2;'
+        'C2',
     'lastMove':
         'D2 C2 B2;E2;B1 C1;F1 E1 E2 D2 C2;F1;C3;B2 C2 C1;B1 C1;B1 C1;C1;C1 B1;'
-        'C1 B1;A4 A3 B3 C3 C4;B1 C1 C2 B2;C4 C3;B2 B3 C3 D3 D4;D4;'
-        'B3 B2 B1 C1 C2;A5 B5 B6 C6 C5;C6;A4 D4 D6 A6 A4;B3;A4 A3 B3 B2 B1;'
-        'B5 E5 E6 B6 B5;F1;B4 B3 A3 A4;D3 D2 D1 E1;A4 A3;A3 A4 A5 A6 A7;'
-        'A3 A4 B4 C4;B3 A3 A4 A5 A6;B3 B2 B1;A4',
+        'C1 B1;A4 A3 B3 C3 C4;B1 C1 C2 B2;C4 C3;B2 B3 C3 D3 D4;D4;B3 B2 B1 C1 C2;'
+        'A5 B5 B6 C6 C5;C6;A4 D4 D6 A6 A4;B3;A4 A3 B3 B2 B1;B5 E5 E6 B6 B5;F1;'
+        'B4 B3 A3 A4;D3 D2 D1 E1;A4 A3;A3 A4 A5 A6 A7;A3 A4 B4 C4;B3 A3 A4 A5 A6;'
+        'B3 B2 B1;B4 B3;A7',
     'withoutDiamond':
         'B2 C2 D2;B1 C1;B1 C1;C1 B1;B1 C1;C2;C2 C1;E1 E2 D2 C2 C1;C2;C1 D1 E1;D2;'
         'C2 D2;E1 D1 C1 B1 B2;B2;D3 D2 C2 B2 B3;B3;B4;D3;E1 D1 D2 C2 B2;B2;A4;'
@@ -909,13 +908,13 @@ const archivistReplays = <String, Map<String, String>>{
         'G6 G5 F5 F4;F2 F3;E3;B2 B3 B4',
     'containment':
         'G5 G6;F7 E7 E6;D3 D4 D5 D6;C5 C4 B4;B3 B4;D3;G1 G2 F2 E2;G3 G2 F2 F1;'
-        'B1 C1;F2 F1;F1 F2;E4 E3 E2 F2;F2;F7',
+        'B1 C1;F2 F1;F7;G2 G1 F1 E1;E1',
     'mapFill':
         'A4 B4 C4 D4;F5;F7 E7 D7;C2 B2;F3 F2;B7;F3 F4 F5 G5;D1 D2 D3 C3;'
         'G6 G5 F5 F4;F2 F3;E3;B2 B3 B4',
     'spillRecovery':
         'B3 B2 C2 C3;D2 D3 E3;E6 E5;D3 D4;F5;F1 E1 E2;F3 E3 E2;F2 E2;F7 E7 E6 D6;'
-        'C3 C2;C1 C2;D3 D2 D1 C1;C1',
+        'C3 C2;C2 D2 D3 C3 C2;D2 D3 D4 C4;C4',
     'withPopess':
         'B6;B5 B4 C4 C3;E3 D3 D4 D5;A3 D3 D4 A4 A3;B3 B4;B7 B6 B5;C6 B6 B5 B4;'
         'A4 A3 B3 C3;C7 B7 B6 B5;C1;F5;C4',

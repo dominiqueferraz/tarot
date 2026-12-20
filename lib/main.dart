@@ -132,6 +132,7 @@ Future<void> main() async {
   runApp(
     TarotSquaredApp(
       initialLanguage: savedLanguage,
+      refillRandom: math.Random(),
       initialVolumes: volumes,
       saveVolumes: (v) => preferences.setStringList('audioVolumes', [
         v.music.toString(),
@@ -219,6 +220,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.reserve,
     this.savedDeal,
     this.saveDeal,
+    this.refillRandom,
     this.savedLives,
     this.saveLives,
     this.lifeClock,
@@ -243,6 +245,7 @@ class TarotSquaredApp extends StatefulWidget {
   final ArcanaReserve? reserve;
   final String? savedDeal;
   final Future<void> Function(String?)? saveDeal;
+  final math.Random? refillRandom;
   final List<String>? savedLives;
   final Future<void> Function(List<String>)? saveLives;
   final DateTime Function()? lifeClock;
@@ -378,12 +381,14 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
             widget.catalog,
             _progress.value.unlockedIndex,
             widget.saveDeal,
+            refillRandom: widget.refillRandom,
           );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => CampaignPage(
           resume: resume,
           saveDeal: widget.saveDeal,
+          refillRandom: widget.refillRandom,
           audio: _audio,
           catalog: widget.catalog,
           artwork: widget.artwork,

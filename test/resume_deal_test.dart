@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -92,6 +94,52 @@ void main() {
     expect(active.elements!.level.goals[ElementTile.salt], 5);
     expect(active.elements!.puzzle.limit, 32);
   });
+
+  test(
+    'fresh refill seeds differ only after the guide and survive resume',
+    () async {
+      final puzzle = catalog.puzzles.first;
+      final random = Random(14);
+      String? saved;
+      final first = ActiveDeal(puzzle, (value) async {
+        saved = value;
+      }, refillRandom: random);
+      final second = ActiveDeal(puzzle, null, refillRandom: random);
+      final originalSeed = first.elements!.refillSeed;
+      expect(second.elements!.refillSeed, isNot(originalSeed));
+      expect(first.elements!.board, second.elements!.board);
+
+      for (final path in puzzle.elements!.guide) {
+        expect(first.elements!.play(path), isTrue);
+        expect(second.elements!.play(path), isTrue);
+        first.move(path);
+        expect(first.elements!.board, second.elements!.board);
+      }
+
+      final normalMove = 'D3 E3 E6 D6 D3'
+          .split(' ')
+          .map(puzzle.size.parseCell)
+          .toList();
+      expect(first.elements!.play(normalMove), isTrue);
+      first.move(normalMove);
+      expect(second.elements!.play(normalMove), isTrue);
+      expect(first.elements!.board, isNot(second.elements!.board));
+      await first.pending;
+
+      final resumed = ActiveDeal.restore(
+        saved!,
+        catalog,
+        0,
+        null,
+        refillRandom: random,
+      )!;
+      expect(resumed.elements!.board, first.elements!.board);
+      expect(resumed.elements!.refillSeed, originalSeed);
+      resumed.restart();
+      expect(resumed.elements!.refillSeed, isNot(originalSeed));
+      expect(resumed.elements!.board, puzzle.elements!.opening);
+    },
+  );
 
   test('a placed reserve card survives without spending it again', () async {
     String? saved;

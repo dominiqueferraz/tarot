@@ -18,7 +18,11 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Default adaptive refills
+### Varied free-play refills
+
+Both 256-player cohorts used the [same seed selection as the app](../mechanics.md#playable-fool-prologue). All 160 deals met their target bands over 81,920 simulated first attempts. The overall clear rate was 77.41%, with three-star clears on 27.33% of attempts. The catalog uses calibrated seed sets on 45 deals. Six deals also needed a quota or move-limit change. Saved routes use the authored seed so their board states can be replayed exactly.
+
+### Default adaptive refills with the authored seed
 
 The [reduction in refill assistance when playing ahead of pace](../mechanics.md#playable-fool-prologue) is part of the normal campaign. Rebalancing changed move limits or quotas on 17 deals. Two matched cohorts of 256 simulated average players placed every level within its target band. First-attempt clears were 76.51%, with three-star clears at 27.07% of all attempts. The saved routes cover the current refills, with the previous budgets and targets retained for resuming in-progress deals.
 

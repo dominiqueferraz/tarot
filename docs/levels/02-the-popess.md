@@ -47,12 +47,12 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 051 | 12★★★ | 16★★★ | 16★★★ | A1 D1 D3 A3 A1 → F1 F2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 14★★★ | 12 / 14 |
 | 052 | 12★★★ | 11★★★ | 11★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 5 Salt, 7 Sulfur, 5 Threes | 12★★★ | 21 / 24 |
 | 053 | 16★★★ | 21★★ | 16★★★ | A2 B2 B3 B4 C4 → C4 | 30★† | 4 Salt, 4 Sulfur, 4 Fours | 21★★ | 21 / 16 |
-| 054 | 13★★★ | 15★★★ | 16★★ | D3 D2 C2 C3 → C3 B3 | 23★† | 12 Salt, 11 Sulfur, 5 Twos | 21★ | 21 / 20 |
+| 054 | 13★★★ | 15★★ | 16★★ | D3 D2 C2 C3 → C3 B3 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 21★ | 21 / 20 |
 | 055 | 12★★★ | 22★ | 22★ | B3 E3 E5 B5 B3 → B5 C5 D5 D4 | 25★† | 5 Salt, 6 Sulfur, 5 Threes | 25★† | 18 / 20 |
 | 056 | 8★★★ | 11★★★ | 9★★★ | A2 A3 → C4 D4 D3 | 34★† | 3 Salt, 5 Sulfur, 3 Fours | 11★★★ | 12 / 11 |
 | 057 | 8★★★ | 10★★★ | 10★★★ | C2 B2 → B3 | 31★† | 2 Salt, 3 Fours | 15★★★ | 14 / 19 |
 | 058 | 16★★★ | 20★★★ | 16★★★ | C2 G2 G5 C5 C2 → G1 F1 | 33★† | 13 Salt, 11 Sulfur, 4 Threes | 16★★★ | 20 / 16 |
-| 059 | 18★★★ | 23★★ | 23★★ | B2 C2 D2 → B1 C1 | 33★† | 11 Salt, 12 Sulfur, 6 Fours | 23★★ | 28 / 23 |
+| 059 | 18★★★ | 23★★ | 23★★ | B2 C2 D2 → B1 C1 | 34★† | 11 Salt, 12 Sulfur, 6 Fours | 23★★ | 28 / 23 |
 | 060 | 17★★★ | 17★★★ | 17★★★ | C3 C2 D2 D3 → B2 C2 | 31★† | 9 Salt, 7 Sulfur, 5 Twos | 21★★ | 31 / 17 |
 | 061 | 10★★★ | 10★★★ | 10★★★ | D5 D4 → E1 | 36★† | 2 Salt, 4 Sulfur, 2 Fives | 6★★★ | 10 / 18 |
 | 062 | 10★★★ | 29★ | 10★★★ | F3 E3 D3 D4 C4 C3 → B1 C2 B3 A2 B1 | 34★† | 6 Salt, 2 Sulfur, 2 Fives | 29★ | 10 / 29 |
@@ -68,7 +68,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 072 | 16★★★ | 23★★ | 16★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 5 Twos | 16★★★ | 29 / 23 |
 | 073 | 17★★★ | 19★★★ | 18★★★ | A6 A5 → C2 B2 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 17★★★ | 19 / 17 |
 | 074 | 12★★★ | 13★★★ | 13★★★ | E1 D1 D2 D3 D4 → B2 B3 A3 | 26★† | 12 Salt, 6 Sulfur, 5 Fours | 17★★★ | 17 / 26 |
-| 075 | 10★★★ | 17★† | 17★† | G5 G6 → F7 E7 E6 | 17★† | 10 Salt, 8 Sulfur, 2 Threes | 12★★ | 17 / 12 |
+| 075 | 10★★★ | 17★† | 17★† | G5 G6 → F7 E7 E6 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 12★★ | 17 / 12 |
 
 ## Power choices
 

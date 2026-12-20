@@ -32,8 +32,9 @@ Result playBlind(
   BlindPlayer player, {
   TurnObserver? onTurn,
   bool recordChoices = true,
+  int? refillSeed,
 }) {
-  final d = ElementDeal(puzzle);
+  final d = ElementDeal(puzzle, refillSeed: refillSeed);
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
@@ -191,6 +192,11 @@ Reports _batch(
             puzzle,
             persistent ?? BlindPlayer(p, seed, interest: interest),
             recordChoices: profiles,
+            refillSeed: audit
+                ? puzzle.elements!.chooseRefillSeed(
+                    Random(seed ^ (i * 0x9e3779b9)),
+                  )
+                : null,
           );
           if (profiles) {
             reports.choices[i * Persona.values.length + p.index].add(

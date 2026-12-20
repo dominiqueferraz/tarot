@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank. The archived rank
 
 ## Fool redesign
 
-All 24 levels are authored. They have fixed openings, deterministic refills and move limits. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
+All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. On 021, the guided Fool is followed by a second authored arrival. The later Fool deals have saved routes that clear with or without his shuffle. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
 | Level and title | Role | Goal | Decision |
 |---|---|---|---|
@@ -61,7 +61,7 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 013 | 7★★★ | 8★★★ | 21★★★ | B4 B3 → E4 E5 | 32★† | 3 Salt, 3 Threes | 7★★★ | 25 / 8 |
 | 014 | 4★★★ | 7★★★ | 8★★★ | F5 E5 → E5 | 35★† | 5 Salt, 3 Twos | 10★★★ | 5 / 10 |
 | 015 | 10★★★ | 31★ | 10★★★ | C5 C4 → A4 B4 | 32★† | 8 Salt, 3 Threes | 10★★★ | 8 / 31 |
-| 016 | 16★★★ | 12★★★ | 16★★★ | B5 B6 → D1 E1 | 36★† | 12 Salt, 4 Twos | 14★★★ | 12 / 15 |
+| 016 | 12★★★ | 12★★★ | 16★★★ | B5 B6 → D1 E1 | 36★† | 10 Salt, 4 Twos | 12★★★ | 35 / 12 |
 | 017 | 15★★★ | 23★★ | 15★★★ | A2 G2 G4 A4 A2 → B3 F3 F4 B4 B3 | 31★† | 10 Salt, 5 Twos | 27★ | 18 / 27 |
 | 018 | 9★★★ | 13★★★ | 9★★★ | D5 E6 D7 C6 D5 → A4 D4 D5 A5 A4 | 34★† | 11 Salt, 3 Threes | 20★★★ | 13 / 9 |
 | 019 | 10★★★ | 10★★★ | 10★★★ | C5 → D4 E5 D6 C5 D4 | — | 1 Salt | 33★ | 33 / 10 |

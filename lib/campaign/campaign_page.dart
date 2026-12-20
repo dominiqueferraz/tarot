@@ -41,6 +41,7 @@ class CampaignPage extends StatefulWidget {
     this.allowLockedLevels = false,
     this.resume,
     this.saveDeal,
+    this.refillRandom,
     this.audio,
     this.reserve,
     super.key,
@@ -48,6 +49,7 @@ class CampaignPage extends StatefulWidget {
 
   final ActiveDeal? resume;
   final Future<void> Function(String?)? saveDeal;
+  final math.Random? refillRandom;
   final PuzzleCatalog catalog;
   final Artwork artwork;
   final LifePool lives;
@@ -161,7 +163,11 @@ class _CampaignPageState extends State<CampaignPage> {
         );
         if (!mounted) return;
       }
-      await _play(phase, ActiveDeal(puzzle, widget.saveDeal)..checkpoint());
+      await _play(
+        phase,
+        ActiveDeal(puzzle, widget.saveDeal, refillRandom: widget.refillRandom)
+          ..checkpoint(),
+      );
     }
   }
 

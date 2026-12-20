@@ -428,6 +428,20 @@ void main() {
     }
   });
 
+  test('varied deals preserve every authored guide', () {
+    for (final puzzle in catalog.puzzles) {
+      final authored = ElementDeal(puzzle);
+      final varied = ElementDeal(puzzle, refillSeed: 4310);
+      expect(varied.board, authored.board, reason: puzzle.id);
+      for (final path in authored.level.guide) {
+        expect(authored.play(path), isTrue, reason: puzzle.id);
+        expect(varied.play(path), isTrue, reason: puzzle.id);
+        expect(varied.board, authored.board, reason: puzzle.id);
+        expect(varied.progress, authored.progress, reason: puzzle.id);
+      }
+    }
+  });
+
   test('the opening trace drops a Cup into the fourth corner', () {
     final deal = ElementDeal(catalog.puzzles.first);
     final square = deal.level.guide[1];

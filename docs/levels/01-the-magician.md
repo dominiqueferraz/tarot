@@ -57,7 +57,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 030 | 17★★★ | 27★ | 24★★ | B2 D2 D5 B5 B2 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 22 / 30 |
 | 031 | 9★★★ | 36★† | 9★★★ | D5 D6 C6 B6 B5 → B4 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 1 Wall | 9★★★ | 9 / 8 |
 | 032 | 16★★★ | 19★★★ | 19★★★ | D2 E2 → D1 D2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 32★ | 16 / 16 |
-| 033 | 15★★★ | 16★★★ | 15★★★ | B2 D2 D6 B6 B2 → A5 D5 D7 A7 A5 | 34★† | 12 Salt, 10 Sulfur, 4 Twos | 16★★★ | 15 / 16 |
+| 033 | 15★★★ | 16★★★ | 15★★★ | B2 D2 D6 B6 B2 → A5 D5 D7 A7 A5 | 32★† | 1 Salt | 16★★★ | 15 / 16 |
 | 034 | 19★★★ | 13★★★ | 19★★★ | D2 E2 → D5 | 29★† | 3 Sulfur | — | 13 / 19 |
 | 035 | 13★★★ | 15★★ | 15★★ | E6 E5 F5 F4 → C6 D6 E6 | 21★† | 8 Salt, 7 Sulfur, 4 Threes, 3 Walls | 15★★ | 13 / 21 |
 | 036 | 13★★★ | 11★★★ | 6★★★ | F2 F1 E1 E2 → E4 | 31★† | 3 Salt, 3 Threes | 7★★★ | 31 / 8 |

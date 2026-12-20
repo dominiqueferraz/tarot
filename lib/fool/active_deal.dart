@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -9,20 +10,38 @@ import 'element_level.dart';
 import 'puzzle_deal.dart';
 
 class ActiveDeal {
-  ActiveDeal(this.puzzle, this.save)
+  ActiveDeal(this.puzzle, this.save, {this.refillRandom})
     : _version = puzzle.elements == null ? 1 : 3,
-      elements = puzzle.elements == null ? null : ElementDeal(puzzle),
-      ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null;
+      ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null {
+    if (puzzle.elements != null) _startElements();
+  }
 
   ActiveDeal._restore(
     this.puzzle,
     this.save,
     this._version,
     PuzzleDefinition board,
-  ) : elements = board.elements == null
-          ? null
-          : ElementDeal(board, legacyRefills: _version == 1),
-      ranked = board.elements == null ? PuzzleDeal(board) : null;
+    this.refillRandom, {
+    int? refillSeed,
+  }) : elements = board.elements == null
+           ? null
+           : ElementDeal(
+               board,
+               legacyRefills: _version == 1,
+               refillSeed: refillSeed,
+             ),
+       ranked = board.elements == null ? PuzzleDeal(board) : null;
+
+  final Random? refillRandom;
+
+  void _startElements() {
+    final random = refillRandom;
+    final seed = random == null
+        ? null
+        : puzzle.elements!.chooseRefillSeed(random);
+    _version = seed == null ? 3 : 4;
+    elements = ElementDeal(puzzle, refillSeed: seed);
+  }
 
   int _version;
   final PuzzleDefinition puzzle;
@@ -36,30 +55,39 @@ class ActiveDeal {
     String source,
     PuzzleCatalog catalog,
     int unlocked,
-    Future<void> Function(String?)? save,
-  ) {
+    Future<void> Function(String?)? save, {
+    Random? refillRandom,
+  }) {
     try {
-      if (jsonDecode(source) case [int version, String id, List actions]
-          when version >= 1 && version <= 3) {
-        final phase = catalog.puzzles.indexWhere((p) => p.id == id);
-        if (phase < 0 || phase > unlocked) return null;
-        final puzzle = catalog.puzzles[phase];
-        final active = ActiveDeal._restore(
-          puzzle,
-          save,
-          version,
-          catalog.savedDealPuzzle(puzzle, version),
-        );
-        for (final action in actions) {
-          if (!active._replay(action)) return null;
-          active._actions.add(action);
-        }
-        return active;
+      final (version, id, actions, refillSeed) = switch (jsonDecode(source)) {
+        [int version, String id, List actions]
+            when version >= 1 && version <= 3 =>
+          (version, id, actions, null),
+        [4, String id, List actions, int seed]
+            when seed >= 0 && seed < 0x100000000 =>
+          (4, id, actions, seed),
+        _ => throw const FormatException('Invalid deal checkpoint.'),
+      };
+      final phase = catalog.puzzles.indexWhere((p) => p.id == id);
+      if (phase < 0 || phase > unlocked) return null;
+      final puzzle = catalog.puzzles[phase];
+      if (version == 4 && puzzle.elements == null) return null;
+      final active = ActiveDeal._restore(
+        puzzle,
+        save,
+        version,
+        catalog.savedDealPuzzle(puzzle, version),
+        refillRandom,
+        refillSeed: refillSeed,
+      );
+      for (final action in actions) {
+        if (!active._replay(action)) return null;
+        active._actions.add(action);
       }
+      return active;
     } on FormatException {
       return null;
     }
-    return null;
   }
 
   bool _replay(Object? action) {
@@ -103,15 +131,21 @@ class ActiveDeal {
 
   void restart() {
     if (elements != null) {
-      elements = ElementDeal(puzzle);
-      _version = 3;
+      _startElements();
     }
     if (ranked != null) ranked = PuzzleDeal(puzzle);
     _actions.clear();
     checkpoint();
   }
 
-  void checkpoint() => _write(jsonEncode([_version, puzzle.id, _actions]));
+  void checkpoint() => _write(
+    jsonEncode([
+      _version,
+      puzzle.id,
+      _actions,
+      if (_version == 4) elements!.refillSeed,
+    ]),
+  );
   void clear() => _write(null);
 
   void _write(String? value) {
