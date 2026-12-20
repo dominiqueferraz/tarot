@@ -36,10 +36,12 @@ void main() {
   final slackWater = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
-  ElementStroke chain(String opening, String followup) {
+  ElementStroke chain(List<String> setup, String followup) {
     final deal = ElementDeal(slackWater);
     List<int> path(String s) => s.split(' ').map(deal.size.parseCell).toList();
-    expect(deal.play(path(opening)), isTrue);
+    for (final move in setup) {
+      expect(deal.play(path(move)), isTrue);
+    }
     return deal.inspect(path(followup))!;
   }
 
@@ -348,7 +350,7 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain('D2 E2 E1', 'C1 D1 D3 C3 C1');
+      final strong = chain(['A2 D2 D3 A3 A2', 'D3 D4 D5 E5'], 'A2 D2 D5 A5 A2');
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(smallCascade()), 20);

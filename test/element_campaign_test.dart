@@ -177,7 +177,7 @@ void main() {
     }
     final arrivals = <ElementTile>[];
     for (final step
-        in elementReplays['011']!['lastMove']!
+        in elementReplays['011']!['recovery']!
             .split(';')
             .skip(deal.level.guide.length)) {
       final path = step.split(' ').map(deal.size.parseCell).toList();
@@ -317,6 +317,24 @@ void main() {
     data['diamondFrom'] = '010';
     return PuzzleCatalog.parse(jsonEncode(data)).puzzles.single;
   }
+
+  test('a sparse refill extends a pair without dealing a shape', () {
+    final puzzle = suitRecoveryBoard(
+      ['CCSWO', 'SWOCS', 'OCSWO', 'WSOCS', 'COCWS'],
+      {'C': 27, 'O': 25},
+      2,
+      'D4',
+      3,
+    );
+    final deal = ElementDeal(puzzle);
+    final at = puzzle.size.parseCell;
+    final pair = [at('A1'), at('B1')];
+    expect(deal.play(pair), isTrue);
+    expect(deal.options().any((move) => move.isShape), isFalse);
+    expect(deal.inspect(pair)?.kind, ElementMove.trace);
+    expect(deal.inspect([...pair, at('B2')])?.kind, ElementMove.trace);
+    expect(deal.board.skip(2), puzzle.elements!.opening.skip(2));
+  });
 
   test('A suit deal refills absent Coins even while Cups score', () {
     final puzzle = suitRecoveryBoard(

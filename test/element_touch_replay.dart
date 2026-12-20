@@ -640,13 +640,16 @@ Future<void> checkFourRefill(
   }
 
   for (final route in [
-    'D5 C5 B5 A5',
-    'B5 C5',
     'F5 E5',
-    'E1 F1',
-    'F3 E3 E4 E5',
-    'D3 C3',
-    'E5',
+    'B5 C5 D5',
+    'C5 B5',
+    'E3 E4',
+    'E6 D6',
+    'E3 E2',
+    'C3 D3',
+    'C2 D2 D1',
+    'D2',
+    'E6 D6',
   ]) {
     final path = cells(route);
     await (await trace(path)).up();
@@ -661,7 +664,7 @@ Future<void> checkFourRefill(
   final path = cells('C5 D5 D4 D3 C3');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('E5')});
+  expect(stroke.burnouts, {size.parseCell('B1')});
   final drag = await trace(path);
   await tester.pump();
   final arrow = find.byKey(const Key('card-arrow-C3'));
@@ -669,7 +672,7 @@ Future<void> checkFourRefill(
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-E5'));
+  final flame = find.byKey(const Key('sulfur-flame-B1'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     await tester.pump(

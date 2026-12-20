@@ -20,16 +20,31 @@ Run `bin/test test/element_play_calibration_test.dart` to generate `build/elemen
 
 ### Blind campaign audit for 001–160
 
-The [blind campaign audit](../../test/element_play_calibration_test.dart) ran two groups of 256 players through the revised campaign. Each group carried its practice forward. All 160 levels met their target ranges across 81,920 first attempts.
+With the [revised free-play refills](../mechanics.md#playable-fool-prologue), the [blind campaign audit](../../test/element_play_calibration_test.dart) ran two cohorts of 256 average players through all 160 deals in order. Practice carried forward. All 160 combined estimates fell within their target ranges across 81,920 first attempts.
 
 | Group | Wins | Attempts | Clear rate |
 |---|---:|---:|---:|
-| Tutorial | 13,276 | 13,312 | 99.73% |
-| Normal | 46,302 | 58,368 | 79.33% |
-| Hard | 2,838 | 5,632 | 50.39% |
-| Extra Hard | 1,147 | 4,608 | 24.89% |
+| Tutorial | 13,264 | 13,312 | 99.64% |
+| Normal | 45,404 | 58,368 | 77.79% |
+| Hard | 2,793 | 5,632 | 49.59% |
+| Extra Hard | 1,089 | 4,608 | 23.63% |
+
+Compared with the board-wide sweep revision (`fadc1e3`), 49 limits fell, 64 rose and 47 stayed the same. The total fell from 4,627 to 4,615 moves. With fewer ready shapes, many later deals needed another move or a smaller quota. Quotas changed on 72 boards. Layouts, tiers, opening pieces and compulsory lessons stayed fixed.
+
+**Free choices on Normal deals.** A separate comparison used the same 32 experienced simulated players on each version, with decision seeds 0–15 and 10000–10015. They played the full campaign with practice. The comparison counts legal moves before each decision on the 114 non-tutorial Normal boards. A turn counts once per category even when several outlines match. Diamond rates exclude locked turns. Follow-up rates exclude strokes that end the deal.
+
+| Available choice | Before | Revised |
+|---|---:|---:|
+| Square or rectangle | 78.3% | 58.6% |
+| Diamond | 26.0% | 11.8% |
+| Multiple outlines | 57.0% | 33.3% |
+| Another outline immediately after a shape | 93.8% | 83.2% |
+
+Of 26,929 turns without a shape, 26,924 offered a two-piece trace and 25,237 offered a three-piece trace. Open traces include element combinations. A trace can make space without advancing a counter. Experienced players cleared 3,562 of 3,648 Normal deals (97.6%) and averaged 11.4 moves left on wins. These figures describe the simulation. Human difficulty still needs playtesting. The [shape availability test](../../test/shape_availability_test.dart) samples one seed per cohort to catch a return to frequent ready shapes.
 
 [Campaign replays](../../test/element_campaign_test.dart) verified a three-star reference clear, a different clear, recovery after a weaker stroke and a loss on every board. The [move-order tests](../../test/element_move_orders_test.dart) verified an alternative at every free reference turn and two scoring moves playable in either order. The goal-order column gives the lengths of opposing finishes from that check when two goals remain. Run it to regenerate `build/element-move-orders.md` with the full strokes.
+
+The [touch replay](../../test/element_touch_replay.dart) covered all 160 levels in chapter groups on a 393 × 852 logical-pixel Flutter test surface, with English text, engraved cards and reduced motion. It checked launch previews, gestures, counters, results and the return to the path. This check ran in the widget test host. It does not measure performance on a physical phone.
 
 ### Earlier study of five Salt deals in The Fool
 

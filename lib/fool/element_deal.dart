@@ -1504,6 +1504,49 @@ class ElementDeal {
     return suit;
   }
 
+  void _reduceReadyShapes(Set<int> incoming, ElementStroke previous) {
+    if (incoming.isEmpty) return;
+    for (final shape in outlines) {
+      if (!shape.diamond && !previous.isShape && moves % 3 == 0) continue;
+      final first = board[shape.path.first];
+      if (!first.pip ||
+          !shape.path.every((i) => board[i] == first) ||
+          _blocked(shape)) {
+        continue;
+      }
+      for (final cell in shape.path.take(4)) {
+        if (!incoming.contains(cell)) continue;
+        board[cell] =
+            ElementTile.values[(first.index + 1 + (_seed + cell) % 3) % 4];
+        break;
+      }
+    }
+  }
+
+  void _supportShortTraces(Set<int> incoming) {
+    if (!incoming.any((i) => board[i].pip)) return;
+    var pairs = 0;
+    for (final (i, tile) in board.indexed) {
+      if (!tile.pip && !tile.traceableElement) continue;
+      for (final j in size.neighbours(i)) {
+        if (j > i && _extends([i], j) && ++pairs >= 4) return;
+      }
+    }
+    if (outlines.any(_matching)) return;
+    for (final cell in incoming) {
+      final original = board[cell];
+      if (!original.pip || rooted.contains(cell)) continue;
+      final adjacent = size.neighbours(cell);
+      if (adjacent.any((i) => _extends([cell], i))) continue;
+      for (final i in adjacent) {
+        if (!board[i].pip) continue;
+        board[cell] = board[i];
+        if (!outlines.any(_matching)) return;
+        board[cell] = original;
+      }
+    }
+  }
+
   void _limitRefills(Set<int> incoming) {
     for (final cell in incoming) {
       final x = size.columnOf(cell);
@@ -1575,24 +1618,18 @@ class ElementDeal {
             !level.diamondPractice &&
             hasSuitGoals;
     if (!finished && lesson == null) {
-      final practiceDiamonds =
-          level.diamondPractice ||
-          trackRecovery &&
-              puzzle.allowsDiamonds &&
-              moves % 3 == 0 &&
-              hasSuitGoals;
       if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         if (rescue &&
             moves - _lastRescue >= refillPace.cooldown &&
             rescueRefill(incoming, stroke)) {
           _lastRescue = moves;
-        } else if (moves % 3 != 0 || practiceDiamonds || helpRefill) {
+        } else if (level.diamondPractice || helpRefill) {
           guideRefill(
             incoming,
             stroke,
             helpRefill: helpRefill,
-            practiceDiamonds: practiceDiamonds,
+            practiceDiamonds: level.diamondPractice,
           );
         }
         if (scarceSuits.isNotEmpty) {
@@ -1621,6 +1658,14 @@ class ElementDeal {
       }
     }
     if (freePlay) {
+      if (!finished &&
+          !helpRefill &&
+          !level.diamondPractice &&
+          stroke.kind != ElementMove.renew &&
+          stroke.kind != ElementMove.transmute) {
+        _reduceReadyShapes(incoming, stroke);
+        _supportShortTraces(incoming);
+      }
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
       _repeatedSalt = _saltThisMove.intersection(_previousSalt);
       _previousSalt = _saltThisMove;
@@ -1882,6 +1927,9 @@ class ElementDeal {
     return tile.grain || tile.isIron ? 1 / tile.hits : 1;
   }
 
+  bool _canDealDiamond(ElementStroke previous) =>
+      level.diamondPractice || !previous.isShape && moves % 3 == 0;
+
   bool rescueRefill(Set<int> incoming, ElementStroke previous) {
     final slots = incoming
         .where((i) => board[i].pip && !rooted.contains(i))
@@ -1909,6 +1957,7 @@ class ElementDeal {
     ElementTile? bestMark;
     var bestValue = refillPace.value;
     for (final o in outlines) {
+      if (o.diamond && !_canDealDiamond(previous)) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
           !corners.any(slots.contains) ||
@@ -2373,6 +2422,7 @@ class ElementDeal {
     };
     for (final o in outlines) {
       final corners = o.path.take(4);
+      if (o.diamond && !_canDealDiamond(previous)) continue;
       if (onlyDiamonds && !o.diamond ||
           _blocked(o) ||
           !corners.any(incoming.contains) ||
