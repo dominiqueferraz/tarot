@@ -169,6 +169,14 @@ void main() {
         final move = deal.inspect(path)!;
         moves.add(move.kind);
         final waves = player.stroke(deal, move, Duration.zero);
+        if (move.isShape) {
+          expect(
+            waves.first.lead.sound,
+            move.kind == ElementMove.diamond
+                ? BoardSound.diamond
+                : BoardSound.shape,
+          );
+        }
         expect(
           waves.length,
           move.resolutions.isEmpty ? 1 : move.resolutions.length,
@@ -219,7 +227,8 @@ void main() {
       BoardSound.charge,
       BoardSound.undo,
       BoardSound.miss,
-      BoardSound.ready,
+      BoardSound.squareClose,
+      BoardSound.diamondClose,
     });
   });
 

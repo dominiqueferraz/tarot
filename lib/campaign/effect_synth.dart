@@ -338,8 +338,12 @@ class _Sound {
       case BoardSound.miss:
         tone(0, 188, .097, 1, end: 120);
         tone(.063, 146, .10, .55, end: 96);
-      case BoardSound.ready:
-        tone(0, d * 2, .104, 1, attack: .004);
+      case BoardSound.squareClose:
+        pluck(0, d, .112, 1);
+        tone(0, d * .5, .085, .48, end: 110);
+      case BoardSound.diamondClose:
+        bell(0, d * 3, .127, partial: 2.36);
+        bell(.032, d * 4, .123, level: .62, partial: 2.36);
       case BoardSound.clear:
         pluck(0, d, .29, .9);
         pluck(.11, d * 1.5, .29, .7);
@@ -362,7 +366,7 @@ class _Sound {
       maxEnergy = max(maxEnergy, energy);
     }
     final target = switch (sound) {
-      BoardSound.undo || BoardSound.miss || BoardSound.ready => .032,
+      BoardSound.undo || BoardSound.miss => .032,
       _ => .045,
     };
     final gain = min(.24 / peak, target / sqrt(maxEnergy / window));

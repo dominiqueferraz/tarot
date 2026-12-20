@@ -188,6 +188,29 @@ void main() {
         await until(() => generated.handles.isEmpty);
         expect(music.handles.single, loop);
       }
+      for (final (closure, release) in [
+        (BoardSound.squareClose, BoardSound.shape),
+        (BoardSound.diamondClose, BoardSound.diamond),
+      ]) {
+        final closeSound = source(closure.asset)!;
+        final releaseSound = source(release.asset)!;
+        audio.playEffect(
+          player.effect(
+            closure,
+            audio.musicPosition(),
+            layer: SoundLayer.closure,
+          ),
+        );
+        audio.playEffect(player.effect(release, audio.musicPosition()));
+        await until(
+          () =>
+              closeSound.handles.isNotEmpty && releaseSound.handles.isNotEmpty,
+        );
+        await until(
+          () => closeSound.handles.isEmpty && releaseSound.handles.isEmpty,
+        );
+        expect(music.handles.single, loop);
+      }
       expect(engine.getVolume(loop), closeTo(musicGain(), .01));
       engine.seek(loop, const Duration(seconds: 11));
       audio.foreground(false);
@@ -384,7 +407,7 @@ void main() {
     );
     await tester.pumpAndSettle();
     await openPhase(tester, puzzle.id);
-    await until(() => source('ready') != null);
+    await until(() => source(BoardSound.diamondClose.asset) != null);
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / puzzle.size.columns;
     await tester.tapAt(board.topLeft + Offset(1.5 * pitch, 3.5 * pitch));

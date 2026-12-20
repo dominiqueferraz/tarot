@@ -33,8 +33,9 @@ import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
-import 'shape_haptics.dart';
+import 'shape_feedback.dart';
 import 'stroke.dart' show BoardSize;
+import 'stroke_checker.dart' show StrokeShape;
 import 'stroke_input.dart';
 import 'tableau_art.dart';
 
@@ -513,7 +514,9 @@ class _ElementPageState extends State<ElementPage>
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
   );
-  final _shapeHaptics = ShapeHaptics();
+  late final _shapeFeedback = ShapeFeedback(
+    (sound) => _playSound(sound, layer: SoundLayer.closure),
+  );
   int? pointer;
   var keyboardCell = 0;
   bool leaving = false, allowPop = false;
@@ -632,7 +635,7 @@ class _ElementPageState extends State<ElementPage>
     if (_wheelAnchor != null) {
       _closeWheel();
     } else if (pointer != null) {
-      _shapeHaptics.update(false);
+      _shapeFeedback.update(null);
       setState(() {
         _endPointer();
         path = [];
@@ -779,16 +782,16 @@ class _ElementPageState extends State<ElementPage>
         action,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      _playWave(animate ? sounds.first : sounds.last);
+      _playWave(animate || action.isShape ? sounds.first : sounds.last);
       if (action.isShape) {
-        _shapeHaptics.release(releasedAt);
+        _shapeFeedback.release(releasedAt);
       } else if (action.hasAreaEffect) {
         HapticFeedback.lightImpact();
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
     }
-    _shapeHaptics.update(false);
+    _shapeFeedback.update(null);
     if (animate && accepted && action.resolutions.isNotEmpty) {
       final hitDuration = GameMotion.durationOf(
         context,
@@ -1109,7 +1112,7 @@ class _ElementPageState extends State<ElementPage>
 
   bool _visit(int cell, {Duration? sampledAt}) {
     if (path.isEmpty) {
-      _shapeHaptics.update(false);
+      _shapeFeedback.update(null);
       _feedbackCell = null;
       path.add(cell);
       return true;
@@ -1124,7 +1127,7 @@ class _ElementPageState extends State<ElementPage>
       return true;
     }
     if (path.length > 1 && path[path.length - 2] == cell) {
-      _shapeHaptics.update(false);
+      _shapeFeedback.update(null);
       _playSound(BoardSound.undo);
       path.removeLast();
       return true;
@@ -1153,8 +1156,12 @@ class _ElementPageState extends State<ElementPage>
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
-      _playSound(BoardSound.ready);
-      _shapeHaptics.update(true, at: sampledAt);
+      _shapeFeedback.update(
+        closed.kind == ElementMove.diamond
+            ? StrokeShape.diamond
+            : StrokeShape.rectangle,
+        at: sampledAt,
+      );
     }
     return true;
   }

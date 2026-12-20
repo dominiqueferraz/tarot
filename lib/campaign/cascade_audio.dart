@@ -88,7 +88,8 @@ enum CascadeKey {
 enum SoundLayer {
   lead(2, 1, 100),
   detail(1, .30, 135),
-  motion(1, .16, 175);
+  motion(1, .16, 175),
+  closure(2, .55, 85);
 
   const SoundLayer(this.limit, this.gain, this.spacing);
   final int limit, spacing;
@@ -148,9 +149,10 @@ enum BoardSound {
   charge('charge'),
   undo('undo'),
   miss('miss'),
-  ready('ready'),
+  squareClose('square-close'),
   silver('silver'),
-  attraction('attraction');
+  attraction('attraction'),
+  diamondClose('diamond-close');
 
   const BoardSound(this.asset);
   final String asset;

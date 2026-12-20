@@ -465,7 +465,7 @@ class _CampaignPageState extends State<CampaignPage> {
               lives: widget.lives,
               helpProgress: helpProgress,
               onClear: cleared,
-              onTrace: widget.audio?.trace,
+              onSound: widget.audio?.playEffect,
               fragmentReward: fragmentReward,
               onWinReward: reward,
             ),

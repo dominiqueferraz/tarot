@@ -2420,6 +2420,7 @@ void main() {
   ) async {
     const light = 'HapticFeedbackType.lightImpact';
     const medium = 'HapticFeedbackType.mediumImpact';
+    const heavy = 'HapticFeedbackType.heavyImpact';
     final impacts = <Object?>[];
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
@@ -2494,7 +2495,7 @@ void main() {
     await move(gesture, 'C3');
     await move(gesture, 'D2');
     expect(tableau().preview?.isDiamond, isTrue);
-    expect(impacts, [light]);
+    expect(impacts, [heavy]);
     await move(gesture, 'C3');
     expectPath('D2 E3 D4 C3');
     expect(tableau().preview, isNull);
@@ -2549,10 +2550,10 @@ void main() {
     const hold = Duration(milliseconds: 200);
     await move(gesture, 'B1', timeStamp: reclosedAt);
     expect(tableau().preview?.isRectangle, isTrue);
-    expect(impacts, [light, light, light]);
+    expect(impacts, [heavy, medium, medium]);
     await gesture.up(timeStamp: reclosedAt + hold);
     await tester.pumpAndSettle();
-    expect(impacts, [light, light, light, medium]);
+    expect(impacts, [heavy, medium, medium, light]);
     expect(
       find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
       findsOneWidget,

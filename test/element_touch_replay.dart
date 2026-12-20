@@ -356,6 +356,7 @@ Future<void> checkShapeHaptics(
   final s = lookupAppLocalizations(const Locale('en'));
   const light = 'HapticFeedbackType.lightImpact';
   const medium = 'HapticFeedbackType.mediumImpact';
+  const heavy = 'HapticFeedbackType.heavyImpact';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);
@@ -374,6 +375,8 @@ Future<void> checkShapeHaptics(
     ('016', 149),
     ('016', 150),
   ]) {
+    final closure = id == '016' ? heavy : medium;
+    final release = id == '016' ? medium : light;
     final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
     await tester.pumpWidget(
       TarotSquaredApp(
@@ -429,7 +432,7 @@ Future<void> checkShapeHaptics(
         expect(impacts, isEmpty);
         await drag.moveTo(point(path.last), timeStamp: closedAt);
         await tester.pump();
-        expect(impacts, [light]);
+        expect(impacts, [closure]);
         final lit = find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
@@ -449,7 +452,7 @@ Future<void> checkShapeHaptics(
           targets,
         );
         await tester.pump(backedOutAt - closedAt);
-        expect(impacts, [light]);
+        expect(impacts, [closure]);
         if (cancel) {
           await drag.cancel(timeStamp: backedOutAt);
         } else {
@@ -462,21 +465,21 @@ Future<void> checkShapeHaptics(
           await drag.moveTo(behindEnd, timeStamp: backedOutAt);
           await tester.pump();
           expect(lit, findsNothing);
-          expect(impacts, [light]);
+          expect(impacts, [closure]);
           await drag.moveTo(point(path.last), timeStamp: reclosedAt);
           await tester.pump();
           expect(lit, findsWidgets);
-          expect(impacts, [light, light]);
+          expect(impacts, [closure, closure]);
           final hold = Duration(milliseconds: holdMilliseconds);
           await tester.pump(hold);
-          expect(impacts, [light, light]);
+          expect(impacts, [closure, closure]);
           await drag.up(timeStamp: reclosedAt + hold);
         }
         await tester.pumpAndSettle();
         expect(impacts, [
-          light,
-          if (!cancel) light,
-          if (!cancel && holdMilliseconds == 150) medium,
+          closure,
+          if (!cancel) closure,
+          if (!cancel && holdMilliseconds == 150) release,
         ]);
       }
       expect(deal.play(path), isTrue);

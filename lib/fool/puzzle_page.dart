@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
+import '../campaign/cascade_audio.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../illustrated_chrome.dart';
@@ -25,8 +26,9 @@ import 'power_deck.dart';
 import 'puzzle_deal.dart';
 import 'puzzle_help.dart';
 import 'puzzle_presentation.dart';
-import 'shape_haptics.dart';
+import 'shape_feedback.dart';
 import 'stroke.dart';
+import 'stroke_checker.dart' show StrokeShape;
 import 'tableau_art.dart';
 import 'target_counter.dart';
 
@@ -48,13 +50,13 @@ class PuzzlePage extends StatefulWidget {
     required this.lives,
     required this.helpProgress,
     this.onClear,
-    this.onTrace,
+    this.onSound,
     this.fragmentReward,
     this.onWinReward,
     super.key,
   });
 
-  final VoidCallback? onTrace;
+  final ValueChanged<BoardNote>? onSound;
   final ActiveDeal? active;
   final PuzzleDefinition puzzle;
   final int phaseNumber;
@@ -79,7 +81,10 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   List<int> _path = [];
   List<int> _outline = [];
   bool _drawingRectangle = false;
-  final _shapeHaptics = ShapeHaptics();
+  late final _shapeFeedback = ShapeFeedback(
+    (sound) =>
+        widget.onSound?.call(BoardNote(sound, layer: SoundLayer.closure)),
+  );
   Stroke? _preview;
   int? _rankSource;
   Offset? _tapOrigin;
@@ -344,7 +349,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
   }
 
   void _clearGesture() {
-    _shapeHaptics.update(false);
+    _shapeFeedback.update(null);
     _path = [];
     _outline = [];
     _drawingRectangle = false;
@@ -366,7 +371,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     if (turn != null) {
       widget.active?.move(_path, link: _linkArmed, rank: rankUp);
     }
-    if (turn?.stroke.isShape == true) _shapeHaptics.release(releasedAt);
+    if (turn?.stroke.isShape == true) _shapeFeedback.release(releasedAt);
     if (turn == null && _path.length > 1) {
       _rejectTimer?.cancel();
       setState(() => _rejected = true);
@@ -389,7 +394,14 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
         _turn = turn;
       });
       if (turn != null) {
-        if (turn.stroke.path.length > 1) widget.onTrace?.call();
+        if (turn.stroke.path.length > 1) {
+          final sound = switch (turn.stroke.shape) {
+            StrokeShape.rectangle => BoardSound.shape,
+            StrokeShape.diamond => BoardSound.diamond,
+            null => BoardSound.trace,
+          };
+          widget.onSound?.call(BoardNote(sound));
+        }
         if (_deal.won) {
           widget.onClear?.call(_deal.stars);
         } else if (_deal.lost) {
@@ -644,7 +656,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       }
       _lastPoint = end;
     });
-    _shapeHaptics.update(_preview?.isShape == true, at: event.timeStamp);
+    _shapeFeedback.update(_preview?.shape, at: event.timeStamp);
   }
 
   void _pointerUp(PointerUpEvent event, double pitch) {
@@ -652,7 +664,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
     _pointerMove(event, pitch);
     if (_skippedVisit case final cell?) {
       _visit(cell);
-      _shapeHaptics.update(_preview?.isShape == true, at: event.timeStamp);
+      _shapeFeedback.update(_preview?.shape, at: event.timeStamp);
     }
     _activePointer = null;
     _lastPoint = null;
@@ -693,7 +705,7 @@ class _PuzzlePageState extends State<PuzzlePage> with TickerProviderStateMixin {
       _keyboardCell = cell;
       _visit(cell);
     });
-    _shapeHaptics.update(_preview?.isShape == true);
+    _shapeFeedback.update(_preview?.shape);
   }
 
   void _commitRankUp() {
