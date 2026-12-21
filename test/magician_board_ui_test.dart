@@ -169,7 +169,7 @@ void main() {
         expirations++;
       }
       expect(deal.play(path), isTrue);
-      expect(deal.progress[ElementTile.sulfur], 2);
+      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 3);
       await tester.pumpAndSettle();
       BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
     }
@@ -207,7 +207,8 @@ void main() {
     tester,
   ) async {
     final deal = await open(tester, '036');
-    final path = deal.lesson!;
+    expect(deal.lesson, isNull);
+    final path = ['B3', 'C3', 'C4'].map(deal.size.parseCell).toList();
     final move = deal.inspect(path)!;
     expect(move.kind, ElementMove.spark);
     final stone = move.sparkHits.values.firstWhere(

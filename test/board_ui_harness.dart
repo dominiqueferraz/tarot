@@ -343,7 +343,7 @@ final class BoardUiHarness {
 
     final (hint, stage) = [
       (strings.elementSulfurHint, ElementTile.sulfur),
-      (strings.elementSulfurAgeHint, ElementTile.kindling),
+      (strings.elementFirstSpark, ElementTile.kindling),
       (strings.elementSulfurKindledHint, ElementTile.kindled),
       (strings.elementSulfurBurnoutHint, ElementTile.burning),
     ][deal.moves];

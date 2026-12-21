@@ -180,9 +180,7 @@ class ArcanaWheel extends StatefulWidget {
     required this.onChoose,
     required this.onCancel,
     this.onFocusCard,
-    this.selected,
     this.lessonCard,
-    this.held = false,
     super.key,
   });
   final Rect anchor;
@@ -192,15 +190,14 @@ class ArcanaWheel extends StatefulWidget {
   final ValueChanged<DisplayCard> onChoose;
   final VoidCallback onCancel;
   final VoidCallback? onFocusCard;
-  final DisplayCard? selected, lessonCard;
-  final bool held;
+  final DisplayCard? lessonCard;
 
   @override
   State<ArcanaWheel> createState() => _ArcanaWheelState();
 }
 
 class _ArcanaWheelState extends State<ArcanaWheel> {
-  late DisplayCard? focused = widget.selected;
+  DisplayCard? focused;
   late ArcanaWheelLayout layout;
   int? pointer;
   DisplayCard? at(Offset global) {
@@ -318,18 +315,6 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                       height: layout.target,
                       child: choice(s, entry.key),
                     ),
-                  if (lesson != null && widget.held && active == null)
-                    Positioned.fill(
-                      child: IgnorePointer(
-                        child: CustomPaint(
-                          painter: _CardArrow(
-                            layout.anchor.center,
-                            layout.centers[lesson]!,
-                            layout.target,
-                          ),
-                        ),
-                      ),
-                    ),
                   Positioned.fromRect(
                     rect: layout.caption,
                     child: Center(
@@ -372,9 +357,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
                                   Text(
                                     active == null
                                         ? (lesson != null
-                                              ? (widget.held
-                                                    ? s.reserveSlideLesson
-                                                    : s.reserveTapLesson)
+                                              ? s.reserveTapLesson
                                               : widget.stock.isEmpty
                                               ? s.reserveAllLocked
                                               : s.reserveWheelHint)

@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/gestures.dart'
-    show PointerEvent, kLongPressTimeout, kPrimaryButton, kTouchSlop;
+    show PointerEvent, kPrimaryButton, kTouchSlop;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -199,10 +199,10 @@ void showElementHelp(
       (HelpMechanic.elementFour, s.helpFourTitle, s.elementFour),
     if (revealed.contains(HelpMechanic.elementSulfur))
       (HelpMechanic.elementSulfur, s.elementSulfur, s.elementSulfurRule),
-    if (revealed.contains(HelpMechanic.elementStone))
-      (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
     if (revealed.contains(HelpMechanic.elementSpark))
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
+    if (revealed.contains(HelpMechanic.elementStone))
+      (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
     if (revealed.contains(HelpMechanic.elementStamped))
       (HelpMechanic.elementStamped, s.elementStamped, s.elementStampedRule),
     if (revealed.contains(HelpMechanic.elementMagician))
@@ -527,13 +527,15 @@ class _ElementPageState extends State<ElementPage>
   bool settling = false;
   bool shuffled = false;
   int? _cascadeChoiceCell;
-  ElementTile? _placing, _award, _wheelLesson;
-  int? _feedbackCell;
+  ElementTile? _wheelLesson;
+  String? _notice;
+  Set<int> _powerHighlights = const {};
   double? _rolledChance;
   Timer? _gaugeTimer, _awardTimer;
   final _awardTooltip = GlobalKey<TooltipState>();
   bool _showSuggestions = false;
   bool _explainedChance = false;
+  bool _flashAward = false;
   bool get hasReserve =>
       widget.reserve != null && widget.earnedArcana.isNotEmpty;
 
@@ -542,20 +544,14 @@ class _ElementPageState extends State<ElementPage>
       (widget.puzzle.id != ArcanaReserve.debut || hasReserve);
 
   ElementStroke? get _suggestion {
-    if (!_showSuggestions ||
-        deal.moves >= deal.level.suggestions.length ||
-        _placing != null) {
+    if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
       return null;
     }
     return deal.inspect(deal.level.suggestions[deal.moves]);
   }
 
   final _surfaceKey = GlobalKey();
-  final _boardBoxKey = GlobalKey();
-  final _wheelKey = GlobalKey<_ArcanaWheelState>();
-  Timer? _reserveHold;
   Rect? _wheelAnchor;
-  int? _wheelCell;
 
   void _playSound(BoardSound sound, {SoundLayer layer = SoundLayer.motion}) {
     widget.onSound?.call(
@@ -572,38 +568,21 @@ class _ElementPageState extends State<ElementPage>
     if (wave.detail case final detail?) widget.onSound?.call(detail);
   }
 
-  void _openWheel(Rect globalAnchor, {int? cell}) {
+  void _openWheel(Rect globalAnchor) {
     _playSound(BoardSound.wheel);
     final box = _surfaceKey.currentContext!.findRenderObject() as RenderBox;
     setState(() {
       _wheelAnchor =
           box.globalToLocal(globalAnchor.topLeft) & globalAnchor.size;
-      _wheelCell = cell;
+      _notice = null;
       path = [];
     });
-  }
-
-  void _openCellWheel(int cell) {
-    if (!hasReserve ||
-        resolving ||
-        !deal.canPlaceArcana(cell) ||
-        ModalRoute.of(context)?.isCurrent != true) {
-      return;
-    }
-    final board = _boardBoxKey.currentContext!.findRenderObject() as RenderBox;
-    final pitch = board.size.width / deal.size.columns;
-    final corner = Offset(
-      deal.size.columnOf(cell) * pitch,
-      deal.size.rowOf(cell) * pitch,
-    );
-    _openWheel(board.localToGlobal(corner) & Size.square(pitch), cell: cell);
   }
 
   void _closeWheel() {
     if (_wheelAnchor == null) return;
     setState(() {
       _wheelAnchor = null;
-      _wheelCell = null;
       path = [];
       _endPointer();
     });
@@ -611,24 +590,29 @@ class _ElementPageState extends State<ElementPage>
   }
 
   void _chooseArcana(DisplayCard card) {
-    final cell = _wheelCell;
     final tile = widget.earnedArcana.firstWhere(
       (tile) => _displayCard(tile) == card,
     );
     _closeWheel();
-    if (cell != null) {
-      _place(cell, tile);
-    } else {
-      _playSound(BoardSound.select, layer: SoundLayer.detail);
-      setState(() {
-        _placing = _placing == tile ? null : tile;
-        _feedbackCell = null;
-      });
-    }
+    if (resolving) return;
+    final cell = widget.reserve!.placeRandomly(deal, tile);
+    if (cell == null) return;
+    widget.active?.place(tile, cell);
+    _playSound(BoardSound.place, layer: SoundLayer.lead);
+    setState(() {
+      _powerHighlights = {cell};
+      _wheelLesson = null;
+      _showSuggestions = false;
+      _showNotice(
+        AppLocalizations.of(context)!.reserveLanded(
+          card.localizedTitle(context)!,
+          deal.size.cellLabel(cell),
+        ),
+      );
+    });
   }
 
   void _endPointer() {
-    _reserveHold?.cancel();
     pointer = null;
     previousSample = null;
   }
@@ -651,21 +635,6 @@ class _ElementPageState extends State<ElementPage>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) _cancelPointer();
-  }
-
-  void _place(int cell, [ElementTile? chosen]) {
-    final card = chosen ?? _placing;
-    if (card == null || resolving || !widget.reserve!.place(deal, cell, card)) {
-      return;
-    }
-    widget.active?.place(card, cell);
-    _playSound(BoardSound.place, layer: SoundLayer.lead);
-    setState(() {
-      _placing = null;
-      _wheelLesson = null;
-      _showSuggestions = false;
-      _feedbackCell = null;
-    });
   }
 
   bool get resolving =>
@@ -704,7 +673,6 @@ class _ElementPageState extends State<ElementPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _reserveHold?.cancel();
     _gaugeTimer?.cancel();
     _awardTimer?.cancel();
     evaporation.dispose();
@@ -766,7 +734,7 @@ class _ElementPageState extends State<ElementPage>
   }
 
   Future<void> commit({Duration? releasedAt}) async {
-    if (resolving || _placing != null) return;
+    if (resolving) return;
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
@@ -775,6 +743,9 @@ class _ElementPageState extends State<ElementPage>
         !deal.finished && action != null && deal.followsLesson(action);
     late final List<WaveAudio> sounds;
     if (accepted) {
+      _flashAward = false;
+      _notice = null;
+      _powerHighlights = const {};
       _wheelLesson = null;
       if (_showSuggestions &&
           (deal.moves + 1 >= deal.level.suggestions.length ||
@@ -807,7 +778,26 @@ class _ElementPageState extends State<ElementPage>
         !widget.helpProgress.revealed.contains(HelpMechanic.elementCascade);
     final played = deal.play(route, showSpread: animate);
     if (played) {
-      final rolled = _rollReserve(action!, route.last);
+      final rolled = _rollReserve(action!);
+      if (!guided && !deal.finished) {
+        if (action.kind == ElementMove.renew) {
+          final shapes = deal
+              .options(traceDepth: 2)
+              .takeWhile((move) => move.isShape);
+          final best = shapes.fold<ElementStroke?>(
+            null,
+            (best, move) => best == null || deal.gains(move) > deal.gains(best)
+                ? move
+                : best,
+          );
+          _powerHighlights = best?.path.toSet() ?? const {};
+        } else if (action.kind == ElementMove.transmute) {
+          _powerHighlights = {
+            for (final (i, tile) in deal.board.indexed)
+              if (tile == ElementTile.wild) i,
+          };
+        }
+      }
       if (!rolled &&
           animate &&
           !deal.finished &&
@@ -915,7 +905,7 @@ class _ElementPageState extends State<ElementPage>
       }
       setState(() {
         settling = false;
-        _rollReserve(finale, route.last, halfRate: true);
+        _rollReserve(finale, halfRate: true);
       });
     }
     if (askAboutSpeed) {
@@ -974,13 +964,18 @@ class _ElementPageState extends State<ElementPage>
     return true;
   }
 
-  bool _rollReserve(ElementStroke action, int cell, {bool halfRate = false}) {
+  bool _rollReserve(ElementStroke action, {bool halfRate = false}) {
     if (!hasReserve) return false;
     final roll = widget.reserve!.resolve(
       action,
       widget.earnedArcana,
       chapterCard: widget.puzzle.chapterArcana,
       halfRate: halfRate,
+      firstFillLesson:
+          !halfRate &&
+          widget.puzzle.id == '023' &&
+          deal.moves == 2 &&
+          action.kind == ElementMove.tap,
     );
     if (roll == null) return false;
     _playSound(
@@ -989,28 +984,39 @@ class _ElementPageState extends State<ElementPage>
     );
     if (halfRate &&
         roll.card == null &&
-        (_award != null || _wheelLesson != null)) {
+        (_notice != null || _wheelLesson != null)) {
       return true;
     }
     _gaugeTimer?.cancel();
     _wheelLesson = roll.teachWheel ? roll.card : null;
     _rolledChance = roll.card == null ? null : roll.chance;
-    if (!_explainedChance && roll.card == null) _feedbackCell = cell;
+    final s = AppLocalizations.of(context)!;
+    if (!_explainedChance &&
+        roll.card == null &&
+        !deal.finished &&
+        widget.puzzle.id == ArcanaReserve.debut) {
+      _showNotice(s.reserveMiss);
+    }
     _explainedChance = true;
     if (roll.card case final card?) {
-      _award = card;
-      _awardTimer?.cancel();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) _awardTooltip.currentState?.ensureTooltipVisible();
-      });
-      _awardTimer = Timer(const Duration(milliseconds: 2400), () {
-        if (mounted) setState(() => _award = null);
-      });
+      _flashAward = true;
+      _showNotice(s.reserveEarned(_displayCard(card).localizedTitle(context)!));
       _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
         if (mounted) setState(() => _rolledChance = null);
       });
     }
     return true;
+  }
+
+  void _showNotice(String message) {
+    _notice = message;
+    _awardTimer?.cancel();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _awardTooltip.currentState?.ensureTooltipVisible();
+    });
+    _awardTimer = Timer(const Duration(milliseconds: 2400), () {
+      if (mounted) setState(() => _notice = null);
+    });
   }
 
   void _answerSlowMode(bool slow) {
@@ -1137,11 +1143,11 @@ class _ElementPageState extends State<ElementPage>
         setState(() {
           widget.active?.restart();
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
-          _placing = null;
+          _flashAward = false;
           _wheelLesson = null;
-          _award = null;
+          _notice = null;
+          _powerHighlights = const {};
           _rolledChance = null;
-          _feedbackCell = null;
           _showSuggestions = _canSuggest;
         });
       } else {
@@ -1164,7 +1170,6 @@ class _ElementPageState extends State<ElementPage>
   bool _visit(int cell, {Duration? sampledAt}) {
     if (path.isEmpty) {
       _shapeFeedback.update(null);
-      _feedbackCell = null;
       path.add(cell);
       return true;
     }
@@ -1219,10 +1224,6 @@ class _ElementPageState extends State<ElementPage>
 
   void accessibleVisit(int i) {
     if (deal.finished || resolving || pointer != null) return;
-    if (_placing != null) {
-      _place(i);
-      return;
-    }
     if (path.isEmpty &&
         (deal.board[i].numbered ||
             deal.board[i] == ElementTile.fool ||
@@ -1269,15 +1270,10 @@ class _ElementPageState extends State<ElementPage>
     } else if (pressed == LogicalKeyboardKey.space) {
       accessibleVisit(keyboardCell);
     } else if (pressed == LogicalKeyboardKey.enter) {
-      if (_placing != null) {
-        _place(keyboardCell);
-      } else {
-        commit();
-      }
+      commit();
     } else if (pressed == LogicalKeyboardKey.escape) {
       setState(() {
         path = [];
-        _placing = null;
       });
     } else {
       return KeyEventResult.ignored;
@@ -1319,7 +1315,11 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.sweep => s.archivePopessRule,
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
+    ElementMove.spark when widget.puzzle.id == '025' => s.elementFirstSpark,
     ElementMove.spark => s.elementSparkHint,
+    ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
+    ElementMove.tap when widget.puzzle.id == '023' => s.elementFour,
+    ElementMove.diamond when widget.puzzle.id == '021' => s.elementSaltDiamond,
     ElementMove.tap
         when action.cells.any((i) => deal.board[i] == ElementTile.stone) =>
       s.elementStoneHint,
@@ -1424,11 +1424,11 @@ class _ElementPageState extends State<ElementPage>
                         chapter: chapter,
                         chance: _rolledChance ?? widget.reserve!.chance,
                         awardTooltip: _awardTooltip,
-                        award: _award == null
-                            ? null
-                            : s.reserveEarned(
-                                _displayCard(_award!).localizedTitle(context)!,
-                              ),
+                        ready: widget.earnedArcana.any(
+                          (tile) => widget.reserve!.count(tile) > 0,
+                        ),
+                        flash: _flashAward,
+                        award: _notice,
                         onOpen: (anchor) {
                           if (pointer == null && path.isEmpty) {
                             _openWheel(anchor);
@@ -1444,10 +1444,7 @@ class _ElementPageState extends State<ElementPage>
                         focusNode: focus,
                         canRequestFocus: _cascadeChoiceCell == null,
                         onKeyEvent: key,
-                        child: KeyedSubtree(
-                          key: _boardBoxKey,
-                          child: _board(pitch, s),
-                        ),
+                        child: _board(pitch, s),
                       ),
                       if (_cascadeChoiceCell case final cell?) ...[
                         const Positioned.fill(
@@ -1491,41 +1488,33 @@ class _ElementPageState extends State<ElementPage>
                 },
                 child: Focus(
                   autofocus: true,
-                  child: AbsorbPointer(
-                    absorbing: pointer != null,
-                    child: ArcanaWheel(
-                      key: _wheelKey,
-                      anchor: anchor,
-                      lessonCard: _wheelLesson == null
-                          ? null
-                          : _displayCard(_wheelLesson!),
-                      held: _wheelCell != null && pointer != null,
-                      stock: {
-                        for (final tile in widget.earnedArcana)
-                          _displayCard(tile): widget.reserve!.count(tile),
-                      },
-                      selected: _placing == null
-                          ? null
-                          : _displayCard(_placing!),
-                      canPlace:
-                          !resolving &&
-                          deal.board.asMap().keys.any(deal.canPlaceArcana),
-                      powerFor: (card) => switch (card) {
-                        DisplayCard.fool => s.reserveFoolPower,
-                        DisplayCard.magician => s.reserveMagicianPower,
-                        DisplayCard.popess => s.reservePopessPower,
-                        DisplayCard.lovers => s.loversAttractionRule,
-                        DisplayCard.pope => s.foundryRiteRule,
-                        DisplayCard.emperor => s.emperorOrderRule,
-                        DisplayCard.empress => s.reserveEmpressPower,
-                        _ => throw StateError(
-                          'Missing reserve power for ${card.name}',
-                        ),
-                      },
-                      onFocusCard: () => _playSound(BoardSound.select),
-                      onChoose: _chooseArcana,
-                      onCancel: _closeWheel,
-                    ),
+                  child: ArcanaWheel(
+                    anchor: anchor,
+                    lessonCard: _wheelLesson == null
+                        ? null
+                        : _displayCard(_wheelLesson!),
+                    stock: {
+                      for (final tile in widget.earnedArcana)
+                        _displayCard(tile): widget.reserve!.count(tile),
+                    },
+                    canPlace:
+                        !resolving &&
+                        deal.board.asMap().keys.any(deal.canPlaceArcana),
+                    powerFor: (card) => switch (card) {
+                      DisplayCard.fool => s.reserveFoolPower,
+                      DisplayCard.magician => s.reserveMagicianPower,
+                      DisplayCard.popess => s.reservePopessPower,
+                      DisplayCard.lovers => s.loversAttractionRule,
+                      DisplayCard.pope => s.foundryRiteRule,
+                      DisplayCard.emperor => s.emperorOrderRule,
+                      DisplayCard.empress => s.reserveEmpressPower,
+                      _ => throw StateError(
+                        'Missing reserve power for ${card.name}',
+                      ),
+                    },
+                    onFocusCard: () => _playSound(BoardSound.select),
+                    onChoose: _chooseArcana,
+                    onCancel: _closeWheel,
                   ),
                 ),
               ),
@@ -1844,15 +1833,7 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
-    final holdCell =
-        _wheelLesson != null &&
-            !resolving &&
-            path.isEmpty &&
-            _wheelAnchor == null &&
-            _placing == null
-        ? deal.board.asMap().keys.where(deal.canPlaceArcana).firstOrNull
-        : null;
-    final guided = holdCell == null && !resolving && path.isEmpty
+    final guided = !resolving && path.isEmpty
         ? (deal.lesson == null ? _suggestion : deal.inspect(deal.lesson!))
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
@@ -1936,9 +1917,7 @@ class _ElementPageState extends State<ElementPage>
                 cell,
           }
         : const <int>{};
-    final guidePlacement = holdCell != null
-        ? _hintPlacement([holdCell])
-        : guided == null
+    final guidePlacement = guided == null
         ? null
         : _hintPlacement(
             (guided.kind == ElementMove.tap ||
@@ -1984,6 +1963,8 @@ class _ElementPageState extends State<ElementPage>
         : preview?.kind == ElementMove.trace
         ? deal.cardDestinations(path).toList()
         : const <int>[];
+    final fourGuide =
+        guided?.kind == ElementMove.make && widget.puzzle.id == '023';
     final arrowStart = aimed
         ? displayed!.path[displayed.path.length - 2]
         : path.lastOrNull;
@@ -2066,7 +2047,6 @@ class _ElementPageState extends State<ElementPage>
       if (withinTapSlop) {
         if ((end - start).distance <= math.min(kTouchSlop, pitch / 2)) return;
         withinTapSlop = false;
-        _reserveHold?.cancel();
       }
       previousSample = end;
       if (path.isNotEmpty &&
@@ -2096,7 +2076,6 @@ class _ElementPageState extends State<ElementPage>
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
         if (_wheelAnchor != null ||
-            _placing != null ||
             deal.finished ||
             leaving ||
             firing != null ||
@@ -2128,33 +2107,16 @@ class _ElementPageState extends State<ElementPage>
           withinTapSlop = true;
           _visit(cell);
         });
-        _reserveHold?.cancel();
-        if (hasReserve && deal.canPlaceArcana(cell)) {
-          _reserveHold = Timer(kLongPressTimeout, () {
-            if (mounted && pointer == e.pointer && withinTapSlop) {
-              _openCellWheel(cell);
-            }
-          });
-        }
       },
       onPointerMove: (e) {
         if (e.pointer != pointer) return;
-        if (_wheelAnchor != null) {
-          _wheelKey.currentState?.track(e.position);
-        } else {
-          sampleTo(e);
-        }
+        sampleTo(e);
       },
       onPointerCancel: (e) {
         if (e.pointer == pointer) _cancelPointer();
       },
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
-        if (_wheelAnchor != null) {
-          _wheelKey.currentState?.release(e.position, dismissOnMiss: true);
-          _closeWheel();
-          return;
-        }
         sampleTo(e);
         _endPointer();
         if (path.length == 1 &&
@@ -2225,18 +2187,12 @@ class _ElementPageState extends State<ElementPage>
                             if (reactions.contains(i)) s.previewReaction,
                           ].join('. '),
                     button:
-                        (_placing == null || deal.canPlaceArcana(i)) &&
                         tiles[i] != ElementTile.water &&
                         tiles[i] != ElementTile.stone &&
                         !tiles[i].isIron,
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
-                    onLongPress:
-                        hasReserve && deal.canPlaceArcana(i) && !resolving
-                        ? () => _openCellWheel(i)
-                        : null,
                     onTap:
-                        (_placing != null && !deal.canPlaceArcana(i)) ||
-                            tiles[i] == ElementTile.water ||
+                        tiles[i] == ElementTile.water ||
                             tiles[i] == ElementTile.stone ||
                             tiles[i].isIron
                         ? null
@@ -2246,10 +2202,15 @@ class _ElementPageState extends State<ElementPage>
                           ? DecorationPosition.foreground
                           : DecorationPosition.background,
                       decoration: BoxDecoration(
-                        color: _placing != null && deal.canPlaceArcana(i)
-                            ? const Color(0x60F6CC61)
-                            : highlighted.contains(i)
-                            ? areaPreview.contains(i)
+                        color:
+                            path.isEmpty &&
+                                !resolving &&
+                                _powerHighlights.contains(i)
+                            ? paleGold
+                            : highlighted.contains(i) ||
+                                  watchedSulfur.contains(i)
+                            ? areaPreview.contains(i) &&
+                                      !watchedSulfur.contains(i)
                                   ? firstHitColor
                                   : const Color(0x70F6CC61)
                             : null,
@@ -2327,13 +2288,7 @@ class _ElementPageState extends State<ElementPage>
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _InkPath(
-                      [
-                        for (final i
-                            in holdCell != null
-                                ? [holdCell]
-                                : guided?.path ?? path)
-                          centerOf(i),
-                      ],
+                      [for (final i in guided?.path ?? path) centerOf(i)],
                       guidePlacement?.tail,
                       guidePlacement == null
                           ? const []
@@ -2348,9 +2303,8 @@ class _ElementPageState extends State<ElementPage>
                                   .keys,
                               ...highlighted,
                               ...watchedSulfur,
-                              ?holdCell,
                             }.map(centerOf).toList(),
-                      aimed,
+                      aimed && !fourGuide,
                       pitch,
                       widget.artwork,
                     ),
@@ -2467,7 +2421,7 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
-              if (arrowStart != null)
+              if (!fourGuide && arrowStart != null)
                 for (final end in arrowEnds)
                   Positioned.fill(
                     child: IgnorePointer(
@@ -2481,42 +2435,6 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
-              if (_placing != null)
-                Positioned.fill(
-                  child: GestureDetector(
-                    excludeFromSemantics: true,
-                    behavior: HitTestBehavior.opaque,
-                    onTapUp: (event) {
-                      final at = event.localPosition;
-                      final cell = size.cellAt(
-                        (at.dx / pitch).floor(),
-                        (at.dy / pitch).floor(),
-                      );
-                      if (cell != null) _place(cell);
-                    },
-                    onPanUpdate: (_) {},
-                  ),
-                ),
-              if (holdCell != null ||
-                  _placing != null ||
-                  _feedbackCell != null && !resolving && !deal.finished)
-                Positioned.fill(
-                  child: GuideHint(
-                    pitch: pitch,
-                    placement: _hintPlacement([
-                      _placing == null
-                          ? holdCell ?? _feedbackCell!
-                          : deal.board.asMap().keys.firstWhere(
-                              deal.canPlaceArcana,
-                            ),
-                    ]),
-                    explanation: _placing != null
-                        ? s.reservePlace
-                        : holdCell != null
-                        ? s.reserveHoldLesson
-                        : s.reserveMiss,
-                  ),
-                ),
               if (guided != null)
                 Positioned.fill(
                   child: GuideHint(

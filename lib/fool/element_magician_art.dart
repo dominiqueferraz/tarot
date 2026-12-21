@@ -9,6 +9,7 @@ class _ElementMark extends CustomPainter {
     canvas.save();
     canvas.scale(size.width / 100, size.height / 100);
     if (tile.isSulfur) {
+      canvas.translate(0, -4);
       _sulfur(canvas);
     } else {
       _ball(canvas);

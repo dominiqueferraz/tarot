@@ -558,15 +558,12 @@ class _ReservePlacementDemo extends StatelessWidget {
     final open = still || (time >= .22 && time < .82);
     final placed = !still && time >= .82;
     const bounds = Rect.fromLTWH(0, 0, 308, 308);
+    const gauge = Rect.fromLTWH(130, 4, 48, 48);
     final pip = Rect.fromCenter(center: bounds.center, width: 48, height: 48);
-    final layout = ArcanaWheelLayout(bounds, pip);
+    final layout = ArcanaWheelLayout(bounds, gauge);
     final awarded = _displayCard(card);
     final target = layout.centers[awarded]!;
-    final tip = Offset.lerp(
-      pip.center,
-      target,
-      still ? 1 : ((time - .34) / .38).clamp(0, 1),
-    )!;
+    final tip = open ? target : gauge.center;
     return ExcludeSemantics(
       child: SizedBox(
         height: 196,
@@ -592,6 +589,10 @@ class _ReservePlacementDemo extends StatelessWidget {
                     ),
                   ),
                 ),
+                Positioned.fromRect(
+                  rect: gauge,
+                  child: const Center(child: _ReserveGauge(0, ready: true)),
+                ),
                 if (open) ...[
                   Positioned.fill(
                     child: CustomPaint(painter: _WheelBackdrop(layout, 1)),
@@ -614,8 +615,8 @@ class _ReservePlacementDemo extends StatelessWidget {
                   Positioned.fill(
                     child: CustomPaint(
                       painter: _HelpGesture(
-                        [pip.center, tip],
-                        [pip.center],
+                        [tip],
+                        [tip],
                         tip,
                         true,
                         const [],

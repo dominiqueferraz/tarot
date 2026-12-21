@@ -162,7 +162,7 @@ void main() {
       });
     final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
     final puzzle = catalog.puzzles.last;
-    final reserve = ArcanaReserve(saved: ['90', '0', '0', 'wheel=2']);
+    final reserve = ArcanaReserve(saved: ['95', '0', '0', 'wheel=2']);
     final deal = ElementDeal(puzzle);
     await tester.pumpWidget(
       TarotSquaredApp(
@@ -305,7 +305,7 @@ void main() {
       }
 
       if (id == '016') {
-        expect(find.text(strings.elementSaltHint), findsOneWidget);
+        expect(find.text(strings.elementSmallDiamondHint), findsOneWidget);
       }
       while (deal.lesson != null) {
         if (capture && id == '016' && deal.moves >= 6) {
@@ -324,6 +324,12 @@ void main() {
           }
         }
         await trace(deal.lesson!);
+      }
+      if (id == '021') {
+        expect(find.text(strings.elementSaltDiamond), findsOneWidget);
+        final diamond = deal.level.suggestions.last;
+        expect(deal.inspect(diamond)!.kind, ElementMove.diamond);
+        await trace(diamond);
       }
       if (id == '025') BoardUiHarness.verifySulfurGuide(tester, deal);
       if (id == '046') {

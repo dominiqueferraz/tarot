@@ -159,7 +159,8 @@ void main() {
           (deal.size.columnOf(cell) + .5) * step,
           (deal.size.rowOf(cell) + .5) * step,
         );
-    final route = deal.lesson!;
+    final route =
+        deal.lesson ?? ['B3', 'C3', 'C4'].map(deal.size.parseCell).toList();
     final pointer = await tester.startGesture(at(route.first));
     for (final cell in route.skip(1)) {
       await pointer.moveTo(at(cell));

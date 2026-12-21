@@ -14,6 +14,7 @@ class ArcanaReserve {
       for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
         _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
+      _fourLesson = saved.contains('fourLesson');
       final marker = saved.last;
       _wheelAwards =
           (marker.startsWith('wheel=')
@@ -38,6 +39,7 @@ class ArcanaReserve {
   final Future<void> Function(List<String>)? save;
   final Random _random;
   final _counts = <ElementTile, int>{};
+  bool _fourLesson = false;
   int _wheelAwards = 0;
   double _chance = 0;
   double get chance => _chance;
@@ -46,11 +48,11 @@ class ArcanaReserve {
 
   static int gain(ElementStroke stroke) {
     final waves = stroke.resolutions;
-    if (waves.length < 2) return stroke.isShape ? 10 : 0;
+    if (waves.length < 2) return stroke.isShape ? 5 : 0;
     final hits = waves.fold(0, (sum, wave) => sum + wave.targets.length);
-    if (waves.length >= 4 || hits >= 24) return 50;
-    if (waves.length >= 3 || hits >= 12) return 35;
-    return 20;
+    if (waves.length >= 4 || hits >= 24) return 25;
+    if (waves.length >= 3 || hits >= 12) return 20;
+    return 10;
   }
 
   ({double chance, ElementTile? card, bool teachWheel})? resolve(
@@ -58,9 +60,13 @@ class ArcanaReserve {
     List<ElementTile> earned, {
     required ElementTile? chapterCard,
     bool halfRate = false,
+    bool firstFillLesson = false,
   }) {
-    final increase = gain(stroke) * (halfRate ? .5 : 1.0);
+    final increase = firstFillLesson && !_fourLesson
+        ? 100.0
+        : gain(stroke) * (halfRate ? .5 : 1.0);
     if (increase == 0 || earned.isEmpty) return null;
+    if (firstFillLesson) _fourLesson = true;
     final chance = min(100.0, _chance + increase);
     final scale = chance == chance.truncate() ? 1 : 2;
     ElementTile? card;
@@ -93,6 +99,15 @@ class ArcanaReserve {
     return others[random.nextInt(others.length)];
   }
 
+  int? placeRandomly(ElementDeal deal, ElementTile card) {
+    if (count(card) == 0) return null;
+    final cells = deal.board.asMap().keys.where(deal.canPlaceArcana).toList();
+    if (cells.isEmpty) return null;
+    final cell = cells[_random.nextInt(cells.length)];
+    return place(deal, cell, card) ? cell : null;
+  }
+
+  @visibleForTesting
   bool place(ElementDeal deal, int cell, ElementTile card) {
     if (count(card) == 0 || !deal.canPlaceArcana(cell)) return false;
     deal.board[cell] = card;
@@ -103,6 +118,7 @@ class ArcanaReserve {
 
   void reset() {
     _counts.clear();
+    _fourLesson = false;
     _wheelAwards = 0;
     _chance = 0;
   }
@@ -111,6 +127,7 @@ class ArcanaReserve {
     final snapshot = [
       _chance.toStringAsFixed(_chance == _chance.truncate() ? 0 : 1),
       for (final card in cards) '${count(card)}',
+      if (_fourLesson) 'fourLesson',
       'wheel=$_wheelAwards',
     ];
     pendingSave = pendingSave.then((_) async {

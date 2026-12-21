@@ -83,15 +83,18 @@ void main() {
   test('City Gate burns only the original Sulfur during the lesson', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '025'));
     final at = deal.size.parseCell;
-    final original = {'D4', 'E4', 'F5'}.map(at).toSet();
+    final original = {'E4', 'F5'}.map(at).toSet();
     for (final path in deal.level.guide) {
       final stroke = deal.inspect(path)!;
+      if (deal.moves == 1) {
+        expect(stroke.kind, ElementMove.spark);
+        expect(stroke.sparkHits, {at('D4'): at('G4')});
+      }
       expect(stroke.burnouts, deal.moves == 3 ? original : isEmpty);
       expect(deal.play(path, showSpread: true), isTrue);
-      expect(deal.progress[ElementTile.sulfur], 2);
-      if (deal.moves == 3) expect(deal.board[at('F1')], ElementTile.sulfur);
+      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 3);
     }
-    expect(deal.board[at('F2')], ElementTile.kindling);
+    expect(deal.board[at('F1')], ElementTile.sulfur);
   });
 
   test('City Gate refills supply fresh elements throughout every route', () {

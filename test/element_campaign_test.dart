@@ -413,6 +413,10 @@ void main() {
         expect(goals.keys.every((tile) => tile.pip), isTrue, reason: puzzle.id);
         continue;
       }
+      if (const {13, 15, 18}.contains(number)) {
+        expect(cardGoals.single.pip, isTrue, reason: puzzle.id);
+        continue;
+      }
       expect(goals.keys.where((tile) => tile.pip), isEmpty, reason: puzzle.id);
       expect(ranks, isNotEmpty, reason: puzzle.id);
       for (final rank in ranks) {
@@ -987,7 +991,7 @@ void main() {
       ('G7 G6 G5', ElementTile.settling),
       ('E7 E6 E5 F5', ElementTile.semi),
       ('D5 E6 D7 C6 D5', ElementTile.salt),
-      ('D2 D3 C3', ElementTile.settling),
+      ('C1 D1', ElementTile.settling),
       ('D7 D6 D5', ElementTile.semi),
       ('H3 H2', ElementTile.forming),
       ('F3 F2 F1', ElementTile.crystal),
@@ -1243,14 +1247,13 @@ void main() {
   test(
     'an ordinary suit trace refills a fresh Salt pair with room in stock',
     () {
-      final deal = ElementDeal(
-        catalog.puzzles.singleWhere((p) => p.id == '033'),
-      );
+      final deal = ElementDeal(catalog.puzzles[32], refillSeed: 8);
       final at = deal.size.parseCell;
-      final ordinary = [at('B2'), at('B1')];
+      expect(deal.play(['F2', 'E2', 'D2'].map(at).toList()), isTrue);
+      final ordinary = ['C1', 'D1', 'D2'].map(at).toList();
       expect(deal.board[ordinary.first].pip, isTrue);
       expect(deal.play(ordinary), isTrue);
-      final freshPair = [at('B2'), at('B1')];
+      final freshPair = [at('C1'), at('D1')];
       expect(
         freshPair.map((cell) => deal.board[cell]),
         everyElement(ElementTile.salt),
@@ -1467,6 +1470,27 @@ void main() {
           }
           expect(deal.play(path), isTrue);
           checkDrop(deal.board, deal.fallRows);
+        }
+      }
+      final extra = switch (puzzle.id) {
+        '013' => 'C2 E2 E3 C3 C2',
+        '018' =>
+          'F6 F5;D4 D5;C4 C5 B5;B2 A2 A3;B5 C5;E6 E5;C6 C7 D7;F3 G3;D5 C5;'
+              'A4 A3 A2 A1;D4 D3 C3;G6 G5;E4 E5;D7 D6 D5;E3 F3;C5 C6 C7;H5 G5;'
+              'C3 D3 D6 C6 C3;F6 E6;H3 H2 G2 F2',
+        _ => null,
+      };
+      if (extra != null) {
+        final fresh = ElementDeal(
+          puzzle,
+          refillSeed: puzzle.id == '013' ? 0 : null,
+        );
+        for (final step in extra.split(';')) {
+          expect(
+            fresh.play(step.split(' ').map(fresh.size.parseCell).toList()),
+            isTrue,
+          );
+          checkDrop(fresh.board, fresh.fallRows);
         }
       }
       expect(

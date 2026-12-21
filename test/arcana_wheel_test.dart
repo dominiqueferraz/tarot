@@ -58,111 +58,78 @@ Future<void> checkEarnedWheel(
     for (var i = 0; i < opening.length; i++)
       if (opening[i].pip && !puzzle.elements!.roots.contains(i)) i,
   ];
-  final destinations = <int>{
-    for (final corner in [
-      board.topLeft,
-      board.topRight,
-      board.bottomLeft,
-      board.bottomRight,
-      board.center,
-    ])
-      legal.reduce(
-        (a, b) => (center(a) - corner).distance < (center(b) - corner).distance
-            ? a
-            : b,
-      ),
-  };
-  final outside = opening.indexWhere((t) => !t.pip);
-  final rejected = await tester.startGesture(center(outside));
+  final heldPip = await tester.startGesture(center(legal.first));
   await tester.pump(const Duration(milliseconds: 650));
   expect(find.byType(ArcanaWheel), findsNothing);
-  await rejected.cancel();
+  await heldPip.cancel();
   await tester.pumpAndSettle();
-  final moving = await tester.startGesture(center(destinations.first));
-  await moving.moveBy(Offset(0, pitch));
-  await tester.pump(const Duration(milliseconds: 650));
-  expect(find.byType(ArcanaWheel), findsNothing);
-  await moving.cancel();
+  final gauge = find.byKey(const Key('reserve-gauge'));
+  await tester.tap(gauge);
   await tester.pumpAndSettle();
-  final interrupted = await tester.startGesture(center(destinations.first));
-  await tester.pump(const Duration(milliseconds: 650));
-  await tester.pumpAndSettle();
-  await interrupted.moveTo(tester.getCenter(option(DisplayCard.empress)));
-  await interrupted.cancel();
+  expect(find.byType(ArcanaWheel), findsOneWidget);
+  expect(find.byType(Dialog), findsNothing);
+  expect(
+    tester.getCenter(find.byKey(const Key('arcana-wheel-origin'))),
+    tester.getCenter(gauge),
+  );
+  expect(find.byIcon(Icons.lock_outline), findsNWidgets(18));
+  for (final card in DisplayCard.values) {
+    final rect = tester.getRect(option(card));
+    expect(
+      (Offset.zero & (tester.view.physicalSize / tester.view.devicePixelRatio))
+          .contains(rect.center),
+      isTrue,
+    );
+  }
+  final held = await tester.startGesture(
+    tester.getCenter(option(DisplayCard.magician)),
+  );
+  await tester.pump();
+  expect(find.text(s.magicianCard), findsOneWidget);
+  expect(find.text(DisplayCard.magician.numeral), findsOneWidget);
+  final count = find.byKey(const Key('arcana-reserve-count'));
+  expect(find.descendant(of: count, matching: find.text('0')), findsOneWidget);
+  expect(
+    tester.getCenter(count).dx,
+    greaterThan(tester.getCenter(find.text(s.magicianCard)).dx),
+  );
+  expect(
+    tester.getTopLeft(find.text(s.inReserve)).dy,
+    greaterThanOrEqualTo(tester.getBottomLeft(count).dy),
+  );
+  expect(find.text(s.reserveMagicianPower), findsOneWidget);
+  await capture?.call('centre');
+  await held.cancel();
   await tester.pumpAndSettle();
   expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.empress), 3);
-  for (final cell in destinations) {
-    final held = await tester.startGesture(center(cell));
-    await tester.pump(const Duration(milliseconds: 650));
-    await tester.pumpAndSettle();
-    expect(find.byType(ArcanaWheel), findsOneWidget);
-    expect(find.byType(Dialog), findsNothing);
-    expect(
-      (tester.getCenter(find.byKey(const Key('arcana-wheel-origin'))) -
-              center(cell))
-          .distance,
-      lessThan(.01),
-    );
-    expect(find.byIcon(Icons.lock_outline), findsNWidgets(18));
-    for (final card in DisplayCard.values) {
-      final rect = tester.getRect(option(card));
-      expect(
-        (Offset.zero &
-                (tester.view.physicalSize / tester.view.devicePixelRatio))
-            .contains(rect.center),
-        isTrue,
-      );
-    }
-    await held.moveTo(tester.getCenter(option(DisplayCard.magician)));
-    await tester.pump();
-    expect(find.text(s.magicianCard), findsOneWidget);
-    expect(find.text(DisplayCard.magician.numeral), findsOneWidget);
-    final count = find.byKey(const Key('arcana-reserve-count'));
-    expect(
-      find.descendant(of: count, matching: find.text('0')),
-      findsOneWidget,
-    );
-    expect(
-      tester.getCenter(count).dx,
-      greaterThan(tester.getCenter(find.text(s.magicianCard)).dx),
-    );
-    expect(
-      tester.getTopLeft(find.text(s.inReserve)).dy,
-      greaterThanOrEqualTo(tester.getBottomLeft(count).dy),
-    );
-    expect(find.text(s.reserveMagicianPower), findsOneWidget);
-    if (cell == destinations.last) await capture?.call('centre');
-    final cancelAt = [
-      center(cell),
-      tester.getCenter(option(DisplayCard.emperor)),
-      tester.getCenter(option(DisplayCard.magician)),
-    ][destinations.toList().indexOf(cell) % 3];
-    await held.moveTo(cancelAt);
-    await held.up();
-    await tester.pumpAndSettle();
-    expect(find.byType(ArcanaWheel), findsNothing);
-    expect(reserve.count(ElementTile.empress), 3);
-  }
-  final dest = destinations.first;
-  final held = await tester.startGesture(center(dest));
-  await tester.pump(const Duration(milliseconds: 650));
+  await tester.tap(gauge);
   await tester.pumpAndSettle();
+  final selecting = await tester.startGesture(
+    tester.getCenter(option(DisplayCard.fool)),
+  );
   for (final (card, power) in [
     (DisplayCard.fool, s.reserveFoolPower),
     (DisplayCard.popess, s.reservePopessPower),
     (DisplayCard.empress, s.reserveEmpressPower),
   ]) {
-    await held.moveTo(tester.getCenter(option(card)));
+    await selecting.moveTo(tester.getCenter(option(card)));
     await tester.pump();
     expect(find.text(power), findsOneWidget);
   }
   await capture?.call('edge');
-  await held.up();
+  await selecting.up();
   await tester.pumpAndSettle();
   expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.empress), 2);
-  expect(find.text(s.reservePlace), findsNothing);
+  final dest = legal.singleWhere(
+    (i) => find
+        .bySemanticsLabel(
+          s.labelWithDetail(puzzle.size.cellLabel(i), s.empressCard),
+        )
+        .evaluate()
+        .isNotEmpty,
+  );
   expect(
     find.bySemanticsLabel(
       s.labelWithDetail(puzzle.size.cellLabel(dest), s.empressCard),

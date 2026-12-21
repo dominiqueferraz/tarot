@@ -680,7 +680,7 @@ Future<void> checkClosingCascade(
     win ? findsNothing : findsOneWidget,
   );
   expect(burst, findsNothing);
-  expect(reserve.chance, 25);
+  expect(reserve.chance, 12.5);
 }
 
 Future<void> checkFourRefill(
@@ -726,18 +726,7 @@ Future<void> checkFourRefill(
     return drag;
   }
 
-  for (final route in [
-    'F5 E5',
-    'B5 C5 D5',
-    'C5 B5',
-    'E3 E4',
-    'E6 D6',
-    'E3 E2',
-    'C3 D3',
-    'C2 D2 D1',
-    'D2',
-    'E6 D6',
-  ]) {
+  for (final route in ['D3', 'E1 D1 D2', 'D2 E2', 'B2 C2 C5 B5 B2', 'E3 F3']) {
     final path = cells(route);
     await (await trace(path)).up();
     expect(deal.play(path), isTrue, reason: route);
@@ -748,20 +737,21 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('C5 D5 D4 D3 C3');
+  final path = cells('F3 F4 F5 E5 E4');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('B1')});
+  expect(stroke.burnouts, {size.parseCell('D3')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-C3'));
+  final arrow = find.byKey(const Key('card-arrow-E4'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-B1'));
+  final flame = find.byKey(const Key('sulfur-flame-D3'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
+    if (tester.binding is LiveTestWidgetsFlutterBinding && elapsed > 0) break;
     await tester.pump(
       GameMotion.durationOf(
         tester.element(find.byType(ElementPage)),
@@ -782,7 +772,7 @@ Future<void> checkFourRefill(
   await captureFrame?.call('030-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('C4');
+  final landing = size.parseCell('E5');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -790,7 +780,7 @@ Future<void> checkFourRefill(
   final destination = find.byWidgetPredicate(
     (w) =>
         w is Semantics &&
-        w.properties.label == s.labelWithDetail('C4', elementName(s, tile)),
+        w.properties.label == s.labelWithDetail('E5', elementName(s, tile)),
   );
   final card = find.descendant(
     of: destination,
@@ -801,7 +791,7 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from C3 to C4');
+  }, 'formed Four falling from E4 to E5');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
@@ -1713,33 +1703,13 @@ Future<void> checkArcanaReserve(
     return;
   }
   final teaching = priorAwards < 2;
-  expect(
-    find.text(s.reserveHoldLesson),
-    teaching ? findsOneWidget : findsNothing,
-  );
-  final dest = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
-  if (teaching) {
-    await captureState?.call('hold');
-    final held = await tester.startGesture(center(dest));
-    await tester.pump(const Duration(milliseconds: 650));
-    await tester.pumpAndSettle();
-    expect(find.text(s.reserveSlideLesson), findsOneWidget);
-    await captureState?.call('slide');
-    if (reducedMotion) {
-      await held.moveTo(
-        tester.getCenter(find.byKey(const Key('arcana-choice-fool'))),
-      );
-      await held.up();
-      await tester.pumpAndSettle();
-      expect(reserve.count(ElementTile.fool), 0);
-      expect(find.text(s.reserveHoldLesson), findsNothing);
-      return;
-    }
-    await held.up();
-    await tester.pumpAndSettle();
-    expect(reserve.count(ElementTile.fool), 1);
-    expect(find.text(s.reserveHoldLesson), findsOneWidget);
-  }
+  expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
+  final pip = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
+  final held = await tester.startGesture(center(pip));
+  await tester.pump(const Duration(milliseconds: 650));
+  expect(find.byType(ArcanaWheel), findsNothing);
+  await held.cancel();
+  await tester.pumpAndSettle();
   await tester.tap(find.byKey(const Key('reserve-gauge')));
   await tester.pumpAndSettle();
   expect(
@@ -1748,21 +1718,26 @@ Future<void> checkArcanaReserve(
   );
   await tester.tap(find.byKey(const Key('arcana-choice-fool')));
   await tester.pumpAndSettle();
-  expect(find.text(s.reservePlace), findsOneWidget);
-  await captureState?.call('placement');
-  await tester.tapAt(center(deal.board.indexWhere((t) => !t.pip)));
-  await tester.pumpAndSettle();
-  expect(reserve.count(ElementTile.fool), 1);
-  await tester.tapAt(center(dest));
-  await tester.pumpAndSettle();
+  expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.fool), 0);
-  expect(find.text(s.reservePlace), findsNothing);
+  expect(find.byKey(const Key('reserve-ready')), findsNothing);
+  final dest = deal.board
+      .asMap()
+      .keys
+      .where(deal.canPlaceArcana)
+      .singleWhere(
+        (i) => find
+            .bySemanticsLabel(
+              s.labelWithDetail(deal.size.cellLabel(i), s.foolChapter),
+            )
+            .evaluate()
+            .isNotEmpty,
+      );
   expect(
-    find.bySemanticsLabel(
-      s.labelWithDetail(deal.size.cellLabel(dest), s.foolChapter),
-    ),
+    find.text(s.reserveLanded(s.foolChapter, deal.size.cellLabel(dest))),
     findsOneWidget,
   );
+  await captureState?.call('placement');
   await tester.tapAt(center(dest));
   await tester.pumpAndSettle();
   expect(

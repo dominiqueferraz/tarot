@@ -18,6 +18,14 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Early campaign playthrough, 21 December 2026
+
+Build 2297 recorded 40 attempts through 033, before the Salt ageing revision. On first visits the player cleared 10 of 10 boards at 001–010, spending 107 of 269 moves. At 011–022 they cleared 10 of 12 and spent 245 of 398. At 023–033 they cleared 6 of 11 and spent 267 of 361. On 024 they made their last Four with one firing still needed. Both losses on 032 cleared all three walls and fell two Twos short. The reserve awarded two Fools on 022, on moves 11 and 16. One player on an earlier build cannot establish current population difficulty.
+
+The revised opening chapters ask for more suit progress on 003, 004, 006 and 010. Three Salt boards pair the element with a suit. Several openings exchange requested cards for other ranks. Teaching a pure Sulfur trace before the mixed trace retains practice in both. With the revised guides, openings and budgets, the two blind cohorts cleared 62,552 of 81,920 attempts. All 160 levels met their bands. Median winning moves rose from 11 to 14 on 003, 13 to 15 on 004 and 14 to 17 on 006. The model starts each deal with an empty reserve, so these results do not measure the new gauge or placement behaviour. Prior saves retain their original deal until retry.
+
+The [touch replay](../../test/element_touch_replay.dart) cleared 001–160 at 393 × 852 logical pixels with reduced motion. The iOS simulator replay cleared 001–050 with the revised goals and guides. After the wheel changed, the iOS simulator and Android emulator both verified earning a trump, placing it from the gauge, charging with a diamond and playing the revised guides. Android also checked the Four refill during Sulfur burnout. These checks used English and engraved cards.
+
 ### Salt ageing
 
 With [reversible Salt stages](../mechanics.md#playable-fool-prologue), 62,589 of 81,920 simulated first attempts cleared (76.40%). All 160 levels met their target bands. The revision adjusted move limits on 44 boards, goals on 47 and Salt stock on six. Existing saves replay their original moves with the previous rules and retain their budgets and goals until retry. Salt resumes normal ageing from its restored stage.

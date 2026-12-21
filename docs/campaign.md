@@ -24,9 +24,9 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
 | 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
 | 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
-| 021 | The Fool. Teach the tap and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
+| 021 | The Fool. Teach the tap, suggest the Salt diamond after the shuffle and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
 | 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Wands rectangle to charge the gauge. |
-| 023 | Rank limit rises to Four. Its longer cross extends the Two learned at 005. |
+| 023 | Rank limit rises to Four. Its cross reaches twice as far as a Two’s. The first guided firing fills the reserve. |
 
 Level 024 offers an independent choice among Two, Three and Four. [Playable level notes](levels/00-the-fool.md#fool-redesign)
 
@@ -34,9 +34,8 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 
 | Level | First appearance |
 |---|---|
-| 025 | Sulfur joins Salt and the numbered rank on the goal rail. Collect the powder before its blue flame goes out. |
+| 025 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to send a spark ahead before the remaining powder burns away. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
-| 036 | Salt and Sulfur teach sparks. Any mixed element trace sends a spark along each straight segment. |
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 

@@ -21,16 +21,16 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 009 · Night Fishing | Reprise | Coins | Keep a Three for a refill or tap now to collect more Coins. |
 | 010 · Market Day | Combination | Wands | Look for new Wands corners after each sweep. |
 | 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
-| 012 · The Ferry Bell | Practice | Salt, Twos | Clear the Salt at C2–D2 or A3–A4 before it hardens. Keep the Two at B4 for the lower pair. |
-| 013 · The Upper Basin | Reprise | Salt, Threes | Choose between the top pair at B1–C1 and the lower pair at E4–E5. Save a blank for a Three. |
+| 012 · The Ferry Bell | Practice | Salt, Twos | Clear the Salt at C2–D2 or A3–A4 before it hardens. Make Twos in the lower blanks. The Three at B4 can help reach the grains. |
+| 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
 | 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
-| 015 · The Bank Path | Rest | Salt, Threes | Work from F1–F2 or A4–B4, then build a Three near the remaining grains. |
+| 015 · The Bank Path | Rest | Salt, Coins | Work from F1–F2 or A4–B4, then look for Coin corners. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
 | 017 · The Broken Road | Practice | Salt, Twos | Work the Salt pairs on opposite banks. Trace into blanks to make Twos. |
-| 018 · Across the Channel | Combination | Salt, Threes | Fill the blank at D1. Use the diamond for Salt and fire the card separately. |
+| 018 · Across the Channel | Combination | Salt, Swords | Use the diamond for Salt or prepare a Swords sweep across the channel. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Choose between a Salt trace and preparing a Three. A Two can still hit an adjacent grain. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Choose the Swords square A1 E1 E5 A5 or the Salt diamond E2 G4 E6 C4. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Follow the suggested Salt diamond E2 G4 E6 C4 or choose the Swords square A1 E1 E5 A5. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3 and close A2–E2–E4–A4–A2. The Wands rectangle fires a matching card to charge the reserve. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
@@ -48,27 +48,27 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 001 | 8★★★ | 9★★★ | 9★★★ | B4 C4 C5 B5 B4 → D3 F3 F5 D5 D3 | — | 14 Cups | — | — |
 | 002 | 6★★★ | 6★★★ | 6★★★ | A5 C5 C6 A6 A5 → A1 E1 E2 A2 A1 | — | 3 Swords | — | — |
-| 003 | 6★★★ | 6★★★ | 6★★★ | C5 D5 D6 C6 C5 → B1 F1 F2 B2 B1 | — | 8 Cups | — | — |
-| 004 | 6★★★ | 6★★★ | 6★★★ | D4 E4 E5 D5 D4 → E2 F2 F4 E4 E2 | — | 8 Wands | — | — |
+| 003 | 9★★★ | 8★★★ | 9★★★ | C6 C7 D7 → B2 C2 C4 B4 B2 | — | 16 Cups | — | — |
+| 004 | 7★★★ | 8★★★ | 7★★★ | E5 E4 D4 D5 → C1 D1 D2 C2 C1 | — | 12 Wands | — | — |
 | 005 | 13★★★ | 13★★★ | 13★★★ | A3 C3 C8 A8 A3 → A1 B1 B2 A2 A1 | — | 12 Cups | — | — |
-| 006 | 8★★★ | 8★★★ | 8★★★ | C3 B3 B2 → B4 E4 E6 B6 B4 | — | 2 Wands | — | — |
+| 006 | 12★★★ | 10★★★ | 12★★★ | A4 C4 C5 A5 A4 → A1 B1 B2 A2 A1 | — | 4 Wands | — | — |
 | 007 | 10★★★ | 11★★★ | 11★★★ | B4 D4 D6 B6 B4 → D3 E3 E4 D4 D3 | — | 1 Sword | — | — |
 | 008 | 6★★★ | 24★† | 24★† | C3 C4 → D5 | 24★† | 3 Coins | — | — |
 | 009 | 6★★★ | 6★★★ | 6★★★ | B3 C3 C6 B6 B3 → B2 E2 E3 B3 B2 | — | 6 Coins | — | — |
-| 010 | 4★★★ | 4★★★ | 4★★★ | D5 D4 C4 → D4 E4 E6 D6 D4 | — | 7 Wands | — | — |
+| 010 | 4★★★ | 4★★★ | 4★★★ | D5 D4 C4 → D4 E4 E6 D6 D4 | — | 8 Wands | — | — |
 | 011 | 15★★★ | 15★★★ | 14★★★ | G5 F5 E5 → E3 F3 | 34★† | 3 Salt, 2 Twos | 14★★★ | 15 / 15 |
-| 012 | 9★★★ | 21★★ | 9★★★ | D2 C2 → B4 | 31★† | 5 Salt, 3 Twos | 11★★★ | 31 / 21 |
-| 013 | 7★★★ | 8★★★ | 7★★★ | E5 E4 → B1 C1 | 32★† | 2 Salt, 3 Threes | 7★★★ | 7 / 32 |
-| 014 | 4★★★ | 7★★★ | 7★★★ | F5 E5 → E5 | 35★† | 4 Salt, 3 Twos | 10★★★ | 5 / 10 |
-| 015 | 10★★★ | 10★★★ | 10★★★ | C5 C4 → A4 B4 | 32★† | 8 Salt, 3 Threes | 10★★★ | 8 / 32 |
+| 012 | 15★★★ | 16★★★ | 20★★★ | D3 D4 C4 → A5 A4 | 34★† | 5 Salt, 5 Twos | 20★★★ | 32 / 20 |
+| 013 | 21★★★ | 25★★ | 21★★★ | E5 E4 → B1 C1 | 32★† | 2 Salt | 21★★★ | 32 / 21 |
+| 014 | 8★★★ | 9★★★ | 8★★★ | F5 E5 D5 → E4 | 35★† | 4 Salt, 3 Twos | 8★★★ | 35 / 8 |
+| 015 | 19★★★ | 19★★★ | 19★★★ | C5 C4 → A4 B4 | 32★† | 8 Salt, 7 Coins | 19★★★ | 32 / 19 |
 | 016 | 8★★★ | 9★★★ | 8★★★ | E5 D5 D6 → B5 C6 B7 A6 B5 | 36★† | 8 Salt, 4 Twos | 34★ | 32 / 8 |
 | 017 | 13★★★ | 15★★★ | 13★★★ | A2 G2 G4 A4 A2 → B3 F3 F4 B4 B3 | 31★† | 8 Salt, 5 Twos | 13★★★ | 15 / 14 |
-| 018 | 3★★★ | 16★★★ | 3★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 34★† | 4 Salt, 3 Threes | 16★★★ | 16 / 3 |
+| 018 | 8★★★ | 15★★★ | 8★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 34★† | 4 Salt, 9 Swords | 33★ | 15 / 8 |
 | 019 | 11★★★ | 23★★★ | 11★★★ | C5 → D4 E5 D6 C5 D4 | — | 3 Salt | 31★ | 23 / 11 |
 | 020 | 4★★★ | 15★★★ | 12★★★ | C4 C5 B5 → C3 | — | 6 Salt, 3 Threes | 12★★★ | 12 / 4 |
 | 021 | 10★★★ | 14★★★ | 14★★★ | A4 B4 B5 A5 A4 → D5 | 36★† | 9 Salt, 3 Twos | 14★★★ | 14 / 10 |
 | 022 | 7★★★ | 10★★★ | 9★★★ | D3 D2 E2 E1 → A3 C3 C4 A4 A3 | 28★† | 1 Salt, 3 Threes | 9★★★ | 10 / 7 |
-| 023 | 8★★★ | 10★★★ | 10★★★ | E3 E4 E5 → F3 E3 | 31★† | 3 Salt, 2 Fours | 13★★★ | 7 / 9 |
+| 023 | 9★★★ | 12★★★ | 12★★★ | E3 E4 E5 → B2 C2 | 36★† | 3 Salt, 2 Fours | 7★★★ | 9 / 7 |
 | 024 | 7★★★ | 7★★★ | 7★★★ | F6 F7 G7 G6 G5 → E2 | 23★† | 7 Salt, 2 Fours | — | 9 / 22 |
 
 The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.

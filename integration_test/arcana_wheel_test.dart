@@ -11,7 +11,7 @@ import 'campaign_capture.dart';
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('holds a pip and places the Empress', (tester) async {
+  testWidgets('opens the gauge and places the Empress on a random pip', (tester) async {
     await checkEarnedWheel(
       tester,
       CardEdition.engraved,

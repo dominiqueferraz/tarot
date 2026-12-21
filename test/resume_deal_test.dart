@@ -230,6 +230,18 @@ void main() {
     },
   );
 
+  test('the saved Sulfur lesson changes only on retry', () {
+    final active = ActiveDeal.restore(
+      '[7,"025",[],null,7,0,0,0]',
+      catalog,
+      24,
+      null,
+    )!;
+    expect(active.elements!.level.sulfurLines, isFalse);
+    active.restart();
+    expect(active.elements!.level.sulfurLines, isTrue);
+  });
+
   test('resuming keeps the saved quota and retry uses the current quota', () {
     final active = ActiveDeal.restore('[2,"013",[]]', catalog, 12, null)!;
     expect(active.elements!.level.goals[ElementTile.salt], 6);
@@ -292,8 +304,7 @@ void main() {
     });
     final reserve = ArcanaReserve(saved: ['0', '1', 'wheel=1']);
     final deal = active.elements!;
-    final cell = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
-    expect(reserve.place(deal, cell, ElementTile.fool), isTrue);
+    final cell = reserve.placeRandomly(deal, ElementTile.fool)!;
     active.place(ElementTile.fool, cell);
     await active.pending;
     final restored = ActiveDeal.restore(saved!, catalog, 40, null)!;

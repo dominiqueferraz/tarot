@@ -1,3 +1,6 @@
+import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -232,9 +235,8 @@ void main() {
       21: [HelpMechanic.elementFool],
       22: [HelpMechanic.arcanaReserve],
       23: [HelpMechanic.elementFour],
-      25: [HelpMechanic.elementSulfur],
+      25: [HelpMechanic.elementSulfur, HelpMechanic.elementSpark],
       31: [HelpMechanic.elementStone],
-      36: [HelpMechanic.elementSpark],
       41: [HelpMechanic.elementStamped],
       46: [HelpMechanic.elementMagician],
       51: [HelpMechanic.elementMercury],
@@ -276,6 +278,67 @@ void main() {
         reason: 'saved help at level ${cleared + 1}',
       );
     }
+  });
+  testWidgets('023 shows the Four cross and teaches the first reserve award', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(393, 852);
+    addTearDown(tester.view.reset);
+    final reserve = ArcanaReserve();
+    final deal = ElementDeal(catalog.puzzles[22]);
+    final s = lookupAppLocalizations(const Locale('en'));
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: '023',
+        initialLanguage: 'en',
+        reserve: reserve,
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, '023');
+    expect(find.text(s.elementMakeFour), findsOneWidget);
+    expect(find.byKey(const Key('card-arrow-E5')), findsNothing);
+    expect(find.byKey(const Key('reserve-ready')), findsNothing);
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    Offset center(int i) =>
+        board.topLeft +
+        Offset(
+          (deal.size.columnOf(i) + .5) * pitch,
+          (deal.size.rowOf(i) + .5) * pitch,
+        );
+    Future<void> play(List<int> cells) async {
+      final drag = await tester.startGesture(center(cells.first));
+      for (final i in cells.skip(1)) {
+        await drag.moveTo(center(i));
+      }
+      await drag.up();
+      expect(deal.play(cells), isTrue);
+      await tester.pumpAndSettle();
+    }
+
+    await play(deal.lesson!);
+    expect(find.text(s.elementFour), findsOneWidget);
+    await play(deal.lesson!);
+    expect(reserve.count(ElementTile.fool), 1);
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
+    expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    expect(find.byKey(const Key('reserve-flash')), findsOneWidget);
+    await play(
+      deal
+          .options()
+          .firstWhere(
+            (m) => m.kind == ElementMove.trace && m.resolutions.length < 2,
+          )
+          .path,
+    );
+    expect(find.byKey(const Key('reserve-flash')), findsNothing);
+    expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
   });
   testWidgets('002 labels the hatched cell as a fixed obstacle', (
     tester,
@@ -351,8 +414,8 @@ void main() {
       s.reservePlacementTitle,
       s.helpFourTitle,
       s.elementSulfur,
-      s.elementStone,
       s.elementSpark,
+      s.elementStone,
       s.elementStamped,
       s.elementTransmute,
       s.archiveMercury,
