@@ -3,8 +3,8 @@ set -eu
 cd "$(dirname "$0")/.."
 
 swift bin/check-audio.swift assets/audio/*.flac
-bin/flutter gen-l10n
-exec bin/flutter test \
+bin/flutter pub get
+exec bin/flutter test --no-pub \
   test/archive_content_test.dart \
   test/campaign_audio_test.dart \
   test/chapter_panorama_test.dart \
