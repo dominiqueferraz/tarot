@@ -18,8 +18,8 @@ enum ElementTile {
   semi('c'),
   forming('d'),
   crystal('e'),
-  chipped('f'),
-  fractured('g'),
+  legacySemi('f'),
+  legacyFresh('g'),
   wand2('W2', wand, 2),
   wand3('W3', wand, 3),
   wand4('W4', wand, 4),
@@ -106,7 +106,7 @@ enum ElementTile {
   bool absorbs(ElementTile suit) =>
       this == blank || stamped && cardSuit == suit;
   bool get pip => index <= coin.index;
-  bool get grain => index >= salt.index && index <= fractured.index;
+  bool get grain => index >= salt.index && index <= legacyFresh.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
   bool get element => grain || isSulfur;
   bool get traceableElement => element || isCopper || this == mercury;
@@ -129,7 +129,7 @@ enum ElementTile {
   };
   int get hits => switch (this) {
     crystal => 3,
-    semi || forming || chipped || iron => 2,
+    semi || forming || legacySemi || iron => 2,
     _ => 1,
   };
   ElementTile get aged => switch (this) {

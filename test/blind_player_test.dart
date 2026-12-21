@@ -305,9 +305,9 @@ void main() {
       final deal = ElementDeal(puzzles.last);
       deal.board.setAll(0, [
         ElementTile.settling,
-        ElementTile.fractured,
+        ElementTile.legacyFresh,
         ElementTile.forming,
-        ElementTile.chipped,
+        ElementTile.legacySemi,
         ElementTile.kindling,
         ElementTile.burning,
       ]);

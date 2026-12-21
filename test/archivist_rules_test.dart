@@ -109,7 +109,7 @@ void main() {
         'D6': ElementTile.mercury,
         'E6': ElementTile.burning,
         'A4': ElementTile.salt,
-        'A3': ElementTile.fractured,
+        'A3': ElementTile.salt,
         'A2': ElementTile.semi,
         'D5': ElementTile.cup3,
       });
@@ -147,7 +147,7 @@ void main() {
     final d = fixture({
       'B6': ElementTile.cup2,
       'C5': ElementTile.mercury,
-      'D6': ElementTile.chipped,
+      'D6': ElementTile.semi,
       'F6': ElementTile.salt,
     });
     expect(d.play(path(d, 'B6'), showSpread: true), isTrue);

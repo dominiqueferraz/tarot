@@ -143,6 +143,7 @@ class ElementDeal {
     this.legacyRefills = false,
     this.legacyPowerMoves = 0,
     this.legacyShapeMoves = 0,
+    this.legacySaltMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements!,
@@ -158,6 +159,7 @@ class ElementDeal {
   final bool legacyRefills;
   final int legacyPowerMoves;
   final int legacyShapeMoves;
+  final int legacySaltMoves;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -1340,6 +1342,7 @@ class ElementDeal {
     refillBudget: _refillBudget,
     legacyPowerMoves: legacyPowerMoves,
     legacyShapeMoves: legacyShapeMoves,
+    legacySaltMoves: legacySaltMoves,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
@@ -1769,6 +1772,12 @@ class ElementDeal {
         _restorePair(preservePieces: true);
       } else {
         _restoreMove(incoming);
+      }
+    }
+    if (moves == legacySaltMoves) {
+      for (var i = 0; i < board.length; i++) {
+        if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
+        if (board[i] == ElementTile.legacyFresh) board[i] = ElementTile.salt;
       }
     }
     if (!freePlay && lesson == null && refillSeed != null) {
@@ -2354,7 +2363,11 @@ class ElementDeal {
         _wallStrength.remove(i);
       }
       if (tile.grain && tile.hits > 1) {
-        board[i] = tile.hits == 3 ? ElementTile.chipped : ElementTile.fractured;
+        board[i] = moves < legacySaltMoves
+            ? (tile.hits == 3
+                  ? ElementTile.legacySemi
+                  : ElementTile.legacyFresh)
+            : (tile.hits == 3 ? ElementTile.semi : ElementTile.salt);
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;

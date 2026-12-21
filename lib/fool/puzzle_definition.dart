@@ -1327,6 +1327,8 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final versions = savedDealOverrides.keys.map(int.parse).toList()
+      ..sort((a, b) => b.compareTo(a));
     final ids = <String>{};
     final diamondFrom = data['diamondFrom'] == null
         ? null
@@ -1360,21 +1362,24 @@ class PuzzleCatalog {
           );
         }
         puzzles.add(puzzle);
-        for (final (version, overrides) in savedDealOverrides.entries.map(
-          (entry) => (
-            int.parse(entry.key),
-            _object(entry.value, 'saved deal version'),
-          ),
-        )) {
+        var saved = puzzle;
+        var earlier = definition;
+        for (final version in versions) {
+          final overrides = _object(
+            savedDealOverrides['$version'],
+            'saved deal version',
+          );
           if (overrides[puzzle.id] case final override?) {
-            savedDeals[(version, puzzle.id)] = PuzzleDefinition._read(
-              {...definition, ..._object(override, 'saved deal puzzle')},
+            earlier = {...earlier, ..._object(override, 'saved deal puzzle')};
+            saved = PuzzleDefinition._read(
+              earlier,
               rules,
               allowsDiamonds: allowsDiamonds,
               allowsMixedSquares: allowsMixedSquares,
               rankLimit: rankLimit,
             );
           }
+          if (saved != puzzle) savedDeals[(version, puzzle.id)] = saved;
         }
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');

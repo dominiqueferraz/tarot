@@ -20,6 +20,7 @@ void main() {
       final i = size.parseCell(entry.key);
       rows[size.rowOf(i)][size.columnOf(i)] = entry.value;
     }
+    data.remove('savedDealOverrides');
     data['diamondFrom'] = '131';
     data['puzzles'] = [
       {

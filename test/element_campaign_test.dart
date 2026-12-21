@@ -183,13 +183,13 @@ void main() {
     }
     final arrivals = <ElementTile>[];
     for (final step
-        in elementReplays['011']!['alternate']!
+        in elementReplays['011']!['loss']!
             .split(';')
             .skip(deal.level.guide.length)) {
       final path = step.split(' ').map(deal.size.parseCell).toList();
       expect(deal.play(path), isTrue);
       for (final entry in deal.fallRows.entries) {
-        if (deal.size.columnOf(entry.key) == 3 &&
+        if (deal.size.columnOf(entry.key) == 0 &&
             entry.value > deal.size.rowOf(entry.key)) {
           arrivals.add(deal.board[entry.key]);
         }
@@ -945,7 +945,21 @@ void main() {
     );
   }
 
-  test('a cascade fires each card once and overlapping blasts damage Salt per card', () {
+  test('008 a Cups square fills C5 before the new Two falls to C7', () {
+    final deal = ElementDeal(catalog.puzzles[7]);
+    final at = deal.size.parseCell;
+    final path = 'B3 E3 E6 B6 B3'.split(' ').map(at).toList();
+    expect(deal.board[at('C5')], ElementTile.blank);
+    expect(
+      deal.inspect(path)!.resolutions.first.absorbed[at('C5')],
+      ElementTile.cup2,
+    );
+    expect(deal.play(path), isTrue);
+    expect(deal.board[at('C7')], ElementTile.cup2);
+    expect(deal.fallRows[at('C7')], 2);
+  });
+
+  test('a cascade fires each card once and each blast hits Salt once', () {
     final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
     for (var i = 0; i < d.board.length; i++) {
       d.board[i] = ElementTile.cup;
@@ -966,6 +980,23 @@ void main() {
     expect(scoredGoals(d), preview);
     expect(survivingCards(d), isEmpty);
   });
+  test('018 a purified grain hardens again every two untouched moves', () {
+    final d = ElementDeal(catalog.puzzles[17]);
+    final grain = d.size.parseCell('B3');
+    for (final (step, expected) in [
+      ('G7 G6 G5', ElementTile.settling),
+      ('E7 E6 E5 F5', ElementTile.semi),
+      ('D5 E6 D7 C6 D5', ElementTile.salt),
+      ('D2 D3 C3', ElementTile.settling),
+      ('D7 D6 D5', ElementTile.semi),
+      ('H3 H2', ElementTile.forming),
+      ('F3 F2 F1', ElementTile.crystal),
+    ]) {
+      expect(d.play(step.split(' ').map(d.size.parseCell).toList()), isTrue);
+      expect(d.board[grain], expected, reason: step);
+    }
+  });
+
   test('each diamond and each card footprint removes one Salt stage', () {
     for (final form in [
       ElementTile.salt,
@@ -1001,10 +1032,13 @@ void main() {
           form.hits == 1 ? 1 : 0,
         );
         if (form.hits > 1) {
-          final damaged = d.board.singleWhere(
-            (t) => t == ElementTile.chipped || t == ElementTile.fractured,
+          final survivor = d.board.indexed.singleWhere(
+            (e) => e.$2.grain && (d.fallRows[e.$1] ?? 0) <= d.size.rowOf(e.$1),
           );
-          expect(damaged.hits, form.hits - 1);
+          expect(
+            survivor.$2,
+            form.hits == 3 ? ElementTile.semi : ElementTile.salt,
+          );
         }
       }
     }
@@ -1023,13 +1057,13 @@ void main() {
           outside = at('G6');
       for (final (i, tile) in [
         ElementTile.crystal,
-        ElementTile.fractured,
+        ElementTile.salt,
         ElementTile.semi,
         ElementTile.salt,
       ].indexed) {
         d.board[path[i]] = tile;
       }
-      d.board[edge] = ElementTile.chipped;
+      d.board[edge] = ElementTile.semi;
       d.board[inside] = ElementTile.salt;
       d.board[outside] = ElementTile.salt;
       final action = d.inspect(path.reversed.toList())!;
@@ -1059,8 +1093,15 @@ void main() {
       d.board[path[0]] = ElementTile.crystal;
       expect(d.play(path), isTrue);
       expect(d.progress[ElementTile.salt], clears.length);
-      expect(d.board.where((t) => t == ElementTile.chipped), hasLength(1));
-      expect(d.board.where((t) => t == ElementTile.fractured), hasLength(2));
+      expect(d.board.where((t) => t == ElementTile.semi), hasLength(1));
+      expect(
+        d.board.indexed.where(
+          (e) =>
+              e.$2 == ElementTile.salt &&
+              (d.fallRows[e.$1] ?? 0) <= d.size.rowOf(e.$1),
+        ),
+        hasLength(2),
+      );
     }
   });
 
@@ -1111,9 +1152,9 @@ void main() {
       expect(d.play(stroke.path), isTrue);
       expect(d.progress[ElementTile.salt], 1);
       for (final cell in ['B6', 'C6', 'D6']) {
-        expect(d.board[at(cell)], ElementTile.chipped);
+        expect(d.board[at(cell)], ElementTile.semi);
       }
-      expect(d.board[at('E5')], ElementTile.fractured);
+      expect(d.board[at('E5')], ElementTile.salt);
       expect(d.board[at('F4')], ElementTile.crystal);
     },
   );
@@ -1141,8 +1182,8 @@ void main() {
       ElementTile.semi,
       ElementTile.forming,
       ElementTile.crystal,
-      ElementTile.chipped,
-      ElementTile.fractured,
+      ElementTile.semi,
+      ElementTile.salt,
     ].indexed) {
       expect(d.board[at('F4')], expected);
       final stroke = d.inspect(d.lesson!)!;
@@ -1265,8 +1306,8 @@ void main() {
       expect(d.gains(d.inspect(path)!), credit);
       expect(d.play(path.reversed.toList()), isTrue);
       expect(d.progress[ElementTile.salt] ?? 0, credit);
-      expect(d.board[path[1]], ElementTile.fractured);
-      expect(d.board[path[2]], ElementTile.chipped);
+      expect(d.board[path[1]], ElementTile.salt);
+      expect(d.board[path[2]], ElementTile.semi);
     }
   });
 
@@ -1490,8 +1531,6 @@ void main() {
       expect(d.lesson, isNull);
       expect(ElementTile.salt.aged.aged, ElementTile.semi);
       expect(ElementTile.semi.aged.aged, ElementTile.crystal);
-      expect(ElementTile.chipped.aged, ElementTile.chipped);
-      expect(ElementTile.fractured.aged, ElementTile.fractured);
     },
   );
   test(

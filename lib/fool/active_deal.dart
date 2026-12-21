@@ -13,7 +13,7 @@ import 'puzzle_deal.dart';
 class ActiveDeal {
   ActiveDeal(this.puzzle, this.save, {this.refillRandom})
     : _legacyPowerMoves = 0,
-      _boardVersion = puzzle.elements == null ? 1 : 6,
+      _boardVersion = puzzle.elements == null ? 1 : 7,
       ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null {
     if (puzzle.elements != null) _startElements();
   }
@@ -27,6 +27,7 @@ class ActiveDeal {
     int? refillSeed,
     required int legacyPowerMoves,
     required int legacyShapeMoves,
+    required int legacySaltMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = board.elements == null
            ? null
@@ -35,6 +36,7 @@ class ActiveDeal {
                legacyRefills: _boardVersion == 1,
                legacyPowerMoves: legacyPowerMoves,
                legacyShapeMoves: legacyShapeMoves,
+               legacySaltMoves: legacySaltMoves,
                refillSeed: refillSeed,
              ),
        ranked = board.elements == null ? PuzzleDeal(board) : null;
@@ -46,7 +48,7 @@ class ActiveDeal {
     final seed = random == null
         ? null
         : puzzle.elements!.chooseRefillSeed(random);
-    _boardVersion = 6;
+    _boardVersion = 7;
     _legacyPowerMoves = 0;
     elements = ElementDeal(puzzle, refillSeed: seed);
   }
@@ -119,6 +121,7 @@ class ActiveDeal {
           'refillSeed': deal.refillSeed,
           'legacyPowerMoves': _legacyPowerMoves,
           'legacyShapeMoves': deal.legacyShapeMoves,
+          'legacySaltMoves': deal.legacySaltMoves,
           'goals': {
             for (final goal in deal.level.goals.entries)
               goal.key.name: goal.value,
@@ -224,6 +227,7 @@ class ActiveDeal {
         refillSeed,
         legacyMoves,
         shapeMoves,
+        saltMoves,
       ) = switch (checkpoint) {
         [int version, String id, List actions]
             when version >= 1 && version <= 3 =>
@@ -234,12 +238,14 @@ class ActiveDeal {
             null,
             _paidMoves(actions),
             _paidMoves(actions),
+            _paidMoves(actions),
           ),
         [4, String id, List actions, int seed] when _validSeed(seed) => (
           4,
           id,
           actions,
           seed,
+          _paidMoves(actions),
           _paidMoves(actions),
           _paidMoves(actions),
         ),
@@ -249,7 +255,15 @@ class ActiveDeal {
                 version <= 5 &&
                 moves >= 0 &&
                 moves <= _paidMoves(actions) =>
-          (version, id, actions, seed, moves, _paidMoves(actions)),
+          (
+            version,
+            id,
+            actions,
+            seed,
+            moves,
+            _paidMoves(actions),
+            _paidMoves(actions),
+          ),
         [
           6,
           String id,
@@ -265,7 +279,25 @@ class ActiveDeal {
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= _paidMoves(actions) =>
-          (version, id, actions, seed, moves, shapes),
+          (version, id, actions, seed, moves, shapes, _paidMoves(actions)),
+        [
+          7,
+          String id,
+          List actions,
+          int? seed,
+          int version,
+          int moves,
+          int shapes,
+          int salt,
+        ]
+            when (seed == null || _validSeed(seed)) &&
+                version >= 1 &&
+                version <= 7 &&
+                moves >= 0 &&
+                moves <= shapes &&
+                shapes <= salt &&
+                salt <= _paidMoves(actions) =>
+          (version, id, actions, seed, moves, shapes, salt),
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
@@ -281,6 +313,7 @@ class ActiveDeal {
         refillSeed: refillSeed,
         legacyPowerMoves: legacyMoves,
         legacyShapeMoves: shapeMoves,
+        legacySaltMoves: saltMoves,
       );
       for (final action in actions) {
         if (!active._replay(action)) return null;
@@ -378,7 +411,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    elements == null ? _boardVersion : 6,
+    elements == null ? _boardVersion : 7,
     puzzle.id,
     _actions,
     if (elements case final deal?) ...[
@@ -386,6 +419,7 @@ class ActiveDeal {
       _boardVersion,
       _legacyPowerMoves,
       deal.legacyShapeMoves,
+      deal.legacySaltMoves,
     ],
   ];
 

@@ -190,12 +190,52 @@ void main() {
     },
   );
 
+  test(
+    'version six restores Salt history then resumes normal ageing',
+    () async {
+      final size = catalog.puzzles[17].size;
+      List<int> path(String step) =>
+          step.split(' ').map(size.parseCell).toList();
+      final actions = [
+        for (final step in [
+          'G7 G6 G5',
+          'E7 E6 E5 F5',
+          'D5 E6 D7 C6 D5',
+          'D2 D3 C3',
+          'D7 D6 D5',
+        ])
+          [path(step), false, false],
+      ];
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([6, '018', actions, null, 6, 0, 0]),
+        catalog,
+        17,
+        (value) async => saved = value,
+      )!;
+      final deal = active.elements!;
+      final grain = size.parseCell('B3');
+      expect(deal.board[grain], ElementTile.salt);
+      for (final step in ['H3 H2', 'F3 F2 F1']) {
+        final route = path(step);
+        expect(deal.play(route), isTrue);
+        active.move(route);
+      }
+      expect(deal.board[grain], ElementTile.semi);
+      await active.pending;
+      expect(
+        ActiveDeal.restore(saved!, catalog, 17, null)!.elements!.board,
+        deal.board,
+      );
+    },
+  );
+
   test('resuming keeps the saved quota and retry uses the current quota', () {
     final active = ActiveDeal.restore('[2,"013",[]]', catalog, 12, null)!;
     expect(active.elements!.level.goals[ElementTile.salt], 6);
     expect(active.elements!.puzzle.limit, 35);
     active.restart();
-    expect(active.elements!.level.goals[ElementTile.salt], 5);
+    expect(active.elements!.level.goals[ElementTile.salt], 4);
     expect(active.elements!.puzzle.limit, 32);
   });
 

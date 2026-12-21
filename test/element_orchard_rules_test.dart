@@ -134,7 +134,7 @@ void main() {
     expect(blast.targets, contains(grain));
     expect(blast.disappearing, isNot(contains(grain)));
     expect(deal.play(path), isTrue);
-    expect(deal.board, contains(ElementTile.fractured));
+    expect(deal.board, contains(ElementTile.salt));
   });
 
   test('Copper and Mercury outlines require four matching pieces', () {

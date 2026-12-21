@@ -18,6 +18,12 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Salt ageing
+
+With [reversible Salt stages](../mechanics.md#playable-fool-prologue), 62,589 of 81,920 simulated first attempts cleared (76.40%). All 160 levels met their target bands. The revision adjusted move limits on 44 boards, goals on 47 and Salt stock on six. Existing saves replay their original moves with the previous rules and retain their budgets and goals until retry. Salt resumes normal ageing from its restored stage.
+
+The campaign and move-order tests verified 1,412 saved routes and the alternatives on each reference clear. The touch replay covered levels 001–160 in eight batches at Android phone dimensions (393 × 852, engraved cards). A separate iOS simulator check played the first five moves of the Salt regression on 018. Physical devices were not tested.
+
 ### Diamond sweeps and interior blanks
 
 With [the revised shapes](../mechanics.md#playable-fool-prologue), 64,033 of 81,920 simulated first attempts cleared (78.17%). All 160 levels met their target bands. Salt goals changed on 018, 019 and 060, and Sulfur on 061. Move limits changed on 022, 037, 070, 078, 087, 089, 096, 099, 124 and 140. Saved deals retain their budgets and goals. Replaying saved moves uses the shape rules in effect when each move was made. New moves use the current rules.

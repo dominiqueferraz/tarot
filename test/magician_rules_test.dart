@@ -185,7 +185,7 @@ void main() {
     () {
       final d = _deal(['FWW.', 'C#3SO', 'CCaa', 'SuuW'], cards: {'A2': 3});
       final at = d.size.parseCell;
-      d.board[at('C3')] = ElementTile.chipped;
+      d.board[at('C3')] = ElementTile.semi;
       d.board[at('B4')] = ElementTile.burning;
       final before = List.of(d.board);
       final action = d.inspect([at('A1')])!;
@@ -198,7 +198,7 @@ void main() {
       expect(
         d.board,
         containsAll([
-          ElementTile.chipped,
+          ElementTile.forming,
           ElementTile.settling,
           ElementTile.kindling,
           before[at('A2')],
