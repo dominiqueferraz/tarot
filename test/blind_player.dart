@@ -440,15 +440,14 @@ final class BlindPlayer {
       }
       final path = [...c.skip(start), ...c.take(start), c[start]];
       final purification = shape.diamond ? diamondHits(view) : const <int>{};
-      final hits = shape.diamond
-          ? (purification.isEmpty ? c.toSet() : purification)
-          : <int>{
-              for (final (i, tile) in view.board.indexed)
-                if (t.tracesWith(tile) ||
-                    tile.numbered && tile.cardSuit == t ||
-                    tile == Tile.wild && c.contains(i))
-                  i,
-            };
+      final hits = <int>{
+        ...purification,
+        for (final (i, tile) in view.board.indexed)
+          if (t.tracesWith(tile) ||
+              tile.numbered && tile.cardSuit == t ||
+              tile == Tile.wild && c.contains(i))
+            i,
+      };
       consider(path, hits, shape: true, diamond: shape.diamond);
     }
     final w = size.columns;

@@ -157,7 +157,9 @@ void main() {
               expect(
                 stroke.cells.every(
                   (i) =>
-                      deal.board[i].grain || deal.board[i] == ElementTile.stone,
+                      deal.board[stroke.path.first].tracesWith(deal.board[i]) ||
+                      deal.board[i].grain ||
+                      deal.board[i] == ElementTile.stone,
                 ),
                 isTrue,
               );

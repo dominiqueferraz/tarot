@@ -44,39 +44,39 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 051 | 12★★★ | 16★★★ | 16★★★ | A1 D1 D3 A3 A1 → F1 F2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 14★★★ | 12 / 14 |
+| 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 12 |
 | 052 | 12★★★ | 11★★★ | 11★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 5 Salt, 7 Sulfur, 5 Threes | 12★★★ | 21 / 24 |
-| 053 | 16★★★ | 21★★ | 16★★★ | A2 B2 B3 B4 C4 → C4 | 30★† | 4 Salt, 4 Sulfur, 4 Fours | 21★★ | 21 / 16 |
-| 054 | 13★★★ | 16★★ | 13★★★ | D3 D2 C2 C3 → B2 C2 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 16★★ | 16 / 13 |
-| 055 | 12★★★ | 22★ | 22★ | B3 E3 E5 B5 B3 → B5 C5 D5 D4 | 25★† | 5 Salt, 6 Sulfur, 5 Threes | 25★† | 18 / 20 |
+| 053 | 17★★★ | 21★★ | 21★★ | B3 → E2 | 30★† | 4 Salt, 4 Sulfur, 4 Fours | 21★★ | 17 / 21 |
+| 054 | 14★★★ | 17★★ | 14★★★ | D3 D2 C2 C3 → B2 C2 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 22★† | 17 / 14 |
+| 055 | 12★★★ | 25★† | 12★★★ | D3 D2 C2 B2 → B2 F2 F4 B4 B2 | 25★† | 5 Salt, 6 Sulfur, 5 Threes | 25★† | 12 / 20 |
 | 056 | 8★★★ | 11★★★ | 9★★★ | A2 A3 → C4 D4 D3 | 34★† | 3 Salt, 5 Sulfur, 3 Fours | 11★★★ | 12 / 11 |
-| 057 | 8★★★ | 10★★★ | 10★★★ | C2 B2 → B3 | 31★† | 2 Salt, 3 Fours | 15★★★ | 14 / 19 |
-| 058 | 17★★★ | 21★★★ | 17★★★ | C2 G2 G5 C5 C2 → G1 F1 | 33★† | 13 Salt, 11 Sulfur, 4 Threes | 31★ | 21 / 17 |
+| 057 | 8★★★ | 10★★★ | 10★★★ | C2 B2 → B3 | 31★† | 2 Salt, 3 Fours | 15★★★ | 14 / 16 |
+| 058 | 17★★★ | 31★ | 31★ | C2 G2 G5 C5 C2 → G1 F1 | 33★† | 13 Salt, 11 Sulfur, 4 Threes | 31★ | 33 / 31 |
 | 059 | 18★★★ | 23★★ | 23★★ | B2 C2 D2 → B1 C1 | 34★† | 11 Salt, 12 Sulfur, 6 Fours | 23★★ | 28 / 23 |
-| 060 | 17★★★ | 17★★★ | 17★★★ | C3 C2 D2 D3 → B2 C2 | 31★† | 9 Salt, 7 Sulfur, 5 Twos | 21★★ | 31 / 17 |
-| 061 | 10★★★ | 10★★★ | 10★★★ | D5 D4 → E1 | 36★† | 2 Salt, 4 Sulfur, 2 Fives | 6★★★ | 10 / 18 |
-| 062 | 10★★★ | 29★ | 10★★★ | F3 E3 D3 D4 C4 C3 → B1 C2 B3 A2 B1 | 34★† | 6 Salt, 2 Sulfur, 2 Fives | 29★ | 10 / 29 |
-| 063 | 20★★★ | 14★★★ | 20★★★ | D1 D2 C2 C3 C4 → C4 | 36★† | 8 Salt, 4 Sulfur, 1 Wall, 4 Fours | 20★★★ | 14 / 20 |
+| 060 | 17★★★ | 17★★★ | 17★★★ | C3 C2 D2 D3 → B2 C2 | 31★† | 7 Salt, 7 Sulfur, 5 Twos | 17★★★ | 17 / 17 |
+| 061 | 6★★★ | 36★† | 36★† | C7 D7 → G3 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 36 / 6 |
+| 062 | 15★★★ | 29★ | 29★ | D2 C2 → D4 | 34★† | 6 Salt, 2 Sulfur, 2 Fives | 29★ | 29 / 15 |
+| 063 | 20★★★ | 14★★★ | 20★★★ | D1 D2 C2 C3 C4 → C4 | 36★† | 8 Salt, 5 Sulfur, 2 Walls, 4 Fours | 20★★★ | 14 / 20 |
 | 064 | 16★★★ | 18★★★ | 17★★★ | B3 → B3 B4 | 30★† | 12 Salt, 11 Sulfur, 6 Fours | 20★★★ | 19 / 20 |
-| 065 | 18★★★ | 22★★ | 22★★ | E2 → E2 E1 D1 | 28★† | 9 Salt, 11 Sulfur, 5 Fours | 18★★★ | 18 / 18 |
+| 065 | 18★★★ | 28★† | 18★★★ | E2 → E2 E1 D1 | 28★† | 9 Salt, 11 Sulfur, 5 Fours | 18★★★ | 18 / 18 |
 | 066 | 16★★★ | 17★★★ | 17★★★ | F1 E1 D1 → C1 D1 | 31★† | 5 Salt, 6 Sulfur, 4 Twos | 17★★★ | 17 / 16 |
-| 067 | 8★★★ | 12★★ | 12★★ | D3 D2 D1 C1 → C4 | 15★† | 4 Salt, 4 Sulfur, 3 Threes | 8★★★ | 9 / 8 |
+| 067 | 8★★★ | 15★† | 8★★★ | A2 E2 E3 A3 A2 → C3 | 15★† | 4 Salt, 4 Sulfur, 3 Threes | 8★★★ | 9 / 8 |
 | 068 | 14★★★ | 27★† | 16★★★ | F3 → A2 E2 E3 A3 A2 | 27★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 27 / 14 |
-| 069 | 16★★★ | 23★ | 16★★★ | D2 C2 C1 → E3 E2 | 28★† | 12 Salt, 10 Sulfur, 6 Twos | 16★★★ | 28 / 16 |
-| 070 | 16★★★ | 21★★ | 16★★★ | F2 → A2 B2 B1 | 29★† | 13 Salt, 11 Sulfur, 5 Threes | 16★★★ | 22 / 29 |
-| 071 | 15★★★ | 11★★★ | 21★★★ | E1 D1 → F2 G3 F4 E3 F2 | 33★† | 4 Salt, 7 Sulfur, 2 Fours | 11★★★ | 21 / 11 |
-| 072 | 16★★★ | 23★★ | 16★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 5 Twos | 16★★★ | 29 / 23 |
+| 069 | 16★★★ | 22★★ | 16★★★ | D2 C2 C1 → E3 E2 | 28★† | 12 Salt, 10 Sulfur, 6 Twos | 16★★★ | 23 / 16 |
+| 070 | 16★★★ | 17★★★ | 16★★★ | F2 → A2 B2 B1 | 30★† | 13 Salt, 11 Sulfur, 5 Threes | 16★★★ | 17 / 16 |
+| 071 | 10★★★ | 11★★★ | 11★★★ | F3 → D2 | 33★† | 4 Salt, 7 Sulfur, 2 Fours | 11★★★ | 11 / 10 |
+| 072 | 16★★★ | 23★★ | 16★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 5 Twos | 16★★★ | 16 / 26 |
 | 073 | 18★★★ | 16★★★ | 18★★★ | A6 A5 → C2 B2 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 18★★★ | 16 / 18 |
-| 074 | 12★★★ | 13★★★ | 13★★★ | E1 D1 D2 D3 D4 → B2 B3 A3 | 26★† | 12 Salt, 6 Sulfur, 5 Fours | 17★★★ | 17 / 26 |
-| 075 | 10★★★ | 15★ | 15★ | G5 G6 → F7 E7 E6 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 15★ | 15 / 10 |
+| 074 | 13★★★ | 26★† | 13★★★ | E1 D1 D2 D3 D4 → B2 B3 A3 | 26★† | 12 Salt, 6 Sulfur, 5 Fours | 17★★★ | 17 / 26 |
+| 075 | 10★★★ | 15★ | 15★ | G5 G6 → F7 E7 E6 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 15★ | 10 / 15 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
 | 066 | Popess | 16★★★ | 26★ | C6 on move 4 |
-| 067 | Popess | 10★★★ | 12★★ | C4 on move 3 |
-| 075 | Popess | 12★★ | 13★★ | B6 on move 1 |
+| 067 | Popess | 11★★ | 12★★ | C4 on move 3 |
+| 075 | Popess | 12★★ | 12★★ | B6 on move 1 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.
 

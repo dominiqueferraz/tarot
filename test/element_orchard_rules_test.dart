@@ -75,7 +75,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('a $name hits only its matching element or Purification targets', () {
+    test('a $name hits matches and adds Purification for diamonds', () {
       final path = route(outline);
       for (final corner in [
         ElementTile.wand,
@@ -104,7 +104,7 @@ void main() {
         final move = deal.inspect(path)!;
         final expected = {
           for (final (i, tile) in deal.board.indexed)
-            if (name == 'diamond' ? tile.grain : corner.tracesWith(tile)) i,
+            if (corner.tracesWith(tile) || name == 'diamond' && tile.grain) i,
         };
         expect(move.firstImpact, expected);
         final collected = <ElementTile, int>{};

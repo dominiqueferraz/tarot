@@ -18,6 +18,10 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Diamond sweeps and interior blanks
+
+With [the revised shapes](../mechanics.md#playable-fool-prologue), 64,033 of 81,920 simulated first attempts cleared (78.17%). All 160 levels met their target bands. Salt goals changed on 018, 019 and 060, and Sulfur on 061. Move limits changed on 022, 037, 070, 078, 087, 089, 096, 099, 124 and 140. Saved deals retain their budgets and goals. Replaying saved moves uses the shape rules in effect when each move was made. New moves use the current rules.
+
 ### Diamond and Arcana supply revision
 
 The [diamond and reserve rules](../mechanics.md#arcana-reserve) changed shape resolution and removed trumps from ordinary refills. The empty-reserve campaign audit recorded 77.58% clears over 81,920 simulated first attempts. All 160 boards met their target bands. Rebalancing changed the Salt quota on 024 and the move limits on 046, 048, 050, 091–093, 108, 112, 114, 118 and 131. Checkpoints from earlier versions keep their original quotas and move limits. The old diamond and trump arrival rules reconstruct moves already saved, then the current rules apply. [Campaign audit](../../test/element_play_calibration_test.dart) · [Catalog](../../assets/puzzles/elements.json)

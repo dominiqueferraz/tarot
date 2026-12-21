@@ -142,6 +142,7 @@ class ElementDeal {
     int? refillBudget,
     this.legacyRefills = false,
     this.legacyPowerMoves = 0,
+    this.legacyShapeMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements!,
@@ -156,6 +157,7 @@ class ElementDeal {
   final PuzzleDefinition puzzle;
   final bool legacyRefills;
   final int legacyPowerMoves;
+  final int legacyShapeMoves;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -417,19 +419,53 @@ class ElementDeal {
     }
   }
 
+  ElementTile? _nearestPip(int cell) {
+    final column = size.columnOf(cell);
+    final row = size.rowOf(cell);
+    final limit = math.max(size.columns, size.rows);
+    for (var radius = 1; radius < limit; radius++) {
+      var x = column;
+      var y = row - radius;
+      for (final (direction, steps) in [
+        (BoardDirection.east, radius),
+        (BoardDirection.south, 2 * radius),
+        (BoardDirection.west, 2 * radius),
+        (BoardDirection.north, 2 * radius),
+        (BoardDirection.east, radius),
+      ]) {
+        for (var step = 0; step < steps; step++) {
+          final index = size.cellAt(x, y);
+          if (index != null && board[index].pip) return board[index];
+          x += direction.dx;
+          y += direction.dy;
+        }
+      }
+    }
+    return null;
+  }
+
   ElementStroke _shape(ElementOutline o, List<int> path) {
-    if (o.diamond) {
+    final mark = inheritedTile(path, o.path.first);
+    final legacy = moves < legacyShapeMoves || _legacyPowerRules;
+    final fills = <int, ElementTile>{
+      if (!legacy)
+        for (final i in o.inside)
+          if (board[i].blankCard)
+            if ((mark.pip ? mark : _nearestPip(i)) case final suit?)
+              if (board[i].absorbs(suit)) i: suit.filledCard(2),
+    };
+    if (legacy && o.diamond) {
       final targets = _purificationTargets.toSet();
       if (targets.isEmpty && !_legacyPowerRules) {
         targets.addAll(o.path.take(4));
       }
       return _resolve(ElementMove.diamond, path, targets, {});
     }
-    final mark = inheritedTile(path, o.path.first);
     return _resolve(
-      ElementMove.rectangle,
+      o.diamond ? ElementMove.diamond : ElementMove.rectangle,
       path,
       {
+        if (o.diamond) ..._purificationTargets,
         for (final (i, tile) in board.indexed)
           if (mark.tracesWith(tile) ||
               tile == ElementTile.wild && o.path.contains(i))
@@ -439,6 +475,7 @@ class ElementDeal {
         for (final (i, tile) in board.indexed)
           if (tile.numbered && tile.cardSuit == mark) i,
       },
+      shapeAbsorption: fills,
     );
   }
 
@@ -1107,6 +1144,7 @@ class ElementDeal {
     List<int> path,
     Set<int> shapeCells,
     Set<int> cards, {
+    Map<int, ElementTile> shapeAbsorption = const {},
     bool prepared = false,
     bool finishing = false,
     List<List<int>> rays = const [],
@@ -1192,6 +1230,7 @@ class ElementDeal {
           ? blast
           : {...blast, ...resonant};
       final absorbed = <int, ElementTile>{
+        if (isShape) ...shapeAbsorption,
         if (firingCard?.cardSuit case final suit?)
           for (final cell in footprint)
             if (active.board[cell].absorbs(suit))
@@ -1300,6 +1339,7 @@ class ElementDeal {
     puzzle,
     refillBudget: _refillBudget,
     legacyPowerMoves: legacyPowerMoves,
+    legacyShapeMoves: legacyShapeMoves,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
@@ -2041,9 +2081,11 @@ class ElementDeal {
           final tile = corners.contains(cell) && slots.contains(cell)
               ? mark
               : board[cell];
-          final hit = o.diamond
-              ? obstacles.contains(cell) || tile.grain
-              : mark.tracesWith(tile) || tile.numbered && tile.cardSuit == mark;
+          final hit =
+              o.diamond && (obstacles.contains(cell) || tile.grain) ||
+              (!o.diamond || moves > legacyShapeMoves) &&
+                  (mark.tracesWith(tile) ||
+                      tile.numbered && tile.cardSuit == mark);
           return hit ? refillNeed(tile, cell) : 0;
         }
 
@@ -2513,15 +2555,19 @@ class ElementDeal {
       final score = salt * 8 + ((_seed ^ o.path.first ^ o.path[2]) % 9);
       var priority = 0;
       if (helpRefill) {
-        final advancesGoal = o.diamond
-            ? _purificationTargets.any((cell) => _owed(board[cell].goalKey) > 0)
-            : scoringSuits.contains(suit) ||
-                  board.any(
-                    (tile) =>
-                        tile.numbered &&
-                        tile.cardSuit == suit &&
-                        _owed(tile.goalKey) > 0,
-                  );
+        final advancesGoal =
+            o.diamond &&
+                _purificationTargets.any(
+                  (cell) => _owed(board[cell].goalKey) > 0,
+                ) ||
+            (!o.diamond || moves > legacyShapeMoves) &&
+                (scoringSuits.contains(suit) ||
+                    board.any(
+                      (tile) =>
+                          tile.numbered &&
+                          tile.cardSuit == suit &&
+                          _owed(tile.goalKey) > 0,
+                    ));
         if (advancesGoal) priority += 2;
         final preferDiamond = moves % 3 == 0;
         if (puzzle.allowsDiamonds && o.diamond == preferDiamond) priority++;

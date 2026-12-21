@@ -40,30 +40,27 @@ void main() {
     );
   }
 
-  test(
-    'Purification hits each obstacle once and leaves distant pieces alone',
-    () {
-      final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
-      final at = deal.size.parseCell;
-      final path = 'C2 D3 C4 B3 C2'.split(' ').map(at).toList();
-      final move = deal.inspect(path)!;
-      expect(
-        move.firstImpact,
-        'A1 B1 C1 E1 C3 A5 B5'.split(' ').map(at).toSet(),
-      );
-      expect(deal.gains(move), 1);
-      expect(deal.play(path), isTrue);
-      expect(deal.wallStrengthAt(at('B1')), 1);
-      expect(deal.board[at('A1')], ElementTile.warpedIron);
-      expect(deal.board[at('C3')], ElementTile.warpedIron);
-      expect(deal.board[at('A5')].isIron, isFalse);
-      expect(deal.board.where((tile) => tile.frozen), isEmpty);
-      expect(deal.rooted, isEmpty);
-      expect(deal.board[at('D1')], ElementTile.water);
-      expect(deal.board[at('B5')].grain, isFalse);
-      expect(deal.board[at('C5')], ElementTile.cup);
-    },
-  );
+  test('Purification hits each obstacle once and clears distant matches', () {
+    final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);
+    final at = deal.size.parseCell;
+    final path = 'C2 D3 C4 B3 C2'.split(' ').map(at).toList();
+    final move = deal.inspect(path)!;
+    expect(
+      move.firstImpact,
+      'A1 B1 C1 E1 C2 B3 C3 D3 C4 A5 B5 C5'.split(' ').map(at).toSet(),
+    );
+    expect(deal.gains(move), 1);
+    expect(deal.play(path), isTrue);
+    expect(deal.wallStrengthAt(at('B1')), 1);
+    expect(deal.board[at('A1')], ElementTile.warpedIron);
+    expect(deal.board[at('C3')], ElementTile.warpedIron);
+    expect(deal.board[at('A5')].isIron, isFalse);
+    expect(deal.board.where((tile) => tile.frozen), isEmpty);
+    expect(deal.rooted, isEmpty);
+    expect(deal.board[at('D1')], ElementTile.water);
+    expect(deal.board[at('B5')].grain, isFalse);
+    expect(move.resolutions.first.disappearing, contains(at('C5')));
+  });
 
   test('only Purification directly hits enclosed Iron', () {
     for (final outline in ['A1 E1 E5 A5 A1', 'C1 E3 C5 A3 C1']) {

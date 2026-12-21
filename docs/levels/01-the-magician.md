@@ -50,31 +50,31 @@ The independent practice stretch begins at 042. Track whether players can choose
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 025 | 12★★★ | 19★★★ | 13★★★ | D3 D4 → C3 | 36★† | 3 Salt, 2 Sulfur, 3 Twos | 19★★★ | 14 / 19 |
-| 026 | 13★★★ | 36★† | 13★★★ | F4 E4 E3 D3 → D3 | 36★† | 10 Salt, 6 Sulfur, 3 Threes | 30★ | 36 / 13 |
-| 027 | 11★★★ | 20★★★ | 11★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 4 Salt, 9 Sulfur, 3 Fours | 11★★★ | 20 / 11 |
-| 028 | 15★★★ | 29★ | 15★★★ | B2 G2 G6 B6 B2 → D2 E3 D4 C3 D2 | 30★† | 13 Salt, 11 Sulfur, 3 Threes | 18★★★ | 17 / 16 |
-| 029 | 12★★★ | 19★★★ | 12★★★ | E4 D4 → B4 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 12★★★ | 19 / 12 |
-| 030 | 17★★★ | 27★ | 24★★ | B2 D2 D5 B5 B2 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 22 / 30 |
+| 026 | 19★★★ | 30★ | 30★ | E1 E2 D2 → C3 | 36★† | 7 Salt, 6 Sulfur, 3 Threes | 30★ | 36 / 30 |
+| 027 | 11★★★ | 10★★★ | 11★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 4 Salt, 9 Sulfur, 3 Fours | 11★★★ | 31 / 11 |
+| 028 | 17★★★ | 15★★★ | 17★★★ | B2 G2 G6 B6 B2 → D2 E3 D4 C3 D2 | 30★† | 13 Salt, 11 Sulfur, 3 Threes | 30★† | 30 / 17 |
+| 029 | 12★★★ | 20★★★ | 12★★★ | E4 D4 → B4 | 36★† | 4 Salt, 9 Sulfur, 3 Threes | 12★★★ | 20 / 12 |
+| 030 | 16★★★ | 27★ | 27★ | B1 F1 F3 B3 B1 → E6 D6 | 30★† | 13 Salt, 5 Sulfur, 6 Twos | 22★★ | 22 / 24 |
 | 031 | 9★★★ | 36★† | 9★★★ | D5 D6 C6 B6 B5 → B4 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 1 Wall | 9★★★ | 9 / 8 |
-| 032 | 16★★★ | 19★★★ | 19★★★ | D2 E2 → D1 D2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 32★ | 16 / 16 |
-| 033 | 15★★★ | 16★★★ | 15★★★ | B2 D2 D6 B6 B2 → A5 D5 D7 A7 A5 | 32★† | 1 Salt | 16★★★ | 15 / 16 |
+| 032 | 15★★★ | 17★★★ | 17★★★ | D2 E2 → B3 B2 | 35★† | 10 Salt, 9 Sulfur, 5 Twos, 3 Walls | 35★† | 17 / 15 |
+| 033 | 16★★★ | 18★★★ | 16★★★ | C3 → C1 B1 | 32★† | 1 Salt | 16★★★ | 16 / 16 |
 | 034 | 19★★★ | 13★★★ | 19★★★ | D2 E2 → D5 | 29★† | 3 Sulfur | — | 13 / 19 |
-| 035 | 13★★★ | 15★★ | 15★★ | E6 E5 F5 F4 → C6 D6 E6 | 21★† | 8 Salt, 7 Sulfur, 4 Threes, 3 Walls | 15★★ | 13 / 21 |
+| 035 | 13★★★ | 15★★ | 15★★ | E6 E5 F5 F4 → C6 D6 E6 | 21★† | 8 Salt, 7 Sulfur, 4 Threes, 3 Walls | 15★★ | 15 / 13 |
 | 036 | 13★★★ | 11★★★ | 6★★★ | F2 F1 E1 E2 → E4 | 31★† | 3 Salt, 3 Threes | 7★★★ | 31 / 8 |
-| 037 | 17★★★ | 18★★★ | 21★★ | B4 B5 → E5 F6 E7 D6 E5 | 30★† | 13 Salt, 11 Sulfur, 5 Threes | 17★★★ | 27 / 17 |
-| 038 | 16★★★ | 26★ | 26★ | E8 F8 → F1 F2 | 29★† | 4 Salt, 7 Sulfur, 3 Twos, 1 Wall | 19★★★ | 25 / 16 |
+| 037 | 17★★★ | 18★★★ | 17★★★ | B1 B2 C2 D2 → A2 B2 B1 A1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 17★★★ | 27 / 17 |
+| 038 | 19★★★ | 19★★★ | 19★★★ | B3 C3 C4 → G4 | 29★† | 4 Salt, 7 Sulfur, 3 Twos, 1 Wall | 19★★★ | 29 / 19 |
 | 039 | 15★★★ | 16★★★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 26★† | 10 Salt, 10 Sulfur, 6 Twos | 15★★★ | 26 / 16 |
-| 040 | 17★★★ | 22★★ | 16★★★ | E4 → D5 | 30★† | 10 Salt, 9 Sulfur, 5 Threes, 2 Walls | 16★★★ | 22 / 17 |
-| 041 | 16★★★ | 20★★ | 16★★★ | B3 A3 A2 B2 → E1 F1 F2 E2 | 29★† | 12 Salt, 11 Sulfur, 6 Threes | 19★★★ | 21 / 25 |
+| 040 | 13★★★ | 22★★ | 16★★★ | E4 → D5 | 30★† | 9 Salt, 9 Sulfur, 4 Threes | 16★★★ | 13 / 22 |
+| 041 | 16★★★ | 20★★ | 16★★★ | B3 A3 A2 B2 → E1 F1 F2 E2 | 29★† | 12 Salt, 11 Sulfur, 6 Threes | 19★★★ | 29 / 16 |
 | 042 | 15★★★ | 17★★★ | 15★★★ | D7 D6 D5 E5 → E4 | 28★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 28 / 15 |
 | 043 | 14★★★ | 15★★★ | 15★★★ | D6 E6 F6 G6 H6 → B3 C3 C4 | 24★† | 8 Salt, 13 Sulfur, 3 Fours | 15★★★ | 16 / 15 |
 | 044 | 16★★★ | 26★† | 16★★★ | B3 C3 D3 E3 → D1 C1 C2 B2 | 26★† | 1 Wall | 16★★★ | 26 / 16 |
-| 045 | 20★★★ | 21★★ | 21★★ | E4 → B4 C4 D4 | 30★† | 10 Salt, 2 Sulfur, 8 Twos, 3 Walls | 24★★ | 22 / 23 |
+| 045 | 19★★★ | 30★† | 30★† | E4 → D4 C4 B4 | 30★† | 10 Salt, 2 Sulfur, 8 Twos, 3 Walls | 30★† | 18 / 30 |
 | 046 | 13★★★ | 23★★★ | 13★★★ | G4 D4 D2 G2 G4 → B2 B1 C1 | 36★† | 11 Salt, 4 Sulfur, 3 Twos | 13★★★ | 36 / 13 |
-| 047 | 21★★★ | 17★★★ | 17★★★ | B3 → A3 B3 | 33★† | 13 Salt, 10 Sulfur, 5 Twos | 17★★★ | 17 / 21 |
+| 047 | 21★★★ | 17★★★ | 17★★★ | B3 → A3 B3 | 33★† | 13 Salt, 10 Sulfur, 4 Twos | 17★★★ | 17 / 21 |
 | 048 | 13★★★ | 18★★ | 18★★ | E6 → F3 F2 | 25★† | 5 Salt, 7 Sulfur, 4 Fours, 2 Walls | 18★★ | 18 / 13 |
 | 049 | 9★★★ | 10★★★ | 15★† | D3 → B5 | 15★† | 1 Wall | — | 10 / 9 |
-| 050 | 17★★★ | 21★★ | 21★★ | E6 → C6 C7 B7 | 31★† | 5 Salt, 4 Sulfur, 4 Fours | 15★★★ | 21 / 17 |
+| 050 | 19★★★ | 22★★ | 15★★★ | B3 C3 C4 → B6 | 31★† | 5 Salt, 4 Sulfur, 4 Fours | 15★★★ | 19 / 15 |
 
 The revised Sulfur lesson retains the four compulsory moves. Salt and Sulfur can then be finished in either order.
 

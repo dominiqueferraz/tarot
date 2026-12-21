@@ -194,7 +194,8 @@ void main() {
             deal.board[at('B3')] = ElementTile.blank;
           }
           final stroke = deal.inspect(path)!;
-          if (trigger == _Trigger.diamond ||
+          if (trigger == _Trigger.diamond &&
+                  card.cardSuit != ElementTile.coin ||
               trigger == _Trigger.square && card.cardSuit == null) {
             expect(stroke.resolutions.single.origin, isNull);
             expect(stroke.cells, isNot(contains(source)));
@@ -294,7 +295,7 @@ void main() {
   ]) {
     for (final suit in [ElementTile.cup, ElementTile.salt]) {
       test(
-        '$name with ${suit.name} corners leaves ordinary and cracked blanks alone',
+        '$name with ${suit.name} corners fills only the enclosed ordinary blank',
         () {
           final d = ElementDeal(puzzle);
           final corners = path.split(' ').map(at).toList();
@@ -310,7 +311,9 @@ void main() {
           d.board[at('D2')] = ElementTile.coin;
           final action = d.inspect(corners)!;
           final wave = action.resolutions.single;
-          expect(wave.absorbed, isEmpty);
+          expect(wave.absorbed, {
+            inside: suit.pip ? ElementTile.cup2 : ElementTile.coin2,
+          });
           expect(
             wave.targets.intersection({inside, at(edge), outside, cracked}),
             isEmpty,
@@ -318,7 +321,7 @@ void main() {
           expect(d.play(corners), isTrue);
           expect(
             d.board.where((tile) => tile == ElementTile.blank).length,
-            greaterThanOrEqualTo(3),
+            greaterThanOrEqualTo(2),
           );
           expect(d.board, contains(ElementTile.cracked));
         },

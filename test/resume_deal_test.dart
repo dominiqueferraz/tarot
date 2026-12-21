@@ -8,6 +8,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -135,13 +136,57 @@ void main() {
       expect(deal.board, contains(ElementTile.fool));
       expect(deal.board, isNot(contains(ElementTile.magician)));
       expect(deal.play(next), isTrue);
-      expect(deal.arrivals, 6);
+      expect(deal.arrivals, 9);
       expect(deal.board, isNot(contains(ElementTile.magician)));
       active.move(next);
       await active.pending;
       final resumed = ActiveDeal.restore(saved!, puzzle, 0, null)!.elements!;
       expect(resumed.board, deal.board);
       expect(resumed.remaining, deal.remaining);
+    },
+  );
+
+  test(
+    'version five replays the old diamond and switches to full sweeps',
+    () async {
+      final puzzle = catalog.puzzles[15];
+      final path = puzzle.elements!.guide.first;
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([
+          5,
+          '016',
+          [
+            [path, false, false],
+          ],
+          null,
+          5,
+          0,
+        ]),
+        catalog,
+        15,
+        (value) async => saved = value,
+      )!;
+      final deal = active.elements!;
+      expect(deal.arrivals, 3);
+      final diamond = deal.options().firstWhere(
+        (m) => m.kind == ElementMove.diamond,
+      );
+      final suit = deal.board[diamond.path.first];
+      expect(
+        diamond.cells,
+        containsAll([
+          for (final (i, tile) in deal.board.indexed)
+            if (tile == suit) i,
+        ]),
+      );
+      expect(deal.play(diamond.path), isTrue);
+      active.move(diamond.path);
+      await active.pending;
+      expect(
+        ActiveDeal.restore(saved!, catalog, 15, null)!.elements!.board,
+        deal.board,
+      );
     },
   );
 

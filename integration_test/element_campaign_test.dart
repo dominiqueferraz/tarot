@@ -135,7 +135,7 @@ void main() {
           : null,
     ),
   );
-  testWidgets('an empty diamond clears its tips and charges the gauge', (
+  testWidgets('a diamond sweeps, fills a Two and charges the gauge', (
     tester,
   ) async {
     final data = jsonDecode(
@@ -151,7 +151,7 @@ void main() {
         'board': [
           'CSWCOCS',
           'OCWSWSC',
-          'CWCWWOO',
+          'CW_WWOO',
           'SSWWSCC',
           'CSSOWSO',
           'OSOCCWC',
@@ -200,7 +200,8 @@ void main() {
     expect(tester.widget<Text>(moves).data, '${puzzle.limit - 1}');
     await tester.pumpAndSettle();
     expect(deal.play(route), isTrue);
-    expect(deal.arrivals, 4);
+    expect(deal.arrivals, 10);
+    expect(deal.board, contains(ElementTile.wand2));
     expect(reserve.count(ElementTile.fool), 1);
     expect(reserve.chance, 0);
     final strings = lookupAppLocalizations(const Locale('en'));
