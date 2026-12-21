@@ -511,7 +511,7 @@
   "playLockedLevels": "Play locked levels",
   "resetLevels": "Reset levels",
   "resetLevelsTitle": "Reset all levels?",
-  "resetLevelsWarning": "This clears your level progress and rewards and refills your lives, so you can start again at level 1.",
+  "resetLevelsWarning": "This erases your progress, rewards and recorded playthroughs on this device. You’ll start at level 1 with full lives.",
   "resetLevelsFailed": "Couldn’t reset your levels. Please try again.",
   "close": "Close",
   "helpIndex": "All mechanics",

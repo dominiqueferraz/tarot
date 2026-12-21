@@ -495,7 +495,7 @@
   "playLockedLevels": "Jogar níveis bloqueados",
   "resetLevels": "Reiniciar níveis",
   "resetLevelsTitle": "Reiniciar todos os níveis?",
-  "resetLevelsWarning": "Seu progresso e suas recompensas serão apagados e suas vidas, recarregadas, para você recomeçar no nível 1.",
+  "resetLevelsWarning": "Você perderá o progresso, as recompensas e as partidas registradas neste dispositivo. Você recomeçará no nível 1 com todas as vidas.",
   "resetLevelsFailed": "Não foi possível reiniciar os níveis. Tente novamente.",
   "close": "Fechar",
   "helpIndex": "Todas as mecânicas",

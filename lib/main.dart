@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io' show FileSystemException;
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
@@ -428,7 +429,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       _reserve.pendingSave,
     ]);
     try {
+      await widget.playthroughs?.clear();
       await widget.resetProgress?.call();
+    } on FileSystemException catch (error) {
+      debugPrint('Could not clear playthroughs: ${error.osError?.errorCode}');
+      return false;
     } on PlatformException catch (error) {
       debugPrint('Could not reset puzzle progress: ${error.code}');
       return false;

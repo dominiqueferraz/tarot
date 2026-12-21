@@ -84,7 +84,25 @@ class PlaythroughLog {
     }
   }
 
+  int _generation = 0;
+
+  Future<void> clear() async {
+    await pending;
+    final folder = await directory();
+    if (await folder.exists()) {
+      await for (final file in folder.list(followLinks: false)) {
+        if (file is File &&
+            (file.path.endsWith('.json') || file.path.endsWith('.json.tmp'))) {
+          await file.delete();
+        }
+      }
+    }
+    _generation++;
+    _unsaved.clear();
+  }
+
   void _save(Playthrough attempt) {
+    if (attempt._generation != _generation) return;
     final id = attempt.id;
     _unsaved[id] = jsonEncode(attempt._data);
     pending = pending.then((_) => _flush());
@@ -162,7 +180,9 @@ class PlaythroughLog {
 }
 
 class Playthrough {
-  Playthrough._(this._log, this._data);
+  Playthrough._(this._log, this._data) : _generation = _log._generation;
+
+  final int _generation;
 
   final PlaythroughLog _log;
   final Map<String, Object?> _data;

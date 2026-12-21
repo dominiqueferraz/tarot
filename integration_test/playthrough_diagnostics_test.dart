@@ -98,5 +98,14 @@ void main() {
       }
       expect(find.text(english.playthroughsExported), findsOneWidget);
     }
+
+    final reset = find.text(english.resetLevels);
+    await tester.ensureVisible(reset);
+    await tester.tap(reset);
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(DialogAction, english.resetLevels));
+    await tester.pumpAndSettle();
+    expect(await journal.writeExport(file), 0);
+    expect(jsonDecode(await file.readAsString()), payload);
   });
 }

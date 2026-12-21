@@ -50,6 +50,28 @@ void main() {
     return bundle['attempts'] as List;
   }
 
+  test(
+    'reset drains pending attempts and starts a new export history',
+    () async {
+      Playthrough record(PlaythroughLog journal) => journal.begin(
+        level: {'id': '001'},
+        entry: 'start',
+        state: {},
+        checkpoint: 'start',
+      );
+      final older = newLog('old');
+      record(older);
+      await older.pending;
+      final attempt = record(log);
+      await log.clear();
+      attempt.event('leave');
+      expect(await export(log), isEmpty);
+      final fresh = record(log);
+      await log.pending;
+      expect((await export(newLog('new'))).single['id'], fresh.id);
+    },
+  );
+
   void play(ActiveDeal active, String route) {
     final deal = active.elements!;
     final path = route.split(' ').map(deal.size.parseCell).toList();
