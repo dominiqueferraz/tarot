@@ -76,7 +76,7 @@ class BoardFootprintPainter extends CustomPainter {
       canvas.save();
       canvas.clipPath(gaps, doAntiAlias: false);
       final hatch = Paint()
-        ..color = chapter.accent.withValues(alpha: .27)
+        ..color = chapter.accent.withValues(alpha: .34)
         ..strokeWidth = .5;
       for (double x = 0; x < size.width + size.height; x += 6) {
         canvas.drawLine(
