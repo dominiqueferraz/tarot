@@ -50,9 +50,11 @@ void main() {
       Finder label(String coord, String name) =>
           find.bySemanticsLabel(words.labelWithDetail(coord, name));
       expect(label('D4', words.bridgeIron), findsOneWidget);
+      expect(tester.widget<CustomPaint>(segment).foregroundPainter, isNotNull);
       await tester.tapAt(board.topLeft + Offset(2.5 * pitch, 3.5 * pitch));
       await tester.pumpAndSettle();
       expect(label('D4', words.bridgeWarpedIron), findsOneWidget);
+      expect(tester.widget<CustomPaint>(segment).foregroundPainter, isNotNull);
       expect(label('D3', words.bridgeIron), findsOneWidget);
       await tester.tapAt(board.topLeft + Offset(4.5 * pitch, 3.5 * pitch));
       await tester.pumpAndSettle();

@@ -39,21 +39,23 @@ class _IronBarrier extends CustomPainter {
     canvas.clipRect(const Rect.fromLTWH(0, 0, 1, 1));
 
     final paint = Paint();
+    const joint = Offset(.5, .63);
     for (final direction in links) {
-      final end = const Offset(.5, .5) + direction * .51;
+      final end = joint + direction * .65;
       paint
         ..color = const Color(0xff354247)
         ..strokeWidth = .105;
-      canvas.drawLine(const Offset(.5, .5), end, paint);
+      canvas.drawLine(joint, end, paint);
       final edge = direction.dx == 0
           ? const Offset(-.016, 0)
           : const Offset(0, -.016);
       paint
         ..color = const Color(0xffa0a6a0)
         ..strokeWidth = .032;
-      canvas.drawLine(const Offset(.5, .5) + edge, end + edge, paint);
+      canvas.drawLine(joint + edge, end + edge, paint);
     }
 
+    canvas.translate(0, .14);
     final topLeft = Offset(.17, .41 - .035 * warp);
     final topRight = Offset(.76, .275 - .025 * warp);
     final lipLeft = Offset(.10, .52 - .035 * warp);

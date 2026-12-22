@@ -1776,6 +1776,7 @@ class _ElementPageState extends State<ElementPage>
     Widget section(double bend) => CustomPaint(
       key: ValueKey('iron-barrier-$label'),
       painter: _IronBarrier.at(tiles, cell, deal.size, bend: bend),
+      foregroundPainter: _ElementSign.forTile(context, tiles[cell]),
     );
     final wave = firing?.resolutions[_wave];
     if (_falling || wave == null || !wave.targets.contains(cell)) {
@@ -2513,20 +2514,33 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
-    if (tile == ElementTile.silver) {
-      return SvgPicture.asset('assets/art/silver.svg', fit: BoxFit.contain);
+    if (tile == ElementTile.silver || tile == ElementTile.tin) {
+      return CustomPaint(
+        foregroundPainter: _ElementSign.forTile(context, tile),
+        child: FractionallySizedBox(
+          widthFactor: tile == ElementTile.tin ? .92 : .79,
+          heightFactor: tile == ElementTile.tin ? .92 : .79,
+          alignment: const Alignment(-.9, .95),
+          child: SvgPicture.asset(
+            'assets/art/${tile.name}.svg',
+            fit: BoxFit.contain,
+          ),
+        ),
+      );
     }
     if (tile == ElementTile.lovers) {
       return const ArcanaSymbol(DisplayCard.lovers);
     }
     if (tile == ElementTile.pope) return const ArcanaSymbol(DisplayCard.pope);
-    if (tile == ElementTile.tin) {
-      return SvgPicture.asset('assets/art/tin.svg', fit: BoxFit.contain);
-    }
     if (tile == ElementTile.emperor) {
       return const ArcanaSymbol(DisplayCard.emperor);
     }
-    if (tile.isIron) return CustomPaint(painter: _IronBarrier(tile));
+    if (tile.isIron) {
+      return CustomPaint(
+        painter: _IronBarrier(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
     if (tile.isCopper || tile == ElementTile.empress) {
       return CustomPaint(
         painter: _OrchardMark(tile),
@@ -2877,11 +2891,16 @@ class _ElementSign extends CustomPainter {
   const _ElementSign(this.tile);
 
   static _ElementSign? forTile(BuildContext context, ElementTile tile) {
-    if (!tile.traceableElement ||
-        !(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
+    if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
       return null;
     }
-    return _ElementSign(tile.base);
+    if (tile.isIron) return const _ElementSign(ElementTile.iron);
+    if (tile.traceableElement ||
+        tile == ElementTile.tin ||
+        tile == ElementTile.silver) {
+      return _ElementSign(tile.base);
+    }
+    return null;
   }
 
   final ElementTile tile;
@@ -2899,7 +2918,30 @@ class _ElementSign extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
     final sign = Path();
-    switch (tile.base) {
+    switch (tile) {
+      case ElementTile.iron:
+        sign
+          ..addOval(
+            Rect.fromCircle(center: const Offset(-.04, .04), radius: .09),
+          )
+          ..moveTo(.024, -.024)
+          ..lineTo(.13, -.13)
+          ..lineTo(.025, -.13)
+          ..moveTo(.13, -.13)
+          ..lineTo(.13, -.025);
+      case ElementTile.tin:
+        sign
+          ..moveTo(-.12, -.08)
+          ..cubicTo(-.12, -.19, .1, -.14, -.12, .055)
+          ..lineTo(.13, .055)
+          ..moveTo(.065, -.14)
+          ..lineTo(.065, .14);
+      case ElementTile.silver:
+        sign
+          ..moveTo(.065, -.135)
+          ..cubicTo(-.17, -.135, -.17, .135, .065, .135)
+          ..cubicTo(-.05, .07, -.05, -.07, .065, -.135)
+          ..close();
       case ElementTile.salt:
         sign
           ..addOval(Rect.fromCircle(center: Offset.zero, radius: .115))

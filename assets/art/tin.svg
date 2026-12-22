@@ -1,6 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
-  <path d="M4 13 12 5 28 4 36 12 35 28 27 35 11 36 4 29Z" fill="#9eafb5" stroke="#414456" stroke-width="1.7"/>
-  <path d="M4 13 12 5 28 4 32 9 7 29Z" fill="#e9e9de"/>
-  <path d="M11 36 27 35 35 28 36 12 30 24Z" fill="#72818d"/>
-  <path d="M11 16C9 9 21 8 20 15Q20 19 10 24H30M25 10V31" stroke="#263044" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <defs>
+    <linearGradient id="pewter" x1="0" y1="0" x2="1" y2=".2">
+      <stop stop-color="#abbccc"/>
+      <stop offset=".42" stop-color="#f3f7f8"/>
+      <stop offset=".6" stop-color="#d2dce3"/>
+      <stop offset="1" stop-color="#8498ac"/>
+    </linearGradient>
+    <g id="bar" stroke="#414c60" stroke-width="1.15" stroke-linejoin="round">
+      <path d="M1 9 3 2 20 0 27 4 28 11 10 14Z" fill="#74869c"/>
+      <path d="M10 14 11 6 27 4 28 11Z" fill="url(#pewter)"/>
+      <path d="M3 2 20 0 27 4 11 6Z" fill="#edf3f4"/>
+      <path d="M3.5 4 8.5 6.5" stroke="#bacad7" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <use href="#bar" x="10" y="17"/>
+  <use href="#bar" x="1" y="23"/>
+  <use href="#bar" x="5" y="11"/>
 </svg>

@@ -84,7 +84,7 @@ On a phone, the goal, every row and the illustration must be readable during pla
 
 ### Scoring display
 
-In the playable Fool prologue, each goal pairs its artwork with the number remaining. When enabled, keep the pale grey alchemical signs for Salt, Sulfur, Mercury and Copper in the upper-right corner, clear of the artwork at every stage. Show fresh Salt as a pale pile of grains. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the jester’s cap for the playable Fool.
+In the playable Fool prologue, each goal pairs its artwork with the number remaining. When enabled, keep the pale grey alchemical signs for all elements (Salt, Sulfur, Mercury, Copper, Iron, Tin and Silver) on the board, goal icons and help illustrations in the upper-right corner, clear of the artwork at every stage. Show Tin as a stack of three ingots. Keep connected Iron beams joined below the sign, including when bent. Show fresh Salt as a pale pile of grains. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the jester’s cap for the playable Fool.
 
 For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 

@@ -18,6 +18,7 @@ import 'package:flutter/foundation.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/dialogs.dart' show SettingsScope;
 
 import 'app_test.dart' show openPhase;
 import 'element_touch_replay.dart';
@@ -186,6 +187,40 @@ void main() {
       );
     });
   }
+  testWidgets('metal signs follow the setting at every stage', (tester) async {
+    for (final visible in [true, false]) {
+      for (final tile in [
+        ElementTile.iron,
+        ElementTile.warpedIron,
+        ElementTile.tin,
+        ElementTile.silver,
+      ]) {
+        await tester.pumpWidget(
+          SettingsScope(
+            open: (_) {},
+            showElementSymbols: visible,
+            onElementSymbolsChanged: (_) {},
+            child: Center(
+              child: SizedBox.square(
+                dimension: 48,
+                child: ElementGlyph(tile, art),
+              ),
+            ),
+          ),
+        );
+        final glyph = find.byType(ElementGlyph);
+        final paint = tester.widget<CustomPaint>(
+          find.descendant(of: glyph, matching: find.byType(CustomPaint)).first,
+        );
+        expect(
+          paint.foregroundPainter,
+          visible ? isNotNull : isNull,
+          reason: tile.name,
+        );
+      }
+    }
+  });
+
   testWidgets(
     'element symbols update the board and goals and survive relaunch',
     (tester) async {
