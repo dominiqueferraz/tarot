@@ -227,6 +227,12 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     final multiDigit = widget.phase >= 10;
     const inlineDiameter = 38.0;
     const inlineOverlap = 15.0;
+    final numberLeft = titleInset + inlineOverlap - inlineDiameter;
+    final railLeft = inline ? 15.0 : 0.0;
+    final railBorder = Border.all(color: chapter.accent);
+    final mapWidth = inline
+        ? numberLeft - railLeft - railBorder.left.width
+        : controlSize;
     final number = Semantics(
       label: strings.puzzleNumber(widget.phase),
       excludeSemantics: true,
@@ -260,13 +266,18 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       ),
     );
 
-    Widget control(String tooltip, VoidCallback action, Widget icon) {
+    Widget control(
+      String tooltip,
+      VoidCallback action,
+      Widget icon, {
+      double? width,
+    }) {
       return IconButton(
         tooltip: tooltip,
         onPressed: action,
         style: IconButton.styleFrom(
           foregroundColor: chapter.ink,
-          fixedSize: Size.square(controlSize),
+          fixedSize: Size(width ?? controlSize, controlSize),
           padding: EdgeInsets.zero,
         ),
         icon: icon,
@@ -295,25 +306,24 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
           children: [
             Positioned.fill(
               top: _numberOffset,
-              left: inline ? 15 : 0,
+              left: railLeft,
               child: Center(
                 child: Container(
+                  key: const Key('puzzle-header-rail'),
                   height: compact ? 60 : 68,
                   decoration: BoxDecoration(
                     color: chapter.mist,
-                    border: Border.all(color: chapter.accent),
+                    border: railBorder,
                     borderRadius: BorderRadius.circular(14),
                   ),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Padding(
-                        padding: EdgeInsets.only(left: inline ? 7 : 0),
-                        child: control(
-                          strings.returnToPath,
-                          widget.onBack,
-                          const Icon(Icons.route_outlined, size: 28),
-                        ),
+                      control(
+                        strings.returnToPath,
+                        widget.onBack,
+                        const Icon(Icons.route_outlined, size: 28),
+                        width: mapWidth,
                       ),
                       Row(
                         children: [
@@ -357,7 +367,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             ),
             if (inline)
               Positioned(
-                left: titleInset + inlineOverlap - inlineDiameter,
+                left: numberLeft,
                 top: 0,
                 bottom: 0,
                 child: Center(child: number),

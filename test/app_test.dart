@@ -589,14 +589,28 @@ void main() {
               matching: find.byIcon(Icons.route_outlined),
             ),
           );
+          final panel = find.byKey(const Key('puzzle-header-rail'));
+          final rail = tester.getRect(panel);
+          final decoration =
+              tester.widget<Container>(panel).decoration! as BoxDecoration;
+          final insideLeft =
+              rail.left + (decoration.border! as Border).left.width;
           expect(
-            medallion.left - map.right,
-            inInclusiveRange(2, 4),
+            mapIcon.left - insideLeft,
+            closeTo(medallion.left - mapIcon.right, .01),
             reason: reason,
           );
           expect(
-            medallion.left - mapIcon.right,
-            inInclusiveRange(12, 14),
+            mapIcon.center.dy,
+            closeTo(rail.center.dy, .01),
+            reason: reason,
+          );
+          expect(map.contains(mapIcon.topLeft), isTrue, reason: reason);
+          expect(map.contains(mapIcon.bottomRight), isTrue, reason: reason);
+          expect(map.width, greaterThanOrEqualTo(48), reason: reason);
+          expect(
+            map.right,
+            lessThanOrEqualTo(medallion.left + .01),
             reason: reason,
           );
           expect(
@@ -650,7 +664,7 @@ void main() {
         expect(tester.takeException(), isNull, reason: reason);
       }
     }
-  });
+  }, variant: TargetPlatformVariant.mobile());
 
   for (final phase in ['019', '020', '021']) {
     testWidgets(
