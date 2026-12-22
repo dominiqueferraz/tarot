@@ -15,9 +15,9 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ## Schedule
 
-### Companion trial
+### Companion goals
 
-Debug builds add a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for both pieces in each chapter and one later eligible practice deal. Each animal belongs to that chapter alone. The trial leaves the release cadence below unchanged. The optional Copper lesson at 076 still has a guide.
+The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for both pieces in each chapter and one later eligible practice deal. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|

@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [debug trial](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 017 (18 / 23 / 36 moves) — Lead from G1 along the Swords and keep the blanks free for Twos.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 017 (18 / 23 / 36 moves) — Lead from G1 along the Swords and keep the blanks free for Twos.
 
 All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -14,7 +14,7 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 |---|---|---|---|
 | 001 · The Fool’s Step | Debut | Cups | Trace A4–B4 to drop a Cup into A4. Close the Cups square, then the wide Swords rectangle. Compare their board-wide matches. |
 | 002 · Lamplighter | Debut | Swords | Trace the Swords square around the hatched obstacle. Notice the distant Swords that clear and the Coins that remain. |
-| 003 · High Water | Practice | Cups | Set up a Cups sweep or trace the accessible Cups while the board falls. |
+| 003 · High Water | Practice | Puppy, Cups | Set up a Cups sweep or trace the accessible Cups while the board falls. |
 | 004 · Quay Cord | Combination | Wands | Keep a Wands corner for a sweep across the quay. |
 | 005 · The Ferryman’s Fare | Debut | Cups | Make and fire the Two at B4. Watch a blast fill a blank and a chain fire after a fall. Build the Cups Two and close the Cups square, then the Swords rectangle. |
 | 006 · A Fair Fare | Practice | Wands | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
@@ -28,7 +28,7 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
 | 015 · The Bank Path | Rest | Salt, Coins | Work from F1–F2 or A4–B4, then look for Coin corners. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
-| 017 · The Broken Road | Practice | Salt, Threes | Work the Salt pairs on opposite banks. Use the Two at E4 to reach Salt or save nearby pips to make Threes. |
+| 017 · The Broken Road | Practice | Puppy, Salt, Threes | Work the Salt pairs on opposite banks. Use the Two at E4 to reach Salt or save nearby pips to make Threes. |
 | 018 · Across the Channel | Combination | Salt, Swords | Use the diamond for Salt or prepare a Swords sweep across the channel. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Choose between a Salt trace and preparing a Three. A Two can still hit an adjacent grain. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |

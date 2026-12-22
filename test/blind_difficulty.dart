@@ -19,7 +19,6 @@ Future<void> main(List<String> args) async {
   final [first, second] = reports.cohorts;
   final puzzles = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-    companions: includeCompanions,
   ).puzzles;
   final misses = <String>[];
   stdout.writeln(

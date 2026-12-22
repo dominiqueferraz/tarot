@@ -114,6 +114,18 @@ Map<Tile, int> remaining(ElementDeal d) => Map<Tile, int>.unmodifiable({
       g.key.visibleTile: g.value - (d.progress[g.key] ?? 0),
 });
 
+({int start, int home, bool flight, bool elements, bool pair})? visibleEscort(
+  ElementDeal d,
+) => d.animalCell == null
+    ? null
+    : (
+        start: d.animalCell!,
+        home: d.homeCell!,
+        flight: d.animal == Companion.owlet,
+        elements: d.animal == Companion.eaglet,
+        pair: d.animal == Companion.serpents,
+      );
+
 View visible(ElementDeal d, [Map<Tile, int>? counters]) {
   final suggestion =
       d.moves == 0 &&
@@ -128,7 +140,9 @@ View visible(ElementDeal d, [Map<Tile, int>? counters]) {
     goals: counters ?? remaining(d),
     moves: d.remaining,
     hint: hint == null ? null : List.unmodifiable(hint),
-    optional: d.tutorialStep != null ? d.level.optionalGuide : suggestion != null,
+    optional: d.tutorialStep != null
+        ? d.level.optionalGuide
+        : suggestion != null,
     rank: d.level.maxRank,
     diamonds: d.puzzle.allowsDiamonds,
     sparks: d.level.sulfurLines,

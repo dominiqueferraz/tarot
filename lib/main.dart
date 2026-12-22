@@ -3,7 +3,7 @@ import 'dart:io' show FileSystemException;
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kDebugMode;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -53,7 +53,7 @@ Future<void> main() async {
   List<String>? savedReserve;
   List<String>? savedPace;
   final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
-  final catalog = PuzzleCatalog.parse(catalogSource, companions: kDebugMode);
+  final catalog = PuzzleCatalog.parse(catalogSource);
   final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
   String? savedDeal;
   try {

@@ -6,7 +6,7 @@ The traveller follows the light at the City Archive into the care of a non-binar
 
 The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
-**Owlet · [debug trial](README.md#companion-playtests).** 052 (16 / 20 / 17 moves) — Fly from F6 over E6 and collect D6 and C6. 064 (19 / 25 / 32 moves) — Fly from A8 across the gap at D8 and turn toward F4.
+**Owlet · [winning routes](README.md#companion-playtests).** 052 (16 / 20 / 17 moves) — Fly from F6 over E6 and collect D6 and C6. 064 (19 / 25 / 32 moves) — Fly from A8 across the gap at D8 and turn toward F4.
 
 ## Authored deals
 
@@ -15,7 +15,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch B6 turn silver as the flame at D6 bursts. The bead above it falls into place for a four-bead trace. |
-| 052 · Quarantine Niche | Practice | Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
+| 052 · Quarantine Niche | Practice | Owlet, Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
 | 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A mixed trace lets the traveller work on the powder first. |
 | 054 · Wax Cabinet | Combination | Salt, Sulfur, Twos | Turn the mixed trace at the wax shelf or open the upper-right rectangle to bring the Fool into the room. |
 | 055 · Book Returns | Rest | Salt, Sulfur, Threes | Use the Swords diamond for Purification or close a rectangle. Clear B2 to slide the Sword from A1 down the triangle at A2. |
@@ -27,7 +27,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 061 · Rose Compass | Debut · Five | Salt, Sulfur, Fives | Fill the ordinary blank with five Wands. Its ring catches the diagonal Salt and the diagonal card beyond the Four’s cross. |
 | 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. Clearing F2 draws the Cup from G1 across the divider. |
 | 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Using Salt in a mixed trace changes the shelf supporting the shot. |
-| 064 · Instrument Case | Combination | Salt, Sulfur, Fives | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
+| 064 · Instrument Case | Combination | Owlet, Salt, Sulfur, Fives | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
 | 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
 | 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
 | 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The opening book can reach the other end of the stand after a turn. |

@@ -11,7 +11,7 @@ import 'companion_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source, companions: true);
+  final catalog = PuzzleCatalog.parse(source);
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
@@ -22,7 +22,10 @@ void main() {
       companionReplays.keys,
     );
     expect(
-      PuzzleCatalog.parse(source).puzzles.any((p) => p.elements.hasCompanion),
+      PuzzleCatalog.parse(
+        source,
+        companions: false,
+      ).puzzles.any((p) => p.elements.hasCompanion),
       isFalse,
     );
     for (final animal in Companion.values) {
@@ -49,10 +52,7 @@ void main() {
         expect(open(number).level.roomForCompanion, isFalse);
       }
       final blocked = source.replaceFirst('"home": "G1"', '"home": "G2"');
-      expect(
-        () => PuzzleCatalog.parse(blocked, companions: true),
-        throwsFormatException,
-      );
+      expect(() => PuzzleCatalog.parse(blocked), throwsFormatException);
     },
   );
 
@@ -157,6 +157,25 @@ void main() {
       expect(catalog.puzzles[index].elements.triangles, isNotEmpty);
       old.restart();
       expect(old.elements.puzzle, catalog.puzzles[index]);
+    }
+  });
+  test('an eaglet playtest keeps its original Copper goal until restart', () {
+    final active = ActiveDeal.restore(
+      '[9,"077",[],null,18,0,0,0,0,0]',
+      catalog,
+      76,
+      null,
+    )!;
+    expect(active.elements.remaining, 25);
+    expect(active.elements.level.goals[ElementTile.copperOre], 4);
+    active.restart();
+    expect(active.elements.remaining, 24);
+    expect(active.elements.level.goals[ElementTile.copperOre], 2);
+  });
+  test('release saves keep the original deal until restart', () {
+    final original = PuzzleCatalog.parse(source, companions: false);
+    for (final id in companionReplays.keys) {
+      final index = int.parse(id) - 1;
       final ordinary = ActiveDeal.restore(
         '[9,"$id",[],null,15,0,0,0,0,0]',
         catalog,
@@ -164,6 +183,14 @@ void main() {
         null,
       )!;
       expect(ordinary.elements.level.hasCompanion, isFalse);
+      expect(ordinary.elements.remaining, original.puzzles[index].limit);
+      expect(
+        ordinary.elements.level.goals,
+        original.puzzles[index].elements.goals,
+      );
+      ordinary.restart();
+      expect(ordinary.elements.puzzle, catalog.puzzles[index]);
+      expect(ordinary.elements.level.hasCompanion, isTrue);
     }
   });
 

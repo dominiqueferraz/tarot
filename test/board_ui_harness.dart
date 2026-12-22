@@ -399,7 +399,9 @@ final class BoardUiHarness {
     final strings = AppLocalizations.of(tester.element(goals))!;
     expect(
       find.descendant(of: goals, matching: find.byType(VerticalDivider)),
-      findsNWidgets(deal.level.goals.length - 1),
+      findsNWidgets(
+        deal.level.goals.length - (deal.level.hasCompanion ? 0 : 1),
+      ),
     );
     for (final goal in deal.level.goals.entries) {
       final count = (goal.value - (deal.progress[goal.key] ?? 0)).clamp(
@@ -627,7 +629,9 @@ final class BoardUiHarness {
     }
     final counters = tester.getRect(goals);
     final first = deal.level.goals.keys.first;
-    final firstIcon = find.byKey(ValueKey('goal-icon-${first.symbol}'));
+    final firstIcon = deal.level.hasCompanion
+        ? find.byKey(const Key('companion-goal'))
+        : find.byKey(ValueKey('goal-icon-${first.symbol}'));
     expect(
       tester.getRect(firstIcon).center.dx - bounds.left,
       lessThanOrEqualTo(BoardStyle.readoutHeight / 2 + .01),

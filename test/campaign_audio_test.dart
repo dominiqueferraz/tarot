@@ -28,6 +28,7 @@ void main() {
     artwork = await Artwork.load();
     catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
+      companions: false,
     );
   });
 

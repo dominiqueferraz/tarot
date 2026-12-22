@@ -31,6 +31,7 @@ class _CardDraw extends Fake implements Random {
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
+    companions: false,
   );
   final foundry = catalog.puzzles.firstWhere((p) => p.id == '041');
   final slackWater = catalog.puzzles.firstWhere(

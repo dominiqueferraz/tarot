@@ -22,7 +22,6 @@ void companionTouches({bool device = false}) {
     artAssets = await Artwork.load();
     catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
-      companions: true,
     );
   });
   if (const bool.fromEnvironment('TAROT_DEBUG_OPTIONS')) {
@@ -179,7 +178,10 @@ void companionTouches({bool device = false}) {
           findsOneWidget,
         );
         expect(
-          find.descendant(of: guide, matching: find.textContaining(s.puppyHint)),
+          find.descendant(
+            of: guide,
+            matching: find.textContaining(s.puppyHint),
+          ),
           findsNothing,
         );
         await tester.tap(find.byTooltip(s.close));

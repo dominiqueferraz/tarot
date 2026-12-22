@@ -10,6 +10,7 @@ import 'orchard_replays.dart';
 void main() {
   final levels = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
+    companions: false,
   ).puzzles;
   ElementDeal deal(int number) => ElementDeal(levels[number - 1]);
   List<int> stroke(ElementDeal d, String route) =>

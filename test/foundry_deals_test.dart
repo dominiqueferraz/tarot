@@ -10,7 +10,7 @@ import 'foundry_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source);
+  final catalog = PuzzleCatalog.parse(source, companions: false);
   final puzzles = catalog.puzzles;
   ElementDeal board(Map<String, String> layout, {int maxRank = 7}) {
     final data = jsonDecode(source);

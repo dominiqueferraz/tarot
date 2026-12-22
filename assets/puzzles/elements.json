@@ -3123,7 +3123,7 @@
     },
     {
       "id": "077",
-      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 25},
+      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 24, "goals": {"r": 2}, "previousMoves": 25},
       "scene": "orchard077",
       "textKey": "orchard077",
       "board": [

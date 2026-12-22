@@ -4,9 +4,9 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [debug schedule](../campaign.md#companion-trial) uses the regular boards with optional companion settings in the element catalog. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 14 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. The release campaign measurements below use ordinary deals.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the update keep their original objectives until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017, 089, 103 and 155 to verify a winning alternative on every free turn. They count the puppy’s final return when comparing goal order. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 14 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 14 levels the routes and measurements here supersede earlier records for deals without companions.
 
-Run `dart -DTAROT_CALIBRATE_COMPANIONS=true test/blind_difficulty.dart --check` to measure the trial. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 14 animal levels met their bands. The only other result outside its band in the trial was 088 at 154/512 (30.08%, upper bound 30%). Neither group confirmed a miss. The regular campaign measured 153/512 on 088. These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. With four Copper in 25 moves on 077, the simulated players cleared 088 on 154 of 512 attempts (30.08%, upper bound 30%). With two Copper in 24 moves on 077, they cleared 077 on 431 attempts and 088 on 152 (29.69%). The board at 088 stayed the same. These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
@@ -16,8 +16,8 @@ Run `dart -DTAROT_CALIBRATE_COMPANIONS=true test/blind_difficulty.dart --check` 
 | 040 | 197 | 196 | 76.76% |
 | 052 | 215 | 210 | 83.01% |
 | 064 | 200 | 197 | 77.54% |
-| 077 | 222 | 210 | 84.38% |
-| 089 | 217 | 213 | 83.98% |
+| 077 | 215 | 216 | 84.18% |
+| 089 | 216 | 213 | 83.79% |
 | 103 | 208 | 214 | 82.42% |
 | 113 | 203 | 209 | 80.47% |
 | 122 | 202 | 204 | 79.30% |

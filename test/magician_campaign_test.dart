@@ -10,6 +10,7 @@ import 'magician_replays.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
+    companions: false,
   );
 
   void replay(

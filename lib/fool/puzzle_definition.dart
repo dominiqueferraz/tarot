@@ -559,7 +559,7 @@ class PuzzleCatalog {
   PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) =>
       _savedDeals[(version, current.id)] ?? current;
 
-  factory PuzzleCatalog.parse(String source, {bool companions = false}) {
+  factory PuzzleCatalog.parse(String source, {bool companions = true}) {
     final data = _object(jsonDecode(source), 'catalog');
     if (data['version'] != 3) {
       throw const FormatException('Unknown puzzle format version.');
@@ -613,6 +613,13 @@ class PuzzleCatalog {
             savedDealOverrides['14'] ?? const <String, dynamic>{},
             'previous boards',
           )[puzzle.id];
+          if (settings['previousMoves'] case final int moves) {
+            savedDeals[(18, puzzle.id)] = PuzzleDefinition._read({
+              ...definition,
+              'activeCompanion': animal,
+              'moves': moves,
+            }, allowsDiamonds: allowsDiamonds);
+          }
           savedDeals[(17, puzzle.id)] = PuzzleDefinition._read({
             ...definition,
             if (previous != null) ..._object(previous, 'previous board'),

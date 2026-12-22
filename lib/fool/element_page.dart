@@ -450,7 +450,6 @@ class ElementGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final chapter = ChapterTheme.of(context);
-    final trial = puzzle.elements.hasCompanion;
     final goals = puzzle.elements.goals;
     final animal = puzzle.elements.companion;
     final icon = animal?.goal.fit(40);
@@ -458,7 +457,7 @@ class ElementGoals extends StatelessWidget {
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth:
-            (goals.length + (trial ? 1 : 0)) *
+            (goals.length + (animal != null ? 1 : 0)) *
                 (preview ? 88.0 : BoardStyle.readoutHeight) +
             extra,
       ),
@@ -488,7 +487,7 @@ class ElementGoals extends StatelessWidget {
                     ),
                   ),
                 for (final (index, goal) in goals.entries.indexed) ...[
-                  if (index > 0 || trial)
+                  if (index > 0 || animal != null)
                     VerticalDivider(
                       width: 1,
                       thickness: .75,

@@ -45,6 +45,7 @@ void main() {
               final noticed = <List<int>>[];
               final path = player.choose(
                 v,
+                escort: visibleEscort(d),
                 rejected: rejected,
                 considered: noticed,
               );

@@ -10,6 +10,7 @@ import 'lovers_replays.dart';
 void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
+    companions: false,
   );
   final chapter = catalog.puzzles.where((p) => p.scene.isLovers);
 

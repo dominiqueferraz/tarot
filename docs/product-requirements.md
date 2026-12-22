@@ -178,7 +178,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 
 | Stretch | Eligible levels |
 |---|---|
-| 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water, the sole exception. |
+| 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water. |
 | 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches mixed fire as part of Sulfur at 025 and introduces triangular hatches at 036. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
 | Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant at five-level intervals. Levels 075 and 100 are encounters. |
 | Playable bridge, 101–120 | Open the chapter at 101. Count ten levels to the next eligible debut at 111. The five-level transition from the orchard establishes this cadence. |
@@ -186,6 +186,8 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Playable river, 141–160 | Silver at 141 and Attraction at 151. Eight raises the rank limit at 146 without a compulsory lesson. |
 | Ranked campaign, 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
+
+The seven [companion debuts](campaign.md#companion-goals) are exceptions to the spacing above in the playable campaign. They do not shift any other debut or change the ranked schedule.
 
 Every first appearance is listed in the [schedule](campaign.md#schedule). A new trump, card type, target behaviour, obstacle or way to clear one counts, even when it appears without a tutorial. A higher rank limit, or a combination whose outcome follows from known rules, doesn't count. A combination that needs its own exception does. Every new mechanic needs explicit user approval. Levels between debuts give independent practice and combine familiar rules.
 

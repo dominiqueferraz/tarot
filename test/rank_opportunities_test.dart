@@ -161,7 +161,11 @@ void main() {
           }
           final rejected = <List<int>>[];
           while (true) {
-            final path = player.choose(view, rejected: rejected)!;
+            final path = player.choose(
+              view,
+              escort: visibleEscort(d),
+              rejected: rejected,
+            )!;
             if (d.play(path)) break;
             rejected.add(path);
           }

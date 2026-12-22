@@ -9,7 +9,7 @@ import 'element_replays.dart';
 
 void main() {
   final source = File('assets/puzzles/elements.json').readAsStringSync();
-  final campaign = PuzzleCatalog.parse(source);
+  final campaign = PuzzleCatalog.parse(source, companions: false);
   final gasworks = campaign.puzzles.singleWhere((p) => p.id == '036');
   test('square boards retain vertical refill and draw order', () {
     for (final board in campaign.puzzles) {

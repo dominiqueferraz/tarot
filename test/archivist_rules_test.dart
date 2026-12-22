@@ -244,8 +244,10 @@ void main() {
   });
 
   test('a missed opportunity can cost Salt to Mercury and still leave a winning refill', () {
-    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
-        .where((p) => p.scene.isArchive);
+    final puzzles = PuzzleCatalog.parse(
+      jsonEncode(data),
+      companions: false,
+    ).puzzles.where((p) => p.scene.isArchive);
     for (final p in puzzles) {
       final route = archivistReplays[p.id]!['spillRecovery'];
       if (route == null) continue;
@@ -271,8 +273,10 @@ void main() {
   });
 
   test('every archive deal retries from its opening and reproduces its winning supply', () {
-    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
-        .where((p) => p.scene.isArchive);
+    final puzzles = PuzzleCatalog.parse(
+      jsonEncode(data),
+      companions: false,
+    ).puzzles.where((p) => p.scene.isArchive);
     final silhouettes = <String>{};
     for (final p in puzzles) {
       final l = p.elements;

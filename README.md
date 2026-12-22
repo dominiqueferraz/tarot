@@ -6,7 +6,7 @@ The Dart package name is `tarot_squared`. The iOS bundle ID and Android applicat
 
 Play resumes an unfinished deal or opens the path through 160 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. At 021 the Fool joins the board. Tap him to reshuffle the board. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
 
-How to Play opens from the path or the board. Browse the index for a rule or swipe through the demonstrations. Debug builds also include the [companion trial](docs/campaign.md#companion-trial).
+How to Play opens from the path or the board. Browse the index for a rule or swipe through the demonstrations. Fourteen levels include [companion goals](docs/campaign.md#companion-goals).
 
 The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, triangular hatches that redirect falling pieces, mixed-element traces, suit-stamped blanks and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
 

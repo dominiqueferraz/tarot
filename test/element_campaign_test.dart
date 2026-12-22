@@ -24,6 +24,7 @@ Iterable<ElementTile> survivingCards(ElementDeal deal) => [
 void main() {
   final catalog = PuzzleCatalog.parse(
     File('assets/puzzles/elements.json').readAsStringSync(),
+    companions: false,
   );
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;

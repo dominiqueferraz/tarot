@@ -5,7 +5,6 @@ import 'dart:math';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
-import 'package:tarot_squared/fool/element_level.dart' show Companion;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
@@ -15,8 +14,6 @@ import 'calibration_profiles.dart';
 import 'campaign_targets.dart';
 
 export 'blind_adapter.dart';
-
-const includeCompanions = bool.fromEnvironment('TAROT_CALIBRATE_COMPANIONS');
 
 typedef Result = ({
   bool away,
@@ -55,15 +52,7 @@ Result playBlind(
       final paths = onTurn == null ? null : <List<int>>[];
       final path = player.choose(
         view,
-        escort: d.animalCell == null
-            ? null
-            : (
-                start: d.animalCell!,
-                home: d.homeCell!,
-                flight: d.animal == Companion.owlet,
-                elements: d.animal == Companion.eaglet,
-                pair: d.animal == Companion.serpents,
-              ),
+        escort: visibleEscort(d),
         rejected: rejected,
         considered: paths,
       );
@@ -126,7 +115,7 @@ class ProfileStats {
 
 List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
   if (dealSeed == null) {
-    return PuzzleCatalog.parse(source, companions: includeCompanions).puzzles;
+    return PuzzleCatalog.parse(source).puzzles;
   }
   final data = jsonDecode(source) as Map<String, dynamic>;
   for (final row in (data['puzzles'] as List).cast<Map<String, dynamic>>()) {
@@ -134,10 +123,7 @@ List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
     final id = int.parse(row['id'] as String);
     row['seed'] = Random((dealSeed << 16) ^ id).nextInt(1 << 31);
   }
-  return PuzzleCatalog.parse(
-    jsonEncode(data),
-    companions: includeCompanions,
-  ).puzzles;
+  return PuzzleCatalog.parse(jsonEncode(data)).puzzles;
 }
 
 class DifficultySample {

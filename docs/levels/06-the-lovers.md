@@ -2,7 +2,7 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [debug trial](README.md#companion-playtests).** 142 (16 / 21 / 26 moves) — Choose a serpent and meet across the row of Swords. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair.
+**Serpents · [winning routes](README.md#companion-playtests).** 142 (16 / 21 / 26 moves) — Choose a serpent and meet across the row of Swords. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair.
 
 ## Authored deals
 
@@ -11,7 +11,7 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | Place and errand | Role | Card and extra goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
 | 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
-| 142 · The Far Bank. Flash a hello across the river. | Practice | 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
+| 142 · The Far Bank. Flash a hello across the river. | Practice | Serpents, 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
 | 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Join the elements at A5–A4 to clear the group along the left bank. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | 6 | Transmute | Use F3 to prepare wildcards, fire E3 to reach the Sixes above and below, or start with A5 to open A2–F5 around four Silver. |
@@ -24,7 +24,7 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | 3 | Attraction | Draw the Eight at F7 or the Six at G4 to D4. Keep Coins on the right for the stamp at G5 after the first reflection. |
 | 153 · The Ferry Bell. Call the boat home. | Combination | 5 | Attraction | Fire C5 before drawing H3 to F3, or draw H3 first. The Tin at B2 gives the upper bank a metal target alongside Silver. Attraction can open both inner landings at C6 and F6 in a single move. |
 | 154 · The Beacon. Light our way. The stars are late. | Hard | 4 | Attraction | E3–C2 catches Sulfur at A3 through G3. Bringing the Five at F3 to C5 instead rescues the burning piece beside it and fires two Fours. |
-| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Coins | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
+| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Serpents, Coins | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
 | 157 · A Promise. Take my word across the water. | Reprise | 2 | Attraction, Rite | Draw either Seven to C4. C7 brings a second Seven into the chain, while B3 leaves F4 ready for a follow-up. |
 | 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | 6 | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |

@@ -8,7 +8,7 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
-**Eaglet · [debug trial](README.md#companion-playtests).** 077 (11 / 16 / 11 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 089 (12 / 18 / 18 moves) — Link the Salt and Sulfur from C5 before approaching H7.
+**Eaglet · [winning routes](README.md#companion-playtests).** 077 (10 / 16 / 11 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 089 (12 / 18 / 18 moves) — Link the Salt and Sulfur from C5 before approaching H7.
 
 ## Authored playtest deals
 
@@ -17,7 +17,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | Place and errand | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 076 · Orchard Gate. Pick some Copper. It’s ripe! | Debut · Copper | Salt, Sulfur, Threes, Copper | Trace the ore and ingot through Sulfur and Salt to ignite the whole group, or sort the two Cups at the right until the ingot becomes the missing Coin corner. The resulting rectangle helps clear the opening powders. |
-| 077 · Nursery Beds. Name the saplings. No more Juniors. | Practice | Salt, Sulfur, Twos, Copper | Close A2–B4 around the left bed or run the Cups along row 4 into the blank at F4. Both strokes use part of the same row while the metal in the lower bed cools. |
+| 077 · Nursery Beds. Name the saplings. No more Juniors. | Practice | Eaglet, Salt, Sulfur, Twos, Copper | Close A2–B4 around the left bed or run the Cups along row 4 into the blank at F4. Both strokes use part of the same row while the metal in the lower bed cools. |
 | 078 · Frost Hollow. Rescue the last pear from the frost. | Reprise | Salt, Sulfur, Threes | The ripe specimen hangs in ice. Free the frozen Cup from its left, or fire the Three between the lower corners before lifting the pane. |
 | 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Salt, Sulfur, Fours | Keep the long Swords rectangle across the walk for a harvest, or fire the Four down one bank. |
 | 080 · Royal Porch. Sweep my sill. The wind’s been baking. | Rest | Salt, Sulfur, Cups | Work the powders along the bend from D3, or fill E4 from below. The cracked blank at F4 offers an immediate shot if the fall brings a matching pair. |
@@ -29,7 +29,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
 | 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Salt, Sulfur, Threes | Three Cups and four Wands approach the cracked graft label from different directions. The Magician can repair a missing match after either side of the bench falls. |
 | 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Sulfur, Twos, Copper, Mercury | The two beads sit together against the cistern. Take them as a pair or fire the Four along the waterline before the spill can reach the powder. |
-| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. The upper slope feeds E3 from F2, while the lower one feeds B5 from A4. |
+| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Eaglet, Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. The upper slope feeds E3 from F2, while the lower one feeds B5 from A4. |
 | 090 · Noonday Table. A pair of pears for lunch, please! | Rest | Salt, Sulfur, Fives, Copper | The Five at D3 hits Salt at E2 and Sulfur at E4. Close the upper rectangle instead to keep the Five while the Coin at D5 is frozen. |
 | 091 · Royal Audience. Pick a card for royal promotion. | Debut · Grow | Salt, Sulfur, stone, Threes, Copper | The Five at E4 harvests the Copper at F4. Tapping the Empress at D4 first changes that Five into a Six that can fire the Three at G2 and hit the stone at C2. |
 | 092 · Scion Rack. Pick a shoot with royal blood. | Practice | Salt, Sulfur, Sixes | Fire the Six at E3 or B4 first. Save Grow to promote a Five for the third shot. |

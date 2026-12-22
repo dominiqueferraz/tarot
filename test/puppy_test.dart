@@ -12,7 +12,7 @@ import 'puppy_replays.dart';
 
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
-  final catalog = PuzzleCatalog.parse(source, companions: true);
+  final catalog = PuzzleCatalog.parse(source);
   final puzzle = catalog.puzzles[2];
   final board = puzzle.size;
   List<int> path(String s) => s.split(' ').map(board.parseCell).toList();
@@ -25,13 +25,16 @@ void main() {
     );
     expect(puzzle.elements.guide, isEmpty);
     expect(
-      PuzzleCatalog.parse(source).puzzles[2].elements.hasCompanion,
+      PuzzleCatalog.parse(
+        source,
+        companions: false,
+      ).puzzles[2].elements.hasCompanion,
       isFalse,
     );
   });
   test('an existing Cups deal keeps its objective on resume', () async {
     String? saved;
-    final original = PuzzleCatalog.parse(source).puzzles[2];
+    final original = PuzzleCatalog.parse(source, companions: false).puzzles[2];
     final active = ActiveDeal(original, (s) async {
       saved = s;
     });

@@ -256,7 +256,11 @@ class TrialDeal extends ElementDeal {
       final rejected = <List<int>>[];
       changed = false;
       while (true) {
-        final path = player.choose(view, rejected: rejected);
+        final path = player.choose(
+          view,
+          escort: visibleEscort(this),
+          rejected: rejected,
+        );
         if (path == null || rejected.length >= 32) {
           throw StateError('Stalled ${puzzle.id} turn $moves');
         }

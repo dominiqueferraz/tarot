@@ -2,7 +2,7 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [debug trial](README.md#companion-playtests).** 122 (11 / 18 / 25 moves) — Trace C5–D5–D6 to fire the Four at E6. 134 (15 / 21 / 34 moves) — Time the final landing against the falling numbered cards.
+**Elephant · [winning routes](README.md#companion-playtests).** 122 (11 / 18 / 25 moves) — Trace C5–D5–D6 to fire the Four at E6. 134 (15 / 21 / 34 moves) — Time the final landing against the falling numbered cards.
 
 ## Authored playtest deals
 
@@ -11,7 +11,7 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 | Place and errand | Role | Card and extra goals | Trump | Decision and payoff |
 |---|---|---|---|---|
 | 121 · The Tin Merchant. Gather Tin. I hear bells in it. | Tin debut | 2, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
-| 122 · Weighing Scales. Balance the pans. Even a hymn has weight. | Practice | 5, Copper | — | Fire D2 while the metals line up or work the lower corner first. A fill at C7 fires immediately beside the bottom of the scales. The two edge slopes bring the outer columns inwards to B4 and E4. |
+| 122 · Weighing Scales. Balance the pans. Even a hymn has weight. | Practice | Elephant, 5, Copper | — | Fire D2 while the metals line up or work the lower corner first. A fill at C7 fires immediately beside the bottom of the scales. The two edge slopes bring the outer columns inwards to B4 and E4. |
 | 123 · The Copper Store. Fetch the Copper. The Tin wants a duet. | Combination | 5, Copper | Magician | Open with the diamond or fire the Five while Copper still lines up. Transmute at F7 can reconnect a broken suit after the first fall. |
 | 124 · Furnace Mouth. Feed the hungry furnace. | Hard | 4 | — | Fire E4 before the Sulfur burns out, or sweep the suit of the lower rectangle. |
 | 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | 2 | — | Collect the lower powders from D6 or spend the Two at D2. The rooted Cup on the bottom edge holds its place as the other Cups fall. |
@@ -23,7 +23,7 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 | 131 · The Rite. Let one bell answer another. | Rite debut | 2 | Rite ×2 | Fire the Two at C4 for rank credit and a close repeat, or the Four at E4 for a wider reach. A later cross gives another chance. |
 | 132 · The Side Chapel. Ask the chapel for an echo. | Practice | 5 | Rite | E4 repeats a Five around the cross. The Two at C3 reaches it from the other side but leaves the Five to collect its own rank later. |
 | 133 · The Iron Grille. Open the grille. The choir’s stuck. | Combination | 5, Iron | Rite | D2 repeats over the Iron and breaks the centre of the grille. B4 bends a side bar first, keeping the Five available above it. The Coins diamond E6 F7 E8 D7 hits all five bars and every Salt grain, including E7. |
-| 134 · The Painted Ceiling. Send a note up to the stars. | Combination | 4 | Rite | D4 can repeat the Seven as the ceiling fills again. Taking B1–C1 first changes the left side and keeps that blast available. |
+| 134 · The Painted Ceiling. Send a note up to the stars. | Combination | Elephant, 4 | Rite | D4 can repeat the Seven as the ceiling fills again. Taking B1–C1 first changes the left side and keeps that blast available. |
 | 135 · The Cloister. Call them in. The roses can’t sing. | Book reprise | 5, Copper | Book | Sweep from D4 before Copper changes, or take the upper rectangle first. The Mercury at B7 gives the lower shelf a separate timing decision. Clear C6 and E6 to bring the outer pieces towards the middle. |
 | 136 · The Spiral Stair. Wind the ropes up the winding stair. | Twist | 6 | Rite | The Six at E3 and the Four at B4 offer different first shots for Rite. The frozen Cup at A2 holds the edge of the shorter staircase. |
 | 137 · The Bell Frame. Brace the oak for a mighty chorus. | Press reprise | 4 | Rite | Build a Four in D4 from the Wands beside the press. It will stay aligned with the cross. The ready Four at B5 can clear space sooner. |

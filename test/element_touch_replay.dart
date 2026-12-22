@@ -20,6 +20,7 @@ import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'app_test.dart' show openPhase, selectHelpLesson;
+import 'companion_replays.dart';
 import 'element_replays.dart';
 import 'board_ui_harness.dart';
 
@@ -1073,7 +1074,10 @@ Future<void> replayElementChapter(
 
     Future<ElementDeal> replay(String route) async {
       final deal = ElementDeal(puzzle);
-      for (final move in elementReplays[puzzle.id]![route]!.split(';')) {
+      final steps =
+          companionReplays[puzzle.id]?.first ??
+          elementReplays[puzzle.id]![route]!;
+      for (final move in steps.split(';')) {
         measureGrid();
         final cells = move.split(' ').map(puzzle.size.parseCell).toList();
         final stroke = deal.inspect(cells)!;

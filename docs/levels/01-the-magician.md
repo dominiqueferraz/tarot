@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [debug trial](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 040 (15 / 20 / 29 moves) — Follow the Swords down column A or form a card to draw the kitten closer.
+**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 040 (15 / 20 / 29 moves) — Follow the Swords down column A or form a card to draw the kitten closer.
 
 ## Element campaign
 
@@ -11,7 +11,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | Level and title | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 025 · City Gate | Debut · Sulfur | Salt, Sulfur, Twos | Trace A2–B2, then join Salt at C4 to Sulfur at D4. The fire reaches C5 and E4, leaving F5 to age. Watch the remaining powder kindle and burn away on two pip traces. Choose when to fire a Two so its cross also hits Salt. |
-| 026 · Tram Depot | Practice | Salt, Sulfur, Threes | Use the diamond to collect Salt, or build a Three for a diagonal shot. |
+| 026 · Tram Depot | Practice | Kitten, Salt, Sulfur, Threes | Use the diamond to collect Salt, or build a Three for a diagonal shot. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | Fill the blank with four Wands and use the long cross, or take the two element clusters separately. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | Choose between a wide Cups sweep, a diamond for Salt and the two Sulfur clusters. |
 | 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Swords | Clear Swords before the Salt hardens or take the Sulfur before it burns away. |
@@ -25,7 +25,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 037 · Switchback Street | Practice | Salt, Sulfur, Fours | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Collect the connected powder beside the channel, or fire the Three from F5 to trigger the Two at G4. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Cups | Collect Sulfur before it burns out, or use the Cups rectangle to change the board first. |
-| 040 · Sawmill Court | Twist | Salt, Sulfur, Fours, stone | Fire the Two at E4 to break the adjacent wall, or collect the connected powder first. |
+| 040 · Sawmill Court | Twist | Kitten, Salt, Sulfur, Fours, stone | Fire the Two at E4 to break the adjacent wall, or collect the connected powder first. |
 | 041 · Type Foundry | Debut · Suit-stamped blank | Salt, Sulfur, Threes | Trace A4–A3–A2–B2 to make a Three of Wands on the stamp. Alternatively, use two Wands for a shorter fill or build a Three in the ordinary blank at E5. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Hard · reprise | Salt, Sulfur, Fours | Fill H6 and fire the Four immediately, or open the rectangle from B2 to F6 and keep the Wand stamp at G4 for a later fill. Watch the Sword at H2 slide into G3 as the Wands clear. |

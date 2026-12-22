@@ -2,11 +2,11 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
-import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'companion_replays.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
 
@@ -21,7 +21,11 @@ typedef _OrderSwap = ({
 class _MoveOrders {
   _MoveOrders(this.puzzle);
   final PuzzleDefinition puzzle;
-  late final reference = _parse(elementReplays[puzzle.id]!['clear']!);
+  late final reference = _parse(
+    companionMoveOrders[puzzle.id] ??
+        companionReplays[puzzle.id]?.first ??
+        elementReplays[puzzle.id]!['clear']!,
+  );
   List<List<int>> _parse(String route) => route
       .split(';')
       .map((step) => step.split(' ').map(puzzle.size.parseCell).toList())
@@ -54,10 +58,21 @@ class _MoveOrders {
         after.gains(replay) > 0;
   }
 
+  int _progress(ElementDeal deal, ElementStroke move) {
+    final gain = deal.gains(move);
+    if (!deal.leadsCompanion(move)) return gain;
+    final home = deal.destination(move.path.first)!;
+    return gain +
+        (deal.distance(move.path.last, home) <
+                deal.distance(move.path.first, home)
+            ? 1
+            : 0);
+  }
+
   bool _setsUpScore(ElementDeal before, ElementDeal after, List<int> next) {
     final earlier = before.inspect(next);
-    return after.gains(after.inspect(next)!) >
-        (earlier == null ? 0 : before.gains(earlier));
+    return _progress(after, after.inspect(next)!) >
+        (earlier == null ? 0 : _progress(before, earlier));
   }
 
   List<List<int>>? _clear(List<List<int>> prefix, {ElementDeal? setupFrom}) {
@@ -69,7 +84,7 @@ class _MoveOrders {
               .options(traceDepth: 7)
               .where(
                 (m) =>
-                    board.gains(m) > 0 &&
+                    _progress(board, m) > 0 &&
                     _setsUpScore(setupFrom, board, m.path),
               )
               .toList()
@@ -85,7 +100,7 @@ class _MoveOrders {
       final player = BlindPlayer(Persona.expert, seed);
       final route = [...prefix];
       while (!deal.finished) {
-        final path = player.choose(visible(deal));
+        final path = player.choose(visible(deal), escort: visibleEscort(deal));
         if (path == null || deal.inspect(path) == null) break;
         if (!deal.play(path)) break;
         player.observe(remaining(deal));
@@ -137,8 +152,12 @@ class _MoveOrders {
   }
 
   Iterable<List<List<int>>> _winningRoutes() sync* {
-    for (final entry in elementReplays[puzzle.id]!.entries) {
-      if (entry.key != 'loss') yield _parse(entry.value);
+    if (companionReplays[puzzle.id] case final routes?) {
+      yield* routes.map(_parse);
+    } else {
+      for (final entry in elementReplays[puzzle.id]!.entries) {
+        if (entry.key != 'loss') yield _parse(entry.value);
+      }
     }
     for (var seed = 0; seed < 512; seed++) {
       final attempt = probeElementLevel(
@@ -160,15 +179,25 @@ class _MoveOrders {
     final goals = opening.level.goals.entries
         .where((goal) => (opening.progress[goal.key] ?? 0) < goal.value)
         .toList();
-    if (goals.length < 2) return 'Fewer than two unfinished goals';
+    final companion = opening.animal;
+    if (goals.length + (companion == null ? 0 : 1) < 2) {
+      return 'Fewer than two unfinished goals';
+    }
 
-    final orders = <(ElementTile, ElementTile), List<List<int>>>{};
+    final orders = <(Enum, Enum), List<List<int>>>{};
     for (final route in _winningRoutes()) {
       final board = ElementDeal(puzzle);
-      final completed = <ElementTile, int>{};
+      final completed = <Enum, int>{};
       for (final stroke in route) {
         if (!board.play(stroke)) {
           throw StateError('Invalid replay for ${puzzle.id}');
+        }
+        if (companion != null) {
+          if (board.companionHome) {
+            completed.putIfAbsent(companion, () => board.moves);
+          } else {
+            completed.remove(companion);
+          }
         }
         for (final goal in goals) {
           if ((board.progress[goal.key] ?? 0) >= goal.value) {
@@ -213,7 +242,9 @@ class _MoveOrders {
       }
       final alternative = [...prefix, other.path];
       final changed = _replay(alternative);
-      if (changed.board.indexed.every(
+      if (changed.animalCell == original.animalCell &&
+          changed.homeCell == original.homeCell &&
+          changed.board.indexed.every(
             (cell) => cell.$2 == original.board[cell.$1],
           ) &&
           board.level.goals.keys.every(
@@ -221,7 +252,10 @@ class _MoveOrders {
           )) {
         continue;
       }
-      if (_clear(alternative, setupFrom: choice.gain == 0 ? board : null) !=
+      if (_clear(
+            alternative,
+            setupFrom: _progress(board, other) == 0 ? board : null,
+          ) !=
           null) {
         return true;
       }

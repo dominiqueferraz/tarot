@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [debug trial](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5.
+**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5.
 
 ## Authored playtest deals
 
@@ -14,7 +14,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 |---|---|---|---|
 | 101 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | 2 | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
 | 102 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | 3 | Collect the powders at D3–E4 or fire the Three at D4 to bend the bars. Keep Swords together for the stamp at D5. |
-| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | 4 | Trace C4–D4–D5–C5 to collect both powders. The Four at G4 bends E4 and earns rank credit, leaving the powder for another stroke. The square between the slopes keeps its vertical lane. Open B6 or F6 to draw from the nearer slope. |
+| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | Ram, 4 | Trace C4–D4–D5–C5 to collect both powders. The Four at G4 bends E4 and earns rank credit, leaving the powder for another stroke. The square between the slopes keeps its vertical lane. Open B6 or F6 to draw from the nearer slope. |
 | 104 · Powder Barge. Unload the barge before it sneezes. | Combination | 3 | Join the powders from B2 to clear the group beside the barge. The Four at E5 instead bends C5 and collects both pieces of Copper before they cool. |
 | 105 · Watchman’s Step. Clear the steps. Look out, lookout! | Rest | 5 | Fire the Two at C3 or sweep Cups to change the next shot. |
 | 106 · Scaffolder’s Walk. Free the braces. No wobbles on my watch. | Press reprise | 4 | Put four Cups into the press at D4 before firing, or spend the ready Four at D5 for two Salt and a bent brace at D3. |
@@ -24,7 +24,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | 110 · Mason’s Break. Sort his tools. Let the hammer nap. | Rest | Cups | Use the Cups near B3 to fill C2 or fire the ready Five at C3. The stone beside the upper Wands leaves a narrow approach above the grille. |
 | 111 · The Emperor’s Order. Call my bridge crew to order. | Order | 2 | Call the Emperor at D4 to fire all four suits and open E4 immediately. Firing the Three at F3 alone bends E4 and preserves Order. Both routes clear, and the Emperor can also be saved throughout. |
 | 112 · Muster Yard. Line up by height. Hammers too. | Practice | 4 | Fill C3 with four Cups before calling Order, or gather Salt at E5–D5 and give the two ready Twos time to settle. |
-| 113 · Cable Gallery. Free the drum. No marching yet. | Press reprise | 4 | Four Cups can reach the press at C6 before the crew fires. Calling Order from C2 straight away opens D4 and bends E5, with no filled press in that volley. |
+| 113 · Cable Gallery. Free the drum. No marching yet. | Press reprise | Ram, 4 | Four Cups can reach the press at C6 before the crew fires. Calling Order from C2 straight away opens D4 and bends E5, with no filled press in that volley. |
 | 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | 6 | Take both powders with the mixed trace from B5 and save the book, or use its row from F5 first. The two clears call Order with the book in different positions. C3 feeds B4 diagonally, beside the straight fall at D4. |
 | 115 · Tea on the Terrace. Tea for the crew. Make it strong. | Rest | 3 | Gather the terrace Salt pair at D5–C5. The Three at E2 offers an immediate shot that bends D3 and earns its rank instead. |
 | 116 · Cantilever. Free the braces. Hold your breath. | Combination | 4 | The four-piece mixed trace under the cantilever harvests both powders. Sending four Cups into F4 leaves a Four for a later Order while the supports hold. |

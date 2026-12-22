@@ -19,7 +19,6 @@ void main() {
   Future<PuzzleCatalog> loadGame(WidgetTester tester) async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
-      companions: true,
     );
     await tester.pumpWidget(
       TarotSquaredApp(
