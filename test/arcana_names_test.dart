@@ -65,15 +65,13 @@ Future<void> checkNames(
 }
 
 void main() {
-  for (final (deck, folder) in [
-    (DeckTradition.marseille, 'engraved'),
-    (DeckTradition.riderWaiteSmith, 'rider-waite-smith'),
+  for (final (deck, reference) in [
+    (DeckTradition.marseille, 'assets/decks/engraved/manifest.json'),
+    (DeckTradition.riderWaiteSmith, 'test/fixtures/rider-waite-smith.json'),
   ]) {
-    test('Major Arcana match the $folder reference', () {
+    test('Major Arcana match the $deck reference', () {
       final s = lookupAppLocalizations(const Locale('en'));
-      final manifest = jsonDecode(
-        File('assets/decks/$folder/manifest.json').readAsStringSync(),
-      );
+      final manifest = jsonDecode(File(reference).readAsStringSync());
       final cards = manifest['cards'] as List;
       expect(DisplayCard.values.map(deck.position).toSet(), hasLength(22));
       for (final card in DisplayCard.values) {

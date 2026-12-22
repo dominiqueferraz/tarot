@@ -166,7 +166,7 @@ class _ValleyHorizon extends FlowDelegate {
 }
 
 class FoolSprite extends StatelessWidget {
-  const FoolSprite({required this.width, this.art = Art.fool, super.key});
+  const FoolSprite({required this.width, required this.art, super.key});
   final Art art;
 
   final double width;

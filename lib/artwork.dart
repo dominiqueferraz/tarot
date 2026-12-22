@@ -22,32 +22,6 @@ enum Art {
     anchor: Offset.zero,
     folder: 'decks/engraved/illustrations',
   ),
-  fool(
-    'fool',
-    Size(66 * 761 / 1307, 66),
-    anchor: Offset(33 * 761 / 1307, 65),
-    soles: [(Offset(.25, .990), .12), (Offset(.76, .996), .32)],
-  ),
-  archivist(
-    'archivist',
-    Size(66 * 385 / 820, 66),
-    soles: [(Offset(.35, .996), .15), (Offset(.61, .990), .26)],
-  ),
-  pope(
-    'pope',
-    Size(66 * 388 / 820, 66),
-    soles: [(Offset(.36, .993), .16), (Offset(.60, .984), .26)],
-  ),
-  emperor(
-    'emperor',
-    Size(66 * 449 / 820, 66),
-    soles: [(Offset(.28, .998), .16), (Offset(.69, .991), .28)],
-  ),
-  empress(
-    'empress',
-    Size(66 * 367 / 820, 66),
-    soles: [(Offset(.33, .997), .19), (Offset(.66, .984), .33)],
-  ),
   magician(
     'magician',
     Size(66 * 412 / 820, 66),
@@ -113,21 +87,9 @@ enum Art {
   cup('cup', Size(38.88, 46.8)),
   sword('sword', Size(47.13, 48)),
   coin('coin', Size.square(43)),
-  oilDrop('oil-drop', Size(19, 32)),
-  waterDrop('water-drop', Size(20, 32)),
   hand('hand', Size(29, 59), anchor: Offset(17, 2)),
-  marker('marker', Size(50, 52)),
   ruinedWall('ruined-wall', Size(109, 101)),
-  lantern('lantern', Size(36, 58)),
-  skiff('river-skiff', Size(66, 38)),
-  bell('bell', Size(42, 48)),
-  barrel('barrel', Size(46, 45)),
-  basin('basin', Size(66, 43)),
-  inlet('inlet', Size(50, 39)),
-  cordPosts('cord-posts', Size(50, 39)),
-  pan('pan', Size(51, 45)),
-  gridInk('board-grid-ink', Size(717, 869)),
-  water('river-water', Size.square(100));
+  lantern('lantern', Size(36, 58));
 
   const Art(
     this.file,
@@ -157,7 +119,7 @@ enum Art {
         : soles;
     final ink = switch (this) {
       Art.magician || Art.walkingMagician => const Color(0xFF5C606F),
-      Art.archivist || Art.walkingPopess => const Color(0xFF50494E),
+      Art.walkingPopess => const Color(0xFF50494E),
       _ => const Color(0xFF59432F),
     };
     final wash = Paint()

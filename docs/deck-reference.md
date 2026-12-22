@@ -23,17 +23,13 @@ The game uses Marseille names and numbering in every language. The Rider–Waite
 
 The [manifest](../assets/decks/engraved/manifest.json) lists 22 Major Arcana, 16 courts and 40 numbered cards. Each illustration uses coloured engraved lines on ivory paper. Chapter portraits retain the Path characters’ features, colours and identifying objects. The numbered cards repeat one engraved suit symbol exactly as many times as the rank. Courts and numbered cards remain available for future use.
 
-The shared 70 × 120 face adds a double rule, gold foliage and fixed numeral and localized title bands. A star marks the unnumbered Fool. XIII keeps its empty title band in Marseille. The older [Scenic](../assets/decks/scenic-marseille/manifest.json) and [Minimal](../assets/decks/illustrated-marseille/manifest.json) collections remain artwork references.
+The shared 70 × 120 face adds a double rule, gold foliage and fixed numeral and localized title bands. A star marks the unnumbered Fool. XIII keeps its empty title band in Marseille.
 
 ## Deck artwork references
 
-- **Marseille with abstract courts.** The 78-card edition extends the original Major Arcana with Marseille-style pips and 16 geometric court cards. It uses Justice VIII, Strength XI and an untitled XIII. [Full sheet](../assets/decks/marseille-abstract-courts/sheets/full-deck.png) · [Card manifest](../assets/decks/marseille-abstract-courts/manifest.json)
-- **Abstract Rider–Waite–Smith.** The 78-card edition distills each scene into geometric forms. It uses Pentacles, the numbered Fool, Strength VIII, Justice XI and a titled Death. [Full sheet](../assets/decks/rider-waite-smith-abstract/sheets/full-deck.png) · [Card manifest](../assets/decks/rider-waite-smith-abstract/manifest.json)
+The retired deck collections are available in Git at revision `d490264` under `assets/decks/`. The abstract Rider–Waite–Smith reference faces are in `rider-waite-smith-abstract/` there. The [Major Arcana test fixture](../test/fixtures/rider-waite-smith.json) retains the scenic edition’s titles and numerals.
 
-- **Marseille.** Uses the same Major Arcana and numbered suit cards as the edition with abstract courts, with a different set of 16 court cards. [Full sheet](../assets/decks/marseille/sheets/full-deck.png) · [Card manifest](../assets/decks/marseille/manifest.json)
-- **Rider–Waite–Smith.** The scenic edition uses more of the figures and settings from Pamela Colman Smith’s illustrations. [Full sheet](../assets/decks/rider-waite-smith/sheets/full-deck.png) · [Card manifest](../assets/decks/rider-waite-smith/manifest.json)
-
-The original Portuguese sheet is the source for the Marseille Major Arcana. It is stored as `deck/reference/tarot.png` in `Arcana-Code-and-Prototype.zip` in Downloads. Each edition retains its SVGs and a full-deck contact sheet. [Rendering card PNGs](../assets/decks/rider-waite-smith/README.md#rendering-card-pngs)
+The original Portuguese sheet is the source for the Marseille Major Arcana. It is stored as `deck/reference/tarot.png` in `Arcana-Code-and-Prototype.zip` in Downloads.
 
 ## Marseille tarot · reference and use
 

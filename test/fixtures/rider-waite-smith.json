@@ -1,0 +1,26 @@
+{
+  "cards": [
+    {"number": "0", "title": "The Fool"},
+    {"number": "I", "title": "The Magician"},
+    {"number": "II", "title": "The High Priestess"},
+    {"number": "III", "title": "The Empress"},
+    {"number": "IV", "title": "The Emperor"},
+    {"number": "V", "title": "The Hierophant"},
+    {"number": "VI", "title": "The Lovers"},
+    {"number": "VII", "title": "The Chariot"},
+    {"number": "VIII", "title": "Strength"},
+    {"number": "IX", "title": "The Hermit"},
+    {"number": "X", "title": "Wheel of Fortune"},
+    {"number": "XI", "title": "Justice"},
+    {"number": "XII", "title": "The Hanged Man"},
+    {"number": "XIII", "title": "Death"},
+    {"number": "XIV", "title": "Temperance"},
+    {"number": "XV", "title": "The Devil"},
+    {"number": "XVI", "title": "The Tower"},
+    {"number": "XVII", "title": "The Star"},
+    {"number": "XVIII", "title": "The Moon"},
+    {"number": "XIX", "title": "The Sun"},
+    {"number": "XX", "title": "Judgement"},
+    {"number": "XXI", "title": "The World"}
+  ]
+}

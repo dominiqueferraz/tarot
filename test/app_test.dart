@@ -22,6 +22,7 @@ import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
+import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -211,18 +212,13 @@ void main() {
       expect(
         manifest.listAssets(),
         containsAll({
-          Art.fool.path,
           for (final chapter in ChapterPainting.values) chapter.pathAsset,
           Art.walkingFool.path,
           Art.walkingMagician.path,
           Art.walkingPopess.path,
           Art.walkingEmpress.path,
           Art.magician.path,
-          Art.archivist.path,
-          Art.empress.path,
-          Art.emperor.path,
           Art.walkingEmperor.path,
-          Art.pope.path,
           Art.walkingPope.path,
           Art.walkingLovers.path,
         }),
@@ -243,15 +239,58 @@ void main() {
     },
   );
 
+  test('bundles exactly the current game artwork', () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    final expected = {
+      for (final sprite in Art.values)
+        if (sprite.path.startsWith('assets/art/')) sprite.path,
+      AppAssets.foolBoard,
+      for (var hits = 1; hits <= 3; hits++) AppAssets.salt(hits),
+      for (final landscape in StoryLandscape.values)
+        'assets/art/${landscape.asset}.webp',
+      for (final chapter in ChapterPainting.values) chapter.pathAsset,
+      for (final scene in ChapterPanorama.values) ...[
+        scene.chapter.asset(scene.start),
+        scene.assetFor(false),
+        scene.assetFor(true),
+      ],
+      for (final card in DisplayCard.values)
+        if (!const {
+          DisplayCard.fool,
+          DisplayCard.magician,
+          DisplayCard.popess,
+          DisplayCard.empress,
+          DisplayCard.hermit,
+          DisplayCard.star,
+        }.contains(card))
+          'assets/art/arcana-${card.name}.svg',
+      'assets/art/home-title.svg',
+      'assets/art/silver.svg',
+      'assets/art/tin.svg',
+      'assets/art/board-tray.webp',
+      'assets/art/board-readout-ink.webp',
+      'assets/art/bridge-crossing.webp',
+      'assets/art/foundry-bells.webp',
+      'assets/art/orchard-lamp.webp',
+      'assets/art/orchard-road.webp',
+      'assets/art/trail-cards.webp',
+      'assets/art/trail-help.webp',
+      'assets/art/trail-seal-current.webp',
+      'assets/art/trail-seal-locked.webp',
+      'assets/art/trail-seal-open.webp',
+      'assets/art/trail-star.webp',
+    };
+    final paths = manifest.listAssets().where(
+      (p) => p.startsWith('assets/art/'),
+    );
+    expect(paths, unorderedEquals(expected));
+  });
+
   test('bundles only the complete engraved deck', () async {
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
     final available = manifest.listAssets().toSet();
     const edition = CardEdition.engraved;
     const file = 'assets/decks/engraved/manifest.json';
-    expect(
-      available.where((path) => path.startsWith('assets/decks/')),
-      everyElement(startsWith('assets/decks/engraved/')),
-    );
     final document =
         jsonDecode(await rootBundle.loadString(file)) as Map<String, dynamic>;
     final cards = document['cards'] as List<dynamic>;
@@ -260,7 +299,10 @@ void main() {
         Uri.parse(file).resolve(card['artwork'] as String).path,
     ];
     expect(artwork.toSet(), hasLength(78));
-    expect(artwork.every(available.contains), isTrue);
+    expect(
+      available.where((path) => path.startsWith('assets/decks/')),
+      unorderedEquals([file, ...artwork]),
+    );
     expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
     expect(artwork.first, edition.journeyArt.path);
     for (final path in artwork) {
@@ -915,7 +957,7 @@ void main() {
       await tester.tap(find.text(english.play));
       await tester.pumpAndSettle();
       expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
-      expect(find.image(AssetImage(Art.fool.path)), findsNothing);
+      expect(find.byType(FoolSprite), findsOneWidget);
       final left = tester
           .getTopLeft(find.byKey(const Key('header-edge-fill')))
           .dx;
