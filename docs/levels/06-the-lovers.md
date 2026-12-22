@@ -35,26 +35,26 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
-| 141 | 12★★★ | 35★† | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 12★★★ |
+| 141 | 9★★★ | 11★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 9★★★ |
 | 142 | 20★★★ | 36★† | 24★★★ | C6 B6 A6 A7 → F4 | 36★† | 6 Salt, 9 Sulfur, 2 Threes, 2 Silver | 24★★★ |
-| 143 | 15★★★ | 35★† | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
-| 144 | 10★★★ | 11★★★ | 10★★★ | E5 → C4 | 24★† | 8 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 10★★★ |
-| 145 | 19★★★ | 16★★★ | 15★★★ | C1 B1 → F2 | 29★† | 2 Salt, 5 Sulfur, 5 Twos, 3 Silver | 15★★★ |
-| 146 | 11★★★ | 25★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 33★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
-| 147 | 7★★★ | 16★★★ | 16★★★ | F2 F3 → A5 | 35★† | 3 Salt, 1 Six | 9★★★ |
-| 148 | 11★★★ | 15★★★ | 11★★★ | E1 G1 G5 E5 E1 → G4 | 36★† | 4 Salt, 8 Sulfur, 2 Fours, 3 Copper | 15★★★ |
+| 143 | 15★★★ | 11★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
+| 144 | 10★★★ | 11★★★ | 10★★★ | E5 → C4 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 10★★★ |
+| 145 | 19★★★ | 15★★★ | 15★★★ | C1 B1 → F2 | 29★† | 2 Salt, 5 Sulfur, 5 Twos, 3 Silver | 15★★★ |
+| 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
+| 147 | 6★★★ | 35★ | 16★★★ | F2 F3 → A5 | 36★† | 3 Salt, 1 Six | 9★★★ |
+| 148 | 11★★★ | 36★† | 11★★★ | E1 G1 G5 E5 E1 → G4 | 36★† | 6 Salt, 3 Sulfur, 3 Fours, 3 Silver | 11★★★ |
 | 149 | 7★★★ | 7★★★ | 7★★★ | B2 A2 A3 → F1 F2 G2 | 13★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 9★★ |
-| 150 | 16★★★ | 15★★★ | 16★★★ | F5 → F1 G1 G2 F2 F1 | 36★† | 8 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 15★★★ |
-| 151 | 15★★★ | 23★★ | 15★★★ | E6 E5 E4 F4 → C2 | 34★† | 6 Salt, 4 Sulfur, 3 Fives, 3 Silver | 15★★★ |
-| 152 | 18★★★ | 22★★★ | 17★★★ | A2 D2 D3 A3 A2 → F1 F2 G2 G3 | 36★† | 3 Salt, 6 Sulfur, 5 Threes | 17★★★ |
+| 150 | 14★★★ | 15★★★ | 14★★★ | F5 → F1 G1 G2 F2 F1 | 36★† | 8 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 14★★★ |
+| 151 | 15★★★ | 20★★★ | 15★★★ | E6 E5 E4 F4 → C2 | 36★† | 6 Salt, 4 Sulfur, 3 Fives, 3 Silver | 15★★★ |
+| 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 2 Salt, 6 Sulfur, 5 Threes | 36★† |
 | 153 | 8★★★ | 14★★★ | 14★★★ | H5 G5 → A2 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 14★★★ |
 | 154 | 9★★★ | 13★ | 10★★★ | C5 F3 → B7 B6 A6 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
 | 155 | 18★★★ | 31★† | 18★★★ | B4 B5 B6 B7 → D2 | 31★† | 4 Salt, 8 Sulfur, 3 Twos | 18★★★ |
 | 156 | 16★★★ | 10★★★ | 10★★★ | F3 F2 → C1 D1 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 10★★★ |
-| 157 | 14★★★ | 15★★★ | 15★★★ | C4 F4 → E1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 17★★★ |
-| 158 | 15★★★ | 22★★★ | 15★★★ | B7 C7 C6 → C2 | 36★† | 4 Salt, 3 Sixes | 22★★★ |
-| 159 | 9★★★ | 10★★★ | 11★★★ | A5 C5 C6 A6 A5 → F4 | 24★† | 3 Salt, 4 Fours, 5 Silver, 3 Iron | 10★★★ |
-| 160 | 12★★★ | 11★★★ | 12★★★ | B1 C1 C2 C3 C4 → D4 F5 | 28★† | 7 Salt, 7 Sulfur, 3 Fours, 6 Silver | 18★★★ |
+| 157 | 14★★★ | 18★★★ | 14★★★ | D2 D1 C1 → C1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 14★★★ |
+| 158 | 15★★★ | 36★† | 15★★★ | B7 C7 C6 → C2 | 36★† | 3 Salt, 3 Sixes | 15★★★ |
+| 159 | 10★★★ | 24★† | 10★★★ | G2 H2 → G3 | 24★† | 3 Salt, 4 Fours, 5 Silver, 3 Iron | 10★★★ |
+| 160 | 9★★★ | 15★★★ | 9★★★ | B1 C1 C2 C3 C4 → D4 F5 | 28★† | 7 Salt, 7 Sulfur, 3 Fours, 6 Silver | 9★★★ |
 
 ## Earlier free choices before board-wide sweeps
 

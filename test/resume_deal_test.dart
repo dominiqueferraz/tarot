@@ -230,6 +230,45 @@ void main() {
     },
   );
 
+  test(
+    'version seven keeps previous square refills through a second save',
+    () async {
+      final puzzle = catalog.savedDealPuzzle(catalog.puzzles.first, 8);
+      final old = ElementDeal(puzzle, legacySquareMoves: 4);
+      final current = ElementDeal(puzzle);
+      final actions = <List<Object>>[];
+      for (final step in [
+        'A4 B4',
+        'A2 C2 C4 A4 A2',
+        'A2 F2 F4 A4 A2',
+        'D3 E3 E6 D6 D3',
+      ]) {
+        final path = step.split(' ').map(puzzle.size.parseCell).toList();
+        expect(old.play(path), isTrue);
+        expect(current.play(path), isTrue);
+        actions.add([path, false, false]);
+      }
+      expect(old.board, isNot(current.board));
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([7, '001', actions, null, 8, 0, 0, 0]),
+        catalog,
+        0,
+        (value) async => saved = value,
+      )!;
+      final deal = active.elements!;
+      expect(deal.board, old.board);
+      expect(deal.legacySquareMoves, 4);
+      final next = deal.options().first.path;
+      expect(deal.play(next), isTrue);
+      active.move(next);
+      await active.pending;
+      final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements!;
+      expect(restored.board, deal.board);
+      expect(restored.legacySquareMoves, 4);
+    },
+  );
+
   test('the saved Sulfur lesson changes only on retry', () {
     final active = ActiveDeal.restore(
       '[7,"025",[],null,7,0,0,0]',

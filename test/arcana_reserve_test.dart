@@ -414,7 +414,7 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain(['A2 D2 D3 A3 A2', 'D3 D4 D5 E5'], 'A2 D2 D5 A5 A2');
+      final strong = chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2');
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(smallCascade()), 10);
@@ -436,7 +436,7 @@ void main() {
     for (final (stroke, expected) in [
       (smallCascade(), 5.0),
       (suggestedCascade(), 15.0),
-      (chain(['A2 D2 D3 A3 A2', 'D3 D4 D5 E5'], 'A2 D2 D5 A5 A2'), 27.5),
+      (chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2'), 27.5),
     ]) {
       final roll = reserve.resolve(
         stroke,

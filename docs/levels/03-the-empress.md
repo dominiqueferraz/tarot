@@ -52,38 +52,38 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 079 | 15★★★ | 14★★★ | 14★★★ | B3 G3 G5 B5 B3 → C2 C3 C4 B4 | 28★† | 12 Salt, 4 Fours | 15★★★ | 24 / 15 |
 | 080 | 16★★★ | 24★† | 16★★★ | C4 D4 D3 C3 C2 B2 → E3 | 24★† | 9 Salt, 3 Sulfur, 6 Twos | 16★★★ | 24 / 16 |
 | 081 | 8★★★ | 9★★★ | 8★★★ | C5 B5 B4 B3 → E4 | 35★† | 3 Salt, 6 Sulfur, 3 Fours | 15★★★ | 9 / 35 |
-| 082 | 12★★★ | 18★★★ | 18★★★ | B3 E3 E5 B5 B3 → D4 | 32★† | 9 Salt, 5 Sulfur, 6 Threes, 4 Copper | 12★★★ | 18 / 18 |
+| 082 | 20★★★ | 32★† | 18★★★ | B3 E3 E5 B5 B3 → D4 | 32★† | 9 Salt, 5 Sulfur, 6 Threes, 4 Copper | 18★★★ | 18 / 18 |
 | 083 | 8★★★ | 9★★ | 8★★★ | C6 D6 E6 F6 G6 → C4 | 13★† | 8 Salt, 5 Sulfur, 4 Fours | 9★★ | 9 / 10 |
-| 084 | 17★★★ | 29★ | 29★ | C6 C5 C4 → B2 C2 C3 | 32★† | 12 Salt, 10 Sulfur, 5 Fours | 29★ | 28 / 29 |
-| 085 | 21★★★ | 26★ | 28★ | D2 D3 C3 B3 → D3 C3 C2 | 32★† | 12 Salt, 11 Sulfur, 7 Threes | 23★★ | 21 / 26 |
-| 086 | 8★★★ | 9★★★ | 9★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 8★★★ | 14 / 8 |
-| 087 | 11★★★ | 11★★★ | 11★★★ | A1 D1 D3 A3 A1 → C3 B3 A3 | 27★† | 7 Salt, 10 Sulfur, 4 Threes | 11★★★ | 11 / 11 |
+| 084 | 17★★★ | 20★★★ | 17★★★ | F4 → E1 H4 E7 B4 E1 | 32★† | 12 Salt, 10 Sulfur, 5 Fours | 20★★★ | 31 / 17 |
+| 085 | 21★★★ | 26★ | 21★★★ | C1 D1 → B3 | 32★† | 12 Salt, 11 Sulfur, 7 Threes | 23★★ | 21 / 26 |
+| 086 | 9★★★ | 11★★★ | 9★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 9★★★ | 9 / 9 |
+| 087 | 11★★★ | 11★★★ | 11★★★ | A1 D1 D3 A3 A1 → C3 B3 A3 | 27★† | 7 Salt, 9 Sulfur, 4 Threes | 11★★★ | 11 / 11 |
 | 088 | 8★★★ | 11★ | 9★★ | D6 D5 → B5 C5 C6 B6 | 12★† | 2 Twos | 12★† | 12 / 12 |
-| 089 | 20★★★ | 20★★★ | 20★★★ | B2 B3 → D2 E2 E6 D6 D2 | 30★† | 4 Sulfur, 4 Fours | 20★★★ | 20 / 20 |
+| 089 | 18★★★ | 30★ | 20★★★ | B2 B3 → D2 E2 E6 D6 D2 | 32★† | 4 Sulfur, 4 Fours | 26★ | 30 / 20 |
 | 090 | 11★★★ | 14★★★ | 14★★★ | E2 E3 E4 → E2 E3 E4 | 24★† | 6 Salt, 2 Sulfur, 4 Fives | 11★★★ | 11 / 11 |
 | 091 | 14★★★ | 15★★★ | 15★★★ | B3 C3 C2 D2 → C3 C2 D2 | 24★† | 10 Salt, 5 Sulfur, 2 Walls, 6 Threes | 15★★★ | 14 / 15 |
 | 092 | 21★★★ | 23★★ | 23★★ | C4 → B4 | — | 13 Salt, 10 Sulfur, 8 Twos | 23★★ | 25 / 23 |
-| 093 | 13★★★ | 27★† | 27★† | G4 G5 → G2 G3 | 27★† | 7 Salt, 2 Sulfur, 4 Fours, 5 Copper | 27★† | 13 / 27 |
-| 094 | 20★★★ | 30★ | 30★ | B5 B4 C4 D4 D3 D2 D1 → D4 | 32★† | 7 Salt, 10 Sulfur, 2 Sixes | 30★ | 20 / 30 |
-| 095 | 13★★★ | 11★★★ | 13★★★ | F2 E2 E3 F3 → D3 | 26★† | 4 Salt, 6 Sulfur, 5 Threes | — | 11 / 13 |
-| 096 | 19★★★ | 20★★★ | 19★★★ | E4 E3 E2 E1 F1 → F1 | 32★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 19★★★ | 20 / 32 |
-| 097 | 6★★★ | 11★ | 11★ | D4 → C1 C2 B2 A2 | 12★† | 6 Salt, 7 Sulfur, 2 Fives, 4 Copper | 11★ | 11 / 6 |
+| 093 | 13★★★ | 27★† | 13★★★ | G4 G5 → B6 | 27★† | 7 Salt, 2 Sulfur, 4 Fours, 5 Copper | 13★★★ | 27 / 13 |
+| 094 | 20★★★ | 30★ | 30★ | B5 B4 C4 D4 D3 D2 D1 → D4 | 36★† | 7 Salt, 10 Sulfur, 2 Sixes | 30★ | 20 / 30 |
+| 095 | 13★★★ | 11★★★ | 13★★★ | F2 E2 E3 F3 → D3 | 25★† | 4 Salt, 6 Sulfur, 5 Threes | — | 11 / 13 |
+| 096 | 19★★★ | 20★★★ | 19★★★ | E4 E3 E2 E1 F1 → F1 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 19★★★ | 20 / 32 |
+| 097 | 6★★★ | 11★ | 11★ | D4 → C1 C2 B2 A2 | 13★† | 6 Salt, 7 Sulfur, 2 Fives, 4 Copper | 11★ | 11 / 6 |
 | 098 | 20★★★ | 18★★★ | 18★★★ | A1 B1 B2 → G7 | 33★† | 4 Salt, 5 Sulfur, 5 Fours | 18★★★ | 18 / 20 |
-| 099 | 9★★★ | 22★★ | 9★★★ | D3 → C5 B5 | 29★† | 1 Salt, 2 Sixes | 9★★★ | 22 / 9 |
-| 100 | 17★★★ | 21★★ | 19★★★ | D4 → E4 | 29★† | 10 Salt, 3 Sulfur, 5 Fours, 3 Copper | 19★★★ | 21 / 17 |
+| 099 | 9★★★ | 22★★★ | 9★★★ | D3 → C5 B5 | 33★† | 1 Salt, 2 Sixes | 9★★★ | 22 / 9 |
+| 100 | 17★★★ | 21★★ | 19★★★ | D4 → E4 | 31★† | 10 Salt, 3 Sulfur, 5 Fours, 3 Copper | 19★★★ | 21 / 17 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 084 | Popess | 17★★★ | 28★ | C4 on move 2 |
-| 091 | Empress | 16★★★ or 21★ | 16★★★ | G2 on move 15 or B4 on move 6 |
+| 084 | Popess | 17★★★ | 31★ | C4 on move 2 |
+| 091 | Empress | 15★★★ or 11★★★ | 24★† | D4 on move 1 or D5 on move 2 |
 | 092 | Empress | 25★★ | 25★★ | C4 on move 1 |
 | 093 | Empress | 13★★★ | 27★† | D5 on move 2 |
-| 094 | Empress | 27★ | 30★ | D7 on move 4 |
+| 094 | Empress | 22★★★ | 30★ | D7 on move 4 |
 | 098 | Popess | 18★★★ | 18★★★ | D6 on move 7 |
-| 099 | Empress | 13★★★ | 28★ | C4 on move 2 |
-| 100 | Empress | 14★★★ | 29★† | D5 on move 3 |
+| 099 | Empress | 13★★★ | 29★ | C4 on move 2 |
+| 100 | Empress | 14★★★ | 29★ | D5 on move 3 |
 
 ## Earlier paid moves and replay evidence
 

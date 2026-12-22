@@ -391,7 +391,7 @@
   "elementFireYourTwo": "Cierra el cuadrado de Copas para activar todas las cartas de Copas.",
   "elementSmallDiamondHint": "Cierra el rombo para eliminar todas las Copas. La Purificación golpea una vez cada grano de sal.",
   "elementSquare": "Cierra el cuadrado de Copas para retirar todas las Copas del tablero.",
-  "elementRectangleRule": "Une cuatro esquinas del mismo palo por filas y columnas y vuelve al inicio. Retira todos los símbolos de ese palo y activa todas sus cartas numeradas en el tablero. Las cartas en blanco del interior se convierten en doses de ese palo.",
+  "elementRectangleRule": "Une cuatro esquinas del mismo palo por filas y columnas y vuelve al inicio. Retira todos los símbolos de ese palo y activa todas sus cartas numeradas en el tablero. Las cartas en blanco del interior se convierten en doses de ese palo. Después de eliminar un palo, usa trazos cortos para preparar el siguiente cuadrado.",
   "elementWaterRule": "Las casillas rayadas son obstáculos fijos. Rodéalas.",
   "elementLargeRectangle": "Cierra el rectángulo para retirar todas las Espadas, incluso las de fuera.",
   "elementStrokeDirection": "Si empiezas en horizontal o vertical, sigue por filas y columnas. Si empiezas en diagonal, sigue en diagonal.",

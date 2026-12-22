@@ -144,6 +144,7 @@ class ElementDeal {
     this.legacyPowerMoves = 0,
     this.legacyShapeMoves = 0,
     this.legacySaltMoves = 0,
+    this.legacySquareMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements!,
@@ -160,6 +161,7 @@ class ElementDeal {
   final int legacyPowerMoves;
   final int legacyShapeMoves;
   final int legacySaltMoves;
+  final int legacySquareMoves;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -1610,6 +1612,25 @@ class ElementDeal {
     }
   }
 
+  void _reduceFollowUpSquares(List<ElementTile> before) {
+    if ((_seed >>> 8) % 20 == 0) return;
+    for (final shape in outlines) {
+      if (shape.diamond || !_matching(shape)) continue;
+      for (final cell in shape.path.take(4)) {
+        final pip = board[cell];
+        if (!pip.pip || pip == before[cell] || rooted.contains(cell)) continue;
+        for (var step = 1; step <= 3; step++) {
+          board[cell] = ElementTile.values[(pip.index + step) % 4];
+          if (!outlines.any((o) => o.path.contains(cell) && _matching(o))) {
+            break;
+          }
+          board[cell] = pip;
+        }
+        if (board[cell] != pip) break;
+      }
+    }
+  }
+
   void _supportShortTraces(Set<int> incoming) {
     if (!incoming.any((i) => board[i].pip)) return;
     var pairs = 0;
@@ -1691,6 +1712,13 @@ class ElementDeal {
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
     _aged = showSpread ? <ElementTile>{} : null;
+    final beforeSquare =
+        freePlay &&
+            moves >= legacySquareMoves &&
+            !level.diamondPractice &&
+            stroke.kind == ElementMove.rectangle
+        ? List.of(board)
+        : null;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     _scorelessMoves = freePlay && _remainingGoals == before
         ? _scorelessMoves + 1
@@ -1754,6 +1782,10 @@ class ElementDeal {
         _supportShortTraces(incoming);
       }
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
+      if (!finished && beforeSquare != null) {
+        _reduceFollowUpSquares(beforeSquare);
+        _supportShortTraces(incoming);
+      }
       _repeatedSalt = _saltThisMove.intersection(_previousSalt);
       _previousSalt = _saltThisMove;
       _saltThisMove = <int>{};

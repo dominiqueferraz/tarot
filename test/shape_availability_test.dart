@@ -9,12 +9,50 @@ import 'blind_player.dart';
 import 'campaign_targets.dart';
 
 void main() {
-  test('ordinary refills leave room to build shapes in Normal play', () {
-    final catalog = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
+  final catalog = PuzzleCatalog.parse(
+    File(PuzzleCatalog.assetPath).readAsStringSync(),
+  );
+  ElementDeal afterGuide() {
+    final deal = ElementDeal(catalog.puzzles.first);
+    while (deal.lesson != null) {
+      expect(deal.play(deal.lesson!), isTrue);
+    }
+    return deal;
+  }
+
+  test('a prepared square survives a clear that leaves its corners intact', () {
+    final deal = afterGuide();
+    final prepared = 'B4 C4 C5 B5 B4'
+        .split(' ')
+        .map(deal.size.parseCell)
+        .toList();
+    final corners = prepared.map((i) => deal.board[i]).toList();
+    expect(deal.inspect(prepared)?.kind, ElementMove.rectangle);
+    expect(
+      deal.play('A2 E2 E5 A5 A2'.split(' ').map(deal.size.parseCell).toList()),
+      isTrue,
     );
+    expect(prepared.map((i) => deal.board[i]), corners);
+    expect(deal.inspect(prepared)?.kind, ElementMove.rectangle);
+  });
+
+  test('a short trace can set up the next square after a free clear', () {
+    final deal = afterGuide();
+    List<int> path(String text) =>
+        text.split(' ').map(deal.size.parseCell).toList();
+    expect(deal.play(path('D3 E3 E6 D6 D3')), isTrue);
+    expect(
+      deal.options().where((move) => move.kind == ElementMove.rectangle),
+      isEmpty,
+    );
+    expect(deal.play(path('C2 B2 B3')), isTrue);
+    expect(deal.inspect(path('A1 B1 B4 A4 A1'))?.kind, ElementMove.rectangle);
+  });
+
+  test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
     var afterShape = 0, consecutive = 0;
+    var afterSquare = 0, newSquares = 0, retained = 0;
     for (final seed in calibrationSeeds) {
       final player = BlindPlayer(Persona.experienced, seed);
       for (final puzzle in catalog.puzzles) {
@@ -25,16 +63,36 @@ void main() {
         }
         final deal = ElementDeal(puzzle);
         var previousShape = false;
+        var previousSquare = false;
+        var before = List.of(deal.board);
         playBlind(
           puzzle,
           player,
           recordChoices: false,
           onTurn: (view, stroke, remaining, considered) {
-            final shapes = deal
+            final options = deal
                 .options(followOptionalGuide: false)
                 .takeWhile((move) => move.isShape)
-                .map((move) => move.kind)
-                .toSet();
+                .toList();
+            final shapes = options.map((move) => move.kind).toSet();
+            if (previousSquare) {
+              afterSquare++;
+              final corners = options
+                  .where((move) => move.kind == ElementMove.rectangle)
+                  .map((move) => deal.size.rectangleCorners(move.path)!);
+              if (corners.any(
+                (cells) => cells.any((i) => before[i] != deal.board[i]),
+              )) {
+                newSquares++;
+              }
+              if (corners.any(
+                (cells) => cells.every((i) => before[i] == deal.board[i]),
+              )) {
+                retained++;
+              }
+            }
+            previousSquare = stroke.kind == ElementMove.rectangle;
+            if (previousSquare) before = List.of(deal.board);
             turns++;
             if (shapes.contains(ElementMove.rectangle)) rectangles++;
             if (puzzle.allowsDiamonds) eligible++;
@@ -51,6 +109,9 @@ void main() {
     }
     expect(rectangles / turns, lessThan(.70));
     expect(diamonds / eligible, lessThan(.20));
-    expect(consecutive / afterShape, lessThan(.92));
+    expect(consecutive / afterShape, lessThan(.60));
+    expect(afterSquare, greaterThan(200));
+    expect(newSquares / afterSquare, inInclusiveRange(.02, .08));
+    expect(retained, greaterThan(0));
   });
 }

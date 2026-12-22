@@ -35,44 +35,44 @@ Each board asks for Salt, Sulfur, Tin and the rank shown below. Copper appears i
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 121 | 11★★★ | 32★† | 11★★★ | F6 F5 G5 → B3 F3 F4 B4 B3 | 32★† | 4 Salt, 6 Sulfur, 2 Twos, 3 Tin, 2 Copper | 11★★★ | 32 / 11 |
-| 122 | 19★★★ | 20★★★ | 20★★★ | D2 → E3 | 30★† | 4 Salt, 7 Sulfur, 4 Twos, 3 Tin, 3 Copper | 20★★★ | 19 / 20 |
-| 123 | 12★★★ | 20★★★ | 20★★★ | F2 E2 E3 E4 E5 F5 → F5 | 36★† | 1 Salt, 7 Sulfur, 3 Fives, 3 Tin, 3 Copper | 20★★★ | 36 / 20 |
+| 121 | 10★★★ | 32★ | 32★ | E1 E2 E3 → G6 | 34★† | 4 Salt, 6 Sulfur, 2 Twos, 3 Tin, 2 Copper | 32★ | 10 / 32 |
+| 122 | 17★★★ | 30★ | 30★ | F2 F1 E1 → A2 A3 | 32★† | 4 Salt, 7 Sulfur, 4 Twos, 3 Tin, 3 Copper | 30★ | 19 / 30 |
+| 123 | 17★★★ | 23★★★ | 14★★★ | D1 G4 D7 A4 D1 → B4 | 36★† | 1 Salt, 7 Sulfur, 3 Fives, 3 Tin, 3 Copper | 23★★★ | 23 / 14 |
 | 124 | 11★★★ | 16★★ | 11★★★ | E5 E4 E3 E2 D2 → D2 | 21★† | 6 Salt, 7 Sulfur, 4 Fours, 5 Tin | 11★★★ | 16 / 11 |
-| 125 | 16★★★ | 16★★★ | 16★★★ | F6 F5 F4 → D4 D5 D6 | 28★† | 4 Twos, 4 Tin | 16★★★ | 21 / 22 |
+| 125 | 16★★★ | 28★† | 16★★★ | D2 → D6 D5 D4 C4 B4 | 28★† | 4 Twos, 4 Tin | 16★★★ | 21 / 22 |
 | 126 | 16★★★ | 15★★★ | 15★★★ | F4 → E6 | 33★† | 8 Salt, 5 Sulfur, 3 Fours, 1 Tin, 2 Copper | 15★★★ | 16 / 15 |
-| 127 | 18★★★ | 14★★★ | 18★★★ | B5 → B1 C1 D1 | 31★† | 2 Salt, 4 Sulfur, 5 Fours, 8 Tin | 18★★★ | 18 / 18 |
-| 128 | 13★★★ | 16★★★ | 13★★★ | B1 B2 C2 C3 → C3 | 36★† | 3 Salt, 3 Sulfur, 3 Threes, 2 Tin, 4 Copper | 13★★★ | 16 / 36 |
+| 127 | 18★★★ | 31★† | 14★★★ | C1 B1 B2 C2 D2 E2 E3 E4 → E8 E7 | 31★† | 2 Salt, 4 Sulfur, 5 Fours, 8 Tin | 14★★★ | 31 / 14 |
+| 128 | 13★★★ | 15★★★ | 13★★★ | B1 B2 C2 C3 → C3 | 36★† | 3 Salt, 5 Sulfur, 3 Threes, 2 Tin, 5 Copper | 13★★★ | 36 / 36 |
 | 129 | 8★★★ | 10★★★ | 8★★★ | C1 D1 D2 E2 F2 → F2 | 15★† | 6 Salt, 5 Sulfur, 5 Fours, 3 Tin, 3 Copper | 8★★★ | 8 / 8 |
 | 130 | 16★★★ | 16★★★ | 16★★★ | C5 B5 A5 → C1 B1 B2 | 31★† | 1 Salt, 5 Threes, 5 Tin | 16★★★ | 16 / 16 |
-| 131 | 15★★★ | 26★ | 19★★★ | C2 C1 → E4 | 31★† | 3 Salt, 5 Twos, 3 Tin | 19★★★ | 26 / 19 |
-| 132 | 15★★★ | 21★★★ | 20★★★ | C3 → E4 | 35★† | 4 Salt, 2 Fives | 20★★★ | 15 / 20 |
-| 133 | 13★★★ | 20★★★ | 13★★★ | B4 → F4 | 30★† | 2 Salt, 2 Fives | 13★★★ | 20 / 13 |
-| 134 | 22★★★ | 21★★★ | 21★★★ | H2 G2 → B3 C3 | 35★† | 6 Salt, 5 Sulfur, 5 Fours | 21★★★ | 35 / 21 |
-| 135 | 21★★★ | 32★ | 32★ | A1 G1 G3 A3 A1 → D5 | 33★† | 7 Salt, 10 Sulfur, 5 Fours, 2 Tin, 2 Copper | 32★ | 21 / 32 |
-| 136 | 14★★★ | 14★★★ | 14★★★ | E5 → A6 A7 | 25★† | 5 Salt, 2 Sulfur, 3 Sixes, 3 Tin | 14★★★ | 25 / 14 |
-| 137 | 9★★★ | 16★★★ | 9★★★ | A7 A6 → B5 | 28★† | 4 Fours, 3 Tin | 9★★★ | 16 / 9 |
-| 138 | 11★★★ | 15★★ | 15★★ | H5 H6 → C7 | 20★† | 5 Salt, 6 Sulfur, 2 Fours, 1 Copper | 11★★★ | 16 / 11 |
-| 139 | 14★★★ | 20★★★ | 14★★★ | E4 → C4 E4 E5 C5 C4 | 35★† | 5 Sulfur, 5 Threes, 2 Tin | 14★★★ | 20 / 14 |
-| 140 | 13★★★ | 32★† | 13★★★ | A4 G4 G7 A7 A4 → A4 C4 C5 A5 A4 | 32★† | 5 Salt, 8 Sulfur, 3 Fours, 4 Tin, 5 Copper | 13★★★ | 13 / 23 |
+| 131 | 15★★★ | 26★★ | 19★★★ | C2 C1 → E4 | 33★† | 3 Salt, 5 Twos, 3 Tin | 19★★★ | 26 / 19 |
+| 132 | 11★★★ | 11★★★ | 11★★★ | F3 → E4 F4 F3 | 35★† | 2 Salt, 2 Fives | 11★★★ | 28 / 11 |
+| 133 | 13★★★ | 20★★★ | 13★★★ | B4 → F4 | 33★† | 2 Salt, 2 Fives | 13★★★ | 20 / 13 |
+| 134 | 20★★★ | 30★ | 20★★★ | B2 → G2 H2 | 35★† | 5 Salt, 5 Sulfur, 5 Fours | 30★ | 30 / 20 |
+| 135 | 21★★★ | 22★★★ | 21★★★ | A1 D1 D3 A3 A1 → D7 D6 | 33★† | 7 Salt, 10 Sulfur, 5 Fours, 2 Tin, 2 Copper | 21★★★ | 22 / 21 |
+| 136 | 14★★★ | 14★★★ | 14★★★ | E5 → A6 A7 | 28★† | 5 Salt, 2 Sulfur, 3 Sixes, 3 Tin | 14★★★ | 10 / 14 |
+| 137 | 9★★★ | 28★† | 9★★★ | A7 A6 → B5 | 28★† | 2 Sulfur, 4 Fours, 3 Tin | 9★★★ | 28 / 9 |
+| 138 | 11★★★ | 20★† | 11★★★ | C5 → A6 B6 | 20★† | 5 Salt, 6 Sulfur, 2 Fours, 1 Copper | 11★★★ | 20 / 11 |
+| 139 | 19★★★ | 22★★★ | 19★★★ | A2 C2 C7 A7 A2 → C8 | 35★† | 3 Sulfur, 5 Threes | 19★★★ | 22 / 19 |
+| 140 | 13★★★ | 25★★ | 17★★★ | A4 G4 G7 A7 A4 → D6 | 32★† | 5 Salt, 8 Sulfur, 3 Fours, 4 Tin, 5 Copper | 17★★★ | 25 / 17 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 123 | Magician | 12★★★ | 36★† | F7 on move 2 |
-| 128 | Empress | 21★★★ | 13★★★ | C7 on move 4 |
-| 131 | Rite | 14★★★ | 24★★ | D2 on move 4 |
-| 132 | Rite | 21★★★ | 34★ | E4 on move 1 |
-| 133 | Rite | 15★★★ | 30★† | D2 on move 2 |
-| 134 | Rite | 25★★ | 30★ | D5 on move 4 |
+| 123 | Magician | 14★★★ | 33★ | F7 on move 2 |
+| 128 | Empress | 15★★★ | 13★★★ | C4 on move 1 |
+| 131 | Rite | 15★★★ or 19★★★ | 29★ | C4 on move 1 or E4 on move 1 |
+| 132 | Rite | 11★★★ | 32★ | E4 on move 1 |
+| 133 | Rite | 15★★★ | 30★ | D2 on move 2 |
+| 134 | Rite | 29★ | 30★ | D5 on move 4 |
 | 135 | Popess | 32★ | 22★★★ | D5 on move 2 |
 | 136 | Rite | 10★★★ | 14★★★ | C6 on move 2 |
 | 137 | Rite | 15★★★ | 26★ | D7 D6 on move 2 |
-| 138 | Rite | 14★★ | 14★★ | C2 E2 E7 C7 C2 on move 1 |
-| 138 | Emperor | 18★ | 16★★ | C7 on move 2 |
+| 138 | Rite | 11★★★ | 14★★ | C2 E2 E7 C7 C2 on move 1 |
+| 138 | Emperor | 17★ | 17★ | C7 on move 2 |
 | 139 | Rite | 19★★★ | 35★† | A2 C2 C7 A7 A2 on move 1 |
-| 140 | Rite | 12★★★ | 23★★ | A4 C4 C5 A5 A4 on move 2 |
+| 140 | Rite | 16★★★ | 32★† | D6 on move 2 |
 
 On 127 the seven-pip fill clears in 14 moves. On 131 a 16-move route uses Rite twice. On 138 using both Order and Rite clears in nine moves.
 

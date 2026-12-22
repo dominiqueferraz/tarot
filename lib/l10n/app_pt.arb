@@ -391,7 +391,7 @@
   "elementFireYourTwo": "Feche o quadrado de Copas para disparar todas as cartas de Copas.",
   "elementSmallDiamondHint": "Feche o losango para remover todas as Copas. A Purificação atinge cada grão de sal uma vez.",
   "elementSquare": "Feche o quadrado de Copas para remover todas as Copas do tabuleiro.",
-  "elementRectangleRule": "Ligue quatro cantos do mesmo naipe por linhas e colunas e volte ao início. Remova todos os símbolos desse naipe e dispare todas as cartas numeradas dele no tabuleiro. Cartas em branco no interior da figura viram cartas de valor dois desse naipe.",
+  "elementRectangleRule": "Ligue quatro cantos do mesmo naipe por linhas e colunas e volte ao início. Remova todos os símbolos desse naipe e dispare todas as cartas numeradas dele no tabuleiro. Cartas em branco no interior da figura viram cartas de valor dois desse naipe. Depois de limpar um naipe, faça traços curtos para preparar o próximo quadrado.",
   "elementWaterRule": "As casas hachuradas são obstáculos fixos. Contorne-as.",
   "elementLargeRectangle": "Feche o retângulo para remover todas as Espadas, até as de fora.",
   "elementStrokeDirection": "Se começar na horizontal ou na vertical, siga pelas linhas e colunas. Se começar na diagonal, continue nas diagonais.",

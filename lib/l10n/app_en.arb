@@ -398,7 +398,7 @@
   "elementFireYourTwo": "Close the Cups square to fire every Cups card.",
   "elementSmallDiamondHint": "Close the diamond to clear all Cups. Purification hits every Salt grain once.",
   "elementSquare": "Close the Cups square to clear every Cup on the board.",
-  "elementRectangleRule": "Join four corners of one suit along rows and columns and return to the start. Clear every pip of that suit and fire every numbered card of that suit across the board. Blanks strictly inside become Twos of that suit.",
+  "elementRectangleRule": "Join four corners of one suit along rows and columns and return to the start. Clear every pip of that suit and fire every numbered card of that suit across the board. Blanks strictly inside become Twos of that suit. After a clear, use short traces to set up the next square.",
   "elementWaterRule": "Hatched cells are fixed obstacles. Trace around them.",
   "elementLargeRectangle": "Close the rectangle to clear all Swords, even outside it.",
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",

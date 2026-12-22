@@ -43,38 +43,38 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 | 104 | 14★★★ | 13★★★ | 13★★★ | B2 C2 C3 → D6 | 22★† | 3 Salt, 1 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 17 / 14 |
 | 105 | 16★★★ | 19★★ | 19★★ | B3 B4 → D3 | 25★† | 7 Salt, 7 Sulfur, 5 Twos, 2 Iron | 17★★ | 19 / 16 |
 | 106 | 13★★★ | 15★★★ | 15★★★ | D4 → F2 | 32★† | 6 Salt, 4 Sulfur, 4 Fours, 2 Iron | 18★★★ | 18 / 13 |
-| 107 | 14★★★ | 31★† | 14★★★ | A3 B3 B5 A5 A3 → B5 | 31★† | 3 Sulfur, 2 Sixes, 3 Iron | 14★★★ | 21 / 14 |
-| 108 | 17★★★ | 15★★★ | 15★★★ | E5 F5 → B3 C3 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 17★★★ | 17 / 15 |
-| 109 | 9★★★ | 14★† | 14★† | G2 G1 F1 → F3 F2 E2 D2 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 10★★ | 13 / 10 |
+| 107 | 14★★★ | 18★★★ | 14★★★ | A3 B3 B5 A5 A3 → B5 | 35★† | 3 Sulfur, 2 Sixes, 3 Iron | 14★★★ | 23 / 14 |
+| 108 | 18★★★ | 17★★★ | 15★★★ | E5 F5 → B3 C3 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 17★★★ | 17 / 15 |
+| 109 | 9★★★ | 14★† | 14★† | G2 G1 F1 → F3 F2 E2 D2 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 10★★ | 13 / 13 |
 | 110 | 17★★★ | 20★★ | 22★ | B2 B3 C3 → C4 | 27★† | 3 Salt, 3 Sulfur, 5 Twos, 2 Iron | 17★★★ | 20 / 17 |
-| 111 | 18★★★ | 16★★★ | 16★★★ | D2 C2 B2 → A2 D2 D5 A5 A2 | 29★† | 9 Salt, 5 Sulfur, 5 Twos, 3 Iron | 16★★★ | 18 / 16 |
-| 112 | 15★★★ | 20★★ | 15★★★ | E4 → F1 E1 D1 | 25★† | 1 Salt, 3 Sulfur, 4 Twos | 15★★★ | 20 / 15 |
-| 113 | 13★★★ | 20★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 20 / 13 |
-| 114 | 21★★★ | 12★★★ | 21★★★ | E1 D1 C1 C2 C3 B3 A3 → A3 | 33★† | 5 Salt, 1 Sulfur, 2 Sixes, 3 Iron | 21★★★ | 12 / 21 |
-| 115 | 13★★★ | 26★† | 13★★★ | E2 → C2 D2 E2 E3 | 26★† | 8 Salt, 9 Sulfur, 4 Threes, 2 Iron | 21★ | 19 / 13 |
+| 111 | 18★★★ | 16★★★ | 16★★★ | D2 C2 B2 → A2 D2 D5 A5 A2 | 31★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 16★★★ | 19 / 16 |
+| 112 | 15★★★ | 20★★ | 20★★ | E4 → F4 F3 | 25★† | 1 Salt, 3 Sulfur, 4 Twos | 20★★ | 16 / 20 |
+| 113 | 9★★★ | 20★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 20 / 13 |
+| 114 | 24★★★ | 33★ | 12★★★ | B5 C5 D5 → B4 | 36★† | 5 Salt, 1 Sulfur, 2 Sixes, 3 Iron | 30★ | 30 / 12 |
+| 115 | 13★★★ | 26★ | 13★★★ | E2 → C2 D2 E2 E3 | 28★† | 8 Salt, 9 Sulfur, 4 Threes, 2 Iron | 21★★ | 26 / 13 |
 | 116 | 12★★★ | 32★† | 12★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 1 Salt, 5 Fours, 3 Iron | 16★★★ | 26 / 16 |
 | 117 | 4★★★ | 8★ | 8★ | F1 E1 → B4 | 9★† | 6 Salt, 5 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 4 / 6 |
-| 118 | 15★★★ | 20★★★ | 20★★★ | F2 → F2 G2 G1 | 34★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 20★★★ | 15 / 20 |
+| 118 | 15★★★ | 30★ | 30★ | F6 E6 → D4 | 34★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 30★ | 26 / 30 |
 | 119 | 18★★★ | 23★ | 23★ | B3 B4 → C4 | 28★† | 8 Salt, 5 Sulfur, 5 Twos, 2 Iron | 23★ | 18 / 23 |
-| 120 | 16★★★ | 29★ | 16★★★ | H3 H2 H1 G1 F1 → F2 | 33★† | 1 Sulfur, 5 Fours, 1 Iron | 16★★★ | 33 / 16 |
+| 120 | 16★★★ | 33★ | 16★★★ | H3 H2 H1 G1 F1 → F2 | 35★† | 1 Sulfur, 5 Fours, 1 Iron | 16★★★ | 33 / 16 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 108 | Popess | 16★★★ | 26★† | F6 on move 6 |
-| 111 | Emperor | 15★★★ or 15★★★ | 28★ | C5 on move 8 or D5 on move 2 |
+| 108 | Popess | 22★★ | 26★ | F6 on move 6 |
+| 111 | Emperor | 21★★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
 | 112 | Emperor | 18★★ | 21★ | B3 on move 2 |
 | 113 | Emperor | 14★★★ | 20★ | C2 on move 1 |
-| 114 | Popess | 14★★★ | 31★ | F7 on move 6 |
+| 114 | Popess | 14★★★ | 29★ | F7 on move 6 |
 | 114 | Emperor | 12★★★ | 30★ | B4 on move 2 |
-| 115 | Emperor | 19★★ | 23★ | C3 on move 1 |
+| 115 | Emperor | 24★ | 23★ | C3 on move 1 |
 | 116 | Emperor | 19★★★ | 16★★★ | E5 on move 5 |
 | 117 | Empress | 5★★★ | 4★★★ | D2 on move 1 |
 | 117 | Emperor | 4★★★ | 6★★★ | B3 on move 1 |
 | 118 | Emperor | 15★★★ | 30★ | D6 on move 1 |
 | 119 | Emperor | 23★ | 24★ | E3 on move 4 |
-| 120 | Emperor | 24★★ | 29★ | D4 on move 1 |
+| 120 | Emperor | 23★★★ | 29★ | D4 on move 1 |
 
 ## Earlier replay and calibration evidence
 

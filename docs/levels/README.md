@@ -18,6 +18,21 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Follow-up squares
+
+After a square or rectangle, the [refill check](../mechanics.md#playable-fool-prologue) aims for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.
+
+| Refills | New before | New after | Any available before | Any available after |
+|---|---:|---:|---:|---:|
+| Authored seed | 1,084 / 1,430 (75.8%) | 64 / 1,238 (5.2%) | 79.0% | 17.4% |
+| Varied by attempt | 1,129 / 1,469 (76.9%) | 72 / 1,200 (6.0%) | 80.3% | 19.5% |
+
+With varied refills, the simulated players actually chose consecutive squares or rectangles on 55 of 1,200 opportunities (4.6%), down from 332 of 1,469 (22.6%). The [regression test](../../test/shape_availability_test.dart) samples two decision seeds and checks a prepared square and a short setup trace on 001. These are simulated choices. Human play may differ.
+
+A further sample of 32 average players with varied refills recorded 509 new follow-ups in 7,756 eligible clears (6.6%). Free play on tutorial boards had 117 in 1,490, Normal had 354 in 5,735, Hard had 33 in 384 and Extra Hard had 5 in 147. This excludes compulsory moves and diamond practice.
+
+Before rebalancing, 54 levels fell outside their difficulty bands. The revised catalog changes 45 move limits and nine Salt quotas. On 018 the live Salt limit rises from two to three to keep a refill possible before completing the quota. On 061 the live Sulfur limit falls from three to two to leave room to build Fives. All 160 combined results met their bands with 62,986 clears in 81,920 simulated first attempts (76.89%). The campaign tests replayed 1,412 saved routes. Earlier saves keep their original board settings and replay past moves with the previous refill rules. New free moves use the revised check.
+
 ### Early campaign playthrough, 21 December 2026
 
 Build 2297 recorded 40 attempts through 033, before the Salt ageing revision. On first visits the player cleared 10 of 10 boards at 001–010, spending 107 of 269 moves. At 011–022 they cleared 10 of 12 and spent 245 of 398. At 023–033 they cleared 6 of 11 and spent 267 of 361. On 024 they made their last Four with one firing still needed. Both losses on 032 cleared all three walls and fell two Twos short. The reserve awarded two Fools on 022, on moves 11 and 16. One player on an earlier build cannot establish current population difficulty.
