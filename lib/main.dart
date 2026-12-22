@@ -769,6 +769,18 @@ class _SettingsDialog extends StatelessWidget {
     final language = Localizations.localeOf(context).languageCode;
     final motion = GameMotion.of(context);
     const rowPadding = EdgeInsets.symmetric(horizontal: 10);
+    final singleLineRows =
+        2 + (playLockedLevels == null ? 0 : 1) + (playthroughs == null ? 0 : 1);
+    const displayHeader = 124.0;
+    final gameHeight = 82.0 + singleLineRows * 57;
+    final displayHeight = displayHeader + languageNames.length * 48;
+    final bodyHeight = MediaQuery.textScalerOf(context)
+        .scale(math.max(gameHeight, displayHeight));
+    final extraPadding = math.max(0.0, displayHeight - gameHeight) / 8;
+    final gamePadding = EdgeInsets.symmetric(
+      horizontal: 10,
+      vertical: extraPadding,
+    );
     final game = ListView(
       primary: false,
       padding: EdgeInsets.zero,
@@ -776,7 +788,10 @@ class _SettingsDialog extends StatelessWidget {
         SwitchListTile(
           activeTrackColor: ChapterTheme.of(context).ink,
           activeThumbColor: ricePaper,
-          contentPadding: rowPadding,
+          contentPadding: EdgeInsets.symmetric(
+            horizontal: 10,
+            vertical: extraPadding * 2,
+          ),
           title: Text(strings.slowMode, style: controlType(18)),
           subtitle: Text(
             strings.slowModeDescription,
@@ -796,7 +811,7 @@ class _SettingsDialog extends StatelessWidget {
             builder: (context, value, child) => SwitchListTile(
               activeTrackColor: ChapterTheme.of(context).ink,
               activeThumbColor: ricePaper,
-              contentPadding: rowPadding,
+              contentPadding: gamePadding,
               title: child,
               value: value,
               onChanged: (value) => setting.value = value,
@@ -808,7 +823,7 @@ class _SettingsDialog extends StatelessWidget {
           PlaythroughExport(log: log, padding: rowPadding),
         const Divider(height: 1, color: rule),
         ListTile(
-          contentPadding: rowPadding,
+          contentPadding: gamePadding,
           title: Text(
             MaterialLocalizations.of(context)
                 .aboutListTileTitle(strings.appTitle),
@@ -819,7 +834,7 @@ class _SettingsDialog extends StatelessWidget {
         ),
         const Divider(height: 1, color: rule),
         ListTile(
-          contentPadding: rowPadding,
+          contentPadding: gamePadding,
           title: Text(strings.resetLevels, style: controlType(18, color: rust)),
           trailing: const PaintedIcon(TrailArt.reset, size: 23),
           onTap: () => _confirmReset(context),
@@ -846,7 +861,10 @@ class _SettingsDialog extends StatelessWidget {
         ),
         for (final entry in languageNames.entries)
           ListTile(
-            minTileHeight: 48,
+            minTileHeight: math.max(
+              48.0,
+              (bodyHeight - displayHeader) / languageNames.length,
+            ),
             contentPadding: rowPadding,
             title: Text(entry.value, style: bodyType),
             selected: entry.key == language,
@@ -866,17 +884,20 @@ class _SettingsDialog extends StatelessWidget {
       valueListenable: audio,
       builder: (context, levels, _) => ListView(
         primary: false,
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+        padding: const EdgeInsets.symmetric(horizontal: 10),
         children: [
           for (final music in [true, false])
-            _VolumeControl(
-              label: music ? strings.musicVolume : strings.effectsVolume,
-              volume: music ? levels.music : levels.effects,
-              onChanged: (n) => audio.setLevels((
-                music: music ? n : audio.value.music,
-                effects: music ? audio.value.effects : n,
-              )),
-              onChangeEnd: () => audio.preview(music: music),
+            ConstrainedBox(
+              constraints: BoxConstraints(minHeight: bodyHeight / 2),
+              child: _VolumeControl(
+                label: music ? strings.musicVolume : strings.effectsVolume,
+                volume: music ? levels.music : levels.effects,
+                onChanged: (n) => audio.setLevels((
+                  music: music ? n : audio.value.music,
+                  effects: music ? audio.value.effects : n,
+                )),
+                onChangeEnd: () => audio.preview(music: music),
+              ),
             ),
         ],
       ),
@@ -894,7 +915,7 @@ class _SettingsDialog extends StatelessWidget {
         ),
         pinHeader: true,
         scrollContent: false,
-        bodyHeight: MediaQuery.textScalerOf(context).scale(340),
+        bodyHeight: bodyHeight,
         headerExtra: DecoratedBox(
           decoration: BoxDecoration(
             color: ChapterTheme.of(context).mist,
@@ -945,6 +966,7 @@ class _VolumeControl extends StatelessWidget {
   Widget build(BuildContext context) {
     final percentage = '$volume%';
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Padding(

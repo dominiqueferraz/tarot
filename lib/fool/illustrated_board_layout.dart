@@ -224,7 +224,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     final inline = _inlineNumber;
     final controlSize = inline ? 48.0 : BoardStyle.controlSize;
     final titleInset = inline ? 97.0 : 57.0;
-    final laterLevel = widget.phase > 100;
+    final multiDigit = widget.phase >= 10;
     const inlineDiameter = 38.0;
     const inlineOverlap = 15.0;
     final number = Semantics(
@@ -237,16 +237,22 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
           chapter: chapter,
           child: Padding(
             padding: EdgeInsets.symmetric(
-              horizontal: (inline ? 2 : 4) + (laterLevel ? 2 : 0),
+              horizontal: (inline ? 2 : 4) + (multiDigit ? 2 : 0),
             ),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                strings.puzzleIndex(widget.phase),
-                maxLines: 1,
-                softWrap: false,
-                style: displayType(laterLevel ? 30 : 33)
-                    .copyWith(height: 1.1, color: const Color(0xFFFFFFFF)),
+            child: FractionallySizedBox(
+              widthFactor: multiDigit && widget.phase < 100 ? 2 / 3 : 1,
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(
+                  strings.puzzleIndex(widget.phase),
+                  maxLines: 1,
+                  softWrap: false,
+                  style: displayType(multiDigit ? 30 : 33).copyWith(
+                    height: 1.1,
+                    color: const Color(0xFFFFFFFF),
+                    fontFeatures: const [FontFeature.tabularFigures()],
+                  ),
+                ),
               ),
             ),
           ),
@@ -302,14 +308,11 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Padding(
-                        padding: EdgeInsets.only(left: inline ? 9 : 0),
+                        padding: EdgeInsets.only(left: inline ? 7 : 0),
                         child: control(
                           strings.returnToPath,
                           widget.onBack,
-                          Padding(
-                            padding: EdgeInsets.only(left: inline ? 8 : 0),
-                            child: const Icon(Icons.route_outlined, size: 28),
-                          ),
+                          const Icon(Icons.route_outlined, size: 28),
                         ),
                       ),
                       Row(

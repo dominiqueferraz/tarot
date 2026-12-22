@@ -434,8 +434,8 @@ void main() {
     ];
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
-    final level100TextHeights = <(Size, FakeViewPadding), double>{};
-    for (final id in ['011', '099', '100', '101']) {
+    final doubleDigitHeights = <(Size, FakeViewPadding), double>{};
+    for (final id in ['009', '010', '011', '099', '100', '101']) {
       final phase = int.parse(id);
       final puzzle = campaign.puzzles.singleWhere((puzzle) => puzzle.id == id);
       final words = puzzleWords(english, puzzle.textKey);
@@ -514,12 +514,12 @@ void main() {
           );
           expect(
             medallion.left - map.right,
-            inInclusiveRange(0, 2),
+            inInclusiveRange(2, 4),
             reason: reason,
           );
           expect(
             medallion.left - mapIcon.right,
-            inInclusiveRange(6, 8),
+            inInclusiveRange(12, 14),
             reason: reason,
           );
           expect(
@@ -543,11 +543,11 @@ void main() {
         }
         expect(medallion.contains(number.topLeft), isTrue, reason: reason);
         expect(medallion.contains(number.bottomRight), isTrue, reason: reason);
-        if (phase == 100) level100TextHeights[(size, padding)] = number.height;
-        if (phase == 101) {
+        if (phase == 10) doubleDigitHeights[(size, padding)] = number.height;
+        if (phase > 10) {
           expect(
             number.height,
-            lessThan(level100TextHeights[(size, padding)]!),
+            closeTo(doubleDigitHeights[(size, padding)]!, .1),
             reason: reason,
           );
         }
@@ -1645,6 +1645,36 @@ void main() {
     expect(find.byKey(const Key("element-board")), findsOneWidget);
     expect(find.text('Pista'), findsNothing);
     expect(find.text('Reiniciar'), findsNothing);
+  });
+
+  testWidgets('Settings fits its controls and stays steady across tabs', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialLanguage: 'en',
+        catalog: catalog,
+        artwork: artwork,
+      ),
+    );
+    await tester.tap(find.byTooltip(english.settings));
+    await tester.pumpAndSettle();
+    final frame = tester.getRect(find.byType(DialogPanel));
+    final reset = tester.getRect(find.text(english.resetLevels));
+    expect(frame.bottom - reset.bottom, inInclusiveRange(20, 60));
+    for (final tab in [
+      english.settingsDisplay,
+      english.settingsSound,
+      english.settingsGame,
+    ]) {
+      await tester.tap(find.text(tab));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.byType(DialogPanel)), frame);
+    }
+    expect(find.text(english.resetLevels).hitTestable(), findsOneWidget);
   });
 
   testWidgets('resetting from a deal returns to Home', (tester) async {
