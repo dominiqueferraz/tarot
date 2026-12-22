@@ -11,9 +11,11 @@ class GuideHint extends StatelessWidget {
     required this.pitch,
     required this.explanation,
     this.actions = const [],
+    this.bubbleKey = const Key('fool-help-bubble'),
     super.key,
   });
 
+  final Key bubbleKey;
   final HintPlacement placement;
   final double pitch;
   final String explanation;
@@ -45,7 +47,7 @@ class GuideHint extends StatelessWidget {
           container: true,
           liveRegion: true,
           child: CustomPaint(
-            key: const Key('fool-help-bubble'),
+            key: bubbleKey,
             painter: _HintOutline(tail),
             child: Padding(
               padding:

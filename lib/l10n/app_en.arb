@@ -164,7 +164,7 @@
   "elementFirstSpark": "Join Salt and Sulfur. A spark shoots ahead as the powder kindles.",
   "@reserveEarned": {"placeholders": {"card": {"type": "String"}}},
   "reserveTitle": "Arcana reserve",
-  "reserveRule": "Squares, rectangles, diamonds and cascades charge the gauge for a chance to earn an Arcana. Bigger cascades charge it faster. Charge carries between deals. A full gauge guarantees a card, and an award empties it. The closing cascade charges at half rate. Tap the gauge when a check mark appears.",
+  "reserveRule": "Squares, rectangles, diamonds and cascades charge the gauge for a chance to earn an Arcana. Bigger cascades charge it faster. Charge carries between deals. A full gauge guarantees a card, and an award empties it. The closing cascade charges at half rate. Tap the gauge to see your trumps and stop the flashing.",
   "reserveSetup": "Trace these two Wands to set up a rectangle.",
   "reserveCascade": "Close the Wands rectangle. The cascade charges the gauge for a chance to earn the Fool.",
   "reserveMiss": "Your chance grew. A full gauge guarantees a card.",

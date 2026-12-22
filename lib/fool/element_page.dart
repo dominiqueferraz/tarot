@@ -532,7 +532,7 @@ class _ElementPageState extends State<ElementPage>
   Set<int> _powerHighlights = const {};
   double? _rolledChance;
   Timer? _gaugeTimer, _awardTimer;
-  final _awardTooltip = GlobalKey<TooltipState>();
+  final _awardTooltip = OverlayPortalController();
   bool _showSuggestions = false;
   bool _explainedChance = false;
   bool _flashAward = false;
@@ -574,7 +574,8 @@ class _ElementPageState extends State<ElementPage>
     setState(() {
       _wheelAnchor =
           box.globalToLocal(globalAnchor.topLeft) & globalAnchor.size;
-      _notice = null;
+      _flashAward = false;
+      _clearNotice();
       path = [];
     });
   }
@@ -744,7 +745,7 @@ class _ElementPageState extends State<ElementPage>
     late final List<WaveAudio> sounds;
     if (accepted) {
       _flashAward = false;
-      _notice = null;
+      _clearNotice();
       _powerHighlights = const {};
       _wheelLesson = null;
       if (_showSuggestions &&
@@ -1008,14 +1009,18 @@ class _ElementPageState extends State<ElementPage>
     return true;
   }
 
+  void _clearNotice() {
+    _awardTimer?.cancel();
+    if (_awardTooltip.isShowing) _awardTooltip.hide();
+    _notice = null;
+  }
+
   void _showNotice(String message) {
     _notice = message;
+    _awardTooltip.show();
     _awardTimer?.cancel();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) _awardTooltip.currentState?.ensureTooltipVisible();
-    });
     _awardTimer = Timer(const Duration(milliseconds: 2400), () {
-      if (mounted) setState(() => _notice = null);
+      if (mounted) setState(_clearNotice);
     });
   }
 
@@ -1138,14 +1143,13 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       if (retry == true) {
         _gaugeTimer?.cancel();
-        _awardTimer?.cancel();
         _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _flashAward = false;
           _wheelLesson = null;
-          _notice = null;
+          _clearNotice();
           _powerHighlights = const {};
           _rolledChance = null;
           _showSuggestions = _canSuggest;

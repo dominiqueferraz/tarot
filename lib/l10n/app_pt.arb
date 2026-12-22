@@ -162,7 +162,7 @@
   "elementSaltDiamond": "Ligue as quatro pontas de sal para purificar o tabuleiro.",
   "elementFirstSpark": "Una Sal e Enxofre. Uma faísca segue em frente e o pó começa a queimar.",
   "reserveTitle": "Reserva de Arcanos",
-  "reserveRule": "Quadrados, retângulos, losangos e cascatas carregam o medidor e dão uma chance de ganhar um Arcano. Cascatas maiores carregam mais rápido. A carga fica entre partidas. O medidor cheio garante uma carta e o prêmio esvazia o medidor. A cascata final carrega o medidor à metade da velocidade normal. Toque no medidor quando aparecer a marca de seleção.",
+  "reserveRule": "Quadrados, retângulos, losangos e cascatas carregam o medidor e dão uma chance de ganhar um Arcano. Cascatas maiores carregam mais rápido. A carga fica entre partidas. O medidor cheio garante uma carta e o prêmio esvazia o medidor. A cascata final carrega o medidor à metade da velocidade normal. Toque no medidor para ver seus trunfos e fazê-lo parar de piscar.",
   "reserveSetup": "Ligue estes dois Paus para preparar um retângulo.",
   "reserveCascade": "Feche o retângulo de Paus. A reação em cadeia carrega o medidor e pode render o Louco.",
   "reserveMiss": "Sua chance aumentou. O medidor cheio garante uma carta.",

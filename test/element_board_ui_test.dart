@@ -91,6 +91,19 @@ void main() {
       },
     );
   }
+  testWidgets('022 points the first missed roll hint at the gauge', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 740);
+    addTearDown(tester.view.reset);
+    await checkArcanaReserve(
+      tester,
+      miss: true,
+      loadedArt: art,
+      loadedCatalog: catalog,
+    );
+  });
   for (final (priorAwards, reducedMotion) in [
     (0, false),
     (1, true),
@@ -302,7 +315,11 @@ void main() {
     await openPhase(tester, '023');
     expect(find.text(s.elementMakeFour), findsOneWidget);
     expect(find.byKey(const Key('card-arrow-E5')), findsNothing);
-    expect(find.byKey(const Key('reserve-ready')), findsNothing);
+    String gaugeValue() => tester
+        .getSemantics(find.byKey(const Key('reserve-gauge')))
+        .getSemanticsData()
+        .value;
+    expect(gaugeValue(), isEmpty);
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / deal.size.columns;
     Offset center(int i) =>
@@ -326,7 +343,7 @@ void main() {
     await play(deal.lesson!);
     expect(reserve.count(ElementTile.fool), 1);
     expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
-    expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
+    expect(gaugeValue(), s.reserveReady);
     await tester.pump(const Duration(seconds: 3));
     expect(find.byKey(const Key('reserve-flash')), findsOneWidget);
     await play(
@@ -338,7 +355,7 @@ void main() {
           .path,
     );
     expect(find.byKey(const Key('reserve-flash')), findsNothing);
-    expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
+    expect(gaugeValue(), s.reserveReady);
   });
   testWidgets('002 labels the hatched cell as a fixed obstacle', (
     tester,

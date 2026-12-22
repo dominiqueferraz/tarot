@@ -1613,6 +1613,7 @@ Future<void> checkArcanaReserve(
   WidgetTester tester, {
   bool reducedMotion = false,
   int priorAwards = 0,
+  bool miss = false,
   Future<void> Function(String)? captureState,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -1629,7 +1630,7 @@ Future<void> checkArcanaReserve(
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
     saved: ['0', '0', '0', '0', '0', 'wheel=$priorAwards'],
-    random: Random(1),
+    random: Random(miss ? 0 : 1),
   );
   await tester.pumpWidget(
     TarotSquaredApp(
@@ -1684,15 +1685,32 @@ Future<void> checkArcanaReserve(
     expect(deal.play(path), isTrue);
     if (i == 0) expect(find.text(s.reserveCascade), findsOneWidget);
   }
-  expect(reserve.count(ElementTile.fool), 1);
-  final tooltip = find.text(s.reserveEarned(s.foolChapter));
+  final gauge = find.byKey(const Key('reserve-gauge'));
+  final hint = find.byKey(const Key('reserve-hint'));
+  final pulse = find.byKey(const Key('reserve-flash'));
   if (!deal.finished) {
-    expect(tooltip, findsOneWidget);
+    final message = miss ? s.reserveMiss : s.reserveEarned(s.foolChapter);
     expect(
-      tester.getRect(tooltip).bottom,
-      lessThan(tester.getRect(find.byKey(const Key('reserve-gauge'))).top),
+      find.descendant(of: hint, matching: find.text(message)),
+      findsOneWidget,
     );
+    final tip = tester.getRect(hint).bottomCenter;
+    final tray = tester.getRect(find.byKey(const Key('puzzle-board-tray')));
+    final anchor = Offset(
+      tester.getCenter(gauge).dx,
+      tray.top - BoardStyle.spacing,
+    );
+    expect((tip - anchor).distance * tester.view.devicePixelRatio, lessThan(1));
+    if (miss) {
+      expect(reserve.count(ElementTile.fool), 0);
+      expect(pulse, findsNothing);
+      await tester.pump(const Duration(seconds: 3));
+      expect(hint, findsNothing);
+      return;
+    }
+    expect(pulse, reducedMotion ? findsNothing : findsOneWidget);
   }
+  expect(reserve.count(ElementTile.fool), 1);
   if (deal.finished) {
     expect(find.text(s.reserveAward), findsOneWidget);
     expect(find.byType(ArcanaSymbol), findsWidgets);
@@ -1704,15 +1722,25 @@ Future<void> checkArcanaReserve(
     return;
   }
   final teaching = priorAwards < 2;
-  expect(find.byKey(const Key('reserve-ready')), findsOneWidget);
   final pip = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
   final held = await tester.startGesture(center(pip));
   await tester.pump(const Duration(milliseconds: 650));
   expect(find.byType(ArcanaWheel), findsNothing);
   await held.cancel();
   await tester.pumpAndSettle();
-  await tester.tap(find.byKey(const Key('reserve-gauge')));
+  await tester.tap(gauge);
   await tester.pumpAndSettle();
+  expect(pulse, findsNothing);
+  expect(hint, findsNothing);
+  if (!reducedMotion) {
+    await tester.tapAt(tester.getCenter(gauge));
+    await tester.pumpAndSettle();
+    expect(find.byType(ArcanaWheel), findsNothing);
+    expect(pulse, findsNothing);
+    expect(reserve.count(ElementTile.fool), 1);
+    await tester.tap(gauge);
+    await tester.pumpAndSettle();
+  }
   expect(
     find.text(s.reserveTapLesson),
     teaching ? findsOneWidget : findsNothing,
@@ -1721,7 +1749,7 @@ Future<void> checkArcanaReserve(
   await tester.pumpAndSettle();
   expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.fool), 0);
-  expect(find.byKey(const Key('reserve-ready')), findsNothing);
+  expect(hint, findsOneWidget);
   final dest = deal.board
       .asMap()
       .keys

@@ -416,8 +416,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     required bool showResult,
   }) {
     const inset = BoardStyle.trayInset;
-    const railGap =
-        inset - (BoardStyle.statusHeight - BoardStyle.readoutHeight) / 2;
+    const railGap = BoardStyle.railGap;
     return SizedBox(
       key: const Key('puzzle-board-tray'),
       width: boardWidth + 2 * inset,

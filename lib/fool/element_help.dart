@@ -591,7 +591,7 @@ class _ReservePlacementDemo extends StatelessWidget {
                 ),
                 Positioned.fromRect(
                   rect: gauge,
-                  child: const Center(child: _ReserveGauge(0, ready: true)),
+                  child: const Center(child: _ReserveGauge(0)),
                 ),
                 if (open) ...[
                   Positioned.fill(

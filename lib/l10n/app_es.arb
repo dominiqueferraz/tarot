@@ -162,7 +162,7 @@
   "elementSaltDiamond": "Une las cuatro puntas de sal para purificar el tablero.",
   "elementFirstSpark": "Une Sal y Azufre. Una chispa sale hacia delante y el polvo se enciende.",
   "reserveTitle": "Reserva de Arcanos",
-  "reserveRule": "Los cuadrados, los rectángulos, los rombos y las cascadas cargan el medidor para ganar un Arcano. Las cascadas más grandes lo cargan más rápido. La carga se conserva entre partidas. El medidor lleno garantiza una carta y el premio lo vacía. La cascada final carga el medidor a la mitad del ritmo habitual. Toca el medidor cuando aparezca la marca de verificación.",
+  "reserveRule": "Los cuadrados, los rectángulos, los rombos y las cascadas cargan el medidor para ganar un Arcano. Las cascadas más grandes lo cargan más rápido. La carga se conserva entre partidas. El medidor lleno garantiza una carta y el premio lo vacía. La cascada final carga el medidor a la mitad del ritmo habitual. Toca el medidor para ver tus triunfos y detener el parpadeo.",
   "reserveSetup": "Une estos dos Bastos para preparar un rectángulo.",
   "reserveCascade": "Cierra el rectángulo de Bastos. La reacción en cadena carga el medidor y puede darte el Loco.",
   "reserveMiss": "Tu probabilidad ha subido. El medidor lleno garantiza una carta.",
