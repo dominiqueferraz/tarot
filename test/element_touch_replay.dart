@@ -208,11 +208,25 @@ Future<void> checkQuickTraces(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
     findsOneWidget,
   );
-  final short = await tester.startGesture(center('B5'), pointer: 43);
+  final drift = await tester.startGesture(
+    center('B5') + Offset(0, .45 * pitch),
+  );
+  await drift.moveTo(center('B6') - Offset(0, .4 * pitch));
+  await drift.up();
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final short = await tester.startGesture(
+    center('B5') + Offset(.35 * pitch, .4 * pitch),
+    pointer: 43,
+  );
   await short.updateWithCustomEvent(
     PointerUpEvent(
       pointer: 43,
-      position: center('B6') + Offset(.30 * pitch, -.28 * pitch),
+      position: center('B6') + Offset(.35 * pitch, -.35 * pitch),
     ),
   );
   expect(deal.play(['B5', 'B6'].map(puzzle.size.parseCell).toList()), isTrue);

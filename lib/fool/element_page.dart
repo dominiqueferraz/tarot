@@ -2315,7 +2315,11 @@ class _ElementPageState extends State<ElementPage>
       final end = event.localPosition;
       final start = previousSample!;
       if (withinTapSlop) {
-        if ((end - start).distance <= math.min(kTouchSlop, pitch / 2)) return;
+        final first = deal.board[path.first];
+        final slop = first.pip || first.traceableElement ? .2 : .5;
+        if ((end - start).distance <= math.min(kTouchSlop, pitch * slop)) {
+          return;
+        }
         withinTapSlop = false;
       }
       previousSample = end;
@@ -2393,6 +2397,17 @@ class _ElementPageState extends State<ElementPage>
       onPointerUp: (e) {
         if (e.pointer != pointer) return;
         sampleTo(e);
+        if (!withinTapSlop && path.length == 1) {
+          final at = e.localPosition / pitch;
+          final x = at.dx.floor(), y = at.dy.floor();
+          final cell = size.cellAt(x, y);
+          if (cell != null &&
+              size.neighbours(path.first).contains(cell) &&
+              (at.dx - x - .5).abs() <= .4 &&
+              (at.dy - y - .5).abs() <= .4) {
+            _visit(cell, sampledAt: e.timeStamp);
+          }
+        }
         _endPointer();
         if (path.length == 1 &&
             (!withinTapSlop || deal.board[path.first] == ElementTile.lovers)) {
