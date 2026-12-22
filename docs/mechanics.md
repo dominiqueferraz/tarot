@@ -98,7 +98,7 @@ The gauge fills with ochre ink. If the first roll on 022 misses during play, a b
 
 Tap the gauge to open the wheel. All 22 symbols have fixed positions in Marseille order across two rings. Locks mark unearned trumps. Slide to preview a power. Tap or release on a stocked symbol during free play to spend one copy. Tap the gauge or outside the wheel to cancel. With no eligible cells the wheel allows inspection only.
 
-Each placement replaces one uniformly random ordinary suit pip, excluding root-bound pips. It leaves the move count, goals, ageing and refill sequence unchanged. Highlight the new trump and name its cell at the gauge. Save that cell with the action so a resumed game restores the same board without drawing again. The trump follows its usual trigger, including the automatic Rite. In free play, highlight a matching outline after the Fool shuffles if one exists, and highlight wildcards after Transmute. Authored routes and difficulty use an empty reserve.
+Each placement replaces one uniformly random ordinary suit pip, excluding root-bound pips. It leaves the move count, goals, ageing and refill sequence unchanged. Highlight the new trump and name its cell at the gauge. Save that cell with the action so a resumed game restores the same board without drawing again. The trump follows its usual trigger, including the automatic Rite. Show the wildcards created by Transmute. After the Fool shuffles in free play, leave the player to find the next move. Authored routes and difficulty use an empty reserve.
 
 ## Playable City Archive
 

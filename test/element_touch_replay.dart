@@ -912,7 +912,7 @@ Future<void> replayElementChapter(
     if (puzzle.id == '001') {
       expect(find.text(s.elementTraceIntoSquare), findsOneWidget);
     }
-    if (puzzle.id == '006') {
+    if (puzzle.id == '006' || puzzle.id == '095') {
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
     }
     if (puzzle.scene.hasLandscapePainting) {
@@ -1766,9 +1766,22 @@ Future<void> checkArcanaReserve(
     find.text(s.reserveLanded(s.foolChapter, deal.size.cellLabel(dest))),
     findsOneWidget,
   );
+  final highlights = find.descendant(
+    of: find.byKey(const Key('element-board')),
+    matching: find.byWidgetPredicate(
+      (widget) =>
+          widget is DecoratedBox &&
+          widget.decoration is BoxDecoration &&
+          (widget.decoration as BoxDecoration).color == paleGold,
+    ),
+  );
+  expect(highlights, findsOneWidget);
+  expect((tester.getCenter(highlights) - center(dest)).distance, lessThan(1));
   await captureState?.call('placement');
   await tester.tapAt(center(dest));
   await tester.pumpAndSettle();
+  expect(highlights, findsNothing);
+  expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
   expect(
     find.bySemanticsLabel(
       s.labelWithDetail(deal.size.cellLabel(dest), s.foolChapter),

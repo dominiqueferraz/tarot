@@ -780,24 +780,11 @@ class _ElementPageState extends State<ElementPage>
     final played = deal.play(route, showSpread: animate);
     if (played) {
       final rolled = _rollReserve(action!);
-      if (!guided && !deal.finished) {
-        if (action.kind == ElementMove.renew) {
-          final shapes = deal
-              .options(traceDepth: 2)
-              .takeWhile((move) => move.isShape);
-          final best = shapes.fold<ElementStroke?>(
-            null,
-            (best, move) => best == null || deal.gains(move) > deal.gains(best)
-                ? move
-                : best,
-          );
-          _powerHighlights = best?.path.toSet() ?? const {};
-        } else if (action.kind == ElementMove.transmute) {
-          _powerHighlights = {
-            for (final (i, tile) in deal.board.indexed)
-              if (tile == ElementTile.wild) i,
-          };
-        }
+      if (!guided && !deal.finished && action.kind == ElementMove.transmute) {
+        _powerHighlights = {
+          for (final (i, tile) in deal.board.indexed)
+            if (tile == ElementTile.wild) i,
+        };
       }
       if (!rolled &&
           animate &&
@@ -1837,8 +1824,9 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
+    final tutorial = deal.tutorialStep;
     final guided = !resolving && path.isEmpty
-        ? (deal.lesson == null ? _suggestion : deal.inspect(deal.lesson!))
+        ? (tutorial == null ? _suggestion : deal.inspect(tutorial))
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
     final displayed = guided ?? preview;

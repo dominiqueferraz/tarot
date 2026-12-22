@@ -131,6 +131,15 @@ void main() {
     expect(capacity(player), 7);
   });
 
+  test('Basket Court offers no move while the Press tutorial remains', () {
+    final basket = visible(ElementDeal(puzzles[94]));
+    expect(basket.hint, isNull);
+    expect(basket.optional, isFalse);
+    final press = visible(ElementDeal(puzzles[95]));
+    expect(press.hint, isNotNull);
+    expect(press.optional, isTrue);
+  });
+
   test('the stamp example is visible once and the reserve is absent', () {
     final deal = ElementDeal(puzzles[40]);
     final view = visible(deal);

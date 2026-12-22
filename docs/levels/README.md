@@ -296,7 +296,7 @@ The [blind campaign comparison](../product-requirements.md#experimental-calibrat
 
 - **026.** The new rectangle accounted for 44 of 381 average wins. Effective types rose from 4.49 to 5.30. Casual wins fell from 62 to 51. Check whether the extra opening distracts new players.
 - **060.** Average attempts using diamonds rose from 76 to 145. Sparks still opened 396 of 411 wins. This is a change in mid-deal play more than in opening strategy.
-- **095.** Casual wins rose from 148 to 168. The Sulfur suggestion remains popular on this rest level.
+- **095.** Casual wins rose from 148 to 168. These runs included the former Sulfur suggestion on this rest level.
 - **140.** The improvement in campaign wins did not repeat in isolation. Average wins went from 201 to 198. Experts opened 499 of 512 wins with the same rectangle on both versions. The encounter still needs human review.
 - **145.** Average players used Transmute on 328 attempts and won 485 deals, up from 467 wins. Only 15 wins opened with the Magician. Players usually saved the power for later.
 

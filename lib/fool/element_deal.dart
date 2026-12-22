@@ -249,6 +249,8 @@ class ElementDeal {
   List<int>? get lesson =>
       moves < level.guide.length ? level.guide[moves] : null;
 
+  List<int>? get tutorialStep => puzzle.id == '095' ? null : lesson;
+
   static final _layoutOutlines = Expando<List<ElementOutline>>();
   late final outlines = _layoutOutlines[puzzle] ??= _outlines().toList();
   Iterable<ElementOutline> _outlines() sync* {

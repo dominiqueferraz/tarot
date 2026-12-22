@@ -121,14 +121,14 @@ View visible(ElementDeal d, [Map<Tile, int>? counters]) {
           d.board[d.level.suggestions.first.last].stamped
       ? d.level.suggestions.first
       : null;
-  final hint = d.lesson ?? suggestion;
+  final hint = d.tutorialStep ?? suggestion;
   return (
     size: VisibleSize(d.size.columns, d.size.rows),
     board: List<Tile>.unmodifiable(d.board.map((t) => t.visibleTile)),
     goals: counters ?? remaining(d),
     moves: d.remaining,
     hint: hint == null ? null : List.unmodifiable(hint),
-    optional: d.lesson != null ? d.level.optionalGuide : suggestion != null,
+    optional: d.tutorialStep != null ? d.level.optionalGuide : suggestion != null,
     rank: d.level.maxRank,
     diamonds: d.puzzle.allowsDiamonds,
     sparks: d.level.sulfurLines,

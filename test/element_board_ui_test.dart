@@ -228,6 +228,17 @@ void main() {
     'forming a Four during Sulfur burnout uses a normal refill',
     (tester) => checkFourRefill(tester, loadedArt: art, loadedCatalog: catalog),
   );
+  test('move suggestions appear only when teaching a new rule', () {
+    final taught = <HelpMechanic>{};
+    for (final puzzle in catalog.puzzles) {
+      final topics = HelpMechanic.completedElements(puzzle);
+      final deal = ElementDeal(puzzle);
+      if (deal.tutorialStep != null || deal.level.suggestions.isNotEmpty) {
+        expect(topics.difference(taught), isNotEmpty, reason: puzzle.id);
+      }
+      taught.addAll(topics);
+    }
+  });
   test('saved help cannot expose a future teaching level', () {
     const orderedDebuts = {
       1: [HelpMechanic.elementShapes],

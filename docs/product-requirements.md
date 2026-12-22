@@ -172,7 +172,7 @@ Each Popess cue uses bass clarinet, viola and piano. Each Empress cue uses flute
 - **One sentence per hint.** Explain shared rules in suit-neutral terms, and name the scoring suit when it decides the effect.
 - **Reduced motion** uses still paths and markers.
 - **Feedback** distinguishes an illegal gesture, a legal setup stroke, a missed opportunity and a loss at the limit.
-- **After a guide ends, the player plays alone.** Check what they do next.
+- **Suggest moves only during tutorials.** In free play, show the effects of player actions and leave the next move to the player.
 
 ## Mechanic introduction cadence
 
