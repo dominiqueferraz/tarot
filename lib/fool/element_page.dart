@@ -298,7 +298,7 @@ void showElementHelp(
       (HelpMechanic.elementLovers, s.loversAttraction, s.loversAttractionRule),
   ];
   final examples = _HelpMove.examples(catalog);
-  showDialog<void>(
+  showDeckDialog<void>(
     context: context,
     builder: (context) => MechanicPages([
       for (final (topic, title, caption) in rules) ...[
@@ -1261,7 +1261,7 @@ class _ElementPageState extends State<ElementPage>
       if (deal.won && widget.reward != null) await widget.reward!(context);
       if (!mounted) return;
       final chapter = ChapterTheme.of(context);
-      final retry = await showDeckDialog(
+      final retry = await showDeckDialog<bool>(
         context: context,
         chapter: chapter,
         barrierDismissible: false,

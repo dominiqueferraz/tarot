@@ -136,7 +136,7 @@ class _CampaignPageState extends State<CampaignPage> {
     final chapter =
         ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
         ChapterPainting.fool;
-    final play = await showDeckDialog(
+    final play = await showDeckDialog<bool>(
       context: context,
       chapter: chapter,
       builder: (context) => PhasePreview(

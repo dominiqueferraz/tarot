@@ -15,7 +15,9 @@ import 'package:material_ui/material_ui.dart'
         Icons,
         MaterialApp,
         MaterialLocalizations,
-        SwitchListTile;
+        Slider,
+        SwitchListTile,
+        TabBarView;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
@@ -352,6 +354,7 @@ void main() {
         matching: find.text(text),
       );
       expect(heading(strings.appTitle), findsOneWidget);
+      expect(find.byType(DialogDeck), findsNWidgets(2));
       expect(
         find.text(strings.aboutVersion('$appBuildName ($appBuildNumber)')),
         findsOneWidget,
@@ -371,6 +374,7 @@ void main() {
       await tester.tap(package);
       await tester.pumpAndSettle();
       expect(heading('tarot_license_test'), findsOneWidget);
+      expect(find.byType(DialogDeck), findsNWidgets(4));
       expect(heading(material.licensesPackageDetailText(2)), findsOneWidget);
       expect(find.text('First license notice.'), findsOneWidget);
       expect(find.text('Second license notice.'), findsOneWidget);
@@ -938,6 +942,19 @@ void main() {
           await tester.tap(button);
           await tester.pumpAndSettle();
           final face = tester.widget<TarotCardFace>(find.byType(TarotCardFace));
+          expect(
+            tester.getSize(find.byType(TarotCardFace)).width,
+            greaterThan(172),
+          );
+          final cards = find.descendant(
+            of: find.byType(DialogDeck),
+            matching: find.byType(RotationTransition),
+          );
+          expect(cards, findsNWidgets(2));
+          for (final back in [cards.first, cards.last]) {
+            expect(tester.getTopLeft(back).dx, greaterThanOrEqualTo(0));
+            expect(tester.getTopRight(back).dx, lessThanOrEqualTo(360));
+          }
           expect(face.title, card.title(strings));
           expect(face.numeral, card.numeral);
           expect(
@@ -1351,7 +1368,9 @@ void main() {
     expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
     expect(find.text(english.foolFragments(0, 10)), findsOneWidget);
     final panel = tester.getRect(find.byType(DialogPanel));
-    expect(panel.width, 218);
+    expect(panel.width, greaterThan(218));
+    expect(panel.height, lessThanOrEqualTo(740 * .7));
+    expect(find.byType(DialogDeck), findsOneWidget);
     final count = tester.getCenter(find.text(english.foolFragments(0, 10)));
     final journeyTitle = find.descendant(
       of: find.byType(DialogPanel),
@@ -1362,7 +1381,7 @@ void main() {
     );
     expect(tester.getBottomLeft(journeyTitle).dy, lessThan(target.top));
     expect(count.dy, greaterThan(target.bottom));
-    expect(target.width, 172);
+    expect(target.width, closeTo(panel.width - 46, .01));
     final journeyPlaque = find.ancestor(
       of: journeyTitle,
       matching: find.byType(StoryPlaque),
@@ -1872,6 +1891,8 @@ void main() {
     await tester.tap(find.byTooltip(english.settings));
     await tester.pumpAndSettle();
     final frame = tester.getRect(find.byType(DialogPanel));
+    expect(find.byType(DialogDeck), findsOneWidget);
+    expect(frame.width, closeTo(390 * .78, .01));
     final reset = tester.getRect(find.text(english.resetLevels));
     expect(frame.bottom - reset.bottom, inInclusiveRange(20, 60));
     for (final tab in [
@@ -1882,6 +1903,26 @@ void main() {
       await tester.tap(find.text(tab));
       await tester.pumpAndSettle();
       expect(tester.getRect(find.byType(DialogPanel)), frame);
+      if (tab == english.settingsSound) {
+        final body = tester.getRect(find.byType(TabBarView));
+        final music = tester.getRect(find.byType(Slider).first);
+        final effects = tester.getRect(find.byType(Slider).last);
+        final haptics = tester.getRect(
+          find.widgetWithText(SwitchListTile, english.haptics),
+        );
+        expect(music.height, greaterThanOrEqualTo(48));
+        expect(effects.height, music.height);
+        final musicCenter =
+            (tester.getTopLeft(find.text(english.musicVolume)).dy +
+                music.bottom) /
+            2;
+        final effectsCenter =
+            (tester.getTopLeft(find.text(english.effectsVolume)).dy +
+                effects.bottom) /
+            2;
+        expect(effectsCenter - musicCenter, closeTo(haptics.height + 1, 1));
+        expect(haptics.bottom, closeTo(body.bottom, 1));
+      }
     }
     expect(find.text(english.resetLevels).hitTestable(), findsOneWidget);
   });
@@ -2018,6 +2059,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip(portuguese.howToPlay));
       await tester.pumpAndSettle();
+      expect(find.byType(DialogDeck), findsOneWidget);
       expect(find.text(portuguese.helpTraceTab), findsOneWidget);
       expect(find.text(portuguese.helpShapesTab), findsNothing);
       expect(find.text(portuguese.linkPower), findsNothing);

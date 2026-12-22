@@ -390,8 +390,9 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 
   Future<void> _showSettings(BuildContext context) async {
-    final chosen = await showDialog<Locale>(
+    final chosen = await showDeckDialog<Locale>(
       context: context,
+      chapter: ChapterPainting.fool,
       builder: (context) => ChapterTheme(
         chapter: ChapterPainting.fool,
         child: _SettingsDialog(
@@ -697,22 +698,23 @@ class _SettingsDialog extends StatelessWidget {
       ?appBuildName,
       if (appBuildNumber != null) '($appBuildNumber)',
     ].join(' ');
-    showDialog<void>(
+    showDeckDialog<void>(
       context: context,
       builder: (context) => PaperDialog(
         title: strings.appTitle,
+        showDeck: true,
         titleContent: SettingsHeading(
           strings.appTitle,
           subtitle: version.isEmpty ? null : strings.aboutVersion(version),
         ),
         content: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8),
+          padding: const EdgeInsets.all(8),
           child: Text(strings.aboutDescription),
         ),
         actions: [
           DialogAction(
             label: MaterialLocalizations.of(context).viewLicensesButtonLabel,
-            onPressed: () => showDialog<void>(
+            onPressed: () => showDeckDialog<void>(
               context: context,
               builder: (context) => LicensesPage(
                 applicationName: strings.appTitle,
@@ -789,11 +791,14 @@ class _SettingsDialog extends StatelessWidget {
     final singleLineRows =
         2 + (playLockedLevels == null ? 0 : 1) + (playthroughs == null ? 0 : 1);
     const displayHeader = 124.0;
-    final gameHeight = 82.0 + singleLineRows * 57;
-    final displayHeight = displayHeader + languageNames.length * 48;
+    const slowModeHeight = 82.0;
+    final gameHeight = slowModeHeight + singleLineRows * 57;
+    final displayHeight = displayHeader + languageNames.length * 54;
     final bodyHeight = MediaQuery.textScalerOf(context)
         .scale(math.max(gameHeight, displayHeight));
-    final extraPadding = math.max(0.0, displayHeight - gameHeight) / 8;
+    final extraPadding =
+        math.max(0.0, displayHeight - gameHeight) /
+        (8 + (playLockedLevels == null ? 0 : 2));
     final gamePadding = EdgeInsets.symmetric(
       horizontal: 10,
       vertical: extraPadding,
@@ -805,10 +810,8 @@ class _SettingsDialog extends StatelessWidget {
         SwitchListTile(
           activeTrackColor: ChapterTheme.of(context).ink,
           activeThumbColor: ricePaper,
-          contentPadding: EdgeInsets.symmetric(
-            horizontal: 10,
-            vertical: extraPadding * 2,
-          ),
+          minTileHeight: slowModeHeight + extraPadding * 4,
+          contentPadding: rowPadding,
           title: Text(strings.slowMode, style: controlType(18)),
           subtitle: Text(
             strings.slowModeDescription,
@@ -859,79 +862,89 @@ class _SettingsDialog extends StatelessWidget {
       ],
     );
     final settings = SettingsScope.maybeOf(context)!;
-    final display = ListView(
-      primary: false,
-      padding: EdgeInsets.zero,
-      children: [
-        SwitchListTile(
-          activeTrackColor: ChapterTheme.of(context).ink,
-          activeThumbColor: ricePaper,
-          contentPadding: rowPadding,
-          title: Text(strings.showElementSymbols, style: controlType(18)),
-          value: settings.showElementSymbols,
-          onChanged: settings.onElementSymbolsChanged,
-        ),
-        const Divider(height: 1, color: rule),
-        Padding(
-          padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
-          child: Text(strings.language, style: headingType(20)),
-        ),
-        for (final entry in languageNames.entries)
-          ListTile(
-            minTileHeight: math.max(
-              48.0,
-              (bodyHeight - displayHeader) / languageNames.length,
-            ),
-            contentPadding: rowPadding,
-            title: Text(entry.value, style: bodyType),
-            selected: entry.key == language,
-            selectedColor: ChapterTheme.of(context).ink,
-            selectedTileColor: celadonWash,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(6),
-            ),
-            trailing: entry.key == language
-                ? const PaintedIcon(TrailArt.check, size: 21)
-                : null,
-            onTap: () => Navigator.of(context).pop(Locale(entry.key)),
-          ),
-      ],
-    );
-    final sound = ValueListenableBuilder<AudioLevels>(
-      valueListenable: audio,
-      builder: (context, levels, _) => ListView(
+    final display = LayoutBuilder(
+      builder: (context, constraints) => ListView(
         primary: false,
-        padding: const EdgeInsets.symmetric(horizontal: 10),
+        padding: EdgeInsets.zero,
         children: [
-          for (final music in [true, false])
-            ConstrainedBox(
-              constraints: BoxConstraints(minHeight: (bodyHeight - 57) / 2),
-              child: _VolumeControl(
-                label: music ? strings.musicVolume : strings.effectsVolume,
-                volume: music ? levels.music : levels.effects,
-                onChanged: (n) => audio.setLevels((
-                  music: music ? n : audio.value.music,
-                  effects: music ? audio.value.effects : n,
-                )),
-                onChangeEnd: () => audio.preview(music: music),
-              ),
-            ),
-          const Divider(height: 1, color: rule),
           SwitchListTile(
             activeTrackColor: ChapterTheme.of(context).ink,
             activeThumbColor: ricePaper,
-            contentPadding: EdgeInsets.zero,
-            title: Text(strings.haptics, style: controlType(18)),
-            value: settings.hapticsEnabled,
-            onChanged: settings.onHapticsChanged,
+            contentPadding: rowPadding,
+            title: Text(strings.showElementSymbols, style: controlType(18)),
+            value: settings.showElementSymbols,
+            onChanged: settings.onElementSymbolsChanged,
           ),
+          const Divider(height: 1, color: rule),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
+            child: Text(strings.language, style: headingType(20)),
+          ),
+          for (final entry in languageNames.entries)
+            ListTile(
+              minTileHeight: math.max(
+                48.0,
+                (constraints.maxHeight - displayHeader) / languageNames.length,
+              ),
+              contentPadding: rowPadding,
+              title: Text(entry.value, style: bodyType),
+              selected: entry.key == language,
+              selectedColor: ChapterTheme.of(context).ink,
+              selectedTileColor: celadonWash,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(6),
+              ),
+              trailing: entry.key == language
+                  ? const PaintedIcon(TrailArt.check, size: 21)
+                  : null,
+              onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+            ),
         ],
+      ),
+    );
+    final sound = ValueListenableBuilder<AudioLevels>(
+      valueListenable: audio,
+      builder: (context, levels, _) => LayoutBuilder(
+        builder: (context, constraints) {
+          final rowHeight = math.max(56.0, (constraints.maxHeight - 2) / 3);
+          return ListView(
+            primary: false,
+            padding: rowPadding,
+            children: [
+              for (final music in [true, false]) ...[
+                ConstrainedBox(
+                  constraints: BoxConstraints(minHeight: rowHeight),
+                  child: _VolumeControl(
+                    label: music ? strings.musicVolume : strings.effectsVolume,
+                    volume: music ? levels.music : levels.effects,
+                    onChanged: (n) => audio.setLevels((
+                      music: music ? n : audio.value.music,
+                      effects: music ? audio.value.effects : n,
+                    )),
+                    onChangeEnd: () => audio.preview(music: music),
+                  ),
+                ),
+                const Divider(height: 1, color: rule),
+              ],
+              SwitchListTile(
+                minTileHeight: rowHeight,
+                activeTrackColor: ChapterTheme.of(context).ink,
+                activeThumbColor: ricePaper,
+                contentPadding: EdgeInsets.zero,
+                title: Text(strings.haptics, style: controlType(18)),
+                value: settings.hapticsEnabled,
+                onChanged: settings.onHapticsChanged,
+              ),
+            ],
+          );
+        },
       ),
     );
     return DefaultTabController(
       length: 3,
       child: PaperDialog(
         title: strings.settings,
+        showDeck: true,
         titleContent: SettingsHeading(strings.settings),
         pinHeader: true,
         scrollContent: false,
@@ -1000,14 +1013,18 @@ class _VolumeControl extends StatelessWidget {
         ),
         Semantics(
           label: label,
-          child: Slider(
-            value: volume.toDouble(),
-            max: 100,
-            divisions: 20,
-            activeColor: ChapterTheme.of(context).ink,
-            semanticFormatterCallback: (value) => '${value.round()}%',
-            onChanged: (value) => onChanged(value.round()),
-            onChangeEnd: (_) => onChangeEnd(),
+          child: SizedBox(
+            height: 48,
+            child: Slider(
+              padding: const EdgeInsets.symmetric(horizontal: 10),
+              value: volume.toDouble(),
+              max: 100,
+              divisions: 20,
+              activeColor: ChapterTheme.of(context).ink,
+              semanticFormatterCallback: (value) => '${value.round()}%',
+              onChanged: (value) => onChanged(value.round()),
+              onChangeEnd: (_) => onChangeEnd(),
+            ),
           ),
         ),
       ],

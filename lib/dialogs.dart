@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' as ui show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
@@ -41,15 +42,17 @@ class SettingsScope extends InheritedWidget {
       open != oldWidget.open;
 }
 
-Future<bool?> showDeckDialog({
+Future<T?> showDeckDialog<T>({
   required BuildContext context,
-  required ChapterPainting chapter,
+  ChapterPainting? chapter,
   required WidgetBuilder builder,
   bool barrierDismissible = true,
-}) => showDialog<bool>(
+}) => showDialog<T>(
   context: context,
   barrierDismissible: barrierDismissible,
-  barrierColor: chapter.tint.withValues(alpha: .80),
+  barrierColor: (chapter ?? ChapterTheme.of(context)).tint.withValues(
+    alpha: .80,
+  ),
   builder: (context) => BackdropFilter(
     filter: ui.ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
     child: builder(context),
@@ -65,7 +68,6 @@ class DialogDeck extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const tilt = 4.5 / 360;
     final animation = MediaQuery.disableAnimationsOf(context)
         ? null
         : ModalRoute.of(context)?.animation;
@@ -102,12 +104,20 @@ class DialogDeck extends StatelessWidget {
 
     return RotatedBox(
       quarterTurns: sideways ? 1 : 0,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          card(-tilt, chapter.accent, paleGold),
-          card(tilt, chapter.tint, chapter.accent),
-        ],
+      child: LayoutBuilder(
+        builder: (context, box) {
+          final screen = MediaQuery.sizeOf(context);
+          final span = sideways ? screen.height : screen.width;
+          final margin = math.max(0.0, (span - box.maxWidth) / 2 - 4);
+          final tilt = math.min(4.5 / 360, margin / (math.pi * box.maxHeight));
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              card(-tilt, chapter.accent, paleGold),
+              card(tilt, chapter.tint, chapter.accent),
+            ],
+          );
+        },
       ),
     );
   }
@@ -145,6 +155,7 @@ class PaperDialog extends StatelessWidget {
     this.actions = const [],
     this.titleContent,
     this.backdrop,
+    this.showDeck = false,
     this.titleLeading,
     this.singleLineTitle = false,
     this.headerExtra,
@@ -153,13 +164,15 @@ class PaperDialog extends StatelessWidget {
     this.pinHeader = false,
     this.scrollContent = true,
     this.bodyHeight,
-    this.maxWidth = 358,
+    this.maxWidth,
     super.key,
-  }) : assert(scrollContent || pinHeader);
+  }) : assert(!showDeck || backdrop == null),
+       assert(scrollContent || pinHeader);
 
   final String title;
   final Widget? titleContent;
   final DialogDeck? backdrop;
+  final bool showDeck;
   final Widget? titleLeading;
   final bool singleLineTitle;
   final Widget? headerExtra;
@@ -168,13 +181,18 @@ class PaperDialog extends StatelessWidget {
   final bool pinHeader;
   final bool scrollContent;
   final double? bodyHeight;
-  final double maxWidth;
+  final double? maxWidth;
   final Widget content;
   final List<Widget> actions;
 
   @override
   Widget build(BuildContext context) {
     final chapter = ChapterTheme.of(context);
+    final backdrop = showDeck ? DialogDeck(chapter) : this.backdrop;
+    final size = MediaQuery.sizeOf(context);
+    final maxWidth = showDeck
+        ? math.min(this.maxWidth ?? 400.0, math.max(280.0, size.width * .78))
+        : this.maxWidth ?? 358.0;
     final compact = maxWidth < 280;
     final plaque = titleContent == null
         ? StoryPlaque(
@@ -217,14 +235,23 @@ class PaperDialog extends StatelessWidget {
       actions: actions,
     );
     return Dialog(
-      constraints: compact ? BoxConstraints(maxWidth: maxWidth) : null,
+      constraints: showDeck
+          ? BoxConstraints(
+              maxWidth: maxWidth,
+              maxHeight: GameViewport.dialogHeight(size.height),
+            )
+          : compact
+          ? BoxConstraints(maxWidth: maxWidth)
+          : null,
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: switch (backdrop?.sideways) {
-        null => const EdgeInsets.all(14),
-        true => const EdgeInsets.symmetric(horizontal: 14, vertical: 26),
-        false => const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
-      },
+      insetPadding: showDeck
+          ? const EdgeInsets.symmetric(horizontal: 20, vertical: 18)
+          : switch (backdrop?.sideways) {
+              null => const EdgeInsets.all(14),
+              true => const EdgeInsets.symmetric(horizontal: 14, vertical: 26),
+              false => const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+            },
       child: backdrop == null
           ? panel
           : Stack(

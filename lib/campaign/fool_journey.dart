@@ -11,27 +11,35 @@ import '../visuals.dart';
 
 const _socket = Color(0xFFE8D6AA);
 
+double _journeyWidth(BuildContext context) {
+  final media = MediaQuery.of(context);
+  final height = GameViewport.dialogHeight(
+    media.size.height - media.padding.vertical,
+  );
+  return ((height - 182) * TarotCardFace.aspectRatio + 46).clamp(218.0, 276.0);
+}
+
 Future<void> showArcanaPuzzle(BuildContext context, DisplayCard card) {
   final title = card.localizedTitle(context)!;
-  return showDialog<void>(
+  return showDeckDialog<void>(
     context: context,
-    builder: (context) => PaperDialog(
-      maxWidth: 218,
+    builder: (_) => PaperDialog(
+      showDeck: true,
+      pinHeader: true,
+      maxWidth: _journeyWidth(context),
+      singleLineTitle: true,
       title: title,
       showCloseButton: true,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 14,
         children: [
-          ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 172),
-            child: TarotCardFace(
-              numeral: DeckTradition.of(context).numeral(card),
-              title: title,
-              illustration: CustomPaint(
-                foregroundPainter: const _EmptyPuzzlePainter(),
-                child: DisplayCardArt(card: card),
-              ),
+          TarotCardFace(
+            numeral: DeckTradition.of(context).numeral(card),
+            title: title,
+            illustration: CustomPaint(
+              foregroundPainter: const _EmptyPuzzlePainter(),
+              child: DisplayCardArt(card: card),
             ),
           ),
           _fragmentCount(context, 0),
@@ -99,12 +107,14 @@ Future<void> showFoolJourney(
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
   final journeyArt = CardEditionScope.of(context).journeyArt;
   final introduction = acquiring && foolAcquired;
-  return showDialog<void>(
+  return showDeckDialog<void>(
     barrierDismissible: !introduction,
     context: context,
-    builder: (context) => PaperDialog(
+    builder: (_) => PaperDialog(
       key: Key(acquiring ? 'fool-power-acquisition' : 'fool-journey'),
-      maxWidth: foolAcquired ? 358 : 218,
+      showDeck: true,
+      pinHeader: true,
+      maxWidth: _journeyWidth(context),
       singleLineTitle: !foolAcquired,
       showCloseButton: !introduction,
       actions: [
@@ -122,7 +132,7 @@ Future<void> showFoolJourney(
           if (foolAcquired) ...[
             Center(
               child: ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 156),
+                constraints: const BoxConstraints(maxWidth: 252),
                 child: TarotCardFace(
                   key: const Key('acquired-fool-card'),
                   numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
@@ -173,22 +183,19 @@ Future<void> showFoolJourney(
               style: labelType.copyWith(letterSpacing: 0, height: 1.25),
             ),
           ] else ...[
-            ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 172),
-              child: _JourneyCard(
-                key: const Key('fool-fragment-target'),
-                artwork: artwork,
-                earned: earned,
-              ),
+            _JourneyCard(
+              key: const Key('fool-fragment-target'),
+              artwork: artwork,
+              earned: earned,
             ),
             _fragmentCount(context, earned.length),
           ],
-          if (hasMagician) _albumCard(DisplayCard.magician),
-          if (hasPopess) _albumCard(DisplayCard.popess),
-          if (hasEmpress) _albumCard(DisplayCard.empress),
-          if (hasEmperor) _albumCard(DisplayCard.emperor),
-          if (hasPope) _albumCard(DisplayCard.pope),
-          if (hasLovers) _albumCard(DisplayCard.lovers),
+          if (hasMagician) _albumCard(DisplayCard.magician, width: 252),
+          if (hasPopess) _albumCard(DisplayCard.popess, width: 252),
+          if (hasEmpress) _albumCard(DisplayCard.empress, width: 252),
+          if (hasEmperor) _albumCard(DisplayCard.emperor, width: 252),
+          if (hasPope) _albumCard(DisplayCard.pope, width: 252),
+          if (hasLovers) _albumCard(DisplayCard.lovers, width: 252),
         ],
       ),
     ),
@@ -213,8 +220,11 @@ Future<void> showPopessAward(BuildContext context) {
   );
 }
 
-Widget _albumCard(DisplayCard card) => Center(
-  child: SizedBox(width: 156, child: DisplayCardFace(card: card)),
+Widget _albumCard(DisplayCard card, {double width = 156}) => Center(
+  child: SizedBox(
+    width: width,
+    child: DisplayCardFace(card: card),
+  ),
 );
 
 Future<void> showEmpressAward(BuildContext context) => _showCardAward(

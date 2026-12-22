@@ -88,7 +88,7 @@ class _LicensesPageState extends State<LicensesPage> {
                   style: labelType.copyWith(color: mutedInk),
                 ),
                 trailing: const PaintedIcon(TrailArt.next, size: 21),
-                onTap: () => showDialog<void>(
+                onTap: () => showDeckDialog<void>(
                   context: context,
                   builder: (context) =>
                       _PackageLicensesPage(name: name, entries: entries),
@@ -164,10 +164,11 @@ class _LicenseFrame extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PaperDialog(
     title: title,
+    showDeck: true,
     titleContent: SettingsHeading(title, subtitle: subtitle),
     pinHeader: true,
     scrollContent: false,
-    bodyHeight: 440,
+    bodyHeight: 400,
     content: Column(
       children: [
         const Divider(height: 1, color: rule),

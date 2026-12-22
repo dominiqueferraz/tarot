@@ -20,6 +20,9 @@ abstract final class GameViewport {
   static bool isPortraitTablet(Size size) =>
       size.width > 740 && size.height > size.width;
 
+  static double dialogHeight(double height) =>
+      (height * .70).clamp(360.0, 640.0);
+
   static double previewWidth(Size size) => !isLarge(size)
       ? 358
       : size.width > 740

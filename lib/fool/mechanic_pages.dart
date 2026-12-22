@@ -57,6 +57,8 @@ class _MechanicPagesState extends State<MechanicPages> {
     final chapter = ChapterTheme.of(context);
     return PaperDialog(
       title: s.howToPlay,
+      showDeck: true,
+      singleLineTitle: true,
       pinHeader: true,
       scrollContent: false,
       bodyHeight: 375,
