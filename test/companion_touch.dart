@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart' show VerticalDivider;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
@@ -169,6 +170,21 @@ void companionTouches({bool device = false}) {
         find.text(animal.words(s).hint),
         p == debut ? findsOneWidget : findsNothing,
       );
+      if (id == '003') {
+        await tester.tap(find.byTooltip(s.howToPlay));
+        await tester.pumpAndSettle();
+        final guide = find.byType(MechanicPages);
+        expect(
+          find.descendant(of: guide, matching: find.text(s.companionRule)),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: guide, matching: find.textContaining(s.puppyHint)),
+          findsNothing,
+        );
+        await tester.tap(find.byTooltip(s.close));
+        await tester.pumpAndSettle();
+      }
       final goal = tester.getRect(find.byKey(const Key('companion-goal')));
       final grid = tester.getRect(find.byKey(const Key('element-board')));
       expect(goal.left, closeTo(grid.left, .01), reason: id);

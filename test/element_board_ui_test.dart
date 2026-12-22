@@ -704,6 +704,9 @@ void main() {
         reason: title,
       );
 
+      if (title == s.helpRectanglesTitle) {
+        expect(find.text(s.shapeCardsRule), findsOneWidget);
+      }
       if (page == 0) {
         await tester.drag(find.byType(PageView), const Offset(-350, 0));
       } else if (page < titles.length - 1) {

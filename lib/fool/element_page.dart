@@ -191,13 +191,7 @@ void showElementHelp(
 ]) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
-    (
-      null,
-      s.helpTraceTab,
-      companion == null
-          ? s.elementTrace
-          : '${s.elementTrace}\n\n${companion.words(s).hint}',
-    ),
+    (null, s.helpTraceTab, s.elementTrace),
     if (revealed.contains(HelpMechanic.elementShapes))
       (
         HelpMechanic.elementShapes,
@@ -324,6 +318,7 @@ void showElementHelp(
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
               if (topic == null) ...[
+                if (companion != null) Text(s.companionRule),
                 Text(s.elementGoalRule),
                 Text(s.resultScoreRule),
               ],
@@ -338,6 +333,9 @@ void showElementHelp(
               if (topic == HelpMechanic.elementCascade &&
                   revealed.contains(HelpMechanic.elementMercury))
                 Text(s.elementReactionPreview),
+              if (topic == HelpMechanic.elementShapes &&
+                  revealed.contains(HelpMechanic.elementBlank))
+                Text(s.shapeCardsRule),
               if ((topic == HelpMechanic.elementShapes ||
                       topic == HelpMechanic.elementDiamond) &&
                   revealed.contains(HelpMechanic.elementSalt))
