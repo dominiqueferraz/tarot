@@ -349,11 +349,14 @@ class _ElementDemo extends StatelessWidget {
                               child: Transform.translate(
                                 offset: Offset(
                                   0,
-                                  -pitch *
-                                      (landed
-                                          ? (move.falls[i] ?? 0) * (1 - settle)
-                                          : (refill?.falls[i] ?? 0) *
-                                                (1 - fall)),
+                                  pitch *
+                                      BoardMotion.refillOffset(
+                                        (landed
+                                                ? move.falls[i]
+                                                : refill?.falls[i]) ??
+                                            0,
+                                        landed ? settle : fall,
+                                      ),
                                 ),
                                 child: Opacity(
                                   opacity:

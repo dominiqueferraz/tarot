@@ -38,6 +38,7 @@ import 'stroke.dart' show BoardSize;
 import 'stroke_checker.dart' show StrokeShape;
 import 'stroke_input.dart';
 import 'tableau_art.dart';
+import 'trace_halo.dart';
 
 part 'arcana_wheel.dart';
 part 'element_help.dart';
@@ -1588,14 +1589,7 @@ class _ElementPageState extends State<ElementPage>
               : null,
           offset: Offset(
             0,
-            -pitch *
-                drop *
-                (1 -
-                    const Interval(
-                      0,
-                      .85,
-                      curve: Curves.easeInOut,
-                    ).transform(phase.value)),
+            pitch * BoardMotion.refillOffset(drop, phase.value / .85),
           ),
           child: child,
         ),
@@ -1726,7 +1720,7 @@ class _ElementPageState extends State<ElementPage>
         builder: (_, child) => Transform.translate(
           offset: Offset(
             0,
-            -pitch * rows * (1 - Curves.easeOut.transform(evaporation.value)),
+            pitch * BoardMotion.refillOffset(rows, evaporation.value),
           ),
           child: child,
         ),
@@ -1738,9 +1732,6 @@ class _ElementPageState extends State<ElementPage>
     final formed = deal.formedAt == cell;
     final distance = deal.fallRows[cell] ?? 0;
     if (!settling || (!formed && distance == 0)) return glyph;
-    final curve = formed
-        ? const Interval(.22, .88, curve: Curves.easeInOut)
-        : Interval(0, _normalFallEnd, curve: Curves.easeOut);
     return AnimatedBuilder(
       animation: evaporation,
       child: glyph,
@@ -1749,7 +1740,13 @@ class _ElementPageState extends State<ElementPage>
         return Transform.translate(
           offset: Offset(
             0,
-            -(1 - curve.transform(evaporation.value)) * distance * pitch,
+            pitch *
+                BoardMotion.refillOffset(
+                  distance,
+                  formed
+                      ? const Interval(.22, .88).transform(evaporation.value)
+                      : evaporation.value / _normalFallEnd,
+                ),
           ),
           child: formed
               ? Transform.rotate(
@@ -2377,6 +2374,7 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
+              Positioned.fill(child: TraceHalo(path, size, pitch)),
               if (firing case final action? when !_falling && burst != null)
                 Positioned.fill(
                   child: IgnorePointer(

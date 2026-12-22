@@ -141,4 +141,15 @@ abstract final class BoardMotion {
       curve: Curves.easeInOut,
     ).transform(frame);
   }
+
+  static double refillOffset(int rows, double progress) {
+    if (rows == 0 || progress >= 1) return 0;
+    const landing = .66;
+    if (progress < landing) {
+      final remaining = 1 - progress / landing;
+      return -rows * remaining * remaining;
+    }
+    final rebound = (progress - landing) / (1 - landing);
+    return -.055 * 4 * rebound * (1 - rebound);
+  }
 }
