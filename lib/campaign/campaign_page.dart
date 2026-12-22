@@ -280,16 +280,33 @@ class _CampaignPageState extends State<CampaignPage> {
   Widget _journeyButton(
     BuildContext context,
     AppLocalizations strings,
+    DisplayCard card,
     Widget title,
-  ) => Tooltip(
-    message: _ownsMagician ? strings.trumpAlbum : strings.openFoolCard,
-    child: TextButton(
-      key: const Key('view-fool-journey'),
-      style: TextButton.styleFrom(padding: EdgeInsets.zero),
-      onPressed: () => _showJourney(context),
-      child: SizedBox.expand(child: title),
-    ),
-  );
+  ) {
+    final preview = switch (card) {
+      DisplayCard.magician => !_ownsMagician,
+      DisplayCard.popess => !_ownsPopess,
+      DisplayCard.empress => !_ownsEmpress,
+      DisplayCard.emperor => !_ownsEmperor,
+      DisplayCard.pope => !_ownsPope,
+      DisplayCard.lovers => !_ownsLovers,
+      _ => false,
+    };
+    return Tooltip(
+      message: preview
+          ? card.localizedTitle(context)
+          : _ownsMagician
+          ? strings.trumpAlbum
+          : strings.openFoolCard,
+      child: TextButton(
+        key: const Key('view-fool-journey'),
+        style: TextButton.styleFrom(padding: EdgeInsets.zero),
+        onPressed: () =>
+            preview ? showArcanaPuzzle(context, card) : _showJourney(context),
+        child: SizedBox.expand(child: title),
+      ),
+    );
+  }
 
   static const _navigationWidth = 3 * 48.0;
 
@@ -561,57 +578,73 @@ class _CampaignPageState extends State<CampaignPage> {
                                   .round();
                               final chapters = [
                                 (
+                                  DisplayCard.fool,
                                   strings.foolChapter,
                                   strings.foolPrologueSubtitle,
                                 ),
                                 if (hasWinter)
-                                  (strings.winterMagician, strings.winterCity),
+                                  (
+                                    DisplayCard.magician,
+                                    strings.winterMagician,
+                                    strings.winterCity,
+                                  ),
                                 if (puzzles.any((p) => p.scene.isArchive))
                                   (
+                                    DisplayCard.popess,
                                     DeckTradition.of(context).popess(strings),
                                     strings.archiveChapter,
                                   ),
                                 if (puzzles.any((p) => p.scene.isOrchard))
-                                  (strings.empressCard, strings.orchardChapter),
+                                  (
+                                    DisplayCard.empress,
+                                    strings.empressCard,
+                                    strings.orchardChapter,
+                                  ),
                                 if (puzzles.any((p) => p.scene.isBridge))
-                                  (strings.emperorCard, strings.bridgeChapter),
+                                  (
+                                    DisplayCard.emperor,
+                                    strings.emperorCard,
+                                    strings.bridgeChapter,
+                                  ),
                                 if (puzzles.any((p) => p.scene.isFoundry))
                                   (
+                                    DisplayCard.pope,
                                     DeckTradition.of(context).pope(strings),
                                     strings.foundryChapter,
                                   ),
                                 if (puzzles.any((p) => p.scene.isLovers))
                                   (
+                                    DisplayCard.lovers,
                                     strings.riderLoversCard,
                                     strings.loversChapter,
                                   ),
                               ];
                               final scene = puzzles[index].scene;
-                              final title = scene.isLovers
-                                  ? strings.riderLoversCard
+                              final card = scene.isLovers
+                                  ? DisplayCard.lovers
                                   : scene.isFoundry
-                                  ? DeckTradition.of(context).pope(strings)
+                                  ? DisplayCard.pope
                                   : scene.isBridge
-                                  ? strings.emperorCard
+                                  ? DisplayCard.emperor
                                   : scene.isOrchard
-                                  ? strings.empressCard
+                                  ? DisplayCard.empress
                                   : scene.isArchive
-                                  ? DeckTradition.of(context).popess(strings)
+                                  ? DisplayCard.popess
                                   : scene.isWinter
-                                  ? strings.winterMagician
-                                  : strings.foolChapter;
+                                  ? DisplayCard.magician
+                                  : DisplayCard.fool;
                               final selected = chapters.indexWhere(
-                                (c) => c.$1 == title,
+                                (c) => c.$1 == card,
                               );
                               Widget plaque(
-                                (String, String) entry,
+                                (DisplayCard, String, String) entry,
                               ) => StoryPlaque(
-                                title: entry.$1,
+                                title: entry.$2,
                                 titleColor: chapter?.ink,
                                 singleLine: chapter != null,
                                 borderColor: chapter?.accent,
                                 horizontalPadding: chapter == null ? 15 : 8,
-                                subtitle: entry.$2,
+                                subtitle: entry.$3,
                                 subtitleStyle: _pathSubtitleStyle.copyWith(
                                   color:
                                       chapter?.ink ?? const Color(0xFF6A4930),
@@ -626,6 +659,7 @@ class _CampaignPageState extends State<CampaignPage> {
                               return _journeyButton(
                                 context,
                                 strings,
+                                card,
                                 chapter == null
                                     ? IndexedStack(
                                         index: selected,

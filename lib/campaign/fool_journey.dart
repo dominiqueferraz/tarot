@@ -11,6 +11,77 @@ import '../visuals.dart';
 
 const _socket = Color(0xFFE8D6AA);
 
+Future<void> showArcanaPuzzle(BuildContext context, DisplayCard card) {
+  final title = card.localizedTitle(context)!;
+  return showDialog<void>(
+    context: context,
+    builder: (context) => PaperDialog(
+      maxWidth: 218,
+      title: title,
+      showCloseButton: true,
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        spacing: 14,
+        children: [
+          ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 172),
+            child: TarotCardFace(
+              numeral: DeckTradition.of(context).numeral(card),
+              title: title,
+              illustration: CustomPaint(
+                foregroundPainter: const _EmptyPuzzlePainter(),
+                child: DisplayCardArt(card: card),
+              ),
+            ),
+          ),
+          _fragmentCount(context, 0),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _fragmentCount(BuildContext context, int count) => StoryReadout(
+  child: Text(
+    AppLocalizations.of(context)!
+        .foolFragments(count, FoolFragment.values.length),
+    style: boardValueType(17),
+    textAlign: TextAlign.center,
+  ),
+);
+
+void _drawSocket(Canvas canvas, Path path) {
+  canvas.drawPath(path, Paint()..color = _socket.withValues(alpha: .95));
+  canvas.drawPath(
+    path,
+    Paint()
+      ..color = mutedInk.withValues(alpha: .72)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6,
+  );
+}
+
+class _EmptyPuzzlePainter extends CustomPainter {
+  const _EmptyPuzzlePainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(
+      size.width / foolJourneyArea.width,
+      size.height / foolJourneyArea.height,
+    );
+    canvas.translate(-foolJourneyArea.left, -foolJourneyArea.top);
+    for (final fragment in FoolFragment.values) {
+      _drawSocket(canvas, fragment.path);
+    }
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_EmptyPuzzlePainter oldDelegate) => false;
+}
+
 Future<void> showFoolJourney(
   BuildContext context,
   Artwork artwork,
@@ -110,16 +181,7 @@ Future<void> showFoolJourney(
                 earned: earned,
               ),
             ),
-            StoryReadout(
-              child: Text(
-                strings.foolFragments(
-                  earned.length,
-                  FoolFragment.values.length,
-                ),
-                style: boardValueType(17),
-                textAlign: TextAlign.center,
-              ),
-            ),
+            _fragmentCount(context, earned.length),
           ],
           if (hasMagician) _albumCard(DisplayCard.magician),
           if (hasPopess) _albumCard(DisplayCard.popess),
@@ -337,14 +399,7 @@ class _FoolJourneyPainter extends CustomPainter {
         if (fragment == highlight) highlighted = path;
         continue;
       }
-      canvas.drawPath(path, Paint()..color = _socket.withValues(alpha: .95));
-      canvas.drawPath(
-        path,
-        Paint()
-          ..color = mutedInk.withValues(alpha: .72)
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.6,
-      );
+      _drawSocket(canvas, path);
       if (owned) {
         final distance = 1 - Curves.easeOutCubic.transform(arrival);
         final side = path.getBounds().center.dx < foolJourneyArea.center.dx

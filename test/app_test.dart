@@ -889,6 +889,65 @@ void main() {
     }
   });
 
+  for (final strings in [english, portuguese, spanish]) {
+    testWidgets(
+      'unearned chapter cards show their own puzzle in ${strings.localeName}',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: strings.localeName,
+            unlockedPuzzle: '006',
+          ),
+        );
+        await tester.tap(find.text(strings.play));
+        await tester.pumpAndSettle();
+        final scroll = tester
+            .widget<SingleChildScrollView>(
+              find.byWidgetPredicate(
+                (w) => w is SingleChildScrollView && w.reverse,
+              ),
+            )
+            .controller!;
+        final spacing = scroll.offset / 5;
+        final button = find.byKey(const Key('view-fool-journey'));
+        for (final (level, card, subtitle) in [
+          (46, DisplayCard.magician, strings.winterCity),
+          (66, DisplayCard.popess, strings.archiveChapter),
+          (91, DisplayCard.empress, strings.orchardChapter),
+          (111, DisplayCard.emperor, strings.bridgeChapter),
+          (131, DisplayCard.pope, strings.foundryChapter),
+          (151, DisplayCard.lovers, strings.loversChapter),
+        ]) {
+          scroll.jumpTo((level - 1) * spacing);
+          await tester.pumpAndSettle();
+          expect(find.text(subtitle), findsOneWidget);
+          await tester.tap(button);
+          await tester.pumpAndSettle();
+          final face = tester.widget<TarotCardFace>(find.byType(TarotCardFace));
+          expect(face.title, card.title(strings));
+          expect(face.numeral, card.numeral);
+          expect(
+            tester.widget<DisplayCardArt>(find.byType(DisplayCardArt)).card,
+            card,
+          );
+          expect(find.text(strings.foolFragments(0, 10)), findsOneWidget);
+          await tester.tap(find.byTooltip(strings.close));
+          await tester.pumpAndSettle();
+        }
+        scroll.jumpTo(0);
+        await tester.pumpAndSettle();
+        await tester.tap(button);
+        await tester.pumpAndSettle();
+        expect(find.text(strings.foolFragments(5, 10)), findsOneWidget);
+      },
+    );
+  }
+
   testWidgets('large Path titles stay aligned with the trail across rotation', (
     tester,
   ) async {
