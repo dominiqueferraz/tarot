@@ -34,10 +34,9 @@ import 'illustrated_board_layout.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'shape_feedback.dart';
-import 'stroke.dart' show BoardSize;
-import 'stroke_checker.dart' show StrokeShape;
+import 'stroke.dart' show BoardSize, StrokeShape;
 import 'stroke_input.dart';
-import 'tableau_art.dart';
+import 'suit_art.dart';
 import 'trace_halo.dart';
 
 part 'arcana_wheel.dart';
@@ -399,7 +398,7 @@ class ElementGoals extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
     final chapter = ChapterTheme.of(context);
-    final goals = puzzle.elements!.goals;
+    final goals = puzzle.elements.goals;
     return ConstrainedBox(
       constraints: BoxConstraints(
         maxWidth: goals.length * (preview ? 88.0 : BoardStyle.readoutHeight),
@@ -1380,23 +1379,9 @@ class _ElementPageState extends State<ElementPage>
               excluding: _wheelAnchor != null,
               child: IllustratedBoardLayout(
                 puzzle: puzzle,
-                artwork: widget.artwork,
                 phase: int.parse(puzzle.id),
                 title: puzzleWords(s, puzzle.textKey).title,
                 objective: elementObjective(s, puzzle),
-                animation: puzzle.scene == PuzzleScene.winter050
-                    ? evaporation
-                    : null,
-                feedback: () =>
-                    deal.won && puzzle.scene == PuzzleScene.winter050
-                    ? const {
-                        TargetLabel.harbourLamp: (
-                          kind: TargetKind.lantern,
-                          progress: 1.0,
-                          pulse: 0.0,
-                        ),
-                      }
-                    : const {},
                 onBack: leave,
                 onHelp: () => showElementHelp(
                   context,
@@ -2124,7 +2109,6 @@ class _ElementPageState extends State<ElementPage>
               Positioned.fill(
                 child: CustomPaint(
                   painter: BoardFootprintPainter(
-                    artwork: widget.artwork,
                     puzzle: widget.puzzle,
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   ),

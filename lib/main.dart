@@ -29,10 +29,6 @@ import 'lives.dart';
 import 'visuals.dart';
 
 const _languageKey = 'language';
-const _progressKey = 'unlockedPuzzle25';
-const _legacyProgressKey = 'unlockedPuzzle';
-const _oldFarBankClearKey = 'clearedOptionalPuzzles';
-const _helpProgressKey = 'revealedHelpMechanics';
 const _paceKey = 'elementCampaignPace';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
@@ -53,7 +49,6 @@ Future<void> main() async {
   List<String>? savedPace;
   final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
   final catalog = PuzzleCatalog.parse(catalogSource);
-  final redesigned = catalog.puzzles.first.elements != null;
   final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
   String? savedDeal;
   try {
@@ -61,8 +56,8 @@ Future<void> main() async {
   } on PlatformException catch (error) {
     debugPrint('Could not read active deal: ${error.code}');
   }
-  final progressKey = redesigned ? 'elementCampaignProgress' : _progressKey;
-  final helpKey = redesigned ? 'elementCampaignHelp' : _helpProgressKey;
+  const progressKey = 'elementCampaignProgress';
+  const helpKey = 'elementCampaignHelp';
   try {
     savedLanguage = await preferences.getString(_languageKey);
   } on PlatformException catch (error) {
@@ -85,19 +80,6 @@ Future<void> main() async {
     } else {
       unlockedPuzzle = savedProgress;
     }
-    final oldClears = await preferences.getStringList(_oldFarBankClearKey);
-    if (!redesigned && unlockedPuzzle == null) {
-      unlockedPuzzle = migrateFoolProgress(
-        await preferences.getString(_legacyProgressKey),
-        optionalClears: oldClears ?? const [],
-      );
-      if (unlockedPuzzle case final progress?) {
-        await preferences.setString(_progressKey, progress);
-      }
-    }
-    if (!redesigned && oldClears != null && unlockedPuzzle != null) {
-      await preferences.remove(_oldFarBankClearKey);
-    }
   } on PlatformException catch (error) {
     debugPrint('Could not read puzzle progress: ${error.code}');
   } on FormatException {
@@ -109,12 +91,12 @@ Future<void> main() async {
     debugPrint('Could not read help progress: ${error.code}');
   }
   try {
-    if (redesigned) savedReserve = await preferences.getStringList(_reserveKey);
+    savedReserve = await preferences.getStringList(_reserveKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read the Arcana reserve: ${error.code}');
   }
   try {
-    if (redesigned) savedPace = await preferences.getStringList(_paceKey);
+    savedPace = await preferences.getStringList(_paceKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read campaign pace: ${error.code}');
   }
@@ -175,15 +157,7 @@ Future<void> main() async {
       savedHelp: savedHelp ?? const [],
       saveHelp: (mechanics) => preferences.setStringList(helpKey, mechanics),
       resetProgress: () => preferences.clear(
-        allowList: {
-          activeKey,
-          progressKey,
-          if (!redesigned) _legacyProgressKey,
-          if (!redesigned) _oldFarBankClearKey,
-          helpKey,
-          if (redesigned) _reserveKey,
-          if (redesigned) _paceKey,
-        },
+        allowList: {activeKey, progressKey, helpKey, _reserveKey, _paceKey},
       ),
       history: CampaignPace(
         saved: savedPace,
@@ -207,31 +181,6 @@ Future<void> main() async {
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),
   );
-}
-
-String? migrateFoolProgress(
-  String? previous, {
-  List<String> optionalClears = const [],
-}) {
-  if (previous == null) return null;
-  if (previous == 'cleared:014' && optionalClears.contains('015')) {
-    return '025';
-  }
-  const prefix = 'cleared:';
-  final cleared = previous.startsWith(prefix);
-  final oldId = cleared ? previous.substring(prefix.length) : previous;
-  final oldLevel = int.tryParse(oldId);
-  final nextId = switch (oldLevel) {
-    int level when level >= 12 && level <= 17 => (level + 5).toString().padLeft(
-      3,
-      '0',
-    ),
-    18 => '024',
-    19 => '025',
-    11 when cleared => '016',
-    _ => oldId,
-  };
-  return cleared ? '$prefix$nextId' : nextId;
 }
 
 class TarotSquaredApp extends StatefulWidget {

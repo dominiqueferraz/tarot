@@ -5,27 +5,8 @@ import 'arcana_reserve.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
-import 'stroke_checker.dart';
 
 enum HelpMechanic {
-  refill,
-  blockers,
-  square,
-  rectangle,
-  diamond,
-  areaScoring,
-  aim,
-  wildCorners,
-  merge,
-  exactAim,
-  exactSquare,
-  links,
-  linkedAim,
-  fading,
-  together,
-  directional,
-  fool,
-  cane,
   elementShapes,
   elementWater,
   elementBlank,
@@ -65,7 +46,7 @@ enum HelpMechanic {
   elementLovers;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
-    final level = puzzle.elements!;
+    final level = puzzle.elements;
     return {
       if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
       if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
@@ -168,38 +149,6 @@ enum HelpMechanic {
       if (stroke?.cascades == true) elementCascade,
     };
   }
-
-  static Set<HelpMechanic> forCue(GuideCue cue) => switch (cue) {
-    GuideCue.match => const {},
-    GuideCue.square => const {square},
-    GuideCue.rectangle => const {rectangle},
-    GuideCue.diamond => const {diamond},
-    GuideCue.enclose => const {areaScoring},
-    GuideCue.aim => const {aim},
-    GuideCue.merge => const {merge},
-    GuideCue.exactAim => const {exactAim},
-    GuideCue.suitAim => const {aim, exactAim},
-    GuideCue.exactSquare => const {exactSquare},
-    GuideCue.wildcard => const {wildCorners},
-    GuideCue.rankCorners => const {square, rectangle},
-    GuideCue.jump || GuideCue.power => const {aim},
-    GuideCue.pivot => const {merge},
-    GuideCue.fool => const {fool},
-    GuideCue.cane => const {cane},
-    GuideCue.moving => const {aim},
-    GuideCue.waterRoute => const {blockers, aim},
-    GuideCue.waterEnclose => const {blockers, rectangle, areaScoring},
-    GuideCue.linkSquare => const {links},
-    GuideCue.linkedAim => const {linkedAim},
-  };
-
-  static Set<HelpMechanic> visibleOn(PuzzleDefinition puzzle) => {
-    if (puzzle.masked.isNotEmpty) blockers,
-    if (puzzle.linkHand != null) links,
-    if (puzzle.fillTogether) together,
-    if (puzzle.targets.values.any((target) => target.aimDirection != null))
-      directional,
-  };
 }
 
 class HelpProgress {
@@ -215,39 +164,13 @@ class HelpProgress {
                    saved.contains("elementPriestess")))
              mechanic,
          for (final puzzle in catalog.puzzles.take(clearedCount))
-           if (puzzle.elements != null)
-             ...HelpMechanic.completedElements(puzzle)
-           else ...{
-             HelpMechanic.refill,
-             ...HelpMechanic.visibleOn(puzzle),
-             for (final lesson in puzzle.guide)
-               ...HelpMechanic.forCue(lesson.cue),
-           },
+           ...HelpMechanic.completedElements(puzzle),
        } {
-    if (catalog.puzzles.first.elements != null) {
-      final reachable = {
-        for (final puzzle in catalog.puzzles.take(clearedCount + 1))
-          ...HelpMechanic.completedElements(puzzle),
-      };
-      _revealed.retainAll(reachable);
-      return;
-    }
-    final firstLink = catalog.puzzles.indexWhere(
-      (puzzle) => puzzle.linkHand != null,
-    );
-    if (firstLink < 0 || clearedCount < firstLink) {
-      _revealed.removeAll({HelpMechanic.links, HelpMechanic.linkedAim});
-    }
-    final firstDiamond = catalog.puzzles.indexWhere(
-      (puzzle) => puzzle.allowsDiamonds,
-    );
-    if (firstDiamond < 0 || clearedCount < firstDiamond) {
-      _revealed.remove(HelpMechanic.diamond);
-    }
-    final firstFool = catalog.puzzles.indexWhere((puzzle) => puzzle.awardsFool);
-    if (firstFool < 0 || clearedCount < firstFool) {
-      _revealed.removeAll({HelpMechanic.fool, HelpMechanic.cane});
-    }
+    final reachable = {
+      for (final puzzle in catalog.puzzles.take(clearedCount + 1))
+        ...HelpMechanic.completedElements(puzzle),
+    };
+    _revealed.retainAll(reachable);
   }
 
   final Future<void> Function(List<String>)? save;
@@ -272,35 +195,6 @@ class HelpProgress {
       } on PlatformException catch (error) {
         debugPrint('Could not save help progress: ${error.code}');
       }
-    });
-  }
-
-  void played(PuzzleDefinition puzzle, Stroke stroke, {required bool faded}) {
-    final path = stroke.path;
-    final board = puzzle.size;
-    reveal({
-      HelpMechanic.refill,
-      if (stroke.powerReplacements.isNotEmpty) HelpMechanic.fool,
-      if (stroke.caneLines.isNotEmpty) HelpMechanic.cane,
-      if (faded) HelpMechanic.fading,
-      if (stroke.isDiamond) ...{
-        HelpMechanic.diamond,
-      } else if (stroke.isRectangle) ...{
-        HelpMechanic.square,
-        if (stroke.deliveries.isNotEmpty) HelpMechanic.exactSquare,
-        if ((board.columnOf(path[0]) - board.columnOf(path[2])).abs() !=
-            (board.rowOf(path[0]) - board.rowOf(path[2])).abs())
-          HelpMechanic.rectangle,
-        if (stroke.gains.isNotEmpty) HelpMechanic.areaScoring,
-        if (path.any(puzzle.hasFixedTarget)) HelpMechanic.wildCorners,
-        if (stroke.linkedTargets.isNotEmpty) HelpMechanic.links,
-      } else ...{
-        if (stroke.merge != null) HelpMechanic.merge,
-        if (stroke.deliveries.isNotEmpty) HelpMechanic.exactAim,
-        if (stroke.gains.isNotEmpty) HelpMechanic.aim,
-        if (stroke.gains.length > 1 && stroke.caneGains.isEmpty)
-          HelpMechanic.linkedAim,
-      },
     });
   }
 

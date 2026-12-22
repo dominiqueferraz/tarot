@@ -92,7 +92,7 @@ void main() {
       expect(runs['alternate'], isNot(runs['clear']));
       final (minMoves, maxMoves) = elementMoveBand(p.difficulty);
       expect(p.limit, inInclusiveRange(minMoves, maxMoves));
-      if (int.parse(p.id) > 41 && p.elements!.opening.any((t) => t.stamped)) {
+      if (int.parse(p.id) > 41 && p.elements.opening.any((t) => t.stamped)) {
         expect(runs, contains('fillStamp'));
       }
       var orthogonalClear = false;
@@ -170,7 +170,7 @@ void main() {
         }
       }
       final repeats = outlines.values.fold(0, (a, b) => a > b ? a : b);
-      if (p.elements!.saltEvery > 0) {
+      if (p.elements.saltEvery > 0) {
         expect(repeats, lessThanOrEqualTo((reference * .45).ceil()));
       }
     });
@@ -339,7 +339,7 @@ void main() {
     expect(deal.options().any((move) => move.isShape), isFalse);
     expect(deal.inspect(pair)?.kind, ElementMove.trace);
     expect(deal.inspect([...pair, at('B2')])?.kind, ElementMove.trace);
-    expect(deal.board.skip(2), puzzle.elements!.opening.skip(2));
+    expect(deal.board.skip(2), puzzle.elements.opening.skip(2));
   });
 
   test('A suit deal refills absent Coins even while Cups score', () {
@@ -379,7 +379,7 @@ void main() {
   test('element debuts carry their goals and unlocked card ranks forward', () {
     for (final puzzle in catalog.puzzles) {
       final number = int.parse(puzzle.id);
-      final level = puzzle.elements!;
+      final level = puzzle.elements;
       final goals = level.goals;
       expect(
         level.stones.length,
@@ -435,7 +435,7 @@ void main() {
   test('rank goals vary before and after the higher cards arrive', () {
     final cards = [
       for (final puzzle in catalog.puzzles)
-        puzzle.elements!.goals.keys.singleWhere((t) => t.pip || t.numbered),
+        puzzle.elements.goals.keys.singleWhere((t) => t.pip || t.numbered),
     ];
     expect(cards[11], ElementTile.three);
     expect(cards.take(18).where((t) => t == ElementTile.two).length, 3);
@@ -601,7 +601,7 @@ void main() {
       isTrue,
     );
     for (var i = 0; i < 24; i++) {
-      final p = catalog.puzzles[i], l = p.elements!;
+      final p = catalog.puzzles[i], l = p.elements;
       expect(
         l.opening.where((t) => t == ElementTile.blank).length,
         lessThanOrEqualTo(ElementDeal(p).blankLimit),
@@ -1372,7 +1372,7 @@ void main() {
 
   test('staged boards keep an element budget across the deal', () {
     for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements!.stagedRefills,
+      (p) => p.elements.stagedRefills,
     )) {
       for (final entry in elementReplays[puzzle.id]!.entries) {
         final deal = ElementDeal(puzzle);
@@ -1417,7 +1417,7 @@ void main() {
 
   test('crowded element boards keep individual quotas small', () {
     for (final puzzle in catalog.puzzles) {
-      final goals = puzzle.elements!.goals;
+      final goals = puzzle.elements.goals;
       if (goals.length < 3) continue;
       if (goals.length == 3 && !goals.containsKey(ElementTile.salt)) continue;
       final cap = goals.length >= 4 ? 10 : 13;

@@ -18,7 +18,7 @@ void main() {
     expect(loversReplays.keys, chapter.map((p) => p.id));
     final shores = <String>{};
     for (final p in catalog.puzzles) {
-      final level = p.elements!;
+      final level = p.elements;
       final id = int.parse(p.id);
       if (id < 151) {
         expect(level.loversArrival, 0);
@@ -63,7 +63,7 @@ void main() {
       at('G3'),
     );
     expect(first.board[at('G3')], ElementTile.sulfur);
-    final eight = chapter.firstWhere((p) => p.id == '146').elements!;
+    final eight = chapter.firstWhere((p) => p.id == '146').elements;
     expect(eight.goals.containsKey(ElementTile.eight), isFalse);
     expect(eight.opening.any((tile) => tile.rank == 8), isTrue);
   });
@@ -134,10 +134,10 @@ void main() {
       }
       expect(
         crafted,
-        containsAll(puzzle.elements!.goals.keys.where((tile) => tile.numbered)),
+        containsAll(puzzle.elements.goals.keys.where((tile) => tile.numbered)),
       );
       for (final entry in powers.entries) {
-        if (!puzzle.elements!.opening.contains(entry.key)) continue;
+        if (!puzzle.elements.opening.contains(entry.key)) continue;
         expect(records['with${entry.value}'], contains(entry.key));
         expect(records['without${entry.value}']!, isNot(contains(entry.key)));
       }

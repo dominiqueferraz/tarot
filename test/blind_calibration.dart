@@ -94,7 +94,7 @@ class ProfileStats {
     choices.add(result.choices, result.stars > 0, result.moves);
     rejected += result.rejected;
     if (result.left.isNotEmpty) {
-      shortfall += quotaShortfall(puzzle.elements!.goals, result.left);
+      shortfall += quotaShortfall(puzzle.elements.goals, result.left);
     }
   }
 
@@ -202,7 +202,7 @@ Reports _batch(
             history: history,
             recordChoices: profiles,
             refillSeed: audit
-                ? puzzle.elements!.chooseRefillSeed(
+                ? puzzle.elements.chooseRefillSeed(
                     Random(seed ^ (i * 0x9e3779b9)),
                   )
                 : null,
@@ -325,8 +325,8 @@ String choiceReport(
               .take(min(3, i + 1))
               .any(
                 (p) =>
-                    p.elements!.guide.isNotEmpty ||
-                    p.elements!.suggestions.isNotEmpty,
+                    p.elements.guide.isNotEmpty ||
+                    p.elements.suggestions.isNotEmpty,
               )) {
         final floor = switch (puzzle.difficulty) {
           PuzzleDifficulty.normal => .50,
@@ -347,7 +347,7 @@ String choiceReport(
           [
             campaign ? 'campaign' : 'isolated',
             if (dealSeed != null)
-              puzzle.elements!.guide.isEmpty ? 'deal$dealSeed' : 'guided-fixed',
+              puzzle.elements.guide.isEmpty ? 'deal$dealSeed' : 'guided-fixed',
             if (interest > 0) 'interest$interest',
           ].join('-'),
           p.name,

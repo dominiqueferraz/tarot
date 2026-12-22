@@ -1,12 +1,5 @@
-import 'dart:math' as math;
-
-import 'package:flutter/widgets.dart';
-
-import '../artwork.dart';
 import '../l10n/generated/app_localizations.dart';
 import 'puzzle_definition.dart';
-import 'stroke.dart';
-import 'tableau_art.dart';
 
 ({String title, String objective}) puzzleWords(
   AppLocalizations strings,
@@ -690,65 +683,12 @@ import 'tableau_art.dart';
   ),
 };
 
-String targetName(AppLocalizations strings, TargetLabel label) =>
-    switch (label) {
-      TargetLabel.trailMarker => strings.trailMarker,
-      TargetLabel.quayLamp => strings.quayLamp,
-      TargetLabel.millInlet => strings.millInlet,
-      TargetLabel.bowCord => strings.bowCord,
-      TargetLabel.sternCord => strings.sternCord,
-      TargetLabel.westPan => strings.westPan,
-      TargetLabel.eastPan => strings.eastPan,
-      TargetLabel.marketLamp => strings.marketLamp,
-      TargetLabel.marketInlet => strings.marketInlet,
-      TargetLabel.paymentPan => strings.paymentPan,
-      TargetLabel.westFloat => strings.westFloat,
-      TargetLabel.eastFloat => strings.eastFloat,
-      TargetLabel.westFacingLamp => strings.westFacingLamp,
-      TargetLabel.landingBasin => strings.landingBasin,
-      TargetLabel.harbourLamp => strings.harbourLamp,
-      TargetLabel.mooringCord => strings.mooringCord,
-      TargetLabel.farBankBell => strings.farBankBell,
-      TargetLabel.nearBankBell => strings.nearBankBell,
-      TargetLabel.drawbridgeInlet => strings.drawbridgeInlet,
-      TargetLabel.floatingLantern => strings.floatingLantern,
-      TargetLabel.weirCord => strings.weirCord,
-      TargetLabel.floatingBarrel => strings.floatingBarrel,
-      TargetLabel.landingLamp => strings.landingLamp,
-      TargetLabel.skiffFare => strings.skiffFare,
-      TargetLabel.passageCord => strings.passageCord,
-      TargetLabel.outerTender => strings.outerTender,
-      TargetLabel.innerTender => strings.innerTender,
-    };
-
-String aimDirectionName(AppLocalizations strings, BoardDirection direction) =>
-    switch (direction) {
-      BoardDirection.north => strings.aimUp,
-      BoardDirection.east => strings.aimRight,
-      BoardDirection.south => strings.aimDown,
-      BoardDirection.west => strings.aimLeft,
-    };
-
-String targetAmount(AppLocalizations strings, TargetKind kind, int amount) =>
-    switch (kind) {
-      TargetKind.marker || TargetKind.lantern => strings.lightGoal(amount),
-      TargetKind.inlet || TargetKind.barrel => strings.waterGoal(amount),
-      TargetKind.cord => strings.strandAmount(amount),
-      TargetKind.pan ||
-      TargetKind.bell ||
-      TargetKind.skiff => strings.coinAmount(amount),
-    };
-
 String suitName(AppLocalizations strings, Suit suit) => switch (suit) {
   Suit.wand => strings.wands,
   Suit.cup => strings.cups,
   Suit.sword => strings.swords,
   Suit.coin => strings.coins,
 };
-
-String suitNames(AppLocalizations strings, Iterable<Suit> suits) => suits
-    .map((suit) => suitName(strings, suit))
-    .reduce(strings.labelWithDetail);
 
 String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
     strings.rankedPieceName(switch (value) {
@@ -762,90 +702,9 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       _ => 'five',
     }, suitName(strings, suit));
 
-String markerRequestLabel(
-  AppLocalizations strings,
-  PuzzleTarget target, {
-  int progress = 0,
-}) {
-  final count = strings.targetProgress(progress, target.quota);
-  final suit = target.suitAt(progress);
-  if (suit == null) return count;
-  final request = target.switchesSuit
-      ? suitName(strings, suit)
-      : rankedPieceName(strings, suit, target.rank);
-  return strings.labelWithDetail(request, count);
-}
-
 String difficultyName(AppLocalizations strings, PuzzleDifficulty difficulty) =>
     switch (difficulty) {
       PuzzleDifficulty.normal => strings.normalDifficulty,
       PuzzleDifficulty.hard => strings.hardDifficulty,
       PuzzleDifficulty.superHard => strings.superHardDifficulty,
     };
-
-class ScoringSuits extends StatelessWidget {
-  const ScoringSuits({
-    required this.artwork,
-    required this.suits,
-    required this.strings,
-    required this.size,
-    this.rankedCards = const {},
-    this.maxWidth = double.infinity,
-    super.key,
-  });
-
-  static const symbolGap = 12.0;
-
-  final Artwork artwork;
-  final Set<Suit> suits;
-  final AppLocalizations strings;
-  final double size;
-  final Set<({Suit suit, int rank})> rankedCards;
-  final double maxWidth;
-
-  @override
-  Widget build(BuildContext context) {
-    final symbols =
-        <({Key key, String label, CustomPainter painter, double width})>[
-          for (final suit in suits)
-            (
-              key: Key('puzzle-suit-${suit.name}'),
-              label: suitName(strings, suit),
-              painter: ScoringSuitPainter(artwork, suit),
-              width: ScoringSuitPainter(artwork, suit).widthFor(size),
-            ),
-          for (final (:suit, :rank) in rankedCards)
-            (
-              key: Key('puzzle-card-${suit.name}-$rank'),
-              label: rankedPieceName(strings, suit, rank),
-              painter: RankedPipsPainter(artwork, suit, rank),
-              width: size,
-            ),
-        ];
-    final gaps = math.max(0, symbols.length - 1);
-    final spacing = math.min(symbolGap, maxWidth / (2 * math.max(1, gaps)));
-    final naturalWidth = symbols.fold(
-      0.0,
-      (width, symbol) => width + symbol.width,
-    );
-    final availableWidth = maxWidth - gaps * spacing;
-    final scale = math.min(1.0, availableWidth / math.max(naturalWidth, 1));
-    return Row(
-      key: const Key('fool-suit-panel'),
-      mainAxisSize: MainAxisSize.min,
-      spacing: spacing,
-      children: [
-        for (final symbol in symbols)
-          Semantics(
-            key: symbol.key,
-            label: symbol.label,
-            image: true,
-            child: CustomPaint(
-              size: Size(symbol.width * scale, size * scale),
-              painter: symbol.painter,
-            ),
-          ),
-      ],
-    );
-  }
-}

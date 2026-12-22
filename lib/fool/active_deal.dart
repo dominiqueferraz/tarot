@@ -9,14 +9,13 @@ import 'arcana_reserve.dart';
 import 'campaign_pace.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
-import 'puzzle_deal.dart';
+import 'puzzle_definition.dart';
 
 class ActiveDeal {
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
-      _boardVersion = puzzle.elements == null ? 1 : 12,
-      ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null {
-    if (puzzle.elements != null) _startElements();
+      _boardVersion = 12 {
+    _startElements();
   }
 
   ActiveDeal._restore(
@@ -34,20 +33,17 @@ class ActiveDeal {
     required int legacySquareMoves,
     required int legacySparkMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
-       elements = board.elements == null
-           ? null
-           : ElementDeal(
-               board,
-               pace: pace,
-               legacyRefills: _boardVersion == 1,
-               legacyPowerMoves: legacyPowerMoves,
-               legacyShapeMoves: legacyShapeMoves,
-               legacySaltMoves: legacySaltMoves,
-               legacySquareMoves: legacySquareMoves,
-               legacySparkMoves: legacySparkMoves,
-               refillSeed: refillSeed,
-             ),
-       ranked = board.elements == null ? PuzzleDeal(board) : null;
+       elements = ElementDeal(
+         board,
+         pace: pace,
+         legacyRefills: _boardVersion == 1,
+         legacyPowerMoves: legacyPowerMoves,
+         legacyShapeMoves: legacyShapeMoves,
+         legacySaltMoves: legacySaltMoves,
+         legacySquareMoves: legacySquareMoves,
+         legacySparkMoves: legacySparkMoves,
+         refillSeed: refillSeed,
+       );
 
   final CampaignPace? history;
   final Random? refillRandom;
@@ -56,7 +52,7 @@ class ActiveDeal {
     final random = refillRandom;
     final seed = random == null
         ? null
-        : puzzle.elements!.chooseRefillSeed(random);
+        : puzzle.elements.chooseRefillSeed(random);
     _boardVersion = 12;
     _legacyPowerMoves = 0;
     elements = ElementDeal(
@@ -70,8 +66,7 @@ class ActiveDeal {
   int _legacyPowerMoves;
   final PuzzleDefinition puzzle;
   final Future<void> Function(String?)? save;
-  ElementDeal? elements;
-  PuzzleDeal? ranked;
+  late ElementDeal elements;
   final _actions = <Object>[];
   Future<void> pending = Future.value();
   PlaythroughLog? _log;
@@ -113,7 +108,7 @@ class ActiveDeal {
     final log = _log;
     if (log == null) return;
     final deal = elements;
-    final board = deal?.puzzle ?? ranked!.puzzle;
+    final board = deal.puzzle;
     _playthrough = log.begin(
       entry: entry,
       checkpoint: jsonEncode(_checkpoint),
@@ -129,24 +124,18 @@ class ActiveDeal {
         'locked': _locked,
         'previouslyCleared': _previouslyCleared,
         'masked': board.masked.map(board.size.cellLabel).toList(),
-        if (deal != null) ...{
-          'layoutSeed': deal.level.seed,
-          'refillSeed': deal.refillSeed,
-          'refillPace': deal.pace.name,
-          'legacyPowerMoves': _legacyPowerMoves,
-          'legacyShapeMoves': deal.legacyShapeMoves,
-          'legacySaltMoves': deal.legacySaltMoves,
-          'legacySquareMoves': deal.legacySquareMoves,
-          'legacySparkMoves': deal.legacySparkMoves,
-          'goals': {
-            for (final goal in deal.level.goals.entries)
-              goal.key.name: goal.value,
-          },
-        } else
-          'goals': {
-            for (final target in board.targets.entries)
-              board.size.cellLabel(target.key): target.value.quota,
-          },
+        'layoutSeed': deal.level.seed,
+        'refillSeed': deal.refillSeed,
+        'refillPace': deal.pace.name,
+        'legacyPowerMoves': _legacyPowerMoves,
+        'legacyShapeMoves': deal.legacyShapeMoves,
+        'legacySaltMoves': deal.legacySaltMoves,
+        'legacySquareMoves': deal.legacySquareMoves,
+        'legacySparkMoves': deal.legacySparkMoves,
+        'goals': {
+          for (final goal in deal.level.goals.entries)
+            goal.key.name: goal.value,
+        },
       },
       state: _diagnosticState(),
     );
@@ -155,55 +144,30 @@ class ActiveDeal {
   PlaythroughState _diagnosticState() {
     final deal = elements;
     final reserve = _reserve;
-    if (deal != null) {
-      return {
-        'moves': deal.moves,
-        'stars': deal.stars,
-        'progress': {
-          for (final goal in deal.level.goals.keys)
-            goal.name: deal.progress[goal] ?? 0,
-        },
-        'board': [for (final tile in deal.board) tile.name],
-        'arrivals': deal.arrivals,
-        'walls': {
-          for (var cell = 0; cell < deal.board.length; cell++)
-            if (deal.wallStrengthAt(cell) > 0)
-              deal.size.cellLabel(cell): deal.wallStrengthAt(cell),
-        },
-        'roots': deal.rooted.map(deal.size.cellLabel).toList(),
-        'presses': deal.presses.map(deal.size.cellLabel).toList(),
-        if (reserve != null)
-          'reserve': {
-            'charge': reserve.chance,
-            'cards': {
-              for (final card in ArcanaReserve.cards)
-                card.name: reserve.count(card),
-            },
-          },
-      };
-    }
-    final rankedDeal = ranked!;
-    final board = rankedDeal.puzzle;
     return {
-      'moves': rankedDeal.moves,
-      'stars': rankedDeal.stars,
+      'moves': deal.moves,
+      'stars': deal.stars,
       'progress': {
-        for (final cell in board.targets.keys)
-          board.size.cellLabel(cell): rankedDeal.progressAt(cell),
+        for (final goal in deal.level.goals.keys)
+          goal.name: deal.progress[goal] ?? 0,
       },
-      'board': [for (final suit in rankedDeal.board) suit?.name],
-      'ranks': {
-        for (final rank in rankedDeal.values.entries)
-          board.size.cellLabel(rank.key): rank.value,
+      'board': [for (final tile in deal.board) tile.name],
+      'arrivals': deal.arrivals,
+      'walls': {
+        for (var cell = 0; cell < deal.board.length; cell++)
+          if (deal.wallStrengthAt(cell) > 0)
+            deal.size.cellLabel(cell): deal.wallStrengthAt(cell),
       },
-      'powers': {
-        for (final power in rankedDeal.powers.entries)
-          board.size.cellLabel(power.key): power.value.name,
-      },
-      'markers': {
-        for (final marker in rankedDeal.markerCells.entries)
-          board.size.cellLabel(marker.key): board.size.cellLabel(marker.value),
-      },
+      'roots': deal.rooted.map(deal.size.cellLabel).toList(),
+      'presses': deal.presses.map(deal.size.cellLabel).toList(),
+      if (reserve != null)
+        'reserve': {
+          'charge': reserve.chance,
+          'cards': {
+            for (final card in ArcanaReserve.cards)
+              card.name: reserve.count(card),
+          },
+        },
     };
   }
 
@@ -221,7 +185,7 @@ class ActiveDeal {
   void leaveRecording() => _playthrough?.event('leave', outcome: 'left');
 
   List<String> _labels(List<int> path) =>
-      path.map((elements?.size ?? ranked!.puzzle.size).cellLabel).toList();
+      path.map(elements.size.cellLabel).toList();
 
   static ActiveDeal? restore(
     String source,
@@ -407,7 +371,6 @@ class ActiveDeal {
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       if (phase < 0 || phase > unlocked) return null;
       final puzzle = catalog.puzzles[phase];
-      if (version >= 4 && puzzle.elements == null) return null;
       final active = ActiveDeal._restore(
         puzzle,
         save,
@@ -442,46 +405,34 @@ class ActiveDeal {
   bool _replay(Object? action) {
     final deal = elements;
     if (action case [String name, int cell]) {
-      if (deal == null || !deal.canPlaceArcana(cell)) return false;
+      if (!deal.canPlaceArcana(cell)) return false;
       final card = ArcanaReserve.cards.where((c) => c.name == name).firstOrNull;
       if (card == null) return false;
       deal.board[cell] = card;
       return true;
     }
     if (action case [List cells, bool link, bool rank]) {
-      final length = deal?.board.length ?? ranked!.board.length;
+      final length = deal.board.length;
       if (cells.isEmpty ||
           cells.any((i) => i is! int || i < 0 || i >= length)) {
         return false;
       }
       final path = cells.cast<int>();
-      if (deal != null) {
-        return !link && !rank && deal.play(path) && !deal.finished;
-      }
-      return ranked!.play(path, armLink: link, rankUp: rank) != null &&
-          !ranked!.finished;
+      return !link && !rank && deal.play(path) && !deal.finished;
     }
     return false;
   }
 
-  void move(
-    List<int> path, {
-    bool link = false,
-    bool rank = false,
-    String? kind,
-    bool guided = false,
-    int? waves,
-  }) {
-    final finished = elements?.finished ?? ranked!.finished;
-    final won = elements?.won ?? ranked!.won;
-    _actions.add([path, link, rank]);
+  void move(List<int> path, {String? kind, bool guided = false, int? waves}) {
+    final finished = elements.finished;
+    final won = elements.won;
+    _actions.add([path, false, false]);
     _playthrough?.event(
       'move',
       details: {
         'path': _labels(path),
         'kind': kind ?? 'trace',
         'guided': guided,
-        if (link) 'armedLink': true,
         'waves': ?waves,
       },
       state: _diagnosticState(),
@@ -489,9 +440,7 @@ class ActiveDeal {
       outcome: finished ? (won ? 'won' : 'lost') : null,
     );
     if (finished) {
-      if (elements case final deal?) {
-        history?.record(deal.puzzle, deal.moves, won: won);
-      }
+      history?.record(elements.puzzle, elements.moves, won: won);
       clear();
     } else {
       checkpoint();
@@ -502,7 +451,7 @@ class ActiveDeal {
     _actions.add([card.name, cell]);
     _playthrough?.event(
       'reserve',
-      details: {'card': card.name, 'cell': elements!.size.cellLabel(cell)},
+      details: {'card': card.name, 'cell': elements.size.cellLabel(cell)},
       state: _diagnosticState(),
       checkpoint: jsonEncode(_checkpoint),
     );
@@ -512,33 +461,24 @@ class ActiveDeal {
   void restart() {
     _playthrough = null;
     _resumeId = null;
-    if (elements != null) {
-      _startElements();
-    }
-    if (ranked != null) ranked = PuzzleDeal(puzzle);
+    _startElements();
     _actions.clear();
     _startRecording('retry');
     checkpoint();
   }
 
   List<Object?> get _checkpoint => [
-    elements == null
-        ? _boardVersion
-        : elements!.pace == RefillPace.standard
-        ? 9
-        : 10,
+    elements.pace == RefillPace.standard ? 9 : 10,
     puzzle.id,
     _actions,
-    if (elements case final deal?) ...[
-      deal.refillSeed,
-      _boardVersion,
-      _legacyPowerMoves,
-      deal.legacyShapeMoves,
-      deal.legacySaltMoves,
-      deal.legacySquareMoves,
-      deal.legacySparkMoves,
-      if (deal.pace != RefillPace.standard) deal.pace.name,
-    ],
+    elements.refillSeed,
+    _boardVersion,
+    _legacyPowerMoves,
+    elements.legacyShapeMoves,
+    elements.legacySaltMoves,
+    elements.legacySquareMoves,
+    elements.legacySparkMoves,
+    if (elements.pace != RefillPace.standard) elements.pace.name,
   ];
 
   void checkpoint() {

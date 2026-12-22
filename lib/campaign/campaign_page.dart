@@ -15,8 +15,6 @@ import '../fool/fool_fragments.dart';
 import '../fool/chapter_painting.dart';
 import '../fool/help_progress.dart';
 import '../fool/puzzle_definition.dart';
-import '../fool/puzzle_help.dart';
-import '../fool/puzzle_page.dart';
 import '../fool/element_page.dart';
 import '../fool/arcana_reserve.dart';
 import '../fool/element_level.dart';
@@ -159,8 +157,7 @@ class _CampaignPageState extends State<CampaignPage> {
     if (play == true &&
         _canPlay(phase, _unlockedIndex) &&
         widget.lives.remaining > 0) {
-      if (puzzle.elements != null &&
-          puzzle.awardsFool &&
+      if (puzzle.awardsFool &&
           phase == _unlockedIndex &&
           !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
         await showFoolJourney(
@@ -169,7 +166,6 @@ class _CampaignPageState extends State<CampaignPage> {
           _earnedFragments(),
           foolAcquired: true,
           acquiring: true,
-          newBeginnings: true,
         );
         if (!mounted) return;
       }
@@ -200,9 +196,7 @@ class _CampaignPageState extends State<CampaignPage> {
         resumed: resumed,
         locked: phase > before,
         previouslyCleared: phase < before,
-        reserve: phase > before || puzzle.elements == null
-            ? null
-            : widget.reserve,
+        reserve: phase > before ? null : widget.reserve,
       );
       if (!mounted) return;
       active.checkpoint();
@@ -274,10 +268,6 @@ class _CampaignPageState extends State<CampaignPage> {
       context,
       widget.artwork,
       _earnedFragments(),
-      linkAcquired: widget.catalog.puzzles
-          .take(_unlockedIndex)
-          .any((puzzle) => puzzle.linkHand == LinkHand.loaned),
-      newBeginnings: widget.catalog.puzzles.first.elements != null,
       hasMagician: _ownsMagician,
       hasPopess: _ownsPopess,
       hasEmpress: _ownsEmpress,
@@ -399,22 +389,11 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   void _showHelp(BuildContext context) {
-    final puzzles = widget.catalog.puzzles;
-    final current = math.min(_unlockedIndex, puzzles.length - 1);
-    if (puzzles[current].elements != null) {
-      showElementHelp(
-        context,
-        widget.helpProgress.revealed,
-        widget.artwork,
-        widget.catalog,
-      );
-      return;
-    }
-    PuzzleHelp.show(
+    showElementHelp(
       context,
-      puzzle: puzzles[current],
-      artwork: widget.artwork,
-      progress: widget.helpProgress,
+      widget.helpProgress.revealed,
+      widget.artwork,
+      widget.catalog,
     );
   }
 
@@ -432,9 +411,6 @@ class _CampaignPageState extends State<CampaignPage> {
         : widget.helpProgress;
     final firstClear = phase == _unlockedIndex;
     final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final earnsLink = firstClear && puzzle.linkHand == LinkHand.loaned;
-    final earnsFool =
-        firstClear && puzzle.elements == null && puzzle.awardsFool;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
         firstClear && puzzle.awardsLovers
@@ -449,61 +425,38 @@ class _CampaignPageState extends State<CampaignPage> {
         ? (context) => showPopessAward(context)
         : earnsMagician
         ? (context) => showMagicianAward(context)
-        : earnsLink || earnsFool
-        ? (context) => showFoolJourney(
-            context,
-            widget.artwork,
-            _earnedFragments(),
-            linkAcquired: earnsLink,
-            foolAcquired: earnsFool,
-            acquiring: true,
-            newBeginnings: puzzle.elements != null,
-          )
         : null;
     void cleared(int stars) => widget.onClear(puzzle, stars);
     return MaterialPageRoute(
-      builder: (context) => puzzle.elements != null
-          ? _withChapter(
-              puzzle,
-              ElementPage(
-                active: active,
-                catalog: widget.catalog,
-                puzzle: puzzle,
-                helpProgress: helpProgress,
-                artwork: widget.artwork,
-                lives: widget.lives,
-                reserve: locked ? null : widget.reserve,
-                earnedArcana: [
-                  if (widget.catalog.puzzles
-                      .take(_unlockedIndex)
-                      .any((p) => p.awardsFool))
-                    ElementTile.fool,
-                  if (_ownsMagician) ElementTile.magician,
-                  if (_ownsPopess) ElementTile.popessRow,
-                  if (_ownsEmpress) ElementTile.empress,
-                  if (_ownsEmperor) ElementTile.emperor,
-                  if (_ownsPope) ElementTile.pope,
-                  if (_ownsLovers) ElementTile.lovers,
-                ],
-                onClear: cleared,
-                onSound: widget.audio?.playEffect,
-                musicPosition: widget.audio?.musicPosition,
-                fragment: fragmentReward,
-                reward: reward,
-              ),
-            )
-          : PuzzlePage(
-              active: active,
-              puzzle: puzzle,
-              phaseNumber: phase + 1,
-              artwork: widget.artwork,
-              lives: widget.lives,
-              helpProgress: helpProgress,
-              onClear: cleared,
-              onSound: widget.audio?.playEffect,
-              fragmentReward: fragmentReward,
-              onWinReward: reward,
-            ),
+      builder: (context) => _withChapter(
+        puzzle,
+        ElementPage(
+          active: active,
+          catalog: widget.catalog,
+          puzzle: puzzle,
+          helpProgress: helpProgress,
+          artwork: widget.artwork,
+          lives: widget.lives,
+          reserve: locked ? null : widget.reserve,
+          earnedArcana: [
+            if (widget.catalog.puzzles
+                .take(_unlockedIndex)
+                .any((p) => p.awardsFool))
+              ElementTile.fool,
+            if (_ownsMagician) ElementTile.magician,
+            if (_ownsPopess) ElementTile.popessRow,
+            if (_ownsEmpress) ElementTile.empress,
+            if (_ownsEmperor) ElementTile.emperor,
+            if (_ownsPope) ElementTile.pope,
+            if (_ownsLovers) ElementTile.lovers,
+          ],
+          onClear: cleared,
+          onSound: widget.audio?.playEffect,
+          musicPosition: widget.audio?.musicPosition,
+          fragment: fragmentReward,
+          reward: reward,
+        ),
+      ),
     );
   }
 
@@ -705,7 +658,7 @@ class _CampaignPageState extends State<CampaignPage> {
     _phaseSpacing = route.phaseSpacing;
     const foolClearance = CampaignStyle.medallionWidth / 2 + 14;
     final foolLeftLimit = route.stops.first.dx - foolClearance;
-    final fool = puzzles.first.elements == null ? Art.fool : Art.walkingFool;
+    const fool = Art.walkingFool;
     final foolWidth = math.min(
       math.min(route.width * .26, math.max(1.0, foolLeftLimit - 6)),
       viewport.height * .31 * fool.rasterSize.aspectRatio,
@@ -844,10 +797,9 @@ class _CampaignPageState extends State<CampaignPage> {
           sortKey: OrdinalSortKey(index.toDouble()),
           label: strings.labelWithDetail(
             strings.phaseLabel(index + 1, title),
-            puzzle.elements?.goals.keys
-                    .map((tile) => elementGoalName(strings, tile))
-                    .join(', ') ??
-                suitNames(strings, puzzle.scoringSuits),
+            puzzle.elements.goals.keys
+                .map((tile) => elementGoalName(strings, tile))
+                .join(', '),
           ),
           value: locked
               ? strings.lockedPhase

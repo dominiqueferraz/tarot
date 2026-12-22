@@ -107,8 +107,7 @@ enum ChapterPainting implements ChapterPalette {
     return null;
   }
 
-  static int? levelFor(PuzzleDefinition puzzle) =>
-      puzzle.elements == null ? null : int.tryParse(puzzle.id);
+  static int? levelFor(PuzzleDefinition puzzle) => int.tryParse(puzzle.id);
 
   String setting(int level) {
     assert(level >= first && level <= last);

@@ -11,7 +11,6 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_replays.dart';
-import 'fool_deal_test.dart' as fool;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -74,7 +73,7 @@ void main() {
   );
 
   void play(ActiveDeal active, String route) {
-    final deal = active.elements!;
+    final deal = active.elements;
     final path = route.split(' ').map(deal.size.parseCell).toList();
     final action = deal.inspect(path)!;
     final guided = deal.lesson != null && !deal.level.optionalGuide;
@@ -146,12 +145,12 @@ void main() {
     for (final route in loss.skip(1)) {
       play(resumed, route);
     }
-    expect(resumed.elements!.won, isFalse);
+    expect(resumed.elements.won, isFalse);
     resumed.restart();
     for (final route in routes['clear']!.split(';')) {
       play(resumed, route);
     }
-    expect(resumed.elements!.won, isTrue);
+    expect(resumed.elements.won, isTrue);
 
     final replay = ActiveDeal(puzzle, saveDeal);
     await replay.recordWith(
@@ -186,7 +185,7 @@ void main() {
     expect(events.last['state']['moves'], puzzle.limit);
     expect(
       attempts[1]['events'].last['state']['stars'],
-      resumed.elements!.stars,
+      resumed.elements.stars,
     );
   });
 
@@ -203,7 +202,7 @@ void main() {
         previouslyCleared: false,
         reserve: reserve,
       );
-      final deal = active.elements!;
+      final deal = active.elements;
       final cell = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
       expect(reserve.place(deal, cell, ElementTile.fool), isTrue);
       active.place(ElementTile.fool, cell);
@@ -228,22 +227,4 @@ void main() {
       expect(attempts.last['initial']['board'][cell], 'fool');
     },
   );
-
-  test('records archived deals with marker goals and board ranks', () async {
-    final active = ActiveDeal(fool.foolsStep, saveDeal);
-    await active.recordWith(
-      log,
-      resumed: false,
-      locked: true,
-      previouslyCleared: false,
-    );
-    final route = fool.cells(fool.guidedRoutes.first);
-    expect(active.ranked!.play(route), isNotNull);
-    active.move(route, guided: true);
-    final attempt = (await export(log)).single as Map;
-    expect(attempt['level']['locked'], isTrue);
-    expect(attempt['initial']['progress'], isNotEmpty);
-    expect(attempt['initial']['ranks'], isA<Map>());
-    expect(attempt['events'].single['state']['moves'], 1);
-  });
 }

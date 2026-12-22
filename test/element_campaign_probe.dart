@@ -106,7 +106,7 @@ ElementRun probeElementLevel(
     var best = -double.infinity, choice = 0;
     for (var i = 0; i < options.length; i++) {
       final move = options[i];
-      final softMiss = puzzle.elements!.saltEvery > 0 && weak && seed % 7 != 6;
+      final softMiss = puzzle.elements.saltEvery > 0 && weak && seed % 7 != 6;
       if (softMiss && gains[i] == bestGain) continue;
       final salt = move.cells.where((cell) => deal.board[cell].grain).length;
       final preparesRank =

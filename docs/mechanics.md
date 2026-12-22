@@ -4,14 +4,14 @@ This is the master reference for the rules of Tarot Squared. Record every new or
 
 | Status | Meaning |
 |---|---|
-| **Adopted** | Decided for the indicated ruleset. [Catalog comparison](#build-status) |
+| **Adopted** | Decided for the indicated ruleset. [Build status](#build-status) |
 | **Proposed** | Drafted here. Needs explicit approval before its debut. |
 
 Unmarked rules are Adopted.
 
 ## Playable Fool prologue
 
-The default catalog opens with four one-pip suits. Players trace matching pips to clear space and form squares. The ranked rules begin at [The core in one page](#the-core-in-one-page).
+The campaign opens with four one-pip suits. Players trace matching pips to clear space and form squares. The proposed ranked rules begin at [The core in one page](#the-core-in-one-page).
 
 | Board piece | Role in the redesign |
 |---|---|
@@ -175,7 +175,7 @@ Vacate the source, move the card to the heart and fire it there before gravity. 
 
 ## The core in one page
 
-The following rules describe the archived ranked catalog.
+The following section describes the proposed ranked design. The playable campaign uses the chapter rules above.
 
 1. **Cards have a suit and a rank.** Wands, Cups, Swords and Coins, from Ace upward.
 2. **Rank up between neighbors.** Tap a card and then an orthogonal neighbor of the same suit to move its pips into the second card.
@@ -313,8 +313,6 @@ A level can clear on its last move.
 - **Measured ribbons** give each column its own repeating sequence.
 - **Guided supply** draws several candidate refills from seeded suit and rank weights and keeps the best-scoring one. Its scoring favours playable pairs and shapes. In ranked levels it also favours legal deliveries using two or three cards into unfinished fixed targets. It checks the target's next requested rank and approach direction, gives extra weight to two-card traces, and rewards distinct directions into a target. When scoring ranked refills, it favours boards that offer a different move after a shape or delivery. It gives other approaches more weight when the player repeatedly delivers into a target from the same direction. Author the supply weights per level and check that matching clusters and the ranks dealt stay near the intended rates.
 - **Diamond practice in the element campaign.** The Drawbridge enables diamond practice as soon as its guide ends. When a refill can complete a diamond by adjusting incoming pips, it favours a diamond in any suit. Existing cards and incoming numbered cards keep their suits. This also applies on every third move, when the ordinary outline assistance takes a turn off.
-- **Ranked shape practice on debut boards.** On 001 for squares and 011 for diamonds, eligible free-play refills have a 50% chance of forming at least one new legal outline of the taught shape. An outline counts when a new card supplies a corner or tip. The refill chooses between forming and avoiding a new outline when both outcomes are possible. It adjusts incoming suits from the board's supply and keeps their dealt ranks. If the available arrivals cannot produce the selected outcome, the refill falls back to the best available deal. Guided arrivals still follow the authored demonstration.
-- **Seeded stock in the marker archive.** Refills draw from finite shuffled blocks. Guided levels draw from one block of weighted suits and ribbons draw from a block per column. The refill checks possible aims and shapes after marker movement, as well as nearby setup strokes, before choosing arrivals. Each stock block normally deals its full mix before it restarts. Playability repairs can adjust an arrival.
 - **Rarer diamonds.** A level can limit the diamonds its guided refill deals. It adjusts each candidate's arrivals within the level's supply to break ready diamonds above the limit and sets of three tips of the same suit, then scores the adjusted board. It never changes cards already on the board.
 - **Always playable.** If a refill would leave no legal stroke, adjust an arrival within the level's supply.
 - **Deterministic.** The same opening and choices reproduce the same refill.
@@ -337,7 +335,7 @@ Open 001–003 with Aces and use Aces for their guided arrivals, so their lesson
 
 ## Board size
 
-Every campaign and archive board has at most eight columns and eight rows. Count the full rectangular grid, including water and blocked cells. A stone and its strength occupy one cell.
+Every board has at most eight columns and eight rows. Count the full rectangular grid, including water and blocked cells. A stone and its strength occupy one cell.
 
 ## Water and obstacles
 
@@ -373,7 +371,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 ## Moves, lives and progress
 
 - **Attempt.** Every level has a move limit. A committed stroke is final. There is no Undo.
-- **Stars.** The element campaign uses [moves remaining](#playable-fool-prologue). In the two archives a clear earns three stars at or under par, two above par through the rounded-up midpoint between par and the move limit, and one thereafter. One star is enough to advance.
+- **Stars.** The campaign uses [moves remaining](#playable-fool-prologue). One star is enough to advance.
 - **Resuming a deal.** The game reopens on Home. Play resumes the unfinished board after the last accepted move or reserve placement. Closing the app costs no life. Hearts continue to recover while away. Confirming departure, finishing the deal or resetting levels clears the saved board.
 - **Lives.** The campaign shares five. Failing a level, or confirming departure from an unfinished one, spends one. Each returns after 20 minutes on its own timer, with the app closed too. Playing and retrying need a life.
 - **Retry** appears after a failure and restores the opening board, supply and progress.
@@ -381,17 +379,4 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The [default campaign](../assets/puzzles/elements.json) runs from the Fool through the Lovers, levels 001–160. See the [playable schedules](campaign.md#schedule) for introductions and the [chapter notes](levels/README.md) for replay evidence.
-
-The table compares the two optional catalogs. The [marker archive](../assets/puzzles/fool.json) covers 001–025 under the rules recorded at commit `b77073e`. The [ranked archive](../assets/puzzles/marks.json) sets `rankLimit` and covers 001–024. Its [Magician briefs](levels/01-the-magician.md#ranked-campaign) start at 025. [Select a catalog](../README.md#run-and-check)
-
-| Rule | Ranked archive | Marker archive |
-|---|---|---|
-| Ranked cards, adjacent rank-up, jumps, drawing into targets | Built | Aces, adjacent aim, progress per card |
-| Pips and switching suit requests | Built | Quotas and exact-rank requests |
-| Target powers, pivots | Built | None |
-| Squares and rectangles with one suit or four suits, clearing only | Built | Any-suit squares, area scoring |
-| Diamonds that clear a suit across the board | Built | Clear a suit |
-| Trumps, the Fool’s canes, no Power Deck | Fool built | Link from the Power Deck at 016 |
-| Level order | Playtest order | [Level map](levels/00-the-fool.md) |
-| Help, guides and strings in three languages | Built, translations need review | Previous rules |
+The [campaign](../assets/puzzles/elements.json) runs from the Fool through the Lovers, levels 001–160. See the [playable schedules](campaign.md#schedule) for introductions and the [chapter notes](levels/README.md) for replay evidence.

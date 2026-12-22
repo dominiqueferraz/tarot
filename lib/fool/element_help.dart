@@ -42,13 +42,13 @@ class _HelpMove {
   static Map<HelpMechanic?, List<_HelpMove>> _read(PuzzleCatalog catalog) {
     final examples = <HelpMechanic?, List<_HelpMove>>{};
     final debuts = <HelpMechanic, PuzzleDefinition>{};
-    for (final puzzle in catalog.puzzles.where((p) => p.elements != null)) {
+    for (final puzzle in catalog.puzzles) {
       for (final topic in HelpMechanic.completedElements(puzzle)) {
         debuts.putIfAbsent(topic, () => puzzle);
       }
     }
     for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements != null && p.elements!.guide.isNotEmpty,
+      (p) => p.elements.guide.isNotEmpty,
     )) {
       final deal = ElementDeal(puzzle);
       for (final route in deal.level.guide) {
@@ -163,7 +163,7 @@ class _HelpMove {
       }
     }
     for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements?.suggestions.isNotEmpty == true,
+      (p) => p.elements.suggestions.isNotEmpty,
     )) {
       final deal = ElementDeal(puzzle);
       for (final path in deal.level.suggestions) {
@@ -319,7 +319,6 @@ class _ElementDemo extends StatelessWidget {
                       child: CustomPaint(
                         painter: BoardFootprintPainter(
                           puzzle: move.puzzle,
-                          artwork: artwork,
                           devicePixelRatio: MediaQuery.devicePixelRatioOf(
                             context,
                           ),
@@ -372,10 +371,8 @@ class _ElementDemo extends StatelessWidget {
                                             board,
                                             i,
                                             grid.columns,
-                                            strength: move
-                                                .puzzle
-                                                .elements!
-                                                .stones[i]!,
+                                            strength:
+                                                move.puzzle.elements.stones[i]!,
                                             remaining: wallStrength[i]!,
                                             action: landed ? null : action,
                                             wave: index,

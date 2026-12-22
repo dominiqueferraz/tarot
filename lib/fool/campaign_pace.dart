@@ -24,8 +24,7 @@ class CampaignPace {
 
   RefillPace forPuzzle(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
-    if (level == null ||
-        puzzle.compulsoryMoves > 0 ||
+    if (puzzle.compulsoryMoves > 0 ||
         level.diamondPractice ||
         level.stagedRefills) {
       return RefillPace.standard;
@@ -48,7 +47,6 @@ class CampaignPace {
   }
 
   void record(PuzzleDefinition puzzle, int moves, {required bool won}) {
-    if (puzzle.elements == null) return;
     if (!won) {
       _ease();
     } else {

@@ -14,7 +14,7 @@ void main() {
   test('tutorials include onboarding and compulsory lessons only', () {
     final puzzles = catalog.puzzles;
     for (final (i, puzzle) in puzzles.indexed) {
-      final level = puzzle.elements!;
+      final level = puzzle.elements;
       final tutorial = i < 11 || level.guide.isNotEmpty && !level.optionalGuide;
       expect(
         CampaignTarget.forPuzzle(puzzle).rate,

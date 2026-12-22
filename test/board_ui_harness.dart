@@ -1,5 +1,4 @@
-import 'package:material_ui/material_ui.dart'
-    show MaterialLocalizations, Scaffold, VerticalDivider;
+import 'package:material_ui/material_ui.dart' show Scaffold, VerticalDivider;
 import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,24 +14,13 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
-import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
-import 'package:tarot_squared/fool/puzzle_page.dart';
-import 'package:tarot_squared/fool/tableau_art.dart';
-import 'package:tarot_squared/fool/target_counter.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
 import 'package:tarot_squared/lives_indicator.dart';
 
 final class BoardUiHarness {
-  BoardUiHarness(this.tester, this.deal, this.label);
-
-  final WidgetTester tester;
-  final PuzzleDeal deal;
-  final String label;
-
-  static final grid = find.byKey(const Key('fool-grid'));
-
   static void _verifyWhiteReadout(
     WidgetTester tester,
     Finder item,
@@ -68,14 +56,6 @@ final class BoardUiHarness {
     }
   }
 
-  TableauPainter get painter => tester
-      .widgetList<CustomPaint>(
-        find.descendant(of: grid, matching: find.byType(CustomPaint)),
-      )
-      .map((widget) => widget.painter)
-      .whereType<TableauPainter>()
-      .single;
-
   static void verifyLaunch(
     WidgetTester tester,
     PuzzleDefinition puzzle,
@@ -86,13 +66,10 @@ final class BoardUiHarness {
     expect(preview, findsOneWidget, reason: label);
     final context = tester.element(preview);
     final strings = AppLocalizations.of(context)!;
-    final numbers = MaterialLocalizations.of(context);
     final lives = tester.widget<PhasePreview>(preview).lives;
     final words = puzzleWords(strings, puzzle.textKey);
     final elements = puzzle.elements;
-    final objective = elements == null
-        ? words.objective
-        : elementObjective(strings, puzzle);
+    final objective = elementObjective(strings, puzzle);
     Finder inside(Finder finder) =>
         find.descendant(of: preview, matching: finder);
     final body = inside(find.text(objective));
@@ -126,35 +103,18 @@ final class BoardUiHarness {
     final painting = inside(find.byType(PaintedPuzzleScene));
     expect(painting, findsOneWidget, reason: label);
     final artBounds = tester.getRect(painting);
-    final level = ChapterPainting.levelFor(puzzle);
-    final chapter = ChapterPainting.forLevel(level ?? 0);
-    if (chapter != null) {
-      expect(
-        tester.widget<Text>(titleText).style!.color,
-        chapter.ink,
-        reason: label,
-      );
-      expect(
-        artBounds.size.aspectRatio,
-        closeTo(ChapterPainting.aspectRatio, .001),
-        reason: label,
-      );
-    } else {
-      final scene = GameplayComposition.forScene(puzzle.scene);
-      final bounds = scene.foolVerticalBoundsIn(
-        scene.previewPainting(artBounds.size),
-      );
-      expect(
-        bounds.top,
-        greaterThan(0),
-        reason: '$label character head in preview',
-      );
-      expect(
-        bounds.bottom,
-        lessThan(artBounds.height),
-        reason: '$label character feet in preview',
-      );
-    }
+    final level = int.parse(puzzle.id);
+    final chapter = ChapterPainting.forLevel(level)!;
+    expect(
+      tester.widget<Text>(titleText).style!.color,
+      chapter.ink,
+      reason: label,
+    );
+    expect(
+      artBounds.size.aspectRatio,
+      closeTo(ChapterPainting.aspectRatio, .001),
+      reason: label,
+    );
     final phrase = inside(find.byKey(const Key('phase-story-goal')));
     final phraseBounds = tester.getRect(phrase);
     expect(phraseBounds.width, artBounds.width, reason: label);
@@ -216,9 +176,7 @@ final class BoardUiHarness {
     final image = find.descendant(of: painting, matching: find.byType(Image));
     expect(
       tester.widget<Image>(image).image,
-      AssetImage(
-        chapter?.asset(level!) ?? GameplayPainting.assetFor(puzzle.scene),
-      ),
+      AssetImage(chapter.asset(level)),
       reason: label,
     );
     expect(
@@ -231,9 +189,7 @@ final class BoardUiHarness {
       inside(
         find.byWidgetPredicate(
           (widget) =>
-              widget is CustomPaint &&
-              (widget.painter is BoardFootprintPainter ||
-                  widget.painter is TableauPainter),
+              widget is CustomPaint && widget.painter is BoardFootprintPainter,
         ),
       ),
       findsNothing,
@@ -284,16 +240,10 @@ final class BoardUiHarness {
         words.title,
         strings.puzzleIndex(phaseNumber),
         objective,
-        if (elements != null)
-          for (final goal in elements.goals.entries) ...[
-            if (goal.key.numbered) goal.key.symbol,
-            strings.puzzleIndex(goal.value),
-          ]
-        else
-          for (final target in puzzle.targets.values) ...[
-            targetName(strings, target.label),
-            numbers.formatDecimal(target.quota),
-          ],
+        for (final goal in elements.goals.entries) ...[
+          if (goal.key.numbered) goal.key.symbol,
+          strings.puzzleIndex(goal.value),
+        ],
         strings.moveLimit(puzzle.limit),
         difficultyName(strings, puzzle.difficulty),
         ?countdown,
@@ -302,34 +252,11 @@ final class BoardUiHarness {
       reason: label,
     );
 
-    if (elements != null) {
-      verifyCountdown(
-        tester,
-        ElementDeal(puzzle),
-        inside(find.byType(ElementGoals)),
-      );
-    } else {
-      for (final target in puzzle.targets.values) {
-        final request = target.isExact || target.switchesSuit
-            ? markerRequestLabel(strings, target)
-            : strings.suitAndQuota(
-                suitName(strings, target.suit),
-                target.quota,
-              );
-        expect(
-          inside(
-            find.bySemanticsLabel(
-              strings.labelWithDetail(
-                targetName(strings, target.label),
-                request,
-              ),
-            ),
-          ),
-          findsOneWidget,
-          reason: label,
-        );
-      }
-    }
+    verifyCountdown(
+      tester,
+      ElementDeal(puzzle),
+      inside(find.byType(ElementGoals)),
+    );
   }
 
   static void verifySulfurGuide(WidgetTester tester, ElementDeal deal) {
@@ -408,7 +335,7 @@ final class BoardUiHarness {
       chapter,
       reason: label,
     );
-    expect(world.scene, puzzle.scene, reason: label);
+    expect(world.level, int.parse(puzzle.id), reason: label);
     final screen = tester.getRect(frame);
     final viewport = tester.getRect(find.byType(Scaffold).last);
     expect(screen, viewport, reason: '$label full-screen painting');
@@ -421,103 +348,51 @@ final class BoardUiHarness {
     final tray = tester
         .getRect(find.byKey(world.trayAnchor))
         .shift(-screen.topLeft);
-    if (puzzle.elements != null) {
-      final level = int.parse(puzzle.id);
-      final scene = ChapterPanorama.forLevel(level);
-      final landscape = screen.width > screen.height;
-      expect(world.asset, scene.assetFor(landscape), reason: label);
-      final wide = stage.right < tray.left;
-      final bounds = GameViewport.isLarge(screen.size)
-          ? scene.stageFrame(stage, screen.size)
-          : scene.frame(
-              header,
-              Rect.fromLTWH(0, 0, screen.width, tray.top),
-              centerX: stage.center.dx,
-            );
-      final view = scene.framing(
-        bounds,
-        viewport: screen.size,
-        subjectWidth: stage.width,
-      );
-      final focus = landscape ? scene.wide : scene.near;
-      final scale = view.destination.width / view.source.width;
-      final center =
-          view.destination.left + (focus.center.dx - view.source.left) * scale;
-      expect(center, closeTo(header.center.dx, .01), reason: label);
-      final paintedWidth = focus.width * scale;
-      final paintedHeight = focus.height * scale;
-      expect(
-        paintedWidth,
-        lessThanOrEqualTo(stage.width - 5.99),
-        reason: label,
-      );
-      expect(
-        paintedHeight,
-        lessThanOrEqualTo(bounds.height * .8 + .01),
-        reason: label,
-      );
-      expect(
-        paintedWidth >= stage.width - 6.01 ||
-            paintedHeight >= bounds.height * .8 - .01,
-        isTrue,
-        reason: label,
-      );
-      expect(bounds.top, greaterThan(header.bottom), reason: label);
-      expect(bounds.center.dx, closeTo(header.center.dx, .01), reason: label);
-      if (wide) {
-        expect(stage.right, lessThan(tray.left), reason: label);
-        expect(center + paintedWidth / 2, lessThan(tray.left), reason: label);
-        expect(bounds.bottom, lessThan(screen.height), reason: label);
-      } else {
-        expect(bounds.bottom, lessThan(tray.top), reason: label);
-        expect(bounds.center.dx, closeTo(tray.center.dx, .01), reason: label);
-      }
+    final level = int.parse(puzzle.id);
+    final scene = ChapterPanorama.forLevel(level);
+    final landscape = screen.width > screen.height;
+    expect(world.asset, scene.assetFor(landscape), reason: label);
+    final wide = stage.right < tray.left;
+    final bounds = GameViewport.isLarge(screen.size)
+        ? scene.stageFrame(stage, screen.size)
+        : scene.frame(
+            header,
+            Rect.fromLTWH(0, 0, screen.width, tray.top),
+            centerX: stage.center.dx,
+          );
+    final view = scene.framing(
+      bounds,
+      viewport: screen.size,
+      subjectWidth: stage.width,
+    );
+    final focus = landscape ? scene.wide : scene.near;
+    final scale = view.destination.width / view.source.width;
+    final center =
+        view.destination.left + (focus.center.dx - view.source.left) * scale;
+    expect(center, closeTo(header.center.dx, .01), reason: label);
+    final paintedWidth = focus.width * scale;
+    final paintedHeight = focus.height * scale;
+    expect(paintedWidth, lessThanOrEqualTo(stage.width - 5.99), reason: label);
+    expect(
+      paintedHeight,
+      lessThanOrEqualTo(bounds.height * .8 + .01),
+      reason: label,
+    );
+    expect(
+      paintedWidth >= stage.width - 6.01 ||
+          paintedHeight >= bounds.height * .8 - .01,
+      isTrue,
+      reason: label,
+    );
+    expect(bounds.top, greaterThan(header.bottom), reason: label);
+    expect(bounds.center.dx, closeTo(header.center.dx, .01), reason: label);
+    if (wide) {
+      expect(stage.right, lessThan(tray.left), reason: label);
+      expect(center + paintedWidth / 2, lessThan(tray.left), reason: label);
+      expect(bounds.bottom, lessThan(screen.height), reason: label);
     } else {
-      final window = Rect.fromLTWH(0, 0, screen.width, tray.top);
-      final composition = GameplayComposition.forScene(puzzle.scene);
-      final painting = composition.place(
-        Size(composition.imageAspectRatio, 1),
-        stage,
-        window,
-        header: header,
-      );
-      final figure = composition.foolVerticalBoundsIn(painting);
-      expect(
-        figure.top,
-        greaterThan(header.bottom),
-        reason: '$label character below header',
-      );
-      expect(
-        figure.bottom,
-        lessThan(tray.top),
-        reason: '$label character above tray',
-      );
-      if (puzzle.scene == PuzzleScene.winter050) {
-        final sign = composition.goals[TargetLabel.harbourLamp]!;
-        final signTop = painting.top + sign.top * painting.height;
-        final signBottom = painting.top + sign.bottom * painting.height;
-        expect(
-          signTop,
-          greaterThan(header.bottom),
-          reason: '$label Archive sign below header',
-        );
-        expect(
-          signBottom,
-          lessThan(tray.top),
-          reason: '$label Archive sign above tray',
-        );
-      }
-      expect(
-        painting.size.aspectRatio,
-        closeTo(composition.imageAspectRatio, .001),
-        reason: label,
-      );
-      expect(painting.center.dx, closeTo(screen.width / 2, .01), reason: label);
-      expect(
-        painting.width,
-        lessThanOrEqualTo(screen.width + .01),
-        reason: label,
-      );
+      expect(bounds.bottom, lessThan(tray.top), reason: label);
+      expect(bounds.center.dx, closeTo(tray.center.dx, .01), reason: label);
     }
     expect(
       tester.getRect(grid).top,
@@ -617,7 +492,7 @@ final class BoardUiHarness {
     ]) {
       expect(inset, closeTo(10, .01), reason: label);
     }
-    if (world.chapter != null && GameViewport.isLarge(screen.size)) {
+    if (GameViewport.isLarge(screen.size)) {
       expect(bounds.size.longestSide, lessThanOrEqualTo(480.01), reason: label);
       expect(art.height, greaterThanOrEqualTo(53.99), reason: label);
       if (wide) {
@@ -815,276 +690,6 @@ final class BoardUiHarness {
     expect(tester.takeException(), isNull, reason: label);
   }
 
-  void verify() {
-    final puzzle = deal.puzzle;
-    final size = puzzle.size;
-    verifyScene(tester, puzzle, grid, label);
-    final bounds = tester.getRect(grid);
-    final pitch = bounds.width / size.columns;
-    final media = MediaQueryData.fromView(tester.view);
-    final safeWindow = Rect.fromLTRB(
-      media.padding.left,
-      media.padding.top,
-      media.size.width - media.padding.right,
-      media.size.height - media.padding.bottom,
-    );
-    final strings = AppLocalizations.of(tester.element(grid))!;
-    expect(painter.puzzle.id, puzzle.id, reason: label);
-    expect(bounds.height, closeTo(pitch * size.rows, .01), reason: label);
-    expect(
-      pitch,
-      greaterThanOrEqualTo(media.size.width >= 580 ? 36 : 22),
-      reason: label,
-    );
-    _inside(bounds, safeWindow, 'grid');
-    if (media.size.width < media.size.height) {
-      expect(
-        bounds.center.dx,
-        closeTo(safeWindow.center.dx, .01),
-        reason: label,
-      );
-    }
-
-    final moves = find.byKey(const Key('board-moves'));
-    final top = _verifyBoardTop(tester, bounds, label);
-    final moveBadge = top.moves;
-    final moveText = tester.getRect(moves);
-    final moveStyle = _readoutStyle(tester, moves, '$label move count');
-    expect(
-      tester.widget<Text>(moves).data,
-      strings.puzzleIndex(deal.movesLeft),
-      reason: label,
-    );
-    expect(moveStyle.height, closeTo(1.06, .001), reason: label);
-    expect(
-      moveText.left - moveBadge.left,
-      closeTo(moveBadge.right - moveText.right, .01),
-      reason: label,
-    );
-    expect(
-      moveText.top - moveBadge.top,
-      closeTo(moveBadge.bottom - moveText.bottom, .01),
-      reason: label,
-    );
-    expect(
-      find.bySemanticsLabel(strings.movesRemaining(deal.movesLeft)),
-      findsOneWidget,
-      reason: label,
-    );
-
-    final rail = Rect.fromLTRB(
-      top.readout.left,
-      safeWindow.top,
-      top.moves.right,
-      bounds.top,
-    );
-    final suitPanel = tester.getRect(find.byKey(const Key('fool-suit-panel')));
-    final suitBadge = top.readout;
-    _inside(suitPanel, suitBadge, 'suit panel');
-    _inside(suitBadge, rail, 'suit rail');
-    expect(suitPanel.left, closeTo(bounds.left, .01), reason: label);
-    expect(suitBadge.right, lessThan(moveBadge.left), reason: label);
-    _inside(moveBadge, rail, 'move badge');
-    _inside(moveText, moveBadge, 'move text');
-    expect(suitPanel.right, lessThan(moveBadge.left), reason: label);
-    expect(
-      suitPanel.center.dy,
-      closeTo(moveBadge.center.dy, .01),
-      reason: label,
-    );
-
-    final railKeys = {
-      for (final target in puzzle.targets.values)
-        target.isExact
-            ? 'puzzle-card-${target.suit.name}-${target.rank}'
-            : 'puzzle-suit-${target.suit.name}',
-    };
-    final railIcons = <Rect>[];
-    for (final key in railKeys) {
-      final icon = find.byKey(Key(key));
-      expect(icon, findsOneWidget, reason: '$label $key');
-      final rect = tester.getRect(icon);
-      _inside(rect, suitPanel, key);
-      expect(rect.center.dy, closeTo(suitPanel.center.dy, .01), reason: label);
-      railIcons.add(rect);
-    }
-    railIcons.sort((left, right) => left.left.compareTo(right.left));
-    if (railIcons.length > 1) {
-      final gap = railIcons[1].left - railIcons[0].right;
-      expect(gap, greaterThan(0), reason: label);
-      for (var i = 1; i < railIcons.length; i++) {
-        expect(
-          railIcons[i].left - railIcons[i - 1].right,
-          closeTo(gap, .01),
-          reason: label,
-        );
-      }
-    }
-    final deck = find.byKey(const Key('open-power-deck'));
-    if (deal.linkAvailable) {
-      expect(deck, findsOneWidget, reason: label);
-      final deckBounds = tester.getRect(deck);
-      _inside(deckBounds, rail, 'power deck');
-      expect(
-        deckBounds.left,
-        greaterThanOrEqualTo(suitPanel.right),
-        reason: label,
-      );
-      expect(
-        deckBounds,
-        rectMoreOrLessEquals(top.control!, epsilon: .01),
-        reason: label,
-      );
-      final face = find.byKey(const Key('power-deck-face'));
-      _verifyWhiteReadout(tester, face, label);
-      expect(
-        tester.getRect(face).height,
-        closeTo(moveBadge.height, .01),
-        reason: label,
-      );
-    } else {
-      expect(deck, findsNothing, reason: label);
-    }
-
-    final targetIcons = find.descendant(
-      of: find.byType(PuzzlePage),
-      matching: find.byWidgetPredicate(
-        (widget) =>
-            widget is CustomPaint &&
-            widget.key is ValueKey<String> &&
-            (widget.key! as ValueKey<String>).value.startsWith('target-suit-'),
-      ),
-    );
-    expect(targetIcons, findsNWidgets(puzzle.targets.length), reason: label);
-    for (final MapEntry(key: cell, value: target) in puzzle.targets.entries) {
-      final key = size.cellLabel(cell);
-      final position = deal.markerCells[cell] ?? cell;
-      final cellBounds = Rect.fromLTWH(
-        bounds.left + size.columnOf(position) * pitch,
-        bounds.top + size.rowOf(position) * pitch,
-        pitch,
-        pitch,
-      );
-      final icon = find.byKey(Key('target-suit-$key'));
-      final value = find.byKey(Key('target-value-$key'));
-      final counter = find.byKey(Key('target-counter-$key'));
-      final iconBounds = tester.getRect(icon);
-      final counterBounds = tester.getRect(counter);
-      final counterText = tester.getRect(value);
-      final placement = tester.widget<BoardTargetCounter>(counter).placement;
-      final fixture = targetCellRect(
-        placement.fixtureBounds,
-        pitch,
-        origin: cellBounds.topLeft,
-      );
-      final markerPainter =
-          tester.widget<CustomPaint>(icon).painter! as RankedPipsPainter;
-      final counterStyle = _readoutStyle(
-        tester,
-        value,
-        '$label $key target count',
-      );
-      final progress = deal.progressAt(cell);
-
-      expect(markerPainter.suit, target.suit, reason: '$label $key');
-      expect(markerPainter.rank, target.rank, reason: '$label $key');
-      expect(
-        iconBounds.width,
-        greaterThanOrEqualTo(pitch * .29),
-        reason: '$label $key',
-      );
-      expect(
-        iconBounds.height,
-        greaterThanOrEqualTo(pitch * .29),
-        reason: '$label $key',
-      );
-      expect(
-        iconBounds.center.dx,
-        greaterThan(cellBounds.center.dx),
-        reason: '$label $key',
-      );
-      expect(
-        iconBounds.center.dy,
-        lessThan(cellBounds.center.dy),
-        reason: '$label $key',
-      );
-      final insetCell = cellBounds.deflate(pitch * .07);
-      _inside(iconBounds, insetCell, '$key suit');
-      _inside(counterBounds, insetCell, '$key badge');
-      _inside(fixture, insetCell, '$key fixture');
-      _inside(counterText, counterBounds, '$key text');
-      expect(
-        iconBounds.deflate(.01).overlaps(counterBounds),
-        isFalse,
-        reason: '$label $key',
-      );
-      expect(
-        iconBounds.deflate(.01).overlaps(fixture),
-        isFalse,
-        reason: '$label $key',
-      );
-      expect(
-        counterBounds.deflate(.01).overlaps(fixture),
-        isFalse,
-        reason: '$label $key',
-      );
-      expect(
-        counterText.center.dx,
-        closeTo(counterBounds.center.dx, .01),
-        reason: '$label $key',
-      );
-      expect(
-        counterStyle.fontFamily,
-        moveStyle.fontFamily,
-        reason: '$label $key',
-      );
-      expect(
-        counterStyle.fontSize,
-        inInclusiveRange(11, 16),
-        reason: '$label $key',
-      );
-      expect(
-        counterStyle.height,
-        closeTo(placement.stacked ? 1.18 : 1.06, .001),
-        reason: '$label $key',
-      );
-      expect(
-        tester.widget<Text>(value).data?.replaceFirst('\n', '/'),
-        strings.targetProgress(progress, target.quota),
-        reason: '$label $key',
-      );
-
-      final targetLabel = targetName(strings, target.label);
-      final goal = puzzle.groupsTraces
-          ? strings.labelWithDetail(
-              targetLabel,
-              markerRequestLabel(strings, target, progress: progress),
-            )
-          : strings.labelWithDetail(
-              strings.namedTargetProgress(
-                targetLabel,
-                strings.targetProgress(progress, target.quota),
-              ),
-              suitName(strings, target.suit),
-            );
-      final semantics = strings.labelWithDetail(
-        size.cellLabel(position),
-        target.aimDirection == null
-            ? goal
-            : strings.labelWithDetail(
-                goal,
-                aimDirectionName(strings, target.aimDirection!),
-              ),
-      );
-      expect(
-        find.bySemanticsLabel(semantics),
-        findsOneWidget,
-        reason: '$label $key',
-      );
-    }
-    expect(tester.takeException(), isNull, reason: label);
-  }
-
   static TextStyle _readoutStyle(
     WidgetTester tester,
     Finder finder,
@@ -1101,20 +706,5 @@ final class BoardUiHarness {
     );
     expect(style.fontFamily, 'Baskerville', reason: name);
     return style;
-  }
-
-  void _inside(Rect content, Rect area, String name) {
-    expect(content.isEmpty, isFalse, reason: '$label $name');
-    final tolerance = area.inflate(.01);
-    expect(
-      tolerance.contains(content.topLeft),
-      isTrue,
-      reason: '$label $name: $content in $area',
-    );
-    expect(
-      tolerance.contains(content.bottomRight),
-      isTrue,
-      reason: '$label $name: $content in $area',
-    );
   }
 }

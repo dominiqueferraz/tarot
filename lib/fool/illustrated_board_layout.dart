@@ -2,7 +2,6 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
-import '../artwork.dart';
 import '../dialogs.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -27,7 +26,6 @@ Key gameplaySceneKey(PuzzleScene scene) => ValueKey(switch (scene) {
 class IllustratedBoardLayout extends StatefulWidget {
   const IllustratedBoardLayout({
     required this.puzzle,
-    required this.artwork,
     required this.phase,
     required this.title,
     required this.objective,
@@ -37,26 +35,19 @@ class IllustratedBoardLayout extends StatefulWidget {
     required this.remaining,
     this.control,
     required this.board,
-    this.headerStatus = const SizedBox.shrink(),
-    this.feedback = GameplayPainting.noFeedback,
-    this.animation,
     this.result,
     super.key,
   });
 
   final PuzzleDefinition puzzle;
-  final Artwork artwork;
   final int phase;
   final String title, objective;
   final VoidCallback onBack, onHelp;
-  final Widget headerStatus;
   final Widget Function(double width) goals;
   final int remaining;
   final Widget? control;
   final Widget Function(double width, bool showResult) board;
   final Widget Function()? result;
-  final Map<TargetLabel, PaintedTargetFeedback> Function() feedback;
-  final Listenable? animation;
 
   @override
   State<IllustratedBoardLayout> createState() => _IllustratedBoardLayoutState();
@@ -70,25 +61,19 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
     final safe = MediaQuery.paddingOf(context);
-    final archive = widget.puzzle.elements == null;
-    final chapter = archive
-        ? ChapterPainting.fool
-        : ChapterPainting.forLevel(widget.phase) ?? ChapterPainting.fool;
+    final chapter =
+        ChapterPainting.forLevel(widget.phase) ?? ChapterPainting.fool;
     final header = ChapterTheme(
       chapter: chapter,
       child: _chapterHeader(strings, chapter),
     );
     return Scaffold(
       body: GameplayPainting(
-        scene: widget.puzzle.scene,
-        level: ChapterPainting.levelFor(widget.puzzle),
-        artwork: widget.artwork,
+        level: widget.phase,
         artAnchor: _artAnchor,
         landscape: MediaQuery.orientationOf(context) == Orientation.landscape,
         headerAnchor: _headerAnchor,
         trayAnchor: _trayAnchor,
-        feedback: widget.feedback,
-        animation: widget.animation,
         child: SafeArea(
           minimum: EdgeInsets.fromLTRB(safe.left + 6, 5, safe.right + 6, 9),
           child: _large
@@ -102,25 +87,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                       padding: const EdgeInsets.symmetric(horizontal: 1),
                       child: header,
                     ),
-                    if (archive)
-                      Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: ConstrainedBox(
-                          constraints: const BoxConstraints(
-                            minHeight: BoardStyle.headingStatusHeight,
-                            maxWidth: BoardStyle.headerWidth - 24,
-                          ),
-                          child: widget.headerStatus,
-                        ),
-                      ),
                     Expanded(
-                      child: Padding(
-                        padding: archive
-                            ? const EdgeInsets.only(top: 3, bottom: 7)
-                            : EdgeInsets.zero,
-                        child: LayoutBuilder(
-                          builder: (context, box) => _boardArea(chapter, box),
-                        ),
+                      child: LayoutBuilder(
+                        builder: (context, box) => _boardArea(chapter, box),
                       ),
                     ),
                   ],
@@ -206,14 +175,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         BoardStyle.readoutHeight -
         3 * inset -
         BoardStyle.sceneGap;
-    final reserved = widget.puzzle.elements == null
-        ? BoardStyle.headingStatusHeight
-        : 0.0;
     final gridSpace = available - (_inlineNumber ? _numberOverhang : 0);
-    final minScene = math.min(
-      BoardStyle.minSceneHeight - reserved,
-      gridSpace * .2,
-    );
+    final minScene = math.min(BoardStyle.minSceneHeight, gridSpace * .2);
     final boardWidth = math.min(
       box.maxWidth - 2 * inset,
       (gridSpace - minScene) * grid.aspectRatio,
@@ -246,15 +209,10 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         : content;
   }
 
-  bool get _large =>
-      GameViewport.isLarge(MediaQuery.sizeOf(context)) &&
-      widget.puzzle.elements != null;
+  bool get _large => GameViewport.isLarge(MediaQuery.sizeOf(context));
   bool get _compact => MediaQuery.sizeOf(context).height < 720;
   bool get _inlineNumber =>
-      widget.puzzle.elements != null &&
-      !_large &&
-      _compact &&
-      MediaQuery.paddingOf(context).horizontal > 0;
+      !_large && _compact && MediaQuery.paddingOf(context).horizontal > 0;
   double get _medallion => _compact ? 50 : 58;
   double get _numberOverhang => _medallion - 13;
   double get _numberOffset => _inlineNumber ? 0 : _numberOverhang;

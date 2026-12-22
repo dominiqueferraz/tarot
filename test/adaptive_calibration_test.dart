@@ -149,7 +149,7 @@ void main() {
     'a third attempt offsets reduced support without changing the move cap',
     () {
       final h = History(System.adaptive)..support = -2;
-      final p = puzzles.firstWhere((p) => p.elements!.guide.isEmpty);
+      final p = puzzles.firstWhere((p) => p.elements.guide.isEmpty);
       for (final retry in [0, 1, 2]) {
         final d = TrialDeal(p, h, retry);
         d.prepare(visible(d), [0]);

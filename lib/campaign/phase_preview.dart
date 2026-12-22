@@ -9,7 +9,6 @@ import '../fool/chapter_painting.dart';
 import '../fool/painted_puzzle_scene.dart';
 import '../fool/puzzle_definition.dart';
 import '../fool/puzzle_presentation.dart';
-import '../fool/tableau_art.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../lives.dart';
@@ -92,16 +91,12 @@ class PhasePreview extends StatelessWidget {
                   padding: EdgeInsets.only(bottom: bestStars == null ? 0 : 21),
                   child: AspectRatio(
                     key: const Key('phase-illustration'),
-                    aspectRatio: level == null
-                        ? PaintedPuzzleScene.aspectRatio
-                        : ChapterPainting.aspectRatio,
+                    aspectRatio: ChapterPainting.aspectRatio,
                     child: CustomPaint(
                       foregroundPainter: _SceneFrame(chapter),
                       child: PaintedPuzzleScene(
                         key: const Key('phase-scene'),
-                        scene: puzzle.scene,
-                        level: level,
-                        artwork: artwork,
+                        level: level!,
                       ),
                     ),
                   ),
@@ -118,9 +113,7 @@ class PhasePreview extends StatelessWidget {
               key: const Key('phase-story-goal'),
               fit: BoxFit.scaleDown,
               child: Text(
-                puzzle.elements == null
-                    ? words.objective
-                    : elementObjective(strings, puzzle),
+                elementObjective(strings, puzzle),
                 style: bodyType.copyWith(
                   fontSize: 18,
                   fontStyle: FontStyle.italic,
@@ -137,11 +130,9 @@ class PhasePreview extends StatelessWidget {
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 9),
-                child: puzzle.elements == null
-                    ? _PhaseTargets(artwork: artwork, puzzle: puzzle)
-                    : Center(
-                        child: ElementGoals(puzzle, artwork, preview: true),
-                      ),
+                child: Center(
+                  child: ElementGoals(puzzle, artwork, preview: true),
+                ),
               ),
             ),
             Row(
@@ -325,73 +316,4 @@ class _PreviewReadout extends StatelessWidget {
       ),
     ],
   );
-}
-
-class _PhaseTargets extends StatelessWidget {
-  const _PhaseTargets({required this.artwork, required this.puzzle});
-
-  final Artwork artwork;
-  final PuzzleDefinition puzzle;
-
-  @override
-  Widget build(BuildContext context) {
-    final strings = AppLocalizations.of(context)!;
-    final numbers = MaterialLocalizations.of(context);
-    return Wrap(
-      alignment: WrapAlignment.center,
-      spacing: 6,
-      runSpacing: 6,
-      children: [
-        for (final target in puzzle.targets.values)
-          Semantics(
-            label: strings.labelWithDetail(
-              targetName(strings, target.label),
-              (target.isExact || target.switchesSuit)
-                  ? markerRequestLabel(strings, target)
-                  : strings.suitAndQuota(
-                      suitName(strings, target.suit),
-                      target.quota,
-                    ),
-            ),
-            excludeSemantics: true,
-            child: SizedBox(
-              width: 104,
-              child: Column(
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Row(
-                      spacing: 3,
-                      children: [
-                        SizedBox.square(
-                          dimension: 24,
-                          child: CustomPaint(
-                            painter: target.isExact
-                                ? RankedPipsPainter(
-                                    artwork,
-                                    target.suit,
-                                    target.requirements.values.single,
-                                  )
-                                : SuitPainter(artwork, {target.suit}),
-                          ),
-                        ),
-                        Text(
-                          numbers.formatDecimal(target.quota),
-                          style: boardValueType(17),
-                        ),
-                      ],
-                    ),
-                  ),
-                  Text(
-                    targetName(strings, target.label),
-                    textAlign: TextAlign.center,
-                    style: labelType.copyWith(fontSize: 12),
-                  ),
-                ],
-              ),
-            ),
-          ),
-      ],
-    );
-  }
 }

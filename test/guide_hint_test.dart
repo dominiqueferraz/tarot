@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/fool/guide_hint.dart';
-import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 
 void main() {

@@ -6,9 +6,9 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 | Information | Home |
 |---|---|
-| Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json), [marker archive](../../assets/puzzles/fool.json) and [ranked playtest](../../assets/puzzles/marks.json) |
+| Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [marker replays](../../test/campaign_replays.dart), [calibration](../../test/campaign_calibration.dart), and [ranked replays](../../test/marks_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -469,7 +469,7 @@ The [move-order checks](../../test/element_move_orders_test.dart) found winning 
 
 ### Building requested ranks
 
-The [campaign](../../assets/puzzles/elements.json) revision raised starting quotas on 117 boards. All 140 playable deals pass the [minimum quota checks](../../test/element_campaign_test.dart). The [archive check](../../test/fool_deal_test.dart) includes the revised Drawbridge. The rank supply change affects 016–140. Move limits changed on 113 boards. All tiers, seeds and board dimensions stayed the same.
+The [campaign](../../assets/puzzles/elements.json) revision raised starting quotas on 117 boards. All 140 playable deals pass the [minimum quota checks](../../test/element_campaign_test.dart). The rank supply change affects 016–140. Move limits changed on 113 boards. All tiers, seeds and board dimensions stayed the same.
 
 The [card checks](../../test/element_campaign_test.dart) inspect the arrivals before each blast and after the final fall on saved routes. The [move-order checks](../../test/element_move_orders_test.dart) exercise alternatives after the compulsory strokes. The [English Scenic touch replay](../../test/element_touch_replay.dart) covered all 140 levels at 393 × 852 Android widget dimensions. A separate iOS simulator run played the five-goal deal on 042 through to the win screen.
 

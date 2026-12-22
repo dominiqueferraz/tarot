@@ -45,7 +45,7 @@ void main() {
     final shores = <String>{};
     expect(puzzles.length, greaterThanOrEqualTo(140));
     for (final p in puzzles) {
-      final i = int.parse(p.id), l = p.elements!;
+      final i = int.parse(p.id), l = p.elements;
       if (i < 121) expect(l.hasTin, isFalse);
       if (i < 126) expect(l.maxRank, lessThan(7));
       if (i < 131) {
@@ -77,11 +77,8 @@ void main() {
       expect(l.guide.isNotEmpty, i == 121 || i == 131);
       expect(l.maxRank, i < 126 ? 6 : 7);
     }
-    expect(
-      puzzles[125].elements!.goals.containsKey(ElementTile.seven),
-      isFalse,
-    );
-    expect(puzzles[125].elements!.opening.any((t) => t.rank == 7), isTrue);
+    expect(puzzles[125].elements.goals.containsKey(ElementTile.seven), isFalse);
+    expect(puzzles[125].elements.opening.any((t) => t.rank == 7), isTrue);
     expect(catalog.unlockedIndex('cleared:120'), 120);
   });
 

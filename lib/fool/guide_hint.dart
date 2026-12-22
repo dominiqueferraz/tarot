@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/widgets.dart';
 
 import '../visuals.dart';
-import 'puzzle_deal.dart';
+import 'puzzle_definition.dart';
 
 class GuideHint extends StatelessWidget {
   const GuideHint({

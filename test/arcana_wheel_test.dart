@@ -45,7 +45,7 @@ Future<void> checkEarnedWheel(
   final board = tester.getRect(find.byKey(const Key('element-board')));
   final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
   final pitch = board.width / puzzle.size.columns;
-  final opening = puzzle.elements!.opening;
+  final opening = puzzle.elements.opening;
   Offset center(int cell) =>
       board.topLeft +
       Offset(
@@ -56,7 +56,7 @@ Future<void> checkEarnedWheel(
       find.byKey(ValueKey('arcana-choice-${card.name}'));
   final legal = [
     for (var i = 0; i < opening.length; i++)
-      if (opening[i].pip && !puzzle.elements!.roots.contains(i)) i,
+      if (opening[i].pip && !puzzle.elements.roots.contains(i)) i,
   ];
   final heldPip = await tester.startGesture(center(legal.first));
   await tester.pump(const Duration(milliseconds: 650));

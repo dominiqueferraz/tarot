@@ -150,14 +150,14 @@ class ElementDeal {
     this.legacySparkMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
-       level = puzzle.elements!,
-       board = [...puzzle.elements!.opening],
-       rooted = Set.of(puzzle.elements!.roots),
-       presses = Set.of(puzzle.elements!.presses),
-       _wallStrength = Map.of(puzzle.elements!.stones),
+       level = puzzle.elements,
+       board = [...puzzle.elements.opening],
+       rooted = Set.of(puzzle.elements.roots),
+       presses = Set.of(puzzle.elements.presses),
+       _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
-           (puzzle.elements!.guide.isEmpty ? refillSeed : null) ??
-           puzzle.elements!.seed;
+           (puzzle.elements.guide.isEmpty ? refillSeed : null) ??
+           puzzle.elements.seed;
 
   final PuzzleDefinition puzzle;
   final RefillPace pace;

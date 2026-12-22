@@ -48,7 +48,6 @@ abstract final class BoardStyle {
   static const readoutHeight = statusHeight - 4;
   static const railGap = trayInset - (statusHeight - readoutHeight) / 2;
   static const goalIconSize = 24.0;
-  static const headingStatusHeight = 24.0;
 
   static const controlSize = 56.0;
   static const tileUnits = 100.0;
@@ -107,41 +106,6 @@ class GameMotion extends InheritedWidget {
 }
 
 abstract final class BoardMotion {
-  static const fall = Duration(milliseconds: 530);
-  static const caneFall = Duration(milliseconds: 900);
-  static const scene = Duration(milliseconds: 720);
-  static const rejected = Duration(milliseconds: 180);
-  static const guideLead = .40;
-  static const guideStep = .33;
-  static const guidePause = 1.05;
-  static const fadeCueFraction = .60;
-  static const _ordinaryRelease = .22;
-  static const _ordinarySwapStart = .70;
-
-  static double releaseFraction(bool caneMotion) =>
-      caneMotion ? .56 : _ordinaryRelease;
-
-  static double markerSwapStart(double release) =>
-      release +
-      (1 - release) *
-          (_ordinarySwapStart - _ordinaryRelease) /
-          (1 - _ordinaryRelease);
-
-  static double markerSwapProgress(
-    double frame,
-    int index,
-    int count, {
-    required double release,
-  }) {
-    final start = markerSwapStart(release);
-    final slice = (1 - start) / count;
-    return Interval(
-      start + index * slice,
-      start + (index + 1) * slice,
-      curve: Curves.easeInOut,
-    ).transform(frame);
-  }
-
   static double refillOffset(int rows, double progress) {
     if (rows == 0 || progress >= 1) return 0;
     const landing = .66;

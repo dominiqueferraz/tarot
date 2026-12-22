@@ -37,9 +37,8 @@ flutter:
     - assets/decks/engraved/illustrations/
     - assets/paper-grain.png
     - assets/audio/
-    - assets/puzzles/
+    - assets/puzzles/elements.json
     - assets/art/
-    - assets/art/scenes/
     - assets/art/chapters/
     - assets/art/panoramas/
     - assets/art/path/

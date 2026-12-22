@@ -192,11 +192,7 @@ The Fool follows a lit trail to a river. A ferry, a map and a repaired bridge op
 
 ### 0 · The Fool · 001–024
 
-The current prologue follows the [playable schedule](#playable-fool-schedule). The following sheet records the ranked archive.
-
-- **Trump.** The Fool and its canes, at 016.
-- **Debuts.** Core rules 001 · water 002 · requests 006 · diamonds 011 · moving targets 021. Rank limit Four.
-- **Story.** Light the trail and the quay, turn the mill, pay the fares, lower the drawbridge, free the moorings and bring a traveller across.
+See the [playable schedule](#playable-fool-schedule) for the prologue and its introductions.
 - **Levels.** [The Fool's levels](levels/00-the-fool.md)
 
 ### I · The Magician · 025–050

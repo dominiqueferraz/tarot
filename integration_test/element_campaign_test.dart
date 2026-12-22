@@ -10,7 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
-import 'package:tarot_squared/fool/puzzle_deal.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
@@ -349,33 +349,6 @@ void main() {
       }
     }
   });
-  if (capture) {
-    testWidgets('captures the original illustrated levels for comparison', (
-      tester,
-    ) async {
-      final catalog = PuzzleCatalog.parse(
-        await rootBundle.loadString('assets/puzzles/fool.json'),
-      );
-      final artwork = await Artwork.load();
-      for (final id in ['001', '010', '016', '021']) {
-        final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            key: ValueKey(id),
-            catalog: catalog,
-            artwork: artwork,
-            initialCardEdition: CardEdition.engraved,
-            initialLanguage: 'en',
-            unlockedPuzzle: id,
-          ),
-        );
-        await tester.pumpAndSettle();
-        await openPhase(tester, id);
-        BoardUiHarness(tester, PuzzleDeal(puzzle), 'archived $id').verify();
-        await captureOpening('original-$id');
-      }
-    });
-  }
   testWidgets(
     'plays the Fool and Magician paths',
     (tester) => replayElementChapter(

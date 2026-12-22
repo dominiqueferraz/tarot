@@ -65,8 +65,8 @@ void main() {
   test('the first free move has standard assistance until there is evidence of struggle', () {
     final puzzle = puzzles.firstWhere(
       (p) =>
-          p.elements!.guide.isEmpty &&
-          p.elements!.goals.keys.any((g) => g.numbered),
+          p.elements.guide.isEmpty &&
+          p.elements.goals.keys.any((g) => g.numbered),
     );
     for (final base in [-2, 0, 2]) {
       final h = History(System.adaptive)..support = base;
@@ -156,8 +156,8 @@ void main() {
   test('rank recovery can respond to a missed opportunity without a hint', () {
     final puzzle = puzzles.firstWhere(
       (p) =>
-          p.elements!.guide.isEmpty &&
-          p.elements!.goals.keys.any((t) => t.numbered),
+          p.elements.guide.isEmpty &&
+          p.elements.goals.keys.any((t) => t.numbered),
     );
     final h = History(System.adaptive)..support = -2;
     final d = ReturnDeal(puzzle, h, 0, ReturnWindow(60))..dry = 1;
@@ -167,6 +167,6 @@ void main() {
     expect(d.levelShift, 1);
     expect(h.support, -2);
     expect(visible(d).hint, isNull);
-    expect(d.board, puzzle.elements!.opening);
+    expect(d.board, puzzle.elements.opening);
   });
 }

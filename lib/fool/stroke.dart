@@ -200,3 +200,5 @@ class BoardSize {
 }
 
 bool _between(int value, int a, int b) => (value - a) * (value - b) <= 0;
+
+enum StrokeShape { rectangle, diamond }

@@ -91,7 +91,7 @@ void main() {
         (value) async => saved = value,
         history: history,
       );
-      final deal = active.elements!;
+      final deal = active.elements;
       for (var i = 0; i < 3; i++) {
         final path = deal.options().first.path;
         expect(deal.play(path), isTrue);
@@ -106,19 +106,19 @@ void main() {
         null,
         history: afterRestart,
       )!;
-      expect(resumed.elements!.pace, RefillPace.blazing);
-      expect(resumed.elements!.board, deal.board);
-      while (!resumed.elements!.finished) {
-        final d = resumed.elements!;
+      expect(resumed.elements.pace, RefillPace.blazing);
+      expect(resumed.elements.board, deal.board);
+      while (!resumed.elements.finished) {
+        final d = resumed.elements;
         final options = d.options().toList()
           ..sort((a, b) => d.gains(a).compareTo(d.gains(b)));
         final path = options.first.path;
         expect(d.play(path), isTrue);
         resumed.move(path);
       }
-      expect(resumed.elements!.won, isFalse);
+      expect(resumed.elements.won, isFalse);
       resumed.restart();
-      expect(resumed.elements!.pace, RefillPace.standard);
+      expect(resumed.elements.pace, RefillPace.standard);
       final replay = ActiveDeal.restore(
         saved!,
         catalog,

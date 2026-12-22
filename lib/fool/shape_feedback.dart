@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 
 import '../campaign/cascade_audio.dart';
-import 'stroke_checker.dart';
+import 'stroke.dart';
 
 class ShapeFeedback {
   ShapeFeedback(this.onClose);

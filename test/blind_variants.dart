@@ -127,7 +127,7 @@ List<String> _run(Variant variant, int draw, int count) {
         s.productive,
         s.combos,
         s.diversity.toStringAsFixed(3),
-        puzzles[i].elements!.seed != _campaign[i].elements!.seed,
+        puzzles[i].elements.seed != _campaign[i].elements.seed,
         s.families,
         s.mixed,
         s.openings.entries.map((e) => '${e.key}=${e.value}').join(' '),

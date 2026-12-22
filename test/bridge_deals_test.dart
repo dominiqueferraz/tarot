@@ -33,7 +33,7 @@ void main() {
     final masks = <String>{};
     for (final puzzle in levels) {
       final number = int.parse(puzzle.id);
-      final level = puzzle.elements!;
+      final level = puzzle.elements;
       if (number < 101) {
         expect(level.ironCells, isEmpty, reason: puzzle.id);
       }

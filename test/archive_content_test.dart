@@ -22,6 +22,18 @@ void main() {
     }
   });
 
+  test('the bundle contains only the playable catalog', () async {
+    final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
+    expect(
+      manifest.listAssets().where((path) => path.startsWith('assets/puzzles/')),
+      [PuzzleCatalog.assetPath],
+    );
+    expect(
+      () => PuzzleCatalog.parse('{"version":2,"puzzles":[]}'),
+      throwsFormatException,
+    );
+  });
+
   test('README and paintings cover the playable campaign', () async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString('assets/puzzles/elements.json'),

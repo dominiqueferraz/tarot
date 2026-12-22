@@ -62,24 +62,6 @@ Four versions of scoring were built and measured on the playtest boards.
 | Rank is reach: a made card flies to a target, exact distance counts double | Balanced in automated play. Playtested as too confusing: direction, distance and sums in one gesture. |
 | **Draw into targets, rank is jump, clear-only shapes** | Current |
 
-## Early measurements of ranked play
-
-Early campaign probes on an earlier revision of the [playtest catalog](../assets/puzzles/marks.json), ranks 60/25/15, limit Three.
-
-| Level | Goal | Fastest clear found, of the limit | Turns with a possible delivery |
-|---|---:|---|---:|
-| 001, Aces | 20 | 16 of 24: 10 deliveries, 5 shapes, 1 other trace | 78% |
-| 002, Aces | 20 | 13 of 24: 10 deliveries, 3 shapes | 66% |
-| 003, Aces | 20 | 20 of 24: 10 deliveries, 10 shapes | 50% |
-| 004 | 30 | 18 of 24: 11 deliveries, 7 shapes | 100% |
-| 005 | 25 | 19 of 24: 9 deliveries, 10 shapes | 44% |
-| 006, requests | 5 and 10 cards | 22 of 30: 15 deliveries, 7 shapes | 78% |
-| 007, powers | 15 and 20 | 24 of 30: 14 deliveries, 8 shapes, 2 other traces | 92% |
-| 008, powers and pivots | 20 and 25 | 22 of 30: 17 deliveries, 5 shapes | 85% |
-| 009, powers and diamonds | 20 and 20 | 21 of 30: 14 deliveries, 6 squares, 1 diamond | 81% |
-
-The first playtest found 001 and 002 asked for too much thought, so that iteration opened and refilled 001–003 with Aces only. Their jump lessons use the Two made earlier in the same trace. When only the refill was Aces, 114 of 200, 66 of 81 and 180 of 256 squares and rectangles were legal per turn. Every delivery needs two cards and a straight last step. Availability comes from random play before the goals were set. Without the straight step, a delivery was possible on 78% to 100% of turns and shapes were rarely needed. On 009 the refill limit took legal diamonds from 91% of turns to 51%, measured under the reach rules.
-
 ## Open questions
 
 1. **Are deliveries balanced?** 004 allows one on every random turn, and 005 on 44%. Adjust their terrain and supply.

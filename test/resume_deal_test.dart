@@ -15,8 +15,6 @@ import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'campaign_replays.dart' show campaignClears;
-import 'fool_deal_test.dart' as fool;
 import 'app_test.dart' show english, openPhase;
 
 void main() {
@@ -54,32 +52,12 @@ void main() {
             .active!;
         expect(active.history, replay ? isNull : same(history));
         expect(
-          active.elements!.pace,
+          active.elements.pace,
           replay ? RefillPace.standard : RefillPace.blazing,
         );
       },
     );
   }
-
-  test('ranked deal replays and retry replaces the saved moves', () async {
-    String? saved;
-    final active = ActiveDeal(fool.foolsStep, (value) async {
-      saved = value;
-    });
-    final path = fool.cells(fool.guidedRoutes.first);
-    expect(active.ranked!.play(path), isNotNull);
-    active.move(path);
-    await active.pending;
-    final restored = ActiveDeal.restore(saved!, fool.catalog, 0, active.save)!;
-    expect(restored.ranked!.board, active.ranked!.board);
-    expect(restored.ranked!.movesLeft, active.ranked!.movesLeft);
-    restored.restart();
-    await restored.pending;
-    expect(
-      ActiveDeal.restore(saved!, fool.catalog, 0, null)!.ranked!.movesLeft,
-      fool.foolsStep.limit,
-    );
-  });
 
   test('adaptive refill differences survive resume and retry', () async {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '027');
@@ -96,28 +74,28 @@ void main() {
     final opening = ['A3 B3 C3 D3 E3', 'E3', 'B4 C4', 'B1 C1'];
     for (final (i, stroke) in opening.indexed) {
       final path = stroke.split(' ').map(puzzle.size.parseCell).toList();
-      expect(adaptive.elements!.play(path), isTrue);
-      expect(standard.elements!.play(path), isTrue);
+      expect(adaptive.elements.play(path), isTrue);
+      expect(standard.elements.play(path), isTrue);
       adaptive.move(path);
       standard.move(path);
       if (i < opening.length - 1) {
-        expect(adaptive.elements!.board, standard.elements!.board);
+        expect(adaptive.elements.board, standard.elements.board);
       }
     }
-    expect(adaptive.elements!.board, isNot(standard.elements!.board));
-    expect(adaptive.elements!.progress, standard.elements!.progress);
+    expect(adaptive.elements.board, isNot(standard.elements.board));
+    expect(adaptive.elements.progress, standard.elements.progress);
     await adaptive.pending;
     final restored = ActiveDeal.restore(saved!, catalog, 26, null)!;
-    expect(restored.elements!.board, adaptive.elements!.board);
-    expect(restored.elements!.legacyRefills, isFalse);
+    expect(restored.elements.board, adaptive.elements.board);
+    expect(restored.elements.legacyRefills, isFalse);
     await standard.pending;
     final legacy = ActiveDeal.restore(legacySave!, catalog, 26, null)!;
-    expect(legacy.elements!.board, standard.elements!.board);
+    expect(legacy.elements.board, standard.elements.board);
     legacy.restart();
-    expect(legacy.elements!.legacyRefills, isFalse);
+    expect(legacy.elements.legacyRefills, isFalse);
     restored.restart();
-    expect(restored.elements!.board, puzzle.elements!.opening);
-    expect(restored.elements!.legacyRefills, isFalse);
+    expect(restored.elements.board, puzzle.elements.opening);
+    expect(restored.elements.legacyRefills, isFalse);
   });
 
   test(
@@ -164,7 +142,7 @@ void main() {
         0,
         (value) async => saved = value,
       )!;
-      final deal = active.elements!;
+      final deal = active.elements;
       expect(deal.board, contains(ElementTile.fool));
       expect(deal.board, isNot(contains(ElementTile.magician)));
       expect(deal.play(next), isTrue);
@@ -172,7 +150,7 @@ void main() {
       expect(deal.board, isNot(contains(ElementTile.magician)));
       active.move(next);
       await active.pending;
-      final resumed = ActiveDeal.restore(saved!, puzzle, 0, null)!.elements!;
+      final resumed = ActiveDeal.restore(saved!, puzzle, 0, null)!.elements;
       expect(resumed.board, deal.board);
       expect(resumed.remaining, deal.remaining);
     },
@@ -182,7 +160,7 @@ void main() {
     'version five replays the old diamond and switches to full sweeps',
     () async {
       final puzzle = catalog.puzzles[15];
-      final path = puzzle.elements!.guide.first;
+      final path = puzzle.elements.guide.first;
       String? saved;
       final active = ActiveDeal.restore(
         jsonEncode([
@@ -199,7 +177,7 @@ void main() {
         15,
         (value) async => saved = value,
       )!;
-      final deal = active.elements!;
+      final deal = active.elements;
       expect(deal.arrivals, 3);
       final diamond = deal.options().firstWhere(
         (m) => m.kind == ElementMove.diamond,
@@ -216,7 +194,7 @@ void main() {
       active.move(diamond.path);
       await active.pending;
       expect(
-        ActiveDeal.restore(saved!, catalog, 15, null)!.elements!.board,
+        ActiveDeal.restore(saved!, catalog, 15, null)!.elements.board,
         deal.board,
       );
     },
@@ -245,7 +223,7 @@ void main() {
         17,
         (value) async => saved = value,
       )!;
-      final deal = active.elements!;
+      final deal = active.elements;
       final grain = size.parseCell('B3');
       expect(deal.board[grain], ElementTile.salt);
       for (final step in ['H3 H2', 'F3 F2 F1']) {
@@ -256,7 +234,7 @@ void main() {
       expect(deal.board[grain], ElementTile.semi);
       await active.pending;
       expect(
-        ActiveDeal.restore(saved!, catalog, 17, null)!.elements!.board,
+        ActiveDeal.restore(saved!, catalog, 17, null)!.elements.board,
         deal.board,
       );
     },
@@ -288,14 +266,14 @@ void main() {
         0,
         (value) async => saved = value,
       )!;
-      final deal = active.elements!;
+      final deal = active.elements;
       expect(deal.board, old.board);
       expect(deal.legacySquareMoves, 4);
       final next = deal.options().first.path;
       expect(deal.play(next), isTrue);
       active.move(next);
       await active.pending;
-      final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements!;
+      final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
       expect(restored.board, deal.board);
       expect(restored.legacySquareMoves, 4);
     },
@@ -319,13 +297,13 @@ void main() {
       24,
       (value) async => saved = value,
     )!;
-    final deal = active.elements!;
+    final deal = active.elements;
     expect(deal.board, old.board);
     final next = deal.lesson!;
     expect(deal.play(next), isTrue);
     active.move(next);
     await active.pending;
-    final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements!;
+    final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements;
     expect(restored.board, deal.board);
     expect(restored.legacySparkMoves, 2);
   });
@@ -337,12 +315,12 @@ void main() {
       16,
       null,
     )!;
-    final cell = active.elements!.size.parseCell('E4');
-    expect(active.elements!.level.goals[ElementTile.two], 5);
-    expect(active.elements!.board[cell].rank, 3);
+    final cell = active.elements.size.parseCell('E4');
+    expect(active.elements.level.goals[ElementTile.two], 5);
+    expect(active.elements.board[cell].rank, 3);
     active.restart();
-    expect(active.elements!.level.goals[ElementTile.three], 3);
-    expect(active.elements!.board[cell].rank, 2);
+    expect(active.elements.level.goals[ElementTile.three], 3);
+    expect(active.elements.board[cell].rank, 2);
   });
 
   test('version ten keeps its pace and Salt limit until retry', () async {
@@ -353,7 +331,7 @@ void main() {
       14,
       (value) async => saved = value,
     )!;
-    final deal = active.elements!;
+    final deal = active.elements;
     expect(deal.level.reduceSetup, isFalse);
     expect(deal.level.saltStock, 3);
     expect(deal.puzzle.limit, 32);
@@ -364,11 +342,11 @@ void main() {
     }
     await active.pending;
     final restored = ActiveDeal.restore(saved!, catalog, 14, null)!;
-    expect(restored.elements!.board, deal.board);
+    expect(restored.elements.board, deal.board);
     restored.restart();
-    expect(restored.elements!.level.reduceSetup, isTrue);
-    expect(restored.elements!.level.saltStock, 4);
-    expect(restored.elements!.puzzle.limit, 29);
+    expect(restored.elements.level.reduceSetup, isTrue);
+    expect(restored.elements.level.saltStock, 4);
+    expect(restored.elements.puzzle.limit, 29);
   });
 
   test('the saved Sulfur lesson changes only on retry', () {
@@ -378,18 +356,18 @@ void main() {
       24,
       null,
     )!;
-    expect(active.elements!.level.sulfurLines, isFalse);
+    expect(active.elements.level.sulfurLines, isFalse);
     active.restart();
-    expect(active.elements!.level.sulfurLines, isTrue);
+    expect(active.elements.level.sulfurLines, isTrue);
   });
 
   test('resuming keeps the saved quota and retry uses the current quota', () {
     final active = ActiveDeal.restore('[2,"013",[]]', catalog, 12, null)!;
-    expect(active.elements!.level.goals[ElementTile.salt], 6);
-    expect(active.elements!.puzzle.limit, 35);
+    expect(active.elements.level.goals[ElementTile.salt], 6);
+    expect(active.elements.puzzle.limit, 35);
     active.restart();
-    expect(active.elements!.level.goals[ElementTile.salt], 4);
-    expect(active.elements!.puzzle.limit, 32);
+    expect(active.elements.level.goals[ElementTile.salt], 4);
+    expect(active.elements.puzzle.limit, 32);
   });
 
   test(
@@ -402,25 +380,25 @@ void main() {
         saved = value;
       }, refillRandom: random);
       final second = ActiveDeal(puzzle, null, refillRandom: random);
-      final originalSeed = first.elements!.refillSeed;
-      expect(second.elements!.refillSeed, isNot(originalSeed));
-      expect(first.elements!.board, second.elements!.board);
+      final originalSeed = first.elements.refillSeed;
+      expect(second.elements.refillSeed, isNot(originalSeed));
+      expect(first.elements.board, second.elements.board);
 
-      for (final path in puzzle.elements!.guide) {
-        expect(first.elements!.play(path), isTrue);
-        expect(second.elements!.play(path), isTrue);
+      for (final path in puzzle.elements.guide) {
+        expect(first.elements.play(path), isTrue);
+        expect(second.elements.play(path), isTrue);
         first.move(path);
-        expect(first.elements!.board, second.elements!.board);
+        expect(first.elements.board, second.elements.board);
       }
 
       final normalMove = 'D3 E3 E6 D6 D3'
           .split(' ')
           .map(puzzle.size.parseCell)
           .toList();
-      expect(first.elements!.play(normalMove), isTrue);
+      expect(first.elements.play(normalMove), isTrue);
       first.move(normalMove);
-      expect(second.elements!.play(normalMove), isTrue);
-      expect(first.elements!.board, isNot(second.elements!.board));
+      expect(second.elements.play(normalMove), isTrue);
+      expect(first.elements.board, isNot(second.elements.board));
       await first.pending;
 
       final resumed = ActiveDeal.restore(
@@ -430,11 +408,11 @@ void main() {
         null,
         refillRandom: random,
       )!;
-      expect(resumed.elements!.board, first.elements!.board);
-      expect(resumed.elements!.refillSeed, originalSeed);
+      expect(resumed.elements.board, first.elements.board);
+      expect(resumed.elements.refillSeed, originalSeed);
       resumed.restart();
-      expect(resumed.elements!.refillSeed, isNot(originalSeed));
-      expect(resumed.elements!.board, puzzle.elements!.opening);
+      expect(resumed.elements.refillSeed, isNot(originalSeed));
+      expect(resumed.elements.board, puzzle.elements.opening);
     },
   );
 
@@ -444,32 +422,14 @@ void main() {
       saved = value;
     });
     final reserve = ArcanaReserve(saved: ['0', '1', 'wheel=1']);
-    final deal = active.elements!;
+    final deal = active.elements;
     final cell = reserve.placeRandomly(deal, ElementTile.fool)!;
     active.place(ElementTile.fool, cell);
     await active.pending;
     final restored = ActiveDeal.restore(saved!, catalog, 40, null)!;
-    expect(restored.elements!.board, deal.board);
+    expect(restored.elements.board, deal.board);
     expect(reserve.count(ElementTile.fool), 0);
   });
-
-  test(
-    'finishing clears a checkpoint even with earlier writes pending',
-    () async {
-      String? saved;
-      final active = ActiveDeal(fool.foolsStep, (value) async {
-        saved = value;
-      })..checkpoint();
-      for (final route in campaignClears[fool.foolsStep.id]!) {
-        final path = fool.cells(route);
-        expect(active.ranked!.play(path), isNotNull);
-        active.move(path);
-      }
-      expect(active.ranked!.won, isTrue);
-      await active.pending;
-      expect(saved, isNull);
-    },
-  );
 
   testWidgets('Play resumes from Home after hearts recover', (tester) async {
     final puzzle = catalog.puzzles[2];
@@ -516,7 +476,7 @@ void main() {
     }
     await gesture.up();
     await tester.pumpAndSettle();
-    final before = page().active!.elements!;
+    final before = page().active!.elements;
     expect(before.moves, 1);
     expect(ActiveDeal.restore(saved!, catalog, 0, null), isNull);
     now = now.add(const Duration(minutes: 21));
@@ -524,7 +484,7 @@ void main() {
     expect(find.byType(ElementPage), findsNothing);
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
-    final after = page().active!.elements!;
+    final after = page().active!.elements;
     expect(after, isNot(same(before)));
     expect(after.board, before.board);
     expect(after.progress, before.progress);

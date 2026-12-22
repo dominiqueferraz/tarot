@@ -255,7 +255,7 @@ void main() {
         .where((p) => p.scene.isArchive);
     final silhouettes = <String>{};
     for (final p in puzzles) {
-      final l = p.elements!;
+      final l = p.elements;
       final shape = l.opening
           .map(
             (t) => t == ElementTile.water
@@ -293,17 +293,17 @@ void main() {
       for (final (name, offered, kind) in [
         (
           'Fool',
-          p.elements!.opening.contains(ElementTile.fool),
+          p.elements.opening.contains(ElementTile.fool),
           ElementMove.renew,
         ),
         (
           'Magician',
-          p.elements!.opening.contains(ElementTile.magician),
+          p.elements.opening.contains(ElementTile.magician),
           ElementMove.transmute,
         ),
         (
           'Popess',
-          p.elements!.opening.any((tile) => tile.popess),
+          p.elements.opening.any((tile) => tile.popess),
           ElementMove.sweep,
         ),
       ]) {

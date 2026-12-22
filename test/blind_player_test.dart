@@ -282,8 +282,8 @@ void main() {
       expect(deal.guided + deal.free, run.moves);
       expect(deal.actions.keys.toSet(), run.choices.used);
       expect(deal.actions.keys, containsAll(deal.unaided));
-      if (puzzle.elements!.guide.isEmpty &&
-          puzzle.elements!.suggestions.isEmpty) {
+      if (puzzle.elements.guide.isEmpty &&
+          puzzle.elements.suggestions.isEmpty) {
         expect(deal.unaided, run.choices.used);
       }
       expect(deal.triggers.values.fold(0, (a, b) => a + b), deal.combos);
@@ -296,7 +296,7 @@ void main() {
         deal.progress.values.fold<int>(0, (a, b) => a + b),
       );
       if (deal.guided == 0) {
-        final quota = puzzle.elements!.goals.values.fold<int>(
+        final quota = puzzle.elements.goals.values.fold<int>(
           0,
           (a, b) => a + b,
         );
@@ -477,14 +477,14 @@ void main() {
       final b = blindDeals(source, 174);
       final repeat = blindDeals(source, 73);
       for (final (i, puzzle) in puzzles.indexed) {
-        final first = a[i].elements!;
-        expect(first.seed, repeat[i].elements!.seed);
-        expect(first.opening, puzzle.elements!.opening);
+        final first = a[i].elements;
+        expect(first.seed, repeat[i].elements.seed);
+        expect(first.opening, puzzle.elements.opening);
         if (first.guide.isNotEmpty) {
-          expect(first.seed, puzzle.elements!.seed);
+          expect(first.seed, puzzle.elements.seed);
           continue;
         }
-        expect(first.seed, isNot(b[i].elements!.seed));
+        expect(first.seed, isNot(b[i].elements.seed));
         final left = visible(ElementDeal(a[i]));
         final right = visible(ElementDeal(b[i]));
         for (final profile in Persona.values) {
@@ -499,7 +499,7 @@ void main() {
   );
 
   test('a different hidden refill seed cannot change the first choice', () {
-    final index = puzzles.indexWhere((p) => p.elements!.guide.isEmpty);
+    final index = puzzles.indexWhere((p) => p.elements.guide.isEmpty);
     final data = jsonDecode(source);
     data['puzzles'][index]['seed'] += 123;
     final altered = PuzzleCatalog.parse(jsonEncode(data)).puzzles[index];

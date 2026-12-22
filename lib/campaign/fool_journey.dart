@@ -15,10 +15,8 @@ Future<void> showFoolJourney(
   BuildContext context,
   Artwork artwork,
   Set<FoolFragment> earned, {
-  bool linkAcquired = false,
   bool foolAcquired = false,
   bool acquiring = false,
-  bool newBeginnings = false,
   bool hasMagician = false,
   bool hasPopess = false,
   bool hasEmpress = false,
@@ -29,16 +27,12 @@ Future<void> showFoolJourney(
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
   final journeyArt = CardEditionScope.of(context).journeyArt;
-  final introduction = acquiring && foolAcquired && newBeginnings;
+  final introduction = acquiring && foolAcquired;
   return showDialog<void>(
     barrierDismissible: !introduction,
     context: context,
     builder: (context) => PaperDialog(
-      key: Key(
-        acquiring
-            ? (foolAcquired ? 'fool-power-acquisition' : 'link-acquisition')
-            : 'fool-journey',
-      ),
+      key: Key(acquiring ? 'fool-power-acquisition' : 'fool-journey'),
       showCloseButton: !introduction,
       actions: [
         if (introduction)
@@ -47,27 +41,12 @@ Future<void> showFoolJourney(
             onPressed: () => Navigator.of(context).pop(),
           ),
       ],
-      title: hasMagician
-          ? strings.trumpAlbum
-          : linkAcquired
-          ? strings.linkPower
-          : strings.foolChapter,
-      titleContent: linkAcquired
-          ? StoryPlaque(
-              key: const Key('link-title-box'),
-              title: strings.linkPower,
-              leading: const StoryEmblem(
-                diameter: 32,
-                child: PaintedIcon(TrailArt.link, size: 26),
-              ),
-              titleSize: 27,
-            )
-          : null,
+      title: hasMagician ? strings.trumpAlbum : strings.foolChapter,
       content: Column(
         mainAxisSize: MainAxisSize.min,
         spacing: 10,
         children: [
-          if (linkAcquired || foolAcquired) ...[
+          if (foolAcquired) ...[
             Center(
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 156),
@@ -116,20 +95,10 @@ Future<void> showFoolJourney(
               ),
             ),
             Text(
-              foolAcquired
-                  ? (newBeginnings
-                        ? strings.elementRenew
-                        : strings.helpFoolPower)
-                  : strings.linkDescription,
+              strings.elementRenew,
               textAlign: TextAlign.center,
               style: labelType.copyWith(letterSpacing: 0, height: 1.25),
             ),
-            if (linkAcquired)
-              Text(
-                strings.linkUsesPerAttempt,
-                textAlign: TextAlign.center,
-                style: labelType.copyWith(color: mutedInk, letterSpacing: 0),
-              ),
           ] else ...[
             ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 172),
