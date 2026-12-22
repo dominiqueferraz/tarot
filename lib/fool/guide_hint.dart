@@ -11,10 +11,12 @@ class GuideHint extends StatelessWidget {
     required this.pitch,
     required this.explanation,
     this.actions = const [],
+    this.centerTail = false,
     this.bubbleKey = const Key('fool-help-bubble'),
     super.key,
   });
 
+  final bool centerTail;
   final Key bubbleKey;
   final HintPlacement placement;
   final double pitch;
@@ -42,7 +44,12 @@ class GuideHint extends StatelessWidget {
     return IgnorePointer(
       ignoring: !hasActions,
       child: CustomSingleChildLayout(
-        delegate: _HintPosition(anchor, tail, hasActions: hasActions),
+        delegate: _HintPosition(
+          anchor,
+          tail,
+          hasActions: hasActions,
+          centerTail: centerTail,
+        ),
         child: Semantics(
           container: true,
           liveRegion: true,
@@ -94,9 +101,15 @@ class GuideHint extends StatelessWidget {
 }
 
 class _HintPosition extends SingleChildLayoutDelegate {
-  const _HintPosition(this.anchor, this.tail, {required this.hasActions});
+  const _HintPosition(
+    this.anchor,
+    this.tail, {
+    required this.hasActions,
+    required this.centerTail,
+  });
 
   final bool hasActions;
+  final bool centerTail;
 
   final Offset anchor;
   final HintTail tail;
@@ -107,6 +120,10 @@ class _HintPosition extends SingleChildLayoutDelegate {
     final span = switch (tail) {
       HintTail.right => anchor.dx - BoardStyle.hintMargin,
       HintTail.left => board.width - anchor.dx - BoardStyle.hintMargin,
+      _ when centerTail =>
+        2 *
+            (math.min(anchor.dx, board.width - anchor.dx) -
+                BoardStyle.hintMargin),
       _ when hasActions => board.width - BoardStyle.hintMargin * 2,
       _ => board.width * .63,
     };
@@ -148,7 +165,8 @@ class _HintPosition extends SingleChildLayoutDelegate {
   bool shouldRelayout(_HintPosition oldDelegate) =>
       anchor != oldDelegate.anchor ||
       tail != oldDelegate.tail ||
-      hasActions != oldDelegate.hasActions;
+      hasActions != oldDelegate.hasActions ||
+      centerTail != oldDelegate.centerTail;
 }
 
 class _HintOutline extends CustomPainter {

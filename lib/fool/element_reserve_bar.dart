@@ -69,6 +69,7 @@ class _ReserveGaugeButton extends StatelessWidget {
         );
         return GuideHint(
           bubbleKey: const Key('reserve-hint'),
+          centerTail: true,
           placement: (x: anchor.dx, y: anchor.dy, tail: HintTail.bottom),
           pitch: 1,
           explanation: award!,

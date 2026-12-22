@@ -455,13 +455,13 @@ class _BoardRail extends StatelessWidget {
             ),
           ),
           if (control != null) ...[
-            const SizedBox(width: 2),
+            const SizedBox(width: 12),
             SizedBox.square(
               key: const Key('board-control'),
               dimension: BoardStyle.statusHeight,
               child: control,
             ),
-            const SizedBox(width: 12),
+            const SizedBox(width: 2),
           ] else
             const SizedBox(width: 16),
           Semantics(

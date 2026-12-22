@@ -278,8 +278,10 @@ void main() {
       await tester.tap(find.byKey(const Key('reserve-gauge')));
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('arcana-choice-empress')), findsOneWidget);
-      await tester.tap(find.byKey(const Key('arcana-wheel-origin')));
+      final origin = find.byKey(const Key('arcana-wheel-origin'));
+      await tester.tapAt(tester.getCenter(origin));
       await tester.pumpAndSettle();
+      expect(origin, findsNothing);
       await tester.tap(find.byTooltip(s.howToPlay));
       await tester.pumpAndSettle();
       for (final (title, rule) in [
