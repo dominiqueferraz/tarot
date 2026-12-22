@@ -132,12 +132,12 @@ void main() {
       File('assets/puzzles/elements.json').readAsStringSync(),
     ).puzzles.singleWhere((p) => p.id == '036');
     final pixels = await _pixels(puzzle);
-    for (var x = 5; x < 95; x++) {
+    for (var x = 9; x < 91; x++) {
       final square = pixels(300 + x, 250);
-      if (x < 48) {
+      if (x < 31) {
         expect(pixels(x, 250), square);
         expect(pixels(600 + x, 250), 0xFFFFFFFF);
-      } else if (x > 52) {
+      } else if (x > 69) {
         expect(pixels(x, 250), 0xFFFFFFFF);
         expect(pixels(600 + x, 250), square);
       }
@@ -152,20 +152,30 @@ void main() {
       ).puzzles.singleWhere((p) => p.id == '036');
       final pixels = await _pixels(puzzle, devicePixelRatio: 2);
       const white = 0xFFFFFFFF;
-      for (var x = 610; x < 990; x++) {
-        expect(pixels(x, 399), isNot(white));
-        expect(pixels(x, 600), isNot(white));
+      for (var i = 0; i < 8; i++) {
+        final x = (610 + (i + .5) * 190 / 4).floor();
+        final wave = i.isEven ? 3 : -3;
+        expect(pixels(x, 410 + wave), isNot(white));
+        expect(pixels(x, 590 + wave), isNot(white));
+        expect(pixels(x, 400), white);
+        expect(pixels(x, 599), white);
       }
-      for (var y = 410; y < 590; y++) {
-        expect(pixels(599, y), isNot(white));
-        expect(pixels(1000, y), isNot(white));
+      for (var i = 0; i < 4; i++) {
+        final y = (410 + (i + .5) * 180 / 4).floor();
+        final wave = i.isEven ? -3 : 3;
+        expect(pixels(610 + wave, y), isNot(white));
+        expect(pixels(990 + wave, y), isNot(white));
+      }
+      for (var y = 416; y < 584; y++) {
         expect(pixels(800, y), pixels(788, y));
         expect(pixels(0, y), pixels(0, 300));
         expect(pixels(1399, y), pixels(1399, 300));
       }
-      for (var x = 10; x < 190; x++) {
-        expect(pixels(x, 399 + x), isNot(white));
-        expect(pixels(1399 - x, 399 + x), isNot(white));
+      for (var i = 0; i < 6; i++) {
+        final x = ((i + .5) * 164 / 6).floor();
+        final wave = i.isEven ? 4 : -4;
+        expect(pixels(x, 426 + x + wave), isNot(white));
+        expect(pixels(1399 - x, 426 + x - wave), isNot(white));
       }
     },
   );
@@ -175,7 +185,7 @@ void main() {
       File('assets/puzzles/elements.json').readAsStringSync(),
     ).puzzles[3];
     final pixels = await _pixels(puzzle);
-    for (var y = 205; y < 295; y++) {
+    for (var y = 210; y < 290; y++) {
       expect(pixels(100, y), pixels(94, y));
       expect(pixels(100, y), pixels(106, y));
     }

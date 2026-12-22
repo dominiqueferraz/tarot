@@ -35,6 +35,8 @@ class BoardFootprintPainter extends CustomPainter {
     final bounds = Offset.zero & size;
     final grid = puzzle.size;
     final gaps = Path();
+    final outline = Path();
+    final shapes = <List<Offset>>[];
     final edges = <(Offset, Offset)>{};
     canvas.drawRect(bounds, Paint()..color = const Color(0xFFFFFFFF));
     for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
@@ -48,7 +50,7 @@ class BoardFootprintPainter extends CustomPainter {
         rect.bottomRight,
         rect.bottomLeft,
       ];
-      gaps.addPolygon(corners, true);
+      shapes.add(corners);
       var from = corners.last;
       for (final to in corners) {
         final onFrame =
@@ -58,7 +60,69 @@ class BoardFootprintPainter extends CustomPainter {
         from = to;
       }
     }
-    if (!gaps.getBounds().isEmpty) {
+    if (shapes.isNotEmpty) {
+      final inset = size.width / grid.columns * .05;
+      final shifts = <Offset, Offset>{};
+      for (final (a, b) in edges) {
+        final axis = b - a;
+        if (axis.dx != 0 && axis.dy != 0) continue;
+        final normal = Offset(-axis.dy.sign, axis.dx.sign) * inset;
+        for (final vertex in [a, b]) {
+          final old = shifts[vertex] ?? Offset.zero;
+          shifts[vertex] = Offset(
+            normal.dx == 0 ? old.dx : normal.dx,
+            normal.dy == 0 ? old.dy : normal.dy,
+          );
+        }
+      }
+      final trim = size.width / grid.columns * .18;
+      for (final corners in shapes.where((shape) => shape.length == 3)) {
+        final top = corners.first;
+        final tip = corners.singleWhere((point) => point.dx != top.dx);
+        final topShift = shifts[top] ?? Offset.zero;
+        final tipShift = shifts[tip] ?? Offset.zero;
+        shifts[top] = Offset(topShift.dx, trim - inset);
+        shifts[tip] = Offset((top.dx - tip.dx).sign * trim, tipShift.dy);
+      }
+      Offset position(Offset point) => point + (shifts[point] ?? Offset.zero);
+      for (final corners in shapes) {
+        var previous = corners.last;
+        var start = position(previous);
+        gaps.moveTo(start.dx, start.dy);
+        for (final corner in corners) {
+          final end = position(corner);
+          if (edges.contains((previous, corner))) {
+            outline.moveTo(start.dx, start.dy);
+            final axis = end - start;
+            final diagonal = axis.dx != 0 && axis.dy != 0;
+            final count = diagonal ? 6 : 4;
+            final step = axis / count.toDouble();
+            final normal = Offset(-step.dy, step.dx) * .14;
+            for (var i = 0; i < count; i++) {
+              final control =
+                  start + step * (i + .5) + (i.isEven ? normal : -normal);
+              final point = start + step * (i + 1.0);
+              gaps.quadraticBezierTo(
+                control.dx,
+                control.dy,
+                point.dx,
+                point.dy,
+              );
+              outline.quadraticBezierTo(
+                control.dx,
+                control.dy,
+                point.dx,
+                point.dy,
+              );
+            }
+          } else {
+            gaps.lineTo(end.dx, end.dy);
+          }
+          previous = corner;
+          start = end;
+        }
+        gaps.close();
+      }
       canvas.save();
       canvas.clipPath(gaps);
       final hatch = Paint()
@@ -72,12 +136,6 @@ class BoardFootprintPainter extends CustomPainter {
         );
       }
       canvas.restore();
-      final outline = Path();
-      for (final (start, end) in edges) {
-        outline
-          ..moveTo(start.dx, start.dy)
-          ..lineTo(end.dx, end.dy);
-      }
       canvas.drawPath(
         outline,
         Paint()
