@@ -45,6 +45,7 @@ void main() {
     await tester.tap(settings);
     await tester.pumpAndSettle();
     final export = find.text(english.exportPlaythroughs);
+    final frame = tester.getRect(find.byType(DialogPanel));
     await tester.tap(export);
     await tester.pumpAndSettle();
     expect(find.text(english.noPlaythroughs), findsOneWidget);
@@ -52,6 +53,18 @@ void main() {
     await tester.pumpAndSettle();
 
     await openPhase(tester, '001');
+    await tester.tap(settings);
+    await tester.pumpAndSettle();
+    expect(export, findsOneWidget);
+    expect(find.text(english.resetLevels), findsOneWidget);
+    expect(tester.getRect(find.byType(DialogPanel)), frame);
+    for (final tab in [english.settingsDisplay, english.settingsSound]) {
+      await tester.tap(find.text(tab));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(find.byType(DialogPanel)), frame);
+    }
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
     final size = catalog.puzzles.first.size;
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / size.columns;
@@ -65,8 +78,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(DialogAction, english.returnToPath));
     await tester.pumpAndSettle();
-    await tester.tap(find.byTooltip(english.home));
-    await tester.pumpAndSettle();
     await tester.tap(settings);
     await tester.pumpAndSettle();
 
@@ -77,6 +88,7 @@ void main() {
     expect(attempt['outcome'], 'left');
     expect(attempt['events'].first['path'], ['A4', 'B4']);
     expect(attempt['events'].first['state']['moves'], 1);
+    expect(tester.getRect(find.byType(DialogPanel)), frame);
     expect(export.hitTestable(), findsOneWidget);
 
     if (const bool.fromEnvironment('CAPTURE_PLAYTHROUGH_UI')) {
@@ -105,6 +117,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(DialogAction, english.resetLevels));
     await tester.pumpAndSettle();
+    expect(find.text(english.play), findsOneWidget);
     expect(await journal.writeExport(file), 0);
     expect(jsonDecode(await file.readAsString()), payload);
   });

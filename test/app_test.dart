@@ -1580,7 +1580,7 @@ void main() {
       verifyIcon(TrailArt.settings);
       await tester.tap(find.byTooltip(english.settings));
       await tester.pumpAndSettle();
-      expect(find.text(english.resetLevels), findsNothing);
+      expect(find.text(english.resetLevels), findsOneWidget);
       await tester.tap(find.text(english.settingsSound));
       await tester.pumpAndSettle();
       expect(find.text(english.musicVolume), findsOneWidget);
@@ -3288,6 +3288,30 @@ void main() {
     expect(find.bySemanticsLabel(spanish.wands), findsOneWidget);
     expect(find.text('Pista'), findsNothing);
     expect(find.text('Reiniciar'), findsNothing);
+  });
+
+  testWidgets('resetting from a deal returns to Home', (tester) async {
+    tester.view.physicalSize = const Size(390, 844);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialLanguage: 'en',
+        catalog: launchCatalogs['element']!,
+        artwork: artwork,
+      ),
+    );
+    await openPhase(tester, '001');
+    await tester.tap(find.byTooltip(english.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(english.resetLevels));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(DialogAction, english.resetLevels));
+    await tester.pumpAndSettle();
+    expect(find.text(english.play), findsOneWidget);
+    expect(find.byKey(const Key('element-board')), findsNothing);
+    expect(find.byType(PaperDialog), findsNothing);
   });
 
   testWidgets('reset levels clears progress and refills lives', (tester) async {

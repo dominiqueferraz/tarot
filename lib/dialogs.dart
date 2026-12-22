@@ -8,13 +8,10 @@ import 'visuals.dart';
 class SettingsScope extends InheritedWidget {
   const SettingsScope({required this.open, required super.child, super.key});
 
-  final void Function(BuildContext, {bool home}) open;
+  final void Function(BuildContext) open;
 
-  static void show(BuildContext context, {bool home = false}) {
-    context.getInheritedWidgetOfExactType<SettingsScope>()!.open(
-      context,
-      home: home,
-    );
+  static void show(BuildContext context) {
+    context.getInheritedWidgetOfExactType<SettingsScope>()!.open(context);
   }
 
   @override

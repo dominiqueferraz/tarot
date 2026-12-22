@@ -1,6 +1,6 @@
 # Playthrough diagnostics
 
-The app automatically records attempts on this installation for calibration. Use **Export playthroughs** in **Home → Settings → Game** and choose a destination to save the recorded history. Exporting keeps the history. Confirming **Reset levels** erases all recorded attempts on this device, including unfinished attempts and those from earlier builds. Previously exported files stay intact. Export each device separately if you test on more than one.
+The app automatically records attempts on this installation for calibration. Use **Export playthroughs** in **Settings → Game** and choose a destination to save the recorded history. Exporting keeps the history. Confirming **Reset levels** erases all recorded attempts on this device, including unfinished attempts and those from earlier builds. Previously exported files stay intact. Export each device separately if you test on more than one.
 
 ## Read the export
 

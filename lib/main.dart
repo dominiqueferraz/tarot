@@ -396,14 +396,17 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     });
   }
 
-  Future<void> _showSettings(BuildContext context, {bool home = false}) async {
+  Future<void> _showSettings(BuildContext context) async {
     final chosen = await showDialog<Locale>(
       context: context,
-      builder: (context) => _SettingsDialog(
-        audio: _audio,
-        onResetLevels: home ? _resetLevels : null,
-        playLockedLevels: home ? _playLockedLevels : null,
-        playthroughs: home ? widget.playthroughs : null,
+      builder: (context) => ChapterTheme(
+        chapter: ChapterPainting.fool,
+        child: _SettingsDialog(
+          audio: _audio,
+          onResetLevels: _resetLevels,
+          playLockedLevels: _playLockedLevels,
+          playthroughs: widget.playthroughs,
+        ),
       ),
     );
     _audio.stopPreview();
@@ -425,21 +428,25 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => CampaignPage(
-          resume: resume,
-          history: widget.history,
-          saveDeal: widget.saveDeal,
-          playthroughs: widget.playthroughs,
-          refillRandom: widget.refillRandom,
-          audio: _audio,
-          catalog: widget.catalog,
-          artwork: widget.artwork,
-          lives: _lives,
-          progress: _progress,
-          helpProgress: _helpProgress,
-          reserve: _reserve,
-          onClear: _recordClear,
-          allowLockedLevels: _playLockedLevels?.value ?? false,
+        builder: (context) => ValueListenableBuilder<bool>(
+          valueListenable:
+              _playLockedLevels ?? const AlwaysStoppedAnimation(false),
+          builder: (context, allowLockedLevels, _) => CampaignPage(
+            resume: resume,
+            history: widget.history,
+            saveDeal: widget.saveDeal,
+            playthroughs: widget.playthroughs,
+            refillRandom: widget.refillRandom,
+            audio: _audio,
+            catalog: widget.catalog,
+            artwork: widget.artwork,
+            lives: _lives,
+            progress: _progress,
+            helpProgress: _helpProgress,
+            reserve: _reserve,
+            onClear: _recordClear,
+            allowLockedLevels: allowLockedLevels,
+          ),
         ),
       ),
     );
@@ -636,7 +643,7 @@ class _HomePage extends StatelessWidget {
                 right: safe.right + 14,
                 child: TrailButton(
                   tooltip: strings.settings,
-                  onPressed: () => SettingsScope.show(context, home: true),
+                  onPressed: () => SettingsScope.show(context),
                   icon: const PaintedIcon(TrailArt.settings, size: 29),
                   diameter: 42,
                 ),
@@ -672,7 +679,7 @@ class _SettingsDialog extends StatelessWidget {
     required this.playthroughs,
   });
 
-  final Future<bool> Function()? onResetLevels;
+  final Future<bool> Function() onResetLevels;
   final ValueNotifier<bool>? playLockedLevels;
   final PlaythroughLog? playthroughs;
 
@@ -752,7 +759,7 @@ class _SettingsDialog extends StatelessWidget {
                     : () async {
                         if (saving) return;
                         setState(() => saving = true);
-                        final reset = await onResetLevels!();
+                        final reset = await onResetLevels();
                         if (!context.mounted) return;
                         if (reset) {
                           Navigator.of(context).pop(true);
@@ -769,7 +776,9 @@ class _SettingsDialog extends StatelessWidget {
         ),
       ),
     );
-    if (reset == true && context.mounted) Navigator.of(context).pop();
+    if (reset == true && context.mounted) {
+      Navigator.of(context).popUntil((route) => route.isFirst);
+    }
   }
 
   @override
@@ -826,18 +835,13 @@ class _SettingsDialog extends StatelessWidget {
           trailing: const PaintedIcon(TrailArt.next, size: 21),
           onTap: () => _showAbout(context),
         ),
-        if (onResetLevels != null) ...[
-          const Divider(height: 1, color: rule),
-          ListTile(
-            contentPadding: rowPadding,
-            title: Text(
-              strings.resetLevels,
-              style: controlType(18, color: rust),
-            ),
-            trailing: const PaintedIcon(TrailArt.reset, size: 23),
-            onTap: () => _confirmReset(context),
-          ),
-        ],
+        const Divider(height: 1, color: rule),
+        ListTile(
+          contentPadding: rowPadding,
+          title: Text(strings.resetLevels, style: controlType(18, color: rust)),
+          trailing: const PaintedIcon(TrailArt.reset, size: 23),
+          onTap: () => _confirmReset(context),
+        ),
       ],
     );
     final display = ListView(
@@ -887,68 +891,46 @@ class _SettingsDialog extends StatelessWidget {
     );
     return DefaultTabController(
       length: 3,
-      child: Builder(
-        builder: (context) {
-          final animation = DefaultTabController.of(context).animation!;
-          const displayHeight = 440.0;
-          final baseGameHeight = onResetLevels == null
-              ? 184.0
-              : playLockedLevels == null
-              ? 240.0
-              : 296.0;
-          final gameHeight = baseGameHeight + (playthroughs == null ? 0 : 60);
-          return AnimatedBuilder(
-            animation: animation,
-            child: TabBarView(children: [game, display, sound]),
-            builder: (context, pages) => PaperDialog(
-              title: strings.settings,
-              titleContent: Padding(
-                padding: const EdgeInsetsDirectional.only(start: 8),
-                child: Text(
-                  strings.settings,
-                  style: headingType(29, color: ChapterTheme.of(context).ink),
-                ),
+      child: PaperDialog(
+        title: strings.settings,
+        titleContent: Padding(
+          padding: const EdgeInsetsDirectional.only(start: 8),
+          child: Text(
+            strings.settings,
+            style: headingType(29, color: ChapterTheme.of(context).ink),
+          ),
+        ),
+        pinHeader: true,
+        scrollContent: false,
+        bodyHeight: MediaQuery.textScalerOf(context).scale(340),
+        headerExtra: DecoratedBox(
+          decoration: BoxDecoration(
+            color: ChapterTheme.of(context).mist,
+            borderRadius: BorderRadius.circular(9),
+            border: Border.all(color: ChapterTheme.of(context).accent),
+          ),
+          child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: TabBar(
+              labelPadding: const EdgeInsets.symmetric(horizontal: 4),
+              labelColor: ricePaper,
+              unselectedLabelColor: ink,
+              labelStyle: buttonType(context, 17),
+              dividerHeight: 0,
+              indicatorSize: TabBarIndicatorSize.tab,
+              indicator: BoxDecoration(
+                color: ChapterTheme.of(context).ink,
+                borderRadius: BorderRadius.circular(6),
               ),
-              pinHeader: true,
-              scrollContent: false,
-              bodyHeight: MediaQuery.textScalerOf(context).scale(
-                animation.value <= 1
-                    ? gameHeight +
-                          (displayHeight - gameHeight) * animation.value
-                    : displayHeight +
-                          (190 - displayHeight) * (animation.value - 1),
-              ),
-              headerExtra: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: ChapterTheme.of(context).mist,
-                  borderRadius: BorderRadius.circular(9),
-                  border: Border.all(color: ChapterTheme.of(context).accent),
-                ),
-                child: Padding(
-                  padding: const EdgeInsets.all(3),
-                  child: TabBar(
-                    labelPadding: const EdgeInsets.symmetric(horizontal: 4),
-                    labelColor: ricePaper,
-                    unselectedLabelColor: ink,
-                    labelStyle: buttonType(context, 17),
-                    dividerHeight: 0,
-                    indicatorSize: TabBarIndicatorSize.tab,
-                    indicator: BoxDecoration(
-                      color: ChapterTheme.of(context).ink,
-                      borderRadius: BorderRadius.circular(6),
-                    ),
-                    tabs: [
-                      Tab(text: strings.settingsGame, height: 44),
-                      Tab(text: strings.settingsDisplay, height: 44),
-                      Tab(text: strings.settingsSound, height: 44),
-                    ],
-                  ),
-                ),
-              ),
-              content: pages!,
+              tabs: [
+                Tab(text: strings.settingsGame, height: 44),
+                Tab(text: strings.settingsDisplay, height: 44),
+                Tab(text: strings.settingsSound, height: 44),
+              ],
             ),
-          );
-        },
+          ),
+        ),
+        content: TabBarView(children: [game, display, sound]),
       ),
     );
   }
