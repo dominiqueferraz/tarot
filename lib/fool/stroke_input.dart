@@ -44,19 +44,24 @@ bool sweepStroke(
             cell != path.first &&
             x - size.columnOf(previous) == dx &&
             y - size.rowOf(previous) == dy;
-        final alongAxis =
-            dx == 0 && delta.dy * dy >= 2 * delta.dx.abs() ||
-            dy == 0 && delta.dx * dx >= 2 * delta.dy.abs();
+        var corner = straight ? .98 : .72;
+        if (previous == null) {
+          corner = allowsDiamonds ? .52 : .72;
+          if (dx == 0 || dy == 0) {
+            final forward = delta.dx * dx + delta.dy * dy;
+            final across = dx == 0 ? delta.dx.abs() : delta.dy.abs();
+            if (forward > across) {
+              final alignment = math.min(1.0, 2 * (1 - across / forward));
+              corner += (.9 - corner) * alignment;
+            }
+          }
+        }
         final entry = _strokeEntry(
           start - center,
           delta,
           progress,
           edge: backtrack ? .5 : .49,
-          corner: previous == null && !alongAxis
-              ? .52
-              : straight
-              ? .98
-              : .72,
+          corner: corner,
         );
         if (entry != null) hits.add((cell: cell, entry: entry));
       }
