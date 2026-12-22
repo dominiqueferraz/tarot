@@ -33,6 +33,8 @@ Future<void> showFoolJourney(
     context: context,
     builder: (context) => PaperDialog(
       key: Key(acquiring ? 'fool-power-acquisition' : 'fool-journey'),
+      maxWidth: foolAcquired ? 358 : 218,
+      singleLineTitle: !foolAcquired,
       showCloseButton: !introduction,
       actions: [
         if (introduction)
@@ -44,7 +46,7 @@ Future<void> showFoolJourney(
       title: hasMagician ? strings.trumpAlbum : strings.foolChapter,
       content: Column(
         mainAxisSize: MainAxisSize.min,
-        spacing: 10,
+        spacing: foolAcquired ? 10 : 14,
         children: [
           if (foolAcquired) ...[
             Center(
@@ -323,6 +325,7 @@ class _FoolJourneyPainter extends CustomPainter {
     canvas.clipRect(foolJourneyArea);
     paintFoolJourney(canvas, artwork, source);
 
+    Path? highlighted;
     final moving = <(Path, Offset)>[];
     for (final fragment in FoolFragment.values) {
       final owned = earned.contains(fragment);
@@ -331,31 +334,16 @@ class _FoolJourneyPainter extends CustomPainter {
       final arrival = ((progress - delay) / .54).clamp(0.0, 1.0);
       final path = fragment.path;
       if (owned && arrival == 1) {
-        if (fragment == highlight) {
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = ink
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 7,
-          );
-          canvas.drawPath(
-            path,
-            Paint()
-              ..color = paleGold
-              ..style = PaintingStyle.stroke
-              ..strokeWidth = 4,
-          );
-        }
+        if (fragment == highlight) highlighted = path;
         continue;
       }
-      canvas.drawPath(path, Paint()..color = _socket.withValues(alpha: .50));
+      canvas.drawPath(path, Paint()..color = _socket.withValues(alpha: .95));
       canvas.drawPath(
         path,
         Paint()
           ..color = mutedInk.withValues(alpha: .72)
           ..style = PaintingStyle.stroke
-          ..strokeWidth = 1,
+          ..strokeWidth = 1.6,
       );
       if (owned) {
         final distance = 1 - Curves.easeOutCubic.transform(arrival);
@@ -375,6 +363,22 @@ class _FoolJourneyPainter extends CustomPainter {
       );
       paintFoolFragment(canvas, artwork, path, source: source);
       canvas.restore();
+    }
+    if (highlighted case final path?) {
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = ink
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 7,
+      );
+      canvas.drawPath(
+        path,
+        Paint()
+          ..color = paleGold
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 4,
+      );
     }
     canvas.restore();
   }

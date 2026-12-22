@@ -5,97 +5,79 @@ import 'package:flutter/widgets.dart';
 import '../artwork.dart';
 
 enum FoolFragment {
-  trail('001', [
-    Offset(27, 264),
-    Offset(47, 254),
-    Offset(65, 264),
-    Offset(64, 285),
-    Offset(47, 293),
-    Offset(30, 284),
-  ]),
-  sun('002', [
-    Offset(33, 44),
-    Offset(56, 32),
-    Offset(80, 43),
-    Offset(82, 68),
-    Offset(64, 83),
-    Offset(36, 76),
-  ]),
-  millstream('003', [
-    Offset(118, 294),
-    Offset(135, 278),
-    Offset(158, 283),
-    Offset(164, 304),
-    Offset(149, 317),
-    Offset(122, 314),
-  ]),
-  knot('004', [
-    Offset(143, 120),
-    Offset(157, 109),
-    Offset(179, 119),
-    Offset(184, 140),
-    Offset(165, 152),
-    Offset(146, 147),
-  ]),
-  fare('005', [
-    Offset(183, 218),
-    Offset(203, 207),
-    Offset(220, 217),
-    Offset(219, 237),
-    Offset(200, 248),
-    Offset(187, 239),
-  ]),
-  bundle('006', [
-    Offset(72, 117),
-    Offset(88, 111),
-    Offset(104, 117),
-    Offset(109, 138),
-    Offset(92, 151),
-    Offset(74, 145),
-  ]),
-  channels('007', [
-    Offset(61, 305),
-    Offset(83, 295),
-    Offset(103, 300),
-    Offset(112, 319),
-    Offset(96, 329),
-    Offset(67, 328),
-  ]),
-  star('008', [
-    Offset(171, 48),
-    Offset(189, 39),
-    Offset(207, 48),
-    Offset(212, 72),
-    Offset(193, 84),
-    Offset(170, 75),
-  ]),
-  dog('009', [
-    Offset(34, 198),
-    Offset(53, 190),
-    Offset(75, 196),
-    Offset(80, 215),
-    Offset(64, 231),
-    Offset(40, 226),
-  ]),
-  sail('010', [
-    Offset(173, 279),
-    Offset(193, 267),
-    Offset(216, 277),
-    Offset(221, 299),
-    Offset(201, 311),
-    Offset(177, 302),
-  ]);
+  trail('001', 2, 0),
+  sun('002', 0, 0),
+  millstream('003', 3, 1),
+  knot('004', 1, 2),
+  fare('005', 2, 1),
+  bundle('006', 1, 1),
+  channels('007', 3, 0),
+  star('008', 0, 1),
+  dog('009', 1, 0),
+  sail('010', 3, 2);
 
-  const FoolFragment(this.phase, this.points);
+  const FoolFragment(this.phase, this.row, this.column);
 
   final String phase;
-  final List<Offset> points;
+  final int row;
+  final int column;
 
   static final byPhase = {
     for (final fragment in values) fragment.phase: fragment,
   };
 
-  Path get path => Path()..addPolygon(points, true);
+  Path get path {
+    final columns = row.isEven ? 2 : 3;
+    final width = foolJourneyArea.width / columns;
+    final height = foolJourneyArea.height / 4;
+    final left = foolJourneyArea.left + column * width;
+    final right = left + width;
+    final top = foolJourneyArea.top + row * height;
+    final bottom = top + height;
+    final path = Path()..moveTo(left, top);
+
+    void horizontal(int seam, double y, double direction) {
+      if (seam == 0 || seam == 4) return;
+      final centers = [foolJourneyArea.left + 36, foolJourneyArea.right - 36];
+      for (final x in direction > 0 ? centers : centers.reversed) {
+        if (x < left || x > right) continue;
+        final up = (x < foolJourneyArea.center.dx) == seam.isOdd;
+        _tab(path, Offset(x, y), Offset(direction, 0), Offset(0, up ? -1 : 1));
+      }
+    }
+
+    void vertical(int seam, double x, double direction) {
+      if (seam == 0 || seam == columns) return;
+      final outward = (row + seam).isEven;
+      _tab(
+        path,
+        Offset(x, top + height / 2),
+        Offset(0, direction),
+        Offset(outward ? 1 : -1, 0),
+      );
+    }
+
+    horizontal(row, top, 1);
+    path.lineTo(right, top);
+    vertical(column + 1, right, 1);
+    path.lineTo(right, bottom);
+    horizontal(row + 1, bottom, -1);
+    path.lineTo(left, bottom);
+    vertical(column, left, -1);
+    return path..close();
+  }
+}
+
+void _tab(Path path, Offset center, Offset along, Offset normal) {
+  Offset point(double x, double y) => center + along * x + normal * y;
+  void curve(Offset a, Offset b, Offset end) =>
+      path.cubicTo(a.dx, a.dy, b.dx, b.dy, end.dx, end.dy);
+
+  final start = point(-14, 0);
+  path.lineTo(start.dx, start.dy);
+  curve(point(-2, 0), point(-11, 5), point(-11, 11));
+  curve(point(-11, 23), point(11, 23), point(11, 11));
+  curve(point(11, 5), point(2, 0), point(14, 0));
 }
 
 const foolJourneyArea = Rect.fromLTWH(14, 29, 212, 303);

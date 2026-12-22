@@ -144,22 +144,26 @@ class PaperDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final chapter = ChapterTheme.of(context);
+    final compact = maxWidth < 280;
     final plaque = titleContent == null
         ? StoryPlaque(
             title: title,
-            titleSize: 29,
+            titleSize: compact ? 20 : 29,
             borderColor: chapter.accent,
             titleColor: chapter.ink,
             leading: titleLeading,
             singleLine: singleLineTitle,
-            horizontalPadding: titleLeading == null ? 15 : 8,
+            horizontalPadding: compact || titleLeading != null ? 8 : 15,
+            topPadding: compact ? 9 : 13,
+            bottomPadding: compact ? 7 : 10,
           )
         : Semantics(header: true, child: titleContent);
     final heading = Row(
-      spacing: 6,
+      spacing: compact ? 0 : 6,
       children: [
         Expanded(child: plaque),
-        if (showCloseButton) DialogCloseButton(enabled: closeEnabled),
+        if (showCloseButton)
+          DialogCloseButton(enabled: closeEnabled, alignEnd: compact),
       ],
     );
     final extra = headerExtra;
@@ -182,6 +186,7 @@ class PaperDialog extends StatelessWidget {
       actions: actions,
     );
     return Dialog(
+      constraints: compact ? BoxConstraints(maxWidth: maxWidth) : null,
       backgroundColor: Colors.transparent,
       elevation: 0,
       insetPadding: switch (backdrop?.sideways) {
@@ -224,7 +229,14 @@ class DialogNote extends StatelessWidget {
 }
 
 class DialogCloseButton extends StatelessWidget {
-  const DialogCloseButton({this.enabled = true, this.onPressed, super.key});
+  const DialogCloseButton({
+    this.enabled = true,
+    this.onPressed,
+    this.alignEnd = false,
+    super.key,
+  });
+
+  final bool alignEnd;
 
   final bool enabled;
   final VoidCallback? onPressed;
@@ -241,6 +253,7 @@ class DialogCloseButton extends StatelessWidget {
       onPressed: close,
       style: IconButton.styleFrom(
         minimumSize: const Size.square(48),
+        alignment: alignEnd ? AlignmentDirectional.centerEnd : null,
         padding: EdgeInsets.zero,
         foregroundColor: chapter.ink,
         disabledForegroundColor: rule,

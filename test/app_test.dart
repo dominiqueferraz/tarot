@@ -1268,6 +1268,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
     expect(find.text(english.foolFragments(0, 10)), findsOneWidget);
+    final panel = tester.getRect(find.byType(DialogPanel));
+    expect(panel.width, 218);
+    final count = tester.getCenter(find.text(english.foolFragments(0, 10)));
+    final journeyTitle = find.descendant(
+      of: find.byType(DialogPanel),
+      matching: find.text(english.foolChapter),
+    );
+    final target = tester.getRect(
+      find.byKey(const Key('fool-fragment-target')),
+    );
+    expect(tester.getBottomLeft(journeyTitle).dy, lessThan(target.top));
+    expect(count.dy, greaterThan(target.bottom));
+    expect(target.width, 172);
+    final journeyPlaque = find.ancestor(
+      of: journeyTitle,
+      matching: find.byType(StoryPlaque),
+    );
+    final journeyClose = tester.getRect(find.byType(DialogCloseButton));
+    expect(tester.getTopLeft(journeyPlaque).dx, target.left);
+    expect(journeyClose.right, target.right);
+    expect(journeyClose.size, const Size.square(48));
+    final readout = find.ancestor(
+      of: find.text(english.foolFragments(0, 10)),
+      matching: find.byType(StoryReadout),
+    );
+    expect(tester.getTopLeft(readout).dy - target.bottom, 14);
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
 
