@@ -127,6 +127,10 @@ void main() {
     ),
   );
   testWidgets(
+    'haptics switch persists and controls ordinary moves',
+    checkHapticsSetting,
+  );
+  testWidgets(
     'square and diamond haptics follow closure and quick or held release',
     checkShapeHaptics,
   );

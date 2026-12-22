@@ -10,12 +10,16 @@ import 'visuals.dart';
 class SettingsScope extends InheritedWidget {
   const SettingsScope({
     required this.open,
+    required this.hapticsEnabled,
+    required this.onHapticsChanged,
     required this.showElementSymbols,
     required this.onElementSymbolsChanged,
     required super.child,
     super.key,
   });
 
+  final bool hapticsEnabled;
+  final ValueChanged<bool> onHapticsChanged;
   final bool showElementSymbols;
   final ValueChanged<bool> onElementSymbolsChanged;
 
@@ -30,6 +34,8 @@ class SettingsScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(SettingsScope oldWidget) =>
+      hapticsEnabled != oldWidget.hapticsEnabled ||
+      onHapticsChanged != oldWidget.onHapticsChanged ||
       showElementSymbols != oldWidget.showElementSymbols ||
       onElementSymbolsChanged != oldWidget.onElementSymbolsChanged ||
       open != oldWidget.open;

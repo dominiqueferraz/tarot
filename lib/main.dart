@@ -33,6 +33,7 @@ const _paceKey = 'elementCampaignPace';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
+const _hapticsKey = 'hapticsEnabled';
 const _elementSymbolsKey = 'showElementSymbols';
 const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
@@ -42,6 +43,7 @@ Future<void> main() async {
   var volumes = silentLevels;
   String? savedLanguage;
   var fastMode = GameMotion.defaultFast;
+  var hapticsEnabled = true;
   var showElementSymbols = true;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
@@ -114,6 +116,7 @@ Future<void> main() async {
     debugPrint('Could not read Fast Mode: ${error.code}');
   }
   try {
+    hapticsEnabled = await preferences.getBool(_hapticsKey) ?? true;
     showElementSymbols = await preferences.getBool(_elementSymbolsKey) ?? true;
   } on PlatformException catch (error) {
     debugPrint('Could not read element symbols: ${error.code}');
@@ -150,6 +153,8 @@ Future<void> main() async {
         v.music.toString(),
         v.effects.toString(),
       ]),
+      initialHaptics: hapticsEnabled,
+      saveHaptics: (enabled) => preferences.setBool(_hapticsKey, enabled),
       initialElementSymbols: showElementSymbols,
       saveElementSymbols: (enabled) =>
           preferences.setBool(_elementSymbolsKey, enabled),
@@ -200,6 +205,8 @@ class TarotSquaredApp extends StatefulWidget {
     this.saveVolumes,
     this.initialFastMode = GameMotion.defaultFast,
     this.saveFastMode,
+    this.initialHaptics = true,
+    this.saveHaptics,
     this.initialElementSymbols = true,
     this.saveElementSymbols,
     this.saveLanguage,
@@ -227,6 +234,8 @@ class TarotSquaredApp extends StatefulWidget {
   final String? initialLanguage;
   final AudioLevels initialVolumes;
   final Future<void> Function(AudioLevels)? saveVolumes;
+  final bool initialHaptics;
+  final Future<void> Function(bool)? saveHaptics;
   final bool initialElementSymbols;
   final Future<void> Function(bool)? saveElementSymbols;
   final bool initialFastMode;
@@ -258,6 +267,8 @@ class TarotSquaredApp extends StatefulWidget {
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   late final _audio = GameAudio(widget.initialVolumes, widget.saveVolumes);
+  late bool _hapticsEnabled = widget.initialHaptics;
+  Future<void> _pendingHapticsSave = Future.value();
   late bool _showElementSymbols = widget.initialElementSymbols;
   Future<void> _pendingSymbolsSave = Future.value();
   late bool _fastMode = widget.initialFastMode;
@@ -321,6 +332,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     } on PlatformException catch (error) {
       debugPrint('Could not save the app language: ${error.code}');
     }
+  }
+
+  void _setHaptics(bool enabled) {
+    if (_hapticsEnabled == enabled) return;
+    setState(() => _hapticsEnabled = enabled);
+    _pendingHapticsSave = _pendingHapticsSave.then((_) async {
+      try {
+        await widget.saveHaptics?.call(enabled);
+      } on PlatformException catch (error) {
+        debugPrint('Could not save haptics: ${error.code}');
+      }
+    });
   }
 
   void _setElementSymbols(bool enabled) {
@@ -490,6 +513,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
             onFastModeChanged: _setFastMode,
             child: SettingsScope(
               open: _showSettings,
+              hapticsEnabled: _hapticsEnabled,
+              onHapticsChanged: _setHaptics,
               showElementSymbols: _showElementSymbols,
               onElementSymbolsChanged: _setElementSymbols,
               child: child!,
@@ -888,7 +913,7 @@ class _SettingsDialog extends StatelessWidget {
         children: [
           for (final music in [true, false])
             ConstrainedBox(
-              constraints: BoxConstraints(minHeight: bodyHeight / 2),
+              constraints: BoxConstraints(minHeight: (bodyHeight - 57) / 2),
               child: _VolumeControl(
                 label: music ? strings.musicVolume : strings.effectsVolume,
                 volume: music ? levels.music : levels.effects,
@@ -899,6 +924,15 @@ class _SettingsDialog extends StatelessWidget {
                 onChangeEnd: () => audio.preview(music: music),
               ),
             ),
+          const Divider(height: 1, color: rule),
+          SwitchListTile(
+            activeTrackColor: ChapterTheme.of(context).ink,
+            activeThumbColor: ricePaper,
+            contentPadding: EdgeInsets.zero,
+            title: Text(strings.haptics, style: controlType(18)),
+            value: settings.hapticsEnabled,
+            onChanged: settings.onHapticsChanged,
+          ),
         ],
       ),
     );

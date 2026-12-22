@@ -346,6 +346,70 @@ Future<void> checkSlowMode(
   }
 }
 
+Future<void> checkHapticsSetting(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+}) async {
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final art = loadedArt ?? await Artwork.load();
+  final s = lookupAppLocalizations(const Locale('en'));
+  final saves = <bool>[];
+  final impacts = <Object?>[];
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  for (final enabled in [false, true]) {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        key: UniqueKey(),
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        initialHaptics: saves.lastOrNull ?? true,
+        saveHaptics: (value) async => saves.add(value),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await openPhase(tester, '001');
+    await tester.tap(find.byTooltip(s.settings));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.settingsSound));
+    await tester.pumpAndSettle();
+    final toggle = find.widgetWithText(SwitchListTile, s.haptics);
+    expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(toggle).value, enabled);
+    await tester.tap(find.byTooltip(s.close));
+    await tester.pumpAndSettle();
+    final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == '001'));
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    Offset center(int cell) =>
+        board.topLeft +
+        Offset(
+          (deal.size.columnOf(cell) + .5) * pitch,
+          (deal.size.rowOf(cell) + .5) * pitch,
+        );
+    impacts.clear();
+    final path = deal.lesson!;
+    final drag = await tester.startGesture(center(path.first));
+    await drag.moveTo(center(path.last));
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(impacts, [if (enabled) 'HapticFeedbackType.selectionClick']);
+  }
+  expect(saves, [false, true]);
+}
+
 Future<void> checkShapeHaptics(
   WidgetTester tester, {
   Artwork? loadedArt,

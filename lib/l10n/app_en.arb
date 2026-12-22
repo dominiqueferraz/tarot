@@ -321,6 +321,7 @@
   "archive075Objective": "Follow the ink to the first pear tree.",
   "settingsSound": "Sound",
   "musicVolume": "Music",
+  "haptics": "Haptics",
   "effectsVolume": "Sound effects",
   "elementGoalRemaining": "{target}, {count} left to clear",
   "@elementGoalRemaining": {"placeholders": {"target": {"type": "String"}, "count": {"type": "int"}}},

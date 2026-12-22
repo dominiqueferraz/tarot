@@ -318,6 +318,7 @@
   "archive075Objective": "Sigue la tinta hasta el primer peral.",
   "settingsSound": "Sonido",
   "musicVolume": "Música",
+  "haptics": "Vibración",
   "effectsVolume": "Efectos de sonido",
   "elementGoalRemaining": "{target}, {count, plural, =1{queda 1 por eliminar} other{quedan {count} por eliminar}}",
   "elementSulfur": "Azufre",

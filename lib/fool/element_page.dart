@@ -519,7 +519,7 @@ class _ElementPageState extends State<ElementPage>
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
   );
-  late final _shapeFeedback = ShapeFeedback(
+  late final _feedback = BoardFeedback(
     (sound) => _playSound(sound, layer: SoundLayer.closure),
   );
   int? pointer;
@@ -604,6 +604,7 @@ class _ElementPageState extends State<ElementPage>
     final cell = widget.reserve!.placeRandomly(deal, tile);
     if (cell == null) return;
     widget.active?.place(tile, cell);
+    _feedback.place();
     _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
       _powerHighlights = {cell};
@@ -627,7 +628,7 @@ class _ElementPageState extends State<ElementPage>
     if (_wheelAnchor != null) {
       _closeWheel();
     } else if (pointer != null) {
-      _shapeFeedback.update(null);
+      _feedback.update(null);
       setState(() {
         _endPointer();
         path = [];
@@ -659,6 +660,12 @@ class _ElementPageState extends State<ElementPage>
   late final evaporation = AnimationController(vsync: this);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _feedback.enabled = SettingsScope.maybeOf(context)?.hapticsEnabled ?? true;
+  }
+
+  @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
@@ -684,6 +691,7 @@ class _ElementPageState extends State<ElementPage>
     WidgetsBinding.instance.removeObserver(this);
     _gaugeTimer?.cancel();
     _awardTimer?.cancel();
+    _feedback.dispose();
     evaporation.dispose();
     focus.dispose();
     super.dispose();
@@ -768,14 +776,14 @@ class _ElementPageState extends State<ElementPage>
       );
       _playWave(animate || action.isShape ? sounds.first : sounds.last);
       if (action.isShape) {
-        _shapeFeedback.release(releasedAt);
-      } else if (action.hasAreaEffect) {
-        HapticFeedback.lightImpact();
+        _feedback.release(releasedAt);
+      } else {
+        _feedback.move(power: action.hasAreaEffect);
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
     }
-    _shapeFeedback.update(null);
+    _feedback.update(null);
     if (animate && accepted && action.resolutions.isNotEmpty) {
       if (!await _animateResolutions(action, sounds) || !mounted) return;
     }
@@ -1052,6 +1060,7 @@ class _ElementPageState extends State<ElementPage>
       }
       return;
     }
+    _feedback.finish(won: deal.won);
     widget.onSound?.call(
       _cascadeSounds.effect(
         deal.won ? BoardSound.clear : BoardSound.fail,
@@ -1179,7 +1188,7 @@ class _ElementPageState extends State<ElementPage>
 
   bool _visit(int cell, {Duration? sampledAt}) {
     if (path.isEmpty) {
-      _shapeFeedback.update(null);
+      _feedback.update(null);
       path.add(cell);
       return true;
     }
@@ -1193,7 +1202,7 @@ class _ElementPageState extends State<ElementPage>
       return true;
     }
     if (path.length > 1 && path[path.length - 2] == cell) {
-      _shapeFeedback.update(null);
+      _feedback.update(null);
       _playSound(BoardSound.undo);
       path.removeLast();
       return true;
@@ -1222,7 +1231,7 @@ class _ElementPageState extends State<ElementPage>
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
-      _shapeFeedback.update(
+      _feedback.update(
         closed.kind == ElementMove.diamond
             ? StrokeShape.diamond
             : StrokeShape.rectangle,

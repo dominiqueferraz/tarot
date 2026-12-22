@@ -1,5 +1,7 @@
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/shape_feedback.dart';
+import 'package:tarot_squared/fool/stroke.dart';
 
 import 'dart:convert';
 
@@ -198,6 +200,8 @@ void main() {
         await tester.pumpWidget(
           SettingsScope(
             open: (_) {},
+            hapticsEnabled: true,
+            onHapticsChanged: (_) {},
             showElementSymbols: visible,
             onElementSymbolsChanged: (_) {},
             child: Center(
@@ -310,7 +314,7 @@ void main() {
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
-    'accepted powers give one light impact through the first cascade',
+    'ordinary moves tick and powers impact once through the first cascade',
     (tester) async {
       final impacts = <Object?>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -334,10 +338,55 @@ void main() {
         loadedCatalog: catalog,
       );
       expect(impacts, [
+        'HapticFeedbackType.selectionClick',
         'HapticFeedbackType.lightImpact',
+        'HapticFeedbackType.selectionClick',
+        'HapticFeedbackType.selectionClick',
         'HapticFeedbackType.lightImpact',
       ]);
     },
+  );
+  testWidgets('disabling haptics cancels pending pulses and keeps sound', (
+    tester,
+  ) async {
+    final impacts = <Object?>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+      if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+    );
+    var sounds = 0;
+    final feedback = BoardFeedback((_) => sounds++);
+    feedback.update(StrokeShape.rectangle, at: Duration.zero);
+    feedback.release(Duration.zero);
+    feedback.enabled = false;
+    feedback.update(StrokeShape.diamond, at: Duration.zero);
+    feedback.release(Duration.zero);
+    feedback.move(power: true);
+    feedback.place();
+    feedback.finish(won: false);
+    feedback.finish(won: true);
+    feedback.enabled = true;
+    await tester.pump(const Duration(milliseconds: 150));
+    expect(sounds, 2);
+    expect(impacts, [null]);
+    feedback.place();
+    feedback.finish(won: false);
+    feedback.finish(won: true);
+    expect(impacts.skip(1), [
+      'HapticFeedbackType.mediumImpact',
+      'HapticFeedbackType.warningNotification',
+      'HapticFeedbackType.successNotification',
+    ]);
+    feedback.dispose();
+  });
+  testWidgets(
+    'haptics switch persists and controls ordinary moves',
+    (tester) =>
+        checkHapticsSetting(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
     'square and diamond haptics follow closure and quick or held release',
