@@ -204,7 +204,7 @@ void main() {
         expect(puzzle.chapterArcana, chapter);
         for (final chapterWins in [true, false]) {
           final reserve = ArcanaReserve(
-            saved: ['80', '0', '0'],
+            saved: ['96', '0', '0'],
             random: _CardDraw(chapterWins),
           );
           expect(
@@ -220,7 +220,7 @@ void main() {
 
   test('legacy stock upgrades and earned chapter awards persist', () async {
     final stroke = suggestedCascade();
-    var saved = ['80', '2', '3'];
+    var saved = ['96', '2', '3'];
     final earned = [
       ElementTile.fool,
       ElementTile.magician,
@@ -251,9 +251,9 @@ void main() {
       expect(saved[index], '1');
       expect(saved.take(3), ['0', '2', '3']);
       expect(ArcanaReserve(saved: saved).count(chapter), 1);
-      saved[0] = '80';
+      saved[0] = '96';
     }
-    expect(saved, ['80', '2', '3', '1', '1', '1', '1', '1', 'wheel=2']);
+    expect(saved, ['96', '2', '3', '1', '1', '1', '1', '1', 'wheel=2']);
   });
 
   test(
@@ -267,12 +267,12 @@ void main() {
         save: (snapshot) async => saved = snapshot,
       );
       Future<void> award(ArcanaReserve reserve, {required bool teaches}) async {
-        for (var roll = 1; roll <= 10; roll++) {
+        for (var roll = 1; roll <= 50; roll++) {
           final result = reserve.resolve(stroke, [
             ElementTile.fool,
           ], chapterCard: null)!;
-          expect(result.card, roll == 10 ? ElementTile.fool : null);
-          expect(result.teachWheel, roll == 10 && teaches);
+          expect(result.card, roll == 50 ? ElementTile.fool : null);
+          expect(result.teachWheel, roll == 50 && teaches);
         }
         final deal = ElementDeal(foundry);
         expect(
@@ -299,20 +299,20 @@ void main() {
       final stroke = smallCascade();
       final awards = <ElementTile>{};
       var misses = 0;
-      for (var seed = 0; seed < 128; seed++) {
+      for (var seed = 0; seed < 512; seed++) {
         final reserve = ArcanaReserve(random: Random(seed));
         final roll = reserve.resolve(stroke, [
           ElementTile.fool,
           ElementTile.magician,
         ], chapterCard: foundry.chapterArcana)!;
-        expect(roll.chance, 10);
+        expect(roll.chance, 2);
         if (roll.card case final card?) {
           awards.add(card);
           expect(reserve.count(card), 1);
           expect(reserve.chance, 0);
         } else {
           misses++;
-          expect(reserve.chance, 10);
+          expect(reserve.chance, 2);
         }
       }
       expect(awards, {ElementTile.fool, ElementTile.magician});
@@ -417,12 +417,9 @@ void main() {
       final strong = chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2');
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
-      expect(ArcanaReserve.gain(smallCascade()), 10);
-      expect(ArcanaReserve.gain(setup), 20);
-      expect(
-        ArcanaReserve.gain(strong),
-        greaterThan(ArcanaReserve.gain(setup)),
-      );
+      expect(ArcanaReserve.gain(smallCascade()), 2);
+      expect(ArcanaReserve.gain(setup), 4);
+      expect(ArcanaReserve.gain(strong), 5);
     },
   );
 
@@ -434,9 +431,9 @@ void main() {
     );
     const earned = [ElementTile.fool];
     for (final (stroke, expected) in [
-      (smallCascade(), 5.0),
-      (suggestedCascade(), 15.0),
-      (chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2'), 27.5),
+      (smallCascade(), 1.0),
+      (suggestedCascade(), 3.0),
+      (chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2'), 5.5),
     ]) {
       final roll = reserve.resolve(
         stroke,
@@ -448,7 +445,7 @@ void main() {
       expect(roll.card, isNull);
     }
     await reserve.pendingSave;
-    expect(ArcanaReserve(saved: saved).chance, 27.5);
+    expect(ArcanaReserve(saved: saved).chance, 5.5);
   });
 
   test('a square and a targetless diamond each charge the gauge once', () {
@@ -456,8 +453,8 @@ void main() {
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final reserve = ArcanaReserve(random: _HighestRoll());
     for (final (move, path, chance) in [
-      (ElementMove.rectangle, 'B2 C2 C3 B3 B2', 5),
-      (ElementMove.diamond, 'C1 D2 C3 B2 C1', 10),
+      (ElementMove.rectangle, 'B2 C2 C3 B3 B2', 1),
+      (ElementMove.diamond, 'C1 D2 C3 B2 C1', 2),
     ]) {
       final stroke = deal.inspect(
         path.split(' ').map(deal.size.parseCell).toList(),
@@ -472,7 +469,7 @@ void main() {
     expect(reserve.count(ElementTile.fool), 0);
   });
 
-  test('misses survive restoration and guarantee an unlocked card on the tenth small cascade', () async {
+  test('misses survive restoration and guarantee an unlocked card on the fiftieth small cascade', () async {
     final stroke = smallCascade();
     var saved = <String>[];
     ArcanaReserve restore() => ArcanaReserve(
@@ -493,18 +490,18 @@ void main() {
       reserve.resolve(stroke, [], chapterCard: foundry.chapterArcana),
       isNull,
     );
-    for (var n = 1; n <= 9; n++) {
+    for (var n = 1; n <= 49; n++) {
       expect(
         reserve.resolve(stroke, [
           ElementTile.fool,
         ], chapterCard: foundry.chapterArcana)!.card,
         isNull,
       );
-      expect(reserve.chance, 10 * n);
+      expect(reserve.chance, 2 * n);
     }
     await reserve.pendingSave;
     final restored = restore();
-    expect(restored.chance, 90);
+    expect(restored.chance, 98);
     expect(
       restored.resolve(stroke, [
         ElementTile.fool,

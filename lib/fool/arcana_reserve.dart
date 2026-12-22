@@ -10,7 +10,7 @@ class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
-      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.5);
+      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.75);
       for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
         _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
@@ -48,11 +48,11 @@ class ArcanaReserve {
 
   static int gain(ElementStroke stroke) {
     final waves = stroke.resolutions;
-    if (waves.length < 2) return stroke.isShape ? 5 : 0;
+    if (waves.length < 2) return stroke.isShape ? 1 : 0;
     final hits = waves.fold(0, (sum, wave) => sum + wave.targets.length);
-    if (waves.length >= 4 || hits >= 24) return 25;
-    if (waves.length >= 3 || hits >= 12) return 20;
-    return 10;
+    if (waves.length >= 4 || hits >= 24) return 5;
+    if (waves.length >= 3 || hits >= 12) return 4;
+    return 2;
   }
 
   ({double chance, ElementTile? card, bool teachWheel})? resolve(
@@ -68,7 +68,7 @@ class ArcanaReserve {
     if (increase == 0 || earned.isEmpty) return null;
     if (firstFillLesson) _fourLesson = true;
     final chance = min(100.0, _chance + increase);
-    final scale = chance == chance.truncate() ? 1 : 2;
+    final scale = chance % 1 == 0 ? 1 : 4;
     ElementTile? card;
     var teachWheel = false;
     if (chance == 100 || _random.nextInt(100 * scale) < chance * scale) {
@@ -125,7 +125,7 @@ class ArcanaReserve {
 
   void _persist() {
     final snapshot = [
-      _chance.toStringAsFixed(_chance == _chance.truncate() ? 0 : 1),
+      _chance % 1 == 0 ? _chance.toInt().toString() : _chance.toString(),
       for (final card in cards) '${count(card)}',
       if (_fourLesson) 'fourLesson',
       'wheel=$_wheelAwards',

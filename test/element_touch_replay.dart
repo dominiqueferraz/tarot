@@ -681,7 +681,7 @@ Future<void> checkClosingCascade(
     win ? findsNothing : findsOneWidget,
   );
   expect(burst, findsNothing);
-  expect(reserve.chance, 12.5);
+  expect(reserve.chance, 2.5);
 }
 
 Future<void> checkFourRefill(
@@ -1630,7 +1630,7 @@ Future<void> checkArcanaReserve(
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
     saved: ['0', '0', '0', '0', '0', 'wheel=$priorAwards'],
-    random: Random(miss ? 0 : 1),
+    random: Random(miss ? 2 : 15),
   );
   await tester.pumpWidget(
     TarotSquaredApp(

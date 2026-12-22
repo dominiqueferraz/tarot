@@ -86,6 +86,10 @@ void main() {
     ),
   );
   testWidgets(
+    '022 points the first missed roll hint at the gauge',
+    (tester) => checkArcanaReserve(tester, miss: true),
+  );
+  testWidgets(
     'earn and place a reserve card',
     (tester) => checkArcanaReserve(
       tester,
@@ -162,7 +166,7 @@ void main() {
       });
     final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
     final puzzle = catalog.puzzles.last;
-    final reserve = ArcanaReserve(saved: ['95', '0', '0', 'wheel=2']);
+    final reserve = ArcanaReserve(saved: ['99', '0', '0', 'wheel=2']);
     final deal = ElementDeal(puzzle);
     await tester.pumpWidget(
       TarotSquaredApp(
