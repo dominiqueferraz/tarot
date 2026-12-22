@@ -33,6 +33,7 @@ const _paceKey = 'elementCampaignPace';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
+const _elementSymbolsKey = 'showElementSymbols';
 const _debugOptionsEnabled = bool.fromEnvironment('TAROT_DEBUG_OPTIONS');
 
 Future<void> main() async {
@@ -41,6 +42,7 @@ Future<void> main() async {
   var volumes = silentLevels;
   String? savedLanguage;
   var fastMode = GameMotion.defaultFast;
+  var showElementSymbols = true;
   String? unlockedPuzzle;
   var savedStars = <String, int>{};
   List<String>? savedHelp;
@@ -112,6 +114,11 @@ Future<void> main() async {
     debugPrint('Could not read Fast Mode: ${error.code}');
   }
   try {
+    showElementSymbols = await preferences.getBool(_elementSymbolsKey) ?? true;
+  } on PlatformException catch (error) {
+    debugPrint('Could not read element symbols: ${error.code}');
+  }
+  try {
     final saved = await preferences.getStringList('audioVolumes');
     if (saved case [final music, final effects]) {
       volumes = (
@@ -143,6 +150,9 @@ Future<void> main() async {
         v.music.toString(),
         v.effects.toString(),
       ]),
+      initialElementSymbols: showElementSymbols,
+      saveElementSymbols: (enabled) =>
+          preferences.setBool(_elementSymbolsKey, enabled),
       initialFastMode: fastMode,
       saveFastMode: (enabled) => preferences.setBool(_fastModeKey, enabled),
       saveLanguage: (language) => preferences.setString(_languageKey, language),
@@ -190,6 +200,8 @@ class TarotSquaredApp extends StatefulWidget {
     this.saveVolumes,
     this.initialFastMode = GameMotion.defaultFast,
     this.saveFastMode,
+    this.initialElementSymbols = true,
+    this.saveElementSymbols,
     this.saveLanguage,
     this.initialCardEdition = CardEdition.engraved,
     required this.catalog,
@@ -215,6 +227,8 @@ class TarotSquaredApp extends StatefulWidget {
   final String? initialLanguage;
   final AudioLevels initialVolumes;
   final Future<void> Function(AudioLevels)? saveVolumes;
+  final bool initialElementSymbols;
+  final Future<void> Function(bool)? saveElementSymbols;
   final bool initialFastMode;
   final Future<void> Function(bool)? saveFastMode;
   final Future<void> Function(String)? saveLanguage;
@@ -244,6 +258,8 @@ class TarotSquaredApp extends StatefulWidget {
 class _TarotSquaredAppState extends State<TarotSquaredApp> {
   Locale? _locale;
   late final _audio = GameAudio(widget.initialVolumes, widget.saveVolumes);
+  late bool _showElementSymbols = widget.initialElementSymbols;
+  Future<void> _pendingSymbolsSave = Future.value();
   late bool _fastMode = widget.initialFastMode;
   Future<void> _pendingFastModeSave = Future.value();
   final _playLockedLevels = _debugOptionsEnabled ? ValueNotifier(true) : null;
@@ -305,6 +321,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     } on PlatformException catch (error) {
       debugPrint('Could not save the app language: ${error.code}');
     }
+  }
+
+  void _setElementSymbols(bool enabled) {
+    if (_showElementSymbols == enabled) return;
+    setState(() => _showElementSymbols = enabled);
+    _pendingSymbolsSave = _pendingSymbolsSave.then((_) async {
+      try {
+        await widget.saveElementSymbols?.call(enabled);
+      } on PlatformException catch (error) {
+        debugPrint('Could not save element symbols: ${error.code}');
+      }
+    });
   }
 
   void _setFastMode(bool enabled) {
@@ -460,7 +488,12 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           child: GameMotion(
             fast: _fastMode,
             onFastModeChanged: _setFastMode,
-            child: SettingsScope(open: _showSettings, child: child!),
+            child: SettingsScope(
+              open: _showSettings,
+              showElementSymbols: _showElementSymbols,
+              onElementSymbolsChanged: _setElementSymbols,
+              child: child!,
+            ),
           ),
         ),
       ),
@@ -793,10 +826,20 @@ class _SettingsDialog extends StatelessWidget {
         ),
       ],
     );
+    final settings = SettingsScope.maybeOf(context)!;
     final display = ListView(
       primary: false,
       padding: EdgeInsets.zero,
       children: [
+        SwitchListTile(
+          activeTrackColor: ChapterTheme.of(context).ink,
+          activeThumbColor: ricePaper,
+          contentPadding: rowPadding,
+          title: Text(strings.showElementSymbols, style: controlType(18)),
+          value: settings.showElementSymbols,
+          onChanged: settings.onElementSymbolsChanged,
+        ),
+        const Divider(height: 1, color: rule),
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
           child: Text(strings.language, style: headingType(20)),

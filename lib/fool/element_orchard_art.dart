@@ -12,6 +12,10 @@ class _OrchardMark extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.translate(size.width / 2, size.height / 2);
     canvas.scale(size.shortestSide);
+    if (tile.isCopper) {
+      canvas.translate(-.055, .105);
+      canvas.scale(.84);
+    }
     final brush = Paint();
     final pen = Paint()
       ..color = outline

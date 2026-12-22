@@ -84,7 +84,7 @@ On a phone, the goal, every row and the illustration must be readable during pla
 
 ### Scoring display
 
-In the playable Fool prologue, each goal pairs its artwork with the number remaining. Show Salt as a pale pile of grains with its alchemical symbol in the upper-right corner. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the jester’s cap for the playable Fool.
+In the playable Fool prologue, each goal pairs its artwork with the number remaining. When enabled, keep the pale grey alchemical signs for Salt, Sulfur, Mercury and Copper in the upper-right corner, clear of the artwork at every stage. Show fresh Salt as a pale pile of grains. Small cubic crystals distinguish partially and fully crystallised Salt at board scale. Use the jester’s cap for the playable Fool.
 
 For each suit-based objective, show its scoring suit or suits next to its name and progress in the goal tracker. Show scoring suit symbols without text at the start of the board’s status rail. Use one symbol for a single scoring suit and a horizontal row with even gaps between symbols for multiple suits. Center each suit silhouette in its tile. Give each symbol an accessible name. Mark every target with the suit that earns its progress, including on single-suit boards.
 
@@ -316,7 +316,7 @@ Test each break against intact skill and moderate or severe temporary loss, each
 
 ## Home, path and album
 
-**Settings.** Offer the same gear on Home, between Home and Help on the Path and beside the level heading in play. Open the same clay Settings dialog everywhere. Keep its size fixed across tabs and entry points, with scrolling below the tabs when space is limited. A confirmed reset returns to Home. The Game tab contains Slow Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Game tab also offers About and [playthrough diagnostics](playthrough-diagnostics.md) in the Game tab. The Display tab offers language selection. The Sound tab controls [music and effects](#campaign-audio).
+**Settings.** Offer the same gear on Home, between Home and Help on the Path and beside the level heading in play. Open the same clay Settings dialog everywhere. Keep its size fixed across tabs and entry points, with scrolling below the tabs when space is limited. A confirmed reset returns to Home. The Game tab contains Slow Mode, the playtest-only **Play locked levels** switch, and the progress reset. The Game tab also offers About and [playthrough diagnostics](playthrough-diagnostics.md) in the Game tab. The Display tab offers language selection and **Show element symbols** in the element campaign. The switch starts on, takes effect immediately on boards, goals, animations and help examples, and persists across launches. The Sound tab controls [music and effects](#campaign-audio).
 
 **Slow Mode.** All builds use fast animations by default. Turning on Slow Mode halves their speed. After the first chain reaction finishes at fast speed, a tutorial bubble explains the slower speed and asks the player to choose Fast or Slow. The next hint appears once the player answers. The game remembers the chosen speed. The device’s reduced-motion setting takes precedence.
 

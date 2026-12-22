@@ -50,24 +50,6 @@ class _ElementMark extends CustomPainter {
     ]) {
       canvas.drawCircle(Offset(x, y), r, speck);
     }
-    final sign = Paint()
-      ..color = hot ? rust : ink
-      ..strokeWidth = 4
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    canvas.drawPath(
-      Path()
-        ..moveTo(70, 7)
-        ..lineTo(61, 22)
-        ..lineTo(79, 22)
-        ..close()
-        ..moveTo(70, 22)
-        ..lineTo(70, 38)
-        ..moveTo(63, 31)
-        ..lineTo(77, 31),
-      sign,
-    );
     if (hot) {
       canvas.drawPath(
         Path()

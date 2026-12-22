@@ -6,7 +6,19 @@ import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
 
 class SettingsScope extends InheritedWidget {
-  const SettingsScope({required this.open, required super.child, super.key});
+  const SettingsScope({
+    required this.open,
+    required this.showElementSymbols,
+    required this.onElementSymbolsChanged,
+    required super.child,
+    super.key,
+  });
+
+  final bool showElementSymbols;
+  final ValueChanged<bool> onElementSymbolsChanged;
+
+  static SettingsScope? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<SettingsScope>();
 
   final void Function(BuildContext) open;
 
@@ -15,7 +27,10 @@ class SettingsScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(SettingsScope oldWidget) => open != oldWidget.open;
+  bool updateShouldNotify(SettingsScope oldWidget) =>
+      showElementSymbols != oldWidget.showElementSymbols ||
+      onElementSymbolsChanged != oldWidget.onElementSymbolsChanged ||
+      open != oldWidget.open;
 }
 
 class PaperDialog extends StatelessWidget {

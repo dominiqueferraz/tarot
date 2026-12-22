@@ -17,30 +17,41 @@ class _ArchiveMark extends CustomPainter {
       ..strokeCap = StrokeCap.round;
     final fill = Paint();
     if (tile == ElementTile.mercury) {
-      const center = Offset(0, .04);
-      canvas.drawOval(
-        const Rect.fromLTWH(-.33, .26, .68, .1),
-        fill..color = const Color(0x50515859),
-      );
+      const center = Offset(-.055, .075);
+      const radius = .27;
+      canvas.save();
+      canvas.translate(-.025, center.dy + radius);
+      canvas.scale(.93, .2);
       canvas.drawCircle(
-        center,
-        .32,
+        Offset.zero,
+        .39,
         fill
           ..shader = const RadialGradient(
-            center: Alignment(-.4, -.6),
-            radius: .94,
+            colors: [Color(0x94354657), Color(0x40354657), Color(0x00354657)],
+            stops: [0, .46, 1],
+          ).createShader(const Rect.fromLTWH(-.39, -.39, .78, .78)),
+      );
+      canvas.restore();
+      canvas.drawCircle(
+        center,
+        radius,
+        fill
+          ..shader = const RadialGradient(
+            center: Alignment(-.32, -.46),
+            radius: .78,
             colors: [
               Color(0xffffffff),
-              Color(0xffb3cbd2),
-              Color(0xff46556a),
-              Color(0xffb9c1c0),
+              Color(0xffd7e4e8),
+              Color(0xff9cafbc),
+              Color(0xff586b80),
+              Color(0xffcfdee2),
             ],
-            stops: [0, .36, .72, 1],
-          ).createShader(Rect.fromCircle(center: center, radius: .32)),
+            stops: [0, .34, .63, .83, 1],
+          ).createShader(Rect.fromCircle(center: center, radius: radius)),
       );
-      canvas.drawCircle(center, .32, ink);
+      canvas.drawCircle(center, radius, ink..strokeWidth = .032);
       canvas.drawOval(
-        const Rect.fromLTWH(-.16, -.17, .21, .085),
+        const Rect.fromLTWH(-.21, -.10, .16, .07),
         Paint()..color = paper,
       );
     } else if (tile.frozen) {
@@ -119,9 +130,10 @@ class _ArchiveMark extends CustomPainter {
 }
 
 class _MercuryReaction extends CustomPainter {
-  _MercuryReaction(this.spread, this.phase, this.pitch, this.columns)
+  _MercuryReaction(this.spread, this.phase, this.pitch, this.columns, this.sign)
     : super(repaint: phase);
   final MercurySpread spread;
+  final _ElementSign? sign;
   final Animation<double> phase;
   final double pitch;
   final int columns;
@@ -172,6 +184,7 @@ class _MercuryReaction extends CustomPainter {
       light.paint(canvas, center(i), pitch, local);
       final side = pitch * .8 * Curves.easeOut.transform(local);
       canvas.translate(center(i).dx - side / 2, center(i).dy - side / 2);
+      sign?.paint(canvas, Size.square(side));
       const _ArchiveMark(ElementTile.mercury).paint(canvas, Size.square(side));
       canvas.restore();
     }
@@ -179,6 +192,7 @@ class _MercuryReaction extends CustomPainter {
 
   @override
   bool shouldRepaint(_MercuryReaction old) =>
+      old.sign?.tile != sign?.tile ||
       old.spread != spread ||
       old.pitch != pitch ||
       old.columns != columns ||

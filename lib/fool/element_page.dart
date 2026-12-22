@@ -2287,6 +2287,7 @@ class _ElementPageState extends State<ElementPage>
                         evaporation,
                         pitch,
                         size.columns,
+                        _ElementSign.forTile(context, ElementTile.mercury),
                       ),
                     ),
                   ),
@@ -2503,12 +2504,18 @@ class ElementGlyph extends StatelessWidget {
     }
     if (tile.isIron) return CustomPaint(painter: _IronBarrier(tile));
     if (tile.isCopper || tile == ElementTile.empress) {
-      return CustomPaint(painter: _OrchardMark(tile));
+      return CustomPaint(
+        painter: _OrchardMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
     }
     if (tile == ElementTile.mercury ||
         tile == ElementTile.cracked ||
         tile.popess) {
-      return CustomPaint(painter: _ArchiveMark(tile));
+      return CustomPaint(
+        painter: _ArchiveMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
     }
     if (tile.pip) {
       return CustomPaint(
@@ -2522,7 +2529,10 @@ class ElementGlyph extends StatelessWidget {
       );
     }
     if (tile.isSulfur || tile == ElementTile.wild) {
-      return CustomPaint(painter: _ElementMark(tile));
+      return CustomPaint(
+        painter: _ElementMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
     }
     if (tile == ElementTile.magician) {
       return Image.asset(
@@ -2839,15 +2849,95 @@ class _SaltVapour extends CustomPainter {
       old.progress != progress || old.cell != cell;
 }
 
+class _ElementSign extends CustomPainter {
+  const _ElementSign(this.tile);
+
+  static _ElementSign? forTile(BuildContext context, ElementTile tile) {
+    if (!tile.traceableElement ||
+        !(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
+      return null;
+    }
+    return _ElementSign(tile.base);
+  }
+
+  final ElementTile tile;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide;
+    canvas.save();
+    canvas.translate(size.width / 2 + .33 * side, size.height / 2 - .31 * side);
+    canvas.scale(side);
+    final pen = Paint()
+      ..color = const Color(0xff8b9093)
+      ..strokeWidth = .04
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    final sign = Path();
+    switch (tile.base) {
+      case ElementTile.salt:
+        sign
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .115))
+          ..moveTo(-.115, 0)
+          ..lineTo(.115, 0);
+      case ElementTile.sulfur:
+        sign
+          ..moveTo(0, -.155)
+          ..lineTo(-.095, -.005)
+          ..lineTo(.095, -.005)
+          ..close()
+          ..moveTo(0, -.005)
+          ..lineTo(0, .155)
+          ..moveTo(-.075, .085)
+          ..lineTo(.075, .085);
+      case ElementTile.copperOre:
+      case ElementTile.mercury:
+        final mercury = tile == ElementTile.mercury;
+        if (mercury) {
+          sign
+            ..moveTo(-.09, -.16)
+            ..cubicTo(-.09, -.06, .09, -.06, .09, -.16);
+        }
+        sign
+          ..addOval(
+            Rect.fromCircle(
+              center: Offset(0, mercury ? 0 : -.06),
+              radius: mercury ? .085 : .10,
+            ),
+          )
+          ..moveTo(0, mercury ? .085 : .04)
+          ..lineTo(0, .195)
+          ..moveTo(-.075, .135)
+          ..lineTo(.075, .135);
+      default:
+        break;
+    }
+    canvas.drawPath(sign, pen);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ElementSign old) => old.tile != tile;
+}
+
 class _SaltGlyph extends StatelessWidget {
   const _SaltGlyph(this.hits);
   final int hits;
 
   @override
-  Widget build(BuildContext context) => Image.asset(
-    AppAssets.salt(hits),
-    fit: BoxFit.contain,
-    excludeFromSemantics: true,
+  Widget build(BuildContext context) => CustomPaint(
+    foregroundPainter: _ElementSign.forTile(context, ElementTile.salt),
+    child: FractionallySizedBox(
+      alignment: const Alignment(-.6, .72),
+      widthFactor: .82,
+      heightFactor: .72,
+      child: Image.asset(
+        AppAssets.salt(hits),
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      ),
+    ),
   );
 }
 
