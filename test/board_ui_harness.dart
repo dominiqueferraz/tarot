@@ -224,16 +224,7 @@ final class BoardUiHarness {
       of: lifeStatus,
       matching: find.byType(Text),
     );
-    final String? countdown;
-    if (lives.secondsUntilNext == null) {
-      expect(countdownText, findsNothing, reason: label);
-      countdown = null;
-    } else {
-      countdown = tester.widget<Text>(countdownText).data!;
-      final pattern = RegExp.escape(strings.refillsIn('00:00'))
-          .replaceFirst('00:00', r'[0-9]{2}:[0-9]{2}');
-      expect(countdown, matches(RegExp('^$pattern\$')), reason: label);
-    }
+    expect(countdownText, findsNothing, reason: label);
     expect(
       visibleText,
       unorderedEquals([
@@ -246,7 +237,6 @@ final class BoardUiHarness {
         ],
         strings.moveLimit(puzzle.limit),
         difficultyName(strings, puzzle.difficulty),
-        ?countdown,
         lives.remaining == 0 ? strings.noLivesLeft : strings.play,
       ]),
       reason: label,

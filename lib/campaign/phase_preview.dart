@@ -163,6 +163,11 @@ class PhasePreview extends StatelessWidget {
                 ),
               ],
             ),
+            Divider(
+              height: line.width,
+              thickness: line.width,
+              color: line.color,
+            ),
           ],
         ),
         actions: [

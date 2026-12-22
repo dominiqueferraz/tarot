@@ -34,7 +34,11 @@ class LivesIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final strings = AppLocalizations.of(context)!;
-    final status = LifeStatus(lives: lives, onPath: onPath, inDialog: !onPath);
+    final status = LifeStatus(
+      lives: lives,
+      onPath: onPath,
+      showCountdown: onPath,
+    );
     return TextButton(
       onPressed: () => _showDetails(context, strings),
       style: TextButton.styleFrom(
@@ -56,6 +60,7 @@ class LivesIndicator extends StatelessWidget {
 class LifeStatus extends StatelessWidget {
   const LifeStatus({
     required this.lives,
+    this.showCountdown = true,
     this.showDepletedLabel = false,
     this.onPath = false,
     this.inDialog = false,
@@ -63,6 +68,7 @@ class LifeStatus extends StatelessWidget {
   });
 
   final LifePool lives;
+  final bool showCountdown;
   final bool showDepletedLabel;
   final bool inDialog;
   final bool onPath;
@@ -105,6 +111,7 @@ class LifeStatus extends StatelessWidget {
               ? FittedBox(fit: BoxFit.scaleDown, child: hearts)
               : hearts,
         );
+        if (!showCountdown) return heartRow;
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [

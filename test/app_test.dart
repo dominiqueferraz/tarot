@@ -2201,18 +2201,18 @@ void main() {
     final preview = find.byKey(const Key('phase-preview'));
     Finder inPreview(Finder matching) =>
         find.descendant(of: preview, matching: matching);
-    expect(inPreview(find.text(english.refillsIn('02:59'))), findsOneWidget);
+    expect(inPreview(find.text(english.refillsIn('02:59'))), findsNothing);
 
     now = firstRefill;
     await tester.pump(const Duration(minutes: 3));
     expect(inPreview(paintedIcon(TrailArt.life)), findsOneWidget);
     expect(inPreview(paintedIcon(TrailArt.spentLife)), findsNWidgets(4));
-    expect(inPreview(find.text(english.refillsIn('02:00'))), findsOneWidget);
+    expect(inPreview(find.text(english.refillsIn('02:00'))), findsNothing);
     now = firstRefill.add(const Duration(minutes: 2));
     await tester.pump(const Duration(minutes: 2));
     expect(inPreview(paintedIcon(TrailArt.life)), findsNWidgets(2));
     expect(inPreview(paintedIcon(TrailArt.spentLife)), findsNWidgets(3));
-    expect(inPreview(find.text(english.refillsIn('00:01'))), findsOneWidget);
+    expect(inPreview(find.text(english.refillsIn('00:01'))), findsNothing);
     final indicator = inPreview(find.byType(LivesIndicator));
     await tester.ensureVisible(indicator);
     await tester.tap(indicator);
