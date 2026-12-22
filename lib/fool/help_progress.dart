@@ -21,6 +21,7 @@ enum HelpMechanic {
   elementFour,
   elementSulfur,
   elementStone,
+  elementSlide,
   elementIron,
   elementSpark,
   elementMagician,
@@ -88,6 +89,7 @@ enum HelpMechanic {
       if (level.opening.any((tile) => tile.isSulfur) || level.sulfurEvery > 0)
         elementSulfur,
       if (level.ironCells.isNotEmpty) elementIron,
+      if (level.triangles.isNotEmpty) elementSlide,
       if (level.opening.contains(ElementTile.stone)) elementStone,
       if (level.sulfurLines) elementSpark,
       if (level.opening.contains(ElementTile.magician)) elementMagician,
@@ -131,6 +133,7 @@ enum HelpMechanic {
       if (deal.level.goals.keys.any((tile) => tile.numbered)) elementRankGoals,
       if (deal.board.any((tile) => tile.isSulfur)) elementSulfur,
       if (deal.level.ironCells.isNotEmpty) elementIron,
+      if (deal.level.triangles.isNotEmpty) elementSlide,
       if (deal.board.contains(ElementTile.stone)) elementStone,
       if (stroke?.kind == ElementMove.spark) elementSpark,
       if (deal.board.contains(ElementTile.magician)) elementMagician,

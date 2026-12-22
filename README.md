@@ -29,7 +29,8 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | Board symbols | Meaning |
 |---|---|
 | `W C S O` | Wands, Cups, Swords and Coins, in that order. Set a suited card’s rank by coordinate in `openingValues`. |
-| `.` and `_` | Water and an ordinary blank |
+| `.` and `_` | Square hatch and an ordinary blank |
+| `<` and `>` | [Triangular hatches](docs/mechanics.md#playable-fool-prologue) sliding left and right. Place them separately near the sides, below a playable cell, with an open landing beside each slope. |
 | `a u m` | Fresh Salt, fresh Sulfur and Mercury |
 | `#` followed by a strength | One stone cell |
 | `H K Y N` | Suit-stamped blanks in the suit order above |

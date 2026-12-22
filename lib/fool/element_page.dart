@@ -31,6 +31,7 @@ import 'active_deal.dart';
 import 'help_progress.dart';
 import 'mechanic_pages.dart';
 import 'illustrated_board_layout.dart';
+import 'hatch_slide.dart';
 import 'puzzle_definition.dart';
 import 'puzzle_presentation.dart';
 import 'shape_feedback.dart';
@@ -203,6 +204,8 @@ void showElementHelp(
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
     if (revealed.contains(HelpMechanic.elementStone))
       (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
+    if (revealed.contains(HelpMechanic.elementSlide))
+      (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
     if (revealed.contains(HelpMechanic.elementStamped))
       (HelpMechanic.elementStamped, s.elementStamped, s.elementStampedRule),
     if (revealed.contains(HelpMechanic.elementMagician))
@@ -644,6 +647,9 @@ class _ElementPageState extends State<ElementPage>
       settling ||
       _cascadeChoiceCell != null;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
+  Duration _fallDuration(Map<int, int> falls) => deal.level.crossesHatch(falls)
+      ? const Duration(milliseconds: 440)
+      : normalFall;
   static const normalFall = Duration(milliseconds: 220);
   static const formationFall = Duration(milliseconds: 440);
   int _wave = 0;
@@ -825,7 +831,10 @@ class _ElementPageState extends State<ElementPage>
       pointer = null;
     });
     if (spreading != null) {
-      evaporation.duration = GameMotion.durationOf(context, normalFall);
+      evaporation.duration = GameMotion.durationOf(
+        context,
+        _fallDuration(spreading!.falls),
+      );
       try {
         await evaporation.forward(from: 0).orCancel;
       } on TickerCanceled {
@@ -859,7 +868,7 @@ class _ElementPageState extends State<ElementPage>
       try {
         evaporation.duration = GameMotion.durationOf(
           context,
-          deal.formedAt == null ? normalFall : formationFall,
+          deal.formedAt == null ? _fallDuration(deal.fallRows) : formationFall,
         );
         await evaporation.forward(from: 0).orCancel;
       } on TickerCanceled {
@@ -883,7 +892,10 @@ class _ElementPageState extends State<ElementPage>
           firing = null;
           settling = true;
         });
-        evaporation.duration = GameMotion.durationOf(context, normalFall);
+        evaporation.duration = GameMotion.durationOf(
+          context,
+          _fallDuration(deal.fallRows),
+        );
         try {
           await evaporation.forward(from: 0).orCancel;
         } on TickerCanceled {
@@ -1307,6 +1319,8 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark when widget.puzzle.id == '025' => s.elementFirstSpark,
+    ElementMove.spark when deal.level.triangles.isNotEmpty =>
+      s.elementSlideHint,
     ElementMove.spark => s.elementSparkHint,
     ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
     ElementMove.tap when widget.puzzle.id == '023' => s.elementFour,
@@ -1568,15 +1582,15 @@ class _ElementPageState extends State<ElementPage>
       return AnimatedBuilder(
         animation: phase,
         child: glyph,
-        builder: (context, child) => Transform.translate(
+        builder: (context, child) => fallingPiece(
+          deal.level,
+          cell,
+          pitch,
+          -BoardMotion.refillOffset(drop, phase.value / .85),
+          child,
           key: armed >= 0
               ? ValueKey('armed-fall-${deal.size.cellLabel(cell)}')
               : null,
-          offset: Offset(
-            0,
-            pitch * BoardMotion.refillOffset(drop, phase.value / .85),
-          ),
-          child: child,
         ),
       );
     }
@@ -1693,7 +1707,8 @@ class _ElementPageState extends State<ElementPage>
 
   double get _normalFallEnd => deal.formedAt == null
       ? 1.0
-      : normalFall.inMilliseconds / formationFall.inMilliseconds;
+      : _fallDuration(deal.fallRows).inMilliseconds /
+            formationFall.inMilliseconds;
 
   Widget _settlingGlyph(int cell, double pitch, ElementTile tile) {
     final glyph = ElementGlyph(tile, widget.artwork);
@@ -1702,12 +1717,12 @@ class _ElementPageState extends State<ElementPage>
       return AnimatedBuilder(
         animation: evaporation,
         child: glyph,
-        builder: (_, child) => Transform.translate(
-          offset: Offset(
-            0,
-            pitch * BoardMotion.refillOffset(rows, evaporation.value),
-          ),
-          child: child,
+        builder: (_, child) => fallingPiece(
+          deal.level,
+          cell,
+          pitch,
+          -BoardMotion.refillOffset(rows, evaporation.value),
+          child,
         ),
       );
     }
@@ -1722,18 +1737,17 @@ class _ElementPageState extends State<ElementPage>
       child: glyph,
       builder: (context, child) {
         final t = 1 - evaporation.value;
-        return Transform.translate(
-          offset: Offset(
-            0,
-            pitch *
-                BoardMotion.refillOffset(
-                  distance,
-                  formed
-                      ? const Interval(.22, .88).transform(evaporation.value)
-                      : evaporation.value / _normalFallEnd,
-                ),
+        return fallingPiece(
+          deal.level,
+          cell,
+          pitch,
+          -BoardMotion.refillOffset(
+            distance,
+            formed
+                ? const Interval(.22, .88).transform(evaporation.value)
+                : evaporation.value / _normalFallEnd,
           ),
-          child: formed
+          formed
               ? Transform.rotate(
                   angle: -.16 * t,
                   child: Transform.scale(
@@ -1866,7 +1880,7 @@ class _ElementPageState extends State<ElementPage>
     final queued = <int, int>{
       if (nextRefill != null && !_falling)
         for (final (order, landed) in nextRefill.armed.indexed)
-          landed - (nextRefill.falls[landed] ?? 0) * size.columns: order,
+          deal.level.fallSource(landed, nextRefill.falls[landed] ?? 0): order,
     };
     final burst = switch (firing?.kind) {
       ElementMove.rectangle ||
@@ -1956,6 +1970,9 @@ class _ElementPageState extends State<ElementPage>
         : null;
     final tradition = DeckTradition.of(context);
     String cellName(int i) {
+      if (deal.level.triangles[i] case final direction?) {
+        return direction < 0 ? s.elementSlideLeft : s.elementSlideRight;
+      }
       if (roots.contains(i)) {
         return s.labelWithDetail(
           s.orchardRoot,
@@ -2100,7 +2117,7 @@ class _ElementPageState extends State<ElementPage>
               Positioned.fill(
                 child: CustomPaint(
                   painter: BoardFootprintPainter(
-                    puzzle: widget.puzzle,
+                    puzzle: deal.puzzle,
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   ),
                 ),

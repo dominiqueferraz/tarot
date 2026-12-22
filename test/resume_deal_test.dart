@@ -308,6 +308,20 @@ void main() {
     expect(restored.legacySparkMoves, 2);
   });
 
+  test('square-hatch saves keep their original lanes until retry', () {
+    for (final id in ['036', '043', '055']) {
+      final active = ActiveDeal.restore(
+        '[9,"$id",[],null,13,0,0,0,0,0]',
+        catalog,
+        54,
+        null,
+      )!;
+      expect(active.elements.level.triangles, isEmpty);
+      active.restart();
+      expect(active.elements.level.triangles, isNotEmpty);
+    }
+  });
+
   test('version eleven retains its rank and opening until retry', () {
     final active = ActiveDeal.restore(
       '[9,"017",[],null,11,0,0,0,0,0]',

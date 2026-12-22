@@ -463,7 +463,16 @@ class PuzzleDefinition {
     ]);
     final size = BoardSize(rows.first.length, rows.length);
     final symbols = rows.join().split('');
-    final tiles = symbols.map(ElementTile.read).toList();
+    final triangles = <int, int>{
+      for (final (cell, symbol) in symbols.indexed)
+        if (symbol == '<' || symbol == '>') cell: symbol == '<' ? -1 : 1,
+    };
+    final tiles = [
+      for (final (cell, symbol) in symbols.indexed)
+        triangles.containsKey(cell)
+            ? ElementTile.water
+            : ElementTile.read(symbol),
+    ];
     final values = _openingValues(data, size, _field<int>(data, 'maxRank'));
     for (final entry in values.entries) {
       final tile = tiles[entry.key];
@@ -487,7 +496,13 @@ class PuzzleDefinition {
         stones[size.cellAt(x, y)!] = strength;
       }
     }
-    final level = ElementLevel(data, size, tiles, Map.unmodifiable(stones));
+    final level = ElementLevel(
+      data,
+      size,
+      tiles,
+      Map.unmodifiable(stones),
+      Map.unmodifiable(triangles),
+    );
     final limit = _boundedInt(data['moves'], 1, 99, 'moves');
     return PuzzleDefinition._(
       elements: level,

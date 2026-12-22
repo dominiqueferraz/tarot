@@ -35,17 +35,34 @@ class BoardFootprintPainter extends CustomPainter {
     final bounds = Offset.zero & size;
     final grid = puzzle.size;
     final gaps = Path();
+    final edges = <(Offset, Offset)>{};
     canvas.drawRect(bounds, Paint()..color = const Color(0xFFFFFFFF));
     for (final cell in puzzle.masked.where(puzzle.isWaterGap)) {
       final col = grid.columnOf(cell);
       final row = grid.rowOf(cell);
-      gaps.addRect(Rect.fromLTRB(xs[col], ys[row], xs[col + 1], ys[row + 1]));
+      final rect = Rect.fromLTRB(xs[col], ys[row], xs[col + 1], ys[row + 1]);
+      final direction = puzzle.elements.triangles[cell] ?? 0;
+      final corners = [
+        if (direction >= 0) rect.topLeft,
+        if (direction <= 0) rect.topRight,
+        rect.bottomRight,
+        rect.bottomLeft,
+      ];
+      gaps.addPolygon(corners, true);
+      var from = corners.last;
+      for (final to in corners) {
+        final onFrame =
+            from.dx == to.dx && (to.dx == 0 || to.dx == size.width) ||
+            from.dy == to.dy && (to.dy == 0 || to.dy == size.height);
+        if (!onFrame && !edges.remove((to, from))) edges.add((from, to));
+        from = to;
+      }
     }
     if (!gaps.getBounds().isEmpty) {
       canvas.save();
-      canvas.clipPath(gaps, doAntiAlias: false);
+      canvas.clipPath(gaps);
       final hatch = Paint()
-        ..color = chapter.accent.withValues(alpha: .34)
+        ..color = chapter.accent.withValues(alpha: .48)
         ..strokeWidth = .5;
       for (double x = 0; x < size.width + size.height; x += 6) {
         canvas.drawLine(
@@ -55,19 +72,20 @@ class BoardFootprintPainter extends CustomPainter {
         );
       }
       canvas.restore();
-    }
-    final line = Paint()
-      ..strokeWidth = .7
-      ..color = chapter.accent.withValues(alpha: .36);
-    final dot = Paint()..color = chapter.accent.withValues(alpha: .78);
-    for (var i = 1; i < xs.length - 1; i++) {
-      canvas.drawLine(Offset(xs[i], 0), Offset(xs[i], size.height), line);
-    }
-    for (var j = 1; j < ys.length - 1; j++) {
-      canvas.drawLine(Offset(0, ys[j]), Offset(size.width, ys[j]), line);
-      for (var i = 1; i < xs.length - 1; i++) {
-        canvas.drawCircle(Offset(xs[i], ys[j]), .9, dot);
+      final outline = Path();
+      for (final (start, end) in edges) {
+        outline
+          ..moveTo(start.dx, start.dy)
+          ..lineTo(end.dx, end.dy);
       }
+      canvas.drawPath(
+        outline,
+        Paint()
+          ..color = chapter.accent.withValues(alpha: .8)
+          ..style = PaintingStyle.stroke
+          ..strokeCap = StrokeCap.round
+          ..strokeWidth = .8,
+      );
     }
     canvas.drawRect(
       bounds.deflate(.4),

@@ -16,7 +16,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 052 · Quarantine Niche | Practice | Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
 | 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A mixed trace lets the traveller work on the powder first. |
 | 054 · Wax Cabinet | Combination | Salt, Sulfur, Twos | Turn the mixed trace at the wax shelf or open the upper-right rectangle to bring the Fool into the room. |
-| 055 · Book Returns | Rest | Salt, Sulfur, Threes | Use the Swords diamond for Purification or close a rectangle. Keep Cups for the next fill. |
+| 055 · Book Returns | Rest | Salt, Sulfur, Threes | Use the Swords diamond for Purification or close a rectangle. Clear B2 to slide the Sword from A1 down the triangle at A2. |
 | 056 · Frost Window | Debut · ice | Salt, Sulfur, Fours | Finish the Cup trace in the icy corner. Use that same Cup as a corner of the newly available rectangle. |
 | 057 · Specimen Drawer | Practice | Salt, Sulfur, Wands | Hit the frozen specimen from the side with the Four, or collect the connected elements before spending the card. |
 | 058 · Surveyor’s Desk | Reprise | Salt, Sulfur, Threes | Choose between the Coin diamond for Purification and a direct shot from the numbered card. |
@@ -40,6 +40,8 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 
 ## Replay evidence
 
+With the rightward slide, 055 cleared 389 of 512 blind attempts at its original limit. The reference route cleared by touch on the Tarot Duo iOS simulator in English with engraved cards and returned to the path.
+
 [Saved strokes](../../test/archivist_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
@@ -48,7 +50,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 052 | 14★★★ | 19★★ | 19★★ | D1 C1 → D3 E3 F3 | 24★† | 8 Salt, 7 Sulfur, 5 Threes | 19★★ | 13 / 19 |
 | 053 | 17★★★ | 22★★★ | 21★★★ | B3 → E2 | 33★† | 6 Salt, 9 Sulfur, 1 Wall, 4 Fours | 21★★★ | 18 / 32 |
 | 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 21★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 21 |
-| 055 | 16★★★ | 17★★★ | 16★★★ | C2 B2 → B1 C1 C2 B2 B1 | 26★† | 5 Salt, 6 Sulfur, 5 Threes | 24★ | 17 / 18 |
+| 055 | 16★★★ | 17★★★ | 17★★★ | C2 B2 B1 C1 → C2 | 26★† | 9 Salt, 7 Sulfur, 5 Threes | 16★★★ | 16 / 17 |
 | 056 | 8★★★ | 11★★★ | 8★★★ | E4 → C2 D2 D3 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 8★★★ | 11 / 34 |
 | 057 | 12★★★ | 27★† | 12★★★ | C2 B2 → B3 | 27★† | 5 Salt, 2 Sulfur | 12★★★ | 12 / 27 |
 | 058 | 18★★★ | 17★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 31★† | 13 Salt, 11 Sulfur, 4 Threes | 18★★★ | 17 / 18 |

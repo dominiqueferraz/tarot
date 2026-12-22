@@ -170,7 +170,9 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
-        if (move.before[path.last].stamped) {
+        if (deal.level.triangles.isNotEmpty) {
+          examples.putIfAbsent(HelpMechanic.elementSlide, () => [move]);
+        } else if (move.before[path.last].stamped) {
           examples.putIfAbsent(HelpMechanic.elementStamped, () => [move]);
         } else if (stroke.cascades) {
           examples.putIfAbsent(HelpMechanic.arcanaReserve, () => [move]);
@@ -345,19 +347,16 @@ class _ElementDemo extends StatelessWidget {
                                       )
                                     : Colors.transparent,
                               ),
-                              child: Transform.translate(
-                                offset: Offset(
-                                  0,
-                                  pitch *
-                                      BoardMotion.refillOffset(
-                                        (landed
-                                                ? move.falls[i]
-                                                : refill?.falls[i]) ??
-                                            0,
-                                        landed ? settle : fall,
-                                      ),
+                              child: fallingPiece(
+                                move.puzzle.elements,
+                                i,
+                                pitch,
+                                -BoardMotion.refillOffset(
+                                  (landed ? move.falls[i] : refill?.falls[i]) ??
+                                      0,
+                                  landed ? settle : fall,
                                 ),
-                                child: Opacity(
+                                Opacity(
                                   opacity:
                                       board[i] != ElementTile.stone &&
                                           !landed &&

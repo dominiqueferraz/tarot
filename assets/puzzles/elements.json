@@ -11,6 +11,11 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "13": {
+      "036": {"moves": 25, "suggestions": [], "board": ["CSOSOOC", "SSOW_OO", "Wau....", "WOaCOCC", "Wu#2uaaW", "W_#1#1COO", ".OOCOO."]},
+      "043": {"goals": {"a": 8, "u": 13, "4": 4}, "board": ["CCS..WCS", "SW_CSWWS", "WaaOWSW.", "SOuSuuHW", "SOCWSaaS", "SWWWWWW_", "..WSWSWC", ".....OO."]},
+      "055": {"board": ["SSWCOC", ".aauSS", "OCOuCC", "WSuSWS", "CCSCC.", ".K.C.W"]}
+    },
     "1": {
       "001": {"goals": {"C": 22, "W": 22}},
       "002": {"goals": {"S": 21, "O": 21}},
@@ -1614,7 +1619,7 @@
       "board": [
         "CSOSOOC",
         "SSOW_OO",
-        "Wau....",
+        ">au..W<",
         "WOaCOCC",
         "Wu#2uaaW",
         "W_#1#1COO",
@@ -1638,7 +1643,8 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 25,
+      "suggestions": ["B3 C3 C4"],
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true
     },
@@ -1862,7 +1868,7 @@
       "board": [
         "CCS..WCS",
         "SW_CSWWS",
-        "WaaOWSW.",
+        "WaaOWSW<",
         "SOuSuuHW",
         "SOCWSaaS",
         "SWWWWWW_",
@@ -1874,7 +1880,7 @@
       },
       "goals": {
         "a": 8,
-        "u": 13,
+        "u": 12,
         "4": 4
       },
       "seed": 679614,
@@ -2296,7 +2302,7 @@
       "textKey": "archive055",
       "board": [
         "SSWCOC",
-        ".aauSS",
+        ">aauSS",
         "OCOuCC",
         "WSuSWS",
         "CCSCC.",

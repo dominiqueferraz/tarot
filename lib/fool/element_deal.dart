@@ -2506,13 +2506,8 @@ class ElementDeal {
               .where((p) => !holes.contains(p.$1) && p.$2.isCopper)
               .length
         : 0;
-    for (var x = 0; x < size.columns; x++) {
-      final cells = <int>[
-        for (var y = size.rows - 1; y >= 0; y--)
-          if (!puzzle.masked.contains(y * size.columns + x) &&
-              !held.contains(y * size.columns + x))
-            y * size.columns + x,
-      ];
+    for (final lane in level.refillLanes) {
+      final cells = lane.where((i) => !held.contains(i)).toList();
       final sources = cells.where((i) => !holes.contains(i)).toList();
       if (kind == ElementMove.renew) {
         cells.setAll(0, [...sources, ...cells.where(holes.contains)]);
@@ -2527,7 +2522,13 @@ class ElementDeal {
           }
           fallRows[cells[j]] = size.rowOf(cells[j]) - size.rowOf(sources[j]);
         } else if (refill) {
-          final tile = _arrival(x, grains, blanks, sulfur, copper);
+          final tile = _arrival(
+            size.columnOf(cells[j]),
+            grains,
+            blanks,
+            sulfur,
+            copper,
+          );
           board[cells[j]] = tile;
           fallRows[cells[j]] = size.rowOf(cells[j]) + 1 + j - pieces.length;
           if (tile.grain) grains++;

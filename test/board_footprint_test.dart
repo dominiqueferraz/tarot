@@ -91,20 +91,19 @@ void main() {
     }
   });
 
-  test('chapter grid intersections stand out from the fine rules', () async {
+  test('chapter boards keep the frame and omit internal grid marks', () async {
     final puzzle = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
     ).puzzles.first;
     final pixels = await _pixels(puzzle, devicePixelRatio: 2);
-    final dot = pixels(200, 200);
-    final line = pixels(200, 250);
-    expect(dot >> 24, lessThan(line >> 24));
-    expect(line >> 24, lessThan(255));
-    expect(dot >> 24, greaterThan((dot >> 8) & 255));
+    expect(pixels(0, 250), isNot(0xFFFFFFFF));
+    expect(pixels(200, 200), 0xFFFFFFFF);
+    expect(pixels(200, 250), 0xFFFFFFFF);
+    expect(pixels(250, 200), 0xFFFFFFFF);
   });
 
   test(
-    'water gaps have light diagonal strokes on an otherwise white grid',
+    'water gaps have diagonal strokes on an otherwise white board',
     () async {
       final puzzle = PuzzleCatalog.parse(
         File('assets/puzzles/elements.json').readAsStringSync(),
@@ -128,13 +127,58 @@ void main() {
     },
   );
 
-  test('adjacent hatched gaps share the normal grid and dots', () async {
+  test('both slopes use the same hatch as a square', () async {
+    final puzzle = PuzzleCatalog.parse(
+      File('assets/puzzles/elements.json').readAsStringSync(),
+    ).puzzles.singleWhere((p) => p.id == '036');
+    final pixels = await _pixels(puzzle);
+    for (var x = 5; x < 95; x++) {
+      final square = pixels(300 + x, 250);
+      if (x < 48) {
+        expect(pixels(x, 250), square);
+        expect(pixels(600 + x, 250), 0xFFFFFFFF);
+      } else if (x > 52) {
+        expect(pixels(x, 250), 0xFFFFFFFF);
+        expect(pixels(600 + x, 250), square);
+      }
+    }
+  });
+
+  test(
+    'hatch outlines follow exposed edges and leave the frame alone',
+    () async {
+      final puzzle = PuzzleCatalog.parse(
+        File('assets/puzzles/elements.json').readAsStringSync(),
+      ).puzzles.singleWhere((p) => p.id == '036');
+      final pixels = await _pixels(puzzle, devicePixelRatio: 2);
+      const white = 0xFFFFFFFF;
+      for (var x = 610; x < 990; x++) {
+        expect(pixels(x, 399), isNot(white));
+        expect(pixels(x, 600), isNot(white));
+      }
+      for (var y = 410; y < 590; y++) {
+        expect(pixels(599, y), isNot(white));
+        expect(pixels(1000, y), isNot(white));
+        expect(pixels(800, y), pixels(788, y));
+        expect(pixels(0, y), pixels(0, 300));
+        expect(pixels(1399, y), pixels(1399, 300));
+      }
+      for (var x = 10; x < 190; x++) {
+        expect(pixels(x, 399 + x), isNot(white));
+        expect(pixels(1399 - x, 399 + x), isNot(white));
+      }
+    },
+  );
+
+  test('adjacent hatches continue across the cell seam', () async {
     final puzzle = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
     ).puzzles[3];
     final pixels = await _pixels(puzzle);
-    expect(pixels(100, 250), pixels(400, 250));
-    expect(pixels(100, 200), pixels(400, 200));
+    for (var y = 205; y < 295; y++) {
+      expect(pixels(100, y), pixels(94, y));
+      expect(pixels(100, y), pixels(106, y));
+    }
   });
 }
 

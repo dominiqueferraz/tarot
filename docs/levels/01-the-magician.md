@@ -19,14 +19,14 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 033 · Engravers’ Arcade | Combination | Salt, Sulfur, Threes | Choose when to sweep Coins and when to build and fire a Three. |
 | 034 · Canal Locks | Reprise | Salt, Sulfur, Fours, stone | Choose the short channel with a card chain or arrange a straight shot past the pool. |
 | 035 · Municipal Press | Hard | Salt, Sulfur, Threes, stone | Spend the available card on the nearer stone or wait for the other lane to serve both element goals. |
-| 036 · Gasworks | Practice · mixed trace | Salt, Sulfur, Threes, stone | Turn from Salt through Sulfur and back to Salt. Collect the group around the bend, then use a numbered card or Purification on the wall below it. |
+| 036 · Gasworks | Debut · triangular hatches | Salt, Sulfur, Threes, stone | Trace B3–C3–C4 and watch the Sword slide from A2 into B3. The opposite slope at G3 feeds F3. |
 | 037 · Switchback Street | Practice | Salt, Sulfur, Fours | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Collect the connected powder beside the channel, or fire the Three from F5 to trigger the Two at G4. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Cups | Collect Sulfur before it burns out, or use the Cups rectangle to change the board first. |
 | 040 · Sawmill Court | Twist | Salt, Sulfur, Fours, stone | Fire the Two at E4 to break the adjacent wall, or collect the connected powder first. |
 | 041 · Type Foundry | Debut · Suit-stamped blank | Salt, Sulfur, Threes | Trace A4–A3–A2–B2 to make a Three of Wands on the stamp. Alternatively, use two Wands for a shorter fill or build a Three in the ordinary blank at E5. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
-| 043 · Tenement Courtyard | Hard · reprise | Salt, Sulfur, Fours | Fill H6 and fire the Four immediately, or open the rectangle from B2 to F6 and keep the Wand stamp at G4 for a later fill. The lower Coins give the courtyard a second landing. |
+| 043 · Tenement Courtyard | Hard · reprise | Salt, Sulfur, Fours | Fill H6 and fire the Four immediately, or open the rectangle from B2 to F6 and keep the Wand stamp at G4 for a later fill. Watch the Sword at H2 slide into G3 as the Wands clear. |
 | 044 · Hotel Vestibule | Reprise | Salt, Sulfur, Threes, stone | Use the Fool to look for a mixed trace, or leave him on the board and use the diagonal Three. |
 | 045 · Paint Merchants’ Hall | Combination | Salt, Sulfur, Fours, stone | Open the nearer side of the tray with a short cross or steer the explosive trace toward the other stone. |
 | 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then choose how to use the four balls. Later balls can extend an element trace or help fill a blank for the Two goal. |
@@ -45,6 +45,8 @@ The independent practice stretch begins at 042. Track whether players can choose
 
 ### Replay evidence
 
+With the side slopes, 036 cleared 403 of 512 blind attempts at 26 moves. On 043 the original Sulfur goal produced 227 clears in 512 attempts. Reducing the goal by one brought that to 261 of 512 at the Hard move limit. Both reference routes cleared by touch on the Tarot Duo iOS simulator in English with engraved cards and returned to the path.
+
 [Saved strokes](../../test/magician_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
@@ -60,14 +62,14 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 033 | 13★★★ | 28★ | 19★★★ | F3 F2 F1 → B2 D2 D5 B5 B2 | 29★† | 10 Salt, 6 Sulfur, 3 Threes | 19★★★ | 28 / 13 |
 | 034 | 17★★★ | 15★★★ | 17★★★ | G3 G2 → G6 | 29★† | 5 Salt, 9 Sulfur, 3 Fours, 1 Wall | — | 19 / 23 |
 | 035 | 13★★★ | 14★★ | 13★★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 20★† | 2 Sulfur, 3 Threes, 2 Walls | 13★★★ | 14 / 16 |
-| 036 | 9★★★ | 15★★★ | 9★★★ | B3 C3 C4 → F5 E5 D5 | 25★† | 7 Salt, 6 Sulfur, 5 Threes | 9★★★ | 9 / 11 |
+| 036 | 11★★★ | 10★★★ | 12★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 10★★★ | 10 / 14 |
 | 037 | 20★★★ | 18★★★ | 20★★★ | F3 → B1 C1 | 32★† | 11 Salt, 11 Sulfur, 4 Fours | 32★† | 18 / 20 |
 | 038 | 16★★★ | 25★★ | 32★† | D1 E1 F1 → A2 E2 E3 A3 A2 | 32★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 32 / 14 |
 | 039 | 15★★★ | 21★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 24★† | 8 Salt, 9 Sulfur | 15★★★ | 21 / 15 |
 | 040 | 17★★★ | 23★★★ | 19★★★ | A4 A3 A2 B2 → C4 C3 D3 E3 | 35★† | 10 Salt, 9 Sulfur, 4 Fours, 3 Walls | 19★★★ | 23 / 17 |
 | 041 | 20★★★ | 21★★★ | 23★★ | B3 A3 A2 B2 → A4 D4 D5 A5 A4 | 32★† | 12 Salt, 11 Sulfur, 6 Threes | 20★★★ | 23 / 21 |
 | 042 | 19★★★ | 21★★ | 19★★★ | D5 D6 E6 E5 → E3 | 30★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 17 / 21 |
-| 043 | 16★★★ | 17★★ | 16★★★ | D6 E6 F6 G6 H6 → B3 C3 C4 | 24★† | 6 Salt, 13 Sulfur, 3 Fours | 16★★★ | 17 / 16 |
+| 043 | 14★★★ | 13★★★ | 15★★★ | C4 C3 B3 → G5 F5 F4 E4 | 24★† | 8 Salt, 12 Sulfur, 4 Fours | 13★★★ | 13 / 22 |
 | 044 | 17★★★ | 24★ | 17★★★ | E2 D2 D3 E3 → D1 E1 | 27★† | 6 Salt, 6 Sulfur, 3 Threes, 1 Wall | 27★† | 24 / 17 |
 | 045 | 19★★★ | 17★★★ | 19★★★ | E4 → B4 | 31★† | 10 Salt, 10 Sulfur, 4 Fours, 3 Walls | 19★★★ | 17 / 19 |
 | 046 | 10★★★ | 15★★★ | 10★★★ | A6 A5 B5 → B5 | 36★† | 13 Salt, 10 Sulfur, 3 Twos | 15★★★ | 15 / 12 |

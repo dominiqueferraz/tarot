@@ -182,6 +182,7 @@ class ElementLevel {
     this.size,
     List<ElementTile> tiles, [
     this.stones = const {},
+    this.triangles = const {},
   ]) : roots = Set.unmodifiable({
          for (final (cell, tile) in tiles.indexed)
            if (tile.rooted) cell,
@@ -227,6 +228,20 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    for (final entry in triangles.entries) {
+      final cell = entry.key;
+      final outlet = size.cellAt(
+        size.columnOf(cell) + entry.value,
+        size.rowOf(cell),
+      );
+      if (outlet == null ||
+          opening[outlet] == ElementTile.water ||
+          outlets.length != triangles.length) {
+        throw const FormatException(
+          'A triangle needs a distinct playable outlet.',
+        );
+      }
+    }
     if (refillSeeds.any((seed) => seed < 0 || seed >= 0x100000000) ||
         refillSeeds.toSet().length != refillSeeds.length ||
         refillSeeds.length == 1 ||
@@ -317,6 +332,35 @@ class ElementLevel {
   final Map<ElementTile, int> goals;
   final List<int> refillSeeds;
   final Map<int, int> stones;
+  final Map<int, int> triangles;
+  late final outlets = Map<int, int>.unmodifiable({
+    for (final entry in triangles.entries) entry.key + entry.value: entry.value,
+  });
+
+  int upstream(int cell) => cell - size.columns - (outlets[cell] ?? 0);
+
+  late final refillLanes = _lanes();
+
+  List<List<int>> _lanes() {
+    final lanes = <List<int>>[];
+    final visited = <int>{};
+    for (var row = size.rows - 1; row >= 0; row--) {
+      for (var x = 0; x < size.columns; x++) {
+        final lane = <int>[];
+        for (
+          var i = row * size.columns + x;
+          i >= 0 && visited.add(i);
+          i = upstream(i)
+        ) {
+          if (triangles.containsKey(i)) break;
+          if (opening[i] != ElementTile.water) lane.add(i);
+        }
+        if (lane.isNotEmpty) lanes.add(List.unmodifiable(lane));
+      }
+    }
+    return List.unmodifiable(lanes);
+  }
+
   late final Set<int> ironCells = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)
       if (tile.isIron) cell,
