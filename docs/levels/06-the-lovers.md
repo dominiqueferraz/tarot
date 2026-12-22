@@ -4,15 +4,15 @@ The boatbuilder and ferryman restore the crossing between the two banks. [Campai
 
 ## Authored deals
 
-Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any suit. Extra targets appear beside the rank. The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits, blanks and unlocked ranks outside the goals can fall. The rank ceiling rises from Seven to Eight at 146. Only the first shot of 141 is compulsory. The 151 guide is optional. The encounter uses ordinary goals.
+Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targets appear beside the card goal. The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits, blanks and unlocked ranks outside the goals can fall. The rank ceiling rises from Seven to Eight at 146. Only the first shot of 141 is compulsory. The 151 guide is optional. The encounter uses ordinary goals.
 
-| Place and errand | Role | Rank and extra goals | Dealt trumps | Decision and payoff |
+| Place and errand | Role | Card and extra goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
 | 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
 | 142 · The Far Bank. Flash a hello across the river. | Practice | 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
 | 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Join the elements at A5–A4 to clear the group along the left bank. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
-| 145 · Still Water. Look under that cloud for our tools. | Rest | 2 | Transmute | Use F3 to prepare wildcards, fire E3 for two Twos, or start with A5 to open A2–F5 around four Silver. |
+| 145 · Still Water. Look under that cloud for our tools. | Rest | 6 | Transmute | Use F3 to prepare wildcards, fire E3 to reach the Sixes above and below, or start with A5 to open A2–F5 around four Silver. |
 | 146 · Eight Oars. Try the new oars. | Rank rise | 4 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
 | 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Practice | 6 | — | The stone at A7 closes the lower left corner. Take the rectangle from D4 to F7 across the other bank or fire A5 before the first fall. |
 | 148 · The Winch. Mend the winch. I’ll do the groaning. | Combination | 4, Copper | — | Fire G3 to reflect into the Four at B4 or take the rectangle from E1 to G5. A fill on the cracked card at H3 fires along the shorter bank. |
@@ -22,11 +22,11 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | 3 | Attraction | Draw the Eight at F7 or the Six at G4 to D4. Keep Coins on the right for the stamp at G5 after the first reflection. |
 | 153 · The Ferry Bell. Call the boat home. | Combination | 5 | Attraction | Fire C5 before drawing H3 to F3, or draw H3 first. The Tin at B2 gives the upper bank a metal target alongside Silver. |
 | 154 · The Beacon. Light our way. The stars are late. | Hard | 4 | Attraction | E3–C2 catches Sulfur at A3 through G3. Bringing the Five at F3 to C5 instead rescues the burning piece beside it and fires two Fours. |
-| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | 2 | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
+| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Coins | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
 | 157 · A Promise. Take my word across the water. | Reprise | 2 | Attraction, Rite | Draw either Seven to C4. C7 brings a second Seven into the chain, while B3 leaves F4 ready for a follow-up. |
 | 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | 6 | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |
-| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | 4, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. Save a Four to draw against the Iron before using Order. |
+| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | 5, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. Save a Four to draw against the Iron before using Order. |
 | 160 · The River Dance. Take my hand. Let the river lead. | Encounter | 4 | Attraction, Rite | F5 reaches the Five at C6 by reflection. Drawing F5 to D4 instead fires both Eights and opens a long Cup trace into C3. |
 
 ## Replay evidence
@@ -39,7 +39,7 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 142 | 20★★★ | 36★† | 20★★★ | B5 B6 C6 C7 → F4 | 36★† | 6 Salt, 6 Sulfur, 2 Threes, 3 Silver | 36★† |
 | 143 | 15★★★ | 10★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
 | 144 | 11★★★ | 15★★★ | 18★★ | C3 → F3 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 11★★★ |
-| 145 | 12★★★ | 19★★★ | 28★ | C4 B4 → E3 | 29★† | 2 Sulfur, 4 Twos, 3 Silver | 28★ |
+| 145 | 11★★★ | 14★★★ | 14★★★ | E4 → E3 | 33★† | 4 Sulfur, 2 Sixes, 1 Silver | 11★★★ |
 | 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
 | 147 | 6★★★ | 19★★★ | 6★★★ | D3 → C5 | 36★† | 2 Salt, 1 Six, 2 Silver | 6★★★ |
 | 148 | 10★★★ | 36★† | 36★† | D3 → B5 | 36★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver | 36★† |
@@ -49,11 +49,11 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 1 Salt, 2 Sulfur, 6 Threes, 2 Silver | 36★† |
 | 153 | 8★★★ | 16★★★ | 8★★★ | C5 B5 B4 → F3 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 8★★★ |
 | 154 | 9★★★ | 13★ | 9★★★ | C6 G5 → C2 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
-| 155 | 15★★★ | 18★★★ | 15★★★ | B4 B5 B6 B7 → D2 | 31★† | 6 Salt, 8 Sulfur, 3 Twos, 5 Silver | 15★★★ |
+| 155 | 22★★★ | 20★★★ | 22★★★ | B4 B5 B6 B7 → D2 | 33★† | 6 Salt, 1 Sulfur, 6 Silver | 22★★★ |
 | 156 | 6★★★ | 6★★★ | 27★† | C1 D1 → D7 C6 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
 | 157 | 14★★★ | 18★★★ | 14★★★ | D2 D1 C1 → C1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 14★★★ |
 | 158 | 15★★★ | 16★★★ | 24★★★ | A3 A2 A1 → D1 D2 | 36★† | 3 Salt, 3 Sixes | 22★★★ |
-| 159 | 10★★★ | 24★† | 10★★★ | C7 B5 → C5 E5 E6 C6 C5 | 24★† | 3 Salt, 4 Fours, 5 Silver, 3 Iron | 10★★★ |
+| 159 | 10★★★ | 21★ | 13★★★ | B4 → C2 | 23★† | 7 Salt, 2 Sulfur, 2 Fives, 7 Silver, 3 Iron | 21★ |
 | 160 | 15★★★ | 20★★ | 15★★★ | E3 → D2 | 28★† | 7 Salt, 9 Sulfur, 3 Fours, 6 Silver | 24★ |
 
 ## Earlier free choices before board-wide sweeps

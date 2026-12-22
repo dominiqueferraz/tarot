@@ -49,6 +49,40 @@ void main() {
     expect(deal.inspect(path('A1 B1 B4 A4 A1'))?.kind, ElementMove.rectangle);
   });
 
+  test(
+    '010 no longer supplies a winning Wands square after the third move',
+    () {
+      final puzzle = catalog.puzzles[9];
+      final current = ElementDeal(puzzle, refillSeed: 3281074554);
+      final previous = ElementDeal(
+        puzzle,
+        refillSeed: 3281074554,
+        legacySquareMoves: 3,
+      );
+      List<int> path(String text) =>
+          text.split(' ').map(puzzle.size.parseCell).toList();
+      for (final stroke in [
+        'B6 B7 B8 C8',
+        'B7 C7',
+        'B7 B6 B5 C5 D5 E5 F5 G5 H5 H6 H7 G7 F7 E7 D7 C7 B7',
+      ]) {
+        expect(previous.play(path(stroke)), isTrue);
+        expect(current.play(path(stroke)), isTrue);
+      }
+      expect(current.progress, previous.progress);
+      expect(previous.play(path('D8 D7 E7 E8 D8')), isTrue);
+      expect(previous.won, isTrue);
+      expect(
+        current.options().where(
+          (m) =>
+              m.kind == ElementMove.rectangle &&
+              current.board[m.path.first] == current.level.goals.keys.single,
+        ),
+        isEmpty,
+      );
+    },
+  );
+
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
     var afterShape = 0, consecutive = 0;

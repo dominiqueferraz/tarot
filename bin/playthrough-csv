@@ -11,7 +11,7 @@ FIELDS = (
     'locked', 'previously_cleared', 'layout_seed', 'refill_seed', 'move_limit',
     'initial_moves', 'final_moves', 'recorded_moves', 'guided_moves',
     'rejected_strokes', 'reserve_placements', 'resumes', 'stars',
-    'longest_scoreless_run', 'remaining_goals',
+    'longest_scoreless_run', 'remaining_goals', 'refill_pace',
 )
 
 
@@ -75,6 +75,7 @@ def summarize(attempt):
         'previously_cleared': level['previouslyCleared'],
         'layout_seed': level.get('layoutSeed'),
         'refill_seed': level.get('refillSeed'),
+        'refill_pace': level.get('refillPace'),
         'move_limit': level['moveLimit'],
         'initial_moves': initial['moves'],
         'final_moves': state['moves'],

@@ -17,6 +17,7 @@ import 'diagnostics/playthrough_log.dart';
 import 'fool/chapter_painting.dart';
 import 'display_card.dart';
 import 'fool/arcana_reserve.dart';
+import 'fool/campaign_pace.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'game_audio.dart';
@@ -32,6 +33,7 @@ const _progressKey = 'unlockedPuzzle25';
 const _legacyProgressKey = 'unlockedPuzzle';
 const _oldFarBankClearKey = 'clearedOptionalPuzzles';
 const _helpProgressKey = 'revealedHelpMechanics';
+const _paceKey = 'elementCampaignPace';
 const _reserveKey = 'elementArcanaReserve';
 const _livesKey = 'lives';
 const _fastModeKey = 'fastMode';
@@ -48,6 +50,7 @@ Future<void> main() async {
   List<String>? savedHelp;
   List<String>? savedLives;
   List<String>? savedReserve;
+  List<String>? savedPace;
   final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
   final catalog = PuzzleCatalog.parse(catalogSource);
   final redesigned = catalog.puzzles.first.elements != null;
@@ -109,6 +112,11 @@ Future<void> main() async {
     if (redesigned) savedReserve = await preferences.getStringList(_reserveKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read the Arcana reserve: ${error.code}');
+  }
+  try {
+    if (redesigned) savedPace = await preferences.getStringList(_paceKey);
+  } on PlatformException catch (error) {
+    debugPrint('Could not read campaign pace: ${error.code}');
   }
   try {
     savedLives = await preferences.getStringList(_livesKey);
@@ -174,6 +182,17 @@ Future<void> main() async {
           if (!redesigned) _oldFarBankClearKey,
           helpKey,
           if (redesigned) _reserveKey,
+          if (redesigned) _paceKey,
+        },
+      ),
+      history: CampaignPace(
+        saved: savedPace,
+        save: (state) async {
+          try {
+            await preferences.setStringList(_paceKey, state);
+          } on PlatformException catch (error) {
+            debugPrint('Could not save campaign pace: ${error.code}');
+          }
         },
       ),
       reserve: ArcanaReserve(
@@ -233,6 +252,7 @@ class TarotSquaredApp extends StatefulWidget {
     this.saveHelp,
     this.resetProgress,
     this.reserve,
+    this.history,
     this.savedDeal,
     this.saveDeal,
     this.playthroughs,
@@ -258,6 +278,7 @@ class TarotSquaredApp extends StatefulWidget {
   final List<String> savedHelp;
   final Future<void> Function(List<String>)? saveHelp;
   final Future<void> Function()? resetProgress;
+  final CampaignPace? history;
   final ArcanaReserve? reserve;
   final String? savedDeal;
   final PlaythroughLog? playthroughs;
@@ -399,12 +420,14 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
             widget.catalog,
             _progress.value.unlockedIndex,
             widget.saveDeal,
+            history: widget.history,
             refillRandom: widget.refillRandom,
           );
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (context) => CampaignPage(
           resume: resume,
+          history: widget.history,
           saveDeal: widget.saveDeal,
           playthroughs: widget.playthroughs,
           refillRandom: widget.refillRandom,
@@ -427,6 +450,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       _pendingProgressSave,
       _helpProgress.pendingSave,
       _reserve.pendingSave,
+      if (widget.history case final history?) history.pending,
     ]);
     try {
       await widget.playthroughs?.clear();
@@ -442,6 +466,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       _pendingDeal = null;
       _helpProgress.reset();
       _reserve.reset();
+      widget.history?.reset();
       _lives.reset();
       _progress.value = (unlockedIndex: 0, stars: const {});
     }

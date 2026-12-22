@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'campaign_pace.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
 import 'stroke.dart';
@@ -140,6 +141,7 @@ class ElementDeal {
   ElementDeal(
     this.puzzle, {
     int? refillBudget,
+    this.pace = RefillPace.standard,
     this.legacyRefills = false,
     this.legacyPowerMoves = 0,
     this.legacyShapeMoves = 0,
@@ -158,6 +160,7 @@ class ElementDeal {
            puzzle.elements!.seed;
 
   final PuzzleDefinition puzzle;
+  final RefillPace pace;
   final bool legacyRefills;
   final int legacyPowerMoves;
   final int legacyShapeMoves;
@@ -1607,10 +1610,16 @@ class ElementDeal {
     return suit;
   }
 
-  void _reduceReadyShapes(Set<int> incoming, ElementStroke previous) {
+  void _reduceReadyShapes(
+    Set<int> incoming,
+    ElementStroke previous,
+    bool strict,
+  ) {
     if (incoming.isEmpty) return;
     for (final shape in outlines) {
-      if (!shape.diamond && !previous.isShape && moves % 3 == 0) continue;
+      if (!strict && !shape.diamond && !previous.isShape && moves % 3 == 0) {
+        continue;
+      }
       final first = board[shape.path.first];
       if (!first.pip ||
           !shape.path.every((i) => board[i] == first) ||
@@ -1739,9 +1748,13 @@ class ElementDeal {
         : 0;
     moves++;
     final rescue = freePlay && _behindPace;
+    final challenge = freePlay && !rescue ? _activePace : RefillPace.standard;
+    final skilled = challenge.index >= RefillPace.skilled.index;
+    final blazing = challenge == RefillPace.blazing;
     final helpRefill =
         rescue ||
-        trackRecovery &&
+        !blazing &&
+            trackRecovery &&
             _scorelessMoves == 1 &&
             moves % 3 == 2 &&
             !level.diamondPractice &&
@@ -1782,8 +1795,15 @@ class ElementDeal {
           ? size.rectangleCorners(stroke.path)!.toSet()
           : const {};
       if (freePlay && stroke.kind != ElementMove.renew) {
-        if (!_easeOffRefillHelp) supportNextMove(incoming);
-        supportCardTrace(incoming);
+        final ahead = _easeOffRefillHelp;
+        final reduce =
+            challenge != RefillPace.standard &&
+            (blazing || _scorelessMoves == 0);
+        if (!ahead && !reduce) supportNextMove(incoming);
+        if ((!ahead || !level.reduceSetup) &&
+            !(skilled && reduce && (blazing || freeMoves.isEven))) {
+          supportCardTrace(incoming);
+        }
       }
     }
     if (freePlay) {
@@ -1792,7 +1812,7 @@ class ElementDeal {
           !level.diamondPractice &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
-        _reduceReadyShapes(incoming, stroke);
+        _reduceReadyShapes(incoming, stroke, skilled);
         _supportShortTraces(incoming);
       }
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
@@ -2060,18 +2080,30 @@ class ElementDeal {
       ) /
       level.goals.length;
 
+  bool get _allGoalsOnPace => level.goals.entries.every(
+    (goal) => (progress[goal.key] ?? 0) / goal.value >= moves / _refillBudget,
+  );
+
+  RefillPace get _activePace {
+    if (pace == RefillPace.standard || finished || moves >= _refillBudget - 2) {
+      return RefillPace.standard;
+    }
+    if (pace == RefillPace.blazing) return pace;
+    final lead = pace == RefillPace.confident ? .15 : .05;
+    return _allGoalsOnPace && _goalCompletion >= moves / _refillBudget + lead
+        ? pace
+        : RefillPace.standard;
+  }
+
   bool get _easeOffRefillHelp =>
       !legacyRefills &&
       !level.diamondPractice &&
       !level.stagedRefills &&
       freeMoves >= 4 &&
-      freeMoves % 4 == 0 &&
+      (level.reduceSetup || freeMoves % 4 == 0) &&
       _scorelessMoves == 0 &&
       _goalCompletion - moves / _refillBudget > .25 &&
-      level.goals.entries.every(
-        (goal) =>
-            (progress[goal.key] ?? 0) / goal.value >= moves / _refillBudget,
-      );
+      _allGoalsOnPace;
 
   double refillNeed(ElementTile tile, int cell) {
     if (tile == ElementTile.burning || tile.frozen || tile.blankCard) return 0;

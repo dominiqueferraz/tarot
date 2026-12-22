@@ -18,6 +18,39 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Suit and rank variety
+
+The first five numbered goals in build 2327 all asked for Twos. The Ferry Bell now gives the player a Three to fire before asking them to build more. The Broken Road carries that idea into staged play, where the opening Two can soften Salt but cannot satisfy the rank goal. Eight later boards return to suit sweeps. No numbered rank appears as the objective three times in a row. Across 160 deals, Two goals fell from 40 to 25 and Five and Six goals rose from 21 to 30 combined.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,650 wins in 81,920 simulated first attempts. All 160 boards met their bands. The beginner review flagged 024 and 026, with Salt the most frequent unfinished goal on each. The [move-order audit](../../test/element_move_orders_test.dart) verified alternatives at 2,185 free reference turns. The [touch harness](../../test/element_touch_replay.dart) replayed all 28 affected deals individually, including four with budget changes only, at 393 × 852 logical pixels in English with Android widgets, engraved cards and reduced motion. These checks did not cover physical devices. [Resume checks](../../test/resume_deal_test.dart) cover the original opening and goals through retry.
+
+Repeating the 32 paired journeys through 028 described below gave average players 806 clears with or without history. Experienced players went from 873 to 861 clears and from 682 to 658 three-star clears. Blazing applied to 170 experienced deals and 21 average deals.
+
+### Campaign pace after connected fire
+
+The results in this section precede the suit and rank revision.
+
+The [pace regression](../../test/campaign_pace_test.dart) applies the recorded move counts to the revised boards. The first three clears qualify for Confident and the first five for Blazing. On 006, seed 515882292, tap F4 then trace F3–E3–D3. With Blazing, E1 is a Coin where Standard supplied a Wand. The goal progress is identical. Applying the recorded outcomes to the current limits would drop the player to Confident after the 015 loss and Standard after the 019 loss. These are counterfactual settings. The player might choose different strokes after the first changed refill.
+
+Run `dart test/refill_pace_calibration.dart` for 32 simulated journeys per profile and setting through 028. Decision seeds are 0–15 and 10000–10015. Each matched deal uses the same refill seed, 1000 times the decision seed plus the level number. Practice carries across levels and the reserve stays empty. Each row covers 896 attempts. A recovery is a win after considering a scoring move and choosing a move without progress at least once. A deliberate setup can meet this definition.
+
+| Profile and setting | Clears | Three stars | Paid moves | Recoveries / attempts with a miss |
+| --- | ---: | ---: | ---: | ---: |
+| Average, previous catalog | 802 | 479 | 18,360 | 537 / 600 |
+| Average, revised catalog without history | 810 | 478 | 18,469 | 541 / 600 |
+| Average, revised catalog with history | 805 | 479 | 18,453 | 538 / 603 |
+| Experienced, previous catalog | 868 | 684 | 14,916 | 576 / 601 |
+| Experienced, revised catalog without history | 871 | 668 | 15,025 | 571 / 595 |
+| Experienced, revised catalog with history | 864 | 643 | 15,402 | 558 / 587 |
+
+On identical revised boards, [campaign pace](../mechanics.md#campaign-pace) reduced experienced three-star clears by 25 and total clears by seven. Experienced players started 153 deals at Blazing and average players started 16. The recorded player sometimes overlooked good moves. This comparison measures changes in simulated play and cannot establish how noticeable the change feels.
+
+**Budget review.** Each change applies equally at every pace. The 015 stock trial and 022 recovery adjustment are [documented below](#early-trials-before-connected-fire). With history, 018 exceeded its band at 34 moves and 024 fell below at 23. Set them to 33 and 24 respectively. After connected fire, 026 still fell short at 35 moves (379/512) and 105 missed by one win at 25 moves (383/512). Allow 36 and 26 respectively. The earlier [Fool](00-the-fool.md), [Magician](01-the-magician.md) and [Emperor](04-the-emperor.md) routes were rechecked against these limits.
+
+For a later check, 16 experienced players per setting played 001–160 with the campaign audit's refill draws, decision seeds 0–7 and 10000–10007 and no reserve. On 100–160, history raised the pace on 400 of 976 deals (250 Confident, 125 Skilled, 25 Blazing). Total clears went from 922 to 909, three-star clears from 601 to 565 and paid moves from 18,045 to 18,522.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,358 wins in 81,920 simulated attempts. All 160 boards met their bands. Two beginner drops remain worth watching. On 022 beginners won 86 of 128 attempts and lacked Salt in all 42 losses. On 024 they won 55 of 128 and fell short on Salt in 51 losses and Fours in 43, with overlap. The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all 2,207 free reference decisions. The [touch replay](../../test/element_board_ui_test.dart) cleared 001–160 in the Android widget configuration at 393 × 852 logical pixels. A repeat through 035 verified the final move limit on 026.
+
 ### Connected mixed fire
 
 [Mixed fire](../mechanics.md#magician-chapter-elements) affects 025–160. The first two groups of 256 simulated players placed 26 boards outside their target bands. The [catalog](../../assets/puzzles/elements.json) adjusts 18 move limits, seven Salt quotas and five supplies, with some boards receiving more than one change. On 067 Salt was the most frequent unfinished goal. Allowing more live grains made the deal too easy, so the final version also asks for more Salt. On 061 one refill seed accounted for two failed lessons with an unfinished Five goal. Replacing that seed brought the simulated rate from 98.83% to 99.02%.
@@ -40,6 +73,49 @@ With varied refills, the simulated players actually chose consecutive squares or
 A further sample of 32 average players with varied refills recorded 509 new follow-ups in 7,756 eligible clears (6.6%). Free play on tutorial boards had 117 in 1,490, Normal had 354 in 5,735, Hard had 33 in 384 and Extra Hard had 5 in 147. This excludes compulsory moves and diamond practice.
 
 Before rebalancing, 54 levels fell outside their difficulty bands. The revised catalog changes 45 move limits and nine Salt quotas. On 018 the live Salt limit rises from two to three to keep a refill possible before completing the quota. On 061 the live Sulfur limit falls from three to two to leave room to build Fives. All 160 combined results met their bands with 62,986 clears in 81,920 simulated first attempts (76.89%). The campaign tests replayed 1,412 saved routes. Earlier saves keep their original board settings and replay past moves with the previous refill rules. New free moves use the revised check.
+
+### Early campaign follow-up, build 2327
+
+The 22 December 2026 00:50 UTC iOS export matches the catalog before the follow-up square revision (`5679527006aa`). Across 32 attempts the player cleared 27 boards, 25 with three stars. Count the earliest entry per board as the first recorded visit. Prior exposure is unknown. The player left 022 with nine moves remaining, so 23 of 27 completed first visits were wins. The four repeat visits all earned three stars on different refill seeds. There was no second visit to 028.
+
+| First visits | Wins | Losses | Left | Moves spent / available including exits |
+| --- | ---: | ---: | ---: | ---: |
+| 001–010 | 10 | 0 | 0 | 116 / 269 |
+| 011–022 | 9 | 2 | 1 | 246 / 402 |
+| 023–028 | 4 | 2 | 0 | 104 / 189 |
+
+**Refills that set up a win.** The player reported that some refills supplied everything needed. On 004, 006 and 010 the board went from too few Wands to enough for the entire remaining quota, with a winning outline ready. The player used one on the next move in all three cases.
+
+| Level | Move before the win | Wands before → after | Wands still needed after | Unblocked winning squares or rectangles |
+| --- | ---: | ---: | ---: | ---: |
+| 004 | 6 | 11 → 18 | 16 | 5 |
+| 006 | 16 | 9 → 17 | 12 | 3 |
+| 010 | 3 | 16 → 22 | 20 | 2 |
+
+Count distinct sets of four matching corners with no fixed obstacle along the perimeter. The totals include surviving pieces. On 010 the preceding chain also scored three Wands. The export shows the settled result but does not identify which arrivals came from assistance. Track how often a refill leaves an immediate win alongside clear rate and move cost. For rank goals, separate finding a prepared fill from arranging one and firing the resulting card.
+
+**Salt recovery on 015.** On seed 3072637405 the player collected five of eight Salt in four moves. A1 and B1 offered a fresh pair before move five. After that move no settled board offered adjacent Salt. Coins reached quota on move 13, leaving 19 moves without goal progress. The next visit took 20 moves. Check how often passing up that early pair leaves isolated crystals on this rest board. Salt was unfinished in 103 of the 106 blind losses.
+
+**Building Threes.** All 110 blind losses on 019 left Salt unfinished. The player finished Salt on move 31 but ended two Threes short. On seed 2500667831 every decision from move 8 through 36 offered three orthogonally connected matching pips leading into a blank. The player made five Twos during that stretch and made a Three on the last move. On 022 the player left two Threes short. On 028 a Three fill was available before every move, yet two Salt and one Three remained. These counts inspect the recorded boards before each stroke. They do not predict the falls after a different choice. Check recognition of the fill and the move needed to fire it before increasing budgets.
+
+**Far Bank and the reserve.** On 024 the player went 12 moves without goal progress after move three and lost with five Salt and one Four outstanding. The next visit took 14 moves. The only reserve placement in the export was a Fool after move 20 of the loss. The player ended 028 holding eight Fools. The blind comparison above uses the build 2327 calibration report with an empty reserve. One playthrough cannot establish the effect of the reserve or a change in population difficulty.
+
+**Player feedback on difficulty and the Fool.** The player sometimes missed good moves and felt no increase in difficulty when playing well. Applying the [ahead-of-pace rule](../mechanics.md#playable-fool-prologue) to the recorded counters gives 16 qualifying turns among 476 unguided moves that left the deal open and were not shuffles. On ten of those turns the skipped setup had no eligible goal left to help. Only six turns could have changed the board through this adjustment, all involving Salt on 015, 018, 019 or 022. The export cannot show whether ordinary setup would actually have changed those falls. Rank-fill help continued independently.
+
+Only 024 felt tangled enough to prompt use of the Fool. The player found it largely irrelevant elsewhere. The shuffle on move 21 and the two subsequent rectangles left progress unchanged at six Salt and two Fours. The next visit cleared without the reserve. This distinguishes a rare reason to use the Fool from a shortage of cards. It does not establish how an earlier shuffle would have played out.
+
+#### Does playing ahead change the deal?
+
+Replaying the 32 exported attempts with the catalog from `ec698ed`, the recorded refill seeds and the earlier square rules reproduced all 535 settled move boards. For each move, compare the same stroke with the ahead-of-pace reduction disabled, then restore the recorded board before continuing. Only move eight on the second visit to 022 changed. F2 held a blank instead of Salt. The player cleared that visit in 17 moves. This measures the immediate refill difference. It cannot tell us which stroke the player would have chosen next.
+
+#### Early trials before connected fire
+
+Applying the stronger reduction to all 160 boards put 50 below their target bands. That trial restricted the [reduction in automatic setup](../mechanics.md#playable-fool-prologue) to 012–015, 018–020, 022 and 026–030. These are Normal practice boards through the beginner review, excluding lessons and staged refills. The adjustment responds to the current deal. Persistent player profiles remain in the [experimental review](../product-requirements.md#experimental-calibration-review).
+
+- **004, 006 and 010.** The [follow-up square check](#follow-up-squares) already changed the recorded boards after moves one, three and three respectively. None of the recorded winning strokes could be replayed along the original path. The [010 regression](../../test/shape_availability_test.dart) replays the first three strokes and confirms that both winning Wands outlines disappear. In 128 experienced journeys on the revised budgets, count visits where a square or rectangle took the board from too few goal pips to enough for a winning outline and left that outline ready. With the previous and current square rules respectively, 004 fell from 52 visits to four, 006 from 28 to one and 010 from 30 to three. The decision seeds were 0–127, with refill seed 1000 times the decision seed plus the level number. Keep the current teaching budgets. The blind median winning costs were 19, 22 and 15 moves.
+- **015.** Allow four live Salt grains. After the first five strokes of the recorded loss, F3–F4 remains traceable. With the higher stock, limits of 28, 29 and 30 moves produced 377, 406 and 441 wins out of 512. Use 29. The saved clear costs 18 and the alternate costs 28.
+- **019, 022 and 028.** Keep the need to build Threes. On the second 019 seed, the sixth move leaves Coins at A1 and A2 instead of preparing Cups. On 022 the original 28 moves yielded 74.22% clears under the revision. Allow 30 for 76.17%. The revised recovery takes 28. On 028 the original limit gave 83.01%.
+- **024.** Replaying the recorded shuffle revealed a diamond and four paths into a blank to make a Four. No move found at trace depth five advanced a counter immediately. The player had two moves left. The initial trial retained the Fool and the Hard budget. With stronger reduction 024 fell to 43.55%. With the existing support it reached 45.12%.
 
 ### Early campaign playthrough, 21 December 2026
 

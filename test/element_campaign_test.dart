@@ -413,12 +413,6 @@ void main() {
         expect(goals.keys.every((tile) => tile.pip), isTrue, reason: puzzle.id);
         continue;
       }
-      if (const {13, 15, 18}.contains(number)) {
-        expect(cardGoals.single.pip, isTrue, reason: puzzle.id);
-        continue;
-      }
-      expect(goals.keys.where((tile) => tile.pip), isEmpty, reason: puzzle.id);
-      expect(ranks, isNotEmpty, reason: puzzle.id);
       for (final rank in ranks) {
         expect(rank.cardSuit, isNull, reason: puzzle.id);
         expect(
@@ -435,6 +429,34 @@ void main() {
           reason: puzzle.id,
         );
       }
+    }
+  });
+
+  test('rank goals vary before and after the higher cards arrive', () {
+    final cards = [
+      for (final puzzle in catalog.puzzles)
+        puzzle.elements!.goals.keys.singleWhere((t) => t.pip || t.numbered),
+    ];
+    expect(cards[11], ElementTile.three);
+    expect(cards.take(18).where((t) => t == ElementTile.two).length, 3);
+    for (var i = 2; i < cards.length; i++) {
+      if (cards[i].numbered && cards[i] == cards[i - 1]) {
+        expect(cards[i - 2], isNot(cards[i]), reason: catalog.puzzles[i].id);
+      }
+    }
+    for (final (start, end) in [
+      (11, 24),
+      (25, 50),
+      (51, 75),
+      (76, 100),
+      (101, 120),
+      (121, 140),
+      (141, 160),
+    ]) {
+      final chapter = cards.sublist(start - 1, end);
+      expect(chapter.any((t) => t.pip), isTrue, reason: '$start–$end');
+      if (start >= 51) expect(chapter, contains(ElementTile.five));
+      if (start >= 76) expect(chapter, contains(ElementTile.six));
     }
   });
 

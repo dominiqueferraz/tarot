@@ -6,14 +6,15 @@ import 'package:flutter/services.dart';
 
 import '../diagnostics/playthrough_log.dart';
 import 'arcana_reserve.dart';
+import 'campaign_pace.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_deal.dart';
 
 class ActiveDeal {
-  ActiveDeal(this.puzzle, this.save, {this.refillRandom})
+  ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
-      _boardVersion = puzzle.elements == null ? 1 : 10,
+      _boardVersion = puzzle.elements == null ? 1 : 12,
       ranked = puzzle.elements == null ? PuzzleDeal(puzzle) : null {
     if (puzzle.elements != null) _startElements();
   }
@@ -24,6 +25,8 @@ class ActiveDeal {
     this._boardVersion,
     PuzzleDefinition board,
     this.refillRandom, {
+    required this.history,
+    required RefillPace pace,
     int? refillSeed,
     required int legacyPowerMoves,
     required int legacyShapeMoves,
@@ -35,6 +38,7 @@ class ActiveDeal {
            ? null
            : ElementDeal(
                board,
+               pace: pace,
                legacyRefills: _boardVersion == 1,
                legacyPowerMoves: legacyPowerMoves,
                legacyShapeMoves: legacyShapeMoves,
@@ -45,6 +49,7 @@ class ActiveDeal {
              ),
        ranked = board.elements == null ? PuzzleDeal(board) : null;
 
+  final CampaignPace? history;
   final Random? refillRandom;
 
   void _startElements() {
@@ -52,9 +57,13 @@ class ActiveDeal {
     final seed = random == null
         ? null
         : puzzle.elements!.chooseRefillSeed(random);
-    _boardVersion = 10;
+    _boardVersion = 12;
     _legacyPowerMoves = 0;
-    elements = ElementDeal(puzzle, refillSeed: seed);
+    elements = ElementDeal(
+      puzzle,
+      refillSeed: seed,
+      pace: history?.forPuzzle(puzzle) ?? RefillPace.standard,
+    );
   }
 
   int _boardVersion;
@@ -123,6 +132,7 @@ class ActiveDeal {
         if (deal != null) ...{
           'layoutSeed': deal.level.seed,
           'refillSeed': deal.refillSeed,
+          'refillPace': deal.pace.name,
           'legacyPowerMoves': _legacyPowerMoves,
           'legacyShapeMoves': deal.legacyShapeMoves,
           'legacySaltMoves': deal.legacySaltMoves,
@@ -219,12 +229,20 @@ class ActiveDeal {
     int unlocked,
     Future<void> Function(String?)? save, {
     Random? refillRandom,
+    CampaignPace? history,
   }) {
     try {
       final decoded = jsonDecode(source);
-      final (checkpoint, resumeId) = switch (decoded) {
+      final (data, resumeId) = switch (decoded) {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
+      };
+      final (checkpoint, pace) = switch (data) {
+        [10, ...final fields, String name]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name)),
+        _ => (data, RefillPace.standard),
       };
       final (
         version,
@@ -376,7 +394,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= 10 &&
+                version <= 12 &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -396,6 +414,8 @@ class ActiveDeal {
         version,
         catalog.savedDealPuzzle(puzzle, version),
         refillRandom,
+        history: phase == unlocked ? history : null,
+        pace: pace,
         refillSeed: refillSeed,
         legacyPowerMoves: legacyMoves,
         legacyShapeMoves: shapeMoves,
@@ -469,6 +489,9 @@ class ActiveDeal {
       outcome: finished ? (won ? 'won' : 'lost') : null,
     );
     if (finished) {
+      if (elements case final deal?) {
+        history?.record(deal.puzzle, deal.moves, won: won);
+      }
       clear();
     } else {
       checkpoint();
@@ -499,7 +522,11 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    elements == null ? _boardVersion : 9,
+    elements == null
+        ? _boardVersion
+        : elements!.pace == RefillPace.standard
+        ? 9
+        : 10,
     puzzle.id,
     _actions,
     if (elements case final deal?) ...[
@@ -510,6 +537,7 @@ class ActiveDeal {
       deal.legacySaltMoves,
       deal.legacySquareMoves,
       deal.legacySparkMoves,
+      if (deal.pace != RefillPace.standard) deal.pace.name,
     ],
   ];
 

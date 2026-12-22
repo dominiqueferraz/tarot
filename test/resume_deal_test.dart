@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
@@ -28,6 +29,37 @@ void main() {
     );
     art = await Artwork.load();
   });
+
+  for (final replay in [false, true]) {
+    testWidgets(
+      'campaign pace follows the frontier on 006 with replay=$replay',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(393, 852);
+        addTearDown(tester.view.reset);
+        final history = CampaignPace(saved: ['blazing']);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: art,
+            initialLanguage: 'en',
+            initialCardEdition: CardEdition.engraved,
+            unlockedPuzzle: replay ? '007' : '006',
+            history: history,
+          ),
+        );
+        await openPhase(tester, '006');
+        final active = tester
+            .widget<ElementPage>(find.byType(ElementPage))
+            .active!;
+        expect(active.history, replay ? isNull : same(history));
+        expect(
+          active.elements!.pace,
+          replay ? RefillPace.standard : RefillPace.blazing,
+        );
+      },
+    );
+  }
 
   test('ranked deal replays and retry replaces the saved moves', () async {
     String? saved;
@@ -296,6 +328,47 @@ void main() {
     final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements!;
     expect(restored.board, deal.board);
     expect(restored.legacySparkMoves, 2);
+  });
+
+  test('version eleven retains its rank and opening until retry', () {
+    final active = ActiveDeal.restore(
+      '[9,"017",[],null,11,0,0,0,0,0]',
+      catalog,
+      16,
+      null,
+    )!;
+    final cell = active.elements!.size.parseCell('E4');
+    expect(active.elements!.level.goals[ElementTile.two], 5);
+    expect(active.elements!.board[cell].rank, 3);
+    active.restart();
+    expect(active.elements!.level.goals[ElementTile.three], 3);
+    expect(active.elements!.board[cell].rank, 2);
+  });
+
+  test('version ten keeps its pace and Salt limit until retry', () async {
+    String? saved;
+    final active = ActiveDeal.restore(
+      '[9,"015",[],3072637405,10,0,0,0,0,0]',
+      catalog,
+      14,
+      (value) async => saved = value,
+    )!;
+    final deal = active.elements!;
+    expect(deal.level.reduceSetup, isFalse);
+    expect(deal.level.saltStock, 3);
+    expect(deal.puzzle.limit, 32);
+    for (final stroke in ['F1 F2', 'E2']) {
+      final path = stroke.split(' ').map(deal.size.parseCell).toList();
+      expect(deal.play(path), isTrue);
+      active.move(path);
+    }
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 14, null)!;
+    expect(restored.elements!.board, deal.board);
+    restored.restart();
+    expect(restored.elements!.level.reduceSetup, isTrue);
+    expect(restored.elements!.level.saltStock, 4);
+    expect(restored.elements!.puzzle.limit, 29);
   });
 
   test('the saved Sulfur lesson changes only on retry', () {

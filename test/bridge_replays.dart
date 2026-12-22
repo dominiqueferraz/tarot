@@ -124,31 +124,34 @@ const bridgeReplays = <String, Map<String, String>>{
   },
   '105': {
     'clear':
-        'C3;C2 B2;A3 B3 B2;B3;B2;B2 B1;A1 B1;A1 B1;D3 C3 C4;D2 C2;C4;D3 D2;'
-        'A2 D2 D4 A4 A2;A4;A3 A2 B2;B2',
+        'C3;C2 B2;A3 B3 B2;B3;C2 B2 A2;A2;B2 C2;E5 E4 E3 D3 C3 C4;C4;'
+        'A1 B1 B4 A4 A1;C2 D2 E2;B5;E3 E2 D2 C2 B2 B1;B2',
     'alternate':
-        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;B3 B4 C4;'
-        'B1 A1 A2;A3;D2 C2 B2;B2;D5 C5 B5;B5',
+        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;A3;B4;'
+        'A3 B3 B2;C4 B4 A4;A3 B3 C3 D3 D2 C2;C3;D2 D3 C3;E4 E3 D3;D3;'
+        'A1 A2 A3 B3 B2 C2;C2',
     'recovery':
-        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;B3 B4 C4;'
-        'B1 A1 A2;A3;D2 C2 B2;B2;D5 C5 B5;B5',
+        'C3;C2 B2;A3 B3 B2;B3;C2 B2 A2;A2;B2 C2;E5 E4 E3 D3 C3 C4;C4;'
+        'A1 B1 B4 A4 A1;C2 D2 E2;B5;E3 E2 D2 C2 B2 B1;B2',
     'loss':
         'E5 D5;B5 B6;B6 B5;A3 B3;E3 E4;E2 E3;B3 B2;B2 B3;D5;C2 C3 D3;D5 E5;'
         'D3 D2 C2;E2 E3 D3;A1 B1;B3 B2;B5 B6;B6 B5;B3 B2;B2 B3;B3 B2;B1 B2;'
-        'B2 B1;C6;C3 B3;B6 B5',
+        'B2 B1;C6;C3 B3;B6 B5;B6 B5;D5;B2 A2',
     'withoutDiamond':
-        'C3;C2 B2;A3 B3 B2;B3;B2;B2 B1;A1 B1;A1 B1;D3 C3 C4;D2 C2;C4;D3 D2;'
-        'A2 D2 D4 A4 A2;A4;A3 A2 B2;B2',
+        'C3;C2 B2;A3 B3 B2;B3;C2 B2 A2;A2;B2 C2;E5 E4 E3 D3 C3 C4;C4;'
+        'A1 B1 B4 A4 A1;C2 D2 E2;B5;E3 E2 D2 C2 B2 B1;B2',
     'goalOrder':
-        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;B3 B4 C4;'
-        'B1 A1 A2;A3;D2 C2 B2;B2;D5 C5 B5;B5',
+        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;A3;B4;'
+        'A3 B3 B2;C4 B4 A4;A3 B3 C3 D3 D2 C2;C3;D2 D3 C3;E4 E3 D3;D3;'
+        'A1 A2 A3 B3 B2 C2;C2',
     'reverseGoalOrder':
-        'D3;B2 C2 C3;A3 B3 B2;B3;A1;B1 A1;A1 B1;A1 B1;B4;B1 B2;C2 B2 B1;'
-        'D4 D3 C3;C3;B3 B2 B1;B3;A3 A2 A1;A3;C4;C6',
+        'C3;C2 B2;A3 B3 B2;B3;C2 B2 A2;A2;B2 C2;E5 E4 E3 D3 C3 C4;C4;'
+        'A1 B1 B4 A4 A1;C2 D2 E2;B5;E3 E2 D2 C2 B2 B1;B2',
     'lastMove':
-        'C3;C2 B2;A3 B3 B2;B3;B2;B2 B1;A1 B1;A1 B1;D3 C3 C4;D2 C2;C4;D3 D2;'
-        'A2 D2 D4 A4 A2;A4;A3 A2 B2;B3 A3;E5 D5;D2 D3 D4;E2 E3 E4 D4;'
-        'B2 C2 C6 B6 B2;B5 C5;D3;C4 C3 D3;C3 D3 E3;A1 B1 B2 A2 A1',
+        'B3 B4;D3;B3 C3 C4;A4 A3 B3;B3;B2 B1;C2 B2;C2 D3 C4 B3 C2;C4;A3;B4;'
+        'A3 B3 B2;C4 B4 A4;A3 B3 C3 D3 D2 C2;C3;D2 D3 C3;E4 E3 D3;D3;'
+        'A1 A2 A3 B3 B2 C2;D3 D4 D5;A1;E3 E4 D4;B1 A1;A2 B2 B3;B3 B2 B1;'
+        'A1 B1 B2;B2 B1 A1;C2',
   },
   '106': {
     'clear':
@@ -280,31 +283,31 @@ const bridgeReplays = <String, Map<String, String>>{
   },
   '110': {
     'clear':
-        'E3;C5 D5;C4;A3 B3 C3;B2;D2;D2;C1;B5 B4 B3;B5;D4;C4 C5 B5;B5;D2 D1 C1;C1;'
-        'B3 B4 C4;C4',
+        'C3;C4;B2 B3 B4;E3;D2;B4;B5 B4;B2 B3;B4;A3 D3 D4 A4 A3;C5 B5;'
+        'D6 D5 D4 D3 C3;C3;E3;C2 E2 E4 C4 C2',
     'alternate':
-        'C3;C4;B2 B3 B4;E3;D2;A4 B4;C1 C2;D2 E2 E3;E3;E3 F3;D4 D3 D2;D2 E2;'
-        'D4 D3 D2;B3 B2;B3 B4 A4;A4;C5 B5 B4;B5;C1 C2 C3;C3;B2 C2 C3;A3',
+        'E3;C5 D5;C4;A3 B3 C3;B2;D2;B3;C4 B4;C2;E4;C1 D2 C3 B2 C1;'
+        'A3 D3 D4 A4 A3;C4;E2 E3;E3 D3;F4 E4',
     'recovery':
-        'D5 C5;B2 B3 C3;C4;D3 D2;C2 C1;E3;D2;C5 C4 B4;B4;C3;D2 D1 C1;D2;C3 C4;'
-        'B2 B3 B4;C1 C2;B4;C5 B5 B4;D2 D1 C1;B2;B5;D5 D4;D2',
+        'E3;C5 D5;C4;A3 B3 C3;B2;D2;B3;C4 B4;C2;E4;C1 D2 C3 B2 C1;'
+        'A3 D3 D4 A4 A3;C4;E2 E3;E3 D3;F4 E4',
     'loss':
-        'C3;D3 D2;D2 D3;D5 C5;C2 C1;D2 D3;C1 C2;D2 D3;E3;E2 D2;D5 C5;C5 D5;'
-        'D5 C5;C5;C2 D2;C3 D3;C2 C1;C2 C1;C1 C2 D2;B5 C5 D5;B5 C5;C1 C2;E2 E3;'
-        'B5 C5 D5;D3;C1 C2 C3;C2 C1',
+        'C3;D3 D2;D2 D3;D5 C5;C2 C1;D2 D3;C1 C2;D2 D3;E3;B2 B3;C5 D5;C1;C2 C1;'
+        'B2 B3;D2 E2 E3;D1 D2 E2;D1 D2;E2 E3;E2 E3;B2 C2;B3 B2;D1;'
+        'C1 D1 D3 C3 C1;E2 E3',
     'lastMove':
-        'E3;C5 D5;C4;A3 B3 C3;B2;D2;D2;C1;B5 B4 B3;B5;D4;C4 C5 B5;B5;D2 D1 C1;'
-        'C1;B3 B4 C4;D3 E3;D7 D6 D5;C7 D7 D6;A4 A3;D2 C2;D5 D6;D2 D3 D4;C4 D4;'
-        'D2 D1;E2 E3 D3 D2;C5',
+        'E3;C5 D5;C4;A3 B3 C3;B2;D2;B3;C4 B4;C2;E4;C1 D2 C3 B2 C1;'
+        'A3 D3 D4 A4 A3;C4;E2 E3;E3 D3;C4 C3 C2;B3 B2;D2 D1;A4 B4 B5;E2 E3;'
+        'A3 A4;B2 C3 B4 A3 B2;B3 A3;F4 E4',
     'withoutDiamond':
-        'D3 D2;E3;C3;C4;D2;D5 D4 C4;E2 E3 D3;E5 E4 E3;C4;D2;B3 F3 F4 B4 B3;C3;'
-        'D6 D7 C7;C7;B5;D2 D3 C3;C4',
+        'C3;C4;B2 B3 B4;E3;D2;B4;B5 B4;B2 B3;B4;A3 D3 D4 A4 A3;C5 B5;'
+        'D6 D5 D4 D3 C3;C3;E3;C2 E2 E4 C4 C2',
     'goalOrder':
-        'C3;C4;B2 B3 B4;E3;D2;A4 B4;C1 C2;D2 E2 E3;E3;E3 F3;D4 D3 D2;D2 E2;'
-        'D4 D3 D2;B3 B2;B3 B4 A4;A4;C5 B5 B4;B5;C1 C2 C3;C3;B2 C2 C3;A3',
+        'E3;C5 D5;C4;A3 B3 C3;B2;D2;B3;C4 B4;C2;E4;C1 D2 C3 B2 C1;'
+        'A3 D3 D4 A4 A3;C4;E2 E3;E3 D3;F4 E4',
     'reverseGoalOrder':
-        'E3;C5 D5;C4;A3 B3 C3;B2;D2;D2;C1;B5 B4 B3;B5;D4;C4 C5 B5;B5;D2 D1 C1;C1;'
-        'B3 B4 C4;C4',
+        'C3;C4;B2 B3 B4;E3;D2;B4;B5 B4;B2 B3;B4;A3 D3 D4 A4 A3;C5 B5;'
+        'D6 D5 D4 D3 C3;C3;E3;C2 E2 E4 C4 C2',
   },
   '111': {
     'clear':
@@ -348,38 +351,40 @@ const bridgeReplays = <String, Map<String, String>>{
   },
   '112': {
     'clear':
-        'B3;D1;D3;F1 E1;C3;C2 C1 B1;A3 D3 D5 A5 A3;E2 E1 F1;F1;F5 F4 F3;F5;'
-        'E5 E4 F4;F4;D2 D3 E3;E3',
+        'E4;D1 E1 F1;F3 F4;F2 F1 E1;F1 E1;F1 E1;A3 A2 B2 C2 C3;B3;'
+        'B1 C1 D1 E1 F1;F1;E6 F6 F5 F4 F3;F6',
     'alternate':
-        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;E4 E3 F3;F3;F1 F2;D6 D5 C5;C5;B2 B1 C1;'
-        'B2;C2 B2 A2;A2;C1 D1 D2 C2 C1;C5;F2 E2 D2 C2;B6',
+        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;D1 E1;E2 E1;C1;E3 E2 E1 D1 C1;B3;'
+        'D2 D3 D4 D5 C5;C5;E2 E3 D3 D4 D5;D5',
     'recovery':
-        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;E4 E3 F3;F3;F1 F2;D6 D5 C5;C5;'
-        'B2 B1 C1;B2;C2 B2 A2;A2;C1 D1 D2 C2 C1;C5;F2 E2 D2 C2;B6',
+        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;D1 E1;E2 E1;C1;E3 E2 E1 D1 C1;B3;'
+        'D2 D3 D4 D5 C5;C5;E2 E3 D3 D4 D5;D5',
     'loss':
-        'B5 B6;F5 F6;F4 F5 E5 D5;D2;E4;F3 F2;A3 A2;F4 F5;A5 B5 C5 D5;E2 E1;'
-        'A3 A2;E1 E2;C1 B1;F2 F1;A3 B3;F3 F2;C1 B1;F1 F2;E1 E2;B3 A3;A3 B3;'
-        'C1 B1;C1 B1;D1 E1;B3 A3',
+        'B5 B6;F5 F6;F4 F5 E5 D5;D2;E4;F3 F2;A3 A2;F4 F5;C2 D2;F4 F5;E4 E5;'
+        'A5 B5 C5;A2 B2;A3 A4;B2 A2;D1 C1;E4 F4 F5;E4 F4 F5;A2 A3 A4;A2;C1 D1;'
+        'C1 D1;F4 F5;F4 E4;D1 C1;C1 D1;E4 F4;A2 A3',
     'lastMove':
-        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;E4 E3 F3;F3;F6 F5;A3 A2;F1 F2;E1 D1;'
-        'F1 E1;C1;E1 F1 F6 E6 E1;D1 D2;C3;C3;E2 F2 F3;F3;B5 B6 C6;C6;E3 E2 F2;'
-        'F2',
+        'B3;E2;E1 D1;F3 F4;F2 F1 E1;F2;E2;D1 D2;D1 D2;D3 D2 C2 C3;'
+        'B2 C2 D2 D1 C1;C2;E3 E2 D2 D1 C1;B1;B2 B3 A3 A2;C1;D3 D2 D1 C1 B1;'
+        'E4 E3 E2;F6 F5;D4 E4;E1 F1 F2;D3 D4 D5;E1;E4 D4;E5 D5 D6;F2 E2 E1;'
+        'E6 F6;B1',
     'withoutDiamond':
-        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;E4 E3 F3;F3;F1 F2;D6 D5 C5;C5;'
-        'B2 B1 C1;B2;C2 B2 A2;A2;C1 D1 D2 C2 C1;C5;F2 E2 D2 C2;B6',
+        'B3;E2;E1 D1;F3 F4;F2 F1 E1;F2;E2;D1 D2;D1 D2;D3 D2 C2 C3;'
+        'B2 C2 D2 D1 C1;C2;E3 E2 D2 D1 C1;B1;B2 B3 A3 A2;C1;D3 D2 D1 C1 B1;B1',
     'goalOrder':
-        'E4;F1 E1 D1;D5;E2 D2;D1;C1 B1;B1 C1;B6 B5 C5;B6;D1;C5;D1 D2 C2;'
-        'A2 D2 D5 A5 A2;B5;D6 C6 B6;B6',
+        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;D1 E1;E2 E1;C1;E3 E2 E1 D1 C1;B3;'
+        'D2 D3 D4 D5 C5;C5;E2 E3 D3 D4 D5;D5',
     'reverseGoalOrder':
-        'E4;F4 F3;E1 F1;E1 F1;D5;F2 E2;F2;E4 E3 F3;F3;F1 F2;D6 D5 C5;C5;'
-        'B2 B1 C1;B2;C2 B2 A2;A2;C1 D1 D2 C2 C1;C5;F2 E2 D2 C2;B6',
+        'E4;D1 E1 F1;F3 F4;F2 F1 E1;F1 E1;F1 E1;A3 A2 B2 C2 C3;B3;'
+        'B1 C1 D1 E1 F1;F1;E6 F6 F5 F4 F3;F6',
     'withEmperor':
-        'E4;B3;C1 B1;B1 C1;C1 B1;E2 F2 F1;E2 F2 F1;E2 F2;B6 B5 C5;A2 A3 B3;B3;C5;'
-        'C5;D1;C2;A3;D2 C2 B2;C1',
+        'E4;B3;C1 B1;B1 C1;C1 B1;E2 F2 F1;E2 F2 F1;E2 F2;B6 B5 C5;A2 A3 B3;B3;'
+        'C5;C5;D1 E1 E2 F2 F1;F2;E3 E2 E1 D1 C1;B1;D2 D1 C1;C1;D1 D2 C2 C1 B1;'
+        'B1',
     'withoutEmperor':
-        'B2 C2 C3;E4;F1 E1 D1;D5;D1 D2 C2;D4;C6;C2 C1 D1;F2 F1;F4 F5 F6 E6;'
-        'E6 E5;E2;F2 F1;E2 E3 E4;E3 E4;F4 F5;D3 D4;E3 E2;A3 A2 B2;'
-        'A3 E3 E6 A6 A3;D5',
+        'B2 C2 C3;E4;F1 E1 D1;D5;D1 D2 C2;D4;D2;B2 B1 C1;C1 B1 B2;B1 B2;A2 A3;'
+        'D2 C2 C3;E6 F6 F5 F4;F2 F1;D3 D2;E1 E2 F2;F1 E1 E2;E1 F1 F2;A2;C3;'
+        'A2 A3;C2;E1 E2 D2 C2 C1;C2;D3 C3 C2 B2 A2;B2',
   },
   '113': {
     'clear': 'D7 C7 B7 B6 C6;F4;C6;F2;D4;F4 F3;F3;D3 D4 D5 D6 C6;C6;C3;F4',

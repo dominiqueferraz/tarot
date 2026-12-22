@@ -203,6 +203,7 @@ class ElementLevel {
        archive = archiveLevel(data),
        diamondPractice = data['diamondPractice'] as bool? ?? false,
        optionalGuide = data['optionalGuide'] as bool? ?? false,
+       reduceSetup = data['reduceSetup'] as bool? ?? false,
        stagedRefills = data['stagedRefills'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        popeArrival = data['popeArrival'] as int? ?? 0,
@@ -326,6 +327,7 @@ class ElementLevel {
       archive,
       diamondPractice,
       optionalGuide,
+      reduceSetup,
       stagedRefills;
   final int tinEvery, popeArrival, silverEvery, loversArrival;
   late final bool hasSilver =

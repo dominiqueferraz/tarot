@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
@@ -30,11 +31,16 @@ typedef TurnObserver = void Function(
 Result playBlind(
   PuzzleDefinition puzzle,
   BlindPlayer player, {
+  CampaignPace? history,
   TurnObserver? onTurn,
   bool recordChoices = true,
   int? refillSeed,
 }) {
-  final d = ElementDeal(puzzle, refillSeed: refillSeed);
+  final d = ElementDeal(
+    puzzle,
+    refillSeed: refillSeed,
+    pace: history?.forPuzzle(puzzle) ?? RefillPace.standard,
+  );
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
@@ -65,6 +71,7 @@ Result playBlind(
     }
     player.observe(left);
   }
+  history?.record(puzzle, d.moves, won: d.won);
   return (
     choices: choices,
     stars: d.stars,
@@ -182,6 +189,7 @@ Reports _batch(
       final group = n % calibrationSeeds.length;
       final seed = calibrationSeeds[group] + n ~/ calibrationSeeds.length;
       for (final p in profiles ? Persona.values : const [Persona.average]) {
+        final history = campaign ? CampaignPace() : null;
         final persistent = campaign
             ? BlindPlayer(p, seed, interest: interest)
             : null;
@@ -191,6 +199,7 @@ Reports _batch(
           final result = playBlind(
             puzzle,
             persistent ?? BlindPlayer(p, seed, interest: interest),
+            history: history,
             recordChoices: profiles,
             refillSeed: audit
                 ? puzzle.elements!.chooseRefillSeed(

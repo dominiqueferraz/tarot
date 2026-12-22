@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/diagnostics/playthrough_log.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -80,6 +81,20 @@ void main() {
     expect(deal.play(path), isTrue, reason: route);
     active.move(path, kind: action.kind.name, guided: guided);
   }
+
+  test('the export records the pace used for a deal', () async {
+    final history = CampaignPace(saved: ['skilled']);
+    final active = ActiveDeal(catalog.puzzles[18], saveDeal, history: history);
+    await active.recordWith(
+      log,
+      resumed: false,
+      locked: false,
+      previouslyCleared: false,
+    );
+    history.reset();
+    final attempt = (await export(log)).single as Map;
+    expect(attempt['level']['refillPace'], 'skilled');
+  });
 
   test(
     'records automatically and keeps attempts across app launches',

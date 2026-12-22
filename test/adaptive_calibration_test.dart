@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
@@ -10,10 +12,76 @@ import 'campaign_targets.dart';
 import 'rank_opportunities.dart';
 
 void main() {
-  final puzzles = PuzzleCatalog.parse(
+  final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
+  );
+  final puzzles = catalog.puzzles;
   const goals = {Tile.salt: 5, Tile.three: 3};
+  test('015 withholds Salt only when ahead on the fourth move', () {
+    final puzzle = puzzles.singleWhere((p) => p.id == '015');
+    final current = ElementDeal(puzzle, refillSeed: 5015);
+    final assisted = ElementDeal(puzzle, refillSeed: 5015, legacyRefills: true);
+    final onPace = ElementDeal(puzzle, refillSeed: 5015, refillBudget: 16);
+    for (final stroke in ['C3 F3 F4 C4 C3', 'C3 C2 D2 D1', 'B4 A4', 'B4 A4']) {
+      final path = stroke.split(' ').map(current.size.parseCell).toList();
+      for (final deal in [current, assisted, onPace]) {
+        expect(deal.board, current.board);
+      }
+      for (final deal in [current, assisted, onPace]) {
+        expect(deal.play(path), isTrue);
+      }
+    }
+    expect(current.progress, {ElementTile.coin: 13, ElementTile.salt: 4});
+    expect(current.board.take(2), [ElementTile.coin, ElementTile.sword]);
+    expect(assisted.board.take(2), [ElementTile.coin, ElementTile.salt]);
+    expect(onPace.board, assisted.board);
+  });
+
+  test('015 still offers Salt after passing up the early pair', () {
+    final deal = ElementDeal(puzzles[14], refillSeed: 3072637405);
+    for (final stroke in [
+      'F1 F2',
+      'E2',
+      'B3',
+      'B4 A4',
+      'C5 C4 C3 C2 C1 D1 D2 D3 D4 D5 C5',
+    ]) {
+      expect(
+        deal.play(stroke.split(' ').map(deal.size.parseCell).toList()),
+        isTrue,
+      );
+    }
+    final pair = ['F3', 'F4'].map(deal.size.parseCell).toList();
+    expect(pair.every((cell) => deal.board[cell].grain), isTrue);
+    expect(deal.play(pair), isTrue);
+  });
+
+  test('019 can leave a Three to build on the sixth move', () {
+    final puzzle = puzzles[18];
+    final previous = ElementDeal(
+      catalog.savedDealPuzzle(puzzle, 9),
+      refillSeed: 3174456136,
+    );
+    final current = ElementDeal(puzzle, refillSeed: 3174456136);
+    for (final stroke in [
+      'B3 B4 C4',
+      'C5',
+      'E1 D1 D2 D3',
+      'D3',
+      'A3 B3 B4 B5',
+      'B5',
+    ]) {
+      final path = stroke.split(' ').map(current.size.parseCell).toList();
+      expect(current.board, previous.board);
+      expect(previous.play(path), isTrue);
+      expect(current.play(path), isTrue);
+    }
+    expect(current.progress, previous.progress);
+    expect(current.progress, {ElementTile.three: 3, ElementTile.salt: 4});
+    expect(current.board.first, ElementTile.coin);
+    expect(previous.board.first, ElementTile.cup);
+  });
+
   test('all policies begin on 001, preserving its opening and guide', () {
     for (final system in System.values) {
       final h = History(system);

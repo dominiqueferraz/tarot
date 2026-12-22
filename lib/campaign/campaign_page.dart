@@ -9,6 +9,7 @@ import '../artwork.dart';
 import '../dialogs.dart';
 import '../diagnostics/playthrough_log.dart';
 import '../fool/active_deal.dart';
+import '../fool/campaign_pace.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/chapter_painting.dart';
@@ -42,6 +43,7 @@ class CampaignPage extends StatefulWidget {
     this.allowLockedLevels = false,
     this.resume,
     this.saveDeal,
+    this.history,
     this.playthroughs,
     this.refillRandom,
     this.audio,
@@ -49,6 +51,7 @@ class CampaignPage extends StatefulWidget {
     super.key,
   });
 
+  final CampaignPace? history;
   final ActiveDeal? resume;
   final PlaythroughLog? playthroughs;
   final Future<void> Function(String?)? saveDeal;
@@ -172,7 +175,12 @@ class _CampaignPageState extends State<CampaignPage> {
       }
       await _play(
         phase,
-        ActiveDeal(puzzle, widget.saveDeal, refillRandom: widget.refillRandom),
+        ActiveDeal(
+          puzzle,
+          widget.saveDeal,
+          refillRandom: widget.refillRandom,
+          history: phase == _unlockedIndex ? widget.history : null,
+        ),
       );
     }
   }
