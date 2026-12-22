@@ -701,25 +701,22 @@ class _SettingsDialog extends StatelessWidget {
       context: context,
       builder: (context) => PaperDialog(
         title: strings.appTitle,
-        content: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          spacing: 8,
-          children: [
-            Text(strings.aboutDescription),
-            if (version.isNotEmpty)
-              Text(strings.aboutVersion(version), style: labelType),
-          ],
+        titleContent: SettingsHeading(
+          strings.appTitle,
+          subtitle: version.isEmpty ? null : strings.aboutVersion(version),
+        ),
+        content: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: Text(strings.aboutDescription),
         ),
         actions: [
           DialogAction(
             label: MaterialLocalizations.of(context).viewLicensesButtonLabel,
-            kind: DialogActionKind.secondary,
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (context) => LicensesPage(
-                  applicationName: strings.appTitle,
-                  applicationVersion: version,
-                ),
+            onPressed: () => showDialog<void>(
+              context: context,
+              builder: (context) => LicensesPage(
+                applicationName: strings.appTitle,
+                applicationVersion: version,
               ),
             ),
           ),
@@ -935,13 +932,7 @@ class _SettingsDialog extends StatelessWidget {
       length: 3,
       child: PaperDialog(
         title: strings.settings,
-        titleContent: Padding(
-          padding: const EdgeInsetsDirectional.only(start: 8),
-          child: Text(
-            strings.settings,
-            style: headingType(29, color: ChapterTheme.of(context).ink),
-          ),
-        ),
+        titleContent: SettingsHeading(strings.settings),
         pinHeader: true,
         scrollContent: false,
         bodyHeight: bodyHeight,

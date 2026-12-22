@@ -113,6 +113,31 @@ class DialogDeck extends StatelessWidget {
   }
 }
 
+class SettingsHeading extends StatelessWidget {
+  const SettingsHeading(this.title, {this.subtitle, super.key});
+
+  final String title;
+  final String? subtitle;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsetsDirectional.only(start: 8),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          title,
+          style: headingType(29, color: ChapterTheme.of(context).ink),
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+        ),
+        if (subtitle case final text?)
+          Text(text, style: labelType.copyWith(color: mutedInk)),
+      ],
+    ),
+  );
+}
+
 class PaperDialog extends StatelessWidget {
   const PaperDialog({
     required this.title,

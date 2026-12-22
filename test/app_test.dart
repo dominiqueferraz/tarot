@@ -347,30 +347,39 @@ void main() {
       await tester.tap(about);
       await tester.pumpAndSettle();
       expect(find.text(strings.aboutDescription), findsOneWidget);
+      Finder heading(String text) => find.descendant(
+        of: find.byType(SettingsHeading).last,
+        matching: find.text(text),
+      );
+      expect(heading(strings.appTitle), findsOneWidget);
       expect(
         find.text(strings.aboutVersion('$appBuildName ($appBuildNumber)')),
         findsOneWidget,
       );
       await tester.tap(find.text(material.viewLicensesButtonLabel));
       await tester.pumpAndSettle();
-      expect(find.text(material.licensesPageTitle), findsOneWidget);
+      expect(heading(material.licensesPageTitle), findsOneWidget);
       final package = find.text('tarot_license_test');
       await tester.scrollUntilVisible(
         package,
         150,
-        scrollable: find.byType(Scrollable),
+        scrollable: find.descendant(
+          of: find.byType(PaperDialog).last,
+          matching: find.byType(Scrollable),
+        ),
       );
       await tester.tap(package);
       await tester.pumpAndSettle();
-      expect(find.text(material.licensesPackageDetailText(2)), findsOneWidget);
+      expect(heading('tarot_license_test'), findsOneWidget);
+      expect(heading(material.licensesPackageDetailText(2)), findsOneWidget);
       expect(find.text('First license notice.'), findsOneWidget);
       expect(find.text('Second license notice.'), findsOneWidget);
-      await tester.tap(find.byTooltip(material.backButtonTooltip));
+      await tester.tap(find.byTooltip(strings.close).last);
       await tester.pumpAndSettle();
-      expect(find.text(material.licensesPageTitle), findsOneWidget);
+      expect(heading(material.licensesPageTitle), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.text(strings.aboutDescription), findsOneWidget);
+      expect(heading(strings.appTitle), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
   }
 

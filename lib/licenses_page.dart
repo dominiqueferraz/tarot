@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'dialogs.dart';
+import 'fool/chapter_painting.dart';
 import 'illustrated_chrome.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'visuals.dart';
@@ -57,7 +59,11 @@ class _LicensesPageState extends State<LicensesPage> {
           }
           final packages = snapshot.data;
           if (packages == null) {
-            return const Center(child: CircularProgressIndicator());
+            return Center(
+              child: CircularProgressIndicator(
+                color: ChapterTheme.of(context).ink,
+              ),
+            );
           }
           if (packages.isEmpty) {
             return _LicenseMessage(text: material.licensesPackageDetailText(0));
@@ -65,19 +71,15 @@ class _LicensesPageState extends State<LicensesPage> {
           return ListView.separated(
             padding: const EdgeInsets.symmetric(vertical: 4),
             itemCount: packages.length,
-            separatorBuilder: (context, index) => const Divider(
-              color: rule,
-              height: 1,
-              indent: 16,
-              endIndent: 16,
-            ),
+            separatorBuilder: (context, index) =>
+                const Divider(color: rule, height: 1, indent: 8, endIndent: 8),
             itemBuilder: (context, index) {
               final MapEntry(key: name, value: entries) = packages[index];
               return ListTile(
                 contentPadding: const EdgeInsetsDirectional.fromSTEB(
-                  16,
+                  8,
                   6,
-                  14,
+                  8,
                   6,
                 ),
                 title: Text(name, style: controlType(18)),
@@ -86,11 +88,10 @@ class _LicensesPageState extends State<LicensesPage> {
                   style: labelType.copyWith(color: mutedInk),
                 ),
                 trailing: const PaintedIcon(TrailArt.next, size: 21),
-                onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(
-                    builder: (context) =>
-                        _PackageLicensesPage(name: name, entries: entries),
-                  ),
+                onTap: () => showDialog<void>(
+                  context: context,
+                  builder: (context) =>
+                      _PackageLicensesPage(name: name, entries: entries),
                 ),
               );
             },
@@ -114,7 +115,7 @@ class _PackageLicensesPage extends StatelessWidget {
         .licensesPackageDetailText(entries.length),
     child: SelectionArea(
       child: ListView.separated(
-        padding: const EdgeInsets.fromLTRB(18, 16, 18, 22),
+        padding: const EdgeInsets.fromLTRB(8, 12, 8, 16),
         itemCount: entries.length,
         separatorBuilder: (context, index) =>
             const Divider(color: rule, height: 36),
@@ -161,55 +162,19 @@ class _LicenseFrame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: PaperSurface(
-        child: SafeArea(
-          minimum: const EdgeInsets.fromLTRB(16, 12, 16, 16),
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 510),
-              child: Column(
-                spacing: 12,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    spacing: 8,
-                    children: [
-                      TrailButton(
-                        tooltip: MaterialLocalizations.of(context)
-                            .backButtonTooltip,
-                        onPressed: () => Navigator.of(context).maybePop(),
-                        icon: const PaintedIcon(TrailArt.previous),
-                      ),
-                      Expanded(
-                        child: StoryPlaque(
-                          title: title,
-                          subtitle: subtitle,
-                          titleSize: 29,
-                        ),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: Material(
-                      color: ricePaper,
-                      clipBehavior: Clip.antiAlias,
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(9),
-                        side: const BorderSide(color: rule),
-                      ),
-                      child: child,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => PaperDialog(
+    title: title,
+    titleContent: SettingsHeading(title, subtitle: subtitle),
+    pinHeader: true,
+    scrollContent: false,
+    bodyHeight: 440,
+    content: Column(
+      children: [
+        const Divider(height: 1, color: rule),
+        Expanded(child: child),
+      ],
+    ),
+  );
 }
 
 class _LicenseMessage extends StatelessWidget {
