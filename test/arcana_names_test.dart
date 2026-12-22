@@ -41,9 +41,16 @@ Future<void> checkNames(
     expect(find.text(s.chooseCardTheme), findsNothing);
     await tester.tap(find.byTooltip(s.settings));
     await tester.pumpAndSettle();
+    expect(find.text(s.slowModeDescription).hitTestable(), findsOneWidget);
+    if (language == 'en') await capture?.call('game-settings');
     await tester.tap(find.text(s.settingsDisplay));
     await tester.pumpAndSettle();
     expect(find.text(s.language), findsOneWidget);
+    final firstOption = find.widgetWithText(ListTile, 'English');
+    expect(
+      tester.getTopLeft(firstOption).dx,
+      closeTo(tester.getTopLeft(find.text(s.language)).dx, .01),
+    );
     expect(find.text(s.cardTheme), findsNothing);
     expect(find.text(s.deckType), findsNothing);
     expect(find.text(s.marseilleDeck), findsNothing);

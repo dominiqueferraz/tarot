@@ -229,10 +229,13 @@ class ResultStars extends StatelessWidget {
     final chapter = ChapterTheme.of(context);
     final reduced = MediaQuery.disableAnimationsOf(context);
     final numbers = MaterialLocalizations.of(context);
-    final rule = Expanded(
-      child: Divider(
-        thickness: .75,
-        color: chapter.accent.withValues(alpha: .48),
+    final rule = Flexible(
+      child: SizedBox(
+        width: 54,
+        child: Divider(
+          thickness: .75,
+          color: chapter.accent.withValues(alpha: .48),
+        ),
       ),
     );
     return Column(
@@ -256,33 +259,36 @@ class ResultStars extends StatelessWidget {
             ),
           ),
         ),
-        Semantics(
-          container: true,
-          label: strings.resultScore,
-          value: numbers.formatDecimal(points),
-          excludeSemantics: true,
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 10,
-            children: [
-              rule,
-              TweenAnimationBuilder<int>(
-                tween: IntTween(begin: 0, end: points),
-                duration: reduced || points == 0
-                    ? Duration.zero
-                    : GameMotion.durationOf(
-                        context,
-                        const Duration(milliseconds: 1600),
-                      ),
-                curve: Curves.easeOut,
-                builder: (_, count, _) => Text(
-                  numbers.formatDecimal(count),
-                  key: const Key('result-score'),
-                  style: boardValueType(26, color: chapter.ink),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Semantics(
+            container: true,
+            label: strings.resultScore,
+            value: numbers.formatDecimal(points),
+            excludeSemantics: true,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 10,
+              children: [
+                rule,
+                TweenAnimationBuilder<int>(
+                  tween: IntTween(begin: 0, end: points),
+                  duration: reduced || points == 0
+                      ? Duration.zero
+                      : GameMotion.durationOf(
+                          context,
+                          const Duration(milliseconds: 1600),
+                        ),
+                  curve: Curves.easeOut,
+                  builder: (_, count, _) => Text(
+                    numbers.formatDecimal(count),
+                    key: const Key('result-score'),
+                    style: boardValueType(26, color: chapter.ink),
+                  ),
                 ),
-              ),
-              rule,
-            ],
+                rule,
+              ],
+            ),
           ),
         ),
       ],

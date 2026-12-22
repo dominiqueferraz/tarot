@@ -24,10 +24,10 @@ Future<void> showArcanaPuzzle(BuildContext context, DisplayCard card) {
   return showDeckDialog<void>(
     context: context,
     builder: (_) => PaperDialog(
+      icon: TrailArt.cards,
       showDeck: true,
       pinHeader: true,
       maxWidth: _journeyWidth(context),
-      singleLineTitle: true,
       title: title,
       showCloseButton: true,
       content: Column(
@@ -111,11 +111,11 @@ Future<void> showFoolJourney(
     barrierDismissible: !introduction,
     context: context,
     builder: (_) => PaperDialog(
+      icon: TrailArt.cards,
       key: Key(acquiring ? 'fool-power-acquisition' : 'fool-journey'),
       showDeck: true,
       pinHeader: true,
       maxWidth: _journeyWidth(context),
-      singleLineTitle: !foolAcquired,
       showCloseButton: !introduction,
       actions: [
         if (introduction)
@@ -207,6 +207,7 @@ Future<void> showPopessAward(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (_) => PaperDialog(
+      icon: TrailArt.cards,
       key: const Key('popess-acquisition'),
       title: DeckTradition.of(context).popess(s),
       content: Column(
@@ -258,6 +259,7 @@ Future<void> _showCardAward(
 ) => showDialog<void>(
   context: context,
   builder: (_) => PaperDialog(
+    icon: TrailArt.cards,
     key: Key('${card.name}-acquisition'),
     title: card.localizedTitle(context)!,
     content: Column(
@@ -275,6 +277,7 @@ Future<void> showMagicianAward(BuildContext context) {
   return showDialog<void>(
     context: context,
     builder: (context) => PaperDialog(
+      icon: TrailArt.cards,
       key: const Key('magician-power-acquisition'),
       title: strings.elementTransmute,
       content: Column(

@@ -771,6 +771,7 @@ class _ElementPageState extends State<ElementPage>
       spreading != null ||
       settling ||
       _cascadeChoiceCell != null;
+  int get _phaseNumber => widget.catalog.puzzles.indexOf(widget.puzzle) + 1;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
   Duration _fallDuration(Map<int, int> falls) => deal.level.crossesHatch(falls)
       ? const Duration(milliseconds: 440)
@@ -836,15 +837,11 @@ class _ElementPageState extends State<ElementPage>
         await showDialog<bool>(
               context: context,
               builder: (c) => PaperDialog(
+                level: _phaseNumber,
                 title: s.leavePuzzleTitle,
-                content: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  spacing: 8,
-                  children: [
-                    LifeStatus(lives: widget.lives, inDialog: true),
-                    Text(s.leavePuzzleWarning),
-                  ],
+                content: LifeDialogContent(
+                  lives: widget.lives,
+                  message: s.leavePuzzleWarning,
                 ),
                 actions: [
                   DialogAction(
@@ -1248,6 +1245,7 @@ class _ElementPageState extends State<ElementPage>
         showDialog<void>(
           context: context,
           builder: (_) => PaperDialog(
+            level: _phaseNumber,
             title: s.reservePlacementTitle,
             content: _awardLesson(s, card),
           ),
@@ -1273,9 +1271,9 @@ class _ElementPageState extends State<ElementPage>
         chapter: chapter,
         barrierDismissible: false,
         builder: (c) => PaperDialog(
+          level: _phaseNumber,
           backdrop: DialogDeck(chapter, sideways: !deal.won),
           showCloseButton: false,
-          singleLineTitle: deal.won,
           title: deal.won
               ? puzzleWords(s, widget.puzzle.textKey).title
               : s.movesRemaining(0),

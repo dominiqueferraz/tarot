@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io' show FileSystemException;
 import 'dart:math' as math;
+import 'dart:ui' show lerpDouble;
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart' show defaultTargetPlatform;
@@ -706,10 +707,8 @@ class _SettingsDialog extends StatelessWidget {
       builder: (context) => PaperDialog(
         title: strings.appTitle,
         showDeck: true,
-        titleContent: SettingsHeading(
-          strings.appTitle,
-          subtitle: version.isEmpty ? null : strings.aboutVersion(version),
-        ),
+        icon: TrailArt.cards,
+        subtitle: version.isEmpty ? null : strings.aboutVersion(version),
         content: Padding(
           padding: const EdgeInsets.all(8),
           child: Text(strings.aboutDescription),
@@ -743,11 +742,12 @@ class _SettingsDialog extends StatelessWidget {
           child: PaperDialog(
             title: strings.resetLevelsTitle,
             closeEnabled: !saving,
-            content: DialogNote(
-              icon: const PaintedIcon(TrailArt.reset, size: 23),
-              text: failed
-                  ? strings.resetLevelsFailed
-                  : strings.resetLevelsWarning,
+            icon: TrailArt.reset,
+            content: StoryReadout(
+              padding: const EdgeInsets.all(9),
+              child: Text(
+                failed ? strings.resetLevelsFailed : strings.resetLevelsWarning,
+              ),
             ),
             actions: [
               DialogAction(
@@ -791,21 +791,6 @@ class _SettingsDialog extends StatelessWidget {
     final language = Localizations.localeOf(context).languageCode;
     final motion = GameMotion.of(context);
     const rowPadding = EdgeInsets.symmetric(horizontal: 10);
-    final singleLineRows =
-        2 + (playLockedLevels == null ? 0 : 1) + (playthroughs == null ? 0 : 1);
-    const displayHeader = 124.0;
-    const slowModeHeight = 82.0;
-    final gameHeight = slowModeHeight + singleLineRows * 57;
-    final displayHeight = displayHeader + languageNames.length * 54;
-    final bodyHeight = MediaQuery.textScalerOf(context)
-        .scale(math.max(gameHeight, displayHeight));
-    final extraPadding =
-        math.max(0.0, displayHeight - gameHeight) /
-        (8 + (playLockedLevels == null ? 0 : 2));
-    final gamePadding = EdgeInsets.symmetric(
-      horizontal: 10,
-      vertical: extraPadding,
-    );
     final game = ListView(
       primary: false,
       padding: EdgeInsets.zero,
@@ -813,7 +798,6 @@ class _SettingsDialog extends StatelessWidget {
         SwitchListTile(
           activeTrackColor: ChapterTheme.of(context).ink,
           activeThumbColor: ricePaper,
-          minTileHeight: slowModeHeight + extraPadding * 4,
           contentPadding: rowPadding,
           title: Text(strings.slowMode, style: controlType(18)),
           subtitle: Text(
@@ -834,7 +818,7 @@ class _SettingsDialog extends StatelessWidget {
             builder: (context, value, child) => SwitchListTile(
               activeTrackColor: ChapterTheme.of(context).ink,
               activeThumbColor: ricePaper,
-              contentPadding: gamePadding,
+              contentPadding: rowPadding,
               title: child,
               value: value,
               onChanged: (value) => setting.value = value,
@@ -846,7 +830,7 @@ class _SettingsDialog extends StatelessWidget {
           PlaythroughExport(log: log, padding: rowPadding),
         const Divider(height: 1, color: rule),
         ListTile(
-          contentPadding: gamePadding,
+          contentPadding: rowPadding,
           title: Text(
             MaterialLocalizations.of(context)
                 .aboutListTileTitle(strings.appTitle),
@@ -857,7 +841,7 @@ class _SettingsDialog extends StatelessWidget {
         ),
         const Divider(height: 1, color: rule),
         ListTile(
-          contentPadding: gamePadding,
+          contentPadding: rowPadding,
           title: Text(strings.resetLevels, style: controlType(18, color: rust)),
           trailing: const PaintedIcon(TrailArt.reset, size: 23),
           onTap: () => _confirmReset(context),
@@ -865,51 +849,65 @@ class _SettingsDialog extends StatelessWidget {
       ],
     );
     final settings = SettingsScope.maybeOf(context)!;
-    final display = LayoutBuilder(
-      builder: (context, constraints) => ListView(
-        primary: false,
-        padding: EdgeInsets.zero,
-        children: [
-          SwitchListTile(
-            activeTrackColor: ChapterTheme.of(context).ink,
-            activeThumbColor: ricePaper,
-            contentPadding: rowPadding,
-            title: Text(strings.showElementSymbols, style: controlType(18)),
-            value: settings.showElementSymbols,
-            onChanged: settings.onElementSymbolsChanged,
-          ),
-          const Divider(height: 1, color: rule),
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 13, 10, 5),
-            child: Text(strings.language, style: headingType(20)),
-          ),
-          for (final entry in languageNames.entries)
-            ListTile(
-              minTileHeight: math.max(
-                48.0,
-                (constraints.maxHeight - displayHeader) / languageNames.length,
-              ),
-              contentPadding: rowPadding,
-              title: Text(entry.value, style: bodyType),
-              selected: entry.key == language,
-              selectedColor: ChapterTheme.of(context).ink,
-              selectedTileColor: celadonWash,
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(6),
-              ),
-              trailing: entry.key == language
-                  ? const PaintedIcon(TrailArt.check, size: 21)
-                  : null,
-              onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+    final display = ListView(
+      primary: false,
+      padding: EdgeInsets.zero,
+      children: [
+        SwitchListTile(
+          activeTrackColor: ChapterTheme.of(context).ink,
+          activeThumbColor: ricePaper,
+          contentPadding: rowPadding,
+          title: Text(strings.showElementSymbols, style: controlType(18)),
+          value: settings.showElementSymbols,
+          onChanged: settings.onElementSymbolsChanged,
+        ),
+        const Divider(height: 1, color: rule),
+        Padding(
+          padding: const EdgeInsets.fromLTRB(10, 9, 10, 5),
+          child: Text(strings.language, style: headingType(20)),
+        ),
+        Padding(
+          padding: rowPadding,
+          child: Material(
+            color: Colors.transparent,
+            clipBehavior: Clip.antiAlias,
+            shape: RoundedRectangleBorder(
+              side: BorderSide(color: ChapterTheme.of(context).accent),
+              borderRadius: BorderRadius.circular(9),
             ),
-        ],
-      ),
+            child: Column(
+              children: [
+                for (final entry in languageNames.entries) ...[
+                  if (entry.key != languageNames.keys.first)
+                    const Divider(height: 1, color: rule),
+                  ListTile(
+                    minTileHeight: 48,
+                    contentPadding: rowPadding,
+                    title: Text(
+                      entry.value,
+                      locale: Locale(entry.key),
+                      style: controlType(18),
+                    ),
+                    selected: entry.key == language,
+                    selectedColor: ChapterTheme.of(context).ink,
+                    selectedTileColor: ChapterTheme.of(context).mist,
+                    trailing: entry.key == language
+                        ? const PaintedIcon(TrailArt.check, size: 21)
+                        : null,
+                    onTap: () => Navigator.of(context).pop(Locale(entry.key)),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
+      ],
     );
     final sound = ValueListenableBuilder<AudioLevels>(
       valueListenable: audio,
       builder: (context, levels, _) => LayoutBuilder(
         builder: (context, constraints) {
-          final rowHeight = math.max(56.0, (constraints.maxHeight - 2) / 3);
+          final rowHeight = math.max(76.0, (constraints.maxHeight - 2) / 3);
           return ListView(
             primary: false,
             padding: rowPadding,
@@ -948,10 +946,9 @@ class _SettingsDialog extends StatelessWidget {
       child: PaperDialog(
         title: strings.settings,
         showDeck: true,
-        titleContent: SettingsHeading(strings.settings),
+        icon: TrailArt.settings,
         pinHeader: true,
         scrollContent: false,
-        bodyHeight: bodyHeight,
         headerExtra: DecoratedBox(
           decoration: BoxDecoration(
             color: ChapterTheme.of(context).mist,
@@ -979,7 +976,58 @@ class _SettingsDialog extends StatelessWidget {
             ),
           ),
         ),
-        content: TabBarView(children: [game, display, sound]),
+        content: _SettingsTabs([game, display, sound]),
+      ),
+    );
+  }
+}
+
+class _SettingsTabs extends StatefulWidget {
+  const _SettingsTabs(this.tabs);
+
+  final List<Widget> tabs;
+
+  @override
+  State<_SettingsTabs> createState() => _SettingsTabsState();
+}
+
+class _SettingsTabsState extends State<_SettingsTabs> {
+  final heights = [186.0, 240.0, 230.0];
+
+  @override
+  Widget build(BuildContext context) {
+    final animation = DefaultTabController.of(context).animation!;
+    return AnimatedBuilder(
+      animation: animation,
+      builder: (context, child) {
+        final index = animation.value;
+        final height = lerpDouble(
+          heights[index.floor()],
+          heights[index.ceil()],
+          index.remainder(1),
+        )!;
+        return SizedBox(height: height, child: child);
+      },
+      child: TabBarView(
+        children: [
+          for (final (index, tab) in widget.tabs.indexed)
+            NotificationListener<ScrollMetricsNotification>(
+              onNotification: (notification) {
+                final metrics = notification.metrics;
+                final height = metrics.extentTotal;
+                if (animation.value == index &&
+                    notification.depth == 0 &&
+                    metrics.axis == Axis.vertical &&
+                    height.isFinite &&
+                    metrics.maxScrollExtent > 0 &&
+                    (height - heights[index]).abs() > .1) {
+                  setState(() => heights[index] = height);
+                }
+                return false;
+              },
+              child: tab,
+            ),
+        ],
       ),
     );
   }

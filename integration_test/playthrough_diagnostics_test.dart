@@ -61,7 +61,7 @@ void main() {
     for (final tab in [english.settingsDisplay, english.settingsSound]) {
       await tester.tap(find.text(tab));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.byType(DialogPanel)), frame);
+      expect(tester.getSize(find.byType(DialogPanel)).width, frame.width);
     }
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();

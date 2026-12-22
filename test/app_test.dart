@@ -10,9 +10,11 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart'
     show
+        Divider,
         FilledButton,
         GlobalMaterialLocalizations,
         Icons,
+        ListTile,
         MaterialApp,
         MaterialLocalizations,
         Slider,
@@ -186,6 +188,13 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(count(), 10);
+      final rules = find.descendant(
+        of: find.byType(ResultStars),
+        matching: find.byType(Divider),
+      );
+      expect(rules, findsNWidgets(2));
+      expect(tester.getSize(rules.first).width, 54);
+      expect(tester.getSize(rules.last).width, 54);
       await show(true);
       expect(count(), 10);
     },
@@ -350,7 +359,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text(strings.aboutDescription), findsOneWidget);
       Finder heading(String text) => find.descendant(
-        of: find.byType(SettingsHeading).last,
+        of: find.byType(DialogHeading).last,
         matching: find.text(text),
       );
       expect(heading(strings.appTitle), findsOneWidget);
@@ -413,7 +422,15 @@ void main() {
       await tester.tap(find.byTooltip(english.settings));
       await tester.pumpAndSettle();
       expect(styleOf(english.settings).fontFamily, title.fontFamily);
+      expect(
+        find.descendant(
+          of: find.byType(DialogHeading),
+          matching: paintedIcon(TrailArt.settings),
+        ),
+        findsOneWidget,
+      );
       expect(styleOf(english.slowMode).fontFamily, control.fontFamily);
+      expect(find.text(english.slowModeDescription), findsOneWidget);
       await tester.tap(find.text(english.settingsDisplay));
       await tester.pumpAndSettle();
       expect(styleOf(english.language).fontFamily, title.fontFamily);
@@ -1384,7 +1401,7 @@ void main() {
     expect(target.width, closeTo(panel.width - 46, .01));
     final journeyPlaque = find.ancestor(
       of: journeyTitle,
-      matching: find.byType(StoryPlaque),
+      matching: find.byType(DialogHeading),
     );
     final journeyClose = tester.getRect(find.byType(DialogCloseButton));
     expect(tester.getTopLeft(journeyPlaque).dx, target.left);
@@ -1675,6 +1692,14 @@ void main() {
       await dragStroke(tester, trace, size: catalog.puzzles[1].size);
     }
     expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+    expect(
+      find.widgetWithText(DialogHeading, english.puzzleIndex(2)),
+      findsOneWidget,
+    );
+    final score = tester.getRect(find.byKey(const Key('result-score')));
+    final result = tester.getRect(find.byType(ResultStars));
+    expect(result.bottom - score.bottom, closeTo(6, .1));
+    expect(find.text(english.returnToPath).hitTestable(), findsOneWidget);
     expect(progressSaves, ['001']);
     expect(ratings.keys, ['002']);
     expect(helpSaves, isNotEmpty);
@@ -1854,6 +1879,14 @@ void main() {
     await tester.tap(find.text(english.settingsDisplay));
     await tester.pumpAndSettle();
     expect(find.text(english.language), findsOneWidget);
+    void selectedLanguage(String name) {
+      for (final label in ['English', 'Português', 'Español']) {
+        final tile = find.widgetWithText(ListTile, label);
+        expect(tester.widget<ListTile>(tile).selected, label == name);
+      }
+    }
+
+    selectedLanguage('English');
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();
     expect(find.text(portuguese.play), findsOneWidget);
@@ -1862,6 +1895,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(portuguese.settingsDisplay));
     await tester.pumpAndSettle();
+    selectedLanguage('Português');
     await tester.tap(find.text('Español'));
     await tester.pumpAndSettle();
     expect(find.text(spanish.play), findsOneWidget);
@@ -1875,57 +1909,63 @@ void main() {
     expect(find.text('Reiniciar'), findsNothing);
   });
 
-  testWidgets('Settings fits its controls and stays steady across tabs', (
-    tester,
-  ) async {
-    tester.view.physicalSize = const Size(390, 844);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.reset);
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        initialLanguage: 'en',
-        catalog: catalog,
-        artwork: artwork,
-      ),
-    );
-    await tester.tap(find.byTooltip(english.settings));
-    await tester.pumpAndSettle();
-    final frame = tester.getRect(find.byType(DialogPanel));
-    expect(find.byType(DialogDeck), findsOneWidget);
-    expect(frame.width, closeTo(390 * .78, .01));
-    final reset = tester.getRect(find.text(english.resetLevels));
-    expect(frame.bottom - reset.bottom, inInclusiveRange(20, 60));
-    for (final tab in [
-      english.settingsDisplay,
-      english.settingsSound,
-      english.settingsGame,
-    ]) {
-      await tester.tap(find.text(tab));
+  testWidgets(
+    'Settings keeps its width and adjusts its height to the active tab',
+    (tester) async {
+      tester.view.physicalSize = const Size(390, 844);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialLanguage: 'en',
+          catalog: catalog,
+          artwork: artwork,
+        ),
+      );
+      await tester.tap(find.byTooltip(english.settings));
       await tester.pumpAndSettle();
-      expect(tester.getRect(find.byType(DialogPanel)), frame);
-      if (tab == english.settingsSound) {
-        final body = tester.getRect(find.byType(TabBarView));
-        final music = tester.getRect(find.byType(Slider).first);
-        final effects = tester.getRect(find.byType(Slider).last);
-        final haptics = tester.getRect(
-          find.widgetWithText(SwitchListTile, english.haptics),
-        );
-        expect(music.height, greaterThanOrEqualTo(48));
-        expect(effects.height, music.height);
-        final musicCenter =
-            (tester.getTopLeft(find.text(english.musicVolume)).dy +
-                music.bottom) /
-            2;
-        final effectsCenter =
-            (tester.getTopLeft(find.text(english.effectsVolume)).dy +
-                effects.bottom) /
-            2;
-        expect(effectsCenter - musicCenter, closeTo(haptics.height + 1, 1));
-        expect(haptics.bottom, closeTo(body.bottom, 1));
+      final frame = tester.getRect(find.byType(DialogPanel));
+      expect(find.byType(DialogDeck), findsOneWidget);
+      expect(frame.width, closeTo(390 * .78, .01));
+      final reset = tester.getRect(find.text(english.resetLevels));
+      expect(frame.bottom - reset.bottom, inInclusiveRange(20, 60));
+      for (final tab in [
+        english.settingsDisplay,
+        english.settingsSound,
+        english.settingsGame,
+      ]) {
+        await tester.tap(find.text(tab));
+        await tester.pumpAndSettle();
+        final panel = tester.getRect(find.byType(DialogPanel));
+        expect(panel.width, frame.width);
+        if (tab == english.settingsDisplay) {
+          expect(panel.height, isNot(frame.height));
+        }
+        if (tab == english.settingsGame) expect(panel, frame);
+        if (tab == english.settingsSound) {
+          final body = tester.getRect(find.byType(TabBarView));
+          final music = tester.getRect(find.byType(Slider).first);
+          final effects = tester.getRect(find.byType(Slider).last);
+          final haptics = tester.getRect(
+            find.widgetWithText(SwitchListTile, english.haptics),
+          );
+          expect(music.height, greaterThanOrEqualTo(48));
+          expect(effects.height, music.height);
+          final musicCenter =
+              (tester.getTopLeft(find.text(english.musicVolume)).dy +
+                  music.bottom) /
+              2;
+          final effectsCenter =
+              (tester.getTopLeft(find.text(english.effectsVolume)).dy +
+                  effects.bottom) /
+              2;
+          expect(effectsCenter - musicCenter, closeTo(haptics.height + 1, 1));
+          expect(haptics.bottom, closeTo(body.bottom, 1));
+        }
       }
-    }
-    expect(find.text(english.resetLevels).hitTestable(), findsOneWidget);
-  });
+      expect(find.text(english.resetLevels).hitTestable(), findsOneWidget);
+    },
+  );
 
   testWidgets('resetting from a deal returns to Home', (tester) async {
     tester.view.physicalSize = const Size(390, 844);
@@ -2300,7 +2340,10 @@ void main() {
     expect(saved, isNull);
     await tester.tap(find.byTooltip(english.returnToPath));
     await tester.pumpAndSettle();
-    expect(find.text(english.leavePuzzleWarning), findsOneWidget);
+    expect(
+      find.widgetWithText(StoryReadout, english.leavePuzzleWarning),
+      findsOneWidget,
+    );
     expect(paintedIcon(TrailArt.life), findsNWidgets(5));
     final keepPlaying = find.widgetWithText(DialogAction, english.keepPlaying);
     final leave = find.widgetWithText(DialogAction, english.returnToPath);
@@ -2351,6 +2394,10 @@ void main() {
 
     for (var remaining = 2; remaining >= 0; remaining--) {
       await dragStroke(tester, 'A2 B2', size: quickCatalog.puzzles.single.size);
+      expect(
+        find.widgetWithText(DialogHeading, english.puzzleIndex(1)),
+        findsOneWidget,
+      );
       expect(paintedIcon(TrailArt.spentLife), findsNWidgets(5 - remaining));
       expect(
         find.text(english.retry),
@@ -2442,6 +2489,15 @@ void main() {
       find.descendant(of: dialog, matching: paintedIcon(TrailArt.spentLife)),
       findsNWidgets(3),
     );
+    final timer = find.descendant(
+      of: dialog,
+      matching: find.text(english.refillsIn('00:01')),
+    );
+    expect(timer.hitTestable(), findsOneWidget);
+    expect(
+      tester.getBottomLeft(timer).dy,
+      lessThan(tester.getTopLeft(find.text(english.livesExplanation)).dy),
+    );
     now = now.add(const Duration(seconds: 1));
     await tester.pump(const Duration(seconds: 1));
     expect(
@@ -2452,7 +2508,10 @@ void main() {
       findsOneWidget,
     );
     expect(
-      find.descendant(of: dialog, matching: paintedIcon(TrailArt.life)),
+      find.descendant(
+        of: find.descendant(of: dialog, matching: find.byType(LifeStatus)),
+        matching: paintedIcon(TrailArt.life),
+      ),
       findsNWidgets(3),
     );
     await tester.tap(
@@ -2478,6 +2537,7 @@ void main() {
       matching: find.byType(Text),
     );
     expect(tester.widgetList<Text>(resultText).map((text) => text.data), [
+      english.puzzleIndex(1),
       english.lamplighterTitle,
       '1,250',
       english.foolChapter.toUpperCase(),
@@ -2494,7 +2554,10 @@ void main() {
     expect(paintedIcon(TrailArt.life), findsNWidgets(5));
     await tester.tap(find.bySemanticsLabel(english.livesRemaining(5, 5)));
     await tester.pumpAndSettle();
-    expect(find.text(english.livesExplanation), findsOneWidget);
+    expect(
+      find.widgetWithText(StoryReadout, english.livesExplanation),
+      findsOneWidget,
+    );
   });
 
   testWidgets('migrates existing balances without restarting the new timers', (

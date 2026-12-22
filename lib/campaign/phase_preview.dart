@@ -52,33 +52,7 @@ class PhasePreview extends StatelessWidget {
         title: words.title,
         backdrop: DialogDeck(chapter),
         pinHeader: true,
-        titleContent: Row(
-          key: const Key('phase-heading'),
-          spacing: 6,
-          children: [
-            StagePin(
-              number: strings.puzzleIndex(phaseNumber),
-              label: strings.puzzleNumber(phaseNumber),
-              diameter: 42,
-              current: true,
-            ),
-            Expanded(
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  words.title,
-                  maxLines: 1,
-                  softWrap: false,
-                  style: headingType(30, color: chapter.ink).copyWith(
-                    shadows: [
-                      Shadow(color: chapter.tint, offset: const Offset(0, 1.5)),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ],
-        ),
+        level: phaseNumber,
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,

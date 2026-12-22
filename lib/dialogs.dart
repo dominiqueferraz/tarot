@@ -123,29 +123,60 @@ class DialogDeck extends StatelessWidget {
   }
 }
 
-class SettingsHeading extends StatelessWidget {
-  const SettingsHeading(this.title, {this.subtitle, super.key});
+class DialogHeading extends StatelessWidget {
+  const DialogHeading({
+    required this.title,
+    required this.leading,
+    this.subtitle,
+    super.key,
+  });
 
   final String title;
+  final Widget leading;
   final String? subtitle;
 
   @override
-  Widget build(BuildContext context) => Padding(
-    padding: const EdgeInsetsDirectional.only(start: 8),
-    child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          title,
-          style: headingType(29, color: ChapterTheme.of(context).ink),
-          maxLines: 2,
-          overflow: TextOverflow.ellipsis,
-        ),
-        if (subtitle case final text?)
-          Text(text, style: labelType.copyWith(color: mutedInk)),
-      ],
-    ),
-  );
+  Widget build(BuildContext context) {
+    final chapter = ChapterTheme.of(context);
+    return Semantics(
+      header: true,
+      child: Row(
+        spacing: 6,
+        children: [
+          leading,
+          Expanded(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    title,
+                    maxLines: 1,
+                    softWrap: false,
+                    style: headingType(30, color: chapter.ink).copyWith(
+                      shadows: [
+                        Shadow(
+                          color: chapter.tint,
+                          offset: const Offset(0, 1.5),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                if (subtitle case final text?)
+                  Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: labelType.copyWith(color: mutedInk),
+                  ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 class PaperDialog extends StatelessWidget {
@@ -153,11 +184,11 @@ class PaperDialog extends StatelessWidget {
     required this.title,
     required this.content,
     this.actions = const [],
-    this.titleContent,
+    this.subtitle,
     this.backdrop,
     this.showDeck = false,
-    this.titleLeading,
-    this.singleLineTitle = false,
+    this.level,
+    this.icon,
     this.headerExtra,
     this.showCloseButton = true,
     this.closeEnabled = true,
@@ -166,15 +197,16 @@ class PaperDialog extends StatelessWidget {
     this.bodyHeight,
     this.maxWidth,
     super.key,
-  }) : assert(!showDeck || backdrop == null),
+  }) : assert((icon == null) != (level == null)),
+       assert(!showDeck || backdrop == null),
        assert(scrollContent || pinHeader);
 
   final String title;
-  final Widget? titleContent;
+  final String? subtitle;
   final DialogDeck? backdrop;
   final bool showDeck;
-  final Widget? titleLeading;
-  final bool singleLineTitle;
+  final int? level;
+  final TrailArt? icon;
   final Widget? headerExtra;
   final bool showCloseButton;
   final bool closeEnabled;
@@ -194,19 +226,30 @@ class PaperDialog extends StatelessWidget {
         ? math.min(this.maxWidth ?? 400.0, math.max(280.0, size.width * .78))
         : this.maxWidth ?? 358.0;
     final compact = maxWidth < 280;
-    final plaque = titleContent == null
-        ? StoryPlaque(
-            title: title,
-            titleSize: compact ? 20 : 29,
-            borderColor: chapter.accent,
-            titleColor: chapter.ink,
-            leading: titleLeading,
-            singleLine: singleLineTitle,
-            horizontalPadding: compact || titleLeading != null ? 8 : 15,
-            topPadding: compact ? 9 : 13,
-            bottomPadding: compact ? 7 : 10,
-          )
-        : Semantics(header: true, child: titleContent);
+    final strings = AppLocalizations.of(context)!;
+    const diameter = 42.0;
+    final badge = level;
+    final plaque = DialogHeading(
+      key: badge == null ? null : const Key('phase-heading'),
+      title: title,
+      subtitle: subtitle,
+      leading: badge != null
+          ? StagePin(
+              number: strings.puzzleIndex(badge),
+              label: strings.puzzleNumber(badge),
+              diameter: diameter,
+              current: true,
+            )
+          : SizedBox(
+              width: diameter * CampaignStyle.medallionAspectRatio,
+              height: diameter,
+              child: ChapterMedallion(
+                chapter: chapter,
+                current: false,
+                child: Center(child: PaintedIcon(icon!, size: 25)),
+              ),
+            ),
+    );
     final heading = Row(
       spacing: compact ? 0 : 6,
       children: [
@@ -261,27 +304,6 @@ class PaperDialog extends StatelessWidget {
                 panel,
               ],
             ),
-    );
-  }
-}
-
-class DialogNote extends StatelessWidget {
-  const DialogNote({required this.icon, required this.text, super.key});
-
-  final Widget icon;
-  final String text;
-
-  @override
-  Widget build(BuildContext context) {
-    return StoryReadout(
-      padding: const EdgeInsets.all(9),
-      child: Row(
-        spacing: 9,
-        children: [
-          StoryEmblem(diameter: 32, child: ExcludeSemantics(child: icon)),
-          Expanded(child: Text(text)),
-        ],
-      ),
     );
   }
 }

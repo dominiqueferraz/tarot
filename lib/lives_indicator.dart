@@ -17,15 +17,11 @@ class LivesIndicator extends StatelessWidget {
     showDialog<void>(
       context: context,
       builder: (context) => PaperDialog(
+        icon: TrailArt.life,
         title: strings.lives,
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          spacing: 8,
-          children: [
-            LifeStatus(lives: lives, inDialog: true),
-            Text(strings.livesExplanation),
-          ],
+        content: LifeDialogContent(
+          lives: lives,
+          message: strings.livesExplanation,
         ),
       ),
     );
@@ -55,6 +51,28 @@ class LivesIndicator extends StatelessWidget {
           : FittedBox(fit: BoxFit.scaleDown, child: status),
     );
   }
+}
+
+class LifeDialogContent extends StatelessWidget {
+  const LifeDialogContent({
+    required this.lives,
+    required this.message,
+    super.key,
+  });
+
+  final LifePool lives;
+  final String message;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    spacing: 8,
+    children: [
+      LifeStatus(lives: lives, inDialog: true),
+      StoryReadout(padding: const EdgeInsets.all(12), child: Text(message)),
+    ],
+  );
 }
 
 class LifeStatus extends StatelessWidget {

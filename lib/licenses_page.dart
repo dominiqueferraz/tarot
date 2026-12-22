@@ -165,7 +165,8 @@ class _LicenseFrame extends StatelessWidget {
   Widget build(BuildContext context) => PaperDialog(
     title: title,
     showDeck: true,
-    titleContent: SettingsHeading(title, subtitle: subtitle),
+    icon: TrailArt.helpIndex,
+    subtitle: subtitle,
     pinHeader: true,
     scrollContent: false,
     bodyHeight: 400,
