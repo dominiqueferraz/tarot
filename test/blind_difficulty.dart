@@ -19,6 +19,7 @@ Future<void> main(List<String> args) async {
   final [first, second] = reports.cohorts;
   final puzzles = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
+    companions: includeCompanions,
   ).puzzles;
   final misses = <String>[];
   stdout.writeln(
@@ -60,7 +61,10 @@ Future<void> main(List<String> args) async {
         else
           (sample.turns[last ~/ 2] + sample.turns[(last + 1) ~/ 2]) / 2,
         sample.threeStars,
-        goals.map((e) => '${e.key.name}=${e.value}').join(' '),
+        [
+          if (sample.away > 0) 'animal=${sample.away}',
+          ...goals.map((e) => '${e.key.name}=${e.value}'),
+        ].join(' '),
       ].join(','),
     );
   }

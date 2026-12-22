@@ -71,6 +71,35 @@ class _Sound {
     });
   }
 
+  void voice(
+    double at,
+    double length,
+    double start,
+    double crest,
+    double end, {
+    double buzz = .3,
+    double flutter = 0,
+    double tremolo = 0,
+  }) {
+    var phase = 0.0;
+    add(at, length, (t, u) {
+      final pitch =
+          start +
+          (end - start) * u +
+          (crest - (start + end) / 2) * 4 * u * (1 - u);
+      final wobble = sin(2 * pi * flutter * t);
+      phase += 2 * pi * pitch * (1 + .035 * wobble) / _rate;
+      final envelope = min(1.0, u * 10) * min(1.0, (1 - u) * 4);
+      return envelope *
+          (1 + tremolo * wobble) *
+          (sin(phase) +
+              buzz *
+                  (sin(2 * phase) +
+                      .65 * sin(3 * phase) +
+                      .4 * sin(5 * phase)));
+    });
+  }
+
   void brush(
     double at,
     double length,
@@ -344,6 +373,45 @@ class _Sound {
       case BoardSound.diamondClose:
         bell(0, d * 3, .127, partial: 2.36);
         bell(.032, d * 4, .123, level: .62, partial: 2.36);
+      case BoardSound.pawStep:
+        brush(0, .052, 460, 3600, .84);
+        tone(.012, 340, .078, .7, end: 145);
+        brush(.025, .052, 180, 1220, 1);
+      case BoardSound.hoofStep:
+        tone(0, 620, .064, .86, end: 365);
+        tone(.018, 355, .09, .93, end: 215);
+        brush(0, .05, 760, 4750, .85);
+      case BoardSound.heavyStep:
+        brush(0, .132, 110, 940, 1.3);
+        tone(.009, 178, .155, 1, end: 78, decay: 4);
+        tone(.018, 288, .112, .42, end: 150);
+      case BoardSound.wingBeat:
+        brush(0, .146, 120, 1650, 1, crest: .44);
+        brush(.062, .105, 620, 3100, .28);
+      case BoardSound.slither:
+        brush(0, .15, 1650, 5500, .72, crest: .42);
+        brush(.06, .118, 710, 3100, .65, crest: .54);
+      case BoardSound.puppyBark:
+        brush(0, .15, 410, 3200, 1.2);
+        voice(.014, .144, 550, 810, 335, buzz: .74, flutter: 29, tremolo: .14);
+      case BoardSound.kittenMeow:
+        voice(0, .345, 495, 794, 388, buzz: .46, flutter: 6);
+        brush(.22, .14, 350, 2300, .32);
+      case BoardSound.owlHoot:
+        voice(0, .105, 610, 695, 645, buzz: .07);
+        voice(.153, .264, 576, 552, 460, buzz: .09);
+        brush(.13, .31, 260, 1400, .48);
+      case BoardSound.eagleCall:
+        voice(0, .205, 1260, 1930, 900, buzz: .11, flutter: 18);
+        voice(.22, .095, 1630, 1570, 1070, buzz: .08);
+      case BoardSound.ramBleat:
+        voice(0, .335, 305, 378, 264, buzz: 1, flutter: 15, tremolo: .37);
+      case BoardSound.elephantTrumpet:
+        brush(0, .29, 340, 2750, .96);
+        voice(.018, .37, 284, 635, 510, buzz: 1.2, flutter: 23, tremolo: .1);
+      case BoardSound.serpentHiss:
+        brush(0, .24, 2600, 8500, .91, crest: .42);
+        brush(.122, .232, 2200, 6450, .76, crest: .37);
       case BoardSound.clear:
         pluck(0, d, .29, .9);
         pluck(.11, d * 1.5, .29, .7);

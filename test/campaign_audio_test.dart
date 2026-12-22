@@ -81,6 +81,38 @@ void main() {
     expect(campaignCue(names.length + 1), isNull);
   });
 
+  test('gaits follow both play speeds and each animal calls once at home', () {
+    final calls = <BoardSound>{};
+    for (final animal in Companion.values) {
+      for (final stepMs in [170, 340]) {
+        final cues = CompanionSounds(animal, 6);
+        final notes = [
+          for (var ms = 0; ms < stepMs * 6 + 500; ms += 16)
+            ?cues.advance(ms / (stepMs * 6), arriving: true),
+        ];
+        expect(
+          notes.where((n) => n.layer == SoundLayer.gait),
+          hasLength(animal == Companion.eaglet ? 3 : 6),
+        );
+        final call = notes.singleWhere((n) => n.layer == SoundLayer.animalCall);
+        expect(call, notes.last);
+        calls.add(call.sound);
+      }
+      final wandering = CompanionSounds(animal, 4);
+      expect(wandering.advance(0, arriving: false), isNull);
+      expect(wandering.advance(.8, arriving: false)!.layer, SoundLayer.gait);
+      expect(wandering.advance(.8, arriving: false), isNull);
+      expect(wandering.advance(1, arriving: false), isNull);
+      final skipped = CompanionSounds(animal, 4);
+      expect(
+        skipped.advance(1.2, arriving: true)!.layer,
+        SoundLayer.animalCall,
+      );
+      expect(skipped.advance(1.3, arriving: true), isNull);
+    }
+    expect(calls, hasLength(Companion.values.length));
+  });
+
   test('generated sounds have clean ends and leave room for the music', () {
     final waves = synthesizeEffects();
     expect(waves.keys, unorderedEquals(BoardSound.values.skip(1)));
@@ -217,6 +249,11 @@ void main() {
     expect(hit.first.detail?.sound, BoardSound.stone);
     heard.add(hit.first.detail!.sound);
     expect(moves, containsAll(ElementMove.values));
+    for (final animal in Companion.values) {
+      final cues = CompanionSounds(animal, 2);
+      heard.add(cues.advance(.45, arriving: true)!.sound);
+      heard.add(cues.advance(1, arriving: true)!.sound);
+    }
     expect(BoardSound.values.toSet().difference(heard), {
       BoardSound.clear,
       BoardSound.fail,

@@ -8,6 +8,8 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
+**Eaglet · [debug trial](README.md#companion-playtests).** 077 (11 / 16 / 11 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 089 (12 / 18 / 18 moves) — Link the Salt and Sulfur from C5 before approaching H7.
+
 ## Authored playtest deals
 
 Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur, Copper, ordinary blanks and unlocked numbered cards outside the goals. The added metal lets a player recover a missed Copper harvest. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)

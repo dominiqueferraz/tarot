@@ -89,7 +89,9 @@ enum SoundLayer {
   lead(2, 1, 100),
   detail(1, .30, 135),
   motion(1, .16, 175),
-  closure(2, .55, 85);
+  closure(2, .55, 85),
+  gait(2, .24, 95),
+  animalCall(1, .82, 120);
 
   const SoundLayer(this.limit, this.gain, this.spacing);
   final int limit, spacing;
@@ -152,7 +154,19 @@ enum BoardSound {
   squareClose('square-close'),
   silver('silver'),
   attraction('attraction'),
-  diamondClose('diamond-close');
+  diamondClose('diamond-close'),
+  pawStep('paw-step'),
+  hoofStep('hoof-step'),
+  heavyStep('heavy-step'),
+  wingBeat('wing-beat'),
+  slither('slither'),
+  puppyBark('puppy-bark'),
+  kittenMeow('kitten-meow'),
+  owlHoot('owl-hoot'),
+  eagleCall('eagle-call'),
+  ramBleat('ram-bleat'),
+  elephantTrumpet('elephant-trumpet'),
+  serpentHiss('serpent-hiss');
 
   const BoardSound(this.asset);
   final String asset;

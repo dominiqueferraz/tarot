@@ -2,6 +2,29 @@
 
 Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
+## Companion playtests
+
+The [debug schedule](../campaign.md#companion-trial) uses the regular boards with optional companion settings in the element catalog. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 14 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. The release campaign measurements below use ordinary deals.
+
+Run `dart -DTAROT_CALIBRATE_COMPANIONS=true test/blind_difficulty.dart --check` to measure the trial. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 14 animal levels met their bands. The only other result outside its band in the trial was 088 at 154/512 (30.08%, upper bound 30%). Neither group confirmed a miss. The regular campaign measured 153/512 on 088. These simulations do not measure human success rates.
+
+| Deal | First wins | Holdout wins | Clear rate |
+|---|---:|---:|---:|
+| 003 | 254 | 254 | 99.22% |
+| 017 | 213 | 211 | 82.81% |
+| 026 | 198 | 210 | 79.69% |
+| 040 | 197 | 196 | 76.76% |
+| 052 | 215 | 210 | 83.01% |
+| 064 | 200 | 197 | 77.54% |
+| 077 | 222 | 210 | 84.38% |
+| 089 | 217 | 213 | 83.98% |
+| 103 | 208 | 214 | 82.42% |
+| 113 | 203 | 209 | 80.47% |
+| 122 | 202 | 204 | 79.30% |
+| 134 | 196 | 209 | 79.10% |
+| 142 | 201 | 189 | 76.17% |
+| 155 | 203 | 216 | 81.84% |
+
 ## Where things live
 
 | Information | Home |

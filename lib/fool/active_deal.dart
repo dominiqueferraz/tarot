@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../diagnostics/playthrough_log.dart';
 import 'arcana_reserve.dart';
 import 'campaign_pace.dart';
+import 'campaign_progress.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
@@ -39,6 +40,10 @@ class ActiveDeal {
          board,
          pace: pace,
          legacyRefills: _boardVersion == 1,
+         persistentHome: _boardVersion >= 15,
+         legacyKennel:
+             board.elements.hasCompanion &&
+             (_boardVersion == 11 || _boardVersion == 12),
          legacyMercury: _boardVersion < 13,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
@@ -56,7 +61,7 @@ class ActiveDeal {
     final seed = random == null
         ? null
         : puzzle.elements.chooseRefillSeed(random);
-    _boardVersion = _currentBoardVersion;
+    _boardVersion = puzzle.elements.hasCompanion ? 18 : _currentBoardVersion;
     _legacyPowerMoves = 0;
     elements = ElementDeal(
       puzzle,
@@ -155,6 +160,8 @@ class ActiveDeal {
           goal.name: deal.progress[goal] ?? 0,
       },
       'board': [for (final tile in deal.board) tile.name],
+      if (deal.animalCell case final cell?)
+        deal.animal!.name: deal.size.cellLabel(cell),
       'arrivals': deal.arrivals,
       'walls': {
         for (var cell = 0; cell < deal.board.length; cell++)
@@ -195,6 +202,8 @@ class ActiveDeal {
     PuzzleCatalog catalog,
     int unlocked,
     Future<void> Function(String?)? save, {
+    Map<String, int> savedStars = const {},
+    bool allowLockedLevels = false,
     Random? refillRandom,
     CampaignPace? history,
   }) {
@@ -361,7 +370,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= _currentBoardVersion &&
+                version <= 18 &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -372,26 +381,75 @@ class ActiveDeal {
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
-      if (phase < 0 || phase > unlocked) return null;
+      final progress = CampaignProgress(catalog, unlocked, savedStars);
+      if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
+        return null;
+      }
       final puzzle = catalog.puzzles[phase];
-      final active = ActiveDeal._restore(
-        puzzle,
-        save,
-        version,
-        catalog.savedDealPuzzle(puzzle, version),
-        refillRandom,
-        history: phase == unlocked ? history : null,
-        pace: pace,
-        refillSeed: refillSeed,
-        legacyPowerMoves: legacyMoves,
-        legacyShapeMoves: shapeMoves,
-        legacySaltMoves: saltMoves,
-        legacySquareMoves: squareMoves,
-        legacySparkMoves: sparkMoves,
-      );
-      for (final action in actions) {
-        if (!active._replay(action)) return null;
-        active._actions.add(action);
+      if (version > _currentBoardVersion && !puzzle.elements.hasCompanion) {
+        return null;
+      }
+      if (version == 16 && id != '003') return null;
+      ActiveDeal? replay(PuzzleDefinition board) {
+        final active = ActiveDeal._restore(
+          puzzle,
+          save,
+          version,
+          board,
+          refillRandom,
+          history: progress.cleared(phase) ? null : history,
+          pace: pace,
+          refillSeed: refillSeed,
+          legacyPowerMoves: legacyMoves,
+          legacyShapeMoves: shapeMoves,
+          legacySaltMoves: saltMoves,
+          legacySquareMoves: squareMoves,
+          legacySparkMoves: sparkMoves,
+        );
+        for (final action in actions) {
+          final copy = switch (action) {
+            [List cells, bool link, bool rank] => [
+              [...cells],
+              link,
+              rank,
+            ],
+            _ => action,
+          };
+          if (!active._replay(copy)) return null;
+          active._actions.add(copy);
+        }
+        return active;
+      }
+
+      final original = catalog.savedDealPuzzle(puzzle, version);
+      final trial = catalog.savedDealPuzzle(puzzle, 17);
+      final sharedVersion =
+          version >= 11 &&
+          version <= 15 &&
+          id == '003' &&
+          puzzle.elements.hasCompanion;
+      final active = !sharedVersion
+          ? replay(version == 16 ? trial : original)
+          : version >= 14
+          ? replay(original) ?? replay(trial)
+          : replay(trial) ?? replay(original);
+      if (active == null) return null;
+      final oldTrial = sharedVersion && active.elements.level.hasCompanion;
+      if (active.elements.level.hasCompanion &&
+          (version == 15 || version == 16) &&
+          active.elements.beforeEscapeThreshold) {
+        active._boardVersion = 17;
+      }
+      if (oldTrial && version == 13) active._boardVersion = 14;
+      if (oldTrial && (version == 11 || version == 12)) {
+        final deal = active.elements;
+        if (!deal.companionHome) {
+          deal.releaseLegacyKennel();
+          active._boardVersion = 14;
+        } else {
+          active._boardVersion = 12;
+          if (deal.releaseLegacyKennel()) active._actions.add(['refillKennel']);
+        }
       }
       active._resumeId = resumeId;
       return active;
@@ -407,6 +465,11 @@ class ActiveDeal {
 
   bool _replay(Object? action) {
     final deal = elements;
+    if (action case ['refillKennel']) {
+      return _boardVersion == 12 &&
+          deal.companionHome &&
+          deal.releaseLegacyKennel();
+    }
     if (action case [String name, int cell]) {
       if (!deal.canPlaceArcana(cell)) return false;
       final card = ArcanaReserve.cards.where((c) => c.name == name).firstOrNull;
@@ -421,7 +484,19 @@ class ActiveDeal {
         return false;
       }
       final path = cells.cast<int>();
-      return !link && !rank && deal.play(path) && !deal.finished;
+      if (deal.animalCell case final dog?
+          when _boardVersion < 14 && path.first != dog) {
+        if (deal.leadsCompanion(deal.inspect([dog, ...path]))) {
+          path.insert(0, dog);
+        }
+      }
+      if (_boardVersion == 11 && deal.canReachHome(deal.inspect(path))) {
+        path.add(deal.level.homeCell!);
+      }
+      return !link &&
+          !rank &&
+          deal.play(path, landingVersion: _boardVersion) &&
+          !deal.finished;
     }
     return false;
   }

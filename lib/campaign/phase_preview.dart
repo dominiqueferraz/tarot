@@ -88,7 +88,9 @@ class PhasePreview extends StatelessWidget {
               alignment: Alignment.bottomCenter,
               children: [
                 Padding(
-                  padding: EdgeInsets.only(bottom: bestStars == null ? 0 : 21),
+                  padding: EdgeInsets.only(
+                    bottom: bestStars == null ? 0 : CampaignStars.height / 2,
+                  ),
                   child: AspectRatio(
                     key: const Key('phase-illustration'),
                     aspectRatio: ChapterPainting.aspectRatio,

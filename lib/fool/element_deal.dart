@@ -62,6 +62,7 @@ class ElementStroke {
     this.sparkLines = const [],
     this.sparkHits = const {},
     this.stoneDamage = 1,
+    this.charge,
     this._tail,
   });
   final _CascadeTail? _tail;
@@ -70,6 +71,7 @@ class ElementStroke {
   final List<List<int>> sparkLines;
   final Map<int, int> sparkHits;
   final int stoneDamage;
+  final int? charge;
   int get attractionHeart => resolutions.first.origin!;
   int get attractedCard =>
       path.first == attractionHeart ? path.last : path.first;
@@ -77,7 +79,7 @@ class ElementStroke {
   bool get isShape =>
       kind == ElementMove.rectangle || kind == ElementMove.diamond;
   bool get hasAreaEffect => kind == ElementMove.trace
-      ? cells.length > path.length
+      ? charge != null || cascades || cells.length > path.length
       : kind != ElementMove.make;
   Set<int> get firstImpact => resolutions.isEmpty ? cells : waveImpact(0);
 
@@ -105,6 +107,7 @@ class ElementStroke {
 }
 
 class ElementOutline {
+  bool onEdge(int cell) => area.contains(cell) && !inside.contains(cell);
   ElementOutline(this.path, this.area, this.inside, this.diamond, this._size);
   final List<int> path;
   final Set<int> area, inside;
@@ -144,6 +147,8 @@ class ElementDeal {
     int? refillBudget,
     this.pace = RefillPace.standard,
     this.legacyRefills = false,
+    this._legacyKennel = false,
+    this.persistentHome = true,
     this.legacyPowerMoves = 0,
     this.legacyShapeMoves = 0,
     this.legacySaltMoves = 0,
@@ -159,7 +164,11 @@ class ElementDeal {
        _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
            (puzzle.elements.guide.isEmpty ? refillSeed : null) ??
-           puzzle.elements.seed;
+           puzzle.elements.seed {
+    if (animalCell case final dog?) {
+      board[dog] = board[level.homeCell!] = ElementTile.water;
+    }
+  }
 
   final PuzzleDefinition puzzle;
   final RefillPace pace;
@@ -237,7 +246,282 @@ class ElementDeal {
 
   BoardSize get size => level.size;
   int get remaining => puzzle.limit - moves;
+  late int? animalCell = level.start;
+  late int? _home = level.homeCell;
+  bool partnerMoved = false;
+  List<int>? wander;
+  Companion? get animal => level.companion;
+  bool isAnimal(int cell) =>
+      animalCell != null &&
+      (cell == animalCell || animal == Companion.serpents && cell == homeCell);
+  int? destination(int? start) =>
+      start != null && start == homeCell && isAnimal(start)
+      ? animalCell
+      : homeCell;
+  bool isFlight(int cell) =>
+      animal == Companion.owlet &&
+      (puzzle.masked.contains(cell) ||
+          board[cell] == ElementTile.stone ||
+          board[cell].isIron);
+
+  int distance(int a, int b) =>
+      (size.columnOf(a) - size.columnOf(b)).abs() +
+      (size.rowOf(a) - size.rowOf(b)).abs();
+
+  bool get companionHome => level.hasCompanion && animalCell == null;
+  bool _legacyKennel;
+  final bool persistentHome;
+  ElementTile? escapeTile;
+  int? get homeCell =>
+      persistentHome || _legacyKennel || animalCell != null ? _home : null;
+
+  bool get beforeEscapeThreshold =>
+      _remainingGoals > level.goals.values.reduce((a, b) => a + b) ~/ 2;
+
+  bool _directReturn(int landing) {
+    for (final first in size.neighbours(landing)) {
+      final suit = board[first];
+      if (!suit.pip) continue;
+      final visited = {landing, first};
+      final queue = [first];
+      for (var i = 0; i < queue.length; i++) {
+        for (final next in size.neighbours(queue[i])) {
+          if (next == homeCell && i > 0) return true;
+          if ((board[next] == suit || board[next] == ElementTile.wild) &&
+              visited.add(next)) {
+            queue.add(next);
+          }
+        }
+      }
+    }
+    return false;
+  }
+
+  void _escapePuppy(int version) {
+    if (version < 17) {
+      _replayEscape(version);
+      return;
+    }
+    final home = homeCell!;
+    final routes = <int, List<int>>{
+      home: [home],
+    };
+    final queue = [home];
+    for (var i = 0; i < queue.length; i++) {
+      final route = routes[queue[i]]!;
+      if (route.length > 6) continue;
+      for (final cell in size.neighbours(queue[i])) {
+        if (puzzle.masked.contains(cell) || routes.containsKey(cell)) continue;
+        routes[cell] = [...route, cell];
+        queue.add(cell);
+      }
+    }
+    var best = -1;
+    int? landing;
+    for (final trace in options(traceDepth: 2, includeShapes: false)) {
+      if (trace.kind != ElementMove.trace || !board[trace.path.first].pip) {
+        continue;
+      }
+      for (final cell in size.neighbours(trace.path.first)) {
+        final steps = distance(cell, home);
+        if (!routes.containsKey(cell) ||
+            steps < 4 ||
+            !board[cell].pip ||
+            trace.path.contains(cell) ||
+            distance(trace.path.last, home) >= steps ||
+            _directReturn(cell)) {
+          continue;
+        }
+        final score = (board[cell] == ElementTile.cup ? 0 : 4) + steps;
+        if (score > best) {
+          best = score;
+          landing = cell;
+        }
+      }
+    }
+    if (landing == null) return;
+    wander = routes[landing];
+    escapeTile = board[landing];
+    animalCell = landing;
+    board[landing] = ElementTile.water;
+    fallRows.remove(landing);
+  }
+
+  void _followCard(int target) {
+    final from = animalCell!;
+    for (final cell in size.neighbours(from)) {
+      if (!board[cell].pip ||
+          rooted.contains(cell) ||
+          distance(cell, target) >= distance(from, target)) {
+        continue;
+      }
+      board[from] = board[cell];
+      board[cell] = ElementTile.water;
+      animalCell = cell;
+      if (_escorts([cell], 2).any((move) => move.cells.length >= 2)) {
+        wander = [from, cell];
+        fallRows.remove(cell);
+        return;
+      }
+      animalCell = from;
+      board[cell] = board[from];
+      board[from] = ElementTile.water;
+    }
+  }
+
+  void _replayEscape(int version) {
+    final home = homeCell!;
+    int? landing;
+    var best = -1;
+    for (final trace in options(traceDepth: 2, includeShapes: false)) {
+      if (trace.kind != ElementMove.trace) continue;
+      final returnsHome = size.neighbours(home).contains(trace.path.last);
+      for (final cell in size.neighbours(trace.path.first)) {
+        if (trace.path.contains(cell) || !board[cell].pip) continue;
+        final distance =
+            (size.columnOf(home) - size.columnOf(cell)).abs() +
+            (size.rowOf(home) - size.rowOf(cell)).abs();
+        if (distance > 3 || (version == 16 && distance < 2)) continue;
+        final score =
+            (returnsHome ? 10 : 0) +
+            (board[cell] != ElementTile.cup ? 4 : 0) +
+            distance;
+        if (score > best) {
+          best = score;
+          landing = cell;
+        }
+      }
+    }
+    if (landing == null) return;
+    escapeTile = board[landing];
+    animalCell = landing;
+    board[landing] = ElementTile.water;
+    fallRows.remove(landing);
+  }
+
+  bool releaseLegacyKennel() {
+    if (!_legacyKennel) return false;
+    _legacyKennel = false;
+    if (!companionHome) return false;
+    _clearAndDrop(
+      ElementMove.trace,
+      const [],
+      const {},
+      expired: {level.homeCell!},
+      stoneDamage: 1,
+      traceForms: const {},
+    );
+    return true;
+  }
+
+  bool leadsCompanion(ElementStroke? stroke) =>
+      stroke != null && isAnimal(stroke.path.first);
+
+  bool canReachHome(ElementStroke? stroke) =>
+      leadsCompanion(stroke) &&
+      size
+          .neighbours(stroke!.path.last)
+          .contains(destination(stroke.path.first));
+
+  bool canEnterHome(List<int> path) =>
+      path.isNotEmpty &&
+      isAnimal(path.first) &&
+      size.neighbours(path.last).contains(destination(path.first)) &&
+      canExtendEscort([...path, destination(path.first)!]);
+
+  bool canExtendEscort(List<int> path) {
+    final home = destination(path.first);
+    final cards = <int>[];
+    var flown = false;
+    for (var i = 1; i < path.length; i++) {
+      final cell = path[i];
+      if (!size.neighbours(path[i - 1]).contains(cell) ||
+          path.indexOf(cell) != i) {
+        return false;
+      }
+      if (cell == home) {
+        return i == path.length - 1 && (i == 1 || cards.isNotEmpty);
+      }
+      if (isFlight(cell) && !flown) {
+        flown = true;
+        continue;
+      }
+      if (cards.isEmpty) {
+        if (!board[cell].pip &&
+            !(animal == Companion.eaglet && board[cell].traceableElement)) {
+          return false;
+        }
+      } else if (!_extends(cards, cell)) {
+        return false;
+      }
+      cards.add(cell);
+    }
+    return true;
+  }
+
+  ElementStroke? _escort(List<int> path) {
+    if (path.length < 2 || !canExtendEscort(path) || isFlight(path.last)) {
+      return null;
+    }
+    final home = destination(path.first);
+    final cards = path.skip(1).where((i) => i != home && !isFlight(i)).toList();
+    if (cards.isNotEmpty && board[cards.first].traceableElement) {
+      if (board[path.last].hits > 1) return null;
+      final result = _trace(cards);
+      return ElementStroke._(
+        result.kind,
+        path,
+        result.cells,
+        resolutions: result.resolutions,
+        burnouts: result.burnouts,
+        tail: result._tail,
+      );
+    }
+    final cells = cards.toSet();
+    if (animal == Companion.elephant) {
+      final numbers = {
+        for (final cell in size.neighbours(path.last))
+          if (board[cell].numbered) cell,
+      };
+      if (numbers.isNotEmpty) {
+        return _resolve(ElementMove.trace, path, cells, numbers);
+      }
+    }
+    if (animal == Companion.ram && path.last != home) {
+      final step = path[1] - path.first;
+      final wall = path.last + step;
+      if (path.indexed.every((p) => p.$2 == path.first + p.$1 * step) &&
+          size.neighbours(path.last).contains(wall) &&
+          (board[wall].isIron || board[wall] == ElementTile.stone)) {
+        return ElementStroke._(
+          ElementMove.trace,
+          path,
+          {...cells, wall},
+          stoneDamage: wallStrengthAt(wall),
+          charge: wall,
+        );
+      }
+    }
+    return ElementStroke._(ElementMove.trace, path, cells);
+  }
+
+  Iterable<ElementStroke> _escorts(List<int> path, int remaining) sync* {
+    final home = destination(path.first)!;
+    for (final cell in size.neighbours(path.last)) {
+      final next = [...path, cell];
+      if (!canExtendEscort(next)) continue;
+      if (cell == home) {
+        yield _escort(next)!;
+      } else if (remaining > 0 || isFlight(cell)) {
+        final action = _escort(next);
+        if (action != null) yield action;
+        yield* _escorts(next, remaining - (isFlight(cell) ? 0 : 1));
+      }
+    }
+  }
+
   bool get won =>
+      (!level.hasCompanion || companionHome) &&
       level.goals.entries.every((e) => (progress[e.key] ?? 0) >= e.value);
   bool get finished => won || remaining == 0;
   bool canPlaceArcana(int cell) =>
@@ -322,6 +606,8 @@ class ElementDeal {
   }
 
   bool _blocked(ElementOutline shape) =>
+      animalCell != null && shape.onEdge(animalCell!) ||
+      homeCell != null && shape.onEdge(homeCell!) ||
       _wallStrength.isNotEmpty &&
           _wallStrength.keys.any(
             (cell) => shape.area.contains(cell) && !shape.inside.contains(cell),
@@ -837,6 +1123,8 @@ class ElementDeal {
     if (path.isEmpty || path.any((i) => i < 0 || i >= board.length)) {
       return null;
     }
+    if (isAnimal(path.first)) return _escort(path);
+    if (path.last == homeCell) return null;
     final start = path.first, tile = board[start];
     if (path.length == 2 &&
         (tile == ElementTile.lovers && board[path.last].numbered ||
@@ -1330,6 +1618,7 @@ class ElementDeal {
         kind,
         path,
         clear,
+        escortEnd: isShape && isAnimal(path.first) ? path.last : null,
         absorbed: absorbed,
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
@@ -1365,6 +1654,7 @@ class ElementDeal {
   ElementDeal _previewDeal() => ElementDeal(
     puzzle,
     refillBudget: _refillBudget,
+    persistentHome: persistentHome,
     legacyPowerMoves: legacyPowerMoves,
     legacyShapeMoves: legacyShapeMoves,
     legacySaltMoves: legacySaltMoves,
@@ -1373,6 +1663,9 @@ class ElementDeal {
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
+    animalCell = other.animalCell;
+    _home = other._home;
+    partnerMoved = other.partnerMoved;
     board.setAll(0, other.board);
     rooted
       ..clear()
@@ -1449,6 +1742,12 @@ class ElementDeal {
       if (action != null) yield action;
       return;
     }
+    if (animalCell case final start?) {
+      yield* _escorts([start], traceDepth);
+      if (animal == Companion.serpents) {
+        yield* _escorts([homeCell!], traceDepth);
+      }
+    }
     if (includeShapes) {
       for (final shape in outlines) {
         if (_matching(shape)) yield _shape(shape, _shapePath(shape));
@@ -1489,7 +1788,8 @@ class ElementDeal {
       }
       if (!_extends(path, i) || path.contains(i)) continue;
       final next = [...path, i];
-      yield _trace(next);
+      final trace = _trace(next);
+      yield trace;
       yield* _traces(next, depth);
     }
   }
@@ -1728,7 +2028,11 @@ class ElementDeal {
     }
   }
 
-  bool play(List<int> path, {bool showSpread = false}) {
+  bool play(
+    List<int> path, {
+    bool showSpread = false,
+    int landingVersion = 17,
+  }) {
     if (finished) return false;
     final stroke = inspect(path);
     if (stroke == null || !followsLesson(stroke)) return false;
@@ -1740,6 +2044,13 @@ class ElementDeal {
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
+    final canEscape =
+        animal == Companion.puppy &&
+        companionHome &&
+        persistentHome &&
+        beforeEscapeThreshold;
+    escapeTile = null;
+    wander = null;
     _aged = showSpread ? <ElementTile>{} : null;
     final beforeSquare =
         freePlay &&
@@ -1751,7 +2062,11 @@ class ElementDeal {
     _score.record(
       enclosed: stroke.isShape ? DealScore.enclosedCells(size, stroke.path) : 0,
       traced: switch (stroke.kind) {
-        ElementMove.trace || ElementMove.spark => path.length,
+        ElementMove.trace || ElementMove.spark =>
+          path.length -
+              (isAnimal(path.first) ? 1 : 0) -
+              (path.last == destination(path.first) ? 1 : 0) -
+              (isAnimal(path.first) && path.any(isFlight) ? 1 : 0),
         ElementMove.make || ElementMove.crackFire => path.length - 1,
         _ => 0,
       },
@@ -1849,6 +2164,16 @@ class ElementDeal {
       );
       _waveTile = null;
       _mixedWave = false;
+    }
+    if (canEscape && !finished && remaining >= 6 && !beforeEscapeThreshold) {
+      _escapePuppy(landingVersion);
+    }
+    if (animal == Companion.kitten &&
+        animalCell != null &&
+        !finished &&
+        stroke.kind == ElementMove.make &&
+        formedAt != null) {
+      _followCard(formedAt!);
     }
     if (!finished && lesson == null && options(traceDepth: 2).isEmpty) {
       if (stroke.kind == ElementMove.renew) {
@@ -2264,11 +2589,16 @@ class ElementDeal {
       stroke.kind,
       path,
       clear,
+      escortEnd: tail == null && leadsCompanion(stroke) ? path.last : null,
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
       expired: level.archive ? const {} : _ageBeforeFall(survivors),
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
-      ironHits: tail == null ? _ironSparkHits(stroke.sparkHits) : const {},
+      ironHits: stroke.charge != null
+          ? {stroke.charge!: 2}
+          : tail == null
+          ? _ironSparkHits(stroke.sparkHits)
+          : const {},
       traceForms: traceForms,
     );
     final ages = {for (final i in survivors) ?destinations?[i]};
@@ -2388,6 +2718,7 @@ class ElementDeal {
     formedAt = destinations[formed];
     if (lastSpread == null) {
       for (final entry in destinations.entries) {
+        if (entry.value == animalCell || entry.value == homeCell) continue;
         fallRows[entry.value] =
             (fallRows[entry.value] ?? 0) + (priorFalls[entry.key] ?? 0);
       }
@@ -2410,6 +2741,7 @@ class ElementDeal {
     Set<int> clear, {
     required int stoneDamage,
     required Map<int, ElementTile> traceForms,
+    int? escortEnd,
     bool collect = true,
     bool refill = true,
     bool score = true,
@@ -2476,6 +2808,23 @@ class ElementDeal {
         transmute && !held.contains(path.first)) {
       holes.add(path.first);
     }
+    if (escortEnd != null) {
+      if (path.first == homeCell) {
+        partnerMoved = !partnerMoved;
+        _home = animalCell;
+        animalCell = path.first;
+      }
+      holes.add(animalCell!);
+      if (escortEnd == homeCell) {
+        if (!persistentHome && !_legacyKennel) holes.add(escortEnd);
+        animalCell = null;
+      } else {
+        animalCell = escortEnd;
+        board[escortEnd] = ElementTile.water;
+      }
+    }
+    if (animalCell case final dog?) held.add(dog);
+    if (homeCell case final home?) held.add(home);
     held.addAll(_wallStrength.keys);
     held.addAll(
       level.ironCells.where((i) => board[i].isIron && !holes.contains(i)),
@@ -2784,6 +3133,8 @@ class ElementDeal {
           .where(
             (j) =>
                 !puzzle.masked.contains(j) &&
+                j != animalCell &&
+                j != homeCell &&
                 board[j] != ElementTile.stone &&
                 !board[j].isIron &&
                 !rooted.contains(j) &&
@@ -2831,7 +3182,9 @@ class ElementDeal {
         counts[goal] = (tail.state.progress[goal] ?? 0) - (progress[goal] ?? 0);
       }
     }
-    final ironSparks = tail == null
+    final ironSparks = action.charge != null
+        ? {action.charge!: 2}
+        : tail == null
         ? _ironSparkHits(action.sparkHits)
         : const <int, int>{};
     for (final cell in action._finalClear) {

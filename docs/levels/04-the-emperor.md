@@ -4,6 +4,8 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
+**Ram · [debug trial](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5.
+
 ## Authored playtest deals
 
 Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Powder Barge and Counterweight House also ask for Copper. The opening locations and supply are fixed. Only 101 has compulsory strokes. The Emperor’s opening at 111 is an optional guide, and its first clear awards the trump. [Playable catalog](../../assets/puzzles/elements.json) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)

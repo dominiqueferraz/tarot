@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'arcana_reserve.dart';
+import 'campaign_progress.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
@@ -158,6 +159,8 @@ class HelpProgress {
   HelpProgress({
     required PuzzleCatalog catalog,
     required int clearedCount,
+    Map<String, int> savedStars = const {},
+    bool allowLockedLevels = false,
     List<String> saved = const [],
     this.save,
   }) : _revealed = {
@@ -166,18 +169,43 @@ class HelpProgress {
                (mechanic == HelpMechanic.elementPopess &&
                    saved.contains("elementPriestess")))
              mechanic,
-         for (final puzzle in catalog.puzzles.take(clearedCount))
-           ...HelpMechanic.completedElements(puzzle),
        } {
+    final progress = CampaignProgress(catalog, clearedCount, savedStars);
+    for (final puzzle in progress.completed) {
+      _revealed.addAll(HelpMechanic.completedElements(puzzle));
+    }
+    for (final puzzle in catalog.puzzles) {
+      if (puzzle.elements.companion case final animal?) {
+        _introductions.putIfAbsent(animal, () => puzzle.id);
+        if (saved.contains('companion.${animal.name}')) {
+          _seenCompanions.add(animal);
+        }
+      }
+    }
+    if (allowLockedLevels) return;
     final reachable = {
-      for (final puzzle in catalog.puzzles.take(clearedCount + 1))
-        ...HelpMechanic.completedElements(puzzle),
+      for (final (index, puzzle) in catalog.puzzles.indexed)
+        if (progress.unlocked(index)) ...HelpMechanic.completedElements(puzzle),
     };
     _revealed.retainAll(reachable);
   }
 
   final Future<void> Function(List<String>)? save;
   final Set<HelpMechanic> _revealed;
+  final _introductions = <Companion, String>{};
+  final _seenCompanions = <Companion>{};
+
+  bool introduceCompanion(PuzzleDefinition puzzle) {
+    final animal = puzzle.elements.companion;
+    if (animal == null ||
+        _introductions[animal] != puzzle.id ||
+        !_seenCompanions.add(animal)) {
+      return false;
+    }
+    _save();
+    return true;
+  }
+
   Future<void> _pendingSave = Future.value();
 
   Set<HelpMechanic> get revealed => Set.unmodifiable(_revealed);
@@ -186,9 +214,14 @@ class HelpProgress {
   void reveal(Set<HelpMechanic> mechanics) {
     final previousCount = _revealed.length;
     _revealed.addAll(mechanics);
+    if (_revealed.length != previousCount) _save();
+  }
+
+  void _save() {
     final persist = save;
-    if (persist == null || _revealed.length == previousCount) return;
+    if (persist == null) return;
     final snapshot = [
+      for (final animal in _seenCompanions) 'companion.${animal.name}',
       for (final mechanic in HelpMechanic.values)
         if (_revealed.contains(mechanic)) mechanic.name,
     ];
@@ -201,5 +234,8 @@ class HelpProgress {
     });
   }
 
-  void reset() => _revealed.clear();
+  void reset() {
+    _seenCompanions.clear();
+    _revealed.clear();
+  }
 }

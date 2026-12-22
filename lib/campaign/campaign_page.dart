@@ -10,6 +10,7 @@ import '../dialogs.dart';
 import '../diagnostics/playthrough_log.dart';
 import '../fool/active_deal.dart';
 import '../fool/campaign_pace.dart';
+import '../fool/campaign_progress.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
 import '../fool/chapter_painting.dart';
@@ -27,8 +28,6 @@ import '../lives_indicator.dart';
 import '../visuals.dart';
 import 'fool_journey.dart';
 import 'phase_preview.dart';
-
-typedef CampaignProgress = ({int unlockedIndex, Map<String, int> stars});
 
 class CampaignPage extends StatefulWidget {
   const CampaignPage({
@@ -78,8 +77,8 @@ class _CampaignPageState extends State<CampaignPage> {
 
   int get _unlockedIndex => widget.progress.value.unlockedIndex;
 
-  bool _canPlay(int phase, int unlockedIndex) =>
-      widget.allowLockedLevels || phase <= unlockedIndex;
+  bool _canPlay(int phase) =>
+      widget.allowLockedLevels || widget.progress.value.unlocked(phase);
 
   @override
   void initState() {
@@ -130,8 +129,7 @@ class _CampaignPageState extends State<CampaignPage> {
           .clamp(0.0, widget.catalog.puzzles.length - 1.0);
 
   Future<void> _openPreview(int phase) async {
-    if (!_canPlay(phase, _unlockedIndex) ||
-        ModalRoute.of(context)?.isCurrent != true) {
+    if (!_canPlay(phase) || ModalRoute.of(context)?.isCurrent != true) {
       return;
     }
     final puzzle = widget.catalog.puzzles[phase];
@@ -151,11 +149,9 @@ class _CampaignPageState extends State<CampaignPage> {
       ),
     );
     if (!mounted) return;
-    if (play == true &&
-        _canPlay(phase, _unlockedIndex) &&
-        widget.lives.remaining > 0) {
+    if (play == true && _canPlay(phase) && widget.lives.remaining > 0) {
       if (puzzle.awardsFool &&
-          phase == _unlockedIndex &&
+          !widget.progress.value.cleared(phase) &&
           !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
         await showFoolJourney(
           context,
@@ -172,7 +168,7 @@ class _CampaignPageState extends State<CampaignPage> {
           puzzle,
           widget.saveDeal,
           refillRandom: widget.refillRandom,
-          history: phase == _unlockedIndex ? widget.history : null,
+          history: widget.progress.value.cleared(phase) ? null : widget.history,
         ),
       );
     }
@@ -184,16 +180,16 @@ class _CampaignPageState extends State<CampaignPage> {
     bool resumed = false,
   }) async {
     final puzzle = active.puzzle;
-    final before = _unlockedIndex;
+    final before = widget.progress.value;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final log = widget.playthroughs;
     if (log != null) {
       await active.recordWith(
         log,
         resumed: resumed,
-        locked: phase > before,
-        previouslyCleared: phase < before,
-        reserve: phase > before ? null : widget.reserve,
+        locked: !before.unlocked(phase),
+        previouslyCleared: before.cleared(phase),
+        reserve: widget.reserve,
       );
       if (!mounted) return;
       active.checkpoint();
@@ -210,8 +206,9 @@ class _CampaignPageState extends State<CampaignPage> {
       await active.pending;
     }
     if (!mounted || !_scroll.hasClients) return;
-    final unlocked = _unlockedIndex;
-    if (unlocked > before) {
+    final after = widget.progress.value;
+    if (!before.cleared(phase) && after.cleared(phase)) {
+      final unlocked = after.nextUncleared(phase + 1);
       final offset = math.min(
         math.min(unlocked, widget.catalog.puzzles.length - 1) * _phaseSpacing,
         _scroll.position.maxScrollExtent,
@@ -231,34 +228,19 @@ class _CampaignPageState extends State<CampaignPage> {
     }
   }
 
+  Iterable<PuzzleDefinition> get _completed => widget.progress.value.completed;
+
   Set<FoolFragment> _earnedFragments() => {
-    for (final puzzle in widget.catalog.puzzles.take(_unlockedIndex))
-      ?FoolFragment.byPhase[puzzle.id],
+    for (final puzzle in _completed) ?FoolFragment.byPhase[puzzle.id],
   };
 
-  bool get _ownsMagician => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsMagician);
-
-  bool get _ownsPopess => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsPopess);
-
-  bool get _ownsEmpress => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsEmpress);
-
-  bool get _ownsLovers => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsLovers);
-
-  bool get _ownsPope => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsPope);
-
-  bool get _ownsEmperor => widget.catalog.puzzles
-      .take(_unlockedIndex)
-      .any((puzzle) => puzzle.awardsEmperor);
+  bool get _ownsFool => _completed.any((p) => p.awardsFool);
+  bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
+  bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
+  bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
+  bool get _ownsLovers => _completed.any((p) => p.awardsLovers);
+  bool get _ownsPope => _completed.any((p) => p.awardsPope);
+  bool get _ownsEmperor => _completed.any((p) => p.awardsEmperor);
 
   void _showJourney(BuildContext context) {
     showFoolJourney(
@@ -271,9 +253,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasEmperor: _ownsEmperor,
       hasPope: _ownsPope,
       hasLovers: _ownsLovers,
-      foolAcquired: widget.catalog.puzzles
-          .take(_unlockedIndex)
-          .any((puzzle) => puzzle.awardsFool),
+      foolAcquired: _ownsFool,
     );
   }
 
@@ -413,17 +393,7 @@ class _CampaignPageState extends State<CampaignPage> {
 
   MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {
     final puzzle = widget.catalog.puzzles[phase];
-    final locked = phase > _unlockedIndex;
-    final helpProgress = locked
-        ? HelpProgress(
-            catalog: widget.catalog,
-            clearedCount: _unlockedIndex,
-            saved: widget.helpProgress.revealed
-                .map((item) => item.name)
-                .toList(),
-          )
-        : widget.helpProgress;
-    final firstClear = phase == _unlockedIndex;
+    final firstClear = !widget.progress.value.cleared(phase);
     final fragment = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
     final fragmentReward = fragment == null
         ? null
@@ -454,15 +424,12 @@ class _CampaignPageState extends State<CampaignPage> {
           active: active,
           catalog: widget.catalog,
           puzzle: puzzle,
-          helpProgress: helpProgress,
+          helpProgress: widget.helpProgress,
           artwork: widget.artwork,
           lives: widget.lives,
-          reserve: locked ? null : widget.reserve,
+          reserve: widget.reserve,
           earnedArcana: [
-            if (widget.catalog.puzzles
-                .take(_unlockedIndex)
-                .any((p) => p.awardsFool))
-              ElementTile.fool,
+            if (_ownsFool) ElementTile.fool,
             if (_ownsMagician) ElementTile.magician,
             if (_ownsPopess) ElementTile.popessRow,
             if (_ownsEmpress) ElementTile.empress,
@@ -559,7 +526,7 @@ class _CampaignPageState extends State<CampaignPage> {
                       chapter: chapter,
                       scroll: _scroll,
                       puzzles: puzzles,
-                      unlocked: progress.unlockedIndex,
+                      progress: progress,
                       titleCenter: titleCenter,
                     ),
                     child: Column(
@@ -795,11 +762,11 @@ class _CampaignPageState extends State<CampaignPage> {
     );
     const tapHeight = CampaignStyle.medallion + 22;
     const labelHeight = 29.0;
-    final locked = !_canPlay(index, progress.unlockedIndex);
+    const starTop = tapHeight - CampaignStars.height;
+    const titleOverlap = 4.0;
+    final locked = !_canPlay(index);
     final current = index == progress.unlockedIndex;
-    final stars = index < progress.unlockedIndex
-        ? progress.stars[puzzle.id]
-        : null;
+    final stars = progress.cleared(index) ? progress.stars[puzzle.id] : null;
     final open = locked ? null : () => _openPreview(index);
 
     return Positioned(
@@ -853,33 +820,27 @@ class _CampaignPageState extends State<CampaignPage> {
                 key: Key('phase-${puzzle.id}'),
                 borderRadius: BorderRadius.circular(tapHeight / 2),
                 onTap: open,
-                child: Column(
+                child: Stack(
+                  alignment: Alignment.topCenter,
                   children: [
                     SizedBox(
                       height: tapHeight,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          Center(
-                            child: _pin(
-                              chapter: chapter,
-                              phaseId: puzzle.id,
-                              number: strings.puzzleIndex(index + 1),
-                              locked: locked,
-                              current: current,
-                            ),
-                          ),
-                          if (stars != null)
-                            Positioned(
-                              bottom: 0,
-                              child: CampaignStars(stars, chapter),
-                            ),
-                        ],
+                      child: Center(
+                        child: _pin(
+                          chapter: chapter,
+                          phaseId: puzzle.id,
+                          number: strings.puzzleIndex(index + 1),
+                          locked: locked,
+                          current: current,
+                        ),
                       ),
                     ),
-                    SizedBox(
+                    Positioned(
+                      top: stars == null ? starTop : tapHeight - titleOverlap,
+                      width: _stopWidth,
                       height: labelHeight,
                       child: FittedBox(
+                        alignment: Alignment.topCenter,
                         fit: BoxFit.scaleDown,
                         child: BoardReadout(
                           borderColor: chapter?.accent,
@@ -891,6 +852,11 @@ class _CampaignPageState extends State<CampaignPage> {
                         ),
                       ),
                     ),
+                    if (stars != null)
+                      Positioned(
+                        top: starTop,
+                        child: CampaignStars(stars, chapter),
+                      ),
                   ],
                 ),
               ),
@@ -1056,14 +1022,14 @@ class _TrailPainter extends CustomPainter {
     required this.chapter,
     required this.scroll,
     required this.puzzles,
-    required this.unlocked,
+    required this.progress,
     required this.titleCenter,
   }) : super(repaint: scroll);
 
   final ChapterPalette? chapter;
   final ScrollController scroll;
   final List<PuzzleDefinition> puzzles;
-  final int unlocked;
+  final CampaignProgress progress;
   final double titleCenter;
 
   @override
@@ -1120,7 +1086,7 @@ class _TrailPainter extends CustomPainter {
         segment,
         chapter: chapter,
         bottom: visibleBottom,
-        cleared: i > 0 && i <= 2 * unlocked,
+        cleared: i > 0 && progress.cleared((i - 1) ~/ 2),
         leadIn: i == 0,
         fadeTop: fadeTop,
         depthAt: (y) => route.depthAt(y, visibleTop),
@@ -1132,7 +1098,7 @@ class _TrailPainter extends CustomPainter {
   @override
   bool shouldRepaint(_TrailPainter oldDelegate) =>
       oldDelegate.chapter != chapter ||
-      oldDelegate.unlocked != unlocked ||
+      oldDelegate.progress != progress ||
       oldDelegate.titleCenter != titleCenter ||
       oldDelegate.puzzles != puzzles ||
       oldDelegate.scroll != scroll;

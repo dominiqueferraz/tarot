@@ -481,6 +481,13 @@ class PuzzleDefinition {
       }
       tiles[entry.key] = tile.filledCard(entry.value);
     }
+    if (data['companion'] case {'swap': [String a, String b]}
+        when data['activeCompanion'] != null) {
+      final first = size.parseCell(a), second = size.parseCell(b);
+      final tile = tiles[first];
+      tiles[first] = tiles[second];
+      tiles[second] = tile;
+    }
     final stones = <int, int>{};
     final token = RegExp(r'#[0-9]*|.');
     for (final (y, row) in rawRows.cast<String>().indexed) {
@@ -552,7 +559,7 @@ class PuzzleCatalog {
   PuzzleDefinition savedDealPuzzle(PuzzleDefinition current, int version) =>
       _savedDeals[(version, current.id)] ?? current;
 
-  factory PuzzleCatalog.parse(String source) {
+  factory PuzzleCatalog.parse(String source, {bool companions = false}) {
     final data = _object(jsonDecode(source), 'catalog');
     if (data['version'] != 3) {
       throw const FormatException('Unknown puzzle format version.');
@@ -587,7 +594,50 @@ class PuzzleCatalog {
             'Puzzle IDs must be unique and nonempty.',
           );
         }
-        puzzles.add(puzzle);
+        if (definition['companion'] case final Map settings when companions) {
+          final animal = Companion.values.byName(settings['animal'] as String);
+          final expected = switch (puzzle.chapterArcana) {
+            ElementTile.fool => Companion.puppy,
+            ElementTile.magician => Companion.kitten,
+            ElementTile.popessRow => Companion.owlet,
+            ElementTile.empress => Companion.eaglet,
+            ElementTile.emperor => Companion.ram,
+            ElementTile.pope => Companion.elephant,
+            ElementTile.lovers => Companion.serpents,
+            _ => null,
+          };
+          if (animal != expected) {
+            throw const FormatException('Companion outside its chapter.');
+          }
+          final previous = _object(
+            savedDealOverrides['14'] ?? const <String, dynamic>{},
+            'previous boards',
+          )[puzzle.id];
+          savedDeals[(17, puzzle.id)] = PuzzleDefinition._read({
+            ...definition,
+            if (previous != null) ..._object(previous, 'previous board'),
+            if (settings['previousHome'] case final String cell)
+              'companion': {...settings, 'home': cell},
+            'activeCompanion': animal,
+          }, allowsDiamonds: allowsDiamonds);
+          puzzles.add(
+            PuzzleDefinition._read({
+              ...definition,
+              'activeCompanion': animal,
+              'moves': settings['moves'] ?? puzzle.limit,
+              if (settings['goals'] case final Map overrides)
+                'goals': <String, dynamic>{
+                  ..._object(definition['goals'], 'goals'),
+                  ...overrides.cast<String, dynamic>(),
+                },
+            }, allowsDiamonds: allowsDiamonds),
+          );
+          for (var version = 1; version <= 15; version++) {
+            savedDeals[(version, puzzle.id)] = puzzle;
+          }
+        } else {
+          puzzles.add(puzzle);
+        }
         var saved = puzzle;
         var earlier = definition;
         for (final version in versions) {

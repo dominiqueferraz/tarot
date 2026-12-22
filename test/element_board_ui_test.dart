@@ -225,90 +225,98 @@ void main() {
     }
   });
 
-  testWidgets(
-    'element symbols update the board and goals and survive relaunch',
-    (tester) async {
-      final s = lookupAppLocalizations(const Locale('en'));
-      final saves = <bool>[];
-      Future<void> launch() async {
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            key: UniqueKey(),
-            catalog: catalog,
-            artwork: art,
-            initialLanguage: 'en',
-            unlockedPuzzle: '088',
-            initialElementSymbols: saves.lastOrNull ?? true,
-            saveElementSymbols: (value) async => saves.add(value),
-          ),
-        );
-        await tester.pumpAndSettle();
-        await openPhase(tester, '088');
-      }
-
-      void verifySigns(bool visible) {
-        for (final area in [
-          find.byKey(const Key('element-board')),
-          find.byType(ElementGoals),
-        ]) {
-          final elements = find.descendant(
-            of: area,
-            matching: find.byWidgetPredicate(
-              (w) => w is ElementGlyph && w.tile.traceableElement,
+  for (final level in ['088', '142']) {
+    testWidgets(
+      'element symbols update the board and goals and survive relaunch on $level',
+      (tester) async {
+        final s = lookupAppLocalizations(const Locale('en'));
+        final saves = <bool>[];
+        Future<void> launch() async {
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              key: UniqueKey(),
+              catalog: catalog,
+              artwork: art,
+              initialLanguage: 'en',
+              unlockedPuzzle: level,
+              initialElementSymbols: saves.lastOrNull ?? true,
+              saveElementSymbols: (value) async => saves.add(value),
             ),
           );
-          expect(
-            tester
-                .widgetList<ElementGlyph>(elements)
-                .map((w) => w.tile.base)
-                .toSet(),
-            {
-              ElementTile.salt,
-              ElementTile.sulfur,
-              ElementTile.copperOre,
-              ElementTile.mercury,
-            },
-          );
-          final signs = find.descendant(
-            of: elements,
-            matching: find.byWidgetPredicate(
-              (w) => w is CustomPaint && w.foregroundPainter != null,
-            ),
-          );
-          expect(
-            signs,
-            findsNWidgets(visible ? elements.evaluate().length : 0),
-          );
+          await tester.pumpAndSettle();
+          await openPhase(tester, level);
         }
-      }
 
-      await launch();
-      verifySigns(true);
-      for (final enabled in [false, true]) {
-        await tester.tap(find.byTooltip(s.settings));
-        await tester.pumpAndSettle();
-        await tester.tap(find.text(s.settingsDisplay));
-        await tester.pumpAndSettle();
-        final toggle = find.widgetWithText(
-          SwitchListTile,
-          s.showElementSymbols,
-        );
-        expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
-        await tester.tap(toggle);
-        await tester.pumpAndSettle();
-        expect(tester.widget<SwitchListTile>(toggle).value, enabled);
-        await tester.tap(find.byTooltip(s.close));
-        await tester.pumpAndSettle();
-        verifySigns(enabled);
-        expect(saves.last, enabled);
-        if (!enabled) {
-          await launch();
-          verifySigns(false);
+        void verifySigns(bool visible) {
+          for (final area in [
+            find.byKey(const Key('element-board')),
+            find.byType(ElementGoals),
+          ]) {
+            final elements = find.descendant(
+              of: area,
+              matching: find.byWidgetPredicate(
+                (w) =>
+                    w is ElementGlyph &&
+                    (w.tile.traceableElement || w.tile == ElementTile.silver),
+              ),
+            );
+            expect(
+              tester
+                  .widgetList<ElementGlyph>(elements)
+                  .map((w) => w.tile.base)
+                  .toSet(),
+              {
+                ElementTile.salt,
+                ElementTile.sulfur,
+                if (level == '142')
+                  ElementTile.silver
+                else ...{
+                  ElementTile.copperOre,
+                  ElementTile.mercury,
+                },
+              },
+            );
+            final signs = find.descendant(
+              of: elements,
+              matching: find.byWidgetPredicate(
+                (w) => w is CustomPaint && w.foregroundPainter != null,
+              ),
+            );
+            expect(
+              signs,
+              findsNWidgets(visible ? elements.evaluate().length : 0),
+            );
+          }
         }
-      }
-      expect(saves, [false, true]);
-    },
-  );
+
+        await launch();
+        verifySigns(true);
+        for (final enabled in [false, true]) {
+          await tester.tap(find.byTooltip(s.settings));
+          await tester.pumpAndSettle();
+          await tester.tap(find.text(s.settingsDisplay));
+          await tester.pumpAndSettle();
+          final toggle = find.widgetWithText(
+            SwitchListTile,
+            s.showElementSymbols,
+          );
+          expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
+          await tester.tap(toggle);
+          await tester.pumpAndSettle();
+          expect(tester.widget<SwitchListTile>(toggle).value, enabled);
+          await tester.tap(find.byTooltip(s.close));
+          await tester.pumpAndSettle();
+          verifySigns(enabled);
+          expect(saves.last, enabled);
+          if (!enabled) {
+            await launch();
+            verifySigns(false);
+          }
+        }
+        expect(saves, [false, true]);
+      },
+    );
+  }
   testWidgets(
     'Slow Mode saves the setting and slows down a Salt trace',
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),

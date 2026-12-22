@@ -1593,12 +1593,15 @@ void main() {
     expect(find.byType(DisplayCardFace), findsNothing);
   });
 
-  testWidgets('the debug switch bypasses campaign locks', (tester) async {
+  testWidgets('the debug switch bypasses only campaign entry locks', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(360, 740);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     final progressSaves = <String>[];
+    final ratings = <String, int>{};
     final helpSaves = <List<String>>[];
     await tester.pumpWidget(
       TarotSquaredApp(
@@ -1606,7 +1609,10 @@ void main() {
         initialLanguage: 'en',
         catalog: catalog,
         artwork: artwork,
-        saveProgress: (id, _) async => progressSaves.add(id),
+        saveProgress: (id, stars) async {
+          progressSaves.add(id);
+          ratings.addAll(stars);
+        },
         saveHelp: (mechanics) async => helpSaves.add(mechanics),
       ),
     );
@@ -1640,9 +1646,10 @@ void main() {
     for (final trace in elementReplays['002']!['clear']!.split(';')) {
       await dragStroke(tester, trace, size: catalog.puzzles[1].size);
     }
-    expect(find.byKey(const Key('fragment-reward-box')), findsNothing);
-    expect(progressSaves, isEmpty);
-    expect(helpSaves, isEmpty);
+    expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+    expect(progressSaves, ['001']);
+    expect(ratings.keys, ['002']);
+    expect(helpSaves, isNotEmpty);
     await tester.tap(find.text(english.returnToPath));
     await tester.pumpAndSettle();
     await tester.tap(find.byTooltip(english.home));
@@ -1658,12 +1665,17 @@ void main() {
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
 
-    final phase = find.byKey(const Key('phase-002'));
-    await tester.ensureVisible(phase);
-    await tester.pumpAndSettle();
-    final semantics = tester.getSemantics(phase).getSemanticsData();
-    expect(semantics.value, english.lockedPhase);
-    expect(semantics.hasAction(SemanticsAction.tap), isFalse);
+    for (final id in ['001', '002', '003', '004']) {
+      final phase = find.byKey(Key('phase-$id'));
+      await tester.ensureVisible(phase);
+      await tester.pumpAndSettle();
+      final semantics = tester.getSemantics(phase).getSemanticsData();
+      expect(semantics.hasAction(SemanticsAction.tap), id != '004');
+      if (id == '002') {
+        expect(semantics.value, english.starRating(ratings[id]!));
+      }
+      if (id == '004') expect(semantics.value, english.lockedPhase);
+    }
   });
 
   testWidgets('the path and launch dialog show recorded star ratings', (
@@ -1707,7 +1719,19 @@ void main() {
       );
       expect(filled, findsNWidgets(rating), reason: id);
       expect(outlined, findsNWidgets(rating == 0 ? 0 : 3 - rating));
-      if (rating > 0) {
+      final oval = tester.getRect(pin);
+      final scale = oval.height / CampaignStyle.medallion;
+      final title = tester.getRect(
+        find.descendant(of: marker, matching: find.byType(BoardReadout)),
+      );
+      if (rating == 0) {
+        expect((oval.bottom - title.top) / scale, closeTo(15, .1));
+      } else {
+        final strip = tester.getRect(
+          find.descendant(of: marker, matching: find.byType(CampaignStars)),
+        );
+        expect((oval.bottom - strip.top) / scale, closeTo(15, .1));
+        expect((strip.bottom - title.top) / scale, closeTo(4, .1));
         expect(
           tester.getSemantics(marker).getSemanticsData().value,
           portuguese.starRating(rating),
@@ -1920,6 +1944,7 @@ void main() {
     final resetRow = find.text(portuguese.resetLevels);
     final confirm = find.widgetWithText(DialogAction, portuguese.resetLevels);
     await tester.ensureVisible(resetRow);
+    await tester.pumpAndSettle();
     await tester.tap(resetRow);
     await tester.pumpAndSettle();
     expect(find.text(portuguese.resetLevelsWarning), findsOneWidget);

@@ -3,7 +3,7 @@ import 'dart:io' show FileSystemException;
 import 'dart:math' as math;
 
 import 'package:crypto/crypto.dart';
-import 'package:flutter/foundation.dart' show defaultTargetPlatform;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, kDebugMode;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +18,7 @@ import 'fool/chapter_painting.dart';
 import 'display_card.dart';
 import 'fool/arcana_reserve.dart';
 import 'fool/campaign_pace.dart';
+import 'fool/campaign_progress.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
 import 'game_audio.dart';
@@ -52,7 +53,7 @@ Future<void> main() async {
   List<String>? savedReserve;
   List<String>? savedPace;
   final catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
-  final catalog = PuzzleCatalog.parse(catalogSource);
+  final catalog = PuzzleCatalog.parse(catalogSource, companions: kDebugMode);
   final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
   String? savedDeal;
   try {
@@ -278,13 +279,18 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   late String? _pendingDeal = widget.savedDeal;
   late final LifePool _lives;
   late final AppLifecycleListener _lifecycle;
-  late final _progress = ValueNotifier<CampaignProgress>((
-    unlockedIndex: widget.catalog.unlockedIndex(widget.unlockedPuzzle),
-    stars: Map.unmodifiable(widget.savedStars),
-  ));
+  late final _progress = ValueNotifier(
+    CampaignProgress(
+      widget.catalog,
+      widget.catalog.unlockedIndex(widget.unlockedPuzzle),
+      widget.savedStars,
+    ),
+  );
   late final _helpProgress = HelpProgress(
     catalog: widget.catalog,
     clearedCount: _progress.value.unlockedIndex,
+    savedStars: widget.savedStars,
+    allowLockedLevels: _debugOptionsEnabled,
     saved: widget.savedHelp,
     save: widget.saveHelp,
   );
@@ -371,25 +377,12 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   }
 
   void _recordClear(PuzzleDefinition puzzle, int stars) {
-    final index = widget.catalog.puzzles.indexOf(puzzle);
-    final progress = _progress.value;
-    if (index < 0 || index > progress.unlockedIndex) return;
-    final unlockedIndex = math.max(index + 1, progress.unlockedIndex);
-    final previousStars = progress.stars[puzzle.id] ?? 0;
-    if (unlockedIndex == progress.unlockedIndex && stars <= previousStars) {
-      return;
-    }
-    final bestStars = Map<String, int>.unmodifiable({
-      ...progress.stars,
-      puzzle.id: math.max(stars, previousStars),
-    });
-    _progress.value = (unlockedIndex: unlockedIndex, stars: bestStars);
-    final savedProgress = widget.catalog.progressAfter(
-      widget.catalog.puzzles[unlockedIndex - 1],
-    );
+    final updated = _progress.value.record(puzzle, stars);
+    if (identical(updated, _progress.value)) return;
+    _progress.value = updated;
     _pendingProgressSave = _pendingProgressSave.then((_) async {
       try {
-        await widget.saveProgress?.call(savedProgress, bestStars);
+        await widget.saveProgress?.call(updated.checkpoint, updated.stars);
       } on PlatformException catch (error) {
         debugPrint('Could not save puzzle progress: ${error.code}');
       }
@@ -423,6 +416,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
             widget.catalog,
             _progress.value.unlockedIndex,
             widget.saveDeal,
+            savedStars: _progress.value.stars,
+            allowLockedLevels: _playLockedLevels?.value ?? false,
             history: widget.history,
             refillRandom: widget.refillRandom,
           );
@@ -475,7 +470,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       _reserve.reset();
       widget.history?.reset();
       _lives.reset();
-      _progress.value = (unlockedIndex: 0, stars: const {});
+      _progress.value = CampaignProgress(widget.catalog, 0, const {});
     }
     return true;
   }

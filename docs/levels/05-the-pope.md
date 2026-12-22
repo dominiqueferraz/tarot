@@ -2,6 +2,8 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
+**Elephant · [debug trial](README.md#companion-playtests).** 122 (11 / 18 / 25 moves) — Trace C5–D5–D6 to fire the Four at E6. 134 (15 / 21 / 34 moves) — Time the final landing against the falling numbered cards.
+
 ## Authored playtest deals
 
 Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper appears in the supply on the boards that request it. Iron stays fixed until broken. All four suits, blanks and unlocked ranks outside the goals use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 121 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.

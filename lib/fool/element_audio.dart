@@ -1,4 +1,5 @@
 import '../campaign/cascade_audio.dart';
+import 'companion_motion.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 
@@ -172,4 +173,51 @@ BoardSound? settlementSound(ElementDeal deal) {
   if (aged.any((tile) => tile.popess)) return BoardSound.turn;
   if (deal.fallRows.values.any((rows) => rows > 0)) return BoardSound.refill;
   return null;
+}
+
+class CompanionSounds {
+  CompanionSounds(this.animal, int steps)
+    : cycles = CompanionMotion.cyclesFor(steps);
+
+  final Companion animal;
+  final int cycles;
+  int _last = -1;
+  bool _finished = false;
+
+  static BoardNote arrival(Companion animal) => BoardNote(switch (animal) {
+    Companion.puppy => BoardSound.puppyBark,
+    Companion.kitten => BoardSound.kittenMeow,
+    Companion.owlet => BoardSound.owlHoot,
+    Companion.eaglet => BoardSound.eagleCall,
+    Companion.ram => BoardSound.ramBleat,
+    Companion.elephant => BoardSound.elephantTrumpet,
+    Companion.serpents => BoardSound.serpentHiss,
+  }, layer: SoundLayer.animalCall);
+
+  BoardNote? advance(double fraction, {required bool arriving}) {
+    if (_finished) return null;
+    if (fraction >= 1) {
+      _finished = true;
+      return arriving ? arrival(animal) : null;
+    }
+    final (sound, onset, pitch) = switch (animal) {
+      Companion.puppy => (BoardSound.pawStep, .76, 0),
+      Companion.kitten => (BoardSound.pawStep, .72, 5),
+      Companion.owlet => (BoardSound.wingBeat, .38, 3),
+      Companion.eaglet => (BoardSound.wingBeat, .67, -4),
+      Companion.ram => (BoardSound.hoofStep, .76, 0),
+      Companion.elephant => (BoardSound.heavyStep, .65, 0),
+      Companion.serpents => (BoardSound.slither, .2, 0),
+    };
+    final beat =
+        ((fraction * cycles - onset) / (animal == Companion.eaglet ? 2 : 1))
+            .floor();
+    if (beat <= _last) return null;
+    _last = beat;
+    return BoardNote(
+      sound,
+      layer: SoundLayer.gait,
+      semitones: pitch + (beat.isOdd ? -2 : 0),
+    );
+  }
 }

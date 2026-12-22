@@ -8,6 +8,7 @@ import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
+import 'package:tarot_squared/fool/campaign_progress.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
@@ -27,6 +28,65 @@ void main() {
     );
     art = await Artwork.load();
   });
+
+  test('out-of-order wins keep skipped deals and their rewards unearned', () {
+    final puzzles = catalog.puzzles;
+    final initial = CampaignProgress(catalog, 0, const {});
+    final ahead = initial.record(puzzles[2], 2);
+    expect(ahead.checkpoint, '001');
+    expect(ahead.completed, [puzzles[2]]);
+    expect(ahead.unlocked(1), isFalse);
+    expect(ahead.unlocked(2), isTrue);
+    expect(ahead.unlocked(3), isTrue);
+    expect(ahead.unlocked(4), isFalse);
+    final restored = CampaignProgress(
+      catalog,
+      catalog.unlockedIndex(ahead.checkpoint),
+      ahead.stars,
+    );
+    expect(restored.record(puzzles[2], 1), same(restored));
+    final improved = restored.record(puzzles[2], 3);
+    expect(improved.stars, {'003': 3});
+    final caughtUp = improved.record(puzzles.first, 2).record(puzzles[1], 1);
+    expect(caughtUp.checkpoint, '004');
+    expect(caughtUp.completed, puzzles.take(3));
+    expect(caughtUp.stars['003'], 3);
+    final last = CampaignProgress(
+      catalog,
+      puzzles.length - 2,
+      const {},
+    ).record(puzzles.last, 2).record(puzzles[puzzles.length - 2], 3);
+    expect(catalog.unlockedIndex(last.checkpoint), puzzles.length);
+  });
+
+  test(
+    'an ahead deal resumes with pace until cleared, then as a replay',
+    () async {
+      final history = CampaignPace(saved: ['blazing']);
+      String? saved;
+      final active = ActiveDeal(catalog.puzzles[5], (s) async {
+        saved = s;
+      }, history: history);
+      active.checkpoint();
+      await active.pending;
+      ActiveDeal? resume({
+        bool bypass = false,
+        Map<String, int> stars = const {},
+      }) => ActiveDeal.restore(
+        saved!,
+        catalog,
+        0,
+        null,
+        history: history,
+        allowLockedLevels: bypass,
+        savedStars: stars,
+      );
+      expect(resume(), isNull);
+      expect(resume(bypass: true)!.history, same(history));
+      expect(resume(stars: {'005': 2})!.history, same(history));
+      expect(resume(stars: {'006': 2})!.history, isNull);
+    },
+  );
 
   for (final replay in [false, true]) {
     testWidgets(

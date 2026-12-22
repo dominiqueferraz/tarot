@@ -24,7 +24,20 @@ enum TrailArt {
   difficulty,
   forward,
   down,
-  link,
+  link;
+
+  void paintAt(
+    Canvas canvas,
+    ChapterPalette palette,
+    Offset center,
+    double extent,
+  ) {
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.translate(-extent / 2, -extent / 2);
+    _ChapterIcon(this, palette).paint(canvas, Size.square(extent));
+    canvas.restore();
+  }
 }
 
 class PaintedIcon extends StatelessWidget {

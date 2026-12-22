@@ -9,6 +9,8 @@ import 'package:tarot_squared/game_audio.dart';
 import 'package:material_ui/material_ui.dart' show Slider, SizedBox;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
@@ -32,6 +34,34 @@ void main() {
     }
     expect(done(), isTrue);
   }
+
+  testWidgets('companion steps and calls play at effects volume', (
+    tester,
+  ) async {
+    final audio = GameAudio((music: 0, effects: 50));
+    audio.enter(3);
+    try {
+      await until(() => source(BoardSound.serpentHiss.asset) != null);
+      for (final animal in Companion.values) {
+        final cues = CompanionSounds(animal, 2);
+        for (final fraction in [.44, 1.0]) {
+          final note = cues.advance(fraction, arriving: true)!;
+          final effect = source(note.sound.asset)!;
+          audio.playEffect(note);
+          await until(() => effect.handles.isNotEmpty);
+          expect(
+            engine.getVolume(effect.handles.single),
+            closeTo(sliderGain(50) * note.layer.gain, .001),
+          );
+          await until(() => effect.handles.isEmpty);
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+        }
+      }
+    } finally {
+      audio.dispose();
+      await until(() => !engine.isInitialized);
+    }
+  });
 
   testWidgets(
     'level cues loop, yield audio focus and preserve independent volumes',

@@ -89,24 +89,27 @@ enum Art {
   coin('coin', Size.square(43)),
   hand('hand', Size(29, 59), anchor: Offset(17, 2)),
   ruinedWall('ruined-wall', Size(109, 101)),
-  lantern('lantern', Size(36, 58));
+  lantern('lantern', Size(36, 58)),
+  companionMotion('companion-motion', Size.square(1254), extension: 'png'),
+  companions('companions', Size.square(1254), extension: 'png');
 
   const Art(
     this.file,
     this.rasterSize, {
     this.anchor,
     this.folder = 'art',
+    this.extension = 'webp',
     this.soles = const [],
   });
 
-  final String file, folder;
+  final String file, folder, extension;
   final Size rasterSize;
   final Offset? anchor;
 
   final List<(Offset, double)> soles;
 
   Offset get pivot => anchor ?? rasterSize.center(Offset.zero);
-  String get path => 'assets/$folder/$file.webp';
+  String get path => 'assets/$folder/$file.$extension';
 
   void paintFooting(Canvas canvas, Rect bounds) {
     final contacts = soles.isEmpty

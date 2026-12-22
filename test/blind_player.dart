@@ -243,8 +243,74 @@ final class BlindPlayer {
     }
   }
 
+  List<int>? _escort(
+    View view,
+    int start,
+    int home,
+    bool flight,
+    bool elements,
+    bool pair,
+  ) {
+    final grid = view.size;
+    final board = view.board;
+    int distance(int a, int b) =>
+        (grid.columnOf(a) - grid.columnOf(b)).abs() +
+        (grid.rowOf(a) - grid.rowOf(b)).abs();
+    final urgent = view.goals.isEmpty || view.moves <= distance(start, home);
+    if (!urgent && _random.nextDouble() > _skill.attention) return null;
+    List<int>? best;
+    var score = urgent ? double.negativeInfinity : 0.0;
+    void search(List<int> path, int target, Tile? first, bool flew) {
+      for (final next in grid.neighbours(path.last)) {
+        if (path.contains(next)) continue;
+        if (next == target) {
+          if (first != null || path.length == 1) {
+            best = [...path, next];
+            score = double.infinity;
+            return;
+          }
+          continue;
+        }
+        if (path.length > _skill.depth) continue;
+        final tile = board[next];
+        if (flight &&
+            !flew &&
+            (tile == Tile.water || tile.isIron || tile == Tile.stone)) {
+          search([...path, next], target, first, true);
+          continue;
+        }
+        if (first == null
+            ? !(tile.pip || elements && tile.traceableElement)
+            : !(first.tracesWith(tile) ||
+                  first.pip && tile == Tile.wild ||
+                  first.traceableElement &&
+                      tile.traceableElement &&
+                      view.sparks)) {
+          continue;
+        }
+        final route = [...path, next];
+        final gain = distance(path.first, target) - distance(next, target);
+        final value =
+            gain +
+            (view.goals.containsKey(tile.goalKey) ? .6 : 0) +
+            _random.nextDouble();
+        if (value > score && tile.hits <= 1) {
+          score = value;
+          best = route;
+        }
+        search(route, target, first ?? tile, flew);
+        if (score.isInfinite && best != null) return;
+      }
+    }
+
+    search([start], home, null, false);
+    if (pair && score != double.infinity) search([home], start, null, false);
+    return best;
+  }
+
   List<int>? choose(
     View view, {
+    ({int start, int home, bool flight, bool elements, bool pair})? escort,
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
   }) {
@@ -257,6 +323,20 @@ final class BlindPlayer {
         rejected.isEmpty &&
         (!view.optional || _random.nextDouble() < .85 - .4 * p.planning)) {
       return view.hint;
+    }
+    if (escort != null && rejected.isEmpty) {
+      final route = _escort(
+        view,
+        escort.start,
+        escort.home,
+        escort.flight,
+        escort.elements,
+        escort.pair,
+      );
+      if (route != null) {
+        considered?.add(route);
+        return route;
+      }
     }
     final grid = _grids.putIfAbsent((
       size.columns,
@@ -271,9 +351,9 @@ final class BlindPlayer {
         .toSet();
     final attention = min(
       1.0,
-      p.attention + (_practice[goals.first] ?? 0) * .003,
+      p.attention + (_practice[goals.firstOrNull] ?? 0) * .003,
     );
-    final depth = max(p.depth, goals.map((g) => g.rank).reduce(max));
+    final depth = goals.fold(p.depth, (depth, g) => max(depth, g.rank));
     final recall = attention * (1 - .7 * _rust);
     final seeDiamond =
         _random.nextDouble() <

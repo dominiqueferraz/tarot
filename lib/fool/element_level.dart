@@ -167,6 +167,8 @@ enum ElementTile {
   );
 }
 
+enum Companion { puppy, kitten, owlet, eaglet, ram, elephant, serpents }
+
 class ElementLevel {
   static const stagedSupplyLimit = 15;
   static const stagedElements = {
@@ -201,6 +203,13 @@ class ElementLevel {
            (key, value) => MapEntry(ElementTile.read(key), value as int),
          ),
        ),
+       companion = data['activeCompanion'] as Companion?,
+       start = data['activeCompanion'] == null
+           ? null
+           : size.parseCell((data['companion'] as Map)['start'] as String),
+       homeCell = data['activeCompanion'] == null
+           ? null
+           : size.parseCell((data['companion'] as Map)['home'] as String),
        archive = archiveLevel(data),
        diamondPractice = data['diamondPractice'] as bool? ?? false,
        optionalGuide = data['optionalGuide'] as bool? ?? false,
@@ -241,6 +250,18 @@ class ElementLevel {
           'A triangle needs a distinct playable outlet.',
         );
       }
+    }
+    if (hasCompanion && (!roomForCompanion || !_connectedAroundCompanion())) {
+      throw const FormatException('Companions need space and connected paths.');
+    }
+    if (hasCompanion &&
+        (guide.isNotEmpty ||
+            start == homeCell ||
+            !tiles[start!].pip ||
+            !tiles[homeCell!].pip)) {
+      throw const FormatException(
+        'Companions need two distinct free suit cells.',
+      );
     }
     if (refillSeeds.any((seed) => seed < 0 || seed >= 0x100000000) ||
         refillSeeds.toSet().length != refillSeeds.length ||
@@ -329,6 +350,40 @@ class ElementLevel {
   }
   final BoardSize size;
   final List<ElementTile> opening;
+  final Companion? companion;
+  final int? start;
+  final int? homeCell;
+  Iterable<int> get _companionSpace sync* {
+    for (final (cell, tile) in opening.indexed) {
+      if (tile != ElementTile.water &&
+          tile != ElementTile.stone &&
+          !tile.isIron) {
+        yield cell;
+      }
+    }
+  }
+
+  bool get roomForCompanion =>
+      size.columns >= 6 &&
+      size.rows >= 6 &&
+      size.cellCount >= 42 &&
+      _companionSpace.length >= 36;
+
+  bool _connectedAroundCompanion() {
+    final remaining = _companionSpace.toSet()
+      ..remove(start)
+      ..remove(homeCell);
+    final pending = [remaining.first];
+    remaining.remove(pending.first);
+    while (pending.isNotEmpty) {
+      for (final next in size.neighbours(pending.removeLast())) {
+        if (remaining.remove(next)) pending.add(next);
+      }
+    }
+    return remaining.isEmpty;
+  }
+
+  bool get hasCompanion => companion != null;
   final Map<ElementTile, int> goals;
   final List<int> refillSeeds;
   final Map<int, int> stones;

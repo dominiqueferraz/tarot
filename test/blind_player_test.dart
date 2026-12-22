@@ -57,6 +57,36 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
+  test('a visible companion can finish when card goals are complete', () {
+    for (final width in [2, 3]) {
+      final View view = (
+        size: VisibleSize(width, 1),
+        board: [Tile.water, if (width == 3) Tile.cup, Tile.water],
+        goals: const {},
+        moves: 1,
+        hint: null,
+        optional: false,
+        rank: 2,
+        diamonds: false,
+        sparks: false,
+        anchored: const <int>{},
+      );
+      expect(
+        BlindPlayer(Persona.average, 7).choose(
+          view,
+          escort: (
+            start: 0,
+            home: width - 1,
+            flight: false,
+            elements: false,
+            pair: false,
+          ),
+        ),
+        [0, if (width == 3) 1, width - 1],
+      );
+    }
+  });
+
   test('learners share decisions through 015 before average play diverges', () {
     for (final seed in [0, 7, 10000]) {
       final players = [

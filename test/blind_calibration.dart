@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart' show Companion;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
@@ -15,7 +16,10 @@ import 'campaign_targets.dart';
 
 export 'blind_adapter.dart';
 
+const includeCompanions = bool.fromEnvironment('TAROT_CALIBRATE_COMPANIONS');
+
 typedef Result = ({
+  bool away,
   Choices choices,
   int stars,
   int moves,
@@ -49,7 +53,20 @@ Result playBlind(
     final rejected = <List<int>>[];
     while (true) {
       final paths = onTurn == null ? null : <List<int>>[];
-      final path = player.choose(view, rejected: rejected, considered: paths);
+      final path = player.choose(
+        view,
+        escort: d.animalCell == null
+            ? null
+            : (
+                start: d.animalCell!,
+                home: d.homeCell!,
+                flight: d.animal == Companion.owlet,
+                elements: d.animal == Companion.eaglet,
+                pair: d.animal == Companion.serpents,
+              ),
+        rejected: rejected,
+        considered: paths,
+      );
       if (path == null || rejected.length >= 32) {
         throw StateError(
           'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
@@ -73,6 +90,7 @@ Result playBlind(
   }
   history?.record(puzzle, d.moves, won: d.won);
   return (
+    away: d.animalCell != null,
     choices: choices,
     stars: d.stars,
     moves: d.moves,
@@ -107,22 +125,29 @@ class ProfileStats {
 }
 
 List<PuzzleDefinition> blindDeals(String source, int? dealSeed) {
-  if (dealSeed == null) return PuzzleCatalog.parse(source).puzzles;
+  if (dealSeed == null) {
+    return PuzzleCatalog.parse(source, companions: includeCompanions).puzzles;
+  }
   final data = jsonDecode(source) as Map<String, dynamic>;
   for (final row in (data['puzzles'] as List).cast<Map<String, dynamic>>()) {
     if ((row['lesson'] as List).isNotEmpty) continue;
     final id = int.parse(row['id'] as String);
     row['seed'] = Random((dealSeed << 16) ^ id).nextInt(1 << 31);
   }
-  return PuzzleCatalog.parse(jsonEncode(data)).puzzles;
+  return PuzzleCatalog.parse(
+    jsonEncode(data),
+    companions: includeCompanions,
+  ).puzzles;
 }
 
 class DifficultySample {
   final turns = <int>[];
   final unfinished = <Tile, int>{};
+  int away = 0;
   int threeStars = 0;
 
   void add(Result result) {
+    if (result.away) away++;
     if (result.stars > 0) turns.add(result.moves);
     if (result.stars == 3) threeStars++;
     for (final goal in result.left.keys) {
@@ -131,6 +156,7 @@ class DifficultySample {
   }
 
   void merge(DifficultySample other) {
+    away += other.away;
     turns.addAll(other.turns);
     threeStars += other.threeStars;
     for (final e in other.unfinished.entries) {

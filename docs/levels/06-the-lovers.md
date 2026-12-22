@@ -2,6 +2,8 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
+**Serpents · [debug trial](README.md#companion-playtests).** 142 (16 / 21 / 26 moves) — Choose a serpent and meet across the row of Swords. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair.
+
 ## Authored deals
 
 Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targets appear beside the card goal. The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits, blanks and unlocked ranks outside the goals can fall. The rank ceiling rises from Seven to Eight at 146. Only the first shot of 141 is compulsory. The 151 guide is optional. The encounter uses ordinary goals.

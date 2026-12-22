@@ -187,6 +187,9 @@ class FoolSprite extends StatelessWidget {
 
 class CampaignStars extends StatelessWidget {
   const CampaignStars(this.stars, this.chapter, {super.key});
+  static const _iconSize = 22.0;
+  static const _inset = 2.0;
+  static const height = _iconSize + 2 * _inset;
   final ChapterPainting? chapter;
 
   final int stars;
@@ -199,7 +202,7 @@ class CampaignStars extends StatelessWidget {
       border: Border.all(color: chapter?.accent ?? mutedInk),
     ),
     child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: _inset),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 3,
@@ -207,7 +210,7 @@ class CampaignStars extends StatelessWidget {
           for (var index = 0; index < 3; index++)
             PaintedIcon(
               index < stars ? TrailArt.star : TrailArt.emptyStar,
-              size: 22,
+              size: _iconSize,
             ),
         ],
       ),
