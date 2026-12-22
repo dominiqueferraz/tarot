@@ -343,6 +343,9 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   void _setHaptics(bool enabled) {
     if (_hapticsEnabled == enabled) return;
     setState(() => _hapticsEnabled = enabled);
+    if (enabled && defaultTargetPlatform == TargetPlatform.iOS) {
+      HapticFeedback.mediumImpact();
+    }
     _pendingHapticsSave = _pendingHapticsSave.then((_) async {
       try {
         await widget.saveHaptics?.call(enabled);

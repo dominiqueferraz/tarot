@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../campaign/cascade_audio.dart';
@@ -23,7 +24,13 @@ class BoardFeedback {
 
   void move({required bool power}) {
     if (!_enabled) return;
-    if (power) {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      if (power) {
+        HapticFeedback.heavyImpact();
+      } else {
+        HapticFeedback.mediumImpact();
+      }
+    } else if (power) {
       HapticFeedback.lightImpact();
     } else {
       HapticFeedback.selectionClick();
@@ -43,6 +50,11 @@ class BoardFeedback {
     }
   }
 
+  static Future<void> _shapePulse() =>
+      defaultTargetPlatform == TargetPlatform.iOS
+      ? HapticFeedback.heavyImpact()
+      : HapticFeedback.vibrate();
+
   StrokeShape? _shape;
   Duration? _closedAt;
 
@@ -51,7 +63,7 @@ class BoardFeedback {
     _shape = shape;
     _closedAt = shape == null ? null : at;
     if (shape == null) return;
-    if (_enabled) HapticFeedback.vibrate();
+    if (_enabled) _shapePulse();
     onClose(
       shape == StrokeShape.diamond
           ? BoardSound.diamondClose
@@ -65,9 +77,9 @@ class BoardFeedback {
     _releaseTimer?.cancel();
     final elapsed = at - closedAt;
     if (elapsed >= _pulseSpacing) {
-      HapticFeedback.vibrate();
+      _shapePulse();
     } else {
-      _releaseTimer = Timer(_pulseSpacing - elapsed, HapticFeedback.vibrate);
+      _releaseTimer = Timer(_pulseSpacing - elapsed, _shapePulse);
     }
   }
 }

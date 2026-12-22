@@ -322,7 +322,7 @@ void main() {
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
   testWidgets(
-    'ordinary moves tick and powers impact once through the first cascade',
+    'ordinary moves and powers give one haptic each through the first cascade',
     (tester) async {
       final impacts = <Object?>[];
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -345,14 +345,16 @@ void main() {
         loadedArt: art,
         loadedCatalog: catalog,
       );
-      expect(impacts, [
-        'HapticFeedbackType.selectionClick',
-        'HapticFeedbackType.lightImpact',
-        'HapticFeedbackType.selectionClick',
-        'HapticFeedbackType.selectionClick',
-        'HapticFeedbackType.lightImpact',
-      ]);
+      final ios = defaultTargetPlatform == TargetPlatform.iOS;
+      final move = ios
+          ? 'HapticFeedbackType.mediumImpact'
+          : 'HapticFeedbackType.selectionClick';
+      final power = ios
+          ? 'HapticFeedbackType.heavyImpact'
+          : 'HapticFeedbackType.lightImpact';
+      expect(impacts, [move, power, move, move, power]);
     },
+    variant: TargetPlatformVariant.mobile(),
   );
   testWidgets('disabling haptics cancels pending pulses and keeps sound', (
     tester,
@@ -395,11 +397,13 @@ void main() {
     'haptics switch persists and controls ordinary moves',
     (tester) =>
         checkHapticsSetting(tester, loadedArt: art, loadedCatalog: catalog),
+    variant: TargetPlatformVariant.mobile(),
   );
   testWidgets(
     'square and diamond haptics follow closure and quick or held release',
     (tester) =>
         checkShapeHaptics(tester, loadedArt: art, loadedCatalog: catalog),
+    variant: TargetPlatformVariant.mobile(),
   );
   testWidgets(
     'forming a Four during Sulfur burnout uses a normal refill',

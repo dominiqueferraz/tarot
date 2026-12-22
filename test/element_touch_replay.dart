@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:math' show Random;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -385,8 +386,11 @@ Future<void> checkHapticsSetting(
     await tester.pumpAndSettle();
     final toggle = find.widgetWithText(SwitchListTile, s.haptics);
     expect(tester.widget<SwitchListTile>(toggle).value, !enabled);
+    impacts.clear();
     await tester.tap(toggle);
     await tester.pumpAndSettle();
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    expect(impacts, [if (enabled && ios) 'HapticFeedbackType.mediumImpact']);
     expect(tester.widget<SwitchListTile>(toggle).value, enabled);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
@@ -405,7 +409,12 @@ Future<void> checkHapticsSetting(
     await drag.moveTo(center(path.last));
     await drag.up();
     await tester.pumpAndSettle();
-    expect(impacts, [if (enabled) 'HapticFeedbackType.selectionClick']);
+    expect(impacts, [
+      if (enabled)
+        ios
+            ? 'HapticFeedbackType.mediumImpact'
+            : 'HapticFeedbackType.selectionClick',
+    ]);
   }
   expect(saves, [false, true]);
 }
@@ -420,7 +429,9 @@ Future<void> checkShapeHaptics(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
-  const systemVibration = 'system';
+  final shapePulse = defaultTargetPlatform == TargetPlatform.iOS
+      ? 'HapticFeedbackType.heavyImpact'
+      : 'system';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);
@@ -428,7 +439,7 @@ Future<void> checkShapeHaptics(
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
     if (call.method == 'HapticFeedback.vibrate') {
-      impacts.add(call.arguments ?? systemVibration);
+      impacts.add(call.arguments ?? 'system');
     }
     return null;
   });
@@ -496,7 +507,7 @@ Future<void> checkShapeHaptics(
         expect(impacts, isEmpty);
         await drag.moveTo(point(path.last), timeStamp: closedAt);
         await tester.pump();
-        expect(impacts, [systemVibration]);
+        expect(impacts, [shapePulse]);
         final lit = find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
@@ -516,7 +527,7 @@ Future<void> checkShapeHaptics(
           targets,
         );
         await tester.pump(backedOutAt - closedAt);
-        expect(impacts, [systemVibration]);
+        expect(impacts, [shapePulse]);
         if (cancel) {
           await drag.cancel(timeStamp: backedOutAt);
         } else {
@@ -529,26 +540,26 @@ Future<void> checkShapeHaptics(
           await drag.moveTo(behindEnd, timeStamp: backedOutAt);
           await tester.pump();
           expect(lit, findsNothing);
-          expect(impacts, [systemVibration]);
+          expect(impacts, [shapePulse]);
           await drag.moveTo(point(path.last), timeStamp: reclosedAt);
           await tester.pump();
           expect(lit, findsWidgets);
-          expect(impacts, [systemVibration, systemVibration]);
+          expect(impacts, [shapePulse, shapePulse]);
           final hold = Duration(milliseconds: holdMilliseconds);
           await tester.pump(hold);
-          expect(impacts, [systemVibration, systemVibration]);
+          expect(impacts, [shapePulse, shapePulse]);
           await drag.up(timeStamp: reclosedAt + hold);
           if (holdMilliseconds == 0) {
-            expect(impacts, [systemVibration, systemVibration]);
+            expect(impacts, [shapePulse, shapePulse]);
             await tester.pump(const Duration(milliseconds: 100));
           }
-          expect(impacts, [systemVibration, systemVibration, systemVibration]);
+          expect(impacts, [shapePulse, shapePulse, shapePulse]);
         }
         await tester.pumpAndSettle();
         expect(impacts, [
-          systemVibration,
-          if (!cancel) systemVibration,
-          if (!cancel) systemVibration,
+          shapePulse,
+          if (!cancel) shapePulse,
+          if (!cancel) shapePulse,
         ]);
       }
       expect(deal.play(path), isTrue);
