@@ -2736,21 +2736,21 @@ class _CardBurst extends CustomPainter {
       Offset((cell % columns + .5) * pitch, (cell ~/ columns + .5) * pitch);
 
   late final light = _ImpactLight(
-    index == 0 && action.kind == ElementMove.spark
-        ? const Color(0xFF84CDE9)
-        : index.isEven
-        ? const Color(0xFFF1BC58)
-        : const Color(0xFF70CDBB),
+    index.isEven ? const Color(0xFFF1BC58) : const Color(0xFF70CDBB),
   );
 
   @override
   void paint(Canvas canvas, Size size) {
     final t = progress.value;
-    final travel = const Interval(
-      .12,
-      .64,
-      curve: Curves.easeOutCubic,
-    ).transform(t);
+    if (index == 0 && action.kind == ElementMove.spark) {
+      _paintMixedFire(
+        canvas,
+        action.resolutions.first.footprint.map(center),
+        pitch,
+        t,
+      );
+      return;
+    }
     final fade = 1 - const Interval(.66, 1).transform(t);
     final echo = action.resolutions[index].echoOrigin;
     final ink = echo != null
@@ -2772,7 +2772,6 @@ class _CardBurst extends CustomPainter {
       pitch,
       (reach, cell) => math.max(reach, (center(cell) - from).distance),
     );
-    final spark = index == 0 && action.kind == ElementMove.spark;
     final cardBurst =
         source != null &&
         (index > 0 ||
@@ -2780,39 +2779,20 @@ class _CardBurst extends CustomPainter {
             action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
             action.kind == ElementMove.crackFire);
-    if (!spark) {
-      for (final cell in resolution.targets) {
-        final at = center(cell);
-        final arrival = action.isShape && index == 0
-            ? .10
-            : cardBurst
-            ? .46
-            : .10 + .42 * (at - from).distance / furthest;
-        light.paint(canvas, at, pitch, (t - arrival) / .46);
-      }
-    }
-    if (spark) {
-      for (final hit in action.sparkHits.entries) {
-        final from = center(hit.key), to = center(hit.value);
-        final tip = Offset.lerp(from, to, travel)!;
-        brush
-          ..strokeWidth = pitch * .08
-          ..color = const Color(0xFF226C95).withValues(alpha: fade);
-        canvas.drawLine(Offset.lerp(from, tip, t * .72)!, tip, brush);
-        light.paint(canvas, from, pitch, t / .40);
-        light.paint(canvas, to, pitch, (t - .55) / .45);
-        canvas.drawCircle(
-          tip,
-          pitch * .075,
-          brush..color = const Color(0xFFBDEDFF).withValues(alpha: fade),
-        );
-      }
+    for (final cell in resolution.targets) {
+      final at = center(cell);
+      final arrival = action.isShape && index == 0
+          ? .10
+          : cardBurst
+          ? .46
+          : .10 + .42 * (at - from).distance / furthest;
+      light.paint(canvas, at, pitch, (t - arrival) / .46);
     }
     if (action.kind == ElementMove.transmute ||
         action.kind == ElementMove.grow) {
       return;
     }
-    if (source == null && !spark) {
+    if (source == null) {
       final outline = Path()
         ..addPolygon(action.path.map(center).toList(), true);
       canvas.drawPath(

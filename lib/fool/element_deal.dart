@@ -145,6 +145,7 @@ class ElementDeal {
     this.legacyShapeMoves = 0,
     this.legacySaltMoves = 0,
     this.legacySquareMoves = 0,
+    this.legacySparkMoves = 0,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements!,
@@ -162,6 +163,7 @@ class ElementDeal {
   final int legacyShapeMoves;
   final int legacySaltMoves;
   final int legacySquareMoves;
+  final int legacySparkMoves;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -949,6 +951,17 @@ class ElementDeal {
               board[i].traceableElement &&
               board[i].base != board[path.first].base,
         )) {
+      if (moves >= legacySparkMoves) {
+        final queue = path.where((i) => board[i].traceableElement).toList();
+        for (var i = 0; i < queue.length; i++) {
+          for (final next in size.neighbours(queue[i])) {
+            if (board[next].traceableElement && cells.add(next)) {
+              queue.add(next);
+            }
+          }
+        }
+        return _resolve(ElementMove.spark, path, cells, {});
+      }
       final rays = <List<int>>[];
       final hits = <int, int>{};
       final cards = <int>{};
@@ -1347,6 +1360,7 @@ class ElementDeal {
     legacyPowerMoves: legacyPowerMoves,
     legacyShapeMoves: legacyShapeMoves,
     legacySaltMoves: legacySaltMoves,
+    legacySparkMoves: legacySparkMoves,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {

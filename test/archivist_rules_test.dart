@@ -57,7 +57,8 @@ void main() {
         expect(d.canContinueElementStroke(stroke), isTrue);
         final action = d.inspect(stroke)!;
         expect(action.kind, ElementMove.spark);
-        expect(action.sparkLines.single, path(d, 'D2 E2 F2'));
+        expect(action.cells, stroke.toSet());
+        expect(d.inspect(stroke.reversed.toList())!.cells, action.cells);
         expect(d.play(stroke), isTrue);
         expect(d.progress[a.base], 1);
         expect(d.progress[b.base], 1);
@@ -65,24 +66,27 @@ void main() {
     }
   });
 
-  test(
-    'a four-element turn sends one spark per segment and can hit Mercury',
-    () {
-      final d = fixture({
-        'B2': ElementTile.copperIngot,
-        'C2': ElementTile.mercury,
-        'D2': ElementTile.salt,
-        'D3': ElementTile.sulfur,
-        'E2': ElementTile.mercury,
-        'F2': ElementTile.water,
-      });
-      final stroke = path(d, 'B2 C2 D2 D3');
-      final action = d.inspect(stroke)!;
-      expect(action.sparkLines, [path(d, 'D2 E2'), path(d, 'D3 D4 D5 D6')]);
-      expect(d.play(stroke), isTrue);
-      expect(d.progress[ElementTile.mercury], 2);
-    },
-  );
+  test('mixed fire follows branches around corners and stops at gaps and diagonals', () {
+    final d = fixture({
+      'B2': ElementTile.copperIngot,
+      'C2': ElementTile.mercury,
+      'D2': ElementTile.salt,
+      'D3': ElementTile.sulfur,
+      'E2': ElementTile.mercury,
+      'F2': ElementTile.water,
+      'E1': ElementTile.copperOre,
+      'F1': ElementTile.sulfur,
+      'A3': ElementTile.sulfur,
+      'D5': ElementTile.salt,
+    });
+    final stroke = path(d, 'B2 C2 D2 D3');
+    final action = d.inspect(stroke)!;
+    expect(action.cells, path(d, 'B2 C2 D2 D3 E2 E1 F1').toSet());
+    expect(d.inspect(path(d, 'C2 D2'))!.cells, action.cells);
+    expect(d.inspect(path(d, 'D2 D3'))!.firstImpact, action.cells);
+    expect(d.play(stroke), isTrue);
+    expect(d.progress[ElementTile.mercury], 2);
+  });
 
   test('stages and wildcards never create another element', () {
     final d = fixture({

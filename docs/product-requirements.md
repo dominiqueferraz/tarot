@@ -181,7 +181,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Stretch | Eligible levels |
 |---|---|
 | 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water, the sole exception. |
-| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches sparks as part of Sulfur at 025 and uses 036 for practice. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
+| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches mixed fire as part of Sulfur at 025 and uses 036 for practice. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
 | Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant at five-level intervals. Levels 075 and 100 are encounters. |
 | Playable bridge, 101–120 | Open the chapter at 101. Count ten levels to the next eligible debut at 111. The five-level transition from the orchard establishes this cadence. |
 | Playable foundry, 121–140 | Tin at 121 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
@@ -224,7 +224,7 @@ Choose the quotas and move budget together. Follow the [campaign goal rules](mec
 
 ## Level validation
 
-Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). In the element prologue verify that 002 teaches a square around a fixed obstacle and 011 demonstrates all three forms of Salt. At 016 verify that the first hint names Purification and the Cups diamond hits the enclosed grain and both distant grains. At 025 verify that City Gate collects fresh Sulfur, sends a spark from the mixed trace and shows the remaining powder kindle and burn away without scoring for burnout. In the ranked archive 002 teaches leaping over water.
+Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). In the element prologue verify that 002 teaches a square around a fixed obstacle and 011 demonstrates all three forms of Salt. At 016 verify that the first hint names Purification and the Cups diamond hits the enclosed grain and both distant grains. At 025 verify that City Gate collects fresh Sulfur, ignites the entire connected group on the mixed trace and shows the remaining powder kindle and burn away without scoring for burnout. In the ranked archive 002 teaches leaping over water.
 
 Verify the [rank goal rules](mechanics.md#playable-fool-prologue) against the opening, guide moves and every fall on saved routes, including cascades after a counter reaches zero.
 

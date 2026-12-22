@@ -34,7 +34,7 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 
 | Level | First appearance |
 |---|---|
-| 025 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to send a spark ahead before the remaining powder burns away. |
+| 025 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to ignite their connected group before the remaining powder burns away. |
 | 031 | Stone walls. Hit a wall with the pips of a numbered card. |
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |

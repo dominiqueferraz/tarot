@@ -115,7 +115,7 @@ void main() {
     },
   );
 
-  test('a spark can collect rank goals through a cascade', () {
+  test('mixed fire leaves adjacent numbered cards unarmed', () {
     final d = _deal(
       ['CCOS', 'auW.', 'OCSW', 'SSWu'],
       cards: {'C2': 2, 'C3': 3},
@@ -123,9 +123,10 @@ void main() {
       goals: {'2': 1, '3': 1},
     );
     final path = ['A2', 'B2'].map(d.size.parseCell).toList();
-    expect(d.gains(d.inspect(path)!), 2);
+    expect(d.gains(d.inspect(path)!), 0);
     expect(d.play(path), true);
-    expect(d.progress, {ElementTile.two: 1, ElementTile.three: 1});
+    expect(d.progress[ElementTile.two] ?? 0, 0);
+    expect(d.progress[ElementTile.three] ?? 0, 0);
   });
 
   test('entering a wildcard and dealing a trump grant no rank progress', () {
@@ -292,29 +293,22 @@ void main() {
     expect(d.inspect(corners)?.kind, ElementMove.rectangle);
   });
 
-  test(
-    'only an unlocked mixed trace sparks, once along each straight segment',
-    () {
-      const board = ['au..', 'WaWW', 'W#3OW', 'WOWW'];
-      final d = _deal(board, mixed: true), locked = _deal(board);
-      final at = d.size.parseCell;
-      final path = ['A1', 'B1', 'B2'].map(at).toList();
-      expect(locked.inspect(path), isNull);
-      final a = d.inspect(path)!;
-      expect(a.kind, ElementMove.spark);
-      expect(a.sparkLines, [
-        [at('B1')],
-        [at('B2'), at('B3')],
-      ]);
-      expect(a.sparkHits, {at('B2'): at('B3')});
-      expect(d.play(path), true);
-      expect(d.wallStrengthAt(at('B3')), 1);
-      expect(d.progress[ElementTile.sulfur], 1);
-      expect(d.progress[ElementTile.salt], 2);
-    },
-  );
+  test('mixed fire leaves the wall beyond the trace intact', () {
+    const board = ['au..', 'WaWW', 'W#3OW', 'WOWW'];
+    final d = _deal(board, mixed: true), locked = _deal(board);
+    final at = d.size.parseCell;
+    final path = ['A1', 'B1', 'B2'].map(at).toList();
+    expect(locked.inspect(path), isNull);
+    final a = d.inspect(path)!;
+    expect(a.kind, ElementMove.spark);
+    expect(a.cells, path.toSet());
+    expect(d.play(path), true);
+    expect(d.wallStrengthAt(at('B3')), 3);
+    expect(d.progress[ElementTile.sulfur], 1);
+    expect(d.progress[ElementTile.salt], 2);
+  });
 
-  test('sparked cards join the cascade and surviving elements age once', () {
+  test('mixed fire stops at cards and surviving elements age once', () {
     final d = _deal(
       ['CCOS', 'auW.', 'OCSW', 'SSWu'],
       cards: {'C2': 2, 'C3': 3},
@@ -322,10 +316,11 @@ void main() {
     );
     final at = d.size.parseCell;
     final path = [at('A2'), at('B2')], action = d.inspect(path)!;
-    expect(action.sparkHits, {at('B2'): at('C2')});
-    expect(action.resolutions.map((r) => r.origin), [null, at('C2'), at('C3')]);
+    expect(action.cells, path.toSet());
+    expect(action.resolutions.single.origin, isNull);
     expect(d.play(path), true);
-    expect(d.progress[ElementTile.sulfur], 2);
+    expect(d.progress[ElementTile.sulfur], 1);
+    expect(d.board[at('D4')], ElementTile.kindling);
   });
 
   test(

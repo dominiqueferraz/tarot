@@ -420,19 +420,13 @@ class _ElementDemo extends StatelessWidget {
                             }.map(at).toList(),
                             tip,
                             time < .54,
-                            phase == 0
-                                ? []
-                                : [
-                                    if (action.kind == ElementMove.spark &&
-                                        index == 0)
-                                      for (final hit
-                                          in action.sparkHits.entries)
-                                        (at(hit.key), at(hit.value))
-                                    else if (origin != null)
-                                      for (final i in targets)
-                                        (at(origin), at(i)),
-                                  ],
-                            action.kind == ElementMove.spark && index == 0,
+                            [
+                              if (phase > 0 && origin != null)
+                                for (final i in targets) (at(origin), at(i)),
+                            ],
+                            action.kind == ElementMove.spark && index == 0
+                                ? targets.map(at)
+                                : const <Offset>[],
                             phase,
                             pitch,
                             artwork,
@@ -457,14 +451,14 @@ class _HelpGesture extends CustomPainter {
     this.tip,
     this.tracing,
     this.rays,
-    this.spark,
+    this.flames,
     this.phase,
     this.pitch,
     this.artwork,
   );
   final List<Offset> line, occupied;
   final List<(Offset, Offset)> rays;
-  final bool spark;
+  final Iterable<Offset> flames;
   final Offset tip;
   final bool tracing;
   final double phase, pitch;
@@ -483,9 +477,11 @@ class _HelpGesture extends CustomPainter {
       _paintGuideHand(canvas, size, artwork, tip, pitch, occupied);
     }
     if (!tracing) {
-      brush.color = (spark ? blue : traceCopper).withValues(
-        alpha: .8 * (1 - phase),
-      );
+      if (flames.isNotEmpty) {
+        _paintMixedFire(canvas, flames, pitch, phase);
+        return;
+      }
+      brush.color = traceCopper.withValues(alpha: .8 * (1 - phase));
       for (final (from, to) in rays) {
         canvas.drawLine(
           from,
@@ -620,7 +616,7 @@ class _ReservePlacementDemo extends StatelessWidget {
                         tip,
                         true,
                         const [],
-                        false,
+                        const [],
                         0,
                         pip.width,
                         artwork,

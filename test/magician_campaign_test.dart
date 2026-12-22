@@ -83,16 +83,16 @@ void main() {
   test('City Gate burns only the original Sulfur during the lesson', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '025'));
     final at = deal.size.parseCell;
-    final original = {'E4', 'F5'}.map(at).toSet();
+    final original = {'F5'}.map(at).toSet();
     for (final path in deal.level.guide) {
       final stroke = deal.inspect(path)!;
       if (deal.moves == 1) {
         expect(stroke.kind, ElementMove.spark);
-        expect(stroke.sparkHits, {at('D4'): at('G4')});
+        expect(stroke.cells, {'C4', 'D4', 'C5', 'E4'}.map(at).toSet());
       }
       expect(stroke.burnouts, deal.moves == 3 ? original : isEmpty);
       expect(deal.play(path, showSpread: true), isTrue);
-      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 3);
+      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 4);
     }
     expect(deal.board[at('F1')], ElementTile.sulfur);
   });
@@ -174,7 +174,9 @@ void main() {
               );
             }
           }
-          if (entry.key == '037') expect(stroke.sparkLines.length, 3);
+          if (entry.key == '037') {
+            expect(stroke.cells, containsAll(stroke.path));
+          }
         });
       }
     },

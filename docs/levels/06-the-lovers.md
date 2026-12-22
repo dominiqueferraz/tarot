@@ -10,7 +10,7 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 |---|---|---|---|---|
 | 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
 | 142 · The Far Bank. Flash a hello across the river. | Practice | 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
-| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Send a spark up or down the left bank. A5–A4 opens the A2–G3 rectangle for a suit sweep. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Join the elements at A5–A4 to clear the group along the left bank. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | 2 | Transmute | Use F3 to prepare wildcards, fire E3 for two Twos, or start with A5 to open A2–F5 around four Silver. |
 | 146 · Eight Oars. Try the new oars. | Rank rise | 4 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
@@ -25,8 +25,8 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 | 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | 2 | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
 | 157 · A Promise. Take my word across the water. | Reprise | 2 | Attraction, Rite | Draw either Seven to C4. C7 brings a second Seven into the chain, while B3 leaves F4 ready for a follow-up. |
-| 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | 6 | Grow, Attraction | Send G3–F3 through Salt and Sulfur to fire one Six, or draw A4 to C4 immediately and keep the Empress for the next fall. |
-| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | 4, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. The longer H4–G2 spark leaves a Four to draw against the Iron before using Order. |
+| 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | 6 | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |
+| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | 4, Iron | Order, Attraction | Start with G2–H2 and fire G3 to collect the opposite Silver. Save a Four to draw against the Iron before using Order. |
 | 160 · The River Dance. Take my hand. Let the river lead. | Encounter | 4 | Attraction, Rite | F5 reaches the Five at C6 by reflection. Drawing F5 to D4 instead fires both Eights and opens a long Cup trace into C3. |
 
 ## Replay evidence
@@ -35,26 +35,26 @@ Each deal asks for Salt, Sulfur, Silver and firings of the listed rank, in any s
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
-| 141 | 9★★★ | 11★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 9★★★ |
-| 142 | 20★★★ | 36★† | 24★★★ | C6 B6 A6 A7 → F4 | 36★† | 6 Salt, 9 Sulfur, 2 Threes, 2 Silver | 24★★★ |
-| 143 | 15★★★ | 11★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
-| 144 | 10★★★ | 11★★★ | 10★★★ | E5 → C4 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 10★★★ |
-| 145 | 19★★★ | 15★★★ | 15★★★ | C1 B1 → F2 | 29★† | 2 Salt, 5 Sulfur, 5 Twos, 3 Silver | 15★★★ |
+| 141 | 10★★★ | 12★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 35★† |
+| 142 | 20★★★ | 36★† | 20★★★ | B5 B6 C6 C7 → F4 | 36★† | 6 Salt, 6 Sulfur, 2 Threes, 3 Silver | 36★† |
+| 143 | 15★★★ | 10★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
+| 144 | 11★★★ | 15★★★ | 18★★ | C3 → F3 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 11★★★ |
+| 145 | 12★★★ | 19★★★ | 28★ | C4 B4 → E3 | 29★† | 2 Sulfur, 4 Twos, 3 Silver | 28★ |
 | 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
-| 147 | 6★★★ | 35★ | 16★★★ | F2 F3 → A5 | 36★† | 3 Salt, 1 Six | 9★★★ |
-| 148 | 11★★★ | 36★† | 11★★★ | E1 G1 G5 E5 E1 → G4 | 36★† | 6 Salt, 3 Sulfur, 3 Fours, 3 Silver | 11★★★ |
-| 149 | 7★★★ | 7★★★ | 7★★★ | B2 A2 A3 → F1 F2 G2 | 13★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 9★★ |
-| 150 | 14★★★ | 15★★★ | 14★★★ | F5 → F1 G1 G2 F2 F1 | 36★† | 8 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 14★★★ |
-| 151 | 15★★★ | 20★★★ | 15★★★ | E6 E5 E4 F4 → C2 | 36★† | 6 Salt, 4 Sulfur, 3 Fives, 3 Silver | 15★★★ |
-| 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 2 Salt, 6 Sulfur, 5 Threes | 36★† |
-| 153 | 8★★★ | 14★★★ | 14★★★ | H5 G5 → A2 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 14★★★ |
-| 154 | 9★★★ | 13★ | 10★★★ | C5 F3 → B7 B6 A6 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
-| 155 | 18★★★ | 31★† | 18★★★ | B4 B5 B6 B7 → D2 | 31★† | 4 Salt, 8 Sulfur, 3 Twos | 18★★★ |
-| 156 | 16★★★ | 10★★★ | 10★★★ | F3 F2 → C1 D1 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 10★★★ |
+| 147 | 6★★★ | 19★★★ | 6★★★ | D3 → C5 | 36★† | 2 Salt, 1 Six, 2 Silver | 6★★★ |
+| 148 | 10★★★ | 36★† | 36★† | D3 → B5 | 36★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver | 36★† |
+| 149 | 8★★★ | 6★★★ | 8★★★ | B2 A2 A3 → B3 | 14★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 8★★★ |
+| 150 | 14★★★ | 13★★★ | 21★★★ | G6 → B3 | 36★† | 7 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 13★★★ |
+| 151 | 15★★★ | 17★★★ | 18★★★ | E6 E5 E4 E3 → A4 B4 C4 | 36★† | 5 Salt, 6 Sulfur, 3 Fives, 3 Silver | 16★★★ |
+| 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 1 Salt, 2 Sulfur, 6 Threes, 2 Silver | 36★† |
+| 153 | 8★★★ | 16★★★ | 8★★★ | C5 B5 B4 → F3 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 8★★★ |
+| 154 | 9★★★ | 13★ | 9★★★ | C6 G5 → C2 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
+| 155 | 15★★★ | 18★★★ | 15★★★ | B4 B5 B6 B7 → D2 | 31★† | 6 Salt, 8 Sulfur, 3 Twos, 5 Silver | 15★★★ |
+| 156 | 6★★★ | 6★★★ | 27★† | C1 D1 → D7 C6 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
 | 157 | 14★★★ | 18★★★ | 14★★★ | D2 D1 C1 → C1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 14★★★ |
-| 158 | 15★★★ | 36★† | 15★★★ | B7 C7 C6 → C2 | 36★† | 3 Salt, 3 Sixes | 15★★★ |
-| 159 | 10★★★ | 24★† | 10★★★ | G2 H2 → G3 | 24★† | 3 Salt, 4 Fours, 5 Silver, 3 Iron | 10★★★ |
-| 160 | 9★★★ | 15★★★ | 9★★★ | B1 C1 C2 C3 C4 → D4 F5 | 28★† | 7 Salt, 7 Sulfur, 3 Fours, 6 Silver | 9★★★ |
+| 158 | 15★★★ | 16★★★ | 24★★★ | A3 A2 A1 → D1 D2 | 36★† | 3 Salt, 3 Sixes | 22★★★ |
+| 159 | 10★★★ | 24★† | 10★★★ | C7 B5 → C5 E5 E6 C6 C5 | 24★† | 3 Salt, 4 Fours, 5 Silver, 3 Iron | 10★★★ |
+| 160 | 15★★★ | 20★★ | 15★★★ | E3 → D2 | 28★† | 7 Salt, 9 Sulfur, 3 Fours, 6 Silver | 24★ |
 
 ## Earlier free choices before board-wide sweeps
 

@@ -132,14 +132,14 @@ void main() {
     },
   );
 
-  test('a mixed-element spark stops at Iron and bends its first segment', () {
+  test('mixed fire leaves adjacent Iron intact', () {
     final deal = fixture(['CCCCC', 'CCCCC', 'auIIC', 'CCCCC', 'CCCCC']);
     final at = deal.size.parseCell;
     final path = [at('A3'), at('B3')];
     final spark = deal.inspect(path)!;
-    expect(spark.sparkHits, {at('B3'): at('C3')});
+    expect(spark.cells, path.toSet());
     expect(deal.play(path), isTrue);
-    expect(deal.board[at('C3')], ElementTile.warpedIron);
+    expect(deal.board[at('C3')], ElementTile.iron);
     expect(deal.board[at('D3')], ElementTile.iron);
   });
 

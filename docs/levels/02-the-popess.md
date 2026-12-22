@@ -14,22 +14,22 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 |---|---|---|---|
 | 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Let one bead touch Salt and the burning powder together. Follow the newly silvered bottom shelf before it takes another pip. |
 | 052 · Quarantine Niche | Practice | Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
-| 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A spark lets the traveller work on the powder first. |
+| 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A mixed trace lets the traveller work on the powder first. |
 | 054 · Wax Cabinet | Combination | Salt, Sulfur, Twos | Turn the mixed trace at the wax shelf or open the upper-right rectangle to bring the Fool into the room. |
 | 055 · Book Returns | Rest | Salt, Sulfur, Threes | Use the Swords diamond for Purification or close a rectangle. Keep Cups for the next fill. |
 | 056 · Frost Window | Debut · ice | Salt, Sulfur, Fours | Finish the Cup trace in the icy corner. Use that same Cup as a corner of the newly available rectangle. |
-| 057 · Specimen Drawer | Practice | Salt, Sulfur, Fours | Hit the frozen specimen from the side with the Four, or send the spark along the shelf before spending the card. |
+| 057 · Specimen Drawer | Practice | Salt, Sulfur, Fours | Hit the frozen specimen from the side with the Four, or collect the connected elements before spending the card. |
 | 058 · Surveyor’s Desk | Reprise | Salt, Sulfur, Threes | Choose between the Coin diamond for Purification and a direct shot from the numbered card. |
-| 059 · Cold Stair | Combination | Salt, Sulfur, Fours | The Four reaches down the stair before the powder ages. A mixed trace spends some of that powder to reach farther. |
-| 060 · Warming Room | Rest | Salt, Sulfur, Twos | Close F3–G4–F5–E4 to hit Salt and chip the wall from across the room, or bend a mixed trace around the stove for several sparks. |
+| 059 · Cold Stair | Combination | Salt, Sulfur, Fours | The Four reaches down the stair before the powder ages. A mixed trace collects the connected powder. |
+| 060 · Warming Room | Rest | Salt, Sulfur, Twos | Close F3–G4–F5–E4 to hit Salt and chip the wall from across the room, or bend a mixed trace around the stove to burn the connected group. |
 | 061 · Rose Compass | Debut · Five | Salt, Sulfur, Fives | Fill the ordinary blank with five Wands. Its ring catches the diagonal Salt and the diagonal card beyond the Four’s cross. |
 | 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. |
-| 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Spending Salt on a spark changes the shelf supporting the shot. |
+| 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Using Salt in a mixed trace changes the shelf supporting the shot. |
 | 064 · Instrument Case | Combination | Salt, Sulfur, Fours | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
 | 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
 | 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
 | 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The opening book can reach the other end of the stand after a turn. |
-| 068 · Two Aisles | Combination | Salt, Sulfur, stone, Fours | Fill the blank from the lower aisle, or send a straight spark through the powder before the long Four breaks the wall. |
+| 068 · Two Aisles | Combination | Salt, Sulfur, stone, Fours | Fill the blank from the lower aisle, or collect the connected powder before the long Four breaks the wall. |
 | 069 · Binding Loft | Reprise | Salt, Sulfur, Twos | Thaw the binding corner to close the sheet. The Magician can supply a missing match elsewhere in the loft. |
 | 070 · Tea Alcove | Rest | Salt, Sulfur, Threes | Use the diamond around the teacup or leave it intact. Three Coins can reach the stamp at F3 from F2 through G2 and G3. |
 | 071 · Split Seal | Debut · cracked blank | Salt, Sulfur, Fours | Three Cups fire diagonally from the seal. Four Wands reach the far catch on the same row. |
@@ -45,37 +45,37 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 12 |
-| 052 | 12★★★ | 11★★★ | 11★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 5 Salt, 7 Sulfur, 5 Threes | 12★★★ | 15 / 24 |
-| 053 | 17★★★ | 21★★★ | 21★★★ | B3 → E2 | 33★† | 4 Salt, 4 Sulfur, 4 Fours | 21★★★ | 17 / 21 |
-| 054 | 11★★★ | 17★★ | 17★★ | C3 B3 B2 C2 → F1 G1 | 22★† | 12 Salt, 11 Sulfur, 5 Twos | 22★† | 11 / 17 |
-| 055 | 14★★★ | 22★ | 14★★★ | D3 D2 C2 B2 → B2 F2 F4 B4 B2 | 26★† | 5 Salt, 6 Sulfur, 5 Threes | 22★ | 14 / 22 |
-| 056 | 10★★★ | 11★★★ | 10★★★ | D3 D4 C4 → A4 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 10★★★ | 11 / 10 |
-| 057 | 8★★★ | 10★★★ | 10★★★ | C2 B2 → B3 | 27★† | 2 Salt, 3 Fours | 8★★★ | 14 / 16 |
-| 058 | 18★★★ | 20★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 31★† | 13 Salt, 11 Sulfur, 4 Threes | 18★★★ | 20 / 18 |
-| 059 | 18★★★ | 23★★★ | 23★★★ | B2 C2 D2 → B1 C1 | 36★† | 11 Salt, 10 Sulfur, 6 Fours | 23★★★ | 26 / 23 |
-| 060 | 17★★★ | 17★★★ | 17★★★ | C3 C2 D2 D3 → B2 C2 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 17★★★ | 17 / 17 |
-| 061 | 6★★★ | 17★★★ | 17★★★ | C7 D7 → G3 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
-| 062 | 14★★★ | 26★★ | 14★★★ | F2 → D4 | 35★† | 10 Salt, 2 Fives | 14★★★ | 35 / 14 |
-| 063 | 14★★★ | 21★★★ | 14★★★ | B2 C2 D2 → B3 | 36★† | 2 Salt, 2 Sulfur, 2 Walls, 4 Fours | 14★★★ | 21 / 14 |
-| 064 | 16★★★ | 19★★★ | 16★★★ | C2 B2 → B3 | 32★† | 12 Salt, 11 Sulfur, 6 Fours | 19★★★ | 19 / 16 |
-| 065 | 18★★★ | 19★★★ | 18★★★ | E2 → E2 E1 D1 | 29★† | 9 Salt, 8 Sulfur, 5 Fours | 18★★★ | 29 / 18 |
-| 066 | 17★★★ | 18★★★ | 17★★★ | B3 C3 D3 → E1 F1 | 31★† | 2 Salt, 6 Sulfur, 4 Twos | 17★★★ | 16 / 17 |
-| 067 | 8★★★ | 9★★★ | 8★★★ | A2 E2 E3 A3 A2 → C3 | 15★† | 4 Salt, 4 Sulfur, 3 Threes | 8★★★ | 9 / 8 |
-| 068 | 14★★★ | 27★ | 27★ | F1 F2 E2 E1 → B2 A2 | 28★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 27★ | 14 / 27 |
-| 069 | 18★★★ | 25★ | 18★★★ | B2 C2 D2 → D3 E3 E2 | 28★† | 11 Salt, 10 Sulfur, 6 Twos | 18★★★ | 25 / 22 |
-| 070 | 16★★★ | 17★★★ | 16★★★ | F2 → A2 B2 B1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 16★★★ | 17 / 16 |
-| 071 | 10★★★ | 11★★★ | 11★★★ | F3 → D2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 11★★★ | 11 / 10 |
-| 072 | 16★★★ | 23★★ | 16★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 5 Twos | 23★★ | 30 / 23 |
-| 073 | 18★★★ | 16★★★ | 18★★★ | A6 A5 → C2 B2 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 18★★★ | 16 / 18 |
-| 074 | 13★★★ | 18★★★ | 13★★★ | C3 D3 D2 E2 F2 → C1 C2 D2 D1 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 18★★★ | 18 / 13 |
-| 075 | 10★★★ | 13★★ | 10★★★ | E2 D2 D3 D4 → D7 E7 F7 | 17★† | 9 Salt, 8 Sulfur, 2 Threes | 13★★ | 13 / 10 |
+| 052 | 16★★★ | 14★★★ | 16★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 7 Salt, 7 Sulfur, 5 Threes | 16★★★ | 13 / 15 |
+| 053 | 17★★★ | 22★★★ | 21★★★ | B3 → E2 | 33★† | 6 Salt, 9 Sulfur, 1 Wall, 4 Fours | 21★★★ | 18 / 32 |
+| 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 21★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 21 |
+| 055 | 16★★★ | 17★★★ | 16★★★ | C2 B2 → B1 C1 C2 B2 B1 | 26★† | 5 Salt, 6 Sulfur, 5 Threes | 24★ | 17 / 18 |
+| 056 | 8★★★ | 11★★★ | 8★★★ | E4 → C2 D2 D3 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 8★★★ | 11 / 34 |
+| 057 | 14★★★ | 16★★★ | 9★★★ | C2 C3 B3 B4 C4 → C4 | 26★† | 5 Salt, 1 Sulfur, 3 Fours | 9★★★ | 20 / 14 |
+| 058 | 18★★★ | 17★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 31★† | 13 Salt, 11 Sulfur, 4 Threes | 18★★★ | 17 / 18 |
+| 059 | 21★★★ | 20★★★ | 21★★★ | A4 A5 B5 → C3 | 36★† | 11 Salt, 11 Sulfur, 6 Fours | 20★★★ | 20 / 34 |
+| 060 | 19★★★ | 18★★★ | 19★★★ | F2 → B1 C1 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 33★ | 18 / 33 |
+| 061 | 6★★★ | 17★★★ | 36★† | E1 D1 → G1 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
+| 062 | 11★★★ | 18★★★ | 20★★★ | F2 → D4 | 35★† | 6 Salt, 1 Sulfur, 3 Fives | 20★★★ | 20 / 26 |
+| 063 | 17★★★ | 16★★★ | 17★★★ | B2 C2 D2 → B3 | 36★† | 6 Salt, 2 Sulfur, 2 Walls, 4 Fours | 17★★★ | 16 / 17 |
+| 064 | 16★★★ | 19★★★ | 19★★★ | C2 B2 → B3 | 32★† | 12 Salt, 11 Sulfur, 6 Fours | 19★★★ | 19 / 19 |
+| 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
+| 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 30★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
+| 067 | 8★★★ | 13★ | 8★★★ | D1 D2 D3 C3 → C3 | 15★† | 10 Salt, 4 Sulfur, 3 Threes | 8★★★ | 13 / 8 |
+| 068 | 15★★★ | 16★★★ | 16★★★ | D8 D7 D6 E6 F6 → D2 | 28★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 16 / 16 |
+| 069 | 17★★★ | 19★★ | 28★† | F3 E3 → C1 E1 E7 C7 C1 | 28★† | 11 Salt, 10 Sulfur, 6 Twos | 17★★★ | 17 / 26 |
+| 070 | 19★★★ | 18★★★ | 19★★★ | F2 → A2 B2 B1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 19★★★ | 18 / 19 |
+| 071 | 10★★★ | 16★★★ | 36★† | D3 D2 D1 → B2 C3 B4 A3 B2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 16★★★ | 16 / 10 |
+| 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 20 |
+| 073 | 18★★★ | 20★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 20 / 18 |
+| 074 | 16★★★ | 15★★★ | 17★★★ | C4 B4 B3 B2 B1 → B4 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 17★★★ | 15 / 25 |
+| 075 | 10★★★ | 13★★ | 10★★★ | B2 B3 C3 C2 → E2 D2 D3 D4 | 17★† | 9 Salt, 7 Sulfur, 2 Threes | 10★★★ | 13 / 15 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 066 | Popess | 15★★★ or 17★★★ | 27★ | C6 on move 4 or C4 on move 1 |
-| 067 | Popess | 11★★ | 12★★ | C4 on move 3 |
+| 066 | Popess | 15★★★ | 25★ | C6 on move 4 |
+| 067 | Popess | 12★★ | 14★ | C4 on move 2 |
 | 075 | Popess | 12★★ | 12★★ | B6 on move 1 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.

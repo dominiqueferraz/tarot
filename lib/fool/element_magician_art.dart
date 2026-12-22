@@ -419,3 +419,96 @@ class _SulfurFlame extends CustomPainter {
   @override
   bool shouldRepaint(_SulfurFlame old) => old.progress != progress;
 }
+
+void _paintMixedFire(
+  Canvas canvas,
+  Iterable<Offset> cells,
+  double pitch,
+  double t,
+) {
+  for (final (i, point) in cells.indexed) {
+    final local = (t - .18 * i / cells.length) / .82;
+    if (local < 0 || local >= 1) continue;
+    _paintFlame(
+      canvas,
+      point,
+      pitch * (.52 + .42 * math.sin(local * math.pi)),
+      local,
+      i,
+    );
+  }
+}
+
+void _paintFlame(
+  Canvas canvas,
+  Offset at,
+  double side,
+  double progress,
+  int cell,
+) {
+  final fade = const Interval(.68, 1).transform(progress);
+  final wave = progress * 3 * math.pi + cell * 2.4;
+  final curl = math.sin(wave);
+  final flicker = math.cos(wave);
+  final tip = 49 + 10 * curl;
+  final brush = Paint();
+  void fill(Path path, Color color) {
+    canvas.drawPath(path, brush..color = color.withValues(alpha: 1 - fade));
+  }
+
+  canvas.save();
+  canvas.translate(at.dx, at.dy);
+  canvas.scale(side / 100);
+  canvas.translate(-50, -50);
+  canvas.translate(50, 89 - 26 * fade);
+  canvas.scale(1 - .48 * fade, .76 + .24 * math.sin(progress * math.pi));
+  canvas.translate(-50, -89);
+  fill(
+    Path()
+      ..moveTo(50, 89)
+      ..cubicTo(15, 89, 22, 59, 15 + 4 * flicker, 44 + 7 * curl)
+      ..quadraticBezierTo(29, 49, 34, 60)
+      ..cubicTo(28, 35, 55 - 9 * curl, 31, tip, 5 + 4 * flicker)
+      ..cubicTo(73, 25, 55, 39, 65, 47)
+      ..quadraticBezierTo(74, 40, 76 - 5 * curl, 27 - 6 * flicker)
+      ..cubicTo(88, 54, 85, 88, 50, 89)
+      ..close(),
+    const Color(0xFFBA3815),
+  );
+  fill(
+    Path()
+      ..moveTo(50, 85)
+      ..quadraticBezierTo(30, 84, 27, 60)
+      ..quadraticBezierTo(33, 67, 41, 68)
+      ..cubicTo(34, 48, 54, 43, 51 + 5 * curl, 25 + 5 * flicker)
+      ..cubicTo(62, 41, 50, 52, 63, 61)
+      ..quadraticBezierTo(72, 57, 76, 47 - 5 * curl)
+      ..quadraticBezierTo(80, 83, 50, 85)
+      ..close(),
+    const Color(0xFFFF961F),
+  );
+  fill(
+    Path()
+      ..moveTo(50, 82)
+      ..cubicTo(35, 78, 51, 63, 49 - 4 * curl, 49 + 6 * flicker)
+      ..quadraticBezierTo(58, 57, 57, 70)
+      ..lineTo(65, 64)
+      ..quadraticBezierTo(63, 82, 50, 82)
+      ..close(),
+    const Color(0xFFFFF5A5),
+  );
+  for (final side in [-1, 1]) {
+    final age = (progress + .37 * side + cell * .31) % 1;
+    final radius = 3.5 * math.sin(age * math.pi);
+    final x = 50 + side * (27 + 9 * age);
+    final y = (side < 0 ? 43 : 30) - 32 * age;
+    fill(
+      Path()
+        ..moveTo(x, y - 2 * radius)
+        ..quadraticBezierTo(x + 2 * radius, y + radius, x, y + radius)
+        ..quadraticBezierTo(x - 2 * radius, y + radius, x, y - 2 * radius),
+      const Color(0xFFE85810),
+    );
+  }
+  canvas.restore();
+}

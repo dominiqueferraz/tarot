@@ -11,9 +11,9 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 | Place and errand | Role | Rank | Opening decision and payoff |
 |---|---|---|---|
 | 101 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | 2 | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
-| 102 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | 3 | Take the mixed trace through D3–E4 or fire the Three at D4 to bend the bars. Keep Swords together for the stamp at D5. |
-| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | 4 | Turn the spark through C4–D4–D5–C5 to collect both powders and bend E4. The Four at G4 also bends E4 and earns rank credit, leaving the powder for another stroke. |
-| 104 · Powder Barge. Unload the barge before it sneezes. | Combination | 3 | Send a spark from B2 to bend C4 on the barge. The Four at E5 instead bends C5 and collects both pieces of Copper before they cool. |
+| 102 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | 3 | Collect the powders at D3–E4 or fire the Three at D4 to bend the bars. Keep Swords together for the stamp at D5. |
+| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | 4 | Trace C4–D4–D5–C5 to collect both powders. The Four at G4 bends E4 and earns rank credit, leaving the powder for another stroke. |
+| 104 · Powder Barge. Unload the barge before it sneezes. | Combination | 3 | Join the powders from B2 to clear the group beside the barge. The Four at E5 instead bends C5 and collects both pieces of Copper before they cool. |
 | 105 · Watchman’s Step. Clear the steps. Look out, lookout! | Rest | 2 | Fire the Two at C3 or sweep Cups to change the next shot. |
 | 106 · Scaffolder’s Walk. Free the braces. No wobbles on my watch. | Press reprise | 4 | Put four Cups into the press at D4 before firing, or spend the ready Four at D5 for two Salt and a bent brace at D3. |
 | 107 · Low Arch. Duck. That goes for my crown too. | Combination | 6 | Compare the Cups sweep with a direct shot from the Six near D3. |
@@ -37,44 +37,44 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed numbered rank. Po
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 101 | 9★★★ | 17★★★ | 9★★★ | C2 B2 A2 → C3 B3 B2 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 9★★★ | 17 / 9 |
-| 102 | 21★★★ | 20★★★ | 20★★★ | D4 → D4 D3 | 34★† | 7 Sulfur, 5 Threes, 2 Iron | 21★★★ | 21 / 24 |
-| 103 | 6★★★ | 8★★★ | 8★★★ | G5 G6 F6 F7 → F4 G4 G5 F5 F4 | 24★† | 1 Four, 2 Iron | 6★★★ | 7 / 6 |
-| 104 | 14★★★ | 13★★★ | 13★★★ | B2 C2 C3 → D6 | 22★† | 3 Salt, 1 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 17 / 14 |
-| 105 | 16★★★ | 19★★ | 19★★ | B3 B4 → D3 | 25★† | 7 Salt, 7 Sulfur, 5 Twos, 2 Iron | 17★★ | 19 / 16 |
-| 106 | 13★★★ | 15★★★ | 15★★★ | D4 → F2 | 32★† | 6 Salt, 4 Sulfur, 4 Fours, 2 Iron | 18★★★ | 18 / 13 |
-| 107 | 14★★★ | 18★★★ | 14★★★ | A3 B3 B5 A5 A3 → B5 | 35★† | 3 Sulfur, 2 Sixes, 3 Iron | 14★★★ | 23 / 14 |
-| 108 | 18★★★ | 17★★★ | 15★★★ | E5 F5 → B3 C3 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 17★★★ | 17 / 15 |
-| 109 | 9★★★ | 14★† | 14★† | G2 G1 F1 → F3 F2 E2 D2 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 10★★ | 13 / 13 |
-| 110 | 17★★★ | 20★★ | 22★ | B2 B3 C3 → C4 | 27★† | 3 Salt, 3 Sulfur, 5 Twos, 2 Iron | 17★★★ | 20 / 17 |
-| 111 | 18★★★ | 16★★★ | 16★★★ | D2 C2 B2 → A2 D2 D5 A5 A2 | 31★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 16★★★ | 19 / 16 |
-| 112 | 15★★★ | 20★★ | 20★★ | E4 → F4 F3 | 25★† | 1 Salt, 3 Sulfur, 4 Twos | 20★★ | 16 / 20 |
-| 113 | 9★★★ | 20★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 20 / 13 |
-| 114 | 24★★★ | 33★ | 12★★★ | B5 C5 D5 → B4 | 36★† | 5 Salt, 1 Sulfur, 2 Sixes, 3 Iron | 30★ | 30 / 12 |
-| 115 | 13★★★ | 26★ | 13★★★ | E2 → C2 D2 E2 E3 | 28★† | 8 Salt, 9 Sulfur, 4 Threes, 2 Iron | 21★★ | 26 / 13 |
-| 116 | 12★★★ | 32★† | 12★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 1 Salt, 5 Fours, 3 Iron | 16★★★ | 26 / 16 |
-| 117 | 4★★★ | 8★ | 8★ | F1 E1 → B4 | 9★† | 6 Salt, 5 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 4 / 6 |
-| 118 | 15★★★ | 30★ | 30★ | F6 E6 → D4 | 34★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 30★ | 26 / 30 |
-| 119 | 18★★★ | 23★ | 23★ | B3 B4 → C4 | 28★† | 8 Salt, 5 Sulfur, 5 Twos, 2 Iron | 23★ | 18 / 23 |
-| 120 | 16★★★ | 33★ | 16★★★ | H3 H2 H1 G1 F1 → F2 | 35★† | 1 Sulfur, 5 Fours, 1 Iron | 16★★★ | 33 / 16 |
+| 101 | 12★★★ | 15★★★ | 35★† | F1 F2 → B3 C3 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 35★† | 15 / 35 |
+| 102 | 22★★★ | 26★★ | 23★★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 26★★ | 24 / 23 |
+| 103 | 5★★★ | 18★★ | 5★★★ | C5 D5 D4 C4 → G4 | 24★† | 8 Salt, 3 Sulfur, 3 Fours, 3 Iron | 5★★★ | 11 / 5 |
+| 104 | 14★★★ | 14★★★ | 14★★★ | D3 → E1 D1 C1 | 22★† | 3 Salt, 2 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 22 / 17 |
+| 105 | 16★★★ | 16★★★ | 16★★★ | B3 B4 → D3 | 25★† | 7 Salt, 7 Sulfur, 5 Twos, 2 Iron | 16★★★ | 16 / 19 |
+| 106 | 16★★★ | 16★★★ | 15★★★ | A3 B3 C3 C4 D4 → D5 | 32★† | 6 Salt, 4 Sulfur, 4 Fours, 2 Iron | 16★★★ | 29 / 15 |
+| 107 | 23★★★ | 14★★★ | 23★★★ | A4 B4 B5 A5 A4 → E4 | 35★† | 5 Salt, 1 Sulfur, 4 Sixes, 3 Iron | 23★★★ | 23 / 25 |
+| 108 | 14★★★ | 19★★ | 18★★★ | E5 F5 → C2 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 18★★★ | 19 / 18 |
+| 109 | 9★★★ | 14★† | 14★† | E5 → F2 F1 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 14★† | 12 / 9 |
+| 110 | 17★★★ | 22★ | 22★ | B2 B3 C3 → C4 | 27★† | 3 Salt, 3 Sulfur, 5 Twos, 2 Iron | 17★★★ | 22 / 17 |
+| 111 | 19★★★ | 19★★★ | 21★★ | B1 A1 → B1 C1 | 31★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 20★★★ | 19 / 20 |
+| 112 | 15★★★ | 20★★ | 20★★ | E4 → F4 F3 | 25★† | 6 Salt, 4 Sulfur, 4 Twos, 3 Iron | 20★★ | 16 / 20 |
+| 113 | 11★★★ | 16★★★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 16 / 13 |
+| 114 | 18★★★ | 32★ | 17★★★ | C1 C2 C3 B3 A3 → A3 | 36★† | 5 Salt, 2 Sixes, 3 Iron | 17★★★ | 27 / 19 |
+| 115 | 13★★★ | 26★ | 13★★★ | E2 → C2 D2 E2 E3 | 28★† | 7 Salt, 9 Sulfur, 4 Threes, 2 Iron | 13★★★ | 26 / 13 |
+| 116 | 17★★★ | 19★★★ | 20★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 3 Salt, 5 Sulfur, 5 Fours, 3 Iron | 20★★★ | 20 / 20 |
+| 117 | 4★★★ | 8★ | 4★★★ | D2 → B3 | 9★† | 6 Salt, 5 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 5 / 8 |
+| 118 | 16★★★ | 25★★ | 16★★★ | F8 F7 E7 D7 D6 → A2 C2 C3 A3 A2 | 35★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 16★★★ | 25 / 25 |
+| 119 | 17★★★ | 21★★ | 18★★★ | C2 B2 → C5 | 28★† | 3 Salt, 6 Sulfur, 5 Twos, 2 Iron | 18★★★ | 24 / 21 |
+| 120 | 14★★★ | 33★ | 19★★★ | H4 H3 H2 H1 G1 → D3 | 35★† | 1 Salt, 4 Sulfur, 5 Fours, 2 Iron | 19★★★ | 33 / 24 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 108 | Popess | 22★★ | 26★ | F6 on move 6 |
+| 108 | Popess | 19★★ | 27★ | F6 on move 6 |
 | 111 | Emperor | 21★★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
 | 112 | Emperor | 18★★ | 21★ | B3 on move 2 |
-| 113 | Emperor | 14★★★ | 20★ | C2 on move 1 |
-| 114 | Popess | 14★★★ | 29★ | F7 on move 6 |
-| 114 | Emperor | 12★★★ | 30★ | B4 on move 2 |
-| 115 | Emperor | 24★ | 23★ | C3 on move 1 |
-| 116 | Emperor | 19★★★ | 16★★★ | E5 on move 5 |
-| 117 | Empress | 5★★★ | 4★★★ | D2 on move 1 |
-| 117 | Emperor | 4★★★ | 6★★★ | B3 on move 1 |
-| 118 | Emperor | 15★★★ | 30★ | D6 on move 1 |
-| 119 | Emperor | 23★ | 24★ | E3 on move 4 |
-| 120 | Emperor | 23★★★ | 29★ | D4 on move 1 |
+| 113 | Emperor | 14★★★ | 22★ | C2 on move 1 |
+| 114 | Popess | 16★★★ | 34★ | F5 on move 4 |
+| 114 | Emperor | 19★★★ | 35★ | B4 on move 2 |
+| 115 | Emperor | 26★ | 23★ | C3 on move 1 |
+| 116 | Emperor | 16★★★ | 32★† | E5 on move 2 |
+| 117 | Empress | 4★★★ | 8★ | D2 on move 1 |
+| 117 | Emperor | 5★★★ | 7★★ | B3 on move 1 |
+| 118 | Emperor | 16★★★ | 34★ | D6 on move 1 |
+| 119 | Emperor | 21★★ | 24★ | E3 on move 4 |
+| 120 | Emperor | 18★★★ | 18★★★ | D4 on move 1 |
 
 ## Earlier replay and calibration evidence
 

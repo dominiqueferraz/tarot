@@ -18,6 +18,14 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Connected mixed fire
+
+[Mixed fire](../mechanics.md#magician-chapter-elements) affects 025–160. The first two groups of 256 simulated players placed 26 boards outside their target bands. The [catalog](../../assets/puzzles/elements.json) adjusts 18 move limits, seven Salt quotas and five supplies, with some boards receiving more than one change. On 067 Salt was the most frequent unfinished goal. Allowing more live grains made the deal too easy, so the final version also asks for more Salt. On 061 one refill seed accounted for two failed lessons with an unfinished Five goal. Replacing that seed brought the simulated rate from 98.83% to 99.02%.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,430 wins in 81,920 simulated first attempts. All 160 boards met their bands, including 067 at 28.32%. These are simulated results for the tuned catalog. The [replay suite](../../test/element_campaign_test.dart) covers 1,412 saved routes, with a three-star reference clear for every board. Existing saves replay their earlier moves with the previous interaction and retain their original budgets and quotas until retry.
+
+The [move-order checks](../../test/element_move_orders_test.dart) verified a winning alternative at each free reference turn and two scoring strokes in either order on all 160 boards. The [touch replay](../../test/element_board_ui_test.dart) cleared 001–160 at 393 × 852 logical pixels using the Android widget configuration with reduced motion. The engraved Orchard Gate animation was checked separately with motion enabled. These checks did not cover physical devices.
+
 ### Follow-up squares
 
 After a square or rectangle, the [refill check](../mechanics.md#playable-fool-prologue) aims for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.

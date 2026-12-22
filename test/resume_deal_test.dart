@@ -269,6 +269,35 @@ void main() {
     },
   );
 
+  test('old mixed hits replay only for the saved moves', () async {
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[24], 9);
+    final old = ElementDeal(puzzle, legacySparkMoves: 2);
+    final current = ElementDeal(puzzle);
+    final actions = <List<Object>>[];
+    for (final path in old.level.guide.take(2)) {
+      expect(old.play(path), isTrue);
+      expect(current.play(path), isTrue);
+      actions.add([path, false, false]);
+    }
+    expect(old.board, isNot(current.board));
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([8, '025', actions, null, 9, 0, 0, 0, 0]),
+      catalog,
+      24,
+      (value) async => saved = value,
+    )!;
+    final deal = active.elements!;
+    expect(deal.board, old.board);
+    final next = deal.lesson!;
+    expect(deal.play(next), isTrue);
+    active.move(next);
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements!;
+    expect(restored.board, deal.board);
+    expect(restored.legacySparkMoves, 2);
+  });
+
   test('the saved Sulfur lesson changes only on retry', () {
     final active = ActiveDeal.restore(
       '[7,"025",[],null,7,0,0,0]',

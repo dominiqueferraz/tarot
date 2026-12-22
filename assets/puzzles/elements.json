@@ -379,6 +379,34 @@
       "151": {"moves": 34},
       "152": {"goals": {"a": 6, "u": 9, "3": 6, "z": 4}},
       "158": {"goals": {"a": 6, "u": 8, "z": 6, "6": 4}}
+    },
+    "9": {
+      "029": {"moves": 29},
+      "035": {"moves": 21},
+      "037": {"moves": 34},
+      "052": {"goals": {"a": 7, "u": 7, "m": 3, "3": 5}},
+      "054": {"moves": 22},
+      "057": {"moves": 27},
+      "061": {"refillSeeds": [1237074043, 3436528177, 3399881888, 3900318519, 1401638571, 3337654498, 3810987558, 2117445717, 2235179073, 3481681627, 1074836641, 3734396209]},
+      "063": {"goals": {"a": 8, "u": 10, "#": 3, "4": 5}},
+      "066": {"moves": 31},
+      "067": {"saltStock": 2, "goals": {"a": 4, "u": 4, "3": 3}},
+      "083": {"moves": 13},
+      "090": {"moves": 24},
+      "097": {"moves": 13},
+      "102": {"moves": 34},
+      "118": {"moves": 34},
+      "125": {"moves": 28},
+      "126": {"moves": 33},
+      "127": {"moves": 31},
+      "135": {"moves": 33},
+      "139": {"saltEvery": 8, "moves": 35},
+      "140": {"moves": 32},
+      "147": {"goals": {"a": 5, "u": 8, "6": 3, "z": 5}},
+      "148": {"goals": {"a": 6, "u": 10, "4": 4, "z": 7, "r": 7}},
+      "149": {"moves": 13},
+      "150": {"goals": {"a": 8, "u": 8, "5": 5, "z": 5, "I": 3}, "saltEvery": 6},
+      "151": {"goals": {"a": 10, "u": 9, "5": 4, "z": 6}, "saltEvery": 6}
     }
   },
   "puzzles": [
@@ -1287,7 +1315,7 @@
       "sulfurEvery": 5,
       "foolArrival": 11,
       "lesson": [],
-      "moves": 29,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurStock": 2,
       "saltStock": 3
@@ -1512,7 +1540,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 21,
+      "moves": 20,
       "difficulty": "hard",
       "sulfurStock": 3
     },
@@ -1578,7 +1606,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -2110,7 +2138,7 @@
         "C1": 3
       },
       "goals": {
-        "a": 7,
+        "a": 9,
         "u": 7,
         "m": 3,
         "3": 5
@@ -2194,7 +2222,7 @@
       "sulfurEvery": 5,
       "foolArrival": 13,
       "lesson": [],
-      "moves": 22,
+      "moves": 21,
       "difficulty": "hard",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -2306,7 +2334,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 27,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 4
@@ -2444,11 +2472,7 @@
         "5": 3
       },
       "seed": 220818,
-      "refillSeeds": [
-        1237074043, 3436528177, 3399881888, 3900318519,
-        1401638571, 3337654498, 3810987558, 2117445717,
-        2235179073, 3481681627, 1074836641, 3734396209
-      ],
+      "refillSeeds": [1237074043, 3436528177, 3399881888, 3900318519, 1401638571, 3337654498, 3810987558, 2813744621, 2235179073, 3481681627, 1074836641, 3734396209],
       "maxRank": 5,
       "saltEvery": 5,
       "sulfurEvery": 5,
@@ -2516,7 +2540,7 @@
         "E5": 2
       },
       "goals": {
-        "a": 8,
+        "a": 7,
         "u": 10,
         "#": 3,
         "4": 5
@@ -2639,7 +2663,7 @@
       "lesson": [
         "C4"
       ],
-      "moves": 31,
+      "moves": 30,
       "difficulty": "normal",
       "sulfurLines": true,
       "popessArrival": 17,
@@ -2666,7 +2690,7 @@
         "C3": 3
       },
       "goals": {
-        "a": 4,
+        "a": 10,
         "u": 4,
         "3": 3
       },
@@ -2681,7 +2705,7 @@
       "sulfurLines": true,
       "popessArrival": 17,
       "sulfurStock": 4,
-      "saltStock": 2
+      "saltStock": 3
     },
     {
       "id": "068",
@@ -3251,7 +3275,7 @@
       "copperEvery": 15,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 13,
+      "moves": 12,
       "difficulty": "superHard",
       "sulfurLines": true,
       "sulfurStock": 4
@@ -3502,7 +3526,7 @@
       "copperEvery": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 25,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
@@ -3762,7 +3786,7 @@
       "copperEvery": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 13,
+      "moves": 12,
       "difficulty": "superHard",
       "sulfurLines": true,
       "magicianArrival": 13,
@@ -3955,7 +3979,7 @@
       "copperEvery": 0,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -4564,7 +4588,7 @@
       "copperEvery": 0,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 34,
+      "moves": 35,
       "difficulty": "normal",
       "sulfurLines": true,
       "emperorArrival": 23,
@@ -4835,7 +4859,7 @@
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 28,
+      "moves": 29,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3,
@@ -4875,7 +4899,7 @@
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -4915,7 +4939,7 @@
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -5243,7 +5267,7 @@
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -5397,13 +5421,13 @@
       },
       "seed": 303654,
       "maxRank": 7,
-      "saltEvery": 8,
+      "saltEvery": 7,
       "sulfurEvery": 5,
       "copperEvery": 10,
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -5450,7 +5474,7 @@
       "tinEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -5733,7 +5757,7 @@
         "C8": 6
       },
       "goals": {
-        "a": 5,
+        "a": 4,
         "u": 8,
         "6": 3,
         "z": 5
@@ -5773,7 +5797,7 @@
         "B4": 4
       },
       "goals": {
-        "a": 6,
+        "a": 5,
         "u": 10,
         "4": 4,
         "z": 7,
@@ -5827,7 +5851,7 @@
       "silverEvery": 9,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 13,
+      "moves": 14,
       "par": 8,
       "twoStarMoves": 10,
       "difficulty": "superHard",
@@ -5855,7 +5879,7 @@
         "C4": 3
       },
       "goals": {
-        "a": 8,
+        "a": 7,
         "u": 8,
         "5": 5,
         "z": 5,
@@ -5863,7 +5887,7 @@
       },
       "seed": 382100,
       "maxRank": 8,
-      "saltEvery": 6,
+      "saltEvery": 5,
       "sulfurEvery": 5,
       "silverEvery": 10,
       "foolArrival": 0,
@@ -5896,14 +5920,14 @@
         "F6": 3
       },
       "goals": {
-        "a": 10,
+        "a": 9,
         "u": 9,
         "5": 4,
         "z": 6
       },
       "seed": 404376,
       "maxRank": 8,
-      "saltEvery": 6,
+      "saltEvery": 5,
       "sulfurEvery": 5,
       "silverEvery": 8,
       "foolArrival": 0,

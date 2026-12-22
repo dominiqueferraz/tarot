@@ -169,7 +169,7 @@ void main() {
         expirations++;
       }
       expect(deal.play(path), isTrue);
-      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 3);
+      expect(deal.progress[ElementTile.sulfur], deal.moves == 1 ? 2 : 4);
       await tester.pumpAndSettle();
       BoardUiHarness.verifyCountdown(tester, deal, find.byType(ElementGoals));
     }
@@ -186,8 +186,11 @@ void main() {
     tester,
   ) async {
     final deal = await open(tester, '076');
-    final path = 'D5 C5 C4 B4 B3'.split(' ').map(deal.size.parseCell).toList();
-    expect(deal.inspect(path)!.sparkLines, hasLength(4));
+    final path = 'B3 B4 C4'.split(' ').map(deal.size.parseCell).toList();
+    expect(
+      deal.inspect(path)!.cells,
+      'B3 B4 C4 D4 C5 D5'.split(' ').map(deal.size.parseCell).toSet(),
+    );
     final pointer = await trace(tester, deal, path);
     await pointer.up();
     await tester.pump();
@@ -203,17 +206,14 @@ void main() {
     }
   });
 
-  testWidgets('mixed stroke shows its sparks and opens the cracked stone', (
-    tester,
-  ) async {
+  testWidgets('mixed fire leaves the cracked stone intact', (tester) async {
     final deal = await open(tester, '036');
     expect(deal.lesson, isNull);
     final path = ['B3', 'C3', 'C4'].map(deal.size.parseCell).toList();
     final move = deal.inspect(path)!;
     expect(move.kind, ElementMove.spark);
-    final stone = move.sparkHits.values.firstWhere(
-      (i) => deal.board[i] == ElementTile.stone,
-    );
+    final stone = deal.size.parseCell('C5');
+    expect(move.cells, isNot(contains(stone)));
     final before = strings.labelWithDetail(
       deal.size.cellLabel(stone),
       strings.elementStoneRemaining(deal.wallStrengthAt(stone)),
@@ -225,66 +225,65 @@ void main() {
     await tester.pump();
     expect(find.byKey(const Key('sulfur-sparks')), findsOneWidget);
     await tester.pumpAndSettle();
-    expect(label(before), findsNothing);
+    expect(label(before), findsOneWidget);
   });
 
-  testWidgets(
-    'backtracking past a wildcard restores its original shape',
-    (tester) async {
-      final deal = await open(tester, '046');
-      final tap = deal.lesson!;
-      expect(deal.inspect(tap)!.kind, ElementMove.transmute);
-      await tester.tapAt(center(tester, deal, tap.first));
-      await tester.pumpAndSettle();
-      expect(deal.play(tap), isTrue);
-      final grid = find.byKey(const Key('element-board'));
-      Finder balls() => find.descendant(
-        of: grid,
-        matching: find.byWidgetPredicate(
-          (w) => w is ElementGlyph && w.tile == ElementTile.wild,
-        ),
-      );
-      expect(balls(), findsNWidgets(4));
-      final pairs = [
-        for (var i = 0; i < deal.board.length; i++)
-          if (deal.board[i] == ElementTile.wild)
-            for (final prev in deal.size.neighbours(i))
-              if (deal.board[prev].pip) [prev, i],
-      ];
-      final route = pairs.first;
-      final pointer = await trace(tester, deal, route);
-      final pos = deal.size.cellLabel(route.last);
-      expect(
-        label(
-          strings.labelWithDetail(
-            pos,
-            strings.elementWildShape(
-              elementName(strings, deal.board[route.first]),
-            ),
+  testWidgets('backtracking past a wildcard restores its original shape', (
+    tester,
+  ) async {
+    final deal = await open(tester, '046');
+    final tap = deal.lesson!;
+    expect(deal.inspect(tap)!.kind, ElementMove.transmute);
+    await tester.tapAt(center(tester, deal, tap.first));
+    await tester.pumpAndSettle();
+    expect(deal.play(tap), isTrue);
+    final grid = find.byKey(const Key('element-board'));
+    Finder balls() => find.descendant(
+      of: grid,
+      matching: find.byWidgetPredicate(
+        (w) => w is ElementGlyph && w.tile == ElementTile.wild,
+      ),
+    );
+    expect(balls(), findsNWidgets(4));
+    final pairs = [
+      for (var i = 0; i < deal.board.length; i++)
+        if (deal.board[i] == ElementTile.wild)
+          for (final prev in deal.size.neighbours(i))
+            if (deal.board[prev].pip) [prev, i],
+    ];
+    final route = pairs.first;
+    final pointer = await trace(tester, deal, route);
+    final pos = deal.size.cellLabel(route.last);
+    expect(
+      label(
+        strings.labelWithDetail(
+          pos,
+          strings.elementWildShape(
+            elementName(strings, deal.board[route.first]),
           ),
         ),
-        findsOneWidget,
-      );
-      expect(balls(), findsNWidgets(3));
-      await pointer.moveTo(center(tester, deal, route.first));
-      await tester.pump();
-      expect(
-        label(strings.labelWithDetail(pos, strings.elementWild)),
-        findsOneWidget,
-      );
-      expect(balls(), findsNWidgets(4));
-      await pointer.moveTo(center(tester, deal, route.last));
-      await tester.pump();
-      expect(balls(), findsNWidgets(3));
-      await pointer.cancel();
-      await tester.pump();
-      expect(balls(), findsNWidgets(4));
-      await tester.tap(find.byTooltip(strings.howToPlay));
-      await tester.pumpAndSettle();
-      await selectHelpLesson(tester, strings, strings.elementTransmute);
-      expect(find.text(strings.elementMagicianHint), findsOneWidget);
-      await selectHelpLesson(tester, strings, strings.elementSulfur);
-      expect(find.byType(SulfurStages), findsOneWidget);
-    },
-  );
+      ),
+      findsOneWidget,
+    );
+    expect(balls(), findsNWidgets(3));
+    await pointer.moveTo(center(tester, deal, route.first));
+    await tester.pump();
+    expect(
+      label(strings.labelWithDetail(pos, strings.elementWild)),
+      findsOneWidget,
+    );
+    expect(balls(), findsNWidgets(4));
+    await pointer.moveTo(center(tester, deal, route.last));
+    await tester.pump();
+    expect(balls(), findsNWidgets(3));
+    await pointer.cancel();
+    await tester.pump();
+    expect(balls(), findsNWidgets(4));
+    await tester.tap(find.byTooltip(strings.howToPlay));
+    await tester.pumpAndSettle();
+    await selectHelpLesson(tester, strings, strings.elementTransmute);
+    expect(find.text(strings.elementMagicianHint), findsOneWidget);
+    await selectHelpLesson(tester, strings, strings.elementSulfur);
+    expect(find.byType(SulfurStages), findsOneWidget);
+  });
 }

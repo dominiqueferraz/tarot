@@ -174,7 +174,12 @@ void main() {
     testWidgets(
       'walls split, crumble and refill as the count drops (fast mode: $fast)',
       (tester) async {
-        final deal = await open(tester, '031', CardEdition.engraved, fast: fast);
+        final deal = await open(
+          tester,
+          '031',
+          CardEdition.engraved,
+          fast: fast,
+        );
         final face = tester.getRect(wall('C3'));
         final board = tester.getRect(find.byKey(const Key('element-board')));
         final step = board.width / deal.size.columns;
@@ -249,20 +254,16 @@ void main() {
     );
   }
 
-  testWidgets('sulfur lines fracture both studs before the wall crumbles', (
-    tester,
-  ) async {
+  testWidgets('mixed fire leaves both wall studs intact', (tester) async {
     final deal = await open(tester, '036', CardEdition.engraved);
     await gesture(tester, deal);
     await tester.pump(const Duration(milliseconds: 250));
     final impact = await marks(tester, 'C5');
-    expect(impact.intact, isEmpty);
-    expect(impact.broken, hasLength(2));
+    expect(impact.intact, hasLength(2));
+    expect(impact.broken, isEmpty);
     expect(impact.transparent, 0);
-    await tester.pump(const Duration(milliseconds: 145));
-    expect((await marks(tester, 'C5')).transparent, greaterThan(0));
     await tester.pumpAndSettle();
-    expectRefilled(tester, deal, 'C5');
-    expectRemaining(tester, 2);
+    expect(wall('C5'), findsOneWidget);
+    expectRemaining(tester, 3);
   });
 }
