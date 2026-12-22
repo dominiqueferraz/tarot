@@ -30,6 +30,14 @@ The campaign opens with four one-pip suits. Players trace matching pips to clear
 
 A counter marked Three asks the player to fire Threes of any suit. A tap, a matching square, rectangle or diamond, or a chain can fire a card. Each physical card that fires advances its own rank by one, including cards made from blanks. A card first earns credit when it fires. Each counter stops at zero. Meet every quota within the move limit to finish.
 
+**Win score.** A win earns 1,000 points, 100 per unused move and 250 per earned star. Add each of these bonuses once, up to 300 points apiece. A single stroke can earn both a shape or trace bonus and a cascade bonus.
+
+- The largest square, rectangle or diamond earns 25 points per grid cell strictly inside the outline. Count enclosed positions even when blocked.
+- The longest open trace earns 50 points per piece beyond three. Count only traced pieces. Exclude the destination blank.
+- The longest player-triggered cascade earns 75 points per resolution wave after the first. The automatic closing cascade contributes nothing.
+
+Count accepted moves, including guided moves. A failed attempt earns zero. A retry starts fresh. Points are shown for the current win only and have no effect on the deal, stars, rewards or progression.
+
 **Strokes.** A short horizontal or vertical swipe can enter the adjacent cell off centre. The first segment sets the directions for the stroke. Horizontal and vertical segments may turn into each other. A diagonal stroke may turn onto another diagonal. The board ignores a segment of the other kind. Slide back along the stroke to erase one segment at a time, including the closing segment of a square, rectangle or diamond. Backtrack to the starting cell to choose a new direction or release there to cancel. Each cell appears once in the finished path, except the repeated start of a closed shape. From 001, tracing two or more orthogonally adjacent pips of one suit clears those pips. The pieces above fall into the spaces they leave. Close a square or rectangle along rows and columns with four corners of one suit or one traceable element (Salt, Sulfur, Mercury or Copper). Its width and height can differ. Sides may pass over pips of any suit. From 016, join four matching tips along diagonals and close the diamond to invoke Purification.
 
 **Fixed obstacles.** Hatched cells block traces and outlines. You can surround them. They stay fixed through falls, refills and Purification.

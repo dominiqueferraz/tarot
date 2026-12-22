@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import 'dart:ui' as ui show Gradient, ImageFilter;
+import 'dart:ui' as ui show Gradient;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/semantics.dart';
@@ -138,19 +138,16 @@ class _CampaignPageState extends State<CampaignPage> {
     final chapter =
         ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
         ChapterPainting.fool;
-    final play = await showDialog<bool>(
+    final play = await showDeckDialog(
       context: context,
-      barrierColor: chapter.tint.withValues(alpha: .80),
-      builder: (context) => BackdropFilter(
-        filter: ui.ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
-        child: PhasePreview(
-          puzzle: puzzle,
-          phaseNumber: phase + 1,
-          bestStars: widget.progress.value.stars[puzzle.id],
-          artwork: widget.artwork,
-          lives: widget.lives,
-          onPlay: () => Navigator.of(context).pop(true),
-        ),
+      chapter: chapter,
+      builder: (context) => PhasePreview(
+        puzzle: puzzle,
+        phaseNumber: phase + 1,
+        bestStars: widget.progress.value.stars[puzzle.id],
+        artwork: widget.artwork,
+        lives: widget.lives,
+        onPlay: () => Navigator.of(context).pop(true),
       ),
     );
     if (!mounted) return;
@@ -410,7 +407,13 @@ class _CampaignPageState extends State<CampaignPage> {
           )
         : widget.helpProgress;
     final firstClear = phase == _unlockedIndex;
-    final fragmentReward = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
+    final fragment = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
+    final fragmentReward = fragment == null
+        ? null
+        : FragmentReward(widget.artwork, fragment, {
+            ..._earnedFragments(),
+            fragment,
+          });
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
         firstClear && puzzle.awardsLovers
@@ -453,7 +456,7 @@ class _CampaignPageState extends State<CampaignPage> {
           onClear: cleared,
           onSound: widget.audio?.playEffect,
           musicPosition: widget.audio?.musicPosition,
-          fragment: fragmentReward,
+          fragmentReward: fragmentReward,
           reward: reward,
         ),
       ),

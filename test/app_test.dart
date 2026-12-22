@@ -28,6 +28,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
 import 'package:tarot_squared/fool/stroke.dart';
 import 'package:tarot_squared/home_title.dart';
+import 'package:tarot_squared/tarot_card_face.dart';
 import 'package:tarot_squared/illustrated_chrome.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/lives.dart';
@@ -152,6 +153,40 @@ void main() {
   late Artwork artwork;
   late String catalogSource;
   late PuzzleCatalog catalog;
+
+  testWidgets(
+    'the win counter announces the final value throughout the count',
+    (tester) async {
+      Future<void> show(bool reduced) => tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: ResultStars(3, points: 10, key: ValueKey(reduced)),
+          ),
+        ),
+      );
+      int count() => int.parse(
+        tester.widget<Text>(find.byKey(const Key('result-score'))).data!,
+      );
+      await show(false);
+      expect(find.text(english.resultScore), findsNothing);
+      expect(count(), 0);
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(count(), inExclusiveRange(0, 10));
+      expect(
+        tester
+            .getSemantics(find.bySemanticsLabel(english.resultScore))
+            .getSemanticsData()
+            .value,
+        '10',
+      );
+      await tester.pumpAndSettle();
+      expect(count(), 10);
+      await show(true);
+      expect(count(), 10);
+    },
+  );
 
   setUpAll(() async {
     LicenseRegistry.addLicense(
@@ -2212,12 +2247,23 @@ void main() {
     await tester.pumpAndSettle();
     await dragStroke(tester, 'A3 B3', size: quickCatalog.puzzles.single.size);
     expect(find.bySemanticsLabel(english.starRating(1)), findsOneWidget);
+    final reward = find.byKey(const Key('fragment-reward-box'));
+    final card = tester.getRect(
+      find.descendant(of: reward, matching: find.byType(TarotCardFace)),
+    );
+    final frame = tester.getRect(reward);
+    expect(card.width, 80);
+    expect(card.left - frame.left, greaterThanOrEqualTo(12));
+    expect(card.top - frame.top, greaterThanOrEqualTo(12));
+    expect(frame.bottom - card.bottom, greaterThanOrEqualTo(12));
     final resultText = find.descendant(
       of: find.byType(DialogPanel),
       matching: find.byType(Text),
     );
     expect(tester.widgetList<Text>(resultText).map((text) => text.data), [
       english.lamplighterTitle,
+      '1,250',
+      english.foolChapter.toUpperCase(),
       english.journeyFragmentFound,
       english.returnToPath,
     ]);

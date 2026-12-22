@@ -176,7 +176,7 @@ final class BoardUiHarness {
     final image = find.descendant(of: painting, matching: find.byType(Image));
     expect(
       tester.widget<Image>(image).image,
-      AssetImage(chapter.asset(level)),
+      AssetImage(ChapterPanorama.forLevel(level).assetFor(false)),
       reason: label,
     );
     expect(

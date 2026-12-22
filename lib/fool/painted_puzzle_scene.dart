@@ -18,14 +18,14 @@ class PaintedPuzzleScene extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final chapter = ChapterPainting.forLevel(level)!;
+    final panorama = ChapterPanorama.forLevel(level);
     return ClipRRect(
       borderRadius: BorderRadius.circular(9),
       child: ColoredBox(
-        color: ChapterPanorama.forLevel(level).paperColor,
+        color: panorama.paperColor,
         child: Image.asset(
-          chapter.asset(level),
-          fit: BoxFit.contain,
+          panorama.assetFor(false),
+          fit: BoxFit.cover,
           filterQuality: FilterQuality.medium,
           excludeFromSemantics: true,
         ),

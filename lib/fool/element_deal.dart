@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'campaign_pace.dart';
+import 'deal_score.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
 import 'stroke.dart';
@@ -247,6 +248,8 @@ class ElementDeal {
       board[cell].pip &&
       !rooted.contains(cell);
   int get freeMoves => math.max(0, moves - puzzle.compulsoryMoves);
+  final _score = DealScore();
+  int get points => _score.total(stars: stars, movesLeft: remaining);
   int get stars => won ? starsForClear(puzzle, moves) : 0;
 
   static int starsForClear(PuzzleDefinition puzzle, int moves) {
@@ -1745,6 +1748,15 @@ class ElementDeal {
             stroke.kind == ElementMove.rectangle
         ? List.of(board)
         : null;
+    _score.record(
+      enclosed: stroke.isShape ? DealScore.enclosedCells(size, stroke.path) : 0,
+      traced: switch (stroke.kind) {
+        ElementMove.trace || ElementMove.spark => path.length,
+        ElementMove.make || ElementMove.crackFire => path.length - 1,
+        _ => 0,
+      },
+      waves: stroke.resolutions.length,
+    );
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     _scorelessMoves = freePlay && _remainingGoals == before
         ? _scorelessMoves + 1

@@ -1510,7 +1510,15 @@ Future<void> replayElementChapter(
         ),
         findsNothing,
       );
+      expect(
+        tester.widget<DialogDeck>(find.byType(DialogDeck)).sideways,
+        isTrue,
+      );
       final retry = find.widgetWithText(DialogAction, s.retry);
+      expect(
+        tester.getSize(retry),
+        tester.getSize(find.widgetWithText(DialogAction, s.returnToPath)),
+      );
       await tester.ensureVisible(retry);
       await tester.tap(retry);
       await tester.pumpAndSettle();
@@ -1580,6 +1588,12 @@ Future<void> replayElementChapter(
     if (puzzle.id == '010' || puzzle.id == '140') {
       await captureOpening?.call('scenic-${puzzle.id}-complete');
     }
+    expect(
+      tester.widget<DialogDeck>(find.byType(DialogDeck)).sideways,
+      isFalse,
+    );
+    expect(find.text(s.resultScore), findsNothing);
+    expect(find.bySemanticsLabel(s.resultScore), findsOneWidget);
     final expectedStars = puzzle.id == '016' ? 1 : deal.stars;
     expect(
       find.bySemanticsLabel(s.starRating(expectedStars)),

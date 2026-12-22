@@ -50,7 +50,7 @@ class PhasePreview extends StatelessWidget {
         key: const Key('phase-preview'),
         maxWidth: GameViewport.previewWidth(MediaQuery.sizeOf(context)),
         title: words.title,
-        backdrop: _Deck(chapter),
+        backdrop: DialogDeck(chapter),
         pinHeader: true,
         titleContent: Row(
           key: const Key('phase-heading'),
@@ -188,58 +188,6 @@ class PhasePreview extends StatelessWidget {
           ),
         ],
       ),
-    );
-  }
-}
-
-class _Deck extends StatelessWidget {
-  const _Deck(this.chapter);
-
-  final ChapterPainting chapter;
-
-  @override
-  Widget build(BuildContext context) {
-    const tilt = 4.5 / 360;
-    final animation = MediaQuery.disableAnimationsOf(context)
-        ? null
-        : ModalRoute.of(context)?.animation;
-    Widget card(double turns, Color face, Color inset) {
-      return RotationTransition(
-        turns: animation == null
-            ? AlwaysStoppedAnimation(turns)
-            : animation
-                  .drive(CurveTween(curve: Curves.easeOutCubic))
-                  .drive(Tween(begin: 0.0, end: turns)),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(17),
-            color: face,
-            border: Border.all(color: chapter.ink),
-            boxShadow: const [
-              BoxShadow(
-                color: Color(0x48000000),
-                blurRadius: 10,
-                offset: Offset(0, 5),
-              ),
-            ],
-          ),
-          padding: const EdgeInsets.all(3),
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(13),
-              border: Border.all(color: inset, width: .75),
-            ),
-          ),
-        ),
-      );
-    }
-
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        card(-tilt, chapter.accent, paleGold),
-        card(tilt, chapter.tint, chapter.accent),
-      ],
     );
   }
 }

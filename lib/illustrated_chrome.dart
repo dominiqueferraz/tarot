@@ -216,32 +216,75 @@ class CampaignStars extends StatelessWidget {
 }
 
 class ResultStars extends StatelessWidget {
-  const ResultStars(this.stars, {this.followedByFragment = false, super.key});
-  final bool followedByFragment;
+  const ResultStars(this.stars, {required this.points, super.key});
   final int stars;
+  final int points;
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: AppLocalizations.of(context)!.starRating(stars),
-    excludeSemantics: true,
-    child: Padding(
-      padding: EdgeInsets.only(
-        top: followedByFragment ? 13 : 10,
-        bottom: followedByFragment ? 7 : 10,
+  Widget build(BuildContext context) {
+    final strings = AppLocalizations.of(context)!;
+    final chapter = ChapterTheme.of(context);
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final numbers = MaterialLocalizations.of(context);
+    final rule = Expanded(
+      child: Divider(
+        thickness: .75,
+        color: chapter.accent.withValues(alpha: .48),
       ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        spacing: 8,
-        children: [
-          for (var i = 0; i < 3; i++)
-            PaintedIcon(
-              i < stars ? TrailArt.star : TrailArt.emptyStar,
-              size: 44,
+    );
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Semantics(
+          label: strings.starRating(stars),
+          excludeSemantics: true,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 8,
+              children: [
+                for (var i = 0; i < 3; i++)
+                  PaintedIcon(
+                    i < stars ? TrailArt.star : TrailArt.emptyStar,
+                    size: 44,
+                  ),
+              ],
             ),
-        ],
-      ),
-    ),
-  );
+          ),
+        ),
+        Semantics(
+          container: true,
+          label: strings.resultScore,
+          value: numbers.formatDecimal(points),
+          excludeSemantics: true,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 10,
+            children: [
+              rule,
+              TweenAnimationBuilder<int>(
+                tween: IntTween(begin: 0, end: points),
+                duration: reduced || points == 0
+                    ? Duration.zero
+                    : GameMotion.durationOf(
+                        context,
+                        const Duration(milliseconds: 1600),
+                      ),
+                curve: Curves.easeOut,
+                builder: (_, count, _) => Text(
+                  numbers.formatDecimal(count),
+                  key: const Key('result-score'),
+                  style: boardValueType(26, color: chapter.ink),
+                ),
+              ),
+              rule,
+            ],
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class ChapterMedallion extends StatelessWidget {

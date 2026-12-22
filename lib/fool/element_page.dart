@@ -25,7 +25,6 @@ import 'chapter_painting.dart';
 import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
-import 'fool_fragments.dart';
 import 'guide_hint.dart';
 import 'active_deal.dart';
 import 'help_progress.dart';
@@ -281,7 +280,10 @@ void showElementHelp(
               for (final example
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
-              if (topic == null) Text(s.elementGoalRule),
+              if (topic == null) ...[
+                Text(s.elementGoalRule),
+                Text(s.resultScoreRule),
+              ],
               if (topic == HelpMechanic.elementBlank) ...[
                 if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
                   if (examples[HelpMechanic.elementBlastBlank]?.first
@@ -486,7 +488,7 @@ class ElementPage extends StatefulWidget {
     required this.helpProgress,
     required this.catalog,
     this.reward,
-    this.fragment,
+    this.fragmentReward,
     this.reserve,
     this.earnedArcana = const [],
     super.key,
@@ -501,7 +503,7 @@ class ElementPage extends StatefulWidget {
   final ValueChanged<BoardNote>? onSound;
   final Duration Function()? musicPosition;
   final Future<void> Function(BuildContext)? reward;
-  final FoolFragment? fragment;
+  final Widget? fragmentReward;
   final ArcanaReserve? reserve;
   final List<ElementTile> earnedArcana;
   @override
@@ -1061,10 +1063,13 @@ class _ElementPageState extends State<ElementPage>
       final s = AppLocalizations.of(context)!;
       if (deal.won && widget.reward != null) await widget.reward!(context);
       if (!mounted) return;
-      final retry = await showDialog<bool>(
+      final chapter = ChapterTheme.of(context);
+      final retry = await showDeckDialog(
         context: context,
+        chapter: chapter,
         barrierDismissible: false,
         builder: (c) => PaperDialog(
+          backdrop: DialogDeck(chapter, sideways: !deal.won),
           showCloseButton: false,
           singleLineTitle: deal.won,
           title: deal.won
@@ -1074,11 +1079,7 @@ class _ElementPageState extends State<ElementPage>
             mainAxisSize: MainAxisSize.min,
             spacing: 13,
             children: [
-              if (deal.won)
-                ResultStars(
-                  deal.stars,
-                  followedByFragment: widget.fragment != null,
-                ),
+              if (deal.won) ResultStars(deal.stars, points: deal.points),
               if (deal.won && widget.puzzle.scene == PuzzleScene.archive075)
                 Image.asset(
                   'assets/art/orchard-road.webp',
@@ -1099,42 +1100,48 @@ class _ElementPageState extends State<ElementPage>
                   'assets/art/bridge-crossing.webp',
                   semanticLabel: s.bridgeCartCrossed,
                 ),
-              if (deal.won && widget.fragment != null)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      width: 34,
-                      height: 27,
-                      child: CustomPaint(
-                        painter: FragmentRewardPainter(
-                          widget.artwork,
-                          widget.fragment!,
-                          source: CardEditionScope.of(context).journeyArt,
-                        ),
-                      ),
-                    ),
-                    Flexible(child: Text(s.journeyFragmentFound)),
-                  ],
-                ),
+              if (deal.won) ?widget.fragmentReward,
               if (_wheelLesson case final card?) _awardLesson(s, card),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
           ),
           actions: [
-            if (!deal.won)
-              ListenableBuilder(
-                listenable: widget.lives,
-                builder: (_, _) => widget.lives.remaining > 0
-                    ? DialogAction(
-                        label: s.retry,
-                        onPressed: () => Navigator.pop(c, true),
-                      )
-                    : const SizedBox.shrink(),
+            ListenableBuilder(
+              listenable: widget.lives,
+              child: DialogAction(
+                label: s.returnToPath,
+                onPressed: () => Navigator.pop(c, false),
               ),
-            DialogAction(
-              label: s.returnToPath,
-              onPressed: () => Navigator.pop(c, false),
+              builder: (context, back) {
+                if (deal.won || widget.lives.remaining == 0) return back!;
+                final retry = DialogAction(
+                  label: s.retry,
+                  onPressed: () => Navigator.pop(c, true),
+                );
+                return LayoutBuilder(
+                  builder: (context, box) {
+                    if (box.maxWidth <
+                        MediaQuery.textScalerOf(context).scale(260)) {
+                      return Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 8,
+                        children: [retry, back!],
+                      );
+                    }
+                    return IntrinsicHeight(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        spacing: 8,
+                        children: [
+                          Expanded(child: retry),
+                          Expanded(child: back!),
+                        ],
+                      ),
+                    );
+                  },
+                );
+              },
             ),
           ],
         ),

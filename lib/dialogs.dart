@@ -1,3 +1,5 @@
+import 'dart:ui' as ui show ImageFilter;
+
 import 'package:material_ui/material_ui.dart';
 
 import 'fool/chapter_painting.dart';
@@ -33,6 +35,78 @@ class SettingsScope extends InheritedWidget {
       open != oldWidget.open;
 }
 
+Future<bool?> showDeckDialog({
+  required BuildContext context,
+  required ChapterPainting chapter,
+  required WidgetBuilder builder,
+  bool barrierDismissible = true,
+}) => showDialog<bool>(
+  context: context,
+  barrierDismissible: barrierDismissible,
+  barrierColor: chapter.tint.withValues(alpha: .80),
+  builder: (context) => BackdropFilter(
+    filter: ui.ImageFilter.blur(sigmaX: 2.5, sigmaY: 2.5),
+    child: builder(context),
+  ),
+);
+
+class DialogDeck extends StatelessWidget {
+  const DialogDeck(this.chapter, {this.sideways = false, super.key});
+
+  final bool sideways;
+
+  final ChapterPainting chapter;
+
+  @override
+  Widget build(BuildContext context) {
+    const tilt = 4.5 / 360;
+    final animation = MediaQuery.disableAnimationsOf(context)
+        ? null
+        : ModalRoute.of(context)?.animation;
+    Widget card(double turns, Color face, Color inset) {
+      return RotationTransition(
+        turns: animation == null
+            ? AlwaysStoppedAnimation(turns)
+            : animation
+                  .drive(CurveTween(curve: Curves.easeOutCubic))
+                  .drive(Tween(begin: 0.0, end: turns)),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(17),
+            color: face,
+            border: Border.all(color: chapter.ink),
+            boxShadow: const [
+              BoxShadow(
+                color: Color(0x48000000),
+                blurRadius: 10,
+                offset: Offset(0, 5),
+              ),
+            ],
+          ),
+          padding: const EdgeInsets.all(3),
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(13),
+              border: Border.all(color: inset, width: .75),
+            ),
+          ),
+        ),
+      );
+    }
+
+    return RotatedBox(
+      quarterTurns: sideways ? 1 : 0,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          card(-tilt, chapter.accent, paleGold),
+          card(tilt, chapter.tint, chapter.accent),
+        ],
+      ),
+    );
+  }
+}
+
 class PaperDialog extends StatelessWidget {
   const PaperDialog({
     required this.title,
@@ -54,7 +128,7 @@ class PaperDialog extends StatelessWidget {
 
   final String title;
   final Widget? titleContent;
-  final Widget? backdrop;
+  final DialogDeck? backdrop;
   final Widget? titleLeading;
   final bool singleLineTitle;
   final Widget? headerExtra;
@@ -110,9 +184,11 @@ class PaperDialog extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      insetPadding: backdrop == null
-          ? const EdgeInsets.all(14)
-          : const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+      insetPadding: switch (backdrop?.sideways) {
+        null => const EdgeInsets.all(14),
+        true => const EdgeInsets.symmetric(horizontal: 14, vertical: 26),
+        false => const EdgeInsets.symmetric(horizontal: 26, vertical: 18),
+      },
       child: backdrop == null
           ? panel
           : Stack(
