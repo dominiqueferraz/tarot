@@ -10,6 +10,17 @@ import 'package:tarot_squared/fool/stroke.dart';
 import 'element_replays.dart';
 
 void main() {
+  test('stars scale the entire score before rounding once', () {
+    final score = DealScore()..record(enclosed: 1, traced: 4, waves: 2);
+    int total(int stars) => score.total(stars: stars, movesLeft: 2);
+    expect(total(3), 2100);
+    expect(total(2), 1260);
+    expect(total(1), 630);
+    expect(total(0), 0);
+    score.record(enclosed: 2);
+    expect(total(1), 638);
+  });
+
   test('only the best of each bonus counts, capped at 300 each', () {
     final score = DealScore();
     int total() => score.total(stars: 3, movesLeft: 10);

@@ -15,12 +15,17 @@ class DealScore {
 
   int total({required int stars, required int movesLeft}) {
     if (stars == 0) return 0;
-    return 1000 +
-        stars * 250 +
+    final fullScore =
+        1750 +
         movesLeft * 100 +
         (_area * 25).clamp(0, 300) +
         ((_trace - 3) * 50).clamp(0, 300) +
         ((_cascade - 1) * 75).clamp(0, 300);
+    return switch (stars) {
+      1 => (fullScore * 0.3).round(),
+      2 => (fullScore * 0.6).round(),
+      _ => fullScore,
+    };
   }
 
   static int enclosedCells(BoardSize size, List<int> path) {

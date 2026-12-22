@@ -2546,7 +2546,7 @@ void main() {
     expect(tester.widgetList<Text>(resultText).map((text) => text.data), [
       english.puzzleIndex(1),
       english.lamplighterTitle,
-      '1,250',
+      '525',
       english.foolChapter.toUpperCase(),
       english.journeyFragmentFound,
       english.returnToPath,
