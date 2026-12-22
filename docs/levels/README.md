@@ -18,6 +18,28 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Triangular hatches after 055
+
+These boards reuse existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 is exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) ran two groups of 256 average players with ordinary refills and campaign pace. Each revised board met its Normal target of 75–85%. The counts below are simulated first attempts. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at every free decision on the three-star reference clears and verified opposite scoring and goal orders. Chapter replay tables give the individual move counts and losses.
+
+| Level | Landings | Move limit, old → new | First group wins | Holdout wins | Clear rate |
+|---|---|---:|---:|---:|---:|
+| 062 | F2 | 35 → 36 | 196 | 193 | 75.98% |
+| 074 | B2, G5 | 27 | 189 | 201 | 76.17% |
+| 089 | E3, B5 | 32 | 203 | 209 | 80.47% |
+| 093 | B4, G4 | 27 → 28 | 212 | 199 | 80.27% |
+| 103 | B6, F6 | 24 → 25 | 197 | 196 | 76.76% |
+| 114 | B4 | 36 | 202 | 201 | 78.71% |
+| 122 | B4, E4 | 28 | 203 | 214 | 81.45% |
+| 127 | E5 | 24 | 202 | 211 | 80.66% |
+| 135 | C6, E6 | 34 | 188 | 208 | 77.34% |
+| 147 | D6 | 36 → 34 | 217 | 204 | 82.23% |
+| 153 | C6, F6 | 31 → 35 | 197 | 191 | 75.78% |
+
+The [touch replay](../../test/element_touch_replay.dart) exercised each revised level from its Path preview through the win and return to the Path in the Flutter widget harness at 393 × 852 logical pixels, Android styling, English and engraved cards. At 153 the charged card crosses a slope before firing. No physical device was used for this check.
+
 ### Mercury containment
 
 The revised [Mercury spread](../mechanics.md#playable-city-archive) keeps the original move limits and goals. Two extra beads in the opening at 051 preserve the four-bead lesson after the flame burns away. The [blind audit](../../test/element_play_calibration_test.dart) recorded 63,635 wins in 81,920 simulated first attempts. All 160 levels met their bands. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at all 2,188 free reference turns.

@@ -23,7 +23,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 059 · Cold Stair | Combination | Salt, Sulfur, Fours | The Four reaches down the stair before the powder ages. A mixed trace collects the connected powder. |
 | 060 · Warming Room | Rest | Salt, Sulfur, Twos | Close F3–G4–F5–E4 to hit Salt and chip the wall from across the room, or bend a mixed trace around the stove to burn the connected group. |
 | 061 · Rose Compass | Debut · Five | Salt, Sulfur, Fives | Fill the ordinary blank with five Wands. Its ring catches the diagonal Salt and the diagonal card beyond the Four’s cross. |
-| 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. |
+| 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. Clearing F2 draws the Cup from G1 across the divider. |
 | 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Using Salt in a mixed trace changes the shelf supporting the shot. |
 | 064 · Instrument Case | Combination | Salt, Sulfur, Fives | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
 | 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
@@ -35,7 +35,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 071 · Split Seal | Debut · cracked blank | Salt, Sulfur, Fours | Three Cups fire diagonally from the seal. Four Wands reach the far catch on the same row. |
 | 072 · Copyist’s Bench | Practice | Salt, Sulfur, Twos | Two Cups can open the cracked sheet with a short cross. The ready card at the opposite end keeps the blank for a longer copy. |
 | 073 · Margin Ruler | Practice | Salt, Sulfur, Threes | Choose a vertical approach to the cracked margin or take the Salt pair and wait for the book in the supply. |
-| 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. |
+| 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. The left slope feeds B2 early. Open the other side to let H4 feed G5. |
 | 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
 
 ## Replay evidence
@@ -57,7 +57,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 059 | 21★★★ | 20★★★ | 21★★★ | A4 A5 B5 → C3 | 36★† | 11 Salt, 11 Sulfur, 6 Fours | 20★★★ | 20 / 34 |
 | 060 | 19★★★ | 18★★★ | 19★★★ | F2 → B1 C1 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 33★ | 18 / 33 |
 | 061 | 6★★★ | 17★★★ | 36★† | E1 D1 → G1 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
-| 062 | 11★★★ | 18★★★ | 20★★★ | F2 → D4 | 35★† | 6 Salt, 1 Sulfur, 3 Fives | 20★★★ | 20 / 26 |
+| 062 | 12★★★ | 16★★★ | 11★★★ | B2 B3 A3 A4 B4 C4 → C4 | 36★† | 10 Salt, 2 Fives | 33★ | 16 / 12 |
 | 063 | 17★★★ | 16★★★ | 17★★★ | B2 C2 D2 → B3 | 36★† | 6 Salt, 2 Sulfur, 2 Walls, 4 Fours | 17★★★ | 16 / 17 |
 | 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
 | 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
@@ -69,7 +69,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 071 | 10★★★ | 16★★★ | 36★† | D3 D2 D1 → B2 C3 B4 A3 B2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 16★★★ | 16 / 10 |
 | 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 20 |
 | 073 | 18★★★ | 20★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 20 / 18 |
-| 074 | 16★★★ | 15★★★ | 17★★★ | C4 B4 B3 B2 B1 → B4 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 17★★★ | 15 / 25 |
+| 074 | 18★★★ | 16★★★ | 18★★★ | E1 D1 D2 D3 D4 → C3 B3 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 18★★★ | 16 / 18 |
 | 075 | 11★★★ | 13★★ | 13★★ | G5 G6 → F7 E7 E6 | 17★† | 7 Salt, 8 Sulfur, 4 Threes | 15★ | 13 / 15 |
 
 ## Power choices

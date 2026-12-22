@@ -62,7 +62,7 @@ With the side slopes, 036 cleared 403 of 512 blind attempts at 26 moves. On 043 
 | 033 | 13★★★ | 28★ | 19★★★ | F3 F2 F1 → B2 D2 D5 B5 B2 | 29★† | 10 Salt, 6 Sulfur, 3 Threes | 19★★★ | 28 / 13 |
 | 034 | 17★★★ | 15★★★ | 17★★★ | G3 G2 → G6 | 29★† | 5 Salt, 9 Sulfur, 3 Fours, 1 Wall | — | 19 / 23 |
 | 035 | 13★★★ | 14★★ | 13★★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 20★† | 2 Sulfur, 3 Threes, 2 Walls | 13★★★ | 14 / 16 |
-| 036 | 11★★★ | 10★★★ | 12★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 10★★★ | 10 / 14 |
+| 036 | 17★★★ | 10★★★ | 12★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 10★★★ | 10 / 14 |
 | 037 | 20★★★ | 18★★★ | 20★★★ | F3 → B1 C1 | 32★† | 11 Salt, 11 Sulfur, 4 Fours | 32★† | 18 / 20 |
 | 038 | 16★★★ | 25★★ | 32★† | D1 E1 F1 → A2 E2 E3 A3 A2 | 32★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 32 / 14 |
 | 039 | 15★★★ | 21★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 24★† | 8 Salt, 9 Sulfur | 15★★★ | 21 / 15 |

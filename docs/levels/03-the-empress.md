@@ -27,11 +27,11 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
 | 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Salt, Sulfur, Threes | Three Cups and four Wands approach the cracked graft label from different directions. The Magician can repair a missing match after either side of the bench falls. |
 | 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Sulfur, Twos, Copper, Mercury | The two beads sit together against the cistern. Take them as a pair or fire the Four along the waterline before the spill can reach the powder. |
-| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. |
+| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. The upper slope feeds E3 from F2, while the lower one feeds B5 from A4. |
 | 090 · Noonday Table. A pair of pears for lunch, please! | Rest | Salt, Sulfur, Fives, Copper | The Five at D3 hits Salt at E2 and Sulfur at E4. Close the upper rectangle instead to keep the Five while the Coin at D5 is frozen. |
 | 091 · Royal Audience. Pick a card for royal promotion. | Debut · Grow | Salt, Sulfur, stone, Threes, Copper | The Five at E4 harvests the Copper at F4. Tapping the Empress at D4 first changes that Five into a Six that can fire the Three at G2 and hit the stone at C2. |
 | 092 · Scion Rack. Pick a shoot with royal blood. | Practice | Salt, Sulfur, Sixes | Fire the Six at E3 or B4 first. Save Grow to promote a Five for the third shot. |
-| 093 · Copper Arbor. Gather the copper while it’s hot. | Combination | Salt, Sulfur, Fours, Copper | Grow a loose pip beside the copper arbor into a Two. The Three below the Empress offers a diagonal shot while the copper still counts toward the harvest. |
+| 093 · Copper Arbor. Gather the copper while it’s hot. | Combination | Salt, Sulfur, Fours, Copper | Grow a loose pip beside the copper arbor into a Two. The Three below the Empress offers a diagonal shot while the copper still counts toward the harvest. The two interior slopes send C3 and F3 outwards to B4 and G4. |
 | 094 · Picking Ladder. Pick the pear with lofty ambitions. | Timing | Salt, Sulfur, Sixes | Fire the Three diagonally before the high fruit falls, or grow it into a Four that reaches along the ladder. The ready Six opens a different long diagonal. |
 | 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | Players can collect the adjacent Sulfur before it burns without an opening hint. Use the B2–E5 Coin rectangle to clear Coins before working on the elements. |
 | 096 · The Cider Press. Fill the clamped blank. Squeeze gently! | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
@@ -59,11 +59,11 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 086 | 7★★★ | 20★★★ | 17★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 17★★★ | 7 / 17 |
 | 087 | 15★★★ | 20★★ | 14★★★ | A1 D1 D3 A3 A1 → C1 B1 B2 | 27★† | 7 Salt, 8 Sulfur, 4 Threes | 14★★★ | 14 / 20 |
 | 088 | 7★★★ | 7★★★ | 7★★★ | F1 E1 D1 → D1 | 12★† | 4 Twos, 2 Copper, 3 Mercury | 7★★★ | 8 / 10 |
-| 089 | 17★★★ | 16★★★ | 18★★★ | B4 → D3 E3 E6 D6 D3 | 32★† | 6 Salt, 7 Sulfur, 5 Fours | 18★★★ | 16 / 24 |
+| 089 | 20★★★ | 20★★★ | 13★★★ | G7 G6 F6 F5 F4 → D4 E4 E6 D6 D4 | 32★† | 10 Salt, 7 Sulfur, 5 Fours | 13★★★ | 20 / 20 |
 | 090 | 10★★★ | 11★★★ | 21★ | B2 D2 D4 B4 B2 → C4 | 25★† | 8 Salt, 7 Sulfur, 2 Fives | 11★★★ | 11 / 21 |
 | 091 | 12★★★ | 17★★ | 15★★★ | G2 → C5 | 25★† | 10 Salt, 4 Sulfur, 2 Walls, 6 Threes | 17★★ | 17 / 12 |
 | 092 | 18★★★ | 19★★★ | 18★★★ | D5 D4 D3 D2 C2 B2 B3 → B3 | — | 10 Salt, 13 Sulfur, 3 Sixes | 18★★★ | 19 / 18 |
-| 093 | 13★★★ | 14★★★ | 27★† | B3 C3 → C5 C6 | 27★† | 7 Salt, 3 Sulfur, 4 Fours, 5 Copper | 13★★★ | 14 / 13 |
+| 093 | 16★★★ | 19★★ | 14★★★ | F2 E2 E3 → C6 C5 | 28★† | 7 Salt, 5 Sulfur, 5 Fours, 5 Copper | 14★★★ | 19 / 16 |
 | 094 | 22★★★ | 16★★★ | 22★★★ | B3 B4 C4 D4 D3 D2 D1 → D4 | 36★† | 7 Salt, 10 Sulfur, 2 Sixes | 22★★★ | 22 / 21 |
 | 095 | 14★★★ | 16★★★ | 14★★★ | F2 E2 E3 F3 → D3 | 25★† | 4 Salt, 6 Sulfur, 5 Threes | — | 16 / 14 |
 | 096 | 18★★★ | 20★★★ | 28★ | A5 G5 G6 A6 A5 → B1 C1 C2 B2 B1 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 21★★★ | 20 / 23 |
@@ -79,7 +79,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 084 | Popess | 18★★★ | 32★† | C4 on move 2 |
 | 091 | Empress | 15★★★ or 15★★★ | 23★ | D5 on move 2 or D5 on move 2 |
 | 092 | Empress | 19★★★ | 27★ | C4 on move 1 |
-| 093 | Empress | 13★★★ | 27★† | D5 on move 2 |
+| 093 | Empress | 12★★★ | 27★ | D5 on move 2 |
 | 094 | Empress | 21★★★ | 27★★ | D7 on move 4 |
 | 098 | Popess | 22★★★ | 33★† | D6 on move 4 |
 | 099 | Empress | 13★★★ | 29★ | C4 on move 2 |

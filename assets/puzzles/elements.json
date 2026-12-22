@@ -11,6 +11,19 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "14": {
+      "062": {"board": [".WOOCSC", "Waau#1S.", "WWWuSO.", "SWWSSSu", "CSuWa.u", "OC..WC."], "moves": 35},
+      "074": {"board": ["OCSWW..S", ".aaWSCSC", "SCWWCCCC", "CCC!S#2OC", "CjOCjWW.", "OCSWOSSm", "OCSSOa.m", "OCWWOW.."]},
+      "089": {"board": ["SWW.OWCC", "SCCSSSWO", "WCjOC...", "SSCaa_rW", ".OCuuSiO", ".SWDSSSS", "CWSW..SO", "CCWO..SO"]},
+      "093": {"board": ["..SOCW..", ".SCCWWS.", "CaaS_CSS", "CO.CO.rO", "OOuEOWiW", "OWuOCOWS", "SSS..OCS", ".CO..CO."], "moves": 27},
+      "103": {"board": ["CCS.SWC", "CCOOWCS", "WW...IC", "CjaaIIW", "O_uuWOW", "CS...OO", "CSW.COS"], "moves": 24},
+      "114": {"board": ["..CWOO..", ".CCCOWO.", "CRSCICSO", "OS..IIOO", "SuuaaP_C", ".CCOSSC.", "WWS..SSS", "OC....OS"]},
+      "122": {"board": ["aSrS_O", "CauOCO", "rCtrtu", ".WOua.", "StSOOa", "SatOWW", "WC!Ou_"]},
+      "127": {"board": ["aWWuSCu", "aWWWW_S", "WOWWWWW", "OtuO_W.", "tWStW..", "OtOCWSa", "CCOCuCW", "OCWaaOO"]},
+      "135": {"board": ["S_rSWaS", "W.StS.S", "SaaSWtS", "WraPStu", "WCWuCrW", "u.OtC.C", "Sm_uCSa"]},
+      "147": {"board": ["WWCWWC", "OWWaWa", "_W.SCu", "Cz.WuW", "OuCCza", "z_.CSO", "#1uCWWW", "CWW.aC"], "moves": 36},
+      "153": {"board": ["CCW..OO_", "OtS..uzu", "CzOC_LCC", "WSCuCCWS", "aSCCSCua", "S.aaOS.W", "CSzWCzWS"], "moves": 31}
+    },
     "13": {
       "036": {"moves": 25, "suggestions": [], "board": ["CSOSOOC", "SSOW_OO", "Wau....", "WOaCOCC", "Wu#2uaaW", "W_#1#1COO", ".OOCOO."]},
       "043": {"goals": {"a": 8, "u": 13, "4": 4}, "board": ["CCS..WCS", "SW_CSWWS", "WaaOWSW.", "SOuSuuHW", "SOCWSaaS", "SWWWWWW_", "..WSWSWC", ".....OO."]},
@@ -2563,7 +2576,7 @@
       "textKey": "archive062",
       "board": [
         ".WOOCSC",
-        "Waau#1S.",
+        "Waau#1S<",
         "WWWuSO.",
         "SWWSSSu",
         "CSuWa.u",
@@ -2586,7 +2599,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 3
@@ -2993,10 +3006,10 @@
       "textKey": "archive074",
       "board": [
         "OCSWW..S",
-        ".aaWSCSC",
+        ">aaWSCSC",
         "SCWWCCCC",
         "CCC!S#2OC",
-        "CjOCjWW.",
+        "CjOCjWW<",
         "OCSWOSSm",
         "OCSSOa.m",
         "OCWWOW.."
@@ -3541,9 +3554,9 @@
       "board": [
         "SWW.OWCC",
         "SCCSSSWO",
-        "WCjOC...",
+        "WCjOC<..",
         "SSCaa_rW",
-        ".OCuuSiO",
+        ">OCuuSiO",
         ".SWDSSSS",
         "CWSW..SO",
         "CCWO..SO"
@@ -3685,7 +3698,7 @@
         "..SOCW..",
         ".SCCWWS.",
         "CaaS_CSS",
-        "CO.CO.rO",
+        "CO<CO>rO",
         "OOuEOWiW",
         "OWuOCOWS",
         "SSS..OCS",
@@ -3708,7 +3721,7 @@
       "copperEvery": 7,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 27,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "empressArrival": 22,
@@ -4066,7 +4079,7 @@
         "WW...IC",
         "CjaaIIW",
         "O_uuWOW",
-        "CS...OO",
+        "CS<.>OO",
         "CSW.COS"
       ],
       "openingValues": {
@@ -4089,7 +4102,7 @@
       "copperEvery": 0,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 25,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 4,
@@ -4479,7 +4492,7 @@
         "..CWOO..",
         ".CCCOWO.",
         "CRSCICSO",
-        "OS..IIOO",
+        "OS<.IIOO",
         "SuuaaP_C",
         ".CCOSSC.",
         "WWS..SSS",
@@ -4787,7 +4800,7 @@
         "aSrS_O",
         "CauOCO",
         "rCtrtu",
-        ".WOua.",
+        ">WOua<",
         "StSOOa",
         "SatOWW",
         "WC!Ou_"
@@ -4985,7 +4998,7 @@
         "aWWWW_S",
         "WOWWWWW",
         "OtuO_W.",
-        "tWStW..",
+        "tWStW<.",
         "OtOCWSa",
         "CCOCuCW",
         "OCWaaOO"
@@ -5316,7 +5329,7 @@
         "SaaSWtS",
         "WraPStu",
         "WCWuCrW",
-        "u.OtC.C",
+        "u>OtC<C",
         "Sm_uCSa"
       ],
       "openingValues": {
@@ -5817,7 +5830,7 @@
         "_W.SCu",
         "Cz.WuW",
         "OuCCza",
-        "z_.CSO",
+        "z_>CSO",
         "#1uCWWW",
         "CWW.aC"
       ],
@@ -5841,7 +5854,7 @@
       "silverEvery": 9,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 34,
       "par": 28,
       "twoStarMoves": 33,
       "difficulty": "normal",
@@ -6066,7 +6079,7 @@
         "CzOC_LCC",
         "WSCuCCWS",
         "aSCCSCua",
-        "S.aaOS.W",
+        "S>aaOS<W",
         "CSzWCzWS"
       ],
       "openingValues": {
@@ -6088,7 +6101,7 @@
       "silverEvery": 10,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 35,
       "par": 18,
       "twoStarMoves": 22,
       "difficulty": "normal",

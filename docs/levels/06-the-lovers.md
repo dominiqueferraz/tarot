@@ -14,13 +14,13 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | 6 | Transmute | Use F3 to prepare wildcards, fire E3 to reach the Sixes above and below, or start with A5 to open A2–F5 around four Silver. |
 | 146 · Eight Oars. Try the new oars. | Rank rise | 4 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
-| 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Practice | 6 | — | The stone at A7 closes the lower left corner. Take the rectangle from D4 to F7 across the other bank or fire A5 before the first fall. |
+| 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Practice | 6 | — | The stone at A7 closes the lower left corner. Take the rectangle from D4 to F7 across the other bank or fire A5 before the first fall. The lower slope sends C5 into D6, beside the straight fall through C3. |
 | 148 · The Winch. Mend the winch. I’ll do the groaning. | Combination | 4, Copper | — | Fire G3 to reflect into the Four at B4 or take the rectangle from E1 to G5. A fill on the cracked card at H3 fires along the shorter bank. |
 | 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | 2 | Grow | Feed three or four Wands into E2. Grow at C3 raises D3 to an Eight. Saving Grow gives the long Wand trace room to make an Eight instead. |
 | 150 · Two Shores. Ready both docks for a first date. | Reprise | 5, Iron | Book | Sweep D3 to arm cards across the bank and break two Iron, or fire C3 first to bend F2 by reflection before the book turns. |
 | 151 · The Invitation. Draw the cards close for a dance. | Attraction debut | 5 | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | 3 | Attraction | Draw the Eight at F7 or the Six at G4 to D4. Keep Coins on the right for the stamp at G5 after the first reflection. |
-| 153 · The Ferry Bell. Call the boat home. | Combination | 5 | Attraction | Fire C5 before drawing H3 to F3, or draw H3 first. The Tin at B2 gives the upper bank a metal target alongside Silver. |
+| 153 · The Ferry Bell. Call the boat home. | Combination | 5 | Attraction | Fire C5 before drawing H3 to F3, or draw H3 first. The Tin at B2 gives the upper bank a metal target alongside Silver. Attraction can open both inner landings at C6 and F6 in a single move. |
 | 154 · The Beacon. Light our way. The stars are late. | Hard | 4 | Attraction | E3–C2 catches Sulfur at A3 through G3. Bringing the Five at F3 to C5 instead rescues the burning piece beside it and fires two Fours. |
 | 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Coins | Attraction | Start with B7–B4 to feed the cracked blank at C5. Bringing the Four to E3 first leaves both the press and the cracked blank available. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | 6 | Attraction | D4–C2 fires both Sixes while Silver is on both diagonals. Taking the Coins at A1–B1 first changes the fall before the next Mercury spread. |
@@ -41,13 +41,13 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | 144 | 11★★★ | 15★★★ | 18★★ | C3 → F3 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 11★★★ |
 | 145 | 11★★★ | 14★★★ | 14★★★ | E4 → E3 | 33★† | 4 Sulfur, 2 Sixes, 1 Silver | 11★★★ |
 | 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
-| 147 | 6★★★ | 19★★★ | 6★★★ | D3 → C5 | 36★† | 2 Salt, 1 Six, 2 Silver | 6★★★ |
+| 147 | 14★★★ | 13★★★ | 14★★★ | D3 → D6 | 34★† | 2 Sixes | 14★★★ |
 | 148 | 10★★★ | 36★† | 36★† | D3 → B5 | 36★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver | 36★† |
 | 149 | 8★★★ | 6★★★ | 8★★★ | B2 A2 A3 → B3 | 14★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 8★★★ |
 | 150 | 14★★★ | 13★★★ | 21★★★ | G6 → B3 | 36★† | 7 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 13★★★ |
 | 151 | 15★★★ | 17★★★ | 18★★★ | E6 E5 E4 E3 → A4 B4 C4 | 36★† | 5 Salt, 6 Sulfur, 3 Fives, 3 Silver | 16★★★ |
 | 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 1 Salt, 2 Sulfur, 6 Threes, 2 Silver | 36★† |
-| 153 | 8★★★ | 16★★★ | 8★★★ | C5 B5 B4 → F3 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 8★★★ |
+| 153 | 9★★★ | 11★★★ | 11★★★ | H5 G5 → A2 | 35★† | 3 Salt, 4 Sulfur, 2 Fives | 11★★★ |
 | 154 | 9★★★ | 13★ | 9★★★ | C6 G5 → C2 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
 | 155 | 22★★★ | 20★★★ | 22★★★ | B4 B5 B6 B7 → D2 | 33★† | 6 Salt, 1 Sulfur, 6 Silver | 22★★★ |
 | 156 | 6★★★ | 6★★★ | 6★★★ | B3 F3 F4 B4 B3 → F6 F5 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |

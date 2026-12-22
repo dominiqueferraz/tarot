@@ -489,6 +489,55 @@ void main() {
     expect(find.byKey(const Key('reserve-flash')), findsNothing);
     expect(gaugeValue(), s.reserveReady);
   });
+  testWidgets(
+    '093 blocks a crossing but allows a rectangle around both slopes',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(393, 852);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: 'en',
+          unlockedPuzzle: '093',
+        ),
+      );
+      await openPhase(tester, '093');
+      final grid = tester.getRect(find.byKey(const Key('element-board')));
+      final size = catalog.puzzles.singleWhere((p) => p.id == '093').size;
+      Offset center(String label) {
+        final cell = size.parseCell(label);
+        return grid.topLeft +
+            Offset(size.columnOf(cell) + .5, size.rowOf(cell) + .5) *
+                (grid.width / size.columns);
+      }
+
+      int moves() => int.parse(
+        tester.widget<Text>(find.byKey(const Key('board-moves'))).data!,
+      );
+      Future<void> trace(String path) async {
+        final points = path.split(' ').map(center);
+        final drag = await tester.startGesture(points.first);
+        for (final point in points.skip(1)) {
+          await drag.moveTo(point);
+          await tester.pump();
+        }
+        await drag.up();
+        await tester.pumpAndSettle();
+      }
+
+      final start = moves();
+      await trace('B4 C4 D4');
+      expect(moves(), start);
+      await trace('B6');
+      await trace('B3 B4');
+      expect(moves(), start - 2);
+      await trace('B3 H3 H6 B6 B3');
+      expect(moves(), start - 3);
+    },
+  );
+
   testWidgets('002 labels the hatched cell as a fixed obstacle', (
     tester,
   ) async {

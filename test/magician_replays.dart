@@ -398,8 +398,8 @@ const magicianReplays = <String, Map<String, String>>{
   },
   '036': {
     'clear':
-        'B3 C3 C4;E4;F5 G5 G4;F4 G4 G5;B3 C3 C2;D1 C1;E1 D1;E1 D1;B7;'
-        'B5 B4 B3 C3;B1 D1 D2 B2 B1',
+        'B3 C3 C4;D7;C3 C2 C1;F5;E6;E4 D4 C4;B7;F7 E7;E7 F7;G2 F2 F1 E1;'
+        'F1 G1 G2 F2;C5;B5 A5 A4 B4;E4;C1 C2 C3;B2 B1 C1 C2;A1 B1 B2 A2 A1',
     'alternate':
         'C1 F1 F2 C2 C1;E2;C5 C4 B4;C3 C2 D2 E2;F6 F5 E5;F7;F3 F2 F1 E1;E1;'
         'C2 C3 C4 B4;B4',

@@ -309,17 +309,39 @@ void main() {
   });
 
   test('square-hatch saves keep their original lanes until retry', () {
-    for (final id in ['036', '043', '055']) {
+    for (final (index, puzzle) in catalog.puzzles.indexed) {
+      if (puzzle.elements.triangles.isEmpty) continue;
+      final id = puzzle.id;
+      final version = const {'036', '043', '055'}.contains(id) ? 13 : 14;
       final active = ActiveDeal.restore(
-        '[9,"$id",[],null,13,0,0,0,0,0]',
+        '[9,"$id",[],null,$version,0,0,0,0,0]',
         catalog,
-        54,
+        index,
         null,
       )!;
       expect(active.elements.level.triangles, isEmpty);
       active.restart();
       expect(active.elements.level.triangles, isNotEmpty);
     }
+  });
+
+  test('an interior slide keeps its supply when resumed mid-deal', () async {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '093');
+    String? checkpoint;
+    final active = ActiveDeal(puzzle, (value) async {
+      checkpoint = value;
+    }, refillRandom: Random(93));
+    final first = [puzzle.size.parseCell('B6')];
+    expect(active.elements.play(first), isTrue);
+    active.move(first);
+    await active.pending;
+    final resumed = ActiveDeal.restore(checkpoint!, catalog, 92, null)!;
+    expect(resumed.elements.board, active.elements.board);
+    final next = active.elements.options().first.path;
+    expect(active.elements.play(next), isTrue);
+    expect(resumed.elements.play(next), isTrue);
+    expect(resumed.elements.board, active.elements.board);
+    expect(resumed.elements.fallRows, active.elements.fallRows);
   });
 
   test('version eleven retains its rank and opening until retry', () {

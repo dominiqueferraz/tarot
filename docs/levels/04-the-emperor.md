@@ -12,7 +12,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 |---|---|---|---|
 | 101 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | 2 | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
 | 102 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | 3 | Collect the powders at D3–E4 or fire the Three at D4 to bend the bars. Keep Swords together for the stamp at D5. |
-| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | 4 | Trace C4–D4–D5–C5 to collect both powders. The Four at G4 bends E4 and earns rank credit, leaving the powder for another stroke. |
+| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | 4 | Trace C4–D4–D5–C5 to collect both powders. The Four at G4 bends E4 and earns rank credit, leaving the powder for another stroke. The square between the slopes keeps its vertical lane. Open B6 or F6 to draw from the nearer slope. |
 | 104 · Powder Barge. Unload the barge before it sneezes. | Combination | 3 | Join the powders from B2 to clear the group beside the barge. The Four at E5 instead bends C5 and collects both pieces of Copper before they cool. |
 | 105 · Watchman’s Step. Clear the steps. Look out, lookout! | Rest | 5 | Fire the Two at C3 or sweep Cups to change the next shot. |
 | 106 · Scaffolder’s Walk. Free the braces. No wobbles on my watch. | Press reprise | 4 | Put four Cups into the press at D4 before firing, or spend the ready Four at D5 for two Salt and a bent brace at D3. |
@@ -23,7 +23,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | 111 · The Emperor’s Order. Call my bridge crew to order. | Order | 2 | Call the Emperor at D4 to fire all four suits and open E4 immediately. Firing the Three at F3 alone bends E4 and preserves Order. Both routes clear, and the Emperor can also be saved throughout. |
 | 112 · Muster Yard. Line up by height. Hammers too. | Practice | 4 | Fill C3 with four Cups before calling Order, or gather Salt at E5–D5 and give the two ready Twos time to settle. |
 | 113 · Cable Gallery. Free the drum. No marching yet. | Press reprise | 4 | Four Cups can reach the press at C6 before the crew fires. Calling Order from C2 straight away opens D4 and bends E5, with no filled press in that volley. |
-| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | 6 | Take both powders with the mixed trace from B5 and save the book, or use its row from F5 first. The two clears call Order with the book in different positions. |
+| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | 6 | Take both powders with the mixed trace from B5 and save the book, or use its row from F5 first. The two clears call Order with the book in different positions. C3 feeds B4 diagonally, beside the straight fall at D4. |
 | 115 · Tea on the Terrace. Tea for the crew. Make it strong. | Rest | 3 | Gather the terrace Salt pair at D5–C5. The Three at E2 offers an immediate shot that bends D3 and earns its rank instead. |
 | 116 · Cantilever. Free the braces. Hold your breath. | Combination | 4 | The four-piece mixed trace under the cantilever harvests both powders. Sending four Cups into F4 leaves a Four for a later Order while the supports hold. |
 | 117 · Counterweight House. Find the weight. It’s pulling rank. | Extra Hard | 5 | The Four at E5 starts a chain that fires a Five and opens F5. It leaves the cooling Copper to collect. Taking the Sulfur at C5–B5 first preserves both ready cards and lets the counterweight settle. |
@@ -39,7 +39,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 101 | 12★★★ | 15★★★ | 35★† | F1 F2 → B3 C3 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 35★† | 15 / 35 |
 | 102 | 22★★★ | 26★★ | 23★★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 26★★ | 24 / 23 |
-| 103 | 5★★★ | 18★★ | 5★★★ | C5 D5 D4 C4 → G4 | 24★† | 8 Salt, 3 Sulfur, 3 Fours, 3 Iron | 5★★★ | 11 / 5 |
+| 103 | 10★★★ | 19★★ | 15★★★ | C5 D5 D4 C4 → G4 | 25★† | 8 Salt, 3 Fours, 3 Iron | 15★★★ | 19 / 10 |
 | 104 | 14★★★ | 14★★★ | 14★★★ | D3 → E1 D1 C1 | 22★† | 3 Salt, 2 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 22 / 17 |
 | 105 | 14★★★ | 20★★ | 14★★★ | E3 E2 D2 C2 B2 B1 → B2 | 28★† | 5 Salt, 7 Sulfur, 2 Fives, 1 Iron | 14★★★ | 20 / 14 |
 | 106 | 16★★★ | 16★★★ | 15★★★ | A3 B3 C3 C4 D4 → D5 | 32★† | 6 Salt, 4 Sulfur, 4 Fours, 2 Iron | 16★★★ | 29 / 15 |
@@ -50,7 +50,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | 111 | 19★★★ | 19★★★ | 21★★ | B1 A1 → B1 C1 | 31★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 20★★★ | 19 / 20 |
 | 112 | 12★★★ | 16★★★ | 16★★★ | F4 F3 → E1 F1 | 28★† | 4 Salt, 1 Sulfur, 3 Fours, 3 Iron | 18★★★ | 16 / 12 |
 | 113 | 11★★★ | 16★★★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 16 / 13 |
-| 114 | 18★★★ | 32★ | 17★★★ | C1 C2 C3 B3 A3 → A3 | 36★† | 5 Salt, 2 Sixes, 3 Iron | 17★★★ | 27 / 19 |
+| 114 | 21★★★ | 13★★★ | 20★★★ | D5 C5 B5 → C1 D1 | 36★† | 2 Salt, 1 Sulfur, 2 Sixes, 3 Iron | 13★★★ | 13 / 21 |
 | 115 | 13★★★ | 26★ | 13★★★ | E2 → C2 D2 E2 E3 | 28★† | 7 Salt, 9 Sulfur, 4 Threes, 2 Iron | 13★★★ | 26 / 13 |
 | 116 | 17★★★ | 19★★★ | 20★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 3 Salt, 5 Sulfur, 5 Fours, 3 Iron | 20★★★ | 20 / 20 |
 | 117 | 4★★★ | 8★ | 4★★★ | D2 → B3 | 9★† | 6 Salt, 5 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 5 / 8 |
@@ -66,8 +66,8 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | 111 | Emperor | 21★★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
 | 112 | Emperor | 21★★ | 26★ | B3 on move 2 |
 | 113 | Emperor | 14★★★ | 22★ | C2 on move 1 |
-| 114 | Popess | 16★★★ | 34★ | F5 on move 4 |
-| 114 | Emperor | 19★★★ | 35★ | B4 on move 2 |
+| 114 | Popess | 13★★★ | 35★ | F5 on move 2 |
+| 114 | Emperor | 20★★★ | 36★† | B3 on move 2 |
 | 115 | Emperor | 26★ | 23★ | C3 on move 1 |
 | 116 | Emperor | 16★★★ | 32★† | E5 on move 2 |
 | 117 | Empress | 4★★★ | 8★ | D2 on move 1 |

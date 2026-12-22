@@ -13,6 +13,7 @@ import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/hatch_slide.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
@@ -1349,8 +1350,10 @@ Future<void> replayElementChapter(
             if (index + 1 < stroke.resolutions.length) {
               final refill = stroke.resolutions[index + 1].refillBefore!;
               for (final cell in refill.armed) {
-                final before =
-                    cell - (refill.falls[cell] ?? 0) * puzzle.size.columns;
+                final before = deal.level.fallSource(
+                  cell,
+                  refill.falls[cell] ?? 0,
+                );
                 expect(
                   find.byKey(
                     Key('charged-card-${puzzle.size.cellLabel(before)}'),

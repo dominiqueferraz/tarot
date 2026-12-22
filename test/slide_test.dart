@@ -5,6 +5,8 @@ import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/hatch_slide.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import 'element_replays.dart';
+
 void main() {
   final source = File('assets/puzzles/elements.json').readAsStringSync();
   final campaign = PuzzleCatalog.parse(source);
@@ -34,7 +36,9 @@ void main() {
       for (final cell in level.triangles.keys) {
         expect(p.size.rowOf(cell), greaterThan(0));
         expect(p.masked, isNot(contains(cell - p.size.columns)));
-        expect(p.size.columnOf(cell), anyOf(0, p.size.columns - 1));
+        final landing = cell + level.triangles[cell]!;
+        expect(p.masked, isNot(contains(landing)));
+        expect(level.upstream(landing), cell - p.size.columns);
       }
       expect(
         level.refillLanes.expand((lane) => lane),
@@ -51,6 +55,27 @@ void main() {
       );
     }
   });
+  test('later winning routes use every triangular outlet', () {
+    for (final puzzle in campaign.puzzles.skip(55)) {
+      final pending = puzzle.elements.outlets.keys.toSet();
+      if (pending.isEmpty) continue;
+      for (final route in elementReplays[puzzle.id]!.entries) {
+        if (route.key == 'loss') continue;
+        final d = ElementDeal(puzzle);
+        for (final stroke in route.value.split(';')) {
+          expect(
+            d.play(stroke.split(' ').map(d.size.parseCell).toList()),
+            isTrue,
+          );
+          pending.removeWhere((cell) => (d.fallRows[cell] ?? 0) > 0);
+        }
+        expect(d.won, isTrue);
+        if (pending.isEmpty) break;
+      }
+      expect(pending, isEmpty, reason: puzzle.id);
+    }
+  });
+
   test(
     'Gasworks slides the Sword right and leaves the full leftward lane intact',
     () {
