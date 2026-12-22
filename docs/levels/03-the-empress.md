@@ -58,7 +58,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 085 | 20★★★ | 25★★ | 21★★★ | E3 D3 D2 C2 → C2 | 32★† | 12 Salt, 11 Sulfur, 7 Threes | 21★★★ | 25 / 21 |
 | 086 | 7★★★ | 20★★★ | 17★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 17★★★ | 7 / 17 |
 | 087 | 15★★★ | 20★★ | 14★★★ | A1 D1 D3 A3 A1 → C1 B1 B2 | 27★† | 7 Salt, 8 Sulfur, 4 Threes | 14★★★ | 14 / 20 |
-| 088 | 7★★★ | 11★ | 7★★★ | F1 E1 D1 → D1 | 12★† | 4 Twos, 2 Copper, 3 Mercury | 7★★★ | 11 / 10 |
+| 088 | 7★★★ | 7★★★ | 7★★★ | F1 E1 D1 → D1 | 12★† | 4 Twos, 2 Copper, 3 Mercury | 7★★★ | 8 / 10 |
 | 089 | 17★★★ | 16★★★ | 18★★★ | B4 → D3 E3 E6 D6 D3 | 32★† | 6 Salt, 7 Sulfur, 5 Fours | 18★★★ | 16 / 24 |
 | 090 | 10★★★ | 11★★★ | 21★ | B2 D2 D4 B4 B2 → C4 | 25★† | 8 Salt, 7 Sulfur, 2 Fives | 11★★★ | 11 / 21 |
 | 091 | 12★★★ | 17★★ | 15★★★ | G2 → C5 | 25★† | 10 Salt, 4 Sulfur, 2 Walls, 6 Threes | 17★★ | 17 / 12 |
@@ -67,7 +67,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 094 | 22★★★ | 16★★★ | 22★★★ | B3 B4 C4 D4 D3 D2 D1 → D4 | 36★† | 7 Salt, 10 Sulfur, 2 Sixes | 22★★★ | 22 / 21 |
 | 095 | 14★★★ | 16★★★ | 14★★★ | F2 E2 E3 F3 → D3 | 25★† | 4 Salt, 6 Sulfur, 5 Threes | — | 16 / 14 |
 | 096 | 18★★★ | 20★★★ | 28★ | A5 G5 G6 A6 A5 → B1 C1 C2 B2 B1 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 21★★★ | 20 / 23 |
-| 097 | 8★★★ | 11★ | 8★★★ | E5 E6 → C4 C3 D3 D4 | 12★† | 6 Salt, 7 Sulfur, 2 Fives, 4 Copper | 8★★★ | 11 / 12 |
+| 097 | 8★★★ | 11★ | 8★★★ | E5 E6 → C4 C3 D3 D4 | 12★† | 6 Salt, 7 Sulfur, 2 Fives, 4 Copper | 8★★★ | 8 / 11 |
 | 098 | 20★★★ | 18★★★ | 20★★★ | B1 A1 → G7 | 33★† | 4 Salt, 5 Sulfur, 5 Fours | 20★★★ | 18 / 20 |
 | 099 | 8★★★ | 21★★★ | 21★★★ | D3 → C5 B5 | 35★† | 2 Sulfur, 2 Sixes | 21★★★ | 21 / 8 |
 | 100 | 17★★★ | 23★★ | 17★★★ | E3 F3 → C2 D2 | 31★† | 10 Salt, 3 Sulfur, 5 Fours, 3 Copper | 17★★★ | 22 / 17 |

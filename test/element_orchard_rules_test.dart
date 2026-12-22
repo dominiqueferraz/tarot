@@ -335,10 +335,8 @@ void main() {
   });
   test('Mercury reads the ordinary pips before an ingot becomes one', () {
     final deal = fixture({'B6': 'm', 'A6': 'i', 'C6': 'r', 'B5': 'l'});
-    expect(deal.mercuryThreats[at('B6')], isNull);
     expect(deal.play(route('F1 F2')), isTrue);
     expect(deal.board[at('A6')], ElementTile.coin);
-    expect(deal.mercuryThreats[at('B6')], at('A6'));
     expect(deal.play(route('E1 E2')), isTrue);
     expect(deal.board[at('A6')], ElementTile.mercury);
     expect(deal.progress, isEmpty);

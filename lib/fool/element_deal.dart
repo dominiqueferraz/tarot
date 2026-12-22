@@ -148,6 +148,7 @@ class ElementDeal {
     this.legacySaltMoves = 0,
     this.legacySquareMoves = 0,
     this.legacySparkMoves = 0,
+    this.legacyMercury = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements,
@@ -167,6 +168,7 @@ class ElementDeal {
   final int legacySaltMoves;
   final int legacySquareMoves;
   final int legacySparkMoves;
+  final bool legacyMercury;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -1364,6 +1366,7 @@ class ElementDeal {
     legacyShapeMoves: legacyShapeMoves,
     legacySaltMoves: legacySaltMoves,
     legacySparkMoves: legacySparkMoves,
+    legacyMercury: legacyMercury,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
@@ -2272,35 +2275,32 @@ class ElementDeal {
     return incoming;
   }
 
-  Map<int, int> get mercuryThreats => {
-    for (var i = 0; i < board.length; i++)
-      if (board[i] == ElementTile.mercury)
-        i: ?size
-            .neighbours(i)
-            .where((j) => board[j].pip && !rooted.contains(j))
-            .firstOrNull,
-  };
-
   void _finishArchiveMove(
     Set<int> ageing,
     Set<int> incoming,
     bool showSpread, {
     required bool shuffled,
   }) {
-    final converted = mercuryThreats.values.toSet();
+    final converted = <int>{};
+    int? firstPip;
     final burning = <int>{};
     var touchesSalt = false;
     final ironHits = <int, int>{};
     for (var i = 0; i < board.length; i++) {
       if (board[i] != ElementTile.mercury) continue;
+      int? pip;
       for (final j in size.neighbours(i)) {
-        if (board[j].grain) {
+        if (board[j].pip && !rooted.contains(j)) pip ??= j;
+        if (board[j].grain && (legacyMercury || !touchesSalt)) {
           touchesSalt = true;
           converted.add(j);
         }
         if (board[j] == ElementTile.burning) burning.add(j);
       }
+      firstPip ??= pip;
+      if (legacyMercury && pip != null) converted.add(pip);
     }
+    if (!touchesSalt && firstPip != null) converted.add(firstPip);
     if (touchesSalt) {
       for (final center in burning) {
         for (var dx = -1; dx <= 1; dx++) {
@@ -2312,7 +2312,10 @@ class ElementDeal {
             if (i != null && board[i].isIron) {
               ironHits.update(i, (n) => n + 1, ifAbsent: () => 1);
             }
-            if (i != null && board[i].pip && !rooted.contains(i)) {
+            if (legacyMercury &&
+                i != null &&
+                board[i].pip &&
+                !rooted.contains(i)) {
               converted.add(i);
             }
           }

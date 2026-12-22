@@ -18,6 +18,12 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Mercury containment
+
+The revised [Mercury spread](../mechanics.md#playable-city-archive) keeps the original move limits and goals. Two extra beads in the opening at 051 preserve the four-bead lesson after the flame burns away. The [blind audit](../../test/element_play_calibration_test.dart) recorded 63,635 wins in 81,920 simulated first attempts. All 160 levels met their bands. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at all 2,188 free reference turns.
+
+The [touch replay](../../test/element_touch_replay.dart) cleared the 13 Mercury boards individually at 393 × 852 logical pixels with English, engraved cards, reduced motion and Android widgets. These were 051, 052, 057, 064, 066–068, 074, 075, 088, 097, 135 and 156. The iPhone simulator also verified the 051 preview and burst and both routes to the map reveal at 075 in separate runs. No physical devices were tested.
+
 ### Suit and rank variety
 
 The first five numbered goals in build 2327 all asked for Twos. The Ferry Bell now gives the player a Three to fire before asking them to build more. The Broken Road carries that idea into staged play, where the opening Two can soften Salt but cannot satisfy the rank goal. Eight later boards return to suit sweeps. No numbered rank appears as the objective three times in a row. Across 160 deals, Two goals fell from 40 to 25 and Five and Six goals rose from 21 to 30 combined.

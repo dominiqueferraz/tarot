@@ -1,40 +1,5 @@
 part of 'element_page.dart';
 
-class _ThreatMark extends CustomPainter {
-  const _ThreatMark(this.dx, this.dy);
-  final int dx, dy;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(size.shortestSide);
-    canvas.rotate(math.atan2(dy, dx));
-    final mark = Path()
-      ..moveTo(.44, -.12)
-      ..lineTo(.31, 0)
-      ..lineTo(.44, .12);
-    final brush = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeJoin = StrokeJoin.round;
-    canvas.drawPath(
-      mark,
-      brush
-        ..color = paper
-        ..strokeWidth = .115,
-    );
-    canvas.drawPath(
-      mark,
-      brush
-        ..color = const Color(0xff384d60)
-        ..strokeWidth = .065,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ThreatMark old) => dx != old.dx || dy != old.dy;
-}
-
 class _ArchiveMark extends CustomPainter {
   const _ArchiveMark(this.tile);
   final ElementTile tile;

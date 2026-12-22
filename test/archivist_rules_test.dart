@@ -105,7 +105,7 @@ void main() {
   });
 
   test(
-    'simultaneous contacts use one snapshot across all beads and Salt stages',
+    'one Salt grain takes priority over pips even during a Sulfur burst',
     () {
       final d = fixture({
         'B6': ElementTile.mercury,
@@ -119,7 +119,6 @@ void main() {
       });
       expect(d.inspect(path(d, 'A6 B6'))!.kind, ElementMove.spark);
       expect(d.inspect(path(d, 'D6 E6'))!.kind, ElementMove.spark);
-      expect(d.mercuryThreats[d.size.parseCell('B6')], d.size.parseCell('C6'));
       final route = path(d, 'F1 F2');
       final before = List.of(d.board);
       final predicted = d.previewSpread(d.inspect(route)!)!;
@@ -133,7 +132,8 @@ void main() {
       for (final loc in ['A4', 'A3', 'A2']) {
         expect(d.board[d.size.parseCell(loc)].grain, isTrue, reason: loc);
       }
-      for (final loc in ['A6', 'B6', 'C6', 'D6', 'F6', 'F5']) {
+      expect(predicted.converted, {d.size.parseCell('A6')});
+      for (final loc in ['A6', 'B6', 'D6']) {
         expect(
           d.board[d.size.parseCell(loc)],
           ElementTile.mercury,
@@ -146,6 +146,26 @@ void main() {
       expect(d.progress, isEmpty);
     },
   );
+
+  test('the whole board shares one conversion per move', () {
+    final d = fixture({
+      'A2': ElementTile.mercury,
+      'B6': ElementTile.mercury,
+      'A6': ElementTile.semi,
+      'C6': ElementTile.salt,
+    });
+    for (final (stroke, target) in [
+      ('F1 F2', 'A6'),
+      ('E1 E2', 'C6'),
+      ('D1 D2', 'B2'),
+    ]) {
+      final route = path(d, stroke);
+      final expected = {d.size.parseCell(target)};
+      expect(d.previewSpread(d.inspect(route)!)!.converted, expected);
+      expect(d.play(route, showSpread: true), isTrue);
+      expect(d.lastSpread!.converted, expected);
+    }
+  });
 
   test('a bead contacts Salt only after its supporting pip clears', () {
     final d = fixture({
@@ -280,7 +300,6 @@ void main() {
         expect(retry.board, fresh.board, reason: p.id);
         expect(retry.progress, fresh.progress);
         expect(retry.arrivals, fresh.arrivals);
-        expect(retry.mercuryThreats, fresh.mercuryThreats);
       }
       expect(retry.won, isTrue);
     }

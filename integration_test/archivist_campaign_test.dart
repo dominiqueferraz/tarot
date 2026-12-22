@@ -32,7 +32,7 @@ Offset Function(String) _cellCenters(WidgetTester tester, ElementDeal deal) {
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.onlyPumps;
-  testWidgets('the marked pip and the settled explosion are visible', (
+  testWidgets('Mercury has no chevron and previews one conversion', (
     tester,
   ) async {
     final catalog = PuzzleCatalog.parse(
@@ -56,9 +56,8 @@ void main() {
     final center = _cellCenters(tester, d);
 
     final bead = d.size.parseCell('C6');
-    expect(d.mercuryThreats[bead], d.size.parseCell('C5'));
     final mark = find.byKey(ValueKey('mercury-threat-$bead'));
-    expect((tester.getCenter(mark) - center('C5')).distance, lessThan(.1));
+    expect(mark, findsNothing);
     final drag = await tester.startGesture(center('A1'));
     await drag.moveTo(center('A2'));
     await tester.pump();
@@ -66,6 +65,8 @@ void main() {
     final route = ['A1', 'A2'].map(d.size.parseCell).toList();
     expect(d.play(route, showSpread: true), isTrue);
     final spread = d.lastSpread!;
+    expect(spread.converted, {d.size.parseCell('B6')});
+    expect(spread.explosions, {d.size.parseCell('D6')});
     final predicted = find.byWidgetPredicate(
       (w) =>
           w is Semantics &&
@@ -73,9 +74,9 @@ void main() {
     );
     expect(
       predicted,
-      findsNWidgets({...spread.converted, ...spread.flames}.length),
+      findsNWidgets({...spread.converted, ...spread.ironHits}.length),
     );
-    for (final i in {...spread.converted, ...spread.flames}) {
+    for (final i in {...spread.converted, ...spread.ironHits}) {
       final point = center(d.size.cellLabel(i));
       expect(
         predicted.evaluate().any(

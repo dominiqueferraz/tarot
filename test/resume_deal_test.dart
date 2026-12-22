@@ -349,6 +349,41 @@ void main() {
     expect(restored.elements.puzzle.limit, 29);
   });
 
+  test('an earlier Mercury lesson keeps its original spread until retry', () {
+    final original = ElementDeal(
+      catalog.savedDealPuzzle(catalog.puzzles[50], 12),
+      legacyMercury: true,
+    );
+    final first = original.lesson!;
+    expect(original.play(first, showSpread: true), isTrue);
+    expect(original.lastSpread!.converted.length, greaterThan(1));
+    final active = ActiveDeal.restore(
+      jsonEncode([
+        9,
+        '051',
+        [
+          [first, false, false],
+        ],
+        null,
+        12,
+        0,
+        0,
+        0,
+        0,
+        0,
+      ]),
+      catalog,
+      50,
+      null,
+    )!;
+    expect(active.elements.board, original.board);
+    active.restart();
+    final current = active.elements;
+    expect(current.play(current.lesson!, showSpread: true), isTrue);
+    expect(current.lastSpread!.converted, {current.size.parseCell('B6')});
+    expect(current.play(current.lesson!), isTrue);
+  });
+
   test('the saved Sulfur lesson changes only on retry', () {
     final active = ActiveDeal.restore(
       '[7,"025",[],null,7,0,0,0]',

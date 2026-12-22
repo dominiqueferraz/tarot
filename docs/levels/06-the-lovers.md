@@ -50,7 +50,7 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | 153 | 8★★★ | 16★★★ | 8★★★ | C5 B5 B4 → F3 | 31★† | 3 Salt, 2 Sulfur, 2 Fives | 8★★★ |
 | 154 | 9★★★ | 13★ | 9★★★ | C6 G5 → C2 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
 | 155 | 22★★★ | 20★★★ | 22★★★ | B4 B5 B6 B7 → D2 | 33★† | 6 Salt, 1 Sulfur, 6 Silver | 22★★★ |
-| 156 | 6★★★ | 6★★★ | 27★† | C1 D1 → D7 C6 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
+| 156 | 6★★★ | 6★★★ | 6★★★ | B3 F3 F4 B4 B3 → F6 F5 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
 | 157 | 14★★★ | 18★★★ | 14★★★ | D2 D1 C1 → C1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 14★★★ |
 | 158 | 15★★★ | 16★★★ | 24★★★ | A3 A2 A1 → D1 D2 | 36★† | 3 Salt, 3 Sixes | 22★★★ |
 | 159 | 10★★★ | 21★ | 13★★★ | B4 → C2 | 23★† | 7 Salt, 2 Sulfur, 2 Fives, 7 Silver, 3 Iron | 21★ |
@@ -77,7 +77,7 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 | 153 | 1 · F3 H3 / A2 · 13 / 14 | Salt / Sulfur · 17 / 10 | Attraction · 11 / 27 |
 | 154 | 1 · C5 C2 / F3 · 13 / 15 | Salt / Sulfur · 9 / 8 | Attraction · 10 / 9 |
 | 155 | 1 · E3 C6 / B6 B7 · 16 / 17 | Two / Sulfur · 11 / 20 | Attraction · 20 / 8 |
-| 156 | 1 · D4 E5 / G4 · 13 / 13 | Sulfur / Six · 10 / 6 | Attraction · 17 / 10 |
+| 156 | 1 · D4 E5 / G4 · 11 / 12 | Salt / Six · 6 / 6 | Attraction · 6 / 8 |
 | 157 | 1 · C4 B3 / F4 · 16 / 21 | Salt / Sulfur · 17 / 8 | Attraction · 8 / 11, Rite · 8 / 27 |
 | 158 | 1 · G3 F3 / A1 A2 · 15 / 17 | Salt / Sulfur · 14 / 13 | Grow · 14 / 13, Attraction · 15 / 12 |
 | 159 | 1 · C4 D2 / H2 H3 H4 · 11 / 12 | Sulfur / Four · 8 / 5 | Order · 13 / 5, Attraction · 19 / 16 |

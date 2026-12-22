@@ -12,7 +12,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Let one bead touch Salt and the burning powder together. Follow the newly silvered bottom shelf before it takes another pip. |
+| 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch B6 turn silver as the flame at D6 bursts. The bead above it falls into place for a four-bead trace. |
 | 052 · Quarantine Niche | Practice | Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
 | 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A mixed trace lets the traveller work on the powder first. |
 | 054 · Wax Cabinet | Combination | Salt, Sulfur, Twos | Turn the mixed trace at the wax shelf or open the upper-right rectangle to bring the Fool into the room. |
@@ -45,22 +45,22 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 12 |
-| 052 | 16★★★ | 14★★★ | 16★★★ | A1 E1 E2 A2 A1 → C3 D3 D2 | 24★† | 7 Salt, 7 Sulfur, 5 Threes | 16★★★ | 13 / 15 |
+| 052 | 14★★★ | 19★★ | 19★★ | D1 C1 → D3 E3 F3 | 24★† | 8 Salt, 7 Sulfur, 5 Threes | 19★★ | 13 / 19 |
 | 053 | 17★★★ | 22★★★ | 21★★★ | B3 → E2 | 33★† | 6 Salt, 9 Sulfur, 1 Wall, 4 Fours | 21★★★ | 18 / 32 |
 | 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 21★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 21 |
 | 055 | 16★★★ | 17★★★ | 16★★★ | C2 B2 → B1 C1 C2 B2 B1 | 26★† | 5 Salt, 6 Sulfur, 5 Threes | 24★ | 17 / 18 |
 | 056 | 8★★★ | 11★★★ | 8★★★ | E4 → C2 D2 D3 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 8★★★ | 11 / 34 |
-| 057 | 10★★★ | 12★★★ | 10★★★ | A4 A5 → C4 | 27★† | 5 Salt, 2 Sulfur | 12★★★ | 12 / 10 |
+| 057 | 12★★★ | 27★† | 12★★★ | C2 B2 → B3 | 27★† | 5 Salt, 2 Sulfur | 12★★★ | 12 / 27 |
 | 058 | 18★★★ | 17★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 31★† | 13 Salt, 11 Sulfur, 4 Threes | 18★★★ | 17 / 18 |
 | 059 | 21★★★ | 20★★★ | 21★★★ | A4 A5 B5 → C3 | 36★† | 11 Salt, 11 Sulfur, 6 Fours | 20★★★ | 20 / 34 |
 | 060 | 19★★★ | 18★★★ | 19★★★ | F2 → B1 C1 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 33★ | 18 / 33 |
 | 061 | 6★★★ | 17★★★ | 36★† | E1 D1 → G1 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
 | 062 | 11★★★ | 18★★★ | 20★★★ | F2 → D4 | 35★† | 6 Salt, 1 Sulfur, 3 Fives | 20★★★ | 20 / 26 |
 | 063 | 17★★★ | 16★★★ | 17★★★ | B2 C2 D2 → B3 | 36★† | 6 Salt, 2 Sulfur, 2 Walls, 4 Fours | 17★★★ | 16 / 17 |
-| 064 | 21★★★ | 21★★★ | 20★★★ | B3 → B4 B5 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 26 / 21 |
+| 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
 | 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
 | 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 30★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
-| 067 | 8★★★ | 13★ | 8★★★ | D1 D2 D3 C3 → C3 | 15★† | 10 Salt, 4 Sulfur, 3 Threes | 8★★★ | 13 / 8 |
+| 067 | 10★★★ | 12★★ | 12★★ | C4 → B2 C2 | 15★† | 10 Salt, 4 Sulfur, 3 Threes | 12★★ | 12 / 14 |
 | 068 | 15★★★ | 16★★★ | 16★★★ | D8 D7 D6 E6 F6 → D2 | 28★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 16 / 16 |
 | 069 | 16★★★ | 23★★ | 23★★ | D2 C2 C1 → E3 D3 D2 | 30★† | 11 Salt, 10 Sulfur, 3 Fives | 17★★★ | 23 / 16 |
 | 070 | 19★★★ | 18★★★ | 19★★★ | F2 → A2 B2 B1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 19★★★ | 18 / 19 |
@@ -68,7 +68,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 20 |
 | 073 | 18★★★ | 20★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 20 / 18 |
 | 074 | 16★★★ | 15★★★ | 17★★★ | C4 B4 B3 B2 B1 → B4 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 17★★★ | 15 / 25 |
-| 075 | 10★★★ | 13★★ | 10★★★ | B2 B3 C3 C2 → E2 D2 D3 D4 | 17★† | 9 Salt, 7 Sulfur, 2 Threes | 10★★★ | 13 / 15 |
+| 075 | 11★★★ | 13★★ | 13★★ | G5 G6 → F7 E7 E6 | 17★† | 7 Salt, 8 Sulfur, 4 Threes | 15★ | 13 / 15 |
 
 ## Power choices
 
@@ -76,7 +76,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 |---|---|---:|---:|---|
 | 066 | Popess | 15★★★ | 25★ | C6 on move 4 |
 | 067 | Popess | 12★★ | 14★ | C4 on move 2 |
-| 075 | Popess | 12★★ | 12★★ | B6 on move 1 |
+| 075 | Popess | 15★ | 13★★ | B7 on move 2 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.
 
@@ -114,7 +114,7 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 
 ### Recovery after contamination
 
-Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose the grains touching Mercury and meet the remaining Salt quota from later supplies.
+Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose a grain to Mercury and meet the remaining Salt quota from later supplies.
 
 ## Earlier trump reprises
 
@@ -132,6 +132,6 @@ At 075 the containment clear starts with G5–G6 and finishes in 17 paid moves. 
 
 The rebalanced Tea Alcove cleared in 11 moves by touch on iPhone 17 (iOS 27.0) in Scenic and Minimal.
 
-The native iPhone replay follows each level from 051 to 075, from the preview through the winning gesture and back to the path. At 051 it checks the marked pip before the paid move and the Mercury explosion after settling. At 075 it checks the map reveal after both the containment and cracked-blank routes. The original iPhone 17 art review covered 25 phase previews and 25 playable boards per edition. At 066 the original and revised iPhone captures matched pixel for pixel inside the puzzle grid. [iOS archive replay](../../integration_test/archivist_campaign_test.dart)
+The native iPhone replay follows each level from 051 to 075, from the preview through the winning gesture and back to the path. At 051 it checks that the idle board has no chevron, previews one conversion and shows the burst after settling. At 075 it checks the map reveal after both the containment and cracked-blank routes. The original iPhone 17 art review covered 25 phase previews and 25 playable boards per edition. At 066 the original and revised iPhone captures matched pixel for pixel inside the puzzle grid. [iOS archive replay](../../integration_test/archivist_campaign_test.dart)
 
 First-time human playtests still need to check whether players anticipate the Salt reaction, recognize the book’s next orientation and choose a cracked-blank fill without the guide.

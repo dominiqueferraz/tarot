@@ -918,15 +918,6 @@ Future<void> replayElementChapter(
     if (puzzle.id == '006' || puzzle.id == '095') {
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
     }
-    if (puzzle.scene.hasLandscapePainting) {
-      final opening = ElementDeal(puzzle);
-      for (final entry in opening.mercuryThreats.entries) {
-        expect(
-          find.byKey(ValueKey('mercury-threat-${entry.key}')),
-          findsOneWidget,
-        );
-      }
-    }
     final grid = find.byKey(const Key('element-board'));
     late Rect rect;
     late double pitch;

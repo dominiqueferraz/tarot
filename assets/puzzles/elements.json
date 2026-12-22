@@ -454,6 +454,9 @@
       "145": {"goals": {"a": 6, "u": 8, "2": 6, "z": 4}, "openingValues": {"E3": 2, "E4": 4, "A5": 5, "E2": 3}, "saltStock": 4, "moves": 29},
       "155": {"goals": {"a": 6, "u": 10, "2": 5, "z": 6}, "moves": 31},
       "159": {"goals": {"a": 7, "u": 7, "4": 4, "z": 8, "I": 3}, "openingValues": {"D2": 4, "G3": 8, "C5": 7, "G6": 3}, "moves": 24}
+    },
+    "12": {
+      "051": {"board": ["CCSS_O", "COOWOS", "WCCuSS", "OSuW.O", "CaOC.W", "aamhOW"]}
     }
   },
   "puzzles": [
@@ -2151,8 +2154,8 @@
         "COOWOS",
         "WCCuSS",
         "OSuW.O",
-        "CaOC.W",
-        "aamhOW"
+        "CaOm.W",
+        "aamhmW"
       ],
       "openingValues": {
         "B3": 3,

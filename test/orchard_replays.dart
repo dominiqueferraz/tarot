@@ -396,21 +396,18 @@ const orchardReplays = <String, Map<String, String>>{
   },
   '088': {
     'clear': 'C5 C6 B6;E5;F5;F1 E1 D1;D1;E3 E2 D2;D2',
-    'alternate':
-        'C6 B6 B5 C5 D5 E5 F5;F3;E5;F3 E3;B2 B3;F5 G6 F7 E6 F5;F5 E5 D5;D5;D2;'
-        'E3 E2 F2;F2',
+    'alternate': 'C6 D6 D5 E5;F3;E5;F1 E1 D1;D1;E1 D1 C1;C1',
     'recovery': 'C6 D6 D5 E5;F3;E5;F1 E1 D1;D1;E1 D1 C1;C1',
     'loss':
         'C6 D6 D5 C5;D2 D1;E1 E2;B4 B5 B6 C6;A3 A4;B5 B6;E1 E2 E3;E1 D1;B2 B3;'
         'B2 B3;E2 F2;B3 B2',
     'lastMove':
-        'C6 D6 D5 E5;F3;E5;F1 E1 D1;D1;E1 D1 C1;D7 E7 E6 D6 D5;F5 G5;'
-        'E5 F5 G5 G6;B3 B4 B5 A5 A4;F6;E2 F2 F3 E3 E2',
+        'C6 D6 D5 E5;F3;E5;E3 F3;B2 B3;B3 B2;F6 E6;F1 E1 D1;D1;C6;C2 B2 B3;'
+        'B3',
     'withoutDiamond': 'C6 D6 D5 E5;F3;E5;F1 E1 D1;D1;E1 D1 C1;C1',
-    'goalOrder':
-        'E5 D5 D6 C6 B6 B5 C5;F3;E5;F3 E3;B2 B3;F5 G6 F7 E6 F5;F5 E5 D5;D5;D2;'
-        'E3 E2 F2;F2',
-    'reverseGoalOrder': 'D5 E5 E6 D6 C6 B6;E5;B3 B2;F5;F4;E6 F6 F7 E7 E6;E2 E3 F3;F3;F7 E7 D7;D7',
+    'goalOrder': 'C6 D6 E6;E5;F5;F1 E1 D1;D1;D1 C1;E3 E2 D2;F4',
+    'reverseGoalOrder':
+        'D5 E5 E6 D6 C6 B6;E5;B3 B2;F5;F4;B6 B5 B4 A4 A3;C6;A3 B3 B2;D6;B3',
   },
   '089': {
     'clear':
@@ -726,19 +723,19 @@ const orchardReplays = <String, Map<String, String>>{
     'recovery':
         'E5 E6;C4 C3 D3 D4;B3;F5;F3 F4 F5;F2 F3 F4 F5;D7 E7 E6 F6 F5 F4;F6',
     'loss':
-        'D4;A2 D2 D3 A3 A2;B3 B4;E7 E6;D3 D2;G7 G6;D6 E6 E7;F7 G7;F6 E6;C4 D4;'
-        'A2 C2 C3 A3 A2;E2 E3 E4',
+        'D4;A2 D2 D3 A3 A2;B3 B4;E7 E6;D3 D2;G7 G6;D7 D6 E6;C7 D7 E7;F7 G7;'
+        'D7 C7 C6;A4 A3;A3 B3',
     'lastMove':
         'E5 E6;C4 C3 D3 D4;B3;F5;F3 F4 F5;F2 F3 F4 F5;D7 E7 E6 F6 F5 F4;'
         'A2 A1 B1;C6 B6 B7;E3 F3 G3;A6 B6;F6',
     'withoutDiamond':
         'E5 E6;C4 C3 D3 D4;B3;F5;F3 F4 F5;F2 F3 F4 F5;D7 E7 E6 F6 F5 F4;F6',
     'goalOrder':
-        'D4;A2 D2 D3 A3 A2;C1 C2 B2 A2;C1 C2;G6 G5 F5 E5;F1 F2 F3 F4;C2 C1;B6;'
-        'C2 C3;A2 A3 B3 B2 C2 C1;C2',
+        'F6 E6 D6;F4 E4 D4 C4;C2 C3;A2 D2 D3 A3 A2;A2 B2 C2 C1;'
+        'B2 E2 E4 B4 B2;C2 D2 E2 E3 E4 F4;F4',
     'reverseGoalOrder':
-        'D2 D3 C3 C2;C1 C2 D2;D6 E6;B3;C2 C1;E4 E5 E6;E1 F1 F7 E7 E1;'
-        'G6 G5 F5 F4;D3 D2 C2;F6;B1 C1 D1 E1 F1 F2;F2',
+        'D4;A2 D2 D3 A3 A2;C1 C2 B2 A2;C1 C2;G6 G5 F5 E5;F1 F2 F3 F4;C2 C1;'
+        'B6;C2 C3;A2 A3 B3 B2 C2 C1;C2',
   },
   '098': {
     'clear':

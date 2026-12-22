@@ -1954,9 +1954,6 @@ class _ElementPageState extends State<ElementPage>
         preview?.kind == ElementMove.grow && preview!.cells.contains(i)
         ? tiles[i].grown
         : null;
-    final threats = resolving || held != null
-        ? const <int, int>{}
-        : deal.mercuryThreats;
     final tradition = DeckTradition.of(context);
     String cellName(int i) {
       if (roots.contains(i)) {
@@ -1984,12 +1981,6 @@ class _ElementPageState extends State<ElementPage>
         return arrowEnds.contains(i)
             ? s.labelWithDetail(s.orchardPress, s.elementDestination)
             : s.orchardPress;
-      }
-      if (threats.containsValue(i)) {
-        return s.labelWithDetail(
-          elementName(s, tiles[i], tradition),
-          s.archiveThreat,
-        );
       }
       if (firing case final action?
           when !_falling &&
@@ -2114,22 +2105,6 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
-              for (final entry in threats.entries)
-                Positioned(
-                  left: pitch * size.columnOf(entry.value),
-                  top: pitch * size.rowOf(entry.value),
-                  width: pitch,
-                  height: pitch,
-                  child: IgnorePointer(
-                    child: CustomPaint(
-                      key: ValueKey('mercury-threat-${entry.key}'),
-                      painter: _ThreatMark(
-                        size.columnOf(entry.key) - size.columnOf(entry.value),
-                        size.rowOf(entry.key) - size.rowOf(entry.value),
-                      ),
-                    ),
-                  ),
-                ),
               for (var i = 0; i < deal.board.length; i++)
                 Positioned(
                   left: pitch * size.columnOf(i),

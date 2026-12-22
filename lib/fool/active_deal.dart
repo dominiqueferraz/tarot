@@ -14,7 +14,7 @@ import 'puzzle_definition.dart';
 class ActiveDeal {
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
-      _boardVersion = 12 {
+      _boardVersion = 13 {
     _startElements();
   }
 
@@ -37,6 +37,7 @@ class ActiveDeal {
          board,
          pace: pace,
          legacyRefills: _boardVersion == 1,
+         legacyMercury: _boardVersion < 13,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
          legacySaltMoves: legacySaltMoves,
@@ -53,7 +54,7 @@ class ActiveDeal {
     final seed = random == null
         ? null
         : puzzle.elements.chooseRefillSeed(random);
-    _boardVersion = 12;
+    _boardVersion = 13;
     _legacyPowerMoves = 0;
     elements = ElementDeal(
       puzzle,
@@ -358,7 +359,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= 12 &&
+                version <= 13 &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
