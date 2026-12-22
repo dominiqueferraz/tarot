@@ -22,6 +22,7 @@ import 'fool/campaign_pace.dart';
 import 'fool/campaign_progress.dart';
 import 'fool/help_progress.dart';
 import 'fool/puzzle_definition.dart';
+import 'fool/shape_feedback.dart';
 import 'game_audio.dart';
 import 'home_title.dart';
 import 'illustrated_chrome.dart';
@@ -344,8 +345,8 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
   void _setHaptics(bool enabled) {
     if (_hapticsEnabled == enabled) return;
     setState(() => _hapticsEnabled = enabled);
-    if (enabled && defaultTargetPlatform == TargetPlatform.iOS) {
-      HapticFeedback.mediumImpact();
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      BoardFeedback.impact(heavy: enabled);
     }
     _pendingHapticsSave = _pendingHapticsSave.then((_) async {
       try {

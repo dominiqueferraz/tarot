@@ -126,6 +126,15 @@ void main() {
           : null,
     ),
   );
+  if (Platform.isIOS) {
+    testWidgets('iOS haptics reports playback support', (tester) async {
+      const channel = MethodChannel('tarot/haptics');
+      for (final heavy in [false, true]) {
+        final played = await channel.invokeMethod<bool>('impact', heavy);
+        expect(played, isA<bool>());
+      }
+    });
+  }
   testWidgets(
     'haptics switch persists and controls ordinary moves',
     checkHapticsSetting,

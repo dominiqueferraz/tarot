@@ -371,6 +371,17 @@ Future<void> checkSlowMode(
   }
 }
 
+void recordIPhoneImpacts(WidgetTester tester, List<Object?> impacts) {
+  const channel = MethodChannel('tarot/haptics');
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(channel, (call) async {
+    if (call.method != 'impact') return false;
+    impacts.add(call.arguments);
+    return true;
+  });
+  addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+}
+
 Future<void> checkHapticsSetting(
   WidgetTester tester, {
   Artwork? loadedArt,
@@ -383,6 +394,7 @@ Future<void> checkHapticsSetting(
   final s = lookupAppLocalizations(const Locale('en'));
   final saves = <bool>[];
   final impacts = <Object?>[];
+  recordIPhoneImpacts(tester, impacts);
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
     if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
@@ -414,7 +426,7 @@ Future<void> checkHapticsSetting(
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    expect(impacts, [if (enabled && ios) 'HapticFeedbackType.mediumImpact']);
+    expect(impacts, [if (ios) enabled]);
     expect(tester.widget<SwitchListTile>(toggle).value, enabled);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
@@ -434,10 +446,7 @@ Future<void> checkHapticsSetting(
     await drag.up();
     await tester.pumpAndSettle();
     expect(impacts, [
-      if (enabled)
-        ios
-            ? 'HapticFeedbackType.mediumImpact'
-            : 'HapticFeedbackType.selectionClick',
+      if (enabled) ios ? false : 'HapticFeedbackType.selectionClick',
     ]);
   }
   expect(saves, [false, true]);
@@ -454,12 +463,13 @@ Future<void> checkShapeHaptics(
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
   final shapePulse = defaultTargetPlatform == TargetPlatform.iOS
-      ? 'HapticFeedbackType.heavyImpact'
+      ? true
       : 'system';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);
   final impacts = <Object?>[];
+  recordIPhoneImpacts(tester, impacts);
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
     if (call.method == 'HapticFeedback.vibrate') {

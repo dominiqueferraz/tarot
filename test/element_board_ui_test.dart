@@ -325,6 +325,7 @@ void main() {
     'ordinary moves and powers give one haptic each through the first cascade',
     (tester) async {
       final impacts = <Object?>[];
+      recordIPhoneImpacts(tester, impacts);
       tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
         (call) async {
@@ -346,12 +347,8 @@ void main() {
         loadedCatalog: catalog,
       );
       final ios = defaultTargetPlatform == TargetPlatform.iOS;
-      final move = ios
-          ? 'HapticFeedbackType.mediumImpact'
-          : 'HapticFeedbackType.selectionClick';
-      final power = ios
-          ? 'HapticFeedbackType.heavyImpact'
-          : 'HapticFeedbackType.lightImpact';
+      final move = ios ? false : 'HapticFeedbackType.selectionClick';
+      final power = ios ? true : 'HapticFeedbackType.lightImpact';
       expect(impacts, [move, power, move, move, power]);
     },
     variant: TargetPlatformVariant.mobile(),
@@ -368,6 +365,9 @@ void main() {
     addTearDown(
       () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
     );
+    const channel = MethodChannel('tarot/haptics');
+    messenger.setMockMethodCallHandler(channel, (_) async => false);
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
     var sounds = 0;
     final feedback = BoardFeedback((_) => sounds++);
     feedback.update(StrokeShape.rectangle, at: Duration.zero);
@@ -382,8 +382,14 @@ void main() {
     feedback.enabled = true;
     await tester.pump(const Duration(milliseconds: 150));
     expect(sounds, 2);
-    expect(impacts, [null]);
+    expect(impacts, [
+      if (defaultTargetPlatform == TargetPlatform.iOS)
+        'HapticFeedbackType.heavyImpact'
+      else
+        null,
+    ]);
     feedback.place();
+    await tester.pump();
     feedback.finish(won: false);
     feedback.finish(won: true);
     expect(impacts.skip(1), [
@@ -392,7 +398,7 @@ void main() {
       'HapticFeedbackType.successNotification',
     ]);
     feedback.dispose();
-  });
+  }, variant: TargetPlatformVariant.mobile());
   testWidgets(
     'haptics switch persists and controls ordinary moves',
     (tester) =>

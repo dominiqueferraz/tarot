@@ -1,3 +1,4 @@
+import CoreHaptics
 import Flutter
 import UIKit
 
@@ -5,6 +6,7 @@ import UIKit
 @objc class AppDelegate: FlutterAppDelegate, FlutterImplicitEngineDelegate,
   UIDocumentPickerDelegate
 {
+  private var hapticEngine: CHHapticEngine?
   private var playthroughExport: FlutterResult?
 
   override func application(
@@ -16,6 +18,18 @@ import UIKit
 
   func didInitializeImplicitFlutterEngine(_ engineBridge: FlutterImplicitEngineBridge) {
     GeneratedPluginRegistrant.register(with: engineBridge.pluginRegistry)
+    if let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "GameHaptics") {
+      let haptics = FlutterMethodChannel(
+        name: "tarot/haptics", binaryMessenger: registrar.messenger()
+      )
+      haptics.setMethodCallHandler { [weak self] call, result in
+        guard call.method == "impact", let heavy = call.arguments as? Bool else {
+          result(FlutterMethodNotImplemented)
+          return
+        }
+        result(self?.playImpact(heavy: heavy) ?? false)
+      }
+    }
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PlaythroughExport")
     else { return }
     let channel = FlutterMethodChannel(
@@ -32,6 +46,37 @@ import UIKit
         return
       }
       self.savePlaythroughs(path: path, result: result)
+    }
+  }
+
+  private func playImpact(heavy: Bool) -> Bool {
+    guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return false }
+    do {
+      let engine: CHHapticEngine
+      if let existing = hapticEngine {
+        engine = existing
+      } else {
+        engine = try CHHapticEngine()
+        engine.playsHapticsOnly = true
+        engine.isAutoShutdownEnabled = true
+        hapticEngine = engine
+      }
+      let impact = CHHapticEvent(
+        eventType: .hapticTransient,
+        parameters: [
+          CHHapticEventParameter(parameterID: .hapticIntensity, value: heavy ? 1 : 0.8),
+          CHHapticEventParameter(parameterID: .hapticSharpness, value: heavy ? 0.35 : 0.75),
+        ],
+        relativeTime: 0
+      )
+      let pattern = try CHHapticPattern(events: [impact], parameters: [])
+      try engine.start()
+      let player = try engine.makePlayer(with: pattern)
+      try player.start(atTime: CHHapticTimeImmediate)
+      return true
+    } catch {
+      hapticEngine = nil
+      return false
     }
   }
 

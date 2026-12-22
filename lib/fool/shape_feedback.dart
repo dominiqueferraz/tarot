@@ -22,14 +22,26 @@ class BoardFeedback {
 
   void dispose() => _releaseTimer?.cancel();
 
+  static const _haptics = OptionalMethodChannel('tarot/haptics');
+
+  static Future<void> impact({required bool heavy}) async {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      try {
+        if (await _haptics.invokeMethod<bool>('impact', heavy) == true) return;
+      } on PlatformException {
+        return _systemImpact(heavy);
+      }
+    }
+    return _systemImpact(heavy);
+  }
+
+  static Future<void> _systemImpact(bool heavy) =>
+      heavy ? HapticFeedback.heavyImpact() : HapticFeedback.mediumImpact();
+
   void move({required bool power}) {
     if (!_enabled) return;
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      if (power) {
-        HapticFeedback.heavyImpact();
-      } else {
-        HapticFeedback.mediumImpact();
-      }
+      impact(heavy: power);
     } else if (power) {
       HapticFeedback.lightImpact();
     } else {
@@ -38,7 +50,7 @@ class BoardFeedback {
   }
 
   void place() {
-    if (_enabled) HapticFeedback.mediumImpact();
+    if (_enabled) impact(heavy: false);
   }
 
   void finish({required bool won}) {
@@ -52,7 +64,7 @@ class BoardFeedback {
 
   static Future<void> _shapePulse() =>
       defaultTargetPlatform == TargetPlatform.iOS
-      ? HapticFeedback.heavyImpact()
+      ? impact(heavy: true)
       : HapticFeedback.vibrate();
 
   StrokeShape? _shape;
