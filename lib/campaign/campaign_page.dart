@@ -764,6 +764,7 @@ class _CampaignPageState extends State<CampaignPage> {
     const labelHeight = 29.0;
     const starTop = tapHeight - CampaignStars.height;
     const titleOverlap = 4.0;
+    const lockedTitleTop = (tapHeight + CampaignStyle.medallion) / 2 - 6;
     final locked = !_canPlay(index);
     final current = index == progress.unlockedIndex;
     final stars = progress.cleared(index) ? progress.stars[puzzle.id] : null;
@@ -836,7 +837,11 @@ class _CampaignPageState extends State<CampaignPage> {
                       ),
                     ),
                     Positioned(
-                      top: stars == null ? starTop : tapHeight - titleOverlap,
+                      top: stars != null
+                          ? tapHeight - titleOverlap
+                          : locked
+                          ? lockedTitleTop
+                          : starTop,
                       width: _stopWidth,
                       height: labelHeight,
                       child: FittedBox(

@@ -1748,6 +1748,7 @@ void main() {
         savedStars: const {'001': 1, '002': 2, '003': 3},
       ),
     );
+    await useCampaignLocks(tester, portuguese);
     await tester.tap(find.text(portuguese.play));
     await tester.pumpAndSettle();
     for (final (id, rating) in [
@@ -1777,7 +1778,13 @@ void main() {
       final title = tester.getRect(
         find.descendant(of: marker, matching: find.byType(BoardReadout)),
       );
-      if (rating == 0) {
+      if (id == '006') {
+        final lock = tester.getRect(
+          find.descendant(of: pin, matching: paintedIcon(TrailArt.lock)),
+        );
+        expect(title.top, greaterThan(lock.bottom));
+        expect((oval.bottom - title.top) / scale, closeTo(6, .1));
+      } else if (rating == 0) {
         expect((oval.bottom - title.top) / scale, closeTo(15, .1));
       } else {
         final strip = tester.getRect(
