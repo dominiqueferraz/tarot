@@ -48,6 +48,18 @@ void main() {
     );
   });
 
+  test('a fast bend crosses the inside edge of the corner card', () {
+    expect(
+      trace(const [
+        Offset(.5, 1.5),
+        Offset(1.6, 1.5),
+        Offset(2.5, 2.4),
+        Offset(2.5, 4.5),
+      ]),
+      'A2 B2 C2 C3 C4 C5'.split(' ').map(size.parseCell).toList(),
+    );
+  });
+
   test('skimming the shared corner does not invent a turn', () {
     expect(trace(const [Offset(.5, 1.5), Offset(1.5, 1.5), Offset(2.5, 2.5)]), [
       size.parseCell('A2'),

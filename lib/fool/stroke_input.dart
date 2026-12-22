@@ -55,7 +55,7 @@ bool sweepStroke(
           corner: previous == null && !alongAxis
               ? .52
               : straight
-              ? .86
+              ? .98
               : .72,
         );
         if (entry != null) hits.add((cell: cell, entry: entry));
