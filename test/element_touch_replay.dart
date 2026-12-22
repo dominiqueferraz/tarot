@@ -335,11 +335,20 @@ Future<void> checkSlowMode(
     if (tester.binding is AutomatedTestWidgetsFlutterBinding) {
       await tester.pump(const Duration(milliseconds: 200));
       expect(vapour, slow ? findsOneWidget : findsNothing);
-      if (slow) await tester.pump(const Duration(milliseconds: 120));
+      if (slow) await tester.pump(const Duration(milliseconds: 121));
       await tester.pump();
       expect(find.text(s.elementSaltAgeHint), findsNothing);
-      final duration = Duration(milliseconds: slow ? 220 : 110);
-      await tester.pump(duration - const Duration(milliseconds: 1));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 202));
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Transform &&
+              (widget.transform.storage[13] + .055 * pitch).abs() < .1,
+        ),
+        findsWidgets,
+      );
+      await tester.pump(const Duration(milliseconds: 57));
       expect(find.text(s.elementSaltAgeHint), findsNothing);
       await tester.pump(const Duration(milliseconds: 1));
     }

@@ -8,13 +8,13 @@ void main() {
   test('refills rebound once by the same amount for short and long drops', () {
     for (final rows in [1, 7]) {
       expect(BoardMotion.refillOffset(rows, 0), -rows);
-      expect(BoardMotion.refillOffset(rows, .33), -rows / 4);
-      expect(BoardMotion.refillOffset(rows, .66), 0);
-      expect(BoardMotion.refillOffset(rows, .83), closeTo(-.055, .001));
+      expect(BoardMotion.refillOffset(rows, .275), -rows / 4);
+      expect(BoardMotion.refillOffset(rows, .55), 0);
+      expect(BoardMotion.refillOffset(rows, .775), closeTo(-.055, .001));
       expect(BoardMotion.refillOffset(rows, 1), 0);
       expect(BoardMotion.refillOffset(rows, 1.5), 0);
     }
-    expect(BoardMotion.refillOffset(0, .83), 0);
+    expect(BoardMotion.refillOffset(0, .775), 0);
   });
 
   testWidgets('each new cell pulses once and backtracking removes its halo', (

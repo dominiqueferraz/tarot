@@ -775,7 +775,7 @@ class _ElementPageState extends State<ElementPage>
   Duration _fallDuration(Map<int, int> falls) => deal.level.crossesHatch(falls)
       ? const Duration(milliseconds: 440)
       : normalFall;
-  static const normalFall = Duration(milliseconds: 220);
+  static const normalFall = Duration(milliseconds: 260);
   static const formationFall = Duration(milliseconds: 440);
   int _wave = 0;
   bool _falling = false;
@@ -1050,10 +1050,18 @@ class _ElementPageState extends State<ElementPage>
     }
     if (settling) {
       try {
-        evaporation.duration = GameMotion.durationOf(
-          context,
-          deal.formedAt == null ? _fallDuration(deal.fallRows) : formationFall,
-        );
+        final fall = deal.formedAt == null
+            ? _fallDuration(deal.fallRows)
+            : formationFall;
+        final inSequence =
+            action!.cascades ||
+            action.burnouts.isNotEmpty ||
+            action.kind == ElementMove.crackFire ||
+            deal.lastSpread != null ||
+            shuffled;
+        evaporation.duration = inSequence
+            ? GameMotion.durationOf(context, fall)
+            : fall;
         await evaporation.forward(from: 0).orCancel;
       } on TickerCanceled {
         return;

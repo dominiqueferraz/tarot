@@ -111,7 +111,7 @@ class GameMotion extends InheritedWidget {
 abstract final class BoardMotion {
   static double refillOffset(int rows, double progress) {
     if (rows == 0 || progress >= 1) return 0;
-    const landing = .66;
+    const landing = .55;
     if (progress < landing) {
       final remaining = 1 - progress / landing;
       return -rows * remaining * remaining;
