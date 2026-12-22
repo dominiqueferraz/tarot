@@ -127,7 +127,7 @@ void main() {
     ),
   );
   testWidgets(
-    'square and diamond haptics follow closure and held release',
+    'square and diamond haptics follow closure and quick or held release',
     checkShapeHaptics,
   );
   testWidgets(

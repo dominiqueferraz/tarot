@@ -2418,13 +2418,13 @@ void main() {
   testWidgets('ranked gestures lock their axis and keep a square straight', (
     tester,
   ) async {
-    const light = 'HapticFeedbackType.lightImpact';
-    const medium = 'HapticFeedbackType.mediumImpact';
-    const heavy = 'HapticFeedbackType.heavyImpact';
+    const systemVibration = 'system';
     final impacts = <Object?>[];
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+      if (call.method == 'HapticFeedback.vibrate') {
+        impacts.add(call.arguments ?? systemVibration);
+      }
       return null;
     });
     addTearDown(
@@ -2495,7 +2495,7 @@ void main() {
     await move(gesture, 'C3');
     await move(gesture, 'D2');
     expect(tableau().preview?.isDiamond, isTrue);
-    expect(impacts, [heavy]);
+    expect(impacts, [systemVibration]);
     await move(gesture, 'C3');
     expectPath('D2 E3 D4 C3');
     expect(tableau().preview, isNull);
@@ -2550,10 +2550,10 @@ void main() {
     const hold = Duration(milliseconds: 200);
     await move(gesture, 'B1', timeStamp: reclosedAt);
     expect(tableau().preview?.isRectangle, isTrue);
-    expect(impacts, [heavy, medium, medium]);
+    expect(impacts, List.filled(3, systemVibration));
     await gesture.up(timeStamp: reclosedAt + hold);
     await tester.pumpAndSettle();
-    expect(impacts, [heavy, medium, medium, light]);
+    expect(impacts, List.filled(4, systemVibration));
     expect(
       find.bySemanticsLabel(english.movesRemaining(puzzle.limit - 1)),
       findsOneWidget,

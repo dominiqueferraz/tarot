@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 
 import '../campaign/cascade_audio.dart';
@@ -6,7 +8,7 @@ import 'stroke_checker.dart';
 class ShapeFeedback {
   ShapeFeedback(this.onClose);
 
-  static const _minimumHold = Duration(milliseconds: 150);
+  static const _pulseSpacing = Duration(milliseconds: 100);
 
   final void Function(BoardSound) onClose;
   StrokeShape? _shape;
@@ -16,28 +18,23 @@ class ShapeFeedback {
     if (_shape == shape) return;
     _shape = shape;
     _closedAt = shape == null ? null : at;
-    switch (shape) {
-      case StrokeShape.rectangle:
-        HapticFeedback.mediumImpact();
-        onClose(BoardSound.squareClose);
-      case StrokeShape.diamond:
-        HapticFeedback.heavyImpact();
-        onClose(BoardSound.diamondClose);
-      case null:
-        break;
-    }
+    if (shape == null) return;
+    HapticFeedback.vibrate();
+    onClose(
+      shape == StrokeShape.diamond
+          ? BoardSound.diamondClose
+          : BoardSound.squareClose,
+    );
   }
 
   void release(Duration? at) {
     final closedAt = _closedAt;
-    if (at == null || closedAt == null || at - closedAt < _minimumHold) return;
-    switch (_shape) {
-      case StrokeShape.rectangle:
-        HapticFeedback.lightImpact();
-      case StrokeShape.diamond:
-        HapticFeedback.mediumImpact();
-      case null:
-        break;
+    if (at == null || closedAt == null) return;
+    final elapsed = at - closedAt;
+    if (elapsed >= _pulseSpacing) {
+      HapticFeedback.vibrate();
+    } else {
+      Timer(_pulseSpacing - elapsed, HapticFeedback.vibrate);
     }
   }
 }

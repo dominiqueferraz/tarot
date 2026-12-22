@@ -355,29 +355,27 @@ Future<void> checkShapeHaptics(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
-  const light = 'HapticFeedbackType.lightImpact';
-  const medium = 'HapticFeedbackType.mediumImpact';
-  const heavy = 'HapticFeedbackType.heavyImpact';
+  const systemVibration = 'system';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);
   final impacts = <Object?>[];
   final messenger = tester.binding.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-    if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+    if (call.method == 'HapticFeedback.vibrate') {
+      impacts.add(call.arguments ?? systemVibration);
+    }
     return null;
   });
   addTearDown(
     () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
   );
   for (final (id, holdMilliseconds) in [
-    ('001', 149),
+    ('001', 0),
     ('001', 150),
-    ('016', 149),
+    ('016', 0),
     ('016', 150),
   ]) {
-    final closure = id == '016' ? heavy : medium;
-    final release = id == '016' ? medium : light;
     final deal = ElementDeal(catalog.puzzles.firstWhere((p) => p.id == id));
     await tester.pumpWidget(
       TarotSquaredApp(
@@ -433,7 +431,7 @@ Future<void> checkShapeHaptics(
         expect(impacts, isEmpty);
         await drag.moveTo(point(path.last), timeStamp: closedAt);
         await tester.pump();
-        expect(impacts, [closure]);
+        expect(impacts, [systemVibration]);
         final lit = find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
@@ -453,7 +451,7 @@ Future<void> checkShapeHaptics(
           targets,
         );
         await tester.pump(backedOutAt - closedAt);
-        expect(impacts, [closure]);
+        expect(impacts, [systemVibration]);
         if (cancel) {
           await drag.cancel(timeStamp: backedOutAt);
         } else {
@@ -466,21 +464,26 @@ Future<void> checkShapeHaptics(
           await drag.moveTo(behindEnd, timeStamp: backedOutAt);
           await tester.pump();
           expect(lit, findsNothing);
-          expect(impacts, [closure]);
+          expect(impacts, [systemVibration]);
           await drag.moveTo(point(path.last), timeStamp: reclosedAt);
           await tester.pump();
           expect(lit, findsWidgets);
-          expect(impacts, [closure, closure]);
+          expect(impacts, [systemVibration, systemVibration]);
           final hold = Duration(milliseconds: holdMilliseconds);
           await tester.pump(hold);
-          expect(impacts, [closure, closure]);
+          expect(impacts, [systemVibration, systemVibration]);
           await drag.up(timeStamp: reclosedAt + hold);
+          if (holdMilliseconds == 0) {
+            expect(impacts, [systemVibration, systemVibration]);
+            await tester.pump(const Duration(milliseconds: 100));
+          }
+          expect(impacts, [systemVibration, systemVibration, systemVibration]);
         }
         await tester.pumpAndSettle();
         expect(impacts, [
-          closure,
-          if (!cancel) closure,
-          if (!cancel && holdMilliseconds == 150) release,
+          systemVibration,
+          if (!cancel) systemVibration,
+          if (!cancel) systemVibration,
         ]);
       }
       expect(deal.play(path), isTrue);
