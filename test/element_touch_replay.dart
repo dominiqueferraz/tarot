@@ -794,7 +794,7 @@ Future<void> checkClosingCascade(
     win ? findsNothing : findsOneWidget,
   );
   expect(burst, findsNothing);
-  expect(reserve.chance, 2.5);
+  expect(reserve.chance, 5.625);
 }
 
 Future<void> checkFourRefill(

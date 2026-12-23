@@ -10,7 +10,7 @@ class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
-      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.75);
+      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.875);
       for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
         _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
@@ -46,13 +46,16 @@ class ArcanaReserve {
   int count(ElementTile card) => _counts[card] ?? 0;
   Future<void> pendingSave = Future.value();
 
-  static int gain(ElementStroke stroke) {
+  static const shapeGain = 2.25;
+  static const threeWaveGain = 4 * shapeGain;
+
+  static double gain(ElementStroke stroke) {
     final waves = stroke.resolutions;
-    if (waves.length < 2) return stroke.isShape ? 1 : 0;
+    if (waves.length < 2) return stroke.isShape ? shapeGain : 0;
     final hits = waves.fold(0, (sum, wave) => sum + wave.targets.length);
-    if (waves.length >= 4 || hits >= 24) return 5;
-    if (waves.length >= 3 || hits >= 12) return 4;
-    return 2;
+    if (waves.length >= 4 || hits >= 24) return 5 * shapeGain;
+    if (waves.length >= 3 || hits >= 12) return threeWaveGain;
+    return 2 * shapeGain;
   }
 
   ({double chance, ElementTile? card, bool teachWheel})? resolve(
@@ -68,7 +71,7 @@ class ArcanaReserve {
     if (increase == 0 || earned.isEmpty) return null;
     if (firstFillLesson) _fourLesson = true;
     final chance = min(100.0, _chance + increase);
-    final scale = chance % 1 == 0 ? 1 : 4;
+    final scale = chance % 1 == 0 ? 1 : 8;
     ElementTile? card;
     var teachWheel = false;
     if (chance == 100 || _random.nextInt(100 * scale) < chance * scale) {

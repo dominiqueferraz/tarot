@@ -508,6 +508,7 @@ class _ReserveCascadeDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final time = LessonMotion.of(context);
+    const charge = ArcanaReserve.threeWaveGain / 100;
     final gain = MediaQuery.disableAnimationsOf(context)
         ? 1.0
         : ((time - .60) / .23).clamp(0.0, 1.0);
@@ -528,7 +529,7 @@ class _ReserveCascadeDemo extends StatelessWidget {
             children: [
               SizedBox(
                 height: 32,
-                child: FittedBox(child: _ReserveGauge(.96 + .04 * gain)),
+                child: FittedBox(child: _ReserveGauge(1 - charge * (1 - gain))),
               ),
               const PaintedIcon(TrailArt.down, size: 18),
               Opacity(
