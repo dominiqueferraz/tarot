@@ -27,7 +27,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 084 · Pump House. Give the lower row a drink. | Combination | Salt, Sulfur, Fives | The opening book faces the flame and the cooling metal across the pump house. Spend its row, or wait for its column and fire the Five at F4 to work below the pumps. |
 | 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Salt, Sulfur, Threes | Three Cups can fill the blank. An existing Three among the Coins can be reached directly or set off by an enclosure. |
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
-| 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Salt, Sulfur, Threes | Three Cups and four Wands approach the cracked graft label from different directions. The Magician can repair a missing match after either side of the bench falls. |
+| 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Salt, Sulfur, Wands | Three Cups and four Wands approach the cracked graft label from different directions. The Magician can repair a missing match after either side of the bench falls. |
 | 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Sulfur, Twos, Copper, Mercury | The two beads sit together against the cistern. Take them as a pair or fire the Four along the waterline before the spill can reach the powder. |
 | 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Eaglet, Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. The upper slope feeds E3 from F2, while the lower one feeds B5 from A4. |
 | 090 · Noonday Table. A pair of pears for lunch, please! | Rest | Salt, Sulfur, Fives, Copper | The Five at D3 hits Salt at E2 and Sulfur at E4. Close the upper rectangle instead to keep the Five while the Coin at D5 is frozen. |
@@ -38,7 +38,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | Players can collect the adjacent Sulfur before it burns without an opening hint. Use the B2–E5 Coin rectangle to clear Coins before working on the elements. |
 | 096 · The Cider Press. Fill the clamped blank. Squeeze gently! | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
 | 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Sulfur, Fives, Copper | The Five at D4 reaches the cooling ingot at E5 and the Four at E3. Fire it directly for the chain, or collect the connected powders first. |
-| 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Salt, Sulfur, Fours, stone | Keep the book for its next column while the press holds a fill, or spend the row and use the long Four at the foot of the lamp walk to reach the stone. |
+| 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Salt, Sulfur, Cups, stone | Keep the book for its next column while the press holds a fill, or spend the row and use the long Four at the foot of the lamp walk to reach the stone. |
 | 099 · Root Cellar. Fetch the ingots before they sprout. | Mastery | Salt, Sulfur, Sixes, Copper | The Wand at C2 can feed a Five on the press along C2–D2–E2–E3–E4–D4. Grow at C3 first and that opening Wand becomes a Two while the metal cools. |
 | 100 · The Mother Tree. Light the old pear tree’s lamp. | Encounter | Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |
 
@@ -59,7 +59,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 084 | 19★★★ | 19★★★ | 25★ | F4 → C1 C2 B2 | 31★† | 12 Salt, 8 Sulfur, 3 Fives | 31★† | 19 / 19 |
 | 085 | 21★★★ | 25★★ | 21★★★ | E3 D3 D2 C2 → C2 | 32★† | 10 Salt, 11 Sulfur, 7 Threes | 21★★★ | 25 / 21 |
 | 086 | 9★★★ | 20★★★ | 17★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 17★★★ | 9 / 17 |
-| 087 | 17★★★ | 13★★★ | 20★★ | A1 D1 D3 A3 A1 → C1 B1 B2 | 26★† | 8 Salt, 8 Sulfur, 4 Threes | 24★ | 20 / 13 |
+| 087 | 14★★★ | 15★★★ | 11★★★ | B2 B3 C3 C2 → A1 D1 D3 A3 A1 | 26★† | 12 Salt, 10 Sulfur | 16★★★ | 11 / 14 |
 | 088 | 7★★★ | 7★★★ | 7★★★ | F1 E1 D1 → D1 | 11★† | 1 Salt, 4 Twos, 2 Copper, 3 Mercury | 7★★★ | 8 / 10 |
 | 089 | 15★★★ | 20★★★ | 13★★★ | G7 G6 F6 F5 F4 → D4 E4 E6 D6 D4 | 32★† | 10 Salt, 7 Sulfur, 5 Fours | 13★★★ | 20 / 15 |
 | 090 | 10★★★ | 11★★★ | 21★ | B2 D2 D4 B4 B2 → C4 | 25★† | 8 Salt, 7 Sulfur, 2 Fives | 11★★★ | 11 / 21 |
@@ -70,7 +70,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 095 | 14★★★ | 16★★★ | 14★★★ | F2 E2 E3 F3 → D3 | 24★† | 4 Salt, 6 Sulfur, 5 Threes | — | 16 / 14 |
 | 096 | 20★★★ | 19★★★ | 23★★ | B1 C1 C3 B3 B1 → C3 D3 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 33★† | 19 / 20 |
 | 097 | 8★★★ | 11★ | 8★★★ | E5 E6 → C4 C3 D3 D4 | 12★† | 7 Salt, 7 Sulfur, 2 Fives, 4 Copper | 8★★★ | 8 / 11 |
-| 098 | 20★★★ | 18★★★ | 20★★★ | B1 A1 → G7 | 33★† | 4 Salt, 5 Sulfur, 5 Fours | 20★★★ | 18 / 20 |
+| 098 | 15★★★ | 18★★ | 18★★ | D6 → B1 A1 | 25★† | 7 Salt, 4 Sulfur, 6 Cups | 18★★ | 18 / 18 |
 | 099 | 12★★★ | 21★★★ | 21★★★ | D3 → C5 B5 | 35★† | 2 Sulfur, 2 Sixes | 21★★★ | 21 / 11 |
 | 100 | 19★★★ | 23★★ | 17★★★ | E3 F3 → C2 D2 | 29★† | 8 Salt, 3 Sulfur, 5 Fours, 3 Copper | 17★★★ | 22 / 17 |
 
@@ -83,7 +83,7 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 | 092 | Empress | 19★★★ | 27★ | C4 on move 1 |
 | 093 | Empress | 13★★★ | 27★ | D5 on move 2 |
 | 094 | Empress | 20★★★ | 27★★ | D7 on move 4 |
-| 098 | Popess | 22★★★ | 31★ | D6 on move 4 |
+| 098 | Popess | 18★★ | 24★ | D6 on move 3 |
 | 099 | Empress | 16★★★ | 29★ | C4 on move 2 |
 | 100 | Empress | 16★★★ | 26★ | D5 on move 3 |
 

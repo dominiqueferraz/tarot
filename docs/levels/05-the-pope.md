@@ -2,7 +2,7 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [winning routes](README.md#companion-playtests).** 122 (11 / 8 / 13 moves) — Trace C5–D5–D6 to fire the Four at E6. 128 (13 / 15 / 23 moves) — Choose whether to fire the numbered cards before the elephant reaches them. 134 (17 / 15 / 16 moves) — Time the final landing against the falling numbered cards. 139 (19 / 32 / 18 moves) — Clear a path through the middle or trigger nearby cards on landing.
+**Elephant · [winning routes](README.md#companion-playtests).** 122 (11 / 8 / 13 moves) — Trace C5–D5–D6 to fire the Four at E6. 128 (16 / 17 / 17 moves) — Choose whether to fire the numbered cards before the elephant reaches them. 134 (17 / 15 / 16 moves) — Time the final landing against the falling numbered cards. 139 (19 / 29 / 16 moves) — Clear a path through the middle or trigger nearby cards on landing.
 
 ## Authored playtest deals
 
@@ -24,7 +24,7 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 | 132 · The Side Chapel. Ask the chapel for an echo. | Practice | 5 | Rite | E4 repeats a Five around the cross. The Two at C3 reaches it from the other side but leaves the Five to collect its own rank later. |
 | 133 · The Iron Grille. Open the grille. The choir’s stuck. | Combination | 5, Iron | Rite | D2 repeats over the Iron and breaks the centre of the grille. B4 bends a side bar first, keeping the Five available above it. The Coins diamond E6 F7 E8 D7 hits all five bars and every Salt grain, including E7. |
 | 134 · The Painted Ceiling. Send a note up to the stars. | Combination | Elephant, 4 | Rite | D4 can repeat the Seven as the ceiling fills again. Taking B1–C1 first changes the left side and keeps that blast available. |
-| 135 · The Cloister. Call them in. The roses can’t sing. | Book reprise | 5, Copper | Book | Sweep from D4 before Copper changes, or take the upper rectangle first. The Mercury at B7 gives the lower shelf a separate timing decision. Clear C6 and E6 to bring the outer pieces towards the middle. |
+| 135 · The Cloister. Call them in. The roses can’t sing. | Book reprise | Cups, Copper | Book | Sweep from D4 before Copper changes, or take the upper rectangle first. The Mercury at B7 gives the lower shelf a separate timing decision. Clear C6 and E6 to bring the outer pieces towards the middle. |
 | 136 · The Spiral Stair. Wind the ropes up the winding stair. | Twist | 6 | Rite | The Six at E3 and the Four at B4 offer different first shots for Rite. The frozen Cup at A2 holds the edge of the shorter staircase. |
 | 137 · The Bell Frame. Brace the oak for a mighty chorus. | Press reprise | 4 | Rite | Build a Four in D4 from the Wands beside the press. It will stay aligned with the cross. The ready Four at B5 can clear space sooner. |
 | 138 · The Great Hoist. Heave! The bass goes up first. | Hard | 4, Copper | Order and Rite | Order at C5 queues the whole hoist. Firing the Seven at G5 first leaves control over when the other cards reach the cross. |
@@ -39,7 +39,7 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 121 | 9★★★ | 19★★★ | 9★★★ | F6 F5 G5 → B3 F3 F4 B4 B3 | 34★† | 4 Salt, 7 Sulfur, 2 Twos, 3 Tin, 3 Copper | 9★★★ | 9 / 19 |
 | 122 | 7★★★ | 17★★★ | 12★★★ | E5 → B3 | 28★† | 6 Salt, 6 Sulfur, 2 Fives, 4 Tin, 3 Copper | 16★★★ | 17 / 7 |
-| 123 | 13★★★ | 20★★★ | 36★† | F2 E2 → B5 | 36★† | 5 Sulfur, 3 Fives, 1 Tin, 5 Copper | 36★† | 13 / 36 |
+| 123 | 15★★★ | 25★★ | 36★† | F2 E2 → B5 | 36★† | 2 Salt, 7 Sulfur, 3 Fives, 10 Tin, 7 Copper | 36★† | 15 / 36 |
 | 124 | 10★★★ | 20★ | 21★† | A5 F5 F7 A7 A5 → C2 | 21★† | 6 Salt, 7 Sulfur, 4 Fours, 5 Tin | 21★† | 20 / 10 |
 | 125 | 17★★★ | 18★★★ | 17★★★ | D2 → D6 D5 D4 C4 B4 | 29★† | 1 Salt, 1 Sulfur, 5 Twos, 5 Tin | 17★★★ | 23 / 22 |
 | 126 | 18★★★ | 22★★★ | 18★★★ | F1 F2 E2 D2 C2 → C2 | 33★† | 8 Salt, 5 Sulfur, 3 Fours, 1 Tin, 2 Copper | 18★★★ | 18 / 22 |
@@ -48,10 +48,10 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 | 129 | 8★★★ | 13★† | 8★★★ | B2 → B3 | 13★† | 5 Salt, 5 Sulfur, 5 Fours, 3 Tin, 2 Copper | 8★★★ | 8 / 11 |
 | 130 | 20★★★ | 18★★★ | 18★★★ | C5 B5 A5 → C1 B1 B2 | 31★† | 2 Salt, 1 Sulfur, 5 Threes, 4 Tin | 18★★★ | 18 / 21 |
 | 131 | 17★★★ | 21★★★ | 19★★★ | C2 C1 → E4 | 32★† | 3 Salt, 5 Twos, 3 Tin | 19★★★ | 21 / 32 |
-| 132 | 11★★★ | 11★★★ | 11★★★ | F3 → E4 F4 F3 | 35★† | 2 Fives, 8 Tin | 11★★★ | 28 / 11 |
+| 132 | 18★★★ | 24★★★ | 24★★★ | F3 F2 G2 → A2 F2 F4 A4 A2 | 36★† | 2 Fives, 8 Tin | 27★★ | 18 / 18 |
 | 133 | 13★★★ | 17★★★ | 13★★★ | B4 → F4 | 33★† | 4 Salt, 4 Sulfur, 2 Fives, 3 Tin, 2 Iron | 13★★★ | 17 / 13 |
 | 134 | 20★★★ | 19★★★ | 20★★★ | B2 → G2 H2 | 35★† | 5 Salt, 5 Sulfur, 5 Fours | 20★★★ | 19 / 20 |
-| 135 | 19★★★ | 18★★★ | 17★★★ | B5 → D1 | 34★† | 7 Salt, 8 Sulfur, 2 Fives | 34★† | 17 / 18 |
+| 135 | 18★★★ | 19★★ | 24★ | B5 → E1 D1 C1 B1 | 27★† | 7 Salt, 7 Sulfur | 26★ | 24 / 19 |
 | 136 | 15★★★ | 19★★ | 20★★ | E5 → A6 A7 | 27★† | 6 Salt, 1 Six, 6 Tin | 26★ | 14 / 19 |
 | 137 | 13★★★ | 17★★★ | 14★★★ | G2 F2 F1 E1 D1 → D1 | 27★† | 4 Salt, 3 Sulfur, 4 Fours, 6 Tin | 14★★★ | 17 / 13 |
 | 138 | 10★★★ | 9★★★ | 10★★★ | C5 → A6 B6 | 18★† | 5 Salt, 6 Sulfur, 2 Fours, 1 Copper | 8★★★ | 9 / 8 |
@@ -62,13 +62,13 @@ Each board asks for Salt, Sulfur, Tin and the rank or suit shown below. Copper a
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 123 | Magician | 16★★★ | 23★★★ | F7 on move 2 |
+| 123 | Magician | 21★★★ | 21★★★ | F7 on move 2 |
 | 128 | Empress | 30★ | 32★ | C4 on move 1 |
 | 131 | Rite | 15★★★ or 19★★★ | 30★ | C4 on move 1 or E4 on move 1 |
-| 132 | Rite | 11★★★ | 32★ | E4 on move 1 |
+| 132 | Rite | 18★★★ | 31★ | E4 on move 1 |
 | 133 | Rite | 27★ | 30★ | D2 on move 2 |
 | 134 | Rite | 33★ | 32★ | D5 on move 4 |
-| 135 | Popess | 21★★★ | 31★ | D5 on move 2 |
+| 135 | Popess | 27★† | 19★★ | D5 on move 2 |
 | 136 | Rite | 14★★★ | 22★ | C6 on move 2 |
 | 137 | Rite | 16★★★ | 24★ | D5 on move 3 |
 | 138 | Rite | 11★★★ | 16★ | C2 E2 E7 C7 C2 on move 1 |

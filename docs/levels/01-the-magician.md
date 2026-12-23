@@ -55,7 +55,7 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 025 | 13★★★ | 12★★★ | 12★★★ | C5 → C2 C1 | 36★† | 2 Salt, 2 Sulfur, 3 Twos | 25★★ | 12 / 13 |
 | 026 | 18★★★ | 33★ | 33★ | E1 E2 D2 → E1 F1 F3 E3 E1 | 36★† | 8 Salt, 6 Sulfur, 3 Threes | 33★ | 33 / 18 |
-| 027 | 10★★★ | 10★★★ | 10★★★ | A3 B3 C3 D3 E3 → E3 | 35★† | 3 Salt, 8 Sulfur, 3 Fours | 10★★★ | 10 / 18 |
+| 027 | 8★★★ | 9★★★ | 8★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 6 Salt, 8 Sulfur, 3 Fours | 8★★★ | 36 / 17 |
 | 028 | 16★★★ | 25★† | 25★† | A2 B2 B6 A6 A2 → F2 | 25★† | 13 Salt, 11 Sulfur, 3 Threes | 25★† | 25 / 16 |
 | 029 | 15★★★ | 14★★★ | 14★★★ | F3 F4 F5 E5 → B6 C6 C5 D5 D4 E4 | 35★† | 5 Salt, 9 Sulfur | 26★★ | 14 / 15 |
 | 030 | 16★★★ | 25★ | 29★† | F5 E5 E4 → E5 | 29★† | 13 Salt, 7 Sulfur, 6 Twos | 29★† | 29 / 19 |
@@ -63,7 +63,7 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 | 032 | 20★★★ | 19★★★ | 19★★★ | B2 B3 → A5 F5 F7 A7 A5 | 35★† | 8 Salt, 9 Sulfur, 5 Twos, 3 Walls | 35★† | 29 / 20 |
 | 033 | 13★★★ | 17★★★ | 19★★ | F3 F2 F1 → B2 D2 D5 B5 B2 | 26★† | 10 Salt, 6 Sulfur, 3 Threes | 19★★ | 17 / 13 |
 | 034 | 18★★★ | 16★★★ | 28★ | F6 G6 → E5 | 29★† | 5 Salt, 9 Sulfur, 3 Fours, 2 Walls | — | 22 / 19 |
-| 035 | 12★★★ | 14★★ | 16★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 20★† | 1 Salt, 2 Sulfur, 3 Threes, 2 Walls | 16★★ | 14 / 15 |
+| 035 | 15★★★ | 15★★★ | 15★★★ | A4 A5 B5 B6 → C6 | 24★† | 8 Salt, 9 Sulfur, 3 Threes, 3 Walls | 22★ | 15 / 14 |
 | 036 | 13★★★ | 14★★★ | 14★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 22★ | 14 / 14 |
 | 037 | 18★★★ | 18★★★ | 25★ | F3 → B1 C1 | 31★† | 11 Salt, 11 Sulfur, 4 Fours | 31★† | 18 / 18 |
 | 038 | 16★★★ | 25★ | 30★ | D1 E1 F1 → A2 E2 E3 A3 A2 | 31★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 30 / 14 |

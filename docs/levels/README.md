@@ -14,22 +14,22 @@ On the added companion deals with opening trumps, the first two routes take diff
 | 100 | Empress | 15 | 14 | Grow the middle immediately or move the eaglet first. |
 | 108 | Popess | 18 | 24 | Sweep the row or lead the ram toward the Iron. |
 | 118 | Emperor | 14 | 14 | Fire the numbered cards together or spend them individually. |
-| 128 | Empress | 15 | 13 | Grow cards near the route or rely on the elephant’s landings. |
-| 139 | Pope | 19 | 32 | Trigger an echo or keep the blasts away from the Pope. |
-| 158 | Lovers | 11 | 10 | Swap with the Six at A4 or open with Grow. |
-| 158 | Empress | 10 | 11 | Grow before moving either serpent or open with the Lovers. |
+| 128 | Empress | 17 | 16 | Grow cards near the route or rely on the elephant’s landings. |
+| 139 | Pope | 19 | 29 | Trigger an echo or keep the blasts away from the Pope. |
+| 158 | Lovers | 10 | 15 | Swap with the Six at A4 or open with Grow. |
+| 158 | Empress | 15 | 10 | Grow before moving either serpent or open with the Lovers. |
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. All 160 levels met their bands with [escapes](../mechanics.md#companion-goals), with 64,560 clears in 81,920 attempts. These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#salt-openings-and-the-municipal-press) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
 | 009 | 256 | 253 | 99.41% |
-| 017 | 210 | 213 | 82.62% |
-| 022 | 204 | 207 | 80.27% |
-| 026 | 207 | 211 | 81.64% |
-| 033 | 200 | 213 | 80.66% |
-| 040 | 204 | 210 | 80.86% |
+| 017 | 210 | 215 | 83.01% |
+| 022 | 211 | 213 | 82.81% |
+| 026 | 205 | 214 | 81.84% |
+| 033 | 201 | 214 | 81.05% |
+| 040 | 204 | 206 | 80.08% |
 | 047 | 203 | 207 | 80.08% |
 | 052 | 211 | 215 | 83.20% |
 | 058 | 213 | 202 | 81.05% |
@@ -37,20 +37,20 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 070 | 209 | 211 | 82.03% |
 | 077 | 208 | 212 | 82.03% |
 | 084 | 211 | 218 | 83.79% |
-| 089 | 205 | 213 | 81.64% |
+| 089 | 205 | 212 | 81.45% |
 | 100 | 214 | 210 | 82.81% |
 | 103 | 196 | 204 | 78.13% |
 | 108 | 208 | 220 | 83.59% |
 | 113 | 211 | 212 | 82.62% |
 | 118 | 199 | 195 | 76.95% |
-| 122 | 213 | 221 | 84.77% |
-| 128 | 196 | 203 | 77.93% |
+| 122 | 212 | 220 | 84.38% |
+| 128 | 203 | 206 | 79.88% |
 | 134 | 207 | 214 | 82.23% |
-| 139 | 211 | 212 | 82.62% |
-| 142 | 220 | 215 | 84.96% |
-| 148 | 205 | 211 | 81.25% |
-| 155 | 200 | 216 | 81.25% |
-| 158 | 200 | 216 | 81.25% |
+| 139 | 203 | 216 | 81.84% |
+| 142 | 193 | 193 | 75.39% |
+| 148 | 204 | 211 | 81.05% |
+| 155 | 205 | 187 | 76.56% |
+| 158 | 207 | 205 | 80.47% |
 
 ## Where things live
 
@@ -67,6 +67,37 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Ace goals after the first rank lesson
+
+The longest stretch without a suit goal fell from 29 deals to 11. Coins return at 065 and 105, Swords at 073 and 119, Wands at 087 and 143, and Cups at 098 and 135. Each chapter now asks for at least two different suits. The numbered cards on these boards remain available for setting up sweeps and clearing obstacles. The campaign audit below includes these changes.
+
+### Salt openings and the Municipal Press
+
+The [opening check](../../test/element_campaign_test.dart) counts every Salt stage on the live board after companion settings apply. Each of the 17 openings identified in the [December review](#opening-salt-and-escorts-23-december-2026) now needs at least two more grains from refills. The Crossing keeps its seven guided moves with two fewer opening grains. Slack Water’s suggested rectangle now avoids the puppy. [Resumed deals](../../test/resume_deal_test.dart) keep their earlier board, supply and objectives until retry.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) recorded 64,449 wins in 81,920 simulated attempts. All 160 deals met their bands. The same seeds informed tuning, so the results describe the revised catalog. The separate beginner sample flagged drops at 024 and 026. Salt was unfinished in 52 of 73 losses at 024 and Threes in 22 of 34 at 026.
+
+| Level | Wins in 512 before → after | Median moves on wins | Three-star wins |
+|---|---:|---:|---:|
+| 014 · The Night Cord | 395 → 412 | 11 → 17 | 390 → 269 |
+| 035 · Municipal Press | 250 → 275 | 18.5 → 19 | 3 → 54 |
+
+The Night Cord requires repeated collections after the opening pairs. All 100 losses still lacked Salt. Municipal Press remains Hard. More time and one fewer Three shifted the main constraint to Salt, unfinished in 218 of 237 losses. Only 21 losses lacked Threes. These counts can overlap.
+
+The [move-order tests](../../test/element_move_orders_test.dart) verified alternatives at 2,198 free decisions across the 160 reference routes. The fastest clears observed by that check on the revised deals are listed below. These are recorded wins, with no claim of optimality.
+
+| Chapter | Level and paid moves |
+|---|---|
+| Fool | 011 (14), 013 (18), 014 (9), 018 (7), 020 (5), 022 (10) |
+| Magician | 027 (8), 035 (13), 049 (10) |
+| Popess | 065 (14), 073 (10) |
+| Empress | 087 (12), 098 (13) |
+| Emperor | 105 (14), 119 (14) |
+| Pope | 123 (12), 128 (14), 132 (13), 135 (16), 139 (15) |
+| Lovers | 141 (9), 142 (12), 143 (10), 147 (8), 155 (12), 158 (10) |
+
+The [touch harness](../../test/element_touch_replay.dart) replayed the 26 changed deals individually at 393 × 852 logical pixels with English labels, engraved cards, Android widgets and reduced motion. Each run opened the preview, checked the board and counters through the winning gestures, and returned to the path. An iPhone simulator also showed the new opening on 014. Physical devices remain untested.
 
 ### Mixed fire at every stage
 
@@ -146,6 +177,14 @@ The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,
 The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,430 wins in 81,920 simulated first attempts. All 160 boards met their bands, including 067 at 28.32%. These are simulated results for the tuned catalog. The [replay suite](../../test/element_campaign_test.dart) covers 1,412 saved routes, with a three-star reference clear for every board. Existing saves replay their earlier moves with the previous interaction and retain their original budgets and quotas until retry.
 
 The [move-order checks](../../test/element_move_orders_test.dart) verified a winning alternative at each free reference turn and two scoring strokes in either order on all 160 boards. The [touch replay](../../test/element_board_ui_test.dart) cleared 001–160 at 393 × 852 logical pixels using the Android widget configuration with reduced motion. The engraved Orchard Gate animation was checked separately with motion enabled. These checks did not cover physical devices.
+
+### Opening Salt and escorts, 23 December 2026
+
+The iOS build 2882 export covers one player, 34 wins, five losses and two departures through 035. Seven wins took half par or less (006, 009, 010, 014, 016, 021 and 023). Of these, only 014 is outside the tutorial target group. Its 11-move win matches the median win in the [campaign audit](../../test/element_play_calibration_test.dart) at `c6bbe7b`, against a recorded par of 23. The simulation cleared 395 of 512 attempts. All 117 losses lacked Salt. Review how the opening separates quick clears from stalls before tightening the move limit.
+
+The export showed the full Salt quota on 011, 013, 014, 018, 020 and 027. Counting all Salt stages on the settled opening of each of the 160 deals at `c6bbe7b`, with companion overrides applied, adds 022, 049, 123, 128, 132, 139, 141, 142, 147, 155 and 158. Visible stock alone predicts neither access nor clear time. In the export, 021 and 022 both showed eight of nine Salt. The player cleared 021 in nine moves and lost twice on 022 short by three and two Salt.
+
+The puppy returned twice on 003 and 017. The kitten returned once on the 026 win. The export predates the companions on 009, 022 and 033. Across the 26 non-tutorial companion deals at `c6bbe7b`, simulated clears ranged from 76.95% to 84.96%. Check human escort effort separately before changing tiers. On Hard 035 the three observed losses lacked only Threes, by three, three and one. The revised deal still missed Threes in 243 of 262 simulated losses. Only three of 250 simulated wins earned three stars.
 
 ### Assisted diamonds
 

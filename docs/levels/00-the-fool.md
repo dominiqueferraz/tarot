@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (21 / 22 / 16 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (8 / 12 / 16 moves) — Use the opening diamond to work on Salt before heading for the corner.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (21 / 22 / 16 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (13 / 11 / 18 moves) — Use the opening diamond to work on Salt before heading for the corner.
 
 All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -33,7 +33,7 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 019 · Lamp and Line | Reprise | Salt, Threes | Choose between a Salt trace and preparing a Three. A Two can still hit an adjacent grain. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Follow the suggested Salt diamond E2 G4 E6 C4 or choose the Swords square A1 E1 E5 A5. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
-| 022 · Slack Water | Reserve practice | Salt, Threes | Trace C3–D3 and close A2–E2–E4–A4–A2. The Wands rectangle fires a matching card to charge the reserve. |
+| 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
@@ -58,16 +58,16 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 008 | 15★★★ | 24★† | 24★† | C3 C4 → D5 | 24★† | 3 Coins | — | — |
 | 009 | 6★★★ | 16★★★ | 6★★★ | E5 G5 G7 E7 E5 → C2 E2 E3 C3 C2 | — | 4 Coins | — | — |
 | 010 | 8★★★ | 4★★★ | 4★★★ | G7 → E1 H1 H3 E3 E1 | — | 14 Wands | — | — |
-| 011 | 16★★★ | 14★★★ | 14★★★ | G5 F5 E5 → E3 F3 | 36★† | 3 Salt, 2 Twos | 14★★★ | 16 / 15 |
+| 011 | 14★★★ | 14★★★ | 14★★★ | G5 F5 E5 → E3 F3 | 36★† | 5 Salt, 2 Twos | 36★† | 14 / 17 |
 | 012 | 12★★★ | 20★★★ | 20★★★ | D2 C2 → A3 A4 | 33★† | 5 Salt, 3 Threes | 20★★★ | 20 / 12 |
-| 013 | 21★★★ | 24★★ | 21★★★ | E5 E4 → B1 C1 | 32★† | 2 Salt | 21★★★ | 32 / 21 |
-| 014 | 8★★★ | 9★★★ | 8★★★ | F5 E5 D5 → E4 | 35★† | 4 Salt, 3 Twos | 8★★★ | 35 / 8 |
+| 013 | 21★★★ | 24★★ | 21★★★ | E5 E4 → B1 C1 | 34★† | 4 Salt, 9 Wands | 21★★★ | 33 / 21 |
+| 014 | 9★★★ | 13★★★ | 9★★★ | F5 E5 D5 → E4 | 29★† | 10 Salt, 3 Twos | 27★ | 27 / 29 |
 | 015 | 18★★★ | 28★ | 18★★★ | C5 C4 → A4 B4 | 29★† | 8 Salt, 9 Coins | 18★★★ | 18 / 28 |
 | 016 | 8★★★ | 9★★★ | 8★★★ | E5 D5 D6 → B5 C6 B7 A6 B5 | 36★† | 8 Salt, 4 Twos | 34★ | 32 / 8 |
 | 017 | 11★★★ | 14★★★ | 15★★★ | A2 D2 D5 A5 A2 → B3 F3 F4 B4 B3 | 34★† | 8 Salt, 3 Threes | 15★★★ | 14 / 11 |
-| 018 | 12★★★ | 15★★★ | 12★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 33★† | 3 Salt, 8 Swords | 25★★ | 15 / 12 |
+| 018 | 7★★★ | 24★★ | 7★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 35★† | 5 Salt, 5 Swords | 26★★ | 24 / 7 |
 | 019 | 11★★★ | 10★★★ | 11★★★ | C5 → D4 E5 D6 C5 D4 | — | 3 Salt, 4 Threes | 10★★★ | 11 / 23 |
-| 020 | 4★★★ | 31★ | 31★ | C4 C5 B5 → C3 | — | 6 Salt, 3 Threes | 31★ | 31 / 4 |
+| 020 | 9★★★ | 21★★★ | 21★★★ | C4 C5 B5 → C3 | — | 10 Salt, 3 Threes | 33★ | 21 / 7 |
 | 021 | 10★★★ | 8★★★ | 10★★★ | E2 G4 E6 C4 E2 → E2 F2 | 36★† | 9 Salt, 3 Twos | 21★★★ | 22 / 10 |
 | 022 | 7★★★ | 24★★ | 13★★★ | D3 D4 D5 E5 → E5 | 31★† | 1 Salt, 3 Threes | 24★★ | 13 / 7 |
 | 023 | 9★★★ | 36★† | 12★★★ | E3 E4 E5 → B2 C2 | 36★† | 3 Salt, 2 Fours | 7★★★ | 12 / 24 |

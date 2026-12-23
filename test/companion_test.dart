@@ -268,6 +268,18 @@ void main() {
     }
   });
 
+  test('the reserve suggestion cascades with the puppy in play', () {
+    final deal = open(22);
+    final steps = deal.level.suggestions;
+    expect(steps, hasLength(2));
+    expect(deal.play(steps.first), isTrue);
+    final rectangle = deal.inspect(steps.last)!;
+    expect(rectangle.kind, ElementMove.rectangle);
+    expect(rectangle.resolutions, hasLength(3));
+    expect(deal.play(steps.last), isTrue);
+    expect(deal.animalCell, isNotNull);
+  });
+
   test('a saved serpent pair retains its earlier positions and counters', () {
     final old = ActiveDeal.restore(
       '[9,"155",[],null,17,0,0,0,0,0]',
@@ -279,7 +291,7 @@ void main() {
     expect(old.elements.level.goals[ElementTile.salt], 6);
     old.restart();
     expect(old.elements.homeCell, old.elements.size.parseCell('F3'));
-    expect(old.elements.level.goals[ElementTile.salt], 3);
+    expect(old.elements.level.goals[ElementTile.salt], 6);
   });
   test('kitten takes one safe step towards a formed card', () {
     final d = open(26);

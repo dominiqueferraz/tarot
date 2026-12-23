@@ -28,7 +28,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. Clearing F2 draws the Cup from G1 across the divider. |
 | 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Using Salt in a mixed trace changes the shelf supporting the shot. |
 | 064 · Instrument Case | Combination | Owlet, Salt, Sulfur, Fives | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
-| 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
+| 065 · Sun Table | Rest | Salt, Sulfur, Coins | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
 | 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
 | 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The opening book can reach the other end of the stand after a turn. |
 | 068 · Two Aisles | Combination | Salt, Sulfur, stone, Fours | Fill the blank from the lower aisle, or collect the connected powder before the long Four breaks the wall. |
@@ -36,7 +36,7 @@ Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordina
 | 070 · Tea Alcove | Rest | Salt, Sulfur, Threes | Use the diamond around the teacup or leave it intact. Three Coins can reach the stamp at F3 from F2 through G2 and G3. |
 | 071 · Split Seal | Debut · cracked blank | Salt, Sulfur, Fours | Three Cups fire diagonally from the seal. Four Wands reach the far catch on the same row. |
 | 072 · Copyist’s Bench | Practice | Salt, Sulfur, Twos | Two Cups can open the cracked sheet with a short cross. The ready card at the opposite end keeps the blank for a longer copy. |
-| 073 · Margin Ruler | Practice | Salt, Sulfur, Threes | Choose a vertical approach to the cracked margin or take the Salt pair and wait for the book in the supply. |
+| 073 · Margin Ruler | Practice | Salt, Sulfur, Swords | Choose a vertical approach to the cracked margin or take the Salt pair and wait for the book in the supply. |
 | 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. The left slope feeds B2 early. Open the other side to let H4 feed G5. |
 | 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
 
@@ -62,7 +62,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 062 | 12★★★ | 16★★★ | 11★★★ | B2 B3 A3 A4 B4 C4 → C4 | 36★† | 8 Salt, 5 Sulfur, 3 Fives | 36★† | 16 / 12 |
 | 063 | 17★★★ | 19★★★ | 18★★★ | B2 C2 D2 → B3 | 36★† | 4 Salt, 9 Sulfur, 3 Walls, 5 Fours | 32★ | 17 / 18 |
 | 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
-| 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
+| 065 | 16★★★ | 19★★ | 15★★★ | E2 E1 D1 → D1 E1 | 24★† | 11 Salt, 11 Sulfur | 18★★ | 19 / 16 |
 | 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 24★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
 | 067 | 8★★★ | 12★ | 12★ | C4 → B2 C2 | 13★† | 10 Salt, 4 Sulfur, 3 Threes | 12★ | 12 / 13 |
 | 068 | 15★★★ | 15★★★ | 18★★★ | D8 D7 D6 E6 F6 → D2 | 27★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 23★ | 18 / 23 |
@@ -70,7 +70,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 070 | 17★★★ | 18★★★ | 18★★★ | F2 → A2 B2 B1 | 31★† | 13 Salt, 11 Sulfur, 5 Threes | 26★ | 18 / 18 |
 | 071 | 11★★★ | 16★★★ | 28★ | D3 D2 D1 → C1 E3 C5 A3 C1 | 32★† | 3 Salt, 7 Sulfur, 2 Fours | 29★ | 11 / 28 |
 | 072 | 19★★★ | 20★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 19 / 20 |
-| 073 | 18★★★ | 15★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 15 / 18 |
+| 073 | 13★★★ | 21★★ | 19★★★ | A4 B4 C4 D4 → B1 A1 | 29★† | 5 Salt, 7 Sulfur | 18★★★ | 21 / 13 |
 | 074 | 18★★★ | 15★★★ | 16★★★ | E1 D1 D2 D3 D4 → C3 B3 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 27★† | 15 / 15 |
 | 075 | 10★★★ | 16★† | 16★† | G5 G6 → F7 E7 E6 | 16★† | 7 Salt, 8 Sulfur, 2 Mercury, 4 Threes | 15★ | 16 / 13 |
 

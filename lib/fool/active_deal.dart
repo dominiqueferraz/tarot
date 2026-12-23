@@ -13,8 +13,8 @@ import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 class ActiveDeal {
-  static const _currentBoardVersion = 22;
-  static const _companionBoardVersion = 24;
+  static const _currentBoardVersion = 25;
+  static const _companionBoardVersion = 26;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -422,7 +422,7 @@ class ActiveDeal {
       final fire = fireMoves ?? _paidMoves(actions);
       if (fire < stone || fire > _paidMoves(actions)) return null;
       if (version >= 20 && stoneMoves == null) return null;
-      if (version >= _currentBoardVersion && fireMoves == null) return null;
+      if (version >= 22 && fireMoves == null) return null;
       final diamonds = diamondMoves ?? _paidMoves(actions);
       if (diamonds < fire || diamonds > _paidMoves(actions)) return null;
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
@@ -433,6 +433,7 @@ class ActiveDeal {
       final puzzle = catalog.puzzles[phase];
       if (version >= 16 &&
           version != 20 &&
+          version != 22 &&
           version != _currentBoardVersion &&
           !puzzle.elements.hasCompanion) {
         return null;

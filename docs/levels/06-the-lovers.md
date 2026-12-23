@@ -2,7 +2,7 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [winning routes](README.md#companion-playtests).** 142 (14 / 18 / 19 moves) — Meet across the row of Swords. If the heart splits, trace from either serpent to reunite them. 148 (15 / 17 / 23 moves) — Use the lower serpent to approach the upper one through the middle. 155 (15 / 14 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (11 / 10 / 20 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
+**Serpents · [winning routes](README.md#companion-playtests).** 142 (12 / 18 / 18 moves) — Meet across the row of Swords. If the heart splits, trace from either serpent to reunite them. 148 (15 / 17 / 23 moves) — Use the lower serpent to approach the upper one through the middle. 155 (12 / 12 / 21 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (10 / 15 / 11 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
 
 ## Authored deals
 
@@ -12,7 +12,7 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 |---|---|---|---|---|
 | 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | 2 | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
 | 142 · The Far Bank. Flash a hello across the river. | Practice | Serpents, 3 | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
-| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | 4 | — | Join the elements at A5–A4 to clear the group along the left bank. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | Wands | — | Join the elements at A5–A4 to clear the group along the left bank. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | 5, Iron | — | C3 bends E3 through the Silver at D3. F3 can break it after the fall. E5 first leaves the top of the barrier intact but opens a long enclosure on the right. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | 6 | Transmute | Use F3 to prepare wildcards, fire E3 to reach the Sixes above and below, or start with A5 to open A2–F5 around four Silver. |
 | 146 · Eight Oars. Try the new oars. | Rank rise | 4 | — | D4 shows the Eight’s reach. Firing the Five at C3 instead reflects C2 into the other Eight at F2 and fires both Eights before the next move. |
@@ -37,13 +37,13 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
-| 141 | 9★★★ | 12★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 35★† |
+| 141 | 13★★★ | 9★★★ | 13★★★ | B6 B5 → D2 F4 D6 B4 D2 | 36★† | 6 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36★† |
 | 142 | 20★★★ | 36★† | 20★★★ | B5 B6 C6 C7 → F4 | 36★† | 5 Salt, 8 Sulfur, 2 Threes, 2 Silver | 36★† |
-| 143 | 15★★★ | 10★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 34★† | 5 Salt, 7 Sulfur, 3 Fours, 5 Silver | 15★★★ |
+| 143 | 15★★★ | 14★★★ | 15★★★ | F6 → D3 | 34★† | 6 Salt, 1 Silver | 24★★ |
 | 144 | 12★★★ | 12★★★ | 18★★ | C3 → F3 | 23★† | 7 Salt, 6 Sulfur, 4 Fives, 4 Silver, 3 Iron | 15★★★ |
 | 145 | 11★★★ | 14★★★ | 14★★★ | E4 → E3 | 29★† | 7 Sulfur, 3 Sixes, 2 Silver | 11★★★ |
 | 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
-| 147 | 14★★★ | 14★★★ | 14★★★ | D3 → D6 | 33★† | 2 Sixes | 14★★★ |
+| 147 | 17★★★ | 14★★★ | 16★★★ | D3 → D6 | 36★† | 1 Sulfur, 1 Six | 33★ |
 | 148 | 10★★★ | 27★ | 27★ | D3 → B5 | 31★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver, 2 Copper | 27★ |
 | 149 | 8★★★ | 6★★★ | 8★★★ | B2 A2 A3 → B3 | 14★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 8★★★ |
 | 150 | 14★★★ | 13★★★ | 21★★★ | G6 → B3 | 36★† | 7 Salt, 4 Sulfur, 4 Fives, 2 Silver, 3 Iron | 13★★★ |

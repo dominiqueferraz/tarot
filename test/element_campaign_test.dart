@@ -26,6 +26,21 @@ void main() {
     File('assets/puzzles/elements.json').readAsStringSync(),
     companions: false,
   );
+  test('every Salt goal requires grains from refills', () {
+    final campaign = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    for (final puzzle in campaign.puzzles) {
+      final deal = ElementDeal(puzzle);
+      if (deal.level.goals[ElementTile.salt] case final quota?) {
+        expect(
+          deal.board.where((tile) => tile.grain).length,
+          lessThan(quota),
+          reason: puzzle.id,
+        );
+      }
+    }
+  });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;
     for (final (index, puzzle) in catalog.puzzles.indexed) {
@@ -462,7 +477,11 @@ void main() {
       (141, 160),
     ]) {
       final chapter = cards.sublist(start - 1, end);
-      expect(chapter.any((t) => t.pip), isTrue, reason: '$start–$end');
+      expect(
+        chapter.where((t) => t.pip).toSet().length,
+        greaterThanOrEqualTo(2),
+        reason: '$start–$end needs different Ace goals',
+      );
       if (start >= 51) expect(chapter, contains(ElementTile.five));
       if (start >= 76) expect(chapter, contains(ElementTile.six));
     }
@@ -1257,22 +1276,19 @@ void main() {
     expect(d.won, isFalse);
   });
 
-  test(
-    'the Crossing pauses Salt refills while the guide leaves surplus grains',
-    () {
-      final deal = ElementDeal(catalog.puzzles[10]);
-      while (deal.lesson != null) {
-        expect(deal.play(deal.lesson!), isTrue);
-      }
-      final at = deal.size.parseCell;
-      final ordinary = ['A2', 'A3'].map(at).toList();
-      expect(deal.board[ordinary.first].pip, isTrue);
-      expect(deal.play(ordinary), isTrue);
+  test('the saved Crossing pauses Salt refills while the guide leaves surplus grains', () {
+    final deal = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[10], 22));
+    while (deal.lesson != null) {
+      expect(deal.play(deal.lesson!), isTrue);
+    }
+    final at = deal.size.parseCell;
+    final ordinary = ['A2', 'A3'].map(at).toList();
+    expect(deal.board[ordinary.first].pip, isTrue);
+    expect(deal.play(ordinary), isTrue);
 
-      expect(deal.board.where((tile) => tile.grain), hasLength(9));
-      expect(deal.level.saltStock, 4);
-    },
-  );
+    expect(deal.board.where((tile) => tile.grain), hasLength(9));
+    expect(deal.level.saltStock, 4);
+  });
 
   test(
     'an ordinary suit trace refills a fresh Salt pair with room in stock',
@@ -1504,10 +1520,6 @@ void main() {
       }
       final extra = switch (puzzle.id) {
         '013' => 'C2 E2 E3 C3 C2',
-        '018' =>
-          'F6 F5;D4 D5;C4 C5 B5;B2 A2 A3;B5 C5;E6 E5;C6 C7 D7;F3 G3;D5 C5;'
-              'A4 A3 A2 A1;D4 D3 C3;G6 G5;E4 E5;D7 D6 D5;E3 F3;C5 C6 C7;H5 G5;'
-              'C3 D3 D6 C6 C3;F6 E6;H3 H2 G2 F2',
         '049' => 'B6 B7;B6;F3 E3;D1 D2 E2 E3',
         _ => null,
       };

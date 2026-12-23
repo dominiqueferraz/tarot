@@ -29,6 +29,47 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('saved Salt deals keep their supply and quotas until retry', () {
+    for (final (id, version, salt, stock) in [
+      ('011', 22, 13, 4),
+      ('014', 22, 4, 3),
+      ('022', 24, 8, 3),
+      ('035', 22, 9, null),
+      ('155', 24, 3, 4),
+    ]) {
+      final index = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        index,
+        null,
+      )!;
+      expect(active.elements.level.goals[ElementTile.salt], salt);
+      expect(active.elements.level.saltStock, stock);
+      expect(active.elements.level.hasCompanion, version == 24);
+      if (id == '011') {
+        expect(active.elements.board.where((t) => t.grain), hasLength(14));
+      }
+      active.restart();
+      expect(active.elements.level, same(catalog.puzzles[index].elements));
+      expect(active.elements.level.goals[ElementTile.salt], isNot(salt));
+    }
+  });
+
+  test('a saved rank goal becomes a suit goal only on retry', () {
+    final active = ActiveDeal.restore(
+      '[13,"073",[],null,22,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      72,
+      null,
+    )!;
+    expect(active.elements.level.goals[ElementTile.three], 6);
+    expect(active.elements.level.goals, isNot(contains(ElementTile.sword)));
+    active.restart();
+    expect(active.elements.level.goals[ElementTile.sword], 13);
+    expect(active.elements.level.goals, isNot(contains(ElementTile.three)));
+  });
+
   test('pre-escape checkpoints keep ordinary and companion budgets', () {
     for (final version in [20, 21, 23]) {
       final active = ActiveDeal.restore(
@@ -176,9 +217,14 @@ void main() {
   test('adaptive refill differences survive resume and retry', () async {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '027');
     String? saved;
-    final adaptive = ActiveDeal(puzzle, (value) async {
-      saved = value;
-    });
+    final adaptive = ActiveDeal.restore(
+      '[13,"027",[],null,22,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      26,
+      (value) async {
+        saved = value;
+      },
+    )!;
     String? legacySave;
     final standard = ActiveDeal.restore('[1,"027",[]]', catalog, 26, (
       value,
@@ -621,8 +667,8 @@ void main() {
     expect(active.elements.level.goals[ElementTile.salt], 6);
     expect(active.elements.puzzle.limit, 35);
     active.restart();
-    expect(active.elements.level.goals[ElementTile.salt], 4);
-    expect(active.elements.puzzle.limit, 32);
+    expect(active.elements.level.goals[ElementTile.salt], 6);
+    expect(active.elements.puzzle.limit, 34);
   });
 
   test(
