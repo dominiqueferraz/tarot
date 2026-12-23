@@ -17,3 +17,7 @@ bin/playthrough-csv ~/Downloads/tarot-playthroughs-*.json > playthroughs.csv
 ```
 
 The command keeps the most complete copy of each attempt ID across overlapping exports. The CSV shows move counts, star ratings, unfinished goals, rejected strokes and the longest recorded run of paid moves with no goal advance outside compulsory guidance. Filter by build, level, entry and outcome before comparing results. Use the JSON to inspect the board and route at each decision. For a first-attempt study, establish the testers' prior exposure before recording and use completed, verified first attempts for the first-attempt rate. The [calibration requirements](product-requirements.md#level-validation) describe how to combine observed play with the existing automated checks.
+
+Compare `opening_salt` with `salt_goal` to spot deals that show the whole quota immediately. A mid-deal start leaves the opening count blank. Compare `final_moves` with the recorded `par` on wins. Keep compulsory guides in mind when interpreting short clears.
+
+The CSV identifies a companion when its position appears in any recorded state. A return home or a serpent reunion ends a scoreless run, even if no numbered goal advanced. Check `companion_away` alongside `remaining_goals` for losses. The companion columns stay blank if the recording never shows the animal, which can happen on a mid-deal resume.
