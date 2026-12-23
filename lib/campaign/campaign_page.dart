@@ -764,7 +764,6 @@ class _CampaignPageState extends State<CampaignPage> {
     const labelHeight = 29.0;
     const starTop = tapHeight - CampaignStars.height;
     const titleOverlap = 4.0;
-    const lockedTitleTop = (tapHeight + CampaignStyle.medallion) / 2 - 6;
     final locked = !_canPlay(index);
     final current = index == progress.unlockedIndex;
     final stars = progress.cleared(index) ? progress.stars[puzzle.id] : null;
@@ -837,11 +836,7 @@ class _CampaignPageState extends State<CampaignPage> {
                       ),
                     ),
                     Positioned(
-                      top: stars != null
-                          ? tapHeight - titleOverlap
-                          : locked
-                          ? lockedTitleTop
-                          : starTop,
+                      top: stars == null ? starTop : tapHeight - titleOverlap,
                       width: _stopWidth,
                       height: labelHeight,
                       child: FittedBox(
@@ -850,9 +845,24 @@ class _CampaignPageState extends State<CampaignPage> {
                         child: BoardReadout(
                           borderColor: chapter?.accent,
                           padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            title,
-                            style: headingType(16, color: chapter?.ink ?? ink),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            spacing: 5,
+                            children: [
+                              if (locked)
+                                PaintedIcon(
+                                  TrailArt.lock,
+                                  size: 16,
+                                  chapter: chapter,
+                                ),
+                              Text(
+                                title,
+                                style: headingType(
+                                  16,
+                                  color: chapter?.ink ?? ink,
+                                ),
+                              ),
+                            ],
                           ),
                         ),
                       ),

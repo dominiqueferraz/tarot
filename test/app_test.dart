@@ -1263,13 +1263,8 @@ void main() {
           closeTo(CampaignStyle.medallionAspectRatio, .001),
         );
         expect(text.width, lessThan(pin.width * .7));
-        if (locked) {
-          final lock = tester.getRect(paintedIcon(TrailArt.lock));
-          expect(lock.top, greaterThanOrEqualTo(text.bottom - .01));
-          expect(lock.bottom, lessThan(pin.bottom));
-        } else {
-          expect(text.center.dy, closeTo(pin.center.dy, .01));
-        }
+        expect(text.center.dy, closeTo(pin.center.dy, .01));
+        expect(paintedIcon(TrailArt.lock), findsNothing);
       }
     }
   });
@@ -1470,13 +1465,17 @@ void main() {
       ('003', english.puzzleIndex(3), true),
     ]) {
       final marker = find.byKey(Key('phase-medallion-$id'));
+      final plaque = find.descendant(
+        of: find.byKey(Key('phase-$id')),
+        matching: find.byType(BoardReadout),
+      );
       final label = find.descendant(of: marker, matching: find.text(number));
       expect(
         tester.widget<Text>(label).style?.fontSize,
         CampaignStyle.phaseNumberSize,
       );
       expect(
-        find.descendant(of: marker, matching: paintedIcon(TrailArt.lock)),
+        find.descendant(of: plaque, matching: paintedIcon(TrailArt.lock)),
         locked ? findsOneWidget : findsNothing,
       );
     }
@@ -1780,11 +1779,12 @@ void main() {
       );
       if (id == '006') {
         final lock = tester.getRect(
-          find.descendant(of: pin, matching: paintedIcon(TrailArt.lock)),
+          find.descendant(of: marker, matching: paintedIcon(TrailArt.lock)),
         );
-        expect(title.top, greaterThan(lock.bottom));
-        expect((oval.bottom - title.top) / scale, closeTo(6, .1));
-      } else if (rating == 0) {
+        expect(title.contains(lock.topLeft), isTrue);
+        expect(title.contains(lock.bottomRight), isTrue);
+      }
+      if (rating == 0) {
         expect((oval.bottom - title.top) / scale, closeTo(15, .1));
       } else {
         final strip = tester.getRect(

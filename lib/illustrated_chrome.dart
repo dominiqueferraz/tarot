@@ -387,27 +387,17 @@ class StagePin extends StatelessWidget {
     final outline = palette?.ink ?? const Color(0xFF4C3528);
     final face = Padding(
       padding: EdgeInsets.symmetric(horizontal: diameter * .22, vertical: 5),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Flexible(
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Text(
-                number,
-                semanticsLabel: label,
-                maxLines: 1,
-                softWrap: false,
-                style: displayType(
-                  diameter *
-                      CampaignStyle.phaseNumberSize /
-                      CampaignStyle.medallion,
-                ).copyWith(color: current ? paper : outline),
-              ),
-            ),
-          ),
-          if (locked) PaintedIcon(TrailArt.lock, size: 14, chapter: palette),
-        ],
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          number,
+          semanticsLabel: label,
+          maxLines: 1,
+          softWrap: false,
+          style: displayType(
+            diameter * CampaignStyle.phaseNumberSize / CampaignStyle.medallion,
+          ).copyWith(color: current ? paper : outline),
+        ),
       ),
     );
     return SizedBox(
