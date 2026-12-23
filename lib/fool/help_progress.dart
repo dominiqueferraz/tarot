@@ -177,9 +177,6 @@ class HelpProgress {
     for (final puzzle in catalog.puzzles) {
       if (puzzle.elements.companion case final animal?) {
         _introductions.putIfAbsent(animal, () => puzzle.id);
-        if (saved.contains('companion.${animal.name}')) {
-          _seenCompanions.add(animal);
-        }
       }
     }
     if (allowLockedLevels) return;
@@ -193,18 +190,9 @@ class HelpProgress {
   final Future<void> Function(List<String>)? save;
   final Set<HelpMechanic> _revealed;
   final _introductions = <Companion, String>{};
-  final _seenCompanions = <Companion>{};
 
-  bool introduceCompanion(PuzzleDefinition puzzle) {
-    final animal = puzzle.elements.companion;
-    if (animal == null ||
-        _introductions[animal] != puzzle.id ||
-        !_seenCompanions.add(animal)) {
-      return false;
-    }
-    _save();
-    return true;
-  }
+  bool introducesCompanion(PuzzleDefinition puzzle) =>
+      _introductions[puzzle.elements.companion] == puzzle.id;
 
   Future<void> _pendingSave = Future.value();
 
@@ -221,7 +209,6 @@ class HelpProgress {
     final persist = save;
     if (persist == null) return;
     final snapshot = [
-      for (final animal in _seenCompanions) 'companion.${animal.name}',
       for (final mechanic in HelpMechanic.values)
         if (_revealed.contains(mechanic)) mechanic.name,
     ];
@@ -235,7 +222,6 @@ class HelpProgress {
   }
 
   void reset() {
-    _seenCompanions.clear();
     _revealed.clear();
   }
 }

@@ -144,6 +144,7 @@ void companionTouches({bool device = false}) {
           initialLanguage: 'en',
           unlockedPuzzle: id,
           savedStars: {id: 2},
+          savedHelp: ['companion.${p.elements.companion!.name}'],
         ),
       );
       await tester.pumpAndSettle();

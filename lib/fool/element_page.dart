@@ -627,7 +627,7 @@ class _ElementPageState extends State<ElementPage>
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
-  late bool _showCompanionHint;
+  bool _companionHintDismissed = false;
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
   );
@@ -793,9 +793,6 @@ class _ElementPageState extends State<ElementPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _showCompanionHint =
-        deal.moves == 0 &&
-        widget.helpProgress.introduceCompanion(widget.puzzle);
     _showSuggestions = _canSuggest;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
@@ -1386,7 +1383,7 @@ class _ElementPageState extends State<ElementPage>
         _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
-          _showCompanionHint = false;
+          _companionHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _flashAward = false;
           _wheelLesson = null;
@@ -1423,7 +1420,7 @@ class _ElementPageState extends State<ElementPage>
 
   bool _visit(int cell, {Duration? sampledAt}) {
     if (path.isEmpty) {
-      _showCompanionHint = false;
+      _companionHintDismissed = true;
       _feedback.update(null);
       path.add(cell);
       return true;
@@ -2878,7 +2875,8 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
               if (deal.animalCell case final animalCell?
-                  when deal.moves == 0 && _showCompanionHint)
+                  when !_companionHintDismissed &&
+                      widget.helpProgress.introducesCompanion(widget.puzzle))
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,

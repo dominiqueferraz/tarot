@@ -702,6 +702,7 @@ void main() {
           initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: puzzle.id,
           savedDeal: saved,
+          savedHelp: const ['companion.puppy'],
           saveDeal: (value) async {
             saved = value;
           },
@@ -731,6 +732,7 @@ void main() {
     await tester.pumpAndSettle();
     final before = page().active!.elements;
     expect(before.moves, 1);
+    expect(find.text(english.puppyHint), findsNothing);
     expect(ActiveDeal.restore(saved!, catalog, 0, null), isNull);
     now = now.add(const Duration(minutes: 21));
     await launch();
@@ -738,6 +740,7 @@ void main() {
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
     final after = page().active!.elements;
+    expect(find.text(english.puppyHint), findsOneWidget);
     expect(after, isNot(same(before)));
     expect(after.board, before.board);
     expect(after.progress, before.progress);

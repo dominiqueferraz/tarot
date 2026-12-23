@@ -59,32 +59,23 @@ void main() {
     },
   );
 
-  test(
-    'animal tips survive retry and relaunch until progress is reset',
-    () async {
-      var saved = <String>[];
-      final progress = HelpProgress(
-        catalog: catalog,
-        clearedCount: 2,
-        save: (snapshot) async {
-          saved = snapshot;
-        },
+  test('every animal tutorial repeats even with a previous tip saved', () {
+    final progress = HelpProgress(
+      catalog: catalog,
+      clearedCount: 2,
+      saved: [
+        for (final animal in Companion.values) 'companion.${animal.name}',
+      ],
+    );
+    for (final animal in Companion.values) {
+      final levels = catalog.puzzles.where(
+        (p) => p.elements.companion == animal,
       );
-      final debut = catalog.puzzles[2];
-      expect(progress.introduceCompanion(catalog.puzzles[16]), isFalse);
-      expect(progress.introduceCompanion(debut), isTrue);
-      expect(progress.introduceCompanion(debut), isFalse);
-      await progress.pendingSave;
-      final restored = HelpProgress(
-        catalog: catalog,
-        clearedCount: 2,
-        saved: saved,
-      );
-      expect(restored.introduceCompanion(debut), isFalse);
-      restored.reset();
-      expect(restored.introduceCompanion(debut), isTrue);
-    },
-  );
+      expect(progress.introducesCompanion(levels.first), isTrue);
+      expect(progress.introducesCompanion(levels.first), isTrue);
+      expect(progress.introducesCompanion(levels.last), isFalse);
+    }
+  });
   for (final entry in companionReplays.entries) {
     test(
       '${entry.key} three routes, restore, failure and opening options',
