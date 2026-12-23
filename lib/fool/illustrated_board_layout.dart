@@ -213,8 +213,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   bool get _compact => MediaQuery.sizeOf(context).height < 720;
   bool get _inlineNumber =>
       !_large && _compact && MediaQuery.paddingOf(context).horizontal > 0;
-  double get _medallion => _compact ? 50 : 58;
-  double get _numberOverhang => _medallion - 13;
+  double get _medallion => _inlineNumber ? 42 : (_compact ? 46 : 50);
+  double get _numberOverhang => _compact ? 37 : 45;
   double get _numberOffset => _inlineNumber ? 0 : _numberOverhang;
   double get _headingHeight => _numberOffset + (_compact ? 76 : 94);
 
@@ -228,34 +228,28 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     const cardsWidth = 25.0;
     final controlSize = inline ? settingsSize : BoardStyle.controlSize;
     final multiDigit = widget.phase >= 10;
-    const inlineWidth = 38.0;
+    final numberWidth = _medallion * CampaignStyle.medallionAspectRatio;
     const inlineOverlap = 15.0;
     final railBorder = Border.all(color: chapter.accent);
     final numberLeft = railBorder.left.width + controlSize;
     final titleRight =
         railBorder.right.width + controlSize + (inline ? settingsSize : 0);
     final titleLeft = inline
-        ? numberLeft + inlineWidth - inlineOverlap
+        ? numberLeft + numberWidth - inlineOverlap
         : titleRight;
     final number = Semantics(
       label: strings.puzzleNumber(widget.phase),
       excludeSemantics: true,
       child: SizedBox(
         key: const Key('puzzle-phase-number'),
-        width: inline
-            ? inlineWidth
-            : _medallion * CampaignStyle.medallionAspectRatio,
-        height: inline
-            ? inlineWidth / CampaignStyle.medallionAspectRatio
-            : _medallion,
+        width: numberWidth,
+        height: _medallion,
         child: ChapterMedallion(
           chapter: chapter,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: (inline ? 2 : 4) + (multiDigit ? 2 : 0),
-            ),
-            child: FractionallySizedBox(
-              widthFactor: multiDigit && widget.phase < 100 ? 2 / 3 : 1,
+          child: Center(
+            child: SizedBox(
+              width: numberWidth * (multiDigit && widget.phase < 100 ? .4 : .6),
+              height: _medallion * (multiDigit ? .58 : .64),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -390,7 +384,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                 child: Center(child: number),
               )
             else
-              Positioned(top: 8, child: number),
+              Positioned(top: _numberOffset + 18 - _medallion, child: number),
             if (!inline) Positioned(right: 5, top: 0, child: settings),
           ],
         ),

@@ -560,7 +560,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final doubleDigitHeights = <(Size, FakeViewPadding), double>{};
-    for (final id in ['009', '010', '011', '088', '099', '100', '101']) {
+    for (final id in ['009', '010', '011', '088', '099', '100', '101', '160']) {
       final phase = int.parse(id);
       final puzzle = campaign.puzzles.singleWhere((puzzle) => puzzle.id == id);
       final words = puzzleWords(english, puzzle.textKey);
@@ -617,7 +617,9 @@ void main() {
             media.size.shortestSide < 600 &&
             media.size.height < 720 &&
             media.padding.horizontal > 0;
+        final scale = frame.height / media.size.height;
         if (inline) {
+          expect(medallion.height, closeTo(42 * scale, .01), reason: reason);
           expect(medallion.center.dx, lessThan(plaque.left), reason: reason);
           expect(
             medallion.right - plaque.left,
@@ -710,6 +712,12 @@ void main() {
             reason: reason,
           );
         } else {
+          final height = media.size.height < 720 ? 46 : 50;
+          expect(
+            medallion.height,
+            closeTo(height * scale, .01),
+            reason: reason,
+          );
           expect(plaque.center.dx, closeTo(center, .01), reason: reason);
           expect(
             medallion.center.dx,
@@ -719,13 +727,31 @@ void main() {
           expect(medallion.center.dy, lessThan(plaque.top), reason: reason);
           expect(
             medallion.bottom - plaque.top,
-            closeTo(21 * frame.height / media.size.height, .01),
+            closeTo(18 * scale, .01),
             reason: reason,
           );
           expect(medallion.bottom, lessThan(title.top), reason: reason);
         }
-        expect(medallion.contains(number.topLeft), isTrue, reason: reason);
-        expect(medallion.contains(number.bottomRight), isTrue, reason: reason);
+        expect(
+          number.width,
+          lessThanOrEqualTo(medallion.width * .6 + .01),
+          reason: reason,
+        );
+        expect(
+          number.height,
+          lessThanOrEqualTo(medallion.height * .64 + .01),
+          reason: reason,
+        );
+        expect(
+          number.center.dx,
+          closeTo(medallion.center.dx, .01),
+          reason: reason,
+        );
+        expect(
+          number.center.dy,
+          closeTo(medallion.center.dy, .01),
+          reason: reason,
+        );
         if (phase == 10) doubleDigitHeights[(size, padding)] = number.height;
         if (phase > 10) {
           expect(
