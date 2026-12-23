@@ -223,6 +223,7 @@ void main() {
     final row = (data['puzzles'] as List).singleWhere((row) => row['id'] == id);
     if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
+    row.remove('companion');
     row.remove('saltStock');
     row['moves'] = moves;
     row['goals'] = goals;
