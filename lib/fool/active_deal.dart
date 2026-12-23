@@ -36,6 +36,7 @@ class ActiveDeal {
     required int legacySaltMoves,
     required int legacySquareMoves,
     required int legacySparkMoves,
+    required int legacyFollowUpMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = ElementDeal(
          board,
@@ -51,6 +52,7 @@ class ActiveDeal {
          legacySaltMoves: legacySaltMoves,
          legacySquareMoves: legacySquareMoves,
          legacySparkMoves: legacySparkMoves,
+         legacyFollowUpMoves: legacyFollowUpMoves,
          refillSeed: refillSeed,
        );
 
@@ -143,6 +145,7 @@ class ActiveDeal {
         'legacySaltMoves': deal.legacySaltMoves,
         'legacySquareMoves': deal.legacySquareMoves,
         'legacySparkMoves': deal.legacySparkMoves,
+        'legacyFollowUpMoves': deal.legacyFollowUpMoves,
         'goals': {
           for (final goal in deal.level.goals.entries)
             goal.key.name: goal.value,
@@ -216,12 +219,16 @@ class ActiveDeal {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
       };
-      final (checkpoint, pace) = switch (data) {
+      final (checkpoint, pace, followUpMoves) = switch (data) {
+        [11, ...final fields, int moves, String name]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name), moves),
         [10, ...final fields, String name]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name)),
-        _ => (data, RefillPace.standard),
+          ([9, ...fields], RefillPace.values.byName(name), null),
+        _ => (data, RefillPace.standard, null),
       };
       final (
         version,
@@ -383,6 +390,10 @@ class ActiveDeal {
           (version, id, actions, seed, moves, shapes, salt, squares, sparks),
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
+      if (followUpMoves != null &&
+          (followUpMoves < sparkMoves || followUpMoves > _paidMoves(actions))) {
+        return null;
+      }
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       final progress = CampaignProgress(catalog, unlocked, savedStars);
       if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
@@ -408,6 +419,7 @@ class ActiveDeal {
           legacySaltMoves: saltMoves,
           legacySquareMoves: squareMoves,
           legacySparkMoves: sparkMoves,
+          legacyFollowUpMoves: followUpMoves ?? _paidMoves(actions),
         );
         for (final action in actions) {
           final copy = switch (action) {
@@ -549,7 +561,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    elements.pace == RefillPace.standard ? 9 : 10,
+    11,
     puzzle.id,
     _actions,
     elements.refillSeed,
@@ -559,7 +571,8 @@ class ActiveDeal {
     elements.legacySaltMoves,
     elements.legacySquareMoves,
     elements.legacySparkMoves,
-    if (elements.pace != RefillPace.standard) elements.pace.name,
+    elements.legacyFollowUpMoves,
+    elements.pace.name,
   ];
 
   void checkpoint() {

@@ -339,6 +339,42 @@ void main() {
     },
   );
 
+  test('old opening refills survive a move and a second save', () async {
+    final puzzle = catalog.puzzles.first;
+    final old = ElementDeal(puzzle, legacyFollowUpMoves: 6);
+    final current = ElementDeal(puzzle);
+    final actions = <List<Object>>[];
+    for (final step in [
+      'A4 B4',
+      'A2 C2 C4 A4 A2',
+      'A2 F2 F4 A4 A2',
+      'D3 E3 E6 D6 D3',
+      'C2 B2 B3',
+      'A1 B1 B4 A4 A1',
+    ]) {
+      final path = step.split(' ').map(puzzle.size.parseCell).toList();
+      expect(old.play(path), isTrue);
+      expect(current.play(path), isTrue);
+      actions.add([path, false, false]);
+    }
+    expect(old.board, isNot(current.board));
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([9, '001', actions, null, 15, 0, 0, 0, 0, 0]),
+      catalog,
+      0,
+      (value) async => saved = value,
+    )!;
+    expect(active.elements.board, old.board);
+    final next = old.options().first.path;
+    expect(active.elements.play(next), isTrue);
+    active.move(next);
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
+    expect(restored.board, active.elements.board);
+    expect(restored.legacyFollowUpMoves, 6);
+  });
+
   test('old mixed hits replay only for the saved moves', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[24], 9);
     final old = ElementDeal(puzzle, legacySparkMoves: 2);

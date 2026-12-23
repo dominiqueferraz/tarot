@@ -9,16 +9,16 @@ const elementReplays = <String, Map<String, String>>{
   '001': {
     'clear':
         'A4 B4;A2 C2 C4 A4 A2;A2 F2 F4 A4 A2;D3 E3 E6 D6 D3;C2 B2 B3;'
-        'A1 B1 B4 A4 A1;E2 D2 D3;F2 E2;E3 D3;A3 D3 D6 A6 A3;D2 C2;C1 B1;'
-        'E2 D2 C2;A4 B4;B1 F1 F4 B4 B1',
+        'A1 B1 B4 A4 A1;B2 A2;B2 E2 E4 B4 B2;A5 D5 D6 A6 A5;A1 B1 C1;D3 D2 E2;'
+        'D1 E1;E1 D1;C6 D6 D5 D4 E4 E3 E2;E1 D1 D2 E2',
     'alternate':
         'A4 B4;A2 C2 C4 A4 A2;A2 F2 F4 A4 A2;B4 C4 C5 B5 B4;B4 A4;A1 A2;'
-        'A4 D4 D6 A6 A4;F4 E4 E5;E3 D3;B2 F2 F5 B5 B2;F1 E1 E2 E3;F5 F6;'
-        'F3 E3 E2;B2 F2 F3 B3 B2;A3 B3 B4;D1 E1 E2;C3 B3',
+        'B6 A6 A5;B1 A1;A4 D4 D6 A6 A4;E5 E4 F4;D2 F2 F6 D6 D2;D1 D2;C1 C2 B2;'
+        'B1 C1 C2 D2;C5 C6 B6;A2 D2 D4 A4 A2;D2 D3 D4 C4',
     'recovery':
         'A4 B4;A2 C2 C4 A4 A2;A2 F2 F4 A4 A2;D3 E3 E6 D6 D3;C2 B2 B3;'
-        'A1 B1 B4 A4 A1;E2 D2 D3;F2 E2;E3 D3;A3 D3 D6 A6 A3;D2 C2;C1 B1;'
-        'E2 D2 C2;A4 B4;B1 F1 F4 B4 B1',
+        'A1 B1 B4 A4 A1;B2 A2;B2 E2 E4 B4 B2;A5 D5 D6 A6 A5;A1 B1 C1;D3 D2 E2;'
+        'D1 E1;E1 D1;C6 D6 D5 D4 E4 E3 E2;E1 D1 D2 E2',
     'loss':
         'A4 B4;A2 C2 C4 A4 A2;A2 F2 F4 A4 A2;B5 C5;C5 B5;D3 E3;B5 B4;D3 E3;'
         'C3 C4;E6 D6;D5 D4;C5 D5;C4 D4;A6 A5;A3 A4;B3 A3;B2 B3;C2 C1;D4 C4;'
@@ -27,16 +27,16 @@ const elementReplays = <String, Map<String, String>>{
   '002': {
     'clear':
         'B2 D2 D4 B4 B2;D5 E5 E6 D6;A5 C5 C6 A6 A5;C6 C5 D5 D4 D3 D2 E2;B2 C2;'
-        'A5 A6 B6;A1 E1 E4 A4 A1;A3 A2;E2 E1;A6 A5;B5 E5 E6 B6 B5;A3 A2 B2 C2;'
-        'E5 E6;D3 E3 E5 D5 D3;A1 E1 E4 A4 A1',
+        'E2 E3 D3;B2 A2 A1;B4 E4 E5 B5 B4;B2 A2 A1;B2 B3 A3;A4 A3;D5 D4 E4;'
+        'D5 C5;B5 B4 B3;B3 A3',
     'alternate':
         'B2 D2 D4 B4 B2;A5 C5 C6 A6 A5;D3 D2 D1 C1;D5 E5 E6 D6 D5;E5 D5 D4;'
-        'A2 A3;B5 E5 E6 B6 B5;E1 E2 E3 E4;B3 A3;B6 C6;C1 B1;A3 B3 B6 A6 A3;'
-        'C2 C1 D1 E1',
+        'A2 A3;B5 E5 E6 B6 B5;E1 E2 E3 E4;B3 A3;B6 C6;E1 E2;A3 B3 B6 A6 A3;'
+        'C2 D2 E2 E3',
     'recovery':
         'B2 D2 D4 B4 B2;D5 E5 E6 D6;A5 C5 C6 A6 A5;C6 C5 D5 D4 D3 D2 E2;B2 C2;'
-        'A5 A6 B6;A1 E1 E4 A4 A1;A3 A2;E2 E1;A6 A5;B5 E5 E6 B6 B5;A3 A2 B2 C2;'
-        'E5 E6;D3 E3 E5 D5 D3;A1 E1 E4 A4 A1',
+        'E2 E3 D3;B2 A2 A1;B4 E4 E5 B5 B4;B2 A2 A1;B2 B3 A3;A4 A3;D5 D4 E4;'
+        'D5 C5;B5 B4 B3;B3 A3',
     'loss':
         'B2 D2 D4 B4 B2;D4 C4 C5;E4 E3;D5 E5 E6 D6;B1 B2;A3 B3;A3 A4;A5 A6;B4 B5;'
         'C6 C5;B6 A6;A4 A3;D5 D4;C4 B4;E2 D2;B5 C5;D4 E4;D4 E4;D2 C2;D2 E2;D1 D2;'
@@ -44,17 +44,17 @@ const elementReplays = <String, Map<String, String>>{
   },
   '003': {
     'clear':
-        'C6 C7 D7;B4 C4 C6 B6 B4;A3 A4 B4 C4 D4;E7 F7 F6 F5;F2 F3 F4;'
-        'A5 E5 E7 A7 A5;B2 B1 C1;B6 B5 A5;B3 C3;B4 E4 E5 B5 B4;A2 A3;'
-        'C7 C6 D6 E6 F6 F5;A5 E5 E7 A7 A5;A2 B2 C2;C1 D1 D5 C5 C1',
+        'C6 C7 D7;B4 C4 C6 B6 B4;A3 A4 B4 C4 D4;C3 C2 B2 B3 B4 C4;B2 B3 C3;'
+        'F5 F6 F7 E7;F2 F3;E5 D5 D6 D7 E7 F7 F6;F1 F2 E2 E1;A2 D2 D4 A4 A2;'
+        'B5 E5 E7 B7 B5;C2 C3 B3 B4 A4;B6 B7;A5 D5 D6 A6 A5;B6 C6 D6 E6',
     'alternate':
         'E7 D7 C7 C6;C5 D5 D6 C6 C5;D4 C4 B4 A4 A3;B1 F1 F6 B6 B1;E5 F5 F4;'
-        'A2 D2 D3 A3 A2;F3 E3 E2 E1 D1;F4 F5 E5 E6;E1 F1 F2 E2 E1;'
-        'A5 F5 F7 A7 A5;E6 F6;A2 E2 E4 A4 A2',
+        'F7 E7 D7;B6 C6;C1 B1;C6 E6 E7 C7 C6;B2 B3 C3;B5 E5 E7 B7 B5;'
+        'C2 D2 D3 C3 C2',
     'recovery':
-        'C6 C7 D7;B4 C4 C6 B6 B4;A3 A4 B4 C4 D4;E7 F7 F6 F5;F2 F3 F4;'
-        'A5 E5 E7 A7 A5;B2 B1 C1;B6 B5 A5;B3 C3;B4 E4 E5 B5 B4;A2 A3;'
-        'C7 C6 D6 E6 F6 F5;A5 E5 E7 A7 A5;A2 B2 C2;C1 D1 D5 C5 C1',
+        'C6 C7 D7;B4 C4 C6 B6 B4;A3 A4 B4 C4 D4;C3 C2 B2 B3 B4 C4;B2 B3 C3;'
+        'F5 F6 F7 E7;F2 F3;E5 D5 D6 D7 E7 F7 F6;F1 F2 E2 E1;A2 D2 D4 A4 A2;'
+        'B5 E5 E7 B7 B5;C2 C3 B3 B4 A4;B6 B7;A5 D5 D6 A6 A5;B6 C6 D6 E6',
     'loss':
         'B7 B6 B5 B4;C3 C4;E4 F4;D4 C4;E4 D4 C4;F3 E3;E4 E5;F7 F6;D5 D6;A6 A5;'
         'B1 B2;D5 D6;E7 D7;B3 A3;B2 A2;C6 D6;E2 D2;F6 F5;A5 A4;B2 A2;C2 B2;'
@@ -99,17 +99,17 @@ const elementReplays = <String, Map<String, String>>{
   },
   '006': {
     'clear':
-        'B2 C2 C3 B3 B2;A4 C4 C5 A5 A4;F4;E1 G1 G2 E2 E1;B5 B4 C4 D4;A2 B2 B1;'
-        'B2;H4 G4 G5;G1 G2;B5 C5;C4 C3 D3;B5 C5;A5 C5 C6 A6 A5;E2 E1 F1;'
-        'B3 G3 G4 B4 B3;B4 B5 A5;G6 G5 H5;F3 F4;F1 G1 G2 F2 F1',
+        'B2 C2 C3 B3 B2;A4 C4 C5 A5 A4;F4;E1 G1 G2 E2 E1;E3;E1;E3 H3 H4 E4 E3;'
+        'F3 F4 F5;F1 F2;F1 H1 H3 F3 F1;A4 B4;B3 C3;E3 E2 D2;F5;A2;'
+        'A4 E4 E6 A6 A4;B3 C3;G1;H2 G2',
     'alternate':
         'C3 B3 B2;E1 H1 H4 E4 E1;B3 B2 A2 A1;F4;G5 G6 H6 H5;G6;G4 G3;H5 G5 F5;'
         'F3 F2 F1 G1;F1 E1;G4 G5 G6;G2 G1;E3 E4 D4;D4;D4 E4 E3;D2 H2 H4 D4 D2;'
         'G2 G1;G2;G3 H3 H4;F1 E1 E2 E3;E1 F1 F2 E2 E1;E3',
     'recovery':
-        'B2 C2 C3 B3 B2;A4 C4 C5 A5 A4;F4;E1 G1 G2 E2 E1;B5 B4 C4 D4;A2 B2 B1;'
-        'B2;H4 G4 G5;G1 G2;B5 C5;C4 C3 D3;B5 C5;A5 C5 C6 A6 A5;E2 E1 F1;'
-        'B3 G3 G4 B4 B3;B4 B5 A5;G6 G5 H5;F3 F4;F1 G1 G2 F2 F1',
+        'B2 C2 C3 B3 B2;A4 C4 C5 A5 A4;F4;E1 G1 G2 E2 E1;E3;E1;E3 H3 H4 E4 E3;'
+        'F3 F4 F5;F1 F2;F1 H1 H3 F3 F1;A4 B4;B3 C3;E3 E2 D2;F5;A2;'
+        'A4 E4 E6 A6 A4;B3 C3;G1;H2 G2',
     'loss':
         'E2 F2;E4 D4;H4 G4;A4 A3;A1 B1;A4 B4;C4 C5;H3 H4;D3 C3;F1 F2;C1;F4;'
         'C2 C3;B2 C2;H3 H2;B2 C2;D3 D2;E4 E3;E1;E2 D2;C2 D2;E3 F3;C2 B2;C3 C4;'
@@ -136,7 +136,7 @@ const elementReplays = <String, Map<String, String>>{
   '008': {
     'clear':
         'B3 E3 E6 B6 B3;F2 F3 F4 E4;A2 B2 B3;B3;B3 B4;A4 A3 B3 B2;B3;B1 A1;'
-        'B4 B3 B2 B1;B1 C1 C3 B3 B1;E4 F4 F5;A1 A2;E7 D7;B4;C2 D2 D3',
+        'B4 B3 B2 B1;B1 C1 C3 B3 B1;E1 D1 D2;D7 E7;A1 A2;D7;E1 D1 D2',
     'alternate':
         'C3 C4;C6 D6;B3 B4;A7 B7;F7 F6;D4 D3;B5 B4;A1 B1;B7 C7;E3 F3;C4 D4;D5;'
         'F6 E6;E1 D1;F2 F3;C5 B5;E3 D3;F1 E1;D4 D3;D6 D5;C1 C2;C2 C1;C5 D5;'
@@ -171,8 +171,8 @@ const elementReplays = <String, Map<String, String>>{
   },
   '010': {
     'clear':
-        'B2 C2 C4 B4 B2;H7 H6 G6 G7;H2 H1;F1 H1 H4 F4 F1;E4 D4 C4 B4 B3;G6;'
-        'A4 E4 E5 A5 A4;E5 E6',
+        'B2 C2 C4 B4 B2;H7 H6 G6 G7;H2 H1;F1 H1 H4 F4 F1;B3 B4 C4 D4;'
+        'D6 H6 H7 D7 D6;A7 C7 C8 A8 A7;E7 E8 D8 C8',
     'alternate':
         'B2 C2 C4 B4 B2;G6 H6 H7 G7;G7;E1 H1 H3 E3 E1',
     'recovery':

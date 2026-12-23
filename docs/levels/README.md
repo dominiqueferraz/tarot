@@ -112,7 +112,26 @@ The [move-order checks](../../test/element_move_orders_test.dart) verified a win
 
 ### Follow-up squares
 
-After a square or rectangle, the [refill check](../mechanics.md#playable-fool-prologue) aims for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.
+**Opening levels.** Count each free-play square or rectangle once if the deal continues. Count a new opportunity if at least one available square or rectangle has a corner with a different piece value from before the stroke. A surviving outline alone does not count. The [refill settings](../mechanics.md#playable-fool-prologue) raised this rate from 604 of 14,798 (4.1%) to 3,252 of 15,454 (21.0%) on 001–010. These are available moves. Players chose squares or rectangles on 17,195 of 93,416 free turns (18.4%), up from 16,454 of 96,879 (17.0%).
+
+Both runs used the two [campaign audit groups](../product-requirements.md#level-validation) with varied refills. The first trial with the same setting on every board left 003 at 12.8% in the first group. Increasing its exception rate and lowering it on 005, 008 and 009 brought the ten boards into the following range. The revised campaign passed all 160 difficulty bands with the original goals and limits. These are simulated first attempts.
+
+The [touch replay](../../test/element_touch_replay.dart) cleared 001–017 in a Flutter widget test at Android phone dimensions (393 × 852), with the engraved deck, English labels and reduced motion. It checked the preview, gestures, counters, result and return to the Path. No device run was made for this calibration. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at each free reference turn and a pair of scoring moves playable in either order on every opening board.
+
+| Level | New opportunities / eligible clears | Rate | Wins / 512 |
+|---|---:|---:|---:|
+| 001 | 426 / 1,813 | 23.5% | 510 |
+| 002 | 332 / 1,551 | 21.4% | 510 |
+| 003 | 412 / 1,932 | 21.3% | 510 |
+| 004 | 395 / 1,798 | 22.0% | 509 |
+| 005 | 366 / 1,816 | 20.2% | 509 |
+| 006 | 392 / 1,898 | 20.7% | 507 |
+| 007 | 341 / 1,663 | 20.5% | 510 |
+| 008 | 186 / 919 | 20.2% | 511 |
+| 009 | 262 / 1,432 | 18.3% | 510 |
+| 010 | 140 / 632 | 22.2% | 510 |
+
+**Earlier campaign comparison.** The original refill check aimed for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.
 
 | Refills | New before | New after | Any available before | Any available after |
 |---|---:|---:|---:|---:|
@@ -163,7 +182,7 @@ Replaying the 32 exported attempts with the catalog from `ec698ed`, the recorded
 
 Applying the stronger reduction to all 160 boards put 50 below their target bands. That trial restricted the [reduction in automatic setup](../mechanics.md#playable-fool-prologue) to 012–015, 018–020, 022 and 026–030. These are Normal practice boards through the beginner review, excluding lessons and staged refills. The adjustment responds to the current deal. Persistent player profiles remain in the [experimental review](../product-requirements.md#experimental-calibration-review).
 
-- **004, 006 and 010.** The [follow-up square check](#follow-up-squares) already changed the recorded boards after moves one, three and three respectively. None of the recorded winning strokes could be replayed along the original path. The [010 regression](../../test/shape_availability_test.dart) replays the first three strokes and confirms that both winning Wands outlines disappear. In 128 experienced journeys on the revised budgets, count visits where a square or rectangle took the board from too few goal pips to enough for a winning outline and left that outline ready. With the previous and current square rules respectively, 004 fell from 52 visits to four, 006 from 28 to one and 010 from 30 to three. The decision seeds were 0–127, with refill seed 1000 times the decision seed plus the level number. Keep the current teaching budgets. The blind median winning costs were 19, 22 and 15 moves.
+- **004, 006 and 010.** The [follow-up square check](#follow-up-squares) already changed the recorded boards after moves one, three and three respectively. None of the recorded winning strokes could be replayed along the original path. The [010 regression](../../test/shape_availability_test.dart) replays the first three strokes. Both winning Wands outlines disappeared under that revision. The opening-level adjustment now allows the recorded fourth-move win again. In 128 experienced journeys on the revised budgets, count visits where a square or rectangle took the board from too few goal pips to enough for a winning outline and left that outline ready. With the previous and current square rules respectively, 004 fell from 52 visits to four, 006 from 28 to one and 010 from 30 to three. The decision seeds were 0–127, with refill seed 1000 times the decision seed plus the level number. Keep the current teaching budgets. The blind median winning costs were 19, 22 and 15 moves.
 - **015.** Allow four live Salt grains. After the first five strokes of the recorded loss, F3–F4 remains traceable. With the higher stock, limits of 28, 29 and 30 moves produced 377, 406 and 441 wins out of 512. Use 29. The saved clear costs 18 and the alternate costs 28.
 - **019, 022 and 028.** Keep the need to build Threes. On the second 019 seed, the sixth move leaves Coins at A1 and A2 instead of preparing Cups. On 022 the original 28 moves yielded 74.22% clears under the revision. Allow 30 for 76.17%. The revised recovery takes 28. On 028 the original limit gave 83.01%.
 - **024.** Replaying the recorded shuffle revealed a diamond and four paths into a blank to make a Four. No move found at trace depth five advanced a counter immediately. The player had two moves left. The initial trial retained the Fool and the Hard budget. With stronger reduction 024 fell to 43.55%. With the existing support it reached 45.12%.

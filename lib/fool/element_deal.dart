@@ -154,6 +154,7 @@ class ElementDeal {
     this.legacySaltMoves = 0,
     this.legacySquareMoves = 0,
     this.legacySparkMoves = 0,
+    this.legacyFollowUpMoves = 0,
     this.legacyMercury = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
@@ -178,6 +179,7 @@ class ElementDeal {
   final int legacySaltMoves;
   final int legacySquareMoves;
   final int legacySparkMoves;
+  final int legacyFollowUpMoves;
   final bool legacyMercury;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
@@ -1942,7 +1944,15 @@ class ElementDeal {
   }
 
   void _reduceFollowUpSquares(List<ElementTile> before) {
-    if ((_seed >>> 8) % 20 == 0) return;
+    final exceptions = moves <= legacyFollowUpMoves
+        ? 1
+        : switch (puzzle.id) {
+            '003' => 8,
+            '005' || '008' || '009' => 4,
+            final id when id.compareTo('010') <= 0 => 5,
+            _ => 1,
+          };
+    if ((_seed >>> 8) % 20 < exceptions) return;
     for (final shape in outlines) {
       if (shape.diamond || !_matching(shape)) continue;
       for (final cell in shape.path.take(4)) {

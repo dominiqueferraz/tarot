@@ -89,7 +89,7 @@ void main() {
       for (final path in moves.skip(8)) {
         expect(resumed.elements.play(path), isTrue);
       }
-      expect(resumed.elements.points, 3100);
+      expect(resumed.elements.points, 2975);
       resumed.restart();
       for (final route in elementReplays['002']!['alternate']!.split(';')) {
         expect(

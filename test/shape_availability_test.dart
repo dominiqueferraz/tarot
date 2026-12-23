@@ -1,6 +1,8 @@
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
@@ -50,14 +52,14 @@ void main() {
   });
 
   test(
-    '010 no longer supplies a winning Wands square after the third move',
+    '010 can now supply a winning Wands square after the third move',
     () {
       final puzzle = catalog.puzzles[9];
       final current = ElementDeal(puzzle, refillSeed: 3281074554);
       final previous = ElementDeal(
         puzzle,
         refillSeed: 3281074554,
-        legacySquareMoves: 3,
+        legacyFollowUpMoves: 3,
       );
       List<int> path(String text) =>
           text.split(' ').map(puzzle.size.parseCell).toList();
@@ -70,18 +72,65 @@ void main() {
         expect(current.play(path(stroke)), isTrue);
       }
       expect(current.progress, previous.progress);
-      expect(previous.play(path('D8 D7 E7 E8 D8')), isTrue);
-      expect(previous.won, isTrue);
       expect(
-        current.options().where(
+        previous.options().where(
           (m) =>
               m.kind == ElementMove.rectangle &&
-              current.board[m.path.first] == current.level.goals.keys.single,
+              previous.board[m.path.first] == previous.level.goals.keys.single,
         ),
         isEmpty,
       );
+      expect(current.play(path('D8 D7 E7 E8 D8')), isTrue);
+      expect(current.won, isTrue);
     },
   );
+
+  test('001–010 offer a new follow-up about once in five clears', () {
+    var opportunities = 0, fresh = 0;
+    for (final offset in calibrationSeeds) {
+      for (var seed = offset; seed < offset + 16; seed++) {
+        final player = BlindPlayer(Persona.average, seed);
+        final history = CampaignPace();
+        for (final (i, puzzle) in catalog.puzzles.take(10).indexed) {
+          player.beginDeal(seed);
+          final refill = puzzle.elements.chooseRefillSeed(
+            Random(seed ^ (i * 0x9e3779b9)),
+          );
+          final deal = ElementDeal(
+            puzzle,
+            refillSeed: refill,
+            pace: history.forPuzzle(puzzle),
+          );
+          playBlind(
+            puzzle,
+            player,
+            history: history,
+            refillSeed: refill,
+            recordChoices: false,
+            onTurn: (view, stroke, remaining, considered) {
+              final square =
+                  deal.lesson == null && stroke.kind == ElementMove.rectangle;
+              final before = square ? List.of(deal.board) : null;
+              expect(deal.play(stroke.path), isTrue);
+              if (before == null || deal.finished) return;
+              opportunities++;
+              final shapes = deal
+                  .options(followOptionalGuide: false)
+                  .takeWhile((m) => m.isShape);
+              if (shapes.any(
+                (m) => deal.size
+                    .rectangleCorners(m.path)!
+                    .any((j) => before[j] != deal.board[j]),
+              )) {
+                fresh++;
+              }
+            },
+          );
+        }
+      }
+    }
+    expect(fresh / opportunities, inInclusiveRange(.16, .24));
+  });
 
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
