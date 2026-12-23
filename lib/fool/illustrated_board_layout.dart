@@ -297,7 +297,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
               ? const EdgeInsets.only(
                   left: 2 * iconGap + gearWidth - settingsSize,
                 )
-              : EdgeInsets.zero,
+              : EdgeInsets.only(top: compact ? 6 : 0),
         ),
         icon: const PaintedIcon(TrailArt.settings, size: 32),
       ),
@@ -385,7 +385,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
               )
             else
               Positioned(top: _numberOffset + 18 - _medallion, child: number),
-            if (!inline) Positioned(right: 5, top: 0, child: settings),
+            if (!inline)
+              Positioned(right: 0, top: compact ? 0 : 8, child: settings),
           ],
         ),
       ),
@@ -472,7 +473,6 @@ class _BoardRail extends StatelessWidget {
               dimension: BoardStyle.statusHeight,
               child: control,
             ),
-            const SizedBox(width: 2),
           ] else
             const SizedBox(width: 16),
           Semantics(

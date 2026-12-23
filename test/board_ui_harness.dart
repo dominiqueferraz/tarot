@@ -554,7 +554,7 @@ final class BoardUiHarness {
       expect(control.width, closeTo(48, .01), reason: label);
       expect(control.height, closeTo(48, .01), reason: label);
       expect(control.left - readout.right, closeTo(12, .01), reason: label);
-      expect(moves.left - control.right, closeTo(2, .01), reason: label);
+      expect(control.right, closeTo(moves.left, .01), reason: label);
       expect(control.center.dy, closeTo(moves.center.dy, .01), reason: label);
     } else {
       expect(moves.left - readout.right, closeTo(16, .01), reason: label);
@@ -622,11 +622,7 @@ final class BoardUiHarness {
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);
-      expect(
-        tester.getRect(gauge).right,
-        closeTo(moves.left - 2, .01),
-        reason: label,
-      );
+      expect(face.right, closeTo(moves.left - 9, .01), reason: label);
     } else {
       expect(control, isNull, reason: label);
     }

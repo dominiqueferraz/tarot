@@ -712,7 +712,26 @@ void main() {
             reason: reason,
           );
         } else {
-          final height = media.size.height < 720 ? 46 : 50;
+          final compact = media.size.height < 720;
+          final height = compact ? 46 : 50;
+          final gear = tester.getRect(
+            find.descendant(
+              of: find.byTooltip(english.settings),
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final header = tester.getRect(find.byKey(const Key('puzzle-header')));
+          expect(
+            header.right - gear.right,
+            closeTo(8 * scale, .01),
+            reason: reason,
+          );
+          expect(
+            gear.top - header.top,
+            closeTo((compact ? 11 : 16) * scale, .01),
+            reason: reason,
+          );
+          expect(gear.bottom, lessThan(rail.top), reason: reason);
           expect(
             medallion.height,
             closeTo(height * scale, .01),
