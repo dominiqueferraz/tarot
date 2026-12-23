@@ -245,6 +245,19 @@ void main() {
       expect(d.progress[ElementTile.salt], greaterThan(0));
     },
   );
+  test('a straight ram charge cracks only one wall stud', () {
+    final walls = PuzzleCatalog.parse(
+      source.replaceFirst('CCSII..', 'CCS#3I..'),
+    );
+    final deal = ElementDeal(walls.puzzles[112]);
+    final wall = deal.size.parseCell('D5');
+    final run = path(deal, 'A5 B5 C5');
+    expect(deal.inspect(run)!.charge, wall);
+    expect(deal.play(run), isTrue);
+    expect(deal.wallStrengthAt(wall), 2);
+    expect(deal.board[wall], ElementTile.stone);
+    expect(deal.progress[ElementTile.stone], isNull);
+  });
   test('ram breaks iron in a straight line', () {
     final d = open(113);
     expect(d.play(path(d, 'A5 B5 C5')), isTrue);

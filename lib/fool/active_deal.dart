@@ -13,8 +13,8 @@ import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 class ActiveDeal {
-  static const _currentBoardVersion = 15;
-  static const _companionBoardVersion = 19;
+  static const _currentBoardVersion = 20;
+  static const _companionBoardVersion = 21;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -36,6 +36,7 @@ class ActiveDeal {
     required int legacySaltMoves,
     required int legacySquareMoves,
     required int legacySparkMoves,
+    required int legacyStoneMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = ElementDeal(
          board,
@@ -51,6 +52,7 @@ class ActiveDeal {
          legacySaltMoves: legacySaltMoves,
          legacySquareMoves: legacySquareMoves,
          legacySparkMoves: legacySparkMoves,
+         legacyStoneMoves: legacyStoneMoves,
          refillSeed: refillSeed,
        );
 
@@ -216,12 +218,16 @@ class ActiveDeal {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
       };
-      final (checkpoint, pace) = switch (data) {
+      final (checkpoint, pace, stoneMoves) = switch (data) {
+        [11, ...final fields, String name, int stone]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name), stone),
         [10, ...final fields, String name]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name)),
-        _ => (data, RefillPace.standard),
+          ([9, ...fields], RefillPace.values.byName(name), null),
+        _ => (data, RefillPace.standard, null),
       };
       final (
         version,
@@ -383,13 +389,18 @@ class ActiveDeal {
           (version, id, actions, seed, moves, shapes, salt, squares, sparks),
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
+      final stone = stoneMoves ?? _paidMoves(actions);
+      if (stone < sparkMoves || stone > _paidMoves(actions)) return null;
+      if (version >= _currentBoardVersion && stoneMoves == null) return null;
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       final progress = CampaignProgress(catalog, unlocked, savedStars);
       if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
         return null;
       }
       final puzzle = catalog.puzzles[phase];
-      if (version > _currentBoardVersion && !puzzle.elements.hasCompanion) {
+      if (version >= 16 &&
+          version != _currentBoardVersion &&
+          !puzzle.elements.hasCompanion) {
         return null;
       }
       if (version == 16 && id != '003') return null;
@@ -408,6 +419,7 @@ class ActiveDeal {
           legacySaltMoves: saltMoves,
           legacySquareMoves: squareMoves,
           legacySparkMoves: sparkMoves,
+          legacyStoneMoves: stone,
         );
         for (final action in actions) {
           final copy = switch (action) {
@@ -549,7 +561,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    elements.pace == RefillPace.standard ? 9 : 10,
+    11,
     puzzle.id,
     _actions,
     elements.refillSeed,
@@ -559,7 +571,8 @@ class ActiveDeal {
     elements.legacySaltMoves,
     elements.legacySquareMoves,
     elements.legacySparkMoves,
-    if (elements.pace != RefillPace.standard) elements.pace.name,
+    elements.pace.name,
+    elements.legacyStoneMoves,
   ];
 
   void checkpoint() {

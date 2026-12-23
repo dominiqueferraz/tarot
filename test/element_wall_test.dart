@@ -86,7 +86,7 @@ void main() {
     );
     final rows = data['board'] as List;
     rows[0] = '#1#2#3#4#5#6.';
-    rows[2] = 'W#1#6#2SWW';
+    rows[2] = 'W#1#2#1SWW';
     rows[3] = 'WSSWuuW';
     data['openingValues']['B4'] = 3;
     data['lesson'].add('B4');
@@ -197,11 +197,11 @@ void main() {
           expect(state.transparent, 0);
         }
         final start = await marks(tester, 'C3');
-        expect(start.intact, hasLength(6));
+        expect(start.intact, hasLength(2));
         final words = lookupAppLocalizations(const Locale('en'));
         expect(
           find.bySemanticsLabel(
-            words.labelWithDetail('C3', words.elementStoneRemaining(6)),
+            words.labelWithDetail('C3', words.elementStoneRemaining(2)),
           ),
           findsOneWidget,
         );
@@ -210,14 +210,14 @@ void main() {
         await tester.pump(Duration(milliseconds: fast ? 125 : 250));
         final during = await marks(tester, 'D3');
         expect(during.intact, isEmpty);
-        expect(during.broken, hasLength(2));
+        expect(during.broken, hasLength(1));
         expect(during.transparent, 0);
         await tester.pump(Duration(milliseconds: fast ? 73 : 145));
         expect((await marks(tester, 'D3')).transparent, greaterThan(0));
         await tester.pumpAndSettle();
         final after = await marks(tester, 'C3');
-        expect(after.intact, hasLength(2));
-        expect(after.broken, hasLength(4));
+        expect(after.intact, hasLength(1));
+        expect(after.broken, hasLength(1));
         expect(after.transparent, 0);
         for (final stud in after.intact) {
           expect(start.intact, contains(stud));
@@ -230,7 +230,7 @@ void main() {
         }
         expect(
           find.bySemanticsLabel(
-            words.labelWithDetail('C3', words.elementStoneRemaining(2)),
+            words.labelWithDetail('C3', words.elementStoneRemaining(1)),
           ),
           findsOneWidget,
         );
@@ -240,7 +240,7 @@ void main() {
         await gesture(tester, deal);
         await tester.pump(Duration(milliseconds: fast ? 125 : 250));
         final finalHit = await marks(tester, 'C3');
-        expect(finalHit.broken, hasLength(6));
+        expect(finalHit.broken, hasLength(2));
         expect(finalHit.transparent, 0);
         await tester.pumpAndSettle();
         expectRefilled(tester, deal, 'C3');

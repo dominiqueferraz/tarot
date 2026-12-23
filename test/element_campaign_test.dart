@@ -1508,6 +1508,7 @@ void main() {
           'F6 F5;D4 D5;C4 C5 B5;B2 A2 A3;B5 C5;E6 E5;C6 C7 D7;F3 G3;D5 C5;'
               'A4 A3 A2 A1;D4 D3 C3;G6 G5;E4 E5;D7 D6 D5;E3 F3;C5 C6 C7;H5 G5;'
               'C3 D3 D6 C6 C3;F6 E6;H3 H2 G2 F2',
+        '049' => 'B6 B7;B6;F3 E3;D1 D2 E2 E3',
         _ => null,
       };
       if (extra != null) {

@@ -609,36 +609,50 @@ class PuzzleCatalog {
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
+          final prior = _object(
+            savedDealOverrides['15'] ?? const <String, dynamic>{},
+            'previous wall boards',
+          )[puzzle.id];
+          final past = {
+            ...definition,
+            if (prior != null) ..._object(prior, 'previous wall board'),
+          };
           final previous = _object(
             savedDealOverrides['14'] ?? const <String, dynamic>{},
             'previous boards',
           )[puzzle.id];
           if (settings['previousMoves'] case final int moves) {
             savedDeals[(18, puzzle.id)] = PuzzleDefinition._read({
-              ...definition,
+              ...past,
               'activeCompanion': animal,
               'moves': moves,
             }, allowsDiamonds: allowsDiamonds);
           }
           savedDeals[(17, puzzle.id)] = PuzzleDefinition._read({
-            ...definition,
+            ...past,
             if (previous != null) ..._object(previous, 'previous board'),
             if (settings['previousHome'] case final String cell)
               'companion': {...settings, 'home': cell},
             'activeCompanion': animal,
           }, allowsDiamonds: allowsDiamonds);
-          puzzles.add(
-            PuzzleDefinition._read({
-              ...definition,
-              'activeCompanion': animal,
-              'moves': settings['moves'] ?? puzzle.limit,
-              if (settings['goals'] case final Map overrides)
-                'goals': <String, dynamic>{
-                  ..._object(definition['goals'], 'goals'),
-                  ...overrides.cast<String, dynamic>(),
-                },
-            }, allowsDiamonds: allowsDiamonds),
-          );
+          PuzzleDefinition withCompanion(Map<String, dynamic> board) =>
+              PuzzleDefinition._read({
+                ...board,
+                'activeCompanion': animal,
+                'moves': settings['moves'] ?? board['moves'],
+                if (settings['goals'] case final Map overrides)
+                  'goals': <String, dynamic>{
+                    ..._object(board['goals'], 'goals'),
+                    ...overrides.cast<String, dynamic>(),
+                  },
+              }, allowsDiamonds: allowsDiamonds);
+          puzzles.add(withCompanion(definition));
+          if (prior != null) {
+            final old = withCompanion(past);
+            savedDeals[(18, puzzle.id)] ??= old;
+            savedDeals[(19, puzzle.id)] = old;
+          }
+          savedDeals[(20, puzzle.id)] = puzzle;
           for (var version = 1; version <= 15; version++) {
             savedDeals[(version, puzzle.id)] = puzzle;
           }

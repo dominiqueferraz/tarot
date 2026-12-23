@@ -31,7 +31,7 @@ The campaign opens with four one-pip suits. Players trace matching pips to clear
 - **Kitten.** Lead it to the top hat. When a blank becomes a numbered card, a kitten still outside can swap with an adjacent suit card one step closer to the new number. After this automatic step it must still have a two-card trace available.
 - **Owlet.** Lead it to the perch. Cross at most one fixed gap or wall per trace. Leave that square intact and land beyond it.
 - **Eaglet.** Lead it to the nest. Choose a matching suit trace or an element trace, including the usual mixed-element ignition. Keep the two kinds separate. A grain that needs another hit cannot be a landing.
-- **Ram.** Lead it to the pen. A straight run breaks the Iron or wall immediately ahead of the last card, in the same move.
+- **Ram.** Lead it to the pen. A straight run breaks Iron or cracks one stud on the wall immediately ahead of the last card.
 - **Elephant.** Lead it to the stable. Trumpet fires all numbered cards sharing a side with its landing, including arrival. Reserve that square before the first fall. Resolve the shots, refills and chains in the same paid move.
 - **Serpents.** Start with either serpent. The other stays put until selected. Finish on the other serpent’s square to form a heart. The vacated square refills normally.
 
@@ -184,7 +184,7 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Silver.** A falling silver disc cannot join a trace or serve as a corner. Hit it with a numbered blast or book sweep. Collect it and hit the cell in the same row equally far from the opposite edge. Use the full grid width including gaps. Take every reflection from the board before anything falls. A centre disc simply collects itself. Fixed obstacles, blanks, trumps and the firing card receive no reflected hit.
 
-A reflection clears a pip or wildcard, breaks ice, damages a barrier or element, or arms a numbered card for the usual chain. A reflected wall hit carries the wave’s damage. Reflected Tin resonates normally. Silver collected by reflection alone gives no further reflection. Merge overlapping targets before applying the wave. A later blast or Rite evaluates the newly settled board afresh.
+A reflection clears a pip or wildcard, breaks ice, damages a barrier or element, or arms a numbered card for the usual chain. A reflected hit cracks one stud on a wall. Reflected Tin resonates normally. Silver collected by reflection alone gives no further reflection. Merge overlapping targets before applying the wave. A later blast or Rite evaluates the newly settled board afresh.
 
 **Eight.** Fill a blank with eight pips, grow a Seven or use a dealt Eight under the existing rank supply rules. A suited Eight leaves a Seven of its suit in each ordinary blank it hits. Its reach is listed with the other numbered footprints above.
 
@@ -360,7 +360,7 @@ Every board has at most eight columns and eight rows. Count the full rectangular
 
 Water is on boards from 002. A water cell blocks traces and outlines. A shape can enclose it, and cards fall past it. It is the only obstacle before the Magician. [Board silhouette](product-requirements.md#board-obstacles)
 
-**Stone obstacles in the element campaign.** A standing wall blocks its entire cell. The level sets the number of pale mortar studs on each section. Each pip of damage splits one stud, leaving a dark crack in its place. The intact studs show how many more pips it takes to bring down the wall. A numbered card deals its rank in damage. Purification splits one stud on every standing wall. When the last stud splits, the masonry breaks apart and disappears. Pieces fall into the opened cell during the usual refill. The wall objective shows the number of walls still to crumble and drops by one for each broken wall.
+**Stone obstacles in the element campaign.** A standing wall blocks its entire cell. The level sets the number of pale mortar studs on each section. Each hit cracks exactly one stud, regardless of source or strength. Overlapping effects in one wave hit each wall once. Separate waves in a chain can each crack a stud. The intact studs show how many more hits the wall needs. Purification splits one stud on every standing wall. When the last stud splits, the masonry breaks apart and disappears. Pieces fall into the opened cell during the usual refill. The wall objective shows the number of walls still to crumble and drops by one for each broken wall.
 
 ## Later board rules
 

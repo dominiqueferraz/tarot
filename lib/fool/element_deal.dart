@@ -154,6 +154,7 @@ class ElementDeal {
     this.legacySaltMoves = 0,
     this.legacySquareMoves = 0,
     this.legacySparkMoves = 0,
+    this.legacyStoneMoves = 0,
     this.legacyMercury = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
@@ -178,6 +179,7 @@ class ElementDeal {
   final int legacySaltMoves;
   final int legacySquareMoves;
   final int legacySparkMoves;
+  final int legacyStoneMoves;
   final bool legacyMercury;
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
@@ -497,7 +499,7 @@ class ElementDeal {
           ElementMove.trace,
           path,
           {...cells, wall},
-          stoneDamage: wallStrengthAt(wall),
+          stoneDamage: moves < legacyStoneMoves ? wallStrengthAt(wall) : 1,
           charge: wall,
         );
       }
@@ -1565,7 +1567,9 @@ class ElementDeal {
           clear.add(cell);
         }
       }
-      final damage = firingCard?.rank ?? math.max(1, rays.length);
+      final damage = moves < legacyStoneMoves
+          ? firingCard?.rank ?? math.max(1, rays.length)
+          : 1;
       final expire = !finishing && pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
@@ -1659,6 +1663,7 @@ class ElementDeal {
     legacyShapeMoves: legacyShapeMoves,
     legacySaltMoves: legacySaltMoves,
     legacySparkMoves: legacySparkMoves,
+    legacyStoneMoves: legacyStoneMoves,
     legacyMercury: legacyMercury,
   );
 

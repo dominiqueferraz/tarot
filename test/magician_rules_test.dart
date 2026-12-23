@@ -272,13 +272,13 @@ void main() {
     },
   );
 
-  test('stone blocks outlines until enough card pips have hit it', () {
-    final d = _deal(['WWWW', 'W#5WW', 'WWWW', 'WSOO'], cards: {'C2': 2});
+  test('stone blocks outlines until the last stud cracks', () {
+    final d = _deal(['WWWW', 'W#2WW', 'WWWW', 'WSOO'], cards: {'C2': 2});
     final at = d.size.parseCell, rock = at('B2');
     final corners = ['A2', 'D2', 'D3', 'A3', 'A2'].map(at).toList();
     expect(d.inspect(corners), isNull);
     expect(d.play([at('C2')]), true);
-    expect(d.wallStrengthAt(rock), 3);
+    expect(d.wallStrengthAt(rock), 1);
     expect(d.board[rock], ElementTile.stone);
     expect(d.progress[ElementTile.stone], isNull);
     d.board[at('C3')] = ElementTile.wand3;

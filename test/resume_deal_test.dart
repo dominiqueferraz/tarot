@@ -29,6 +29,42 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('a saved Four keeps its old impact until retry', () async {
+    final puzzle = catalog.puzzles[30];
+    final wall = puzzle.size.parseCell('C3');
+    final path = [puzzle.size.parseCell('E3')];
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([
+        10,
+        '031',
+        [
+          [path, false, false],
+        ],
+        null,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        'standard',
+      ]),
+      catalog,
+      30,
+      (value) async => saved = value,
+    )!;
+    expect(active.elements.wallStrengthAt(wall), 0);
+    active.checkpoint();
+    await active.pending;
+    final resumed = ActiveDeal.restore(saved!, catalog, 30, null)!;
+    expect(resumed.elements.wallStrengthAt(wall), 0);
+    expect(resumed.elements.legacyStoneMoves, resumed.elements.moves);
+    resumed.restart();
+    expect(resumed.elements.play(path), isTrue);
+    expect(resumed.elements.wallStrengthAt(wall), 2);
+  });
+
   test('out-of-order wins keep skipped deals and their rewards unearned', () {
     final puzzles = catalog.puzzles;
     final initial = CampaignProgress(catalog, 0, const {});

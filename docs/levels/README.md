@@ -28,9 +28,9 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 017 | 210 | 210 | 82.03% |
 | 022 | 198 | 209 | 79.49% |
 | 026 | 200 | 196 | 77.34% |
-| 033 | 215 | 209 | 82.81% |
-| 040 | 201 | 196 | 77.54% |
-| 047 | 197 | 190 | 75.59% |
+| 033 | 209 | 216 | 83.01% |
+| 040 | 188 | 201 | 75.98% |
+| 047 | 201 | 196 | 77.54% |
 | 052 | 215 | 210 | 83.01% |
 | 058 | 208 | 209 | 81.45% |
 | 064 | 201 | 197 | 77.73% |
@@ -67,6 +67,12 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### One stud per wall hit
+
+The [wall tests](../../test/element_wall_test.dart) check the cracks, intact studs, last hit and refill at both speeds. The [saved routes](../../test/element_replays.dart) cover 202 regular attempts on 031–038, 040–042, 044–045, 047, 049–050, 053, 063, 071–075 and 096. Each reference clear earned three stars. The [kitten routes](../../test/companion_replays.dart) cover the companion versions of 033, 040 and 047 separately.
+
+The opening Four on 031 leaves C3 with two studs. More frequent Salt refills keep that lesson within its tutorial band. At 040 the wall at C5 starts with one stud and F4 still has two. The Salt goals on 049, 050 and 063 are four, seven and four. The other adjustments changed move limits, including one more move for 038 after 383 of 512 simulated players cleared at 32 moves. The [campaign audit](../../test/element_play_calibration_test.dart) recorded 404 clears at 33 moves. All 160 levels met their bands. English engraved touch replays at 390 × 844 in the Flutter widget harness reached the result and returned to the path on all 24 checked deals.
 
 ### Triangular hatches after 055
 

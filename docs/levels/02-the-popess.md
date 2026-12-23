@@ -50,7 +50,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 12 |
 | 052 | 14★★★ | 19★★ | 19★★ | D1 C1 → D3 E3 F3 | 24★† | 8 Salt, 7 Sulfur, 5 Threes | 19★★ | 13 / 19 |
-| 053 | 17★★★ | 22★★★ | 21★★★ | B3 → E2 | 33★† | 6 Salt, 9 Sulfur, 1 Wall, 4 Fours | 21★★★ | 18 / 32 |
+| 053 | 15★★★ | 22★★★ | 22★★★ | B3 → E2 | 33★† | 6 Salt, 8 Sulfur, 2 Walls, 4 Fours | 31★ | 15 / 21 |
 | 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 21★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 21 |
 | 055 | 16★★★ | 17★★★ | 17★★★ | C2 B2 B1 C1 → C2 | 26★† | 9 Salt, 7 Sulfur, 5 Threes | 16★★★ | 16 / 17 |
 | 056 | 8★★★ | 11★★★ | 8★★★ | E4 → C2 D2 D3 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 8★★★ | 11 / 34 |
@@ -60,7 +60,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 060 | 19★★★ | 18★★★ | 19★★★ | F2 → B1 C1 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 33★ | 18 / 33 |
 | 061 | 6★★★ | 17★★★ | 36★† | E1 D1 → G1 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
 | 062 | 12★★★ | 16★★★ | 11★★★ | B2 B3 A3 A4 B4 C4 → C4 | 36★† | 10 Salt, 2 Fives | 33★ | 16 / 12 |
-| 063 | 17★★★ | 16★★★ | 17★★★ | B2 C2 D2 → B3 | 36★† | 6 Salt, 2 Sulfur, 2 Walls, 4 Fours | 17★★★ | 16 / 17 |
+| 063 | 17★★★ | 23★★★ | 18★★★ | B2 C2 D2 → B3 | 36★† | 3 Salt, 2 Sulfur, 2 Walls, 4 Fours | 32★ | 17 / 18 |
 | 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
 | 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
 | 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 30★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
@@ -68,11 +68,11 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 068 | 15★★★ | 16★★★ | 16★★★ | D8 D7 D6 E6 F6 → D2 | 28★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 16 / 16 |
 | 069 | 16★★★ | 23★★ | 23★★ | D2 C2 C1 → E3 D3 D2 | 30★† | 11 Salt, 10 Sulfur, 3 Fives | 17★★★ | 23 / 16 |
 | 070 | 19★★★ | 18★★★ | 19★★★ | F2 → A2 B2 B1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 19★★★ | 18 / 19 |
-| 071 | 10★★★ | 16★★★ | 36★† | D3 D2 D1 → B2 C3 B4 A3 B2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 16★★★ | 16 / 10 |
-| 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 20 |
-| 073 | 18★★★ | 20★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 20 / 18 |
-| 074 | 18★★★ | 16★★★ | 18★★★ | E1 D1 D2 D3 D4 → C3 B3 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 18★★★ | 16 / 18 |
-| 075 | 11★★★ | 13★★ | 13★★ | G5 G6 → F7 E7 E6 | 17★† | 7 Salt, 8 Sulfur, 4 Threes | 15★ | 13 / 15 |
+| 071 | 17★★★ | 11★★★ | 36★† | D3 D2 D1 → B2 C3 B4 A3 B2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 31★ | 16 / 17 |
+| 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 19 |
+| 073 | 18★★★ | 22★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 22 / 18 |
+| 074 | 15★★★ | 13★★★ | 15★★★ | E1 D1 D2 D3 D4 → C3 B3 | 28★† | 10 Salt, 6 Sulfur, 5 Fours | 27★ | 13 / 25 |
+| 075 | 10★★★ | 13★★ | 13★★ | G5 G6 → F7 E7 E6 | 17★† | 7 Salt, 8 Sulfur, 4 Threes | 16★ | 13 / 13 |
 
 ## Power choices
 
@@ -80,7 +80,7 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 |---|---|---:|---:|---|
 | 066 | Popess | 15★★★ | 25★ | C6 on move 4 |
 | 067 | Popess | 12★★ | 14★ | C4 on move 2 |
-| 075 | Popess | 15★ | 13★★ | B7 on move 2 |
+| 075 | Popess | 13★★ | 13★★ | B7 on move 2 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.
 
