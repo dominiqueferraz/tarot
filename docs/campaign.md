@@ -17,17 +17,17 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ### Companion goals
 
-The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for both pieces in each chapter and one later eligible practice deal. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
+The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for both pieces in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|
-| Fool | 003 | 017 | Puppy |
-| Magician | 026 | 040 | Kitten |
-| Popess | 052 | 064 | Owlet |
-| Empress | 077 | 089 | Eaglet |
-| Emperor | 103 | 113 | Ram |
-| Pope | 122 | 134 | Elephant |
-| Lovers | 142 | 155 | Two serpents |
+| Fool | 003 | 009, 017, 022 | Puppy |
+| Magician | 026 | 033, 040, 047 | Kitten |
+| Popess | 052 | 058, 064, 070 | Owlet |
+| Empress | 077 | 084, 089, 100 | Eaglet |
+| Emperor | 103 | 108, 113, 118 | Ram |
+| Pope | 122 | 128, 134, 139 | Elephant |
+| Lovers | 142 | 148, 155, 158 | Two serpents |
 
 ### Playable Fool schedule
 

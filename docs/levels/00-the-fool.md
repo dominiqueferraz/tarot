@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 017 (18 / 23 / 36 moves) — Lead from G1 along the Swords and keep the blanks free for Twos.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (18 / 23 / 36 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (8 / 12 / 10 moves) — Use the opening diamond to work on Salt before heading for the corner.
 
 All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 

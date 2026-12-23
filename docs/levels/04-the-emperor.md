@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5.
+**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 108 (18 / 24 / 18 moves) — Line up the ram with the Iron before turning toward the pen. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5. 118 (15 / 20 / 22 moves) — Take the ram down the left edge and keep the middle open for Fours.
 
 ## Authored playtest deals
 

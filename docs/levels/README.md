@@ -4,26 +4,53 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the update keep their original objectives until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017, 089, 103 and 155 to verify a winning alternative on every free turn. They count the puppy’s final return when comparing goal order. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 14 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 14 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the update keep their original objectives until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017, 070, 089, 103, 118, 139, 155 and 158 to verify a winning alternative on every free turn. They count the puppy’s final return when comparing goal order. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+
+On the added companion deals with opening trumps, the first two routes take different approaches. The move counts below are observed clears.
+
+| Deal | Opening trump | Used | Saved | Choice |
+|---|---|---:|---:|---|
+| 084 | Popess | 16 | 20 | Sweep the row or follow the lower edge to the nest. |
+| 100 | Empress | 17 | 14 | Grow the middle immediately or move the eaglet first. |
+| 108 | Popess | 18 | 24 | Sweep the row or lead the ram toward the Iron. |
+| 118 | Emperor | 20 | 15 | Fire the numbered cards together or spend them individually. |
+| 128 | Empress | 22 | 17 | Grow cards near the route or rely on the elephant’s landings. |
+| 139 | Pope | 17 | 32 | Trigger an echo or keep the blasts away from the Pope. |
+| 158 | Lovers | 15 | 20 | Swap with the Six at A4 or open with Grow. |
+| 158 | Empress | 20 | 15 | Grow before moving either serpent or open with the Lovers. |
 
 Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. With four Copper in 25 moves on 077, the simulated players cleared 088 on 154 of 512 attempts (30.08%, upper bound 30%). With two Copper in 24 moves on 077, they cleared 077 on 431 attempts and 088 on 152 (29.69%). The board at 088 stayed the same. These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
-| 017 | 213 | 211 | 82.81% |
-| 026 | 198 | 210 | 79.69% |
-| 040 | 197 | 196 | 76.76% |
+| 009 | 256 | 253 | 99.41% |
+| 017 | 210 | 210 | 82.03% |
+| 022 | 198 | 209 | 79.49% |
+| 026 | 200 | 196 | 77.34% |
+| 033 | 215 | 209 | 82.81% |
+| 040 | 201 | 196 | 77.54% |
+| 047 | 197 | 190 | 75.59% |
 | 052 | 215 | 210 | 83.01% |
-| 064 | 200 | 197 | 77.54% |
+| 058 | 208 | 209 | 81.45% |
+| 064 | 201 | 197 | 77.73% |
+| 070 | 206 | 188 | 76.95% |
 | 077 | 215 | 216 | 84.18% |
+| 084 | 188 | 196 | 75.00% |
 | 089 | 216 | 213 | 83.79% |
-| 103 | 208 | 214 | 82.42% |
+| 100 | 213 | 201 | 80.86% |
+| 103 | 209 | 215 | 82.81% |
+| 108 | 199 | 206 | 79.10% |
 | 113 | 203 | 209 | 80.47% |
+| 118 | 210 | 209 | 81.84% |
 | 122 | 202 | 204 | 79.30% |
+| 128 | 197 | 189 | 75.39% |
 | 134 | 196 | 209 | 79.10% |
+| 139 | 216 | 214 | 83.98% |
 | 142 | 201 | 189 | 76.17% |
+| 148 | 207 | 207 | 80.86% |
 | 155 | 203 | 216 | 81.84% |
+| 158 | 207 | 202 | 79.88% |
 
 ## Where things live
 

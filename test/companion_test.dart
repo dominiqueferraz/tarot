@@ -15,7 +15,7 @@ void main() {
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
-  test('each companion starts with the first roomy free deal, repeats once and stays in its chapter', () {
+  test('each companion starts with the first roomy free deal, returns three times and stays in its chapter', () {
     final puzzles = catalog.puzzles;
     expect(
       puzzles.where((p) => p.elements.hasCompanion).map((p) => p.id),
@@ -32,8 +32,11 @@ void main() {
       final deals = puzzles
           .where((p) => p.elements.companion == animal)
           .toList();
-      expect(deals, hasLength(2));
-      expect(deals.last.chapterArcana, deals.first.chapterArcana);
+      expect(deals, hasLength(4));
+      expect(
+        deals.map((p) => p.chapterArcana),
+        everyElement(deals.first.chapterArcana),
+      );
       expect(
         puzzles.firstWhere(
           (p) =>

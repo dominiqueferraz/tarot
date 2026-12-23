@@ -701,6 +701,7 @@
     },
     {
       "id": "009",
+      "companion": {"animal": "puppy", "start": "B4", "home": "E5", "moves": 36, "goals": {"O": 20}},
       "scene": "nightFishing",
       "textKey": "nightFishing",
       "board": [
@@ -1126,6 +1127,7 @@
     },
     {
       "id": "022",
+      "companion": {"animal": "puppy", "start": "E3", "home": "A1", "moves": 36, "goals": {"a": 8}},
       "scene": "acrossTheWeir",
       "textKey": "slackWater",
       "suggestions": [
@@ -1511,6 +1513,7 @@
     },
     {
       "id": "033",
+      "companion": {"animal": "kitten", "start": "E6", "home": "B2", "moves": 31, "goals": {"a": 9}},
       "scene": "winter033",
       "textKey": "pigmentPress",
       "board": [
@@ -2021,6 +2024,7 @@
     },
     {
       "id": "047",
+      "companion": {"animal": "kitten", "start": "E1", "home": "A3", "moves": 36},
       "scene": "winter047",
       "textKey": "oneWayIn",
       "board": [
@@ -2429,6 +2433,7 @@
     },
     {
       "id": "058",
+      "companion": {"animal": "owlet", "start": "E1", "home": "G5", "moves": 34},
       "scene": "archive058",
       "textKey": "archive058",
       "board": [
@@ -2874,6 +2879,7 @@
     },
     {
       "id": "070",
+      "companion": {"animal": "owlet", "start": "G6", "home": "F1", "moves": 36, "goals": {"a": 12}},
       "scene": "archive070",
       "textKey": "archive070",
       "board": [
@@ -3372,6 +3378,7 @@
     },
     {
       "id": "084",
+      "companion": {"animal": "eaglet", "start": "B8", "home": "F6", "moves": 36},
       "scene": "orchard084",
       "textKey": "orchard084",
       "board": [
@@ -3961,6 +3968,7 @@
     },
     {
       "id": "100",
+      "companion": {"animal": "eaglet", "start": "A3", "home": "D6", "moves": 35, "goals": {"4": 4}},
       "scene": "orchard100",
       "textKey": "orchard100",
       "board": [
@@ -4265,6 +4273,7 @@
     },
     {
       "id": "108",
+      "companion": {"animal": "ram", "start": "F2", "home": "A3", "moves": 33},
       "scene": "bridge108",
       "textKey": "bridge108",
       "board": [
@@ -4647,6 +4656,7 @@
     },
     {
       "id": "118",
+      "companion": {"animal": "ram", "start": "B1", "home": "A6", "moves": 35, "goals": {"4": 5}},
       "scene": "bridge118",
       "textKey": "bridge118",
       "board": [
@@ -5042,6 +5052,7 @@
     },
     {
       "id": "128",
+      "companion": {"animal": "elephant", "start": "D5", "home": "H3", "moves": 36, "goals": {"a": 4}},
       "scene": "foundry128",
       "textKey": "foundry128",
       "board": [
@@ -5491,6 +5502,7 @@
     },
     {
       "id": "139",
+      "companion": {"animal": "elephant", "start": "D3", "home": "C8", "moves": 34, "goals": {"a": 3, "3": 4}},
       "scene": "foundry139",
       "textKey": "foundry139",
       "board": [
@@ -5877,6 +5889,7 @@
     },
     {
       "id": "148",
+      "companion": {"animal": "serpents", "start": "A5", "home": "C1", "moves": 36, "goals": {"a": 4, "4": 3}},
       "scene": "lovers148",
       "textKey": "lovers148",
       "board": [
@@ -6290,6 +6303,7 @@
     },
     {
       "id": "158",
+      "companion": {"animal": "serpents", "start": "B6", "home": "E4", "moves": 36, "goals": {"a": 3, "6": 3}},
       "scene": "lovers158",
       "textKey": "lovers158",
       "board": [

@@ -2,7 +2,7 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [winning routes](README.md#companion-playtests).** 122 (11 / 18 / 25 moves) — Trace C5–D5–D6 to fire the Four at E6. 134 (15 / 21 / 34 moves) — Time the final landing against the falling numbered cards.
+**Elephant · [winning routes](README.md#companion-playtests).** 122 (11 / 18 / 25 moves) — Trace C5–D5–D6 to fire the Four at E6. 128 (17 / 22 / 27 moves) — Choose whether to fire the numbered cards before the elephant reaches them. 134 (15 / 21 / 34 moves) — Time the final landing against the falling numbered cards. 139 (17 / 32 / 18 moves) — Clear a path through the middle or trigger nearby cards on landing.
 
 ## Authored playtest deals
 
