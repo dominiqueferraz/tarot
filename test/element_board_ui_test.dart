@@ -35,6 +35,73 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
+  for (final reduced in [false, true]) {
+    testWidgets('Salt ripples around bends only while held, reduced=$reduced', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: reduced);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.engraved,
+          unlockedPuzzle: '019',
+        ),
+      );
+      await openPhase(tester, '019');
+      final board = tester.getRect(find.byKey(const Key('element-board')));
+      final pitch = board.width / 7;
+      final start = board.topLeft + const Offset(1.5, 2.5) * pitch;
+      final end = start + Offset(0, pitch);
+      Finder ripple(String cell) => find.byKey(ValueKey('salt-ripple-$cell'));
+      double diameter(String cell) => tester
+          .widget<FractionallySizedBox>(
+            find.descendant(
+              of: ripple(cell),
+              matching: find.byType(FractionallySizedBox),
+            ),
+          )
+          .widthFactor!;
+      final drag = await tester.startGesture(start);
+      await tester.pump();
+      expect(ripple('B3'), findsNothing);
+      await drag.moveTo(end);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      for (final cell in ['B3', 'B4', 'C4']) {
+        expect(ripple(cell), findsOneWidget);
+      }
+      expect(ripple('C2'), findsNothing);
+      expect(
+        diameter('B3'),
+        reduced ? equals(diameter('C4')) : greaterThan(diameter('C4')),
+      );
+      await tester.pumpAndSettle();
+      expect(diameter('B3'), diameter('C4'));
+      await drag.moveTo(start);
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      await drag.moveTo(end);
+      await tester.pump();
+      expect(ripple('C4'), findsOneWidget);
+      await drag.cancel();
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      final retry = await tester.startGesture(start);
+      await retry.moveTo(end);
+      await tester.pump();
+      expect(ripple('C4'), findsOneWidget);
+      await retry.up();
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      await tester.pumpAndSettle();
+    });
+  }
   for (final cardFirst in [true, false]) {
     testWidgets(
       'Attraction can be cancelled or aimed again with cardFirst=$cardFirst',

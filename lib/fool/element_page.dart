@@ -2126,6 +2126,22 @@ class _ElementPageState extends State<ElementPage>
                       deal.followsLesson(guided)
                   ? guided.firstImpact
                   : const <int>{});
+    final saltSteps = <int, int>{};
+    if (!resolving &&
+        held?.kind == ElementMove.trace &&
+        tiles[path.first].grain) {
+      final queue = [path.first];
+      saltSteps[path.first] = 0;
+      for (var j = 0; j < queue.length; j++) {
+        final cell = queue[j];
+        for (final next in size.neighbours(cell)) {
+          if (areaPreview.contains(next) && !saltSteps.containsKey(next)) {
+            saltSteps[next] = saltSteps[cell]! + 1;
+            queue.add(next);
+          }
+        }
+      }
+    }
     final orderedCards = displayed?.kind == ElementMove.order
         ? [
             for (final (i, tile) in tiles.indexed)
@@ -2574,6 +2590,16 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
+              for (final MapEntry(key: i, value: step) in saltSteps.entries)
+                if (tiles[i].grain)
+                  Positioned(
+                    key: ValueKey('salt-ripple-${size.cellLabel(i)}'),
+                    left: pitch * size.columnOf(i),
+                    top: pitch * size.rowOf(i),
+                    width: pitch,
+                    height: pitch,
+                    child: IgnorePointer(child: _SaltRipple(step)),
+                  ),
               if (_running == null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -3267,6 +3293,48 @@ class _CardBurst extends CustomPainter {
       old.pitch != pitch ||
       old.columns != columns ||
       old.progress != progress;
+}
+
+class _SaltRipple extends StatelessWidget {
+  const _SaltRipple(this.step);
+  final int step;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final delay = step * 140;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduced ? 1.0 : -delay / 600, end: 1),
+      duration: reduced
+          ? Duration.zero
+          : GameMotion.durationOf(context, Duration(milliseconds: delay + 600)),
+      builder: (_, progress, _) {
+        final t = progress.clamp(0.0, 1.0);
+        final pulse = math.sin(t * math.pi);
+        final diameter = .84 + .14 * pulse;
+        return FractionallySizedBox(
+          widthFactor: diameter,
+          heightFactor: diameter,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: gold.withValues(alpha: .55 + .45 * t),
+                width: 1.6 + pulse * 1.8,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: paleGold.withValues(alpha: .55 + .4 * pulse),
+                  blurRadius: 4 + 5 * pulse,
+                  blurStyle: BlurStyle.outer,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
 }
 
 class _SaltVapour extends CustomPainter {
