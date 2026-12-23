@@ -609,12 +609,18 @@ class PuzzleCatalog {
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
+          final previousCompanion = settings['beforeEscapes'];
+          final beforeEscapes = {
+            ...definition,
+            if (previousCompanion != null)
+              'companion': _object(previousCompanion, 'previous companion'),
+          };
           final previousFire = _object(
             savedDealOverrides['20'] ?? const <String, dynamic>{},
             'previous fire boards',
           )[puzzle.id];
           final beforeFire = {
-            ...definition,
+            ...beforeEscapes,
             if (previousFire != null)
               ..._object(previousFire, 'previous fire board'),
           };
@@ -660,10 +666,15 @@ class PuzzleCatalog {
           }
 
           puzzles.add(withCompanion(definition));
-          if (previousFire != null) {
+          if (previousCompanion != null) {
+            savedDeals[(23, puzzle.id)] = withCompanion(beforeEscapes);
+          }
+          if (previousFire != null || previousCompanion != null) {
             savedDeals[(21, puzzle.id)] = withCompanion(beforeFire);
           }
-          if (prior != null || previousFire != null) {
+          if (prior != null ||
+              previousFire != null ||
+              previousCompanion != null) {
             final old = withCompanion(past);
             savedDeals[(18, puzzle.id)] ??= old;
             savedDeals[(19, puzzle.id)] = old;

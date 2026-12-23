@@ -249,14 +249,16 @@ final class BlindPlayer {
     int home,
     bool flight,
     bool elements,
-    bool pair,
-  ) {
+    bool pair, {
+    bool onlyMove = false,
+  }) {
     final grid = view.size;
     final board = view.board;
     int distance(int a, int b) =>
         (grid.columnOf(a) - grid.columnOf(b)).abs() +
         (grid.rowOf(a) - grid.rowOf(b)).abs();
-    final urgent = view.goals.isEmpty || view.moves <= distance(start, home);
+    final urgent =
+        onlyMove || view.goals.isEmpty || view.moves <= distance(start, home);
     if (!urgent && _random.nextDouble() > _skill.attention) return null;
     List<int>? best;
     var score = urgent ? double.negativeInfinity : 0.0;
@@ -657,6 +659,19 @@ final class BlindPlayer {
         best = sample.score;
         choice = sample.path;
       }
+    }
+    if (choice == null && escort != null && rejected.isEmpty) {
+      final fallback = _escort(
+        view,
+        escort.start,
+        escort.home,
+        escort.flight,
+        escort.elements,
+        escort.pair,
+        onlyMove: true,
+      );
+      if (fallback != null) considered?.add(fallback);
+      return fallback;
     }
     return choice;
   }

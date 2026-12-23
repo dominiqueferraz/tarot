@@ -8,7 +8,7 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
-**Eaglet · [winning routes](README.md#companion-playtests).** 077 (12 / 14 / 14 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 084 (16 / 16 / 26 moves) — Follow the lower edge toward the nest before working on Fives. 089 (12 / 18 / 23 moves) — Link the Salt and Sulfur from C5 before approaching H7. 100 (14 / 17 / 35 moves) — Turn through the left side or gather elements on the way to the nest.
+**Eaglet · [winning routes](README.md#companion-playtests).** 077 (11 / 15 / 11 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 084 (17 / 14 / 26 moves) — Follow the lower edge toward the nest before working on Fives. 089 (12 / 16 / 14 moves) — Link Salt and Sulfur from C5 and approach the nest at H6 along row 6. 100 (14 / 15 / 18 moves) — Turn through the left side or gather elements on the way to the nest.
 
 ## Authored playtest deals
 

@@ -4,53 +4,53 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the update keep their original objectives until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017, 070, 089, 103, 118, 139, 155 and 158 to verify a winning alternative on every free turn. They count the puppy’s final return when comparing goal order. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017 and 155 to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
 On the added companion deals with opening trumps, the first two routes take different approaches. The move counts below are observed clears.
 
 | Deal | Opening trump | Used | Saved | Choice |
 |---|---|---:|---:|---|
-| 084 | Popess | 16 | 16 | Sweep the row or follow the lower edge to the nest. |
-| 100 | Empress | 17 | 14 | Grow the middle immediately or move the eaglet first. |
+| 084 | Popess | 17 | 14 | Sweep the row or follow the lower edge to the nest. |
+| 100 | Empress | 15 | 14 | Grow the middle immediately or move the eaglet first. |
 | 108 | Popess | 18 | 24 | Sweep the row or lead the ram toward the Iron. |
-| 118 | Emperor | 20 | 15 | Fire the numbered cards together or spend them individually. |
-| 128 | Empress | 22 | 17 | Grow cards near the route or rely on the elephant’s landings. |
-| 139 | Pope | 17 | 28 | Trigger an echo or keep the blasts away from the Pope. |
-| 158 | Lovers | 15 | 20 | Swap with the Six at A4 or open with Grow. |
-| 158 | Empress | 20 | 15 | Grow before moving either serpent or open with the Lovers. |
+| 118 | Emperor | 14 | 14 | Fire the numbered cards together or spend them individually. |
+| 128 | Empress | 15 | 13 | Grow cards near the route or rely on the elephant’s landings. |
+| 139 | Pope | 19 | 32 | Trigger an echo or keep the blasts away from the Pope. |
+| 158 | Lovers | 11 | 10 | Swap with the Six at A4 or open with Grow. |
+| 158 | Empress | 10 | 11 | Grow before moving either serpent or open with the Lovers. |
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. All 160 levels met their bands with [escapes](../mechanics.md#companion-goals), with 64,560 clears in 81,920 attempts. These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
 | 009 | 256 | 253 | 99.41% |
-| 017 | 210 | 210 | 82.03% |
-| 022 | 198 | 209 | 79.49% |
-| 026 | 207 | 210 | 81.45% |
-| 033 | 218 | 211 | 83.79% |
-| 040 | 200 | 212 | 80.47% |
-| 047 | 217 | 218 | 84.96% |
-| 052 | 221 | 211 | 84.38% |
-| 058 | 205 | 215 | 82.03% |
-| 064 | 215 | 219 | 84.77% |
-| 070 | 212 | 211 | 82.62% |
-| 077 | 210 | 223 | 84.57% |
-| 084 | 213 | 221 | 84.77% |
-| 089 | 222 | 208 | 83.98% |
-| 100 | 219 | 215 | 84.77% |
-| 103 | 221 | 207 | 83.59% |
-| 108 | 209 | 217 | 83.20% |
-| 113 | 214 | 218 | 84.38% |
-| 118 | 216 | 214 | 83.98% |
-| 122 | 216 | 210 | 83.20% |
-| 128 | 213 | 219 | 84.38% |
-| 134 | 206 | 215 | 82.23% |
-| 139 | 212 | 215 | 83.40% |
-| 142 | 216 | 209 | 83.01% |
-| 148 | 212 | 205 | 81.45% |
-| 155 | 201 | 223 | 82.81% |
-| 158 | 209 | 214 | 82.62% |
+| 017 | 210 | 213 | 82.62% |
+| 022 | 204 | 207 | 80.27% |
+| 026 | 207 | 211 | 81.64% |
+| 033 | 200 | 213 | 80.66% |
+| 040 | 204 | 210 | 80.86% |
+| 047 | 203 | 207 | 80.08% |
+| 052 | 211 | 215 | 83.20% |
+| 058 | 213 | 202 | 81.05% |
+| 064 | 205 | 203 | 79.69% |
+| 070 | 209 | 211 | 82.03% |
+| 077 | 208 | 212 | 82.03% |
+| 084 | 211 | 218 | 83.79% |
+| 089 | 205 | 213 | 81.64% |
+| 100 | 214 | 210 | 82.81% |
+| 103 | 196 | 204 | 78.13% |
+| 108 | 208 | 220 | 83.59% |
+| 113 | 211 | 212 | 82.62% |
+| 118 | 199 | 195 | 76.95% |
+| 122 | 213 | 221 | 84.77% |
+| 128 | 196 | 203 | 77.93% |
+| 134 | 207 | 214 | 82.23% |
+| 139 | 211 | 212 | 82.62% |
+| 142 | 220 | 215 | 84.96% |
+| 148 | 205 | 211 | 81.25% |
+| 155 | 200 | 216 | 81.25% |
+| 158 | 200 | 216 | 81.25% |
 
 ## Where things live
 

@@ -6,7 +6,7 @@ The traveller follows the light at the City Archive into the care of a non-binar
 
 The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
-**Owlet · [winning routes](README.md#companion-playtests).** 052 (17 / 20 / 19 moves) — Fly from F6 over E6 and collect D6 and C6. 058 (16 / 18 / 17 moves) — Open with the Three or take the owlet down the right edge. 064 (19 / 23 / 19 moves) — Fly from A8 across the gap at D8 and turn toward F4. 070 (22 / 19 / 23 moves) — Choose when to clear the path up column F to the perch.
+**Owlet · [winning routes](README.md#companion-playtests).** 052 (15 / 17 / 18 moves) — Fly from F6 over E6 and collect D6 and C6. 058 (19 / 21 / 18 moves) — Open with the Three or take the owlet down the right edge. 064 (16 / 19 / 17 moves) — Fly from A8 across the gap at D8 and turn toward F4. 070 (24 / 24 / 16 moves) — Choose when to clear the path up column F to the perch.
 
 ## Authored deals
 

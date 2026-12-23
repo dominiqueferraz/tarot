@@ -760,10 +760,10 @@ class _ElementPageState extends State<ElementPage>
   List<int>? _running;
   bool _wanderPending = false;
   bool get _escaping =>
-      deal.animal == Companion.puppy &&
       _running != null &&
-      _running!.first == deal.homeCell;
-  bool get _leavingHome => _wanderPending && deal.animal == Companion.puppy;
+      identical(_running, deal.wander) &&
+      deal.escapeTile != null;
+  bool get _leavingHome => _wanderPending && deal.escapeTile != null;
   List<int>? _arrived;
   bool get resolving =>
       _wanderPending ||
@@ -874,7 +874,12 @@ class _ElementPageState extends State<ElementPage>
     final steps = _running!.length - 1;
     final animal = deal.animal!;
     final escaping = _escaping;
-    final duration = _CompanionTrail.duration(steps, arriving, animal);
+    final duration = _CompanionTrail.duration(
+      steps,
+      arriving,
+      animal,
+      leaving: escaping,
+    );
     final cues = CompanionSounds(animal, steps);
     evaporation.duration = GameMotion.durationOf(
       context,
@@ -2111,7 +2116,7 @@ class _ElementPageState extends State<ElementPage>
         ? preview
         : null;
     final start = (_running ?? _arrived ?? path).firstOrNull;
-    final home = deal.destination(start);
+    final home = _escaping ? deal.homeCell : deal.destination(start);
     final traceOpacity = <int, Animation<double>>{};
     if (_running case final route? when deal.leadsCompanion(held)) {
       for (final (step, cell) in route.indexed.skip(1)) {

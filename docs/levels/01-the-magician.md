@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (15 / 15 / 27 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (19 / 18 / 35 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (13 / 13 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
+**Kitten · [winning routes](README.md#companion-playtests).** 026 (16 / 20 / 21 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (17 / 18 / 19 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (15 / 19 / 21 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (16 / 19 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
 
 ## Element campaign
 

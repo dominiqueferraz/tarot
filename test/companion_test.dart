@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -100,7 +101,9 @@ void main() {
           expect(lose.play(step.path), isTrue);
         }
         expect(lose.won, isFalse);
+        var sawEscape = false;
         for (final (i, route) in entry.value.indexed) {
+          var escaped = false;
           String? save;
           final active = ActiveDeal(puzzle, (s) async {
             save = s;
@@ -108,7 +111,29 @@ void main() {
           final d = active.elements;
           for (final step in route.split(';')) {
             final cells = path(d, step);
+            final eligible = d.companionHome && d.beforeEscapeThreshold;
+            final home = d.homeCell;
             expect(d.play(cells), isTrue, reason: step);
+            if (d.escapeTile != null) {
+              expect(eligible, isTrue);
+              expect(escaped, isFalse);
+              escaped = sawEscape = true;
+              expect(d.beforeEscapeThreshold, isFalse);
+              expect(d.remaining, greaterThanOrEqualTo(6));
+              expect(d.homeCell, home);
+              expect(d.wander!.first, home);
+              expect(d.wander!.last, d.animalCell);
+              expect(d.wander!.length - 1, inInclusiveRange(4, 6));
+              expect(d.companionHome, isFalse);
+              expect(d.won, isFalse);
+              final escorts = d
+                  .options(traceDepth: 8, includeShapes: false)
+                  .where(d.leadsCompanion);
+              expect(
+                escorts.any((m) => m.path.last == d.destination(m.path.first)),
+                isFalse,
+              );
+            }
             expect(d.board[d.homeCell!], ElementTile.water);
             expect(d.fallRows.containsKey(d.homeCell), isFalse);
             if (d.animalCell case final cell?) {
@@ -133,9 +158,66 @@ void main() {
           expect(d.won, isTrue);
           if (i == 0) expect(d.stars, 3);
         }
+        expect(sawEscape, isTrue);
       },
     );
   }
+  test('a saved reunion stays intact until the next deal', () async {
+    String? save;
+    final puzzle = catalog.puzzles[141];
+    final active = ActiveDeal(puzzle, (s) async => save = s);
+    final steps = companionReplays['142']!.first.split(';').take(7);
+    for (final step in steps) {
+      final cells = path(active.elements, step);
+      expect(active.elements.play(cells), isTrue);
+      active.move(cells);
+    }
+    await active.pending;
+    final current = ActiveDeal.restore(save!, catalog, 141, null)!;
+    expect(current.elements.companionHome, isFalse);
+    final actions = [
+      for (final step
+          in 'A1 A2;C5 B5 B6 C6 D6 E6 E7;A1 B1 B2 A2 A1;A4 B4 B3 C3;C3;B2 B1 C1 D1'
+              .split(';'))
+        [path(active.elements, step), false, false],
+    ];
+    final old = [11, '142', actions, null, 21, 0, 0, 0, 0, 0, 'standard', 0];
+    final restored = ActiveDeal.restore(jsonEncode(old), catalog, 141, null)!;
+    expect(restored.elements.companionHome, isTrue);
+    expect(restored.elements.beforeEscapeThreshold, isFalse);
+    restored.restart();
+    for (final step in steps) {
+      expect(restored.elements.play(path(restored.elements, step)), isTrue);
+    }
+    final d = restored.elements;
+    expect(d.animalCell, active.elements.animalCell);
+    expect(d.homeCell, active.elements.homeCell);
+    expect(d.isAnimal(d.homeCell!), isTrue);
+    expect(d.isAnimal(d.animalCell!), isTrue);
+    expect(d.destination(d.homeCell), d.animalCell);
+    expect(d.destination(d.animalCell), d.homeCell);
+    expect(d.play(path(d, 'G4 G5 F5 F6')), isTrue);
+    expect(d.play(path(d, 'E7 E6 F6')), isTrue);
+    expect(d.companionHome, isTrue);
+    expect(d.homeCell, d.size.parseCell('F6'));
+  });
+  test('an older eaglet deal keeps the old nest, allowance and Fours', () {
+    final active = ActiveDeal.restore(
+      '[9,"089",[],null,19,0,0,0,0,0]',
+      catalog,
+      88,
+      null,
+    )!;
+    final original = active.elements;
+    expect(original.homeCell, original.size.parseCell('H7'));
+    expect(original.remaining, 36);
+    expect(original.level.goals[ElementTile.four], 5);
+    active.restart();
+    final current = active.elements;
+    expect(current.homeCell, current.size.parseCell('H6'));
+    expect(current.remaining, 36);
+    expect(current.level.goals[ElementTile.four], 3);
+  });
   test('earlier campaigns keep their board and budget until restart', () {
     for (final id in ['089', '103', '122']) {
       final index = int.parse(id) - 1;
@@ -163,8 +245,8 @@ void main() {
     expect(active.elements.remaining, 25);
     expect(active.elements.level.goals[ElementTile.copperOre], 4);
     active.restart();
-    expect(active.elements.remaining, 24);
-    expect(active.elements.level.goals[ElementTile.copperOre], 2);
+    expect(active.elements.remaining, 28);
+    expect(active.elements.level.goals[ElementTile.copperOre], 3);
   });
   test('release saves keep the original deal until restart', () {
     final original = PuzzleCatalog.parse(source, companions: false);
@@ -179,10 +261,7 @@ void main() {
       expect(ordinary.elements.level.hasCompanion, isFalse);
       final prior = original.savedDealPuzzle(original.puzzles[index], 15);
       expect(ordinary.elements.remaining, prior.limit);
-      expect(
-        ordinary.elements.level.goals,
-        prior.elements.goals,
-      );
+      expect(ordinary.elements.level.goals, prior.elements.goals);
       ordinary.restart();
       expect(ordinary.elements.puzzle, catalog.puzzles[index]);
       expect(ordinary.elements.level.hasCompanion, isTrue);

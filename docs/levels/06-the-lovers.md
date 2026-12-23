@@ -2,7 +2,7 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [winning routes](README.md#companion-playtests).** 142 (16 / 21 / 20 moves) — Choose a serpent and meet across the row of Swords. 148 (14 / 18 / 12 moves) — Use the lower serpent to approach the upper one through the middle. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (15 / 20 / 34 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
+**Serpents · [winning routes](README.md#companion-playtests).** 142 (14 / 18 / 19 moves) — Meet across the row of Swords. If the heart splits, trace from either serpent to reunite them. 148 (15 / 17 / 23 moves) — Use the lower serpent to approach the upper one through the middle. 155 (15 / 14 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (11 / 10 / 20 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
 
 ## Authored deals
 

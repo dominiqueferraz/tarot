@@ -149,6 +149,7 @@ class ElementDeal {
     this.legacyRefills = false,
     this._legacyKennel = false,
     this.persistentHome = true,
+    this.puppyOnlyEscape = false,
     this.legacyPowerMoves = 0,
     this.legacyShapeMoves = 0,
     this.legacySaltMoves = 0,
@@ -282,6 +283,7 @@ class ElementDeal {
   bool get companionHome => level.hasCompanion && animalCell == null;
   bool _legacyKennel;
   final bool persistentHome;
+  final bool puppyOnlyEscape;
   ElementTile? escapeTile;
   int? get homeCell =>
       persistentHome || _legacyKennel || animalCell != null ? _home : null;
@@ -289,26 +291,49 @@ class ElementDeal {
   bool get beforeEscapeThreshold =>
       _remainingGoals > level.goals.values.reduce((a, b) => a + b) ~/ 2;
 
-  bool _directReturn(int landing) {
-    for (final first in size.neighbours(landing)) {
-      final suit = board[first];
-      if (!suit.pip) continue;
-      final visited = {landing, first};
-      final queue = [first];
+  bool _canReturnFrom(int landing) {
+    final home = homeCell!;
+
+    bool reaches(int start, int end) {
+      final queue = <List<int>>[
+        [start],
+      ];
+      final visited =
+          <
+            ({int cell, ElementTile? first, bool flew, bool wild, bool metal})
+          >{};
       for (var i = 0; i < queue.length; i++) {
-        for (final next in size.neighbours(queue[i])) {
-          if (next == homeCell && i > 0) return true;
-          if ((board[next] == suit || board[next] == ElementTile.wild) &&
-              visited.add(next)) {
+        final path = queue[i];
+        for (final cell in size.neighbours(path.last)) {
+          if (cell == end) {
+            if (path.skip(1).any((c) => !isFlight(c))) return true;
+            continue;
+          }
+          final next = [...path, cell];
+          if (!canExtendEscort(next)) continue;
+          final cards = next
+              .skip(1)
+              .where((c) => !isFlight(c))
+              .map((c) => board[c]);
+          if (visited.add((
+            cell: cell,
+            first: cards.firstOrNull?.base,
+            flew: next.skip(1).any(isFlight),
+            wild: cards.contains(ElementTile.wild),
+            metal: cards.any((t) => t.isCopper || t == ElementTile.mercury),
+          ))) {
             queue.add(next);
           }
         }
       }
+      return false;
     }
-    return false;
+
+    return reaches(landing, home) ||
+        animal == Companion.serpents && reaches(home, landing);
   }
 
-  void _escapePuppy(int version) {
+  void _escapeCompanion(int version) {
     if (version < 17) {
       _replayEscape(version);
       return;
@@ -323,6 +348,9 @@ class ElementDeal {
       if (route.length > 6) continue;
       for (final cell in size.neighbours(queue[i])) {
         if (puzzle.masked.contains(cell) || routes.containsKey(cell)) continue;
+        if (board[cell].isIron || board[cell] == ElementTile.stone) {
+          continue;
+        }
         routes[cell] = [...route, cell];
         queue.add(cell);
       }
@@ -340,7 +368,8 @@ class ElementDeal {
             !board[cell].pip ||
             trace.path.contains(cell) ||
             distance(trace.path.last, home) >= steps ||
-            _directReturn(cell)) {
+            rooted.contains(cell) ||
+            _canReturnFrom(cell)) {
           continue;
         }
         final score = (board[cell] == ElementTile.cup ? 0 : 4) + steps;
@@ -2064,8 +2093,8 @@ class ElementDeal {
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
     final canEscape =
-        animal == Companion.puppy &&
         companionHome &&
+        (!puppyOnlyEscape || animal == Companion.puppy) &&
         persistentHome &&
         beforeEscapeThreshold;
     escapeTile = null;
@@ -2185,9 +2214,10 @@ class ElementDeal {
       _mixedWave = false;
     }
     if (canEscape && !finished && remaining >= 6 && !beforeEscapeThreshold) {
-      _escapePuppy(landingVersion);
+      _escapeCompanion(landingVersion);
     }
     if (animal == Companion.kitten &&
+        escapeTile == null &&
         animalCell != null &&
         !finished &&
         stroke.kind == ElementMove.make &&

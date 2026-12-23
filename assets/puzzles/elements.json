@@ -1358,7 +1358,7 @@
     },
     {
       "id": "026",
-      "companion": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 7, "u": 7}, "moves": 35},
+      "companion": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 6, "u": 6}, "moves": 36, "beforeEscapes": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 7, "u": 7}, "moves": 35}},
       "scene": "winter026",
       "textKey": "powderFold",
       "board": [
@@ -1607,7 +1607,7 @@
     },
     {
       "id": "033",
-      "companion": {"animal": "kitten", "start": "E6", "home": "B2", "moves": 27, "goals": {"a": 9}},
+      "companion": {"animal": "kitten", "start": "E6", "home": "B2", "moves": 30, "goals": {"a": 9}, "beforeEscapes": {"animal": "kitten", "start": "E6", "home": "B2", "moves": 27, "goals": {"a": 9}}},
       "scene": "winter033",
       "textKey": "pigmentPress",
       "board": [
@@ -1865,7 +1865,7 @@
     },
     {
       "id": "040",
-      "companion": {"animal": "kitten", "start": "A1", "home": "F6", "moves": 36, "goals": {"4": 3, "a": 6, "u": 6}},
+      "companion": {"animal": "kitten", "start": "A1", "home": "F6", "moves": 36, "goals": {"4": 3, "a": 5, "u": 6}, "beforeEscapes": {"animal": "kitten", "start": "A1", "home": "F6", "moves": 36, "goals": {"4": 3, "a": 6, "u": 6}}},
       "scene": "winter040",
       "textKey": "crossGrain",
       "board": [
@@ -2118,7 +2118,7 @@
     },
     {
       "id": "047",
-      "companion": {"animal": "kitten", "start": "E1", "home": "A3", "moves": 32},
+      "companion": {"animal": "kitten", "start": "E1", "home": "A3", "moves": 34, "beforeEscapes": {"animal": "kitten", "start": "E1", "home": "A3", "moves": 32}},
       "scene": "winter047",
       "textKey": "oneWayIn",
       "board": [
@@ -2310,7 +2310,7 @@
     },
     {
       "id": "052",
-      "companion": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 30},
+      "companion": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 31, "beforeEscapes": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 30}},
       "scene": "archive052",
       "textKey": "archive052",
       "board": [
@@ -2531,7 +2531,7 @@
     },
     {
       "id": "058",
-      "companion": {"animal": "owlet", "start": "E1", "home": "G5", "moves": 31},
+      "companion": {"animal": "owlet", "start": "E1", "home": "G5", "moves": 35, "beforeEscapes": {"animal": "owlet", "start": "E1", "home": "G5", "moves": 31}},
       "scene": "archive058",
       "textKey": "archive058",
       "board": [
@@ -2755,7 +2755,7 @@
     },
     {
       "id": "064",
-      "companion": {"animal": "owlet", "start": "A8", "home": "F4", "moves": 36},
+      "companion": {"animal": "owlet", "start": "A8", "home": "F4", "moves": 35, "goals": {"a": 10}, "beforeEscapes": {"animal": "owlet", "start": "A8", "home": "F4", "moves": 36}},
       "scene": "archive064",
       "textKey": "archive064",
       "board": [
@@ -2977,7 +2977,7 @@
     },
     {
       "id": "070",
-      "companion": {"animal": "owlet", "start": "G6", "home": "F1", "moves": 35, "goals": {"a": 12}},
+      "companion": {"animal": "owlet", "start": "G6", "home": "F1", "moves": 36, "goals": {"a": 11}, "beforeEscapes": {"animal": "owlet", "start": "G6", "home": "F1", "moves": 35, "goals": {"a": 12}}},
       "scene": "archive070",
       "textKey": "archive070",
       "board": [
@@ -3227,7 +3227,7 @@
     },
     {
       "id": "077",
-      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 24, "goals": {"r": 2, "a": 11}, "previousMoves": 25},
+      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 28, "goals": {"r": 3, "a": 10}, "previousMoves": 25, "beforeEscapes": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 24, "goals": {"r": 2, "a": 11}, "previousMoves": 25}},
       "scene": "orchard077",
       "textKey": "orchard077",
       "board": [
@@ -3476,7 +3476,7 @@
     },
     {
       "id": "084",
-      "companion": {"animal": "eaglet", "start": "B8", "home": "F6", "moves": 36},
+      "companion": {"animal": "eaglet", "start": "B8", "home": "F6", "moves": 36, "goals": {"a": 8, "u": 8}, "beforeEscapes": {"animal": "eaglet", "start": "B8", "home": "F6", "moves": 36}},
       "scene": "orchard084",
       "textKey": "orchard084",
       "board": [
@@ -3661,7 +3661,7 @@
     },
     {
       "id": "089",
-      "companion": {"animal": "eaglet", "start": "C5", "home": "H7", "moves": 34, "goals": {"4": 5}},
+      "companion": {"animal": "eaglet", "start": "C5", "home": "H6", "moves": 36, "goals": {"4": 3}, "beforeEscapes": {"animal": "eaglet", "start": "C5", "home": "H7", "moves": 34, "goals": {"4": 5}}},
       "scene": "orchard089",
       "textKey": "orchard089",
       "board": [
@@ -4070,7 +4070,7 @@
     },
     {
       "id": "100",
-      "companion": {"animal": "eaglet", "start": "A3", "home": "D6", "moves": 35, "goals": {"4": 4}},
+      "companion": {"animal": "eaglet", "start": "A3", "home": "D6", "moves": 35, "goals": {"4": 4, "a": 9}, "beforeEscapes": {"animal": "eaglet", "start": "A3", "home": "D6", "moves": 35, "goals": {"4": 4}}},
       "scene": "orchard100",
       "textKey": "orchard100",
       "board": [
@@ -4189,7 +4189,7 @@
     },
     {
       "id": "103",
-      "companion": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 33},
+      "companion": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 36, "goals": {"a": 6, "u": 4}, "beforeEscapes": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 33}},
       "scene": "bridge103",
       "textKey": "bridge103",
       "board": [
@@ -4758,7 +4758,7 @@
     },
     {
       "id": "118",
-      "companion": {"animal": "ram", "start": "B1", "home": "A6", "moves": 33, "goals": {"4": 5}},
+      "companion": {"animal": "ram", "start": "B1", "home": "A6", "moves": 36, "goals": {"4": 3, "a": 7}, "beforeEscapes": {"animal": "ram", "start": "B1", "home": "A6", "moves": 33, "goals": {"4": 5}}},
       "scene": "bridge118",
       "textKey": "bridge118",
       "board": [
@@ -4916,7 +4916,7 @@
     },
     {
       "id": "122",
-      "companion": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"]},
+      "companion": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"], "moves": 32, "beforeEscapes": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"]}},
       "scene": "foundry122",
       "textKey": "foundry122",
       "board": [
@@ -5154,7 +5154,7 @@
     },
     {
       "id": "128",
-      "companion": {"animal": "elephant", "start": "D5", "home": "H3", "moves": 35, "goals": {"a": 4}},
+      "companion": {"animal": "elephant", "start": "D5", "home": "H3", "moves": 32, "goals": {"a": 4, "3": 4}, "beforeEscapes": {"animal": "elephant", "start": "D5", "home": "H3", "moves": 35, "goals": {"a": 4}}},
       "scene": "foundry128",
       "textKey": "foundry128",
       "board": [
@@ -5604,7 +5604,7 @@
     },
     {
       "id": "139",
-      "companion": {"animal": "elephant", "start": "D3", "home": "C8", "moves": 32, "goals": {"a": 3, "3": 4}},
+      "companion": {"animal": "elephant", "start": "D3", "home": "C8", "moves": 33, "goals": {"a": 3, "3": 4}, "beforeEscapes": {"animal": "elephant", "start": "D3", "home": "C8", "moves": 32, "goals": {"a": 3, "3": 4}}},
       "scene": "foundry139",
       "textKey": "foundry139",
       "board": [
@@ -5734,7 +5734,7 @@
     },
     {
       "id": "142",
-      "companion": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"a": 6}},
+      "companion": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"a": 4, "z": 7}, "moves": 36, "beforeEscapes": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"a": 6}}},
       "scene": "lovers142",
       "textKey": "lovers142",
       "board": [
@@ -5991,7 +5991,7 @@
     },
     {
       "id": "148",
-      "companion": {"animal": "serpents", "start": "A5", "home": "C1", "moves": 31, "goals": {"a": 4, "4": 3}},
+      "companion": {"animal": "serpents", "start": "A5", "home": "C1", "moves": 33, "goals": {"a": 4, "4": 3}, "beforeEscapes": {"animal": "serpents", "start": "A5", "home": "C1", "moves": 31, "goals": {"a": 4, "4": 3}}},
       "scene": "lovers148",
       "textKey": "lovers148",
       "board": [
@@ -6405,7 +6405,7 @@
     },
     {
       "id": "158",
-      "companion": {"animal": "serpents", "start": "B6", "home": "E4", "moves": 36, "goals": {"a": 3, "6": 3}},
+      "companion": {"animal": "serpents", "start": "B6", "home": "E4", "moves": 36, "goals": {"a": 3, "6": 3, "u": 7}, "beforeEscapes": {"animal": "serpents", "start": "B6", "home": "E4", "moves": 36, "goals": {"a": 3, "6": 3}}},
       "scene": "lovers158",
       "textKey": "lovers158",
       "board": [

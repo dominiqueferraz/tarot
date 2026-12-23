@@ -87,6 +87,27 @@ void main() {
     }
   });
 
+  test('a lone escort remains visible with unfinished quotas', () {
+    final View view = (
+      size: const VisibleSize(4, 1),
+      board: const [Tile.cup, Tile.water, Tile.salt, Tile.water],
+      goals: const {Tile.salt: 1},
+      moves: 8,
+      hint: null,
+      optional: false,
+      rank: 2,
+      diamonds: false,
+      sparks: false,
+      anchored: const <int>{},
+    );
+    final player = BlindPlayer(Persona.average, 7);
+    final gesture = player.choose(
+      view,
+      escort: (start: 1, home: 3, flight: false, elements: false, pair: true),
+    );
+    expect(gesture, [1, 0]);
+  });
+
   test('learners share decisions through 015 before average play diverges', () {
     for (final seed in [0, 7, 10000]) {
       final players = [

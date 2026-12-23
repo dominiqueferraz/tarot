@@ -29,19 +29,21 @@ void main() {
     art = await Artwork.load();
   });
 
-  test('pre-fire checkpoints keep ordinary and companion budgets', () {
-    for (final version in [20, 21]) {
+  test('pre-escape checkpoints keep ordinary and companion budgets', () {
+    for (final version in [20, 21, 23]) {
       final active = ActiveDeal.restore(
-        '[11,"033",[],null,$version,0,0,0,0,0,"standard",0]',
+        version == 23
+            ? '[12,"033",[],null,23,0,0,0,0,0,"standard",0,0]'
+            : '[11,"033",[],null,$version,0,0,0,0,0,"standard",0]',
         catalog,
         32,
         null,
       )!;
-      expect(active.elements.level.hasCompanion, version == 21);
-      expect(active.elements.remaining, version == 21 ? 31 : 29);
+      expect(active.elements.level.hasCompanion, version != 20);
+      expect(active.elements.remaining, {20: 29, 21: 31, 23: 27}[version]);
       active.restart();
       expect(active.elements.level.hasCompanion, isTrue);
-      expect(active.elements.remaining, 27);
+      expect(active.elements.remaining, catalog.puzzles[32].limit);
     }
   });
 

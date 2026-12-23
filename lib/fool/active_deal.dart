@@ -14,7 +14,7 @@ import 'puzzle_definition.dart';
 
 class ActiveDeal {
   static const _currentBoardVersion = 22;
-  static const _companionBoardVersion = 23;
+  static const _companionBoardVersion = 24;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -45,6 +45,7 @@ class ActiveDeal {
          pace: pace,
          legacyRefills: _boardVersion == 1,
          persistentHome: _boardVersion >= 15,
+         puppyOnlyEscape: _boardVersion < 24,
          legacyKennel:
              board.elements.hasCompanion &&
              (_boardVersion == 11 || _boardVersion == 12),
