@@ -10,16 +10,16 @@ On the added companion deals with opening trumps, the first two routes take diff
 
 | Deal | Opening trump | Used | Saved | Choice |
 |---|---|---:|---:|---|
-| 084 | Popess | 16 | 20 | Sweep the row or follow the lower edge to the nest. |
+| 084 | Popess | 16 | 16 | Sweep the row or follow the lower edge to the nest. |
 | 100 | Empress | 17 | 14 | Grow the middle immediately or move the eaglet first. |
 | 108 | Popess | 18 | 24 | Sweep the row or lead the ram toward the Iron. |
 | 118 | Emperor | 20 | 15 | Fire the numbered cards together or spend them individually. |
 | 128 | Empress | 22 | 17 | Grow cards near the route or rely on the elephant’s landings. |
-| 139 | Pope | 17 | 32 | Trigger an echo or keep the blasts away from the Pope. |
+| 139 | Pope | 17 | 28 | Trigger an echo or keep the blasts away from the Pope. |
 | 158 | Lovers | 15 | 20 | Swap with the Six at A4 or open with Grow. |
 | 158 | Empress | 20 | 15 | Grow before moving either serpent or open with the Lovers. |
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. With four Copper in 25 moves on 077, the simulated players cleared 088 on 154 of 512 attempts (30.08%, upper bound 30%). With two Copper in 24 moves on 077, they cleared 077 on 431 attempts and 088 on 152 (29.69%). The board at 088 stayed the same. These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
@@ -27,30 +27,30 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 009 | 256 | 253 | 99.41% |
 | 017 | 210 | 210 | 82.03% |
 | 022 | 198 | 209 | 79.49% |
-| 026 | 200 | 196 | 77.34% |
-| 033 | 209 | 216 | 83.01% |
-| 040 | 188 | 201 | 75.98% |
-| 047 | 201 | 196 | 77.54% |
-| 052 | 215 | 210 | 83.01% |
-| 058 | 208 | 209 | 81.45% |
-| 064 | 201 | 197 | 77.73% |
-| 070 | 206 | 188 | 76.95% |
-| 077 | 215 | 216 | 84.18% |
-| 084 | 188 | 196 | 75.00% |
-| 089 | 216 | 213 | 83.79% |
-| 100 | 213 | 201 | 80.86% |
-| 103 | 209 | 215 | 82.81% |
-| 108 | 199 | 206 | 79.10% |
-| 113 | 203 | 209 | 80.47% |
-| 118 | 210 | 209 | 81.84% |
-| 122 | 202 | 204 | 79.30% |
-| 128 | 197 | 189 | 75.39% |
-| 134 | 196 | 209 | 79.10% |
-| 139 | 216 | 214 | 83.98% |
-| 142 | 201 | 189 | 76.17% |
-| 148 | 207 | 207 | 80.86% |
-| 155 | 203 | 216 | 81.84% |
-| 158 | 207 | 202 | 79.88% |
+| 026 | 207 | 210 | 81.45% |
+| 033 | 218 | 211 | 83.79% |
+| 040 | 200 | 212 | 80.47% |
+| 047 | 217 | 218 | 84.96% |
+| 052 | 221 | 211 | 84.38% |
+| 058 | 205 | 215 | 82.03% |
+| 064 | 215 | 219 | 84.77% |
+| 070 | 212 | 211 | 82.62% |
+| 077 | 210 | 223 | 84.57% |
+| 084 | 213 | 221 | 84.77% |
+| 089 | 222 | 208 | 83.98% |
+| 100 | 219 | 215 | 84.77% |
+| 103 | 221 | 207 | 83.59% |
+| 108 | 209 | 217 | 83.20% |
+| 113 | 214 | 218 | 84.38% |
+| 118 | 216 | 214 | 83.98% |
+| 122 | 216 | 210 | 83.20% |
+| 128 | 213 | 219 | 84.38% |
+| 134 | 206 | 215 | 82.23% |
+| 139 | 212 | 215 | 83.40% |
+| 142 | 216 | 209 | 83.01% |
+| 148 | 212 | 205 | 81.45% |
+| 155 | 201 | 223 | 82.81% |
+| 158 | 209 | 214 | 82.62% |
 
 ## Where things live
 
@@ -68,11 +68,15 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Mixed fire at every stage
+
+[Mixed fire](../mechanics.md#magician-chapter-elements) now clears hardened Salt in one move. We replayed levels 025–160 and adjusted move limits, quotas and refills where the faster clears changed the difficulty. On 040 the wall at C5 now has two studs and F4 has one. The campaign audit recorded 64,919 wins in 81,920 simulated attempts across 160 levels. Each level met its target band. The [companion results](#companion-playtests) include all 28 companion deals.
+
 ### One stud per wall hit
 
 The [wall tests](../../test/element_wall_test.dart) check the cracks, intact studs, last hit and refill at both speeds. The [saved routes](../../test/element_replays.dart) cover 202 regular attempts on 031–038, 040–042, 044–045, 047, 049–050, 053, 063, 071–075 and 096. Each reference clear earned three stars. The [kitten routes](../../test/companion_replays.dart) cover the companion versions of 033, 040 and 047 separately.
 
-The opening Four on 031 leaves C3 with two studs. More frequent Salt refills keep that lesson within its tutorial band. At 040 the wall at C5 starts with one stud and F4 still has two. The Salt goals on 049, 050 and 063 are four, seven and four. The other adjustments changed move limits, including one more move for 038 after 383 of 512 simulated players cleared at 32 moves. The [campaign audit](../../test/element_play_calibration_test.dart) recorded 404 clears at 33 moves. All 160 levels met their bands. English engraved touch replays at 390 × 844 in the Flutter widget harness reached the result and returned to the path on all 24 checked deals.
+Before the mixed fire revision, the opening Four on 031 left C3 with two studs. More frequent Salt refills kept that lesson within its tutorial band. At 040 the wall at C5 started with one stud and F4 had two. The Salt goals on 049, 050 and 063 were four, seven and four. The other adjustments changed move limits, including one more move for 038 after 383 of 512 simulated players cleared at 32 moves. The [campaign audit](../../test/element_play_calibration_test.dart) recorded 404 clears at 33 moves. All 160 levels met their bands. English engraved touch replays at 390 × 844 in the Flutter widget harness reached the result and returned to the path on all 24 checked deals.
 
 ### Triangular hatches after 055
 

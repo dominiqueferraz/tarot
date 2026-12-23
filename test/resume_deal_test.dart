@@ -29,6 +29,22 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('pre-fire checkpoints keep ordinary and companion budgets', () {
+    for (final version in [20, 21]) {
+      final active = ActiveDeal.restore(
+        '[11,"033",[],null,$version,0,0,0,0,0,"standard",0]',
+        catalog,
+        32,
+        null,
+      )!;
+      expect(active.elements.level.hasCompanion, version == 21);
+      expect(active.elements.remaining, version == 21 ? 31 : 29);
+      active.restart();
+      expect(active.elements.level.hasCompanion, isTrue);
+      expect(active.elements.remaining, 27);
+    }
+  });
+
   test('a saved Four keeps its old impact until retry', () async {
     final puzzle = catalog.puzzles[30];
     final wall = puzzle.size.parseCell('C3');
@@ -375,6 +391,38 @@ void main() {
     },
   );
 
+  test(
+    'a saved fire keeps its original Salt damage until the next move',
+    () async {
+      final puzzle = catalog.savedDealPuzzle(catalog.puzzles[28], 15);
+      final old = ElementDeal(puzzle, legacyFireMoves: 3);
+      final fresh = ElementDeal(puzzle);
+      final actions = <List<Object>>[];
+      for (final step in ['B4', 'D2 D1 C1 C2', 'C6 C5 D5 D4 E4']) {
+        final path = step.split(' ').map(puzzle.size.parseCell).toList();
+        expect(old.play(path), isTrue);
+        expect(fresh.play(path), isTrue);
+        actions.add([path, false, false]);
+      }
+      expect(old.board, isNot(fresh.board));
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([9, '029', actions, null, 15, 0, 0, 0, 0, 0]),
+        catalog,
+        28,
+        (value) async => saved = value,
+      )!;
+      expect(active.elements.board, old.board);
+      final next = old.options().first.path;
+      expect(active.elements.play(next), isTrue);
+      active.move(next);
+      await active.pending;
+      final resumed = ActiveDeal.restore(saved!, catalog, 28, null)!.elements;
+      expect(resumed.legacyFireMoves, 3);
+      expect(resumed.board, active.elements.board);
+    },
+  );
+
   test('old mixed hits replay only for the saved moves', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[24], 9);
     final old = ElementDeal(puzzle, legacySparkMoves: 2);
@@ -402,6 +450,7 @@ void main() {
     final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements;
     expect(restored.board, deal.board);
     expect(restored.legacySparkMoves, 2);
+    expect(restored.legacyFireMoves, 2);
   });
 
   test('square-hatch saves keep their original lanes until retry', () {

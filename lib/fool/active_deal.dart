@@ -13,8 +13,8 @@ import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 class ActiveDeal {
-  static const _currentBoardVersion = 20;
-  static const _companionBoardVersion = 21;
+  static const _currentBoardVersion = 22;
+  static const _companionBoardVersion = 23;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -37,6 +37,7 @@ class ActiveDeal {
     required int legacySquareMoves,
     required int legacySparkMoves,
     required int legacyStoneMoves,
+    required int legacyFireMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = ElementDeal(
          board,
@@ -53,6 +54,7 @@ class ActiveDeal {
          legacySquareMoves: legacySquareMoves,
          legacySparkMoves: legacySparkMoves,
          legacyStoneMoves: legacyStoneMoves,
+         legacyFireMoves: legacyFireMoves,
          refillSeed: refillSeed,
        );
 
@@ -145,6 +147,8 @@ class ActiveDeal {
         'legacySaltMoves': deal.legacySaltMoves,
         'legacySquareMoves': deal.legacySquareMoves,
         'legacySparkMoves': deal.legacySparkMoves,
+        'legacyStoneMoves': deal.legacyStoneMoves,
+        'legacyFireMoves': deal.legacyFireMoves,
         'goals': {
           for (final goal in deal.level.goals.entries)
             goal.key.name: goal.value,
@@ -218,16 +222,20 @@ class ActiveDeal {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
       };
-      final (checkpoint, pace, stoneMoves) = switch (data) {
+      final (checkpoint, pace, stoneMoves, fireMoves) = switch (data) {
+        [12, ...final fields, String name, int stone, int fire]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name), stone, fire),
         [11, ...final fields, String name, int stone]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), stone),
+          ([9, ...fields], RefillPace.values.byName(name), stone, null),
         [10, ...final fields, String name]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), null),
-        _ => (data, RefillPace.standard, null),
+          ([9, ...fields], RefillPace.values.byName(name), null, null),
+        _ => (data, RefillPace.standard, null, null),
       };
       final (
         version,
@@ -391,7 +399,10 @@ class ActiveDeal {
       };
       final stone = stoneMoves ?? _paidMoves(actions);
       if (stone < sparkMoves || stone > _paidMoves(actions)) return null;
-      if (version >= _currentBoardVersion && stoneMoves == null) return null;
+      final fire = fireMoves ?? _paidMoves(actions);
+      if (fire < stone || fire > _paidMoves(actions)) return null;
+      if (version >= 20 && stoneMoves == null) return null;
+      if (version >= _currentBoardVersion && fireMoves == null) return null;
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       final progress = CampaignProgress(catalog, unlocked, savedStars);
       if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
@@ -399,6 +410,7 @@ class ActiveDeal {
       }
       final puzzle = catalog.puzzles[phase];
       if (version >= 16 &&
+          version != 20 &&
           version != _currentBoardVersion &&
           !puzzle.elements.hasCompanion) {
         return null;
@@ -420,6 +432,7 @@ class ActiveDeal {
           legacySquareMoves: squareMoves,
           legacySparkMoves: sparkMoves,
           legacyStoneMoves: stone,
+          legacyFireMoves: fire,
         );
         for (final action in actions) {
           final copy = switch (action) {
@@ -561,7 +574,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    11,
+    12,
     puzzle.id,
     _actions,
     elements.refillSeed,
@@ -573,6 +586,7 @@ class ActiveDeal {
     elements.legacySparkMoves,
     elements.pace.name,
     elements.legacyStoneMoves,
+    elements.legacyFireMoves,
   ];
 
   void checkpoint() {

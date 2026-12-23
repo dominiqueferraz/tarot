@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 108 (18 / 24 / 18 moves) — Line up the ram with the Iron before turning toward the pen. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5. 118 (15 / 20 / 22 moves) — Take the ram down the left edge and keep the middle open for Fours.
+**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 108 (18 / 24 / 18 moves) — Line up the ram with the Iron before turning toward the pen. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5. 118 (15 / 20 / 27 moves) — Take the ram down the left edge and keep the middle open for Fours.
 
 ## Authored playtest deals
 
@@ -39,44 +39,44 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 101 | 12★★★ | 15★★★ | 35★† | F1 F2 → B3 C3 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 35★† | 15 / 35 |
-| 102 | 22★★★ | 26★★ | 23★★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 26★★ | 24 / 23 |
+| 101 | 16★★★ | 24★★ | 16★★★ | F1 F2 → B3 C3 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 29★ | 24 / 16 |
+| 102 | 22★★★ | 25★★ | 23★★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 35★† | 24 / 23 |
 | 103 | 10★★★ | 19★★ | 15★★★ | C5 D5 D4 C4 → G4 | 25★† | 8 Salt, 3 Fours, 3 Iron | 15★★★ | 19 / 10 |
-| 104 | 14★★★ | 14★★★ | 14★★★ | D3 → E1 D1 C1 | 22★† | 3 Salt, 2 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 22 / 17 |
+| 104 | 14★★★ | 14★★★ | 14★★★ | D3 → E1 D1 C1 | 21★† | 3 Salt, 2 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 15 / 17 |
 | 105 | 14★★★ | 20★★ | 14★★★ | E3 E2 D2 C2 B2 B1 → B2 | 28★† | 5 Salt, 7 Sulfur, 2 Fives, 1 Iron | 14★★★ | 20 / 14 |
-| 106 | 16★★★ | 16★★★ | 15★★★ | A3 B3 C3 C4 D4 → D5 | 32★† | 6 Salt, 4 Sulfur, 4 Fours, 2 Iron | 16★★★ | 29 / 15 |
+| 106 | 16★★★ | 16★★★ | 15★★★ | A3 B3 C3 C4 D4 → D5 | 32★† | 3 Salt, 4 Sulfur, 4 Fours, 2 Iron | 16★★★ | 25 / 15 |
 | 107 | 23★★★ | 14★★★ | 23★★★ | A4 B4 B5 A5 A4 → E4 | 35★† | 5 Salt, 1 Sulfur, 4 Sixes, 3 Iron | 23★★★ | 23 / 25 |
-| 108 | 14★★★ | 19★★ | 18★★★ | E5 F5 → C2 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 18★★★ | 19 / 18 |
+| 108 | 14★★★ | 19★★ | 17★★★ | E5 F5 → C2 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 26★ | 19 / 18 |
 | 109 | 9★★★ | 14★† | 14★† | E5 → F2 F1 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 14★† | 12 / 9 |
-| 110 | 15★★★ | 16★★★ | 16★★★ | D2 → B3 | 24★† | 10 Salt, 2 Sulfur, 3 Iron | 15★★★ | 16 / 15 |
-| 111 | 19★★★ | 19★★★ | 21★★ | B1 A1 → B1 C1 | 31★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 20★★★ | 19 / 20 |
-| 112 | 12★★★ | 16★★★ | 16★★★ | F4 F3 → E1 F1 | 28★† | 4 Salt, 1 Sulfur, 3 Fours, 3 Iron | 18★★★ | 16 / 12 |
-| 113 | 11★★★ | 16★★★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Salt, 2 Fours, 2 Iron | 13★★★ | 16 / 13 |
-| 114 | 21★★★ | 13★★★ | 20★★★ | D5 C5 B5 → C1 D1 | 36★† | 2 Salt, 1 Sulfur, 2 Sixes, 3 Iron | 13★★★ | 13 / 21 |
-| 115 | 13★★★ | 26★ | 13★★★ | E2 → C2 D2 E2 E3 | 28★† | 7 Salt, 9 Sulfur, 4 Threes, 2 Iron | 13★★★ | 26 / 13 |
-| 116 | 17★★★ | 19★★★ | 20★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 3 Salt, 5 Sulfur, 5 Fours, 3 Iron | 20★★★ | 20 / 20 |
+| 110 | 16★★★ | 18★★ | 18★★ | D2 → B3 | 25★† | 10 Salt, 3 Sulfur, 2 Iron | 20★★ | 18 / 16 |
+| 111 | 18★★★ | 19★★ | 21★★ | B1 A1 → B1 C1 | 28★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 22★★ | 19 / 18 |
+| 112 | 12★★★ | 16★★★ | 16★★★ | F4 F3 → E1 F1 | 27★† | 6 Salt, 5 Sulfur, 3 Fours, 3 Iron | 18★★★ | 16 / 12 |
+| 113 | 11★★★ | 13★★★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Fours, 2 Iron | 13★★★ | 13 / 13 |
+| 114 | 16★★★ | 23★★★ | 18★★★ | D5 C5 B5 → C1 D1 | 36★† | 1 Salt, 2 Sixes, 3 Iron | 36★† | 23 / 16 |
+| 115 | 13★★★ | 20★★ | 13★★★ | E2 → C2 D2 E2 E3 | 27★† | 7 Salt, 9 Sulfur, 4 Threes, 2 Iron | 13★★★ | 20 / 13 |
+| 116 | 19★★★ | 19★★★ | 20★★★ | G3 G2 F2 F3 F4 → D5 D6 C6 | 32★† | 3 Salt, 5 Sulfur, 5 Fours, 3 Iron | 20★★★ | 22 / 20 |
 | 117 | 4★★★ | 8★ | 4★★★ | D2 → B3 | 9★† | 6 Salt, 5 Sulfur, 3 Fives, 3 Iron, 3 Copper | 4★★★ | 5 / 8 |
-| 118 | 16★★★ | 25★★ | 16★★★ | F8 F7 E7 D7 D6 → A2 C2 C3 A3 A2 | 35★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 16★★★ | 25 / 25 |
-| 119 | 17★★★ | 21★★ | 18★★★ | C2 B2 → C5 | 28★† | 3 Salt, 6 Sulfur, 5 Twos, 2 Iron | 18★★★ | 24 / 21 |
-| 120 | 14★★★ | 33★ | 19★★★ | H4 H3 H2 H1 G1 → D3 | 35★† | 1 Salt, 4 Sulfur, 5 Fours, 2 Iron | 19★★★ | 33 / 24 |
+| 118 | 16★★★ | 25★★ | 16★★★ | F8 F7 E7 D7 D6 → A2 C2 C3 A3 A2 | 35★† | 6 Salt, 3 Sulfur, 5 Fours, 3 Iron | 16★★★ | 27 / 25 |
+| 119 | 12★★★ | 21★★ | 20★★ | C2 B2 → C5 | 28★† | 2 Salt, 5 Sulfur, 5 Twos, 2 Iron | 26★ | 17 / 21 |
+| 120 | 14★★★ | 33★ | 20★★★ | H4 H3 H2 H1 G1 → D3 | 34★† | 1 Salt, 4 Sulfur, 5 Fours, 2 Iron | 34★† | 33 / 27 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 108 | Popess | 19★★ | 27★ | F6 on move 6 |
+| 108 | Popess | 19★★ | 27★† | F6 on move 6 |
 | 111 | Emperor | 21★★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
-| 112 | Emperor | 21★★ | 26★ | B3 on move 2 |
+| 112 | Emperor | 19★★ | 26★ | B3 on move 2 |
 | 113 | Emperor | 14★★★ | 22★ | C2 on move 1 |
-| 114 | Popess | 13★★★ | 35★ | F5 on move 2 |
+| 114 | Popess | 23★★★ | 36★† | F5 on move 2 |
 | 114 | Emperor | 20★★★ | 36★† | B3 on move 2 |
-| 115 | Emperor | 26★ | 23★ | C3 on move 1 |
+| 115 | Emperor | 20★★ | 23★ | C3 on move 1 |
 | 116 | Emperor | 16★★★ | 32★† | E5 on move 2 |
 | 117 | Empress | 4★★★ | 8★ | D2 on move 1 |
 | 117 | Emperor | 5★★★ | 7★★ | B3 on move 1 |
-| 118 | Emperor | 16★★★ | 34★ | D6 on move 1 |
+| 118 | Emperor | 16★★★ | 33★ | D6 on move 1 |
 | 119 | Emperor | 21★★ | 24★ | E3 on move 4 |
-| 120 | Emperor | 18★★★ | 18★★★ | D4 on move 1 |
+| 120 | Emperor | 23★★ | 33★ | D4 on move 1 |
 
 ## Earlier replay and calibration evidence
 

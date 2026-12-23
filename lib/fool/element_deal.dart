@@ -155,6 +155,7 @@ class ElementDeal {
     this.legacySquareMoves = 0,
     this.legacySparkMoves = 0,
     this.legacyStoneMoves = 0,
+    this.legacyFireMoves = 0,
     this.legacyMercury = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
@@ -180,7 +181,13 @@ class ElementDeal {
   final int legacySquareMoves;
   final int legacySparkMoves;
   final int legacyStoneMoves;
+  final int legacyFireMoves;
   final bool legacyMercury;
+  bool _burnsThroughSalt(ElementMove kind) =>
+      kind == ElementMove.spark &&
+      moves >= legacyFireMoves &&
+      moves >= legacySparkMoves;
+
   bool get _legacyPowerRules => moves < legacyPowerMoves;
   final int? refillSeed;
   final int _refillBudget;
@@ -468,8 +475,10 @@ class ElementDeal {
     final home = destination(path.first);
     final cards = path.skip(1).where((i) => i != home && !isFlight(i)).toList();
     if (cards.isNotEmpty && board[cards.first].traceableElement) {
-      if (board[path.last].hits > 1) return null;
       final result = _trace(cards);
+      if (board[path.last].hits > 1 && !_burnsThroughSalt(result.kind)) {
+        return null;
+      }
       return ElementStroke._(
         result.kind,
         path,
@@ -1584,9 +1593,10 @@ class ElementDeal {
           for (final cell in clear)
             if (active.board[cell] == ElementTile.stone
                 ? active.wallStrengthAt(cell) <= damage
-                : active.board[cell].hits <=
-                          (isShape ? ironSparks[cell] ?? 1 : 1) &&
-                      !active.board[cell].frozen)
+                : active.board[cell].grain && _burnsThroughSalt(kind) ||
+                      active.board[cell].hits <=
+                              (isShape ? ironSparks[cell] ?? 1 : 1) &&
+                          !active.board[cell].frozen)
               cell,
           ...expire,
         },
@@ -1664,6 +1674,7 @@ class ElementDeal {
     legacySaltMoves: legacySaltMoves,
     legacySparkMoves: legacySparkMoves,
     legacyStoneMoves: legacyStoneMoves,
+    legacyFireMoves: legacyFireMoves,
     legacyMercury: legacyMercury,
   );
 
@@ -2794,7 +2805,7 @@ class ElementDeal {
         }
         _wallStrength.remove(i);
       }
-      if (tile.grain && tile.hits > 1) {
+      if (tile.grain && tile.hits > 1 && !_burnsThroughSalt(kind)) {
         board[i] = moves < legacySaltMoves
             ? (tile.hits == 3
                   ? ElementTile.legacySemi
@@ -3195,7 +3206,7 @@ class ElementDeal {
     for (final cell in action._finalClear) {
       final t = (tail?.state.board ?? board)[cell];
       if (t.frozen ||
-          t.grain && t.hits > 1 ||
+          t.grain && t.hits > 1 && !_burnsThroughSalt(action.kind) ||
           t.isIron && t.hits > (ironSparks[cell] ?? 1)) {
         continue;
       }

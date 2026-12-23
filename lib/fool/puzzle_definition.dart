@@ -609,19 +609,29 @@ class PuzzleCatalog {
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
+          final previousFire = _object(
+            savedDealOverrides['20'] ?? const <String, dynamic>{},
+            'previous fire boards',
+          )[puzzle.id];
+          final beforeFire = {
+            ...definition,
+            if (previousFire != null)
+              ..._object(previousFire, 'previous fire board'),
+          };
           final prior = _object(
             savedDealOverrides['15'] ?? const <String, dynamic>{},
             'previous wall boards',
           )[puzzle.id];
           final past = {
-            ...definition,
+            ...beforeFire,
             if (prior != null) ..._object(prior, 'previous wall board'),
           };
           final previous = _object(
             savedDealOverrides['14'] ?? const <String, dynamic>{},
             'previous boards',
           )[puzzle.id];
-          if (settings['previousMoves'] case final int moves) {
+          final pastSettings = _object(past['companion'], 'previous companion');
+          if (pastSettings['previousMoves'] case final int moves) {
             savedDeals[(18, puzzle.id)] = PuzzleDefinition._read({
               ...past,
               'activeCompanion': animal,
@@ -631,27 +641,34 @@ class PuzzleCatalog {
           savedDeals[(17, puzzle.id)] = PuzzleDefinition._read({
             ...past,
             if (previous != null) ..._object(previous, 'previous board'),
-            if (settings['previousHome'] case final String cell)
-              'companion': {...settings, 'home': cell},
+            if (pastSettings['previousHome'] case final String cell)
+              'companion': {...pastSettings, 'home': cell},
             'activeCompanion': animal,
           }, allowsDiamonds: allowsDiamonds);
-          PuzzleDefinition withCompanion(Map<String, dynamic> board) =>
-              PuzzleDefinition._read({
-                ...board,
-                'activeCompanion': animal,
-                'moves': settings['moves'] ?? board['moves'],
-                if (settings['goals'] case final Map overrides)
-                  'goals': <String, dynamic>{
-                    ..._object(board['goals'], 'goals'),
-                    ...overrides.cast<String, dynamic>(),
-                  },
-              }, allowsDiamonds: allowsDiamonds);
+          PuzzleDefinition withCompanion(Map<String, dynamic> board) {
+            final settings = _object(board['companion'], 'companion');
+            return PuzzleDefinition._read({
+              ...board,
+              'activeCompanion': animal,
+              'moves': settings['moves'] ?? board['moves'],
+              if (settings['goals'] case final Map overrides)
+                'goals': <String, dynamic>{
+                  ..._object(board['goals'], 'goals'),
+                  ...overrides.cast<String, dynamic>(),
+                },
+            }, allowsDiamonds: allowsDiamonds);
+          }
+
           puzzles.add(withCompanion(definition));
-          if (prior != null) {
+          if (previousFire != null) {
+            savedDeals[(21, puzzle.id)] = withCompanion(beforeFire);
+          }
+          if (prior != null || previousFire != null) {
             final old = withCompanion(past);
             savedDeals[(18, puzzle.id)] ??= old;
             savedDeals[(19, puzzle.id)] = old;
           }
+          savedDeals[(22, puzzle.id)] = puzzle;
           savedDeals[(20, puzzle.id)] = puzzle;
           for (var version = 1; version <= 15; version++) {
             savedDeals[(version, puzzle.id)] = puzzle;

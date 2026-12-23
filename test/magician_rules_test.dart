@@ -308,6 +308,25 @@ void main() {
     expect(d.progress[ElementTile.salt], 2);
   });
 
+  test('mixed fire collects every Salt and Sulfur stage before burnout', () {
+    final d = _deal(['auCC', 'aaau', 'Cuau', 'uCCC'], mixed: true);
+    d.board[0] = ElementTile.crystal;
+    d.board[1] = ElementTile.burning;
+    d.board[4] = ElementTile.semi;
+    d.board[5] = ElementTile.forming;
+    d.board[6] = ElementTile.settling;
+    d.board[7] = ElementTile.kindling;
+    d.board[9] = ElementTile.kindled;
+    const path = [0, 1];
+    final fire = d.inspect(path)!;
+    expect(fire.resolutions.single.disappearing, {0, 1, 4, 5, 6, 7, 9, 10, 11});
+    expect(fire.burnouts, isEmpty);
+    expect(d.gains(fire), 9);
+    expect(d.play(path), isTrue);
+    expect(d.progress, {ElementTile.salt: 5, ElementTile.sulfur: 4});
+    expect(d.board[12], ElementTile.kindling);
+  });
+
   test('mixed fire stops at cards and surviving elements age once', () {
     final d = _deal(
       ['CCOS', 'auW.', 'OCSW', 'SSWu'],

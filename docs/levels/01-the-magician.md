@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (18 / 22 / 25 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (15 / 27 / 17 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (13 / 13 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
+**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (15 / 15 / 25 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (19 / 18 / 35 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (13 / 13 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
 
 ## Element campaign
 
@@ -25,7 +25,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 037 · Switchback Street | Practice | Salt, Sulfur, Fours | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Collect the connected powder beside the channel, or fire the Three from F5 to trigger the Two at G4. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Cups | Collect Sulfur before it burns out, or use the Cups rectangle to change the board first. |
-| 040 · Sawmill Court | Twist | Kitten, Salt, Sulfur, Fours, stone | Fire the Two at E4 to chip the adjacent wall, or collect the connected powder first. |
+| 040 · Sawmill Court | Twist | Kitten, Salt, Sulfur, Fours, stone | Fire the Two at E4 to break the adjacent wall, or collect the connected powder first. |
 | 041 · Type Foundry | Debut · Suit-stamped blank | Salt, Sulfur, Threes | Trace A4–A3–A2–B2 to make a Three of Wands on the stamp. Alternatively, use two Wands for a shorter fill or build a Three in the ordinary blank at E5. |
 | 042 · Theatre Backstage | Combination | Salt, Sulfur, Threes, stone | Hit the walls with the diagonal Three or use the mixed trace to prepare the Coin rectangle. |
 | 043 · Tenement Courtyard | Hard · reprise | Salt, Sulfur, Fours | Fill H6 and fire the Four immediately, or open the rectangle from B2 to F6 and keep the Wand stamp at G4 for a later fill. Watch the Sword at H2 slide into G3 as the Wands clear. |
@@ -53,32 +53,32 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 025 | 15★★★ | 12★★★ | 12★★★ | E3 D3 C3 → C2 C1 | 36★† | 2 Salt, 2 Sulfur, 3 Twos | 12★★★ | 12 / 15 |
-| 026 | 11★★★ | 33★ | 33★ | E1 E2 D2 → E1 F1 F3 E3 E1 | 36★† | 8 Salt, 6 Sulfur, 3 Threes | 33★ | 33 / 19 |
+| 025 | 13★★★ | 12★★★ | 12★★★ | C5 → C2 C1 | 36★† | 2 Salt, 2 Sulfur, 3 Twos | 31★ | 12 / 13 |
+| 026 | 18★★★ | 33★ | 33★ | E1 E2 D2 → E1 F1 F3 E3 E1 | 36★† | 8 Salt, 6 Sulfur, 3 Threes | 33★ | 33 / 18 |
 | 027 | 10★★★ | 10★★★ | 10★★★ | A3 B3 C3 D3 E3 → E3 | 35★† | 3 Salt, 8 Sulfur, 3 Fours | 10★★★ | 10 / 18 |
-| 028 | 15★★★ | 28★† | 28★† | A2 B2 B6 A6 A2 → F2 | 28★† | 13 Salt, 11 Sulfur, 3 Threes | 28★† | 28 / 15 |
-| 029 | 19★★★ | 21★★★ | 21★★★ | F3 F4 F5 E5 → B6 C6 C5 D5 D4 E4 | 35★† | 5 Salt, 9 Sulfur | 26★★ | 21 / 19 |
-| 030 | 19★★★ | 25★ | 29★† | F5 E5 E4 → E5 | 29★† | 13 Salt, 7 Sulfur, 6 Twos | 29★† | 29 / 21 |
-| 031 | 16★★★ | 9★★★ | 16★★★ | G5 F5 → A1 E1 E2 A2 A1 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 2 Walls | 32★ | 9 / 16 |
-| 032 | 16★★★ | 19★★★ | 19★★★ | B2 B3 → A5 F5 F7 A7 A5 | 36★† | 8 Salt, 9 Sulfur, 5 Twos, 3 Walls | 36★† | 29 / 20 |
-| 033 | 13★★★ | 28★ | 19★★★ | F3 F2 F1 → B2 D2 D5 B5 B2 | 29★† | 10 Salt, 6 Sulfur, 3 Threes | 19★★★ | 28 / 13 |
-| 034 | 16★★★ | 18★★★ | 29★ | D1 D2 D3 C3 B3 → B3 | 31★† | 5 Salt, 9 Sulfur, 3 Fours, 2 Walls | — | 28 / 19 |
-| 035 | 13★★★ | 14★★★ | 13★★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 21★† | 2 Sulfur, 3 Threes, 2 Walls | 13★★★ | 14 / 15 |
-| 036 | 13★★★ | 20★★ | 14★★★ | E4 → G4 G5 | 29★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 26★ | 20 / 14 |
-| 037 | 20★★★ | 18★★★ | 20★★★ | F3 → B1 C1 | 32★† | 11 Salt, 11 Sulfur, 4 Fours | 32★† | 18 / 20 |
-| 038 | 16★★★ | 25★★ | 32★ | D1 E1 F1 → A2 E2 E3 A3 A2 | 33★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 32 / 14 |
-| 039 | 15★★★ | 21★ | 15★★★ | F1 F2 E2 → B2 C2 C3 | 24★† | 8 Salt, 9 Sulfur | 15★★★ | 21 / 15 |
-| 040 | 17★★★ | 19★★★ | 26★★ | A4 A3 A2 B2 → C4 C3 D3 E3 | 35★† | 10 Salt, 9 Sulfur, 4 Fours, 3 Walls | 35★† | 19 / 17 |
-| 041 | 20★★★ | 20★★★ | 23★★ | B3 A3 A2 B2 → A4 D4 D5 A5 A4 | 32★† | 12 Salt, 11 Sulfur, 6 Threes | 20★★★ | 25 / 21 |
-| 042 | 19★★★ | 20★★★ | 19★★★ | D5 D6 E6 E5 → E3 | 31★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 23 / 20 |
-| 043 | 14★★★ | 13★★★ | 15★★★ | C4 C3 B3 → G5 F5 F4 E4 | 24★† | 8 Salt, 12 Sulfur, 4 Fours | 13★★★ | 13 / 22 |
-| 044 | 18★★★ | 28★† | 18★★★ | E2 D2 D3 E3 → D1 E1 | 28★† | 6 Salt, 6 Sulfur, 3 Threes, 1 Wall | 28★† | 28 / 18 |
-| 045 | 16★★★ | 18★★★ | 16★★★ | E4 → B4 | 34★† | 10 Salt, 10 Sulfur, 4 Fours, 3 Walls | 34★† | 18 / 16 |
+| 028 | 16★★★ | 25★† | 25★† | A2 B2 B6 A6 A2 → F2 | 25★† | 13 Salt, 11 Sulfur, 3 Threes | 25★† | 25 / 16 |
+| 029 | 15★★★ | 14★★★ | 14★★★ | F3 F4 F5 E5 → B6 C6 C5 D5 D4 E4 | 35★† | 5 Salt, 9 Sulfur | 26★★ | 14 / 15 |
+| 030 | 16★★★ | 25★ | 29★† | F5 E5 E4 → E5 | 29★† | 13 Salt, 7 Sulfur, 6 Twos | 29★† | 29 / 19 |
+| 031 | 13★★★ | 9★★★ | 11★★★ | G5 F5 → A1 D1 D2 A2 A1 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 2 Walls | 31★ | 9 / 11 |
+| 032 | 20★★★ | 19★★★ | 19★★★ | B2 B3 → A5 F5 F7 A7 A5 | 35★† | 8 Salt, 9 Sulfur, 5 Twos, 3 Walls | 35★† | 29 / 20 |
+| 033 | 13★★★ | 17★★★ | 19★★ | F3 F2 F1 → B2 D2 D5 B5 B2 | 26★† | 10 Salt, 6 Sulfur, 3 Threes | 19★★ | 17 / 13 |
+| 034 | 18★★★ | 16★★★ | 28★ | F6 G6 → E5 | 29★† | 5 Salt, 9 Sulfur, 3 Fours, 2 Walls | — | 22 / 19 |
+| 035 | 12★★★ | 14★★ | 16★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 20★† | 1 Salt, 2 Sulfur, 3 Threes, 2 Walls | 16★★ | 14 / 15 |
+| 036 | 13★★★ | 14★★★ | 14★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 22★ | 14 / 14 |
+| 037 | 18★★★ | 18★★★ | 25★ | F3 → B1 C1 | 31★† | 11 Salt, 11 Sulfur, 4 Fours | 31★† | 18 / 18 |
+| 038 | 16★★★ | 25★ | 31★† | D1 E1 F1 → A2 E2 E3 A3 A2 | 31★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 31 / 14 |
+| 039 | 15★★★ | 16★★★ | 18★★ | F1 F2 E2 → B2 C2 C3 | 24★† | 11 Salt, 9 Sulfur | 19★★ | 16 / 18 |
+| 040 | 20★★★ | 15★★★ | 22★★★ | A4 A3 A2 B2 → C4 C3 D3 E3 | 35★† | 10 Salt, 9 Sulfur, 4 Fours, 3 Walls | 32★ | 15 / 18 |
+| 041 | 20★★★ | 20★★★ | 22★★ | B3 A3 A2 B2 → A4 D4 D5 A5 A4 | 30★† | 12 Salt, 11 Sulfur, 6 Threes | 20★★★ | 25 / 21 |
+| 042 | 18★★★ | 20★★ | 20★★ | D5 D6 E6 E5 → E3 | 29★† | 10 Salt, 10 Sulfur, 3 Walls, 6 Threes | — | 20 / 20 |
+| 043 | 14★★★ | 13★★★ | 15★★ | C4 C3 B3 → G5 F5 F4 E4 | 22★† | 8 Salt, 12 Sulfur, 4 Fours | 13★★★ | 13 / 22 |
+| 044 | 15★★★ | 26★† | 18★★ | E2 D2 D3 E3 → D1 E1 | 26★† | 6 Salt, 6 Sulfur, 3 Threes, 1 Wall | 24★ | 26 / 18 |
+| 045 | 16★★★ | 18★★★ | 27★ | E4 → B4 | 32★† | 10 Salt, 10 Sulfur, 4 Fours, 3 Walls | 30★ | 18 / 16 |
 | 046 | 10★★★ | 15★★★ | 10★★★ | A6 A5 B5 → B5 | 36★† | 13 Salt, 10 Sulfur, 3 Twos | 15★★★ | 15 / 12 |
-| 047 | 16★★★ | 18★★★ | 16★★★ | E7 E6 E5 → C4 B4 B3 | 34★† | 11 Salt, 10 Sulfur | 16★★★ | 28 / 16 |
-| 048 | 14★★★ | 17★★★ | 14★★★ | C6 C5 → A2 | 29★† | 5 Salt, 7 Sulfur, 4 Fours, 2 Walls | 17★★★ | 14 / 14 |
-| 049 | 10★★★ | 14★ | 14★ | D2 D3 E3 → B5 | 15★† | 1 Wall | — | 14 / 14 |
-| 050 | 18★★★ | 17★★★ | 17★★★ | C3 B3 → B6 | 36★† | 4 Salt, 4 Sulfur, 5 Fours, 2 Walls | 35★ | 17 / 25 |
+| 047 | 18★★★ | 18★★★ | 17★★★ | E7 E6 E5 → C4 B4 B3 | 27★† | 11 Salt, 10 Sulfur | 19★★ | 20 / 17 |
+| 048 | 14★★★ | 17★★★ | 14★★★ | C6 C5 → A2 | 26★† | 5 Salt, 6 Sulfur, 4 Fours, 2 Walls | 17★★★ | 14 / 14 |
+| 049 | 10★★★ | 14★ | 14★ | D2 D3 E3 → B5 | 15★† | 1 Wall | — | 10 / 14 |
+| 050 | 20★★★ | 20★★★ | 21★★★ | C3 B3 → B6 | 35★† | 5 Salt, 4 Sulfur, 5 Fours, 2 Walls | 30★ | 20 / 21 |
 
 The revised Sulfur lesson retains the four compulsory moves. The paired routes finish Sulfur and Twos in opposite orders.
 

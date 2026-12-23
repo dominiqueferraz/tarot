@@ -186,10 +186,11 @@ void main() {
         null,
       )!;
       expect(ordinary.elements.level.hasCompanion, isFalse);
-      expect(ordinary.elements.remaining, original.puzzles[index].limit);
+      final prior = original.savedDealPuzzle(original.puzzles[index], 15);
+      expect(ordinary.elements.remaining, prior.limit);
       expect(
         ordinary.elements.level.goals,
-        original.puzzles[index].elements.goals,
+        prior.elements.goals,
       );
       ordinary.restart();
       expect(ordinary.elements.puzzle, catalog.puzzles[index]);
@@ -245,6 +246,18 @@ void main() {
       expect(d.progress[ElementTile.salt], greaterThan(0));
     },
   );
+  test('the eaglet can land on a crystal cleared by mixed fire', () {
+    final d = open(77);
+    final route = path(d, 'C2 D2 D3');
+    d.board[route[1]] = ElementTile.salt;
+    d.board[route.last] = ElementTile.crystal;
+    expect(d.inspect(route), isNull);
+    d.board[route[1]] = ElementTile.kindled;
+    expect(d.play(route), isTrue);
+    expect(d.animalCell, route.last);
+    expect(d.board[route.last], ElementTile.water);
+    expect(d.progress[ElementTile.salt], greaterThan(0));
+  });
   test('a straight ram charge cracks only one wall stud', () {
     final walls = PuzzleCatalog.parse(
       source.replaceFirst('CCSII..', 'CCS#3I..'),

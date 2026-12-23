@@ -1348,7 +1348,12 @@ Future<void> replayElementChapter(
               of: find.byKey(Key('salt-vapour-$label')),
               matching: find.byType(FadeTransition),
             );
-            expect(fades, findsNWidgets(deal.board[cell].hits == 1 ? 1 : 2));
+            expect(
+              fades,
+              findsNWidgets(
+                stroke.resolutions.first.disappearing.contains(cell) ? 1 : 2,
+              ),
+            );
             final oldForm = tester.widget<FadeTransition>(
               find.byKey(Key('evaporate-$label')),
             );

@@ -2,7 +2,7 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [winning routes](README.md#companion-playtests).** 142 (16 / 21 / 26 moves) — Choose a serpent and meet across the row of Swords. 148 (9 / 27 / 20 moves) — Use the lower serpent to approach the upper one through the middle. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (15 / 20 / 23 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
+**Serpents · [winning routes](README.md#companion-playtests).** 142 (16 / 21 / 20 moves) — Choose a serpent and meet across the row of Swords. 148 (14 / 18 / 12 moves) — Use the lower serpent to approach the upper one through the middle. 155 (15 / 21 / 27 moves) — Start at A3 or F3. Clear the middle of the row to reunite the pair. 158 (15 / 20 / 23 moves) — Move both serpents toward the middle or keep one still while collecting Silver.
 
 ## Authored deals
 
@@ -37,25 +37,25 @@ Each deal asks for Salt, Sulfur, Silver and the listed rank or suit. Extra targe
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Missing at loss | No free diamond |
 |---|---:|---:|---:|---|---:|---|---:|
-| 141 | 10★★★ | 12★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 35★† |
-| 142 | 20★★★ | 36★† | 20★★★ | B5 B6 C6 C7 → F4 | 36★† | 6 Salt, 6 Sulfur, 2 Threes, 3 Silver | 36★† |
-| 143 | 15★★★ | 10★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 35★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
-| 144 | 11★★★ | 15★★★ | 18★★ | C3 → F3 | 24★† | 7 Salt, 4 Sulfur, 4 Fives, 4 Silver, 3 Iron | 11★★★ |
-| 145 | 11★★★ | 14★★★ | 14★★★ | E4 → E3 | 33★† | 4 Sulfur, 2 Sixes, 1 Silver | 11★★★ |
+| 141 | 9★★★ | 12★★★ | 14★★★ | B6 B5 → D2 F4 D6 B4 D2 | 35★† | 3 Salt, 3 Sulfur, 2 Twos, 2 Silver | 35★† |
+| 142 | 20★★★ | 36★† | 20★★★ | B5 B6 C6 C7 → F4 | 36★† | 5 Salt, 8 Sulfur, 2 Threes, 1 Silver | 36★† |
+| 143 | 15★★★ | 10★★★ | 15★★★ | C6 G6 G7 C7 C6 → D3 | 34★† | 6 Salt, 8 Sulfur, 3 Fours, 5 Silver | 15★★★ |
+| 144 | 12★★★ | 12★★★ | 18★★ | C3 → F3 | 23★† | 7 Salt, 6 Sulfur, 4 Fives, 4 Silver, 3 Iron | 15★★★ |
+| 145 | 11★★★ | 14★★★ | 14★★★ | E4 → E3 | 29★† | 3 Sixes, 3 Silver | 11★★★ |
 | 146 | 11★★★ | 15★★★ | 15★★★ | A2 A3 B3 B4 C4 → C3 | 36★† | 2 Salt, 4 Sulfur, 5 Fours, 4 Silver | 15★★★ |
-| 147 | 14★★★ | 13★★★ | 14★★★ | D3 → D6 | 34★† | 2 Sixes | 14★★★ |
-| 148 | 10★★★ | 36★† | 36★† | D3 → B5 | 36★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver | 36★† |
+| 147 | 14★★★ | 14★★★ | 14★★★ | D3 → D6 | 33★† | 2 Sixes | 14★★★ |
+| 148 | 10★★★ | 30★ | 30★ | D3 → B5 | 31★† | 5 Salt, 4 Sulfur, 3 Fours, 3 Silver, 2 Copper | 30★ |
 | 149 | 8★★★ | 6★★★ | 8★★★ | B2 A2 A3 → B3 | 14★† | 6 Salt, 4 Sulfur, 3 Twos, 3 Silver | 8★★★ |
 | 150 | 14★★★ | 13★★★ | 21★★★ | G6 → B3 | 36★† | 7 Salt, 2 Sulfur, 4 Fives, 2 Silver, 3 Iron | 13★★★ |
 | 151 | 15★★★ | 17★★★ | 18★★★ | E6 E5 E4 E3 → A4 B4 C4 | 36★† | 5 Salt, 6 Sulfur, 3 Fives, 3 Silver | 16★★★ |
-| 152 | 16★★★ | 36★† | 36★† | C1 C2 → C2 | 36★† | 1 Salt, 2 Sulfur, 6 Threes, 2 Silver | 36★† |
+| 152 | 16★★★ | 35★† | 35★† | C1 C2 → C2 | 35★† | 2 Sulfur, 6 Threes, 2 Silver | 35★† |
 | 153 | 9★★★ | 11★★★ | 11★★★ | H5 G5 → A2 | 35★† | 3 Salt, 4 Sulfur, 2 Fives | 11★★★ |
 | 154 | 9★★★ | 13★ | 9★★★ | C6 G5 → C2 | 16★† | 6 Salt, 6 Sulfur, 4 Fours, 2 Silver | 9★★★ |
-| 155 | 22★★★ | 20★★★ | 22★★★ | B4 B5 B6 B7 → D2 | 33★† | 6 Salt, 1 Sulfur, 6 Silver | 22★★★ |
-| 156 | 6★★★ | 6★★★ | 6★★★ | B3 F3 F4 B4 B3 → F6 F5 | 27★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
+| 155 | 22★★★ | 17★★★ | 22★★★ | B4 B5 B6 B7 → D2 | 33★† | 6 Salt, 1 Sulfur, 6 Silver | 22★★★ |
+| 156 | 6★★★ | 6★★★ | 6★★★ | B3 F3 F4 B4 B3 → F6 F5 | 26★† | 6 Salt, 7 Sulfur, 3 Sixes, 5 Silver | 24★ |
 | 157 | 14★★★ | 18★★★ | 14★★★ | D2 D1 C1 → C1 | 30★† | 3 Salt, 3 Sulfur, 4 Twos | 14★★★ |
-| 158 | 15★★★ | 16★★★ | 24★★★ | A3 A2 A1 → D1 D2 | 36★† | 3 Salt, 3 Sixes | 22★★★ |
-| 159 | 10★★★ | 21★ | 13★★★ | B4 → C2 | 23★† | 7 Salt, 2 Sulfur, 2 Fives, 7 Silver, 3 Iron | 21★ |
+| 158 | 15★★★ | 27★★ | 24★★★ | A3 A2 A1 → D1 D2 | 36★† | 3 Salt, 3 Sixes | 22★★★ |
+| 159 | 7★★★ | 21★ | 13★★★ | B4 → C2 | 23★† | 7 Salt, 2 Sulfur, 2 Fives, 7 Silver, 3 Iron | 21★ |
 | 160 | 15★★★ | 20★★ | 15★★★ | E3 → D2 | 28★† | 7 Salt, 9 Sulfur, 3 Fours, 6 Silver | 24★ |
 
 ## Earlier free choices before board-wide sweeps

@@ -1921,7 +1921,12 @@ class _ElementPageState extends State<ElementPage>
       return FadeTransition(opacity: ReverseAnimation(phase), child: glyph);
     }
     if (tile.grain && resolution.targets.contains(cell)) {
-      return _saltHit(cell, tile, phase);
+      return _saltHit(
+        cell,
+        tile,
+        phase,
+        removed: resolution.disappearing.contains(cell),
+      );
     }
     if (!resolution.disappearing.contains(cell)) return glyph;
     final card =
@@ -1958,7 +1963,12 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
-  Widget _saltHit(int cell, ElementTile tile, Animation<double> phase) {
+  Widget _saltHit(
+    int cell,
+    ElementTile tile,
+    Animation<double> phase, {
+    required bool removed,
+  }) {
     final dissolve = phase.drive(CurveTween(curve: const Interval(.18, .92)));
     return CustomPaint(
       key: ValueKey('salt-vapour-${deal.size.cellLabel(cell)}'),
@@ -1966,7 +1976,7 @@ class _ElementPageState extends State<ElementPage>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (tile.hits > 1)
+          if (!removed)
             FadeTransition(opacity: dissolve, child: _SaltGlyph(tile.hits - 1)),
           FadeTransition(
             key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),

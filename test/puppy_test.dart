@@ -21,7 +21,7 @@ void main() {
       catalog.puzzles
           .where((p) => p.elements.companion == Companion.puppy)
           .map((p) => p.id),
-      ['003', '017'],
+      ['003', '009', '017', '022'],
     );
     expect(puzzle.elements.guide, isEmpty);
     expect(
