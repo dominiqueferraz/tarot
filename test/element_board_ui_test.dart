@@ -389,7 +389,7 @@ void main() {
     'Slow Mode saves the setting and slows down a Salt trace',
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
-  testWidgets('each move and each subsequent cascade hit gives a soft pulse', (
+  testWidgets('moves give light impacts followed by softer cascade pulses', (
     tester,
   ) async {
     final impacts = <Object?>[];
@@ -415,8 +415,11 @@ void main() {
       loadedCatalog: catalog,
     );
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    final move = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
-    expect(impacts, List.filled(6, move));
+    final wave = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
+    expect(impacts, [
+      ...List.filled(5, 'HapticFeedbackType.lightImpact'),
+      wave,
+    ]);
   }, variant: TargetPlatformVariant.mobile());
   testWidgets('reduced motion spaces waves after an accessible shape release', (
     tester,
@@ -461,6 +464,7 @@ void main() {
     feedback.enabled = false;
     feedback.update(StrokeShape.diamond, at: Duration.zero);
     feedback.release(Duration.zero);
+    feedback.move();
     feedback.pulse();
     feedback.reducedMotionCascade(2);
     feedback.finish(won: false);
@@ -468,12 +472,14 @@ void main() {
     feedback.enabled = true;
     await tester.pump(const Duration(milliseconds: 150));
     expect(sounds, 2);
-    expect(impacts, ['HapticFeedbackType.lightImpact']);
+    expect(impacts, ['HapticFeedbackType.mediumImpact']);
+    feedback.move();
     feedback.pulse();
     await tester.pump();
     feedback.finish(won: false);
     feedback.finish(won: true);
     expect(impacts.skip(1), [
+      'HapticFeedbackType.lightImpact',
       'HapticFeedbackType.selectionClick',
       'HapticFeedbackType.warningNotification',
       'HapticFeedbackType.successNotification',

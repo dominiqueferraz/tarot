@@ -16,6 +16,7 @@ import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/shape_feedback.dart';
 import 'package:tarot_squared/main.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 
@@ -130,8 +131,8 @@ void main() {
   if (Platform.isIOS) {
     testWidgets('iOS haptics reports playback support', (tester) async {
       const channel = MethodChannel('tarot/haptics');
-      for (final heavy in [false, true]) {
-        final played = await channel.invokeMethod<bool>('impact', heavy);
+      for (final cue in BoardImpact.values) {
+        final played = await channel.invokeMethod<bool>('impact', cue.name);
         expect(played, isA<bool>());
       }
     });

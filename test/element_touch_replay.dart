@@ -445,9 +445,7 @@ Future<void> checkHapticsSetting(
     await drag.moveTo(center(path.last));
     await drag.up();
     await tester.pumpAndSettle();
-    expect(impacts, [
-      if (enabled) ios ? 'soft' : 'HapticFeedbackType.selectionClick',
-    ]);
+    expect(impacts, [if (enabled) 'HapticFeedbackType.lightImpact']);
   }
   expect(saves, [false, true]);
 }
@@ -464,7 +462,7 @@ Future<void> checkShapeHaptics(
   final s = lookupAppLocalizations(const Locale('en'));
   final shapePulse = defaultTargetPlatform == TargetPlatform.iOS
       ? 'shape'
-      : 'HapticFeedbackType.lightImpact';
+      : 'HapticFeedbackType.mediumImpact';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);

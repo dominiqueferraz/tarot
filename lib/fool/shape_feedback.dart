@@ -49,10 +49,13 @@ class BoardFeedback {
 
   static Future<void> _systemImpact(BoardImpact cue) => switch (cue) {
     BoardImpact.soft => HapticFeedback.selectionClick(),
-    BoardImpact.shape => HapticFeedback.lightImpact(),
-    BoardImpact.medium => HapticFeedback.mediumImpact(),
+    BoardImpact.shape || BoardImpact.medium => HapticFeedback.mediumImpact(),
     BoardImpact.heavy => HapticFeedback.heavyImpact(),
   };
+
+  void move() {
+    if (_enabled) HapticFeedback.lightImpact();
+  }
 
   void pulse() {
     if (_enabled) impact(BoardImpact.soft);

@@ -717,7 +717,7 @@ class _ElementPageState extends State<ElementPage>
     final cell = widget.reserve!.placeRandomly(deal, tile);
     if (cell == null) return;
     widget.active?.place(tile, cell);
-    _feedback.pulse();
+    _feedback.move();
     _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
       _powerHighlights = {cell};
@@ -934,7 +934,7 @@ class _ElementPageState extends State<ElementPage>
       if (action.isShape) {
         _feedback.release(releasedAt);
       } else {
-        _feedback.pulse();
+        _feedback.move();
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
