@@ -259,6 +259,21 @@ enum ChapterPanorama {
     return 'assets/art/panoramas/${chapter.setting(start)}$suffix.webp';
   }
 
+  Rect get previewCrop {
+    const ratio = ChapterPainting.aspectRatio;
+    final height = math.max(near.width / (ratio * .92), near.height / .78);
+    final top = (near.center.dy - height * .46).clamp(
+      0.0,
+      sheet.height - height,
+    );
+    return Rect.fromLTWH(
+      near.center.dx - height * ratio / 2,
+      top,
+      height * ratio,
+      height,
+    );
+  }
+
   Rect frame(Rect header, Rect window, {double? centerX}) {
     final top = header.bottom + 3;
     final bottom = window.bottom - 3;

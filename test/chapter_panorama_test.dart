@@ -28,6 +28,23 @@ void main() {
     },
   );
 
+  test('launch crops fill the frame and keep figures above replay stars', () {
+    for (final scene in ChapterPanorama.values) {
+      final crop = scene.previewCrop;
+      final focus = scene.near;
+      expect(crop.size.aspectRatio, closeTo(ChapterPainting.aspectRatio, .001));
+      expect((Offset.zero & ChapterPanorama.sheet).intersect(crop), crop);
+      expect(crop.intersect(focus), focus, reason: scene.name);
+      expect(crop.center.dx, closeTo(focus.center.dx, .001));
+      expect(crop.bottom - focus.bottom, greaterThan(crop.height * .12));
+      expect(
+        focus.width / crop.width >= .919 || focus.height / crop.height >= .779,
+        isTrue,
+        reason: scene.name,
+      );
+    }
+  });
+
   test(
     'side insets keep the subject over the grid and scenery across the screen',
     () {
