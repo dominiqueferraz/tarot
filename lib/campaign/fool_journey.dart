@@ -297,7 +297,7 @@ class FragmentReward extends StatelessWidget {
   const FragmentReward(this.artwork, this.fragment, this.earned, {super.key});
 
   final Artwork artwork;
-  final FoolFragment fragment;
+  final FoolFragment? fragment;
   final Set<FoolFragment> earned;
 
   @override
@@ -315,11 +315,14 @@ class FragmentReward extends StatelessWidget {
               artwork: artwork,
               earned: earned,
               highlight: fragment,
+              animate: fragment != null,
             ),
           ),
           Expanded(
             child: Text(
-              strings.journeyFragmentFound,
+              fragment == null
+                  ? strings.journeyKeepPlaying
+                  : strings.journeyFragmentFound,
               textAlign: TextAlign.center,
             ),
           ),
@@ -334,12 +337,14 @@ class _JourneyCard extends StatelessWidget {
     required this.artwork,
     required this.earned,
     this.highlight,
+    this.animate = true,
     super.key,
   });
 
   final Artwork artwork;
   final Set<FoolFragment> earned;
   final FoolFragment? highlight;
+  final bool animate;
 
   @override
   Widget build(BuildContext context) {
@@ -350,7 +355,7 @@ class _JourneyCard extends StatelessWidget {
       title: AppLocalizations.of(context)!.foolChapter,
       illustration: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
-        duration: reduced || earned.isEmpty
+        duration: !animate || reduced || earned.isEmpty
             ? Duration.zero
             : GameMotion.durationOf(
                 context,

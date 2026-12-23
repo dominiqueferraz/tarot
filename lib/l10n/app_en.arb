@@ -497,6 +497,7 @@
   "@foolFragments": {"placeholders": {"count": {"type": "int"}, "total": {"type": "int"}}},
   "openFoolCard": "Open the Fool card",
   "resultScore": "Score",
+  "journeyKeepPlaying": "Keep playing to find new fragments.",
   "journeyFragmentFound": "You’ve obtained a fragment.",
   "returnToPath": "Return to path",
   "lockedPhase": "Locked",

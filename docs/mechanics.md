@@ -394,7 +394,7 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 - **Resuming a deal.** The game reopens on Home. Play resumes the unfinished board after the last accepted move or reserve placement. Closing the app costs no life. Hearts continue to recover while away. Confirming departure, finishing the deal or resetting levels clears the saved board.
 - **Lives.** The campaign shares five. Failing a level, or confirming departure from an unfinished one, spends one. Each returns after 20 minutes on its own timer, with the app closed too. Playing and retrying need a life.
 - **Retry** appears after a failure and restores the opening board, supply and progress.
-- **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Play locked levels bypasses only the entry check. A win ahead of the campaign saves the best stars and earns that level’s rewards once. Skipped levels stay uncleared. The Path remembers the first gap and advances past previously cleared levels when the gap closes. Clears 001–010 award the Fool's journey fragments. Reset Levels resets campaign and help progress and refills every life.
+- **Campaign.** Clear a level to open the next. Cleared levels stay replayable. Play locked levels bypasses only the entry check. A win ahead of the campaign saves the best stars and earns that level’s rewards once. Skipped levels stay uncleared. The Path remembers the first gap and advances past previously cleared levels when the gap closes. First clears of 001, 003, 005, 007, 009, 012, 014, 016, 018 and 020 award one Fool fragment each. The last piece completes the card just before the [shuffle reveal](trumps.md#the-fool-in-the-redesign). Reset Levels resets campaign and help progress and refills every life.
 
 ## Build status
 

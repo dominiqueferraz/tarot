@@ -391,16 +391,19 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
+  Widget? _fragmentReward(String id) {
+    if (id.compareTo(FoolFragment.values.last.phase) > 0) return null;
+    final earned = _earnedFragments();
+    if (earned.length == FoolFragment.values.length) return null;
+    final fragment = FoolFragment.byPhase[id];
+    if (fragment != null) earned.add(fragment);
+    return FragmentReward(widget.artwork, fragment, earned);
+  }
+
   MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = !widget.progress.value.cleared(phase);
-    final fragment = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final fragmentReward = fragment == null
-        ? null
-        : FragmentReward(widget.artwork, fragment, {
-            ..._earnedFragments(),
-            fragment,
-          });
+    final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
         firstClear && puzzle.awardsLovers

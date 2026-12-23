@@ -484,6 +484,7 @@
   "foolFragments": "{count} de {total} fragmentos",
   "openFoolCard": "Abrir a carta do Louco",
   "resultScore": "Pontuação",
+  "journeyKeepPlaying": "Continue jogando para encontrar novos fragmentos.",
   "journeyFragmentFound": "Você obteve um fragmento.",
   "returnToPath": "Voltar ao caminho",
   "lockedPhase": "Bloqueado",

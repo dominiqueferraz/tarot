@@ -6,15 +6,15 @@ import '../artwork.dart';
 
 enum FoolFragment {
   trail('001', 2, 0),
-  sun('002', 0, 0),
-  millstream('003', 3, 1),
-  knot('004', 1, 2),
-  fare('005', 2, 1),
-  bundle('006', 1, 1),
-  channels('007', 3, 0),
-  star('008', 0, 1),
-  dog('009', 1, 0),
-  sail('010', 3, 2);
+  sun('003', 0, 0),
+  millstream('005', 3, 1),
+  knot('007', 1, 2),
+  fare('009', 2, 1),
+  bundle('012', 1, 1),
+  channels('014', 3, 0),
+  star('016', 0, 1),
+  dog('018', 1, 0),
+  sail('020', 3, 2);
 
   const FoolFragment(this.phase, this.row, this.column);
 

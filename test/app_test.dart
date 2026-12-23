@@ -28,6 +28,7 @@ import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/fool_fragments.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
@@ -214,6 +215,20 @@ void main() {
     artwork = await Artwork.load();
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
+  });
+
+  test('Fool fragments skip levels and finish just before the shuffle', () {
+    final reveal = catalog.puzzles.indexWhere((puzzle) => puzzle.awardsFool);
+    final levels = [
+      for (final (index, puzzle) in catalog.puzzles.indexed)
+        if (FoolFragment.byPhase.containsKey(puzzle.id)) index,
+    ];
+    expect(levels, hasLength(10));
+    expect(levels.first, 0);
+    expect(levels.last, reveal - 1);
+    for (var i = 1; i < levels.length; i++) {
+      expect(levels[i] - levels[i - 1], inInclusiveRange(2, 3));
+    }
   });
 
   test(
@@ -986,7 +1001,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(button);
         await tester.pumpAndSettle();
-        expect(find.text(strings.foolFragments(5, 10)), findsOneWidget);
+        expect(find.text(strings.foolFragments(3, 10)), findsOneWidget);
       },
     );
   }
@@ -1690,7 +1705,8 @@ void main() {
     for (final trace in elementReplays['002']!['clear']!.split(';')) {
       await dragStroke(tester, trace, size: catalog.puzzles[1].size);
     }
-    expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+    expect(find.text(english.journeyKeepPlaying), findsOneWidget);
+    expect(find.text(english.journeyFragmentFound), findsNothing);
     expect(
       find.widgetWithText(DialogHeading, english.puzzleIndex(2)),
       findsOneWidget,
@@ -2548,7 +2564,7 @@ void main() {
       english.lamplighterTitle,
       '525',
       english.foolChapter.toUpperCase(),
-      english.journeyFragmentFound,
+      english.journeyKeepPlaying,
       english.returnToPath,
     ]);
     expect(saves, 5);

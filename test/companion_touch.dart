@@ -94,6 +94,7 @@ void companionTouches({bool device = false}) {
         expect(checkpoint, '001');
         expect(stars, {'003': 2});
         expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+        expect(find.text(s.journeyFragmentFound), findsOneWidget);
         await tester.tap(find.text(s.returnToPath));
         await tester.pumpAndSettle();
         await launch();
