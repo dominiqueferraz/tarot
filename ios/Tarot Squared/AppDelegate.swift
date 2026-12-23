@@ -23,11 +23,11 @@ import UIKit
         name: "tarot/haptics", binaryMessenger: registrar.messenger()
       )
       haptics.setMethodCallHandler { [weak self] call, result in
-        guard call.method == "impact", let heavy = call.arguments as? Bool else {
+        guard call.method == "impact", let cue = call.arguments as? String else {
           result(FlutterMethodNotImplemented)
           return
         }
-        result(self?.playImpact(heavy: heavy) ?? false)
+        result(self?.playImpact(cue) ?? false)
       }
     }
     guard let registrar = engineBridge.pluginRegistry.registrar(forPlugin: "PlaythroughExport")
@@ -49,7 +49,16 @@ import UIKit
     }
   }
 
-  private func playImpact(heavy: Bool) -> Bool {
+  private func playImpact(_ cue: String) -> Bool {
+    let intensity: Float
+    let sharpness: Float
+    switch cue {
+    case "soft": (intensity, sharpness) = (0.45, 0.2)
+    case "shape": (intensity, sharpness) = (0.65, 0.35)
+    case "medium": (intensity, sharpness) = (0.8, 0.75)
+    case "heavy": (intensity, sharpness) = (1, 0.35)
+    default: return false
+    }
     guard CHHapticEngine.capabilitiesForHardware().supportsHaptics else { return false }
     do {
       let engine: CHHapticEngine
@@ -64,8 +73,8 @@ import UIKit
       let impact = CHHapticEvent(
         eventType: .hapticTransient,
         parameters: [
-          CHHapticEventParameter(parameterID: .hapticIntensity, value: heavy ? 1 : 0.8),
-          CHHapticEventParameter(parameterID: .hapticSharpness, value: heavy ? 0.35 : 0.75),
+          CHHapticEventParameter(parameterID: .hapticIntensity, value: intensity),
+          CHHapticEventParameter(parameterID: .hapticSharpness, value: sharpness),
         ],
         relativeTime: 0
       )

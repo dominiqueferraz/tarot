@@ -321,38 +321,56 @@ void main() {
     'Slow Mode saves the setting and slows down a Salt trace',
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
-  testWidgets(
-    'ordinary moves and powers give one haptic each through the first cascade',
-    (tester) async {
-      final impacts = <Object?>[];
-      recordIPhoneImpacts(tester, impacts);
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+  testWidgets('each move and each subsequent cascade hit gives a soft pulse', (
+    tester,
+  ) async {
+    final impacts = <Object?>[];
+    recordIPhoneImpacts(tester, impacts);
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          impacts.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
-        (call) async {
-          if (call.method == 'HapticFeedback.vibrate') {
-            impacts.add(call.arguments);
-          }
-          return null;
-        },
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          SystemChannels.platform,
-          null,
-        ),
-      );
-      await checkFirstCascadeSpeed(
-        tester,
-        loadedArt: art,
-        loadedCatalog: catalog,
-      );
-      final ios = defaultTargetPlatform == TargetPlatform.iOS;
-      final move = ios ? false : 'HapticFeedbackType.selectionClick';
-      final power = ios ? true : 'HapticFeedbackType.lightImpact';
-      expect(impacts, [move, power, move, move, power]);
-    },
-    variant: TargetPlatformVariant.mobile(),
-  );
+        null,
+      ),
+    );
+    await checkFirstCascadeSpeed(
+      tester,
+      loadedArt: art,
+      loadedCatalog: catalog,
+    );
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    final move = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
+    expect(impacts, List.filled(6, move));
+  }, variant: TargetPlatformVariant.mobile());
+  testWidgets('reduced motion spaces waves after an accessible shape release', (
+    tester,
+  ) async {
+    final impacts = <Object?>[];
+    recordIPhoneImpacts(tester, impacts);
+    final feedback = BoardFeedback((_) {});
+    feedback.update(StrokeShape.diamond);
+    feedback.release(null);
+    feedback.reducedMotionCascade(3);
+    expect(impacts, ['shape']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape', 'soft']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape', 'soft', 'soft']);
+    feedback.enabled = false;
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, hasLength(4));
+    feedback.dispose();
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   testWidgets('disabling haptics cancels pending pulses and keeps sound', (
     tester,
   ) async {
@@ -375,25 +393,20 @@ void main() {
     feedback.enabled = false;
     feedback.update(StrokeShape.diamond, at: Duration.zero);
     feedback.release(Duration.zero);
-    feedback.move(power: true);
-    feedback.place();
+    feedback.pulse();
+    feedback.reducedMotionCascade(2);
     feedback.finish(won: false);
     feedback.finish(won: true);
     feedback.enabled = true;
     await tester.pump(const Duration(milliseconds: 150));
     expect(sounds, 2);
-    expect(impacts, [
-      if (defaultTargetPlatform == TargetPlatform.iOS)
-        'HapticFeedbackType.heavyImpact'
-      else
-        null,
-    ]);
-    feedback.place();
+    expect(impacts, ['HapticFeedbackType.lightImpact']);
+    feedback.pulse();
     await tester.pump();
     feedback.finish(won: false);
     feedback.finish(won: true);
     expect(impacts.skip(1), [
-      'HapticFeedbackType.mediumImpact',
+      'HapticFeedbackType.selectionClick',
       'HapticFeedbackType.warningNotification',
       'HapticFeedbackType.successNotification',
     ]);

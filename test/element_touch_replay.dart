@@ -426,7 +426,7 @@ Future<void> checkHapticsSetting(
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    expect(impacts, [if (ios) enabled]);
+    expect(impacts, [if (ios) enabled ? 'heavy' : 'medium']);
     expect(tester.widget<SwitchListTile>(toggle).value, enabled);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
@@ -446,7 +446,7 @@ Future<void> checkHapticsSetting(
     await drag.up();
     await tester.pumpAndSettle();
     expect(impacts, [
-      if (enabled) ios ? false : 'HapticFeedbackType.selectionClick',
+      if (enabled) ios ? 'soft' : 'HapticFeedbackType.selectionClick',
     ]);
   }
   expect(saves, [false, true]);
@@ -463,8 +463,8 @@ Future<void> checkShapeHaptics(
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
   final shapePulse = defaultTargetPlatform == TargetPlatform.iOS
-      ? true
-      : 'system';
+      ? 'shape'
+      : 'HapticFeedbackType.lightImpact';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);

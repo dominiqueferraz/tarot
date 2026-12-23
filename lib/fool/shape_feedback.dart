@@ -6,6 +6,8 @@ import 'package:flutter/services.dart';
 import '../campaign/cascade_audio.dart';
 import 'stroke.dart';
 
+enum BoardImpact { soft, shape, medium, heavy }
+
 class BoardFeedback {
   BoardFeedback(this.onClose);
 
@@ -14,43 +16,65 @@ class BoardFeedback {
   final void Function(BoardSound) onClose;
   bool _enabled = true;
   Timer? _releaseTimer;
+  Timer? _cascadeTimer;
+  int _pendingWaves = 0;
 
   set enabled(bool value) {
     _enabled = value;
-    if (!value) _releaseTimer?.cancel();
+    if (!value) _cancelPulses();
   }
 
-  void dispose() => _releaseTimer?.cancel();
+  void _cancelPulses() {
+    _releaseTimer?.cancel();
+    _cascadeTimer?.cancel();
+    _pendingWaves = 0;
+  }
+
+  void dispose() => _cancelPulses();
 
   static const _haptics = OptionalMethodChannel('tarot/haptics');
 
-  static Future<void> impact({required bool heavy}) async {
+  static Future<void> impact(BoardImpact cue) async {
     if (defaultTargetPlatform == TargetPlatform.iOS) {
       try {
-        if (await _haptics.invokeMethod<bool>('impact', heavy) == true) return;
+        if (await _haptics.invokeMethod<bool>('impact', cue.name) == true) {
+          return;
+        }
       } on PlatformException {
-        return _systemImpact(heavy);
+        return _systemImpact(cue);
       }
     }
-    return _systemImpact(heavy);
+    return _systemImpact(cue);
   }
 
-  static Future<void> _systemImpact(bool heavy) =>
-      heavy ? HapticFeedback.heavyImpact() : HapticFeedback.mediumImpact();
+  static Future<void> _systemImpact(BoardImpact cue) => switch (cue) {
+    BoardImpact.soft => HapticFeedback.selectionClick(),
+    BoardImpact.shape => HapticFeedback.lightImpact(),
+    BoardImpact.medium => HapticFeedback.mediumImpact(),
+    BoardImpact.heavy => HapticFeedback.heavyImpact(),
+  };
 
-  void move({required bool power}) {
-    if (!_enabled) return;
-    if (defaultTargetPlatform == TargetPlatform.iOS) {
-      impact(heavy: power);
-    } else if (power) {
-      HapticFeedback.lightImpact();
-    } else {
-      HapticFeedback.selectionClick();
+  void pulse() {
+    if (_enabled) impact(BoardImpact.soft);
+  }
+
+  void reducedMotionCascade(int waves) {
+    if (!_enabled || waves <= 0) return;
+    _pendingWaves += waves;
+    _scheduleWave();
+  }
+
+  void _scheduleWave() {
+    if (_pendingWaves == 0 ||
+        (_releaseTimer?.isActive ?? false) ||
+        (_cascadeTimer?.isActive ?? false)) {
+      return;
     }
-  }
-
-  void place() {
-    if (_enabled) impact(heavy: false);
+    _cascadeTimer = Timer(_pulseSpacing, () {
+      _pendingWaves--;
+      pulse();
+      _scheduleWave();
+    });
   }
 
   void finish({required bool won}) {
@@ -62,11 +86,6 @@ class BoardFeedback {
     }
   }
 
-  static Future<void> _shapePulse() =>
-      defaultTargetPlatform == TargetPlatform.iOS
-      ? impact(heavy: true)
-      : HapticFeedback.vibrate();
-
   StrokeShape? _shape;
   Duration? _closedAt;
 
@@ -75,7 +94,7 @@ class BoardFeedback {
     _shape = shape;
     _closedAt = shape == null ? null : at;
     if (shape == null) return;
-    if (_enabled) _shapePulse();
+    if (_enabled) impact(BoardImpact.shape);
     onClose(
       shape == StrokeShape.diamond
           ? BoardSound.diamondClose
@@ -85,13 +104,18 @@ class BoardFeedback {
 
   void release(Duration? at) {
     final closedAt = _closedAt;
-    if (!_enabled || at == null || closedAt == null) return;
+    if (!_enabled || _shape == null) return;
     _releaseTimer?.cancel();
-    final elapsed = at - closedAt;
+    final elapsed = at == null || closedAt == null
+        ? Duration.zero
+        : at - closedAt;
     if (elapsed >= _pulseSpacing) {
-      _shapePulse();
+      impact(BoardImpact.shape);
     } else {
-      _releaseTimer = Timer(_pulseSpacing - elapsed, _shapePulse);
+      _releaseTimer = Timer(_pulseSpacing - elapsed, () {
+        impact(BoardImpact.shape);
+        _scheduleWave();
+      });
     }
   }
 }

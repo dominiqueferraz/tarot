@@ -716,7 +716,7 @@ class _ElementPageState extends State<ElementPage>
     final cell = widget.reserve!.placeRandomly(deal, tile);
     if (cell == null) return;
     widget.active?.place(tile, cell);
-    _feedback.place();
+    _feedback.pulse();
     _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
       _powerHighlights = {cell};
@@ -931,7 +931,7 @@ class _ElementPageState extends State<ElementPage>
       if (action.isShape) {
         _feedback.release(releasedAt);
       } else {
-        _feedback.move(power: action.hasAreaEffect);
+        _feedback.pulse();
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
@@ -1080,6 +1080,7 @@ class _ElementPageState extends State<ElementPage>
       setState(() => _running = null);
     }
     if (!played) return;
+    var extraWaves = action!.resolutions.skip(1).length;
     if (deal.finishCascade() case final finale?) {
       shuffled = false;
       final sounds = _cascadeSounds.stroke(
@@ -1087,6 +1088,8 @@ class _ElementPageState extends State<ElementPage>
         finale,
         widget.musicPosition?.call() ?? Duration.zero,
       );
+      if (animate) _feedback.pulse();
+      extraWaves += finale.resolutions.length;
       _playWave(animate ? sounds.first : sounds.last);
       if (animate) {
         if (!await _animateResolutions(finale, sounds) || !mounted) return;
@@ -1110,6 +1113,7 @@ class _ElementPageState extends State<ElementPage>
         _rollReserve(finale, halfRate: true);
       });
     }
+    if (!animate) _feedback.reducedMotionCascade(extraWaves);
     if (askAboutSpeed) {
       setState(() {
         _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
@@ -1156,7 +1160,10 @@ class _ElementPageState extends State<ElementPage>
           _wave = index;
           _falling = false;
         });
-        if (index > 0) _playWave(sounds[index]);
+        if (index > 0) {
+          _feedback.pulse();
+          _playWave(sounds[index]);
+        }
         evaporation.duration = hitDuration;
         await evaporation.forward(from: 0).orCancel;
       }

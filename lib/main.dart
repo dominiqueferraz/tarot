@@ -346,7 +346,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     if (_hapticsEnabled == enabled) return;
     setState(() => _hapticsEnabled = enabled);
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      BoardFeedback.impact(heavy: enabled);
+      BoardFeedback.impact(enabled ? BoardImpact.heavy : BoardImpact.medium);
     }
     _pendingHapticsSave = _pendingHapticsSave.then((_) async {
       try {
