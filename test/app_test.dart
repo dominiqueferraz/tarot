@@ -548,6 +548,9 @@ void main() {
       (Size(674, 384), FakeViewPadding(left: 36, bottom: 24)),
       (Size(599, 840), FakeViewPadding(top: 24, bottom: 20)),
       (Size(600, 840), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(669, 951), FakeViewPadding(top: 24, bottom: 24)),
+      (Size(951, 669), FakeViewPadding(top: 24, bottom: 24)),
+      (Size(818, 818), FakeViewPadding(top: 24, bottom: 20)),
       (Size(674, 720), FakeViewPadding(right: 36, top: 24, bottom: 24)),
       (Size(720, 674), FakeViewPadding(right: 36, top: 24, bottom: 24)),
       (Size(834, 1194), FakeViewPadding(top: 24, bottom: 20)),
@@ -557,7 +560,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final doubleDigitHeights = <(Size, FakeViewPadding), double>{};
-    for (final id in ['009', '010', '011', '099', '100', '101']) {
+    for (final id in ['009', '010', '011', '088', '099', '100', '101']) {
       final phase = int.parse(id);
       final puzzle = campaign.puzzles.singleWhere((puzzle) => puzzle.id == id);
       final words = puzzleWords(english, puzzle.textKey);
@@ -587,6 +590,11 @@ void main() {
           ),
         );
         final medallion = tester.getRect(badge);
+        expect(
+          medallion.size.aspectRatio,
+          closeTo(CampaignStyle.medallionAspectRatio, .001),
+          reason: reason,
+        );
         final heading = find.widgetWithText(StoryPlaque, words.title);
         final plaque = tester.getRect(heading);
         final title = tester.getRect(find.text(words.title));
@@ -597,6 +605,14 @@ void main() {
         final safeBottom =
             frame.bottom -
             media.padding.bottom * frame.height / media.size.height;
+        final panel = find.byKey(const Key('puzzle-header-rail'));
+        final rail = tester.getRect(panel);
+        final stage = tester.getRect(
+          find.byKey(tester.widget<GameplayPainting>(scene).artAnchor),
+        );
+        final split = stage.right <= tray.left;
+        final center = split ? stage.center.dx : tray.center.dx;
+        expect(rail.center.dx, closeTo(center, .01), reason: reason);
         final inline =
             media.size.shortestSide < 600 &&
             media.size.height < 720 &&
@@ -634,8 +650,6 @@ void main() {
               matching: find.byIcon(Icons.route_outlined),
             ),
           );
-          final panel = find.byKey(const Key('puzzle-header-rail'));
-          final rail = tester.getRect(panel);
           final decoration =
               tester.widget<Container>(panel).decoration! as BoxDecoration;
           final insideLeft =
@@ -652,7 +666,39 @@ void main() {
           );
           expect(map.contains(mapIcon.topLeft), isTrue, reason: reason);
           expect(map.contains(mapIcon.bottomRight), isTrue, reason: reason);
-          expect(map.width, greaterThanOrEqualTo(48), reason: reason);
+          expect(map.width, closeTo(48, .01), reason: reason);
+          final settingsButton = find.byTooltip(english.settings);
+          final settings = tester.getRect(settingsButton);
+          final gear = tester.getCenter(
+            find.descendant(
+              of: settingsButton,
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final help = tester.getCenter(
+            find.descendant(
+              of: find.byTooltip(english.howToPlay),
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final gap = gear.dx - 14.5 - plaque.right;
+          expect(gap, closeTo(14, .01), reason: reason);
+          expect(
+            help.dx - 12.5 - (gear.dx + 14.5),
+            closeTo(gap, .01),
+            reason: reason,
+          );
+          expect(
+            rail.right - 1 - (help.dx + 12.5),
+            closeTo(gap, .01),
+            reason: reason,
+          );
+          expect(plaque.right, closeTo(settings.left, .01), reason: reason);
+          expect(
+            plaque.left,
+            closeTo(map.right + medallion.width - 15, .01),
+            reason: reason,
+          );
           expect(
             map.right,
             lessThanOrEqualTo(medallion.left + .01),
@@ -664,6 +710,7 @@ void main() {
             reason: reason,
           );
         } else {
+          expect(plaque.center.dx, closeTo(center, .01), reason: reason);
           expect(
             medallion.center.dx,
             closeTo(plaque.center.dx, .01),
@@ -927,7 +974,8 @@ void main() {
       await tester.tap(play);
       await tester.pumpAndSettle();
       centered(find.byKey(const Key('element-board')));
-      centered(find.byType(StoryPlaque));
+      centered(find.byKey(const Key('puzzle-header-rail')));
+      inside(find.byType(StoryPlaque));
       inside(find.byTooltip(english.howToPlay));
       inside(find.byTooltip(english.returnToPath));
       expect(tester.takeException(), isNull);
