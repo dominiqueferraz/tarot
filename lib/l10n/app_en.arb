@@ -448,7 +448,7 @@
   "previewReaction": "Reaction after settling",
   "elementCascadeHint": "Hold the Three to see where the Two will land and fire.",
   "elementCardChainHint": "Tap the card. Watch each card it hits settle, then fire.",
-  "elementCascadeRule": "Hold a numbered card to preview a chain. Gold marks the first hit. The numbers in teal show which cards fire next. Each blast sets off the numbered cards it hits. Pieces fall between blasts, so each card fires once from where it lands. Longer chains earn more points. The final automatic chain gives no points or goal credit.",
+  "elementCascadeRule": "Hold a numbered card to preview a chain. Gold marks the first hit. The numbers in teal show which cards fire next. Each blast sets off the numbered cards it hits. Pieces fall between blasts, so each card fires once from where it lands. Longer chains earn more points. Only a win triggers the final automatic chain. It gives no points or goal credit.",
   "elementReactionPreview": "A purple diamond marks a reaction after the board settles.",
   "elementFillThree": "Fill the blank with three Cups to count all three toward the Cups goal.",
   "elementMake": "Trace matching pips into a blank card. The arrow points to the card you fill.",

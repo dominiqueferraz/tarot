@@ -59,7 +59,9 @@ void main() {
   final at = puzzle.size.parseCell;
   for (final win in [true, false]) {
     test(
-      'closing cascade keeps the ${win ? 'win' : 'loss'} and stops drawing',
+      win
+          ? 'closing cascade keeps the win and stops drawing'
+          : 'a loss leaves numbered cards in place',
       () {
         final deal = ElementDeal(fixture(rankGoals: false));
         for (final label in ['A1', 'D1', 'H2', 'A6', 'D6', 'H8']) {
@@ -68,6 +70,12 @@ void main() {
         expect(deal.finishCascade(), isNull);
         if (win) deal.progress.addAll(deal.level.goals);
         deal.moves = win ? 4 : deal.puzzle.limit;
+        if (!win) {
+          final settled = List.of(deal.board);
+          expect(deal.finishCascade(), isNull);
+          expect(deal.board, settled);
+          return;
+        }
         final moves = deal.moves;
         final stars = deal.stars;
         final progress = Map.of(deal.progress);

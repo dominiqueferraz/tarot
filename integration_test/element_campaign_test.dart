@@ -77,9 +77,10 @@ void main() {
   }
 
   testWidgets(
-    'the closing cascade fires before the results',
+    'the closing cascade fires before the win dialog',
     (tester) => checkClosingCascade(
       tester,
+      win: true,
       captureFrame: const bool.fromEnvironment('CAPTURE_CLOSING_CASCADE')
           ? (name) => captureOpening(name, gestureFrame: tester)
           : null,

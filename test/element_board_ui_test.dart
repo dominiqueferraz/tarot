@@ -199,7 +199,7 @@ void main() {
     );
   }
   testWidgets(
-    'the last move runs the closing cascade before a loss',
+    'a loss skips the closing cascade and its reserve roll',
     (tester) => checkClosingCascade(
       tester,
       loadedArt: art,

@@ -775,7 +775,12 @@ Future<void> checkClosingCascade(
   await trace.moveTo(board.topLeft + Offset(1.5, .5) * pitch);
   await trace.up();
   final burst = find.byKey(const Key('numbered-card-burst'));
-  if (!reducedMotion) {
+  if (!win) {
+    await _pumpToAnimationFrame(tester, () {
+      expect(burst, findsNothing);
+      return find.byType(PaperDialog).evaluate().isNotEmpty;
+    }, 'the loss dialog without a closing blast');
+  } else if (!reducedMotion) {
     await _pumpToAnimationFrame(
       tester,
       () => burst.evaluate().isNotEmpty,
@@ -795,7 +800,7 @@ Future<void> checkClosingCascade(
     win ? findsNothing : findsOneWidget,
   );
   expect(burst, findsNothing);
-  expect(reserve.chance, 5.625);
+  expect(reserve.chance, win ? 5.625 : 0);
 }
 
 Future<void> checkFourRefill(

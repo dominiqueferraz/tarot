@@ -1434,7 +1434,7 @@ class ElementDeal {
   }
 
   ElementStroke? finishCascade() {
-    if (!finished) return null;
+    if (!won) return null;
     final cards = _numberedCells.toSet();
     if (cards.isEmpty) return null;
     return _resolve(ElementMove.tap, [cards.first], {}, cards, finishing: true);

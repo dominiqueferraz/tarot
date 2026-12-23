@@ -439,7 +439,7 @@
   "previewReaction": "Reação após a queda",
   "elementCascadeHint": "Segure o Três para ver onde o Dois vai cair e disparar.",
   "elementCardChainHint": "Toque na carta. Cada carta atingida dispara depois de pousar.",
-  "elementCascadeRule": "Segure uma carta numerada para prever a cadeia. O dourado marca o primeiro golpe. Os números em verde-azulado indicam a ordem dos próximos disparos. Cada disparo ativa as cartas numeradas que atinge. As peças caem entre disparos e cada carta dispara uma vez de onde pousar. Cadeias mais longas valem mais pontos. A cadeia automática final não dá pontos nem avança os objetivos.",
+  "elementCascadeRule": "Segure uma carta numerada para prever a cadeia. O dourado marca o primeiro golpe. Os números em verde-azulado indicam a ordem dos próximos disparos. Cada disparo ativa as cartas numeradas que atinge. As peças caem entre disparos e cada carta dispara uma vez de onde pousar. Cadeias mais longas valem mais pontos. Só a vitória ativa a cadeia automática final. Ela não dá pontos nem avança os objetivos.",
   "elementReactionPreview": "Um losango roxo marca uma reação depois que as peças se acomodam.",
   "elementFillThree": "Preencha a carta com três Copas. As três contam para o objetivo de Copas.",
   "elementMake": "Ligue símbolos do mesmo naipe até uma carta em branco. A seta aponta para a carta que você vai preencher.",

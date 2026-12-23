@@ -149,8 +149,14 @@ void main() {
         }
         final progress = Map.of(d.progress);
         final moves = d.moves;
-        d.finishCascade();
-        expect(d.board.any((tile) => tile.numbered), isFalse);
+        if (d.won) {
+          d.finishCascade();
+          expect(d.board.any((tile) => tile.numbered), isFalse);
+        } else {
+          final settled = List.of(d.board);
+          expect(d.finishCascade(), isNull);
+          expect(d.board, settled);
+        }
         expect(d.progress, progress);
         expect(d.moves, moves);
         expect(d.stars, expectedStars);
