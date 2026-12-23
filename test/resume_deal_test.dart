@@ -423,6 +423,43 @@ void main() {
     },
   );
 
+  test('a saved diamond refill survives migration and another save', () async {
+    final puzzle = catalog.puzzles[17];
+    final old = ElementDeal(puzzle, legacyDiamondMoves: 6);
+    final current = ElementDeal(puzzle);
+    final actions = <List<Object>>[];
+    for (final step in [
+      'B5 C5 C4',
+      'A3 B3',
+      'G5 G6',
+      'F6 E6',
+      'F6 F5',
+      'G5 F5',
+    ]) {
+      final path = step.split(' ').map(puzzle.size.parseCell).toList();
+      expect(old.play(path), isTrue);
+      expect(current.play(path), isTrue);
+      actions.add([path, false, false]);
+    }
+    expect(old.board, isNot(current.board));
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([9, '018', actions, null, 15, 0, 0, 0, 0, 0]),
+      catalog,
+      17,
+      (value) async => saved = value,
+    )!;
+    expect(active.elements.board, old.board);
+    final next = old.options().first.path;
+    expect(old.play(next), isTrue);
+    expect(active.elements.play(next), isTrue);
+    active.move(next);
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 17, null)!.elements;
+    expect(restored.board, old.board);
+    expect(restored.legacyDiamondMoves, 6);
+  });
+
   test('old mixed hits replay only for the saved moves', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[24], 9);
     final old = ElementDeal(puzzle, legacySparkMoves: 2);

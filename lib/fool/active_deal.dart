@@ -38,6 +38,7 @@ class ActiveDeal {
     required int legacySparkMoves,
     required int legacyStoneMoves,
     required int legacyFireMoves,
+    required int legacyDiamondMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = ElementDeal(
          board,
@@ -55,6 +56,7 @@ class ActiveDeal {
          legacySparkMoves: legacySparkMoves,
          legacyStoneMoves: legacyStoneMoves,
          legacyFireMoves: legacyFireMoves,
+         legacyDiamondMoves: legacyDiamondMoves,
          refillSeed: refillSeed,
        );
 
@@ -149,6 +151,7 @@ class ActiveDeal {
         'legacySparkMoves': deal.legacySparkMoves,
         'legacyStoneMoves': deal.legacyStoneMoves,
         'legacyFireMoves': deal.legacyFireMoves,
+        'legacyDiamondMoves': deal.legacyDiamondMoves,
         'goals': {
           for (final goal in deal.level.goals.entries)
             goal.key.name: goal.value,
@@ -222,20 +225,36 @@ class ActiveDeal {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
       };
-      final (checkpoint, pace, stoneMoves, fireMoves) = switch (data) {
+      final (
+        checkpoint,
+        pace,
+        stoneMoves,
+        fireMoves,
+        diamondMoves,
+      ) = switch (data) {
+        [13, ...final fields, String name, int stone, int fire, int diamonds]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          (
+            [9, ...fields],
+            RefillPace.values.byName(name),
+            stone,
+            fire,
+            diamonds,
+          ),
         [12, ...final fields, String name, int stone, int fire]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), stone, fire),
+          ([9, ...fields], RefillPace.values.byName(name), stone, fire, null),
         [11, ...final fields, String name, int stone]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), stone, null),
+          ([9, ...fields], RefillPace.values.byName(name), stone, null, null),
         [10, ...final fields, String name]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), null, null),
-        _ => (data, RefillPace.standard, null, null),
+          ([9, ...fields], RefillPace.values.byName(name), null, null, null),
+        _ => (data, RefillPace.standard, null, null, null),
       };
       final (
         version,
@@ -403,6 +422,8 @@ class ActiveDeal {
       if (fire < stone || fire > _paidMoves(actions)) return null;
       if (version >= 20 && stoneMoves == null) return null;
       if (version >= _currentBoardVersion && fireMoves == null) return null;
+      final diamonds = diamondMoves ?? _paidMoves(actions);
+      if (diamonds < fire || diamonds > _paidMoves(actions)) return null;
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       final progress = CampaignProgress(catalog, unlocked, savedStars);
       if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
@@ -433,6 +454,7 @@ class ActiveDeal {
           legacySparkMoves: sparkMoves,
           legacyStoneMoves: stone,
           legacyFireMoves: fire,
+          legacyDiamondMoves: diamonds,
         );
         for (final action in actions) {
           final copy = switch (action) {
@@ -574,7 +596,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    12,
+    13,
     puzzle.id,
     _actions,
     elements.refillSeed,
@@ -587,6 +609,7 @@ class ActiveDeal {
     elements.pace.name,
     elements.legacyStoneMoves,
     elements.legacyFireMoves,
+    elements.legacyDiamondMoves,
   ];
 
   void checkpoint() {

@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (15 / 15 / 25 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (19 / 18 / 35 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (13 / 13 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
+**Kitten · [winning routes](README.md#companion-playtests).** 026 (17 / 22 / 28 moves) — Choose whether to fill the blank before leading the kitten across the tram depot. 033 (15 / 15 / 27 moves) — Lead the kitten past the Three or fire it to open the route to the hat. 040 (19 / 18 / 35 moves) — Follow the Swords down column A or form a card to draw the kitten closer. 047 (13 / 13 / 22 moves) — Sweep the lower rectangle before leading the kitten across the top.
 
 ## Element campaign
 
@@ -53,7 +53,7 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 025 | 13★★★ | 12★★★ | 12★★★ | C5 → C2 C1 | 36★† | 2 Salt, 2 Sulfur, 3 Twos | 31★ | 12 / 13 |
+| 025 | 13★★★ | 12★★★ | 12★★★ | C5 → C2 C1 | 36★† | 2 Salt, 2 Sulfur, 3 Twos | 25★★ | 12 / 13 |
 | 026 | 18★★★ | 33★ | 33★ | E1 E2 D2 → E1 F1 F3 E3 E1 | 36★† | 8 Salt, 6 Sulfur, 3 Threes | 33★ | 33 / 18 |
 | 027 | 10★★★ | 10★★★ | 10★★★ | A3 B3 C3 D3 E3 → E3 | 35★† | 3 Salt, 8 Sulfur, 3 Fours | 10★★★ | 10 / 18 |
 | 028 | 16★★★ | 25★† | 25★† | A2 B2 B6 A6 A2 → F2 | 25★† | 13 Salt, 11 Sulfur, 3 Threes | 25★† | 25 / 16 |
@@ -66,7 +66,7 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 | 035 | 12★★★ | 14★★ | 16★★ | E5 F5 F6 E6 E5 → G2 F2 F1 | 20★† | 1 Salt, 2 Sulfur, 3 Threes, 2 Walls | 16★★ | 14 / 15 |
 | 036 | 13★★★ | 14★★★ | 14★★★ | E4 → G4 G5 | 26★† | 10 Salt, 9 Sulfur, 5 Threes, 3 Walls | 22★ | 14 / 14 |
 | 037 | 18★★★ | 18★★★ | 25★ | F3 → B1 C1 | 31★† | 11 Salt, 11 Sulfur, 4 Fours | 31★† | 18 / 18 |
-| 038 | 16★★★ | 25★ | 31★† | D1 E1 F1 → A2 E2 E3 A3 A2 | 31★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 31 / 14 |
+| 038 | 16★★★ | 25★ | 30★ | D1 E1 F1 → A2 E2 E3 A3 A2 | 31★† | 4 Salt, 7 Sulfur, 3 Twos, 2 Walls | 18★★★ | 30 / 14 |
 | 039 | 15★★★ | 16★★★ | 18★★ | F1 F2 E2 → B2 C2 C3 | 24★† | 11 Salt, 9 Sulfur | 19★★ | 16 / 18 |
 | 040 | 20★★★ | 15★★★ | 22★★★ | A4 A3 A2 B2 → C4 C3 D3 E3 | 35★† | 10 Salt, 9 Sulfur, 4 Fours, 3 Walls | 32★ | 15 / 18 |
 | 041 | 20★★★ | 20★★★ | 22★★ | B3 A3 A2 B2 → A4 D4 D5 A5 A4 | 30★† | 12 Salt, 11 Sulfur, 6 Threes | 20★★★ | 25 / 21 |

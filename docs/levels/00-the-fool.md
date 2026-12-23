@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (18 / 23 / 36 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (8 / 12 / 10 moves) — Use the opening diamond to work on Salt before heading for the corner.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (19 / 27 / 35 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (8 / 12 / 10 moves) — Use the opening diamond to work on Salt before heading for the corner.
 
 All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -65,13 +65,13 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 015 | 18★★★ | 28★ | 18★★★ | C5 C4 → A4 B4 | 29★† | 8 Salt, 9 Coins | 18★★★ | 18 / 28 |
 | 016 | 8★★★ | 9★★★ | 8★★★ | E5 D5 D6 → B5 C6 B7 A6 B5 | 36★† | 8 Salt, 4 Twos | 34★ | 32 / 8 |
 | 017 | 11★★★ | 14★★★ | 15★★★ | A2 D2 D5 A5 A2 → B3 F3 F4 B4 B3 | 34★† | 8 Salt, 3 Threes | 15★★★ | 14 / 11 |
-| 018 | 12★★★ | 15★★★ | 12★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 33★† | 4 Salt, 11 Swords | 25★★ | 15 / 12 |
+| 018 | 12★★★ | 15★★★ | 12★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 33★† | 3 Salt, 8 Swords | 25★★ | 15 / 12 |
 | 019 | 11★★★ | 10★★★ | 11★★★ | C5 → D4 E5 D6 C5 D4 | — | 3 Salt, 4 Threes | 10★★★ | 11 / 23 |
 | 020 | 4★★★ | 31★ | 31★ | C4 C5 B5 → C3 | — | 6 Salt, 3 Threes | 31★ | 31 / 4 |
-| 021 | 10★★★ | 8★★★ | 10★★★ | E2 G4 E6 C4 E2 → E2 F2 | 36★† | 9 Salt, 3 Twos | 21★★★ | 17 / 10 |
+| 021 | 10★★★ | 8★★★ | 10★★★ | E2 G4 E6 C4 E2 → E2 F2 | 36★† | 9 Salt, 3 Twos | 21★★★ | 22 / 10 |
 | 022 | 7★★★ | 24★★ | 13★★★ | D3 D4 D5 E5 → E5 | 31★† | 1 Salt, 3 Threes | 24★★ | 13 / 7 |
-| 023 | 9★★★ | 36★† | 12★★★ | E3 E4 E5 → B2 C2 | 36★† | 3 Salt, 2 Fours | 7★★★ | 12 / 21 |
-| 024 | 6★★★ | 8★★★ | 6★★★ | G3 F3 F4 F5 G5 → G5 | 24★† | 7 Salt, 2 Fours | — | 20 / 6 |
+| 023 | 9★★★ | 36★† | 12★★★ | E3 E4 E5 → B2 C2 | 36★† | 3 Salt, 2 Fours | 7★★★ | 12 / 24 |
+| 024 | 6★★★ | 8★★★ | 6★★★ | G3 F3 F4 F5 G5 → G5 | 24★† | 9 Salt, 3 Fours | — | 19 / 6 |
 
 The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.
 

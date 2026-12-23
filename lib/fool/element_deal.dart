@@ -156,6 +156,7 @@ class ElementDeal {
     this.legacySparkMoves = 0,
     this.legacyStoneMoves = 0,
     this.legacyFireMoves = 0,
+    this.legacyDiamondMoves = 0,
     this.legacyMercury = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
@@ -182,6 +183,7 @@ class ElementDeal {
   final int legacySparkMoves;
   final int legacyStoneMoves;
   final int legacyFireMoves;
+  final int legacyDiamondMoves;
   final bool legacyMercury;
   bool _burnsThroughSalt(ElementMove kind) =>
       kind == ElementMove.spark &&
@@ -1675,6 +1677,7 @@ class ElementDeal {
     legacySparkMoves: legacySparkMoves,
     legacyStoneMoves: legacyStoneMoves,
     legacyFireMoves: legacyFireMoves,
+    legacyDiamondMoves: legacyDiamondMoves,
     legacyMercury: legacyMercury,
   );
 
@@ -1958,7 +1961,7 @@ class ElementDeal {
   }
 
   void _reduceFollowUpSquares(List<ElementTile> before) {
-    if ((_seed >>> 8) % 20 == 0) return;
+    if (_oneInTwenty) return;
     for (final shape in outlines) {
       if (shape.diamond || !_matching(shape)) continue;
       for (final cell in shape.path.take(4)) {
@@ -2469,8 +2472,12 @@ class ElementDeal {
     return tile.grain || tile.isIron ? 1 / tile.hits : 1;
   }
 
+  bool get _oneInTwenty => (_seed >>> 8) % 20 == 0;
+
   bool _canDealDiamond(ElementStroke previous) =>
-      level.diamondPractice || !previous.isShape && moves % 3 == 0;
+      level.diamondPractice ||
+      !previous.isShape &&
+          (moves <= legacyDiamondMoves ? moves % 3 == 0 : _oneInTwenty);
 
   bool rescueRefill(Set<int> incoming, ElementStroke previous) {
     final slots = incoming
@@ -3043,7 +3050,9 @@ class ElementDeal {
                           _owed(tile.goalKey) > 0,
                     ));
         if (advancesGoal) priority += 2;
-        final preferDiamond = moves % 3 == 0;
+        final preferDiamond = practiceDiamonds
+            ? moves % 3 == 0
+            : _canDealDiamond(previous);
         if (puzzle.allowsDiamonds && o.diamond == preferDiamond) priority++;
       } else if (practiceDiamonds && o.diamond) {
         priority = scoringSuits.contains(suit) ? 2 : 1;

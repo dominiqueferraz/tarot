@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
@@ -82,6 +83,37 @@ void main() {
       );
     },
   );
+
+  test('rescue and recovery accept the same one in twenty diamond rolls', () {
+    final puzzle = catalog.puzzles[17];
+    final tips = 'D2 E3 D4 C3'.split(' ').map(puzzle.size.parseCell).toList();
+    for (final turn in [1, 2, 3]) {
+      var completed = 0;
+      for (var bucket = 0; bucket < 20; bucket++) {
+        final deal = ElementDeal(puzzle, refillSeed: bucket << 8)..moves = turn;
+        final trace = deal.inspect(
+          'B5 C5 C4'.split(' ').map(puzzle.size.parseCell).toList(),
+        )!;
+        deal.board.fillRange(0, deal.board.length, ElementTile.water);
+        for (final tip in tips) {
+          deal.board[tip] = ElementTile.sword;
+        }
+        deal.board[tips.first] = ElementTile.cup;
+        deal.rescueRefill({tips.first}, trace);
+        final rescued = deal.board[tips.first] == ElementTile.sword;
+        deal.board[tips.first] = ElementTile.cup;
+        deal.guideRefill(
+          {tips.first},
+          trace,
+          helpRefill: true,
+          practiceDiamonds: false,
+        );
+        expect(deal.board[tips.first] == ElementTile.sword, rescued);
+        if (rescued) completed++;
+      }
+      expect(completed, 1);
+    }
+  });
 
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;

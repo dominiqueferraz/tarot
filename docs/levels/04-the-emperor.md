@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 108 (18 / 24 / 18 moves) — Line up the ram with the Iron before turning toward the pen. 113 (11 / 15 / 13 moves) — Charge from A5 through B5 and C5 to strike D5. 118 (15 / 20 / 27 moves) — Take the ram down the left edge and keep the middle open for Fours.
+**Ram · [winning routes](README.md#companion-playtests).** 103 (18 / 24 / 27 moves) — Choose a Cup route from A1 while leaving the right flank open for Iron. 108 (18 / 24 / 18 moves) — Line up the ram with the Iron before turning toward the pen. 113 (11 / 34 / 13 moves) — Charge from A5 through B5 and C5 to strike D5. 118 (15 / 20 / 27 moves) — Take the ram down the left edge and keep the middle open for Fours.
 
 ## Authored playtest deals
 
@@ -40,7 +40,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 101 | 16★★★ | 24★★ | 16★★★ | F1 F2 → B3 C3 | 35★† | 7 Salt, 7 Sulfur, 2 Iron | 29★ | 24 / 16 |
-| 102 | 22★★★ | 25★★ | 23★★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 35★† | 24 / 23 |
+| 102 | 22★★★ | 25★★ | 28★★ | D4 → D4 D3 | 35★† | 6 Salt, 8 Sulfur, 5 Threes, 3 Iron | 35★† | 24 / 28 |
 | 103 | 10★★★ | 19★★ | 15★★★ | C5 D5 D4 C4 → G4 | 25★† | 8 Salt, 3 Fours, 3 Iron | 15★★★ | 19 / 10 |
 | 104 | 14★★★ | 14★★★ | 14★★★ | D3 → E1 D1 C1 | 21★† | 3 Salt, 2 Sulfur, 4 Threes, 1 Iron, 3 Copper | 14★★★ | 15 / 17 |
 | 105 | 14★★★ | 20★★ | 14★★★ | E3 E2 D2 C2 B2 B1 → B2 | 28★† | 5 Salt, 7 Sulfur, 2 Fives, 1 Iron | 14★★★ | 20 / 14 |
@@ -49,7 +49,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | 108 | 14★★★ | 19★★ | 17★★★ | E5 F5 → C2 | — | 3 Salt, 5 Sulfur, 4 Fours, 3 Iron | 26★ | 19 / 18 |
 | 109 | 9★★★ | 14★† | 14★† | E5 → F2 F1 | 14★† | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 14★† | 12 / 9 |
 | 110 | 16★★★ | 18★★ | 18★★ | D2 → B3 | 25★† | 10 Salt, 3 Sulfur, 2 Iron | 20★★ | 18 / 16 |
-| 111 | 18★★★ | 19★★ | 21★★ | B1 A1 → B1 C1 | 28★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 22★★ | 19 / 18 |
+| 111 | 18★★★ | 19★★ | 27★ | B1 A1 → B1 C1 | 28★† | 9 Salt, 9 Sulfur, 5 Twos, 3 Iron | 22★★ | 19 / 18 |
 | 112 | 12★★★ | 16★★★ | 16★★★ | F4 F3 → E1 F1 | 27★† | 6 Salt, 5 Sulfur, 3 Fours, 3 Iron | 18★★★ | 16 / 12 |
 | 113 | 11★★★ | 13★★★ | 13★★★ | E2 D2 D1 C1 C2 → B2 B1 A1 | 24★† | 2 Fours, 2 Iron | 13★★★ | 13 / 13 |
 | 114 | 16★★★ | 23★★★ | 18★★★ | D5 C5 B5 → C1 D1 | 36★† | 1 Salt, 2 Sixes, 3 Iron | 36★† | 23 / 16 |
@@ -65,7 +65,7 @@ Every deal asks for Salt, Sulfur, Iron sections and the listed rank or suit. Pow
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
 | 108 | Popess | 19★★ | 27★† | F6 on move 6 |
-| 111 | Emperor | 21★★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
+| 111 | Emperor | 27★ or 19★★★ | 29★ | D4 on move 1 or D5 on move 2 |
 | 112 | Emperor | 19★★ | 26★ | B3 on move 2 |
 | 113 | Emperor | 14★★★ | 22★ | C2 on move 1 |
 | 114 | Popess | 23★★★ | 36★† | F5 on move 2 |

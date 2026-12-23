@@ -49,26 +49,26 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 13 |
-| 052 | 14★★★ | 14★★★ | 14★★★ | D1 C1 → D3 E3 F3 | 24★† | 8 Salt, 7 Sulfur, 5 Threes | 24★† | 13 / 14 |
+| 052 | 14★★★ | 14★★★ | 14★★★ | D1 C1 → D3 E3 F3 | 24★† | 9 Salt, 7 Sulfur, 5 Threes | 24★† | 13 / 14 |
 | 053 | 15★★★ | 22★★ | 22★★ | B3 → E2 | 32★† | 6 Salt, 8 Sulfur, 2 Walls, 4 Fours | 31★ | 15 / 21 |
 | 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 20★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 20 |
 | 055 | 16★★★ | 17★★★ | 17★★★ | C2 B2 B1 C1 → C2 | 26★† | 9 Salt, 7 Sulfur, 5 Threes | 16★★★ | 16 / 17 |
 | 056 | 10★★★ | 12★★★ | 10★★★ | A4 → E4 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 29★ | 12 / 10 |
-| 057 | 12★★★ | 23★ | 12★★★ | C2 B2 → B3 | 27★† | 3 Salt, 2 Sulfur | 12★★★ | 12 / 23 |
+| 057 | 12★★★ | 26★ | 12★★★ | C2 B2 → B3 | 27★† | 3 Salt, 2 Sulfur | 12★★★ | 12 / 26 |
 | 058 | 18★★★ | 18★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 27★† | 13 Salt, 11 Sulfur, 4 Threes | 25★ | 18 / 21 |
 | 059 | 22★★★ | 20★★★ | 21★★★ | A4 A5 B5 → C3 | 34★† | 11 Salt, 11 Sulfur, 6 Fours | 20★★★ | 20 / 22 |
-| 060 | 17★★★ | 20★★ | 19★★★ | F2 → B1 C1 | 29★† | 7 Salt, 5 Sulfur, 5 Twos | 29★† | 20 / 29 |
+| 060 | 17★★★ | 20★★ | 22★★ | F2 → B1 C1 | 29★† | 7 Salt, 5 Sulfur, 5 Twos | 27★ | 20 / 24 |
 | 061 | 6★★★ | 17★★★ | 14★★★ | A1 B1 C1 → G3 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 23★★★ | 17 / 6 |
 | 062 | 12★★★ | 16★★★ | 11★★★ | B2 B3 A3 A4 B4 C4 → C4 | 36★† | 8 Salt, 5 Sulfur, 3 Fives | 36★† | 16 / 12 |
-| 063 | 17★★★ | 23★★★ | 18★★★ | B2 C2 D2 → B3 | 36★† | 1 Salt, 3 Sulfur, 3 Walls, 4 Fours | 32★ | 17 / 18 |
+| 063 | 17★★★ | 19★★★ | 18★★★ | B2 C2 D2 → B3 | 36★† | 4 Salt, 9 Sulfur, 3 Walls, 5 Fours | 32★ | 17 / 18 |
 | 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
 | 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
 | 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 24★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
 | 067 | 8★★★ | 12★ | 12★ | C4 → B2 C2 | 13★† | 10 Salt, 4 Sulfur, 3 Threes | 12★ | 12 / 13 |
 | 068 | 15★★★ | 15★★★ | 18★★★ | D8 D7 D6 E6 F6 → D2 | 27★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 23★ | 18 / 23 |
 | 069 | 16★★★ | 14★★★ | 14★★★ | D2 C2 C1 → E3 D3 D2 | 28★† | 11 Salt, 10 Sulfur, 3 Fives | 24★ | 14 / 16 |
-| 070 | 17★★★ | 18★★★ | 18★★★ | F2 → A2 B2 B1 | 31★† | 13 Salt, 9 Sulfur, 5 Threes | 26★ | 18 / 18 |
-| 071 | 11★★★ | 16★★★ | 32★† | D3 D2 D1 → C1 E3 C5 A3 C1 | 32★† | 3 Salt, 7 Sulfur, 2 Fours | 29★ | 11 / 32 |
+| 070 | 17★★★ | 18★★★ | 18★★★ | F2 → A2 B2 B1 | 31★† | 13 Salt, 11 Sulfur, 5 Threes | 26★ | 18 / 18 |
+| 071 | 11★★★ | 16★★★ | 28★ | D3 D2 D1 → C1 E3 C5 A3 C1 | 32★† | 3 Salt, 7 Sulfur, 2 Fours | 29★ | 11 / 28 |
 | 072 | 19★★★ | 20★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 29★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 19 / 20 |
 | 073 | 18★★★ | 15★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 15 / 18 |
 | 074 | 18★★★ | 15★★★ | 16★★★ | E1 D1 D2 D3 D4 → C3 B3 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 27★† | 15 / 15 |

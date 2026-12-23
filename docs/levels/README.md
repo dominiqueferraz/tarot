@@ -147,6 +147,17 @@ The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,
 
 The [move-order checks](../../test/element_move_orders_test.dart) verified a winning alternative at each free reference turn and two scoring strokes in either order on all 160 boards. The [touch replay](../../test/element_board_ui_test.dart) cleared 001–160 at 393 × 852 logical pixels using the Android widget configuration with reduced motion. The engraved Orchard Gate animation was checked separately with motion enabled. These checks did not cover physical devices.
 
+### Assisted diamonds
+
+The [refill rule](../mechanics.md#playable-fool-prologue) controls when assistance can complete a diamond. To measure what players actually see, four simulated average players played the campaign with decision seeds 0, 1, 10000 and 10001. Each run carried practice and pace between deals and used the campaign audit’s refill draws. Count each decision after at least one free move on a board with diamonds unlocked, excluding the practice level. Include shapes made by gravity or kept from earlier turns.
+
+| Assistance rule | Decisions with a diamond | All eligible decisions | Share |
+|---|---:|---:|---:|
+| Every third move | 1,207 | 12,414 | 9.72% |
+| One in twenty | 1,062 | 12,373 | 8.58% |
+
+Both samples use the same catalog with 28 companion deals, one pip per stone hit and connected fire at every stage. The [blind audit](../../test/element_play_calibration_test.dart) informed the supply changes. The revision replaces selected refill seeds on 020, 035, 061 and 064. Levels 047 and 092 each draw from eight refill seeds. The layouts, goals and move limits stay the same. The repeat audit recorded 64,734 wins in 81,920 attempts. All 160 boards met their target bands. The same two cohorts informed the adjustments, so these results describe simulated play on the tuned catalog.
+
 ### Follow-up squares
 
 After a square or rectangle, the [refill check](../mechanics.md#playable-fool-prologue) aims for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.
