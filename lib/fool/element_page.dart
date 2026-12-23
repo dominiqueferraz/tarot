@@ -3443,7 +3443,7 @@ class _ElementSign extends CustomPainter {
     canvas.translate(size.width / 2 + .33 * side, size.height / 2 - .31 * side);
     canvas.scale(side);
     final pen = Paint()
-      ..color = const Color(0xff8b9093)
+      ..color = const Color(0x998b9093)
       ..strokeWidth = .04
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
