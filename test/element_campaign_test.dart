@@ -41,9 +41,37 @@ void main() {
       }
     }
   });
+  test('the first puppy routes after High Water need multiple leads', () {
+    final live = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    for (final number in [9, 17]) {
+      final deal = ElementDeal(live.puzzles[number - 1]);
+      final leads = deal
+          .options(traceDepth: 12, includeShapes: false)
+          .where(deal.leadsCompanion);
+      expect(leads, isNotEmpty);
+      expect(leads.any((move) => move.path.last == deal.homeCell), isFalse);
+    }
+  });
+  test('the Four lesson leaves both objectives in play', () {
+    final deal = ElementDeal(catalog.puzzles[22]);
+    for (final path in deal.level.guide) {
+      expect(deal.play(path), isTrue);
+    }
+    expect(deal.progress[ElementTile.four], 1);
+    expect(
+      deal.level.goals[ElementTile.salt]! - deal.progress[ElementTile.salt]!,
+      7,
+    );
+  });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;
-    for (final (index, puzzle) in catalog.puzzles.indexed) {
+    final live = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    expect(live.puzzles[16].difficulty, PuzzleDifficulty.hard);
+    for (final (index, puzzle) in live.puzzles.indexed) {
       if (puzzle.difficulty == PuzzleDifficulty.normal) continue;
       expect(index, greaterThanOrEqualTo(11), reason: puzzle.id);
       expect(index - previous, greaterThanOrEqualTo(5), reason: puzzle.id);

@@ -574,6 +574,36 @@ void main() {
     expect(resumed.elements.fallRows, active.elements.fallRows);
   });
 
+  test('opening deals keep their earlier goals and doors until restart', () {
+    for (final (id, version, goal, quota, home) in [
+      ('009', 26, ElementTile.coin, 20, 'E5'),
+      ('017', 26, ElementTile.salt, 6, 'D5'),
+      ('021', 25, ElementTile.salt, 9, null),
+      ('023', 25, ElementTile.salt, 11, null),
+    ]) {
+      final phase = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        phase,
+        null,
+      )!;
+      final original = active.elements;
+      expect(original.level.goals[goal], quota);
+      expect(original.puzzle.limit, 36);
+      expect(original.puzzle.difficulty, PuzzleDifficulty.normal);
+      if (home != null) {
+        expect(original.homeCell, original.size.parseCell(home));
+      }
+      if (id == '023') {
+        expect(original.board[original.size.parseCell('F6')], ElementTile.cup);
+      }
+      active.restart();
+      expect(active.elements.puzzle, catalog.puzzles[phase]);
+      expect(active.elements.puzzle, isNot(original.puzzle));
+    }
+  });
+
   test('version eleven retains its rank and opening until retry', () {
     final active = ActiveDeal.restore(
       '[9,"017",[],null,11,0,0,0,0,0]',

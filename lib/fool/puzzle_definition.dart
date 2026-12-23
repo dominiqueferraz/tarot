@@ -569,6 +569,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final openingOverrides = _object(
+      savedDealOverrides['26'] ?? const <String, dynamic>{},
+      'previous opening boards',
+    );
     final previousDeals = _object(
       savedDealOverrides['24'] ?? const <String, dynamic>{},
       'previous Salt boards',
@@ -599,12 +603,23 @@ class PuzzleCatalog {
             'Puzzle IDs must be unique and nonempty.',
           );
         }
-        final override = previousDeals[puzzle.id];
-        final previousDefinition = override == null
+        final priorOpening = openingOverrides[puzzle.id];
+        final oldDefinition = priorOpening == null
             ? definition
-            : {...definition, ..._object(override, 'previous Salt board')};
-        final previousPuzzle = override == null
+            : {...definition, ..._object(priorOpening, 'previous opening')};
+        final oldPuzzle = priorOpening == null
             ? puzzle
+            : PuzzleDefinition._read(
+                oldDefinition,
+                allowsDiamonds: allowsDiamonds,
+              );
+        final override = previousDeals[puzzle.id];
+        final changed = override != null || priorOpening != null;
+        final previousDefinition = override == null
+            ? oldDefinition
+            : {...oldDefinition, ..._object(override, 'previous Salt board')};
+        final previousPuzzle = override == null
+            ? oldPuzzle
             : PuzzleDefinition._read(
                 previousDefinition,
                 allowsDiamonds: allowsDiamonds,
@@ -624,7 +639,10 @@ class PuzzleCatalog {
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
-          final previousCompanion = settings['beforeEscapes'];
+          final previousCompanion = _object(
+            previousDefinition['companion'],
+            'companion',
+          )['beforeEscapes'];
           final beforeEscapes = {
             ...previousDefinition,
             if (previousCompanion != null)
@@ -672,6 +690,10 @@ class PuzzleCatalog {
               ...board,
               'activeCompanion': animal,
               'moves': settings['moves'] ?? board['moves'],
+              if (settings['difficulty'] case final String tier)
+                'difficulty': tier,
+              if (settings['saltEvery'] case final int interval)
+                'saltEvery': interval,
               if (settings['suggestions'] case final List routes)
                 'suggestions': routes,
               if (settings['saltStock'] case final int stock)
@@ -685,18 +707,19 @@ class PuzzleCatalog {
           }
 
           puzzles.add(withCompanion(definition));
-          if (override != null) {
+          if (priorOpening != null) {
+            savedDeals[(26, puzzle.id)] = withCompanion(oldDefinition);
+          }
+          if (changed) {
             savedDeals[(24, puzzle.id)] = withCompanion(previousDefinition);
           }
-          if (previousCompanion != null || override != null) {
+          if (previousCompanion != null || changed) {
             savedDeals[(23, puzzle.id)] = withCompanion(beforeEscapes);
           }
-          if (previousFire != null ||
-              previousCompanion != null ||
-              override != null) {
+          if (previousFire != null || previousCompanion != null || changed) {
             savedDeals[(21, puzzle.id)] = withCompanion(beforeFire);
           }
-          if (override != null ||
+          if (changed ||
               prior != null ||
               previousFire != null ||
               previousCompanion != null) {
@@ -704,7 +727,8 @@ class PuzzleCatalog {
             savedDeals[(18, puzzle.id)] ??= old;
             savedDeals[(19, puzzle.id)] = old;
           }
-          savedDeals[(25, puzzle.id)] = puzzle;
+          savedDeals[(27, puzzle.id)] = puzzle;
+          savedDeals[(25, puzzle.id)] = oldPuzzle;
           savedDeals[(22, puzzle.id)] = previousPuzzle;
           savedDeals[(20, puzzle.id)] = previousPuzzle;
           for (var version = 1; version <= 15; version++) {
@@ -712,7 +736,8 @@ class PuzzleCatalog {
           }
         } else {
           puzzles.add(puzzle);
-          if (override != null) {
+          if (priorOpening != null) savedDeals[(25, puzzle.id)] = oldPuzzle;
+          if (changed) {
             for (var version = 1; version <= 22; version++) {
               savedDeals[(version, puzzle.id)] = previousPuzzle;
             }

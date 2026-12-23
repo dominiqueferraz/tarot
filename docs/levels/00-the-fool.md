@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (6 / 10 / 6 moves) — Lead the puppy across the Swords early or save the trip until the Coins are nearly collected. 017 (21 / 22 / 16 moves) — Lead from G1 along the Swords and keep the blanks free for Twos. 022 (13 / 11 / 18 moves) — Use the opening diamond to work on Salt before heading for the corner.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (13 / 19 / 12 moves) — Cross the Swords to E5 and turn south for F7. The first route gets home on moves 3 and 11. The second collects the Coins first and finishes at the door. 017 (14 / 24 / 16 moves) — Lead from G1 down column C and recover from the escape, or finish both counters first and reach C6 on the last move. The first and third routes earn three stars. 022 (13 / 11 / 18 moves) — Use the opening diamond to work on Salt before heading for the corner.
 
 All 24 levels are authored. They have fixed openings and move limits. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -20,7 +20,7 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 006 · A Fair Fare | Practice | Wands | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
 | 007 · Quay at Dusk | Practice | Swords | Choose a blank for a card whose footprint can reach distant Swords. |
 | 008 · The Broken Jetty | Combination | Coins | Use the cross at the bend or the diagonals across the banks to reach Coins. |
-| 009 · Night Fishing | Reprise | Coins | Keep a Three for a refill or tap now to collect more Coins. |
+| 009 · Night Fishing | Reprise | Puppy, Coins | Move the puppy through the middle before the Coins sweep, or leave the corridor open and escort it after scoring. |
 | 010 · Market Day | Combination | Wands | Look for new Wands corners after each sweep. |
 | 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
 | 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. |
@@ -28,13 +28,13 @@ All 24 levels are authored. They have fixed openings and move limits. Free-play 
 | 014 · The Night Cord | Twist | Salt, Twos | Decide which vertical pair to clear first and which to soften with a Two. |
 | 015 · The Bank Path | Rest | Salt, Coins | Work from F1–F2 or A4–B4, then look for Coin corners. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
-| 017 · The Broken Road | Practice | Puppy, Salt, Threes | Work the Salt pairs on opposite banks. Use the Two at E4 to reach Salt or save nearby pips to make Threes. |
+| 017 · The Broken Road | Hard | Puppy, Salt, Threes | Decide whether to lead the puppy down column C before breaking up the Swords. Save a route to a blank for the next Three. |
 | 018 · Across the Channel | Combination | Salt, Swords | Use the diamond for Salt or prepare a Swords sweep across the channel. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Choose between a Salt trace and preparing a Three. A Two can still hit an adjacent grain. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Follow the suggested Salt diamond E2 G4 E6 C4 or choose the Swords square A1 E1 E5 A5. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
-| 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. |
+| 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. After the lesson, build toward F6 or work on the fresh Salt first. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
 
@@ -44,7 +44,7 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 
 ### Replay evidence
 
-[Saved strokes](../../test/element_replays.dart) start with an empty reserve. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. For levels with a puppy this table covers the underlying board without the animal. See the puppy routes above for the live deals. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
@@ -68,9 +68,9 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 018 | 7★★★ | 24★★ | 7★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 35★† | 5 Salt, 5 Swords | 26★★ | 24 / 7 |
 | 019 | 11★★★ | 10★★★ | 11★★★ | C5 → D4 E5 D6 C5 D4 | — | 3 Salt, 4 Threes | 10★★★ | 11 / 23 |
 | 020 | 9★★★ | 21★★★ | 21★★★ | C4 C5 B5 → C3 | — | 10 Salt, 3 Threes | 33★ | 21 / 7 |
-| 021 | 10★★★ | 8★★★ | 10★★★ | E2 G4 E6 C4 E2 → E2 F2 | 36★† | 9 Salt, 3 Twos | 21★★★ | 22 / 10 |
+| 021 | 21★★★ | 27★★ | 14★★★ | F3 G4 F5 E4 F3 → A4 B4 B5 A5 A4 | 36★† | 4 Salt | 27★★ | 14 / 35 |
 | 022 | 7★★★ | 24★★ | 13★★★ | D3 D4 D5 E5 → E5 | 31★† | 1 Salt, 3 Threes | 24★★ | 13 / 7 |
-| 023 | 9★★★ | 36★† | 12★★★ | E3 E4 E5 → B2 C2 | 36★† | 3 Salt, 2 Fours | 7★★★ | 12 / 24 |
+| 023 | 12★★★ | 25★★ | 12★★★ | E3 E4 E5 E6 F6 → B2 C2 | 36★† | 2 Salt | 25★★ | 25 / 14 |
 | 024 | 6★★★ | 8★★★ | 6★★★ | G3 F3 F4 F5 G5 → G5 | 24★† | 9 Salt, 3 Fours | — | 19 / 6 |
 
 The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.
@@ -98,4 +98,4 @@ With staged refills, The Broken Road's reference, alternate and recovery take fi
 
 All three revised boards cleared by touch in Scenic on the background iPhone 18 Pro simulator running iOS 27.0. [Touch replay](../../integration_test/element_campaign_test.dart)
 
-Saved routes replay a three-star clear, an alternate clear, a recovery after a missed scoring opportunity and a loss at the move limit for each level. Onboarding runs through The Crossing. From 012, Far Bank uses the Hard target and the other boards use Normal. The [calibration report](README.md#playable-campaign-calibration) compares those authored tiers to simulated play. Human first-attempt difficulty requires playtests. [Replay fixtures](../../test/element_replays.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)
+Saved routes replay a three-star clear, an alternate clear, a recovery after a missed scoring opportunity and a loss at the move limit for each level. Onboarding runs through The Crossing. The Broken Road and Far Bank use the Hard target. Compulsory lessons retain the tutorial target. The [calibration report](README.md#playable-campaign-calibration) compares those authored tiers to simulated play. Human first-attempt difficulty requires playtests. [Replay fixtures](../../test/element_replays.dart) · [Touch replays](../../integration_test/element_campaign_test.dart)

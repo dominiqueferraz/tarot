@@ -11,6 +11,12 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "26": {
+      "009": {"companion": {"animal": "puppy", "start": "B4", "home": "E5", "moves": 36, "goals": {"O": 20}}},
+      "017": {"companion": {"animal": "puppy", "start": "G1", "home": "D5", "moves": 36, "goals": {"a": 6}}},
+      "021": {"goals": {"a": 9, "2": 3}},
+      "023": {"goals": {"a": 11, "4": 3}, "board": ["SWO.COOW", "OOW.O__O", "CaaWaaOS", "CSaOaaaS", "CCCC_COO", "WWC.SCSW"]}
+    },
     "24": {
       "011": {"board": [".CaSaSWC", "WWaWWOaa", "OaSCWSCS", "Oaa._aaW", "WOWWaaSa", "W.CSCSaC"], "goals": {"a": 13, "2": 4}, "saltStock": 4},
       "013": {"goals": {"a": 4, "W": 32}, "moves": 32, "saltStock": 2},
@@ -823,7 +829,7 @@
     },
     {
       "id": "009",
-      "companion": {"animal": "puppy", "start": "B4", "home": "E5", "moves": 36, "goals": {"O": 20}},
+      "companion": {"animal": "puppy", "start": "B4", "home": "F7", "moves": 36, "goals": {"O": 29}},
       "scene": "nightFishing",
       "textKey": "nightFishing",
       "board": [
@@ -1074,7 +1080,7 @@
     },
     {
       "id": "017",
-      "companion": {"animal": "puppy", "start": "G1", "home": "D5", "moves": 36, "goals": {"a": 6}},
+      "companion": {"animal": "puppy", "start": "G1", "home": "C6", "moves": 24, "goals": {"a": 6}, "saltEvery": 1, "difficulty": "hard"},
       "scene": "brokenRoad",
       "textKey": "brokenRoad",
       "board": [
@@ -1230,7 +1236,7 @@
         "SOSO_C_C"
       ],
       "goals": {
-        "a": 9,
+        "a": 13,
         "2": 3
       },
       "seed": 166649,
@@ -1291,10 +1297,10 @@
         "CaaWaaOS",
         "CSaOaaaS",
         "CCCC_COO",
-        "WWC.SCSW"
+        "WWC.S_SW"
       ],
       "goals": {
-        "a": 11,
+        "a": 15,
         "4": 3
       },
       "seed": 193684,

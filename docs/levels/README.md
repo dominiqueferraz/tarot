@@ -4,7 +4,7 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017 and 155 to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 022 and 155 to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
 On the added companion deals with opening trumps, the first two routes take different approaches. The move counts below are observed clears.
 
@@ -24,12 +24,12 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
-| 009 | 256 | 253 | 99.41% |
-| 017 | 210 | 215 | 83.01% |
-| 022 | 211 | 213 | 82.81% |
-| 026 | 205 | 214 | 81.84% |
-| 033 | 201 | 214 | 81.05% |
-| 040 | 204 | 206 | 80.08% |
+| 009 | 255 | 254 | 99.41% |
+| 017 | 113 | 121 | 45.70% |
+| 022 | 213 | 217 | 83.98% |
+| 026 | 207 | 215 | 82.42% |
+| 033 | 202 | 211 | 80.66% |
+| 040 | 206 | 206 | 80.47% |
 | 047 | 203 | 207 | 80.08% |
 | 052 | 211 | 215 | 83.20% |
 | 058 | 213 | 202 | 81.05% |
@@ -67,6 +67,32 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Repeat play through The Landing Table, 23 December 2026
+
+One player recorded 001–023 twice on iOS. Build 2882 (catalog `96d13196`) took 420 moves including two losses on 022. Build 3086 (`5b9b43f3`) took 355 without a loss. Winning attempts alone took 358 and 355 moves, with 19 and 21 three-star clears. The two catalogs, prior practice and differing refills prevent attributing the change to any one cause. Levels 024–035 appear only in the earlier [opening review](#opening-salt-and-escorts-23-december-2026).
+
+| Level | Winning moves, 2882 → 3086 | Observed decision |
+|---|---:|---|
+| 009 | 11 → 11 | The added puppy reached home on the first stroke. The Coin goal also dropped. |
+| 017 | 29 → 16 | The same opening had two returns and then one. The second run finished Salt on move three. |
+| 021 | 9 → 9 | Both runs finished in less than half par. |
+| 023 | 8 → 12 | In the later run the two compulsory strokes collected eight Salt and fired one Four. The next stroke finished Salt. |
+
+The [new routes](00-the-fool.md) extend the two escorts and leave more Salt to collect after the opening effects. On 017 the faster staged Salt supply offsets the shorter Hard budget. On 021 the nine recorded strokes from 3086 now finish one Salt short. On 023 the two guided strokes leave seven Salt and two Fours. The blank at F6 gives a follow-up target. Keep 003 as the first escort and leave 022 at Normal for now. Its later win used the full three-star allowance.
+
+The [blind audit](../../test/element_play_calibration_test.dart) compared the 3086 catalog on `57b708c` with the revised deals. Both runs started at 001 with the same two groups of 256 seeds. The baseline covered the first chapter. The revised campaign recorded 64,301 wins in 81,920 simulations, with all 160 levels in range. These samples informed tuning. Neither human export covers the revised deals.
+
+| Level | Wins out of 512 | Median moves on wins | Three-star wins |
+|---|---:|---:|---:|
+| 009 | 509 → 509 | 16 → 22 | 506 → 335 |
+| 017 | 425 → 234 | 26 → 22 | 169 → 16 |
+| 021 | 512 → 508 | 14 → 18 | 485 → 400 |
+| 023 | 507 → 507 | 11 → 15 | 480 → 445 |
+
+On 017, 213 of 278 losses lacked Salt, 101 lacked Threes and 34 ended away from home. These counts overlap. Check stalls and return timing on the next human run. In the separate expert sample, all 128 runs on each of 021 and 023 earned three stars. These remain compulsory lessons and can still be quick for returning players.
+
+The English engraved touch replays covered the Path preview, live board, win and return to the Path on the Tarot iPad Tests simulator (iOS 27.0) and at Android phone dimensions (393 × 852, widget test). Both covered 009–023. The iPad replay repeated 017–023 after the final adjustments. No physical Android device was tested. The [checkpoint tests](../../test/resume_deal_test.dart) keep earlier goals, doors and openings until restart.
 
 ### Ace goals after the first rank lesson
 
