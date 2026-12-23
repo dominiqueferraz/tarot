@@ -172,7 +172,7 @@ void main() {
       tester,
       miss: true,
       loadedArt: art,
-      loadedCatalog: catalog,
+      loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
     );
   });
   for (final (priorAwards, reducedMotion) in [
@@ -193,7 +193,7 @@ void main() {
           reducedMotion: reducedMotion,
           priorAwards: priorAwards,
           loadedArt: art,
-          loadedCatalog: catalog,
+          loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
         );
       },
     );
@@ -222,6 +222,7 @@ void main() {
     final data = jsonDecode(catalogSource) as Map;
     final slackWater =
         (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
+    slackWater.remove('companion');
     slackWater['moves'] = 2;
     await checkArcanaReserve(
       tester,
@@ -623,7 +624,7 @@ void main() {
     expect(reserve.count(ElementTile.fool), 1);
     expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
     expect(gaugeValue(), s.reserveReady);
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 2500));
     expect(find.byKey(const Key('reserve-flash')), findsOneWidget);
     await play(
       deal
@@ -634,6 +635,9 @@ void main() {
           .path,
     );
     expect(find.byKey(const Key('reserve-flash')), findsNothing);
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsNothing);
     expect(gaugeValue(), s.reserveReady);
   });
   testWidgets(

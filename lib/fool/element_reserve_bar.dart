@@ -9,12 +9,14 @@ class _ReserveGaugeButton extends StatelessWidget {
     required this.ready,
     required this.flash,
     this.award,
+    this.card,
   });
 
   final double chance;
   final bool ready, flash;
   final OverlayPortalController awardTooltip;
   final String? award;
+  final DisplayCard? card;
   final ChapterPainting chapter;
   final ValueChanged<Rect> onOpen;
 
@@ -73,6 +75,9 @@ class _ReserveGaugeButton extends StatelessWidget {
           placement: (x: anchor.dx, y: anchor.dy, tail: HintTail.bottom),
           pitch: 1,
           explanation: award!,
+          leading: card == null
+              ? null
+              : SizedBox.square(dimension: 32, child: ArcanaSymbol(card!)),
         );
       },
       child: gauge,

@@ -11,6 +11,7 @@ class GuideHint extends StatelessWidget {
     required this.pitch,
     required this.explanation,
     this.actions = const [],
+    this.leading,
     this.centerTail = false,
     this.bubbleKey = const Key('fool-help-bubble'),
     super.key,
@@ -21,6 +22,7 @@ class GuideHint extends StatelessWidget {
   final HintPlacement placement;
   final double pitch;
   final String explanation;
+  final Widget? leading;
   final List<Widget> actions;
 
   @override
@@ -31,7 +33,7 @@ class GuideHint extends StatelessWidget {
     final insets = hasActions
         ? const EdgeInsets.symmetric(horizontal: 16, vertical: 14)
         : const EdgeInsets.fromLTRB(10, 7, 11, 8);
-    final message = Text(
+    final text = Text(
       explanation,
       textAlign: hasActions ? TextAlign.center : TextAlign.start,
       textWidthBasis: TextWidthBasis.longestLine,
@@ -41,6 +43,16 @@ class GuideHint extends StatelessWidget {
         letterSpacing: 0,
       ),
     );
+    final message = leading == null
+        ? text
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: 6,
+            children: [
+              leading!,
+              Flexible(child: text),
+            ],
+          );
     return IgnorePointer(
       ignoring: !hasActions,
       child: CustomSingleChildLayout(

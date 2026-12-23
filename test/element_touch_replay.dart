@@ -733,6 +733,7 @@ Future<void> checkClosingCascade(
     (p) => p['id'] == '022',
   ) as Map<String, dynamic>;
   item
+    ..remove('companion')
     ..remove('suggestions')
     ..remove('openingValues')
     ..remove('saltStock')
@@ -1748,7 +1749,10 @@ Future<void> checkArcanaReserve(
   }
   final catalog =
       loadedCatalog ??
-      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+      PuzzleCatalog.parse(
+        await rootBundle.loadString(PuzzleCatalog.assetPath),
+        companions: false,
+      );
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
@@ -1831,10 +1835,20 @@ Future<void> checkArcanaReserve(
       expect(hint, findsNothing);
       return;
     }
+    expect(
+      find.descendant(of: hint, matching: find.byType(ArcanaSymbol)),
+      findsOneWidget,
+    );
+    await captureState?.call('award');
+    if (reducedMotion) {
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text(message), findsOneWidget);
+    }
     expect(pulse, reducedMotion ? findsNothing : findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
   if (deal.finished) {
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
     expect(find.text(s.reserveAward), findsOneWidget);
     expect(find.byType(ArcanaSymbol), findsWidgets);
     expect(find.widgetWithText(DialogAction, s.retry), findsOneWidget);

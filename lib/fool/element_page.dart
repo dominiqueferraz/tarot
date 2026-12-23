@@ -646,6 +646,7 @@ class _ElementPageState extends State<ElementPage>
   int? _cascadeChoiceCell;
   ElementTile? _wheelLesson;
   String? _notice;
+  final _awards = <DisplayCard>[];
   Set<int> _powerHighlights = const {};
   double? _rolledChance;
   Timer? _gaugeTimer, _awardTimer;
@@ -914,7 +915,7 @@ class _ElementPageState extends State<ElementPage>
     late final List<WaveAudio> sounds;
     if (accepted) {
       _flashAward = false;
-      _clearNotice();
+      if (_awards.isEmpty) _clearNotice();
       _powerHighlights = const {};
       _wheelLesson = null;
       if (_showSuggestions &&
@@ -1209,7 +1210,8 @@ class _ElementPageState extends State<ElementPage>
     _explainedChance = true;
     if (roll.card case final card?) {
       _flashAward = true;
-      _showNotice(s.reserveEarned(_displayCard(card).localizedTitle(context)!));
+      _awards.add(_displayCard(card));
+      _showNotice(s.reserveEarned(_awards.last.localizedTitle(context)!));
       _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
         if (mounted) setState(() => _rolledChance = null);
       });
@@ -1220,6 +1222,7 @@ class _ElementPageState extends State<ElementPage>
   void _clearNotice() {
     _awardTimer?.cancel();
     if (_awardTooltip.isShowing) _awardTooltip.hide();
+    _awards.clear();
     _notice = null;
   }
 
@@ -1227,7 +1230,12 @@ class _ElementPageState extends State<ElementPage>
     _notice = message;
     _awardTooltip.show();
     _awardTimer?.cancel();
-    _awardTimer = Timer(const Duration(milliseconds: 2400), () {
+    _awardTimer = null;
+    if (_awards.isEmpty) _expireNotice(const Duration(milliseconds: 2400));
+  }
+
+  void _expireNotice(Duration duration) {
+    _awardTimer = Timer(duration, () {
       if (mounted) setState(_clearNotice);
     });
   }
@@ -1244,9 +1252,19 @@ class _ElementPageState extends State<ElementPage>
   }
 
   void _finishDeal() {
+    final card = _wheelLesson;
+    final showLesson =
+        card != null && !deal.board.asMap().keys.any(deal.canPlaceArcana);
+    if (!deal.finished && !showLesson) {
+      if (_awards.isNotEmpty && _awardTimer == null) {
+        _expireNotice(const Duration(seconds: 4));
+      }
+      return;
+    }
+    final awards = List.of(_awards);
+    _clearNotice();
     if (!deal.finished) {
-      final card = _wheelLesson;
-      if (card != null && !deal.board.asMap().keys.any(deal.canPlaceArcana)) {
+      if (card != null) {
         _wheelLesson = null;
         final s = AppLocalizations.of(context)!;
         showDialog<void>(
@@ -1254,7 +1272,13 @@ class _ElementPageState extends State<ElementPage>
           builder: (_) => PaperDialog(
             level: _phaseNumber,
             title: s.reservePlacementTitle,
-            content: _awardLesson(s, card),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final award in awards) _awardSummary(s, award),
+                _awardLesson(s, card),
+              ],
+            ),
           ),
         );
       }
@@ -1310,6 +1334,7 @@ class _ElementPageState extends State<ElementPage>
                   semanticLabel: s.bridgeCartCrossed,
                 ),
               if (deal.won) ?widget.fragmentReward,
+              for (final award in awards) _awardSummary(s, award),
               if (_wheelLesson case final card?) _awardLesson(s, card),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
@@ -1375,6 +1400,15 @@ class _ElementPageState extends State<ElementPage>
       }
     });
   }
+
+  Widget _awardSummary(AppLocalizations s, DisplayCard card) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: 8,
+    children: [
+      SizedBox.square(dimension: 36, child: ArcanaSymbol(card)),
+      Flexible(child: Text(s.reserveEarned(card.localizedTitle(context)!))),
+    ],
+  );
 
   Widget _awardLesson(AppLocalizations s, ElementTile card) => Column(
     mainAxisSize: MainAxisSize.min,
@@ -1655,6 +1689,7 @@ class _ElementPageState extends State<ElementPage>
                         ),
                         flash: _flashAward,
                         award: _notice,
+                        card: _awards.lastOrNull,
                         onOpen: (anchor) {
                           if (pointer == null && path.isEmpty) {
                             _openWheel(anchor);
