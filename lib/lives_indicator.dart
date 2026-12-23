@@ -45,7 +45,7 @@ class LivesIndicator extends StatelessWidget {
       ),
       child: onPath
           ? ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 128),
+              constraints: const BoxConstraints(maxWidth: 130),
               child: status,
             )
           : FittedBox(fit: BoxFit.scaleDown, child: status),
@@ -111,11 +111,11 @@ class LifeStatus extends StatelessWidget {
           for (var i = 0; i < LifePool.capacity; i++)
             PaintedIcon(
               i < remaining ? TrailArt.life : TrailArt.spentLife,
-              size: onPath ? 24 : 26,
+              size: onPath ? 22 : 26,
             ),
         ];
         final hearts = onPath
-            ? Row(mainAxisSize: MainAxisSize.min, children: icons)
+            ? Row(mainAxisSize: MainAxisSize.min, spacing: 5, children: icons)
             : Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 8,
@@ -137,24 +137,32 @@ class LifeStatus extends StatelessWidget {
             if (lives.secondsUntilNext case final seconds?)
               Padding(
                 padding: EdgeInsets.only(top: onPath ? 2 : 6),
-                child: Text(
-                  _countdown(strings, seconds),
-                  textAlign: TextAlign.center,
-                  style: onPath
-                      ? boardValueType(
-                          12,
-                          color:
-                              ChapterTheme.paletteOf(context)?.ink ??
-                              washIndigo,
-                        )
-                      : inDialog
-                      ? boardValueType(17)
-                      : labelType.copyWith(
-                          fontSize: 14,
-                          letterSpacing: 0,
-                          fontFeatures: const [FontFeature.tabularFigures()],
+                child: onPath
+                    ? FittedBox(
+                        fit: BoxFit.scaleDown,
+                        child: Text(
+                          _countdown(strings, seconds),
+                          style: boardValueType(
+                            12,
+                            color:
+                                ChapterTheme.paletteOf(context)?.ink ??
+                                washIndigo,
+                          ),
                         ),
-                ),
+                      )
+                    : Text(
+                        _countdown(strings, seconds),
+                        textAlign: TextAlign.center,
+                        style: inDialog
+                            ? boardValueType(17)
+                            : labelType.copyWith(
+                                fontSize: 14,
+                                letterSpacing: 0,
+                                fontFeatures: const [
+                                  FontFeature.tabularFigures(),
+                                ],
+                              ),
+                      ),
               ),
           ],
         );

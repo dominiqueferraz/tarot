@@ -1209,11 +1209,24 @@ void main() {
           .getRect(hearts.first)
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo((left + right) / 2, .01));
-      expect(row.width, closeTo(5 * 24, .01));
-      for (final art in [TrailArt.home, TrailArt.help]) {
+      final panel = tester.getRect(find.byKey(const Key('header-edge-fill')));
+      final gap = row.left - left;
+      expect(gap, closeTo(13, .01));
+      expect(right - row.right, closeTo(gap, .01));
+      expect(panel.bottom - 4 - row.bottom, closeTo(gap, .01));
+      expect(
+        tester.getTopLeft(paintedIcon(TrailArt.home)).dx,
+        closeTo(row.left, .01),
+      );
+      expect(
+        tester.getTopRight(paintedIcon(TrailArt.help)).dx,
+        closeTo(row.right, .01),
+      );
+      for (final art in [TrailArt.home, TrailArt.settings, TrailArt.help]) {
         final icon = tester.getRect(paintedIcon(art));
-        expect(icon.width, greaterThanOrEqualTo(44));
-        expect(row.top - icon.bottom, inInclusiveRange(0, 16));
+        expect(icon.size, const Size.square(40));
+        expect(icon.top - (panel.top + 4), closeTo(gap, .01));
+        expect(row.top - icon.bottom, closeTo(gap, .01));
       }
       for (final art in [
         TrailArt.home,
@@ -2362,7 +2375,7 @@ void main() {
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo(center.dx, .01));
       expect(row.top, greaterThan(navigation.bottom));
-      expect(row.height, closeTo(24, .01));
+      expect(row.height, closeTo(22, .01));
       if (refilling) {
         final caption = tester.getRect(countdown);
         expect(caption.center.dx, closeTo(center.dx, .01));
@@ -2373,13 +2386,13 @@ void main() {
       }
     }
 
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
 
     lives.loseLife();
     await tester.pumpAndSettle();
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expectCentered(refilling: true);
 
     tester.view.physicalSize = const Size(390, 844);
@@ -2389,7 +2402,7 @@ void main() {
 
     now = now.add(const Duration(minutes: 20));
     await tester.pump(const Duration(seconds: 1));
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
   });

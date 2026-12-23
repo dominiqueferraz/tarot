@@ -290,16 +290,24 @@ class _CampaignPageState extends State<CampaignPage> {
 
   static const _navigationWidth = 3 * 48.0;
 
-  Widget _pathNavigation(BuildContext context, AppLocalizations strings) {
+  Widget _pathNavigation(
+    BuildContext context,
+    AppLocalizations strings, {
+    required bool stacked,
+  }) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
         IconButton(
           tooltip: label,
           onPressed: action,
           style: IconButton.styleFrom(
             fixedSize: const Size.square(48),
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.only(
+              left: art == TrailArt.home ? 6 : 0,
+              top: stacked ? 8 : 0,
+              right: art == TrailArt.help ? 6 : 0,
+            ),
           ),
-          icon: PaintedIcon(art, size: art == TrailArt.settings ? 34 : 46),
+          icon: PaintedIcon(art, size: 40),
         );
 
     return Row(
@@ -325,7 +333,11 @@ class _CampaignPageState extends State<CampaignPage> {
     required double titleWidth,
     required Widget title,
   }) {
-    final navigation = _pathNavigation(context, strings);
+    final navigation = _pathNavigation(
+      context,
+      strings,
+      stacked: balanced == null,
+    );
     final lives = LivesIndicator(lives: widget.lives, onPath: true);
     final plaque = SizedBox(width: titleWidth, child: title);
     if (balanced != null) {
@@ -370,7 +382,6 @@ class _CampaignPageState extends State<CampaignPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 3,
                 children: [navigation, lives],
               ),
             ),
@@ -499,7 +510,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 final chapter = ChapterTheme.paletteOf(context);
                 final controlsPadding = chapter == null
                     ? const EdgeInsetsDirectional.fromSTEB(3, 10, 15, 2)
-                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 1);
+                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 4);
                 final gap = chapter == null ? 12.0 : 0.0;
                 final controlsWidth =
                     _navigationWidth + controlsPadding.horizontal;
