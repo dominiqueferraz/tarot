@@ -890,63 +890,6 @@ class StoryEdgeControl extends StatelessWidget {
   }
 }
 
-class TrailButton extends StatelessWidget {
-  const TrailButton({
-    required this.tooltip,
-    required this.onPressed,
-    required this.icon,
-    this.diameter,
-    super.key,
-  });
-
-  final String tooltip;
-  final VoidCallback? onPressed;
-  final Widget icon;
-  final double? diameter;
-
-  @override
-  Widget build(BuildContext context) {
-    final chapter = ChapterTheme.maybeOf(context);
-    return IconButton(
-      tooltip: tooltip,
-      onPressed: onPressed,
-      style: IconButton.styleFrom(
-        fixedSize: Size.square(
-          diameter == null ? kMinInteractiveDimension : diameter! + 6,
-        ),
-        padding: EdgeInsets.zero,
-        foregroundColor: const Color(0xFF493024),
-      ),
-      icon: SizedBox.square(
-        dimension: diameter ?? 38,
-        child: DecoratedBox(
-          decoration: chapter != null
-              ? BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(11),
-                  border: Border.all(color: chapter.accent),
-                )
-              : BoxDecoration(
-                  color: const Color(0xFFE6B765),
-                  shape: BoxShape.circle,
-                  border: Border.all(
-                    color: const Color(0xFF68492C),
-                    width: 1.5,
-                  ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: const Color(0xFF8C5C38),
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-          child: Center(child: icon),
-        ),
-      ),
-    );
-  }
-}
-
 class StoryCards extends StatelessWidget {
   const StoryCards({
     this.help = false,

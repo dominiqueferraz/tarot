@@ -647,13 +647,16 @@ class _HomePage extends StatelessWidget {
                 child: HomeTitle(title: strings.appTitle),
               ),
               Positioned(
-                top: safe.top + 6,
-                right: safe.right + 14,
-                child: TrailButton(
+                top: titleTop + titleWidth * HomeTitle.plaqueTop - 50,
+                right: safe.right + (width - titleWidth) / 2 - 8,
+                child: IconButton(
                   tooltip: strings.settings,
                   onPressed: () => SettingsScope.show(context),
                   icon: const PaintedIcon(TrailArt.settings, size: 29),
-                  diameter: 42,
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(48),
+                    padding: EdgeInsets.zero,
+                  ),
                 ),
               ),
               Positioned(

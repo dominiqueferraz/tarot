@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart'
         Divider,
         FilledButton,
         GlobalMaterialLocalizations,
+        IconButton,
         Icons,
         ListTile,
         MaterialApp,
@@ -937,7 +938,9 @@ void main() {
         final fool = tester.getRect(find.byType(FoolSprite));
         expect(settings.top, greaterThanOrEqualTo(top));
         final plaqueTop = title.top + title.width * HomeTitle.plaqueTop;
-        expect(settings.bottom, lessThan(plaqueTop));
+        expect(settings.bottom, closeTo(plaqueTop - 2, .01));
+        final gear = tester.getRect(paintedIcon(TrailArt.settings));
+        expect(gear.right, closeTo(title.right - 1.5, .01));
         final crest = tester.getRect(find.byType(ChapterMedallion));
         expect(crest.center.dx, closeTo(title.center.dx, .01));
         expect(crest.bottom, lessThan(lettering.top));
@@ -1171,6 +1174,19 @@ void main() {
 
       expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
       verifyIcon(TrailArt.settings);
+      final settings = find.byTooltip(english.settings);
+      expect(tester.getSize(settings), const Size.square(48));
+      expect(
+        tester
+            .widget<IconButton>(
+              find.ancestor(
+                of: paintedIcon(TrailArt.settings),
+                matching: find.byType(IconButton),
+              ),
+            )
+            .icon,
+        isA<PaintedIcon>(),
+      );
       expect(
         tester
             .widget<IllustratedWorld>(find.byType(IllustratedWorld))
