@@ -68,6 +68,19 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Multiple suit goals in The Fool
+
+The [saved routes](00-the-fool.md#replay-evidence) finish the two suits in either order on 004, 006 and 008. On 010 they reverse the order of Wands and Coins before finishing Swords. In-progress single-suit deals keep their original targets until retry.
+
+| Deal | First wins | Holdout wins | Median moves in wins | Three-star wins |
+|---|---:|---:|---:|---:|
+| 004 | 256 | 255 | 17 | 326 |
+| 006 | 255 | 255 | 21 | 350 |
+| 008 | 255 | 254 | 16 | 283 |
+| 010 | 256 | 256 | 15 | 371 |
+
+All 160 levels met their bands with 64,254 wins in 81,920 simulated attempts. Both groups informed tuning after an earlier version fell one win short on 023. These rates describe the simulation on the tuning seeds. Human first attempts remain unmeasured for the new goals.
+
 ### Adaptive targets · 23 December 2026
 
 The [pace tests](../../test/campaign_pace_test.dart) replay a three-star expert clear on each of 001–160 at Skilled and Blazing. Each seed selects both the player and the refill draw. These are selected successful routes. In the separate 512-player campaign audit all 160 levels met their bands with 64,268 clears and 24,976 three-star wins in 81,920 attempts, including 507/512 clears on 023. The audit’s move limit column gives the authored budget. Each attempt uses the [live adjustments](../mechanics.md#campaign-pace).
@@ -190,7 +203,7 @@ Repeating the 32 paired journeys through 028 described below gave average player
 
 The results in this section precede the suit and rank revision.
 
-The [pace regression](../../test/campaign_pace_test.dart) applies the recorded move counts to the revised boards. The first three clears qualify for Confident and the first five for Blazing. On 006, seed 515882292, tap F4 then trace F3–E3–D3. With Blazing, E1 is a Coin where Standard supplied a Wand. The goal progress is identical. Applying the recorded outcomes to the current limits would drop the player to Confident after the 015 loss and Standard after the 019 loss. These are counterfactual settings. The player might choose different strokes after the first changed refill.
+The [pace regression](../../test/campaign_pace_test.dart) applies the recorded move counts to the revised boards. The first three clears qualify for Confident and the first five for Blazing. On the saved single-suit version of 006, seed 515882292, tap F4 then trace F3–E3–D3. With Blazing, E1 is a Coin where Standard supplied a Wand. The goal progress is identical. Applying the recorded outcomes to the current limits would drop the player to Confident after the 015 loss and Standard after the 019 loss. These are counterfactual settings. The player might choose different strokes after the first changed refill.
 
 Run `dart test/refill_pace_calibration.dart` for 32 simulated journeys per profile and setting through 028. Decision seeds are 0–15 and 10000–10015. Each matched deal uses the same refill seed, 1000 times the decision seed plus the level number. Practice carries across levels and the reserve stays empty. Each row covers 896 attempts. A recovery is a win after considering a scoring move and choosing a move without progress at least once. A deliberate setup can meet this definition.
 

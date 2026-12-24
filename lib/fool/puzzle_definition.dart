@@ -584,6 +584,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final suitOverrides = _object(
+      savedDealOverrides['27'] ?? const <String, dynamic>{},
+      'previous suit goals',
+    );
     final openingOverrides = _object(
       savedDealOverrides['26'] ?? const <String, dynamic>{},
       'previous opening boards',
@@ -618,7 +622,8 @@ class PuzzleCatalog {
             'Puzzle IDs must be unique and nonempty.',
           );
         }
-        final priorOpening = openingOverrides[puzzle.id];
+        final priorSuit = suitOverrides[puzzle.id];
+        final priorOpening = priorSuit ?? openingOverrides[puzzle.id];
         final oldDefinition = priorOpening == null
             ? definition
             : {...definition, ..._object(priorOpening, 'previous opening')};
@@ -751,6 +756,7 @@ class PuzzleCatalog {
           }
         } else {
           puzzles.add(puzzle);
+          if (priorSuit != null) savedDeals[(27, puzzle.id)] = oldPuzzle;
           if (priorOpening != null) savedDeals[(25, puzzle.id)] = oldPuzzle;
           if (changed) {
             for (var version = 1; version <= 22; version++) {

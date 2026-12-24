@@ -11,6 +11,12 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "27": {
+      "004": {"goals": {"W": 32}},
+      "006": {"goals": {"W": 35}},
+      "008": {"goals": {"O": 21}},
+      "010": {"goals": {"W": 25}}
+    },
     "26": {
       "009": {"companion": {"animal": "puppy", "start": "B4", "home": "E5", "moves": 36, "goals": {"O": 20}}},
       "017": {"companion": {"animal": "puppy", "start": "G1", "home": "D5", "moves": 36, "goals": {"a": 6}}},
@@ -696,7 +702,8 @@
         "OSSOWW"
       ],
       "goals": {
-        "W": 32
+        "W": 21,
+        "S": 20
       },
       "seed": 41448,
       "maxRank": 0,
@@ -759,7 +766,8 @@
         "F4": 3
       },
       "goals": {
-        "W": 35
+        "W": 23,
+        "C": 29
       },
       "seed": 59894,
       "maxRank": 3,
@@ -814,7 +822,8 @@
         "WWCWOS"
       ],
       "goals": {
-        "O": 21
+        "O": 16,
+        "C": 19
       },
       "seed": 75057,
       "maxRank": 3,
@@ -871,7 +880,9 @@
         "WOOWCOW."
       ],
       "goals": {
-        "W": 25
+        "W": 14,
+        "S": 9,
+        "O": 14
       },
       "seed": 82992,
       "maxRank": 3,

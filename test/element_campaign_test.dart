@@ -443,7 +443,12 @@ void main() {
         reason: puzzle.id,
       );
       final cardGoals = goals.keys.where((tile) => tile.pip || tile.numbered);
-      expect(cardGoals, hasLength(1), reason: puzzle.id);
+      final count = switch (number) {
+        4 || 6 || 8 => 2,
+        10 => 3,
+        _ => 1,
+      };
+      expect(cardGoals, hasLength(count), reason: puzzle.id);
       final ranks = goals.keys.where((tile) => tile.numbered);
       expect(
         goals.values,
@@ -486,7 +491,7 @@ void main() {
   test('rank goals vary before and after the higher cards arrive', () {
     final cards = [
       for (final puzzle in catalog.puzzles)
-        puzzle.elements.goals.keys.singleWhere((t) => t.pip || t.numbered),
+        puzzle.elements.goals.keys.firstWhere((t) => t.pip || t.numbered),
     ];
     expect(cards[11], ElementTile.three);
     expect(cards.take(18).where((t) => t == ElementTile.two).length, 3);

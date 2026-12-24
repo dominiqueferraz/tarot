@@ -163,11 +163,14 @@ void main() {
         null,
         history: active.history,
       )!;
-      expect(restored.elements.puzzle, practice);
+      expect(restored.elements.level.goals, {ElementTile.wand: 35});
       expect(restored.elements.pace, RefillPace.blazing);
       restored.restart();
       expect(restored.elements.puzzle.limit, 30);
-      expect(restored.elements.level.goals[ElementTile.wand], 41);
+      expect(restored.elements.level.goals, {
+        ElementTile.wand: 27,
+        ElementTile.cup: 29,
+      });
     },
   );
 
@@ -179,6 +182,7 @@ void main() {
       if (i == 2) expect(history.pace, RefillPace.confident);
     }
     expect(history.pace, RefillPace.blazing);
+    final practice = catalog.savedDealPuzzle(puzzles[5], 27);
     final ordinary = ElementDeal(practice, refillSeed: 515882292);
     final fast = ElementDeal(
       history.pace.targets(practice),

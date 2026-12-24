@@ -13,7 +13,8 @@ import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 class ActiveDeal {
-  static const _currentBoardVersion = 27;
+  static const _singleSuitBoardVersion = 27;
+  static const _currentBoardVersion = 29;
   static const _companionBoardVersion = 28;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
@@ -414,7 +415,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= _companionBoardVersion &&
+                version <= _currentBoardVersion &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -442,6 +443,7 @@ class ActiveDeal {
           version != 20 &&
           version != 22 &&
           version != 25 &&
+          version != _singleSuitBoardVersion &&
           version != _currentBoardVersion &&
           !puzzle.elements.hasCompanion) {
         return null;

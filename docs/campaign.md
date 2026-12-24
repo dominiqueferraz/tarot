@@ -34,8 +34,10 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | Level | First appearance |
 |---|---|
 | 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Clearing Cups advances the goal. Free play begins after the three guided strokes. |
-| 002 | Fixed hatched obstacles. Keep the two-suit objective. |
+| 002 | Fixed hatched obstacles. Sweep Swords around the obstacle. |
+| 004 | Two independent suit quotas on the same board. |
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
+| 010 | Three suit quotas on the same board. |
 | 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
 | 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
 | 021 | The Fool. Teach the tap, suggest the Salt diamond after the shuffle and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |

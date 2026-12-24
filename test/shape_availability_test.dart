@@ -53,7 +53,7 @@ void main() {
   test(
     '010 no longer supplies a winning Wands square after the third move',
     () {
-      final puzzle = catalog.puzzles[9];
+      final puzzle = catalog.savedDealPuzzle(catalog.puzzles[9], 27);
       final current = ElementDeal(puzzle, refillSeed: 3281074554);
       final previous = ElementDeal(
         puzzle,

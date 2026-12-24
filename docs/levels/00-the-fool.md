@@ -15,13 +15,13 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 001 · The Fool’s Step | Debut | Cups | Trace A4–B4 to drop a Cup into A4. Close the Cups square, then the wide Swords rectangle. Compare their board-wide matches. |
 | 002 · Lamplighter | Debut | Swords | Trace the Swords square around the hatched obstacle. Notice the distant Swords that clear and the Coins that remain. |
 | 003 · High Water | Practice | Puppy, Cups | Set up a Cups sweep or trace the accessible Cups while the board falls. |
-| 004 · Quay Cord | Combination | Wands | Keep a Wands corner for a sweep across the quay. |
+| 004 · Quay Cord | Combination | Wands, Swords | Clear the Swords square at D4 or start with the Wands rectangle along the bottom. |
 | 005 · The Ferryman’s Fare | Debut | Cups | Make and fire the Two at B4. Watch a blast fill a blank and a chain fire after a fall. Build the Cups Two and close the Cups square, then the Swords rectangle. |
-| 006 · A Fair Fare | Practice | Wands | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
+| 006 · A Fair Fare | Practice | Wands, Cups | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
 | 007 · Quay at Dusk | Practice | Swords | Choose a blank for a card whose footprint can reach distant Swords. |
-| 008 · The Broken Jetty | Combination | Coins | Use the cross at the bend or the diagonals across the banks to reach Coins. |
+| 008 · The Broken Jetty | Combination | Coins, Cups | Sweep Cups to fill the blank at C5 or fire the card at C7 to open a route to Coins. |
 | 009 · Night Fishing | Reprise | Puppy, Coins | Move the puppy through the middle before the Coins sweep, or leave the corridor open and escort it after scoring. |
-| 010 · Market Day | Combination | Wands | Look for new Wands corners after each sweep. |
+| 010 · Market Day | Combination | Wands, Swords, Coins | Sweep Wands or Coins first and use the blanks near the bottom to reach scattered Swords. |
 | 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
 | 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. |
 | 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
@@ -44,20 +44,20 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 
 ### Replay evidence
 
-[Saved strokes](../../test/element_replays.dart) start with an empty reserve. For levels with a puppy this table covers the underlying board without the animal. See the puppy routes above for the live deals. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. Paired goal routes finish two counters in opposite orders. A dash means the replay file has no separate entry.
+[Saved strokes](../../test/element_replays.dart) start with an empty reserve. For levels with a puppy this table covers the underlying board without the animal. See the puppy routes above for the live deals. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. The goal order column gives the lengths of two routes that finish a pair of counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
 | 001 | 15★★★ | 17★★★ | 15★★★ | D3 E3 E6 D6 D3 → A1 B1 B4 A4 A1 | — | 14 Cups | — | — |
 | 002 | 15★★★ | 13★★★ | 15★★★ | D5 E5 E6 D6 → C6 C5 D5 D4 D3 D2 E2 | — | 3 Swords | — | — |
 | 003 | 15★★★ | 12★★★ | 15★★★ | C6 C7 D7 → A3 A4 B4 C4 D4 | — | 12 Cups | — | — |
-| 004 | 16★★★ | 17★★★ | 17★★★ | D4 E4 E5 D5 D4 → F6 E6 | — | 6 Wands | — | — |
+| 004 | 10★★★ | 16★★★ | 13★★★ | C4 C5 → D4 E4 E5 D5 D4 | — | 15 Wands | — | 10 / 16 |
 | 005 | 20★★★ | 21★★★ | 21★★★ | B5 → G1 G2 G3 F3 | — | 4 Cups | — | — |
-| 006 | 19★★★ | 22★★★ | 19★★★ | A4 C4 C5 A5 A4 → E1 G1 G2 E2 E1 | — | 3 Wands | — | — |
+| 006 | 15★★★ | 24★★ | 11★★★ | A4 A3 → E1 H1 H4 E4 E1 | — | 12 Wands | — | 15 / 24 |
 | 007 | 19★★★ | 21★★★ | 19★★★ | E3 → E3 D3 D2 D1 | — | 1 Sword | — | — |
-| 008 | 15★★★ | 24★† | 24★† | C3 C4 → D5 | 24★† | 3 Coins | — | — |
+| 008 | 8★★★ | 7★★★ | 11★★★ | C4 C3 → B3 D3 D6 B6 B3 | — | 13 Coins | — | 8 / 7 |
 | 009 | 6★★★ | 16★★★ | 6★★★ | E5 G5 G7 E7 E5 → C2 E2 E3 C3 C2 | — | 4 Coins | — | — |
-| 010 | 8★★★ | 4★★★ | 4★★★ | G7 → E1 H1 H3 E3 E1 | — | 14 Wands | — | — |
+| 010 | 8★★★ | 8★★★ | 8★★★ | H7 G7 → B2 C2 C4 B4 B2 | — | 7 Swords, 3 Coins | — | 8 / 8 |
 | 011 | 14★★★ | 14★★★ | 14★★★ | G5 F5 E5 → E3 F3 | 36★† | 5 Salt, 2 Twos | 36★† | 14 / 17 |
 | 012 | 12★★★ | 20★★★ | 20★★★ | D2 C2 → A3 A4 | 33★† | 5 Salt, 3 Threes | 20★★★ | 20 / 12 |
 | 013 | 21★★★ | 24★★ | 21★★★ | E5 E4 → B1 C1 | 34★† | 4 Salt, 9 Wands | 21★★★ | 33 / 21 |

@@ -207,7 +207,10 @@ void main() {
             .widget<PhasePreview>(find.byType(PhasePreview))
             .puzzle;
         expect(preview.limit, replay ? 33 : 30);
-        expect(preview.elements.goals[ElementTile.wand], replay ? 35 : 41);
+        expect(preview.elements.goals, {
+          ElementTile.wand: replay ? 23 : 27,
+          ElementTile.cup: 29,
+        });
         await tester.tap(find.text(english.play));
         await tester.pumpAndSettle();
         final active = tester
