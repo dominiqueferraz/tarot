@@ -2,7 +2,8 @@ import runpy
 import unittest
 from pathlib import Path
 
-summarize = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'bin/playthrough-csv'))['summarize']
+tool = runpy.run_path(str(Path(__file__).resolve().parents[1] / 'bin/playthrough-csv'))
+summarize = tool['summarize']
 
 
 def attempt(*states, start=0):
@@ -21,6 +22,17 @@ def attempt(*states, start=0):
 
 
 class PlaythroughSummaryTest(unittest.TestCase):
+    def test_touch_samples_and_cancellations_do_not_change_summary(self):
+        data = attempt({}, {})
+        expected = summarize(data)
+        self.assertEqual(list(tool['touch_rows'](data)), [])
+        data['events'].append(dict(type='cancelled', reason='pointer', path=['A4'],
+                                   touch=dict(samples='AAAAgAOAAFUBgAOA', multi=True)))
+        self.assertEqual(summarize(data), expected)
+        rows = list(tool['touch_rows'](data))
+        self.assertEqual(rows[-1], ('a', '017', 1, 'cancelled', 'pointer', 'A4', '',
+                                    True, 1, 85, 1.5, 3.5))
+
     def test_returns_interrupt_scoreless_runs_and_escape_can_leave_animal_away(self):
         puppy = {'puppy': 'B1'}
         row = summarize(attempt(puppy, puppy, {}, puppy, {}, puppy))

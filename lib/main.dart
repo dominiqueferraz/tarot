@@ -311,7 +311,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       lifecycle == null || lifecycle == AppLifecycleState.resumed,
     );
     _lifecycle = AppLifecycleListener(
-      onResume: _lives.refresh,
+      onPause: () => widget.playthroughs?.background(),
+      onResume: () {
+        widget.playthroughs?.foreground();
+        _lives.refresh();
+      },
       onStateChange: (state) =>
           _audio.foreground(state == AppLifecycleState.resumed),
     );

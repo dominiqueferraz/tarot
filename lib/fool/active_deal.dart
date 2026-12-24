@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../diagnostics/board_metrics.dart';
 import '../diagnostics/playthrough_log.dart';
 import 'arcana_reserve.dart';
 import 'campaign_pace.dart';
@@ -195,18 +196,38 @@ class ActiveDeal {
     };
   }
 
-  void reject(List<int> path, {required bool guideMismatch}) {
+  bool get recording => _playthrough != null;
+  BoardMetrics? get metrics => _playthrough?.metrics;
+
+  void cancelTouch(List<int> path, String reason, Map<String, Object> touch) {
+    _playthrough?.event(
+      'cancelled',
+      details: {'path': _labels(path), 'reason': reason, 'touch': touch},
+    );
+  }
+
+  void reject(
+    List<int> path, {
+    required bool guideMismatch,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+  }) {
     if (path.isEmpty) return;
     _playthrough?.event(
       'rejected',
       details: {
         'path': _labels(path),
+        'touch': ?touch,
+        'timing': ?timing,
         'reason': guideMismatch ? 'guideMismatch' : 'invalid',
       },
     );
   }
 
-  void leaveRecording() => _playthrough?.event('leave', outcome: 'left');
+  void leaveRecording() {
+    _playthrough?.event('leave', outcome: 'left');
+    _playthrough?.detach();
+  }
 
   List<String> _labels(List<int> path) =>
       path.map(elements.size.cellLabel).toList();
@@ -565,7 +586,14 @@ class ActiveDeal {
     return false;
   }
 
-  void move(List<int> path, {String? kind, bool guided = false, int? waves}) {
+  void move(
+    List<int> path, {
+    String? kind,
+    bool guided = false,
+    int? waves,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+  }) {
     final finished = elements.finished;
     final won = elements.won;
     _actions.add([path, false, false]);
@@ -576,6 +604,8 @@ class ActiveDeal {
         'kind': kind ?? 'trace',
         'guided': guided,
         'waves': ?waves,
+        'touch': ?touch,
+        'timing': ?timing,
       },
       state: _diagnosticState(),
       checkpoint: jsonEncode(_checkpoint),
@@ -601,6 +631,7 @@ class ActiveDeal {
   }
 
   void restart() {
+    _playthrough?.detach();
     _playthrough = null;
     _resumeId = null;
     _startElements();

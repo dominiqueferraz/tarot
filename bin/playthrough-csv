@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 import argparse
+import base64
 import csv
 import json
 from pathlib import Path
+import struct
 import sys
 
 SALT = {'salt', 'settling', 'semi', 'forming', 'crystal', 'legacySemi', 'legacyFresh'}
@@ -110,12 +112,37 @@ def summarize(attempt):
     }
 
 
+def touch_rows(attempt):
+    for index, event in enumerate(attempt['events']):
+        touch = event.get('touch')
+        if not touch:
+            continue
+        samples = base64.b64decode(touch['samples'], validate=True)
+        if len(samples) % 6:
+            raise ValueError(f"Invalid touch data in {attempt['id']} event {index}")
+        for i, (ms, x, y) in enumerate(struct.iter_unpack('>Hhh', samples)):
+            yield (
+                attempt['id'], attempt['level']['id'], index, event['type'],
+                event.get('reason', ''), ' '.join(event['path']),
+                ' '.join(touch.get('beforeUp', [])), touch.get('multi', False),
+                i + (touch.get('dropped', 0) if i >= 8 else 0), ms, x / 256, y / 256,
+            )
+
+
 def main():
     parser = argparse.ArgumentParser(description='Summarize Tarot playthrough exports as CSV.')
+    parser.add_argument('--touches', action='store_true', help='Show board touch samples instead of attempt summaries.')
     parser.add_argument('exports', nargs='+', type=Path)
     args = parser.parse_args()
     try:
         attempts = read_attempts(args.exports)
+        if args.touches:
+            writer = csv.writer(sys.stdout)
+            writer.writerow(('attempt_id', 'level', 'event', 'type', 'reason', 'path',
+                             'before_up', 'multi', 'sample', 'ms', 'x', 'y'))
+            for attempt in attempts:
+                writer.writerows(touch_rows(attempt))
+            return
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(summarize(attempt) for attempt in attempts)

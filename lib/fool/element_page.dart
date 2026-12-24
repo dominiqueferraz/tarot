@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../campaign/cascade_audio.dart';
+import '../diagnostics/board_metrics.dart';
+import '../diagnostics/touch_trace.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../illustrated_chrome.dart';
@@ -188,6 +190,7 @@ void showElementHelp(
   Artwork artwork,
   PuzzleCatalog catalog, [
   Companion? companion,
+  BoardMetrics? metrics,
 ]) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
@@ -298,6 +301,12 @@ void showElementHelp(
       (HelpMechanic.elementLovers, s.loversAttraction, s.loversAttractionRule),
   ];
   final examples = _HelpMove.examples(catalog);
+  final topics = [
+    for (final rule in rules) ...[
+      rule.$1?.name ?? 'trace',
+      if (rule.$1 == HelpMechanic.arcanaReserve) 'reservePlacement',
+    ],
+  ];
   showDeckDialog<void>(
     context: context,
     builder: (context) => MechanicPages([
@@ -363,7 +372,7 @@ void showElementHelp(
             ),
           ),
       ],
-    ]),
+    ], onRead: (i) => metrics?.count('help', topics[i])),
   );
 }
 
@@ -624,6 +633,7 @@ class ElementPage extends StatefulWidget {
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
+  final _touches = <int, TouchTrace>{};
   final _restingTouches = <int, Offset>{};
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
@@ -737,14 +747,18 @@ class _ElementPageState extends State<ElementPage>
   void _endPointer() {
     pointer = null;
     previousSample = null;
+    _touches.clear();
     _restingTouches.clear();
     _otherTouch = null;
   }
 
-  void _cancelPointer() {
+  void _cancelPointer(String reason) {
     if (_wheelAnchor != null) {
       _closeWheel();
     } else if (pointer != null) {
+      if (_touches[pointer] case final trace?) {
+        widget.active?.cancelTouch(path, reason, trace.encode());
+      }
       _feedback.update(null);
       setState(() {
         _endPointer();
@@ -754,11 +768,13 @@ class _ElementPageState extends State<ElementPage>
   }
 
   @override
-  void didChangeMetrics() => _cancelPointer();
+  void didChangeMetrics() => _cancelPointer('metrics');
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) _cancelPointer();
+    _foreground = state == AppLifecycleState.resumed;
+    _syncClock();
+    if (state != AppLifecycleState.resumed) _cancelPointer('lifecycle');
   }
 
   List<int>? _running;
@@ -787,9 +803,45 @@ class _ElementPageState extends State<ElementPage>
   bool _falling = false;
   late final evaporation = AnimationController(vsync: this);
 
+  BoardMetrics? get _metrics => widget.active?.metrics;
+  bool _foreground = true;
+  bool _visible = false;
+  bool _ready = false;
+
+  void _syncClock() {
+    final clock = _metrics?.decision;
+    if (clock == null) return;
+    if (_visible &&
+        _foreground &&
+        _ready &&
+        _cascadeChoiceCell == null &&
+        !deal.finished) {
+      clock.start();
+    } else {
+      clock.stop();
+    }
+  }
+
+  void _startMetrics() {
+    final metrics = _metrics;
+    if (metrics == null) return;
+    _feedback.report = metrics.count;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || metrics != _metrics) return;
+      _ready = true;
+      _syncClock();
+    });
+  }
+
+  void _frameTimes(List<ui.FrameTiming> frames) {
+    if (_visible && _foreground && !deal.finished) _metrics?.frames(frames);
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _visible = ModalRoute.isCurrentOf(context) ?? true;
+    _syncClock();
     _feedback.enabled = SettingsScope.maybeOf(context)?.hapticsEnabled ?? true;
   }
 
@@ -797,6 +849,10 @@ class _ElementPageState extends State<ElementPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    if (_metrics != null) {
+      WidgetsBinding.instance.addTimingsCallback(_frameTimes);
+    }
+    _startMetrics();
     _showSuggestions = _canSuggest;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
@@ -817,6 +873,9 @@ class _ElementPageState extends State<ElementPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (_metrics != null) {
+      WidgetsBinding.instance.removeTimingsCallback(_frameTimes);
+    }
     _gaugeTimer?.cancel();
     _awardTimer?.cancel();
     _feedback.dispose();
@@ -831,7 +890,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     if (leaving || resolving) return;
-    _cancelPointer();
+    _cancelPointer('leave');
     leaving = true;
     final s = AppLocalizations.of(context)!;
     final go =
@@ -910,14 +969,49 @@ class _ElementPageState extends State<ElementPage>
     }
   }
 
-  Future<void> commit({Duration? releasedAt}) async {
+  Future<void> commit({
+    Duration? releasedAt,
+    Map<String, Object>? touch,
+    int? decisionMs,
+    Stopwatch? stopwatch,
+  }) async {
     if (resolving) return;
+    final metrics = _metrics;
+    final elapsed = metrics == null
+        ? null
+        : stopwatch ?? (Stopwatch()..start());
+    final timing = metrics == null
+        ? null
+        : <String, Object>{
+            'decisionMs': decisionMs ?? metrics.decision.elapsedMilliseconds,
+          };
+    _ready = false;
+    _syncClock();
+    try {
+      await _resolveMove(releasedAt, touch, timing, elapsed);
+    } finally {
+      if (timing != null) timing['resolutionMs'] = elapsed!.elapsedMilliseconds;
+      if (mounted && metrics == _metrics) {
+        _ready = true;
+        metrics?.decision.reset();
+        _syncClock();
+      }
+    }
+  }
+
+  Future<void> _resolveMove(
+    Duration? releasedAt,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+    Stopwatch? elapsed,
+  ) async {
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
     final guided = deal.lesson != null && !deal.level.optionalGuide;
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
+    if (timing != null) timing['inputUs'] = elapsed!.elapsedMicroseconds;
     late final List<WaveAudio> sounds;
     if (accepted) {
       _flashAward = false;
@@ -936,9 +1030,9 @@ class _ElementPageState extends State<ElementPage>
       );
       _playWave(animate || action.isShape ? sounds.first : sounds.last);
       if (action.isShape) {
-        _feedback.release(releasedAt);
+        _feedback.release(releasedAt, timing);
       } else {
-        _feedback.move();
+        _feedback.move(timing);
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
@@ -1003,11 +1097,18 @@ class _ElementPageState extends State<ElementPage>
         kind: action.kind.name,
         guided: guided,
         waves: action.resolutions.length,
+        touch: touch,
+        timing: timing,
       );
       widget.helpProgress.reveal(learned);
       _revealLesson();
     } else if (!deal.finished) {
-      widget.active?.reject(route, guideMismatch: action != null);
+      widget.active?.reject(
+        route,
+        guideMismatch: action != null,
+        touch: touch,
+        timing: timing,
+      );
     }
     setState(() {
       firing = null;
@@ -1249,6 +1350,7 @@ class _ElementPageState extends State<ElementPage>
   void _answerSlowMode(bool slow) {
     if (slow) GameMotion.of(context).onFastModeChanged(false);
     setState(() => _cascadeChoiceCell = null);
+    _syncClock();
     if (!deal.finished) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) focus.requestFocus();
@@ -1392,6 +1494,7 @@ class _ElementPageState extends State<ElementPage>
         _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
+          _startMetrics();
           _companionHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _flashAward = false;
@@ -1675,6 +1778,7 @@ class _ElementPageState extends State<ElementPage>
                   widget.artwork,
                   widget.catalog,
                   deal.animal,
+                  _metrics,
                 ),
                 remaining:
                     deal.remaining - (firing != null && !deal.finished ? 1 : 0),
@@ -2110,6 +2214,7 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
+    _metrics?.data['cellDp'] = (pitch * 10).round() / 10;
     final tutorial = deal.tutorialStep;
     final guided = !resolving && path.isEmpty
         ? (tutorial == null ? _suggestion : deal.inspect(tutorial))
@@ -2431,10 +2536,26 @@ class _ElementPageState extends State<ElementPage>
       return depth(at) >= .08 && depth(end) >= 0 ? target : null;
     }
 
+    void recordDown(PointerEvent event) {
+      if (event.kind != ui.PointerDeviceKind.touch ||
+          widget.active?.recording != true) {
+        return;
+      }
+      _touches[event.pointer] =
+          TouchTrace(
+              event.timeStamp,
+              pitch,
+              decisionMs: _metrics?.decision.elapsedMilliseconds,
+            )
+            ..multiple = pointer != null
+            ..add(event.timeStamp, event.localPosition);
+    }
+
     void sampleTo(PointerEvent event) {
       final end = event.localPosition;
       final other = event.pointer != pointer ? _otherTouch : null;
       if (event.pointer != pointer && event.pointer != other?.pointer) return;
+      _touches[event.pointer]?.add(event.timeStamp, end);
       var start = other?.start ?? previousSample!;
       if (withinTapSlop) {
         final first = other?.cell ?? path.first;
@@ -2504,17 +2625,20 @@ class _ElementPageState extends State<ElementPage>
       key: const Key('element-board'),
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
-        if (_wheelAnchor != null ||
-            deal.finished ||
-            leaving ||
-            _running != null ||
-            _wanderPending ||
-            firing != null ||
-            spreading != null ||
-            _cascadeChoiceCell != null ||
-            (e.buttons & kPrimaryButton) == 0) {
+        void ignored(String reason) {
+          if (e.kind == ui.PointerDeviceKind.touch) {
+            _metrics?.count('ignored', reason);
+          }
+        }
+
+        if ((e.buttons & kPrimaryButton) == 0 || deal.finished || leaving) {
           return;
         }
+        if (_wheelAnchor != null) return ignored('wheel');
+        if (_running != null || _wanderPending) return ignored('companion');
+        if (firing != null) return ignored('wave');
+        if (spreading != null) return ignored('spread');
+        if (_cascadeChoiceCell != null) return ignored('prompt');
         final at = e.localPosition;
         final cell = size.cellAt(
           (at.dx / pitch).floor(),
@@ -2522,13 +2646,19 @@ class _ElementPageState extends State<ElementPage>
         );
         if (cell == null ||
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
-          return;
+          return ignored('blocked');
         }
         if (pointer != null) {
+          if (e.kind == ui.PointerDeviceKind.touch) {
+            _touches[pointer]?.multiple = true;
+          }
           if (withinTapSlop &&
               e.kind == ui.PointerDeviceKind.touch &&
               _otherTouch == null) {
+            recordDown(e);
             _otherTouch = (pointer: e.pointer, cell: cell, start: at);
+          } else {
+            ignored('otherFinger');
           }
           return;
         }
@@ -2536,24 +2666,32 @@ class _ElementPageState extends State<ElementPage>
           final falling =
               (deal.fallRows[cell] ?? 0) != 0 &&
               evaporation.value < _normalFallEnd;
-          if (deal.formedAt == cell || falling) return;
+          if (deal.formedAt == cell || falling) return ignored('refill');
           evaporation.stop();
           settling = false;
         }
         focus.requestFocus();
+        recordDown(e);
         startTrace(e.pointer, cell, at);
       },
       onPointerMove: sampleTo,
       onPointerCancel: (e) {
         _restingTouches.remove(e.pointer);
         if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
-        if (e.pointer == pointer) _cancelPointer();
+        if (e.pointer == pointer) _cancelPointer('pointer');
+        _touches.remove(e.pointer);
       },
       onPointerUp: (e) {
+        final elapsed = _metrics == null ? null : (Stopwatch()..start());
+        final before = _touches.containsKey(e.pointer) && pointer == e.pointer
+            ? [...path]
+            : null;
         sampleTo(e);
+        final trace = _touches.remove(e.pointer);
         _restingTouches.remove(e.pointer);
         if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
         if (e.pointer != pointer) return;
+        final touch = trace?.encode();
         if (!withinTapSlop && path.length == 1) {
           final at = e.localPosition / pitch;
           final x = at.dx.floor(), y = at.dy.floor();
@@ -2565,13 +2703,24 @@ class _ElementPageState extends State<ElementPage>
             _visit(cell, sampledAt: e.timeStamp);
           }
         }
+        if (touch != null && before != null && !listEquals(before, path)) {
+          touch['beforeUp'] = before.map(size.cellLabel).toList();
+        }
         _endPointer();
         if (path.length == 1 &&
             (!withinTapSlop || deal.board[path.first] == ElementTile.lovers)) {
+          if (touch != null) {
+            widget.active?.cancelTouch(path, 'unsubmitted', touch);
+          }
           setState(() => path = []);
           return;
         }
-        commit(releasedAt: e.timeStamp);
+        commit(
+          releasedAt: e.timeStamp,
+          touch: touch,
+          decisionMs: trace?.decisionMs,
+          stopwatch: elapsed,
+        );
       },
       child: SizedBox(
         width: w,

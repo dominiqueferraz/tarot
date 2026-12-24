@@ -14,6 +14,7 @@ class BoardFeedback {
   static const _pulseSpacing = Duration(milliseconds: 100);
 
   final void Function(BoardSound) onClose;
+  void Function(String, String)? report;
   bool _enabled = true;
   Timer? _releaseTimer;
   Timer? _cascadeTimer;
@@ -34,33 +35,65 @@ class BoardFeedback {
 
   static const _haptics = OptionalMethodChannel('tarot/haptics');
 
-  static Future<void> impact(BoardImpact cue) async {
-    if (defaultTargetPlatform == TargetPlatform.iOS) {
+  static Future<void> impact(
+    BoardImpact cue, {
+    ValueChanged<String>? result,
+  }) async {
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    if (ios) {
       try {
         if (await _haptics.invokeMethod<bool>('impact', cue.name) == true) {
+          result?.call('core');
           return;
         }
       } on PlatformException {
-        return _systemImpact(cue);
+        return _systemImpact(cue, result, 'fallback');
       }
     }
-    return _systemImpact(cue);
+    return _systemImpact(cue, result, ios ? 'fallback' : 'system');
   }
 
-  static Future<void> _systemImpact(BoardImpact cue) => switch (cue) {
+  static Future<void> _systemImpact(
+    BoardImpact cue,
+    ValueChanged<String>? result,
+    String route,
+  ) async {
+    try {
+      await _sendSystem(cue);
+      result?.call(route);
+    } on PlatformException {
+      result?.call('error');
+    } on MissingPluginException {
+      result?.call('unavailable');
+    }
+  }
+
+  void _send(BoardImpact cue, String name, [Map<String, Object>? timing]) {
+    final record = report;
+    void result(String route) {
+      if (timing == null) record?.call('haptics', '$name.$route');
+      timing?['haptic'] = route;
+    }
+
+    if (!_enabled) {
+      result('disabled');
+      return;
+    }
+    timing?['haptic'] = 'pending';
+    impact(cue, result: result);
+  }
+
+  static Future<void> _sendSystem(BoardImpact cue) => switch (cue) {
     BoardImpact.move => HapticFeedback.lightImpact(),
     BoardImpact.soft => HapticFeedback.selectionClick(),
     BoardImpact.shape || BoardImpact.medium => HapticFeedback.mediumImpact(),
     BoardImpact.heavy => HapticFeedback.heavyImpact(),
   };
 
-  void move() {
-    if (_enabled) impact(BoardImpact.move);
-  }
+  void move([Map<String, Object>? timing]) =>
+      _send(BoardImpact.move, 'move', timing);
 
-  void pulse() {
-    if (_enabled) impact(BoardImpact.soft);
-  }
+  void pulse() => _send(BoardImpact.soft, 'wave');
 
   void reducedMotionCascade(int waves) {
     if (!_enabled || waves <= 0) return;
@@ -82,6 +115,8 @@ class BoardFeedback {
   }
 
   void finish({required bool won}) {
+    final name = won ? 'success' : 'warning';
+    report?.call('haptics', _enabled ? '$name.requested' : '$name.disabled');
     if (!_enabled) return;
     if (won) {
       HapticFeedback.successNotification();
@@ -98,7 +133,7 @@ class BoardFeedback {
     _shape = shape;
     _closedAt = shape == null ? null : at;
     if (shape == null) return;
-    if (_enabled) impact(BoardImpact.shape);
+    _send(BoardImpact.shape, 'close');
     onClose(
       shape == StrokeShape.diamond
           ? BoardSound.diamondClose
@@ -106,18 +141,23 @@ class BoardFeedback {
     );
   }
 
-  void release(Duration? at) {
+  void release(Duration? at, [Map<String, Object>? timing]) {
     final closedAt = _closedAt;
-    if (!_enabled || _shape == null) return;
+    if (_shape == null) return;
+    if (!_enabled) {
+      _send(BoardImpact.shape, 'release', timing);
+      return;
+    }
     _releaseTimer?.cancel();
     final elapsed = at == null || closedAt == null
         ? Duration.zero
         : at - closedAt;
     if (elapsed >= _pulseSpacing) {
-      impact(BoardImpact.shape);
+      _send(BoardImpact.shape, 'release', timing);
     } else {
+      timing?['haptic'] = 'scheduled';
       _releaseTimer = Timer(_pulseSpacing - elapsed, () {
-        impact(BoardImpact.shape);
+        _send(BoardImpact.shape, 'release', timing);
         _scheduleWave();
       });
     }

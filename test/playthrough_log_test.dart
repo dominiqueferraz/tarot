@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ui' as ui;
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -10,6 +11,7 @@ import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
+import '../bin/playthrough_analysis.dart' as analysis;
 import 'element_replays.dart';
 
 void main() {
@@ -80,6 +82,83 @@ void main() {
     expect(deal.play(path), isTrue, reason: route);
     active.move(path, kind: action.kind.name, guided: guided);
   }
+
+  test(
+    'offline replay checks the recorded board before reporting options',
+    () async {
+      final active = ActiveDeal(catalog.puzzles.first, saveDeal);
+      await active.recordWith(
+        log,
+        resumed: false,
+        locked: false,
+        previouslyCleared: false,
+      );
+      active.reject([18, 19, 20], guideMismatch: false);
+      play(active, 'A4 B4');
+      final attempt = (await export(log)).single as Map<String, dynamic>;
+      attempt['build']['catalogSha256'] = 'test';
+      expect(
+        analysis.replay(attempt, catalog, 'another')['status'],
+        'catalogMismatch',
+      );
+      final report = analysis.replay(attempt, catalog, 'test');
+      expect(report['status'], 'verified');
+      expect(report['decisions'][0]['rejection'], 'extraOffSuitEnd');
+      expect(report['decisions'][1]['before']['options'], 1);
+      expect(report['decisions'][1]['guide'], 'required');
+      final summary = analysis.summarize(attempt, null, report);
+      expect(summary['moves'], 1);
+      expect(summary['rejections']['extraOffSuitEnd'], 1);
+      attempt['events'][1]['state']['board'][0] = 'changed';
+      expect(analysis.replay(attempt, catalog, 'test')['status'], 'diverged');
+    },
+  );
+
+  test('sessions, late timing and frame totals survive export without extra actions', () async {
+    final active = ActiveDeal(catalog.puzzles.first, saveDeal);
+    await active.recordWith(
+      log,
+      resumed: false,
+      locked: false,
+      previouslyCleared: false,
+    );
+    final metrics = active.metrics!;
+    metrics.count('ignored', 'refill');
+    metrics.frames([
+      for (final duration in [9000, 20000, 60000])
+        ui.FrameTiming(
+          vsyncStart: 0,
+          buildStart: 0,
+          buildFinish: duration,
+          rasterStart: duration,
+          rasterFinish: duration + 3000,
+          rasterFinishWallTime: duration + 3000,
+        ),
+    ]);
+    final time = <String, Object>{'decisionMs': 740, 'inputUs': 90};
+    active.reject([0], guideMismatch: false, timing: time);
+    time['resolutionMs'] = 5;
+    log.background();
+    log.foreground();
+    metrics.count('ignored', 'refill');
+    final attempt = (await export(log)).single as Map<String, dynamic>;
+    expect(attempt['events'], hasLength(1));
+    expect(attempt['sessions'][0]['pausedAt'], isNotNull);
+    expect(attempt['sessions'][1]['event'], 1);
+    expect(attempt['observations']['ignored']['refill'], 2);
+    expect(attempt['observations']['frames'], {
+      'count': 3,
+      'maxBuildUs': 60000,
+      'maxRasterUs': 3000,
+      'slow': 2,
+      'stalls': 1,
+    });
+    final summary = analysis.summarize(attempt, null, {
+      'status': 'catalogMismatch',
+    });
+    expect(summary['timings']['resolutionMs']['median'], 5);
+    expect(summary.containsKey('passedOver'), isFalse);
+  });
 
   test('the export records the pace used for a deal', () async {
     final history = CampaignPace(saved: ['skilled']);

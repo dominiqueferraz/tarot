@@ -65,14 +65,39 @@ void main() {
     }
     await tester.tap(find.byTooltip(english.close));
     await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(english.howToPlay));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip(english.close));
+    await tester.pumpAndSettle();
     final size = catalog.puzzles.first.size;
     final board = tester.getRect(find.byKey(const Key('element-board')));
     final pitch = board.width / size.columns;
-    final stroke = await tester.startGesture(
-      board.topLeft + Offset(.5, 3.5) * pitch,
+    final start = board.topLeft + Offset(.5, 3.5) * pitch;
+    final end = start + Offset(pitch, 0);
+    final cancelled = await tester.startGesture(start);
+    await cancelled.moveTo(end);
+    final ignored = await tester.startGesture(start, pointer: 93);
+    await ignored.up();
+    await cancelled.cancel();
+    final returned = await tester.startGesture(start);
+    await returned.moveTo(end);
+    await returned.moveTo(start);
+    await returned.up();
+    final miss = await tester.startGesture(start);
+    await miss.moveTo(end + Offset(pitch, 0));
+    await miss.up();
+    await tester.pumpAndSettle();
+    final resting = await tester.startGesture(start + Offset(0, pitch));
+    final stroke = await tester.startGesture(start, pointer: 91);
+    await stroke.moveTo(start + Offset(.3 * pitch, 0));
+    await resting.up();
+    await stroke.updateWithCustomEvent(
+      PointerUpEvent(
+        pointer: 91,
+        position: end,
+        timeStamp: const Duration(milliseconds: 85),
+      ),
     );
-    await stroke.moveTo(board.topLeft + Offset(1.5, 3.5) * pitch);
-    await stroke.up();
     await tester.pumpAndSettle();
     await binding.handlePopRoute();
     await tester.pumpAndSettle();
@@ -86,8 +111,38 @@ void main() {
     final payload = jsonDecode(await file.readAsString()) as Map;
     final attempt = (payload['attempts'] as List).single as Map;
     expect(attempt['outcome'], 'left');
-    expect(attempt['events'].first['path'], ['A4', 'B4']);
-    expect(attempt['events'].first['state']['moves'], 1);
+    final events = attempt['events'] as List;
+    expect(events.map((e) => e['type']), [
+      'cancelled',
+      'cancelled',
+      'rejected',
+      'move',
+      'leave',
+    ]);
+    expect(events[0]['reason'], 'pointer');
+    expect(events[1]['reason'], 'unsubmitted');
+    expect(events[2]['path'], ['A4', 'B4', 'C4']);
+    expect(events[3]['path'], ['A4', 'B4']);
+    expect(events[3]['state']['moves'], 1);
+    expect(events[3]['timing']['decisionMs'], greaterThanOrEqualTo(0));
+    expect(events[3]['timing']['inputUs'], greaterThanOrEqualTo(0));
+    expect(events[3]['timing']['resolutionMs'], greaterThanOrEqualTo(0));
+    expect(events[3]['timing']['haptic'], isIn(['system', 'core', 'fallback']));
+    expect(events[2]['timing']['haptic'], isNull);
+    expect(attempt['observations']['cellDp'], closeTo(pitch, .06));
+    expect(attempt['sessions'], hasLength(1));
+    expect(attempt['observations']['help']['trace'], 1);
+    expect(attempt['observations']['ignored']['otherFinger'], 1);
+    for (final event in events.take(4)) {
+      expect(event['touch']['samples'], isNotEmpty);
+    }
+    final touch = events[3]['touch'];
+    expect(touch['multi'], true);
+    expect(touch['beforeUp'], ['A4']);
+    final bytes = base64Decode(touch['samples'] as String);
+    expect(bytes.length, 18);
+    expect(bytes.take(6), [0, 0, 0, 128, 3, 128]);
+    expect(bytes.skip(12), [0, 85, 1, 128, 3, 128]);
     expect(tester.getRect(find.byType(DialogPanel)), frame);
     expect(export.hitTestable(), findsOneWidget);
 
