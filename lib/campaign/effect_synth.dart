@@ -176,8 +176,12 @@ class _Sound {
   Uint8List render(BoardSound sound) {
     const d = 293.665;
     switch (sound) {
-      case BoardSound.trace:
-        throw ArgumentError('The trace chime is a recording');
+      case BoardSound.trace ||
+          BoardSound.leadDrop ||
+          BoardSound.foalSteps ||
+          BoardSound.foalArrival ||
+          BoardSound.advance:
+        throw ArgumentError('$sound is a recording');
       case BoardSound.ceramic ||
           BoardSound.ceramicEnd ||
           BoardSound.bubble ||
@@ -444,7 +448,7 @@ class _Sound {
 
 Map<BoardSound, Uint8List> synthesizeEffects() => {
   for (final sound in BoardSound.values)
-    if (sound != BoardSound.trace) sound: _Sound(sound).render(sound),
+    if (!sound.recorded) sound: _Sound(sound).render(sound),
 };
 
 Uint8List _wav(Float64List samples, int frames, double gain) {

@@ -295,7 +295,10 @@ class GameAudio extends ValueNotifier<AudioLevels> {
     }
     if (_wantEffects && _audible) {
       if (_effects.length < BoardSound.values.length) {
-        _effects[BoardSound.trace] ??= await _load(BoardSound.trace.asset);
+        for (final sound in BoardSound.values.where((s) => s.recorded)) {
+          if (_closed) return;
+          _effects[sound] ??= await _load(sound.asset);
+        }
         final waves = await Isolate.run(synthesizeEffects);
         for (final entry in waves.entries) {
           if (_closed) return;

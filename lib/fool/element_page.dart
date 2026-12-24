@@ -1066,7 +1066,11 @@ class _ElementPageState extends State<ElementPage>
         action,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      _playWave(animate || action.isShape ? sounds.first : sounds.last);
+      _playWave(
+        animate || action.isShape || action.kind == ElementMove.advance
+            ? sounds.first
+            : sounds.last,
+      );
       if (action.isShape) {
         _feedback.release(releasedAt, timing);
       } else {
@@ -1101,11 +1105,9 @@ class _ElementPageState extends State<ElementPage>
     if (!animate && arriving) {
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
-    final delivered = deal.progress[ElementTile.lead] ?? 0;
+    final leadRows = remainingLeadRows(deal);
     final played = deal.play(route, showSpread: animate);
-    if ((deal.progress[ElementTile.lead] ?? 0) > delivered) {
-      _playSound(BoardSound.heavyStep, layer: SoundLayer.detail);
-    }
+    final landing = played ? leadLanding(deal, leadRows) : null;
     _arrived = null;
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
@@ -1117,6 +1119,7 @@ class _ElementPageState extends State<ElementPage>
         };
       }
       if (!rolled &&
+          landing == null &&
           animate &&
           !deal.finished &&
           sounds.length == 1 &&
@@ -1216,6 +1219,7 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
+    if (landing != null) _playSound(landing, layer: SoundLayer.landing);
     if (_wanderPending) {
       setState(() {
         _wanderPending = false;

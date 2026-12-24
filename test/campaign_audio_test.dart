@@ -75,7 +75,12 @@ void main() {
         ...List.filled(count, name),
     ];
     final manifest = await AssetManifest.loadFromAssetBundle(rootBundle);
-    expect(manifest.listAssets(), contains('assets/audio/trace-complete.flac'));
+    for (final sound in BoardSound.values.where((s) => s.recorded)) {
+      expect(
+        manifest.listAssets(),
+        contains('assets/audio/${sound.asset}.flac'),
+      );
+    }
     expect(catalog.puzzles.length, names.length);
     for (final (index, puzzle) in catalog.puzzles.indexed) {
       final name = names[index];
@@ -101,6 +106,10 @@ void main() {
         );
         final call = notes.singleWhere((n) => n.layer == SoundLayer.animalCall);
         expect(call, notes.last);
+        if (animal == Companion.foals) {
+          expect(notes.first.sound, BoardSound.foalSteps);
+          expect(call.sound, BoardSound.foalArrival);
+        }
         calls.add(call.sound);
       }
       final wandering = CompanionSounds(animal, 4);
@@ -120,7 +129,10 @@ void main() {
 
   test('generated sounds have clean ends and leave room for the music', () {
     final waves = synthesizeEffects();
-    expect(waves.keys, unorderedEquals(BoardSound.values.skip(1)));
+    expect(
+      waves.keys,
+      unorderedEquals(BoardSound.values.where((s) => !s.recorded)),
+    );
     for (final entry in waves.entries) {
       final data = ByteData.sublistView(entry.value);
       expect(data.getUint32(40, Endian.little), data.lengthInBytes - 44);
@@ -195,6 +207,29 @@ void main() {
     }
   });
 
+  for (final showSpread in [true, false]) {
+    test('Lead only sounds on a fall or delivery with spread $showSpread', () {
+      for (final puzzle in catalog.puzzles.where((p) => p.scene.isChariot)) {
+        final deal = ElementDeal(puzzle);
+        for (final text in elementReplays[puzzle.id]!['clear']!.split(';')) {
+          final path = text.split(' ').map(puzzle.size.parseCell).toList();
+          final before = [
+            for (final (i, tile) in deal.board.indexed)
+              if (tile == ElementTile.lead) i,
+          ];
+          final leadRows = remainingLeadRows(deal);
+          expect(deal.play(path, showSpread: showSpread), isTrue);
+          final moved = before.any((i) => deal.board[i] != ElementTile.lead);
+          expect(
+            leadLanding(deal, leadRows),
+            moved ? BoardSound.leadDrop : null,
+            reason: '${puzzle.id} $text',
+          );
+        }
+      }
+    });
+  }
+
   test('wave sounds follow the resolved campaign moves and refills', () {
     final heard = <BoardSound>{};
     final moves = <ElementMove>{};
@@ -231,7 +266,13 @@ void main() {
             heard.add(detail.sound);
           }
         }
+        if (move.kind == ElementMove.advance) {
+          expect(waves.first.lead.sound, BoardSound.advance);
+          expect(waves.first.lead.speed, 1);
+        }
+        final leadRows = remainingLeadRows(deal);
         expect(deal.play(path, showSpread: true), isTrue, reason: puzzle.id);
+        if (leadLanding(deal, leadRows) case final sound?) heard.add(sound);
         if (settlementSound(deal) case final sound?) heard.add(sound);
         if (deal.lastSpread case final spread?) {
           heard.add(player.spread(spread, Duration.zero)!.sound);
@@ -260,6 +301,7 @@ void main() {
       heard.add(cues.advance(1, arriving: true)!.sound);
     }
     expect(BoardSound.values.toSet().difference(heard), {
+      BoardSound.charge,
       BoardSound.clear,
       BoardSound.fail,
       BoardSound.wheel,

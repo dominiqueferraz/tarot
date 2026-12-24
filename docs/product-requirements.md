@@ -112,7 +112,7 @@ Start an effect at the touched card, carry it through its target, and let the ar
 
 Settings → Sound has separate Music and Sound effects levels. Both start at zero and persist between launches. Adjusting a slider previews that channel. Map each percentage to gain using (percentage / 100) raised to 1.66. The midpoint is about −10 dB, roughly half perceived loudness. Apply 60% gain to the music slider’s output during previews and deals. During a deal, play the current level’s 30-second instrumental loop and the short ceramic chime on accepted suit traces. As a square or rectangle closes, play a low knock. As a diamond closes, play a high two-note chime. Each shape has its own resolution sound when played. Pause for backgrounding and audio interruptions. Resume the current loop from its held position when the app is foregrounded and the platform permits it. Music enters over 120 ms. Leaving a deal, backgrounding or a temporary focus loss releases audible voices over 180 ms while the audio device can still play. If the platform has already silenced output, hold the loop immediately. On an allowed return, fade the same loop up from silence at its held position. Interrupted effects end.
 
-Keep the original ceramic chime for suit traces at 24% gain before the effects slider. Balance generated effects by their loudest 100 ms, targeting 4.5% RMS of full scale with a 24% peak ceiling. Use 3.2% RMS for quiet gesture cues. Synthesize the other playable campaign effects on the device when effects are enabled. Reuse the sounds and tune them to the current music. Keep static scenery, fixed obstacles, cancelled gestures and idle holds silent.
+Keep the original ceramic chime for suit traces at 24% gain before the effects slider. Balance generated effects by their loudest 100 ms, targeting 4.5% RMS of full scale with a 24% peak ceiling. Use 3.2% RMS for quiet gesture cues. Keep the four recorded Chariot effects at their natural pitch apart from alternating hoofbeats. Synthesize the remaining playable campaign effects on the device when effects are enabled. Reuse the sounds and tune them to the current music. Keep static scenery, fixed obstacles, cancelled gestures and idle holds silent.
 
 | Interaction | Sound |
 |---|---|
@@ -170,7 +170,7 @@ Each Popess cue uses bass clarinet, viola and piano. Each Empress cue uses flute
 | 171–175 | The Star Canopy | Setting out |
 | 176–180 | Harbour Dance | The final descent |
 
-The four Chariot loops run for 30 seconds each. Use hoofbeats for travel, a metallic click for harnessing, a heavy landing for delivery and the charge sound for Advance.
+The four Chariot loops run for 30 seconds each. Play paired hoofbeats as a foal travels and a short whinny with a harness jingle when it arrives. Give Advance a rolling wheel rush. Play one heavy metallic thud when Lead falls or exits, even if several pieces land together.
 
 ## Teaching
 
