@@ -1,5 +1,6 @@
 import 'archivist_replays.dart';
 import 'bridge_replays.dart';
+import 'chariot_replays.dart';
 import 'foundry_replays.dart';
 import 'lovers_replays.dart';
 import 'magician_replays.dart';
@@ -663,4 +664,5 @@ const elementReplays = <String, Map<String, String>>{
   ...bridgeReplays,
   ...foundryReplays,
   ...loversReplays,
+  ...chariotReplays,
 };

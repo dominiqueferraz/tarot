@@ -123,7 +123,14 @@ enum Tile {
   stampedWand(wand),
   stampedCup(cup),
   stampedSword(sword),
-  stampedCoin(coin);
+  stampedCoin(coin),
+  lead,
+  chariot,
+  nine(null, 9),
+  wand9(wand, 9),
+  cup9(cup, 9),
+  sword9(sword, 9),
+  coin9(coin, 9);
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;
@@ -157,6 +164,7 @@ enum Tile {
     6 => six,
     7 => seven,
     8 => eight,
+    9 => nine,
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {

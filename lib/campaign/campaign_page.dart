@@ -241,6 +241,7 @@ class _CampaignPageState extends State<CampaignPage> {
   bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
   bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
+  bool get _ownsChariot => _completed.any((p) => p.awardsChariot);
   bool get _ownsLovers => _completed.any((p) => p.awardsLovers);
   bool get _ownsPope => _completed.any((p) => p.awardsPope);
   bool get _ownsEmperor => _completed.any((p) => p.awardsEmperor);
@@ -255,6 +256,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
       hasPope: _ownsPope,
+      hasChariot: _ownsChariot,
       hasLovers: _ownsLovers,
       foolAcquired: _ownsFool,
     );
@@ -272,6 +274,7 @@ class _CampaignPageState extends State<CampaignPage> {
       DisplayCard.empress => !_ownsEmpress,
       DisplayCard.emperor => !_ownsEmperor,
       DisplayCard.pope => !_ownsPope,
+      DisplayCard.chariot => !_ownsChariot,
       DisplayCard.lovers => !_ownsLovers,
       _ => false,
     };
@@ -420,7 +423,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsLovers
+        firstClear && puzzle.awardsChariot
+        ? showChariotAward
+        : firstClear && puzzle.awardsLovers
         ? showLoversAward
         : firstClear && puzzle.awardsPope
         ? showPopeAward
@@ -453,6 +458,7 @@ class _CampaignPageState extends State<CampaignPage> {
             if (_ownsEmperor) ElementTile.emperor,
             if (_ownsPope) ElementTile.pope,
             if (_ownsLovers) ElementTile.lovers,
+            if (_ownsChariot) ElementTile.chariot,
           ],
           onClear: cleared,
           onSound: widget.audio?.playEffect,
@@ -602,9 +608,17 @@ class _CampaignPageState extends State<CampaignPage> {
                                     strings.riderLoversCard,
                                     strings.loversChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isChariot))
+                                  (
+                                    DisplayCard.chariot,
+                                    strings.chariotCard,
+                                    strings.chariotChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final card = scene.isLovers
+                              final card = scene.isChariot
+                                  ? DisplayCard.chariot
+                                  : scene.isLovers
                                   ? DisplayCard.lovers
                                   : scene.isFoundry
                                   ? DisplayCard.pope
@@ -970,6 +984,7 @@ class _IllustratedRoute {
     PuzzleScene.orchard076: Art.walkingEmpress,
     PuzzleScene.bridge101: Art.walkingEmperor,
     PuzzleScene.foundry121: Art.walkingPope,
+    PuzzleScene.chariot161: Art.walkingChariot,
     PuzzleScene.lovers141: Art.walkingLovers,
   };
 

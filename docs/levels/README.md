@@ -1,6 +1,6 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Companion playtests
 
@@ -58,7 +58,7 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -68,7 +68,26 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Shared first-attempt targets · 24 December 2026
+### Harbour road · 001–180
+
+The two groups of 256 simulated players won 72,470 of 92,160 (78.63%) first attempts across the campaign and 8,130 of 10,240 (79.39%) in the [Chariot chapter](07-the-chariot.md#replay-checks). Every deal fell within its band. After correcting Advance to move Lead over occupied cells, levels 172 and 177 exceeded the Normal target range. Shortening those deals brought them back into range.
+
+The [pace tests](../../test/campaign_pace_test.dart) verify a three-star expert clear on each of the 180 deals at Skilled, Blazing and Master. The [order audit](../../test/element_move_orders_test.dart) checks both orders of a scoring pair and a winning alternative at each free decision on the reference line.
+
+The [skill study](../../test/pace_targets.dart) followed 128 simulated players per profile from seed 240000, including all starting paces. Beginners stopped at 030. The four tier columns show first-attempt wins. The last column pools wins and attempts across tiers for retries 1–3, each available only after a loss.
+
+| Profile | Compulsory lesson | Normal | Hard | Extra Hard | Retry wins / attempts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Beginner | 99.32% | 79.39% | 44.14% | — | 484 / 721 |
+| Casual | 99.22% | 77.15% | 45.81% | 19.88% | 5,099 / 9,013 |
+| Average | 99.67% | 81.03% | 50.45% | 24.57% | 4,473 / 7,454 |
+| Experienced | 99.94% | 83.22% | 54.07% | 25.78% | 4,357 / 5,867 |
+
+Beginner Hard and Casual Extra Hard fell below their bands. Both warrant attention in playtests.
+
+In a subset of 2,560 Chariot first attempts (the first 64 average players in each group), 536 lost and 352, 312 and 1,360 earned one, two and three stars respectively. One of the 2,024 wins took four or fewer paid moves (0.05%). On 1,793 attempts a player spent a free-choice turn without advancing a quota despite considering a move that would have advanced one. Players still won 1,391 of those attempts (77.58%).
+
+### Earlier shared first-attempt targets · 001–160 · 24 December 2026
 
 The [pace tests](../../test/campaign_pace_test.dart) verify three-star routes for all 160 boards at Skilled, Blazing and Master, and all 13 boards eligible for Supported. Each seed selects both the expert player and the refill draw. The [average-player audit](../../test/element_play_calibration_test.dart) used two groups of 256 players. Both informed tuning. Every board met its own band.
 
@@ -850,7 +869,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 In the earlier 001–140 study, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
-The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160 and the [Chariot pairs](07-the-chariot.md#replay-checks) for 161–180. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 
 ## Entry
 

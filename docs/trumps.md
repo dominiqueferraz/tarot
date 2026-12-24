@@ -1,6 +1,6 @@
 # Trumps
 
-The element campaign includes seven board trumps, from the Fool through the Lovers. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes eight board trumps, from the Fool through the Chariot. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
@@ -40,6 +40,10 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 
 **Attraction.** Drag between a numbered card and the heart in either direction to fire the card at the heart. The first clear at 151 adds the pair to the album as a single trump. [Resolution](mechanics.md#playable-river-crossing) · [Schedule](campaign.md#playable-lovers-schedule)
 
+## The Chariot in the element campaign
+
+**Advance.** Tap the Chariot to give each element one hit towards clearing it. Lead takes a step towards delivery. The first clear of 171 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
+
 ## Designing a power
 
 A power must pass all six tests.
@@ -53,7 +57,7 @@ A power must pass all six tests.
 
 ## The powers
 
-The table and supply limits below describe the ranked design. For playable awards and reprisals, use the seven entries above.
+The table and supply limits below describe the ranked design. For playable awards and reprisals, use the eight entries above.
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 
@@ -107,7 +111,7 @@ These limits apply to the ranked design. For element campaign supply, see the op
 
 ## Appearance
 
-The element board uses distinct symbols for the seven powers. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
+The element board uses distinct symbols for the eight powers. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
 
 In the ranked design, a trump is a small framed card face with its numeral and one silhouette from its illustration. The frame separates it from suit cards at a glance. A lasting power shows its silhouette and remaining strokes in the status rail. Every trump must pass the thumb-size and non-colour tests.
 

@@ -33,6 +33,7 @@ class ArcanaReserve {
     ElementTile.emperor,
     ElementTile.pope,
     ElementTile.lovers,
+    ElementTile.chariot,
   ];
 
   static const debut = '022';

@@ -6570,6 +6570,792 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "saltStock": 4
+    },
+    {
+      "id": "161",
+      "scene": "chariot161",
+      "textKey": "chariot161",
+      "board": [
+        ".SppWSp.",
+        "WCCCSOWW",
+        "SCaaauWW",
+        "WCCCOuWW",
+        "SCCCOuWO",
+        ".CCCSOW."
+      ],
+      "openingValues": {
+        "D4": 5,
+        "C4": 5,
+        "D5": 5,
+        "C5": 5,
+        "B4": 5,
+        "B5": 5,
+        "G4": 8
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 6,
+        "C": 10
+      },
+      "seed": 50715,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 36,
+      "difficulty": "normal",
+      "optionalGuide": false,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "162",
+      "scene": "chariot162",
+      "textKey": "chariot162",
+      "board": [
+        ".ppCCSp.",
+        "aSWWCCSC",
+        "_SCWuSSa",
+        "SSCCuSCS",
+        "CS_WWSWO",
+        "WCCSuCCO",
+        ".WSSSSO."
+      ],
+      "openingValues": {
+        "B4": 4,
+        "G4": 5,
+        "B6": 5,
+        "C6": 5,
+        "F6": 5,
+        "G6": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 3,
+        "u": 5,
+        "S": 9
+      },
+      "seed": 51030,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "companion": {
+        "animal": "foals",
+        "start": "C2",
+        "second": "G2",
+        "home": "E5"
+      },
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "163",
+      "scene": "chariot163",
+      "textKey": "chariot163",
+      "board": [
+        "OppWCpCO",
+        "OW_CSCWu",
+        ".WWaWCCO",
+        "WOCCWCO.",
+        "OOSCaCOW",
+        "uS_OS_uO"
+      ],
+      "openingValues": {
+        "C5": 8,
+        "F4": 4,
+        "B4": 4
+      },
+      "goals": {
+        "p": 3,
+        "a": 8,
+        "u": 5,
+        "3": 3
+      },
+      "seed": 51345,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "164",
+      "scene": "chariot164",
+      "textKey": "chariot164",
+      "board": [
+        ".ppCpSOW",
+        ".O_OaCSO",
+        "OC_SCSua",
+        "SOCaISSW",
+        "WICOCCO.",
+        "uWSWu_W."
+      ],
+      "openingValues": {
+        "B4": 7,
+        "E3": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "W": 9
+      },
+      "seed": 51660,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "165",
+      "scene": "chariot165",
+      "textKey": "chariot165",
+      "board": [
+        "OappCapW",
+        "WO_WOOCC",
+        "C.uCSuCO",
+        "CCWuS.CS",
+        ".SCuSSSS",
+        ".SWWa_SO"
+      ],
+      "openingValues": {
+        "C4": 6,
+        "G3": 8,
+        "C5": 5,
+        "G4": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "O": 9
+      },
+      "seed": 51975,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
+    },
+    {
+      "id": "166",
+      "scene": "chariot166",
+      "textKey": "chariot166",
+      "board": [
+        ".ppuOp_.",
+        ".C_O_SO.",
+        "OWOWzaSC",
+        "WOOCOOSu",
+        "WSCOWaOu",
+        "OzCOCzCW",
+        ".OCCSaC."
+      ],
+      "openingValues": {
+        "D4": 9,
+        "G5": 4,
+        "C5": 7,
+        "E6": 7,
+        "B4": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "5": 3
+      },
+      "seed": 52290,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 29,
+      "difficulty": "normal",
+      "silverEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3,
+      "optionalGuide": true
+    },
+    {
+      "id": "167",
+      "scene": "chariot167",
+      "textKey": "chariot167",
+      "board": [
+        "SppOWCpC",
+        "uW_aCWS.",
+        "WSOCSaW.",
+        ".WSOSW#2_",
+        ".u#2OCCSC",
+        "uSCaS_SO",
+        "OWWCOWOS"
+      ],
+      "openingValues": {
+        "C3": 5,
+        "F4": 9,
+        "C6": 5,
+        "F5": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 4,
+        "u": 5,
+        "4": 3
+      },
+      "seed": 52605,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "168",
+      "scene": "chariot168",
+      "textKey": "chariot168",
+      "board": [
+        "ppCCCWpW",
+        "WCa..CCS",
+        "_WSuuOS_",
+        "SSuSSSOC",
+        "SCa_SOCS",
+        "COWOSCOa",
+        "SCSCOOWO"
+      ],
+      "openingValues": {
+        "G3": 8,
+        "B4": 5,
+        "B5": 5,
+        "G5": 5,
+        "F6": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 4,
+        "u": 5,
+        "C": 9
+      },
+      "seed": 52920,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "companion": {
+        "animal": "foals",
+        "start": "B3",
+        "second": "F2",
+        "home": "D6"
+      },
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
+    },
+    {
+      "id": "169",
+      "scene": "chariot169",
+      "textKey": "chariot169",
+      "board": [
+        "ppWWCpOW",
+        "OS_.uSOO",
+        "aSW.OOOa",
+        "OSCrOtWO",
+        "StrW.CrC",
+        "SCWC.CWO",
+        "uaSuWS_O"
+      ],
+      "openingValues": {
+        "B3": 8,
+        "G6": 5,
+        "B6": 5,
+        "F6": 5,
+        "A6": 8
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "2": 3
+      },
+      "seed": 53235,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "tinEvery": 9,
+      "copperEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "170",
+      "scene": "chariot170",
+      "textKey": "chariot170",
+      "board": [
+        "SOppCSpW",
+        ".O_CaWWO",
+        "WPWCW.SS",
+        "CWWCaSWu",
+        "W.uWaOWC",
+        "WWOSC_a.",
+        "OCCOS_uS"
+      ],
+      "openingValues": {
+        "C4": 4,
+        "D5": 9,
+        "G3": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "S": 9
+      },
+      "seed": 53550,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 20,
+      "difficulty": "hard",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "171",
+      "scene": "chariot171",
+      "textKey": "chariot171",
+      "board": [
+        ".pSSppS.",
+        "OS_OWuSS",
+        "CI.OaOOW",
+        "SOCTOzSO",
+        "COuWSW.a",
+        "WuWO__OS",
+        "CWSaCCWO"
+      ],
+      "openingValues": {
+        "B5": 4,
+        "F5": 7
+      },
+      "goals": {
+        "p": 3,
+        "a": 8,
+        "u": 5,
+        "W": 9
+      },
+      "seed": 53865,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 30,
+      "difficulty": "normal",
+      "optionalGuide": true,
+      "silverEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "172",
+      "scene": "chariot172",
+      "textKey": "chariot172",
+      "board": [
+        "CSppOSpO",
+        "STSC_CCS",
+        ".WaIWaWC",
+        ".uCOuC_.",
+        "OuCSaWI.",
+        "W.OSO_CS",
+        "SWOWCSSC"
+      ],
+      "openingValues": {
+        "D5": 6,
+        "E3": 9
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "6": 3
+      },
+      "seed": 54180,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 29,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
+    },
+    {
+      "id": "173",
+      "scene": "chariot173",
+      "textKey": "chariot173",
+      "board": [
+        "..pppWSC",
+        "Sr_SCrWS",
+        "WSOOWrCC",
+        "urtOWWCO",
+        "aSCSturO",
+        "SuCOC_C.",
+        "aa_WSW.."
+      ],
+      "openingValues": {
+        "D5": 5,
+        "F4": 8
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "3": 3
+      },
+      "seed": 54495,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 33,
+      "difficulty": "normal",
+      "tinEvery": 9,
+      "copperEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "174",
+      "scene": "chariot174",
+      "textKey": "chariot174",
+      "board": [
+        ".pauOppS",
+        "_S.OCSSS",
+        "COazOWzC",
+        "__COSSCW",
+        "WSWWCCuS",
+        "CCOaCCuC",
+        ".WWSCCWC"
+      ],
+      "openingValues": {
+        "B5": 9,
+        "G4": 5,
+        "B6": 5,
+        "F5": 5,
+        "F6": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 4,
+        "u": 5,
+        "O": 9
+      },
+      "seed": 54810,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "companion": {
+        "animal": "foals",
+        "start": "A3",
+        "second": "H2",
+        "home": "D5"
+      },
+      "silverEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "175",
+      "scene": "chariot175",
+      "textKey": "chariot175",
+      "board": [
+        ".OppCOp.",
+        "aO_SuOCS",
+        "OCOOWCCa",
+        "WC#2O.OWS",
+        "CuSCRuCS",
+        "OCOaW_SS",
+        ".CCSOOW."
+      ],
+      "openingValues": {
+        "D3": 9,
+        "C6": 7,
+        "G4": 8,
+        "C7": 8,
+        "G6": 8,
+        "D5": 8
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "5": 3
+      },
+      "seed": 55125,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 17,
+      "difficulty": "hard",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
+    },
+    {
+      "id": "176",
+      "scene": "chariot176",
+      "textKey": "chariot176",
+      "board": [
+        "OpappOaW",
+        "WC_uuSzW",
+        "LCWCWCaS",
+        "WW.Oz.SO",
+        "Oz.OCuCS",
+        ".CWCO_C.",
+        "CWOWSOC."
+      ],
+      "openingValues": {
+        "B3": 5,
+        "E6": 9,
+        "B6": 5,
+        "D6": 5,
+        "E5": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "4": 3
+      },
+      "seed": 55440,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 33,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "silverEvery": 6,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
+    },
+    {
+      "id": "177",
+      "scene": "chariot177",
+      "textKey": "chariot177",
+      "board": [
+        "CSpSCppC",
+        ".._aWSOO",
+        ".OSSSI_u",
+        "COSTCOIW",
+        "SWWWCaS.",
+        "OSIua_C.",
+        "SSOuOOWC"
+      ],
+      "openingValues": {
+        "C4": 8,
+        "E3": 5,
+        "G5": 9,
+        "G6": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 6,
+        "u": 5,
+        "S": 9
+      },
+      "seed": 55755,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "178",
+      "scene": "chariot178",
+      "textKey": "chariot178",
+      "board": [
+        ".pSC_ppC",
+        ".OSCaSSW",
+        "W_STSCSu",
+        "WCzSz_CO",
+        "CuWWOCWS",
+        "OCWCauIW",
+        ".WWOaWWO"
+      ],
+      "openingValues": {
+        "G4": 8,
+        "C3": 6,
+        "B6": 5,
+        "F5": 5
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "C": 9
+      },
+      "seed": 56070,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "companion": {
+        "animal": "foals",
+        "start": "B4",
+        "second": "F2",
+        "home": "D5"
+      },
+      "silverEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "179",
+      "scene": "chariot179",
+      "textKey": "chariot179",
+      "board": [
+        "CpWpWupa",
+        "WW.a_OOW",
+        "WaCt.WWS",
+        ".OCOOuO.",
+        "CWVCrOWO",
+        "SrSSO.Cu",
+        "OO_OOCSS"
+      ],
+      "openingValues": {
+        "B4": 9,
+        "D6": 8,
+        "G3": 7,
+        "D5": 5,
+        "G6": 5,
+        "B5": 8,
+        "G5": 8
+      },
+      "goals": {
+        "p": 3,
+        "a": 4,
+        "u": 5,
+        "3": 3
+      },
+      "seed": 56385,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "tinEvery": 9,
+      "copperEvery": 6,
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "sulfurStock": 3
+    },
+    {
+      "id": "180",
+      "scene": "chariot180",
+      "textKey": "chariot180",
+      "board": [
+        ".puSapp.",
+        ".S_W_OO.",
+        "OuzOzuaW",
+        "CC.TCOSO",
+        "WIWzWCIW",
+        "_WaCOIOC",
+        ".CWOOWC."
+      ],
+      "openingValues": {
+        "B4": 8,
+        "E5": 9,
+        "G4": 7,
+        "C5": 6
+      },
+      "goals": {
+        "p": 3,
+        "a": 5,
+        "u": 5,
+        "6": 3
+      },
+      "seed": 56700,
+      "maxRank": 9,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 34,
+      "difficulty": "normal",
+      "sulfurEvery": 5,
+      "silverEvery": 6,
+      "sulfurLines": true,
+      "sulfurStock": 3,
+      "saltStock": 4
     }
   ]
 }

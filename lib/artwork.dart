@@ -71,6 +71,14 @@ enum Art {
     anchor: Offset(79, 971),
     soles: [(Offset(.132, .971), .175), (Offset(.72, .971), .086)],
   ),
+  foalTeam('foal-team', Size(1024, 512)),
+  foals('foals', Size.square(1024)),
+  walkingChariot(
+    'chariot-walking',
+    Size(600, 1000),
+    anchor: Offset(154, 975),
+    soles: [(Offset(.257, .975), .2), (Offset(.72, .96), .1)],
+  ),
   walkingLovers(
     'lovers-walking',
     Size(1358, 1159),

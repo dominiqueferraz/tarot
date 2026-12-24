@@ -230,6 +230,7 @@ void main() {
       ElementTile.emperor,
       ElementTile.pope,
       ElementTile.lovers,
+      ElementTile.chariot,
     ];
     for (final (index, chapter) in [
       (3, ElementTile.popessRow),
@@ -237,6 +238,7 @@ void main() {
       (5, ElementTile.emperor),
       (6, ElementTile.pope),
       (7, ElementTile.lovers),
+      (8, ElementTile.chariot),
     ]) {
       final reserve = ArcanaReserve(
         saved: saved,
@@ -254,7 +256,7 @@ void main() {
       expect(ArcanaReserve(saved: saved).count(chapter), 1);
       saved[0] = '96';
     }
-    expect(saved, ['96', '2', '3', '1', '1', '1', '1', '1', 'wheel=2']);
+    expect(saved, ['96', '2', '3', '1', '1', '1', '1', '1', '1', 'wheel=2']);
   });
 
   test(

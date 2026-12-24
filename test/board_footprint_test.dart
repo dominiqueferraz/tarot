@@ -44,18 +44,33 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(39));
+      expect(assets, hasLength(44));
     },
   );
 
   test(
-    'the Lovers resolve full artwork at phone and tablet densities',
+    'the Lovers and Chariot resolve full artwork at phone and tablet densities',
     () async {
       final assets = {
+        Art.walkingChariot.path: Art.walkingChariot.rasterSize,
+        Art.foalTeam.path: Art.foalTeam.rasterSize,
+        Art.foals.path: Art.foals.rasterSize,
+        ChapterPainting.chariot.pathAsset: const Size(1024, 2048),
         Art.walkingLovers.path: Art.walkingLovers.rasterSize,
         ChapterPainting.lovers.pathAsset: const Size(887, 1774),
-        for (final level in [141, 146, 151, 156, 160]) ...{
-          ChapterPainting.lovers.asset(level): const Size(2732, 1366),
+        for (final level in [
+          141,
+          146,
+          151,
+          156,
+          160,
+          161,
+          166,
+          171,
+          176,
+          180,
+        ]) ...{
+          ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])
             ChapterPanorama.forLevel(level).assetFor(wide):
                 ChapterPanorama.sheet,

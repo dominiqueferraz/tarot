@@ -83,6 +83,9 @@ String elementName(
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.lead => s.chariotLead,
+    ElementTile.chariot => s.chariotCard,
+    ElementTile.nine => s.chariotNine,
     ElementTile.silver => s.loversSilver,
     ElementTile.lovers => s.riderLoversCard,
     ElementTile.tin => s.foundryTin,
@@ -175,6 +178,11 @@ extension CompanionWords on Companion {
           name: s.elephantName,
           home: s.elephantHome,
           hint: s.elephantHint,
+        ),
+        Companion.foals => (
+          name: s.foalsName,
+          home: s.foalsHome,
+          hint: s.foalsHint,
         ),
         Companion.serpents => (
           name: s.serpentsName,
@@ -299,6 +307,12 @@ void showElementHelp(
       (HelpMechanic.elementEight, s.loversEight, s.loversEightRule),
     if (revealed.contains(HelpMechanic.elementLovers))
       (HelpMechanic.elementLovers, s.loversAttraction, s.loversAttractionRule),
+    if (revealed.contains(HelpMechanic.elementLead))
+      (HelpMechanic.elementLead, s.chariotLead, s.chariotLeadRule),
+    if (revealed.contains(HelpMechanic.elementNine))
+      (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
+    if (revealed.contains(HelpMechanic.elementAdvance))
+      (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
   ];
   final examples = _HelpMove.examples(catalog);
   final topics = [
@@ -440,6 +454,7 @@ class ElementGoals extends StatelessWidget {
     this.artwork, {
     this.progress,
     this.companionHome = false,
+    this.attachedFoals = const {},
     this.escape,
     this.preview = false,
     super.key,
@@ -448,6 +463,7 @@ class ElementGoals extends StatelessWidget {
   double get _iconSize => preview ? 34 : BoardStyle.goalIconSize;
 
   final bool companionHome;
+  final Set<bool> attachedFoals;
   final Animation<double>? escape;
   final bool preview;
 
@@ -461,7 +477,9 @@ class ElementGoals extends StatelessWidget {
     final chapter = ChapterTheme.of(context);
     final goals = puzzle.elements.goals;
     final animal = puzzle.elements.companion;
-    final icon = animal?.goal.fit(40);
+    final icon = animal == Companion.foals
+        ? const Size(44, 40)
+        : animal?.goal.fit(40);
     final extra = icon == null ? 0.0 : icon.width - _iconSize;
     return ConstrainedBox(
       constraints: BoxConstraints(
@@ -517,6 +535,26 @@ class ElementGoals extends StatelessWidget {
   }
 
   Widget _companionIcon(_CompanionSprite sprite, Size size) {
+    if (sprite == _CompanionSprite.foalPair) {
+      final portrait = CustomPaint(
+        size: Size.square(size.height),
+        painter: _CompanionGoal(sprite, artwork.image(Art.foalTeam)),
+      );
+      return SizedBox.fromSize(
+        key: const Key('companion-goal'),
+        size: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            for (final dark in [false, true])
+              Opacity(
+                opacity: attachedFoals.contains(dark) ? .34 : 1,
+                child: ClipPath(clipper: _FoalProfile(dark), child: portrait),
+              ),
+          ],
+        ),
+      );
+    }
     Widget icon(bool home) => Opacity(
       key: const Key('companion-goal'),
       opacity: home ? .34 : 1,
@@ -1039,7 +1077,7 @@ class _ElementPageState extends State<ElementPage>
     }
     _feedback.update(null);
     final leading = accepted && deal.leadsCompanion(action);
-    final arriving = leading && route.last == deal.destination(route.first);
+    final arriving = leading && deal.isDestination(route.first, route.last);
     if (animate && leading) {
       setState(() => _running = route);
       try {
@@ -1063,7 +1101,11 @@ class _ElementPageState extends State<ElementPage>
     if (!animate && arriving) {
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
+    final delivered = deal.progress[ElementTile.lead] ?? 0;
     final played = deal.play(route, showSpread: animate);
+    if ((deal.progress[ElementTile.lead] ?? 0) > delivered) {
+      _playSound(BoardSound.heavyStep, layer: SoundLayer.detail);
+    }
     _arrived = null;
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
@@ -1552,7 +1594,7 @@ class _ElementPageState extends State<ElementPage>
       path.removeLast();
       return true;
     }
-    if (path.last == deal.destination(path.first)) return false;
+    if (deal.isDestination(path.first, path.last)) return false;
     final size = deal.size;
     if (path.length > 1 && path.last == path.first ||
         size.nextStrokeAxis(
@@ -1567,8 +1609,7 @@ class _ElementPageState extends State<ElementPage>
     final extended = [...path, ...segment];
     if (deal.isAnimal(path.first)) {
       if (!deal.canExtendEscort(extended)) return false;
-    } else if (segment.contains(deal.animalCell) ||
-        segment.contains(deal.homeCell)) {
+    } else if (segment.any(deal.occupied)) {
       return false;
     }
     ElementStroke? closed;
@@ -1595,7 +1636,7 @@ class _ElementPageState extends State<ElementPage>
 
   void accessibleVisit(int i) {
     if (deal.finished || resolving || pointer != null) return;
-    if (i == deal.destination(path.firstOrNull) && path.isNotEmpty) {
+    if (path.isNotEmpty && deal.isDestination(path.first, i)) {
       if (deal.canEnterHome(path)) {
         setState(() => _visit(i));
         commit();
@@ -1607,6 +1648,7 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.fool ||
             deal.board[i].popess ||
             deal.board[i] == ElementTile.empress ||
+            deal.board[i] == ElementTile.chariot ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
       setState(() => _visit(i));
@@ -1687,6 +1729,8 @@ class _ElementPageState extends State<ElementPage>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
     _ when widget.puzzle.id == '141' => s.loversSilverHint,
+    _ when widget.puzzle.id == "161" => s.chariotLeadHint,
+    ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
@@ -1743,6 +1787,7 @@ class _ElementPageState extends State<ElementPage>
       6 => s.orchardSixRule,
       7 => s.foundrySevenRule,
       8 => s.loversEightRule,
+      9 => s.chariotNineRule,
       _ => s.elementFour,
     },
   };
@@ -1786,6 +1831,7 @@ class _ElementPageState extends State<ElementPage>
                   puzzle,
                   widget.artwork,
                   companionHome: deal.companionHome || _leavingHome,
+                  attachedFoals: deal.harnessed.values.toSet(),
                   escape: _escaping ? evaporation : null,
                   progress: currentRefill?.progress ?? deal.progress,
                 ),
@@ -1875,6 +1921,7 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.fool => s.reserveFoolPower,
                       DisplayCard.magician => s.reserveMagicianPower,
                       DisplayCard.popess => s.reservePopessPower,
+                      DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
                       DisplayCard.pope => s.foundryRiteRule,
                       DisplayCard.emperor => s.emperorOrderRule,
@@ -2044,6 +2091,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
+        tile == ElementTile.chariot ||
         tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
         tile.popess ||
@@ -2225,7 +2273,12 @@ class _ElementPageState extends State<ElementPage>
         ? preview
         : null;
     final start = (_running ?? _arrived ?? path).firstOrNull;
-    final home = _escaping ? deal.homeCell : deal.destination(start);
+    final end = (_running ?? _arrived ?? path).lastOrNull;
+    final home = _escaping
+        ? deal.homeCell
+        : deal.level.harnesses.contains(end)
+        ? end
+        : deal.destination(start);
     final traceOpacity = <int, Animation<double>>{};
     if (_running case final route? when deal.leadsCompanion(held)) {
       for (final (step, cell) in route.indexed.skip(1)) {
@@ -2271,7 +2324,11 @@ class _ElementPageState extends State<ElementPage>
         (deal.isFlight(cell) && path.isNotEmpty && deal.isAnimal(path.first)) ||
         (tiles[cell] != ElementTile.water ||
                 deal.isAnimal(cell) ||
-                canEnter && cell == deal.homeCell) &&
+                canEnter && deal.isDestination(path.first, cell) ||
+                deal.level.harnesses.contains(cell) &&
+                    path.isNotEmpty &&
+                    deal.isAnimal(path.first) &&
+                    deal.canExtendEscort([...path, cell])) &&
             tiles[cell] != ElementTile.stone &&
             !tiles[cell].isIron;
     final areaPreview = held?.kind == ElementMove.renew
@@ -2347,6 +2404,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.rectangle ||
       ElementMove.diamond ||
       ElementMove.attract ||
+      ElementMove.advance ||
       ElementMove.order ||
       ElementMove.sweep ||
       ElementMove.crackFire ||
@@ -2371,6 +2429,7 @@ class _ElementPageState extends State<ElementPage>
         : _hintPlacement(
             (guided.kind == ElementMove.tap ||
                     guided.kind == ElementMove.sweep ||
+                    guided.kind == ElementMove.advance ||
                     guided.kind == ElementMove.order ||
                     guided.kind == ElementMove.grow)
                 ? [
@@ -2435,6 +2494,22 @@ class _ElementPageState extends State<ElementPage>
     String cellName(int i) {
       if (deal.level.triangles[i] case final direction?) {
         return direction < 0 ? s.elementSlideLeft : s.elementSlideRight;
+      }
+      if (deal.animal == Companion.foals) {
+        if (deal.isAnimal(i)) {
+          return i == deal.secondFoal || deal.partnerMoved
+              ? s.blackFoal
+              : s.whiteFoal;
+        }
+        if (i == deal.homeCell) return s.chariotCard;
+        if (deal.level.harnesses.contains(i)) {
+          return deal.harnessed.containsKey(i)
+              ? s.labelWithDetail(
+                  s.foalsHome,
+                  deal.harnessed[i]! ? s.blackFoal : s.whiteFoal,
+                )
+              : s.foalsHome;
+        }
       }
       if (i == deal.homeCell) {
         final words = deal.animal!.words(s);
@@ -2793,7 +2868,7 @@ class _ElementPageState extends State<ElementPage>
                             ? Border.all(color: rust, width: 2)
                             : null,
                       ),
-                      child: i == deal.animalCell || i == deal.homeCell
+                      child: deal.occupied(i)
                           ? const SizedBox.shrink()
                           : tiles[i] == ElementTile.stone
                           ? _wallCell(i, tiles, wallStrengthAt(i))
@@ -3053,7 +3128,37 @@ class _ElementPageState extends State<ElementPage>
                           ),
                   ),
                 ),
-              if (home != null)
+              if (deal.animal == Companion.foals) ...[
+                Positioned.fromRect(
+                  rect: Rect.fromCenter(
+                    center: centerOf(deal.homeCell!),
+                    width: pitch * .95,
+                    height: pitch * .95,
+                  ),
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _CompanionGoal(
+                        _CompanionSprite.carriage,
+                        widget.artwork.image(Art.foalTeam),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _TeamPainter(
+                        widget.artwork.image(Art.foals),
+                        pitch,
+                        centerOf,
+                        deal,
+                        _running ?? path,
+                        _running == null ? null : evaporation,
+                      ),
+                    ),
+                  ),
+                ),
+              ] else if (home != null)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -3234,7 +3339,12 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
-    if (tile == ElementTile.silver || tile == ElementTile.tin) {
+    if (tile == ElementTile.chariot) {
+      return const ArcanaSymbol(DisplayCard.chariot);
+    }
+    if (tile == ElementTile.lead ||
+        tile == ElementTile.silver ||
+        tile == ElementTile.tin) {
       return CustomPaint(
         foregroundPainter: _ElementSign.forTile(context, tile),
         child: FractionallySizedBox(
@@ -3488,6 +3598,24 @@ class _CardBurst extends CustomPainter {
         : const Color(0xFFB9F4E5);
     final brush = Paint()..strokeCap = StrokeCap.round;
     final resolution = action.resolutions[index];
+    if (action.kind == ElementMove.advance && index == 0) {
+      final y = size.height * t;
+      final bounds = Rect.fromLTWH(0, y - pitch, size.width, pitch * 2);
+      canvas.drawRect(
+        bounds,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            bounds.topCenter,
+            bounds.bottomCenter,
+            const [Color(0x00ffce53), Color(0x99ffce53), Color(0x00ffce53)],
+          ),
+      );
+      for (final i in resolution.targets) {
+        final at = center(i);
+        light.paint(canvas, at, pitch, (t - at.dy / size.height * .6) / .4);
+      }
+      return;
+    }
     final source = echo ?? resolution.origin;
     final from = center(source ?? action.path.first);
     final reachCells = action.kind == ElementMove.renew
@@ -3501,6 +3629,7 @@ class _CardBurst extends CustomPainter {
         source != null &&
         (index > 0 ||
             action.kind == ElementMove.attract ||
+            action.kind == ElementMove.advance ||
             action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
             action.kind == ElementMove.crackFire);
@@ -3659,6 +3788,7 @@ class _ElementSign extends CustomPainter {
     if (tile.isIron) return const _ElementSign(ElementTile.iron);
     if (tile.traceableElement ||
         tile == ElementTile.tin ||
+        tile == ElementTile.lead ||
         tile == ElementTile.silver) {
       return _ElementSign(tile.base);
     }
@@ -3698,6 +3828,15 @@ class _ElementSign extends CustomPainter {
           ..lineTo(.13, .055)
           ..moveTo(.065, -.14)
           ..lineTo(.065, .14);
+      case ElementTile.lead:
+        sign
+          ..moveTo(-.06, -.14)
+          ..lineTo(-.06, .07)
+          ..moveTo(-.13, -.08)
+          ..lineTo(.015, -.08)
+          ..moveTo(-.06, .035)
+          ..cubicTo(.02, -.085, .135, -.02, .055, .08)
+          ..quadraticBezierTo(.0, .17, .11, .12);
       case ElementTile.silver:
         sign
           ..moveTo(.065, -.135)

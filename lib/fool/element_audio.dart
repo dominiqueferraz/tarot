@@ -37,6 +37,7 @@ extension ElementAudio on CascadeSounds {
             : BoardSound.sweepColumn,
       ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
+      ElementMove.advance => BoardSound.charge,
       ElementMove.attract => BoardSound.attraction,
     };
     final count = move.resolutions.isEmpty ? 1 : move.resolutions.length;
@@ -191,6 +192,7 @@ class CompanionSounds {
     Companion.eaglet => BoardSound.eagleCall,
     Companion.ram => BoardSound.ramBleat,
     Companion.elephant => BoardSound.elephantTrumpet,
+    Companion.foals => BoardSound.tin,
     Companion.serpents => BoardSound.serpentHiss,
   }, layer: SoundLayer.animalCall);
 
@@ -207,6 +209,7 @@ class CompanionSounds {
       Companion.eaglet => (BoardSound.wingBeat, .67, -4),
       Companion.ram => (BoardSound.hoofStep, .76, 0),
       Companion.elephant => (BoardSound.heavyStep, .65, 0),
+      Companion.foals => (BoardSound.hoofStep, .68, 3),
       Companion.serpents => (BoardSound.slither, .2, 0),
     };
     final beat =

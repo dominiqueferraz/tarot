@@ -45,7 +45,10 @@ enum HelpMechanic {
   elementPope,
   elementSilver,
   elementEight,
-  elementLovers;
+  elementLovers,
+  elementLead,
+  elementNine,
+  elementAdvance;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
@@ -54,6 +57,9 @@ enum HelpMechanic {
       if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
         elementCopper,
       if (level.roots.isNotEmpty) elementRoot,
+      if (level.hasLead) elementLead,
+      if (level.maxRank >= 9) elementNine,
+      if (level.opening.contains(ElementTile.chariot)) elementAdvance,
       if (level.hasSilver) elementSilver,
       if (level.maxRank >= 8) elementEight,
       if (level.opening.contains(ElementTile.lovers)) elementLovers,
@@ -114,6 +120,9 @@ enum HelpMechanic {
       if (deal.rooted.isNotEmpty) elementRoot,
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,
+      if (deal.level.hasLead) elementLead,
+      if (showsRank(9)) elementNine,
+      if (deal.board.contains(ElementTile.chariot)) elementAdvance,
       if (showsRank(8)) elementEight,
       if (deal.board.contains(ElementTile.lovers)) elementLovers,
       if (showsRank(7)) elementSeven,

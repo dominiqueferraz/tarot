@@ -135,7 +135,7 @@ class _Grid {
 
 List<int> _blast(View view, int origin, int i, {required bool estimate}) {
   final size = view.size, w = size.columns, t = view.board[i];
-  final radius = t.rank == 8 ? 3 : 2;
+  final radius = t.rank >= 8 ? 3 : 2;
   final hits = [i];
   if (estimate) {
     for (var dy = -radius; dy <= radius; dy++) {
@@ -147,7 +147,7 @@ List<int> _blast(View view, int origin, int i, {required bool estimate}) {
           3 => a == 1 && b == 1,
           4 || 8 => cross,
           5 => max(a, b) == 1,
-          6 => a == b && a > 0,
+          6 || 9 => a == b && a > 0,
           _ => cross || a == 1 && b == 1,
         };
         if (reaches) {
@@ -452,6 +452,15 @@ final class BlindPlayer {
       for (final i in affected) {
         final t = board[i];
         if (t == Tile.water) continue;
+        if (view.goals.containsKey(Tile.lead)) {
+          if (t == Tile.lead && board[path.first] != Tile.chariot) continue;
+          for (var j = i - size.columns; j >= 0; j -= size.columns) {
+            if (board[j] == Tile.lead) {
+              value += .5;
+              break;
+            }
+          }
+        }
         volume++;
         final key = t == Tile.wild ? board[path.first].base : t.goalKey;
         if (!focus.contains(key) || counts[key.index]++ >= view.goals[key]!) {
@@ -557,6 +566,19 @@ final class BlindPlayer {
       final t = board[i];
       if (t.numbered) {
         considerCard(i, i);
+      } else if (t == Tile.chariot) {
+        consider(
+          [i],
+          [
+            for (final (j, piece) in board.indexed)
+              if (piece.traceableElement ||
+                  piece.isIron ||
+                  piece == Tile.tin ||
+                  piece == Tile.silver ||
+                  piece == Tile.lead)
+                j,
+          ],
+        );
       } else if (t == Tile.lovers) {
         for (var j = 0; j < board.length; j++) {
           if (board[j].numbered) considerCard(i, j);

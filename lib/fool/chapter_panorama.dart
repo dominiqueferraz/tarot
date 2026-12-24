@@ -239,6 +239,36 @@ enum ChapterPanorama {
     Color(0xFFFCEEEE),
     Rect.fromLTRB(1508, 109, 2588, 734),
     Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  ingots(
+    161,
+    Color(0xFFEAEEF7),
+    Rect.fromLTRB(1510, 120, 2586, 735),
+    Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  stables(
+    166,
+    Color(0xFFE6ECF9),
+    Rect.fromLTRB(1510, 120, 2586, 735),
+    Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  advance(
+    171,
+    Color(0xFFE2E9F5),
+    Rect.fromLTRB(1510, 120, 2586, 735),
+    Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  descent(
+    176,
+    Color(0xFFE7ECF8),
+    Rect.fromLTRB(1510, 120, 2586, 735),
+    Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  harbour(
+    180,
+    Color(0xFFE6EFF7),
+    Rect.fromLTRB(1510, 120, 2586, 735),
+    Rect.fromLTRB(1378, 187, 2206, 667),
   );
 
   const ChapterPanorama(this.start, this.paperColor, this.near, this.wide);

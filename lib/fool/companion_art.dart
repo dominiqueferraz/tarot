@@ -1,6 +1,9 @@
 part of 'element_page.dart';
 
 enum _CompanionSprite {
+  foal(Rect.fromLTRB(0, 0, 512, 512)),
+  carriage(Rect.fromLTRB(0, 0, 512, 512)),
+  foalPair(Rect.fromLTRB(512, 0, 1024, 512)),
   puppy(Rect.fromLTRB(24, 18, 289, 296)),
   house(Rect.fromLTRB(326, 16, 613, 289)),
   kitten(Rect.fromLTRB(648, 14, 895, 297)),
@@ -131,6 +134,7 @@ extension _CompanionIllustration on Companion {
     Companion.eaglet => _CompanionSprite.eaglet,
     Companion.ram => _CompanionSprite.ram,
     Companion.elephant => _CompanionSprite.elephant,
+    Companion.foals => _CompanionSprite.foal,
     Companion.serpents => _CompanionSprite.blush,
   };
   _CompanionSprite get shelter => switch (this) {
@@ -140,10 +144,14 @@ extension _CompanionIllustration on Companion {
     Companion.eaglet => _CompanionSprite.nest,
     Companion.ram => _CompanionSprite.gate,
     Companion.elephant => _CompanionSprite.pavilion,
+    Companion.foals => _CompanionSprite.carriage,
     Companion.serpents => _CompanionSprite.red,
   };
-  _CompanionSprite get goal =>
-      this == Companion.serpents ? _CompanionSprite.pair : figure;
+  _CompanionSprite get goal => switch (this) {
+    Companion.foals => _CompanionSprite.foalPair,
+    Companion.serpents => _CompanionSprite.pair,
+    _ => figure,
+  };
 }
 
 class _CompanionGoal extends CustomPainter {
@@ -166,4 +174,26 @@ class _CompanionGoal extends CustomPainter {
   @override
   bool shouldRepaint(_CompanionGoal old) =>
       old.sprite != sprite || old.sheet != sheet;
+}
+
+class _FoalProfile extends CustomClipper<Path> {
+  const _FoalProfile(this.dark);
+  final bool dark;
+
+  @override
+  Path getClip(Size size) {
+    final w = size.width, h = size.height;
+    final edge = dark ? h : 0.0;
+    return Path()
+      ..moveTo(0, edge)
+      ..lineTo(0, .72 * h)
+      ..cubicTo(.18 * w, .69 * h, .04 * w, .50 * h, .26 * w, .535 * h)
+      ..cubicTo(.47 * w, .58 * h, .45 * w, .30 * h, .73 * w, .47 * h)
+      ..cubicTo(.91 * w, .57 * h, .89 * w, .36 * h, w, .31 * h)
+      ..lineTo(w, edge)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(_FoalProfile oldClipper) => dark != oldClipper.dark;
 }

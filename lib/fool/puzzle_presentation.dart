@@ -277,6 +277,86 @@ import 'puzzle_definition.dart';
     title: strings.bridge119Title,
     objective: strings.bridge119Objective,
   ),
+  PuzzleTextKey.chariot161 => (
+    title: strings.chariot161Title,
+    objective: strings.chariot161Objective,
+  ),
+  PuzzleTextKey.chariot162 => (
+    title: strings.chariot162Title,
+    objective: strings.chariot162Objective,
+  ),
+  PuzzleTextKey.chariot163 => (
+    title: strings.chariot163Title,
+    objective: strings.chariot163Objective,
+  ),
+  PuzzleTextKey.chariot164 => (
+    title: strings.chariot164Title,
+    objective: strings.chariot164Objective,
+  ),
+  PuzzleTextKey.chariot165 => (
+    title: strings.chariot165Title,
+    objective: strings.chariot165Objective,
+  ),
+  PuzzleTextKey.chariot166 => (
+    title: strings.chariot166Title,
+    objective: strings.chariot166Objective,
+  ),
+  PuzzleTextKey.chariot167 => (
+    title: strings.chariot167Title,
+    objective: strings.chariot167Objective,
+  ),
+  PuzzleTextKey.chariot168 => (
+    title: strings.chariot168Title,
+    objective: strings.chariot168Objective,
+  ),
+  PuzzleTextKey.chariot169 => (
+    title: strings.chariot169Title,
+    objective: strings.chariot169Objective,
+  ),
+  PuzzleTextKey.chariot170 => (
+    title: strings.chariot170Title,
+    objective: strings.chariot170Objective,
+  ),
+  PuzzleTextKey.chariot171 => (
+    title: strings.chariot171Title,
+    objective: strings.chariot171Objective,
+  ),
+  PuzzleTextKey.chariot172 => (
+    title: strings.chariot172Title,
+    objective: strings.chariot172Objective,
+  ),
+  PuzzleTextKey.chariot173 => (
+    title: strings.chariot173Title,
+    objective: strings.chariot173Objective,
+  ),
+  PuzzleTextKey.chariot174 => (
+    title: strings.chariot174Title,
+    objective: strings.chariot174Objective,
+  ),
+  PuzzleTextKey.chariot175 => (
+    title: strings.chariot175Title,
+    objective: strings.chariot175Objective,
+  ),
+  PuzzleTextKey.chariot176 => (
+    title: strings.chariot176Title,
+    objective: strings.chariot176Objective,
+  ),
+  PuzzleTextKey.chariot177 => (
+    title: strings.chariot177Title,
+    objective: strings.chariot177Objective,
+  ),
+  PuzzleTextKey.chariot178 => (
+    title: strings.chariot178Title,
+    objective: strings.chariot178Objective,
+  ),
+  PuzzleTextKey.chariot179 => (
+    title: strings.chariot179Title,
+    objective: strings.chariot179Objective,
+  ),
+  PuzzleTextKey.chariot180 => (
+    title: strings.chariot180Title,
+    objective: strings.chariot180Objective,
+  ),
   PuzzleTextKey.lovers141 => (
     title: strings.lovers141Title,
     objective: strings.lovers141Objective,
@@ -699,6 +779,7 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       6 => 'six',
       7 => 'seven',
       8 => 'eight',
+      9 => 'nine',
       _ => 'five',
     }, suitName(strings, suit));
 

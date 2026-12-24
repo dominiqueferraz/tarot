@@ -6,7 +6,7 @@
 | [Product requirements](product-requirements.md) | What the game must be, look like and prove, including the [experimental calibration review](product-requirements.md#experimental-calibration-review) |
 | [Playthrough diagnostics](playthrough-diagnostics.md) | How to collect, export and review human playtests |
 | [Mechanics](mechanics.md) | Playable rules, turn order and proposed ranked design |
-| [Trumps](trumps.md) | Seven playable powers, their supply and the 22-card ranked design |
+| [Trumps](trumps.md) | Eight playable powers, their supply and the 22-card ranked design |
 | [Campaign](campaign.md) | Playable chapter schedules and the longer ranked plan |
 | [Level notes](levels/README.md) | The entry every level uses, one file per chapter |
 | [Deck reference](deck-reference.md) | Card motifs and artwork sources |

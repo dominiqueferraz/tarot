@@ -556,6 +556,9 @@ void main() {
       141: [HelpMechanic.elementSilver],
       146: [HelpMechanic.elementEight],
       151: [HelpMechanic.elementLovers],
+      161: [HelpMechanic.elementLead],
+      166: [HelpMechanic.elementNine],
+      171: [HelpMechanic.elementAdvance],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -741,7 +744,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '160',
+        unlockedPuzzle: '180',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -792,6 +795,9 @@ void main() {
       s.loversSilver,
       s.loversEight,
       s.loversAttraction,
+      s.chariotLead,
+      s.chariotNine,
+      s.chariotAdvance,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

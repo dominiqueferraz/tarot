@@ -1,3 +1,5 @@
+import 'chariot_replays.dart';
+
 const companionReplays = {
   '003': [
     'B1 B2 A2 A3;A3 A4 B4 B5 B6;B6 C6 C7 D7 E7 F7;B3 F3 F5 B5 B3;C5 D5 D6 C6 C5;C4 C3 D3 D2;D3 D4 E4 E3 F3;F3 E3 D3;D3 E3 E4;C1 F1 F3 C3 C1;E4 F4 F5;F5 F4 E4 E5 D5 D6;D6 D7 E7 F7;D1 E1 E2 D2 D1',
@@ -139,6 +141,7 @@ const companionReplays = {
     'D2;C2;B6 C6 D6;E4 E5 D5 D6;E2 F2;D6 D5 D4 E4 E3;G3 F3 E3;D1 F1 F6 D6 D1;D4;A2 D2 D4 A4 A2;B3 C3;D6 C6;F7;E7;E7',
     'D2;B6 B7 C7 C6 D6;C4;D6 D5 D4 E4;C6 F4;A2 A3 A4;E4 D4;D4 C4;C4 B4 A4;B3 C3;C2 B2',
   ],
+  ...foalReplays,
 };
 
 final companionMoveOrders = {

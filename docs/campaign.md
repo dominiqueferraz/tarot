@@ -17,7 +17,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ### Companion goals
 
-The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for both pieces in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
+The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|
@@ -28,6 +28,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | Emperor | 103 | 108, 113, 118 | Ram |
 | Pope | 122 | 128, 134, 139 | Elephant |
 | Lovers | 142 | 148, 155, 158 | Two serpents |
+| Chariot | 162 | 168, 174, 178 | Two foals |
 
 ### Playable Fool schedule
 
@@ -127,6 +128,18 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 | 151 | The Lovers and Attraction. Offer a drag from a Five to the heart. Award the card on the first clear even if the suggestion was skipped. |
 | 152–159 | Mix earlier trumps, elements and obstacles into open deals. |
 | 160 | The River Dance. Finish a regular deal with its own painting. |
+
+### Playable Chariot schedule
+
+[The harbour road](levels/07-the-chariot.md) · [Rules](mechanics.md#playable-harbour-road)
+
+| Level | First appearance or milestone |
+|---|---|
+| 161 | Lead. Tap the Five at D4 to drop the opening ingots. Only this shot is compulsory. |
+| 162 | Guide the foals into the two harnesses. |
+| 166 | Nine. Offer the shot at D4. |
+| 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
+| 180 | The Map Case. Deliver the cargo at the harbour. |
 
 ### Ranked campaign schedule
 

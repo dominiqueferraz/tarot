@@ -984,6 +984,7 @@ Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
   bool fastMode = GameMotion.defaultFast,
+  bool inspectCascadeFrames = true,
   String? endAt,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -1339,7 +1340,9 @@ Future<void> replayElementChapter(
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
         final renew = stroke.kind == ElementMove.renew;
-        if (animateDrop || animateTap || shapeCascade || animateSalt || renew) {
+        final animateCascade =
+            inspectCascadeFrames && (animateTap || shapeCascade);
+        if (animateDrop || animateCascade || animateSalt || renew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
@@ -1400,7 +1403,7 @@ Future<void> replayElementChapter(
           await tester.pumpAndSettle();
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures(disableAnimations: true);
-        } else if (animateTap || shapeCascade) {
+        } else if (animateCascade) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
             if (resolution.echoOrigin case final cell?) {
@@ -1705,10 +1708,13 @@ Future<void> replayElementChapter(
     if (puzzle.awardsEmpress ||
         puzzle.awardsEmperor ||
         puzzle.awardsPope ||
-        puzzle.awardsLovers) {
+        puzzle.awardsLovers ||
+        puzzle.awardsChariot) {
       final award = find.byKey(
         Key(
-          puzzle.awardsLovers
+          puzzle.awardsChariot
+              ? 'chariot-acquisition'
+              : puzzle.awardsLovers
               ? 'lovers-acquisition'
               : puzzle.awardsPope
               ? 'pope-acquisition'

@@ -6,6 +6,7 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
+import 'chariot_replays.dart';
 import 'companion_replays.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
@@ -22,7 +23,8 @@ class _MoveOrders {
   _MoveOrders(this.puzzle);
   final PuzzleDefinition puzzle;
   late final reference = _parse(
-    companionMoveOrders[puzzle.id] ??
+    chariotMoveOrders[puzzle.id] ??
+        companionMoveOrders[puzzle.id] ??
         companionReplays[puzzle.id]?.first ??
         elementReplays[puzzle.id]!['clear']!,
   );
@@ -59,7 +61,7 @@ class _MoveOrders {
   }
 
   int _progress(ElementDeal deal, ElementStroke move) {
-    final gain = deal.gains(move);
+    final gain = deal.gains(move, includeLeadTravel: true);
     if (!deal.leadsCompanion(move)) return gain;
     final home = deal.destination(move.path.first)!;
     return gain +
@@ -95,7 +97,7 @@ class _MoveOrders {
       }
       return null;
     }
-    for (var seed = 0; seed < 3; seed++) {
+    for (var seed = 0; seed < (puzzle.elements.hasLead ? 16 : 3); seed++) {
       final deal = _replay(prefix);
       final player = BlindPlayer(Persona.expert, seed);
       final route = [...prefix];
@@ -135,7 +137,10 @@ class _MoveOrders {
         tested++;
         final choices =
             board
-                .options(followOptionalGuide: false)
+                .options(
+                  traceDepth: puzzle.elements.hasLead ? 7 : 4,
+                  followOptionalGuide: false,
+                )
                 .map((move) => (move: move, gain: board.gains(move)))
                 .toList()
               ..sort((a, b) => b.gain.compareTo(a.gain));

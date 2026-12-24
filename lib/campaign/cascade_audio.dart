@@ -64,6 +64,10 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
       'where-the-rivers-meet',
       second < 12 ? CascadeKey.dm : CascadeKey.f,
     ),
+    >= 161 && <= 165 => ('cargo-at-dawn', CascadeKey.am),
+    >= 166 && <= 170 => ('two-sets-of-hooves', CascadeKey.dm),
+    >= 171 && <= 175 => ('the-star-canopy', CascadeKey.am),
+    >= 176 && <= 180 => ('harbour-dance', CascadeKey.d),
     _ => null,
   };
 }

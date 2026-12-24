@@ -153,12 +153,14 @@ void main() {
             expect(resumed.progress, d.progress);
             expect(resumed.animalCell, d.animalCell);
             expect(resumed.homeCell, d.homeCell);
+            expect(resumed.secondFoal, d.secondFoal);
+            expect(resumed.harnessed, d.harnessed);
             expect(resumed.partnerMoved, d.partnerMoved);
           }
           expect(d.won, isTrue);
           if (i == 0) expect(d.stars, 3);
         }
-        expect(sawEscape, isTrue);
+        expect(sawEscape, puzzle.elements.companion != Companion.foals);
       },
     );
   }

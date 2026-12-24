@@ -4,9 +4,9 @@ A tarot puzzle game for iOS and Android. Phones play in portrait. Tablets and th
 
 The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
-Play resumes an unfinished deal or opens the path through 160 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. At 021 the Fool joins the board. Tap him to reshuffle the board. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
+Play resumes an unfinished deal or opens the path through 180 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. At 021 the Fool joins the board. Tap him to reshuffle the board. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
 
-How to Play opens from the path or the board. Browse the index for a rule or swipe through the demonstrations. Fourteen levels include [companion goals](docs/campaign.md#companion-goals).
+How to Play opens from the path or the board. Browse the index for a rule or swipe through the demonstrations. Thirty-two levels include [companion goals](docs/campaign.md#companion-goals).
 
 The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, triangular hatches that redirect falling pieces, mixed-element traces, suit-stamped blanks and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
 
@@ -19,6 +19,8 @@ The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron li
 The Pope guides the traveller from the foundry to the bell tower in levels 121–140. Strike Tin to gather aligned metals. Seven combines the footprints of Three and Four. At 131 the Pope’s Rite repeats a numbered blast after the fall. [Foundry levels](docs/levels/05-the-pope.md)
 
 In levels 141–160, the Lovers restore the crossing together. Strike Silver to hit the mirror position across the row. Drag a numbered card to the heart, or the heart to the card, to fire it from the heart. [The Two Banks](docs/levels/06-the-lovers.md)
+
+In [The Chariot](docs/levels/07-the-chariot.md), clear paths beneath Lead and bring two foals to the harness. Tap the Chariot to advance the elements.
 
 Five hearts show your lives on the campaign path and phase previews. Broken hearts mark spent lives. Running out of moves costs one life. When you leave an unfinished deal, you can keep playing or confirm that you want to spend a life and return to the path. Each spent life returns 20 minutes later, even while the app is closed. The timer below the hearts shows when the next life returns. At zero lives, you can browse the campaign while you wait to play or retry.
 
@@ -39,10 +41,10 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `w j s o` and `A B D G` | Frozen and rooted pips in the same order |
 | `!` and `=` | Cracked blank and press |
 | `r l i` | Copper ore, molten Copper and ingot |
-| `I J t z` | Fresh Iron, warped Iron, Tin and Silver |
-| `F M P Q E R V L` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope and Lovers |
+| `I J t z p` | Fresh Iron, warped Iron, Tin, Silver and Lead |
+| `F M P Q E R V L T` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers and Chariot |
 
-Use `maxRank` for the rank limit. Goal keys `2` through `8` count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
+Use `maxRank` for the rank limit. Goal keys `2` through `9` count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
 
 Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, see `suggestions` on 022 and 041. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 
@@ -71,7 +73,7 @@ bin/flutter devices
 
 The board UI harness runs in `bin/test`. Run `bin/test test/board_ui_test.dart` for the catalog matrix across languages, compact phones, tablets, the unfolded Duo, rotation, and large text. It checks square cells, rail and counter spacing, readout typography, suit and rank artwork, accessible target labels, and alignment after a marker moves. The harness checks that the paintings fill the gameplay viewport and that the chapter character stays clear of the plaque and the tray in both arrangements. The redesigned and archived levels use the same scene checks during device replays. Only if visual evidence is required, use `--dart-define=CAPTURE_TAROT_UI=true` to capture the archived reference levels and redesigned openings.
 
-For the playable element campaign, run `bin/test test/element_play_calibration_test.dart` to generate the 160-level blind campaign reports at `build/element-targets.csv` and `build/element-choices.csv`. On a separate iPhone simulator, run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for levels 001–050. With the same flags, run `integration_test/archivist_campaign_test.dart` for 051–075, `integration_test/orchard_campaign_test.dart` for 076–100, `integration_test/bridge_campaign_test.dart` for 101–120, `integration_test/foundry_campaign_test.dart` for 121–140 and `integration_test/lovers_campaign_test.dart` for 141–160. Each suite replays the shared gameplay once. The archive suite also checks Mercury’s single conversion and the map reveal. The orchard suite checks all five debut gestures, the Grow preview and the mother tree’s lamp. The Android device command omits the flavor.
+For the playable element campaign, run `bin/test test/element_play_calibration_test.dart` to generate the 180-level blind campaign reports at `build/element-targets.csv` and `build/element-choices.csv`. On a separate iPhone simulator, run `bin/test integration_test/element_campaign_test.dart --flavor 'Tarot Squared' -d <device-id>` for levels 001–050. With the same flags, run `integration_test/archivist_campaign_test.dart` for 051–075, `integration_test/orchard_campaign_test.dart` for 076–100, `integration_test/bridge_campaign_test.dart` for 101–120, `integration_test/foundry_campaign_test.dart` for 121–140, `integration_test/lovers_campaign_test.dart` for 141–160 and `integration_test/chariot_campaign_test.dart` for 161–180. Each suite replays the shared gameplay once. The archive suite also checks Mercury’s single conversion and the map reveal. The orchard suite checks all five debut gestures, the Grow preview and the mother tree’s lamp. The Android device command omits the flavor.
 
 The element UI tests replay the Four made during Sulfur burnout on level 030 and check the refill before and after the card lands. Keep device replay captures disabled unless required for that check.
 

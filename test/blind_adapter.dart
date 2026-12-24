@@ -85,6 +85,13 @@ final _tiles = [
       ElementTile.coin7 => Tile.coin7,
       ElementTile.silver => Tile.silver,
       ElementTile.lovers => Tile.lovers,
+      ElementTile.lead => Tile.lead,
+      ElementTile.chariot => Tile.chariot,
+      ElementTile.nine => Tile.nine,
+      ElementTile.wand9 => Tile.wand9,
+      ElementTile.cup9 => Tile.cup9,
+      ElementTile.sword9 => Tile.sword9,
+      ElementTile.coin9 => Tile.coin9,
       ElementTile.eight => Tile.eight,
       ElementTile.wand8 => Tile.wand8,
       ElementTile.cup8 => Tile.cup8,
@@ -120,7 +127,7 @@ Map<Tile, int> remaining(ElementDeal d) => Map<Tile, int>.unmodifiable({
     ? null
     : (
         start: d.animalCell!,
-        home: d.homeCell!,
+        home: d.destination(d.animalCell)!,
         flight: d.animal == Companion.owlet,
         elements: d.animal == Companion.eaglet,
         pair: d.animal == Companion.serpents,

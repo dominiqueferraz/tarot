@@ -67,6 +67,10 @@ void main() {
         ('two-shores', 5),
         ('the-invitation', 5),
         ('where-the-rivers-meet', 5),
+        ('cargo-at-dawn', 5),
+        ('two-sets-of-hooves', 5),
+        ('the-star-canopy', 5),
+        ('harbour-dance', 5),
       ])
         ...List.filled(count, name),
     ];
@@ -262,7 +266,6 @@ void main() {
       BoardSound.select,
       BoardSound.place,
       BoardSound.award,
-      BoardSound.charge,
       BoardSound.undo,
       BoardSound.miss,
       BoardSound.squareClose,

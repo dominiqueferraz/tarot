@@ -476,7 +476,7 @@ void main() {
           lessThan(goals[rank]!),
           reason: puzzle.id,
         );
-        if (int.parse(puzzle.id) <= 160) {
+        if (int.parse(puzzle.id) <= 180) {
           expect(rank.rank, lessThanOrEqualTo(6), reason: puzzle.id);
         }
         expect(
@@ -508,6 +508,7 @@ void main() {
       (101, 120),
       (121, 140),
       (141, 160),
+      (161, 180),
     ]) {
       final chapter = cards.sublist(start - 1, end);
       expect(

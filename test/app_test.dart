@@ -254,7 +254,7 @@ void main() {
         catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
         hasLength(catalog.puzzles.length),
       );
-      expect(catalog.puzzles.length, 160);
+      expect(catalog.puzzles.length, 180);
       for (final puzzle in catalog.puzzles) {
         final level = int.parse(puzzle.id);
         expect(
@@ -292,6 +292,7 @@ void main() {
         }.contains(card))
           'assets/art/arcana-${card.name}.svg',
       'assets/art/home-title.svg',
+      'assets/art/lead.svg',
       'assets/art/silver.svg',
       'assets/art/tin.svg',
       'assets/art/board-tray.webp',
@@ -1063,6 +1064,7 @@ void main() {
           (111, DisplayCard.emperor, strings.bridgeChapter),
           (131, DisplayCard.pope, strings.foundryChapter),
           (151, DisplayCard.lovers, strings.loversChapter),
+          (171, DisplayCard.chariot, strings.chariotChapter),
         ]) {
           scroll.jumpTo((level - 1) * spacing);
           await tester.pumpAndSettle();
@@ -1256,6 +1258,7 @@ void main() {
     ('101', Art.walkingEmperor),
     ('121', Art.walkingPope),
     ('141', Art.walkingLovers),
+    ('161', Art.walkingChariot),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',

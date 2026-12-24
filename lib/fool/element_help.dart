@@ -75,6 +75,7 @@ class _HelpMove {
               6 => HelpMechanic.elementSix,
               7 => HelpMechanic.elementSeven,
               8 => HelpMechanic.elementEight,
+              9 => HelpMechanic.elementNine,
               _ => HelpMechanic.elementFour,
             },
           if (action.cascades) HelpMechanic.elementCascade,
@@ -105,6 +106,8 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (puzzle.id == "161") HelpMechanic.elementLead,
+          if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,
           if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
           if (action.cells.any((i) => deal.board[i] == ElementTile.silver))
             HelpMechanic.elementSilver,
