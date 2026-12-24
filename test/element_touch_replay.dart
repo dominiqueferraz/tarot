@@ -161,12 +161,26 @@ Future<void> checkQuickTraces(
         );
   }
 
+  final wrongStart = await tester.startGesture(center('A3'));
+  await wrongStart.moveTo(center('A4'));
+  await wrongStart.moveTo(center('C4'));
+  await wrongStart.up();
+  await tester.pumpAndSettle();
+  final s = lookupAppLocalizations(const Locale('en'));
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final resting = await tester.startGesture(center('A7'), pointer: 40);
   final nearTopEdge = Offset(0, -.46 * pitch);
   final trace = await tester.startGesture(
-    center('A4') + nearTopEdge,
+    center('A4') - Offset(0, .56 * pitch),
     pointer: 41,
   );
+  await trace.moveTo(center('A4') - Offset(0, .41 * pitch));
   await trace.moveTo(center('B4') + nearTopEdge);
+  await resting.up();
   final otherFinger = await tester.startGesture(center('A7'), pointer: 42);
   await otherFinger.moveTo(center('C7'));
   await otherFinger.up();
@@ -180,7 +194,6 @@ Future<void> checkQuickTraces(
     isTrue,
   );
   await tester.pump();
-  final s = lookupAppLocalizations(const Locale('en'));
   expect(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
     findsOneWidget,
@@ -196,10 +209,30 @@ Future<void> checkQuickTraces(
     findsOneWidget,
   );
 
-  final corrected = await tester.startGesture(center('C7'));
+  final mismatch = await tester.startGesture(center('C7'));
+  await mismatch.moveTo(center('E7'));
+  await mismatch.moveTo(center('E6'));
+  await mismatch.up();
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final corrected = await tester.startGesture(
+    center('C7') - Offset(0, .495 * pitch),
+    pointer: 44,
+  );
+  await corrected.moveTo(center('E7') - Offset(0, .55 * pitch));
   await corrected.moveTo(center('F7'));
-  await corrected.moveTo(center('E7'));
-  await corrected.up();
+  await corrected.moveTo(center('E7') + Offset(0, -.46 * pitch));
+  await tester.pump();
+  await corrected.updateWithCustomEvent(
+    PointerUpEvent(
+      pointer: 44,
+      position: center('E7') + Offset(0, -.6 * pitch),
+    ),
+  );
   expect(
     deal.play('C7 D7 E7'.split(' ').map(puzzle.size.parseCell).toList()),
     isTrue,
@@ -441,11 +474,18 @@ Future<void> checkHapticsSetting(
         );
     impacts.clear();
     final path = deal.lesson!;
-    final drag = await tester.startGesture(center(path.first));
+    final drag = await tester.startGesture(
+      center(path.first) - Offset(0, .55 * pitch),
+    );
+    await drag.moveTo(center(path.first) - Offset(0, .4 * pitch));
     await drag.moveTo(center(path.last));
+    await tester.pump();
+    await drag.moveTo(center(path.last) + Offset(.61 * pitch, 0));
     await drag.up();
     await tester.pumpAndSettle();
-    expect(impacts, [if (enabled) 'HapticFeedbackType.lightImpact']);
+    expect(impacts, [
+      if (enabled) ios ? 'move' : 'HapticFeedbackType.lightImpact',
+    ]);
   }
   expect(saves, [false, true]);
 }

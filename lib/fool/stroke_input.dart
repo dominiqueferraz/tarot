@@ -45,22 +45,27 @@ bool sweepStroke(
             x - size.columnOf(previous) == dx &&
             y - size.rowOf(previous) == dy;
         var corner = straight ? .98 : .72;
-        if (previous == null) {
-          corner = allowsDiamonds ? .52 : .72;
-          if (dx == 0 || dy == 0) {
-            final forward = delta.dx * dx + delta.dy * dy;
-            final across = dx == 0 ? delta.dx.abs() : delta.dy.abs();
-            if (forward > across) {
-              final alignment = math.min(1.0, 2 * (1 - across / forward));
-              corner += (.9 - corner) * alignment;
-            }
+        if (previous == null && allowsDiamonds) corner = .52;
+        var edge = backtrack ? .5 : .49;
+        var crossEdge = edge;
+        if (!backtrack && (dx == 0 || dy == 0)) {
+          final forward = delta.dx * dx + delta.dy * dy;
+          final across = dx == 0 ? delta.dx.abs() : delta.dy.abs();
+          if ((previous == null || straight) && forward > across) {
+            final alignment = math.min(1.0, 2 * (1 - across / forward));
+            if (previous == null) corner += (.9 - corner) * alignment;
+            crossEdge += .07 * alignment;
+          } else if (previous != null && !straight ||
+              across > 2 * forward.abs()) {
+            edge -= .07;
           }
         }
         final entry = _strokeEntry(
           start - center,
           delta,
           progress,
-          edge: backtrack ? .5 : .49,
+          xEdge: dx == 0 ? crossEdge : edge,
+          yEdge: dy == 0 ? crossEdge : edge,
           corner: corner,
         );
         if (entry != null) hits.add((cell: cell, entry: entry));
@@ -83,13 +88,14 @@ double? _strokeEntry(
   Offset start,
   Offset delta,
   double progress, {
-  required double edge,
+  required double xEdge,
+  required double yEdge,
   required double corner,
 }) {
   var enter = progress, exit = 1.0;
   for (final (position, motion, limit) in [
-    (start.dx, delta.dx, edge),
-    (start.dy, delta.dy, edge),
+    (start.dx, delta.dx, xEdge),
+    (start.dy, delta.dy, yEdge),
     (start.dx + start.dy, delta.dx + delta.dy, corner),
     (start.dx - start.dy, delta.dx - delta.dy, corner),
   ]) {

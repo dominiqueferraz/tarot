@@ -53,6 +53,7 @@ import UIKit
     let intensity: Float
     let sharpness: Float
     switch cue {
+    case "move": (intensity, sharpness) = (0.75, 0.55)
     case "soft": (intensity, sharpness) = (0.6, 0.45)
     case "shape": (intensity, sharpness) = (0.8, 0.65)
     case "medium": (intensity, sharpness) = (0.8, 0.75)

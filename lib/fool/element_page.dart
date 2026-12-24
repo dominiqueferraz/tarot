@@ -624,6 +624,7 @@ class ElementPage extends StatefulWidget {
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
+  final _restingTouches = <int, Offset>{};
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
@@ -635,6 +636,7 @@ class _ElementPageState extends State<ElementPage>
     (sound) => _playSound(sound, layer: SoundLayer.closure),
   );
   int? pointer;
+  ({int pointer, int cell, Offset start})? _otherTouch;
   var keyboardCell = 0;
   bool leaving = false, allowPop = false;
   final focus = FocusNode();
@@ -735,6 +737,8 @@ class _ElementPageState extends State<ElementPage>
   void _endPointer() {
     pointer = null;
     previousSample = null;
+    _restingTouches.clear();
+    _otherTouch = null;
   }
 
   void _cancelPointer() {
@@ -2386,16 +2390,71 @@ class _ElementPageState extends State<ElementPage>
       return elementName(s, shape, tradition);
     }
 
+    double tapSlop(int cell) {
+      final tile = deal.board[cell];
+      return math.min(
+        kTouchSlop,
+        pitch * (tile.pip || tile.traceableElement ? .2 : .5),
+      );
+    }
+
+    void startTrace(int id, int cell, Offset start) {
+      setState(() {
+        pointer = id;
+        path = [];
+        previousSample = start;
+        withinTapSlop = true;
+        _visit(cell);
+      });
+    }
+
+    int? settledSuit(int cell, Offset at, Offset end) {
+      if (!deal.board[cell].pip ||
+          deal.isAnimal(cell) ||
+          cell == deal.homeCell) {
+        return null;
+      }
+      final x = at.dx.floor(), y = at.dy.floor();
+      final target = size.cellAt(x, y);
+      if (target == null ||
+          !size.neighbours(cell).contains(target) ||
+          !deal.board[target].pip ||
+          deal.board[cell] == deal.board[target] ||
+          deal.isAnimal(target) ||
+          target == deal.homeCell) {
+        return null;
+      }
+      final dx = x - size.columnOf(cell), dy = y - size.rowOf(cell);
+      final boundary = Offset(x + .5 - dx * .5, y + .5 - dy * .5);
+      double depth(Offset point) =>
+          (point.dx - boundary.dx) * dx + (point.dy - boundary.dy) * dy;
+      return depth(at) >= .08 && depth(end) >= 0 ? target : null;
+    }
+
     void sampleTo(PointerEvent event) {
       final end = event.localPosition;
-      final start = previousSample!;
+      final other = event.pointer != pointer ? _otherTouch : null;
+      if (event.pointer != pointer && event.pointer != other?.pointer) return;
+      var start = other?.start ?? previousSample!;
       if (withinTapSlop) {
-        final first = deal.board[path.first];
-        final slop = first.pip || first.traceableElement ? .2 : .5;
-        if ((end - start).distance <= math.min(kTouchSlop, pitch * slop)) {
+        final first = other?.cell ?? path.first;
+        if ((end - start).distance <= tapSlop(first)) {
+          if (event.kind == ui.PointerDeviceKind.touch) {
+            _restingTouches[event.pointer] = end;
+          }
           return;
         }
+        final resting = _restingTouches[event.pointer];
+        final adjusted = resting == null
+            ? null
+            : settledSuit(first, resting / pitch, end / pitch);
+        if (adjusted != null) start = resting!;
+        if (other != null || adjusted != null) {
+          startTrace(event.pointer, adjusted ?? first, start);
+        }
         withinTapSlop = false;
+        _otherTouch = null;
+        _restingTouches.clear();
       }
       previousSample = end;
       if (path.isNotEmpty &&
@@ -2408,13 +2467,34 @@ class _ElementPageState extends State<ElementPage>
         setState(() => _visit(cell ?? path.first));
         return;
       }
+      final tip = end / pitch;
+      bool grazesInvalidCard(int cell) {
+        if (event.kind != ui.PointerDeviceKind.touch ||
+            path.length < 2 ||
+            !deal.board[path.first].pip ||
+            path.contains(cell)) {
+          return false;
+        }
+        final last = path.last;
+        if ((tip.dx - size.columnOf(last) - .5).abs() > .68 ||
+            (tip.dy - size.rowOf(last) - .5).abs() > .68) {
+          return false;
+        }
+        final current = deal.inspect(path);
+        if (current == null || !deal.followsLesson(current)) return false;
+        final extended = deal.inspect([...path, cell]);
+        return extended == null || !deal.followsLesson(extended);
+      }
+
       if (sweepStroke(
         size,
         path,
         start / pitch,
-        end / pitch,
+        tip,
         allowsDiamonds: deal.puzzle.allowsDiamonds,
-        visit: (cell) => _visit(cell, sampledAt: event.timeStamp),
+        visit: (cell) =>
+            !grazesInvalidCard(cell) &&
+            _visit(cell, sampledAt: event.timeStamp),
       )) {
         setState(() {});
       }
@@ -2432,7 +2512,6 @@ class _ElementPageState extends State<ElementPage>
             firing != null ||
             spreading != null ||
             _cascadeChoiceCell != null ||
-            pointer != null ||
             (e.buttons & kPrimaryButton) == 0) {
           return;
         }
@@ -2445,6 +2524,14 @@ class _ElementPageState extends State<ElementPage>
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
           return;
         }
+        if (pointer != null) {
+          if (withinTapSlop &&
+              e.kind == ui.PointerDeviceKind.touch &&
+              _otherTouch == null) {
+            _otherTouch = (pointer: e.pointer, cell: cell, start: at);
+          }
+          return;
+        }
         if (settling) {
           final falling =
               (deal.fallRows[cell] ?? 0) != 0 &&
@@ -2454,24 +2541,19 @@ class _ElementPageState extends State<ElementPage>
           settling = false;
         }
         focus.requestFocus();
-        setState(() {
-          pointer = e.pointer;
-          path = [];
-          previousSample = at;
-          withinTapSlop = true;
-          _visit(cell);
-        });
+        startTrace(e.pointer, cell, at);
       },
-      onPointerMove: (e) {
-        if (e.pointer != pointer) return;
-        sampleTo(e);
-      },
+      onPointerMove: sampleTo,
       onPointerCancel: (e) {
+        _restingTouches.remove(e.pointer);
+        if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
         if (e.pointer == pointer) _cancelPointer();
       },
       onPointerUp: (e) {
-        if (e.pointer != pointer) return;
         sampleTo(e);
+        _restingTouches.remove(e.pointer);
+        if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
+        if (e.pointer != pointer) return;
         if (!withinTapSlop && path.length == 1) {
           final at = e.localPosition / pitch;
           final x = at.dx.floor(), y = at.dy.floor();

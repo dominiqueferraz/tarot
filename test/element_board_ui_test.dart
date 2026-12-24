@@ -417,7 +417,7 @@ void main() {
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
     final wave = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
     expect(impacts, [
-      ...List.filled(5, 'HapticFeedbackType.lightImpact'),
+      ...List.filled(5, ios ? 'move' : 'HapticFeedbackType.lightImpact'),
       wave,
     ]);
   }, variant: TargetPlatformVariant.mobile());

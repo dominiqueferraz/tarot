@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import '../campaign/cascade_audio.dart';
 import 'stroke.dart';
 
-enum BoardImpact { soft, shape, medium, heavy }
+enum BoardImpact { move, soft, shape, medium, heavy }
 
 class BoardFeedback {
   BoardFeedback(this.onClose);
@@ -48,13 +48,14 @@ class BoardFeedback {
   }
 
   static Future<void> _systemImpact(BoardImpact cue) => switch (cue) {
+    BoardImpact.move => HapticFeedback.lightImpact(),
     BoardImpact.soft => HapticFeedback.selectionClick(),
     BoardImpact.shape || BoardImpact.medium => HapticFeedback.mediumImpact(),
     BoardImpact.heavy => HapticFeedback.heavyImpact(),
   };
 
   void move() {
-    if (_enabled) HapticFeedback.lightImpact();
+    if (_enabled) impact(BoardImpact.move);
   }
 
   void pulse() {
