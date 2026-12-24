@@ -402,6 +402,21 @@ class PuzzleDefinition {
 
   final ElementLevel elements;
 
+  PuzzleDefinition withTargets(int moves, Map<ElementTile, int> goals) =>
+      PuzzleDefinition._(
+        elements: ElementLevel.withGoals(elements, goals),
+        id: id,
+        scene: scene,
+        textKey: textKey,
+        size: size,
+        masked: masked,
+        limit: moves,
+        difficulty: difficulty,
+        par: moves * 2 ~/ 3,
+        twoStarMoves: moves * 4 ~/ 5,
+        allowsDiamonds: allowsDiamonds,
+      );
+
   int get compulsoryMoves =>
       !elements.optionalGuide ? elements.guide.length : 0;
 

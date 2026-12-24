@@ -200,7 +200,7 @@ Use Normal, Hard and Extra Hard as player-facing predictions, judged against eve
 
 More colours, hidden refills, bigger boards and very low move limits do not, on their own, earn a higher rating.
 
-**Move limits and stars.** Every board shows a move limit. In the playable campaign, use the [remaining-move rule](mechanics.md#playable-fool-prologue) for stars. Verify a three-star route on every board. Calibrate the limit by the tier's evidence below. Keep a verified recovery after a plausible weak move and a loss at the limit. When a board has too much slack, check the layout, supply and quotas alongside the cap so different approaches remain viable.
+**Move limits and stars.** Every board shows the move limit for the current attempt. Apply [campaign pace](mechanics.md#campaign-pace) consistently in the preview, counters, star ratings and calibration. Keep compulsory instructions and their outcomes unchanged. In the playable campaign, use the [remaining-move rule](mechanics.md#playable-fool-prologue) for stars. Verify a three-star route on every board. Calibrate the limit by the tier's evidence below. Keep a verified recovery after a plausible weak move and a loss at the limit. When a board has too much slack, check the layout, supply and quotas alongside the cap so different approaches remain viable.
 
 | Playable campaign | Move limit | First-attempt clear target |
 |---|---:|---:|

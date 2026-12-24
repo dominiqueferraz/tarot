@@ -430,7 +430,7 @@
   "elementStrokeDirection": "Start straight to follow rows and columns. Start diagonally to stay on diagonals.",
   "elementTraceIntoSquare": "Trace the two Wands to let a Cup drop into the corner.",
   "resultScoreRule": "Finish with moves to spare to earn more stars and points. Larger shapes and longer traces also boost your score.",
-  "elementGoalRule": "Cleared pips count toward their suit’s goal. The counters show what remains. Finish every goal before you run out of moves.",
+  "elementGoalRule": "Cleared pips count toward their suit’s goal. The counters show what remains. Finish every goal before you run out of moves. After quick wins, you may have fewer moves or more to collect.",
   "companionRule": "Start on the animal. Step onto a neighbouring pip or trace one suit. Lift to move and clear the path. Enter home from beside it or finish a trace there. Halfway through the other goals, an animal may escape once or the serpents may part. Bring them back to win.",
   "shapeCardsRule": "The shape also fires every numbered card of that suit. Ordinary blanks strictly inside become Twos of the same suit.",
   "elementTrace": "Drag through two or more pips of one suit. Move along rows and columns and turn as you go. Lift to clear them and let new pieces fall. Retrace your path to undo it. Lift at the start to cancel.",

@@ -2477,10 +2477,11 @@ class ElementDeal {
     if (pace == RefillPace.standard || finished || moves >= _refillBudget - 2) {
       return RefillPace.standard;
     }
-    if (pace == RefillPace.blazing) return pace;
-    final lead = pace == RefillPace.confident ? .15 : .05;
+    final challenge = puzzle.compulsoryMoves > 0 ? RefillPace.confident : pace;
+    if (challenge == RefillPace.blazing) return challenge;
+    final lead = challenge == RefillPace.confident ? .15 : .05;
     return _allGoalsOnPace && _goalCompletion >= moves / _refillBudget + lead
-        ? pace
+        ? challenge
         : RefillPace.standard;
   }
 

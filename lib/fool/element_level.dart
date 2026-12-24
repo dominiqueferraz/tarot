@@ -348,6 +348,43 @@ class ElementLevel {
       throw const FormatException('Invalid element level supply or goals.');
     }
   }
+
+  ElementLevel.withGoals(ElementLevel source, Map<ElementTile, int> targets)
+    : goals = Map.unmodifiable(targets),
+      size = source.size,
+      opening = source.opening,
+      companion = source.companion,
+      start = source.start,
+      homeCell = source.homeCell,
+      refillSeeds = source.refillSeeds,
+      stones = source.stones,
+      triangles = source.triangles,
+      seed = source.seed,
+      maxRank = source.maxRank,
+      saltEvery = source.saltEvery,
+      foolArrival = source.foolArrival,
+      sulfurEvery = source.sulfurEvery,
+      magicianArrival = source.magicianArrival,
+      saltStock = source.saltStock,
+      sulfurStock = source.sulfurStock,
+      sulfurLines = source.sulfurLines,
+      archive = source.archive,
+      diamondPractice = source.diamondPractice,
+      optionalGuide = source.optionalGuide,
+      reduceSetup = source.reduceSetup,
+      stagedRefills = source.stagedRefills,
+      tinEvery = source.tinEvery,
+      popeArrival = source.popeArrival,
+      silverEvery = source.silverEvery,
+      loversArrival = source.loversArrival,
+      popessArrival = source.popessArrival,
+      copperEvery = source.copperEvery,
+      empressArrival = source.empressArrival,
+      emperorArrival = source.emperorArrival,
+      roots = source.roots,
+      guide = source.guide,
+      suggestions = source.suggestions;
+
   final BoardSize size;
   final List<ElementTile> opening;
   final Companion? companion;

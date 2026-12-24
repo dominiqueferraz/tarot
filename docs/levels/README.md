@@ -25,11 +25,11 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
 | 009 | 255 | 254 | 99.41% |
-| 017 | 113 | 121 | 45.70% |
-| 022 | 213 | 217 | 83.98% |
-| 026 | 207 | 215 | 82.42% |
-| 033 | 202 | 211 | 80.66% |
-| 040 | 206 | 206 | 80.47% |
+| 017 | 114 | 122 | 46.09% |
+| 022 | 213 | 219 | 84.38% |
+| 026 | 202 | 210 | 80.47% |
+| 033 | 202 | 213 | 81.05% |
+| 040 | 205 | 208 | 80.66% |
 | 047 | 203 | 207 | 80.08% |
 | 052 | 211 | 215 | 83.20% |
 | 058 | 213 | 202 | 81.05% |
@@ -48,7 +48,7 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 134 | 207 | 214 | 82.23% |
 | 139 | 203 | 216 | 81.84% |
 | 142 | 193 | 193 | 75.39% |
-| 148 | 204 | 211 | 81.05% |
+| 148 | 204 | 210 | 80.86% |
 | 155 | 205 | 187 | 76.56% |
 | 158 | 207 | 205 | 80.47% |
 
@@ -66,7 +66,22 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 ## Playable campaign calibration
 
-Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Adaptive targets · 23 December 2026
+
+The [pace tests](../../test/campaign_pace_test.dart) replay a three-star expert clear on each of 001–160 at Skilled and Blazing. Each seed selects both the player and the refill draw. These are selected successful routes. In the separate 512-player campaign audit all 160 levels met their bands with 64,268 clears and 24,976 three-star wins in 81,920 attempts, including 507/512 clears on 023. The audit’s move limit column gives the authored budget. Each attempt uses the [live adjustments](../mechanics.md#campaign-pace).
+
+Both December 23 exports predate these targets. Replaying their original builds reproduced 1,070 paid moves across 64 attempts. To isolate the adaptive change, use the boards from `8e45280` for both settings, reconstruct pace from the recorded results and original limits, and reuse the exported refill seeds. Exclude two unfinished visits. On build 2882 four winning paths on the baseline still played through but left goals outstanding. On 3086 eight did. Another one and three respectively became illegal before the last recorded stroke. A changed path gives no evidence of a loss.
+
+For each resolved attempt, fork 64 experienced players with the same practice and decision seeds (0–31 and 10000–10031). Carry the baseline practice forward. These simulated counts compare each export against itself.
+
+| Build | Paired deals | Wins before → after | Three stars before → after |
+|---|---:|---:|---:|
+| 2882 | 2,496 | 2,345 → 2,294 | 1,657 → 1,447 |
+| 3086 | 1,472 | 1,415 → 1,370 | 1,017 → 779 |
+
+On 023 both recorded seeds leave seven Salt and two Fours after the two compulsory moves on the revised board. With an empty reserve, the engine generated 28,704 pairs of free strokes across the two recorded seeds and four paces. None cleared the level. On the later 023 seed, 62 of 64 experienced players still earned three stars, down from 64. Raising Salt above 15 brought the campaign audit below the tutorial floor. On the later 017 seed, 51 of 64 won but none earned three stars. Check both on the next human run.
 
 ### Repeat play through The Landing Table, 23 December 2026
 

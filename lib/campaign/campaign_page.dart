@@ -136,11 +136,14 @@ class _CampaignPageState extends State<CampaignPage> {
     final chapter =
         ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
         ChapterPainting.fool;
+    final history = widget.progress.value.cleared(phase)
+        ? null
+        : widget.history;
     final play = await showDeckDialog<bool>(
       context: context,
       chapter: chapter,
       builder: (context) => PhasePreview(
-        puzzle: puzzle,
+        puzzle: history?.pace.targets(puzzle) ?? puzzle,
         phaseNumber: phase + 1,
         bestStars: widget.progress.value.stars[puzzle.id],
         artwork: widget.artwork,
@@ -168,7 +171,7 @@ class _CampaignPageState extends State<CampaignPage> {
           puzzle,
           widget.saveDeal,
           refillRandom: widget.refillRandom,
-          history: widget.progress.value.cleared(phase) ? null : widget.history,
+          history: history,
         ),
       );
     }

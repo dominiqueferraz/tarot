@@ -423,7 +423,7 @@
   "elementStrokeDirection": "Si empiezas en horizontal o vertical, sigue por filas y columnas. Si empiezas en diagonal, sigue en diagonal.",
   "elementTraceIntoSquare": "Une los dos Bastos para que una Copa caiga en la esquina.",
   "resultScoreRule": "Termina con movimientos de sobra para ganar más estrellas y puntos. Las figuras más grandes y los trazos más largos también aumentan la puntuación.",
-  "elementGoalRule": "Los símbolos retirados cuentan para el objetivo de su palo. Los contadores muestran lo que falta. Completa todos los objetivos antes de agotar las jugadas.",
+  "elementGoalRule": "Los símbolos retirados cuentan para el objetivo de su palo. Los contadores muestran lo que falta. Completa todos los objetivos antes de agotar las jugadas. Tras varias victorias rápidas, puedes tener menos jugadas o más fichas que recoger.",
   "companionRule": "Empieza en el animal. Avanza a un símbolo vecino o sigue un solo palo. Suelta para mover al animal y despejar el camino. Entra en el destino desde una casilla contigua o termina el trazo allí. A mitad de los demás objetivos, el animal puede escapar una vez o las serpientes pueden separarse. Para ganar, lleva al animal de vuelta o reúne a las serpientes.",
   "shapeCardsRule": "La figura también activa todas las cartas numeradas de ese palo. Las cartas en blanco normales del interior se convierten en doses del mismo palo.",
   "elementTrace": "Desliza el dedo por dos o más símbolos del mismo palo. Sigue las filas y columnas y gira cuando quieras. Suelta para retirarlos y dejar caer las piezas. Retrocede para deshacer el trazo. Suelta al inicio para cancelar.",

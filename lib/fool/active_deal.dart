@@ -64,7 +64,10 @@ class ActiveDeal {
   final CampaignPace? history;
   final Random? refillRandom;
 
+  bool _adaptiveTargets = true;
+
   void _startElements() {
+    _adaptiveTargets = true;
     final random = refillRandom;
     final seed = random == null
         ? null
@@ -73,11 +76,8 @@ class ActiveDeal {
         ? _companionBoardVersion
         : _currentBoardVersion;
     _legacyPowerMoves = 0;
-    elements = ElementDeal(
-      puzzle,
-      refillSeed: seed,
-      pace: history?.forPuzzle(puzzle) ?? RefillPace.standard,
-    );
+    final pace = history?.pace ?? RefillPace.standard;
+    elements = ElementDeal(pace.targets(puzzle), refillSeed: seed, pace: pace);
   }
 
   int _boardVersion;
@@ -233,7 +233,14 @@ class ActiveDeal {
         fireMoves,
         diamondMoves,
       ) = switch (data) {
-        [13, ...final fields, String name, int stone, int fire, int diamonds]
+        [
+          13 || 14,
+          ...final fields,
+          String name,
+          int stone,
+          int fire,
+          int diamonds,
+        ]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
           (
@@ -440,12 +447,13 @@ class ActiveDeal {
         return null;
       }
       if (version == 16 && id != '003') return null;
+      final adaptiveTargets = data is List && data.first == 14;
       ActiveDeal? replay(PuzzleDefinition board) {
         final active = ActiveDeal._restore(
           puzzle,
           save,
           version,
-          board,
+          adaptiveTargets ? pace.targets(board) : board,
           refillRandom,
           history: progress.cleared(phase) ? null : history,
           pace: pace,
@@ -504,6 +512,7 @@ class ActiveDeal {
           if (deal.releaseLegacyKennel()) active._actions.add(['refillKennel']);
         }
       }
+      active._adaptiveTargets = adaptiveTargets;
       active._resumeId = resumeId;
       return active;
     } on FormatException {
@@ -599,7 +608,7 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    13,
+    _adaptiveTargets ? 14 : 13,
     puzzle.id,
     _actions,
     elements.refillSeed,

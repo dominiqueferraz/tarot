@@ -92,7 +92,12 @@ void main() {
     );
     history.reset();
     final attempt = (await export(log)).single as Map;
-    expect(attempt['level']['refillPace'], 'skilled');
+    final level = attempt['level'];
+    expect(level['refillPace'], 'skilled');
+    expect(level['moveLimit'], 34);
+    expect(level['par'], 22);
+    expect(level['twoStarMoves'], 27);
+    expect(level['goals']['salt'], 12);
   });
 
   test(

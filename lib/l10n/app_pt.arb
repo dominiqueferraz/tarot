@@ -423,7 +423,7 @@
   "elementStrokeDirection": "Se começar na horizontal ou na vertical, siga pelas linhas e colunas. Se começar na diagonal, continue nas diagonais.",
   "elementTraceIntoSquare": "Ligue os dois Paus para que uma Copa caia no canto.",
   "resultScoreRule": "Termine com jogadas de sobra para ganhar mais estrelas e pontos. Figuras maiores e traços mais longos também aumentam a pontuação.",
-  "elementGoalRule": "Os símbolos removidos avançam o objetivo do seu naipe. Os contadores mostram o que falta. Cumpra todos os objetivos antes de ficar sem jogadas.",
+  "elementGoalRule": "Os símbolos removidos avançam o objetivo do seu naipe. Os contadores mostram o que falta. Cumpra todos os objetivos antes de ficar sem jogadas. Após vitórias rápidas, você pode ter menos jogadas ou mais itens para coletar.",
   "companionRule": "Comece no animal. Avance até um símbolo vizinho ou siga um só naipe. Solte para mover o animal e limpar o caminho. Entre no destino pela casa ao lado ou termine o traço nele. Na metade dos outros objetivos, o animal pode fugir uma vez ou as serpentes podem se separar. Traga o animal de volta ou reúna as serpentes para vencer.",
   "shapeCardsRule": "A figura também dispara todas as cartas numeradas desse naipe. Cartas em branco comuns no interior da figura viram cartas de valor dois do mesmo naipe.",
   "elementTrace": "Arraste o dedo por dois ou mais símbolos do mesmo naipe. Siga pelas linhas e colunas e faça curvas. Solte para removê-los e deixar as peças cair. Volte pelo traço para desfazê-lo. Solte no início para cancelar.",

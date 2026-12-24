@@ -31,9 +31,9 @@ void main() {
           final refill = seed * 1000 + int.parse(p.id);
           final d = ElementDeal(
             policy == _Policy.current || policy == _Policy.persistent
-                ? p
+                ? history?.pace.targets(p) ?? p
                 : catalog.savedDealPuzzle(p, 10),
-            pace: history?.forPuzzle(p) ?? RefillPace.standard,
+            pace: history?.pace ?? RefillPace.standard,
             refillSeed: refill,
             legacyRefills: policy == _Policy.alwaysSupport,
           );
@@ -71,7 +71,7 @@ void main() {
             player.observe(remaining(d));
           }
           counts[d.pace.index]++;
-          history?.record(p, d.moves, won: d.won);
+          history?.record(d.puzzle, d.moves, won: d.won);
           if (missed) {
             misses++;
             if (d.won) recoveries++;

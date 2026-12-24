@@ -1,6 +1,46 @@
+import 'dart:math';
+
+import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 enum RefillPace { standard, confident, skilled, blazing }
+
+extension CampaignTargets on RefillPace {
+  PuzzleDefinition targets(PuzzleDefinition puzzle) {
+    final extra = switch (this) {
+      RefillPace.standard || RefillPace.confident => 0,
+      RefillPace.skilled => 2,
+      RefillPace.blazing => 3,
+    };
+    if (extra == 0 || puzzle.difficulty == PuzzleDifficulty.superHard) {
+      return puzzle;
+    }
+    final hard = puzzle.difficulty == PuzzleDifficulty.hard;
+    final floor = hard ? 16 : 24;
+    final reduction = hard ? extra - 1 : extra;
+    final moves = min(puzzle.limit, max(floor, puzzle.limit - reduction));
+    final goals = Map.of(puzzle.elements.goals);
+    if (!hard && goals.length < 3) {
+      for (final key in [
+        ...goals.keys.where((g) => g.pip),
+        ElementTile.salt,
+        ElementTile.sulfur,
+      ]) {
+        final count = goals[key];
+        if (count == null) continue;
+        if (key.pip) {
+          goals[key] = count + (count * extra / 20).ceil();
+          break;
+        }
+        if (count < ElementLevel.stagedSupplyLimit) {
+          goals[key] = count + 1;
+          break;
+        }
+      }
+    }
+    return puzzle.withTargets(moves, goals);
+  }
+}
 
 enum _Result { narrow, steady, comfortable, fast }
 
@@ -22,15 +62,7 @@ class CampaignPace {
   RefillPace _pace = RefillPace.standard;
   Future<void> pending = Future.value();
 
-  RefillPace forPuzzle(PuzzleDefinition puzzle) {
-    final level = puzzle.elements;
-    if (puzzle.compulsoryMoves > 0 ||
-        level.diamondPractice ||
-        level.stagedRefills) {
-      return RefillPace.standard;
-    }
-    return _pace;
-  }
+  RefillPace get pace => _pace;
 
   void reset() {
     _recent.clear();

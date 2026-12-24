@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
@@ -16,7 +17,7 @@ import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'app_test.dart' show english, openPhase;
+import 'app_test.dart' show english, openPhase, showPhasePreview;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -201,10 +202,19 @@ void main() {
             history: history,
           ),
         );
-        await openPhase(tester, '006');
+        await showPhasePreview(tester, '006');
+        final preview = tester
+            .widget<PhasePreview>(find.byType(PhasePreview))
+            .puzzle;
+        expect(preview.limit, replay ? 33 : 30);
+        expect(preview.elements.goals[ElementTile.wand], replay ? 35 : 41);
+        await tester.tap(find.text(english.play));
+        await tester.pumpAndSettle();
         final active = tester
             .widget<ElementPage>(find.byType(ElementPage))
             .active!;
+        expect(active.elements.puzzle.limit, preview.limit);
+        expect(active.elements.level.goals, preview.elements.goals);
         expect(active.history, replay ? isNull : same(history));
         expect(
           active.elements.pace,
