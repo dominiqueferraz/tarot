@@ -143,8 +143,10 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
   }
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == level['id']);
   final pace = RefillPace.values.byName(level['refillPace']);
+  final legacyPace = level['legacyPace'] as bool? ?? true;
   final board = pace.targets(
     catalog.savedDealPuzzle(puzzle, level['boardVersion']),
+    legacy: legacyPace,
   );
   if (board.limit != level['moveLimit'] ||
       board.elements.goals.entries.any(
@@ -152,7 +154,14 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
       )) {
     return {'status': 'targetMismatch'};
   }
-  final deal = ElementDeal(board, pace: pace, refillSeed: level['refillSeed']);
+  final deal = ElementDeal(
+    board,
+    pace: pace,
+    refillSeed: level['refillSeed'],
+    legacyPace: legacyPace,
+    practicedShapes: level['practicedShapes'] as bool? ?? false,
+    adaptiveRecovery: level['boardVersion'] > 29,
+  );
   if (!matches(deal, attempt['initial'])) return {'status': 'openingMismatch'};
   final rows = <Json>[];
   final later = <String, int>{};

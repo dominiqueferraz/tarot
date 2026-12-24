@@ -143,7 +143,7 @@ class _CampaignPageState extends State<CampaignPage> {
       context: context,
       chapter: chapter,
       builder: (context) => PhasePreview(
-        puzzle: history?.pace.targets(puzzle) ?? puzzle,
+        puzzle: history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
         phaseNumber: phase + 1,
         bestStars: widget.progress.value.stars[puzzle.id],
         artwork: widget.artwork,

@@ -24,16 +24,16 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
-| 009 | 255 | 254 | 99.41% |
-| 017 | 114 | 122 | 46.09% |
-| 022 | 213 | 219 | 84.38% |
-| 026 | 202 | 210 | 80.47% |
-| 033 | 202 | 213 | 81.05% |
-| 040 | 205 | 208 | 80.66% |
+| 009 | 255 | 255 | 99.61% |
+| 017 | 117 | 126 | 47.46% |
+| 022 | 209 | 216 | 83.01% |
+| 026 | 199 | 207 | 79.30% |
+| 033 | 202 | 214 | 81.25% |
+| 040 | 207 | 205 | 80.47% |
 | 047 | 203 | 207 | 80.08% |
 | 052 | 211 | 215 | 83.20% |
 | 058 | 213 | 202 | 81.05% |
-| 064 | 205 | 203 | 79.69% |
+| 064 | 203 | 202 | 79.10% |
 | 070 | 209 | 211 | 82.03% |
 | 077 | 208 | 212 | 82.03% |
 | 084 | 211 | 218 | 83.79% |
@@ -44,11 +44,11 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 113 | 211 | 212 | 82.62% |
 | 118 | 199 | 195 | 76.95% |
 | 122 | 212 | 220 | 84.38% |
-| 128 | 203 | 206 | 79.88% |
+| 128 | 204 | 206 | 80.08% |
 | 134 | 207 | 214 | 82.23% |
 | 139 | 203 | 216 | 81.84% |
-| 142 | 193 | 193 | 75.39% |
-| 148 | 204 | 210 | 80.86% |
+| 142 | 192 | 193 | 75.20% |
+| 148 | 205 | 209 | 80.86% |
 | 155 | 205 | 187 | 76.56% |
 | 158 | 207 | 205 | 80.47% |
 
@@ -67,6 +67,82 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Shared first-attempt targets · 24 December 2026
+
+The [pace tests](../../test/campaign_pace_test.dart) verify three-star routes for all 160 boards at Skilled, Blazing and Master, and all 13 boards eligible for Supported. Each seed selects both the expert player and the refill draw. The [average-player audit](../../test/element_play_calibration_test.dart) used two groups of 256 players. Both informed tuning. Every board met its own band.
+
+| Tier | Target | Average clears | Range across levels | Three-star wins |
+| --- | ---: | ---: | ---: | ---: |
+| Tutorial | 99–100% | 12,751 / 12,800 (99.62%) | 99.02–100% | 9,909 |
+| Normal | 80% | 47,173 / 58,368 (80.82%) | 75.20–84.96% | 14,743 |
+| Hard | 50% | 3,205 / 6,144 (52.16%) | 48.24–54.49% | 517 |
+| Extra Hard | 25% | 1,211 / 4,608 (26.28%) | 22.46–29.10% | 80 |
+
+The [profile check](../../test/pace_targets.dart) used `dart test/pace_targets.dart 384 120000 1 beginner casual average experienced`. Each profile starts with no history. The player carries experience across an ordered pass with the audit refill sampler, including every starting pace. These are tier aggregates across all boards reached by the profile. The beginner check ends at 030, with Hard deals on 017 and 024 only. The blind player never spends reserve cards.
+
+| Profile | Tutorial | Normal | Hard | Extra Hard |
+| --- | ---: | ---: | ---: | ---: |
+| Beginner | 99.38% | 77.34% | 44.79% | No deals |
+| Casual | 99.30% | 75.97% | 46.51% | 21.50% |
+| Average | 99.44% | 81.11% | 51.78% | 24.65% |
+| Experienced | 99.94% | 81.35% | 52.82% | 25.98% |
+
+Beginner Hard was 344/768, two wins below the 45% lower bound. A larger independent follow-up with unchanged settings (`dart test/pace_targets.dart 1536 130000 1 beginner`) produced 1,429/3,072 (46.52%) on Hard, 78.33% on Normal and 99.28% on tutorials. Both samples cover just two Hard boards. Monitor those boards in human first attempts.
+
+### Gradual Master retries · 24 December 2026
+
+The [retry study](../../test/pace_targets.dart) used `dart test/pace_targets.dart 256 160000 4 experienced`. Players carry practice and campaign pace through all 160 levels with up to four attempts per board. Only losses reach the next column. Decisions restart with the player seed plus one million per retry and the refill sampler takes a fresh draw. The table includes every starting pace for the experienced profile. The [Master retry rules](../mechanics.md#campaign-pace) only intervene after a Master loss on Hard or Extra Hard.
+
+| Tier | First attempt | First retry | Second retry | Third retry |
+| --- | ---: | ---: | ---: | ---: |
+| Hard | 1,620/3,072 (52.73%) | 903/1,452 (62.19%) | 392/549 (71.40%) | 144/157 (91.72%) |
+| Extra Hard | 590/2,304 (25.61%) | 611/1,714 (35.65%) | 524/1,103 (47.51%) | 335/579 (57.86%) |
+
+Hard met the 60–65% and 70–75% goals for the first two retries. Returning to Standard after three losses put the fourth attempt above the proposed 80–85% range. Extra Hard met its 35–40% first-retry goal. The [route tests](../../test/campaign_pace_test.dart) verify three-star clears for each of 21 boards at all four partial relief settings. These simulations cannot predict human retry rates. The earlier trial used different seeds, and the players reaching later attempts differ between trials.
+
+Before gradual relief, the separate retry check used `dart test/pace_targets.dart 96 60000 3 beginner average experienced`. It uses fresh decisions and refill draws, carrying practice and the actual pace across up to three attempts. Only losses enter the next attempt. Experienced Hard clears were 53.91%, 88.51% and 90.16% on attempts one to three. Experienced Extra Hard clears were 27.08%, 63.33% and 55.84% on attempts one to three. Average Hard clears were 54.43%, 54.10% and 57.68% on attempts one to three. Average Extra Hard clears were 24.31%, 22.32% and 23.62% on attempts one to three. Those results motivated the gradual steps above.
+
+### Earlier pace trial · 24 December 2026
+
+Before the longer-term effort history, each of 160 levels met its own band across the two groups of 256 average players. Both groups informed tuning. The [pace tests](../../test/campaign_pace_test.dart) retain a three-star route per level at Skilled and Blazing. Tight budgets on 054, 083 and 097 and four simultaneous counters on 119 limited how far the targets could be raised while retaining demonstrable routes.
+
+| Tier | Average target | Revised average clears | Range across levels |
+| --- | ---: | ---: | ---: |
+| Tutorial | 99–100% | 12,750 / 12,800 (99.61%) | 99.02–100% |
+| Normal | 80% | 47,203 / 58,368 (80.87%) | 75.20–84.96% |
+| Hard | 50% | 3,083 / 6,144 (50.18%) | 47.07–53.91% |
+| Extra Hard | 25% | 1,206 / 4,608 (26.17%) | 22.27–29.10% |
+
+A separate experienced-player comparison used decision seeds 40000–40511, the audit refill sampler and one ordered pass through 001–160 per player. Both versions include the Salt and rank recovery below. The table includes only deals that started at Skilled or Blazing in each version. Earlier outcomes affect who reaches each pace, so the denominators differ.
+
+| Tier | Earlier clear rate | Revised clear rate | Revised attempts |
+| --- | ---: | ---: | ---: |
+| Tutorial | 99.75% | 99.76% | 2,492 |
+| Normal | 89.78% | 86.50% | 9,176 |
+| Hard | 77.66% | 70.11% | 1,181 |
+| Extra Hard | 56.96% | 46.90% | 435 |
+
+Hard and Extra Hard remained slightly above the exploratory upper bounds of 70% and 45% in that subset. Across all starting paces, experienced clears were 85.79% on Hard and 58.75% on Extra Hard. These simulations do not establish human win rates.
+
+### Salt and rank recovery · 24 December 2026
+
+Build 3126 recorded 31 attempts by a returning player on 001–024. The previous refill rules reproduced all 575 paid moves. Both losses on 020 ended with four crystals and the Threes complete. The subsequent win took 13 moves. At the first change along the first losing route, move 17 now offers B1–C2–B3–A2–B1. The diamond on move 8 of the second loss was already playable. On 012 a Two at C1 can hit B1 after move 11 of the loss. The next attempt offers two ways to make a Three after move 9. The [regressions](../../test/campaign_pace_test.dart) cover the new move-17 diamond and both 012 positions. Subsequent player choices are unknown.
+
+The [recovery adjustment](../mechanics.md#recovery-before-sulfur) leaves targets, star cutoffs and move limits intact. Compared with `ca821cc`, the two calibration groups produced 64,301 wins instead of 64,254 across 81,920 attempts, with 25,265 three-star wins instead of 25,271. All 160 combined rates met their bands. Both groups informed tuning. The [updated routes](00-the-fool.md#replay-evidence) preserve move counts, loss shortfalls and goal orders. The Blazing expert route on 017 now uses seed 155. The [chapter widget replay](../../test/element_board_ui_test.dart) passed at Android phone dimensions (393 × 852), including preview, strokes, win and return to the Path. No physical device or native simulator run was performed for this adjustment.
+
+| Level | Previous wins | First group | Second group | Revised rate | Three stars before → after |
+|---|---:|---:|---:|---:|---:|
+| 012 | 414 | 215 | 213 | 83.59% | 214 → 208 |
+| 017 | 239 | 118 | 126 | 47.66% | 14 → 14 |
+| 020 | 422 | 216 | 218 | 84.77% | 280 → 284 |
+| 022 | 433 | 213 | 221 | 84.77% | 178 → 172 |
+| 023 | 507 | 255 | 254 | 99.41% | 446 → 450 |
+| 024 | 244 | 126 | 127 | 49.41% | 109 → 108 |
+
+A separate check played 001–024 with decision seeds 20000–20511 and the campaign refill sampler, carrying practice and pace. Across 012–024, average players won 5,328 → 5,331 of 6,656 attempts and experienced players won 6,183 → 6,165. Runs of at least 15 moves without counter progress occurred in 395 → 379 average attempts and 97 → 107 experienced attempts. This counts quota progress only. On the fresh average sample, 017 cleared 219/512, 020 cleared 438/512 and 022 cleared 442/512, outside the calibration bands. Monitor those levels on repeat play.
+
+To check access separately, compare the first differing settled board on each revised average route with the same actions under the previous refills. Among 1,162 changed deals, an available stroke reached an isolated crystal on 483 old boards and 1,047 revised boards, including 106 → 190 of 191 on 020. The check enumerated strokes to trace depth five and counted cells in their effects. The number of distinct blanks accepting a needed rank grew on 124 boards and shrank on 21. These are opportunities. The check does not establish that players notice them or that every stall is shorter.
 
 ### Multiple suit goals in The Fool
 

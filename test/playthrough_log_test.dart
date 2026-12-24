@@ -161,7 +161,7 @@ void main() {
   });
 
   test('the export records the pace used for a deal', () async {
-    final history = CampaignPace(saved: ['skilled']);
+    final history = CampaignPace(saved: ['skilled', 'fast+', 'fast+']);
     final active = ActiveDeal(catalog.puzzles[18], saveDeal, history: history);
     await active.recordWith(
       log,
@@ -170,12 +170,18 @@ void main() {
       previouslyCleared: false,
     );
     history.reset();
-    final attempt = (await export(log)).single as Map;
+    final deal = active.elements;
+    play(active, deal.options().first.path.map(deal.size.cellLabel).join(' '));
+    final attempt = (await export(log)).single as Map<String, dynamic>;
+    attempt['build']['catalogSha256'] = 'test';
+    expect(analysis.replay(attempt, catalog, 'test')['status'], 'verified');
     final level = attempt['level'];
     expect(level['refillPace'], 'skilled');
-    expect(level['moveLimit'], 34);
+    expect(level['practicedShapes'], isTrue);
+    expect(level['legacyPace'], isFalse);
+    expect(level['moveLimit'], 33);
     expect(level['par'], 22);
-    expect(level['twoStarMoves'], 27);
+    expect(level['twoStarMoves'], 26);
     expect(level['goals']['salt'], 12);
   });
 

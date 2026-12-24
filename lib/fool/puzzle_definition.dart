@@ -417,6 +417,8 @@ class PuzzleDefinition {
         allowsDiamonds: allowsDiamonds,
       );
 
+  bool get tutorial => (int.tryParse(id) ?? 0) <= 11 || compulsoryMoves > 0;
+
   int get compulsoryMoves =>
       !elements.optionalGuide ? elements.guide.length : 0;
 
@@ -747,6 +749,8 @@ class PuzzleCatalog {
             savedDeals[(18, puzzle.id)] ??= old;
             savedDeals[(19, puzzle.id)] = old;
           }
+          savedDeals[(31, puzzle.id)] = puzzle;
+          savedDeals[(29, puzzle.id)] = puzzle;
           savedDeals[(27, puzzle.id)] = puzzle;
           savedDeals[(25, puzzle.id)] = oldPuzzle;
           savedDeals[(22, puzzle.id)] = previousPuzzle;

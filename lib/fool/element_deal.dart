@@ -147,6 +147,9 @@ class ElementDeal {
     int? refillBudget,
     this.pace = RefillPace.standard,
     this.legacyRefills = false,
+    this.adaptiveRecovery = true,
+    this.practicedShapes = false,
+    this.legacyPace = false,
     this._legacyKennel = false,
     this.persistentHome = true,
     this.puppyOnlyEscape = false,
@@ -176,6 +179,11 @@ class ElementDeal {
 
   final PuzzleDefinition puzzle;
   final RefillPace pace;
+  final bool adaptiveRecovery;
+  final bool practicedShapes;
+  final bool legacyPace;
+  int combinations = 0;
+  int get outstanding => _remainingGoals + (animalCell == null ? 0 : 1);
   final bool legacyRefills;
   final int legacyPowerMoves;
   final int legacyShapeMoves;
@@ -2120,6 +2128,7 @@ class ElementDeal {
       },
       waves: stroke.resolutions.length,
     );
+    if (freePlay && (stroke.isShape || stroke.cascades)) combinations++;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     _scorelessMoves = freePlay && _remainingGoals == before
         ? _scorelessMoves + 1
@@ -2128,7 +2137,7 @@ class ElementDeal {
     final rescue = freePlay && _behindPace;
     final challenge = freePlay && !rescue ? _activePace : RefillPace.standard;
     final skilled = challenge.index >= RefillPace.skilled.index;
-    final blazing = challenge == RefillPace.blazing;
+    final blazing = challenge.usesBlazingRefills;
     final helpRefill =
         rescue ||
         !blazing &&
@@ -2179,7 +2188,8 @@ class ElementDeal {
             (blazing || _scorelessMoves == 0);
         if (!ahead && !reduce) supportNextMove(incoming);
         if ((!ahead || !level.reduceSetup) &&
-            !(skilled && reduce && (blazing || freeMoves.isEven))) {
+            (!(skilled && reduce && (blazing || freeMoves.isEven)) ||
+                _openingSalt && _rankBehind)) {
           supportCardTrace(incoming);
         }
       }
@@ -2190,7 +2200,11 @@ class ElementDeal {
           !level.diamondPractice &&
           stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
-        _reduceReadyShapes(incoming, stroke, skilled);
+        _reduceReadyShapes(
+          incoming,
+          stroke,
+          skilled || practicedShapes && !puzzle.tutorial,
+        );
         _supportShortTraces(incoming);
       }
       if (stroke.kind != ElementMove.renew) _limitRefills(incoming);
@@ -2311,7 +2325,10 @@ class ElementDeal {
 
     for (final goal in dry) {
       if (_breakable(goal)) {
-        if (_dropBreaker(slots, goal)) return;
+        final targets = goal == ElementTile.stone
+            ? _wallStrength.keys.toSet()
+            : level.ironCells.where((i) => board[i].isIron).toSet();
+        if (_dropBreaker(slots, targets)) return;
         continue;
       }
       final supply = _remainingElementSupply(goal);
@@ -2401,9 +2418,15 @@ class ElementDeal {
     }
 
     for (final rank in ranks) {
+      var found = false;
       for (final blank in blanks) {
-        if (extend(blank, rank, board[blank].cardSuit)) return;
+        if (!extend(blank, rank, board[blank].cardSuit)) continue;
+        if (found || !_longStall || !_rankBehind) return;
+        found = true;
+        slots.removeAll(path);
+        path.clear();
       }
+
       if (blanks.length < blankLimit) {
         for (final cell in slots) {
           final tile = board[cell];
@@ -2419,10 +2442,7 @@ class ElementDeal {
       _ranksInRefill.isNotEmpty &&
       (goal == ElementTile.stone || goal == ElementTile.iron);
 
-  bool _dropBreaker(Set<int> slots, ElementTile goal) {
-    final targets = goal == ElementTile.stone
-        ? _wallStrength.keys.toSet()
-        : level.ironCells.where((i) => board[i].isIron).toSet();
+  bool _dropBreaker(Set<int> slots, Set<int> targets) {
     for (final cell in slots) {
       final pip = board[cell];
       for (final rank in _ranksInRefill) {
@@ -2443,10 +2463,12 @@ class ElementDeal {
           value: 2,
         ),
         PuzzleDifficulty.hard => (
-          margin: .15,
-          scoreless: 3,
-          cooldown: 2,
-          value: 3,
+          margin: pace == RefillPace.supported
+              ? (puzzle.id == '017' ? .10 : .05)
+              : .15,
+          scoreless: pace == RefillPace.supported ? 2 : 3,
+          cooldown: pace == RefillPace.supported ? 1 : 2,
+          value: pace == RefillPace.supported ? 2 : 3,
         ),
         PuzzleDifficulty.superHard => (
           margin: .25,
@@ -2474,12 +2496,21 @@ class ElementDeal {
   );
 
   RefillPace get _activePace {
-    if (pace == RefillPace.standard || finished || moves >= _refillBudget - 2) {
+    if (pace == RefillPace.standard ||
+        pace == RefillPace.supported ||
+        finished ||
+        moves >= _refillBudget - 2) {
       return RefillPace.standard;
     }
-    final challenge = puzzle.compulsoryMoves > 0 ? RefillPace.confident : pace;
-    if (challenge == RefillPace.blazing) return challenge;
-    final lead = challenge == RefillPace.confident ? .15 : .05;
+    final challenge = puzzle.compulsoryMoves > 0
+        ? RefillPace.confident
+        : pace.refillPressure(freeMoves, puzzle.difficulty);
+    if (challenge.usesBlazingRefills) return challenge;
+    final lead = legacyPace || puzzle.tutorial
+        ? (challenge == RefillPace.confident ? .15 : .05)
+        : (challenge == RefillPace.confident
+              ? (practicedShapes ? .10 : .15)
+              : 0.0);
     return _allGoalsOnPace && _goalCompletion >= moves / _refillBudget + lead
         ? challenge
         : RefillPace.standard;
@@ -2505,10 +2536,37 @@ class ElementDeal {
 
   bool get _oneInTwenty => (_seed >>> 8) % 20 == 0;
 
+  bool get _rankBehind => level.goals.entries.any(
+    (e) =>
+        e.key.numbered &&
+        (progress[e.key] ?? 0) * _refillBudget < e.value * moves,
+  );
+
+  bool get _longStall =>
+      _openingSalt && _scorelessMoves >= 2 * refillPace.scoreless;
+
+  bool get _saltStall =>
+      _longStall &&
+      puzzle.compulsoryMoves == 0 &&
+      _owed(ElementTile.salt) > 0 &&
+      board.where((tile) => tile.grain).length >= _saltStock &&
+      board.indexed.any((e) => _isolatedCrystal(e.$1));
+
+  bool _isolatedCrystal(int i) =>
+      board[i] == ElementTile.crystal &&
+      !size.neighbours(i).any((j) => board[j].grain);
+
   bool _canDealDiamond(ElementStroke previous) =>
       level.diamondPractice ||
       !previous.isShape &&
-          (moves <= legacyDiamondMoves ? moves % 3 == 0 : _oneInTwenty);
+          (moves <= legacyDiamondMoves
+              ? moves % 3 == 0
+              : _oneInTwenty || _saltStall);
+
+  bool get _openingSalt =>
+      adaptiveRecovery &&
+      level.goals.containsKey(ElementTile.salt) &&
+      !level.goals.containsKey(ElementTile.sulfur);
 
   bool rescueRefill(Set<int> incoming, ElementStroke previous) {
     final slots = incoming
@@ -2528,6 +2586,13 @@ class ElementDeal {
       for (var i = 0; i < board.length; i++)
         if (board[i].grain) i,
     ];
+    if (!puzzle.allowsDiamonds && _saltStall) {
+      final isolated = grains.where(_isolatedCrystal).toSet();
+      final reachable = board.indexed.any(
+        (e) => e.$2.numbered && _cardFootprint(e.$1).any(isolated.contains),
+      );
+      if (!reachable && _dropBreaker(slots, isolated)) return true;
+    }
     final saltRoom = math.min(
       _remainingElementSupply(ElementTile.salt),
       _saltStock - grains.length,
@@ -2536,8 +2601,9 @@ class ElementDeal {
     ElementOutline? best;
     ElementTile? bestMark;
     var bestValue = refillPace.value;
+    final allowDiamond = _canDealDiamond(previous);
     for (final o in outlines) {
-      if (o.diamond && !_canDealDiamond(previous)) continue;
+      if (o.diamond && !allowDiamond) continue;
       final corners = o.path.take(4).toList();
       if (_blocked(o) ||
           !corners.any(slots.contains) ||
@@ -3040,9 +3106,10 @@ class ElementDeal {
       ElementMove.diamond => size.diamondCorners(previous.path),
       _ => null,
     };
+    final allowDiamond = _canDealDiamond(previous);
     for (final o in outlines) {
       final corners = o.path.take(4);
-      if (o.diamond && !_canDealDiamond(previous)) continue;
+      if (o.diamond && !allowDiamond) continue;
       if (onlyDiamonds && !o.diamond ||
           _blocked(o) ||
           !corners.any(incoming.contains) ||
@@ -3081,9 +3148,7 @@ class ElementDeal {
                           _owed(tile.goalKey) > 0,
                     ));
         if (advancesGoal) priority += 2;
-        final preferDiamond = practiceDiamonds
-            ? moves % 3 == 0
-            : _canDealDiamond(previous);
+        final preferDiamond = practiceDiamonds ? moves % 3 == 0 : allowDiamond;
         if (puzzle.allowsDiamonds && o.diamond == preferDiamond) priority++;
       } else if (practiceDiamonds && o.diamond) {
         priority = scoringSuits.contains(suit) ? 2 : 1;

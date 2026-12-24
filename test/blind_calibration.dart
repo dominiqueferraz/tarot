@@ -39,9 +39,10 @@ Result playBlind(
   int? refillSeed,
 }) {
   final d = ElementDeal(
-    history?.pace.targets(puzzle) ?? puzzle,
+    history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
     refillSeed: refillSeed,
-    pace: history?.pace ?? RefillPace.standard,
+    pace: history?.paceFor(puzzle) ?? RefillPace.standard,
+    practicedShapes: history?.practicedShapes ?? false,
   );
   final choices = Choices();
   var left = remaining(d);
@@ -78,7 +79,13 @@ Result playBlind(
     }
     player.observe(left);
   }
-  history?.record(d.puzzle, d.moves, won: d.won);
+  history?.record(
+    d.puzzle,
+    d.moves,
+    won: d.won,
+    outstanding: d.outstanding,
+    combinations: d.combinations,
+  );
   return (
     puzzle: d.puzzle,
     away: d.animalCell != null,

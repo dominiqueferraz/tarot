@@ -14,7 +14,7 @@ void main() {
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
   stdout.writeln(
-    'profile,policy,attempts,clears,three_stars,moves,misses,recoveries,confident,skilled,blazing',
+    'profile,policy,attempts,clears,three_stars,moves,misses,recoveries,${RefillPace.values.skip(1).map((p) => p.name).join(',')}',
   );
   for (final persona in [Persona.average, Persona.experienced]) {
     for (final policy in _Policy.values) {
@@ -31,9 +31,10 @@ void main() {
           final refill = seed * 1000 + int.parse(p.id);
           final d = ElementDeal(
             policy == _Policy.current || policy == _Policy.persistent
-                ? history?.pace.targets(p) ?? p
+                ? history?.paceFor(p).targets(p) ?? p
                 : catalog.savedDealPuzzle(p, 10),
-            pace: history?.pace ?? RefillPace.standard,
+            pace: history?.paceFor(p) ?? RefillPace.standard,
+            practicedShapes: history?.practicedShapes ?? false,
             refillSeed: refill,
             legacyRefills: policy == _Policy.alwaysSupport,
           );
@@ -71,7 +72,13 @@ void main() {
             player.observe(remaining(d));
           }
           counts[d.pace.index]++;
-          history?.record(d.puzzle, d.moves, won: d.won);
+          history?.record(
+            d.puzzle,
+            d.moves,
+            won: d.won,
+            outstanding: d.outstanding,
+            combinations: d.combinations,
+          );
           if (missed) {
             misses++;
             if (d.won) recoveries++;

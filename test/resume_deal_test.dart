@@ -184,47 +184,57 @@ void main() {
     },
   );
 
-  for (final replay in [false, true]) {
-    testWidgets(
-      'campaign pace follows the frontier on 006 with replay=$replay',
-      (tester) async {
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = const Size(393, 852);
-        addTearDown(tester.view.reset);
-        final history = CampaignPace(saved: ['blazing']);
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            catalog: catalog,
-            artwork: art,
-            initialLanguage: 'en',
-            initialCardEdition: CardEdition.engraved,
-            unlockedPuzzle: replay ? '007' : '006',
-            history: history,
-          ),
-        );
-        await showPhasePreview(tester, '006');
-        final preview = tester
-            .widget<PhasePreview>(find.byType(PhasePreview))
-            .puzzle;
-        expect(preview.limit, replay ? 33 : 30);
-        expect(preview.elements.goals, {
-          ElementTile.wand: replay ? 23 : 27,
-          ElementTile.cup: 29,
-        });
-        await tester.tap(find.text(english.play));
-        await tester.pumpAndSettle();
-        final active = tester
-            .widget<ElementPage>(find.byType(ElementPage))
-            .active!;
-        expect(active.elements.puzzle.limit, preview.limit);
-        expect(active.elements.level.goals, preview.elements.goals);
-        expect(active.history, replay ? isNull : same(history));
-        expect(
-          active.elements.pace,
-          replay ? RefillPace.standard : RefillPace.blazing,
-        );
-      },
-    );
+  for (final (id, next) in [('006', '007'), ('013', '014')]) {
+    for (final replay in [false, true]) {
+      testWidgets(
+        'campaign pace follows the frontier on $id with replay=$replay',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(393, 852);
+          addTearDown(tester.view.reset);
+          final history = CampaignPace(saved: ['blazing']);
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              catalog: catalog,
+              artwork: art,
+              initialLanguage: 'en',
+              initialCardEdition: CardEdition.engraved,
+              unlockedPuzzle: replay ? next : id,
+              history: history,
+            ),
+          );
+          await showPhasePreview(tester, id);
+          final preview = tester
+              .widget<PhasePreview>(find.byType(PhasePreview))
+              .puzzle;
+          if (id == '013') {
+            expect(preview.limit, replay ? 34 : 29);
+            expect(preview.elements.goals, {
+              ElementTile.wand: replay ? 32 : 40,
+              ElementTile.salt: 6,
+            });
+          } else {
+            expect(preview.limit, replay ? 33 : 30);
+            expect(preview.elements.goals, {
+              ElementTile.wand: replay ? 23 : 27,
+              ElementTile.cup: 29,
+            });
+          }
+          await tester.tap(find.text(english.play));
+          await tester.pumpAndSettle();
+          final active = tester
+              .widget<ElementPage>(find.byType(ElementPage))
+              .active!;
+          expect(active.elements.puzzle.limit, preview.limit);
+          expect(active.elements.level.goals, preview.elements.goals);
+          expect(active.history, replay ? isNull : same(history));
+          expect(
+            active.elements.pace,
+            replay ? RefillPace.standard : RefillPace.blazing,
+          );
+        },
+      );
+    }
   }
 
   test('adaptive refill differences survive resume and retry', () async {

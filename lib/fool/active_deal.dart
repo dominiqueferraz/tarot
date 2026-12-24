@@ -15,8 +15,9 @@ import 'puzzle_definition.dart';
 
 class ActiveDeal {
   static const _singleSuitBoardVersion = 27;
-  static const _currentBoardVersion = 29;
-  static const _companionBoardVersion = 28;
+  static const _previousBoardVersion = 29;
+  static const _currentBoardVersion = 31;
+  static const _companionBoardVersion = 30;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -32,6 +33,8 @@ class ActiveDeal {
     this.refillRandom, {
     required this.history,
     required RefillPace pace,
+    required bool legacyPace,
+    required bool practicedShapes,
     int? refillSeed,
     required int legacyPowerMoves,
     required int legacyShapeMoves,
@@ -45,7 +48,10 @@ class ActiveDeal {
        elements = ElementDeal(
          board,
          pace: pace,
+         legacyPace: legacyPace,
+         practicedShapes: practicedShapes,
          legacyRefills: _boardVersion == 1,
+         adaptiveRecovery: _boardVersion > _previousBoardVersion,
          persistentHome: _boardVersion >= 15,
          puppyOnlyEscape: _boardVersion < 24,
          legacyKennel:
@@ -78,8 +84,13 @@ class ActiveDeal {
         ? _companionBoardVersion
         : _currentBoardVersion;
     _legacyPowerMoves = 0;
-    final pace = history?.pace ?? RefillPace.standard;
-    elements = ElementDeal(pace.targets(puzzle), refillSeed: seed, pace: pace);
+    final pace = history?.paceFor(puzzle) ?? RefillPace.standard;
+    elements = ElementDeal(
+      pace.targets(puzzle),
+      refillSeed: seed,
+      pace: pace,
+      practicedShapes: history?.practicedShapes ?? false,
+    );
   }
 
   int _boardVersion;
@@ -147,6 +158,8 @@ class ActiveDeal {
         'layoutSeed': deal.level.seed,
         'refillSeed': deal.refillSeed,
         'refillPace': deal.pace.name,
+        'practicedShapes': deal.practicedShapes,
+        'legacyPace': deal.legacyPace,
         'legacyPowerMoves': _legacyPowerMoves,
         'legacyShapeMoves': deal.legacyShapeMoves,
         'legacySaltMoves': deal.legacySaltMoves,
@@ -244,9 +257,13 @@ class ActiveDeal {
   }) {
     try {
       final decoded = jsonDecode(source);
-      final (data, resumeId) = switch (decoded) {
+      final (payload, resumeId) = switch (decoded) {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
+      };
+      final (data, practicedShapes) = switch (payload) {
+        [15, ...final fields, bool practiced] => ([14, ...fields], practiced),
+        _ => (payload, null),
       };
       final (
         checkpoint,
@@ -465,6 +482,7 @@ class ActiveDeal {
           version != 22 &&
           version != 25 &&
           version != _singleSuitBoardVersion &&
+          version != _previousBoardVersion &&
           version != _currentBoardVersion &&
           !puzzle.elements.hasCompanion) {
         return null;
@@ -476,10 +494,14 @@ class ActiveDeal {
           puzzle,
           save,
           version,
-          adaptiveTargets ? pace.targets(board) : board,
+          adaptiveTargets
+              ? pace.targets(board, legacy: practicedShapes == null)
+              : board,
           refillRandom,
           history: progress.cleared(phase) ? null : history,
           pace: pace,
+          practicedShapes: practicedShapes ?? false,
+          legacyPace: practicedShapes == null,
           refillSeed: refillSeed,
           legacyPowerMoves: legacyMoves,
           legacyShapeMoves: shapeMoves,
@@ -612,7 +634,13 @@ class ActiveDeal {
       outcome: finished ? (won ? 'won' : 'lost') : null,
     );
     if (finished) {
-      history?.record(elements.puzzle, elements.moves, won: won);
+      history?.record(
+        elements.puzzle,
+        elements.moves,
+        won: won,
+        outstanding: elements.outstanding,
+        combinations: elements.combinations,
+      );
       clear();
     } else {
       checkpoint();
@@ -641,7 +669,11 @@ class ActiveDeal {
   }
 
   List<Object?> get _checkpoint => [
-    _adaptiveTargets ? 14 : 13,
+    !_adaptiveTargets
+        ? 13
+        : elements.legacyPace
+        ? 14
+        : 15,
     puzzle.id,
     _actions,
     elements.refillSeed,
@@ -655,6 +687,7 @@ class ActiveDeal {
     elements.legacyStoneMoves,
     elements.legacyFireMoves,
     elements.legacyDiamondMoves,
+    if (!elements.legacyPace) elements.practicedShapes,
   ];
 
   void checkpoint() {
