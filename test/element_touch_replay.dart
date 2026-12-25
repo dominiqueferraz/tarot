@@ -480,10 +480,13 @@ Future<void> checkHapticsSetting(
     await drag.moveTo(center(path.first) - Offset(0, .4 * pitch));
     await drag.moveTo(center(path.last));
     await tester.pump();
+    final ticks = enabled && ios ? ['soft', 'soft'] : <String>[];
+    expect(impacts, ticks);
     await drag.moveTo(center(path.last) + Offset(.61 * pitch, 0));
     await drag.up();
     await tester.pumpAndSettle();
     expect(impacts, [
+      ...ticks,
       if (enabled) ios ? 'move' : 'HapticFeedbackType.lightImpact',
     ]);
   }
@@ -576,10 +579,14 @@ Future<void> checkShapeHaptics(
           await drag.moveTo(to);
         }
         await tester.pump();
-        expect(impacts, isEmpty);
+        final ios = defaultTargetPlatform == TargetPlatform.iOS;
+        final ticks = id == '001' ? 7 : 5;
+        expect(impacts, List.filled(ios ? ticks : 0, 'soft'));
+        impacts.clear();
         await drag.moveTo(point(path.last), timeStamp: closedAt);
         await tester.pump();
-        expect(impacts, [shapePulse]);
+        expect(impacts, [if (ios && id == '001') 'soft', shapePulse]);
+        if (ios && id == '001') impacts.removeAt(0);
         final lit = find.byWidgetPredicate(
           (w) =>
               w is Semantics &&

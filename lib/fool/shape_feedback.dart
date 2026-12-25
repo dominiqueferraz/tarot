@@ -93,6 +93,12 @@ class BoardFeedback {
   void move([Map<String, Object>? timing]) =>
       _send(BoardImpact.move, 'move', timing);
 
+  void card() {
+    if (defaultTargetPlatform == TargetPlatform.iOS) {
+      _send(BoardImpact.soft, 'card');
+    }
+  }
+
   void pulse() => _send(BoardImpact.soft, 'wave');
 
   void reducedMotionCascade(int waves) {

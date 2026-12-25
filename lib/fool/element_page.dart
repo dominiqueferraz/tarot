@@ -1589,6 +1589,7 @@ class _ElementPageState extends State<ElementPage>
       final matches = first.numbered
           ? target == ElementTile.lovers
           : target.numbered;
+      if (matches && path.last != cell) _feedback.card();
       path = [path.first, if (matches) cell];
       return true;
     }
@@ -1625,6 +1626,9 @@ class _ElementPageState extends State<ElementPage>
     }
     if (closed == null && !deal.canContinueElementStroke(extended)) {
       return false;
+    }
+    for (final next in segment) {
+      if (next != path.first && !deal.occupied(next)) _feedback.card();
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
@@ -2752,6 +2756,15 @@ class _ElementPageState extends State<ElementPage>
         focus.requestFocus();
         recordDown(e);
         startTrace(e.pointer, cell, at);
+        final tile = deal.board[cell];
+        if (!deal.occupied(cell) &&
+            (tile.pip ||
+                tile.traceableElement ||
+                tile.blankCard ||
+                tile == ElementTile.wild ||
+                tile == ElementTile.lovers)) {
+          _feedback.card();
+        }
       },
       onPointerMove: sampleTo,
       onPointerCancel: (e) {
