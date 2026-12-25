@@ -629,6 +629,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final slideOverrides = _object(
+      savedDealOverrides['31'] ?? const <String, dynamic>{},
+      'previous hatch layouts',
+    );
     final suitOverrides = _object(
       savedDealOverrides['27'] ?? const <String, dynamic>{},
       'previous suit goals',
@@ -667,13 +671,28 @@ class PuzzleCatalog {
             'Puzzle IDs must be unique and nonempty.',
           );
         }
+        final priorSlide = slideOverrides[puzzle.id];
+        final beforeSlides = priorSlide == null
+            ? definition
+            : {...definition, ..._object(priorSlide, 'previous hatch layout')};
+        final original = priorSlide == null
+            ? puzzle
+            : PuzzleDefinition._read(
+                beforeSlides,
+                allowsDiamonds: allowsDiamonds,
+              );
+        if (priorSlide != null) {
+          for (var version = 1; version <= 31; version++) {
+            savedDeals[(version, puzzle.id)] = original;
+          }
+        }
         final priorSuit = suitOverrides[puzzle.id];
         final priorOpening = priorSuit ?? openingOverrides[puzzle.id];
         final oldDefinition = priorOpening == null
-            ? definition
-            : {...definition, ..._object(priorOpening, 'previous opening')};
+            ? beforeSlides
+            : {...beforeSlides, ..._object(priorOpening, 'previous opening')};
         final oldPuzzle = priorOpening == null
-            ? puzzle
+            ? original
             : PuzzleDefinition._read(
                 oldDefinition,
                 allowsDiamonds: allowsDiamonds,

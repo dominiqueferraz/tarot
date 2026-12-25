@@ -187,7 +187,8 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Stretch | Eligible levels |
 |---|---|
 | 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water. |
-| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches mixed fire as part of Sulfur at 025 and introduces triangular hatches at 036. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
+| Playable 004 | Teach triangular hatches alongside two suit quotas. Reuse slides throughout the campaign, roughly once every ten levels. |
+| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches mixed fire as part of Sulfur at 025 and uses 036 for practice. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
 | Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant at five-level intervals. Levels 075 and 100 are encounters. |
 | Playable bridge, 101–120 | Open the chapter at 101. Count ten levels to the next eligible debut at 111. The five-level transition from the orchard establishes this cadence. |
 | Playable foundry, 121–140 | Tin at 121 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |

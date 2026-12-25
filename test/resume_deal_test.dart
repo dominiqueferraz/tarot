@@ -565,9 +565,15 @@ void main() {
     for (final (index, puzzle) in catalog.puzzles.indexed) {
       if (puzzle.elements.triangles.isEmpty) continue;
       final id = puzzle.id;
-      final version = const {'036', '043', '055'}.contains(id) ? 13 : 14;
+      final version = switch (id) {
+        '036' || '043' || '055' => 13,
+        '004' || '007' || '014' || '019' || '029' || '163' || '173' => 31,
+        _ => 14,
+      };
       final active = ActiveDeal.restore(
-        '[9,"$id",[],null,$version,0,0,0,0,0]',
+        version == 31
+            ? '[14,"$id",[],null,31,0,0,0,0,0,"standard",0,0,0]'
+            : '[9,"$id",[],null,$version,0,0,0,0,0]',
         catalog,
         index,
         null,

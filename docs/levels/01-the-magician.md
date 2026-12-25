@@ -14,14 +14,14 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 026 · Tram Depot | Practice | Kitten, Salt, Sulfur, Threes | Use the diamond to collect Salt, or build a Three for a diagonal shot. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | Fill the blank with four Wands and use the long cross, or take the two element clusters separately. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | Choose between a wide Cups sweep, a diamond for Salt and the two Sulfur clusters. |
-| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Swords | Clear Swords before the Salt hardens or take the Sulfur before it burns away. |
+| 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Swords | Open B7 to slide Sulfur from A6, or clear Swords before the Salt hardens. |
 | 030 · Reading Room | Rest | Salt, Sulfur, Twos | Collect the early Sulfur pair or sweep Swords. Tap the Two when its neighbours are useful. |
 | 031 · Masons’ Yard | Debut · stone walls | Salt, Sulfur, Fours, stone | Fire the Four at E3. D3 opens and C3 keeps two studs. Hit C3 twice more to open the lane. |
 | 032 · Courthouse Steps | Practice | Salt, Sulfur, Twos, stone | Hit the nearer wall twice or aim a Four through the long lane to chip the four-stud sill. |
 | 033 · Engravers’ Arcade | Combination | Salt, Sulfur, Threes | Choose when to sweep Coins and when to build and fire a Three. |
 | 034 · Canal Locks | Reprise | Salt, Sulfur, Fours, stone | Choose the short channel with a card chain or arrange a straight shot past the pool. |
 | 035 · Municipal Press | Hard | Salt, Sulfur, Threes, stone | Spend the available card on the nearer stone or wait for the other lane to serve both element goals. |
-| 036 · Gasworks | Debut · triangular hatches | Salt, Sulfur, Threes, stone | Trace B3–C3–C4 and watch the Sword slide from A2 into B3. The opposite slope at G3 feeds F3. |
+| 036 · Gasworks | Reprise · opposing slides | Salt, Sulfur, Threes, stone | Trace B3–C3–C4 and watch the Sword slide from A2 into B3. The opposite slope at G3 feeds F3. |
 | 037 · Switchback Street | Practice | Salt, Sulfur, Fours | Aim a turning mixed trace past the bend or fire a Three to reach elements on the diagonals. |
 | 038 · Aqueduct Vault | Reprise | Salt, Sulfur, Twos, stone | Collect the connected powder beside the channel, or fire the Three from F5 to trigger the Two at G4. |
 | 039 · Proofreading Loft | Rest | Salt, Sulfur, Cups | Collect Sulfur before it burns out, or use the Cups rectangle to change the board first. |
@@ -57,7 +57,7 @@ Before the one-stud change, 036 cleared 403 of 512 blind attempts at 26 moves. O
 | 026 | 18★★★ | 33★ | 33★ | E1 E2 D2 → E1 F1 F3 E3 E1 | 36★† | 8 Salt, 6 Sulfur, 3 Threes | 33★ | 33 / 18 |
 | 027 | 8★★★ | 9★★★ | 8★★★ | A3 B3 C3 D3 E3 → E3 | 36★† | 6 Salt, 8 Sulfur, 3 Fours | 8★★★ | 36 / 17 |
 | 028 | 16★★★ | 25★† | 25★† | A2 B2 B6 A6 A2 → F2 | 25★† | 13 Salt, 11 Sulfur, 3 Threes | 25★† | 25 / 16 |
-| 029 | 15★★★ | 14★★★ | 14★★★ | F3 F4 F5 E5 → B6 C6 C5 D5 D4 E4 | 35★† | 5 Salt, 9 Sulfur | 26★★ | 14 / 15 |
+| 029 | 15★★★ | 19★★★ | 18★★★ | F6 F5 F4 F3 → C6 C5 D5 | 35★† | 7 Salt, 9 Sulfur | 18★★★ | 14 / 18 |
 | 030 | 16★★★ | 25★ | 29★† | F5 E5 E4 → E5 | 29★† | 13 Salt, 7 Sulfur, 6 Twos | 29★† | 29 / 19 |
 | 031 | 13★★★ | 9★★★ | 11★★★ | G5 F5 → A1 D1 D2 A2 A1 | 36★† | 7 Salt, 4 Sulfur, 2 Fours, 2 Walls | 31★ | 9 / 11 |
 | 032 | 20★★★ | 19★★★ | 19★★★ | B2 B3 → A5 F5 F7 A7 A5 | 35★† | 8 Salt, 9 Sulfur, 5 Twos, 3 Walls | 35★† | 29 / 20 |

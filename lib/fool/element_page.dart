@@ -211,6 +211,8 @@ void showElementHelp(
       ),
     if (revealed.contains(HelpMechanic.elementWater))
       (HelpMechanic.elementWater, s.elementWater, s.elementWaterRule),
+    if (revealed.contains(HelpMechanic.elementSlide))
+      (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
     if (revealed.contains(HelpMechanic.elementBlank))
       (HelpMechanic.elementBlank, s.elementBlank, s.elementCardRule),
     if (revealed.contains(HelpMechanic.elementTwo))
@@ -251,8 +253,6 @@ void showElementHelp(
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
     if (revealed.contains(HelpMechanic.elementStone))
       (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
-    if (revealed.contains(HelpMechanic.elementSlide))
-      (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
     if (revealed.contains(HelpMechanic.elementStamped))
       (HelpMechanic.elementStamped, s.elementStamped, s.elementStampedRule),
     if (revealed.contains(HelpMechanic.elementMagician))
@@ -1746,8 +1746,7 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark when widget.puzzle.id == '025' => s.elementFirstSpark,
-    ElementMove.spark when deal.level.triangles.isNotEmpty =>
-      s.elementSlideHint,
+    ElementMove.trace when widget.puzzle.id == '004' => s.elementSlideHint,
     ElementMove.spark => s.elementSparkHint,
     ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
     ElementMove.tap when widget.puzzle.id == '023' => s.elementFour,

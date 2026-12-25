@@ -36,7 +36,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 |---|---|
 | 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Clearing Cups advances the goal. Free play begins after the three guided strokes. |
 | 002 | Fixed hatched obstacles. Sweep Swords around the obstacle. |
-| 004 | Two independent suit quotas on the same board. |
+| 004 | Triangular hatches. The optional Swords trace slides a Wand into a rectangle corner. The two suits have independent quotas. |
 | 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
 | 010 | Three suit quotas on the same board. |
 | 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
@@ -53,7 +53,6 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 |---|---|
 | 025 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to ignite their connected group before the remaining powder burns away. |
 | 031 | Stone walls. Crack one stud per hit. |
-| 036 | Triangular hatches. The suggested mixed trace opens a landing beside the left slope. |
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
 

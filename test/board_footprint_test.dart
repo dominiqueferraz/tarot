@@ -198,9 +198,9 @@ void main() {
   test('adjacent hatches continue across the cell seam', () async {
     final puzzle = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
-    ).puzzles[3];
+    ).puzzles.singleWhere((p) => p.id == '018');
     final pixels = await _pixels(puzzle);
-    for (var y = 210; y < 290; y++) {
+    for (var y = 510; y < 590; y++) {
       expect(pixels(100, y), pixels(94, y));
       expect(pixels(100, y), pixels(106, y));
     }

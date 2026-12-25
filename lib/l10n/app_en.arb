@@ -475,7 +475,7 @@
   "elementRectangleRule": "Join four corners of one suit. Sides can cross other suits. Return to the start to clear that suit across the board.",
   "elementWaterRule": "Hatched cells are fixed obstacles. Trace around them.",
   "elementSlide": "Triangular hatches",
-  "elementSlideHint": "Clear the bend. Watch the Sword slide right.",
+  "elementSlideHint": "Trace the Swords. The Wand slides into the missing corner.",
   "elementSlideLeft": "Obstacle, slides pieces left",
   "elementSlideRight": "Obstacle, slides pieces right",
   "elementSlideRule": "Trace around hatches. Squares let pieces fall straight. Triangles slide them into the next column.",

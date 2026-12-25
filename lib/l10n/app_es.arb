@@ -468,7 +468,7 @@
   "elementRectangleRule": "Usa un solo palo en las cuatro esquinas. Los lados pueden cruzar otros palos. Cierra la figura para retirar todos los símbolos de ese palo del tablero.",
   "elementWaterRule": "Las casillas rayadas son obstáculos fijos. Rodéalas.",
   "elementSlide": "Rayado triangular",
-  "elementSlideHint": "Despeja la curva y observa cómo la Espada se desliza a la derecha.",
+  "elementSlideHint": "Une las Espadas. La carta de Bastos se desliza hasta la esquina que falta.",
   "elementSlideLeft": "Obstáculo, desvía las piezas a la izquierda",
   "elementSlideRight": "Obstáculo, desvía las piezas a la derecha",
   "elementSlideRule": "Rodea las casillas rayadas. Los cuadrados dejan caer las piezas en vertical. Los triángulos las desvían a la columna contigua.",

@@ -468,7 +468,7 @@
   "elementRectangleRule": "Use um só naipe nos quatro cantos. Os lados podem cruzar outros naipes. Feche a figura para remover todos os símbolos desse naipe do tabuleiro.",
   "elementWaterRule": "As casas hachuradas são obstáculos fixos. Contorne-as.",
   "elementSlide": "Hachuras triangulares",
-  "elementSlideHint": "Limpe a curva e veja a Espada deslizar para a direita.",
+  "elementSlideHint": "Ligue as Espadas. A carta de Paus desliza até o canto que falta.",
   "elementSlideLeft": "Obstáculo, desvia as peças para a esquerda",
   "elementSlideRight": "Obstáculo, desvia as peças para a direita",
   "elementSlideRule": "Contorne as hachuras. Nos quadrados, as peças caem em linha reta. Nos triângulos, deslizam para a coluna ao lado.",

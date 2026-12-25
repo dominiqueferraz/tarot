@@ -10,7 +10,7 @@ Every deal asks for Lead, Salt, Sulfur and the goal below. The [catalog](../../a
 |---|---|---|---|---|
 | 161 · The First Ingot. Bring the first ingot ashore. | Lead debut | Cups | — | Use the compulsory Five to open the middle, then choose between the Sulfur column and the Eight under the outside ingot. |
 | 162 · A Pair of Reins. Harness both foals for the trip. | Foal debut | Swords and both foals | — | Lead the black foal down the right or open the left lane for its partner. Leave the short approach to each harness intact. |
-| 163 · Salt Wharf. Load the salt sacks. | Practice | Threes | — | A wide clear under the ingots also gathers Salt. Save a four-card run for building a Three. |
+| 163 · Salt Wharf. Load the salt sacks. | Practice | Threes | — | A wide clear under the ingots also gathers Salt. Clearing G4 slides the Coin from H3 to the left. Save a four-card run for building a Three. |
 | 164 · The Iron Grille. Open the yard gate. | Combination | Wands | — | Break the grille to open Wands routes or collect Wands while the Iron holds the other pieces in place. |
 | 165 · Lamp Oil. Light the loading bay. | Practice | Coins | — | Light the Sulfur early or use the Coins to reach the bottom of a loaded column first. |
 | 166 · Nine Lanterns. Signal across the yard. | Nine debut | Fives | — | Try the long diagonal or work the lower rectangle. Keep the longer runs for the requested Fives. |
@@ -20,7 +20,7 @@ Every deal asks for Lead, Salt, Sulfur and the goal below. The [catalog](../../a
 | 170 · The Waybill. Check the cargo before departure. | Hard | Swords | Popess | Sweep a row below the cargo or take the Swords first. A late sweep can gather Salt left along the row. |
 | 171 · The Charioteer. Help the driver set off. | Advance debut | Wands | Chariot | Spend the Chariot while all three ingots can move or wait until more Salt is in play. |
 | 172 · Two Gates. Open both gates. | Combination | Sixes | Chariot | Use Advance to lower the load or build Sixes while useful runs are still aligned. |
-| 173 · Bronze Fittings. Repair the wheel rims. | Practice | Threes | — | Fill for Threes before a fall splits the run. Aim those shots beneath the cargo. |
+| 173 · Bronze Fittings. Repair the wheel rims. | Practice | Threes | — | Fill for Threes before a fall splits the run. The slide at H6 feeds G6 from H5. Aim those shots beneath the cargo. |
 | 174 · The Signal Mirror. Guide the team to the lookout. | Reprise | Coins and both foals | — | Make room for the team or use a reflection to reach the opposite side. Save the Coins that form a route to a harness. |
 | 175 · The Customs House. Get the cargo through customs. | Hard | Fives | Emperor | Use Order to fire the available cards or build more Fives first. A poorly timed volley can leave a rank short. |
 | 176 · Coastal Road. Catch the lighthouse beam. | Reprise | Fours | Lovers | Move a Four to the heart to reach across the lanes or fire it in place and save Attraction. |
@@ -37,7 +37,7 @@ The [saved strokes](../../test/chariot_replays.dart) include a clear, a differen
 |---|---|---|---|---|---|---|
 | 161 | 2 · F4 F5 or G4 | A3 A4 → D4 D3 | C6 → B4 E4 E6 B6 B4 | — | 5 | 256 + 256 (100.00%) |
 | 162 | 1 · B4 or G6 | G2 F2 E2 E1 D1 → D1 E1 | G2 F2 E2 E1 D1 → B4 | — | 7 | 214 + 201 (81.05%) |
-| 163 | 6 · F6 or D1 | D5 D4 → B2 B3 C3 C2 | G5 G4 → C3 B3 B2 C2 | — | 10 | 204 + 197 (78.32%) |
+| 163 | 2 · F4 F3 or B4 | F3 G3 → G5 G4 | C5 → C5 | — | 8 | 209 + 190 (77.93%) |
 | 164 | 1 · B4 or E3 | G4 F4 → H2 G2 | F4 F3 → B4 | — | 7 | 217 + 204 (82.23%) |
 | 165 | 1 · G4 or C5 | H5 H4 → E4 E3 | E5 E4 → C5 | — | 6 | 196 + 206 (78.52%) |
 | 166 | 1 · C6 G6 G7 C7 C6 or H4 H5 | G3 G4 → D5 D6 | G7 G6 → A4 A5 | — | 8 | 218 + 208 (83.20%) |
@@ -47,7 +47,7 @@ The [saved strokes](../../test/chariot_replays.dart) include a clear, a differen
 | 170 | 1 · D5 or G3 | C4 → C6 | A6 B6 → B4 | 8 / 8 | 7 | 141 + 135 (53.91%) |
 | 171 | 1 · B5 or F5 | D4 → B6 | D2 D3 → G1 G2 | 9 / 11 | 9 | 204 + 222 (83.20%) |
 | 172 | 1 · B4 B5 or E4 E5 | D5 → E5 | G2 F2 E2 → B2 | 10 / 15 | 7 | 213 + 214 (83.40%) |
-| 173 | 1 · A7 B7 B6 or G5 F5 | G4 G3 → H4 H5 | H4 H5 → D4 D3 C3 C2 | — | 10 | 210 + 203 (80.66%) |
+| 173 | 1 · A7 B7 B6 or G5 F5 | C5 C6 C7 → B6 B7 A7 | D4 D3 C3 C2 → D5 | — | 11 | 202 + 202 (78.91%) |
 | 174 | 1 · F5 or B6 | E6 H6 H7 E7 E6 → H2 G2 F2 E2 | H2 H1 → E6 H6 H7 E7 E6 | — | 9 | 202 + 208 (80.08%) |
 | 175 | 2 · G6 or A2 B2 | B1 F1 F2 B2 B1 → F1 | F1 F2 → E5 | 8 / 12 | 8 | 129 + 121 (48.83%) |
 | 176 | 2 · F2 G2 or E1 | A3 E6 → F7 | G5 G6 G7 → E5 | 9 / 6 | 6 | 216 + 210 (83.20%) |

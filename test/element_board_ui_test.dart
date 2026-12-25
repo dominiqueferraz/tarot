@@ -520,6 +520,7 @@ void main() {
     const orderedDebuts = {
       1: [HelpMechanic.elementShapes],
       2: [HelpMechanic.elementWater],
+      4: [HelpMechanic.elementSlide],
       5: [
         HelpMechanic.elementBlank,
         HelpMechanic.elementBlastBlank,
@@ -538,7 +539,6 @@ void main() {
       23: [HelpMechanic.elementFour],
       25: [HelpMechanic.elementSulfur, HelpMechanic.elementSpark],
       31: [HelpMechanic.elementStone],
-      36: [HelpMechanic.elementSlide],
       41: [HelpMechanic.elementStamped],
       46: [HelpMechanic.elementMagician],
       51: [HelpMechanic.elementMercury],
@@ -724,6 +724,40 @@ void main() {
     expect(obstacle, findsOneWidget);
     expect(tester.widget<Semantics>(obstacle).properties.onTap, isNull);
   });
+  testWidgets('004 shows the slide until the player begins tracing', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: '004',
+      ),
+    );
+    await openPhase(tester, '004');
+    final s = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(s.elementSlideHint), findsOneWidget);
+    final slope = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          w.properties.label == s.labelWithDetail('B3', s.elementSlideRight),
+    );
+    expect(slope, findsOneWidget);
+    expect(tester.widget<Semantics>(slope).properties.onTap, isNull);
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / catalog.puzzles[3].size.columns;
+    final start = board.topLeft + Offset(2.5 * pitch, 2.5 * pitch);
+    final drag = await tester.startGesture(start);
+    await drag.moveTo(start + Offset(pitch, 0));
+    await tester.pump();
+    expect(find.text(s.elementSlideHint), findsNothing);
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(find.text(s.elementSlideHint), findsNothing);
+  });
+
   test('blank absorption appears as the lesson demonstrates it', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '005'));
     Set<HelpMechanic> currentTopics() =>
@@ -762,6 +796,7 @@ void main() {
       s.helpTraceTab,
       s.helpRectanglesTitle,
       s.elementWater,
+      s.elementSlide,
       s.elementBlank,
       s.helpTwoTitle,
       s.helpThreeTitle,
@@ -777,7 +812,6 @@ void main() {
       s.elementSulfur,
       s.elementSpark,
       s.elementStone,
-      s.elementSlide,
       s.elementStamped,
       s.elementTransmute,
       s.archiveMercury,

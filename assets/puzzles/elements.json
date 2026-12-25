@@ -11,6 +11,16 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "31": {
+      "004": {"board": ["CSSOSW", "OWWCSW", "..SOCO", "WWOSSW", "COOSSO", "OSSOWW"], "suggestions": []},
+      "007": {"board": ["_WCSOW_", "W.OSWOW", "CWOOSWS", "WOCCO.C", ".SCO_WC", ".OCWWSW"], "moves": 33},
+      "014": {"board": ["WaSC.C", "SaCOCa", "SC_OWa", "SCWCC.", "WSW_WW"], "moves": 29},
+      "019": {"board": ["S_C_OW_", "SCaSSaS", "WaSSCCa", "CaaOWOa", "SSOSSWC", "CCOC.Sa", "WCOOCCW"], "goals": {"a": 11, "3": 4}},
+      "029": {"board": ["COSWC.", "WW_WOW", "CaaOOS", "OSWuuS", "OCaa_S", "CuuSWS", ".OCSOO"]},
+      "036": {"suggestions": ["B3 C3 C4"]},
+      "163": {"board": ["OppWCpCO", "OW_CSCWu", ".WWaWCCO", "WOCCWCO.", "OOSCaCOW", "uS_OS_uO"]},
+      "173": {"board": ["..pppWSC", "Sr_SCrWS", "WSOOWrCC", "urtOWWCO", "aSCSturO", "SuCOC_C.", "aa_WSW.."]}
+    },
     "27": {
       "004": {"goals": {"W": 32}},
       "006": {"goals": {"W": 35}},
@@ -695,9 +705,9 @@
       "textKey": "quayCord",
       "board": [
         "CSSOSW",
-        "OWWCSW",
-        "..SOCO",
-        "WWOSSW",
+        "OWOCSW",
+        ".>SSCW",
+        "WWWSSW",
         "COOSSO",
         "OSSOWW"
       ],
@@ -706,6 +716,7 @@
         "S": 20
       },
       "seed": 41448,
+      "suggestions": ["C3 D3"],
       "maxRank": 0,
       "saltEvery": 0,
       "foolArrival": 0,
@@ -783,7 +794,7 @@
       "textKey": "quayAtDusk",
       "board": [
         "_WCSOW_",
-        "W.OSWOW",
+        "W>OSWOW",
         "CWOOSWS",
         "WOCCO.C",
         ".SCO_WC",
@@ -802,7 +813,7 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 33,
+      "moves": 35,
       "difficulty": "normal",
       "openingValues": {
         "E3": 2
@@ -1002,7 +1013,7 @@
         "WaSC.C",
         "SaCOCa",
         "SC_OWa",
-        "SCWCC.",
+        "SCWCC<",
         "WSW_WW"
       ],
       "goals": {
@@ -1015,7 +1026,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 29,
+      "moves": 24,
       "difficulty": "normal",
       "openingValues": {
         "E3": 3
@@ -1169,11 +1180,11 @@
         "WaSSCCa",
         "CaaOWOa",
         "SSOSSWC",
-        "CCOC.Sa",
+        "CCOC>Sa",
         "WCOOCCW"
       ],
       "goals": {
-        "a": 11,
+        "a": 9,
         "3": 4
       },
       "seed": 142359,
@@ -1517,7 +1528,7 @@
         "OSWuuS",
         "OCaa_S",
         "CuuSWS",
-        ".OCSOO"
+        ">OCSOO"
       ],
       "openingValues": {
         "B4": 2
@@ -1794,7 +1805,6 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "suggestions": ["B3 C3 C4"],
       "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true
@@ -6666,7 +6676,7 @@
         "OppWCpCO",
         "OW_CSCWu",
         ".WWaWCCO",
-        "WOCCWCO.",
+        "WOCCWCO<",
         "OOSCaCOW",
         "uS_OS_uO"
       ],
@@ -7046,7 +7056,7 @@
         "WSOOWrCC",
         "urtOWWCO",
         "aSCSturO",
-        "SuCOC_C.",
+        "SuCOC_C<",
         "aa_WSW.."
       ],
       "openingValues": {

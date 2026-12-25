@@ -258,6 +258,23 @@ The [wall tests](../../test/element_wall_test.dart) check the cracks, intact stu
 
 Before the mixed fire revision, the opening Four on 031 left C3 with two studs. More frequent Salt refills kept that lesson within its tutorial band. At 040 the wall at C5 started with one stud and F4 had two. The Salt goals on 049, 050 and 063 were four, seven and four. The other adjustments changed move limits, including one more move for 038 after 383 of 512 simulated players cleared at 32 moves. The [campaign audit](../../test/element_play_calibration_test.dart) recorded 404 clears at 33 moves. All 160 levels met their bands. English engraved touch replays at 390 × 844 in the Flutter widget harness reached the result and returned to the path on all 24 checked deals.
 
+### Slide practice
+
+The [Fool](00-the-fool.md) introduces a diagonal fall that completes a rectangle. The [Magician](01-the-magician.md) combines it with Sulfur and opposing slopes. The [Chariot](07-the-chariot.md) keeps the slides outside the Lead columns. Each new slope replaces a square hatch. Existing deals keep their original lanes, goals and move limits until retry.
+
+| Level | Feeder → landing | Balance change | Simulated wins out of 512 |
+|---|---|---|---:|
+| 004 | B2 → C3 | Set up a Wands rectangle with two Swords | 512 |
+| 007 | B1 → C2 | 33 → 35 moves | 510 |
+| 014 | F3 → E4 | 29 → 24 moves | 428 |
+| 019 | E5 → F6 | 11 → 9 Salt | 390 |
+| 029 | A6 → B7 | Same goals and limit | 393 |
+| 036 | A2 → B3, G2 → F3 | Retired the opening hint | 399 |
+| 163 | H3 → G4 | Same goals and limit | See chapter |
+| 173 | H5 → G6 | Same goals and limit | See chapter |
+
+The [touch harness](../../test/element_touch_replay.dart) replayed these eight deals individually at 393 × 852 logical pixels with Android styling, English and engraved cards. Each run opened the Path preview, played the three-star route by touch and returned to the Path. Chapter-wide checks for straight strokes and shape cascades were omitted from the individual runs. No physical device was used. The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative at every free decision and two scoring strokes that work in either order on each board.
+
 ### Triangular hatches after 055
 
 These boards reuse existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 is exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
