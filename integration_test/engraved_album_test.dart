@@ -49,4 +49,42 @@ void main() {
       expect(picture.image, isNotNull);
     }
   });
+
+  testWidgets('saved Magician fragments appear on her engraving', (
+    tester,
+  ) async {
+    final catalog = PuzzleCatalog.parse(
+      await rootBundle.loadString(PuzzleCatalog.assetPath),
+    );
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        initialLanguage: 'en',
+        catalog: catalog,
+        artwork: await Artwork.load(),
+        unlockedPuzzle: '040',
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Play'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('view-fool-journey')));
+    await tester.pumpAndSettle();
+    expect(find.text('7 of 10 fragments'), findsOneWidget);
+    expect(
+      tester.widget<DisplayCardArt>(find.byType(DisplayCardArt)).card,
+      DisplayCard.magician,
+    );
+    final image = find.descendant(
+      of: find.byType(CardArtwork),
+      matching: find.byType(RawImage),
+    );
+    for (
+      var i = 0;
+      i < 100 && tester.widget<RawImage>(image).image == null;
+      i++
+    ) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+    expect(tester.widget<RawImage>(image).image, isNotNull);
+  });
 }

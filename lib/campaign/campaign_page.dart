@@ -158,8 +158,7 @@ class _CampaignPageState extends State<CampaignPage> {
           !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
         await showFoolJourney(
           context,
-          widget.artwork,
-          _earnedFragments(),
+          _earnedFragments(FragmentSeries.fool),
           foolAcquired: true,
           acquiring: true,
         );
@@ -233,9 +232,8 @@ class _CampaignPageState extends State<CampaignPage> {
 
   Iterable<PuzzleDefinition> get _completed => widget.progress.value.completed;
 
-  Set<FoolFragment> _earnedFragments() => {
-    for (final puzzle in _completed) ?FoolFragment.byPhase[puzzle.id],
-  };
+  Set<FoolFragment> _earnedFragments(FragmentSeries series) =>
+      series.earned(_completed.map((puzzle) => int.parse(puzzle.id)));
 
   bool get _ownsFool => _completed.any((p) => p.awardsFool);
   bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
@@ -249,8 +247,7 @@ class _CampaignPageState extends State<CampaignPage> {
   void _showJourney(BuildContext context) {
     showFoolJourney(
       context,
-      widget.artwork,
-      _earnedFragments(),
+      _earnedFragments(FragmentSeries.fool),
       hasMagician: _ownsMagician,
       hasPopess: _ownsPopess,
       hasEmpress: _ownsEmpress,
@@ -287,8 +284,13 @@ class _CampaignPageState extends State<CampaignPage> {
       child: TextButton(
         key: const Key('view-fool-journey'),
         style: TextButton.styleFrom(padding: EdgeInsets.zero),
-        onPressed: () =>
-            preview ? showArcanaPuzzle(context, card) : _showJourney(context),
+        onPressed: () => preview
+            ? showArcanaPuzzle(
+                context,
+                card,
+                _earnedFragments(FragmentSeries.byCard[card]!),
+              )
+            : _showJourney(context),
         child: SizedBox.expand(child: title),
       ),
     );
@@ -409,12 +411,14 @@ class _CampaignPageState extends State<CampaignPage> {
   }
 
   Widget? _fragmentReward(String id) {
-    if (id.compareTo(FoolFragment.values.last.phase) > 0) return null;
-    final earned = _earnedFragments();
+    final level = int.tryParse(id);
+    final series = FragmentSeries.byLevel[level];
+    if (series == null) return null;
+    final earned = _earnedFragments(series);
     if (earned.length == FoolFragment.values.length) return null;
-    final fragment = FoolFragment.byPhase[id];
+    final fragment = FragmentSeries.pieces[level];
     if (fragment != null) earned.add(fragment);
-    return FragmentReward(widget.artwork, fragment, earned);
+    return FragmentReward(series.card, fragment, earned);
   }
 
   MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {

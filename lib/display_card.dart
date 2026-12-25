@@ -1,13 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'artwork.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'tarot_card_face.dart';
 
 enum CardEdition {
   engraved;
-
-  Art get journeyArt => Art.engravedFoolCard;
 
   String get _illustrations => 'assets/decks/engraved/illustrations';
 

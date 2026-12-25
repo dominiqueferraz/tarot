@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../artwork.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../fool/fool_fragments.dart';
@@ -19,7 +18,11 @@ double _journeyWidth(BuildContext context) {
   return ((height - 182) * TarotCardFace.aspectRatio + 46).clamp(218.0, 276.0);
 }
 
-Future<void> showArcanaPuzzle(BuildContext context, DisplayCard card) {
+Future<void> showArcanaPuzzle(
+  BuildContext context,
+  DisplayCard card,
+  Set<FoolFragment> earned,
+) {
   final title = card.localizedTitle(context)!;
   return showDeckDialog<void>(
     context: context,
@@ -34,15 +37,8 @@ Future<void> showArcanaPuzzle(BuildContext context, DisplayCard card) {
         mainAxisSize: MainAxisSize.min,
         spacing: 14,
         children: [
-          TarotCardFace(
-            numeral: DeckTradition.of(context).numeral(card),
-            title: title,
-            illustration: CustomPaint(
-              foregroundPainter: const _EmptyPuzzlePainter(),
-              child: DisplayCardArt(card: card),
-            ),
-          ),
-          _fragmentCount(context, 0),
+          _JourneyCard(card: card, earned: earned),
+          _fragmentCount(context, earned.length),
         ],
       ),
     ),
@@ -69,30 +65,8 @@ void _drawSocket(Canvas canvas, Path path) {
   );
 }
 
-class _EmptyPuzzlePainter extends CustomPainter {
-  const _EmptyPuzzlePainter();
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(
-      size.width / foolJourneyArea.width,
-      size.height / foolJourneyArea.height,
-    );
-    canvas.translate(-foolJourneyArea.left, -foolJourneyArea.top);
-    for (final fragment in FoolFragment.values) {
-      _drawSocket(canvas, fragment.path);
-    }
-    canvas.restore();
-  }
-
-  @override
-  bool shouldRepaint(_EmptyPuzzlePainter oldDelegate) => false;
-}
-
 Future<void> showFoolJourney(
   BuildContext context,
-  Artwork artwork,
   Set<FoolFragment> earned, {
   bool foolAcquired = false,
   bool acquiring = false,
@@ -106,7 +80,6 @@ Future<void> showFoolJourney(
 }) {
   final strings = AppLocalizations.of(context)!;
   final reducedMotion = MediaQuery.disableAnimationsOf(context);
-  final journeyArt = CardEditionScope.of(context).journeyArt;
   final introduction = acquiring && foolAcquired;
   return showDeckDialog<void>(
     barrierDismissible: !introduction,
@@ -148,6 +121,7 @@ Future<void> showFoolJourney(
                         : Duration.zero,
                     child: const DisplayCardArt(card: DisplayCard.fool),
                     builder: (context, progress, face) {
+                      if (progress == 1) return face!;
                       final assembly = (progress / .68).clamp(0.0, 1.0);
                       final reveal = Curves.easeInOut.transform(
                         ((progress - .78) / .22).clamp(0.0, 1.0),
@@ -155,20 +129,11 @@ Future<void> showFoolJourney(
                       return Stack(
                         fit: StackFit.expand,
                         children: [
-                          FittedBox(
-                            fit: BoxFit.cover,
-                            child: SizedBox.fromSize(
-                              size: foolJourneyArea.size,
-                              child: CustomPaint(
-                                key: const Key('fool-card-fragment-slots'),
-                                painter: _FoolJourneyPainter(
-                                  artwork,
-                                  earned,
-                                  assembly,
-                                  journeyArt,
-                                ),
-                              ),
-                            ),
+                          _PuzzleArt(
+                            key: const Key('fool-card-fragment-slots'),
+                            card: DisplayCard.fool,
+                            earned: earned,
+                            progress: assembly,
                           ),
                           Opacity(opacity: reveal, child: face),
                         ],
@@ -186,7 +151,7 @@ Future<void> showFoolJourney(
           ] else ...[
             _JourneyCard(
               key: const Key('fool-fragment-target'),
-              artwork: artwork,
+              card: DisplayCard.fool,
               earned: earned,
             ),
             _fragmentCount(context, earned.length),
@@ -301,9 +266,9 @@ Future<void> showMagicianAward(BuildContext context) {
 }
 
 class FragmentReward extends StatelessWidget {
-  const FragmentReward(this.artwork, this.fragment, this.earned, {super.key});
+  const FragmentReward(this.card, this.fragment, this.earned, {super.key});
 
-  final Artwork artwork;
+  final DisplayCard card;
   final FoolFragment? fragment;
   final Set<FoolFragment> earned;
 
@@ -319,7 +284,7 @@ class FragmentReward extends StatelessWidget {
           SizedBox(
             width: 80,
             child: _JourneyCard(
-              artwork: artwork,
+              card: card,
               earned: earned,
               highlight: fragment,
               animate: fragment != null,
@@ -341,14 +306,14 @@ class FragmentReward extends StatelessWidget {
 
 class _JourneyCard extends StatelessWidget {
   const _JourneyCard({
-    required this.artwork,
+    required this.card,
     required this.earned,
     this.highlight,
     this.animate = true,
     super.key,
   });
 
-  final Artwork artwork;
+  final DisplayCard card;
   final Set<FoolFragment> earned;
   final FoolFragment? highlight;
   final bool animate;
@@ -356,10 +321,9 @@ class _JourneyCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final reduced = MediaQuery.disableAnimationsOf(context);
-    final source = CardEditionScope.of(context).journeyArt;
     return TarotCardFace(
-      numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
-      title: AppLocalizations.of(context)!.foolChapter,
+      numeral: DeckTradition.of(context).numeral(card),
+      title: card.localizedTitle(context),
       illustration: TweenAnimationBuilder<double>(
         tween: Tween(begin: 0, end: 1),
         duration: !animate || reduced || earned.isEmpty
@@ -368,83 +332,124 @@ class _JourneyCard extends StatelessWidget {
                 context,
                 const Duration(milliseconds: 1050),
               ),
-        builder: (context, progress, child) => FittedBox(
-          fit: BoxFit.cover,
-          child: SizedBox.fromSize(
-            size: foolJourneyArea.size,
-            child: CustomPaint(
-              painter: _FoolJourneyPainter(
-                artwork,
-                earned,
-                progress,
-                source,
-                highlight: highlight,
-              ),
-            ),
-          ),
+        builder: (context, progress, child) => _PuzzleArt(
+          card: card,
+          earned: earned,
+          progress: progress,
+          highlight: highlight,
         ),
       ),
     );
   }
 }
 
-class _FoolJourneyPainter extends CustomPainter {
-  const _FoolJourneyPainter(
-    this.artwork,
-    this.earned,
-    this.progress,
-    this.source, {
+class _PuzzleArt extends StatelessWidget {
+  const _PuzzleArt({
+    required this.card,
+    required this.earned,
+    required this.progress,
     this.highlight,
+    super.key,
   });
 
-  final FoolFragment? highlight;
-
-  final Artwork artwork;
+  final DisplayCard card;
   final Set<FoolFragment> earned;
   final double progress;
-  final Art source;
+  final FoolFragment? highlight;
+
+  @override
+  Widget build(BuildContext context) {
+    final art = DisplayCardArt(card: card);
+    final missing = <FoolFragment>{};
+    final moving = <Widget>[];
+    for (final fragment in FoolFragment.values) {
+      if (!earned.contains(fragment)) {
+        missing.add(fragment);
+        continue;
+      }
+      if (highlight != null && fragment != highlight) continue;
+      final arrival = ((progress - fragment.index * .045) / .54).clamp(
+        0.0,
+        1.0,
+      );
+      if (arrival == 1) continue;
+      missing.add(fragment);
+      final distance = 1 - Curves.easeOutCubic.transform(arrival);
+      final side =
+          fragment.path.getBounds().center.dx < foolJourneyArea.center.dx
+          ? 1
+          : -1;
+      moving.add(
+        FractionalTranslation(
+          translation: Offset(
+            side * 35 * distance / foolJourneyArea.width,
+            -22 * distance / foolJourneyArea.height,
+          ),
+          child: ClipPath(clipper: _PieceClipper(fragment), child: art),
+        ),
+      );
+    }
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        CustomPaint(
+          foregroundPainter: _Sockets(
+            missing,
+            missing.contains(highlight) ? null : highlight,
+          ),
+          child: art,
+        ),
+        ...moving,
+      ],
+    );
+  }
+}
+
+class _PieceClipper extends CustomClipper<Path> {
+  const _PieceClipper(this.fragment);
+  final FoolFragment fragment;
+
+  @override
+  Path getClip(Size size) => fragment.path.transform(
+    (Matrix4.identity()
+          ..scaleByDouble(
+            size.width / foolJourneyArea.width,
+            size.height / foolJourneyArea.height,
+            1,
+            1,
+          )
+          ..translateByDouble(
+            -foolJourneyArea.left,
+            -foolJourneyArea.top,
+            0,
+            1,
+          ))
+        .storage,
+  );
+
+  @override
+  bool shouldReclip(_PieceClipper oldClipper) =>
+      fragment != oldClipper.fragment;
+}
+
+class _Sockets extends CustomPainter {
+  const _Sockets(this.missing, this.highlight);
+  final Set<FoolFragment> missing;
+  final FoolFragment? highlight;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
-    canvas.scale(size.width / foolJourneyArea.width);
+    canvas.scale(
+      size.width / foolJourneyArea.width,
+      size.height / foolJourneyArea.height,
+    );
     canvas.translate(-foolJourneyArea.left, -foolJourneyArea.top);
     canvas.clipRect(foolJourneyArea);
-    paintFoolJourney(canvas, artwork, source);
-
-    Path? highlighted;
-    final moving = <(Path, Offset)>[];
-    for (final fragment in FoolFragment.values) {
-      final owned = earned.contains(fragment);
-      if (owned && highlight != null && fragment != highlight) continue;
-      final delay = fragment.index * .045;
-      final arrival = ((progress - delay) / .54).clamp(0.0, 1.0);
-      final path = fragment.path;
-      if (owned && arrival == 1) {
-        if (fragment == highlight) highlighted = path;
-        continue;
-      }
-      _drawSocket(canvas, path);
-      if (owned) {
-        final distance = 1 - Curves.easeOutCubic.transform(arrival);
-        final side = path.getBounds().center.dx < foolJourneyArea.center.dx
-            ? 1
-            : -1;
-        moving.add((path, Offset(side * 35 * distance, -22 * distance)));
-      }
+    for (final fragment in missing) {
+      _drawSocket(canvas, fragment.path);
     }
-
-    for (final (path, offset) in moving) {
-      canvas.save();
-      canvas.translate(offset.dx, offset.dy);
-      canvas.drawPath(
-        path.shift(const Offset(2, 3)),
-        Paint()..color = mutedInk,
-      );
-      paintFoolFragment(canvas, artwork, path, source: source);
-      canvas.restore();
-    }
-    if (highlighted case final path?) {
+    if (highlight?.path case final path?) {
       canvas.drawPath(
         path,
         Paint()
@@ -464,10 +469,6 @@ class _FoolJourneyPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_FoolJourneyPainter oldDelegate) =>
-      oldDelegate.artwork != artwork ||
-      oldDelegate.highlight != highlight ||
-      oldDelegate.earned != earned ||
-      oldDelegate.progress != progress ||
-      oldDelegate.source != source;
+  bool shouldRepaint(_Sockets oldDelegate) =>
+      oldDelegate.highlight != highlight || oldDelegate.missing != missing;
 }

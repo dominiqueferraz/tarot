@@ -22,6 +22,7 @@ import 'package:material_ui/material_ui.dart'
         SwitchListTile,
         TabBarView;
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/fool_journey.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
@@ -218,19 +219,158 @@ void main() {
     catalog = PuzzleCatalog.parse(catalogSource);
   });
 
-  test('Fool fragments skip levels and finish just before the shuffle', () {
-    final reveal = catalog.puzzles.indexWhere((puzzle) => puzzle.awardsFool);
-    final levels = [
-      for (final (index, puzzle) in catalog.puzzles.indexed)
-        if (FoolFragment.byPhase.containsKey(puzzle.id)) index,
-    ];
-    expect(levels, hasLength(10));
-    expect(levels.first, 0);
-    expect(levels.last, reveal - 1);
-    for (var i = 1; i < levels.length; i++) {
-      expect(levels[i] - levels[i - 1], inInclusiveRange(2, 3));
+  test('each chapter awards ten pieces ending just before its power', () {
+    final awards = catalog.puzzles.where(
+      (p) =>
+          p.awardsFool ||
+          p.awardsMagician ||
+          p.awardsPopess ||
+          p.awardsEmpress ||
+          p.awardsEmperor ||
+          p.awardsPope ||
+          p.awardsLovers ||
+          p.awardsChariot,
+    );
+    expect(
+      awards.map((p) => int.parse(p.id)),
+      FragmentSeries.values.map((s) => s.reveal),
+    );
+    for (final series in FragmentSeries.values) {
+      final chapter = catalog.puzzles[series.reveal - 1].chapterArcana;
+      expect(
+        catalog.puzzles.indexWhere((p) => p.chapterArcana == chapter) + 1,
+        series.first,
+      );
+      final levels = FoolFragment.values.map(series.levelFor).toList();
+      expect(levels.first, series.first);
+      expect(levels.last, series.reveal - 1);
+      expect(series.earned(levels), unorderedEquals(FoolFragment.values));
+      expect(series.earned([levels.first, levels.first, series.reveal]), {
+        FoolFragment.values.first,
+      });
+      expect(FragmentSeries.byLevel[series.reveal], isNull);
+    }
+    expect(FoolFragment.values.map(FragmentSeries.fool.levelFor), [
+      1,
+      3,
+      5,
+      7,
+      9,
+      12,
+      14,
+      16,
+      18,
+      20,
+    ]);
+  });
+
+  testWidgets(
+    'win rewards start on every chapter opener and show progress between pieces',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+      for (final series in FragmentSeries.values) {
+        for (final level in [
+          series.first,
+          if (series.levelFor(FoolFragment.values[1]) > series.first + 1)
+            series.first + 1,
+        ]) {
+          final id = level.toString().padLeft(3, '0');
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              key: ValueKey(id),
+              catalog: catalog,
+              artwork: artwork,
+              initialLanguage: 'en',
+              unlockedPuzzle: id,
+            ),
+          );
+          await openPhase(tester, id);
+          final reward =
+              tester
+                      .widget<ElementPage>(find.byType(ElementPage))
+                      .fragmentReward
+                  as FragmentReward;
+          expect(reward.card, series.card);
+          expect(reward.earned, {FoolFragment.values.first});
+          expect(
+            reward.fragment,
+            level == series.first ? FoolFragment.values.first : null,
+          );
+        }
+      }
+    },
+  );
+
+  testWidgets('the Magician opener shows a piece only on its first clear', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 800);
+    addTearDown(tester.view.reset);
+    for (final checkpoint in ['025', '026']) {
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(checkpoint),
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: checkpoint,
+        ),
+      );
+      await openPhase(tester, '025');
+      for (final trace in elementReplays['025']!['clear']!.split(';')) {
+        await dragStroke(tester, trace, size: catalog.puzzles[24].size);
+      }
+      expect(find.text(english.returnToPath), findsOneWidget);
+      final reward = find.byKey(const Key('fragment-reward-box'));
+      if (checkpoint == '025') {
+        expect(find.text(english.journeyFragmentFound), findsOneWidget);
+        final picture = find.descendant(
+          of: reward,
+          matching: find.byType(DisplayCardArt),
+        );
+        expect(
+          tester.widget<DisplayCardArt>(picture).card,
+          DisplayCard.magician,
+        );
+      } else {
+        expect(reward, findsNothing);
+      }
     }
   });
+
+  for (final series in FragmentSeries.values.skip(1)) {
+    testWidgets(
+      'saved clears reveal the right pieces for ${series.card.name}',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            unlockedPuzzle: series
+                .levelFor(FoolFragment.values[6])
+                .toString()
+                .padLeft(3, '0'),
+          ),
+        );
+        await tester.tap(find.text(english.play));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('view-fool-journey')));
+        await tester.pumpAndSettle();
+        expect(find.text(english.foolFragments(6, 10)), findsOneWidget);
+        expect(
+          tester.widget<DisplayCardArt>(find.byType(DisplayCardArt)).card,
+          series.card,
+        );
+      },
+    );
+  }
 
   test(
     'bundles the chapter characters and an individual painting for every level',
@@ -332,7 +472,6 @@ void main() {
       unorderedEquals([file, ...artwork]),
     );
     expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
-    expect(artwork.first, edition.journeyArt.path);
     for (final path in artwork) {
       final buffer = await rootBundle.loadBuffer(path);
       addTearDown(buffer.dispose);
