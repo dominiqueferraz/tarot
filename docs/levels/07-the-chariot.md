@@ -35,25 +35,25 @@ The [saved strokes](../../test/chariot_replays.dart) include a clear, a differen
 
 | Level | Turn and interchangeable strokes | Losing opening | Recovery opening | Trump used / saved in moves | Shortest clear | Wins |
 |---|---|---|---|---|---|---|
-| 161 | 2 · F4 F5 or G4 | A3 A4 → D4 D3 | C6 → B4 E4 E6 B6 B4 | — | 5 | 256 + 256 (100.00%) |
-| 162 | 1 · B4 or G6 | G2 F2 E2 E1 D1 → D1 E1 | G2 F2 E2 E1 D1 → B4 | — | 7 | 214 + 201 (81.05%) |
-| 163 | 2 · F4 F3 or B4 | F3 G3 → G5 G4 | C5 → C5 | — | 8 | 209 + 190 (77.93%) |
-| 164 | 1 · B4 or E3 | G4 F4 → H2 G2 | F4 F3 → B4 | — | 7 | 217 + 204 (82.23%) |
-| 165 | 1 · G4 or C5 | H5 H4 → E4 E3 | E5 E4 → C5 | — | 6 | 196 + 206 (78.52%) |
-| 166 | 1 · C6 G6 G7 C7 C6 or H4 H5 | G3 G4 → D5 D6 | G7 G6 → A4 A5 | — | 8 | 218 + 208 (83.20%) |
-| 167 | 3 · A2 B2 or F4 | E4 E3 → E5 E4 | E4 E3 → C6 | — | 9 | 209 + 200 (79.88%) |
-| 168 | 1 · A4 E4 E5 A5 A4 or B3 B2 | F2 F1 → A4 E4 E5 A5 A4 | F2 F1 → A4 E4 E5 A5 A4 | — | 9 | 196 + 200 (77.34%) |
-| 169 | 1 · B3 or F6 | D1 C1 → G2 G3 | G2 G3 → B3 | — | 9 | 213 + 219 (84.38%) |
-| 170 | 1 · D5 or G3 | C4 → C6 | A6 B6 → B4 | 8 / 8 | 7 | 141 + 135 (53.91%) |
-| 171 | 1 · B5 or F5 | D4 → B6 | D2 D3 → G1 G2 | 9 / 11 | 9 | 204 + 222 (83.20%) |
-| 172 | 1 · B4 B5 or E4 E5 | D5 → E5 | G2 F2 E2 → B2 | 10 / 15 | 7 | 213 + 214 (83.40%) |
-| 173 | 1 · A7 B7 B6 or G5 F5 | C5 C6 C7 → B6 B7 A7 | D4 D3 C3 C2 → D5 | — | 11 | 202 + 202 (78.91%) |
-| 174 | 1 · F5 or B6 | E6 H6 H7 E7 E6 → H2 G2 F2 E2 | H2 H1 → E6 H6 H7 E7 E6 | — | 9 | 202 + 208 (80.08%) |
-| 175 | 2 · G6 or A2 B2 | B1 F1 F2 B2 B1 → F1 | F1 F2 → E5 | 8 / 12 | 8 | 129 + 121 (48.83%) |
-| 176 | 2 · F2 G2 or E1 | A3 E6 → F7 | G5 G6 G7 → E5 | 9 / 6 | 6 | 216 + 210 (83.20%) |
-| 177 | 1 · D4 or B6 B7 A7 | E5 E4 → E2 E1 | B4 B3 → D4 | 7 / 6 | 5 | 206 + 205 (80.27%) |
-| 178 | 1 · D3 or B6 | B4 A4 A3 → F5 | B4 A4 A3 → D3 | 11 / 9 | 8 | 216 + 218 (84.77%) |
-| 179 | 3 · C7 or E5 H5 H7 E7 E5 | G6 → F5 F4 F3 | E7 E6 → G5 | 5 / 12 | 5 | 209 + 208 (81.45%) |
-| 180 | 1 · D4 or B4 | C5 → F7 E7 | D7 E7 E6 → D5 | 11 / 17 | 8 | 212 + 214 (83.20%) |
+| 161 | 2 · F4 F5 or G4 | A3 A4 → D4 D3 | E2 H2 H4 E4 E2 → F4 F5 F6 | — | 5 | 256 + 256 (100.00%) |
+| 162 | 1 · B4 or G6 | G2 F2 E2 E1 D1 → D1 E1 | G2 F2 E2 E1 D1 → B4 | — | 7 | 215 + 202 (81.45%) |
+| 163 | 2 · F4 F3 or B4 | F3 G3 → G5 G4 | C5 → C5 | — | 10 | 217 + 204 (82.23%) |
+| 164 | 1 · B4 or E3 | G4 F4 → H2 G2 | F4 F3 → B4 | — | 8 | 211 + 208 (81.84%) |
+| 165 | 1 · G4 or C5 | H5 H4 → E4 E3 | E5 E4 → C5 | — | 6 | 195 + 199 (76.95%) |
+| 166 | 1 · C6 G6 G7 C7 C6 or H4 H5 | G3 G4 → D5 D6 | G7 G6 → A4 A5 | — | 8 | 204 + 202 (79.30%) |
+| 167 | 3 · A2 B2 or F4 | E4 E3 → E5 E4 | C6 → C6 | — | 9 | 216 + 214 (83.98%) |
+| 168 | 1 · A4 E4 E5 A5 A4 or B3 B2 | F2 F1 → A4 E4 E5 A5 A4 | F2 F1 → A4 E4 E5 A5 A4 | — | 9 | 205 + 202 (79.49%) |
+| 169 | 1 · B3 or F6 | D1 C1 → G2 G3 | G2 G3 → B3 | — | 9 | 212 + 210 (82.42%) |
+| 170 | 1 · D5 or G3 | C4 → C6 | A6 B6 → B4 | 8 / 8 | 7 | 136 + 129 (51.76%) |
+| 171 | 1 · B5 or F5 | D4 → B6 | D2 D3 → G1 G2 | 8 / 11 | 8 | 202 + 200 (78.52%) |
+| 172 | 1 · B4 B5 or E4 E5 | D5 → E5 | G2 F2 E2 → B2 | 16 / 25 | 8 | 215 + 211 (83.20%) |
+| 173 | 1 · A7 B7 B6 or G5 F5 | C5 C6 C7 → B6 B7 A7 | A7 B7 → A5 B5 | — | 13 | 208 + 192 (78.13%) |
+| 174 | 1 · F5 or B6 | E6 H6 H7 E7 E6 → H2 G2 F2 E2 | H2 H1 → E6 H6 H7 E7 E6 | — | 9 | 197 + 221 (81.64%) |
+| 175 | 2 · A2 B2 or G6 | B1 F1 F2 B2 B1 → F1 | F1 F2 → E5 | 8 / 12 | 8 | 133 + 120 (49.41%) |
+| 176 | 2 · F2 G2 or E1 | A3 E6 → F7 | G5 G6 G7 → E5 | 9 / 6 | 6 | 200 + 210 (80.08%) |
+| 177 | 1 · D4 or B6 B7 A7 | E5 E4 → E2 E1 | G5 → G6 | 7 / 6 | 5 | 200 + 199 (77.93%) |
+| 178 | 1 · D3 or B6 | B4 A4 A3 → F5 | B4 A4 A3 → D3 | 11 / 9 | 8 | 221 + 214 (84.96%) |
+| 179 | 3 · C7 or E5 H5 H7 E7 E5 | G6 → F5 F4 F3 | E7 E6 → G5 | 5 / 12 | 5 | 207 + 208 (81.05%) |
+| 180 | 1 · D4 or B4 | C5 → F7 E7 | D4 → G6 | 11 / 17 | 8 | 211 + 210 (82.23%) |
 
 The [touch replay](../../integration_test/chariot_campaign_test.dart) cleared 161–180 on the iPad simulator and the Android emulator. Android used reduced motion after the live frame check missed a cascade and a slower run timed out. The [widget replay](../../test/element_board_ui_test.dart) checked the animation frames separately at 393 × 852 logical pixels.

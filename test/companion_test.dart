@@ -168,7 +168,7 @@ void main() {
     String? save;
     final puzzle = catalog.puzzles[141];
     final active = ActiveDeal(puzzle, (s) async => save = s);
-    final steps = companionReplays['142']!.first.split(';').take(7);
+    final steps = companionReplays['142']!.first.split(';').take(6);
     for (final step in steps) {
       final cells = path(active.elements, step);
       expect(active.elements.play(cells), isTrue);

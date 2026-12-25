@@ -19,11 +19,65 @@ typedef _OrderSwap = ({
   List<List<int>> reverse,
 });
 
+final _refillOrders = {
+  '011': 'C1 C2;A2 B2;B3 B4;A3;F4 G4;F3;E2 H2 H5 E5 E2;F6 F5 E5;F3 E3;F1 F2;E5;E2 E1 D1;A6 A5;F3 F2 E2;H1 G1 F1;A2 C2 C3 A3 A2',
+  '021': elementReplays['021']!['saveSecondFool']!,
+  '024': elementReplays['024']!['alternate']!,
+  '025': 'A2 B2;C4 D4;C2 D2;A5 B5;C2 B2;C2 D3 C4 B3 C2;B3 B4 B5;E2 E1 F1;E4 E3 E2;F1 E1 E2;E2',
+  '031': 'E3;D5;E1 E2 E3 F3 F4;F4;B2 C2 D2;G3;A4 E4 E5 A5 A4;A3;F2 G2;D1 F1 F6 D6 D1;D4',
+  '037': 'D4 E5 D6 C5 D4;B4 C4 C3 D3 D4;D4;D1 D2 C2 B2 B1;E6 E7 D7 C7 C6;D6 D5;B2;D2 C2;C7;C4 E4 E6 C6 C4;B4 C4 C5 C6 B6;B1 B2 C2 C3 B3;D2 C2 C1 B1 B2;B2;A6 A5;A5 D5 D6 A6 A5;B1 C2 B3 A2 B1;B2 B1;C6;B2;A4 D4 D5 A5 A4;C3 D4 C5 B4 C3',
+  '044': elementReplays['044']!['goalOrder']!,
+  '045': 'B3 B4 C4;A7 A6 A5 A4 B4;B4;A5 A4 B4 B3 A3;A5;D1 D2 C2 B2 B1;B2;A4 B4 B3;C2 C1;E4;E1 F1;D2;G1 F1 E1 D1 C1;D1 C1;C2;D3;D3;E2 G2 G3 E3 E2;D3 D4 C4 C5 B5 A5 A6;F6',
+  '048': 'B5 B6 C6 D6 D7;E6;C6;F1 F2;B6 C6;B2 A2;D7;C2 B2;B4;B2 C2 C3 D3;D2 G5 D8 A5 D2;F7 G7 H7 H6 G6;C3 G3 G6 C6 C3;F7;E5 F6 E7 D6 E5;D7 D6 D5 E5 F5;D2 G2 G3 D3 D2',
+  '050': 'B6;E6;F2 E2 D2 D1 C1;E1 E2 F2 G2;C2;D3 C3 C2;B7 C7;B8;B2 C2;A2 F2 F3 A3 A2;F7 G7 H7 H8 G8;G8;G2 H2 H6 G6 G2;G6 H6 H7 G7 G6;F1 E1 D1 D2 E2;A2 A3 B3 C3 C4;C4;E2;B5',
+  '055': elementReplays['055']!['reverseGoalOrder']!,
+  '059': 'D3 D2 C2 B2;E2;F1 E1 D1 D2 C2;C2;D6 C6 C5 C4 C3;B2 C2 C3;C6;C5 C4 C3;C3 C2;E5 F6 E7 D6 E5;D4 D3 D2 D1 C1;C1;C1 D1 E1 E2 F2;A5 E5 E6 A6 A5;E2 E3 E4 D4 C4;E2 E1 D1 C1 C2;B1 D1 D2 B2 B1;C6;A4;C2 E2 E4 C4 C2;C3 C2',
+  '062': 'D4;F3 E3 D3 D4 C4 C3;B1 C2 B3 A2 B1;C4;F4;C1 D2 C3 B2 C1;D1 C1 C2 C3 C4 B4;B4;B4 B3 A3;C5;C2',
+  '064': 'A8 B8 C8 D8 D7 E7;E7 E6;E6 E5 F5 F4;D3 C3;A1 B1 C1;F1 H1 H2 F2 F1;A2;A1 B1 C1 C2 C3 C4;C4;H1 G1 F1;F1 F2;D2 D1 C1 B1 B2 C2;D4 C4 B4 B3 B2 B1 A1;G1;B1 C1 C4 B4 B1;D1 D2 D3 D4 E4;F2 F3 F4;E3 F3 G3 G4 G5 F5;E1 H4 E7 B4 E1',
+  '066': elementReplays['066']!['alternate']!,
+  '068': elementReplays['068']!['alternate']!,
+  '073': 'A5 B5 B6 A6 A5;A1 A2;A2;A4 B4;B3 C3;A1 A2 A3 A4 B4;A1 B1;B4;B4 B5 B6;A1 B1 B2;A1 B1;A2 D2 D3 A3 A2;A1 B1',
+  '082': elementReplays['082']!['reverseGoalOrder']!,
+  '084': companionReplays['084']![1],
+  '094': elementReplays['094']!['alternate']!,
+  '097': elementReplays['097']!['reverseGoalOrder']!,
+  '099': 'D2 D1 E1 E2 E3 E4 D4;D4;D5;C2 B2;D1 C1 B1;E1;C4;C5;C5;C2 C1 B1',
+  '100': 'A3 B3 B4;E4;G2;F2 F1 E1;B5;B4 B5;B5 C5;C5 C6 D6;B5 B4 B3;E1 E2 E3 D3;C1 C2 B2 B3 B4;B2 B3 B4;B4 B3;D2 E2 E3;F2;D3 E3 E4;E4 F4 F5 E5 E6 D6;E2 D2 D3 C3 C4;C4;G2 H3 G4 F3 G2;D5;D2 D1 E1 E2 F2;F2;H4 H3 G3 F3 F2;E2 E1 D1 C1 C2;F3',
+  '102': 'D2 D3 E3 E4;D4;E2 E1;E1 E2;B4;B1;C1;C2 D2 D1 C1;C2;A2;E6 D6 D5;D3 E4 D5 C4 D3;B4 C4;B5 C5 C4 C3;C5;F1 E1 D1 C1;B2 C2;C3;D1 D2 C2 C1;B2;B4;B1',
+  '103': 'A1 A2;A2 A3;A3 A4;A4 A5 A6;G4;A1 A2;B3 A3 A4 A5 B5;A2 A1 B1;B5;E2;A1;B2 B3 B4 A4;A1 B1 B2 A2 A1;C2;B4 E4 E5 B5 B4;G2',
+  '104': 'D3;E2 F2 G2 G3;B3;A3 B3 C3;C2 B2 B3;B2 B1;D6;B2 B1;B6;B4 B5;G4;E3 E2 E1 F1;E3 D3 D2 C2;B2;F1;G3 F3;F1;C1 C2 D2 E2;E2',
+  '106': elementReplays['106']!['reverseGoalOrder']!,
+  '107': 'D5 D6 C6 C5;E4;F2 F1;E3;B2;F1;A4 B4 B5 A5 A4;F3;F5 F4 F3 F2 E2 E1 F1;E2;D2;F5;C2 D2 D3 E3 E4 E5 E6',
+  '112': 'A3 A2 B2 C2 C3;C3;C3 C2 B2 A2 A3;E4;C5 D5;F2;F1 F2 E2;E6 F6 F5 F4 F3;F4 F3 F2;D5;B3;D5 C5',
+  '115': elementReplays['115']!['lastMove']!,
+  '116': 'G3 G2 F2 F3 F4;C6 C5 D5 D6;D7 C7;F4;B2;F2 F3;E4 F4 G4 G3 F3;G2 G3 F3 F2;F5;E2 E3 E4 D4 C4;C4;D2 C2 C1 B1 A1;B2;A2;G1 G2 F2 E2 D2;B4;D2',
+  '122': companionReplays['122']![2],
+  '123': elementReplays['123']!['withoutMagician']!,
+  '125': elementReplays['125']!['alternate']!,
+  '126': 'D4;E6;B2 D2 D4 B4 B2;B2 B3;E5;D6 C6 B6 B7 C7;B3;C4;C7;D4 F4 F5 D5 D4;C1 B1;E5 E4 E3 D3 C3;C1 E1 E2 C2 C1',
+  '131': elementReplays['131']!['withRite']!,
+  '134': companionReplays['134']![1],
+  '137': elementReplays['137']!['withRite']!,
+  '139': companionReplays['139']![1],
+  '140': elementReplays['140']!['goalOrder']!,
+  '141': elementReplays['141']!['goalOrder']!,
+  '147': 'A5;F6 F5;D4;E2 E3 D3 D2 D1 C1 C2;F2 F3;C2;F2 E2;B2 B1',
+  '148': companionReplays['148']![2],
+  '155': companionReplays['155']![2],
+  '159': 'G3;D3;F2 E2 E3 D3 D4 D5;C4 C5;D5;E4 D4 D5 D6 D7 C7;D3;E7',
+  '161': elementReplays['161']!['withoutDiamond']!,
+  '171': elementReplays['171']!['used']!,
+  '172': elementReplays['172']!['saved']!,
+  '174': 'A3 B3;F5;B3 B4;B6;B4 C4 C5;H2 H3 H4;H4 H5;H5 G5;G5 F5 E5;G1 H1;A6;B2 B3 C3;C7 D7;D7 C7',
+  '173': 'D4 D3 C3 C2;D5;D5 D4 D3 C3;G4 G5 G6 F6;F5;D2;A2 B2;C6;A5 B5 B7 A7 A5;A5 B5 B7 A7 A5;B6 A6;D7;C7;B3 B2 C2 D2 E2',
+};
+
 class _MoveOrders {
   _MoveOrders(this.puzzle);
   final PuzzleDefinition puzzle;
   late final reference = _parse(
-    chariotMoveOrders[puzzle.id] ??
+    _refillOrders[puzzle.id] ??
+        chariotMoveOrders[puzzle.id] ??
         companionMoveOrders[puzzle.id] ??
         companionReplays[puzzle.id]?.first ??
         elementReplays[puzzle.id]!['clear']!,

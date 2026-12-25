@@ -4,53 +4,53 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 022 and 155 to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
 On the added companion deals with opening trumps, the first two routes take different approaches. The move counts below are observed clears.
 
 | Deal | Opening trump | Used | Saved | Choice |
 |---|---|---:|---:|---|
-| 084 | Popess | 17 | 14 | Sweep the row or follow the lower edge to the nest. |
-| 100 | Empress | 15 | 14 | Grow the middle immediately or move the eaglet first. |
-| 108 | Popess | 18 | 24 | Sweep the row or lead the ram toward the Iron. |
-| 118 | Emperor | 14 | 14 | Fire the numbered cards together or spend them individually. |
-| 128 | Empress | 17 | 16 | Grow cards near the route or rely on the elephant’s landings. |
-| 139 | Pope | 19 | 29 | Trigger an echo or keep the blasts away from the Pope. |
-| 158 | Lovers | 10 | 15 | Swap with the Six at A4 or open with Grow. |
-| 158 | Empress | 15 | 10 | Grow before moving either serpent or open with the Lovers. |
+| 084 | Popess | 21 | 18 | Sweep the row or follow the lower edge to the nest. |
+| 100 | Empress | 17 | 18 | Grow the middle immediately or move the eaglet first. |
+| 108 | Popess | 18 | 22 | Sweep the row or lead the ram toward the Iron. |
+| 118 | Emperor | 16 | 23 | Fire the numbered cards together or spend them individually. |
+| 128 | Empress | 22 | 24 | Grow cards near the route or rely on the elephant’s landings. |
+| 139 | Pope | 22 | 21 | Trigger an echo or keep the blasts away from the Pope. |
+| 158 | Lovers | 10 | 17 | Swap with the Six at A4 or open with Grow. |
+| 158 | Empress | 17 | 10 | Grow before moving either serpent or open with the Lovers. |
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#salt-openings-and-the-municipal-press) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#element-pair-cooldown--001180) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
 | 009 | 255 | 255 | 99.61% |
-| 017 | 117 | 126 | 47.46% |
-| 022 | 209 | 216 | 83.01% |
-| 026 | 199 | 207 | 79.30% |
-| 033 | 202 | 214 | 81.25% |
-| 040 | 207 | 205 | 80.47% |
-| 047 | 203 | 207 | 80.08% |
-| 052 | 211 | 215 | 83.20% |
-| 058 | 213 | 202 | 81.05% |
-| 064 | 203 | 202 | 79.10% |
-| 070 | 209 | 211 | 82.03% |
-| 077 | 208 | 212 | 82.03% |
-| 084 | 211 | 218 | 83.79% |
-| 089 | 205 | 212 | 81.45% |
-| 100 | 214 | 210 | 82.81% |
-| 103 | 196 | 204 | 78.13% |
-| 108 | 208 | 220 | 83.59% |
-| 113 | 211 | 212 | 82.62% |
-| 118 | 199 | 195 | 76.95% |
-| 122 | 212 | 220 | 84.38% |
-| 128 | 204 | 206 | 80.08% |
-| 134 | 207 | 214 | 82.23% |
-| 139 | 203 | 216 | 81.84% |
-| 142 | 192 | 193 | 75.20% |
-| 148 | 205 | 209 | 80.86% |
-| 155 | 205 | 187 | 76.56% |
-| 158 | 207 | 205 | 80.47% |
+| 017 | 149 | 121 | 52.73% |
+| 022 | 202 | 202 | 78.91% |
+| 026 | 194 | 199 | 76.76% |
+| 033 | 206 | 207 | 80.66% |
+| 040 | 198 | 203 | 78.32% |
+| 047 | 198 | 203 | 78.32% |
+| 052 | 194 | 196 | 76.17% |
+| 058 | 199 | 195 | 76.95% |
+| 064 | 191 | 194 | 75.20% |
+| 070 | 202 | 187 | 75.98% |
+| 077 | 205 | 198 | 78.71% |
+| 084 | 218 | 200 | 81.64% |
+| 089 | 209 | 209 | 81.64% |
+| 100 | 210 | 214 | 82.81% |
+| 103 | 187 | 199 | 75.39% |
+| 108 | 205 | 206 | 80.27% |
+| 113 | 209 | 216 | 83.01% |
+| 118 | 196 | 188 | 75.00% |
+| 122 | 210 | 205 | 81.05% |
+| 128 | 207 | 202 | 79.88% |
+| 134 | 201 | 209 | 80.08% |
+| 139 | 189 | 197 | 75.39% |
+| 142 | 192 | 194 | 75.39% |
+| 148 | 188 | 206 | 76.95% |
+| 155 | 194 | 195 | 75.98% |
+| 158 | 204 | 213 | 81.45% |
 
 ## Where things live
 
@@ -68,7 +68,19 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Harbour road · 001–180
+### Element pair cooldown · 001–180
+
+With the [refill rule](../mechanics.md) in effect, 60 deals needed adjustments to their allowances, goals, companion settings or refill seeds. Level 023 uses twelve refill seeds. Its two guided strokes leave five Salt and two Fours to collect. Deals already in progress keep their original rules and targets until the next attempt.
+
+The two groups of 256 simulated players won 71,070 of 92,160 first attempts (77.12%). All 180 deals fell within their target bands. Clear rates were 99.58% for tutorials, 79.09% for Normal, 50.95% for Hard and 24.26% for Extra Hard.
+
+A separate check tracked 32 average players through the campaign. In 5,103 of 5,760 attempts at least one refill supplied two matching neighbours together. No attempt had consecutive paid moves with a refill completing a pair, even when counting matches with surviving pieces and intermediate falls. These figures describe simulated play.
+
+In a separate recovery sample, 32 average players used decision seeds 0–15 and 10000–10015 with campaign pace and fresh refill draws. They won 3,493 of the 4,532 attempts in which they noticed a scoring stroke and chose a move without visible goal progress. Across eight draws per level with 32 players each, the [variation check](../../test/blind_variants.dart) measured 76.79% clears on authored deals, 76.34% with refill changes and 76.46% with setup changes.
+
+The [pace tests](../../test/campaign_pace_test.dart) verified three-star clears at Skilled, Blazing and Master. The [order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision on the reference routes. Before integration with the revised slides, the [phone widget replay](../../test/element_board_ui_test.dart) covered all 180 levels with English engraved cards at Android phone dimensions, with a separate rerun of 023 on its twelve-seed pool. The [iOS simulator replay](../../integration_test/element_campaign_test.dart) passed all 19 checks including the paths through 050. After integration, the phone widget replay covered 004, 007, 013, 014, 019, 021, 023, 029, 031, 036, 163 and 173.
+
+### Earlier harbour road · 001–180
 
 The two groups of 256 simulated players won 72,470 of 92,160 (78.63%) first attempts across the campaign and 8,130 of 10,240 (79.39%) in the [Chariot chapter](07-the-chariot.md#replay-checks). Every deal fell within its band. After correcting Advance to move Lead over occupied cells, levels 172 and 177 exceeded the Normal target range. Shortening those deals brought them back into range.
 

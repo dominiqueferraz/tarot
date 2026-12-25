@@ -633,6 +633,10 @@ class PuzzleCatalog {
       savedDealOverrides['31'] ?? const <String, dynamic>{},
       'previous hatch layouts',
     );
+    final beforeCooldown = _object(
+      savedDealOverrides['32'] ?? const <String, dynamic>{},
+      'previous refill boards',
+    );
     final suitOverrides = _object(
       savedDealOverrides['27'] ?? const <String, dynamic>{},
       'previous suit goals',
@@ -654,7 +658,11 @@ class PuzzleCatalog {
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final definition = _object(entry, 'puzzle');
+      final current = _object(entry, 'puzzle');
+      final priorBoard = beforeCooldown[current['id']];
+      final definition = priorBoard == null
+          ? current
+          : {...current, ..._object(priorBoard, 'previous refill board')};
       try {
         if (!definition.containsKey('goals')) {
           throw const FormatException(
@@ -791,7 +799,13 @@ class PuzzleCatalog {
             }, allowsDiamonds: allowsDiamonds);
           }
 
-          puzzles.add(withCompanion(definition));
+          puzzles.add(withCompanion(current));
+          if (priorBoard != null) {
+            final priorDeal = withCompanion(definition);
+            for (final version in [18, 19, 21, 23, 24, 26, 28, 30]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => priorDeal);
+            }
+          }
           if (priorOpening != null) {
             savedDeals[(26, puzzle.id)] = withCompanion(oldDefinition);
           }
@@ -812,7 +826,11 @@ class PuzzleCatalog {
             savedDeals[(18, puzzle.id)] ??= old;
             savedDeals[(19, puzzle.id)] = old;
           }
-          savedDeals[(31, puzzle.id)] = puzzle;
+          savedDeals[(34, puzzle.id)] = priorBoard == null
+              ? puzzle
+              : PuzzleDefinition._read(current, allowsDiamonds: allowsDiamonds);
+          savedDeals[(32, puzzle.id)] = puzzle;
+          savedDeals[(31, puzzle.id)] = original;
           savedDeals[(29, puzzle.id)] = puzzle;
           savedDeals[(27, puzzle.id)] = puzzle;
           savedDeals[(25, puzzle.id)] = oldPuzzle;
@@ -822,7 +840,16 @@ class PuzzleCatalog {
             savedDeals[(version, puzzle.id)] = previousPuzzle;
           }
         } else {
-          puzzles.add(puzzle);
+          if (priorBoard == null) {
+            puzzles.add(puzzle);
+          } else {
+            puzzles.add(
+              PuzzleDefinition._read(current, allowsDiamonds: allowsDiamonds),
+            );
+            for (var version = 1; version <= 32; version++) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => puzzle);
+            }
+          }
           if (priorSuit != null) savedDeals[(27, puzzle.id)] = oldPuzzle;
           if (priorOpening != null) savedDeals[(25, puzzle.id)] = oldPuzzle;
           if (changed) {

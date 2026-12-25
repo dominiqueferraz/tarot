@@ -148,6 +148,7 @@ class ElementDeal {
     int? refillBudget,
     this.pace = RefillPace.standard,
     this.legacyRefills = false,
+    this.elementCooldown = true,
     this.adaptiveRecovery = true,
     this.practicedShapes = false,
     this.legacyPace = false,
@@ -189,6 +190,7 @@ class ElementDeal {
   int combinations = 0;
   int get outstanding => _remainingGoals + (animalCell == null ? 0 : 1);
   final bool legacyRefills;
+  final bool elementCooldown;
   final int legacyPowerMoves;
   final int legacyShapeMoves;
   final int legacySaltMoves;
@@ -267,6 +269,8 @@ class ElementDeal {
   _RefillRun _uniformMoves = (tile: null, count: 0);
   ElementTile? _waveTile;
   bool _mixedWave = false;
+  bool _pairThisMove = false;
+  bool _pairCooldown = false;
 
   BoardSize get size => level.size;
   int get remaining => puzzle.limit - moves;
@@ -1749,6 +1753,7 @@ class ElementDeal {
   ElementDeal _previewDeal() => ElementDeal(
     puzzle,
     refillBudget: _refillBudget,
+    elementCooldown: elementCooldown,
     persistentHome: persistentHome,
     legacyPowerMoves: legacyPowerMoves,
     legacyShapeMoves: legacyShapeMoves,
@@ -1792,6 +1797,8 @@ class ElementDeal {
     _uniformMoves = other._uniformMoves;
     _waveTile = other._waveTile;
     _mixedWave = other._mixedWave;
+    _pairCooldown = other._pairCooldown;
+    _pairThisMove = other._pairThisMove;
     moves = other.moves;
     progress
       ..clear()
@@ -2088,6 +2095,14 @@ class ElementDeal {
     }
   }
 
+  bool _joinsElement(int cell) {
+    final tile = board[cell].base;
+    return (tile.traceableElement ||
+            tile == ElementTile.silver ||
+            tile == ElementTile.tin) &&
+        size.neighbours(cell).any((i) => board[i].base == tile);
+  }
+
   void _limitRefills(Set<int> incoming) {
     for (final cell in incoming) {
       final x = size.columnOf(cell);
@@ -2102,14 +2117,14 @@ class ElementDeal {
           : null;
       final repeatsSalt =
           tile == ElementTile.salt && _repeatedSalt.contains(cell);
-      if ((tile.pip ||
+      final repeated =
+          (tile.pip ||
               tile.element ||
               tile.isCopper ||
               tile == ElementTile.silver ||
               tile == ElementTile.tin) &&
-          (repeatsSalt ||
-              tile == avoid ||
-              run.tile == tile && run.count >= 4)) {
+          (repeatsSalt || tile == avoid || run.tile == tile && run.count >= 4);
+      if (repeated || _pairCooldown && _joinsElement(cell)) {
         if (level.stagedRefills && _elementSupply.containsKey(tile)) {
           _elementSupply.update(tile, (n) => n - 1);
           if (tile == ElementTile.salt) _saltArrivals--;
@@ -2129,6 +2144,9 @@ class ElementDeal {
       );
       _waveTile ??= tile;
       if (_waveTile != tile) _mixedWave = true;
+    }
+    if (elementCooldown && !_pairCooldown && !_pairThisMove) {
+      _pairThisMove = incoming.any(_joinsElement);
     }
   }
 
@@ -2260,6 +2278,8 @@ class ElementDeal {
         _reduceFollowUpSquares(beforeSquare);
         _supportShortTraces(incoming);
       }
+      _pairCooldown = _pairThisMove;
+      _pairThisMove = false;
       _repeatedSalt = _saltThisMove.intersection(_previousSalt);
       _previousSalt = _saltThisMove;
       _saltThisMove = <int>{};

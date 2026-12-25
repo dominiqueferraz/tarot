@@ -62,7 +62,7 @@ void main() {
     expect(deal.progress[ElementTile.four], 1);
     expect(
       deal.level.goals[ElementTile.salt]! - deal.progress[ElementTile.salt]!,
-      7,
+      5,
     );
   });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
@@ -281,10 +281,10 @@ void main() {
   }
 
   test(
-    'mixed refills cannot put Salt in the same gaps three moves running',
+    'pre-cooldown refills cannot put Salt in the same gaps three moves running',
     () {
       final puzzle = refillFixture('022', 30, {'a': 18, '3': 5});
-      final deal = ElementDeal(puzzle);
+      final deal = ElementDeal(puzzle, elementCooldown: false);
       final at = deal.size.parseCell;
       for (final step in ['A2 E2 E4 A4 A2', 'G4 F4 F3', 'G1 F1 F2', 'F2 F1']) {
         expect(deal.play(step.split(' ').map(at).toList()), isTrue);
@@ -320,18 +320,10 @@ void main() {
     expect(replay(), replay());
   });
 
-  test('two full Sulfur refills can repeat and a third one varies', () {
+  test('the cooldown breaks a second full Sulfur refill', () {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '132');
     final deal = ElementDeal(puzzle);
-    for (final step in [
-      'E2 F2',
-      'F1 G1',
-      'A3 A4',
-      'C4 C5',
-      'A2 A3',
-      'A1 A2',
-      'A1 A2',
-    ]) {
+    for (final step in ['E2 F2', 'F1 G1', 'A3 A4', 'C4 C5', 'A2 A3', 'A1 A2']) {
       final before = deal.arrivals;
       expect(
         deal.play(step.split(' ').map(deal.size.parseCell).toList()),
@@ -342,8 +334,8 @@ void main() {
       final pair = [
         for (final cell in ['A1', 'A2']) deal.board[deal.size.parseCell(cell)],
       ];
-      expect(pair.where((t) => t.isSulfur), hasLength(deal.moves == 7 ? 1 : 2));
-      if (deal.moves == 7) expect(pair.any((t) => t.pip), isTrue);
+      expect(pair.where((t) => t.isSulfur), hasLength(deal.moves == 6 ? 1 : 2));
+      if (deal.moves == 6) expect(pair.any((t) => t.pip), isTrue);
     }
   });
 
@@ -1343,6 +1335,72 @@ void main() {
       expect(deal.progress[ElementTile.salt], collected + 2);
     },
   );
+
+  group('Matching elements rest for one paid move', () {
+    ElementDeal deal(Map<String, int> supply, {bool assisted = false}) {
+      final rules = jsonDecode(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+      )['rules'];
+      final puzzle = PuzzleCatalog.parse(
+        jsonEncode({
+          'version': 3,
+          'rules': rules,
+          'puzzles': [
+            {
+              'id': '101',
+              'scene': 'farBank',
+              'textKey': 'gatedCrossing',
+              'board': List.filled(6, 'WWWWWW'),
+              'lesson': [],
+              'goals': assisted ? {'a': 9} : {'W': 99},
+              'moves': 20,
+              'seed': 4567,
+              'maxRank': 6,
+              'saltEvery': 0,
+              'foolArrival': 0,
+              ...supply,
+            },
+          ],
+        }),
+      ).puzzles.single;
+      return ElementDeal(puzzle);
+    }
+
+    for (final (interval, piece) in [
+      ('saltEvery', ElementTile.salt),
+      ('sulfurEvery', ElementTile.sulfur),
+      ('copperEvery', ElementTile.copperOre),
+      ('tinEvery', ElementTile.tin),
+      ('silverEvery', ElementTile.silver),
+    ]) {
+      test('${piece.name} cannot refill beside a surviving pair', () {
+        final d = deal({interval: 1});
+        expect(d.play([13, 14]), isTrue);
+        expect(d.board.getRange(1, 3), everyElement(piece));
+        expect(d.play([13, 14]), isTrue);
+        expect(d.board.getRange(1, 3).every((tile) => tile.pip), isTrue);
+        expect(d.board.getRange(7, 9).map((t) => t.base), everyElement(piece));
+        expect(d.play([13, 14]), isTrue);
+        expect(d.board.getRange(1, 3), everyElement(piece));
+      });
+    }
+
+    test('a Sulfur pair blocks a Salt pair but permits a single arrival', () {
+      final d = deal({'saltEvery': 1, 'sulfurEvery': 2});
+      expect(d.play([13, 14]), isTrue);
+      expect(d.board.getRange(1, 3), everyElement(ElementTile.sulfur));
+      expect(d.play([13, 14]), isTrue);
+      expect(d.board.getRange(1, 3).where((tile) => tile.grain), hasLength(1));
+    });
+
+    test('goal assistance still supplies a single isolated grain', () {
+      final d = deal({'saltEvery': 99}, assisted: true);
+      expect(d.play([13, 14]), isTrue);
+      expect(d.board.getRange(1, 3), everyElement(ElementTile.salt));
+      expect(d.play([1, 2]), isTrue);
+      expect(d.board.where((tile) => tile.grain), hasLength(1));
+    });
+  });
 
   test('Salt traces mix stages and cannot fill a blank or join a pip', () {
     for (final puzzle in catalog.puzzles.skip(20)) {

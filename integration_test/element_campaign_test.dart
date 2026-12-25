@@ -163,6 +163,7 @@ void main() {
     final rows = (data['puzzles'] as List).take(22).toList();
     final fixture = rows.last as Map<String, dynamic>;
     fixture
+      ..remove('companion')
       ..remove('suggestions')
       ..remove('openingValues')
       ..remove('saltStock')
@@ -179,7 +180,9 @@ void main() {
         'saltEvery': 0,
         'maxRank': 3,
       });
-    final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
+    final catalog = PuzzleCatalog.parse(
+      jsonEncode({...data, 'savedDealOverrides': {}, 'puzzles': rows}),
+    );
     final puzzle = catalog.puzzles.last;
     final reserve = ArcanaReserve(saved: ['99', '0', '0', 'wheel=2']);
     final deal = ElementDeal(puzzle);

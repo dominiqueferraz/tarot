@@ -30,6 +30,48 @@ void main() {
     art = await Artwork.load();
   });
 
+  test(
+    'resume reproduces a pending pair cooldown and preserves older deals',
+    () async {
+      final puzzle = catalog.puzzles[36];
+      final first = 'B2 B3 C3 C4'
+          .split(' ')
+          .map(puzzle.size.parseCell)
+          .toList();
+      final next = 'C1 B1'.split(' ').map(puzzle.size.parseCell).toList();
+      String? saved;
+      final current = ActiveDeal(puzzle, (value) async => saved = value);
+      expect(current.elements.play(first), isTrue);
+      current.move(first);
+      await current.pending;
+      final resumed = ActiveDeal.restore(saved!, catalog, 36, null)!;
+      final old = ActiveDeal.restore(
+        '[14,"037",[],null,32,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        36,
+        null,
+      )!;
+      expect(old.elements.puzzle.limit, 31);
+      expect(old.elements.play(first), isTrue);
+      expect(old.elements.board, resumed.elements.board);
+      for (final active in [current, resumed, old]) {
+        expect(active.elements.play(next), isTrue);
+      }
+      expect(resumed.elements.board, current.elements.board);
+      expect(resumed.elements.board[1].pip, isTrue);
+      expect(resumed.elements.board[2].isSulfur, isTrue);
+      expect(
+        old.elements.board.getRange(1, 3),
+        everyElement(ElementTile.sulfur),
+      );
+      old.restart();
+      expect(old.elements.puzzle.limit, 35);
+      expect(old.elements.play(first), isTrue);
+      expect(old.elements.play(next), isTrue);
+      expect(old.elements.board, current.elements.board);
+    },
+  );
+
   test('saved Salt deals keep their supply and quotas until retry', () {
     for (final (id, version, salt, stock) in [
       ('011', 22, 13, 4),
@@ -208,7 +250,7 @@ void main() {
               .widget<PhasePreview>(find.byType(PhasePreview))
               .puzzle;
           if (id == '013') {
-            expect(preview.limit, replay ? 34 : 29);
+            expect(preview.limit, replay ? 35 : 30);
             expect(preview.elements.goals, {
               ElementTile.wand: replay ? 32 : 40,
               ElementTile.salt: 6,
@@ -671,7 +713,7 @@ void main() {
     restored.restart();
     expect(restored.elements.level.reduceSetup, isTrue);
     expect(restored.elements.level.saltStock, 4);
-    expect(restored.elements.puzzle.limit, 29);
+    expect(restored.elements.puzzle.limit, catalog.puzzles[14].limit);
   });
 
   test('an earlier Mercury lesson keeps its original spread until retry', () {
@@ -727,7 +769,7 @@ void main() {
     expect(active.elements.puzzle.limit, 35);
     active.restart();
     expect(active.elements.level.goals[ElementTile.salt], 6);
-    expect(active.elements.puzzle.limit, 34);
+    expect(active.elements.puzzle.limit, catalog.puzzles[12].limit);
   });
 
   test(
