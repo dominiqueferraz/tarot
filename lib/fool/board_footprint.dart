@@ -61,37 +61,11 @@ class BoardFootprintPainter extends CustomPainter {
       }
     }
     if (shapes.isNotEmpty) {
-      final inset = size.width / grid.columns * .05;
-      final shifts = <Offset, Offset>{};
-      for (final (a, b) in edges) {
-        final axis = b - a;
-        if (axis.dx != 0 && axis.dy != 0) continue;
-        final normal = Offset(-axis.dy.sign, axis.dx.sign) * inset;
-        for (final vertex in [a, b]) {
-          final old = shifts[vertex] ?? Offset.zero;
-          shifts[vertex] = Offset(
-            normal.dx == 0 ? old.dx : normal.dx,
-            normal.dy == 0 ? old.dy : normal.dy,
-          );
-        }
-      }
-      final trim = size.width / grid.columns * .18;
-      for (final corners in shapes.where((shape) => shape.length == 3)) {
-        final top = corners.first;
-        final tip = corners.singleWhere((point) => point.dx != top.dx);
-        final topShift = shifts[top] ?? Offset.zero;
-        final tipShift = shifts[tip] ?? Offset.zero;
-        shifts[top] = Offset(topShift.dx, trim - inset);
-        shifts[tip] = Offset((top.dx - tip.dx).sign * trim, tipShift.dy);
-      }
-      Offset position(Offset point) => point + (shifts[point] ?? Offset.zero);
       for (final corners in shapes) {
-        var previous = corners.last;
-        var start = position(previous);
+        var start = corners.last;
         gaps.moveTo(start.dx, start.dy);
-        for (final corner in corners) {
-          final end = position(corner);
-          if (edges.contains((previous, corner))) {
+        for (final end in corners) {
+          if (edges.contains((start, end))) {
             outline.moveTo(start.dx, start.dy);
             final axis = end - start;
             final diagonal = axis.dx != 0 && axis.dy != 0;
@@ -118,7 +92,6 @@ class BoardFootprintPainter extends CustomPainter {
           } else {
             gaps.lineTo(end.dx, end.dy);
           }
-          previous = corner;
           start = end;
         }
         gaps.close();
