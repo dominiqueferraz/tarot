@@ -678,6 +678,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final beforeGold = _object(
+      savedDealOverrides['46'] ?? const <String, dynamic>{},
+      'before Gold',
+    );
     final beforeOpening = _object(
       savedDealOverrides['44'] ?? const <String, dynamic>{},
       'previous opening budgets',
@@ -731,7 +735,11 @@ class PuzzleCatalog {
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final planned = _object(entry, 'puzzle');
+      final currentPlan = _object(entry, 'puzzle');
+      final goldOverride = beforeGold[currentPlan['id']];
+      final planned = goldOverride == null
+          ? currentPlan
+          : {...currentPlan, ..._object(goldOverride, 'previous mint board')};
       final budgetOverride = beforeOpening[planned['id']];
       final previousBudget = budgetOverride == null
           ? planned
@@ -897,7 +905,17 @@ class PuzzleCatalog {
             }, allowsDiamonds: allowsDiamonds);
           }
 
-          puzzles.add(withCompanion(planned));
+          puzzles.add(withCompanion(currentPlan));
+          if (goldOverride != null) {
+            final prior = withCompanion(planned);
+            for (final v in [43, 45]) {
+              savedDeals[(v, puzzle.id)] = prior;
+            }
+          }
+          savedDeals[(48, puzzle.id)] = PuzzleDefinition._read(
+            currentPlan,
+            allowsDiamonds: allowsDiamonds,
+          );
           savedDeals[(46, puzzle.id)] = PuzzleDefinition._read(
             planned,
             allowsDiamonds: allowsDiamonds,
@@ -1074,6 +1092,15 @@ class PuzzleCatalog {
               savedDeals.putIfAbsent((version, puzzle.id), () => previousPlan);
             }
           }
+          if (goldOverride != null) {
+            final prior = PuzzleDefinition._read(
+              planned,
+              allowsDiamonds: allowsDiamonds,
+            );
+            for (var v = 1; v <= 46; v++) {
+              savedDeals.putIfAbsent((v, puzzle.id), () => prior);
+            }
+          }
           if (budgetOverride != null) {
             final prior = PuzzleDefinition._read(
               previousBudget,
@@ -1084,10 +1111,12 @@ class PuzzleCatalog {
             }
           }
           puzzles.add(
-            planOverride == null && budgetOverride == null
+            goldOverride == null &&
+                    planOverride == null &&
+                    budgetOverride == null
                 ? previousPlan
                 : PuzzleDefinition._read(
-                    planned,
+                    currentPlan,
                     allowsDiamonds: allowsDiamonds,
                   ),
           );

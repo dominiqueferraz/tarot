@@ -99,7 +99,9 @@ enum ElementTile {
   wand10('W10', wand, 10),
   cup10('C10', cup, 10),
   sword10('S10', sword, 10),
-  coin10('O10', coin, 10);
+  coin10('O10', coin, 10),
+  gold('q'),
+  nugget('n');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -122,7 +124,8 @@ enum ElementTile {
   bool get grain => index >= salt.index && index <= legacyFresh.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
   bool get element => grain || isSulfur;
-  bool get traceableElement => element || isCopper || this == mercury;
+  bool get traceableElement =>
+      element || isCopper || this == mercury || this == nugget;
   ElementTile get base => grain
       ? salt
       : isSulfur
@@ -301,6 +304,13 @@ class ElementLevel {
       for (final (i, t) in opening.indexed)
         if (t == ElementTile.lead) i,
     ];
+    if ((goals[ElementTile.nugget] ?? 0) >
+            2 * opening.where((t) => t == ElementTile.gold).length ||
+        hasGold && maxRank == 0) {
+      throw const FormatException(
+        'Gold needs numbered cards and enough ingots.',
+      );
+    }
     if ((goals[ElementTile.lead] ?? 0) != ingots.length ||
         ingots.any(
           (i) =>
@@ -343,6 +353,7 @@ class ElementLevel {
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
               tile != ElementTile.silver &&
+              tile != ElementTile.nugget &&
               tile != ElementTile.lead &&
               tile != ElementTile.mercury &&
               tile != ElementTile.copperOre &&
@@ -463,6 +474,7 @@ class ElementLevel {
   late final harnesses = <int>{
     if (companion == Companion.foals) ...[homeCell! - 1, homeCell! + 1],
   };
+  late final hasGold = opening.contains(ElementTile.gold);
   late final hasLead = opening.contains(ElementTile.lead);
   Iterable<int> get _companionSpace sync* {
     for (final (cell, tile) in opening.indexed) {

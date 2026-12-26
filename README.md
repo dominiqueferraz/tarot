@@ -22,7 +22,7 @@ In levels 141–160, the Lovers restore the crossing together. Strike Silver to 
 
 In [The Chariot](docs/levels/07-the-chariot.md), clear paths beneath Lead and bring two foals to the harness. Clear beside Ink to contain each spill.
 
-In [Justice](docs/levels/08-justice.md), use Advance, guide the magpie along Coins, fire a Ten along both axes and tap Justice to raise every numbered card by one.
+In [Justice](docs/levels/08-justice.md), break Gold into nuggets, guide the magpie along Coins, fire a Ten along both axes and tap Justice to raise every numbered card by one.
 
 Five hearts show your lives on the campaign path and phase previews. Broken hearts mark spent lives. Running out of moves costs one life. When you leave an unfinished deal, you can keep playing or confirm that you want to spend a life and return to the path. Each spent life returns 20 minutes later, even while the app is closed. The timer below the hearts shows when the next life returns. At zero lives, you can browse the campaign while you wait to play or retry.
 
@@ -44,6 +44,7 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `!` and `=` | Cracked blank and press |
 | `r l i` | Copper ore, molten Copper and ingot |
 | `I J t z p` | Fresh Iron, warped Iron, Tin, Silver and Lead |
+| `q n` | Gold ingot and nugget. Use `n` for the collection goal. |
 | `F M P Q E R V L T U` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers, Chariot and Justice |
 
 Use `maxRank` for the rank limit. Goal keys `2` through `9` and `X` (Ten) count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).

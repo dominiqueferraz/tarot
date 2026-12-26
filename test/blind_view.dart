@@ -136,7 +136,9 @@ enum Tile {
   wand10(wand, 10),
   cup10(cup, 10),
   sword10(sword, 10),
-  coin10(coin, 10);
+  coin10(coin, 10),
+  gold,
+  nugget;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;
@@ -154,7 +156,8 @@ enum Tile {
   bool get grain => index >= salt.index && index <= crystal.index;
   bool get isSulfur => index >= sulfur.index && index <= kindled.index;
   bool get element => grain || isSulfur;
-  bool get traceableElement => element || isCopper || this == mercury;
+  bool get traceableElement =>
+      element || isCopper || this == mercury || this == nugget;
   Tile get base => grain
       ? salt
       : isSulfur

@@ -240,7 +240,14 @@ final class BlindPlayer {
     _dealsSinceLesson = 0;
     _lessons.add(kind);
     if (kind != 'tap') return;
-    const targets = {Tile.tin, Tile.silver, Tile.pope, Tile.iron, Tile.stone};
+    const targets = {
+      Tile.gold,
+      Tile.tin,
+      Tile.silver,
+      Tile.pope,
+      Tile.iron,
+      Tile.stone,
+    };
     for (final cell in _blast(view, hint.first, hint.first, estimate: true)) {
       final target = view.board[cell].goalKey;
       if (targets.contains(target)) _blastTargets.add(target);
@@ -467,6 +474,15 @@ final class BlindPlayer {
       for (final i in affected) {
         final t = board[i];
         if (t == Tile.water) continue;
+        if (t == Tile.gold &&
+            board[path.first].numbered &&
+            focus.contains(Tile.nugget)) {
+          value += board[path.first].rank >= 8
+              ? 2
+              : board[path.first].rank >= 5
+              ? 1.5
+              : 1;
+        }
         if (view.goals.containsKey(Tile.lead)) {
           if (t == Tile.lead && board[path.first] != Tile.chariot) continue;
           for (var j = i - size.columns; j >= 0; j -= size.columns) {
@@ -647,6 +663,7 @@ final class BlindPlayer {
                           t.element &&
                               !path.any(
                                 (i) =>
+                                    board[i] == Tile.nugget ||
                                     board[i].isCopper ||
                                     board[i] == Tile.mercury,
                               )) ||

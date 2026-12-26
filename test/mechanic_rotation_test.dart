@@ -25,6 +25,7 @@ Set<String> mechanics(ElementLevel level) {
     if (tiles.any((t) => t.isCopper) || level.copperEvery > 0) 'copper',
     if (level.hasTin) 'tin',
     if (level.hasSilver) 'silver',
+    if (level.hasGold) 'gold',
     if (level.hasLead) 'lead',
     if (tiles.any((t) => t.stamped)) 'stamp',
     if (tiles.contains(ElementTile.cracked)) 'cracked',
@@ -82,6 +83,7 @@ void main() {
           tile.frozen ||
           tile.rooted ||
           tile.isIron ||
+          tile == ElementTile.nugget ||
           tile.isCopper ||
           tile.isSulfur ||
           tile.grain ||

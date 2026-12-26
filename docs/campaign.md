@@ -17,7 +17,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ### Companion goals
 
-The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide. Justice keeps the scheduled magpie debut at 182 for its diagonal Coin route. The opening at 181 is an unguided reprise of Advance.
+The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide. Justice keeps the scheduled magpie debut at 182 for its diagonal Coin route. The Gold lesson at 181 precedes the magpie.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|
@@ -149,8 +149,8 @@ The magpie finds a light coin on the toll bridge. Justice follows the ledgers th
 
 | Level | First appearance or milestone |
 |---|---|
-| 181 | Bring Lead to the toll bridge and begin collecting Justice fragments. |
-| 182 | The magpie flies over Coins, including diagonally. |
+| 181 | Gold. Fire the Five at the ingot and collect the nuggets. Begin collecting Justice fragments. |
+| 182 | Practise Gold while the magpie flies over Coins, including diagonally. |
 | 186 | Ten raises the rank limit. Offer the shot at F4. |
 | 191 | Equalize. Suggest tapping Justice at E4. The first clear earns Justice for the album and reserve. |
 | 192 | Use Equalize with the Pope or save it. |

@@ -200,7 +200,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Playable foundry, 121–140 | Tin at 121 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
 | Playable river, 141–160 | Silver at 141 and Attraction at 151. Ink at 146 uses the obstacle cadence. Eight raises the rank limit at 147 without a compulsory lesson. |
 | Playable harbour road, 161–180 | Lead at 161 and Advance at 171. Nine raises the rank limit at 166. |
-| Playable mint, 181–200 | Begin the mint at 181 and introduce Equalize at 191. Ten raises the rank limit at 186. |
+| Playable mint, 181–200 | Introduce Gold at 181 and Equalize at 191. Ten raises the rank limit at 186. |
 | Ranked campaign, 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
 

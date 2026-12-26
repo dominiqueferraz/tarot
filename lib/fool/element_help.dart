@@ -67,7 +67,9 @@ class _HelpMove {
             HelpMechanic.elementWater,
           if (action.kind == ElementMove.make) HelpMechanic.elementBlank,
           if (action.kind == ElementMove.tap &&
-              action.resolutions.first.absorbed.isNotEmpty)
+              action.resolutions.first.absorbed.values.any(
+                (t) => t != ElementTile.nugget,
+              ))
             HelpMechanic.elementBlastBlank,
           if (action.kind == ElementMove.tap)
             switch (tile.rank) {
@@ -110,6 +112,10 @@ class _HelpMove {
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
           if (puzzle.id == "146") HelpMechanic.elementInk,
+          if (action.resolutions.any(
+            (wave) => wave.absorbed.containsValue(ElementTile.nugget),
+          ))
+            HelpMechanic.elementGold,
           if (puzzle.id == "161") HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
           if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,

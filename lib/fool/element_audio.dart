@@ -105,6 +105,9 @@ BoardSound? _detail(
   List<ElementTile> board,
   int index,
 ) {
+  if (wave?.absorbed.containsValue(ElementTile.nugget) == true) {
+    return BoardSound.ingot;
+  }
   if (wave?.echoOrigin != null) return BoardSound.rite;
   final presses = wave?.refillBefore?.presses ?? deal.presses;
   if (presses.contains(wave?.origin)) return BoardSound.press;
@@ -118,6 +121,7 @@ BoardSound? _detail(
   for (final cell in targets) {
     final tile = board[cell];
     final gone = wave?.disappearing.contains(cell) ?? true;
+    if (tile == ElementTile.nugget) return BoardSound.mint;
     if (tile == ElementTile.silver) return BoardSound.silver;
     if (tile == ElementTile.tin) hits.add(BoardSound.tin);
     if (tile.isIron) hits.add(gone ? BoardSound.breakIron : BoardSound.bend);

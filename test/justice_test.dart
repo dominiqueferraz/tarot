@@ -35,6 +35,116 @@ void main() {
     },
   );
 
+  test('181 previews the break and only counts the subsequent trace', () {
+    final d = deal(181);
+    final at = d.size.parseCell;
+    final shot = d.inspect(d.lesson!)!;
+    expect(shot.resolutions.single.absorbed, {
+      for (final label in ['E2', 'E4', 'F4']) at(label): ElementTile.nugget,
+    });
+    expect(d.board[at('E4')], ElementTile.gold);
+    expect(d.play(shot.path), isTrue);
+    expect(d.progress[ElementTile.nugget] ?? 0, 0);
+    final path = ['E3', 'E4', 'F4'].map(at).toList();
+    for (final i in path) {
+      expect(d.board[i], ElementTile.nugget);
+    }
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.nugget], 3);
+  });
+
+  test('rank bands split Gold once, protecting non-pips and scarce spaces', () {
+    for (var rank = 2; rank <= 10; rank++) {
+      final d = deal(181);
+      final at = d.size.parseCell;
+      final origin = at('D4');
+      d.board[origin] = ElementTile.cup.filledCard(rank);
+      d.board[at('E3')] = ElementTile.gold;
+      d.rooted.add(at('F4'));
+      d.stains.add(at('E2'));
+      final wave = d.inspect([origin])!.resolutions.first;
+      final hits = [at('E3'), at('E4')].where(wave.footprint.contains);
+      final yieldPerHit = rank <= 4
+          ? 2
+          : rank <= 7
+          ? 3
+          : 4;
+      expect(hits, isNotEmpty);
+      expect(wave.absorbed.length, hits.length * yieldPerHit);
+      expect(wave.absorbed.keys, containsAll(hits));
+      for (final i in wave.absorbed.keys) {
+        expect(d.board[i].pip || d.board[i] == ElementTile.gold, isTrue);
+        expect(d.rooted.contains(i) || d.stains.contains(i), isFalse);
+      }
+    }
+    final d = deal(181);
+    d.board.fillRange(0, d.board.length, ElementTile.blank);
+    d.board[d.size.parseCell('D4')] = ElementTile.five;
+    d.board[d.size.parseCell('E4')] = ElementTile.gold;
+    final shot = d.inspect(d.lesson!)!;
+    expect(shot.resolutions.single.absorbed, isEmpty);
+    expect(
+      shot.resolutions.single.disappearing,
+      isNot(contains(d.size.parseCell('E4'))),
+    );
+  });
+
+  test('nugget shapes sweep distant nuggets and leave ingots alone', () {
+    final d = deal(182);
+    final at = d.size.parseCell;
+    final path = ['B1', 'C1', 'C2', 'B2', 'B1'].map(at).toList();
+    for (final i in [...path, at('F7')]) {
+      d.board[i] = ElementTile.nugget;
+    }
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.nugget], 5);
+    expect(d.board.where((t) => t == ElementTile.gold), hasLength(2));
+  });
+
+  test('186 resolves two ingots before the next blast collects nuggets', () {
+    final d = deal(186);
+    final shot = d.inspect(d.lesson!)!;
+    expect(
+      shot.resolutions.first.absorbed.values.where(
+        (t) => t == ElementTile.nugget,
+      ),
+      hasLength(8),
+    );
+    expect(d.play(shot.path), isTrue);
+    expect(d.progress[ElementTile.nugget], 3);
+    expect(d.board.where((t) => t == ElementTile.nugget), hasLength(5));
+  });
+
+  test('197 Equalize turns a three-nugget Seven into a four-nugget Eight', () {
+    final d = deal(197);
+    final at = d.size.parseCell;
+    int count() => d
+        .inspect([at('G1')])!
+        .resolutions
+        .first
+        .absorbed
+        .values
+        .where((t) => t == ElementTile.nugget)
+        .length;
+    expect(count(), 3);
+    expect(d.play([at('F2')]), isTrue);
+    expect(count(), 4);
+  });
+
+  test('pre-Gold saves keep the original opening and companion', () {
+    final catalog = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    );
+    for (final id in [181, 182, 186, 197]) {
+      final current = catalog.puzzles[id - 1];
+      expect(current.elements.hasGold, isTrue);
+      final prior = catalog.savedDealPuzzle(current, id == 182 ? 43 : 46);
+      expect(prior.elements.hasGold, isFalse);
+      expect(prior.elements.hasCompanion, id == 182);
+      if (id == 181) expect(prior.elements.hasLead, isTrue);
+    }
+  });
+
   test('186 Ten reaches both ends of its row and column', () {
     final d = deal(186);
     final at = d.size.parseCell;
@@ -156,7 +266,7 @@ void main() {
     'the magpie crosses only adjacent uncovered Coins and can turn diagonally',
     () {
       final d = deal(182);
-      final path = 'B3 C2 D3 E4 F5 G5'
+      final path = 'B3 C2 D3 E4 F5 G4'
           .split(' ')
           .map(d.size.parseCell)
           .toList();

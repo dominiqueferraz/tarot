@@ -51,7 +51,8 @@ enum HelpMechanic {
   elementAdvance,
   elementInk,
   elementTen,
-  elementEqualize;
+  elementEqualize,
+  elementGold;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
@@ -61,6 +62,7 @@ enum HelpMechanic {
         elementCopper,
       if (level.roots.isNotEmpty) elementRoot,
       if (level.stains.isNotEmpty) elementInk,
+      if (level.hasGold) elementGold,
       if (level.hasLead) elementLead,
       if (level.maxRank >= 10) elementTen,
       if (level.opening.contains(ElementTile.justice)) elementEqualize,
@@ -127,6 +129,10 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,
       if (deal.stains.isNotEmpty) elementInk,
+      if (deal.board.any(
+        (tile) => tile == ElementTile.gold || tile == ElementTile.nugget,
+      ))
+        elementGold,
       if (deal.level.hasLead) elementLead,
       if (showsRank(10)) elementTen,
       if (deal.board.contains(ElementTile.justice)) elementEqualize,
@@ -161,7 +167,9 @@ enum HelpMechanic {
       if (tile?.grain == true && stroke?.isShape == true) elementSaltShapes,
       if (deal.board.contains(ElementTile.blank) || madeRank > 0) elementBlank,
       if (stroke?.resolutions.any(
-            (wave) => wave.origin != null && wave.absorbed.isNotEmpty,
+            (wave) =>
+                wave.origin != null &&
+                wave.absorbed.values.any((t) => t != ElementTile.nugget),
           ) ==
           true)
         elementBlastBlank,

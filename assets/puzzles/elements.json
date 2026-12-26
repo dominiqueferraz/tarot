@@ -11,6 +11,12 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "46": {
+      "181": {"board": ["..ppOp..", "SWOCWuCW", "OOuWOCCW", "OOOCCWWO", "SCOCjOOM", "jCWCSOOm", ".SWCSOW."], "openingValues": {}, "goals": {"p": 3, "u": 6, "C": 14}, "maxRank": 0, "lesson": [], "moves": 24},
+      "182": {"board": [".CCOSCC.", ".SO_uWC.", "COWOCWSC", "W_CuOSOC", "OaaaSOOS", ".OSCSOS.", ".CSWuCS."], "ink": ["E3"], "goals": {"a": 5, "u": 5, "O": 9}, "sulfurEvery": 5, "sulfurStock": 3, "companion": {"animal": "magpie", "start": "B3", "home": "G5", "moves": 36}},
+      "186": {"board": [".SWCOOO.", "CaCOCCOS", "CW.CO.WS", "WOSSGW_S", "uO.SW.Sa", "uaOO_OuS", ".CWWWWS."], "openingValues": {"C4": 5, "F4": 10, "D3": 6, "E5": 9}, "goals": {"a": 7, "u": 4, "C": 9}},
+      "197": {"board": [".WCu=CO.", "CWWWSUOW", ".mSWWu#1.", "WCSCWSSC", ".!COSCS.", "SSCO_CCW", "._WWSCS."], "openingValues": {"B4": 3, "C4": 10, "G1": 8}, "goals": {"3": 5, "u": 6, "O": 27}, "moves": 26}
+    },
     "44": {
       "013": {"moves": 35}
     },
@@ -7788,24 +7794,30 @@
       "scene": "justice181",
       "textKey": "justice181",
       "board": [
-        "..ppOp..",
+        "..OCOW..",
         "SWOCWuCW",
-        "OOuWOCCW",
-        "OOOCCWWO",
+        "OOuWOCqW",
+        "OOOCqWWO",
         "SCOCjOOM",
-        "jCWCSOOm",
+        "jCWCSOOC",
         ".SWCSOW."
       ],
-      "openingValues": {},
+      "openingValues": {
+        "D4": 5,
+        "G4": 8,
+        "C2": 6
+      },
       "goals": {
-        "p": 3,
+        "n": 3,
         "u": 6,
-        "C": 14
+        "C": 13
       },
       "seed": 92281,
-      "maxRank": 0,
-      "lesson": [],
-      "moves": 24,
+      "maxRank": 9,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7819,12 +7831,12 @@
       "textKey": "justice182",
       "board": [
         ".CCOSCC.",
-        ".SO_uWC.",
-        "COWOCWSC",
-        "W_CuOSOC",
+        ".SO_qWC.",
+        "COOOCWSC",
+        "W_CqOSOC",
         "OaaaSOOS",
         ".OSCSOS.",
-        ".CSWuCS."
+        ".CSWOCS."
       ],
       "openingValues": {
         "C4": 5,
@@ -7832,11 +7844,11 @@
         "E5": 9
       },
       "ink": [
-        "E3"
+        "H3"
       ],
       "goals": {
-        "a": 5,
-        "u": 5,
+        "a": 6,
+        "n": 4,
         "O": 9
       },
       "seed": 92282,
@@ -7846,14 +7858,13 @@
       "lesson": [],
       "moves": 34,
       "difficulty": "normal",
-      "sulfurEvery": 5,
+      "sulfurEvery": 0,
       "sulfurLines": true,
       "saltStock": 4,
-      "sulfurStock": 3,
       "companion": {
         "animal": "magpie",
         "start": "B3",
-        "home": "G5",
+        "home": "G4",
         "moves": 36
       }
     },
@@ -7951,16 +7962,16 @@
       "scene": "justice186",
       "textKey": "justice186",
       "board": [
-        ".SWCOOO.",
+        ".SWCOqO.",
         "CaCOCCOS",
         "CW.CO.WS",
-        "WOSSGW_S",
+        "WOqSGW_S",
         "uO.SW.Sa",
         "uaOO_OuS",
         ".CWWWWS."
       ],
       "openingValues": {
-        "C4": 5,
+        "B4": 5,
         "F4": 10,
         "D3": 6,
         "E5": 9
@@ -7968,7 +7979,7 @@
       "goals": {
         "a": 7,
         "u": 4,
-        "C": 9
+        "n": 4
       },
       "seed": 92286,
       "maxRank": 10,
@@ -8320,8 +8331,8 @@
       "textKey": "justice197",
       "board": [
         ".WCu=CO.",
-        "CWWWSUOW",
-        ".mSWWu#1.",
+        "CWWWSUqW",
+        ".qSWWu#1.",
         "WCSCWSSC",
         ".!COSCS.",
         "SSCO_CCW",
@@ -8330,17 +8341,17 @@
       "openingValues": {
         "B4": 3,
         "C4": 10,
-        "G1": 8
+        "G1": 7
       },
       "goals": {
         "3": 5,
-        "u": 6,
-        "O": 27
+        "u": 7,
+        "n": 4
       },
       "seed": 92297,
       "maxRank": 10,
       "lesson": [],
-      "moves": 26,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,

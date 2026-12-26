@@ -76,9 +76,9 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 168 | 209 | 224 | 84.57% |
 | 174 | 212 | 220 | 84.38% |
 | 178 | 216 | 205 | 82.23% |
-| 182 | 208 | 205 | 80.66% |
-| 188 | 212 | 213 | 83.01% |
-| 194 | 193 | 214 | 79.49% |
+| 182 | 212 | 210 | 82.42% |
+| 188 | 211 | 212 | 82.62% |
+| 194 | 197 | 202 | 77.93% |
 | 198 | 203 | 189 | 76.56% |
 
 ## Where things live
@@ -113,14 +113,14 @@ The comparison uses the 200-board plan before separating variants. Stone and Iro
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 36 | 36 | 18.2% | 20 |
 | Slide | 004 | 19 | 55 | 27.9% | 29 |
-| Numbered | 005 | 144 | 144 | 73.5% | 57 |
+| Numbered | 005 | 144 | 145 | 74.0% | 58 |
 | Salt | 011 | 112 | 112 | 58.9% | 46 |
 | Fool | 021 | 45 | 48 | 26.7% | 17 |
-| Sulfur | 025 | 101 | 101 | 57.4% | 49 |
+| Sulfur | 025 | 101 | 100 | 56.8% | 48 |
 | Stone | 031 | 46 | 54 | 31.8% | 24 |
 | Stamp | 041 | 21 | 34 | 21.2% | 16 |
 | Magician | 046 | 46 | 52 | 33.5% | 26 |
-| Mercury | 051 | 48 | 62 | 41.3% | 35 |
+| Mercury | 051 | 48 | 60 | 40.0% | 33 |
 | Ice | 056 | 36 | 44 | 30.3% | 31 |
 | Popess | 066 | 32 | 36 | 26.7% | 22 |
 | Cracked | 071 | 17 | 25 | 19.2% | 16 |
@@ -135,18 +135,19 @@ The comparison uses the 200-board plan before separating variants. Stone and Iro
 | Silver | 141 | 11 | 11 | 18.3% | 11 |
 | Ink | 146 | 14 | 14 | 25.5% | 14 |
 | Lovers | 151 | 4 | 5 | 10.0% | 5 |
-| Lead | 161 | 8 | 8 | 20.0% | 8 |
+| Lead | 161 | 8 | 7 | 17.5% | 7 |
 | Chariot | 171 | 10 | 10 | 33.3% | 10 |
+| Gold | 181 | — | 4 | 20.0% | 4 |
 | Justice | 191 | 3 | 4 | 40.0% | 4 |
 
-Numbered cards appear on 144 boards. Of those, 76 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 145 boards. Of those, 79 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
 | Variant | All boards | Without a rank goal | On numbered boards 101–200 |
 |---|---:|---:|---:|
-| Stamp | 34 | 13 | 16/57 |
-| Cracked | 25 | 10 | 16/57 |
-| Press | 20 | 7 | 16/57 |
-| Any special blank | 58 | 20 | 30/57 |
+| Stamp | 34 | 13 | 16/58 |
+| Cracked | 25 | 10 | 16/58 |
+| Press | 20 | 7 | 16/58 |
+| Any special blank | 58 | 20 | 30/58 |
 
 ### Balance by Arcana
 
@@ -169,6 +170,10 @@ The stamp at 042, press at 097 and Justice at 192 now follow their introductions
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Gold · 181–200
+
+The [campaign audit](../../test/blind_difficulty.dart) recorded 39,854 and 39,904 wins in two groups of 256 simulated average players, or 77.89% across 102,400 attempts. The [Justice replays](08-justice.md#replay-checks) include the results for each deal. Gold appears on four of the twenty boards since its debut. All four require a numbered supply.
 
 ### Opening refills · 001–200
 
@@ -223,9 +228,9 @@ On 129 the first layout met the overall target but made three stars too difficul
 
 ### Earlier equal rotation · 001–200
 
-The two groups won 79,471 of 102,400 simulated first attempts (77.61%), previously 78,810 (76.96%). All 200 levels fell within their individual target bands. Level 181 now opens without a second Advance demonstration. The magpie still debuts at 182. See the [companion results](#companion-playtests).
+The two groups won 79,471 of 102,400 simulated first attempts (77.61%), previously 78,810 (76.96%). All 200 levels fell within their individual target bands. This audit predates the Gold lesson. The magpie still debuts at 182. See the [companion results](#companion-playtests).
 
-The engraved English campaign replay passed at 393 × 852 logical pixels with Android styling. After retiring the 181 hint and tuning the last chapter, we replayed 181–200 again at those dimensions. We also checked the opening of 116 on the iPad simulator. This pass did not cover physical devices.
+The engraved English campaign replay passed at 393 × 852 logical pixels with Android styling. Before the Gold lesson, after tuning the last chapter, we replayed 181–200 again at those dimensions. We also checked the opening of 116 on the iPad simulator. This pass did not cover physical devices.
 
 Before this rotation, the English engraved app replay cleared 101–180 on the iPad simulator, including each preview, the winning gestures, progress and return to the path. The [touch harness](../../test/element_touch_replay.dart) used reduced motion and skipped individual cascade frame inspections. This pass did not cover Android. All 200 levels passed the [move-order checks](../../test/element_move_orders_test.dart). A saved deal retains its former board and budget through the current attempt.
 

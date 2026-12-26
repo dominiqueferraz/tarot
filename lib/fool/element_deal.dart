@@ -435,7 +435,12 @@ class ElementDeal {
             first: cards.firstOrNull?.base,
             flew: next.skip(1).any(isFlight),
             wild: cards.contains(ElementTile.wild),
-            metal: cards.any((t) => t.isCopper || t == ElementTile.mercury),
+            metal: cards.any(
+              (t) =>
+                  t.isCopper ||
+                  t == ElementTile.nugget ||
+                  t == ElementTile.mercury,
+            ),
           ))) {
             queue.add(next);
           }
@@ -850,7 +855,10 @@ class ElementDeal {
       return first.pip ||
           first.element &&
               !path.any(
-                (i) => board[i].isCopper || board[i] == ElementTile.mercury,
+                (i) =>
+                    board[i].isCopper ||
+                    board[i] == ElementTile.nugget ||
+                    board[i] == ElementTile.mercury,
               );
     }
     if (first.tracesWith(next)) return true;
@@ -966,6 +974,8 @@ class ElementDeal {
           ? _sulfurMark
           : tile.isCopper
           ? _copperMark
+          : tile == ElementTile.nugget
+          ? 1 << 9
           : tile == ElementTile.mercury
           ? _mercuryMark
           : tile == ElementTile.wild
@@ -1054,6 +1064,8 @@ class ElementDeal {
       } else if (tile != ElementTile.water &&
           tile != ElementTile.stone &&
           tile != ElementTile.lead &&
+          tile != ElementTile.gold &&
+          tile != ElementTile.nugget &&
           !tile.isIron &&
           tile != ElementTile.wild) {
         spare.add(i);
@@ -1663,6 +1675,41 @@ class ElementDeal {
     progress: Map.of(progress),
   );
 
+  void _scatterGold(Set<int> hits, int rank, Map<int, ElementTile> changes) {
+    final extra = rank >= 8
+        ? 3
+        : rank >= 5
+        ? 2
+        : 1;
+    final ingots = hits.where((i) => board[i] == ElementTile.gold).toList()
+      ..sort();
+    for (final cell in ingots) {
+      hits.remove(cell);
+      int distance(int i) =>
+          (size.columnOf(cell) - size.columnOf(i)).abs() +
+          (size.rowOf(cell) - size.rowOf(i)).abs();
+      final space =
+          [
+            for (final (i, tile) in board.indexed)
+              if (tile.pip &&
+                  !hits.contains(i) &&
+                  !changes.containsKey(i) &&
+                  !occupied(i) &&
+                  !rooted.contains(i) &&
+                  !stains.contains(i))
+                i,
+          ]..sort((a, b) {
+            final delta = distance(a) - distance(b);
+            return delta == 0 ? a.compareTo(b) : delta;
+          });
+      if (space.length < extra) continue;
+      changes[cell] = ElementTile.nugget;
+      for (final i in space.take(extra)) {
+        changes[i] = ElementTile.nugget;
+      }
+    }
+  }
+
   ElementStroke _resolve(
     ElementMove kind,
     List<int> path,
@@ -1704,6 +1751,7 @@ class ElementDeal {
                             active.board[i] != ElementTile.lovers &&
                             active.board[i] != ElementTile.justice &&
                             active.board[i] != ElementTile.chariot &&
+                            active.board[i] != ElementTile.gold &&
                             active.board[i] != ElementTile.lead,
                       )
                       .toSet()
@@ -1712,6 +1760,8 @@ class ElementDeal {
               final tile = active.board[cell];
               return (tile == ElementTile.pope && repeat == null) ||
                   tile.frozen ||
+                  tile == ElementTile.gold ||
+                  tile == ElementTile.nugget ||
                   tile.isCopper ||
                   tile == ElementTile.silver ||
                   tile == ElementTile.tin ||
@@ -1765,6 +1815,9 @@ class ElementDeal {
                   ? suit
                   : suit.filledCard(firingCard.rank - 1),
       };
+      if (level.hasGold && firingCard != null) {
+        active._scatterGold(targets, firingCard.rank, absorbed);
+      }
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
       final clear = <int>{
         ?origin,

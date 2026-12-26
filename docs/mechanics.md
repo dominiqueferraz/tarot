@@ -255,6 +255,10 @@ Vacate the source, move the card to the heart and fire it there before gravity. 
 
 ## Playable Justice
 
+**Gold.** Ingots fall intact. Only a numbered blast breaks one. Ranks 2–4 yield two nuggets, 5–7 yield three and 8–10 yield four. Use the rank at firing, including any increase from Equalize. One nugget replaces the ingot. The rest replace the nearest surviving ordinary pips before gravity, by orthogonal distance then reading order. Resolve simultaneous ingots in reading order. Skip roots, Ink, companion cells and earlier placements. If there is too little space, leave the ingot intact. Holding the card previews the first wave’s placements.
+
+Breaking Gold earns no credit. Nuggets fall and follow the usual traceable element rules, including mixed traces and board-wide shapes. A later blast, even in the same chain, can collect them. Each nugget counts once. Supply ingots in the opening and keep the quota within the yield of low ranks.
+
 **Ten.** A Ten hits every playable square along its entire row and column. Gaps remain empty. Resolve blasts, chains and blanks as for the other numbered cards. From 186 a ten-pip fill or Grow on a Nine makes a Ten.
 
 **Equalize.** Tap Justice to raise every unrooted numbered card by one rank, keeping its suit. Stop at the deal’s rank limit. Single pips stay unchanged. The tap needs at least one card that can rise. Spend Justice and one move. Upgraded cards stay in place without firing or earning rank credit. Resolve ordinary ageing, falls and Ink spread.

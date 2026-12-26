@@ -561,6 +561,7 @@ void main() {
       161: [HelpMechanic.elementLead],
       166: [HelpMechanic.elementNine],
       171: [HelpMechanic.elementAdvance],
+      181: [HelpMechanic.elementGold],
       186: [HelpMechanic.elementTen],
       191: [HelpMechanic.elementEqualize],
     };
@@ -838,6 +839,7 @@ void main() {
       s.chariotLead,
       s.chariotNine,
       s.chariotAdvance,
+      s.justiceGold,
       s.justiceTen,
       s.justiceEqualize,
     ];

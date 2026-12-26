@@ -84,6 +84,8 @@ String elementName(
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.gold => s.justiceGold,
+    ElementTile.nugget => s.justiceNugget,
     ElementTile.lead => s.chariotLead,
     ElementTile.justice => s.justiceCard,
     ElementTile.chariot => s.chariotCard,
@@ -323,6 +325,8 @@ void showElementHelp(
       (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
     if (revealed.contains(HelpMechanic.elementAdvance))
       (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
+    if (revealed.contains(HelpMechanic.elementGold))
+      (HelpMechanic.elementGold, s.justiceGold, s.justiceGoldRule),
     if (revealed.contains(HelpMechanic.elementTen))
       (HelpMechanic.elementTen, s.justiceTen, s.justiceTenRule),
     if (revealed.contains(HelpMechanic.elementEqualize))
@@ -1773,6 +1777,7 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '141' => s.loversSilverHint,
     _ when widget.puzzle.id == "146" => s.justiceInkHint,
     _ when widget.puzzle.id == "161" => s.chariotLeadHint,
+    _ when widget.puzzle.id == "181" => s.justiceGoldHint,
     ElementMove.equalize => s.justiceEqualizeRule,
     ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
@@ -2543,7 +2548,10 @@ class _ElementPageState extends State<ElementPage>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
-    ElementTile? growthAt(int i) => preview?.kind == ElementMove.equalize
+    ElementTile? growthAt(int i) =>
+        held?.resolutions.firstOrNull?.absorbed[i] == ElementTile.nugget
+        ? ElementTile.nugget
+        : preview?.kind == ElementMove.equalize
         ? preview!.resolutions.first.absorbed[i]
         : preview?.kind == ElementMove.grow && preview!.cells.contains(i)
         ? tiles[i].grown
@@ -2593,6 +2601,12 @@ class _ElementPageState extends State<ElementPage>
         );
       }
       if (growthAt(i) case final promoted?) {
+        if (promoted == ElementTile.nugget) {
+          return s.labelWithDetail(
+            elementName(s, tiles[i], tradition),
+            s.justiceNugget,
+          );
+        }
         final growth = s.labelWithDetail(
           s.orchardGrow,
           elementName(s, promoted),
@@ -3000,7 +3014,9 @@ class _ElementPageState extends State<ElementPage>
                                         growthAt(i)!,
                                         widget.artwork,
                                         key: ValueKey(
-                                          'grow-preview-${size.cellLabel(i)}',
+                                          growthAt(i) == ElementTile.nugget
+                                              ? 'nugget-preview-${size.cellLabel(i)}'
+                                              : 'grow-preview-${size.cellLabel(i)}',
                                         ),
                                       )
                                     : lift && areaPreview.contains(i)
@@ -3447,7 +3463,9 @@ class ElementGlyph extends StatelessWidget {
     if (tile == ElementTile.chariot) {
       return const ArcanaSymbol(DisplayCard.chariot);
     }
-    if (tile == ElementTile.lead ||
+    if (tile == ElementTile.gold ||
+        tile == ElementTile.nugget ||
+        tile == ElementTile.lead ||
         tile == ElementTile.silver ||
         tile == ElementTile.tin) {
       return CustomPaint(
@@ -3896,6 +3914,7 @@ class _ElementSign extends CustomPainter {
     if (tile.traceableElement ||
         tile == ElementTile.tin ||
         tile == ElementTile.lead ||
+        tile == ElementTile.gold ||
         tile == ElementTile.silver) {
       return _ElementSign(tile.base);
     }
@@ -3935,6 +3954,11 @@ class _ElementSign extends CustomPainter {
           ..lineTo(.13, .055)
           ..moveTo(.065, -.14)
           ..lineTo(.065, .14);
+      case ElementTile.gold:
+      case ElementTile.nugget:
+        sign
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .114))
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .018));
       case ElementTile.lead:
         sign
           ..moveTo(-.06, -.14)

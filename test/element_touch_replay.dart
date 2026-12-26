@@ -1255,6 +1255,12 @@ Future<void> replayElementChapter(
         final sulfurGuide = puzzle.id == '025' && deal.lesson != null;
         if (sulfurGuide) BoardUiHarness.verifySulfurGuide(tester, deal);
         final drag = await tester.startGesture(center(cells.first));
+        if (puzzle.id == '181' && deal.moves == 0) {
+          await tester.pump();
+          for (final cell in ['E2', 'E4', 'F4']) {
+            expect(find.byKey(Key('nugget-preview-$cell')), findsOneWidget);
+          }
+        }
         if (sulfurGuide) {
           await tester.pump();
           expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
