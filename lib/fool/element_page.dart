@@ -1997,19 +1997,30 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
-  HintPlacement _hintPlacement(List<int> cells) {
+  HintPlacement _hintPlacement(
+    List<int> cells,
+    double pitch, {
+    double inset = .15,
+    Iterable<int> sideCards = const [],
+  }) {
     final xs = cells.map(deal.size.columnOf), ys = cells.map(deal.size.rowOf);
-    final right = xs.reduce(math.max) + .85;
-    final left = xs.reduce(math.min) + .15;
+    final columns = xs.followedBy(sideCards.map(deal.size.columnOf));
+    final right = columns.reduce(math.max) + 1.0 - inset;
+    final left = columns.reduce(math.min) + inset;
     final y = (ys.reduce(math.min) + ys.reduce(math.max) + 1) / 2;
-    if (deal.size.columns - right >= 2.6) {
-      return (x: right, y: y, tail: HintTail.left);
+    final bottom = ys.reduce(math.max) + 1.0 - inset,
+        top = ys.reduce(math.min) + inset;
+    final spaceRight = deal.size.columns - right;
+    final side = math.max(left, spaceRight);
+    final vertical = math.max(top, deal.size.rows - bottom);
+    if (side >= 2.6 && (side * pitch >= 220 || vertical < 2.6)) {
+      return spaceRight >= left
+          ? (x: right, y: y, tail: HintTail.left)
+          : (x: left, y: y, tail: HintTail.right);
     }
-    if (left >= 2.6) return (x: left, y: y, tail: HintTail.right);
-    final bottom = ys.reduce(math.max) + .85, top = ys.reduce(math.min) + .15;
     final below = deal.size.rows - bottom >= top;
     return (
-      x: (left + right) / 2,
+      x: (xs.reduce(math.min) + xs.reduce(math.max) + 1) / 2,
       y: below ? bottom : top,
       tail: below ? HintTail.top : HintTail.bottom,
     );
@@ -2486,6 +2497,9 @@ class _ElementPageState extends State<ElementPage>
                 cell,
           }
         : const <int>{};
+    final sideCards = guided?.kind == ElementMove.rectangle
+        ? guided!.cells.where((i) => deal.board[i].numbered)
+        : const <int>[];
     final guidePlacement = guided == null
         ? null
         : _hintPlacement(
@@ -2503,12 +2517,12 @@ class _ElementPageState extends State<ElementPage>
                   ]
                 : [
                     ...guided.path,
-                    if (guided.kind == ElementMove.rectangle)
-                      ...guided.cells.where((i) => deal.board[i].numbered),
                     if (guided.kind == ElementMove.trace) ...guided.cells,
                     ...?guided.resolutions.firstOrNull?.absorbed.keys,
                     ...watchedSulfur,
                   ],
+            pitch,
+            sideCards: sideCards,
           );
     Offset centerOf(int i) =>
         Offset((size.columnOf(i) + .5) * pitch, (size.rowOf(i) + .5) * pitch);
@@ -3339,17 +3353,7 @@ class _ElementPageState extends State<ElementPage>
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
-                    placement: (
-                      x:
-                          size.columnOf(animalCell) +
-                          (size.columnOf(animalCell) < size.columns / 2
-                              ? 1.0
-                              : 0.0),
-                      y: size.rowOf(animalCell) + .5,
-                      tail: size.columnOf(animalCell) < size.columns / 2
-                          ? HintTail.left
-                          : HintTail.right,
-                    ),
+                    placement: _hintPlacement([animalCell], pitch, inset: 0),
                     explanation: deal.animal!.words(s).hint,
                   ),
                 ),
@@ -3358,6 +3362,7 @@ class _ElementPageState extends State<ElementPage>
                   child: GuideHint(
                     pitch: pitch,
                     placement: guidePlacement!,
+                    centerTail: sideCards.isNotEmpty,
                     explanation:
                         _showSuggestions &&
                             widget.puzzle.id == ArcanaReserve.debut

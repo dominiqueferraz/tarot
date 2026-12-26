@@ -37,6 +37,8 @@ final bodyType = labelType.copyWith(
   letterSpacing: .15,
 );
 
+final tooltipType = bodyType.copyWith(fontSize: 16, height: 1.35);
+
 TextStyle controlType(double size, {Color color = ink}) => labelType.copyWith(
   color: color,
   fontSize: size,

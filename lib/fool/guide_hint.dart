@@ -30,24 +30,17 @@ class GuideHint extends StatelessWidget {
     final (:x, :y, :tail) = placement;
     final anchor = Offset(x * pitch, y * pitch);
     final hasActions = actions.isNotEmpty;
-    final insets = hasActions
-        ? const EdgeInsets.symmetric(horizontal: 16, vertical: 14)
-        : const EdgeInsets.fromLTRB(10, 7, 11, 8);
     final text = Text(
       explanation,
       textAlign: hasActions ? TextAlign.center : TextAlign.start,
       textWidthBasis: TextWidthBasis.longestLine,
-      style: labelType.copyWith(
-        fontSize: hasActions ? 16 : BoardStyle.hintTypeSize,
-        height: 1.22,
-        letterSpacing: 0,
-      ),
+      style: tooltipType,
     );
     final message = leading == null
         ? text
         : Row(
             mainAxisSize: MainAxisSize.min,
-            spacing: 6,
+            spacing: 10,
             children: [
               leading!,
               Flexible(child: text),
@@ -56,12 +49,7 @@ class GuideHint extends StatelessWidget {
     return IgnorePointer(
       ignoring: !hasActions,
       child: CustomSingleChildLayout(
-        delegate: _HintPosition(
-          anchor,
-          tail,
-          hasActions: hasActions,
-          centerTail: centerTail,
-        ),
+        delegate: _HintPosition(anchor, tail, centerTail: centerTail),
         child: Semantics(
           container: true,
           liveRegion: true,
@@ -70,7 +58,7 @@ class GuideHint extends StatelessWidget {
             painter: _HintOutline(tail),
             child: Padding(
               padding:
-                  insets +
+                  BoardStyle.hintPadding +
                   EdgeInsets.fromLTRB(
                     tail == HintTail.left ? BoardStyle.hintTail : 0,
                     tail == HintTail.top ? BoardStyle.hintTail : 0,
@@ -113,14 +101,8 @@ class GuideHint extends StatelessWidget {
 }
 
 class _HintPosition extends SingleChildLayoutDelegate {
-  const _HintPosition(
-    this.anchor,
-    this.tail, {
-    required this.hasActions,
-    required this.centerTail,
-  });
+  const _HintPosition(this.anchor, this.tail, {required this.centerTail});
 
-  final bool hasActions;
   final bool centerTail;
 
   final Offset anchor;
@@ -136,12 +118,10 @@ class _HintPosition extends SingleChildLayoutDelegate {
         2 *
             (math.min(anchor.dx, board.width - anchor.dx) -
                 BoardStyle.hintMargin),
-      _ when hasActions => board.width - BoardStyle.hintMargin * 2,
-      _ => board.width * .63,
+      _ => board.width - BoardStyle.hintMargin * 2,
     };
-    final maxWidth = hasActions ? 280.0 : BoardStyle.hintWidth;
     return BoxConstraints(
-      maxWidth: math.max(0, math.min(span, maxWidth)),
+      maxWidth: math.max(0, math.min(span, BoardStyle.hintWidth)),
       maxHeight: math.max(0, board.height - BoardStyle.hintMargin * 2),
     );
   }
@@ -177,7 +157,6 @@ class _HintPosition extends SingleChildLayoutDelegate {
   bool shouldRelayout(_HintPosition oldDelegate) =>
       anchor != oldDelegate.anchor ||
       tail != oldDelegate.tail ||
-      hasActions != oldDelegate.hasActions ||
       centerTail != oldDelegate.centerTail;
 }
 

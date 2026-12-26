@@ -507,6 +507,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
           surface: paper,
           onSurface: ink,
         ),
+        tooltipTheme: TooltipThemeData(
+          textStyle: tooltipType.copyWith(color: paper),
+          padding: BoardStyle.hintPadding,
+          constraints: const BoxConstraints(maxWidth: BoardStyle.hintWidth),
+        ),
         scaffoldBackgroundColor: paper,
         splashFactory: InkRipple.splashFactory,
       ),

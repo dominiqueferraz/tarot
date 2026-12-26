@@ -59,8 +59,8 @@ abstract final class BoardStyle {
   static const hitRadius = .42;
   static const hintTail = 7.0;
   static const hintMargin = 4.0;
-  static const hintWidth = 208.0;
-  static const hintTypeSize = 13.0;
+  static const hintWidth = 300.0;
+  static const hintPadding = EdgeInsets.symmetric(horizontal: 16, vertical: 12);
   static const fadeHaloRadius = 24.0;
   static const fadeHaloTravel = 12.0;
   static const fadeHaloStroke = 3.0;

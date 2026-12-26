@@ -8,7 +8,7 @@ import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart'
-    show MaterialLocalizations, SwitchListTile;
+    show MaterialLocalizations, SwitchListTile, Theme;
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/help_progress.dart';
@@ -162,6 +162,43 @@ void main() {
       },
     );
   }
+  testWidgets('opening hint and control tooltips share readable spacing', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 740);
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        unlockedPuzzle: '001',
+      ),
+    );
+    await openPhase(tester, '001');
+    final bubble = find.byKey(const Key('fool-help-bubble'));
+    final context = tester.element(bubble);
+    final tooltip = Theme.of(context).tooltipTheme;
+    final message = find.text(
+      AppLocalizations.of(context)!.elementTraceIntoSquare,
+    );
+    final style = tester.widget<Text>(message).style!;
+    expect(style.fontSize, 16);
+    expect(style.fontSize, tooltip.textStyle!.fontSize);
+    expect(style.height, tooltip.textStyle!.height);
+    final bounds = tester.getRect(bubble);
+    final text = tester.getRect(message);
+    expect(tooltip.constraints!.maxWidth, 300);
+    expect(bounds.width, lessThanOrEqualTo(tooltip.constraints!.maxWidth));
+    expect(bounds.width - text.width, greaterThanOrEqualTo(32 - 1e-6));
+    expect(bounds.height - text.height, greaterThanOrEqualTo(24 - 1e-6));
+    expect(
+      tooltip.padding,
+      const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+    );
+  });
+
   testWidgets('022 points the first missed roll hint at the gauge', (
     tester,
   ) async {
