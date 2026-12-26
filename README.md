@@ -97,7 +97,7 @@ Preview checkout-specific caches and Xcode intermediates with `bin/storage clean
 
 For each new level, check its intended music in `test/campaign_audio_test.dart` against the cue in `lib/campaign/cascade_audio.dart` and the bundled FLAC file. The archive checks use macOS AVFoundation to decode audio and reject empty or silent files.
 
-Before building, `bin/archive` runs `bin/check-archive` to check campaign cues, chapter artwork, cards, guides, campaign replays and the README level count. Run it separately to diagnose failures without creating an archive or counting a test build. Extend `bin/check-archive` when adding release checks. Use `bin/archive --skip-checks` to bypass these checks for one build. Archive verification still runs.
+`bin/archive` builds and verifies the archive without running tests. Run `swift bin/check-audio.swift assets/audio/*.flac` to check audio files separately.
 
 The Xcode scheme uses the project’s Flutter launcher to rewrite sibling header imports in the generated `Flutter.framework` to `<Flutter/Header.h>` before signing. The launcher can drop this patch once Flutter ships [framework-style imports](https://github.com/flutter/flutter/issues/60025).
 
