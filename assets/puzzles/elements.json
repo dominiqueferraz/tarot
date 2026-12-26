@@ -11,6 +11,12 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "52": {
+      "174": {"refillSeeds": [2424592106, 3156701593, 3724534526, 94924957, 232565521, 3675230960, 3564852147, 3613965158, 4243013160, 2105059705, 2253357984, 2963288045]},
+      "170": {"board": ["SOSCCIWr", ".OjCCIHO", "WOWCW.SS", "CWWCCR_O", "W.CWWOWC", "WWrjCSS.", "OCCOSCCS"], "moves": 24},
+      "199": {"board": ["..CROOSS", "WCWOOCO#1", "SW.W.SC_", "SBWOWOBC", "_SW.C.SW", "WOWMWCOO", "CWOOWO.."], "moves": 16},
+      "212": {"board": [".OSWSC..", "WCWSSjW.", "WSOOIrSC", "WOZCSWS_", ".SCWOCOO", "WCOIIWW.", ".rWWSO.."]}
+    },
     "50": {
       "027": {"saltEvery": 7, "goals": {"a": 5, "u": 8, "4": 3}, "saltStock": 5, "refillSeeds": []},
       "028": {"moves": 29, "refillSeeds": []},
@@ -7425,11 +7431,11 @@
       "textKey": "chariot170",
       "board": [
         "SOSCCIWr",
-        ".OjCCIHO",
+        ".OCCCIHO",
         "WOWCW.SS",
         "CWWCCR_O",
         "W.CWWOWC",
-        "WWrjCSS.",
+        "WWrtCSS.",
         "OCCOSCCS"
       ],
       "openingValues": {
@@ -7446,7 +7452,7 @@
       "seed": 53550,
       "maxRank": 9,
       "lesson": [],
-      "moves": 24,
+      "moves": 21,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -7572,7 +7578,7 @@
         "u": 6,
         "C": 23
       },
-      "refillSeeds": [2424592106, 3156701593, 3724534526, 94924957, 232565521, 3675230960, 3564852147, 3613965158, 4243013160, 2105059705, 2253357984, 2963288045],
+      "refillSeeds": [2424592106, 3156701593, 3724534526, 94924957, 232565521, 3675230960, 614764820, 1892623381, 1468421825, 1524527695, 2695649522, 2316493469],
       "seed": 54810,
       "maxRank": 0,
       "lesson": [],
@@ -8412,7 +8418,7 @@
         "..CROOSS",
         "WCWOOCO#1",
         "SW.W.SC_",
-        "SBWOWOBC",
+        "StWOWOzC",
         "_SW.C.SW",
         "WOWMWCOO",
         "CWOOWO.."
@@ -8429,7 +8435,7 @@
       "seed": 92299,
       "maxRank": 10,
       "lesson": [],
-      "moves": 16,
+      "moves": 18,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8842,7 +8848,7 @@
       "textKey": "hermit212",
       "board": [
         ".OSWSC..",
-        "WCWSSjW.",
+        "WCWSqjW.",
         "WSOOIrSC",
         "WOZCSWS_",
         ".SCWOCOO",

@@ -30,6 +30,19 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('a saved deal keeps its opening until the next rotation', () {
+    final d = ActiveDeal.restore(
+      '[14,"212",[],null,52,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      211,
+      null,
+    )!;
+    final cell = d.elements.size.parseCell('E2');
+    expect(d.elements.board[cell], ElementTile.sword);
+    d.restart();
+    expect(d.elements.board[cell], ElementTile.gold);
+  });
+
   test(
     'pre-reaction deals keep their Mercury lesson and rules until retry',
     () {

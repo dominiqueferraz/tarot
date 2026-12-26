@@ -1,31 +1,80 @@
+import csv
+import io
 import random
 import unittest
 
-from bin.mechanic_rotation import draw, rotation
+from bin.mechanic_balance import audit, trajectory
+from bin.mechanic_rotation import directory, load_plan, priority, registry, rotation, validate_rates
 
 
 def schedule(**debuts):
     return {
         name: {"kind": "obstacle" if name == "ink" else "element",
-               "requires": "", "debut": debut}
+               "requires": "", "debut": debut, "boards20": 3, "uses20": 2}
         for name, debut in debuts.items()
     }
 
 
 class MechanicRotationTest(unittest.TestCase):
-    def test_one_ticket_per_eligible_mechanic(self):
-        class Ticket:
-            def __init__(self, index):
-                self.index = index
+    def test_a_streak_cannot_bank_credit_for_a_later_gap(self):
+        rule = dict(kind="element", debut=1, boards20=4, uses20=2)
+        rows = {i: ["salt"] if i <= 5 else [] for i in range(1, 21)}
+        samples = {i: (10, {"salt": 8} if rows[i] else {}, {}) for i in rows}
+        series = list(trajectory(rows, samples, "salt", rule))
+        self.assertGreater(series[-1]["uses"], series[-1]["expected_uses"])
+        self.assertAlmostEqual(series[-1]["use_gap"], 1.5)
+        self.assertAlmostEqual(series[-1]["board_gap"], 3)
 
-            def randrange(self, size):
-                if size != 4:
-                    raise AssertionError(size)
-                return self.index
+    def test_arcana_are_never_drawn_or_due_after_unlock(self):
+        rules = registry()
+        arcana = {k for k, v in rules.items() if v["kind"] == "arcana"}
+        rows = load_plan()
+        for n in range(221, 251):
+            fixed, drawn = rotation(rows, n, None, [], set(), random.Random(n), rules)
+            rows[n] = fixed + drawn
+            self.assertTrue(arcana.isdisjoint(rows[n]))
+        fixed, _ = rotation(rows, 251, None, ["justice"], set(), random.Random(1), rules)
+        self.assertTrue({"justice", "numbered"}.issubset(fixed))
 
-        pool = ["salt", "sulfur", "stamp", "pope"]
-        picks = [draw(pool + ["salt", "stamp"], 1, Ticket(i))[0] for i in range(4)]
-        self.assertCountEqual(picks, pool)
+    def test_low_arcana_activation_is_observational(self):
+        rows = {i: ["fool", "tin"] for i in range(221, 261)}
+        samples = {i: (128, {}, {}) for i in rows}
+        rules = {k: dict(v, debut=221) for k, v in registry().items() if k in rows[221]}
+        failures = audit(rows | {i: [] for i in range(1, 221)}, samples, rules, io.StringIO())
+        self.assertEqual(len(failures), 1)
+        self.assertIn("tin", failures[0])
+        self.assertIn("improve use", failures[0])
+
+    def test_extended_plan_keeps_older_mechanics_in_rotation(self):
+        rows = load_plan()
+        rules = registry()
+        for i in range(len(rows) + 1, len(rows) + 101):
+            fixed = ["companion"] if i % 5 == 2 else []
+            required, optional = rotation(rows, i, None, fixed, set(), random.Random(i))
+            rows[i] = required + optional
+        samples = {i: (1, dict.fromkeys(row, 1), {}) for i, row in rows.items()}
+        self.assertEqual(audit(rows, samples, rules, io.StringIO()), [])
+
+    def test_new_entity_does_not_dilute_existing_rates(self):
+        rows = load_plan()
+        rules = registry()
+        before = priority(rows, "tin", 221, rules["tin"])
+        rules.update(schedule(future=221))
+        validate_rates(rules)
+        self.assertEqual(before, priority(rows, "tin", 221, rules["tin"]))
+        self.assertIn("future", rotation(rows, 221, 5, [], set(), random.Random(1), rules)[0])
+        rules["future"]["boards20"] = 20
+        rules.update(schedule(extra=221, another=222))
+        with self.assertRaisesRegex(ValueError, "slots"):
+            validate_rates(rules)
+
+    def test_seeded_draw_prefers_underused_and_ignores_future_boards(self):
+        rows = {i: ["salt"] for i in range(1, 11)}
+        rows[11] = ["silver"]
+        rules = schedule(salt=1, silver=1)
+        for seed in range(10):
+            self.assertEqual(rotation(rows, 11, 1, [], set(), random.Random(seed), rules)[1],
+                             ["silver"])
 
     def test_debut_and_repeat_hold_one_slot_each(self):
         rows = {1: ["salt", "stamp"], 2: ["salt"]}
@@ -55,6 +104,19 @@ class MechanicRotationTest(unittest.TestCase):
         rows[25] = ["ink"]
         self.assertEqual(rotation(rows, 26, 1, [], set(), random.Random(1), rules)[0], [])
 
+    def test_element_returns_after_nineteen_absences_with_its_supply(self):
+        rules = schedule(numbered=1, gold=181, salt=1)
+        rules["numbered"]["kind"] = "card"
+        rules["gold"]["requires"] = "numbered"
+        rows = {i: ["salt"] for i in range(181, 218)}
+        for i in (181, 182, 186, 197):
+            rows[i] += ["gold", "numbered"]
+        self.assertEqual(rotation(rows, 216, 1, [], set(), random.Random(0), rules)[0], [])
+        fixed, _ = rotation(rows, 217, 2, [], set(), random.Random(0), rules)
+        self.assertCountEqual(fixed, ["gold", "numbered"])
+        with self.assertRaises(ValueError):
+            rotation(rows, 217, 2, [], {"gold"}, random.Random(0), rules)
+
     def test_cannot_exclude_a_debut(self):
         with self.assertRaises(ValueError):
             rotation({1: ["salt"]}, 1, 1, [], {"salt"}, random.Random(1), schedule(salt=1))
@@ -68,9 +130,10 @@ class MechanicRotationTest(unittest.TestCase):
         self.assertEqual(rotation({}, 203, 1, [], set(), random.Random(0), rules)[0], [])
 
     def test_numbered_is_optional_and_rank_practice_is_reserved(self):
+        with (directory / "mechanic-plan.csv").open() as source:
+            rows = {int(r["level"]): r["mechanics"].split() for r in csv.DictReader(source)}
         for level in (23, 24, 61, 62, 86, 87, 126, 127, 147, 148, 166, 167, 186, 187):
-            rows = {i: [] for i in range(1, level)}
-            fixed, _ = rotation(rows, level, 5 if level > 24 else 3, [], set(), random.Random(1))
+            fixed, _ = rotation(rows, level, None, [], set(), random.Random(1))
             self.assertIn("numbered", fixed)
         rules = schedule(numbered=1, salt=1, sulfur=1, tin=1)
         rules["tin"]["requires"] = "numbered"
@@ -105,27 +168,12 @@ class MechanicRotationTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             rotation({}, 30, 2, [], {"numbered"}, random.Random(4), rules)
 
-    def test_variants_share_the_open_slot_odds_and_respect_supply(self):
-        rules = schedule(numbered=1, salt=1, copper=1, lead=1, slope=1, seal=1)
+    def test_due_variants_respect_supply_without_displacing_core(self):
+        rules = schedule(numbered=1, salt=1, slope=1, seal=1)
         rules["slope"]["kind"] = "fixed_variant"
         rules["seal"].update(kind="card_variant", requires="numbered")
-
-        class Ticket:
-            def __init__(self, ticket):
-                self.ticket = ticket
-
-            def randrange(self, size):
-                if size != 3:
-                    raise AssertionError(size)
-                return self.ticket
-
-        for supply in (True, False):
-            for ticket in range(3):
-                fixed, drawn = rotation({}, 35, 1 + int(supply),
-                                        ["numbered"] if supply else [],
-                                        set() if supply else {"numbered"},
-                                        Ticket(ticket), rules)
-                self.assertEqual("numbered" in fixed, supply)
-                self.assertEqual("slope" in drawn, ticket == 0)
-                self.assertEqual("seal" in drawn, supply and ticket == 0)
-                self.assertEqual(len(set(drawn) & {"salt", "copper", "lead"}), 1)
+        rows = {i: ["salt", "slope"] for i in range(1, 10)}
+        _, drawn = rotation(rows, 10, 2, ["numbered"], set(), random.Random(1), rules)
+        self.assertCountEqual(drawn, ["salt", "seal"])
+        _, drawn = rotation(rows, 10, 1, [], {"numbered"}, random.Random(1), rules)
+        self.assertEqual(drawn, ["salt"])

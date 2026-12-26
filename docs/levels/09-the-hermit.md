@@ -19,7 +19,7 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 | 209 · The Cave. Look for a dry passage. | Combination | Phosphorus, Sulfur, Coins | Popess | The Popess at B3 collects a Coin and a Sulfur. Clearing B4–B5 first turns the book towards the column. |
 | 210 · The Silver Thread. Follow the gleam uphill. | Hard | Lead, Silver, Swords | Magician | The Ten at E3 collects two Silver and delivers one ingot. Spend the Magician first for a choice of sweeps. |
 | 211 · The Hermit. Meet the lighthouse keeper. | Solitude debut | Phosphorus, Sulfur, Swords | Hermit | Tap E4 for seven isolated Swords or take the adjacent pair at E3–E2 and keep the lantern for the next fall. |
-| 212 · The Spare Key. Open the iron gate. | Practice | Copper, Wands | Hermit | Use C4 for six Wands or start with D3–C3 and look for an outline that fires a number across the Iron. |
+| 212 · The Spare Key. Open the iron gate. | Practice | Copper, Wands | Hermit | Spend the Hermit at C4 or start with the Ten at D2. Split Gold to create a pair of nuggets. |
 | 213 · The Oil Store. Fill the oil cans. | Reprise | Sulfur, Salt, Coins | Chariot | Work from F5 to F7 to change the cards beside Mercury or use Advance to collect the powder before it burns. |
 | 214 · The Sea Chart. Find the missing boat’s route. | Moth | Moth, Phosphorus, Copper, Cups | — | Follow B3–B4–C4–D4 for a Cup and a black crystal. Flying to B1 avoids the Ink but leaves the crystal behind. |
 | 215 · The Lamp Room. Pack a spare wick. | Combination | Salt, Copper, Phosphorus | — | Use D5–E5 to work under the crystals, or trace D6–D7 to collect both grains before they harden. |
@@ -35,18 +35,18 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 201 | 25 / 16 | 15 / 12 / 12 | — | 13 | 3 Phosphorus, 2 Sulfur, 10 Cups | 25 | — | 15 · 1 · F2 ↔ C3 | 207 / 205 |
+| 201 | 25 / 16 | 15 / 12 / 12 | — | 13 | 3 Phosphorus, 2 Sulfur, 10 Cups | 25 | — | 15 · 1 · F2 ↔ C3 | 208 / 205 |
 | 202 | 24 / 16 | 10 / 9 / 12 | — | — | 3 Lead, 3 Phosphorus | 24 | 14 / 11 / 14 / 16 / 10 / 14 | 11 · 1 · B3 B4 C4 C5 D5 E5 F5 F6 ↔ G4 H4 | 211 / 222 |
 | 203 | 25 / 16 | 16 / 18 / 17 | — | — | 3 Sulfur, 7 Swords | 25 | — | 16 · 1 · F5 F4 F3 G3 ↔ C3 D3 D4 | 209 / 201 |
 | 204 | 24 / 16 | 15 / 16 / 8 | — | — | 1 Tin, 24 Cups | 24 | — | 15 · 2 · F6 G6 ↔ D7 | 203 / 217 |
-| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 121 / 125 |
+| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 122 / 126 |
 | 206 | 30 / 20 | 16 / 20 / 23 | — | — | 19 Coins | 30 | — | 16 · 1 · B4 C4 C5 B5 B4 ↔ G6 G7 | 205 / 208 |
 | 207 | 30 / 20 | 11 / 18 / 15 | — | 19 | 7 Salt, 4 Copper, 3 Phosphorus | 30 | — | 18 · 8 · E2 E1 ↔ E7 F7 | 208 / 218 |
 | 208 | 25 / 16 | 11 / 12 / 13 | — | 12 | 3 Phosphorus, 8 Coins | 25 | 16 / 16 / 19 / 19 | 16 · 1 · G3 G2 G1 ↔ B4 A4 A5 A6 | 202 / 203 |
 | 209 | 25 / 16 | 16 / 22 / 22 | — | — | 3 Phosphorus, 4 Sulfur, 7 Coins | 25 | — | 16 · 1 · C1 C2 ↔ G5 H5 | 205 / 200 |
-| 210 | 16 / 10 | 7 / 16 / 11 | — | — | 1 Lead | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 129 / 147 |
+| 210 | 16 / 10 | 7 / 16 / 11 | — | — | 1 Lead | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 128 / 147 |
 | 211 | 24 / 16 | 15 / 20 / 21 | — | 20 | 2 Phosphorus, 4 Sulfur, 25 Swords | 24 | — | 15 · 1 · E4 ↔ C7 D7 | 203 / 206 |
-| 212 | 24 / 16 | 13 / 11 / 11 | — | — | 5 Copper, 17 Wands | 24 | — | 13 · 1 · D2 ↔ A3 A4 | 206 / 214 |
+| 212 | 24 / 16 | 15 / 20 / 10 | — | — | 7 Copper, 14 Wands | 24 | — | 15 · 1 · D2 ↔ A3 A4 | 223 / 212 |
 | 213 | 35 / 23 | 10 / 15 / 17 | — | 22 | 7 Sulfur, 7 Salt | 35 | — | 10 · 1 · D4 ↔ B5 B6 | 197 / 195 |
 | 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 208 / 197 |
 | 215 | 24 / 16 | 15 / 21 / 17 | — | 20 | 9 Salt, 7 Copper, 3 Phosphorus | 24 | — | 15 · 1 · E4 F4 F5 ↔ D6 D7 | 213 / 213 |

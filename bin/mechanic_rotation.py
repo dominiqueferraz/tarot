@@ -4,16 +4,6 @@ import random
 from pathlib import Path
 
 
-def draw(pool, count, rng):
-    remaining = list(dict.fromkeys(pool))
-    if not 0 <= count <= len(remaining):
-        raise ValueError(f"Cannot draw {count} mechanics from {len(remaining)} choices")
-    result = []
-    for _ in range(count):
-        result.append(remaining.pop(rng.randrange(len(remaining))))
-    return result
-
-
 directory = Path(__file__).resolve().parents[1] / "docs/levels"
 
 
@@ -28,10 +18,76 @@ def registry():
     rules = {r["mechanic"]: r for r in records}
     if len(rules) != len(records):
         raise ValueError("Duplicate scheduled mechanic")
+    validate_rates(rules)
     return rules
 
 
 VARIANTS = {"fixed_variant", "card_variant"}
+
+
+def validate_rates(rules):
+    total = 0
+    for name, rule in rules.items():
+        if rule["kind"] == "arcana":
+            if rule["boards20"] or rule["uses20"]:
+                raise ValueError(f"Arcana cannot have rotation targets: {name}")
+            continue
+        boards = float(rule["boards20"])
+        if not 0 < float(rule["uses20"]) <= boards:
+            raise ValueError(f"Invalid use rate for {name}")
+        if not 0 < boards <= 20:
+            raise ValueError(f"Invalid appearance or use rate for {name}")
+        dependency = rule["requires"]
+        if dependency and boards > float(rules[dependency]["boards20"]):
+            raise ValueError(f"{name} needs more {dependency} boards")
+        if rule["kind"] not in VARIANTS:
+            total += boards
+    if total > 100:
+        raise ValueError(f"Core targets need {total:g} slots per 20 levels, exceeding 100")
+
+
+def load_plan():
+    with (directory / "mechanic-plan.csv").open() as source:
+        return {int(r["level"]): r["mechanics"].split() for r in csv.DictReader(source)}
+
+
+def priority(rows, name, level, rule):
+    rate = float(rule["boards20"]) / 20
+    debt = 0
+    for i in range(int(rule["debut"]), level):
+        debt = max(-0.5, min(1.25, debt + rate - int(name in rows.get(i, ()))))
+    return min(1.5, debt + rate)
+
+
+def paced_draw(rows, level, rules, required, eligible, variants, slots, rng):
+    scores = {}
+    previous = set(rows.get(level - 1, ()))
+    for m in sorted(set(eligible) | variants):
+        score = priority(rows, m, level, rules[m])
+        scores[m] = score - (0.25 if m in previous else 0) + rng.random() * 0.1
+    options = []
+    for numbered in (False, True):
+        if "numbered" in required and not numbered:
+            continue
+        if numbered and "numbered" not in required and "numbered" not in eligible:
+            continue
+        selected = ["numbered"] if numbered and "numbered" not in required else []
+        pool = [m for m in eligible if m != "numbered" and
+                (not rules[m]["requires"] or rules[m]["requires"] in required.union(selected))]
+        count = slots - len(selected)
+        if not 0 <= count <= len(pool):
+            continue
+        selected.extend(sorted(pool, key=scores.get, reverse=True)[:count])
+        core = required.union(selected)
+        extras = [m for m in sorted(variants) if scores[m] >= 0.5 and
+                  (not rules[m]["requires"] or rules[m]["requires"] in core)]
+        if extras:
+            extras = [max(extras, key=scores.get)]
+        benefit = sum(scores[m] for m in selected)
+        options.append((benefit, selected + extras))
+    if not options:
+        raise ValueError("No feasible combination with the required supply")
+    return max(options)[1]
 
 
 def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
@@ -45,12 +101,16 @@ def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
     for m in sorted(unlocked):
         start = debuts[m]
         age = level - start
-        if rules[m]["kind"] == "layout" and age != 0:
+        if rules[m]["kind"] in {"layout", "arcana"} and age != 0:
             if m in fixed or m in rows.get(level, ()) and m not in unavailable:
                 required.add(m)
             else:
                 unlocked.remove(m)
             continue
+        if (rules[m]["kind"] == "element" or m == "iron") and age >= 20:
+            history = range(level - 19, level)
+            if all(i in rows and m not in rows[i] for i in history):
+                required.add(m)
         if age in (0, 1):
             required.add(m)
         if rules[m]["kind"] != "layout" and age in (15, 24):
@@ -83,24 +143,10 @@ def rotation(rows, level, size, fixed, unavailable, rng, rules=None):
         size = min(len(eligible) + len(core_required), max(len(core_required), target))
     if not 0 <= size - len(core_required) <= len(eligible):
         raise ValueError("Slot count conflicts with required or available mechanics")
-    chosen = []
     slots = size - len(core_required)
-    if "numbered" in eligible:
-        independent = [m for m in eligible if not rules[m]["requires"]]
-        if rng.randrange(len(independent)) < slots:
-            chosen.append("numbered")
-        eligible.remove("numbered")
-    pool = [m for m in eligible if not rules[m]["requires"] or
-            rules[m]["requires"] in required.union(chosen)]
-    open_slots = slots - len(chosen)
-    chosen.extend(draw(pool, open_slots, rng))
-    for m in sorted(variants - required - unavailable):
-        dependency = rules[m]["requires"]
-        if dependency and dependency not in required.union(chosen):
-            continue
-        if open_slots and rng.randrange(len(pool)) < open_slots:
-            chosen.append(m)
-    return sorted(required), chosen
+    return sorted(required), paced_draw(
+        rows, level, rules, required, eligible, variants - required - unavailable, slots, rng
+    )
 
 
 def main():
@@ -111,9 +157,7 @@ def main():
     parser.add_argument("--fixed", nargs="*", default=[])
     parser.add_argument("--exclude", nargs="*", default=[])
     args = parser.parse_args()
-    report = directory / "mechanic-plan.csv"
-    with report.open() as source:
-        rows = {int(r["level"]): r["mechanics"].split() for r in csv.DictReader(source)}
+    rows = load_plan()
     if not 1 <= args.level <= len(rows) + 1:
         parser.error("Choose an existing level or the next campaign level")
     try:

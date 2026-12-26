@@ -65,6 +65,11 @@ void main() {
     for (final r in registry)
       if (const {'card_variant', 'fixed_variant'}.contains(r[2])) r.first,
   };
+  final arcana = {
+    for (final r in registry)
+      if (r[2] == 'arcana') r.first,
+  };
+  final rotation = [for (final mix in mixes) mix.difference(arcana)];
   final core = [for (final mix in mixes) mix.difference(variants)];
   test('all board families and ranks have a schedule before authoring', () {
     final plan = readTable('mechanic-plan');
@@ -120,7 +125,8 @@ void main() {
       final start = int.parse(row[1]) - 1;
       final first = mixes.indexWhere((m) => m.contains(row.first));
       expect(first, start < mixes.length ? start : -1, reason: row.first);
-      if (row[2] != 'layout' && start + 25 <= mixes.length) {
+      if (!{'layout', 'arcana'}.contains(row[2]) &&
+          start + 25 <= mixes.length) {
         final practice = mixes.skip(start).take(25);
         expect(
           practice.take(16).where((m) => m.contains(row.first)).length,
@@ -181,8 +187,8 @@ void main() {
     }
   });
   bool sameMix(int i) =>
-      mixes[i].length == mixes[i - 1].length &&
-      mixes[i].containsAll(mixes[i - 1]);
+      rotation[i].length == rotation[i - 1].length &&
+      rotation[i].containsAll(rotation[i - 1]);
   final chapters = <ElementTile, List<int>>{};
   for (final (i, p) in puzzles.indexed) {
     chapters.putIfAbsent(p.chapterArcana!, () => []).add(i);
@@ -215,19 +221,55 @@ void main() {
       }
       var changes = 0;
       for (final i in ids.skip(1)) {
-        if (sameMix(i)) {
+        if (!sameMix(i)) changes++;
+        if (mixes[i].length == mixes[i - 1].length &&
+            mixes[i].containsAll(mixes[i - 1])) {
           expect(
             puzzles[i].elements.goals.keys,
             isNot(unorderedEquals(puzzles[i - 1].elements.goals.keys)),
             reason: puzzles[i].id,
           );
-        } else {
-          changes++;
         }
       }
       expect(changes / (ids.length - 1), greaterThanOrEqualTo(2 / 3));
     });
   }
+
+  test('every element returns within twenty levels across chapters', () {
+    for (final row in registry.where(
+      (r) => r[2] == 'element' || r.first == 'iron',
+    )) {
+      final name = row.first;
+      final debut = int.parse(row[1]) - 1;
+      for (var i = debut; i + 20 <= mixes.length; i++) {
+        expect(
+          mixes.skip(i).take(20).any((mix) => mix.contains(name)),
+          isTrue,
+          reason: '$name missing from ${puzzles[i].id}–${puzzles[i + 19].id}',
+        );
+      }
+    }
+  });
+
+  test('returning metals react on the reference clears', () {
+    for (final (id, metals) in [
+      ('170', {ElementTile.tin}),
+      ('199', {ElementTile.tin, ElementTile.silver}),
+      ('212', {ElementTile.gold}),
+    ]) {
+      final d = ElementDeal(puzzles.singleWhere((p) => p.id == id));
+      expect(d.board, containsAll(metals));
+      var split = false;
+      for (final step in elementReplays[id]!['clear']!.split(';')) {
+        final path = step.split(' ').map(d.size.parseCell).toList();
+        expect(d.play(path), isTrue, reason: '$id $step');
+        split |= d.board.contains(ElementTile.nugget);
+      }
+      expect(d.won, isTrue);
+      expect(d.board.where(metals.contains), isEmpty, reason: id);
+      if (metals.contains(ElementTile.gold)) expect(split, isTrue);
+    }
+  });
 
   test('special blanks support both rank and non-rank objectives', () {
     for (final row in registry.where((r) => r[2] == 'card_variant')) {
@@ -276,16 +318,16 @@ void main() {
     for (final entry in chapters.entries) {
       if (entry.key == ElementTile.fool) continue;
       final ids = entry.value;
-      final shared = mixes[ids.first].toSet();
+      final shared = rotation[ids.first].toSet();
       for (final i in ids.skip(1)) {
-        shared.retainAll(mixes[i]);
+        shared.retainAll(rotation[i]);
       }
       expect(shared, isEmpty, reason: entry.key.name);
     }
   });
 
   test('second exposure follows each new board mechanic', () {
-    for (final name in mixes.expand((m) => m).toSet().difference({
+    for (final name in rotation.expand((m) => m).toSet().difference({
       'companion',
     })) {
       final first = mixes.indexWhere((m) => m.contains(name));
@@ -325,14 +367,14 @@ void main() {
 
   test('review the mix of mechanics and changes between deals', () {
     final report = StringBuffer(
-      'level,arcana,count,added,removed,mechanics,goals,variants',
+      'level,arcana,count,added,removed,mechanics,goals,variants,authored_trumps',
     );
     var previous = <String>{};
-    for (final (i, m) in mixes.indexed) {
+    for (final (i, m) in rotation.indexed) {
       final added = m.difference(previous), removed = previous.difference(m);
       report.writeln();
       report.write(
-        '${puzzles[i].id},${puzzles[i].chapterArcana!.name},${core[i].length},${added.join(" ")},${removed.join(" ")},${m.join(" ")},${puzzles[i].elements.goals.keys.map((g) => g.name).join(" ")},${m.intersection(variants).join(" ")}',
+        '${puzzles[i].id},${puzzles[i].chapterArcana!.name},${core[i].length},${added.join(" ")},${removed.join(" ")},${m.join(" ")},${puzzles[i].elements.goals.keys.map((g) => g.name).join(" ")},${m.intersection(variants).join(" ")},${mixes[i].intersection(arcana).join(" ")}',
       );
       previous = m;
     }

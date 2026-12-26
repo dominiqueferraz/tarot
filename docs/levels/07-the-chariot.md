@@ -19,7 +19,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 167 · Stone Steps. Clear the steps to the stable. | Combination | Sulfur, Coins, Swords | Emperor, Lovers | B7–C7 opens a lane. H6 scores 2 Sulfur, 1 Coin, 3 Swords. Wand stamp G3, slide A3 → B4. |
 | 168 · The Stable Yard. Bring the foals out together. | Reprise | Both foals, Threes, Wands | Fool | Harness both foals beside D6. Start with F2–F3–E3 or clear space first. Press B1, cracked blank H4. |
 | 169 · Wheelwright’s Bench. Gather metal for the wheels. | Practice | Copper, Cups | Magician | D7 creates wildcards. A5–B5–B6 scores 3 Cups. |
-| 170 · The Waybill. Check the cargo before departure. | Hard | Sixes, Copper, Coins | Emperor | F4 scores 1 Six, 2 Coins. E6 scores 1 Six, 1 Copper, 2 Coins. Wand stamp G2. |
+| 170 · The Waybill. Check the cargo before departure. | Hard | Sixes, Copper, Coins | Emperor | Start with Order at F4 to strike Tin, or fire E6 first. Wand stamp G2. |
 | 171 · The Charioteer. Help the driver set off. | Advance debut | Lead, Salt, Sulfur, Wands | Chariot | Spend the Chariot while all three ingots can move or wait until more Salt is in play. |
 | 172 · Two Gates. Open both gates. | Combination | Sulfur, Wands | Chariot, Magician | F3–G3–G5–F5–F3 scores 11 Wands. C5–B5 opens a lane. Slide B5 → C6. |
 | 173 · Bronze Fittings. Repair the wheel rims. | Practice | Lead, Sulfur, Swords | Chariot | A4–C4–C5–A5–A4 clears a rectangle. H2 scores 2 Sulfur. Slide H5 → G6. |
@@ -46,15 +46,15 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 167 | 24 / 16 | 15 / 14 / 20 | — | 17 | 5 Sulfur, 19 Coins, 2 Swords | 24 | — | 15 · 1 · E3 ↔ A6 A7 | 210 / 224 |
 | 168 | 34 / 22 | 13 / 14 / 13 | — | 13 | 3 Threes | 34 | 18 / 15 / 21 | 22 · 1 · G1 H1 ↔ F2 F1 | 200 / 215 |
 | 169 | 26 / 17 | 9 / 15 / 9 | — | 15 | 6 Copper, 23 Cups | 26 | — | 9 · 1 · B6 B5 A5 ↔ G4 F4 F5 | 217 / 209 |
-| 170 | 24 / 16 | 11 / 15 / 9 | — | 22 | 2 Sixes | 24 | — | 8 · 1 · E6 ↔ B1 B2 B3 | 128 / 131 |
+| 170 | 21 / 14 | 11 / 20 / 15 | — | 20 | 2 Sixes, 3 Copper | 21 | — | 12 · 1 · E6 ↔ B2 B3 | 126 / 139 |
 | 171 | 26 / 17 | 14 / 23 / 26 | — | 17 | 3 Lead, 8 Salt, 5 Sulfur | 26 | — | 14 · 1 · B5 ↔ F5 | 203 / 189 |
-| 172 | 24 / 16 | 12 / 17 / 12 | 24 | 20 | 4 Sulfur, 23 Wands | 24 | — | 12 · 1 · E2 E3 D3 C3 ↔ G5 F5 | 208 / 202 |
-| 173 | 24 / 16 | 14 / 15 / 23 | — | 23 | 2 Sulfur | 24 | — | 14 · 2 · H4 ↔ B7 A7 | 213 / 219 |
-| 174 | 24 / 16 | 7 / 7 / 17 | — | 7 | 6 Sulfur, 17 Cups | 24 | 13 / 24 / 12 | 13 · 1 · E7 E6 F6 F5 ↔ D2 E3 D4 C3 D2 | 216 / 219 |
-| 175 | 21 / 14 | 6 / 21 / 11 | 21 | 21 | 4 Sulfur, 19 Wands | 21 | — | 6 · 4 · F3 F2 G2 G1 ↔ E2 D2 | 128 / 144 |
+| 172 | 24 / 16 | 12 / 17 / 12 | 24 | 20 | 4 Sulfur, 23 Wands | 24 | — | 12 · 1 · E2 E3 D3 C3 ↔ G5 F5 | 208 / 200 |
+| 173 | 24 / 16 | 14 / 15 / 23 | — | 23 | 2 Sulfur | 24 | — | 14 · 2 · H4 ↔ B7 A7 | 212 / 219 |
+| 174 | 24 / 16 | 7 / 7 / 17 | — | 7 | 6 Sulfur, 17 Cups | 24 | 13 / 24 / 12 | 13 · 1 · E7 E6 F6 F5 ↔ D2 E3 D4 C3 D2 | 218 / 217 |
+| 175 | 21 / 14 | 6 / 21 / 11 | 21 | 21 | 4 Sulfur, 19 Wands | 21 | — | 6 · 4 · F3 F2 G2 G1 ↔ E2 D2 | 127 / 142 |
 | 176 | 34 / 22 | 17 / 11 / 25 | — | 18 | 4 Copper, 6 Salt | 34 | — | 17 · 2 · A1 B1 ↔ G4 H4 | 199 / 193 |
 | 177 | 32 / 21 | 15 / 8 / 8 | — | 8 | 6 Salt, 6 Sulfur | 32 | — | 5 · 2 · F1 G1 ↔ A1 B1 | 209 / 207 |
-| 178 | 36 / 24 | 7 / 4 / 7 | — | 10 | 3 Lead, 5 Salt, 5 Sulfur | 27 | 13 / 10 / 8 | 10 · 1 · F5 ↔ B6 | 206 / 203 |
+| 178 | 36 / 24 | 7 / 4 / 7 | — | 10 | 3 Lead, 5 Salt, 5 Sulfur | 27 | 13 / 10 / 8 | 10 · 1 · F5 ↔ B6 | 206 / 202 |
 | 179 | 24 / 16 | 11 / 7 / 12 | — | 7 | 6 Tin, 27 Coins | 24 | — | 11 · 1 · E6 E5 F5 ↔ A7 B7 | 208 / 210 |
 | 180 | 24 / 16 | 8 / 11 / 13 | — | 11 | 10 Copper, 6 Sulfur | 24 | — | 10 · 6 · D2 E2 ↔ A4 A5 | 207 / 222 |
 

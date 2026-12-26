@@ -15,6 +15,22 @@ class _HighestRoll extends Fake implements Random {
   int nextInt(int max) => max - 1;
 }
 
+class _GaugeRoll extends Fake implements Random {
+  _GaugeRoll(this.roll, this.size);
+  final int roll, size;
+  int calls = 0;
+
+  @override
+  int nextInt(int max) {
+    if (calls++ == 0) {
+      expect(max, anyOf(100, 800));
+      return roll * max ~/ 800;
+    }
+    expect(max, size);
+    return size - 1;
+  }
+}
+
 class _CardDraw extends Fake implements Random {
   _CardDraw(this.poolSize, this.index);
   final int poolSize, index;
@@ -146,6 +162,58 @@ void main() {
     expect(nursery.canPlaceArcana(pip), isFalse);
     expect(nursery.play(nursery.lesson!), isTrue);
     expect(nursery.freeMoves, 0);
+  });
+
+  test('gauge odds stay fixed through all 22 unlocks', () {
+    final deal = ElementDeal(slackWater);
+    deal.board.fillRange(0, deal.board.length, ElementTile.wand);
+    final shape = deal.inspect(
+      'B2 C2 C3 B3 B2'.split(' ').map(deal.size.parseCell).toList(),
+    )!;
+    final slots = {
+      ...ArcanaReserve.cards,
+      ...ElementTile.values,
+    }.take(22).toList();
+    final cases = [
+      (shape, 2.25),
+      (smallCascade(), 4.5),
+      (suggestedCascade(), 9.0),
+      (strongCascade(), 11.25),
+    ];
+    for (var size = 1; size <= slots.length; size++) {
+      final pool = slots.take(size).toList();
+      for (var index = 0; index < size; index++) {
+        expect(
+          ArcanaReserve.drawCard([...pool, pool.last], _CardDraw(size, index)),
+          pool[index],
+        );
+      }
+      for (final (stroke, gain) in cases) {
+        for (final half in [false, true]) {
+          final chance = 12.375 + gain * (half ? .5 : 1);
+          var awarded = 0;
+          for (var roll = 0; roll < 800; roll++) {
+            final reserve = ArcanaReserve(
+              saved: ['12.375', '0', '0'],
+              random: _GaugeRoll(roll, size),
+            );
+            final result = reserve.resolve(stroke, pool, halfRate: half)!;
+            if (result.card != null) awarded++;
+            if (result.chance != chance ||
+                reserve.chance != (result.card == null ? chance : 0)) {
+              fail(
+                'Incorrect gauge state with $size unlocked cards at roll $roll',
+              );
+            }
+          }
+          expect(
+            awarded,
+            chance * 8,
+            reason: '$size unlocked, gain $gain, half $half',
+          );
+        }
+      }
+    }
   });
 
   test('every earned Arcana has one equal slot at every unlock', () {

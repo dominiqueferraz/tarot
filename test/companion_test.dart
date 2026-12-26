@@ -246,7 +246,7 @@ void main() {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 52);
+      final ordinary = catalog.savedDealPuzzle(puzzle, 54);
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,

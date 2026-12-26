@@ -103,7 +103,19 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 220 levels use 198 distinct sets. Adjacent sets change 216 times in 219 transitions. The only identical adjacent sets are 001–002, 015–016 and 031–032. Each pair changes the goals. Excluding slides and special blanks, 182 distinct core sets remain and the mix changes on 206 of 219 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
+The 220 levels use 181 distinct rotating sets. Adjacent sets change 213 times in 219 transitions. Excluding slides and special blanks, 147 distinct sets remain and the mix changes on 201 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven.
+
+### Sustained use
+
+Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_difficulty.dart --check --choices`. The [campaign simulation](../../test/blind_calibration.dart) samples 128 average players from the calibration cohorts. The [usage tracker](../../test/mechanic_usage.dart) counts a family at most once per attempt after compulsory steps. It records accepted traces, fills, taps, outlines and mixed fire, resolved hits including cascades, ranks built or fired, companion leads, Ink removed and falls through a slide outlet. A hit can involve several families. The [balance audit](../../bin/mechanic_balance.py) reads those counts from `build/element-use.csv` and writes `build/mechanic-balance.csv` with one row per entity per level from debut.
+
+* Expected appearances and uses equal the relevant [rate](mechanics.csv) times levels since debut, including the current level, divided by 20. Actual use adds the fraction of attempts using the entity on each level. Track the share of all attempts that both used it and won separately. A rank is available on numbered boards from its debut. An action’s line starts when it unlocks. Availability of an action does not guarantee a legal stroke on every opening.
+* A surplus cannot excuse a later drought. For each measure the gap is the previous gap plus this level’s target minus actual, floored at zero. Review a gap exceeding the smaller of two deals and three quarters of the 20-level target. `offer more` points to the plan. `improve use` points to the board. Check the supporting and winning routes before increasing a quota.
+* The report evaluates the entire 001–220 reference campaign, including its historical gaps. For new levels the extension check starts at 221 or the entity’s debut, whichever is later. It fails the campaign audit on the first excess gap for each entity, even if later deals catch up. Never advance this boundary with a new chapter. The [20-level return rule](../product-requirements.md#practice-and-rotation) still applies across the boundary.
+* The planner carries each appearance shortfall forward, limiting carried priority to −0.5 through 1.25 so that correcting an old gap does not crowd out every other return. It subtracts 0.25 for an immediate repeat and adds less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 75 of the nominal 100 slots per 20 levels. Variants and ranks do not each consume another core slot.
+* Arcana have no appearance or use targets. Existing authored cards remain visible in the catalog and the raw observations. The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
+
+At 220 the full-history report flags appearance gaps for companions, numbered cards, Salt, Sulfur, Mercury, Tin, Silver, Gold, Ink and all three special blanks. The nine rank rows inherit the numbered supply gap. These are planning priorities even though the difficulty bands pass. On 199 Tin reacted in 128 of 128 simulated attempts and Silver in 109. On 212 Gold reacted in 113. These examples show that a useful placement can still recur too rarely.
 
 | Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
 |---|---:|---:|---:|---:|
@@ -113,7 +125,7 @@ The 220 levels use 198 distinct sets. Adjacent sets change 216 times in 219 tran
 | Iron | 10 | 10 | 26/75 | 26/75 |
 | Ink | 7 | 7 | 7/30 | 7/30 |
 
-The comparison uses the two 200-board plans before and after separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Gauge awards are independent of board placement.
+The comparison uses the two 200-board plans before and after separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Trump rows record authored appearances only and carry no rotation target.
 
 | Mechanic | Debut | Before variants (200 deals) | Current | Since debut | On 101–220 |
 |---|---:|---:|---:|---:|---:|
@@ -127,28 +139,28 @@ The comparison uses the two 200-board plans before and after separating variants
 | Stamp | 041 | 21 | 36 | 20.0% | 18 |
 | Magician | 046 | 46 | 58 | 33.1% | 32 |
 | Mercury | 051 | 48 | 64 | 37.6% | 37 |
-| Ice | 056 | 36 | 52 | 31.5% | 39 |
+| Ice | 056 | 36 | 51 | 30.9% | 38 |
 | Popess | 066 | 32 | 39 | 25.2% | 25 |
 | Cracked | 071 | 17 | 26 | 17.3% | 17 |
 | Copper | 076 | 39 | 44 | 30.3% | 33 |
-| Roots | 081 | 34 | 44 | 31.4% | 36 |
+| Roots | 081 | 34 | 43 | 30.7% | 35 |
 | Empress | 091 | 11 | 14 | 10.8% | 9 |
 | Press | 096 | 10 | 23 | 18.4% | 19 |
 | Iron | 101 | 36 | 41 | 34.2% | 41 |
 | Emperor | 111 | 9 | 11 | 10.0% | 11 |
-| Tin | 121 | 8 | 9 | 9.0% | 9 |
+| Tin | 121 | 8 | 11 | 11.0% | 11 |
 | Pope | 131 | 7 | 9 | 10.0% | 9 |
-| Silver | 141 | 11 | 13 | 16.2% | 13 |
+| Silver | 141 | 11 | 14 | 17.5% | 14 |
 | Ink | 146 | 14 | 16 | 21.3% | 16 |
 | Lovers | 151 | 4 | 5 | 7.1% | 5 |
 | Lead | 161 | 8 | 11 | 18.3% | 11 |
 | Chariot | 171 | 10 | 13 | 26.0% | 13 |
-| Gold | 181 | — | 4 | 10.0% | 4 |
+| Gold | 181 | — | 5 | 12.5% | 5 |
 | Justice | 191 | 3 | 6 | 20.0% | 6 |
 | Phosphorus | 201 | — | 10 | 50.0% | 10 |
 | Hermit | 211 | — | 3 | 30.0% | 3 |
 
-Numbered cards appear on 154 boards. Of those, 86 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 154 boards. Of those, 87 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
 | Variant | All boards | Without a rank goal | On numbered boards 101–220 |
 |---|---:|---:|---:|
@@ -159,18 +171,18 @@ Numbered cards appear on 154 boards. Of those, 86 also offer a mechanic that nee
 
 ### Balance by Arcana
 
-The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours within each Arcana. A change means a different set of mechanics. The same set with different goals is a repeat. None of the repeated sets on adjacent boards also repeats the same set of goals.
+The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours within each Arcana. A change means a different set of mechanics. The same set with different goals is a repeat. 023 and 024 repeat the rotating set and goals. The authored Fool on 024 changes the available route without counting as a rotation.
 
 | Arcana | Levels | Median | Distinct sets | Changes | Practice focus |
 |---|---|---:|---:|---:|---|
-| Fool | 001–024 | 2 | 12 | 21/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
-| Magician | 025–050 | 4 | 20 | 24/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
-| Popess | 051–075 | 5 | 24 | 24/24 | Pair ice with Mercury, then with walls and slides. |
+| Fool | 001–024 | 2 | 10 | 19/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
+| Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
+| Popess | 051–075 | 5 | 22 | 24/24 | Pair ice with Mercury, then with walls and slides. |
 | Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
-| Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
-| Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
-| Lovers | 141–160 | 5 | 20 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
-| Chariot | 161–180 | 5 | 20 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
+| Emperor | 101–120 | 5 | 18 | 19/19 | Break linked Iron, then try a clear without it. |
+| Pope | 121–140 | 5 | 19 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
+| Lovers | 141–160 | 5 | 18 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Chariot | 161–180 | 5 | 19 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
 | Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
 | Hermit | 201–220 | 5 | 20 | 19/19 | Change Phosphorus by tracing or clearing beside it. Revisit Solitude with numbered cards. |
 
@@ -189,31 +201,43 @@ Each entry counts deals offering the element in the opening or scheduled supply.
 | Emperor | 11 | 9 | 11 | 7 | 10 | — | — | — | — | — |
 | Pope | 11 | 9 | 7 | 7 | 5 | 6 | — | — | — | — |
 | Lovers | 7 | 11 | 7 | 3 | 6 | 1 | 9 | — | — | — |
-| Chariot | 10 | 13 | 4 | 6 | 7 | 1 | 1 | 6 | — | — |
-| Justice | 7 | 6 | 4 | 5 | 8 | 0 | 1 | 1 | 4 | — |
-| Hermit | 5 | 6 | 4 | 5 | 5 | 1 | 2 | 4 | 0 | 10 |
+| Chariot | 10 | 13 | 4 | 6 | 7 | 2 | 1 | 6 | — | — |
+| Justice | 7 | 6 | 4 | 5 | 8 | 1 | 2 | 1 | 4 | — |
+| Hermit | 5 | 6 | 4 | 5 | 5 | 1 | 2 | 4 | 1 | 10 |
 
-The revised boards keep every planned family and debut. Gold meets the early practice requirement at 181, 182, 186 and 197, then has no further appearance through 220. Tin appears only three times after the Pope. Both require numbered supply. Phosphorus appears on half of the Hermit boards, with only 20 levels available since its debut. These are gaps to consider when planning later chapters.
+### Keeping elements in play
 
-The [choice report](../../test/blind_metrics.dart) counts each gesture family once per attempt and excludes compulsory steps. Across 128 simulated average players per deal, mixed fire appeared in 13,524 attempts across 130 levels and diamonds in 6,733 attempts across all 205 levels from 016. Players traced Phosphorus alone in 822 attempts across all ten Phosphorus boards. Indirect hits from other gestures do not count as traces. These figures describe simulated choices.
+The [rolling check](../../test/mechanic_rotation_test.dart) follows each element from its debut across chapter boundaries. The [authoring tool](../../bin/mechanic_rotation.py) reserves an element after 19 consecutive absences and also reserves numbered cards when required. The previous plan left Tin out of 157–178 and 180–203, Silver out of 184–209 and Gold out of 198–220. The revised deals keep the same objectives and introduce no new mechanics.
+
+| Level | Change | Use in the three-star clear |
+|---|---|---|
+| 170 | Replace ice with Tin and shorten the limit from 24 to 21. | The Emperor at F4 triggers Tin on the first move. |
+| 199 | Replace the rooted Cups at B4 and G4 with Tin and Silver. Raise the limit from 16 to 18. | The opening Wands diamond reaches both metals. Silver reflects back to Tin in the same wave. |
+| 212 | Replace the Sword at E2 with Gold. Keep the 24-move limit. | The fifth move splits the ingot into two nuggets. A separate win saves the Hermit. |
+
+The [reference clear checks](../../test/mechanic_rotation_test.dart) verify that the returning metals react during wins. All three revised boards also passed the English touch replay on the Tarot Duo Tests iOS simulator with reduced motion, including the preview, goal feedback, win and return to the path.
+
+The change to 170 also affected later campaign pace. Level 174 keeps its opening, goals and limit with a revised refill pool. Deals saved before the rotation change retain their previous layout, budget and pool until restart.
+
+The [choice report](../../test/blind_metrics.dart) counts each gesture family once per attempt and excludes compulsory steps. Across 128 simulated average players per deal, mixed fire appeared in 13,553 attempts across 131 levels and diamonds in 6,709 attempts across 205 levels. Players traced Phosphorus alone in 822 attempts across 10 boards. Indirect hits from other gestures do not count as traces. These figures describe simulated choices.
 
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### One hit per wave · 001–220
+### One hit per wave and element rotation · 001–220
 
-The [shared hit rule](../mechanics.md#playable-fool-prologue) changes how Salt survives mixed fire, how far Tin and Silver reach and how the later metals respond. We replayed the full campaign because earlier results affect pace. Of 127 adjusted deals, 70 changed a board, objective, budget or supply setting and 94 changed refill pools. These groups overlap. At 051 the Coin at B6 demonstrates Mercury spread. On 202, 209, 216 and 217 the tile above each affected triangular slide now provides a landing.
+The [shared hit rule](../mechanics.md#playable-fool-prologue) changes how Salt survives mixed fire, how far Tin and Silver reach and how the later metals respond. We replayed the full campaign because earlier results affect pace. The reaction update adjusted 127 deals. Of those, 70 changed a board, objective, budget or supply setting and 94 changed refill pools. These groups overlap. At 051 the Coin at B6 demonstrates Mercury spread. On 202, 209, 216 and 217 the tile above each affected triangular slide now provides a landing.
 
-The English, Spanish and Portuguese lessons and help now share the [reaction rules](../mechanics.md#playable-fool-prologue). The [save checks](../../test/resume_deal_test.dart) cover the transition to the new boards. The [order checks](../../test/element_move_orders_test.dart) found a winning alternative at all 3,013 free decisions on the reference clears.
+The English, Spanish and Portuguese lessons and help now share the [reaction rules](../mechanics.md#playable-fool-prologue). The [save checks](../../test/resume_deal_test.dart) cover the transition to the new boards. The [order checks](../../test/element_move_orders_test.dart) found a winning alternative at all 3,016 free decisions on the reference clears.
 
-The most frequent outstanding goals on losses were Salt (9,472 attempts), Wands (2,695) and Fours (2,680). An attempt can leave several goals unfinished. The chapter tables give results for each live level. All 220 combined rates met their bands. During tuning we compared candidate pools on the first group and reran both groups to identify remaining misses. The second group was checked repeatedly, so these are regression results. Human difficulty remains unverified.
+The most frequent outstanding goals on losses were Salt (9,473 attempts), Wands (2,695) and Fours (2,640). An attempt can leave several goals unfinished. The chapter tables give results for each live level. All 220 combined rates met their bands. During tuning we compared candidate pools on the first group and reran both groups to identify remaining misses. The second group was checked repeatedly, so these are regression results. Human difficulty remains unverified.
 
 | Group | Deals | Wins | Attempts | Clear rate |
 |---|---:|---:|---:|---:|
 | Tutorial | 27 | 13,769 | 13,824 | 99.60% |
-| Normal | 164 | 67,133 | 83,968 | 79.95% |
-| Hard | 19 | 4,822 | 9,728 | 49.57% |
+| Normal | 164 | 67,145 | 83,968 | 79.96% |
+| Hard | 19 | 4,867 | 9,728 | 50.03% |
 | Extra Hard | 10 | 1,246 | 5,120 | 24.34% |
 
 The [touch replay](../../test/element_board_ui_test.dart) covered level previews, strokes, wins and returns to the path at 393 × 852 with Android gestures and reduced motion. The mixed fire and Mercury lessons also ran on the iOS test simulator. The later pool adjustments affect sampled refills. The touch replay uses the saved routes. No physical device run was performed.

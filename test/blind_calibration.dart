@@ -13,6 +13,7 @@ import 'blind_metrics.dart';
 import 'blind_player.dart';
 import 'calibration_profiles.dart';
 import 'campaign_targets.dart';
+import 'mechanic_usage.dart';
 
 export 'blind_adapter.dart';
 
@@ -36,6 +37,7 @@ Result playBlind(
   BlindPlayer player, {
   CampaignPace? history,
   TurnObserver? onTurn,
+  MechanicUsage? usage,
   bool recordChoices = true,
   int? refillSeed,
 }) {
@@ -66,8 +68,15 @@ Result playBlind(
           'Stalled at ${puzzle.id} turn ${d.moves} with $rejected',
         );
       }
-      final stroke = onTurn == null ? null : d.inspect(path);
+      final track = usage != null && (view.hint == null || view.optional);
+      final stroke = onTurn == null && !track ? null : d.inspect(path);
+      final ink = track && d.stains.isNotEmpty ? {...d.stains} : const <int>{};
+      final delivered = track ? d.progress[ElementTile.lead] ?? 0 : 0;
+      if (track && stroke != null && d.followsLesson(stroke)) {
+        usage.before(d, stroke);
+      }
       if (d.play(path)) {
+        if (track) usage.after(d, ink, delivered);
         left = remaining(d);
         if (onTurn != null) {
           onTurn(view, stroke!, left, {
@@ -103,6 +112,16 @@ Result playBlind(
 class ProfileStats {
   final sample = DifficultySample();
   final choices = ChoiceStats();
+  final uses = <String, int>{};
+  final winningUses = <String, int>{};
+
+  void recordUsage(Iterable<String> names, bool won) {
+    for (final name in names) {
+      uses[name] = (uses[name] ?? 0) + 1;
+      if (won) winningUses[name] = (winningUses[name] ?? 0) + 1;
+    }
+  }
+
   double shortfall = 0;
   int rejected = 0;
 
@@ -118,6 +137,11 @@ class ProfileStats {
   }
 
   void merge(ProfileStats other) {
+    for (final entry in other.uses.entries) {
+      uses[entry.key] = (uses[entry.key] ?? 0) + entry.value;
+      winningUses[entry.key] =
+          (winningUses[entry.key] ?? 0) + (other.winningUses[entry.key] ?? 0);
+    }
     sample.merge(other.sample);
     choices.merge(other.choices);
     rejected += other.rejected;
@@ -220,11 +244,15 @@ Reports _batch(
         for (final (i, puzzle) in puzzles.indexed) {
           if (!p.appliesTo(puzzle.id)) break;
           persistent?.beginDeal(seed);
+          final usage = profiles && audit && p == Persona.average
+              ? MechanicUsage()
+              : null;
           final result = playBlind(
             puzzle,
             persistent ?? BlindPlayer(p, seed, interest: interest),
             history: history,
             recordChoices: profiles,
+            usage: usage,
             refillSeed: audit
                 ? puzzle.elements.chooseRefillSeed(
                     Random(seed ^ (i * 0x9e3779b9)),
@@ -232,7 +260,9 @@ Reports _batch(
                 : null,
           );
           if (profiles) {
-            reports.choices[i * Persona.values.length + p.index].add(result);
+            final stats = reports.choices[i * Persona.values.length + p.index];
+            stats.add(result);
+            if (usage != null) stats.recordUsage(usage.used, result.stars > 0);
           }
           if (audit && p == Persona.average) {
             reports.cohorts[group][i].add(result);

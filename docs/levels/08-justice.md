@@ -26,7 +26,7 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 196 · The Tribunal. Call the keeper to the stand. | Reprise | Copper, Salt, Swords | Fool | F3 renews the board. F4–F5 scores 1 Copper, 1 Salt. |
 | 197 · Two Accounts. Compare the testimonies. | Practice | Threes, Sulfur, Nuggets | Justice | Tap Justice at F2 to raise G1 from Seven to Eight. Its hit on G2 yields four nuggets. Saving Justice keeps the Three at B4. |
 | 198 · The Last Witness. Bring back our little witness. | Reprise | Magpie, Sixes, Cups | Popess, Justice | Open with G3–H2–H3–G4–F4–E4–E5–D5. Reach D5 from G3 while working on the counters. |
-| 199 · Restitution. Return the missing gold. | Hard | Fours, Cups | Emperor, Magician | C4–E4–E6–C6–C4 scores 2 Fours, 5 Cups. E1–E2 opens a lane. |
+| 199 · Restitution. Return the missing gold. | Hard | Fours, Cups | Emperor, Magician | Close the Wands diamond from C2 to reach both metals, or open with the Wands rectangle from C4. |
 | 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Coins | Popess | B2–C2–C3–B3–B2 clears a rectangle. A5 sweeps a line. Slide H5 → G6. |
 
 ## Replay checks
@@ -53,7 +53,7 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 196 | 35 / 23 | 16 / 16 / 16 | — | 18 | 5 Copper, 5 Salt, 5 Swords | 35 | — | 16 · 1 · F5 F4 ↔ A2 B2 | 203 / 200 |
 | 197 | 24 / 16 | 10 / 12 / 10 | — | 10 | 4 Threes, 6 Sulfur, 4 nuggets | 24 | — | 10 · 2 · B6 B5 B4 A4 ↔ E5 G5 G7 E7 E5 | 209 / 217 |
 | 198 | 34 / 22 | 22 / 29 / 22 | 34 | 28 | 2 Sixes | 36 | 15 / 14 / 27 / 13 | 15 · 1 · A3 B3 B4 ↔ D3 | 205 / 190 |
-| 199 | 16 / 10 | 10 / 14 / 14 | 16 | 14 | 5 Fours, 11 Cups | 16 | — | 10 · 1 · C4 E4 E6 C6 C4 ↔ G3 G4 | 121 / 113 |
+| 199 | 18 / 12 | 7 / 15 / 12 | 18 | 15 | 5 Fours, 17 Cups | 18 | — | 7 · 2 · D4 ↔ F4 G4 | 134 / 141 |
 | 200 | 36 / 24 | 14 / 20 / 22 | — | 14 | 4 Copper, 3 Salt | 36 | — | 14 · 2 · B4 A4 A3 ↔ G5 G6 | 206 / 202 |
 
 ## Previous replay evidence

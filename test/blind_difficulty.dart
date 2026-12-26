@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
+import 'blind_player.dart';
 import 'campaign_targets.dart';
 
 Future<void> main(List<String> args) async {
@@ -20,6 +21,29 @@ Future<void> main(List<String> args) async {
   final puzzles = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   ).puzzles;
+  if (choices) {
+    final output = StringBuffer('level,attempts,wins,used,winning_uses\n');
+    for (final (i, puzzle) in puzzles.indexed) {
+      final stats =
+          reports.choices[i * Persona.values.length + Persona.average.index];
+      String counts(Map<String, int> values) => (values.keys.toList()..sort())
+          .where((k) => values[k]! > 0)
+          .map((k) => '$k=${values[k]}')
+          .join(' ');
+      output.writeln(
+        '${puzzle.id},$profileAttempts,${stats.wins},${counts(stats.uses)},${counts(stats.winningUses)}',
+      );
+    }
+    File('build/element-use.csv').writeAsStringSync(output.toString());
+    final balance = await Process.run('python3', [
+      '-m',
+      'bin.mechanic_balance',
+    ]);
+    if (balance.exitCode != 0) {
+      stderr.write(balance.stderr);
+      exitCode = 1;
+    }
+  }
   final misses = <String>[];
   stdout.writeln(
     'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses',

@@ -55,6 +55,41 @@ void main() {
       '--choices',
     ]);
     expect(run.exitCode, 0, reason: run.stderr as String);
+    final balance = File('build/mechanic-balance.csv')
+        .readAsLinesSync()
+        .skip(1)
+        .map((row) => row.split(','))
+        .toList();
+    for (final (file, prefix) in [
+      ('mechanics', ''),
+      ('ranks', 'rank'),
+      ('actions', ''),
+    ]) {
+      for (final entry in File(
+        'docs/levels/$file.csv',
+      ).readAsLinesSync().skip(1)) {
+        final fields = entry.split(',');
+        final name = '$prefix${fields.first}';
+        final debut = int.parse(fields[1]);
+        final series = balance.where((row) => row.first == name);
+        if (fields[2] == 'arcana') {
+          expect(series, isEmpty);
+          continue;
+        }
+        expect(
+          series.map((row) => int.parse(row[1])),
+          catalog.puzzles.skip(debut - 1).map((p) => int.parse(p.id)),
+          reason: name,
+        );
+        if (series.length >= 20) {
+          expect(
+            series.any((row) => int.parse(row[4]) > 0),
+            isTrue,
+            reason: '$name has no winning free-play use',
+          );
+        }
+      }
+    }
     final choices = File('build/element-choices.csv')
         .readAsLinesSync()
         .skip(1)

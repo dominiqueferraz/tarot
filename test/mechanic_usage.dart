@@ -1,0 +1,105 @@
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+
+class MechanicUsage {
+  final used = <String>{};
+
+  void _falls(ElementLevel level, Map<int, int> falls) {
+    if (level.triangles.isEmpty || used.contains('slide')) return;
+    for (final entry in falls.entries) {
+      var cell = entry.key;
+      for (var step = 0; step < entry.value && cell >= 0; step++) {
+        if (level.outlets.containsKey(cell)) {
+          used.add('slide');
+          return;
+        }
+        cell = level.upstream(cell);
+      }
+    }
+  }
+
+  void _rank(int rank) {
+    used.add('numbered');
+    used.add('rank$rank');
+  }
+
+  void _hit(ElementTile tile) {
+    if (tile.isIron) {
+      used.add('iron');
+    } else if (tile.frozen) {
+      used.add('ice');
+    } else if (tile.isCopper) {
+      used.add('copper');
+    } else if (tile == ElementTile.nugget) {
+      used.add('gold');
+    } else if (tile.traceableElement ||
+        tile == ElementTile.stone ||
+        tile == ElementTile.lead ||
+        tile == ElementTile.tin ||
+        tile == ElementTile.silver) {
+      used.add(tile.base.name);
+    }
+  }
+
+  void before(ElementDeal deal, ElementStroke stroke) {
+    final path = stroke.path;
+    final kind = stroke.kind;
+    if (const {
+      ElementMove.trace,
+      ElementMove.rectangle,
+      ElementMove.tap,
+      ElementMove.diamond,
+      ElementMove.spark,
+      ElementMove.make,
+    }.contains(kind)) {
+      used.add(kind.name);
+    }
+    if (kind == ElementMove.crackFire) used.add('make');
+    if (deal.leadsCompanion(stroke)) used.add('companion');
+    if (path.length == 1 && !deal.board[path.first].numbered) {
+      final card = deal.board[path.first];
+      used.add(card.popess ? 'popess' : card.name);
+    }
+    if (kind == ElementMove.attract) used.add('lovers');
+    if (kind == ElementMove.make || kind == ElementMove.crackFire) {
+      _rank(path.length - 1);
+      final blank = deal.board[path.last];
+      if (blank.stamped) used.add('stamp');
+      if (blank == ElementTile.cracked) used.add('cracked');
+      if (blank == ElementTile.press) used.add('press');
+    }
+    if (kind == ElementMove.renew ||
+        kind == ElementMove.grow ||
+        kind == ElementMove.equalize ||
+        kind == ElementMove.transmute) {
+      return;
+    }
+    void hit(List<ElementTile> board, Set<int> roots, int i) {
+      if (roots.contains(i)) used.add('roots');
+      _hit(board[i]);
+    }
+
+    for (final i in stroke.cells) {
+      hit(deal.board, deal.rooted, i);
+    }
+    for (final (index, wave) in stroke.resolutions.indexed) {
+      final frame = wave.refillBefore;
+      if (frame != null) _falls(deal.level, frame.falls);
+      final board = frame?.board ?? deal.board;
+      if (wave.echoOrigin != null) used.add('pope');
+      if (wave.origin case final origin?) {
+        if (board[origin].numbered) _rank(board[origin].rank);
+      }
+      for (final i in stroke.waveImpact(index)) {
+        hit(board, frame?.rooted ?? deal.rooted, i);
+      }
+      if (wave.absorbed.values.contains(ElementTile.nugget)) used.add('gold');
+    }
+  }
+
+  void after(ElementDeal deal, Set<int> ink, int delivered) {
+    if (ink.any((i) => !deal.stains.contains(i))) used.add('ink');
+    if ((deal.progress[ElementTile.lead] ?? 0) > delivered) used.add('lead');
+    _falls(deal.level, deal.fallRows);
+  }
+}
