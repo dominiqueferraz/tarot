@@ -16,6 +16,7 @@ import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/shape_feedback.dart';
 import 'package:tarot_squared/main.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 
@@ -77,9 +78,10 @@ void main() {
   }
 
   testWidgets(
-    'the closing cascade fires before the results',
+    'the closing cascade fires before the win dialog',
     (tester) => checkClosingCascade(
       tester,
+      win: true,
       captureFrame: const bool.fromEnvironment('CAPTURE_CLOSING_CASCADE')
           ? (name) => captureOpening(name, gestureFrame: tester)
           : null,
@@ -129,8 +131,8 @@ void main() {
   if (Platform.isIOS) {
     testWidgets('iOS haptics reports playback support', (tester) async {
       const channel = MethodChannel('tarot/haptics');
-      for (final heavy in [false, true]) {
-        final played = await channel.invokeMethod<bool>('impact', heavy);
+      for (final cue in BoardImpact.values) {
+        final played = await channel.invokeMethod<bool>('impact', cue.name);
         expect(played, isA<bool>());
       }
     });
@@ -161,6 +163,7 @@ void main() {
     final rows = (data['puzzles'] as List).take(22).toList();
     final fixture = rows.last as Map<String, dynamic>;
     fixture
+      ..remove('companion')
       ..remove('suggestions')
       ..remove('openingValues')
       ..remove('saltStock')
@@ -177,7 +180,9 @@ void main() {
         'saltEvery': 0,
         'maxRank': 3,
       });
-    final catalog = PuzzleCatalog.parse(jsonEncode({...data, 'puzzles': rows}));
+    final catalog = PuzzleCatalog.parse(
+      jsonEncode({...data, 'savedDealOverrides': {}, 'puzzles': rows}),
+    );
     final puzzle = catalog.puzzles.last;
     final reserve = ArcanaReserve(saved: ['99', '0', '0', 'wheel=2']);
     final deal = ElementDeal(puzzle);

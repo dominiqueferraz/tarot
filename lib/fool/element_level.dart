@@ -86,7 +86,20 @@ enum ElementTile {
   stampedWand('H', wand),
   stampedCup('K', cup),
   stampedSword('Y', sword),
-  stampedCoin('N', coin);
+  stampedCoin('N', coin),
+  lead('p'),
+  chariot('T'),
+  nine('9', null, 9),
+  wand9('W9', wand, 9),
+  cup9('C9', cup, 9),
+  sword9('S9', sword, 9),
+  coin9('O9', coin, 9),
+  justice('U'),
+  ten('X', null, 10),
+  wand10('W10', wand, 10),
+  cup10('C10', cup, 10),
+  sword10('S10', sword, 10),
+  coin10('O10', coin, 10);
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -125,6 +138,8 @@ enum ElementTile {
     6 => six,
     7 => seven,
     8 => eight,
+    9 => nine,
+    10 => ten,
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
@@ -154,7 +169,7 @@ enum ElementTile {
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
   ElementTile? get grown {
     if (pip) return filledCard(2);
-    if (!numbered || rank >= 8) return null;
+    if (!numbered || rank >= 10) return null;
     if (cardSuit case final suit?) return suit.filledCard(rank + 1);
     return values.firstWhere(
       (tile) => tile.cardSuit == null && tile.rank == rank + 1,
@@ -167,7 +182,17 @@ enum ElementTile {
   );
 }
 
-enum Companion { puppy, kitten, owlet, eaglet, ram, elephant, serpents }
+enum Companion {
+  puppy,
+  kitten,
+  owlet,
+  eaglet,
+  ram,
+  elephant,
+  serpents,
+  foals,
+  magpie,
+}
 
 class ElementLevel {
   static const stagedSupplyLimit = 15;
@@ -203,10 +228,18 @@ class ElementLevel {
            (key, value) => MapEntry(ElementTile.read(key), value as int),
          ),
        ),
+       stains = Set.unmodifiable(
+         ((data['ink'] as List?) ?? const []).cast<String>().map(
+           size.parseCell,
+         ),
+       ),
        companion = data['activeCompanion'] as Companion?,
        start = data['activeCompanion'] == null
            ? null
            : size.parseCell((data['companion'] as Map)['start'] as String),
+       secondStart = data['activeCompanion'] == Companion.foals
+           ? size.parseCell((data['companion'] as Map)['second'] as String)
+           : null,
        homeCell = data['activeCompanion'] == null
            ? null
            : size.parseCell((data['companion'] as Map)['home'] as String),
@@ -237,6 +270,9 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
+      throw const FormatException('Ink needs a free suit card.');
+    }
     for (final entry in triangles.entries) {
       final cell = entry.key;
       final outlet = size.cellAt(
@@ -250,6 +286,36 @@ class ElementLevel {
           'A triangle needs a distinct playable outlet.',
         );
       }
+    }
+    if (companion == Companion.foals &&
+        ({start, secondStart, homeCell, ...harnesses}.length != 5 ||
+            !tiles[secondStart!].pip ||
+            harnesses.any(
+              (i) => !size.neighbours(homeCell!).contains(i) || !tiles[i].pip,
+            ))) {
+      throw const FormatException(
+        'Two foals need free harnesses beside the carriage.',
+      );
+    }
+    final ingots = [
+      for (final (i, t) in opening.indexed)
+        if (t == ElementTile.lead) i,
+    ];
+    if ((goals[ElementTile.lead] ?? 0) != ingots.length ||
+        ingots.any(
+          (i) =>
+              size.rowOf(i) != 0 ||
+              !refillLanes.any(
+                (lane) =>
+                    lane.last == i &&
+                    lane.length == size.rows &&
+                    !lane.contains(homeCell) &&
+                    !lane.any(harnesses.contains),
+              ),
+        )) {
+      throw const FormatException(
+        'Lead needs a full column from the top to the exit.',
+      );
     }
     if (hasCompanion && (!roomForCompanion || !_connectedAroundCompanion())) {
       throw const FormatException('Companions need space and connected paths.');
@@ -277,6 +343,7 @@ class ElementLevel {
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
               tile != ElementTile.silver &&
+              tile != ElementTile.lead &&
               tile != ElementTile.mercury &&
               tile != ElementTile.copperOre &&
               !(tile.numbered && tile.cardSuit == null && tile.rank <= maxRank),
@@ -294,7 +361,7 @@ class ElementLevel {
                           stagedSupplyLimit,
                 )) ||
         guide.any((path) => path.isEmpty) ||
-        !{0, 3, 4, 5, 6, 7, 8}.contains(maxRank) ||
+        !{0, 3, 4, 5, 6, 7, 8, 9, 10}.contains(maxRank) ||
         saltEvery < 0 ||
         saltStock != null &&
             (saltEvery == 0 || stagedRefills || saltStock! < 2) ||
@@ -348,11 +415,55 @@ class ElementLevel {
       throw const FormatException('Invalid element level supply or goals.');
     }
   }
+
+  ElementLevel.withGoals(ElementLevel source, Map<ElementTile, int> targets)
+    : goals = Map.unmodifiable(targets),
+      size = source.size,
+      opening = source.opening,
+      stains = source.stains,
+      companion = source.companion,
+      start = source.start,
+      homeCell = source.homeCell,
+      secondStart = source.secondStart,
+      refillSeeds = source.refillSeeds,
+      stones = source.stones,
+      triangles = source.triangles,
+      seed = source.seed,
+      maxRank = source.maxRank,
+      saltEvery = source.saltEvery,
+      foolArrival = source.foolArrival,
+      sulfurEvery = source.sulfurEvery,
+      magicianArrival = source.magicianArrival,
+      saltStock = source.saltStock,
+      sulfurStock = source.sulfurStock,
+      sulfurLines = source.sulfurLines,
+      archive = source.archive,
+      diamondPractice = source.diamondPractice,
+      optionalGuide = source.optionalGuide,
+      reduceSetup = source.reduceSetup,
+      stagedRefills = source.stagedRefills,
+      tinEvery = source.tinEvery,
+      popeArrival = source.popeArrival,
+      silverEvery = source.silverEvery,
+      loversArrival = source.loversArrival,
+      popessArrival = source.popessArrival,
+      copperEvery = source.copperEvery,
+      empressArrival = source.empressArrival,
+      emperorArrival = source.emperorArrival,
+      roots = source.roots,
+      guide = source.guide,
+      suggestions = source.suggestions;
+
   final BoardSize size;
   final List<ElementTile> opening;
+  final Set<int> stains;
   final Companion? companion;
   final int? start;
-  final int? homeCell;
+  final int? homeCell, secondStart;
+  late final harnesses = <int>{
+    if (companion == Companion.foals) ...[homeCell! - 1, homeCell! + 1],
+  };
+  late final hasLead = opening.contains(ElementTile.lead);
   Iterable<int> get _companionSpace sync* {
     for (final (cell, tile) in opening.indexed) {
       if (tile != ElementTile.water &&
@@ -372,7 +483,9 @@ class ElementLevel {
   bool _connectedAroundCompanion() {
     final remaining = _companionSpace.toSet()
       ..remove(start)
-      ..remove(homeCell);
+      ..remove(homeCell)
+      ..remove(secondStart)
+      ..removeAll(harnesses);
     final pending = [remaining.first];
     remaining.remove(pending.first);
     while (pending.isNotEmpty) {

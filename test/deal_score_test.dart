@@ -51,18 +51,18 @@ void main() {
     final catalog = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
     );
-    final deal = ElementDeal(catalog.puzzles[4]);
+    final deal = ElementDeal(catalog.puzzles[5]);
     var waves = 0;
-    for (final route in elementReplays['005']!['clear']!.split(';')) {
+    for (final route in elementReplays['006']!['clear']!.split(';')) {
       final path = route.split(' ').map(deal.size.parseCell).toList();
       final count = deal.inspect(path)!.resolutions.length;
       if (count > waves) waves = count;
       expect(deal.play(path), isTrue);
     }
     expect(waves, 3);
-    expect(deal.points, 3250 + 200 + 150);
+    expect(deal.points, 3550 + 75 + 150);
     expect(deal.finishCascade()!.resolutions, hasLength(5));
-    expect(deal.points, 3600);
+    expect(deal.points, 3775);
   });
 
   test(

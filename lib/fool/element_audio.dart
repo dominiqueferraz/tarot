@@ -35,8 +35,9 @@ extension ElementAudio on CascadeSounds {
         start == ElementTile.popessRow
             ? BoardSound.sweepRow
             : BoardSound.sweepColumn,
-      ElementMove.grow => BoardSound.grow,
+      ElementMove.equalize || ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
+      ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
     };
     final count = move.resolutions.isEmpty ? 1 : move.resolutions.length;
@@ -159,6 +160,18 @@ const _accents = [
   BoardSound.salt,
 ];
 
+int remainingLeadRows(ElementDeal deal) {
+  if (!deal.level.hasLead) return 0;
+  var rows = 0;
+  for (final (i, tile) in deal.board.indexed) {
+    if (tile == ElementTile.lead) rows += deal.size.rows - deal.size.rowOf(i);
+  }
+  return rows;
+}
+
+BoardSound? leadLanding(ElementDeal deal, int previousRows) =>
+    remainingLeadRows(deal) < previousRows ? BoardSound.leadDrop : null;
+
 BoardSound? settlementSound(ElementDeal deal) {
   final aged = deal.lastAged;
   if (aged.contains(ElementTile.coin)) return BoardSound.mint;
@@ -187,10 +200,12 @@ class CompanionSounds {
   static BoardNote arrival(Companion animal) => BoardNote(switch (animal) {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
+    Companion.magpie => BoardSound.magpieCall,
     Companion.owlet => BoardSound.owlHoot,
     Companion.eaglet => BoardSound.eagleCall,
     Companion.ram => BoardSound.ramBleat,
     Companion.elephant => BoardSound.elephantTrumpet,
+    Companion.foals => BoardSound.foalArrival,
     Companion.serpents => BoardSound.serpentHiss,
   }, layer: SoundLayer.animalCall);
 
@@ -203,10 +218,12 @@ class CompanionSounds {
     final (sound, onset, pitch) = switch (animal) {
       Companion.puppy => (BoardSound.pawStep, .76, 0),
       Companion.kitten => (BoardSound.pawStep, .72, 5),
+      Companion.magpie => (BoardSound.wingBeat, .43, 6),
       Companion.owlet => (BoardSound.wingBeat, .38, 3),
       Companion.eaglet => (BoardSound.wingBeat, .67, -4),
       Companion.ram => (BoardSound.hoofStep, .76, 0),
       Companion.elephant => (BoardSound.heavyStep, .65, 0),
+      Companion.foals => (BoardSound.foalSteps, .38, 0),
       Companion.serpents => (BoardSound.slither, .2, 0),
     };
     final beat =

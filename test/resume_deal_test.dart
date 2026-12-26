@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/active_deal.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
@@ -16,7 +17,7 @@ import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
 
-import 'app_test.dart' show english, openPhase;
+import 'app_test.dart' show english, openPhase, showPhasePreview;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +28,208 @@ void main() {
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
     art = await Artwork.load();
+  });
+
+  test('rotation checkpoints keep the old obstacles until restart', () {
+    for (final (id, version, stains, companion) in [
+      ('147', 36, 0, false),
+      ('194', 35, 2, true),
+      ('194', 36, 2, false),
+    ]) {
+      final index = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        index,
+        null,
+      )!;
+      expect(active.elements.stains, hasLength(stains));
+      expect(active.elements.level.hasCompanion, companion);
+      active.restart();
+      expect(active.elements.stains, hasLength(id == '147' ? 1 : 0));
+      expect(active.elements.level.hasCompanion, id == '194');
+    }
+  });
+
+  test(
+    'resume reproduces a pending pair cooldown and preserves older deals',
+    () async {
+      final puzzle = catalog.puzzles[36];
+      final first = 'B2 B3 C3 C4'
+          .split(' ')
+          .map(puzzle.size.parseCell)
+          .toList();
+      final next = 'C1 B1'.split(' ').map(puzzle.size.parseCell).toList();
+      String? saved;
+      final current = ActiveDeal(puzzle, (value) async => saved = value);
+      expect(current.elements.play(first), isTrue);
+      current.move(first);
+      await current.pending;
+      final resumed = ActiveDeal.restore(saved!, catalog, 36, null)!;
+      final old = ActiveDeal.restore(
+        '[14,"037",[],null,32,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        36,
+        null,
+      )!;
+      expect(old.elements.puzzle.limit, 31);
+      expect(old.elements.play(first), isTrue);
+      expect(old.elements.board, resumed.elements.board);
+      for (final active in [current, resumed, old]) {
+        expect(active.elements.play(next), isTrue);
+      }
+      expect(resumed.elements.board, current.elements.board);
+      expect(resumed.elements.board[1].pip, isTrue);
+      expect(resumed.elements.board[2].isSulfur, isTrue);
+      expect(
+        old.elements.board.getRange(1, 3),
+        everyElement(ElementTile.sulfur),
+      );
+      old.restart();
+      expect(old.elements.puzzle.limit, 35);
+      expect(old.elements.play(first), isTrue);
+      expect(old.elements.play(next), isTrue);
+      expect(old.elements.board, current.elements.board);
+    },
+  );
+
+  test('saved Salt deals keep their supply and quotas until retry', () {
+    for (final (id, version, salt, stock) in [
+      ('011', 22, 13, 4),
+      ('014', 22, 4, 3),
+      ('022', 24, 8, 3),
+      ('035', 22, 9, null),
+      ('155', 24, 3, 4),
+    ]) {
+      final index = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        index,
+        null,
+      )!;
+      expect(active.elements.level.goals[ElementTile.salt], salt);
+      expect(active.elements.level.saltStock, stock);
+      expect(active.elements.level.hasCompanion, version == 24);
+      if (id == '011') {
+        expect(active.elements.board.where((t) => t.grain), hasLength(14));
+      }
+      active.restart();
+      expect(active.elements.level, same(catalog.puzzles[index].elements));
+      expect(active.elements.level.goals[ElementTile.salt], isNot(salt));
+    }
+  });
+
+  test('a pre-plan save keeps its numbers and escort until retry', () {
+    for (final version in [41, 42]) {
+      final active = ActiveDeal.restore(
+        '[14,"194",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        193,
+        null,
+      )!;
+      expect(active.elements.level.hasCompanion, version == 41);
+      expect(active.elements.level.maxRank, 10);
+      expect(active.elements.level.stones, isNotEmpty);
+      active.restart();
+      expect(active.elements.level.maxRank, 0);
+      expect(active.elements.level.hasLead, isTrue);
+    }
+  });
+
+  test('element rotation preserves the previous board until retry', () {
+    final active = ActiveDeal.restore(
+      '[14,"116",[],null,40,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      115,
+      null,
+    )!;
+    final original = active.elements.level;
+    expect(
+      original.goals.keys,
+      containsAll([ElementTile.salt, ElementTile.sulfur]),
+    );
+    active.restart();
+    expect(active.elements.level.maxRank, 0);
+    final revised = catalog.savedDealPuzzle(catalog.puzzles[115], 42).elements;
+    expect(
+      revised.goals.keys,
+      unorderedEquals([ElementTile.four, ElementTile.iron]),
+    );
+    expect(revised.saltEvery, 0);
+    expect(revised.sulfurEvery, 0);
+    expect(revised.opening.any((tile) => tile.grain || tile.isSulfur), isFalse);
+  });
+
+  test('a saved rank goal becomes a suit goal only on retry', () {
+    final active = ActiveDeal.restore(
+      '[13,"073",[],null,22,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      72,
+      null,
+    )!;
+    expect(active.elements.level.goals[ElementTile.three], 6);
+    expect(active.elements.level.goals, isNot(contains(ElementTile.sword)));
+    active.restart();
+    expect(
+      active.elements.level.goals[ElementTile.sword],
+      catalog.puzzles[72].elements.goals[ElementTile.sword],
+    );
+    expect(active.elements.level.goals, isNot(contains(ElementTile.three)));
+  });
+
+  test('pre-escape checkpoints keep ordinary and companion budgets', () {
+    for (final version in [20, 21, 23]) {
+      final active = ActiveDeal.restore(
+        version == 23
+            ? '[12,"033",[],null,23,0,0,0,0,0,"standard",0,0]'
+            : '[11,"033",[],null,$version,0,0,0,0,0,"standard",0]',
+        catalog,
+        32,
+        null,
+      )!;
+      expect(active.elements.level.hasCompanion, version != 20);
+      expect(active.elements.remaining, {20: 29, 21: 31, 23: 27}[version]);
+      active.restart();
+      expect(active.elements.level.hasCompanion, isTrue);
+      expect(active.elements.remaining, catalog.puzzles[32].limit);
+    }
+  });
+
+  test('a saved Four keeps its old impact until retry', () async {
+    final puzzle = catalog.puzzles[30];
+    final wall = puzzle.size.parseCell('C3');
+    final path = [puzzle.size.parseCell('E3')];
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([
+        10,
+        '031',
+        [
+          [path, false, false],
+        ],
+        null,
+        15,
+        0,
+        0,
+        0,
+        0,
+        0,
+        'standard',
+      ]),
+      catalog,
+      30,
+      (value) async => saved = value,
+    )!;
+    expect(active.elements.wallStrengthAt(wall), 0);
+    active.checkpoint();
+    await active.pending;
+    final resumed = ActiveDeal.restore(saved!, catalog, 30, null)!;
+    expect(resumed.elements.wallStrengthAt(wall), 0);
+    expect(resumed.elements.legacyStoneMoves, resumed.elements.moves);
+    resumed.restart();
+    expect(resumed.elements.play(path), isTrue);
+    expect(resumed.elements.wallStrengthAt(wall), 2);
   });
 
   test('out-of-order wins keep skipped deals and their rewards unearned', () {
@@ -88,43 +291,70 @@ void main() {
     },
   );
 
-  for (final replay in [false, true]) {
-    testWidgets(
-      'campaign pace follows the frontier on 006 with replay=$replay',
-      (tester) async {
-        tester.view.devicePixelRatio = 1;
-        tester.view.physicalSize = const Size(393, 852);
-        addTearDown(tester.view.reset);
-        final history = CampaignPace(saved: ['blazing']);
-        await tester.pumpWidget(
-          TarotSquaredApp(
-            catalog: catalog,
-            artwork: art,
-            initialLanguage: 'en',
-            initialCardEdition: CardEdition.engraved,
-            unlockedPuzzle: replay ? '007' : '006',
-            history: history,
-          ),
-        );
-        await openPhase(tester, '006');
-        final active = tester
-            .widget<ElementPage>(find.byType(ElementPage))
-            .active!;
-        expect(active.history, replay ? isNull : same(history));
-        expect(
-          active.elements.pace,
-          replay ? RefillPace.standard : RefillPace.blazing,
-        );
-      },
-    );
+  for (final (id, next) in [('006', '007'), ('013', '014')]) {
+    for (final replay in [false, true]) {
+      testWidgets(
+        'campaign pace follows the frontier on $id with replay=$replay',
+        (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(393, 852);
+          addTearDown(tester.view.reset);
+          final history = CampaignPace(saved: ['blazing']);
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              catalog: catalog,
+              artwork: art,
+              initialLanguage: 'en',
+              initialCardEdition: CardEdition.engraved,
+              unlockedPuzzle: replay ? next : id,
+              history: history,
+            ),
+          );
+          await showPhasePreview(tester, id);
+          final preview = tester
+              .widget<PhasePreview>(find.byType(PhasePreview))
+              .puzzle;
+          if (id == '013') {
+            expect(preview.limit, replay ? 36 : 31);
+            expect(preview.elements.goals, {
+              ElementTile.wand: replay ? 32 : 40,
+              ElementTile.salt: 6,
+            });
+          } else {
+            expect(preview.limit, replay ? 33 : 30);
+            expect(preview.elements.goals, {
+              ElementTile.wand: replay ? 23 : 27,
+              ElementTile.cup: 29,
+            });
+          }
+          await tester.tap(find.text(english.play));
+          await tester.pumpAndSettle();
+          final active = tester
+              .widget<ElementPage>(find.byType(ElementPage))
+              .active!;
+          expect(active.elements.puzzle.limit, preview.limit);
+          expect(active.elements.level.goals, preview.elements.goals);
+          expect(active.history, replay ? isNull : same(history));
+          expect(
+            active.elements.pace,
+            replay ? RefillPace.standard : RefillPace.blazing,
+          );
+        },
+      );
+    }
   }
 
   test('adaptive refill differences survive resume and retry', () async {
     final puzzle = catalog.puzzles.singleWhere((p) => p.id == '027');
     String? saved;
-    final adaptive = ActiveDeal(puzzle, (value) async {
-      saved = value;
-    });
+    final adaptive = ActiveDeal.restore(
+      '[13,"027",[],null,22,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      26,
+      (value) async {
+        saved = value;
+      },
+    )!;
     String? legacySave;
     final standard = ActiveDeal.restore('[1,"027",[]]', catalog, 26, (
       value,
@@ -339,6 +569,87 @@ void main() {
     },
   );
 
+  test(
+    'a saved fire keeps its original Salt damage until the next move',
+    () async {
+      final puzzle = catalog.savedDealPuzzle(catalog.puzzles[28], 15);
+      final old = ElementDeal(puzzle, legacyFireMoves: 3);
+      final fresh = ElementDeal(puzzle);
+      final actions = <List<Object>>[];
+      for (final step in ['B4', 'D2 D1 C1 C2', 'C6 C5 D5 D4 E4']) {
+        final path = step.split(' ').map(puzzle.size.parseCell).toList();
+        expect(old.play(path), isTrue);
+        expect(fresh.play(path), isTrue);
+        actions.add([path, false, false]);
+      }
+      expect(old.board, isNot(fresh.board));
+      String? saved;
+      final active = ActiveDeal.restore(
+        jsonEncode([9, '029', actions, null, 15, 0, 0, 0, 0, 0]),
+        catalog,
+        28,
+        (value) async => saved = value,
+      )!;
+      expect(active.elements.board, old.board);
+      final next = old.options().first.path;
+      expect(active.elements.play(next), isTrue);
+      active.move(next);
+      await active.pending;
+      final resumed = ActiveDeal.restore(saved!, catalog, 28, null)!.elements;
+      expect(resumed.legacyFireMoves, 3);
+      expect(resumed.board, active.elements.board);
+    },
+  );
+
+  test('a saved diamond refill survives migration and another save', () async {
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[17], 42);
+    final old = ElementDeal(puzzle, legacyDiamondMoves: 6);
+    final current = ElementDeal(puzzle);
+    final actions = <List<Object>>[];
+    for (final step in [
+      'B5 C5 C4',
+      'A3 B3',
+      'G5 G6',
+      'F6 E6',
+      'F6 F5',
+      'G5 F5',
+    ]) {
+      final path = step.split(' ').map(puzzle.size.parseCell).toList();
+      expect(old.play(path), isTrue);
+      expect(current.play(path), isTrue);
+      actions.add([path, false, false]);
+    }
+    expect(old.board, isNot(current.board));
+    String? saved;
+    final active = ActiveDeal.restore(
+      jsonEncode([9, '018', actions, null, 15, 0, 0, 0, 0, 0]),
+      catalog,
+      17,
+      (value) async => saved = value,
+    )!;
+    expect(active.elements.board, old.board);
+    final next = old.options().first.path;
+    expect(old.play(next), isTrue);
+    expect(active.elements.play(next), isTrue);
+    active.move(next);
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 17, null)!.elements;
+    expect(restored.board, old.board);
+    expect(restored.legacyDiamondMoves, 6);
+  });
+
+  test('013 keeps its saved budget until restart', () {
+    final active = ActiveDeal.restore(
+      '[15,"013",[],null,44,0,0,0,0,0,"standard",0,0,0,false]',
+      catalog,
+      12,
+      null,
+    )!;
+    expect(active.elements.puzzle.limit, 35);
+    active.restart();
+    expect(active.elements.puzzle.limit, 36);
+  });
+
   test('old opening refills survive a move and a second save', () async {
     final puzzle = catalog.puzzles.first;
     final old = ElementDeal(puzzle, legacyFollowUpMoves: 6);
@@ -360,7 +671,23 @@ void main() {
     expect(old.board, isNot(current.board));
     String? saved;
     final active = ActiveDeal.restore(
-      jsonEncode([9, '001', actions, null, 15, 0, 0, 0, 0, 0]),
+      jsonEncode([
+        15,
+        '001',
+        actions,
+        null,
+        44,
+        0,
+        0,
+        0,
+        0,
+        0,
+        'standard',
+        0,
+        0,
+        0,
+        false,
+      ]),
       catalog,
       0,
       (value) async => saved = value,
@@ -373,6 +700,9 @@ void main() {
     final restored = ActiveDeal.restore(saved!, catalog, 0, null)!.elements;
     expect(restored.board, active.elements.board);
     expect(restored.legacyFollowUpMoves, 6);
+    final invalid = jsonDecode(saved!) as List;
+    invalid.last = 8;
+    expect(ActiveDeal.restore(jsonEncode(invalid), catalog, 0, null), isNull);
   });
 
   test('old mixed hits replay only for the saved moves', () async {
@@ -402,20 +732,33 @@ void main() {
     final restored = ActiveDeal.restore(saved!, catalog, 24, null)!.elements;
     expect(restored.board, deal.board);
     expect(restored.legacySparkMoves, 2);
+    expect(restored.legacyFireMoves, 2);
   });
 
-  test('square-hatch saves keep their original lanes until retry', () {
+  test('saved deals keep their original hatch lanes until retry', () {
     for (final (index, puzzle) in catalog.puzzles.indexed) {
       if (puzzle.elements.triangles.isEmpty) continue;
       final id = puzzle.id;
-      final version = const {'036', '043', '055'}.contains(id) ? 13 : 14;
+      final version = switch (id) {
+        '193' => 36,
+        '036' || '043' || '055' => 13,
+        '004' || '007' || '014' || '019' || '029' || '163' || '173' => 31,
+        _ => 14,
+      };
       final active = ActiveDeal.restore(
-        '[9,"$id",[],null,$version,0,0,0,0,0]',
+        version >= 31
+            ? '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]'
+            : '[9,"$id",[],null,$version,0,0,0,0,0]',
         catalog,
         index,
         null,
       )!;
-      expect(active.elements.level.triangles, isEmpty);
+      if (id == '193') {
+        expect(active.elements.level.triangles, puzzle.elements.triangles);
+        expect(active.elements.stains, hasLength(3));
+      } else {
+        expect(active.elements.level.triangles, isEmpty);
+      }
       active.restart();
       expect(active.elements.level.triangles, isNotEmpty);
     }
@@ -427,7 +770,7 @@ void main() {
     final active = ActiveDeal(puzzle, (value) async {
       checkpoint = value;
     }, refillRandom: Random(93));
-    final first = [puzzle.size.parseCell('B6')];
+    final first = active.elements.options().first.path;
     expect(active.elements.play(first), isTrue);
     active.move(first);
     await active.pending;
@@ -438,6 +781,36 @@ void main() {
     expect(resumed.elements.play(next), isTrue);
     expect(resumed.elements.board, active.elements.board);
     expect(resumed.elements.fallRows, active.elements.fallRows);
+  });
+
+  test('opening deals keep their earlier goals and doors until restart', () {
+    for (final (id, version, goal, quota, home) in [
+      ('009', 26, ElementTile.coin, 20, 'E5'),
+      ('017', 26, ElementTile.salt, 6, 'D5'),
+      ('021', 25, ElementTile.salt, 9, null),
+      ('023', 25, ElementTile.salt, 11, null),
+    ]) {
+      final phase = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[13,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        phase,
+        null,
+      )!;
+      final original = active.elements;
+      expect(original.level.goals[goal], quota);
+      expect(original.puzzle.limit, 36);
+      expect(original.puzzle.difficulty, PuzzleDifficulty.normal);
+      if (home != null) {
+        expect(original.homeCell, original.size.parseCell(home));
+      }
+      if (id == '023') {
+        expect(original.board[original.size.parseCell('F6')], ElementTile.cup);
+      }
+      active.restart();
+      expect(active.elements.puzzle, catalog.puzzles[phase]);
+      expect(active.elements.puzzle, isNot(original.puzzle));
+    }
   });
 
   test('version eleven retains its rank and opening until retry', () {
@@ -478,7 +851,7 @@ void main() {
     restored.restart();
     expect(restored.elements.level.reduceSetup, isTrue);
     expect(restored.elements.level.saltStock, 4);
-    expect(restored.elements.puzzle.limit, 29);
+    expect(restored.elements.puzzle.limit, catalog.puzzles[14].limit);
   });
 
   test('an earlier Mercury lesson keeps its original spread until retry', () {
@@ -533,8 +906,8 @@ void main() {
     expect(active.elements.level.goals[ElementTile.salt], 6);
     expect(active.elements.puzzle.limit, 35);
     active.restart();
-    expect(active.elements.level.goals[ElementTile.salt], 4);
-    expect(active.elements.puzzle.limit, 32);
+    expect(active.elements.level.goals[ElementTile.salt], 6);
+    expect(active.elements.puzzle.limit, catalog.puzzles[12].limit);
   });
 
   test(
@@ -616,6 +989,7 @@ void main() {
           initialCardEdition: CardEdition.engraved,
           unlockedPuzzle: puzzle.id,
           savedDeal: saved,
+          savedHelp: const ['companion.puppy'],
           saveDeal: (value) async {
             saved = value;
           },
@@ -645,6 +1019,7 @@ void main() {
     await tester.pumpAndSettle();
     final before = page().active!.elements;
     expect(before.moves, 1);
+    expect(find.text(english.puppyHint), findsNothing);
     expect(ActiveDeal.restore(saved!, catalog, 0, null), isNull);
     now = now.add(const Duration(minutes: 21));
     await launch();
@@ -652,6 +1027,7 @@ void main() {
     await tester.tap(find.text(english.play));
     await tester.pumpAndSettle();
     final after = page().active!.elements;
+    expect(find.text(english.puppyHint), findsOneWidget);
     expect(after, isNot(same(before)));
     expect(after.board, before.board);
     expect(after.progress, before.progress);

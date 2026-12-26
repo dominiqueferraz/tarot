@@ -8,39 +8,39 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
-**Eaglet · [winning routes](README.md#companion-playtests).** 077 (10 / 16 / 11 moves) — Start on C2 and choose between Cups to the left and Salt to the right. 089 (12 / 18 / 18 moves) — Link the Salt and Sulfur from C5 before approaching H7.
+**Eaglet · [winning routes](README.md#companion-playtests).** 077 (13 / 20 / 13 moves) · 084 (14 / 17 / 21 moves) · 089 (15 / 23 / 18 moves) · 100 (17 / 18 / 19 moves).
 
 ## Authored playtest deals
 
-Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur, Copper, ordinary blanks and unlocked numbered cards outside the goals. The added metal lets a player recover a missed Copper harvest. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)
+Each place has a fixed opening, shoreline and supply of four suits. Only numbered boards add ordinary blanks and non-target ranks. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)
 
 | Place and errand | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 076 · Orchard Gate. Pick some Copper. It’s ripe! | Debut · Copper | Salt, Sulfur, Threes, Copper | Trace the ore and ingot through Sulfur and Salt to ignite the whole group, or sort the two Cups at the right until the ingot becomes the missing Coin corner. The resulting rectangle helps clear the opening powders. |
 | 077 · Nursery Beds. Name the saplings. No more Juniors. | Practice | Eaglet, Salt, Sulfur, Twos, Copper | Close A2–B4 around the left bed or run the Cups along row 4 into the blank at F4. Both strokes use part of the same row while the metal in the lower bed cools. |
-| 078 · Frost Hollow. Rescue the last pear from the frost. | Reprise | Salt, Sulfur, Threes | The ripe specimen hangs in ice. Free the frozen Cup from its left, or fire the Three between the lower corners before lifting the pane. |
-| 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Salt, Sulfur, Fours | Keep the long Swords rectangle across the walk for a harvest, or fire the Four down one bank. |
-| 080 · Royal Porch. Sweep my sill. The wind’s been baking. | Rest | Salt, Sulfur, Cups | Work the powders along the bend from D3, or fill E4 from below. The cracked blank at F4 offers an immediate shot if the fall brings a matching pair. |
+| 078 · Frost Hollow. Rescue the last pear from the frost. | Reprise | Copper, Sulfur, Wands | A3–C3–C4–A4–A3 scores 1 Copper, 2 Sulfur, 8 Wands. F3–F2 opens a lane. Wand stamp D2, cracked blank E3. |
+| 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Fours, Salt, Sulfur | E6 renews the board. E1–D1 opens a lane. Cracked blank G4, slide A5 → B6. |
+| 080 · Royal Porch. Sweep my sill. The wind’s been baking. | Rest | Swords, Wands | B1 creates wildcards. F3–F4 scores 2 Swords. Sword stamp B4. |
 | 081 · Root Nursery. Keep one corner firmly rooted. | Debut · roots | Salt, Sulfur, Fours | The rooted Cup at B4 stays in its bed when the two Wands below it leave. Another Cup settles to B6 and completes the rectangle across the nursery. |
-| 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Salt, Sulfur, Threes, Copper | A single rooted Wand holds one end of the espalier. Keep it for the rectangle along the wall or spend the sheltered Three to loosen the lower row. |
-| 083 · Irrigation Fork. Split the stream. Both beds are thirsty. | Combination | Salt, Sulfur, Fours | The rooted Sword can outline a bed beside the channel. Fire the long Four at the fork to collect from the opposite bank without spending the root. |
-| 084 · Pump House. Give the lower row a drink. | Combination | Salt, Sulfur, Fives | The opening book faces the flame and the cooling metal across the pump house. Spend its row, or wait for its column and fire the Five at F4 to work below the pumps. |
-| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Salt, Sulfur, Threes | Three Cups can fill the blank. An existing Three among the Coins can be reached directly or set off by an enclosure. |
+| 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Sulfur, Wands | E5 creates wildcards. E3–E2 scores 2 Wands. |
+| 083 · Irrigation Fork. Split the stream. Both beds are thirsty. | Combination | Fours, Sulfur, Coins | B2 scores 2 Coins. F2–F3–G3 scores 3 Coins. |
+| 084 · Pump House. Give the lower row a drink. | Combination | Eaglet, Fives, Sulfur | Open with B8–C8–C7–D7. Reach F6 from B8 while working on the counters. Cracked blank F3. |
+| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Salt, Swords | A4 creates wildcards. D5–D6 scores 2 Swords. Slide B5 → C6. |
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
-| 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Salt, Sulfur, Threes | Three Cups and four Wands approach the cracked graft label from different directions. The Magician can repair a missing match after either side of the bench falls. |
-| 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Sulfur, Twos, Copper, Mercury | The two beads sit together against the cistern. Take them as a pair or fire the Four along the waterline before the spill can reach the powder. |
-| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Eaglet, Salt, Sulfur, Fours | Free the frozen Cup under the upper net or use the rooted Sword in the lower row to hold a shape through a fall. The upper slope feeds E3 from F2, while the lower one feeds B5 from A4. |
-| 090 · Noonday Table. A pair of pears for lunch, please! | Rest | Salt, Sulfur, Fives, Copper | The Five at D3 hits Salt at E2 and Sulfur at E4. Close the upper rectangle instead to keep the Five while the Coin at D5 is frozen. |
+| 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Sixes, Sulfur | D2 scores 1 Six, 2 Sulfur. B2 scores 1 Six, 1 Sulfur. Cracked blank A5, Wand stamp E6. |
+| 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Swords | E7 scores 1 Sword. A3–A4 opens a lane. |
+| 089 · Net Loft. Free the net. It’s caught the roof. | Combination | Eaglet, Fours, Wands | Open with C5–C6. Reach F6 from C5 while working on the counters. Slide F2 → E3, slide A4 → B5, Wand stamp G6. |
+| 090 · Noonday Table. A pair of pears for lunch, please! | Rest | Fives, Salt | C5 creates wildcards. D2 scores 1 Five, 2 Salt. Wand stamp E5, slide G4 → F5. |
 | 091 · Royal Audience. Pick a card for royal promotion. | Debut · Grow | Salt, Sulfur, stone, Threes, Copper | The Five at E4 harvests the Copper at F4. Tapping the Empress at D4 first changes that Five into a Six that can fire the Three at G2 and hit the stone at C2. |
-| 092 · Scion Rack. Pick a shoot with royal blood. | Practice | Salt, Sulfur, Sixes | Fire the Six at E3 or B4 first. Save Grow to promote a Five for the third shot. |
-| 093 · Copper Arbor. Gather the copper while it’s hot. | Combination | Salt, Sulfur, Fours, Copper | Grow a loose pip beside the copper arbor into a Two. The Three below the Empress offers a diagonal shot while the copper still counts toward the harvest. The two interior slopes send C3 and F3 outwards to B4 and G4. |
-| 094 · Picking Ladder. Pick the pear with lofty ambitions. | Timing | Salt, Sulfur, Sixes | Fire the Three diagonally before the high fruit falls, or grow it into a Four that reaches along the ladder. The ready Six opens a different long diagonal. |
+| 092 · Scion Rack. Pick a shoot with royal blood. | Practice | Sulfur, Cups, Coins | F1 scores 2 Cups. C3 scores 2 Cups, 1 Coin. Cracked blank C4. |
+| 093 · Copper Arbor. Gather Salt beneath the arbor. | Combination | Salt, Cups | F8 scores 1 Cup. D2–C2 scores 2 Cups. Slide C3 → B4, slide F3 → G4. |
+| 094 · Picking Ladder. Pick the pear with lofty ambitions. | Timing | Sixes, Salt, Wands | B3 scores 1 Six, 1 Salt, 4 Wands. A3–A4–B4 scores 3 Wands. Wand stamp D1. |
 | 095 · Basket Court. Pack the last basket. Dusk won’t wait. | Rest | Salt, Sulfur, Threes | Players can collect the adjacent Sulfur before it burns without an opening hint. Use the B2–E5 Coin rectangle to clear Coins before working on the elements. |
 | 096 · The Cider Press. Fill the clamped blank. Squeeze gently! | Debut · press blank | Salt, Sulfur, Fours, stone | The same four Wands can reach the ordinary blank at E3 or the clamped one at D4. Clear below the clamped Four and it still points at the stone two cells to the right. |
-| 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Sulfur, Fives, Copper | The Five at D4 reaches the cooling ingot at E5 and the Four at E3. Fire it directly for the chain, or collect the connected powders first. |
-| 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Salt, Sulfur, Fours, stone | Keep the book for its next column while the press holds a fill, or spend the row and use the long Four at the foot of the lamp walk to reach the stone. |
-| 099 · Root Cellar. Fetch the ingots before they sprout. | Mastery | Salt, Sulfur, Sixes, Copper | The Wand at C2 can feed a Five on the press along C2–D2–E2–E3–E4–D4. Grow at C3 first and that opening Wand becomes a Two while the metal cools. |
-| 100 · The Mother Tree. Light the old pear tree’s lamp. | Encounter | Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |
+| 097 · Blighted Row. Save the pears before the spots spread. | Mastery | Salt, Fives, Copper | E7–F7 opens a lane. D4 scores 3 Salt, 1 Five, 1 Copper. Press A6. |
+| 098 · Lamp Walk. Make way! My lamp fears the dark. | Reprise | Fours, Copper, Cups | C3 raises ranks. E3–E2 scores 2 Cups. Slide B6 → A7. |
+| 099 · Root Cellar. Pack the pears before they sprout. | Mastery | Sixes, Salt | B5 raises ranks. E5–E4 scores 2 Salt. Press F2. |
+| 100 · The Mother Tree. Light the old pear tree’s lamp. | Encounter | Eaglet, Salt, Sulfur, Fours, Copper | Fire the Five beside the Empress to harvest nearby Copper, or grow it first and send a Six to the Three at G2. The clamped blank under the tree supports a later shot while the salt and powder fall. |
 
 ## Replay evidence
 
@@ -48,44 +48,62 @@ Each place has a fixed opening, shoreline and supply of four suits, Salt, Sulfur
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 076 | 15★★★ | 20★★★ | 23★★ | A3 F3 F5 A5 A3 → D4 | 30★† | 8 Salt, 5 Sulfur, 3 Threes, 1 Copper | 17★★★ | 17 / 15 |
-| 077 | 12★★★ | 16★★★ | 16★★★ | D4 E4 F4 → A2 B2 B4 A4 A2 | 26★† | 7 Salt, 3 Twos, 4 Copper | 12★★★ | 12 / 16 |
-| 078 | 15★★★ | 13★★★ | 20★★ | D5 → E1 D1 | 28★† | 7 Salt, 3 Threes | 13★★★ | 19 / 13 |
-| 079 | 17★★★ | 16★★★ | 16★★★ | B3 G3 G5 B5 B3 → C2 C3 C4 B4 | 28★† | 12 Salt, 4 Fours | 16★★★ | 16 / 27 |
-| 080 | 13★★★ | 25★★ | 13★★★ | E3 → E5 F5 F4 | 35★† | 10 Salt, 7 Sulfur | 26★★ | 25 / 13 |
-| 081 | 8★★★ | 8★★★ | 8★★★ | E4 → B2 | 35★† | 3 Salt, 6 Sulfur, 3 Fours | 15★★★ | 8 / 13 |
-| 082 | 17★★★ | 20★★★ | 17★★★ | B4 C4 D4 → D4 | 32★† | 9 Salt, 5 Sulfur, 6 Threes, 4 Copper | 31★ | 19 / 31 |
-| 083 | 8★★★ | 11★ | 10★ | C7 → A1 B1 C1 | 12★† | 8 Salt, 5 Sulfur, 4 Fours | 10★ | 11 / 10 |
-| 084 | 15★★★ | 19★★★ | 18★★★ | F4 → C1 C2 B2 | 32★† | 12 Salt, 10 Sulfur, 3 Fives | 31★ | 19 / 15 |
-| 085 | 20★★★ | 25★★ | 21★★★ | E3 D3 D2 C2 → C2 | 32★† | 12 Salt, 11 Sulfur, 7 Threes | 21★★★ | 25 / 21 |
-| 086 | 7★★★ | 20★★★ | 17★★★ | D4 F4 F7 D7 D4 → D2 D3 C3 C2 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 17★★★ | 7 / 17 |
-| 087 | 15★★★ | 20★★ | 14★★★ | A1 D1 D3 A3 A1 → C1 B1 B2 | 27★† | 7 Salt, 8 Sulfur, 4 Threes | 14★★★ | 14 / 20 |
-| 088 | 7★★★ | 7★★★ | 7★★★ | F1 E1 D1 → D1 | 12★† | 4 Twos, 2 Copper, 3 Mercury | 7★★★ | 8 / 10 |
-| 089 | 20★★★ | 20★★★ | 13★★★ | G7 G6 F6 F5 F4 → D4 E4 E6 D6 D4 | 32★† | 10 Salt, 7 Sulfur, 5 Fours | 13★★★ | 20 / 20 |
-| 090 | 10★★★ | 11★★★ | 21★ | B2 D2 D4 B4 B2 → C4 | 25★† | 8 Salt, 7 Sulfur, 2 Fives | 11★★★ | 11 / 21 |
-| 091 | 12★★★ | 17★★ | 15★★★ | G2 → C5 | 25★† | 10 Salt, 4 Sulfur, 2 Walls, 6 Threes | 17★★ | 17 / 12 |
-| 092 | 18★★★ | 19★★★ | 18★★★ | D5 D4 D3 D2 C2 B2 B3 → B3 | — | 10 Salt, 13 Sulfur, 3 Sixes | 18★★★ | 19 / 18 |
-| 093 | 16★★★ | 19★★ | 14★★★ | F2 E2 E3 → C6 C5 | 28★† | 7 Salt, 5 Sulfur, 5 Fours, 5 Copper | 14★★★ | 19 / 16 |
-| 094 | 22★★★ | 16★★★ | 22★★★ | B3 B4 C4 D4 D3 D2 D1 → D4 | 36★† | 7 Salt, 10 Sulfur, 2 Sixes | 22★★★ | 22 / 21 |
-| 095 | 14★★★ | 16★★★ | 14★★★ | F2 E2 E3 F3 → D3 | 25★† | 4 Salt, 6 Sulfur, 5 Threes | — | 16 / 14 |
-| 096 | 18★★★ | 20★★★ | 28★ | A5 G5 G6 A6 A5 → B1 C1 C2 B2 B1 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 21★★★ | 20 / 23 |
-| 097 | 8★★★ | 11★ | 8★★★ | E5 E6 → C4 C3 D3 D4 | 12★† | 6 Salt, 7 Sulfur, 2 Fives, 4 Copper | 8★★★ | 8 / 11 |
-| 098 | 20★★★ | 18★★★ | 20★★★ | B1 A1 → G7 | 33★† | 4 Salt, 5 Sulfur, 5 Fours | 20★★★ | 18 / 20 |
-| 099 | 8★★★ | 21★★★ | 21★★★ | D3 → C5 B5 | 35★† | 2 Sulfur, 2 Sixes | 21★★★ | 21 / 8 |
-| 100 | 17★★★ | 23★★ | 17★★★ | E3 F3 → C2 D2 | 31★† | 10 Salt, 3 Sulfur, 5 Fours, 3 Copper | 17★★★ | 22 / 17 |
+| 076 | 15★★★ | 16★★★ | 15★★★ | F3 E3 D3 D4 → E2 F2 F1 | 30★† | 9 Salt, 10 Sulfur, 4 Threes, 3 Copper | 15★★★ | 18 / 15 |
+| 077 | 11★★★ | 14★★★ | 11★★★ | E3 E4 F4 → A2 B2 B4 A4 A2 | 26★† | 7 Salt, 5 Sulfur, 3 Twos, 4 Copper | 11★★★ | 12 / 14 |
+| 078 | 10★★★ | 15★★★ | 10★★★ | B4 → B4 B2 D2 D4 B4 | — | 6 Copper, 7 Sulfur, 6 Wands | 10★★★ | 10 / 17 |
+| 079 | 14★★★ | 14★★★ | 14★★★ | E6 → F3 G3 G4 F4 F3 | — | 2 Fours | 14★★★ | 14 / 23 |
+| 080 | 15★★★ | 20★ | 15★★★ | B1 → D2 C3 B2 C1 D2 | 24★† | 3 Wands | 20★ | 15 / 20 |
+| 081 | 9★★★ | 9★★★ | 11★★★ | F7 F6 E6 → C5 D5 | 35★† | 3 Salt, 6 Sulfur, 3 Fours | 11★★★ | 20 / 11 |
+| 082 | 15★★★ | 20★ | 15★★★ | E5 → C2 E4 C6 A4 C2 | 24★ | 4 Sulfur, 4 Wands | 20★ | — |
+| 083 | 10★★★ | 11★★ | 12★★ | B2 → G2 G3 F3 | — | 3 Fours, 6 Sulfur, 8 Coins | 12★★ | — |
+| 084 | 11★★★ | 11★★★ | 11★★★ | G3 G2 G1 F1 E1 E2 → E2 | — | 3 Fives | 11★★★ | — |
+| 085 | 15★★★ | 22★ | 15★★★ | A4 → C4 B4 | 24★† | 3 Salt, 9 Swords | 22★ | 15 / 24 |
+| 086 | 9★★★ | 10★★★ | 9★★★ | B4 E4 E5 B5 B4 → C3 C4 B4 B5 B6 | 31★† | 7 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 9★★★ | 9 / 10 |
+| 087 | 11★★★ | 17★★★ | 17★★★ | B2 → E2 E1 | — | 1 Six | 11★★★ | 11 / 10 |
+| 088 | 4★★★ | 11★ | 4★★★ | E7 → F5 G6 F7 E6 F5 | 11★† | 1 Salt, 1 Sword | 11★ | 4 / 11 |
+| 089 | 8★★★ | 19★★★ | 8★★★ | G4 → H5 G6 F5 G4 H5 | — | 5 Fours | 19★★★ | 19 / 13 |
+| 090 | 14★★★ | 14★★★ | 14★★★ | C5 → F4 G4 G3 | — | 4 Fives | 14★★★ | 14 / 31 |
+| 091 | 12★★★ | 19★★ | 12★★★ | E4 E3 E2 D2 → E5 F6 E7 D6 E5 | 25★† | 5 Salt, 8 Sulfur, 2 Walls, 5 Threes, 3 Copper | 19★★ | 19 / 12 |
+| 092 | 11★★★ | 20★★ | 11★★★ | F1 → B1 D1 D2 B2 B1 | — | 8 Coins | 20★★ | 11 / 20 |
+| 093 | 15★★★ | 32★ | 15★★★ | F8 → G4 H5 G6 F5 G4 | — | 1 Salt | 21★★★ | 15 / 28 |
+| 094 | 18★★★ | 31★ | 18★★★ | D4 → C2 | — | 2 Sixes | 29★ | 18 / 31 |
+| 095 | 14★★★ | 13★★★ | 14★★★ | F2 E2 E3 F3 → D3 | 24★† | 4 Salt, 6 Sulfur, 5 Threes | — | 13 / 14 |
+| 096 | 20★★★ | 19★★★ | 20★★★ | D1 C1 → A3 B3 C3 C4 C5 | 33★† | 8 Salt, 10 Sulfur, 6 Fours, 3 Walls | 20★★★ | 19 / 20 |
+| 097 | 5★★★ | 8★★ | 8★★ | B7 B6 A6 → F5 | — | 1 Five | 9★ | 9 / 10 |
+| 098 | 14★★★ | 20★★ | 14★★★ | C3 → E4 | — | 5 Fours, 6 Copper, 1 Cup | 14★★★ | 14 / 25 |
+| 099 | 14★★★ | 11★★★ | 14★★★ | B5 → E5 E4 | — | 3 Sixes | 14★★★ | 14 / 31 |
+| 100 | 17★★★ | 20★★ | 17★★★ | A8 B8 B7 C7 C6 → C7 | 29★† | 10 Salt, 6 Sulfur, 5 Fours, 5 Copper | 17★★★ | 24 / 20 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 084 | Popess | 18★★★ | 32★† | C4 on move 2 |
-| 091 | Empress | 15★★★ or 15★★★ | 23★ | D5 on move 2 or D5 on move 2 |
-| 092 | Empress | 19★★★ | 27★ | C4 on move 1 |
-| 093 | Empress | 12★★★ | 27★ | D5 on move 2 |
-| 094 | Empress | 21★★★ | 27★★ | D7 on move 4 |
-| 098 | Popess | 22★★★ | 33★† | D6 on move 4 |
-| 099 | Empress | 13★★★ | 29★ | C4 on move 2 |
-| 100 | Empress | 16★★★ | 26★ | D5 on move 3 |
+| 078 | Magician | 10★★★ | 17★★ | B4 on move 2 |
+| 079 | Fool | 14★★★ | 17★★ | E6 on move 1 |
+| 080 | Fool | 15★★★ | 20★ | D1 on move 2 |
+| 080 | Magician | 15★★★ | 20★ | B1 on move 1 |
+| 082 | Magician | 15★★★ | 20★ | E5 on move 1 |
+| 083 | Popess | 12★★ | 13★ | B2 on move 1 |
+| 084 | Popess | 11★★★ | 11★★★ | A3 on move 1 |
+| 085 | Magician | 15★★★ | 22★ | A4 on move 1 |
+| 087 | Magician | 11★★★ | 11★★★ | F2 on move 3 |
+| 087 | Popess | 11★★★ | 17★★★ | D2 on move 1 |
+| 088 | Fool | 4★★★ | 11★ | D7 on move 3 |
+| 088 | Popess | 4★★★ | 11★ | E7 on move 1 |
+| 089 | Magician | 8★★★ | 19★★★ | G4 on move 2 |
+| 090 | Fool | 14★★★ | 14★★★ | D4 on move 2 |
+| 090 | Magician | 14★★★ | 14★★★ | C5 on move 1 |
+| 091 | Empress | 19★★ | 12★★★ | D4 on move 1 |
+| 092 | Empress | 11★★★ | 20★★ | D5 on move 2 |
+| 092 | Popess | 11★★★ | 20★★ | F1 on move 1 |
+| 093 | Fool | 15★★★ | 32★ | G5 on move 2 |
+| 093 | Popess | 15★★★ | 32★ | F8 on move 1 |
+| 094 | Fool | 18★★★ | 31★ | D4 on move 2 |
+| 094 | Popess | 18★★★ | 31★ | B3 on move 1 |
+| 098 | Empress | 14★★★ | 20★★ | C3 on move 1 |
+| 098 | Magician | 14★★★ | 20★★ | D6 on move 6 |
+| 099 | Empress | 14★★★ | 11★★★ | B5 on move 1 |
+| 100 | Empress | 20★★ | 17★★★ | D4 on move 1 |
 
 ## Earlier paid moves and replay evidence
 

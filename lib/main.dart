@@ -311,7 +311,11 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
       lifecycle == null || lifecycle == AppLifecycleState.resumed,
     );
     _lifecycle = AppLifecycleListener(
-      onResume: _lives.refresh,
+      onPause: () => widget.playthroughs?.background(),
+      onResume: () {
+        widget.playthroughs?.foreground();
+        _lives.refresh();
+      },
       onStateChange: (state) =>
           _audio.foreground(state == AppLifecycleState.resumed),
     );
@@ -346,7 +350,7 @@ class _TarotSquaredAppState extends State<TarotSquaredApp> {
     if (_hapticsEnabled == enabled) return;
     setState(() => _hapticsEnabled = enabled);
     if (defaultTargetPlatform == TargetPlatform.iOS) {
-      BoardFeedback.impact(heavy: enabled);
+      BoardFeedback.impact(enabled ? BoardImpact.heavy : BoardImpact.medium);
     }
     _pendingHapticsSave = _pendingHapticsSave.then((_) async {
       try {
@@ -647,13 +651,16 @@ class _HomePage extends StatelessWidget {
                 child: HomeTitle(title: strings.appTitle),
               ),
               Positioned(
-                top: safe.top + 6,
-                right: safe.right + 14,
-                child: TrailButton(
+                top: titleTop + titleWidth * HomeTitle.plaqueTop - 50,
+                right: safe.right + (width - titleWidth) / 2 - 8,
+                child: IconButton(
                   tooltip: strings.settings,
                   onPressed: () => SettingsScope.show(context),
                   icon: const PaintedIcon(TrailArt.settings, size: 29),
-                  diameter: 42,
+                  style: IconButton.styleFrom(
+                    fixedSize: const Size.square(48),
+                    padding: EdgeInsets.zero,
+                  ),
                 ),
               ),
               Positioned(

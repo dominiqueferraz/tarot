@@ -121,7 +121,8 @@ void main() {
       expect(d.presses, contains(at('D4')));
       expect(d.inspect([at('D4')])!.firstImpact, contains(at('F4')));
       expect(d.play([at('D4')]), isTrue);
-      expect(d.progress[ElementTile.stone], 1);
+      expect(d.wallStrengthAt(at('F4')), 2);
+      expect(d.progress[ElementTile.stone], isNull);
       expect(d.progress[ElementTile.four], 1);
       expect(d.presses, isNot(contains(at('D4'))));
     },

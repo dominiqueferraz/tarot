@@ -1,29 +1,85 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Justice](08-justice.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the update keep their original objectives until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use separate reference clears for 017, 089, 103 and 155 to verify a winning alternative on every free turn. They count the puppy’s final return when comparing goal order. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 14 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 14 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. The loss report counts an unfinished animal separately. All 160 levels met their bands. With four Copper in 25 moves on 077, the simulated players cleared 088 on 154 of 512 attempts (30.08%, upper bound 30%). With two Copper in 24 moves on 077, they cleared 077 on 431 attempts and 088 on 152 (29.69%). The board at 088 stayed the same. These simulations do not measure human success rates.
+These companion replays show both spending and saving an opening trump. The counts give the moves to win.
+
+| Deal | Opening trump | Used | Saved | First use |
+|---|---|---:|---:|---|
+| 040 | Fool | 18 | 21 | F7 on move 3 |
+| 058 | Fool | 17 | 24 | A6 on move 6 |
+| 064 | Fool | 19 | 23 | C8 on move 6 |
+| 064 | Magician | 19 | 23 | F7 on move 13 |
+| 070 | Magician | 22 | 17 | G5 on move 5 |
+| 070 | Popess | 22 | 17 | B5 on move 3 |
+| 084 | Popess | 14 | 21 | A3 on move 3 |
+| 089 | Magician | 15 | 23 | G1 on move 4 |
+| 100 | Empress | 17 | 18 | D5 on move 12 |
+| 108 | Fool | 17 | 18 | F6 on move 5 |
+| 108 | Popess | 17 | 18 | D4 on move 3 |
+| 118 | Emperor | 14 | 20 | E4 on move 3 |
+| 118 | Magician | 14 | 20 | B5 on move 10 |
+| 128 | Magician | 16 | 16 | F6 on move 5 |
+| 134 | Popess | 20 | 24 | F2 on move 6 |
+| 139 | Fool | 17 | 19 | F2 on move 3 |
+| 139 | Popess | 17 | 19 | E3 on move 2 |
+| 142 | Fool | 19 | 16 | D7 on move 13 |
+| 155 | Magician | 16 | 21 | G5 on move 5 |
+| 158 | Empress | 17 | 10 | D2 on move 1 |
+| 158 | Lovers | 10 | 17 | C4 A4 on move 1 |
+| 168 | Fool | 18 | 15 | A5 on move 7 |
+| 174 | Chariot | 13 | 24 | H6 on move 8 |
+| 178 | Chariot | 12 | 11 | D3 on move 2 |
+| 188 | Magician | 15 | 16 | F6 on move 13 |
+| 194 | Chariot | 18 | 17 | H3 on move 2 |
+| 194 | Magician | 18 | 17 | A3 on move 4 |
+| 198 | Justice | 15 | 27 | E7 on move 6 |
+| 198 | Popess | 15 | 27 | G7 on move 3 |
+
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#playable-campaign-calibration) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
-| 017 | 213 | 211 | 82.81% |
-| 026 | 198 | 210 | 79.69% |
-| 040 | 197 | 196 | 76.76% |
-| 052 | 215 | 210 | 83.01% |
-| 064 | 200 | 197 | 77.54% |
-| 077 | 215 | 216 | 84.18% |
-| 089 | 216 | 213 | 83.79% |
-| 103 | 208 | 214 | 82.42% |
-| 113 | 203 | 209 | 80.47% |
-| 122 | 202 | 204 | 79.30% |
-| 134 | 196 | 209 | 79.10% |
-| 142 | 201 | 189 | 76.17% |
-| 155 | 203 | 216 | 81.84% |
+| 009 | 255 | 254 | 99.41% |
+| 017 | 141 | 124 | 51.76% |
+| 022 | 213 | 197 | 80.08% |
+| 026 | 195 | 190 | 75.20% |
+| 033 | 207 | 205 | 80.47% |
+| 040 | 211 | 204 | 81.05% |
+| 047 | 198 | 203 | 78.32% |
+| 052 | 193 | 196 | 75.98% |
+| 058 | 209 | 206 | 81.05% |
+| 064 | 206 | 213 | 81.84% |
+| 070 | 198 | 201 | 77.93% |
+| 077 | 205 | 198 | 78.71% |
+| 084 | 216 | 206 | 82.42% |
+| 089 | 217 | 198 | 81.05% |
+| 100 | 211 | 214 | 83.01% |
+| 103 | 203 | 194 | 77.54% |
+| 108 | 218 | 215 | 84.57% |
+| 113 | 216 | 206 | 82.42% |
+| 118 | 199 | 198 | 77.54% |
+| 122 | 204 | 204 | 79.69% |
+| 128 | 201 | 197 | 77.73% |
+| 134 | 207 | 205 | 80.47% |
+| 139 | 199 | 219 | 81.64% |
+| 142 | 204 | 197 | 78.32% |
+| 148 | 208 | 205 | 80.66% |
+| 155 | 213 | 205 | 81.64% |
+| 158 | 204 | 213 | 81.45% |
+| 162 | 214 | 199 | 80.66% |
+| 168 | 209 | 224 | 84.57% |
+| 174 | 212 | 220 | 84.38% |
+| 178 | 216 | 205 | 82.23% |
+| 182 | 208 | 205 | 80.66% |
+| 188 | 212 | 213 | 83.01% |
+| 194 | 193 | 214 | 79.49% |
+| 198 | 203 | 189 | 76.56% |
 
 ## Where things live
 
@@ -31,19 +87,372 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
 Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
 
+## Mechanic rotation
+
+The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
+
+The 200 levels use 178 distinct sets. Adjacent sets change 196 times in 199 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
+
+| Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
+|---|---:|---:|---:|---:|
+| Stone | 12 | 16 | 34/145 | 38/145 |
+| Ice | 7 | 8 | 29/120 | 36/120 |
+| Roots | 8 | 8 | 26/95 | 30/95 |
+| Iron | 10 | 10 | 26/75 | 26/75 |
+| Ink | 7 | 7 | 7/30 | 7/30 |
+
+The comparison uses the 200-board plan before separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Gauge awards are independent of board placement.
+
+| Mechanic | Debut | Previous | Current | Since debut | On 101–200 |
+|---|---:|---:|---:|---:|---:|
+| Companion | 003 | 36 | 36 | 18.2% | 20 |
+| Slide | 004 | 19 | 55 | 27.9% | 29 |
+| Numbered | 005 | 144 | 144 | 73.5% | 57 |
+| Salt | 011 | 112 | 112 | 58.9% | 46 |
+| Fool | 021 | 45 | 48 | 26.7% | 17 |
+| Sulfur | 025 | 101 | 101 | 57.4% | 49 |
+| Stone | 031 | 46 | 54 | 31.8% | 24 |
+| Stamp | 041 | 21 | 34 | 21.2% | 16 |
+| Magician | 046 | 46 | 52 | 33.5% | 26 |
+| Mercury | 051 | 48 | 62 | 41.3% | 35 |
+| Ice | 056 | 36 | 44 | 30.3% | 31 |
+| Popess | 066 | 32 | 36 | 26.7% | 22 |
+| Cracked | 071 | 17 | 25 | 19.2% | 16 |
+| Copper | 076 | 39 | 39 | 31.2% | 28 |
+| Roots | 081 | 34 | 38 | 31.7% | 30 |
+| Empress | 091 | 11 | 12 | 10.9% | 7 |
+| Press | 096 | 10 | 20 | 19.0% | 16 |
+| Iron | 101 | 36 | 36 | 36.0% | 36 |
+| Emperor | 111 | 9 | 10 | 11.1% | 10 |
+| Tin | 121 | 8 | 8 | 10.0% | 8 |
+| Pope | 131 | 7 | 8 | 11.4% | 8 |
+| Silver | 141 | 11 | 11 | 18.3% | 11 |
+| Ink | 146 | 14 | 14 | 25.5% | 14 |
+| Lovers | 151 | 4 | 5 | 10.0% | 5 |
+| Lead | 161 | 8 | 8 | 20.0% | 8 |
+| Chariot | 171 | 10 | 10 | 33.3% | 10 |
+| Justice | 191 | 3 | 4 | 40.0% | 4 |
+
+Numbered cards appear on 144 boards. Of those, 76 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+
+| Variant | All boards | Without a rank goal | On numbered boards 101–200 |
+|---|---:|---:|---:|
+| Stamp | 34 | 13 | 16/57 |
+| Cracked | 25 | 10 | 16/57 |
+| Press | 20 | 7 | 16/57 |
+| Any special blank | 58 | 20 | 30/57 |
+
+### Balance by Arcana
+
+The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours within each Arcana. A change means a different set of mechanics. The same set with different goals is a repeat. None of the repeated sets on adjacent boards also repeats the same set of goals.
+
+| Arcana | Levels | Median | Distinct sets | Changes | Practice focus |
+|---|---|---:|---:|---:|---|
+| Fool | 001–024 | 2 | 12 | 21/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
+| Magician | 025–050 | 4 | 20 | 24/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
+| Popess | 051–075 | 5 | 24 | 24/24 | Pair ice with Mercury, then with walls and slides. |
+| Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
+| Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
+| Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
+| Lovers | 141–160 | 5 | 20 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Chariot | 161–180 | 5 | 20 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
+| Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
+
+The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
+
 ## Playable campaign calibration
 
-Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, actual tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Opening refills · 001–200
+
+The [opening refill change](#follow-up-squares) increased the supply of follow-up squares on 001–010. We ran both groups through the whole campaign because earlier wins affect later pace. On 013 the average players cleared 381 of 512 first attempts. Salt was unfinished in 104 of the 131 losses. One extra move raised the result to 398 of 512 (77.73%). Deals saved before this revision keep the 35-move budget until restart.
+
+On 031, four of the six losses fell short on Fours and three fell short on stone. Expanding the pool from 12 to 16 refill seeds kept the lesson and quotas intact. The result rose from 506 to 508 clears in 512 attempts. This two-win difference is within sampling noise.
+
+The [campaign audit](../../test/blind_difficulty.dart) recorded 39,841 and 39,828 wins in two groups of 256 simulated average players with companions active. All 200 levels met their first-attempt targets. Together the groups cleared 79,669 of 102,400 deals (77.80%).
+
+| Target | Levels | Wins | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 26 | 13,262 | 99.62% |
+| Normal | 148 | 61,002 | 80.50% |
+| Hard | 17 | 4,292 | 49.31% |
+| Extra Hard | 9 | 1,113 | 24.15% |
+
+The [skill study](../../test/pace_targets.dart) used 64 players per profile starting at seed 240000 and included all starting paces. Beginners stopped at 030. Tier percentages cover first attempts. The last column combines the first and second retries.
+
+| Profile | Tutorial | Normal | Hard | Extra Hard | Retry wins / attempts |
+|---|---:|---:|---:|---:|---:|
+| Beginner | 99.58% | 77.16% | 41.41% | — | 239 / 353 |
+| Casual | 99.52% | 76.50% | 50.37% | 21.88% | 2,644 / 4,421 |
+| Average | 99.64% | 80.55% | 51.19% | 23.09% | 2,361 / 3,781 |
+| Experienced | 99.94% | 84.23% | 61.03% | 16.67% | 2,192 / 2,905 |
+
+In this smaller sample, beginners fell below the Hard band. Experienced players exceeded the Hard band and fell below the Extra Hard band. Check these groups in playtests. The per-board acceptance check uses the larger average-player study above.
+
+### Slides and blank variants · 001–200
+
+The [touch harness](../../test/element_touch_replay.dart) replayed all 200 final deals in groups of twenty at 393 × 852 logical pixels with English labels and the engraved deck. Each check entered from the path, opened the preview, played the clear, verified progress and returned to the path. The first group used the full cascade timing checks. The other groups exercised the gestures without inspecting intermediate cascade frames. The iPad simulator check covered the Tribunal launch painting at 196. The [panorama tests](../../test/chapter_panorama_test.dart) checked both gameplay orientations and the five preview baselines.
+
+The [rotation checks](../../test/mechanic_rotation_test.dart) replay winning fills of every special blank type on boards without a rank objective. For example, 045 offers a stamp with Wands and Sulfur goals, 072 offers a cracked blank with Sulfur and Cups, and 107 offers a press with Cups and Swords. The [shape availability check](../../test/shape_availability_test.dart) samples four consecutive experienced-player seeds in each cohort, keeping the 2–8% range for fresh squares after a square on Normal boards from 011 onward.
+
+Across 200 levels, the first group won 39,850 attempts and the holdout group won 39,829. Together they cleared 79,679 of 102,400 attempts (77.81%). Both groups used 256 simulated players with companions active. Every level met its own first-attempt target. The [chapter notes](#where-things-live) show the affected openings and winning routes.
+
+| Target | Levels | Wins | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 26 | 13,254 | 99.56% |
+| Normal | 148 | 60,986 | 80.48% |
+| Hard | 17 | 4,325 | 49.69% |
+| Extra Hard | 9 | 1,114 | 24.18% |
+
+The slide at 005 follows the first example at 004. At 019 and 031 the refill choices stay the same in a different order. On 165, raising Salt from nine to ten brought the clear rate from 85.16% to 77.34%.
+
+After replacing rank goals on 20 boards with special blanks, we replayed the campaign to account for practice carried into later deals. We added one Sword to the target at 088, cut one move each at 097, 104, 144, 154, 159, 175 and 199, and cut two moves at 200. At 129 the 32 refill seeds include two with verified three-star routes. The simulated clear rate there moved from 30.66% to 25.20%.
+
+### Mechanics before objectives · 001–200
+
+The first and holdout groups won 79,915 of 102,400 simulated attempts (78.04%). Every level met its own band. The two groups each used 256 attempts per level with companions active. The 200 move-order checks found winning alternatives on every reference turn in free play. The 393 × 852 English engraved touch replay covered 001–200 in sections. The dedicated iPad simulator also opened 194 with the magpie.
+
+On 129 the first layout met the overall target but made three stars too difficult. The revised opening exposes more Copper and Sulfur. On 188, moving the nest to E3 and opening a Coin route from G3 gave the magpie a choice of direct and delayed arrivals. On 194 both trumps now leave the Lead lanes free. Saved versions through 42 keep their previous deal until retry.
+
+### Earlier equal rotation · 001–200
+
+The two groups won 79,471 of 102,400 simulated first attempts (77.61%), previously 78,810 (76.96%). All 200 levels fell within their individual target bands. Level 181 now opens without a second Advance demonstration. The magpie still debuts at 182. See the [companion results](#companion-playtests).
+
+The engraved English campaign replay passed at 393 × 852 logical pixels with Android styling. After retiring the 181 hint and tuning the last chapter, we replayed 181–200 again at those dimensions. We also checked the opening of 116 on the iPad simulator. This pass did not cover physical devices.
+
+Before this rotation, the English engraved app replay cleared 101–180 on the iPad simulator, including each preview, the winning gestures, progress and return to the path. The [touch harness](../../test/element_touch_replay.dart) used reduced motion and skipped individual cascade frame inspections. This pass did not cover Android. All 200 levels passed the [move-order checks](../../test/element_move_orders_test.dart). A saved deal retains its former board and budget through the current attempt.
+
+### Element pair cooldown · 001–180
+
+With the [refill rule](../mechanics.md) in effect, 60 deals needed adjustments to their allowances, goals, companion settings or refill seeds. Level 023 uses twelve refill seeds. Its two guided strokes leave five Salt and two Fours to collect. Deals already in progress keep their original rules and targets until the next attempt.
+
+The two groups of 256 simulated players won 71,070 of 92,160 first attempts (77.12%). All 180 deals fell within their target bands. Clear rates were 99.58% for tutorials, 79.09% for Normal, 50.95% for Hard and 24.26% for Extra Hard.
+
+A separate check tracked 32 average players through the campaign. In 5,103 of 5,760 attempts at least one refill supplied two matching neighbours together. No attempt had consecutive paid moves with a refill completing a pair, even when counting matches with surviving pieces and intermediate falls. These figures describe simulated play.
+
+In a separate recovery sample, 32 average players used decision seeds 0–15 and 10000–10015 with campaign pace and fresh refill draws. They won 3,493 of the 4,532 attempts in which they noticed a scoring stroke and chose a move without visible goal progress. Across eight draws per level with 32 players each, the [variation check](../../test/blind_variants.dart) measured 76.79% clears on authored deals, 76.34% with refill changes and 76.46% with setup changes.
+
+The [pace tests](../../test/campaign_pace_test.dart) verified three-star clears at Skilled, Blazing and Master. The [order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision on the reference routes. Before integration with the revised slides, the [phone widget replay](../../test/element_board_ui_test.dart) covered all 180 levels with English engraved cards at Android phone dimensions, with a separate rerun of 023 on its twelve-seed pool. The [iOS simulator replay](../../integration_test/element_campaign_test.dart) passed all 19 checks including the paths through 050. After integration, the phone widget replay covered 004, 007, 013, 014, 019, 021, 023, 029, 031, 036, 163 and 173.
+
+### Earlier harbour road · 001–180
+
+The two groups of 256 simulated players won 72,470 of 92,160 (78.63%) first attempts across the campaign and 8,130 of 10,240 (79.39%) in the [Chariot chapter](07-the-chariot.md#replay-checks). Every deal fell within its band. After correcting Advance to move Lead over occupied cells, levels 172 and 177 exceeded the Normal target range. Shortening those deals brought them back into range.
+
+The [pace tests](../../test/campaign_pace_test.dart) verify a three-star expert clear on each of the 180 deals at Skilled, Blazing and Master. The [order audit](../../test/element_move_orders_test.dart) checks both orders of a scoring pair and a winning alternative at each free decision on the reference line.
+
+The [skill study](../../test/pace_targets.dart) followed 128 simulated players per profile from seed 240000, including all starting paces. Beginners stopped at 030. The four tier columns show first-attempt wins. The last column pools wins and attempts across tiers for retries 1–3, each available only after a loss.
+
+| Profile | Compulsory lesson | Normal | Hard | Extra Hard | Retry wins / attempts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Beginner | 99.32% | 79.39% | 44.14% | — | 484 / 721 |
+| Casual | 99.22% | 77.15% | 45.81% | 19.88% | 5,099 / 9,013 |
+| Average | 99.67% | 81.03% | 50.45% | 24.57% | 4,473 / 7,454 |
+| Experienced | 99.94% | 83.22% | 54.07% | 25.78% | 4,357 / 5,867 |
+
+Beginner Hard and Casual Extra Hard fell below their bands. Both warrant attention in playtests.
+
+In a subset of 2,560 Chariot first attempts (the first 64 average players in each group), 536 lost and 352, 312 and 1,360 earned one, two and three stars respectively. One of the 2,024 wins took four or fewer paid moves (0.05%). On 1,793 attempts a player spent a free-choice turn without advancing a quota despite considering a move that would have advanced one. Players still won 1,391 of those attempts (77.58%).
+
+### Earlier shared first-attempt targets · 001–160 · 24 December 2026
+
+The [pace tests](../../test/campaign_pace_test.dart) verify three-star routes for all 160 boards at Skilled, Blazing and Master, and all 13 boards eligible for Supported. Each seed selects both the expert player and the refill draw. The [average-player audit](../../test/element_play_calibration_test.dart) used two groups of 256 players. Both informed tuning. Every board met its own band.
+
+| Tier | Target | Average clears | Range across levels | Three-star wins |
+| --- | ---: | ---: | ---: | ---: |
+| Tutorial | 99–100% | 12,751 / 12,800 (99.62%) | 99.02–100% | 9,909 |
+| Normal | 80% | 47,173 / 58,368 (80.82%) | 75.20–84.96% | 14,743 |
+| Hard | 50% | 3,205 / 6,144 (52.16%) | 48.24–54.49% | 517 |
+| Extra Hard | 25% | 1,211 / 4,608 (26.28%) | 22.46–29.10% | 80 |
+
+The [profile check](../../test/pace_targets.dart) used `dart test/pace_targets.dart 384 120000 1 beginner casual average experienced`. Each profile starts with no history. The player carries experience across an ordered pass with the audit refill sampler, including every starting pace. These are tier aggregates across all boards reached by the profile. The beginner check ends at 030, with Hard deals on 017 and 024 only. The blind player never spends reserve cards.
+
+| Profile | Tutorial | Normal | Hard | Extra Hard |
+| --- | ---: | ---: | ---: | ---: |
+| Beginner | 99.38% | 77.34% | 44.79% | No deals |
+| Casual | 99.30% | 75.97% | 46.51% | 21.50% |
+| Average | 99.44% | 81.11% | 51.78% | 24.65% |
+| Experienced | 99.94% | 81.35% | 52.82% | 25.98% |
+
+Beginner Hard was 344/768, two wins below the 45% lower bound. A larger independent follow-up with unchanged settings (`dart test/pace_targets.dart 1536 130000 1 beginner`) produced 1,429/3,072 (46.52%) on Hard, 78.33% on Normal and 99.28% on tutorials. Both samples cover just two Hard boards. Monitor those boards in human first attempts.
+
+### Gradual Master retries · 24 December 2026
+
+The [retry study](../../test/pace_targets.dart) used `dart test/pace_targets.dart 256 160000 4 experienced`. Players carry practice and campaign pace through all 160 levels with up to four attempts per board. Only losses reach the next column. Decisions restart with the player seed plus one million per retry and the refill sampler takes a fresh draw. The table includes every starting pace for the experienced profile. The [Master retry rules](../mechanics.md#campaign-pace) only intervene after a Master loss on Hard or Extra Hard.
+
+| Tier | First attempt | First retry | Second retry | Third retry |
+| --- | ---: | ---: | ---: | ---: |
+| Hard | 1,620/3,072 (52.73%) | 903/1,452 (62.19%) | 392/549 (71.40%) | 144/157 (91.72%) |
+| Extra Hard | 590/2,304 (25.61%) | 611/1,714 (35.65%) | 524/1,103 (47.51%) | 335/579 (57.86%) |
+
+Hard met the 60–65% and 70–75% goals for the first two retries. Returning to Standard after three losses put the fourth attempt above the proposed 80–85% range. Extra Hard met its 35–40% first-retry goal. The [route tests](../../test/campaign_pace_test.dart) verify three-star clears for each of 21 boards at all four partial relief settings. These simulations cannot predict human retry rates. The earlier trial used different seeds, and the players reaching later attempts differ between trials.
+
+Before gradual relief, the separate retry check used `dart test/pace_targets.dart 96 60000 3 beginner average experienced`. It uses fresh decisions and refill draws, carrying practice and the actual pace across up to three attempts. Only losses enter the next attempt. Experienced Hard clears were 53.91%, 88.51% and 90.16% on attempts one to three. Experienced Extra Hard clears were 27.08%, 63.33% and 55.84% on attempts one to three. Average Hard clears were 54.43%, 54.10% and 57.68% on attempts one to three. Average Extra Hard clears were 24.31%, 22.32% and 23.62% on attempts one to three. Those results motivated the gradual steps above.
+
+### Earlier pace trial · 24 December 2026
+
+Before the longer-term effort history, each of 160 levels met its own band across the two groups of 256 average players. Both groups informed tuning. The [pace tests](../../test/campaign_pace_test.dart) retain a three-star route per level at Skilled and Blazing. Tight budgets on 054, 083 and 097 and four simultaneous counters on 119 limited how far the targets could be raised while retaining demonstrable routes.
+
+| Tier | Average target | Revised average clears | Range across levels |
+| --- | ---: | ---: | ---: |
+| Tutorial | 99–100% | 12,750 / 12,800 (99.61%) | 99.02–100% |
+| Normal | 80% | 47,203 / 58,368 (80.87%) | 75.20–84.96% |
+| Hard | 50% | 3,083 / 6,144 (50.18%) | 47.07–53.91% |
+| Extra Hard | 25% | 1,206 / 4,608 (26.17%) | 22.27–29.10% |
+
+A separate experienced-player comparison used decision seeds 40000–40511, the audit refill sampler and one ordered pass through 001–160 per player. Both versions include the Salt and rank recovery below. The table includes only deals that started at Skilled or Blazing in each version. Earlier outcomes affect who reaches each pace, so the denominators differ.
+
+| Tier | Earlier clear rate | Revised clear rate | Revised attempts |
+| --- | ---: | ---: | ---: |
+| Tutorial | 99.75% | 99.76% | 2,492 |
+| Normal | 89.78% | 86.50% | 9,176 |
+| Hard | 77.66% | 70.11% | 1,181 |
+| Extra Hard | 56.96% | 46.90% | 435 |
+
+Hard and Extra Hard remained slightly above the exploratory upper bounds of 70% and 45% in that subset. Across all starting paces, experienced clears were 85.79% on Hard and 58.75% on Extra Hard. These simulations do not establish human win rates.
+
+### Salt and rank recovery · 24 December 2026
+
+Build 3126 recorded 31 attempts by a returning player on 001–024. The previous refill rules reproduced all 575 paid moves. Both losses on 020 ended with four crystals and the Threes complete. The subsequent win took 13 moves. At the first change along the first losing route, move 17 now offers B1–C2–B3–A2–B1. The diamond on move 8 of the second loss was already playable. On 012 a Two at C1 can hit B1 after move 11 of the loss. The next attempt offers two ways to make a Three after move 9. The [regressions](../../test/campaign_pace_test.dart) cover the new move-17 diamond and both 012 positions. Subsequent player choices are unknown.
+
+The [recovery adjustment](../mechanics.md#recovery-before-sulfur) leaves targets, star cutoffs and move limits intact. Compared with `ca821cc`, the two calibration groups produced 64,301 wins instead of 64,254 across 81,920 attempts, with 25,265 three-star wins instead of 25,271. All 160 combined rates met their bands. Both groups informed tuning. The [updated routes](00-the-fool.md#replay-evidence) preserve move counts, loss shortfalls and goal orders. The Blazing expert route on 017 now uses seed 155. The [chapter widget replay](../../test/element_board_ui_test.dart) passed at Android phone dimensions (393 × 852), including preview, strokes, win and return to the Path. No physical device or native simulator run was performed for this adjustment.
+
+| Level | Previous wins | First group | Second group | Revised rate | Three stars before → after |
+|---|---:|---:|---:|---:|---:|
+| 012 | 414 | 215 | 213 | 83.59% | 214 → 208 |
+| 017 | 239 | 118 | 126 | 47.66% | 14 → 14 |
+| 020 | 422 | 216 | 218 | 84.77% | 280 → 284 |
+| 022 | 433 | 213 | 221 | 84.77% | 178 → 172 |
+| 023 | 507 | 255 | 254 | 99.41% | 446 → 450 |
+| 024 | 244 | 126 | 127 | 49.41% | 109 → 108 |
+
+A separate check played 001–024 with decision seeds 20000–20511 and the campaign refill sampler, carrying practice and pace. Across 012–024, average players won 5,328 → 5,331 of 6,656 attempts and experienced players won 6,183 → 6,165. Runs of at least 15 moves without counter progress occurred in 395 → 379 average attempts and 97 → 107 experienced attempts. This counts quota progress only. On the fresh average sample, 017 cleared 219/512, 020 cleared 438/512 and 022 cleared 442/512, outside the calibration bands. Monitor those levels on repeat play.
+
+To check access separately, compare the first differing settled board on each revised average route with the same actions under the previous refills. Among 1,162 changed deals, an available stroke reached an isolated crystal on 483 old boards and 1,047 revised boards, including 106 → 190 of 191 on 020. The check enumerated strokes to trace depth five and counted cells in their effects. The number of distinct blanks accepting a needed rank grew on 124 boards and shrank on 21. These are opportunities. The check does not establish that players notice them or that every stall is shorter.
+
+### Multiple suit goals in The Fool
+
+The [saved routes](00-the-fool.md#replay-evidence) finish the two suits in either order on 004, 006 and 008. On 010 they reverse the order of Wands and Coins before finishing Swords. In-progress single-suit deals keep their original targets until retry.
+
+| Deal | First wins | Holdout wins | Median moves in wins | Three-star wins |
+|---|---:|---:|---:|---:|
+| 004 | 256 | 255 | 17 | 326 |
+| 006 | 255 | 255 | 21 | 350 |
+| 008 | 255 | 254 | 16 | 283 |
+| 010 | 256 | 256 | 15 | 371 |
+
+All 160 levels met their bands with 64,254 wins in 81,920 simulated attempts. Both groups informed tuning after an earlier version fell one win short on 023. These rates describe the simulation on the tuning seeds. Human first attempts remain unmeasured for the new goals.
+
+### Adaptive targets · 23 December 2026
+
+The [pace tests](../../test/campaign_pace_test.dart) replay a three-star expert clear on each of 001–160 at Skilled and Blazing. Each seed selects both the player and the refill draw. These are selected successful routes. In the separate 512-player campaign audit all 160 levels met their bands with 64,268 clears and 24,976 three-star wins in 81,920 attempts, including 507/512 clears on 023. The audit’s move limit column gives the authored budget. Each attempt uses the [live adjustments](../mechanics.md#campaign-pace).
+
+Both December 23 exports predate these targets. Replaying their original builds reproduced 1,070 paid moves across 64 attempts. To isolate the adaptive change, use the boards from `8e45280` for both settings, reconstruct pace from the recorded results and original limits, and reuse the exported refill seeds. Exclude two unfinished visits. On build 2882 four winning paths on the baseline still played through but left goals outstanding. On 3086 eight did. Another one and three respectively became illegal before the last recorded stroke. A changed path gives no evidence of a loss.
+
+For each resolved attempt, fork 64 experienced players with the same practice and decision seeds (0–31 and 10000–10031). Carry the baseline practice forward. These simulated counts compare each export against itself.
+
+| Build | Paired deals | Wins before → after | Three stars before → after |
+|---|---:|---:|---:|
+| 2882 | 2,496 | 2,345 → 2,294 | 1,657 → 1,447 |
+| 3086 | 1,472 | 1,415 → 1,370 | 1,017 → 779 |
+
+On 023 both recorded seeds leave seven Salt and two Fours after the two compulsory moves on the revised board. With an empty reserve, the engine generated 28,704 pairs of free strokes across the two recorded seeds and four paces. None cleared the level. On the later 023 seed, 62 of 64 experienced players still earned three stars, down from 64. Raising Salt above 15 brought the campaign audit below the tutorial floor. On the later 017 seed, 51 of 64 won but none earned three stars. Check both on the next human run.
+
+### Repeat play through The Landing Table, 23 December 2026
+
+One player recorded 001–023 twice on iOS. Build 2882 (catalog `96d13196`) took 420 moves including two losses on 022. Build 3086 (`5b9b43f3`) took 355 without a loss. Winning attempts alone took 358 and 355 moves, with 19 and 21 three-star clears. The two catalogs, prior practice and differing refills prevent attributing the change to any one cause. Levels 024–035 appear only in the earlier [opening review](#opening-salt-and-escorts-23-december-2026).
+
+| Level | Winning moves, 2882 → 3086 | Observed decision |
+|---|---:|---|
+| 009 | 11 → 11 | The added puppy reached home on the first stroke. The Coin goal also dropped. |
+| 017 | 29 → 16 | The same opening had two returns and then one. The second run finished Salt on move three. |
+| 021 | 9 → 9 | Both runs finished in less than half par. |
+| 023 | 8 → 12 | In the later run the two compulsory strokes collected eight Salt and fired one Four. The next stroke finished Salt. |
+
+The [new routes](00-the-fool.md) extend the two escorts and leave more Salt to collect after the opening effects. On 017 the faster staged Salt supply offsets the shorter Hard budget. On 021 the nine recorded strokes from 3086 now finish one Salt short. On 023 the two guided strokes leave seven Salt and two Fours. The blank at F6 gives a follow-up target. Keep 003 as the first escort and leave 022 at Normal for now. Its later win used the full three-star allowance.
+
+The [blind audit](../../test/element_play_calibration_test.dart) compared the 3086 catalog on `57b708c` with the revised deals. Both runs started at 001 with the same two groups of 256 seeds. The baseline covered the first chapter. The revised campaign recorded 64,301 wins in 81,920 simulations, with all 160 levels in range. These samples informed tuning. Neither human export covers the revised deals.
+
+| Level | Wins out of 512 | Median moves on wins | Three-star wins |
+|---|---:|---:|---:|
+| 009 | 509 → 509 | 16 → 22 | 506 → 335 |
+| 017 | 425 → 234 | 26 → 22 | 169 → 16 |
+| 021 | 512 → 508 | 14 → 18 | 485 → 400 |
+| 023 | 507 → 507 | 11 → 15 | 480 → 445 |
+
+On 017, 213 of 278 losses lacked Salt, 101 lacked Threes and 34 ended away from home. These counts overlap. Check stalls and return timing on the next human run. In the separate expert sample, all 128 runs on each of 021 and 023 earned three stars. These remain compulsory lessons and can still be quick for returning players.
+
+The English engraved touch replays covered the Path preview, live board, win and return to the Path on the Tarot iPad Tests simulator (iOS 27.0) and at Android phone dimensions (393 × 852, widget test). Both covered 009–023. The iPad replay repeated 017–023 after the final adjustments. No physical Android device was tested. The [checkpoint tests](../../test/resume_deal_test.dart) keep earlier goals, doors and openings until restart.
+
+### Ace goals after the first rank lesson
+
+The longest stretch without a suit goal fell from 29 deals to 11. Coins return at 065 and 105, Swords at 073 and 119, Wands at 087 and 143, and Cups at 098 and 135. Each chapter now asks for at least two different suits. The numbered cards on these boards remain available for setting up sweeps and clearing obstacles. The campaign audit below includes these changes.
+
+### Salt openings and the Municipal Press
+
+The [opening check](../../test/element_campaign_test.dart) counts every Salt stage on the live board after companion settings apply. Each of the 17 openings identified in the [December review](#opening-salt-and-escorts-23-december-2026) now needs at least two more grains from refills. The Crossing keeps its seven guided moves with two fewer opening grains. Slack Water’s suggested rectangle now avoids the puppy. [Resumed deals](../../test/resume_deal_test.dart) keep their earlier board, supply and objectives until retry.
+
+The [campaign audit](../../test/element_play_calibration_test.dart) recorded 64,449 wins in 81,920 simulated attempts. All 160 deals met their bands. The same seeds informed tuning, so the results describe the revised catalog. The separate beginner sample flagged drops at 024 and 026. Salt was unfinished in 52 of 73 losses at 024 and Threes in 22 of 34 at 026.
+
+| Level | Wins in 512 before → after | Median moves on wins | Three-star wins |
+|---|---:|---:|---:|
+| 014 · The Night Cord | 395 → 412 | 11 → 17 | 390 → 269 |
+| 035 · Municipal Press | 250 → 275 | 18.5 → 19 | 3 → 54 |
+
+The Night Cord requires repeated collections after the opening pairs. All 100 losses still lacked Salt. Municipal Press remains Hard. More time and one fewer Three shifted the main constraint to Salt, unfinished in 218 of 237 losses. Only 21 losses lacked Threes. These counts can overlap.
+
+The [move-order tests](../../test/element_move_orders_test.dart) verified alternatives at 2,198 free decisions across the 160 reference routes. The fastest clears observed by that check on the revised deals are listed below. These are recorded wins, with no claim of optimality.
+
+| Chapter | Level and paid moves |
+|---|---|
+| Fool | 011 (14), 013 (18), 014 (9), 018 (7), 020 (5), 022 (10) |
+| Magician | 027 (8), 035 (13), 049 (10) |
+| Popess | 065 (14), 073 (10) |
+| Empress | 087 (12), 098 (13) |
+| Emperor | 105 (14), 119 (14) |
+| Pope | 123 (12), 128 (14), 132 (13), 135 (16), 139 (15) |
+| Lovers | 141 (9), 142 (12), 143 (10), 147 (8), 155 (12), 158 (10) |
+
+The [touch harness](../../test/element_touch_replay.dart) replayed the 26 changed deals individually at 393 × 852 logical pixels with English labels, engraved cards, Android widgets and reduced motion. Each run opened the preview, checked the board and counters through the winning gestures, and returned to the path. An iPhone simulator also showed the new opening on 014. Physical devices remain untested.
+
+### Mixed fire at every stage
+
+[Mixed fire](../mechanics.md#magician-chapter-elements) now clears hardened Salt in one move. We replayed levels 025–160 and adjusted move limits, quotas and refills where the faster clears changed the difficulty. On 040 the wall at C5 now has two studs and F4 has one. The campaign audit recorded 64,919 wins in 81,920 simulated attempts across 160 levels. Each level met its target band. The [companion results](#companion-playtests) include all 28 companion deals.
+
+### One stud per wall hit
+
+The [wall tests](../../test/element_wall_test.dart) check the cracks, intact studs, last hit and refill at both speeds. The [saved routes](../../test/element_replays.dart) cover 202 regular attempts on 031–038, 040–042, 044–045, 047, 049–050, 053, 063, 071–075 and 096. Each reference clear earned three stars. The [kitten routes](../../test/companion_replays.dart) cover the companion versions of 033, 040 and 047 separately.
+
+Before the mixed fire revision, the opening Four on 031 left C3 with two studs. More frequent Salt refills kept that lesson within its tutorial band. At 040 the wall at C5 started with one stud and F4 had two. The Salt goals on 049, 050 and 063 were four, seven and four. The other adjustments changed move limits, including one more move for 038 after 383 of 512 simulated players cleared at 32 moves. The [campaign audit](../../test/element_play_calibration_test.dart) recorded 404 clears at 33 moves. All 160 levels met their bands. English engraved touch replays at 390 × 844 in the Flutter widget harness reached the result and returned to the path on all 24 checked deals.
+
+### Slide practice
+
+The current sequence starts at 004 and repeats immediately at 005. See the [mechanic plan](mechanic-plan.csv) for every appearance. The table below records the earlier slide study.
+
+The [Fool](00-the-fool.md) introduces a diagonal fall that completes a rectangle. The [Magician](01-the-magician.md) combines it with Sulfur and opposing slopes. The [Chariot](07-the-chariot.md) keeps the slides outside the Lead columns. Each new slope replaces a square hatch. Existing deals keep their original lanes, goals and move limits until retry.
+
+| Level | Feeder → landing | Balance change | Simulated wins out of 512 |
+|---|---|---|---:|
+| 004 | B2 → C3 | Set up a Wands rectangle with two Swords | 512 |
+| 007 | B1 → C2 | 33 → 35 moves | 510 |
+| 014 | F3 → E4 | 29 → 24 moves | 428 |
+| 019 | E5 → F6 | 11 → 9 Salt | 390 |
+| 029 | A6 → B7 | Same goals and limit | 393 |
+| 036 | A2 → B3, G2 → F3 | Retired the opening hint | 399 |
+| 163 | H3 → G4 | Same goals and limit | See chapter |
+| 173 | H5 → G6 | Same goals and limit | See chapter |
+
+The [touch harness](../../test/element_touch_replay.dart) replayed these eight deals individually at 393 × 852 logical pixels with Android styling, English and engraved cards. Each run opened the Path preview, played the three-star route by touch and returned to the Path. Chapter-wide checks for straight strokes and shape cascades were omitted from the individual runs. No physical device was used. The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative at every free decision and two scoring strokes that work in either order on each board.
 
 ### Triangular hatches after 055
 
-These boards reuse existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 is exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
+This earlier study predates the removal of slides at 103, 122 and 147 in the five-mechanic rotation. The original boards reused existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 was exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
 
 The [campaign audit](../../test/element_play_calibration_test.dart) ran two groups of 256 average players with ordinary refills and campaign pace. Each revised board met its Normal target of 75–85%. The counts below are simulated first attempts. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at every free decision on the three-star reference clears and verified opposite scoring and goal orders. Chapter replay tables give the individual move counts and losses.
 
@@ -81,7 +490,7 @@ Repeating the 32 paired journeys through 028 described below gave average player
 
 The results in this section precede the suit and rank revision.
 
-The [pace regression](../../test/campaign_pace_test.dart) applies the recorded move counts to the revised boards. The first three clears qualify for Confident and the first five for Blazing. On 006, seed 515882292, tap F4 then trace F3–E3–D3. With Blazing, E1 is a Coin where Standard supplied a Wand. The goal progress is identical. Applying the recorded outcomes to the current limits would drop the player to Confident after the 015 loss and Standard after the 019 loss. These are counterfactual settings. The player might choose different strokes after the first changed refill.
+The [pace regression](../../test/campaign_pace_test.dart) applies the recorded move counts to the revised boards. The first three clears qualify for Confident and the first five for Blazing. On the saved single-suit version of 006, seed 515882292, tap F4 then trace F3–E3–D3. With Blazing, E1 is a Coin where Standard supplied a Wand. The goal progress is identical. Applying the recorded outcomes to the current limits would drop the player to Confident after the 015 loss and Standard after the 019 loss. These are counterfactual settings. The player might choose different strokes after the first changed refill.
 
 Run `dart test/refill_pace_calibration.dart` for 32 simulated journeys per profile and setting through 028. Decision seeds are 0–15 and 10000–10015. Each matched deal uses the same refill seed, 1000 times the decision seed plus the level number. Practice carries across levels and the reserve stays empty. Each row covers 896 attempts. A recovery is a win after considering a scoring move and choosing a move without progress at least once. A deliberate setup can meet this definition.
 
@@ -110,26 +519,45 @@ The [campaign audit](../../test/element_play_calibration_test.dart) recorded 63,
 
 The [move-order checks](../../test/element_move_orders_test.dart) verified a winning alternative at each free reference turn and two scoring strokes in either order on all 160 boards. The [touch replay](../../test/element_board_ui_test.dart) cleared 001–160 at 393 × 852 logical pixels using the Android widget configuration with reduced motion. The engraved Orchard Gate animation was checked separately with motion enabled. These checks did not cover physical devices.
 
+### Opening Salt and escorts, 23 December 2026
+
+The iOS build 2882 export covers one player, 34 wins, five losses and two departures through 035. Seven wins took half par or less (006, 009, 010, 014, 016, 021 and 023). Of these, only 014 is outside the tutorial target group. Its 11-move win matches the median win in the [campaign audit](../../test/element_play_calibration_test.dart) at `c6bbe7b`, against a recorded par of 23. The simulation cleared 395 of 512 attempts. All 117 losses lacked Salt. Review how the opening separates quick clears from stalls before tightening the move limit.
+
+The export showed the full Salt quota on 011, 013, 014, 018, 020 and 027. Counting all Salt stages on the settled opening of each of the 160 deals at `c6bbe7b`, with companion overrides applied, adds 022, 049, 123, 128, 132, 139, 141, 142, 147, 155 and 158. Visible stock alone predicts neither access nor clear time. In the export, 021 and 022 both showed eight of nine Salt. The player cleared 021 in nine moves and lost twice on 022 short by three and two Salt.
+
+The puppy returned twice on 003 and 017. The kitten returned once on the 026 win. The export predates the companions on 009, 022 and 033. Across the 26 non-tutorial companion deals at `c6bbe7b`, simulated clears ranged from 76.95% to 84.96%. Check human escort effort separately before changing tiers. On Hard 035 the three observed losses lacked only Threes, by three, three and one. The revised deal still missed Threes in 243 of 262 simulated losses. Only three of 250 simulated wins earned three stars.
+
+### Assisted diamonds
+
+The [refill rule](../mechanics.md#playable-fool-prologue) controls when assistance can complete a diamond. To measure what players actually see, four simulated average players played the campaign with decision seeds 0, 1, 10000 and 10001. Each run carried practice and pace between deals and used the campaign audit’s refill draws. Count each decision after at least one free move on a board with diamonds unlocked, excluding the practice level. Include shapes made by gravity or kept from earlier turns.
+
+| Assistance rule | Decisions with a diamond | All eligible decisions | Share |
+|---|---:|---:|---:|
+| Every third move | 1,207 | 12,414 | 9.72% |
+| One in twenty | 1,062 | 12,373 | 8.58% |
+
+Both samples use the same catalog with 28 companion deals, one pip per stone hit and connected fire at every stage. The [blind audit](../../test/element_play_calibration_test.dart) informed the supply changes. The revision replaces selected refill seeds on 020, 035, 061 and 064. Levels 047 and 092 each draw from eight refill seeds. The layouts, goals and move limits stay the same. The repeat audit recorded 64,734 wins in 81,920 attempts. All 160 boards met their target bands. The same two cohorts informed the adjustments, so these results describe simulated play on the tuned catalog.
+
 ### Follow-up squares
 
-**Opening levels.** Count each free-play square or rectangle once if the deal continues. Count a new opportunity if at least one available square or rectangle has a corner with a different piece value from before the stroke. A surviving outline alone does not count. The [refill settings](../mechanics.md#playable-fool-prologue) raised this rate from 604 of 14,798 (4.1%) to 3,252 of 15,454 (21.0%) on 001–010. These are available moves. Players chose squares or rectangles on 17,195 of 93,416 free turns (18.4%), up from 16,454 of 96,879 (17.0%).
+**Opening levels.** Count each free-play square or rectangle once if the deal continues. Count a new opportunity if at least one available square or rectangle has a corner with a different piece value from before the stroke. A surviving outline alone does not count. The [refill settings](../mechanics.md#playable-fool-prologue) raised this rate from 545 of 13,394 (4.1%) to 2,876 of 13,907 (20.7%) on 001–010. Players chose squares or rectangles on 15,486 of 90,775 free turns (17.1%), up from 14,829 of 93,978 (15.8%).
 
-Both runs used the two [campaign audit groups](../product-requirements.md#level-validation) with varied refills. The first trial with the same setting on every board left 003 at 12.8% in the first group. Increasing its exception rate and lowering it on 005, 008 and 009 brought the ten boards into the following range. The revised campaign passed all 160 difficulty bands with the original goals and limits. These are simulated first attempts.
+Both runs used the two [campaign audit groups](../product-requirements.md#level-validation) with varied refills and companions active. On 009, leaving four rolls in twenty untouched gave 91 new opportunities in 759 eligible clears (12.0%). Six rolls gave 127 in 760 (16.7%). These are simulated first attempts.
 
-The [touch replay](../../test/element_touch_replay.dart) cleared 001–017 in a Flutter widget test at Android phone dimensions (393 × 852), with the engraved deck, English labels and reduced motion. It checked the preview, gestures, counters, result and return to the Path. No device run was made for this calibration. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at each free reference turn and a pair of scoring moves playable in either order on every opening board.
+The [touch replay](../../test/element_touch_replay.dart) cleared 001–040 in Flutter widget tests at 393 × 852 with the engraved deck and English labels. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at each free reference turn and a pair of scoring moves playable in either order on every opening board.
 
 | Level | New opportunities / eligible clears | Rate | Wins / 512 |
 |---|---:|---:|---:|
 | 001 | 426 / 1,813 | 23.5% | 510 |
 | 002 | 332 / 1,551 | 21.4% | 510 |
 | 003 | 412 / 1,932 | 21.3% | 510 |
-| 004 | 395 / 1,798 | 22.0% | 509 |
-| 005 | 366 / 1,816 | 20.2% | 509 |
-| 006 | 392 / 1,898 | 20.7% | 507 |
-| 007 | 341 / 1,663 | 20.5% | 510 |
-| 008 | 186 / 919 | 20.2% | 511 |
-| 009 | 262 / 1,432 | 18.3% | 510 |
-| 010 | 140 / 632 | 22.2% | 510 |
+| 004 | 294 / 1,398 | 21.0% | 512 |
+| 005 | 339 / 1,777 | 19.1% | 511 |
+| 006 | 310 / 1,514 | 20.5% | 509 |
+| 007 | 347 / 1,732 | 20.0% | 510 |
+| 008 | 134 / 781 | 17.2% | 510 |
+| 009 | 127 / 760 | 16.7% | 510 |
+| 010 | 155 / 649 | 23.9% | 512 |
 
 **Earlier campaign comparison.** The original refill check aimed for roughly one new square or rectangle in twenty decisions. Eight experienced simulated players used decision seeds 0–3 and 10000–10003. Each played the campaign in order. The comparison with `ec698ed` covers 115 non-tutorial Normal levels and excludes clears that ended the deal. A turn counts once when any available square or rectangle has at least one corner whose piece differs from the same cell before the clear.
 
@@ -481,7 +909,7 @@ Follow up the two widest ranges and four revised deals with fresh average blind 
 |---|---:|---:|---:|---:|---:|
 | 043 | 141 | 152 | 135 | 134 | 141 |
 | 136 | 374 | 349 | 285 | 406 | 338 |
-| 139 | 244 | 216 | 200 | 225 | 198 |
+| 139 | 244 | 19 | 27 | 225 | 198 |
 | 144 | 328 | 317 | 327 | 293 | 318 |
 | 147 | 351 | 337 | 300 | 361 | 353 |
 | 156 | 339 | 236 | 379 | 338 | 310 |
@@ -652,7 +1080,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 In the earlier 001–140 study, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
-The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160 and the [Chariot pairs](07-the-chariot.md#replay-checks) for 161–180. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 
 ## Entry
 

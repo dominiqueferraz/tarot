@@ -9,9 +9,15 @@ import '../visuals.dart';
 import 'chapter_painting.dart';
 
 class MechanicPages extends StatefulWidget {
-  const MechanicPages(this.lessons, {this.initialPage = 0, super.key});
+  const MechanicPages(
+    this.lessons, {
+    this.initialPage = 0,
+    this.onRead,
+    super.key,
+  });
   final List<(String, Widget)> lessons;
   final int initialPage;
+  final ValueChanged<int>? onRead;
   @override
   State<MechanicPages> createState() => _MechanicPagesState();
 }
@@ -24,8 +30,15 @@ class _MechanicPagesState extends State<MechanicPages> {
   late int selected = widget.initialPage;
   bool indexOpen = false;
 
+  @override
+  void initState() {
+    super.initState();
+    widget.onRead?.call(selected);
+  }
+
   void select(int page) {
     if (indexOpen) {
+      widget.onRead?.call(page);
       pages.dispose();
       pages = PageController(initialPage: page, keepPage: false);
       setState(() {
@@ -84,7 +97,10 @@ class _MechanicPagesState extends State<MechanicPages> {
                 : PageView.builder(
                     controller: pages,
                     itemCount: lessons.length,
-                    onPageChanged: (i) => setState(() => selected = i),
+                    onPageChanged: (i) {
+                      if (i != selected) widget.onRead?.call(i);
+                      setState(() => selected = i);
+                    },
                     itemBuilder: (context, i) => SingleChildScrollView(
                       key: PageStorageKey(lessons[i].$1),
                       child: Column(

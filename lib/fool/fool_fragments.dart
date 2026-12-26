@@ -1,30 +1,64 @@
-import 'dart:math' as math;
-
 import 'package:flutter/widgets.dart';
 
-import '../artwork.dart';
+import '../display_card.dart';
+
+enum FragmentSeries {
+  fool(DisplayCard.fool, 1, 21),
+  magician(DisplayCard.magician, 25, 46),
+  popess(DisplayCard.popess, 51, 66),
+  empress(DisplayCard.empress, 76, 91),
+  emperor(DisplayCard.emperor, 101, 111),
+  pope(DisplayCard.pope, 121, 131),
+  lovers(DisplayCard.lovers, 141, 151),
+  chariot(DisplayCard.chariot, 161, 171),
+  justice(DisplayCard.justice, 181, 191);
+
+  const FragmentSeries(this.card, this.first, this.reveal);
+
+  final DisplayCard card;
+  final int first;
+  final int reveal;
+
+  int levelFor(FoolFragment piece) =>
+      first +
+      (piece.index * (reveal - first - 1) / (FoolFragment.values.length - 1))
+          .round();
+
+  static final byCard = {for (final series in values) series.card: series};
+
+  static final byLevel = {
+    for (final series in values)
+      for (var level = series.first; level < series.reveal; level++)
+        level: series,
+  };
+
+  static final pieces = {
+    for (final series in values)
+      for (final piece in FoolFragment.values) series.levelFor(piece): piece,
+  };
+
+  Set<FoolFragment> earned(Iterable<int> completed) => {
+    for (final level in completed)
+      if (byLevel[level] == this) ?pieces[level],
+  };
+}
 
 enum FoolFragment {
-  trail('001', 2, 0),
-  sun('002', 0, 0),
-  millstream('003', 3, 1),
-  knot('004', 1, 2),
-  fare('005', 2, 1),
-  bundle('006', 1, 1),
-  channels('007', 3, 0),
-  star('008', 0, 1),
-  dog('009', 1, 0),
-  sail('010', 3, 2);
+  trail(2, 0),
+  sun(0, 0),
+  millstream(3, 1),
+  knot(1, 2),
+  fare(2, 1),
+  bundle(1, 1),
+  channels(3, 0),
+  star(0, 1),
+  dog(1, 0),
+  sail(3, 2);
 
-  const FoolFragment(this.phase, this.row, this.column);
+  const FoolFragment(this.row, this.column);
 
-  final String phase;
   final int row;
   final int column;
-
-  static final byPhase = {
-    for (final fragment in values) fragment.phase: fragment,
-  };
 
   Path get path {
     final columns = row.isEven ? 2 : 3;
@@ -81,30 +115,3 @@ void _tab(Path path, Offset center, Offset along, Offset normal) {
 }
 
 const foolJourneyArea = Rect.fromLTWH(14, 29, 212, 303);
-
-void paintFoolJourney(Canvas canvas, Artwork artwork, Art source) {
-  final raster = source.rasterSize;
-  final scale = math.max(
-    foolJourneyArea.width / raster.width,
-    foolJourneyArea.height / raster.height,
-  );
-  final topLeft =
-      foolJourneyArea.center -
-      Offset(raster.width, raster.height) * (scale / 2);
-  canvas.save();
-  canvas.clipRect(foolJourneyArea);
-  artwork.paint(canvas, source, origin: topLeft, scale: scale);
-  canvas.restore();
-}
-
-void paintFoolFragment(
-  Canvas canvas,
-  Artwork artwork,
-  Path shape, {
-  required Art source,
-}) {
-  canvas.save();
-  canvas.clipPath(shape);
-  paintFoolJourney(canvas, artwork, source);
-  canvas.restore();
-}

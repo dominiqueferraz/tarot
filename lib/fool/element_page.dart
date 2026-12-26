@@ -12,6 +12,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../campaign/cascade_audio.dart';
+import '../diagnostics/board_metrics.dart';
+import '../diagnostics/touch_trace.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../illustrated_chrome.dart';
@@ -27,6 +29,7 @@ import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'guide_hint.dart';
+import 'ink_art.dart';
 import 'active_deal.dart';
 import 'help_progress.dart';
 import 'mechanic_pages.dart';
@@ -81,6 +84,11 @@ String elementName(
     ElementTile.copperOre => s.orchardOre,
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
+    ElementTile.lead => s.chariotLead,
+    ElementTile.justice => s.justiceCard,
+    ElementTile.chariot => s.chariotCard,
+    ElementTile.nine => s.chariotNine,
+    ElementTile.ten => s.justiceTen,
     ElementTile.silver => s.loversSilver,
     ElementTile.lovers => s.riderLoversCard,
     ElementTile.tin => s.foundryTin,
@@ -174,6 +182,16 @@ extension CompanionWords on Companion {
           home: s.elephantHome,
           hint: s.elephantHint,
         ),
+        Companion.magpie => (
+          name: s.magpieName,
+          home: s.magpieHome,
+          hint: s.magpieHint,
+        ),
+        Companion.foals => (
+          name: s.foalsName,
+          home: s.foalsHome,
+          hint: s.foalsHint,
+        ),
         Companion.serpents => (
           name: s.serpentsName,
           home: s.serpentsHome,
@@ -188,6 +206,7 @@ void showElementHelp(
   Artwork artwork,
   PuzzleCatalog catalog, [
   Companion? companion,
+  BoardMetrics? metrics,
 ]) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
@@ -200,6 +219,8 @@ void showElementHelp(
       ),
     if (revealed.contains(HelpMechanic.elementWater))
       (HelpMechanic.elementWater, s.elementWater, s.elementWaterRule),
+    if (revealed.contains(HelpMechanic.elementSlide))
+      (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
     if (revealed.contains(HelpMechanic.elementBlank))
       (HelpMechanic.elementBlank, s.elementBlank, s.elementCardRule),
     if (revealed.contains(HelpMechanic.elementTwo))
@@ -240,8 +261,6 @@ void showElementHelp(
       (HelpMechanic.elementSpark, s.elementSpark, s.elementSparkRule),
     if (revealed.contains(HelpMechanic.elementStone))
       (HelpMechanic.elementStone, s.elementStone, s.elementStoneRule),
-    if (revealed.contains(HelpMechanic.elementSlide))
-      (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
     if (revealed.contains(HelpMechanic.elementStamped))
       (HelpMechanic.elementStamped, s.elementStamped, s.elementStampedRule),
     if (revealed.contains(HelpMechanic.elementMagician))
@@ -292,12 +311,30 @@ void showElementHelp(
       (HelpMechanic.elementPope, s.foundryRite, s.foundryRiteRule),
     if (revealed.contains(HelpMechanic.elementSilver))
       (HelpMechanic.elementSilver, s.loversSilver, s.loversSilverRule),
+    if (revealed.contains(HelpMechanic.elementInk))
+      (HelpMechanic.elementInk, s.justiceInk, s.justiceInkRule),
     if (revealed.contains(HelpMechanic.elementEight))
       (HelpMechanic.elementEight, s.loversEight, s.loversEightRule),
     if (revealed.contains(HelpMechanic.elementLovers))
       (HelpMechanic.elementLovers, s.loversAttraction, s.loversAttractionRule),
+    if (revealed.contains(HelpMechanic.elementLead))
+      (HelpMechanic.elementLead, s.chariotLead, s.chariotLeadRule),
+    if (revealed.contains(HelpMechanic.elementNine))
+      (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
+    if (revealed.contains(HelpMechanic.elementAdvance))
+      (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
+    if (revealed.contains(HelpMechanic.elementTen))
+      (HelpMechanic.elementTen, s.justiceTen, s.justiceTenRule),
+    if (revealed.contains(HelpMechanic.elementEqualize))
+      (HelpMechanic.elementEqualize, s.justiceEqualize, s.justiceEqualizeRule),
   ];
   final examples = _HelpMove.examples(catalog);
+  final topics = [
+    for (final rule in rules) ...[
+      rule.$1?.name ?? 'trace',
+      if (rule.$1 == HelpMechanic.arcanaReserve) 'reservePlacement',
+    ],
+  ];
   showDeckDialog<void>(
     context: context,
     builder: (context) => MechanicPages([
@@ -318,7 +355,12 @@ void showElementHelp(
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
               if (topic == null) ...[
-                if (companion != null) Text(s.companionRule),
+                if (companion != null)
+                  Text(
+                    companion == Companion.magpie
+                        ? s.magpieHint
+                        : s.companionRule,
+                  ),
                 Text(s.elementGoalRule),
                 Text(s.resultScoreRule),
               ],
@@ -363,7 +405,7 @@ void showElementHelp(
             ),
           ),
       ],
-    ]),
+    ], onRead: (i) => metrics?.count('help', topics[i])),
   );
 }
 
@@ -431,6 +473,7 @@ class ElementGoals extends StatelessWidget {
     this.artwork, {
     this.progress,
     this.companionHome = false,
+    this.attachedFoals = const {},
     this.escape,
     this.preview = false,
     super.key,
@@ -439,6 +482,7 @@ class ElementGoals extends StatelessWidget {
   double get _iconSize => preview ? 34 : BoardStyle.goalIconSize;
 
   final bool companionHome;
+  final Set<bool> attachedFoals;
   final Animation<double>? escape;
   final bool preview;
 
@@ -452,7 +496,9 @@ class ElementGoals extends StatelessWidget {
     final chapter = ChapterTheme.of(context);
     final goals = puzzle.elements.goals;
     final animal = puzzle.elements.companion;
-    final icon = animal?.goal.fit(40);
+    final icon = animal == Companion.foals
+        ? const Size(44, 40)
+        : animal?.goal.fit(40);
     final extra = icon == null ? 0.0 : icon.width - _iconSize;
     return ConstrainedBox(
       constraints: BoxConstraints(
@@ -508,12 +554,39 @@ class ElementGoals extends StatelessWidget {
   }
 
   Widget _companionIcon(_CompanionSprite sprite, Size size) {
+    if (sprite == _CompanionSprite.foalPair) {
+      final portrait = CustomPaint(
+        size: Size.square(size.height),
+        painter: _CompanionGoal(sprite, artwork.image(Art.foalTeam)),
+      );
+      return SizedBox.fromSize(
+        key: const Key('companion-goal'),
+        size: size,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            for (final dark in [false, true])
+              Opacity(
+                opacity: attachedFoals.contains(dark) ? .34 : 1,
+                child: ClipPath(clipper: _FoalProfile(dark), child: portrait),
+              ),
+          ],
+        ),
+      );
+    }
     Widget icon(bool home) => Opacity(
       key: const Key('companion-goal'),
       opacity: home ? .34 : 1,
       child: CustomPaint(
         size: size,
-        painter: _CompanionGoal(sprite, artwork.image(Art.companions)),
+        painter: _CompanionGoal(
+          sprite,
+          artwork.image(
+            sprite == _CompanionSprite.magpieNestFull
+                ? Art.magpie
+                : Art.companions,
+          ),
+        ),
       ),
     );
     final animation = escape;
@@ -624,10 +697,12 @@ class ElementPage extends StatefulWidget {
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
+  final _touches = <int, TouchTrace>{};
+  final _restingTouches = <int, Offset>{};
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
-  late bool _showCompanionHint;
+  bool _companionHintDismissed = false;
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
   );
@@ -635,6 +710,7 @@ class _ElementPageState extends State<ElementPage>
     (sound) => _playSound(sound, layer: SoundLayer.closure),
   );
   int? pointer;
+  ({int pointer, int cell, Offset start})? _otherTouch;
   var keyboardCell = 0;
   bool leaving = false, allowPop = false;
   final focus = FocusNode();
@@ -646,6 +722,7 @@ class _ElementPageState extends State<ElementPage>
   int? _cascadeChoiceCell;
   ElementTile? _wheelLesson;
   String? _notice;
+  final _awards = <DisplayCard>[];
   Set<int> _powerHighlights = const {};
   double? _rolledChance;
   Timer? _gaugeTimer, _awardTimer;
@@ -716,7 +793,7 @@ class _ElementPageState extends State<ElementPage>
     final cell = widget.reserve!.placeRandomly(deal, tile);
     if (cell == null) return;
     widget.active?.place(tile, cell);
-    _feedback.place();
+    _feedback.move();
     _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
       _powerHighlights = {cell};
@@ -734,12 +811,18 @@ class _ElementPageState extends State<ElementPage>
   void _endPointer() {
     pointer = null;
     previousSample = null;
+    _touches.clear();
+    _restingTouches.clear();
+    _otherTouch = null;
   }
 
-  void _cancelPointer() {
+  void _cancelPointer(String reason) {
     if (_wheelAnchor != null) {
       _closeWheel();
     } else if (pointer != null) {
+      if (_touches[pointer] case final trace?) {
+        widget.active?.cancelTouch(path, reason, trace.encode());
+      }
       _feedback.update(null);
       setState(() {
         _endPointer();
@@ -749,20 +832,22 @@ class _ElementPageState extends State<ElementPage>
   }
 
   @override
-  void didChangeMetrics() => _cancelPointer();
+  void didChangeMetrics() => _cancelPointer('metrics');
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state != AppLifecycleState.resumed) _cancelPointer();
+    _foreground = state == AppLifecycleState.resumed;
+    _syncClock();
+    if (state != AppLifecycleState.resumed) _cancelPointer('lifecycle');
   }
 
   List<int>? _running;
   bool _wanderPending = false;
   bool get _escaping =>
-      deal.animal == Companion.puppy &&
       _running != null &&
-      _running!.first == deal.homeCell;
-  bool get _leavingHome => _wanderPending && deal.animal == Companion.puppy;
+      identical(_running, deal.wander) &&
+      deal.escapeTile != null;
+  bool get _leavingHome => _wanderPending && deal.escapeTile != null;
   List<int>? _arrived;
   bool get resolving =>
       _wanderPending ||
@@ -782,9 +867,45 @@ class _ElementPageState extends State<ElementPage>
   bool _falling = false;
   late final evaporation = AnimationController(vsync: this);
 
+  BoardMetrics? get _metrics => widget.active?.metrics;
+  bool _foreground = true;
+  bool _visible = false;
+  bool _ready = false;
+
+  void _syncClock() {
+    final clock = _metrics?.decision;
+    if (clock == null) return;
+    if (_visible &&
+        _foreground &&
+        _ready &&
+        _cascadeChoiceCell == null &&
+        !deal.finished) {
+      clock.start();
+    } else {
+      clock.stop();
+    }
+  }
+
+  void _startMetrics() {
+    final metrics = _metrics;
+    if (metrics == null) return;
+    _feedback.report = metrics.count;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || metrics != _metrics) return;
+      _ready = true;
+      _syncClock();
+    });
+  }
+
+  void _frameTimes(List<ui.FrameTiming> frames) {
+    if (_visible && _foreground && !deal.finished) _metrics?.frames(frames);
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _visible = ModalRoute.isCurrentOf(context) ?? true;
+    _syncClock();
     _feedback.enabled = SettingsScope.maybeOf(context)?.hapticsEnabled ?? true;
   }
 
@@ -792,9 +913,10 @@ class _ElementPageState extends State<ElementPage>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    _showCompanionHint =
-        deal.moves == 0 &&
-        widget.helpProgress.introduceCompanion(widget.puzzle);
+    if (_metrics != null) {
+      WidgetsBinding.instance.addTimingsCallback(_frameTimes);
+    }
+    _startMetrics();
     _showSuggestions = _canSuggest;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
@@ -815,6 +937,9 @@ class _ElementPageState extends State<ElementPage>
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
+    if (_metrics != null) {
+      WidgetsBinding.instance.removeTimingsCallback(_frameTimes);
+    }
     _gaugeTimer?.cancel();
     _awardTimer?.cancel();
     _feedback.dispose();
@@ -829,7 +954,7 @@ class _ElementPageState extends State<ElementPage>
       return;
     }
     if (leaving || resolving) return;
-    _cancelPointer();
+    _cancelPointer('leave');
     leaving = true;
     final s = AppLocalizations.of(context)!;
     final go =
@@ -876,7 +1001,12 @@ class _ElementPageState extends State<ElementPage>
     final steps = _running!.length - 1;
     final animal = deal.animal!;
     final escaping = _escaping;
-    final duration = _CompanionTrail.duration(steps, arriving, animal);
+    final duration = _CompanionTrail.duration(
+      steps,
+      arriving,
+      animal,
+      leaving: escaping,
+    );
     final cues = CompanionSounds(animal, steps);
     evaporation.duration = GameMotion.durationOf(
       context,
@@ -903,18 +1033,53 @@ class _ElementPageState extends State<ElementPage>
     }
   }
 
-  Future<void> commit({Duration? releasedAt}) async {
+  Future<void> commit({
+    Duration? releasedAt,
+    Map<String, Object>? touch,
+    int? decisionMs,
+    Stopwatch? stopwatch,
+  }) async {
     if (resolving) return;
+    final metrics = _metrics;
+    final elapsed = metrics == null
+        ? null
+        : stopwatch ?? (Stopwatch()..start());
+    final timing = metrics == null
+        ? null
+        : <String, Object>{
+            'decisionMs': decisionMs ?? metrics.decision.elapsedMilliseconds,
+          };
+    _ready = false;
+    _syncClock();
+    try {
+      await _resolveMove(releasedAt, touch, timing, elapsed);
+    } finally {
+      if (timing != null) timing['resolutionMs'] = elapsed!.elapsedMilliseconds;
+      if (mounted && metrics == _metrics) {
+        _ready = true;
+        metrics?.decision.reset();
+        _syncClock();
+      }
+    }
+  }
+
+  Future<void> _resolveMove(
+    Duration? releasedAt,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+    Stopwatch? elapsed,
+  ) async {
     final route = [...path];
     final animate = !MediaQuery.disableAnimationsOf(context);
     final action = deal.inspect(route);
     final guided = deal.lesson != null && !deal.level.optionalGuide;
     final accepted =
         !deal.finished && action != null && deal.followsLesson(action);
+    if (timing != null) timing['inputUs'] = elapsed!.elapsedMicroseconds;
     late final List<WaveAudio> sounds;
     if (accepted) {
       _flashAward = false;
-      _clearNotice();
+      if (_awards.isEmpty) _clearNotice();
       _powerHighlights = const {};
       _wheelLesson = null;
       if (_showSuggestions &&
@@ -927,18 +1092,22 @@ class _ElementPageState extends State<ElementPage>
         action,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      _playWave(animate || action.isShape ? sounds.first : sounds.last);
+      _playWave(
+        animate || action.isShape || action.kind == ElementMove.advance
+            ? sounds.first
+            : sounds.last,
+      );
       if (action.isShape) {
-        _feedback.release(releasedAt);
+        _feedback.release(releasedAt, timing);
       } else {
-        _feedback.move(power: action.hasAreaEffect);
+        _feedback.move(timing);
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
     }
     _feedback.update(null);
     final leading = accepted && deal.leadsCompanion(action);
-    final arriving = leading && route.last == deal.destination(route.first);
+    final arriving = leading && deal.isDestination(route.first, route.last);
     if (animate && leading) {
       setState(() => _running = route);
       try {
@@ -962,7 +1131,9 @@ class _ElementPageState extends State<ElementPage>
     if (!animate && arriving) {
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
+    final leadRows = remainingLeadRows(deal);
     final played = deal.play(route, showSpread: animate);
+    final landing = played ? leadLanding(deal, leadRows) : null;
     _arrived = null;
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
@@ -974,6 +1145,7 @@ class _ElementPageState extends State<ElementPage>
         };
       }
       if (!rolled &&
+          landing == null &&
           animate &&
           !deal.finished &&
           sounds.length == 1 &&
@@ -996,11 +1168,18 @@ class _ElementPageState extends State<ElementPage>
         kind: action.kind.name,
         guided: guided,
         waves: action.resolutions.length,
+        touch: touch,
+        timing: timing,
       );
       widget.helpProgress.reveal(learned);
       _revealLesson();
     } else if (!deal.finished) {
-      widget.active?.reject(route, guideMismatch: action != null);
+      widget.active?.reject(
+        route,
+        guideMismatch: action != null,
+        touch: touch,
+        timing: timing,
+      );
     }
     setState(() {
       firing = null;
@@ -1066,6 +1245,7 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
+    if (landing != null) _playSound(landing, layer: SoundLayer.landing);
     if (_wanderPending) {
       setState(() {
         _wanderPending = false;
@@ -1080,6 +1260,7 @@ class _ElementPageState extends State<ElementPage>
       setState(() => _running = null);
     }
     if (!played) return;
+    var extraWaves = action!.resolutions.skip(1).length;
     if (deal.finishCascade() case final finale?) {
       shuffled = false;
       final sounds = _cascadeSounds.stroke(
@@ -1087,6 +1268,8 @@ class _ElementPageState extends State<ElementPage>
         finale,
         widget.musicPosition?.call() ?? Duration.zero,
       );
+      if (animate) _feedback.pulse();
+      extraWaves += finale.resolutions.length;
       _playWave(animate ? sounds.first : sounds.last);
       if (animate) {
         if (!await _animateResolutions(finale, sounds) || !mounted) return;
@@ -1110,6 +1293,7 @@ class _ElementPageState extends State<ElementPage>
         _rollReserve(finale, halfRate: true);
       });
     }
+    if (!animate) _feedback.reducedMotionCascade(extraWaves);
     if (askAboutSpeed) {
       setState(() {
         _cascadeChoiceCell = action.resolutions.last.origin ?? route.first;
@@ -1156,7 +1340,10 @@ class _ElementPageState extends State<ElementPage>
           _wave = index;
           _falling = false;
         });
-        if (index > 0) _playWave(sounds[index]);
+        if (index > 0) {
+          _feedback.pulse();
+          _playWave(sounds[index]);
+        }
         evaporation.duration = hitDuration;
         await evaporation.forward(from: 0).orCancel;
       }
@@ -1171,7 +1358,6 @@ class _ElementPageState extends State<ElementPage>
     final roll = widget.reserve!.resolve(
       action,
       widget.earnedArcana,
-      chapterCard: widget.puzzle.chapterArcana,
       halfRate: halfRate,
       firstFillLesson:
           !halfRate &&
@@ -1202,7 +1388,8 @@ class _ElementPageState extends State<ElementPage>
     _explainedChance = true;
     if (roll.card case final card?) {
       _flashAward = true;
-      _showNotice(s.reserveEarned(_displayCard(card).localizedTitle(context)!));
+      _awards.add(_displayCard(card));
+      _showNotice(s.reserveEarned(_awards.last.localizedTitle(context)!));
       _gaugeTimer = Timer(const Duration(milliseconds: 1200), () {
         if (mounted) setState(() => _rolledChance = null);
       });
@@ -1213,6 +1400,7 @@ class _ElementPageState extends State<ElementPage>
   void _clearNotice() {
     _awardTimer?.cancel();
     if (_awardTooltip.isShowing) _awardTooltip.hide();
+    _awards.clear();
     _notice = null;
   }
 
@@ -1220,7 +1408,12 @@ class _ElementPageState extends State<ElementPage>
     _notice = message;
     _awardTooltip.show();
     _awardTimer?.cancel();
-    _awardTimer = Timer(const Duration(milliseconds: 2400), () {
+    _awardTimer = null;
+    if (_awards.isEmpty) _expireNotice(const Duration(milliseconds: 2400));
+  }
+
+  void _expireNotice(Duration duration) {
+    _awardTimer = Timer(duration, () {
       if (mounted) setState(_clearNotice);
     });
   }
@@ -1228,6 +1421,7 @@ class _ElementPageState extends State<ElementPage>
   void _answerSlowMode(bool slow) {
     if (slow) GameMotion.of(context).onFastModeChanged(false);
     setState(() => _cascadeChoiceCell = null);
+    _syncClock();
     if (!deal.finished) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) focus.requestFocus();
@@ -1237,9 +1431,21 @@ class _ElementPageState extends State<ElementPage>
   }
 
   void _finishDeal() {
+    final card = _wheelLesson;
+    final showLesson =
+        card != null &&
+        (!ArcanaReserve.supports(deal, card) ||
+            !deal.board.asMap().keys.any(deal.canPlaceArcana));
+    if (!deal.finished && !showLesson) {
+      if (_awards.isNotEmpty && _awardTimer == null) {
+        _expireNotice(const Duration(seconds: 4));
+      }
+      return;
+    }
+    final awards = List.of(_awards);
+    _clearNotice();
     if (!deal.finished) {
-      final card = _wheelLesson;
-      if (card != null && !deal.board.asMap().keys.any(deal.canPlaceArcana)) {
+      if (card != null) {
         _wheelLesson = null;
         final s = AppLocalizations.of(context)!;
         showDialog<void>(
@@ -1247,7 +1453,13 @@ class _ElementPageState extends State<ElementPage>
           builder: (_) => PaperDialog(
             level: _phaseNumber,
             title: s.reservePlacementTitle,
-            content: _awardLesson(s, card),
+            content: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final award in awards) _awardSummary(s, award),
+                _awardLesson(s, card),
+              ],
+            ),
           ),
         );
       }
@@ -1303,6 +1515,7 @@ class _ElementPageState extends State<ElementPage>
                   semanticLabel: s.bridgeCartCrossed,
                 ),
               if (deal.won) ?widget.fragmentReward,
+              for (final award in awards) _awardSummary(s, award),
               if (_wheelLesson case final card?) _awardLesson(s, card),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
@@ -1354,7 +1567,8 @@ class _ElementPageState extends State<ElementPage>
         _playSound(BoardSound.shuffle, layer: SoundLayer.lead);
         setState(() {
           widget.active?.restart();
-          _showCompanionHint = false;
+          _startMetrics();
+          _companionHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _flashAward = false;
           _wheelLesson = null;
@@ -1369,6 +1583,15 @@ class _ElementPageState extends State<ElementPage>
     });
   }
 
+  Widget _awardSummary(AppLocalizations s, DisplayCard card) => Row(
+    mainAxisAlignment: MainAxisAlignment.center,
+    spacing: 8,
+    children: [
+      SizedBox.square(dimension: 36, child: ArcanaSymbol(card)),
+      Flexible(child: Text(s.reserveEarned(card.localizedTitle(context)!))),
+    ],
+  );
+
   Widget _awardLesson(AppLocalizations s, ElementTile card) => Column(
     mainAxisSize: MainAxisSize.min,
     children: [
@@ -1381,8 +1604,9 @@ class _ElementPageState extends State<ElementPage>
   );
 
   bool _visit(int cell, {Duration? sampledAt}) {
+    if (deal.stains.contains(cell)) return false;
     if (path.isEmpty) {
-      _showCompanionHint = false;
+      _companionHintDismissed = true;
       _feedback.update(null);
       path.add(cell);
       return true;
@@ -1393,6 +1617,7 @@ class _ElementPageState extends State<ElementPage>
       final matches = first.numbered
           ? target == ElementTile.lovers
           : target.numbered;
+      if (matches && path.last != cell) _feedback.card();
       path = [path.first, if (matches) cell];
       return true;
     }
@@ -1402,7 +1627,12 @@ class _ElementPageState extends State<ElementPage>
       path.removeLast();
       return true;
     }
-    if (path.last == deal.destination(path.first)) return false;
+    if (deal.isDestination(path.first, path.last)) return false;
+    if (deal.animal == Companion.magpie && deal.isAnimal(path.first)) {
+      if (!deal.canExtendEscort([...path, cell])) return false;
+      path.add(cell);
+      return true;
+    }
     final size = deal.size;
     if (path.length > 1 && path.last == path.first ||
         size.nextStrokeAxis(
@@ -1417,8 +1647,7 @@ class _ElementPageState extends State<ElementPage>
     final extended = [...path, ...segment];
     if (deal.isAnimal(path.first)) {
       if (!deal.canExtendEscort(extended)) return false;
-    } else if (segment.contains(deal.animalCell) ||
-        segment.contains(deal.homeCell)) {
+    } else if (segment.any(deal.occupied)) {
       return false;
     }
     ElementStroke? closed;
@@ -1430,6 +1659,9 @@ class _ElementPageState extends State<ElementPage>
     }
     if (closed == null && !deal.canContinueElementStroke(extended)) {
       return false;
+    }
+    for (final next in segment) {
+      if (next != path.first && !deal.occupied(next)) _feedback.card();
     }
     path.addAll(segment);
     if (closed != null && closed.isShape && deal.followsLesson(closed)) {
@@ -1445,7 +1677,7 @@ class _ElementPageState extends State<ElementPage>
 
   void accessibleVisit(int i) {
     if (deal.finished || resolving || pointer != null) return;
-    if (i == deal.destination(path.firstOrNull) && path.isNotEmpty) {
+    if (path.isNotEmpty && deal.isDestination(path.first, i)) {
       if (deal.canEnterHome(path)) {
         setState(() => _visit(i));
         commit();
@@ -1457,6 +1689,8 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.fool ||
             deal.board[i].popess ||
             deal.board[i] == ElementTile.empress ||
+            deal.board[i] == ElementTile.justice ||
+            deal.board[i] == ElementTile.chariot ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
       setState(() => _visit(i));
@@ -1537,6 +1771,10 @@ class _ElementPageState extends State<ElementPage>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
     _ when widget.puzzle.id == '141' => s.loversSilverHint,
+    _ when widget.puzzle.id == "146" => s.justiceInkHint,
+    _ when widget.puzzle.id == "161" => s.chariotLeadHint,
+    ElementMove.equalize => s.justiceEqualizeRule,
+    ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
     ElementMove.grow => s.orchardGrowHint,
@@ -1544,8 +1782,7 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
     ElementMove.spark when widget.puzzle.id == '025' => s.elementFirstSpark,
-    ElementMove.spark when deal.level.triangles.isNotEmpty =>
-      s.elementSlideHint,
+    ElementMove.trace when widget.puzzle.id == '004' => s.elementSlideHint,
     ElementMove.spark => s.elementSparkHint,
     ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
     ElementMove.tap when widget.puzzle.id == '023' => s.elementFour,
@@ -1593,6 +1830,8 @@ class _ElementPageState extends State<ElementPage>
       6 => s.orchardSixRule,
       7 => s.foundrySevenRule,
       8 => s.loversEightRule,
+      10 => s.justiceTenRule,
+      9 => s.chariotNineRule,
       _ => s.elementFour,
     },
   };
@@ -1628,6 +1867,7 @@ class _ElementPageState extends State<ElementPage>
                   widget.artwork,
                   widget.catalog,
                   deal.animal,
+                  _metrics,
                 ),
                 remaining:
                     deal.remaining - (firing != null && !deal.finished ? 1 : 0),
@@ -1635,6 +1875,7 @@ class _ElementPageState extends State<ElementPage>
                   puzzle,
                   widget.artwork,
                   companionHome: deal.companionHome || _leavingHome,
+                  attachedFoals: deal.harnessed.values.toSet(),
                   escape: _escaping ? evaporation : null,
                   progress: currentRefill?.progress ?? deal.progress,
                 ),
@@ -1648,6 +1889,7 @@ class _ElementPageState extends State<ElementPage>
                         ),
                         flash: _flashAward,
                         award: _notice,
+                        card: _awards.lastOrNull,
                         onOpen: (anchor) {
                           if (pointer == null && path.isEmpty) {
                             _openWheel(anchor);
@@ -1716,6 +1958,11 @@ class _ElementPageState extends State<ElementPage>
                       for (final tile in widget.earnedArcana)
                         _displayCard(tile): widget.reserve!.count(tile),
                     },
+                    unavailable: {
+                      for (final tile in widget.earnedArcana)
+                        if (!ArcanaReserve.supports(deal, tile))
+                          _displayCard(tile),
+                    },
                     canPlace:
                         !resolving &&
                         deal.board.asMap().keys.any(deal.canPlaceArcana),
@@ -1723,6 +1970,8 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.fool => s.reserveFoolPower,
                       DisplayCard.magician => s.reserveMagicianPower,
                       DisplayCard.popess => s.reservePopessPower,
+                      DisplayCard.justice => s.justiceEqualizeRule,
+                      DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
                       DisplayCard.pope => s.foundryRiteRule,
                       DisplayCard.emperor => s.emperorOrderRule,
@@ -1879,7 +2128,12 @@ class _ElementPageState extends State<ElementPage>
       return FadeTransition(opacity: ReverseAnimation(phase), child: glyph);
     }
     if (tile.grain && resolution.targets.contains(cell)) {
-      return _saltHit(cell, tile, phase);
+      return _saltHit(
+        cell,
+        tile,
+        phase,
+        removed: resolution.disappearing.contains(cell),
+      );
     }
     if (!resolution.disappearing.contains(cell)) return glyph;
     final card =
@@ -1887,6 +2141,8 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
+        tile == ElementTile.justice ||
+        tile == ElementTile.chariot ||
         tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
         tile.popess ||
@@ -1916,7 +2172,12 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
-  Widget _saltHit(int cell, ElementTile tile, Animation<double> phase) {
+  Widget _saltHit(
+    int cell,
+    ElementTile tile,
+    Animation<double> phase, {
+    required bool removed,
+  }) {
     final dissolve = phase.drive(CurveTween(curve: const Interval(.18, .92)));
     return CustomPaint(
       key: ValueKey('salt-vapour-${deal.size.cellLabel(cell)}'),
@@ -1924,7 +2185,7 @@ class _ElementPageState extends State<ElementPage>
       child: Stack(
         fit: StackFit.expand,
         children: [
-          if (tile.hits > 1)
+          if (!removed)
             FadeTransition(opacity: dissolve, child: _SaltGlyph(tile.hits - 1)),
           FadeTransition(
             key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
@@ -2052,6 +2313,7 @@ class _ElementPageState extends State<ElementPage>
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
     final w = pitch * size.columns, h = pitch * size.rows;
+    _metrics?.data['cellDp'] = (pitch * 10).round() / 10;
     final tutorial = deal.tutorialStep;
     final guided = !resolving && path.isEmpty
         ? (tutorial == null ? _suggestion : deal.inspect(tutorial))
@@ -2062,7 +2324,12 @@ class _ElementPageState extends State<ElementPage>
         ? preview
         : null;
     final start = (_running ?? _arrived ?? path).firstOrNull;
-    final home = deal.destination(start);
+    final end = (_running ?? _arrived ?? path).lastOrNull;
+    final home = _escaping
+        ? deal.homeCell
+        : deal.level.harnesses.contains(end)
+        ? end
+        : deal.destination(start);
     final traceOpacity = <int, Animation<double>>{};
     if (_running case final route? when deal.leadsCompanion(held)) {
       for (final (step, cell) in route.indexed.skip(1)) {
@@ -2104,13 +2371,22 @@ class _ElementPageState extends State<ElementPage>
     }
 
     final canEnter = deal.canEnterHome(path);
-    bool canVisit(int cell) =>
-        (deal.isFlight(cell) && path.isNotEmpty && deal.isAnimal(path.first)) ||
-        (tiles[cell] != ElementTile.water ||
-                deal.isAnimal(cell) ||
-                canEnter && cell == deal.homeCell) &&
-            tiles[cell] != ElementTile.stone &&
-            !tiles[cell].isIron;
+    bool canVisit(int cell) {
+      if (deal.stains.contains(cell)) return false;
+      return (deal.isFlight(cell) &&
+              path.isNotEmpty &&
+              deal.isAnimal(path.first)) ||
+          (tiles[cell] != ElementTile.water ||
+                  deal.isAnimal(cell) ||
+                  canEnter && deal.isDestination(path.first, cell) ||
+                  deal.level.harnesses.contains(cell) &&
+                      path.isNotEmpty &&
+                      deal.isAnimal(path.first) &&
+                      deal.canExtendEscort([...path, cell])) &&
+              tiles[cell] != ElementTile.stone &&
+              !tiles[cell].isIron;
+    }
+
     final areaPreview = held?.kind == ElementMove.renew
         ? held!.resolutions.first.disappearing.difference(held.burnouts)
         : held?.firstImpact ??
@@ -2119,6 +2395,22 @@ class _ElementPageState extends State<ElementPage>
                       deal.followsLesson(guided)
                   ? guided.firstImpact
                   : const <int>{});
+    final saltSteps = <int, int>{};
+    if (!resolving &&
+        held?.kind == ElementMove.trace &&
+        tiles[path.first].grain) {
+      final queue = [path.first];
+      saltSteps[path.first] = 0;
+      for (var j = 0; j < queue.length; j++) {
+        final cell = queue[j];
+        for (final next in size.neighbours(cell)) {
+          if (areaPreview.contains(next) && !saltSteps.containsKey(next)) {
+            saltSteps[next] = saltSteps[cell]! + 1;
+            queue.add(next);
+          }
+        }
+      }
+    }
     final orderedCards = displayed?.kind == ElementMove.order
         ? [
             for (final (i, tile) in tiles.indexed)
@@ -2168,6 +2460,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.rectangle ||
       ElementMove.diamond ||
       ElementMove.attract ||
+      ElementMove.advance ||
       ElementMove.order ||
       ElementMove.sweep ||
       ElementMove.crackFire ||
@@ -2175,6 +2468,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.renew => 'fool-shuffle-burst',
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
+      ElementMove.equalize => 'justice-equalize',
       ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
     };
@@ -2192,6 +2486,7 @@ class _ElementPageState extends State<ElementPage>
         : _hintPlacement(
             (guided.kind == ElementMove.tap ||
                     guided.kind == ElementMove.sweep ||
+                    guided.kind == ElementMove.advance ||
                     guided.kind == ElementMove.order ||
                     guided.kind == ElementMove.grow)
                 ? [
@@ -2248,14 +2543,39 @@ class _ElementPageState extends State<ElementPage>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
-    ElementTile? growthAt(int i) =>
-        preview?.kind == ElementMove.grow && preview!.cells.contains(i)
+    ElementTile? growthAt(int i) => preview?.kind == ElementMove.equalize
+        ? preview!.resolutions.first.absorbed[i]
+        : preview?.kind == ElementMove.grow && preview!.cells.contains(i)
         ? tiles[i].grown
         : null;
     final tradition = DeckTradition.of(context);
+    final warnings = deal.inkWarnings;
     String cellName(int i) {
+      if (deal.stains.contains(i)) return s.justiceInk;
+      if (warnings.containsValue(i)) {
+        return s.labelWithDetail(
+          elementName(s, tiles[i], tradition),
+          s.justiceWarning,
+        );
+      }
       if (deal.level.triangles[i] case final direction?) {
         return direction < 0 ? s.elementSlideLeft : s.elementSlideRight;
+      }
+      if (deal.animal == Companion.foals) {
+        if (deal.isAnimal(i)) {
+          return i == deal.secondFoal || deal.partnerMoved
+              ? s.blackFoal
+              : s.whiteFoal;
+        }
+        if (i == deal.homeCell) return s.chariotCard;
+        if (deal.level.harnesses.contains(i)) {
+          return deal.harnessed.containsKey(i)
+              ? s.labelWithDetail(
+                  s.foalsHome,
+                  deal.harnessed[i]! ? s.blackFoal : s.whiteFoal,
+                )
+              : s.foalsHome;
+        }
       }
       if (i == deal.homeCell) {
         final words = deal.animal!.words(s);
@@ -2316,16 +2636,87 @@ class _ElementPageState extends State<ElementPage>
       return elementName(s, shape, tradition);
     }
 
+    double tapSlop(int cell) {
+      final tile = deal.board[cell];
+      return math.min(
+        kTouchSlop,
+        pitch * (tile.pip || tile.traceableElement ? .2 : .5),
+      );
+    }
+
+    void startTrace(int id, int cell, Offset start) {
+      setState(() {
+        pointer = id;
+        path = [];
+        previousSample = start;
+        withinTapSlop = true;
+        _visit(cell);
+      });
+    }
+
+    int? settledSuit(int cell, Offset at, Offset end) {
+      if (!deal.board[cell].pip ||
+          deal.isAnimal(cell) ||
+          cell == deal.homeCell) {
+        return null;
+      }
+      final x = at.dx.floor(), y = at.dy.floor();
+      final target = size.cellAt(x, y);
+      if (target == null ||
+          !size.neighbours(cell).contains(target) ||
+          !deal.board[target].pip ||
+          deal.board[cell] == deal.board[target] ||
+          deal.isAnimal(target) ||
+          target == deal.homeCell) {
+        return null;
+      }
+      final dx = x - size.columnOf(cell), dy = y - size.rowOf(cell);
+      final boundary = Offset(x + .5 - dx * .5, y + .5 - dy * .5);
+      double depth(Offset point) =>
+          (point.dx - boundary.dx) * dx + (point.dy - boundary.dy) * dy;
+      return depth(at) >= .08 && depth(end) >= 0 ? target : null;
+    }
+
+    void recordDown(PointerEvent event) {
+      if (event.kind != ui.PointerDeviceKind.touch ||
+          widget.active?.recording != true) {
+        return;
+      }
+      _touches[event.pointer] =
+          TouchTrace(
+              event.timeStamp,
+              pitch,
+              decisionMs: _metrics?.decision.elapsedMilliseconds,
+            )
+            ..multiple = pointer != null
+            ..add(event.timeStamp, event.localPosition);
+    }
+
     void sampleTo(PointerEvent event) {
       final end = event.localPosition;
-      final start = previousSample!;
+      final other = event.pointer != pointer ? _otherTouch : null;
+      if (event.pointer != pointer && event.pointer != other?.pointer) return;
+      _touches[event.pointer]?.add(event.timeStamp, end);
+      var start = other?.start ?? previousSample!;
       if (withinTapSlop) {
-        final first = deal.board[path.first];
-        final slop = first.pip || first.traceableElement ? .2 : .5;
-        if ((end - start).distance <= math.min(kTouchSlop, pitch * slop)) {
+        final first = other?.cell ?? path.first;
+        if ((end - start).distance <= tapSlop(first)) {
+          if (event.kind == ui.PointerDeviceKind.touch) {
+            _restingTouches[event.pointer] = end;
+          }
           return;
         }
+        final resting = _restingTouches[event.pointer];
+        final adjusted = resting == null
+            ? null
+            : settledSuit(first, resting / pitch, end / pitch);
+        if (adjusted != null) start = resting!;
+        if (other != null || adjusted != null) {
+          startTrace(event.pointer, adjusted ?? first, start);
+        }
         withinTapSlop = false;
+        _otherTouch = null;
+        _restingTouches.clear();
       }
       previousSample = end;
       if (path.isNotEmpty &&
@@ -2338,13 +2729,38 @@ class _ElementPageState extends State<ElementPage>
         setState(() => _visit(cell ?? path.first));
         return;
       }
+      final tip = end / pitch;
+      bool grazesInvalidCard(int cell) {
+        if (event.kind != ui.PointerDeviceKind.touch ||
+            path.length < 2 ||
+            !deal.board[path.first].pip ||
+            path.contains(cell)) {
+          return false;
+        }
+        final last = path.last;
+        if ((tip.dx - size.columnOf(last) - .5).abs() > .68 ||
+            (tip.dy - size.rowOf(last) - .5).abs() > .68) {
+          return false;
+        }
+        final current = deal.inspect(path);
+        if (current == null || !deal.followsLesson(current)) return false;
+        final extended = deal.inspect([...path, cell]);
+        return extended == null || !deal.followsLesson(extended);
+      }
+
       if (sweepStroke(
         size,
         path,
         start / pitch,
-        end / pitch,
+        tip,
+        mixedAxes:
+            deal.animal == Companion.magpie &&
+            path.isNotEmpty &&
+            deal.isAnimal(path.first),
         allowsDiamonds: deal.puzzle.allowsDiamonds,
-        visit: (cell) => _visit(cell, sampledAt: event.timeStamp),
+        visit: (cell) =>
+            !grazesInvalidCard(cell) &&
+            _visit(cell, sampledAt: event.timeStamp),
       )) {
         setState(() {});
       }
@@ -2354,72 +2770,116 @@ class _ElementPageState extends State<ElementPage>
       key: const Key('element-board'),
       behavior: HitTestBehavior.opaque,
       onPointerDown: (e) {
-        if (_wheelAnchor != null ||
-            deal.finished ||
-            leaving ||
-            _running != null ||
-            _wanderPending ||
-            firing != null ||
-            spreading != null ||
-            _cascadeChoiceCell != null ||
-            pointer != null ||
-            (e.buttons & kPrimaryButton) == 0) {
+        void ignored(String reason) {
+          if (e.kind == ui.PointerDeviceKind.touch) {
+            _metrics?.count('ignored', reason);
+          }
+        }
+
+        if ((e.buttons & kPrimaryButton) == 0 || deal.finished || leaving) {
           return;
         }
+        if (_wheelAnchor != null) return ignored('wheel');
+        if (_running != null || _wanderPending) return ignored('companion');
+        if (firing != null) return ignored('wave');
+        if (spreading != null) return ignored('spread');
+        if (_cascadeChoiceCell != null) return ignored('prompt');
         final at = e.localPosition;
         final cell = size.cellAt(
           (at.dx / pitch).floor(),
           (at.dy / pitch).floor(),
         );
         if (cell == null ||
+            deal.stains.contains(cell) ||
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
+          return ignored('blocked');
+        }
+        if (pointer != null) {
+          if (e.kind == ui.PointerDeviceKind.touch) {
+            _touches[pointer]?.multiple = true;
+          }
+          if (withinTapSlop &&
+              e.kind == ui.PointerDeviceKind.touch &&
+              _otherTouch == null) {
+            recordDown(e);
+            _otherTouch = (pointer: e.pointer, cell: cell, start: at);
+          } else {
+            ignored('otherFinger');
+          }
           return;
         }
         if (settling) {
           final falling =
               (deal.fallRows[cell] ?? 0) != 0 &&
               evaporation.value < _normalFallEnd;
-          if (deal.formedAt == cell || falling) return;
+          if (deal.formedAt == cell || falling) return ignored('refill');
           evaporation.stop();
           settling = false;
         }
         focus.requestFocus();
-        setState(() {
-          pointer = e.pointer;
-          path = [];
-          previousSample = at;
-          withinTapSlop = true;
-          _visit(cell);
-        });
+        recordDown(e);
+        startTrace(e.pointer, cell, at);
+        final tile = deal.board[cell];
+        if (!deal.occupied(cell) &&
+            (tile.pip ||
+                tile.traceableElement ||
+                tile.blankCard ||
+                tile == ElementTile.wild ||
+                tile == ElementTile.justice ||
+                tile == ElementTile.lovers)) {
+          _feedback.card();
+        }
       },
-      onPointerMove: (e) {
-        if (e.pointer != pointer) return;
-        sampleTo(e);
-      },
+      onPointerMove: sampleTo,
       onPointerCancel: (e) {
-        if (e.pointer == pointer) _cancelPointer();
+        _restingTouches.remove(e.pointer);
+        if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
+        if (e.pointer == pointer) _cancelPointer('pointer');
+        _touches.remove(e.pointer);
       },
       onPointerUp: (e) {
-        if (e.pointer != pointer) return;
+        final elapsed = _metrics == null ? null : (Stopwatch()..start());
+        final before = _touches.containsKey(e.pointer) && pointer == e.pointer
+            ? [...path]
+            : null;
         sampleTo(e);
+        final trace = _touches.remove(e.pointer);
+        _restingTouches.remove(e.pointer);
+        if (e.pointer == _otherTouch?.pointer) _otherTouch = null;
+        if (e.pointer != pointer) return;
+        final touch = trace?.encode();
         if (!withinTapSlop && path.length == 1) {
           final at = e.localPosition / pitch;
           final x = at.dx.floor(), y = at.dy.floor();
           final cell = size.cellAt(x, y);
           if (cell != null &&
-              size.neighbours(path.first).contains(cell) &&
+              (deal.isAnimal(path.first)
+                      ? deal.flightSteps(path.first)
+                      : size.neighbours(path.first))
+                  .contains(cell) &&
               (at.dx - x - .5).abs() <= .4 &&
               (at.dy - y - .5).abs() <= .4) {
             _visit(cell, sampledAt: e.timeStamp);
           }
         }
+        if (touch != null && before != null && !listEquals(before, path)) {
+          touch['beforeUp'] = before.map(size.cellLabel).toList();
+        }
         _endPointer();
         if (path.length == 1 &&
             (!withinTapSlop || deal.board[path.first] == ElementTile.lovers)) {
+          if (touch != null) {
+            widget.active?.cancelTouch(path, 'unsubmitted', touch);
+          }
           setState(() => path = []);
           return;
         }
-        commit(releasedAt: e.timeStamp);
+        commit(
+          releasedAt: e.timeStamp,
+          touch: touch,
+          decisionMs: trace?.decisionMs,
+          stopwatch: elapsed,
+        );
       },
       child: SizedBox(
         width: w,
@@ -2492,7 +2952,7 @@ class _ElementPageState extends State<ElementPage>
                             ? Border.all(color: rust, width: 2)
                             : null,
                       ),
-                      child: i == deal.animalCell || i == deal.homeCell
+                      child: deal.occupied(i)
                           ? const SizedBox.shrink()
                           : tiles[i] == ElementTile.stone
                           ? _wallCell(i, tiles, wallStrengthAt(i))
@@ -2567,6 +3027,16 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
+              for (final MapEntry(key: i, value: step) in saltSteps.entries)
+                if (tiles[i].grain)
+                  Positioned(
+                    key: ValueKey('salt-ripple-${size.cellLabel(i)}'),
+                    left: pitch * size.columnOf(i),
+                    top: pitch * size.rowOf(i),
+                    width: pitch,
+                    height: pitch,
+                    child: IgnorePointer(child: _SaltRipple(step)),
+                  ),
               if (_running == null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -2707,6 +3177,16 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
+              if (deal.stains.isNotEmpty)
+                Positioned.fill(
+                  key: const ValueKey('board-ink'),
+                  child: IgnorePointer(
+                    child: FlowingInk(
+                      InkPool(size, deal.stains, warnings),
+                      pitch,
+                    ),
+                  ),
+                ),
               if (!fourGuide && arrowStart != null)
                 for (final end in arrowEnds)
                   Positioned.fill(
@@ -2742,7 +3222,37 @@ class _ElementPageState extends State<ElementPage>
                           ),
                   ),
                 ),
-              if (home != null)
+              if (deal.animal == Companion.foals) ...[
+                Positioned.fromRect(
+                  rect: Rect.fromCenter(
+                    center: centerOf(deal.homeCell!),
+                    width: pitch * .95,
+                    height: pitch * .95,
+                  ),
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _CompanionGoal(
+                        _CompanionSprite.carriage,
+                        widget.artwork.image(Art.foalTeam),
+                      ),
+                    ),
+                  ),
+                ),
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _TeamPainter(
+                        widget.artwork.image(Art.foals),
+                        pitch,
+                        centerOf,
+                        deal,
+                        _running ?? path,
+                        _running == null ? null : evaporation,
+                      ),
+                    ),
+                  ),
+                ),
+              ] else if (home != null)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -2750,8 +3260,16 @@ class _ElementPageState extends State<ElementPage>
                           ? const Key('puppy-home')
                           : ValueKey('puppy-${size.cellLabel(animalCell)}'),
                       painter: _CompanionTrail(
-                        widget.artwork.image(Art.companions),
-                        widget.artwork.image(Art.companionMotion),
+                        widget.artwork.image(
+                          deal.animal == Companion.magpie
+                              ? Art.magpie
+                              : Art.companions,
+                        ),
+                        widget.artwork.image(
+                          deal.animal == Companion.magpie
+                              ? Art.magpie
+                              : Art.companionMotion,
+                        ),
                         ChapterTheme.of(context),
                         pitch,
                         centerOf(home),
@@ -2800,7 +3318,8 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
               if (deal.animalCell case final animalCell?
-                  when deal.moves == 0 && _showCompanionHint)
+                  when !_companionHintDismissed &&
+                      widget.helpProgress.introducesCompanion(widget.puzzle))
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
@@ -2922,7 +3441,15 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
-    if (tile == ElementTile.silver || tile == ElementTile.tin) {
+    if (tile == ElementTile.justice) {
+      return const ArcanaSymbol(DisplayCard.justice);
+    }
+    if (tile == ElementTile.chariot) {
+      return const ArcanaSymbol(DisplayCard.chariot);
+    }
+    if (tile == ElementTile.lead ||
+        tile == ElementTile.silver ||
+        tile == ElementTile.tin) {
       return CustomPaint(
         foregroundPainter: _ElementSign.forTile(context, tile),
         child: FractionallySizedBox(
@@ -3176,6 +3703,25 @@ class _CardBurst extends CustomPainter {
         : const Color(0xFFB9F4E5);
     final brush = Paint()..strokeCap = StrokeCap.round;
     final resolution = action.resolutions[index];
+    if (action.kind == ElementMove.advance && index == 0) {
+      final y = size.height * t;
+      final bounds = Rect.fromLTWH(0, y - pitch, size.width, pitch * 2);
+      canvas.drawRect(
+        bounds,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            bounds.topCenter,
+            bounds.bottomCenter,
+            const [Color(0x00ffce53), Color(0x99ffce53), Color(0x00ffce53)],
+            const [0, .5, 1],
+          ),
+      );
+      for (final i in resolution.targets) {
+        final at = center(i);
+        light.paint(canvas, at, pitch, (t - at.dy / size.height * .6) / .4);
+      }
+      return;
+    }
     final source = echo ?? resolution.origin;
     final from = center(source ?? action.path.first);
     final reachCells = action.kind == ElementMove.renew
@@ -3189,6 +3735,7 @@ class _CardBurst extends CustomPainter {
         source != null &&
         (index > 0 ||
             action.kind == ElementMove.attract ||
+            action.kind == ElementMove.advance ||
             action.kind == ElementMove.order ||
             action.kind == ElementMove.tap ||
             action.kind == ElementMove.crackFire);
@@ -3202,6 +3749,7 @@ class _CardBurst extends CustomPainter {
       light.paint(canvas, at, pitch, (t - arrival) / .46);
     }
     if (action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.equalize ||
         action.kind == ElementMove.grow) {
       return;
     }
@@ -3262,6 +3810,48 @@ class _CardBurst extends CustomPainter {
       old.progress != progress;
 }
 
+class _SaltRipple extends StatelessWidget {
+  const _SaltRipple(this.step);
+  final int step;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final delay = step * 140;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduced ? 1.0 : -delay / 600, end: 1),
+      duration: reduced
+          ? Duration.zero
+          : GameMotion.durationOf(context, Duration(milliseconds: delay + 600)),
+      builder: (_, progress, _) {
+        final t = progress.clamp(0.0, 1.0);
+        final pulse = math.sin(t * math.pi);
+        final diameter = .84 + .14 * pulse;
+        return FractionallySizedBox(
+          widthFactor: diameter,
+          heightFactor: diameter,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: gold.withValues(alpha: .55 + .45 * t),
+                width: 1.6 + pulse * 1.8,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: paleGold.withValues(alpha: .55 + .4 * pulse),
+                  blurRadius: 4 + 5 * pulse,
+                  blurStyle: BlurStyle.outer,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
 class _SaltVapour extends CustomPainter {
   _SaltVapour(this.progress, this.cell) : super(repaint: progress);
 
@@ -3305,6 +3895,7 @@ class _ElementSign extends CustomPainter {
     if (tile.isIron) return const _ElementSign(ElementTile.iron);
     if (tile.traceableElement ||
         tile == ElementTile.tin ||
+        tile == ElementTile.lead ||
         tile == ElementTile.silver) {
       return _ElementSign(tile.base);
     }
@@ -3320,7 +3911,7 @@ class _ElementSign extends CustomPainter {
     canvas.translate(size.width / 2 + .33 * side, size.height / 2 - .31 * side);
     canvas.scale(side);
     final pen = Paint()
-      ..color = const Color(0xff8b9093)
+      ..color = const Color(0x998b9093)
       ..strokeWidth = .04
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
@@ -3344,6 +3935,15 @@ class _ElementSign extends CustomPainter {
           ..lineTo(.13, .055)
           ..moveTo(.065, -.14)
           ..lineTo(.065, .14);
+      case ElementTile.lead:
+        sign
+          ..moveTo(-.06, -.14)
+          ..lineTo(-.06, .07)
+          ..moveTo(-.13, -.08)
+          ..lineTo(.015, -.08)
+          ..moveTo(-.06, .035)
+          ..cubicTo(.02, -.085, .135, -.02, .055, .08)
+          ..quadraticBezierTo(.0, .17, .11, .12);
       case ElementTile.silver:
         sign
           ..moveTo(.065, -.135)

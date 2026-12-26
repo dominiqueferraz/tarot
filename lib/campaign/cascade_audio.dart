@@ -64,6 +64,14 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
       'where-the-rivers-meet',
       second < 12 ? CascadeKey.dm : CascadeKey.f,
     ),
+    >= 161 && <= 165 => ('cargo-at-dawn', CascadeKey.am),
+    >= 166 && <= 170 => ('two-sets-of-hooves', CascadeKey.dm),
+    >= 171 && <= 175 => ('the-star-canopy', CascadeKey.am),
+    >= 176 && <= 180 => ('harbour-dance', CascadeKey.d),
+    >= 181 && <= 185 => ('seven-measures', CascadeKey.dm),
+    >= 186 && <= 190 => ('the-facing-page', CascadeKey.am),
+    >= 191 && <= 195 => ('the-rite', CascadeKey.dm),
+    >= 196 && <= 200 => ('the-first-peal', CascadeKey.f),
     _ => null,
   };
 }
@@ -91,7 +99,8 @@ enum SoundLayer {
   motion(1, .16, 175),
   closure(2, .55, 85),
   gait(2, .24, 95),
-  animalCall(1, .82, 120);
+  animalCall(1, .82, 120),
+  landing(1, .55, 100);
 
   const SoundLayer(this.limit, this.gain, this.spacing);
   final int limit, spacing;
@@ -99,7 +108,7 @@ enum SoundLayer {
 }
 
 enum BoardSound {
-  trace('trace-complete'),
+  trace('trace-complete', recorded: true),
   card('card'),
   shape('shape'),
   clear('deal-clear'),
@@ -163,12 +172,18 @@ enum BoardSound {
   puppyBark('puppy-bark'),
   kittenMeow('kitten-meow'),
   owlHoot('owl-hoot'),
+  magpieCall('magpie-call'),
   eagleCall('eagle-call'),
   ramBleat('ram-bleat'),
   elephantTrumpet('elephant-trumpet'),
-  serpentHiss('serpent-hiss');
+  serpentHiss('serpent-hiss'),
+  leadDrop('lead-drop', recorded: true),
+  foalSteps('foal-steps', recorded: true),
+  foalArrival('foal-arrival', recorded: true),
+  advance('advance', recorded: true);
 
-  const BoardSound(this.asset);
+  const BoardSound(this.asset, {this.recorded = false});
+  final bool recorded;
   final String asset;
 }
 
@@ -211,7 +226,7 @@ class CascadeSounds {
     int degree = 2,
     double gain = 1,
   }) {
-    if (sound == BoardSound.trace) return const BoardNote(BoardSound.trace);
+    if (sound.recorded) return BoardNote(sound, layer: layer, gain: gain);
     final key = campaignMusic(phase, position)?.$2 ?? CascadeKey.d;
     return BoardNote(
       sound,

@@ -3,10 +3,7 @@ import 'package:tarot_squared/fool/fool_fragments.dart';
 
 void main() {
   test('the ten rewards tile the entire Fool engraving exactly once', () {
-    final pieces = [
-      for (var level = 1; level <= 10; level++)
-        FoolFragment.byPhase[level.toString().padLeft(3, '0')]!.path,
-    ];
+    final pieces = [for (final fragment in FoolFragment.values) fragment.path];
     const area = foolJourneyArea;
     final counts = List.filled(pieces.length, 0);
     for (var y = area.top + .375; y < area.bottom; y++) {

@@ -44,18 +44,36 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(39));
+      expect(assets, hasLength(49));
     },
   );
 
   test(
-    'the Lovers resolve full artwork at phone and tablet densities',
+    'the Lovers and Chariot resolve full artwork at phone and tablet densities',
     () async {
       final assets = {
+        Art.walkingJustice.path: Art.walkingJustice.rasterSize,
+        Art.magpie.path: Art.magpie.rasterSize,
+        ChapterPainting.justice.pathAsset: const Size(1024, 2048),
+        Art.walkingChariot.path: Art.walkingChariot.rasterSize,
+        Art.foalTeam.path: Art.foalTeam.rasterSize,
+        Art.foals.path: Art.foals.rasterSize,
+        ChapterPainting.chariot.pathAsset: const Size(1024, 2048),
         Art.walkingLovers.path: Art.walkingLovers.rasterSize,
         ChapterPainting.lovers.pathAsset: const Size(887, 1774),
-        for (final level in [141, 146, 151, 156, 160]) ...{
-          ChapterPainting.lovers.asset(level): const Size(2732, 1366),
+        for (final level in [
+          141,
+          146,
+          151,
+          156,
+          160,
+          161,
+          166,
+          171,
+          176,
+          180,
+        ]) ...{
+          ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])
             ChapterPanorama.forLevel(level).assetFor(wide):
                 ChapterPanorama.sheet,
@@ -153,18 +171,23 @@ void main() {
       final pixels = await _pixels(puzzle, devicePixelRatio: 2);
       const white = 0xFFFFFFFF;
       for (var i = 0; i < 8; i++) {
-        final x = (610 + (i + .5) * 190 / 4).floor();
-        final wave = i.isEven ? 3 : -3;
-        expect(pixels(x, 410 + wave), isNot(white));
-        expect(pixels(x, 590 + wave), isNot(white));
-        expect(pixels(x, 400), white);
-        expect(pixels(x, 599), white);
+        final x = 625 + i * 50;
+        final wave = i.isEven ? 3 : -4;
+        expect(pixels(x, 400 + wave), isNot(white));
+        expect(pixels(x, 600 + wave), isNot(white));
+        expect(pixels(x, 394), white);
+        expect(pixels(x, 605), white);
       }
       for (var i = 0; i < 4; i++) {
-        final y = (410 + (i + .5) * 180 / 4).floor();
-        final wave = i.isEven ? -3 : 3;
-        expect(pixels(610 + wave, y), isNot(white));
-        expect(pixels(990 + wave, y), isNot(white));
+        final y = 425 + i * 50;
+        final wave = i.isEven ? -4 : 3;
+        expect(pixels(600 + wave, y), isNot(white));
+        expect(pixels(1000 + wave, y), isNot(white));
+      }
+      for (final x in [600, 800, 1000]) {
+        for (final y in [400, 600]) {
+          expect(pixels(x, y), isNot(white));
+        }
       }
       for (var y = 416; y < 584; y++) {
         expect(pixels(800, y), pixels(788, y));
@@ -172,10 +195,10 @@ void main() {
         expect(pixels(1399, y), pixels(1399, 300));
       }
       for (var i = 0; i < 6; i++) {
-        final x = ((i + .5) * 164 / 6).floor();
+        final x = ((i + .5) * 200 / 6).floor();
         final wave = i.isEven ? 4 : -4;
-        expect(pixels(x, 426 + x + wave), isNot(white));
-        expect(pixels(1399 - x, 426 + x - wave), isNot(white));
+        expect(pixels(x, 400 + x + wave), isNot(white));
+        expect(pixels(1399 - x, 400 + x - wave), isNot(white));
       }
     },
   );
@@ -183,9 +206,9 @@ void main() {
   test('adjacent hatches continue across the cell seam', () async {
     final puzzle = PuzzleCatalog.parse(
       File('assets/puzzles/elements.json').readAsStringSync(),
-    ).puzzles[3];
+    ).puzzles.singleWhere((p) => p.id == '018');
     final pixels = await _pixels(puzzle);
-    for (var y = 210; y < 290; y++) {
+    for (var y = 510; y < 590; y++) {
       expect(pixels(100, y), pixels(94, y));
       expect(pixels(100, y), pixels(106, y));
     }

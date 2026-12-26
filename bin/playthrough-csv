@@ -1,9 +1,14 @@
 #!/usr/bin/env python3
 import argparse
+import base64
 import csv
 import json
 from pathlib import Path
+import struct
 import sys
+
+SALT = {'salt', 'settling', 'semi', 'forming', 'crystal', 'legacySemi', 'legacyFresh'}
+COMPANIONS = ('puppy', 'kitten', 'owlet', 'eaglet', 'ram', 'elephant', 'serpents')
 
 FIELDS = (
     'attempt_id', 'started_at', 'catalog', 'catalog_sha256', 'version',
@@ -12,6 +17,8 @@ FIELDS = (
     'initial_moves', 'final_moves', 'recorded_moves', 'guided_moves',
     'rejected_strokes', 'reserve_placements', 'resumes', 'stars',
     'longest_scoreless_run', 'remaining_goals', 'refill_pace',
+    'par', 'opening_salt', 'salt_goal', 'companion', 'companion_returns',
+    'companion_away',
 )
 
 
@@ -35,9 +42,15 @@ def summarize(attempt):
     build = attempt['build']
     initial = state = attempt['initial']
     moves = guided = rejected = placements = resumes = drought = longest = 0
+    companion = next((name for name in COMPANIONS if name in initial), None)
+    returns = 0
     for event in attempt['events']:
         kind = event['type']
         after = event.get('state', state)
+        if companion is None:
+            companion = next((name for name in COMPANIONS if name in after), None)
+        returned = companion in state and companion not in after
+        returns += returned
         if kind == 'move':
             moves += 1
             guided += event['guided']
@@ -45,7 +58,7 @@ def summarize(attempt):
                 min(after['progress'][goal], quota) > min(state['progress'][goal], quota)
                 for goal, quota in goals.items()
             )
-            drought = 0 if advanced or event['guided'] else drought + 1
+            drought = 0 if advanced or returned or event['guided'] else drought + 1
             longest = max(longest, drought)
         elif kind == 'rejected':
             rejected += 1
@@ -76,6 +89,15 @@ def summarize(attempt):
         'layout_seed': level.get('layoutSeed'),
         'refill_seed': level.get('refillSeed'),
         'refill_pace': level.get('refillPace'),
+        'par': level.get('par'),
+        'opening_salt': (
+            sum(tile in SALT for tile in initial['board'])
+            if initial['moves'] == 0 else None
+        ),
+        'salt_goal': goals.get('salt'),
+        'companion': companion,
+        'companion_returns': returns if companion else None,
+        'companion_away': companion in state if companion else None,
         'move_limit': level['moveLimit'],
         'initial_moves': initial['moves'],
         'final_moves': state['moves'],
@@ -90,12 +112,37 @@ def summarize(attempt):
     }
 
 
+def touch_rows(attempt):
+    for index, event in enumerate(attempt['events']):
+        touch = event.get('touch')
+        if not touch:
+            continue
+        samples = base64.b64decode(touch['samples'], validate=True)
+        if len(samples) % 6:
+            raise ValueError(f"Invalid touch data in {attempt['id']} event {index}")
+        for i, (ms, x, y) in enumerate(struct.iter_unpack('>Hhh', samples)):
+            yield (
+                attempt['id'], attempt['level']['id'], index, event['type'],
+                event.get('reason', ''), ' '.join(event['path']),
+                ' '.join(touch.get('beforeUp', [])), touch.get('multi', False),
+                i + (touch.get('dropped', 0) if i >= 8 else 0), ms, x / 256, y / 256,
+            )
+
+
 def main():
     parser = argparse.ArgumentParser(description='Summarize Tarot playthrough exports as CSV.')
+    parser.add_argument('--touches', action='store_true', help='Show board touch samples instead of attempt summaries.')
     parser.add_argument('exports', nargs='+', type=Path)
     args = parser.parse_args()
     try:
         attempts = read_attempts(args.exports)
+        if args.touches:
+            writer = csv.writer(sys.stdout)
+            writer.writerow(('attempt_id', 'level', 'event', 'type', 'reason', 'path',
+                             'before_up', 'multi', 'sample', 'ms', 'x', 'y'))
+            for attempt in attempts:
+                writer.writerows(touch_rows(attempt))
+            return
         writer = csv.DictWriter(sys.stdout, fieldnames=FIELDS)
         writer.writeheader()
         writer.writerows(summarize(attempt) for attempt in attempts)

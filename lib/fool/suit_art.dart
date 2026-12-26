@@ -31,6 +31,14 @@ void _paintPips(
       Offset(-spread, spread),
       Offset(spread, spread),
     ],
+    10 => [
+      for (final y in [-.36, -.18, 0.0, .18, .36])
+        for (final x in [-spread, spread]) Offset(x, y),
+    ],
+    9 => [
+      for (final y in [-.31, 0.0, .31])
+        for (final x in [-.31, 0.0, .31]) Offset(x, y),
+    ],
     8 => [
       for (final y in [-.33, -.11, .11, .33])
         for (final x in [-spread, spread]) Offset(x, y),
@@ -57,7 +65,8 @@ void _paintPips(
     2 => .42,
     5 || 6 => .25,
     7 => .235,
-    8 => .20,
+    8 || 9 => .20,
+    10 => .17,
     _ => .40,
   };
   final silhouette = _suitSilhouette(suit);

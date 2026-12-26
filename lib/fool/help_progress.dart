@@ -45,7 +45,13 @@ enum HelpMechanic {
   elementPope,
   elementSilver,
   elementEight,
-  elementLovers;
+  elementLovers,
+  elementLead,
+  elementNine,
+  elementAdvance,
+  elementInk,
+  elementTen,
+  elementEqualize;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
@@ -54,6 +60,12 @@ enum HelpMechanic {
       if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
         elementCopper,
       if (level.roots.isNotEmpty) elementRoot,
+      if (level.stains.isNotEmpty) elementInk,
+      if (level.hasLead) elementLead,
+      if (level.maxRank >= 10) elementTen,
+      if (level.opening.contains(ElementTile.justice)) elementEqualize,
+      if (level.maxRank >= 9) elementNine,
+      if (level.opening.contains(ElementTile.chariot)) elementAdvance,
       if (level.hasSilver) elementSilver,
       if (level.maxRank >= 8) elementEight,
       if (level.opening.contains(ElementTile.lovers)) elementLovers,
@@ -114,6 +126,12 @@ enum HelpMechanic {
       if (deal.rooted.isNotEmpty) elementRoot,
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,
+      if (deal.stains.isNotEmpty) elementInk,
+      if (deal.level.hasLead) elementLead,
+      if (showsRank(10)) elementTen,
+      if (deal.board.contains(ElementTile.justice)) elementEqualize,
+      if (showsRank(9)) elementNine,
+      if (deal.board.contains(ElementTile.chariot)) elementAdvance,
       if (showsRank(8)) elementEight,
       if (deal.board.contains(ElementTile.lovers)) elementLovers,
       if (showsRank(7)) elementSeven,
@@ -177,9 +195,6 @@ class HelpProgress {
     for (final puzzle in catalog.puzzles) {
       if (puzzle.elements.companion case final animal?) {
         _introductions.putIfAbsent(animal, () => puzzle.id);
-        if (saved.contains('companion.${animal.name}')) {
-          _seenCompanions.add(animal);
-        }
       }
     }
     if (allowLockedLevels) return;
@@ -193,18 +208,9 @@ class HelpProgress {
   final Future<void> Function(List<String>)? save;
   final Set<HelpMechanic> _revealed;
   final _introductions = <Companion, String>{};
-  final _seenCompanions = <Companion>{};
 
-  bool introduceCompanion(PuzzleDefinition puzzle) {
-    final animal = puzzle.elements.companion;
-    if (animal == null ||
-        _introductions[animal] != puzzle.id ||
-        !_seenCompanions.add(animal)) {
-      return false;
-    }
-    _save();
-    return true;
-  }
+  bool introducesCompanion(PuzzleDefinition puzzle) =>
+      _introductions[puzzle.elements.companion] == puzzle.id;
 
   Future<void> _pendingSave = Future.value();
 
@@ -221,7 +227,6 @@ class HelpProgress {
     final persist = save;
     if (persist == null) return;
     final snapshot = [
-      for (final animal in _seenCompanions) 'companion.${animal.name}',
       for (final mechanic in HelpMechanic.values)
         if (_revealed.contains(mechanic)) mechanic.name,
     ];
@@ -235,7 +240,6 @@ class HelpProgress {
   }
 
   void reset() {
-    _seenCompanions.clear();
     _revealed.clear();
   }
 }

@@ -176,6 +176,7 @@ class ArcanaWheel extends StatefulWidget {
     required this.anchor,
     required this.stock,
     required this.canPlace,
+    this.unavailable = const {},
     required this.powerFor,
     required this.onChoose,
     required this.onCancel,
@@ -186,6 +187,7 @@ class ArcanaWheel extends StatefulWidget {
   final Rect anchor;
   final Map<DisplayCard, int> stock;
   final bool canPlace;
+  final Set<DisplayCard> unavailable;
   final String Function(DisplayCard) powerFor;
   final ValueChanged<DisplayCard> onChoose;
   final VoidCallback onCancel;
@@ -214,9 +216,14 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
 
   void track(Offset global) => preview(at(global));
 
+  bool canSpend(DisplayCard card) =>
+      widget.canPlace &&
+      !widget.unavailable.contains(card) &&
+      (widget.stock[card] ?? 0) > 0;
+
   void release(Offset global, {required bool dismissOnMiss}) {
     final card = at(global);
-    if (card != null && widget.canPlace && widget.stock[card]! > 0) {
+    if (card != null && canSpend(card)) {
       widget.onChoose(card);
     } else if (dismissOnMiss) {
       widget.onCancel();
@@ -399,7 +406,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
     final selected = card == focused;
     return Semantics(
       button: true,
-      enabled: count != null,
+      enabled: count != null && !widget.unavailable.contains(card),
       selected: selected,
       sortKey: OrdinalSortKey(
         DeckTradition.of(context).position(card).toDouble(),
@@ -408,10 +415,12 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
           ? s.labelWithDetail(name, s.lockedPhase)
           : s.reserveStock(name, count),
       hint: count == null ? null : widget.powerFor(card),
-      onTap: count == null ? null : () => selectCard(card),
+      onTap: count == null || widget.unavailable.contains(card)
+          ? null
+          : () => selectCard(card),
       excludeSemantics: true,
       child: FocusableActionDetector(
-        enabled: count != null,
+        enabled: count != null && !widget.unavailable.contains(card),
         onShowFocusHighlight: (show) {
           if (show) preview(card);
         },
@@ -427,6 +436,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
           key: ValueKey('arcana-choice-${card.name}'),
           card: card,
           count: count,
+          unavailable: widget.unavailable.contains(card),
           selected: selected || (focused == null && card == widget.lessonCard),
         ),
       ),
@@ -435,7 +445,7 @@ class _ArcanaWheelState extends State<ArcanaWheel> {
 
   void selectCard(DisplayCard card) {
     preview(card);
-    if (widget.canPlace && (widget.stock[card] ?? 0) > 0) widget.onChoose(card);
+    if (canSpend(card)) widget.onChoose(card);
   }
 }
 
@@ -444,11 +454,13 @@ class _WheelSymbol extends StatelessWidget {
     required this.card,
     required this.count,
     required this.selected,
+    this.unavailable = false,
     super.key,
   });
   final DisplayCard card;
   final int? count;
   final bool selected;
+  final bool unavailable;
 
   @override
   Widget build(BuildContext context) {
@@ -479,7 +491,7 @@ class _WheelSymbol extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.fromLTRB(3, 0, 3, 9),
               child: Opacity(
-                opacity: count == null ? .43 : 1,
+                opacity: count == null || unavailable ? .43 : 1,
                 child: ArcanaSymbol(card),
               ),
             ),

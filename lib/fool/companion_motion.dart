@@ -30,6 +30,12 @@ extension CompanionMotion on Companion {
         sway: 0.0,
         tilt: -.13 * wings,
       ),
+      Companion.magpie => (
+        frame: phase < .5 ? 18 : 19,
+        lift: (.15 - .04 * wings) * endEase,
+        sway: 0.0,
+        tilt: .06 * wave,
+      ),
       Companion.owlet => (
         frame: phase < .5 ? 4 : 5,
         lift: (.17 - .045 * wings) * endEase,
@@ -53,6 +59,12 @@ extension CompanionMotion on Companion {
         lift: .045 * arc,
         sway: 0.0,
         tilt: .055 * wave,
+      ),
+      Companion.foals => (
+        frame: phase < .52 ? 16 : 17,
+        lift: .09 * arc,
+        sway: 0.0,
+        tilt: -.07 * wings,
       ),
       Companion.serpents => (
         frame: (red ? 14 : 12) + (wave > 0 ? 1 : 0),

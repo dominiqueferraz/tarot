@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
+import '../diagnostics/board_metrics.dart';
 import '../diagnostics/playthrough_log.dart';
 import 'arcana_reserve.dart';
 import 'campaign_pace.dart';
@@ -13,8 +14,10 @@ import 'element_level.dart';
 import 'puzzle_definition.dart';
 
 class ActiveDeal {
-  static const _currentBoardVersion = 15;
-  static const _companionBoardVersion = 19;
+  static const _singleSuitBoardVersion = 27;
+  static const _previousBoardVersion = 29;
+  static const _currentBoardVersion = 46;
+  static const _companionBoardVersion = 43;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -30,19 +33,29 @@ class ActiveDeal {
     this.refillRandom, {
     required this.history,
     required RefillPace pace,
+    required bool legacyPace,
+    required bool practicedShapes,
     int? refillSeed,
     required int legacyPowerMoves,
     required int legacyShapeMoves,
     required int legacySaltMoves,
     required int legacySquareMoves,
     required int legacySparkMoves,
+    required int legacyStoneMoves,
+    required int legacyFireMoves,
+    required int legacyDiamondMoves,
     required int legacyFollowUpMoves,
   }) : _legacyPowerMoves = legacyPowerMoves,
        elements = ElementDeal(
          board,
          pace: pace,
+         legacyPace: legacyPace,
+         practicedShapes: practicedShapes,
+         elementCooldown: _boardVersion >= 33,
          legacyRefills: _boardVersion == 1,
+         adaptiveRecovery: _boardVersion > _previousBoardVersion,
          persistentHome: _boardVersion >= 15,
+         puppyOnlyEscape: _boardVersion < 24,
          legacyKennel:
              board.elements.hasCompanion &&
              (_boardVersion == 11 || _boardVersion == 12),
@@ -52,6 +65,9 @@ class ActiveDeal {
          legacySaltMoves: legacySaltMoves,
          legacySquareMoves: legacySquareMoves,
          legacySparkMoves: legacySparkMoves,
+         legacyStoneMoves: legacyStoneMoves,
+         legacyFireMoves: legacyFireMoves,
+         legacyDiamondMoves: legacyDiamondMoves,
          legacyFollowUpMoves: legacyFollowUpMoves,
          refillSeed: refillSeed,
        );
@@ -59,7 +75,10 @@ class ActiveDeal {
   final CampaignPace? history;
   final Random? refillRandom;
 
+  bool _adaptiveTargets = true;
+
   void _startElements() {
+    _adaptiveTargets = true;
     final random = refillRandom;
     final seed = random == null
         ? null
@@ -68,10 +87,12 @@ class ActiveDeal {
         ? _companionBoardVersion
         : _currentBoardVersion;
     _legacyPowerMoves = 0;
+    final pace = history?.paceFor(puzzle) ?? RefillPace.standard;
     elements = ElementDeal(
-      puzzle,
+      pace.targets(puzzle),
       refillSeed: seed,
-      pace: history?.forPuzzle(puzzle) ?? RefillPace.standard,
+      pace: pace,
+      practicedShapes: history?.practicedShapes ?? false,
     );
   }
 
@@ -140,11 +161,16 @@ class ActiveDeal {
         'layoutSeed': deal.level.seed,
         'refillSeed': deal.refillSeed,
         'refillPace': deal.pace.name,
+        'practicedShapes': deal.practicedShapes,
+        'legacyPace': deal.legacyPace,
         'legacyPowerMoves': _legacyPowerMoves,
         'legacyShapeMoves': deal.legacyShapeMoves,
         'legacySaltMoves': deal.legacySaltMoves,
         'legacySquareMoves': deal.legacySquareMoves,
         'legacySparkMoves': deal.legacySparkMoves,
+        'legacyStoneMoves': deal.legacyStoneMoves,
+        'legacyFireMoves': deal.legacyFireMoves,
+        'legacyDiamondMoves': deal.legacyDiamondMoves,
         'legacyFollowUpMoves': deal.legacyFollowUpMoves,
         'goals': {
           for (final goal in deal.level.goals.entries)
@@ -187,18 +213,38 @@ class ActiveDeal {
     };
   }
 
-  void reject(List<int> path, {required bool guideMismatch}) {
+  bool get recording => _playthrough != null;
+  BoardMetrics? get metrics => _playthrough?.metrics;
+
+  void cancelTouch(List<int> path, String reason, Map<String, Object> touch) {
+    _playthrough?.event(
+      'cancelled',
+      details: {'path': _labels(path), 'reason': reason, 'touch': touch},
+    );
+  }
+
+  void reject(
+    List<int> path, {
+    required bool guideMismatch,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+  }) {
     if (path.isEmpty) return;
     _playthrough?.event(
       'rejected',
       details: {
         'path': _labels(path),
+        'touch': ?touch,
+        'timing': ?timing,
         'reason': guideMismatch ? 'guideMismatch' : 'invalid',
       },
     );
   }
 
-  void leaveRecording() => _playthrough?.event('leave', outcome: 'left');
+  void leaveRecording() {
+    _playthrough?.event('leave', outcome: 'left');
+    _playthrough?.detach();
+  }
 
   List<String> _labels(List<int> path) =>
       path.map(elements.size.cellLabel).toList();
@@ -215,20 +261,57 @@ class ActiveDeal {
   }) {
     try {
       final decoded = jsonDecode(source);
-      final (data, resumeId) = switch (decoded) {
+      final (saved, resumeId) = switch (decoded) {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
         _ => (decoded, null),
       };
-      final (checkpoint, pace, followUpMoves) = switch (data) {
-        [11, ...final fields, int moves, String name]
+      final (payload, followUpMoves) = switch (saved) {
+        [int format, ...final fields, int count]
+            when format >= 16 && format <= 18 =>
+          ([format - 3, ...fields], count),
+        _ => (saved, null),
+      };
+      final (data, practicedShapes) = switch (payload) {
+        [15, ...final fields, bool practiced] => ([14, ...fields], practiced),
+        _ => (payload, null),
+      };
+      final (
+        checkpoint,
+        pace,
+        stoneMoves,
+        fireMoves,
+        diamondMoves,
+      ) = switch (data) {
+        [
+          13 || 14,
+          ...final fields,
+          String name,
+          int stone,
+          int fire,
+          int diamonds,
+        ]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), moves),
+          (
+            [9, ...fields],
+            RefillPace.values.byName(name),
+            stone,
+            fire,
+            diamonds,
+          ),
+        [12, ...final fields, String name, int stone, int fire]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name), stone, fire, null),
+        [11, ...final fields, String name, int stone]
+            when fields.length == 9 &&
+                RefillPace.values.asNameMap().containsKey(name) =>
+          ([9, ...fields], RefillPace.values.byName(name), stone, null, null),
         [10, ...final fields, String name]
             when fields.length == 9 &&
                 RefillPace.values.asNameMap().containsKey(name) =>
-          ([9, ...fields], RefillPace.values.byName(name), null),
-        _ => (data, RefillPace.standard, null),
+          ([9, ...fields], RefillPace.values.byName(name), null, null, null),
+        _ => (data, RefillPace.standard, null, null, null),
       };
       final (
         version,
@@ -380,7 +463,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= _companionBoardVersion &&
+                version <= _currentBoardVersion &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -390,36 +473,65 @@ class ActiveDeal {
           (version, id, actions, seed, moves, shapes, salt, squares, sparks),
         _ => throw const FormatException('Invalid deal checkpoint.'),
       };
-      if (followUpMoves != null &&
-          (followUpMoves < sparkMoves || followUpMoves > _paidMoves(actions))) {
-        return null;
-      }
+      final stone = stoneMoves ?? _paidMoves(actions);
+      if (stone < sparkMoves || stone > _paidMoves(actions)) return null;
+      final fire = fireMoves ?? _paidMoves(actions);
+      if (fire < stone || fire > _paidMoves(actions)) return null;
+      if (version >= 20 && stoneMoves == null) return null;
+      if (version >= 22 && fireMoves == null) return null;
+      final diamonds = diamondMoves ?? _paidMoves(actions);
+      if (diamonds < fire || diamonds > _paidMoves(actions)) return null;
+      final followUps = followUpMoves ?? _paidMoves(actions);
+      if (followUps < diamonds || followUps > _paidMoves(actions)) return null;
       final phase = catalog.puzzles.indexWhere((p) => p.id == id);
       final progress = CampaignProgress(catalog, unlocked, savedStars);
       if (phase < 0 || !allowLockedLevels && !progress.unlocked(phase)) {
         return null;
       }
       final puzzle = catalog.puzzles[phase];
-      if (version > _currentBoardVersion && !puzzle.elements.hasCompanion) {
+      if (version >= 16 &&
+          version != 20 &&
+          version != 22 &&
+          version != 25 &&
+          version != _singleSuitBoardVersion &&
+          version != _previousBoardVersion &&
+          version != 31 &&
+          version != 32 &&
+          version != 34 &&
+          version != 36 &&
+          version != 38 &&
+          version != 40 &&
+          version != 42 &&
+          version != 44 &&
+          version != _currentBoardVersion &&
+          !puzzle.elements.hasCompanion) {
         return null;
       }
       if (version == 16 && id != '003') return null;
+      final adaptiveTargets = data is List && data.first == 14;
       ActiveDeal? replay(PuzzleDefinition board) {
         final active = ActiveDeal._restore(
           puzzle,
           save,
           version,
-          board,
+          adaptiveTargets
+              ? pace.targets(board, legacy: practicedShapes == null)
+              : board,
           refillRandom,
           history: progress.cleared(phase) ? null : history,
           pace: pace,
+          practicedShapes: practicedShapes ?? false,
+          legacyPace: practicedShapes == null,
           refillSeed: refillSeed,
           legacyPowerMoves: legacyMoves,
           legacyShapeMoves: shapeMoves,
           legacySaltMoves: saltMoves,
           legacySquareMoves: squareMoves,
           legacySparkMoves: sparkMoves,
-          legacyFollowUpMoves: followUpMoves ?? _paidMoves(actions),
+          legacyStoneMoves: stone,
+          legacyFireMoves: fire,
+          legacyDiamondMoves: diamonds,
+          legacyFollowUpMoves: followUps,
         );
         for (final action in actions) {
           final copy = switch (action) {
@@ -466,6 +578,7 @@ class ActiveDeal {
           if (deal.releaseLegacyKennel()) active._actions.add(['refillKennel']);
         }
       }
+      active._adaptiveTargets = adaptiveTargets;
       active._resumeId = resumeId;
       return active;
     } on FormatException {
@@ -516,7 +629,14 @@ class ActiveDeal {
     return false;
   }
 
-  void move(List<int> path, {String? kind, bool guided = false, int? waves}) {
+  void move(
+    List<int> path, {
+    String? kind,
+    bool guided = false,
+    int? waves,
+    Map<String, Object>? touch,
+    Map<String, Object>? timing,
+  }) {
     final finished = elements.finished;
     final won = elements.won;
     _actions.add([path, false, false]);
@@ -527,13 +647,21 @@ class ActiveDeal {
         'kind': kind ?? 'trace',
         'guided': guided,
         'waves': ?waves,
+        'touch': ?touch,
+        'timing': ?timing,
       },
       state: _diagnosticState(),
       checkpoint: jsonEncode(_checkpoint),
       outcome: finished ? (won ? 'won' : 'lost') : null,
     );
     if (finished) {
-      history?.record(elements.puzzle, elements.moves, won: won);
+      history?.record(
+        elements.puzzle,
+        elements.moves,
+        won: won,
+        outstanding: elements.outstanding,
+        combinations: elements.combinations,
+      );
       clear();
     } else {
       checkpoint();
@@ -552,6 +680,7 @@ class ActiveDeal {
   }
 
   void restart() {
+    _playthrough?.detach();
     _playthrough = null;
     _resumeId = null;
     _startElements();
@@ -560,20 +689,32 @@ class ActiveDeal {
     checkpoint();
   }
 
-  List<Object?> get _checkpoint => [
-    11,
-    puzzle.id,
-    _actions,
-    elements.refillSeed,
-    _boardVersion,
-    _legacyPowerMoves,
-    elements.legacyShapeMoves,
-    elements.legacySaltMoves,
-    elements.legacySquareMoves,
-    elements.legacySparkMoves,
-    elements.legacyFollowUpMoves,
-    elements.pace.name,
-  ];
+  List<Object?> get _checkpoint {
+    final format = !_adaptiveTargets
+        ? 13
+        : elements.legacyPace
+        ? 14
+        : 15;
+    final opening = puzzle.id.compareTo('010') <= 0;
+    return [
+      opening ? format + 3 : format,
+      puzzle.id,
+      _actions,
+      elements.refillSeed,
+      _boardVersion,
+      _legacyPowerMoves,
+      elements.legacyShapeMoves,
+      elements.legacySaltMoves,
+      elements.legacySquareMoves,
+      elements.legacySparkMoves,
+      elements.pace.name,
+      elements.legacyStoneMoves,
+      elements.legacyFireMoves,
+      elements.legacyDiamondMoves,
+      if (!elements.legacyPace) elements.practicedShapes,
+      if (opening) elements.legacyFollowUpMoves,
+    ];
+  }
 
   void checkpoint() {
     final data = _checkpoint;

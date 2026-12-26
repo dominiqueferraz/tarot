@@ -59,7 +59,9 @@ void main() {
   final at = puzzle.size.parseCell;
   for (final win in [true, false]) {
     test(
-      'closing cascade keeps the ${win ? 'win' : 'loss'} and stops drawing',
+      win
+          ? 'closing cascade keeps the win and stops drawing'
+          : 'a loss leaves numbered cards in place',
       () {
         final deal = ElementDeal(fixture(rankGoals: false));
         for (final label in ['A1', 'D1', 'H2', 'A6', 'D6', 'H8']) {
@@ -68,6 +70,12 @@ void main() {
         expect(deal.finishCascade(), isNull);
         if (win) deal.progress.addAll(deal.level.goals);
         deal.moves = win ? 4 : deal.puzzle.limit;
+        if (!win) {
+          final settled = List.of(deal.board);
+          expect(deal.finishCascade(), isNull);
+          expect(deal.board, settled);
+          return;
+        }
         final moves = deal.moves;
         final stars = deal.stars;
         final progress = Map.of(deal.progress);
@@ -124,8 +132,12 @@ void main() {
     4: {'E2', 'F2', 'H2', 'G3', 'G4'},
   };
 
+  atC4[9] = {...atC4[6]!, 'F1', 'F7'};
+  atG2[9] = {...atG2[6]!, 'D5'};
   atC4[8] = {...atC4[4]!, 'C1', 'C7', 'F4'};
   atG2[8] = {...atG2[4]!, 'D2', 'G5'};
+  atC4[10] = {...atC4[8]!, 'G4', 'H4', 'C8'};
+  atG2[10] = {...atG2[8]!, 'A2', 'B2', 'C2', 'G6', 'G7', 'G8'};
   atC4[7] = atC4[3]!.union(atC4[4]!);
   atG2[7] = atG2[3]!.union(atG2[4]!);
   final numberedCards = {
@@ -136,6 +148,8 @@ void main() {
     ElementTile.six,
     ElementTile.seven,
     ElementTile.eight,
+    ElementTile.nine,
+    ElementTile.ten,
     for (final suit in [
       ElementTile.wand,
       ElementTile.cup,
@@ -252,6 +266,8 @@ void main() {
             card.rank > 4 ? fixture(maxRank: card.rank) : puzzle,
           );
           final pips = [
+            'F1',
+            'E1',
             'D1',
             'C1',
             'B1',
@@ -260,7 +276,7 @@ void main() {
             'B2',
             'B3',
             'C3',
-          ].skip(8 - card.rank).map(at);
+          ].skip(10 - card.rank).map(at);
           for (final cell in pips) {
             deal.board[cell] = suit;
           }
@@ -409,7 +425,7 @@ void main() {
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
       final deal = tile == ElementTile.stone
-          ? ElementDeal(fixture(wallStrength: 2))
+          ? ElementDeal(fixture(wallStrength: 1))
           : ElementDeal(puzzle);
       final origin = at('C4'), target = at('B4');
       deal.board[origin] = ElementTile.sword2;
@@ -427,6 +443,9 @@ void main() {
         ElementTile.cracked ||
         ElementTile.press ||
         ElementTile.empress ||
+        ElementTile.lead ||
+        ElementTile.justice ||
+        ElementTile.chariot ||
         ElementTile.lovers ||
         ElementTile.emperor ||
         ElementTile.fool ||
@@ -479,7 +498,7 @@ void main() {
     });
   }
 
-  test('a Two reduces wall strength from three to one', () {
+  test('a Two reduces wall strength from three to two', () {
     final deal = ElementDeal(fixture(wallStrength: 3));
     final origin = at('C4'), wall = at('B4');
     deal.board[origin] = ElementTile.sword2;
@@ -489,7 +508,7 @@ void main() {
     expect(shot.disappearing, isNot(contains(wall)));
     expect(deal.play([origin]), isTrue);
     expect(deal.board[wall], ElementTile.stone);
-    expect(deal.wallStrengthAt(wall), 1);
+    expect(deal.wallStrengthAt(wall), 2);
     expect(deal.progress[ElementTile.stone], isNull);
   });
 }

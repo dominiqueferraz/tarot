@@ -10,7 +10,7 @@ class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
-      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.75);
+      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.875);
       for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
         _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
       }
@@ -33,6 +33,8 @@ class ArcanaReserve {
     ElementTile.emperor,
     ElementTile.pope,
     ElementTile.lovers,
+    ElementTile.chariot,
+    ElementTile.justice,
   ];
 
   static const debut = '022';
@@ -46,19 +48,21 @@ class ArcanaReserve {
   int count(ElementTile card) => _counts[card] ?? 0;
   Future<void> pendingSave = Future.value();
 
-  static int gain(ElementStroke stroke) {
+  static const shapeGain = 2.25;
+  static const threeWaveGain = 4 * shapeGain;
+
+  static double gain(ElementStroke stroke) {
     final waves = stroke.resolutions;
-    if (waves.length < 2) return stroke.isShape ? 1 : 0;
+    if (waves.length < 2) return stroke.isShape ? shapeGain : 0;
     final hits = waves.fold(0, (sum, wave) => sum + wave.targets.length);
-    if (waves.length >= 4 || hits >= 24) return 5;
-    if (waves.length >= 3 || hits >= 12) return 4;
-    return 2;
+    if (waves.length >= 4 || hits >= 24) return 5 * shapeGain;
+    if (waves.length >= 3 || hits >= 12) return threeWaveGain;
+    return 2 * shapeGain;
   }
 
   ({double chance, ElementTile? card, bool teachWheel})? resolve(
     ElementStroke stroke,
     List<ElementTile> earned, {
-    required ElementTile? chapterCard,
     bool halfRate = false,
     bool firstFillLesson = false,
   }) {
@@ -68,11 +72,11 @@ class ArcanaReserve {
     if (increase == 0 || earned.isEmpty) return null;
     if (firstFillLesson) _fourLesson = true;
     final chance = min(100.0, _chance + increase);
-    final scale = chance % 1 == 0 ? 1 : 4;
+    final scale = chance % 1 == 0 ? 1 : 8;
     ElementTile? card;
     var teachWheel = false;
     if (chance == 100 || _random.nextInt(100 * scale) < chance * scale) {
-      card = drawCard(earned, chapterCard, _random);
+      card = drawCard(earned, _random);
       _counts[card] = count(card) + 1;
       if (_wheelAwards < 2) {
         _wheelAwards++;
@@ -85,18 +89,27 @@ class ArcanaReserve {
   }
 
   @visibleForTesting
-  static T drawCard<T extends Object>(
-    List<T> earned,
-    T? chapterCard,
-    Random random,
-  ) {
-    if (earned.length == 1) return earned.single;
-    if (chapterCard == null || !earned.contains(chapterCard)) {
-      return earned[random.nextInt(earned.length)];
-    }
-    if (random.nextBool()) return chapterCard;
-    final others = earned.where((card) => card != chapterCard).toList();
-    return others[random.nextInt(others.length)];
+  static T drawCard<T extends Object>(List<T> earned, Random random) {
+    final cards = earned.toSet().toList();
+    return cards.length == 1
+        ? cards.single
+        : cards[random.nextInt(cards.length)];
+  }
+
+  static bool supports(ElementDeal deal, ElementTile card) {
+    final level = deal.level;
+    return switch (card) {
+      ElementTile.justice => level.maxRank > 0,
+      ElementTile.chariot =>
+        level.hasTin ||
+            level.hasSilver ||
+            level.hasLead ||
+            level.saltEvery > 0 ||
+            level.sulfurEvery > 0 ||
+            level.copperEvery > 0 ||
+            level.opening.any((t) => t.traceableElement || t.isIron),
+      _ => true,
+    };
   }
 
   int? placeRandomly(ElementDeal deal, ElementTile card) {
@@ -109,7 +122,11 @@ class ArcanaReserve {
 
   @visibleForTesting
   bool place(ElementDeal deal, int cell, ElementTile card) {
-    if (count(card) == 0 || !deal.canPlaceArcana(cell)) return false;
+    if (count(card) == 0 ||
+        !supports(deal, card) ||
+        !deal.canPlaceArcana(cell)) {
+      return false;
+    }
     deal.board[cell] = card;
     _counts[card] = count(card) - 1;
     _persist();

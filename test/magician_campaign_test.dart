@@ -185,10 +185,19 @@ void main() {
 
   test('workshop refills do not deal powers', () {
     const trumps = [ElementTile.fool, ElementTile.magician];
-    for (final id in ['029', '040', '044', '047', '048', '049', '050']) {
-      replay(id, 'clear', (deal, _) {
-        expect(deal.board.where(trumps.contains), isEmpty, reason: id);
-      });
+    for (final id in magicianReplays.keys) {
+      final p = catalog.puzzles[int.parse(id) - 1];
+      final deal = ElementDeal(p);
+      for (final step in magicianReplays[id]!['clear']!.split(';')) {
+        final before = deal.board.where(trumps.contains).toList();
+        expect(
+          deal.play(step.split(' ').map(p.size.parseCell).toList()),
+          isTrue,
+        );
+        for (final t in deal.board.where(trumps.contains)) {
+          expect(before.remove(t), isTrue, reason: id);
+        }
+      }
     }
   });
 

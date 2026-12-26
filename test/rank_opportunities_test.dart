@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart' show Companion;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'adaptive_calibration.dart';
@@ -164,6 +165,7 @@ void main() {
             final path = player.choose(
               view,
               escort: visibleEscort(d),
+              magpie: d.animal == Companion.magpie,
               rejected: rejected,
             )!;
             if (d.play(path)) break;

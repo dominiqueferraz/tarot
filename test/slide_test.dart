@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/hatch_slide.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
@@ -55,8 +56,25 @@ void main() {
       );
     }
   });
+  test('Quay Cord slides a Wand into the missing rectangle corner', () {
+    final puzzle = campaign.puzzles.firstWhere(
+      (p) => p.elements.triangles.isNotEmpty,
+    );
+    expect(puzzle.id, '004');
+    final d = ElementDeal(puzzle);
+    final at = d.size.parseCell;
+    final rectangle = 'C3 F3 F4 C4 C3'.split(' ').map(at).toList();
+    expect(d.inspect(rectangle), isNull);
+    expect(d.play(d.level.suggestions.single), isTrue);
+    expect(d.level.fallSource(at('C3'), d.fallRows[at('C3')]!), at('B2'));
+    expect(d.board[at('C3')], ElementTile.wand);
+    expect(d.play(rectangle), isTrue);
+    expect(d.progress[ElementTile.sword], 2);
+    expect(d.progress[ElementTile.wand], greaterThanOrEqualTo(4));
+  });
+
   test('later winning routes use every triangular outlet', () {
-    for (final puzzle in campaign.puzzles.skip(55)) {
+    for (final puzzle in campaign.puzzles) {
       final pending = puzzle.elements.outlets.keys.toSet();
       if (pending.isEmpty) continue;
       for (final route in elementReplays[puzzle.id]!.entries) {
@@ -82,7 +100,7 @@ void main() {
       final d = ElementDeal(gasworks);
       final at = d.size.parseCell;
       final before = List.of(d.board);
-      expect(d.play(d.level.suggestions.single), isTrue);
+      expect(d.play([at('B3'), at('B2')]), isTrue);
       expect(d.level.crossesHatch(d.fallRows), isTrue);
       expect(d.level.fallSource(at('B3'), d.fallRows[at('B3')]!), at('A2'));
       expect(d.board[at('B3')], before[at('A2')]);

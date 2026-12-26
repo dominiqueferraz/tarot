@@ -1,6 +1,12 @@
 part of 'element_page.dart';
 
 enum _CompanionSprite {
+  foal(Rect.fromLTRB(0, 0, 512, 512)),
+  carriage(Rect.fromLTRB(0, 0, 512, 512)),
+  foalPair(Rect.fromLTRB(512, 0, 1024, 512)),
+  magpie(Rect.fromLTRB(32, 144, 454, 456)),
+  magpieNest(Rect.fromLTRB(34, 680, 463, 942)),
+  magpieNestFull(Rect.fromLTRB(549, 604, 993, 942)),
   puppy(Rect.fromLTRB(24, 18, 289, 296)),
   house(Rect.fromLTRB(326, 16, 613, 289)),
   kitten(Rect.fromLTRB(648, 14, 895, 297)),
@@ -87,9 +93,22 @@ enum _CompanionSprite {
     pair: _lovers,
   };
 
-  Paint get _brush => _paints[this] ?? _original;
+  static final _transparent = Paint()..filterQuality = FilterQuality.medium;
+  Paint get _brush => switch (this) {
+    magpie || magpieNest || magpieNestFull => _transparent,
+    _ => _paints[this] ?? _original,
+  };
 
   void drawMotion(Canvas canvas, ui.Image sheet, int frame) {
+    if (this == magpie) {
+      canvas.drawImageRect(
+        sheet,
+        Rect.fromLTWH(frame == 18 ? 512 : 1024, 0, 512, 512),
+        const Rect.fromLTWH(-50, -50, 100, 100),
+        _brush,
+      );
+      return;
+    }
     final side = sheet.width / 4;
     final source = Rect.fromLTWH(
       frame % 4 * side,
@@ -125,25 +144,33 @@ enum _CompanionSprite {
 
 extension _CompanionIllustration on Companion {
   _CompanionSprite get figure => switch (this) {
+    Companion.magpie => _CompanionSprite.magpie,
     Companion.puppy => _CompanionSprite.puppy,
     Companion.kitten => _CompanionSprite.kitten,
     Companion.owlet => _CompanionSprite.owlet,
     Companion.eaglet => _CompanionSprite.eaglet,
     Companion.ram => _CompanionSprite.ram,
     Companion.elephant => _CompanionSprite.elephant,
+    Companion.foals => _CompanionSprite.foal,
     Companion.serpents => _CompanionSprite.blush,
   };
   _CompanionSprite get shelter => switch (this) {
+    Companion.magpie => _CompanionSprite.magpieNest,
     Companion.puppy => _CompanionSprite.house,
     Companion.kitten => _CompanionSprite.hat,
     Companion.owlet => _CompanionSprite.perch,
     Companion.eaglet => _CompanionSprite.nest,
     Companion.ram => _CompanionSprite.gate,
     Companion.elephant => _CompanionSprite.pavilion,
+    Companion.foals => _CompanionSprite.carriage,
     Companion.serpents => _CompanionSprite.red,
   };
-  _CompanionSprite get goal =>
-      this == Companion.serpents ? _CompanionSprite.pair : figure;
+  _CompanionSprite get goal => switch (this) {
+    Companion.magpie => _CompanionSprite.magpieNestFull,
+    Companion.foals => _CompanionSprite.foalPair,
+    Companion.serpents => _CompanionSprite.pair,
+    _ => figure,
+  };
 }
 
 class _CompanionGoal extends CustomPainter {
@@ -166,4 +193,26 @@ class _CompanionGoal extends CustomPainter {
   @override
   bool shouldRepaint(_CompanionGoal old) =>
       old.sprite != sprite || old.sheet != sheet;
+}
+
+class _FoalProfile extends CustomClipper<Path> {
+  const _FoalProfile(this.dark);
+  final bool dark;
+
+  @override
+  Path getClip(Size size) {
+    final w = size.width, h = size.height;
+    final edge = dark ? h : 0.0;
+    return Path()
+      ..moveTo(0, edge)
+      ..lineTo(0, .72 * h)
+      ..cubicTo(.18 * w, .69 * h, .04 * w, .50 * h, .26 * w, .535 * h)
+      ..cubicTo(.47 * w, .58 * h, .45 * w, .30 * h, .73 * w, .47 * h)
+      ..cubicTo(.91 * w, .57 * h, .89 * w, .36 * h, w, .31 * h)
+      ..lineTo(w, edge)
+      ..close();
+  }
+
+  @override
+  bool shouldReclip(_FoalProfile oldClipper) => dark != oldClipper.dark;
 }

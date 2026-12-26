@@ -56,6 +56,48 @@ void main() {
     }
   });
 
+  test('fast three-card swipes tolerate slight drift along either edge', () {
+    const origin = Offset(2.5, 2.5);
+    for (final axis in const [
+      Offset(1, 0),
+      Offset(-1, 0),
+      Offset(0, 1),
+      Offset(0, -1),
+    ]) {
+      for (final sign in [-1.0, 1.0]) {
+        final side = Offset(-axis.dy, axis.dx) * sign;
+        for (final diamonds in [false, true]) {
+          for (final sparse in [false, true]) {
+            expect(
+              trace([
+                origin + side * .495,
+                if (!sparse) origin + axis + side * .52,
+                origin + axis * 1.75 + side * .55,
+              ], allowsDiamonds: diamonds),
+              [
+                for (var i = 0; i <= 2; i++)
+                  size.cellAt(2 + axis.dx.toInt() * i, 2 + axis.dy.toInt() * i),
+              ],
+            );
+          }
+        }
+      }
+    }
+  });
+
+  test('small changes of pressure along a seam do not start a turn', () {
+    expect(
+      trace(const [
+        Offset(.5, 1.95),
+        Offset(1.5, 2.03),
+        Offset(1.51, 2.05),
+        Offset(2.5, 2.04),
+        Offset(2.5, 2.02),
+      ]),
+      [size.parseCell('A2'), size.parseCell('B2'), size.parseCell('C2')],
+    );
+  });
+
   test('a steep start can enter a side card before diamonds unlock', () {
     expect(
       trace(const [Offset(.8, 1.5), Offset(1.2, 1.14)], allowsDiamonds: false),

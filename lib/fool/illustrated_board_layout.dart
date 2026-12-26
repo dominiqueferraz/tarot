@@ -213,8 +213,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
   bool get _compact => MediaQuery.sizeOf(context).height < 720;
   bool get _inlineNumber =>
       !_large && _compact && MediaQuery.paddingOf(context).horizontal > 0;
-  double get _medallion => _compact ? 50 : 58;
-  double get _numberOverhang => _medallion - 13;
+  double get _medallion => _inlineNumber ? 42 : (_compact ? 46 : 50);
+  double get _numberOverhang => _compact ? 37 : 45;
   double get _numberOffset => _inlineNumber ? 0 : _numberOverhang;
   double get _headingHeight => _numberOffset + (_compact ? 76 : 94);
 
@@ -222,31 +222,34 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
     final large = _large;
     final compact = _compact;
     final inline = _inlineNumber;
-    final controlSize = inline ? 48.0 : BoardStyle.controlSize;
-    final titleInset = inline ? 97.0 : 57.0;
+    const settingsSize = 48.0;
+    const iconGap = 14.0;
+    const gearWidth = 29.0;
+    const cardsWidth = 25.0;
+    final controlSize = inline ? settingsSize : BoardStyle.controlSize;
     final multiDigit = widget.phase >= 10;
-    const inlineDiameter = 38.0;
+    final numberWidth = _medallion * CampaignStyle.medallionAspectRatio;
     const inlineOverlap = 15.0;
-    final numberLeft = titleInset + inlineOverlap - inlineDiameter;
-    final railLeft = inline ? 15.0 : 0.0;
     final railBorder = Border.all(color: chapter.accent);
-    final mapWidth = inline
-        ? numberLeft - railLeft - railBorder.left.width
-        : controlSize;
+    final numberLeft = railBorder.left.width + controlSize;
+    final titleRight =
+        railBorder.right.width + controlSize + (inline ? settingsSize : 0);
+    final titleLeft = inline
+        ? numberLeft + numberWidth - inlineOverlap
+        : titleRight;
     final number = Semantics(
       label: strings.puzzleNumber(widget.phase),
       excludeSemantics: true,
-      child: SizedBox.square(
+      child: SizedBox(
         key: const Key('puzzle-phase-number'),
-        dimension: inline ? inlineDiameter : _medallion,
+        width: numberWidth,
+        height: _medallion,
         child: ChapterMedallion(
           chapter: chapter,
-          child: Padding(
-            padding: EdgeInsets.symmetric(
-              horizontal: (inline ? 2 : 4) + (multiDigit ? 2 : 0),
-            ),
-            child: FractionallySizedBox(
-              widthFactor: multiDigit && widget.phase < 100 ? 2 / 3 : 1,
+          child: Center(
+            child: SizedBox(
+              width: numberWidth * (multiDigit && widget.phase < 100 ? .4 : .6),
+              height: _medallion * (multiDigit ? .58 : .64),
               child: FittedBox(
                 fit: BoxFit.scaleDown,
                 child: Text(
@@ -270,15 +273,15 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
       String tooltip,
       VoidCallback action,
       Widget icon, {
-      double? width,
+      EdgeInsets padding = EdgeInsets.zero,
     }) {
       return IconButton(
         tooltip: tooltip,
         onPressed: action,
         style: IconButton.styleFrom(
           foregroundColor: chapter.ink,
-          fixedSize: Size(width ?? controlSize, controlSize),
-          padding: EdgeInsets.zero,
+          fixedSize: Size.square(controlSize),
+          padding: padding,
         ),
         icon: icon,
       );
@@ -289,8 +292,12 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
         tooltip: strings.settings,
         onPressed: () => SettingsScope.show(context),
         style: IconButton.styleFrom(
-          fixedSize: const Size.square(48),
-          padding: EdgeInsets.zero,
+          fixedSize: const Size.square(settingsSize),
+          padding: inline
+              ? const EdgeInsets.only(
+                  left: 2 * iconGap + gearWidth - settingsSize,
+                )
+              : EdgeInsets.only(top: compact ? 6 : 0),
         ),
         icon: const PaintedIcon(TrailArt.settings, size: 32),
       ),
@@ -306,7 +313,6 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
           children: [
             Positioned.fill(
               top: _numberOffset,
-              left: railLeft,
               child: Center(
                 child: Container(
                   key: const Key('puzzle-header-rail'),
@@ -323,7 +329,6 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                         strings.returnToPath,
                         widget.onBack,
                         const Icon(Icons.route_outlined, size: 28),
-                        width: mapWidth,
                       ),
                       Row(
                         children: [
@@ -331,7 +336,13 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                           control(
                             strings.howToPlay,
                             widget.onHelp,
-                            const StoryCards(help: true, scale: .94),
+                            StoryCards(help: true, scale: inline ? .9 : .94),
+                            padding: inline
+                                ? const EdgeInsets.only(
+                                    right:
+                                        2 * iconGap + cardsWidth - settingsSize,
+                                  )
+                                : EdgeInsets.zero,
                           ),
                         ],
                       ),
@@ -343,8 +354,8 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
             Positioned(
               top: _numberOffset,
               bottom: 0,
-              left: titleInset,
-              right: titleInset,
+              left: titleLeft,
+              right: titleRight,
               child: StoryPlaque(
                 key: _headerAnchor,
                 title: widget.title,
@@ -356,7 +367,7 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                 borderColor: chapter.accent,
                 horizontalPadding: inline ? 16 : 6,
                 topPadding: inline ? 5 : 18,
-                bottomPadding: inline ? 10 : 4,
+                bottomPadding: inline ? 5 : 4,
                 subtitleStyle: labelType.copyWith(
                   color: chapter.ink.withValues(alpha: .92),
                   fontSize: inline ? 12 : (large ? 17 : 14),
@@ -373,8 +384,9 @@ class _IllustratedBoardLayoutState extends State<IllustratedBoardLayout> {
                 child: Center(child: number),
               )
             else
-              Positioned(top: 8, child: number),
-            if (!inline) Positioned(right: 5, top: 0, child: settings),
+              Positioned(top: _numberOffset + 18 - _medallion, child: number),
+            if (!inline)
+              Positioned(right: 0, top: compact ? 0 : 8, child: settings),
           ],
         ),
       ),
@@ -461,7 +473,6 @@ class _BoardRail extends StatelessWidget {
               dimension: BoardStyle.statusHeight,
               child: control,
             ),
-            const SizedBox(width: 2),
           ] else
             const SizedBox(width: 16),
           Semantics(

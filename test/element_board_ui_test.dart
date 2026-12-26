@@ -35,6 +35,73 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
+  for (final reduced in [false, true]) {
+    testWidgets('Salt ripples around bends only while held, reduced=$reduced', (
+      tester,
+    ) async {
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          FakeAccessibilityFeatures(disableAnimations: reduced);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.engraved,
+          unlockedPuzzle: '019',
+        ),
+      );
+      await openPhase(tester, '019');
+      final board = tester.getRect(find.byKey(const Key('element-board')));
+      final pitch = board.width / 7;
+      final start = board.topLeft + const Offset(1.5, 2.5) * pitch;
+      final end = start + Offset(0, pitch);
+      Finder ripple(String cell) => find.byKey(ValueKey('salt-ripple-$cell'));
+      double diameter(String cell) => tester
+          .widget<FractionallySizedBox>(
+            find.descendant(
+              of: ripple(cell),
+              matching: find.byType(FractionallySizedBox),
+            ),
+          )
+          .widthFactor!;
+      final drag = await tester.startGesture(start);
+      await tester.pump();
+      expect(ripple('B3'), findsNothing);
+      await drag.moveTo(end);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      for (final cell in ['B3', 'B4', 'C4']) {
+        expect(ripple(cell), findsOneWidget);
+      }
+      expect(ripple('C2'), findsNothing);
+      expect(
+        diameter('B3'),
+        reduced ? equals(diameter('C4')) : greaterThan(diameter('C4')),
+      );
+      await tester.pumpAndSettle();
+      expect(diameter('B3'), diameter('C4'));
+      await drag.moveTo(start);
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      await drag.moveTo(end);
+      await tester.pump();
+      expect(ripple('C4'), findsOneWidget);
+      await drag.cancel();
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      final retry = await tester.startGesture(start);
+      await retry.moveTo(end);
+      await tester.pump();
+      expect(ripple('C4'), findsOneWidget);
+      await retry.up();
+      await tester.pump();
+      expect(ripple('C4'), findsNothing);
+      await tester.pumpAndSettle();
+    });
+  }
   for (final cardFirst in [true, false]) {
     testWidgets(
       'Attraction can be cancelled or aimed again with cardFirst=$cardFirst',
@@ -105,7 +172,7 @@ void main() {
       tester,
       miss: true,
       loadedArt: art,
-      loadedCatalog: catalog,
+      loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
     );
   });
   for (final (priorAwards, reducedMotion) in [
@@ -126,13 +193,13 @@ void main() {
           reducedMotion: reducedMotion,
           priorAwards: priorAwards,
           loadedArt: art,
-          loadedCatalog: catalog,
+          loadedCatalog: PuzzleCatalog.parse(catalogSource, companions: false),
         );
       },
     );
   }
   testWidgets(
-    'the last move runs the closing cascade before a loss',
+    'a loss skips the closing cascade and its reserve roll',
     (tester) => checkClosingCascade(
       tester,
       loadedArt: art,
@@ -155,6 +222,7 @@ void main() {
     final data = jsonDecode(catalogSource) as Map;
     final slackWater =
         (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
+    slackWater.remove('companion');
     slackWater['moves'] = 2;
     await checkArcanaReserve(
       tester,
@@ -225,7 +293,7 @@ void main() {
     }
   });
 
-  for (final level in ['088', '142']) {
+  for (final level in ['129', '142']) {
     testWidgets(
       'element symbols update the board and goals and survive relaunch on $level',
       (tester) async {
@@ -248,10 +316,8 @@ void main() {
         }
 
         void verifySigns(bool visible) {
-          for (final area in [
-            find.byKey(const Key('element-board')),
-            find.byType(ElementGoals),
-          ]) {
+          final board = find.byKey(const Key('element-board'));
+          for (final area in [board, find.byType(ElementGoals)]) {
             final elements = find.descendant(
               of: area,
               matching: find.byWidgetPredicate(
@@ -266,13 +332,13 @@ void main() {
                   .map((w) => w.tile.base)
                   .toSet(),
               {
-                ElementTile.salt,
                 ElementTile.sulfur,
-                if (level == '142')
-                  ElementTile.silver
-                else ...{
+                if (level == '142') ...{
+                  ElementTile.salt,
+                  ElementTile.silver,
+                } else ...{
                   ElementTile.copperOre,
-                  ElementTile.mercury,
+                  if (area == board) ElementTile.mercury,
                 },
               },
             );
@@ -321,38 +387,62 @@ void main() {
     'Slow Mode saves the setting and slows down a Salt trace',
     (tester) => checkSlowMode(tester, loadedArt: art, loadedCatalog: catalog),
   );
-  testWidgets(
-    'ordinary moves and powers give one haptic each through the first cascade',
-    (tester) async {
-      final impacts = <Object?>[];
-      recordIPhoneImpacts(tester, impacts);
-      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+  testWidgets('moves give light impacts followed by softer cascade pulses', (
+    tester,
+  ) async {
+    final impacts = <Object?>[];
+    recordIPhoneImpacts(tester, impacts);
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          impacts.add(call.arguments);
+        }
+        return null;
+      },
+    );
+    addTearDown(
+      () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
         SystemChannels.platform,
-        (call) async {
-          if (call.method == 'HapticFeedback.vibrate') {
-            impacts.add(call.arguments);
-          }
-          return null;
-        },
-      );
-      addTearDown(
-        () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
-          SystemChannels.platform,
-          null,
-        ),
-      );
-      await checkFirstCascadeSpeed(
-        tester,
-        loadedArt: art,
-        loadedCatalog: catalog,
-      );
-      final ios = defaultTargetPlatform == TargetPlatform.iOS;
-      final move = ios ? false : 'HapticFeedbackType.selectionClick';
-      final power = ios ? true : 'HapticFeedbackType.lightImpact';
-      expect(impacts, [move, power, move, move, power]);
-    },
-    variant: TargetPlatformVariant.mobile(),
-  );
+        null,
+      ),
+    );
+    await checkFirstCascadeSpeed(
+      tester,
+      loadedArt: art,
+      loadedCatalog: catalog,
+    );
+    final ios = defaultTargetPlatform == TargetPlatform.iOS;
+    final wave = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
+    expect(impacts, [
+      for (final cards in [3, 0, 3, 4, 0]) ...[
+        if (ios) ...List.filled(cards, 'soft'),
+        ios ? 'move' : 'HapticFeedbackType.lightImpact',
+      ],
+      wave,
+    ]);
+  }, variant: TargetPlatformVariant.mobile());
+  testWidgets('reduced motion spaces waves after an accessible shape release', (
+    tester,
+  ) async {
+    final impacts = <Object?>[];
+    recordIPhoneImpacts(tester, impacts);
+    final feedback = BoardFeedback((_) {});
+    feedback.update(StrokeShape.diamond);
+    feedback.release(null);
+    feedback.reducedMotionCascade(3);
+    expect(impacts, ['shape']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape', 'soft']);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, ['shape', 'shape', 'soft', 'soft']);
+    feedback.enabled = false;
+    await tester.pump(const Duration(milliseconds: 100));
+    expect(impacts, hasLength(4));
+    feedback.dispose();
+  }, variant: TargetPlatformVariant.only(TargetPlatform.iOS));
   testWidgets('disabling haptics cancels pending pulses and keeps sound', (
     tester,
   ) async {
@@ -375,25 +465,23 @@ void main() {
     feedback.enabled = false;
     feedback.update(StrokeShape.diamond, at: Duration.zero);
     feedback.release(Duration.zero);
-    feedback.move(power: true);
-    feedback.place();
+    feedback.move();
+    feedback.pulse();
+    feedback.reducedMotionCascade(2);
     feedback.finish(won: false);
     feedback.finish(won: true);
     feedback.enabled = true;
     await tester.pump(const Duration(milliseconds: 150));
     expect(sounds, 2);
-    expect(impacts, [
-      if (defaultTargetPlatform == TargetPlatform.iOS)
-        'HapticFeedbackType.heavyImpact'
-      else
-        null,
-    ]);
-    feedback.place();
+    expect(impacts, ['HapticFeedbackType.mediumImpact']);
+    feedback.move();
+    feedback.pulse();
     await tester.pump();
     feedback.finish(won: false);
     feedback.finish(won: true);
     expect(impacts.skip(1), [
-      'HapticFeedbackType.mediumImpact',
+      'HapticFeedbackType.lightImpact',
+      'HapticFeedbackType.selectionClick',
       'HapticFeedbackType.warningNotification',
       'HapticFeedbackType.successNotification',
     ]);
@@ -430,6 +518,7 @@ void main() {
     const orderedDebuts = {
       1: [HelpMechanic.elementShapes],
       2: [HelpMechanic.elementWater],
+      4: [HelpMechanic.elementSlide],
       5: [
         HelpMechanic.elementBlank,
         HelpMechanic.elementBlastBlank,
@@ -448,7 +537,6 @@ void main() {
       23: [HelpMechanic.elementFour],
       25: [HelpMechanic.elementSulfur, HelpMechanic.elementSpark],
       31: [HelpMechanic.elementStone],
-      36: [HelpMechanic.elementSlide],
       41: [HelpMechanic.elementStamped],
       46: [HelpMechanic.elementMagician],
       51: [HelpMechanic.elementMercury],
@@ -467,8 +555,14 @@ void main() {
       126: [HelpMechanic.elementSeven],
       131: [HelpMechanic.elementPope],
       141: [HelpMechanic.elementSilver],
-      146: [HelpMechanic.elementEight],
+      146: [HelpMechanic.elementInk],
+      147: [HelpMechanic.elementEight],
       151: [HelpMechanic.elementLovers],
+      161: [HelpMechanic.elementLead],
+      166: [HelpMechanic.elementNine],
+      171: [HelpMechanic.elementAdvance],
+      186: [HelpMechanic.elementTen],
+      191: [HelpMechanic.elementEqualize],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -543,7 +637,7 @@ void main() {
     expect(reserve.count(ElementTile.fool), 1);
     expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
     expect(gaugeValue(), s.reserveReady);
-    await tester.pump(const Duration(seconds: 3));
+    await tester.pump(const Duration(milliseconds: 2500));
     expect(find.byKey(const Key('reserve-flash')), findsOneWidget);
     await play(
       deal
@@ -554,6 +648,9 @@ void main() {
           .path,
     );
     expect(find.byKey(const Key('reserve-flash')), findsNothing);
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
+    await tester.pump(const Duration(seconds: 4));
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsNothing);
     expect(gaugeValue(), s.reserveReady);
   });
   testWidgets(
@@ -597,11 +694,12 @@ void main() {
       final start = moves();
       await trace('B4 C4 D4');
       expect(moves(), start);
-      await trace('B6');
-      await trace('B3 B4');
-      expect(moves(), start - 2);
-      await trace('B3 H3 H6 B6 B3');
-      expect(moves(), start - 3);
+      for (final step in ['A5 B5', 'C7 B7 A7', 'G4', 'G5 H5', 'B6 C6']) {
+        await trace(step);
+      }
+      expect(moves(), start - 5);
+      await trace('B3 G3 G6 B6 B3');
+      expect(moves(), start - 6);
     },
   );
 
@@ -628,6 +726,40 @@ void main() {
     expect(obstacle, findsOneWidget);
     expect(tester.widget<Semantics>(obstacle).properties.onTap, isNull);
   });
+  testWidgets('004 shows the slide until the player begins tracing', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        initialCardEdition: CardEdition.engraved,
+        unlockedPuzzle: '004',
+      ),
+    );
+    await openPhase(tester, '004');
+    final s = lookupAppLocalizations(const Locale('en'));
+    expect(find.text(s.elementSlideHint), findsOneWidget);
+    final slope = find.byWidgetPredicate(
+      (w) =>
+          w is Semantics &&
+          w.properties.label == s.labelWithDetail('B3', s.elementSlideRight),
+    );
+    expect(slope, findsOneWidget);
+    expect(tester.widget<Semantics>(slope).properties.onTap, isNull);
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / catalog.puzzles[3].size.columns;
+    final start = board.topLeft + Offset(2.5 * pitch, 2.5 * pitch);
+    final drag = await tester.startGesture(start);
+    await drag.moveTo(start + Offset(pitch, 0));
+    await tester.pump();
+    expect(find.text(s.elementSlideHint), findsNothing);
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(find.text(s.elementSlideHint), findsNothing);
+  });
+
   test('blank absorption appears as the lesson demonstrates it', () {
     final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '005'));
     Set<HelpMechanic> currentTopics() =>
@@ -651,7 +783,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '160',
+        unlockedPuzzle: '200',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -666,6 +798,7 @@ void main() {
       s.helpTraceTab,
       s.helpRectanglesTitle,
       s.elementWater,
+      s.elementSlide,
       s.elementBlank,
       s.helpTwoTitle,
       s.helpThreeTitle,
@@ -681,7 +814,6 @@ void main() {
       s.elementSulfur,
       s.elementSpark,
       s.elementStone,
-      s.elementSlide,
       s.elementStamped,
       s.elementTransmute,
       s.archiveMercury,
@@ -700,8 +832,14 @@ void main() {
       s.foundrySeven,
       s.foundryRite,
       s.loversSilver,
+      s.justiceInk,
       s.loversEight,
       s.loversAttraction,
+      s.chariotLead,
+      s.chariotNine,
+      s.chariotAdvance,
+      s.justiceTen,
+      s.justiceEqualize,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

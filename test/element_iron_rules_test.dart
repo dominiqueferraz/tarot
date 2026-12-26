@@ -106,6 +106,26 @@ void main() {
     expect(deal.progress, isEmpty);
   });
 
+  test('a Five and a chained Two each crack one stud in their own wave', () {
+    final deal = fixture(
+      ['CCCCC', 'CCCCC', 'CCCCC', 'COCCC', 'CW#3CC'],
+      ranks: {'B4': 5, 'B5': 2},
+    );
+    final at = deal.size.parseCell;
+    final wall = at('C5');
+    final move = deal.inspect([at('B4')])!;
+    expect(move.resolutions, hasLength(2));
+    for (final wave in move.resolutions) {
+      expect(wave.targets, contains(wall));
+      expect(wave.disappearing, isNot(contains(wall)));
+    }
+    expect(move.resolutions.last.refillBefore!.wallStrength[wall], 2);
+    expect(deal.wallStrengthAt(wall), 3);
+    expect(deal.play(move.path), isTrue);
+    expect(deal.wallStrengthAt(wall), 1);
+    expect(deal.progress[ElementTile.stone], isNull);
+  });
+
   test(
     'each ranked blast strikes once and a chain can break one linked segment',
     () {

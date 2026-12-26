@@ -7,6 +7,8 @@ import 'package:flutter/foundation.dart' show debugPrint;
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
+import 'board_metrics.dart';
+
 typedef PlaythroughState = Map<String, Object?>;
 
 class PlaythroughLog {
@@ -15,6 +17,25 @@ class PlaythroughLog {
   final Map<String, Object?> build;
   final Future<Directory> Function() directory;
   final _random = Random.secure();
+  String _session = DateTime.now().toUtc().toIso8601String();
+  Playthrough? _current;
+
+  void background() {
+    if (_session.isEmpty) return;
+    final sessions = _current?._data['sessions'] as List?;
+    if (sessions != null && sessions.isNotEmpty) {
+      sessions.last['pausedAt'] = DateTime.now().toUtc().toIso8601String();
+    }
+    _current?.flush();
+    _session = '';
+  }
+
+  void foreground() {
+    if (_session.isNotEmpty) return;
+    _session = DateTime.now().toUtc().toIso8601String();
+    _current?._joinSession();
+  }
+
   final _unsaved = <String, String>{};
   Future<void> pending = Future.value();
 
@@ -97,6 +118,7 @@ class PlaythroughLog {
         }
       }
     }
+    _current = null;
     _generation++;
     _unsaved.clear();
   }
@@ -127,6 +149,7 @@ class PlaythroughLog {
   }
 
   Future<int> writeExport(File output) async {
+    _current?.flush();
     pending = pending.then((_) => _flush());
     await pending;
     if (_unsaved.isNotEmpty) {
@@ -180,7 +203,33 @@ class PlaythroughLog {
 }
 
 class Playthrough {
-  Playthrough._(this._log, this._data) : _generation = _log._generation;
+  Playthrough._(this._log, this._data) : _generation = _log._generation {
+    _log._current = this;
+    _joinSession();
+  }
+
+  late final metrics = BoardMetrics(
+    _data.putIfAbsent('observations', () => <String, dynamic>{})
+        as Map<String, dynamic>,
+  );
+
+  void _joinSession() {
+    if (_data['outcome'] != 'unfinished' || _log._session.isEmpty) return;
+    final sessions = _data.putIfAbsent('sessions', () => <Object?>[]) as List;
+    sessions.add({
+      'start': _log._session,
+      'event': (_data['events'] as List).length,
+    });
+  }
+
+  void flush() => _log._save(this);
+
+  void detach() {
+    if (identical(_log._current, this)) {
+      flush();
+      _log._current = null;
+    }
+  }
 
   final int _generation;
 

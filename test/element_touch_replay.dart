@@ -161,12 +161,26 @@ Future<void> checkQuickTraces(
         );
   }
 
+  final wrongStart = await tester.startGesture(center('A3'));
+  await wrongStart.moveTo(center('A4'));
+  await wrongStart.moveTo(center('C4'));
+  await wrongStart.up();
+  await tester.pumpAndSettle();
+  final s = lookupAppLocalizations(const Locale('en'));
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final resting = await tester.startGesture(center('A7'), pointer: 40);
   final nearTopEdge = Offset(0, -.46 * pitch);
   final trace = await tester.startGesture(
-    center('A4') + nearTopEdge,
+    center('A4') - Offset(0, .56 * pitch),
     pointer: 41,
   );
+  await trace.moveTo(center('A4') - Offset(0, .41 * pitch));
   await trace.moveTo(center('B4') + nearTopEdge);
+  await resting.up();
   final otherFinger = await tester.startGesture(center('A7'), pointer: 42);
   await otherFinger.moveTo(center('C7'));
   await otherFinger.up();
@@ -180,7 +194,6 @@ Future<void> checkQuickTraces(
     isTrue,
   );
   await tester.pump();
-  final s = lookupAppLocalizations(const Locale('en'));
   expect(
     find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
     findsOneWidget,
@@ -196,10 +209,30 @@ Future<void> checkQuickTraces(
     findsOneWidget,
   );
 
-  final corrected = await tester.startGesture(center('C7'));
+  final mismatch = await tester.startGesture(center('C7'));
+  await mismatch.moveTo(center('E7'));
+  await mismatch.moveTo(center('E6'));
+  await mismatch.up();
+  await tester.pumpAndSettle();
+  expect(
+    find.bySemanticsLabel(s.movesRemaining(deal.remaining)),
+    findsOneWidget,
+  );
+
+  final corrected = await tester.startGesture(
+    center('C7') - Offset(0, .495 * pitch),
+    pointer: 44,
+  );
+  await corrected.moveTo(center('E7') - Offset(0, .55 * pitch));
   await corrected.moveTo(center('F7'));
-  await corrected.moveTo(center('E7'));
-  await corrected.up();
+  await corrected.moveTo(center('E7') + Offset(0, -.46 * pitch));
+  await tester.pump();
+  await corrected.updateWithCustomEvent(
+    PointerUpEvent(
+      pointer: 44,
+      position: center('E7') + Offset(0, -.6 * pitch),
+    ),
+  );
   expect(
     deal.play('C7 D7 E7'.split(' ').map(puzzle.size.parseCell).toList()),
     isTrue,
@@ -426,7 +459,7 @@ Future<void> checkHapticsSetting(
     await tester.tap(toggle);
     await tester.pumpAndSettle();
     final ios = defaultTargetPlatform == TargetPlatform.iOS;
-    expect(impacts, [if (ios) enabled]);
+    expect(impacts, [if (ios) enabled ? 'heavy' : 'medium']);
     expect(tester.widget<SwitchListTile>(toggle).value, enabled);
     await tester.tap(find.byTooltip(s.close));
     await tester.pumpAndSettle();
@@ -441,12 +474,20 @@ Future<void> checkHapticsSetting(
         );
     impacts.clear();
     final path = deal.lesson!;
-    final drag = await tester.startGesture(center(path.first));
+    final drag = await tester.startGesture(
+      center(path.first) - Offset(0, .55 * pitch),
+    );
+    await drag.moveTo(center(path.first) - Offset(0, .4 * pitch));
     await drag.moveTo(center(path.last));
+    await tester.pump();
+    final ticks = enabled && ios ? ['soft', 'soft'] : <String>[];
+    expect(impacts, ticks);
+    await drag.moveTo(center(path.last) + Offset(.61 * pitch, 0));
     await drag.up();
     await tester.pumpAndSettle();
     expect(impacts, [
-      if (enabled) ios ? false : 'HapticFeedbackType.selectionClick',
+      ...ticks,
+      if (enabled) ios ? 'move' : 'HapticFeedbackType.lightImpact',
     ]);
   }
   expect(saves, [false, true]);
@@ -463,8 +504,8 @@ Future<void> checkShapeHaptics(
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
   final shapePulse = defaultTargetPlatform == TargetPlatform.iOS
-      ? true
-      : 'system';
+      ? 'shape'
+      : 'HapticFeedbackType.mediumImpact';
   const closedAt = Duration(milliseconds: 100);
   const backedOutAt = Duration(milliseconds: 450);
   const reclosedAt = Duration(milliseconds: 500);
@@ -538,10 +579,14 @@ Future<void> checkShapeHaptics(
           await drag.moveTo(to);
         }
         await tester.pump();
-        expect(impacts, isEmpty);
+        final ios = defaultTargetPlatform == TargetPlatform.iOS;
+        final ticks = id == '001' ? 7 : 5;
+        expect(impacts, List.filled(ios ? ticks : 0, 'soft'));
+        impacts.clear();
         await drag.moveTo(point(path.last), timeStamp: closedAt);
         await tester.pump();
-        expect(impacts, [shapePulse]);
+        expect(impacts, [if (ios && id == '001') 'soft', shapePulse]);
+        if (ios && id == '001') impacts.removeAt(0);
         final lit = find.byWidgetPredicate(
           (w) =>
               w is Semantics &&
@@ -733,6 +778,7 @@ Future<void> checkClosingCascade(
     (p) => p['id'] == '022',
   ) as Map<String, dynamic>;
   item
+    ..remove('companion')
     ..remove('suggestions')
     ..remove('openingValues')
     ..remove('saltStock')
@@ -774,7 +820,12 @@ Future<void> checkClosingCascade(
   await trace.moveTo(board.topLeft + Offset(1.5, .5) * pitch);
   await trace.up();
   final burst = find.byKey(const Key('numbered-card-burst'));
-  if (!reducedMotion) {
+  if (!win) {
+    await _pumpToAnimationFrame(tester, () {
+      expect(burst, findsNothing);
+      return find.byType(PaperDialog).evaluate().isNotEmpty;
+    }, 'the loss dialog without a closing blast');
+  } else if (!reducedMotion) {
     await _pumpToAnimationFrame(
       tester,
       () => burst.evaluate().isNotEmpty,
@@ -794,7 +845,7 @@ Future<void> checkClosingCascade(
     win ? findsNothing : findsOneWidget,
   );
   expect(burst, findsNothing);
-  expect(reserve.chance, 2.5);
+  expect(reserve.chance, win ? 5.625 : 0);
 }
 
 Future<void> checkFourRefill(
@@ -940,6 +991,7 @@ Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
   bool fastMode = GameMotion.defaultFast,
+  bool inspectCascadeFrames = true,
   String? endAt,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -1295,7 +1347,9 @@ Future<void> replayElementChapter(
             deal.lesson != null &&
             stroke.cells.any((cell) => deal.board[cell].grain);
         final renew = stroke.kind == ElementMove.renew;
-        if (animateDrop || animateTap || shapeCascade || animateSalt || renew) {
+        final animateCascade =
+            inspectCascadeFrames && (animateTap || shapeCascade);
+        if (animateDrop || animateCascade || animateSalt || renew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
@@ -1342,7 +1396,12 @@ Future<void> replayElementChapter(
               of: find.byKey(Key('salt-vapour-$label')),
               matching: find.byType(FadeTransition),
             );
-            expect(fades, findsNWidgets(deal.board[cell].hits == 1 ? 1 : 2));
+            expect(
+              fades,
+              findsNWidgets(
+                stroke.resolutions.first.disappearing.contains(cell) ? 1 : 2,
+              ),
+            );
             final oldForm = tester.widget<FadeTransition>(
               find.byKey(Key('evaporate-$label')),
             );
@@ -1351,7 +1410,7 @@ Future<void> replayElementChapter(
           await tester.pumpAndSettle();
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures(disableAnimations: true);
-        } else if (animateTap || shapeCascade) {
+        } else if (animateCascade) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
             if (resolution.echoOrigin case final cell?) {
@@ -1656,10 +1715,16 @@ Future<void> replayElementChapter(
     if (puzzle.awardsEmpress ||
         puzzle.awardsEmperor ||
         puzzle.awardsPope ||
-        puzzle.awardsLovers) {
+        puzzle.awardsLovers ||
+        puzzle.awardsChariot ||
+        puzzle.awardsJustice) {
       final award = find.byKey(
         Key(
-          puzzle.awardsLovers
+          puzzle.awardsJustice
+              ? 'justice-acquisition'
+              : puzzle.awardsChariot
+              ? 'chariot-acquisition'
+              : puzzle.awardsLovers
               ? 'lovers-acquisition'
               : puzzle.awardsPope
               ? 'pope-acquisition'
@@ -1748,7 +1813,10 @@ Future<void> checkArcanaReserve(
   }
   final catalog =
       loadedCatalog ??
-      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+      PuzzleCatalog.parse(
+        await rootBundle.loadString(PuzzleCatalog.assetPath),
+        companions: false,
+      );
   final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
   final deal = ElementDeal(puzzle);
   final reserve = ArcanaReserve(
@@ -1831,10 +1899,20 @@ Future<void> checkArcanaReserve(
       expect(hint, findsNothing);
       return;
     }
+    expect(
+      find.descendant(of: hint, matching: find.byType(ArcanaSymbol)),
+      findsOneWidget,
+    );
+    await captureState?.call('award');
+    if (reducedMotion) {
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.text(message), findsOneWidget);
+    }
     expect(pulse, reducedMotion ? findsNothing : findsOneWidget);
   }
   expect(reserve.count(ElementTile.fool), 1);
   if (deal.finished) {
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
     expect(find.text(s.reserveAward), findsOneWidget);
     expect(find.byType(ArcanaSymbol), findsWidgets);
     expect(find.widgetWithText(DialogAction, s.retry), findsOneWidget);

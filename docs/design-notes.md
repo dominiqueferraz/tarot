@@ -18,6 +18,21 @@ Treat each proposed layout, budget and difficulty as one candidate. Hold them an
 
 **Stress-test random outcomes.** Separately sample alternative deal seeds to locate boards whose difficulty depends heavily on a lucky fall. Keep guided supplies fixed. Compare the distribution and the worst draws with the original. This is an offline sensitivity check. The game continues to use its authored seed.
 
+## Justice difficulty trial
+
+Run `dart test/justice_trial.dart 128` to compare the [experimental rules](mechanics.md#playable-justice) on 122, 128, 134 and 139. Each condition uses the same 128 player and refill seeds per board. The negative pool count in the output denotes the capped comparison. Without the bird, the catalog omits companion placement. Compare spread within each group because removing the companion changes the opening.
+
+| Opening | Wins without bird / 512 | Wins with bird / 512 | Bird still out | Bird only goal left | Mean peak stains with bird |
+|---|---:|---:|---:|---:|---:|
+| Clean | 123 | 158 | 113 | 29 | 0 |
+| One stain | 121 | 172 | 106 | 27 | 3.7 |
+| Three, one spread total | 137 | 152 | 107 | 31 | 6.4 |
+| Three, one per pool | 132 | 152 | 112 | 26 | 7.9 |
+
+With three independent pools the bird had no flight on 2,572 of 8,830 turns away from home. It missed home in 2, 10, 51 and 49 deals respectively. The same counts without Ink were 1, 13, 49 and 50. Check the entire route on 134 and 139 before changing spread. Running again with `--opening` swaps in a closer first Coin where possible. That yielded 145 wins in 512 deals. No eligible swap was available on 134.
+
+The average simulated player takes a visible flight when it gets closer to home. Otherwise it treats stains as water and cannot anticipate spread. Stains stay at cell positions through falls and lapse on non-pips. Cleanup uses stroke cells and disappearing wave cells as an approximation. A stalled player counts as a loss (once each with the bird and one or three uncapped stains). These are exploratory comparisons on borrowed layouts. They do not establish Justice move budgets or measure human tension.
+
 ## Why the backbone changed
 
 This section records the move from the marker catalog to the ranked design. The [playable element campaign](mechanics.md#playable-fool-prologue) has its own rules for traces, ranks and trumps.

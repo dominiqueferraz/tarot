@@ -13,7 +13,7 @@ void main() {
     () {
       expect(
         ChapterPanorama.values.map((scene) => scene.assetFor(false)).toSet(),
-        hasLength(39),
+        hasLength(49),
       );
       for (final chapter in ChapterPainting.values) {
         for (int level = chapter.first; level <= chapter.last; level++) {
@@ -27,6 +27,30 @@ void main() {
       }
     },
   );
+
+  test('launch crops fill the frame and keep figures above replay stars', () {
+    for (final scene in ChapterPanorama.values) {
+      final crop = scene.previewCrop(hasStars: true);
+      if (scene.chapter == ChapterPainting.justice) {
+        final first = scene.previewCrop(hasStars: false);
+        expect((first.center - scene.near.center).distance, lessThan(.001));
+        expect(first.width, closeTo(crop.width, .001));
+        expect(first.height, closeTo(crop.height, .001));
+        expect(first.center.dx, closeTo(crop.center.dx, .001));
+      }
+      final focus = scene.near;
+      expect(crop.size.aspectRatio, closeTo(ChapterPainting.aspectRatio, .001));
+      expect((Offset.zero & ChapterPanorama.sheet).intersect(crop), crop);
+      expect(crop.intersect(focus), focus, reason: scene.name);
+      expect(crop.center.dx, closeTo(focus.center.dx, .001));
+      expect(crop.bottom - focus.bottom, greaterThan(crop.height * .12));
+      expect(
+        focus.width / crop.width >= .919 || focus.height / crop.height >= .779,
+        isTrue,
+        reason: scene.name,
+      );
+    }
+  });
 
   test(
     'side insets keep the subject over the grid and scenery across the screen',
@@ -143,6 +167,14 @@ void main() {
         final painting = (await previewCodec.getNextFrame()).image;
         previewCodec.dispose();
         await _checkPaper(painting, scene.paperColor, preview);
+        if (scene.chapter == ChapterPainting.justice) {
+          final figure = await _justiceBounds(painting);
+          expect(
+            figure.bottom / painting.height,
+            closeTo(.82, .01),
+            reason: preview,
+          );
+        }
         painting.dispose();
         for (final landscape in [false, true]) {
           final path = scene.assetFor(landscape);
@@ -153,6 +185,12 @@ void main() {
           final image = (await codec.getNextFrame()).image;
           codec.dispose();
           await _checkPaper(image, scene.paperColor, path);
+          if (scene.chapter == ChapterPainting.justice) {
+            final focus = landscape ? scene.wide : scene.near;
+            final figure = await _justiceBounds(image, focus: focus);
+            expect(focus.inflate(2).intersect(figure), figure, reason: path);
+            expect(figure.center.dy, closeTo(focus.center.dy, 8), reason: path);
+          }
           expect(
             Size(image.width.toDouble(), image.height.toDouble()),
             ChapterPanorama.sheet,
@@ -207,7 +245,7 @@ void main() {
           image.dispose();
         }
       }
-      expect(assets, hasLength(78));
+      expect(assets, hasLength(98));
     },
   );
 
@@ -308,4 +346,44 @@ Future<void> _checkPaper(Image image, Color paper, String path) async {
       );
     }
   }
+}
+
+Future<Rect> _justiceBounds(Image image, {Rect? focus}) async {
+  final pixels = (await image.toByteData(format: ImageByteFormat.rawRgba))!;
+  if (focus != null) {
+    final head = Rect.fromCenter(
+      center: Offset(focus.center.dx, focus.top + focus.height / 6),
+      width: focus.height * .4,
+      height: focus.height / 3,
+    );
+    final shadows = <int>[];
+    for (var x = head.left.ceil(); x < head.right; x++) {
+      for (var y = head.top.ceil(); y < head.bottom; y++) {
+        final green = pixels.getUint8((y * image.width + x) * 4 + 1);
+        if (green < 115) shadows.add(x);
+      }
+    }
+    expect(shadows, isNotEmpty);
+    expect(
+      shadows[shadows.length ~/ 2],
+      closeTo(focus.center.dx, focus.width * .012),
+    );
+  }
+  var left = image.width, top = image.height, right = 0, bottom = 0;
+  for (var y = 0; y < image.height; y++) {
+    for (var x = 0; x < image.width; x++) {
+      final green = pixels.getUint8((y * image.width + x) * 4 + 1);
+      if (green >= 190) continue;
+      if (x < left) left = x;
+      if (x > right) right = x;
+      if (y < top) top = y;
+      if (y > bottom) bottom = y;
+    }
+  }
+  return Rect.fromLTRB(
+    left.toDouble(),
+    top.toDouble(),
+    right + 1.0,
+    bottom + 1.0,
+  );
 }

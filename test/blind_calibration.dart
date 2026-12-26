@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
@@ -16,6 +17,7 @@ import 'campaign_targets.dart';
 export 'blind_adapter.dart';
 
 typedef Result = ({
+  PuzzleDefinition puzzle,
   bool away,
   Choices choices,
   int stars,
@@ -38,9 +40,10 @@ Result playBlind(
   int? refillSeed,
 }) {
   final d = ElementDeal(
-    puzzle,
+    history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
     refillSeed: refillSeed,
-    pace: history?.forPuzzle(puzzle) ?? RefillPace.standard,
+    pace: history?.paceFor(puzzle) ?? RefillPace.standard,
+    practicedShapes: history?.practicedShapes ?? false,
   );
   final choices = Choices();
   var left = remaining(d);
@@ -53,6 +56,7 @@ Result playBlind(
       final path = player.choose(
         view,
         escort: visibleEscort(d),
+        magpie: d.animal == Companion.magpie,
         rejected: rejected,
         considered: paths,
       );
@@ -77,8 +81,15 @@ Result playBlind(
     }
     player.observe(left);
   }
-  history?.record(puzzle, d.moves, won: d.won);
+  history?.record(
+    d.puzzle,
+    d.moves,
+    won: d.won,
+    outstanding: d.outstanding,
+    combinations: d.combinations,
+  );
   return (
+    puzzle: d.puzzle,
     away: d.animalCell != null,
     choices: choices,
     stars: d.stars,
@@ -96,12 +107,12 @@ class ProfileStats {
 
   int get wins => sample.turns.length;
 
-  void add(Result result, PuzzleDefinition puzzle) {
+  void add(Result result) {
     sample.add(result);
     choices.add(result.choices, result.stars > 0, result.moves);
     rejected += result.rejected;
     if (result.left.isNotEmpty) {
-      shortfall += quotaShortfall(puzzle.elements.goals, result.left);
+      shortfall += quotaShortfall(result.puzzle.elements.goals, result.left);
     }
   }
 
@@ -220,10 +231,7 @@ Reports _batch(
                 : null,
           );
           if (profiles) {
-            reports.choices[i * Persona.values.length + p.index].add(
-              result,
-              puzzle,
-            );
+            reports.choices[i * Persona.values.length + p.index].add(result);
           }
           if (audit && p == Persona.average) {
             reports.cohorts[group][i].add(result);

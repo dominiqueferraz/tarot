@@ -14,60 +14,69 @@ void main() {
   );
   final chapter = catalog.puzzles.where((p) => p.scene.isLovers);
 
-  test('the river has distinct shores and two lessons across twenty deals', () {
-    expect(chapter.map((p) => p.id), [for (var i = 141; i <= 160; i++) '$i']);
-    expect(loversReplays.keys, chapter.map((p) => p.id));
-    final shores = <String>{};
-    for (final p in catalog.puzzles) {
-      final level = p.elements;
-      final id = int.parse(p.id);
-      if (id < 151) {
-        expect(level.loversArrival, 0);
-        expect(level.opening, isNot(contains(ElementTile.lovers)));
-      }
-      if (id < 141) {
-        expect(level.hasSilver, isFalse);
-        continue;
-      }
-      if (!p.scene.isLovers) continue;
-      expect(p.chapterArcana, ElementTile.lovers);
-      expect(p.awardsLovers, id == 151);
-      expect(level.maxRank, id < 146 ? 7 : 8);
-      expect(level.guide.isNotEmpty, id == 141 || id == 151);
-      expect(level.optionalGuide, id == 151);
-      expect(level.goals, contains(ElementTile.silver));
-      expect(level.silverEvery, greaterThan(0));
-      expect(
-        shores.add('${p.size.rows}x${p.size.columns}:${p.masked}'),
-        isTrue,
-        reason: p.id,
-      );
-      final d = ElementDeal(p);
-      for (final gap in p.masked) {
-        for (final cell in p.size.neighbours(gap)) {
-          expect(d.inspect([cell, gap]), isNull, reason: p.id);
+  test(
+    'the river has distinct shores and three lessons across twenty deals',
+    () {
+      expect(chapter.map((p) => p.id), [for (var i = 141; i <= 160; i++) '$i']);
+      expect(loversReplays.keys, chapter.map((p) => p.id));
+      final shores = <String>{};
+      for (final p in catalog.puzzles) {
+        final level = p.elements;
+        final id = int.parse(p.id);
+        if (id < 151) {
+          expect(level.loversArrival, 0);
+          expect(level.opening, isNot(contains(ElementTile.lovers)));
         }
+        if (id < 141) {
+          expect(level.hasSilver, isFalse);
+          continue;
+        }
+        if (!p.scene.isLovers) continue;
+        expect(p.chapterArcana, ElementTile.lovers);
+        expect(p.awardsLovers, id == 151);
         expect(
-          d.outlines.any(
-            (shape) =>
-                !shape.diamond && p.size.onRectanglePerimeter(shape.path, gap),
-          ),
-          isFalse,
+          level.maxRank,
+          level.opening.any((t) => t.numbered) ? (id < 147 ? 7 : 8) : 0,
+        );
+        expect(level.guide.isNotEmpty, id == 141 || id == 146 || id == 151);
+        expect(level.optionalGuide, id == 146 || id == 151);
+        expect(
+          level.goals.containsKey(ElementTile.silver),
+          level.silverEvery > 0,
+        );
+        expect(
+          shores.add('${p.size.rows}x${p.size.columns}:${p.masked}'),
+          isTrue,
           reason: p.id,
         );
+        final d = ElementDeal(p);
+        for (final gap in p.masked) {
+          for (final cell in p.size.neighbours(gap)) {
+            expect(d.inspect([cell, gap]), isNull, reason: p.id);
+          }
+          expect(
+            d.outlines.any(
+              (shape) =>
+                  !shape.diamond &&
+                  p.size.onRectanglePerimeter(shape.path, gap),
+            ),
+            isFalse,
+            reason: p.id,
+          );
+        }
       }
-    }
-    final first = ElementDeal(chapter.first);
-    final at = first.size.parseCell;
-    expect(
-      first.inspect(first.lesson!)!.resolutions.first.reflections[at('B3')],
-      at('G3'),
-    );
-    expect(first.board[at('G3')], ElementTile.sulfur);
-    final eight = chapter.firstWhere((p) => p.id == '146').elements;
-    expect(eight.goals.containsKey(ElementTile.eight), isFalse);
-    expect(eight.opening.any((tile) => tile.rank == 8), isTrue);
-  });
+      final first = ElementDeal(chapter.first);
+      final at = first.size.parseCell;
+      expect(
+        first.inspect(first.lesson!)!.resolutions.first.reflections[at('B3')],
+        at('G3'),
+      );
+      expect(first.board[at('G3')], ElementTile.sulfur);
+      final eight = chapter.firstWhere((p) => p.id == '147').elements;
+      expect(eight.goals.containsKey(ElementTile.eight), isFalse);
+      expect(eight.opening.any((tile) => tile.rank == 8), isTrue);
+    },
+  );
 
   test('Attraction fires the chosen rank in either direction', () {
     final deal = ElementDeal(chapter.firstWhere((p) => p.awardsLovers));

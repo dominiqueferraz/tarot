@@ -332,6 +332,9 @@ final class BoardUiHarness {
     final stage = tester
         .getRect(find.byKey(world.artAnchor))
         .shift(-screen.topLeft);
+    final toolbarCenter =
+        tester.getCenter(find.byKey(const Key('puzzle-header-rail'))).dx -
+        screen.left;
     final header = tester
         .getRect(find.byKey(world.headerAnchor))
         .shift(-screen.topLeft);
@@ -359,7 +362,7 @@ final class BoardUiHarness {
     final scale = view.destination.width / view.source.width;
     final center =
         view.destination.left + (focus.center.dx - view.source.left) * scale;
-    expect(center, closeTo(header.center.dx, .01), reason: label);
+    expect(center, closeTo(toolbarCenter, .01), reason: label);
     final paintedWidth = focus.width * scale;
     final paintedHeight = focus.height * scale;
     expect(paintedWidth, lessThanOrEqualTo(stage.width - 5.99), reason: label);
@@ -375,7 +378,7 @@ final class BoardUiHarness {
       reason: label,
     );
     expect(bounds.top, greaterThan(header.bottom), reason: label);
-    expect(bounds.center.dx, closeTo(header.center.dx, .01), reason: label);
+    expect(bounds.center.dx, closeTo(toolbarCenter, .01), reason: label);
     if (wide) {
       expect(stage.right, lessThan(tray.left), reason: label);
       expect(center + paintedWidth / 2, lessThan(tray.left), reason: label);
@@ -551,7 +554,7 @@ final class BoardUiHarness {
       expect(control.width, closeTo(48, .01), reason: label);
       expect(control.height, closeTo(48, .01), reason: label);
       expect(control.left - readout.right, closeTo(12, .01), reason: label);
-      expect(moves.left - control.right, closeTo(2, .01), reason: label);
+      expect(control.right, closeTo(moves.left, .01), reason: label);
       expect(control.center.dy, closeTo(moves.center.dy, .01), reason: label);
     } else {
       expect(moves.left - readout.right, closeTo(16, .01), reason: label);
@@ -619,11 +622,7 @@ final class BoardUiHarness {
       expect(face.top, closeTo(moves.top, .01), reason: label);
       expect(face.bottom, closeTo(moves.bottom, .01), reason: label);
       expect(readout.right, lessThan(face.left), reason: label);
-      expect(
-        tester.getRect(gauge).right,
-        closeTo(moves.left - 2, .01),
-        reason: label,
-      );
+      expect(face.right, closeTo(moves.left - 9, .01), reason: label);
     } else {
       expect(control, isNull, reason: label);
     }

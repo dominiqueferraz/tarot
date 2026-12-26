@@ -310,8 +310,10 @@ void main() {
   });
 
   test('each dealt trump can be used or saved in free play', () {
-    final puzzles = PuzzleCatalog.parse(jsonEncode(data)).puzzles
-        .where((p) => p.scene.isArchive);
+    final puzzles = PuzzleCatalog.parse(
+      jsonEncode(data),
+      companions: false,
+    ).puzzles.where((p) => p.scene.isArchive);
     for (final p in puzzles) {
       for (final (name, offered, kind) in [
         (

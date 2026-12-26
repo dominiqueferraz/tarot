@@ -85,6 +85,20 @@ final _tiles = [
       ElementTile.coin7 => Tile.coin7,
       ElementTile.silver => Tile.silver,
       ElementTile.lovers => Tile.lovers,
+      ElementTile.lead => Tile.lead,
+      ElementTile.justice => Tile.justice,
+      ElementTile.chariot => Tile.chariot,
+      ElementTile.nine => Tile.nine,
+      ElementTile.ten => Tile.ten,
+      ElementTile.wand10 => Tile.wand10,
+      ElementTile.cup10 => Tile.cup10,
+      ElementTile.coin10 => Tile.coin10,
+      ElementTile.sword10 => Tile.sword10,
+
+      ElementTile.wand9 => Tile.wand9,
+      ElementTile.cup9 => Tile.cup9,
+      ElementTile.sword9 => Tile.sword9,
+      ElementTile.coin9 => Tile.coin9,
       ElementTile.eight => Tile.eight,
       ElementTile.wand8 => Tile.wand8,
       ElementTile.cup8 => Tile.cup8,
@@ -120,13 +134,17 @@ Map<Tile, int> remaining(ElementDeal d) => Map<Tile, int>.unmodifiable({
     ? null
     : (
         start: d.animalCell!,
-        home: d.homeCell!,
+        home: d.destination(d.animalCell)!,
         flight: d.animal == Companion.owlet,
         elements: d.animal == Companion.eaglet,
         pair: d.animal == Companion.serpents,
       );
 
-View visible(ElementDeal d, [Map<Tile, int>? counters]) {
+View visible(
+  ElementDeal d, [
+  Map<Tile, int>? counters,
+  Set<int> covered = const {},
+]) {
   final suggestion =
       d.moves == 0 &&
           d.level.suggestions.isNotEmpty &&
@@ -136,7 +154,12 @@ View visible(ElementDeal d, [Map<Tile, int>? counters]) {
   final hint = d.tutorialStep ?? suggestion;
   return (
     size: VisibleSize(d.size.columns, d.size.rows),
-    board: List<Tile>.unmodifiable(d.board.map((t) => t.visibleTile)),
+    board: List<Tile>.unmodifiable([
+      for (final (i, t) in d.board.indexed)
+        (covered.contains(i) || d.stains.contains(i))
+            ? Tile.water
+            : t.visibleTile,
+    ]),
     goals: counters ?? remaining(d),
     moves: d.remaining,
     hint: hint == null ? null : List.unmodifiable(hint),

@@ -94,6 +94,7 @@ void companionTouches({bool device = false}) {
         expect(checkpoint, '001');
         expect(stars, {'003': 2});
         expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+        expect(find.text(s.journeyFragmentFound), findsOneWidget);
         await tester.tap(find.text(s.returnToPath));
         await tester.pumpAndSettle();
         await launch();
@@ -143,6 +144,7 @@ void companionTouches({bool device = false}) {
           initialLanguage: 'en',
           unlockedPuzzle: id,
           savedStars: {id: 2},
+          savedHelp: ['companion.${p.elements.companion!.name}'],
         ),
       );
       await tester.pumpAndSettle();
@@ -188,6 +190,27 @@ void companionTouches({bool device = false}) {
         await tester.pumpAndSettle();
       }
       final goal = tester.getRect(find.byKey(const Key('companion-goal')));
+      if (p.scene.isChariot) {
+        final portraits = find.descendant(
+          of: find.byKey(const Key('companion-goal')),
+          matching: find.byType(ClipPath),
+        );
+        expect(portraits, findsNWidgets(2));
+        final size = tester.getSize(portraits.first);
+        expect(size, const Size.square(40));
+        expect(tester.getRect(portraits.last), tester.getRect(portraits.first));
+        final profiles = tester
+            .widgetList<ClipPath>(portraits)
+            .map((p) => p.clipper!.getClip(size));
+        expect(profiles.map((p) => p.contains(const Offset(24, 10))), [
+          true,
+          false,
+        ]);
+        expect(profiles.map((p) => p.contains(const Offset(16, 30))), [
+          false,
+          true,
+        ]);
+      }
       final grid = tester.getRect(find.byKey(const Key('element-board')));
       expect(goal.left, closeTo(grid.left, .01), reason: id);
       final firstGoal = p.elements.goals.keys.first.symbol;

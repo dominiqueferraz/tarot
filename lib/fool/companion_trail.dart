@@ -33,13 +33,17 @@ class _CompanionTrail extends CustomPainter {
   static const walkOut = Interval(.38, 1);
 
   static int _walk(int steps) => math.min(2600, steps * 340);
-  static Duration duration(int steps, bool arriving, Companion animal) =>
-      Duration(
-        milliseconds:
-            _walk(steps) +
-            (arriving ? _welcome : 0) +
-            (animal == Companion.elephant ? _trumpet : 0),
-      );
+  static Duration duration(
+    int steps,
+    bool arriving,
+    Companion animal, {
+    bool leaving = false,
+  }) => Duration(
+    milliseconds:
+        _walk(steps) +
+        (arriving ? _welcome : 0) +
+        (!leaving && animal == Companion.elephant ? _trumpet : 0),
+  );
 
   static Animation<double> traceOpacity(
     Animation<double> run,
@@ -62,14 +66,19 @@ class _CompanionTrail extends CustomPainter {
     final leaving = !inside && points.first == home;
     final steps = inside ? 0 : points.length - 1;
     final arriving = !inside && points.last == home && run != null;
-    final total = duration(steps, arriving, animal).inMilliseconds;
+    final total = duration(
+      steps,
+      arriving,
+      animal,
+      leaving: leaving,
+    ).inMilliseconds;
     final walk = _walk(steps);
     final t = run?.value ?? 0;
     final elapsed = (leaving ? walkOut.transform(t) : t) * total;
     final progress = steps == 0
         ? 0.0
         : (elapsed / walk).clamp(0.0, 1.0) * steps;
-    final trumpet = animal == Companion.elephant && run != null;
+    final trumpet = !leaving && animal == Companion.elephant && run != null;
     final pause = trumpet ? _trumpet : 0;
     final pulse = trumpet ? ((elapsed - walk) / _trumpet).clamp(0.0, 1.0) : 0.0;
     final welcome = ((elapsed - walk - pause) / _welcome).clamp(0.0, 1.0);
@@ -118,6 +127,8 @@ class _CompanionTrail extends CustomPainter {
     canvas.scale(1 + .08 * bounce);
     if (occupied && animal == Companion.puppy) {
       _CompanionSprite.occupiedHouse.draw(canvas, sheet, Offset.zero, 92);
+    } else if (occupied && animal == Companion.magpie) {
+      _CompanionSprite.magpieNestFull.draw(canvas, sheet, Offset.zero, 92);
     } else if (occupied && animal == Companion.serpents) {
       _CompanionSprite.pair.draw(canvas, sheet, Offset.zero, 92);
     } else {
@@ -309,4 +320,108 @@ void _paw(Canvas c, ChapterPalette chapter) {
   for (final x in [-7.0, 0.0, 7.0]) {
     c.drawCircle(Offset(x, x == 0 ? -7 : -4), 2.6, ink);
   }
+}
+
+class _TeamPainter extends CustomPainter {
+  _TeamPainter(
+    this.image,
+    this.pitch,
+    this.center,
+    this.deal,
+    this.path,
+    this.run,
+  ) : super(repaint: run);
+  final ui.Image image;
+  final double pitch;
+  final Offset Function(int) center;
+  final ElementDeal deal;
+  final List<int> path;
+  final Animation<double>? run;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final gold = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = pitch * .055
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xffac782f);
+    final carriage = center(deal.homeCell!);
+    final brush = Paint()
+      ..filterQuality = FilterQuality.medium
+      ..blendMode = BlendMode.multiply;
+    void foal(Offset at, bool dark, {bool step = false}) {
+      final side = image.width / 2;
+      canvas.drawImageRect(
+        image,
+        Rect.fromLTWH(step ? side : 0, dark ? side : 0, side, side),
+        Rect.fromCenter(
+          center: at.translate(0, pitch * .025),
+          width: pitch,
+          height: pitch,
+        ),
+        brush,
+      );
+    }
+
+    final moving = path.isNotEmpty && deal.isAnimal(path.first);
+    for (final cell in deal.level.harnesses) {
+      final at = center(cell);
+      final delta = carriage - at;
+      final ready =
+          moving &&
+          (path.last == cell || deal.canExtendEscort([...path, cell]));
+      if (ready) canvas.drawCircle(at, pitch * .47, Paint()..color = paleGold);
+      canvas.drawLine(at + delta * .29, at + delta * .61, gold);
+      if (deal.harnessed[cell] case final dark?) {
+        foal(at, dark);
+      } else {
+        canvas.drawOval(
+          Rect.fromCenter(center: at, width: pitch * .49, height: pitch * .59),
+          gold,
+        );
+        canvas.drawCircle(
+          at + Offset(0, pitch * .29),
+          pitch * .062,
+          Paint()..color = gold.color,
+        );
+      }
+    }
+    for (final cell in [?deal.animalCell, ?deal.secondFoal]) {
+      final active = moving && path.first == cell;
+      final dark = cell == deal.secondFoal || deal.partnerMoved;
+      if (active && run == null) {
+        canvas.drawCircle(center(cell), pitch * .46, gold);
+      }
+      if (!active || run == null || path.length < 2) {
+        foal(center(cell), dark);
+        continue;
+      }
+      final steps = path.length - 1;
+      final arriving = deal.level.harnesses.contains(path.last);
+      final duration = _CompanionTrail.duration(
+        steps,
+        arriving,
+        Companion.foals,
+      );
+      final progress =
+          (run!.value * duration.inMilliseconds / _CompanionTrail._walk(steps))
+              .clamp(0.0, 1.0) *
+          steps;
+      final i = math.min(steps - 1, progress.floor());
+      final pose = Companion.foals.movingPose(progress, steps);
+      final at = Offset.lerp(
+        center(path[i]),
+        center(path[i + 1]),
+        progress - i,
+      )!;
+      foal(
+        at.translate(0, -pitch * (pose?.lift ?? 0)),
+        dark,
+        step: pose?.frame == 17,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_TeamPainter oldDelegate) => true;
 }

@@ -16,12 +16,6 @@ class AppAssets {
 }
 
 enum Art {
-  engravedFoolCard(
-    '00-the-fool',
-    Size(384, 576),
-    anchor: Offset.zero,
-    folder: 'decks/engraved/illustrations',
-  ),
   magician(
     'magician',
     Size(66 * 412 / 820, 66),
@@ -71,6 +65,21 @@ enum Art {
     anchor: Offset(79, 971),
     soles: [(Offset(.132, .971), .175), (Offset(.72, .971), .086)],
   ),
+  foalTeam('foal-team', Size(1024, 512)),
+  foals('foals', Size.square(1024)),
+  magpie('magpie', Size(1536, 1024)),
+  walkingJustice(
+    'justice-walking',
+    Size(600, 1000),
+    anchor: Offset(80, 918),
+    soles: [(Offset(.133, .918), .2), (Offset(.666, .908), .08)],
+  ),
+  walkingChariot(
+    'chariot-walking',
+    Size(600, 1000),
+    anchor: Offset(154, 975),
+    soles: [(Offset(.257, .975), .2), (Offset(.72, .96), .1)],
+  ),
   walkingLovers(
     'lovers-walking',
     Size(1358, 1159),
@@ -97,19 +106,18 @@ enum Art {
     this.file,
     this.rasterSize, {
     this.anchor,
-    this.folder = 'art',
     this.extension = 'webp',
     this.soles = const [],
   });
 
-  final String file, folder, extension;
+  final String file, extension;
   final Size rasterSize;
   final Offset? anchor;
 
   final List<(Offset, double)> soles;
 
   Offset get pivot => anchor ?? rasterSize.center(Offset.zero);
-  String get path => 'assets/$folder/$file.$extension';
+  String get path => 'assets/art/$file.$extension';
 
   void paintFooting(Canvas canvas, Rect bounds) {
     final contacts = soles.isEmpty

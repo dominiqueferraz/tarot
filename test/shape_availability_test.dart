@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
@@ -51,39 +52,36 @@ void main() {
     expect(deal.inspect(path('A1 B1 B4 A4 A1'))?.kind, ElementMove.rectangle);
   });
 
-  test(
-    '010 can now supply a winning Wands square after the third move',
-    () {
-      final puzzle = catalog.puzzles[9];
-      final current = ElementDeal(puzzle, refillSeed: 3281074554);
-      final previous = ElementDeal(
-        puzzle,
-        refillSeed: 3281074554,
-        legacyFollowUpMoves: 3,
-      );
-      List<int> path(String text) =>
-          text.split(' ').map(puzzle.size.parseCell).toList();
-      for (final stroke in [
-        'B6 B7 B8 C8',
-        'B7 C7',
-        'B7 B6 B5 C5 D5 E5 F5 G5 H5 H6 H7 G7 F7 E7 D7 C7 B7',
-      ]) {
-        expect(previous.play(path(stroke)), isTrue);
-        expect(current.play(path(stroke)), isTrue);
-      }
-      expect(current.progress, previous.progress);
-      expect(
-        previous.options().where(
-          (m) =>
-              m.kind == ElementMove.rectangle &&
-              previous.board[m.path.first] == previous.level.goals.keys.single,
-        ),
-        isEmpty,
-      );
-      expect(current.play(path('D8 D7 E7 E8 D8')), isTrue);
-      expect(current.won, isTrue);
-    },
-  );
+  test('010 can now supply a winning Wands square after the third move', () {
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[9], 27);
+    final current = ElementDeal(puzzle, refillSeed: 3281074554);
+    final previous = ElementDeal(
+      puzzle,
+      refillSeed: 3281074554,
+      legacyFollowUpMoves: 3,
+    );
+    List<int> path(String text) =>
+        text.split(' ').map(puzzle.size.parseCell).toList();
+    for (final stroke in [
+      'B6 B7 B8 C8',
+      'B7 C7',
+      'B7 B6 B5 C5 D5 E5 F5 G5 H5 H6 H7 G7 F7 E7 D7 C7 B7',
+    ]) {
+      expect(previous.play(path(stroke)), isTrue);
+      expect(current.play(path(stroke)), isTrue);
+    }
+    expect(current.progress, previous.progress);
+    expect(
+      previous.options().where(
+        (m) =>
+            m.kind == ElementMove.rectangle &&
+            previous.board[m.path.first] == previous.level.goals.keys.single,
+      ),
+      isEmpty,
+    );
+    expect(current.play(path('D8 D7 E7 E8 D8')), isTrue);
+    expect(current.won, isTrue);
+  });
 
   test('001–010 offer a new follow-up about once in five clears', () {
     var opportunities = 0, fresh = 0;
@@ -97,9 +95,10 @@ void main() {
             Random(seed ^ (i * 0x9e3779b9)),
           );
           final deal = ElementDeal(
-            puzzle,
+            history.paceFor(puzzle).targets(puzzle),
             refillSeed: refill,
-            pace: history.forPuzzle(puzzle),
+            pace: history.paceFor(puzzle),
+            practicedShapes: history.practicedShapes,
           );
           playBlind(
             puzzle,
@@ -132,15 +131,51 @@ void main() {
     expect(fresh / opportunities, inInclusiveRange(.16, .24));
   });
 
+  test('rescue and recovery accept the same one in twenty diamond rolls', () {
+    final base = catalog.puzzles[17];
+    final puzzle = base.withTargets(base.limit, {ElementTile.sword: 20});
+    final tips = 'D2 E3 D4 C3'.split(' ').map(puzzle.size.parseCell).toList();
+    for (final turn in [1, 2, 3]) {
+      var completed = 0;
+      for (var bucket = 0; bucket < 20; bucket++) {
+        final deal = ElementDeal(puzzle, refillSeed: bucket << 8)..moves = turn;
+        final trace = deal.inspect(
+          'C5 C6 C7'.split(' ').map(puzzle.size.parseCell).toList(),
+        )!;
+        deal.board.fillRange(0, deal.board.length, ElementTile.water);
+        for (final tip in tips) {
+          deal.board[tip] = ElementTile.sword;
+        }
+        deal.board[tips.first] = ElementTile.cup;
+        deal.rescueRefill({tips.first}, trace);
+        final rescued = deal.board[tips.first] == ElementTile.sword;
+        deal.board[tips.first] = ElementTile.cup;
+        deal.guideRefill(
+          {tips.first},
+          trace,
+          helpRefill: true,
+          practiceDiamonds: false,
+        );
+        expect(deal.board[tips.first] == ElementTile.sword, rescued);
+        if (rescued) completed++;
+      }
+      expect(completed, 1);
+    }
+  });
+
   test('ordinary refills leave room to build shapes in Normal play', () {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
     var afterShape = 0, consecutive = 0;
     var afterSquare = 0, newSquares = 0, retained = 0;
-    for (final seed in calibrationSeeds) {
+    for (final seed in [
+      for (final base in calibrationSeeds)
+        for (var offset = 0; offset < 4; offset++) base + offset,
+    ]) {
       final player = BlindPlayer(Persona.experienced, seed);
       for (final puzzle in catalog.puzzles) {
         player.beginDeal(seed);
-        if (CampaignTarget.forPuzzle(puzzle) != CampaignTarget.normal) {
+        if (puzzle.id.compareTo('010') <= 0 ||
+            CampaignTarget.forPuzzle(puzzle) != CampaignTarget.normal) {
           playBlind(puzzle, player, recordChoices: false);
           continue;
         }

@@ -181,17 +181,65 @@ enum PuzzleScene {
   lovers157,
   lovers158,
   lovers159,
-  lovers160;
+  lovers160,
+  chariot161,
+  chariot162,
+  chariot163,
+  chariot164,
+  chariot165,
+  chariot166,
+  chariot167,
+  chariot168,
+  chariot169,
+  chariot170,
+  chariot171,
+  chariot172,
+  chariot173,
+  chariot174,
+  chariot175,
+  chariot176,
+  chariot177,
+  chariot178,
+  chariot179,
+  chariot180,
+  justice181,
+  justice182,
+  justice183,
+  justice184,
+  justice185,
+  justice186,
+  justice187,
+  justice188,
+  justice189,
+  justice190,
+  justice191,
+  justice192,
+  justice193,
+  justice194,
+  justice195,
+  justice196,
+  justice197,
+  justice198,
+  justice199,
+  justice200;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
   bool get isBridge => index >= bridge101.index && index <= bridge120.index;
 
+  bool get isJustice => index >= justice181.index && index <= justice200.index;
+  bool get isChariot => index >= chariot161.index && index <= chariot180.index;
   bool get isLovers => index >= lovers141.index && index <= lovers160.index;
   bool get isFoundry => index >= foundry121.index && index <= foundry140.index;
   bool get hasLandscapePainting =>
-      isLovers || isFoundry || isArchive || isOrchard || isBridge;
+      isJustice ||
+      isChariot ||
+      isLovers ||
+      isFoundry ||
+      isArchive ||
+      isOrchard ||
+      isBridge;
 
   bool get isWinter => index >= winter025.index && index <= winter050.index;
 }
@@ -366,6 +414,46 @@ enum PuzzleTextKey {
   lovers158,
   lovers159,
   lovers160,
+  chariot161,
+  chariot162,
+  chariot163,
+  chariot164,
+  chariot165,
+  chariot166,
+  chariot167,
+  chariot168,
+  chariot169,
+  chariot170,
+  chariot171,
+  chariot172,
+  chariot173,
+  chariot174,
+  chariot175,
+  chariot176,
+  chariot177,
+  chariot178,
+  chariot179,
+  chariot180,
+  justice181,
+  justice182,
+  justice183,
+  justice184,
+  justice185,
+  justice186,
+  justice187,
+  justice188,
+  justice189,
+  justice190,
+  justice191,
+  justice192,
+  justice193,
+  justice194,
+  justice195,
+  justice196,
+  justice197,
+  justice198,
+  justice199,
+  justice200,
 }
 
 enum PuzzleDifficulty { normal, hard, superHard }
@@ -402,6 +490,23 @@ class PuzzleDefinition {
 
   final ElementLevel elements;
 
+  PuzzleDefinition withTargets(int moves, Map<ElementTile, int> goals) =>
+      PuzzleDefinition._(
+        elements: ElementLevel.withGoals(elements, goals),
+        id: id,
+        scene: scene,
+        textKey: textKey,
+        size: size,
+        masked: masked,
+        limit: moves,
+        difficulty: difficulty,
+        par: moves * 2 ~/ 3,
+        twoStarMoves: moves * 4 ~/ 5,
+        allowsDiamonds: allowsDiamonds,
+      );
+
+  bool get tutorial => (int.tryParse(id) ?? 0) <= 11 || compulsoryMoves > 0;
+
   int get compulsoryMoves =>
       !elements.optionalGuide ? elements.guide.length : 0;
 
@@ -412,11 +517,15 @@ class PuzzleDefinition {
     >= 76 && <= 100 => ElementTile.empress,
     >= 101 && <= 120 => ElementTile.emperor,
     >= 121 && <= 140 => ElementTile.pope,
+    >= 161 && <= 180 => ElementTile.chariot,
+    >= 181 && <= 200 => ElementTile.justice,
     >= 141 && <= 160 => ElementTile.lovers,
     _ => null,
   };
 
   bool get awardsPopess => id == "066";
+  bool get awardsJustice => id == "191";
+  bool get awardsChariot => id == "171";
   bool get awardsLovers => id == "151";
   bool get awardsPope => id == "131";
   bool get awardsEmperor => id == "111";
@@ -569,15 +678,88 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
-    final versions = savedDealOverrides.keys.map(int.parse).toList()
-      ..sort((a, b) => b.compareTo(a));
+    final beforeOpening = _object(
+      savedDealOverrides['44'] ?? const <String, dynamic>{},
+      'previous opening budgets',
+    );
+    final beforePlan = _object(
+      savedDealOverrides['42'] ?? const <String, dynamic>{},
+      'previous mechanic plans',
+    );
+    final beforeEqualRotation = _object(
+      savedDealOverrides['40'] ?? const <String, dynamic>{},
+      'previous element boards',
+    );
+    final beforeRebalance = _object(
+      savedDealOverrides['38'] ?? const <String, dynamic>{},
+      'previous chapter boards',
+    );
+    final beforeRotation = _object(
+      savedDealOverrides['36'] ?? const <String, dynamic>{},
+      'pre-rotation boards',
+    );
+    final beforeInk = _object(
+      savedDealOverrides['34'] ?? const <String, dynamic>{},
+      'pre-Ink boards',
+    );
+    final slideOverrides = _object(
+      savedDealOverrides['31'] ?? const <String, dynamic>{},
+      'previous hatch layouts',
+    );
+    final beforeCooldown = _object(
+      savedDealOverrides['32'] ?? const <String, dynamic>{},
+      'previous refill boards',
+    );
+    final suitOverrides = _object(
+      savedDealOverrides['27'] ?? const <String, dynamic>{},
+      'previous suit goals',
+    );
+    final openingOverrides = _object(
+      savedDealOverrides['26'] ?? const <String, dynamic>{},
+      'previous opening boards',
+    );
+    final previousDeals = _object(
+      savedDealOverrides['24'] ?? const <String, dynamic>{},
+      'previous Salt boards',
+    );
+    final versions =
+        savedDealOverrides.keys.map(int.parse).where((v) => v < 24).toList()
+          ..sort((a, b) => b.compareTo(a));
     final ids = <String>{};
     final diamondFrom = data['diamondFrom'] == null
         ? null
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final definition = _object(entry, 'puzzle');
+      final planned = _object(entry, 'puzzle');
+      final budgetOverride = beforeOpening[planned['id']];
+      final previousBudget = budgetOverride == null
+          ? planned
+          : {...planned, ..._object(budgetOverride, 'previous opening budget')};
+      final planOverride = beforePlan[planned['id']];
+      final authored = planOverride == null
+          ? previousBudget
+          : {...previousBudget, ..._object(planOverride, 'previous plan')};
+      final previousElements = beforeEqualRotation[authored['id']];
+      final live = previousElements == null
+          ? authored
+          : {...authored, ..._object(previousElements, 'previous elements')};
+      final balanceOverride = beforeRebalance[live['id']];
+      final current = balanceOverride == null
+          ? live
+          : {...live, ..._object(balanceOverride, 'previous chapter board')};
+      final rotationOverride = beforeRotation[current['id']];
+      final priorToRotation = rotationOverride == null
+          ? current
+          : {...current, ..._object(rotationOverride, 'pre-rotation board')};
+      final inkOverride = beforeInk[current['id']];
+      final priorToInk = inkOverride == null
+          ? priorToRotation
+          : {...priorToRotation, ..._object(inkOverride, 'pre-Ink board')};
+      final priorBoard = beforeCooldown[current['id']];
+      final definition = priorBoard == null
+          ? priorToInk
+          : {...priorToInk, ..._object(priorBoard, 'previous refill board')};
       try {
         if (!definition.containsKey('goals')) {
           throw const FormatException(
@@ -594,6 +776,43 @@ class PuzzleCatalog {
             'Puzzle IDs must be unique and nonempty.',
           );
         }
+        final priorSlide = slideOverrides[puzzle.id];
+        final beforeSlides = priorSlide == null
+            ? definition
+            : {...definition, ..._object(priorSlide, 'previous hatch layout')};
+        final original = priorSlide == null
+            ? puzzle
+            : PuzzleDefinition._read(
+                beforeSlides,
+                allowsDiamonds: allowsDiamonds,
+              );
+        if (priorSlide != null) {
+          for (var version = 1; version <= 31; version++) {
+            savedDeals[(version, puzzle.id)] = original;
+          }
+        }
+        final priorSuit = suitOverrides[puzzle.id];
+        final priorOpening = priorSuit ?? openingOverrides[puzzle.id];
+        final oldDefinition = priorOpening == null
+            ? beforeSlides
+            : {...beforeSlides, ..._object(priorOpening, 'previous opening')};
+        final oldPuzzle = priorOpening == null
+            ? original
+            : PuzzleDefinition._read(
+                oldDefinition,
+                allowsDiamonds: allowsDiamonds,
+              );
+        final override = previousDeals[puzzle.id];
+        final changed = override != null || priorOpening != null;
+        final previousDefinition = override == null
+            ? oldDefinition
+            : {...oldDefinition, ..._object(override, 'previous Salt board')};
+        final previousPuzzle = override == null
+            ? oldPuzzle
+            : PuzzleDefinition._read(
+                previousDefinition,
+                allowsDiamonds: allowsDiamonds,
+              );
         if (definition['companion'] case final Map settings when companions) {
           final animal = Companion.values.byName(settings['animal'] as String);
           final expected = switch (puzzle.chapterArcana) {
@@ -604,49 +823,284 @@ class PuzzleCatalog {
             ElementTile.emperor => Companion.ram,
             ElementTile.pope => Companion.elephant,
             ElementTile.lovers => Companion.serpents,
+            ElementTile.chariot => Companion.foals,
+            ElementTile.justice => Companion.magpie,
             _ => null,
           };
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
+          final previousCompanion = _object(
+            previousDefinition['companion'],
+            'companion',
+          )['beforeEscapes'];
+          final beforeEscapes = {
+            ...previousDefinition,
+            if (previousCompanion != null)
+              'companion': _object(previousCompanion, 'previous companion'),
+          };
+          final previousFire = _object(
+            savedDealOverrides['20'] ?? const <String, dynamic>{},
+            'previous fire boards',
+          )[puzzle.id];
+          final beforeFire = {
+            ...beforeEscapes,
+            if (previousFire != null)
+              ..._object(previousFire, 'previous fire board'),
+          };
+          final prior = _object(
+            savedDealOverrides['15'] ?? const <String, dynamic>{},
+            'previous wall boards',
+          )[puzzle.id];
+          final past = {
+            ...beforeFire,
+            if (prior != null) ..._object(prior, 'previous wall board'),
+          };
           final previous = _object(
             savedDealOverrides['14'] ?? const <String, dynamic>{},
             'previous boards',
           )[puzzle.id];
-          if (settings['previousMoves'] case final int moves) {
+          final pastSettings = _object(past['companion'], 'previous companion');
+          if (pastSettings['previousMoves'] case final int moves) {
             savedDeals[(18, puzzle.id)] = PuzzleDefinition._read({
-              ...definition,
+              ...past,
               'activeCompanion': animal,
               'moves': moves,
             }, allowsDiamonds: allowsDiamonds);
           }
           savedDeals[(17, puzzle.id)] = PuzzleDefinition._read({
-            ...definition,
+            ...past,
             if (previous != null) ..._object(previous, 'previous board'),
-            if (settings['previousHome'] case final String cell)
-              'companion': {...settings, 'home': cell},
+            if (pastSettings['previousHome'] case final String cell)
+              'companion': {...pastSettings, 'home': cell},
             'activeCompanion': animal,
           }, allowsDiamonds: allowsDiamonds);
-          puzzles.add(
-            PuzzleDefinition._read({
-              ...definition,
+          PuzzleDefinition withCompanion(Map<String, dynamic> board) {
+            final settings = _object(board['companion'], 'companion');
+            return PuzzleDefinition._read({
+              ...board,
               'activeCompanion': animal,
-              'moves': settings['moves'] ?? puzzle.limit,
+              'moves': settings['moves'] ?? board['moves'],
+              if (settings['difficulty'] case final String tier)
+                'difficulty': tier,
+              if (settings['saltEvery'] case final int interval)
+                'saltEvery': interval,
+              if (settings['suggestions'] case final List routes)
+                'suggestions': routes,
+              if (settings['saltStock'] case final int stock)
+                'saltStock': stock,
               if (settings['goals'] case final Map overrides)
                 'goals': <String, dynamic>{
-                  ..._object(definition['goals'], 'goals'),
+                  ..._object(board['goals'], 'goals'),
                   ...overrides.cast<String, dynamic>(),
                 },
-            }, allowsDiamonds: allowsDiamonds),
+            }, allowsDiamonds: allowsDiamonds);
+          }
+
+          puzzles.add(withCompanion(planned));
+          savedDeals[(46, puzzle.id)] = PuzzleDefinition._read(
+            planned,
+            allowsDiamonds: allowsDiamonds,
           );
+          savedDeals[(44, puzzle.id)] = PuzzleDefinition._read(
+            previousBudget,
+            allowsDiamonds: allowsDiamonds,
+          );
+          savedDeals[(42, puzzle.id)] = PuzzleDefinition._read(
+            authored,
+            allowsDiamonds: allowsDiamonds,
+          );
+          if (previousElements != null) {
+            final prior = withCompanion(live);
+            for (final version in [
+              18,
+              19,
+              21,
+              23,
+              24,
+              26,
+              28,
+              30,
+              33,
+              35,
+              37,
+              39,
+            ]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+            }
+          }
+          savedDeals[(40, puzzle.id)] = PuzzleDefinition._read(
+            live,
+            allowsDiamonds: allowsDiamonds,
+          );
+          if (balanceOverride != null) {
+            final previous = withCompanion(current);
+            for (final version in [33, 35, 37]) {
+              savedDeals[(version, puzzle.id)] = previous;
+            }
+          }
+          if (rotationOverride != null) {
+            final previous = withCompanion(priorToRotation);
+            savedDeals[(35, puzzle.id)] = previous;
+            savedDeals[(33, puzzle.id)] = previous;
+          }
+          if (inkOverride != null) {
+            savedDeals[(33, puzzle.id)] = withCompanion(priorToInk);
+          }
+          savedDeals[(36, puzzle.id)] = PuzzleDefinition._read(
+            priorToRotation,
+            allowsDiamonds: allowsDiamonds,
+          );
+          savedDeals[(38, puzzle.id)] = PuzzleDefinition._read(
+            current,
+            allowsDiamonds: allowsDiamonds,
+          );
+          if (priorBoard != null ||
+              rotationOverride != null ||
+              balanceOverride != null) {
+            final priorDeal = withCompanion(definition);
+            for (final version in [18, 19, 21, 23, 24, 26, 28, 30]) {
+              savedDeals[(version, puzzle.id)] = priorDeal;
+            }
+          }
+          if (priorOpening != null) {
+            savedDeals[(26, puzzle.id)] = withCompanion(oldDefinition);
+          }
+          if (changed) {
+            savedDeals[(24, puzzle.id)] = withCompanion(previousDefinition);
+          }
+          if (previousCompanion != null || changed) {
+            savedDeals[(23, puzzle.id)] = withCompanion(beforeEscapes);
+          }
+          if (previousFire != null || previousCompanion != null || changed) {
+            savedDeals[(21, puzzle.id)] = withCompanion(beforeFire);
+          }
+          if (changed ||
+              prior != null ||
+              previousFire != null ||
+              previousCompanion != null) {
+            final old = withCompanion(past);
+            savedDeals[(18, puzzle.id)] ??= old;
+            savedDeals[(19, puzzle.id)] = old;
+          }
+          savedDeals[(34, puzzle.id)] = inkOverride != null
+              ? PuzzleDefinition._read(
+                  priorToInk,
+                  allowsDiamonds: allowsDiamonds,
+                )
+              : priorBoard == null
+              ? puzzle
+              : PuzzleDefinition._read(
+                  priorToRotation,
+                  allowsDiamonds: allowsDiamonds,
+                );
+          savedDeals[(32, puzzle.id)] = puzzle;
+          savedDeals[(31, puzzle.id)] = original;
+          savedDeals[(29, puzzle.id)] = puzzle;
+          savedDeals[(27, puzzle.id)] = puzzle;
+          savedDeals[(25, puzzle.id)] = oldPuzzle;
+          savedDeals[(22, puzzle.id)] = previousPuzzle;
+          savedDeals[(20, puzzle.id)] = previousPuzzle;
           for (var version = 1; version <= 15; version++) {
-            savedDeals[(version, puzzle.id)] = puzzle;
+            savedDeals[(version, puzzle.id)] = previousPuzzle;
+          }
+          if (planOverride != null) {
+            final previous = withCompanion(authored);
+            for (final version in [
+              18,
+              19,
+              21,
+              23,
+              24,
+              26,
+              28,
+              30,
+              33,
+              35,
+              37,
+              39,
+              41,
+            ]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => previous);
+            }
           }
         } else {
-          puzzles.add(puzzle);
+          if (inkOverride != null) {
+            savedDeals[(34, puzzle.id)] = PuzzleDefinition._read(
+              priorToInk,
+              allowsDiamonds: allowsDiamonds,
+            );
+          }
+          if (rotationOverride != null) {
+            final previous = PuzzleDefinition._read(
+              priorToRotation,
+              allowsDiamonds: allowsDiamonds,
+            );
+            savedDeals[(36, puzzle.id)] = previous;
+            savedDeals[(34, puzzle.id)] ??= previous;
+          }
+          if (balanceOverride != null) {
+            final previous = PuzzleDefinition._read(
+              current,
+              allowsDiamonds: allowsDiamonds,
+            );
+            for (final version in [34, 36, 38]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => previous);
+            }
+          }
+          final changedEarlier =
+              priorBoard != null ||
+              balanceOverride != null ||
+              inkOverride != null ||
+              rotationOverride != null;
+          if (changedEarlier || previousElements != null) {
+            for (var version = 1; version <= 32; version++) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => puzzle);
+            }
+          }
+          if (previousElements != null) {
+            final prior = changedEarlier
+                ? PuzzleDefinition._read(live, allowsDiamonds: allowsDiamonds)
+                : puzzle;
+            for (final version in [34, 36, 38, 40]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+            }
+          }
+          final previousPlan = changedEarlier || previousElements != null
+              ? PuzzleDefinition._read(authored, allowsDiamonds: allowsDiamonds)
+              : puzzle;
+          if (planOverride != null) {
+            for (var version = 1; version <= 42; version++) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => previousPlan);
+            }
+          }
+          if (budgetOverride != null) {
+            final prior = PuzzleDefinition._read(
+              previousBudget,
+              allowsDiamonds: allowsDiamonds,
+            );
+            for (var version = 1; version <= 44; version++) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+            }
+          }
+          puzzles.add(
+            planOverride == null && budgetOverride == null
+                ? previousPlan
+                : PuzzleDefinition._read(
+                    planned,
+                    allowsDiamonds: allowsDiamonds,
+                  ),
+          );
+          if (priorSuit != null) savedDeals[(27, puzzle.id)] = oldPuzzle;
+          if (priorOpening != null) savedDeals[(25, puzzle.id)] = oldPuzzle;
+          if (changed) {
+            for (var version = 1; version <= 22; version++) {
+              savedDeals[(version, puzzle.id)] = previousPuzzle;
+            }
+          }
         }
-        var saved = puzzle;
-        var earlier = definition;
+        var saved = previousPuzzle;
+        var earlier = previousDefinition;
         for (final version in versions) {
           final overrides = _object(
             savedDealOverrides['$version'],
@@ -659,7 +1113,7 @@ class PuzzleCatalog {
               allowsDiamonds: allowsDiamonds,
             );
           }
-          if (saved != puzzle) savedDeals[(version, puzzle.id)] = saved;
+          if (saved != previousPuzzle) savedDeals[(version, puzzle.id)] = saved;
         }
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');

@@ -6,39 +6,39 @@ The traveller follows the light at the City Archive into the care of a non-binar
 
 The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
-**Owlet · [winning routes](README.md#companion-playtests).** 052 (16 / 20 / 17 moves) — Fly from F6 over E6 and collect D6 and C6. 064 (19 / 25 / 32 moves) — Fly from A8 across the gap at D8 and turn toward F4.
+**Owlet · [winning routes](README.md#companion-playtests).** 052 (15 / 17 / 21 moves) · 058 (17 / 24 / 31 moves) · 064 (19 / 24 / 23 moves) · 070 (17 / 22 / 16 moves).
 
 ## Authored deals
 
-Every row is an authored playtest. The four suits, fresh Salt and Sulfur, ordinary blanks and unlocked ranks outside the goals continue through the supply. The five debut boards offer guided strokes. At 066 and 071 the opening demonstration also accepts an independent choice. The [catalog](../../assets/puzzles/elements.json) gives the fixed board, quotas and refill positions. The [schedule](../campaign.md#playable-popess-schedule) records the debuts.
+Every row is an authored playtest. The four suits continue through the supply. Numbered boards can also drop blanks and non-target ranks. The five debut boards offer guided strokes. At 066 and 071 the opening demonstration also accepts an independent choice. The [catalog](../../assets/puzzles/elements.json) gives the fixed board, quotas and refill positions. The [schedule](../campaign.md#playable-popess-schedule) records the debuts.
 
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
 | 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch B6 turn silver as the flame at D6 bursts. The bead above it falls into place for a four-bead trace. |
 | 052 · Quarantine Niche | Practice | Owlet, Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
-| 053 · Parcel Hatch | Reprise | Salt, Sulfur, stone, Fours | A Four reaches the parcel latch two cells down its lane. A mixed trace lets the traveller work on the powder first. |
-| 054 · Wax Cabinet | Combination | Salt, Sulfur, Twos | Turn the mixed trace at the wax shelf or open the upper-right rectangle to bring the Fool into the room. |
-| 055 · Book Returns | Rest | Salt, Sulfur, Threes | Use the Swords diamond for Purification or close a rectangle. Clear B2 to slide the Sword from A1 down the triangle at A2. |
+| 053 · Parcel Hatch | Reprise | Fours, Salt, Coins | F7 creates wildcards. E1–F1 opens a lane. Wand stamp A4, slide F4 → E5. |
+| 054 · Wax Cabinet | Combination | Twos, Sulfur | G8–G7–F7 builds a card. A7–B7 opens a lane. Wand stamp B8. |
+| 055 · Book Returns | Rest | Threes, Salt, Coins | F3–E3–D3–C3 builds a card. D5–D6 opens a lane. Slide A1 → B2. |
 | 056 · Frost Window | Debut · ice | Salt, Sulfur, Fours | Finish the Cup trace in the icy corner. Use that same Cup as a corner of the newly available rectangle. |
-| 057 · Specimen Drawer | Practice | Salt, Sulfur, Wands | Hit the frozen specimen from the side with the Four, or collect the connected elements before spending the card. |
-| 058 · Surveyor’s Desk | Reprise | Salt, Sulfur, Threes | Choose between the Coin diamond for Purification and a direct shot from the numbered card. |
-| 059 · Cold Stair | Combination | Salt, Sulfur, Fours | The Four reaches down the stair before the powder ages. A mixed trace collects the connected powder. |
-| 060 · Warming Room | Rest | Salt, Sulfur, Twos | Close F3–G4–F5–E4 to hit Salt and chip the wall from across the room, or bend a mixed trace around the stove to burn the connected group. |
+| 057 · Specimen Drawer | Practice | Sulfur, Coins | G2 creates wildcards. F4 scores 3 Coins. Wand stamp F7. |
+| 058 · Surveyor’s Desk | Reprise | Owlet, Threes, Salt, Sulfur | Open with E1–E2–E3. Reach G5 from E1 while working on the counters. |
+| 059 · Cold Stair | Combination | Fours, Salt, Cups | D1–E1–E2 opens a lane. A4 creates wildcards. Wand stamp C4. |
+| 060 · Warming Room | Rest | Salt, Swords | C3 renews the board. E3 scores 1 Salt, 1 Sword. Wand stamp G2, slide D5 → E6. |
 | 061 · Rose Compass | Debut · Five | Salt, Sulfur, Fives | Fill the ordinary blank with five Wands. Its ring catches the diagonal Salt and the diagonal card beyond the Four’s cross. |
-| 062 · Brass Dividers | Practice | Salt, Sulfur, Fives | The wall at E2 separates the upper shelves. Take the mixed trace from B2 or fire the Five at D4 while the powders are still together. Clearing F2 draws the Cup from G1 across the divider. |
-| 063 · Scale Gallery | Reprise | Salt, Sulfur, stone, Fours | Aim the long Four at the scale’s masonry. Using Salt in a mixed trace changes the shelf supporting the shot. |
-| 064 · Instrument Case | Combination | Owlet, Salt, Sulfur, Fives | Crack the frozen Wand with the Four or clear the narrow case alongside it to collect powder and bring in other cards. |
-| 065 · Sun Table | Rest | Salt, Sulfur, Fours | Fire the long cross before moving the scale, or spend the bend where the two powders meet. |
+| 062 · Brass Dividers | Practice | Fives, Salt, Cups | A2–A3–B3–C3–C4–D4 builds a card. C4–C3 opens a lane. Slide G1 → F2. |
+| 063 · Scale Gallery | Reprise | Fours, Salt | A4 creates wildcards. D5 scores 1 Four, 1 Salt. |
+| 064 · Instrument Case | Combination | Owlet, Fives, Sulfur, Coins | Open with A8–B8–B7. Reach F4 from A8 while working on the counters. |
+| 065 · Sun Table | Rest | Sulfur, Coins | E5–E4 opens a lane. F3–F2–F1 scores 3 Coins. Slide E5 → F6. |
 | 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
-| 067 · Folio Stand | Practice | Salt, Sulfur, Threes | Separate the adjacent grains or hold them for a mixed stroke. The opening book can reach the other end of the stand after a turn. |
-| 068 · Two Aisles | Combination | Salt, Sulfur, stone, Fours | Fill the blank from the lower aisle, or collect the connected powder before the long Four breaks the wall. |
-| 069 · Binding Loft | Reprise | Salt, Sulfur, Fives | Thaw the binding corner to close the sheet. The Magician can supply a missing match elsewhere in the loft. |
-| 070 · Tea Alcove | Rest | Salt, Sulfur, Threes | Use the diamond around the teacup or leave it intact. Three Coins can reach the stamp at F3 from F2 through G2 and G3. |
+| 067 · Folio Stand | Practice | Threes, Salt, Swords | E5–F5–F4 scores 3 Swords. A4–A3 opens a lane. |
+| 068 · Two Aisles | Combination | Fours, Sulfur, Wands | F4–E4–D4–D3–D2 scores 4 Wands. D5–C5 opens a lane. |
+| 069 · Binding Loft | Reprise | Salt, Sulfur | F3 scores 2 Sulfur. A4–A3 scores 1 Salt, 2 Sulfur. |
+| 070 · Tea Alcove | Rest | Owlet, Threes, Sulfur, Wands | Open with G6–F6–F5. Reach F1 from G6 while working on the counters. Wand stamp C5. |
 | 071 · Split Seal | Debut · cracked blank | Salt, Sulfur, Fours | Three Cups fire diagonally from the seal. Four Wands reach the far catch on the same row. |
-| 072 · Copyist’s Bench | Practice | Salt, Sulfur, Twos | Two Cups can open the cracked sheet with a short cross. The ready card at the opposite end keeps the blank for a longer copy. |
-| 073 · Margin Ruler | Practice | Salt, Sulfur, Threes | Choose a vertical approach to the cracked margin or take the Salt pair and wait for the book in the supply. |
-| 074 · Palimpsest | Combination | Salt, Sulfur, Fours | Leave the cracked sheet alone to work the lower rectangle, or spend the card above the frozen mark. The left slope feeds B2 early. Open the other side to let H4 feed G5. |
-| 075 · The Road Map | Encounter | Salt, Sulfur, Mercury, Threes | Contain the beads at the right edge before opening the map, or fill the cracked centre with three Cups and use the book to gather the remaining pieces. |
+| 072 · Copyist’s Bench | Practice | Sulfur, Cups | E6 renews the board. C5–C6 scores 2 Cups. Cracked blank A4. |
+| 073 · Margin Ruler | Practice | Sulfur, Cups | E4–F4 opens a lane. A4–B4–C4–C5–D5–D6 scores 6 Cups. Slide F5 → E6. |
+| 074 · Palimpsest | Combination | Fours, Salt, Swords | H3–G3–F3–F2–G2 builds a card. G4 scores 1 Four, 3 Salt, 4 Swords. |
+| 075 · The Road Map | Encounter | Threes, Cups | E5–E4–D4–C4 builds a card. A2–B2–B4–A4–A2 scores 1 Three, 9 Cups. Wand stamp C4, cracked blank F7. |
 
 ## Replay evidence
 
@@ -48,39 +48,68 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |
 |---|---:|---:|---:|---|---:|---|---:|---|
-| 051 | 12★★★ | 13★★★ | 12★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 12★★★ | 13 / 12 |
-| 052 | 14★★★ | 19★★ | 19★★ | D1 C1 → D3 E3 F3 | 24★† | 8 Salt, 7 Sulfur, 5 Threes | 19★★ | 13 / 19 |
-| 053 | 17★★★ | 22★★★ | 21★★★ | B3 → E2 | 33★† | 6 Salt, 9 Sulfur, 1 Wall, 4 Fours | 21★★★ | 18 / 32 |
-| 054 | 13★★★ | 18★ | 13★★★ | C4 C3 C2 → C1 B1 | 21★† | 12 Salt, 11 Sulfur, 5 Twos | 13★★★ | 18 / 21 |
-| 055 | 16★★★ | 17★★★ | 17★★★ | C2 B2 B1 C1 → C2 | 26★† | 9 Salt, 7 Sulfur, 5 Threes | 16★★★ | 16 / 17 |
-| 056 | 8★★★ | 11★★★ | 8★★★ | E4 → C2 D2 D3 | 34★† | 3 Salt, 3 Sulfur, 3 Fours | 8★★★ | 11 / 34 |
-| 057 | 12★★★ | 27★† | 12★★★ | C2 B2 → B3 | 27★† | 5 Salt, 2 Sulfur | 12★★★ | 12 / 27 |
-| 058 | 18★★★ | 17★★★ | 18★★★ | C2 G2 G5 C5 C2 → G1 F1 | 31★† | 13 Salt, 11 Sulfur, 4 Threes | 18★★★ | 17 / 18 |
-| 059 | 21★★★ | 20★★★ | 21★★★ | A4 A5 B5 → C3 | 36★† | 11 Salt, 11 Sulfur, 6 Fours | 20★★★ | 20 / 34 |
-| 060 | 19★★★ | 18★★★ | 19★★★ | F2 → B1 C1 | 34★† | 7 Salt, 6 Sulfur, 5 Twos | 33★ | 18 / 33 |
-| 061 | 6★★★ | 17★★★ | 36★† | E1 D1 → G1 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 6★★★ | 17 / 6 |
-| 062 | 12★★★ | 16★★★ | 11★★★ | B2 B3 A3 A4 B4 C4 → C4 | 36★† | 10 Salt, 2 Fives | 33★ | 16 / 12 |
-| 063 | 17★★★ | 16★★★ | 17★★★ | B2 C2 D2 → B3 | 36★† | 6 Salt, 2 Sulfur, 2 Walls, 4 Fours | 17★★★ | 16 / 17 |
-| 064 | 21★★★ | 21★★★ | 21★★★ | F1 G1 G5 F5 F1 → C3 D3 | 32★† | 12 Salt, 11 Sulfur, 3 Fives | 21★★★ | 21 / 21 |
-| 065 | 16★★★ | 25★ | 19★★★ | F1 F2 F3 E3 E4 → D1 E1 E2 | 29★† | 11 Salt, 11 Sulfur, 5 Fours | 19★★★ | 25 / 20 |
-| 066 | 16★★★ | 14★★★ | 16★★★ | D4 D5 C5 → C5 | 30★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 17 / 16 |
-| 067 | 10★★★ | 12★★ | 12★★ | C4 → B2 C2 | 15★† | 10 Salt, 4 Sulfur, 3 Threes | 12★★ | 12 / 14 |
-| 068 | 15★★★ | 16★★★ | 16★★★ | D8 D7 D6 E6 F6 → D2 | 28★† | 8 Salt, 10 Sulfur, 3 Walls, 5 Fours | 16★★★ | 16 / 16 |
-| 069 | 16★★★ | 23★★ | 23★★ | D2 C2 C1 → E3 D3 D2 | 30★† | 11 Salt, 10 Sulfur, 3 Fives | 17★★★ | 23 / 16 |
-| 070 | 19★★★ | 18★★★ | 19★★★ | F2 → A2 B2 B1 | 32★† | 13 Salt, 11 Sulfur, 5 Threes | 19★★★ | 18 / 19 |
-| 071 | 10★★★ | 16★★★ | 36★† | D3 D2 D1 → B2 C3 B4 A3 B2 | 36★† | 3 Salt, 7 Sulfur, 2 Fours | 16★★★ | 16 / 10 |
-| 072 | 19★★★ | 20★★★ | 19★★★ | B4 C4 D4 → B3 C3 D3 D2 | 30★† | 11 Salt, 9 Sulfur, 6 Twos | 19★★★ | 30 / 20 |
-| 073 | 18★★★ | 20★★★ | 32★† | B6 B5 B4 C4 → B2 B3 C3 | 32★† | 5 Salt, 9 Sulfur, 5 Threes | 32★† | 20 / 18 |
-| 074 | 18★★★ | 16★★★ | 18★★★ | E1 D1 D2 D3 D4 → C3 B3 | 27★† | 10 Salt, 6 Sulfur, 5 Fours | 18★★★ | 16 / 18 |
-| 075 | 11★★★ | 13★★ | 13★★ | G5 G6 → F7 E7 E6 | 17★† | 7 Salt, 8 Sulfur, 4 Threes | 15★ | 13 / 15 |
+| 051 | 15★★★ | 10★★★ | 15★★★ | D2 D1 C1 → E2 | 31★† | 7 Salt, 6 Sulfur, 3 Twos | 15★★★ | 10 / 15 |
+| 052 | 13★★★ | 14★★★ | 17★★ | F3 → F2 F1 G1 | 24★† | 9 Salt, 7 Sulfur, 5 Threes | 14★★★ | 13 / 14 |
+| 053 | 9★★★ | 17★★★ | 9★★★ | F7 → F4 | — | 2 Salt | 9★★★ | 9 / 17 |
+| 054 | 11★★★ | 14★ | 14★ | E8 E7 F7 → A4 F4 F5 A5 A4 | — | 7 Twos, 6 Sulfur | 13★★ | 14 / 13 |
+| 055 | 16★★★ | 18★★★ | 19★★ | F3 E3 D3 C3 → E2 E5 B5 B2 E2 | — | 5 Threes, 6 Salt | 16★★★ | 19 / 25 |
+| 056 | 11★★★ | 19★★★ | 11★★★ | A4 → E4 | 34★† | 3 Salt, 5 Sulfur, 3 Fours | 11★★★ | 19 / 34 |
+| 057 | 17★★★ | 24★ | 18★★ | G2 → C6 D6 D7 C7 C6 | 26★† | 4 Sulfur, 14 Coins | 18★★ | 18 / 25 |
+| 058 | 14★★★ | 15★★★ | 14★★★ | A6 → F4 F3 | — | 5 Threes, 5 Salt, 6 Sulfur | 15★★★ | — |
+| 059 | 15★★★ | 16★★★ | 26★ | D1 E1 E2 F2 F1 → A6 | — | 5 Fours, 6 Salt | 19★★ | 26 / 19 |
+| 060 | 15★★★ | 27★ | 15★★★ | C3 → A3 C3 C5 A5 A3 | — | 7 Salt, 4 Swords | 27★ | 15 / 27 |
+| 061 | 6★★★ | 17★★★ | 14★★★ | A1 B1 C1 → G3 | 36★† | 2 Salt, 2 Sulfur, 2 Fives | 23★★★ | 17 / 6 |
+| 062 | 8★★★ | 9★★★ | 8★★★ | A2 A3 B3 C3 C4 D4 → E2 | — | 1 Five | 8★★★ | 8 / 14 |
+| 063 | 10★★★ | 28★ | 10★★★ | A4 → B1 C2 B3 A2 B1 | — | 4 Fours, 6 Salt | 28★ | — |
+| 064 | 10★★★ | 15★★★ | 10★★★ | D4 → E7 B7 B5 E5 E7 | — | 2 Fives | 10★★★ | — |
+| 065 | 15★★★ | 20★ | 17★★ | D4 → C6 B6 B5 | 24★† | 2 Sulfur, 1 Coin | 24★ | 17 / 20 |
+| 066 | 16★★★ | 14★★★ | 16★★★ | E1 D1 → C1 C2 D2 D3 | 24★† | 2 Salt, 6 Sulfur, 4 Twos | 16★★★ | 23 / 16 |
+| 067 | 8★★★ | 14★ | 13★ | D4 D5 D6 D7 → F3 | — | 1 Salt | 13★ | — |
+| 068 | 10★★★ | 11★★★ | 10★★★ | F3 → A2 E2 E4 A4 A2 | — | 5 Fours, 6 Sulfur | 10★★★ | — |
+| 069 | 15★★★ | 24★ | 15★★★ | F3 → A2 B2 B3 | 24★ | 8 Salt, 7 Sulfur | 24★ | — |
+| 070 | 12★★★ | 12★★★ | 12★★★ | E1 D1 D2 E2 → B3 | — | 5 Threes, 6 Sulfur | 12★★★ | — |
+| 071 | 11★★★ | 20★★★ | 32★† | B6 C6 → F2 | 32★† | 3 Salt, 7 Sulfur, 2 Fours | 11★★★ | 11 / 16 |
+| 072 | 21★★★ | 27★★ | 21★★★ | E6 → B3 B2 B1 A1 | — | 5 Sulfur | 27★★ | 21 / 31 |
+| 073 | 13★★★ | 14★★★ | 20★ | B3 → A3 A4 | — | 6 Sulfur, 17 Cups | 20★ | 20 / 17 |
+| 074 | 7★★★ | 11★★★ | 7★★★ | H3 G3 F3 F2 G2 → G4 | — | 5 Fours, 6 Salt, 13 Swords | 7★★★ | — |
+| 075 | 13★★★ | 10★★★ | 13★★★ | E5 E4 D4 C4 → A2 B2 B4 A4 A2 | — | 4 Threes, 12 Cups | 13★★★ | 13 / 20 |
 
 ## Power choices
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
-| 066 | Popess | 15★★★ | 25★ | C6 on move 4 |
-| 067 | Popess | 12★★ | 14★ | C4 on move 2 |
-| 075 | Popess | 15★ | 13★★ | B7 on move 2 |
+| 053 | Fool | 9★★★ | 22★★★ | D7 on move 2 |
+| 053 | Magician | 9★★★ | 22★★★ | F7 on move 1 |
+| 054 | Fool | 14★ | 13★★ | G1 on move 3 |
+| 054 | Magician | 14★ | 13★★ | D7 on move 2 |
+| 055 | Fool | 19★★ | 16★★★ | D2 on move 4 |
+| 055 | Magician | 19★★ | 16★★★ | A3 on move 2 |
+| 057 | Magician | 18★★ | 25★ | G2 on move 1 |
+| 058 | Fool | 14★★★ | 15★★★ | A6 on move 1 |
+| 059 | Magician | 26★ | 19★★ | A4 on move 2 |
+| 060 | Fool | 15★★★ | 27★ | C3 on move 1 |
+| 060 | Magician | 15★★★ | 27★ | G4 on move 3 |
+| 062 | Magician | 8★★★ | 14★★★ | A5 on move 4 |
+| 063 | Magician | 10★★★ | 28★ | A4 on move 1 |
+| 064 | Fool | 10★★★ | 15★★★ | C8 on move 3 |
+| 064 | Magician | 10★★★ | 15★★★ | D4 on move 1 |
+| 065 | Fool | 17★★ | 24★ | A3 on move 2 |
+| 065 | Magician | 17★★ | 24★ | D4 on move 1 |
+| 066 | Popess | 16★★★ | 17★★ | C4 on move 1 |
+| 067 | Fool | 13★ | 13★ | F4 on move 4 |
+| 067 | Popess | 13★ | 13★ | E4 on move 1 |
+| 068 | Fool | 10★★★ | 13★★★ | G4 on move 5 |
+| 068 | Magician | 10★★★ | 13★★★ | F3 on move 3 |
+| 069 | Magician | 15★★★ | 24★ | B6 on move 2 |
+| 069 | Popess | 15★★★ | 24★ | F3 on move 1 |
+| 070 | Magician | 12★★★ | 12★★★ | G4 on move 3 |
+| 070 | Popess | 12★★★ | 12★★★ | B3 on move 2 |
+| 072 | Fool | 21★★★ | 27★★ | E6 on move 1 |
+| 073 | Fool | 20★ | 17★★ | B3 on move 3 |
+| 073 | Popess | 20★ | 17★★ | A6 on move 2 |
+| 074 | Fool | 13★★★ | 7★★★ | C8 on move 8 |
+| 074 | Popess | 7★★★ | 11★★★ | C8 on move 6 |
+| 075 | Popess | 13★★★ | 10★★★ | F5 on move 7 |
 
 On 066 the delayed column route takes 18 moves. On 071 the long fill clears in 13 moves.
 

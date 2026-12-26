@@ -136,11 +136,14 @@ class _CampaignPageState extends State<CampaignPage> {
     final chapter =
         ChapterPainting.forLevel(ChapterPainting.levelFor(puzzle) ?? 0) ??
         ChapterPainting.fool;
+    final history = widget.progress.value.cleared(phase)
+        ? null
+        : widget.history;
     final play = await showDeckDialog<bool>(
       context: context,
       chapter: chapter,
       builder: (context) => PhasePreview(
-        puzzle: puzzle,
+        puzzle: history?.paceFor(puzzle).targets(puzzle) ?? puzzle,
         phaseNumber: phase + 1,
         bestStars: widget.progress.value.stars[puzzle.id],
         artwork: widget.artwork,
@@ -155,8 +158,7 @@ class _CampaignPageState extends State<CampaignPage> {
           !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
         await showFoolJourney(
           context,
-          widget.artwork,
-          _earnedFragments(),
+          _earnedFragments(FragmentSeries.fool),
           foolAcquired: true,
           acquiring: true,
         );
@@ -168,7 +170,7 @@ class _CampaignPageState extends State<CampaignPage> {
           puzzle,
           widget.saveDeal,
           refillRandom: widget.refillRandom,
-          history: widget.progress.value.cleared(phase) ? null : widget.history,
+          history: history,
         ),
       );
     }
@@ -230,14 +232,15 @@ class _CampaignPageState extends State<CampaignPage> {
 
   Iterable<PuzzleDefinition> get _completed => widget.progress.value.completed;
 
-  Set<FoolFragment> _earnedFragments() => {
-    for (final puzzle in _completed) ?FoolFragment.byPhase[puzzle.id],
-  };
+  Set<FoolFragment> _earnedFragments(FragmentSeries series) =>
+      series.earned(_completed.map((puzzle) => int.parse(puzzle.id)));
 
   bool get _ownsFool => _completed.any((p) => p.awardsFool);
   bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
   bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
+  bool get _ownsJustice => _completed.any((p) => p.awardsJustice);
+  bool get _ownsChariot => _completed.any((p) => p.awardsChariot);
   bool get _ownsLovers => _completed.any((p) => p.awardsLovers);
   bool get _ownsPope => _completed.any((p) => p.awardsPope);
   bool get _ownsEmperor => _completed.any((p) => p.awardsEmperor);
@@ -245,13 +248,14 @@ class _CampaignPageState extends State<CampaignPage> {
   void _showJourney(BuildContext context) {
     showFoolJourney(
       context,
-      widget.artwork,
-      _earnedFragments(),
+      _earnedFragments(FragmentSeries.fool),
       hasMagician: _ownsMagician,
       hasPopess: _ownsPopess,
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
       hasPope: _ownsPope,
+      hasJustice: _ownsJustice,
+      hasChariot: _ownsChariot,
       hasLovers: _ownsLovers,
       foolAcquired: _ownsFool,
     );
@@ -269,6 +273,8 @@ class _CampaignPageState extends State<CampaignPage> {
       DisplayCard.empress => !_ownsEmpress,
       DisplayCard.emperor => !_ownsEmperor,
       DisplayCard.pope => !_ownsPope,
+      DisplayCard.justice => !_ownsJustice,
+      DisplayCard.chariot => !_ownsChariot,
       DisplayCard.lovers => !_ownsLovers,
       _ => false,
     };
@@ -281,8 +287,13 @@ class _CampaignPageState extends State<CampaignPage> {
       child: TextButton(
         key: const Key('view-fool-journey'),
         style: TextButton.styleFrom(padding: EdgeInsets.zero),
-        onPressed: () =>
-            preview ? showArcanaPuzzle(context, card) : _showJourney(context),
+        onPressed: () => preview
+            ? showArcanaPuzzle(
+                context,
+                card,
+                _earnedFragments(FragmentSeries.byCard[card]!),
+              )
+            : _showJourney(context),
         child: SizedBox.expand(child: title),
       ),
     );
@@ -290,16 +301,24 @@ class _CampaignPageState extends State<CampaignPage> {
 
   static const _navigationWidth = 3 * 48.0;
 
-  Widget _pathNavigation(BuildContext context, AppLocalizations strings) {
+  Widget _pathNavigation(
+    BuildContext context,
+    AppLocalizations strings, {
+    required bool stacked,
+  }) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
         IconButton(
           tooltip: label,
           onPressed: action,
           style: IconButton.styleFrom(
             fixedSize: const Size.square(48),
-            padding: EdgeInsets.zero,
+            padding: EdgeInsets.only(
+              left: art == TrailArt.home ? 6 : 0,
+              top: stacked ? 8 : 0,
+              right: art == TrailArt.help ? 6 : 0,
+            ),
           ),
-          icon: PaintedIcon(art, size: art == TrailArt.settings ? 34 : 46),
+          icon: PaintedIcon(art, size: 40),
         );
 
     return Row(
@@ -325,7 +344,11 @@ class _CampaignPageState extends State<CampaignPage> {
     required double titleWidth,
     required Widget title,
   }) {
-    final navigation = _pathNavigation(context, strings);
+    final navigation = _pathNavigation(
+      context,
+      strings,
+      stacked: balanced == null,
+    );
     final lives = LivesIndicator(lives: widget.lives, onPath: true);
     final plaque = SizedBox(width: titleWidth, child: title);
     if (balanced != null) {
@@ -370,7 +393,6 @@ class _CampaignPageState extends State<CampaignPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
-                spacing: 3,
                 children: [navigation, lives],
               ),
             ),
@@ -391,19 +413,28 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
+  Widget? _fragmentReward(String id) {
+    final level = int.tryParse(id);
+    final series = FragmentSeries.byLevel[level];
+    if (series == null) return null;
+    final earned = _earnedFragments(series);
+    if (earned.length == FoolFragment.values.length) return null;
+    final fragment = FragmentSeries.pieces[level];
+    if (fragment != null) earned.add(fragment);
+    return FragmentReward(series.card, fragment, earned);
+  }
+
   MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = !widget.progress.value.cleared(phase);
-    final fragment = firstClear ? FoolFragment.byPhase[puzzle.id] : null;
-    final fragmentReward = fragment == null
-        ? null
-        : FragmentReward(widget.artwork, fragment, {
-            ..._earnedFragments(),
-            fragment,
-          });
+    final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsLovers
+        firstClear && puzzle.awardsJustice
+        ? showJusticeAward
+        : firstClear && puzzle.awardsChariot
+        ? showChariotAward
+        : firstClear && puzzle.awardsLovers
         ? showLoversAward
         : firstClear && puzzle.awardsPope
         ? showPopeAward
@@ -436,6 +467,8 @@ class _CampaignPageState extends State<CampaignPage> {
             if (_ownsEmperor) ElementTile.emperor,
             if (_ownsPope) ElementTile.pope,
             if (_ownsLovers) ElementTile.lovers,
+            if (_ownsChariot) ElementTile.chariot,
+            if (_ownsJustice) ElementTile.justice,
           ],
           onClear: cleared,
           onSound: widget.audio?.playEffect,
@@ -496,7 +529,7 @@ class _CampaignPageState extends State<CampaignPage> {
                 final chapter = ChapterTheme.paletteOf(context);
                 final controlsPadding = chapter == null
                     ? const EdgeInsetsDirectional.fromSTEB(3, 10, 15, 2)
-                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 1);
+                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 4);
                 final gap = chapter == null ? 12.0 : 0.0;
                 final controlsWidth =
                     _navigationWidth + controlsPadding.horizontal;
@@ -585,9 +618,25 @@ class _CampaignPageState extends State<CampaignPage> {
                                     strings.riderLoversCard,
                                     strings.loversChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isChariot))
+                                  (
+                                    DisplayCard.chariot,
+                                    strings.chariotCard,
+                                    strings.chariotChapter,
+                                  ),
+                                if (puzzles.any((p) => p.scene.isJustice))
+                                  (
+                                    DisplayCard.justice,
+                                    strings.justiceCard,
+                                    strings.justiceChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final card = scene.isLovers
+                              final card = scene.isJustice
+                                  ? DisplayCard.justice
+                                  : scene.isChariot
+                                  ? DisplayCard.chariot
+                                  : scene.isLovers
                                   ? DisplayCard.lovers
                                   : scene.isFoundry
                                   ? DisplayCard.pope
@@ -953,6 +1002,8 @@ class _IllustratedRoute {
     PuzzleScene.orchard076: Art.walkingEmpress,
     PuzzleScene.bridge101: Art.walkingEmperor,
     PuzzleScene.foundry121: Art.walkingPope,
+    PuzzleScene.justice181: Art.walkingJustice,
+    PuzzleScene.chariot161: Art.walkingChariot,
     PuzzleScene.lovers141: Art.walkingLovers,
   };
 

@@ -13,6 +13,7 @@ import 'package:material_ui/material_ui.dart'
         Divider,
         FilledButton,
         GlobalMaterialLocalizations,
+        IconButton,
         Icons,
         ListTile,
         MaterialApp,
@@ -21,6 +22,7 @@ import 'package:material_ui/material_ui.dart'
         SwitchListTile,
         TabBarView;
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/campaign/fool_journey.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
@@ -28,6 +30,7 @@ import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/fool_fragments.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/puzzle_presentation.dart';
@@ -216,6 +219,160 @@ void main() {
     catalog = PuzzleCatalog.parse(catalogSource);
   });
 
+  test('each chapter awards ten pieces ending just before its power', () {
+    final awards = catalog.puzzles.where(
+      (p) =>
+          p.awardsFool ||
+          p.awardsMagician ||
+          p.awardsPopess ||
+          p.awardsEmpress ||
+          p.awardsEmperor ||
+          p.awardsPope ||
+          p.awardsLovers ||
+          p.awardsChariot ||
+          p.awardsJustice,
+    );
+    expect(
+      awards.map((p) => int.parse(p.id)),
+      FragmentSeries.values.map((s) => s.reveal),
+    );
+    for (final series in FragmentSeries.values) {
+      final chapter = catalog.puzzles[series.reveal - 1].chapterArcana;
+      expect(
+        catalog.puzzles.indexWhere((p) => p.chapterArcana == chapter) + 1,
+        series.first,
+      );
+      final levels = FoolFragment.values.map(series.levelFor).toList();
+      expect(levels.first, series.first);
+      expect(levels.last, series.reveal - 1);
+      expect(series.earned(levels), unorderedEquals(FoolFragment.values));
+      expect(series.earned([levels.first, levels.first, series.reveal]), {
+        FoolFragment.values.first,
+      });
+      expect(FragmentSeries.byLevel[series.reveal], isNull);
+    }
+    expect(FoolFragment.values.map(FragmentSeries.fool.levelFor), [
+      1,
+      3,
+      5,
+      7,
+      9,
+      12,
+      14,
+      16,
+      18,
+      20,
+    ]);
+  });
+
+  testWidgets(
+    'win rewards start on every chapter opener and show progress between pieces',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+      for (final series in FragmentSeries.values) {
+        for (final level in [
+          series.first,
+          if (series.levelFor(FoolFragment.values[1]) > series.first + 1)
+            series.first + 1,
+        ]) {
+          final id = level.toString().padLeft(3, '0');
+          await tester.pumpWidget(
+            TarotSquaredApp(
+              key: ValueKey(id),
+              catalog: catalog,
+              artwork: artwork,
+              initialLanguage: 'en',
+              unlockedPuzzle: id,
+            ),
+          );
+          await openPhase(tester, id);
+          final reward =
+              tester
+                      .widget<ElementPage>(find.byType(ElementPage))
+                      .fragmentReward
+                  as FragmentReward;
+          expect(reward.card, series.card);
+          expect(reward.earned, {FoolFragment.values.first});
+          expect(
+            reward.fragment,
+            level == series.first ? FoolFragment.values.first : null,
+          );
+        }
+      }
+    },
+  );
+
+  testWidgets('the Magician opener shows a piece only on its first clear', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 800);
+    addTearDown(tester.view.reset);
+    for (final checkpoint in ['025', '026']) {
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(checkpoint),
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: checkpoint,
+        ),
+      );
+      await openPhase(tester, '025');
+      for (final trace in elementReplays['025']!['clear']!.split(';')) {
+        await dragStroke(tester, trace, size: catalog.puzzles[24].size);
+      }
+      expect(find.text(english.returnToPath), findsOneWidget);
+      final reward = find.byKey(const Key('fragment-reward-box'));
+      if (checkpoint == '025') {
+        expect(find.text(english.journeyFragmentFound), findsOneWidget);
+        final picture = find.descendant(
+          of: reward,
+          matching: find.byType(DisplayCardArt),
+        );
+        expect(
+          tester.widget<DisplayCardArt>(picture).card,
+          DisplayCard.magician,
+        );
+      } else {
+        expect(reward, findsNothing);
+      }
+    }
+  });
+
+  for (final series in FragmentSeries.values.skip(1)) {
+    testWidgets(
+      'saved clears reveal the right pieces for ${series.card.name}',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(360, 800);
+        addTearDown(tester.view.reset);
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: 'en',
+            unlockedPuzzle: series
+                .levelFor(FoolFragment.values[6])
+                .toString()
+                .padLeft(3, '0'),
+          ),
+        );
+        await tester.tap(find.text(english.play));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('view-fool-journey')));
+        await tester.pumpAndSettle();
+        expect(find.text(english.foolFragments(6, 10)), findsOneWidget);
+        expect(
+          tester.widget<DisplayCardArt>(find.byType(DisplayCardArt)).card,
+          series.card,
+        );
+      },
+    );
+  }
+
   test(
     'bundles the chapter characters and an individual painting for every level',
     () async {
@@ -238,7 +395,7 @@ void main() {
         catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
         hasLength(catalog.puzzles.length),
       );
-      expect(catalog.puzzles.length, 160);
+      expect(catalog.puzzles.length, 200);
       for (final puzzle in catalog.puzzles) {
         final level = int.parse(puzzle.id);
         expect(
@@ -276,6 +433,7 @@ void main() {
         }.contains(card))
           'assets/art/arcana-${card.name}.svg',
       'assets/art/home-title.svg',
+      'assets/art/lead.svg',
       'assets/art/silver.svg',
       'assets/art/tin.svg',
       'assets/art/board-tray.webp',
@@ -315,7 +473,6 @@ void main() {
       unorderedEquals([file, ...artwork]),
     );
     expect(artwork.take(22), DisplayCard.values.map(edition.majorArt));
-    expect(artwork.first, edition.journeyArt.path);
     for (final path in artwork) {
       final buffer = await rootBundle.loadBuffer(path);
       addTearDown(buffer.dispose);
@@ -533,6 +690,9 @@ void main() {
       (Size(674, 384), FakeViewPadding(left: 36, bottom: 24)),
       (Size(599, 840), FakeViewPadding(top: 24, bottom: 20)),
       (Size(600, 840), FakeViewPadding(top: 24, bottom: 20)),
+      (Size(669, 951), FakeViewPadding(top: 24, bottom: 24)),
+      (Size(951, 669), FakeViewPadding(top: 24, bottom: 24)),
+      (Size(818, 818), FakeViewPadding(top: 24, bottom: 20)),
       (Size(674, 720), FakeViewPadding(right: 36, top: 24, bottom: 24)),
       (Size(720, 674), FakeViewPadding(right: 36, top: 24, bottom: 24)),
       (Size(834, 1194), FakeViewPadding(top: 24, bottom: 20)),
@@ -542,7 +702,7 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     final doubleDigitHeights = <(Size, FakeViewPadding), double>{};
-    for (final id in ['009', '010', '011', '099', '100', '101']) {
+    for (final id in ['009', '010', '011', '088', '099', '100', '101', '160']) {
       final phase = int.parse(id);
       final puzzle = campaign.puzzles.singleWhere((puzzle) => puzzle.id == id);
       final words = puzzleWords(english, puzzle.textKey);
@@ -572,6 +732,11 @@ void main() {
           ),
         );
         final medallion = tester.getRect(badge);
+        expect(
+          medallion.size.aspectRatio,
+          closeTo(CampaignStyle.medallionAspectRatio, .001),
+          reason: reason,
+        );
         final heading = find.widgetWithText(StoryPlaque, words.title);
         final plaque = tester.getRect(heading);
         final title = tester.getRect(find.text(words.title));
@@ -582,11 +747,21 @@ void main() {
         final safeBottom =
             frame.bottom -
             media.padding.bottom * frame.height / media.size.height;
+        final panel = find.byKey(const Key('puzzle-header-rail'));
+        final rail = tester.getRect(panel);
+        final stage = tester.getRect(
+          find.byKey(tester.widget<GameplayPainting>(scene).artAnchor),
+        );
+        final split = stage.right <= tray.left;
+        final center = split ? stage.center.dx : tray.center.dx;
+        expect(rail.center.dx, closeTo(center, .01), reason: reason);
         final inline =
             media.size.shortestSide < 600 &&
             media.size.height < 720 &&
             media.padding.horizontal > 0;
+        final scale = frame.height / media.size.height;
         if (inline) {
+          expect(medallion.height, closeTo(42 * scale, .01), reason: reason);
           expect(medallion.center.dx, lessThan(plaque.left), reason: reason);
           expect(
             medallion.right - plaque.left,
@@ -619,8 +794,6 @@ void main() {
               matching: find.byIcon(Icons.route_outlined),
             ),
           );
-          final panel = find.byKey(const Key('puzzle-header-rail'));
-          final rail = tester.getRect(panel);
           final decoration =
               tester.widget<Container>(panel).decoration! as BoxDecoration;
           final insideLeft =
@@ -637,7 +810,39 @@ void main() {
           );
           expect(map.contains(mapIcon.topLeft), isTrue, reason: reason);
           expect(map.contains(mapIcon.bottomRight), isTrue, reason: reason);
-          expect(map.width, greaterThanOrEqualTo(48), reason: reason);
+          expect(map.width, closeTo(48, .01), reason: reason);
+          final settingsButton = find.byTooltip(english.settings);
+          final settings = tester.getRect(settingsButton);
+          final gear = tester.getCenter(
+            find.descendant(
+              of: settingsButton,
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final help = tester.getCenter(
+            find.descendant(
+              of: find.byTooltip(english.howToPlay),
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final gap = gear.dx - 14.5 - plaque.right;
+          expect(gap, closeTo(14, .01), reason: reason);
+          expect(
+            help.dx - 12.5 - (gear.dx + 14.5),
+            closeTo(gap, .01),
+            reason: reason,
+          );
+          expect(
+            rail.right - 1 - (help.dx + 12.5),
+            closeTo(gap, .01),
+            reason: reason,
+          );
+          expect(plaque.right, closeTo(settings.left, .01), reason: reason);
+          expect(
+            plaque.left,
+            closeTo(map.right + medallion.width - 15, .01),
+            reason: reason,
+          );
           expect(
             map.right,
             lessThanOrEqualTo(medallion.left + .01),
@@ -649,6 +854,32 @@ void main() {
             reason: reason,
           );
         } else {
+          final compact = media.size.height < 720;
+          final height = compact ? 46 : 50;
+          final gear = tester.getRect(
+            find.descendant(
+              of: find.byTooltip(english.settings),
+              matching: find.byType(PaintedIcon),
+            ),
+          );
+          final header = tester.getRect(find.byKey(const Key('puzzle-header')));
+          expect(
+            header.right - gear.right,
+            closeTo(8 * scale, .01),
+            reason: reason,
+          );
+          expect(
+            gear.top - header.top,
+            closeTo((compact ? 11 : 16) * scale, .01),
+            reason: reason,
+          );
+          expect(gear.bottom, lessThan(rail.top), reason: reason);
+          expect(
+            medallion.height,
+            closeTo(height * scale, .01),
+            reason: reason,
+          );
+          expect(plaque.center.dx, closeTo(center, .01), reason: reason);
           expect(
             medallion.center.dx,
             closeTo(plaque.center.dx, .01),
@@ -657,13 +888,31 @@ void main() {
           expect(medallion.center.dy, lessThan(plaque.top), reason: reason);
           expect(
             medallion.bottom - plaque.top,
-            closeTo(21 * frame.height / media.size.height, .01),
+            closeTo(18 * scale, .01),
             reason: reason,
           );
           expect(medallion.bottom, lessThan(title.top), reason: reason);
         }
-        expect(medallion.contains(number.topLeft), isTrue, reason: reason);
-        expect(medallion.contains(number.bottomRight), isTrue, reason: reason);
+        expect(
+          number.width,
+          lessThanOrEqualTo(medallion.width * .6 + .01),
+          reason: reason,
+        );
+        expect(
+          number.height,
+          lessThanOrEqualTo(medallion.height * .64 + .01),
+          reason: reason,
+        );
+        expect(
+          number.center.dx,
+          closeTo(medallion.center.dx, .01),
+          reason: reason,
+        );
+        expect(
+          number.center.dy,
+          closeTo(medallion.center.dy, .01),
+          reason: reason,
+        );
         if (phase == 10) doubleDigitHeights[(size, padding)] = number.height;
         if (phase > 10) {
           expect(
@@ -830,7 +1079,9 @@ void main() {
         final fool = tester.getRect(find.byType(FoolSprite));
         expect(settings.top, greaterThanOrEqualTo(top));
         final plaqueTop = title.top + title.width * HomeTitle.plaqueTop;
-        expect(settings.bottom, lessThan(plaqueTop));
+        expect(settings.bottom, closeTo(plaqueTop - 2, .01));
+        final gear = tester.getRect(paintedIcon(TrailArt.settings));
+        expect(gear.right, closeTo(title.right - 1.5, .01));
         final crest = tester.getRect(find.byType(ChapterMedallion));
         expect(crest.center.dx, closeTo(title.center.dx, .01));
         expect(crest.bottom, lessThan(lettering.top));
@@ -912,7 +1163,8 @@ void main() {
       await tester.tap(play);
       await tester.pumpAndSettle();
       centered(find.byKey(const Key('element-board')));
-      centered(find.byType(StoryPlaque));
+      centered(find.byKey(const Key('puzzle-header-rail')));
+      inside(find.byType(StoryPlaque));
       inside(find.byTooltip(english.howToPlay));
       inside(find.byTooltip(english.returnToPath));
       expect(tester.takeException(), isNull);
@@ -952,6 +1204,8 @@ void main() {
           (111, DisplayCard.emperor, strings.bridgeChapter),
           (131, DisplayCard.pope, strings.foundryChapter),
           (151, DisplayCard.lovers, strings.loversChapter),
+          (171, DisplayCard.chariot, strings.chariotChapter),
+          (191, DisplayCard.justice, strings.justiceChapter),
         ]) {
           scroll.jumpTo((level - 1) * spacing);
           await tester.pumpAndSettle();
@@ -986,7 +1240,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(button);
         await tester.pumpAndSettle();
-        expect(find.text(strings.foolFragments(5, 10)), findsOneWidget);
+        expect(find.text(strings.foolFragments(3, 10)), findsOneWidget);
       },
     );
   }
@@ -1063,6 +1317,19 @@ void main() {
 
       expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
       verifyIcon(TrailArt.settings);
+      final settings = find.byTooltip(english.settings);
+      expect(tester.getSize(settings), const Size.square(48));
+      expect(
+        tester
+            .widget<IconButton>(
+              find.ancestor(
+                of: paintedIcon(TrailArt.settings),
+                matching: find.byType(IconButton),
+              ),
+            )
+            .icon,
+        isA<PaintedIcon>(),
+      );
       expect(
         tester
             .widget<IllustratedWorld>(find.byType(IllustratedWorld))
@@ -1085,11 +1352,24 @@ void main() {
           .getRect(hearts.first)
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo((left + right) / 2, .01));
-      expect(row.width, closeTo(5 * 24, .01));
-      for (final art in [TrailArt.home, TrailArt.help]) {
+      final panel = tester.getRect(find.byKey(const Key('header-edge-fill')));
+      final gap = row.left - left;
+      expect(gap, closeTo(13, .01));
+      expect(right - row.right, closeTo(gap, .01));
+      expect(panel.bottom - 4 - row.bottom, closeTo(gap, .01));
+      expect(
+        tester.getTopLeft(paintedIcon(TrailArt.home)).dx,
+        closeTo(row.left, .01),
+      );
+      expect(
+        tester.getTopRight(paintedIcon(TrailArt.help)).dx,
+        closeTo(row.right, .01),
+      );
+      for (final art in [TrailArt.home, TrailArt.settings, TrailArt.help]) {
         final icon = tester.getRect(paintedIcon(art));
-        expect(icon.width, greaterThanOrEqualTo(44));
-        expect(row.top - icon.bottom, inInclusiveRange(0, 16));
+        expect(icon.size, const Size.square(40));
+        expect(icon.top - (panel.top + 4), closeTo(gap, .01));
+        expect(row.top - icon.bottom, closeTo(gap, .01));
       }
       for (final art in [
         TrailArt.home,
@@ -1119,6 +1399,8 @@ void main() {
     ('101', Art.walkingEmperor),
     ('121', Art.walkingPope),
     ('141', Art.walkingLovers),
+    ('161', Art.walkingChariot),
+    ('181', Art.walkingJustice),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',
@@ -1690,7 +1972,8 @@ void main() {
     for (final trace in elementReplays['002']!['clear']!.split(';')) {
       await dragStroke(tester, trace, size: catalog.puzzles[1].size);
     }
-    expect(find.byKey(const Key('fragment-reward-box')), findsOneWidget);
+    expect(find.text(english.journeyKeepPlaying), findsOneWidget);
+    expect(find.text(english.journeyFragmentFound), findsNothing);
     expect(
       find.widgetWithText(DialogHeading, english.puzzleIndex(2)),
       findsOneWidget,
@@ -2237,7 +2520,7 @@ void main() {
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo(center.dx, .01));
       expect(row.top, greaterThan(navigation.bottom));
-      expect(row.height, closeTo(24, .01));
+      expect(row.height, closeTo(22, .01));
       if (refilling) {
         final caption = tester.getRect(countdown);
         expect(caption.center.dx, closeTo(center.dx, .01));
@@ -2248,13 +2531,13 @@ void main() {
       }
     }
 
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
 
     lives.loseLife();
     await tester.pumpAndSettle();
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expectCentered(refilling: true);
 
     tester.view.physicalSize = const Size(390, 844);
@@ -2264,7 +2547,7 @@ void main() {
 
     now = now.add(const Duration(minutes: 20));
     await tester.pump(const Duration(seconds: 1));
-    expect(sizes(), List.filled(LifePool.capacity, 24));
+    expect(sizes(), List.filled(LifePool.capacity, 22));
     expect(countdown, findsNothing);
     expectCentered(refilling: false);
   });
@@ -2548,7 +2831,7 @@ void main() {
       english.lamplighterTitle,
       '525',
       english.foolChapter.toUpperCase(),
-      english.journeyFragmentFound,
+      english.journeyKeepPlaying,
       english.returnToPath,
     ]);
     expect(saves, 5);
