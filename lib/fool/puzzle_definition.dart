@@ -722,6 +722,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final beforeSaltTraces = _object(
+      savedDealOverrides['48'] ?? const <String, dynamic>{},
+      'previous Salt trace boards',
+    );
     final beforeGold = _object(
       savedDealOverrides['46'] ?? const <String, dynamic>{},
       'before Gold',
@@ -780,10 +784,17 @@ class PuzzleCatalog {
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
       final currentPlan = _object(entry, 'puzzle');
+      final saltOverride = beforeSaltTraces[currentPlan['id']];
+      final beforeSalt = saltOverride == null
+          ? currentPlan
+          : {
+              ...currentPlan,
+              ..._object(saltOverride, 'previous Salt trace board'),
+            };
       final goldOverride = beforeGold[currentPlan['id']];
       final planned = goldOverride == null
-          ? currentPlan
-          : {...currentPlan, ..._object(goldOverride, 'previous mint board')};
+          ? beforeSalt
+          : {...beforeSalt, ..._object(goldOverride, 'previous mint board')};
       final budgetOverride = beforeOpening[planned['id']];
       final previousBudget = budgetOverride == null
           ? planned
@@ -865,7 +876,7 @@ class PuzzleCatalog {
                 previousDefinition,
                 allowsDiamonds: allowsDiamonds,
               );
-        if (definition['companion'] case final Map settings when companions) {
+        if (currentPlan['companion'] case final Map settings when companions) {
           final animal = Companion.values.byName(settings['animal'] as String);
           final expected = switch (puzzle.chapterArcana) {
             ElementTile.fool => Companion.puppy,
@@ -957,8 +968,12 @@ class PuzzleCatalog {
               savedDeals[(v, puzzle.id)] = prior;
             }
           }
-          savedDeals[(48, puzzle.id)] = PuzzleDefinition._read(
+          savedDeals[(50, puzzle.id)] = PuzzleDefinition._read(
             currentPlan,
+            allowsDiamonds: allowsDiamonds,
+          );
+          savedDeals[(48, puzzle.id)] = PuzzleDefinition._read(
+            beforeSalt,
             allowsDiamonds: allowsDiamonds,
           );
           savedDeals[(46, puzzle.id)] = PuzzleDefinition._read(
@@ -1087,6 +1102,29 @@ class PuzzleCatalog {
               savedDeals.putIfAbsent((version, puzzle.id), () => previous);
             }
           }
+          if (saltOverride != null) {
+            final prior = withCompanion(beforeSalt);
+            for (final version in [
+              18,
+              19,
+              21,
+              23,
+              24,
+              26,
+              28,
+              30,
+              33,
+              35,
+              37,
+              39,
+              41,
+              43,
+              45,
+              47,
+            ]) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+            }
+          }
         } else {
           if (inkOverride != null) {
             savedDeals[(34, puzzle.id)] = PuzzleDefinition._read(
@@ -1155,8 +1193,18 @@ class PuzzleCatalog {
               savedDeals.putIfAbsent((version, puzzle.id), () => prior);
             }
           }
+          if (saltOverride != null) {
+            final prior = PuzzleDefinition._read(
+              beforeSalt,
+              allowsDiamonds: allowsDiamonds,
+            );
+            for (var version = 1; version <= 48; version++) {
+              savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+            }
+          }
           puzzles.add(
-            goldOverride == null &&
+            saltOverride == null &&
+                    goldOverride == null &&
                     planOverride == null &&
                     budgetOverride == null
                 ? previousPlan

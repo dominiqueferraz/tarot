@@ -34,7 +34,7 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 | 046 · The Printer’s Lamp | Debut · Transmute | Salt, Sulfur, Twos | Tap the Magician, then choose how to use the four balls. Later balls can extend an element trace or help fill a blank for the Two goal. |
 | 047 · Metro Entrance | Practice | Kitten, Salt, Sulfur, Coins | Enter a ball from Sulfur to collect it, or enter from a Coin to extend the scoring trace. |
 | 048 · Two Doors | Combination | Coins, Cups | C2–D3–C4–B3–C2 scores 19 Coins. B2–C2–C6–B6–B2 scores 19 Coins. Wand stamp H1. |
-| 049 · Compositors’ Gallery | Extra Hard | Salt, Sulfur, stone, Threes | The Three at B4 cracks the first stud at C3. Plan hits on E5 and C6 or catch several walls in a card chain. |
+| 049 · Compositors’ Gallery | Extra Hard | Salt, Sulfur, stone, Threes | The Three at B4 breaks the one-stud wall at C3. Plan hits on E5 and C6 or catch several walls in a card chain. |
 | 050 · The Sign Painter | Encounter | Fours, Salt, Sulfur | G7–F7–E7–D7–C7 builds a card. E7–F7 opens a lane. |
 
 ### Supply and reprises

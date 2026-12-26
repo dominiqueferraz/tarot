@@ -22,7 +22,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 008 · The Broken Jetty | Combination | Coins, Cups | Sweep Cups to fill the blank at C5 or fire the card at C7 to open a route to Coins. |
 | 009 · Night Fishing | Reprise | Puppy, Coins | Move the puppy through the middle before the Coins sweep, or leave the corridor open and escort it after scoring. |
 | 010 · Market Day | Combination | Wands, Swords, Coins | Sweep Wands or Coins first and use the blanks near the bottom to reach scattered Swords. |
-| 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
+| 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect grains in the blast. Close the Salt square to hit all remaining grains. |
 | 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. The hatch at F4 feeds E4 from F3. |
 | 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
 | 014 · The Night Cord | Twist | Salt, Twos | Clear E4 to slide Salt from F3 to the left, or soften the vertical pair with a Two. |

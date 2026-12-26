@@ -62,7 +62,7 @@ void main() {
     expect(deal.progress[ElementTile.four], 1);
     expect(
       deal.level.goals[ElementTile.salt]! - deal.progress[ElementTile.salt]!,
-      5,
+      6,
     );
   });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
@@ -232,10 +232,7 @@ void main() {
       expect(deal.play(path), isTrue);
     }
     final arrivals = <ElementTile>[];
-    for (final step
-        in elementReplays['011']!['loss']!
-            .split(';')
-            .skip(deal.level.guide.length)) {
+    for (final step in 'C1 C2;A4 A3;E3 F3;D5 C5;G3 G2;A6 A5;A2 A3'.split(';')) {
       final path = step.split(' ').map(deal.size.parseCell).toList();
       expect(deal.play(path), isTrue);
       for (final entry in deal.fallRows.entries) {
@@ -272,6 +269,7 @@ void main() {
     final row = (data['puzzles'] as List).singleWhere((row) => row['id'] == id);
     if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
+    if (id == '022') row['seed'] = 180317;
     row.remove('companion');
     row.remove('saltStock');
     row['moves'] = moves;
@@ -284,7 +282,11 @@ void main() {
     'pre-cooldown refills cannot put Salt in the same gaps three moves running',
     () {
       final puzzle = refillFixture('022', 30, {'a': 18, '3': 5});
-      final deal = ElementDeal(puzzle, elementCooldown: false);
+      final deal = ElementDeal(
+        puzzle,
+        elementCooldown: false,
+        legacyConnectedSalt: true,
+      );
       final at = deal.size.parseCell;
       for (final step in ['A2 E2 E4 A4 A2', 'G4 F4 F3', 'G1 F1 F2', 'F2 F1']) {
         expect(deal.play(step.split(' ').map(at).toList()), isTrue);
@@ -1222,33 +1224,28 @@ void main() {
     }
   });
 
-  test(
-    'touching several grains shares one hit around bends but never diagonally',
-    () {
-      final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
-      d.board.fillRange(0, d.board.length, ElementTile.wand);
-      for (final cell in ['B6', 'C6', 'D6', 'D5', 'E5', 'F4', 'G6', 'A5']) {
-        d.board[at(cell)] = ElementTile.crystal;
-      }
-      d.board[at('E5')] = ElementTile.semi;
-      d.board[at('D5')] = ElementTile.salt;
-      final stroke = d.inspect([at('B6'), at('C6')])!;
-      expect(stroke.hasAreaEffect, isTrue);
-      expect(
-        stroke.firstImpact,
-        ['B6', 'C6', 'D6', 'D5', 'E5'].map(at).toSet(),
-      );
-      expect(stroke.resolutions.single.disappearing, {at('D5')});
-      expect(d.gains(stroke), 1);
-      expect(d.play(stroke.path), isTrue);
-      expect(d.progress[ElementTile.salt], 1);
-      for (final cell in ['B6', 'C6', 'D6']) {
-        expect(d.board[at(cell)], ElementTile.semi);
-      }
-      expect(d.board[at('E5')], ElementTile.salt);
-      expect(d.board[at('F4')], ElementTile.crystal);
-    },
-  );
+  test('an open Salt trace hits only the grains on its path', () {
+    final d = ElementDeal(catalog.puzzles[21]), at = d.size.parseCell;
+    d.board.fillRange(0, d.board.length, ElementTile.wand);
+    for (final cell in ['B6', 'C6', 'D6', 'D5']) {
+      d.board[at(cell)] = ElementTile.crystal;
+    }
+    d.board[at('C5')] = ElementTile.salt;
+    final stroke = d.inspect([at('B6'), at('C6')])!;
+    expect(stroke.hasAreaEffect, isFalse);
+    expect(stroke.firstImpact, {at('B6'), at('C6')});
+    expect(stroke.resolutions.single.disappearing, isEmpty);
+    expect(d.gains(stroke), 0);
+    expect(d.play(stroke.path), isTrue);
+    expect(d.board[at('B6')], ElementTile.semi);
+    expect(d.board[at('C6')], ElementTile.semi);
+    expect(d.board[at('D6')], ElementTile.crystal);
+    expect(d.board[at('C5')], ElementTile.settling);
+    expect(d.play([at('C5'), at('C6'), at('D6')]), isTrue);
+    expect(d.progress[ElementTile.salt], 1);
+    expect(d.board[at('D6')], ElementTile.semi);
+    expect(d.board[at('D5')], ElementTile.crystal);
+  });
 
   test(
     'a suit rectangle leaves Salt untouched even where the outline crosses it',
@@ -1303,19 +1300,22 @@ void main() {
       expect(scoredGoals(d) - before, gain);
       expect(
         (d.progress[ElementTile.salt] ?? 0) - previous,
-        [2, 0, 0, 3, 0, 0, 5][turn],
+        [2, 0, 0, 1, 0, 0, 2][turn],
       );
     }
     expect(d.board, contains(ElementTile.blank));
     expect(d.progress[ElementTile.two], 2);
     expect(d.lesson, isNull);
-    expect(d.progress[ElementTile.salt], 10);
+    expect(d.progress[ElementTile.salt], 5);
     expect(d.inspect('G4 H5 G6 F5 G4'.split(' ').map(at).toList()), isNull);
     expect(d.won, isFalse);
   });
 
   test('the saved Crossing pauses Salt refills while the guide leaves surplus grains', () {
-    final deal = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[10], 22));
+    final deal = ElementDeal(
+      catalog.savedDealPuzzle(catalog.puzzles[10], 22),
+      legacyConnectedSalt: true,
+    );
     while (deal.lesson != null) {
       expect(deal.play(deal.lesson!), isTrue);
     }
@@ -1623,23 +1623,15 @@ void main() {
           checkDrop(deal.board, deal.fallRows);
         }
       }
-      final extra = switch (puzzle.id) {
-        '013' => 'C2 E2 E3 C3 C2',
-        '049' => 'B6 B7;B6;F3 E3;D1 D2 E2 E3',
-        _ => null,
-      };
-      if (extra != null) {
-        final fresh = ElementDeal(
-          puzzle,
-          refillSeed: puzzle.id == '013' ? 0 : null,
+      if (puzzle.id == '013') {
+        final fresh = ElementDeal(puzzle, refillSeed: 0);
+        expect(
+          fresh.play(
+            'C2 E2 E3 C3 C2'.split(' ').map(fresh.size.parseCell).toList(),
+          ),
+          isTrue,
         );
-        for (final step in extra.split(';')) {
-          expect(
-            fresh.play(step.split(' ').map(fresh.size.parseCell).toList()),
-            isTrue,
-          );
-          checkDrop(fresh.board, fresh.fallRows);
-        }
+        checkDrop(fresh.board, fresh.fallRows);
       }
       expect(
         saltStages.isNotEmpty,

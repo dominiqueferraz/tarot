@@ -2459,16 +2459,8 @@ class _ElementPageState extends State<ElementPage>
     if (!resolving &&
         held?.kind == ElementMove.trace &&
         tiles[path.first].grain) {
-      final queue = [path.first];
-      saltSteps[path.first] = 0;
-      for (var j = 0; j < queue.length; j++) {
-        final cell = queue[j];
-        for (final next in size.neighbours(cell)) {
-          if (areaPreview.contains(next) && !saltSteps.containsKey(next)) {
-            saltSteps[next] = saltSteps[cell]! + 1;
-            queue.add(next);
-          }
-        }
+      for (final (step, cell) in path.indexed) {
+        saltSteps[cell] = step;
       }
     }
     final orderedCards = displayed?.kind == ElementMove.order
@@ -2563,6 +2555,12 @@ class _ElementPageState extends State<ElementPage>
                 : [
                     ...guided.path,
                     if (guided.kind == ElementMove.trace) ...guided.cells,
+                    if (guided.kind == ElementMove.trace &&
+                        deal.board[guided.path.first].grain)
+                      for (final cell in guided.path)
+                        ...size
+                            .neighbours(cell)
+                            .where((i) => deal.board[i].grain),
                     ...?guided.resolutions.firstOrNull?.absorbed.keys,
                     ...watchedSulfur,
                   ],

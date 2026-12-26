@@ -472,12 +472,6 @@ final class BlindPlayer {
       var value = 0.0;
       var volume = 0;
       final affected = hits.toSet();
-      final salt = affected.where((i) => board[i].grain).toList();
-      while (salt.isNotEmpty) {
-        for (final cell in grid.near[salt.removeLast()]) {
-          if (board[cell].grain && affected.add(cell)) salt.add(cell);
-        }
-      }
       if (view.goals.containsKey(Tile.phosphorus)) {
         final adjacent = {
           for (final cell in affected)

@@ -41,7 +41,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | 004 | Triangular hatches. The optional Swords trace slides a Wand into a rectangle corner. The two suits have independent quotas. |
 | 005 | Repeat the slide as blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
 | 010 | Three suit quotas on the same board. |
-| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
+| 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, hit only the traced grains, fire Twos and close a Salt square to hit every grain. |
 | 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
 | 021 | The Fool. Teach the tap, suggest the Salt diamond after the shuffle and award the trump on the first clear. [New Beginnings](trumps.md#the-fool-in-the-redesign) |
 | 022 | [Arcana reserve](mechanics.md#arcana-reserve) practice after earning the Fool. Close a Wands rectangle to charge the gauge. |

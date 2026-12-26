@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -18,12 +20,12 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   late Artwork art;
   late PuzzleCatalog catalog;
+  late String catalogSource;
   final strings = lookupAppLocalizations(const Locale('en'));
   setUpAll(() async {
     art = await Artwork.load();
-    catalog = PuzzleCatalog.parse(
-      await rootBundle.loadString(PuzzleCatalog.assetPath),
-    );
+    catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    catalog = PuzzleCatalog.parse(catalogSource);
   });
 
   Future<ElementDeal> open(WidgetTester tester, String id) async {
@@ -110,6 +112,12 @@ void main() {
   testWidgets('a chained Two counts toward its rank in the orchard', (
     tester,
   ) async {
+    final source = jsonDecode(catalogSource);
+    final orchard = source['puzzles'][79];
+    orchard['goals']['2'] = 3;
+    final original = catalog;
+    addTearDown(() => catalog = original);
+    catalog = PuzzleCatalog.parse(jsonEncode(source));
     final deal = await open(tester, '080');
     final route = [deal.size.parseCell('E2')];
     final action = deal.inspect(route)!;

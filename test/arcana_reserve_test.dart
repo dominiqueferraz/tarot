@@ -34,13 +34,12 @@ void main() {
   final slackWater = catalog.puzzles.firstWhere(
     (p) => p.id == ArcanaReserve.debut,
   );
-  ElementStroke chain(List<String> setup, String followup) {
+  ElementStroke strongCascade() {
     final deal = ElementDeal(slackWater);
-    List<int> path(String s) => s.split(' ').map(deal.size.parseCell).toList();
-    for (final move in setup) {
-      expect(deal.play(path(move)), isTrue);
+    for (final cell in ['A1', 'B1', 'C1', 'D1']) {
+      deal.board[deal.size.parseCell(cell)] = ElementTile.cup2;
     }
-    return deal.inspect(path(followup))!;
+    return deal.inspect([deal.size.parseCell('A1')])!;
   }
 
   ElementStroke smallCascade() {
@@ -392,7 +391,7 @@ void main() {
     'the suggested opening chains, stronger cascades charge the reserve faster',
     () {
       final setup = suggestedCascade();
-      final strong = chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2');
+      final strong = strongCascade();
       expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(smallCascade()), 4.5);
@@ -411,7 +410,7 @@ void main() {
     for (final (stroke, expected) in [
       (smallCascade(), 2.25),
       (suggestedCascade(), 6.75),
-      (chain(['F3 F4 G4', 'F3 F4'], 'E2 F3 E4 D3 E2'), 12.375),
+      (strongCascade(), 12.375),
     ]) {
       final roll = reserve.resolve(stroke, earned, halfRate: true)!;
       expect(roll.chance, expected);

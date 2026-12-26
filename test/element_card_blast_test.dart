@@ -421,6 +421,19 @@ void main() {
     expect(deal.moves, 1);
   });
 
+  test('a blast stops at the edge of its footprint even across Salt', () {
+    final deal = ElementDeal(puzzle);
+    deal.board[at('C4')] = ElementTile.sword2;
+    deal.board[at('B4')] = ElementTile.salt;
+    deal.board[at('A4')] = ElementTile.salt;
+    final shot = deal.inspect([at('C4')])!;
+    expect(shot.firstImpact, contains(at('B4')));
+    expect(shot.firstImpact, isNot(contains(at('A4'))));
+    expect(deal.play(shot.path), isTrue);
+    expect(deal.progress[ElementTile.salt], 1);
+    expect(deal.board[at('A4')], ElementTile.settling);
+  });
+
   for (final tile in ElementTile.values.where(
     (t) => !t.numbered && !t.rooted && t != ElementTile.water,
   )) {

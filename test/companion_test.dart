@@ -175,7 +175,7 @@ void main() {
     String? save;
     final puzzle = catalog.puzzles[141];
     final active = ActiveDeal(puzzle, (s) async => save = s);
-    final steps = companionReplays['142']!.first.split(';').take(6);
+    final steps = companionReplays['142']![2].split(';').take(6);
     for (final step in steps) {
       final cells = path(active.elements, step);
       expect(active.elements.play(cells), isTrue);
@@ -205,10 +205,10 @@ void main() {
     expect(d.isAnimal(d.animalCell!), isTrue);
     expect(d.destination(d.homeCell), d.animalCell);
     expect(d.destination(d.animalCell), d.homeCell);
-    expect(d.play(path(d, 'G4 G5 F5 F6')), isTrue);
-    expect(d.play(path(d, 'E7 E6 F6')), isTrue);
+    expect(d.play(path(d, 'F7 E7 D7 D6')), isTrue);
+    expect(d.play(path(d, 'C5 D5 D6')), isTrue);
     expect(d.companionHome, isTrue);
-    expect(d.homeCell, d.size.parseCell('F6'));
+    expect(d.homeCell, d.size.parseCell('D6'));
   });
   test('an older eaglet deal keeps the old nest, allowance and Fours', () {
     final active = ActiveDeal.restore(
@@ -245,7 +245,7 @@ void main() {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 48);
+      final ordinary = catalog.savedDealPuzzle(puzzle, 50);
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,

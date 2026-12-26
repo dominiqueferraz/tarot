@@ -176,6 +176,26 @@ The stamp at 042, press at 097 and Justice at 192 now follow their introductions
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Local Salt hits · 001–220
+
+With [local Salt hits](../mechanics.md) on the first 200 boards before Gold, 66 levels missed their target bands. The Crossing dropped to 87.70%, the Four lesson at 023 to 61.33% and Compositors’ Gallery to 11.13%. We adjusted 63 levels and replayed both groups from 001 because results affect later pace.
+
+* At 011 the guide collects five grains. The goal fell from 15 to 13 and refill stock rose from eight to ten. At 023 the opening Four leaves six of nine grains to collect, with eight in stock and 36 moves in total.
+* At 017 the puppy route needs five grains. The expert simulation missed three stars at Blazing in 15,000 attempts. A [13-move route](../../test/campaign_pace_test.dart) verifies that three stars remain possible at Blazing and Master.
+* At 022 the revised refill seed brought fresh follow-up squares inside the campaign limit. Six refill grains and 33 moves keep the puppy deal inside the Normal band.
+* At 049 the Three at B4 can now break C3 on its own. E5 still needs two hits. At 061 the Sulfur goal fell from four to three and the refill pool changed. At 124 the standard budget rose from 21 to 23 and Master from 16 to 18.
+* With Gold in place, 186 cleared in 349 of 512 attempts. Every loss left Salt unfinished. Increasing the refill stock from four to five and spacing out Salt draws raised the clear rate to 83.40% without changing the Ten or either ingot.
+* The five [Hermit deals with Salt goals](09-the-hermit.md#replay-checks) met their targets on the existing boards. The revised paths account for individual hits.
+
+The two groups of 256 simulated average players recorded 43,421 and 43,534 wins with companions active. All 220 levels met their bands. Of 112,640 first attempts, 86,955 cleared (77.20%) and 31,015 earned three stars.
+
+| Target | Levels | Wins | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 27 | 13,762 | 99.55% |
+| Normal | 164 | 67,059 | 79.86% |
+| Hard | 19 | 4,812 | 49.47% |
+| Extra Hard | 10 | 1,322 | 25.82% |
+
 ### Gold · 181–200
 
 The [campaign audit](../../test/blind_difficulty.dart) recorded 39,854 and 39,904 wins in two groups of 256 simulated average players, or 77.89% across 102,400 attempts. The [Justice replays](08-justice.md#replay-checks) include the results for each deal. Gold appears on four of the twenty boards since its debut. All four require a numbered supply.

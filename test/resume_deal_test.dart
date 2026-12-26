@@ -74,13 +74,20 @@ void main() {
       )!;
       expect(old.elements.puzzle.limit, 31);
       expect(old.elements.play(first), isTrue);
-      expect(old.elements.board, resumed.elements.board);
-      for (final active in [current, resumed, old]) {
+      final prior = ActiveDeal.restore(
+        '[14,"037",[],null,46,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        36,
+        null,
+      )!;
+      expect(prior.elements.play(first), isTrue);
+      expect(old.elements.board, prior.elements.board);
+      for (final active in [current, resumed, old, prior]) {
         expect(active.elements.play(next), isTrue);
       }
       expect(resumed.elements.board, current.elements.board);
-      expect(resumed.elements.board[1].pip, isTrue);
-      expect(resumed.elements.board[2].isSulfur, isTrue);
+      expect(prior.elements.board[1].pip, isTrue);
+      expect(prior.elements.board[2].isSulfur, isTrue);
       expect(
         old.elements.board.getRange(1, 3),
         everyElement(ElementTile.sulfur),
@@ -92,6 +99,48 @@ void main() {
       expect(old.elements.board, current.elements.board);
     },
   );
+
+  test('Gold saves keep their boards and connected Salt until restart', () {
+    for (final (id, version) in [('182', 47), ('186', 48)]) {
+      final index = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        index,
+        null,
+      )!;
+      expect(active.elements.level.hasGold, isTrue);
+      expect(active.elements.level.hasCompanion, id == '182');
+      expect(active.elements.legacyConnectedSalt, isTrue);
+      if (id == '186') expect(active.elements.level.saltEvery, 5);
+      active.restart();
+      expect(active.elements.legacyConnectedSalt, isFalse);
+      expect(active.elements.level.hasGold, isTrue);
+      if (id == '186') expect(active.elements.level.saltEvery, 7);
+    }
+  });
+
+  test('saved Salt hits spread until the deal restarts', () {
+    final active = ActiveDeal.restore(
+      '[14,"011",[],null,48,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      10,
+      null,
+    )!;
+    Set<String> tracedGrains() {
+      final d = active.elements;
+      for (var i = 0; i < 2; i++) {
+        expect(d.play(d.lesson!), isTrue);
+      }
+      return d.inspect(d.lesson!)!.firstImpact.map(d.size.cellLabel).toSet();
+    }
+
+    expect(active.elements.level.goals[ElementTile.salt], 15);
+    expect(tracedGrains(), {'B3', 'B4', 'C4'});
+    active.restart();
+    expect(active.elements.level.goals[ElementTile.salt], 13);
+    expect(tracedGrains(), {'B3', 'B4'});
+  });
 
   test('saved Salt deals keep their supply and quotas until retry', () {
     for (final (id, version, salt, stock) in [
@@ -116,7 +165,10 @@ void main() {
       }
       active.restart();
       expect(active.elements.level, same(catalog.puzzles[index].elements));
-      expect(active.elements.level.goals[ElementTile.salt], isNot(salt));
+      expect((
+        active.elements.level.goals[ElementTile.salt],
+        active.elements.level.saltStock,
+      ), isNot((salt, stock)));
     }
   });
 
@@ -573,8 +625,12 @@ void main() {
     'a saved fire keeps its original Salt damage until the next move',
     () async {
       final puzzle = catalog.savedDealPuzzle(catalog.puzzles[28], 15);
-      final old = ElementDeal(puzzle, legacyFireMoves: 3);
-      final fresh = ElementDeal(puzzle);
+      final old = ElementDeal(
+        puzzle,
+        legacyFireMoves: 3,
+        legacyConnectedSalt: true,
+      );
+      final fresh = ElementDeal(puzzle, legacyConnectedSalt: true);
       final actions = <List<Object>>[];
       for (final step in ['B4', 'D2 D1 C1 C2', 'C6 C5 D5 D4 E4']) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
@@ -707,7 +763,11 @@ void main() {
 
   test('old mixed hits replay only for the saved moves', () async {
     final puzzle = catalog.savedDealPuzzle(catalog.puzzles[24], 9);
-    final old = ElementDeal(puzzle, legacySparkMoves: 2);
+    final old = ElementDeal(
+      puzzle,
+      legacySparkMoves: 2,
+      legacyConnectedSalt: true,
+    );
     final current = ElementDeal(puzzle);
     final actions = <List<Object>>[];
     for (final path in old.level.guide.take(2)) {

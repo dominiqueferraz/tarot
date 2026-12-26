@@ -45,26 +45,26 @@ The [trump checks](../../test/hermit_replays_test.dart) verify clears with each 
 | 204 | 24 | 16 | 10 | 17 | 17 | 24 | — | Empress 17 / 10 |
 | 205 | 16 | 10 | 6 | 7 | 6 | 16 | — | Emperor 6 / 6, Magician 7 / 6 |
 | 206 | 30 | 20 | 16 | 20 | 23 | 30 | — | Fool 24 / 23, Popess 24 / 20 |
-| 207 | 30 | 20 | 13 | 17 | 20 | 30 | — | Magician 17 / 20 |
+| 207 | 30 | 20 | 13 | 23 | 16 | 30 | — | Magician 13 / 23 |
 | 208 | 25 | 16 | 11 | 12 | 13 | 25 | 16 / 16 / 19 / 19 | Popess 19 / 19 |
 | 209 | 25 | 16 | 16 | 18 | 21 | 25 | — | Popess 21 / 17 |
 | 210 | 16 | 10 | 8 | 11 | 10 | 16 | — | Magician 8 / 10 |
 | 211 | 25 | 16 | 15 | 23 | 23 | 25 | — | Hermit 18 / 23 |
 | 212 | 24 | 16 | 7 | 11 | 11 | 24 | — | Hermit 11 / 11 |
-| 213 | 26 | 17 | 13 | 13 | 14 | 26 | — | Chariot 14 / 15 |
+| 213 | 26 | 17 | 12 | 13 | 14 | 26 | — | Chariot 12 / 13 |
 | 214 | 25 | 16 | 12 | 12 | 12 | 25 | 12 / 17 / 17 / 21 | — |
-| 215 | 24 | 16 | 14 | 16 | 16 | 24 | — | — |
-| 216 | 11 | 7 | 6 | 8 | 11 | 11 | — | Justice 11 / 6 |
+| 215 | 24 | 16 | 16 | 24 | 22 | 24 | — | — |
+| 216 | 11 | 7 | 7 | 11 | 11 | 11 | — | Justice 11 / 11 |
 | 217 | 24 | 16 | 10 | 13 | 13 | 24 | — | Pope 13 / 12, Magician 10 / 12 |
 | 218 | 30 | 20 | 12 | 13 | 13 | 30 | 14 / 14 / 24 / 20 / 17 | Fool 17 / 20, Justice 17 / 20 |
 | 219 | 24 | 16 | 9 | 11 | 13 | 24 | — | Magician 13 / 9, Empress 13 / 9 |
-| 220 | 26 | 17 | 8 | 18 | 18 | 26 | — | Magician 22 / 25, Hermit 22 / 25 |
+| 220 | 26 | 17 | 8 | 26 | 11 | 26 | — | Magician 8 / 26, Hermit 8 / 26 |
 
 The [device replay](../../integration_test/hermit_campaign_test.dart) cleared all twenty deals in English with reduced motion on the iPad test simulator and Android phone emulator. It covered the launch previews, the four moth journeys, the Hermit award and the return to the path. The [widget tests](../../test/hermit_widget_test.dart) replayed the chapter at 393 × 852 and checked opening gestures on 201, 202 and 211 at 360 × 740 in English, Spanish and Portuguese.
 
 ## Winning choices
 
-All 236 free turns on the reference clears have a winning alternative that scores or improves the next scoring stroke. The two strokes shown also work in either order from the indicated turn, with play allowed to diverge after the swap. The [audit](../../test/element_move_orders_test.dart) also checks for different orders of goal completion.
+All 240 free turns on the reference clears have a winning alternative that scores or improves the next scoring stroke. The two strokes shown also work in either order from the indicated turn, with play allowed to diverge after the swap. The [audit](../../test/element_move_orders_test.dart) also checks for different orders of goal completion.
 
 | Level | Free reference turns with a winning alternative | Paid turn of swap | Stroke A | Stroke B | Paid moves to clear, AB / BA |
 |---|---:|---:|---|---|---:|
@@ -80,44 +80,46 @@ All 236 free turns on the reference clears have a winning alternative that score
 | 210 | 8 | 1 | D5 | G3 H3 | 15 / 15 |
 | 211 | 15 | 1 | E4 | C7 D7 | 20 / 20 |
 | 212 | 7 | 1 | D2 | A3 A4 | 14 / 15 |
-| 213 | 13 | 1 | D4 | B5 B6 | 14 / 10 |
+| 213 | 12 | 1 | D4 | B5 B6 | 14 / 10 |
 | 214 | 12 | 1 | B5 B4 | H5 H4 | 17 / 21 |
-| 215 | 14 | 1 | D6 D7 | E4 F4 | 23 / 14 |
-| 216 | 8 | 3 | A3 B3 | C5 | 11 / 9 |
+| 215 | 16 | 1 | D6 D7 | E4 F4 | 23 / 14 |
+| 216 | 11 | 7 | G6 G7 | E4 F4 | 11 / 11 |
 | 217 | 10 | 1 | C4 | G5 H5 | 10 / 17 |
 | 218 | 14 | 1 | D2 | B3 B4 A4 A5 | 20 / 30 |
 | 219 | 9 | 1 | B3 H3 H4 B4 B3 | E4 | 11 / 14 |
-| 220 | 8 | 1 | B3 B4 | C5 C6 | 11 / 12 |
+| 220 | 8 | 1 | B3 B4 | C5 C6 | 11 / 13 |
 
 The [pace tests](../../test/campaign_pace_test.dart) use seeded expert play to verify three-star wins on Skilled, Blazing and Master. On 211 the Blazing test replays a specific 16-move clear beginning with Solitude. The expert simulation found no three-star Blazing win in 10,000 seeds on that deal. Master uses a seeded expert win.
 
 ## First attempts
 
-Each group of 256 [simulated average players](README.md#playable-campaign-calibration) carried its practice and pace through Justice before entering the chapter. The moth was active. The two groups use different decision seeds. The [full campaign audit](../../test/element_play_calibration_test.dart) recorded 7,661 simulated wins in 10,240 chapter attempts. Each board met its own difficulty band. These rates measure simulation, and human difficulty remains unverified.
+Each group of 256 [simulated average players](README.md#playable-campaign-calibration) carried its practice and pace through Justice before entering the chapter. The moth was active. The two groups use different decision seeds. The [full campaign audit](../../test/element_play_calibration_test.dart) recorded 7,654 simulated wins in 10,240 chapter attempts. Each board met its own difficulty band. These rates measure simulation, and human difficulty remains unverified.
 
 | Deal | First wins | Holdout wins | Combined |
 |---|---:|---:|---:|
-| 201 | 204 | 205 | 79.88% |
-| 202 | 211 | 214 | 83.01% |
-| 203 | 208 | 198 | 79.30% |
-| 204 | 203 | 200 | 78.71% |
-| 205 | 138 | 127 | 51.76% |
-| 206 | 211 | 204 | 81.05% |
-| 207 | 210 | 191 | 78.32% |
-| 208 | 202 | 207 | 79.88% |
-| 209 | 214 | 211 | 83.01% |
-| 210 | 120 | 128 | 48.44% |
-| 211 | 194 | 204 | 77.73% |
-| 212 | 218 | 210 | 83.59% |
-| 213 | 197 | 216 | 80.66% |
-| 214 | 195 | 205 | 78.13% |
-| 215 | 199 | 211 | 80.08% |
-| 216 | 78 | 71 | 29.10% |
-| 217 | 200 | 203 | 78.71% |
+| 201 | 205 | 207 | 80.47% |
+| 202 | 214 | 214 | 83.59% |
+| 203 | 209 | 199 | 79.69% |
+| 204 | 206 | 201 | 79.49% |
+| 205 | 142 | 134 | 53.91% |
+| 206 | 213 | 205 | 81.64% |
+| 207 | 207 | 194 | 78.32% |
+| 208 | 202 | 206 | 79.69% |
+| 209 | 215 | 211 | 83.20% |
+| 210 | 118 | 128 | 48.05% |
+| 211 | 194 | 205 | 77.93% |
+| 212 | 218 | 211 | 83.79% |
+| 213 | 196 | 215 | 80.27% |
+| 214 | 195 | 206 | 78.32% |
+| 215 | 195 | 208 | 78.71% |
+| 216 | 71 | 73 | 28.13% |
+| 217 | 199 | 205 | 78.91% |
 | 218 | 207 | 209 | 81.25% |
 | 219 | 203 | 222 | 83.01% |
-| 220 | 211 | 202 | 80.66% |
+| 220 | 202 | 190 | 76.56% |
 
-The hardest goals to finish on 205, 210 and 216 were Wands (233 of 247 losses), Lead (212 of 264) and Sixes (287 of 363). On 215, Phosphorus and Salt were nearly tied at 50 and 49 unfinished quotas across 102 losses. On 220, all 99 failed attempts ran short of Salt. The moth was still away from the lamp in two losses on 208 and three on 218. A loss may leave more than one goal unfinished.
+On 216, 284 of 368 losses left Sixes unfinished. All 120 losses on 220 left Salt unfinished. A loss may leave more than one goal unfinished.
 
-A recovery check followed 32 simulated average players through the campaign with decision seeds 0–15 and 10000–10015. On 510 of the 640 Hermit attempts, players considered a legal scoring move and chose a move with no visible goal progress at least once. They still won 382 of those 510 attempts (74.90%). Each attempt counts once, regardless of how many opportunities the player missed.
+The Android phone widget replay covered 201–220 with the English engraved deck and reduced motion after the Salt change.
+
+Before the Salt change, a recovery check followed 32 simulated average players through the campaign with decision seeds 0–15 and 10000–10015. On 510 of the 640 Hermit attempts, players considered a legal scoring move and chose a move with no visible goal progress at least once. They still won 382 of those 510 attempts (74.90%). Each attempt counts once, regardless of how many opportunities the player missed.

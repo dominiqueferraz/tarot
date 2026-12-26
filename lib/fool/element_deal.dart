@@ -167,6 +167,7 @@ class ElementDeal {
     this.legacyDiamondMoves = 0,
     this.legacyFollowUpMoves = 0,
     this.legacyMercury = false,
+    this.legacyConnectedSalt = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements,
@@ -204,6 +205,7 @@ class ElementDeal {
   final int legacyDiamondMoves;
   final int legacyFollowUpMoves;
   final bool legacyMercury;
+  final bool legacyConnectedSalt;
   bool _burnsThroughSalt(ElementMove kind) =>
       kind == ElementMove.spark &&
       moves >= legacyFireMoves &&
@@ -1859,7 +1861,9 @@ class ElementDeal {
         if (reflections != null) direct.addAll(reflections.values);
       }
       final resonant = active._resonance(direct);
-      final targets = active._connectedSalt(resonant);
+      final targets = legacyConnectedSalt
+          ? active._connectedSalt(resonant)
+          : resonant;
       final footprint = reflections == null && identical(resonant, direct)
           ? blast
           : {...blast, ...resonant};
@@ -1999,6 +2003,7 @@ class ElementDeal {
     legacyDiamondMoves: legacyDiamondMoves,
     legacyFollowUpMoves: legacyFollowUpMoves,
     legacyMercury: legacyMercury,
+    legacyConnectedSalt: legacyConnectedSalt,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
