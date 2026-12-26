@@ -1,0 +1,201 @@
+level,mechanics
+001,
+002,
+003,companion
+004,slide
+005,numbered slide
+006,numbered
+007,numbered slide
+008,numbered
+009,companion numbered
+010,numbered
+011,numbered salt
+012,numbered salt slide
+013,numbered salt
+014,numbered salt slide
+015,numbered salt
+016,numbered salt
+017,companion numbered salt
+018,salt slide
+019,numbered salt slide
+020,numbered salt
+021,fool numbered salt
+022,companion fool numbered salt
+023,numbered salt
+024,fool numbered salt
+025,numbered salt sulfur
+026,companion numbered salt sulfur
+027,numbered salt slide sulfur
+028,numbered salt sulfur
+029,fool numbered salt slide sulfur
+030,numbered salt sulfur
+031,numbered salt stone sulfur
+032,numbered salt stone sulfur
+033,companion numbered salt stone sulfur
+034,fool numbered salt slide sulfur
+035,fool numbered stone
+036,numbered slide stone sulfur
+037,numbered salt stone sulfur
+038,fool salt stone
+039,fool numbered salt stone
+040,companion fool numbered
+041,numbered salt stamp stone sulfur
+042,fool numbered stamp stone sulfur
+043,numbered salt slide stamp sulfur
+044,fool numbered salt stone sulfur
+045,fool numbered slide stamp stone sulfur
+046,magician numbered salt sulfur
+047,companion magician numbered salt stone sulfur
+048,fool magician numbered stamp stone
+049,magician numbered salt stone sulfur
+050,numbered salt stone sulfur
+051,mercury numbered salt sulfur
+052,companion mercury numbered salt sulfur
+053,fool magician mercury numbered salt slide stamp
+054,fool magician mercury numbered stamp sulfur
+055,fool magician mercury numbered salt slide
+056,ice numbered salt sulfur
+057,ice magician mercury numbered stamp sulfur
+058,companion fool numbered salt sulfur
+059,magician mercury numbered salt stamp stone
+060,fool magician mercury numbered salt slide stamp
+061,numbered salt sulfur
+062,ice magician mercury numbered salt slide
+063,ice magician numbered salt stone
+064,companion fool magician mercury numbered sulfur
+065,fool ice magician mercury slide sulfur
+066,mercury numbered popess salt sulfur
+067,fool mercury numbered popess salt
+068,fool magician mercury numbered sulfur
+069,magician popess salt stone sulfur
+070,companion magician numbered popess stamp sulfur
+071,cracked numbered salt stone sulfur
+072,cracked fool ice mercury numbered sulfur
+073,fool mercury popess slide stone sulfur
+074,fool mercury numbered popess salt slide
+075,cracked ice mercury numbered popess stamp stone
+076,copper numbered salt sulfur
+077,companion copper numbered salt sulfur
+078,copper cracked ice magician numbered stamp sulfur
+079,cracked fool numbered salt slide stone sulfur
+080,fool magician mercury numbered stamp stone
+081,copper numbered roots salt sulfur
+082,ice magician mercury roots sulfur
+083,numbered popess roots stone sulfur
+084,companion cracked numbered popess roots sulfur
+085,ice magician mercury roots salt slide
+086,copper cracked numbered salt sulfur
+087,cracked magician mercury numbered popess stamp sulfur
+088,fool ice popess salt stone
+089,companion ice magician mercury numbered slide stamp
+090,fool magician numbered roots salt slide stamp
+091,copper empress numbered salt stone sulfur
+092,cracked empress mercury numbered popess sulfur
+093,fool mercury popess salt slide stone
+094,fool numbered popess salt stamp stone
+095,copper numbered salt sulfur
+096,copper numbered press salt stone sulfur
+097,copper magician mercury numbered press roots salt
+098,copper empress magician numbered roots slide
+099,empress ice mercury numbered press salt
+100,companion copper empress numbered press salt sulfur
+101,iron numbered salt sulfur
+102,iron mercury salt slide stone sulfur
+103,companion iron numbered salt sulfur
+104,copper fool mercury popess sulfur
+105,copper fool iron mercury slide stone
+106,copper ice iron popess salt
+107,empress iron magician mercury numbered press slide stamp
+108,companion fool ice mercury popess sulfur
+109,cracked iron numbered salt sulfur
+110,cracked ice mercury numbered popess roots stamp
+111,emperor iron numbered salt sulfur
+112,copper cracked emperor ice mercury numbered press
+113,companion iron numbered salt sulfur
+114,empress ice magician numbered roots slide stamp
+115,magician mercury popess salt stone
+116,copper fool mercury popess slide sulfur
+117,copper ice iron salt stone
+118,companion copper emperor magician mercury numbered press
+119,cracked emperor magician mercury numbered press salt
+120,ice popess roots salt stone
+121,copper numbered salt sulfur tin
+122,companion numbered salt sulfur tin
+123,cracked emperor mercury numbered press roots sulfur
+124,fool ice mercury numbered press salt stamp
+125,magician popess roots salt stone
+126,copper numbered popess salt slide tin
+127,emperor iron numbered roots slide stamp stone
+128,companion magician numbered salt sulfur tin
+129,copper ice mercury stone sulfur
+130,fool iron magician mercury salt
+131,numbered pope salt sulfur tin
+132,cracked numbered pope press roots slide stone sulfur
+133,copper ice numbered pope salt stamp
+134,companion numbered popess roots salt
+135,copper fool magician mercury roots slide
+136,copper iron magician mercury sulfur
+137,cracked fool ice iron numbered press slide tin
+138,cracked ice magician numbered pope roots stamp
+139,companion copper fool mercury popess salt
+140,empress iron numbered stone sulfur
+141,numbered salt silver sulfur
+142,companion fool numbered salt silver sulfur
+143,iron mercury roots slide stone sulfur
+144,ice iron mercury salt stone
+145,magician mercury numbered pope press roots slide stamp
+146,ink numbered salt silver sulfur
+147,cracked ink numbered salt silver sulfur
+148,companion copper ice numbered press roots
+149,copper ice iron popess stone
+150,copper cracked mercury numbered silver stone
+151,lovers numbered salt silver sulfur
+152,ice lovers magician numbered silver slide stamp
+153,cracked emperor ice numbered pope press roots slide
+154,ice ink iron stone sulfur
+155,companion ink magician roots sulfur
+156,mercury numbered popess press silver stamp tin
+157,fool ice iron popess roots slide
+158,companion empress lovers numbered salt silver sulfur
+159,ice ink iron mercury sulfur
+160,ice mercury popess slide stone sulfur
+161,ink lead numbered salt sulfur
+162,companion lead numbered salt sulfur
+163,copper fool iron roots salt slide
+164,ink iron popess salt slide sulfur
+165,copper iron roots salt stone
+166,lead numbered salt silver sulfur
+167,emperor ice lovers numbered slide stamp sulfur
+168,companion cracked fool ice mercury numbered press
+169,copper ice magician mercury roots
+170,copper emperor ice iron numbered stamp
+171,chariot lead numbered salt sulfur
+172,chariot ice magician roots slide sulfur
+173,chariot ice ink lead mercury slide sulfur
+174,chariot companion mercury roots sulfur
+175,chariot iron magician stone sulfur
+176,copper magician popess salt slide stone
+177,iron magician popess salt sulfur
+178,chariot companion lead numbered salt sulfur
+179,cracked empress ice magician numbered press stamp tin
+180,copper fool ink iron slide sulfur
+181,ice lead magician mercury sulfur
+182,companion ink numbered salt sulfur
+183,cracked empress fool mercury numbered silver stamp
+184,fool iron magician mercury slide sulfur
+185,chariot iron roots salt stone
+186,numbered roots salt sulfur
+187,empress ink iron numbered roots slide stamp
+188,companion ice ink magician numbered
+189,copper cracked iron lovers numbered pope press slide
+190,chariot copper ice iron popess
+191,ink justice numbered salt sulfur
+192,iron justice numbered pope roots stamp
+193,chariot iron mercury roots salt slide
+194,chariot companion copper lead magician
+195,magician popess roots slide stone sulfur
+196,copper fool iron mercury salt stone
+197,cracked justice mercury numbered press stone sulfur
+198,companion justice numbered popess roots
+199,emperor magician numbered roots stone
+200,copper ink popess roots salt slide
