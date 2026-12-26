@@ -29,6 +29,7 @@ import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'guide_hint.dart';
+import 'ink_art.dart';
 import 'active_deal.dart';
 import 'help_progress.dart';
 import 'mechanic_pages.dart';
@@ -84,8 +85,10 @@ String elementName(
     ElementTile.moltenCopper => s.orchardMolten,
     ElementTile.copperIngot => s.orchardIngot,
     ElementTile.lead => s.chariotLead,
+    ElementTile.justice => s.justiceCard,
     ElementTile.chariot => s.chariotCard,
     ElementTile.nine => s.chariotNine,
+    ElementTile.ten => s.justiceTen,
     ElementTile.silver => s.loversSilver,
     ElementTile.lovers => s.riderLoversCard,
     ElementTile.tin => s.foundryTin,
@@ -178,6 +181,11 @@ extension CompanionWords on Companion {
           name: s.elephantName,
           home: s.elephantHome,
           hint: s.elephantHint,
+        ),
+        Companion.magpie => (
+          name: s.magpieName,
+          home: s.magpieHome,
+          hint: s.magpieHint,
         ),
         Companion.foals => (
           name: s.foalsName,
@@ -303,6 +311,8 @@ void showElementHelp(
       (HelpMechanic.elementPope, s.foundryRite, s.foundryRiteRule),
     if (revealed.contains(HelpMechanic.elementSilver))
       (HelpMechanic.elementSilver, s.loversSilver, s.loversSilverRule),
+    if (revealed.contains(HelpMechanic.elementInk))
+      (HelpMechanic.elementInk, s.justiceInk, s.justiceInkRule),
     if (revealed.contains(HelpMechanic.elementEight))
       (HelpMechanic.elementEight, s.loversEight, s.loversEightRule),
     if (revealed.contains(HelpMechanic.elementLovers))
@@ -313,6 +323,10 @@ void showElementHelp(
       (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
     if (revealed.contains(HelpMechanic.elementAdvance))
       (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
+    if (revealed.contains(HelpMechanic.elementTen))
+      (HelpMechanic.elementTen, s.justiceTen, s.justiceTenRule),
+    if (revealed.contains(HelpMechanic.elementEqualize))
+      (HelpMechanic.elementEqualize, s.justiceEqualize, s.justiceEqualizeRule),
   ];
   final examples = _HelpMove.examples(catalog);
   final topics = [
@@ -341,7 +355,12 @@ void showElementHelp(
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
               if (topic == null) ...[
-                if (companion != null) Text(s.companionRule),
+                if (companion != null)
+                  Text(
+                    companion == Companion.magpie
+                        ? s.magpieHint
+                        : s.companionRule,
+                  ),
                 Text(s.elementGoalRule),
                 Text(s.resultScoreRule),
               ],
@@ -560,7 +579,14 @@ class ElementGoals extends StatelessWidget {
       opacity: home ? .34 : 1,
       child: CustomPaint(
         size: size,
-        painter: _CompanionGoal(sprite, artwork.image(Art.companions)),
+        painter: _CompanionGoal(
+          sprite,
+          artwork.image(
+            sprite == _CompanionSprite.magpieNestFull
+                ? Art.magpie
+                : Art.companions,
+          ),
+        ),
       ),
     );
     final animation = escape;
@@ -1332,7 +1358,6 @@ class _ElementPageState extends State<ElementPage>
     final roll = widget.reserve!.resolve(
       action,
       widget.earnedArcana,
-      chapterCard: widget.puzzle.chapterArcana,
       halfRate: halfRate,
       firstFillLesson:
           !halfRate &&
@@ -1408,7 +1433,9 @@ class _ElementPageState extends State<ElementPage>
   void _finishDeal() {
     final card = _wheelLesson;
     final showLesson =
-        card != null && !deal.board.asMap().keys.any(deal.canPlaceArcana);
+        card != null &&
+        (!ArcanaReserve.supports(deal, card) ||
+            !deal.board.asMap().keys.any(deal.canPlaceArcana));
     if (!deal.finished && !showLesson) {
       if (_awards.isNotEmpty && _awardTimer == null) {
         _expireNotice(const Duration(seconds: 4));
@@ -1577,6 +1604,7 @@ class _ElementPageState extends State<ElementPage>
   );
 
   bool _visit(int cell, {Duration? sampledAt}) {
+    if (deal.stains.contains(cell)) return false;
     if (path.isEmpty) {
       _companionHintDismissed = true;
       _feedback.update(null);
@@ -1600,6 +1628,11 @@ class _ElementPageState extends State<ElementPage>
       return true;
     }
     if (deal.isDestination(path.first, path.last)) return false;
+    if (deal.animal == Companion.magpie && deal.isAnimal(path.first)) {
+      if (!deal.canExtendEscort([...path, cell])) return false;
+      path.add(cell);
+      return true;
+    }
     final size = deal.size;
     if (path.length > 1 && path.last == path.first ||
         size.nextStrokeAxis(
@@ -1656,6 +1689,7 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.fool ||
             deal.board[i].popess ||
             deal.board[i] == ElementTile.empress ||
+            deal.board[i] == ElementTile.justice ||
             deal.board[i] == ElementTile.chariot ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
@@ -1737,7 +1771,9 @@ class _ElementPageState extends State<ElementPage>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
     _ when widget.puzzle.id == '141' => s.loversSilverHint,
+    _ when widget.puzzle.id == "146" => s.justiceInkHint,
     _ when widget.puzzle.id == "161" => s.chariotLeadHint,
+    ElementMove.equalize => s.justiceEqualizeRule,
     ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
@@ -1794,6 +1830,7 @@ class _ElementPageState extends State<ElementPage>
       6 => s.orchardSixRule,
       7 => s.foundrySevenRule,
       8 => s.loversEightRule,
+      10 => s.justiceTenRule,
       9 => s.chariotNineRule,
       _ => s.elementFour,
     },
@@ -1921,6 +1958,11 @@ class _ElementPageState extends State<ElementPage>
                       for (final tile in widget.earnedArcana)
                         _displayCard(tile): widget.reserve!.count(tile),
                     },
+                    unavailable: {
+                      for (final tile in widget.earnedArcana)
+                        if (!ArcanaReserve.supports(deal, tile))
+                          _displayCard(tile),
+                    },
                     canPlace:
                         !resolving &&
                         deal.board.asMap().keys.any(deal.canPlaceArcana),
@@ -1928,6 +1970,7 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.fool => s.reserveFoolPower,
                       DisplayCard.magician => s.reserveMagicianPower,
                       DisplayCard.popess => s.reservePopessPower,
+                      DisplayCard.justice => s.justiceEqualizeRule,
                       DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
                       DisplayCard.pope => s.foundryRiteRule,
@@ -2098,6 +2141,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.fool ||
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
+        tile == ElementTile.justice ||
         tile == ElementTile.chariot ||
         tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
@@ -2327,17 +2371,22 @@ class _ElementPageState extends State<ElementPage>
     }
 
     final canEnter = deal.canEnterHome(path);
-    bool canVisit(int cell) =>
-        (deal.isFlight(cell) && path.isNotEmpty && deal.isAnimal(path.first)) ||
-        (tiles[cell] != ElementTile.water ||
-                deal.isAnimal(cell) ||
-                canEnter && deal.isDestination(path.first, cell) ||
-                deal.level.harnesses.contains(cell) &&
-                    path.isNotEmpty &&
-                    deal.isAnimal(path.first) &&
-                    deal.canExtendEscort([...path, cell])) &&
-            tiles[cell] != ElementTile.stone &&
-            !tiles[cell].isIron;
+    bool canVisit(int cell) {
+      if (deal.stains.contains(cell)) return false;
+      return (deal.isFlight(cell) &&
+              path.isNotEmpty &&
+              deal.isAnimal(path.first)) ||
+          (tiles[cell] != ElementTile.water ||
+                  deal.isAnimal(cell) ||
+                  canEnter && deal.isDestination(path.first, cell) ||
+                  deal.level.harnesses.contains(cell) &&
+                      path.isNotEmpty &&
+                      deal.isAnimal(path.first) &&
+                      deal.canExtendEscort([...path, cell])) &&
+              tiles[cell] != ElementTile.stone &&
+              !tiles[cell].isIron;
+    }
+
     final areaPreview = held?.kind == ElementMove.renew
         ? held!.resolutions.first.disappearing.difference(held.burnouts)
         : held?.firstImpact ??
@@ -2419,6 +2468,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.renew => 'fool-shuffle-burst',
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
+      ElementMove.equalize => 'justice-equalize',
       ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
     };
@@ -2493,12 +2543,21 @@ class _ElementPageState extends State<ElementPage>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
-    ElementTile? growthAt(int i) =>
-        preview?.kind == ElementMove.grow && preview!.cells.contains(i)
+    ElementTile? growthAt(int i) => preview?.kind == ElementMove.equalize
+        ? preview!.resolutions.first.absorbed[i]
+        : preview?.kind == ElementMove.grow && preview!.cells.contains(i)
         ? tiles[i].grown
         : null;
     final tradition = DeckTradition.of(context);
+    final warnings = deal.inkWarnings;
     String cellName(int i) {
+      if (deal.stains.contains(i)) return s.justiceInk;
+      if (warnings.containsValue(i)) {
+        return s.labelWithDetail(
+          elementName(s, tiles[i], tradition),
+          s.justiceWarning,
+        );
+      }
       if (deal.level.triangles[i] case final direction?) {
         return direction < 0 ? s.elementSlideLeft : s.elementSlideRight;
       }
@@ -2694,6 +2753,10 @@ class _ElementPageState extends State<ElementPage>
         path,
         start / pitch,
         tip,
+        mixedAxes:
+            deal.animal == Companion.magpie &&
+            path.isNotEmpty &&
+            deal.isAnimal(path.first),
         allowsDiamonds: deal.puzzle.allowsDiamonds,
         visit: (cell) =>
             !grazesInvalidCard(cell) &&
@@ -2727,6 +2790,7 @@ class _ElementPageState extends State<ElementPage>
           (at.dy / pitch).floor(),
         );
         if (cell == null ||
+            deal.stains.contains(cell) ||
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
           return ignored('blocked');
         }
@@ -2761,6 +2825,7 @@ class _ElementPageState extends State<ElementPage>
                 tile.traceableElement ||
                 tile.blankCard ||
                 tile == ElementTile.wild ||
+                tile == ElementTile.justice ||
                 tile == ElementTile.lovers)) {
           _feedback.card();
         }
@@ -2788,7 +2853,10 @@ class _ElementPageState extends State<ElementPage>
           final x = at.dx.floor(), y = at.dy.floor();
           final cell = size.cellAt(x, y);
           if (cell != null &&
-              size.neighbours(path.first).contains(cell) &&
+              (deal.isAnimal(path.first)
+                      ? deal.flightSteps(path.first)
+                      : size.neighbours(path.first))
+                  .contains(cell) &&
               (at.dx - x - .5).abs() <= .4 &&
               (at.dy - y - .5).abs() <= .4) {
             _visit(cell, sampledAt: e.timeStamp);
@@ -3109,6 +3177,16 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
+              if (deal.stains.isNotEmpty)
+                Positioned.fill(
+                  key: const ValueKey('board-ink'),
+                  child: IgnorePointer(
+                    child: FlowingInk(
+                      InkPool(size, deal.stains, warnings),
+                      pitch,
+                    ),
+                  ),
+                ),
               if (!fourGuide && arrowStart != null)
                 for (final end in arrowEnds)
                   Positioned.fill(
@@ -3182,8 +3260,16 @@ class _ElementPageState extends State<ElementPage>
                           ? const Key('puppy-home')
                           : ValueKey('puppy-${size.cellLabel(animalCell)}'),
                       painter: _CompanionTrail(
-                        widget.artwork.image(Art.companions),
-                        widget.artwork.image(Art.companionMotion),
+                        widget.artwork.image(
+                          deal.animal == Companion.magpie
+                              ? Art.magpie
+                              : Art.companions,
+                        ),
+                        widget.artwork.image(
+                          deal.animal == Companion.magpie
+                              ? Art.magpie
+                              : Art.companionMotion,
+                        ),
                         ChapterTheme.of(context),
                         pitch,
                         centerOf(home),
@@ -3354,6 +3440,9 @@ class ElementGlyph extends StatelessWidget {
           child: ElementGlyph(tile.cardSuit!, artwork),
         ),
       );
+    }
+    if (tile == ElementTile.justice) {
+      return const ArcanaSymbol(DisplayCard.justice);
     }
     if (tile == ElementTile.chariot) {
       return const ArcanaSymbol(DisplayCard.chariot);
@@ -3624,6 +3713,7 @@ class _CardBurst extends CustomPainter {
             bounds.topCenter,
             bounds.bottomCenter,
             const [Color(0x00ffce53), Color(0x99ffce53), Color(0x00ffce53)],
+            const [0, .5, 1],
           ),
       );
       for (final i in resolution.targets) {
@@ -3659,6 +3749,7 @@ class _CardBurst extends CustomPainter {
       light.paint(canvas, at, pitch, (t - arrival) / .46);
     }
     if (action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.equalize ||
         action.kind == ElementMove.grow) {
       return;
     }

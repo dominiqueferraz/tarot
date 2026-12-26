@@ -4,6 +4,9 @@ enum _CompanionSprite {
   foal(Rect.fromLTRB(0, 0, 512, 512)),
   carriage(Rect.fromLTRB(0, 0, 512, 512)),
   foalPair(Rect.fromLTRB(512, 0, 1024, 512)),
+  magpie(Rect.fromLTRB(32, 144, 454, 456)),
+  magpieNest(Rect.fromLTRB(34, 680, 463, 942)),
+  magpieNestFull(Rect.fromLTRB(549, 604, 993, 942)),
   puppy(Rect.fromLTRB(24, 18, 289, 296)),
   house(Rect.fromLTRB(326, 16, 613, 289)),
   kitten(Rect.fromLTRB(648, 14, 895, 297)),
@@ -90,9 +93,22 @@ enum _CompanionSprite {
     pair: _lovers,
   };
 
-  Paint get _brush => _paints[this] ?? _original;
+  static final _transparent = Paint()..filterQuality = FilterQuality.medium;
+  Paint get _brush => switch (this) {
+    magpie || magpieNest || magpieNestFull => _transparent,
+    _ => _paints[this] ?? _original,
+  };
 
   void drawMotion(Canvas canvas, ui.Image sheet, int frame) {
+    if (this == magpie) {
+      canvas.drawImageRect(
+        sheet,
+        Rect.fromLTWH(frame == 18 ? 512 : 1024, 0, 512, 512),
+        const Rect.fromLTWH(-50, -50, 100, 100),
+        _brush,
+      );
+      return;
+    }
     final side = sheet.width / 4;
     final source = Rect.fromLTWH(
       frame % 4 * side,
@@ -128,6 +144,7 @@ enum _CompanionSprite {
 
 extension _CompanionIllustration on Companion {
   _CompanionSprite get figure => switch (this) {
+    Companion.magpie => _CompanionSprite.magpie,
     Companion.puppy => _CompanionSprite.puppy,
     Companion.kitten => _CompanionSprite.kitten,
     Companion.owlet => _CompanionSprite.owlet,
@@ -138,6 +155,7 @@ extension _CompanionIllustration on Companion {
     Companion.serpents => _CompanionSprite.blush,
   };
   _CompanionSprite get shelter => switch (this) {
+    Companion.magpie => _CompanionSprite.magpieNest,
     Companion.puppy => _CompanionSprite.house,
     Companion.kitten => _CompanionSprite.hat,
     Companion.owlet => _CompanionSprite.perch,
@@ -148,6 +166,7 @@ extension _CompanionIllustration on Companion {
     Companion.serpents => _CompanionSprite.red,
   };
   _CompanionSprite get goal => switch (this) {
+    Companion.magpie => _CompanionSprite.magpieNestFull,
     Companion.foals => _CompanionSprite.foalPair,
     Companion.serpents => _CompanionSprite.pair,
     _ => figure,

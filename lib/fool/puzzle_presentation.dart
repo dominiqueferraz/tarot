@@ -277,6 +277,86 @@ import 'puzzle_definition.dart';
     title: strings.bridge119Title,
     objective: strings.bridge119Objective,
   ),
+  PuzzleTextKey.justice181 => (
+    title: strings.justice181Title,
+    objective: strings.justice181Objective,
+  ),
+  PuzzleTextKey.justice182 => (
+    title: strings.justice182Title,
+    objective: strings.justice182Objective,
+  ),
+  PuzzleTextKey.justice183 => (
+    title: strings.justice183Title,
+    objective: strings.justice183Objective,
+  ),
+  PuzzleTextKey.justice184 => (
+    title: strings.justice184Title,
+    objective: strings.justice184Objective,
+  ),
+  PuzzleTextKey.justice185 => (
+    title: strings.justice185Title,
+    objective: strings.justice185Objective,
+  ),
+  PuzzleTextKey.justice186 => (
+    title: strings.justice186Title,
+    objective: strings.justice186Objective,
+  ),
+  PuzzleTextKey.justice187 => (
+    title: strings.justice187Title,
+    objective: strings.justice187Objective,
+  ),
+  PuzzleTextKey.justice188 => (
+    title: strings.justice188Title,
+    objective: strings.justice188Objective,
+  ),
+  PuzzleTextKey.justice189 => (
+    title: strings.justice189Title,
+    objective: strings.justice189Objective,
+  ),
+  PuzzleTextKey.justice190 => (
+    title: strings.justice190Title,
+    objective: strings.justice190Objective,
+  ),
+  PuzzleTextKey.justice191 => (
+    title: strings.justice191Title,
+    objective: strings.justice191Objective,
+  ),
+  PuzzleTextKey.justice192 => (
+    title: strings.justice192Title,
+    objective: strings.justice192Objective,
+  ),
+  PuzzleTextKey.justice193 => (
+    title: strings.justice193Title,
+    objective: strings.justice193Objective,
+  ),
+  PuzzleTextKey.justice194 => (
+    title: strings.justice194Title,
+    objective: strings.justice194Objective,
+  ),
+  PuzzleTextKey.justice195 => (
+    title: strings.justice195Title,
+    objective: strings.justice195Objective,
+  ),
+  PuzzleTextKey.justice196 => (
+    title: strings.justice196Title,
+    objective: strings.justice196Objective,
+  ),
+  PuzzleTextKey.justice197 => (
+    title: strings.justice197Title,
+    objective: strings.justice197Objective,
+  ),
+  PuzzleTextKey.justice198 => (
+    title: strings.justice198Title,
+    objective: strings.justice198Objective,
+  ),
+  PuzzleTextKey.justice199 => (
+    title: strings.justice199Title,
+    objective: strings.justice199Objective,
+  ),
+  PuzzleTextKey.justice200 => (
+    title: strings.justice200Title,
+    objective: strings.justice200Objective,
+  ),
   PuzzleTextKey.chariot161 => (
     title: strings.chariot161Title,
     objective: strings.chariot161Objective,
@@ -780,6 +860,7 @@ String rankedPieceName(AppLocalizations strings, Suit suit, int value) =>
       7 => 'seven',
       8 => 'eight',
       9 => 'nine',
+      10 => 'ten',
       _ => 'five',
     }, suitName(strings, suit));
 

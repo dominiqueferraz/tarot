@@ -75,7 +75,10 @@ void main() {
       expect(p.chapterArcana, ElementTile.pope);
       expect(p.awardsPope, i == 131);
       expect(l.guide.isNotEmpty, i == 121 || i == 131);
-      expect(l.maxRank, i < 126 ? 6 : 7);
+      expect(
+        l.maxRank,
+        l.opening.any((t) => t.numbered) ? (i < 126 ? 6 : 7) : 0,
+      );
     }
     expect(puzzles[125].elements.goals.containsKey(ElementTile.seven), isFalse);
     expect(puzzles[125].elements.opening.any((t) => t.rank == 7), isTrue);

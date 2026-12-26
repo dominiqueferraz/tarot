@@ -107,18 +107,18 @@ void main() {
     expect(find.text(strings.elementStampedRule), findsOneWidget);
   });
 
-  testWidgets('a chained Two counts toward its rank on the aqueduct board', (
+  testWidgets('a chained Two counts toward its rank in the orchard', (
     tester,
   ) async {
-    final deal = await open(tester, '038');
-    final route = [deal.size.parseCell('F5')];
+    final deal = await open(tester, '080');
+    final route = [deal.size.parseCell('E2')];
     final action = deal.inspect(route)!;
     final chain = [
       for (final wave in action.resolutions)
         if (wave.origin case final at?)
           (wave.refillBefore?.board ?? deal.board)[at].rank,
     ];
-    expect(chain, [3, 2]);
+    expect(chain, [4, 2]);
     final target = deal.level.goals[ElementTile.two]!;
     expect(
       label(strings.elementRankGoalRemaining(strings.helpTwoTitle, target)),
@@ -207,12 +207,12 @@ void main() {
   });
 
   testWidgets('mixed fire leaves the cracked stone intact', (tester) async {
-    final deal = await open(tester, '036');
+    final deal = await open(tester, '044');
     expect(deal.lesson, isNull);
-    final path = ['B3', 'C3', 'C4'].map(deal.size.parseCell).toList();
+    final path = ['B3', 'C3', 'D3'].map(deal.size.parseCell).toList();
     final move = deal.inspect(path)!;
     expect(move.kind, ElementMove.spark);
-    final stone = deal.size.parseCell('C5');
+    final stone = deal.size.parseCell('B4');
     expect(move.cells, isNot(contains(stone)));
     final before = strings.labelWithDetail(
       deal.size.cellLabel(stone),

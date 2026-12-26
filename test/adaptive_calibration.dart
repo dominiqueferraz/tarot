@@ -3,7 +3,8 @@ import 'dart:isolate';
 import 'dart:math';
 
 import 'package:tarot_squared/fool/element_deal.dart';
-import 'package:tarot_squared/fool/element_level.dart' show ElementTile;
+import 'package:tarot_squared/fool/element_level.dart'
+    show Companion, ElementTile;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
@@ -259,6 +260,7 @@ class TrialDeal extends ElementDeal {
         final path = player.choose(
           view,
           escort: visibleEscort(this),
+          magpie: animal == Companion.magpie,
           rejected: rejected,
         );
         if (path == null || rejected.length >= 32) {

@@ -269,6 +269,36 @@ enum ChapterPanorama {
     Color(0xFFE6EFF7),
     Rect.fromLTRB(1510, 120, 2586, 735),
     Rect.fromLTRB(1378, 187, 2206, 667),
+  ),
+  tollBridge(
+    181,
+    Color(0xFFFDEDD2),
+    Rect.fromLTRB(1535, 120, 2705, 735),
+    Rect.fromLTRB(1398, 187, 2298, 667),
+  ),
+  assayOffice(
+    186,
+    Color(0xFFFFEFD5),
+    Rect.fromLTRB(1437, 120, 2607, 735),
+    Rect.fromLTRB(1322, 187, 2222, 667),
+  ),
+  royalMint(
+    191,
+    Color(0xFFFEEDD8),
+    Rect.fromLTRB(1472, 120, 2642, 735),
+    Rect.fromLTRB(1349, 187, 2249, 667),
+  ),
+  tribunal(
+    196,
+    Color(0xFFFDEDD2),
+    Rect.fromLTRB(1439, 120, 2609, 735),
+    Rect.fromLTRB(1324, 187, 2224, 667),
+  ),
+  seal(
+    200,
+    Color(0xFFFEEED4),
+    Rect.fromLTRB(1439, 120, 2609, 735),
+    Rect.fromLTRB(1324, 187, 2224, 667),
   );
 
   const ChapterPanorama(this.start, this.paperColor, this.near, this.wide);
@@ -289,10 +319,11 @@ enum ChapterPanorama {
     return 'assets/art/panoramas/${chapter.setting(start)}$suffix.webp';
   }
 
-  Rect get previewCrop {
+  Rect previewCrop({required bool hasStars}) {
     const ratio = ChapterPainting.aspectRatio;
     final height = math.max(near.width / (ratio * .92), near.height / .78);
-    final top = (near.center.dy - height * .46).clamp(
+    final center = chapter == ChapterPainting.justice && !hasStars ? .5 : .46;
+    final top = (near.center.dy - height * center).clamp(
       0.0,
       sheet.height - height,
     );

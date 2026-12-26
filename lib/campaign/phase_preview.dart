@@ -72,6 +72,7 @@ class PhasePreview extends StatelessWidget {
                       foregroundPainter: _SceneFrame(chapter),
                       child: PaintedPuzzleScene(
                         key: const Key('phase-scene'),
+                        hasStars: bestStars != null,
                         level: level!,
                       ),
                     ),

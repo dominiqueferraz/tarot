@@ -136,6 +136,8 @@ void main() {
   atG2[9] = {...atG2[6]!, 'D5'};
   atC4[8] = {...atC4[4]!, 'C1', 'C7', 'F4'};
   atG2[8] = {...atG2[4]!, 'D2', 'G5'};
+  atC4[10] = {...atC4[8]!, 'G4', 'H4', 'C8'};
+  atG2[10] = {...atG2[8]!, 'A2', 'B2', 'C2', 'G6', 'G7', 'G8'};
   atC4[7] = atC4[3]!.union(atC4[4]!);
   atG2[7] = atG2[3]!.union(atG2[4]!);
   final numberedCards = {
@@ -147,6 +149,7 @@ void main() {
     ElementTile.seven,
     ElementTile.eight,
     ElementTile.nine,
+    ElementTile.ten,
     for (final suit in [
       ElementTile.wand,
       ElementTile.cup,
@@ -263,6 +266,7 @@ void main() {
             card.rank > 4 ? fixture(maxRank: card.rank) : puzzle,
           );
           final pips = [
+            'F1',
             'E1',
             'D1',
             'C1',
@@ -272,7 +276,7 @@ void main() {
             'B2',
             'B3',
             'C3',
-          ].skip(9 - card.rank).map(at);
+          ].skip(10 - card.rank).map(at);
           for (final cell in pips) {
             deal.board[cell] = suit;
           }
@@ -440,6 +444,7 @@ void main() {
         ElementTile.press ||
         ElementTile.empress ||
         ElementTile.lead ||
+        ElementTile.justice ||
         ElementTile.chariot ||
         ElementTile.lovers ||
         ElementTile.emperor ||

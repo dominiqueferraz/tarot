@@ -44,7 +44,7 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(44));
+      expect(assets, hasLength(49));
     },
   );
 
@@ -52,6 +52,9 @@ void main() {
     'the Lovers and Chariot resolve full artwork at phone and tablet densities',
     () async {
       final assets = {
+        Art.walkingJustice.path: Art.walkingJustice.rasterSize,
+        Art.magpie.path: Art.magpie.rasterSize,
+        ChapterPainting.justice.pathAsset: const Size(1024, 2048),
         Art.walkingChariot.path: Art.walkingChariot.rasterSize,
         Art.foalTeam.path: Art.foalTeam.rasterSize,
         Art.foals.path: Art.foals.rasterSize,

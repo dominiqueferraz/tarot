@@ -1716,10 +1716,13 @@ Future<void> replayElementChapter(
         puzzle.awardsEmperor ||
         puzzle.awardsPope ||
         puzzle.awardsLovers ||
-        puzzle.awardsChariot) {
+        puzzle.awardsChariot ||
+        puzzle.awardsJustice) {
       final award = find.byKey(
         Key(
-          puzzle.awardsChariot
+          puzzle.awardsJustice
+              ? 'justice-acquisition'
+              : puzzle.awardsChariot
               ? 'chariot-acquisition'
               : puzzle.awardsLovers
               ? 'lovers-acquisition'

@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart' show Companion;
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_calibration.dart';
@@ -47,6 +48,7 @@ void main() {
               final path = player.choose(
                 v,
                 escort: visibleEscort(d),
+                magpie: d.animal == Companion.magpie,
                 rejected: rejected,
                 considered: noticed,
               );

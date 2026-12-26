@@ -93,7 +93,13 @@ enum ElementTile {
   wand9('W9', wand, 9),
   cup9('C9', cup, 9),
   sword9('S9', sword, 9),
-  coin9('O9', coin, 9);
+  coin9('O9', coin, 9),
+  justice('U'),
+  ten('X', null, 10),
+  wand10('W10', wand, 10),
+  cup10('C10', cup, 10),
+  sword10('S10', sword, 10),
+  coin10('O10', coin, 10);
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -133,6 +139,7 @@ enum ElementTile {
     7 => seven,
     8 => eight,
     9 => nine,
+    10 => ten,
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
@@ -162,7 +169,7 @@ enum ElementTile {
       values.firstWhere((card) => card.cardSuit == this && card.rank == rank);
   ElementTile? get grown {
     if (pip) return filledCard(2);
-    if (!numbered || rank >= 9) return null;
+    if (!numbered || rank >= 10) return null;
     if (cardSuit case final suit?) return suit.filledCard(rank + 1);
     return values.firstWhere(
       (tile) => tile.cardSuit == null && tile.rank == rank + 1,
@@ -175,7 +182,17 @@ enum ElementTile {
   );
 }
 
-enum Companion { puppy, kitten, owlet, eaglet, ram, elephant, serpents, foals }
+enum Companion {
+  puppy,
+  kitten,
+  owlet,
+  eaglet,
+  ram,
+  elephant,
+  serpents,
+  foals,
+  magpie,
+}
 
 class ElementLevel {
   static const stagedSupplyLimit = 15;
@@ -209,6 +226,11 @@ class ElementLevel {
        goals = Map.unmodifiable(
          (data['goals'] as Map<String, dynamic>).map(
            (key, value) => MapEntry(ElementTile.read(key), value as int),
+         ),
+       ),
+       stains = Set.unmodifiable(
+         ((data['ink'] as List?) ?? const []).cast<String>().map(
+           size.parseCell,
          ),
        ),
        companion = data['activeCompanion'] as Companion?,
@@ -248,6 +270,9 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
+      throw const FormatException('Ink needs a free suit card.');
+    }
     for (final entry in triangles.entries) {
       final cell = entry.key;
       final outlet = size.cellAt(
@@ -336,7 +361,7 @@ class ElementLevel {
                           stagedSupplyLimit,
                 )) ||
         guide.any((path) => path.isEmpty) ||
-        !{0, 3, 4, 5, 6, 7, 8, 9}.contains(maxRank) ||
+        !{0, 3, 4, 5, 6, 7, 8, 9, 10}.contains(maxRank) ||
         saltEvery < 0 ||
         saltStock != null &&
             (saltEvery == 0 || stagedRefills || saltStock! < 2) ||
@@ -395,6 +420,7 @@ class ElementLevel {
     : goals = Map.unmodifiable(targets),
       size = source.size,
       opening = source.opening,
+      stains = source.stains,
       companion = source.companion,
       start = source.start,
       homeCell = source.homeCell,
@@ -430,6 +456,7 @@ class ElementLevel {
 
   final BoardSize size;
   final List<ElementTile> opening;
+  final Set<int> stains;
   final Companion? companion;
   final int? start;
   final int? homeCell, secondStart;

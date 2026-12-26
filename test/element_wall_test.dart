@@ -92,6 +92,12 @@ void main() {
     data['lesson'].add('B4');
     data['goals']['#'] = 2;
     data['goals']['3'] = 1;
+    final gasworks = (source['puzzles'] as List).singleWhere(
+      (p) => p['id'] == '036',
+    );
+    gasworks['saltEvery'] = 5;
+    gasworks['board'][2] = '>au..W<';
+    gasworks['board'][3] = 'WOaCOCC';
     catalog = PuzzleCatalog.parse(jsonEncode(source));
   });
 

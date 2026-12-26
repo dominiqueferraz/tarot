@@ -17,7 +17,7 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ### Companion goals
 
-The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide.
+The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide. Justice keeps the scheduled magpie debut at 182 for its diagonal Coin route. The opening at 181 is an unguided reprise of Advance.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|
@@ -29,6 +29,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | Pope | 122 | 128, 134, 139 | Elephant |
 | Lovers | 142 | 148, 155, 158 | Two serpents |
 | Chariot | 162 | 168, 174, 178 | Two foals |
+| Justice | 182 | 188, 194, 198 | Magpie |
 
 ### Playable Fool schedule
 
@@ -37,7 +38,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | 001 | Board, suit traces and squares. Trace two adjacent Wands, then draw the Cups square the fall completes and a large Swords rectangle. Squares and rectangles of any width and height use the same corner rule. Clearing Cups advances the goal. Free play begins after the three guided strokes. |
 | 002 | Fixed hatched obstacles. Sweep Swords around the obstacle. |
 | 004 | Triangular hatches. The optional Swords trace slides a Wand into a rectangle corner. The two suits have independent quotas. |
-| 005 | Blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
+| 005 | Repeat the slide as blank and numbered cards enter the opening and supply. End a matching suit trace in a blank to create a tappable Two or Three. Tap the first Two beside a blank to turn it into a single Sword. Fire a Three into a Two. Watch the Two fall with the refill and fire from its landing cell in the same move. Close a small Cups square to fire the newly formed Two, then a Swords rectangle to fire matching cards. |
 | 010 | Three suit quotas on the same board. |
 | 011 | Fresh Salt enters the opening and refill. Trace grains at three stages, share one hit across side-connected Salt, fire Twos and close a Salt square to hit every grain. |
 | 016 | Diamonds and [Purification](mechanics.md#playable-fool-prologue). Close a Cups diamond to hit Salt inside and across the board. |
@@ -95,9 +96,9 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 | Level | First playable appearance |
 |---|---|
 | 101 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
-| 102–110 | Practise opening gaps with existing blasts. |
+| 102–110 | Alternate linked Iron with ice, roots and open routes. |
 | 111 | The Emperor and Order. Award the trump on the first clear. |
-| 112–119 | Compare individual shots with calling Order. |
+| 112–119 | Revisit Order at 112 and 118 among other trumps. |
 | 120 | Encounter. Open the road for the first orchard cart. |
 
 ### Playable Pope schedule
@@ -107,11 +108,11 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 | Level | First appearance or milestone |
 |---|---|
 | 121 | Tin. A guided Two strikes Tin in line with Copper. |
-| 122–125 | Collect metals before the Copper cools into Coins. |
+| 122–125 | Escort the elephant with Tin at 122, then alternate earlier elements and powers. |
 | 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
-| 127–130 | Fill a blank, use Grow and time the pour. |
+| 127–130 | Try Seven again at 127 and bring back Tin with the elephant at 128. |
 | 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
-| 132–139 | Aim the repeat through falling pieces, Iron and the hoist. Revisit the Popess and the Emperor. |
+| 132–139 | Repeat a shot after the fall at 132. Combine Rite with ice at 133 and a cracked blank at 138. |
 | 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
 
 ### Playable Lovers schedule
@@ -121,9 +122,10 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 | Level | First appearance or milestone |
 |---|---|
 | 141 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
-| 142–145 | Choose between direct hits and reflected hits on different shorelines. |
-| 146 | Eight raises the rank limit. Show one in play as an optional shot. Free opening. |
-| 147–150 | Make long traces or build chains around the landings. |
+| 142–145 | Practise Silver at 142, then alternate older obstacles before Ink. |
+| 146 | Ink. Suggest A3–B3 to clear B4. |
+| 147 | Eight raises the rank limit. Offer a free choice of opening with an Eight at D3. |
+| 148–150 | Make long traces or build chains around the landings. |
 | 151 | The Lovers and Attraction. Offer a drag from a Five to the heart. Award the card on the first clear even if the suggestion was skipped. |
 | 152–159 | Mix earlier trumps, elements and obstacles into open deals. |
 | 160 | The River Dance. Finish a regular deal with its own painting. |
@@ -138,7 +140,22 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 | 162 | Guide the foals into the two harnesses. |
 | 166 | Nine. Offer the shot at D4. |
 | 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
+| 173 | Contain Ink beside a delivery lane. |
 | 180 | The Map Case. Deliver the cargo at the harbour. |
+
+### Playable Justice schedule
+
+The magpie finds a light coin on the toll bridge. Justice follows the ledgers through the assay office and mint to the tribunal. [Level notes](levels/08-justice.md) · [Rules](mechanics.md#playable-justice)
+
+| Level | First appearance or milestone |
+|---|---|
+| 181 | Bring Lead to the toll bridge and begin collecting Justice fragments. |
+| 182 | The magpie flies over Coins, including diagonally. |
+| 186 | Ten raises the rank limit. Offer the shot at F4. |
+| 191 | Equalize. Suggest tapping Justice at E4. The first clear earns Justice for the album and reserve. |
+| 192 | Use Equalize with the Pope or save it. |
+| 198 | Combine Equalize with a magpie route and the Popess. |
+| 200 | Return the keeper’s seal. |
 
 ### Ranked campaign schedule
 

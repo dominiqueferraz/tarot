@@ -10,16 +10,21 @@ import 'chapter_panorama.dart';
 typedef _GameplayStage = ({Rect stage, Rect window, Rect? header});
 
 class PaintedPuzzleScene extends StatelessWidget {
-  const PaintedPuzzleScene({required this.level, super.key});
+  const PaintedPuzzleScene({
+    required this.level,
+    required this.hasStars,
+    super.key,
+  });
 
   static const aspectRatio = 1.85;
 
   final int level;
+  final bool hasStars;
 
   @override
   Widget build(BuildContext context) {
     final panorama = ChapterPanorama.forLevel(level);
-    final crop = panorama.previewCrop;
+    final crop = panorama.previewCrop(hasStars: hasStars);
     return ClipRRect(
       borderRadius: BorderRadius.circular(9),
       child: ColoredBox(

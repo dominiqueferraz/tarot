@@ -34,6 +34,7 @@ class ArcanaReserve {
     ElementTile.pope,
     ElementTile.lovers,
     ElementTile.chariot,
+    ElementTile.justice,
   ];
 
   static const debut = '022';
@@ -62,7 +63,6 @@ class ArcanaReserve {
   ({double chance, ElementTile? card, bool teachWheel})? resolve(
     ElementStroke stroke,
     List<ElementTile> earned, {
-    required ElementTile? chapterCard,
     bool halfRate = false,
     bool firstFillLesson = false,
   }) {
@@ -76,7 +76,7 @@ class ArcanaReserve {
     ElementTile? card;
     var teachWheel = false;
     if (chance == 100 || _random.nextInt(100 * scale) < chance * scale) {
-      card = drawCard(earned, chapterCard, _random);
+      card = drawCard(earned, _random);
       _counts[card] = count(card) + 1;
       if (_wheelAwards < 2) {
         _wheelAwards++;
@@ -89,18 +89,27 @@ class ArcanaReserve {
   }
 
   @visibleForTesting
-  static T drawCard<T extends Object>(
-    List<T> earned,
-    T? chapterCard,
-    Random random,
-  ) {
-    if (earned.length == 1) return earned.single;
-    if (chapterCard == null || !earned.contains(chapterCard)) {
-      return earned[random.nextInt(earned.length)];
-    }
-    if (random.nextBool()) return chapterCard;
-    final others = earned.where((card) => card != chapterCard).toList();
-    return others[random.nextInt(others.length)];
+  static T drawCard<T extends Object>(List<T> earned, Random random) {
+    final cards = earned.toSet().toList();
+    return cards.length == 1
+        ? cards.single
+        : cards[random.nextInt(cards.length)];
+  }
+
+  static bool supports(ElementDeal deal, ElementTile card) {
+    final level = deal.level;
+    return switch (card) {
+      ElementTile.justice => level.maxRank > 0,
+      ElementTile.chariot =>
+        level.hasTin ||
+            level.hasSilver ||
+            level.hasLead ||
+            level.saltEvery > 0 ||
+            level.sulfurEvery > 0 ||
+            level.copperEvery > 0 ||
+            level.opening.any((t) => t.traceableElement || t.isIron),
+      _ => true,
+    };
   }
 
   int? placeRandomly(ElementDeal deal, ElementTile card) {
@@ -113,7 +122,11 @@ class ArcanaReserve {
 
   @visibleForTesting
   bool place(ElementDeal deal, int cell, ElementTile card) {
-    if (count(card) == 0 || !deal.canPlaceArcana(cell)) return false;
+    if (count(card) == 0 ||
+        !supports(deal, card) ||
+        !deal.canPlaceArcana(cell)) {
+      return false;
+    }
     deal.board[cell] = card;
     _counts[card] = count(card) - 1;
     _persist();

@@ -362,7 +362,14 @@ void main() {
   test(
     'blind snapshots collapse indistinguishable stages and hide future lessons',
     () {
-      final deal = ElementDeal(puzzles.last);
+      final deal = ElementDeal(
+        puzzles.lastWhere(
+          (p) =>
+              p.elements.guide.isEmpty &&
+              p.elements.suggestions.isEmpty &&
+              p.masked.every((cell) => cell >= 6),
+        ),
+      );
       deal.board.setAll(0, [
         ElementTile.settling,
         ElementTile.legacyFresh,

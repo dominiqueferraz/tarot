@@ -30,6 +30,27 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('rotation checkpoints keep the old obstacles until restart', () {
+    for (final (id, version, stains, companion) in [
+      ('147', 36, 0, false),
+      ('194', 35, 2, true),
+      ('194', 36, 2, false),
+    ]) {
+      final index = int.parse(id) - 1;
+      final active = ActiveDeal.restore(
+        '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        index,
+        null,
+      )!;
+      expect(active.elements.stains, hasLength(stains));
+      expect(active.elements.level.hasCompanion, companion);
+      active.restart();
+      expect(active.elements.stains, hasLength(id == '147' ? 1 : 0));
+      expect(active.elements.level.hasCompanion, id == '194');
+    }
+  });
+
   test(
     'resume reproduces a pending pair cooldown and preserves older deals',
     () async {
@@ -99,6 +120,47 @@ void main() {
     }
   });
 
+  test('a pre-plan save keeps its numbers and escort until retry', () {
+    for (final version in [41, 42]) {
+      final active = ActiveDeal.restore(
+        '[14,"194",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        193,
+        null,
+      )!;
+      expect(active.elements.level.hasCompanion, version == 41);
+      expect(active.elements.level.maxRank, 10);
+      expect(active.elements.level.stones, isNotEmpty);
+      active.restart();
+      expect(active.elements.level.maxRank, 0);
+      expect(active.elements.level.hasLead, isTrue);
+    }
+  });
+
+  test('element rotation preserves the previous board until retry', () {
+    final active = ActiveDeal.restore(
+      '[14,"116",[],null,40,0,0,0,0,0,"standard",0,0,0]',
+      catalog,
+      115,
+      null,
+    )!;
+    final original = active.elements.level;
+    expect(
+      original.goals.keys,
+      containsAll([ElementTile.salt, ElementTile.sulfur]),
+    );
+    active.restart();
+    expect(active.elements.level.maxRank, 0);
+    final revised = catalog.savedDealPuzzle(catalog.puzzles[115], 42).elements;
+    expect(
+      revised.goals.keys,
+      unorderedEquals([ElementTile.four, ElementTile.iron]),
+    );
+    expect(revised.saltEvery, 0);
+    expect(revised.sulfurEvery, 0);
+    expect(revised.opening.any((tile) => tile.grain || tile.isSulfur), isFalse);
+  });
+
   test('a saved rank goal becomes a suit goal only on retry', () {
     final active = ActiveDeal.restore(
       '[13,"073",[],null,22,0,0,0,0,0,"standard",0,0,0]',
@@ -109,7 +171,10 @@ void main() {
     expect(active.elements.level.goals[ElementTile.three], 6);
     expect(active.elements.level.goals, isNot(contains(ElementTile.sword)));
     active.restart();
-    expect(active.elements.level.goals[ElementTile.sword], 13);
+    expect(
+      active.elements.level.goals[ElementTile.sword],
+      catalog.puzzles[72].elements.goals[ElementTile.sword],
+    );
     expect(active.elements.level.goals, isNot(contains(ElementTile.three)));
   });
 
@@ -537,7 +602,7 @@ void main() {
   );
 
   test('a saved diamond refill survives migration and another save', () async {
-    final puzzle = catalog.puzzles[17];
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[17], 42);
     final old = ElementDeal(puzzle, legacyDiamondMoves: 6);
     final current = ElementDeal(puzzle);
     final actions = <List<Object>>[];
@@ -603,24 +668,30 @@ void main() {
     expect(restored.legacyFireMoves, 2);
   });
 
-  test('square-hatch saves keep their original lanes until retry', () {
+  test('saved deals keep their original hatch lanes until retry', () {
     for (final (index, puzzle) in catalog.puzzles.indexed) {
       if (puzzle.elements.triangles.isEmpty) continue;
       final id = puzzle.id;
       final version = switch (id) {
+        '193' => 36,
         '036' || '043' || '055' => 13,
         '004' || '007' || '014' || '019' || '029' || '163' || '173' => 31,
         _ => 14,
       };
       final active = ActiveDeal.restore(
-        version == 31
-            ? '[14,"$id",[],null,31,0,0,0,0,0,"standard",0,0,0]'
+        version >= 31
+            ? '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]'
             : '[9,"$id",[],null,$version,0,0,0,0,0]',
         catalog,
         index,
         null,
       )!;
-      expect(active.elements.level.triangles, isEmpty);
+      if (id == '193') {
+        expect(active.elements.level.triangles, puzzle.elements.triangles);
+        expect(active.elements.stains, hasLength(3));
+      } else {
+        expect(active.elements.level.triangles, isEmpty);
+      }
       active.restart();
       expect(active.elements.level.triangles, isNotEmpty);
     }
@@ -632,7 +703,7 @@ void main() {
     final active = ActiveDeal(puzzle, (value) async {
       checkpoint = value;
     }, refillRandom: Random(93));
-    final first = [puzzle.size.parseCell('B6')];
+    final first = active.elements.options().first.path;
     expect(active.elements.play(first), isTrue);
     active.move(first);
     await active.pending;

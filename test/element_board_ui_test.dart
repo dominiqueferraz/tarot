@@ -293,7 +293,7 @@ void main() {
     }
   });
 
-  for (final level in ['088', '142']) {
+  for (final level in ['129', '142']) {
     testWidgets(
       'element symbols update the board and goals and survive relaunch on $level',
       (tester) async {
@@ -316,10 +316,8 @@ void main() {
         }
 
         void verifySigns(bool visible) {
-          for (final area in [
-            find.byKey(const Key('element-board')),
-            find.byType(ElementGoals),
-          ]) {
+          final board = find.byKey(const Key('element-board'));
+          for (final area in [board, find.byType(ElementGoals)]) {
             final elements = find.descendant(
               of: area,
               matching: find.byWidgetPredicate(
@@ -334,13 +332,13 @@ void main() {
                   .map((w) => w.tile.base)
                   .toSet(),
               {
-                ElementTile.salt,
                 ElementTile.sulfur,
-                if (level == '142')
-                  ElementTile.silver
-                else ...{
+                if (level == '142') ...{
+                  ElementTile.salt,
+                  ElementTile.silver,
+                } else ...{
                   ElementTile.copperOre,
-                  ElementTile.mercury,
+                  if (area == board) ElementTile.mercury,
                 },
               },
             );
@@ -557,11 +555,14 @@ void main() {
       126: [HelpMechanic.elementSeven],
       131: [HelpMechanic.elementPope],
       141: [HelpMechanic.elementSilver],
-      146: [HelpMechanic.elementEight],
+      146: [HelpMechanic.elementInk],
+      147: [HelpMechanic.elementEight],
       151: [HelpMechanic.elementLovers],
       161: [HelpMechanic.elementLead],
       166: [HelpMechanic.elementNine],
       171: [HelpMechanic.elementAdvance],
+      186: [HelpMechanic.elementTen],
+      191: [HelpMechanic.elementEqualize],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -693,11 +694,12 @@ void main() {
       final start = moves();
       await trace('B4 C4 D4');
       expect(moves(), start);
-      await trace('B6');
-      await trace('B3 B4');
-      expect(moves(), start - 2);
-      await trace('B3 H3 H6 B6 B3');
-      expect(moves(), start - 3);
+      for (final step in ['A5 B5', 'C7 B7 A7', 'G4', 'G5 H5', 'B6 C6']) {
+        await trace(step);
+      }
+      expect(moves(), start - 5);
+      await trace('B3 G3 G6 B6 B3');
+      expect(moves(), start - 6);
     },
   );
 
@@ -781,7 +783,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '180',
+        unlockedPuzzle: '200',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -830,11 +832,14 @@ void main() {
       s.foundrySeven,
       s.foundryRite,
       s.loversSilver,
+      s.justiceInk,
       s.loversEight,
       s.loversAttraction,
       s.chariotLead,
       s.chariotNine,
       s.chariotAdvance,
+      s.justiceTen,
+      s.justiceEqualize,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

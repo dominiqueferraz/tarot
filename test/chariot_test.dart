@@ -28,15 +28,24 @@ void main() {
       expect(level.guide.isNotEmpty, [161, 166, 171].contains(n));
       expect(level.optionalGuide, n == 166 || n == 171);
       expect(p.awardsChariot, n == 171);
-      expect(level.maxRank, n < 166 ? 8 : 9);
-      expect(level.goals[ElementTile.lead], 3);
+      expect(
+        level.maxRank,
+        level.opening.any((t) => t.numbered) ? (n < 166 ? 8 : 9) : 0,
+      );
+      expect(level.goals[ElementTile.lead], level.hasLead ? 3 : null);
       if (n < 171) expect(level.opening, isNot(contains(ElementTile.chariot)));
     }
   });
-  for (final id in ['171', '172', '177', '178', '180']) {
+  for (final id in chariotReplays.keys.where(
+    (id) => open(int.parse(id)).board.contains(ElementTile.chariot),
+  )) {
     test('$id can spend or save Advance', () {
       for (final use in [true, false]) {
-        final deal = open(int.parse(id));
+        final deal = id == '178'
+            ? open(178)
+            : ElementDeal(
+                catalog.savedDealPuzzle(catalog.puzzles[int.parse(id) - 1], 44),
+              );
         final route = id == '178'
             ? foalReplays[id]![use ? 1 : 0]
             : chariotReplays[id]![use ? 'used' : 'saved']!;

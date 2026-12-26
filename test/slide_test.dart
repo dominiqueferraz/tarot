@@ -100,7 +100,7 @@ void main() {
       final d = ElementDeal(gasworks);
       final at = d.size.parseCell;
       final before = List.of(d.board);
-      expect(d.play('B3 C3 C4'.split(' ').map(at).toList()), isTrue);
+      expect(d.play([at('B3'), at('B2')]), isTrue);
       expect(d.level.crossesHatch(d.fallRows), isTrue);
       expect(d.level.fallSource(at('B3'), d.fallRows[at('B3')]!), at('A2'));
       expect(d.board[at('B3')], before[at('A2')]);

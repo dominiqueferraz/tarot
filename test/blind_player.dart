@@ -135,7 +135,11 @@ class _Grid {
 
 List<int> _blast(View view, int origin, int i, {required bool estimate}) {
   final size = view.size, w = size.columns, t = view.board[i];
-  final radius = t.rank >= 8 ? 3 : 2;
+  final radius = t.rank == 10
+      ? max(w, size.rows)
+      : t.rank >= 8
+      ? 3
+      : 2;
   final hits = [i];
   if (estimate) {
     for (var dy = -radius; dy <= radius; dy++) {
@@ -145,7 +149,7 @@ List<int> _blast(View view, int origin, int i, {required bool estimate}) {
         final reaches = switch (t.rank) {
           2 => a + b == 1,
           3 => a == 1 && b == 1,
-          4 || 8 => cross,
+          4 || 8 || 10 => cross,
           5 => max(a, b) == 1,
           6 || 9 => a == b && a > 0,
           _ => cross || a == 1 && b == 1,
@@ -250,6 +254,7 @@ final class BlindPlayer {
     bool flight,
     bool elements,
     bool pair, {
+    bool magpie = false,
     bool onlyMove = false,
   }) {
     final grid = view.size;
@@ -263,7 +268,14 @@ final class BlindPlayer {
     List<int>? best;
     var score = urgent ? double.negativeInfinity : 0.0;
     void search(List<int> path, int target, Tile? first, bool flew) {
-      for (final next in grid.neighbours(path.last)) {
+      final last = path.last;
+      for (final next in [
+        ...grid.neighbours(last),
+        if (magpie)
+          for (final dx in [-1, 1])
+            for (final dy in [-1, 1])
+              ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
+      ]) {
         if (path.contains(next)) continue;
         if (next == target) {
           if (first != null || path.length == 1) {
@@ -275,6 +287,7 @@ final class BlindPlayer {
         }
         if (path.length > _skill.depth) continue;
         final tile = board[next];
+        if (magpie && tile != Tile.coin) continue;
         if (flight &&
             !flew &&
             (tile == Tile.water || tile.isIron || tile == Tile.stone)) {
@@ -312,6 +325,7 @@ final class BlindPlayer {
 
   List<int>? choose(
     View view, {
+    bool magpie = false,
     ({int start, int home, bool flight, bool elements, bool pair})? escort,
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
@@ -334,6 +348,7 @@ final class BlindPlayer {
         escort.flight,
         escort.elements,
         escort.pair,
+        magpie: magpie,
       );
       if (route != null) {
         considered?.add(route);
@@ -566,6 +581,11 @@ final class BlindPlayer {
       final t = board[i];
       if (t.numbered) {
         considerCard(i, i);
+      } else if (t == Tile.justice) {
+        final targets = board
+            .where((card) => card.numbered && card.rank < view.rank)
+            .length;
+        if (targets > 0) consider([i], const [], setup: targets * .6);
       } else if (t == Tile.chariot) {
         consider(
           [i],
@@ -690,6 +710,7 @@ final class BlindPlayer {
         escort.flight,
         escort.elements,
         escort.pair,
+        magpie: magpie,
         onlyMove: true,
       );
       if (fallback != null) considered?.add(fallback);

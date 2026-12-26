@@ -9,6 +9,7 @@ bool sweepStroke(
   Offset start,
   Offset end, {
   required bool allowsDiamonds,
+  bool mixedAxes = false,
   required bool Function(int cell) visit,
 }) {
   if (start == end) return false;
@@ -28,12 +29,13 @@ bool sweepStroke(
         final backtrack = cell == previous;
         if (!backtrack &&
             (closed ||
-                size.nextStrokeAxis(
-                      path,
-                      cell,
-                      allowsDiamonds: allowsDiamonds,
-                    ) ==
-                    null ||
+                !mixedAxes &&
+                    size.nextStrokeAxis(
+                          path,
+                          cell,
+                          allowsDiamonds: allowsDiamonds,
+                        ) ==
+                        null ||
                 cell != path.first && path.contains(cell))) {
           continue;
         }

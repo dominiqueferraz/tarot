@@ -127,6 +127,8 @@ class _CompanionTrail extends CustomPainter {
     canvas.scale(1 + .08 * bounce);
     if (occupied && animal == Companion.puppy) {
       _CompanionSprite.occupiedHouse.draw(canvas, sheet, Offset.zero, 92);
+    } else if (occupied && animal == Companion.magpie) {
+      _CompanionSprite.magpieNestFull.draw(canvas, sheet, Offset.zero, 92);
     } else if (occupied && animal == Companion.serpents) {
       _CompanionSprite.pair.draw(canvas, sheet, Offset.zero, 92);
     } else {

@@ -1,56 +1,85 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Justice](08-justice.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
-On the added companion deals with opening trumps, the first two routes take different approaches. The move counts below are observed clears.
+These companion replays show both spending and saving an opening trump. The counts give the moves to win.
 
-| Deal | Opening trump | Used | Saved | Choice |
+| Deal | Opening trump | Used | Saved | First use |
 |---|---|---:|---:|---|
-| 084 | Popess | 21 | 18 | Sweep the row or follow the lower edge to the nest. |
-| 100 | Empress | 17 | 18 | Grow the middle immediately or move the eaglet first. |
-| 108 | Popess | 18 | 22 | Sweep the row or lead the ram toward the Iron. |
-| 118 | Emperor | 16 | 23 | Fire the numbered cards together or spend them individually. |
-| 128 | Empress | 22 | 24 | Grow cards near the route or rely on the elephant’s landings. |
-| 139 | Pope | 22 | 21 | Trigger an echo or keep the blasts away from the Pope. |
-| 158 | Lovers | 10 | 17 | Swap with the Six at A4 or open with Grow. |
-| 158 | Empress | 17 | 10 | Grow before moving either serpent or open with the Lovers. |
+| 040 | Fool | 18 | 21 | F7 on move 3 |
+| 058 | Fool | 17 | 24 | A6 on move 6 |
+| 064 | Fool | 19 | 23 | C8 on move 6 |
+| 064 | Magician | 19 | 23 | F7 on move 13 |
+| 070 | Magician | 22 | 17 | G5 on move 5 |
+| 070 | Popess | 22 | 17 | B5 on move 3 |
+| 084 | Popess | 14 | 21 | A3 on move 3 |
+| 089 | Magician | 15 | 23 | G1 on move 4 |
+| 100 | Empress | 17 | 18 | D5 on move 12 |
+| 108 | Fool | 17 | 18 | F6 on move 5 |
+| 108 | Popess | 17 | 18 | D4 on move 3 |
+| 118 | Emperor | 14 | 20 | E4 on move 3 |
+| 118 | Magician | 14 | 20 | B5 on move 10 |
+| 128 | Magician | 16 | 16 | F6 on move 5 |
+| 134 | Popess | 20 | 24 | F2 on move 6 |
+| 139 | Fool | 17 | 19 | F2 on move 3 |
+| 139 | Popess | 17 | 19 | E3 on move 2 |
+| 142 | Fool | 19 | 16 | D7 on move 13 |
+| 155 | Magician | 16 | 21 | G5 on move 5 |
+| 158 | Empress | 17 | 10 | D2 on move 1 |
+| 158 | Lovers | 10 | 17 | C4 A4 on move 1 |
+| 168 | Fool | 18 | 15 | A5 on move 7 |
+| 174 | Chariot | 13 | 24 | H6 on move 8 |
+| 178 | Chariot | 12 | 11 | D3 on move 2 |
+| 188 | Magician | 15 | 16 | F6 on move 13 |
+| 194 | Chariot | 18 | 17 | H3 on move 2 |
+| 194 | Magician | 18 | 17 | A3 on move 4 |
+| 198 | Justice | 15 | 27 | E7 on move 6 |
+| 198 | Popess | 15 | 27 | G7 on move 3 |
 
-Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#element-pair-cooldown--001180) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
+Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two groups of 256 average players carry practice and pace through the campaign. The player looks for a route toward home using visible squares and its usual attention and trace depth. It gives the animal priority when the other goals are complete or the remaining turns equal or fall below the distance in horizontal and vertical steps. If it finds no other move, it checks for a visible escort route again. The loss report counts an unfinished animal separately. The [campaign audit](#playable-campaign-calibration) includes [escapes](../mechanics.md#companion-goals). These simulations do not measure human success rates.
 
 | Deal | First wins | Holdout wins | Clear rate |
 |---|---:|---:|---:|
 | 003 | 254 | 254 | 99.22% |
-| 009 | 255 | 255 | 99.61% |
-| 017 | 149 | 121 | 52.73% |
-| 022 | 202 | 202 | 78.91% |
-| 026 | 194 | 199 | 76.76% |
-| 033 | 206 | 207 | 80.66% |
-| 040 | 198 | 203 | 78.32% |
+| 009 | 255 | 254 | 99.41% |
+| 017 | 141 | 124 | 51.76% |
+| 022 | 213 | 197 | 80.08% |
+| 026 | 195 | 190 | 75.20% |
+| 033 | 207 | 205 | 80.47% |
+| 040 | 211 | 204 | 81.05% |
 | 047 | 198 | 203 | 78.32% |
-| 052 | 194 | 196 | 76.17% |
-| 058 | 199 | 195 | 76.95% |
-| 064 | 191 | 194 | 75.20% |
-| 070 | 202 | 187 | 75.98% |
+| 052 | 193 | 196 | 75.98% |
+| 058 | 209 | 206 | 81.05% |
+| 064 | 206 | 213 | 81.84% |
+| 070 | 198 | 201 | 77.93% |
 | 077 | 205 | 198 | 78.71% |
-| 084 | 218 | 200 | 81.64% |
-| 089 | 209 | 209 | 81.64% |
-| 100 | 210 | 214 | 82.81% |
-| 103 | 187 | 199 | 75.39% |
-| 108 | 205 | 206 | 80.27% |
-| 113 | 209 | 216 | 83.01% |
-| 118 | 196 | 188 | 75.00% |
-| 122 | 210 | 205 | 81.05% |
-| 128 | 207 | 202 | 79.88% |
-| 134 | 201 | 209 | 80.08% |
-| 139 | 189 | 197 | 75.39% |
-| 142 | 192 | 194 | 75.39% |
-| 148 | 188 | 206 | 76.95% |
-| 155 | 194 | 195 | 75.98% |
+| 084 | 216 | 206 | 82.42% |
+| 089 | 217 | 198 | 81.05% |
+| 100 | 211 | 214 | 83.01% |
+| 103 | 203 | 194 | 77.54% |
+| 108 | 218 | 215 | 84.57% |
+| 113 | 216 | 206 | 82.42% |
+| 118 | 199 | 198 | 77.54% |
+| 122 | 204 | 204 | 79.69% |
+| 128 | 201 | 197 | 77.73% |
+| 134 | 207 | 205 | 80.47% |
+| 139 | 199 | 219 | 81.64% |
+| 142 | 204 | 197 | 78.32% |
+| 148 | 208 | 205 | 80.66% |
+| 155 | 213 | 205 | 81.64% |
 | 158 | 204 | 213 | 81.45% |
+| 162 | 214 | 199 | 80.66% |
+| 168 | 209 | 224 | 84.57% |
+| 174 | 212 | 220 | 84.38% |
+| 178 | 216 | 205 | 82.23% |
+| 182 | 208 | 205 | 80.66% |
+| 188 | 212 | 213 | 83.01% |
+| 194 | 193 | 214 | 79.49% |
+| 198 | 203 | 189 | 76.56% |
 
 ## Where things live
 
@@ -58,15 +87,121 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
 Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
 
+## Mechanic rotation
+
+The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
+
+The 200 levels use 178 distinct sets. Adjacent sets change 196 times in 199 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
+
+| Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
+|---|---:|---:|---:|---:|
+| Stone | 12 | 16 | 34/145 | 38/145 |
+| Ice | 7 | 8 | 29/120 | 36/120 |
+| Roots | 8 | 8 | 26/95 | 30/95 |
+| Iron | 10 | 10 | 26/75 | 26/75 |
+| Ink | 7 | 7 | 7/30 | 7/30 |
+
+The comparison uses the 200-board plan before separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Gauge awards are independent of board placement.
+
+| Mechanic | Debut | Previous | Current | Since debut | On 101–200 |
+|---|---:|---:|---:|---:|---:|
+| Companion | 003 | 36 | 36 | 18.2% | 20 |
+| Slide | 004 | 19 | 55 | 27.9% | 29 |
+| Numbered | 005 | 144 | 144 | 73.5% | 57 |
+| Salt | 011 | 112 | 112 | 58.9% | 46 |
+| Fool | 021 | 45 | 48 | 26.7% | 17 |
+| Sulfur | 025 | 101 | 101 | 57.4% | 49 |
+| Stone | 031 | 46 | 54 | 31.8% | 24 |
+| Stamp | 041 | 21 | 34 | 21.2% | 16 |
+| Magician | 046 | 46 | 52 | 33.5% | 26 |
+| Mercury | 051 | 48 | 62 | 41.3% | 35 |
+| Ice | 056 | 36 | 44 | 30.3% | 31 |
+| Popess | 066 | 32 | 36 | 26.7% | 22 |
+| Cracked | 071 | 17 | 25 | 19.2% | 16 |
+| Copper | 076 | 39 | 39 | 31.2% | 28 |
+| Roots | 081 | 34 | 38 | 31.7% | 30 |
+| Empress | 091 | 11 | 12 | 10.9% | 7 |
+| Press | 096 | 10 | 20 | 19.0% | 16 |
+| Iron | 101 | 36 | 36 | 36.0% | 36 |
+| Emperor | 111 | 9 | 10 | 11.1% | 10 |
+| Tin | 121 | 8 | 8 | 10.0% | 8 |
+| Pope | 131 | 7 | 8 | 11.4% | 8 |
+| Silver | 141 | 11 | 11 | 18.3% | 11 |
+| Ink | 146 | 14 | 14 | 25.5% | 14 |
+| Lovers | 151 | 4 | 5 | 10.0% | 5 |
+| Lead | 161 | 8 | 8 | 20.0% | 8 |
+| Chariot | 171 | 10 | 10 | 33.3% | 10 |
+| Justice | 191 | 3 | 4 | 40.0% | 4 |
+
+Numbered cards appear on 144 boards. Of those, 76 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+
+| Variant | All boards | Without a rank goal | On numbered boards 101–200 |
+|---|---:|---:|---:|
+| Stamp | 34 | 13 | 16/57 |
+| Cracked | 25 | 10 | 16/57 |
+| Press | 20 | 7 | 16/57 |
+| Any special blank | 58 | 20 | 30/57 |
+
+### Balance by Arcana
+
+The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours within each Arcana. A change means a different set of mechanics. The same set with different goals is a repeat. None of the repeated sets on adjacent boards also repeats the same set of goals.
+
+| Arcana | Levels | Median | Distinct sets | Changes | Practice focus |
+|---|---|---:|---:|---:|---|
+| Fool | 001–024 | 2 | 12 | 21/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
+| Magician | 025–050 | 4 | 20 | 24/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
+| Popess | 051–075 | 5 | 24 | 24/24 | Pair ice with Mercury, then with walls and slides. |
+| Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
+| Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
+| Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
+| Lovers | 141–160 | 5 | 20 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Chariot | 161–180 | 5 | 20 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
+| Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
+
+The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
+
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Slides and blank variants · 001–200
+
+The [touch harness](../../test/element_touch_replay.dart) replayed all 200 final deals in groups of twenty at 393 × 852 logical pixels with English labels and the engraved deck. Each check entered from the path, opened the preview, played the clear, verified progress and returned to the path. The first group used the full cascade timing checks. The other groups exercised the gestures without inspecting intermediate cascade frames. The iPad simulator check covered the Tribunal launch painting at 196. The [panorama tests](../../test/chapter_panorama_test.dart) checked both gameplay orientations and the five preview baselines.
+
+The [rotation checks](../../test/mechanic_rotation_test.dart) replay winning fills of every special blank type on boards without a rank objective. For example, 045 offers a stamp with Wands and Sulfur goals, 072 offers a cracked blank with Sulfur and Cups, and 107 offers a press with Cups and Swords. The [shape availability check](../../test/shape_availability_test.dart) samples four consecutive experienced-player seeds in each cohort, keeping the 2–8% range for fresh squares after a square.
+
+Across 200 levels, the first group won 39,850 attempts and the holdout group won 39,829. Together they cleared 79,679 of 102,400 attempts (77.81%). Both groups used 256 simulated players with companions active. Every level met its own first-attempt target. The [chapter notes](#where-things-live) show the affected openings and winning routes.
+
+| Target | Levels | Wins | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 26 | 13,254 | 99.56% |
+| Normal | 148 | 60,986 | 80.48% |
+| Hard | 17 | 4,325 | 49.69% |
+| Extra Hard | 9 | 1,114 | 24.18% |
+
+The slide at 005 follows the first example at 004. At 019 and 031 the refill choices stay the same in a different order. On 165, raising Salt from nine to ten brought the clear rate from 85.16% to 77.34%.
+
+After replacing rank goals on 20 boards with special blanks, we replayed the campaign to account for practice carried into later deals. We added one Sword to the target at 088, cut one move each at 097, 104, 144, 154, 159, 175 and 199, and cut two moves at 200. At 129 the 32 refill seeds include two with verified three-star routes. The simulated clear rate there moved from 30.66% to 25.20%.
+
+### Mechanics before objectives · 001–200
+
+The first and holdout groups won 79,915 of 102,400 simulated attempts (78.04%). Every level met its own band. The two groups each used 256 attempts per level with companions active. The 200 move-order checks found winning alternatives on every reference turn in free play. The 393 × 852 English engraved touch replay covered 001–200 in sections. The dedicated iPad simulator also opened 194 with the magpie.
+
+On 129 the first layout met the overall target but made three stars too difficult. The revised opening exposes more Copper and Sulfur. On 188, moving the nest to E3 and opening a Coin route from G3 gave the magpie a choice of direct and delayed arrivals. On 194 both trumps now leave the Lead lanes free. Saved versions through 42 keep their previous deal until retry.
+
+### Earlier equal rotation · 001–200
+
+The two groups won 79,471 of 102,400 simulated first attempts (77.61%), previously 78,810 (76.96%). All 200 levels fell within their individual target bands. Level 181 now opens without a second Advance demonstration. The magpie still debuts at 182. See the [companion results](#companion-playtests).
+
+The engraved English campaign replay passed at 393 × 852 logical pixels with Android styling. After retiring the 181 hint and tuning the last chapter, we replayed 181–200 again at those dimensions. We also checked the opening of 116 on the iPad simulator. This pass did not cover physical devices.
+
+Before this rotation, the English engraved app replay cleared 101–180 on the iPad simulator, including each preview, the winning gestures, progress and return to the path. The [touch harness](../../test/element_touch_replay.dart) used reduced motion and skipped individual cascade frame inspections. This pass did not cover Android. All 200 levels passed the [move-order checks](../../test/element_move_orders_test.dart). A saved deal retains its former board and budget through the current attempt.
 
 ### Element pair cooldown · 001–180
 
@@ -272,6 +407,8 @@ Before the mixed fire revision, the opening Four on 031 left C3 with two studs. 
 
 ### Slide practice
 
+The current sequence starts at 004 and repeats immediately at 005. See the [mechanic plan](mechanic-plan.csv) for every appearance. The table below records the earlier slide study.
+
 The [Fool](00-the-fool.md) introduces a diagonal fall that completes a rectangle. The [Magician](01-the-magician.md) combines it with Sulfur and opposing slopes. The [Chariot](07-the-chariot.md) keeps the slides outside the Lead columns. Each new slope replaces a square hatch. Existing deals keep their original lanes, goals and move limits until retry.
 
 | Level | Feeder → landing | Balance change | Simulated wins out of 512 |
@@ -289,7 +426,7 @@ The [touch harness](../../test/element_touch_replay.dart) replayed these eight d
 
 ### Triangular hatches after 055
 
-These boards reuse existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 is exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
+This earlier study predates the removal of slides at 103, 122 and 147 in the five-mechanic rotation. The original boards reused existing gaps. Each slide has a playable feeder and a distinct landing. The [slide tests](../../test/slide_test.dart) check that winning replays move pieces through every landing. The second slope at 103 was exercised on the recovery route. The [save tests](../../test/resume_deal_test.dart) check that older attempts retain their original lanes until retry.
 
 The [campaign audit](../../test/element_play_calibration_test.dart) ran two groups of 256 average players with ordinary refills and campaign pace. Each revised board met its Normal target of 75–85%. The counts below are simulated first attempts. The [move-order tests](../../test/element_move_orders_test.dart) found a winning alternative at every free decision on the three-star reference clears and verified opposite scoring and goal orders. Chapter replay tables give the individual move counts and losses.
 
@@ -727,7 +864,7 @@ Follow up the two widest ranges and four revised deals with fresh average blind 
 |---|---:|---:|---:|---:|---:|
 | 043 | 141 | 152 | 135 | 134 | 141 |
 | 136 | 374 | 349 | 285 | 406 | 338 |
-| 139 | 244 | 216 | 200 | 225 | 198 |
+| 139 | 244 | 19 | 27 | 225 | 198 |
 | 144 | 328 | 317 | 327 | 293 | 318 |
 | 147 | 351 | 337 | 300 | 361 | 353 |
 | 156 | 339 | 236 | 379 | 338 | 310 |

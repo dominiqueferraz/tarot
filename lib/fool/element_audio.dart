@@ -35,7 +35,7 @@ extension ElementAudio on CascadeSounds {
         start == ElementTile.popessRow
             ? BoardSound.sweepRow
             : BoardSound.sweepColumn,
-      ElementMove.grow => BoardSound.grow,
+      ElementMove.equalize || ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
       ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
@@ -200,6 +200,7 @@ class CompanionSounds {
   static BoardNote arrival(Companion animal) => BoardNote(switch (animal) {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
+    Companion.magpie => BoardSound.magpieCall,
     Companion.owlet => BoardSound.owlHoot,
     Companion.eaglet => BoardSound.eagleCall,
     Companion.ram => BoardSound.ramBleat,
@@ -217,6 +218,7 @@ class CompanionSounds {
     final (sound, onset, pitch) = switch (animal) {
       Companion.puppy => (BoardSound.pawStep, .76, 0),
       Companion.kitten => (BoardSound.pawStep, .72, 5),
+      Companion.magpie => (BoardSound.wingBeat, .43, 6),
       Companion.owlet => (BoardSound.wingBeat, .38, 3),
       Companion.eaglet => (BoardSound.wingBeat, .67, -4),
       Companion.ram => (BoardSound.hoofStep, .76, 0),

@@ -5,6 +5,7 @@ import 'dart:math';
 
 import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'blind_adapter.dart';
@@ -55,6 +56,7 @@ Result playBlind(
       final path = player.choose(
         view,
         escort: visibleEscort(d),
+        magpie: d.animal == Companion.magpie,
         rejected: rejected,
         considered: paths,
       );

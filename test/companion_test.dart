@@ -16,7 +16,7 @@ void main() {
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   List<int> path(ElementDeal deal, String route) =>
       route.split(' ').map(deal.size.parseCell).toList();
-  test('each companion starts with the first roomy free deal, returns three times and stays in its chapter', () {
+  test('each companion starts on schedule, returns three times and stays in its chapter', () {
     final puzzles = catalog.puzzles;
     expect(
       puzzles.where((p) => p.elements.hasCompanion).map((p) => p.id),
@@ -38,6 +38,12 @@ void main() {
         deals.map((p) => p.chapterArcana),
         everyElement(deals.first.chapterArcana),
       );
+      if (animal == Companion.magpie) {
+        expect(deals.first.id, '182');
+        expect(deals.first.elements.guide, isEmpty);
+        expect(deals.first.elements.roomForCompanion, isTrue);
+        continue;
+      }
       expect(
         puzzles.firstWhere(
           (p) =>
@@ -151,6 +157,7 @@ void main() {
             )!.elements;
             expect(resumed.board, d.board);
             expect(resumed.progress, d.progress);
+            expect(resumed.stains, d.stains);
             expect(resumed.animalCell, d.animalCell);
             expect(resumed.homeCell, d.homeCell);
             expect(resumed.secondFoal, d.secondFoal);
@@ -216,9 +223,37 @@ void main() {
     expect(original.level.goals[ElementTile.four], 5);
     active.restart();
     final current = active.elements;
-    expect(current.homeCell, current.size.parseCell('H6'));
+    expect(current.homeCell, current.size.parseCell('F6'));
     expect(current.remaining, 36);
-    expect(current.level.goals[ElementTile.four], 3);
+    expect(current.level.goals[ElementTile.four], 5);
+  });
+  test('rotation saves retain the previous board until restart', () {
+    for (final version in [37, 38]) {
+      final active = ActiveDeal.restore(
+        '[14,"103",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        102,
+        null,
+      )!;
+      expect(active.elements.level.triangles, isNotEmpty);
+      expect(active.elements.level.hasCompanion, version == 37);
+      active.restart();
+      expect(active.elements.level.triangles, isEmpty);
+    }
+  });
+  test('current ordinary saves keep companions off across the campaign', () {
+    final originals = PuzzleCatalog.parse(source, companions: false);
+    for (final (i, puzzle) in catalog.puzzles.indexed) {
+      if (!puzzle.elements.hasCompanion) continue;
+      final ordinary = catalog.savedDealPuzzle(puzzle, 44);
+      expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
+      expect(
+        ordinary.elements.opening,
+        originals.puzzles[i].elements.opening,
+        reason: puzzle.id,
+      );
+      expect(ordinary.limit, originals.puzzles[i].limit, reason: puzzle.id);
+    }
   });
   test('earlier campaigns keep their board and budget until restart', () {
     for (final id in ['089', '103', '122']) {
@@ -232,7 +267,10 @@ void main() {
       expect(old.elements.level.hasCompanion, isTrue);
       expect(old.elements.remaining, {'089': 32, '103': 24, '122': 28}[id]);
       expect(old.elements.level.triangles, isEmpty);
-      expect(catalog.puzzles[index].elements.triangles, isNotEmpty);
+      expect(
+        catalog.puzzles[index].elements.triangles,
+        id == '089' ? isNotEmpty : isEmpty,
+      );
       old.restart();
       expect(old.elements.puzzle, catalog.puzzles[index]);
     }
@@ -293,7 +331,7 @@ void main() {
     expect(old.elements.level.goals[ElementTile.salt], 6);
     old.restart();
     expect(old.elements.homeCell, old.elements.size.parseCell('F3'));
-    expect(old.elements.level.goals[ElementTile.salt], 6);
+    expect(old.elements.level.goals, catalog.puzzles[154].elements.goals);
   });
   test('kitten takes one safe step towards a formed card', () {
     final d = open(26);
@@ -344,7 +382,7 @@ void main() {
   });
   test('a straight ram charge cracks only one wall stud', () {
     final walls = PuzzleCatalog.parse(
-      source.replaceFirst('CCSII..', 'CCS#3I..'),
+      source.replaceFirst('CCSII..', 'CCS#3I..', source.indexOf('"id": "113"')),
     );
     final deal = ElementDeal(walls.puzzles[112]);
     final wall = deal.size.parseCell('D5');

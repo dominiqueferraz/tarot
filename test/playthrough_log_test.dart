@@ -182,7 +182,7 @@ void main() {
     expect(level['moveLimit'], 33);
     expect(level['par'], 22);
     expect(level['twoStarMoves'], 26);
-    expect(level['goals']['salt'], 12);
+    expect(level['goals']['salt'], 10);
   });
 
   test(

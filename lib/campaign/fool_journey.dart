@@ -75,6 +75,7 @@ Future<void> showFoolJourney(
   bool hasEmpress = false,
   bool hasEmperor = false,
   bool hasPope = false,
+  bool hasJustice = false,
   bool hasChariot = false,
   bool hasLovers = false,
 }) {
@@ -161,8 +162,9 @@ Future<void> showFoolJourney(
           if (hasEmpress) _albumCard(DisplayCard.empress, width: 252),
           if (hasEmperor) _albumCard(DisplayCard.emperor, width: 252),
           if (hasPope) _albumCard(DisplayCard.pope, width: 252),
-          if (hasChariot) _albumCard(DisplayCard.chariot, width: 252),
           if (hasLovers) _albumCard(DisplayCard.lovers, width: 252),
+          if (hasChariot) _albumCard(DisplayCard.chariot, width: 252),
+          if (hasJustice) _albumCard(DisplayCard.justice, width: 252),
         ],
       ),
     ),
@@ -199,6 +201,12 @@ Future<void> showEmpressAward(BuildContext context) => _showCardAward(
   context,
   DisplayCard.empress,
   AppLocalizations.of(context)!.orchardGrowRule,
+);
+
+Future<void> showJusticeAward(BuildContext context) => _showCardAward(
+  context,
+  DisplayCard.justice,
+  AppLocalizations.of(context)!.justiceChapter,
 );
 
 Future<void> showChariotAward(BuildContext context) => _showCardAward(

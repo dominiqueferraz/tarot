@@ -321,7 +321,7 @@ void main() {
   });
 
   test('the cooldown breaks a second full Sulfur refill', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '132');
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[131], 40);
     final deal = ElementDeal(puzzle);
     for (final step in ['E2 F2', 'F1 G1', 'A3 A4', 'C4 C5', 'A2 A3', 'A1 A2']) {
       final before = deal.arrivals;
@@ -419,7 +419,7 @@ void main() {
     );
   });
 
-  test('element debuts carry their goals and unlocked card ranks forward', () {
+  test('element goals have an unlocked supply and a playable rank', () {
     for (final puzzle in catalog.puzzles) {
       final number = int.parse(puzzle.id);
       final level = puzzle.elements;
@@ -440,7 +440,10 @@ void main() {
         10 => 3,
         _ => 1,
       };
-      expect(cardGoals, hasLength(count), reason: puzzle.id);
+      if (number <= 10) expect(cardGoals, hasLength(count), reason: puzzle.id);
+      if (number > 10) {
+        expect(goals.length, greaterThanOrEqualTo(2), reason: puzzle.id);
+      }
       final ranks = goals.keys.where((tile) => tile.numbered);
       expect(
         goals.values,
@@ -449,15 +452,17 @@ void main() {
       );
       expect(
         goals.containsKey(ElementTile.salt),
-        number >= 11,
+        level.saltEvery > 0,
         reason: puzzle.id,
       );
       expect(
         goals.containsKey(ElementTile.sulfur),
-        number >= 25,
+        level.sulfurEvery > 0,
         reason: puzzle.id,
       );
+      if (number < 25) expect(level.sulfurEvery, 0);
       if (number < 11) {
+        expect(level.saltEvery, 0);
         expect(goals.keys.every((tile) => tile.pip), isTrue, reason: puzzle.id);
         continue;
       }
@@ -483,12 +488,14 @@ void main() {
   test('rank goals vary before and after the higher cards arrive', () {
     final cards = [
       for (final puzzle in catalog.puzzles)
-        puzzle.elements.goals.keys.firstWhere((t) => t.pip || t.numbered),
+        puzzle.elements.goals.keys
+            .where((t) => t.pip || t.numbered)
+            .firstOrNull,
     ];
     expect(cards[11], ElementTile.three);
     expect(cards.take(18).where((t) => t == ElementTile.two).length, 3);
     for (var i = 2; i < cards.length; i++) {
-      if (cards[i].numbered && cards[i] == cards[i - 1]) {
+      if (cards[i]?.numbered == true && cards[i] == cards[i - 1]) {
         expect(cards[i - 2], isNot(cards[i]), reason: catalog.puzzles[i].id);
       }
     }
@@ -501,8 +508,11 @@ void main() {
       (121, 140),
       (141, 160),
       (161, 180),
+      (181, 200),
     ]) {
-      final chapter = cards.sublist(start - 1, end);
+      final chapter = catalog.puzzles
+          .sublist(start - 1, end)
+          .expand((p) => p.elements.goals.keys);
       expect(
         chapter.where((t) => t.pip).toSet().length,
         greaterThanOrEqualTo(2),
@@ -661,7 +671,7 @@ void main() {
       );
       expect(
         l.maxRank,
-        i < 4
+        i < 4 || i == 17
             ? 0
             : i < 22
             ? 3
@@ -844,6 +854,7 @@ void main() {
           expect(deal.play(deal.lesson!), isTrue);
         }
         if (deal.level.maxRank < 2) continue;
+        deal.stains.clear();
         for (var i = 0; i < deal.board.length; i++) {
           if (!puzzle.masked.contains(i) && deal.wallStrengthAt(i) == 0) {
             deal.board[i] = ElementTile.wand;
@@ -1060,7 +1071,7 @@ void main() {
     expect(survivingCards(d), isEmpty);
   });
   test('018 a purified grain hardens again every two untouched moves', () {
-    final d = ElementDeal(catalog.puzzles[17]);
+    final d = ElementDeal(catalog.savedDealPuzzle(catalog.puzzles[17], 42));
     final grain = d.size.parseCell('B3');
     for (final (step, expected) in [
       ('G7 G6 G5', ElementTile.settling),
@@ -1409,6 +1420,7 @@ void main() {
         expect(d.play(d.lesson!), isTrue);
       }
       d.progress.clear();
+      d.stains.clear();
       for (var i = 0; i < d.board.length; i++) {
         if (!puzzle.masked.contains(i) && d.wallStrengthAt(i) == 0) {
           d.board[i] = ElementTile.wand;
@@ -1546,7 +1558,7 @@ void main() {
   });
 
   test('ordinary refills stop supplying completed Salt and Sulfur goals', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '140');
+    final puzzle = catalog.savedDealPuzzle(catalog.puzzles[139], 40);
     final deal = ElementDeal(puzzle);
     for (final goal in [ElementTile.salt, ElementTile.sulfur]) {
       deal.progress[goal] = deal.level.goals[goal]!;

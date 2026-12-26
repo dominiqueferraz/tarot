@@ -4,6 +4,7 @@ class _HelpMove {
   _HelpMove(ElementDeal deal, this.stroke)
     : puzzle = deal.puzzle,
       before = List.of(deal.board),
+      ink = InkPool(deal.size, deal.stains, deal.inkWarnings),
       beforeRoots = Set.of(deal.rooted),
       beforePresses = Set.of(deal.presses),
       wildcardShapes = {
@@ -27,6 +28,7 @@ class _HelpMove {
   }
   final PuzzleDefinition puzzle;
   final ElementStroke stroke;
+  final InkPool ink;
   final List<ElementTile> before;
   final Set<int> beforeRoots, beforePresses;
   late final Set<int> afterRoots, afterPresses;
@@ -75,6 +77,7 @@ class _HelpMove {
               6 => HelpMechanic.elementSix,
               7 => HelpMechanic.elementSeven,
               8 => HelpMechanic.elementEight,
+              10 => HelpMechanic.elementTen,
               9 => HelpMechanic.elementNine,
               _ => HelpMechanic.elementFour,
             },
@@ -106,7 +109,9 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (puzzle.id == "146") HelpMechanic.elementInk,
           if (puzzle.id == "161") HelpMechanic.elementLead,
+          if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
           if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,
           if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
           if (action.cells.any((i) => deal.board[i] == ElementTile.silver))
@@ -207,6 +212,8 @@ class _HelpMove {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {
+      ...ink.stains,
+      ...ink.fronts.keys,
       ...stroke.path,
       ...stroke.cells,
       for (final wave in stroke.resolutions) ...{
@@ -415,6 +422,19 @@ class _ElementDemo extends StatelessWidget {
                               ),
                             ),
                           ),
+                    if (!landed && move.ink.stains.isNotEmpty)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: InkPoolPainter(
+                            move.ink,
+                            pitch,
+                            origin: Offset(
+                              -window.left * pitch,
+                              -window.top * pitch,
+                            ),
+                          ),
+                        ),
+                      ),
                     if (!landed)
                       Positioned.fill(
                         child: CustomPaint(

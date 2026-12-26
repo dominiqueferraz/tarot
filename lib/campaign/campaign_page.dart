@@ -239,6 +239,7 @@ class _CampaignPageState extends State<CampaignPage> {
   bool get _ownsMagician => _completed.any((p) => p.awardsMagician);
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
   bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
+  bool get _ownsJustice => _completed.any((p) => p.awardsJustice);
   bool get _ownsChariot => _completed.any((p) => p.awardsChariot);
   bool get _ownsLovers => _completed.any((p) => p.awardsLovers);
   bool get _ownsPope => _completed.any((p) => p.awardsPope);
@@ -253,6 +254,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasEmpress: _ownsEmpress,
       hasEmperor: _ownsEmperor,
       hasPope: _ownsPope,
+      hasJustice: _ownsJustice,
       hasChariot: _ownsChariot,
       hasLovers: _ownsLovers,
       foolAcquired: _ownsFool,
@@ -271,6 +273,7 @@ class _CampaignPageState extends State<CampaignPage> {
       DisplayCard.empress => !_ownsEmpress,
       DisplayCard.emperor => !_ownsEmperor,
       DisplayCard.pope => !_ownsPope,
+      DisplayCard.justice => !_ownsJustice,
       DisplayCard.chariot => !_ownsChariot,
       DisplayCard.lovers => !_ownsLovers,
       _ => false,
@@ -427,7 +430,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
     final earnsMagician = firstClear && puzzle.awardsMagician;
     final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsChariot
+        firstClear && puzzle.awardsJustice
+        ? showJusticeAward
+        : firstClear && puzzle.awardsChariot
         ? showChariotAward
         : firstClear && puzzle.awardsLovers
         ? showLoversAward
@@ -463,6 +468,7 @@ class _CampaignPageState extends State<CampaignPage> {
             if (_ownsPope) ElementTile.pope,
             if (_ownsLovers) ElementTile.lovers,
             if (_ownsChariot) ElementTile.chariot,
+            if (_ownsJustice) ElementTile.justice,
           ],
           onClear: cleared,
           onSound: widget.audio?.playEffect,
@@ -618,9 +624,17 @@ class _CampaignPageState extends State<CampaignPage> {
                                     strings.chariotCard,
                                     strings.chariotChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isJustice))
+                                  (
+                                    DisplayCard.justice,
+                                    strings.justiceCard,
+                                    strings.justiceChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final card = scene.isChariot
+                              final card = scene.isJustice
+                                  ? DisplayCard.justice
+                                  : scene.isChariot
                                   ? DisplayCard.chariot
                                   : scene.isLovers
                                   ? DisplayCard.lovers
@@ -988,6 +1002,7 @@ class _IllustratedRoute {
     PuzzleScene.orchard076: Art.walkingEmpress,
     PuzzleScene.bridge101: Art.walkingEmperor,
     PuzzleScene.foundry121: Art.walkingPope,
+    PuzzleScene.justice181: Art.walkingJustice,
     PuzzleScene.chariot161: Art.walkingChariot,
     PuzzleScene.lovers141: Art.walkingLovers,
   };

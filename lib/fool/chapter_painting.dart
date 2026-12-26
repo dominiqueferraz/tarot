@@ -89,6 +89,16 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFFF1F6FB),
     Color(0xFFF6F8FC),
     Color(0xFFD0E1F2),
+  ),
+  justice(
+    181,
+    200,
+    Color(0xFFFFEABF),
+    Color(0xFF59340E),
+    Color(0xFF965900),
+    Color(0xFFFFF4DC),
+    Color(0xFFFFF6E4),
+    Color(0xFFF8DEA4),
   );
 
   const ChapterPainting(

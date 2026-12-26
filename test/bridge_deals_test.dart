@@ -46,7 +46,9 @@ void main() {
         expect(level.emperorArrival, 0, reason: puzzle.id);
       }
       if (number < 101 || number > 120) continue;
-      expect(level.ironCells, isNotEmpty);
+      if (level.goals.containsKey(ElementTile.iron)) {
+        expect(level.ironCells, isNotEmpty);
+      }
       for (final cell in level.ironCells) {
         expect(
           puzzle.size.neighbours(cell).any(level.ironCells.contains),

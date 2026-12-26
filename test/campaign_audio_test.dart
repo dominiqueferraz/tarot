@@ -71,6 +71,10 @@ void main() {
         ('two-sets-of-hooves', 5),
         ('the-star-canopy', 5),
         ('harbour-dance', 5),
+        ('seven-measures', 5),
+        ('the-facing-page', 5),
+        ('the-rite', 5),
+        ('the-first-peal', 5),
       ])
         ...List.filled(count, name),
     ];

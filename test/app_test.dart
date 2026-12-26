@@ -229,7 +229,8 @@ void main() {
           p.awardsEmperor ||
           p.awardsPope ||
           p.awardsLovers ||
-          p.awardsChariot,
+          p.awardsChariot ||
+          p.awardsJustice,
     );
     expect(
       awards.map((p) => int.parse(p.id)),
@@ -394,7 +395,7 @@ void main() {
         catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
         hasLength(catalog.puzzles.length),
       );
-      expect(catalog.puzzles.length, 180);
+      expect(catalog.puzzles.length, 200);
       for (final puzzle in catalog.puzzles) {
         final level = int.parse(puzzle.id);
         expect(
@@ -1204,6 +1205,7 @@ void main() {
           (131, DisplayCard.pope, strings.foundryChapter),
           (151, DisplayCard.lovers, strings.loversChapter),
           (171, DisplayCard.chariot, strings.chariotChapter),
+          (191, DisplayCard.justice, strings.justiceChapter),
         ]) {
           scroll.jumpTo((level - 1) * spacing);
           await tester.pumpAndSettle();
@@ -1398,6 +1400,7 @@ void main() {
     ('121', Art.walkingPope),
     ('141', Art.walkingLovers),
     ('161', Art.walkingChariot),
+    ('181', Art.walkingJustice),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',

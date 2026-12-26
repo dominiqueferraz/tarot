@@ -1,6 +1,6 @@
 # Trumps
 
-The element campaign includes eight board trumps, from the Fool through the Chariot. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes nine board trumps, from the Fool through Justice. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
@@ -43,6 +43,10 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 ## The Chariot in the element campaign
 
 **Advance.** Tap the Chariot to give each element one hit towards clearing it. Lead takes a step towards delivery. The first clear of 171 adds the Chariot to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-harbour-road) · [Schedule](campaign.md#playable-chariot-schedule)
+
+## Justice in the element campaign
+
+**Equalize.** Tap Justice to raise every numbered card by one, up to Ten. The first clear of 191 adds Justice to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-justice) · [Schedule](campaign.md#playable-justice-schedule)
 
 ## Designing a power
 

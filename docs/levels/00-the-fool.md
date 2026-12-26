@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) — Reach the door before halfway and plan a second trip. The [escape tests](../../test/puppy_test.dart) check the route back across refill seeds. 009 (13 / 19 / 12 moves) — Cross the Swords to E5 and turn south for F7. The first route gets home on moves 3 and 11. The second collects the Coins first and finishes at the door. 017 (14 / 24 / 16 moves) — Lead from G1 down column C and recover from the escape, or finish both counters first and reach C6 on the last move. The first and third routes earn three stars. 022 (13 / 11 / 18 moves) — Use the opening diamond to work on Salt before heading for the corner.
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) · 009 (13 / 19 / 12 moves) · 017 (14 / 24 / 16 moves) · 022 (13 / 11 / 18 moves).
 
 All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#campaign-pace) can adjust the listed budgets and quotas before play. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -16,20 +16,20 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 002 · Lamplighter | Debut | Swords | Trace the Swords square around the hatched obstacle. Notice the distant Swords that clear and the Coins that remain. |
 | 003 · High Water | Practice | Puppy, Cups | Set up a Cups sweep or trace the accessible Cups while the board falls. |
 | 004 · Quay Cord | Debut · triangular hatches | Wands, Swords | Trace C3–D3 to slide the Wand from B2 into C3. Close C3–F3–F4–C4–C3 or start with the Swords square at D4 instead. |
-| 005 · The Ferryman’s Fare | Debut | Cups | Make and fire the Two at B4. Watch a blast fill a blank and a chain fire after a fall. Build the Cups Two and close the Cups square, then the Swords rectangle. |
+| 005 · The Ferryman’s Fare | Debut | Cups | Make and fire the Two at B4. Watch a blast fill a blank and a chain fire after a fall. Build the Cups Two and close the Cups square, then the Swords rectangle. Clear G7 to slide the card from H6 into its place. |
 | 006 · A Fair Fare | Practice | Wands, Cups | Choose the small Wands square or the larger Cups square. The Three of Coins remains available for a separate tap. |
 | 007 · Quay at Dusk | Practice | Swords | Trace C2–C3 to slide a Wand across B2, or fire E3 first to reach distant Swords. |
 | 008 · The Broken Jetty | Combination | Coins, Cups | Sweep Cups to fill the blank at C5 or fire the card at C7 to open a route to Coins. |
 | 009 · Night Fishing | Reprise | Puppy, Coins | Move the puppy through the middle before the Coins sweep, or leave the corridor open and escort it after scoring. |
 | 010 · Market Day | Combination | Wands, Swords, Coins | Sweep Wands or Coins first and use the blanks near the bottom to reach scattered Swords. |
 | 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect groups. Close the Salt square to hit all remaining grains. |
-| 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. |
+| 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. The hatch at F4 feeds E4 from F3. |
 | 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
 | 014 · The Night Cord | Twist | Salt, Twos | Clear E4 to slide Salt from F3 to the left, or soften the vertical pair with a Two. |
 | 015 · The Bank Path | Rest | Salt, Coins | Work from F1–F2 or A4–B4, then look for Coin corners. |
 | 016 · The Drawbridge | Debut | Salt, Twos | Close the Cups diamond. Purification reaches C2 and the distant grains at A1 and G1. Build Twos independently. |
 | 017 · The Broken Road | Hard | Puppy, Salt, Threes | Decide whether to lead the puppy down column C before breaking up the Swords. Save a route to a blank for the next Three. |
-| 018 · Across the Channel | Combination | Salt, Swords | Use the diamond for Salt or prepare a Swords sweep across the channel. |
+| 018 · Across the Channel | Combination | Salt, Coins | Sweep Coins before Salt hardens or soften the grains first. The supply has no numbered cards. Clear C6 to draw a card from B5. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Clear F6 to slide a Sword from E5 into place, or start with the Salt rectangle from B3 to G4. |
 | 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Follow the suggested Salt diamond E2 G4 E6 C4 or choose the Swords square A1 E1 E5 A5. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
@@ -40,7 +40,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 
 ### Supply and recovery
 
-Levels 001–004 refill with the four Aces. From 005, openings and drops include blanks and suited numbered cards. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Other levels draw from the pieces already introduced.
+Levels 001–004 refill with the four Aces. From 005, numbered deals include blanks and suited cards. Level 018 revisits a suit-only supply alongside Salt. From 011, build more cards of the marked ranks on the board. From 011, opening Salt is fresh. The staged supply on 017 also deals older grains. At 021 the Fool is visible in the opening. Other levels draw from the pieces already introduced.
 
 ### Replay evidence
 
@@ -52,20 +52,20 @@ Levels 001–004 refill with the four Aces. From 005, openings and drops include
 | 002 | 15★★★ | 13★★★ | 15★★★ | D5 E5 E6 D6 → C6 C5 D5 D4 D3 D2 E2 | — | 3 Swords | — | — |
 | 003 | 15★★★ | 12★★★ | 15★★★ | C6 C7 D7 → A3 A4 B4 C4 D4 | — | 12 Cups | — | — |
 | 004 | 15★★★ | 15★★★ | 15★★★ | C5 B5 → D4 E4 E5 D5 D4 | — | 5 Wands | — | — |
-| 005 | 20★★★ | 21★★★ | 21★★★ | B5 → G1 G2 G3 F3 | — | 4 Cups | — | — |
+| 005 | 18★★★ | 21★★★ | 27★★ | C7 B7 → F8 F7 F6 | — | 8 Cups | 18★★★ | — |
 | 006 | 15★★★ | 24★★ | 11★★★ | A4 A3 → E1 H1 H4 E4 E1 | — | 12 Wands | — | 15 / 24 |
 | 007 | 21★★★ | 24★★ | 24★★ | D6 E6 → D3 D2 | — | 2 Swords | — | — |
 | 008 | 8★★★ | 7★★★ | 11★★★ | C4 C3 → B3 D3 D6 B6 B3 | — | 13 Coins | — | 8 / 7 |
 | 009 | 6★★★ | 16★★★ | 6★★★ | E5 G5 G7 E7 E5 → C2 E2 E3 C3 C2 | — | 4 Coins | — | — |
 | 010 | 8★★★ | 8★★★ | 8★★★ | H7 G7 → B2 C2 C4 B4 B2 | — | 7 Swords, 3 Coins | — | 8 / 8 |
 | 011 | 14★★★ | 22★★★ | 14★★★ | G5 F5 E5 → F2 F3 E3 | 36★† | 5 Salt, 2 Twos | 14★★★ | 14 / 36 |
-| 012 | 12★★★ | 20★★★ | 12★★★ | B2 B3 C3 C4 → B4 | 33★† | 5 Salt, 3 Threes | 12★★★ | 20 / 12 |
+| 012 | 11★★★ | 23★★ | 11★★★ | B2 B3 C3 C4 → B4 | — | 7 Salt, 4 Threes | 11★★★ | 11 / 31 |
 | 013 | 21★★★ | 24★★ | 21★★★ | E5 E4 → B1 C1 | 35★† | 2 Salt | 21★★★ | 33 / 21 |
 | 014 | 11★★★ | 11★★★ | 11★★★ | F5 E5 D5 → F3 | 24★† | 5 Salt | 11★★★ | 16 / 11 |
 | 015 | 17★★★ | 28★ | 28★ | G5 G4 → C5 D5 | 31★† | 8 Salt | 28★ | 24 / 28 |
 | 016 | 8★★★ | 9★★★ | 32★ | A6 B6 B7 → B2 C3 B4 A3 B2 | 36★† | 8 Salt, 4 Twos | 34★ | 32 / 8 |
 | 017 | 11★★★ | 14★★★ | 15★★★ | A2 D2 D5 A5 A2 → B3 F3 F4 B4 B3 | 34★† | 8 Salt, 3 Threes | 15★★★ | 14 / 11 |
-| 018 | 7★★★ | 24★★ | 7★★★ | A3 A2 B2 B1 → D2 F4 D6 B4 D2 | 35★† | 5 Salt, 5 Swords | 26★★ | 24 / 7 |
+| 018 | 16★★★ | 23★ | 20★ | H3 G3 F3 E3 → F2 G2 H2 H3 | — | 6 Salt, 20 Coins | 20★ | 20 / 9 |
 | 019 | 9★★★ | 9★★★ | 9★★★ | C5 → D4 E5 D6 C5 D4 | — | 9 Salt, 4 Threes | 15★★★ | 9 / 36 |
 | 020 | 9★★★ | 21★★★ | 21★★★ | C4 C5 B5 → C3 | — | 10 Salt, 3 Threes | 21★★★ | 21 / 7 |
 | 021 | 15★★★ | 25★★ | 34★ | D4 D3 D2 → D1 G1 G2 D2 D1 | 36★† | 8 Salt | 27★★ | 9 / 34 |

@@ -85,14 +85,15 @@ void main() {
   );
 
   test('rescue and recovery accept the same one in twenty diamond rolls', () {
-    final puzzle = catalog.puzzles[17];
+    final base = catalog.puzzles[17];
+    final puzzle = base.withTargets(base.limit, {ElementTile.sword: 20});
     final tips = 'D2 E3 D4 C3'.split(' ').map(puzzle.size.parseCell).toList();
     for (final turn in [1, 2, 3]) {
       var completed = 0;
       for (var bucket = 0; bucket < 20; bucket++) {
         final deal = ElementDeal(puzzle, refillSeed: bucket << 8)..moves = turn;
         final trace = deal.inspect(
-          'B5 C5 C4'.split(' ').map(puzzle.size.parseCell).toList(),
+          'C5 C6 C7'.split(' ').map(puzzle.size.parseCell).toList(),
         )!;
         deal.board.fillRange(0, deal.board.length, ElementTile.water);
         for (final tip in tips) {
@@ -119,7 +120,10 @@ void main() {
     var turns = 0, rectangles = 0, eligible = 0, diamonds = 0;
     var afterShape = 0, consecutive = 0;
     var afterSquare = 0, newSquares = 0, retained = 0;
-    for (final seed in calibrationSeeds) {
+    for (final seed in [
+      for (final base in calibrationSeeds)
+        for (var offset = 0; offset < 4; offset++) base + offset,
+    ]) {
       final player = BlindPlayer(Persona.experienced, seed);
       for (final puzzle in catalog.puzzles) {
         player.beginDeal(seed);
