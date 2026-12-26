@@ -41,8 +41,11 @@ String gesture(View view, List<int> path) {
 
 Set<int> diamondHits(View view) => {
   for (final (i, t) in view.board.indexed)
-    if (t.grain ||
-        t.isPhosphorus ||
+    if (t.traceableElement ||
+        t == Tile.tin ||
+        t == Tile.silver ||
+        t == Tile.lead ||
+        t == Tile.gold ||
         t.isIron ||
         t.frozen ||
         t == Tile.stone ||
@@ -484,9 +487,7 @@ final class BlindPlayer {
       for (final i in affected) {
         final t = board[i];
         if (t == Tile.water) continue;
-        if (t == Tile.gold &&
-            board[path.first].numbered &&
-            focus.contains(Tile.nugget)) {
+        if (t == Tile.gold && focus.contains(Tile.nugget)) {
           value += board[path.first].rank >= 8
               ? 2
               : board[path.first].rank >= 5
@@ -494,7 +495,6 @@ final class BlindPlayer {
               : 1;
         }
         if (view.goals.containsKey(Tile.lead)) {
-          if (t == Tile.lead && board[path.first] != Tile.chariot) continue;
           for (var j = i - size.columns; j >= 0; j -= size.columns) {
             if (board[j] == Tile.lead) {
               value += .5;
@@ -630,6 +630,7 @@ final class BlindPlayer {
                   piece.isIron ||
                   piece == Tile.tin ||
                   piece == Tile.silver ||
+                  piece == Tile.gold ||
                   piece == Tile.lead)
                 j,
           ],
@@ -682,13 +683,12 @@ final class BlindPlayer {
                           t.element &&
                               !path.any(
                                 (i) =>
+                                    board[i].isPhosphorus ||
                                     board[i] == Tile.nugget ||
                                     board[i].isCopper ||
                                     board[i] == Tile.mercury,
                               )) ||
                   view.sparks &&
-                      !t.isPhosphorus &&
-                      !next.isPhosphorus &&
                       t.traceableElement &&
                       next.traceableElement &&
                       (next.element ||

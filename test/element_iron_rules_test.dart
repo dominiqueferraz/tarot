@@ -163,18 +163,16 @@ void main() {
     expect(deal.board[at('D3')], ElementTile.iron);
   });
 
-  test(
-    'two overlapping Mercury–Sulfur explosions each hit the Iron they reach',
-    () {
-      final deal = fixture(['CCCCC', 'CCmCC', 'CahCC', 'CmhIC', 'CCmCC']);
-      final at = deal.size.parseCell;
-      final route = [at('A1'), at('A2')];
-      final forecast = deal.previewSpread(deal.inspect(route)!)!;
-      expect(forecast.ironHits, {at('D4')});
-      expect(deal.gains(deal.inspect(route)!), 1);
-      expect(deal.play(route, showSpread: true), isTrue);
-      expect(deal.progress[ElementTile.iron], 1);
-      expect(deal.board[at('D4')].isIron, isFalse);
-    },
-  );
+  test('Mercury and burning Sulfur leave nearby Iron intact', () {
+    final deal = fixture(['CCCCC', 'CCmCC', 'CahCC', 'CmhIC', 'CCmCC']);
+    final at = deal.size.parseCell;
+    final route = [at('A1'), at('A2')];
+    final forecast = deal.previewSpread(deal.inspect(route)!)!;
+    expect(forecast.ironHits, isEmpty);
+    expect(forecast.explosions, isEmpty);
+    expect(deal.gains(deal.inspect(route)!), 0);
+    expect(deal.play(route, showSpread: true), isTrue);
+    expect(deal.progress[ElementTile.iron], isNull);
+    expect(deal.board[at('D4')], ElementTile.iron);
+  });
 }

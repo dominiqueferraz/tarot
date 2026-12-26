@@ -205,10 +205,11 @@ void main() {
     expect(d.isAnimal(d.animalCell!), isTrue);
     expect(d.destination(d.homeCell), d.animalCell);
     expect(d.destination(d.animalCell), d.homeCell);
-    expect(d.play(path(d, 'F7 E7 D7 D6')), isTrue);
-    expect(d.play(path(d, 'C5 D5 D6')), isTrue);
+    for (final step in companionReplays['142']![2].split(';').skip(6).take(3)) {
+      expect(d.play(path(d, step)), isTrue);
+    }
     expect(d.companionHome, isTrue);
-    expect(d.homeCell, d.size.parseCell('D6'));
+    expect(d.homeCell, d.size.parseCell('C5'));
   });
   test('an older eaglet deal keeps the old nest, allowance and Fours', () {
     final active = ActiveDeal.restore(
@@ -245,7 +246,7 @@ void main() {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 50);
+      final ordinary = catalog.savedDealPuzzle(puzzle, 52);
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,
@@ -285,7 +286,7 @@ void main() {
     expect(active.elements.remaining, 25);
     expect(active.elements.level.goals[ElementTile.copperOre], 4);
     active.restart();
-    expect(active.elements.remaining, 28);
+    expect(active.elements.remaining, 36);
     expect(active.elements.level.goals[ElementTile.copperOre], 3);
   });
   test('release saves keep the original deal until restart', () {
@@ -368,13 +369,15 @@ void main() {
       expect(d.progress[ElementTile.salt], greaterThan(0));
     },
   );
-  test('the eaglet can land on a crystal cleared by mixed fire', () {
+  test('the eaglet needs a final hit to land on Salt in mixed fire', () {
     final d = open(77);
     final route = path(d, 'C2 D2 D3');
     d.board[route[1]] = ElementTile.salt;
     d.board[route.last] = ElementTile.crystal;
     expect(d.inspect(route), isNull);
     d.board[route[1]] = ElementTile.kindled;
+    expect(d.inspect(route), isNull);
+    d.board[route.last] = ElementTile.salt;
     expect(d.play(route), isTrue);
     expect(d.animalCell, route.last);
     expect(d.board[route.last], ElementTile.water);

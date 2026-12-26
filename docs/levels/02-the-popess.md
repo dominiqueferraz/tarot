@@ -14,7 +14,7 @@ Every row is an authored playtest. The four suits continue through the supply. N
 
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch B6 turn silver as the flame at D6 bursts. The bead above it falls into place for a four-bead trace. |
+| 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch the Coin at B6 turn silver, then trace the four beads through E6. |
 | 052 · Quarantine Niche | Practice | Owlet, Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
 | 053 · Parcel Hatch | Reprise | Fours, Salt, Coins | F7 creates wildcards. E1–F1 opens a lane. Wand stamp A4, slide F4 → E5. |
 | 054 · Wax Cabinet | Combination | Twos, Sulfur | G8–G7–F7 builds a card. A7–B7 opens a lane. Wand stamp B8. |
@@ -41,6 +41,40 @@ Every row is an authored playtest. The four suits continue through the supply. N
 | 075 · The Road Map | Encounter | Threes, Cups | E5–E4–D4–C4 builds a card. A2–B2–B4–A4–A2 scores 1 Three, 9 Cups. Wand stamp C4, cracked blank F7. |
 
 ## Replay evidence
+
+[Saved routes](../../test/element_replays.dart) give paid moves on the base board. The reference clear meets par. The loss column shows what remains at the limit. Companion routes use the [live deal](../../test/companion_replays.dart). The [order check](../../test/element_move_orders_test.dart) counts free turns with a winning alternative and gives one pair of strokes playable in either order. [First and holdout wins](README.md#playable-campaign-calibration) use 256 simulated players each on the live deal.
+
+| Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
+|---|---|---|---|---|---|---|---|---|---|
+| 051 | 36 / 24 | 12 / 12 / 12 | 36 | 11 | 5 Salt, 6 Sulfur, 3 Twos | 36 | — | 10 · 3 · C6 ↔ F4 | 256 / 255 |
+| 052 | 24 / 16 | 13 / 15 / 24 | 24 | 17 | 7 Salt, 7 Sulfur, 4 Threes | 36 | 22 / 27 / 23 | 27 · 1 · B4 C5 B6 A5 B4 ↔ F4 | 205 / 206 |
+| 053 | 36 / 24 | 11 / 21 / 30 | — | 16 | 1 Four, 4 Salt, 3 Coins | 36 | — | 11 · 1 · E3 ↔ A2 | 212 / 215 |
+| 054 | 16 / 10 | 10 / 14 / 14 | — | 13 | 7 Twos, 6 Sulfur | 16 | — | 10 · 1 · E5 ↔ C1 | 126 / 115 |
+| 055 | 36 / 24 | 22 / 24 / 17 | — | 20 | 5 Threes, 5 Salt | 36 | — | 17 · 2 · F1 E1 E2 ↔ C3 | 208 / 203 |
+| 056 | 34 / 22 | 9 / 9 / 8 | 34 | 8 | 3 Salt, 5 Sulfur, 3 Fours | 34 | — | 7 · 3 · D3 D4 ↔ A4 | 256 / 256 |
+| 057 | 26 / 17 | 16 / 24 / 18 | 26 | 18 | 4 Sulfur, 14 Coins | 26 | — | 18 · 1 · F4 ↔ D6 C6 C7 | 209 / 202 |
+| 058 | 27 / 18 | 12 / 13 / 16 | — | 26 | 5 Threes, 4 Salt, 6 Sulfur | 36 | 16 / 23 / 23 | 23 · 1 · F3 F2 ↔ B1 | 195 / 211 |
+| 059 | 31 / 20 | 14 / 21 / 24 | — | 14 | 5 Fours, 6 Salt | 31 | — | 14 · 1 · A6 ↔ F6 F7 | 207 / 205 |
+| 060 | 32 / 21 | 7 / 28 / 7 | — | 28 | 7 Salt | 32 | — | 7 · 1 · C1 D1 ↔ A5 B5 | 201 / 200 |
+| 061 | 36 / 24 | 6 / 17 / 11 | 36 | 33 | 2 Salt, 1 Sulfur, 2 Fives | 36 | — | 4 · 3 · G3 ↔ C1 D1 | 255 / 252 |
+| 062 | 33 / 22 | 14 / 6 / 21 | — | 17 | 1 Five | 33 | — | 17 · 2 · F1 F2 ↔ D4 | 204 / 187 |
+| 063 | 36 / 24 | 14 / 28 / 14 | — | 28 | 4 Fours, 6 Salt | 36 | — | 9 · 7 · C5 ↔ B6 | 203 / 195 |
+| 064 | 32 / 21 | 10 / 15 / 10 | — | 10 | 2 Fives | 31 | 20 / 25 / 23 | 21 · 1 · B2 ↔ A5 A6 | 208 / 210 |
+| 065 | 24 / 16 | 13 / 20 / 19 | 24 | 24 | 2 Sulfur, 1 Coin | 24 | — | 19 · 3 · C6 B6 B5 ↔ A3 A4 | 199 / 219 |
+| 066 | 34 / 22 | 16 / 16 / 17 | 34 | 16 | 2 Salt, 6 Sulfur, 4 Twos | 34 | — | 17 · 1 · B2 C2 ↔ D2 D3 | 205 / 196 |
+| 067 | 15 / 10 | 10 / 14 / 12 | — | 14 | 2 Threes, 6 Swords | 15 | — | 12 · 1 · F4 F5 E5 ↔ C1 | 64 / 54 |
+| 068 | 24 / 16 | 10 / 11 / 10 | — | 10 | 5 Fours, 6 Sulfur | 24 | — | 10 · 1 · D3 D4 E4 F4 ↔ D8 D7 D6 | 209 / 218 |
+| 069 | 27 / 18 | 16 / 24 / 22 | 27 | 24 | 8 Salt, 7 Sulfur | 27 | — | 24 · 4 · B1 C1 C2 ↔ A6 A5 | 209 / 200 |
+| 070 | 31 / 20 | 11 / 12 / 12 | — | 12 | 5 Threes, 6 Sulfur | 26 | 17 / 18 / 16 | 18 · 1 · C1 B1 B2 ↔ G6 F6 F5 | 199 / 201 |
+| 071 | 35 / 23 | 12 / 14 / 32 | 35 | 17 | 3 Salt, 7 Sulfur, 2 Fours | 35 | — | 12 · 1 · B2 C2 ↔ F2 | 191 / 202 |
+| 072 | 35 / 23 | 17 / 27 / 17 | — | 27 | 5 Sulfur | 35 | — | 17 · 1 · C6 C5 D5 ↔ G5 G6 | 214 / 202 |
+| 073 | 24 / 16 | 13 / 14 / 20 | — | 20 | 6 Sulfur, 17 Cups | 24 | — | 13 · 1 · A4 B4 C4 C5 ↔ D6 D5 | 204 / 208 |
+| 074 | 33 / 22 | 17 / 10 / 18 | — | 14 | 5 Fours, 6 Salt, 12 Swords | 33 | — | 14 · 1 · G4 ↔ E7 | 201 / 188 |
+| 075 | 20 / 13 | 13 / 10 / 13 | — | 13 | 4 Threes, 12 Cups | 20 | — | 13 · 1 · A5 A4 B4 B3 ↔ F4 | 132 / 130 |
+
+## Previous replay evidence
+
+The following checks and device results describe earlier versions of the deals.
 
 With the rightward slide, 055 cleared 389 of 512 blind attempts at its original limit. The reference route cleared by touch on the Tarot Duo iOS simulator in English with engraved cards and returned to the path.
 
@@ -75,6 +109,8 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 | 075 | 13★★★ | 10★★★ | 13★★★ | E5 E4 D4 C4 → A2 B2 B4 A4 A2 | — | 4 Threes, 12 Cups | 13★★★ | 13 / 20 |
 
 ## Power choices
+
+These results predate the [shared hit rule](README.md#playable-campaign-calibration).
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|
@@ -147,7 +183,7 @@ The [coordinate replays](../../test/archivist_replays.dart) start from a fresh d
 
 ### Recovery after contamination
 
-Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 lose a grain to Mercury and meet the remaining Salt quota from later supplies.
+Saved spill recoveries at 052, 057, 064, 067, 068, 074 and 075 allow Mercury to convert a pip and still finish the deal.
 
 ## Earlier trump reprises
 
@@ -167,4 +203,4 @@ The rebalanced Tea Alcove cleared in 11 moves by touch on iPhone 17 (iOS 27.0) i
 
 The native iPhone replay follows each level from 051 to 075, from the preview through the winning gesture and back to the path. At 051 it checks that the idle board has no chevron, previews one conversion and shows the burst after settling. At 075 it checks the map reveal after both the containment and cracked-blank routes. The original iPhone 17 art review covered 25 phase previews and 25 playable boards per edition. At 066 the original and revised iPhone captures matched pixel for pixel inside the puzzle grid. [iOS archive replay](../../integration_test/archivist_campaign_test.dart)
 
-First-time human playtests still need to check whether players anticipate the Salt reaction, recognize the book’s next orientation and choose a cracked-blank fill without the guide.
+First-time human playtests still need to check whether players anticipate the next conversion, recognize the book’s next orientation and choose a cracked-blank fill without the guide.

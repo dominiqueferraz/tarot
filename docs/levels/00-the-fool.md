@@ -44,6 +44,39 @@ Levels 001–004 refill with the four Aces. From 005, numbered deals include bla
 
 ### Replay evidence
 
+[Saved routes](../../test/element_replays.dart) give paid moves on the base board. The reference clear meets par. The loss column shows what remains at the limit. Companion routes use the [live deal](../../test/companion_replays.dart). The [order check](../../test/element_move_orders_test.dart) counts free turns with a winning alternative and gives one pair of strokes playable in either order. [First and holdout wins](README.md#playable-campaign-calibration) use 256 simulated players each on the live deal.
+
+| Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
+|---|---|---|---|---|---|---|---|---|---|
+| 001 | 27 / 18 | 15 / 17 / 15 | — | — | 14 Cups | 27 | — | 12 · 10 · A1 B1 C1 ↔ E2 D2 D3 | 256 / 254 |
+| 002 | 25 / 16 | 15 / 13 / 15 | — | — | 3 Swords | 25 | — | 14 · 3 · D4 D3 D2 D1 ↔ E1 E2 | 256 / 254 |
+| 003 | 28 / 18 | 15 / 12 / 15 | — | — | 12 Cups | 30 | 14 / 22 / 17 | 14 · 1 · E7 D7 C7 C6 ↔ B1 B2 A2 A3 | 254 / 256 |
+| 004 | 28 / 18 | 15 / 15 / 15 | — | — | 5 Wands | 28 | — | 15 · 1 · D4 E4 E5 D5 D4 ↔ F1 F2 F3 F4 | 256 / 256 |
+| 005 | 35 / 23 | 19 / 21 / 27 | — | 19 | 8 Cups | 35 | — | 11 · 9 · F8 F7 ↔ E1 E2 | 256 / 255 |
+| 006 | 33 / 22 | 15 / 18 / 13 | — | — | 17 Wands | 33 | — | 15 · 1 · B2 C2 C3 B3 B2 ↔ D4 E4 E5 F5 | 255 / 254 |
+| 007 | 35 / 23 | 22 / 25 / 18 | — | — | 2 Swords | 35 | — | 22 · 3 · D1 D2 E2 ↔ F6 G6 | 255 / 255 |
+| 008 | 24 / 16 | 11 / 11 / 11 | — | — | 12 Coins | 24 | — | 11 · 1 · B2 D2 D6 B6 B2 ↔ F3 F2 | 255 / 255 |
+| 009 | 33 / 22 | 10 / 11 / 11 | — | — | 11 Coins | 36 | 14 / 17 / 12 | 14 · 1 · G6 F6 ↔ D1 D2 | 255 / 255 |
+| 010 | 24 / 16 | 8 / 8 / 8 | — | — | 7 Swords, 3 Coins | 24 | — | 8 · 1 · B2 C2 C4 B4 B2 ↔ H3 G3 | 256 / 256 |
+| 011 | 36 / 24 | 19 / 13 / 13 | 36 | 32 | 8 Salt, 2 Twos | 36 | — | 6 · 9 · F5 E5 ↔ G1 | 253 / 255 |
+| 012 | 34 / 22 | 22 / 15 / 22 | — | 33 | 5 Salt, 4 Threes | 34 | — | 14 · 1 · C2 D2 ↔ A3 A4 | 188 / 202 |
+| 013 | 36 / 24 | 21 / 24 / 21 | 36 | 21 | 3 Salt, 21 Wands | 36 | — | 21 · 1 · C2 E2 E3 C3 C2 ↔ B1 C1 | 206 / 209 |
+| 014 | 26 / 17 | 12 / 15 / 15 | 26 | 26 | 7 Salt, 1 Two | 26 | — | 17 · 1 · B1 B2 ↔ F2 F3 | 192 / 198 |
+| 015 | 35 / 23 | 21 / 34 / 34 | 35 | 32 | 7 Salt, 14 Coins | 35 | — | 23 · 1 · C3 F3 F4 C4 C3 ↔ B4 A4 | 203 / 194 |
+| 016 | 36 / 24 | 8 / 9 / 33 | 36 | 36 | 6 Salt, 4 Twos | 36 | — | 7 · 2 · C4 D5 C6 B5 C4 ↔ G6 | 254 / 255 |
+| 017 | 34 / 22 | 12 / 22 / 15 | 34 | 34 | 8 Salt, 3 Threes | 24 | 16 / 13 / 18 | 16 · 1 · B4 B3 ↔ F2 F3 | 136 / 125 |
+| 018 | 24 / 16 | 14 / 21 / 22 | — | 16 | 6 Salt, 20 Coins | 24 | — | 14 · 1 · D7 C7 C6 C5 ↔ E2 E3 E4 | 195 / 193 |
+| 019 | 36 / 24 | 9 / 12 / 12 | — | 28 | 9 Salt, 4 Threes | 36 | — | 12 · 1 · B3 B4 C4 ↔ G3 G4 | 223 / 210 |
+| 020 | 35 / 23 | 9 / 19 / 19 | — | 19 | 8 Salt, 3 Threes | 35 | — | 9 · 1 · C4 C5 B5 ↔ E5 | 192 / 202 |
+| 021 | 36 / 24 | 11 / 14 / 8 | 36 | 35 | 9 Salt, 2 Twos | 36 | — | 10 · 3 · E2 F2 ↔ H2 | 256 / 256 |
+| 022 | 31 / 20 | 7 / 7 / 16 | 31 | 29 | 1 Salt, 3 Threes | 33 | 12 / 24 / 14 / 30 | 14 · 1 · F3 F4 G4 ↔ A2 D2 D3 A3 A2 | 199 / 210 |
+| 023 | 36 / 24 | 9 / 9 / 20 | 36 | 25 | 6 Salt, 2 Fours | 36 | — | 7 · 5 · F5 G5 ↔ G3 | 254 / 253 |
+| 024 | 24 / 16 | 7 / 13 / 13 | 24 | — | 9 Salt, 3 Fours | 24 | — | 7 · 1 · F3 G3 G6 F6 F3 ↔ E2 | 124 / 119 |
+
+### Previous replay evidence
+
+The following checks and device results describe earlier versions of the deals.
+
 [Saved strokes](../../test/element_replays.dart) start with an empty reserve. For levels with a puppy this table covers the underlying board without the animal. See the puppy routes above for the live deals. Counts include paid guide moves. Stars use that same total. † marks a win on the last move. Each loss spends the full limit. The recovery passes up a larger immediate gain, then scores on the indicated stroke. The goal order column gives the lengths of two routes that finish a pair of counters in opposite orders. A dash means the replay file has no separate entry.
 
 | Level | Clear | Alternate | Recovery | Miss → next score | Last move | Short on loss | No free diamond | Goal orders |

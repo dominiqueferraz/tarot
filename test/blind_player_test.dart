@@ -438,7 +438,7 @@ void main() {
       sparks: false,
       anchored: {13},
     );
-    expect(diamondHits(view), {3, 4, 6, 8, 9, 10, 12, 13});
+    expect(diamondHits(view), {3, 4, 6, 8, 9, 10, 12, 13, 14});
     final spark = (
       size: view.size,
       board: [...view.board.take(13), Tile.salt, Tile.sulfur],

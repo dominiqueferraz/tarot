@@ -33,6 +33,35 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 
 ## Replay evidence
 
+[Saved routes](../../test/element_replays.dart) give paid moves on the base board. The reference clear meets par. The loss column shows what remains at the limit. Companion routes use the [live deal](../../test/companion_replays.dart). The [order check](../../test/element_move_orders_test.dart) counts free turns with a winning alternative and gives one pair of strokes playable in either order. [First and holdout wins](README.md#playable-campaign-calibration) use 256 simulated players each on the live deal.
+
+| Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
+|---|---|---|---|---|---|---|---|---|---|
+| 161 | 36 / 24 | 7 / 6 / 9 | — | 6 | 6 Sulfur | 36 | — | 6 · 2 · E2 G2 G3 E3 E2 ↔ F4 F5 | 256 / 256 |
+| 162 | 26 / 17 | 5 / 6 / 5 | — | 8 | 3 Lead, 4 Salt, 5 Sulfur | 26 | 10 / 10 / 10 | 10 · 1 · B4 ↔ G6 | 203 / 182 |
+| 163 | 31 / 20 | 16 / 16 / 23 | 31 | 18 | 5 Copper, 6 Salt, 1 Sword | 31 | — | 16 · 9 · A1 B1 ↔ C1 C2 | 212 / 213 |
+| 164 | 36 / 24 | 12 / 8 / 12 | — | 15 | 4 Salt, 4 Sulfur | 36 | — | 12 · 2 · B1 C1 ↔ A5 A6 | 193 / 192 |
+| 165 | 32 / 21 | 18 / 11 / 11 | — | 25 | 6 Copper, 10 Salt | 32 | — | 11 · 2 · C6 C5 ↔ G1 H1 | 203 / 195 |
+| 166 | 29 / 19 | 16 / 14 / 13 | 29 | 25 | 1 Lead, 4 Salt, 4 Sulfur, 2 Fives | 29 | — | 19 · 1 · C6 G6 G7 C7 C6 ↔ H4 H5 | 207 / 210 |
+| 167 | 24 / 16 | 15 / 14 / 20 | — | 17 | 5 Sulfur, 19 Coins, 2 Swords | 24 | — | 15 · 1 · E3 ↔ A6 A7 | 210 / 224 |
+| 168 | 34 / 22 | 13 / 14 / 13 | — | 13 | 3 Threes | 34 | 18 / 15 / 21 | 22 · 1 · G1 H1 ↔ F2 F1 | 200 / 215 |
+| 169 | 26 / 17 | 9 / 15 / 9 | — | 15 | 6 Copper, 23 Cups | 26 | — | 9 · 1 · B6 B5 A5 ↔ G4 F4 F5 | 217 / 209 |
+| 170 | 24 / 16 | 11 / 15 / 9 | — | 22 | 2 Sixes | 24 | — | 8 · 1 · E6 ↔ B1 B2 B3 | 128 / 131 |
+| 171 | 26 / 17 | 14 / 23 / 26 | — | 17 | 3 Lead, 8 Salt, 5 Sulfur | 26 | — | 14 · 1 · B5 ↔ F5 | 203 / 189 |
+| 172 | 24 / 16 | 12 / 17 / 12 | 24 | 20 | 4 Sulfur, 23 Wands | 24 | — | 12 · 1 · E2 E3 D3 C3 ↔ G5 F5 | 208 / 202 |
+| 173 | 24 / 16 | 14 / 15 / 23 | — | 23 | 2 Sulfur | 24 | — | 14 · 2 · H4 ↔ B7 A7 | 213 / 219 |
+| 174 | 24 / 16 | 7 / 7 / 17 | — | 7 | 6 Sulfur, 17 Cups | 24 | 13 / 24 / 12 | 13 · 1 · E7 E6 F6 F5 ↔ D2 E3 D4 C3 D2 | 216 / 219 |
+| 175 | 21 / 14 | 6 / 21 / 11 | 21 | 21 | 4 Sulfur, 19 Wands | 21 | — | 6 · 4 · F3 F2 G2 G1 ↔ E2 D2 | 128 / 144 |
+| 176 | 34 / 22 | 17 / 11 / 25 | — | 18 | 4 Copper, 6 Salt | 34 | — | 17 · 2 · A1 B1 ↔ G4 H4 | 199 / 193 |
+| 177 | 32 / 21 | 15 / 8 / 8 | — | 8 | 6 Salt, 6 Sulfur | 32 | — | 5 · 2 · F1 G1 ↔ A1 B1 | 209 / 207 |
+| 178 | 36 / 24 | 7 / 4 / 7 | — | 10 | 3 Lead, 5 Salt, 5 Sulfur | 27 | 13 / 10 / 8 | 10 · 1 · F5 ↔ B6 | 206 / 203 |
+| 179 | 24 / 16 | 11 / 7 / 12 | — | 7 | 6 Tin, 27 Coins | 24 | — | 11 · 1 · E6 E5 F5 ↔ A7 B7 | 208 / 210 |
+| 180 | 24 / 16 | 8 / 11 / 13 | — | 11 | 10 Copper, 6 Sulfur | 24 | — | 10 · 6 · D2 E2 ↔ A4 A5 | 207 / 222 |
+
+## Previous replay evidence
+
+The following checks and device results describe earlier versions of the deals.
+
 [Saved strokes](../../test/chariot_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
 
 | Level | Clear | Alternate | Recovery | Last turn | No free diamond | Loss and shortfall | Live turn and interchangeable strokes |
@@ -59,6 +88,8 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 180 | 10★★★ | 10★★★ | 14★★★ | — | 10★★★ | 24 · 9 Copper, 6 Sulfur | 6 · A5 A4 or D2 E2 |
 
 ## Power choices
+
+These results predate the [shared hit rule](README.md#playable-campaign-calibration).
 
 | Level | Trump | Used | Saved | First firing or repeated card |
 |---|---|---|---|---|

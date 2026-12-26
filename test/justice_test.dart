@@ -53,6 +53,28 @@ void main() {
     expect(d.progress[ElementTile.nugget], 3);
   });
 
+  test('an unranked hit splits each ingot once and leaves the nuggets', () {
+    final d = ElementDeal(
+      PuzzleCatalog.parse(
+        File(PuzzleCatalog.assetPath).readAsStringSync(),
+        companions: false,
+      ).puzzles[181],
+    );
+    final at = d.size.parseCell;
+    final path = ['C2', 'D3', 'C4', 'B3', 'C2'].map(at).toList();
+    for (final cell in path) {
+      d.board[cell] = ElementTile.salt;
+    }
+    final wave = d.inspect(path)!.resolutions.single;
+    expect(
+      wave.absorbed.values.where((t) => t == ElementTile.nugget),
+      hasLength(4),
+    );
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.nugget] ?? 0, 0);
+    expect(d.board.where((t) => t == ElementTile.nugget), hasLength(4));
+  });
+
   test('rank bands split Gold once, protecting non-pips and scarce spaces', () {
     for (var rank = 2; rank <= 10; rank++) {
       final d = deal(181);

@@ -722,6 +722,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final beforeInteractions = _object(
+      savedDealOverrides['50'] ?? const <String, dynamic>{},
+      'previous interactions',
+    );
     final beforeSaltTraces = _object(
       savedDealOverrides['48'] ?? const <String, dynamic>{},
       'previous Salt trace boards',
@@ -783,7 +787,14 @@ class PuzzleCatalog {
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final currentPlan = _object(entry, 'puzzle');
+      final livePlan = _object(entry, 'puzzle');
+      final interactionOverride = beforeInteractions[livePlan['id']];
+      final currentPlan = interactionOverride == null
+          ? livePlan
+          : {
+              ...livePlan,
+              ..._object(interactionOverride, 'previous reaction board'),
+            };
       final saltOverride = beforeSaltTraces[currentPlan['id']];
       final beforeSalt = saltOverride == null
           ? currentPlan
@@ -961,13 +972,17 @@ class PuzzleCatalog {
             }, allowsDiamonds: allowsDiamonds);
           }
 
-          puzzles.add(withCompanion(currentPlan));
+          puzzles.add(withCompanion(livePlan));
           if (goldOverride != null) {
             final prior = withCompanion(planned);
             for (final v in [43, 45]) {
               savedDeals[(v, puzzle.id)] = prior;
             }
           }
+          savedDeals[(52, puzzle.id)] = PuzzleDefinition._read(
+            livePlan,
+            allowsDiamonds: allowsDiamonds,
+          );
           savedDeals[(50, puzzle.id)] = PuzzleDefinition._read(
             currentPlan,
             allowsDiamonds: allowsDiamonds,
@@ -1125,6 +1140,12 @@ class PuzzleCatalog {
               savedDeals.putIfAbsent((version, puzzle.id), () => prior);
             }
           }
+          if (interactionOverride != null) {
+            final prior = withCompanion(currentPlan);
+            for (var v = 1; v <= 49; v++) {
+              savedDeals.putIfAbsent((v, puzzle.id), () => prior);
+            }
+          }
         } else {
           if (inkOverride != null) {
             savedDeals[(34, puzzle.id)] = PuzzleDefinition._read(
@@ -1202,14 +1223,24 @@ class PuzzleCatalog {
               savedDeals.putIfAbsent((version, puzzle.id), () => prior);
             }
           }
+          if (interactionOverride != null) {
+            final prior = PuzzleDefinition._read(
+              currentPlan,
+              allowsDiamonds: allowsDiamonds,
+            );
+            for (var v = 1; v <= 50; v++) {
+              savedDeals.putIfAbsent((v, puzzle.id), () => prior);
+            }
+          }
           puzzles.add(
-            saltOverride == null &&
+            interactionOverride == null &&
+                    saltOverride == null &&
                     goldOverride == null &&
                     planOverride == null &&
                     budgetOverride == null
                 ? previousPlan
                 : PuzzleDefinition._read(
-                    currentPlan,
+                    livePlan,
                     allowsDiamonds: allowsDiamonds,
                   ),
           );

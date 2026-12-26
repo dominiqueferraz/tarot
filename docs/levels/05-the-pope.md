@@ -33,6 +33,35 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 
 ## Replay evidence
 
+[Saved routes](../../test/element_replays.dart) give paid moves on the base board. The reference clear meets par. The loss column shows what remains at the limit. Companion routes use the [live deal](../../test/companion_replays.dart). The [order check](../../test/element_move_orders_test.dart) counts free turns with a winning alternative and gives one pair of strokes playable in either order. [First and holdout wins](README.md#playable-campaign-calibration) use 256 simulated players each on the live deal.
+
+| Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
+|---|---|---|---|---|---|---|---|---|---|
+| 121 | 34 / 22 | 6 / 16 / 6 | 34 | 6 | 1 Salt, 2 Sulfur, 2 Twos, 1 Copper | 34 | — | 5 · 2 · B5 C5 ↔ G5 F5 F6 | 256 / 256 |
+| 122 | 28 / 18 | 4 / 5 / 5 | — | 4 | 1 Salt, 4 Sulfur, 2 Fives, 5 Tin | 24 | 11 / 8 / 11 | 11 · 1 · B2 C2 ↔ D4 E4 | 209 / 213 |
+| 123 | 26 / 17 | 13 / 12 / 19 | — | 19 | 9 Sulfur, 9 Wands | 26 | — | 19 · 1 · A2 ↔ F7 G7 | 200 / 207 |
+| 124 | 24 / 16 | 14 / 14 / 22 | 24 | 21 | 2 Fours, 5 Salt | 24 | — | 12 · 1 · B3 ↔ G3 | 120 / 112 |
+| 125 | 28 / 18 | 15 / 9 / 15 | 28 | 26 | 4 Salt | 28 | — | 15 · 1 · C6 C5 C4 B4 ↔ C3 D3 | 210 / 205 |
+| 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 203 / 217 |
+| 127 | 24 / 16 | 8 / 11 / 11 | — | 11 | 22 Cups, 8 Wands | 24 | — | 8 · 1 · C1 D2 C3 B2 C1 ↔ B7 A7 | 210 / 207 |
+| 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 213 / 222 |
+| 129 | 9 / 6 | 6 / 9 / 9 | 9 | 8 | 1 Copper | 9 | — | 6 · 1 · C4 B4 ↔ B2 B3 | 64 / 76 |
+| 130 | 24 / 16 | 9 / 24 / 10 | — | 17 | 4 Salt, 17 Wands | 24 | — | 9 · 1 · A6 A7 ↔ E6 E7 | 195 / 203 |
+| 131 | 26 / 17 | 14 / 20 / 16 | 26 | 15 | 5 Twos | 26 | — | 23 · 1 · F6 ↔ A6 A7 | 213 / 217 |
+| 132 | 27 / 18 | 17 / 23 / 21 | — | 21 | 6 Sulfur, 6 Swords | 27 | — | 17 · 1 · E2 ↔ B5 | 206 / 215 |
+| 133 | 36 / 24 | 17 / 11 / 31 | — | 25 | 2 Fives | 36 | — | 13 · 1 · F3 ↔ C4 | 192 / 197 |
+| 134 | 35 / 23 | 11 / 15 / 11 | — | 11 | 5 Fours, 5 Salt | 36 | 18 / 18 / 23 / 22 | 18 · 1 · C5 ↔ E6 | 208 / 215 |
+| 135 | 24 / 16 | 15 / 15 / 15 | — | 14 | 6 Copper, 13 Cups | 24 | — | 15 · 1 · E7 E6 D6 C6 ↔ G3 G4 | 211 / 209 |
+| 136 | 24 / 16 | 14 / 17 / 14 | — | 17 | 6 Copper, 6 Sulfur, 14 Coins | 24 | — | 14 · 2 · D3 D2 E2 ↔ A3 B3 | 200 / 213 |
+| 137 | 24 / 16 | 13 / 5 / 8 | — | 5 | 2 Sixes, 2 Tin | 24 | — | 8 · 1 · C3 C4 B4 ↔ F6 F5 | 195 / 190 |
+| 138 | 19 / 12 | 12 / 17 / 12 | — | 19 | 6 Fours, 18 Wands | 19 | — | 17 · 1 · H5 ↔ D4 | 127 / 127 |
+| 139 | 34 / 22 | 16 / 8 / 16 | — | 34 | 6 Copper, 6 Salt, 13 Swords | 36 | 17 / 17 / 19 | 17 · 2 · E1 D1 ↔ C3 C2 | 203 / 200 |
+| 140 | 24 / 16 | 10 / 17 / 10 | — | 17 | 5 Fours, 6 Sulfur, 1 Sword | 24 | — | 10 · 2 · C6 ↔ F4 | 214 / 211 |
+
+## Previous replay evidence
+
+The following checks and device results describe earlier versions of the deals.
+
 [Saved strokes](../../test/foundry_replays.dart) use a fresh deal and an empty reserve. Numbers give paid moves and stars for wins. The loss column gives the moves spent and remaining goals. A dash means there is no separate last-turn win. These routes use the ordinary board. The companion routes above use the live objectives. The [order check](../../test/element_move_orders_test.dart) replays both orders on the live board from the indicated turn.
 
 | Level | Clear | Alternate | Recovery | Last turn | No free diamond | Loss and shortfall | Live turn and interchangeable strokes |
@@ -59,6 +88,8 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 140 | 11★★★ | 17★★ | 11★★★ | — | 17★★ | 24 · 5 Fours, 6 Sulfur, 1 Sword | 2 · C6 or F4 |
 
 ## Power choices
+
+These results predate the [shared hit rule](README.md#playable-campaign-calibration).
 
 | Level | Trump | Used | Saved | First firing or repeated card |
 |---|---|---|---|---|

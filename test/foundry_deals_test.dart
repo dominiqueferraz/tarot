@@ -30,7 +30,7 @@ void main() {
         'board': [for (final row in rows) row.join()],
         'goals': {'2': 10, '3': 10, 't': 12, 'r': 10},
         'maxRank': maxRank,
-        'saltEvery': 0,
+        'saltEvery': rows.any((r) => r.contains('e')) ? 98 : 0,
         'foolArrival': 0,
         'moves': 24,
         'par': 18,
@@ -85,7 +85,27 @@ void main() {
     expect(catalog.unlockedIndex('cleared:120'), 120);
   });
 
-  test('Tin collects aligned metals once without turning a corner', () {
+  test('a Salt diamond and two Tin crosses remove only one layer', () {
+    final d = board({
+      'C1': 'e',
+      'E3': 'e',
+      'C5': 'e',
+      'A3': 'e',
+      'C3': 'e',
+      'C6': 't',
+      'G3': 't',
+    });
+    for (final cell in ['C1','E3','C5','A3','C3']) {
+      d.board[d.size.parseCell(cell)] = ElementTile.crystal;
+    }
+    final route = 'C1 E3 C5 A3 C1'.split(' ').map(d.size.parseCell).toList();
+    expect(d.inspect(route)!.resolutions, hasLength(1));
+    expect(d.play(route), isTrue);
+    expect(d.board.where((t) => t == ElementTile.semi), hasLength(5));
+    expect(d.progress[ElementTile.salt] ?? 0, 0);
+  });
+
+  test('Tin turns corners through more Tin and arms cards once', () {
     final d = board({
       'D4': '2',
       'D3': 't',
@@ -100,10 +120,10 @@ void main() {
     final path = [at('D4')];
     final shot = d.inspect(path)!;
     expect(shot.cells, containsAll(['D3', 'B3', 'G3', 'D7', 'D1'].map(at)));
-    expect(shot.cells, isNot(contains(at('B6'))));
-    expect(shot.cells, isNot(contains(at('F3'))));
+    expect(shot.cells, contains(at('B6')));
+    expect(shot.cells, contains(at('F3')));
     expect(d.play(path), isTrue);
-    expect(d.progress[ElementTile.tin], 2);
+    expect(d.progress[ElementTile.tin], 3);
     expect(d.progress[ElementTile.copperOre], 3);
   });
 
@@ -112,7 +132,7 @@ void main() {
     ('rectangle', 'A1 E1 E4 A4 A1', 'C1'),
     ('diamond', 'C1 E3 C5 A3 C1', 'D2'),
   ]) {
-    test('$shape leaves Tin and its aligned metals untouched', () {
+    test('$shape reaches Tin only through Purification', () {
       final d = board({edge: 't', 'C3': 't', 'C7': 'i', 'G3': 'r', 'G6': 't'});
       final at = d.size.parseCell;
       final route = stroke.split(' ').map(at).toList();
@@ -121,11 +141,11 @@ void main() {
         wave.targets.intersection(
           {edge, 'C3', 'C7', 'G3', 'G6'}.map(at).toSet(),
         ),
-        isEmpty,
+        shape == 'diamond' ? hasLength(5) : isEmpty,
       );
       expect(d.play(route), isTrue);
-      expect(d.progress[ElementTile.tin], isNull);
-      expect(d.progress[ElementTile.copperOre], isNull);
+      expect(d.progress[ElementTile.tin], shape == 'diamond' ? 3 : null);
+      expect(d.progress[ElementTile.copperOre], shape == 'diamond' ? 2 : null);
     });
   }
 

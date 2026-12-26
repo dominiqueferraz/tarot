@@ -43,6 +43,21 @@ void main() {
     expect(d.progress[ElementTile.phosphorus], 1);
   });
 
+  test('mixed fire hits crystals and hardened Salt once from either end', () {
+    for (final reverse in [false, true]) {
+      final d = deal(201);
+      final path = d.lesson!.take(2).toList();
+      d.board[path.first] = ElementTile.crystal;
+      d.board[path.last] = ElementTile.phosphorusRed;
+      final move = d.inspect(reverse ? path.reversed.toList() : path)!;
+      expect(move.kind, ElementMove.spark);
+      expect(move.firstImpact, containsAll(d.lesson!));
+      expect(d.play(move.path), isTrue);
+      expect(d.board[path.first], ElementTile.semi);
+      expect(d.board[path.last], ElementTile.phosphorusViolet);
+    }
+  });
+
   test('a bend hits the crystal once and a distant crystal stays white', () {
     final d = deal(201);
     final at = d.size.parseCell;

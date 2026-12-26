@@ -104,48 +104,43 @@ void main() {
     expect(d.inspect(path(d, 'B2 C2 C3 B3 B2')), isNull);
   });
 
-  test(
-    'one Salt grain takes priority over pips even during a Sulfur burst',
-    () {
-      final d = fixture({
-        'B6': ElementTile.mercury,
-        'A6': ElementTile.crystal,
-        'D6': ElementTile.mercury,
-        'E6': ElementTile.burning,
-        'A4': ElementTile.salt,
-        'A3': ElementTile.salt,
-        'A2': ElementTile.semi,
-        'D5': ElementTile.cup3,
-      });
-      expect(d.inspect(path(d, 'A6 B6'))!.kind, ElementMove.spark);
-      expect(d.inspect(path(d, 'D6 E6'))!.kind, ElementMove.spark);
-      final route = path(d, 'F1 F2');
-      final before = List.of(d.board);
-      final predicted = d.previewSpread(d.inspect(route)!)!;
-      expect(d.board, before);
-      expect(d.moves, 0);
-      expect(d.lastSpread, isNull);
-      expect(d.play(route, showSpread: true), isTrue);
-      expect(d.lastSpread!.converted, predicted.converted);
-      expect(d.lastSpread!.flames, predicted.flames);
-      expect(d.lastSpread!.explosions, predicted.explosions);
-      for (final loc in ['A4', 'A3', 'A2']) {
-        expect(d.board[d.size.parseCell(loc)].grain, isTrue, reason: loc);
-      }
-      expect(predicted.converted, {d.size.parseCell('A6')});
-      for (final loc in ['A6', 'B6', 'D6']) {
-        expect(
-          d.board[d.size.parseCell(loc)],
-          ElementTile.mercury,
-          reason: loc,
-        );
-      }
-      expect(d.board[d.size.parseCell('D5')], ElementTile.cup3);
-      expect(d.board[d.size.parseCell('B5')], ElementTile.cup);
-      expect(d.board.contains(ElementTile.burning), isFalse);
-      expect(d.progress, isEmpty);
-    },
-  );
+  test('Mercury converts a pip and leaves Salt and burning Sulfur alone', () {
+    final d = fixture({
+      'B6': ElementTile.mercury,
+      'A6': ElementTile.crystal,
+      'D6': ElementTile.mercury,
+      'E6': ElementTile.burning,
+      'A4': ElementTile.salt,
+      'A3': ElementTile.salt,
+      'A2': ElementTile.semi,
+      'D5': ElementTile.cup3,
+    });
+    expect(d.inspect(path(d, 'A6 B6'))!.kind, ElementMove.spark);
+    expect(d.inspect(path(d, 'D6 E6'))!.kind, ElementMove.spark);
+    final route = path(d, 'F1 F2');
+    final before = List.of(d.board);
+    final predicted = d.previewSpread(d.inspect(route)!)!;
+    expect(d.board, before);
+    expect(d.moves, 0);
+    expect(d.lastSpread, isNull);
+    expect(d.play(route, showSpread: true), isTrue);
+    expect(d.lastSpread!.converted, predicted.converted);
+    expect(d.lastSpread!.flames, predicted.flames);
+    expect(d.lastSpread!.explosions, predicted.explosions);
+    for (final loc in ['A4', 'A3', 'A2']) {
+      expect(d.board[d.size.parseCell(loc)].grain, isTrue, reason: loc);
+    }
+    expect(predicted.converted, {d.size.parseCell('C6')});
+    expect(predicted.explosions, isEmpty);
+    expect(d.board[d.size.parseCell('A6')], ElementTile.crystal);
+    for (final loc in ['C6', 'B6', 'D6']) {
+      expect(d.board[d.size.parseCell(loc)], ElementTile.mercury, reason: loc);
+    }
+    expect(d.board[d.size.parseCell('D5')], ElementTile.cup3);
+    expect(d.board[d.size.parseCell('B5')], ElementTile.cup);
+    expect(d.board.contains(ElementTile.burning), isFalse);
+    expect(d.progress, isEmpty);
+  });
 
   test('the whole board shares one conversion per move', () {
     final d = fixture({
@@ -155,9 +150,9 @@ void main() {
       'C6': ElementTile.salt,
     });
     for (final (stroke, target) in [
-      ('F1 F2', 'A6'),
-      ('E1 E2', 'C6'),
-      ('D1 D2', 'B2'),
+      ('F1 F2', 'B2'),
+      ('E1 E2', 'A1'),
+      ('D1 D2', 'B1'),
     ]) {
       final route = path(d, stroke);
       final expected = {d.size.parseCell(target)};
@@ -167,7 +162,7 @@ void main() {
     }
   });
 
-  test('a bead contacts Salt only after its supporting pip clears', () {
+  test('a falling bead converts a pip beside Salt', () {
     final d = fixture({
       'B6': ElementTile.cup2,
       'C5': ElementTile.mercury,
@@ -177,7 +172,7 @@ void main() {
     expect(d.play(path(d, 'B6'), showSpread: true), isTrue);
     final spread = d.lastSpread!;
     expect(spread.board[d.size.parseCell('C6')], ElementTile.mercury);
-    expect(spread.converted, contains(d.size.parseCell('D6')));
+    expect(spread.converted, {d.size.parseCell('B6')});
     expect(spread.converted, isNot(contains(d.size.parseCell('F6'))));
     expect(spread.explosions, isEmpty);
     expect(d.progress[ElementTile.salt], isNull);
@@ -243,34 +238,37 @@ void main() {
     expect(d.moves, 1);
   });
 
-  test('a missed opportunity can cost Salt to Mercury and still leave a winning refill', () {
-    final puzzles = PuzzleCatalog.parse(
-      jsonEncode(data),
-      companions: false,
-    ).puzzles.where((p) => p.scene.isArchive);
-    for (final p in puzzles) {
-      final route = archivistReplays[p.id]!['spillRecovery'];
-      if (route == null) continue;
-      var recovered = false;
-      final d = ElementDeal(p);
-      for (final move in route.split(';')) {
-        final cells = path(d, move);
-        final action = d.inspect(cells)!;
-        final missed =
-            d.lesson == null &&
-            d.options().any((other) => d.gains(other) > d.gains(action));
-        expect(d.play(cells, showSpread: true), isTrue);
-        final spread = d.lastSpread;
-        recovered |=
-            missed &&
-            spread != null &&
-            spread.converted.any((i) => spread.board[i].grain) &&
-            (d.progress[ElementTile.salt] ?? 0) <
-                d.level.goals[ElementTile.salt]!;
+  test(
+    'a missed opportunity permits a pip conversion and a winning recovery',
+    () {
+      final puzzles = PuzzleCatalog.parse(
+        jsonEncode(data),
+        companions: false,
+      ).puzzles.where((p) => p.scene.isArchive);
+      for (final p in puzzles) {
+        final route = archivistReplays[p.id]!['spillRecovery'];
+        if (route == null) continue;
+        var recovered = false;
+        final d = ElementDeal(p);
+        for (final move in route.split(';')) {
+          final cells = path(d, move);
+          final action = d.inspect(cells)!;
+          final missed =
+              d.lesson == null &&
+              d.options().any((other) => d.gains(other) > d.gains(action));
+          expect(d.play(cells, showSpread: true), isTrue);
+          final spread = d.lastSpread;
+          recovered |=
+              missed &&
+              spread != null &&
+              spread.converted.any((i) => spread.board[i].pip) &&
+              (d.progress[ElementTile.salt] ?? 0) <
+                  d.level.goals[ElementTile.salt]!;
+        }
+        expect((recovered, d.won), (true, true), reason: p.id);
       }
-      expect((recovered, d.won), (true, true), reason: p.id);
-    }
-  });
+    },
+  );
 
   test('every archive deal retries from its opening and reproduces its winning supply', () {
     final puzzles = PuzzleCatalog.parse(

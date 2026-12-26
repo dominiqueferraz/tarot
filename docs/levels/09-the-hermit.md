@@ -31,6 +31,35 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 
 ## Replay checks
 
+[Saved routes](../../test/element_replays.dart) give paid moves on the base board. The reference clear meets par. The loss column shows what remains at the limit. Companion routes use the [live deal](../../test/companion_replays.dart). The [order check](../../test/element_move_orders_test.dart) counts free turns with a winning alternative and gives one pair of strokes playable in either order. [First and holdout wins](README.md#playable-campaign-calibration) use 256 simulated players each on the live deal.
+
+| Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
+|---|---|---|---|---|---|---|---|---|---|
+| 201 | 25 / 16 | 15 / 12 / 12 | — | 13 | 3 Phosphorus, 2 Sulfur, 10 Cups | 25 | — | 15 · 1 · F2 ↔ C3 | 207 / 205 |
+| 202 | 24 / 16 | 10 / 9 / 12 | — | — | 3 Lead, 3 Phosphorus | 24 | 14 / 11 / 14 / 16 / 10 / 14 | 11 · 1 · B3 B4 C4 C5 D5 E5 F5 F6 ↔ G4 H4 | 211 / 222 |
+| 203 | 25 / 16 | 16 / 18 / 17 | — | — | 3 Sulfur, 7 Swords | 25 | — | 16 · 1 · F5 F4 F3 G3 ↔ C3 D3 D4 | 209 / 201 |
+| 204 | 24 / 16 | 15 / 16 / 8 | — | — | 1 Tin, 24 Cups | 24 | — | 15 · 2 · F6 G6 ↔ D7 | 203 / 217 |
+| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 121 / 125 |
+| 206 | 30 / 20 | 16 / 20 / 23 | — | — | 19 Coins | 30 | — | 16 · 1 · B4 C4 C5 B5 B4 ↔ G6 G7 | 205 / 208 |
+| 207 | 30 / 20 | 11 / 18 / 15 | — | 19 | 7 Salt, 4 Copper, 3 Phosphorus | 30 | — | 18 · 8 · E2 E1 ↔ E7 F7 | 208 / 218 |
+| 208 | 25 / 16 | 11 / 12 / 13 | — | 12 | 3 Phosphorus, 8 Coins | 25 | 16 / 16 / 19 / 19 | 16 · 1 · G3 G2 G1 ↔ B4 A4 A5 A6 | 202 / 203 |
+| 209 | 25 / 16 | 16 / 22 / 22 | — | — | 3 Phosphorus, 4 Sulfur, 7 Coins | 25 | — | 16 · 1 · C1 C2 ↔ G5 H5 | 205 / 200 |
+| 210 | 16 / 10 | 7 / 16 / 11 | — | — | 1 Lead | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 129 / 147 |
+| 211 | 24 / 16 | 15 / 20 / 21 | — | 20 | 2 Phosphorus, 4 Sulfur, 25 Swords | 24 | — | 15 · 1 · E4 ↔ C7 D7 | 203 / 206 |
+| 212 | 24 / 16 | 13 / 11 / 11 | — | — | 5 Copper, 17 Wands | 24 | — | 13 · 1 · D2 ↔ A3 A4 | 206 / 214 |
+| 213 | 35 / 23 | 10 / 15 / 17 | — | 22 | 7 Sulfur, 7 Salt | 35 | — | 10 · 1 · D4 ↔ B5 B6 | 197 / 195 |
+| 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 208 / 197 |
+| 215 | 24 / 16 | 15 / 21 / 17 | — | 20 | 9 Salt, 7 Copper, 3 Phosphorus | 24 | — | 15 · 1 · E4 F4 F5 ↔ D6 D7 | 213 / 213 |
+| 216 | 11 / 7 | 7 / 8 / 10 | — | 8 | 1 Six | 11 | — | 7 · 5 · C6 ↔ F4 F5 | 66 / 72 |
+| 217 | 24 / 16 | 10 / 8 / 13 | — | — | 3 Lead, 8 Sulfur, 18 Coins | 24 | — | 10 · 1 · C4 ↔ G5 H5 | 206 / 205 |
+| 218 | 30 / 20 | 12 / 13 / 13 | — | 17 | 6 Cups, 38 Swords | 30 | 14 / 14 / 24 / 20 / 17 | 14 · 1 · D2 ↔ B3 B4 A4 A5 | 207 / 208 |
+| 219 | 24 / 16 | 9 / 11 / 13 | — | — | 6 Fours, 16 Swords | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 203 / 221 |
+| 220 | 24 / 16 | 8 / 14 / 11 | — | 23 | 1 Salt | 24 | — | 8 · 1 · B3 B4 ↔ C5 C6 | 207 / 209 |
+
+## Previous replay evidence
+
+The following checks and device results describe earlier versions of the deals.
+
 The [saved strokes](../../test/hermit_replays.dart) include distinct clears, alternatives, recoveries and losses on the base deals. Each reference earns three stars. A recovery chooses a lower immediate gain while a better one is available and still wins. The losing routes spend the budget on low-yield strokes while leaving at least one quota open. The [campaign tests](../../test/element_campaign_test.dart) replay these deals with companions disabled. The [companion checks](../../test/companion_test.dart) replay the live moth wins in file order, including an escape. The first earns three stars. Both versions use the same limits and quotas.
 
 On 206 the [Coins-first route](../../test/hermit_replays.dart) waits to open the last Lead lane and wins in 28 moves. The shorter route drops all three ingots on the first stroke. Level 216 has a separate eight-move reference for the scoring-order swap.
@@ -64,6 +93,8 @@ The [device replay](../../integration_test/hermit_campaign_test.dart) cleared al
 
 ## Winning choices
 
+These results predate the [shared hit rule](README.md#playable-campaign-calibration).
+
 All 240 free turns on the reference clears have a winning alternative that scores or improves the next scoring stroke. The two strokes shown also work in either order from the indicated turn, with play allowed to diverge after the swap. The [audit](../../test/element_move_orders_test.dart) also checks for different orders of goal completion.
 
 | Level | Free reference turns with a winning alternative | Paid turn of swap | Stroke A | Stroke B | Paid moves to clear, AB / BA |
@@ -92,6 +123,8 @@ All 240 free turns on the reference clears have a winning alternative that score
 The [pace tests](../../test/campaign_pace_test.dart) use seeded expert play to verify three-star wins on Skilled, Blazing and Master. On 211 the Blazing test replays a specific 16-move clear beginning with Solitude. The expert simulation found no three-star Blazing win in 10,000 seeds on that deal. Master uses a seeded expert win.
 
 ## First attempts
+
+These results predate the [shared hit rule](README.md#playable-campaign-calibration).
 
 Each group of 256 [simulated average players](README.md#playable-campaign-calibration) carried its practice and pace through Justice before entering the chapter. The moth was active. The two groups use different decision seeds. The [full campaign audit](../../test/element_play_calibration_test.dart) recorded 7,654 simulated wins in 10,240 chapter attempts. Each board met its own difficulty band. These rates measure simulation, and human difficulty remains unverified.
 

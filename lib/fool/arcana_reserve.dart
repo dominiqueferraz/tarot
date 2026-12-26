@@ -106,6 +106,7 @@ class ArcanaReserve {
             level.hasSilver ||
             level.hasPhosphorus ||
             level.hasLead ||
+            !deal.legacyInteractions && level.hasGold ||
             level.saltEvery > 0 ||
             level.sulfurEvery > 0 ||
             level.copperEvery > 0 ||

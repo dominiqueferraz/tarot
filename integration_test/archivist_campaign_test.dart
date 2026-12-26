@@ -66,7 +66,7 @@ void main() {
     expect(d.play(route, showSpread: true), isTrue);
     final spread = d.lastSpread!;
     expect(spread.converted, {d.size.parseCell('B6')});
-    expect(spread.explosions, {d.size.parseCell('D6')});
+    expect(spread.explosions, isEmpty);
     final predicted = find.byWidgetPredicate(
       (w) =>
           w is Semantics &&

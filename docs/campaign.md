@@ -68,7 +68,7 @@ The lit sign at 050 leads inside the City Archive. The Popess is a non-binary As
 
 | Level | First playable appearance |
 |---|---|
-| 051 | Mercury and its Salt and burning Sulfur reactions |
+| 051 | Mercury converts a neighbouring pip. Trace the resulting beads. |
 | 056 | Breakable ice over a suit pip |
 | 061 | Rank Five and its surrounding ring |
 | 066 | The Popess and their turning book. Award the trump on the first clear. |

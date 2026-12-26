@@ -168,6 +168,7 @@ class ElementDeal {
     this.legacyFollowUpMoves = 0,
     this.legacyMercury = false,
     this.legacyConnectedSalt = false,
+    this.legacyInteractions = false,
     this.refillSeed,
   }) : _refillBudget = refillBudget ?? puzzle.limit,
        level = puzzle.elements,
@@ -206,7 +207,21 @@ class ElementDeal {
   final int legacyFollowUpMoves;
   final bool legacyMercury;
   final bool legacyConnectedSalt;
+  final bool legacyInteractions;
+
+  bool _mixes(ElementTile tile) =>
+      legacyInteractions ? tile.mixes : tile.traceableElement;
+
+  bool _elementTarget(ElementTile tile) =>
+      tile.traceableElement ||
+      tile.isIron ||
+      tile == ElementTile.silver ||
+      tile == ElementTile.tin ||
+      !legacyInteractions &&
+          (tile == ElementTile.gold || tile == ElementTile.lead);
+
   bool _burnsThroughSalt(ElementMove kind) =>
+      legacyInteractions &&
       kind == ElementMove.spark &&
       moves >= legacyFireMoves &&
       moves >= legacySparkMoves;
@@ -879,14 +894,15 @@ class ElementDeal {
               !path.any(
                 (i) =>
                     board[i].isCopper ||
+                    board[i].isPhosphorus ||
                     board[i] == ElementTile.nugget ||
                     board[i] == ElementTile.mercury,
               );
     }
     if (first.tracesWith(next)) return true;
     return level.sulfurLines &&
-        first.mixes &&
-        next.mixes &&
+        _mixes(first) &&
+        _mixes(next) &&
         (next.element || !path.any((i) => board[i] == ElementTile.wild));
   }
 
@@ -917,10 +933,11 @@ class ElementDeal {
     yield* _wallStrength.keys;
     yield* rooted;
     for (var i = 0; i < board.length; i++) {
-      if (board[i].grain ||
-          board[i].isPhosphorus ||
-          board[i].isIron ||
-          board[i].frozen) {
+      final tile = board[i];
+      if (tile.frozen ||
+          (legacyInteractions
+              ? tile.grain || tile.isPhosphorus || tile.isIron
+              : _elementTarget(tile))) {
         yield i;
       }
     }
@@ -1044,7 +1061,7 @@ class ElementDeal {
     }
     if (level.sulfurLines) {
       for (var i = 0; i < marks.length; i++) {
-        if (tiles[i].mixes) marks[i] |= _mixedMark;
+        if (_mixes(tiles[i])) marks[i] |= _mixedMark;
         if (tiles[i].element) marks[i] |= _elementMarks;
       }
     }
@@ -1395,11 +1412,7 @@ class ElementDeal {
       if (tile == ElementTile.chariot) {
         final targets = {
           for (final (i, t) in board.indexed)
-            if (t.traceableElement ||
-                t.isIron ||
-                t == ElementTile.silver ||
-                t == ElementTile.tin)
-              i,
+            if (_elementTarget(t)) i,
         };
         if (targets.isEmpty && !board.contains(ElementTile.lead)) return null;
         return _resolve(ElementMove.advance, path, {start, ...targets}, {});
@@ -1516,7 +1529,7 @@ class ElementDeal {
         final queue = path.where((i) => board[i].traceableElement).toList();
         for (var i = 0; i < queue.length; i++) {
           for (final next in size.neighbours(queue[i])) {
-            if (board[next].mixes && cells.add(next)) {
+            if (_mixes(board[next]) && cells.add(next)) {
               queue.add(next);
             }
           }
@@ -1694,7 +1707,45 @@ class ElementDeal {
     return result;
   }
 
-  Set<int> _resonance(Set<int> hits) {
+  bool _canHit(ElementTile tile) =>
+      _elementTarget(tile) ||
+      tile.numbered ||
+      tile.frozen ||
+      tile.pip ||
+      tile == ElementTile.stone ||
+      tile == ElementTile.wild;
+
+  Set<int> _react(
+    Set<int> direct,
+    int? origin,
+    void Function(int, int) reflect,
+  ) {
+    if (!level.hasSilver && !level.hasTin) return direct;
+    bool reacts(int i) =>
+        board[i] == ElementTile.tin || board[i] == ElementTile.silver;
+    final queue = direct.where(reacts).toList();
+    if (queue.isEmpty) return direct;
+    final reached = {...direct};
+    for (var index = 0; index < queue.length; index++) {
+      final source = queue[index];
+      final mirror = board[source] == ElementTile.silver;
+      for (final (i, tile) in board.indexed) {
+        if (i == source || i == origin) continue;
+        if (mirror) {
+          if (i != reflectionOf(source)) continue;
+        } else if (size.columnOf(i) != size.columnOf(source) &&
+            size.rowOf(i) != size.rowOf(source)) {
+          continue;
+        }
+        if (!_canHit(tile)) continue;
+        if (mirror) reflect(source, i);
+        if (reached.add(i) && reacts(i)) queue.add(i);
+      }
+    }
+    return reached;
+  }
+
+  Set<int> _legacyResonance(Set<int> hits) {
     if (!level.hasTin) return hits;
     final tin = hits.where((i) => board[i] == ElementTile.tin).toList();
     if (tin.isEmpty) return hits;
@@ -1809,28 +1860,17 @@ class ElementDeal {
                             active.board[i] != ElementTile.justice &&
                             active.board[i] != ElementTile.hermit &&
                             active.board[i] != ElementTile.chariot &&
-                            active.board[i] != ElementTile.gold &&
-                            active.board[i] != ElementTile.lead,
+                            (!legacyInteractions ||
+                                active.board[i] != ElementTile.gold &&
+                                    active.board[i] != ElementTile.lead),
                       )
                       .toSet()
                 : blast
           : blast.where((cell) {
               final tile = active.board[cell];
               return (tile == ElementTile.pope && repeat == null) ||
-                  tile.frozen ||
                   tile == ElementTile.gold ||
-                  tile == ElementTile.nugget ||
-                  tile.isCopper ||
-                  tile.isPhosphorus ||
-                  tile == ElementTile.silver ||
-                  tile == ElementTile.tin ||
-                  tile == ElementTile.mercury ||
-                  tile.numbered ||
-                  tile.pip ||
-                  tile.element ||
-                  tile.isIron ||
-                  tile == ElementTile.stone ||
-                  tile == ElementTile.wild;
+                  _canHit(tile);
             }).toSet();
       final firingCard =
           repeat?.card ?? (origin == null ? null : active.board[origin]);
@@ -1839,7 +1879,7 @@ class ElementDeal {
         echo = (origin: origin, card: active.board[origin], cells: blast);
       }
       Map<int, int>? reflections;
-      if (level.hasSilver) {
+      if (legacyInteractions && level.hasSilver) {
         for (final cell in direct) {
           if (active.board[cell] != ElementTile.silver) continue;
           final other = reflectionOf(cell);
@@ -1860,7 +1900,11 @@ class ElementDeal {
         }
         if (reflections != null) direct.addAll(reflections.values);
       }
-      final resonant = active._resonance(direct);
+      final resonant = legacyInteractions
+          ? active._legacyResonance(direct)
+          : active._react(direct, origin, (source, target) {
+              (reflections ??= {})[source] = target;
+            });
       final targets = legacyConnectedSalt
           ? active._connectedSalt(resonant)
           : resonant;
@@ -1876,8 +1920,8 @@ class ElementDeal {
                   ? suit
                   : suit.filledCard(firingCard.rank - 1),
       };
-      if (level.hasGold && firingCard != null) {
-        active._scatterGold(targets, firingCard.rank, absorbed);
+      if (level.hasGold && (firingCard != null || !legacyInteractions)) {
+        active._scatterGold(targets, firingCard?.rank ?? 2, absorbed);
       }
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
       final clear = <int>{
@@ -1899,12 +1943,13 @@ class ElementDeal {
           : const <int>{};
       final disappearing = <int>{
         for (final cell in clear)
-          if (active.board[cell] == ElementTile.stone
-              ? active.wallStrengthAt(cell) <= damage
-              : active.board[cell].grain && _burnsThroughSalt(kind) ||
-                    active.board[cell].hits <=
-                            (isShape ? ironSparks[cell] ?? 1 : 1) &&
-                        !active.board[cell].frozen)
+          if (active.board[cell] != ElementTile.lead &&
+              (active.board[cell] == ElementTile.stone
+                  ? active.wallStrengthAt(cell) <= damage
+                  : active.board[cell].grain && _burnsThroughSalt(kind) ||
+                        active.board[cell].hits <=
+                                (isShape ? ironSparks[cell] ?? 1 : 1) &&
+                            !active.board[cell].frozen))
             cell,
         ...expire,
       };
@@ -2004,6 +2049,7 @@ class ElementDeal {
     legacyFollowUpMoves: legacyFollowUpMoves,
     legacyMercury: legacyMercury,
     legacyConnectedSalt: legacyConnectedSalt,
+    legacyInteractions: legacyInteractions,
   );
 
   void _copySupplyAndBoard(ElementDeal other) {
@@ -3101,7 +3147,9 @@ class ElementDeal {
       int? pip;
       for (final j in size.neighbours(i)) {
         if (board[j].pip && !rooted.contains(j)) pip ??= j;
-        if (board[j].grain && (legacyMercury || !touchesSalt)) {
+        if (legacyInteractions &&
+            board[j].grain &&
+            (legacyMercury || !touchesSalt)) {
           touchesSalt = true;
           converted.add(j);
         }
@@ -3240,7 +3288,7 @@ class ElementDeal {
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) continue;
-      if (kind == ElementMove.equalize) continue;
+      if (kind == ElementMove.equalize || tile == ElementTile.lead) continue;
       if (kind == ElementMove.grow) {
         board[i] = tile.grown!;
         continue;
@@ -3375,7 +3423,8 @@ class ElementDeal {
       if (level.hasLead && sources.isNotEmpty) {
         final index = sources.indexWhere((i) => board[i] == ElementTile.lead);
         if (index >= 0) {
-          if (pushesLead &&
+          if ((pushesLead ||
+                  !legacyInteractions && clear.contains(sources[index])) &&
               index > 0 &&
               sources[index - 1] - sources[index] == size.columns) {
             final lead = sources[index];

@@ -457,7 +457,6 @@ void main() {
         ElementTile.cracked ||
         ElementTile.press ||
         ElementTile.empress ||
-        ElementTile.lead ||
         ElementTile.justice ||
         ElementTile.hermit ||
         ElementTile.chariot ||
@@ -472,7 +471,7 @@ void main() {
       expect(shot.targets.contains(target), damaged);
       expect(
         shot.disappearing.contains(target),
-        damaged && !tile.frozen && tile.hits == 1,
+        damaged && tile != ElementTile.lead && !tile.frozen && tile.hits == 1,
       );
       expect(deal.play([origin]), isTrue);
       if (tile == ElementTile.pope) {

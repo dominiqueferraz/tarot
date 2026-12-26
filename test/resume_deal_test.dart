@@ -30,6 +30,30 @@ void main() {
     art = await Artwork.load();
   });
 
+  test(
+    'pre-reaction deals keep their Mercury lesson and rules until retry',
+    () {
+      final d = ActiveDeal.restore(
+        '[14,"051",[],null,50,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        50,
+        null,
+      )!;
+      final old = d.elements;
+      final b6 = old.size.parseCell('B6');
+      expect(old.board[b6].grain, isTrue);
+      expect(old.play(old.lesson!, showSpread: true), isTrue);
+      expect(old.lastSpread!.converted, {b6});
+      expect(old.lastSpread!.explosions, {old.size.parseCell('D6')});
+      d.restart();
+      final current = d.elements;
+      expect(current.board[b6], ElementTile.coin);
+      expect(current.play(current.lesson!, showSpread: true), isTrue);
+      expect(current.lastSpread!.converted, {b6});
+      expect(current.lastSpread!.explosions, isEmpty);
+    },
+  );
+
   test('rotation checkpoints keep the old obstacles until restart', () {
     for (final (id, version, stains, companion) in [
       ('147', 36, 0, false),
@@ -630,7 +654,11 @@ void main() {
         legacyFireMoves: 3,
         legacyConnectedSalt: true,
       );
-      final fresh = ElementDeal(puzzle, legacyConnectedSalt: true);
+      final fresh = ElementDeal(
+        puzzle,
+        legacyConnectedSalt: true,
+        legacyInteractions: true,
+      );
       final actions = <List<Object>>[];
       for (final step in ['B4', 'D2 D1 C1 C2', 'C6 C5 D5 D4 E4']) {
         final path = step.split(' ').map(puzzle.size.parseCell).toList();
@@ -813,7 +841,9 @@ void main() {
         index,
         null,
       )!;
-      if (id == '193') {
+      if (puzzle.scene.isHermit) {
+        expect(active.elements.level.triangles, puzzle.elements.triangles);
+      } else if (id == '193') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);
         expect(active.elements.stains, hasLength(3));
       } else {
@@ -918,6 +948,7 @@ void main() {
     final original = ElementDeal(
       catalog.savedDealPuzzle(catalog.puzzles[50], 12),
       legacyMercury: true,
+      legacyInteractions: true,
     );
     final first = original.lesson!;
     expect(original.play(first, showSpread: true), isTrue);

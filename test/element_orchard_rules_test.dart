@@ -104,7 +104,7 @@ void main() {
         final move = deal.inspect(path)!;
         final expected = {
           for (final (i, tile) in deal.board.indexed)
-            if (corner.tracesWith(tile) || name == 'diamond' && tile.grain) i,
+            if (corner.tracesWith(tile) || name == 'diamond' && tile.traceableElement) i,
         };
         expect(move.firstImpact, expected);
         final collected = <ElementTile, int>{};

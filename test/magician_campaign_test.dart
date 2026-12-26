@@ -162,7 +162,7 @@ void main() {
                 stroke.cells.every(
                   (i) =>
                       deal.board[stroke.path.first].tracesWith(deal.board[i]) ||
-                      deal.board[i].grain ||
+                      deal.board[i].traceableElement ||
                       deal.board[i] == ElementTile.stone,
                 ),
                 isTrue,

@@ -10,7 +10,7 @@ Treat each proposed layout, budget and difficulty as one candidate. Hold them an
 
 **Check the benefit of a combo.** Count how many units actually leave the tray on a free turn. Compare cascades with other turns, including those that score zero. Count each turn once, even when it crosses several counters. A late combo can have little left to collect. Compare the share of productive combos, the absolute number per attempt and the remaining counters together. Separate a visible opportunity to build a card from a player actually tracing it into a blank.
 
-**Review existing exceptions.** Tin singles out metals and Mercury treats Salt and burning Sulfur differently. Rite echoes a numbered blast within the same gesture. These are priorities for an interaction review under the [element design requirements](product-requirements.md#challenge-hints-and-fairness). A winning route with the gestures reversed checks the level. It cannot establish symmetry of an individual effect.
+**Review existing exceptions.** Check overlapping Tin crosses, facing Silver and a diamond matching a resistant element against the [element design requirements](product-requirements.md#challenge-hints-and-fairness). A winning route with the gestures reversed checks the level. It cannot establish symmetry of an individual effect.
 
 **Look for competing plans.** Compare the spread of winning opening types as well as the cells involved. A hundred different mixed traces can still amount to a single strategy. Look at how often the leading opening wins and what its alternatives cost. A popular tutorial hint or an attractive rest-level move can be useful. Check the next unaided deals before diagnosing dominance.
 

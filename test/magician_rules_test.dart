@@ -308,7 +308,7 @@ void main() {
     expect(d.progress[ElementTile.salt], 2);
   });
 
-  test('mixed fire collects every Salt and Sulfur stage before burnout', () {
+  test('mixed fire removes one Salt layer and collects burning Sulfur', () {
     final d = _deal(['auCC', 'aaau', 'Cuau', 'uCCC'], mixed: true);
     d.board[0] = ElementTile.crystal;
     d.board[1] = ElementTile.burning;
@@ -319,11 +319,11 @@ void main() {
     d.board[9] = ElementTile.kindled;
     const path = [0, 1];
     final fire = d.inspect(path)!;
-    expect(fire.resolutions.single.disappearing, {0, 1, 4, 5, 6, 7, 9, 10, 11});
+    expect(fire.resolutions.single.disappearing, {1, 6, 7, 9, 10, 11});
     expect(fire.burnouts, isEmpty);
-    expect(d.gains(fire), 9);
+    expect(d.gains(fire), 6);
     expect(d.play(path), isTrue);
-    expect(d.progress, {ElementTile.salt: 5, ElementTile.sulfur: 4});
+    expect(d.progress, {ElementTile.salt: 2, ElementTile.sulfur: 4});
     expect(d.board[12], ElementTile.kindling);
   });
 

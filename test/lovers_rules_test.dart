@@ -17,6 +17,7 @@ void main() {
       final i = size.parseCell(entry.key);
       rows[size.rowOf(i)][size.columnOf(i)] = entry.value;
     }
+    data.remove('savedDealOverrides');
     data['diamondFrom'] = '151';
     data['puzzles'] = [
       {
@@ -38,11 +39,11 @@ void main() {
   }
 
   final at = size.parseCell;
-  test('Silver uses the whole row and never reflects a second time', () {
+  test('opposing Silver reflects in both directions exactly once', () {
     final d = board({'C4': '2', 'B4': 'z', 'D4': 'z', 'E4': '.', 'F4': 'z'});
     final path = [at('C4')];
     final wave = d.inspect(path)!.resolutions.single;
-    expect(wave.reflections, {at('B4'): at('F4')});
+    expect(wave.reflections, {at('B4'): at('F4'), at('F4'): at('B4')});
     expect(d.play(path), isTrue);
     expect(d.progress[ElementTile.silver], 3);
   });
@@ -66,6 +67,18 @@ void main() {
     expect(tin.play(path), isTrue);
     expect(tin.progress[ElementTile.tin], 1);
     expect(tin.progress[ElementTile.copperOre], 1);
+  });
+
+  test('Tin reaches Silver and a second Tin without doubling Salt hits', () {
+    final d = board({'C4': '2', 'B4': 't', 'B6': 'z', 'F6': 't'});
+    d.board[at('F4')] = ElementTile.crystal;
+    final path = [at('C4')];
+    final wave = d.inspect(path)!.resolutions.single;
+    expect(wave.reflections, {at('B6'): at('F6')});
+    expect(d.play(path), isTrue);
+    expect(d.progress[ElementTile.tin], 2);
+    expect(d.progress[ElementTile.silver], 1);
+    expect(d.board.where((tile) => tile == ElementTile.semi), hasLength(1));
   });
 
   test('Attraction previews across water, preserving suit and rank', () {

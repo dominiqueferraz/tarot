@@ -6,6 +6,10 @@ Every level, shipped or planned, uses the same entry. Each chapter has one file.
 
 The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The original 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
+The chapter replay tables give the current companion routes, limits and first-attempt results. The [companion checks](../../test/companion_test.dart) replay the journeys with the live objectives.
+
+### Earlier companion checks
+
 These companion replays show both spending and saving an opening trump. The counts give the moves to win.
 
 | Deal | Opening trump | Used | Saved | First use |
@@ -99,7 +103,7 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 220 levels use 198 distinct sets. Adjacent sets change 216 times in 219 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
+The 220 levels use 198 distinct sets. Adjacent sets change 216 times in 219 transitions. The only identical adjacent sets are 001–002, 015–016 and 031–032. Each pair changes the goals. Excluding slides and special blanks, 182 distinct core sets remain and the mix changes on 206 of 219 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
 
 | Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
 |---|---:|---:|---:|---:|
@@ -172,9 +176,47 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 
 The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
 
+### Element distribution after the reaction update
+
+Each entry counts deals offering the element in the opening or scheduled supply. Iron counts as an obstacle in the registry and appears here because it responds to hits. A dash means the mechanic has yet to debut. Zero means it was available to the designer and absent from the chapter.
+
+| Chapter | Salt | Sulfur | Mercury | Copper | Iron | Tin | Silver | Lead | Gold | Phosphorus |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Fool | 14 | — | — | — | — | — | — | — | — | — |
+| Magician | 20 | 21 | — | — | — | — | — | — | — | — |
+| Popess | 16 | 16 | 18 | — | — | — | — | — | — | — |
+| Empress | 16 | 15 | 9 | 11 | — | — | — | — | — | — |
+| Emperor | 11 | 9 | 11 | 7 | 10 | — | — | — | — | — |
+| Pope | 11 | 9 | 7 | 7 | 5 | 6 | — | — | — | — |
+| Lovers | 7 | 11 | 7 | 3 | 6 | 1 | 9 | — | — | — |
+| Chariot | 10 | 13 | 4 | 6 | 7 | 1 | 1 | 6 | — | — |
+| Justice | 7 | 6 | 4 | 5 | 8 | 0 | 1 | 1 | 4 | — |
+| Hermit | 5 | 6 | 4 | 5 | 5 | 1 | 2 | 4 | 0 | 10 |
+
+The revised boards keep every planned family and debut. Gold meets the early practice requirement at 181, 182, 186 and 197, then has no further appearance through 220. Tin appears only three times after the Pope. Both require numbered supply. Phosphorus appears on half of the Hermit boards, with only 20 levels available since its debut. These are gaps to consider when planning later chapters.
+
+The [choice report](../../test/blind_metrics.dart) counts each gesture family once per attempt and excludes compulsory steps. Across 128 simulated average players per deal, mixed fire appeared in 13,524 attempts across 130 levels and diamonds in 6,733 attempts across all 205 levels from 016. Players traced Phosphorus alone in 822 attempts across all ten Phosphorus boards. Indirect hits from other gestures do not count as traces. These figures describe simulated choices.
+
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### One hit per wave · 001–220
+
+The [shared hit rule](../mechanics.md#playable-fool-prologue) changes how Salt survives mixed fire, how far Tin and Silver reach and how the later metals respond. We replayed the full campaign because earlier results affect pace. Of 127 adjusted deals, 70 changed a board, objective, budget or supply setting and 94 changed refill pools. These groups overlap. At 051 the Coin at B6 demonstrates Mercury spread. On 202, 209, 216 and 217 the tile above each affected triangular slide now provides a landing.
+
+The English, Spanish and Portuguese lessons and help now share the [reaction rules](../mechanics.md#playable-fool-prologue). The [save checks](../../test/resume_deal_test.dart) cover the transition to the new boards. The [order checks](../../test/element_move_orders_test.dart) found a winning alternative at all 3,013 free decisions on the reference clears.
+
+The most frequent outstanding goals on losses were Salt (9,472 attempts), Wands (2,695) and Fours (2,680). An attempt can leave several goals unfinished. The chapter tables give results for each live level. All 220 combined rates met their bands. During tuning we compared candidate pools on the first group and reran both groups to identify remaining misses. The second group was checked repeatedly, so these are regression results. Human difficulty remains unverified.
+
+| Group | Deals | Wins | Attempts | Clear rate |
+|---|---:|---:|---:|---:|
+| Tutorial | 27 | 13,769 | 13,824 | 99.60% |
+| Normal | 164 | 67,133 | 83,968 | 79.95% |
+| Hard | 19 | 4,822 | 9,728 | 49.57% |
+| Extra Hard | 10 | 1,246 | 5,120 | 24.34% |
+
+The [touch replay](../../test/element_board_ui_test.dart) covered level previews, strokes, wins and returns to the path at 393 × 852 with Android gestures and reduced motion. The mixed fire and Mercury lessons also ran on the iOS test simulator. The later pool adjustments affect sampled refills. The touch replay uses the saved routes. No physical device run was performed.
 
 ### Local Salt hits · 001–220
 
