@@ -61,7 +61,7 @@ Future<void> checkOrchardGestures(
     expect(deal.play(path.map(deal.size.parseCell).toList()), isTrue);
   }
 
-  final copper = await open('076');
+  final copper = await open('077');
   expect(label('C5', s.orchardIngot), findsOneWidget);
   await stroke(copper, 'E1 F1');
   expect(

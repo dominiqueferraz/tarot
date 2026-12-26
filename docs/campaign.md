@@ -17,20 +17,20 @@ The Fool has 24 levels. The Magician opens Act I at 025 and its chapter runs thr
 
 ### Companion goals
 
-The playable campaign adds a [companion goal](mechanics.md#companion-goals) to the first unguided deal with room for the companion and its destination in each chapter and three later unguided deals. Each animal belongs to that chapter alone. The optional Copper lesson at 076 still has a guide. Justice keeps the scheduled magpie debut at 182 for its diagonal Coin route. The Gold lesson at 181 precedes the magpie.
+The Fool introduces the puppy at 003. Each later playable chapter opens with its own [companion goal](mechanics.md#companion-goals) on an unguided board using familiar mechanics. Introduce the first new board mechanic on the second deal and offer independent practice on the third. The companion returns on three later unguided deals.
 
 | Chapter | First | Returns | Companion |
 |---|---|---|---|
 | Fool | 003 | 009, 017, 022 | Puppy |
-| Magician | 026 | 033, 040, 047 | Kitten |
-| Popess | 052 | 058, 064, 070 | Owlet |
-| Empress | 077 | 084, 089, 100 | Eaglet |
-| Emperor | 103 | 108, 113, 118 | Ram |
-| Pope | 122 | 128, 134, 139 | Elephant |
-| Lovers | 142 | 148, 155, 158 | Two serpents |
-| Chariot | 162 | 168, 174, 178 | Two foals |
-| Justice | 182 | 188, 194, 198 | Magpie |
-| Hermit | 202 | 208, 214, 218 | Luna moth |
+| Magician | 025 | 033, 040, 047 | Kitten |
+| Popess | 051 | 058, 064, 070 | Owlet |
+| Empress | 076 | 084, 089, 100 | Eaglet |
+| Emperor | 101 | 108, 113, 118 | Ram |
+| Pope | 121 | 128, 134, 139 | Elephant |
+| Lovers | 141 | 148, 155, 158 | Two serpents |
+| Chariot | 161 | 168, 174, 178 | Two foals |
+| Justice | 181 | 188, 194, 198 | Magpie |
+| Hermit | 201 | 208, 214, 218 | Luna moth |
 
 ### Playable Fool schedule
 
@@ -53,7 +53,8 @@ Level 024 offers an independent choice among Two, Three and Four. [Playable leve
 
 | Level | First appearance |
 |---|---|
-| 025 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to ignite their connected group before the remaining powder burns away. |
+| 025 | Meet the kitten. |
+| 026 | Sulfur and its reaction with Salt. Collect the powder, then join Salt and Sulfur to ignite their connected group before the remaining powder burns away. |
 | 031 | Stone walls. Crack one stud per hit. |
 | 041 | [Suit-stamped blanks](mechanics.md#playable-fool-prologue). An optional trace fills the marked card with matching Wands. |
 | 046 | The Magician’s [Transmute](trumps.md#the-magician-in-the-redesign), the chapter’s last introduction. Award the trump on the first clear. |
@@ -68,7 +69,8 @@ The lit sign at 050 leads inside the City Archive. The Popess is a non-binary As
 
 | Level | First playable appearance |
 |---|---|
-| 051 | Mercury converts a neighbouring pip. Trace the resulting beads. |
+| 051 | Meet the owlet. |
+| 052 | Mercury converts a neighbouring pip. Trace the resulting beads. |
 | 056 | Breakable ice over a suit pip |
 | 061 | Rank Five and its surrounding ring |
 | 066 | The Popess and their turning book. Award the trump on the first clear. |
@@ -82,7 +84,8 @@ The Empress is a masculine-presenting Arab trans woman who rules the royal orcha
 
 | Level | First playable appearance |
 |---|---|
-| 076 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
+| 076 | Meet the eaglet. |
+| 077 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
 | 081 | Root-bound suit pips |
 | 086 | Rank Six and its long diagonals |
 | 091 | The Empress and Grow. Award the trump on the first clear. |
@@ -96,8 +99,9 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 
 | Level | First playable appearance |
 |---|---|
-| 101 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
-| 102–110 | Alternate linked Iron with ice, roots and open routes. |
+| 101 | Meet the ram. |
+| 102 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
+| 103–110 | Alternate linked Iron with ice, roots and open routes. |
 | 111 | The Emperor and Order. Award the trump on the first clear. |
 | 112–119 | Revisit Order at 112 and 118 among other trumps. |
 | 120 | Encounter. Open the road for the first orchard cart. |
@@ -108,8 +112,9 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 
 | Level | First appearance or milestone |
 |---|---|
-| 121 | Tin. A guided Two strikes Tin in line with Copper. |
-| 122–125 | Escort the elephant with Tin at 122, then alternate earlier elements and powers. |
+| 121 | Meet the elephant. |
+| 122 | Tin. A guided Two strikes Tin in line with Copper. |
+| 123–125 | Practise Tin with Iron at 123, then alternate earlier elements and powers. |
 | 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
 | 127–130 | Try Seven again at 127 and bring back Tin with the elephant at 128. |
 | 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
@@ -122,8 +127,9 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 
 | Level | First appearance or milestone |
 |---|---|
-| 141 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
-| 142–145 | Practise Silver at 142, then alternate older obstacles before Ink. |
+| 141 | Meet the serpents. |
+| 142 | Silver. The opening Two hits the disc and its reflection collects Sulfur. Only this shot is compulsory. |
+| 143–145 | Practise Silver at 143, then alternate older obstacles before Ink. |
 | 146 | Ink. Suggest A3–B3 to clear B4. |
 | 147 | Eight raises the rank limit. Offer a free choice of opening with an Eight at D3. |
 | 148–150 | Make long traces or build chains around the landings. |
@@ -137,8 +143,8 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 
 | Level | First appearance or milestone |
 |---|---|
-| 161 | Lead. Tap the Five at D4 to drop the opening ingots. Only this shot is compulsory. |
-| 162 | Guide the foals into the two harnesses. |
+| 161 | Guide the foals into the two harnesses. |
+| 162 | Lead. Tap the Five at D4 to drop the opening ingots. Only this shot is compulsory. |
 | 166 | Nine. Offer the shot at D4. |
 | 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
 | 173 | Contain Ink beside a delivery lane. |
@@ -150,8 +156,8 @@ The magpie finds a light coin on the toll bridge. Justice follows the ledgers th
 
 | Level | First appearance or milestone |
 |---|---|
-| 181 | Gold. Fire the Five at the ingot and collect the nuggets. Begin collecting Justice fragments. |
-| 182 | Practise Gold while the magpie flies over Coins, including diagonally. |
+| 181 | Guide the magpie across Coins, including diagonally. Begin collecting Justice fragments. |
+| 182 | Gold. Fire the Five at the ingot and collect the nuggets. |
 | 186 | Ten raises the rank limit. Offer the shot at F4. |
 | 191 | Equalize. Suggest tapping Justice at E4. The first clear earns Justice for the album and reserve. |
 | 192 | Use Equalize with the Pope or save it. |
@@ -164,8 +170,8 @@ After the tribunal, a fishing boat is still offshore. The Hermit leads the trave
 
 | Level | First appearance or milestone |
 |---|---|
-| 201 | Phosphorus. Offer the four-stage trace from C4 to F4. Begin collecting the ten Hermit fragments. |
-| 202 | Fragile Wings. Guide the luna moth to the lamp. |
+| 201 | Fragile Wings. Guide the luna moth to the lamp. Begin collecting Hermit fragments. |
+| 202 | Phosphorus. Offer the four-stage trace from C4 to F4. |
 | 211 | Solitude. Suggest tapping the Hermit at E4. The first clear adds her to the album and reserve. |
 | 212 | Try Solitude with numbered cards and Iron. |
 | 220 | Restore the beacon and guide the boat home. |

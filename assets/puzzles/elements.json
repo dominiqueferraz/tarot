@@ -11,6 +11,40 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "54": {
+      "025": {"id": "025", "scene": "winter025", "textKey": "firstEmber", "board": ["SWSOCCS", "uuWWWCC", "WCCOOWO", "O_auuCS", "OOaCSu.", "COSOWO."], "openingValues": {"C3": 2}, "goals": {"a": 4, "u": 6, "2": 3}, "seed": 499776, "refillSeeds": [343886635, 4134462868, 4268772667, 3011855031, 1577159364, 2684598432, 1912779155, 3994020929, 1134814839, 493667893, 599599528, 3365045790], "maxRank": 4, "saltEvery": 7, "sulfurLines": true, "sulfurEvery": 5, "foolArrival": 0, "lesson": ["A2 B2", "C4 D4", "C2 D2", "A5 B5"], "moves": 36, "difficulty": "normal", "sulfurStock": 2, "saltStock": 6},
+      "026": {"id": "026", "companion": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 4, "u": 5}, "moves": 36, "beforeEscapes": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 7, "u": 7}, "moves": 35}}, "scene": "winter026", "textKey": "powderFold", "board": [".COCOS", ".OC_OS", "CCWCWO", "OCCWuu", "WuuCWO", "O_SaaO", "SOSOSC"], "openingValues": {"C3": 2}, "goals": {"a": 8, "u": 8, "3": 3}, "refillSeeds": [342919924, 1794063865, 3584805495, 1266841002, 2396925584, 1668879179, 2434960031, 505162270, 3588236092, 1299453945, 1273630948, 784625619], "seed": 509767, "maxRank": 4, "reduceSetup": true, "saltEvery": 6, "sulfurLines": true, "sulfurEvery": 5, "foolArrival": 0, "lesson": [], "moves": 36, "difficulty": "normal", "sulfurStock": 2, "saltStock": 5},
+      "051": {"id": "051", "scene": "archive051", "textKey": "archive051", "board": ["CCSS_O", "COOWOS", "WCCuSS", "OSuW.O", "CaOW.W", "aOmmmW"], "openingValues": {"B3": 3, "F4": 2, "C5": 2}, "goals": {"a": 5, "u": 6, "m": 3, "2": 3}, "seed": 210848, "maxRank": 4, "saltEvery": 5, "sulfurEvery": 5, "foolArrival": 0, "lesson": ["A1 A2", "B6 C6 D6 E6"], "moves": 36, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 3, "saltStock": 5},
+      "052": {"id": "052", "companion": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 36, "beforeEscapes": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 30}, "saltEvery": 4}, "scene": "archive052", "textKey": "archive052", "board": ["WSOCWSC", "WaauWS.", "SWWuSm.", "WS_OOOm", "SWSCa.m", "OOSO.W."], "openingValues": {"F2": 3, "F4": 2, "C1": 3}, "goals": {"a": 9, "u": 7, "m": 3, "3": 5}, "refillSeeds": [2040546145, 846001737, 1969491856, 964889945, 1886887756, 3159961563, 655906485, 3790666782, 1764752012, 3487381576, 2297200744, 4080444467, 2105931967, 3218916304, 156238398, 1360138780], "seed": 211845, "maxRank": 4, "saltEvery": 5, "sulfurEvery": 5, "foolArrival": 0, "lesson": [], "moves": 24, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 3},
+      "076": {"id": "076", "scene": "orchard076", "textKey": "orchard076", "board": ["CS..CC", "SO..OO", "OaOSW_", "CauuSO", "OCirOC", ".CCSr."], "openingValues": {"E4": 3}, "goals": {"a": 10, "u": 10, "3": 4, "r": 3}, "refillSeeds": [1611734516, 190320128, 704073615, 2054571099, 1836061548, 2819946598, 3264291224, 2659026440, 4094200313, 1959498329, 2131023725, 1552766434, 2755226796, 3067050538, 731733904, 1263565728], "seed": 443841, "maxRank": 5, "saltEvery": 5, "sulfurEvery": 5, "copperEvery": 7, "foolArrival": 0, "lesson": ["E1 F1"], "moves": 30, "difficulty": "normal", "sulfurLines": true, "optionalGuide": true},
+      "077": {"id": "077", "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 36, "goals": {"r": 3, "a": 9}, "previousMoves": 25, "beforeEscapes": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 24, "goals": {"r": 2, "a": 11}, "previousMoves": 25}}, "scene": "orchard077", "textKey": "orchard077", "board": ["WS.WC.O", "CCWaaSC", "CS.uu.S", "CCCCC_S", "rl.CS.W", "WWWCWOO"], "openingValues": {"F2": 2}, "goals": {"a": 8, "u": 5, "2": 3, "r": 4}, "seed": 447094, "maxRank": 5, "saltEvery": 4, "sulfurEvery": 5, "copperEvery": 7, "foolArrival": 0, "lesson": [], "moves": 26, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 3},
+      "101": {"id": "101", "scene": "bridge101", "textKey": "bridge101", "board": ["WO..OS", "_uOWCO", "CWuISW", "SWCIWW", "OCWIaa", "OWCCSW"], "openingValues": {"C4": 2, "E4": 2}, "goals": {"a": 5, "u": 8, "2": 3, "I": 3}, "refillSeeds": [751184933, 3964815327, 942144066, 3293334814, 2605916738, 2183564461, 35192504, 4104281678, 1386443210, 3159866805, 4157920218, 3451096439], "seed": 162042, "maxRank": 6, "saltEvery": 5, "sulfurEvery": 5, "copperEvery": 0, "foolArrival": 0, "lesson": ["C4", "E4"], "moves": 35, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 3, "saltStock": 5},
+      "102": {"id": "102", "scene": "bridge102", "textKey": "bridge102", "board": [".WOuIC", "S#1CaIO", "OuCSW.", "SOmSOa", "OCCSCO", ".>CSSC"], "openingValues": {}, "goals": {"a": 10, "u": 7}, "seed": 163643, "refillSeeds": [258102485, 218137068, 1994856156, 1406068796, 1950684009, 214556466, 3662365900, 551533945, 1552564058, 1611782037, 2953274012, 2982378480], "maxRank": 0, "lesson": [], "moves": 30, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4, "sulfurEvery": 5, "sulfurStock": 4},
+      "103": {"id": "103", "companion": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 34, "goals": {"a": 6, "u": 4}, "beforeEscapes": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 33}}, "scene": "bridge103", "textKey": "bridge103", "board": ["CCS.SWC", "CCOOWCS", "WW...IC", "CCaaIIW", "O_uuWOW", "CS...OO", "CSW.COS"], "openingValues": {"G4": 4, "F5": 2, "G5": 5, "G3": 4, "E5": 5}, "goals": {"a": 10, "u": 5, "4": 3, "I": 3}, "seed": 165244, "maxRank": 6, "saltEvery": 4, "sulfurEvery": 5, "copperEvery": 0, "foolArrival": 0, "lesson": [], "moves": 25, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 4, "saltStock": 7},
+      "121": {"id": "121", "scene": "foundry121", "textKey": "foundry121", "board": [".taCCu.", "_uauCWO", "rCOtCtr", "OuaCOOa", "aWOWCS_", "SrWtWSO"], "openingValues": {"C3": 2, "E5": 4, "B5": 3}, "goals": {"a": 7, "u": 7, "2": 3, "t": 6, "r": 5}, "seed": 290568, "maxRank": 6, "saltEvery": 5, "sulfurEvery": 5, "copperEvery": 10, "tinEvery": 10, "foolArrival": 0, "lesson": ["C3"], "moves": 34, "difficulty": "normal", "sulfurLines": true},
+      "122": {"id": "122", "companion": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"], "moves": 24, "beforeEscapes": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"]}}, "scene": "foundry122", "textKey": "foundry122", "board": ["aSOS_O", "CauOCO", "OCtOtu", ".WOua.", "StSOOa", "SatOWW", "WC_Ou_"], "openingValues": {"B3": 5, "E5": 4, "D2": 5}, "goals": {"a": 6, "u": 7, "5": 3, "t": 8}, "refillSeeds": [286350565, 2393141607, 2221161489, 1232570582, 2931480304, 3629271975, 2465799113, 4146442696, 2000761180, 3438533961, 2694455014, 1074636565, 390188842, 3540343429, 1742176480, 438896896], "seed": 291295, "maxRank": 6, "saltEvery": 3, "sulfurEvery": 5, "tinEvery": 10, "foolArrival": 0, "lesson": [], "moves": 28, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 3},
+      "141": {"id": "141", "scene": "lovers141", "textKey": "lovers141", "board": ["..CauC..", "uWCCCCCO", "WzSCSSuz", "uCO..aC_", "zOOC_aOS", "OOSaWSOW"], "openingValues": {"C3": 2, "E2": 6, "H5": 3, "D5": 4}, "goals": {"a": 5, "u": 4, "2": 3, "z": 5}, "refillSeeds": [2659685138, 3438653834, 1580652056, 151149647, 2944807394, 625690209, 3208876074, 1837138515, 997739392, 3499081620, 2670631743, 427958194], "seed": 848753, "maxRank": 7, "saltEvery": 3, "sulfurEvery": 5, "silverEvery": 8, "foolArrival": 0, "lesson": ["C3"], "moves": 36, "par": 24, "twoStarMoves": 28, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 2, "saltStock": 5},
+      "142": {"id": "142", "companion": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"a": 5, "z": 7}, "moves": 36, "beforeEscapes": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"a": 6}}}, "scene": "lovers142", "textKey": "lovers142", "board": ["CuOa..W", "CCWS..O", "uzWazaS", "Wa..uOu", "OSWOCSO", "SSSSSSz", "_O_FCWC"], "openingValues": {"C3": 3, "F4": 7, "A5": 2, "E5": 4}, "goals": {"a": 7, "u": 10, "3": 3, "z": 8}, "seed": 764037, "refillSeeds": [3297696939, 4242441634, 2577238404, 2974087426, 102013817, 911590798, 1516613124, 3100647858, 3999345500, 2876706920], "maxRank": 7, "saltEvery": 4, "sulfurEvery": 5, "silverEvery": 9, "foolArrival": 0, "lesson": [], "moves": 36, "par": 21, "twoStarMoves": 25, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 2, "saltStock": 6},
+      "161": {"id": "161", "scene": "chariot161", "textKey": "chariot161", "board": [".SppWSp.", "WCCCSOWW", "SCaaauWW", "WCCCOuWW", "SCCCOuWO", ".CCCSOW."], "openingValues": {"D4": 5, "C4": 5, "D5": 5, "C5": 5, "B4": 5, "B5": 5, "G4": 8}, "goals": {"p": 3, "a": 5, "u": 6, "C": 10}, "seed": 50715, "maxRank": 8, "saltEvery": 6, "foolArrival": 0, "lesson": ["D4"], "moves": 36, "difficulty": "normal", "optionalGuide": false, "sulfurEvery": 5, "sulfurLines": true, "saltStock": 4, "sulfurStock": 3, "ink": ["C2"]},
+      "162": {"id": "162", "scene": "chariot162", "textKey": "chariot162", "board": [".ppCCSp.", "aSWWCCSC", "_SCWuSSa", "SSCCuSCS", "CS_WWSWO", "WCCSuCCO", ".WSSSSO."], "openingValues": {"B4": 4, "G4": 5, "B6": 5, "C6": 5, "F6": 5, "G6": 5}, "goals": {"p": 3, "a": 4, "u": 5, "S": 9}, "refillSeeds": [733179217, 2495396302, 2107443142, 3222012652, 1746812715, 2110153735, 2430252894, 281665627, 2661762004, 2015386291, 3402384182, 3338319218, 1963717867, 3661390899, 516884574, 2910004659], "seed": 51030, "maxRank": 8, "saltEvery": 6, "foolArrival": 0, "lesson": [], "moves": 26, "difficulty": "normal", "companion": {"animal": "foals", "start": "C2", "second": "G2", "home": "E5"}, "sulfurEvery": 5, "sulfurLines": true, "saltStock": 5, "sulfurStock": 3},
+      "181": {"id": "181", "scene": "justice181", "textKey": "justice181", "board": ["..OCOW..", "SWOCWuCW", "OOuWOCqW", "OOOCqWWO", "SCOCjOOM", "jCWCSOOC", ".SWCSOW."], "openingValues": {"D4": 5, "G4": 8, "C2": 6}, "goals": {"n": 3, "u": 6, "C": 13}, "seed": 92281, "maxRank": 9, "lesson": ["D4"], "moves": 28, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 4},
+      "182": {"id": "182", "scene": "justice182", "textKey": "justice182", "board": [".CCOSCC.", ".SO_qWC.", "COOOCWSC", "W_CqOSOC", "OaaaSOOS", ".OSCSOS.", ".CSWOCS."], "openingValues": {"C4": 5, "F4": 8, "E5": 9}, "ink": ["H3"], "goals": {"a": 6, "n": 4, "O": 9}, "seed": 92282, "maxRank": 9, "saltEvery": 5, "foolArrival": 0, "lesson": [], "moves": 34, "difficulty": "normal", "sulfurEvery": 0, "sulfurLines": true, "saltStock": 4, "companion": {"animal": "magpie", "start": "B3", "home": "G4", "moves": 36}},
+      "201": {"id": "201", "scene": "hermit201", "textKey": "hermit201", "board": [".SCOWCW.", ".WuuWS_C", "CWOCW#1CC", "WS~%xyOS", "SSOCCCOw", "CW#1OSWWS", "..WCOS.."], "openingValues": {"C3": 5, "E5": 8, "F2": 4}, "goals": {"~": 7, "u": 10, "C": 24}, "refillSeeds": [150826569, 3104980996, 2523665539, 4041912388, 2646425872, 3675899910, 412200844, 1015564921, 1883449363, 2955301035, 2727670569, 3501859609], "seed": 98101, "maxRank": 10, "lesson": ["C4 D4 E4 F4"], "moves": 25, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 3, "phosphorusEvery": 8, "optionalGuide": true},
+      "202": {"id": "202", "scene": "hermit202", "textKey": "hermit202", "board": [".pWppSO.", "CWSOWCTS", "WCCSCWC<", "WOW%~SWW", "OSCWOWOS", ".CmCSOWW", ".WCOOW.."], "openingValues": {}, "goals": {"p": 3, "~": 5, "W": 18}, "seed": 98102, "maxRank": 0, "lesson": [], "moves": 24, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "phosphorusEvery": 8, "companion": {"animal": "moth", "start": "B3", "home": "G5", "moves": 24, "goals": {"W": 22}}},
+      "163": {"id": "163", "scene": "chariot163", "textKey": "chariot163", "board": ["OSrWCFCO", "OWSCSCWW", ".WWaWICO", "WOBCWIO<", "OOSCrCOW", "CSCaSCOO"], "openingValues": {}, "goals": {"r": 6, "a": 6, "S": 13}, "refillSeeds": [4177293516, 169547542, 3421735924, 2844949304, 4271160771, 980890278, 3100509209, 1641507224, 622872063, 1772611000, 2367748872, 3711299504, 3323403525, 3596588054, 1397734365, 2674657264], "seed": 51345, "maxRank": 0, "lesson": [], "moves": 31, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "copperEvery": 7, "saltStock": 4},
+      "183": {"id": "183", "scene": "justice183", "textKey": "justice183", "board": ["WCm..WOz", "!WWWSWOO", "OCWzCESF", "SWWSOCWC", "CSCWWWOO", "CHOOCSW_", ".SOCWOC."], "openingValues": {"E2": 3, "D6": 9, "D7": 3}, "goals": {"z": 7, "O": 32}, "seed": 92283, "maxRank": 9, "lesson": [], "moves": 29, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "silverEvery": 7},
+      "123": {"id": "123", "scene": "foundry123", "textKey": "foundry123", "board": ["WBCSB..", "RSCWCC.", "SOWWWWC", "OWCOOmS", "CCWSOWu", "OWS_O=u", "OCO!SWW"], "openingValues": {"G4": 5, "B5": 6, "C7": 4}, "goals": {"u": 9, "W": 28}, "seed": 292022, "refillSeeds": [2593607893, 3975260277, 2769821300, 1911180060, 236843205, 483594615, 1067188472, 2328695741, 796908059, 623522127, 3301084261, 381777538, 4123831558, 2277650354, 2098400205, 1189833303], "maxRank": 6, "lesson": [], "moves": 26, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 4},
+      "203": {"id": "203", "scene": "hermit203", "textKey": "hermit203", "board": ["..SOWC..", ".WwWWCW.", ".Cuu#1SS.", "SOTuWSWO", "WCIIOSSW", "CWWSW#2OC", ".SSOCOS."], "openingValues": {}, "goals": {"u": 9, "S": 25}, "seed": 98103, "maxRank": 0, "lesson": [], "moves": 25, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 3},
+      "143": {"id": "143", "scene": "lovers143", "textKey": "lovers143", "board": [".CWW#1O.", "COWSWII", "OCSBWCS", "WWWWOCC", "u>CSS.O", "CuOmCOS", "BOSWOSO"], "openingValues": {}, "goals": {"u": 6, "W": 29}, "seed": 473726, "refillSeeds": [2025830844, 665793392, 1895820519, 1925359063, 3583220974, 2121829923, 1614105212, 4138788418, 1652131415, 161172617, 3153747271, 1503702629, 1407239741, 327529548, 266507380, 104980149], "maxRank": 0, "lesson": [], "moves": 24, "par": 22, "twoStarMoves": 27, "difficulty": "normal", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 4},
+      "028": {"id": "028", "scene": "winter028", "textKey": "painterBasin", "board": [".CWOSWCO", "CCCOWSCW", "COO.O_OS", "OuuO.WOW", "OSWCuuWS", "CCWOWaCS", "S_SOWaSC", "SSOWWCS."], "openingValues": {"G5": 2}, "goals": {"a": 13, "u": 11, "3": 3}, "refillSeeds": [4013602257, 3632120982, 1270074239, 399150526, 3929802962, 3247928587, 1263735068, 1817143772, 30775777, 3613976037, 4152798260, 1481825828], "seed": 529749, "maxRank": 4, "reduceSetup": true, "saltEvery": 7, "sulfurLines": true, "sulfurEvery": 5, "foolArrival": 0, "lesson": [], "moves": 35, "difficulty": "normal", "sulfurStock": 3},
+      "054": {"id": "054", "scene": "archive054", "textKey": "archive054", "board": [".WOCuSF.", ".uCWSWSC", "SCSCWSWO", "WOCCSOS.", "CmCOSCO_", "WSCSSWCW", "CCCMO_OO", "OHWCOSOC"], "openingValues": {"A3": 2, "C1": 4, "E5": 2}, "goals": {"2": 7, "u": 6}, "seed": 213839, "refillSeeds": [2450058878, 58945496, 864513851, 3872847925, 2535096536, 3299112340, 3422712711, 4281060311, 1723419565, 1056743150, 2246597732, 377825000], "maxRank": 4, "lesson": [], "moves": 16, "difficulty": "hard", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 4},
+      "079": {"id": "079", "scene": "orchard079", "textKey": "orchard079", "board": ["..SSSW..", ".SOOuSO.", "OSCSW_SW", "SSC..O!S", "SSCuS_SC", ">COSFaS.", "..WO#1a.."], "openingValues": {"D6": 4, "F4": 5, "C3": 3}, "goals": {"4": 6, "a": 6, "u": 6}, "seed": 453600, "refillSeeds": [2890811942, 1232634704, 3136205449, 2201288966, 1801334291, 1054030396, 578075213, 2607512258, 1547795559, 58544946, 550791156, 1994488683, 4200329345, 528124263, 3584244496, 252994839], "maxRank": 5, "lesson": [], "moves": 27, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4, "sulfurEvery": 5, "sulfurStock": 4},
+      "124": {"id": "124", "scene": "foundry124", "textKey": "foundry124", "board": [".WCWOSS", ".SCOSOW", ".O=CWaO", "WWSOmWS", "OCHOSOO", "aWWCOC.", "OCjFS_.", "OWSOOj."], "openingValues": {"B3": 4, "B1": 6, "G3": 5}, "goals": {"4": 5, "a": 6, "W": 13}, "seed": 292749, "maxRank": 6, "lesson": [], "moves": 24, "difficulty": "hard", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4},
+      "109": {"id": "109", "scene": "bridge109", "textKey": "bridge109", "board": ["OOO..CWC", "OCC!SOWS", "CCuuCOSS", "OI.OS.WC", "SIOOOIIW", "CWSaaWCW", "WCO..SOC", ".OC..WC."], "openingValues": {"D5": 4, "B3": 2, "G4": 3, "E5": 5, "E2": 4}, "goals": {"a": 6, "u": 5, "4": 4, "I": 3}, "refillSeeds": [2929409796, 2130834353, 106910028, 329457512, 758464123, 432383718, 330384354, 2940594775, 1472054986, 3900805110, 183386124, 3302740747, 3762832799, 3916121853, 264042567, 3534003096], "seed": 178242, "maxRank": 6, "saltEvery": 5, "sulfurEvery": 5, "copperEvery": 0, "foolArrival": 0, "lesson": [], "moves": 15, "difficulty": "superHard", "sulfurLines": true, "sulfurStock": 3, "saltStock": 4},
+      "113": {"id": "113", "companion": {"animal": "ram", "start": "A5", "home": "G1", "swap": ["C5", "B7"], "moves": 36, "goals": {"4": 2}}, "scene": "bridge113", "textKey": "bridge113", "board": ["COOS..W", "OWSCOOO", "..COOaa", "WCuIuSW", "CCSII..", "SC_OWOO", ".CCCCWC"], "openingValues": {"F4": 4, "B2": 6, "D6": 3, "C5": 5}, "goals": {"a": 5, "u": 8, "4": 3, "I": 3}, "refillSeeds": [3752584959, 2198260078, 1702418874, 4060873811, 816406789, 1868991749, 2495854341, 1784829768, 323164826, 287951685, 3536939942, 2013270511, 2086685041, 2329564878, 4218877587, 2460248993], "seed": 181254, "maxRank": 6, "saltEvery": 3, "sulfurEvery": 5, "copperEvery": 0, "foolArrival": 0, "lesson": [], "moves": 24, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 4, "saltStock": 8},
+      "165": {"id": "165", "scene": "chariot165", "textKey": "chariot165", "board": ["OOWSCWSW", "WO#1WrOCC", "C.CCSOCO", "CBIIS.CS", ".SaBSSSS", ".SrWSSaO"], "openingValues": {}, "goals": {"r": 6, "a": 10}, "refillSeeds": [3301801872, 2153811125, 3734963436, 1344752438, 2829992944, 3704584164, 2727637633, 2133675651, 846773060, 3622838136, 2088334969, 971925511, 23590808, 409619875, 1709038369, 1843477576], "seed": 51975, "maxRank": 0, "lesson": [], "moves": 32, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "copperEvery": 7, "saltStock": 4},
+      "194": {"id": "194", "scene": "justice194", "textKey": "justice194", "board": [".CppOpr.", "S.OCWW.S", "MOSWSrCT", "SSOOOOWS", "SWOOOOOS", "S.OWCS.C", ".SOWSWW."], "openingValues": {}, "goals": {"p": 3, "r": 6, "W": 14}, "seed": 92294, "maxRank": 0, "lesson": [], "moves": 34, "difficulty": "normal", "sulfurLines": true, "companion": {"animal": "magpie", "start": "B3", "home": "E4", "moves": 29}, "saltEvery": 0, "foolArrival": 0, "copperEvery": 7}
+    },
     "52": {
       "174": {"refillSeeds": [2424592106, 3156701593, 3724534526, 94924957, 232565521, 3675230960, 3564852147, 3613965158, 4243013160, 2105059705, 2253357984, 2963288045]},
       "170": {"board": ["SOSCCIWr", ".OjCCIHO", "WOWCW.SS", "CWWCCR_O", "W.CWWOWC", "WWrjCSS.", "OCCOSCCS"], "moves": 24},
@@ -1999,6 +2033,38 @@
     },
     {
       "id": "025",
+      "companion": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 5, "C": 14}, "moves": 26},
+      "scene": "winter026",
+      "textKey": "powderFold",
+      "board": [
+        ".COCOS",
+        ".OC_OS",
+        "CCWCWO",
+        "OCCWCC",
+        "WCCCWO",
+        "O_SaaO",
+        "SOSOSC"
+      ],
+      "openingValues": {
+        "C3": 2
+      },
+      "goals": {
+        "a": 6,
+        "C": 10
+      },
+      "refillSeeds": [342919924, 1794063865, 3584805495, 1266841002, 2396925584, 1668879179, 2434960031, 505162270, 3588236092, 1299453945, 1273630948, 784625619],
+      "seed": 509767,
+      "maxRank": 4,
+      "reduceSetup": true,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "saltStock": 5
+    },
+    {
+      "id": "026",
       "scene": "winter025",
       "textKey": "firstEmber",
       "board": [
@@ -2018,11 +2084,7 @@
         "2": 3
       },
       "seed": 499776,
-      "refillSeeds": [
-        343886635, 4134462868, 4268772667, 3011855031,
-        1577159364, 2684598432, 1912779155, 3994020929,
-        1134814839, 493667893, 599599528, 3365045790
-      ],
+      "refillSeeds": [343886635, 4134462868, 4268772667, 3011855031, 1577159364, 2684598432, 1912779155, 3994020929, 1134814839, 493667893, 599599528, 3365045790],
       "maxRank": 4,
       "saltEvery": 7,
       "sulfurLines": true,
@@ -2038,42 +2100,6 @@
       "difficulty": "normal",
       "sulfurStock": 2,
       "saltStock": 6
-    },
-    {
-      "id": "026",
-      "companion": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 4, "u": 5}, "moves": 36, "beforeEscapes": {"animal": "kitten", "start": "A4", "home": "F3", "goals": {"a": 7, "u": 7}, "moves": 35}},
-      "scene": "winter026",
-      "textKey": "powderFold",
-      "board": [
-        ".COCOS",
-        ".OC_OS",
-        "CCWCWO",
-        "OCCWuu",
-        "WuuCWO",
-        "O_SaaO",
-        "SOSOSC"
-      ],
-      "openingValues": {
-        "C3": 2
-      },
-      "goals": {
-        "a": 8,
-        "u": 8,
-        "3": 3
-      },
-      "refillSeeds": [342919924, 1794063865, 3584805495, 1266841002, 2396925584, 1668879179, 2434960031, 505162270, 3588236092, 1299453945, 1273630948, 784625619],
-      "seed": 509767,
-      "maxRank": 4,
-      "reduceSetup": true,
-      "saltEvery": 6,
-      "sulfurLines": true,
-      "sulfurEvery": 5,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 36,
-      "difficulty": "normal",
-      "sulfurStock": 2,
-      "saltStock": 5
     },
     {
       "id": "027",
@@ -2129,8 +2155,8 @@
         "G5": 2
       },
       "goals": {
-        "a": 13,
-        "u": 11,
+        "a": 6,
+        "u": 9,
         "3": 3
       },
       "refillSeeds": [4013602257, 3632120982, 1270074239, 399150526, 3929802962, 3247928587, 1263735068, 1817143772, 30775777, 3613976037, 4152798260, 1481825828],
@@ -2142,7 +2168,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 35,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurStock": 3
     },
@@ -2958,6 +2984,41 @@
     },
     {
       "id": "051",
+      "companion": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 27, "saltEvery": 4, "goals": {"a": 7, "u": 6, "3": 3}},
+      "scene": "archive052",
+      "textKey": "archive052",
+      "board": [
+        "WSOCWSC",
+        "WaauWS.",
+        "SWWuSC.",
+        "WS_OOOC",
+        "SWSCa.C",
+        "OOSO.W."
+      ],
+      "openingValues": {
+        "F2": 3,
+        "F4": 2,
+        "C1": 3
+      },
+      "goals": {
+        "a": 9,
+        "u": 7,
+        "3": 3
+      },
+      "refillSeeds": [2040546145, 846001737, 1969491856, 964889945, 1886887756, 3159961563, 655906485, 3790666782, 1764752012, 3487381576, 2297200744, 4080444467, 2105931967, 3218916304, 156238398, 1360138780],
+      "seed": 211845,
+      "maxRank": 4,
+      "saltEvery": 5,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 3
+    },
+    {
+      "id": "052",
       "scene": "archive051",
       "textKey": "archive051",
       "board": [
@@ -2993,42 +3054,6 @@
       "sulfurLines": true,
       "sulfurStock": 3,
       "saltStock": 5
-    },
-    {
-      "id": "052",
-      "companion": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 36, "beforeEscapes": {"animal": "owlet", "start": "F6", "home": "A3", "swap": ["B6", "C6"], "moves": 30}, "saltEvery": 4},
-      "scene": "archive052",
-      "textKey": "archive052",
-      "board": [
-        "WSOCWSC",
-        "WaauWS.",
-        "SWWuSm.",
-        "WS_OOOm",
-        "SWSCa.m",
-        "OOSO.W."
-      ],
-      "openingValues": {
-        "F2": 3,
-        "F4": 2,
-        "C1": 3
-      },
-      "goals": {
-        "a": 9,
-        "u": 7,
-        "m": 3,
-        "3": 5
-      },
-      "refillSeeds": [2040546145, 846001737, 1969491856, 964889945, 1886887756, 3159961563, 655906485, 3790666782, 1764752012, 3487381576, 2297200744, 4080444467, 2105931967, 3218916304, 156238398, 1360138780],
-      "seed": 211845,
-      "maxRank": 4,
-      "saltEvery": 5,
-      "sulfurEvery": 5,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "sulfurStock": 3
     },
     {
       "id": "053",
@@ -3091,7 +3116,7 @@
       "refillSeeds": [2450058878, 58945496, 864513851, 3872847925, 2535096536, 3299112340, 3422712711, 4281060311, 1723419565, 1056743150, 2246597732, 377825000],
       "maxRank": 4,
       "lesson": [],
-      "moves": 16,
+      "moves": 17,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -3900,6 +3925,38 @@
     },
     {
       "id": "076",
+      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 27, "goals": {"a": 8}},
+      "scene": "orchard077",
+      "textKey": "orchard077",
+      "board": [
+        "WS.WC.O",
+        "CCWaaSC",
+        "CS.uu.S",
+        "CCCCC_S",
+        "CC.CS.W",
+        "WWWCWOO"
+      ],
+      "openingValues": {
+        "F2": 2
+      },
+      "goals": {
+        "a": 8,
+        "u": 5,
+        "2": 3
+      },
+      "seed": 447094,
+      "maxRank": 5,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 3
+    },
+    {
+      "id": "077",
       "scene": "orchard076",
       "textKey": "orchard076",
       "board": [
@@ -3933,40 +3990,6 @@
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true
-    },
-    {
-      "id": "077",
-      "companion": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 36, "goals": {"r": 3, "a": 9}, "previousMoves": 25, "beforeEscapes": {"animal": "eaglet", "start": "C2", "home": "D5", "moves": 24, "goals": {"r": 2, "a": 11}, "previousMoves": 25}},
-      "scene": "orchard077",
-      "textKey": "orchard077",
-      "board": [
-        "WS.WC.O",
-        "CCWaaSC",
-        "CS.uu.S",
-        "CCCCC_S",
-        "rl.CS.W",
-        "WWWCWOO"
-      ],
-      "openingValues": {
-        "F2": 2
-      },
-      "goals": {
-        "a": 8,
-        "u": 5,
-        "2": 3,
-        "r": 4
-      },
-      "seed": 447094,
-      "maxRank": 5,
-      "saltEvery": 4,
-      "sulfurEvery": 5,
-      "copperEvery": 7,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 26,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "sulfurStock": 3
     },
     {
       "id": "078",
@@ -4023,15 +4046,15 @@
         "C3": 3
       },
       "goals": {
-        "4": 6,
-        "a": 6,
+        "4": 4,
+        "a": 4,
         "u": 6
       },
       "seed": 453600,
       "refillSeeds": [2890811942, 1232634704, 3136205449, 2201288966, 1801334291, 1054030396, 578075213, 2607512258, 1547795559, 58544946, 550791156, 1994488683, 4200329345, 528124263, 3584244496, 252994839],
       "maxRank": 5,
       "lesson": [],
-      "moves": 27,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -4790,6 +4813,45 @@
     },
     {
       "id": "101",
+      "companion": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 25, "goals": {"a": 8, "u": 4, "4": 3}},
+      "scene": "bridge103",
+      "textKey": "bridge103",
+      "board": [
+        "CCS.SWC",
+        "CCOOWCS",
+        "WW...mC",
+        "CCaaCCW",
+        "O_uuWOW",
+        "CS...OO",
+        "CSW.COS"
+      ],
+      "openingValues": {
+        "G4": 4,
+        "F5": 2,
+        "G5": 5,
+        "G3": 4,
+        "E5": 5
+      },
+      "goals": {
+        "a": 10,
+        "u": 5,
+        "4": 3
+      },
+      "seed": 165244,
+      "maxRank": 6,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "copperEvery": 0,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 4,
+      "saltStock": 7
+    },
+    {
+      "id": "102",
       "scene": "bridge101",
       "textKey": "bridge101",
       "board": [
@@ -4828,7 +4890,7 @@
       "saltStock": 5
     },
     {
-      "id": "102",
+      "id": "103",
       "scene": "bridge102",
       "textKey": "bridge102",
       "board": [
@@ -4845,20 +4907,7 @@
         "u": 7
       },
       "seed": 163643,
-      "refillSeeds": [
-        258102485,
-        218137068,
-        1994856156,
-        1406068796,
-        1950684009,
-        214556466,
-        3662365900,
-        551533945,
-        1552564058,
-        1611782037,
-        2953274012,
-        2982378480
-      ],
+      "refillSeeds": [258102485, 218137068, 1994856156, 1406068796, 1950684009, 214556466, 3662365900, 551533945, 1552564058, 1611782037, 2953274012, 2982378480],
       "maxRank": 0,
       "lesson": [],
       "moves": 30,
@@ -4869,46 +4918,6 @@
       "saltStock": 4,
       "sulfurEvery": 5,
       "sulfurStock": 4
-    },
-    {
-      "id": "103",
-      "companion": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 34, "goals": {"a": 6, "u": 4}, "beforeEscapes": {"animal": "ram", "start": "A1", "home": "A6", "swap": ["C1", "A2"], "moves": 33}},
-      "scene": "bridge103",
-      "textKey": "bridge103",
-      "board": [
-        "CCS.SWC",
-        "CCOOWCS",
-        "WW...IC",
-        "CCaaIIW",
-        "O_uuWOW",
-        "CS...OO",
-        "CSW.COS"
-      ],
-      "openingValues": {
-        "G4": 4,
-        "F5": 2,
-        "G5": 5,
-        "G3": 4,
-        "E5": 5
-      },
-      "goals": {
-        "a": 10,
-        "u": 5,
-        "4": 3,
-        "I": 3
-      },
-      "seed": 165244,
-      "maxRank": 6,
-      "saltEvery": 4,
-      "sulfurEvery": 5,
-      "copperEvery": 0,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 25,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "sulfurStock": 4,
-      "saltStock": 7
     },
     {
       "id": "104",
@@ -5094,7 +5103,7 @@
         "4": 4,
         "I": 3
       },
-      "refillSeeds": [2929409796, 2130834353, 106910028, 329457512, 758464123, 432383718, 330384354, 2940594775, 1472054986, 3900805110, 183386124, 3302740747, 3762832799, 3916121853, 264042567, 3534003096],
+      "refillSeeds": [2929409796, 178243, 178267, 178242, 178263, 432383718, 330384354, 2940594775, 1472054986, 3900805110, 183386124, 178268, 3762832799, 3916121853, 264042567, 178271],
       "seed": 178242,
       "maxRank": 6,
       "saltEvery": 5,
@@ -5213,19 +5222,7 @@
     },
     {
       "id": "113",
-      "companion": {
-        "animal": "ram",
-        "start": "A5",
-        "home": "G1",
-        "swap": [
-          "C5",
-          "B7"
-        ],
-        "moves": 36,
-        "goals": {
-          "4": 2
-        }
-      },
+      "companion": {"animal": "ram", "start": "A5", "home": "G1", "swap": ["C5", "B7"], "moves": 36, "goals": {"4": 2}},
       "scene": "bridge113",
       "textKey": "bridge113",
       "board": [
@@ -5249,7 +5246,7 @@
         "4": 3,
         "I": 3
       },
-      "refillSeeds": [3752584959, 2198260078, 1702418874, 4060873811, 816406789, 1868991749, 2495854341, 1784829768, 323164826, 287951685, 3536939942, 2013270511, 2086685041, 2329564878, 4218877587, 2460248993],
+      "refillSeeds": [181257, 2198260078, 1702418874, 4060873811, 816406789, 1868991749, 2495854341, 181281, 181279, 287951685, 181280, 2013270511, 2086685041, 2329564878, 181276, 2460248993],
       "seed": 181254,
       "maxRank": 6,
       "saltEvery": 3,
@@ -5525,6 +5522,41 @@
     },
     {
       "id": "121",
+      "companion": {"animal": "elephant", "start": "C5", "home": "F6", "swap": ["E5", "E6"], "moves": 26, "goals": {"a": 7, "u": 5}},
+      "scene": "foundry122",
+      "textKey": "foundry122",
+      "board": [
+        "aSOS_O",
+        "CauOCO",
+        "OCCOru",
+        ".WOua.",
+        "SCSOOa",
+        "SaCOWW",
+        "WC_Ou_"
+      ],
+      "openingValues": {
+        "B3": 5,
+        "E5": 4,
+        "D2": 5
+      },
+      "goals": {
+        "a": 6,
+        "u": 7
+      },
+      "refillSeeds": [286350565, 2393141607, 2221161489, 1232570582, 2931480304, 3629271975, 2465799113, 4146442696, 2000761180, 3438533961, 2694455014, 1074636565, 390188842, 3540343429, 1742176480, 438896896],
+      "seed": 291295,
+      "maxRank": 6,
+      "saltEvery": 3,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 3
+    },
+    {
+      "id": "122",
       "scene": "foundry121",
       "textKey": "foundry121",
       "board": [
@@ -5562,70 +5594,14 @@
       "sulfurLines": true
     },
     {
-      "id": "122",
-      "companion": {
-        "animal": "elephant",
-        "start": "C5",
-        "home": "F6",
-        "swap": [
-          "E5",
-          "E6"
-        ],
-        "moves": 24,
-        "beforeEscapes": {
-          "animal": "elephant",
-          "start": "C5",
-          "home": "F6",
-          "swap": [
-            "E5",
-            "E6"
-          ]
-        }
-      },
-      "scene": "foundry122",
-      "textKey": "foundry122",
-      "board": [
-        "aSOS_O",
-        "CauOCO",
-        "OCtOtu",
-        ".WOua.",
-        "StSOOa",
-        "SatOWW",
-        "WC_Ou_"
-      ],
-      "openingValues": {
-        "B3": 5,
-        "E5": 4,
-        "D2": 5
-      },
-      "goals": {
-        "a": 6,
-        "u": 7,
-        "5": 3,
-        "t": 8
-      },
-      "refillSeeds": [286350565, 2393141607, 2221161489, 1232570582, 2931480304, 3629271975, 2465799113, 4146442696, 2000761180, 3438533961, 2694455014, 1074636565, 390188842, 3540343429, 1742176480, 438896896],
-      "seed": 291295,
-      "maxRank": 6,
-      "saltEvery": 3,
-      "sulfurEvery": 5,
-      "tinEvery": 10,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 28,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "sulfurStock": 3
-    },
-    {
       "id": "123",
       "scene": "foundry123",
       "textKey": "foundry123",
       "board": [
-        "WBCSB..",
+        "WICSI..",
         "RSCWCC.",
-        "SOWWWWC",
-        "OWCOOmS",
+        "SOWWtWC",
+        "OWCOOtS",
         "CCWSOWu",
         "OWS_O=u",
         "OCO!SWW"
@@ -5643,7 +5619,7 @@
       "refillSeeds": [2593607893, 3975260277, 2769821300, 1911180060, 236843205, 483594615, 1067188472, 2328695741, 796908059, 623522127, 3301084261, 381777538, 4123831558, 2277650354, 2098400205, 1189833303],
       "maxRank": 6,
       "lesson": [],
-      "moves": 26,
+      "moves": 24,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -5671,14 +5647,14 @@
         "G3": 5
       },
       "goals": {
-        "4": 5,
-        "a": 6,
-        "W": 13
+        "4": 4,
+        "a": 3,
+        "W": 10
       },
       "seed": 292749,
       "maxRank": 6,
       "lesson": [],
-      "moves": 24,
+      "moves": 23,
       "difficulty": "hard",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -6308,6 +6284,46 @@
     },
     {
       "id": "141",
+      "companion": {"animal": "serpents", "start": "C5", "home": "E7", "goals": {"u": 5}, "moves": 30},
+      "scene": "lovers142",
+      "textKey": "lovers142",
+      "board": [
+        "CuOa..W",
+        "CCWS..O",
+        "uCWaCaS",
+        "Wa..uOu",
+        "OSWOCSO",
+        "SSSSSSC",
+        "_O_FCWC"
+      ],
+      "openingValues": {
+        "C3": 3,
+        "F4": 7,
+        "A5": 2,
+        "E5": 4
+      },
+      "goals": {
+        "a": 7,
+        "u": 10,
+        "3": 3
+      },
+      "seed": 764037,
+      "refillSeeds": [3297696939, 4242441634, 2577238404, 2974087426, 102013817, 911590798, 1516613124, 3100647858, 3999345500, 2876706920],
+      "maxRank": 7,
+      "saltEvery": 4,
+      "sulfurEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 36,
+      "par": 21,
+      "twoStarMoves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "sulfurStock": 2,
+      "saltStock": 6
+    },
+    {
+      "id": "142",
       "scene": "lovers141",
       "textKey": "lovers141",
       "board": [
@@ -6349,76 +6365,6 @@
       "saltStock": 5
     },
     {
-      "id": "142",
-      "companion": {
-        "animal": "serpents",
-        "start": "C5",
-        "home": "E7",
-        "goals": {
-          "a": 5,
-          "z": 7
-        },
-        "moves": 36,
-        "beforeEscapes": {
-          "animal": "serpents",
-          "start": "C5",
-          "home": "E7",
-          "goals": {
-            "a": 6
-          }
-        }
-      },
-      "scene": "lovers142",
-      "textKey": "lovers142",
-      "board": [
-        "CuOa..W",
-        "CCWS..O",
-        "uzWazaS",
-        "Wa..uOu",
-        "OSWOCSO",
-        "SSSSSSz",
-        "_O_FCWC"
-      ],
-      "openingValues": {
-        "C3": 3,
-        "F4": 7,
-        "A5": 2,
-        "E5": 4
-      },
-      "goals": {
-        "a": 7,
-        "u": 10,
-        "3": 3,
-        "z": 8
-      },
-      "seed": 764037,
-      "refillSeeds": [
-        3297696939,
-        4242441634,
-        2577238404,
-        2974087426,
-        102013817,
-        911590798,
-        1516613124,
-        3100647858,
-        3999345500,
-        2876706920
-      ],
-      "maxRank": 7,
-      "saltEvery": 4,
-      "sulfurEvery": 5,
-      "silverEvery": 9,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 36,
-      "par": 21,
-      "twoStarMoves": 25,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "sulfurStock": 2,
-      "saltStock": 6
-    },
-    {
       "id": "143",
       "scene": "lovers143",
       "textKey": "lovers143",
@@ -6426,21 +6372,23 @@
         ".CWW#1O.",
         "COWSWII",
         "OCSBWCS",
-        "WWWWOCC",
+        "WWzWOCC",
         "u>CSS.O",
-        "CuOmCOS",
+        "CuOzCOS",
         "BOSWOSO"
       ],
-      "openingValues": {},
+      "openingValues": {
+        "D4": 4
+      },
       "goals": {
         "u": 6,
-        "W": 29
+        "W": 27
       },
       "seed": 473726,
       "refillSeeds": [2025830844, 665793392, 1895820519, 1925359063, 3583220974, 2121829923, 1614105212, 4138788418, 1652131415, 161172617, 3153747271, 1503702629, 1407239741, 327529548, 266507380, 104980149],
-      "maxRank": 0,
+      "maxRank": 7,
       "lesson": [],
-      "moves": 24,
+      "moves": 25,
       "par": 22,
       "twoStarMoves": 27,
       "difficulty": "normal",
@@ -7102,6 +7050,46 @@
     },
     {
       "id": "161",
+      "scene": "chariot162",
+      "textKey": "chariot162",
+      "board": [
+        ".CCCmSC.",
+        "aSWWCCSC",
+        "_SCWuSSa",
+        "SSCCuSCS",
+        "CS_WWSWO",
+        "WCCSuCCO",
+        ".WSSSSO."
+      ],
+      "openingValues": {
+        "B4": 4,
+        "G4": 5,
+        "B6": 5,
+        "C6": 5,
+        "F6": 5,
+        "G6": 5
+      },
+      "goals": {
+        "a": 6,
+        "u": 5,
+        "S": 12
+      },
+      "refillSeeds": [733179217, 2495396302, 2107443142, 3222012652, 1746812715, 2110153735, 2430252894, 281665627, 2661762004, 2015386291, 3402384182, 3338319218, 1963717867, 3661390899, 516884574, 2910004659],
+      "seed": 51030,
+      "maxRank": 8,
+      "saltEvery": 6,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "companion": {"animal": "foals", "start": "C2", "second": "G2", "home": "E5", "moves": 24},
+      "sulfurEvery": 5,
+      "sulfurLines": true,
+      "saltStock": 5,
+      "sulfurStock": 3
+    },
+    {
+      "id": "162",
       "scene": "chariot161",
       "textKey": "chariot161",
       "board": [
@@ -7141,79 +7129,31 @@
       "sulfurLines": true,
       "saltStock": 4,
       "sulfurStock": 3,
-      "ink": [
-        "C2"
-      ]
-    },
-    {
-      "id": "162",
-      "scene": "chariot162",
-      "textKey": "chariot162",
-      "board": [
-        ".ppCCSp.",
-        "aSWWCCSC",
-        "_SCWuSSa",
-        "SSCCuSCS",
-        "CS_WWSWO",
-        "WCCSuCCO",
-        ".WSSSSO."
-      ],
-      "openingValues": {
-        "B4": 4,
-        "G4": 5,
-        "B6": 5,
-        "C6": 5,
-        "F6": 5,
-        "G6": 5
-      },
-      "goals": {
-        "p": 3,
-        "a": 4,
-        "u": 5,
-        "S": 9
-      },
-      "refillSeeds": [733179217, 2495396302, 2107443142, 3222012652, 1746812715, 2110153735, 2430252894, 281665627, 2661762004, 2015386291, 3402384182, 3338319218, 1963717867, 3661390899, 516884574, 2910004659],
-      "seed": 51030,
-      "maxRank": 8,
-      "saltEvery": 6,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 26,
-      "difficulty": "normal",
-      "companion": {
-        "animal": "foals",
-        "start": "C2",
-        "second": "G2",
-        "home": "E5"
-      },
-      "sulfurEvery": 5,
-      "sulfurLines": true,
-      "saltStock": 5,
-      "sulfurStock": 3
+      "ink": ["C2"]
     },
     {
       "id": "163",
       "scene": "chariot163",
       "textKey": "chariot163",
       "board": [
-        "OSrWCFCO",
+        "OprppFCO",
         "OWSCSCWW",
-        ".WWaWICO",
-        "WOBCWIO<",
+        ".WWaWCCO",
+        "WOBCWCO<",
         "OOSCrCOW",
         "CSCaSCOO"
       ],
       "openingValues": {},
       "goals": {
-        "r": 6,
-        "a": 6,
-        "S": 13
+        "r": 5,
+        "a": 5,
+        "p": 3
       },
       "refillSeeds": [4177293516, 169547542, 3421735924, 2844949304, 4271160771, 980890278, 3100509209, 1641507224, 622872063, 1772611000, 2367748872, 3711299504, 3323403525, 3596588054, 1397734365, 2674657264],
       "seed": 51345,
       "maxRank": 0,
       "lesson": [],
-      "moves": 31,
+      "moves": 27,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -7275,7 +7215,7 @@
       "seed": 51975,
       "maxRank": 0,
       "lesson": [],
-      "moves": 32,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -7801,6 +7741,41 @@
     },
     {
       "id": "181",
+      "scene": "justice182",
+      "textKey": "justice182",
+      "board": [
+        ".CCOSCC.",
+        ".SO_CWC.",
+        "COOOCWSC",
+        "W_CCOSOC",
+        "OaaaSOOS",
+        ".OSCSOS.",
+        ".CSWOCS."
+      ],
+      "openingValues": {
+        "C4": 5,
+        "F4": 8,
+        "E5": 9
+      },
+      "ink": ["H3"],
+      "goals": {
+        "a": 6,
+        "O": 16
+      },
+      "seed": 92282,
+      "maxRank": 9,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "lesson": [],
+      "moves": 34,
+      "difficulty": "normal",
+      "sulfurEvery": 0,
+      "sulfurLines": true,
+      "saltStock": 4,
+      "companion": {"animal": "magpie", "start": "B3", "home": "G4", "moves": 36}
+    },
+    {
+      "id": "182",
       "scene": "justice181",
       "textKey": "justice181",
       "board": [
@@ -7836,58 +7811,15 @@
       "sulfurStock": 4
     },
     {
-      "id": "182",
-      "scene": "justice182",
-      "textKey": "justice182",
-      "board": [
-        ".CCOSCC.",
-        ".SO_qWC.",
-        "COOOCWSC",
-        "W_CqOSOC",
-        "OaaaSOOS",
-        ".OSCSOS.",
-        ".CSWOCS."
-      ],
-      "openingValues": {
-        "C4": 5,
-        "F4": 8,
-        "E5": 9
-      },
-      "ink": [
-        "H3"
-      ],
-      "goals": {
-        "a": 6,
-        "n": 4,
-        "O": 9
-      },
-      "seed": 92282,
-      "maxRank": 9,
-      "saltEvery": 5,
-      "foolArrival": 0,
-      "lesson": [],
-      "moves": 34,
-      "difficulty": "normal",
-      "sulfurEvery": 0,
-      "sulfurLines": true,
-      "saltStock": 4,
-      "companion": {
-        "animal": "magpie",
-        "start": "B3",
-        "home": "G4",
-        "moves": 36
-      }
-    },
-    {
       "id": "183",
       "scene": "justice183",
       "textKey": "justice183",
       "board": [
-        "WCm..WOz",
+        "WCq..WOz",
         "!WWWSWOO",
         "OCWzCESF",
         "SWWSOCWC",
-        "CSCWWWOO",
+        "CSCWWqOO",
         "CHOOCSW_",
         ".SOCWOC."
       ],
@@ -7903,7 +7835,7 @@
       "seed": 92283,
       "maxRank": 9,
       "lesson": [],
-      "moves": 29,
+      "moves": 28,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 0,
@@ -8270,12 +8202,7 @@
       "moves": 34,
       "difficulty": "normal",
       "sulfurLines": true,
-      "companion": {
-        "animal": "magpie",
-        "start": "B3",
-        "home": "E4",
-        "moves": 29
-      },
+      "companion": {"animal": "magpie", "start": "B3", "home": "E4", "moves": 28},
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 7
@@ -8477,6 +8404,34 @@
     },
     {
       "id": "201",
+      "scene": "hermit202",
+      "textKey": "hermit202",
+      "board": [
+        ".pWppSO.",
+        "CWSOWCTS",
+        "WCCSCWC<",
+        "WOWCCSWW",
+        "OSCWOWOS",
+        ".CmCSOWW",
+        ".WCOOW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "p": 3,
+        "W": 18
+      },
+      "seed": 98102,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "companion": {"animal": "moth", "start": "B3", "home": "G5", "moves": 24, "goals": {"W": 40}}
+    },
+    {
+      "id": "202",
       "scene": "hermit201",
       "textKey": "hermit201",
       "board": [
@@ -8515,52 +8470,14 @@
       "optionalGuide": true
     },
     {
-      "id": "202",
-      "scene": "hermit202",
-      "textKey": "hermit202",
-      "board": [
-        ".pWppSO.",
-        "CWSOWCTS",
-        "WCCSCWC<",
-        "WOW%~SWW",
-        "OSCWOWOS",
-        ".CmCSOWW",
-        ".WCOOW.."
-      ],
-      "openingValues": {},
-      "goals": {
-        "p": 3,
-        "~": 5,
-        "W": 18
-      },
-      "seed": 98102,
-      "maxRank": 0,
-      "lesson": [],
-      "moves": 24,
-      "difficulty": "normal",
-      "sulfurLines": true,
-      "saltEvery": 0,
-      "foolArrival": 0,
-      "phosphorusEvery": 8,
-      "companion": {
-        "animal": "moth",
-        "start": "B3",
-        "home": "G5",
-        "moves": 24,
-        "goals": {
-          "W": 22
-        }
-      }
-    },
-    {
       "id": "203",
       "scene": "hermit203",
       "textKey": "hermit203",
       "board": [
         "..SOWC..",
-        ".WwWWCW.",
+        ".Ww%WCW.",
         ".Cuu#1SS.",
-        "SOTuWSWO",
+        "SOTu~SWO",
         "WCIIOSSW",
         "CWWSW#2OC",
         ".SSOCOS."

@@ -13,7 +13,7 @@ void main() {
   ).puzzles;
 
   test('the gatehouse opens a free-play rectangle across the grille', () {
-    final deal = ElementDeal(levels[100]), at = deal.size.parseCell;
+    final deal = ElementDeal(levels[101]), at = deal.size.parseCell;
     final rectangle = 'C2 E2 E4 C4 C2'.split(' ').map(at).toList();
     expect(deal.inspect(rectangle), isNull);
     expect(deal.play(deal.lesson!), isTrue);
@@ -34,7 +34,7 @@ void main() {
     for (final puzzle in levels) {
       final number = int.parse(puzzle.id);
       final level = puzzle.elements;
-      if (number < 101) {
+      if (number < 102) {
         expect(level.ironCells, isEmpty, reason: puzzle.id);
       }
       if (number < 111) {

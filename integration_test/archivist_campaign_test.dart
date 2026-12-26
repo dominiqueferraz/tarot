@@ -47,12 +47,12 @@ void main() {
           artwork: await Artwork.load(),
           initialCardEdition: CardEdition.engraved,
           initialLanguage: 'en',
-          unlockedPuzzle: '051',
+          unlockedPuzzle: '052',
         ),
       ),
     );
     await tester.pumpAndSettle();
-    await openPhase(tester, '051');
+    await openPhase(tester, '052');
     final center = _cellCenters(tester, d);
 
     final bead = d.size.parseCell('C6');

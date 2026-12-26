@@ -46,7 +46,7 @@ void main() {
     expect(puzzles.length, greaterThanOrEqualTo(140));
     for (final p in puzzles) {
       final i = int.parse(p.id), l = p.elements;
-      if (i < 121) expect(l.hasTin, isFalse);
+      if (i < 122) expect(l.hasTin, isFalse);
       if (i < 126) expect(l.maxRank, lessThan(7));
       if (i < 131) {
         expect(l.popeArrival, 0);
@@ -74,7 +74,7 @@ void main() {
       }
       expect(p.chapterArcana, ElementTile.pope);
       expect(p.awardsPope, i == 131);
-      expect(l.guide.isNotEmpty, i == 121 || i == 131);
+      expect(l.guide.isNotEmpty, i == 122 || i == 131);
       expect(
         l.maxRank,
         l.opening.any((t) => t.numbered) ? (i < 126 ? 6 : 7) : 0,

@@ -25,7 +25,7 @@ void main() {
         reason: p.id,
       );
       expect(p.chapterArcana, ElementTile.chariot);
-      expect(level.guide.isNotEmpty, [161, 166, 171].contains(n));
+      expect(level.guide.isNotEmpty, [162, 166, 171].contains(n));
       expect(level.optionalGuide, n == 166 || n == 171);
       expect(p.awardsChariot, n == 171);
       expect(
@@ -62,7 +62,7 @@ void main() {
   }
   test('Lead requires a top entrance and a complete delivery lane', () {
     final data = jsonDecode(source);
-    final rows = data['puzzles'][160]['board'];
+    final rows = data['puzzles'][161]['board'];
     rows[0] = rows[0].replaceFirst('p', 'C');
     rows[1] = rows[1].replaceFirst('C', 'p');
     expect(() => PuzzleCatalog.parse(jsonEncode(data)), throwsFormatException);
@@ -110,9 +110,9 @@ void main() {
     },
   );
   test('each harness stays occupied and the goal needs both foals', () {
-    final deal = open(162);
+    final deal = open(161);
     final attached = <int, bool>{};
-    for (final step in foalReplays['162']!.first.split(';')) {
+    for (final step in foalReplays['161']!.first.split(';')) {
       expect(
         deal.play(step.split(' ').map(deal.size.parseCell).toList()),
         isTrue,

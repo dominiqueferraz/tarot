@@ -59,7 +59,8 @@ void main() {
       expect(old.lastSpread!.converted, {b6});
       expect(old.lastSpread!.explosions, {old.size.parseCell('D6')});
       d.restart();
-      final current = d.elements;
+      expect(d.elements.animal, Companion.owlet);
+      final current = ElementDeal(catalog.puzzles[51]);
       expect(current.board[b6], ElementTile.coin);
       expect(current.play(current.lesson!, showSpread: true), isTrue);
       expect(current.lastSpread!.converted, {b6});
@@ -854,7 +855,7 @@ void main() {
         index,
         null,
       )!;
-      if (puzzle.scene.isHermit) {
+      if (puzzle.scene.isHermit && id != '201') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);
       } else if (id == '193') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);
@@ -987,7 +988,8 @@ void main() {
     )!;
     expect(active.elements.board, original.board);
     active.restart();
-    final current = active.elements;
+    expect(active.elements.animal, Companion.owlet);
+    final current = ElementDeal(catalog.puzzles[51]);
     expect(current.play(current.lesson!, showSpread: true), isTrue);
     expect(current.lastSpread!.converted, {current.size.parseCell('B6')});
     expect(current.play(current.lesson!), isTrue);
@@ -1002,7 +1004,8 @@ void main() {
     )!;
     expect(active.elements.level.sulfurLines, isFalse);
     active.restart();
-    expect(active.elements.level.sulfurLines, isTrue);
+    expect(active.elements.animal, Companion.kitten);
+    expect(catalog.puzzles[25].elements.sulfurLines, isTrue);
   });
 
   test('resuming keeps the saved quota and retry uses the current quota', () {

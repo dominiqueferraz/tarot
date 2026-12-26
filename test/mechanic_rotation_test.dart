@@ -326,6 +326,27 @@ void main() {
     }
   });
 
+  test('each chapter after the Fool teaches its first mechanic on deal two', () {
+    for (final (first, name) in [
+      (25, 'sulfur'),
+      (51, 'mercury'),
+      (76, 'copper'),
+      (101, 'iron'),
+      (121, 'tin'),
+      (141, 'silver'),
+      (161, 'lead'),
+      (181, 'gold'),
+      (201, 'phosphorus'),
+    ]) {
+      expect(mixes[first - 1], contains('companion'));
+      expect(mixes[first - 1], isNot(contains(name)));
+      expect(mixes[first], contains(name));
+      expect(puzzles[first].elements.guide, isNotEmpty);
+      expect(mixes[first + 1], contains(name));
+      expect(puzzles[first + 1].elements.guide, isEmpty);
+    }
+  });
+
   test('second exposure follows each new board mechanic', () {
     for (final name in rotation.expand((m) => m).toSet().difference({
       'companion',

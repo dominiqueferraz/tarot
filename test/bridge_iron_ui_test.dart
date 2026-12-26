@@ -31,11 +31,11 @@ void main() {
           artwork: art,
           initialLanguage: 'en',
           initialCardEdition: CardEdition.engraved,
-          unlockedPuzzle: '101',
+          unlockedPuzzle: '102',
         ),
       );
       await tester.pumpAndSettle();
-      await openPhase(tester, '101');
+      await openPhase(tester, '102');
       final board = tester.getRect(find.byKey(const Key('element-board')));
       final pitch = board.width / 6;
       final segment = find.byKey(const Key('iron-barrier-D4'));

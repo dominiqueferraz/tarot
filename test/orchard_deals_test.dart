@@ -41,9 +41,9 @@ void main() {
   });
 
   test(
-    '076 can collect both metals now or wait for the missing Coin corner',
+    '077 can collect both metals now or wait for the missing Coin corner',
     () {
-      final harvest = deal(76), wait = deal(76);
+      final harvest = deal(77), wait = deal(77);
       expect(harvest.play(stroke(harvest, 'C5 D5')), isTrue);
       expect(harvest.progress[ElementTile.copperOre], 2);
       const rectangle = 'A3 C3 C5 A5 A3';

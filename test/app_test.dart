@@ -44,6 +44,7 @@ import 'package:tarot_squared/lives_indicator.dart';
 import 'package:tarot_squared/main.dart';
 
 import 'board_ui_harness.dart';
+import 'companion_replays.dart';
 import 'element_replays.dart';
 import 'element_touch_replay.dart' show continueFromFool;
 
@@ -322,7 +323,7 @@ void main() {
         ),
       );
       await openPhase(tester, '025');
-      for (final trace in elementReplays['025']!['clear']!.split(';')) {
+      for (final trace in companionReplays['025']!.first.split(';')) {
         await dragStroke(tester, trace, size: catalog.puzzles[24].size);
       }
       expect(find.text(english.returnToPath), findsOneWidget);
@@ -1493,7 +1494,7 @@ void main() {
           if (phase == '101') {
             final name = find.descendant(
               of: find.byKey(const Key('phase-101')),
-              matching: find.text(english.bridge101Title),
+              matching: find.text(english.bridge103Title),
             );
             expect(tester.getRect(name).right, lessThan(rect.left));
           }

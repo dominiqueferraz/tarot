@@ -195,13 +195,13 @@ void main() {
   });
 
   test('the Lovers use one opening pluck and one Silver reply per chain', () {
-    for (final phase in [141, 151]) {
+    for (final phase in [142, 151]) {
       final deal = ElementDeal(catalog.puzzles[phase - 1]);
       final move = deal.inspect(deal.lesson!)!;
       final waves = CascadeSounds(phase).stroke(deal, move, Duration.zero);
       expect(
         waves.first.lead.sound,
-        phase == 141 ? BoardSound.card : BoardSound.attraction,
+        phase == 142 ? BoardSound.card : BoardSound.attraction,
       );
       expect(waves.first.detail?.sound, BoardSound.silver);
       if (phase == 151) {
@@ -295,6 +295,16 @@ void main() {
         .stroke(archive, archive.inspect([book])!, Duration.zero);
     expect(sweep.first.lead.sound, BoardSound.sweepRow);
     heard.add(sweep.first.lead.sound);
+    final blast = CascadeSounds(52).spread((
+      board: archive.board,
+      falls: {},
+      converted: {},
+      flames: {},
+      explosions: {book},
+      ironHits: {},
+    ), Duration.zero);
+    expect(blast?.sound, BoardSound.explosion);
+    heard.add(blast!.sound);
     final quarry = ElementDeal(catalog.puzzles[30]);
     final column = quarry.size.parseCell('C1');
     quarry.board[column] = ElementTile.popessColumn;

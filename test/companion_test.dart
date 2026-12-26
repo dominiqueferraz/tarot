@@ -38,21 +38,12 @@ void main() {
         deals.map((p) => p.chapterArcana),
         everyElement(deals.first.chapterArcana),
       );
-      if (animal == Companion.magpie) {
-        expect(deals.first.id, '182');
-        expect(deals.first.elements.guide, isEmpty);
-        expect(deals.first.elements.roomForCompanion, isTrue);
-        continue;
-      }
-      expect(
-        puzzles.firstWhere(
-          (p) =>
-              p.chapterArcana == deals.first.chapterArcana &&
-              p.elements.guide.isEmpty &&
-              p.elements.roomForCompanion,
-        ),
-        deals.first,
+      final opener = puzzles.firstWhere(
+        (p) => p.chapterArcana == deals.first.chapterArcana,
       );
+      expect(deals.first.id, animal == Companion.puppy ? '003' : opener.id);
+      expect(deals.first.elements.guide, isEmpty);
+      expect(deals.first.elements.roomForCompanion, isTrue);
     }
   });
   test(
@@ -171,19 +162,39 @@ void main() {
       },
     );
   }
+  test('saved chapter openings keep their original deal until restart', () {
+    for (final first in [25, 51, 76, 101, 121, 141, 161, 181, 201]) {
+      final previousEscort = first == 101 ? 103 : first + 1;
+      for (final (number, version) in [(first, 54), (previousEscort, 53)]) {
+        final id = number.toString().padLeft(3, '0');
+        final saved = ActiveDeal.restore(
+          '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+          catalog,
+          number - 1,
+          null,
+        )!;
+        expect(saved.elements.level.hasCompanion, number == previousEscort);
+        expect(saved.elements.lesson != null, number == first);
+        saved.restart();
+        expect(saved.elements.level.hasCompanion, number == first);
+        expect(saved.elements.level, catalog.puzzles[number - 1].elements);
+      }
+    }
+  });
   test('a saved reunion stays intact until the next deal', () async {
     String? save;
-    final puzzle = catalog.puzzles[141];
+    final puzzle = catalog.puzzles[140];
     final active = ActiveDeal(puzzle, (s) async => save = s);
-    final steps = companionReplays['142']![2].split(';').take(6);
+    final steps = companionReplays['141']!.first.split(';').take(4);
     for (final step in steps) {
       final cells = path(active.elements, step);
       expect(active.elements.play(cells), isTrue);
       active.move(cells);
     }
     await active.pending;
-    final current = ActiveDeal.restore(save!, catalog, 141, null)!;
-    expect(current.elements.companionHome, isFalse);
+    final current = ActiveDeal.restore(save!, catalog, 140, null)!;
+    expect(current.elements.animalCell, active.elements.animalCell);
+    expect(current.elements.homeCell, active.elements.homeCell);
     final actions = [
       for (final step
           in 'A1 A2;C5 B5 B6 C6 D6 E6 E7;A1 B1 B2 A2 A1;A4 B4 B3 C3;C3;B2 B1 C1 D1'
@@ -195,21 +206,8 @@ void main() {
     expect(restored.elements.companionHome, isTrue);
     expect(restored.elements.beforeEscapeThreshold, isFalse);
     restored.restart();
-    for (final step in steps) {
-      expect(restored.elements.play(path(restored.elements, step)), isTrue);
-    }
-    final d = restored.elements;
-    expect(d.animalCell, active.elements.animalCell);
-    expect(d.homeCell, active.elements.homeCell);
-    expect(d.isAnimal(d.homeCell!), isTrue);
-    expect(d.isAnimal(d.animalCell!), isTrue);
-    expect(d.destination(d.homeCell), d.animalCell);
-    expect(d.destination(d.animalCell), d.homeCell);
-    for (final step in companionReplays['142']![2].split(';').skip(6).take(3)) {
-      expect(d.play(path(d, step)), isTrue);
-    }
-    expect(d.companionHome, isTrue);
-    expect(d.homeCell, d.size.parseCell('C5'));
+    expect(restored.elements.level.hasCompanion, isFalse);
+    expect(restored.elements.lesson, isNotNull);
   });
   test('an older eaglet deal keeps the old nest, allowance and Fours', () {
     final active = ActiveDeal.restore(
@@ -239,14 +237,17 @@ void main() {
       expect(active.elements.level.triangles, isNotEmpty);
       expect(active.elements.level.hasCompanion, version == 37);
       active.restart();
-      expect(active.elements.level.triangles, isEmpty);
+      expect(
+        active.elements.level.triangles,
+        catalog.puzzles[102].elements.triangles,
+      );
     }
   });
   test('current ordinary saves keep companions off across the campaign', () {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 54);
+      final ordinary = catalog.savedDealPuzzle(puzzle, 56);
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,
@@ -270,7 +271,7 @@ void main() {
       expect(old.elements.level.triangles, isEmpty);
       expect(
         catalog.puzzles[index].elements.triangles,
-        id == '089' ? isNotEmpty : isEmpty,
+        id == '122' ? isEmpty : isNotEmpty,
       );
       old.restart();
       expect(old.elements.puzzle, catalog.puzzles[index]);
@@ -286,8 +287,9 @@ void main() {
     expect(active.elements.remaining, 25);
     expect(active.elements.level.goals[ElementTile.copperOre], 4);
     active.restart();
-    expect(active.elements.remaining, 36);
-    expect(active.elements.level.goals[ElementTile.copperOre], 3);
+    expect(active.elements.remaining, catalog.puzzles[76].limit);
+    expect(active.elements.level.hasCompanion, isFalse);
+    expect(active.elements.level.guide, isNotEmpty);
   });
   test('release saves keep the original deal until restart', () {
     final original = PuzzleCatalog.parse(source, companions: false);
@@ -335,7 +337,7 @@ void main() {
     expect(old.elements.level.goals, catalog.puzzles[154].elements.goals);
   });
   test('kitten takes one safe step towards a formed card', () {
-    final d = open(26);
+    final d = open(25);
     for (final cell in path(d, 'B4 C4 D4 B3 B2')) {
       d.board[cell] = ElementTile.cup;
     }
@@ -346,7 +348,7 @@ void main() {
     expect(d.board[d.size.parseCell('A4')], ElementTile.cup);
   });
   test('owlet flies over one gap without filling it', () {
-    final d = open(52);
+    final d = open(51);
     expect(d.inspect(path(d, 'F6 E6 D6 C6 C5')), isNull);
     expect(d.play(path(d, 'F6 E6 D6 C6')), isTrue);
     expect(d.board[d.size.parseCell('E6')], ElementTile.water);
@@ -360,7 +362,7 @@ void main() {
   test(
     'eaglet can light a mixed element chain but cannot mix suits and elements',
     () {
-      final d = open(77);
+      final d = open(76);
       expect(d.inspect(path(d, 'C2 B2 A2')), isNotNull);
       expect(d.inspect(path(d, 'C2 D2 D1')), isNull);
       expect(d.inspect(path(d, 'C2 D2 D3'))!.kind, ElementMove.spark);
@@ -370,7 +372,7 @@ void main() {
     },
   );
   test('the eaglet needs a final hit to land on Salt in mixed fire', () {
-    final d = open(77);
+    final d = open(76);
     final route = path(d, 'C2 D2 D3');
     d.board[route[1]] = ElementTile.salt;
     d.board[route.last] = ElementTile.crystal;
@@ -385,7 +387,11 @@ void main() {
   });
   test('a straight ram charge cracks only one wall stud', () {
     final walls = PuzzleCatalog.parse(
-      source.replaceFirst('CCSII..', 'CCS#3I..', source.indexOf('"id": "113"')),
+      source.replaceFirst(
+        'CCSII..',
+        'CCS#3I..',
+        source.lastIndexOf('"id": "113"'),
+      ),
     );
     final deal = ElementDeal(walls.puzzles[112]);
     final wall = deal.size.parseCell('D5');
@@ -403,7 +409,7 @@ void main() {
     expect(d.board[d.size.parseCell('D5')].isIron, isFalse);
   });
   test('trumpet fires adjacent numbers and reserves the landing throughout the cascade', () {
-    final d = open(122);
+    final d = open(121);
     final route = path(d, 'C5 D5 D6');
     final action = d.inspect(route)!;
     expect(action.cascades, isTrue);
@@ -418,7 +424,7 @@ void main() {
   });
   test('either serpent can move and the other can complete the reunion', () {
     for (final reverse in [true, false]) {
-      final d = open(142);
+      final d = open(141);
       final steps = path(d, 'C5 B5 B6 C6 D6 E6 E7');
       for (final cell in steps.skip(1).take(5)) {
         d.board[cell] = ElementTile.sword;

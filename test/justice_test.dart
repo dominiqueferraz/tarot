@@ -8,9 +8,10 @@ import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'justice_replays.dart';
 
 void main() {
-  final puzzles = PuzzleCatalog.parse(
+  final campaign = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles;
+  );
+  final puzzles = campaign.puzzles;
   ElementDeal deal(int id) => ElementDeal(puzzles[id - 1]);
 
   test(
@@ -20,7 +21,7 @@ void main() {
       expect(chapter, hasLength(20));
       expect(chapter.map((p) => p.masked.join(',')).toSet(), hasLength(20));
       expect(chapter.where((p) => p.elements.hasCompanion).map((p) => p.id), [
-        '182',
+        '181',
         '188',
         '194',
         '198',
@@ -35,8 +36,8 @@ void main() {
     },
   );
 
-  test('181 previews the break and only counts the subsequent trace', () {
-    final d = deal(181);
+  test('182 previews the break and only counts the subsequent trace', () {
+    final d = deal(182);
     final at = d.size.parseCell;
     final shot = d.inspect(d.lesson!)!;
     expect(shot.resolutions.single.absorbed, {
@@ -54,12 +55,7 @@ void main() {
   });
 
   test('an unranked hit splits each ingot once and leaves the nuggets', () {
-    final d = ElementDeal(
-      PuzzleCatalog.parse(
-        File(PuzzleCatalog.assetPath).readAsStringSync(),
-        companions: false,
-      ).puzzles[181],
-    );
+    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[181], 54));
     final at = d.size.parseCell;
     final path = ['C2', 'D3', 'C4', 'B3', 'C2'].map(at).toList();
     for (final cell in path) {
@@ -77,7 +73,7 @@ void main() {
 
   test('rank bands split Gold once, protecting non-pips and scarce spaces', () {
     for (var rank = 2; rank <= 10; rank++) {
-      final d = deal(181);
+      final d = deal(182);
       final at = d.size.parseCell;
       final origin = at('D4');
       d.board[origin] = ElementTile.cup.filledCard(rank);
@@ -99,7 +95,7 @@ void main() {
         expect(d.rooted.contains(i) || d.stains.contains(i), isFalse);
       }
     }
-    final d = deal(181);
+    final d = deal(182);
     d.board.fillRange(0, d.board.length, ElementTile.blank);
     d.board[d.size.parseCell('D4')] = ElementTile.five;
     d.board[d.size.parseCell('E4')] = ElementTile.gold;
@@ -112,7 +108,7 @@ void main() {
   });
 
   test('nugget shapes sweep distant nuggets and leave ingots alone', () {
-    final d = deal(182);
+    final d = ElementDeal(campaign.savedDealPuzzle(puzzles[181], 53));
     final at = d.size.parseCell;
     final path = ['B1', 'C1', 'C2', 'B2', 'B1'].map(at).toList();
     for (final i in [...path, at('F7')]) {
@@ -159,7 +155,7 @@ void main() {
     );
     for (final id in [181, 182, 186, 197]) {
       final current = catalog.puzzles[id - 1];
-      expect(current.elements.hasGold, isTrue);
+      expect(current.elements.hasGold, id != 181);
       final prior = catalog.savedDealPuzzle(current, id == 182 ? 43 : 46);
       expect(prior.elements.hasGold, isFalse);
       expect(prior.elements.hasCompanion, id == 182);
@@ -287,7 +283,7 @@ void main() {
   test(
     'the magpie crosses only adjacent uncovered Coins and can turn diagonally',
     () {
-      final d = deal(182);
+      final d = deal(181);
       final path = 'B3 C2 D3 E4 F5 G4'
           .split(' ')
           .map(d.size.parseCell)

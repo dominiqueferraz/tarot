@@ -722,6 +722,10 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final beforeCompanionOpenings = _object(
+      savedDealOverrides['54'] ?? const <String, dynamic>{},
+      'previous chapter openings',
+    );
     final beforeElementReturn = _object(
       savedDealOverrides['52'] ?? const <String, dynamic>{},
       'previous element rotation',
@@ -791,7 +795,11 @@ class PuzzleCatalog {
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final livePlan = _object(entry, 'puzzle');
+      final opening = _object(entry, 'puzzle');
+      final previousOpening = beforeCompanionOpenings[opening['id']];
+      final livePlan = previousOpening == null
+          ? opening
+          : _object(previousOpening, 'previous chapter opening');
       final returnOverride = beforeElementReturn[livePlan['id']];
       final reactionPlan = returnOverride == null
           ? livePlan
@@ -898,7 +906,8 @@ class PuzzleCatalog {
                 previousDefinition,
                 allowsDiamonds: allowsDiamonds,
               );
-        if (currentPlan['companion'] case final Map settings when companions) {
+        PuzzleDefinition withCompanion(Map<String, dynamic> board) {
+          final settings = _object(board['companion'], 'companion');
           final animal = Companion.values.byName(settings['animal'] as String);
           final expected = switch (puzzle.chapterArcana) {
             ElementTile.fool => Companion.puppy,
@@ -916,6 +925,27 @@ class PuzzleCatalog {
           if (animal != expected) {
             throw const FormatException('Companion outside its chapter.');
           }
+          return PuzzleDefinition._read({
+            ...board,
+            'activeCompanion': animal,
+            'moves': settings['moves'] ?? board['moves'],
+            if (settings['difficulty'] case final String tier)
+              'difficulty': tier,
+            if (settings['saltEvery'] case final int interval)
+              'saltEvery': interval,
+            if (settings['suggestions'] case final List routes)
+              'suggestions': routes,
+            if (settings['saltStock'] case final int stock) 'saltStock': stock,
+            if (settings['goals'] case final Map overrides)
+              'goals': <String, dynamic>{
+                ..._object(board['goals'], 'goals'),
+                ...overrides.cast<String, dynamic>(),
+              },
+          }, allowsDiamonds: allowsDiamonds);
+        }
+
+        if (currentPlan['companion'] case final Map settings when companions) {
+          final animal = Companion.values.byName(settings['animal'] as String);
           final previousCompanion = _object(
             previousDefinition['companion'],
             'companion',
@@ -961,28 +991,6 @@ class PuzzleCatalog {
               'companion': {...pastSettings, 'home': cell},
             'activeCompanion': animal,
           }, allowsDiamonds: allowsDiamonds);
-          PuzzleDefinition withCompanion(Map<String, dynamic> board) {
-            final settings = _object(board['companion'], 'companion');
-            return PuzzleDefinition._read({
-              ...board,
-              'activeCompanion': animal,
-              'moves': settings['moves'] ?? board['moves'],
-              if (settings['difficulty'] case final String tier)
-                'difficulty': tier,
-              if (settings['saltEvery'] case final int interval)
-                'saltEvery': interval,
-              if (settings['suggestions'] case final List routes)
-                'suggestions': routes,
-              if (settings['saltStock'] case final int stock)
-                'saltStock': stock,
-              if (settings['goals'] case final Map overrides)
-                'goals': <String, dynamic>{
-                  ..._object(board['goals'], 'goals'),
-                  ...overrides.cast<String, dynamic>(),
-                },
-            }, allowsDiamonds: allowsDiamonds);
-          }
-
           puzzles.add(withCompanion(livePlan));
           if (goldOverride != null) {
             final prior = withCompanion(planned);
@@ -1300,6 +1308,25 @@ class PuzzleCatalog {
             );
           }
           if (saved != previousPuzzle) savedDeals[(version, puzzle.id)] = saved;
+        }
+        if (previousOpening != null) {
+          final prior = puzzles.removeLast();
+          for (var version = 1; version <= 54; version++) {
+            savedDeals.putIfAbsent((version, puzzle.id), () => prior);
+          }
+          puzzles.add(
+            companions && opening['companion'] != null
+                ? withCompanion(opening)
+                : PuzzleDefinition._read(
+                    opening,
+                    allowsDiamonds: allowsDiamonds,
+                  ),
+          );
+        }
+        if (puzzles.last.elements.hasCompanion) {
+          savedDeals[(56, puzzle.id)] = previousOpening == null
+              ? savedDeals[(54, puzzle.id)]!
+              : PuzzleDefinition._read(opening, allowsDiamonds: allowsDiamonds);
         }
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');

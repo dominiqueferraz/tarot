@@ -2,18 +2,18 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [winning routes](README.md#companion-playtests).** 122 (16 / 21 / 15 moves) · 128 (16 / 16 / 20 / 24 moves) · 134 (20 / 15 / 23 / 24 moves) · 139 (17 / 19 / 22 moves).
+**Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (16 / 16 / 20 / 24 moves) · 134 (20 / 15 / 23 / 24 moves) · 139 (17 / 19 / 22 moves).
 
 ## Authored playtest deals
 
-Iron stays fixed until broken. All four suits and any selected blanks and ranks use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 121 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
+Iron stays fixed until broken. All four suits and any selected blanks and ranks use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 122 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
 
 | Place and errand | Role | Goals | Trump | Decision and payoff |
 |---|---|---|---|---|
-| 121 · The Tin Merchant. Gather Tin. I hear bells in it. | Tin debut | Salt, Sulfur, Twos, Tin, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
-| 122 · Weighing Scales. Balance the pans. Even a hymn has weight. | Practice | Elephant, Salt, Sulfur, Fives, Tin | — | Follow C5–D5–D6 to fire the Four at E6. Keep a route back to the scales while building Fives. |
-| 123 · The Copper Store. Fetch the Sulfur for the furnace. | Combination | Sulfur, Wands | Emperor | C3–F3–F5–C5–C3 scores 12 Wands. E2–E1 opens a lane. Press F6, cracked blank D7. |
-| 124 · Furnace Mouth. Feed the hungry furnace. | Hard | Fours, Salt, Wands | Fool | B7–C7 opens a lane. B6–C6–C5 scores 2 Wands. Press C3, Wand stamp C5. |
+| 121 · Weighing Scales. Balance the pans. Even a hymn has weight. | Elephant debut | Elephant, Salt, Sulfur | — | Keep a numbered card beside a landing for the elephant to fire. Clear Salt before the next refill. |
+| 122 · The Tin Merchant. Gather Tin. I hear bells in it. | Tin debut | Salt, Sulfur, Twos, Tin, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
+| 123 · The Copper Store. Fetch the Sulfur for the furnace. | Combination | Sulfur, Wands | Emperor | Aim the Five at G4 through the Tin at F4. Leave the Iron at the top for a later shot. |
+| 124 · Furnace Mouth. Feed the hungry furnace. | Hard | Fours, Salt, Wands | Fool | Keep a place for a Four at the press on C3 or fill the Wand stamp at C5. |
 | 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | Salt, Swords | Magician, Popess | B4–C4–C5–B5–B4 scores 8 Swords. C2–B2 opens a lane. |
 | 126 · Seven Measures. Test the mould. | Rank rise | Salt, Fours, Tin, Copper | Popess | B1–E1–E3–B3–B1 scores 4 Salt, 1 Four, 4 Tin, 4 Copper. G2–G3 opens a lane. Slide A6 → B7. |
 | 127 · The Clay Mould. Shape a lip that can sing. | Practice | Cups, Wands | Emperor | C1–D2–C3–B2–C1 scores 2 Cups, 16 Wands. C1–D1–D8–C8–C1 scores 16 Wands. Wand stamp E3, slide F4 → E5. |
@@ -37,24 +37,24 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 121 | 34 / 22 | 6 / 16 / 6 | 34 | 6 | 1 Salt, 2 Sulfur, 2 Twos, 1 Copper | 34 | — | 5 · 2 · B5 C5 ↔ G5 F5 F6 | 256 / 256 |
-| 122 | 28 / 18 | 4 / 5 / 5 | — | 4 | 1 Salt, 4 Sulfur, 2 Fives, 5 Tin | 24 | 11 / 8 / 11 | 11 · 1 · B2 C2 ↔ D4 E4 | 209 / 213 |
-| 123 | 26 / 17 | 13 / 12 / 19 | — | 19 | 9 Sulfur, 9 Wands | 26 | — | 19 · 1 · A2 ↔ F7 G7 | 200 / 207 |
-| 124 | 24 / 16 | 14 / 14 / 22 | 24 | 21 | 2 Fours, 5 Salt | 24 | — | 12 · 1 · B3 ↔ G3 | 120 / 112 |
-| 125 | 28 / 18 | 15 / 9 / 15 | 28 | 26 | 4 Salt | 28 | — | 15 · 1 · C6 C5 C4 B4 ↔ C3 D3 | 210 / 205 |
-| 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 203 / 217 |
-| 127 | 24 / 16 | 8 / 11 / 11 | — | 11 | 22 Cups, 8 Wands | 24 | — | 8 · 1 · C1 D2 C3 B2 C1 ↔ B7 A7 | 210 / 207 |
-| 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 213 / 222 |
-| 129 | 9 / 6 | 6 / 9 / 9 | 9 | 8 | 1 Copper | 9 | — | 6 · 1 · C4 B4 ↔ B2 B3 | 64 / 76 |
-| 130 | 24 / 16 | 9 / 24 / 10 | — | 17 | 4 Salt, 17 Wands | 24 | — | 9 · 1 · A6 A7 ↔ E6 E7 | 195 / 203 |
-| 131 | 26 / 17 | 14 / 20 / 16 | 26 | 15 | 5 Twos | 26 | — | 23 · 1 · F6 ↔ A6 A7 | 213 / 217 |
+| 121 | 28 / 18 | 4 / 28 / 28 | 28 | 25 | 1 Salt | 26 | 10 / 16 / 26 | 10 · 1 · E4 E3 ↔ B2 C2 | 213 / 220 |
+| 122 | 34 / 22 | 6 / 16 / 6 | 34 | 6 | 1 Salt, 2 Sulfur, 2 Twos, 1 Copper | 34 | — | 5 · 2 · B5 C5 ↔ G5 F5 F6 | 254 / 256 |
+| 123 | 24 / 16 | 15 / 22 / 24 | 24 | 22 | 1 Sulfur | 24 | — | 15 · 1 · G4 ↔ B5 | 205 / 218 |
+| 124 | 23 / 15 | 13 / 23 / 23 | 23 | 23 | 3 Fours | 23 | — | 23 · 1 · B3 ↔ G3 | 135 / 139 |
+| 125 | 28 / 18 | 15 / 9 / 15 | 28 | 26 | 4 Salt | 28 | — | 15 · 1 · C6 C5 C4 B4 ↔ C3 D3 | 206 / 203 |
+| 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 207 / 212 |
+| 127 | 24 / 16 | 8 / 11 / 11 | — | 11 | 22 Cups, 8 Wands | 24 | — | 8 · 1 · C1 D2 C3 B2 C1 ↔ B7 A7 | 210 / 208 |
+| 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 214 / 212 |
+| 129 | 9 / 6 | 6 / 9 / 9 | 9 | 8 | 1 Copper | 9 | — | 6 · 1 · C4 B4 ↔ B2 B3 | 63 / 77 |
+| 130 | 24 / 16 | 9 / 24 / 10 | — | 17 | 4 Salt, 17 Wands | 24 | — | 9 · 1 · A6 A7 ↔ E6 E7 | 194 / 203 |
+| 131 | 26 / 17 | 14 / 20 / 16 | 26 | 15 | 5 Twos | 26 | — | 23 · 1 · F6 ↔ A6 A7 | 210 / 214 |
 | 132 | 27 / 18 | 17 / 23 / 21 | — | 21 | 6 Sulfur, 6 Swords | 27 | — | 17 · 1 · E2 ↔ B5 | 206 / 215 |
 | 133 | 36 / 24 | 17 / 11 / 31 | — | 25 | 2 Fives | 36 | — | 13 · 1 · F3 ↔ C4 | 192 / 197 |
 | 134 | 35 / 23 | 11 / 15 / 11 | — | 11 | 5 Fours, 5 Salt | 36 | 18 / 18 / 23 / 22 | 18 · 1 · C5 ↔ E6 | 208 / 215 |
 | 135 | 24 / 16 | 15 / 15 / 15 | — | 14 | 6 Copper, 13 Cups | 24 | — | 15 · 1 · E7 E6 D6 C6 ↔ G3 G4 | 211 / 209 |
 | 136 | 24 / 16 | 14 / 17 / 14 | — | 17 | 6 Copper, 6 Sulfur, 14 Coins | 24 | — | 14 · 2 · D3 D2 E2 ↔ A3 B3 | 200 / 213 |
-| 137 | 24 / 16 | 13 / 5 / 8 | — | 5 | 2 Sixes, 2 Tin | 24 | — | 8 · 1 · C3 C4 B4 ↔ F6 F5 | 195 / 190 |
-| 138 | 19 / 12 | 12 / 17 / 12 | — | 19 | 6 Fours, 18 Wands | 19 | — | 17 · 1 · H5 ↔ D4 | 127 / 127 |
+| 137 | 24 / 16 | 13 / 5 / 8 | — | 5 | 2 Sixes, 2 Tin | 24 | — | 8 · 1 · C3 C4 B4 ↔ F6 F5 | 196 / 192 |
+| 138 | 19 / 12 | 12 / 17 / 12 | — | 19 | 6 Fours, 18 Wands | 19 | — | 17 · 1 · H5 ↔ D4 | 131 / 126 |
 | 139 | 34 / 22 | 16 / 8 / 16 | — | 34 | 6 Copper, 6 Salt, 13 Swords | 36 | 17 / 17 / 19 | 17 · 2 · E1 D1 ↔ C3 C2 | 203 / 200 |
 | 140 | 24 / 16 | 10 / 17 / 10 | — | 17 | 5 Fours, 6 Sulfur, 1 Sword | 24 | — | 10 · 2 · C6 ↔ F4 | 214 / 211 |
 

@@ -148,7 +148,7 @@ void main() {
   testWidgets('City Gate teaches Sulfur collection, kindling and burnout', (
     tester,
   ) async {
-    final deal = await open(tester, '025');
+    final deal = await open(tester, '026');
     expect(deal.level.guide, hasLength(4));
     var expirations = 0;
     for (final path in deal.level.guide) {
@@ -193,7 +193,7 @@ void main() {
   testWidgets('Copper, Sulfur and Salt spark together in the orchard', (
     tester,
   ) async {
-    final deal = await open(tester, '076');
+    final deal = await open(tester, '077');
     final path = 'B3 B4 C4'.split(' ').map(deal.size.parseCell).toList();
     expect(
       deal.inspect(path)!.cells,

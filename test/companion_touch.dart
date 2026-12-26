@@ -123,10 +123,10 @@ void companionTouches({bool device = false}) {
       },
     );
   }
-  for (final id in {'122', ...companionReplays.keys}) {
+  for (final id in {'121', ...companionReplays.keys}) {
     testWidgets('companion on $id', (tester) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
-          FakeAccessibilityFeatures(disableAnimations: device && id != '122');
+          FakeAccessibilityFeatures(disableAnimations: device && id != '121');
       addTearDown(
         tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
       );
@@ -243,7 +243,7 @@ void companionTouches({bool device = false}) {
           await drag.moveTo(point);
         }
         await drag.up();
-        if (!device && count == 0 && (id == '003' || id == '077')) {
+        if (!device && count == 0 && (id == '003' || id == '076')) {
           final cells = move.split(' ');
           double opacity(int step) => tester
               .widget<FadeTransition>(

@@ -105,21 +105,24 @@ class _HelpMove {
           if (action.kind == ElementMove.tap &&
               action.cells.any((i) => deal.board[i] == ElementTile.stone))
             HelpMechanic.elementStone,
-          if (puzzle.id == '101' &&
+          if (puzzle.textKey == PuzzleTextKey.bridge101 &&
               action.cells.any((i) => deal.board[i].isIron))
             HelpMechanic.elementIron,
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
-          if (puzzle.id == '076' && deal.moves == 0) HelpMechanic.elementCopper,
+          if (puzzle.textKey == PuzzleTextKey.orchard076 && deal.moves == 0)
+            HelpMechanic.elementCopper,
           if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
           if (puzzle.id == "146") HelpMechanic.elementInk,
           if (action.resolutions.any(
             (wave) => wave.absorbed.containsValue(ElementTile.nugget),
           ))
             HelpMechanic.elementGold,
-          if (puzzle.id == "161") HelpMechanic.elementLead,
+          if (puzzle.textKey == PuzzleTextKey.chariot161)
+            HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
           if (action.kind == ElementMove.solitude) HelpMechanic.elementSolitude,
-          if (puzzle.id == '201') HelpMechanic.elementPhosphorus,
+          if (puzzle.textKey == PuzzleTextKey.hermit201)
+            HelpMechanic.elementPhosphorus,
           if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,
           if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
           if (action.cells.any((i) => deal.board[i] == ElementTile.silver))
@@ -133,7 +136,7 @@ class _HelpMove {
           if (action.kind == ElementMove.make &&
               deal.presses.contains(route.last))
             HelpMechanic.elementPress,
-          if (puzzle.id == '051' && deal.moves == 0)
+          if (puzzle.textKey == PuzzleTextKey.archive051 && deal.moves == 0)
             HelpMechanic.elementMercury,
           if (deal.board[route.last].frozen) HelpMechanic.elementIce,
           if (action.kind == ElementMove.tap && tile.rank == 5)
@@ -216,7 +219,11 @@ class _HelpMove {
   math.Rectangle<int> _window() {
     final grid = puzzle.size;
     if (stroke.kind == ElementMove.renew ||
-        {'051', '076', '081'}.contains(puzzle.id)) {
+        {
+          PuzzleTextKey.archive051,
+          PuzzleTextKey.orchard076,
+          PuzzleTextKey.orchard081,
+        }.contains(puzzle.textKey)) {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {

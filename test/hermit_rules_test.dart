@@ -19,7 +19,7 @@ void main() {
       chapter
           .where((p) => p.elements.companion == Companion.moth)
           .map((p) => p.id),
-      ['202', '208', '214', '218'],
+      ['201', '208', '214', '218'],
     );
     expect(chapter.where((p) => p.awardsHermit).single.id, '211');
     expect(
@@ -28,8 +28,8 @@ void main() {
     );
   });
 
-  test('201 advances individual forms once and collects only black', () {
-    final d = deal(201);
+  test('202 advances individual forms once and collects only black', () {
+    final d = deal(202);
     final path = d.lesson!;
     final move = d.inspect(path)!;
     expect(move.resolutions.single.disappearing, {path.last});
@@ -45,7 +45,7 @@ void main() {
 
   test('mixed fire hits crystals and hardened Salt once from either end', () {
     for (final reverse in [false, true]) {
-      final d = deal(201);
+      final d = deal(202);
       final path = d.lesson!.take(2).toList();
       d.board[path.first] = ElementTile.crystal;
       d.board[path.last] = ElementTile.phosphorusRed;
@@ -59,7 +59,7 @@ void main() {
   });
 
   test('a bend hits the crystal once and a distant crystal stays white', () {
-    final d = deal(201);
+    final d = deal(202);
     final at = d.size.parseCell;
     final path = ['D3', 'E3', 'E4'].map(at).toList();
     for (final i in path) {
@@ -73,7 +73,7 @@ void main() {
   });
 
   test('changing a crystal leaves its untraced neighbours untouched', () {
-    final d = deal(201);
+    final d = deal(202);
     final line = d.lesson!;
     d.board[line[0]] = ElementTile.phosphorus;
     d.board[line[1]] = ElementTile.phosphorusRed;
@@ -84,7 +84,7 @@ void main() {
   });
 
   test('a blank fill advances crystals beside the cleared pips', () {
-    final d = deal(201);
+    final d = deal(202);
     final at = d.size.parseCell;
     d.board[at('C3')] = d.board[at('D3')] = ElementTile.coin;
     d.board[at('E3')] = ElementTile.blank;
@@ -100,7 +100,7 @@ void main() {
   });
 
   test('Purification reaches outside the diamond and overlaps only once', () {
-    final d = deal(201);
+    final d = deal(202);
     final at = d.size.parseCell;
     final path = ['D3', 'E4', 'D5', 'C4', 'D3'].map(at).toList();
     for (final i in path) {
@@ -115,7 +115,7 @@ void main() {
   });
 
   test('independent blasts advance the same crystal after the fall', () {
-    final d = deal(201);
+    final d = deal(202);
     final at = d.size.parseCell;
     for (final (i, t) in d.board.indexed) {
       if (t.numbered || t.isPhosphorus) d.board[i] = ElementTile.sword;
@@ -132,7 +132,7 @@ void main() {
   });
 
   test('Fragile Wings compares each pip with its immediate predecessor', () {
-    final d = deal(202);
+    final d = deal(201);
     final start = d.animalCell!;
     final line = d
         .options(traceDepth: 3)

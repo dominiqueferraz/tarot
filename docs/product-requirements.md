@@ -194,26 +194,26 @@ The four Chariot loops run for 30 seconds each. Play paired hoofbeats as a foal 
 
 ## Mechanic introduction cadence
 
-This is a campaign authoring and release requirement. Each eligible level may introduce at most one mechanic. Count levels continuously across chapters. An unused slot expires.
+This is a campaign authoring and release requirement. Each eligible level may introduce at most one mechanic. Count levels continuously across chapters. An unused slot expires. In the playable campaign after the Fool, reserve the first deal of every chapter for its companion. Move the opening mechanic to the second deal only. Keep all later introduction slots and chapter boundaries in place.
 
 | Stretch | Eligible levels |
 |---|---|
 | 001–002 | 001 establishes the core rules. In the redesign a suit trace sets up the first square. 002 teaches water. |
 | Playable 004 | Teach triangular hatches alongside two suit quotas. Repeat on 005 and include slides in the regular variant draw. |
-| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016, 021, 025, 031, 036, 041, 046. The playable campaign teaches mixed fire as part of Sulfur at 025 and uses 036 for practice. The Magician opens Act I at 025 in place of 026. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
-| Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant at five-level intervals. Levels 075 and 100 are encounters. |
-| Playable bridge, 101–120 | Open the chapter at 101. Count ten levels to the next eligible debut at 111. The five-level transition from the orchard establishes this cadence. |
-| Playable foundry, 121–140 | Tin at 121 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
-| Playable river, 141–160 | Silver at 141 and Attraction at 151. Ink at 146 uses the obstacle cadence. Eight raises the rank limit at 147 without a compulsory lesson. |
-| Playable harbour road, 161–180 | Lead at 161 and Advance at 171. Nine raises the rank limit at 166. |
-| Playable mint, 181–200 | Introduce Gold at 181 and Equalize at 191. Ten raises the rank limit at 186. |
-| Playable lighthouse, 201–220 | Phosphorus at 201 and Solitude at 211. |
+| 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016 and 021. The playable Magician introduces mixed fire with Sulfur at 026, followed by slots at 031, 036 (practice), 041 and 046. The ranked Magician opens at 025. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
+| Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant on deals 2, 6, 11, 16 and 21 respectively. Levels 075 and 100 are encounters. |
+| Playable bridge, 101–120 | Iron at 102 and Order at 111. |
+| Playable foundry, 121–140 | Tin at 122 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
+| Playable river, 141–160 | Silver at 142 and Attraction at 151. Ink at 146 uses the obstacle cadence. Eight raises the rank limit at 147 without a compulsory lesson. |
+| Playable harbour road, 161–180 | Lead at 162 and Advance at 171. Nine raises the rank limit at 166. |
+| Playable mint, 181–200 | Introduce Gold at 182 and Equalize at 191. Ten raises the rank limit at 186. |
+| Playable lighthouse, 201–220 | Phosphorus at 202 and Solitude at 211. |
 | Ranked campaign, 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
 
-**Playable obstacles.** Starting from Iron at 101, introduce one new obstacle every 40–50 levels, halfway between two regular introductions. Keep the ten-level count for other mechanics. Ink at 146 follows Iron by 45 levels. The next window is 186–196. Ten already appears at 186, leaving 196 between Equalize at 191 and the next regular slot at 201. Reserve this opening for an approved obstacle.
+**Playable obstacles.** Starting from Iron at 102, introduce one new obstacle every 40–50 levels, halfway between two regular introductions. Keep the ten-level count for other mechanics. Ink at 146 follows Iron by 44 levels. The next window is 186–196. Ten already appears at 186, leaving 196 between Equalize at 191 and the next chapter opening at 201. Reserve this opening for an approved obstacle.
 
-The ten [companion debuts](campaign.md#companion-goals) are exceptions to the spacing above in the playable campaign. They do not shift any other debut or change the ranked schedule.
+After The Fool, each playable chapter introduces its [companion](campaign.md#companion-goals) on the first deal and its first new mechanic on the second. Later debuts retain their slots. The ranked schedule is independent.
 
 Every first appearance is listed in the [schedule](campaign.md#schedule). A new trump, card type, target behaviour, obstacle or way to clear one counts, even when it appears without a tutorial. A higher rank limit, or a combination whose outcome follows from known rules, doesn't count. A combination that needs its own exception does. Every new mechanic needs explicit user approval. Levels between debuts give independent practice and combine familiar rules.
 
@@ -276,7 +276,7 @@ Choose the quotas and move budget together. Follow the [campaign goal rules](mec
 
 ## Level validation
 
-Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). In the element prologue verify that 002 teaches a square around a fixed obstacle and 011 demonstrates all three forms of Salt. At 016 verify that the first hint names Purification and the Cups diamond hits the enclosed grain and both distant grains. At 025 verify that City Gate collects fresh Sulfur, hits each piece in the connected group once on the mixed trace and shows the remaining powder kindle and burn away without scoring for burnout.
+Validate each new or changed level before promoting it. When a shared rule changes, replay every level that relies on it. Confirm the level uses approved rules, and that the goal, hints and feedback match the engine. Check the first playable exposure to each mechanic against the [schedule](campaign.md#schedule). In the element prologue verify that 002 teaches a square around a fixed obstacle and 011 demonstrates all three forms of Salt. At 016 verify that the first hint names Purification and the Cups diamond hits the enclosed grain and both distant grains. At 026 verify that City Gate collects fresh Sulfur, hits each piece in the connected group once on the mixed trace and shows the remaining powder kindle and burn away without scoring for burnout.
 
 Verify the [rank goal rules](mechanics.md#playable-fool-prologue) against the opening, guide moves and every fall on saved routes, including cascades after a counter reaches zero.
 

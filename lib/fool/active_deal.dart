@@ -16,8 +16,8 @@ import 'puzzle_definition.dart';
 class ActiveDeal {
   static const _singleSuitBoardVersion = 27;
   static const _previousBoardVersion = 29;
-  static const _currentBoardVersion = 54;
-  static const _companionBoardVersion = 53;
+  static const _currentBoardVersion = 56;
+  static const _companionBoardVersion = 55;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -509,8 +509,9 @@ class ActiveDeal {
           version != 48 &&
           version != 50 &&
           version != 52 &&
+          version != 54 &&
           version != _currentBoardVersion &&
-          !puzzle.elements.hasCompanion) {
+          !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;
       }
       if (version == 16 && id != '003') return null;

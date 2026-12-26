@@ -8,9 +8,9 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 
 | Level and errand | Role | Goals | Opening trump | Decision and payoff |
 |---|---|---|---|---|
-| 201 · The Empty Quay. Find a spark in the dark. | Phosphorus debut | Phosphorus, Sulfur, Cups | — | Trace C4–F4 to change each form and collect the black crystal. The Cups diamond from F1 collects three crystals in a cascade. |
-| 202 · Fragile Wings. Guide the moth to the lamp. | Fragile Wings debut | Moth, Lead, Phosphorus, Wands | Chariot | Lead the moth from B3 through A3 and A2 for a Wand or advance the pair of crystals on row four before moving the ingots. |
-| 203 · The Night Watch. Wake the watch. | Practice | Sulfur, Swords | Chariot | The rectangle at F3–G3–G5–F5 clears eleven Swords. Advance gives the kindling powder priority. |
+| 201 · Fragile Wings. Guide the moth to the lamp. | Fragile Wings debut | Moth, Lead, Wands | Chariot | Follow alternating suits from B3 to the lamp at G5. Save Advance for the ingots or use it to open a lane. |
+| 202 · The Empty Quay. Find a spark in the dark. | Phosphorus debut | Phosphorus, Sulfur, Cups | — | Trace C4–F4 to change each form and collect the black crystal. The Cups diamond from F1 collects three crystals in a cascade. |
+| 203 · The Night Watch. Wake the watch. | Practice | Sulfur, Swords | Chariot | Clear beside the crystals at D2 and E4 or spend Advance to hit both before collecting Swords. |
 | 204 · The Signal. Send a flash across the bay. | Combination | Phosphorus, Tin, Cups | Empress | Close C1–F1–F3–C3 for two Tin and one Phosphorus, or use the Wands beside the Cup stamp to open the row. |
 | 205 · No Answer. Search the horizon. | Hard | Fives, Wands | Emperor, Magician | The rectangle at A1–C1–C4–A4 fires two Fives and clears thirteen Wands. Order fires the same ranks but leaves one more Wand to find. |
 | 206 · The Cliff Path. Clear the fallen stones. | Reprise | Lead, Coins | Fool, Popess | The tall Cups rectangle C2–E2–E7–C7 delivers three ingots. Sweep G4 first to change the middle lane and keep the Fool for a stalled turn. |
@@ -35,26 +35,26 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 201 | 25 / 16 | 15 / 12 / 12 | — | 13 | 3 Phosphorus, 2 Sulfur, 10 Cups | 25 | — | 15 · 1 · F2 ↔ C3 | 208 / 205 |
-| 202 | 24 / 16 | 10 / 9 / 12 | — | — | 3 Lead, 3 Phosphorus | 24 | 14 / 11 / 14 / 16 / 10 / 14 | 11 · 1 · B3 B4 C4 C5 D5 E5 F5 F6 ↔ G4 H4 | 211 / 222 |
-| 203 | 25 / 16 | 16 / 18 / 17 | — | — | 3 Sulfur, 7 Swords | 25 | — | 16 · 1 · F5 F4 F3 G3 ↔ C3 D3 D4 | 209 / 201 |
-| 204 | 24 / 16 | 15 / 16 / 8 | — | — | 1 Tin, 24 Cups | 24 | — | 15 · 2 · F6 G6 ↔ D7 | 203 / 217 |
-| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 122 / 126 |
-| 206 | 30 / 20 | 16 / 20 / 23 | — | — | 19 Coins | 30 | — | 16 · 1 · B4 C4 C5 B5 B4 ↔ G6 G7 | 205 / 208 |
-| 207 | 30 / 20 | 11 / 18 / 15 | — | 19 | 7 Salt, 4 Copper, 3 Phosphorus | 30 | — | 18 · 8 · E2 E1 ↔ E7 F7 | 208 / 218 |
-| 208 | 25 / 16 | 11 / 12 / 13 | — | 12 | 3 Phosphorus, 8 Coins | 25 | 16 / 16 / 19 / 19 | 16 · 1 · G3 G2 G1 ↔ B4 A4 A5 A6 | 202 / 203 |
-| 209 | 25 / 16 | 16 / 22 / 22 | — | — | 3 Phosphorus, 4 Sulfur, 7 Coins | 25 | — | 16 · 1 · C1 C2 ↔ G5 H5 | 205 / 200 |
-| 210 | 16 / 10 | 7 / 16 / 11 | — | — | 1 Lead | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 128 / 147 |
-| 211 | 24 / 16 | 15 / 20 / 21 | — | 20 | 2 Phosphorus, 4 Sulfur, 25 Swords | 24 | — | 15 · 1 · E4 ↔ C7 D7 | 203 / 206 |
+| 201 | 24 / 16 | 4 / 24 / 24 | 24 | 8 | 2 Lead | 24 | 10 / 24 / 17 / 24 | 10 · 1 · B3 B4 C4 C5 D5 E5 F5 G5 ↔ H6 G6 | 215 / 216 |
+| 202 | 25 / 16 | 15 / 12 / 12 | — | 13 | 3 Phosphorus, 2 Sulfur, 10 Cups | 25 | — | 15 · 1 · F2 ↔ C3 | 212 / 201 |
+| 203 | 25 / 16 | 15 / 23 / 25 | 25 | 25 | 3 Swords | 25 | — | 15 · 1 · F3 G3 G5 F5 F3 ↔ E4 D4 | 211 / 214 |
+| 204 | 24 / 16 | 15 / 16 / 8 | — | — | 1 Tin, 24 Cups | 24 | — | 15 · 2 · F6 G6 ↔ D7 | 214 / 206 |
+| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 130 / 123 |
+| 206 | 30 / 20 | 16 / 20 / 23 | — | — | 19 Coins | 30 | — | 16 · 1 · B4 C4 C5 B5 B4 ↔ G6 G7 | 199 / 214 |
+| 207 | 30 / 20 | 11 / 18 / 15 | — | 19 | 7 Salt, 4 Copper, 3 Phosphorus | 30 | — | 18 · 8 · E2 E1 ↔ E7 F7 | 217 / 212 |
+| 208 | 25 / 16 | 11 / 12 / 13 | — | 12 | 3 Phosphorus, 8 Coins | 25 | 16 / 16 / 19 / 19 | 16 · 1 · G3 G2 G1 ↔ B4 A4 A5 A6 | 200 / 198 |
+| 209 | 25 / 16 | 16 / 22 / 22 | — | — | 3 Phosphorus, 4 Sulfur, 7 Coins | 25 | — | 16 · 1 · C1 C2 ↔ G5 H5 | 202 / 197 |
+| 210 | 16 / 10 | 7 / 16 / 11 | — | — | 1 Lead | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 129 / 149 |
+| 211 | 24 / 16 | 15 / 20 / 21 | — | 20 | 2 Phosphorus, 4 Sulfur, 25 Swords | 24 | — | 15 · 1 · E4 ↔ C7 D7 | 204 / 206 |
 | 212 | 24 / 16 | 15 / 20 / 10 | — | — | 7 Copper, 14 Wands | 24 | — | 15 · 1 · D2 ↔ A3 A4 | 223 / 212 |
-| 213 | 35 / 23 | 10 / 15 / 17 | — | 22 | 7 Sulfur, 7 Salt | 35 | — | 10 · 1 · D4 ↔ B5 B6 | 197 / 195 |
-| 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 208 / 197 |
-| 215 | 24 / 16 | 15 / 21 / 17 | — | 20 | 9 Salt, 7 Copper, 3 Phosphorus | 24 | — | 15 · 1 · E4 F4 F5 ↔ D6 D7 | 213 / 213 |
-| 216 | 11 / 7 | 7 / 8 / 10 | — | 8 | 1 Six | 11 | — | 7 · 5 · C6 ↔ F4 F5 | 66 / 72 |
-| 217 | 24 / 16 | 10 / 8 / 13 | — | — | 3 Lead, 8 Sulfur, 18 Coins | 24 | — | 10 · 1 · C4 ↔ G5 H5 | 206 / 205 |
-| 218 | 30 / 20 | 12 / 13 / 13 | — | 17 | 6 Cups, 38 Swords | 30 | 14 / 14 / 24 / 20 / 17 | 14 · 1 · D2 ↔ B3 B4 A4 A5 | 207 / 208 |
-| 219 | 24 / 16 | 9 / 11 / 13 | — | — | 6 Fours, 16 Swords | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 203 / 221 |
-| 220 | 24 / 16 | 8 / 14 / 11 | — | 23 | 1 Salt | 24 | — | 8 · 1 · B3 B4 ↔ C5 C6 | 207 / 209 |
+| 213 | 35 / 23 | 10 / 15 / 17 | — | 22 | 7 Sulfur, 7 Salt | 35 | — | 10 · 1 · D4 ↔ B5 B6 | 197 / 194 |
+| 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 208 / 196 |
+| 215 | 24 / 16 | 15 / 21 / 17 | — | 20 | 9 Salt, 7 Copper, 3 Phosphorus | 24 | — | 15 · 1 · E4 F4 F5 ↔ D6 D7 | 211 / 213 |
+| 216 | 11 / 7 | 7 / 8 / 10 | — | 8 | 1 Six | 11 | — | 7 · 5 · C6 ↔ F4 F5 | 64 / 71 |
+| 217 | 24 / 16 | 10 / 8 / 13 | — | — | 3 Lead, 8 Sulfur, 18 Coins | 24 | — | 10 · 1 · C4 ↔ G5 H5 | 205 / 205 |
+| 218 | 30 / 20 | 12 / 13 / 13 | — | 17 | 6 Cups, 38 Swords | 30 | 14 / 14 / 24 / 20 / 17 | 14 · 1 · D2 ↔ B3 B4 A4 A5 | 207 / 209 |
+| 219 | 24 / 16 | 9 / 11 / 13 | — | — | 6 Fours, 16 Swords | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 201 / 222 |
+| 220 | 24 / 16 | 8 / 14 / 11 | — | 23 | 1 Salt | 24 | — | 8 · 1 · B3 B4 ↔ C5 C6 | 206 / 209 |
 
 ## Previous replay evidence
 

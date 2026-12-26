@@ -103,7 +103,7 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 220 levels use 181 distinct rotating sets. Adjacent sets change 213 times in 219 transitions. Excluding slides and special blanks, 147 distinct sets remain and the mix changes on 201 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven.
+The 220 levels use 181 distinct rotating sets. Adjacent sets change 213 times in 219 transitions. Excluding slides and special blanks, 147 distinct sets remain and the mix changes on 200 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven.
 
 ### Sustained use
 
@@ -131,43 +131,43 @@ The comparison uses the two 200-board plans before and after separating variants
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 36 | 40 | 18.3% | 24 |
 | Slide | 004 | 19 | 60 | 27.6% | 34 |
-| Numbered | 005 | 144 | 154 | 71.3% | 67 |
+| Numbered | 005 | 144 | 155 | 71.8% | 68 |
 | Salt | 011 | 112 | 117 | 55.7% | 51 |
 | Fool | 021 | 45 | 50 | 25.0% | 19 |
-| Sulfur | 025 | 101 | 106 | 54.1% | 54 |
+| Sulfur | 026 | 101 | 105 | 53.8% | 54 |
 | Stone | 031 | 46 | 60 | 31.6% | 30 |
 | Stamp | 041 | 21 | 36 | 20.0% | 18 |
 | Magician | 046 | 46 | 58 | 33.1% | 32 |
-| Mercury | 051 | 48 | 64 | 37.6% | 37 |
+| Mercury | 052 | 48 | 62 | 36.7% | 36 |
 | Ice | 056 | 36 | 51 | 30.9% | 38 |
 | Popess | 066 | 32 | 39 | 25.2% | 25 |
 | Cracked | 071 | 17 | 26 | 17.3% | 17 |
-| Copper | 076 | 39 | 44 | 30.3% | 33 |
-| Roots | 081 | 34 | 43 | 30.7% | 35 |
+| Copper | 077 | 39 | 44 | 30.6% | 34 |
+| Roots | 081 | 34 | 42 | 30.0% | 34 |
 | Empress | 091 | 11 | 14 | 10.8% | 9 |
 | Press | 096 | 10 | 23 | 18.4% | 19 |
-| Iron | 101 | 36 | 41 | 34.2% | 41 |
+| Iron | 102 | 36 | 40 | 33.6% | 40 |
 | Emperor | 111 | 9 | 11 | 10.0% | 11 |
-| Tin | 121 | 8 | 11 | 11.0% | 11 |
+| Tin | 122 | 8 | 11 | 11.1% | 11 |
 | Pope | 131 | 7 | 9 | 10.0% | 9 |
-| Silver | 141 | 11 | 14 | 17.5% | 14 |
+| Silver | 142 | 11 | 14 | 17.7% | 14 |
 | Ink | 146 | 14 | 16 | 21.3% | 16 |
 | Lovers | 151 | 4 | 5 | 7.1% | 5 |
-| Lead | 161 | 8 | 11 | 18.3% | 11 |
+| Lead | 162 | 8 | 11 | 18.6% | 11 |
 | Chariot | 171 | 10 | 13 | 26.0% | 13 |
-| Gold | 181 | — | 5 | 12.5% | 5 |
+| Gold | 182 | — | 5 | 12.8% | 5 |
 | Justice | 191 | 3 | 6 | 20.0% | 6 |
-| Phosphorus | 201 | — | 10 | 50.0% | 10 |
+| Phosphorus | 202 | — | 10 | 52.6% | 10 |
 | Hermit | 211 | — | 3 | 30.0% | 3 |
 
-Numbered cards appear on 154 boards. Of those, 87 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 155 boards. Of those, 85 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
 | Variant | All boards | Without a rank goal | On numbered boards 101–220 |
 |---|---:|---:|---:|
-| Stamp | 36 | 14 | 18/67 |
-| Cracked | 26 | 10 | 17/67 |
-| Press | 23 | 9 | 19/67 |
-| Any special blank | 62 | 22 | 34/67 |
+| Stamp | 36 | 14 | 18/68 |
+| Cracked | 26 | 10 | 17/68 |
+| Press | 23 | 9 | 19/68 |
+| Any special blank | 62 | 22 | 34/68 |
 
 ### Balance by Arcana
 
@@ -179,10 +179,10 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 | Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
 | Popess | 051–075 | 5 | 22 | 24/24 | Pair ice with Mercury, then with walls and slides. |
 | Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
-| Emperor | 101–120 | 5 | 18 | 19/19 | Break linked Iron, then try a clear without it. |
-| Pope | 121–140 | 5 | 19 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
-| Lovers | 141–160 | 5 | 18 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
-| Chariot | 161–180 | 5 | 19 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
+| Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
+| Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
+| Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Chariot | 161–180 | 5 | 20 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
 | Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
 | Hermit | 201–220 | 5 | 20 | 19/19 | Change Phosphorus by tracing or clearing beside it. Revisit Solitude with numbered cards. |
 
@@ -195,14 +195,14 @@ Each entry counts deals offering the element in the opening or scheduled supply.
 | Chapter | Salt | Sulfur | Mercury | Copper | Iron | Tin | Silver | Lead | Gold | Phosphorus |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fool | 14 | — | — | — | — | — | — | — | — | — |
-| Magician | 20 | 21 | — | — | — | — | — | — | — | — |
+| Magician | 20 | 20 | — | — | — | — | — | — | — | — |
 | Popess | 16 | 16 | 18 | — | — | — | — | — | — | — |
-| Empress | 16 | 15 | 9 | 11 | — | — | — | — | — | — |
-| Emperor | 11 | 9 | 11 | 7 | 10 | — | — | — | — | — |
-| Pope | 11 | 9 | 7 | 7 | 5 | 6 | — | — | — | — |
-| Lovers | 7 | 11 | 7 | 3 | 6 | 1 | 9 | — | — | — |
-| Chariot | 10 | 13 | 4 | 6 | 7 | 2 | 1 | 6 | — | — |
-| Justice | 7 | 6 | 4 | 5 | 8 | 1 | 2 | 1 | 4 | — |
+| Empress | 16 | 15 | 9 | 10 | — | — | — | — | — | — |
+| Emperor | 11 | 9 | 12 | 7 | 9 | — | — | — | — | — |
+| Pope | 11 | 9 | 6 | 8 | 6 | 6 | — | — | — | — |
+| Lovers | 7 | 11 | 6 | 3 | 6 | 1 | 9 | — | — | — |
+| Chariot | 10 | 13 | 5 | 6 | 6 | 2 | 1 | 6 | — | — |
+| Justice | 7 | 6 | 3 | 5 | 8 | 1 | 2 | 1 | 4 | — |
 | Hermit | 5 | 6 | 4 | 5 | 5 | 1 | 2 | 4 | 1 | 10 |
 
 ### Keeping elements in play
@@ -224,6 +224,12 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 ## Playable campaign calibration
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, three-star wins and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
+
+### Companion openings · 001–220
+
+The [schedule](../campaign.md#companion-goals) keeps the puppy at 003. In the nine following chapters the animal arrives first, the guided mechanic follows and the third board offers independent practice. The 32 revised deals include later adjustments to move limits, goals and refill pools. Existing saves keep their deals until restart.
+
+All 220 deals finished within their target bands across two groups of 256 simulated players per deal. They won 87,066 of 112,640 attempts (77.30%). The chapter tables give the two groups’ win counts. The move-order checks found a winning alternative on every free reference turn. English iPad replays covered all nine openings through practice, including the preview, gestures, win and return to the path. The final adjustments on 079, 109, 113, 124, 141, 165, 194 and 201 also passed on device.
 
 ### One hit per wave and element rotation · 001–220
 

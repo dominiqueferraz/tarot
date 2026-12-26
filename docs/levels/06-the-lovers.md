@@ -2,17 +2,17 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [winning routes](README.md#companion-playtests).** 142 (16 / 19 / 19 moves) · 148 (15 / 17 / 14 moves) · 155 (16 / 21 / 15 moves) · 158 (10 / 17 / 11 moves).
+**Serpents · [winning routes](README.md#companion-playtests).** 141 (14 / 30 / 25 / 27 moves) · 148 (15 / 17 / 14 moves) · 155 (16 / 21 / 15 moves) · 158 (10 / 17 / 11 moves).
 
 ## Authored deals
 
-The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits can fall. Numbered boards also supply blanks and non-target ranks. The rank ceiling rises from Seven to Eight at 147. Only the first shot of 141 is compulsory. The guides at 146 and 151 are optional. The encounter uses ordinary goals.
+The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening cards and measured supplies. All four suits can fall. Numbered boards also supply blanks and non-target ranks. The rank ceiling rises from Seven to Eight at 147. Only the first shot of 142 is compulsory. The guides at 146 and 151 are optional. The encounter uses ordinary goals.
 
 | Place and errand | Role | Goals | Dealt trumps | Decision and payoff |
 |---|---|---|---|---|
-| 141 · The Looking Pool. Catch the light in our mirror. | Silver debut | Salt, Sulfur, Twos, Silver | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
-| 142 · The Far Bank. Flash a hello across the river. | Practice | Serpents, Salt, Sulfur, Threes, Silver | Fool | Build from B5 or start farther across the bank at A6. Save the Fool at D7 to reshuffle after the first Silver reflections, or keep the existing crossings. |
-| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | Sulfur, Wands | — | C1–D1–D4–C4–C1 scores 10 Wands. F4–G4 opens a lane. Slide B4 → C5. |
+| 141 · The Far Bank. Flash a hello across the river. | Serpent debut | Serpents, Salt, Sulfur, Threes | Fool | Move either serpent towards the other. Use the Fool to change the crossing or keep the long run on row six. |
+| 142 · The Looking Pool. Catch the light in our mirror. | Silver debut | Salt, Sulfur, Twos, Silver | — | Fire C3 to reflect B3 onto the Sulfur at G3. A Salt rectangle can gather distant grains. Tracing C2–C3 instead keeps the lower Coins together. |
+| 143 · The Garden Path. Part the roses. We’ve a boat to catch. | Reversal | Sulfur, Wands | — | Fire the Four at D4 through the Silver at C4, or gather Wands before disturbing the centre. |
 | 144 · The Slipway. Make room. Our ferry comes in sideways. | Hard | Salt, Swords | — | F3–F2 opens a lane. E6–F6–F5–F4 scores 4 Swords. |
 | 145 · Still Water. Look under that cloud for our tools. | Rest | Swords, Wands | Magician, Pope | A2 scores 3 Swords, 1 Wand. D4–D5–E5–E6 scores 4 Wands. Coin stamp B3, press E3, slide A5 → B6. |
 | 146 · The Ink Spill. Save the ferryman’s log. | Ink debut | Salt, Sulfur, Fours, Silver | — | Clear beside B4 with A3–B3 or fire the Five at C3 to use the reflection. Keep a long trace for one more Four. |
@@ -37,26 +37,26 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 141 | 36 / 24 | 11 / 10 / 12 | 36 | 22 | 5 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36 | — | 10 · 2 · B2 C2 ↔ E2 | 254 / 255 |
-| 142 | 36 / 24 | 12 / 26 / 14 | 36 | 23 | 6 Salt, 5 Sulfur, 2 Threes, 3 Silver | 36 | 20 / 25 / 22 | 28 · 2 · F4 ↔ C6 | 211 / 195 |
-| 143 | 24 / 16 | 16 / 17 / 17 | — | 22 | 4 Sulfur, 17 Wands | 24 | — | 16 · 1 · A4 B4 C4 D4 ↔ E2 E3 | 208 / 222 |
-| 144 | 24 / 16 | 12 / 24 / 14 | — | 22 | 6 Salt, 18 Swords | 24 | — | 12 · 1 · F4 F5 F6 E6 ↔ A5 B5 | 125 / 121 |
+| 141 | 36 / 24 | 12 / 35 / 36 | 36 | 30 | 1 Salt, 1 Threes | 30 | 14 / 30 / 25 / 27 | 14 · 1 · F4 ↔ C3 | 209 / 211 |
+| 142 | 36 / 24 | 11 / 10 / 12 | 36 | 22 | 5 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36 | — | 10 · 2 · B2 C2 ↔ E2 | 253 / 254 |
+| 143 | 25 / 16 | 14 / 24 / 25 | 25 | 20 | 2 Wands | 25 | — | 14 · 1 · D1 C1 C2 ↔ E2 E3 | 199 / 192 |
+| 144 | 24 / 16 | 12 / 24 / 14 | — | 22 | 6 Salt, 18 Swords | 24 | — | 12 · 1 · F4 F5 F6 E6 ↔ A5 B5 | 131 / 124 |
 | 145 | 28 / 18 | 12 / 24 / 12 | — | 24 | 6 Swords, 6 Wands | 28 | — | 12 · 1 · A2 ↔ F3 | 210 / 212 |
-| 146 | 30 / 20 | 8 / 7 / 9 | — | 21 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 195 / 196 |
-| 147 | 36 / 24 | 6 / 6 / 6 | — | 6 | 4 Salt, 3 Sulfur, 3 Sixes, 3 Silver | 36 | — | 6 · 1 · B1 B2 B3 A3 ↔ F2 F3 | 200 / 192 |
-| 148 | 31 / 20 | 7 / 8 / 7 | — | 7 | 3 Fours, 6 Copper | 33 | 15 / 17 / 14 | 15 · 1 · E4 ↔ H3 | 211 / 208 |
-| 149 | 12 / 8 | 7 / 9 / 7 | — | 9 | 5 Copper, 14 Wands | 12 | — | 7 · 1 · F6 E6 D6 C6 ↔ B6 B7 C7 | 62 / 71 |
-| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 208 / 201 |
-| 151 | 36 / 24 | 17 / 15 / 19 | 36 | 17 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 19 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 201 / 194 |
-| 152 | 25 / 16 | 16 / 19 / 16 | — | 16 | 5 Threes, 5 Silver | 25 | — | 15 · 1 · G6 F6 ↔ D1 E1 | 200 / 203 |
+| 146 | 30 / 20 | 8 / 7 / 9 | — | 21 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 198 / 197 |
+| 147 | 36 / 24 | 6 / 6 / 6 | — | 6 | 4 Salt, 3 Sulfur, 3 Sixes, 3 Silver | 36 | — | 6 · 1 · B1 B2 B3 A3 ↔ F2 F3 | 208 / 191 |
+| 148 | 31 / 20 | 7 / 8 / 7 | — | 7 | 3 Fours, 6 Copper | 33 | 15 / 17 / 14 | 15 · 1 · E4 ↔ H3 | 210 / 208 |
+| 149 | 12 / 8 | 7 / 9 / 7 | — | 9 | 5 Copper, 14 Wands | 12 | — | 7 · 1 · F6 E6 D6 C6 ↔ B6 B7 C7 | 65 / 70 |
+| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 199 / 205 |
+| 151 | 36 / 24 | 17 / 15 / 19 | 36 | 17 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 19 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 201 / 200 |
+| 152 | 25 / 16 | 16 / 19 / 16 | — | 16 | 5 Threes, 5 Silver | 25 | — | 15 · 1 · G6 F6 ↔ D1 E1 | 213 / 211 |
 | 153 | 25 / 16 | 12 / 9 / 12 | 25 | 12 | 1 Five | 25 | — | 9 · 1 · C4 F4 F5 C5 C4 ↔ G7 | 203 / 217 |
-| 154 | 20 / 13 | 11 / 20 / 16 | 20 | 19 | 6 Sulfur, 4 Swords | 20 | — | 14 · 1 · E5 E6 F6 ↔ A5 B5 | 116 / 133 |
+| 154 | 20 / 13 | 11 / 20 / 16 | 20 | 19 | 6 Sulfur, 4 Swords | 20 | — | 14 · 1 · E5 E6 F6 ↔ A5 B5 | 127 / 136 |
 | 155 | 33 / 22 | 19 / 13 / 19 | — | 19 | 6 Sulfur | 24 | 16 / 21 / 15 | 16 · 2 · G6 G7 F7 ↔ A2 B2 | 211 / 210 |
-| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 208 / 219 |
+| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 202 / 213 |
 | 157 | 24 / 16 | 16 / 20 / 16 | — | 16 | 13 Cups | 24 | — | 16 · 1 · G6 G5 ↔ A4 B4 B3 | 198 / 209 |
-| 158 | 36 / 24 | 17 / 36 / 36 | 36 | 22 | 3 Salt, 4 Sulfur, 5 Silver, 3 Sixes | 36 | 15 / 12 / 19 | 15 · 1 · C4 C2 ↔ A1 A2 | 197 / 204 |
-| 159 | 18 / 12 | 12 / 11 / 17 | — | 13 | 4 Sulfur, 21 Wands | 18 | — | 13 · 1 · H6 H5 ↔ B2 B3 | 136 / 123 |
-| 160 | 24 / 16 | 12 / 19 / 19 | — | 20 | 6 Sulfur, 27 Wands | 24 | — | 12 · 1 · H3 G3 ↔ D1 E1 | 210 / 219 |
+| 158 | 36 / 24 | 17 / 36 / 36 | 36 | 22 | 3 Salt, 4 Sulfur, 5 Silver, 3 Sixes | 36 | 15 / 12 / 19 | 15 · 1 · C4 C2 ↔ A1 A2 | 197 / 203 |
+| 159 | 18 / 12 | 12 / 11 / 17 | — | 13 | 4 Sulfur, 21 Wands | 18 | — | 13 · 1 · H6 H5 ↔ B2 B3 | 134 / 129 |
+| 160 | 24 / 16 | 12 / 19 / 19 | — | 20 | 6 Sulfur, 27 Wands | 24 | — | 12 · 1 · H3 G3 ↔ D1 E1 | 210 / 218 |
 
 ## Previous replay evidence
 

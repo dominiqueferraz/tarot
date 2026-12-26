@@ -4,17 +4,17 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [winning routes](README.md#companion-playtests).** 103 (20 / 14 / 18 / 22 moves) · 108 (17 / 18 / 17 moves) · 113 (18 / 24 / 18 moves) · 118 (14 / 20 / 23 / 20 moves).
+**Ram · [winning routes](README.md#companion-playtests).** 101 (9 / 23 / 25 moves) · 108 (17 / 18 / 17 moves) · 113 (14 / 15 / 14 moves) · 118 (14 / 20 / 23 / 20 moves).
 
 ## Authored playtest deals
 
-The opening locations and supply are fixed. Only 101 has compulsory strokes. The Emperor’s opening at 111 is an optional guide, and its first clear awards the trump. [Playable catalog](../../assets/puzzles/elements.json) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
+The opening locations and supply are fixed. Only 102 has compulsory strokes. The Emperor’s opening at 111 is an optional guide, and its first clear awards the trump. [Playable catalog](../../assets/puzzles/elements.json) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
 | Place and errand | Role | Goals | Opening decision and payoff |
 |---|---|---|---|
-| 101 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | Salt, Sulfur, Twos, Iron | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
-| 102 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | Salt, Sulfur | D1–D2 scores 1 Salt, 1 Sulfur. D2–D1 scores 1 Salt, 1 Sulfur. Slide B5 → C6. |
-| 103 · West Pier. Clear the pier. The west wind’s due. | Combination | Ram, Salt, Sulfur, Fours, Iron | Trace from A1 down the pier or turn along the top row. Leave a straight run beside the Iron for a charge. |
+| 101 · West Pier. Clear the pier. The west wind’s due. | Ram debut | Ram, Salt, Sulfur, Fours | Start down the left edge from A1. Save a blank for a Four while the ram approaches A6. |
+| 102 · Gatehouse Grille. Raise the grille. My bridge is yawning. | Iron and barriers | Salt, Sulfur, Twos, Iron | After the guided shots, use a Coin sweep to change the board or seek a diamond to hit all Iron. |
+| 103 · Rivet Bench. Clear my bench. Those bars took a bow. | Practice | Salt, Sulfur | D1–D2 scores 1 Salt, 1 Sulfur. D2–D1 scores 1 Salt, 1 Sulfur. Slide B5 → C6. |
 | 104 · Powder Barge. Unload the barge before it sneezes. | Combination | Copper, Sulfur, Wands | B5–A5 opens a lane. B2 scores 3 Wands. |
 | 105 · Watchman’s Step. Clear the steps. Look out, lookout! | Rest | Copper, Coins | C2–D2–D3 scores 3 Coins. E3 renews the board. Slide A4 → B5. |
 | 106 · Scaffolder’s Walk. Free the braces. No wobbles on my watch. | Reprise | Copper, Salt, Swords | A1 scores 1 Salt. D6–D5 scores 2 Copper. |
@@ -39,25 +39,25 @@ The opening locations and supply are fixed. Only 101 has compulsory strokes. The
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 101 | 35 / 23 | 16 / 12 / 13 | 35 | 14 | 4 Salt, 7 Sulfur, 1 Two, 2 Iron | 35 | — | 11 · 3 · E1 F1 ↔ B3 C3 | 254 / 254 |
-| 102 | 30 / 20 | 12 / 11 / 19 | — | 12 | 10 Salt, 7 Sulfur | 30 | — | 13 · 2 · D2 D1 ↔ C4 B4 B3 | 205 / 193 |
-| 103 | 25 / 16 | 14 / 17 / 17 | — | 22 | 10 Salt, 5 Sulfur, 3 Fours, 3 Iron | 34 | 18 / 16 / 18 / 27 | 16 · 1 · G4 ↔ C5 C4 | 199 / 198 |
-| 104 | 18 / 12 | 11 / 14 / 15 | 18 | 15 | 2 Wands | 18 | — | 15 · 1 · F2 G2 G3 H3 ↔ D1 E1 | 118 / 137 |
-| 105 | 25 / 16 | 16 / 22 / 21 | — | 21 | 2 Copper | 25 | — | 23 · 2 · C3 D3 ↔ D5 E5 | 201 / 209 |
-| 106 | 31 / 20 | 19 / 18 / 23 | — | 20 | 6 Copper, 6 Salt | 31 | — | 19 · 2 · A1 B1 ↔ F1 G1 | 211 / 209 |
-| 107 | 28 / 18 | 14 / 23 / 14 | — | 24 | 8 Swords | 28 | — | 14 · 1 · A3 E3 E6 A6 A3 ↔ B5 B4 | 208 / 213 |
+| 101 | 25 / 16 | 7 / 23 / 22 | 25 | 17 | 2 Salt, 1 Fours | 25 | 9 / 23 / 25 | 9 · 1 · G4 ↔ C5 C4 | 193 / 208 |
+| 102 | 35 / 23 | 16 / 12 / 13 | 35 | 14 | 4 Salt, 7 Sulfur, 1 Twos, 2 Iron | 35 | — | 11 · 3 · E1 F1 ↔ B3 C3 | 255 / 252 |
+| 103 | 30 / 20 | 12 / 11 / 19 | — | 12 | 10 Salt, 7 Sulfur | 30 | — | 13 · 2 · D2 D1 ↔ C4 B4 B3 | 202 / 215 |
+| 104 | 18 / 12 | 11 / 14 / 15 | 18 | 15 | 2 Wands | 18 | — | 15 · 1 · F2 G2 G3 H3 ↔ D1 E1 | 117 / 124 |
+| 105 | 25 / 16 | 16 / 22 / 21 | — | 21 | 2 Copper | 25 | — | 23 · 2 · C3 D3 ↔ D5 E5 | 203 / 207 |
+| 106 | 31 / 20 | 19 / 18 / 23 | — | 20 | 6 Copper, 6 Salt | 31 | — | 19 · 2 · A1 B1 ↔ F1 G1 | 211 / 210 |
+| 107 | 28 / 18 | 14 / 23 / 14 | — | 24 | 8 Swords | 28 | — | 14 · 1 · A3 E3 E6 A6 A3 ↔ B5 B4 | 208 / 212 |
 | 108 | 27 / 18 | 15 / 20 / 15 | — | 20 | 6 Sulfur, 13 Wands | 29 | 17 / 18 / 17 | 17 · 2 · D7 C7 ↔ E3 F3 | 201 / 210 |
-| 109 | 15 / 10 | 10 / 10 / 13 | 15 | 13 | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 15 | — | 10 · 1 · E6 D6 ↔ B3 | 56 / 48 |
-| 110 | 32 / 21 | 20 / 15 / 17 | — | 20 | 3 Fives | 32 | — | 20 · 1 · E2 ↔ C1 | 211 / 209 |
-| 111 | 36 / 24 | 22 / 32 / 19 | 36 | 25 | 9 Salt, 10 Sulfur, 5 Twos, 3 Iron | 36 | — | 19 · 1 · D3 E3 ↔ C2 | 209 / 212 |
-| 112 | 29 / 19 | 17 / 27 / 17 | 29 | 17 | 2 Copper, 10 Wands | 29 | — | 17 · 1 · A2 ↔ D2 D3 | 203 / 214 |
-| 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Four, 2 Iron | 36 | 14 / 15 / 14 | 14 · 1 · F4 ↔ A5 B5 C5 | 196 / 188 |
-| 114 | 28 / 18 | 12 / 16 / 12 | — | 16 | 19 Swords | 28 | — | 12 · 1 · B4 ↔ F1 E1 E2 | 214 / 217 |
+| 109 | 15 / 10 | 10 / 10 / 13 | 15 | 13 | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 15 | — | 10 · 1 · E6 D6 ↔ B3 | 60 / 62 |
+| 110 | 32 / 21 | 20 / 15 / 17 | — | 20 | 3 Fives | 32 | — | 20 · 1 · E2 ↔ C1 | 210 / 210 |
+| 111 | 36 / 24 | 22 / 32 / 19 | 36 | 25 | 9 Salt, 10 Sulfur, 5 Twos, 3 Iron | 36 | — | 19 · 1 · D3 E3 ↔ C2 | 215 / 210 |
+| 112 | 29 / 19 | 17 / 27 / 17 | 29 | 17 | 2 Copper, 10 Wands | 29 | — | 17 · 1 · A2 ↔ D2 D3 | 203 / 215 |
+| 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Fours, 2 Iron | 36 | 14 / 15 / 14 | 14 · 1 · F4 ↔ A5 B5 C5 | 205 / 192 |
+| 114 | 28 / 18 | 12 / 16 / 12 | — | 16 | 19 Swords | 28 | — | 12 · 1 · B4 ↔ F1 E1 E2 | 214 / 218 |
 | 115 | 24 / 16 | 15 / 18 / 23 | 24 | 20 | 4 Salt, 24 Wands | 24 | — | 23 · 2 · D1 E1 ↔ F2 F3 | 202 / 219 |
 | 116 | 24 / 16 | 16 / 22 / 18 | — | 17 | 6 Copper, 4 Sulfur | 24 | — | 16 · 1 · D2 D3 ↔ F2 F3 | 213 / 219 |
 | 117 | 9 / 6 | 6 / 9 / 9 | 9 | 9 | 3 Copper, 6 Salt | 9 | — | 6 · 2 · F4 F3 F2 G2 ↔ B3 A3 | 67 / 64 |
 | 118 | 35 / 23 | 15 / 17 / 14 | — | 17 | 5 Fours | 36 | 14 / 20 / 26 / 20 | 14 · 1 · F7 ↔ A4 | 203 / 202 |
-| 119 | 36 / 24 | 21 / 18 / 21 | — | 33 | 2 Sixes, 1 Salt | 36 | — | 11 · 1 · B2 B3 C3 ↔ G2 F2 F3 | 209 / 206 |
+| 119 | 36 / 24 | 21 / 18 / 21 | — | 33 | 2 Sixes, 1 Salt | 36 | — | 11 · 1 · B2 B3 C3 ↔ G2 F2 F3 | 210 / 206 |
 | 120 | 36 / 24 | 11 / 6 / 11 | — | 14 | 1 Salt | 36 | — | 6 · 1 · F4 F3 ↔ A3 A4 | 201 / 184 |
 
 ## Previous replay evidence

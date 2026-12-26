@@ -4,13 +4,13 @@ A light coin leads Justice from the toll bridge to the mint and the tribunal. [S
 
 ## Authored deals
 
-The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply. Only the first tap at 181 is compulsory. The opening demonstrations at 186 and 191 are optional.
+The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply. Only the first tap at 182 is compulsory. The opening demonstrations at 186 and 191 are optional.
 
 | Level and errand | Role | Goals | Opening trump | Decision and payoff |
 |---|---|---|---|---|
-| 181 · The Toll Bridge. Collect the toll in gold nuggets. | Gold debut | Nuggets, Sulfur, Cups | Magician | Tap the Five at D4. Trace E3–E4–F4 after the fall or clear Cups first. |
-| 182 · A Shiny Find. Bring the witness home. | Magpie debut | Magpie, Salt, Nuggets, Coins | — | Fly B3–C2–D3–E4–F5–G4 or fire F4 at the ingot on D4 before moving the bird. |
-| 183 · The Ledger. Check the keeper’s figures. | Practice | Silver, Coins | Empress, Fool | G2–H2–H5–G5–G2 scores 1 Silver, 10 Coins. A6–A5 opens a lane. Cracked blank A2, Wand stamp B6. |
+| 181 · A Shiny Find. Bring the witness home. | Magpie debut | Magpie, Salt, Coins | — | Take the diagonal Coin route from B3 towards G4 or contain the Ink before setting out. |
+| 182 · The Toll Bridge. Collect the toll in gold nuggets. | Gold debut | Nuggets, Sulfur, Cups | Magician | Tap the Five at D4. Trace E3–E4–F4 after the fall or clear Cups first. |
+| 183 · The Ledger. Check the keeper’s figures. | Practice | Silver, Coins | Empress, Fool | The Gold at C1 can split into nuggets beside the Silver. Decide whether to grow a card before firing. |
 | 184 · Light Change. Find the lighter coins. | Practice | Sulfur, Coins | Fool, Magician | D4–G4–G6–D6–D4 scores 13 Coins. C2–C3 opens a lane. Slide H4 → G5. |
 | 185 · The Last Ferry. Trace the suspect cargo. | Hard | Salt, Coins | Chariot | E2–F3–E4–D3–E2 scores 2 Salt, 12 Coins. C6–C5 opens a lane. |
 | 186 · The Assay Office. Test a sample from each bag. | Ten debut | Salt, Sulfur, Nuggets | — | Fire F4 to break two ingots and arm the Five at B4. Its blast collects three nuggets. E5 offers a diagonal opening. |
@@ -35,26 +35,26 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 181 | 28 / 18 | 5 / 5 / 5 | — | 5 | 3 nuggets, 5 Sulfur | 28 | — | 4 · 2 · B5 D5 D6 B6 B5 ↔ G4 | 256 / 256 |
-| 182 | 34 / 22 | 6 / 6 / 6 | — | 6 | 5 Salt, 4 nuggets | 36 | 4 / 6 / 7 / 8 | 4 · 1 · E5 ↔ F5 F6 | 194 / 204 |
-| 183 | 29 / 19 | 11 / 11 / 11 | — | 11 | 7 Silver, 10 Coins | 29 | — | 11 · 1 · G1 G2 H2 ↔ C7 C6 | 204 / 203 |
-| 184 | 24 / 16 | 13 / 16 / 13 | — | 15 | 7 Sulfur, 14 Coins | 24 | — | 13 · 1 · D4 E4 E5 ↔ G6 F6 | 206 / 202 |
-| 185 | 24 / 16 | 7 / 7 / 7 | — | 17 | 3 Salt | 24 | — | 7 · 1 · E5 E4 ↔ F3 G3 | 131 / 115 |
-| 186 | 26 / 17 | 4 / 13 / 12 | — | 4 | 7 Salt, 4 Sulfur, 4 nuggets | 26 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 202 / 194 |
-| 187 | 36 / 24 | 11 / 33 / 11 | — | 11 | 3 Fives | 36 | — | 11 · 1 · H6 ↔ F3 | 203 / 203 |
-| 188 | 34 / 22 | 9 / 10 / 9 | — | 9 | 5 Threes | 33 | 15 / 16 / 16 | 15 · 1 · C5 C4 ↔ H2 H3 | 216 / 214 |
-| 189 | 24 / 16 | 16 / 19 / 18 | 24 | 24 | 4 Copper, 13 Cups | 24 | — | 18 · 1 · E2 F2 F4 E4 E2 ↔ A7 | 207 / 206 |
-| 190 | 22 / 14 | 14 / 21 / 21 | 22 | 14 | 4 Copper, 15 Cups | 22 | — | 21 · 3 · B4 ↔ G5 G6 | 137 / 142 |
-| 191 | 26 / 17 | 7 / 6 / 7 | — | 8 | 8 Salt, 9 Sulfur, 7 Cups | 26 | — | 7 · 1 · E5 ↔ B7 B6 B5 | 201 / 187 |
-| 192 | 24 / 16 | 15 / 14 / 17 | — | 17 | 5 Twos, 6 Swords | 24 | — | 15 · 1 · C3 ↔ F4 F5 G5 | 197 / 204 |
+| 181 | 34 / 22 | 2 / 34 / 33 | 34 | 19 | 3 Salt | 36 | 4 / 22 / 36 | 4 · 1 · F4 ↔ B3 C3 | 214 / 203 |
+| 182 | 28 / 18 | 5 / 5 / 5 | — | 5 | 3 Nuggets, 5 Sulfur | 28 | — | 4 · 2 · B5 D5 D6 B6 B5 ↔ G4 | 256 / 256 |
+| 183 | 28 / 18 | 13 / 28 / 24 | 28 | 22 | 5 Silver | 28 | — | 13 · 1 · G1 G2 H2 ↔ C7 C6 | 211 / 220 |
+| 184 | 24 / 16 | 13 / 16 / 13 | — | 15 | 7 Sulfur, 14 Coins | 24 | — | 13 · 1 · D4 E4 E5 ↔ G6 F6 | 199 / 199 |
+| 185 | 24 / 16 | 7 / 7 / 7 | — | 17 | 3 Salt | 24 | — | 7 · 1 · E5 E4 ↔ F3 G3 | 128 / 115 |
+| 186 | 26 / 17 | 4 / 13 / 12 | — | 4 | 7 Salt, 4 Sulfur, 4 nuggets | 26 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 201 / 190 |
+| 187 | 36 / 24 | 11 / 33 / 11 | — | 11 | 3 Fives | 36 | — | 11 · 1 · H6 ↔ F3 | 204 / 200 |
+| 188 | 34 / 22 | 9 / 10 / 9 | — | 9 | 5 Threes | 33 | 15 / 16 / 16 | 15 · 1 · C5 C4 ↔ H2 H3 | 208 / 213 |
+| 189 | 24 / 16 | 16 / 19 / 18 | 24 | 24 | 4 Copper, 13 Cups | 24 | — | 18 · 1 · E2 F2 F4 E4 E2 ↔ A7 | 203 / 202 |
+| 190 | 22 / 14 | 14 / 21 / 21 | 22 | 14 | 4 Copper, 15 Cups | 22 | — | 21 · 3 · B4 ↔ G5 G6 | 138 / 139 |
+| 191 | 26 / 17 | 7 / 6 / 7 | — | 8 | 8 Salt, 9 Sulfur, 7 Cups | 26 | — | 7 · 1 · E5 ↔ B7 B6 B5 | 199 / 188 |
+| 192 | 24 / 16 | 15 / 14 / 17 | — | 17 | 5 Twos, 6 Swords | 24 | — | 15 · 1 · C3 ↔ F4 F5 G5 | 196 / 204 |
 | 193 | 29 / 19 | 10 / 12 / 17 | — | 20 | 4 Salt, 23 Coins | 29 | — | 10 · 1 · G1 H1 ↔ B4 | 207 / 194 |
-| 194 | 34 / 22 | 17 / 13 / 17 | — | 13 | 3 Lead, 4 Copper | 29 | 18 / 17 / 12 | 18 · 1 · F7 G7 ↔ H3 | 212 / 217 |
+| 194 | 34 / 22 | 17 / 13 / 17 | — | 13 | 3 Lead, 4 Copper | 28 | 18 / 17 / 12 | 18 · 1 · F7 G7 ↔ H3 | 206 / 220 |
 | 195 | 24 / 16 | 11 / 18 / 11 | — | 18 | 6 Sulfur, 11 Swords | 24 | — | 11 · 1 · G5 H5 H4 ↔ B3 A3 | 211 / 216 |
 | 196 | 35 / 23 | 16 / 16 / 16 | — | 18 | 5 Copper, 5 Salt, 5 Swords | 35 | — | 16 · 1 · F5 F4 ↔ A2 B2 | 203 / 200 |
-| 197 | 24 / 16 | 10 / 12 / 10 | — | 10 | 4 Threes, 6 Sulfur, 4 nuggets | 24 | — | 10 · 2 · B6 B5 B4 A4 ↔ E5 G5 G7 E7 E5 | 209 / 217 |
-| 198 | 34 / 22 | 22 / 29 / 22 | 34 | 28 | 2 Sixes | 36 | 15 / 14 / 27 / 13 | 15 · 1 · A3 B3 B4 ↔ D3 | 205 / 190 |
-| 199 | 18 / 12 | 7 / 15 / 12 | 18 | 15 | 5 Fours, 17 Cups | 18 | — | 7 · 2 · D4 ↔ F4 G4 | 134 / 141 |
-| 200 | 36 / 24 | 14 / 20 / 22 | — | 14 | 4 Copper, 3 Salt | 36 | — | 14 · 2 · B4 A4 A3 ↔ G5 G6 | 206 / 202 |
+| 197 | 24 / 16 | 10 / 12 / 10 | — | 10 | 4 Threes, 6 Sulfur, 4 nuggets | 24 | — | 10 · 2 · B6 B5 B4 A4 ↔ E5 G5 G7 E7 E5 | 215 / 212 |
+| 198 | 34 / 22 | 22 / 29 / 22 | 34 | 28 | 2 Sixes | 36 | 15 / 14 / 27 / 13 | 15 · 1 · A3 B3 B4 ↔ D3 | 202 / 190 |
+| 199 | 18 / 12 | 7 / 15 / 12 | 18 | 15 | 5 Fours, 17 Cups | 18 | — | 7 · 2 · D4 ↔ F4 G4 | 136 / 145 |
+| 200 | 36 / 24 | 14 / 20 / 22 | — | 14 | 4 Copper, 3 Salt | 36 | — | 14 · 2 · B4 A4 A3 ↔ G5 G6 | 208 / 203 |
 
 ## Previous replay evidence
 

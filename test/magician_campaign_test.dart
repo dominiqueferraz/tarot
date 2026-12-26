@@ -82,7 +82,7 @@ void main() {
   });
 
   test('City Gate burns only the original Sulfur during the lesson', () {
-    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '025'));
+    final deal = ElementDeal(catalog.puzzles.singleWhere((p) => p.id == '026'));
     final at = deal.size.parseCell;
     final original = {'F5'}.map(at).toSet();
     for (final path in deal.level.guide) {
@@ -99,8 +99,8 @@ void main() {
   });
 
   test('City Gate refills supply fresh elements throughout every route', () {
-    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '025');
-    for (final route in magicianReplays['025']!.values.toSet()) {
+    final puzzle = catalog.puzzles.singleWhere((p) => p.id == '026');
+    for (final route in magicianReplays['026']!.values.toSet()) {
       final deal = ElementDeal(puzzle);
       void check(List<ElementTile> board, Map<int, int> falls) {
         for (final fall in falls.entries) {
@@ -134,7 +134,7 @@ void main() {
     'winning workshop reprises use the earlier cards, shapes and traces',
     () {
       const openings = {
-        '026': [ElementMove.diamond],
+        '025': [ElementMove.diamond],
         '027': [ElementMove.make, ElementMove.tap],
         '028': [ElementMove.rectangle],
         '030': [ElementMove.rectangle],

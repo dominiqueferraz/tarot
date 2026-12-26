@@ -10,7 +10,7 @@ import 'justice_trial.dart' show Trial;
 void main() {
   final puzzle = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
-  ).puzzles[121];
+  ).puzzles[120];
   late Trial d;
   setUp(() {
     d = Trial(puzzle, 1);

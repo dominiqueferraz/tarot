@@ -253,7 +253,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    for (final id in ['016', '021', '025', '031', '036', '046']) {
+    for (final id in ['016', '021', '026', '031', '036', '046']) {
       final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
       final deal = ElementDeal(puzzle);
       await tester.pumpWidget(
@@ -274,7 +274,7 @@ void main() {
         catalog.puzzles.indexOf(puzzle) + 1,
         label: 'Guided level $id',
       );
-      if (capture && (id == '016' || id == '025')) {
+      if (capture && (id == '016' || id == '026')) {
         await captureOpening('scenic-$id-launch', gestureFrame: tester);
       }
       final play = find.text(
@@ -336,11 +336,11 @@ void main() {
             gestureFrame: tester,
           );
         }
-        if (id == '025') {
+        if (id == '026') {
           BoardUiHarness.verifySulfurGuide(tester, deal);
           if (capture) {
             await captureOpening(
-              'scenic-025-sulfur-guide-${deal.moves + 1}',
+              'scenic-026-sulfur-guide-${deal.moves + 1}',
               gestureFrame: tester,
             );
           }
@@ -353,7 +353,7 @@ void main() {
         expect(deal.inspect(diamond)!.kind, ElementMove.diamond);
         await trace(diamond);
       }
-      if (id == '025') BoardUiHarness.verifySulfurGuide(tester, deal);
+      if (id == '026') BoardUiHarness.verifySulfurGuide(tester, deal);
       if (id == '046') {
         final wildcardTrace = deal
             .options(traceDepth: 2)

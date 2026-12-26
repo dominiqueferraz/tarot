@@ -8,7 +8,7 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
-**Eaglet · [winning routes](README.md#companion-playtests).** 077 (13 / 20 / 13 moves) · 084 (14 / 17 / 21 moves) · 089 (15 / 23 / 18 moves) · 100 (17 / 18 / 19 moves).
+**Eaglet · [winning routes](README.md#companion-playtests).** 076 (16 / 21 / 27 moves) · 084 (14 / 17 / 21 moves) · 089 (15 / 23 / 18 moves) · 100 (17 / 18 / 19 moves).
 
 ## Authored playtest deals
 
@@ -16,10 +16,10 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 
 | Place and errand | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 076 · Orchard Gate. Pick some Copper. It’s ripe! | Debut · Copper | Salt, Sulfur, Threes, Copper | Trace the ore and ingot through Sulfur and Salt to ignite the whole group, or sort the two Cups at the right until the ingot becomes the missing Coin corner. The resulting rectangle helps clear the opening powders. |
-| 077 · Nursery Beds. Name the saplings. No more Juniors. | Practice | Eaglet, Salt, Sulfur, Twos, Copper | Close A2–B4 around the left bed or run the Cups along row 4 into the blank at F4. Both strokes use part of the same row while the metal in the lower bed cools. |
+| 076 · Nursery Beds. Name the saplings. No more Juniors. | Eaglet debut | Eaglet, Salt, Sulfur, Twos | Guide the eaglet across the top beds or clear the Salt first to change its route. |
+| 077 · Orchard Gate. Pick some Copper. It’s ripe! | Debut · Copper | Salt, Sulfur, Threes, Copper | Trace the ore and ingot through Sulfur and Salt to ignite the whole group, or sort the two Cups at the right until the ingot becomes the missing Coin corner. The resulting rectangle helps clear the opening powders. |
 | 078 · Frost Hollow. Rescue the last pear from the frost. | Reprise | Copper, Sulfur, Wands | A3–C3–C4–A4–A3 scores 1 Copper, 2 Sulfur, 8 Wands. F3–F2 opens a lane. Wand stamp D2, cracked blank E3. |
-| 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Fours, Salt, Sulfur | E6 renews the board. E1–D1 opens a lane. Cracked blank G4, slide A5 → B6. |
+| 079 · Pollard Walk. Part the branches. Mind my crown! | Reprise | Fours, Salt, Sulfur | Clear the lower left square or use the Fool at E6 to rearrange the approach to the cracked blank. |
 | 080 · Royal Porch. Sweep my sill. The wind’s been baking. | Rest | Swords, Wands | B1 creates wildcards. F3–F4 scores 2 Swords. Sword stamp B4. |
 | 081 · Root Nursery. Keep one corner firmly rooted. | Debut · roots | Salt, Sulfur, Fours | The rooted Cup at B4 stays in its bed when the two Wands below it leave. Another Cup settles to B6 and completes the rectangle across the nursery. |
 | 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Sulfur, Wands | E5 creates wildcards. E3–E2 scores 2 Wands. |
@@ -48,31 +48,31 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 076 | 30 / 20 | 20 / 23 / 20 | 30 | 18 | 10 Salt, 10 Sulfur, 4 Threes, 3 Copper | 30 | — | 20 · 1 · B3 B4 C4 ↔ E4 | 209 / 187 |
-| 077 | 26 / 17 | 11 / 16 / 11 | 26 | 11 | 8 Salt, 5 Sulfur, 3 Twos, 4 Copper | 36 | 16 / 11 / 26 | 16 · 1 · E3 D3 D2 ↔ A5 B5 | 208 / 200 |
-| 078 | 24 / 16 | 10 / 15 / 10 | — | 10 | 6 Copper, 7 Sulfur, 6 Wands | 24 | — | 10 · 1 · D5 ↔ B4 A4 A3 | 205 / 214 |
-| 079 | 27 / 18 | 12 / 24 / 12 | — | 20 | 5 Fours, 5 Salt, 5 Sulfur | 27 | — | 14 · 2 · F1 F2 ↔ A5 B5 | 194 / 198 |
+| 076 | 26 / 17 | 11 / 26 / 26 | 26 | 26 | 1 Salt, 1 Twos | 27 | 16 / 21 / 27 | 16 · 1 · C2 D2 D3 ↔ F2 | 212 / 209 |
+| 077 | 30 / 20 | 20 / 23 / 20 | 30 | 18 | 10 Salt, 10 Sulfur, 4 Threes, 3 Copper | 30 | — | 20 · 1 · B3 B4 C4 ↔ E4 | 187 / 197 |
+| 078 | 24 / 16 | 10 / 15 / 10 | — | 10 | 6 Copper, 7 Sulfur, 6 Wands | 24 | — | 10 · 1 · D5 ↔ B4 A4 A3 | 209 / 209 |
+| 079 | 32 / 21 | 7 / 32 / 32 | 32 | 26 | 1 Fours | 32 | — | 7 · 4 · F6 ↔ C4 | 201 / 198 |
 | 080 | 24 / 16 | 13 / 20 / 15 | 24 | 20 | 3 Wands | 24 | — | 13 · 1 · F3 F4 ↔ D2 | 205 / 204 |
 | 081 | 35 / 23 | 9 / 9 / 19 | 35 | 21 | 3 Salt, 6 Sulfur, 3 Fours | 35 | — | 7 · 3 · B7 ↔ B5 C5 D5 | 255 / 253 |
-| 082 | 24 / 16 | 11 / 20 / 11 | 24 | 20 | 4 Sulfur, 4 Wands | 24 | — | 21 · 1 · E2 E3 ↔ B5 C5 | 203 / 215 |
-| 083 | 15 / 10 | 10 / 11 / 12 | — | 12 | 3 Fours, 6 Sulfur, 8 Coins | 15 | — | 10 · 1 · F2 F3 G3 ↔ B6 | 75 / 69 |
+| 082 | 24 / 16 | 11 / 20 / 11 | 24 | 20 | 4 Sulfur, 4 Wands | 24 | — | 21 · 1 · E2 E3 ↔ B5 C5 | 204 / 214 |
+| 083 | 15 / 10 | 10 / 11 / 12 | — | 12 | 3 Fours, 6 Sulfur, 8 Coins | 15 | — | 10 · 1 · F2 F3 G3 ↔ B6 | 75 / 68 |
 | 084 | 31 / 20 | 11 / 11 / 11 | — | 11 | 3 Fives | 34 | 14 / 19 / 21 | 21 · 2 · D7 C7 ↔ B3 | 221 / 213 |
 | 085 | 24 / 16 | 15 / 20 / 18 | 24 | 18 | 6 Salt, 11 Swords | 24 | — | 20 · 1 · D6 D5 ↔ E6 E5 | 195 / 193 |
-| 086 | 36 / 24 | 10 / 8 / 10 | 36 | 11 | 5 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 36 | — | 8 · 3 · B5 C6 B7 A6 B5 ↔ C1 C2 | 255 / 253 |
-| 087 | 33 / 22 | 11 / 17 / 17 | — | 11 | 1 Six | 33 | — | 11 · 1 · B2 ↔ E1 E2 | 203 / 202 |
-| 088 | 11 / 7 | 4 / 11 / 4 | 11 | 11 | 1 Salt, 1 Sword | 11 | — | 4 · 2 · F3 F4 F5 E5 ↔ D1 D2 | 55 / 65 |
+| 086 | 36 / 24 | 10 / 8 / 10 | 36 | 11 | 5 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 36 | — | 8 · 3 · B5 C6 B7 A6 B5 ↔ C1 C2 | 256 / 255 |
+| 087 | 33 / 22 | 11 / 17 / 17 | — | 11 | 1 Six | 33 | — | 11 · 1 · B2 ↔ E1 E2 | 202 / 201 |
+| 088 | 11 / 7 | 4 / 11 / 4 | 11 | 11 | 1 Salt, 1 Sword | 11 | — | 4 · 2 · F3 F4 F5 E5 ↔ D1 D2 | 55 / 66 |
 | 089 | 32 / 21 | 20 / 19 / 17 | — | 19 | 5 Fours | 36 | 15 / 23 / 31 | 15 · 1 · C6 D7 C8 B7 C6 ↔ E5 | 208 / 208 |
-| 090 | 31 / 20 | 15 / 20 / 15 | — | 14 | 4 Fives | 31 | — | 17 · 5 · D1 ↔ G2 | 207 / 206 |
-| 091 | 27 / 18 | 18 / 26 / 18 | 27 | 22 | 10 Salt, 9 Sulfur, 2 walls, 6 Threes, 3 Copper | 27 | — | 27 · 1 · C5 ↔ B2 B3 | 201 / 193 |
-| 092 | 26 / 17 | 11 / 20 / 11 | — | 20 | 10 Coins | 26 | — | 11 · 1 · C3 ↔ G3 F3 F4 | 211 / 206 |
-| 093 | 36 / 24 | 20 / 19 / 33 | — | 17 | 3 Salt | 36 | — | 20 · 4 · C6 C5 ↔ E5 F5 | 202 / 183 |
-| 094 | 36 / 24 | 16 / 17 / 16 | — | 24 | 2 Sixes | 36 | — | 19 · 1 · A3 A4 B4 ↔ F3 | 200 / 208 |
+| 090 | 31 / 20 | 15 / 20 / 15 | — | 14 | 4 Fives | 31 | — | 17 · 5 · D1 ↔ G2 | 206 / 206 |
+| 091 | 27 / 18 | 18 / 26 / 18 | 27 | 22 | 10 Salt, 9 Sulfur, 2 walls, 6 Threes, 3 Copper | 27 | — | 27 · 1 · C5 ↔ B2 B3 | 197 / 195 |
+| 092 | 26 / 17 | 11 / 20 / 11 | — | 20 | 10 Coins | 26 | — | 11 · 1 · C3 ↔ G3 F3 F4 | 211 / 207 |
+| 093 | 36 / 24 | 20 / 19 / 33 | — | 17 | 3 Salt | 36 | — | 20 · 4 · C6 C5 ↔ E5 F5 | 202 / 184 |
+| 094 | 36 / 24 | 16 / 17 / 16 | — | 24 | 2 Sixes | 36 | — | 19 · 1 · A3 A4 B4 ↔ F3 | 199 / 209 |
 | 095 | 27 / 18 | 14 / 16 / 14 | 27 | — | 4 Salt, 6 Sulfur, 5 Threes | 27 | — | 14 · 9 · D3 ↔ F3 | 211 / 214 |
-| 096 | 36 / 24 | 23 / 26 / 29 | 36 | 35 | 8 Salt, 10 Sulfur, 6 Fours, 3 walls | 36 | — | 23 · 3 · B1 C1 ↔ D3 C3 B3 | 202 / 194 |
-| 097 | 13 / 8 | 6 / 10 / 6 | — | 11 | 2 Salt, 1 Five | 13 | — | 6 · 1 · D4 ↔ B3 | 56 / 49 |
-| 098 | 27 / 18 | 14 / 20 / 14 | — | 14 | 5 Fours, 6 Copper, 1 Cup | 27 | — | 14 · 1 · E2 E3 ↔ C5 | 198 / 200 |
-| 099 | 32 / 21 | 14 / 14 / 14 | — | 14 | 3 Sixes | 32 | — | 30 · 1 · E4 E5 ↔ D2 | 201 / 200 |
-| 100 | 29 / 19 | 18 / 20 / 24 | 29 | 20 | 10 Salt, 6 Sulfur, 5 Fours, 5 Copper | 36 | 18 / 13 / 28 | 18 · 1 · F4 F3 E3 ↔ C2 D2 | 206 / 199 |
+| 096 | 36 / 24 | 23 / 26 / 29 | 36 | 35 | 8 Salt, 10 Sulfur, 6 Fours, 3 walls | 36 | — | 23 · 3 · B1 C1 ↔ D3 C3 B3 | 202 / 193 |
+| 097 | 13 / 8 | 6 / 10 / 6 | — | 11 | 2 Salt, 1 Five | 13 | — | 6 · 1 · D4 ↔ B3 | 58 / 62 |
+| 098 | 27 / 18 | 14 / 20 / 14 | — | 14 | 5 Fours, 6 Copper, 1 Cup | 27 | — | 14 · 1 · E2 E3 ↔ C5 | 200 / 200 |
+| 099 | 32 / 21 | 14 / 14 / 14 | — | 14 | 3 Sixes | 32 | — | 30 · 1 · E4 E5 ↔ D2 | 200 / 200 |
+| 100 | 29 / 19 | 18 / 20 / 24 | 29 | 20 | 10 Salt, 6 Sulfur, 5 Fours, 5 Copper | 36 | 18 / 13 / 28 | 18 · 1 · F4 F3 E3 ↔ C2 D2 | 205 / 199 |
 
 ## Previous replay evidence
 

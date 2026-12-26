@@ -138,7 +138,7 @@ void main(List<String> args) {
   final opening = args.contains("--opening");
   for (final bird in [if (!opening) false, true]) {
     final puzzles = PuzzleCatalog.parse(source, companions: bird).puzzles;
-    for (final level in [122, 128, 134, 139]) {
+    for (final level in [121, 128, 134, 139]) {
       final p = puzzles[level - 1];
       for (final count in [
         if (!opening) ...[0, 1, -3],

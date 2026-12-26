@@ -31,8 +31,8 @@ void main() {
       addTearDown(tester.view.reset);
       final s = lookupAppLocalizations(Locale(language));
       for (final (id, hint) in [
-        ('201', s.phosphorusHint),
-        ('202', s.mothHint),
+        ('202', s.phosphorusHint),
+        ('201', s.mothHint),
         ('211', s.hermitSolitudeRule),
       ]) {
         await tester.pumpWidget(
@@ -77,8 +77,8 @@ void main() {
         await drag.up();
         await tester.pumpAndSettle();
         expect(deal.moves, 1, reason: id);
-        if (id == '201') expect(deal.progress[ElementTile.phosphorus], 1);
-        if (id == '202') expect(deal.animalCell, route.last);
+        if (id == '202') expect(deal.progress[ElementTile.phosphorus], 1);
+        if (id == '201') expect(deal.animalCell, route.last);
         if (id == '211') {
           expect(deal.board, isNot(contains(ElementTile.hermit)));
         }

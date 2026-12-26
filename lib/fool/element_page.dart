@@ -1798,25 +1798,26 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltEncloseHint,
     ][deal.moves],
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
-    _ when widget.puzzle.id == '051' =>
+    _ when deal.puzzle.textKey == PuzzleTextKey.archive051 =>
       deal.moves == 0 ? s.archiveMercuryHint : s.archiveMercuryTrace,
     _ when widget.puzzle.id == '056' =>
       deal.moves == 0 ? s.archiveIceRule : s.archiveIceCorner,
     _ when widget.puzzle.id == '061' => s.archiveFiveRule,
-    _ when widget.puzzle.id == '076' => s.orchardCopperHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
+      s.orchardCopperHint,
     _ when widget.puzzle.id == '081' => s.orchardRootHint,
     _ when widget.puzzle.id == '086' => s.orchardSixRule,
-    _ when widget.puzzle.id == '121' => s.foundryTinHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.foundry121 => s.foundryTinHint,
     _ when widget.puzzle.id == '131' => s.foundryRiteHint,
-    _ when widget.puzzle.id == '101' =>
+    _ when deal.puzzle.textKey == PuzzleTextKey.bridge101 =>
       deal.moves == 0 ? s.bridgeFirstHit : s.bridgeSecondHit,
     _ when widget.puzzle.id == '096' => s.orchardPressHint,
-    _ when widget.puzzle.id == '141' => s.loversSilverHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.lovers141 => s.loversSilverHint,
     _ when widget.puzzle.id == "146" => s.justiceInkHint,
-    _ when widget.puzzle.id == "161" => s.chariotLeadHint,
-    _ when widget.puzzle.id == "181" => s.justiceGoldHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.chariot161 => s.chariotLeadHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.justice181 => s.justiceGoldHint,
     ElementMove.equalize => s.justiceEqualizeRule,
-    _ when widget.puzzle.id == '201' => s.phosphorusHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.hermit201 => s.phosphorusHint,
     ElementMove.solitude => s.hermitSolitudeRule,
     ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
@@ -1825,7 +1826,8 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.sweep => s.archivePopessRule,
     ElementMove.crackFire => s.archiveCrackedRule,
     ElementMove.transmute => s.elementMagicianHint,
-    ElementMove.spark when widget.puzzle.id == '025' => s.elementFirstSpark,
+    ElementMove.spark when deal.puzzle.textKey == PuzzleTextKey.firstEmber =>
+      s.elementFirstSpark,
     ElementMove.trace when widget.puzzle.id == '004' => s.elementSlideHint,
     ElementMove.spark => s.elementSparkHint,
     ElementMove.make when widget.puzzle.id == '023' => s.elementMakeFour,
@@ -1836,11 +1838,12 @@ class _ElementPageState extends State<ElementPage>
       s.elementStoneHint,
     ElementMove.trace when deal.board[action.path.first].isSulfur =>
       s.elementSulfurHint,
-    ElementMove.trace when widget.puzzle.id == '025' => switch (deal.moves) {
-      1 => s.elementSulfurAgeHint,
-      2 => s.elementSulfurKindledHint,
-      _ => s.elementSulfurBurnoutHint,
-    },
+    ElementMove.trace when deal.puzzle.textKey == PuzzleTextKey.firstEmber =>
+      switch (deal.moves) {
+        1 => s.elementSulfurAgeHint,
+        2 => s.elementSulfurKindledHint,
+        _ => s.elementSulfurBurnoutHint,
+      },
     ElementMove.rectangle when widget.puzzle.id == '005' =>
       deal.moves == 7 ? s.elementSquareCardHint : s.elementFireYourTwo,
     ElementMove.rectangle =>
@@ -2525,7 +2528,8 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
     };
-    final watchedSulfur = guided != null && widget.puzzle.id == '025'
+    final watchedSulfur =
+        guided != null && deal.puzzle.textKey == PuzzleTextKey.firstEmber
         ? {
             ...guided.burnouts,
             for (final (cell, tile) in tiles.indexed)

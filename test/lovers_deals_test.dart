@@ -27,7 +27,7 @@ void main() {
           expect(level.loversArrival, 0);
           expect(level.opening, isNot(contains(ElementTile.lovers)));
         }
-        if (id < 141) {
+        if (id < 142) {
           expect(level.hasSilver, isFalse);
           continue;
         }
@@ -38,7 +38,7 @@ void main() {
           level.maxRank,
           level.opening.any((t) => t.numbered) ? (id < 147 ? 7 : 8) : 0,
         );
-        expect(level.guide.isNotEmpty, id == 141 || id == 146 || id == 151);
+        expect(level.guide.isNotEmpty, id == 142 || id == 146 || id == 151);
         expect(level.optionalGuide, id == 146 || id == 151);
         expect(
           level.goals.containsKey(ElementTile.silver),
@@ -65,7 +65,7 @@ void main() {
           );
         }
       }
-      final first = ElementDeal(chapter.first);
+      final first = ElementDeal(chapter.elementAt(1));
       final at = first.size.parseCell;
       expect(
         first.inspect(first.lesson!)!.resolutions.first.reflections[at('B3')],

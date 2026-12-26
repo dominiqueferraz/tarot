@@ -6,7 +6,7 @@ The traveller follows the light at the City Archive into the care of a non-binar
 
 The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
-**Owlet · [winning routes](README.md#companion-playtests).** 052 (15 / 17 / 21 moves) · 058 (17 / 24 / 31 moves) · 064 (19 / 24 / 23 moves) · 070 (17 / 22 / 16 moves).
+**Owlet · [winning routes](README.md#companion-playtests).** 051 (11 / 25 / 27 moves) · 058 (17 / 24 / 31 moves) · 064 (19 / 24 / 23 moves) · 070 (17 / 22 / 16 moves).
 
 ## Authored deals
 
@@ -14,10 +14,10 @@ Every row is an authored playtest. The four suits continue through the supply. N
 
 | Place | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 051 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch the Coin at B6 turn silver, then trace the four beads through E6. |
-| 052 · Quarantine Niche | Practice | Owlet, Salt, Sulfur, Mercury, Threes | The spill in the right-hand niche can be lifted as a pair. Firing the Two beside it opens the niche and changes where the next bead can move. |
+| 051 · Quarantine Niche | Owlet debut | Owlet, Salt, Sulfur, Threes | Fly from F6 over the gap at E6 and on to C6. Leave a landing for the flight to A3. |
+| 052 · Spill Ledger | Debut · Mercury | Salt, Sulfur, Mercury, Twos | Watch the Coin at B6 turn silver, then trace the four beads through E6. |
 | 053 · Parcel Hatch | Reprise | Fours, Salt, Coins | F7 creates wildcards. E1–F1 opens a lane. Wand stamp A4, slide F4 → E5. |
-| 054 · Wax Cabinet | Combination | Twos, Sulfur | G8–G7–F7 builds a card. A7–B7 opens a lane. Wand stamp B8. |
+| 054 · Wax Cabinet | Combination | Twos, Sulfur | Fill the Wand stamp at B8 from the bottom row or start with the diamond around G2. |
 | 055 · Book Returns | Rest | Threes, Salt, Coins | F3–E3–D3–C3 builds a card. D5–D6 opens a lane. Slide A1 → B2. |
 | 056 · Frost Window | Debut · ice | Salt, Sulfur, Fours | Finish the Cup trace in the icy corner. Use that same Cup as a corner of the newly available rectangle. |
 | 057 · Specimen Drawer | Practice | Sulfur, Coins | G2 creates wildcards. F4 scores 3 Coins. Wand stamp F7. |
@@ -46,31 +46,31 @@ Every row is an authored playtest. The four suits continue through the supply. N
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 051 | 36 / 24 | 12 / 12 / 12 | 36 | 11 | 5 Salt, 6 Sulfur, 3 Twos | 36 | — | 10 · 3 · C6 ↔ F4 | 256 / 255 |
-| 052 | 24 / 16 | 13 / 15 / 24 | 24 | 17 | 7 Salt, 7 Sulfur, 4 Threes | 36 | 22 / 27 / 23 | 27 · 1 · B4 C5 B6 A5 B4 ↔ F4 | 205 / 206 |
-| 053 | 36 / 24 | 11 / 21 / 30 | — | 16 | 1 Four, 4 Salt, 3 Coins | 36 | — | 11 · 1 · E3 ↔ A2 | 212 / 215 |
-| 054 | 16 / 10 | 10 / 14 / 14 | — | 13 | 7 Twos, 6 Sulfur | 16 | — | 10 · 1 · E5 ↔ C1 | 126 / 115 |
-| 055 | 36 / 24 | 22 / 24 / 17 | — | 20 | 5 Threes, 5 Salt | 36 | — | 17 · 2 · F1 E1 E2 ↔ C3 | 208 / 203 |
+| 051 | 24 / 16 | 10 / 21 / 24 | 24 | 23 | 1 Salt | 27 | 11 / 25 / 27 | 25 · 1 · D3 D2 C2 B2 ↔ F2 | 201 / 209 |
+| 052 | 36 / 24 | 12 / 12 / 12 | 36 | 11 | 5 Salt, 6 Sulfur, 3 Twos | 36 | — | 10 · 3 · C6 ↔ F4 | 254 / 253 |
+| 053 | 36 / 24 | 11 / 21 / 30 | — | 16 | 1 Four, 4 Salt, 3 Coins | 36 | — | 11 · 1 · E3 ↔ A2 | 213 / 215 |
+| 054 | 17 / 11 | 10 / 17 / 17 | 17 | 15 | 2 Twos, 1 Sulfur | 17 | — | 10 · 1 · E5 ↔ C1 | 124 / 116 |
+| 055 | 36 / 24 | 22 / 24 / 17 | — | 20 | 5 Threes, 5 Salt | 36 | — | 17 · 2 · F1 E1 E2 ↔ C3 | 208 / 204 |
 | 056 | 34 / 22 | 9 / 9 / 8 | 34 | 8 | 3 Salt, 5 Sulfur, 3 Fours | 34 | — | 7 · 3 · D3 D4 ↔ A4 | 256 / 256 |
-| 057 | 26 / 17 | 16 / 24 / 18 | 26 | 18 | 4 Sulfur, 14 Coins | 26 | — | 18 · 1 · F4 ↔ D6 C6 C7 | 209 / 202 |
-| 058 | 27 / 18 | 12 / 13 / 16 | — | 26 | 5 Threes, 4 Salt, 6 Sulfur | 36 | 16 / 23 / 23 | 23 · 1 · F3 F2 ↔ B1 | 195 / 211 |
-| 059 | 31 / 20 | 14 / 21 / 24 | — | 14 | 5 Fours, 6 Salt | 31 | — | 14 · 1 · A6 ↔ F6 F7 | 207 / 205 |
-| 060 | 32 / 21 | 7 / 28 / 7 | — | 28 | 7 Salt | 32 | — | 7 · 1 · C1 D1 ↔ A5 B5 | 201 / 200 |
+| 057 | 26 / 17 | 16 / 24 / 18 | 26 | 18 | 4 Sulfur, 14 Coins | 26 | — | 18 · 1 · F4 ↔ D6 C6 C7 | 206 / 204 |
+| 058 | 27 / 18 | 12 / 13 / 16 | — | 26 | 5 Threes, 4 Salt, 6 Sulfur | 36 | 16 / 23 / 23 | 23 · 1 · F3 F2 ↔ B1 | 196 / 212 |
+| 059 | 31 / 20 | 14 / 21 / 24 | — | 14 | 5 Fours, 6 Salt | 31 | — | 14 · 1 · A6 ↔ F6 F7 | 207 / 206 |
+| 060 | 32 / 21 | 7 / 28 / 7 | — | 28 | 7 Salt | 32 | — | 7 · 1 · C1 D1 ↔ A5 B5 | 202 / 200 |
 | 061 | 36 / 24 | 6 / 17 / 11 | 36 | 33 | 2 Salt, 1 Sulfur, 2 Fives | 36 | — | 4 · 3 · G3 ↔ C1 D1 | 255 / 252 |
-| 062 | 33 / 22 | 14 / 6 / 21 | — | 17 | 1 Five | 33 | — | 17 · 2 · F1 F2 ↔ D4 | 204 / 187 |
-| 063 | 36 / 24 | 14 / 28 / 14 | — | 28 | 4 Fours, 6 Salt | 36 | — | 9 · 7 · C5 ↔ B6 | 203 / 195 |
-| 064 | 32 / 21 | 10 / 15 / 10 | — | 10 | 2 Fives | 31 | 20 / 25 / 23 | 21 · 1 · B2 ↔ A5 A6 | 208 / 210 |
-| 065 | 24 / 16 | 13 / 20 / 19 | 24 | 24 | 2 Sulfur, 1 Coin | 24 | — | 19 · 3 · C6 B6 B5 ↔ A3 A4 | 199 / 219 |
-| 066 | 34 / 22 | 16 / 16 / 17 | 34 | 16 | 2 Salt, 6 Sulfur, 4 Twos | 34 | — | 17 · 1 · B2 C2 ↔ D2 D3 | 205 / 196 |
+| 062 | 33 / 22 | 14 / 6 / 21 | — | 17 | 1 Five | 33 | — | 17 · 2 · F1 F2 ↔ D4 | 204 / 188 |
+| 063 | 36 / 24 | 14 / 28 / 14 | — | 28 | 4 Fours, 6 Salt | 36 | — | 9 · 7 · C5 ↔ B6 | 202 / 195 |
+| 064 | 32 / 21 | 10 / 15 / 10 | — | 10 | 2 Fives | 31 | 20 / 25 / 23 | 21 · 1 · B2 ↔ A5 A6 | 208 / 211 |
+| 065 | 24 / 16 | 13 / 20 / 19 | 24 | 24 | 2 Sulfur, 1 Coin | 24 | — | 19 · 3 · C6 B6 B5 ↔ A3 A4 | 199 / 218 |
+| 066 | 34 / 22 | 16 / 16 / 17 | 34 | 16 | 2 Salt, 6 Sulfur, 4 Twos | 34 | — | 17 · 1 · B2 C2 ↔ D2 D3 | 204 / 197 |
 | 067 | 15 / 10 | 10 / 14 / 12 | — | 14 | 2 Threes, 6 Swords | 15 | — | 12 · 1 · F4 F5 E5 ↔ C1 | 64 / 54 |
-| 068 | 24 / 16 | 10 / 11 / 10 | — | 10 | 5 Fours, 6 Sulfur | 24 | — | 10 · 1 · D3 D4 E4 F4 ↔ D8 D7 D6 | 209 / 218 |
-| 069 | 27 / 18 | 16 / 24 / 22 | 27 | 24 | 8 Salt, 7 Sulfur | 27 | — | 24 · 4 · B1 C1 C2 ↔ A6 A5 | 209 / 200 |
+| 068 | 24 / 16 | 10 / 11 / 10 | — | 10 | 5 Fours, 6 Sulfur | 24 | — | 10 · 1 · D3 D4 E4 F4 ↔ D8 D7 D6 | 209 / 219 |
+| 069 | 27 / 18 | 16 / 24 / 22 | 27 | 24 | 8 Salt, 7 Sulfur | 27 | — | 24 · 4 · B1 C1 C2 ↔ A6 A5 | 209 / 201 |
 | 070 | 31 / 20 | 11 / 12 / 12 | — | 12 | 5 Threes, 6 Sulfur | 26 | 17 / 18 / 16 | 18 · 1 · C1 B1 B2 ↔ G6 F6 F5 | 199 / 201 |
 | 071 | 35 / 23 | 12 / 14 / 32 | 35 | 17 | 3 Salt, 7 Sulfur, 2 Fours | 35 | — | 12 · 1 · B2 C2 ↔ F2 | 191 / 202 |
-| 072 | 35 / 23 | 17 / 27 / 17 | — | 27 | 5 Sulfur | 35 | — | 17 · 1 · C6 C5 D5 ↔ G5 G6 | 214 / 202 |
+| 072 | 35 / 23 | 17 / 27 / 17 | — | 27 | 5 Sulfur | 35 | — | 17 · 1 · C6 C5 D5 ↔ G5 G6 | 214 / 203 |
 | 073 | 24 / 16 | 13 / 14 / 20 | — | 20 | 6 Sulfur, 17 Cups | 24 | — | 13 · 1 · A4 B4 C4 C5 ↔ D6 D5 | 204 / 208 |
 | 074 | 33 / 22 | 17 / 10 / 18 | — | 14 | 5 Fours, 6 Salt, 12 Swords | 33 | — | 14 · 1 · G4 ↔ E7 | 201 / 188 |
-| 075 | 20 / 13 | 13 / 10 / 13 | — | 13 | 4 Threes, 12 Cups | 20 | — | 13 · 1 · A5 A4 B4 B3 ↔ F4 | 132 / 130 |
+| 075 | 20 / 13 | 13 / 10 / 13 | — | 13 | 4 Threes, 12 Cups | 20 | — | 13 · 1 · A5 A4 B4 B3 ↔ F4 | 132 / 128 |
 
 ## Previous replay evidence
 

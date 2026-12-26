@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [winning routes](README.md#companion-playtests).** 026 (16 / 20 / 23 moves) · 033 (20 / 19 / 24 moves) · 040 (18 / 21 / 21 moves) · 047 (17 / 31 / 27 moves).
+**Kitten · [winning routes](README.md#companion-playtests).** 025 (10 / 16 / 26 moves) · 033 (20 / 19 / 24 moves) · 040 (18 / 21 / 21 moves) · 047 (17 / 31 / 27 moves).
 
 ## Element campaign
 
@@ -10,8 +10,8 @@ These 26 authored playtest deals follow the Magician through a winter city, from
 
 | Level and title | Role | Goals | Decision and payoff |
 |---|---|---|---|
-| 025 · City Gate | Debut · Sulfur | Salt, Sulfur, Twos | Trace A2–B2, then join Salt at C4 to Sulfur at D4. The fire reaches C5 and E4, leaving F5 to age. Watch the remaining powder kindle and burn away on two pip traces. Choose when to fire a Two so its cross also hits Salt. |
-| 026 · Tram Depot | Practice | Kitten, Salt, Sulfur, Threes | Use the diamond to collect Salt, or build a Three for a diagonal shot. |
+| 025 · Tram Depot | Kitten debut | Kitten, Salt, Cups | Lead the kitten from A4 through the Cups at A3 and B3. Forming a card can lure it away from the hat. |
+| 026 · City Gate | Debut · Sulfur | Salt, Sulfur, Twos | Trace A2–B2, then join Salt at C4 to Sulfur at D4. The fire reaches C5 and E4, leaving F5 to age. Watch the remaining powder kindle and burn away on two pip traces. Choose when to fire a Two so its cross also hits Salt. |
 | 027 · Apothecaries’ Arcade | Reprise | Salt, Sulfur, Fours | A3–A4–A5–A6–B6 builds a card. F4–E4–E5 scores 2 Salt, 2 Sulfur. Slide A6 → B7. The reprise opens A3–B3–C3–D3–E3 and wins in 16 moves. |
 | 028 · Public Washhouse | Combination | Salt, Sulfur, Threes | Choose between a wide Cups sweep, a diamond for Salt and the two Sulfur clusters. |
 | 029 · Clockmakers’ Square | Reprise | Salt, Sulfur, Swords | Open B7 to slide Sulfur from A6, or clear Swords before the Salt hardens. |
@@ -51,32 +51,32 @@ The independent practice stretch begins at 042. Track whether players can choose
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 025 | 36 / 24 | 12 / 12 / 12 | 36 | 14 | 2 Salt, 2 Sulfur, 3 Twos | 36 | — | 8 · 9 · C1 ↔ F1 F2 | 256 / 256 |
-| 026 | 36 / 24 | 15 / 34 / 23 | 36 | 25 | 8 Salt, 6 Sulfur, 3 Threes | 36 | 22 / 17 / 13 | 17 · 1 · E6 D6 ↔ B5 C5 | 200 / 198 |
-| 027 | 36 / 24 | 11 / 10 / 13 | — | 13 | 5 Salt, 8 Sulfur, 3 Fours | 36 | — | 11 · 1 · E5 E4 F4 ↔ C4 B4 | 206 / 196 |
-| 028 | 35 / 23 | 13 / 28 / 23 | 35 | 22 | 13 Salt, 6 Sulfur | 35 | — | 13 · 1 · F7 F6 F5 E5 ↔ B4 C4 | 196 / 205 |
-| 029 | 36 / 24 | 14 / 28 / 15 | 36 | 14 | 5 Salt, 5 Sulfur | 36 | — | 14 · 1 · C6 C5 ↔ F3 F4 F5 F6 | 210 / 204 |
-| 030 | 35 / 23 | 19 / 29 / 27 | 35 | 26 | 13 Salt, 7 Sulfur, 6 Twos | 35 | — | 27 · 1 · E2 E3 ↔ B4 C4 | 205 / 213 |
-| 031 | 36 / 24 | 18 / 7 / 11 | 36 | 12 | 3 Salt, 4 Sulfur, 2 Fours, 2 walls | 36 | — | 6 · 2 · G5 F5 F4 ↔ C2 B2 | 255 / 254 |
-| 032 | 36 / 24 | 16 / 18 / 22 | 36 | 27 | 5 Salt, 9 Sulfur, 5 Twos, 3 walls | 36 | — | 16 · 1 · F3 G3 ↔ B5 C5 | 201 / 195 |
-| 033 | 26 / 17 | 10 / 14 / 12 | 26 | 14 | 10 Salt, 6 Sulfur, 3 Threes | 36 | 16 / 27 / 32 | 16 · 1 · F3 E3 ↔ C3 | 201 / 200 |
-| 034 | 34 / 22 | 11 / 11 / 11 | — | 11 | 5 Fours, 6 Salt, 6 Sulfur | 34 | — | 11 · 1 · C2 D3 C4 B3 C2 ↔ G5 | 193 / 198 |
-| 035 | 18 / 12 | 12 / 11 / 15 | 18 | 15 | 5 Threes, 23 Wands | 18 | — | 12 · 1 · E8 D8 ↔ B1 G1 G2 B2 B1 | 122 / 122 |
-| 036 | 25 / 16 | 13 / 12 / 13 | — | 13 | 9 Sulfur, 8 Threes, 3 walls | 25 | — | 13 · 4 · G2 F2 ↔ D2 E2 | 193 / 199 |
-| 037 | 35 / 23 | 20 / 24 / 22 | 35 | 18 | 8 Salt, 9 Sulfur, 4 Fours | 35 | — | 21 · 10 · A1 B1 ↔ F7 | 208 / 191 |
-| 038 | 31 / 20 | 10 / 24 / 10 | — | 24 | 6 Salt, 5 Cups | 31 | — | 10 · 1 · E8 F8 ↔ H2 H3 | 204 / 197 |
-| 039 | 24 / 16 | 15 / 14 / 20 | — | 14 | 6 Threes, 6 Salt | 24 | — | 14 · 1 · E1 ↔ A4 | 204 / 200 |
-| 040 | 35 / 23 | 7 / 13 / 7 | — | 7 | 5 Fours | 27 | 18 / 21 / 21 | 18 · 1 · A3 F3 F4 A4 A3 ↔ B5 | 203 / 204 |
-| 041 | 36 / 24 | 21 / 27 / 26 | 36 | 25 | 10 Salt, 9 Sulfur, 6 Threes | 36 | — | 27 · 1 · D2 D3 ↔ C4 B4 | 197 / 191 |
+| 025 | 36 / 24 | 5 / 33 / 36 | 36 | 29 | 1 Salt | 26 | 10 / 16 / 26 | 10 · 1 · B4 C4 C5 B5 B4 ↔ D6 E6 | 199 / 189 |
+| 026 | 36 / 24 | 12 / 12 / 12 | 36 | 14 | 2 Salt, 2 Sulfur, 3 Twos | 36 | — | 8 · 9 · C1 ↔ F1 F2 | 256 / 256 |
+| 027 | 36 / 24 | 11 / 10 / 13 | — | 13 | 5 Salt, 8 Sulfur, 3 Fours | 36 | — | 11 · 1 · E5 E4 F4 ↔ C4 B4 | 199 / 200 |
+| 028 | 36 / 24 | 17 / 36 / 36 | 36 | 35 | 2 Salt, 1 Threes | 36 | — | 17 · 1 · F7 F6 F5 E5 ↔ B4 C4 | 194 / 198 |
+| 029 | 36 / 24 | 14 / 28 / 15 | 36 | 14 | 5 Salt, 5 Sulfur | 36 | — | 14 · 1 · C6 C5 ↔ F3 F4 F5 F6 | 204 / 189 |
+| 030 | 35 / 23 | 19 / 29 / 27 | 35 | 26 | 13 Salt, 7 Sulfur, 6 Twos | 35 | — | 27 · 1 · E2 E3 ↔ B4 C4 | 207 / 214 |
+| 031 | 36 / 24 | 18 / 7 / 11 | 36 | 12 | 3 Salt, 4 Sulfur, 2 Fours, 2 walls | 36 | — | 6 · 2 · G5 F5 F4 ↔ C2 B2 | 256 / 252 |
+| 032 | 36 / 24 | 16 / 18 / 22 | 36 | 27 | 5 Salt, 9 Sulfur, 5 Twos, 3 walls | 36 | — | 16 · 1 · F3 G3 ↔ B5 C5 | 202 / 198 |
+| 033 | 26 / 17 | 10 / 14 / 12 | 26 | 14 | 10 Salt, 6 Sulfur, 3 Threes | 36 | 16 / 27 / 32 | 16 · 1 · F3 E3 ↔ C3 | 197 / 203 |
+| 034 | 34 / 22 | 11 / 11 / 11 | — | 11 | 5 Fours, 6 Salt, 6 Sulfur | 34 | — | 11 · 1 · C2 D3 C4 B3 C2 ↔ G5 | 191 / 203 |
+| 035 | 18 / 12 | 12 / 11 / 15 | 18 | 15 | 5 Threes, 23 Wands | 18 | — | 12 · 1 · E8 D8 ↔ B1 G1 G2 B2 B1 | 121 / 120 |
+| 036 | 25 / 16 | 13 / 12 / 13 | — | 13 | 9 Sulfur, 8 Threes, 3 walls | 25 | — | 13 · 4 · G2 F2 ↔ D2 E2 | 195 / 198 |
+| 037 | 35 / 23 | 20 / 24 / 22 | 35 | 18 | 8 Salt, 9 Sulfur, 4 Fours | 35 | — | 21 · 10 · A1 B1 ↔ F7 | 206 / 190 |
+| 038 | 31 / 20 | 10 / 24 / 10 | — | 24 | 6 Salt, 5 Cups | 31 | — | 10 · 1 · E8 F8 ↔ H2 H3 | 204 / 196 |
+| 039 | 24 / 16 | 15 / 14 / 20 | — | 14 | 6 Threes, 6 Salt | 24 | — | 14 · 1 · E1 ↔ A4 | 204 / 199 |
+| 040 | 35 / 23 | 7 / 13 / 7 | — | 7 | 5 Fours | 27 | 18 / 21 / 21 | 18 · 1 · A3 F3 F4 A4 A3 ↔ B5 | 205 / 202 |
+| 041 | 36 / 24 | 21 / 27 / 26 | 36 | 25 | 10 Salt, 9 Sulfur, 6 Threes | 36 | — | 27 · 1 · D2 D3 ↔ C4 B4 | 197 / 192 |
 | 042 | 29 / 19 | 16 / 17 / 22 | — | 25 | 8 Threes, 5 Sulfur | 29 | — | 23 · 4 · B3 ↔ F5 | 201 / 202 |
-| 043 | 24 / 16 | 15 / 13 / 18 | 24 | 19 | 8 Salt, 10 Sulfur, 3 Fours | 24 | — | 18 · 1 · G5 F5 F4 E4 ↔ B3 C3 C4 | 137 / 127 |
-| 044 | 34 / 22 | 18 / 21 / 29 | 34 | 21 | 8 Salt, 3 Sulfur, 3 Threes, 1 wall | 34 | — | 21 · 1 · C5 ↔ E4 | 206 / 197 |
-| 045 | 27 / 18 | 17 / 17 / 17 | — | 17 | 2 Wands, 6 Sulfur | 27 | — | 17 · 1 · D4 ↔ A3 B3 | 210 / 218 |
+| 043 | 24 / 16 | 15 / 13 / 18 | 24 | 19 | 8 Salt, 10 Sulfur, 3 Fours | 24 | — | 18 · 1 · G5 F5 F4 E4 ↔ B3 C3 C4 | 134 / 125 |
+| 044 | 34 / 22 | 18 / 21 / 29 | 34 | 21 | 8 Salt, 3 Sulfur, 3 Threes, 1 wall | 34 | — | 21 · 1 · C5 ↔ E4 | 206 / 195 |
+| 045 | 27 / 18 | 17 / 17 / 17 | — | 17 | 2 Wands, 6 Sulfur | 27 | — | 17 · 1 · D4 ↔ A3 B3 | 210 / 219 |
 | 046 | 36 / 24 | 13 / 15 / 13 | 36 | 21 | 10 Salt, 10 Sulfur, 3 Twos | 36 | — | 12 · 2 · C4 B4 B3 ↔ F3 | 254 / 255 |
 | 047 | 27 / 18 | 14 / 13 / 17 | 27 | 19 | 11 Salt, 10 Sulfur | 36 | 22 / 35 / 25 | 22 · 1 · B4 C4 C7 B7 B4 ↔ E2 E3 | 196 / 191 |
-| 048 | 24 / 16 | 8 / 12 / 8 | — | 12 | 27 Cups | 24 | — | 8 · 1 · B2 D2 D3 B3 B2 ↔ G2 F2 F3 | 214 / 215 |
-| 049 | 15 / 10 | 10 / 12 / 11 | 15 | — | 1 wall | 15 | — | 10 · 1 · B5 C5 C4 D4 ↔ F3 E3 | 63 / 50 |
-| 050 | 36 / 24 | 10 / 18 / 10 | — | 10 | 5 Fours, 6 Salt, 6 Sulfur | 36 | — | 22 · 1 · B5 ↔ F4 | 200 / 198 |
+| 048 | 24 / 16 | 8 / 12 / 8 | — | 12 | 27 Cups | 24 | — | 8 · 1 · B2 D2 D3 B3 B2 ↔ G2 F2 F3 | 214 / 216 |
+| 049 | 15 / 10 | 10 / 12 / 11 | 15 | — | 1 wall | 15 | — | 10 · 1 · B5 C5 C4 D4 ↔ F3 E3 | 61 / 52 |
+| 050 | 36 / 24 | 10 / 18 / 10 | — | 10 | 5 Fours, 6 Salt, 6 Sulfur | 36 | — | 22 · 1 · B5 ↔ F4 | 200 / 199 |
 
 ### Previous replay evidence
 
