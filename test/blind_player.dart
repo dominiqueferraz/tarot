@@ -42,6 +42,7 @@ String gesture(View view, List<int> path) {
 Set<int> diamondHits(View view) => {
   for (final (i, t) in view.board.indexed)
     if (t.grain ||
+        t.isPhosphorus ||
         t.isIron ||
         t.frozen ||
         t == Tile.stone ||
@@ -262,6 +263,7 @@ final class BlindPlayer {
     bool elements,
     bool pair, {
     bool magpie = false,
+    bool moth = false,
     bool onlyMove = false,
   }) {
     final grid = view.size;
@@ -301,8 +303,11 @@ final class BlindPlayer {
           search([...path, next], target, first, true);
           continue;
         }
-        if (first == null
-            ? !(tile.pip || elements && tile.traceableElement)
+        if (moth
+            ? !tile.pip || tile == board[last]
+            : first == null
+            ? !(tile.pip ||
+                  elements && tile.traceableElement && !tile.isPhosphorus)
             : !(first.tracesWith(tile) ||
                   first.pip && tile == Tile.wild ||
                   first.traceableElement &&
@@ -333,6 +338,7 @@ final class BlindPlayer {
   List<int>? choose(
     View view, {
     bool magpie = false,
+    bool moth = false,
     ({int start, int home, bool flight, bool elements, bool pair})? escort,
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
@@ -356,6 +362,7 @@ final class BlindPlayer {
         escort.elements,
         escort.pair,
         magpie: magpie,
+        moth: moth,
       );
       if (route != null) {
         considered?.add(route);
@@ -470,6 +477,15 @@ final class BlindPlayer {
         for (final cell in grid.near[salt.removeLast()]) {
           if (board[cell].grain && affected.add(cell)) salt.add(cell);
         }
+      }
+      if (view.goals.containsKey(Tile.phosphorus)) {
+        final adjacent = {
+          for (final cell in affected)
+            if (board[cell].hits == 1 && !board[cell].frozen)
+              for (final next in grid.near[cell])
+                if (board[next].isPhosphorus) next,
+        };
+        affected.addAll(adjacent);
       }
       for (final i in affected) {
         final t = board[i];
@@ -597,6 +613,15 @@ final class BlindPlayer {
       final t = board[i];
       if (t.numbered) {
         considerCard(i, i);
+      } else if (t == Tile.hermit) {
+        final isolated = [
+          for (final (j, piece) in board.indexed)
+            if (piece.pip &&
+                !view.anchored.contains(j) &&
+                !grid.near[j].any((k) => board[k] == piece))
+              j,
+        ];
+        if (isolated.isNotEmpty) consider([i], isolated);
       } else if (t == Tile.justice) {
         final targets = board
             .where((card) => card.numbered && card.rank < view.rank)
@@ -668,6 +693,8 @@ final class BlindPlayer {
                                     board[i] == Tile.mercury,
                               )) ||
                   view.sparks &&
+                      !t.isPhosphorus &&
+                      !next.isPhosphorus &&
                       t.traceableElement &&
                       next.traceableElement &&
                       (next.element ||
@@ -728,6 +755,7 @@ final class BlindPlayer {
         escort.elements,
         escort.pair,
         magpie: magpie,
+        moth: moth,
         onlyMove: true,
       );
       if (fallback != null) considered?.add(fallback);

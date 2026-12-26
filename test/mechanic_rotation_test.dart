@@ -27,6 +27,7 @@ Set<String> mechanics(ElementLevel level) {
     if (level.hasSilver) 'silver',
     if (level.hasGold) 'gold',
     if (level.hasLead) 'lead',
+    if (level.hasPhosphorus) 'phosphorus',
     if (tiles.any((t) => t.stamped)) 'stamp',
     if (tiles.contains(ElementTile.cracked)) 'cracked',
     if (level.presses.isNotEmpty) 'press',
@@ -42,6 +43,7 @@ Set<String> mechanics(ElementLevel level) {
     if (tiles.contains(ElementTile.lovers) || level.loversArrival > 0) 'lovers',
     if (tiles.contains(ElementTile.chariot)) 'chariot',
     if (tiles.contains(ElementTile.justice)) 'justice',
+    if (tiles.contains(ElementTile.hermit)) 'hermit',
     if (level.hasCompanion) 'companion',
   };
 }
@@ -85,6 +87,7 @@ void main() {
           tile.isIron ||
           tile == ElementTile.nugget ||
           tile.isCopper ||
+          tile.isPhosphorus ||
           tile.isSulfur ||
           tile.grain ||
           tile.popess ||

@@ -138,7 +138,12 @@ enum Tile {
   sword10(sword, 10),
   coin10(coin, 10),
   gold,
-  nugget;
+  nugget,
+  phosphorus,
+  phosphorusRed,
+  phosphorusViolet,
+  phosphorusBlack,
+  hermit;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;
@@ -156,14 +161,18 @@ enum Tile {
   bool get grain => index >= salt.index && index <= crystal.index;
   bool get isSulfur => index >= sulfur.index && index <= kindled.index;
   bool get element => grain || isSulfur;
+  bool get isPhosphorus =>
+      index >= phosphorus.index && index <= phosphorusBlack.index;
   bool get traceableElement =>
-      element || isCopper || this == mercury || this == nugget;
+      element || isCopper || this == mercury || this == nugget || isPhosphorus;
   Tile get base => grain
       ? salt
       : isSulfur
       ? sulfur
       : isCopper
       ? copperOre
+      : isPhosphorus
+      ? phosphorus
       : this;
   Tile get goalKey => switch (rank) {
     2 => two,
@@ -178,7 +187,9 @@ enum Tile {
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
-    crystal => 3,
+    phosphorus => 4,
+    crystal || phosphorusRed => 3,
+    phosphorusViolet => 2,
     semi || iron => 2,
     _ => 1,
   };

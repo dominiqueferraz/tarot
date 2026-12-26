@@ -226,38 +226,3 @@ class _OrchardFastening extends CustomPainter {
   @override
   bool shouldRepaint(_OrchardFastening old) => old.kind != kind;
 }
-
-class _CopperStages extends StatelessWidget {
-  const _CopperStages(this.artwork);
-  final Artwork artwork;
-
-  @override
-  Widget build(BuildContext context) {
-    final s = AppLocalizations.of(context)!;
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final tile in [
-          ElementTile.copperOre,
-          ElementTile.moltenCopper,
-          ElementTile.copperIngot,
-          ElementTile.coin,
-        ])
-          Expanded(
-            child: Column(
-              children: [
-                SizedBox.square(
-                  dimension: 36,
-                  child: ElementGlyph(tile, artwork),
-                ),
-                Text(
-                  elementName(s, tile, DeckTradition.of(context)),
-                  textAlign: TextAlign.center,
-                ),
-              ],
-            ),
-          ),
-      ],
-    );
-  }
-}

@@ -118,6 +118,8 @@ class _HelpMove {
             HelpMechanic.elementGold,
           if (puzzle.id == "161") HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
+          if (action.kind == ElementMove.solitude) HelpMechanic.elementSolitude,
+          if (puzzle.id == '201') HelpMechanic.elementPhosphorus,
           if (action.kind == ElementMove.advance) HelpMechanic.elementAdvance,
           if (action.kind == ElementMove.attract) HelpMechanic.elementLovers,
           if (action.cells.any((i) => deal.board[i] == ElementTile.silver))
@@ -662,6 +664,37 @@ class _ReservePlacementDemo extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _ElementStages extends StatelessWidget {
+  const _ElementStages(this.artwork, this.stages);
+  final Artwork artwork;
+  final List<ElementTile> stages;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        for (final tile in stages)
+          Expanded(
+            child: Column(
+              children: [
+                SizedBox.square(
+                  dimension: 36,
+                  child: ElementGlyph(tile, artwork),
+                ),
+                Text(
+                  elementName(s, tile, DeckTradition.of(context)),
+                  textAlign: TextAlign.center,
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
 }

@@ -57,6 +57,7 @@ Result playBlind(
         view,
         escort: visibleEscort(d),
         magpie: d.animal == Companion.magpie,
+        moth: d.animal == Companion.moth,
         rejected: rejected,
         considered: paths,
       );

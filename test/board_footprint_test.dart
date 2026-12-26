@@ -44,14 +44,16 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(49));
+      expect(assets, hasLength(54));
     },
   );
 
   test(
-    'the Lovers and Chariot resolve full artwork at phone and tablet densities',
+    'later chapters resolve full artwork at phone and tablet densities',
     () async {
       final assets = {
+        Art.walkingHermit.path: Art.walkingHermit.rasterSize,
+        ChapterPainting.hermit.pathAsset: const Size(1024, 2048),
         Art.walkingJustice.path: Art.walkingJustice.rasterSize,
         Art.magpie.path: Art.magpie.rasterSize,
         ChapterPainting.justice.pathAsset: const Size(1024, 2048),
@@ -72,6 +74,11 @@ void main() {
           171,
           176,
           180,
+          201,
+          206,
+          211,
+          216,
+          220,
         ]) ...{
           ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])

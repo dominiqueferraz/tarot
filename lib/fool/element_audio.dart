@@ -26,6 +26,7 @@ extension ElementAudio on CascadeSounds {
         ElementTile.sulfur => BoardSound.sulfur,
         ElementTile.mercury => BoardSound.mercury,
         ElementTile.copperOre => BoardSound.copper,
+        ElementTile.phosphorus => BoardSound.crystal,
         _ => BoardSound.trace,
       },
       ElementMove.spark => BoardSound.spark,
@@ -37,6 +38,7 @@ extension ElementAudio on CascadeSounds {
             : BoardSound.sweepColumn,
       ElementMove.equalize || ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
+      ElementMove.solitude => BoardSound.silver,
       ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
     };
@@ -132,6 +134,7 @@ BoardSound? _detail(
     if (roots.contains(cell) && gone) hits.add(BoardSound.root);
     if (tile == ElementTile.wild) hits.add(BoardSound.wild);
     if (tile.grain) hits.add(gone ? BoardSound.salt : BoardSound.chip);
+    if (tile.isPhosphorus) hits.add(BoardSound.crystal);
     if (tile.isSulfur) hits.add(BoardSound.sulfur);
     if (tile.isCopper) hits.add(BoardSound.copper);
     if (tile == ElementTile.mercury) hits.add(BoardSound.mercury);
@@ -155,6 +158,7 @@ const _accents = [
   BoardSound.absorb,
   BoardSound.bend,
   BoardSound.stone,
+  BoardSound.crystal,
   BoardSound.chip,
   BoardSound.burn,
   BoardSound.wild,
@@ -205,6 +209,7 @@ class CompanionSounds {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
     Companion.magpie => BoardSound.magpieCall,
+    Companion.moth => BoardSound.mothArrival,
     Companion.owlet => BoardSound.owlHoot,
     Companion.eaglet => BoardSound.eagleCall,
     Companion.ram => BoardSound.ramBleat,
@@ -223,6 +228,7 @@ class CompanionSounds {
       Companion.puppy => (BoardSound.pawStep, .76, 0),
       Companion.kitten => (BoardSound.pawStep, .72, 5),
       Companion.magpie => (BoardSound.wingBeat, .43, 6),
+      Companion.moth => (BoardSound.wingBeat, .36, 11),
       Companion.owlet => (BoardSound.wingBeat, .38, 3),
       Companion.eaglet => (BoardSound.wingBeat, .67, -4),
       Companion.ram => (BoardSound.hoofStep, .76, 0),

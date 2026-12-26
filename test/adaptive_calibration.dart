@@ -261,6 +261,7 @@ class TrialDeal extends ElementDeal {
           view,
           escort: visibleEscort(this),
           magpie: animal == Companion.magpie,
+          moth: animal == Companion.moth,
           rejected: rejected,
         );
         if (path == null || rejected.length >= 32) {

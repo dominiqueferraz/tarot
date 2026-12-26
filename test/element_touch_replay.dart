@@ -1151,7 +1151,12 @@ Future<void> replayElementChapter(
       for (final move in steps.split(';')) {
         measureGrid();
         final cells = move.split(' ').map(puzzle.size.parseCell).toList();
-        final stroke = deal.inspect(cells)!;
+        final stroke = deal.inspect(cells);
+        if (stroke == null) {
+          fail(
+            'Invalid replay at ${puzzle.id}, move ${deal.moves + 1} ($move)',
+          );
+        }
         final corners = deal.size.rectangleCorners(cells);
         final wideSwords =
             !playedWideSwords &&
@@ -1723,10 +1728,13 @@ Future<void> replayElementChapter(
         puzzle.awardsPope ||
         puzzle.awardsLovers ||
         puzzle.awardsChariot ||
-        puzzle.awardsJustice) {
+        puzzle.awardsJustice ||
+        puzzle.awardsHermit) {
       final award = find.byKey(
         Key(
-          puzzle.awardsJustice
+          puzzle.awardsHermit
+              ? 'hermit-acquisition'
+              : puzzle.awardsJustice
               ? 'justice-acquisition'
               : puzzle.awardsChariot
               ? 'chariot-acquisition'

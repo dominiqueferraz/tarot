@@ -1,10 +1,10 @@
 # Level notes
 
-Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Justice](08-justice.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
+Every level, shipped or planned, uses the same entry. Each chapter has one file. [The Fool](00-the-fool.md) · [The Magician](01-the-magician.md) · [The Popess](02-the-popess.md) · [The Empress](03-the-empress.md) · [The Emperor](04-the-emperor.md) · [The Pope](05-the-pope.md) · [The Lovers](06-the-lovers.md) · [The Chariot](07-the-chariot.md) · [Justice](08-justice.md) · [The Hermit](09-the-hermit.md) · [Later chapter sheets](../campaign.md#chapter-sheets)
 
 ## Companion playtests
 
-The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
+The [scheduled levels](../campaign.md#companion-goals) use the companion settings in the element catalog. Deals started before the escape update keep their original objectives, positions, budgets and escape rules until the next attempt. The chapter notes give the paid moves for at least three winning routes in [replay order](../../test/companion_replays.dart). The first earns three stars. The [move-order checks](../../test/element_move_orders_test.dart) use selected reference clears to verify a winning alternative on every free turn. They count the final return or reunion when comparing goal order. Each board has a winning replay with an escape. [Engine checks](../../test/companion_test.dart) replay checkpoints, try opening escorts across 32 seeds and spend the full allowance without starting an escort to check defeat. [Touch checks](../../test/companion_touch.dart) cover the English engraved preview, star alignment, debut-only hints, first clear and return to the Path. The original 28 [device replays](../../integration_test/companions_test.dart) use reduced motion outside 122. [Widget replays](../../test/companion_widget_test.dart) ran with animations throughout. For these 28 levels the routes and measurements here supersede earlier records for deals without companions.
 
 These companion replays show both spending and saving an opening trump. The counts give the moves to win.
 
@@ -81,13 +81,15 @@ Run `dart test/blind_difficulty.dart --check` to measure the campaign. The two g
 | 194 | 197 | 202 | 77.93% |
 | 198 | 203 | 189 | 76.56% |
 
+The [moth journeys](09-the-hermit.md#replay-checks) extend these checks through 220. Their first-attempt counts appear with the [chapter calibration](09-the-hermit.md#first-attempts).
+
 ## Where things live
 
 | Information | Home |
 |---|---|
 | Board, supply, goals, moves, guide | [Element campaign](../../assets/puzzles/elements.json) |
 | Titles, goals, hints | [Locale files](../../lib/l10n/) |
-| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart) |
+| Clears, recoveries and losses | [Fool replays](../../test/element_replays.dart), [Magician replays](../../test/magician_replays.dart), [archive replays](../../test/archivist_replays.dart), [orchard replays](../../test/orchard_replays.dart), [bridge replays](../../test/bridge_replays.dart), [foundry replays](../../test/foundry_replays.dart), [Lovers replays](../../test/lovers_replays.dart), [Chariot replays](../../test/chariot_replays.dart), [Justice replays](../../test/justice_replays.dart), [Hermit replays](../../test/hermit_replays.dart) |
 | What the level is for | The chapter file here |
 | Rules | [Mechanics](../mechanics.md) and [trumps](../trumps.md) |
 
@@ -97,7 +99,7 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 200 levels use 178 distinct sets. Adjacent sets change 196 times in 199 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
+The 220 levels use 198 distinct sets. Adjacent sets change 216 times in 219 transitions. From 101 through 180, 69 boards have five core mechanics, 3 have four, 7 have six and 1 have seven. The report’s `count` excludes the `variants` column. Its full `mechanics` list and changes include variants.
 
 | Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
 |---|---:|---:|---:|---:|
@@ -107,47 +109,49 @@ The 200 levels use 178 distinct sets. Adjacent sets change 196 times in 199 tran
 | Iron | 10 | 10 | 26/75 | 26/75 |
 | Ink | 7 | 7 | 7/30 | 7/30 |
 
-The comparison uses the 200-board plan before separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Gauge awards are independent of board placement.
+The comparison uses the two 200-board plans before and after separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Gauge awards are independent of board placement.
 
-| Mechanic | Debut | Previous | Current | Since debut | On 101–200 |
+| Mechanic | Debut | Before variants (200 deals) | Current | Since debut | On 101–220 |
 |---|---:|---:|---:|---:|---:|
-| Companion | 003 | 36 | 36 | 18.2% | 20 |
-| Slide | 004 | 19 | 55 | 27.9% | 29 |
-| Numbered | 005 | 144 | 145 | 74.0% | 58 |
-| Salt | 011 | 112 | 112 | 58.9% | 46 |
-| Fool | 021 | 45 | 48 | 26.7% | 17 |
-| Sulfur | 025 | 101 | 100 | 56.8% | 48 |
-| Stone | 031 | 46 | 54 | 31.8% | 24 |
-| Stamp | 041 | 21 | 34 | 21.2% | 16 |
-| Magician | 046 | 46 | 52 | 33.5% | 26 |
-| Mercury | 051 | 48 | 60 | 40.0% | 33 |
-| Ice | 056 | 36 | 44 | 30.3% | 31 |
-| Popess | 066 | 32 | 36 | 26.7% | 22 |
-| Cracked | 071 | 17 | 25 | 19.2% | 16 |
-| Copper | 076 | 39 | 39 | 31.2% | 28 |
-| Roots | 081 | 34 | 38 | 31.7% | 30 |
-| Empress | 091 | 11 | 12 | 10.9% | 7 |
-| Press | 096 | 10 | 20 | 19.0% | 16 |
-| Iron | 101 | 36 | 36 | 36.0% | 36 |
-| Emperor | 111 | 9 | 10 | 11.1% | 10 |
-| Tin | 121 | 8 | 8 | 10.0% | 8 |
-| Pope | 131 | 7 | 8 | 11.4% | 8 |
-| Silver | 141 | 11 | 11 | 18.3% | 11 |
-| Ink | 146 | 14 | 14 | 25.5% | 14 |
-| Lovers | 151 | 4 | 5 | 10.0% | 5 |
-| Lead | 161 | 8 | 7 | 17.5% | 7 |
-| Chariot | 171 | 10 | 10 | 33.3% | 10 |
-| Gold | 181 | — | 4 | 20.0% | 4 |
-| Justice | 191 | 3 | 4 | 40.0% | 4 |
+| Companion | 003 | 36 | 40 | 18.3% | 24 |
+| Slide | 004 | 19 | 60 | 27.6% | 34 |
+| Numbered | 005 | 144 | 154 | 71.3% | 67 |
+| Salt | 011 | 112 | 117 | 55.7% | 51 |
+| Fool | 021 | 45 | 50 | 25.0% | 19 |
+| Sulfur | 025 | 101 | 106 | 54.1% | 54 |
+| Stone | 031 | 46 | 60 | 31.6% | 30 |
+| Stamp | 041 | 21 | 36 | 20.0% | 18 |
+| Magician | 046 | 46 | 58 | 33.1% | 32 |
+| Mercury | 051 | 48 | 64 | 37.6% | 37 |
+| Ice | 056 | 36 | 52 | 31.5% | 39 |
+| Popess | 066 | 32 | 39 | 25.2% | 25 |
+| Cracked | 071 | 17 | 26 | 17.3% | 17 |
+| Copper | 076 | 39 | 44 | 30.3% | 33 |
+| Roots | 081 | 34 | 44 | 31.4% | 36 |
+| Empress | 091 | 11 | 14 | 10.8% | 9 |
+| Press | 096 | 10 | 23 | 18.4% | 19 |
+| Iron | 101 | 36 | 41 | 34.2% | 41 |
+| Emperor | 111 | 9 | 11 | 10.0% | 11 |
+| Tin | 121 | 8 | 9 | 9.0% | 9 |
+| Pope | 131 | 7 | 9 | 10.0% | 9 |
+| Silver | 141 | 11 | 13 | 16.2% | 13 |
+| Ink | 146 | 14 | 16 | 21.3% | 16 |
+| Lovers | 151 | 4 | 5 | 7.1% | 5 |
+| Lead | 161 | 8 | 11 | 18.3% | 11 |
+| Chariot | 171 | 10 | 13 | 26.0% | 13 |
+| Gold | 181 | — | 4 | 10.0% | 4 |
+| Justice | 191 | 3 | 6 | 20.0% | 6 |
+| Phosphorus | 201 | — | 10 | 50.0% | 10 |
+| Hermit | 211 | — | 3 | 30.0% | 3 |
 
-Numbered cards appear on 145 boards. Of those, 79 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 154 boards. Of those, 86 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
-| Variant | All boards | Without a rank goal | On numbered boards 101–200 |
+| Variant | All boards | Without a rank goal | On numbered boards 101–220 |
 |---|---:|---:|---:|
-| Stamp | 34 | 13 | 16/58 |
-| Cracked | 25 | 10 | 16/58 |
-| Press | 20 | 7 | 16/58 |
-| Any special blank | 58 | 20 | 30/58 |
+| Stamp | 36 | 14 | 18/67 |
+| Cracked | 26 | 10 | 17/67 |
+| Press | 23 | 9 | 19/67 |
+| Any special blank | 62 | 22 | 34/67 |
 
 ### Balance by Arcana
 
@@ -164,6 +168,7 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 | Lovers | 141–160 | 5 | 20 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
 | Chariot | 161–180 | 5 | 20 | 19/19 | Alternate Ink, Iron, walls and trumps beneath the cargo. |
 | Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
+| Hermit | 201–220 | 5 | 20 | 19/19 | Change Phosphorus by tracing or clearing beside it. Revisit Solitude with numbered cards. |
 
 The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
 
@@ -174,6 +179,17 @@ Run `bin/test test/element_play_calibration_test.dart` to generate `build/elemen
 ### Gold · 181–200
 
 The [campaign audit](../../test/blind_difficulty.dart) recorded 39,854 and 39,904 wins in two groups of 256 simulated average players, or 77.89% across 102,400 attempts. The [Justice replays](08-justice.md#replay-checks) include the results for each deal. Gold appears on four of the twenty boards since its debut. All four require a numbered supply.
+
+### The lighthouse · 001–220
+
+The two groups recorded 43,677 and 43,742 wins across the full campaign. All 220 levels met their individual first-attempt targets. The [Hermit results](09-the-hermit.md#first-attempts) list the 20 new boards separately.
+
+| Target | Levels | Wins | Clear rate |
+|---|---:|---:|---:|
+| Tutorial | 27 | 13,774 | 99.64% |
+| Normal | 164 | 67,575 | 80.48% |
+| Hard | 19 | 4,808 | 49.42% |
+| Extra Hard | 10 | 1,262 | 24.65% |
 
 ### Opening refills · 001–200
 

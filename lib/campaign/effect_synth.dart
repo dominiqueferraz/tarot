@@ -405,6 +405,11 @@ class _Sound {
         voice(0, .105, 610, 695, 645, buzz: .07);
         voice(.153, .264, 576, 552, 460, buzz: .09);
         brush(.13, .31, 260, 1400, .48);
+      case BoardSound.mothArrival:
+        for (final start in [0.0, .055, .10]) {
+          brush(start, .075, 1450, 5100, .6, crest: .36);
+        }
+        tone(.09, 1350, .24, .47, end: 1340, decay: 4);
       case BoardSound.magpieCall:
         for (final start in [0.0, .085, .17]) {
           voice(start, .071, 1170, 1620, 890, buzz: .4, flutter: 32);

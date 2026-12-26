@@ -11,7 +11,8 @@ enum FragmentSeries {
   pope(DisplayCard.pope, 121, 131),
   lovers(DisplayCard.lovers, 141, 151),
   chariot(DisplayCard.chariot, 161, 171),
-  justice(DisplayCard.justice, 181, 191);
+  justice(DisplayCard.justice, 181, 191),
+  hermit(DisplayCard.hermit, 201, 211);
 
   const FragmentSeries(this.card, this.first, this.reveal);
 

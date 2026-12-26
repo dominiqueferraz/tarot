@@ -75,6 +75,10 @@ void main() {
         ('the-facing-page', 5),
         ('the-rite', 5),
         ('the-first-peal', 5),
+        ('quay-at-dusk', 5),
+        ('silver-in-the-margins', 5),
+        ('the-star-canopy', 5),
+        ('before-the-sign-is-lit', 5),
       ])
         ...List.filled(count, name),
     ];

@@ -357,6 +357,86 @@ import 'puzzle_definition.dart';
     title: strings.justice200Title,
     objective: strings.justice200Objective,
   ),
+  PuzzleTextKey.hermit201 => (
+    title: strings.hermit201Title,
+    objective: strings.hermit201Objective,
+  ),
+  PuzzleTextKey.hermit202 => (
+    title: strings.hermit202Title,
+    objective: strings.hermit202Objective,
+  ),
+  PuzzleTextKey.hermit203 => (
+    title: strings.hermit203Title,
+    objective: strings.hermit203Objective,
+  ),
+  PuzzleTextKey.hermit204 => (
+    title: strings.hermit204Title,
+    objective: strings.hermit204Objective,
+  ),
+  PuzzleTextKey.hermit205 => (
+    title: strings.hermit205Title,
+    objective: strings.hermit205Objective,
+  ),
+  PuzzleTextKey.hermit206 => (
+    title: strings.hermit206Title,
+    objective: strings.hermit206Objective,
+  ),
+  PuzzleTextKey.hermit207 => (
+    title: strings.hermit207Title,
+    objective: strings.hermit207Objective,
+  ),
+  PuzzleTextKey.hermit208 => (
+    title: strings.hermit208Title,
+    objective: strings.hermit208Objective,
+  ),
+  PuzzleTextKey.hermit209 => (
+    title: strings.hermit209Title,
+    objective: strings.hermit209Objective,
+  ),
+  PuzzleTextKey.hermit210 => (
+    title: strings.hermit210Title,
+    objective: strings.hermit210Objective,
+  ),
+  PuzzleTextKey.hermit211 => (
+    title: strings.hermit211Title,
+    objective: strings.hermit211Objective,
+  ),
+  PuzzleTextKey.hermit212 => (
+    title: strings.hermit212Title,
+    objective: strings.hermit212Objective,
+  ),
+  PuzzleTextKey.hermit213 => (
+    title: strings.hermit213Title,
+    objective: strings.hermit213Objective,
+  ),
+  PuzzleTextKey.hermit214 => (
+    title: strings.hermit214Title,
+    objective: strings.hermit214Objective,
+  ),
+  PuzzleTextKey.hermit215 => (
+    title: strings.hermit215Title,
+    objective: strings.hermit215Objective,
+  ),
+  PuzzleTextKey.hermit216 => (
+    title: strings.hermit216Title,
+    objective: strings.hermit216Objective,
+  ),
+  PuzzleTextKey.hermit217 => (
+    title: strings.hermit217Title,
+    objective: strings.hermit217Objective,
+  ),
+  PuzzleTextKey.hermit218 => (
+    title: strings.hermit218Title,
+    objective: strings.hermit218Objective,
+  ),
+  PuzzleTextKey.hermit219 => (
+    title: strings.hermit219Title,
+    objective: strings.hermit219Objective,
+  ),
+  PuzzleTextKey.hermit220 => (
+    title: strings.hermit220Title,
+    objective: strings.hermit220Objective,
+  ),
   PuzzleTextKey.chariot161 => (
     title: strings.chariot161Title,
     objective: strings.chariot161Objective,

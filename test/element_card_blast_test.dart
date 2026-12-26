@@ -42,6 +42,7 @@ void main() {
             'W': 26,
             'C': 26,
             'a': 43,
+            '~': 1,
             'u': 1,
             '#': 1,
             if (rankGoals) ...{'2': 1, '3': 1, '4': 1},
@@ -445,6 +446,7 @@ void main() {
         ElementTile.empress ||
         ElementTile.lead ||
         ElementTile.justice ||
+        ElementTile.hermit ||
         ElementTile.chariot ||
         ElementTile.lovers ||
         ElementTile.emperor ||
@@ -483,6 +485,12 @@ void main() {
         expect(deal.board[target], tile.popess ? tile.aged : tile);
       } else if (tile.frozen) {
         expect(deal.board[target], tile.cardSuit);
+      } else if (tile.isPhosphorus) {
+        expect(
+          deal.progress[ElementTile.phosphorus] ?? 0,
+          tile.hits == 1 ? 1 : 0,
+        );
+        if (tile.hits > 1) expect(deal.board[target].hits, tile.hits - 1);
       } else if (tile.grain) {
         expect(deal.progress[ElementTile.salt] ?? 0, tile.hits == 1 ? 1 : 0);
         if (tile.hits > 1) expect(deal.board[target].hits, tile.hits - 1);

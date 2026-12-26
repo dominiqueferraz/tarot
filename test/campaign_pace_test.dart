@@ -456,6 +456,8 @@ void main() {
       '185': 1,
       '190': 0,
       '199': 0,
+      '205': 1,
+      '210': 1,
     };
     for (final puzzle in puzzles.where((p) => seeds.containsKey(p.id))) {
       expect(history.paceFor(puzzle), RefillPace.supported);
@@ -505,6 +507,9 @@ void main() {
       '185': [6, 7, 6, 1],
       '190': [6, 0, 0, 0],
       '199': [16, 3, 3, 3],
+      '205': [1, 4, 1, 1],
+      '210': [12, 12, 12, 12],
+      '216': [17, 1, 14, 1],
     };
     for (final puzzle in puzzles.where(
       (p) => p.difficulty != PuzzleDifficulty.normal,
@@ -545,6 +550,8 @@ void main() {
       ...[0, 2, 7, 0, 0, 0, 2, 0, 0, 1],
       ...[0, 0, 10, 4, 47, 0, 0, 0, 4, 41],
       ...[0, 0, 1, 1, 2, 1, 1, 0, 3, 1],
+      ...[0, 0, 2, 7, 1, 0, 1, 1, 3, 12],
+      ...[58, 0, 0, 4, 0, 1, 1, 0, 0, 0],
     ],
     RefillPace.blazing: [
       ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
@@ -567,6 +574,8 @@ void main() {
       ...[0, 0, 12, 2, 3, 6, 2, 1, 5, 1],
       ...[0, 0, 29, 6, 47, 0, 2, 0, 15, 93],
       ...[0, 1, 0, 4, 50, 23, 4, 8, 16, 4],
+      ...[0, 0, 71, 37, 1, 78, 1, 0, 237, 12],
+      ...[2, 0, 1, 7, 4, 5, 1, 18, 1, 0],
     ],
     RefillPace.master: [
       ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
@@ -589,6 +598,8 @@ void main() {
       ...[1, 1, 4, 1, 3, 7, 2, 1, 0, 1],
       ...[0, 2, 10, 5, 12, 0, 1, 0, 4, 6],
       ...[0, 1, 2, 1, 1, 4, 1, 10, 16, 1],
+      ...[0, 1, 5, 7, 1, 9, 1, 0, 15, 12],
+      ...[957, 0, 0, 7, 4, 17, 1, 0, 3, 2],
     ],
   };
   for (final entry in routes.entries) {
@@ -596,6 +607,23 @@ void main() {
       expect(entry.value, hasLength(puzzles.length));
       for (final (i, puzzle) in puzzles.indexed) {
         final seed = entry.value[i];
+        if (puzzle.id == '211' && entry.key == RefillPace.blazing) {
+          final deal = ElementDeal(
+            entry.key.targets(puzzle),
+            pace: entry.key,
+            refillSeed: puzzle.elements.chooseRefillSeed(Random(seed)),
+          );
+          const steps =
+              'E4;C6 D6 D7;D4 E4 E5 D5 D4;E3 G5 E7 C5 E3;D5 E6 D7 C6 D5;'
+              'C6 D6;C5 D5 D7 C7 C5;D4 D5 C5 B5;C2 D2;C3 G3 G4 C4 C3;'
+              'A4 D4 D5 A5 A4;A3 B3;F2 G2 G3 F3 F2;H3 H4 G4 F4;'
+              'B2 C2 C6 B6 B2;A3 B3 C3';
+          for (final path in route(puzzle, steps)) {
+            expect(deal.play(path), isTrue, reason: puzzle.id);
+          }
+          expect(deal.stars, 3, reason: puzzle.id);
+          continue;
+        }
         final result = playBlind(
           puzzle,
           BlindPlayer(Persona.expert, seed),

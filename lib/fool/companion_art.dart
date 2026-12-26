@@ -4,6 +4,8 @@ enum _CompanionSprite {
   foal(Rect.fromLTRB(0, 0, 512, 512)),
   carriage(Rect.fromLTRB(0, 0, 512, 512)),
   foalPair(Rect.fromLTRB(512, 0, 1024, 512)),
+  moth(Rect.fromLTRB(0, 0, 100, 100)),
+  lamp(Rect.fromLTRB(0, 0, 100, 100)),
   magpie(Rect.fromLTRB(32, 144, 454, 456)),
   magpieNest(Rect.fromLTRB(34, 680, 463, 942)),
   magpieNestFull(Rect.fromLTRB(549, 604, 993, 942)),
@@ -100,6 +102,10 @@ enum _CompanionSprite {
   };
 
   void drawMotion(Canvas canvas, ui.Image sheet, int frame) {
+    if (this == moth) {
+      _drawMoth(canvas, folded: frame == 21);
+      return;
+    }
     if (this == magpie) {
       canvas.drawImageRect(
         sheet,
@@ -128,6 +134,18 @@ enum _CompanionSprite {
       applyBoxFit(BoxFit.contain, source.size, Size.square(extent)).destination;
 
   void draw(Canvas canvas, ui.Image sheet, Offset center, double extent) {
+    if (this == moth || this == lamp) {
+      canvas.save();
+      canvas.translate(center.dx, center.dy);
+      canvas.scale(extent / 100);
+      if (this == moth) {
+        _drawMoth(canvas);
+      } else {
+        _drawLamp(canvas);
+      }
+      canvas.restore();
+      return;
+    }
     final bounds = Rect.fromCenter(
       center: center,
       width: extent,
@@ -145,6 +163,7 @@ enum _CompanionSprite {
 extension _CompanionIllustration on Companion {
   _CompanionSprite get figure => switch (this) {
     Companion.magpie => _CompanionSprite.magpie,
+    Companion.moth => _CompanionSprite.moth,
     Companion.puppy => _CompanionSprite.puppy,
     Companion.kitten => _CompanionSprite.kitten,
     Companion.owlet => _CompanionSprite.owlet,
@@ -156,6 +175,7 @@ extension _CompanionIllustration on Companion {
   };
   _CompanionSprite get shelter => switch (this) {
     Companion.magpie => _CompanionSprite.magpieNest,
+    Companion.moth => _CompanionSprite.lamp,
     Companion.puppy => _CompanionSprite.house,
     Companion.kitten => _CompanionSprite.hat,
     Companion.owlet => _CompanionSprite.perch,

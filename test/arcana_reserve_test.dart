@@ -178,6 +178,7 @@ void main() {
       ElementTile.lovers,
       ElementTile.chariot,
       ElementTile.justice,
+      ElementTile.hermit,
     ];
     for (final (index, chapter) in [
       (3, ElementTile.popessRow),
@@ -187,6 +188,7 @@ void main() {
       (7, ElementTile.lovers),
       (8, ElementTile.chariot),
       (9, ElementTile.justice),
+      (10, ElementTile.hermit),
     ]) {
       final reserve = ArcanaReserve(
         saved: saved,
@@ -205,6 +207,7 @@ void main() {
       '96',
       '2',
       '3',
+      '1',
       '1',
       '1',
       '1',
@@ -302,6 +305,7 @@ void main() {
           ElementTile.lovers,
           if (int.parse(puzzle.id) >= 171) ElementTile.chariot,
           if (int.parse(puzzle.id) >= 191) ElementTile.justice,
+          if (int.parse(puzzle.id) >= 211) ElementTile.hermit,
         ]) {
           final opening = ElementDeal(puzzle);
           if (!ArcanaReserve.supports(opening, card)) {

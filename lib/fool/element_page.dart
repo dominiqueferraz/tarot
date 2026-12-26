@@ -52,6 +52,7 @@ part 'element_archive_art.dart';
 part 'element_orchard_art.dart';
 part 'element_magician_art.dart';
 part 'element_iron_art.dart';
+part 'element_hermit_art.dart';
 
 String elementName(
   AppLocalizations s,
@@ -88,6 +89,11 @@ String elementName(
     ElementTile.nugget => s.justiceNugget,
     ElementTile.lead => s.chariotLead,
     ElementTile.justice => s.justiceCard,
+    ElementTile.hermit => s.hermitCard,
+    ElementTile.phosphorus => s.phosphorusWhite,
+    ElementTile.phosphorusRed => s.phosphorusRed,
+    ElementTile.phosphorusViolet => s.phosphorusViolet,
+    ElementTile.phosphorusBlack => s.phosphorusBlack,
     ElementTile.chariot => s.chariotCard,
     ElementTile.nine => s.chariotNine,
     ElementTile.ten => s.justiceTen,
@@ -116,6 +122,7 @@ String elementName(
 
 String elementGoalName(AppLocalizations s, ElementTile tile) {
   if (tile.grain) return s.elementSalt;
+  if (tile.isPhosphorus) return s.hermitPhosphorus;
   if (tile.isSulfur) return s.elementSulfur;
   return switch (tile) {
     ElementTile.two => s.helpTwoTitle,
@@ -183,6 +190,11 @@ extension CompanionWords on Companion {
           name: s.elephantName,
           home: s.elephantHome,
           hint: s.elephantHint,
+        ),
+        Companion.moth => (
+          name: s.mothName,
+          home: s.mothHome,
+          hint: s.mothHint,
         ),
         Companion.magpie => (
           name: s.magpieName,
@@ -331,6 +343,10 @@ void showElementHelp(
       (HelpMechanic.elementTen, s.justiceTen, s.justiceTenRule),
     if (revealed.contains(HelpMechanic.elementEqualize))
       (HelpMechanic.elementEqualize, s.justiceEqualize, s.justiceEqualizeRule),
+    if (revealed.contains(HelpMechanic.elementPhosphorus))
+      (HelpMechanic.elementPhosphorus, s.hermitPhosphorus, s.phosphorusRule),
+    if (revealed.contains(HelpMechanic.elementSolitude))
+      (HelpMechanic.elementSolitude, s.hermitSolitude, s.hermitSolitudeRule),
   ];
   final examples = _HelpMove.examples(catalog);
   final topics = [
@@ -361,8 +377,8 @@ void showElementHelp(
               if (topic == null) ...[
                 if (companion != null)
                   Text(
-                    companion == Companion.magpie
-                        ? s.magpieHint
+                    companion == Companion.magpie || companion == Companion.moth
+                        ? companion.words(s).hint
                         : s.companionRule,
                   ),
                 Text(s.elementGoalRule),
@@ -391,7 +407,24 @@ void showElementHelp(
                 Text(s.elementWildcardRule),
               if (topic == HelpMechanic.elementIce) Text(s.archiveIceLimits),
               if (topic == HelpMechanic.elementSalt) const SaltStages(),
-              if (topic == HelpMechanic.elementCopper) _CopperStages(artwork),
+              if (topic == HelpMechanic.elementCopper)
+                _ElementStages(artwork, const [
+                  ElementTile.copperOre,
+                  ElementTile.moltenCopper,
+                  ElementTile.copperIngot,
+                  ElementTile.coin,
+                ]),
+              if (topic == HelpMechanic.elementPhosphorus)
+                _ElementStages(artwork, const [
+                  ElementTile.phosphorus,
+                  ElementTile.phosphorusRed,
+                  ElementTile.phosphorusViolet,
+                  ElementTile.phosphorusBlack,
+                ]),
+              if ((topic == HelpMechanic.elementDiamond ||
+                      topic == HelpMechanic.elementPhosphorus) &&
+                  revealed.contains(HelpMechanic.elementPhosphorus))
+                Text(s.phosphorusDiamond),
               if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),
             ],
           ),
@@ -642,7 +675,10 @@ class ElementGoals extends StatelessWidget {
                       Suit.read(tile.symbol),
                     ),
                   )
-                : ElementGlyph(tile, artwork),
+                : ElementGlyph(
+                    tile.isPhosphorus ? ElementTile.phosphorusBlack : tile,
+                    artwork,
+                  ),
           ),
           Expanded(
             child: FittedBox(
@@ -1694,6 +1730,7 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i].popess ||
             deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.justice ||
+            deal.board[i] == ElementTile.hermit ||
             deal.board[i] == ElementTile.chariot ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
@@ -1779,6 +1816,8 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == "161" => s.chariotLeadHint,
     _ when widget.puzzle.id == "181" => s.justiceGoldHint,
     ElementMove.equalize => s.justiceEqualizeRule,
+    _ when widget.puzzle.id == '201' => s.phosphorusHint,
+    ElementMove.solitude => s.hermitSolitudeRule,
     ElementMove.advance => s.chariotAdvanceRule,
     ElementMove.attract => s.loversAttractionHint,
     ElementMove.order => s.emperorOrderHint,
@@ -1976,6 +2015,7 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.magician => s.reserveMagicianPower,
                       DisplayCard.popess => s.reservePopessPower,
                       DisplayCard.justice => s.justiceEqualizeRule,
+                      DisplayCard.hermit => s.hermitSolitudeRule,
                       DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
                       DisplayCard.pope => s.foundryRiteRule,
@@ -2098,9 +2138,12 @@ class _ElementPageState extends State<ElementPage>
         builder: (_, _) => CustomPaint(painter: _SulfurFlame(phase.value)),
       );
     }
-    if (action.kind == ElementMove.make) return glyph;
+    if (action.kind == ElementMove.make && !tile.isPhosphorus) return glyph;
     final transformed =
         resolution.absorbed[cell] ??
+        (action.kind != ElementMove.renew && resolution.targets.contains(cell)
+            ? tile.nextPhosphorus
+            : null) ??
         (action.kind == ElementMove.grow && action.cells.contains(cell)
             ? tile.grown
             : null);
@@ -2158,6 +2201,7 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.empress ||
         tile == ElementTile.emperor ||
         tile == ElementTile.justice ||
+        tile == ElementTile.hermit ||
         tile == ElementTile.chariot ||
         tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
@@ -2485,6 +2529,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
       ElementMove.equalize => 'justice-equalize',
+      ElementMove.solitude => 'hermit-solitude',
       ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
     };
@@ -2854,6 +2899,7 @@ class _ElementPageState extends State<ElementPage>
                 tile.blankCard ||
                 tile == ElementTile.wild ||
                 tile == ElementTile.justice ||
+                tile == ElementTile.hermit ||
                 tile == ElementTile.lovers)) {
           _feedback.card();
         }
@@ -3462,6 +3508,15 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
+    if (tile.isPhosphorus) {
+      return CustomPaint(
+        painter: _PhosphorusMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile == ElementTile.hermit) {
+      return const ArcanaSymbol(DisplayCard.hermit);
+    }
     if (tile == ElementTile.justice) {
       return const ArcanaSymbol(DisplayCard.justice);
     }
@@ -3773,6 +3828,7 @@ class _CardBurst extends CustomPainter {
     }
     if (action.kind == ElementMove.transmute ||
         action.kind == ElementMove.equalize ||
+        action.kind == ElementMove.solitude ||
         action.kind == ElementMove.grow) {
       return;
     }
@@ -3984,6 +4040,18 @@ class _ElementSign extends CustomPainter {
           ..addOval(Rect.fromCircle(center: Offset.zero, radius: .115))
           ..moveTo(-.115, 0)
           ..lineTo(.115, 0);
+      case ElementTile.phosphorus:
+        sign
+          ..moveTo(0, -.165)
+          ..lineTo(-.10, -.03)
+          ..lineTo(.10, -.03)
+          ..close()
+          ..moveTo(0, -.03)
+          ..lineTo(0, .19)
+          ..moveTo(-.084, .045)
+          ..lineTo(.084, .045)
+          ..moveTo(-.084, .13)
+          ..lineTo(.084, .13);
       case ElementTile.sulfur:
         sign
           ..moveTo(0, -.155)

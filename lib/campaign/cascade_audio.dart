@@ -72,6 +72,10 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
     >= 186 && <= 190 => ('the-facing-page', CascadeKey.am),
     >= 191 && <= 195 => ('the-rite', CascadeKey.dm),
     >= 196 && <= 200 => ('the-first-peal', CascadeKey.f),
+    >= 201 && <= 205 => ('quay-at-dusk', CascadeKey.g),
+    >= 206 && <= 210 => ('silver-in-the-margins', CascadeKey.dm),
+    >= 211 && <= 215 => ('the-star-canopy', CascadeKey.am),
+    >= 216 && <= 220 => ('before-the-sign-is-lit', CascadeKey.d),
     _ => null,
   };
 }
@@ -173,6 +177,7 @@ enum BoardSound {
   kittenMeow('kitten-meow'),
   owlHoot('owl-hoot'),
   magpieCall('magpie-call'),
+  mothArrival('moth-arrival'),
   eagleCall('eagle-call'),
   ramBleat('ram-bleat'),
   elephantTrumpet('elephant-trumpet'),

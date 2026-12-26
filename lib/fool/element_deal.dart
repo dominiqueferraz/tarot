@@ -22,6 +22,7 @@ enum ElementMove {
   order,
   attract,
   advance,
+  solitude,
 }
 
 typedef ElementRefill = ({
@@ -453,6 +454,17 @@ class ElementDeal {
         animal == Companion.serpents && reaches(home, landing);
   }
 
+  Iterable<ElementStroke> _mothOpenings() sync* {
+    for (final (i, tile) in board.indexed) {
+      if (!tile.pip || stains.contains(i)) continue;
+      for (final j in size.neighbours(i)) {
+        if (board[j].pip && board[j] != tile && !stains.contains(j)) {
+          yield ElementStroke._(ElementMove.trace, [i, j], {i, j});
+        }
+      }
+    }
+  }
+
   void _escapeCompanion(int version) {
     if (version < 17) {
       _replayEscape(version);
@@ -477,7 +489,10 @@ class ElementDeal {
     }
     var best = -1;
     int? landing;
-    for (final trace in options(traceDepth: 2, includeShapes: false)) {
+    final openings = animal == Companion.moth
+        ? _mothOpenings()
+        : options(traceDepth: 2, includeShapes: false);
+    for (final trace in openings) {
       if (trace.kind != ElementMove.trace || !board[trace.path.first].pip) {
         continue;
       }
@@ -617,7 +632,9 @@ class ElementDeal {
             !(animal == Companion.eaglet && board[cell].traceableElement)) {
           return false;
         }
-      } else if (!_extends(cards, cell)) {
+      } else if (animal == Companion.moth
+          ? !board[cell].pip || board[cell] == board[cards.last]
+          : !_extends(cards, cell)) {
         return false;
       }
       cards.add(cell);
@@ -672,6 +689,9 @@ class ElementDeal {
           charge: wall,
         );
       }
+    }
+    if (level.hasPhosphorus) {
+      return _resolve(ElementMove.trace, path, cells, {});
     }
     return ElementStroke._(ElementMove.trace, path, cells);
   }
@@ -863,8 +883,8 @@ class ElementDeal {
     }
     if (first.tracesWith(next)) return true;
     return level.sulfurLines &&
-        first.traceableElement &&
-        next.traceableElement &&
+        first.mixes &&
+        next.mixes &&
         (next.element || !path.any((i) => board[i] == ElementTile.wild));
   }
 
@@ -895,7 +915,12 @@ class ElementDeal {
     yield* _wallStrength.keys;
     yield* rooted;
     for (var i = 0; i < board.length; i++) {
-      if (board[i].grain || board[i].isIron || board[i].frozen) yield i;
+      if (board[i].grain ||
+          board[i].isPhosphorus ||
+          board[i].isIron ||
+          board[i].frozen) {
+        yield i;
+      }
     }
   }
 
@@ -978,6 +1003,8 @@ class ElementDeal {
           ? 1 << 9
           : tile == ElementTile.mercury
           ? _mercuryMark
+          : tile.isPhosphorus
+          ? 1 << 9
           : tile == ElementTile.wild
           ? _wildMarks
           : 0,
@@ -1015,7 +1042,7 @@ class ElementDeal {
     }
     if (level.sulfurLines) {
       for (var i = 0; i < marks.length; i++) {
-        if (tiles[i].traceableElement) marks[i] |= _mixedMark;
+        if (tiles[i].mixes) marks[i] |= _mixedMark;
         if (tiles[i].element) marks[i] |= _elementMarks;
       }
     }
@@ -1303,6 +1330,17 @@ class ElementDeal {
     }
   }
 
+  Iterable<int> get solitudeTargets sync* {
+    for (final (i, tile) in board.indexed) {
+      if (tile.pip &&
+          !rooted.contains(i) &&
+          !stains.contains(i) &&
+          !size.neighbours(i).any((j) => board[j] == tile)) {
+        yield i;
+      }
+    }
+  }
+
   ElementStroke? inspect(List<int> path) {
     if (path.isEmpty || path.any((i) => i < 0 || i >= board.length)) {
       return null;
@@ -1347,6 +1385,11 @@ class ElementDeal {
       );
     }
     if (path.length == 1) {
+      if (tile == ElementTile.hermit) {
+        final isolated = solitudeTargets.toSet();
+        if (isolated.isEmpty) return null;
+        return _resolve(ElementMove.solitude, path, {start, ...isolated}, {});
+      }
       if (tile == ElementTile.chariot) {
         final targets = {
           for (final (i, t) in board.indexed)
@@ -1441,7 +1484,11 @@ class ElementDeal {
 
   ElementStroke _fill(List<int> path) {
     if (board[path.last] != ElementTile.cracked) {
-      return _simple(ElementMove.make, path, path.toSet(), null);
+      final cells = path.toSet();
+      if (level.hasPhosphorus) {
+        cells.addAll(_nearbyPhosphorus(path.take(path.length - 1)));
+      }
+      return _simple(ElementMove.make, path, cells, null);
     }
     final ready = _previewDeal().._copySupplyAndBoard(this);
     ready.board[path.last] = board[path.first].filledCard(path.length - 1);
@@ -1467,7 +1514,7 @@ class ElementDeal {
         final queue = path.where((i) => board[i].traceableElement).toList();
         for (var i = 0; i < queue.length; i++) {
           for (final next in size.neighbours(queue[i])) {
-            if (board[next].traceableElement && cells.add(next)) {
+            if (board[next].mixes && cells.add(next)) {
               queue.add(next);
             }
           }
@@ -1526,7 +1573,9 @@ class ElementDeal {
         sparkHits: hits,
       );
     }
-    return board[path.first].element || board[path.first].isCopper
+    return level.hasPhosphorus ||
+            board[path.first].element ||
+            board[path.first].isCopper
         ? _resolve(ElementMove.trace, path, cells, {})
         : _simple(ElementMove.trace, path, cells, null);
   }
@@ -1621,6 +1670,12 @@ class ElementDeal {
 
   int reflectionOf(int cell) =>
       cell + size.columns - 1 - 2 * size.columnOf(cell);
+
+  Set<int> _nearbyPhosphorus(Iterable<int> cleared) => {
+    for (final cell in cleared)
+      for (final next in size.neighbours(cell))
+        if (board[next].isPhosphorus) next,
+  };
 
   Set<int> _connectedSalt(Set<int> hits) {
     final pending = [
@@ -1750,6 +1805,7 @@ class ElementDeal {
                             active.board[i] != ElementTile.pope &&
                             active.board[i] != ElementTile.lovers &&
                             active.board[i] != ElementTile.justice &&
+                            active.board[i] != ElementTile.hermit &&
                             active.board[i] != ElementTile.chariot &&
                             active.board[i] != ElementTile.gold &&
                             active.board[i] != ElementTile.lead,
@@ -1763,6 +1819,7 @@ class ElementDeal {
                   tile == ElementTile.gold ||
                   tile == ElementTile.nugget ||
                   tile.isCopper ||
+                  tile.isPhosphorus ||
                   tile == ElementTile.silver ||
                   tile == ElementTile.tin ||
                   tile == ElementTile.mercury ||
@@ -1836,6 +1893,25 @@ class ElementDeal {
       final expire = !finishing && pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
+      final disappearing = <int>{
+        for (final cell in clear)
+          if (active.board[cell] == ElementTile.stone
+              ? active.wallStrengthAt(cell) <= damage
+              : active.board[cell].grain && _burnsThroughSalt(kind) ||
+                    active.board[cell].hits <=
+                            (isShape ? ironSparks[cell] ?? 1 : 1) &&
+                        !active.board[cell].frozen)
+            cell,
+        ...expire,
+      };
+      if (level.hasPhosphorus) {
+        final adjacent = active._nearbyPhosphorus(disappearing);
+        targets.addAll(adjacent);
+        clear.addAll(adjacent);
+        disappearing.addAll(
+          adjacent.where((i) => active.board[i] == ElementTile.phosphorusBlack),
+        );
+      }
       stages.add((
         echoOrigin: repeat?.origin,
         reflections: reflections ?? const {},
@@ -1843,17 +1919,7 @@ class ElementDeal {
         targets: targets,
         footprint: footprint,
         absorbed: absorbed,
-        disappearing: {
-          for (final cell in clear)
-            if (active.board[cell] == ElementTile.stone
-                ? active.wallStrengthAt(cell) <= damage
-                : active.board[cell].grain && _burnsThroughSalt(kind) ||
-                      active.board[cell].hits <=
-                              (isShape ? ironSparks[cell] ?? 1 : 1) &&
-                          !active.board[cell].frozen)
-              cell,
-          ...expire,
-        },
+        disappearing: disappearing,
         refillBefore: refill,
       ));
       if (!finishing && pending.isEmpty && echo == null) {
@@ -2050,6 +2116,7 @@ class ElementDeal {
           tile == ElementTile.empress ||
           tile == ElementTile.emperor ||
           tile == ElementTile.justice ||
+          tile == ElementTile.hermit ||
           tile == ElementTile.chariot) {
         final action = inspect([i]);
         if (action != null) yield action;
@@ -2165,6 +2232,14 @@ class ElementDeal {
         grains < _saltStock &&
         (columnDraw + x) % saltEvery < (_mixedRefill ? 1 : 2)) {
       return _refillTile(ElementTile.salt, x);
+    }
+    final phosphorusEvery = _goalRefillInterval(
+      ElementTile.phosphorus,
+      level.phosphorusEvery,
+    );
+    if (phosphorusEvery > 0 &&
+        (columnDraw + 3 * x + 2) % phosphorusEvery == 0) {
+      return ElementTile.phosphorus;
     }
     if (level.silverEvery > 0 &&
         (columnDraw + 2 * x + 2) % level.silverEvery == 0) {
@@ -2303,6 +2378,7 @@ class ElementDeal {
       final repeated =
           (tile.pip ||
               tile.element ||
+              tile.isPhosphorus ||
               tile.isCopper ||
               tile == ElementTile.silver ||
               tile == ElementTile.tin) &&
@@ -2798,7 +2874,7 @@ class ElementDeal {
     final key = tile.goalKey;
     if (_owed(key) <= 0) return 0;
     if (tile == ElementTile.stone) return 1 / math.max(1, wallStrengthAt(cell));
-    return tile.grain || tile.isIron ? 1 / tile.hits : 1;
+    return tile.grain || tile.isIron || tile.isPhosphorus ? 1 / tile.hits : 1;
   }
 
   bool get _oneInTwenty => (_seed >>> 8) % 20 == 0;
@@ -3094,7 +3170,11 @@ class ElementDeal {
     final drawn = _clearAndDrop(
       ElementMove.trace,
       const [],
-      {...expire, ...ironHits.keys},
+      {
+        ...expire,
+        ...ironHits.keys,
+        if (level.hasPhosphorus) ..._nearbyPhosphorus(expire),
+      },
       ironHits: ironHits,
       stoneDamage: 0,
       traceForms: const {},
@@ -3181,7 +3261,9 @@ class ElementDeal {
         }
         _wallStrength.remove(i);
       }
-      if (tile.grain && tile.hits > 1 && !_burnsThroughSalt(kind)) {
+      if (tile.nextPhosphorus case final next?) {
+        board[i] = next;
+      } else if (tile.grain && tile.hits > 1 && !_burnsThroughSalt(kind)) {
         board[i] = moves < legacySaltMoves
             ? (tile.hits == 3
                   ? ElementTile.legacySemi
@@ -3190,7 +3272,9 @@ class ElementDeal {
       } else {
         holes.add(i);
         final key = traceForms[i] ?? tile.goalKey;
-        if (score && (collect || tile.isIron) && level.goals.containsKey(key)) {
+        if (score &&
+            (collect || tile.isIron || tile.isPhosphorus) &&
+            level.goals.containsKey(key)) {
           progress.update(key, (n) => n + 1, ifAbsent: () => 1);
         }
       }
@@ -3642,6 +3726,7 @@ class ElementDeal {
     for (final cell in action._finalClear) {
       final t = (tail?.state.board ?? board)[cell];
       if (t.frozen ||
+          t.isPhosphorus && t.hits > 1 ||
           t.grain && t.hits > 1 && !_burnsThroughSalt(action.kind) ||
           t.isIron && t.hits > (ironSparks[cell] ?? 1)) {
         continue;

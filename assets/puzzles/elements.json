@@ -8459,6 +8459,668 @@
         "D1"
       ],
       "saltStock": 4
+    },
+    {
+      "id": "201",
+      "scene": "hermit201",
+      "textKey": "hermit201",
+      "board": [
+        ".SCOWCW.",
+        ".WuuWS_C",
+        "CWOCW#1CC",
+        "WS~%xyOS",
+        "SSOCCCOw",
+        "CW#1OSWWS",
+        "..WCOS.."
+      ],
+      "openingValues": {
+        "C3": 5,
+        "E5": 8,
+        "F2": 4
+      },
+      "goals": {
+        "~": 7,
+        "u": 10,
+        "C": 24
+      },
+      "seed": 98101,
+      "maxRank": 10,
+      "lesson": [
+        "C4 D4 E4 F4"
+      ],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "phosphorusEvery": 8,
+      "optionalGuide": true
+    },
+    {
+      "id": "202",
+      "scene": "hermit202",
+      "textKey": "hermit202",
+      "board": [
+        ".pWppSO.",
+        "CWSOWCT.",
+        "WCCSCWC<",
+        "WOW%~SWW",
+        "OSCWOWOS",
+        ".CmCSOWW",
+        ".WCOOW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "p": 3,
+        "~": 5,
+        "W": 18
+      },
+      "seed": 98102,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "companion": {
+        "animal": "moth",
+        "start": "B3",
+        "home": "G5",
+        "moves": 24
+      }
+    },
+    {
+      "id": "203",
+      "scene": "hermit203",
+      "textKey": "hermit203",
+      "board": [
+        "..SOWC..",
+        ".WwWWCW.",
+        ".Cuu#1SS.",
+        "SOTuWSWO",
+        "WCIIOSSW",
+        "CWWSW#2OC",
+        ".SSOCOS."
+      ],
+      "openingValues": {},
+      "goals": {
+        "u": 9,
+        "S": 25
+      },
+      "seed": 98103,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "sulfurEvery": 5,
+      "sulfurStock": 3
+    },
+    {
+      "id": "204",
+      "scene": "hermit204",
+      "textKey": "hermit204",
+      "board": [
+        "..WCCW..",
+        ".WOCSjOW",
+        "tWWKWWS<",
+        "SOWy%OSC",
+        "WOOSC=CO",
+        "._OCSEWW",
+        "..OWCt.."
+      ],
+      "openingValues": {
+        "C4": 9,
+        "D5": 8,
+        "G2": 5
+      },
+      "goals": {
+        "~": 6,
+        "t": 5,
+        "C": 25
+      },
+      "seed": 98104,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "tinEvery": 8
+    },
+    {
+      "id": "205",
+      "scene": "hermit205",
+      "textKey": "hermit205",
+      "board": [
+        "SWSSOW..",
+        "_C!OSOW.",
+        "CSSRWWSC",
+        "SWSCMOCC",
+        "..WSCCB.",
+        ".mSWOSS_",
+        ".CWWOWO."
+      ],
+      "openingValues": {
+        "B3": 5,
+        "D2": 10,
+        "D5": 6,
+        "E6": 5
+      },
+      "goals": {
+        "5": 3,
+        "W": 29
+      },
+      "seed": 98105,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0
+    },
+    {
+      "id": "206",
+      "scene": "hermit206",
+      "textKey": "hermit206",
+      "board": [
+        ".ppCpSC.",
+        "WCCOCCOS",
+        "CCC#1COSO",
+        ".CCICFPW",
+        ".CCOCWW.",
+        "CCC#1CSOW",
+        ".CCSCWO."
+      ],
+      "openingValues": {},
+      "goals": {
+        "p": 3,
+        "O": 39
+      },
+      "seed": 98106,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 30,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0
+    },
+    {
+      "id": "207",
+      "scene": "hermit207",
+      "textKey": "hermit207",
+      "board": [
+        "..rSCW..",
+        ".aWOOSW.",
+        "CWCC~%SS",
+        "SCOIISMW",
+        "SOCWOSW.",
+        ".WOaWOr.",
+        "..CCWW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "a": 7,
+        "r": 6,
+        "~": 5
+      },
+      "seed": 98107,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 30,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "phosphorusEvery": 8,
+      "copperEvery": 7
+    },
+    {
+      "id": "208",
+      "scene": "hermit208",
+      "textKey": "hermit208",
+      "board": [
+        "..OWCSO.",
+        ".SCWWSOW",
+        "CwCOSWOC",
+        "WCS~%xPS",
+        "SWSWCOCW",
+        "OCWOCBSS",
+        ".SOSWW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "~": 6,
+        "O": 30
+      },
+      "seed": 98108,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "companion": {
+        "animal": "moth",
+        "start": "B4",
+        "home": "G6",
+        "moves": 25
+      }
+    },
+    {
+      "id": "209",
+      "scene": "hermit209",
+      "textKey": "hermit209",
+      "board": [
+        ".COCOCW.",
+        ">WOSWSW.",
+        ".P#1OCu~%",
+        "OCuWOSSW",
+        "WCSSjWOO",
+        ".W#1CSCC.",
+        "..OWWW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "~": 6,
+        "u": 7,
+        "O": 20
+      },
+      "seed": 98109,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "phosphorusEvery": 8
+    },
+    {
+      "id": "210",
+      "scene": "hermit210",
+      "textKey": "hermit210",
+      "board": [
+        "pWSpCp..",
+        "WOWO#1SC.",
+        "OC_WOWSS",
+        "WCzSCWM.",
+        "OW#1SzCCC",
+        "SWOC_OW.",
+        "WOSOWCW."
+      ],
+      "openingValues": {
+        "B4": 8,
+        "D5": 7,
+        "E3": 10
+      },
+      "goals": {
+        "p": 3,
+        "z": 6,
+        "S": 27
+      },
+      "seed": 98110,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "silverEvery": 8
+    },
+    {
+      "id": "211",
+      "scene": "hermit211",
+      "textKey": "hermit211",
+      "board": [
+        "..SWOO..",
+        ".~COS%S.",
+        "SCOWSCOu",
+        "CWCOZWSC",
+        "WSmSOWCx",
+        ".WCWOjW.",
+        "..uuCS.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "~": 6,
+        "u": 11,
+        "S": 27
+      },
+      "seed": 98111,
+      "maxRank": 0,
+      "lesson": [
+        "E4"
+      ],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "phosphorusEvery": 8,
+      "optionalGuide": true
+    },
+    {
+      "id": "212",
+      "scene": "hermit212",
+      "textKey": "hermit212",
+      "board": [
+        ".OSWSC..",
+        "WCWSSjW.",
+        "WSOOIrSC",
+        "WOZCSWS_",
+        ".SCWOCOO",
+        "WCOIIWW.",
+        ".rWWSO.."
+      ],
+      "openingValues": {
+        "D4": 3,
+        "D2": 10,
+        "B5": 6
+      },
+      "goals": {
+        "r": 7,
+        "W": 30
+      },
+      "seed": 98112,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "copperEvery": 7
+    },
+    {
+      "id": "213",
+      "scene": "hermit213",
+      "textKey": "hermit213",
+      "board": [
+        "..WjWC..",
+        "WOaCCOW.",
+        "CWCSOuuW",
+        "SWOTWWCO",
+        "SOCaSWOS",
+        ".OSOmWSC",
+        "..SWOW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "u": 7,
+        "a": 7,
+        "O": 12
+      },
+      "seed": 98113,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3
+    },
+    {
+      "id": "214",
+      "scene": "hermit214",
+      "textKey": "hermit214",
+      "board": [
+        ".OCOSW..",
+        "OWSCOWS.",
+        "SWGSCrSW",
+        "WCSOWOSC",
+        ".CSyxSWC",
+        ".OrSOWCW",
+        "..SCWCO."
+      ],
+      "openingValues": {},
+      "goals": {
+        "~": 5,
+        "r": 7,
+        "C": 15
+      },
+      "seed": 98114,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 25,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "copperEvery": 7,
+      "ink": [
+        "F2"
+      ],
+      "companion": {
+        "animal": "moth",
+        "start": "B3",
+        "home": "G5",
+        "moves": 25
+      }
+    },
+    {
+      "id": "215",
+      "scene": "hermit215",
+      "textKey": "hermit215",
+      "board": [
+        "...OCW..",
+        ".WCWOCW.",
+        "WCBrWSOS",
+        "CW#1%%y#2C",
+        "SCWOOrSS",
+        ".OSaSCW.",
+        "...aOW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "a": 8,
+        "r": 7,
+        "~": 6
+      },
+      "seed": 98115,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "phosphorusEvery": 8,
+      "copperEvery": 7
+    },
+    {
+      "id": "216",
+      "scene": "hermit216",
+      "textKey": "hermit216",
+      "board": [
+        "..OWSO..",
+        ".WOWWOC.",
+        "CSzW=WS<",
+        "CSWHCOrS",
+        ".OOWUWW.",
+        ".aSOWzC.",
+        "..OSCWa."
+      ],
+      "openingValues": {
+        "D3": 6,
+        "C5": 7,
+        "E6": 10,
+        "C2": 6
+      },
+      "goals": {
+        "a": 5,
+        "r": 3,
+        "6": 3
+      },
+      "seed": 98116,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 11,
+      "difficulty": "superHard",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "copperEvery": 7
+    },
+    {
+      "id": "217",
+      "scene": "hermit217",
+      "textKey": "hermit217",
+      "board": [
+        ".pSWppC.",
+        "VOWOSCS<",
+        "WSO=CSMS",
+        ".COuOCWu",
+        ".CWWWCOO",
+        "WSOWCWS.",
+        ".SOOWS.."
+      ],
+      "openingValues": {
+        "C4": 10,
+        "E3": 5,
+        "C6": 8
+      },
+      "goals": {
+        "p": 3,
+        "u": 10,
+        "O": 28
+      },
+      "seed": 98117,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "sulfurEvery": 5,
+      "sulfurStock": 3
+    },
+    {
+      "id": "218",
+      "scene": "hermit218",
+      "textKey": "hermit218",
+      "board": [
+        "..WCCO..",
+        ".CSOWCS.",
+        "CWCSOW_W",
+        "SCFOCGOS",
+        "COOWUSWC",
+        ".SCWOWS.",
+        ".WW_SCO."
+      ],
+      "openingValues": {
+        "D2": 5,
+        "F5": 7,
+        "D4": 10
+      },
+      "goals": {
+        "C": 42,
+        "S": 44
+      },
+      "seed": 98118,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 30,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "companion": {
+        "animal": "moth",
+        "start": "B3",
+        "home": "G5",
+        "moves": 30
+      }
+    },
+    {
+      "id": "219",
+      "scene": "hermit219",
+      "textKey": "hermit219",
+      "board": [
+        ".SCOWS..",
+        "WMOIWOW.",
+        "ISWCWEOS",
+        "WSSGWC_S",
+        "OWWOWSSC",
+        ".SCCWSW.",
+        "..OWOC.."
+      ],
+      "openingValues": {
+        "E4": 7,
+        "C3": 10,
+        "E5": 4,
+        "C2": 4
+      },
+      "goals": {
+        "4": 6,
+        "S": 40
+      },
+      "seed": 98119,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0
+    },
+    {
+      "id": "220",
+      "scene": "hermit220",
+      "textKey": "hermit220",
+      "board": [
+        "..CWSC..",
+        ".aWOSWM.",
+        "OWCWSOCS",
+        "OW~%ZSWS",
+        ".CWSxWO.",
+        ".SWOSaS.",
+        "..OWCW.."
+      ],
+      "openingValues": {},
+      "goals": {
+        "a": 6,
+        "~": 6,
+        "W": 13
+      },
+      "seed": 98120,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "phosphorusEvery": 8,
+      "ink": [
+        "C2"
+      ]
     }
   ]
 }

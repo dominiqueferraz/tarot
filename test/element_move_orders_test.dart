@@ -83,6 +83,7 @@ final _refillOrders = {
   '189': 'G6 B6;F6;D6 E6 E7 D7 D6;E7;E2 F2;C5 D6 C7 B6 C5;E1;F5 G5 G4;E1 F1;B3 G3 G5 B5 B3;C3 C4 C5;D1 E1 F1 G1 G2;G2;C5 C6 D6 E6 F6 F5;D2 E3 D4 C3 D2;E6 E7;E1;F6;C5 F5 F6 C6 C5;D5 E6 D7 C6 D5',
   '190': 'F3 E3;B3 G3 G5 B5 B3;G5 G6;B6 C6 D6 E6;B2 A2;A2 B2;A2 H2 H3 A3 A2;F7 E7;C3 D3;B2 C2;C1 D1;C6 D6 D7 E7;C7 D7 D6;D3 D2 C2;A2 B2 B3 C3;D3 C3;C7 C6;G2 F2;G3 F3;H2 G2;G2 H2',
   '200': 'A5;G5 G6;C1 D1;D1 C1;B3 C3 C4 B4 B3;A3 A4 B4;G2 G3;F2 E2;E1 D1;A5 B5;A3 C3 C4 A4 A3;B2 C2 C1;G2 H3 G4 F3 G2;C5 D5;C6 B6;C6 B6;E7 E6 E5;E1 F1 F2 E2 E1;B3 B4;D3 D2 D1 C1;D2 E2 E3 D3 D2;A3 B3 C3 C4;C3 B3;F6 G6 G5 H5;C1 F1 F5 C5 C1;B4 C4',
+  '216': 'C2;C3 D3 D4;E1 E2 E3;B3 A3;F2 E2;C5;F3 E3 E4 D4 D5 E5 E6;C4',
 };
 
 class _MoveOrders {
@@ -173,6 +174,7 @@ class _MoveOrders {
           visible(deal),
           escort: visibleEscort(deal),
           magpie: deal.animal == Companion.magpie,
+          moth: deal.animal == Companion.moth,
         );
         if (path == null || deal.inspect(path) == null) break;
         if (!deal.play(path)) break;

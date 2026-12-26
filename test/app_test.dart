@@ -230,7 +230,8 @@ void main() {
           p.awardsPope ||
           p.awardsLovers ||
           p.awardsChariot ||
-          p.awardsJustice,
+          p.awardsJustice ||
+          p.awardsHermit,
     );
     expect(
       awards.map((p) => int.parse(p.id)),
@@ -395,7 +396,7 @@ void main() {
         catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
         hasLength(catalog.puzzles.length),
       );
-      expect(catalog.puzzles.length, 200);
+      expect(catalog.puzzles.length, 220);
       for (final puzzle in catalog.puzzles) {
         final level = int.parse(puzzle.id);
         expect(
@@ -433,6 +434,8 @@ void main() {
         }.contains(card))
           'assets/art/arcana-${card.name}.svg',
       'assets/art/home-title.svg',
+      'assets/art/gold.svg',
+      'assets/art/nugget.svg',
       'assets/art/lead.svg',
       'assets/art/silver.svg',
       'assets/art/tin.svg',
@@ -1206,6 +1209,7 @@ void main() {
           (151, DisplayCard.lovers, strings.loversChapter),
           (171, DisplayCard.chariot, strings.chariotChapter),
           (191, DisplayCard.justice, strings.justiceChapter),
+          (211, DisplayCard.hermit, strings.hermitChapter),
         ]) {
           scroll.jumpTo((level - 1) * spacing);
           await tester.pumpAndSettle();
@@ -1401,6 +1405,7 @@ void main() {
     ('141', Art.walkingLovers),
     ('161', Art.walkingChariot),
     ('181', Art.walkingJustice),
+    ('201', Art.walkingHermit),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',

@@ -221,18 +221,40 @@ enum PuzzleScene {
   justice197,
   justice198,
   justice199,
-  justice200;
+  justice200,
+  hermit201,
+  hermit202,
+  hermit203,
+  hermit204,
+  hermit205,
+  hermit206,
+  hermit207,
+  hermit208,
+  hermit209,
+  hermit210,
+  hermit211,
+  hermit212,
+  hermit213,
+  hermit214,
+  hermit215,
+  hermit216,
+  hermit217,
+  hermit218,
+  hermit219,
+  hermit220;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
   bool get isBridge => index >= bridge101.index && index <= bridge120.index;
 
+  bool get isHermit => index >= hermit201.index && index <= hermit220.index;
   bool get isJustice => index >= justice181.index && index <= justice200.index;
   bool get isChariot => index >= chariot161.index && index <= chariot180.index;
   bool get isLovers => index >= lovers141.index && index <= lovers160.index;
   bool get isFoundry => index >= foundry121.index && index <= foundry140.index;
   bool get hasLandscapePainting =>
+      isHermit ||
       isJustice ||
       isChariot ||
       isLovers ||
@@ -454,6 +476,26 @@ enum PuzzleTextKey {
   justice198,
   justice199,
   justice200,
+  hermit201,
+  hermit202,
+  hermit203,
+  hermit204,
+  hermit205,
+  hermit206,
+  hermit207,
+  hermit208,
+  hermit209,
+  hermit210,
+  hermit211,
+  hermit212,
+  hermit213,
+  hermit214,
+  hermit215,
+  hermit216,
+  hermit217,
+  hermit218,
+  hermit219,
+  hermit220,
 }
 
 enum PuzzleDifficulty { normal, hard, superHard }
@@ -518,12 +560,14 @@ class PuzzleDefinition {
     >= 101 && <= 120 => ElementTile.emperor,
     >= 121 && <= 140 => ElementTile.pope,
     >= 161 && <= 180 => ElementTile.chariot,
+    >= 201 && <= 220 => ElementTile.hermit,
     >= 181 && <= 200 => ElementTile.justice,
     >= 141 && <= 160 => ElementTile.lovers,
     _ => null,
   };
 
   bool get awardsPopess => id == "066";
+  bool get awardsHermit => id == "211";
   bool get awardsJustice => id == "191";
   bool get awardsChariot => id == "171";
   bool get awardsLovers => id == "151";
@@ -833,6 +877,7 @@ class PuzzleCatalog {
             ElementTile.lovers => Companion.serpents,
             ElementTile.chariot => Companion.foals,
             ElementTile.justice => Companion.magpie,
+            ElementTile.hermit => Companion.moth,
             _ => null,
           };
           if (animal != expected) {

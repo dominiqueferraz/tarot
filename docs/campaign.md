@@ -30,6 +30,7 @@ The playable campaign adds a [companion goal](mechanics.md#companion-goals) to t
 | Lovers | 142 | 148, 155, 158 | Two serpents |
 | Chariot | 162 | 168, 174, 178 | Two foals |
 | Justice | 182 | 188, 194, 198 | Magpie |
+| Hermit | 202 | 208, 214, 218 | Luna moth |
 
 ### Playable Fool schedule
 
@@ -156,6 +157,18 @@ The magpie finds a light coin on the toll bridge. Justice follows the ledgers th
 | 192 | Use Equalize with the Pope or save it. |
 | 198 | Combine Equalize with a magpie route and the Popess. |
 | 200 | Return the keeper’s seal. |
+
+### Playable Hermit schedule
+
+After the tribunal, a fishing boat is still offshore. The Hermit leads the traveller from the empty quay along the cliff path to her cottage and up the lighthouse stairs. [Level notes](levels/09-the-hermit.md) · [Rules](mechanics.md#playable-lighthouse)
+
+| Level | First appearance or milestone |
+|---|---|
+| 201 | Phosphorus. Offer the four-stage trace from C4 to F4. Begin collecting the ten Hermit fragments. |
+| 202 | Fragile Wings. Guide the luna moth to the lamp. |
+| 211 | Solitude. Suggest tapping the Hermit at E4. The first clear adds her to the album and reserve. |
+| 212 | Try Solitude with numbered cards and Iron. |
+| 220 | Restore the beacon and guide the boat home. |
 
 ### Ranked campaign schedule
 

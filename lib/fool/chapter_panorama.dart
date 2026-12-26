@@ -299,6 +299,36 @@ enum ChapterPanorama {
     Color(0xFFFEEED4),
     Rect.fromLTRB(1439, 120, 2609, 735),
     Rect.fromLTRB(1324, 187, 2224, 667),
+  ),
+  quay(
+    201,
+    Color(0xFFE0F4F4),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  cliff(
+    206,
+    Color(0xFFE0F4F4),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  cottage(
+    211,
+    Color(0xFFE0F4F4),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  staircase(
+    216,
+    Color(0xFFE0F4F4),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  beacon(
+    220,
+    Color(0xFFE0F4F4),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
   );
 
   const ChapterPanorama(this.start, this.paperColor, this.near, this.wide);
@@ -322,7 +352,12 @@ enum ChapterPanorama {
   Rect previewCrop({required bool hasStars}) {
     const ratio = ChapterPainting.aspectRatio;
     final height = math.max(near.width / (ratio * .92), near.height / .78);
-    final center = chapter == ChapterPainting.justice && !hasStars ? .5 : .46;
+    final center =
+        (chapter == ChapterPainting.justice ||
+                chapter == ChapterPainting.hermit) &&
+            !hasStars
+        ? .5
+        : .46;
     final top = (near.center.dy - height * center).clamp(
       0.0,
       sheet.height - height,

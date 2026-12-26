@@ -52,7 +52,9 @@ enum HelpMechanic {
   elementInk,
   elementTen,
   elementEqualize,
-  elementGold;
+  elementGold,
+  elementPhosphorus,
+  elementSolitude;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
@@ -66,6 +68,8 @@ enum HelpMechanic {
       if (level.hasLead) elementLead,
       if (level.maxRank >= 10) elementTen,
       if (level.opening.contains(ElementTile.justice)) elementEqualize,
+      if (level.hasPhosphorus) elementPhosphorus,
+      if (level.opening.contains(ElementTile.hermit)) elementSolitude,
       if (level.maxRank >= 9) elementNine,
       if (level.opening.contains(ElementTile.chariot)) elementAdvance,
       if (level.hasSilver) elementSilver,
@@ -136,6 +140,8 @@ enum HelpMechanic {
       if (deal.level.hasLead) elementLead,
       if (showsRank(10)) elementTen,
       if (deal.board.contains(ElementTile.justice)) elementEqualize,
+      if (deal.board.any((tile) => tile.isPhosphorus)) elementPhosphorus,
+      if (deal.board.contains(ElementTile.hermit)) elementSolitude,
       if (showsRank(9)) elementNine,
       if (deal.board.contains(ElementTile.chariot)) elementAdvance,
       if (showsRank(8)) elementEight,

@@ -101,7 +101,12 @@ enum ElementTile {
   sword10('S10', sword, 10),
   coin10('O10', coin, 10),
   gold('q'),
-  nugget('n');
+  nugget('n'),
+  phosphorus('~'),
+  phosphorusRed('%'),
+  phosphorusViolet('x'),
+  phosphorusBlack('y'),
+  hermit('Z');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -124,14 +129,24 @@ enum ElementTile {
   bool get grain => index >= salt.index && index <= legacyFresh.index;
   bool get isSulfur => index >= sulfur.index && index <= burning.index;
   bool get element => grain || isSulfur;
-  bool get traceableElement =>
-      element || isCopper || this == mercury || this == nugget;
+  bool get isPhosphorus =>
+      index >= phosphorus.index && index <= phosphorusBlack.index;
+  ElementTile? get nextPhosphorus => switch (this) {
+    phosphorus => phosphorusRed,
+    phosphorusRed => phosphorusViolet,
+    phosphorusViolet => phosphorusBlack,
+    _ => null,
+  };
+  bool get mixes => element || isCopper || this == mercury || this == nugget;
+  bool get traceableElement => mixes || isPhosphorus;
   ElementTile get base => grain
       ? salt
       : isSulfur
       ? sulfur
       : isCopper
       ? copperOre
+      : isPhosphorus
+      ? phosphorus
       : this;
   ElementTile get goalKey => switch (rank) {
     2 => two,
@@ -146,7 +161,9 @@ enum ElementTile {
     _ => isIron ? iron : base,
   };
   int get hits => switch (this) {
-    crystal => 3,
+    phosphorus => 4,
+    phosphorusViolet => 2,
+    phosphorusRed || crystal => 3,
     semi || forming || legacySemi || iron => 2,
     _ => 1,
   };
@@ -195,6 +212,7 @@ enum Companion {
   serpents,
   foals,
   magpie,
+  moth,
 }
 
 class ElementLevel {
@@ -253,6 +271,7 @@ class ElementLevel {
        stagedRefills = data['stagedRefills'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        popeArrival = data['popeArrival'] as int? ?? 0,
+       phosphorusEvery = data['phosphorusEvery'] as int? ?? 0,
        silverEvery = data['silverEvery'] as int? ?? 0,
        loversArrival = data['loversArrival'] as int? ?? 0,
        tinEvery = data['tinEvery'] as int? ?? 0,
@@ -352,6 +371,7 @@ class ElementLevel {
               tile != ElementTile.stone &&
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
+              tile != ElementTile.phosphorus &&
               tile != ElementTile.silver &&
               tile != ElementTile.nugget &&
               tile != ElementTile.lead &&
@@ -381,6 +401,7 @@ class ElementLevel {
         sulfurStock != null && sulfurEvery == 0 ||
         copperEvery < 0 ||
         tinEvery < 0 ||
+        phosphorusEvery < 0 ||
         silverEvery < 0 ||
         loversArrival < 0 ||
         loversArrival > 0 &&
@@ -455,6 +476,7 @@ class ElementLevel {
       stagedRefills = source.stagedRefills,
       tinEvery = source.tinEvery,
       popeArrival = source.popeArrival,
+      phosphorusEvery = source.phosphorusEvery,
       silverEvery = source.silverEvery,
       loversArrival = source.loversArrival,
       popessArrival = source.popessArrival,
@@ -554,6 +576,9 @@ class ElementLevel {
       reduceSetup,
       stagedRefills;
   final int tinEvery, popeArrival, silverEvery, loversArrival;
+  final int phosphorusEvery;
+  late final bool hasPhosphorus =
+      phosphorusEvery > 0 || opening.any((t) => t.isPhosphorus);
   late final bool hasSilver =
       silverEvery > 0 || opening.contains(ElementTile.silver);
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
