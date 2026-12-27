@@ -8,6 +8,8 @@ enum TrailArt {
   settings,
   home,
   cards,
+  arcana,
+  deck,
   help,
   life,
   spentLife,
@@ -326,6 +328,36 @@ class _ChapterIcon extends CustomPainter {
           1.6,
           Paint()..color = chapter.accent,
         );
+      case TrailArt.deck:
+        final layer = Path()
+          ..moveTo(2.4, 14.3)
+          ..lineTo(12.6, 2.7)
+          ..quadraticBezierTo(13.5, 1.7, 15.1, 2.3)
+          ..lineTo(29, 7.7)
+          ..quadraticBezierTo(30.8, 8.4, 29.6, 9.8)
+          ..lineTo(19.4, 21.4)
+          ..quadraticBezierTo(18.5, 22.4, 16.9, 21.8)
+          ..lineTo(3, 16.4)
+          ..quadraticBezierTo(1.2, 15.7, 2.4, 14.3)
+          ..close();
+        for (final depth in [8.0, 5.3, 2.6]) {
+          paper(
+            layer.shift(Offset(0, depth)),
+            Colors.white,
+            fold: chapter.tint,
+          );
+        }
+        paper(layer, chapter.accent, fold: ink);
+        canvas.drawPath(
+          Path()
+            ..moveTo(19, 5.7)
+            ..quadraticBezierTo(17.1, 11.5, 23.6, 12)
+            ..quadraticBezierTo(16.4, 12.4, 13, 18.3)
+            ..quadraticBezierTo(14.9, 12.5, 8.4, 12)
+            ..quadraticBezierTo(15.6, 11.6, 19, 5.7),
+          Paint()..color = Colors.white,
+        );
+      case TrailArt.arcana:
       case TrailArt.cards:
       case TrailArt.help:
         final help = art == TrailArt.help;
@@ -336,18 +368,24 @@ class _ChapterIcon extends CustomPainter {
               const Radius.circular(2.2),
             ),
           );
+        if (art != TrailArt.arcana) {
+          canvas.save();
+          canvas.translate(11.8, 15.6);
+          canvas.rotate(-.19);
+          paper(
+            card,
+            chapter.tint,
+            fold: Color.lerp(chapter.tint, chapter.accent, .44),
+          );
+          canvas.restore();
+        }
         canvas.save();
-        canvas.translate(11.8, 15.6);
-        canvas.rotate(-.19);
-        paper(
-          card,
-          chapter.tint,
-          fold: Color.lerp(chapter.tint, chapter.accent, .44),
-        );
-        canvas.restore();
-        canvas.save();
-        canvas.translate(20, 16.4);
-        canvas.rotate(.16);
+        if (art == TrailArt.arcana) {
+          canvas.translate(16, 16);
+        } else {
+          canvas.translate(20, 16.4);
+          canvas.rotate(.16);
+        }
         paper(card, Colors.white, fold: chapter.mist);
         if (help) {
           canvas.drawPath(

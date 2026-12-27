@@ -158,12 +158,7 @@ class _CampaignPageState extends State<CampaignPage> {
       if (puzzle.awardsFool &&
           !widget.progress.value.cleared(phase) &&
           !widget.helpProgress.revealed.contains(HelpMechanic.elementFool)) {
-        await showFoolJourney(
-          context,
-          _earnedFragments(FragmentSeries.fool),
-          foolAcquired: true,
-          acquiring: true,
-        );
+        await showFoolAward(context, _earnedFragments(FragmentSeries.fool));
         if (!mounted) return;
       }
       await _play(
@@ -249,70 +244,31 @@ class _CampaignPageState extends State<CampaignPage> {
   bool get _ownsPope => _completed.any((p) => p.awardsPope);
   bool get _ownsEmperor => _completed.any((p) => p.awardsEmperor);
 
-  void _showJourney(BuildContext context) {
-    showFoolJourney(
-      context,
-      _earnedFragments(FragmentSeries.fool),
-      hasMagician: _ownsMagician,
-      hasPopess: _ownsPopess,
-      hasEmpress: _ownsEmpress,
-      hasEmperor: _ownsEmperor,
-      hasPope: _ownsPope,
-      hasJustice: _ownsJustice,
-      hasHermit: _ownsHermit,
-      hasWheel: _ownsWheel,
-      hasChariot: _ownsChariot,
-      hasLovers: _ownsLovers,
-      foolAcquired: _ownsFool,
-    );
-  }
-
   Widget _journeyButton(
     BuildContext context,
     AppLocalizations strings,
     DisplayCard card,
     Widget title,
-  ) {
-    final preview = switch (card) {
-      DisplayCard.magician => !_ownsMagician,
-      DisplayCard.popess => !_ownsPopess,
-      DisplayCard.empress => !_ownsEmpress,
-      DisplayCard.emperor => !_ownsEmperor,
-      DisplayCard.pope => !_ownsPope,
-      DisplayCard.justice => !_ownsJustice,
-      DisplayCard.hermit => !_ownsHermit,
-      DisplayCard.wheelOfFortune => !_ownsWheel,
-      DisplayCard.chariot => !_ownsChariot,
-      DisplayCard.lovers => !_ownsLovers,
-      _ => false,
-    };
-    return Tooltip(
-      message: preview
-          ? card.localizedTitle(context)
-          : _ownsMagician
-          ? strings.trumpAlbum
-          : strings.openFoolCard,
-      child: TextButton(
-        key: const Key('view-fool-journey'),
-        style: TextButton.styleFrom(padding: EdgeInsets.zero),
-        onPressed: () => preview
-            ? showArcanaPuzzle(
-                context,
-                card,
-                _earnedFragments(FragmentSeries.byCard[card]!),
-              )
-            : _showJourney(context),
-        child: SizedBox.expand(child: title),
-      ),
-    );
-  }
+  ) => Tooltip(
+    message: card == DisplayCard.fool
+        ? strings.openFoolCard
+        : card.localizedTitle(context)!,
+    child: TextButton(
+      key: const Key('view-fool-journey'),
+      style: TextButton.styleFrom(padding: EdgeInsets.zero),
+      onPressed: () => showArcanaCard(context, card, widget.progress.value),
+      child: SizedBox.expand(child: title),
+    ),
+  );
 
-  static const _navigationWidth = 3 * 48.0;
+  static const _sideWidth = 204.0;
 
-  Widget _pathNavigation(
+  Widget _pathHeader(
     BuildContext context,
     AppLocalizations strings, {
-    required bool stacked,
+    required ChapterPalette? balanced,
+    required double titleWidth,
+    required Widget title,
   }) {
     Widget control(TrailArt art, String label, VoidCallback action) =>
         IconButton(
@@ -320,95 +276,86 @@ class _CampaignPageState extends State<CampaignPage> {
           onPressed: action,
           style: IconButton.styleFrom(
             fixedSize: const Size.square(48),
-            padding: EdgeInsets.only(
-              left: art == TrailArt.home ? 6 : 0,
-              top: stacked ? 8 : 0,
-              right: art == TrailArt.help ? 6 : 0,
-            ),
+            padding: EdgeInsets.zero,
           ),
-          icon: PaintedIcon(art, size: 40),
+          icon: PaintedIcon(art, size: 34),
         );
 
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        control(TrailArt.home, strings.home, () => Navigator.of(context).pop()),
-        control(
-          TrailArt.settings,
-          strings.settings,
-          () => SettingsScope.show(context),
-        ),
-        control(TrailArt.help, strings.howToPlay, () => _showHelp(context)),
-      ],
+    final home = control(
+      TrailArt.home,
+      strings.home,
+      () => Navigator.of(context).pop(),
     );
-  }
-
-  Widget _pathHeader(
-    BuildContext context,
-    AppLocalizations strings, {
-    required ChapterPalette? balanced,
-    required EdgeInsetsDirectional padding,
-    required double bleed,
-    required double titleWidth,
-    required Widget title,
-  }) {
-    final navigation = _pathNavigation(
-      context,
-      strings,
-      stacked: balanced == null,
+    final settings = control(
+      TrailArt.settings,
+      strings.settings,
+      () => SettingsScope.show(context),
+    );
+    final deck = control(
+      TrailArt.deck,
+      strings.deck,
+      () => showTrumpAlbum(context, widget.progress.value),
+    );
+    final help = control(
+      TrailArt.help,
+      strings.howToPlay,
+      () => _showHelp(context),
     );
     final lives = LivesIndicator(lives: widget.lives, onPath: true);
-    final plaque = SizedBox(width: titleWidth, child: title);
-    if (balanced != null) {
-      Widget side(Widget child) => SizedBox(
-        width: _navigationWidth + padding.horizontal,
-        child: Center(child: child),
-      );
-      return IntrinsicHeight(
-        child: Stack(
+    final plaque = SizedBox(width: titleWidth, height: 84, child: title);
+    if (balanced == null) {
+      return SizedBox(
+        width: titleWidth,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 4,
           children: [
-            Positioned.fill(
-              top: 4,
-              bottom: 4,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: balanced.mist,
-                  border: Border.all(color: balanced.accent),
-                  borderRadius: BorderRadius.circular(14),
-                ),
-              ),
-            ),
+            plaque,
             Row(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [side(navigation), plaque, side(lives)],
+              children: [
+                home,
+                settings,
+                Expanded(child: Center(child: lives)),
+                deck,
+                help,
+              ],
             ),
           ],
         ),
       );
     }
-    return IntrinsicHeight(
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          SizedBox(
-            width: _navigationWidth + padding.horizontal,
-            child: StoryEdgeControl(
-              paperPanel: true,
-              leading: true,
-              bleed: bleed,
-              padding: padding,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [navigation, lives],
-              ),
+
+    return Stack(
+      children: [
+        Positioned.fill(
+          top: 4,
+          bottom: 4,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              color: balanced.mist,
+              border: Border.all(color: balanced.accent),
+              borderRadius: BorderRadius.circular(14),
             ),
           ),
-          const Spacer(),
-          plaque,
-        ],
-      ),
+        ),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            SizedBox(
+              width: _sideWidth,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [home, settings, deck, help],
+              ),
+            ),
+            plaque,
+            SizedBox(
+              width: _sideWidth,
+              child: Center(child: lives),
+            ),
+          ],
+        ),
+      ],
     );
   }
 
@@ -499,7 +446,6 @@ class _CampaignPageState extends State<CampaignPage> {
     final strings = AppLocalizations.of(context)!;
     final puzzles = widget.catalog.puzzles;
     final hasWinter = puzzles.any((p) => p.scene.isWinter);
-    final leadingBleed = StoryEdgeControl.insetOf(context, leading: true);
     final large = GameViewport.isLarge(MediaQuery.sizeOf(context));
     final safe = MediaQuery.paddingOf(context);
     final bottomInset = math.max(9.0, safe.bottom);
@@ -541,29 +487,14 @@ class _CampaignPageState extends State<CampaignPage> {
             child: LayoutBuilder(
               builder: (context, frame) {
                 final chapter = ChapterTheme.paletteOf(context);
-                final controlsPadding = chapter == null
-                    ? const EdgeInsetsDirectional.fromSTEB(3, 10, 15, 2)
-                    : const EdgeInsetsDirectional.fromSTEB(6, 9, 6, 4);
-                final gap = chapter == null ? 12.0 : 0.0;
-                final controlsWidth =
-                    _navigationWidth + controlsPadding.horizontal;
-                final titleInset = controlsWidth + gap;
                 final balance =
                     large &&
                     chapter != null &&
-                    frame.maxWidth >= 2 * titleInset + 240;
-                final titleWidth = balance
-                    ? math.min(
-                        frame.maxWidth - 2 * titleInset,
-                        BoardStyle.headerWidth,
-                      )
-                    : frame.maxWidth - titleInset;
-                final titleCenter = balance
-                    ? frame.maxWidth / 2
-                    : titleWidth / 2 +
-                          (Directionality.of(context) == TextDirection.ltr
-                              ? titleInset
-                              : 0);
+                    frame.maxWidth >= 2 * _sideWidth + 210;
+                final titleWidth = math.min(
+                  frame.maxWidth - (balance ? 2 * _sideWidth : 0),
+                  BoardStyle.headerWidth,
+                );
                 return ValueListenableBuilder<CampaignProgress>(
                   valueListenable: widget.progress,
                   child: map,
@@ -574,7 +505,6 @@ class _CampaignPageState extends State<CampaignPage> {
                       scroll: _scroll,
                       puzzles: puzzles,
                       progress: progress,
-                      titleCenter: titleCenter,
                     ),
                     child: Column(
                       children: [
@@ -582,8 +512,6 @@ class _CampaignPageState extends State<CampaignPage> {
                           context,
                           strings,
                           balanced: balance ? chapter : null,
-                          padding: controlsPadding,
-                          bleed: leadingBleed,
                           titleWidth: titleWidth,
                           title: ListenableBuilder(
                             listenable: _scroll,
@@ -689,17 +617,19 @@ class _CampaignPageState extends State<CampaignPage> {
                                 titleColor: chapter?.ink,
                                 singleLine: chapter != null,
                                 borderColor: chapter?.accent,
-                                horizontalPadding: chapter == null ? 15 : 8,
+                                horizontalPadding: 12,
+                                topPadding: 5,
+                                bottomPadding: 5,
                                 subtitle: entry.$3,
                                 subtitleStyle: _pathSubtitleStyle.copyWith(
                                   color:
                                       chapter?.ink ?? const Color(0xFF6A4930),
                                 ),
                                 leading: const PaintedIcon(
-                                  TrailArt.cards,
+                                  TrailArt.arcana,
                                   size: _pathCardIconSize,
                                 ),
-                                titleSize: (titleWidth * .16).clamp(23.0, 34.0),
+                                titleSize: 30,
                                 animateTitle: chapter != null,
                               );
                               return _journeyButton(

@@ -1088,6 +1088,8 @@ void main() {
         final gear = tester.getRect(paintedIcon(TrailArt.settings));
         expect(gear.right, closeTo(title.right - 1.5, .01));
         final crest = tester.getRect(find.byType(ChapterMedallion));
+        expect(find.byTooltip(english.deck), findsNothing);
+        expect(find.text(english.deck), findsNothing);
         expect(crest.center.dx, closeTo(title.center.dx, .01));
         expect(crest.bottom, lessThan(lettering.top));
         expect(title.top, greaterThanOrEqualTo(top));
@@ -1157,6 +1159,7 @@ void main() {
       await tester.tap(play);
       await tester.pumpAndSettle();
       centered(find.byKey(const Key('campaign-trail')));
+      inside(find.byTooltip(english.deck));
       await tester.tap(find.byKey(const Key('phase-001')));
       await tester.pumpAndSettle();
       centered(find.byType(DialogPanel));
@@ -1176,6 +1179,69 @@ void main() {
     }
   });
 
+  testWidgets(
+    'Deck lists earned cards while the Path follows the visible chapter',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: '240',
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(english.play));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip(english.deck));
+      await tester.pumpAndSettle();
+      expect(find.text(english.trumpAlbum), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(DialogPanel),
+          matching: paintedIcon(TrailArt.deck),
+        ),
+        findsOneWidget,
+      );
+      final faces = find.byType(DisplayCardFace);
+      expect(
+        tester.widgetList<DisplayCardFace>(faces).map((face) => face.card),
+        FragmentSeries.values.map((series) => series.card),
+      );
+      await tester.ensureVisible(faces.last);
+      await tester.pumpAndSettle();
+      expect(faces.last.hitTestable(), findsOneWidget);
+      expect(find.text(english.trumpAlbum).hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip(english.close));
+      await tester.pumpAndSettle();
+      final scroll = tester
+          .widget<SingleChildScrollView>(
+            find.byWidgetPredicate(
+              (w) => w is SingleChildScrollView && w.reverse,
+            ),
+          )
+          .controller!;
+      for (final series in FragmentSeries.values.reversed) {
+        scroll.jumpTo(
+          scroll.position.maxScrollExtent *
+              (series.reveal - 1) /
+              (catalog.puzzles.length - 1),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('view-fool-journey')));
+        await tester.pumpAndSettle();
+        expect(find.text(english.trumpAlbum), findsNothing);
+        expect(faces, findsOneWidget);
+        expect(tester.widget<DisplayCardFace>(faces).card, series.card);
+        await tester.tap(find.byTooltip(english.close));
+        await tester.pumpAndSettle();
+      }
+    },
+  );
+
   for (final strings in [english, portuguese, spanish]) {
     testWidgets(
       'unearned chapter cards show their own puzzle in ${strings.localeName}',
@@ -1192,6 +1258,15 @@ void main() {
           ),
         );
         await tester.tap(find.text(strings.play));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip(strings.deck));
+        await tester.pumpAndSettle();
+        expect(
+          find.text(strings.emptyDeck(FragmentSeries.fool.reveal)),
+          findsOneWidget,
+        );
+        expect(find.byType(DisplayCardFace), findsNothing);
+        await tester.tap(find.byTooltip(strings.close));
         await tester.pumpAndSettle();
         final scroll = tester
             .widget<SingleChildScrollView>(
@@ -1288,6 +1363,11 @@ void main() {
       final lives = tester.getRect(find.byType(LivesIndicator));
       expect(trail.center.dx, closeTo(center, .01));
       expect(title.center.dx, closeTo(center, .01));
+      expect(find.byTooltip(english.deck).hitTestable(), findsOneWidget);
+      expect(
+        tester.getCenter(paintedIcon(TrailArt.arcana)).dy,
+        closeTo(tester.getCenter(find.text(english.foolChapter)).dy, .01),
+      );
       expect(controls.right, lessThanOrEqualTo(title.left));
       expect(lives.left, greaterThanOrEqualTo(title.right));
       expect((controls.center.dx + lives.center.dx) / 2, closeTo(center, .01));
@@ -1348,40 +1428,27 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.image(AssetImage(Art.walkingFool.path)), findsOneWidget);
       expect(find.byType(FoolSprite), findsOneWidget);
-      final left = tester
-          .getTopLeft(find.byKey(const Key('header-edge-fill')))
-          .dx;
-      final right = tester
-          .getTopLeft(find.byKey(const Key('view-fool-journey')))
-          .dx;
-      final hearts = paintedIcon(TrailArt.life);
-      final row = tester
-          .getRect(hearts.first)
-          .expandToInclude(tester.getRect(hearts.last));
-      expect(row.center.dx, closeTo((left + right) / 2, .01));
-      final panel = tester.getRect(find.byKey(const Key('header-edge-fill')));
-      final gap = row.left - left;
-      expect(gap, closeTo(13, .01));
-      expect(right - row.right, closeTo(gap, .01));
-      expect(panel.bottom - 4 - row.bottom, closeTo(gap, .01));
-      expect(
-        tester.getTopLeft(paintedIcon(TrailArt.home)).dx,
-        closeTo(row.left, .01),
-      );
-      expect(
-        tester.getTopRight(paintedIcon(TrailArt.help)).dx,
-        closeTo(row.right, .01),
-      );
-      for (final art in [TrailArt.home, TrailArt.settings, TrailArt.help]) {
+      final title = tester.getRect(find.byKey(const Key('view-fool-journey')));
+      final lives = tester.getRect(find.byType(LivesIndicator));
+      expect(title.center.dx, closeTo(195, .01));
+      expect(lives.center.dx, closeTo(title.center.dx, .01));
+      expect(title.bottom, lessThan(lives.top));
+      for (final art in [
+        TrailArt.home,
+        TrailArt.settings,
+        TrailArt.deck,
+        TrailArt.help,
+      ]) {
         final icon = tester.getRect(paintedIcon(art));
-        expect(icon.size, const Size.square(40));
-        expect(icon.top - (panel.top + 4), closeTo(gap, .01));
-        expect(row.top - icon.bottom, closeTo(gap, .01));
+        expect(icon.size, const Size.square(34));
+        expect(icon.center.dy, closeTo(lives.center.dy, .01));
+        expect(icon.overlaps(lives), isFalse);
       }
       for (final art in [
         TrailArt.home,
         TrailArt.help,
-        TrailArt.cards,
+        TrailArt.deck,
+        TrailArt.arcana,
         TrailArt.life,
       ]) {
         verifyIcon(art);
@@ -1589,16 +1656,14 @@ void main() {
       tester.getRect(world),
       tester.getRect(find.byKey(const Key('campaign-path'))),
     );
-    final edgePanels = find.byKey(const Key('header-edge-fill'));
-    expect(edgePanels, findsOneWidget);
-    final controls = tester.getRect(edgePanels);
-    expect(controls.left, closeTo(7, .01));
     final homeButton = find.byTooltip(english.home);
     final help = find.byTooltip(english.howToPlay);
     final settings = tester.getRect(find.byTooltip(english.settings));
     expect(settings.left, tester.getRect(homeButton).right);
-    expect(settings.right, tester.getRect(help).left);
-    expect(controls.right - tester.getRect(help).right, 30);
+    final deck = tester.getRect(find.byTooltip(english.deck).hitTestable());
+    expect(deck.size, const Size.square(48));
+    expect(settings.right, lessThan(deck.left));
+    expect(deck.right, tester.getRect(help).left);
     final hearts = paintedIcon(TrailArt.life);
     expect(hearts, findsNWidgets(LifePool.capacity));
     final heartRow = tester
@@ -1608,7 +1673,9 @@ void main() {
         .getRect(homeButton)
         .expandToInclude(tester.getRect(help));
     expect(heartRow.center.dx, closeTo(navigation.center.dx, .01));
-    expect(heartRow.top, greaterThan(navigation.bottom));
+    expect(heartRow.center.dy, closeTo(navigation.center.dy, .01));
+    expect(heartRow.left, greaterThanOrEqualTo(settings.right));
+    expect(heartRow.right, lessThanOrEqualTo(deck.left));
     await tester.tap(help);
     await tester.pumpAndSettle();
     expect(find.text(english.elementTrace), findsOneWidget);
@@ -1619,28 +1686,27 @@ void main() {
     expect(chapter, findsOneWidget);
     final fragments = find.descendant(
       of: find.byTooltip(english.openFoolCard),
-      matching: paintedIcon(TrailArt.cards),
+      matching: paintedIcon(TrailArt.arcana),
     );
     expect(fragments.hitTestable(), findsOneWidget);
     expect(
       tester.getCenter(fragments).dy,
-      tester.getCenter(find.text(english.foolChapter)).dy,
+      closeTo(tester.getCenter(find.text(english.foolChapter)).dy, .01),
     );
     expect(tester.getRect(fragments).height, 34);
     final subtitle = find.text(english.foolPrologueSubtitle);
-    expect(tester.widget<Text>(subtitle).style!.fontSize, 21);
+    expect(tester.widget<Text>(subtitle).style!.fontSize, 18);
     expect(
       tester.getTopLeft(subtitle).dy,
       greaterThan(tester.getBottomLeft(fragments).dy),
     );
     final plaqueBounds = tester.getRect(chapter);
-    expect(plaqueBounds.left, greaterThan(tester.getRect(help).right));
-    expect(plaqueBounds.right, closeTo(353, .01));
-    expect(plaqueBounds.top, controls.top);
-    expect(plaqueBounds.bottom, controls.bottom);
+    expect(plaqueBounds.left, closeTo(navigation.left, .01));
+    expect(plaqueBounds.right, closeTo(navigation.right, .01));
+    expect(plaqueBounds.bottom, lessThan(navigation.top));
     final trail = find.byKey(const Key('campaign-trail'));
     final trailBounds = tester.getRect(trail);
-    final join = tester.getRect(chapter).bottomCenter + const Offset(0, 5);
+    final join = navigation.bottomCenter + const Offset(0, 5);
     final scroll = tester
         .widget<SingleChildScrollView>(find.byType(SingleChildScrollView))
         .controller!;
@@ -1668,7 +1734,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(fragments);
     await tester.pumpAndSettle();
-    expect(find.byKey(const Key('fool-fragment-target')), findsOneWidget);
+    expect(find.byKey(const Key('arcana-fragment-target')), findsOneWidget);
     expect(find.text(english.foolFragments(0, 10)), findsOneWidget);
     final panel = tester.getRect(find.byType(DialogPanel));
     expect(panel.width, greaterThan(218));
@@ -1680,7 +1746,7 @@ void main() {
       matching: find.text(english.foolChapter),
     );
     final target = tester.getRect(
-      find.byKey(const Key('fool-fragment-target')),
+      find.byKey(const Key('arcana-fragment-target')),
     );
     expect(tester.getBottomLeft(journeyTitle).dy, lessThan(target.top));
     expect(count.dy, greaterThan(target.bottom));
@@ -1865,7 +1931,7 @@ void main() {
       tester.getCenter(find.byTooltip(english.howToPlay)).dy,
       closeTo(plaque.center.dy, .01),
     );
-    expect(edgePanels, findsNothing);
+    expect(find.byTooltip(english.deck), findsNothing);
     final backButton = tester.getRect(find.byTooltip(english.returnToPath));
     final helpButton = tester.getRect(find.byTooltip(english.howToPlay));
     expect(backButton.right, closeTo(plaque.left, .01));
@@ -2478,7 +2544,7 @@ void main() {
     }
   });
 
-  testWidgets('centers the hearts and countdown below campaign controls', (
+  testWidgets('centers the hearts and countdown between Path controls', (
     tester,
   ) async {
     tester.view.physicalSize = const Size(320, 640);
@@ -2517,6 +2583,7 @@ void main() {
     Iterable<double?> sizes() =>
         tester.widgetList<PaintedIcon>(hearts).map((icon) => icon.size);
     void expectCentered({required bool refilling}) {
+      expect(find.byTooltip(english.deck).hitTestable(), findsOneWidget);
       final navigation = tester
           .getRect(home)
           .expandToInclude(tester.getRect(help));
@@ -2528,7 +2595,17 @@ void main() {
           .getRect(hearts.first)
           .expandToInclude(tester.getRect(hearts.last));
       expect(row.center.dx, closeTo(center.dx, .01));
-      expect(row.top, greaterThan(navigation.bottom));
+      expect(center.dy, closeTo(navigation.center.dy, .01));
+      expect(
+        row.left,
+        greaterThanOrEqualTo(
+          tester.getTopRight(find.byTooltip(english.settings)).dx,
+        ),
+      );
+      expect(
+        row.right,
+        lessThanOrEqualTo(tester.getTopLeft(find.byTooltip(english.deck)).dx),
+      );
       expect(row.height, closeTo(22, .01));
       if (refilling) {
         final caption = tester.getRect(countdown);

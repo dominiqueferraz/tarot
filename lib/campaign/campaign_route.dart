@@ -29,7 +29,7 @@ class _CurrentStopRing extends CustomPainter {
 
 const _pathCardIconSize = 34.0;
 final _pathSubtitleStyle = labelType.copyWith(
-  fontSize: 21,
+  fontSize: 18,
   height: 1.12,
   letterSpacing: .15,
 );
@@ -136,14 +136,12 @@ class _TrailPainter extends CustomPainter {
     required this.scroll,
     required this.puzzles,
     required this.progress,
-    required this.titleCenter,
   }) : super(repaint: scroll);
 
   final ChapterPalette? chapter;
   final ScrollController scroll;
   final List<PuzzleDefinition> puzzles;
   final CampaignProgress progress;
-  final double titleCenter;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -155,12 +153,12 @@ class _TrailPainter extends CustomPainter {
     final mapInset = (size.width - route.width) / 2;
     final visibleTop = scroll.position.maxScrollExtent - scroll.offset;
     final visibleBottom = visibleTop + viewportHeight;
-    final title = Offset(titleCenter - mapInset, -_mapHeaderGap - 12);
-    final titleReveal = (1 - visibleTop / _trailFadeDepth).clamp(0.0, 1.0);
+    final header = Offset(route.width / 2, -_mapHeaderGap);
+    final headerReveal = (1 - visibleTop / _trailFadeDepth).clamp(0.0, 1.0);
     final fadeTop =
         visibleTop +
         _mountainBand(viewportHeight, visibleTop) -
-        titleReveal * (_mapHeaderGap + _trailFadeDepth + 24);
+        headerReveal * (_mapHeaderGap + _trailFadeDepth + 24);
     final first = route.stops.first;
     final points = [
       Offset(route.width * .075, first.dy + route.lowerMargin * .32),
@@ -169,12 +167,12 @@ class _TrailPainter extends CustomPainter {
         if (i + 1 < route.stops.length)
           route.project(route.bendAfter(i), visibleTop),
       ],
-      Offset(title.dx, title.dy + 38),
+      Offset(header.dx, header.dy + 26),
     ];
 
     canvas.save();
     canvas.clipRect(
-      Rect.fromLTRB(0, viewportTop + title.dy, size.width, size.height),
+      Rect.fromLTRB(0, viewportTop + header.dy, size.width, size.height),
     );
     canvas.translate(mapInset, viewportTop - visibleTop);
     for (var i = 0; i < points.length - 1; i++) {
@@ -193,7 +191,7 @@ class _TrailPainter extends CustomPainter {
       final segment = Path()
         ..moveTo(from.dx, from.dy)
         ..cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, to.dx, to.dy);
-      if (last) segment.lineTo(title.dx, title.dy);
+      if (last) segment.lineTo(header.dx, header.dy);
       _drawTrail(
         canvas,
         segment,
@@ -212,7 +210,6 @@ class _TrailPainter extends CustomPainter {
   bool shouldRepaint(_TrailPainter oldDelegate) =>
       oldDelegate.chapter != chapter ||
       oldDelegate.progress != progress ||
-      oldDelegate.titleCenter != titleCenter ||
       oldDelegate.puzzles != puzzles ||
       oldDelegate.scroll != scroll;
 }

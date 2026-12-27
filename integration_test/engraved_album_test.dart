@@ -9,46 +9,61 @@ import 'package:tarot_squared/main.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('opens the earned engravings from the Path', (tester) async {
-    final catalog = PuzzleCatalog.parse(
-      await rootBundle.loadString('assets/puzzles/elements.json'),
-    );
-    await tester.pumpWidget(
-      TarotSquaredApp(
-        initialLanguage: 'en',
-        catalog: catalog,
-        artwork: await Artwork.load(),
-        unlockedPuzzle: '050',
-      ),
-    );
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Play'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const Key('view-fool-journey')));
-    await tester.pumpAndSettle();
-    expect(
-      tester
-          .widgetList<CardArtwork>(find.byType(CardArtwork))
-          .map((art) => art.asset),
-      DisplayCard.values.take(2).map(CardEdition.engraved.majorArt),
-    );
-    final pictures = find.descendant(
-      of: find.byType(CardArtwork),
-      matching: find.byType(RawImage),
-    );
-    for (var i = 0; i < 100; i++) {
-      await tester.pump(const Duration(milliseconds: 50));
-      if (tester
-          .widgetList<RawImage>(pictures)
-          .every((image) => image.image != null)) {
-        break;
+  testWidgets(
+    'Deck shows both earned engravings and the Path shows only the Magician',
+    (tester) async {
+      final catalog = PuzzleCatalog.parse(
+        await rootBundle.loadString('assets/puzzles/elements.json'),
+      );
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          initialLanguage: 'en',
+          catalog: catalog,
+          artwork: await Artwork.load(),
+          unlockedPuzzle: '050',
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Deck'), findsNothing);
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Deck'));
+      await tester.pumpAndSettle();
+      expect(find.text('Trump album'), findsOneWidget);
+      expect(
+        tester
+            .widgetList<CardArtwork>(find.byType(CardArtwork))
+            .map((art) => art.asset),
+        DisplayCard.values.take(2).map(CardEdition.engraved.majorArt),
+      );
+      final pictures = find.descendant(
+        of: find.byType(CardArtwork),
+        matching: find.byType(RawImage),
+      );
+      for (var i = 0; i < 100; i++) {
+        await tester.pump(const Duration(milliseconds: 50));
+        if (tester
+            .widgetList<RawImage>(pictures)
+            .every((image) => image.image != null)) {
+          break;
+        }
       }
-    }
-    expect(pictures, findsNWidgets(2));
-    for (final picture in tester.widgetList<RawImage>(pictures)) {
-      expect(picture.image, isNotNull);
-    }
-  });
+      expect(pictures, findsNWidgets(2));
+      for (final picture in tester.widgetList<RawImage>(pictures)) {
+        expect(picture.image, isNotNull);
+      }
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('view-fool-journey')));
+      await tester.pumpAndSettle();
+      expect(find.text('Trump album'), findsNothing);
+      expect(find.byType(CardArtwork), findsOneWidget);
+      expect(
+        tester.widget<DisplayCardFace>(find.byType(DisplayCardFace)).card,
+        DisplayCard.magician,
+      );
+    },
+  );
 
   testWidgets('saved Magician fragments appear on her engraving', (
     tester,

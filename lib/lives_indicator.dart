@@ -115,7 +115,10 @@ class LifeStatus extends StatelessWidget {
             ),
         ];
         final hearts = onPath
-            ? Row(mainAxisSize: MainAxisSize.min, spacing: 5, children: icons)
+            ? Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [for (final icon in icons) Flexible(child: icon)],
+              )
             : Wrap(
                 alignment: WrapAlignment.center,
                 spacing: 8,
@@ -125,9 +128,7 @@ class LifeStatus extends StatelessWidget {
         final heartRow = Semantics(
           label: strings.livesRemaining(remaining, LifePool.capacity),
           excludeSemantics: true,
-          child: onPath
-              ? FittedBox(fit: BoxFit.scaleDown, child: hearts)
-              : hearts,
+          child: hearts,
         );
         if (!showCountdown) return heartRow;
         return Column(

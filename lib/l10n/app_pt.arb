@@ -818,6 +818,8 @@
   "moon": "A Lua",
   "winterMagician": "A Maga",
   "winterCity": "Nevasca na cartola",
+  "deck": "Baralho",
+  "emptyDeck": "Conclua o nível {level} para ganhar sua primeira carta.",
   "trumpAlbum": "Álbum de trunfos",
   "magicianCard": "O Mago",
   "deckType": "Tipo de baralho",

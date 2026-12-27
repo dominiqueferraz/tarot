@@ -818,6 +818,8 @@
   "moon": "La Luna",
   "winterMagician": "La Maga",
   "winterCity": "Ventisca en la chistera",
+  "deck": "Mazo",
+  "emptyDeck": "Completa el nivel {level} para conseguir tu primera carta.",
   "trumpAlbum": "Álbum de triunfos",
   "magicianCard": "El Mago",
   "deckType": "Tipo de baraja",
