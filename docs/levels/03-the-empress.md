@@ -10,6 +10,17 @@ At Orchard Gate she extends her sceptre toward a pear branch. She climbs the sta
 
 **Eaglet · [winning routes](README.md#companion-playtests).** 076 (16 / 21 / 27 moves) · 084 (14 / 19 / 22 moves) · 089 (17 / 16 / 17 / 19 / 19 moves) · 100 (17 / 18 / 19 moves).
 
+## Vine trial
+
+Run `bin/flutter run --target lib/vine_trial.dart` with the usual device options. This session starts with 082 unlocked and keeps progress in memory. The [trial catalog](../../lib/fool/vine_trial_catalog.dart) substitutes [vines](../mechanics.md#playable-orchard) for fences on the two introductory deals only. The normal entry point retains the authored deals below.
+
+| Deal | Opening decision | [Replay evidence](../../test/vine_replays.dart) in paid moves | Blind clears by group |
+|---|---|---|---|
+| 081 | Clear B5–B6 to free the Cup, then close the rectangle. The top branches remain a threat. | Clear 12 ★★★, rectangle cascade 12 ★★★, alternate 13, recovery 32, last move 38, loss 38 | 253 and 255 of 256 |
+| 082 | Scoring E2–E3 lets a branch spread. Clearing F2–F3 instead cuts the branch on F1. | Clear 18 ★★★, recovery 26, Magician on move one 27, last move 28, loss 28 | 200 and 210 of 256 |
+
+The two groups played through 082 in campaign order with adaptive pace and random free-play supplies. These are simulations. The [rules and replay tests](../../test/vine_trial_test.dart) and [move-order audit](../../test/element_move_orders_test.dart) check both deals. The [touch replay](../../integration_test/orchard_vines_test.dart) exercises blocked input, growth, the cascade and the return to the path on an iPhone 17e simulator and an Android API 37 tablet emulator with the engraved deck. Audio and haptic checks use automated wave and impact assertions. Physical feedback has not been assessed by hand.
+
 ## Authored playtest deals
 
 Each place has a fixed opening, shoreline and supply of four suits. Only numbered boards add ordinary blanks and non-target ranks. The table gives the errand, goals and opening decision. The catalog supplies the quantities and refills. [Playable catalog](../../assets/puzzles/elements.json)

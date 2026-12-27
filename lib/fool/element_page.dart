@@ -1300,7 +1300,7 @@ class _ElementPageState extends State<ElementPage>
   );
 
   bool _visit(int cell, {Duration? sampledAt}) {
-    if (deal.stains.contains(cell)) return false;
+    if (deal.vines.contains(cell) || deal.stains.contains(cell)) return false;
     if (path.isEmpty) {
       _companionHintDismissed = true;
       _feedback.update(null);
@@ -1481,6 +1481,8 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '061' => s.archiveFiveRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
       s.orchardCopperHint,
+    _ when deal.level.vines.isNotEmpty =>
+      deal.moves == 0 ? s.orchardVineHint : s.orchardVineOpen,
     _ when widget.puzzle.id == '081' =>
       deal.level.roots.isNotEmpty
           ? s.orchardRootHint
@@ -2159,7 +2161,7 @@ class _ElementPageState extends State<ElementPage>
       if (tiles[cell] == ElementTile.bell) {
         return path.length >= 2 && deal.inspect([...path, cell]) != null;
       }
-      if (deal.stains.contains(cell)) return false;
+      if (deal.vines.contains(cell) || deal.stains.contains(cell)) return false;
       if (path.isNotEmpty && deal.fenced(path.last, cell)) return false;
       return (deal.isFlight(cell) &&
               path.isNotEmpty &&
@@ -2345,6 +2347,10 @@ class _ElementPageState extends State<ElementPage>
         currentRefill?.wallStrength[i] ?? deal.wallStrengthAt(i);
     ElementTile shapeAt(int i) =>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
+    final vines = currentRefill?.vines ?? deal.vines;
+    Widget behindVine(int i, Widget card) => vines.contains(i)
+        ? Opacity(opacity: _OrchardVine.cardOpacity, child: card)
+        : card;
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
     ElementTile? growthAt(int i) =>
@@ -2472,6 +2478,7 @@ class _ElementPageState extends State<ElementPage>
 
     String cellName(int i) {
       var label = pieceName(i);
+      if (vines.contains(i)) return s.labelWithDetail(label, s.orchardVineHeld);
       if (deal.enclosedByFence(i)) {
         return s.labelWithDetail(label, s.orchardFenceHeld);
       }
@@ -2640,6 +2647,7 @@ class _ElementPageState extends State<ElementPage>
           (at.dy / pitch).floor(),
         );
         if (cell == null ||
+            deal.vines.contains(cell) ||
             deal.stains.contains(cell) ||
             deal.board[cell] == ElementTile.water && !deal.isAnimal(cell)) {
           return ignored('blocked');
@@ -2836,66 +2844,74 @@ class _ElementPageState extends State<ElementPage>
                               ),
                               child: Padding(
                                 padding: EdgeInsets.all(pitch * .10),
-                                child: firing != null
-                                    ? _firingGlyph(i, pitch, firing!, queued[i])
-                                    : traceOpacity[i] != null
-                                    ? FadeTransition(
-                                        key: ValueKey(
-                                          'escort-${size.cellLabel(i)}',
-                                        ),
-                                        opacity: traceOpacity[i]!,
-                                        child: ElementGlyph(
-                                          shapeAt(i),
+                                child: behindVine(
+                                  i,
+                                  firing != null
+                                      ? _firingGlyph(
+                                          i,
+                                          pitch,
+                                          firing!,
+                                          queued[i],
+                                        )
+                                      : traceOpacity[i] != null
+                                      ? FadeTransition(
+                                          key: ValueKey(
+                                            'escort-${size.cellLabel(i)}',
+                                          ),
+                                          opacity: traceOpacity[i]!,
+                                          child: ElementGlyph(
+                                            shapeAt(i),
+                                            widget.artwork,
+                                            facing: deal.facing[i] ?? 0,
+                                          ),
+                                        )
+                                      : orderedCards.contains(i)
+                                      ? CustomPaint(
+                                          key: ValueKey(
+                                            'order-preview-${size.cellLabel(i)}',
+                                          ),
+                                          foregroundPainter: _CardCharge(
+                                            const AlwaysStoppedAnimation(0),
+                                            .85,
+                                            .85,
+                                            false,
+                                          ),
+                                          child: ElementGlyph(
+                                            tiles[i],
+                                            widget.artwork,
+                                          ),
+                                        )
+                                      : growthAt(i) != null
+                                      ? ElementGlyph(
+                                          growthAt(i)!,
                                           widget.artwork,
-                                          facing: deal.facing[i] ?? 0,
-                                        ),
-                                      )
-                                    : orderedCards.contains(i)
-                                    ? CustomPaint(
-                                        key: ValueKey(
-                                          'order-preview-${size.cellLabel(i)}',
-                                        ),
-                                        foregroundPainter: _CardCharge(
-                                          const AlwaysStoppedAnimation(0),
-                                          .85,
-                                          .85,
-                                          false,
-                                        ),
-                                        child: ElementGlyph(
-                                          tiles[i],
-                                          widget.artwork,
-                                        ),
-                                      )
-                                    : growthAt(i) != null
-                                    ? ElementGlyph(
-                                        growthAt(i)!,
-                                        widget.artwork,
-                                        key: ValueKey(
-                                          growthAt(i) == ElementTile.nugget
-                                              ? 'nugget-preview-${size.cellLabel(i)}'
-                                              : 'grow-preview-${size.cellLabel(i)}',
-                                        ),
-                                      )
-                                    : lift && areaPreview.contains(i)
-                                    ? TweenAnimationBuilder<double>(
-                                        tween: Tween(begin: 1, end: 1.12),
-                                        duration: GameMotion.durationOf(
-                                          context,
-                                          const Duration(milliseconds: 220),
-                                        ),
-                                        curve: Curves.easeOutCubic,
-                                        builder: (_, scale, child) =>
-                                            Transform.scale(
-                                              scale: scale,
-                                              child: child,
-                                            ),
-                                        child: ElementGlyph(
-                                          shapeAt(i),
-                                          widget.artwork,
-                                          facing: deal.facing[i] ?? 0,
-                                        ),
-                                      )
-                                    : _settlingGlyph(i, pitch, shapeAt(i)),
+                                          key: ValueKey(
+                                            growthAt(i) == ElementTile.nugget
+                                                ? 'nugget-preview-${size.cellLabel(i)}'
+                                                : 'grow-preview-${size.cellLabel(i)}',
+                                          ),
+                                        )
+                                      : lift && areaPreview.contains(i)
+                                      ? TweenAnimationBuilder<double>(
+                                          tween: Tween(begin: 1, end: 1.12),
+                                          duration: GameMotion.durationOf(
+                                            context,
+                                            const Duration(milliseconds: 220),
+                                          ),
+                                          curve: Curves.easeOutCubic,
+                                          builder: (_, scale, child) =>
+                                              Transform.scale(
+                                                scale: scale,
+                                                child: child,
+                                              ),
+                                          child: ElementGlyph(
+                                            shapeAt(i),
+                                            widget.artwork,
+                                            facing: deal.facing[i] ?? 0,
+                                          ),
+                                        )
+                                      : _settlingGlyph(i, pitch, shapeAt(i)),
+                                ),
                               ),
                             ),
                     ),
@@ -3079,6 +3095,15 @@ class _ElementPageState extends State<ElementPage>
                     child: FlowingInk(
                       InkPool(size, deal.stains, warnings),
                       pitch,
+                    ),
+                  ),
+                ),
+              if (vines.isNotEmpty)
+                Positioned.fill(
+                  key: const ValueKey('board-vines'),
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _OrchardVine(size, vines, pitch),
                     ),
                   ),
                 ),

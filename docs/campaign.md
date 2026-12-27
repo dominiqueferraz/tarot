@@ -87,7 +87,7 @@ The Empress is a masculine-presenting Arab trans woman who rules the royal orcha
 |---|---|
 | 076 | Meet the eaglet. |
 | 077 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
-| 081 | [Growing fences](mechanics.md#playable-orchard) |
+| 081 | [Growing fences](mechanics.md#playable-orchard) · the separate [vine trial](levels/03-the-empress.md#vine-trial) uses this same slot |
 | 086 | Rank Six and its long diagonals |
 | 091 | The Empress and Grow. Award the trump on the first clear. |
 | 096 | Press blank and its fixed firing position |

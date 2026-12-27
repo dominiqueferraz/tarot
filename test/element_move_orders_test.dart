@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
+import 'package:tarot_squared/fool/vine_trial_catalog.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
@@ -11,6 +12,7 @@ import 'chariot_replays.dart';
 import 'companion_replays.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
+import 'vine_replays.dart';
 
 typedef _OrderSwap = ({
   int turn,
@@ -119,7 +121,9 @@ class _MoveOrders {
   _MoveOrders(this.puzzle);
   final PuzzleDefinition puzzle;
   late final reference = _parse(
-    _refillOrders[puzzle.id] ??
+    (puzzle.elements.vines.isEmpty
+            ? _refillOrders[puzzle.id]
+            : vineReplays[puzzle.id]!['clear']) ??
         chariotMoveOrders[puzzle.id] ??
         companionMoveOrders[puzzle.id] ??
         companionReplays[puzzle.id]?.first ??
@@ -263,7 +267,11 @@ class _MoveOrders {
     if (companionReplays[puzzle.id] case final routes?) {
       yield* routes.map(_parse);
     } else {
-      for (final entry in elementReplays[puzzle.id]!.entries) {
+      for (final entry
+          in (puzzle.elements.vines.isEmpty
+                  ? elementReplays
+                  : vineReplays)[puzzle.id]!
+              .entries) {
         if (entry.key != 'loss') yield _parse(entry.value);
       }
     }
@@ -410,6 +418,19 @@ void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
+  final trial = vineTrialCatalog(
+    File(PuzzleCatalog.assetPath).readAsStringSync(),
+  );
+  for (final puzzle in trial.puzzles.where(
+    (p) => p.elements.vines.isNotEmpty,
+  )) {
+    test('vine trial ${puzzle.id} allows different winning orders', () {
+      final audit = _MoveOrders(puzzle)..check();
+      expect(audit.unverifiedTurns, isEmpty);
+      expect(audit.swap, isNotNull);
+      audit.checkGoalOrder();
+    });
+  }
   final rows = <String>[], routes = <String>[];
   for (final puzzle in catalog.puzzles) {
     test('${puzzle.id} clears with different free-play move orders', () {

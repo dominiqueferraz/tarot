@@ -2,7 +2,7 @@ part of 'element_deal.dart';
 
 extension _ElementGravity on ElementDeal {
   void _turn(BoardTurn turn) {
-    for (final cells in [rooted, presses, stains]) {
+    for (final cells in [rooted, presses, stains, vines]) {
       final moved = cells.map(turn.cell).toList();
       cells
         ..clear()
@@ -64,6 +64,7 @@ extension _ElementGravity on ElementDeal {
       clear,
       escortEnd: tail == null && leadsCompanion(stroke) ? path.last : null,
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
+      vineHits: stroke.resolutions.lastOrNull?.vineHits ?? const {},
       expired: level.archive ? const {} : _ageBeforeFall(survivors),
       destinations: destinations,
       stoneDamage: stroke.stoneDamage,
@@ -105,7 +106,9 @@ extension _ElementGravity on ElementDeal {
       if (board[i] != ElementTile.mercury) continue;
       int? pip;
       for (final j in size.neighbours(i)) {
-        if (board[j].pip && !rooted.contains(j)) pip ??= j;
+        if (board[j].pip && !vines.contains(j) && !rooted.contains(j)) {
+          pip ??= j;
+        }
         if (legacyInteractions &&
             board[j].grain &&
             (legacyMercury || !touchesSalt)) {
@@ -227,6 +230,7 @@ extension _ElementGravity on ElementDeal {
     Map<int, ElementTile> absorbed = const {},
     Map<int, int> ironHits = const {},
     Set<int> expired = const {},
+    Set<int> vineHits = const {},
     Map<int, int>? destinations,
   }) {
     final holes = {
@@ -351,6 +355,14 @@ extension _ElementGravity on ElementDeal {
       holes.remove(end);
       board[end] = board[path.first].filledCard(path.length - 1);
       if (presses.contains(end)) formedAt = end;
+    }
+    if (vines.isNotEmpty) {
+      vines.removeWhere(
+        (cell) =>
+            vineHits.contains(cell) ||
+            size.neighbours(cell).any(holes.contains),
+      );
+      held.addAll(vines);
     }
     rooted.removeAll(holes);
     if (fences.isNotEmpty) {

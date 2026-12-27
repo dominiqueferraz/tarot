@@ -993,6 +993,7 @@ Future<void> replayElementChapter(
   bool directionalOnly = false,
   bool bellsOnly = false,
   bool fencesOnly = false,
+  Map<String, String> referenceRoutes = const {},
   bool fastMode = GameMotion.defaultFast,
   bool inspectCascadeFrames = true,
   String? endAt,
@@ -1178,6 +1179,7 @@ Future<void> replayElementChapter(
     Future<ElementDeal> replay(String route) async {
       final deal = ElementDeal(puzzle);
       final steps =
+          referenceRoutes[puzzle.id] ??
           companionReplays[puzzle.id]?.first ??
           elementReplays[puzzle.id]![route]!;
       for (final move in steps.split(';')) {

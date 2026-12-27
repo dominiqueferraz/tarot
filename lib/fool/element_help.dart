@@ -6,6 +6,7 @@ class _HelpMove {
       beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
       ink = InkPool(deal.size, deal.stains, deal.inkWarnings),
+      beforeVines = Set.of(deal.vines),
       beforeFences = Set.of(deal.fences),
       beforeRoots = Set.of(deal.rooted),
       beforePresses = Set.of(deal.presses),
@@ -23,6 +24,7 @@ class _HelpMove {
     afterFacing = Map.of(deal.facing);
     bellHits = deal.progress[ElementTile.bell] ?? 0;
     after = List.of(deal.board);
+    afterVines = Set.of(deal.vines);
     afterFences = Set.of(deal.fences);
     afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
@@ -40,6 +42,8 @@ class _HelpMove {
   final ElementStroke stroke;
   final InkPool ink;
   final List<ElementTile> before;
+  final Set<int> beforeVines;
+  late final Set<int> afterVines;
   final Set<Fence> beforeFences;
   late final Set<Fence> afterFences;
   final Set<int> beforeRoots, beforePresses;
@@ -125,7 +129,10 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.textKey == PuzzleTextKey.orchard076 && deal.moves == 0)
             HelpMechanic.elementCopper,
-          if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementFence,
+          if (puzzle.id == '081' && deal.moves == 0)
+            deal.vines.isEmpty
+                ? HelpMechanic.elementFence
+                : HelpMechanic.elementVine,
           if (puzzle.id == "146") HelpMechanic.elementInk,
           if (action.resolutions.any(
             (wave) => wave.absorbed.containsValue(ElementTile.nugget),
@@ -306,6 +313,7 @@ class _ElementDemo extends StatelessWidget {
         : ((progress - .45) / .55).clamp(0.0, 1.0);
     final landed = time >= .85;
     final board = landed ? move.after : refill?.board ?? move.before;
+    final vines = landed ? move.afterVines : refill?.vines ?? move.beforeVines;
     final roots = landed ? move.afterRoots : refill?.rooted ?? move.beforeRoots;
     final presses = landed
         ? move.afterPresses
@@ -417,10 +425,11 @@ class _ElementDemo extends StatelessWidget {
                                   landed ? settle : fall,
                                 ),
                                 Opacity(
-                                  opacity:
-                                      board[i] != ElementTile.stone &&
-                                          !landed &&
-                                          clear.contains(i)
+                                  opacity: vines.contains(i)
+                                      ? _OrchardVine.cardOpacity
+                                      : board[i] != ElementTile.stone &&
+                                            !landed &&
+                                            clear.contains(i)
                                       ? 1 - phase
                                       : 1,
                                   child: board[i] == ElementTile.bell
@@ -486,6 +495,12 @@ class _ElementDemo extends StatelessWidget {
                               ),
                             ),
                           ),
+                    if (vines.isNotEmpty)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _OrchardVine(grid, vines, pitch),
+                        ),
+                      ),
                     if (move.beforeFences.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(

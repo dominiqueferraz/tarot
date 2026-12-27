@@ -36,6 +36,7 @@ enum HelpMechanic {
   elementCracked,
   elementCopper,
   elementFence,
+  elementVine,
   elementSix,
   elementEmperor,
   elementEmpress,
@@ -95,6 +96,7 @@ enum HelpMechanic {
       if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
       if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
         elementCopper,
+      if (level.vines.isNotEmpty) elementVine,
       if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
       if (level.hasGold) elementGold,
@@ -150,6 +152,7 @@ enum HelpMechanic {
         madeRank == rank || deal.board.any((tile) => tile.rank == rank);
     return {
       if (deal.board.any((tile) => tile.isCopper)) elementCopper,
+      if (deal.level.vines.isNotEmpty) elementVine,
       if (deal.fences.isNotEmpty) elementFence,
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,

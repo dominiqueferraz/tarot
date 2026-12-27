@@ -152,7 +152,12 @@ extension _ElementRefillSupply on ElementDeal {
       if (shape.diamond || !_matching(shape)) continue;
       for (final cell in shape.path.take(4)) {
         final pip = board[cell];
-        if (!pip.pip || pip == before[cell] || rooted.contains(cell)) continue;
+        if (!pip.pip ||
+            pip == before[cell] ||
+            vines.contains(cell) ||
+            rooted.contains(cell)) {
+          continue;
+        }
         for (var step = 1; step <= 3; step++) {
           board[cell] = ElementTile.values[(pip.index + step) % 4];
           if (!outlines.any((o) => o.path.contains(cell) && _matching(o))) {
@@ -177,7 +182,9 @@ extension _ElementRefillSupply on ElementDeal {
     if (outlines.any(_matching)) return;
     for (final cell in incoming) {
       final original = board[cell];
-      if (!original.pip || rooted.contains(cell)) continue;
+      if (!original.pip || vines.contains(cell) || rooted.contains(cell)) {
+        continue;
+      }
       final adjacent = size.neighbours(cell).where((i) => !fenced(cell, i));
       if (adjacent.any((i) => _extends([cell], i))) continue;
       for (final i in adjacent) {

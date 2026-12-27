@@ -178,7 +178,7 @@ View visible(
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)
-        (covered.contains(i) || d.stains.contains(i))
+        (covered.contains(i) || d.stains.contains(i) || d.vines.contains(i))
             ? Tile.water
             : t.visibleTile,
     ]),

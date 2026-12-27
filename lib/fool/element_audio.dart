@@ -132,6 +132,22 @@ BoardSound? _detail(
     return BoardSound.bell;
   }
   if (wave?.echoOrigin != null) return BoardSound.rite;
+  final vines = wave?.refillBefore?.vines ?? deal.vines;
+  if (vines.isNotEmpty) {
+    final cleared = wave?.disappearing ?? move.cells;
+    if (wave?.vineHits.isNotEmpty == true ||
+        vines.any(
+          (i) => deal.size
+              .neighbours(i)
+              .any(
+                (j) =>
+                    cleared.contains(j) &&
+                    !(move.kind == ElementMove.make && j == move.path.last),
+              ),
+        )) {
+      return BoardSound.root;
+    }
+  }
   if (move.kind
       case ElementMove.renew ||
           ElementMove.transmute ||

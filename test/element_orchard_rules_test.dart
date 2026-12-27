@@ -74,6 +74,93 @@ void main() {
 
   List<int> route(String s) => s.split(' ').map(at).toList();
 
+  test(
+    'a vine blocks tracing, reserve placement, outlines, fills and taps',
+    () {
+      final d = fixture({'D2': '_', 'F5': 'W2'})
+        ..vines.addAll(route('C3 D2 F5'));
+      for (final move in [
+        'B3 C3',
+        'C3 D3',
+        'A3 E3 E5 A5 A3',
+        'B2 C2 D2',
+        'F5',
+      ]) {
+        expect(d.inspect(route(move)), isNull, reason: move);
+        expect(d.play(route(move)), isFalse);
+      }
+      expect(d.canPlaceArcana(at('C3')), isFalse);
+      expect(d.options().any((m) => d.inspect(m.path) == null), isFalse);
+      expect(d.moves, 0);
+      expect(d.vines, hasLength(3));
+    },
+  );
+
+  test(
+    'a trapped card stays through falls and releases on a neighbouring clear',
+    () {
+      final d = fixture({'C3': 'W', 'C2': 'O', 'D3': 'O'})..vines.add(at('C3'));
+      expect(d.play(route('C6 D6')), isTrue);
+      expect(d.board[at('C3')], ElementTile.wand);
+      expect(d.vines, hasLength(2));
+      final side = ['C4 D4', 'C4 B4', 'B3 B4', 'D4 D5'].firstWhere(
+        (s) =>
+            d.inspect(route(s)) != null &&
+            route(s).any(size.neighbours(at('C3')).contains),
+      );
+      expect(d.play(route(side)), isTrue);
+      expect(d.vines, isNot(contains(at('C3'))));
+      expect(d.vines.length, lessThan(2));
+    },
+  );
+
+  test('a direct blast frees a numbered card without firing it', () {
+    final d = fixture({'C6': 'W2', 'D6': 'C3'})..vines.add(at('D6'));
+    final m = d.inspect(route('C6'))!;
+    expect(m.resolutions.single.vineHits, {at('D6')});
+    expect(m.resolutions.single.disappearing, isNot(contains(at('D6'))));
+    expect(d.play(m.path), isTrue);
+    expect(d.vines, isEmpty);
+    expect(d.board[at('D6')], ElementTile.cup3);
+    expect(d.inspect(route('D6')), isNotNull);
+  });
+
+  test('later chain waves cut several branches and silence growth', () {
+    final d = fixture({'A6': 'W2', 'B6': 'W4'})
+      ..vines.addAll(route('D6 B4 F1'));
+    final m = d.inspect(route('A6'))!;
+    final waves = CascadeSounds(82).stroke(d, m, Duration.zero);
+    expect(waves.first.detail?.sound, isNot(BoardSound.root));
+    expect(waves.last.detail?.sound, BoardSound.root);
+    expect(reducedWave(waves).detail?.sound, BoardSound.root);
+    expect(m.resolutions.last.vineHits, route('D6 B4').toSet());
+    expect(d.vines, hasLength(3));
+    expect(d.play(m.path), isTrue);
+    expect(d.vines, {at('F1')});
+  });
+
+  test('one adjacent branch grows deterministically and favours a goal', () {
+    final puzzle = fixture({'C2': 'W'}, goals: const {'W': 5}).puzzle;
+    var wands = 0;
+    for (var seed = 1; seed <= 100; seed++) {
+      ElementDeal start() =>
+          ElementDeal(puzzle, refillSeed: seed)..vines.add(at('C3'));
+      final d = start(), other = start();
+      final m = d.inspect(route('E6 F6'))!;
+      expect(
+        CascadeSounds(82).stroke(d, m, Duration.zero).single.detail?.sound,
+        isNot(BoardSound.root),
+      );
+      expect(d.play(m.path), isTrue);
+      expect(other.play(m.path), isTrue);
+      expect(d.vines, other.vines);
+      final next = d.vines.difference({at('C3')}).single;
+      expect(size.neighbours(at('C3')), contains(next));
+      if (next == at('C2')) wands++;
+    }
+    expect(wands, greaterThan(35));
+  });
+
   test('a rail blocks both directions, long outlines and blank fills', () {
     final d = fixture({'D2': '_'}, fences: ['C2 D2', 'B3 C3']);
     for (final text in ['B3 C3', 'C3 B3', 'B2 C2 D2', 'A3 E3 E5 A5 A3']) {

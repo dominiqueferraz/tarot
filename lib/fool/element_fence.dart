@@ -2,6 +2,9 @@ part of 'element_deal.dart';
 
 extension OrchardFence on ElementDeal {
   bool fenced(int a, int b) {
+    if (vines.isNotEmpty && (vines.contains(a) || vines.contains(b))) {
+      return true;
+    }
     if (fences.isEmpty) return false;
     if (fences.contains(fenceBetween(a, b))) return true;
     if ((size.columnOf(a) - size.columnOf(b)).abs() != 1 ||

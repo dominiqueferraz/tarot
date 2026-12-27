@@ -292,7 +292,7 @@ extension ElementCascade on ElementDeal {
   }
 
   Iterable<int> get _numberedCells => board.indexed
-      .where((entry) => entry.$2.numbered)
+      .where((entry) => entry.$2.numbered && !vines.contains(entry.$1))
       .map((entry) => entry.$1);
 
   ElementRefill _refillFrame(List<int> armed, Map<int, int> falls) => (
@@ -301,6 +301,7 @@ extension ElementCascade on ElementDeal {
     wallStrength: Map.of(_wallStrength),
     rooted: Set.of(rooted),
     fences: Set.of(fences),
+    vines: Set.of(vines),
     presses: Set.of(presses),
     armed: List.of(armed),
     progress: Map.of(progress),
@@ -484,6 +485,21 @@ extension ElementCascade on ElementDeal {
         active._scatterGold(targets, firingCard?.rank ?? 2, absorbed);
       }
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
+      final vineHits = active.vines.isEmpty
+          ? const <int>{}
+          : active.vines
+                .where(
+                  (i) =>
+                      targets.contains(i) ||
+                      absorbed.containsKey(i) ||
+                      footprint.contains(i),
+                )
+                .toSet();
+      if (vineHits.isNotEmpty) {
+        targets.removeAll(vineHits);
+        absorbed.removeWhere((i, _) => vineHits.contains(i));
+        pending.removeWhere(vineHits.contains);
+      }
       final clear = <int>{
         ?origin,
         if (kind == ElementMove.order && stages.isEmpty) path.first,
@@ -544,6 +560,7 @@ extension ElementCascade on ElementDeal {
         blocked: paths?.blocked ?? false,
         origin: kind == ElementMove.sweep && isShape ? path.first : origin,
         targets: targets,
+        vineHits: vineHits,
         footprint: footprint,
         absorbed: absorbed,
         disappearing: disappearing,
@@ -581,6 +598,7 @@ extension ElementCascade on ElementDeal {
         clear,
         escortEnd: isShape && isAnimal(path.first) ? path.last : null,
         absorbed: absorbed,
+        vineHits: vineHits,
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
         refill: !finishing || stages.length <= 3,
@@ -651,6 +669,9 @@ extension ElementCascade on ElementDeal {
     _home = other._home;
     partnerMoved = other.partnerMoved;
     board.setAll(0, other.board);
+    vines
+      ..clear()
+      ..addAll(other.vines);
     fences
       ..clear()
       ..addAll(other.fences);

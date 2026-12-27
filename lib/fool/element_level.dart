@@ -296,6 +296,10 @@ class ElementLevel {
     this.stones = const {},
     this.triangles = const {},
   ]) : fences = _readFences(data['fences'] as List?, size, tiles),
+       vines = Set.unmodifiable({
+         for (final label in data['vines'] as List? ?? const [])
+           size.parseCell(label as String),
+       }),
        roots = Set.unmodifiable({
          for (final (cell, tile) in tiles.indexed)
            if (tile.rooted) cell,
@@ -599,6 +603,7 @@ class ElementLevel {
               for (final (a, b) in source.fences)
                 fenceBetween(turn.cell(a), turn.cell(b)),
             },
+      vines = turn == null ? source.vines : source.vines.map(turn.cell).toSet(),
       roots = turn == null ? source.roots : source.roots.map(turn.cell).toSet(),
       guide = source.guide,
       suggestions = source.suggestions;
@@ -715,6 +720,7 @@ class ElementLevel {
       silverEvery > 0 || opening.contains(ElementTile.silver);
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
   final Set<Fence> fences;
+  final Set<int> vines;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)

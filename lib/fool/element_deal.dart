@@ -13,6 +13,7 @@ part 'element_refill.dart';
 part 'element_recovery.dart';
 part 'element_gravity.dart';
 part 'element_fence.dart';
+part 'element_vine.dart';
 
 enum ElementMove {
   rectangle,
@@ -40,6 +41,7 @@ typedef ElementRefill = ({
   Map<int, int> wallStrength,
   Set<int> rooted,
   Set<Fence> fences,
+  Set<int> vines,
   Set<int> presses,
   List<int> armed,
   Map<ElementTile, int> progress,
@@ -52,6 +54,7 @@ typedef ElementResolution = ({
   List<List<int>> reflectedPaths,
   bool blocked,
   Set<int> targets,
+  Set<int> vineHits,
   Set<int> footprint,
   Set<int> disappearing,
   Map<int, ElementTile> absorbed,
@@ -103,6 +106,7 @@ class ElementStroke {
     final wave = resolutions[index];
     final impact = {
       ...wave.targets,
+      ...wave.vineHits,
       ...wave.absorbed.keys,
       ...wave.disappearing,
     };
@@ -202,6 +206,7 @@ class ElementDeal {
        _masked = puzzle.masked,
        board = [...puzzle.elements.opening],
        fences = Set.of(puzzle.elements.fences),
+       vines = Set.of(puzzle.elements.vines),
        rooted = Set.of(puzzle.elements.roots),
        presses = Set.of(puzzle.elements.presses),
        _wallStrength = Map.of(puzzle.elements.stones),
@@ -271,6 +276,7 @@ class ElementDeal {
 
   final List<ElementTile> board;
   final Set<Fence> fences;
+  final Set<int> vines;
   final Set<int> rooted, presses;
   final progress = <ElementTile, int>{};
   int moves = 0, arrivals = 0;
@@ -289,7 +295,7 @@ class ElementDeal {
 
   Set<int> get _ageingPieces => {
     for (var i = 0; i < board.length; i++)
-      if (board[i].agesAfterMove) i,
+      if (board[i].agesAfterMove && !vines.contains(i)) i,
   };
 
   Set<int> _ageBeforeFall(Set<int> survivors) {
@@ -477,6 +483,7 @@ class ElementDeal {
       cell >= 0 &&
       cell < board.length &&
       board[cell].pip &&
+      !vines.contains(cell) &&
       !stains.contains(cell) &&
       !rooted.contains(cell);
   int get freeMoves => math.max(0, moves - puzzle.compulsoryMoves);
@@ -564,6 +571,7 @@ class ElementDeal {
   bool _blocked(ElementOutline shape) =>
       hasBell && shape.onEdge(level.bellCell) ||
       fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
+      vines.any(shape.onEdge) ||
       stains.any(shape.onEdge) ||
       secondFoal != null && shape.onEdge(secondFoal!) ||
       level.harnesses.any(shape.onEdge) ||
@@ -663,7 +671,7 @@ class ElementDeal {
       board[path[index]] == ElementTile.mirror;
 
   bool canContinueElementStroke(List<int> path) {
-    if (_crossesFence(path)) return false;
+    if (path.any(vines.contains) || _crossesFence(path)) return false;
     final first = board[path.first];
     if (board[path.last] == ElementTile.bell) return inspect(path) != null;
     if (!first.traceableElement) {
@@ -864,7 +872,9 @@ class ElementDeal {
     final pips = <int>[], spare = <int>[];
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
-      if (rooted.contains(i) || presses.contains(i)) continue;
+      if (vines.contains(i) || rooted.contains(i) || presses.contains(i)) {
+        continue;
+      }
       if (tile.pip) {
         pips.add(i);
       } else if (tile != ElementTile.water &&
@@ -964,6 +974,7 @@ class ElementDeal {
           !board[i].directional &&
           board[i] != ElementTile.lead &&
           !rooted.contains(i) &&
+          !vines.contains(i) &&
           !enclosedByFence(i) &&
           !presses.contains(i))
         i,
@@ -1129,6 +1140,7 @@ class ElementDeal {
     if (path.isEmpty || path.any((i) => i < 0 || i >= board.length)) {
       return null;
     }
+    if (vines.isNotEmpty && path.any(vines.contains)) return null;
     if (stains.isNotEmpty &&
         path.any((i) => stains.contains(i) && board[i].pip)) {
       return null;
@@ -1423,6 +1435,7 @@ class ElementDeal {
                 targets: kind == ElementMove.renew
                     ? _shuffleCells.toSet()
                     : cells,
+                vineHits: const {},
                 footprint: cells,
                 absorbed: upgrades,
                 disappearing: {
@@ -1498,6 +1511,7 @@ class ElementDeal {
       }
     }
     for (var i = 0; i < board.length; i++) {
+      if (vines.contains(i)) continue;
       final tile = board[i];
       if (tile == ElementTile.wheel) {
         yield inspect([i, i])!;
@@ -1506,7 +1520,9 @@ class ElementDeal {
       if (tile == ElementTile.lovers) {
         for (var target = 0; target < board.length; target++) {
           if (board[target].numbered &&
+              !vines.contains(i) &&
               !enclosedByFence(i) &&
+              !vines.contains(target) &&
               !enclosedByFence(target)) {
             yield inspect([i, target])!;
           }
@@ -1671,6 +1687,7 @@ class ElementDeal {
         ? BoardTurn(size, clockwise: path.length == 2)
         : null;
     final warnings = stains.isEmpty ? null : inkWarnings;
+    final vineCount = vines.length;
     final railCount = fences.length;
     final incoming = _settleStroke(stroke, showSpread: showSpread);
     if (railCount > 0 && fences.length == railCount) _extendFence();
@@ -1828,6 +1845,7 @@ class ElementDeal {
         _restoreMove(incoming);
       }
     }
+    if (!finished && vineCount > 0 && vines.length == vineCount) _extendVine();
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -2078,6 +2096,7 @@ class ElementDeal {
             (p) =>
                 p.$1 != i &&
                 !rooted.contains(p.$1) &&
+                !vines.contains(p.$1) &&
                 !enclosedByFence(p.$1) &&
                 (preservePieces ? board[i].tracesWith(p.$2) : p.$2.pip),
           )
