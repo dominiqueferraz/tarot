@@ -112,12 +112,12 @@ void main() {
         expect(cue.handles.single, handle);
       }
 
-      Future<void> verifyAttack() async {
+      Future<void> verifyAttack(SoundHandle handle) async {
         await until(() {
-          final gain = engine.getVolume(loop);
+          final gain = engine.getVolume(handle);
           return gain > 0 && gain < musicGain() - .01;
         });
-        await until(() => (engine.getVolume(loop) - musicGain()).abs() < .001);
+        await until(() => (engine.getVolume(handle) - musicGain()).abs() < .001);
       }
 
       Future<void> verifyRelease(SoundHandle handle, double from) async {
@@ -127,7 +127,7 @@ void main() {
         });
       }
 
-      await verifyAttack();
+      await verifyAttack(loop);
       await verifyWrap(music);
       expect(engine.getGlobalVolume(), closeTo(.88, .001));
       audio.enter(115);
@@ -274,7 +274,7 @@ void main() {
       expect(engine.getPosition(loop), pausedAt);
       audio.foreground(true);
       await until(() => !engine.getPause(loop));
-      await verifyAttack();
+      await verifyAttack(loop);
       await until(() => engine.getPosition(loop) > pausedAt);
       if (defaultTargetPlatform == TargetPlatform.iOS) {
         audio.trace();
@@ -301,7 +301,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 100));
         expect(engine.getPause(loop), isTrue);
         audio.foreground(true);
-        await verifyAttack();
+        await verifyAttack(loop);
         await until(() => engine.getPosition(loop) > interruptedAt);
         expect(music.handles.single, loop);
 
@@ -320,7 +320,7 @@ void main() {
         expect(engine.getVolume(loop), 0);
         expect(engine.getPosition(loop), stoppedAt);
         await interruption(false);
-        await verifyAttack();
+        await verifyAttack(loop);
         await until(() => engine.getPosition(loop) > stoppedAt);
 
         await interruption(true);
@@ -347,20 +347,31 @@ void main() {
       audio.setLevels((music: 55, effects: 0));
       await until(() => source('the-fools-step')?.handles.isNotEmpty ?? false);
       expect(source('trace-complete')!.handles, isEmpty);
-      final checked = {track};
-      for (var phase = 1; phase <= 160; phase++) {
+      var previous = source('the-fools-step')!.handles.single;
+      await verifyAttack(previous);
+      final checked = {track, 'the-fools-step'};
+      await verifyWrap(source('the-fools-step')!);
+      final catalog = PuzzleCatalog.parse(
+        await rootBundle.loadString(PuzzleCatalog.assetPath),
+      );
+      for (final puzzle in catalog.puzzles) {
+        final phase = int.parse(puzzle.id);
         final name = campaignCue(phase)!;
         if (!checked.add(name)) continue;
         audio.enter(phase);
+        await verifyRelease(previous, musicGain());
         await until(() => source(name)?.handles.isNotEmpty ?? false);
+        previous = source(name)!.handles.single;
+        await verifyAttack(previous);
         await verifyWrap(source(name)!);
         expect(
           engine.activeSounds.where((s) => s.handles.isNotEmpty),
           hasLength(1),
         );
       }
-      final finalCue = campaignCue(160)!;
-      audio.enter(160);
+      final lastPhase = int.parse(catalog.puzzles.last.id);
+      final finalCue = campaignCue(lastPhase)!;
+      audio.enter(lastPhase);
       await until(() => source(finalCue)?.handles.isNotEmpty ?? false);
       final departing = source(finalCue)!.handles.single;
       audio.leave();

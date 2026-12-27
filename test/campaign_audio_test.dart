@@ -71,18 +71,18 @@ void main() {
         ('two-sets-of-hooves', 5),
         ('the-star-canopy', 5),
         ('harbour-dance', 5),
-        ('seven-measures', 5),
-        ('the-facing-page', 5),
-        ('the-rite', 5),
-        ('the-first-peal', 5),
-        ('quay-at-dusk', 5),
-        ('silver-in-the-margins', 5),
-        ('the-star-canopy', 5),
-        ('before-the-sign-is-lit', 5),
-        ('harbour-dance', 5),
-        ('seven-measures', 5),
-        ('the-facing-page', 5),
-        ('the-first-peal', 5),
+        ('light-change', 5),
+        ('touchstone', 5),
+        ('rolling-gold', 5),
+        ('the-keepers-seal', 5),
+        ('no-answer', 5),
+        ('silver-thread', 5),
+        ('the-spare-key', 5),
+        ('beacon-turning', 5),
+        ('high-tide', 5),
+        ('brass-guard', 5),
+        ('escapement', 5),
+        ('sun-hand', 5),
       ])
         ...List.filled(count, name),
     ];
@@ -498,6 +498,18 @@ void main() {
     expect(pope.phrase(8).map((n) => n.semitones), [-2, 0, 3, 0, -2, 3, 5, 3]);
     expect(pope.phrase(3).map((n) => n.semitones), [0, -2, 3]);
     expect(CascadeSounds(1).phrase(3).last.semitones, 5);
+  });
+
+  test('board phrases share the key of each chapter score', () {
+    for (final (start, key) in [
+      (181, CascadeKey.dm),
+      (201, CascadeKey.em),
+      (221, CascadeKey.g),
+    ]) {
+      for (var phase = start; phase < start + 20; phase++) {
+        expect(campaignMusic(phase)!.$2, key, reason: 'Level $phase');
+      }
+    }
   });
 
   test('phrases follow key changes and reset when the loop wraps', () {
