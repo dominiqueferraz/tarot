@@ -2,8 +2,21 @@ import '../campaign/cascade_audio.dart';
 import 'companion_motion.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
+import 'hatch_slide.dart';
 
 typedef WaveAudio = ({BoardNote lead, BoardNote? detail});
+
+WaveAudio reducedWave(List<WaveAudio> waves) {
+  final opening = waves.first.lead;
+  final lead = switch (opening.sound) {
+    BoardSound.ceramic || BoardSound.bubble => waves.last.lead,
+    _ => opening,
+  };
+  return (
+    lead: lead,
+    detail: waves.map((wave) => wave.detail).nonNulls.firstOrNull,
+  );
+}
 
 extension ElementAudio on CascadeSounds {
   List<WaveAudio> stroke(
@@ -15,9 +28,11 @@ extension ElementAudio on CascadeSounds {
     final opening = switch (move.kind) {
       ElementMove.rectangle => BoardSound.shape,
       ElementMove.diamond => BoardSound.diamond,
-      ElementMove.tap when start == ElementTile.antimony => BoardSound.crystal,
+      ElementMove.tap when start == ElementTile.antimony => BoardSound.antimony,
       ElementMove.tap => BoardSound.card,
       ElementMove.crackFire => BoardSound.crack,
+      ElementMove.make when deal.board[move.path.last].stamped =>
+        BoardSound.stamp,
       ElementMove.make =>
         deal.presses.contains(move.path.last)
             ? BoardSound.press
@@ -27,7 +42,11 @@ extension ElementAudio on CascadeSounds {
         ElementTile.sulfur => BoardSound.sulfur,
         ElementTile.mercury => BoardSound.mercury,
         ElementTile.copperOre => BoardSound.copper,
-        ElementTile.phosphorus => BoardSound.crystal,
+        ElementTile.nugget => BoardSound.nugget,
+        ElementTile.phosphorus =>
+          move.path.any((i) => deal.board[i] == ElementTile.phosphorusBlack)
+              ? BoardSound.flash
+              : BoardSound.phosphorus,
         _ => BoardSound.trace,
       },
       ElementMove.spark => BoardSound.spark,
@@ -37,10 +56,11 @@ extension ElementAudio on CascadeSounds {
         start == ElementTile.popessRow
             ? BoardSound.sweepRow
             : BoardSound.sweepColumn,
-      ElementMove.equalize || ElementMove.grow => BoardSound.grow,
+      ElementMove.equalize => BoardSound.equalize,
+      ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
-      ElementMove.revolution => BoardSound.turn,
-      ElementMove.solitude => BoardSound.silver,
+      ElementMove.revolution => BoardSound.revolution,
+      ElementMove.solitude => BoardSound.solitude,
       ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
     };
@@ -59,17 +79,13 @@ extension ElementAudio on CascadeSounds {
           : effect(
               opening,
               position,
-              degree: opening == BoardSound.card ? (rank - 2).clamp(0, 4) : 2,
-              gain: switch ((opening, rank)) {
-                (BoardSound.card, 7) => 1.12,
-                (BoardSound.card, 8) => 1.2,
-                _ => 1,
-              },
+              degree: opening == BoardSound.card ? (rank - 2) % 5 : 2,
+              octave: opening == BoardSound.card && rank >= 7 ? 1 : 0,
             );
-      final detail = _detail(deal, move, wave, board, index);
+      final detail = _detail(deal, move, wave, board, index, lead.sound);
       return (
         lead: lead,
-        detail: detail == null || detail == lead.sound
+        detail: detail == null
             ? null
             : effect(detail, position, layer: SoundLayer.detail),
       );
@@ -108,44 +124,69 @@ BoardSound? _detail(
   ElementResolution? wave,
   List<ElementTile> board,
   int index,
+  BoardSound lead,
 ) {
-  if (wave?.absorbed.containsValue(ElementTile.nugget) == true) {
-    return BoardSound.ingot;
-  }
   if (wave?.echoOrigin != null) return BoardSound.rite;
-  final presses = wave?.refillBefore?.presses ?? deal.presses;
-  if (presses.contains(wave?.origin)) return BoardSound.press;
-  if (index == 0 && move.kind == ElementMove.renew) return null;
-  if (index == 0 && move.path.any((i) => board[i] == ElementTile.wild)) {
-    return BoardSound.wild;
+  if (move.kind
+      case ElementMove.renew ||
+          ElementMove.transmute ||
+          ElementMove.grow ||
+          ElementMove.equalize ||
+          ElementMove.revolution) {
+    return null;
   }
+  final presses = wave?.refillBefore?.presses ?? deal.presses;
   final roots = wave?.refillBefore?.rooted ?? deal.rooted;
   final targets = wave?.targets ?? move.cells;
-  final hits = <BoardSound>{};
+  final hits = <BoardSound>{
+    if (presses.contains(wave?.origin)) BoardSound.press,
+    if (index == 0 && move.path.any((i) => board[i] == ElementTile.wild))
+      BoardSound.wild,
+    if (wave?.blocked == true) BoardSound.block,
+    if (wave?.reflectedPaths.isNotEmpty == true) BoardSound.reflect,
+    if (wave?.absorbed.containsValue(ElementTile.nugget) == true)
+      BoardSound.gold,
+    if (wave?.absorbed.keys.any((i) => board[i].stamped) == true)
+      BoardSound.stamp,
+    if (wave?.absorbed.keys.any((i) => board[i] == ElementTile.blank) == true)
+      BoardSound.absorb,
+    if (index == move.resolutions.length - 1 && move.burnouts.isNotEmpty)
+      BoardSound.burn,
+  };
   for (final cell in targets) {
     final tile = board[cell];
-    final gone = wave?.disappearing.contains(cell) ?? true;
-    if (tile == ElementTile.nugget) return BoardSound.mint;
-    if (tile == ElementTile.silver) return BoardSound.silver;
+    final gone =
+        wave?.disappearing.contains(cell) ??
+        (tile != ElementTile.stone ||
+            deal.wallStrengthAt(cell) <= move.stoneDamage);
+    if (tile == ElementTile.nugget) hits.add(BoardSound.nugget);
+    if (tile == ElementTile.silver) hits.add(BoardSound.silver);
     if (tile == ElementTile.tin) hits.add(BoardSound.tin);
     if (tile.isIron) hits.add(gone ? BoardSound.breakIron : BoardSound.bend);
     if (tile == ElementTile.stone) {
       hits.add(gone ? BoardSound.breakStone : BoardSound.stone);
     }
-    if (tile.frozen || tile == ElementTile.mirror) hits.add(BoardSound.ice);
-    if (tile == ElementTile.shield) hits.add(BoardSound.breakIron);
+    if (tile.frozen) hits.add(BoardSound.ice);
+    if (tile == ElementTile.mirror) hits.add(BoardSound.shatter);
+    if (tile == ElementTile.shield) hits.add(BoardSound.shield);
+    if (tile == ElementTile.cogwheel) hits.add(BoardSound.cogwheel);
+    if (tile == ElementTile.antimony) hits.add(BoardSound.antimony);
     if (roots.contains(cell) && gone) hits.add(BoardSound.root);
     if (tile == ElementTile.wild) hits.add(BoardSound.wild);
     if (tile.grain) hits.add(gone ? BoardSound.salt : BoardSound.chip);
-    if (tile.isPhosphorus) hits.add(BoardSound.crystal);
+    if (tile.isPhosphorus) {
+      hits.add(
+        tile == ElementTile.phosphorusBlack
+            ? BoardSound.flash
+            : BoardSound.phosphorus,
+      );
+    }
     if (tile.isSulfur) hits.add(BoardSound.sulfur);
     if (tile.isCopper) hits.add(BoardSound.copper);
     if (tile == ElementTile.mercury) hits.add(BoardSound.mercury);
   }
-  if (wave != null && wave.absorbed.isNotEmpty) hits.add(BoardSound.absorb);
-  if (index == move.resolutions.length - 1 && move.burnouts.isNotEmpty) {
-    hits.add(BoardSound.burn);
-  }
+  hits.remove(lead);
+  if (lead == BoardSound.flash) hits.remove(BoardSound.phosphorus);
   return _accents.where(hits.contains).firstOrNull;
 }
 
@@ -153,7 +194,16 @@ const _accents = [
   BoardSound.rite,
   BoardSound.silver,
   BoardSound.tin,
+  BoardSound.shatter,
+  BoardSound.shield,
+  BoardSound.cogwheel,
+  BoardSound.reflect,
+  BoardSound.antimony,
+  BoardSound.gold,
+  BoardSound.nugget,
+  BoardSound.stamp,
   BoardSound.press,
+  BoardSound.block,
   BoardSound.breakIron,
   BoardSound.breakStone,
   BoardSound.ice,
@@ -161,7 +211,8 @@ const _accents = [
   BoardSound.absorb,
   BoardSound.bend,
   BoardSound.stone,
-  BoardSound.crystal,
+  BoardSound.flash,
+  BoardSound.phosphorus,
   BoardSound.chip,
   BoardSound.burn,
   BoardSound.wild,
@@ -183,7 +234,24 @@ int remainingLeadRows(ElementDeal deal) {
 BoardSound? leadLanding(ElementDeal deal, int previousRows) =>
     remainingLeadRows(deal) < previousRows ? BoardSound.leadDrop : null;
 
+Set<int> inkBeforeFall(ElementDeal deal, ElementStroke move) {
+  if (deal.stains.isEmpty) return const {};
+  if (move.kind != ElementMove.revolution) return {...deal.stains};
+  final turn = BoardTurn(deal.size, clockwise: move.path.length == 2);
+  return deal.stains.map(turn.cell).toSet();
+}
+
+BoardSound? inkSound(Set<int> before, Set<int> after) {
+  if (before.any((cell) => !after.contains(cell))) return BoardSound.wash;
+  if (after.length > before.length) return BoardSound.ink;
+  return null;
+}
+
 BoardSound? settlementSound(ElementDeal deal) {
+  if (deal.level.crossesHatch(deal.fallRows)) return BoardSound.slide;
+  if (deal.facing.keys.any((i) => deal.board[i] != ElementTile.shield)) {
+    return BoardSound.ratchet;
+  }
   final aged = deal.lastAged;
   if (aged.contains(ElementTile.coin)) return BoardSound.mint;
   if (aged.contains(ElementTile.crystal)) return BoardSound.crystal;
@@ -212,7 +280,7 @@ class CompanionSounds {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
     Companion.magpie => BoardSound.magpieCall,
-    Companion.squirrel => BoardSound.crystal,
+    Companion.squirrel => BoardSound.squirrelChirp,
     Companion.moth => BoardSound.mothArrival,
     Companion.owlet => BoardSound.owlHoot,
     Companion.eaglet => BoardSound.eagleCall,

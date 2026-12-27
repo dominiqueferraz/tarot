@@ -206,6 +206,14 @@ class _Sound {
       case BoardSound.fill:
         brush(0, .14, 320, 1600, 1.8, crest: .7);
         pluck(.089, d, .18, .63);
+      case BoardSound.stamp:
+        brush(0, .074, 200, 2600, 1.8, crest: .12);
+        tone(0, 225, .105, .9, end: 102);
+        pluck(.056, d * 2, .12, .46);
+      case BoardSound.slide:
+        brush(0, .135, 650, 3100, 1, crest: .65);
+        brush(.085, .115, 210, 1400, .8);
+        tone(.125, 385, .09, .22, end: 195);
       case BoardSound.crack:
         grains(0, 6, .058, 1270);
         tone(.039, 198, .125, .64, end: 88);
@@ -252,6 +260,22 @@ class _Sound {
           tone(at, d * ratio * 1.012, .32, .4 / ratio, attack: .068, decay: 2);
         }
         brush(0, .44, 270, 1320, .58, crest: .48);
+      case BoardSound.equalize:
+        for (final ratio in [.75, 1.25]) {
+          tone(0, d * ratio, .24, .8, end: d * (2 - ratio), decay: 1.6);
+        }
+        bell(.12, d * 2, .32, level: .55, partial: 2);
+      case BoardSound.solitude:
+        brush(0, .37, 410, 1720, .58, crest: .32);
+        tone(.035, d * 2, .52, .84, attack: .046, decay: 3.5);
+        tone(.035, d * 4, .29, .19, attack: .034);
+      case BoardSound.revolution:
+        brush(0, .405, 85, 1290, 1.7, crest: .57);
+        for (final at in [0.0, .081, .14, .19, .236, .29, .36]) {
+          tone(at, 418, .07, .47, end: 208);
+          brush(at, .04, 390, 3100, 1, crest: .12);
+        }
+        tone(.36, 165, .154, 1, end: 88);
       case BoardSound.order:
         for (final at in [0.0, .142]) {
           tone(at, 186, .192, 1, end: 83, attack: .002);
@@ -307,6 +331,34 @@ class _Sound {
         brush(0, .265, 55, 1200, 2.5, crest: .085);
         grains(.018, 8, .13, 580);
         drop(.145, 243, .5);
+      case BoardSound.ink:
+        brush(0, .245, 130, 980, 1.8, crest: .68);
+        tone(.034, 325, .216, .54, end: 86, attack: .034, decay: 2);
+        drop(.165, 146, .34);
+      case BoardSound.wash:
+        brush(0, .22, 450, 3200, 1.6, crest: .19);
+        tone(0, 187, .148, .42, end: 561);
+        drop(.051, 324, .28);
+      case BoardSound.gold:
+        tone(0, 240, .14, .85, end: 104);
+        grains(.012, 9, .12, 1100, length: .058);
+        for (final (i, ratio) in [1.0, 1.5, 2.0].indexed) {
+          bell(.044 + .053 * i, d * ratio, .21, level: .65, partial: 3.1);
+        }
+      case BoardSound.nugget:
+        bell(0, d * 2, .19, partial: 3.1);
+        pluck(.051, d * 3, .12, .53);
+      case BoardSound.phosphorus:
+        tone(0, d * 1.5, .192, .8, end: d * 3, attack: .012, decay: 2.1);
+        brush(.016, .14, 900, 4600, .47, crest: .72);
+      case BoardSound.flash:
+        brush(0, .17, 720, 4800, 1.1, crest: .14);
+        grains(.019, 8, .091, 1810);
+        bell(0, d * 3, .28, partial: 2.1);
+      case BoardSound.antimony:
+        tone(0, d * .75, .164, .84, end: d * 5, decay: 1.7);
+        brush(0, .146, 690, 4350, 1, crest: .7);
+        bell(.129, d * 3, .193, level: .57);
       case BoardSound.copper:
         bell(0, d, .24, partial: 2.43);
         brush(0, .04, 100, 1750, .96, crest: .19);
@@ -331,6 +383,30 @@ class _Sound {
         tone(.002, 176, .103, .55, end: 82);
         if (sound == BoardSound.breakStone) {
           grains(.034, 14, .172, 378, length: .044);
+        }
+      case BoardSound.block:
+        brush(0, .068, 150, 1610, 1.4, crest: .1);
+        tone(0, 270, .104, .93, end: 176);
+        tone(0, 680, .067, .26);
+      case BoardSound.shield:
+        bell(0, 238, .28, partial: 3.82);
+        brush(0, .074, 160, 2700, 1.6, crest: .13);
+        tone(.054, 152, .17, .68, end: 68);
+      case BoardSound.reflect:
+        tone(0, d * 2, .084, .71, end: d * 5, decay: 2);
+        tone(.058, d * 5, .133, .59, end: d * 2, decay: 2);
+      case BoardSound.shatter:
+        bell(0, d * 4, .102, partial: 1.64);
+        grains(.012, 19, .194, 2460, length: .071);
+        brush(.009, .224, 670, 5200, 1.12, crest: .13);
+      case BoardSound.ratchet || BoardSound.cogwheel:
+        for (final at in [0.0, .041, .093]) {
+          brush(at, .045, 280, 3100, 1.2, crest: .1);
+          tone(at, 545, .055, .56, end: 355);
+        }
+        if (sound == BoardSound.cogwheel) {
+          bell(.101, 193, .214, partial: 3.5);
+          grains(.115, 6, .106, 610, length: .04);
         }
       case BoardSound.ice:
         tone(0, 974, .092, .69, end: 1500);
@@ -410,6 +486,11 @@ class _Sound {
           brush(start, .075, 1450, 5100, .6, crest: .36);
         }
         tone(.09, 1350, .24, .47, end: 1340, decay: 4);
+      case BoardSound.squirrelChirp:
+        for (final start in [0.0, .093]) {
+          voice(start, .078, 1610, 1870, 1030, buzz: .19, flutter: 38);
+          brush(start, .068, 1500, 4900, .4);
+        }
       case BoardSound.magpieCall:
         for (final start in [0.0, .085, .17]) {
           voice(start, .071, 1170, 1620, 890, buzz: .4, flutter: 32);

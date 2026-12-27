@@ -99,6 +99,33 @@ The [moth journeys](09-the-hermit.md#replay-checks) and [squirrel journeys](10-w
 
 Don't copy catalog numbers into these notes. A note says what a level asks of the player and why it exists.
 
+## Sound effects and haptics
+
+**For every level.** Existing mechanics carry their feedback into any deal. Use the shared [campaign audio rules](../product-requirements.md#campaign-audio) and [haptic rules](../product-requirements.md#one-scene-one-puzzle-state). Keep sound IDs and vibration settings out of the puzzle catalog.
+
+1. Check that the level falls within a [campaign music range](../../lib/campaign/cascade_audio.dart). A missing range also disables board sounds during play. When extending the campaign, map the new levels to a loop and key and extend the [catalog audio test](../../test/campaign_audio_test.dart).
+2. Follow the lesson, suggestion or reference clear. Identify the committed move, the outcome and the wave or landing that causes it. For example, on 176 the Two at G6 reflects off H6. Expect a reflection and a surviving Mirror. A trace ending on the glass should shatter it instead.
+3. Try a hold and a cancellation. Neither should trigger the resolution cue. Replay with reduced motion, with effects muted and with haptics disabled separately. Record the route and any device coverage gaps with the [level validation evidence](../product-requirements.md#level-validation).
+
+**For a new approved interaction.** Decide which outcomes need distinct feedback, which can reuse an existing cue and which stay silent. Document the decision in the product requirements. Implement it once for every level that can produce the event.
+
+| Event | Where to implement it |
+|---|---|
+| Accepted move or trump | Choose the opening sound in [ElementAudio.stroke](../../lib/fool/element_audio.dart). |
+| Obstacle, element or repeat | Read the [resolved wave](../../lib/fool/element_cascade.dart) and its pre-hit board in `_detail`. Use the actual result, including blocked shots and surviving pieces. Register the sound in `_accents` and test its priority against competing hits. |
+| Fall, spread or companion | Use the settlement or spread helpers or `CompanionSounds` in [element_audio.dart](../../lib/fool/element_audio.dart). Deliver the cue at the corresponding stage in [ElementPage](../../lib/fool/element_page.dart). |
+| New sound or impact | Add a unique `BoardSound` in [cascade_audio.dart](../../lib/campaign/cascade_audio.dart), synthesize it in [effect_synth.dart](../../lib/campaign/effect_synth.dart) and choose its strength in [BoardFeedback](../../lib/fool/shape_feedback.dart). Use the existing move, wave or event callback so the haptics switch works with audio muted. |
+
+**Regression checks.** Add a replay assertion for the intended cue and a case where it must be absent. If a board changes, confirm the test move still produces the required outcome. Check the selected accent in both normal and reduced motion, one impact per hit wave and cancellation of queued pulses. Run the relevant checks alongside the level tests.
+
+```sh
+bin/flutter analyze
+bin/test test/campaign_audio_test.dart
+bin/test test/element_board_ui_test.dart --name 'impact|haptic|reduced motion spaces'
+```
+
+For playback changes, run `bin/test integration_test/campaign_audio_test.dart --flavor 'Tarot Squared' -d <device-id>` on a separate test iPhone simulator. Omit the flavor on Android. Verify vibration strength and feel on physical hardware.
+
 ## Mechanic rotation
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.

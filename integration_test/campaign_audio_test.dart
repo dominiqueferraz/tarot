@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart' show Slider, SizedBox;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_audio.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/main.dart';
@@ -209,6 +210,24 @@ void main() {
         BoardSound.grow,
         BoardSound.silver,
         BoardSound.attraction,
+        BoardSound.stamp,
+        BoardSound.slide,
+        BoardSound.block,
+        BoardSound.shield,
+        BoardSound.reflect,
+        BoardSound.shatter,
+        BoardSound.cogwheel,
+        BoardSound.ratchet,
+        BoardSound.wash,
+        BoardSound.ink,
+        BoardSound.gold,
+        BoardSound.nugget,
+        BoardSound.equalize,
+        BoardSound.phosphorus,
+        BoardSound.flash,
+        BoardSound.solitude,
+        BoardSound.antimony,
+        BoardSound.revolution,
         BoardSound.clear,
         BoardSound.fail,
       ]) {
@@ -417,31 +436,51 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     await until(() => !engine.isInitialized);
   });
-  testWidgets('the Rite takes priority over Tin during the cascade on 136', (
-    tester,
-  ) async {
+  Future<ElementDeal> openAudioDeal(WidgetTester tester, String id) async {
     final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
-    final puzzle = catalog.puzzles.firstWhere((p) => p.id == '136');
+    final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
     await tester.pumpWidget(
       TarotSquaredApp(
         initialCardEdition: CardEdition.engraved,
         initialLanguage: 'en',
         initialFastMode: false,
         initialVolumes: (music: 35, effects: 45),
-        unlockedPuzzle: puzzle.id,
+        unlockedPuzzle: id,
         artwork: await Artwork.load(),
         catalog: catalog,
       ),
     );
     await tester.pumpAndSettle();
-    await openPhase(tester, puzzle.id);
-    await until(() => source(BoardSound.diamondClose.asset) != null);
+    await openPhase(tester, id);
+    await until(() => source(BoardSound.squirrelChirp.asset) != null);
+    return ElementDeal(puzzle);
+  }
+
+  Future<void> fire(WidgetTester tester, ElementDeal deal, int cell) async {
     final board = tester.getRect(find.byKey(const Key('element-board')));
-    final pitch = board.width / puzzle.size.columns;
-    await tester.tapAt(board.topLeft + Offset(1.5 * pitch, 3.5 * pitch));
+    final pitch = board.width / deal.size.columns;
+    await tester.tapAt(
+      board.topLeft +
+          Offset(deal.size.columnOf(cell) + .5, deal.size.rowOf(cell) + .5) *
+              pitch,
+    );
     await tester.pump();
+  }
+
+  testWidgets('the Rite takes priority over Tin during the guided cascade', (
+    tester,
+  ) async {
+    final deal = await openAudioDeal(tester, '131');
+    final path = deal.lesson!;
+    final waves = deal.inspect(path)!.resolutions;
+    expect(
+      waves.first.targets.map((i) => deal.board[i]),
+      contains(ElementTile.tin),
+    );
+    expect(waves[1].echoOrigin, path.single);
+    await fire(tester, deal, path.single);
     await until(() => source('ceramic-pop')!.handles.isNotEmpty);
     expect(source('tin')!.handles, isEmpty);
     expect(source('ceramic-pop')!.handles, hasLength(1));
@@ -449,10 +488,36 @@ void main() {
       await tester.pump(const Duration(milliseconds: 20));
     }
     expect(source('rite')!.handles, hasLength(1));
-    expect(source('bubble-end')!.handles, hasLength(1));
-    expect(source('the-first-peal')!.handles, hasLength(1));
+    expect(
+      source(waves.length == 2 ? 'bubble-end' : 'bubble-pop')!.handles,
+      hasLength(1),
+    );
+    expect(source(campaignCue(131)!)!.handles, hasLength(1));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await until(() => !engine.isInitialized);
   });
+
+  testWidgets(
+    'a reflected Two plays a single glass reply without breaking it',
+    (tester) async {
+      final deal = await openAudioDeal(tester, '176');
+      final cell = deal.level.suggestions.first.single;
+      expect(
+        deal.inspect([cell])!.resolutions.first.reflectedPaths,
+        isNotEmpty,
+      );
+      await fire(tester, deal, cell);
+      final reflection = source(BoardSound.reflect.asset)!;
+      await until(() => reflection.handles.isNotEmpty);
+      expect(
+        engine.getVolume(reflection.handles.single),
+        closeTo(sliderGain(45) * SoundLayer.detail.gain, .001),
+      );
+      expect(source(BoardSound.shatter.asset)!.handles, isEmpty);
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await until(() => !engine.isInitialized);
+    },
+  );
 }

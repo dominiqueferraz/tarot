@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:collection';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -7,6 +8,62 @@ import '../campaign/cascade_audio.dart';
 import 'stroke.dart';
 
 enum BoardImpact { move, soft, shape, medium, heavy }
+
+BoardImpact _impact(BoardSound? sound) => switch (sound) {
+  BoardSound.breakStone ||
+  BoardSound.breakIron ||
+  BoardSound.shield ||
+  BoardSound.cogwheel ||
+  BoardSound.gold ||
+  BoardSound.order ||
+  BoardSound.advance ||
+  BoardSound.revolution ||
+  BoardSound.leadDrop ||
+  BoardSound.explosion => BoardImpact.heavy,
+  BoardSound.block ||
+  BoardSound.stone ||
+  BoardSound.bend ||
+  BoardSound.shatter ||
+  BoardSound.ice ||
+  BoardSound.root ||
+  BoardSound.press ||
+  BoardSound.stamp ||
+  BoardSound.crack ||
+  BoardSound.antimony ||
+  BoardSound.flash ||
+  BoardSound.spark ||
+  BoardSound.ingot ||
+  BoardSound.rite ||
+  BoardSound.grow ||
+  BoardSound.equalize ||
+  BoardSound.transmute ||
+  BoardSound.attraction ||
+  BoardSound.sweepRow ||
+  BoardSound.sweepColumn ||
+  BoardSound.award => BoardImpact.medium,
+  BoardSound.reflect ||
+  BoardSound.phosphorus ||
+  BoardSound.chip ||
+  BoardSound.wild ||
+  BoardSound.absorb ||
+  BoardSound.tin ||
+  BoardSound.silver ||
+  BoardSound.nugget ||
+  BoardSound.slide ||
+  BoardSound.wash ||
+  BoardSound.ink ||
+  BoardSound.spread ||
+  BoardSound.burn ||
+  BoardSound.kindle ||
+  BoardSound.melt ||
+  BoardSound.crystal ||
+  BoardSound.mint ||
+  BoardSound.copper ||
+  BoardSound.mercury ||
+  BoardSound.sulfur ||
+  BoardSound.salt => BoardImpact.move,
+  _ => BoardImpact.soft,
+};
 
 class BoardFeedback {
   BoardFeedback(this.onClose);
@@ -18,7 +75,7 @@ class BoardFeedback {
   bool _enabled = true;
   Timer? _releaseTimer;
   Timer? _cascadeTimer;
-  int _pendingWaves = 0;
+  final _pendingWaves = Queue<BoardSound?>();
 
   set enabled(bool value) {
     _enabled = value;
@@ -28,7 +85,7 @@ class BoardFeedback {
   void _cancelPulses() {
     _releaseTimer?.cancel();
     _cascadeTimer?.cancel();
-    _pendingWaves = 0;
+    _pendingWaves.clear();
   }
 
   void dispose() => _cancelPulses();
@@ -90,8 +147,22 @@ class BoardFeedback {
     BoardImpact.heavy => HapticFeedback.heavyImpact(),
   };
 
-  void move([Map<String, Object>? timing]) =>
-      _send(BoardImpact.move, 'move', timing);
+  void move({
+    Map<String, Object>? timing,
+    BoardSound? lead,
+    BoardSound? detail,
+  }) {
+    final impact = switch ((_impact(lead), _impact(detail))) {
+      (BoardImpact.heavy, _) || (_, BoardImpact.heavy) => BoardImpact.heavy,
+      (BoardImpact.medium, _) || (_, BoardImpact.medium) => BoardImpact.medium,
+      _ when lead == BoardSound.solitude || lead == BoardSound.shuffle =>
+        BoardImpact.soft,
+      _ => BoardImpact.move,
+    };
+    _send(impact, 'move', timing);
+  }
+
+  void event(BoardSound sound) => _send(_impact(sound), sound.name);
 
   void card() {
     if (defaultTargetPlatform == TargetPlatform.iOS) {
@@ -99,23 +170,22 @@ class BoardFeedback {
     }
   }
 
-  void pulse() => _send(BoardImpact.soft, 'wave');
+  void pulse([BoardSound? accent]) => _send(_impact(accent), 'wave');
 
-  void reducedMotionCascade(int waves) {
-    if (!_enabled || waves <= 0) return;
-    _pendingWaves += waves;
+  void reducedMotionCascade(Iterable<BoardSound?> waves) {
+    if (!_enabled) return;
+    _pendingWaves.addAll(waves);
     _scheduleWave();
   }
 
   void _scheduleWave() {
-    if (_pendingWaves == 0 ||
+    if (_pendingWaves.isEmpty ||
         (_releaseTimer?.isActive ?? false) ||
         (_cascadeTimer?.isActive ?? false)) {
       return;
     }
     _cascadeTimer = Timer(_pulseSpacing, () {
-      _pendingWaves--;
-      pulse();
+      pulse(_pendingWaves.removeFirst());
       _scheduleWave();
     });
   }

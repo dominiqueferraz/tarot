@@ -242,6 +242,99 @@ void main() {
     });
   }
 
+  test('the guided moves keep their own material and power cues', () {
+    for (final (phase, sound) in [
+      (41, BoardSound.stamp),
+      (56, BoardSound.shield),
+      (131, BoardSound.rite),
+      (176, BoardSound.reflect),
+      (182, BoardSound.gold),
+      (191, BoardSound.equalize),
+      (202, BoardSound.flash),
+      (206, BoardSound.cogwheel),
+      (211, BoardSound.solitude),
+      (222, BoardSound.antimony),
+      (231, BoardSound.revolution),
+    ]) {
+      final deal = ElementDeal(catalog.puzzles[phase - 1]);
+      final player = CascadeSounds(phase);
+      final routes = deal.lesson == null
+          ? deal.level.suggestions
+          : [deal.lesson!];
+      expect(routes, isNotEmpty);
+      for (final path in routes) {
+        final move = deal.inspect(path)!;
+        final wave = reducedWave(player.stroke(deal, move, Duration.zero));
+        if (path == routes.last) {
+          expect(
+            [wave.lead.sound, wave.detail?.sound],
+            contains(sound),
+            reason: 'Level $phase',
+          );
+          if (sound == BoardSound.equalize) expect(wave.detail, isNull);
+        }
+        expect(deal.play(path), isTrue);
+      }
+    }
+  });
+
+  test('directional hits distinguish blocks, reflections and breaks', () {
+    final deal = ElementDeal(catalog.puzzles.first);
+    deal.board.fillRange(0, deal.board.length, ElementTile.wand);
+    final player = CascadeSounds(1);
+    BoardSound? detail(List<int> path) => player
+        .stroke(deal, deal.inspect(path)!, Duration.zero)
+        .single
+        .detail
+        ?.sound;
+    deal.board[1] = ElementTile.wand2;
+    for (final (tile, sound) in [
+      (ElementTile.shield, BoardSound.shield),
+      (ElementTile.cogwheel, BoardSound.cogwheel),
+      (ElementTile.mirror, BoardSound.reflect),
+    ]) {
+      deal.board[2] = tile;
+      deal.facing[2] = 1;
+      expect(detail([1]), BoardSound.block);
+      deal.facing[2] = 3;
+      expect(detail([1]), sound);
+      expect(deal.board[2], tile);
+    }
+    deal.board[1] = ElementTile.wand;
+    expect(detail([0, 1, 2]), BoardSound.shatter);
+    expect(detail([0, 1]), isNull);
+  });
+
+  test('an untouched Ink pool turning with the board stays quiet', () {
+    final deal = ElementDeal(catalog.puzzles.first);
+    deal.board[0] = ElementTile.wheel;
+    deal.stains.add(1);
+    for (final path in [
+      [0, 0],
+      [0, 0, 0],
+    ]) {
+      final before = inkBeforeFall(deal, deal.inspect(path)!);
+      final turn = BoardTurn(deal.size, clockwise: path.length == 2);
+      expect(inkSound(before, {turn.cell(1)}), isNull);
+      expect(inkSound(before, {turn.cell(1), turn.cell(2)}), BoardSound.ink);
+      expect(inkSound(before, {turn.cell(2)}), BoardSound.wash);
+    }
+  });
+
+  test('every single rank has a distinct pop in the same key', () {
+    final deal = ElementDeal(catalog.puzzles.first);
+    final pitches = <int>{};
+    for (var rank = 2; rank <= 10; rank++) {
+      deal.board[0] = ElementTile.wand.filledCard(rank);
+      final wave = CascadeSounds(1)
+          .stroke(deal, deal.inspect([0])!, Duration.zero)
+          .single;
+      expect(wave.lead.sound, BoardSound.card);
+      pitches.add(wave.lead.semitones);
+    }
+    expect(pitches, hasLength(9));
+  });
+
   test('wave sounds follow the resolved campaign moves and refills', () {
     final heard = <BoardSound>{};
     final moves = <ElementMove>{};
@@ -282,8 +375,15 @@ void main() {
           expect(waves.first.lead.sound, BoardSound.advance);
           expect(waves.first.lead.speed, 1);
         }
+        final compact = reducedWave(waves);
+        expect(compact.detail, waves.map((w) => w.detail).nonNulls.firstOrNull);
+        if (move.kind != ElementMove.tap) {
+          expect(compact.lead, waves.first.lead);
+        }
         final leadRows = remainingLeadRows(deal);
+        final ink = inkBeforeFall(deal, move);
         expect(deal.play(path, showSpread: true), isTrue, reason: puzzle.id);
+        if (inkSound(ink, deal.stains) case final sound?) heard.add(sound);
         if (leadLanding(deal, leadRows) case final sound?) heard.add(sound);
         if (settlementSound(deal) case final sound?) heard.add(sound);
         if (deal.lastSpread case final spread?) {
@@ -292,6 +392,13 @@ void main() {
       }
       expect(deal.won, isTrue, reason: puzzle.id);
     }
+    final legacy = ElementDeal(catalog.puzzles.first);
+    legacy.board[0] = ElementTile.wand2;
+    legacy.board[1] = ElementTile.frozenWand;
+    final thaw = CascadeSounds(1)
+        .stroke(legacy, legacy.inspect([0])!, Duration.zero);
+    expect(thaw.first.detail?.sound, BoardSound.ice);
+    heard.add(thaw.first.detail!.sound);
     final archive = ElementDeal(catalog.puzzles[55]);
     final book = archive.board.indexWhere((tile) => tile.pip);
     archive.board[book] = ElementTile.popessRow;

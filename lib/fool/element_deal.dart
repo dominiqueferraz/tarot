@@ -46,6 +46,7 @@ typedef ElementResolution = ({
   int? echoOrigin,
   Map<int, int> reflections,
   List<List<int>> reflectedPaths,
+  bool blocked,
   Set<int> targets,
   Set<int> footprint,
   Set<int> disappearing,
@@ -1190,7 +1191,7 @@ class ElementDeal {
       if (tile.popess) {
         final row = tile == ElementTile.popessRow;
         if (_hasMirror) {
-          final paths = <List<int>>[];
+          final paths = _RayFeedback(true);
           final dx = row ? 1 : 0;
           final dy = row ? 0 : 1;
           return _resolve(
@@ -1394,6 +1395,7 @@ class ElementDeal {
                 echoOrigin: null,
                 reflections: const {},
                 reflectedPaths: const [],
+                blocked: false,
                 targets: kind == ElementMove.renew
                     ? _shuffleCells.toSet()
                     : cells,

@@ -354,13 +354,18 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  void _playEvent(BoardSound sound) {
+    _playSound(sound);
+    _feedback.event(sound);
+  }
+
   void _playWave(WaveAudio wave) {
     widget.onSound?.call(wave.lead);
     if (wave.detail case final detail?) widget.onSound?.call(detail);
   }
 
   void _openWheel(Rect globalAnchor) {
-    _playSound(BoardSound.wheel);
+    _playEvent(BoardSound.wheel);
     final box = _surfaceKey.currentContext!.findRenderObject() as RenderBox;
     setState(() {
       _wheelAnchor =
@@ -619,6 +624,7 @@ class _ElementPageState extends State<ElementPage>
           t * duration.inMilliseconds / _CompanionTrail._walk(steps);
       if (cues.advance(fraction, arriving: arriving) case final note?) {
         widget.onSound?.call(note);
+        if (note.layer == SoundLayer.animalCall) _feedback.event(note.sound);
       }
     }
 
@@ -727,15 +733,16 @@ class _ElementPageState extends State<ElementPage>
         action,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      _playWave(
-        animate || action.isShape || action.kind == ElementMove.advance
-            ? sounds.first
-            : sounds.last,
-      );
+      _playWave(animate ? sounds.first : reducedWave(sounds));
       if (action.isShape) {
         _feedback.release(releasedAt, timing);
       } else {
-        _feedback.move(timing);
+        final first = sounds.first;
+        _feedback.move(
+          timing: timing,
+          lead: first.lead.sound,
+          detail: first.detail?.sound,
+        );
       }
     } else if (!deal.finished && (route.length > 1 || action != null)) {
       _playSound(BoardSound.miss);
@@ -766,28 +773,34 @@ class _ElementPageState extends State<ElementPage>
     if (!animate && arriving) {
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
+    final ink = accepted ? inkBeforeFall(deal, action) : const <int>{};
     final leadRows = remainingLeadRows(deal);
     final played =
         prepared != null && deal.playPrepared(prepared, showSpread: animate);
     final landing = played ? leadLanding(deal, leadRows) : null;
+    final stain = played ? inkSound(ink, deal.stains) : null;
+    BoardSound? settlement;
+    BoardSound? reward;
     _arrived = null;
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
-      final rolled = _rollReserve(action!);
+      reward = _rollReserve(action!);
       if (!guided && !deal.finished && action.kind == ElementMove.transmute) {
         _powerHighlights = {
           for (final (i, tile) in deal.board.indexed)
             if (tile == ElementTile.wild) i,
         };
       }
-      if (!rolled &&
+      if (reward == null &&
           landing == null &&
+          stain == null &&
           animate &&
           !deal.finished &&
           sounds.length == 1 &&
           sounds.first.detail == null &&
           deal.lastSpread == null) {
-        if (settlementSound(deal) case final sound?) _playSound(sound);
+        settlement = settlementSound(deal);
+        if (settlement != null) _playSound(settlement);
       }
       if (deal.finished) {
         if (deal.won) {
@@ -844,6 +857,7 @@ class _ElementPageState extends State<ElementPage>
           )
           case final note?) {
         widget.onSound?.call(note);
+        _feedback.event(note.sound);
       }
       evaporation.duration = GameMotion.durationOf(
         context,
@@ -881,7 +895,16 @@ class _ElementPageState extends State<ElementPage>
       if (!mounted) return;
       setState(() => settling = false);
     }
+    if (stain != null) _playSound(stain);
     if (landing != null) _playSound(landing, layer: SoundLayer.landing);
+    final impact =
+        landing ??
+        stain ??
+        switch (settlement) {
+          BoardSound.refill || BoardSound.ratchet || BoardSound.turn => null,
+          _ => settlement,
+        };
+    if (animate && impact != null) _feedback.event(impact);
     if (_wanderPending) {
       setState(() {
         _wanderPending = false;
@@ -896,7 +919,14 @@ class _ElementPageState extends State<ElementPage>
       setState(() => _running = null);
     }
     if (!played) return;
-    var extraWaves = action!.resolutions.skip(1).length;
+    final extraWaves = <BoardSound?>[
+      if (!animate) ...[
+        if (arriving) CompanionSounds.arrival(deal.animal!).sound,
+        for (final wave in sounds.skip(1)) wave.detail?.sound,
+        ?reward,
+        ?impact,
+      ],
+    ];
     if (deal.finishCascade() case final finale?) {
       shuffled = false;
       final sounds = _cascadeSounds.stroke(
@@ -904,9 +934,12 @@ class _ElementPageState extends State<ElementPage>
         finale,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      if (animate) _feedback.pulse();
-      extraWaves += finale.resolutions.length;
-      _playWave(animate ? sounds.first : sounds.last);
+      if (animate) {
+        _feedback.pulse(sounds.first.detail?.sound);
+      } else {
+        extraWaves.addAll(sounds.map((wave) => wave.detail?.sound));
+      }
+      _playWave(animate ? sounds.first : reducedWave(sounds));
       if (animate) {
         if (!await _animateResolutions(finale, sounds) || !mounted) return;
         setState(() {
@@ -926,7 +959,8 @@ class _ElementPageState extends State<ElementPage>
       }
       setState(() {
         settling = false;
-        _rollReserve(finale, halfRate: true);
+        final reward = _rollReserve(finale, halfRate: true);
+        if (!animate && reward != null) extraWaves.add(reward);
       });
     }
     if (!animate) _feedback.reducedMotionCascade(extraWaves);
@@ -977,7 +1011,7 @@ class _ElementPageState extends State<ElementPage>
           _falling = false;
         });
         if (index > 0) {
-          _feedback.pulse();
+          _feedback.pulse(sounds[index].detail?.sound);
           _playWave(sounds[index]);
         }
         evaporation.duration = hitDuration;
@@ -989,8 +1023,8 @@ class _ElementPageState extends State<ElementPage>
     return true;
   }
 
-  bool _rollReserve(ElementStroke action, {bool halfRate = false}) {
-    if (!hasReserve) return false;
+  BoardSound? _rollReserve(ElementStroke action, {bool halfRate = false}) {
+    if (!hasReserve) return null;
     final roll = widget.reserve!.resolve(
       action,
       widget.earnedArcana,
@@ -1001,15 +1035,17 @@ class _ElementPageState extends State<ElementPage>
           deal.moves == 2 &&
           action.kind == ElementMove.tap,
     );
-    if (roll == null) return false;
+    if (roll == null) return null;
+    final sound = roll.card == null ? BoardSound.charge : BoardSound.award;
+    if (!MediaQuery.disableAnimationsOf(context)) _feedback.event(sound);
     _playSound(
-      roll.card == null ? BoardSound.charge : BoardSound.award,
+      sound,
       layer: roll.card == null ? SoundLayer.motion : SoundLayer.detail,
     );
     if (halfRate &&
         roll.card == null &&
         (_notice != null || _wheelLesson != null)) {
-      return true;
+      return sound;
     }
     _gaugeTimer?.cancel();
     _wheelLesson = roll.teachWheel ? roll.card : null;
@@ -1030,7 +1066,7 @@ class _ElementPageState extends State<ElementPage>
         if (mounted) setState(() => _rolledChance = null);
       });
     }
-    return true;
+    return sound;
   }
 
   void _clearNotice() {
@@ -1650,7 +1686,7 @@ class _ElementPageState extends State<ElementPage>
                         'Missing reserve power for ${card.name}',
                       ),
                     },
-                    onFocusCard: () => _playSound(BoardSound.select),
+                    onFocusCard: () => _playEvent(BoardSound.select),
                     onChoose: _chooseArcana,
                     onCancel: _closeWheel,
                   ),

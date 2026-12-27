@@ -1,3 +1,4 @@
+import 'package:tarot_squared/campaign/cascade_audio.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/shape_feedback.dart';
@@ -461,6 +462,52 @@ void main() {
       wave,
     ]);
   }, variant: TargetPlatformVariant.mobile());
+  testWidgets(
+    'one impact carries the strongest hit and later accents keep their timing',
+    (tester) async {
+      final impacts = <Object?>[];
+      recordIPhoneImpacts(tester, impacts);
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'HapticFeedback.vibrate') {
+          impacts.add(call.arguments);
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      final feedback = BoardFeedback((_) {});
+      addTearDown(feedback.dispose);
+      final ios = defaultTargetPlatform == TargetPlatform.iOS;
+      final heavy = ios ? 'heavy' : 'HapticFeedbackType.heavyImpact';
+      final medium = ios ? 'medium' : 'HapticFeedbackType.mediumImpact';
+      final soft = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
+      feedback.move(lead: BoardSound.advance, detail: BoardSound.copper);
+      feedback.move(lead: BoardSound.card, detail: BoardSound.shield);
+      feedback.move(lead: BoardSound.equalize);
+      feedback.move(lead: BoardSound.solitude);
+      feedback.event(BoardSound.leadDrop);
+      expect(impacts, [heavy, heavy, medium, soft, heavy]);
+      impacts.clear();
+      feedback.reducedMotionCascade([
+        null,
+        BoardSound.rite,
+        BoardSound.cogwheel,
+      ]);
+      await tester.pump(const Duration(milliseconds: 99));
+      expect(impacts, isEmpty);
+      await tester.pump(const Duration(milliseconds: 101));
+      expect(impacts, [soft, medium]);
+      feedback.enabled = false;
+      feedback.event(BoardSound.ink);
+      feedback.move(lead: BoardSound.revolution);
+      await tester.pump(const Duration(milliseconds: 100));
+      expect(impacts, [soft, medium]);
+    },
+    variant: TargetPlatformVariant.mobile(),
+  );
+
   testWidgets('reduced motion spaces waves after an accessible shape release', (
     tester,
   ) async {
@@ -469,7 +516,7 @@ void main() {
     final feedback = BoardFeedback((_) {});
     feedback.update(StrokeShape.diamond);
     feedback.release(null);
-    feedback.reducedMotionCascade(3);
+    feedback.reducedMotionCascade([null, null, null]);
     expect(impacts, ['shape']);
     await tester.pump(const Duration(milliseconds: 100));
     expect(impacts, ['shape', 'shape']);
@@ -506,7 +553,7 @@ void main() {
     feedback.release(Duration.zero);
     feedback.move();
     feedback.pulse();
-    feedback.reducedMotionCascade(2);
+    feedback.reducedMotionCascade([null, null]);
     feedback.finish(won: false);
     feedback.finish(won: true);
     feedback.enabled = true;

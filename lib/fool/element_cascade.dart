@@ -1,14 +1,26 @@
 part of 'element_deal.dart';
 
+class _RayFeedback {
+  _RayFeedback(this.mirrors, [_RayFeedback? previous])
+    : reflections = [...?previous?.reflections],
+      blocked = previous?.blocked ?? false;
+
+  final bool mirrors;
+  final List<List<int>> reflections;
+  bool blocked;
+}
+
 extension ElementCascade on ElementDeal {
-  bool _exposed(int cell, int? source) {
+  bool _exposed(int cell, int? source, _RayFeedback? paths) {
     final side = facing[cell];
     if (side == null) return true;
     if (source == null) return false;
     final dx = (size.columnOf(source) - size.columnOf(cell)).sign;
     final dy = (size.rowOf(source) - size.rowOf(cell)).sign;
     final opening = BoardDirection.values[side];
-    return dx == opening.dx && dy == opening.dy;
+    final exposed = dx == opening.dx && dy == opening.dy;
+    if (!exposed) paths?.blocked = true;
+    return exposed;
   }
 
   bool get _hasMirror => facing.keys.any((i) => board[i] == ElementTile.mirror);
@@ -19,7 +31,7 @@ extension ElementCascade on ElementDeal {
     int dy, {
     int? reach,
     bool antimony = false,
-    List<List<int>>? paths,
+    _RayFeedback? paths,
     int? jump,
   }) sync* {
     var cell = origin;
@@ -38,8 +50,12 @@ extension ElementCascade on ElementDeal {
         final side = facing[cell]!;
         final nx = side == 0 || side == 3 ? -1 : 1;
         final ny = side < 2 ? -1 : 1;
-        if (dx * nx + dy * ny >= 0 || !seen.add((cell, dx, dy))) return;
-        if (seen.length == 1) paths?.add(path);
+        if (dx * nx + dy * ny >= 0) {
+          paths?.blocked = true;
+          return;
+        }
+        if (!seen.add((cell, dx, dy))) return;
+        if (seen.length == 1) paths?.reflections.add(path);
         path.add(cell);
         yield cell;
         (dx, dy) = side.isEven ? (-dy, -dx) : (dy, dx);
@@ -52,7 +68,7 @@ extension ElementCascade on ElementDeal {
         continue;
       }
       path.add(cell);
-      if (!tile.directional || _exposed(cell, previous)) yield cell;
+      if (!tile.directional || _exposed(cell, previous, paths)) yield cell;
       if (antimony &&
           (tile == ElementTile.stone || tile.isIron || tile.directional)) {
         return;
@@ -60,7 +76,7 @@ extension ElementCascade on ElementDeal {
     }
   }
 
-  Iterable<int> _upward(int origin, List<List<int>>? paths) sync* {
+  Iterable<int> _upward(int origin, _RayFeedback? paths) sync* {
     if (_hasMirror) {
       yield* _beam(origin, 0, -1, antimony: true, paths: paths);
       return;
@@ -73,7 +89,7 @@ extension ElementCascade on ElementDeal {
     }
   }
 
-  Set<int> _cardFootprint(int origin, [List<List<int>>? paths]) {
+  Set<int> _cardFootprint(int origin, [_RayFeedback? paths]) {
     if (board[origin] == ElementTile.antimony) {
       return _upward(origin, paths).toSet();
     }
@@ -175,7 +191,7 @@ extension ElementCascade on ElementDeal {
       tile.directional ||
       tile == ElementTile.wild;
 
-  Iterable<int> _reactionTargets(int source, List<List<int>>? paths) sync* {
+  Iterable<int> _reactionTargets(int source, _RayFeedback? paths) sync* {
     final tile = board[source];
     if (tile == ElementTile.antimony) {
       yield* _upward(source, paths);
@@ -192,10 +208,10 @@ extension ElementCascade on ElementDeal {
           paths: paths,
           jump: other,
         );
-      } else if (_exposed(other, source)) {
+      } else if (_exposed(other, source, paths)) {
         yield other;
       }
-    } else if (paths != null) {
+    } else if (paths?.mirrors == true) {
       for (final dir in BoardDirection.values) {
         yield* _beam(source, dir.dx, dir.dy, paths: paths);
       }
@@ -213,7 +229,7 @@ extension ElementCascade on ElementDeal {
   Set<int> _react(
     Set<int> direct,
     int? origin,
-    List<List<int>>? paths,
+    _RayFeedback? paths,
     void Function(int, int) reflect,
   ) {
     if (!level.hasSilver && !level.hasTin && !level.hasAntimony) return direct;
@@ -230,7 +246,7 @@ extension ElementCascade on ElementDeal {
         if (i == origin ||
             !_canHit(board[i]) ||
             board[i] == ElementTile.mirror ||
-            paths == null && !_exposed(i, source)) {
+            paths?.mirrors != true && !_exposed(i, source, paths)) {
           continue;
         }
         if (board[source] == ElementTile.silver) {
@@ -321,7 +337,7 @@ extension ElementCascade on ElementDeal {
     Set<int> shapeCells,
     Set<int> cards, {
     Map<int, ElementTile> shapeAbsorption = const {},
-    List<List<int>> sweepPaths = const [],
+    _RayFeedback? sweepPaths,
     bool prepared = false,
     bool finishing = false,
     List<List<int>> rays = const [],
@@ -330,8 +346,7 @@ extension ElementCascade on ElementDeal {
     final stages = <ElementResolution>[];
     final ironSparks = _ironSparkHits(sparkHits);
     var pending = cards.toList();
-    ({int origin, ElementTile card, Set<int> cells, List<List<int>>? paths})?
-    echo;
+    ({int origin, ElementTile card, Set<int> cells, _RayFeedback? paths})? echo;
     var active = this;
     var ageing = <int>{};
     ElementRefill? refill = finishing ? _refillFrame(pending, const {}) : null;
@@ -344,9 +359,12 @@ extension ElementCascade on ElementDeal {
       final repeat = echo;
       echo = null;
       final origin = isShape || repeat != null ? null : pending.removeAt(0);
-      final paths = active._hasMirror
-          ? <List<int>>[if (isShape) ...sweepPaths, ...?repeat?.paths]
-          : null;
+      final paths = active.facing.isEmpty
+          ? null
+          : _RayFeedback(
+              active._hasMirror,
+              isShape ? sweepPaths : repeat?.paths,
+            );
       final blast =
           repeat?.cells ??
           (origin == null
@@ -381,7 +399,7 @@ extension ElementCascade on ElementDeal {
         final source = isShape && kind == ElementMove.sweep
             ? path.first
             : repeat?.origin ?? origin;
-        if (paths != null && source != null) {
+        if (paths?.mirrors == true && source != null) {
           direct.removeWhere((i) => active.board[i] == ElementTile.mirror);
         } else {
           final breaksMirror =
@@ -391,7 +409,7 @@ extension ElementCascade on ElementDeal {
           direct.removeWhere(
             (i) =>
                 !(breaksMirror && i == path.last) &&
-                !active._exposed(i, source),
+                !active._exposed(i, source, paths),
           );
         }
       }
@@ -403,7 +421,7 @@ extension ElementCascade on ElementDeal {
           origin: origin,
           card: active.board[origin],
           cells: blast,
-          paths: paths?.toList(),
+          paths: paths == null ? null : _RayFeedback(paths.mirrors, paths),
         );
       }
       Map<int, int>? reflections;
@@ -492,7 +510,8 @@ extension ElementCascade on ElementDeal {
       stages.add((
         echoOrigin: repeat?.origin,
         reflections: reflections ?? const {},
-        reflectedPaths: paths ?? const [],
+        reflectedPaths: paths?.reflections ?? const [],
+        blocked: paths?.blocked ?? false,
         origin: kind == ElementMove.sweep && isShape ? path.first : origin,
         targets: targets,
         footprint: footprint,

@@ -189,7 +189,26 @@ enum BoardSound {
   leadDrop('lead-drop', recorded: true),
   foalSteps('foal-steps', recorded: true),
   foalArrival('foal-arrival', recorded: true),
-  advance('advance', recorded: true);
+  advance('advance', recorded: true),
+  stamp('stamp'),
+  slide('hatch-slide'),
+  block('block'),
+  shield('shield'),
+  reflect('reflect'),
+  shatter('shatter'),
+  cogwheel('cogwheel'),
+  ratchet('ratchet'),
+  wash('ink-wash'),
+  ink('ink-flow'),
+  gold('gold'),
+  nugget('nugget'),
+  equalize('equalize'),
+  phosphorus('phosphorus'),
+  flash('phosphorus-flash'),
+  solitude('solitude'),
+  antimony('antimony'),
+  revolution('revolution'),
+  squirrelChirp('squirrel-chirp');
 
   const BoardSound(this.asset, {this.recorded = false});
   final bool recorded;
@@ -233,13 +252,14 @@ class CascadeSounds {
     Duration position, {
     SoundLayer layer = SoundLayer.lead,
     int degree = 2,
+    int octave = 0,
     double gain = 1,
   }) {
     if (sound.recorded) return BoardNote(sound, layer: layer, gain: gain);
     final key = campaignMusic(phase, position)?.$2 ?? CascadeKey.d;
     return BoardNote(
       sound,
-      semitones: key.semitones[degree],
+      semitones: key.semitones[degree] + octave * 12,
       layer: layer,
       gain: gain,
     );

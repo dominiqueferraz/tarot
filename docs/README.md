@@ -9,6 +9,7 @@
 | [Trumps](trumps.md) | Eleven playable powers, their supply and the 22-card ranked design |
 | [Campaign](campaign.md) | Playable chapter schedules and the longer ranked plan |
 | [Level notes](levels/README.md) | The entry every level uses, one file per chapter |
+| [Sound effects and haptics](levels/README.md#sound-effects-and-haptics) | How to reuse, implement and verify feedback for a level |
 | [Artwork workflow](artwork.md) | How to choose visual references, brief and export chapter paintings, Path art and engraved cards, and check them in the app |
 | [Deck reference](deck-reference.md) | Card motifs and artwork sources |
 | [Design notes](design-notes.md) | Decisions, open questions, principles and research |
