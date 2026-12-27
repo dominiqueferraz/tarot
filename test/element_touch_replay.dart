@@ -1133,7 +1133,8 @@ Future<void> replayElementChapter(
       }).toSet();
     }
 
-    Set<int> paintedBlastCells() {
+    Set<int> paintedBlastCells(ElementResolution wave, Set<int> reflectedHits) {
+      final reflected = {for (final ray in wave.reflectedPaths) ...ray.skip(1)};
       final burst = find.byKey(const Key('numbered-card-burst'));
       final canvas = TestRecordingCanvas();
       tester
@@ -1144,13 +1145,30 @@ Future<void> replayElementChapter(
       for (final call in canvas.invocations.map(
         (record) => record.invocation,
       )) {
+        if (call.memberName == #drawPath && reflected.isNotEmpty) {
+          final path = call.positionalArguments.first as Path;
+          for (final contour in path.computeMetrics()) {
+            for (var d = 0.0; d <= contour.length; d += pitch / 8) {
+              final point = contour.getTangentForOffset(d)!.position;
+              final cell = gridSize.cellAt(
+                (point.dx / pitch).floor(),
+                (point.dy / pitch).floor(),
+              );
+              if (cell != null &&
+                  reflected.contains(cell) &&
+                  (point + rect.topLeft - center(cell)).distance < pitch / 6) {
+                reflectedHits.add(cell);
+              }
+            }
+          }
+        }
         if (call.memberName != #drawLine) continue;
         final tip = call.positionalArguments[1] as Offset;
         cells.add(
           gridSize.cellAt((tip.dx / pitch).floor(), (tip.dy / pitch).floor())!,
         );
       }
-      return cells;
+      return cells.union(reflectedHits);
     }
 
     Future<ElementDeal> replay(String route) async {
@@ -1518,6 +1536,7 @@ Future<void> replayElementChapter(
             final fading = resolution.disappearing
                 .difference(burnouts)
                 .difference(crumbling);
+            final reflectedHits = <int>{};
             final fadeKeys = {
               for (final cell in fading)
                 Key('evaporate-${deal.size.cellLabel(cell)}'),
@@ -1537,10 +1556,12 @@ Future<void> replayElementChapter(
                         fade.opacity.value > 0 &&
                         fade.opacity.value < 1,
                   );
-              if (visible.length != fadeKeys.length) return false;
-              return resolution.origin == null &&
-                      resolution.echoOrigin == null ||
-                  paintedBlastCells().containsAll(resolution.footprint);
+              if (resolution.origin == null && resolution.echoOrigin == null) {
+                return visible.length == fadeKeys.length;
+              }
+              final painted = paintedBlastCells(resolution, reflectedHits);
+              return visible.length == fadeKeys.length &&
+                  painted.containsAll(resolution.footprint);
             }, 'evaporation and blast footprint at ${puzzle.id} wave $index');
             expect(
               find.byKey(const Key('numbered-card-burst')),
@@ -1563,7 +1584,10 @@ Future<void> replayElementChapter(
             }
             if (resolution.origin != null || resolution.echoOrigin != null) {
               expect(highlightedCells(), resolution.footprint);
-              expect(paintedBlastCells(), resolution.footprint);
+              expect(
+                paintedBlastCells(resolution, reflectedHits),
+                resolution.footprint,
+              );
               if (shapeCascade &&
                   puzzle.id == '005' &&
                   deal.moves == 6 &&
