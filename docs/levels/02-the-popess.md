@@ -110,7 +110,9 @@ With the rightward slide, 055 cleared 389 of 512 blind attempts at its original 
 
 ## Power choices
 
-These results predate the [shared hit rule](README.md#playable-campaign-calibration).
+On 054 the [current routes](../../test/archivist_replays.dart) clear in 12 moves by using the Magician at D7 before the G2 diamond, or in 10 moves by tracing that diamond immediately and saving the trump. The [power check](../../test/archivist_rules_test.dart) verifies both decisions.
+
+The table below predates the [shared hit rule](README.md#playable-campaign-calibration).
 
 | Level | Trump | Used | Saved | First free firing or repeated card |
 |---|---|---:|---:|---|

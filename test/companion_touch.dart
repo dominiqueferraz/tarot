@@ -1,9 +1,12 @@
+import 'dart:math' show Random;
+
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart' show VerticalDivider;
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/campaign/phase_preview.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/mechanic_pages.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -144,6 +147,7 @@ void companionTouches({bool device = false}) {
           initialLanguage: 'en',
           unlockedPuzzle: id,
           savedStars: {id: 2},
+          reserve: ArcanaReserve(random: Random(93)),
           savedHelp: ['companion.${p.elements.companion!.name}'],
         ),
       );

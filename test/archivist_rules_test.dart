@@ -335,7 +335,9 @@ void main() {
           final d = ElementDeal(p);
           var seen = false, used = false;
           final key = fire ? 'with$name' : 'without$name';
-          for (final step in archivistReplays[p.id]![key]!.split(';')) {
+          final route = archivistReplays[p.id]?[key];
+          expect(route, isNotNull, reason: 'Missing replay for ${p.id} $key');
+          for (final step in route!.split(';')) {
             final s = path(d, step);
             if (d.lesson == null || d.level.optionalGuide) {
               seen |= d.board.any(

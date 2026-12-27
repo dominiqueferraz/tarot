@@ -22,7 +22,7 @@ void main() {
     final current = ElementDeal(puzzle, refillSeed: 5015);
     final assisted = ElementDeal(puzzle, refillSeed: 5015, legacyRefills: true);
     final onPace = ElementDeal(puzzle, refillSeed: 5015, refillBudget: 16);
-    for (final stroke in ['C3 F3 F4 C4 C3', 'C3 C2 D2 D1', 'B4 A4', 'B4 A4']) {
+    for (final stroke in ['C3 F3 F4 C4 C3', 'B4 A4', 'G5 G4 G3', 'B1 A1']) {
       final path = stroke.split(' ').map(current.size.parseCell).toList();
       for (final deal in [current, assisted, onPace]) {
         expect(deal.board, current.board);
@@ -31,9 +31,9 @@ void main() {
         expect(deal.play(path), isTrue);
       }
     }
-    expect(current.progress, {ElementTile.coin: 13, ElementTile.salt: 4});
+    expect(current.progress, {ElementTile.coin: 9, ElementTile.salt: 5});
     expect(current.board.take(2), [ElementTile.coin, ElementTile.sword]);
-    expect(assisted.board.take(2), [ElementTile.coin, ElementTile.salt]);
+    expect(assisted.board.take(2), [ElementTile.salt, ElementTile.salt]);
     expect(onPace.board, assisted.board);
   });
 
