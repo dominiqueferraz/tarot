@@ -242,10 +242,18 @@ void main() {
     final deal = await open(tester, '046');
     final tap = deal.lesson!;
     expect(deal.inspect(tap)!.kind, ElementMove.transmute);
-    await tester.tapAt(center(tester, deal, tap.first));
+    final grid = find.byKey(const Key('element-board'));
+    final magician = find.descendant(
+      of: grid,
+      matching: find.byWidgetPredicate(
+        (w) => w is ArcanaSymbol && w.card == DisplayCard.magician,
+      ),
+    );
+    expect(magician, findsOneWidget);
+    await tester.tapAt(tester.getCenter(magician));
     await tester.pumpAndSettle();
     expect(deal.play(tap), isTrue);
-    final grid = find.byKey(const Key('element-board'));
+    expect(magician, findsNothing);
     Finder balls() => find.descendant(
       of: grid,
       matching: find.byWidgetPredicate(

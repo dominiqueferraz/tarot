@@ -576,7 +576,7 @@
   "elementSulfurBurnoutHint": "Une los símbolos. La llama azul consume el azufre y no cuenta para la meta.",
   "elementStoneHint": "Toca el Cuatro. Agrieta una marca de cada muro que golpea.",
   "elementSparkHint": "Une elementos distintos para golpear una vez al grupo conectado.",
-  "elementMagicianHint": "Toca a la Maga para soltar cuatro bolas comodín.",
+  "elementMagicianHint": "Toca el sombrero de la Maga para soltar cuatro bolas comodín.",
   "elementWildcardRule": "Pasa por un comodín para darle la forma de la pieza anterior. En un contorno, copia la esquina anterior. Retrocede por el trazo para recuperar la bola.",
   "elementRankGoalRemaining": "{target}, {count, plural, =1{queda 1 carta por activar} other{quedan {count} cartas por activar}}",
   "elementRankGoals": "Objetivos de cartas numeradas",

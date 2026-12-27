@@ -173,11 +173,7 @@ class ElementGlyph extends StatelessWidget {
       );
     }
     if (tile == ElementTile.magician) {
-      return Image.asset(
-        Art.magician.path,
-        fit: BoxFit.contain,
-        excludeFromSemantics: true,
-      );
+      return const ArcanaSymbol(DisplayCard.magician);
     }
     if (tile == ElementTile.fool) {
       return Image.asset(

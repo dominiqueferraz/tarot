@@ -582,7 +582,7 @@
   "elementSulfurBurnoutHint": "Trace the pips. The blue flame burns the Sulfur away without scoring.",
   "elementStoneHint": "Tap the Four. It cracks one stud on each wall it hits.",
   "elementSparkHint": "Join different elements to hit the connected group once.",
-  "elementMagicianHint": "Tap the Magician to drop four wildcard balls.",
+  "elementMagicianHint": "Tap the Magician’s hat to drop four wildcard balls.",
   "elementWildcardRule": "Trace into a wildcard to give it the shape of the previous piece. On an outline it copies the previous corner. Backtrack past it to restore the ball.",
   "elementRankGoalRemaining": "{target}, {count} left to fire",
   "@elementRankGoalRemaining": {"placeholders": {"target": {"type": "String"}, "count": {"type": "int"}}},

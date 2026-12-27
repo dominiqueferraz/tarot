@@ -576,7 +576,7 @@
   "elementSulfurBurnoutHint": "Ligue os símbolos. A chama azul consome o enxofre sem contar para a meta.",
   "elementStoneHint": "Toque no Quatro. Ele racha uma marca de cada muro atingido.",
   "elementSparkHint": "Ligue elementos diferentes para atingir o grupo conectado uma vez.",
-  "elementMagicianHint": "Toque na Maga para soltar quatro bolas curingas.",
+  "elementMagicianHint": "Toque no chapéu da Maga para soltar quatro bolas curingas.",
   "elementWildcardRule": "Passe por um curinga para dar a ele a forma da peça anterior. Em um contorno, ele copia o canto anterior. Volte pelo traço para restaurar a bola.",
   "elementRankGoalRemaining": "{target}, {count, plural, =1{falta ativar 1 carta} other{faltam ativar {count} cartas}}",
   "elementRankGoals": "Metas de cartas numeradas",

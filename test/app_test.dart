@@ -388,7 +388,6 @@ void main() {
           Art.walkingMagician.path,
           Art.walkingPopess.path,
           Art.walkingEmpress.path,
-          Art.magician.path,
           Art.walkingEmperor.path,
           Art.walkingPope.path,
           Art.walkingLovers.path,
@@ -428,7 +427,6 @@ void main() {
       for (final card in DisplayCard.values)
         if (!const {
           DisplayCard.fool,
-          DisplayCard.magician,
           DisplayCard.popess,
           DisplayCard.empress,
           DisplayCard.hermit,

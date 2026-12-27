@@ -13,9 +13,6 @@ class ArcanaSymbol extends StatelessWidget {
           AppAssets.foolBoard,
           fit: BoxFit.contain,
         ),
-        DisplayCard.magician => const CustomPaint(
-          painter: _ElementMark(ElementTile.wild),
-        ),
         DisplayCard.popess => const CustomPaint(
           painter: _ArchiveMark(ElementTile.popessRow),
         ),

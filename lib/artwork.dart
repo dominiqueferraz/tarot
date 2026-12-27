@@ -16,11 +16,6 @@ class AppAssets {
 }
 
 enum Art {
-  magician(
-    'magician',
-    Size(66 * 412 / 820, 66),
-    soles: [(Offset(.33, .996), .16), (Offset(.72, .975), .24)],
-  ),
   walkingFool(
     'fool-walking',
     Size(972, 1619),
@@ -141,7 +136,7 @@ enum Art {
           ]
         : soles;
     final ink = switch (this) {
-      Art.magician || Art.walkingMagician => const Color(0xFF5C606F),
+      Art.walkingMagician => const Color(0xFF5C606F),
       Art.walkingPopess => const Color(0xFF50494E),
       _ => const Color(0xFF59432F),
     };

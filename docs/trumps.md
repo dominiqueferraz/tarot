@@ -10,7 +10,7 @@ The element campaign includes eleven board trumps, from the Fool through Wheel o
 
 ## The Magician in the redesign
 
-**Transmute.** Tap the Magician. She leaves four wildcard balls spread across the board where they can help build the next stroke. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
+**Transmute.** Tap the Magician’s top hat to scatter four wildcard balls across the board. Each ball takes its shape when a trace reaches it. [Wildcard tracing](mechanics.md#wildcard-balls)
 
 The first clear of 046 earns the Magician.
 
@@ -123,7 +123,7 @@ These limits apply to the ranked design. For element campaign supply, see the op
 
 ## Appearance
 
-The element board uses distinct symbols for the eight powers. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
+Use the same object to represent each power on the element board, in the Arcana reserve and in help diagrams. Keep character portraits out of these symbols. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
 
 In the ranked design, a trump is a small framed card face with its numeral and one silhouette from its illustration. The frame separates it from suit cards at a glance. A lasting power shows its silhouette and remaining strokes in the status rail. Every trump must pass the thumb-size and non-colour tests.
 

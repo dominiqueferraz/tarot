@@ -78,7 +78,7 @@ On a phone, the goal, every row and the illustration must be readable during pla
 - **Fine Ink suits** use a fine brown contour and a pale wash. Use a teal bowl for Cups, a gold disc with a hollow diamond for Coins, a forked orange branch for Wands and a lavender blade for Swords. Use these same emblems on ordinary and numbered cards, goals, previews and guide diagrams.
 - **Ordinary cards** repeat their suit emblem to show rank, in a clear arrangement inside one cell. The suit silhouette stays recognizable at thumb size.
 - **Targets** keep their object artwork on a lightly tinted tile with a darker outline, with the scoring suit over its upper-right corner and progress below.
-- **Trumps** are small framed faces. [Appearance](trumps.md#appearance)
+- **Trumps** use a distinct object for each power. [Appearance](trumps.md#appearance)
 - **Blank cards** show where a suit trace can end to form a numbered card.
 - **Every type** passes the thumb-size and non-colour tests and carries a localized accessible label. New types add to the current emblems and palette. They don't restyle them.
 
