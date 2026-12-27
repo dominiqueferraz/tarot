@@ -69,14 +69,19 @@ Future<void> checkOrchardGestures(
     findsOneWidget,
   );
 
-  final root = await open('081');
-  String rootedCorner() => s.labelWithDetail(
-    s.orchardRoot,
-    elementName(s, root.board[root.size.parseCell('B4')]),
-  );
-  expect(label('B4', rootedCorner()), findsOneWidget);
-  await stroke(root, 'B5 B6');
-  expect(label('B4', rootedCorner()), findsOneWidget);
+  final nursery = await open('081');
+  final cup = elementName(s, nursery.board[nursery.size.parseCell('B4')]);
+  final rail = label('B4', s.labelWithDetail(cup, s.orchardFenceSide('B5')));
+  expect(rail, findsOneWidget);
+  final blocked = await tester.startGesture(center(nursery, 'B4'));
+  await blocked.moveTo(center(nursery, 'B5'));
+  await blocked.up();
+  await tester.pumpAndSettle();
+  expect(rail, findsOneWidget);
+  await stroke(nursery, 'B5 B6');
+  expect(rail, findsNothing);
+  expect(label('B4', cup), findsOneWidget);
+  await stroke(nursery, 'B4 E4 E6 B6 B4');
 
   final six = await open('086');
   await stroke(six, 'A4 A3 B3 C3 C4 B4 B5');
@@ -232,7 +237,7 @@ void main() {
       }
     },
   );
-  testWidgets('copper, roots, Six, Grow and press gestures', (tester) async {
+  testWidgets('copper, fences, Six, Grow and press gestures', (tester) async {
     await checkOrchardGestures(tester, art, catalog, CardEdition.engraved);
   });
   for (final (language, edition) in [
@@ -286,7 +291,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final (title, rule) in [
         (s.orchardCopper, s.orchardCopperRule),
-        (s.orchardRoot, s.orchardRootRule),
+        (s.orchardFence, s.orchardFenceRule),
         (s.orchardSix, s.orchardSixRule),
         (s.empressCard, s.orchardGrowRule),
         (s.orchardPress, s.orchardPressRule),

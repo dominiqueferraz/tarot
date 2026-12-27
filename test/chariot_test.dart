@@ -11,6 +11,7 @@ import 'chariot_replays.dart';
 void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final catalog = PuzzleCatalog.parse(source);
+  final ordinary = PuzzleCatalog.parse(source, companions: false);
   ElementDeal open(int level) => ElementDeal(catalog.puzzles[level - 1]);
   test('the harbour road has distinct layouts and three teaching deals', () {
     final road = catalog.puzzles.where((p) => p.scene.isChariot);
@@ -41,11 +42,9 @@ void main() {
   )) {
     test('$id can spend or save Advance', () {
       for (final use in [true, false]) {
-        final deal = const {'172', '173', '178'}.contains(id)
-            ? open(int.parse(id))
-            : ElementDeal(
-                catalog.savedDealPuzzle(catalog.puzzles[int.parse(id) - 1], 44),
-              );
+        final deal = id == '178'
+            ? open(178)
+            : ElementDeal(ordinary.puzzles[int.parse(id) - 1]);
         final route = id == '178'
             ? foalReplays[id]![use ? 1 : 0]
             : chariotReplays[id]![use ? 'used' : 'saved']!;

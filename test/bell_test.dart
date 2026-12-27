@@ -44,6 +44,23 @@ void main() {
 
   List<int> path(ElementDeal d, String text) =>
       text.split(' ').map(d.size.parseCell).toList();
+
+  test('a trace may ring the Bell only across an open side', () {
+    final d = board({});
+    final stroke = path(d, 'B4 C4 D4');
+    expect(d.inspect(stroke), isNotNull);
+    d.fences.add(fenceBetween(stroke[1], stroke[2]));
+    expect(d.inspect(stroke), isNull);
+    expect(
+      d.options().where((m) => m.path.last == stroke.last).map((m) => m.path),
+      isNot(contains(equals(stroke))),
+    );
+    expect(d.play(path(d, 'B4 C4')), isTrue);
+    expect(d.fences, isEmpty);
+    expect(d.play(stroke), isTrue);
+    expect(d.progress[bell], 1);
+  });
+
   test(
     'Bell is mandatory, stays fixed and only accepts the end of a valid trace',
     () {

@@ -246,6 +246,7 @@ void main() {
     for (final (phase, sound) in [
       (41, BoardSound.stamp),
       (56, BoardSound.shield),
+      (81, BoardSound.root),
       (131, BoardSound.rite),
       (176, BoardSound.reflect),
       (182, BoardSound.gold),
@@ -276,6 +277,17 @@ void main() {
         expect(deal.play(path), isTrue);
       }
     }
+  });
+
+  test('a growing fence makes no break sound', () {
+    final deal = ElementDeal(catalog.puzzles[81]);
+    final path = ['E2', 'E3'].map(deal.size.parseCell).toList();
+    final move = deal.inspect(path)!;
+    final waves = CascadeSounds(82).stroke(deal, move, Duration.zero);
+    expect(waves.map((w) => w.detail?.sound), isNot(contains(BoardSound.root)));
+    expect(reducedWave(waves).detail?.sound, isNot(BoardSound.root));
+    expect(deal.play(path), isTrue);
+    expect(deal.fences.length, deal.level.fences.length + 1);
   });
 
   test('directional hits distinguish blocks, reflections and breaks', () {

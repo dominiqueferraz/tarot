@@ -6,6 +6,7 @@ class _HelpMove {
       beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
       ink = InkPool(deal.size, deal.stains, deal.inkWarnings),
+      beforeFences = Set.of(deal.fences),
       beforeRoots = Set.of(deal.rooted),
       beforePresses = Set.of(deal.presses),
       wildcardShapes = {
@@ -22,6 +23,7 @@ class _HelpMove {
     afterFacing = Map.of(deal.facing);
     bellHits = deal.progress[ElementTile.bell] ?? 0;
     after = List.of(deal.board);
+    afterFences = Set.of(deal.fences);
     afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
     afterStrength = {
@@ -38,6 +40,8 @@ class _HelpMove {
   final ElementStroke stroke;
   final InkPool ink;
   final List<ElementTile> before;
+  final Set<Fence> beforeFences;
+  late final Set<Fence> afterFences;
   final Set<int> beforeRoots, beforePresses;
   late final Set<int> afterRoots, afterPresses;
   final Map<int, ElementTile> wildcardShapes;
@@ -121,7 +125,7 @@ class _HelpMove {
           if (action.kind == ElementMove.spark) HelpMechanic.elementSpark,
           if (puzzle.textKey == PuzzleTextKey.orchard076 && deal.moves == 0)
             HelpMechanic.elementCopper,
-          if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementRoot,
+          if (puzzle.id == '081' && deal.moves == 0) HelpMechanic.elementFence,
           if (puzzle.id == "146") HelpMechanic.elementInk,
           if (action.resolutions.any(
             (wave) => wave.absorbed.containsValue(ElementTile.nugget),
@@ -482,6 +486,21 @@ class _ElementDemo extends StatelessWidget {
                               ),
                             ),
                           ),
+                    if (move.beforeFences.isNotEmpty)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _OrchardFence(
+                            grid,
+                            landed ? move.afterFences : move.beforeFences,
+                            pitch,
+                            board,
+                            origin: Offset(
+                              -window.left * pitch,
+                              -window.top * pitch,
+                            ),
+                          ),
+                        ),
+                      ),
                     if (!landed && move.ink.stains.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(

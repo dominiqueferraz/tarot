@@ -41,6 +41,36 @@ void main() {
     return ElementDeal(PuzzleCatalog.parse(jsonEncode(data)).puzzles.single);
   }
 
+  test('127 holds a Wand until the lower fence breaks', () {
+    final deal = ElementDeal(puzzles[126]);
+    final at = deal.size.parseCell;
+    bool play(String step) => deal.play(step.split(' ').map(at).toList());
+    for (final step in [
+      'F6 G6',
+      'B7 A7',
+      'C3 B3',
+      'G6 G7',
+      'C8 D8',
+      'D8 D7',
+      'F8 G8',
+      'A6 A5',
+    ]) {
+      expect(play(step), isTrue);
+    }
+    expect(deal.enclosedByFence(at('D2')), isFalse);
+    expect(play('C8 C7'), isTrue);
+    expect(deal.enclosedByFence(at('D2')), isTrue);
+    expect(deal.board[at('D2')], ElementTile.wand);
+    expect(play('C4 D4'), isTrue);
+    expect(deal.enclosedByFence(at('D2')), isTrue);
+    expect(deal.board[at('D2')], ElementTile.wand);
+    expect(deal.fallRows[at('D3')], 2);
+    expect(play('D3 D4'), isTrue);
+    expect(deal.enclosedByFence(at('D2')), isFalse);
+    expect(deal.fallRows[at('D4')], 2);
+    expect(deal.board[at('D4')], ElementTile.wand);
+  });
+
   test('the foundry keeps its debuts separate and each shoreline distinct', () {
     final shores = <String>{};
     expect(puzzles.length, greaterThanOrEqualTo(140));
@@ -95,7 +125,7 @@ void main() {
       'C6': 't',
       'G3': 't',
     });
-    for (final cell in ['C1','E3','C5','A3','C3']) {
+    for (final cell in ['C1', 'E3', 'C5', 'A3', 'C3']) {
       d.board[d.size.parseCell(cell)] = ElementTile.crystal;
     }
     final route = 'C1 E3 C5 A3 C1'.split(' ').map(d.size.parseCell).toList();

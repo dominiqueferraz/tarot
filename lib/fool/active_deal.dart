@@ -216,6 +216,11 @@ class ActiveDeal {
           if (deal.wallStrengthAt(cell) > 0)
             deal.size.cellLabel(cell): deal.wallStrengthAt(cell),
       },
+      if (deal.fences.isNotEmpty)
+        'fences': [
+          for (final (a, b) in deal.fences)
+            [deal.size.cellLabel(a), deal.size.cellLabel(b)],
+        ],
       'roots': deal.rooted.map(deal.size.cellLabel).toList(),
       'presses': deal.presses.map(deal.size.cellLabel).toList(),
       if (reserve != null)
@@ -529,6 +534,7 @@ class ActiveDeal {
           version != 60 &&
           version != 62 &&
           version != 64 &&
+          version != 66 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

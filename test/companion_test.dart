@@ -167,6 +167,7 @@ void main() {
             expect(resumed.board, d.board);
             expect(resumed.progress, d.progress);
             expect(resumed.stains, d.stains);
+            expect(resumed.fences, d.fences);
             expect(resumed.animalCell, d.animalCell);
             expect(resumed.homeCell, d.homeCell);
             expect(resumed.secondFoal, d.secondFoal);

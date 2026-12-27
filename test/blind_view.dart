@@ -12,7 +12,41 @@ typedef View = ({
 });
 
 final class VisibleSize {
-  const VisibleSize(this.columns, this.rows);
+  const VisibleSize(this.columns, this.rows, [this.fences = const {}]);
+  final Set<(int, int)> fences;
+
+  bool enclosed(int cell) =>
+      fences.length >= 4 &&
+      fences.contains((cell - columns, cell)) &&
+      fences.contains((cell, cell + columns)) &&
+      fences.contains((cell - 1, cell)) &&
+      fences.contains((cell, cell + 1));
+
+  bool blocked(int a, int b) {
+    if (fences.isEmpty) return false;
+    bool rail(int i, int j) => fences.contains(i < j ? (i, j) : (j, i));
+    if (rowOf(a) == rowOf(b) || columnOf(a) == columnOf(b)) return rail(a, b);
+    final across = cellAt(columnOf(b), rowOf(a))!;
+    final down = cellAt(columnOf(a), rowOf(b))!;
+    return (rail(a, across) || rail(across, b)) &&
+        (rail(a, down) || rail(down, b));
+  }
+
+  bool crossesFence(List<int> corners) {
+    if (fences.isEmpty) return false;
+    for (var i = 0; i < corners.length; i++) {
+      var cell = corners[i];
+      final end = corners[(i + 1) % corners.length];
+      final delta =
+          (columnOf(end) - columnOf(cell)).sign +
+          columns * (rowOf(end) - rowOf(cell)).sign;
+      while (cell != end) {
+        if (blocked(cell, cell + delta)) return true;
+        cell += delta;
+      }
+    }
+    return false;
+  }
 
   final int columns;
   final int rows;

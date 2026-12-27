@@ -31,7 +31,7 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | 117 · Counterweight House. Find the weight. It’s pulling rank. | Extra Hard | Copper, Salt | F1–G2–F3–E2–F1 scores 2 Salt. G5–G4 opens a lane. |
 | 118 · East Abutment. Set the last stones shoulder to shoulder. | Order reprise | Ram, Fours, Copper, Coins | Open with B1–A1–A2. Reach A6 from B1 while working on the counters. Press C2. |
 | 119 · Cart Inspection. Count the wheels. Then count the pears. | Rest | Sixes, Salt, Wands | D4 scores 2 Sixes, 1 Salt, 1 Wand. B2–F2–F3–B3–B2 scores 7 Wands. Press D2, cracked blank A6. |
-| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | A3–F3–F4–A4–A3 scores 9 Swords. G2–F2 opens a lane. |
+| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | Open with the C4–D5–C6–B5–C4 diamond to reach Salt beyond the fence. G2–F2 opens a lane. |
 
 ## Replay evidence
 
@@ -39,26 +39,26 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 101 | 25 / 16 | 7 / 23 / 22 | 25 | 17 | 2 Salt, 1 Fours | 25 | 9 / 23 / 25 | 9 · 1 · G4 ↔ C5 C4 | 192 / 208 |
+| 101 | 25 / 16 | 7 / 23 / 22 | 25 | 17 | 2 Salt, 1 Fours | 25 | 9 / 23 / 25 | 9 · 1 · G4 ↔ C5 C4 | 194 / 208 |
 | 102 | 35 / 23 | 16 / 12 / 13 | 35 | 14 | 4 Salt, 7 Sulfur, 1 Twos, 2 Iron | 35 | — | 11 · 3 · E1 F1 ↔ B3 C3 | 255 / 253 |
 | 103 | 30 / 20 | 12 / 11 / 19 | — | 12 | 10 Salt, 7 Sulfur | 30 | — | 13 · 2 · D2 D1 ↔ C4 B4 B3 | 204 / 216 |
-| 104 | 18 / 12 | 11 / 14 / 15 | 18 | 15 | 2 Wands | 18 | — | 15 · 1 · F2 G2 G3 H3 ↔ D1 E1 | 122 / 123 |
-| 105 | 25 / 16 | 16 / 22 / 21 | — | 21 | 2 Copper | 25 | — | 23 · 2 · C3 D3 ↔ D5 E5 | 201 / 208 |
+| 104 | 18 / 12 | 11 / 14 / 15 | 18 | 15 | 2 Wands | 18 | — | 15 · 1 · F2 G2 G3 H3 ↔ D1 E1 | 122 / 122 |
+| 105 | 25 / 16 | 16 / 22 / 21 | — | 21 | 2 Copper | 25 | — | 23 · 2 · C3 D3 ↔ D5 E5 | 202 / 208 |
 | 106 | 29 / 19 | 15 / 15 / 16 | — | 15 | 4 Copper, 2 Salt, 3 Swords | 29 | — | 15 · 12 · B1 B2 A2 ↔ C2 C3 C4 | 211 / 201 |
 | 107 | 28 / 18 | 14 / 23 / 14 | — | 24 | 8 Swords | 28 | — | 14 · 1 · A3 E3 E6 A6 A3 ↔ B5 B4 | 208 / 213 |
 | 108 | 27 / 18 | 11 / 13 / 14 | — | 16 | 6 Sulfur, 6 Wands | 29 | 18 / 16 / 17 / 19 / 28 | 18 · 2 · D7 C7 ↔ E3 F3 | 213 / 210 |
 | 109 | 15 / 10 | 10 / 10 / 13 | 15 | 13 | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 15 | — | 10 · 1 · E6 D6 ↔ B3 | 60 / 62 |
-| 110 | 34 / 22 | 15 / 16 / 18 | — | 15 | 4 Fives | 34 | — | 15 · 1 · E2 ↔ D3 D4 | 208 / 190 |
+| 110 | 34 / 22 | 15 / 21 / 14 | — | 15 | 4 Fives | 34 | — | 15 · 1 · E2 ↔ D3 D4 | 204 / 197 |
 | 111 | 36 / 24 | 22 / 32 / 19 | 36 | 25 | 9 Salt, 10 Sulfur, 5 Twos, 3 Iron | 36 | — | 19 · 1 · D3 E3 ↔ C2 | 215 / 210 |
 | 112 | 29 / 19 | 15 / 15 / 21 | 29 | 15 | 2 Copper, 6 Cups, 7 Wands | 29 | — | 15 · 1 · A2 ↔ C5 D5 | 206 / 186 |
 | 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Four, 2 Iron | 36 | 15 / 16 / 15 | 15 · 1 · F4 ↔ A5 B5 C5 | 196 / 195 |
-| 114 | 27 / 18 | 13 / 17 / 19 | — | 19 | 18 Swords | 27 | — | 13 · 1 · C2 D2 D3 C3 C2 ↔ G7 F7 | 209 / 208 |
+| 114 | 27 / 18 | 13 / 17 / 19 | — | 19 | 16 Coins, 1 Sword | 27 | — | 17 · 1 · C2 D2 D3 C3 C2 ↔ G7 F7 | 208 / 195 |
 | 115 | 24 / 16 | 15 / 18 / 23 | 24 | 20 | 4 Salt, 24 Wands | 24 | — | 23 · 2 · D1 E1 ↔ F2 F3 | 201 / 219 |
 | 116 | 24 / 16 | 16 / 22 / 18 | — | 17 | 6 Copper, 4 Sulfur | 24 | — | 16 · 1 · D2 D3 ↔ F2 F3 | 213 / 219 |
 | 117 | 9 / 6 | 6 / 6 / 8 | 9 | 9 | 1 Salt | 9 | — | 6 · 2 · F3 F2 ↔ B3 A3 | 62 / 60 |
 | 118 | 35 / 23 | 15 / 17 / 14 | — | 17 | 5 Fours | 36 | 14 / 20 / 26 / 20 | 14 · 1 · F7 ↔ A4 | 203 / 202 |
 | 119 | 36 / 24 | 21 / 18 / 21 | — | 33 | 2 Sixes, 1 Salt | 36 | — | 11 · 1 · B2 B3 C3 ↔ G2 F2 F3 | 209 / 210 |
-| 120 | 36 / 24 | 6 / 7 / 7 | — | 13 | 3 Salt | 36 | — | 6 · 1 · C4 D5 C6 B5 C4 ↔ A3 A4 | 199 / 198 |
+| 120 | 36 / 24 | 9 / 17 / 9 | — | 14 | 3 Salt | 36 | — | 9 · 1 · A3 A4 ↔ F3 F4 | 202 / 199 |
 
 ## Previous replay evidence
 

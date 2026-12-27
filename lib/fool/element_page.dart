@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show listEquals, setEquals;
 import 'package:flutter/gestures.dart'
     show PointerEvent, kPrimaryButton, kTouchSlop;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
@@ -1310,9 +1310,10 @@ class _ElementPageState extends State<ElementPage>
     final first = deal.board[path.first];
     if (first == ElementTile.lovers || first.numbered) {
       final target = deal.board[cell];
-      final matches = first.numbered
-          ? target == ElementTile.lovers
-          : target.numbered;
+      final matches =
+          (first.numbered ? target == ElementTile.lovers : target.numbered) &&
+          !deal.enclosedByFence(path.first) &&
+          !deal.enclosedByFence(cell);
       if (matches && path.last != cell) _feedback.card();
       path = [path.first, if (matches) cell];
       return true;
@@ -1480,7 +1481,12 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '061' => s.archiveFiveRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
       s.orchardCopperHint,
-    _ when widget.puzzle.id == '081' => s.orchardRootHint,
+    _ when widget.puzzle.id == '081' =>
+      deal.level.roots.isNotEmpty
+          ? s.orchardRootHint
+          : deal.moves == 0
+          ? s.orchardFenceHint
+          : s.orchardFenceOpen,
     _ when widget.puzzle.id == '086' => s.orchardSixRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.foundry121 => s.foundryTinHint,
     _ when widget.puzzle.id == '131' => s.foundryRiteHint,
@@ -2154,6 +2160,7 @@ class _ElementPageState extends State<ElementPage>
         return path.length >= 2 && deal.inspect([...path, cell]) != null;
       }
       if (deal.stains.contains(cell)) return false;
+      if (path.isNotEmpty && deal.fenced(path.last, cell)) return false;
       return (deal.isFlight(cell) &&
               path.isNotEmpty &&
               deal.isAnimal(path.first)) ||
@@ -2350,7 +2357,7 @@ class _ElementPageState extends State<ElementPage>
         : null;
     final tradition = DeckTradition.of(context);
     final warnings = deal.inkWarnings;
-    String cellName(int i) {
+    String pieceName(int i) {
       if (deal.facing[i] case final side?) {
         return s.labelWithDetail(
           elementName(s, tiles[i], tradition),
@@ -2461,6 +2468,22 @@ class _ElementPageState extends State<ElementPage>
         return s.elementWildShape(elementName(s, shape, tradition));
       }
       return elementName(s, shape, tradition);
+    }
+
+    String cellName(int i) {
+      var label = pieceName(i);
+      if (deal.enclosedByFence(i)) {
+        return s.labelWithDetail(label, s.orchardFenceHeld);
+      }
+      for (final (a, b) in deal.fences) {
+        if (a == i || b == i) {
+          label = s.labelWithDetail(
+            label,
+            s.orchardFenceSide(size.cellLabel(i == a ? b : a)),
+          );
+        }
+      }
+      return label;
     }
 
     double tapSlop(int cell) {
@@ -3056,6 +3079,15 @@ class _ElementPageState extends State<ElementPage>
                     child: FlowingInk(
                       InkPool(size, deal.stains, warnings),
                       pitch,
+                    ),
+                  ),
+                ),
+              if (deal.fences.isNotEmpty)
+                Positioned.fill(
+                  key: const ValueKey('board-fence'),
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      painter: _OrchardFence(size, deal.fences, pitch, tiles),
                     ),
                   ),
                 ),

@@ -171,7 +171,11 @@ View visible(
       : null;
   final hint = d.tutorialStep ?? suggestion;
   return (
-    size: VisibleSize(d.size.columns, d.size.rows),
+    size: VisibleSize(
+      d.size.columns,
+      d.size.rows,
+      d.fences.isEmpty ? const {} : Set.unmodifiable(d.fences),
+    ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)
         (covered.contains(i) || d.stains.contains(i))

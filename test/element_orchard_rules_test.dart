@@ -3,7 +3,9 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/arcana_reserve.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/game_audio.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/fool/stroke.dart';
@@ -16,6 +18,7 @@ void main() {
   final at = size.parseCell;
   ElementDeal fixture(
     Map<String, String> pieces, {
+    List<String> fences = const [],
     int copperEvery = 0,
     int saltEvery = 0,
     int empressArrival = 0,
@@ -50,6 +53,7 @@ void main() {
                   board.sublist(y * 6, (y + 1) * 6).join(),
               ],
               'openingValues': ranks,
+              'fences': fences,
               'seed': 4567,
               'lesson': [],
               'goals': goals,
@@ -69,6 +73,186 @@ void main() {
   }
 
   List<int> route(String s) => s.split(' ').map(at).toList();
+
+  test('a rail blocks both directions, long outlines and blank fills', () {
+    final d = fixture({'D2': '_'}, fences: ['C2 D2', 'B3 C3']);
+    for (final text in ['B3 C3', 'C3 B3', 'B2 C2 D2', 'A3 E3 E5 A5 A3']) {
+      final path = route(text);
+      expect(d.inspect(path), isNull);
+      expect(d.play(path), isFalse);
+    }
+    expect(d.canContinueElementStroke(route('A3 B3 C3')), isFalse);
+    expect(d.cardDestinations(route('B2 C2')), isEmpty);
+    expect(d.options().any((m) => d.inspect(m.path) == null), isFalse);
+    expect(d.inspect(route('A1 F1 F6 A6 A1')), isNotNull);
+    expect(d.moves, 0);
+    expect(d.fences, hasLength(2));
+    expect(() => fixture({}, fences: ['A1 C1']), throwsFormatException);
+    expect(
+      () => fixture({}, fences: ['A1 A2', 'A2 A1']),
+      throwsFormatException,
+    );
+  });
+
+  test('diagonals can round a post but cannot cut through joined rails', () {
+    final d = fixture({}, fences: ['C1 D1']);
+    final path = route('C1 E3 C5 A3 C1');
+    expect(d.inspect(path), isNotNull);
+    d.fences.add(fenceBetween(at('C2'), at('D2')));
+    expect(d.inspect(path), isNull);
+    expect(d.inspect(path.reversed.toList()), isNull);
+  });
+
+  test('a paid turn grows one connected edge with reproducible directions', () {
+    final p = fixture({}, fences: ['C3 D3']).puzzle;
+    final edges = <Fence>{};
+    for (var seed = 1; seed <= 32; seed++) {
+      final d = ElementDeal(p, refillSeed: seed);
+      final other = ElementDeal(p, refillSeed: seed);
+      final path = route('A6 B6');
+      expect(d.prepareMove(path), isNotNull);
+      expect(d.fences, hasLength(1));
+      expect(d.play(path), isTrue);
+      expect(other.play(path), isTrue);
+      expect(other.fences, d.fences);
+      final added = d.fences.difference(p.elements.fences).single;
+      expect(
+        added,
+        isIn([
+          for (final pair in [
+            'C2 D2',
+            'C4 D4',
+            'C2 C3',
+            'C3 C4',
+            'D2 D3',
+            'D3 D4',
+          ])
+            fenceBetween(route(pair).first, route(pair).last),
+        ]),
+      );
+      edges.add(added);
+    }
+    expect(edges.length, greaterThan(1));
+  });
+
+  test(
+    'clearing either side opens the rail, stops all growth and allows gravity',
+    () {
+      for (final side in ['C3 C4', 'D3 D4']) {
+        final d = fixture({'C2': 'W', 'D2': 'W'}, fences: ['C3 D3', 'E5 F5']);
+        expect(d.play(route(side)), isTrue);
+        expect(d.fences, {fenceBetween(at('E5'), at('F5'))});
+        expect(d.board[at('${side[0]}4')], ElementTile.wand);
+        expect(d.play(route('E5 F5')), isFalse);
+        expect(d.play(route('E5 E6')), isTrue);
+        expect(d.fences, isEmpty);
+        expect(d.play(route('A5 A6')), isTrue);
+        expect(d.fences, isEmpty);
+      }
+    },
+  );
+
+  const ring = ['C2 C3', 'C3 C4', 'B3 C3', 'C3 D3'];
+
+  test('fall skips an enclosed card and releases it on the opening wave', () {
+    final d = fixture({'C3': 'W', 'C2': 'O', 'D3': 'O'}, fences: ring);
+    expect(d.play(route('C6 D6')), isTrue);
+    expect(d.enclosedByFence(at('C3')), isTrue);
+    expect(d.board[at('C3')], ElementTile.wand);
+    expect(d.board[at('C4')], ElementTile.coin);
+    expect(d.play(route('C4 D4')), isTrue);
+    expect(d.enclosedByFence(at('C3')), isFalse);
+    expect(d.board[at('C4')], ElementTile.wand);
+  });
+
+  test(
+    'edges do not close a fence and a shuffle leaves an enclosed card alone',
+    () {
+      final d = fixture(
+        {'A1': 'F', 'C3': 'W', 'B5': 'S'},
+        fences: [...ring, 'A2 B2', 'A1 A2', 'A2 A3'],
+      );
+      expect(d.enclosedByFence(at('A2')), isFalse);
+      final shuffled = d.inspect(route('A1'))!.resolutions.single.targets;
+      expect(shuffled, contains(at('B5')));
+      expect(shuffled, isNot(contains(at('C3'))));
+      expect(d.play(route('A1')), isTrue);
+      expect(d.board[at('C3')], ElementTile.wand);
+    },
+  );
+
+  test('Attraction cannot exchange a fenced card but it can still fire', () {
+    final d = fixture({'A1': 'L', 'C3': 'C2'}, fences: ring);
+    expect(d.play(route('A1 C3')), isFalse);
+    expect(d.play(route('C3 A1')), isFalse);
+    expect(d.options().any((m) => m.kind == ElementMove.attract), isFalse);
+    expect(d.play(route('C3')), isTrue);
+    expect(d.fences, isEmpty);
+  });
+
+  test(
+    'growth favors the larger share of an unfinished goal and stays random',
+    () {
+      final p = fixture(
+        {'C3': 'W', 'D3': 'S'},
+        fences: ['C3 D3'],
+        goals: const {'W': 1, 'S': 10},
+      ).puzzle;
+      int towardWands(bool completed) {
+        var hits = 0;
+        for (var seed = 0; seed < 192; seed++) {
+          final d = ElementDeal(p, refillSeed: seed);
+          if (completed) d.progress[ElementTile.wand] = 1;
+          expect(d.play(route('A6 B6')), isTrue);
+          final added = d.fences.difference(p.elements.fences).single;
+          if (added.$1 == at('C3') || added.$2 == at('C3')) hits++;
+        }
+        return hits;
+      }
+
+      final open = towardWands(false), done = towardWands(true);
+      expect(open, greaterThan(done + 30));
+      expect(open, lessThan(192));
+      expect(done, greaterThan(0));
+    },
+  );
+
+  test(
+    'a closed fence blocks traces but leaves taps and outside clears available',
+    () {
+      final d = fixture({}, fences: ring);
+      for (final edge in ring) {
+        final cells = route(edge);
+        expect(d.inspect(cells), isNull);
+        expect(d.inspect(cells.reversed.toList()), isNull);
+      }
+      expect(d.inspect(route('C3 D4 E3 D2 C3')), isNull);
+      expect(d.play(route('A3 B3')), isTrue);
+      expect(d.fences, hasLength(3));
+      expect(d.fenced(at('C3'), at('B3')), isFalse);
+
+      final tapped = fixture({'C3': 'C2'}, fences: ring);
+      expect(tapped.play(route('C3')), isTrue);
+      expect(tapped.fences, isEmpty);
+
+      final swept = fixture({}, fences: ring);
+      expect(swept.play(route('A1 F1 F6 A6 A1')), isTrue);
+      expect(swept.fences, isEmpty);
+    },
+  );
+
+  test('a later cascade wave can break a rail and suppress growth', () {
+    final d = fixture({'B3': 'C2', 'C3': 'C2'}, fences: ['D3 E3', 'A5 A6']);
+    final path = route('B3');
+    final move = d.inspect(path)!;
+    expect(move.resolutions, hasLength(2));
+    final waves = CascadeSounds(81).stroke(d, move, Duration.zero);
+    expect(waves.first.detail?.sound, isNot(BoardSound.root));
+    expect(waves.last.detail?.sound, BoardSound.root);
+    expect(reducedWave(waves).detail?.sound, BoardSound.root);
+    expect(d.play(path), isTrue);
+    expect(d.fences, {fenceBetween(at('A5'), at('A6'))});
+  });
 
   for (final (name, outline, edge) in [
     ('square', 'A1 E1 E5 A5 A1', 'C1'),

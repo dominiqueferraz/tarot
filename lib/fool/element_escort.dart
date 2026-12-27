@@ -15,6 +15,7 @@ extension ElementEscort on ElementDeal {
       for (var i = 0; i < queue.length; i++) {
         final path = queue[i];
         for (final cell in flightSteps(path.last)) {
+          if (fenced(path.last, cell)) continue;
           if (cell == end) {
             if (straightEscort &&
                 path.length > 1 &&
@@ -57,7 +58,10 @@ extension ElementEscort on ElementDeal {
     for (final (i, tile) in board.indexed) {
       if (!tile.pip || stains.contains(i)) continue;
       for (final j in size.neighbours(i)) {
-        if (board[j].pip && board[j] != tile && !stains.contains(j)) {
+        if (!fenced(i, j) &&
+            board[j].pip &&
+            board[j] != tile &&
+            !stains.contains(j)) {
           yield ElementStroke._(ElementMove.trace, [i, j], {i, j});
         }
       }
@@ -103,7 +107,7 @@ extension ElementEscort on ElementDeal {
         continue;
       }
       for (final cell in flightSteps(trace.path.first)) {
-        if (stains.contains(cell)) continue;
+        if (stains.contains(cell) || fenced(cell, trace.path.first)) continue;
         if (straightEscort &&
             !_straightStep(cell, trace.path.first, trace.path.last)) {
           continue;
@@ -138,6 +142,7 @@ extension ElementEscort on ElementDeal {
     for (final cell in size.neighbours(from)) {
       if (!board[cell].pip ||
           rooted.contains(cell) ||
+          enclosedByFence(cell) ||
           distance(cell, target) >= distance(from, target)) {
         continue;
       }
@@ -205,7 +210,8 @@ extension ElementEscort on ElementDeal {
 
   bool canReachHome(ElementStroke? stroke) =>
       leadsCompanion(stroke) &&
-      flightSteps(stroke!.path.last).contains(destination(stroke.path.first));
+      flightSteps(stroke!.path.last).contains(destination(stroke.path.first)) &&
+      !fenced(stroke.path.last, destination(stroke.path.first)!);
 
   bool canEnterHome(List<int> path) =>
       path.isNotEmpty &&
@@ -217,6 +223,7 @@ extension ElementEscort on ElementDeal {
       next - current == current - previous;
 
   bool _validEscort(List<int> path) {
+    if (_crossesFence(path)) return false;
     final cards = <int>[];
     var flown = false;
     for (var i = 1; i < path.length; i++) {

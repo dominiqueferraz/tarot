@@ -260,6 +260,25 @@ class BoardTurn {
       source.map((i, value) => MapEntry(cell(i), side(value)));
 }
 
+typedef Fence = (int, int);
+
+Fence fenceBetween(int a, int b) => a < b ? (a, b) : (b, a);
+
+Set<Fence> _readFences(List? data, BoardSize size, List<ElementTile> tiles) {
+  if (data == null) return const {};
+  final edges = <Fence>{};
+  for (final entry in data.cast<String>()) {
+    final cells = entry.split(' ').map(size.parseCell).toList();
+    if (cells.length != 2 ||
+        !size.neighbours(cells.first).contains(cells.last) ||
+        cells.any((i) => tiles[i] == ElementTile.water) ||
+        !edges.add(fenceBetween(cells.first, cells.last))) {
+      throw FormatException('Invalid fence $entry');
+    }
+  }
+  return Set.unmodifiable(edges);
+}
+
 class ElementLevel {
   static const stagedSupplyLimit = 15;
   static const stagedElements = {
@@ -276,7 +295,8 @@ class ElementLevel {
     List<ElementTile> tiles, [
     this.stones = const {},
     this.triangles = const {},
-  ]) : roots = Set.unmodifiable({
+  ]) : fences = _readFences(data['fences'] as List?, size, tiles),
+       roots = Set.unmodifiable({
          for (final (cell, tile) in tiles.indexed)
            if (tile.rooted) cell,
        }),
@@ -573,6 +593,12 @@ class ElementLevel {
       copperEvery = source.copperEvery,
       empressArrival = source.empressArrival,
       emperorArrival = source.emperorArrival,
+      fences = turn == null
+          ? source.fences
+          : {
+              for (final (a, b) in source.fences)
+                fenceBetween(turn.cell(a), turn.cell(b)),
+            },
       roots = turn == null ? source.roots : source.roots.map(turn.cell).toSet(),
       guide = source.guide,
       suggestions = source.suggestions;
@@ -688,6 +714,7 @@ class ElementLevel {
   late final bool hasSilver =
       silverEvery > 0 || opening.contains(ElementTile.silver);
   final int popessArrival, copperEvery, empressArrival, emperorArrival;
+  final Set<Fence> fences;
   final Set<int> roots;
   late final Set<int> presses = Set.unmodifiable({
     for (final (cell, tile) in opening.indexed)

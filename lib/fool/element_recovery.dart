@@ -99,7 +99,9 @@ extension _ElementRecovery on ElementDeal {
       for (final cell in candidates) {
         if (size.neighbours(cell).any((i) {
           final tile = board[i];
-          return tile != ElementTile.burning && tile.goalKey == goal;
+          return !fenced(cell, i) &&
+              tile != ElementTile.burning &&
+              tile.goalKey == goal;
         })) {
           board[cell] = _refillTile(goal, cell);
           return;
@@ -116,7 +118,7 @@ extension _ElementRecovery on ElementDeal {
       for (final cell in candidates) {
         final neighbour = size
             .neighbours(cell)
-            .where(candidates.contains)
+            .where((i) => candidates.contains(i) && !fenced(cell, i))
             .firstOrNull;
         if (neighbour != null) {
           board[cell] = _refillTile(goal, cell);
@@ -152,7 +154,7 @@ extension _ElementRecovery on ElementDeal {
         return true;
       }
       for (final i in size.neighbours(cell)) {
-        if (!board[i].pip || path.contains(i)) continue;
+        if (fenced(cell, i) || !board[i].pip || path.contains(i)) continue;
         final fixed = !slots.contains(i);
         if (fixed && suit != null && board[i] != suit) continue;
         path.add(i);

@@ -25,7 +25,7 @@ The [mechanic plan](mechanic-plan.csv) includes both opening pieces and schedule
 | 235 · The Escapement. Release the spring. | Extra Hard | Sulfur, Coins | — | B4–B3–C3 fires the cracked blank for five Coins and one Sulfur. Enter from B2 for the same immediate return with a different fall. A longer line can cost the remaining powder. |
 | 236 · The Missing Tooth. Align the first gear. | Rank practice | Salt, Antimony, Sixes | — | The B2–G2–G5–B5 rectangle collects four Salt and four Antimony. Tap G6 and F5 to finish, or fire G2 and B7 before tracing into G5. |
 | 237 · The Moon Disc. Set the phase of the moon. | Combination | Sulfur, Antimony, Coins, Bell | — | Trace F2–F3–F4 into E4 to trigger Echo or use B2–B3 first. Leave an Antimony crystal for the upward shot. |
-| 238 · The Zodiac. Follow the squirrel across the stars. | Squirrel | Squirrel, Copper, Salt, Cups | — | Escort the squirrel from B3 to C3 or fire F3 to collect four Cups and a grain before starting the crossing. |
+| 238 · The Zodiac. Follow the squirrel across the stars. | Squirrel | Squirrel, Copper, Salt, Cups | — | Start with B3–B4 or fire F3 to collect four Cups and a grain before starting the crossing. |
 | 239 · The Sun Hand. Align the golden pointer. | Twist | Phosphorus, Cups | Wheel of Fortune | Collect three Cups from G6 via G5 to H5. Turn at B4 instead to move the cogwheel and change its opening before attacking. |
 | 240 · The First Chime. Restart the harbour clock. | Encounter | Lead, Sulfur, Coins | Wheel of Fortune | Turn at D4 to bring the ingots into one lane. The C4–E4–E6–C6 rectangle collects seven Coins and one Sulfur while keeping the three lanes separate. |
 
@@ -35,7 +35,7 @@ The [chapter replay](../../integration_test/wheel_campaign_test.dart) covers 221
 
 The [saved routes](../../test/wheel_replays.dart) use the authored supply. Each base clear earns three stars. Alternate clears, recoveries after a lower-scoring choice and losses at the limit use the same opening. The [base tests](../../test/element_campaign_test.dart) include a clear without a free diamond on each Normal deal. The [squirrel checks](../../test/companion_test.dart) exercise the live objectives, resume, failed escorts and a win after an escape. The first squirrel clear on each board earns three stars.
 
-The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221 and 234, the second for 228 and 238 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. Other rows use the base clear. The swap column lists the paid turn and strokes.
+The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221, 234 and 238, the second for 228 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. Other rows use the base clear. The swap column lists the paid turn and strokes.
 
 | Deal | Base clear / alternate / recovery | Short on loss | Live squirrel clears | Free turns | Swap |
 |---|---|---|---|---:|---|
@@ -44,19 +44,19 @@ The [move-order audit](../../test/element_move_orders_test.dart) found a winning
 | 223 | 15★ / 14★ / 18★ | 5 Salt, 9 Sulfur, 5 Antimony | — | 15 | 1 · F5 G5 ↔ B2 |
 | 224 | 14★ / 18 / 16★ | 2 Lead, 13 Wands | — | 14 | 1 · B5 B6 ↔ F5 G5 |
 | 225 | 6★ / 10★ / 10★ | 8 Tin, 15 Sulfur, 4 Fives | — | 8 | 3 · E4 ↔ B2 A2 |
-| 226 | 7★ / 10★ / 12★ | 7 Salt, 1 Antimony | — | 7 | 1 · E7 ↔ B5 B6 |
+| 226 | 7★ / 10★ / 8★ | 7 Salt | — | 7 | 1 · E7 ↔ B5 B6 |
 | 227 | 16★ / 17★ / 20 | 3 Phosphorus, 1 Antimony, 9 Coins | — | 16 | 1 · D1 D2 E2 ↔ B4 |
 | 228 | 7★ / 15★ / 13★ | 5 Copper, 8 Sulfur, 6 Salt | 14★ / 14★ / 14★ | 14 | 9 · C1 D1 ↔ E2 F2 |
 | 229 | 10★ / 21 / 18 | 7 Wands | — | 10 | 2 · E3 ↔ A2 B2 |
-| 230 | 8★ / 16 / 15 | 3 Lead, 9 Sulfur, 18 Swords | — | 8 | 1 · B3 ↔ F1 F2 F3 |
+| 230 | 11★ / 15 / 16 | 3 Lead, 6 Sulfur, 10 Swords | — | 11 | 1 · B3 ↔ F1 F2 F3 |
 | 231 | 20★ / 15★ / 20★ | 2 Wands | — | 20 | 1 · E4 ↔ C6 |
 | 232 | 8★ / 12★ / 15★ | 20 Wands | — | 8 | 2 · D3 ↔ G6 |
 | 233 | 9★ / 9★ / 11★ | 10 Sulfur, 5 Salt, 3 Coins | — | 9 | 1 · G4 ↔ B3 B4 |
-| 234 | 13★ / 22 / 22 | 3 Lead, 3 Swords | 16★ / 22★ / 28 / 21★ | 16 | 2 · C6 C5 C4 ↔ D3 E3 |
+| 234 | 13★ / 22 / 20★ | 3 Lead | 19★ / 24★ / 30 / 25 | 19 | 2 · C6 C5 C4 ↔ D3 E3 |
 | 235 | 8★ / 15† / 6★ | 7 Sulfur, 13 Coins | — | 8 | 1 · D3 ↔ C6 C7 |
 | 236 | 3★ / 4★ / 6★ | 9 Salt, 3 Antimony, 3 Sixes | — | 6 | 3 · H4 ↔ C7 |
 | 237 | 4★ / 23 / 21 | 2 Antimony | — | 4 | 1 · F2 F3 F4 E4 ↔ B2 B3 |
-| 238 | 10★ / 15★ / 5★ | 4 Copper, 2 Salt | 16★ / 22★ / 18★ / 23★ | 22 | 1 · F3 ↔ E5 E6 |
+| 238 | 10★ / 12★ / 5★ | 2 Copper, 4 Salt | 16★ / 22★ / 18★ / 31 | 16 | 1 · F3 ↔ E5 E6 |
 | 239 | 12★ / 12★ / 17★ | 4 Phosphorus, 8 Cups | — | 12 | 6 · E1 ↔ F6 G6 |
 | 240 | 6★ / 8★ / 4★ | 3 Lead, 9 Sulfur, 16 Coins | — | 6 | 1 · B5 ↔ G4 G5 |
 
@@ -85,22 +85,22 @@ The [campaign audit](README.md#playable-campaign-calibration) uses two groups of
 | 222 | 190 / 207 | 77.54% | 18 | 149 / 84 / 164 | 1 | 9 |
 | 223 | 224 / 206 | 83.98% | 19 | 46 / 50 / 334 | 0 | 9 |
 | 224 | 222 / 206 | 83.59% | 20 | 197 / 145 / 86 | 0 | 9 |
-| 225 | 107 / 132 | 46.68% | 13 | 115 / 37 / 87 | 2 | 9 |
-| 226 | 194 / 201 | 77.15% | 16 | 70 / 51 / 274 | 0 | 12 |
-| 227 | 196 / 212 | 79.69% | 22 | 276 / 84 / 48 | 0 | 13 |
-| 228 | 208 / 215 | 82.62% | 25 | 177 / 137 / 109 | 0 | 10 |
-| 229 | 204 / 197 | 78.32% | 20 | 219 / 109 / 73 | 0 | 13 |
-| 230 | 119 / 134 | 49.41% | 16 | 174 / 59 / 20 | 0 | 12 |
-| 231 | 212 / 201 | 80.66% | 24 | 188 / 153 / 72 | 0 | 7 |
+| 225 | 107 / 139 | 48.05% | 13 | 123 / 34 / 89 | 2 | 8 |
+| 226 | 205 / 200 | 79.10% | 16 | 58 / 66 / 281 | 2 | 11 |
+| 227 | 201 / 208 | 79.88% | 22 | 280 / 82 / 47 | 0 | 13 |
+| 228 | 208 / 214 | 82.42% | 25 | 177 / 137 / 108 | 0 | 10 |
+| 229 | 204 / 197 | 78.32% | 20 | 222 / 110 / 69 | 0 | 14 |
+| 230 | 115 / 117 | 45.31% | 16 | 160 / 59 / 13 | 0 | 12 |
+| 231 | 211 / 200 | 80.27% | 24 | 182 / 155 / 74 | 0 | 7 |
 | 232 | 212 / 212 | 82.81% | 17 | 149 / 88 / 187 | 1 | 11 |
 | 233 | 217 / 207 | 82.81% | 19 | 126 / 103 / 195 | 0 | 15 |
-| 234 | 201 / 203 | 78.91% | 26 | 197 / 133 / 74 | 0 | 10 |
+| 234 | 215 / 210 | 83.01% | 27 | 179 / 118 / 128 | 0 | 10 |
 | 235 | 58 / 64 | 23.83% | 14 | 96 / 22 / 4 | 0 | 5 |
 | 236 | 203 / 203 | 79.30% | 17 | 111 / 62 / 233 | 9 | 15 |
 | 237 | 213 / 193 | 79.30% | 20 | 217 / 100 / 89 | 0 | 23 |
-| 238 | 207 / 186 | 76.76% | 28 | 144 / 128 / 121 | 0 | 9 |
-| 239 | 199 / 205 | 78.91% | 21 | 252 / 103 / 49 | 0 | 11 |
-| 240 | 210 / 220 | 83.98% | 19 | 168 / 109 / 153 | 0 | 13 |
+| 238 | 206 / 187 | 76.76% | 27 | 128 / 146 / 119 | 0 | 9 |
+| 239 | 200 / 205 | 79.10% | 21 | 253 / 103 / 49 | 0 | 11 |
+| 240 | 210 / 220 | 83.98% | 19 | 169 / 109 / 152 | 0 | 13 |
 
 Across the chapter, 7,595 of 10,240 attempts succeeded. Of those wins, 13 took four or fewer moves (0.17%). All eight Antimony boards saw the crystal activate in every attempt in the 128-player choice sample.
 

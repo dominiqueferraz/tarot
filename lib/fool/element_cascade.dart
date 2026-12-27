@@ -300,6 +300,7 @@ extension ElementCascade on ElementDeal {
     falls: Map.of(falls),
     wallStrength: Map.of(_wallStrength),
     rooted: Set.of(rooted),
+    fences: Set.of(fences),
     presses: Set.of(presses),
     armed: List.of(armed),
     progress: Map.of(progress),
@@ -650,6 +651,9 @@ extension ElementCascade on ElementDeal {
     _home = other._home;
     partnerMoved = other.partnerMoved;
     board.setAll(0, other.board);
+    fences
+      ..clear()
+      ..addAll(other.fences);
     rooted
       ..clear()
       ..addAll(other.rooted);

@@ -27,7 +27,7 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 197 · Two Accounts. Compare the testimonies. | Practice | Threes, Sulfur, Nuggets | Justice | Trace F4–G4–G3 to break the Mirror. Close the diamond through F2, H4, F6 and D4 to reach the metals. |
 | 198 · The Last Witness. Bring back our little witness. | Reprise | Magpie, Sixes, Cups | Popess, Justice | Open with G3–H2–H3–G4–F4–E4–E5–D5. Reach D5 from G3 while working on the counters. |
 | 199 · Restitution. Return the missing gold. | Hard | Fours, Cups | Emperor, Magician | Break the Mirror with G1–H1–H2 and fire A6, or leave it standing to redirect a blast. |
-| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Bring a trace from E7 through E5 to D5. Save a lane past the roots to collect Salt after the Bell falls. |
+| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Close B2–F2–F3–B3–B2 to open the G4–G5 rail. The alternate route rings the Bell along E6–E5–D5 on move four. |
 
 ## Replay checks
 
@@ -35,26 +35,26 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 181 | 34 / 22 | 2 / 34 / 33 | 34 | 19 | 3 Salt | 36 | 4 / 22 / 36 | 4 · 1 · F4 ↔ B3 C3 | 215 / 204 |
+| 181 | 34 / 22 | 2 / 34 / 33 | 34 | 19 | 3 Salt | 36 | 4 / 22 / 36 | 4 · 1 · F4 ↔ B3 C3 | 214 / 205 |
 | 182 | 28 / 18 | 4 / 7 / 9 | — | 8 | 3 Nuggets, 5 Sulfur | 28 | — | 3 · 2 · B5 D5 D6 B6 B5 ↔ G4 | 256 / 256 |
-| 183 | 27 / 18 | 12 / 20 / 24 | 27 | 20 | 3 Coins | 27 | — | 12 · 1 · G1 G2 H2 ↔ C7 C6 | 203 / 211 |
+| 183 | 27 / 18 | 12 / 20 / 24 | 27 | 20 | 3 Coins | 27 | — | 12 · 1 · G1 G2 H2 ↔ C7 C6 | 203 / 212 |
 | 184 | 24 / 16 | 13 / 16 / 13 | — | 15 | 7 Sulfur, 14 Coins | 24 | — | 13 · 1 · D4 E4 E5 ↔ G6 F6 | 202 / 199 |
-| 185 | 24 / 16 | 7 / 7 / 7 | — | 17 | 3 Salt | 24 | — | 7 · 1 · E5 E4 ↔ F3 G3 | 120 / 117 |
-| 186 | 26 / 17 | 4 / 13 / 12 | — | 4 | 7 Salt, 4 Sulfur, 4 nuggets | 26 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 198 / 189 |
-| 187 | 36 / 24 | 7 / 8 / 9 | — | 7 | 2 Fives | 36 | — | 7 · 1 · H6 ↔ F3 | 201 / 195 |
-| 188 | 34 / 22 | 9 / 11 / 11 | — | 11 | 5 Threes | 32 | 15 / 13 / 16 / 16 | 15 · 4 · D1 D2 E2 ↔ C3 C2 B2 | 205 / 214 |
-| 189 | 24 / 16 | 16 / 19 / 18 | 24 | 24 | 4 Copper, 13 Cups | 24 | — | 18 · 1 · E2 F2 F4 E4 E2 ↔ A7 | 204 / 201 |
-| 190 | 23 / 15 | 13 / 16 / 19 | 23 | 14 | 3 Copper, 2 Bell hits | 23 | — | 13 · 1 · E3 F3 ↔ D7 D6 D5 | 134 / 136 |
-| 191 | 26 / 17 | 7 / 6 / 7 | — | 8 | 8 Salt, 9 Sulfur, 7 Cups | 26 | — | 7 · 1 · E5 ↔ B7 B6 B5 | 200 / 190 |
-| 192 | 24 / 16 | 16 / 17 / 17 | — | 16 | 5 Twos, 13 Swords | 24 | — | 16 · 1 · C3 ↔ F4 F5 G5 | 198 / 208 |
-| 193 | 29 / 19 | 10 / 12 / 17 | — | 20 | 4 Salt, 23 Coins | 29 | — | 10 · 1 · G1 H1 ↔ B4 | 207 / 194 |
-| 194 | 34 / 22 | 17 / 13 / 17 | — | 13 | 3 Lead, 4 Copper | 28 | 18 / 17 / 12 | 18 · 1 · F7 G7 ↔ H3 | 201 / 223 |
-| 195 | 24 / 16 | 11 / 18 / 11 | — | 18 | 6 Sulfur, 11 Swords | 24 | — | 11 · 1 · G5 H5 H4 ↔ B3 A3 | 208 / 215 |
-| 196 | 35 / 23 | 16 / 16 / 16 | — | 18 | 5 Copper, 5 Salt, 5 Swords | 35 | — | 16 · 1 · F5 F4 ↔ A2 B2 | 203 / 200 |
-| 197 | 24 / 16 | 13 / 13 / 13 | — | 15 | 5 Threes, 7 Sulfur, 4 Nuggets | 24 | — | 13 · 2 · C4 ↔ G3 | 208 / 219 |
-| 198 | 34 / 22 | 22 / 29 / 22 | 34 | 28 | 2 Sixes | 36 | 15 / 14 / 27 / 13 | 15 · 1 · A3 B3 B4 ↔ D3 | 203 / 189 |
-| 199 | 17 / 11 | 11 / 11 / 11 | 17 | 11 | 3 Cups | 17 | — | 11 · 3 · B6 B5 A5 ↔ D2 | 123 / 116 |
-| 200 | 36 / 24 | 9 / 26 / 25 | 36 | 25 | 3 Salt | 36 | — | 25 · 5 · C1 D1 ↔ F1 F2 | 201 / 208 |
+| 185 | 24 / 16 | 9 / 15 / 7 | — | 15 | 6 Salt, 4 Coins | 24 | — | 9 · 1 · E5 E4 ↔ F3 G3 | 114 / 123 |
+| 186 | 26 / 17 | 4 / 4 / 13 | — | 4 | 7 Salt, 3 Sulfur, 1 Nugget | 26 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 189 / 200 |
+| 187 | 36 / 24 | 7 / 11 / 9 | — | 7 | 3 Fives | 36 | — | 7 · 1 · H6 ↔ F3 | 199 / 204 |
+| 188 | 34 / 22 | 9 / 11 / 11 | — | 11 | 5 Threes | 32 | 15 / 13 / 16 / 16 | 15 · 4 · D1 D2 E2 ↔ C3 C2 B2 | 207 / 213 |
+| 189 | 24 / 16 | 16 / 19 / 18 | 24 | 24 | 4 Copper, 13 Cups | 24 | — | 18 · 1 · E2 F2 F4 E4 E2 ↔ A7 | 205 / 202 |
+| 190 | 23 / 15 | 13 / 16 / 19 | 23 | 14 | 3 Copper, 2 Bell hits | 23 | — | 13 · 1 · E3 F3 ↔ D7 D6 D5 | 140 / 134 |
+| 191 | 26 / 17 | 7 / 6 / 7 | — | 8 | 8 Salt, 9 Sulfur, 7 Cups | 26 | — | 7 · 1 · E5 ↔ B7 B6 B5 | 201 / 188 |
+| 192 | 24 / 16 | 16 / 17 / 20 | — | 16 | 5 Twos, 12 Swords | 24 | — | 17 · 1 · C3 ↔ F4 F5 G5 | 194 / 214 |
+| 193 | 29 / 19 | 14 / 14 / 19 | — | 14 | 4 Salt, 5 Coins | 29 | — | 14 · 1 · G1 H1 ↔ B4 | 201 / 188 |
+| 194 | 34 / 22 | 17 / 13 / 17 | — | 13 | 3 Lead, 4 Copper | 28 | 18 / 17 / 12 | 18 · 1 · F7 G7 ↔ H3 | 203 / 222 |
+| 195 | 24 / 16 | 16 / 9 / 7 | — | 15 | 4 Sulfur, 11 Swords | 24 | — | 16 · 1 · G5 H5 H4 ↔ B3 A3 | 207 / 200 |
+| 196 | 35 / 23 | 16 / 16 / 16 | — | 18 | 5 Copper, 5 Salt, 5 Swords | 35 | — | 16 · 1 · F5 F4 ↔ A2 B2 | 203 / 201 |
+| 197 | 24 / 16 | 13 / 13 / 13 | — | 15 | 5 Threes, 7 Sulfur, 4 Nuggets | 24 | — | 13 · 2 · C4 ↔ G3 | 207 / 220 |
+| 198 | 34 / 22 | 19 / 20 / 28 | 34 | 16 | 5 Sixes | 36 | 14 / 23 / 18 / 27 | 30 · 1 · B4 B3 B2 ↔ D3 | 219 / 208 |
+| 199 | 17 / 11 | 11 / 11 / 11 | 17 | 11 | 3 Cups | 17 | — | 11 · 3 · B6 B5 A5 ↔ D2 | 127 / 117 |
+| 200 | 36 / 24 | 19 / 14 / 25 | 36 | 9 | 6 Copper, 5 Salt, 3 Bell hits | 36 | — | 14 · 2 · A4 B4 ↔ E6 E5 D5 | 205 / 202 |
 
 | Deal | Stroke | Break / win |
 |---|---|---|
@@ -63,9 +63,9 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 197 | G2 | 3 / 12 |
 | 199 | B2–F2–F4–B4–B2 | 10 / 16 |
 
-Spending / saving the Fool at 183 wins in 20 / 24 moves and the Empress in 24 / 20. At 187 both Empress routes take 14 moves. At 192 using both Justice and the Pope takes 17 moves and saving both takes 19. At 197 both Justice routes take 13. At 199 the Emperor routes take 12 / 17 and the Magician routes 16 / 12.
+Spending / saving the Fool at 183 wins in 20 / 24 moves and the Empress in 24 / 20. At 187 using the Empress takes 11 moves and saving her takes 7. At 192 using Justice takes 16 moves and saving her takes 17. The Pope routes take 16 and 20 moves. At 197 both Justice routes take 13. At 199 the Emperor routes take 12 / 17 and the Magician routes 16 / 12.
 
-On 190 spending the Popess at F1 immediately breaks the Shield and leads to a fourteen-move clear. Saving her takes nineteen moves. The order check on 200 uses the recovery route.
+On 190 spending the Popess at F1 immediately breaks the Shield and leads to a fourteen-move clear. Saving her takes nineteen moves. The order check on 200 uses the fourteen-move alternate route.
 
 ## Previous replay evidence
 

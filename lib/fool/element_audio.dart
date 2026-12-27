@@ -142,6 +142,7 @@ BoardSound? _detail(
   }
   final presses = wave?.refillBefore?.presses ?? deal.presses;
   final roots = wave?.refillBefore?.rooted ?? deal.rooted;
+  final fences = wave?.refillBefore?.fences ?? deal.fences;
   final targets = wave?.targets ?? move.cells;
   final hits = <BoardSound>{
     if (presses.contains(wave?.origin)) BoardSound.press,
@@ -176,7 +177,11 @@ BoardSound? _detail(
     if (tile == ElementTile.shield) hits.add(BoardSound.shield);
     if (tile == ElementTile.cogwheel) hits.add(BoardSound.cogwheel);
     if (tile == ElementTile.antimony) hits.add(BoardSound.antimony);
-    if (roots.contains(cell) && gone) hits.add(BoardSound.root);
+    if (gone &&
+        (roots.contains(cell) ||
+            fences.any((e) => e.$1 == cell || e.$2 == cell))) {
+      hits.add(BoardSound.root);
+    }
     if (tile == ElementTile.wild) hits.add(BoardSound.wild);
     if (tile.grain) hits.add(gone ? BoardSound.salt : BoardSound.chip);
     if (tile.isPhosphorus) {

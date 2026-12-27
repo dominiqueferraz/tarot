@@ -12,7 +12,7 @@ The Magician leads levels 025–050 through a winter city. Earlier rules return 
 
 Inside the City Archive, the Popess helps the traveller reconstruct the road to the Empress’s orchard. Their chapter spans 051–075. [Archive levels and replays](docs/levels/02-the-popess.md)
 
-The Empress rules the royal orchard in levels 076–100. Copper matures into Coin, roots anchor pips, Six reaches along the diagonals, Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
+The Empress rules the royal orchard in levels 076–100. Copper matures into Coin, [fences](docs/mechanics.md#playable-orchard) block strokes and hold enclosed cards, Six reaches along the diagonals, Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
 
 The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron links into barriers at the gatehouse. The Emperor earns his place in the album at 111, where Order sets off every numbered card already on the board. The first orchard cart crosses the repaired bridge at 120. [Bridge levels](docs/levels/04-the-emperor.md)
 
@@ -44,7 +44,7 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `a u m` | Fresh Salt, fresh Sulfur and Mercury |
 | `#` followed by a strength | One stone cell |
 | `H K Y N` | Suit-stamped blanks in the suit order above |
-| `w j s o` and `A B D G` | Frozen and rooted pips in the same order |
+| `w j s o` and `A B D G` | Frozen pips and legacy root-bound pips in the same order |
 | `!` and `=` | Cracked blank and press |
 | `r l i` | Copper ore, molten Copper and ingot |
 | `I J t z p` | Fresh Iron, warped Iron, Tin, Silver and Lead |
@@ -55,6 +55,8 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `F M P Q E R V L T U Z &` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers, Chariot, Justice, Hermit and Wheel |
 
 Use `maxRank` for the rank limit. Goal keys `2` through `9` and `X` (Ten) count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
+
+List the opening [fence](docs/mechanics.md#playable-orchard) edges in `"fences": ["B4 B5"]`. Each pair names the two neighbouring cells on either side of one rail.
 
 Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, see `suggestions` on 022 and 041. Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 

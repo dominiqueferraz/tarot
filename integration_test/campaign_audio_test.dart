@@ -503,6 +503,33 @@ void main() {
     await until(() => !engine.isInitialized);
   });
 
+  testWidgets('a fence sounds only when the trace breaks it', (tester) async {
+    final deal = await openAudioDeal(tester, '081');
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    final start = board.topLeft + Offset(pitch * 1.5, pitch * 4.5);
+    final end = start + Offset(0, pitch);
+    final rail = source(BoardSound.root.asset)!;
+    for (final cancel in [true, false]) {
+      final gesture = await tester.startGesture(start);
+      await gesture.moveTo(end);
+      await tester.pump();
+      expect(rail.handles, isEmpty);
+      if (cancel) {
+        await gesture.cancel();
+        await tester.pumpAndSettle();
+        expect(rail.handles, isEmpty);
+      } else {
+        await gesture.up();
+        await tester.pump();
+        await until(() => rail.handles.isNotEmpty);
+      }
+    }
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await until(() => !engine.isInitialized);
+  });
+
   testWidgets('the Rite takes priority over Tin during the guided cascade', (
     tester,
   ) async {

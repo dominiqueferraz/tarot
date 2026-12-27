@@ -30,7 +30,7 @@ void main() {
     art = await Artwork.load();
   });
 
-  for (final version in [56, 58, 60, 62, 64]) {
+  for (final version in [56, 58, 60, 62, 64, 66]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
       () async {
@@ -66,6 +66,8 @@ void main() {
                   .map((p) => p.id),
             ),
           );
+        } else if (version == 66) {
+          expect(previous.keys, contains('081'));
         } else {
           expect(
             previous.keys,
@@ -138,7 +140,7 @@ void main() {
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
           active.restart();
           await active.pending;
-          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 67 : 66);
+          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 69 : 68);
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,
@@ -147,11 +149,30 @@ void main() {
           )!.elements;
           expect(fresh.board, ElementDeal(puzzle).board, reason: old.id);
           expect(fresh.facing, puzzle.elements.facing, reason: old.id);
+          expect(fresh.fences, puzzle.elements.fences, reason: old.id);
           expect(fresh.remaining, puzzle.limit, reason: old.id);
         }
       },
     );
   }
+
+  test('resume restores the fence and its next turn', () async {
+    final puzzle = catalog.puzzles[81];
+    String? saved;
+    final current = ActiveDeal(puzzle, (value) async => saved = value);
+    final at = puzzle.size.parseCell;
+    final first = [at('E2'), at('E3')];
+    expect(current.elements.play(first), isTrue);
+    current.move(first);
+    await current.pending;
+    final resumed = ActiveDeal.restore(saved!, catalog, 81, null)!.elements;
+    expect(resumed.fences.length, puzzle.elements.fences.length + 1);
+    expect(resumed.fences, current.elements.fences);
+    final next = [at('C5'), at('B5')];
+    expect(current.elements.play(next), isTrue);
+    expect(resumed.play(next), isTrue);
+    expect(resumed.fences, current.elements.fences);
+  });
 
   test('a saved deal keeps its opening until the next rotation', () {
     final d = ActiveDeal.restore(

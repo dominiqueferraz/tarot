@@ -35,7 +35,7 @@ enum HelpMechanic {
   elementStamped,
   elementCracked,
   elementCopper,
-  elementRoot,
+  elementFence,
   elementSix,
   elementEmperor,
   elementEmpress,
@@ -95,7 +95,7 @@ enum HelpMechanic {
       if (puzzle.id == ArcanaReserve.debut) arcanaReserve,
       if (level.opening.any((tile) => tile.isCopper) || level.copperEvery > 0)
         elementCopper,
-      if (level.roots.isNotEmpty) elementRoot,
+      if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
       if (level.hasGold) elementGold,
       if (level.hasLead) elementLead,
@@ -150,7 +150,7 @@ enum HelpMechanic {
         madeRank == rank || deal.board.any((tile) => tile.rank == rank);
     return {
       if (deal.board.any((tile) => tile.isCopper)) elementCopper,
-      if (deal.rooted.isNotEmpty) elementRoot,
+      if (deal.fences.isNotEmpty) elementFence,
       if (deal.board.contains(ElementTile.tin)) elementTin,
       if (deal.board.contains(ElementTile.silver)) elementSilver,
       if (deal.stains.isNotEmpty) elementInk,
@@ -208,6 +208,8 @@ class HelpProgress {
          for (final mechanic in HelpMechanic.values)
            if (mechanic != HelpMechanic.elementIce &&
                    saved.contains(mechanic.name) ||
+               (mechanic == HelpMechanic.elementFence &&
+                   saved.contains("elementRoot")) ||
                (mechanic == HelpMechanic.elementPopess &&
                    saved.contains("elementPriestess")))
              mechanic,

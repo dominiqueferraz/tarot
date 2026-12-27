@@ -294,7 +294,7 @@ final class BlindPlayer {
             for (final dy in [-1, 1])
               ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
       ]) {
-        if (path.contains(next)) continue;
+        if (path.contains(next) || grid.blocked(last, next)) continue;
         if (squirrel &&
             path.length > 1 &&
             next - last != path[1] - path.first) {
@@ -575,6 +575,7 @@ final class BlindPlayer {
         }
       }
       if (!match ||
+          size.crossesFence(c) ||
           shape.edge.any(
             (j) =>
                 board[j] == Tile.water ||
@@ -675,9 +676,9 @@ final class BlindPlayer {
                 j,
           ],
         );
-      } else if (t == Tile.lovers) {
+      } else if (t == Tile.lovers && !view.size.enclosed(i)) {
         for (var j = 0; j < board.length; j++) {
-          if (board[j].numbered) considerCard(i, j);
+          if (board[j].numbered && !view.size.enclosed(j)) considerCard(i, j);
         }
       } else if (t.popess || t == Tile.emperor) {
         consider(
@@ -701,7 +702,7 @@ final class BlindPlayer {
       void trace() {
         if (++scans > p.depth * 3) return;
         for (final j in grid.near[path.last]) {
-          if (path.contains(j)) continue;
+          if (path.contains(j) || size.blocked(path.last, j)) continue;
           final next = board[j];
           if (t.pip &&
               next.acceptsTrace(t) &&
@@ -743,6 +744,7 @@ final class BlindPlayer {
                 if (k >= w &&
                     k + w < board.length &&
                     !view.anchored.contains(k - w) &&
+                    !view.size.enclosed(k - w) &&
                     !path.contains(k - w) &&
                     !path.contains(k + w) &&
                     board[k - w].pip &&

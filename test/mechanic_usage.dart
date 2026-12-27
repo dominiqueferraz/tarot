@@ -66,6 +66,16 @@ class MechanicUsage {
       final card = deal.board[path.first];
       used.add(card.popess ? 'popess' : card.name);
     }
+    if (deal.fences.isNotEmpty) {
+      final cleared = stroke.resolutions.isEmpty
+          ? stroke.cells
+          : {for (final wave in stroke.resolutions) ...wave.disappearing};
+      if (deal.fences.any(
+        (e) => cleared.contains(e.$1) || cleared.contains(e.$2),
+      )) {
+        used.add('fence');
+      }
+    }
     if (kind == ElementMove.attract) used.add('lovers');
     if (kind == ElementMove.make || kind == ElementMove.crackFire) {
       _rank(path.length - 1);
@@ -80,13 +90,8 @@ class MechanicUsage {
         kind == ElementMove.transmute) {
       return;
     }
-    void hit(List<ElementTile> board, Set<int> roots, int i) {
-      if (roots.contains(i)) used.add('roots');
-      _hit(board[i]);
-    }
-
     for (final i in stroke.cells) {
-      hit(deal.board, deal.rooted, i);
+      _hit(deal.board[i]);
     }
     for (final (index, wave) in stroke.resolutions.indexed) {
       final frame = wave.refillBefore;
@@ -98,7 +103,7 @@ class MechanicUsage {
         if (board[origin].numbered) _rank(board[origin].rank);
       }
       for (final i in stroke.waveImpact(index)) {
-        hit(board, frame?.rooted ?? deal.rooted, i);
+        _hit(board[i]);
       }
       if (wave.absorbed.values.contains(ElementTile.nugget)) used.add('gold');
     }

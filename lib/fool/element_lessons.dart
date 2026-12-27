@@ -90,8 +90,8 @@ void showElementHelp(
       (HelpMechanic.elementCracked, s.archiveCracked, s.archiveCrackedRule),
     if (revealed.contains(HelpMechanic.elementCopper))
       (HelpMechanic.elementCopper, s.orchardCopper, s.orchardCopperRule),
-    if (revealed.contains(HelpMechanic.elementRoot))
-      (HelpMechanic.elementRoot, s.orchardRoot, s.orchardRootRule),
+    if (revealed.contains(HelpMechanic.elementFence))
+      (HelpMechanic.elementFence, s.orchardFence, s.orchardFenceRule),
     if (revealed.contains(HelpMechanic.elementSix))
       (HelpMechanic.elementSix, s.orchardSix, s.orchardSixRule),
     if (revealed.contains(HelpMechanic.elementEmpress))

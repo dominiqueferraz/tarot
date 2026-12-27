@@ -992,6 +992,7 @@ Future<void> replayElementChapter(
   String? startAt,
   bool directionalOnly = false,
   bool bellsOnly = false,
+  bool fencesOnly = false,
   bool fastMode = GameMotion.defaultFast,
   bool inspectCascadeFrames = true,
   String? endAt,
@@ -1028,7 +1029,7 @@ Future<void> replayElementChapter(
     await tester.pumpAndSettle();
   }
 
-  if (!directionalOnly && !bellsOnly) await launch(startAt);
+  if (!directionalOnly && !bellsOnly && !fencesOnly) await launch(startAt);
   final freePlayShapeCascades = <ElementMove>{};
   var sawCascade = startAt != null;
   var playedWideSwords = false;
@@ -1042,7 +1043,8 @@ Future<void> replayElementChapter(
       continue;
     }
     if (bellsOnly && puzzle.elements.bellCell < 0) continue;
-    if (directionalOnly || bellsOnly) await launch(puzzle.id);
+    if (fencesOnly && puzzle.elements.fences.isEmpty) continue;
+    if (directionalOnly || bellsOnly || fencesOnly) await launch(puzzle.id);
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     if (puzzle.id == '121') {
       await captureOpening?.call('scenic-121-path');

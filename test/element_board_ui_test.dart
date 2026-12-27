@@ -485,12 +485,22 @@ void main() {
       final soft = ios ? 'soft' : 'HapticFeedbackType.selectionClick';
       feedback.move(lead: BoardSound.advance, detail: BoardSound.copper);
       feedback.move(lead: BoardSound.card, detail: BoardSound.shield);
+      feedback.move(lead: BoardSound.trace, detail: BoardSound.root);
       feedback.move(lead: BoardSound.equalize);
       feedback.move(lead: BoardSound.solitude);
       feedback.event(BoardSound.leadDrop);
       feedback.move(lead: BoardSound.trace, detail: BoardSound.bell);
       feedback.pulse(BoardSound.bell);
-      expect(impacts, [heavy, heavy, medium, soft, heavy, medium, medium]);
+      expect(impacts, [
+        heavy,
+        heavy,
+        medium,
+        medium,
+        soft,
+        heavy,
+        medium,
+        medium,
+      ]);
       impacts.clear();
       feedback.reducedMotionCascade([
         null,
@@ -634,7 +644,7 @@ void main() {
       66: [HelpMechanic.elementPopess],
       71: [HelpMechanic.elementCracked],
       77: [HelpMechanic.elementCopper],
-      81: [HelpMechanic.elementRoot],
+      81: [HelpMechanic.elementFence],
       86: [HelpMechanic.elementSix],
       91: [HelpMechanic.elementEmpress],
       96: [HelpMechanic.elementPress],
@@ -919,7 +929,7 @@ void main() {
       s.popessCard,
       s.archiveCracked,
       s.orchardCopper,
-      s.orchardRoot,
+      s.orchardFence,
       s.orchardSix,
       s.empressCard,
       s.orchardPress,

@@ -162,7 +162,7 @@ The earlier 200-board comparison in the next table predates the change to Shield
 | Popess | 066 | 32 | 37 | 21.1% | 23 |
 | Cracked | 071 | 17 | 30 | 17.6% | 21 |
 | Copper | 077 | 39 | 49 | 29.9% | 39 |
-| Roots | 081 | 34 | 44 | 27.5% | 36 |
+| Fence (formerly roots) | 081 | 34 | 44 | 27.5% | 36 |
 | Empress | 091 | 11 | 14 | 9.3% | 9 |
 | Press | 096 | 10 | 26 | 17.9% | 22 |
 | Iron | 102 | 36 | 42 | 30.2% | 42 |
@@ -202,7 +202,7 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 | Fool | 001–024 | 2 | 10 | 19/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
 | Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
 | Popess | 051–075 | 5 | 21 | 24/24 | Pair Shields with Mercury, then with walls and slides. |
-| Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
+| Empress | 076–100 | 5 | 24 | 24/24 | Revisit fences alongside Copper and return to the press immediately. |
 | Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
 | Pope | 121–140 | 5 | 20 | 19/19 | Combine Echo with Tin, Rite and the elephant. |
 | Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
@@ -251,6 +251,18 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Orchard fences · 001–240
+
+The [fence](../mechanics.md#playable-orchard) replaces roots on the same 44 deals in board versions 68 and 69. All goals are unchanged. On 200, the only opening rail is G4–G5 so the Bell starts with an open approach from E5. Pear Bench (085) allows 27 moves, up from 24. The squirrel journey on The Hollow Shaft (234) allows 36, up from 33. Its base deal still allows 32.
+
+The new refill pools cover 083, 085, 110, 114, 120, 125, 132, 135, 143, 145, 157, 185, 186, 192, 193, 195, 198, 205, 208, 226, 234 and 238. Existing deals keep their previous boards and supplies until restart.
+
+All 240 deals met their individual difficulty bands in 94,377 wins from 122,880 simulated first attempts. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at each free decision on all 44 deals. On Lamp Oil (165), the reference clear finishes Copper first. The [Salt-first route](../../test/chariot_replays.dart) reverses the order in 18 moves.
+
+The [touch replay](../../integration_test/orchard_fences_test.dart) cleared all 44 deals in English with the engraved deck on the Tarot UI Tests iPhone simulator. The [Bell replay](../../integration_test/bell_campaign_test.dart) checked 200 again with the final rail. On both that simulator and the Shared Tablet API 37 Android emulator, the [Clay Mould replay](05-the-pope.md) verified a naturally enclosed Wand, a blocked crossing and release on the next clear.
+
+On 081, the [iPhone audio replay](../../integration_test/campaign_audio_test.dart) held and cancelled B5–B6 in silence, then released the same trace to hear the rail break. The [cascade check](../../test/element_orchard_rules_test.dart) puts the break on the second wave. Growth on 082 leaves the break cue silent. The [haptic checks](../../test/element_board_ui_test.dart) verify a medium impact in Flutter. Physical vibration strength remains untested.
+
 ### Bell and Echo
 
 The [Bell replay](../../integration_test/bell_campaign_test.dart) cleared all 15 deals on a background iPhone 17e simulator. It used the English Scenic board with engraved cards and reduced motion, enabling animation for the first pulse. The replay at Android phone dimensions in Flutter checked the cascade frames. Both covered the path preview, board gestures, progress, win and return to the path. The [widget checks](../../test/bell_ui_test.dart) cover the hint, remaining marks and accessible labels in English, Portuguese and Spanish. The [rules tests](../../test/bell_test.dart) cover overlapping hits, the final pulse, goal selection, random fallback and deterministic resume. Earlier saves keep their original boards until restart.
@@ -259,7 +271,7 @@ The [audio replay](../../integration_test/campaign_audio_test.dart) on the same 
 
 Seven deals include the Bell from 136 through 160, followed by eight through 240. On 137, 138, 149, 169, 179, 190 and 209 the [directional checks](../../test/mechanic_rotation_test.dart) also break the Shield. On 159, 229 and 237 the Bell takes the Shield’s place.
 
-The two groups of 256 simulated players won 94,465 of 122,880 first attempts. All 240 levels met their individual bands. On 179, increasing the Coin goal from 68 to 74 kept the 24-move budget and brought the clear rate to 80.86%. On 190, raising the limit from 21 to 23 moves brought the rate from 37.70% to 52.73%. In the 128-player choice sample, every player rang the Bell on 136 and 137. At 240 its appearance gap was 0.3 and its use gap was 0.3. Human first-attempt rates remain unknown.
+Before fences, the two groups of 256 simulated players won 94,465 of 122,880 first attempts. All 240 levels met their individual bands. On 179, increasing the Coin goal from 68 to 74 kept the 24-move budget and brought the clear rate to 80.86%. On 190, raising the limit from 21 to 23 moves brought the rate from 37.70% to 52.73%. In the 128-player choice sample, every player rang the Bell on 136 and 137. At 240 its appearance gap was 0.3 and its use gap was 0.3. Human first-attempt rates remain unknown.
 
 ### Shields and Mirrors
 

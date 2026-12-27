@@ -13,7 +13,7 @@ shield,056,obstacle,4,3,
 popess,066,arcana,,,
 cracked,071,card_variant,3,1.25,numbered
 copper,077,element,4,3.5,
-roots,081,obstacle,4,3.5,
+fence,081,obstacle,4,3.5,
 empress,091,arcana,,,numbered
 press,096,card_variant,3,2,numbered
 iron,102,obstacle,4,2.5,

@@ -8,6 +8,14 @@ extension _ElementGravity on ElementDeal {
         ..clear()
         ..addAll(moved);
     }
+    if (fences.isNotEmpty) {
+      final turned = [
+        for (final (a, b) in fences) fenceBetween(turn.cell(a), turn.cell(b)),
+      ];
+      fences
+        ..clear()
+        ..addAll(turned);
+    }
     final barriers = turn.directions(facing);
     facing
       ..clear()
@@ -345,6 +353,14 @@ extension _ElementGravity on ElementDeal {
       if (presses.contains(end)) formedAt = end;
     }
     rooted.removeAll(holes);
+    if (fences.isNotEmpty) {
+      fences.removeWhere((e) => holes.contains(e.$1) || holes.contains(e.$2));
+      if (fences.length >= 4) {
+        for (final (a, b) in fences) {
+          if (b == a + 1 && enclosedByFence(a)) held.add(a);
+        }
+      }
+    }
     presses.removeAll(holes);
     held.addAll(rooted);
     held.addAll(presses);

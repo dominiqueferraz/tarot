@@ -18,7 +18,7 @@ Set<String> mechanics(ElementLevel level) {
     if (tiles.contains(ElementTile.bell)) 'bell',
     if (level.stones.isNotEmpty) 'stone',
     if (tiles.contains(ElementTile.mirror)) 'mirror',
-    if (level.roots.isNotEmpty) 'roots',
+    if (level.fences.isNotEmpty) 'fence',
     if (tiles.any((t) => t.isIron)) 'iron',
     if (level.stains.isNotEmpty) 'ink',
     if (tiles.any((t) => t.grain) || level.saltEvery > 0) 'salt',
