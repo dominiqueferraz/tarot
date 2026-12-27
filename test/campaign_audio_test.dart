@@ -83,6 +83,10 @@ void main() {
         ('brass-guard', 5),
         ('escapement', 5),
         ('sun-hand', 5),
+        ('petals-on-the-road', 5),
+        ('the-crooked-path', 5),
+        ('under-a-white-mane', 5),
+        ('the-valley-opens', 5),
       ])
         ...List.filled(count, name),
     ];
@@ -114,7 +118,11 @@ void main() {
         ];
         expect(
           notes.where((n) => n.layer == SoundLayer.gait),
-          hasLength(animal == Companion.eaglet ? 3 : 6),
+          hasLength(switch (animal) {
+            Companion.lion => 1,
+            Companion.eaglet => 3,
+            _ => 6,
+          }),
         );
         final call = notes.singleWhere((n) => n.layer == SoundLayer.animalCall);
         expect(call, notes.last);
@@ -256,6 +264,9 @@ void main() {
       (211, BoardSound.solitude),
       (222, BoardSound.antimony),
       (231, BoardSound.revolution),
+      (242, BoardSound.zincArc),
+      (246, BoardSound.elastic),
+      (251, BoardSound.whirlwind),
     ]) {
       final deal = ElementDeal(catalog.puzzles[phase - 1]);
       final player = CascadeSounds(phase);
@@ -277,6 +288,28 @@ void main() {
         expect(deal.play(path), isTrue);
       }
     }
+  });
+
+  test('Zinc accents the aligned wave ahead of Tin, never a lone piece', () {
+    final deal = ElementDeal(catalog.puzzles[241]);
+    final at = deal.size.parseCell;
+    final player = CascadeSounds(242);
+    deal.board[at('D4')] = ElementTile.tin;
+    final move = deal.inspect(deal.lesson!)!;
+    final arc = move.resolutions.indexWhere((wave) => wave.zincArcs.isNotEmpty);
+    expect(arc, greaterThan(0));
+    expect(move.resolutions[arc].targets, contains(at('D4')));
+    final sounds = player.stroke(deal, move, Duration.zero);
+    expect(sounds[arc].detail?.sound, BoardSound.zincArc);
+    expect(reducedWave(sounds).detail?.sound, BoardSound.zincArc);
+    deal.board[at('F4')] = ElementTile.cup;
+    final single = deal.inspect(deal.lesson!)!;
+    expect(single.resolutions.expand((wave) => wave.zincArcs), isEmpty);
+    final quiet = player.stroke(deal, single, Duration.zero);
+    expect(
+      quiet.map((wave) => wave.detail?.sound),
+      isNot(contains(BoardSound.zincArc)),
+    );
   });
 
   test('a spreading vine makes no cutting sound', () {
@@ -521,6 +554,8 @@ void main() {
       (116, 13, CascadeKey.dm, CascadeKey.d),
       (156, 12, CascadeKey.dm, CascadeKey.f),
       (160, 12, CascadeKey.dm, CascadeKey.f),
+      (256, 15, CascadeKey.dm, CascadeKey.d),
+      (260, 15, CascadeKey.dm, CascadeKey.d),
     ]) {
       expect(campaignMusic(phase, Duration(seconds: second - 1))!.$2, before);
       expect(campaignMusic(phase, Duration(seconds: second))!.$2, after);

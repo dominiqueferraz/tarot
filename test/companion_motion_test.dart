@@ -38,6 +38,8 @@ void main() {
         21,
         22,
         23,
+        24,
+        25,
       ]),
     );
     expect(Companion.serpents.movingPose(.5, 2, red: true)!.frame, 15);

@@ -141,6 +141,11 @@ class _HelpMove {
           if (puzzle.textKey == PuzzleTextKey.chariot161)
             HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
+          if (action.resolutions.any((wave) => wave.zincArcs.isNotEmpty))
+            HelpMechanic.elementZinc,
+          if (action.kind == ElementMove.elastic) HelpMechanic.elementElastic,
+          if (action.kind == ElementMove.whirlwind)
+            HelpMechanic.elementWhirlwind,
           if (tile == ElementTile.antimony) HelpMechanic.elementAntimony,
           if (action.kind == ElementMove.revolution)
             HelpMechanic.elementRevolution,
@@ -518,6 +523,46 @@ class _ElementDemo extends StatelessWidget {
                           ),
                         ),
                       ),
+                    if (!landed &&
+                        phase > 0 &&
+                        index == 0 &&
+                        action.kind == ElementMove.whirlwind)
+                      Positioned.fill(
+                        child: _Whirlwind(
+                          at(path.first),
+                          pitch,
+                          AlwaysStoppedAnimation(phase),
+                        ),
+                      ),
+                    if (!landed &&
+                        phase > 0 &&
+                        index == 0 &&
+                        action.kind == ElementMove.elastic)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _ElasticRoute(
+                            route,
+                            pitch,
+                            AlwaysStoppedAnimation(phase),
+                          ),
+                        ),
+                      ),
+                    if (!landed &&
+                        phase > 0 &&
+                        wave != null &&
+                        wave.zincArcs.isNotEmpty)
+                      Positioned.fill(
+                        child: CustomPaint(
+                          painter: _ZincArcs(
+                            [
+                              for (final arc in wave.zincArcs)
+                                (at(arc.first), at(arc.last)),
+                            ],
+                            pitch,
+                            AlwaysStoppedAnimation(phase),
+                          ),
+                        ),
+                      ),
                     if (!landed)
                       Positioned.fill(
                         child: CustomPaint(
@@ -531,7 +576,9 @@ class _ElementDemo extends StatelessWidget {
                             tip,
                             time < .54,
                             [
-                              if (phase > 0 && origin != null)
+                              if (phase > 0 &&
+                                  origin != null &&
+                                  action.kind != ElementMove.whirlwind)
                                 for (final i in targets) (at(origin), at(i)),
                             ],
                             action.kind == ElementMove.spark && index == 0

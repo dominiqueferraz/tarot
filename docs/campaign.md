@@ -32,6 +32,7 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 | Justice | 181 | 188, 194, 198 | Magpie |
 | Hermit | 201 | 208, 214, 218 | Luna moth |
 | Wheel of Fortune | 221 | 228, 234, 238 | Indian palm squirrel |
+| Strength | 241 | 248, 254, 258 | [Lion](mechanics.md#strength-design) |
 
 ### Playable Fool schedule
 
@@ -193,6 +194,21 @@ At sunrise the lighthouse goes dark and the harbour wakes up. The astronomical c
 | 231 | Revolution. Turn clockwise to line up Antimony. The first clear earns Wheel of Fortune. |
 | 232, 239 | Practise choosing a turn inside the mechanism and on the dial. |
 | 240 | Restart the astronomical clock with the clockmaker. |
+
+### Playable Strength schedule
+
+[The Lion’s Road](levels/11-strength.md) follows the caravan from the dry ford to the sanctuary.
+
+| Level | First appearance or practice |
+|---|---|
+| 241 | Begin collecting Strength fragments. Guide the lion to its den. Offer a direct route and a detour that fires a numbered card on landing. |
+| 242 | [Zinc](mechanics.md#strength-design). Suggest a trace that drops one piece into line with another. Put a numbered card between them and a pip beyond the arc. |
+| 243 | Practise without guidance. Choose which column to clear to line up Zinc. |
+| 246 | [Elastic bands](mechanics.md#elastic-bands). Suggest a trace through a numbered card. Leave a detour that saves it. |
+| 247 | Practise without guidance. Choose which pieces to include on a path with two middle squares. |
+| 251 | [Whirlwind](trumps.md#strength-in-the-element-campaign). Suggest tapping the sword. Place a numbered card just inside the sweep and a pip in a corner it misses. Award Strength on the first clear. |
+| 252 | Practise without guidance. Sweep now or clear a pair below the sword to let it fall within reach of a different group. |
+| 260 | Reopen the valley road with the keeper and his lion. |
 
 ### Ranked campaign schedule
 

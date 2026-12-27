@@ -357,6 +357,86 @@ import 'puzzle_definition.dart';
     title: strings.justice200Title,
     objective: strings.justice200Objective,
   ),
+  PuzzleTextKey.strength241 => (
+    title: strings.strength241Title,
+    objective: strings.strength241Objective,
+  ),
+  PuzzleTextKey.strength242 => (
+    title: strings.strength242Title,
+    objective: strings.strength242Objective,
+  ),
+  PuzzleTextKey.strength243 => (
+    title: strings.strength243Title,
+    objective: strings.strength243Objective,
+  ),
+  PuzzleTextKey.strength244 => (
+    title: strings.strength244Title,
+    objective: strings.strength244Objective,
+  ),
+  PuzzleTextKey.strength245 => (
+    title: strings.strength245Title,
+    objective: strings.strength245Objective,
+  ),
+  PuzzleTextKey.strength246 => (
+    title: strings.strength246Title,
+    objective: strings.strength246Objective,
+  ),
+  PuzzleTextKey.strength247 => (
+    title: strings.strength247Title,
+    objective: strings.strength247Objective,
+  ),
+  PuzzleTextKey.strength248 => (
+    title: strings.strength248Title,
+    objective: strings.strength248Objective,
+  ),
+  PuzzleTextKey.strength249 => (
+    title: strings.strength249Title,
+    objective: strings.strength249Objective,
+  ),
+  PuzzleTextKey.strength250 => (
+    title: strings.strength250Title,
+    objective: strings.strength250Objective,
+  ),
+  PuzzleTextKey.strength251 => (
+    title: strings.strength251Title,
+    objective: strings.strength251Objective,
+  ),
+  PuzzleTextKey.strength252 => (
+    title: strings.strength252Title,
+    objective: strings.strength252Objective,
+  ),
+  PuzzleTextKey.strength253 => (
+    title: strings.strength253Title,
+    objective: strings.strength253Objective,
+  ),
+  PuzzleTextKey.strength254 => (
+    title: strings.strength254Title,
+    objective: strings.strength254Objective,
+  ),
+  PuzzleTextKey.strength255 => (
+    title: strings.strength255Title,
+    objective: strings.strength255Objective,
+  ),
+  PuzzleTextKey.strength256 => (
+    title: strings.strength256Title,
+    objective: strings.strength256Objective,
+  ),
+  PuzzleTextKey.strength257 => (
+    title: strings.strength257Title,
+    objective: strings.strength257Objective,
+  ),
+  PuzzleTextKey.strength258 => (
+    title: strings.strength258Title,
+    objective: strings.strength258Objective,
+  ),
+  PuzzleTextKey.strength259 => (
+    title: strings.strength259Title,
+    objective: strings.strength259Objective,
+  ),
+  PuzzleTextKey.strength260 => (
+    title: strings.strength260Title,
+    objective: strings.strength260Objective,
+  ),
   PuzzleTextKey.wheel221 => (
     title: strings.wheel221Title,
     objective: strings.wheel221Objective,

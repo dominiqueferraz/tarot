@@ -58,6 +58,7 @@ part 'element_orchard_art.dart';
 part 'element_magician_art.dart';
 part 'element_iron_art.dart';
 part 'element_hermit_art.dart';
+part 'element_strength_art.dart';
 
 String elementName(
   AppLocalizations s,
@@ -94,6 +95,9 @@ String elementName(
     ElementTile.nugget => s.justiceNugget,
     ElementTile.lead => s.chariotLead,
     ElementTile.justice => s.justiceCard,
+    ElementTile.zinc => s.zinc,
+    ElementTile.elastic => s.elasticBand,
+    ElementTile.strength => s.strengthCard,
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
     ElementTile.bell => s.foundryBell,
@@ -181,56 +185,54 @@ String elementObjective(AppLocalizations strings, PuzzleDefinition puzzle) =>
     };
 
 extension CompanionWords on Companion {
-  ({String name, String home, String hint}) words(AppLocalizations s) =>
-      switch (this) {
-        Companion.puppy => (name: s.puppy, home: s.kennel, hint: s.puppyHint),
-        Companion.kitten => (
-          name: s.kittenName,
-          home: s.kittenHome,
-          hint: s.kittenHint,
-        ),
-        Companion.owlet => (
-          name: s.owletName,
-          home: s.owletHome,
-          hint: s.owletHint,
-        ),
-        Companion.eaglet => (
-          name: s.eagletName,
-          home: s.eagletHome,
-          hint: s.eagletHint,
-        ),
-        Companion.ram => (name: s.ramName, home: s.ramHome, hint: s.ramHint),
-        Companion.elephant => (
-          name: s.elephantName,
-          home: s.elephantHome,
-          hint: s.elephantHint,
-        ),
-        Companion.squirrel => (
-          name: s.squirrelName,
-          home: s.squirrelHome,
-          hint: s.squirrelHint,
-        ),
-        Companion.moth => (
-          name: s.mothName,
-          home: s.mothHome,
-          hint: s.mothHint,
-        ),
-        Companion.magpie => (
-          name: s.magpieName,
-          home: s.magpieHome,
-          hint: s.magpieHint,
-        ),
-        Companion.foals => (
-          name: s.foalsName,
-          home: s.foalsHome,
-          hint: s.foalsHint,
-        ),
-        Companion.serpents => (
-          name: s.serpentsName,
-          home: s.serpentsHome,
-          hint: s.serpentsHint,
-        ),
-      };
+  ({String name, String home, String hint}) words(
+    AppLocalizations s,
+  ) => switch (this) {
+    Companion.puppy => (name: s.puppy, home: s.kennel, hint: s.puppyHint),
+    Companion.kitten => (
+      name: s.kittenName,
+      home: s.kittenHome,
+      hint: s.kittenHint,
+    ),
+    Companion.owlet => (
+      name: s.owletName,
+      home: s.owletHome,
+      hint: s.owletHint,
+    ),
+    Companion.eaglet => (
+      name: s.eagletName,
+      home: s.eagletHome,
+      hint: s.eagletHint,
+    ),
+    Companion.ram => (name: s.ramName, home: s.ramHome, hint: s.ramHint),
+    Companion.elephant => (
+      name: s.elephantName,
+      home: s.elephantHome,
+      hint: s.elephantHint,
+    ),
+    Companion.lion => (name: s.lionName, home: s.lionHome, hint: s.lionHint),
+    Companion.squirrel => (
+      name: s.squirrelName,
+      home: s.squirrelHome,
+      hint: s.squirrelHint,
+    ),
+    Companion.moth => (name: s.mothName, home: s.mothHome, hint: s.mothHint),
+    Companion.magpie => (
+      name: s.magpieName,
+      home: s.magpieHome,
+      hint: s.magpieHint,
+    ),
+    Companion.foals => (
+      name: s.foalsName,
+      home: s.foalsHome,
+      hint: s.foalsHint,
+    ),
+    Companion.serpents => (
+      name: s.serpentsName,
+      home: s.serpentsHome,
+      hint: s.serpentsHint,
+    ),
+  };
 }
 
 class ElementPage extends StatefulWidget {
@@ -545,6 +547,8 @@ class _ElementPageState extends State<ElementPage>
         ElementTile.phosphorusViolet,
         ElementTile.phosphorusBlack,
       ],
+      if (level.hasZinc) ElementTile.zinc,
+      if (level.hasElastic) ElementTile.elastic,
       if (level.hasGold) ElementTile.nugget,
       if (level.ironCells.isNotEmpty) ElementTile.warpedIron,
     ];
@@ -573,6 +577,31 @@ class _ElementPageState extends State<ElementPage>
     _showSuggestions = _canSuggest;
     if (hasReserve) widget.helpProgress.reveal({HelpMechanic.arcanaReserve});
     _revealLesson();
+    _scheduleOpening();
+  }
+
+  void _scheduleOpening() {
+    final opening = deal.openingStroke;
+    if (opening == null || deal.moves != 0) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted || resolving || deal.moves != 0) return;
+      final sounds = _cascadeSounds.stroke(
+        deal,
+        opening,
+        widget.musicPosition?.call() ?? Duration.zero,
+      );
+      final animate = !MediaQuery.disableAnimationsOf(context);
+      _playWave(animate ? sounds.first : reducedWave(sounds));
+      _feedback.pulse(sounds.first.detail?.sound);
+      if (animate) {
+        if (!await _animateResolutions(opening, sounds) || !mounted) return;
+        setState(() => firing = null);
+      } else {
+        _feedback.reducedMotionCascade(
+          sounds.skip(1).map((wave) => wave.detail?.sound),
+        );
+      }
+    });
   }
 
   Set<HelpMechanic> get _lessonTopics {
@@ -694,8 +723,54 @@ class _ElementPageState extends State<ElementPage>
     Stopwatch? stopwatch,
   }) async {
     if (resolving) return;
-    if (path.length == 1 && deal.board[path.first] == ElementTile.wheel) {
-      final cell = path.first;
+    final choices = deal.lionChoices(path);
+    if (choices.isNotEmpty && deal.board[path.last] == ElementTile.lovers) {
+      final s = AppLocalizations.of(context)!;
+      final tradition = DeckTradition.of(context);
+      final choice = await showDeckDialog<List<int>>(
+        context: context,
+        builder: (context) => PaperDialog(
+          level: _phaseNumber,
+          title: s.loversAttraction,
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final option in choices)
+                SimpleDialogOption(
+                  onPressed: () => Navigator.pop(context, option),
+                  child: Row(
+                    children: [
+                      SizedBox.square(
+                        dimension: 40,
+                        child: ElementGlyph(
+                          deal.board[option.last],
+                          widget.artwork,
+                        ),
+                      ),
+                      Expanded(
+                        child: Text(
+                          s.labelWithDetail(
+                            deal.size.cellLabel(option.last),
+                            elementName(s, deal.board[option.last], tradition),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+      );
+      if (!mounted) return;
+      if (choice == null) {
+        setState(() => path = []);
+        return;
+      }
+      path = choice;
+    } else if ((path.length == 1 || choices.isNotEmpty) &&
+        deal.board[path.last] == ElementTile.wheel) {
+      final cell = path.last;
       final s = AppLocalizations.of(context)!;
       final chapter = ChapterTheme.of(context);
       final clockwise = await showDialog<bool>(
@@ -729,7 +804,7 @@ class _ElementPageState extends State<ElementPage>
         setState(() => path = []);
         return;
       }
-      path = List.filled(clockwise ? 2 : 3, cell);
+      path = [...path, cell, if (!clockwise) cell];
     }
     final metrics = _metrics;
     final elapsed = metrics == null
@@ -784,7 +859,9 @@ class _ElementPageState extends State<ElementPage>
         action,
         widget.musicPosition?.call() ?? Duration.zero,
       );
-      _playWave(animate ? sounds.first : reducedWave(sounds));
+      if (!animate || action.lionLanding == null) {
+        _playWave(animate ? sounds.first : reducedWave(sounds));
+      }
       if (action.isShape) {
         _feedback.release(releasedAt, timing);
       } else {
@@ -800,20 +877,24 @@ class _ElementPageState extends State<ElementPage>
     }
     _feedback.update(null);
     final leading = accepted && deal.leadsCompanion(action);
-    final arriving = leading && deal.isDestination(route.first, route.last);
+    final travel = action?.lionLanding == null
+        ? route
+        : route.sublist(0, route.indexOf(action!.lionLanding!) + 1);
+    final arriving = leading && deal.isDestination(travel.first, travel.last);
     if (animate && leading) {
-      setState(() => _running = route);
+      setState(() => _running = travel);
       try {
         await _travel(arriving: arriving);
       } on TickerCanceled {
         return;
       }
       if (!mounted) return;
-      _arrived = route;
+      if (action.lionLanding != null) _playWave(sounds.first);
+      _arrived = travel;
       _running = null;
     }
     if (animate && accepted && action.resolutions.isNotEmpty) {
-      if (!await _animateResolutions(action, sounds) || !mounted) return;
+      if (!await _animateResolutions(action.effect, sounds) || !mounted) return;
     }
     final learned = HelpMechanic.elementLesson(deal, action);
     final askAboutSpeed =
@@ -1027,6 +1108,8 @@ class _ElementPageState extends State<ElementPage>
       Duration(
         milliseconds: switch (action.kind) {
           ElementMove.trace => 320,
+          ElementMove.elastic ||
+          ElementMove.whirlwind ||
           ElementMove.renew => 620,
           _ => 460,
         },
@@ -1295,6 +1378,7 @@ class _ElementPageState extends State<ElementPage>
           _startMetrics();
           _companionHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
+          _scheduleOpening();
           _flashAward = false;
           _wheelLesson = null;
           _clearNotice();
@@ -1328,8 +1412,20 @@ class _ElementPageState extends State<ElementPage>
     ],
   );
 
+  bool get _tracingLion =>
+      path.isNotEmpty &&
+      deal.animal == Companion.lion &&
+      deal.isAnimal(path.first);
+
+  bool get _tracingBand =>
+      path.isNotEmpty && deal.board[path.first] == ElementTile.elastic;
+
   bool _visit(int cell, {Duration? sampledAt}) {
-    if (deal.vines.contains(cell) || deal.stains.contains(cell)) return false;
+    if ((deal.vines.contains(cell) || deal.stains.contains(cell)) &&
+        !_tracingBand &&
+        !_tracingLion) {
+      return false;
+    }
     if (path.isEmpty) {
       _companionHintDismissed = true;
       _feedback.update(null);
@@ -1351,6 +1447,18 @@ class _ElementPageState extends State<ElementPage>
       _feedback.update(null);
       _playSound(BoardSound.undo);
       path.removeLast();
+      return true;
+    }
+    if (first == ElementTile.elastic) {
+      if (!deal.canExtendElastic([...path, cell])) return false;
+      path.add(cell);
+      _feedback.card();
+      return true;
+    }
+    if (_tracingLion) {
+      if (!deal.canExtendLion([...path, cell])) return false;
+      path.add(cell);
+      if (deal.lionLandings.contains(cell)) _feedback.card();
       return true;
     }
     if (deal.board[path.last] == ElementTile.bell ||
@@ -1406,6 +1514,17 @@ class _ElementPageState extends State<ElementPage>
 
   void accessibleVisit(int i) {
     if (deal.finished || resolving || pointer != null) return;
+    if (_tracingLion) {
+      if (deal.lionLandings.contains(i)) {
+        setState(
+          () => path = [path.first, ...deal.size.alignedSteps(path.first, i)],
+        );
+        commit();
+      } else if (i == path.first) {
+        setState(() => path = []);
+      }
+      return;
+    }
     if (path.isNotEmpty && deal.isDestination(path.first, i)) {
       if (deal.canEnterHome(path)) {
         setState(() => _visit(i));
@@ -1420,6 +1539,7 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.justice ||
             deal.board[i] == ElementTile.hermit ||
+            deal.board[i] == ElementTile.strength ||
             deal.board[i] == ElementTile.wheel ||
             deal.board[i] == ElementTile.antimony ||
             deal.board[i] == ElementTile.chariot ||
@@ -1431,6 +1551,13 @@ class _ElementPageState extends State<ElementPage>
       commit();
     } else {
       setState(() => _visit(i));
+      if (path.isEmpty) return;
+      if (deal.board[path.first] == ElementTile.elastic) {
+        if (path.length > 1 && deal.board[path.last] == ElementTile.elastic) {
+          commit();
+        }
+        return;
+      }
       if (deal.board[path.last] == ElementTile.bell ||
           path.length >= 5 && path.last == path.first ||
           path.length == 2 && deal.board[path.first] == ElementTile.lovers) {
@@ -1480,6 +1607,9 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
+    ElementMove.whirlwind => s.whirlwindHint,
+    ElementMove.elastic => s.elasticHint,
+    _ when widget.puzzle.id == '242' => s.zincHint,
     ElementMove.revolution => s.revolutionRule,
     _ when deal.board[action.path.last] == ElementTile.bell =>
       s.foundryBellHint,
@@ -1743,6 +1873,7 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.popess => s.reservePopessPower,
                       DisplayCard.justice => s.justiceEqualizeRule,
                       DisplayCard.hermit => s.hermitSolitudeRule,
+                      DisplayCard.strength => s.whirlwindRule,
                       DisplayCard.wheelOfFortune => s.revolutionRule,
                       DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
@@ -1869,7 +2000,15 @@ class _ElementPageState extends State<ElementPage>
         builder: (_, _) => CustomPaint(painter: _SulfurFlame(phase.value)),
       );
     }
-    if (action.kind == ElementMove.make && !tile.isPhosphorus) return glyph;
+    if (_wave == 0 &&
+        (action.kind == ElementMove.whirlwind && cell == action.path.first ||
+            action.kind == ElementMove.elastic &&
+                tile == ElementTile.elastic)) {
+      return const SizedBox.shrink();
+    }
+    if (action.kind == ElementMove.make && _wave == 0 && !tile.isPhosphorus) {
+      return glyph;
+    }
     final transformed =
         resolution.absorbed[cell] ??
         (action.kind != ElementMove.renew && resolution.targets.contains(cell)
@@ -2151,7 +2290,11 @@ class _ElementPageState extends State<ElementPage>
     final traceOpacity = <int, Animation<double>>{};
     if (_running case final route? when deal.leadsCompanion(held)) {
       for (final (step, cell) in route.indexed.skip(1)) {
-        if (cell == home || deal.isFlight(cell)) continue;
+        if (cell == home ||
+            deal.isFlight(cell) ||
+            deal.animal == Companion.lion && cell != route.last) {
+          continue;
+        }
         traceOpacity[cell] = _CompanionTrail.traceOpacity(
           evaporation,
           step,
@@ -2188,8 +2331,19 @@ class _ElementPageState extends State<ElementPage>
       });
     }
 
-    final canEnter = deal.canEnterHome(path);
+    final jumping = !resolving && _tracingLion;
+    final landings = jumping ? deal.lionLandings : const <int>{};
+    final tracingBand = !resolving && _tracingBand;
+    final canEnter = jumping
+        ? landings.contains(home)
+        : deal.canEnterHome(path);
     bool canVisit(int cell) {
+      if (jumping) return cell == path.first || landings.contains(cell);
+      if (tracingBand) {
+        return cell == path.last ||
+            path.length > 1 && path[path.length - 2] == cell ||
+            deal.canExtendElastic([...path, cell]);
+      }
       if (tiles[cell] == ElementTile.bell) {
         return path.length >= 2 && deal.inspect([...path, cell]) != null;
       }
@@ -2275,7 +2429,15 @@ class _ElementPageState extends State<ElementPage>
           deal.level.fallSource(landed, nextRefill.falls[landed] ?? 0): order,
     };
     final burst = switch (firing?.kind) {
-      ElementMove.trace when _wave > 0 && deal.level.bellCell >= 0 =>
+      _ when shot != null && shot.zincArcs.isNotEmpty => null,
+      ElementMove.whirlwind ||
+      ElementMove.elastic => _wave == 0 ? null : 'numbered-card-burst',
+      ElementMove.trace
+          when _wave > 0 &&
+              (deal.level.bellCell >= 0 ||
+                  deal.level.hasZinc ||
+                  deal.level.hasElastic ||
+                  deal.animal == Companion.lion) =>
         'numbered-card-burst',
       ElementMove.rectangle ||
       ElementMove.diamond ||
@@ -2311,6 +2473,7 @@ class _ElementPageState extends State<ElementPage>
         ? null
         : _hintPlacement(
             (guided.kind == ElementMove.tap ||
+                    guided.kind == ElementMove.whirlwind ||
                     guided.kind == ElementMove.sweep ||
                     guided.kind == ElementMove.advance ||
                     guided.kind == ElementMove.order ||
@@ -2352,7 +2515,9 @@ class _ElementPageState extends State<ElementPage>
                         firing?.kind == ElementMove.attract ||
                         firing?.kind == ElementMove.crackFire))
         ? shot!.footprint
-        : deal.leadsCompanion(preview)
+        : !_falling && _wave == 0 && firing?.kind == ElementMove.whirlwind
+        ? shot!.targets
+        : deal.leadsCompanion(preview) && !jumping
         ? areaPreview.difference(path.toSet())
         : held != null ||
               displayed?.hasAreaEffect == true ||
@@ -2717,6 +2882,8 @@ class _ElementPageState extends State<ElementPage>
                 tile == ElementTile.wild ||
                 tile == ElementTile.justice ||
                 tile == ElementTile.hermit ||
+                tile == ElementTile.elastic ||
+                tile == ElementTile.strength ||
                 tile == ElementTile.wheel ||
                 tile == ElementTile.antimony ||
                 tile == ElementTile.lovers)) {
@@ -2759,8 +2926,14 @@ class _ElementPageState extends State<ElementPage>
           touch['beforeUp'] = before.map(size.cellLabel).toList();
         }
         _endPointer();
-        if (path.length == 1 &&
-            (!withinTapSlop || deal.board[path.first] == ElementTile.lovers)) {
+        final release = e.localPosition / pitch;
+        final missed =
+            (_tracingBand || _tracingLion) &&
+            size.cellAt(release.dx.floor(), release.dy.floor()) != path.last;
+        if (missed ||
+            path.length == 1 &&
+                (!withinTapSlop ||
+                    deal.board[path.first] == ElementTile.lovers)) {
           if (touch != null) {
             widget.active?.cancelTouch(path, 'unsubmitted', touch);
           }
@@ -2823,15 +2996,22 @@ class _ElementPageState extends State<ElementPage>
                           ].join('. '),
                     button: canVisit(i),
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
-                    hint:
-                        guided != null &&
-                            (guided.path.first == i &&
-                                    deal.board[guided.path.last] ==
-                                        ElementTile.bell ||
-                                guided.kind == ElementMove.tap &&
-                                    guided.path.first == i &&
-                                    tiles[i].rank == 2 &&
-                                    deal.facing.isNotEmpty)
+                    hint: landings.contains(i)
+                        ? s.lionLand
+                        : deal.animal == Companion.lion && deal.isAnimal(i)
+                        ? s.lionHint
+                        : tiles[i] == ElementTile.elastic
+                        ? s.elasticHint
+                        : tiles[i] == ElementTile.strength
+                        ? s.whirlwindHint
+                        : guided != null &&
+                              (guided.path.first == i &&
+                                      deal.board[guided.path.last] ==
+                                          ElementTile.bell ||
+                                  guided.kind == ElementMove.tap &&
+                                      guided.path.first == i &&
+                                      tiles[i].rank == 2 &&
+                                      deal.facing.isNotEmpty)
                         ? hint(s, guided)
                         : null,
                     onTap: canVisit(i) ? () => accessibleVisit(i) : null,
@@ -2957,7 +3137,7 @@ class _ElementPageState extends State<ElementPage>
                     height: pitch,
                     child: IgnorePointer(child: _SaltRipple(step)),
                   ),
-              if (_running == null)
+              if (_running == null && !tracingBand && !jumping)
                 Positioned.fill(
                   child: IgnorePointer(
                     child: CustomPaint(
@@ -3067,7 +3247,8 @@ class _ElementPageState extends State<ElementPage>
                     ),
                   ),
                 ),
-              Positioned.fill(child: TraceHalo(path, size, pitch)),
+              if (!jumping && !tracingBand && _running == null)
+                Positioned.fill(child: TraceHalo(path, size, pitch)),
               if (firing case final action? when !_falling && burst != null)
                 Positioned.fill(
                   child: IgnorePointer(
@@ -3081,6 +3262,52 @@ class _ElementPageState extends State<ElementPage>
                         size.columns,
                         tiles,
                       ),
+                    ),
+                  ),
+                ),
+              if (tracingBand && path.length > 1 ||
+                  !_falling &&
+                      _wave == 0 &&
+                      firing?.kind == ElementMove.elastic)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: const Key('elastic-route'),
+                      painter: _ElasticRoute(
+                        (tracingBand ? path : firing!.path)
+                            .map(centerOf)
+                            .toList(),
+                        pitch,
+                        tracingBand ? null : evaporation,
+                      ),
+                    ),
+                  ),
+                ),
+              if (!_falling && shot != null && shot.zincArcs.isNotEmpty)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: const Key('zinc-arcs'),
+                      painter: _ZincArcs(
+                        [
+                          for (final arc in shot.zincArcs)
+                            (centerOf(arc.first), centerOf(arc.last)),
+                        ],
+                        pitch,
+                        evaporation,
+                      ),
+                    ),
+                  ),
+                ),
+              if (!_falling &&
+                  _wave == 0 &&
+                  firing?.kind == ElementMove.whirlwind)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: _Whirlwind(
+                      centerOf(firing!.path.first),
+                      pitch,
+                      evaporation,
                     ),
                   ),
                 ),
@@ -3220,16 +3447,16 @@ class _ElementPageState extends State<ElementPage>
                           ? const Key('puppy-home')
                           : ValueKey('puppy-${size.cellLabel(animalCell)}'),
                       painter: _CompanionTrail(
-                        widget.artwork.image(
-                          deal.animal == Companion.magpie
-                              ? Art.magpie
-                              : Art.companions,
-                        ),
-                        widget.artwork.image(
-                          deal.animal == Companion.magpie
-                              ? Art.magpie
-                              : Art.companionMotion,
-                        ),
+                        widget.artwork.image(switch (deal.animal) {
+                          Companion.lion => Art.lion,
+                          Companion.magpie => Art.magpie,
+                          _ => Art.companions,
+                        }),
+                        widget.artwork.image(switch (deal.animal) {
+                          Companion.lion => Art.lion,
+                          Companion.magpie => Art.magpie,
+                          _ => Art.companionMotion,
+                        }),
                         ChapterTheme.of(context),
                         pitch,
                         centerOf(home),
@@ -3252,6 +3479,27 @@ class _ElementPageState extends State<ElementPage>
                             animalCell != null &&
                             _running == null &&
                             path.firstOrNull == animalCell,
+                      ),
+                    ),
+                  ),
+                ),
+              for (final cell in landings)
+                Positioned.fromRect(
+                  rect: Rect.fromCenter(
+                    center: centerOf(cell),
+                    width: pitch * .92,
+                    height: pitch * .92,
+                  ),
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      key: ValueKey('lion-landing-${size.cellLabel(cell)}'),
+                      decoration: BoxDecoration(
+                        color: const Color(0x29FFBE43),
+                        borderRadius: BorderRadius.circular(pitch * .18),
+                        border: Border.all(
+                          color: const Color(0xFFD88020),
+                          width: pitch * .055,
+                        ),
                       ),
                     ),
                   ),

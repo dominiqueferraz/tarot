@@ -14,7 +14,7 @@ void main() {
     () {
       expect(
         ChapterPanorama.values.map((scene) => scene.assetFor(false)).toSet(),
-        hasLength(59),
+        hasLength(64),
       );
       for (final chapter in ChapterPainting.values) {
         for (int level = chapter.first; level <= chapter.last; level++) {
@@ -53,6 +53,29 @@ void main() {
           (wheel.tint.computeLuminance() + .05) /
           (foreground.computeLuminance() + .05);
       expect(contrast, greaterThanOrEqualTo(4.5));
+    }
+  });
+
+  test('Strength uses raspberry lettering on blush paper', () {
+    const chapter = ChapterPainting.strength;
+    for (final scene in ChapterPanorama.values) {
+      if (scene.chapter == chapter) expect(scene.paperColor, chapter.tint);
+    }
+    for (final paper in [
+      chapter.tint,
+      chapter.sky,
+      chapter.mist,
+      chapter.ground,
+    ]) {
+      expect(paper.r, greaterThanOrEqualTo(paper.g));
+      expect(paper.r, greaterThan(paper.b));
+      for (final foreground in [chapter.ink, chapter.accent]) {
+        expect(HSLColor.fromColor(foreground).hue, inInclusiveRange(325, 340));
+        final contrast =
+            (paper.computeLuminance() + .05) /
+            (foreground.computeLuminance() + .05);
+        expect(contrast, greaterThanOrEqualTo(4.5));
+      }
     }
   });
 
@@ -273,7 +296,7 @@ void main() {
           image.dispose();
         }
       }
-      expect(assets, hasLength(118));
+      expect(assets, hasLength(128));
     },
   );
 

@@ -16,12 +16,15 @@ void main() {
   final deals = catalog.puzzles.where((p) => p.elements.vines.isNotEmpty);
   test('every former fence deal now uses vines, including the goals', () {
     final former = jsonDecode(source)['savedDealOverrides']['70'] as Map;
-    expect(deals.map((p) => p.id), unorderedEquals(former.keys));
+    expect(
+      deals.map((p) => p.id),
+      unorderedEquals([...former.keys, '243', '249', '253', '259']),
+    );
     for (final puzzle in catalog.puzzles) {
       expect(puzzle.elements.fences, isEmpty);
       expect(puzzle.elements.goals, isNot(contains(ElementTile.fence)));
     }
-    for (final p in deals) {
+    for (final p in deals.where((p) => former.containsKey(p.id))) {
       final old = catalog.savedDealPuzzle(p, 70);
       expect(old.elements.fences, isNotEmpty);
       expect(old.elements.vines, isEmpty);

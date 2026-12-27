@@ -65,6 +65,53 @@ void main() {
     },
   );
 
+  testWidgets('Strength reveals Whirlwind on the Path and in the album', (
+    tester,
+  ) async {
+    final catalog = PuzzleCatalog.parse(
+      await rootBundle.loadString(PuzzleCatalog.assetPath),
+    );
+    final art = await Artwork.load();
+    for (final level in ['246', '252']) {
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(level),
+          initialLanguage: 'en',
+          catalog: catalog,
+          artwork: art,
+          unlockedPuzzle: level,
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Play'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('view-fool-journey')));
+      await tester.pumpAndSettle();
+      final engraving = find.byWidgetPredicate(
+        (widget) =>
+            widget is CardArtwork &&
+            widget.asset == CardEdition.engraved.majorArt(DisplayCard.strength),
+      );
+      expect(engraving, findsOneWidget);
+      if (level == '246') {
+        expect(find.text('5 of 10 fragments'), findsOneWidget);
+        expect(find.text('Whirlwind'), findsNothing);
+      } else {
+        expect(find.text('Whirlwind'), findsOneWidget);
+        await tester.tap(find.byTooltip('Close'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Deck'));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(find.text('Whirlwind'));
+        await tester.pumpAndSettle();
+        expect(find.text('Whirlwind').hitTestable(), findsOneWidget);
+        expect(engraving, findsOneWidget);
+      }
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+    }
+  });
+
   testWidgets('saved Magician fragments appear on her engraving', (
     tester,
   ) async {

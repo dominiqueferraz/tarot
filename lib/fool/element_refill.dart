@@ -70,6 +70,13 @@ extension _ElementRefillSupply on ElementDeal {
         (columnDraw + 3 * x + 2) % phosphorusEvery == 0) {
       return ElementTile.phosphorus;
     }
+    final zincEvery = _goalRefillInterval(ElementTile.zinc, level.zincEvery);
+    if (zincEvery > 0 &&
+        (columnDraw + x + 1) % zincEvery == 0 &&
+        _zincDraws < board.length) {
+      _zincDraws++;
+      return ElementTile.zinc;
+    }
     final antimonyEvery = _goalRefillInterval(
       ElementTile.antimony,
       level.antimonyEvery,
@@ -203,7 +210,8 @@ extension _ElementRefillSupply on ElementDeal {
     return (tile.traceableElement ||
             tile == ElementTile.silver ||
             tile == ElementTile.tin ||
-            tile == ElementTile.antimony) &&
+            tile == ElementTile.antimony ||
+            tile == ElementTile.zinc) &&
         size.neighbours(cell).any((i) => board[i].base == tile);
   }
 
@@ -228,7 +236,8 @@ extension _ElementRefillSupply on ElementDeal {
               tile.isCopper ||
               tile == ElementTile.silver ||
               tile == ElementTile.tin ||
-              tile == ElementTile.antimony) &&
+              tile == ElementTile.antimony ||
+              tile == ElementTile.zinc) &&
           (repeatsSalt || tile == avoid || run.tile == tile && run.count >= 4);
       if (repeated || _pairCooldown && _joinsElement(cell)) {
         if (level.stagedRefills && _elementSupply.containsKey(tile)) {

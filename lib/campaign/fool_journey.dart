@@ -3,6 +3,8 @@ import 'package:material_ui/material_ui.dart';
 import '../dialogs.dart';
 import '../display_card.dart';
 import '../fool/campaign_progress.dart';
+import '../fool/chapter_painting.dart';
+import '../fool/element_page.dart' show ArcanaSymbol;
 import '../fool/fool_fragments.dart';
 import '../illustrated_chrome.dart';
 import '../l10n/generated/app_localizations.dart';
@@ -29,13 +31,14 @@ Future<void> showArcanaCard(
 ) {
   final series = FragmentSeries.byCard[card]!;
   final cleared = _clearedLevels(progress);
+  final complete = cleared.contains(series.reveal);
   final earned = series.earned(cleared);
   return _showCards(
     context,
     TrailArt.arcana,
     card.localizedTitle(context)!,
-    cleared.contains(series.reveal)
-        ? DisplayCardFace(card: card)
+    complete
+        ? _TrumpCard(series)
         : Column(
             mainAxisSize: MainAxisSize.min,
             spacing: 14,
@@ -48,6 +51,7 @@ Future<void> showArcanaCard(
               _fragmentCount(context, earned.length),
             ],
           ),
+    maxWidth: complete ? null : _journeyWidth(context),
   );
 }
 
@@ -56,7 +60,7 @@ Future<void> showTrumpAlbum(BuildContext context, CampaignProgress progress) {
   final cleared = _clearedLevels(progress);
   final cards = [
     for (final series in FragmentSeries.values)
-      if (cleared.contains(series.reveal)) DisplayCardFace(card: series.card),
+      if (cleared.contains(series.reveal)) _TrumpCard(series),
   ];
   return _showCards(
     context,
@@ -67,7 +71,7 @@ Future<void> showTrumpAlbum(BuildContext context, CampaignProgress progress) {
             strings.emptyDeck(FragmentSeries.fool.reveal),
             textAlign: TextAlign.center,
           )
-        : Column(mainAxisSize: MainAxisSize.min, spacing: 10, children: cards),
+        : Column(mainAxisSize: MainAxisSize.min, spacing: 28, children: cards),
   );
 }
 
@@ -75,14 +79,27 @@ Future<void> _showCards(
   BuildContext context,
   TrailArt icon,
   String title,
-  Widget content,
-) => showDeckDialog<void>(
+  Widget content, {
+  double? maxWidth,
+  Key? key,
+  bool introduction = false,
+}) => showDeckDialog<void>(
+  barrierDismissible: !introduction,
   context: context,
-  builder: (_) => PaperDialog(
+  builder: (context) => PaperDialog(
+    key: key,
     icon: icon,
     showDeck: true,
+    showCloseButton: !introduction,
+    actions: [
+      if (introduction)
+        DialogAction(
+          label: AppLocalizations.of(context)!.continueFromTheme,
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+    ],
     pinHeader: true,
-    maxWidth: _journeyWidth(context),
+    maxWidth: maxWidth ?? (_sideBySide(context) ? 520 : 354),
     title: title,
     content: content,
   ),
@@ -108,189 +125,162 @@ void _drawSocket(Canvas canvas, Path path) {
   );
 }
 
-Future<void> showFoolAward(BuildContext context, Set<FoolFragment> earned) {
-  final strings = AppLocalizations.of(context)!;
-  final reducedMotion = MediaQuery.disableAnimationsOf(context);
-  return showDeckDialog<void>(
-    barrierDismissible: false,
-    context: context,
-    builder: (_) => PaperDialog(
-      icon: TrailArt.cards,
-      key: const Key('fool-power-acquisition'),
-      showDeck: true,
-      pinHeader: true,
-      maxWidth: _journeyWidth(context),
-      showCloseButton: false,
-      actions: [
-        DialogAction(
-          label: strings.continueFromTheme,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ],
-      title: strings.foolChapter,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 10,
-        children: [
-          Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 252),
-              child: TarotCardFace(
-                key: const Key('acquired-fool-card'),
-                numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
-                title: strings.foolChapter,
-                illustration: TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: !reducedMotion && earned.isNotEmpty
-                      ? GameMotion.durationOf(
-                          context,
-                          const Duration(milliseconds: 1850),
-                        )
-                      : Duration.zero,
-                  child: const DisplayCardArt(card: DisplayCard.fool),
-                  builder: (context, progress, face) {
-                    if (progress == 1) return face!;
-                    final assembly = (progress / .68).clamp(0.0, 1.0);
-                    final reveal = Curves.easeInOut.transform(
-                      ((progress - .78) / .22).clamp(0.0, 1.0),
-                    );
-                    return Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        _PuzzleArt(
-                          key: const Key('fool-card-fragment-slots'),
-                          card: DisplayCard.fool,
-                          earned: earned,
-                          progress: assembly,
+Future<void> showFoolAward(BuildContext context, Set<FoolFragment> earned) =>
+    showCardAward(context, FragmentSeries.fool, earned: earned);
+
+Future<void> showCardAward(
+  BuildContext context,
+  FragmentSeries series, {
+  Set<FoolFragment> earned = const {},
+}) {
+  final card = series.card;
+  final introduction = series == FragmentSeries.fool;
+  return _showCards(
+    context,
+    TrailArt.cards,
+    card.localizedTitle(context)!,
+    _TrumpCard(series, award: true, earned: earned),
+    key: Key(switch (series) {
+      FragmentSeries.fool ||
+      FragmentSeries.magician => '${card.name}-power-acquisition',
+      _ => '${card.name}-acquisition',
+    }),
+    introduction: introduction,
+  );
+}
+
+bool _sideBySide(BuildContext context) {
+  final size = MediaQuery.sizeOf(context);
+  return size.height < 560 && size.width >= 540;
+}
+
+class _TrumpCard extends StatelessWidget {
+  const _TrumpCard(this.series, {this.award = false, this.earned = const {}});
+
+  final FragmentSeries series;
+  final bool award;
+  final Set<FoolFragment> earned;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = AppLocalizations.of(context)!;
+    final (name, rule) = switch (series) {
+      FragmentSeries.fool => (s.foolNewBeginnings, s.elementRenew),
+      FragmentSeries.magician => (s.elementTransmute, s.elementMagicianHint),
+      FragmentSeries.popess => (s.popessSweep, s.archivePopessRule),
+      FragmentSeries.empress => (s.orchardGrow, s.empressCardPower),
+      FragmentSeries.emperor => (s.emperorOrder, s.emperorCardPower),
+      FragmentSeries.pope => (s.foundryRite, s.foundryRiteRule),
+      FragmentSeries.lovers => (s.loversAttraction, s.loversAttractionRule),
+      FragmentSeries.chariot => (s.chariotAdvance, s.chariotAdvanceRule),
+      FragmentSeries.justice => (s.justiceEqualize, s.justiceEqualizeRule),
+      FragmentSeries.hermit => (s.hermitSolitude, s.hermitSolitudeRule),
+      FragmentSeries.wheel => (s.revolution, s.revolutionRule),
+      FragmentSeries.strength => (s.whirlwind, s.whirlwindRule),
+    };
+    final card = series.card;
+    final chapter = ChapterPainting.forLevel(series.first)!;
+    final introduction = award && series == FragmentSeries.fool;
+    final reserve = award && series == FragmentSeries.magician;
+    final sideBySide = _sideBySide(context);
+    final available = GameViewport.dialogHeight(
+      MediaQuery.sizeOf(context).height,
+    );
+    final extra = introduction || reserve ? 62.0 : 0.0;
+    final height = available - (sideBySide ? 128 : 258) - extra;
+    final face = SizedBox(
+      width: (height * TarotCardFace.aspectRatio).clamp(115.0, 212.0),
+      child: introduction
+          ? _assembleFool(context, s)
+          : DisplayCardFace(card: card),
+    );
+    final caption = Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 7,
+      children: [
+        Semantics(
+          header: true,
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Divider(color: chapter.accent.withValues(alpha: .55), height: 1),
+              ColoredBox(
+                color: Colors.white,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 7,
+                    children: [
+                      SizedBox.square(dimension: 36, child: ArcanaSymbol(card)),
+                      Flexible(
+                        child: Text(
+                          name,
+                          textAlign: TextAlign.center,
+                          style: headingType(21, color: chapter.ink),
                         ),
-                        Opacity(opacity: reveal, child: face),
-                      ],
-                    );
-                  },
+                      ),
+                    ],
+                  ),
                 ),
               ),
-            ),
+            ],
           ),
-          Text(
-            strings.elementRenew,
-            textAlign: TextAlign.center,
-            style: labelType.copyWith(letterSpacing: 0, height: 1.25),
-          ),
-        ],
-      ),
-    ),
-  );
-}
-
-Future<void> showPopessAward(BuildContext context) {
-  final s = AppLocalizations.of(context)!;
-  return showDialog<void>(
-    context: context,
-    builder: (_) => PaperDialog(
-      icon: TrailArt.cards,
-      key: const Key('popess-acquisition'),
-      title: DeckTradition.of(context).popess(s),
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          _awardCard(DisplayCard.popess),
-          Text(s.archivePopessRule, textAlign: TextAlign.center),
-        ],
-      ),
-    ),
-  );
-}
-
-Widget _awardCard(DisplayCard card) => Center(
-  child: SizedBox(width: 156, child: DisplayCardFace(card: card)),
-);
-
-Future<void> showEmpressAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.empress,
-  AppLocalizations.of(context)!.orchardGrowRule,
-);
-
-Future<void> showWheelAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.wheelOfFortune,
-  AppLocalizations.of(context)!.revolutionRule,
-);
-
-Future<void> showHermitAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.hermit,
-  AppLocalizations.of(context)!.hermitSolitudeRule,
-);
-
-Future<void> showJusticeAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.justice,
-  AppLocalizations.of(context)!.justiceChapter,
-);
-
-Future<void> showChariotAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.chariot,
-  AppLocalizations.of(context)!.chariotAdvanceRule,
-);
-Future<void> showLoversAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.lovers,
-  AppLocalizations.of(context)!.loversAttractionRule,
-);
-
-Future<void> showPopeAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.pope,
-  AppLocalizations.of(context)!.foundryRiteRule,
-);
-
-Future<void> showEmperorAward(BuildContext context) => _showCardAward(
-  context,
-  DisplayCard.emperor,
-  AppLocalizations.of(context)!.emperorOrderRule,
-);
-
-Future<void> _showCardAward(
-  BuildContext context,
-  DisplayCard card,
-  String rule,
-) => showDialog<void>(
-  context: context,
-  builder: (_) => PaperDialog(
-    icon: TrailArt.cards,
-    key: Key('${card.name}-acquisition'),
-    title: card.localizedTitle(context)!,
-    content: Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        _awardCard(card),
+        ),
         Text(rule, textAlign: TextAlign.center),
+        if (reserve) Text(s.reserveMagicianAward, textAlign: TextAlign.center),
       ],
-    ),
-  ),
-);
-
-Future<void> showMagicianAward(BuildContext context) {
-  final strings = AppLocalizations.of(context)!;
-  return showDialog<void>(
-    context: context,
-    builder: (context) => PaperDialog(
-      icon: TrailArt.cards,
-      key: const Key('magician-power-acquisition'),
-      title: strings.elementTransmute,
-      content: Column(
-        mainAxisSize: MainAxisSize.min,
-        spacing: 10,
+    );
+    if (sideBySide) {
+      return Row(
+        spacing: 18,
         children: [
-          _awardCard(DisplayCard.magician),
-          Text(strings.elementMagicianHint, textAlign: TextAlign.center),
-          Text(strings.reserveMagicianAward, textAlign: TextAlign.center),
+          face,
+          Expanded(child: caption),
         ],
+      );
+    }
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      spacing: 14,
+      children: [face, caption],
+    );
+  }
+
+  Widget _assembleFool(BuildContext context, AppLocalizations strings) {
+    final reducedMotion = MediaQuery.disableAnimationsOf(context);
+    return TarotCardFace(
+      key: const Key('acquired-fool-card'),
+      numeral: DeckTradition.of(context).numeral(DisplayCard.fool),
+      title: strings.foolChapter,
+      illustration: TweenAnimationBuilder<double>(
+        tween: Tween(begin: 0, end: 1),
+        duration: !reducedMotion && earned.isNotEmpty
+            ? GameMotion.durationOf(context, const Duration(milliseconds: 1850))
+            : Duration.zero,
+        child: const DisplayCardArt(card: DisplayCard.fool),
+        builder: (context, progress, face) {
+          if (progress == 1) return face!;
+          final assembly = (progress / .68).clamp(0.0, 1.0);
+          final reveal = Curves.easeInOut.transform(
+            ((progress - .78) / .22).clamp(0.0, 1.0),
+          );
+          return Stack(
+            fit: StackFit.expand,
+            children: [
+              _PuzzleArt(
+                key: const Key('fool-card-fragment-slots'),
+                card: DisplayCard.fool,
+                earned: earned,
+                progress: assembly,
+              ),
+              Opacity(opacity: reveal, child: face),
+            ],
+          );
+        },
       ),
-    ),
-  );
+    );
+  }
 }
 
 class FragmentReward extends StatelessWidget {

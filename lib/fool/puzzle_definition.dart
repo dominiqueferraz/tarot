@@ -263,13 +263,35 @@ enum PuzzleScene {
   wheel237,
   wheel238,
   wheel239,
-  wheel240;
+  wheel240,
+  strength241,
+  strength242,
+  strength243,
+  strength244,
+  strength245,
+  strength246,
+  strength247,
+  strength248,
+  strength249,
+  strength250,
+  strength251,
+  strength252,
+  strength253,
+  strength254,
+  strength255,
+  strength256,
+  strength257,
+  strength258,
+  strength259,
+  strength260;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
   bool get isBridge => index >= bridge101.index && index <= bridge120.index;
 
+  bool get isStrength =>
+      index >= strength241.index && index <= strength260.index;
   bool get isWheel => index >= wheel221.index && index <= wheel240.index;
   bool get isHermit => index >= hermit201.index && index <= hermit220.index;
   bool get isJustice => index >= justice181.index && index <= justice200.index;
@@ -277,6 +299,7 @@ enum PuzzleScene {
   bool get isLovers => index >= lovers141.index && index <= lovers160.index;
   bool get isFoundry => index >= foundry121.index && index <= foundry140.index;
   bool get hasLandscapePainting =>
+      isStrength ||
       isWheel ||
       isHermit ||
       isJustice ||
@@ -540,6 +563,26 @@ enum PuzzleTextKey {
   wheel238,
   wheel239,
   wheel240,
+  strength241,
+  strength242,
+  strength243,
+  strength244,
+  strength245,
+  strength246,
+  strength247,
+  strength248,
+  strength249,
+  strength250,
+  strength251,
+  strength252,
+  strength253,
+  strength254,
+  strength255,
+  strength256,
+  strength257,
+  strength258,
+  strength259,
+  strength260,
 }
 
 enum PuzzleDifficulty { normal, hard, superHard }
@@ -621,6 +664,7 @@ class PuzzleDefinition {
     >= 101 && <= 120 => ElementTile.emperor,
     >= 121 && <= 140 => ElementTile.pope,
     >= 161 && <= 180 => ElementTile.chariot,
+    >= 241 && <= 260 => ElementTile.strength,
     >= 221 && <= 240 => ElementTile.wheel,
     >= 201 && <= 220 => ElementTile.hermit,
     >= 181 && <= 200 => ElementTile.justice,
@@ -629,6 +673,7 @@ class PuzzleDefinition {
   };
 
   bool get awardsPopess => id == "066";
+  bool get awardsStrength => id == "251";
   bool get awardsWheel => id == "231";
   bool get awardsHermit => id == "211";
   bool get awardsJustice => id == "191";
@@ -793,6 +838,7 @@ PuzzleDefinition _withCompanion(
     ElementTile.justice => Companion.magpie,
     ElementTile.hermit => Companion.moth,
     ElementTile.wheel => Companion.squirrel,
+    ElementTile.strength => Companion.lion,
     _ => null,
   };
   if (animal != expected) {

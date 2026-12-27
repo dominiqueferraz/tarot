@@ -33,7 +33,9 @@ class MechanicRotationTest(unittest.TestCase):
         for n in range(start, start + 30):
             fixed, drawn = rotation(rows, n, None, [], set(), random.Random(n), rules)
             rows[n] = fixed + drawn
-            self.assertTrue(arcana.isdisjoint(rows[n]))
+            debuts = {name for name in arcana if int(rules[name]["debut"]) == n}
+            self.assertEqual(arcana.intersection(fixed), debuts)
+            self.assertTrue(arcana.isdisjoint(drawn))
         fixed, _ = rotation(rows, start + 30, None, ["justice"], set(), random.Random(1), rules)
         self.assertTrue({"justice", "numbered"}.issubset(fixed))
 

@@ -91,7 +91,15 @@ void main() {
           final step = d
               .options(traceDepth: 1, includeShapes: false)
               .firstWhere(d.leadsCompanion);
-          expect(step.path.skip(1).where((i) => !d.isFlight(i)), hasLength(1));
+          if (d.animal == Companion.lion) {
+            expect(step.path.length - 1, anyOf(3, 4));
+            expect(d.lionLandings, contains(step.path.last));
+          } else {
+            expect(
+              step.path.skip(1).where((i) => !d.isFlight(i)),
+              hasLength(1),
+            );
+          }
           expect(d.play(step.path), isTrue);
           expect(d.animalCell, step.path.last);
           expect(d.moves, 1);

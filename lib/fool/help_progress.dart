@@ -61,7 +61,10 @@ enum HelpMechanic {
   elementRevolution,
   elementCogwheel,
   elementMirror,
-  elementBell;
+  elementBell,
+  elementZinc,
+  elementElastic,
+  elementWhirlwind;
 
   static const _pieceLessons = {
     ElementTile.justice: elementEqualize,
@@ -71,6 +74,9 @@ enum HelpMechanic {
     ElementTile.shield: elementShield,
     ElementTile.mirror: elementMirror,
     ElementTile.wheel: elementRevolution,
+    ElementTile.zinc: elementZinc,
+    ElementTile.elastic: elementElastic,
+    ElementTile.strength: elementWhirlwind,
     ElementTile.cogwheel: elementCogwheel,
     ElementTile.chariot: elementAdvance,
     ElementTile.lovers: elementLovers,
@@ -99,6 +105,7 @@ enum HelpMechanic {
       if (level.vines.isNotEmpty) elementVine,
       if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
+      if (level.hasZinc) elementZinc,
       if (level.hasGold) elementGold,
       if (level.hasLead) elementLead,
       if (level.maxRank >= 10) elementTen,
@@ -161,6 +168,7 @@ enum HelpMechanic {
         (tile) => tile == ElementTile.gold || tile == ElementTile.nugget,
       ))
         elementGold,
+      if (deal.level.hasZinc) elementZinc,
       if (deal.level.hasLead) elementLead,
       if (showsRank(10)) elementTen,
       if (deal.board.any((tile) => tile.isPhosphorus)) elementPhosphorus,

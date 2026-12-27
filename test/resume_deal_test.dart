@@ -38,11 +38,14 @@ void main() {
           await rootBundle.loadString(PuzzleCatalog.assetPath),
         );
         final previous = source['savedDealOverrides']['$version'] as Map;
+        final previousChapters = catalog.puzzles.takeWhile(
+          (p) => !p.scene.isStrength,
+        );
         if (version == 56) {
           expect(
             previous.keys,
             containsAll(
-              catalog.puzzles
+              previousChapters
                   .where(
                     (p) => catalog
                         .savedDealPuzzle(p, 61)
@@ -61,7 +64,7 @@ void main() {
           expect(
             previous.keys,
             unorderedEquals(
-              catalog.puzzles
+              previousChapters
                   .where((p) => p.elements.bellCell >= 0)
                   .map((p) => p.id),
             ),
@@ -74,7 +77,7 @@ void main() {
           expect(
             previous.keys,
             unorderedEquals(
-              catalog.puzzles
+              previousChapters
                   .where((p) => p.elements.vines.isNotEmpty)
                   .map((p) => p.id),
             ),
@@ -83,7 +86,7 @@ void main() {
           expect(
             previous.keys,
             unorderedEquals(
-              catalog.puzzles
+              previousChapters
                   .where((p) => p.elements.hasObstacleCounter)
                   .map((p) => p.id),
             ),
@@ -1024,7 +1027,9 @@ void main() {
         index,
         null,
       )!;
-      if (puzzle.scene.isWheel || puzzle.scene.isHermit && id != '201') {
+      if (puzzle.scene.isStrength ||
+          puzzle.scene.isWheel ||
+          puzzle.scene.isHermit && id != '201') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);
       } else if (id == '193') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);

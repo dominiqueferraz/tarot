@@ -229,6 +229,9 @@ void main() {
         BoardSound.solitude,
         BoardSound.antimony,
         BoardSound.revolution,
+        BoardSound.zincArc,
+        BoardSound.elastic,
+        BoardSound.whirlwind,
         BoardSound.clear,
         BoardSound.fail,
       ]) {

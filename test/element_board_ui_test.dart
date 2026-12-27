@@ -309,6 +309,7 @@ void main() {
             tile == ElementTile.silver ||
             tile == ElementTile.lead ||
             tile == ElementTile.gold ||
+            tile == ElementTile.zinc ||
             tile == ElementTile.antimony,
       )) {
         await tester.pumpWidget(
@@ -509,12 +510,18 @@ void main() {
       feedback.event(BoardSound.leadDrop);
       feedback.move(lead: BoardSound.trace, detail: BoardSound.bell);
       feedback.pulse(BoardSound.bell);
+      feedback.move(lead: BoardSound.whirlwind);
+      feedback.move(lead: BoardSound.elastic);
+      feedback.pulse(BoardSound.zincArc);
       expect(impacts, [
         heavy,
         heavy,
         medium,
         medium,
         soft,
+        heavy,
+        medium,
+        medium,
         heavy,
         medium,
         medium,
@@ -688,6 +695,9 @@ void main() {
       211: [HelpMechanic.elementSolitude],
       222: [HelpMechanic.elementAntimony],
       231: [HelpMechanic.elementRevolution],
+      242: [HelpMechanic.elementZinc],
+      246: [HelpMechanic.elementElastic],
+      251: [HelpMechanic.elementWhirlwind],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -908,7 +918,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '240',
+        unlockedPuzzle: '260',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -973,6 +983,9 @@ void main() {
       s.hermitSolitude,
       s.antimony,
       s.revolution,
+      s.zinc,
+      s.elasticBand,
+      s.whirlwind,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

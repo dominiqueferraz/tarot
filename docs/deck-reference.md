@@ -33,6 +33,7 @@ Use the [artwork workflow](artwork.md#engrave-the-card) to translate the histori
 - **VII · The Chariot** shows the Charioteer under a canopy, with a winged star between the equally prominent ivory and charcoal foals.
 - **VIII · Justice** sits facing forward with level pans and an upright sword. The [painted scenes](product-requirements.md#one-scene-one-puzzle-state) keep the sword sheathed.
 - **X · Wheel of Fortune** seats the clockmaker above a six-spoked wheel. Keep her winding key, the two animal riders and the crank attached to the central axle.
+- **XI · Strength** shows the [lion keeper](artwork.md#character-references) gently holding the seated lion’s open jaws. Keep his hair tied high, his head bare and the shell visible. Use deep raspberry as the single chapter ink, leaving ivory paper open for the white mane. Reserve the sword for the board.
 
 ## Deck artwork references
 

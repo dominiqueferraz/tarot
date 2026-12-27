@@ -509,6 +509,8 @@ void main() {
         ElementTile.emperor ||
         ElementTile.fool ||
         ElementTile.magician ||
+        ElementTile.elastic ||
+        ElementTile.strength ||
         ElementTile.popessRow ||
         ElementTile.popessColumn => false,
         _ => true,

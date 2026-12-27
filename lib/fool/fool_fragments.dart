@@ -13,7 +13,8 @@ enum FragmentSeries {
   chariot(DisplayCard.chariot, 161, 171),
   justice(DisplayCard.justice, 181, 191),
   hermit(DisplayCard.hermit, 201, 211),
-  wheel(DisplayCard.wheelOfFortune, 221, 231);
+  wheel(DisplayCard.wheelOfFortune, 221, 231),
+  strength(DisplayCard.strength, 241, 251);
 
   const FragmentSeries(this.card, this.first, this.reveal);
 
@@ -27,6 +28,8 @@ enum FragmentSeries {
           .round();
 
   static final byCard = {for (final series in values) series.card: series};
+
+  static final byReveal = {for (final series in values) series.reveal: series};
 
   static final byLevel = {
     for (final series in values)

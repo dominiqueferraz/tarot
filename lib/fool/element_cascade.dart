@@ -359,6 +359,8 @@ extension ElementCascade on ElementDeal {
     _RayFeedback? sweepPaths,
     bool prepared = false,
     bool finishing = false,
+    List<List<int>> arcs = const [],
+    Set<int>? initialAgeing,
     List<List<int>> rays = const [],
     Map<int, int> sparkHits = const {},
   }) {
@@ -367,32 +369,42 @@ extension ElementCascade on ElementDeal {
     var pending = cards.toList();
     ({int origin, ElementTile card, Set<int> cells, _RayFeedback? paths})? echo;
     var active = this;
-    var ageing = <int>{};
-    ElementRefill? refill = finishing ? _refillFrame(pending, const {}) : null;
+    var ageing = initialAgeing ?? <int>{};
+    ElementRefill? refill = arcs.isNotEmpty
+        ? _refillFrame(pending, fallRows)
+        : finishing
+        ? _refillFrame(pending, const {})
+        : null;
     var isShape =
         kind != ElementMove.tap &&
         kind != ElementMove.crackFire &&
         kind != ElementMove.attract &&
         kind != ElementMove.order;
     while (true) {
-      final repeat = echo;
-      echo = null;
-      final origin = isShape || repeat != null ? null : pending.removeAt(0);
+      final landing = stages.isEmpty ? _lionTarget : null;
+      final repeat = arcs.isEmpty ? echo : null;
+      if (repeat != null) echo = null;
+      final origin = isShape || repeat != null || arcs.isNotEmpty
+          ? null
+          : pending.removeAt(0);
       final paths = active.facing.isEmpty
           ? null
           : _RayFeedback(
               active._hasMirror,
               isShape ? sweepPaths : repeat?.paths,
             );
-      final blast =
-          repeat?.cells ??
-          (origin == null
-              ? {...shapeCells, ...cards}
-              : active.board[origin].numbered ||
-                    active.board[origin] == ElementTile.antimony
-              ? active._cardFootprint(origin, paths)
-              : {origin});
-      final direct = isShape
+      final blast = arcs.isNotEmpty
+          ? {for (final line in arcs) ...line}
+          : repeat?.cells ??
+                (origin == null
+                    ? {...shapeCells, ...cards}
+                    : active.board[origin].numbered ||
+                          active.board[origin] == ElementTile.antimony
+                    ? active._cardFootprint(origin, paths)
+                    : {origin});
+      final direct = arcs.isNotEmpty
+          ? blast.where((i) => _canHit(active.board[i])).toSet()
+          : isShape
           ? kind == ElementMove.sweep
                 ? blast
                       .where(
@@ -401,6 +413,8 @@ extension ElementCascade on ElementDeal {
                             active.board[i] != ElementTile.lovers &&
                             active.board[i] != ElementTile.justice &&
                             active.board[i] != ElementTile.wheel &&
+                            active.board[i] != ElementTile.elastic &&
+                            active.board[i] != ElementTile.strength &&
                             active.board[i] != ElementTile.hermit &&
                             active.board[i] != ElementTile.chariot &&
                             (!legacyInteractions ||
@@ -418,23 +432,38 @@ extension ElementCascade on ElementDeal {
                   _canHit(tile);
             }).toSet();
       if (active.facing.isNotEmpty) {
-        final source = isShape && kind == ElementMove.sweep
+        final source =
+            isShape &&
+                (kind == ElementMove.sweep || kind == ElementMove.whirlwind)
             ? path.first
             : repeat?.origin ?? origin;
-        if (paths?.mirrors == true && source != null) {
+        if (paths?.mirrors == true &&
+            source != null &&
+            !(isShape && kind == ElementMove.whirlwind)) {
           direct.removeWhere((i) => active.board[i] == ElementTile.mirror);
         } else {
           final breaksMirror =
               isShape &&
               (kind == ElementMove.trace || kind == ElementMove.spark) &&
+              path.isNotEmpty &&
               active.board[path.last] == ElementTile.mirror;
-          direct.removeWhere(
-            (i) =>
-                !(breaksMirror && i == path.last) &&
-                !active._exposed(i, source, paths),
-          );
+          direct.removeWhere((i) {
+            if (active.board[i] == ElementTile.mirror) {
+              return !breaksMirror || i != path.last;
+            }
+            if (arcs.any(
+              (arc) =>
+                  arc.contains(i) &&
+                  (active._exposed(i, arc.first, null) ||
+                      active._exposed(i, arc.last, null)),
+            )) {
+              return false;
+            }
+            return !active._exposed(i, source, paths);
+          });
         }
       }
+      if (landing != null && landing != homeCell) direct.add(landing);
       final firingCard =
           repeat?.card ?? (origin == null ? null : active.board[origin]);
       if (origin != null &&
@@ -495,6 +524,7 @@ extension ElementCascade on ElementDeal {
       if (level.hasGold && (firingCard != null || !legacyInteractions)) {
         active._scatterGold(targets, firingCard?.rank ?? 2, absorbed);
       }
+      if (landing != null && landing != homeCell) targets.add(landing);
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
       final damage = moves < legacyStoneMoves
           ? firingCard?.rank ?? math.max(1, rays.length)
@@ -591,6 +621,7 @@ extension ElementCascade on ElementDeal {
       final disappearing = <int>{
         for (final cell in clear)
           if (disappears(cell)) cell,
+        if (landing != null && landing != homeCell) landing,
         ...expire,
       };
       if (level.hasPhosphorus) {
@@ -603,11 +634,16 @@ extension ElementCascade on ElementDeal {
       }
       stages.add((
         echoOrigin: repeat?.origin,
+        zincArcs: arcs,
         pulse: pulse,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
         blocked: paths?.blocked ?? false,
-        origin: kind == ElementMove.sweep && isShape ? path.first : origin,
+        origin:
+            (kind == ElementMove.sweep || kind == ElementMove.whirlwind) &&
+                isShape
+            ? path.first
+            : origin,
         targets: targets,
         vineHits: vineHits,
         footprint: footprint,
@@ -638,30 +674,38 @@ extension ElementCascade on ElementDeal {
       }
       if (!finishing && identical(active, this)) {
         active = _previewDeal().._copySupplyAndBoard(this);
-        ageing = _ageingPieces;
+        ageing = initialAgeing ?? _ageingPieces;
       }
       final destinations = <int, int>{};
       final drawn = active._clearAndDrop(
         kind,
         path,
         clear,
-        escortEnd: isShape && isAnimal(path.first) ? path.last : null,
+        escortEnd:
+            landing ??
+            (isShape && path.isNotEmpty && isAnimal(path.first)
+                ? path.last
+                : null),
         absorbed: absorbed,
         vineHits: vineHits,
         ironHits: isShape ? ironSparks : const {},
         stoneDamage: damage,
         refill: !finishing || stages.length <= 3,
         score: !finishing,
-        traceForms: isShape || prepared && stages.length == 1
+        traceForms:
+            landing == null &&
+                kind != ElementMove.elastic &&
+                (isShape || prepared && stages.length == 1)
             ? active._wildForms(path)
             : const {},
         destinations: destinations,
       );
       if (!_guidedSupply) active._limitRefills(drawn);
       pending = [for (final cell in pending) destinations[cell]!];
+      arcs = level.hasZinc ? active._zincArcs() : const [];
       if (finishing) {
         pending = {...pending, ..._numberedCells}.toList();
-        if (pending.isEmpty && echo == null) {
+        if (pending.isEmpty && echo == null && arcs.isEmpty) {
           return ElementStroke._(
             kind,
             path,
@@ -681,6 +725,7 @@ extension ElementCascade on ElementDeal {
 
   ElementDeal _previewDeal({bool forGains = false}) => ElementDeal(
     puzzle,
+    settleOpening: false,
     pace: forGains ? pace : RefillPace.standard,
     adaptiveRecovery: !forGains || adaptiveRecovery,
     practicedShapes: forGains && practicedShapes,
@@ -741,6 +786,7 @@ extension ElementCascade on ElementDeal {
       ..addAll(other._wallStrength);
     _seed = other._seed;
     arrivals = other.arrivals;
+    _zincDraws = other._zincDraws;
     _saltArrivals = other._saltArrivals;
     if (level.stagedRefills) _elementSupply.addAll(other._elementSupply);
     _columnArrivals.setAll(0, other._columnArrivals);

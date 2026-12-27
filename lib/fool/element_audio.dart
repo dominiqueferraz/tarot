@@ -24,7 +24,10 @@ extension ElementAudio on CascadeSounds {
     ElementStroke move,
     Duration position,
   ) {
-    final start = deal.board[move.path.first];
+    move = move.effect;
+    final start =
+        (move.resolutions.firstOrNull?.refillBefore?.board ??
+        deal.board)[move.path.first];
     final opening = switch (move.kind) {
       ElementMove.rectangle => BoardSound.shape,
       ElementMove.diamond => BoardSound.diamond,
@@ -60,6 +63,8 @@ extension ElementAudio on CascadeSounds {
       ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
       ElementMove.revolution => BoardSound.revolution,
+      ElementMove.elastic => BoardSound.elastic,
+      ElementMove.whirlwind => BoardSound.whirlwind,
       ElementMove.solitude => BoardSound.solitude,
       ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
@@ -132,6 +137,7 @@ BoardSound? _detail(
     return BoardSound.bell;
   }
   if (wave?.echoOrigin != null) return BoardSound.rite;
+  if (wave != null && wave.zincArcs.isNotEmpty) return BoardSound.zincArc;
   final vines = wave?.refillBefore?.vines ?? deal.vines;
   if (vines.isNotEmpty) {
     final cleared = wave?.disappearing ?? move.cells;
@@ -219,6 +225,7 @@ BoardSound? _detail(
 const _accents = [
   BoardSound.bell,
   BoardSound.rite,
+  BoardSound.zincArc,
   BoardSound.silver,
   BoardSound.tin,
   BoardSound.shatter,
@@ -296,7 +303,7 @@ BoardSound? settlementSound(ElementDeal deal) {
 
 class CompanionSounds {
   CompanionSounds(this.animal, int steps)
-    : cycles = CompanionMotion.cyclesFor(steps);
+    : cycles = animal == Companion.lion ? 1 : CompanionMotion.cyclesFor(steps);
 
   final Companion animal;
   final int cycles;
@@ -307,6 +314,7 @@ class CompanionSounds {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
     Companion.magpie => BoardSound.magpieCall,
+    Companion.lion => BoardSound.lionRoar,
     Companion.squirrel => BoardSound.squirrelChirp,
     Companion.moth => BoardSound.mothArrival,
     Companion.owlet => BoardSound.owlHoot,
@@ -327,6 +335,7 @@ class CompanionSounds {
       Companion.puppy => (BoardSound.pawStep, .76, 0),
       Companion.kitten => (BoardSound.pawStep, .72, 5),
       Companion.magpie => (BoardSound.wingBeat, .43, 6),
+      Companion.lion => (BoardSound.heavyStep, .37, 3),
       Companion.squirrel => (BoardSound.pawStep, .68, 10),
       Companion.moth => (BoardSound.wingBeat, .36, 11),
       Companion.owlet => (BoardSound.wingBeat, .38, 3),

@@ -157,6 +157,7 @@ DisplayCard _displayCard(ElementTile tile) => switch (tile) {
   ElementTile.magician => DisplayCard.magician,
   ElementTile.popessRow || ElementTile.popessColumn => DisplayCard.popess,
   ElementTile.justice => DisplayCard.justice,
+  ElementTile.strength => DisplayCard.strength,
   ElementTile.wheel => DisplayCard.wheelOfFortune,
   ElementTile.hermit => DisplayCard.hermit,
   ElementTile.chariot => DisplayCard.chariot,

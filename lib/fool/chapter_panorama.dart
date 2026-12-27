@@ -359,6 +359,36 @@ enum ChapterPanorama {
     Color(0xFFFFE3C7),
     Rect.fromLTRB(1463, 120, 2633, 735),
     Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  caravan(
+    241,
+    Color(0xFFFCEAE6),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  thornwood(
+    246,
+    Color(0xFFFCEAE6),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  sanctuary(
+    251,
+    Color(0xFFFCEAE6),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  gatehouse(
+    256,
+    Color(0xFFFCEAE6),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  valley(
+    260,
+    Color(0xFFFCEAE6),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
   );
 
   const ChapterPanorama(this.start, this.paperColor, this.near, this.wide);
@@ -385,7 +415,8 @@ enum ChapterPanorama {
     final center =
         (chapter == ChapterPainting.justice ||
                 chapter == ChapterPainting.hermit ||
-                chapter == ChapterPainting.wheel) &&
+                chapter == ChapterPainting.wheel ||
+                chapter == ChapterPainting.strength) &&
             !hasStars
         ? .5
         : .46;

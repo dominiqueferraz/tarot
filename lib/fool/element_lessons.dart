@@ -148,6 +148,12 @@ void showElementHelp(
       (HelpMechanic.elementAntimony, s.antimony, s.antimonyRule),
     if (revealed.contains(HelpMechanic.elementRevolution))
       (HelpMechanic.elementRevolution, s.revolution, s.revolutionRule),
+    if (revealed.contains(HelpMechanic.elementZinc))
+      (HelpMechanic.elementZinc, s.zinc, s.zincRule),
+    if (revealed.contains(HelpMechanic.elementElastic))
+      (HelpMechanic.elementElastic, s.elasticBand, s.elasticRule),
+    if (revealed.contains(HelpMechanic.elementWhirlwind))
+      (HelpMechanic.elementWhirlwind, s.whirlwind, s.whirlwindRule),
   ];
   final examples = _HelpMove.examples(catalog);
   final topics = [
@@ -178,7 +184,8 @@ void showElementHelp(
               if (topic == null) ...[
                 if (companion != null)
                   Text(
-                    companion == Companion.magpie ||
+                    companion == Companion.lion ||
+                            companion == Companion.magpie ||
                             companion == Companion.moth ||
                             companion == Companion.squirrel && !legacySquirrel
                         ? companion.words(s).hint

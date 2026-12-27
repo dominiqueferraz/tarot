@@ -110,13 +110,16 @@ class ElementGlyph extends StatelessWidget {
       return Padding(padding: const EdgeInsets.all(2), child: boardIcon(tile));
     }
     if (tile.directional) return wheelPiece(tile, facing: facing);
-    if (tile == ElementTile.wild) return boardIcon(tile);
+    if (tile == ElementTile.wild || tile == ElementTile.elastic) {
+      return boardIcon(tile);
+    }
     if (tile == ElementTile.cracked) {
       return CustomPaint(painter: _ArchiveMark(tile));
     }
     if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile.traceableElement ||
         tile.isIron ||
+        tile == ElementTile.zinc ||
         tile == ElementTile.antimony ||
         tile == ElementTile.tin ||
         tile == ElementTile.silver ||
@@ -620,6 +623,14 @@ class _ElementSign extends CustomPainter {
       ..style = PaintingStyle.stroke;
     final sign = Path();
     switch (tile) {
+      case ElementTile.zinc:
+        sign
+          ..moveTo(-.12, -.12)
+          ..lineTo(.12, -.12)
+          ..lineTo(-.12, .12)
+          ..lineTo(.12, .12)
+          ..moveTo(-.095, 0)
+          ..lineTo(.095, 0);
       case ElementTile.antimony:
         sign
           ..moveTo(-.13, -.05)

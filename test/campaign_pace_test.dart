@@ -476,6 +476,8 @@ void main() {
   int routeStars(PuzzleDefinition puzzle, RefillPace pace, int seed) {
     final supply = puzzle.elements.chooseRefillSeed(Random(seed));
     final route = switch (puzzle.id) {
+      '255' when pace.usesBlazingRefills || pace == RefillPace.retryClose =>
+        'E1 E2;B6 B5;F7 F6 F5;E2 G4 E6 C4 E2;B5 B6 C6;A2 B2 B4 A4 A2',
       '154' when pace == RefillPace.master => 'E5 E6;D2 E2;A3 B3;C1 D2 C3 B2 C1;B3 C3;A5 B5 B6 C6;E1 F1;E4 F4;G6 G7',
       '154' when pace == RefillPace.retryClose => 'E1 E2;E3 E2 D2;A3 B3;C1 D2 C3 B2 C1;E6 G6 G7 E7 E6;D6 C6 B6 B7;G3',
       '154' when pace == RefillPace.blazing => 'A7 A6;G2;A7 A6;A2 A1;A2;C2 E2 E3 C3 C2;B4;A1 B1 B2 A2 A1;A2;B5 A5',
@@ -556,6 +558,10 @@ void main() {
       '225': [8, 9, 9, 1],
       '230': [0, 0, 0, 0],
       '235': [5, 5, 19, 5],
+      '245': [2, 2, 2, 4],
+      '250': [20, 20, 20, 20],
+      '255': [5, 66, 66, 66],
+      '260': [0, 0, 0, 0],
     };
     for (final puzzle in puzzles.where(
       (p) => p.difficulty != PuzzleDifficulty.normal,
@@ -597,6 +603,8 @@ void main() {
       ...[82, 4, 0, 0, 1, 2, 3, 6, 0, 1],
       ...[6, 2, 0, 3, 1, 0, 18, 23, 0, 0],
       ...[0, 0, 0, 0, 77, 1, 0, 1, 6, 0],
+      ...[0, 0, 0, 0, 2, 11, 0, 8, 0, 20],
+      ...[0, 0, 2, 6, 66, 0, 0, 0, 0, 0],
     ],
     RefillPace.blazing: [
       ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
@@ -623,6 +631,8 @@ void main() {
       ...[164, 4, 0, 2, 2, 3, 3, 6, 7, 1],
       ...[6, 19, 4, 3, 8, 0, 64, 63, 0, 0],
       ...[0, 0, 0, 15, 47, 1, 0, 22, 25, 0],
+      ...[4, 0, 5, 1, 2, 11, 1, 43, 2, 20],
+      ...[0, 0, 2, 3, 5, 0, 0, 0, 0, 0],
     ],
     RefillPace.master: [
       ...[4, 2, 4, 0, 17, 8, 1, 1, 0, 0],
@@ -649,6 +659,8 @@ void main() {
       ...[41, 4, 0, 0, 2, 11, 0, 1, 1, 1],
       ...[6, 2, 0, 0, 8, 0, 18, 1, 0, 0],
       ...[0, 0, 0, 2, 20, 1, 0, 0, 6, 0],
+      ...[0, 0, 0, 0, 2, 5, 1, 1, 2, 20],
+      ...[0, 0, 0, 3, 5, 0, 0, 0, 0, 0],
     ],
   };
   for (final entry in routes.entries) {

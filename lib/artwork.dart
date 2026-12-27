@@ -62,6 +62,13 @@ enum Art {
   foalTeam('foal-team', Size(1024, 512)),
   foals('foals', Size.square(1024)),
   magpie('magpie', Size(1536, 1024)),
+  lion('lion', Size.square(1024)),
+  walkingStrength(
+    'strength-walking',
+    Size(667, 1000),
+    anchor: Offset(80, 952),
+    soles: [(Offset(.120, .952), .2), (Offset(.731, .950), .073)],
+  ),
   walkingWheel(
     'wheel-walking',
     Size(667, 1000),

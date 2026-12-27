@@ -1047,8 +1047,8 @@ Future<void> replayElementChapter(
     if (vinesOnly && puzzle.elements.vines.isEmpty) continue;
     if (directionalOnly || bellsOnly || vinesOnly) await launch(puzzle.id);
     final stop = find.byKey(Key('phase-${puzzle.id}'));
-    if (puzzle.id == '121') {
-      await captureOpening?.call('scenic-121-path');
+    if (puzzle.id == '121' || puzzle.id == '241') {
+      await captureOpening?.call('scenic-${puzzle.id}-path');
     }
     await tester.ensureVisible(stop);
     await tester.tap(stop);
@@ -1379,6 +1379,7 @@ Future<void> replayElementChapter(
         }
         if (!checkedStraightStroke &&
             puzzle.allowsDiamonds &&
+            stroke.lionLanding == null &&
             stroke.kind == ElementMove.trace) {
           final end = cells.last;
           final dx = deal.size.columnOf(end) == 0 ? 1 : -1;
@@ -1395,7 +1396,20 @@ Future<void> replayElementChapter(
         final animateCascade =
             inspectCascadeFrames && (animateTap || shapeCascade);
         final animateBell = bellsOnly && puzzle.id == '136' && deal.moves == 0;
-        if (animateBell ||
+        final effect = switch ((puzzle.id, deal.moves)) {
+          ('242', 0) => 'zinc-arcs',
+          ('246', 0) => 'elastic-route',
+          ('251', 0) => 'whirlwind',
+          _ => null,
+        };
+        if (captureOpening != null &&
+            puzzle.id == '241' &&
+            stroke.lionLanding != null &&
+            cells.last == deal.size.parseCell('F4')) {
+          await captureOpening('scenic-241-jump');
+        }
+        if (effect != null ||
+            animateBell ||
             animateDrop ||
             animateCascade ||
             animateSalt ||
@@ -1413,7 +1427,28 @@ Future<void> replayElementChapter(
           );
           await tester.pumpAndSettle();
         }
-        if (animateBell) {
+        if (effect != null) {
+          final painter = find.byKey(Key(effect));
+          await _pumpToAnimationFrame(
+            tester,
+            () => painter.evaluate().isNotEmpty,
+            effect,
+          );
+          expect(painter, findsOneWidget);
+          if (captureOpening != null) {
+            await tester.pump(
+              GameMotion.durationOf(
+                motionContext,
+                const Duration(milliseconds: 125),
+              ),
+            );
+            expect(painter, findsOneWidget);
+            await captureOpening('scenic-${puzzle.id}-action');
+          }
+          await tester.pumpAndSettle();
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+        } else if (animateBell) {
           final echo = find.byKey(const Key('bell-echo'));
           await _pumpToAnimationFrame(
             tester,
@@ -1491,6 +1526,22 @@ Future<void> replayElementChapter(
         } else if (animateCascade) {
           await tester.pump();
           for (final (index, resolution) in stroke.resolutions.indexed) {
+            if (resolution.zincArcs.isNotEmpty) {
+              expect(resolution.origin, isNull);
+              final arcs = find.byKey(const Key('zinc-arcs'));
+              await _pumpToAnimationFrame(
+                tester,
+                () => arcs.evaluate().isNotEmpty,
+                'discharge at ${puzzle.id} wave $index',
+              );
+              expect(arcs, findsOneWidget);
+              await _pumpToAnimationFrame(
+                tester,
+                () => arcs.evaluate().isEmpty,
+                'fall after discharge at ${puzzle.id} wave $index',
+              );
+              continue;
+            }
             if (resolution.echoOrigin case final cell?) {
               expect(resolution.origin, isNull);
               expect(stroke.resolutions[index - 1].origin, cell);
@@ -1812,10 +1863,13 @@ Future<void> replayElementChapter(
         puzzle.awardsChariot ||
         puzzle.awardsJustice ||
         puzzle.awardsHermit ||
+        puzzle.awardsStrength ||
         puzzle.awardsWheel) {
       final award = find.byKey(
         Key(
-          puzzle.awardsWheel
+          puzzle.awardsStrength
+              ? 'strength-acquisition'
+              : puzzle.awardsWheel
               ? 'wheelOfFortune-acquisition'
               : puzzle.awardsHermit
               ? 'hermit-acquisition'
@@ -1833,6 +1887,7 @@ Future<void> replayElementChapter(
         ),
       );
       expect(award, findsOneWidget);
+      if (puzzle.awardsStrength) await captureOpening?.call('scenic-251-award');
       await tester.tap(
         find.descendant(of: award, matching: find.byTooltip(s.close)),
       );

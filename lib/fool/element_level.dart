@@ -115,7 +115,10 @@ enum ElementTile {
   bell('|'),
   fence('fence'),
   ink('ink'),
-  vine('vine');
+  vine('vine'),
+  zinc('+'),
+  elastic(':'),
+  strength(r'$');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -227,6 +230,7 @@ enum Companion {
   magpie,
   moth,
   squirrel,
+  lion,
 }
 
 class BoardTurn {
@@ -348,6 +352,7 @@ class ElementLevel {
        copperEvery = data['copperEvery'] as int? ?? 0,
        popeArrival = data['popeArrival'] as int? ?? 0,
        facing = _directions(data['facing'], size),
+       zincEvery = data['zincEvery'] as int? ?? 0,
        antimonyEvery = data['antimonyEvery'] as int? ?? 0,
        phosphorusEvery = data['phosphorusEvery'] as int? ?? 0,
        silverEvery = data['silverEvery'] as int? ?? 0,
@@ -370,6 +375,9 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    if (elasticEnds.isNotEmpty && elasticEnds.length != 2) {
+      throw const FormatException('An elastic band needs exactly two ends.');
+    }
     final bells = tiles.where((t) => t == ElementTile.bell).length;
     if (bells > 1 || (goals[ElementTile.bell] ?? 0) != 3 * bells) {
       throw const FormatException('A Bell requires exactly three hits.');
@@ -386,6 +394,7 @@ class ElementLevel {
       ElementTile.shield,
       ElementTile.cogwheel,
       ElementTile.mirror,
+      if (zincEvery == 0) ElementTile.zinc,
       if (antimonyEvery == 0) ElementTile.antimony,
     ]) {
       if ((goals[tile] ?? 0) > tiles.where((t) => t == tile).length) {
@@ -492,6 +501,7 @@ class ElementLevel {
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
               tile != ElementTile.phosphorus &&
+              tile != ElementTile.zinc &&
               tile != ElementTile.antimony &&
               !tile.directional &&
               tile != ElementTile.silver &&
@@ -523,6 +533,7 @@ class ElementLevel {
         sulfurStock != null && sulfurEvery == 0 ||
         copperEvery < 0 ||
         tinEvery < 0 ||
+        zincEvery < 0 ||
         antimonyEvery < 0 ||
         phosphorusEvery < 0 ||
         silverEvery < 0 ||
@@ -614,6 +625,7 @@ class ElementLevel {
       tinEvery = source.tinEvery,
       popeArrival = source.popeArrival,
       facing = turn?.directions(source.facing) ?? source.facing,
+      zincEvery = source.zincEvery,
       antimonyEvery = source.antimonyEvery,
       phosphorusEvery = source.phosphorusEvery,
       silverEvery = source.silverEvery,
@@ -651,6 +663,7 @@ class ElementLevel {
     for (final (cell, tile) in opening.indexed) {
       if (tile != ElementTile.water &&
           tile != ElementTile.bell &&
+          tile != ElementTile.elastic &&
           tile != ElementTile.stone &&
           !tile.directional &&
           !tile.isIron) {
@@ -737,7 +750,13 @@ class ElementLevel {
       stagedRefills;
   final int tinEvery, popeArrival, silverEvery, loversArrival;
   final Map<int, int> facing;
-  final int antimonyEvery, phosphorusEvery;
+  final int antimonyEvery, phosphorusEvery, zincEvery;
+  late final hasZinc = zincEvery > 0 || opening.contains(ElementTile.zinc);
+  late final elasticEnds = {
+    for (final (i, tile) in opening.indexed)
+      if (tile == ElementTile.elastic) i,
+  };
+  bool get hasElastic => elasticEnds.isNotEmpty;
   late final bool hasAntimony =
       antimonyEvery > 0 || opening.contains(ElementTile.antimony);
   late final bool hasPhosphorus =

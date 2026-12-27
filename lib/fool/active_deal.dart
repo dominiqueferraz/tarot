@@ -680,14 +680,21 @@ class ActiveDeal {
     final finished = elements.finished;
     final won = elements.won;
     _actions.add([path, false, false]);
-    final revolution = BoardTurn.isChoice(path);
+    final lionTurn =
+        elements.animal == Companion.lion &&
+        path.length >= 5 &&
+        path.last == path[path.length - 2];
+    final revolution = BoardTurn.isChoice(path) || lionTurn;
     final size = elements.size;
     final before = revolution ? BoardSize(size.rows, size.columns) : size;
     _playthrough?.event(
       'move',
       details: {
         'path': path.map(before.cellLabel).toList(),
-        if (revolution) 'clockwise': path.length == 2,
+        if (revolution)
+          'clockwise': lionTurn
+              ? path[path.length - 3] != path.last
+              : path.length == 2,
         'kind': revolution ? ElementMove.revolution.name : kind ?? 'trace',
         'guided': guided,
         'waves': ?waves,

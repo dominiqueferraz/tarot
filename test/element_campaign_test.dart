@@ -541,6 +541,7 @@ void main() {
       (181, 200),
       (201, 220),
       (221, 240),
+      (241, 260),
     ]) {
       final chapter = catalog.puzzles
           .sublist(start - 1, end)

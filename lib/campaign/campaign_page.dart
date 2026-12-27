@@ -237,6 +237,7 @@ class _CampaignPageState extends State<CampaignPage> {
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
   bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
   bool get _ownsJustice => _completed.any((p) => p.awardsJustice);
+  bool get _ownsStrength => _completed.any((p) => p.awardsStrength);
   bool get _ownsWheel => _completed.any((p) => p.awardsWheel);
   bool get _ownsHermit => _completed.any((p) => p.awardsHermit);
   bool get _ownsChariot => _completed.any((p) => p.awardsChariot);
@@ -383,28 +384,8 @@ class _CampaignPageState extends State<CampaignPage> {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = !widget.progress.value.cleared(phase);
     final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
-    final earnsMagician = firstClear && puzzle.awardsMagician;
-    final Future<void> Function(BuildContext)? reward =
-        firstClear && puzzle.awardsJustice
-        ? showJusticeAward
-        : firstClear && puzzle.awardsWheel
-        ? showWheelAward
-        : firstClear && puzzle.awardsHermit
-        ? showHermitAward
-        : firstClear && puzzle.awardsChariot
-        ? showChariotAward
-        : firstClear && puzzle.awardsLovers
-        ? showLoversAward
-        : firstClear && puzzle.awardsPope
-        ? showPopeAward
-        : firstClear && puzzle.awardsEmperor
-        ? (context) => showEmperorAward(context)
-        : firstClear && puzzle.awardsEmpress
-        ? (context) => showEmpressAward(context)
-        : firstClear && puzzle.awardsPopess
-        ? (context) => showPopessAward(context)
-        : earnsMagician
-        ? (context) => showMagicianAward(context)
+    final award = firstClear && !puzzle.awardsFool
+        ? FragmentSeries.byReveal[int.tryParse(puzzle.id)]
         : null;
     void cleared(int stars) => widget.onClear(puzzle, stars);
     return MaterialPageRoute(
@@ -430,12 +411,15 @@ class _CampaignPageState extends State<CampaignPage> {
             if (_ownsJustice) ElementTile.justice,
             if (_ownsHermit) ElementTile.hermit,
             if (_ownsWheel) ElementTile.wheel,
+            if (_ownsStrength) ElementTile.strength,
           ],
           onClear: cleared,
           onSound: widget.audio?.playEffect,
           musicPosition: widget.audio?.musicPosition,
           fragmentReward: fragmentReward,
-          reward: reward,
+          reward: award == null
+              ? null
+              : (context) => showCardAward(context, award),
         ),
       ),
     );
@@ -584,9 +568,17 @@ class _CampaignPageState extends State<CampaignPage> {
                                     strings.wheelOfFortuneCard,
                                     strings.wheelChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isStrength))
+                                  (
+                                    DisplayCard.strength,
+                                    strings.strengthCard,
+                                    strings.strengthChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final card = scene.isWheel
+                              final card = scene.isStrength
+                                  ? DisplayCard.strength
+                                  : scene.isWheel
                                   ? DisplayCard.wheelOfFortune
                                   : scene.isHermit
                                   ? DisplayCard.hermit
@@ -717,7 +709,8 @@ class _CampaignPageState extends State<CampaignPage> {
     final bend = route.bendAfter(index - 1);
     final height = math.min(
       route.phaseSpacing * .85,
-      art == Art.walkingWheel ||
+      art == Art.walkingStrength ||
+              art == Art.walkingWheel ||
               art == Art.walkingLovers ||
               art == Art.walkingHermit
           ? route.width * .27 / art.rasterSize.aspectRatio

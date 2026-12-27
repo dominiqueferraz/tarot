@@ -234,7 +234,8 @@ void main() {
           p.awardsChariot ||
           p.awardsJustice ||
           p.awardsHermit ||
-          p.awardsWheel,
+          p.awardsWheel ||
+          p.awardsStrength,
     );
     expect(
       awards.map((p) => int.parse(p.id)),
@@ -398,7 +399,7 @@ void main() {
         catalog.puzzles.map((puzzle) => puzzle.scene).toSet(),
         hasLength(catalog.puzzles.length),
       );
-      expect(catalog.puzzles.length, 240);
+      expect(catalog.puzzles.length, 260);
       for (final puzzle in catalog.puzzles) {
         final level = int.parse(puzzle.id);
         expect(
@@ -432,6 +433,8 @@ void main() {
         ElementTile.tin,
         ElementTile.silver,
         ElementTile.antimony,
+        ElementTile.zinc,
+        ElementTile.elastic,
         ElementTile.phosphorus,
         ElementTile.phosphorusRed,
         ElementTile.phosphorusViolet,
@@ -1193,6 +1196,75 @@ void main() {
     }
   });
 
+  for (final strings in [english, portuguese, spanish]) {
+    testWidgets(
+      'each award pairs the board piece with its power in ${strings.localeName}',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        const host = Key('award-host');
+        await tester.pumpWidget(
+          MaterialApp(
+            locale: Locale(strings.localeName),
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: const SizedBox(key: host),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final labels = [
+          strings.foolNewBeginnings,
+          strings.elementTransmute,
+          strings.popessSweep,
+          strings.orchardGrow,
+          strings.emperorOrder,
+          strings.foundryRite,
+          strings.loversAttraction,
+          strings.chariotAdvance,
+          strings.justiceEqualize,
+          strings.hermitSolitude,
+          strings.revolution,
+          strings.whirlwind,
+        ];
+        for (final series in FragmentSeries.values) {
+          tester.view.physicalSize = const Size(360, 800);
+          final award = showCardAward(tester.element(find.byKey(host)), series);
+          await tester.pumpAndSettle();
+          final face = find.byType(TarotCardFace);
+          final symbol = find.byType(ArcanaSymbol);
+          final label = find.text(labels[series.index]);
+          expect(tester.widget<ArcanaSymbol>(symbol).card, series.card);
+          expect(
+            tester.widget<TarotCardFace>(face).title,
+            series.card.title(strings),
+          );
+          expect(label.hitTestable(), findsOneWidget);
+          expect(
+            tester.getBottomLeft(face).dy,
+            lessThan(tester.getTopLeft(label).dy),
+          );
+          if (series == FragmentSeries.justice) {
+            expect(find.text(strings.justiceEqualizeRule), findsOneWidget);
+          }
+          tester.view.physicalSize = const Size(740, 360);
+          await tester.pumpAndSettle();
+          expect(
+            tester.getTopRight(face).dx,
+            lessThan(tester.getTopLeft(symbol).dx),
+          );
+          expect(label.hitTestable(), findsOneWidget);
+          await tester.tap(
+            series == FragmentSeries.fool
+                ? find.text(strings.continueFromTheme)
+                : find.byTooltip(strings.close),
+          );
+          await tester.pumpAndSettle();
+          await award;
+        }
+      },
+    );
+  }
+
   testWidgets(
     'Deck lists earned cards while the Path follows the visible chapter',
     (tester) async {
@@ -1204,7 +1276,7 @@ void main() {
           catalog: catalog,
           artwork: artwork,
           initialLanguage: 'en',
-          unlockedPuzzle: '240',
+          unlockedPuzzle: '260',
         ),
       );
       await tester.pumpAndSettle();
@@ -1225,6 +1297,14 @@ void main() {
         tester.widgetList<DisplayCardFace>(faces).map((face) => face.card),
         FragmentSeries.values.map((series) => series.card),
       );
+      expect(
+        tester
+            .widgetList<ArcanaSymbol>(find.byType(ArcanaSymbol))
+            .map((icon) => icon.card),
+        FragmentSeries.values.map((series) => series.card),
+      );
+      expect(find.text(english.justiceEqualizeRule), findsOneWidget);
+      expect(find.text(english.whirlwindRule), findsOneWidget);
       await tester.ensureVisible(faces.last);
       await tester.pumpAndSettle();
       expect(faces.last.hitTestable(), findsOneWidget);
@@ -1250,6 +1330,10 @@ void main() {
         expect(find.text(english.trumpAlbum), findsNothing);
         expect(faces, findsOneWidget);
         expect(tester.widget<DisplayCardFace>(faces).card, series.card);
+        expect(
+          tester.widget<ArcanaSymbol>(find.byType(ArcanaSymbol)).card,
+          series.card,
+        );
         await tester.tap(find.byTooltip(english.close));
         await tester.pumpAndSettle();
       }
@@ -1303,6 +1387,7 @@ void main() {
           (191, DisplayCard.justice, strings.justiceChapter),
           (211, DisplayCard.hermit, strings.hermitChapter),
           (231, DisplayCard.wheelOfFortune, strings.wheelChapter),
+          (251, DisplayCard.strength, strings.strengthChapter),
         ]) {
           scroll.jumpTo((level - 1) * spacing);
           await tester.pumpAndSettle();
@@ -1330,6 +1415,7 @@ void main() {
             card,
           );
           expect(find.text(strings.foolFragments(0, 10)), findsOneWidget);
+          expect(find.byType(ArcanaSymbol), findsNothing);
           await tester.tap(find.byTooltip(strings.close));
           await tester.pumpAndSettle();
         }
@@ -1492,6 +1578,7 @@ void main() {
     ('181', Art.walkingJustice),
     ('201', Art.walkingHermit),
     ('221', Art.walkingWheel),
+    ('241', Art.walkingStrength),
   ]) {
     testWidgets(
       'the chapter figure approaches $phase from beside the painted trail',

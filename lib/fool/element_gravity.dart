@@ -40,16 +40,27 @@ extension _ElementGravity on ElementDeal {
     _outlinesForTurn = null;
   }
 
-  Set<int> _settleStroke(ElementStroke stroke, {required bool showSpread}) {
+  Set<int> _settleStroke(
+    ElementStroke stroke, {
+    required bool showSpread,
+    List<ElementResolution>? arcs,
+  }) {
+    stroke = stroke._beforeZinc ?? stroke;
+    var rider = stroke.lionLanding;
+    stroke = stroke.effect;
     var path = stroke.path;
     if (stroke.kind == ElementMove.revolution) {
       final turn = BoardTurn(size, clockwise: path.length == 2);
       _turn(turn);
+      rider = turn.position(rider);
       path = [turn.cell(path.first)];
     }
     final tail = stroke._tail;
     final traceForms =
-        tail == null || stroke.kind == ElementMove.crackFire && !stroke.cascades
+        rider == null &&
+            stroke.kind != ElementMove.elastic &&
+            (tail == null ||
+                stroke.kind == ElementMove.crackFire && !stroke.cascades)
         ? _wildForms(path)
         : const <int, ElementTile>{};
     if (tail != null) _copySupplyAndBoard(tail.state);
@@ -62,7 +73,11 @@ extension _ElementGravity on ElementDeal {
       stroke.kind,
       path,
       clear,
-      escortEnd: tail == null && leadsCompanion(stroke) ? path.last : null,
+      escortEnd: rider != null && (tail == null || !stroke.cascades)
+          ? rider
+          : tail == null && leadsCompanion(stroke)
+          ? path.last
+          : null,
       absorbed: stroke.resolutions.lastOrNull?.absorbed ?? const {},
       vineHits: stroke.resolutions.lastOrNull?.vineHits ?? const {},
       expired: level.archive ? const {} : _ageBeforeFall(survivors),
@@ -80,6 +95,7 @@ extension _ElementGravity on ElementDeal {
       if (!_guidedSupply) _limitRefills(incoming);
       _shuffleBoard(ages, incoming);
     }
+    if (level.hasZinc) _discharge(ages, incoming, arcs);
     if (level.archive) {
       _finishArchiveMove(
         ages,
@@ -87,6 +103,7 @@ extension _ElementGravity on ElementDeal {
         showSpread,
         shuffled: stroke.kind == ElementMove.renew,
       );
+      if (level.hasZinc) _discharge(<int>{}, incoming, arcs);
     }
     return incoming;
   }
@@ -251,6 +268,19 @@ extension _ElementGravity on ElementDeal {
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
       if (!clear.contains(i)) continue;
+      if (i == escortEnd && animal == Companion.lion) {
+        holes.add(i);
+        _wallStrength.remove(i);
+        final key = tile.goalKey;
+        if (level.goals.containsKey(key)) {
+          if (tile == ElementTile.bell) {
+            progress[key] = level.goals[key]!;
+          } else {
+            progress.update(key, (n) => n + 1, ifAbsent: () => 1);
+          }
+        }
+        continue;
+      }
       if (kind == ElementMove.equalize || tile == ElementTile.lead) continue;
       if (kind == ElementMove.grow) {
         board[i] = tile.grown!;
@@ -352,6 +382,9 @@ extension _ElementGravity on ElementDeal {
     held.addAll(level.harnesses);
     if (secondFoal case final second?) held.add(second);
     if (hasBell && !holes.contains(level.bellCell)) held.add(level.bellCell);
+    if (hasElastic) {
+      held.addAll(level.elasticEnds.where((i) => !holes.contains(i)));
+    }
     held.addAll(_wallStrength.keys);
     facing.removeWhere((cell, _) => holes.contains(cell));
     held.addAll(facing.keys);

@@ -172,11 +172,11 @@ class ElementGoals extends StatelessWidget {
         size: size,
         painter: _CompanionGoal(
           sprite,
-          artwork.image(
-            sprite == _CompanionSprite.magpieNestFull
-                ? Art.magpie
-                : Art.companions,
-          ),
+          artwork.image(switch (sprite) {
+            _CompanionSprite.lion => Art.lion,
+            _CompanionSprite.magpieNestFull => Art.magpie,
+            _ => Art.companions,
+          }),
         ),
       ),
     );

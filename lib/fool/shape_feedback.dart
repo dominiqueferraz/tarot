@@ -18,6 +18,7 @@ BoardImpact _impact(BoardSound? sound) => switch (sound) {
   BoardSound.order ||
   BoardSound.advance ||
   BoardSound.revolution ||
+  BoardSound.whirlwind ||
   BoardSound.leadDrop ||
   BoardSound.explosion => BoardImpact.heavy,
   BoardSound.block ||
@@ -29,6 +30,8 @@ BoardImpact _impact(BoardSound? sound) => switch (sound) {
   BoardSound.press ||
   BoardSound.stamp ||
   BoardSound.crack ||
+  BoardSound.zincArc ||
+  BoardSound.elastic ||
   BoardSound.antimony ||
   BoardSound.flash ||
   BoardSound.spark ||

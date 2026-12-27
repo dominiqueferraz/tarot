@@ -80,6 +80,13 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
     >= 226 && <= 230 => ('brass-guard', CascadeKey.g),
     >= 231 && <= 235 => ('escapement', CascadeKey.g),
     >= 236 && <= 240 => ('sun-hand', CascadeKey.g),
+    >= 241 && <= 245 => ('petals-on-the-road', CascadeKey.d),
+    >= 246 && <= 250 => ('the-crooked-path', CascadeKey.em),
+    >= 251 && <= 255 => ('under-a-white-mane', CascadeKey.bb),
+    >= 256 && <= 260 => (
+      'the-valley-opens',
+      second < 15 ? CascadeKey.dm : CascadeKey.d,
+    ),
     _ => null,
   };
 }
@@ -209,7 +216,11 @@ enum BoardSound {
   solitude('solitude'),
   antimony('antimony'),
   revolution('revolution'),
-  squirrelChirp('squirrel-chirp');
+  squirrelChirp('squirrel-chirp'),
+  lionRoar('lion-roar'),
+  zincArc('zinc-arc'),
+  elastic('elastic'),
+  whirlwind('whirlwind');
 
   const BoardSound(this.asset, {this.recorded = false});
   final bool recorded;

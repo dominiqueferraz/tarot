@@ -1,6 +1,8 @@
 part of 'element_page.dart';
 
 enum _CompanionSprite {
+  lion(Rect.fromLTWH(0, 0, 100, 100)),
+  den(Rect.fromLTWH(0, 0, 100, 100)),
   squirrel(Rect.fromLTRB(0, 0, 100, 100)),
   clockNest(Rect.fromLTRB(0, 0, 100, 100)),
   foal(Rect.fromLTRB(0, 0, 512, 512)),
@@ -103,7 +105,26 @@ enum _CompanionSprite {
     _ => _paints[this] ?? _original,
   };
 
+  void _lion(Canvas canvas, ui.Image sheet, int pose, Rect target) {
+    final width = sheet.width / 2, height = sheet.height / 2;
+    canvas.drawImageRect(
+      sheet,
+      Rect.fromLTWH(pose % 2 * width, pose ~/ 2 * height, width, height),
+      target,
+      _transparent,
+    );
+  }
+
   void drawMotion(Canvas canvas, ui.Image sheet, int frame) {
+    if (this == lion) {
+      _lion(
+        canvas,
+        sheet,
+        frame == 24 ? 1 : 2,
+        const Rect.fromLTWH(-50, -50, 100, 100),
+      );
+      return;
+    }
     if (this == squirrel) {
       _drawSquirrel(canvas, leaping: frame == 22);
       return;
@@ -161,6 +182,10 @@ enum _CompanionSprite {
       width: extent,
       height: extent,
     );
+    if (this == lion || this == den) {
+      _lion(canvas, sheet, this == lion ? 0 : 3, bounds);
+      return;
+    }
     canvas.drawImageRect(
       sheet,
       source,
@@ -172,6 +197,7 @@ enum _CompanionSprite {
 
 extension _CompanionIllustration on Companion {
   _CompanionSprite get figure => switch (this) {
+    Companion.lion => _CompanionSprite.lion,
     Companion.squirrel => _CompanionSprite.squirrel,
     Companion.magpie => _CompanionSprite.magpie,
     Companion.moth => _CompanionSprite.moth,
@@ -185,6 +211,7 @@ extension _CompanionIllustration on Companion {
     Companion.serpents => _CompanionSprite.blush,
   };
   _CompanionSprite get shelter => switch (this) {
+    Companion.lion => _CompanionSprite.den,
     Companion.squirrel => _CompanionSprite.clockNest,
     Companion.magpie => _CompanionSprite.magpieNest,
     Companion.moth => _CompanionSprite.lamp,

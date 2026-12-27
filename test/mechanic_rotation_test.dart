@@ -32,6 +32,9 @@ Set<String> mechanics(ElementLevel level) {
     if (level.hasLead) 'lead',
     if (level.hasPhosphorus) 'phosphorus',
     if (level.hasAntimony) 'antimony',
+    if (level.hasZinc) 'zinc',
+    if (level.hasElastic) 'elastic',
+    if (tiles.contains(ElementTile.strength)) 'strength',
     if (tiles.contains(ElementTile.wheel)) 'wheel',
     if (tiles.contains(ElementTile.shield)) 'shield',
     if (tiles.contains(ElementTile.cogwheel)) 'cogwheel',
@@ -451,6 +454,7 @@ void main() {
         (181, 'gold'),
         (201, 'phosphorus'),
         (221, 'antimony'),
+        (241, 'zinc'),
       ]) {
         expect(mixes[first - 1], contains('companion'));
         expect(mixes[first - 1], isNot(contains(name)));

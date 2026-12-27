@@ -168,6 +168,7 @@ void main() {
               magpie: d.animal == Companion.magpie,
               moth: d.animal == Companion.moth,
               squirrel: d.animal == Companion.squirrel,
+              lion: d.animal == Companion.lion,
               rejected: rejected,
             )!;
             if (d.play(path)) break;

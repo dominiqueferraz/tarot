@@ -18,6 +18,12 @@ extension CompanionMotion on Companion {
     final endEase = math.min(1.0, math.min(beat, cycles - beat) * 3);
     final wings = math.sin(2 * math.pi * beat);
     return switch (this) {
+      Companion.lion => (
+        frame: travel < .5 ? 24 : 25,
+        lift: .22 * math.sin(math.pi * travel),
+        sway: 0.0,
+        tilt: -.17 * math.cos(math.pi * travel),
+      ),
       Companion.squirrel => (
         frame: phase < .5 ? 22 : 23,
         lift: .21 * arc,

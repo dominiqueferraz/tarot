@@ -14,6 +14,7 @@ String gesture(View view, List<int> path) {
         ? 'book'
         : first.name;
   }
+  if (first == Tile.elastic) return 'elastic';
   if (first == Tile.wheel) {
     return path.length == 2 ? 'clockwise' : 'counterclockwise';
   }
@@ -263,6 +264,94 @@ final class BlindPlayer {
     }
   }
 
+  List<int>? _jump(View view, int start, int home) {
+    final grid = view.size;
+    final queue = [(start, <int>[])];
+    final seen = {start};
+    for (var i = 0; i < queue.length; i++) {
+      final (from, first) = queue[i];
+      for (final (dx, dy) in [(0, 1), (0, -1), (1, 0), (-1, 0)]) {
+        final path = [from];
+        for (var n = 1; n <= 4; n++) {
+          final to = grid.cellAt(
+            grid.columnOf(from) + n * dx,
+            grid.rowOf(from) + n * dy,
+          );
+          if (to == null || grid.blocked(path.last, to)) break;
+          path.add(to);
+          final tile = view.board[to];
+          if (to == home) {
+            if (n >= 3) return first.isEmpty ? path : first;
+            break;
+          }
+          if (to == start) continue;
+          if (tile == Tile.water || tile == Tile.elastic) break;
+          if (n >= 3 && !grid.stains.contains(to) && seen.add(to)) {
+            queue.add((to, first.isEmpty ? List.of(path) : first));
+          }
+          if (!(tile.pip ||
+              tile.numbered ||
+              tile.blankCard ||
+              tile.frozen ||
+              tile == Tile.wild)) {
+            break;
+          }
+        }
+      }
+    }
+    return null;
+  }
+
+  Iterable<List<int>> _bands(View view, int start) sync* {
+    final grid = view.size;
+    final first = view.board.indexOf(Tile.elastic);
+    final end = first == start ? view.board.lastIndexOf(Tile.elastic) : first;
+    if (start == end) return;
+
+    List<int>? connect(List<int> prefix, int target) {
+      final seen = {...prefix, if (target != end) end};
+      final queue = [prefix];
+      for (var i = 0; i < queue.length; i++) {
+        final path = queue[i];
+        for (final to in grid.neighbours(path.last)) {
+          if (grid.blocked(path.last, to) ||
+              grid.stains.contains(to) ||
+              grid.vines.contains(to) ||
+              view.board[to] == Tile.water ||
+              !seen.add(to)) {
+            continue;
+          }
+          if (to == target) return [...path, to];
+          queue.add([...path, to]);
+        }
+      }
+      return null;
+    }
+
+    final direct = connect([start], end);
+    if (direct == null) return;
+    yield direct;
+    final routes = [direct.toSet()];
+    for (final (i, tile) in view.board.indexed) {
+      if (direct.contains(i) ||
+          !(tile.numbered || view.goals.containsKey(tile.goalKey))) {
+        continue;
+      }
+      final prefix = connect([start], i);
+      if (prefix == null) continue;
+      final path = connect(prefix, end);
+      if (path == null ||
+          path.length > direct.length + _skill.depth ||
+          path.length == direct.length && routes.length > 1 ||
+          routes.any((r) => r.length == path.length && r.containsAll(path))) {
+        continue;
+      }
+      yield path;
+      routes.add(path.toSet());
+      if (routes.length == 3) break;
+    }
+  }
+
   List<int>? _escort(
     View view,
     int start,
@@ -273,6 +362,7 @@ final class BlindPlayer {
     bool magpie = false,
     bool moth = false,
     bool squirrel = false,
+    bool lion = false,
     bool onlyMove = false,
   }) {
     final grid = view.size;
@@ -283,6 +373,7 @@ final class BlindPlayer {
     final urgent =
         onlyMove || view.goals.isEmpty || view.moves <= distance(start, home);
     if (!urgent && _random.nextDouble() > _skill.attention) return null;
+    if (lion) return _jump(view, start, home);
     List<int>? best;
     var score = urgent ? double.negativeInfinity : 0.0;
     void search(List<int> path, int target, Tile? first, bool flew) {
@@ -354,6 +445,7 @@ final class BlindPlayer {
     bool magpie = false,
     bool moth = false,
     bool squirrel = false,
+    bool lion = false,
     ({int start, int home, bool flight, bool elements, bool pair})? escort,
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
@@ -379,6 +471,7 @@ final class BlindPlayer {
         magpie: magpie,
         moth: moth,
         squirrel: squirrel,
+        lion: lion,
       );
       if (route != null) {
         considered?.add(route);
@@ -601,6 +694,7 @@ final class BlindPlayer {
             (j) =>
                 board[j] == Tile.water ||
                 board[j] == Tile.bell ||
+                board[j] == Tile.elastic ||
                 board[j] == Tile.stone ||
                 board[j] == Tile.mirror ||
                 board[j] == Tile.shield ||
@@ -666,6 +760,19 @@ final class BlindPlayer {
           }
         }
         consider([i], column);
+      } else if (t == Tile.elastic) {
+        for (final path in _bands(view, i)) {
+          consider(path, path, challenge: 1);
+        }
+      } else if (t == Tile.strength) {
+        consider(
+          [i],
+          [
+            for (var x = -2; x <= 2; x++)
+              for (var y = -2; y <= 2; y++)
+                if (x.abs() + y.abs() < 4) ?size.cellAt(i % w + x, i ~/ w + y),
+          ],
+        );
       } else if (t == Tile.wheel) {
         consider([i, i], const [], setup: 1, challenge: 1);
         consider([i, i, i], const [], setup: 1, challenge: 1);
@@ -817,6 +924,7 @@ final class BlindPlayer {
         magpie: magpie,
         moth: moth,
         squirrel: squirrel,
+        lion: lion,
         onlyMove: true,
       );
       if (fallback != null) considered?.add(fallback);

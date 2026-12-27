@@ -37,6 +37,8 @@ class MechanicUsage {
         tile == ElementTile.bell ||
         tile == ElementTile.stone ||
         tile == ElementTile.antimony ||
+        tile == ElementTile.zinc ||
+        tile == ElementTile.elastic ||
         tile.directional ||
         tile == ElementTile.lead ||
         tile == ElementTile.tin ||

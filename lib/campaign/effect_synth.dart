@@ -359,6 +359,20 @@ class _Sound {
         brush(0, .17, 720, 4800, 1.1, crest: .14);
         grains(.019, 8, .091, 1810);
         bell(0, d * 3, .28, partial: 2.1);
+      case BoardSound.zincArc:
+        for (final at in [0.0, .039, .092]) {
+          brush(at, .044, 940, 6700, .88, crest: .16);
+          tone(at, 1850, .067, .42, end: 510, decay: 3.2);
+        }
+        bell(.11, d * 4, .175, level: .37);
+      case BoardSound.elastic:
+        tone(0, d * .5, .103, .74, end: d * 3, decay: 1.4);
+        tone(.09, d * 3, .2, .8, end: d * .5, decay: 2.9);
+        brush(.09, .037, 380, 3600, 1, crest: .15);
+      case BoardSound.whirlwind:
+        brush(0, .35, 460, 5900, .96, crest: .42);
+        tone(.04, d * 3, .27, .47, end: d, attack: .053);
+        bell(.24, d * 2, .23, partial: 3.1, level: .72);
       case BoardSound.antimony:
         tone(0, d * .75, .164, .84, end: d * 5, decay: 1.7);
         brush(0, .146, 690, 4350, 1, crest: .7);
@@ -490,6 +504,9 @@ class _Sound {
           brush(start, .075, 1450, 5100, .6, crest: .36);
         }
         tone(.09, 1350, .24, .47, end: 1340, decay: 4);
+      case BoardSound.lionRoar:
+        voice(0, .39, 125, 185, 78, buzz: 1.3, flutter: 27, tremolo: .41);
+        brush(0, .41, 115, 980, .94, crest: .3);
       case BoardSound.squirrelChirp:
         for (final start in [0.0, .093]) {
           voice(start, .078, 1610, 1870, 1030, buzz: .19, flutter: 38);

@@ -57,6 +57,37 @@ void main() {
   final source = File(PuzzleCatalog.assetPath).readAsStringSync();
   final puzzles = PuzzleCatalog.parse(source).puzzles;
 
+  test('blind players can choose direct bands and productive detours', () {
+    for (final p in puzzles.where((p) => p.elements.hasElastic)) {
+      final deal = ElementDeal(p);
+      final view = visible(deal);
+      final ends = p.elements.elasticEnds;
+      final distance = deal.distance(ends.first, ends.last);
+      final starts = <int>{};
+      var direct = false, detour = false;
+      for (var seed = 0; seed < 64; seed++) {
+        final paths = <List<int>>[];
+        final chosen = BlindPlayer(
+          Persona.average,
+          seed,
+        ).choose(view, considered: paths)!;
+        for (final path in paths.where((p) => ends.contains(p.first))) {
+          expect(deal.inspect(path)?.kind, ElementMove.elastic, reason: p.id);
+          expect(path.toSet(), hasLength(path.length));
+          starts.add(path.first);
+          if (path.length == distance + 1) direct = true;
+        }
+        if (ends.contains(chosen.first) && chosen.length > distance + 1) {
+          expect(deal.inspect(chosen)?.kind, ElementMove.elastic);
+          detour = true;
+        }
+      }
+      expect(starts, ends, reason: p.id);
+      expect(direct, isTrue, reason: p.id);
+      expect(detour, isTrue, reason: p.id);
+    }
+  });
+
   test('a visible companion can finish when card goals are complete', () {
     for (final width in [2, 3]) {
       final View view = (

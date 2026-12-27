@@ -86,6 +86,7 @@ extension ElementEscort on ElementDeal {
         if (masked.contains(cell) || routes.containsKey(cell)) continue;
         if (board[cell].isIron ||
             board[cell].directional ||
+            board[cell] == ElementTile.elastic ||
             board[cell] == ElementTile.bell ||
             board[cell] == ElementTile.stone) {
           continue;
@@ -96,7 +97,31 @@ extension ElementEscort on ElementDeal {
     }
     var best = -1;
     int? landing;
-    final openings = animal == Companion.moth
+    if (animal == Companion.lion) {
+      for (final cell in routes.keys) {
+        final steps = distance(cell, home);
+        if (steps < 4 ||
+            !board[cell].pip ||
+            stains.contains(cell) ||
+            rooted.contains(cell) ||
+            vines.contains(cell)) {
+          continue;
+        }
+        final jumps = _lionPaths(cell).map((jump) => jump.last);
+        if (jumps.contains(home) ||
+            !jumps.any((i) => distance(i, home) < steps && _lionCanReturn(i))) {
+          continue;
+        }
+        final score = (board[cell] == ElementTile.cup ? 0 : 4) + steps;
+        if (score > best) {
+          best = score;
+          landing = cell;
+        }
+      }
+    }
+    final openings = animal == Companion.lion
+        ? const <ElementStroke>[]
+        : animal == Companion.moth
         ? _mothOpenings()
         : options(traceDepth: 2, includeShapes: false);
     for (final trace in openings) {
@@ -216,6 +241,7 @@ extension ElementEscort on ElementDeal {
 
   bool canReachHome(ElementStroke? stroke) =>
       leadsCompanion(stroke) &&
+      (animal != Companion.lion || canEnterHome(stroke!.path)) &&
       flightSteps(stroke!.path.last).contains(destination(stroke.path.first)) &&
       !fenced(stroke.path.last, destination(stroke.path.first)!);
 
@@ -230,6 +256,7 @@ extension ElementEscort on ElementDeal {
 
   bool _validEscort(List<int> path) {
     if (path.any(vines.contains) || _crossesFence(path)) return false;
+    if (animal == Companion.lion) return canExtendLion(path);
     final cards = <int>[];
     var flown = false;
     for (var i = 1; i < path.length; i++) {
@@ -324,6 +351,15 @@ extension ElementEscort on ElementDeal {
   }
 
   Iterable<ElementStroke> _escorts(List<int> path, int remaining) sync* {
+    if (animal == Companion.lion) {
+      for (final jump in _lionJumps) {
+        final choices = lionChoices(jump);
+        for (final choice in choices.isEmpty ? [jump] : choices) {
+          yield _jump(choice)!;
+        }
+      }
+      return;
+    }
     for (final cell in flightSteps(path.last)) {
       final next = [...path, cell];
       if (!canExtendEscort(next)) continue;

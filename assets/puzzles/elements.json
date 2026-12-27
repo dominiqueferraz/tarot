@@ -10107,6 +10107,756 @@
       "sulfurEvery": 5,
       "sulfurStock": 3,
       "antimonyEvery": 8
+    },
+    {
+      "id": "241",
+      "scene": "strength241",
+      "textKey": "strength241",
+      "board": [
+        "..CWOS..",
+        "CCSOSCW.",
+        ">WOSCuOC",
+        "OSCWOSWC",
+        "CuaOWSOC",
+        ".[WmCOO.",
+        ".OCCSW.."
+      ],
+      "openingValues": {
+        "E4": 6,
+        "B3": 7,
+        "F5": 9
+      },
+      "goals": {
+        "u": 9,
+        "a": 6,
+        "W": 13
+      },
+      "seed": 107941,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "companion": {
+        "animal": "lion",
+        "start": "B4",
+        "home": "F4",
+        "moves": 32
+      },
+      "facing": {
+        "B6": 0
+      }
+    },
+    {
+      "id": "242",
+      "scene": "strength242",
+      "textKey": "strength242",
+      "board": [
+        "..WOSC..",
+        ".OqtWOS.",
+        "CW+CSCOO",
+        "SCCWO+WC",
+        "WOSCOzSC",
+        ".OSWCSO.",
+        "..SCWO.."
+      ],
+      "openingValues": {
+        "E4": 5,
+        "D5": 9,
+        "G3": 7
+      },
+      "goals": {
+        "+": 14,
+        "t": 7,
+        "O": 55
+      },
+      "seed": 107942,
+      "maxRank": 10,
+      "lesson": [
+        "B4 C4"
+      ],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "optionalGuide": true,
+      "tinEvery": 11,
+      "silverEvery": 10,
+      "zincEvery": 8
+    },
+    {
+      "id": "243",
+      "scene": "strength243",
+      "textKey": "strength243",
+      "vines": [
+        "F4"
+      ],
+      "board": [
+        ".SOWCC..",
+        "CS+WOSWO",
+        "OCO[CS+O",
+        "WWOCrWOO",
+        "O+WSKCSS",
+        ".OOSOWC.",
+        ".CWOSO.."
+      ],
+      "openingValues": {
+        "C3": 6,
+        "E2": 9,
+        "D5": 7
+      },
+      "goals": {
+        "r": 6,
+        "+": 10,
+        "W": 32
+      },
+      "seed": 107943,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "copperEvery": 8,
+      "zincEvery": 8,
+      "facing": {
+        "D3": 3
+      }
+    },
+    {
+      "id": "244",
+      "scene": "strength244",
+      "textKey": "strength244",
+      "board": [
+        "..WSCO.",
+        ".CWOaSS",
+        "S!SWCOW",
+        "OO#1CWSO",
+        "WauOSCC",
+        ".WSuOWS",
+        "..OCSC."
+      ],
+      "openingValues": {
+        "D2": 7,
+        "F4": 9,
+        "C6": 6
+      },
+      "goals": {
+        "a": 5,
+        "u": 9,
+        "S": 13
+      },
+      "seed": 107944,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 34,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "ink": [
+        "E3",
+        "F6"
+      ]
+    },
+    {
+      "id": "245",
+      "scene": "strength245",
+      "textKey": "strength245",
+      "board": [
+        ".OWSCO..",
+        "SWC~CSWO",
+        ">WSOICSC",
+        "CWW?CSOW",
+        "OOImW%CS",
+        ".COSSWC.",
+        "..WOCS.."
+      ],
+      "openingValues": {
+        "F3": 8,
+        "E6": 9,
+        "G4": 6
+      },
+      "goals": {
+        "~": 6,
+        "C": 27
+      },
+      "seed": 107945,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 20,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "facing": {
+        "D4": 1
+      }
+    },
+    {
+      "id": "246",
+      "scene": "strength246",
+      "textKey": "strength246",
+      "board": [
+        "..SWOC..",
+        ".:SCu:O.",
+        "CWOOCWSS",
+        "WaOSW@CO",
+        "SCW@uSOC",
+        ".OWCOWS.",
+        "..CWSO.."
+      ],
+      "openingValues": {
+        "D4": 7,
+        "C2": 9,
+        "E6": 5
+      },
+      "goals": {
+        "a": 9,
+        "u": 13,
+        "@": 9
+      },
+      "seed": 107946,
+      "maxRank": 10,
+      "lesson": [
+        "B2 B3 B4 C4 D4 E4 F4 F3 F2"
+      ],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "optionalGuide": true,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "antimonyEvery": 8
+    },
+    {
+      "id": "247",
+      "scene": "strength247",
+      "textKey": "strength247",
+      "board": [
+        "..pppC..",
+        ".OOSCWC.",
+        "W:SOWrCS",
+        "OCS|WOSC",
+        "CrOOCWSO",
+        ".SCmW:O.",
+        "..OWSC.."
+      ],
+      "goals": {
+        "p": 3,
+        "r": 8,
+        "|": 3
+      },
+      "seed": 107947,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "copperEvery": 8
+    },
+    {
+      "id": "248",
+      "scene": "strength248",
+      "textKey": "strength248",
+      "board": [
+        "..OWCS..",
+        ".WCOOWS.",
+        "CS+OqSCO",
+        "OCWSOWCW",
+        "WOSzCW+C",
+        ".OCSYWS.",
+        ".WOSSC.."
+      ],
+      "openingValues": {
+        "E2": 6,
+        "B5": 9,
+        "G3": 7
+      },
+      "goals": {
+        "+": 9,
+        "z": 5,
+        "S": 34
+      },
+      "seed": 107948,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "silverEvery": 10,
+      "zincEvery": 8,
+      "companion": {
+        "animal": "lion",
+        "start": "B2",
+        "home": "F5",
+        "moves": 30
+      }
+    },
+    {
+      "id": "249",
+      "scene": "strength249",
+      "textKey": "strength249",
+      "vines": [
+        "G5"
+      ],
+      "board": [
+        "..COWS..",
+        "WSCOaWS.",
+        ">OOCuSWC",
+        "SOWCO[CW",
+        "WSCuaSOC",
+        ".OWSOCC.",
+        "..SWCS.."
+      ],
+      "openingValues": {
+        "E4": 5,
+        "C5": 6,
+        "D3": 9
+      },
+      "goals": {
+        "a": 7,
+        "u": 11,
+        "5": 4
+      },
+      "seed": 107949,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 36,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "facing": {
+        "F4": 3
+      }
+    },
+    {
+      "id": "250",
+      "scene": "strength250",
+      "textKey": "strength250",
+      "board": [
+        "..COWS..",
+        ".OSW~OC.",
+        "SOtOW+CC",
+        "WO=]SCOS",
+        "OCC%WSSC",
+        ".+SOWtC.",
+        "..OWCS.."
+      ],
+      "openingValues": {
+        "E4": 8,
+        "F5": 10,
+        "D2": 6
+      },
+      "goals": {
+        "~": 6,
+        "+": 9,
+        "O": 34
+      },
+      "seed": 107950,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "tinEvery": 9,
+      "phosphorusEvery": 8,
+      "zincEvery": 8,
+      "ink": [
+        "B3",
+        "G5"
+      ],
+      "facing": {
+        "D4": 1
+      }
+    },
+    {
+      "id": "251",
+      "scene": "strength251",
+      "textKey": "strength251",
+      "board": [
+        "..OCW..",
+        ".CIWSO.",
+        "WCOSuCO",
+        "OOa$SCW",
+        "CWuSOOS",
+        ".WOCaS.",
+        "..SWC.."
+      ],
+      "openingValues": {
+        "F3": 6,
+        "E5": 9,
+        "C6": 8
+      },
+      "goals": {
+        "a": 7,
+        "u": 11,
+        "S": 13
+      },
+      "seed": 107951,
+      "maxRank": 10,
+      "lesson": [
+        "D4"
+      ],
+      "moves": 26,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "optionalGuide": true,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3
+    },
+    {
+      "id": "252",
+      "scene": "strength252",
+      "textKey": "strength252",
+      "board": [
+        "..pppOC.",
+        ".OOS@CW.",
+        "CSW$CSWO",
+        "O!SWWOCS",
+        "WO@CSOOC",
+        ".OSrSWC.",
+        "..WOCS.."
+      ],
+      "openingValues": {
+        "C3": 8,
+        "F6": 9,
+        "G5": 7
+      },
+      "goals": {
+        "p": 3,
+        "r": 12,
+        "@": 15
+      },
+      "seed": 107952,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "copperEvery": 8,
+      "antimonyEvery": 8
+    },
+    {
+      "id": "253",
+      "scene": "strength253",
+      "textKey": "strength253",
+      "vines": [
+        "G6"
+      ],
+      "board": [
+        ".SCOSW..",
+        "COWOmSS.",
+        "OW#1SOSCO",
+        ">SCC?WOS",
+        "OSCWOSWC",
+        ".OCSWCO.",
+        "..SOWC.."
+      ],
+      "openingValues": {
+        "C4": 6,
+        "G3": 9,
+        "E5": 7
+      },
+      "goals": {
+        "W": 33,
+        "O": 34
+      },
+      "seed": 107953,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 32,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "facing": {
+        "E4": 2
+      }
+    },
+    {
+      "id": "254",
+      "scene": "strength254",
+      "textKey": "strength254",
+      "board": [
+        "..WOCS..",
+        ".OCOWOS.",
+        "CS~OaCWS",
+        "OCSHOSWO",
+        "SOuOWCCS",
+        ".C%OSuW.",
+        "..SCWO.."
+      ],
+      "openingValues": {
+        "B4": 9,
+        "D3": 7,
+        "F5": 6
+      },
+      "goals": {
+        "a": 6,
+        "u": 8,
+        "~": 5
+      },
+      "seed": 107954,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "phosphorusEvery": 8,
+      "companion": {
+        "animal": "lion",
+        "start": "F2",
+        "home": "B6",
+        "moves": 33
+      }
+    },
+    {
+      "id": "255",
+      "scene": "strength255",
+      "textKey": "strength255",
+      "board": [
+        ".OWSC...",
+        "SCC#1CW..",
+        "W+SO@CWC",
+        "OCWIWCSO",
+        "SO@OIW+O",
+        ".OCSWCS.",
+        "..SWOC.."
+      ],
+      "goals": {
+        "+": 6,
+        "@": 4,
+        "C": 12
+      },
+      "seed": 107955,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 12,
+      "difficulty": "superHard",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "antimonyEvery": 7,
+      "zincEvery": 8,
+      "ink": [
+        "C3",
+        "F6"
+      ]
+    },
+    {
+      "id": "256",
+      "scene": "strength256",
+      "textKey": "strength256",
+      "board": [
+        "..OCWS..",
+        ".WC:SOW.",
+        "CWtCOqOW",
+        "OSC|[CCS",
+        "SC=OWzSC",
+        ".:OWStO.",
+        "..WOCS.."
+      ],
+      "openingValues": {
+        "D3": 6,
+        "C4": 9,
+        "E5": 7
+      },
+      "goals": {
+        "t": 9,
+        "z": 8,
+        "|": 3,
+        "6": 6
+      },
+      "seed": 107956,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 32,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "tinEvery": 9,
+      "silverEvery": 10,
+      "facing": {
+        "E4": 2
+      }
+    },
+    {
+      "id": "257",
+      "scene": "strength257",
+      "textKey": "strength257",
+      "board": [
+        "..OSCW..",
+        ".CWWaSOW",
+        "OCSmCWu<",
+        "SWOOrSOC",
+        "WuaWCOSO",
+        ".OCSOWC.",
+        ".SSOWC.."
+      ],
+      "goals": {
+        "r": 5,
+        "a": 8,
+        "u": 9
+      },
+      "seed": 107957,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "copperEvery": 8
+    },
+    {
+      "id": "258",
+      "scene": "strength258",
+      "textKey": "strength258",
+      "board": [
+        "..SWOC..",
+        ".OWSCCW.",
+        "CS~OWC+O",
+        "WOS!WOSC",
+        "S+OCW@%S",
+        ".CCIWSO.",
+        "..WSC@.."
+      ],
+      "openingValues": {
+        "F2": 9,
+        "C5": 7,
+        "E4": 6
+      },
+      "goals": {
+        "@": 9,
+        "+": 12,
+        "~": 9
+      },
+      "seed": 107958,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 28,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "phosphorusEvery": 8,
+      "antimonyEvery": 11,
+      "zincEvery": 10,
+      "companion": {
+        "animal": "lion",
+        "start": "B2",
+        "home": "E6",
+        "moves": 28
+      }
+    },
+    {
+      "id": "259",
+      "scene": "strength259",
+      "textKey": "strength259",
+      "vines": [
+        "B2"
+      ],
+      "board": [
+        ".pppOW..",
+        "CWOOSWC.",
+        ".OSC=OWS",
+        "OC#1WS$OC",
+        "WOSSCCWO",
+        ".CWOCWS.",
+        ".OWSSC.."
+      ],
+      "openingValues": {
+        "E4": 6,
+        "D3": 9,
+        "G6": 7
+      },
+      "goals": {
+        "p": 3,
+        "W": 28,
+        "6": 3
+      },
+      "seed": 107959,
+      "maxRank": 10,
+      "lesson": [],
+      "moves": 24,
+      "difficulty": "normal",
+      "sulfurLines": true,
+      "saltEvery": 0,
+      "foolArrival": 0,
+      "ink": [
+        "B4",
+        "F6"
+      ]
+    },
+    {
+      "id": "260",
+      "scene": "strength260",
+      "textKey": "strength260",
+      "board": [
+        "..OCWS..",
+        "WCS+OuW.",
+        ">OaWS:OS",
+        "SWmO$CCW",
+        "W:SuOW+S",
+        ".OCaWOS.",
+        "..SCWO.."
+      ],
+      "goals": {
+        "u": 10,
+        "a": 8,
+        "+": 9
+      },
+      "seed": 107960,
+      "maxRank": 0,
+      "lesson": [],
+      "moves": 16,
+      "difficulty": "hard",
+      "sulfurLines": true,
+      "saltEvery": 5,
+      "foolArrival": 0,
+      "saltStock": 4,
+      "sulfurEvery": 5,
+      "sulfurStock": 3,
+      "zincEvery": 8
     }
   ]
 }

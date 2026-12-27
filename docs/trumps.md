@@ -1,6 +1,6 @@
 # Trumps
 
-The element campaign includes eleven board trumps, from the Fool through Wheel of Fortune. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
@@ -22,7 +22,7 @@ At 066 the open book can sweep the burning Sulfur. A matching trace at the left 
 
 ## The Empress in the element campaign
 
-A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. [Grow and the press](mechanics.md#playable-orchard)
+**Grow.** A golden pear with a green leaf marks her board piece and reserve symbol. The first clear at 091 awards the Empress. On the teaching deal, the Five can harvest adjacent Copper. Growing the Five into a Six reaches the distant Three on the diagonal. [Grow and the press](mechanics.md#playable-orchard)
 
 ## The Emperor in the element campaign
 
@@ -56,6 +56,10 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 
 **Revolution.** Tap the Wheel and choose a curved arrow. The first clear earns the card in the album and unlocks it in the reserve. [Resolution](mechanics.md#wheel-of-fortune-design) · [Award and practice](campaign.md#playable-wheel-schedule)
 
+## Strength in the element campaign
+
+**Whirlwind.** Tap the sword to clear a circle around it. A raspberry grip, a gold crossguard and a curved pink trail distinguish Strength from a Swords pip. The first clear of the [debut at 251](campaign.md#playable-strength-schedule) adds Strength to the album and unlocks it in the reserve. [Reach and resolution](mechanics.md#whirlwind)
+
 ## Designing a power
 
 A power must pass all six tests.
@@ -69,7 +73,7 @@ A power must pass all six tests.
 
 ## The powers
 
-The table and supply limits below describe the ranked design. For playable awards and reprisals, use the eight entries above.
+The table and supply limits below describe the ranked design. For playable awards and reprisals, use the element campaign entries above.
 
 Earned levels follow the [schedule](campaign.md#schedule). "Neighbours" are the surrounding eight cells. "Mark" is the suit or rank the firing stroke shares. Effects on rank stop at Ace and at the rank limit. Powers change ordinary cards only, unless they say otherwise.
 

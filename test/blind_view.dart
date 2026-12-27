@@ -194,7 +194,10 @@ enum Tile {
   bell,
   vine,
   fence,
-  ink;
+  ink,
+  zinc,
+  elastic,
+  strength;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;

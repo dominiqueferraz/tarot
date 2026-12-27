@@ -50,6 +50,7 @@ class _IllustratedRoute {
     PuzzleScene.justice181: Art.walkingJustice,
     PuzzleScene.hermit201: Art.walkingHermit,
     PuzzleScene.wheel221: Art.walkingWheel,
+    PuzzleScene.strength241: Art.walkingStrength,
     PuzzleScene.chariot161: Art.walkingChariot,
     PuzzleScene.lovers141: Art.walkingLovers,
   };

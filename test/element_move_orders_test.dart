@@ -108,6 +108,7 @@ final _refillOrders = {
   '217': 'C4;F1 E1 E2 D2 D3;D3;C2;B3;D2 F4 D6 B4 D2;B4 D4 D5 B5 B4;F6;F4;D1 F1 F3 D3 D1',
   '228': companionReplays['228']![1],
   '236': elementReplays['236']!['recovery']!,
+  '256': elementReplays['256']!['swap']!,
 };
 
 class _MoveOrders {
@@ -200,6 +201,7 @@ class _MoveOrders {
           magpie: deal.animal == Companion.magpie,
           moth: deal.animal == Companion.moth,
           squirrel: deal.animal == Companion.squirrel,
+          lion: deal.animal == Companion.lion,
         );
         if (path == null || deal.inspect(path) == null) break;
         if (!deal.play(path)) break;

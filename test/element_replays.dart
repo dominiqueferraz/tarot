@@ -7,6 +7,7 @@ import 'foundry_replays.dart';
 import 'lovers_replays.dart';
 import 'magician_replays.dart';
 import 'orchard_replays.dart';
+import 'strength_replays.dart';
 import 'wheel_replays.dart';
 
 const elementReplays = <String, Map<String, String>>{
@@ -602,4 +603,5 @@ const elementReplays = <String, Map<String, String>>{
   ...justiceReplays,
   ...hermitReplays,
   ...wheelReplays,
+  ...strengthReplays,
 };
