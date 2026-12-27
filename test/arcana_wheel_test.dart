@@ -184,10 +184,9 @@ void main() {
         ),
       ),
     );
-    expect(tester.widget<RotatedBox>(find.byType(RotatedBox)).quarterTurns, 1);
     expect(
-      tester.widget<ArcanaSymbol>(find.byType(ArcanaSymbol)).card,
-      DisplayCard.popess,
+      find.image(AssetImage(AppAssets.board(ElementTile.popessColumn))),
+      findsOneWidget,
     );
     await tester.pumpWidget(
       Center(

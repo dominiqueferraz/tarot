@@ -74,7 +74,7 @@ The lit sign at 050 leads inside the City Archive. The Popess is a non-binary As
 | 052 | Mercury converts a neighbouring pip. Trace the resulting beads. |
 | 056 | Shields. Hit B5 from behind with the Two at A5, then close the Wands square. Practise independently at 057. |
 | 061 | Rank Five and its surrounding ring |
-| 066 | The Popess and their turning book. Award the trump on the first clear. |
+| 066 | The Popess and their book, which opens and closes. Award the trump on the first clear. |
 | 071 | Cracked blanks |
 | 072–074 | Cracked-blank practice and combinations |
 | 075 | Encounter. Uncover the road map. |

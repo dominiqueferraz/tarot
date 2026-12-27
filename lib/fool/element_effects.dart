@@ -103,10 +103,7 @@ class ElementGlyph extends StatelessWidget {
       return ArcanaSymbol(_displayCard(tile));
     }
     if (tile == ElementTile.popessColumn) {
-      return const RotatedBox(
-        quarterTurns: 1,
-        child: ArcanaSymbol(DisplayCard.popess),
-      );
+      return Padding(padding: const EdgeInsets.all(2), child: boardIcon(tile));
     }
     if (tile.directional) return wheelPiece(tile, facing: facing);
     if (tile == ElementTile.wild) return boardIcon(tile);

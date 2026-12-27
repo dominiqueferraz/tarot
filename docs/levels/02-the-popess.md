@@ -29,7 +29,7 @@ Every row is an authored playtest. The four suits continue through the supply. N
 | 063 · Scale Gallery | Reprise | Fours, Salt | A4 creates wildcards. D5 scores 1 Four, 1 Salt. |
 | 064 · Instrument Case | Combination | Owlet, Fives, Sulfur, Coins | Open with A8–B8–B7. Reach F4 from A8 while working on the counters. |
 | 065 · Sun Table | Rest | Sulfur, Coins | E5–E4 opens a lane. F3–F2–F1 scores 3 Coins. Slide E5 → F6. |
-| 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left turns the book toward Mercury. |
+| 066 · The Archivist | Debut · book | Salt, Sulfur, Twos | Take the burning Sulfur across the desk now. Tracing the two Cups at the left closes the book for a sweep down the Mercury column. |
 | 067 · Folio Stand | Practice | Threes, Salt, Swords | E5–F5–F4 scores 3 Swords. A4–A3 opens a lane. |
 | 068 · Two Aisles | Combination | Fours, Sulfur, Wands | F4–E4–D4–D3–D2 scores 4 Wands. D5–C5 opens a lane. |
 | 069 · Binding Loft | Reprise | Salt, Sulfur | F3 scores 2 Sulfur. A4–A3 scores 1 Salt, 2 Sulfur. |
@@ -205,4 +205,4 @@ The rebalanced Tea Alcove cleared in 11 moves by touch on iPhone 17 (iOS 27.0) i
 
 The native iPhone replay follows each level from 051 to 075, from the preview through the winning gesture and back to the path. At 051 it checks that the idle board has no chevron, previews one conversion and shows the burst after settling. At 075 it checks the map reveal after both the containment and cracked-blank routes. The original iPhone 17 art review covered 25 phase previews and 25 playable boards per edition. At 066 the original and revised iPhone captures matched pixel for pixel inside the puzzle grid. [iOS archive replay](../../integration_test/archivist_campaign_test.dart)
 
-First-time human playtests still need to check whether players anticipate the next conversion, recognize the book’s next orientation and choose a cracked-blank fill without the guide.
+First-time human playtests still need to check whether players anticipate the next conversion, recognize the book’s next state and choose a cracked-blank fill without the guide.

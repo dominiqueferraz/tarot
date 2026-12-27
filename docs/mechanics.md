@@ -206,7 +206,7 @@ Each placement replaces one uniformly random ordinary suit pip. It leaves the mo
 
 ## Playable City Archive
 
-**Paid move.** Resolve the stroke and each armed card with its own fall and refill. On archive boards the Fool also shuffles before the spread. Read the settled board once for Mercury. Apply the combined changes, then age surviving Salt and Sulfur and turn each surviving book once. Refill the holes left by flames. Pieces dealt during this move begin ageing or turning on the next one. Each collected piece and each fired rank advances its ordinary goal once.
+**Paid move.** Resolve the stroke and each armed card with its own fall and refill. On archive boards the Fool also shuffles before the spread. Read the settled board once for Mercury. Apply the combined changes, then age surviving Salt and Sulfur and open or close each surviving book once. Refill the holes left by flames. Newly dealt pieces first change on the next paid move. Each collected piece and each fired rank advances its ordinary goal once.
 
 **Mercury.** Collect beads with a trace, matching outline or hit. After the fall, convert at most one ordinary suit pip into Mercury across the whole board. Check beads in reading order and neighbours left, right, above, below. Choose the first eligible pip. With no eligible neighbour, nothing converts. Holding the stroke previews the settled reaction.
 
@@ -218,7 +218,7 @@ Conversion earns no collection credit. Salt keeps its layers and burning Sulfur 
 
 **Cracked blank.** Accept the same suits and ranks as an ordinary blank. Consume the traced pips and fire the newly formed card from the blank’s original cell in the first wave. Then settle. Any other armed cards fire from their landing cells. Count the new card once toward its rank objective.
 
-**Book.** The open pages indicate the live axis. Press to preview the full line, then release to spend the Popess. A horizontal book sweeps its row and a vertical book sweeps its column. Hatched cells stay fixed and a wall takes one hit. Each side of the sweep can reflect independently. Arm numbered cards before the fall. After another paid action, each surviving book turns a quarter turn, including a reserve book on an earlier replay. [Award and supply](trumps.md#the-popess-in-the-element-campaign)
+**Book.** Press to preview the full line, then release to spend the Popess. An open book sweeps its row and a closed book sweeps its column. Hatched cells stay fixed and a wall takes one hit. Each side of the sweep can reflect independently. Arm numbered cards before the fall. After another paid action, each surviving book opens or closes, including a reserve book on an earlier replay. [Award and supply](trumps.md#the-popess-in-the-element-campaign)
 
 ## Playable orchard
 

@@ -16,9 +16,9 @@ The first clear of 046 earns the Magician.
 
 ## The Popess in the element campaign
 
-The archivist’s open book sweeps the indicated row or column. The player can collect a burning piece immediately or let the book turn toward another goal. [Timing and hit rules](mechanics.md#playable-city-archive)
+The archivist’s book sweeps a row when open and a column when closed. [Timing and hit rules](mechanics.md#playable-city-archive)
 
-At 066 the opening book faces the burning Sulfur. A matching trace at the left edge lets the book turn toward the Mercury instead. The first clear awards the card in the album.
+At 066 the open book can sweep the burning Sulfur. A matching trace at the left edge closes the book so it can sweep the Mercury instead. The first clear awards the card in the album.
 
 ## The Empress in the element campaign
 
