@@ -40,11 +40,11 @@ enum Art {
   walkingEmpress(
     'empress-walking',
     Size(600, 1000),
-    anchor: Offset(64, 975),
+    anchor: Offset(55, 974),
     soles: [
-      (Offset(.106, .975), .11),
-      (Offset(.215, .973), .035),
-      (Offset(.74, .97), .095),
+      (Offset(.092, .974), .1),
+      (Offset(.197, .967), .04),
+      (Offset(.715, .967), .06),
     ],
   ),
   walkingEmperor(
