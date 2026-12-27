@@ -45,6 +45,7 @@ import 'suit_art.dart';
 import 'trace_halo.dart';
 
 part 'element_effects.dart';
+part 'element_bell_art.dart';
 part 'element_goals.dart';
 part 'element_lessons.dart';
 
@@ -96,6 +97,7 @@ String elementName(
     ElementTile.justice => s.justiceCard,
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
+    ElementTile.bell => s.foundryBell,
     ElementTile.shield => s.shield,
     ElementTile.mirror => s.mirror,
     ElementTile.cogwheel => s.cogwheel,
@@ -460,6 +462,20 @@ class _ElementPageState extends State<ElementPage>
       _cascadeChoiceCell != null;
   int get _phaseNumber => widget.catalog.puzzles.indexOf(widget.puzzle) + 1;
   ElementRefill? get currentRefill => firing?.resolutions[_wave].refillBefore;
+  bool get _ringing {
+    final cell = deal.level.bellCell;
+    return cell >= 0 &&
+        !_falling &&
+        firing?.resolutions[_wave].targets.contains(cell) == true &&
+        (currentRefill?.board ?? deal.board)[cell] == ElementTile.bell;
+  }
+
+  Map<ElementTile, int> get _displayProgress {
+    final earned = currentRefill?.progress ?? deal.progress;
+    if (!_ringing) return earned;
+    return {...earned, ElementTile.bell: (earned[ElementTile.bell] ?? 0) + 1};
+  }
+
   Duration _fallDuration(Map<int, int> falls) => deal.level.crossesHatch(falls)
       ? const Duration(milliseconds: 440)
       : normalFall;
@@ -987,6 +1003,10 @@ class _ElementPageState extends State<ElementPage>
         },
       ),
     );
+    final ringDuration = GameMotion.durationOf(
+      context,
+      const Duration(milliseconds: 640),
+    );
     final refillDuration = GameMotion.durationOf(
       context,
       const Duration(milliseconds: 400),
@@ -1014,7 +1034,11 @@ class _ElementPageState extends State<ElementPage>
           _feedback.pulse(sounds[index].detail?.sound);
           _playWave(sounds[index]);
         }
-        evaporation.duration = hitDuration;
+        final tiles = resolution.refillBefore?.board ?? deal.board;
+        evaporation.duration =
+            resolution.targets.any((cell) => tiles[cell] == ElementTile.bell)
+            ? ringDuration
+            : hitDuration;
         await evaporation.forward(from: 0).orCancel;
       }
     } on TickerCanceled {
@@ -1299,7 +1323,10 @@ class _ElementPageState extends State<ElementPage>
       path.removeLast();
       return true;
     }
-    if (deal.isDestination(path.first, path.last)) return false;
+    if (deal.board[path.last] == ElementTile.bell ||
+        deal.isDestination(path.first, path.last)) {
+      return false;
+    }
     if (deal.animal == Companion.magpie && deal.isAnimal(path.first)) {
       if (!deal.canExtendEscort([...path, cell])) return false;
       path.add(cell);
@@ -1374,7 +1401,8 @@ class _ElementPageState extends State<ElementPage>
       commit();
     } else {
       setState(() => _visit(i));
-      if (path.length >= 5 && path.last == path.first ||
+      if (deal.board[path.last] == ElementTile.bell ||
+          path.length >= 5 && path.last == path.first ||
           path.length == 2 && deal.board[path.first] == ElementTile.lovers) {
         commit();
       }
@@ -1423,6 +1451,8 @@ class _ElementPageState extends State<ElementPage>
     ElementStroke action,
   ) => switch (action.kind) {
     ElementMove.revolution => s.revolutionRule,
+    _ when deal.board[action.path.last] == ElementTile.bell =>
+      s.foundryBellHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.chariot176 =>
       deal.board.contains(ElementTile.mirror) ? s.mirrorHint : s.shieldHint,
     _
@@ -1570,7 +1600,7 @@ class _ElementPageState extends State<ElementPage>
                   companionHome: deal.companionHome || _leavingHome,
                   attachedFoals: deal.harnessed.values.toSet(),
                   escape: _escaping ? evaporation : null,
-                  progress: currentRefill?.progress ?? deal.progress,
+                  progress: _displayProgress,
                 ),
                 control: hasReserve
                     ? _ReserveGaugeButton(
@@ -1757,9 +1787,8 @@ class _ElementPageState extends State<ElementPage>
       widget.artwork,
       facing: deal.facing[cell] ?? 0,
     );
-    if (tile.numbered &&
-        action.cascades &&
-        (armed >= 0 || queued != null || firingNow)) {
+    if (action.cascades &&
+        (armed >= 0 || queued != null || firingNow && tile.numbered)) {
       final initial = armed == 0 || firingNow
           ? 1.0
           : armed > 0
@@ -1987,6 +2016,22 @@ class _ElementPageState extends State<ElementPage>
     );
   }
 
+  Widget _bellCell(int cell, int marks) {
+    final face = _BellFace(
+      marks,
+      active: !resolving,
+      strike: _ringing ? evaporation : null,
+    );
+    if (!_ringing || marks != 1) return face;
+    return FadeTransition(
+      key: ValueKey('evaporate-${deal.size.cellLabel(cell)}'),
+      opacity: ReverseAnimation(
+        evaporation.drive(CurveTween(curve: const Interval(.36, .96))),
+      ),
+      child: face,
+    );
+  }
+
   Widget _ironCell(int cell, List<ElementTile> tiles) {
     final label = deal.size.cellLabel(cell);
     Widget section(double bend) => CustomPaint(
@@ -2043,6 +2088,8 @@ class _ElementPageState extends State<ElementPage>
   Widget _board(double pitch, AppLocalizations s) {
     final size = deal.size;
     final tiles = spreading?.board ?? currentRefill?.board ?? deal.board;
+    final bellMarks =
+        3 - ((currentRefill?.progress ?? deal.progress)[ElementTile.bell] ?? 0);
     final w = pitch * size.columns, h = pitch * size.rows;
     _metrics?.data['cellDp'] = (pitch * 10).round() / 10;
     final tutorial = deal.tutorialStep;
@@ -2103,6 +2150,9 @@ class _ElementPageState extends State<ElementPage>
 
     final canEnter = deal.canEnterHome(path);
     bool canVisit(int cell) {
+      if (tiles[cell] == ElementTile.bell) {
+        return path.length >= 2 && deal.inspect([...path, cell]) != null;
+      }
       if (deal.stains.contains(cell)) return false;
       return (deal.isFlight(cell) &&
               path.isNotEmpty &&
@@ -2184,6 +2234,8 @@ class _ElementPageState extends State<ElementPage>
           deal.level.fallSource(landed, nextRefill.falls[landed] ?? 0): order,
     };
     final burst = switch (firing?.kind) {
+      ElementMove.trace when _wave > 0 && deal.level.bellCell >= 0 =>
+        'numbered-card-burst',
       ElementMove.rectangle ||
       ElementMove.diamond ||
       ElementMove.attract ||
@@ -2252,6 +2304,8 @@ class _ElementPageState extends State<ElementPage>
             (shot?.echoOrigin != null ||
                 origin != null &&
                     (tiles[origin].numbered ||
+                        tiles[origin] == ElementTile.tin ||
+                        tiles[origin] == ElementTile.silver ||
                         tiles[origin] == ElementTile.antimony ||
                         tiles[origin].popess ||
                         firing?.kind == ElementMove.attract ||
@@ -2395,6 +2449,9 @@ class _ElementPageState extends State<ElementPage>
                 s.elementDestination,
               )
             : s.elementDestination;
+      }
+      if (tiles[i] == ElementTile.bell) {
+        return s.bellRemaining(_ringing ? bellMarks - 1 : bellMarks);
       }
       if (tiles[i] == ElementTile.stone) {
         return s.elementStoneRemaining(wallStrengthAt(i));
@@ -2676,6 +2733,7 @@ class _ElementPageState extends State<ElementPage>
                   height: pitch,
                   child: Semantics(
                     container:
+                        tiles[i] == ElementTile.bell ||
                         tiles[i] == ElementTile.stone ||
                         tiles[i].isIron ||
                         tiles[i].directional,
@@ -2704,10 +2762,13 @@ class _ElementPageState extends State<ElementPage>
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
                     hint:
                         guided != null &&
-                            guided.kind == ElementMove.tap &&
-                            guided.path.first == i &&
-                            tiles[i].rank == 2 &&
-                            deal.facing.isNotEmpty
+                            (guided.path.first == i &&
+                                    deal.board[guided.path.last] ==
+                                        ElementTile.bell ||
+                                guided.kind == ElementMove.tap &&
+                                    guided.path.first == i &&
+                                    tiles[i].rank == 2 &&
+                                    deal.facing.isNotEmpty)
                         ? hint(s, guided)
                         : null,
                     onTap: canVisit(i) ? () => accessibleVisit(i) : null,
@@ -2738,6 +2799,8 @@ class _ElementPageState extends State<ElementPage>
                       ),
                       child: deal.occupied(i)
                           ? const SizedBox.shrink()
+                          : tiles[i] == ElementTile.bell
+                          ? _bellCell(i, bellMarks)
                           : tiles[i] == ElementTile.stone
                           ? _wallCell(i, tiles, wallStrengthAt(i))
                           : tiles[i].isIron
@@ -2947,6 +3010,20 @@ class _ElementPageState extends State<ElementPage>
                         pitch,
                         size.columns,
                         tiles,
+                      ),
+                    ),
+                  ),
+                ),
+              if (_ringing && shot != null)
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: const Key('bell-echo'),
+                      painter: _EchoPulse(
+                        evaporation,
+                        pitch,
+                        centerOf(deal.level.bellCell),
+                        shot.pulse.map(centerOf).toList(),
                       ),
                     ),
                   ),

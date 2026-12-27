@@ -16,7 +16,7 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 | 206 · The Cliff Path. Clear the fallen stones. | Cogwheel debut | Lead, Coins | — | Trace B2–C2 to turn the opening at D4 towards the Two at E4. Tap the Two on the next turn. The B2–E2–E7–B7 rectangle offers a different start. |
 | 207 · Sea Spray. Wipe the salt from the lens. | Practice | Salt, Copper, Phosphorus | Popess, Magician | Sweep from A4 while the opening at D4 faces left. Then trace C2–B2 for two Salt and two Copper. Starting with the Magician at G4 leaves the cogwheel for another turn. |
 | 208 · The Turn. Light the bend in the path. | Moth | Moth, Phosphorus, Coins | Popess | Sweep the crystals at G4 or start from B4 and thread through B5–C5–C6–D6 to clear a Coin and bring the moth down the path. |
-| 209 · The Cave. Look for a dry passage. | Combination | Phosphorus, Sulfur, Coins | Popess | The Popess at B3 collects a Coin and a Sulfur. Clearing B4–B5 first turns the book towards the column. |
+| 209 · The Cave. Look for a dry passage. | Combination | Phosphorus, Sulfur, Bell | Popess | Sweep row 3 with the Popess at B3. Ring E4 with F3–F4 or enclose it from D2 to F6. Watch the Phosphorus beside the falling cards. |
 | 210 · The Silver Thread. Follow the gleam uphill. | Hard | Lead, Silver, Swords | Magician | The Ten at E3 breaks the cogwheel above it, collects two Silver and delivers one ingot. Using the Magician first turns the opening away from the Ten. |
 | 211 · The Hermit. Meet the lighthouse keeper. | Solitude debut | Phosphorus, Sulfur, Swords | Hermit | Tap E4 for seven isolated Swords or take the adjacent pair at E3–E2 and keep the lantern for the next fall. |
 | 212 · The Spare Key. Open the iron gate. | Practice | Copper, Wands | Hermit | Fire D2 to break the Shield at C2 and split Gold. Trace B6–C6–D6 to break the Mirror on the next move. |
@@ -27,7 +27,7 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 | 217 · The Clockwork. Wind the turning gear. | Combination | Lead, Sulfur, Coins | Pope, Magician | The Ten at C4 brings in four Coins and three Sulfur. Transmute first to prepare a second sweep across the delivery lanes. |
 | 218 · A Narrow Window. Let the moth in. | Moth | Moth, Cups, Swords | Fool, Justice | The Ten at D4 brings in twelve Cups and fifteen Swords. A short flight to B2 collects a Cup while keeping the two powers available. |
 | 219 · One Last Door. Free the rusty latch. | Twist | Fours, Swords | Magician, Empress | Trace E2–E3, then fire the Four at C2 into the opening at D2. The cascade collects two Fours and eight Swords. Starting with the Swords rectangle B1–F1–F6–B6 collects eleven Swords. |
-| 220 · The Lighthouse. Guide the boat home. | Encounter | Salt, Phosphorus, Wands | Magician, Hermit | Spend Solitude at E4 for seven Wands and several crystal hits or take E3–E2 first and wait for new isolated pips. |
+| 220 · The Lighthouse. Guide the boat home. | Encounter | Salt, Phosphorus, Bell | Hermit | Use Solitude at E4 before tracing C6–D6–D5, or save it and approach the Bell around the Ink. |
 
 ## Replay checks
 
@@ -35,28 +35,30 @@ Each [deal](../../assets/puzzles/elements.json) draws all four suits. The [mecha
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 201 | 24 / 16 | 4 / 24 / 24 | 24 | 8 | 2 Lead | 24 | 10 / 24 / 17 / 24 | 10 · 1 · B3 B4 C4 C5 D5 E5 F5 G5 ↔ H6 G6 | 214 / 205 |
-| 202 | 25 / 16 | 12 / 12 / 14 | — | 12 | 1 Phosphorus, 7 Sulfur, 9 Cups | 25 | — | 12 · 1 · F2 ↔ C3 | 220 / 214 |
-| 203 | 24 / 16 | 15 / 15 / 16 | 24 | 15 | 9 Sulfur, 3 Swords | 24 | — | 15 · 1 · F3 G3 G5 F5 F3 ↔ E4 D4 | 215 / 210 |
-| 204 | 24 / 16 | 12 / 12 / 14 | — | 12 | 1 Phosphorus, 5 Tin, 32 Cups | 24 | — | 12 · 1 · C4 ↔ G2 | 201 / 208 |
-| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 126 / 123 |
-| 206 | 25 / 16 | 11 / 12 / 9 | — | 11 | 2 Lead, 16 Coins | 25 | — | 11 · 1 · B4 C4 C5 B5 B4 ↔ F4 G4 | 207 / 195 |
-| 207 | 32 / 21 | 10 / 12 / 10 | — | 13 | 7 Salt, 2 Copper, 4 Phosphorus | 32 | — | 10 · 4 · E3 F3 ↔ G4 G5 | 193 / 205 |
-| 208 | 25 / 16 | 11 / 12 / 13 | — | 18 | 1 Phosphorus, 14 Coins | 25 | 15 / 15 / 15 / 24 / 15 | 15 · 1 · G3 G2 G1 ↔ B4 B5 B6 C6 C7 | 194 / 197 |
-| 209 | 25 / 16 | 11 / 13 / 15 | — | 17 | 5 Phosphorus, 4 Sulfur, 1 Coin | 25 | — | 11 · 1 · C1 C2 ↔ G5 H5 | 204 / 192 |
-| 210 | 16 / 10 | 7 / 8 / 11 | — | — | 1 Lead, 4 Swords | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 115 / 124 |
+| 201 | 24 / 16 | 4 / 24 / 24 | 24 | 8 | 2 Lead | 24 | 10 / 24 / 17 / 24 | 10 · 1 · B3 B4 C4 C5 D5 E5 F5 G5 ↔ H6 G6 | 215 / 205 |
+| 202 | 25 / 16 | 12 / 12 / 14 | — | 12 | 1 Phosphorus, 7 Sulfur, 9 Cups | 25 | — | 12 · 1 · F2 ↔ C3 | 219 / 215 |
+| 203 | 24 / 16 | 15 / 15 / 16 | 24 | 15 | 9 Sulfur, 3 Swords | 24 | — | 15 · 1 · F3 G3 G5 F5 F3 ↔ E4 D4 | 215 / 209 |
+| 204 | 24 / 16 | 12 / 12 / 14 | — | 12 | 1 Phosphorus, 5 Tin, 32 Cups | 24 | — | 12 · 1 · C4 ↔ G2 | 201 / 210 |
+| 205 | 16 / 10 | 6 / 7 / 6 | — | — | 3 Fives, 18 Wands | 16 | — | 6 · 1 · E6 ↔ B3 | 123 / 123 |
+| 206 | 25 / 16 | 11 / 12 / 9 | — | 11 | 2 Lead, 16 Coins | 25 | — | 11 · 1 · B4 C4 C5 B5 B4 ↔ F4 G4 | 207 / 194 |
+| 207 | 32 / 21 | 10 / 12 / 10 | — | 13 | 7 Salt, 2 Copper, 4 Phosphorus | 32 | — | 10 · 4 · E3 F3 ↔ G4 G5 | 193 / 204 |
+| 208 | 25 / 16 | 11 / 12 / 13 | — | 18 | 1 Phosphorus, 14 Coins | 25 | 15 / 15 / 15 / 24 / 15 | 15 · 1 · G3 G2 G1 ↔ B4 B5 B6 C6 C7 | 196 / 194 |
+| 209 | 24 / 16 | 10 / 20 / 20 | 24 | 15 | 1 Phosphorus | 24 | — | 10 · 5 · G4 G3 ↔ D3 E3 E4 | 213 / 220 |
+| 210 | 16 / 10 | 7 / 8 / 11 | — | — | 1 Lead, 4 Swords | 16 | — | 7 · 1 · D5 ↔ G3 H3 | 116 / 120 |
 | 211 | 26 / 17 | 16 / 17 / 18 | — | 17 | 11 Sulfur, 15 Swords | 26 | — | 16 · 1 · E4 ↔ C7 D7 | 210 / 217 |
 | 212 | 24 / 16 | 8 / 9 / 9 | — | 8 | 7 Copper, 17 Wands | 24 | — | 8 · 1 · D2 ↔ A3 A4 | 214 / 207 |
-| 213 | 35 / 23 | 9 / 12 / 12 | — | 12 | 6 Sulfur, 7 Salt | 35 | — | 9 · 1 · D4 ↔ B6 B5 | 202 / 201 |
-| 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 209 / 195 |
+| 213 | 35 / 23 | 9 / 12 / 12 | — | 12 | 6 Sulfur, 7 Salt | 35 | — | 9 · 1 · D4 ↔ B6 B5 | 201 / 201 |
+| 214 | 25 / 16 | 13 / 11 / 11 | — | — | 2 Phosphorus, 4 Copper, 3 Cups | 24 | 10 / 16 / 23 / 14 | 10 · 1 · B5 B4 ↔ H5 H4 | 210 / 194 |
 | 215 | 24 / 16 | 15 / 21 / 17 | — | 20 | 9 Salt, 7 Copper, 3 Phosphorus | 24 | — | 15 · 1 · E4 F4 F5 ↔ D6 D7 | 213 / 213 |
-| 216 | 11 / 7 | 7 / 8 / 10 | — | 8 | 1 Six | 11 | — | 7 · 5 · C6 ↔ F4 F5 | 65 / 70 |
+| 216 | 11 / 7 | 7 / 8 / 10 | — | 8 | 1 Six | 11 | — | 7 · 5 · C6 ↔ F4 F5 | 65 / 69 |
 | 217 | 24 / 16 | 10 / 8 / 13 | — | — | 3 Lead, 8 Sulfur, 18 Coins | 24 | — | 10 · 1 · C4 ↔ G5 H5 | 208 / 204 |
-| 218 | 30 / 20 | 12 / 13 / 13 | — | 17 | 6 Cups, 38 Swords | 30 | 14 / 14 / 24 / 20 / 17 | 14 · 1 · D2 ↔ B3 B4 A4 A5 | 207 / 209 |
-| 219 | 24 / 16 | 9 / 11 / 13 | — | — | 6 Fours, 16 Swords | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 210 / 217 |
-| 220 | 24 / 16 | 8 / 14 / 11 | — | 23 | 1 Salt | 24 | — | 8 · 1 · B3 B4 ↔ C5 C6 | 206 / 209 |
+| 218 | 30 / 20 | 12 / 13 / 13 | — | 17 | 6 Cups, 38 Swords | 30 | 14 / 14 / 24 / 20 / 17 | 14 · 1 · D2 ↔ B3 B4 A4 A5 | 206 / 208 |
+| 219 | 24 / 16 | 9 / 11 / 13 | — | — | 6 Fours, 16 Swords | 24 | — | 9 · 1 · B3 H3 H4 B4 B3 ↔ E4 | 209 / 217 |
+| 220 | 24 / 16 | 9 / 23 / 15 | 24 | 15 | 2 Salt | 24 | — | 9 · 2 · F7 E7 ↔ B3 C3 | 206 / 190 |
 
 The [directional routes](../../test/hermit_replays.dart) break the obstacle and win in 11 moves on 206, 11 on 207, 7 on 210, 8 on 212 and 9 on 219. On 206 one route finishes Coins on move 17 and delivers the last Lead on move 18.
+
+On 209 the Popess opens a twenty-move win by breaking the Shield. The route saving her takes twenty-three moves. On 220 spending Solitude at E4 immediately gives an eleven-move clear. The alternative saves it and wins in sixteen.
 
 ## Previous replay evidence
 

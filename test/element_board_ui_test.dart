@@ -488,7 +488,9 @@ void main() {
       feedback.move(lead: BoardSound.equalize);
       feedback.move(lead: BoardSound.solitude);
       feedback.event(BoardSound.leadDrop);
-      expect(impacts, [heavy, heavy, medium, soft, heavy]);
+      feedback.move(lead: BoardSound.trace, detail: BoardSound.bell);
+      feedback.pulse(BoardSound.bell);
+      expect(impacts, [heavy, heavy, medium, soft, heavy, medium, medium]);
       impacts.clear();
       feedback.reducedMotionCascade([
         null,
@@ -501,6 +503,7 @@ void main() {
       expect(impacts, [soft, medium]);
       feedback.enabled = false;
       feedback.event(BoardSound.ink);
+      feedback.pulse(BoardSound.bell);
       feedback.move(lead: BoardSound.revolution);
       await tester.pump(const Duration(milliseconds: 100));
       expect(impacts, [soft, medium]);
@@ -640,6 +643,7 @@ void main() {
       122: [HelpMechanic.elementTin],
       126: [HelpMechanic.elementSeven],
       131: [HelpMechanic.elementPope],
+      136: [HelpMechanic.elementBell],
       142: [HelpMechanic.elementSilver],
       146: [HelpMechanic.elementInk],
       147: [HelpMechanic.elementEight],
@@ -924,6 +928,7 @@ void main() {
       s.foundryTin,
       s.foundrySeven,
       s.foundryRite,
+      s.foundryBell,
       s.loversSilver,
       s.justiceInk,
       s.loversEight,

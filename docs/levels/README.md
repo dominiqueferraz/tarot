@@ -130,7 +130,7 @@ For playback changes, run `bin/test integration_test/campaign_audio_test.dart --
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 240 levels use 200 distinct rotating sets. Adjacent sets change 233 times in 239 transitions. Excluding slides and special blanks, 163 distinct sets remain and the mix changes on 220 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 68 boards have five core mechanics, 4 have four, 7 have six and 1 has seven.
+The 240 levels use 200 distinct rotating sets. Adjacent sets change 233 times in 239 transitions. Excluding slides and special blanks, 165 distinct sets remain and the mix changes on 220 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 68 boards have five core mechanics, 4 have four, 7 have six and 1 has seven.
 
 ### Sustained use
 
@@ -139,7 +139,7 @@ Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_diffi
 * Expected appearances and uses equal the relevant [rate](mechanics.csv) times levels since debut, including the current level, divided by 20. Actual use adds the fraction of attempts using the entity on each level. Track the share of all attempts that both used it and won separately. A rank is available on numbered boards from its debut. An action’s line starts when it unlocks. Availability of an action does not guarantee a legal stroke on every opening.
 * A surplus cannot excuse a later drought. For each measure the gap is the previous gap plus this level’s target minus actual, floored at zero. Review a gap exceeding the smaller of two deals and three quarters of the 20-level target. `offer more` points to the plan. `improve use` points to the board. Check the supporting and winning routes before increasing a quota.
 * The report evaluates the entire 001–220 reference campaign, including its historical gaps. For new levels the extension check starts at 221 or the entity’s debut, whichever is later. It fails the campaign audit on the first excess gap for each entity, even if later deals catch up. Never advance this boundary with a new chapter. The [20-level return rule](../product-requirements.md#practice-and-rotation) still applies across the boundary.
-* The planner carries each appearance shortfall forward, limiting carried priority to −0.5 through 1.25 so that correcting an old gap does not crowd out every other return. It subtracts 0.25 for an immediate repeat and adds less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 79 of the nominal 100 slots per 20 levels. Variants and ranks do not each consume another core slot.
+* The planner carries each appearance shortfall forward, limiting carried priority to −0.5 through 1.25 so that correcting an old gap does not crowd out every other return. It subtracts 0.25 for an immediate repeat and adds less than 0.1 of seeded variation. Required lessons take precedence. The current core rates reserve 85 of the nominal 100 slots per 20 levels. Variants and ranks do not each consume another core slot.
 * Arcana have no appearance or use targets. Existing authored cards remain visible in the catalog and the raw observations. The [reserve tests](../../test/arcana_reserve_test.dart) verify acquisition for all pool sizes through 22 using synthetic slots beyond the implemented cards. Spending frequency has no bearing on the [award probability](../mechanics.md#arcana-reserve).
 
 At 220 the full-history report flags appearance gaps for companions, numbered cards, Salt, Sulfur, Mercury, Tin, Silver, Gold, Ink and all three special blanks. The nine rank rows inherit the numbered supply gap. These are planning priorities even though the difficulty bands pass. On 199 Tin reacted in 128 of 128 simulated attempts and Silver in 106. On 212 Gold reacted in 109. These examples show that a useful placement can still recur too rarely.
@@ -150,30 +150,31 @@ The earlier 200-board comparison in the next table predates the change to Shield
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 36 | 44 | 18.5% | 28 |
 | Slide | 004 | 19 | 65 | 27.4% | 39 |
-| Numbered | 005 | 144 | 187 | 79.2% | 97 |
+| Numbered | 005 | 144 | 188 | 79.7% | 98 |
 | Salt | 011 | 112 | 124 | 53.9% | 58 |
-| Fool | 021 | 45 | 49 | 22.3% | 18 |
+| Fool | 021 | 45 | 47 | 21.4% | 16 |
 | Sulfur | 026 | 101 | 114 | 53.0% | 63 |
-| Stone | 031 | 46 | 58 | 27.6% | 28 |
+| Stone | 031 | 46 | 55 | 26.2% | 25 |
 | Stamp | 041 | 21 | 40 | 20.0% | 22 |
-| Magician | 046 | 46 | 56 | 28.7% | 30 |
+| Magician | 046 | 46 | 51 | 26.2% | 25 |
 | Mercury | 052 | 48 | 66 | 34.9% | 40 |
-| Shield | 056 | — | 56 | 30.3% | 43 |
-| Popess | 066 | 32 | 38 | 21.7% | 24 |
+| Shield | 056 | — | 53 | 28.6% | 40 |
+| Popess | 066 | 32 | 37 | 21.1% | 23 |
 | Cracked | 071 | 17 | 30 | 17.6% | 21 |
 | Copper | 077 | 39 | 49 | 29.9% | 39 |
 | Roots | 081 | 34 | 44 | 27.5% | 36 |
 | Empress | 091 | 11 | 14 | 9.3% | 9 |
 | Press | 096 | 10 | 26 | 17.9% | 22 |
-| Iron | 102 | 36 | 43 | 30.9% | 43 |
+| Iron | 102 | 36 | 42 | 30.2% | 42 |
 | Emperor | 111 | 9 | 11 | 8.5% | 11 |
 | Tin | 122 | 8 | 15 | 12.6% | 15 |
 | Pope | 131 | 7 | 9 | 8.2% | 9 |
+| Bell | 136 | — | 15 | 14.3% | 15 |
 | Silver | 142 | 11 | 18 | 18.2% | 18 |
 | Ink | 146 | 14 | 21 | 22.1% | 21 |
 | Lovers | 151 | 4 | 5 | 5.6% | 5 |
 | Lead | 162 | 8 | 15 | 19.0% | 15 |
-| Chariot | 171 | 10 | 13 | 18.6% | 13 |
+| Chariot | 171 | 10 | 12 | 17.1% | 12 |
 | Mirror | 176 | — | 8 | 12.3% | 8 |
 | Gold | 182 | — | 9 | 15.3% | 9 |
 | Justice | 191 | 3 | 6 | 12.0% | 6 |
@@ -183,14 +184,14 @@ The earlier 200-board comparison in the next table predates the change to Shield
 | Antimony | 222 | — | 8 | 42.1% | 8 |
 | Wheel of Fortune | 231 | — | 4 | 40.0% | 4 |
 
-Numbered cards appear on 187 boards. Of those, 98 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 188 boards. Of those, 98 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
 | Variant | All boards | Without a rank goal | On numbered boards 101–240 |
 |---|---:|---:|---:|
-| Stamp | 40 | 18 | 22/97 |
-| Cracked | 30 | 14 | 21/97 |
-| Press | 26 | 12 | 22/97 |
-| Any special blank | 73 | 33 | 45/97 |
+| Stamp | 40 | 18 | 22/98 |
+| Cracked | 30 | 14 | 21/98 |
+| Press | 26 | 12 | 22/98 |
+| Any special blank | 73 | 33 | 45/98 |
 
 ### Balance by Arcana
 
@@ -203,8 +204,8 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 | Popess | 051–075 | 5 | 21 | 24/24 | Pair Shields with Mercury, then with walls and slides. |
 | Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
 | Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
-| Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
-| Lovers | 141–160 | 5 | 18 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Pope | 121–140 | 5 | 20 | 19/19 | Combine Echo with Tin, Rite and the elephant. |
+| Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
 | Chariot | 161–180 | 5 | 20 | 19/19 | Reflect a shot into Salt, then turn the book’s sweep. |
 | Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
 | Hermit | 201–220 | 5 | 20 | 19/19 | Time a shot through a Cogwheel opening and revisit Solitude with numbered cards. |
@@ -223,8 +224,8 @@ Each entry counts deals offering the element in the opening or scheduled supply.
 | Popess | 16 | 16 | 17 | — | — | — | — | — | — | — | — |
 | Empress | 16 | 15 | 9 | 10 | — | — | — | — | — | — | — |
 | Emperor | 11 | 9 | 12 | 7 | 9 | — | — | — | — | — | — |
-| Pope | 11 | 9 | 6 | 8 | 6 | 6 | — | — | — | — | — |
-| Lovers | 7 | 11 | 5 | 3 | 6 | 1 | 9 | — | — | — | — |
+| Pope | 11 | 9 | 5 | 8 | 5 | 6 | — | — | — | — | — |
+| Lovers | 7 | 11 | 6 | 3 | 6 | 1 | 9 | — | — | — | — |
 | Chariot | 10 | 13 | 4 | 6 | 5 | 2 | 1 | 6 | — | — | — |
 | Justice | 7 | 6 | 3 | 5 | 8 | 1 | 2 | 1 | 4 | — | — |
 | Hermit | 5 | 6 | 4 | 5 | 4 | 1 | 2 | 4 | 1 | 10 | — |
@@ -250,9 +251,19 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Bell and Echo
+
+The [Bell replay](../../integration_test/bell_campaign_test.dart) cleared all 15 deals on a background iPhone 17e simulator. It used the English Scenic board with engraved cards and reduced motion, enabling animation for the first pulse. The replay at Android phone dimensions in Flutter checked the cascade frames. Both covered the path preview, board gestures, progress, win and return to the path. The [widget checks](../../test/bell_ui_test.dart) cover the hint, remaining marks and accessible labels in English, Portuguese and Spanish. The [rules tests](../../test/bell_test.dart) cover overlapping hits, the final pulse, goal selection, random fallback and deterministic resume. Earlier saves keep their original boards until restart.
+
+The [audio replay](../../integration_test/campaign_audio_test.dart) on the same simulator held D6–E6–E5–E4, cancelled it and repeated the gesture. Only release on the Bell started the ring. The [campaign audio checks](../../test/campaign_audio_test.dart) compare every hit wave with its cue, including later hits and the reduced-motion accent. The [impact tests](../../test/element_board_ui_test.dart) check medium feedback and disabled haptics. Physical vibration strength remains unverified.
+
+Seven deals include the Bell from 136 through 160, followed by eight through 240. On 137, 138, 149, 169, 179, 190 and 209 the [directional checks](../../test/mechanic_rotation_test.dart) also break the Shield. On 159, 229 and 237 the Bell takes the Shield’s place.
+
+The two groups of 256 simulated players won 94,465 of 122,880 first attempts. All 240 levels met their individual bands. On 179, increasing the Coin goal from 68 to 74 kept the 24-move budget and brought the clear rate to 80.86%. On 190, raising the limit from 21 to 23 moves brought the rate from 37.70% to 52.73%. In the 128-player choice sample, every player rang the Bell on 136 and 137. At 240 its appearance gap was 0.3 and its use gap was 0.3. Human first-attempt rates remain unknown.
+
 ### Shields and Mirrors
 
-The [replay checks](../../test/mechanic_rotation_test.dart) clear all 56 Shield boards and all eight Mirror boards with the obstacles broken. The two sets overlap at 212. The chapter tables give paid moves, losses and winning alternatives. On the [directional routes](../../test/element_replays.dart), the table shows which move broke each obstacle, including indirect hits. Companion boards use their [first live win](../../test/companion_replays.dart).
+Before the Bell revision, the [replay checks](../../test/mechanic_rotation_test.dart) cleared all 56 Shield boards and all eight Mirror boards with the obstacles broken. The two sets overlap at 212. The chapter tables give paid moves, losses and winning alternatives. On the [directional routes](../../test/element_replays.dart), the table shows which move broke each obstacle, including indirect hits. Companion boards use their [first live win](../../test/companion_replays.dart).
 
 The two groups of 256 simulated average players won 94,454 of 122,880 attempts. All 240 deals met their own bands. Earlier results carry into later deals. On 188 the live magpie limit fell from 33 to 32 moves after 436 wins in 512 attempts. At 226, Salt remained on all 135 losses at 29 moves. Allowing 31 moves raised wins from 377 to 395 of 512. In-progress saves retain their old layouts, supplies and limits until restart.
 

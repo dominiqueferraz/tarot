@@ -70,7 +70,10 @@ extension ElementCascade on ElementDeal {
       path.add(cell);
       if (!tile.directional || _exposed(cell, previous, paths)) yield cell;
       if (antimony &&
-          (tile == ElementTile.stone || tile.isIron || tile.directional)) {
+          (tile == ElementTile.stone ||
+              tile.isIron ||
+              tile == ElementTile.bell ||
+              tile.directional)) {
         return;
       }
     }
@@ -85,7 +88,12 @@ extension ElementCascade on ElementDeal {
       final tile = board[i];
       if (tile == ElementTile.water) break;
       yield i;
-      if (tile == ElementTile.stone || tile.isIron || tile.directional) break;
+      if (tile == ElementTile.stone ||
+          tile.isIron ||
+          tile == ElementTile.bell ||
+          tile.directional) {
+        break;
+      }
     }
   }
 
@@ -187,6 +195,7 @@ extension ElementCascade on ElementDeal {
       tile.numbered ||
       tile.frozen ||
       tile.pip ||
+      tile == ElementTile.bell ||
       tile == ElementTile.stone ||
       tile.directional ||
       tile == ElementTile.wild;
@@ -369,7 +378,10 @@ extension ElementCascade on ElementDeal {
           repeat?.cells ??
           (origin == null
               ? {...shapeCells, ...cards}
-              : active._cardFootprint(origin, paths));
+              : active.board[origin].numbered ||
+                    active.board[origin] == ElementTile.antimony
+              ? active._cardFootprint(origin, paths)
+              : {origin});
       final direct = isShape
           ? kind == ElementMove.sweep
                 ? blast
@@ -439,6 +451,7 @@ extension ElementCascade on ElementDeal {
                   tile.pip ||
                   tile == ElementTile.silver ||
                   tile == ElementTile.tin ||
+                  tile == ElementTile.bell ||
                   tile == ElementTile.stone ||
                   tile == ElementTile.wild)) {
             (reflections ??= {})[cell] = other;
@@ -481,6 +494,19 @@ extension ElementCascade on ElementDeal {
           clear.add(cell);
         }
       }
+      pending.removeWhere(clear.contains);
+      final rings = active.hasBell && clear.contains(active.level.bellCell);
+      final pulse = rings
+          ? active._echoSelection(clear, pending)
+          : const <int>{};
+      for (final cell in pulse) {
+        if (active.board[cell].pip) {
+          clear.add(cell);
+          targets.add(cell);
+        } else {
+          pending.add(cell);
+        }
+      }
       final damage = moves < legacyStoneMoves
           ? firingCard?.rank ?? math.max(1, rays.length)
           : 1;
@@ -489,7 +515,9 @@ extension ElementCascade on ElementDeal {
           : const <int>{};
       final disappearing = <int>{
         for (final cell in clear)
-          if (active.board[cell] != ElementTile.lead &&
+          if ((active.board[cell] != ElementTile.bell ||
+                  active._owed(ElementTile.bell) == 1) &&
+              active.board[cell] != ElementTile.lead &&
               (active.board[cell] == ElementTile.stone
                   ? active.wallStrengthAt(cell) <= damage
                   : active.board[cell].grain && _burnsThroughSalt(kind) ||
@@ -509,6 +537,7 @@ extension ElementCascade on ElementDeal {
       }
       stages.add((
         echoOrigin: repeat?.origin,
+        pulse: pulse,
         reflections: reflections ?? const {},
         reflectedPaths: paths?.reflections ?? const [],
         blocked: paths?.blocked ?? false,

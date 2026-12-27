@@ -991,6 +991,7 @@ Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
   bool directionalOnly = false,
+  bool bellsOnly = false,
   bool fastMode = GameMotion.defaultFast,
   bool inspectCascadeFrames = true,
   String? endAt,
@@ -1027,7 +1028,7 @@ Future<void> replayElementChapter(
     await tester.pumpAndSettle();
   }
 
-  if (!directionalOnly) await launch(startAt);
+  if (!directionalOnly && !bellsOnly) await launch(startAt);
   final freePlayShapeCascades = <ElementMove>{};
   var sawCascade = startAt != null;
   var playedWideSwords = false;
@@ -1040,7 +1041,8 @@ Future<void> replayElementChapter(
         !const {'178', '182', '183', '201', '234'}.contains(puzzle.id)) {
       continue;
     }
-    if (directionalOnly) await launch(puzzle.id);
+    if (bellsOnly && puzzle.elements.bellCell < 0) continue;
+    if (directionalOnly || bellsOnly) await launch(puzzle.id);
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     if (puzzle.id == '121') {
       await captureOpening?.call('scenic-121-path');
@@ -1388,7 +1390,12 @@ Future<void> replayElementChapter(
         final renew = stroke.kind == ElementMove.renew;
         final animateCascade =
             inspectCascadeFrames && (animateTap || shapeCascade);
-        if (animateDrop || animateCascade || animateSalt || renew) {
+        final animateBell = bellsOnly && puzzle.id == '136' && deal.moves == 0;
+        if (animateBell ||
+            animateDrop ||
+            animateCascade ||
+            animateSalt ||
+            renew) {
           tester.platformDispatcher.accessibilityFeaturesTestValue =
               const FakeAccessibilityFeatures();
           await tester.pump();
@@ -1402,7 +1409,28 @@ Future<void> replayElementChapter(
           );
           await tester.pumpAndSettle();
         }
-        if (renew) {
+        if (animateBell) {
+          final echo = find.byKey(const Key('bell-echo'));
+          await _pumpToAnimationFrame(
+            tester,
+            () => echo.evaluate().isNotEmpty,
+            'Echo at ${puzzle.id}',
+          );
+          expect(echo, findsOneWidget);
+          if (captureOpening != null) {
+            await tester.pump(
+              GameMotion.durationOf(
+                motionContext,
+                const Duration(milliseconds: 380),
+              ),
+            );
+            expect(echo, findsOneWidget);
+            await captureOpening('scenic-136-echo');
+          }
+          await tester.pumpAndSettle();
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+        } else if (renew) {
           await tester.pump();
           await tester.pump(
             GameMotion.durationOf(

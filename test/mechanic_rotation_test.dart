@@ -15,6 +15,7 @@ Set<String> mechanics(ElementLevel level) {
     if (level.maxRank > 0 || tiles.any((t) => t.numbered || t.blankCard))
       'numbered',
     if (level.triangles.isNotEmpty) 'slide',
+    if (tiles.contains(ElementTile.bell)) 'bell',
     if (level.stones.isNotEmpty) 'stone',
     if (tiles.contains(ElementTile.mirror)) 'mirror',
     if (level.roots.isNotEmpty) 'roots',

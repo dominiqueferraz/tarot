@@ -96,7 +96,9 @@ extension ElementAudio on CascadeSounds {
           .firstOrNull;
       final selected = waves.indexWhere((wave) => wave.detail?.sound == accent);
       for (final (i, wave) in waves.indexed) {
-        if (i != selected && wave.detail != null) {
+        if (i != selected &&
+            wave.detail != null &&
+            wave.detail?.sound != BoardSound.bell) {
           waves[i] = (lead: wave.lead, detail: null);
         }
       }
@@ -126,6 +128,9 @@ BoardSound? _detail(
   int index,
   BoardSound lead,
 ) {
+  if (wave != null && wave.targets.any((i) => board[i] == ElementTile.bell)) {
+    return BoardSound.bell;
+  }
   if (wave?.echoOrigin != null) return BoardSound.rite;
   if (move.kind
       case ElementMove.renew ||
@@ -191,6 +196,7 @@ BoardSound? _detail(
 }
 
 const _accents = [
+  BoardSound.bell,
   BoardSound.rite,
   BoardSound.silver,
   BoardSound.tin,

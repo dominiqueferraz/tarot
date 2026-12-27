@@ -148,7 +148,8 @@ enum Tile {
   wheel,
   shield,
   cogwheel,
-  mirror;
+  mirror,
+  bell;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;

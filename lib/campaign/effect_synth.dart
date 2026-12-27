@@ -288,6 +288,10 @@ class _Sound {
         tone(.027, d * .75, .16, .56, attack: .022, end: d * 2, decay: 1.6);
         brush(.03, .14, 640, 3800, .18);
         tone(.175, d * 2, .14, .20);
+      case BoardSound.bell:
+        bell(0, d, .68, partial: 2.38);
+        tone(0, d * .5, .61, .53, attack: .006, decay: 3);
+        tone(0, d * 3.02, .34, .22, decay: 4);
       case BoardSound.rite:
         bell(0, d * 1.5, .62, partial: 2.02);
         bell(.163, d * 1.5, .425, level: .33, partial: 2.02);

@@ -74,7 +74,7 @@ void main() {
       }
       expect(p.chapterArcana, ElementTile.pope);
       expect(p.awardsPope, i == 131);
-      expect(l.guide.isNotEmpty, i == 122 || i == 131);
+      expect(l.guide.isNotEmpty, i == 122 || i == 131 || i == 136);
       expect(
         l.maxRank,
         l.opening.any((t) => t.numbered) ? (i < 126 ? 6 : 7) : 0,

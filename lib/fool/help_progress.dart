@@ -59,12 +59,14 @@ enum HelpMechanic {
   elementShield,
   elementRevolution,
   elementCogwheel,
-  elementMirror;
+  elementMirror,
+  elementBell;
 
   static const _pieceLessons = {
     ElementTile.justice: elementEqualize,
     ElementTile.hermit: elementSolitude,
     ElementTile.antimony: elementAntimony,
+    ElementTile.bell: elementBell,
     ElementTile.shield: elementShield,
     ElementTile.mirror: elementMirror,
     ElementTile.wheel: elementRevolution,

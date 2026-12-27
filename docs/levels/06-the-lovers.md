@@ -18,7 +18,7 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 | 146 · The Ink Spill. Save the ferryman’s log. | Ink debut | Salt, Sulfur, Fours, Silver | — | Clear beside B4 with A3–B3 or fire the Five at C3 to use the reflection. Keep a long trace for one more Four. |
 | 147 · The Long Landing. Lay the last plank. I’ll meet you there. | Rank rise | Salt, Sulfur, Sixes, Silver | — | B1–E1–E2–B2–B1 scores 2 Salt, 1 Sulfur, 1 Six, 3 Silver. E7 starts a blast. Cracked blank A3. |
 | 148 · The Winch. Mend the winch. I’ll do the groaning. | Combination | Serpents, Fours, Copper, Cups | — | Open with C1–C2–C3–C4. Reach C1 from A5 while working on the counters. Press F6. |
-| 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | Copper, Wands | Popess | C5–D6–C7–B6–C5 scores 14 Wands. B6–C6–C7–B7–B6 scores 14 Wands. |
+| 149 · The Mooring. Tie the boat. I’ll hold your hand. | Extra Hard | Copper, Wands, Bell | Popess | Close the Wands diamond from C5 to ring D4 through Purification, or spend the Popess at D1 first. With no numbered cards, Echo clears individual pips. |
 | 150 · Two Shores. Ready both docks for a first date. | Reprise | Copper, Silver, Cups | — | E1–D1 opens a lane. F3 scores 2 Copper, 3 Silver, 8 Cups. Cracked blank D2. |
 | 151 · The Invitation. Draw the cards close for a dance. | Attraction debut | Salt, Sulfur, Fives, Silver | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | Threes, Silver, Coins | Lovers, Magician | F5–E7 scores 1 Three, 1 Silver, 2 Coins. C1–G1–G4–C4–C1 scores 1 Three, 2 Coins. Cup stamp B1, slide C4 → B5. |
@@ -28,7 +28,7 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | Fours, Silver, Tin | Popess | D4 scores 1 Silver. D6 scores 1 Four, 1 Silver. Sword stamp B6, press D7. |
 | 157 · A Promise. Take my word across the water. | Reprise | Cups, Coins | Fool, Popess | B2 scores 2 Coins. A4–B4–B3 scores 2 Cups. Slide D5 → C6. |
 | 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | Serpents, Salt, Sulfur, Silver, Sixes | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |
-| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | Sulfur, Wands | — | D2–F2–F5–D5–D2 scores 11 Wands. B1–A1 opens a lane. |
+| 159 · Nearing Home. Guide us in by the kitchen light. | Hard | Sulfur, Wands, Bell | — | Enclose E4 with the rectangle from D2 to F5. Leave room to clear Ink while collecting Wands. |
 | 160 · The River Dance. Take my hand. Let the river lead. | Encounter | Sulfur, Wands | Popess | F4–F5 opens a lane. D8 sweeps a line. Slide D6 → C7. |
 
 ## Replay evidence
@@ -39,24 +39,26 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 |---|---|---|---|---|---|---|---|---|---|
 | 141 | 36 / 24 | 12 / 35 / 36 | 36 | 30 | 1 Salt, 1 Threes | 30 | 14 / 30 / 25 / 27 | 14 · 1 · F4 ↔ C3 | 209 / 211 |
 | 142 | 36 / 24 | 11 / 10 / 12 | 36 | 22 | 5 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36 | — | 10 · 2 · B2 C2 ↔ E2 | 253 / 254 |
-| 143 | 25 / 16 | 14 / 24 / 25 | 25 | 20 | 2 Wands | 25 | — | 14 · 1 · D1 C1 C2 ↔ E2 E3 | 199 / 191 |
-| 144 | 24 / 16 | 11 / 11 / 11 | — | 15 | 4 Salt, 7 Swords | 24 | — | 11 · 1 · F5 F6 E6 ↔ A5 B5 | 113 / 134 |
-| 145 | 28 / 18 | 12 / 24 / 12 | — | 24 | 6 Swords, 6 Wands | 28 | — | 12 · 1 · A2 ↔ F3 | 210 / 212 |
-| 146 | 30 / 20 | 8 / 7 / 9 | — | 21 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 198 / 197 |
+| 143 | 25 / 16 | 14 / 24 / 25 | 25 | 20 | 2 Wands | 25 | — | 14 · 1 · D1 C1 C2 ↔ E2 E3 | 200 / 194 |
+| 144 | 24 / 16 | 11 / 11 / 11 | — | 15 | 4 Salt, 7 Swords | 24 | — | 11 · 1 · F5 F6 E6 ↔ A5 B5 | 118 / 130 |
+| 145 | 28 / 18 | 12 / 24 / 12 | — | 24 | 6 Swords, 6 Wands | 28 | — | 12 · 1 · A2 ↔ F3 | 210 / 211 |
+| 146 | 30 / 20 | 8 / 7 / 9 | — | 21 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 198 / 198 |
 | 147 | 36 / 24 | 6 / 6 / 6 | — | 6 | 4 Salt, 3 Sulfur, 3 Sixes, 3 Silver | 36 | — | 6 · 1 · B1 B2 B3 A3 ↔ F2 F3 | 208 / 192 |
 | 148 | 31 / 20 | 8 / 9 / 9 | — | 8 | 3 Fours, 2 Copper | 32 | 11 / 13 / 13 | 11 · 1 · E4 ↔ H3 | 204 / 208 |
-| 149 | 12 / 8 | 6 / 6 / 6 | — | 7 | 5 Copper, 16 Wands | 12 | — | 6 · 1 · C5 C6 C7 B7 ↔ E3 F3 F4 F5 | 76 / 66 |
-| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 199 / 206 |
+| 149 | 12 / 8 | 5 / 9 / 8 | 12 | 9 | 1 Copper, 5 Wands, 1 Bell hit | 12 | — | 5 · 1 · F5 F4 F3 E3 ↔ C5 C6 B6 B7 | 62 / 68 |
+| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 198 / 205 |
 | 151 | 36 / 24 | 17 / 15 / 19 | 36 | 17 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 19 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 200 / 202 |
-| 152 | 25 / 16 | 12 / 12 / 14 | — | 12 | 5 Threes, 6 Silver | 25 | — | 12 · 1 · G6 F6 ↔ D1 E1 | 221 / 211 |
+| 152 | 25 / 16 | 12 / 12 / 14 | — | 12 | 5 Threes, 6 Silver | 25 | — | 12 · 1 · G6 F6 ↔ D1 E1 | 222 / 211 |
 | 153 | 25 / 16 | 9 / 10 / 13 | 25 | 9 | 1 Five | 25 | — | 9 · 1 · C4 F4 F5 C5 C4 ↔ G7 | 214 / 206 |
-| 154 | 19 / 12 | 9 / 10 / 11 | 19 | 10 | 2 Swords | 19 | — | 9 · 1 · E5 E6 F6 ↔ A3 B3 | 123 / 137 |
+| 154 | 19 / 12 | 9 / 10 / 11 | 19 | 10 | 2 Swords | 19 | — | 9 · 1 · E5 E6 F6 ↔ A3 B3 | 119 / 132 |
 | 155 | 33 / 22 | 19 / 13 / 19 | — | 19 | 6 Sulfur | 24 | 16 / 21 / 15 | 16 · 2 · G6 G7 F7 ↔ A2 B2 | 211 / 210 |
-| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 205 / 212 |
+| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 201 / 215 |
 | 157 | 25 / 16 | 14 / 15 / 15 | — | 15 | 15 Coins | 25 | — | 14 · 1 · A4 B4 B3 ↔ G6 G5 | 210 / 213 |
 | 158 | 36 / 24 | 17 / 36 / 36 | 36 | 22 | 3 Salt, 4 Sulfur, 5 Silver, 3 Sixes | 36 | 15 / 12 / 19 | 15 · 1 · C4 C2 ↔ A1 A2 | 197 / 204 |
-| 159 | 18 / 12 | 4 / 9 / 10 | — | 9 | 4 Sulfur, 15 Wands | 18 | — | 4 · 1 · H6 H5 ↔ D5 D6 | 134 / 122 |
+| 159 | 19 / 12 | 6 / 16 / 14 | 19 | 16 | 4 Wands, 1 Bell hit | 19 | — | 6 · 1 · H6 H5 ↔ B2 B3 | 128 / 131 |
 | 160 | 24 / 16 | 15 / 16 / 16 | — | 16 | 3 Wands | 24 | — | 15 · 1 · H3 G3 ↔ D1 E1 | 198 / 199 |
+
+On 149 the six-move route spends the Popess at D1 immediately, breaking the Shield at G1. The nine-move route saves her. Neither 149 nor 159 deals numbered cards, so both exercise the random pip fallback.
 
 ## Previous replay evidence
 

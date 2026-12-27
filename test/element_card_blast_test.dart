@@ -46,6 +46,7 @@ void main() {
           ],
           if (openingTarget?.directional ?? false) 'facing': {'B4': 1},
           'goals': {
+            if (openingTarget == ElementTile.bell) '|': 3,
             'W': 26,
             'C': 26,
             'a': 43,
@@ -448,6 +449,7 @@ void main() {
       final deal = ElementDeal(switch (tile) {
         ElementTile.stone => fixture(wallStrength: 1),
         ElementTile.mirror ||
+        ElementTile.bell ||
         ElementTile.shield ||
         ElementTile.cogwheel ||
         ElementTile.antimony => fixture(openingTarget: tile),
@@ -485,7 +487,11 @@ void main() {
       expect(shot.targets.contains(target), damaged);
       expect(
         shot.disappearing.contains(target),
-        damaged && tile != ElementTile.lead && !tile.frozen && tile.hits == 1,
+        damaged &&
+            tile != ElementTile.bell &&
+            tile != ElementTile.lead &&
+            !tile.frozen &&
+            tile.hits == 1,
       );
       expect(deal.play([origin]), isTrue);
       if (tile == ElementTile.pope) {
@@ -501,7 +507,7 @@ void main() {
       } else {
         expect(deal.progress[ElementTile.wand], switch (tile) {
           ElementTile.wand || ElementTile.mirror => 4,
-          ElementTile.antimony => 6,
+          ElementTile.bell || ElementTile.antimony => 6,
           _ => 3,
         });
       }
@@ -525,6 +531,10 @@ void main() {
         expect(deal.progress[ElementTile.sulfur], 1);
       } else if (tile == ElementTile.wild) {
         expect(deal.progress, {ElementTile.wand: 3, ElementTile.two: 1});
+      } else if (tile == ElementTile.bell) {
+        expect(deal.progress[tile], 1);
+        expect(deal.board[target], tile);
+        expect(shot.pulse, hasLength(3));
       } else if (tile == ElementTile.stone) {
         expect(deal.wallStrengthAt(target), 0);
         expect(deal.board[target], isNot(ElementTile.stone));

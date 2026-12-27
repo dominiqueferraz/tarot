@@ -81,6 +81,7 @@ extension ElementEscort on ElementDeal {
         if (masked.contains(cell) || routes.containsKey(cell)) continue;
         if (board[cell].isIron ||
             board[cell].directional ||
+            board[cell] == ElementTile.bell ||
             board[cell] == ElementTile.stone) {
           continue;
         }

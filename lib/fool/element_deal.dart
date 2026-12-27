@@ -7,6 +7,7 @@ import 'puzzle_definition.dart';
 import 'stroke.dart';
 
 part 'element_cascade.dart';
+part 'element_bell.dart';
 part 'element_escort.dart';
 part 'element_refill.dart';
 part 'element_recovery.dart';
@@ -44,6 +45,7 @@ typedef ElementRefill = ({
 typedef ElementResolution = ({
   int? origin,
   int? echoOrigin,
+  Set<int> pulse,
   Map<int, int> reflections,
   List<List<int>> reflectedPaths,
   bool blocked,
@@ -552,7 +554,11 @@ class ElementDeal {
     );
   }
 
+  bool get hasBell =>
+      level.bellCell >= 0 && board[level.bellCell] == ElementTile.bell;
+
   bool _blocked(ElementOutline shape) =>
+      hasBell && shape.onEdge(level.bellCell) ||
       stains.any(shape.onEdge) ||
       secondFoal != null && shape.onEdge(secondFoal!) ||
       level.harnesses.any(shape.onEdge) ||
@@ -653,6 +659,7 @@ class ElementDeal {
 
   bool canContinueElementStroke(List<int> path) {
     final first = board[path.first];
+    if (board[path.last] == ElementTile.bell) return inspect(path) != null;
     if (!first.traceableElement) {
       return true;
     }
@@ -676,6 +683,7 @@ class ElementDeal {
 
   Iterable<int> get _purificationTargets sync* {
     yield* _wallStrength.keys;
+    if (hasBell) yield level.bellCell;
     yield* rooted;
     for (var i = 0; i < board.length; i++) {
       final tile = board[i];
@@ -735,6 +743,7 @@ class ElementDeal {
       path,
       {
         if (o.diamond) ..._purificationTargets,
+        if (hasBell && o.inside.contains(level.bellCell)) level.bellCell,
         for (final (i, tile) in board.indexed)
           if (mark.tracesWith(tile) ||
               tile == ElementTile.wild && o.path.contains(i))
@@ -853,6 +862,7 @@ class ElementDeal {
       if (tile.pip) {
         pips.add(i);
       } else if (tile != ElementTile.water &&
+          tile != ElementTile.bell &&
           tile != ElementTile.stone &&
           tile != ElementTile.lead &&
           tile != ElementTile.gold &&
@@ -942,6 +952,7 @@ class ElementDeal {
   List<int> get _shuffleCells => [
     for (var i = 0; i < board.length; i++)
       if (board[i] != ElementTile.water &&
+          board[i] != ElementTile.bell &&
           board[i] != ElementTile.stone &&
           !board[i].isIron &&
           !board[i].directional &&
@@ -1242,7 +1253,9 @@ class ElementDeal {
       return null;
     }
     final fillsCard = board[path.last].blankCard;
-    final pipCount = path.length - (fillsCard ? 1 : 0);
+    final rings = board[path.last] == ElementTile.bell;
+    final pipCount = path.length - (fillsCard || rings ? 1 : 0);
+    if (rings && pipCount < 2) return null;
     if (fillsCard &&
         (!tile.pip ||
             !board[path.last].acceptsTrace(tile) ||
@@ -1355,7 +1368,8 @@ class ElementDeal {
         sparkHits: hits,
       );
     }
-    return level.hasPhosphorus ||
+    return board[path.last] == ElementTile.bell ||
+            level.hasPhosphorus ||
             board[path.first].element ||
             board[path.first].isCopper
         ? _resolve(ElementMove.trace, path, cells, {})
@@ -1393,6 +1407,7 @@ class ElementDeal {
               (
                 origin: origin,
                 echoOrigin: null,
+                pulse: const {},
                 reflections: const {},
                 reflectedPaths: const [],
                 blocked: false,
@@ -1508,6 +1523,11 @@ class ElementDeal {
       final next = [...path, end];
       yield _fill(next);
     }
+    if (hasBell &&
+        path.length >= 2 &&
+        size.neighbours(path.last).contains(level.bellCell)) {
+      yield _trace([...path, level.bellCell]);
+    }
     if (path.length >= depth) return;
     for (final i in size.neighbours(path.last)) {
       if (path.length >= 2 && board[i] == ElementTile.mirror ||
@@ -1620,6 +1640,7 @@ class ElementDeal {
       traced: switch (stroke.kind) {
         ElementMove.trace || ElementMove.spark =>
           path.length -
+              (board[path.last] == ElementTile.bell ? 1 : 0) -
               (isAnimal(path.first) ? 1 : 0) -
               (isDestination(path.first, path.last) ? 1 : 0) -
               (isAnimal(path.first) && path.any(isFlight) ? 1 : 0),
@@ -2023,6 +2044,7 @@ class ElementDeal {
                 !masked.contains(j) &&
                 j != animalCell &&
                 j != homeCell &&
+                board[j] != ElementTile.bell &&
                 board[j] != ElementTile.stone &&
                 !board[j].isIron &&
                 !board[j].directional &&

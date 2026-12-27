@@ -109,7 +109,7 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 
 ### Playable Pope schedule
 
-Beyond the bridge, the traveller helps the Pope cast two bells and carry them up the tower. The foundry keeps the bridge’s ten-level spacing. Seven raises the existing rank limit between the two debuts. [Foundry level notes](levels/05-the-pope.md)
+Beyond the bridge, the traveller helps the Pope cast two bells and carry them up the tower. Seven raises the rank limit between Tin and Rite. The Bell takes an exceptional obstacle slot before Ink. [Foundry level notes](levels/05-the-pope.md)
 
 | Level | First appearance or milestone |
 |---|---|
@@ -119,7 +119,10 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 | 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
 | 127–130 | Try Seven again at 127 and bring back Tin with the elephant at 128. |
 | 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
-| 132–139 | Repeat a shot after the fall at 132. Combine Rite with a Shield at 133 and a cracked blank at 138. |
+| 132–135 | Repeat a shot after the fall at 132. Combine Rite with a Shield at 133. |
+| 136 | Bell and Echo at The Spiral Stair. End a trace on the Bell. |
+| 137 | The Bell Frame offers independent practice with Tin. |
+| 138–139 | Combine Echo with Rite, then with the elephant. |
 | 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
 
 ### Playable Lovers schedule

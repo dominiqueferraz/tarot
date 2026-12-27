@@ -359,10 +359,24 @@ void main() {
           move.resolutions.isEmpty ? 1 : move.resolutions.length,
         );
         expect(
-          waves.where((wave) => wave.detail != null).length,
+          waves
+              .where(
+                (wave) =>
+                    wave.detail != null &&
+                    wave.detail?.sound != BoardSound.bell,
+              )
+              .length,
           lessThanOrEqualTo(1),
         );
-        for (final wave in waves) {
+        for (final (index, wave) in waves.indexed) {
+          if (move.resolutions.isNotEmpty) {
+            final resolution = move.resolutions[index];
+            final board = resolution.refillBefore?.board ?? deal.board;
+            expect(
+              wave.detail?.sound == BoardSound.bell,
+              resolution.targets.any((i) => board[i] == ElementTile.bell),
+            );
+          }
           expect(wave.lead.layer, SoundLayer.lead);
           heard.add(wave.lead.sound);
           if (wave.detail case final detail?) {

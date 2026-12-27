@@ -20,6 +20,7 @@ class _HelpMove {
     deal.play(stroke.path);
     afterPuzzle = deal.puzzle.oriented(deal.level, deal.masked);
     afterFacing = Map.of(deal.facing);
+    bellHits = deal.progress[ElementTile.bell] ?? 0;
     after = List.of(deal.board);
     afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
@@ -31,6 +32,7 @@ class _HelpMove {
   }
   final Map<int, int> beforeFacing;
   late final Map<int, int> afterFacing;
+  late final int bellHits;
   final PuzzleDefinition puzzle;
   late final PuzzleDefinition afterPuzzle;
   final ElementStroke stroke;
@@ -89,6 +91,8 @@ class _HelpMove {
               9 => HelpMechanic.elementNine,
               _ => HelpMechanic.elementFour,
             },
+          if (deal.board[route.last] == ElementTile.bell)
+            HelpMechanic.elementBell,
           if (action.cascades) HelpMechanic.elementCascade,
           if (action.resolutions.any((resolution) {
             final origin = resolution.origin;
@@ -259,6 +263,7 @@ class _HelpMove {
       for (final wave in stroke.resolutions) ...{
         ?wave.origin,
         ...wave.footprint,
+        ...wave.pulse,
         ...wave.absorbed.keys,
       },
     };
@@ -307,7 +312,7 @@ class _ElementDemo extends StatelessWidget {
     final clear = wave?.disappearing ?? action.cells;
     final targets = wave == null
         ? action.cells
-        : {...wave.footprint, ...wave.absorbed.keys};
+        : {...wave.footprint, ...wave.absorbed.keys, ...wave.pulse};
     final origin = wave?.echoOrigin ?? wave?.origin;
     final path = action.path;
     ElementTile tileAt(int cell, int drawn) {
@@ -414,7 +419,16 @@ class _ElementDemo extends StatelessWidget {
                                           clear.contains(i)
                                       ? 1 - phase
                                       : 1,
-                                  child: board[i] == ElementTile.stone
+                                  child: board[i] == ElementTile.bell
+                                      ? _BellFace(
+                                          3 -
+                                              (landed
+                                                  ? move.bellHits
+                                                  : refill?.progress[ElementTile
+                                                            .bell] ??
+                                                        0),
+                                        )
+                                      : board[i] == ElementTile.stone
                                       ? _wallFace(
                                           painter: _StoneWall.at(
                                             artwork,

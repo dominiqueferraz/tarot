@@ -249,6 +249,10 @@ extension _ElementGravity on ElementDeal {
         held.add(i);
         continue;
       }
+      if (tile == ElementTile.bell && _owed(tile) > 1) {
+        progress.update(tile, (n) => n + 1, ifAbsent: () => 1);
+        continue;
+      }
       if (tile.frozen) {
         board[i] = tile.cardSuit!;
         continue;
@@ -326,6 +330,7 @@ extension _ElementGravity on ElementDeal {
     if (homeCell case final home?) held.add(home);
     held.addAll(level.harnesses);
     if (secondFoal case final second?) held.add(second);
+    if (hasBell && !holes.contains(level.bellCell)) held.add(level.bellCell);
     held.addAll(_wallStrength.keys);
     facing.removeWhere((cell, _) => holes.contains(cell));
     held.addAll(facing.keys);

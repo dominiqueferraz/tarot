@@ -21,6 +21,8 @@ typedef _OrderSwap = ({
 });
 
 final _refillOrders = {
+  '140': elementReplays['140']!['withPower']!,
+  '200': elementReplays['200']!['recovery']!,
   '099': elementReplays['099']!['sixesFirst']!,
   '225': 'D2 D3;E4;C3 B3 B4 A4 A5 B5;E4;C5;E4 G4 G6 E6 E4;F7;C5 B5',
   '133': 'E6 F7 E8 D7 E6;C2 D2 D1 E1 F1 G1;G1;F4 F3 F2 G2 G1 F1;F1 G1;B7 C7 C8 B8 B7;F4;B5 B4',
@@ -83,7 +85,6 @@ final _refillOrders = {
   '126': 'D4;D2 D3 D4 C4 C5;C5;A6 A5 A4 A3 B3;B6;B4 F4 F6 B6 B4;D6;B2 F2 F3 B3 B2;B6;C1 D1 E1 F1 F2;F2',
   '131': elementReplays['131']!['withoutRite']!,
   '134': companionReplays['134']![1],
-  '139': 'D3 C3;E1 D1;E1 D1;C3 D3 D4 C4;C4 C5 C6;C6 C7 C8;C2 C1 D1;D1 E1;E4;E2 F2 G2;B2 A2;A4 A5 A6;A6 B6 B7;B7 C7 C8;A1 D1 D2 A2 A1;B1 E1 E5 B5 B1;D5 E6 D7 C6 D5',
   '146': elementReplays['146']!['alternate']!,
   '147': elementReplays['147']!['alternate']!,
   '150': 'F3;G5;H7 H6 G6;C3 D3 D6 C6 C3;E5 D5 D6;C7;A1 B1;E3 F3 F6 E6 E3;D2;F2 F1;B2;D2 G2 G4 D4 D2;C1;F6 G6;H5 G5 F5;B1 B2 B3 C3 C4;C4',
@@ -103,7 +104,6 @@ final _refillOrders = {
   '189': 'G6 B6;F6;D6 E6 E7 D7 D6;E7;E2 F2;C5 D6 C7 B6 C5;E1;F5 G5 G4;E3 F3 F6 E6 E3;F4 F5 F6;D1;F6;F1 G1 G2;G2;G2;E2 F2 F6 E6 E2;B6 C6 D6;E2',
   '191': 'E4;E3 G5 E7 C5 E3;A7 B7;D6;D2 E3 D4 C3 D2;C2 D2 D1;B2 B3',
   '198': 'G3 H2 H3 G4 F4 E4 E5 D5;E4 G4 G5 E5 E4;G7;C2 C3 D3 D2 D1 C1 B1;B3 G3 G6 B6 B3;E7;E4;C1 C2 D2 D1 E1 E2 E3;C1 C2 D2 E2 F2 F1 E1;C1 D1 D2 C2 C1;E7;E2;E4;B2 B1 C1 D1 E1 F1 G1;B5',
-  '200': 'B2 C2 C3 B3 B2;A3 A4 B4;G5 G6;F2 G2;F1 E1 E2;E1 F1;A3 B3;C2 F2 F3 C3 C2;B4 B3 B2;G2 F2 F1;F3 F2;F5 F6 E6;B5 E5 E6 B6 B5;F5 E5 D5',
   '215': 'D6 D7;D1 D2;F4 E4;D5 E5 F5;F1 F2;D1 D2;D2 D1;C5 D5;E1 D1;D1 F1 F2 D2 D1;E3 D3;C2 D2 D1;E1 E2;D3 D4 D5;D5 D6',
   '216': 'C2;B3 A3;B4 B3 C3 D3 D2 E2 E3;E6;B2 C2;C6;C4 B4 B3',
   '217': 'C4;F1 E1 E2 D2 D3;D3;C2;B3;D2 F4 D6 B4 D2;B4 D4 D5 B5 B4;F6;F4;D1 F1 F3 D3 D1',

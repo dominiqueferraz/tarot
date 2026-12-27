@@ -112,6 +112,8 @@ void showElementHelp(
       (HelpMechanic.elementSeven, s.foundrySeven, s.foundrySevenRule),
     if (revealed.contains(HelpMechanic.elementPope))
       (HelpMechanic.elementPope, s.foundryRite, s.foundryRiteRule),
+    if (revealed.contains(HelpMechanic.elementBell))
+      (HelpMechanic.elementBell, s.foundryBell, s.foundryBellRule),
     if (revealed.contains(HelpMechanic.elementSilver))
       (HelpMechanic.elementSilver, s.loversSilver, s.loversSilverRule),
     if (revealed.contains(HelpMechanic.elementInk))

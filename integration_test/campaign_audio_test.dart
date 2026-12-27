@@ -213,6 +213,7 @@ void main() {
         BoardSound.stamp,
         BoardSound.slide,
         BoardSound.block,
+        BoardSound.bell,
         BoardSound.shield,
         BoardSound.reflect,
         BoardSound.shatter,
@@ -468,6 +469,39 @@ void main() {
     );
     await tester.pump();
   }
+
+  testWidgets('the Bell rings only on a committed hit at 136', (tester) async {
+    final deal = await openAudioDeal(tester, '136');
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / deal.size.columns;
+    Offset center(int i) =>
+        board.topLeft +
+        Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
+    final bell = source(BoardSound.bell.asset)!;
+    for (final cancel in [true, false]) {
+      final path = deal.lesson!;
+      final drag = await tester.startGesture(center(path.first));
+      for (final cell in path.skip(1)) {
+        await drag.moveTo(center(cell));
+        await tester.pump();
+      }
+      await tester.pump(const Duration(milliseconds: 200));
+      expect(bell.handles, isEmpty);
+      if (cancel) {
+        await drag.cancel();
+        await tester.pumpAndSettle();
+        expect(bell.handles, isEmpty);
+      } else {
+        await drag.up();
+        await tester.pump();
+        await until(() => bell.handles.isNotEmpty);
+        expect(bell.handles, hasLength(1));
+      }
+    }
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await until(() => !engine.isInitialized);
+  });
 
   testWidgets('the Rite takes priority over Tin during the guided cascade', (
     tester,

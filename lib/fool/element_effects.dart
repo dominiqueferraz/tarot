@@ -75,6 +75,7 @@ class ElementGlyph extends StatelessWidget {
   final Artwork artwork;
   @override
   Widget build(BuildContext context) {
+    if (tile == ElementTile.bell) return const _BellFace(0);
     if (tile == ElementTile.water) return const SizedBox.shrink();
     if (tile.frozen) {
       return CustomPaint(

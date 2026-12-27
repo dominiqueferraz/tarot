@@ -137,6 +137,7 @@ enum BoardSound {
   grow('grow'),
   order('order'),
   rite('rite'),
+  bell('bell'),
   wild('wild'),
   salt('salt'),
   crystal('crystal'),

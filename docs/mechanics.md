@@ -246,6 +246,12 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Rite.** A numbered blast hitting the Pope repeats automatically once after refill, before the next armed card. Apply Tin to the new hits independently. The repeat is a wave in the same stroke and earns no second rank credit. [Trigger and turn order](trumps.md#the-pope-in-the-element-campaign)
 
+### The Bell
+
+Each Bell occupies one fixed square and blocks crossing traces and outline edges. Its required counter shows the three hits left. End an open trace of at least two matching pips or a legal element trace on the Bell, enclose it in a square, rectangle or diamond, or hit it with an effect. Purification reaches it anywhere. Each wave removes at most one mark, rings once and sends one Echo. Later waves can ring it again. The third hit removes the Bell and still sends its pulse. Resolve all chains before checking victory. Between hits it trembles silently and rests still with reduced motion.
+
+**Echo.** Highlight up to three distinct unarmed numbered cards or reactive pieces (Tin, Silver and Antimony) before the fall. Choose the group whose combined visible footprints advance outstanding counters the most, counting each target once and capping each goal at its remaining quota. Use reading order for ties. Ignore future refills. Fire all selected pieces once in the normal chain, with the usual falls, reactions and credit in this move. With no eligible piece, clear three random ordinary suit pips without replacement, or all available if fewer. The deal seed preserves the choice on resume.
+
 ## Playable river crossing
 
 **Silver.** Silver falls and cannot join traces or serve as a corner. A hit collects it and strikes the cell equally far from the opposite edge of the same row. Use the full grid width including gaps. A centre disc simply collects itself.

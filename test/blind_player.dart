@@ -31,6 +31,7 @@ String gesture(View view, List<int> path) {
         ? 'fill'
         : last.name;
   }
+  if (last == Tile.bell) return 'bell';
   if (last.frozen) return 'ice';
   if (first.traceableElement &&
       path.any(
@@ -51,6 +52,7 @@ Set<int> diamondHits(View view) => {
         t == Tile.gold ||
         t.isIron ||
         t.frozen ||
+        t == Tile.bell ||
         t == Tile.stone ||
         view.anchored.contains(i) && t.pip)
       i,
@@ -576,6 +578,7 @@ final class BlindPlayer {
           shape.edge.any(
             (j) =>
                 board[j] == Tile.water ||
+                board[j] == Tile.bell ||
                 board[j] == Tile.stone ||
                 board[j] == Tile.mirror ||
                 board[j] == Tile.shield ||
@@ -589,7 +592,13 @@ final class BlindPlayer {
       final hits = <int>{
         ...purification,
         for (final (i, tile) in view.board.indexed)
-          if (t.tracesWith(tile) ||
+          if (tile == Tile.bell &&
+                  !shape.diamond &&
+                  i > c.first &&
+                  i < c[2] &&
+                  i % size.columns > c.first % size.columns &&
+                  i % size.columns < c[2] % size.columns ||
+              t.tracesWith(tile) ||
               tile.numbered && tile.cardSuit == t ||
               tile == Tile.wild && c.contains(i))
             i,
@@ -626,6 +635,7 @@ final class BlindPlayer {
         for (var j = i - w; j >= 0 && board[j] != Tile.water; j -= w) {
           column.add(j);
           if (board[j].isIron ||
+              board[j] == Tile.bell ||
               board[j] == Tile.stone ||
               board[j] == Tile.mirror ||
               board[j] == Tile.shield ||
@@ -704,6 +714,8 @@ final class BlindPlayer {
               setup: needed ? 2.8 : .25,
               challenge: needed && path.length >= 4 ? 2 : 0,
             );
+          } else if (next == Tile.bell && path.length >= 2) {
+            consider([...path, j], [...path, j]);
           } else if (next == Tile.mirror && path.length >= 2 ||
               next.frozen && next.cardSuit == t) {
             consider([...path, j], path, setup: .4);

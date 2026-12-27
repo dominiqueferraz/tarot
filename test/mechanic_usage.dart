@@ -33,6 +33,7 @@ class MechanicUsage {
     } else if (tile == ElementTile.nugget) {
       used.add('gold');
     } else if (tile.traceableElement ||
+        tile == ElementTile.bell ||
         tile == ElementTile.stone ||
         tile == ElementTile.antimony ||
         tile.directional ||

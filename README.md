@@ -16,7 +16,7 @@ The Empress rules the royal orchard in levels 076–100. Copper matures into Coi
 
 The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron links into barriers at the gatehouse. The Emperor earns his place in the album at 111, where Order sets off every numbered card already on the board. The first orchard cart crosses the repaired bridge at 120. [Bridge levels](docs/levels/04-the-emperor.md)
 
-The Pope guides the traveller from the foundry to the bell tower in levels 121–140. Strike Tin to gather aligned metals. Seven combines the footprints of Three and Four. At 131 the Pope’s Rite repeats a numbered blast after the fall. [Foundry levels](docs/levels/05-the-pope.md)
+The Pope guides the traveller from the foundry to the bell tower in levels 121–140. Strike Tin to gather aligned metals. Seven combines the footprints of Three and Four. At 131 the Pope’s Rite repeats a numbered blast after the fall. At 136 each of the Bell’s three hits sends an Echo. [Foundry levels](docs/levels/05-the-pope.md)
 
 In levels 141–160, the Lovers restore the crossing together. Strike Silver to hit the mirror position across the row. Drag a numbered card to the heart, or the heart to the card, to fire it from the heart. [The Two Banks](docs/levels/06-the-lovers.md)
 
@@ -50,6 +50,7 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 | `I J t z p` | Fresh Iron, warped Iron, Tin, Silver and Lead |
 | `q n` | Gold ingot and nugget. Use `n` for the collection goal. |
 | `~ % x y` | White, red, violet and black Phosphorus. Use `~` for the collection goal and `phosphorusEvery` for the refill interval. |
+| `\|` | Bell. Set its required hit goal to three. |
 | `@` | Antimony. Set `antimonyEvery` for refills. |
 | `F M P Q E R V L T U Z &` | Fool, Magician, Popess (row or column), Empress, Emperor, Pope, Lovers, Chariot, Justice, Hermit and Wheel |
 

@@ -130,6 +130,7 @@ Keep the original ceramic chime for suit traces at 24% gain before the effects s
 | Silver | Play one high metallic ping and a softer answering harmonic for a reflection, even when several pieces reflect together. |
 | Gold, Phosphorus and Antimony | Gold breaks with a scatter of metal and a collected nugget gives a short ring. Phosphorus rises in pitch on a colour change and flashes on collection. Antimony whistles upwards. |
 | Obstacles | Distinguish hitting stone, opening a wall and releasing a root. A card sliding past a triangular hatch makes a brushing sound. Ink flows low as it spreads and swishes away when cleared. |
+| Bell | Ring once with a medium impact on each hit wave, including the final one. Echo uses the ordinary chain sounds. Holding a trace and the idle tremble stay silent. |
 | Directional obstacles | A blocked shot gives a dull knock. A Shield breaks with a clang. A Mirror answers a reflected ray with a rising and falling tone and shatters at the end of a trace. A Cogwheel rattles apart. A quiet click marks a surviving Mirror or Cogwheel turning. |
 | Trumps | Give the Fool a paper shuffle, the Magician a rising shimmer, the Popess a page sweep, the Empress a swelling chord, the Emperor two drum strokes and the Pope a bell with a soft echo. Give Attraction a bowstring pluck and a rising glide on release. Use the recorded Advance cue, two converging tones for Equalize, a single airy tone for Solitude and a turning wheel that locks into place for Revolution. |
 | Reserve | Mark charging, an award, opening the wheel, changing selection and successful placement. |
@@ -137,7 +138,7 @@ Keep the original ceramic chime for suit traces at 24% gain before the effects s
 
 A cascading numbered card starts the phrase immediately. Other moves keep their opening sound and start the phrase on the first follow-up wave. Play one note per wave as it fires after any refill. Two gentle pops with different attacks and pitch bends trade short calls and answers, with softer passing notes and a longer final note on the tonic. Choose the phrase from the number of waves and vary it on successive chains. Choose a five-note palette at the start of the chain using the level’s music and its current section. Hold it through the last wave. Use the opening palette with music muted. Follow the board’s speed. With reduced motion, play the closing note for a numbered chain or keep the distinct opening for other moves. Retain the chain’s one selected accent in both cases.
 
-Allow four concurrent effect voices in addition to music. Reserve two for a lead and its fading predecessor. Space lead attacks at least 100 ms apart and fade the old lead over 65 ms. Use one quieter detail voice at 30% gain with at least 135 ms between starts, and one motion voice at 16% with at least 175 ms between starts. Choose one material or obstacle accent for the entire chain, timed to its wave. Give the Pope’s repeat precedence over Silver, then Tin. Leave intermediate refills silent. Use a quiet settlement cue only on a single wave with no other detail or spread. Drop excess sounds instead of queuing them. Keep play and music uninterrupted.
+Allow four concurrent effect voices in addition to music. Reserve two for a lead and its fading predecessor. Space lead attacks at least 100 ms apart and fade the old lead over 65 ms. Use one quieter detail voice at 30% gain with at least 135 ms between starts, and one motion voice at 16% with at least 175 ms between starts. Choose one material or obstacle accent for the entire chain, timed to its wave. Give Bell hits priority, followed by the Pope’s repeat, Silver and Tin. A chain that hits the Bell in several waves rings on each of those waves. Reduced motion keeps one ring for the chain and the separate impacts. Leave intermediate refills silent. Use a quiet settlement cue only on a single wave with no other detail or spread. Drop excess sounds instead of queuing them. Keep play and music uninterrupted.
 
 | Fool levels | Music | Magician levels | Music |
 |---|---|---|---|
@@ -212,7 +213,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | 005–046 | The redesign uses 005 for filling blank cards in place of the ranked campaign’s 006 slot. Both continue at 011, 016 and 021. The playable Magician introduces mixed fire with Sulfur at 026, followed by slots at 031, 036 (practice), 041 and 046. The ranked Magician opens at 025. The reserve comes with the Fool award at 021. Its optional example at 022 practises that reward. |
 | Playable archive and orchard, 051–100 | Each 25-level chapter introduces an element, obstacle, numbered rank, trump and blank variant on deals 2, 6, 11, 16 and 21 respectively. Shields debut at 056. Levels 075 and 100 are encounters. |
 | Playable bridge, 101–120 | Iron at 102 and Order at 111. |
-| Playable foundry, 121–140 | Tin at 122 and Rite at 131. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
+| Playable foundry, 121–140 | Tin at 122 and Rite at 131. The Bell and Echo arrive at 136. Seven at 126 raises the rank limit and appears on the board without a tutorial. |
 | Playable river, 141–160 | Silver at 142 and Attraction at 151. Ink at 146 uses the obstacle cadence. Eight raises the rank limit at 147 without a compulsory lesson. |
 | Playable harbour road, 161–180 | Lead at 162 and Advance at 171. Nine raises the rank limit at 166. Introduce Mirrors at 176. |
 | Playable mint, 181–200 | Introduce Gold at 182 and Equalize at 191. Ten raises the rank limit at 186. |
@@ -221,7 +222,7 @@ This is a campaign authoring and release requirement. Each eligible level may in
 | Ranked campaign, 051–311 | Every ten levels from 051 |
 | After 311 | Every twenty levels: 331, 351 and onward |
 
-**Playable obstacles.** Count fixed hatches at 002 as the first obstacle. Aim for one new obstacle about every 30 levels across chapters. Count Iron once, even though it is also an element. Triangular hatches at 004 are a variant. Preserve the existing introductions through Ink at 146. From there use the midpoint between regular slots nearest the next 30-level interval. An unused opportunity does not create an extra slot. Keep the ten-level count for other mechanics.
+**Playable obstacles.** Count fixed hatches at 002 as the first obstacle. Aim for one new obstacle about every 30 levels across chapters. Count Iron once, even though it is also an element. Triangular hatches at 004 are a variant. The Bell at 136 is an approved exception. Keep Ink at 146. From there use the midpoint between regular slots nearest the next 30-level interval. An unused opportunity does not create an extra slot. Keep the ten-level count for other mechanics.
 
 After The Fool, each playable chapter introduces its [companion](campaign.md#companion-goals) on the first deal and its first new mechanic on the second. Later debuts retain their slots. The ranked schedule is independent.
 

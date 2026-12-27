@@ -134,11 +134,11 @@ level,mechanics
 133,copper numbered pope salt shield stamp
 134,companion numbered popess roots salt
 135,copper fool magician mercury roots slide
-136,copper iron magician mercury sulfur
-137,cracked fool iron numbered press shield slide tin
-138,cracked magician numbered pope roots shield stamp
-139,companion copper fool mercury popess salt
-140,empress iron numbered stone sulfur
+136,bell copper mercury numbered sulfur
+137,bell cracked iron numbered press shield slide tin
+138,bell cracked numbered pope roots shield stamp
+139,bell companion copper numbered popess salt
+140,bell empress iron numbered sulfur
 141,companion fool numbered salt sulfur
 142,numbered salt silver sulfur
 143,iron numbered roots silver slide stone sulfur
@@ -147,7 +147,7 @@ level,mechanics
 146,ink numbered salt silver sulfur
 147,cracked ink numbered salt silver sulfur
 148,companion copper numbered press roots shield
-149,copper iron popess shield stone
+149,bell copper iron popess shield
 150,copper cracked mercury numbered silver stone
 151,lovers numbered salt silver sulfur
 152,lovers magician numbered shield silver slide stamp
@@ -157,7 +157,7 @@ level,mechanics
 156,mercury numbered popess press silver stamp tin
 157,fool iron popess roots shield slide
 158,companion empress lovers numbered salt silver sulfur
-159,ink iron numbered shield sulfur
+159,bell ink iron mercury sulfur
 160,mercury popess shield slide stone sulfur
 161,companion mercury numbered salt sulfur
 162,ink lead numbered salt sulfur
@@ -167,7 +167,7 @@ level,mechanics
 166,lead numbered salt silver sulfur
 167,emperor lovers numbered shield slide stamp sulfur
 168,companion cracked fool mercury numbered press shield
-169,copper magician mercury numbered shield
+169,bell copper mercury numbered shield
 170,copper emperor iron numbered stamp tin
 171,chariot lead numbered salt sulfur
 172,chariot magician numbered shield slide sulfur
@@ -177,7 +177,7 @@ level,mechanics
 176,copper mirror numbered salt slide
 177,magician mirror popess salt sulfur
 178,chariot companion lead numbered salt sulfur
-179,cracked empress magician numbered press shield stamp tin
+179,bell cracked empress numbered press shield stamp tin
 180,copper fool ink iron slide sulfur
 181,companion ink numbered salt
 182,gold numbered shield sulfur
@@ -188,7 +188,7 @@ level,mechanics
 187,empress ink iron mirror numbered roots slide stamp
 188,companion ink magician numbered shield
 189,copper cracked iron lovers numbered pope press slide
-190,chariot copper iron popess shield
+190,bell copper iron popess shield
 191,ink justice numbered salt sulfur
 192,iron justice mirror numbered pope roots stamp
 193,chariot iron mercury roots salt slide
@@ -198,7 +198,7 @@ level,mechanics
 197,cracked gold justice mirror numbered press sulfur
 198,companion justice numbered popess roots
 199,emperor magician mirror numbered silver tin
-200,copper ink popess roots salt slide
+200,bell copper ink roots salt slide
 201,chariot companion lead mercury slide
 202,numbered phosphorus shield stone sulfur
 203,chariot iron numbered phosphorus shield stone sulfur
@@ -207,7 +207,7 @@ level,mechanics
 206,cogwheel lead numbered stone
 207,cogwheel copper iron magician phosphorus popess salt
 208,companion phosphorus popess roots shield
-209,phosphorus popess shield slide stone sulfur
+209,bell phosphorus popess shield slide sulfur
 210,cogwheel lead magician numbered silver stone
 211,hermit mercury numbered phosphorus shield sulfur
 212,copper gold hermit iron mirror numbered shield
@@ -218,7 +218,7 @@ level,mechanics
 217,lead magician numbered pope press slide sulfur
 218,companion fool justice numbered roots
 219,cogwheel empress iron magician numbered roots
-220,hermit ink magician phosphorus salt
+220,bell hermit ink phosphorus salt
 221,companion cracked gold mercury numbered sulfur
 222,antimony numbered shield silver stamp tin
 223,antimony cogwheel ink salt slide stone sulfur
@@ -227,7 +227,7 @@ level,mechanics
 226,antimony numbered press roots salt silver
 227,antimony cogwheel mercury numbered phosphorus stamp stone
 228,companion copper ink salt slide sulfur
-229,copper cracked gold iron numbered shield
+229,bell copper cracked gold iron numbered
 230,lead mercury numbered press roots sulfur
 231,antimony ink mirror phosphorus salt stone wheel
 232,iron numbered silver stamp tin wheel
@@ -235,7 +235,7 @@ level,mechanics
 234,companion copper lead phosphorus roots
 235,cracked gold ink numbered stone sulfur
 236,antimony iron numbered salt silver slide tin
-237,antimony mercury numbered shield stamp sulfur
+237,antimony bell mercury numbered stamp sulfur
 238,companion copper numbered press roots salt
 239,cogwheel ink numbered phosphorus stone wheel
 240,antimony iron lead numbered sulfur wheel

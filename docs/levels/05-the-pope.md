@@ -1,12 +1,12 @@
 # V · The Pope · 121–140
 
-The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. A single deal rings the bells. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
+The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. The last five deals take the Bell from a guided trace to the first peal. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (16 / 16 / 20 / 24 moves) · 134 (20 / 15 / 23 / 24 moves) · 139 (17 / 19 / 22 moves).
+**Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (16 / 16 / 20 / 24 moves) · 134 (20 / 15 / 23 / 24 moves) · 139 (13 / 24 / 27 / 21 / 27 / 30 / 19 moves).
 
 ## Authored playtest deals
 
-Iron stays fixed until broken. All four suits and any selected blanks and ranks use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 122 requires the opening shot. The suggestion at 131 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
+Iron stays fixed until broken. All four suits and any selected blanks and ranks use the measured supply in the [catalog](../../assets/puzzles/elements.json). The ceiling rises from Six to Seven at 126. Only 122 requires the opening shot. The suggestions at 131 and 136 can be ignored. The trump column lists the dealt powers, including the second cross on the award board. All unmarked deals use familiar rules.
 
 | Place and errand | Role | Goals | Trump | Decision and payoff |
 |---|---|---|---|---|
@@ -25,11 +25,11 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 133 · The Iron Grille. Open the grille. The choir’s stuck. | Combination | Fives, Copper, Salt | Pope | E6–F7–E8–D7–E6 scores 2 Fives, 2 Copper, 4 Salt. B5–B4 opens a lane. Sword stamp A3. |
 | 134 · The Painted Ceiling. Send a note up to the stars. | Combination | Elephant, Fours, Salt, Wands | Popess | Open with A1–B1–B2–B3. Reach D7 from A1 while working on the counters. |
 | 135 · The Cloister. Call them in. The roses can’t sing. | Slide reprise | Copper, Cups | Fool, Magician | B3–E3–E5–B5–B3 scores 12 Cups. A5–A4 opens a lane. Slide B5 → C6, slide F5 → E6. |
-| 136 · The Spiral Stair. Wind the ropes up the winding stair. | Twist | Copper, Sulfur, Coins | Magician | E4 creates wildcards. D3–C3 scores 1 Copper, 1 Sulfur. |
-| 137 · The Bell Frame. Brace the oak for a mighty chorus. | Reprise | Sixes, Tin, Wands | Fool | B6–C6–C7–B7–B6 scores 1 Six, 3 Tin, 5 Wands. D1–D2–E2 builds a card. Press E2, cracked blank D3, slide G3 → F4. |
-| 138 · The Great Hoist. Heave! The bass goes up first. | Hard | Fours, Wands | Magician, Pope | H2 creates wildcards. H5 scores 1 Four, 1 Wand. Cracked blank C2, Wand stamp F7. |
-| 139 · The Silent Tower. Free the clapper. Dawn needs a nudge. | Reprise | Elephant, Copper, Salt, Swords | Fool, Popess | Open with D3–C3. Reach C8 from D3 while working on the counters. |
-| 140 · The First Peal. Ring in the morning! | Encounter | Fours, Sulfur, Swords | Empress | D2–E2–F2–F3–F4 builds a card. C6 scores 1 Four, 1 Sulfur, 3 Swords. |
+| 136 · The Spiral Stair. Ring the Bell three times. | Bell debut | Copper, Sulfur, Coins, Bell | — | End D6–E6–E5 on the Bell at E4. Watch which cards Echo selects before choosing the next trace. |
+| 137 · The Bell Frame. Brace the oak for a mighty chorus. | Independent practice | Sixes, Tin, Wands, Bell | — | Ring D4 from B4–C4, or fire C1 first to break the Shield at C3. Save the cracked blank for a Six. |
+| 138 · The Great Hoist. Heave! The bass goes up first. | Hard | Fours, Wands, Bell | Pope | Fire D4 to ring E3. Save the cross for a repeat after the fall, or use H5 to break the Shield at F5. |
+| 139 · The Silent Tower. Free the clapper. Dawn needs a nudge. | Reprise | Elephant, Copper, Salt, Bell | Popess | Guide the elephant from D3 to C8. Spend the Popess at E3 to set up a Trumpet hit on the return to D3, or save her and ring E4 with traces. |
+| 140 · The First Peal. Ring in the morning! | Encounter | Fours, Sulfur, Swords, Bell | Empress | Fire the Four at C7 towards the Bell at E7. Building from D2 to F4 first gives Echo another card to choose from. |
 
 ## Replay evidence
 
@@ -52,11 +52,13 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 133 | 36 / 24 | 8 / 8 / 8 | — | 22 | 4 Fives, 6 Copper, 4 Salt | 36 | — | 8 · 1 · F3 ↔ C4 | 198 / 195 |
 | 134 | 35 / 23 | 11 / 15 / 11 | — | 11 | 5 Fours, 5 Salt | 36 | 18 / 18 / 23 / 22 | 18 · 1 · C5 ↔ E6 | 208 / 215 |
 | 135 | 24 / 16 | 15 / 15 / 15 | — | 14 | 6 Copper, 13 Cups | 24 | — | 15 · 1 · E7 E6 D6 C6 ↔ G3 G4 | 211 / 209 |
-| 136 | 24 / 16 | 14 / 17 / 14 | — | 17 | 6 Copper, 6 Sulfur, 14 Coins | 24 | — | 14 · 2 · D3 D2 E2 ↔ A3 B3 | 200 / 213 |
-| 137 | 24 / 16 | 8 / 9 / 10 | — | 8 | 4 Sixs, 6 Tin | 24 | — | 8 · 1 · F6 F5 ↔ A2 | 198 / 198 |
-| 138 | 19 / 12 | 10 / 10 / 11 | — | 10 | 6 Fours, 21 Wands | 19 | — | 10 · 1 · H5 ↔ D7 | 130 / 113 |
-| 139 | 34 / 22 | 16 / 8 / 16 | — | 34 | 6 Copper, 6 Salt, 13 Swords | 36 | 17 / 17 / 19 | 17 · 2 · E1 D1 ↔ C3 C2 | 203 / 200 |
-| 140 | 24 / 16 | 10 / 17 / 10 | — | 17 | 5 Fours, 6 Sulfur, 1 Sword | 24 | — | 10 · 2 · C6 ↔ F4 | 214 / 211 |
+| 136 | 24 / 16 | 12 / 17 / 18 | 24 | 17 | 2 Copper, 2 Sulfur, 1 Bell hit | 24 | — | 12 · 1 · E6 E5 E4 ↔ D2 D3 | 225 / 204 |
+| 137 | 24 / 16 | 4 / 6 / 8 | 24 | 5 | 3 Sixes | 24 | — | 4 · 1 · F4 E4 D4 ↔ B4 C4 | 212 / 212 |
+| 138 | 20 / 13 | 8 / 15 / 14 | 20 | 14 | 3 Fours | 20 | — | 8 · 1 · H5 ↔ D7 | 137 / 144 |
+| 139 | 34 / 22 | 5 / 7 / 7 | 34 | 7 | 2 Salt | 30 | 13 / 24 / 27 / 21 / 27 / 30 / 19 | 13 · 2 · B2 B3 ↔ F6 | 205 / 212 |
+| 140 | 24 / 16 | 8 / 24 / 23 | 24 | 23 | 5 Fours | 24 | — | 16 · 2 · C1 C2 C3 B3 ↔ F4 | 207 / 211 |
+
+The Seven at D4 rings the Bell on 138. The eight-move clear triggers Rite on move eight. The alternatives spend the cross in a fourteen-move win or save it and win in thirteen. On 139 the base Popess routes both take seven moves. The seventh elephant route rings the Bell with Trumpet on move five and wins in nineteen. On 140 the Empress route takes sixteen moves and saving her uses all twenty-four. The order check uses the former.
 
 ## Previous replay evidence
 

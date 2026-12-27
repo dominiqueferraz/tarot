@@ -111,7 +111,8 @@ enum ElementTile {
   wheel('&'),
   shield('['),
   cogwheel(']'),
-  mirror('?');
+  mirror('?'),
+  bell('|');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -339,6 +340,10 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    final bells = tiles.where((t) => t == ElementTile.bell).length;
+    if (bells > 1 || (goals[ElementTile.bell] ?? 0) != 3 * bells) {
+      throw const FormatException('A Bell requires exactly three hits.');
+    }
     if (tiles.indexed.any(
           (p) => p.$2.directional != facing.containsKey(p.$1),
         ) ||
@@ -433,6 +438,7 @@ class ElementLevel {
               !tile.pip &&
               tile != ElementTile.salt &&
               tile != ElementTile.sulfur &&
+              tile != ElementTile.bell &&
               tile != ElementTile.stone &&
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
@@ -588,6 +594,7 @@ class ElementLevel {
   Iterable<int> get _companionSpace sync* {
     for (final (cell, tile) in opening.indexed) {
       if (tile != ElementTile.water &&
+          tile != ElementTile.bell &&
           tile != ElementTile.stone &&
           !tile.directional &&
           !tile.isIron) {
@@ -621,6 +628,7 @@ class ElementLevel {
   bool get hasCompanion => companion != null;
   final Map<ElementTile, int> goals;
   final List<int> refillSeeds;
+  late final int bellCell = opening.indexOf(ElementTile.bell);
   final Map<int, int> stones;
   final Map<int, int> triangles;
   late final outlets = Map<int, int>.unmodifiable({
