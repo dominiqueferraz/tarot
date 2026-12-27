@@ -1,0 +1,975 @@
+part of 'element_page.dart';
+
+class _CascadeMark extends StatelessWidget {
+  const _CascadeMark({
+    required this.pitch,
+    required this.laterHit,
+    required this.firingWaves,
+    required this.reaction,
+  });
+
+  final double pitch;
+  final bool laterHit, reaction;
+  final List<int> firingWaves;
+
+  @override
+  Widget build(BuildContext context) {
+    const teal = Color(0xFF23636A);
+    return Padding(
+      padding: EdgeInsets.all(pitch * .06),
+      child: Stack(
+        children: [
+          if (laterHit)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  border: Border.all(color: teal, width: pitch * .044),
+                  borderRadius: BorderRadius.circular(pitch * .14),
+                ),
+              ),
+            ),
+          if (firingWaves.isNotEmpty)
+            Align(
+              alignment: Alignment.topRight,
+              child: Container(
+                height: pitch * .35,
+                constraints: BoxConstraints(minWidth: pitch * .35),
+                padding: EdgeInsets.symmetric(horizontal: pitch * .05),
+                decoration: BoxDecoration(
+                  color: teal,
+                  borderRadius: BorderRadius.circular(pitch * .09),
+                ),
+                child: FittedBox(
+                  child: Text(
+                    firingWaves.join('·'),
+                    style: boardValueType(14, color: const Color(0xFFFFFAE9)),
+                  ),
+                ),
+              ),
+            ),
+          if (reaction)
+            Align(
+              alignment: Alignment.bottomLeft,
+              child: Transform.rotate(
+                angle: math.pi / 4,
+                child: Container(
+                  width: pitch * .22,
+                  height: pitch * .22,
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF69476D),
+                    border: Border.all(color: const Color(0xFFFFFAE9)),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class ElementGlyph extends StatelessWidget {
+  const ElementGlyph(this.tile, this.artwork, {this.facing = 0, super.key});
+  final int facing;
+  final ElementTile tile;
+  final Artwork artwork;
+  @override
+  Widget build(BuildContext context) {
+    if (tile == ElementTile.water) return const SizedBox.shrink();
+    if (tile.frozen) {
+      return CustomPaint(
+        foregroundPainter: const _ArchiveMark(ElementTile.frozenCup),
+        child: Padding(
+          padding: const EdgeInsets.all(3),
+          child: ElementGlyph(tile.cardSuit!, artwork),
+        ),
+      );
+    }
+    if (tile.isPhosphorus) {
+      return CustomPaint(
+        painter: _PhosphorusMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile == ElementTile.wheel) {
+      return const ArcanaSymbol(DisplayCard.wheelOfFortune);
+    }
+    if (tile.directional) return wheelPiece(tile, facing: facing);
+    if (tile == ElementTile.antimony) {
+      return CustomPaint(
+        foregroundPainter: _ElementSign.forTile(context, tile),
+        child: wheelPiece(tile),
+      );
+    }
+    if (tile == ElementTile.hermit) {
+      return const ArcanaSymbol(DisplayCard.hermit);
+    }
+    if (tile == ElementTile.justice) {
+      return const ArcanaSymbol(DisplayCard.justice);
+    }
+    if (tile == ElementTile.chariot) {
+      return const ArcanaSymbol(DisplayCard.chariot);
+    }
+    if (tile == ElementTile.gold ||
+        tile == ElementTile.nugget ||
+        tile == ElementTile.lead ||
+        tile == ElementTile.silver ||
+        tile == ElementTile.tin) {
+      return CustomPaint(
+        foregroundPainter: _ElementSign.forTile(context, tile),
+        child: FractionallySizedBox(
+          widthFactor: tile == ElementTile.tin ? .92 : .79,
+          heightFactor: tile == ElementTile.tin ? .92 : .79,
+          alignment: const Alignment(-.9, .95),
+          child: SvgPicture.asset(
+            'assets/art/${tile.name}.svg',
+            fit: BoxFit.contain,
+          ),
+        ),
+      );
+    }
+    if (tile == ElementTile.lovers) {
+      return const ArcanaSymbol(DisplayCard.lovers);
+    }
+    if (tile == ElementTile.pope) return const ArcanaSymbol(DisplayCard.pope);
+    if (tile == ElementTile.emperor) {
+      return const ArcanaSymbol(DisplayCard.emperor);
+    }
+    if (tile.isIron) {
+      return CustomPaint(
+        painter: _IronBarrier(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile.isCopper || tile == ElementTile.empress) {
+      return CustomPaint(
+        painter: _OrchardMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile == ElementTile.mercury ||
+        tile == ElementTile.cracked ||
+        tile.popess) {
+      return CustomPaint(
+        painter: _ArchiveMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile.pip) {
+      return CustomPaint(
+        painter: SuitPainter(artwork, {Suit.read(tile.symbol)}),
+      );
+    }
+    if (tile.grain) return _SaltGlyph(tile.hits);
+    if (tile == ElementTile.stone) {
+      return CustomPaint(
+        painter: _StoneWall(artwork, strength: 1, remaining: 1),
+      );
+    }
+    if (tile.isSulfur || tile == ElementTile.wild) {
+      return CustomPaint(
+        painter: _ElementMark(tile),
+        foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile == ElementTile.magician) {
+      return Image.asset(
+        Art.magician.path,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      );
+    }
+    if (tile == ElementTile.fool) {
+      return Image.asset(
+        AppAssets.foolBoard,
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      );
+    }
+    final chapter = ChapterTheme.of(context);
+    return Center(
+      child: AspectRatio(
+        aspectRatio: .73,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            color: Color.lerp(Colors.white, chapter.tint, .42),
+            borderRadius: BorderRadius.circular(3),
+            border: Border.all(
+              color: Color.lerp(chapter.accent, rule, .55)!,
+              width: 1.35,
+            ),
+          ),
+          child: tile.stamped
+              ? Center(
+                  child: FractionallySizedBox(
+                    widthFactor: .84,
+                    heightFactor: .68,
+                    child: Opacity(
+                      opacity: .62,
+                      child: ElementGlyph(tile.cardSuit!, artwork),
+                    ),
+                  ),
+                )
+              : tile.cardSuit != null
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 1),
+                  child: CustomPaint(
+                    painter: RankedPipsPainter(
+                      artwork,
+                      Suit.read(tile.cardSuit!.symbol),
+                      tile.rank,
+                    ),
+                  ),
+                )
+              : tile.numbered
+              ? Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 3,
+                    vertical: 2,
+                  ),
+                  child: FittedBox(
+                    child: Text(
+                      tile.symbol,
+                      style: boardValueType(28, color: chapter.ink),
+                    ),
+                  ),
+                )
+              : null,
+        ),
+      ),
+    );
+  }
+}
+
+class _ImpactLight {
+  _ImpactLight(Color tint)
+    : wash = Paint()
+        ..shader = ui.Gradient.radial(
+          Offset.zero,
+          1,
+          [const Color(0xFFFFF3CA), tint, tint.withValues(alpha: 0)],
+          const [0, .48, 1],
+        );
+
+  final Paint wash;
+  final Paint glint = Paint();
+  static final star = Path()
+    ..moveTo(0, -1)
+    ..quadraticBezierTo(.09, -.12, .72, 0)
+    ..quadraticBezierTo(.09, .12, 0, 1)
+    ..quadraticBezierTo(-.09, .12, -.72, 0)
+    ..quadraticBezierTo(-.09, -.12, 0, -1)
+    ..close();
+
+  void paint(Canvas canvas, Offset at, double pitch, double phase) {
+    if (phase <= 0 || phase >= 1) return;
+    final strength = math.sin(math.pi * phase);
+    final radius = pitch * (.32 + .32 * phase);
+    canvas.save();
+    canvas.translate(at.dx, at.dy);
+    canvas.save();
+    canvas.scale(radius);
+    wash.color = const Color(0xFFFFFFFF).withValues(alpha: .68 * strength);
+    canvas.drawCircle(Offset.zero, 1, wash);
+    canvas.restore();
+    canvas.translate(pitch * .22, -pitch * .22);
+    canvas.scale(pitch * .19 * strength);
+    glint.color = const Color(0xFFFFF8DF).withValues(alpha: strength);
+    canvas.drawPath(star, glint);
+    canvas.restore();
+  }
+}
+
+class _CardCharge extends CustomPainter {
+  _CardCharge(this.phase, this.start, this.end, this.firing)
+    : super(repaint: phase);
+
+  final Animation<double> phase;
+  final double start, end;
+  final bool firing;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = phase.value;
+    final change = firing
+        ? const Interval(.22, .56).transform(t)
+        : const Interval(.40, .78, curve: Curves.easeOut).transform(t);
+    final light = ui.lerpDouble(start, end, change)!;
+    if (light <= 0) return;
+    final h = math.min(size.height, size.width / .73);
+    final rim = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: size.center(Offset.zero),
+        width: h * .73,
+        height: h,
+      ),
+      Radius.circular(h * .08),
+    );
+    final brush = Paint()..style = PaintingStyle.stroke;
+    canvas.drawRRect(
+      rim,
+      brush
+        ..strokeWidth = h * (.08 + .05 * light)
+        ..color = const Color(0xFF93531F).withValues(alpha: .85 * light),
+    );
+    canvas.drawRRect(
+      rim,
+      brush
+        ..strokeWidth = h * .065
+        ..color = const Color(0xFFFFE69A).withValues(alpha: light),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CardCharge old) =>
+      old.phase != phase ||
+      old.start != start ||
+      old.end != end ||
+      old.firing != firing;
+}
+
+class _CardBurst extends CustomPainter {
+  final List<ElementTile> tiles;
+  _CardBurst(
+    this.action,
+    this.index,
+    this.progress,
+    this.pitch,
+    this.columns,
+    this.tiles,
+  ) : super(repaint: progress);
+  final ElementStroke action;
+  final int index;
+  final Animation<double> progress;
+  final double pitch;
+  final int columns;
+
+  Offset center(int cell) =>
+      Offset((cell % columns + .5) * pitch, (cell ~/ columns + .5) * pitch);
+
+  late final light = _ImpactLight(
+    index.isEven ? const Color(0xFFF1BC58) : const Color(0xFF70CDBB),
+  );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = progress.value;
+    final wave = action.resolutions[index];
+    for (final cell in wave.disappearing) {
+      if (tiles[cell] != ElementTile.antimony) continue;
+      final base = center(cell);
+      var top = cell;
+      while (top >= columns && wave.footprint.contains(top - columns)) {
+        top -= columns;
+      }
+      final height = base.dy - center(top).dy + pitch * .36;
+      final trail = Paint()
+        ..color = const Color(0xffb7d4e5)
+            .withValues(alpha: .78 * math.sin(t * math.pi))
+        ..strokeWidth = pitch * .085
+        ..strokeCap = StrokeCap.round;
+      for (var target = cell - columns; target >= top; target -= columns) {
+        final end = center(target);
+        canvas.drawLine(end.translate(0, pitch * .34), end, trail);
+      }
+      final brush = Paint()
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      for (var j = 0; j < 17; j++) {
+        final phase = (t * 1.5 - j * .03).clamp(0.0, 1.0);
+        final alpha = math.sin(phase * math.pi);
+        final at =
+            base +
+            Offset(math.sin(j * 7) * pitch * .25 * alpha, -height * phase);
+        final tip = at.translate(0, -pitch * .19 * alpha);
+        brush.color = const Color(0xff7191aa).withValues(alpha: alpha);
+        brush.strokeWidth = pitch * .065;
+        final streak = Path()
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(tip.dx, tip.dy);
+        canvas.drawPath(streak, brush);
+        brush.color = const Color(0xffffffff).withValues(alpha: alpha);
+        brush.strokeWidth = pitch * .032;
+        canvas.drawPath(streak, brush);
+      }
+    }
+    if (index == 0 && tiles[action.path.first] == ElementTile.antimony) {
+      final metal = Paint()
+        ..strokeWidth = pitch * .046
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xff80a7bd)
+            .withValues(alpha: math.sin(t * math.pi));
+      for (final source in wave.targets) {
+        if (tiles[source] != ElementTile.tin) continue;
+        for (final target in wave.footprint) {
+          if (source % columns == target % columns ||
+              source ~/ columns == target ~/ columns) {
+            canvas.drawLine(center(source), center(target), metal);
+          }
+        }
+      }
+      for (final pair in wave.reflections.entries) {
+        canvas.drawLine(center(pair.key), center(pair.value), metal);
+      }
+      return;
+    }
+    if (index == 0 && action.kind == ElementMove.spark) {
+      _paintMixedFire(
+        canvas,
+        action.resolutions.first.footprint.map(center),
+        pitch,
+        t,
+      );
+      return;
+    }
+    final fade = 1 - const Interval(.66, 1).transform(t);
+    final echo = action.resolutions[index].echoOrigin;
+    final ink = echo != null
+        ? const Color(0xFFB47C17)
+        : index.isEven
+        ? const Color(0xFFA24B20)
+        : const Color(0xFF176B76);
+    final core = echo != null || index.isEven
+        ? const Color(0xFFFFE0A0)
+        : const Color(0xFFB9F4E5);
+    final brush = Paint()..strokeCap = StrokeCap.round;
+    final resolution = action.resolutions[index];
+    if (action.kind == ElementMove.advance && index == 0) {
+      final y = size.height * t;
+      final bounds = Rect.fromLTWH(0, y - pitch, size.width, pitch * 2);
+      canvas.drawRect(
+        bounds,
+        Paint()
+          ..shader = ui.Gradient.linear(
+            bounds.topCenter,
+            bounds.bottomCenter,
+            const [Color(0x00ffce53), Color(0x99ffce53), Color(0x00ffce53)],
+            const [0, .5, 1],
+          ),
+      );
+      for (final i in resolution.targets) {
+        final at = center(i);
+        light.paint(canvas, at, pitch, (t - at.dy / size.height * .6) / .4);
+      }
+      return;
+    }
+    final source = echo ?? resolution.origin;
+    final from = center(source ?? action.path.first);
+    final reachCells = action.kind == ElementMove.renew
+        ? resolution.targets
+        : resolution.footprint;
+    final furthest = reachCells.fold<double>(
+      pitch,
+      (reach, cell) => math.max(reach, (center(cell) - from).distance),
+    );
+    final cardBurst =
+        source != null &&
+        (index > 0 ||
+            action.kind == ElementMove.attract ||
+            action.kind == ElementMove.advance ||
+            action.kind == ElementMove.order ||
+            action.kind == ElementMove.tap ||
+            action.kind == ElementMove.crackFire);
+    for (final cell in resolution.targets) {
+      final at = center(cell);
+      final arrival = action.isShape && index == 0
+          ? .10
+          : cardBurst
+          ? .46
+          : .10 + .42 * (at - from).distance / furthest;
+      light.paint(canvas, at, pitch, (t - arrival) / .46);
+    }
+    if (action.kind == ElementMove.transmute ||
+        action.kind == ElementMove.equalize ||
+        action.kind == ElementMove.solitude ||
+        action.kind == ElementMove.grow) {
+      return;
+    }
+    if (source == null) {
+      final outline = Path()
+        ..addPolygon(action.path.map(center).toList(), true);
+      canvas.drawPath(
+        outline,
+        Paint()..color = ink.withValues(alpha: .20 * fade),
+      );
+      brush
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = pitch * .065
+        ..strokeJoin = StrokeJoin.round
+        ..color = ink.withValues(alpha: fade);
+      canvas.drawPath(outline, brush);
+    }
+    if (source case final origin?) {
+      final from = center(origin);
+      brush
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = pitch * .045
+        ..color = ink.withValues(alpha: .92 * fade);
+      canvas.drawCircle(from, pitch * (.18 + .40 * t), brush);
+      if (action.kind == ElementMove.renew) return;
+      final advance = cardBurst
+          ? const Interval(.22, .46).transform(t)
+          : const Interval(.10, .52).transform(t);
+      final front = furthest * advance;
+      for (final cell in resolution.footprint) {
+        final delta = center(cell) - from;
+        final reach = cardBurst
+            ? advance
+            : delta.distance == 0
+            ? 1.0
+            : math.min(1.0, front / delta.distance);
+        final tip = from + delta * reach;
+        final tail = from + delta * (reach * t * .82);
+        brush
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = pitch * .105
+          ..color = ink.withValues(alpha: .85 * fade);
+        canvas.drawLine(tail, tip, brush);
+        brush
+          ..strokeWidth = pitch * .041
+          ..color = core.withValues(alpha: fade);
+        canvas.drawLine(tail, tip, brush);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_CardBurst old) =>
+      old.action != action ||
+      old.index != index ||
+      old.pitch != pitch ||
+      old.columns != columns ||
+      old.progress != progress;
+}
+
+class _SaltRipple extends StatelessWidget {
+  const _SaltRipple(this.step);
+  final int step;
+
+  @override
+  Widget build(BuildContext context) {
+    final reduced = MediaQuery.disableAnimationsOf(context);
+    final delay = step * 140;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: reduced ? 1.0 : -delay / 600, end: 1),
+      duration: reduced
+          ? Duration.zero
+          : GameMotion.durationOf(context, Duration(milliseconds: delay + 600)),
+      builder: (_, progress, _) {
+        final t = progress.clamp(0.0, 1.0);
+        final pulse = math.sin(t * math.pi);
+        final diameter = .84 + .14 * pulse;
+        return FractionallySizedBox(
+          widthFactor: diameter,
+          heightFactor: diameter,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: gold.withValues(alpha: .55 + .45 * t),
+                width: 1.6 + pulse * 1.8,
+              ),
+              boxShadow: [
+                BoxShadow(
+                  color: paleGold.withValues(alpha: .55 + .4 * pulse),
+                  blurRadius: 4 + 5 * pulse,
+                  blurStyle: BlurStyle.outer,
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _SaltVapour extends CustomPainter {
+  _SaltVapour(this.progress, this.cell) : super(repaint: progress);
+
+  final Animation<double> progress;
+  final int cell;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = progress.value;
+    if (t <= 0 || t >= 1) return;
+    final brush = Paint();
+    final side = size.shortestSide;
+    for (var i = 0; i < 8; i++) {
+      final lift = ((t - (i % 3) * .08) / .84).clamp(0.0, 1.0);
+      final opacity = math.sin(math.pi * lift);
+      final drift = math.sin(cell + i * 2.4 + lift * 2);
+      final point = Offset(
+        size.width / 2 + side * ((i - 3.5) * .068 + drift * lift * .12),
+        size.height / 2 + side * (.15 - lift * (.44 + (i % 3) * .08)),
+      );
+      final radius = side * (.022 + .02 * lift);
+      brush.color = const Color(0xFF82796B).withValues(alpha: .7 * opacity);
+      canvas.drawCircle(point, radius, brush);
+      brush.color = const Color(0xFFFFFAEB).withValues(alpha: opacity);
+      canvas.drawCircle(point, radius * .72, brush);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_SaltVapour old) =>
+      old.progress != progress || old.cell != cell;
+}
+
+class _ElementSign extends CustomPainter {
+  const _ElementSign(this.tile);
+
+  static _ElementSign? forTile(BuildContext context, ElementTile tile) {
+    if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
+      return null;
+    }
+    if (tile.isIron) return const _ElementSign(ElementTile.iron);
+    if (tile.traceableElement ||
+        tile == ElementTile.antimony ||
+        tile == ElementTile.tin ||
+        tile == ElementTile.lead ||
+        tile == ElementTile.gold ||
+        tile == ElementTile.silver) {
+      return _ElementSign(tile.base);
+    }
+    return null;
+  }
+
+  final ElementTile tile;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final side = size.shortestSide;
+    canvas.save();
+    canvas.translate(size.width / 2 + .33 * side, size.height / 2 - .31 * side);
+    canvas.scale(side);
+    final pen = Paint()
+      ..color = const Color(0x998b9093)
+      ..strokeWidth = .04
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..style = PaintingStyle.stroke;
+    final sign = Path();
+    switch (tile) {
+      case ElementTile.antimony:
+        sign
+          ..moveTo(-.13, -.05)
+          ..lineTo(.13, -.05)
+          ..cubicTo(.13, .2, -.13, .2, -.13, -.05);
+        for (final x in [-.13, -.13 / 3, .13 / 3]) {
+          sign
+            ..moveTo(x, -.05)
+            ..cubicTo(x, -.15, x + .26 / 3, -.15, x + .26 / 3, -.05);
+        }
+      case ElementTile.iron:
+        sign
+          ..addOval(
+            Rect.fromCircle(center: const Offset(-.04, .04), radius: .09),
+          )
+          ..moveTo(.024, -.024)
+          ..lineTo(.13, -.13)
+          ..lineTo(.025, -.13)
+          ..moveTo(.13, -.13)
+          ..lineTo(.13, -.025);
+      case ElementTile.tin:
+        sign
+          ..moveTo(-.12, -.08)
+          ..cubicTo(-.12, -.19, .1, -.14, -.12, .055)
+          ..lineTo(.13, .055)
+          ..moveTo(.065, -.14)
+          ..lineTo(.065, .14);
+      case ElementTile.gold:
+      case ElementTile.nugget:
+        sign
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .114))
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .018));
+      case ElementTile.lead:
+        sign
+          ..moveTo(-.06, -.14)
+          ..lineTo(-.06, .07)
+          ..moveTo(-.13, -.08)
+          ..lineTo(.015, -.08)
+          ..moveTo(-.06, .035)
+          ..cubicTo(.02, -.085, .135, -.02, .055, .08)
+          ..quadraticBezierTo(.0, .17, .11, .12);
+      case ElementTile.silver:
+        sign
+          ..moveTo(.065, -.135)
+          ..cubicTo(-.17, -.135, -.17, .135, .065, .135)
+          ..cubicTo(-.05, .07, -.05, -.07, .065, -.135)
+          ..close();
+      case ElementTile.salt:
+        sign
+          ..addOval(Rect.fromCircle(center: Offset.zero, radius: .115))
+          ..moveTo(-.115, 0)
+          ..lineTo(.115, 0);
+      case ElementTile.phosphorus:
+        sign
+          ..moveTo(0, -.165)
+          ..lineTo(-.10, -.03)
+          ..lineTo(.10, -.03)
+          ..close()
+          ..moveTo(0, -.03)
+          ..lineTo(0, .19)
+          ..moveTo(-.084, .045)
+          ..lineTo(.084, .045)
+          ..moveTo(-.084, .13)
+          ..lineTo(.084, .13);
+      case ElementTile.sulfur:
+        sign
+          ..moveTo(0, -.155)
+          ..lineTo(-.095, -.005)
+          ..lineTo(.095, -.005)
+          ..close()
+          ..moveTo(0, -.005)
+          ..lineTo(0, .155)
+          ..moveTo(-.075, .085)
+          ..lineTo(.075, .085);
+      case ElementTile.copperOre:
+      case ElementTile.mercury:
+        final mercury = tile == ElementTile.mercury;
+        if (mercury) {
+          sign
+            ..moveTo(-.09, -.16)
+            ..cubicTo(-.09, -.06, .09, -.06, .09, -.16);
+        }
+        sign
+          ..addOval(
+            Rect.fromCircle(
+              center: Offset(0, mercury ? 0 : -.06),
+              radius: mercury ? .085 : .10,
+            ),
+          )
+          ..moveTo(0, mercury ? .085 : .04)
+          ..lineTo(0, .195)
+          ..moveTo(-.075, .135)
+          ..lineTo(.075, .135);
+      default:
+        break;
+    }
+    canvas.drawPath(sign, pen);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_ElementSign old) => old.tile != tile;
+}
+
+class _SaltGlyph extends StatelessWidget {
+  const _SaltGlyph(this.hits);
+  final int hits;
+
+  @override
+  Widget build(BuildContext context) => CustomPaint(
+    foregroundPainter: _ElementSign.forTile(context, ElementTile.salt),
+    child: FractionallySizedBox(
+      alignment: const Alignment(-.6, .72),
+      widthFactor: .82,
+      heightFactor: .72,
+      child: Image.asset(
+        AppAssets.salt(hits),
+        fit: BoxFit.contain,
+        excludeFromSemantics: true,
+      ),
+    ),
+  );
+}
+
+class _Reflection extends CustomPainter {
+  _Reflection(this.from, this.to, this.pitch, this.progress)
+    : super(repaint: progress);
+  final Animation<double>? progress;
+  final Offset from, to;
+  final double pitch;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final pen = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round;
+    final direction = (to - from) / (to - from).distance;
+    for (final (width, color) in [
+      (.065, Colors.white),
+      (.032, const Color(0xff516778)),
+    ]) {
+      pen
+        ..color = color
+        ..strokeWidth = pitch * width;
+      canvas.drawLine(
+        from + direction * pitch * .32,
+        to - direction * pitch * .38,
+        pen,
+      );
+      canvas.drawArc(
+        Rect.fromCircle(center: to, radius: pitch * .39),
+        math.pi * .27,
+        math.pi * 1.46,
+        false,
+        pen,
+      );
+    }
+    if (progress case final animation?) {
+      final t = const Interval(.26, .82).transform(animation.value);
+      if (t <= 0 || t >= 1) return;
+      final at = Offset.lerp(from, to, t)!;
+      final radius = pitch * .21 * math.sin(math.pi * t);
+      canvas.save();
+      canvas.translate(at.dx, at.dy);
+      canvas.scale(radius);
+      canvas.drawPath(
+        _ImpactLight.star,
+        pen
+          ..strokeWidth = .20
+          ..color = const Color(0xff516778),
+      );
+      canvas.drawPath(
+        _ImpactLight.star,
+        pen
+          ..style = PaintingStyle.fill
+          ..color = Colors.white,
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_Reflection old) =>
+      old.from != from ||
+      old.to != to ||
+      old.pitch != pitch ||
+      old.progress != progress;
+}
+
+class _CardArrow extends CustomPainter {
+  const _CardArrow(this.start, this.end, this.pitch);
+  final Offset start, end;
+  final double pitch;
+  @override
+  void paint(Canvas canvas, Size size) {
+    final direction = (end - start) / (end - start).distance;
+    final across = Offset(-direction.dy, direction.dx);
+    final tip = end;
+    final neck = tip - direction * (pitch * .28);
+    final tail = start + direction * (pitch * .30);
+    final arrow = Path()
+      ..addPolygon([
+        tail - across * (pitch * .045),
+        neck - across * (pitch * .045),
+        neck - across * (pitch * .145),
+        tip,
+        neck + across * (pitch * .145),
+        neck + across * (pitch * .045),
+        tail + across * (pitch * .045),
+      ], true);
+    canvas.drawPath(
+      arrow,
+      Paint()
+        ..color = paper
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = pitch * .065,
+    );
+    canvas.drawPath(arrow, Paint()..color = rust);
+  }
+
+  @override
+  bool shouldRepaint(_CardArrow old) =>
+      start != old.start || end != old.end || pitch != old.pitch;
+}
+
+void _paintGuideHand(
+  Canvas canvas,
+  Size size,
+  Artwork artwork,
+  Offset target,
+  double pitch,
+  List<Offset> occupied, {
+  HintTail? tail,
+}) {
+  const sides = {
+    HintTail.top: Offset(0, 1),
+    HintTail.left: Offset(1, 0),
+    HintTail.right: Offset(-1, 0),
+    HintTail.bottom: Offset(0, -1),
+  };
+  for (final side in sides.entries) {
+    if (side.key == tail) continue;
+    final direction = side.value;
+    final center = target + direction * (pitch * .84);
+    final vertical = direction.dx == 0;
+    final bounds = Rect.fromCenter(
+      center: center,
+      width: pitch * (vertical ? .36 : .62),
+      height: pitch * (vertical ? .62 : .36),
+    );
+    if (!(Offset.zero & size).contains(bounds.topLeft) ||
+        !(Offset.zero & size).contains(bounds.bottomRight) ||
+        occupied.any(
+          (cell) => bounds.overlaps(
+            Rect.fromCenter(center: cell, width: pitch, height: pitch),
+          ),
+        )) {
+      continue;
+    }
+    final tip = target + direction * (pitch * .56);
+    canvas.save();
+    canvas.translate(tip.dx, tip.dy);
+    canvas.rotate(direction.direction - math.pi / 2);
+    artwork.paint(canvas, Art.hand, scale: pitch / 100);
+    canvas.restore();
+    return;
+  }
+}
+
+class _InkPath extends CustomPainter {
+  const _InkPath(
+    this.points,
+    this.tail,
+    this.occupied,
+    this.filling,
+    this.pitch,
+    this.artwork,
+  );
+  final List<Offset> points;
+  final HintTail? tail;
+  final List<Offset> occupied;
+  bool get guide => tail != null;
+  final bool filling;
+  final Artwork artwork;
+  final double pitch;
+  @override
+  void paint(Canvas c, Size s) {
+    if (points.isEmpty) return;
+    final pen = Paint()
+      ..color = guide ? rust.withValues(alpha: .72) : ink
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeWidth = guide ? 2.8 : 4;
+    if (points.length > 1) {
+      final line = Path()..moveTo(points.first.dx, points.first.dy);
+      for (var i = 1; i < points.length; i++) {
+        final end = filling && i == points.length - 1
+            ? Offset.lerp(points[i - 1], points[i], .36)!
+            : points[i];
+        line.lineTo(end.dx, end.dy);
+      }
+      c.drawPath(line, pen);
+    }
+    final guidedTap = guide && points.length == 1;
+    c.drawCircle(points.first, pitch * (guidedTap ? .41 : .23), pen);
+    if (guide) {
+      _paintGuideHand(c, s, artwork, points.first, pitch, occupied, tail: tail);
+    }
+    if (guide && !filling && points.length > 1) {
+      final a = points.first, b = points[1], delta = b - a;
+      final dir = delta / delta.distance,
+          mid = a + delta * .52,
+          perp = Offset(-dir.dy, dir.dx);
+      c.drawLine(mid, mid - dir * 9 + perp * 5, pen);
+      c.drawLine(mid, mid - dir * 9 - perp * 5, pen);
+    }
+  }
+
+  @override
+  bool shouldRepaint(_InkPath old) => true;
+}

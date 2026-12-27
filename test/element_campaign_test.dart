@@ -30,6 +30,33 @@ void main() {
     ...playable.puzzles.where((p) => p.elements.hasCompanion),
   ];
 
+  test('a prepared cascade belongs to its unchanged deal and plays once', () {
+    final puzzle = playable.puzzles[235];
+    final deal = ElementDeal(puzzle);
+    final other = ElementDeal(puzzle);
+    final route = 'B2 G2 G5 B5 B2'.split(' ').map(deal.size.parseCell).toList();
+    final prepared = deal.prepareMove(route)!;
+    expect(prepared.stroke.cascades, isTrue);
+    expect(other.playPrepared(prepared), isFalse);
+    expect(other.play(route), isTrue);
+    route.clear();
+    expect(deal.playPrepared(prepared), isTrue);
+    expect(deal.playPrepared(prepared), isFalse);
+    expect(deal.board, other.board);
+    expect(deal.progress, other.progress);
+    expect(deal.moves, 1);
+  });
+
+  test('reserve placement invalidates a pending move', () {
+    final deal = ElementDeal(playable.puzzles[235]);
+    final pending = deal.prepareMove(deal.options().first.path)!;
+    final cell = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
+    deal.board[cell] = ElementTile.fool;
+    expect(deal.playPrepared(pending), isFalse);
+    expect(deal.moves, 0);
+    expect(deal.board[cell], ElementTile.fool);
+  });
+
   test('every Salt goal requires grains from refills', () {
     for (final puzzle in variants) {
       final deal = ElementDeal(puzzle);

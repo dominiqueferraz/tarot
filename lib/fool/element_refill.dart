@@ -1,0 +1,249 @@
+part of 'element_deal.dart';
+
+extension _ElementRefillSupply on ElementDeal {
+  bool _saltLane(int column) {
+    if (_mixedRefill) {
+      final leftBank = column * 2 < size.columns;
+      return leftBank == (level.seed + _saltArrivals ~/ 2).isEven;
+    }
+    final lane = column % 4;
+    return lane == 1 || lane == 2;
+  }
+
+  ElementTile _refillTile(ElementTile element, int slot) {
+    if (level.stagedRefills) {
+      _elementSupply.update(element, (count) => count + 1);
+    }
+    if (!_mixedRefill) return element;
+    if (element == ElementTile.salt) _saltArrivals++;
+    final draw = ((_seed >>> 24) + slot * 3) % 8;
+    return switch (element) {
+      ElementTile.salt when draw == 0 => ElementTile.crystal,
+      ElementTile.salt when draw <= 3 => ElementTile.semi,
+      ElementTile.sulfur when draw == 0 => ElementTile.kindled,
+      ElementTile.sulfur when draw <= 2 => ElementTile.kindling,
+      ElementTile.copperOre when draw == 0 => ElementTile.copperIngot,
+      ElementTile.copperOre when draw <= 2 => ElementTile.moltenCopper,
+      _ => element,
+    };
+  }
+
+  ElementTile _arrival(int x, int grains, int blanks, int sulfur, int copper) {
+    arrivals++;
+    final columnDraw = _columnArrivals[x]++;
+
+    _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
+    if (_legacyPowerRules) {
+      if (arrivals == level.foolArrival) return ElementTile.fool;
+      if (arrivals == level.popessArrival) return ElementTile.popessRow;
+      if (arrivals == level.loversArrival) return ElementTile.lovers;
+      if (arrivals == level.popeArrival) return ElementTile.pope;
+      if (arrivals == level.emperorArrival) return ElementTile.emperor;
+      if (arrivals == level.empressArrival) return ElementTile.empress;
+      if (arrivals == level.magicianArrival) return ElementTile.magician;
+    }
+    final sulfurEvery = _goalRefillInterval(
+      ElementTile.sulfur,
+      level.sulfurEvery,
+    );
+    final sulfurStock = _sulfurStock;
+    if (sulfurEvery > 0 &&
+        _remainingElementSupply(ElementTile.sulfur) > 0 &&
+        (sulfurStock == null || sulfur < sulfurStock) &&
+        (columnDraw + x * 2) % sulfurEvery == 0) {
+      return _refillTile(ElementTile.sulfur, x);
+    }
+    final saltLane = _saltLane(x);
+    final saltEvery = _goalRefillInterval(ElementTile.salt, level.saltEvery);
+    if (saltEvery > 0 &&
+        _remainingElementSupply(ElementTile.salt) > 0 &&
+        saltLane &&
+        grains < _saltStock &&
+        (columnDraw + x) % saltEvery < (_mixedRefill ? 1 : 2)) {
+      return _refillTile(ElementTile.salt, x);
+    }
+    final phosphorusEvery = _goalRefillInterval(
+      ElementTile.phosphorus,
+      level.phosphorusEvery,
+    );
+    if (phosphorusEvery > 0 &&
+        (columnDraw + 3 * x + 2) % phosphorusEvery == 0) {
+      return ElementTile.phosphorus;
+    }
+    final antimonyEvery = _goalRefillInterval(
+      ElementTile.antimony,
+      level.antimonyEvery,
+    );
+    if (antimonyEvery > 0 && (columnDraw + x + 1) % antimonyEvery == 0) {
+      return ElementTile.antimony;
+    }
+    if (level.silverEvery > 0 &&
+        (columnDraw + 2 * x + 2) % level.silverEvery == 0) {
+      return ElementTile.silver;
+    }
+    if (level.tinEvery > 0 && (columnDraw + 3 * x + 1) % level.tinEvery == 0) {
+      return ElementTile.tin;
+    }
+    if (level.copperEvery > 0 &&
+        _remainingElementSupply(ElementTile.copperOre) > 0 &&
+        (!_mixedRefill || copper < 3) &&
+        (columnDraw + x) % level.copperEvery == 0) {
+      return _refillTile(ElementTile.copperOre, x);
+    }
+    final suit = ElementTile.values[(_seed >> 16) % 4];
+    if (level.maxRank > 0) {
+      if (arrivals % 23 == 17 && _ranksInRefill.isNotEmpty) {
+        final draw = _seed >> 20;
+        return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
+      }
+      final needsBlank =
+          lesson == null &&
+          blanks == 0 &&
+          level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
+      if (blanks < blankLimit &&
+          (needsBlank ||
+              (level.saltEvery == 0 || saltLane) && arrivals % 11 == 5)) {
+        return ElementTile.blank;
+      }
+    }
+    if (level.saltEvery > 0 && !saltLane && columnDraw % 6 != 5) {
+      return ElementTile.values[(level.seed + x ~/ 4) % 4];
+    }
+    return suit;
+  }
+
+  void _reduceReadyShapes(
+    Set<int> incoming,
+    ElementStroke previous,
+    bool strict,
+  ) {
+    if (incoming.isEmpty) return;
+    for (final shape in outlines) {
+      if (!strict && !shape.diamond && !previous.isShape && moves % 3 == 0) {
+        continue;
+      }
+      final first = board[shape.path.first];
+      if (!first.pip ||
+          !shape.path.every((i) => board[i] == first) ||
+          _blocked(shape)) {
+        continue;
+      }
+      for (final cell in shape.path.take(4)) {
+        if (!incoming.contains(cell)) continue;
+        board[cell] =
+            ElementTile.values[(first.index + 1 + (_seed + cell) % 3) % 4];
+        break;
+      }
+    }
+  }
+
+  void _reduceFollowUpSquares(List<ElementTile> before) {
+    final exceptions = moves <= legacyFollowUpMoves
+        ? 1
+        : switch (puzzle.id) {
+            '003' => 8,
+            '005' || '008' => 4,
+            '009' => 6,
+            final id when id.compareTo('010') <= 0 => 5,
+            _ => 1,
+          };
+    if ((_seed >>> 8) % 20 < exceptions) return;
+    for (final shape in outlines) {
+      if (shape.diamond || !_matching(shape)) continue;
+      for (final cell in shape.path.take(4)) {
+        final pip = board[cell];
+        if (!pip.pip || pip == before[cell] || rooted.contains(cell)) continue;
+        for (var step = 1; step <= 3; step++) {
+          board[cell] = ElementTile.values[(pip.index + step) % 4];
+          if (!outlines.any((o) => o.path.contains(cell) && _matching(o))) {
+            break;
+          }
+          board[cell] = pip;
+        }
+        if (board[cell] != pip) break;
+      }
+    }
+  }
+
+  void _supportShortTraces(Set<int> incoming) {
+    if (!incoming.any((i) => board[i].pip)) return;
+    var pairs = 0;
+    for (final (i, tile) in board.indexed) {
+      if (!tile.pip && !tile.traceableElement) continue;
+      for (final j in size.neighbours(i)) {
+        if (j > i && _extends([i], j) && ++pairs >= 4) return;
+      }
+    }
+    if (outlines.any(_matching)) return;
+    for (final cell in incoming) {
+      final original = board[cell];
+      if (!original.pip || rooted.contains(cell)) continue;
+      final adjacent = size.neighbours(cell);
+      if (adjacent.any((i) => _extends([cell], i))) continue;
+      for (final i in adjacent) {
+        if (!board[i].pip) continue;
+        board[cell] = board[i];
+        if (!outlines.any(_matching)) return;
+        board[cell] = original;
+      }
+    }
+  }
+
+  bool _joinsElement(int cell) {
+    final tile = board[cell].base;
+    return (tile.traceableElement ||
+            tile == ElementTile.silver ||
+            tile == ElementTile.tin ||
+            tile == ElementTile.antimony) &&
+        size.neighbours(cell).any((i) => board[i].base == tile);
+  }
+
+  void _limitRefills(Set<int> incoming) {
+    for (final cell in incoming) {
+      final x = size.columnOf(cell);
+      final run = _columnRuns[x];
+      var tile = board[cell].base;
+      final avoid =
+          !_mixedWave &&
+              _uniformMoves.count >= 2 &&
+              (_waveTile == null || _waveTile == _uniformMoves.tile) &&
+              cell == incoming.last
+          ? _uniformMoves.tile
+          : null;
+      final repeatsSalt =
+          tile == ElementTile.salt && _repeatedSalt.contains(cell);
+      final repeated =
+          (tile.pip ||
+              tile.element ||
+              tile.isPhosphorus ||
+              tile.isCopper ||
+              tile == ElementTile.silver ||
+              tile == ElementTile.tin ||
+              tile == ElementTile.antimony) &&
+          (repeatsSalt || tile == avoid || run.tile == tile && run.count >= 4);
+      if (repeated || _pairCooldown && _joinsElement(cell)) {
+        if (level.stagedRefills && _elementSupply.containsKey(tile)) {
+          _elementSupply.update(tile, (n) => n - 1);
+          if (tile == ElementTile.salt) _saltArrivals--;
+        }
+        var next = (_seed + cell + moves) % 4;
+        while (ElementTile.values[next] == tile ||
+            ElementTile.values[next] == avoid ||
+            run.count >= 4 && run.tile == ElementTile.values[next]) {
+          next = (next + 1) % 4;
+        }
+        board[cell] = tile = ElementTile.values[next];
+      }
+      if (tile == ElementTile.salt) _saltThisMove.add(cell);
+      _columnRuns[x] = (
+        tile: tile,
+        count: run.tile == tile ? run.count + 1 : 1,
+      );
+      _waveTile ??= tile;
+      if (_waveTile != tile) _mixedWave = true;
+    }
+    if (elementCooldown && !_pairCooldown && !_pairThisMove) {
+      _pairThisMove = incoming.any(_joinsElement);
+    }
+  }
+}
