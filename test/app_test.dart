@@ -443,6 +443,7 @@ void main() {
         ElementTile.mirror,
         ElementTile.cogwheel,
         ElementTile.bell,
+        ElementTile.popessColumn,
       ])
         AppAssets.board(tile),
       for (final landscape in StoryLandscape.values)
