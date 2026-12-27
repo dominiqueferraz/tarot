@@ -409,6 +409,7 @@ final class BoardUiHarness {
     for (final goal in deal.level.goals.entries) {
       final count = switch (goal.key) {
         ElementTile.ink => deal.stains.length,
+        ElementTile.vine => deal.vines.length,
         ElementTile.fence => deal.fences.length,
         _ => (goal.value - (deal.progress[goal.key] ?? 0)).clamp(0, goal.value),
       };

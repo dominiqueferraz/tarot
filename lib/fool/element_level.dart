@@ -114,13 +114,16 @@ enum ElementTile {
   mirror('?'),
   bell('|'),
   fence('fence'),
-  ink('ink');
+  ink('ink'),
+  vine('vine');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
-  bool get growingObstacle => this == fence || this == ink;
+  bool get canHoldVine =>
+      pip || numbered || blankCard || traceableElement || this == magician;
+  bool get growingObstacle => this == fence || this == ink || this == vine;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
   bool get directional => this == shield || this == cogwheel || this == mirror;
@@ -390,9 +393,22 @@ class ElementLevel {
       }
     }
     if (tiles.any((t) => t.growingObstacle) ||
+        (goals[ElementTile.vine] ?? vines.length) != vines.length ||
         (goals[ElementTile.fence] ?? fences.length) != fences.length ||
         (goals[ElementTile.ink] ?? stains.length) != stains.length) {
       throw const FormatException('Obstacle goals must match the opening.');
+    }
+    if (vines.length != ((data['vines'] as List?)?.length ?? 0) ||
+        vines.any(
+          (i) =>
+              !tiles[i].canHoldVine ||
+              tiles[i] == ElementTile.press ||
+              stains.contains(i) ||
+              i == start ||
+              i == homeCell ||
+              i == secondStart,
+        )) {
+      throw const FormatException('Vines need distinct uncovered cards.');
     }
     if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
       throw const FormatException('Ink needs a free suit card.');

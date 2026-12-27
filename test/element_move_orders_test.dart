@@ -4,7 +4,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
-import 'package:tarot_squared/fool/vine_trial_catalog.dart';
 
 import 'blind_calibration.dart';
 import 'blind_player.dart';
@@ -12,7 +11,6 @@ import 'chariot_replays.dart';
 import 'companion_replays.dart';
 import 'element_campaign_probe.dart';
 import 'element_replays.dart';
-import 'vine_replays.dart';
 
 typedef _OrderSwap = ({
   int turn,
@@ -23,15 +21,16 @@ typedef _OrderSwap = ({
 });
 
 final _refillOrders = {
-  '200': elementReplays['200']!['alternate']!,
-  '192': elementReplays['192']!['saved']!,
-  '153': elementReplays['153']!['alternate']!,
-  '148': companionReplays['148']![2],
-  '114': elementReplays['114']!['alternate']!,
-  '083': elementReplays['083']!['recovery']!,
-  '082': elementReplays['082']!['alternate']!,
+  '084': 'B8 C8 C7 D7;D7 D6 E6 F6;B8;B5;A6;F2 E2 D2 D3;F1 E1 D1 D2 E2 E3;E8 E7;C1 G1 G3 C3 C1;E1 F1 F2 F3;F3 F4;F4 F5 F6;C5 C6 B6 B7 B8 C8;G8 G7 F7 E7 E8 F8;B8 B7 A7 A6 B6 C6;C6',
+  '090': 'D2;F1 F2;D3;E1 E2 D2 D3 E3 F3;D2 D1 E1 F1;F3;D1 D2 E2 F2 F3 G3;D1 D2 E2 E3 E4 E5;D1 E1 F1 F2 E2 D2;D2;C5;E1 F2 E3 D2 E1',
+  '098': elementReplays['098']!['recovery']!,
   '140': elementReplays['140']!['withPower']!,
   '099': elementReplays['099']!['sixesFirst']!,
+  '153': elementReplays['153']!['rankFirst']!,
+  '163': elementReplays['163']!['withFool']!,
+  '165': elementReplays['165']!['saltFirst']!,
+  '198': 'B3 A3;G3 H3 G4 F4 E4 E5 D5;E1 G1 G5 E5 E1;E3;H3 H4 H5 G5;E5 E4 F4 G4 G3 H3 H4;E6;C2 D2 E2;D2;B2 C2 D2 D1 E1 F1 G1;E2 D2;G1;B7;H4;F1 F2 G2 G3 G4 G5 G6;G7;F5 G5 G7 F7 F5;C3 D4 C5 B4 C3;D2 D3 C3 B3 A3 A4 B4;B5',
+  '200': elementReplays['200']!['alternate']!,
   '225': 'D2 D3;E4;C3 B3 B4 A4 A5 B5;E4;C5;E4 G4 G6 E6 E4;F7;C5 B5',
   '133': 'E6 F7 E8 D7 E6;C2 D2 D1 E1 F1 G1;G1;F4 F3 F2 G2 G1 F1;F1 G1;B7 C7 C8 B8 B7;F4;B5 B4',
   '106': 'D6 D5;D3 D2;D4 D3;D4 D3;D2 D3;E1 F1 F5 E5 E1;A2 B2 B3;E4 E3 E2 E1;E2 E1;F2 E2 E3;D3 G3 G5 D5 D3;A2 B2 C2 C3 C4;A6;C3 D3 D5 C5 C3;B1 C2 B3 A2 B1',
@@ -73,15 +72,11 @@ final _refillOrders = {
   '070': 'G6 F6 F5;F5 F4;D2 D1 E1 E2;B2 B1 C1 D1;B3;F4 F3;F3 F2 F1;C4;A2 A1 B1 C1;C1 D1;D1 E1 F1;D3 D4 C4 C5;C1 C2 D2 D3;B1 C1 C2 B2 B1;C3 B3 A3 A4;G5;F6 E6 E5 E4;D1 E1 E5 D5 D1',
   '071': 'E1 D1 D2 D3 D4;C3 B3;F2;D1 E1;A3 D3 D6 A6 A3;B3 A3;A3 A2 A1 B1 C1;C1;A1;D3 E4 D5 C4 D3;E2 D2 C2 B2 B3;B3',
   '074': 'G4;F8 F7 F6;E7;G4;D6 C6;G6 F6;B4 B3;D2 D1 C1;C3 B3 B2 B1;D6 D5;B2 B1 C1 D1 E1;D3 E3 E4 D4 D3;H1 H2 G2 F2 F3;G3',
-  '084': 'B8 C8 C7 D7;D7 D6 E6 F6;B8;B5;A6;B6 B5 C5;C1 B1 B2 C2 D2 D3;D3;G2 F2 F3;F3 F4;F1 E1;D2 C2 B2 B3 A3 A2;A3;E3;F4 F3;F3 F4;C2 C1 D1 E1 F1 F2;B2 B1 C1 C2 C3 B3;F2;A2 B2 B6 A6 A2;F4 G4 G5;G5 G6 F6',
   '087': 'C5 C4 B4;A4;E1 E2;E1 D1;D3 E3 E5 D5 D3;D2 C2 B2 A2;D1 C1 B1 A1 A2 A3 A4;A3 A2;A4;E5;D3 D2 E2',
-  '090': 'E3;F4;B3 B4 C4;F4 F3;F4 F3;D4;E1 E2 F2;D1 D2 E2;E1 F1 F3 E3 E1;E5 E4 D4;G4 G3;C2;D3 D2 E2 E1 D1 C1;C2;C5;D3 D4 C4;C3;C4;D1 E1 E2 D2 D1;D4 C4 C5;E1 D1 D2 D3 D4 C4;D2 G2 G3 D3 D2;D2 D3 C3 B3 B2;B3',
   '091': 'B4 A4;D2 E2;B3 B4;F2 F3;E6 E5;D3 D2;B2 B3;E3 E4;D1 D2;B3 B4;D4;E5 F6 E7 D6 E5;E2 F2 F5 E5 E2;D6 C6 B6;C1 D1 D2 E2;E1 E2 D2 C2;A4;B3 B4;B2 B3;B2 C2 C3 B3;B3;E4 E3 E2 F2 F3;F3;F6;D4 E4 E3 E2 D2;C3;D6',
   '094': 'B4 A4 A3;F3;E5 E4 E3 E2 D2 D1;D2;B4;F7;G6 G5 G4 F4 F3 E3 E2;E3;E5 E4 E3 E2 D2 D1 C1;C2;G5;E4 D4 D3 E3 F3 F4 F5;D2 E2 E4 D4 D2;D7 E7;D7 E7;B1 A1;D7 E7;D1 D2 C2 B2;B2',
   '095': 'C4 D4;C3 D3;C1 D1;D1 E1 E2 E3;E2 E1;E3;F2 F3 E3 D3;F2 E2 E3 F3;C2 D2 D1 E1;D3;E4;D5;E2 E3 D3 C3;C3',
   '096': 'E7 E6 D6 D5 D4;D4;B4 C4 D4 D5 E5;B2 C2 C4 B4 B2;E5;E1 D1 C1;C6 D6;D2;D3 D2;D2;B5;A7 B7 C7;C1 E1 E3 C3 C1;C1 C2 D2;B3 B2 C2 C1 B1;D1;E4 E3 E2 F2 F1;F2;F3 E3 E2 E1 D1;D1;D3 D2 E2 E1 F1;E6;F2',
-  '097': elementReplays['097']!['recovery']!,
-  '098': elementReplays['098']!['goalFirst']!,
   '102': elementReplays['102']!['recovery']!,
   '103': 'D1 D2;D1 D2;B3 B4 C4;D1 C1;C3 C4 C5 C6;B1 C1 C2;B1 C1;C1 B1;D4 D5 D6 E6;E3 D3;C2 D2 D4 C4 C2;C4 B4;B4 C4',
   '104': 'B2;F6;H2 G2;H3 G3;D1 E1 F1;E1 F1;E1 F1;A4 B4 B5 A5 A4;B1 B2 B3;F1 E1;D2 E2;D1 C1;H2 G2 G1;A3 B3 B4 A4 A3;A4 B4',
@@ -99,16 +94,13 @@ final _refillOrders = {
   '156': 'E4 G4 G6 E6 E4;D4;E1;E2 E3 D3 D4 C4;C4;D1 C1 B1 A1 A2;A2;B5',
   '158': 'B6 B5 C5 C6 C7 D7 D6;D6 D5;C7 F4;D5 D6 E6 E5 E4;D7;E7;D5 E6 D7 C6 D5;E4 D4 D3 D2;C6;B7;C2 C3;D6 E6 E5 E4 E3 E2 E1;E6;D2 C2 C3 B3;B3 A3 A2',
   '162': elementReplays['162']!['earlySulfur']!,
-  '163': elementReplays['163']!['withFool']!,
   '164': elementReplays['164']!['alternate']!,
-  '165': elementReplays['165']!['alternate']!,
   '166': 'D4;B3 F3 F7 B7 B3;C5;D7 D6 D5 C5 B5 B6;B6;A3 D3 D6 A6 A3;G2 G3;F5 F4 F3;A4;B1 E1 E6 B6 B1;A4;D3 D4 C4 C5;B4 C4 C3;F5 G5 G7 F7 F5;D1 E1 E2 D2 D1;F7;A6;E3 F3 F2;D3 G3 G7 D7 D3',
   '170': 'F4;C6 E6 E7 C7 C6;E6 F6 G6;D2;B6 D6 D7 B7 B6;E4 D4;D1 E1 E2 E3 E4 E5 D5;D5;F5 G5 G4;A6 A7 B7 C7 C6;D4 C4 C5;D1 C1',
   '178': companionReplays['178']![1],
   '180': 'E3 G3 G6 E6 E3;F2 G2;E1 F1;E1 F1;D1 E1 E2 D2 D1;E2 D2;A4 A5;A4 A3;G6 F6 F7 E7;F1 E1 E2',
   '189': 'G6 B6;F6;D6 E6 E7 D7 D6;E7;E2 F2;C5 D6 C7 B6 C5;E1;F5 G5 G4;E3 F3 F6 E6 E3;F4 F5 F6;D1;F6;F1 G1 G2;G2;G2;E2 F2 F6 E6 E2;B6 C6 D6;E2',
   '191': 'E4;E3 G5 E7 C5 E3;A7 B7;D6;D2 E3 D4 C3 D2;C2 D2 D1;B2 B3',
-  '198': 'C2 E2 E3 C3 C2;D2 E2 E1;E3;C1 F1 F3 C3 C1;C7 D7;E7;G1 F1 E1 E2;H4 H3;B6;C2 B2 B1 C1 D1 E1 E2;H4 H5 G5 G6;H3;E2;B2 E2 E6 B6 B2;E4 F4 F5 F6;B2 F2 F3 B3 B2;G3 F3 F4 F5 G5 F6;H2 G2 G1 F1 F2 E2 D2;F2;F3 E3 E2;B1 F1 F3 B3 B1;E1 E2 E3 F3 F4 G4;D2 E2 E1 F1 F2 F3 E3;H3;G5 G4 G3;B4 B3;B6 B5 B4 B3;C7 B7;A5 C5 C6 A6 A5;F6 E6 D5',
   '216': 'C2;B3 A3;B4 B3 C3 D3 D2 E2 E3;E6;B2 C2;C6;C4 B4 B3',
   '217': 'C4;F1 E1 E2 D2 D3;D3;C2;B3;D2 F4 D6 B4 D2;B4 D4 D5 B5 B4;F6;F4;D1 F1 F3 D3 D1',
   '228': companionReplays['228']![1],
@@ -119,9 +111,7 @@ class _MoveOrders {
   _MoveOrders(this.puzzle);
   final PuzzleDefinition puzzle;
   late final reference = _parse(
-    (puzzle.elements.vines.isEmpty
-            ? _refillOrders[puzzle.id]
-            : vineReplays[puzzle.id]!['clear']) ??
+    _refillOrders[puzzle.id] ??
         chariotMoveOrders[puzzle.id] ??
         companionMoveOrders[puzzle.id] ??
         companionReplays[puzzle.id]?.first ??
@@ -265,11 +255,7 @@ class _MoveOrders {
     if (companionReplays[puzzle.id] case final routes?) {
       yield* routes.map(_parse);
     } else {
-      for (final entry
-          in (puzzle.elements.vines.isEmpty
-                  ? elementReplays
-                  : vineReplays)[puzzle.id]!
-              .entries) {
+      for (final entry in elementReplays[puzzle.id]!.entries) {
         if (entry.key != 'loss') yield _parse(entry.value);
       }
     }
@@ -416,19 +402,6 @@ void main() {
   final catalog = PuzzleCatalog.parse(
     File(PuzzleCatalog.assetPath).readAsStringSync(),
   );
-  final trial = vineTrialCatalog(
-    File(PuzzleCatalog.assetPath).readAsStringSync(),
-  );
-  for (final puzzle in trial.puzzles.where(
-    (p) => p.elements.vines.isNotEmpty,
-  )) {
-    test('vine trial ${puzzle.id} allows different winning orders', () {
-      final audit = _MoveOrders(puzzle)..check();
-      expect(audit.unverifiedTurns, isEmpty);
-      expect(audit.swap, isNotNull);
-      audit.checkGoalOrder();
-    });
-  }
   final rows = <String>[], routes = <String>[];
   for (final puzzle in catalog.puzzles) {
     test('${puzzle.id} clears with different free-play move orders', () {

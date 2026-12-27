@@ -369,6 +369,7 @@ class ElementDeal {
               .neighbours(c)
               .where(
                 (i) =>
+                    !vines.contains(i) &&
                     !stains.contains(i) &&
                     board[i].pip &&
                     !rooted.contains(i) &&
@@ -645,7 +646,7 @@ class ElementDeal {
   }
 
   bool _extends(List<int> path, int cell) {
-    if (stains.contains(cell)) return false;
+    if (vines.contains(cell) || stains.contains(cell)) return false;
     final first = board[path.first], next = board[cell];
     if (next == ElementTile.wild) {
       return first.pip ||
@@ -1154,7 +1155,10 @@ class ElementDeal {
     if (tile == ElementTile.justice && path.length == 1) {
       final upgrades = {
         for (final (i, card) in board.indexed)
-          if (card.numbered && card.rank < level.maxRank && !rooted.contains(i))
+          if (card.numbered &&
+              card.rank < level.maxRank &&
+              !vines.contains(i) &&
+              !rooted.contains(i))
             i: card.grown!,
       };
       return upgrades.isEmpty
@@ -1201,7 +1205,7 @@ class ElementDeal {
       if (tile == ElementTile.emperor) {
         final cards = {
           for (var i = 0; i < board.length; i++)
-            if (board[i].numbered) i,
+            if (board[i].numbered && !vines.contains(i)) i,
         };
         return cards.isEmpty
             ? null
@@ -1210,7 +1214,8 @@ class ElementDeal {
       if (tile == ElementTile.empress) {
         final targets = {
           for (final cell in size.neighbours(start))
-            if (!rooted.contains(cell) &&
+            if (!vines.contains(cell) &&
+                !rooted.contains(cell) &&
                 board[cell].rank < math.max(6, level.maxRank) &&
                 board[cell].grown != null)
               cell,
@@ -1458,7 +1463,9 @@ class ElementDeal {
       return;
     }
     for (final i in size.neighbours(pips.last)) {
-      if (!fenced(pips.last, i) && board[i].acceptsTrace(board[pips.first])) {
+      if (!vines.contains(i) &&
+          !fenced(pips.last, i) &&
+          board[i].acceptsTrace(board[pips.first])) {
         yield i;
       }
     }
@@ -1853,7 +1860,10 @@ class ElementDeal {
         _restoreMove(incoming);
       }
     }
-    if (!finished && vineCount > 0 && vines.length == vineCount) _extendVine();
+    if (!finished && vineCount > 0 && vines.length == vineCount) {
+      _extendVine();
+      if (level.hasObstacleCounter) _countObstacles();
+    }
     if (moves == legacySaltMoves) {
       for (var i = 0; i < board.length; i++) {
         if (board[i] == ElementTile.legacySemi) board[i] = ElementTile.semi;
@@ -1867,6 +1877,9 @@ class ElementDeal {
   }
 
   void _countObstacles() {
+    if (level.goals[ElementTile.vine] case final opening?) {
+      progress[ElementTile.vine] = opening - vines.length;
+    }
     if (level.goals[ElementTile.fence] case final opening?) {
       progress[ElementTile.fence] = opening - fences.length;
     }
@@ -2073,9 +2086,10 @@ class ElementDeal {
       return;
     }
     for (var i = 0; i < board.length; i++) {
-      if (!board[i].pip || stains.contains(i)) continue;
+      if (!board[i].pip || vines.contains(i) || stains.contains(i)) continue;
       for (final j in size.neighbours(i)) {
         if (!fenced(i, j) &&
+            !vines.contains(j) &&
             !stains.contains(j) &&
             !rooted.contains(j) &&
             (board[j].pip || board[j] == ElementTile.blank)) {
@@ -2089,6 +2103,7 @@ class ElementDeal {
 
   void _restorePair({required bool preservePieces}) {
     for (var i = 0; i < board.length; i++) {
+      if (vines.contains(i)) continue;
       if (!board[i].pip && !(preservePieces && board[i].traceableElement)) {
         continue;
       }
@@ -2097,6 +2112,7 @@ class ElementDeal {
           .where(
             (j) =>
                 !fenced(i, j) &&
+                !vines.contains(j) &&
                 !masked.contains(j) &&
                 j != animalCell &&
                 j != homeCell &&
@@ -2163,6 +2179,7 @@ class ElementDeal {
       }
       return level.goals.entries.fold(travel, (total, goal) {
         final before = switch (goal.key) {
+          ElementTile.vine => goal.value - vines.length,
           ElementTile.fence => goal.value - fences.length,
           ElementTile.ink => goal.value - stains.length,
           _ => math.min(progress[goal.key] ?? 0, goal.value),

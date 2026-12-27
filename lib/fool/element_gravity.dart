@@ -362,6 +362,7 @@ extension _ElementGravity on ElementDeal {
             vineHits.contains(cell) ||
             size.neighbours(cell).any(holes.contains),
       );
+      if (level.hasObstacleCounter) _countObstacles();
       held.addAll(vines);
     }
     rooted.removeAll(holes);

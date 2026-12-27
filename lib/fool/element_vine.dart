@@ -11,11 +11,8 @@ extension OrchardVine on ElementDeal {
               !masked.contains(i) &&
               !rooted.contains(i) &&
               !presses.contains(i) &&
-              (tile.pip ||
-                  tile.numbered ||
-                  tile.blankCard ||
-                  tile.traceableElement ||
-                  tile == ElementTile.magician);
+              !stains.contains(i) &&
+              tile.canHoldVine;
         })
         .toSet()
         .toList();

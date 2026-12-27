@@ -422,7 +422,7 @@
   "orchardVine": "Trepadeiras",
   "orchardVineHint": "Remova os Paus ao lado da trepadeira para liberar a Copa.",
   "orchardVineOpen": "Use a Copa liberada para fechar o retângulo.",
-  "orchardVineRule": "Trepadeiras prendem as cartas e impedem traços e toques. Remova uma carta ao lado da trepadeira ou atinja o ramo com uma explosão para cortá-lo. Se nenhum ramo for cortado, um novo ramo cobre uma carta vizinha, dando preferência a metas pendentes.",
+  "orchardVineRule": "Trepadeiras prendem as cartas e impedem traços e toques. Remova uma carta ao lado da trepadeira ou atinja o ramo com uma explosão para cortá-lo. Se nenhum ramo for cortado, um novo ramo cobre uma carta vizinha, dando preferência a metas pendentes. Quando as trepadeiras forem um objetivo, liberte todas as cartas presas, inclusive as novas.",
   "orchardVineHeld": "Presa por uma trepadeira",
   "orchardFence": "Cerca",
   "orchardFenceHint": "Remova os Paus junto à cerca para abrir passagem.",

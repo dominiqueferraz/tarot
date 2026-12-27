@@ -210,9 +210,11 @@ class HelpProgress {
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
            if (mechanic != HelpMechanic.elementIce &&
+                   mechanic != HelpMechanic.elementFence &&
                    saved.contains(mechanic.name) ||
-               (mechanic == HelpMechanic.elementFence &&
-                   saved.contains("elementRoot")) ||
+               (mechanic == HelpMechanic.elementVine &&
+                   (saved.contains("elementRoot") ||
+                       saved.contains("elementFence"))) ||
                (mechanic == HelpMechanic.elementPopess &&
                    saved.contains("elementPriestess")))
              mechanic,

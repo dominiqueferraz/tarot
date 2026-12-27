@@ -56,11 +56,12 @@ extension ElementEscort on ElementDeal {
 
   Iterable<ElementStroke> _mothOpenings() sync* {
     for (final (i, tile) in board.indexed) {
-      if (!tile.pip || stains.contains(i)) continue;
+      if (!tile.pip || vines.contains(i) || stains.contains(i)) continue;
       for (final j in size.neighbours(i)) {
         if (!fenced(i, j) &&
             board[j].pip &&
             board[j] != tile &&
+            !vines.contains(j) &&
             !stains.contains(j)) {
           yield ElementStroke._(ElementMove.trace, [i, j], {i, j});
         }
@@ -107,7 +108,11 @@ extension ElementEscort on ElementDeal {
         continue;
       }
       for (final cell in flightSteps(trace.path.first)) {
-        if (stains.contains(cell) || fenced(cell, trace.path.first)) continue;
+        if (vines.contains(cell) ||
+            stains.contains(cell) ||
+            fenced(cell, trace.path.first)) {
+          continue;
+        }
         if (straightEscort &&
             !_straightStep(cell, trace.path.first, trace.path.last)) {
           continue;
@@ -142,6 +147,7 @@ extension ElementEscort on ElementDeal {
     for (final cell in size.neighbours(from)) {
       if (!board[cell].pip ||
           rooted.contains(cell) ||
+          vines.contains(cell) ||
           enclosedByFence(cell) ||
           distance(cell, target) >= distance(from, target)) {
         continue;
@@ -223,7 +229,7 @@ extension ElementEscort on ElementDeal {
       next - current == current - previous;
 
   bool _validEscort(List<int> path) {
-    if (_crossesFence(path)) return false;
+    if (path.any(vines.contains) || _crossesFence(path)) return false;
     final cards = <int>[];
     var flown = false;
     for (var i = 1; i < path.length; i++) {

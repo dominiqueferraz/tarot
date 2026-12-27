@@ -162,7 +162,7 @@ The earlier 200-board comparison in the next table predates the change to Shield
 | Popess | 066 | 32 | 37 | 21.1% | 23 |
 | Cracked | 071 | 17 | 30 | 17.6% | 21 |
 | Copper | 077 | 39 | 49 | 29.9% | 39 |
-| Fence (formerly roots) | 081 | 34 | 44 | 27.5% | 36 |
+| Vines | 081 | 34 | 44 | 27.5% | 36 |
 | Empress | 091 | 11 | 14 | 9.3% | 9 |
 | Press | 096 | 10 | 26 | 17.9% | 22 |
 | Iron | 102 | 36 | 42 | 30.2% | 42 |
@@ -202,7 +202,7 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 | Fool | 001–024 | 2 | 10 | 19/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
 | Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
 | Popess | 051–075 | 5 | 21 | 24/24 | Pair Shields with Mercury, then with walls and slides. |
-| Empress | 076–100 | 5 | 24 | 24/24 | Revisit fences alongside Copper and return to the press immediately. |
+| Empress | 076–100 | 5 | 24 | 24/24 | Revisit vines alongside Copper and return to the press immediately. |
 | Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
 | Pope | 121–140 | 5 | 20 | 19/19 | Combine Echo with Tin, Rite and the elephant. |
 | Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
@@ -251,7 +251,17 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Growing obstacle goals · 085, 125, 154 and 164
+### Campaign vines · 081–238
+
+Board versions 72 and 73 put [vines](../mechanics.md#playable-orchard) on all 44 former fence deals, including 11 companion journeys. Earlier saves keep their original boards until restart. Root Nursery (081) teaches the cut and the rectangle in two strokes. Espalier Wall (082) lets players choose between scoring Wands and stopping growth.
+
+The [goal replays](../../test/obstacle_goals_test.dart) track each trapped card until the board is clear. Pear Bench (085) starts at six and goes to seven, six, five, two and zero. The Pewter Cup (125) starts at seven and goes to eight, nine, six, four, one and zero. Neither goal can be cleared on the first move. Ink remains the obstacle goal on 154 and 164.
+
+All 240 deals met their individual bands with 94,437 wins from 122,880 simulated first attempts. In the separate sample of 128 average players, each deal with vines recorded winning cuts. Every win on 085 and 125 counted the mechanic once. The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative on every free reference turn of the 44 deals, a pair of scoring strokes playable in either order and two possible goal orders per deal. Human difficulty remains unmeasured.
+
+The [iPhone replay](../../integration_test/orchard_vines_test.dart) rejected a covered trace on 082 without spending a move, then grew four branches to seven. It cleared all 44 deals with the engraved deck. The [goal replay](../../integration_test/obstacle_goals_test.dart) followed all four counters from preview to victory on iPhone and Android. The [audio replay](../../integration_test/campaign_audio_test.dart) confirmed that holding or cancelling B5–B6 was silent and that committing the cut played the release sound.
+
+### Earlier growing obstacle goals · 085, 125, 154 and 164
 
 Board versions 70 and 71 add [live obstacle counters](../mechanics.md#playable-fool-prologue) on four deals. Existing saves keep their old goals and supplies until restart. [Pear Bench](03-the-empress.md) opens with six rails and [The Pewter Cup](05-the-pope.md) with seven. [The Beacon](06-the-lovers.md) starts with four stained squares and [The Iron Grille](07-the-chariot.md) with five.
 
@@ -261,7 +271,7 @@ All 240 deals met their difficulty bands with 94,385 wins from 122,880 simulated
 
 The [touch replay](../../integration_test/obstacle_goals_test.dart) cleared all four deals in English with the engraved deck on an iPhone 17e simulator and the Shared Tablet API 37 Android emulator. It checked the preview, moves, counters, victory and return to the path. The [rules and audio checks](../../test/obstacle_goals_test.dart) cover growth, removal, saved counts above the opening, silent fence growth, rail breaks and both Ink cues. Flutter checks held, cancelled and released the first reference stroke on each deal with ordinary settings, reduced motion, muted effects and disabled haptics in separate runs. Only the release changed the counter and triggered resolution feedback. Physical vibration strength remains untested.
 
-### Orchard fences · 001–240
+### Earlier orchard fences · 001–240
 
 The [fence](../mechanics.md#playable-orchard) replaces roots on the same 44 deals in board versions 68 and 69. That revision kept the existing goals. On 200, the only opening rail is G4–G5 so the Bell starts with an open approach from E5. Pear Bench (085) allows 27 moves, up from 24. The squirrel journey on The Hollow Shaft (234) allows 36, up from 33. Its base deal still allows 32.
 
@@ -269,7 +279,7 @@ The new refill pools cover 083, 085, 110, 114, 120, 125, 132, 135, 143, 145, 157
 
 All 240 deals met their individual difficulty bands in 94,377 wins from 122,880 simulated first attempts. The [move-order audit](../../test/element_move_orders_test.dart) found winning alternatives at each free decision on all 44 deals. On Lamp Oil (165), the reference clear finishes Copper first. The [Salt-first route](../../test/chariot_replays.dart) reverses the order in 18 moves.
 
-The [touch replay](../../integration_test/orchard_fences_test.dart) cleared all 44 deals in English with the engraved deck on the Tarot UI Tests iPhone simulator. The [Bell replay](../../integration_test/bell_campaign_test.dart) checked 200 again with the final rail. On both that simulator and the Shared Tablet API 37 Android emulator, the [Clay Mould replay](05-the-pope.md) verified a naturally enclosed Wand, a blocked crossing and release on the next clear.
+The fence touch replay cleared all 44 deals in English with the engraved deck on the Tarot UI Tests iPhone simulator. The [Bell replay](../../integration_test/bell_campaign_test.dart) checked 200 again with the final rail. On both that simulator and the Shared Tablet API 37 Android emulator, the [Clay Mould replay](05-the-pope.md) verified a naturally enclosed Wand, a blocked crossing and release on the next clear.
 
 On 081, the [iPhone audio replay](../../integration_test/campaign_audio_test.dart) held and cancelled B5–B6 in silence, then released the same trace to hear the rail break. The [cascade check](../../test/element_orchard_rules_test.dart) puts the break on the second wave. Growth on 082 leaves the break cue silent. The [haptic checks](../../test/element_board_ui_test.dart) verify a medium impact in Flutter. Physical vibration strength remains untested.
 

@@ -13,19 +13,19 @@ The [mechanic plan](mechanic-plan.csv) includes both opening pieces and schedule
 | 223 · Rigging. Free the tangled ropes. | Practice | Salt, Sulfur, Antimony | — | F5–G5 collects Salt and Sulfur. Firing E6 immediately hits a tooth. After the pair, the gap at E3 faces down and the shot breaks the cogwheel. |
 | 224 · The Ferryman. Bring the tools ashore. | Combination | Lead, Wands | — | The Nine at C4 scores five Wands under the cargo. Clear the pair at F2–E2 to change the right side before firing. |
 | 225 · High Tide. Reach the tower steps. | Hard | Tin, Sulfur, Fives | — | Fire E4 through the back of A4 to score three Sulfur, two Tin and a Five. E3 then adds one Sulfur. |
-| 226 · The Brass Guard. Open the workshop shutters. | Practice | Salt, Antimony, Swords | — | Fire E7 under the press to collect five Swords, a grain and three crystals. Clear C4–B4 to change the fall first. |
+| 226 · The Brass Guard. Open the workshop shutters. | Practice | Salt, Antimony, Swords | — | Fire E7 under the press to free B5. The remaining vine at A5 spreads once before the third move cuts both branches. |
 | 227 · Rivets. Unbolt the old plates. | Combination | Phosphorus, Antimony, Coins | — | Trace E2–D2–D1 for three Coins or fire G4 first. A shot from D5 breaks the cogwheel at D4 while its gap faces down. |
 | 228 · The Rafters. Find the squirrel’s way in. | Squirrel | Squirrel, Copper, Sulfur, Salt | — | D5–D4 collects Copper and Salt beside the animal’s route. Move the squirrel to C5 first to shift the next fall. |
 | 229 · The Bellows. Stoke the little forge. | Combination | Copper, Wands, Bell | — | Fire the Eight at E4 into D4 or save it for Echo. The Nine below takes a different diagonal through the forge. |
-| 230 · The Counterweight. Balance the weights. | Hard | Lead, Sulfur, Swords | — | E5 delivers an ingot with four Swords and one Sulfur. The pair at A3–A4 instead leaves the Six in place for a later drop. |
+| 230 · The Counterweight. Balance the weights. | Hard | Lead, Sulfur, Swords | — | Tap E5 to deliver an ingot and release G2 and D3 together. |
 | 231 · The Clockmaker. Turn the mechanism. | Revolution debut | Salt, Antimony, Wands | Wheel of Fortune | Turn clockwise at B2. Fire Antimony at D5 into the Mirror at D4, then break the glass with F4–E4–D4. Open at E4 to save the turn. |
 | 232 · The Winding Key. Free the winding key. | Practice | Tin, Silver, Wands | Wheel of Fortune | Fire F5 for Tin and two Wands or turn the board at D4 to move the Silver and the stamp into different lanes. |
 | 233 · Pendulum. Set the pendulum swinging. | Combination | Sulfur, Salt, Coins | — | C3 takes a grain and a Coin. B3–B4 takes two Coins and keeps the Nine available. |
-| 234 · The Hollow Shaft. Guide the squirrel past the gears. | Squirrel | Squirrel, Lead, Copper, Swords | — | Lead the squirrel along B3–C3–D3, lift and trace down towards the nest. Start at F6–F5 instead to change the board before crossing the delivery lanes. |
+| 234 · The Hollow Shaft. Guide the squirrel past the gears. | Squirrel | Squirrel, Lead, Copper, Swords | — | Lead the squirrel along B3–C3–D3 to cut the only branch at B2 before it spreads. |
 | 235 · The Escapement. Release the spring. | Extra Hard | Sulfur, Coins | — | B4–B3–C3 fires the cracked blank for five Coins and one Sulfur. Enter from B2 for the same immediate return with a different fall. A longer line can cost the remaining powder. |
 | 236 · The Missing Tooth. Align the first gear. | Rank practice | Salt, Antimony, Sixes | — | The B2–G2–G5–B5 rectangle collects four Salt and four Antimony. Tap G6 and F5 to finish, or fire G2 and B7 before tracing into G5. |
 | 237 · The Moon Disc. Set the phase of the moon. | Combination | Sulfur, Antimony, Coins, Bell | — | Trace F2–F3–F4 into E4 to trigger Echo or use B2–B3 first. Leave an Antimony crystal for the upward shot. |
-| 238 · The Zodiac. Follow the squirrel across the stars. | Squirrel | Squirrel, Copper, Salt, Cups | — | Start with B3–B4 or fire F3 to collect four Cups and a grain before starting the crossing. |
+| 238 · The Zodiac. Follow the squirrel across the stars. | Squirrel | Squirrel, Copper, Salt, Cups | — | Lead the squirrel from B3 to B4 to release A3. A second branch at F6 can grow while the squirrel crosses the board. |
 | 239 · The Sun Hand. Align the golden pointer. | Twist | Phosphorus, Cups | Wheel of Fortune | Collect three Cups from G6 via G5 to H5. Turn at B4 instead to move the cogwheel and change its opening before attacking. |
 | 240 · The First Chime. Restart the harbour clock. | Encounter | Lead, Sulfur, Coins | Wheel of Fortune | Turn at D4 to bring the ingots into one lane. The C4–E4–E6–C6 rectangle collects seven Coins and one Sulfur while keeping the three lanes separate. |
 
@@ -44,11 +44,11 @@ The [move-order audit](../../test/element_move_orders_test.dart) found a winning
 | 223 | 15★ / 14★ / 18★ | 5 Salt, 9 Sulfur, 5 Antimony | — | 15 | 1 · F5 G5 ↔ B2 |
 | 224 | 14★ / 18 / 16★ | 2 Lead, 13 Wands | — | 14 | 1 · B5 B6 ↔ F5 G5 |
 | 225 | 6★ / 10★ / 10★ | 8 Tin, 15 Sulfur, 4 Fives | — | 8 | 3 · E4 ↔ B2 A2 |
-| 226 | 7★ / 10★ / 8★ | 7 Salt | — | 7 | 1 · E7 ↔ B5 B6 |
+| 226 | 7★ / 10★ / 8★ | 7 Salt | — | 7 | 1 · E6 ↔ C5 |
 | 227 | 16★ / 17★ / 20 | 3 Phosphorus, 1 Antimony, 9 Coins | — | 16 | 1 · D1 D2 E2 ↔ B4 |
 | 228 | 7★ / 15★ / 13★ | 5 Copper, 8 Sulfur, 6 Salt | 14★ / 14★ / 14★ | 14 | 9 · C1 D1 ↔ E2 F2 |
 | 229 | 10★ / 21 / 18 | 7 Wands | — | 10 | 2 · E3 ↔ A2 B2 |
-| 230 | 11★ / 15 / 16 | 3 Lead, 6 Sulfur, 10 Swords | — | 11 | 1 · B3 ↔ F1 F2 F3 |
+| 230 | 11★ / 15 / 16 | 2 Sulfur | — | 11 | 1 · B3 ↔ F2 F3 |
 | 231 | 20★ / 15★ / 20★ | 2 Wands | — | 20 | 1 · E4 ↔ C6 |
 | 232 | 8★ / 12★ / 15★ | 20 Wands | — | 8 | 2 · D3 ↔ G6 |
 | 233 | 9★ / 9★ / 11★ | 10 Sulfur, 5 Salt, 3 Coins | — | 9 | 1 · G4 ↔ B3 B4 |
@@ -56,7 +56,7 @@ The [move-order audit](../../test/element_move_orders_test.dart) found a winning
 | 235 | 8★ / 15† / 6★ | 7 Sulfur, 13 Coins | — | 8 | 1 · D3 ↔ C6 C7 |
 | 236 | 3★ / 4★ / 6★ | 9 Salt, 3 Antimony, 3 Sixes | — | 6 | 3 · H4 ↔ C7 |
 | 237 | 4★ / 23 / 21 | 2 Antimony | — | 4 | 1 · F2 F3 F4 E4 ↔ B2 B3 |
-| 238 | 10★ / 12★ / 5★ | 2 Copper, 4 Salt | 16★ / 22★ / 18★ / 31 | 16 | 1 · F3 ↔ E5 E6 |
+| 238 | 10★ / 11★ / 36 | 3 Salt | 16★ / 22★ / 18★ / 31 | 16 | 1 · F3 ↔ E5 E6 |
 | 239 | 12★ / 12★ / 17★ | 4 Phosphorus, 8 Cups | — | 12 | 6 · E1 ↔ F6 G6 |
 | 240 | 6★ / 8★ / 4★ | 3 Lead, 9 Sulfur, 16 Coins | — | 6 | 1 · B5 ↔ G4 G5 |
 
@@ -86,19 +86,19 @@ The [campaign audit](README.md#playable-campaign-calibration) uses two groups of
 | 223 | 224 / 206 | 83.98% | 19 | 46 / 50 / 334 | 0 | 9 |
 | 224 | 222 / 206 | 83.59% | 20 | 197 / 145 / 86 | 0 | 9 |
 | 225 | 107 / 139 | 48.05% | 13 | 123 / 34 / 89 | 2 | 8 |
-| 226 | 205 / 200 | 79.10% | 16 | 58 / 66 / 281 | 2 | 11 |
+| 226 | 199 / 204 | 78.71% | 16 | 71 / 40 / 292 | 0 | 9 |
 | 227 | 201 / 208 | 79.88% | 22 | 280 / 82 / 47 | 0 | 13 |
 | 228 | 208 / 214 | 82.42% | 25 | 177 / 137 / 108 | 0 | 10 |
 | 229 | 204 / 197 | 78.32% | 20 | 222 / 110 / 69 | 0 | 14 |
-| 230 | 115 / 117 | 45.31% | 16 | 160 / 59 / 13 | 0 | 12 |
+| 230 | 147 / 134 | 54.88% | 17 | 197 / 56 / 28 | 0 | 9 |
 | 231 | 211 / 200 | 80.27% | 24 | 182 / 155 / 74 | 0 | 7 |
 | 232 | 212 / 212 | 82.81% | 17 | 149 / 88 / 187 | 1 | 11 |
 | 233 | 217 / 207 | 82.81% | 19 | 126 / 103 / 195 | 0 | 15 |
-| 234 | 215 / 210 | 83.01% | 27 | 179 / 118 / 128 | 0 | 10 |
+| 234 | 203 / 206 | 79.88% | 27 | 147 / 129 / 133 | 0 | 8 |
 | 235 | 58 / 64 | 23.83% | 14 | 96 / 22 / 4 | 0 | 5 |
 | 236 | 203 / 203 | 79.30% | 17 | 111 / 62 / 233 | 9 | 15 |
 | 237 | 213 / 193 | 79.30% | 20 | 217 / 100 / 89 | 0 | 23 |
-| 238 | 206 / 187 | 76.76% | 27 | 128 / 146 / 119 | 0 | 9 |
+| 238 | 204 / 190 | 76.95% | 28 | 113 / 129 / 152 | 0 | 9 |
 | 239 | 200 / 205 | 79.10% | 21 | 253 / 103 / 49 | 0 | 11 |
 | 240 | 210 / 220 | 83.98% | 19 | 169 / 109 / 152 | 0 | 13 |
 

@@ -87,7 +87,7 @@ The Empress is a masculine-presenting Arab trans woman who rules the royal orcha
 |---|---|
 | 076 | Meet the eaglet. |
 | 077 | Copper ore, melted copper, ingot and conversion to an ordinary Coin |
-| 081 | [Growing fences](mechanics.md#playable-orchard) · the separate [vine trial](levels/03-the-empress.md#vine-trial) uses this same slot |
+| 081 | [Growing vines](mechanics.md#playable-orchard) |
 | 086 | Rank Six and its long diagonals |
 | 091 | The Empress and Grow. Award the trump on the first clear. |
 | 096 | Press blank and its fixed firing position |
@@ -102,7 +102,7 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 |---|---|
 | 101 | Meet the ram. |
 | 102 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
-| 103–110 | Alternate linked Iron with Shields, fences and open routes. |
+| 103–110 | Alternate linked Iron with Shields, vines and open routes. |
 | 111 | The Emperor and Order. Award the trump on the first clear. |
 | 112–119 | Revisit Order at 112 and 118 among other trumps. |
 | 120 | Encounter. Open the road for the first orchard cart. |

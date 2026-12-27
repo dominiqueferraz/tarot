@@ -218,6 +218,8 @@ class ActiveDeal {
       },
       if (deal.stains.isNotEmpty)
         'ink': deal.stains.map(deal.size.cellLabel).toList(),
+      if (deal.vines.isNotEmpty)
+        'vines': deal.vines.map(deal.size.cellLabel).toList(),
       if (deal.fences.isNotEmpty)
         'fences': [
           for (final (a, b) in deal.fences)
@@ -538,6 +540,7 @@ class ActiveDeal {
           version != 64 &&
           version != 66 &&
           version != 68 &&
+          version != 70 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

@@ -21,17 +21,17 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | 107 · Low Arch. Duck. That goes for my crown too. | Combination | Cups, Swords | A4–B4–B5–A5–A4 scores 10 Cups, 3 Swords. A5–B5 scores 2 Cups. Slide C3 → B4, Cup stamp C5, press C7. |
 | 108 · Surveyor’s Loft. Sight the far bank. Is it any nearer? | Popess reprise | Ram, Sulfur, Wands | Open with F2–F3–E3–D3–C3. Reach A3 from F2 while working on the counters. |
 | 109 · Flood Channel. Clear the channel. The river has orders. | Extra Hard | Salt, Sulfur, Fours, Iron | The Four at D5 starts a chain that breaks F5 on the far bank and bends B5 on the near bank. Taking the Sulfur pair across row 3 first keeps the Four but changes the fall before it fires. |
-| 110 · Mason’s Break. Sort his tools. Let the hammer nap. | Rest | Fives, Cups | C2 scores 1 Five, 3 Cups. E2 scores 1 Five, 1 Cup. Cracked blank A3, Coin stamp B4. |
+| 110 · Mason’s Break. Sort his tools. Let the hammer nap. | Rest | Fives, Cups | E2 scores a Five and lets the vine on C4 spread. Follow with E4–D4–D3 to release C4. |
 | 111 · The Emperor’s Order. Call my bridge crew to order. | Order | Salt, Sulfur, Twos, Iron | Call the Emperor at D4 to fire all four suits and open E4 immediately. Firing the Three at F3 alone bends E4 and preserves Order. Both routes clear, and the Emperor can also be saved throughout. |
 | 112 · Muster Yard. Line up by height. Hammers too. | Practice | Copper, Cups, Wands | A2 scores 1 Cup, 4 Wands. C2–B2–B3–A3 scores 4 Cups. Press D1, cracked blank E4. |
 | 113 · Cable Gallery. Free the drum. No marching yet. | Ram charge | Ram, Salt, Sulfur, Fours, Iron | Charge from A5 through B5 and C5 to break the Iron at D5. Save the lower runs to bring the ram back. |
-| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | Coins, Swords | E3 raises ranks. E2–E1–F1 scores 3 Coins. Sword stamp G2, slide C3 → B4. |
+| 114 · Hoist Tower. Raise the load. Mind my crown. | Combination | Coins, Swords | Let the two branches spread while setting up E5–E4–F4–F3. On turn three this cuts the new branch on E3. |
 | 115 · Tea on the Terrace. Tea for the crew. Make it strong. | Rest | Salt, Wands | B3–A3 scores 2 Salt. D4 creates wildcards. |
 | 116 · Cantilever. Free the braces. Hold your breath. | Combination | Copper, Sulfur, Coins | C4–C5 opens a lane. G2 scores 1 Sulfur, 2 Coins. Slide G4 → F5. |
 | 117 · Counterweight House. Find the weight. It’s pulling rank. | Extra Hard | Copper, Salt | F1–G2–F3–E2–F1 scores 2 Salt. G5–G4 opens a lane. |
 | 118 · East Abutment. Set the last stones shoulder to shoulder. | Order reprise | Ram, Fours, Copper, Coins | Open with B1–A1–A2. Reach A6 from B1 while working on the counters. Press C2. |
 | 119 · Cart Inspection. Count the wheels. Then count the pears. | Rest | Sixes, Salt, Wands | D4 scores 2 Sixes, 1 Salt, 1 Wand. B2–F2–F3–B3–B2 scores 7 Wands. Press D2, cracked blank A6. |
-| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | Open with the C4–D5–C6–B5–C4 diamond to reach Salt beyond the fence. G2–F2 opens a lane. |
+| 120 · The First Crossing. Make way for the first pear cart! | Encounter | Salt, Swords | Close A3–F3–F4–A4–A3 first. The vine on G7 reaches G6, but the C4–D5–C6–B5 diamond then frees both. |
 
 ## Replay evidence
 
@@ -48,17 +48,17 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | 107 | 28 / 18 | 14 / 23 / 14 | — | 24 | 8 Swords | 28 | — | 14 · 1 · A3 E3 E6 A6 A3 ↔ B5 B4 | 208 / 213 |
 | 108 | 27 / 18 | 11 / 13 / 14 | — | 16 | 6 Sulfur, 6 Wands | 29 | 18 / 16 / 17 / 19 / 28 | 18 · 2 · D7 C7 ↔ E3 F3 | 213 / 210 |
 | 109 | 15 / 10 | 10 / 10 / 13 | 15 | 13 | 4 Salt, 4 Sulfur, 3 Fours, 3 Iron | 15 | — | 10 · 1 · E6 D6 ↔ B3 | 60 / 62 |
-| 110 | 34 / 22 | 15 / 21 / 14 | — | 15 | 4 Fives | 34 | — | 15 · 1 · E2 ↔ D3 D4 | 204 / 197 |
+| 110 | 34 / 22 | 15 / 21 / 14 | — | 15 | 4 Fives | 34 | — | 15 · 1 · E2 ↔ D3 D4 | 196 / 202 |
 | 111 | 36 / 24 | 22 / 32 / 19 | 36 | 25 | 9 Salt, 10 Sulfur, 5 Twos, 3 Iron | 36 | — | 19 · 1 · D3 E3 ↔ C2 | 215 / 210 |
 | 112 | 29 / 19 | 15 / 15 / 21 | 29 | 15 | 2 Copper, 6 Cups, 7 Wands | 29 | — | 15 · 1 · A2 ↔ C5 D5 | 206 / 186 |
 | 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Four, 2 Iron | 36 | 15 / 16 / 15 | 15 · 1 · F4 ↔ A5 B5 C5 | 196 / 195 |
-| 114 | 27 / 18 | 13 / 17 / 19 | — | 19 | 16 Coins, 1 Sword | 27 | — | 17 · 1 · C2 D2 D3 C3 C2 ↔ G7 F7 | 208 / 195 |
+| 114 | 28 / 18 | 13 / 17 / 19 | — | 19 | 20 Swords | 28 | — | 13 · 1 · F6 F7 G7 H7 ↔ E1 E2 | 204 / 199 |
 | 115 | 24 / 16 | 15 / 18 / 23 | 24 | 20 | 4 Salt, 24 Wands | 24 | — | 23 · 2 · D1 E1 ↔ F2 F3 | 201 / 219 |
 | 116 | 24 / 16 | 16 / 22 / 18 | — | 17 | 6 Copper, 4 Sulfur | 24 | — | 16 · 1 · D2 D3 ↔ F2 F3 | 213 / 219 |
 | 117 | 9 / 6 | 6 / 6 / 8 | 9 | 9 | 1 Salt | 9 | — | 6 · 2 · F3 F2 ↔ B3 A3 | 62 / 60 |
 | 118 | 35 / 23 | 15 / 17 / 14 | — | 17 | 5 Fours | 36 | 14 / 20 / 26 / 20 | 14 · 1 · F7 ↔ A4 | 203 / 202 |
 | 119 | 36 / 24 | 21 / 18 / 21 | — | 33 | 2 Sixes, 1 Salt | 36 | — | 11 · 1 · B2 B3 C3 ↔ G2 F2 F3 | 209 / 210 |
-| 120 | 36 / 24 | 9 / 17 / 9 | — | 14 | 3 Salt | 36 | — | 9 · 1 · A3 A4 ↔ F3 F4 | 202 / 199 |
+| 120 | 36 / 24 | 10 / 34 / 16 | — | 34 | 3 Salt | 36 | — | 10 · 1 · A3 A4 ↔ F3 F4 | 207 / 195 |
 
 ## Previous replay evidence
 

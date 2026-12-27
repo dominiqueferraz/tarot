@@ -497,12 +497,19 @@ final class BlindPlayer {
         };
         affected.addAll(adjacent);
       }
-      if (focus.contains(Tile.fence) || focus.contains(Tile.ink)) {
+      if (focus.contains(Tile.fence) ||
+          focus.contains(Tile.vine) ||
+          focus.contains(Tile.ink)) {
         bool clears(int i) =>
             affected.contains(i) && board[i].hits == 1 && !board[i].frozen;
         if (focus.contains(Tile.fence)) {
           value += size.fences
               .where((e) => clears(e.$1) || clears(e.$2))
+              .length;
+        }
+        if (focus.contains(Tile.vine)) {
+          value += size.vines
+              .where((i) => affected.contains(i) || grid.near[i].any(clears))
               .length;
         }
         if (focus.contains(Tile.ink)) {

@@ -887,7 +887,7 @@ void main() {
         }
         if (deal.level.maxRank < 2) continue;
         deal.stains.clear();
-        deal.fences.clear();
+        deal.vines.clear();
         for (var i = 0; i < deal.board.length; i++) {
           if (!deal.masked.contains(i) &&
               deal.wallStrengthAt(i) == 0 &&
@@ -1457,7 +1457,7 @@ void main() {
       }
       d.progress.clear();
       d.stains.clear();
-      d.fences.clear();
+      d.vines.clear();
       for (var i = 0; i < d.board.length; i++) {
         if (!d.masked.contains(i) &&
             d.wallStrengthAt(i) == 0 &&

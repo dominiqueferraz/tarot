@@ -425,7 +425,7 @@
   "orchardVine": "Vines",
   "orchardVineHint": "Clear the Wands beside the vine to free the Cup.",
   "orchardVineOpen": "Use the freed Cup to close the rectangle.",
-  "orchardVineRule": "Vines hold cards in place and block tracing and tapping. Clear a card beside a vine or hit it with a blast to cut it. If you cut none, one branch spreads to a neighboring card, favoring unfinished goals.",
+  "orchardVineRule": "Vines hold cards in place and block tracing and tapping. Clear a card beside a vine or hit it with a blast to cut it. If you cut none, one branch spreads to a neighboring card, favoring unfinished goals. When Vines are a goal, free every trapped card, including new growth.",
   "orchardVineHeld": "Held by a vine",
   "orchardFence": "Fence",
   "orchardFenceHint": "Clear the Wands beside the fence to open it.",

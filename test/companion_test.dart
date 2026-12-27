@@ -167,6 +167,7 @@ void main() {
             expect(resumed.board, d.board);
             expect(resumed.progress, d.progress);
             expect(resumed.stains, d.stains);
+            expect(resumed.vines, d.vines);
             expect(resumed.fences, d.fences);
             expect(resumed.animalCell, d.animalCell);
             expect(resumed.homeCell, d.homeCell);
@@ -204,7 +205,7 @@ void main() {
       expect(straight.remaining, limit + 1);
       expect(straight.play(cells), isFalse);
       active.restart();
-      expect(active.elements.remaining, limit + 1);
+      expect(active.elements.remaining, catalog.puzzles[number - 1].limit);
       expect(active.elements.play(cells), isFalse);
     }
   });

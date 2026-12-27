@@ -328,6 +328,7 @@ extension ElementCascade on ElementDeal {
                   !changes.containsKey(i) &&
                   !occupied(i) &&
                   !rooted.contains(i) &&
+                  !vines.contains(i) &&
                   !stains.contains(i))
                 i,
           ]..sort((a, b) {

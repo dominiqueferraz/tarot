@@ -19,7 +19,7 @@ Set<String> mechanics(ElementLevel level) {
     if (tiles.contains(ElementTile.bell)) 'bell',
     if (level.stones.isNotEmpty) 'stone',
     if (tiles.contains(ElementTile.mirror)) 'mirror',
-    if (level.fences.isNotEmpty) 'fence',
+    if (level.vines.isNotEmpty) 'vine',
     if (tiles.any((t) => t.isIron)) 'iron',
     if (level.stains.isNotEmpty) 'ink',
     if (tiles.any((t) => t.grain) || level.saltEvery > 0) 'salt',
@@ -131,6 +131,7 @@ void main() {
           tile.popess ||
           tile.stamped ||
           const {
+            ElementTile.fence,
             ElementTile.water,
             ElementTile.blank,
             ElementTile.wild,
@@ -331,7 +332,7 @@ void main() {
       );
       seen.addAll(targets);
     }
-    expect(seen, containsAll(['fence', 'ink']));
+    expect(seen, containsAll(['vine', 'ink']));
   });
 
   test('a winning route breaks each directional obstacle', () {

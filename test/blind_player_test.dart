@@ -323,7 +323,21 @@ void main() {
       player.beginDeal(7);
       control.beginDeal(7);
       final deal = JourneyDeal();
-      final run = playBlind(puzzle, player, onTurn: deal.record);
+      var growth = 0;
+      final run = playBlind(
+        puzzle,
+        player,
+        onTurn: (before, stroke, after, considered) {
+          for (final goal in after.entries) {
+            final previous = before.goals[goal.key] ?? 0;
+            if (goal.value > previous) {
+              expect(goal.key, isIn([Tile.vine, Tile.ink]));
+              growth += goal.value - previous;
+            }
+          }
+          deal.record(before, stroke, after, considered);
+        },
+      );
       final plain = playBlind(puzzle, control);
       expect(run.left, plain.left);
       expect(run.moves, plain.moves);
@@ -352,7 +366,7 @@ void main() {
           (a, b) => a + b,
         );
         final left = run.left.values.fold<int>(0, (a, b) => a + b);
-        expect(deal.comboUnits + deal.otherUnits, quota - left);
+        expect(deal.comboUnits + deal.otherUnits, quota + growth - left);
       }
       if (deal.peak > longest) longest = deal.peak;
     }

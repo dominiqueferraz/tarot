@@ -422,7 +422,7 @@
   "orchardVine": "Enredaderas",
   "orchardVineHint": "Retira los Bastos junto a la enredadera para liberar la Copa.",
   "orchardVineOpen": "Usa la Copa liberada para cerrar el rectángulo.",
-  "orchardVineRule": "Las enredaderas inmovilizan las cartas y bloquean trazos y toques. Retira una carta al lado de una rama o alcanza la rama con una explosión para cortarla. Si no cortas ninguna, una rama cubre una carta vecina, dando prioridad a objetivos pendientes.",
+  "orchardVineRule": "Las enredaderas inmovilizan las cartas y bloquean trazos y toques. Retira una carta al lado de una rama o alcanza la rama con una explosión para cortarla. Si no cortas ninguna, una rama cubre una carta vecina, dando prioridad a objetivos pendientes. Si las enredaderas son un objetivo, libera todas las cartas atrapadas, incluidas las nuevas.",
   "orchardVineHeld": "Atrapada por una enredadera",
   "orchardFence": "Valla",
   "orchardFenceHint": "Retira los Bastos junto a la valla para abrir paso.",

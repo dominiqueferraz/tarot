@@ -79,13 +79,17 @@ class ElementGlyph extends StatelessWidget {
     if (tile == ElementTile.fence) {
       return const CustomPaint(painter: _FenceGoal());
     }
-    if (tile == ElementTile.ink) {
+    if (tile == ElementTile.ink || tile == ElementTile.vine) {
       return LayoutBuilder(
         builder: (context, constraints) => CustomPaint(
-          painter: InkPoolPainter(
-            InkPool(const BoardSize(1, 1), {0}, const {}),
-            constraints.biggest.shortestSide,
-          ),
+          painter: tile == ElementTile.vine
+              ? _OrchardVine(const BoardSize(1, 1), {
+                  0,
+                }, constraints.biggest.shortestSide)
+              : InkPoolPainter(
+                  InkPool(const BoardSize(1, 1), {0}, const {}),
+                  constraints.biggest.shortestSide,
+                ),
         ),
       );
     }

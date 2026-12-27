@@ -78,9 +78,6 @@ ElementRun probeElementLevel(
               )
               .toList()
             ..shuffle(random);
-      if (!seesDiamonds && shapes.isEmpty && cards.isEmpty && traces.isEmpty) {
-        shapes.addAll(options.where((m) => m.kind == ElementMove.diamond));
-      }
       final build = cards
           .where(
             (move) =>
@@ -92,11 +89,13 @@ ElementRun probeElementLevel(
         cards.remove(build);
         cards.insert(0, build);
       }
-      options
-        ..clear()
-        ..addAll(shapes.take(3))
-        ..addAll(cards.take(2))
-        ..addAll(traces.take(4));
+      if (shapes.isNotEmpty || cards.isNotEmpty || traces.isNotEmpty) {
+        options
+          ..clear()
+          ..addAll(shapes.take(3))
+          ..addAll(cards.take(2))
+          ..addAll(traces.take(4));
+      }
     }
     final gains = [for (final move in options) deal.gains(move)];
     final bestGain = gains.reduce(max);

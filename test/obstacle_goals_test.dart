@@ -40,7 +40,7 @@ void main() {
     );
     final opening = puzzle.elements.goals[goal]!;
     int live(ElementDeal d) =>
-        goal == ElementTile.ink ? d.stains.length : d.fences.length;
+        goal == ElementTile.ink ? d.stains.length : d.vines.length;
 
     test('$id keeps the obstacle cues on the reference clear', () {
       final d = ElementDeal(puzzle);
@@ -50,11 +50,11 @@ void main() {
         final path = step.split(' ').map(d.size.parseCell).toList();
         final move = d.inspect(path)!;
         final ink = inkBeforeFall(d, move);
-        final rails = d.fences.length;
+        final branches = d.vines.length;
         final waves = sounds.stroke(d, move, Duration.zero);
         expect(d.play(path), isTrue);
         final accents = waves.map((w) => w.detail?.sound).nonNulls;
-        if (d.fences.length > rails) {
+        if (d.vines.length > branches) {
           expect(accents, isNot(contains(BoardSound.root)));
         }
         heard.addAll(accents);
@@ -107,7 +107,7 @@ void main() {
     });
   }
 
-  for (final (id, step) in [('125', 'A5 A6'), ('154', 'E1 E2')]) {
+  for (final (id, step) in [('125', 'E3'), ('154', 'E1 E2')]) {
     test('$id resumes with a counter above the opening count', () async {
       final index = int.parse(id) - 1;
       final p = catalog.puzzles[index];
@@ -127,7 +127,7 @@ void main() {
       expect(restored.progress[key], isNegative);
       expect(restored.progress, active.elements.progress);
       expect(restored.stains, active.elements.stains);
-      expect(restored.fences, active.elements.fences);
+      expect(restored.vines, active.elements.vines);
       expect(restored.outstanding, active.elements.outstanding);
     });
   }

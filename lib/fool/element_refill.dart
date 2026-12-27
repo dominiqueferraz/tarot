@@ -174,7 +174,7 @@ extension _ElementRefillSupply on ElementDeal {
     if (!incoming.any((i) => board[i].pip)) return;
     var pairs = 0;
     for (final (i, tile) in board.indexed) {
-      if (!tile.pip && !tile.traceableElement) continue;
+      if (vines.contains(i) || !tile.pip && !tile.traceableElement) continue;
       for (final j in size.neighbours(i)) {
         if (j > i && !fenced(i, j) && _extends([i], j) && ++pairs >= 4) return;
       }
@@ -185,7 +185,9 @@ extension _ElementRefillSupply on ElementDeal {
       if (!original.pip || vines.contains(cell) || rooted.contains(cell)) {
         continue;
       }
-      final adjacent = size.neighbours(cell).where((i) => !fenced(cell, i));
+      final adjacent = size
+          .neighbours(cell)
+          .where((i) => !vines.contains(i) && !fenced(cell, i));
       if (adjacent.any((i) => _extends([cell], i))) continue;
       for (final i in adjacent) {
         if (!board[i].pip) continue;

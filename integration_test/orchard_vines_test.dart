@@ -7,12 +7,10 @@ import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
-import 'package:tarot_squared/fool/vine_trial_catalog.dart';
 import 'package:tarot_squared/main.dart';
 
 import '../test/app_test.dart' show openPhase;
 import '../test/element_touch_replay.dart';
-import '../test/vine_replays.dart';
 import 'campaign_capture.dart';
 
 void main() {
@@ -21,7 +19,7 @@ void main() {
   testWidgets('vines grow across cards and reject covered traces', (
     tester,
   ) async {
-    final catalog = vineTrialCatalog(
+    final catalog = PuzzleCatalog.parse(
       await rootBundle.loadString(PuzzleCatalog.assetPath),
     );
     final level = catalog.puzzles[81];
@@ -90,18 +88,12 @@ void main() {
     expect(held, findsNWidgets(7));
   });
 
-  testWidgets('clear both vine deals and return to the path', (tester) async {
+  testWidgets('open and clear every vine deal', (tester) async {
     await replayElementChapter(
       tester,
       startAt: '081',
-      endAt: '082',
-      referenceRoutes: vineReplays.map(
-        (id, routes) => MapEntry(id, routes['cascade'] ?? routes['clear']!),
-      ),
-      loadedCatalog: vineTrialCatalog(
-        await rootBundle.loadString(PuzzleCatalog.assetPath),
-      ),
+      vinesOnly: true,
       inspectCascadeFrames: false,
     );
-  }, timeout: const Timeout(Duration(minutes: 10)));
+  }, timeout: const Timeout(Duration(minutes: 30)));
 }

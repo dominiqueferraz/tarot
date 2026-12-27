@@ -30,7 +30,7 @@ void main() {
     art = await Artwork.load();
   });
 
-  for (final version in [56, 58, 60, 62, 64, 66, 68]) {
+  for (final version in [56, 58, 60, 62, 64, 66, 68, 70]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
       () async {
@@ -68,6 +68,15 @@ void main() {
           );
         } else if (version == 66) {
           expect(previous.keys, contains('081'));
+        } else if (version == 70) {
+          expect(
+            previous.keys,
+            unorderedEquals(
+              catalog.puzzles
+                  .where((p) => p.elements.vines.isNotEmpty)
+                  .map((p) => p.id),
+            ),
+          );
         } else if (version == 68) {
           expect(
             previous.keys,
@@ -149,7 +158,7 @@ void main() {
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
           active.restart();
           await active.pending;
-          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 71 : 70);
+          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 73 : 72);
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,
@@ -159,6 +168,7 @@ void main() {
           expect(fresh.board, ElementDeal(puzzle).board, reason: old.id);
           expect(fresh.facing, puzzle.elements.facing, reason: old.id);
           expect(fresh.stains, puzzle.elements.stains, reason: old.id);
+          expect(fresh.vines, puzzle.elements.vines, reason: old.id);
           expect(fresh.fences, puzzle.elements.fences, reason: old.id);
           expect(fresh.remaining, puzzle.limit, reason: old.id);
         }
@@ -166,7 +176,7 @@ void main() {
     );
   }
 
-  test('resume restores the fence and its next turn', () async {
+  test('resume restores the vine and its next turn', () async {
     final puzzle = catalog.puzzles[81];
     String? saved;
     final current = ActiveDeal(puzzle, (value) async => saved = value);
@@ -176,12 +186,12 @@ void main() {
     current.move(first);
     await current.pending;
     final resumed = ActiveDeal.restore(saved!, catalog, 81, null)!.elements;
-    expect(resumed.fences.length, puzzle.elements.fences.length + 1);
-    expect(resumed.fences, current.elements.fences);
-    final next = [at('C5'), at('B5')];
+    expect(resumed.vines.length, puzzle.elements.vines.length + 1);
+    expect(resumed.vines, current.elements.vines);
+    final next = [at('C2')];
     expect(current.elements.play(next), isTrue);
     expect(resumed.play(next), isTrue);
-    expect(resumed.fences, current.elements.fences);
+    expect(resumed.vines, current.elements.vines);
   });
 
   test('a saved deal keeps its opening until the next rotation', () {

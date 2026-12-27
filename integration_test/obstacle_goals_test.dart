@@ -32,8 +32,8 @@ void main() {
               const {
                 'scenic-125',
                 'scenic-125-first-move',
-                'scenic-154',
-                'scenic-154-first-move',
+                'scenic-085',
+                'scenic-085-first-move',
               }.contains(name)) {
             await captureCampaignBoard(tester, name);
           }

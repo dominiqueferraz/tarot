@@ -279,7 +279,7 @@ void main() {
     }
   });
 
-  test('a growing fence makes no break sound', () {
+  test('a spreading vine makes no cutting sound', () {
     final deal = ElementDeal(catalog.puzzles[81]);
     final path = ['E2', 'E3'].map(deal.size.parseCell).toList();
     final move = deal.inspect(path)!;
@@ -287,7 +287,7 @@ void main() {
     expect(waves.map((w) => w.detail?.sound), isNot(contains(BoardSound.root)));
     expect(reducedWave(waves).detail?.sound, isNot(BoardSound.root));
     expect(deal.play(path), isTrue);
-    expect(deal.fences.length, deal.level.fences.length + 1);
+    expect(deal.vines.length, deal.level.vines.length + 1);
   });
 
   test('directional hits distinguish blocks, reflections and breaks', () {

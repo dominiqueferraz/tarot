@@ -98,6 +98,7 @@ final _tiles = [
       ElementTile.wheel => Tile.wheel,
       ElementTile.mirror => Tile.mirror,
       ElementTile.bell => Tile.bell,
+      ElementTile.vine => Tile.vine,
       ElementTile.fence => Tile.fence,
       ElementTile.ink => Tile.ink,
       ElementTile.shield => Tile.shield,
@@ -179,6 +180,7 @@ View visible(
       d.size.rows,
       d.fences.isEmpty ? const {} : Set.unmodifiable(d.fences),
       d.stains.isEmpty ? const {} : Set.unmodifiable(d.stains),
+      d.vines.isEmpty ? const {} : Set.unmodifiable(d.vines),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)

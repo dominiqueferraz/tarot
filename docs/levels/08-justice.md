@@ -12,22 +12,22 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 182 · The Toll Bridge. Collect the toll in gold nuggets. | Gold debut | Nuggets, Sulfur, Cups | — | Tap the Five at D4. Trace E5–E4–F4 after the fall or fire G4 into the Shield at G7. |
 | 183 · The Ledger. Check the keeper’s figures. | Practice | Silver, Coins | Empress, Fool | The Gold at C1 can split into nuggets beside the Silver. Decide whether to grow a card before firing. |
 | 184 · Light Change. Find the lighter coins. | Practice | Sulfur, Coins | Fool, Magician | D4–G4–G6–D6–D4 scores 13 Coins. C2–C3 opens a lane. Slide H4 → G5. |
-| 185 · The Last Ferry. Trace the suspect cargo. | Hard | Salt, Coins | Chariot | E2–F3–E4–D3–E2 scores 2 Salt, 12 Coins. C6–C5 opens a lane. |
-| 186 · The Assay Office. Test a sample from each bag. | Ten debut | Salt, Sulfur, Nuggets | — | Fire F4 to break two ingots and arm the Five at B4. Its blast collects three nuggets. E5 offers a diagonal opening. |
-| 187 · Touchstone. Compare the streaks of gold. | Practice | Fives, Coins | Empress | Trace G5–G6–F6–F5 to break the Mirror. Build a card from E4 through G5. |
+| 185 · The Last Ferry. Trace the suspect cargo. | Hard | Salt, Coins | Chariot | Use the E2–F3–E4–D3 diamond to reach both ends of row five, freeing B5 and H5 together. |
+| 186 · The Assay Office. Test a sample from each bag. | Ten debut | Salt, Sulfur, Nuggets | — | Fire F4 to break the ingots and cut both branches in column E. |
+| 187 · Touchstone. Compare the streaks of gold. | Practice | Fives, Coins | Empress | Close C2–E2–E4–C4–C2 to free B2 and F7. Opening against the Mirror leaves the vines in play. |
 | 188 · A Glint of Brass. Follow the glimmer of brass. | Reprise | Magpie, Threes, Cups | Magician | Fly G3–G4–F3–E3 for an early arrival or clear Cups first to delay the escape. |
 | 189 · False Bottom. Open the hidden compartment. | Practice | Copper, Cups | Lovers, Pope | A4–B4 opens a lane. G6–B6 scores 1 Copper, 2 Cups. Press G2, cracked blank G4, slide H4 → G5. |
 | 190 · The Report. Send the results to the mint. | Hard | Copper, Cups, Bell | Popess | Use the Popess at F1 to break the Shield at C1 or save her and trace E6–D6 into the Bell at D5. |
 | 191 · The Royal Mint. Set the scales in balance. | Equalize debut | Salt, Sulfur, Cups | Justice | E4 uses Equalize. F2–G2–G5–F5–F2 scores 8 Salt, 5 Sulfur, 7 Cups. |
-| 192 · The Crucible. Separate the precious metal. | Equalize reprise | Twos, Swords | Justice, Pope | Break the Mirror with E3–F3–F2, then trace G7–H7–H6 for Swords. |
-| 193 · The Rolling Mill. Roll the gold into sheets. | Practice | Salt, Coins | Chariot | B4 scores 2 Salt. G1–H1 scores 2 Coins. Slide F4 → E5. |
+| 192 · The Crucible. Separate the precious metal. | Equalize reprise | Twos, Swords | Justice, Pope | E3–F3–F2 opens E4 beside the Mirror. Cut F7 on the next stroke to prevent a new branch. |
+| 193 · The Rolling Mill. Roll the gold into sheets. | Practice | Salt, Coins | Chariot | Tap B4 to score Salt and free F3. The second branch on G3 can still spread. |
 | 194 · The Missing Die. Find the missing die. | Reprise | Magpie, Lead, Copper, Wands | Magician, Chariot | Fly from B3 to E4 over Coins. Use Advance to drop Lead or clear the lanes by tracing. |
-| 195 · The First Strike. Stamp an honest coin. | Practice | Sulfur, Swords | Magician, Popess | F3 scores 2 Swords. G5–H5–H4 scores 3 Swords. Slide D3 → C4. |
+| 195 · The First Strike. Stamp an honest coin. | Practice | Sulfur, Swords | Magician, Popess | Fire F3 to free G4. The vine on G5 spreads for three turns if the next strokes focus on the Swords. |
 | 196 · The Tribunal. Call the keeper to the stand. | Reprise | Copper, Salt, Swords | Fool | F3 renews the board. F4–F5 scores 1 Copper, 1 Salt. |
 | 197 · Two Accounts. Compare the testimonies. | Practice | Threes, Sulfur, Nuggets | Justice | Trace F4–G4–G3 to break the Mirror. Close the diamond through F2, H4, F6 and D4 to reach the metals. |
-| 198 · The Last Witness. Bring back our little witness. | Reprise | Magpie, Sixes, Cups | Popess, Justice | Open with G3–H2–H3–G4–F4–E4–E5–D5. Reach D5 from G3 while working on the counters. |
+| 198 · The Last Witness. Bring back our little witness. | Reprise | Magpie, Sixes, Cups | Popess, Justice | Lead the magpie from G3 via H3–G4–F4–E4–E5 to D5, freeing H4 along the way. G6 can still spread. |
 | 199 · Restitution. Return the missing gold. | Hard | Fours, Cups | Emperor, Magician | Break the Mirror with G1–H1–H2 and fire A6, or leave it standing to redirect a blast. |
-| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Close B2–F2–F3–B3–B2 to open the G4–G5 rail. The alternate route rings the Bell along E6–E5–D5 on move four. |
+| 200 · The Seal. Restore the keeper’s seal. | Finale | Copper, Salt, Bell | — | Close B2–F2–F3–B3–B2 to free G4 and H4 together before ringing the Bell. |
 
 ## Replay checks
 
@@ -39,27 +39,27 @@ The [catalog](../../assets/puzzles/elements.json) defines the quotas and supply.
 | 182 | 28 / 18 | 4 / 7 / 9 | — | 8 | 3 Nuggets, 5 Sulfur | 28 | — | 3 · 2 · B5 D5 D6 B6 B5 ↔ G4 | 256 / 256 |
 | 183 | 27 / 18 | 12 / 20 / 24 | 27 | 20 | 3 Coins | 27 | — | 12 · 1 · G1 G2 H2 ↔ C7 C6 | 203 / 212 |
 | 184 | 24 / 16 | 13 / 16 / 13 | — | 15 | 7 Sulfur, 14 Coins | 24 | — | 13 · 1 · D4 E4 E5 ↔ G6 F6 | 202 / 199 |
-| 185 | 24 / 16 | 9 / 15 / 7 | — | 15 | 6 Salt, 4 Coins | 24 | — | 9 · 1 · E5 E4 ↔ F3 G3 | 114 / 123 |
-| 186 | 26 / 17 | 4 / 4 / 13 | — | 4 | 7 Salt, 3 Sulfur, 1 Nugget | 26 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 189 / 200 |
-| 187 | 36 / 24 | 7 / 11 / 9 | — | 7 | 3 Fives | 36 | — | 7 · 1 · H6 ↔ F3 | 199 / 204 |
+| 185 | 24 / 16 | 8 / 14 / 21 | — | 21 | 6 Salt, 4 Coins | 24 | — | 8 · 7 · E5 E6 D6 ↔ F7 G7 | 120 / 118 |
+| 186 | 28 / 18 | 4 / 4 / 13 | — | 4 | 7 Salt, 3 Sulfur, 1 Gold | 28 | — | 4 · 2 · B6 A6 ↔ F1 G1 | 192 / 199 |
+| 187 | 36 / 24 | 15 / 11 / 13 | — | 15 | 1 Five | 36 | — | 15 · 1 · H6 ↔ F3 | 191 / 201 |
 | 188 | 34 / 22 | 9 / 11 / 11 | — | 11 | 5 Threes | 32 | 15 / 13 / 16 / 16 | 15 · 4 · D1 D2 E2 ↔ C3 C2 B2 | 207 / 213 |
 | 189 | 24 / 16 | 16 / 19 / 18 | 24 | 24 | 4 Copper, 13 Cups | 24 | — | 18 · 1 · E2 F2 F4 E4 E2 ↔ A7 | 205 / 202 |
 | 190 | 23 / 15 | 13 / 16 / 19 | 23 | 14 | 3 Copper, 2 Bell hits | 23 | — | 13 · 1 · E3 F3 ↔ D7 D6 D5 | 140 / 134 |
 | 191 | 26 / 17 | 7 / 6 / 7 | — | 8 | 8 Salt, 9 Sulfur, 7 Cups | 26 | — | 7 · 1 · E5 ↔ B7 B6 B5 | 201 / 188 |
-| 192 | 24 / 16 | 16 / 17 / 20 | — | 16 | 5 Twos, 12 Swords | 24 | — | 17 · 1 · C3 ↔ F4 F5 G5 | 194 / 214 |
-| 193 | 29 / 19 | 14 / 14 / 19 | — | 14 | 4 Salt, 5 Coins | 29 | — | 14 · 1 · G1 H1 ↔ B4 | 201 / 188 |
+| 192 | 24 / 16 | 16 / 17 / 15 | — | 16 | 2 Twos | 24 | — | 16 · 1 · C3 ↔ F4 F5 G5 | 211 / 209 |
+| 193 | 32 / 21 | 14 / 14 / 19 | — | 26 | 1 Salt | 32 | — | 14 · 1 · G1 H1 ↔ B4 | 201 / 193 |
 | 194 | 34 / 22 | 17 / 13 / 17 | — | 13 | 3 Lead, 4 Copper | 28 | 18 / 17 / 12 | 18 · 1 · F7 G7 ↔ H3 | 203 / 222 |
-| 195 | 24 / 16 | 16 / 9 / 7 | — | 15 | 4 Sulfur, 11 Swords | 24 | — | 16 · 1 · G5 H5 H4 ↔ B3 A3 | 207 / 200 |
+| 195 | 24 / 16 | 12 / 22 / 13 | — | 22 | 6 Sulfur, 13 Swords | 24 | — | 12 · 1 · H5 H4 ↔ A3 B3 | 217 / 209 |
 | 196 | 35 / 23 | 16 / 16 / 16 | — | 18 | 5 Copper, 5 Salt, 5 Swords | 35 | — | 16 · 1 · F5 F4 ↔ A2 B2 | 203 / 201 |
 | 197 | 24 / 16 | 13 / 13 / 13 | — | 15 | 5 Threes, 7 Sulfur, 4 Nuggets | 24 | — | 13 · 2 · C4 ↔ G3 | 207 / 220 |
-| 198 | 34 / 22 | 19 / 20 / 28 | 34 | 16 | 5 Sixes | 36 | 14 / 23 / 18 / 27 | 30 · 1 · B4 B3 B2 ↔ D3 | 219 / 208 |
+| 198 | 34 / 22 | 19 / 33 / 29 | 34 | 16 | 5 Sixes | 36 | 18 / 25 / 35 / 20 | 20 · 1 · B2 B3 A3 ↔ D3 | 203 / 210 |
 | 199 | 17 / 11 | 11 / 11 / 11 | 17 | 11 | 3 Cups | 17 | — | 11 · 3 · B6 B5 A5 ↔ D2 | 127 / 117 |
-| 200 | 36 / 24 | 19 / 14 / 25 | 36 | 9 | 6 Copper, 5 Salt, 3 Bell hits | 36 | — | 14 · 2 · A4 B4 ↔ E6 E5 D5 | 205 / 202 |
+| 200 | 36 / 24 | 19 / 14 / 25 | 36 | 9 | 3 Bell | 36 | — | 14 · 2 · A4 B4 ↔ E6 E5 D5 | 209 / 192 |
 
 | Deal | Stroke | Break / win |
 |---|---|---|
-| 187 | F3 | 2 / 14 |
-| 192 | F3 | 9 / 21 |
+| 187 | 36 / 24 | 15 / 11 / 13 | — | 15 | 1 Five | 36 | — | 15 · 1 · H6 ↔ F3 | 191 / 201 |
+| 192 | 24 / 16 | 16 / 17 / 15 | — | 16 | 2 Twos | 24 | — | 16 · 1 · C3 ↔ F4 F5 G5 | 211 / 209 |
 | 197 | G2 | 3 / 12 |
 | 199 | B2–F2–F4–B4–B2 | 10 / 16 |
 

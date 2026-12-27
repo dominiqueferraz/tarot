@@ -71,15 +71,15 @@ Future<void> checkOrchardGestures(
 
   final nursery = await open('081');
   final cup = elementName(s, nursery.board[nursery.size.parseCell('B4')]);
-  final rail = label('B4', s.labelWithDetail(cup, s.orchardFenceSide('B5')));
-  expect(rail, findsOneWidget);
+  final vine = label('B4', s.labelWithDetail(cup, s.orchardVineHeld));
+  expect(vine, findsOneWidget);
   final blocked = await tester.startGesture(center(nursery, 'B4'));
   await blocked.moveTo(center(nursery, 'B5'));
   await blocked.up();
   await tester.pumpAndSettle();
-  expect(rail, findsOneWidget);
+  expect(vine, findsOneWidget);
   await stroke(nursery, 'B5 B6');
-  expect(rail, findsNothing);
+  expect(vine, findsNothing);
   expect(label('B4', cup), findsOneWidget);
   await stroke(nursery, 'B4 E4 E6 B6 B4');
 
@@ -243,7 +243,7 @@ void main() {
       }
     },
   );
-  testWidgets('copper, fences, Six, Grow and press gestures', (tester) async {
+  testWidgets('copper, vines, Six, Grow and press gestures', (tester) async {
     await checkOrchardGestures(tester, art, catalog, CardEdition.engraved);
   });
   for (final (language, edition) in [
@@ -297,7 +297,7 @@ void main() {
       await tester.pumpAndSettle();
       for (final (title, rule) in [
         (s.orchardCopper, s.orchardCopperRule),
-        (s.orchardFence, s.orchardFenceRule),
+        (s.orchardVine, s.orchardVineRule),
         (s.orchardSix, s.orchardSixRule),
         (s.empressCard, s.orchardGrowRule),
         (s.orchardPress, s.orchardPressRule),

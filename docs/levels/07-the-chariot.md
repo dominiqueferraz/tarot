@@ -2,7 +2,7 @@
 
 The Charioteer loads the ingots, brings the foals together and carries the map to the ship. [Schedule](../campaign.md#playable-chariot-schedule) · [Mechanics](../mechanics.md#playable-harbour-road) · [Advance](../trumps.md#the-chariot-in-the-element-campaign)
 
-**Foals · [winning routes](README.md#companion-playtests).** 161 (8 / 9 / 24 moves) · 168 (19 / 20 / 11 / 20 moves) · 174 (14 / 17 / 18 moves) · 178 (12 / 8 / 7 moves).
+**Foals · [winning routes](README.md#companion-playtests).** 161 (8 / 9 / 24 moves) · 168 (19 / 20 / 11 / 20 moves) · 174 (11 / 18 / 13 moves) · 178 (12 / 8 / 7 moves).
 
 ## Authored deals
 
@@ -12,9 +12,9 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 |---|---|---|---|---|
 | 161 · A Pair of Reins. Harness both foals for the trip. | Foal debut | Both foals, Salt, Sulfur, Swords | — | Lead the first foal from C2 to the left harness at D5, leaving F5 for the second. |
 | 162 · The First Ingot. Bring the first ingot ashore. | Lead debut | Lead, Salt, Sulfur, Cups | — | Use the compulsory Five to open the middle, then choose between the Sulfur column and the Eight under the outside ingot. Check the stain at C2 after the guide. |
-| 163 · Salt Wharf. Load the salt sacks. | Practice | Copper, Salt, Lead | Fool | Clear below the three ingots or use the Fool to rebuild the lanes. Keep enough Salt for a trace. |
+| 163 · Salt Wharf. Load the salt sacks. | Practice | Copper, Salt, Lead | Fool | Close D2–F2–F4–D4–D2 to free C3 and G4, or use the Fool to rearrange the approach. |
 | 164 · The Iron Grille. Open the yard gate. | Combination | Ink, Salt, Sulfur | Popess | B6–A6–A5 leaves both pools to grow. The diamond at B4 cuts the count from eight to two on turn five. Open with the Popess instead to finish Salt first. Slide H4 → G5. |
-| 165 · Lamp Oil. Light the loading bay. | Practice | Copper, Salt | — | C5–C6 scores 1 Copper, 1 Salt. H5–G5 opens a lane. |
+| 165 · Lamp Oil. Light the loading bay. | Practice | Copper, Salt | — | C5–C6 cuts the lower branch at B5. Take B4 next or leave it to spread while scoring Salt. |
 | 166 · Nine Lanterns. Signal across the yard. | Nine debut | Lead, Salt, Sulfur, Fives | — | Try the long diagonal or work the lower rectangle. Keep the longer runs for the requested Fives. |
 | 167 · Stone Steps. Clear the steps to the stable. | Combination | Sulfur, Coins, Swords | Emperor, Lovers | B7–C7 opens a lane. H6 scores 2 Sulfur, 1 Coin, 3 Swords. Wand stamp G3, slide A3 → B4. |
 | 168 · The Stable Yard. Bring the foals out together. | Reprise | Both foals, Threes, Wands | Fool | Harness both foals beside D6. Start with F2–F3–E3 or clear space first. Press B1, cracked blank H4. |
@@ -23,7 +23,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 171 · The Charioteer. Help the driver set off. | Advance debut | Lead, Salt, Sulfur, Wands | Chariot | Spend the Chariot while all three ingots can move or wait until more Salt is in play. |
 | 172 · Two Gates. Open both gates. | Combination | Sulfur, Wands | Chariot, Magician | Fire G3 to break the Shield at H3. Trace E2–E3–D3–C3 for four more Wands. |
 | 173 · Bronze Fittings. Repair the wheel rims. | Practice | Lead, Sulfur, Swords | Chariot | A4–C4–C5–A5–A4 clears a rectangle. H2 scores 2 Sulfur. Slide H5 → G6. |
-| 174 · The Signal Mirror. Guide the team to the lookout. | Reprise | Both foals, Sulfur, Cups | Chariot | Harness both foals beside D5. Start with A3–B3–C3–D3–D4 or clear space first. |
+| 174 · The Signal Mirror. Guide the team to the lookout. | Reprise | Both foals, Sulfur, Cups | Chariot | Lead the foals along A3–B3–C3–D3–D4 to release D2. The F6–H6–H7–F7 rectangle frees the remaining four cards. |
 | 175 · The Customs House. Get the cargo through customs. | Hard | Sulfur, Wands | Chariot, Magician | B7 scores 2 Sulfur. B2–F2–F5–B5–B2 clears a rectangle. |
 | 176 · Coastal Road. Catch the lighthouse beam. | Mirror debut | Copper, Salt, Swords | — | Tap G6 to turn the Two’s blast upwards at H6 and collect Salt at H5. Leave the Mirror for another shot or end a trace there. |
 | 177 · The Last Hill. Clear the descent to the sea. | Mirror practice | Salt, Sulfur | Magician, Popess | Sweep from D5 to turn the beam down at G5 into Sulfur at G6. Alternatively, use F5 first and break the Mirror with a trace after the fall. |
@@ -39,9 +39,9 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 |---|---|---|---|---|---|---|---|---|---|
 | 161 | 26 / 17 | 5 / 26 / 25 | 26 | 11 | 2 Salt | 24 | 8 / 9 / 24 | 8 · 1 · B4 ↔ G6 | 198 / 196 |
 | 162 | 36 / 24 | 7 / 6 / 9 | — | 6 | 6 Sulfur | 36 | — | 6 · 2 · E2 G2 G3 E3 E2 ↔ F4 F5 | 256 / 256 |
-| 163 | 27 / 18 | 9 / 27 / 26 | 27 | 17 | 5 Copper, 5 Salt, 3 Lead | 27 | — | 15 · 6 · E6 E5 ↔ C1 C2 | 201 / 206 |
+| 163 | 27 / 18 | 9 / 27 / 26 | 27 | 17 | 5 Copper, 5 Salt, 3 Lead | 27 | — | 15 · 6 · E6 E5 ↔ C1 C2 | 208 / 210 |
 | 164 | 33 / 22 | 7 / 9 / 8 | 33 | 10 | 1 stain, 1 Salt | 33 | — | 9 · 7 · G3 H3 ↔ C4 D4 | 220 / 205 |
-| 165 | 33 / 22 | 22 / 10 / 14 | — | 22 | 6 Copper, 10 Salt | 33 | — | 10 · 2 · C6 C5 ↔ G1 H1 | 199 / 201 |
+| 165 | 33 / 22 | 22 / 10 / 14 | — | 22 | 2 Salt | 33 | — | 18 · 11 · F2 F1 ↔ A1 B1 | 200 / 187 |
 | 166 | 29 / 19 | 16 / 14 / 13 | 29 | 25 | 1 Lead, 4 Salt, 4 Sulfur, 2 Fives | 29 | — | 19 · 1 · C6 G6 G7 C7 C6 ↔ H4 H5 | 204 / 211 |
 | 167 | 24 / 16 | 9 / 11 / 15 | — | 15 | 7 Sulfur, 24 Coins | 24 | — | 9 · 1 · E3 ↔ A6 A7 | 209 / 204 |
 | 168 | 34 / 22 | 8 / 9 / 12 | — | 8 | 2 Threes, 9 Wands | 34 | 19 / 20 / 11 / 20 | 19 · 1 · G1 H1 ↔ F2 F1 | 198 / 204 |
@@ -50,7 +50,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 171 | 26 / 17 | 14 / 23 / 26 | — | 17 | 3 Lead, 8 Salt, 5 Sulfur | 26 | — | 14 · 1 · B5 ↔ F5 | 202 / 187 |
 | 172 | 26 / 17 | 13 / 14 / 14 | 26 | 13 | 5 Sulfur, 12 Wands | 26 | — | 13 · 1 · E2 E3 D3 C3 ↔ G5 F5 | 211 / 218 |
 | 173 | 26 / 17 | 6 / 7 / 11 | — | 16 | 3 Lead, 4 Sulfur, 6 Swords | 26 | — | 6 · 2 · H4 ↔ G3 | 213 / 210 |
-| 174 | 24 / 16 | 8 / 7 / 13 | — | 8 | 4 Sulfur, 7 Cups | 24 | 14 / 17 / 18 | 14 · 1 · F7 F6 E6 E7 ↔ A6 B6 | 196 / 194 |
+| 174 | 24 / 16 | 8 / 7 / 13 | — | 8 | 6 Sulfur, 21 Cups | 24 | 11 / 18 / 13 | 11 · 1 · F7 F6 E6 E7 ↔ H3 | 215 / 212 |
 | 175 | 21 / 14 | 6 / 21 / 11 | 21 | 21 | 4 Sulfur, 19 Wands | 21 | — | 6 · 4 · F3 F2 G2 G1 ↔ E2 D2 | 129 / 136 |
 | 176 | 31 / 20 | 12 / 12 / 13 | — | 12 | 6 Copper, 4 Salt, 7 Swords | 31 | — | 12 · 1 · H4 H5 ↔ F5 F6 | 211 / 216 |
 | 177 | 32 / 21 | 3 / 4 / 10 | — | 21 | 6 Salt, 6 Sulfur | 32 | — | 3 · 2 · F5 G6 F7 E6 F5 ↔ G2 G3 | 206 / 196 |

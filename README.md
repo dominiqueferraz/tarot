@@ -12,7 +12,7 @@ The Magician leads levels 025–050 through a winter city. Earlier rules return 
 
 Inside the City Archive, the Popess helps the traveller reconstruct the road to the Empress’s orchard. Their chapter spans 051–075. [Archive levels and replays](docs/levels/02-the-popess.md)
 
-The Empress rules the royal orchard in levels 076–100. Copper matures into Coin, [fences](docs/mechanics.md#playable-orchard) block strokes and hold enclosed cards, Six reaches along the diagonals, Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
+The Empress rules the royal orchard in levels 076–100. Copper matures into Coin, [vines](docs/mechanics.md#playable-orchard) trap cards and spread when left uncut, Six reaches along the diagonals, Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
 
 The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron links into barriers at the gatehouse. The Emperor earns his place in the album at 111, where Order sets off every numbered card already on the board. The first orchard cart crosses the repaired bridge at 120. [Bridge levels](docs/levels/04-the-emperor.md)
 
@@ -56,7 +56,7 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 
 Use `maxRank` for the rank limit. Goal keys `2` through `9` and `X` (Ten) count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
 
-List the opening [fence](docs/mechanics.md#playable-orchard) edges in `"fences": ["B4 B5"]`. Each pair names the two neighbouring cells on either side of one rail. List stained squares in `"ink": ["B2", "C2", "F5", "F6"]`. For a [growing obstacle goal](docs/mechanics.md#playable-fool-prologue), add `"fence"` or `"ink"` to `"goals"` with the exact opening count. For example, the four stained squares above use `"ink": 4`.
+List each card held by a [vine](docs/mechanics.md#playable-orchard) once in `"vines": ["B4", "E1", "D1"]`. List stained squares in `"ink": ["B2", "C2", "F5", "F6"]`. For a [growing obstacle goal](docs/mechanics.md#playable-fool-prologue), add `"vine"` or `"ink"` to `"goals"` with the exact opening count. For example, the four stained squares above use `"ink": 4`.
 
 Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, see `suggestions` on 022 and 041. Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 

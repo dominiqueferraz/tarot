@@ -3,6 +3,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 
 class MechanicUsage {
   final used = <String>{};
+  int _vineCount = 0;
 
   void _falls(ElementLevel level, Map<int, int> falls) {
     if (level.triangles.isEmpty || used.contains('slide')) return;
@@ -45,6 +46,7 @@ class MechanicUsage {
   }
 
   void before(ElementDeal deal, ElementStroke stroke) {
+    _vineCount = deal.vines.length;
     final path = stroke.path;
     final kind = stroke.kind;
     if (kind == ElementMove.revolution) used.add('wheel');
@@ -115,6 +117,7 @@ class MechanicUsage {
         used.add(goal.key.name);
       }
     }
+    if (deal.vines.length < _vineCount) used.add('vine');
     if (ink.any((i) => !deal.stains.contains(i))) used.add('ink');
     if ((deal.progress[ElementTile.lead] ?? 0) > delivered) used.add('lead');
     _falls(deal.level, deal.fallRows);

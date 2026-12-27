@@ -32,7 +32,7 @@ void main() {
         expect(retry.board, first.board);
         expect(retry.progress, first.progress);
         expect(retry.fallRows, first.fallRows);
-        expect(retry.fences, first.fences);
+        expect(retry.vines, first.vines);
         expect(retry.presses, first.presses);
       }
       expect(retry.won, isFalse);
@@ -58,12 +58,13 @@ void main() {
     },
   );
 
-  test('081 opens the nursery fence before the rectangle', () {
+  test('081 frees the nursery Cup before the rectangle', () {
     final d = deal(81);
     const rectangle = 'B4 E4 E6 B6 B4';
     expect(d.inspect(stroke(d, rectangle)), isNull);
     expect(d.play(stroke(d, 'B5 B6')), isTrue);
-    expect(d.fences, isEmpty);
+    expect(d.vines, isNot(contains(d.size.parseCell('B4'))));
+    expect(d.vines, hasLength(2));
     expect(tile(d, 'B6'), ElementTile.cup);
     expect(d.inspect(stroke(d, rectangle))?.kind, ElementMove.rectangle);
   });

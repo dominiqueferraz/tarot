@@ -17,7 +17,9 @@ final class VisibleSize {
     this.rows, [
     this.fences = const {},
     this.stains = const {},
+    this.vines = const {},
   ]);
+  final Set<int> vines;
   final Set<int> stains;
   final Set<(int, int)> fences;
 
@@ -190,6 +192,7 @@ enum Tile {
   cogwheel,
   mirror,
   bell,
+  vine,
   fence,
   ink;
 

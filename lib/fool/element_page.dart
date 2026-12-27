@@ -97,6 +97,7 @@ String elementName(
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
     ElementTile.bell => s.foundryBell,
+    ElementTile.vine => s.orchardVine,
     ElementTile.fence => s.orchardFence,
     ElementTile.ink => s.justiceInk,
     ElementTile.shield => s.shield,
@@ -1515,7 +1516,7 @@ class _ElementPageState extends State<ElementPage>
     _ when widget.puzzle.id == '061' => s.archiveFiveRule,
     _ when deal.puzzle.textKey == PuzzleTextKey.orchard076 =>
       s.orchardCopperHint,
-    _ when deal.level.vines.isNotEmpty =>
+    _ when deal.puzzle.id == '081' && deal.level.vines.isNotEmpty =>
       deal.moves == 0 ? s.orchardVineHint : s.orchardVineOpen,
     _ when widget.puzzle.id == '081' =>
       deal.level.roots.isNotEmpty
