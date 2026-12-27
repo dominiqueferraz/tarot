@@ -104,7 +104,9 @@ void main() {
         final move = deal.inspect(path)!;
         final expected = {
           for (final (i, tile) in deal.board.indexed)
-            if (corner.tracesWith(tile) || name == 'diamond' && tile.traceableElement) i,
+            if (corner.tracesWith(tile) ||
+                name == 'diamond' && tile.traceableElement)
+              i,
         };
         expect(move.firstImpact, expected);
         final collected = <ElementTile, int>{};
@@ -360,6 +362,22 @@ void main() {
     expect(deal.rooted, {at('B4')});
     expect(deal.presses, {at('C3')});
   });
+  test('a reserve Empress can grow up to Six on an unnumbered board', () {
+    final puzzle = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[2];
+    final deal = ElementDeal(puzzle);
+    expect(deal.level.maxRank, 0);
+    final center = deal.size.parseCell('C3');
+    final cells = deal.size.neighbours(center).toList();
+    deal.board[center] = ElementTile.empress;
+    deal.board[cells.first] = ElementTile.wand5;
+    deal.board[cells.last] = ElementTile.wand6;
+    final stroke = deal.inspect([center])!;
+    expect(stroke.cells, contains(cells.first));
+    expect(stroke.cells, isNot(contains(cells.last)));
+  });
+
   test('Grow previews eligible neighbours, preserves suit, settles and spends one move without rank credit', () {
     final deal = fixture({
       'C5': 'E',

@@ -228,7 +228,7 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Six.** Trace six matching pips into a blank to make a Six. It reaches one and two cells along all four diagonals. Hit numbered cards join the existing chain and fire from their landing cells.
 
-**Grow.** Hold the Empress to preview the eligible pips and numbered cards immediately above, below, left and right of her. Release to spend her and raise each eligible neighbour one rank, up to Six in the orchard, Seven in the foundry and Eight once unlocked. Promoted pips become suited Twos. Promoted cards retain their suits and fire later by the usual rules. A filled press can grow in place. A tap without an eligible neighbour spends nothing.
+**Grow.** Hold the Empress to preview the eligible pips and numbered cards immediately above, below, left and right of her. Release to spend her and raise each eligible neighbour one rank, up to the higher of Six and the deal’s rank limit. On earlier boards, a reserve Empress can promote cards up to Six even when the deal has no numbered supply. Promoted pips become suited Twos. Promoted cards retain their suits and fire later by the usual rules. A filled press can grow in place. A tap without an eligible neighbour spends nothing.
 
 **Press blank.** A pair of clamps marks a fixed blank. It accepts the same matching fills as an ordinary blank. The resulting card stays clamped at the same coordinate through falls and can wait, be tapped or be armed by another hit. It fires once from the press, freeing that cell. A cracked blank still fires immediately.
 
