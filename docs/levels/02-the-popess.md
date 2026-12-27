@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The traveller follows the light at the City Archive into the care of a non-binary Asian archivist. The survey, the seed packets and the Empress’s correspondence provide separate clues. At 075 the restored map reveals the road to the Empress’s orchard. The next chapter begins at 076.
 
-The Popess wears an ivory ceremonial headdress and a broad indigo robe. They stand with the bound folio open in both hands and look up from its pages. Tall piers, lintels and pools of light give the archive its scale. The rooms are painted from across a standing aisle. At 075 the wall map and the open orchard door can be seen from the same spot. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
+Follow the [archivist’s visual references](../artwork.md#character-references). A sheet rises from the book at 051, opens into a flower at 056 and becomes a staircase at 061. The archivist walks past the arcade at 066, loops the sheet at 071 and faces the mountains at 075. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
 **Owlet · [winning routes](README.md#companion-playtests).** 051 (11 / 25 / 27 moves) · 058 (17 / 24 / 31 moves) · 064 (19 / 24 / 23 moves) · 070 (17 / 22 / 16 moves).
 

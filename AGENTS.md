@@ -1,7 +1,7 @@
 # Project instructions
 
 - Respond in English unless the user asks for another language. Use English for default player-facing text, documentation and source text.
-- Before generating chapter art, inspect the current launch paintings and gameplay panoramas and use them as visual references. Keep the engraved card style confined to the deck.
+- Before creating or revising chapter illustrations, Path art or cards, follow the [artwork workflow](docs/artwork.md). Inspect the current chapter paintings and gameplay panoramas and use them as visual references. For cards, also inspect the walking pose, the [deck reference](docs/deck-reference.md#engraved-deck) and the current playable engravings. Match each character’s documented gender, presentation and body proportions across poses and media. Keep the engraved style confined to the deck.
 - Try visuals first in the interface. Keep visible text to essential labels, values, and brief explanations.
 - Use visible text for labels, controls, titles, values, a short puzzle objective and brief explanations in guided hint bubbles. Explain shared rules in suit-neutral terms and name the scoring suit when it determines the effect. Teach gestures with temporary paths, highlights, arrows and a pointer in the board's visual style. Put the guided hint on the board near its stroke and clear it as soon as the player starts tracing. Provide localized accessibility labels for the controls and board. Offer retry only after a failed deal.
 - Use `docs/README.md` to find the home of each design fact, and keep each fact in that one place. Follow the product requirements in `docs/product-requirements.md`. Keep shared puzzle component behavior and presentation consistent wherever a component appears.

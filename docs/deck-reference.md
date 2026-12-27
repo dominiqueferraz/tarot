@@ -21,13 +21,22 @@ The game uses Marseille names and numbering in every language. The Rider–Waite
 
 ## Engraved deck
 
-The [manifest](../assets/decks/engraved/manifest.json) lists 22 Major Arcana, 16 courts and 40 numbered cards. Each illustration uses coloured engraved lines on ivory paper. Chapter portraits retain the Path characters’ features, colours and identifying objects. The numbered cards repeat one engraved suit symbol exactly as many times as the rank. Courts and numbered cards remain available for future use.
+The [manifest](../assets/decks/engraved/manifest.json) lists 22 Major Arcana, 16 courts and 40 numbered cards. Each illustration uses coloured engraved lines on ivory paper. Stage the playable Arcana as [Marseille scenes](#marseille--major-arcana). Keep the Path characters’ features, colours and identifying objects. Frame each figure far enough back to show its pose, companions and principal symbols together. The numbered cards repeat one engraved suit symbol exactly as many times as the rank. Courts and numbered cards remain available for future use.
 
 The shared 70 × 120 face adds a double rule, gold foliage and fixed numeral and localized title bands. A star marks the unnumbered Fool. XIII keeps its empty title band in Marseille.
 
+Use the [artwork workflow](artwork.md#engrave-the-card) to translate the historical motifs into the current game. Keep these choices when revising the playable cards.
+
+- **I · The Magician** raises a baton in one hand and holds a coin in the other. Set the three-legged table low enough to see her waist and hips above it and her boots below. Keep the pale orb from her chapter on the table beside the cup, dice, blade and coins.
+- **V · The Pope** raises two fingers in blessing between two kneeling attendants. His staff has three crossbars. Keep the bell as his link to the foundry.
+- **VI · The Lover** shows only the boatbuilder and ferryman dancing as in [their chapter finale](../assets/art/chapters/160.webp). Keep their joined hands and the small sun above them. Omit the third person, cherub, bow and arrow.
+- **VII · The Chariot** shows the Charioteer under a canopy, with a winged star between the equally prominent ivory and charcoal foals.
+- **VIII · Justice** sits facing forward with level pans and an upright sword. The [painted scenes](product-requirements.md#one-scene-one-puzzle-state) keep the sword sheathed.
+- **X · Wheel of Fortune** seats the clockmaker above a six-spoked wheel. Keep her winding key, the two animal riders and the crank attached to the central axle.
+
 ## Deck artwork references
 
-The retired deck collections are available in Git at revision `d490264` under `assets/decks/`. The abstract Rider–Waite–Smith reference faces are in `rider-waite-smith-abstract/` there. The [Major Arcana test fixture](../test/fixtures/rider-waite-smith.json) retains the scenic edition’s titles and numerals.
+The retired deck collections are available in Git at revision `d490264` under `assets/decks/`. Look up the same illustration filename in `scenic-marseille/illustrations/` for the older composition. The abstract Rider–Waite–Smith reference faces are in `rider-waite-smith-abstract/` there. The [Major Arcana test fixture](../test/fixtures/rider-waite-smith.json) retains the scenic edition’s titles and numerals.
 
 The original Portuguese sheet is the source for the Marseille Major Arcana. It is stored as `deck/reference/tarot.png` in `Arcana-Code-and-Prototype.zip` in Downloads.
 

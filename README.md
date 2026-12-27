@@ -60,7 +60,7 @@ Use the same coordinates as the saved touch replays. Put required strokes in `le
 ### Artwork
 
 - The [game artwork](assets/art/) includes lossless watercolor board sprites and painted scenery in WebP. Adjust spacing, timing, palette and scene placement in [design_tokens.dart](lib/design_tokens.dart).
-- The launch preview contains the full [chapter painting](assets/art/chapters/). The board uses [gameplay panoramas](assets/art/panoramas/) with the same setting. Each filename starts with the first level number of its group. [ChapterPainting](lib/fool/chapter_painting.dart) selects the setting and chapter palette. [ChapterPanorama](lib/fool/chapter_panorama.dart) stores the paper colour and focal bounds in the bundled textures. Export the full 2732 × 1366 preview and 4096 × 887 gameplay crops from the 4608 × 887 masters. Start at x = 256 for portrait and x = 512 for landscape (the `-wide` file), subtracting that offset from the horizontal focal coordinates.
+- Follow the [artwork workflow](docs/artwork.md) for chapter paintings, gameplay panoramas, Path artwork and collectible cards. It includes reference sets, export sizes and checks for the launch crop.
 - The app bundles the [engraved Marseille deck](docs/deck-reference.md#engraved-deck).
 
 ## Run and check
