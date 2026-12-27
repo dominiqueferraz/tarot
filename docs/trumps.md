@@ -123,7 +123,7 @@ These limits apply to the ranked design. For element campaign supply, see the op
 
 ## Appearance
 
-Use the same object to represent each power on the element board, in the Arcana reserve and in help diagrams. Keep character portraits out of these symbols. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
+Use the same object to represent each power on the element board, in the Arcana reserve and in help diagrams. Keep character portraits out of these symbols. Place the reserve count or lock below each symbol so that the entire silhouette stays visible. Album and award cards use the [engraved deck](deck-reference.md#engraved-deck).
 
 In the ranked design, a trump is a small framed card face with its numeral and one silhouette from its illustration. The frame separates it from suit cards at a glance. A lasting power shows its silhouette and remaining strokes in the status rail. Every trump must pass the thumb-size and non-colour tests.
 

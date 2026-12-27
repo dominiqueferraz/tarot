@@ -86,101 +86,42 @@ class ElementGlyph extends StatelessWidget {
         ),
       );
     }
-    if (tile.isPhosphorus) {
-      return CustomPaint(
-        painter: _PhosphorusMark(tile),
-        foregroundPainter: _ElementSign.forTile(context, tile),
-      );
+    if (ArcanaReserve.cards.contains(tile)) {
+      return ArcanaSymbol(_displayCard(tile));
     }
-    if (tile == ElementTile.wheel) {
-      return const ArcanaSymbol(DisplayCard.wheelOfFortune);
+    if (tile == ElementTile.popessColumn) {
+      return const RotatedBox(
+        quarterTurns: 1,
+        child: ArcanaSymbol(DisplayCard.popess),
+      );
     }
     if (tile.directional) return wheelPiece(tile, facing: facing);
-    if (tile == ElementTile.antimony) {
-      return CustomPaint(
-        foregroundPainter: _ElementSign.forTile(context, tile),
-        child: wheelPiece(tile),
-      );
+    if (tile == ElementTile.wild) return boardIcon(tile);
+    if (tile == ElementTile.cracked) {
+      return CustomPaint(painter: _ArchiveMark(tile));
     }
-    if (tile == ElementTile.hermit) {
-      return const ArcanaSymbol(DisplayCard.hermit);
-    }
-    if (tile == ElementTile.justice) {
-      return const ArcanaSymbol(DisplayCard.justice);
-    }
-    if (tile == ElementTile.chariot) {
-      return const ArcanaSymbol(DisplayCard.chariot);
-    }
-    if (tile == ElementTile.gold ||
-        tile == ElementTile.nugget ||
-        tile == ElementTile.lead ||
+    if (tile.grain) return _SaltGlyph(tile.hits);
+    if (tile.traceableElement ||
+        tile.isIron ||
+        tile == ElementTile.antimony ||
+        tile == ElementTile.tin ||
         tile == ElementTile.silver ||
-        tile == ElementTile.tin) {
-      return CustomPaint(
-        foregroundPainter: _ElementSign.forTile(context, tile),
-        child: FractionallySizedBox(
-          widthFactor: tile == ElementTile.tin ? .92 : .79,
-          heightFactor: tile == ElementTile.tin ? .92 : .79,
-          alignment: const Alignment(-.9, .95),
-          child: SvgPicture.asset(
-            'assets/art/${tile.name}.svg',
-            fit: BoxFit.contain,
-          ),
-        ),
-      );
-    }
-    if (tile == ElementTile.lovers) {
-      return const ArcanaSymbol(DisplayCard.lovers);
-    }
-    if (tile == ElementTile.pope) return const ArcanaSymbol(DisplayCard.pope);
-    if (tile == ElementTile.emperor) {
-      return const ArcanaSymbol(DisplayCard.emperor);
-    }
-    if (tile.isIron) {
-      return CustomPaint(
-        painter: _IronBarrier(tile),
-        foregroundPainter: _ElementSign.forTile(context, tile),
-      );
-    }
-    if (tile.isCopper || tile == ElementTile.empress) {
-      return CustomPaint(
-        painter: _OrchardMark(tile),
-        foregroundPainter: _ElementSign.forTile(context, tile),
-      );
-    }
-    if (tile == ElementTile.mercury ||
-        tile == ElementTile.cracked ||
-        tile.popess) {
-      return CustomPaint(
-        painter: _ArchiveMark(tile),
-        foregroundPainter: _ElementSign.forTile(context, tile),
-      );
+        tile == ElementTile.gold ||
+        tile == ElementTile.lead) {
+      return _MaterialGlyph(switch (tile) {
+        ElementTile.kindling => ElementTile.sulfur,
+        ElementTile.burning => ElementTile.kindled,
+        _ => tile,
+      });
     }
     if (tile.pip) {
       return CustomPaint(
         painter: SuitPainter(artwork, {Suit.read(tile.symbol)}),
       );
     }
-    if (tile.grain) return _SaltGlyph(tile.hits);
     if (tile == ElementTile.stone) {
       return CustomPaint(
         painter: _StoneWall(artwork, strength: 1, remaining: 1),
-      );
-    }
-    if (tile.isSulfur || tile == ElementTile.wild) {
-      return CustomPaint(
-        painter: _ElementMark(tile),
-        foregroundPainter: _ElementSign.forTile(context, tile),
-      );
-    }
-    if (tile == ElementTile.magician) {
-      return const ArcanaSymbol(DisplayCard.magician);
-    }
-    if (tile == ElementTile.fool) {
-      return Image.asset(
-        AppAssets.foolBoard,
-        fit: BoxFit.contain,
-        excludeFromSemantics: true,
       );
     }
     final chapter = ChapterTheme.of(context);
@@ -646,16 +587,7 @@ class _ElementSign extends CustomPainter {
     if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
       return null;
     }
-    if (tile.isIron) return const _ElementSign(ElementTile.iron);
-    if (tile.traceableElement ||
-        tile == ElementTile.antimony ||
-        tile == ElementTile.tin ||
-        tile == ElementTile.lead ||
-        tile == ElementTile.gold ||
-        tile == ElementTile.silver) {
-      return _ElementSign(tile.base);
-    }
-    return null;
+    return _ElementSign(tile.isIron ? ElementTile.iron : tile.base);
   }
 
   final ElementTile tile;
@@ -783,18 +715,52 @@ class _SaltGlyph extends StatelessWidget {
   final int hits;
 
   @override
-  Widget build(BuildContext context) => CustomPaint(
-    foregroundPainter: _ElementSign.forTile(context, ElementTile.salt),
-    child: FractionallySizedBox(
-      alignment: const Alignment(-.6, .72),
-      widthFactor: .82,
-      heightFactor: .72,
-      child: Image.asset(
-        AppAssets.salt(hits),
-        fit: BoxFit.contain,
-        excludeFromSemantics: true,
-      ),
-    ),
+  Widget build(BuildContext context) => _MaterialGlyph(switch (hits) {
+    1 => ElementTile.salt,
+    2 => ElementTile.semi,
+    3 => ElementTile.crystal,
+    _ => throw RangeError.range(hits, 1, 3, 'hits'),
+  });
+}
+
+class _MaterialGlyph extends StatelessWidget {
+  const _MaterialGlyph(this.tile);
+  final ElementTile tile;
+
+  @override
+  Widget build(BuildContext context) {
+    return CustomPaint(
+      foregroundPainter: _ElementSign.forTile(context, tile),
+      child: _materialFace(tile),
+    );
+  }
+}
+
+Widget _materialFace(ElementTile tile) {
+  final (scale, alignment) = switch (tile) {
+    ElementTile.sulfur ||
+    ElementTile.salt ||
+    ElementTile.moltenCopper => (.98, const Alignment(-.7, .1)),
+    ElementTile.antimony ||
+    ElementTile.phosphorus ||
+    ElementTile.phosphorusRed ||
+    ElementTile.phosphorusViolet ||
+    ElementTile.phosphorusBlack => (.90, const Alignment(-1, .85)),
+    ElementTile.iron ||
+    ElementTile.warpedIron ||
+    ElementTile.lead ||
+    ElementTile.gold ||
+    ElementTile.copperOre => (.79, const Alignment(-.7, .98)),
+    _ => (.84, const Alignment(-.9, 1)),
+  };
+  final icon = boardIcon(tile);
+  return FractionallySizedBox(
+    widthFactor: scale,
+    heightFactor: scale,
+    alignment: alignment,
+    child: tile.isPhosphorus
+        ? CustomPaint(foregroundPainter: _PhosphorusMark(tile), child: icon)
+        : icon,
   );
 }
 

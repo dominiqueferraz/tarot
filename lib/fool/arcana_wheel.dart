@@ -5,35 +5,8 @@ class ArcanaSymbol extends StatelessWidget {
   final DisplayCard card;
 
   @override
-  Widget build(BuildContext context) => ExcludeSemantics(
-    child: Padding(
-      padding: const EdgeInsets.all(2),
-      child: switch (card) {
-        DisplayCard.fool => Image.asset(
-          AppAssets.foolBoard,
-          fit: BoxFit.contain,
-        ),
-        DisplayCard.popess => const CustomPaint(
-          painter: _ArchiveMark(ElementTile.popessRow),
-        ),
-        DisplayCard.empress => const CustomPaint(
-          painter: _OrchardMark(ElementTile.empress),
-        ),
-        DisplayCard.hermit => Image.asset(
-          Art.lantern.path,
-          fit: BoxFit.contain,
-        ),
-        DisplayCard.star => Image.asset(
-          'assets/art/trail-star.webp',
-          fit: BoxFit.contain,
-        ),
-        _ => SvgPicture.asset(
-          'assets/art/arcana-${card.name}.svg',
-          fit: BoxFit.contain,
-        ),
-      },
-    ),
-  );
+  Widget build(BuildContext context) =>
+      Padding(padding: const EdgeInsets.all(2), child: boardIcon(card));
 }
 
 class ArcanaWheelLayout {
@@ -464,7 +437,7 @@ class _WheelSymbol extends StatelessWidget {
     final s = AppLocalizations.of(context)!;
     return SizedBox.expand(
       child: Container(
-        padding: const EdgeInsets.all(2.5),
+        padding: const EdgeInsets.fromLTRB(4, 1, 4, 2.5),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           color: count == null
@@ -482,40 +455,36 @@ class _WheelSymbol extends StatelessWidget {
                 ),
               )
             : null,
-        child: Stack(
-          fit: StackFit.expand,
+        child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(3, 0, 3, 9),
-              child: Opacity(
-                opacity: count == null || unavailable ? .43 : 1,
-                child: ArcanaSymbol(card),
+            Expanded(
+              child: SizedBox.expand(
+                child: Opacity(
+                  opacity: count == null || unavailable ? .43 : 1,
+                  child: ArcanaSymbol(card),
+                ),
               ),
             ),
-            Align(
-              alignment: Alignment.bottomCenter,
-              child: count == null
-                  ? const Icon(Icons.lock_outline, color: ink, size: 14)
-                  : Container(
-                      height: 15,
-                      constraints: const BoxConstraints(
-                        minWidth: 24,
-                        maxWidth: 40,
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                      decoration: BoxDecoration(
-                        color: count! > 0 ? washIndigo : mutedInk,
-                        borderRadius: BorderRadius.circular(6),
-                      ),
-                      child: FittedBox(
-                        fit: BoxFit.scaleDown,
-                        child: Text(
-                          s.puzzleIndex(count!),
-                          style: boardValueType(13).copyWith(color: ricePaper),
-                        ),
-                      ),
-                    ),
-            ),
+            if (count == null)
+              const Icon(Icons.lock_outline, color: ink, size: 14)
+            else
+              Container(
+                key: ValueKey('arcana-stock-${card.name}'),
+                height: 14,
+                constraints: const BoxConstraints(minWidth: 24, maxWidth: 32),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                decoration: BoxDecoration(
+                  color: count! > 0 ? washIndigo : mutedInk,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    s.puzzleIndex(count!),
+                    style: boardValueType(13).copyWith(color: ricePaper),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

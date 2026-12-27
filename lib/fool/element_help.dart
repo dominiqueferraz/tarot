@@ -457,18 +457,7 @@ class _ElementDemo extends StatelessWidget {
                                           ),
                                         )
                                       : board[i].isIron
-                                      ? CustomPaint(
-                                          foregroundPainter:
-                                              _ElementSign.forTile(
-                                                context,
-                                                board[i],
-                                              ),
-                                          painter: _IronBarrier.at(
-                                            board,
-                                            i,
-                                            grid,
-                                          ),
-                                        )
+                                      ? _ironSection(context, board, i, grid)
                                       : CustomPaint(
                                           foregroundPainter:
                                               _OrchardFastening.forCell(

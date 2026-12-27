@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/fool/vine_trial_catalog.dart';
@@ -79,6 +80,9 @@ void main() {
     expect(remaining(), level.limit - 2);
     expect(held, findsNWidgets(6));
     expect(fadedCards, findsNWidgets(6));
+    final flame = find.image(AssetImage(AppAssets.board(ElementTile.kindled)));
+    final painted = find.descendant(of: flame, matching: find.byType(RawImage));
+    expect(tester.widget<RawImage>(painted).image, isNotNull);
     if (const bool.fromEnvironment('CAPTURE_VINE')) {
       await captureCampaignBoard(tester, 'vine');
     }

@@ -6,100 +6,14 @@ class _PhosphorusMark extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    canvas.save();
-    canvas.scale(size.shortestSide / 100);
-    final (face, light, shadow) = switch (tile) {
-      ElementTile.phosphorus => (0xfffffbea, 0xffffffff, 0xffbbcb9f),
-      ElementTile.phosphorusRed => (0xffdb543b, 0xffffaf79, 0xff962f32),
-      ElementTile.phosphorusViolet => (0xff9672c9, 0xffdab5ff, 0xff5f4288),
-      _ => (0xff272938, 0xff777a99, 0xff161521),
-    };
-    final fill = Paint();
-    final stroke = Paint()
-      ..color = const Color(0xff44333a)
-      ..strokeWidth = 3.5
-      ..strokeJoin = StrokeJoin.round
-      ..style = PaintingStyle.stroke;
-    const tip = Offset(37, 9),
-        shoulder = Offset(63, 33),
-        base = Offset(44, 92),
-        rim = Offset(12, 77);
-    final crystal = Path()
-      ..addPolygon([
-        tip,
-        shoulder,
-        const Offset(72, 74),
-        base,
-        rim,
-        const Offset(9, 38),
-      ], true);
-    canvas.drawPath(crystal, fill..color = Color(face));
-    canvas.drawPath(
-      Path()..addPolygon([
-        tip,
-        const Offset(9, 38),
-        rim,
-        const Offset(24, 69),
-        const Offset(22, 39),
-      ], true),
-      fill..color = Color(light),
-    );
-    canvas.drawPath(
-      Path()..addPolygon([
-        tip,
-        shoulder,
-        const Offset(72, 74),
-        base,
-        const Offset(53, 70),
-        const Offset(46, 41),
-      ], true),
-      fill..color = Color(shadow),
-    );
-    canvas.drawPath(crystal, stroke);
-    canvas.drawPath(
-      Path()
-        ..moveTo(10, 38)
-        ..lineTo(46, 41)
-        ..lineTo(63, 33)
-        ..moveTo(46, 41)
-        ..lineTo(53, 70)
-        ..lineTo(44, 92)
-        ..moveTo(53, 70)
-        ..lineTo(24, 69)
-        ..lineTo(12, 77),
-      stroke..strokeWidth = 2,
-    );
-    final shard = Path()
-      ..addPolygon(const [
-        Offset(47, 91),
-        Offset(63, 55),
-        Offset(88, 42),
-        Offset(88, 68),
-        Offset(72, 86),
-      ], true);
-    canvas.drawPath(shard, fill..color = Color(light));
-    canvas.drawPath(
-      Path()..addPolygon(const [
-        Offset(47, 91),
-        Offset(76, 62),
-        Offset(88, 42),
-        Offset(88, 68),
-        Offset(72, 86),
-      ], true),
-      fill..color = Color(shadow),
-    );
-    canvas.drawPath(shard, stroke..strokeWidth = 3.5);
+    final side = size.shortestSide;
+    final dark = Paint()..color = const Color(0xff532335);
+    final light = Paint()..color = const Color(0xfffff9ef);
     for (var i = 0; i < tile.hits; i++) {
-      canvas.drawCircle(
-        Offset(30 + (i % 2) * 10, 51 + (i ~/ 2) * 10),
-        3.7,
-        fill
-          ..color = tile == ElementTile.phosphorus
-              ? const Color(0xff56623c)
-              : const Color(0xfffff6d0),
-      );
+      final point = Offset(.425 + (i % 2) * .15, .52 + (i ~/ 2) * .16) * side;
+      canvas.drawCircle(point, side * .069, dark);
+      canvas.drawCircle(point, side * .045, light);
     }
-    canvas.restore();
   }
 
   @override

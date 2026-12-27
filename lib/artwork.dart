@@ -5,15 +5,14 @@ import 'package:flutter/widgets.dart';
 
 class AppAssets {
   static const paper = 'assets/paper-grain.png';
-  static const foolBoard = 'assets/art/fool-cap.webp';
-
-  static String salt(int hits) => switch (hits) {
-    1 => 'assets/art/fresh-salt.webp',
-    2 => 'assets/art/salt-partial.webp',
-    3 => 'assets/art/salt-crystal.webp',
-    _ => throw RangeError.range(hits, 1, 3, 'hits'),
-  };
+  static String board(Enum piece) => 'assets/art/board-${piece.name}.webp';
 }
+
+Widget boardIcon(Enum piece) => Image.asset(
+  AppAssets.board(piece),
+  fit: BoxFit.contain,
+  excludeFromSemantics: true,
+);
 
 enum Art {
   walkingFool(
@@ -105,7 +104,7 @@ enum Art {
   coin('coin', Size.square(43)),
   hand('hand', Size(29, 59), anchor: Offset(17, 2)),
   ruinedWall('ruined-wall', Size(109, 101)),
-  lantern('lantern', Size(36, 58)),
+  mercury('board-mercury', Size.square(224)),
   companionMotion('companion-motion', Size.square(1254), extension: 'png'),
   companions('companions', Size.square(1254), extension: 'png');
 

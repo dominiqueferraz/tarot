@@ -297,14 +297,20 @@ void main() {
       );
     });
   }
-  testWidgets('metal signs follow the setting at every stage', (tester) async {
+  testWidgets('material art and optional signs follow every stage', (
+    tester,
+  ) async {
     for (final visible in [true, false]) {
-      for (final tile in [
-        ElementTile.iron,
-        ElementTile.warpedIron,
-        ElementTile.tin,
-        ElementTile.silver,
-      ]) {
+      for (final tile in ElementTile.values.where(
+        (tile) =>
+            tile.traceableElement ||
+            tile.isIron ||
+            tile == ElementTile.tin ||
+            tile == ElementTile.silver ||
+            tile == ElementTile.lead ||
+            tile == ElementTile.gold ||
+            tile == ElementTile.antimony,
+      )) {
         await tester.pumpWidget(
           SettingsScope(
             open: (_) {},
@@ -321,6 +327,18 @@ void main() {
           ),
         );
         final glyph = find.byType(ElementGlyph);
+        final face = switch (tile) {
+          ElementTile.settling || ElementTile.legacyFresh => ElementTile.salt,
+          ElementTile.forming || ElementTile.legacySemi => ElementTile.semi,
+          ElementTile.kindling => ElementTile.sulfur,
+          ElementTile.burning => ElementTile.kindled,
+          _ => tile,
+        };
+        expect(
+          find.image(AssetImage(AppAssets.board(face))),
+          findsOneWidget,
+          reason: tile.name,
+        );
         final paint = tester.widget<CustomPaint>(
           find.descendant(of: glyph, matching: find.byType(CustomPaint)).first,
         );

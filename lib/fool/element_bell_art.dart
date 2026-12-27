@@ -8,10 +8,32 @@ class _BellFace extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final face = CustomPaint(
-      key: ValueKey('bell-$marks'),
-      painter: _BellPainter(marks, strike),
+    final bell = FractionallySizedBox(
+      widthFactor: marks == 0 ? .90 : .78,
+      heightFactor: marks == 0 ? .90 : .78,
+      child: CustomPaint(
+        key: ValueKey('bell-$marks'),
+        foregroundPainter: _BellMarks(marks, strike),
+        child: boardIcon(ElementTile.bell),
+      ),
     );
+    final face = strike == null
+        ? bell
+        : AnimatedBuilder(
+            animation: strike!,
+            child: bell,
+            builder: (_, child) {
+              final t = strike!.value;
+              return Transform.rotate(
+                alignment: const Alignment(0, -.56),
+                angle: .34 * math.sin(t * math.pi * 4) * (1 - t),
+                child: Transform.scale(
+                  scale: marks == 1 && t > .65 ? (1 - t) / .35 : 1,
+                  child: child,
+                ),
+              );
+            },
+          );
     if (!active || MediaQuery.disableAnimationsOf(context)) return face;
     return LessonMotion(
       active: true,
@@ -29,8 +51,8 @@ class _BellFace extends StatelessWidget {
   }
 }
 
-class _BellPainter extends CustomPainter {
-  _BellPainter(this.marks, this.strike) : super(repaint: strike);
+class _BellMarks extends CustomPainter {
+  _BellMarks(this.marks, this.strike) : super(repaint: strike);
   final int marks;
   final Animation<double>? strike;
   @override
@@ -39,71 +61,8 @@ class _BellPainter extends CustomPainter {
     final t = strike?.value ?? 0;
     canvas.save();
     canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(side / (marks == 0 ? 110 : 132));
-    canvas.translate(0, -37);
-    canvas.rotate(.34 * math.sin(t * math.pi * 4) * (1 - t));
-    canvas.translate(0, 37);
-    if (marks == 1 && t > .65) canvas.scale((1 - t) / .35);
-    const ink = Color(0xff864929);
-    const brass = Color(0xffefb666);
-    const gleam = Color(0xfffff3cd);
-    final line = Paint()
-      ..color = ink
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 2.2
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
+    canvas.scale(side / 100);
     final fill = Paint();
-    canvas.drawOval(const Rect.fromLTRB(-5, -43, 5, -29), line);
-    canvas.drawOval(const Rect.fromLTRB(-8, -32, 8, -26), fill..color = brass);
-    canvas.drawOval(const Rect.fromLTRB(-8, -32, 8, -26), line);
-    final skirt = Path()
-      ..moveTo(-33, 21)
-      ..cubicTo(-15, 7, -29, -28, 0, -28)
-      ..cubicTo(29, -28, 15, 7, 33, 21)
-      ..quadraticBezierTo(39, 27, 30, 29)
-      ..quadraticBezierTo(0, 35, -30, 29)
-      ..quadraticBezierTo(-39, 27, -33, 21)
-      ..close();
-    canvas.drawPath(
-      skirt,
-      fill
-        ..shader = ui.Gradient.linear(
-          const Offset(-30, 0),
-          const Offset(30, 3),
-          const [
-            Color(0xffda864d),
-            brass,
-            gleam,
-            Color(0xffffdb96),
-            Color(0xffdb8548),
-            Color(0xffffd397),
-          ],
-          const [0, .15, .32, .53, .82, 1],
-        ),
-    );
-    canvas.drawPath(skirt, line);
-    canvas.drawOval(
-      const Rect.fromLTRB(-30, 23, 30, 31),
-      fill
-        ..shader = null
-        ..color = const Color(0xffaa5a33),
-    );
-    canvas.drawLine(const Offset(0, 27), const Offset(0, 34), line);
-    canvas.drawCircle(const Offset(0, 35), 6, fill..color = brass);
-    canvas.drawCircle(const Offset(0, 35), 6, line);
-    canvas.drawPath(
-      Path()
-        ..moveTo(-26, 14)
-        ..quadraticBezierTo(0, 8, 26, 14),
-      line..strokeWidth = 1.6,
-    );
-    canvas.drawPath(
-      Path()
-        ..moveTo(-29, 18)
-        ..quadraticBezierTo(0, 12, 29, 18),
-      line..color = gleam,
-    );
     final remaining = marks - (t > .35 ? 1 : 0);
     for (var i = 0; i < remaining; i++) {
       final x = (i - (remaining - 1) / 2) * 14;
@@ -114,12 +73,19 @@ class _BellPainter extends CustomPainter {
         ..lineTo(x - 4.5, -2)
         ..close();
       canvas.drawPath(diamond, fill..color = const Color(0xff175257));
+      canvas.drawPath(
+        diamond,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1.5
+          ..color = const Color(0xfffff3cd),
+      );
     }
     canvas.restore();
   }
 
   @override
-  bool shouldRepaint(_BellPainter old) =>
+  bool shouldRepaint(_BellMarks old) =>
       old.marks != marks || old.strike != strike;
 }
 

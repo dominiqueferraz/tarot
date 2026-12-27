@@ -2,6 +2,12 @@
 
 Start with the person. The chapter establishes who they are. The Path shows how they move. The Marseille card gives them a symbolic pose in a different medium.
 
+## Board pieces
+
+Use [Salt](../assets/art/board-salt.webp) for the light and [Copper ore](../assets/art/board-copperOre.webp) for the edges. Paint small, distinct silhouettes with warm shadows, soft highlights and fine gold seams. Let piles rest on a plain base. Keep the [Mirror](../assets/art/board-mirror.webp) oval with its blue glass above the brass back in the source image. Check the glass direction at all four rotations.
+
+Export transparent 224 × 224 WebPs under `assets/art/board-<name>.webp`. Check them beside the existing suit pips on a mixed board at phone size, with the alchemical signs both visible and hidden. Check [power symbols](trumps.md#appearance) at reserve size as well.
+
 ## Character references
 
 Open the linked images before drafting. Use the [playable chapter schedule](campaign.md#schedule) and [character and scene requirements](product-requirements.md#one-scene-one-puzzle-state) for identity and story. Use the painting and walking pose for anatomy, the two panoramas for framing and the playable engravings for print style. Historical plates supply staging and symbols. A card title, traditional depiction or old prompt cannot establish a character’s gender.

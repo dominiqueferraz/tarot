@@ -162,6 +162,44 @@ void main() {
     );
   });
 
+  testWidgets('each board power uses its reserve symbol', (tester) async {
+    for (final (index, tile) in ArcanaReserve.cards.indexed) {
+      await tester.pumpWidget(
+        Center(
+          child: SizedBox.square(dimension: 36, child: ElementGlyph(tile, art)),
+        ),
+      );
+      final symbol = tester.widget<ArcanaSymbol>(find.byType(ArcanaSymbol));
+      expect(symbol.card, DisplayCard.values[index], reason: tile.name);
+      expect(
+        find.image(AssetImage(AppAssets.board(symbol.card))),
+        findsOneWidget,
+      );
+    }
+    await tester.pumpWidget(
+      Center(
+        child: SizedBox.square(
+          dimension: 36,
+          child: ElementGlyph(ElementTile.popessColumn, art),
+        ),
+      ),
+    );
+    expect(tester.widget<RotatedBox>(find.byType(RotatedBox)).quarterTurns, 1);
+    expect(
+      tester.widget<ArcanaSymbol>(find.byType(ArcanaSymbol)).card,
+      DisplayCard.popess,
+    );
+    await tester.pumpWidget(
+      Center(
+        child: SizedBox.square(
+          dimension: 36,
+          child: ElementGlyph(ElementTile.wild, art),
+        ),
+      ),
+    );
+    expect(find.byType(ArcanaSymbol), findsNothing);
+  });
+
   for (final locale in AppLocalizations.supportedLocales) {
     testWidgets('locked and empty reserve symbols in ${locale.languageCode}', (
       tester,
@@ -196,6 +234,19 @@ void main() {
       await open();
       expect(find.text(s.reserveAllLocked), findsOneWidget);
       for (final card in DisplayCard.values) {
+        final button = find.byKey(ValueKey('arcana-choice-${card.name}'));
+        final symbol = find.descendant(
+          of: button,
+          matching: find.byType(ArcanaSymbol),
+        );
+        final lock = find.descendant(
+          of: button,
+          matching: find.byIcon(Icons.lock_outline),
+        );
+        expect(
+          tester.getBottomLeft(symbol).dy,
+          lessThanOrEqualTo(tester.getTopLeft(lock).dy),
+        );
         final node = tester.getSemantics(
           find.bySemanticsLabel(
             s.labelWithDetail(card.title(s) ?? card.numeral, s.lockedPhase),
@@ -280,7 +331,9 @@ void main() {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 640);
       addTearDown(tester.view.reset);
-      final stock = {for (final card in DisplayCard.values) card: 1};
+      final stock = {
+        for (final card in DisplayCard.values) card: card.index + 1,
+      };
       DisplayCard? picked;
       await tester.pumpWidget(
         MaterialApp(
@@ -312,9 +365,15 @@ void main() {
           reason: card.name,
         );
         centers.add(center);
+        final symbol = find.descendant(
+          of: button,
+          matching: find.byType(ArcanaSymbol),
+        );
+        final badge = find.byKey(ValueKey('arcana-stock-${card.name}'));
+        expect(tester.getSize(symbol).shortestSide, greaterThanOrEqualTo(24));
         expect(
-          find.descendant(of: button, matching: find.byType(ArcanaSymbol)),
-          findsOneWidget,
+          tester.getBottomLeft(symbol).dy,
+          lessThanOrEqualTo(tester.getTopLeft(badge).dy),
         );
       }
       await tester.tap(find.byKey(const Key('arcana-choice-world')));

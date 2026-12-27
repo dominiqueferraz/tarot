@@ -217,7 +217,13 @@ void main() {
           gauge.right,
           lessThanOrEqualTo(geometry['board-moves-background']!.left),
         );
-        expect(find.byType(ArcanaSymbol), findsNothing);
+        expect(
+          find.descendant(
+            of: find.byKey(const Key('reserve-gauge')),
+            matching: find.byType(ArcanaSymbol),
+          ),
+          findsNothing,
+        );
         if (previous != null) {
           expect(geometry, previous, reason: 'count $count');
         }

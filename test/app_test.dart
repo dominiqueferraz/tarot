@@ -29,6 +29,7 @@ import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/element_page.dart';
 import 'package:tarot_squared/fool/fool_fragments.dart';
 import 'package:tarot_squared/fool/painted_puzzle_scene.dart';
@@ -414,8 +415,36 @@ void main() {
     final expected = {
       for (final sprite in Art.values)
         if (sprite.path.startsWith('assets/art/')) sprite.path,
-      AppAssets.foolBoard,
-      for (var hits = 1; hits <= 3; hits++) AppAssets.salt(hits),
+      for (final icon in DisplayCard.values) AppAssets.board(icon),
+      for (final tile in const [
+        ElementTile.salt,
+        ElementTile.semi,
+        ElementTile.crystal,
+        ElementTile.sulfur,
+        ElementTile.kindled,
+        ElementTile.mercury,
+        ElementTile.copperOre,
+        ElementTile.moltenCopper,
+        ElementTile.copperIngot,
+        ElementTile.gold,
+        ElementTile.nugget,
+        ElementTile.lead,
+        ElementTile.tin,
+        ElementTile.silver,
+        ElementTile.antimony,
+        ElementTile.phosphorus,
+        ElementTile.phosphorusRed,
+        ElementTile.phosphorusViolet,
+        ElementTile.phosphorusBlack,
+        ElementTile.wild,
+        ElementTile.iron,
+        ElementTile.warpedIron,
+        ElementTile.shield,
+        ElementTile.mirror,
+        ElementTile.cogwheel,
+        ElementTile.bell,
+      ])
+        AppAssets.board(tile),
       for (final landscape in StoryLandscape.values)
         'assets/art/${landscape.asset}.webp',
       for (final chapter in ChapterPainting.values) chapter.pathAsset,
@@ -424,21 +453,7 @@ void main() {
         scene.assetFor(false),
         scene.assetFor(true),
       ],
-      for (final card in DisplayCard.values)
-        if (!const {
-          DisplayCard.fool,
-          DisplayCard.popess,
-          DisplayCard.empress,
-          DisplayCard.hermit,
-          DisplayCard.star,
-        }.contains(card))
-          'assets/art/arcana-${card.name}.svg',
       'assets/art/home-title.svg',
-      'assets/art/gold.svg',
-      'assets/art/nugget.svg',
-      'assets/art/lead.svg',
-      'assets/art/silver.svg',
-      'assets/art/tin.svg',
       'assets/art/board-tray.webp',
       'assets/art/board-readout-ink.webp',
       'assets/art/bridge-crossing.webp',

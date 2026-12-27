@@ -16,45 +16,7 @@ class _ArchiveMark extends CustomPainter {
       ..strokeJoin = StrokeJoin.round
       ..strokeCap = StrokeCap.round;
     final fill = Paint();
-    if (tile == ElementTile.mercury) {
-      const center = Offset(-.055, .075);
-      const radius = .27;
-      canvas.save();
-      canvas.translate(-.025, center.dy + radius);
-      canvas.scale(.93, .2);
-      canvas.drawCircle(
-        Offset.zero,
-        .39,
-        fill
-          ..shader = const RadialGradient(
-            colors: [Color(0x94354657), Color(0x40354657), Color(0x00354657)],
-            stops: [0, .46, 1],
-          ).createShader(const Rect.fromLTWH(-.39, -.39, .78, .78)),
-      );
-      canvas.restore();
-      canvas.drawCircle(
-        center,
-        radius,
-        fill
-          ..shader = const RadialGradient(
-            center: Alignment(-.32, -.46),
-            radius: .78,
-            colors: [
-              Color(0xffffffff),
-              Color(0xffd7e4e8),
-              Color(0xff9cafbc),
-              Color(0xff586b80),
-              Color(0xffcfdee2),
-            ],
-            stops: [0, .34, .63, .83, 1],
-          ).createShader(Rect.fromCircle(center: center, radius: radius)),
-      );
-      canvas.drawCircle(center, radius, ink..strokeWidth = .032);
-      canvas.drawOval(
-        const Rect.fromLTWH(-.21, -.10, .16, .07),
-        Paint()..color = paper,
-      );
-    } else if (tile.frozen) {
+    if (tile.frozen) {
       final ice = Path()
         ..moveTo(-.43, -.28)
         ..lineTo(-.30, -.43)
@@ -97,31 +59,6 @@ class _ArchiveMark extends CustomPainter {
           ..color = const Color(0xff704635)
           ..strokeWidth = .055,
       );
-    } else {
-      if (tile == ElementTile.popessColumn) canvas.rotate(math.pi / 2);
-      final book = Path()
-        ..moveTo(-.45, -.22)
-        ..quadraticBezierTo(-.18, -.31, 0, -.16)
-        ..quadraticBezierTo(.18, -.31, .45, -.22)
-        ..lineTo(.42, .23)
-        ..quadraticBezierTo(.18, .14, 0, .29)
-        ..quadraticBezierTo(-.2, .13, -.42, .23)
-        ..close();
-      canvas.drawPath(
-        book.shift(const Offset(0, .045)),
-        fill..color = const Color(0xff354657),
-      );
-      canvas.drawPath(book, fill..color = const Color(0xfff0deb3));
-      canvas.drawPath(book, ink);
-      canvas.drawLine(
-        const Offset(0, -.14),
-        const Offset(0, .24),
-        ink..strokeWidth = .035,
-      );
-      for (final x in [-.26, .10]) {
-        canvas.drawLine(Offset(x, -.07), Offset(x + .14, -.055), ink);
-        canvas.drawLine(Offset(x, .02), Offset(x + .12, .035), ink);
-      }
     }
   }
 
@@ -130,8 +67,15 @@ class _ArchiveMark extends CustomPainter {
 }
 
 class _MercuryReaction extends CustomPainter {
-  _MercuryReaction(this.spread, this.phase, this.pitch, this.columns, this.sign)
-    : super(repaint: phase);
+  _MercuryReaction(
+    this.artwork,
+    this.spread,
+    this.phase,
+    this.pitch,
+    this.columns,
+    this.sign,
+  ) : super(repaint: phase);
+  final Artwork artwork;
   final MercurySpread spread;
   final _ElementSign? sign;
   final Animation<double> phase;
@@ -185,7 +129,12 @@ class _MercuryReaction extends CustomPainter {
       final side = pitch * .8 * Curves.easeOut.transform(local);
       canvas.translate(center(i).dx - side / 2, center(i).dy - side / 2);
       sign?.paint(canvas, Size.square(side));
-      const _ArchiveMark(ElementTile.mercury).paint(canvas, Size.square(side));
+      artwork.paint(
+        canvas,
+        Art.mercury,
+        origin: Offset(.43, .58) * side,
+        scale: side * .84 / Art.mercury.rasterSize.width,
+      );
       canvas.restore();
     }
   }

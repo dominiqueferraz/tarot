@@ -22,6 +22,35 @@ void main() {
     );
   });
 
+  testWidgets('the blue edge of the oval mirror follows all four facings', (
+    tester,
+  ) async {
+    const directions = [
+      Offset(-1, -1),
+      Offset(1, -1),
+      Offset(1, 1),
+      Offset(-1, 1),
+    ];
+    for (final (facing, direction) in directions.indexed) {
+      await tester.pumpWidget(
+        Center(
+          child: SizedBox.square(
+            dimension: 40,
+            child: ElementGlyph(ElementTile.mirror, art, facing: facing),
+          ),
+        ),
+      );
+      final mirror = find.image(
+        AssetImage(AppAssets.board(ElementTile.mirror)),
+      );
+      final box = tester.renderObject<RenderBox>(mirror);
+      final glass = box.localToGlobal(box.size.topCenter(Offset.zero));
+      final back = box.localToGlobal(box.size.bottomCenter(Offset.zero));
+      expect((glass.dx - back.dx).sign, direction.dx);
+      expect((glass.dy - back.dy).sign, direction.dy);
+    }
+  });
+
   for (final language in ['en', 'pt', 'es']) {
     testWidgets('directional obstacle lessons in $language', (tester) async {
       tester.view.devicePixelRatio = 1;

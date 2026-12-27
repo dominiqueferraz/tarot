@@ -7,7 +7,6 @@ import 'package:flutter/gestures.dart'
     show PointerEvent, kPrimaryButton, kTouchSlop;
 import 'package:flutter/semantics.dart' show OrdinalSortKey;
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
@@ -519,9 +518,42 @@ class _ElementPageState extends State<ElementPage>
     if (_visible && _foreground && !deal.finished) _metrics?.frames(frames);
   }
 
+  void _precacheStages() {
+    final level = deal.level;
+    final stages = [
+      if (level.saltEvery > 0 || level.opening.any((tile) => tile.grain)) ...[
+        ElementTile.salt,
+        ElementTile.semi,
+        ElementTile.crystal,
+      ],
+      if (level.sulfurEvery > 0 || level.openingHasSulfur) ...[
+        ElementTile.sulfur,
+        ElementTile.kindled,
+      ],
+      if (level.copperEvery > 0 ||
+          level.opening.any((tile) => tile.isCopper)) ...[
+        ElementTile.copperOre,
+        ElementTile.moltenCopper,
+        ElementTile.copperIngot,
+      ],
+      if (level.hasPhosphorus) ...[
+        ElementTile.phosphorus,
+        ElementTile.phosphorusRed,
+        ElementTile.phosphorusViolet,
+        ElementTile.phosphorusBlack,
+      ],
+      if (level.hasGold) ElementTile.nugget,
+      if (level.ironCells.isNotEmpty) ElementTile.warpedIron,
+    ];
+    for (final tile in stages) {
+      unawaited(precacheImage(AssetImage(AppAssets.board(tile)), context));
+    }
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
+    _precacheStages();
     _visible = ModalRoute.isCurrentOf(context) ?? true;
     _syncClock();
     _feedback.enabled = SettingsScope.maybeOf(context)?.hapticsEnabled ?? true;
@@ -2042,10 +2074,13 @@ class _ElementPageState extends State<ElementPage>
 
   Widget _ironCell(int cell, List<ElementTile> tiles) {
     final label = deal.size.cellLabel(cell);
-    Widget section(double bend) => CustomPaint(
+    Widget section(double bend) => _ironSection(
+      context,
+      tiles,
+      cell,
+      deal.size,
       key: ValueKey('iron-barrier-$label'),
-      painter: _IronBarrier.at(tiles, cell, deal.size, bend: bend),
-      foregroundPainter: _ElementSign.forTile(context, tiles[cell]),
+      bend: bend,
     );
     final wave = firing?.resolutions[_wave];
     if (_falling || wave == null || !wave.targets.contains(cell)) {
@@ -2985,6 +3020,7 @@ class _ElementPageState extends State<ElementPage>
                     child: CustomPaint(
                       key: const Key('mercury-spread'),
                       painter: _MercuryReaction(
+                        widget.artwork,
                         spread,
                         evaporation,
                         pitch,
