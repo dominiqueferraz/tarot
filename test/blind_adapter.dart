@@ -96,6 +96,7 @@ final _tiles = [
       ElementTile.hermit => Tile.hermit,
       ElementTile.antimony => Tile.antimony,
       ElementTile.wheel => Tile.wheel,
+      ElementTile.mirror => Tile.mirror,
       ElementTile.shield => Tile.shield,
       ElementTile.cogwheel => Tile.cogwheel,
       ElementTile.chariot => Tile.chariot,

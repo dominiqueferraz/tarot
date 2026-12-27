@@ -12,13 +12,13 @@ The [mechanic plan](mechanic-plan.csv) includes both opening pieces and schedule
 | 222 · White Sparks. Clear the signal mast. | Antimony debut | Antimony, Cups | — | Fire D6 through the Five for five Cups. The E3–F3–F6–E6 rectangle takes eleven Cups first and leaves both crystals in play. |
 | 223 · Rigging. Free the tangled ropes. | Practice | Salt, Sulfur, Antimony | — | F5–G5 collects Salt and Sulfur. Firing E6 immediately hits a tooth. After the pair, the gap at E3 faces down and the shot breaks the cogwheel. |
 | 224 · The Ferryman. Bring the tools ashore. | Combination | Lead, Wands | — | The Nine at C4 scores five Wands under the cargo. Clear the pair at F2–E2 to change the right side before firing. |
-| 225 · High Tide. Reach the tower steps. | Hard | Tin, Sulfur, Fives | — | The Six at F3 starts a chain for four Sulfur and five Tin. After C3–D3 and B5, trace across row four to the blank at D6. The Ten at E4 opens a different fill. |
+| 225 · High Tide. Reach the tower steps. | Hard | Tin, Sulfur, Fives | — | Fire E4 through the back of A4 to score three Sulfur, two Tin and a Five. E3 then adds one Sulfur. |
 | 226 · The Brass Guard. Open the workshop shutters. | Practice | Salt, Antimony, Swords | — | Fire E7 under the press to collect five Swords, a grain and three crystals. Clear C4–B4 to change the fall first. |
 | 227 · Rivets. Unbolt the old plates. | Combination | Phosphorus, Antimony, Coins | — | Trace E2–D2–D1 for three Coins or fire G4 first. A shot from D5 breaks the cogwheel at D4 while its gap faces down. |
 | 228 · The Rafters. Find the squirrel’s way in. | Squirrel | Squirrel, Copper, Sulfur, Salt | — | D5–D4 collects Copper and Salt beside the animal’s route. Move the squirrel to C5 first to shift the next fall. |
 | 229 · The Bellows. Stoke the little forge. | Combination | Copper, Wands | — | Either the Nine at D6 or the Eight at E4 takes two Wands and one Copper. They leave different lanes open beside the Iron. |
 | 230 · The Counterweight. Balance the weights. | Hard | Lead, Sulfur, Swords | — | E5 delivers an ingot with four Swords and one Sulfur. The pair at A3–A4 instead leaves the Six in place for a later drop. |
-| 231 · The Clockmaker. Turn the mechanism. | Revolution debut | Salt, Antimony, Wands | Wheel of Fortune | Turn clockwise at B2. Antimony drops into D5 directly below the exposed back of the shield at D4. Tap it to break the shield. Trace C5–C4 to save the turn. |
+| 231 · The Clockmaker. Turn the mechanism. | Revolution debut | Salt, Antimony, Wands | Wheel of Fortune | Turn clockwise at B2. Fire Antimony at D5 into the Mirror at D4, then break the glass with F4–E4–D4. Open at E4 to save the turn. |
 | 232 · The Winding Key. Free the winding key. | Practice | Tin, Silver, Wands | Wheel of Fortune | Fire F5 for Tin and two Wands or turn the board at D4 to move the Silver and the stamp into different lanes. |
 | 233 · Pendulum. Set the pendulum swinging. | Combination | Sulfur, Salt, Coins | — | C3 takes a grain and a Coin. B3–B4 takes two Coins and keeps the Nine available. |
 | 234 · The Hollow Shaft. Guide the squirrel past the gears. | Squirrel | Squirrel, Lead, Copper, Swords | — | Lead the squirrel along B3–C3–D3, lift and trace down towards the nest. Start at F6–F5 instead to change the board before crossing the delivery lanes. |
@@ -31,46 +31,46 @@ The [mechanic plan](mechanic-plan.csv) includes both opening pieces and schedule
 
 ## Replay checks
 
-The [chapter replay](../../integration_test/wheel_campaign_test.dart) covers 221–240. The [directional replay](../../integration_test/directional_obstacles_test.dart) cleared the revised deals on an iPhone simulator and an Android tablet emulator. The [phone widget checks](../../test/wheel_widget_test.dart) also cover English, Brazilian Portuguese and Spanish, dismissal of the direction chooser and both turns.
+The [chapter replay](../../integration_test/wheel_campaign_test.dart) covers 221–240. See [current device coverage](README.md#shields-and-mirrors). The [phone widget checks](../../test/wheel_widget_test.dart) also cover English, Brazilian Portuguese and Spanish, dismissal of the direction chooser and both turns.
 
 The [saved routes](../../test/wheel_replays.dart) use the authored supply. Each base clear earns three stars. Alternate clears, recoveries after a lower-scoring choice and losses at the limit use the same opening. The [base tests](../../test/element_campaign_test.dart) include a clear without a free diamond on each Normal deal. The [squirrel checks](../../test/companion_test.dart) exercise the live objectives, resume, failed escorts and a win after an escape. The first squirrel clear on each board earns three stars.
 
-The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221 and 234, the second for 228 and 238 and the recovery for 236. On 225 it uses the ten-move route starting with D3–D2 and the Ten at E4. Other rows use the base clear. The swap column lists the paid turn and strokes.
+The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221 and 234, the second for 228 and 238 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. Other rows use the base clear. The swap column lists the paid turn and strokes.
 
 | Deal | Base clear / alternate / recovery | Short on loss | Live squirrel clears | Free turns | Swap |
 |---|---|---|---|---:|---|
 | 221 | 7★ / 17★ / 8★ | 6 Sulfur, 8 Coins | 12★ / 14★ / 18 / 23 | 12 | 1 · C3 ↔ G4 |
-| 222 | 4★ / 11★ / 4★ | 7 Antimony, 20 Cups | — | 4 | 1 · B6 ↔ F4 |
+| 222 | 10★ / 10★ / 12★ | 2 Cups | — | 10 | 1 · B6 ↔ F4 |
 | 223 | 15★ / 14★ / 18★ | 5 Salt, 9 Sulfur, 5 Antimony | — | 15 | 1 · F5 G5 ↔ B2 |
 | 224 | 14★ / 18 / 16★ | 2 Lead, 13 Wands | — | 14 | 1 · B5 B6 ↔ F5 G5 |
-| 225 | 9★ / 14 / 14 | 3 Tin, 6 Sulfur, 4 Fives | — | 10 | 5 · C4 ↔ F5 |
+| 225 | 6★ / 10★ / 10★ | 8 Tin, 15 Sulfur, 4 Fives | — | 8 | 3 · E4 ↔ B2 A2 |
 | 226 | 7★ / 10★ / 12★ | 7 Salt, 1 Antimony | — | 7 | 1 · E7 ↔ B5 B6 |
 | 227 | 16★ / 17★ / 20 | 3 Phosphorus, 1 Antimony, 9 Coins | — | 16 | 1 · D1 D2 E2 ↔ B4 |
 | 228 | 7★ / 15★ / 13★ | 5 Copper, 8 Sulfur, 6 Salt | 14★ / 14★ / 14★ | 14 | 9 · C1 D1 ↔ E2 F2 |
-| 229 | 9★ / 20 / 20 | 5 Copper, 12 Wands | — | 9 | 2 · D7 C7 ↔ E6 |
+| 229 | 11★ / 16★ / 16★ | 4 Copper, 8 Wands | — | 11 | 2 · B1 B2 ↔ G4 G5 |
 | 230 | 8★ / 16 / 15 | 3 Lead, 9 Sulfur, 18 Swords | — | 8 | 1 · B3 ↔ F1 F2 F3 |
-| 231 | 17★ / 16★ / 27 | 2 Antimony | — | 17 | 1 · E4 ↔ C6 |
+| 231 | 20★ / 15★ / 20★ | 2 Wands | — | 20 | 1 · E4 ↔ C6 |
 | 232 | 8★ / 12★ / 15★ | 20 Wands | — | 8 | 2 · D3 ↔ G6 |
-| 233 | 10★ / 6★ / 22 | 8 Sulfur, 4 Salt, 2 Coins | — | 10 | 1 · G4 ↔ B3 B4 |
+| 233 | 9★ / 9★ / 11★ | 10 Sulfur, 5 Salt, 3 Coins | — | 9 | 1 · G4 ↔ B3 B4 |
 | 234 | 13★ / 22 / 22 | 3 Lead, 3 Swords | 16★ / 22★ / 28 / 21★ | 16 | 2 · C6 C5 C4 ↔ D3 E3 |
 | 235 | 8★ / 15† / 6★ | 7 Sulfur, 13 Coins | — | 8 | 1 · D3 ↔ C6 C7 |
 | 236 | 3★ / 4★ / 6★ | 9 Salt, 3 Antimony, 3 Sixes | — | 6 | 3 · H4 ↔ C7 |
-| 237 | 7★ / 17 / 11★ | 9 Sulfur, 8 Coins | — | 7 | 1 · D7 ↔ G5 |
+| 237 | 10★ / 10★ / 12★ | 7 Sulfur, 11 Coins | — | 10 | 1 · D7 ↔ B4 |
 | 238 | 10★ / 15★ / 5★ | 4 Copper, 2 Salt | 16★ / 22★ / 18★ / 23★ | 22 | 1 · F3 ↔ E5 E6 |
 | 239 | 12★ / 12★ / 17★ | 4 Phosphorus, 8 Cups | — | 12 | 6 · E1 ↔ F6 G6 |
 | 240 | 6★ / 8★ / 4★ | 3 Lead, 9 Sulfur, 16 Coins | — | 6 | 1 · B5 ↔ G4 G5 |
 
 ★ marks a three-star clear. † marks a win on the last paid move. The recorded shortcuts include a three-move clear on 236 and a four-move recovery on 240. These are observed routes, with no claim of optimality.
 
-The [directional routes](../../test/mechanic_rotation_test.dart) break the obstacle on move 2 at 223, move 14 at 227, move 2 at 231 and move 12 at 239. These routes win in 15, 16, 22 and 16 moves respectively.
+The [directional routes](../../test/mechanic_rotation_test.dart) break the obstacle on move 2 at 223, move 14 at 227, move 3 at 231 and move 12 at 239. These routes win in 15, 16, 20 and 16 moves respectively.
 
 ### Opening power
 
-The [Wheel checks](../../test/wheel_replays_test.dart) replay both turns and a clear that saves the trump. On 231 the guided clockwise turn brings the crystal beneath the shield. The reverse turn leaves its back facing upwards. The saved route begins with C5–C4. Later turns change which cards share columns with the metals, walls and cargo.
+The [Wheel checks](../../test/wheel_replays_test.dart) replay both turns and a clear that saves the trump. On 231 the suggested clockwise turn brings the crystal beneath the Mirror. The reverse turn puts the crystal at D3. The saved route begins at E4. Later turns change which cards share columns with the metals, walls and cargo.
 
 | Level | Clockwise | Counterclockwise | Saved |
 |---|---:|---:|---:|
-| 231 | 17 | 22 | 16 |
+| 231 | 20 | 26 | 15 |
 | 232 | 14 | 17 | 8 |
 | 239 | 16 | 13 | 12 |
 | 240 | 6 | 9 | 9 |
@@ -81,27 +81,27 @@ The [campaign audit](README.md#playable-campaign-calibration) uses two groups of
 
 | Deal | First / holdout wins | Clear rate | Median paid moves on wins | Wins by stars · 1 / 2 / 3 | Wins in ≤4 moves | Winning openings |
 |---|---|---:|---:|---|---:|---:|
-| 221 | 197 / 199 | 77.34% | 23 | 304 / 68 / 24 | 0 | 10 |
-| 222 | 210 / 207 | 81.45% | 17 | 144 / 93 / 180 | 4 | 11 |
-| 223 | 223 / 202 | 83.01% | 19 | 39 / 46 / 340 | 0 | 9 |
-| 224 | 220 / 206 | 83.20% | 20 | 196 / 145 / 85 | 0 | 9 |
-| 225 | 130 / 128 | 50.39% | 13 | 129 / 53 / 76 | 2 | 10 |
-| 226 | 190 / 202 | 76.56% | 15 | 68 / 60 / 264 | 0 | 11 |
-| 227 | 194 / 207 | 78.32% | 22 | 284 / 79 / 38 | 0 | 13 |
-| 228 | 207 / 214 | 82.23% | 25 | 176 / 136 / 109 | 0 | 10 |
-| 229 | 202 / 218 | 82.03% | 21 | 221 / 148 / 51 | 0 | 8 |
-| 230 | 112 / 123 | 45.90% | 16 | 153 / 64 / 18 | 0 | 10 |
-| 231 | 196 / 205 | 78.32% | 26 | 254 / 109 / 38 | 0 | 7 |
-| 232 | 214 / 212 | 83.20% | 17 | 151 / 91 / 184 | 1 | 11 |
-| 233 | 211 / 216 | 83.40% | 19 | 135 / 121 / 171 | 0 | 15 |
-| 234 | 200 / 203 | 78.71% | 26 | 196 / 133 / 74 | 0 | 10 |
+| 221 | 196 / 199 | 77.15% | 23 | 303 / 67 / 25 | 0 | 10 |
+| 222 | 190 / 207 | 77.54% | 18 | 149 / 84 / 164 | 1 | 9 |
+| 223 | 224 / 206 | 83.98% | 19 | 46 / 50 / 334 | 0 | 9 |
+| 224 | 222 / 206 | 83.59% | 20 | 198 / 144 / 86 | 0 | 9 |
+| 225 | 111 / 140 | 49.02% | 13 | 122 / 43 / 86 | 2 | 9 |
+| 226 | 194 / 201 | 77.15% | 16 | 70 / 51 / 274 | 0 | 12 |
+| 227 | 196 / 211 | 79.49% | 22 | 275 / 84 / 48 | 0 | 13 |
+| 228 | 208 / 215 | 82.62% | 25 | 177 / 138 / 108 | 0 | 10 |
+| 229 | 217 / 204 | 82.23% | 21 | 235 / 143 / 43 | 0 | 9 |
+| 230 | 121 / 125 | 48.05% | 16 | 164 / 60 / 22 | 0 | 11 |
+| 231 | 212 / 202 | 80.86% | 24 | 189 / 153 / 72 | 0 | 7 |
+| 232 | 212 / 212 | 82.81% | 17 | 150 / 87 / 187 | 1 | 11 |
+| 233 | 217 / 207 | 82.81% | 19 | 126 / 103 / 195 | 0 | 15 |
+| 234 | 200 / 203 | 78.71% | 26 | 197 / 133 / 73 | 0 | 10 |
 | 235 | 58 / 64 | 23.83% | 14 | 96 / 22 / 4 | 0 | 5 |
-| 236 | 203 / 203 | 79.30% | 17 | 111 / 62 / 233 | 8 | 15 |
-| 237 | 202 / 217 | 81.84% | 20 | 209 / 145 / 65 | 0 | 16 |
-| 238 | 207 / 186 | 76.76% | 28 | 144 / 128 / 121 | 0 | 9 |
-| 239 | 198 / 205 | 78.71% | 21 | 251 / 103 / 49 | 0 | 11 |
-| 240 | 211 / 220 | 84.18% | 19 | 167 / 110 / 154 | 0 | 13 |
+| 236 | 203 / 203 | 79.30% | 17 | 110 / 62 / 234 | 9 | 15 |
+| 237 | 218 / 214 | 84.38% | 20 | 207 / 160 / 65 | 0 | 15 |
+| 238 | 207 / 186 | 76.76% | 28 | 146 / 127 / 120 | 0 | 9 |
+| 239 | 201 / 204 | 79.10% | 21 | 253 / 103 / 49 | 0 | 11 |
+| 240 | 210 / 219 | 83.79% | 19 | 166 / 110 / 153 | 0 | 13 |
 
-Across the chapter, 7,622 of 10,240 attempts succeeded. Of those wins, 15 took four or fewer moves (0.20%). All eight Antimony boards saw the crystal activate in every attempt in the 128-player choice sample.
+Across the chapter, 7,645 of 10,240 attempts succeeded. Of those wins, 13 took four or fewer moves (0.17%). All eight Antimony boards saw the crystal activate in every attempt in the 128-player choice sample.
 
 On 235, Coins were the most common remaining goal. Four simulated players achieved three stars. Both a six-move recovery and a last-move alternate clear are recorded. On 222 and 236, the fastest saved routes use large cascades. Their simulated median costs show that those particular clears do not represent most wins.

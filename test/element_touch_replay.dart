@@ -1832,6 +1832,7 @@ Future<void> replayElementChapter(
       reason: 'scenic after ${puzzle.id}',
     );
   }
+  if (captureOpening != null && startAt != null && startAt == endAt) return;
   expect(freePlayShapeCascades, {ElementMove.rectangle});
   if (startAt == null) expect(playedWideSwords, isTrue);
   expect(checkedStraightStroke, isTrue);

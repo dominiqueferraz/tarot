@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_page.dart';
+import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 import 'package:tarot_squared/l10n/generated/app_localizations.dart';
 import 'package:tarot_squared/main.dart';
@@ -22,9 +23,7 @@ void main() {
   });
 
   for (final language in ['en', 'pt', 'es']) {
-    testWidgets('directional obstacles teach the exposed side in $language', (
-      tester,
-    ) async {
+    testWidgets('directional obstacle lessons in $language', (tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(360, 740);
       addTearDown(tester.view.reset);
@@ -42,7 +41,15 @@ void main() {
             ),
           );
       for (final (id, cell, title, rule, hints, openings) in [
-        ('176', 'H6', s.shield, s.shieldRule, [s.shieldHint], [s.openingLeft]),
+        ('056', 'B5', s.shield, s.shieldRule, [s.shieldHint], [s.openingLeft]),
+        (
+          '176',
+          'H6',
+          s.mirror,
+          s.mirrorRule,
+          [s.mirrorHint],
+          [s.mirrorUpperLeft],
+        ),
         (
           '206',
           'D4',
@@ -67,7 +74,7 @@ void main() {
             .widget<ElementPage>(find.byType(ElementPage))
             .active!
             .elements;
-        expect(deal.lesson, isNull);
+        expect(deal.lesson == null, id != '056');
         final obstacle = deal.size.parseCell(cell);
         final board = tester.getRect(find.byKey(const Key('element-board')));
         final pitch = board.width / deal.size.columns;
@@ -98,9 +105,13 @@ void main() {
             tester.getRect(find.text(hint)).contains(center(obstacle)),
             isFalse,
           );
-          final route = deal.level.suggestions[step];
+          final route = deal.lesson ?? deal.level.suggestions[step];
           if (step == hints.length - 1) {
-            final firingCell = id == '176' ? 'G6' : 'E4';
+            final firingCell = id == '056'
+                ? 'A5'
+                : id == '176'
+                ? 'G6'
+                : 'E4';
             expect(route, [deal.size.parseCell(firingCell)]);
             final tile = deal.board[route.single];
             expect(tile.rank, 2);
@@ -134,7 +145,24 @@ void main() {
           await tester.pumpAndSettle();
           expect(deal.moves, step + 1);
         }
-        expect(deal.facing.containsKey(obstacle), isFalse);
+        expect(deal.facing.containsKey(obstacle), id == '176');
+        if (id == '176') {
+          expect(deal.facing[obstacle], 1);
+          expect(
+            find.bySemanticsLabel(
+              s.labelWithDetail(
+                cell,
+                s.labelWithDetail(title, s.mirrorUpperRight),
+              ),
+            ),
+            findsOneWidget,
+          );
+          expect(deal.progress[ElementTile.salt], 1);
+        }
+        if (id == '056') {
+          expect(find.text(s.archiveIceCorner), findsOneWidget);
+          await dragStroke(tester, 'A4 B4 B5 A5 A4', size: deal.size);
+        }
         expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
       }
     });

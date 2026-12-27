@@ -41,8 +41,8 @@ void main() {
   )) {
     test('$id can spend or save Advance', () {
       for (final use in [true, false]) {
-        final deal = id == '178'
-            ? open(178)
+        final deal = const {'172', '173', '178'}.contains(id)
+            ? open(int.parse(id))
             : ElementDeal(
                 catalog.savedDealPuzzle(catalog.puzzles[int.parse(id) - 1], 44),
               );

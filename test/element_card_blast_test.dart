@@ -447,6 +447,7 @@ void main() {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
       final deal = ElementDeal(switch (tile) {
         ElementTile.stone => fixture(wallStrength: 1),
+        ElementTile.mirror ||
         ElementTile.shield ||
         ElementTile.cogwheel ||
         ElementTile.antimony => fixture(openingTarget: tile),
@@ -460,6 +461,7 @@ void main() {
       final shot = waves.first;
       expect(shot.footprint, contains(target));
       final damaged = switch (tile) {
+        ElementTile.mirror ||
         ElementTile.blank ||
         ElementTile.stampedWand ||
         ElementTile.stampedCup ||
@@ -498,7 +500,7 @@ void main() {
         expect(deal.progress[ElementTile.wand], 3 + wands.length);
       } else {
         expect(deal.progress[ElementTile.wand], switch (tile) {
-          ElementTile.wand => 4,
+          ElementTile.wand || ElementTile.mirror => 4,
           ElementTile.antimony => 6,
           _ => 3,
         });

@@ -63,7 +63,7 @@ After bonuses, award 100% of the total for three stars, 60% for two and 30% for 
 
 **Pointer tracking.** Follow the cells the stroke crosses in order, including between touch or mouse updates and at release. Crossing a cell near its edge can extend the stroke. A corner skim alone does not choose its direction. Before a drag begins, a thumb that settles across an edge onto a different suit can start there if the swipe stays on that side. Allow slight drift along the boundary between rows or columns before treating it as a turn. A shallow touch across the last edge of a playable suit trace keeps its endpoint if the extra card would invalidate the move. Moving farther into that card continues the stroke, including when drawing an outline. If two fingers touch the board before a drag starts, the first to move beyond tap tolerance controls the trace. Other touches cannot interrupt an active drag. A canceled pointer, loss of app focus or a change to the board’s screen geometry discards the held stroke without spending a turn.
 
-**Purification.** A diamond spends one move. Apply the square’s matching clear, card arming and blank fills. Add every element and breakable obstacle anywhere on the board to that same wave. A Salt diamond removes exactly one layer from every grain, including its four tips. A diamond also cracks one stud on each wall, breaks ice while leaving the pip, clears rooted pips and bends or breaks Iron. Fixed hatches stay put.
+**Purification.** A diamond spends one move. Apply the square’s matching clear, card arming and blank fills. Add every element and every non-directional breakable obstacle on the board to that same wave. A Salt diamond removes exactly one layer from every grain, including its four tips. A diamond also cracks one stud on each wall, clears rooted pips and bends or breaks Iron. Fixed hatches stay put. Purification has no direction. A blast it triggers can still hit a directional obstacle.
 
 **Element rotation.** Apply the [rolling 20-level rule](product-requirements.md#practice-and-rotation) to all elements, including Iron. A return can give the player a useful reaction without adding a collection goal.
 
@@ -210,13 +210,13 @@ Each placement replaces one uniformly random ordinary suit pip, excluding root-b
 
 Conversion earns no collection credit. Salt keeps its layers and burning Sulfur expires normally without an explosion.
 
-**Ice.** The pip under an ice cover shows its suit. Enter it as the last step of a matching open suit trace. Purification, a numbered footprint or the book’s line can also break the cover. The breaking hit leaves the pip alive, ready for another stroke or a later hit in the chain. An iced pip cannot start a trace, form an outline corner, fill a blank, or be contaminated.
+**Shield.** The archive introduces [directional obstacles](#directional-obstacles) at 056. The Two opens a corner for the next square. In-progress deals from earlier versions keep their original obstacles until restart.
 
 **Five.** Five matching pips entering a blank form a suited Five under the usual filling rules. A Five hits all eight neighbours. The Four still reaches two cells along each orthogonal axis. Each hit arms numbered cards for the normal settle-and-fire sequence.
 
 **Cracked blank.** Accept the same suits and ranks as an ordinary blank. Consume the traced pips and fire the newly formed card from the blank’s original cell in the first wave. Then settle. Any other armed cards fire from their landing cells. Count the new card once toward its rank objective.
 
-**Book.** The open pages indicate the live axis. Press to preview the full line, then release to spend the Popess. A horizontal book sweeps its row and a vertical book sweeps its column. Hatched cells stay fixed, a wall takes one hit and an ice cover absorbs the breaking hit. Arm numbered cards before the fall. After another paid action, each surviving book turns a quarter turn, including a reserve book on an earlier replay. [Award and supply](trumps.md#the-popess-in-the-element-campaign)
+**Book.** The open pages indicate the live axis. Press to preview the full line, then release to spend the Popess. A horizontal book sweeps its row and a vertical book sweeps its column. Hatched cells stay fixed and a wall takes one hit. Each side of the sweep can reflect independently. Arm numbered cards before the fall. After another paid action, each surviving book turns a quarter turn, including a reserve book on an earlier replay. [Award and supply](trumps.md#the-popess-in-the-element-campaign)
 
 ## Playable orchard
 
@@ -250,7 +250,7 @@ The orchard uses the archive’s settled-board turn order. Fresh arrivals first 
 
 **Silver.** Silver falls and cannot join traces or serve as a corner. A hit collects it and strikes the cell equally far from the opposite edge of the same row. Use the full grid width including gaps. A centre disc simply collects itself.
 
-Tin and Silver can hit any element, clear pips or wildcards, break ice, crack walls and arm numbered cards. Skip gaps, fixed hatches, blanks, trumps and the firing card. Two facing Silver discs reflect at each other once each. An armed card fires after the fall.
+Tin and Silver can hit any element, clear pips or wildcards, hit directional obstacles, crack walls and arm numbered cards. Skip gaps, fixed hatches, blanks, trumps and the firing card. Two facing Silver discs reflect at each other once each. An armed card fires after the fall.
 
 **Eight.** Fill a blank with eight pips, grow a Seven or use a dealt Eight under the existing rank supply rules. A suited Eight leaves a Seven of its suit in each ordinary blank it hits. Its reach is listed with the other numbered footprints above.
 
@@ -300,19 +300,27 @@ The playable clock tower follows the lighthouse. The [ranked Wheel](trumps.md) h
 
 **Palm squirrel.** Follow the [companion rules](#companion-goals) to its nest. From the squirrel, trace one suit along a single row or column. Keep the same direction through the final step into the nest. Lift and spend another move to turn or change suits. An adjacent squirrel can step directly home. Ordinary card traces can still bend. After an escape, the opening trace towards the nest must also be straight. An earlier saved squirrel deal retains its original turns and move limit until restart.
 
-**Antimony.** Tap a crystal for one move or hit it with an effect. It clears itself and fires straight up the screen, striking the first fixed barrier from below. A gap ends the shot. Other crystals in its path fire in the same wave. Numbered cards caught by the blast fire after the fall. Blanks and trumps survive. Antimony does not join traces. Advance and Purification can trigger it.
+**Antimony.** Tap a crystal for one move or hit it with an effect. It clears itself and fires straight up the screen, turning at Mirrors and stopping at the first solid barrier. A gap ends the shot. Other crystals in its path fire in the same wave. Numbered cards caught by the blast fire after the fall. Blanks and trumps survive. Antimony does not join traces. Advance and Purification can trigger it.
 
 **Revolution.** Choose clockwise or counterclockwise to spend the Wheel and one move. Dismissing the choice costs nothing. Rotate the entire board a quarter turn, including gaps, fixed obstacles, companions and their destinations. Rectangular boards exchange width and height. Keep the new orientation for the rest of the deal, including after a save. Resolve gravity towards the screen bottom and refill from the top. Lead exits below. Numbered effects, powers and Antimony keep their screen directions.
 
 ### Directional obstacles
 
-[Shields](campaign.md#playable-chariot-schedule) and [Cogwheels](campaign.md#playable-hermit-schedule) each occupy a fixed cell. The arrow points into the vulnerable side. A hit needs a source directly in line with the opening. Side, diagonal and directionless hits are absorbed.
+[Shields](campaign.md#playable-popess-schedule) and [Cogwheels](campaign.md#playable-hermit-schedule) each occupy a fixed cell. The Shield’s handle and the Cogwheel’s missing tooth mark their vulnerable sides. A hit needs a source directly in line with the opening. Side, diagonal and directionless hits are absorbed.
 
 **Shields.** A hit on the reinforced face stops there. A hit from behind breaks the shield. Its facing changes only when the board turns.
 
+**[Mirrors](campaign.md#playable-chariot-schedule).** A Mirror occupies a fixed cell. To break it, trace at least two compatible suit pips or elements and end the open trace on the adjacent glass. A Mirror cannot start a trace, sit between pieces or form a corner.
+
+Only the blue glass reflects. The brass back and narrow ends absorb a blast. Neither hit breaks the Mirror. When the glass faces the upper left, a shot from the left goes up and one from above turns left. A diagonal blast that hits the glass squarely returns along its own path.
+
+Each reflected ray starts its usual range at the glass, so even a Two reaches one more cell. Numbered blasts, the Popess’s sweep, Tin and Antimony can bounce between aligned Mirrors. Silver reflects when its opposite cell presents the glass. Check the face independently at each bounce. Only the resulting hits earn ordinary credit. A chain has no objective or bonus of its own. A reflected shot strikes a Shield or Cogwheel from its final direction. Stop a ray that returns to its source or repeats a Mirror and incoming direction.
+
+All waves use the same angle. After the last cascade of each paid move, rotate each surviving Mirror 90° clockwise. A preview, cancelled gesture or reserve placement leaves the angle unchanged.
+
 **Cogwheels.** A hit clears a cogwheel only if it enters through the missing tooth. The other teeth absorb the hit. After every paid move, turn the opening of each surviving cogwheel 90° clockwise once, after the last cascade. All waves of a chain see the same opening. Reserve placement and cancelled gestures leave it alone.
 
-Revolution turns both obstacles with the board first. Because Revolution costs a move, each surviving cogwheel then takes its usual quarter turn. The shield keeps its new facing.
+Revolution turns all three obstacles with the board first. Because Revolution costs a move, each surviving Mirror and Cogwheel then takes its usual clockwise quarter turn. The shield keeps its new facing.
 
 ## The core in one page
 

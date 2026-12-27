@@ -97,6 +97,7 @@ String elementName(
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
     ElementTile.shield => s.shield,
+    ElementTile.mirror => s.mirror,
     ElementTile.cogwheel => s.cogwheel,
     ElementTile.hermit => s.hermitCard,
     ElementTile.phosphorus => s.phosphorusWhite,
@@ -1386,7 +1387,12 @@ class _ElementPageState extends State<ElementPage>
     ElementStroke action,
   ) => switch (action.kind) {
     ElementMove.revolution => s.revolutionRule,
-    _ when deal.puzzle.textKey == PuzzleTextKey.chariot176 => s.shieldHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.chariot176 =>
+      deal.board.contains(ElementTile.mirror) ? s.mirrorHint : s.shieldHint,
+    _
+        when widget.puzzle.id == '056' &&
+            deal.board.contains(ElementTile.shield) =>
+      s.shieldHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.hermit206 =>
       deal.moves == 0 ? s.cogwheelHint : s.cogwheelStrikeHint,
     _ when deal.board[action.path.first] == ElementTile.antimony =>
@@ -2258,7 +2264,19 @@ class _ElementPageState extends State<ElementPage>
       if (deal.facing[i] case final side?) {
         return s.labelWithDetail(
           elementName(s, tiles[i], tradition),
-          [s.openingUp, s.openingRight, s.openingDown, s.openingLeft][side],
+          tiles[i] == ElementTile.mirror
+              ? [
+                  s.mirrorUpperLeft,
+                  s.mirrorUpperRight,
+                  s.mirrorLowerRight,
+                  s.mirrorLowerLeft,
+                ][side]
+              : [
+                  s.openingUp,
+                  s.openingRight,
+                  s.openingDown,
+                  s.openingLeft,
+                ][side],
         );
       }
       if (deal.stains.contains(i)) return s.justiceInk;

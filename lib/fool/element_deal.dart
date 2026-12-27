@@ -45,6 +45,7 @@ typedef ElementResolution = ({
   int? origin,
   int? echoOrigin,
   Map<int, int> reflections,
+  List<List<int>> reflectedPaths,
   Set<int> targets,
   Set<int> footprint,
   Set<int> disappearing,
@@ -644,6 +645,11 @@ class ElementDeal {
         (next.element || !path.any((i) => board[i] == ElementTile.wild));
   }
 
+  bool _endsAtMirror(List<int> path, int index) =>
+      index >= 2 &&
+      index == path.length - 1 &&
+      board[path[index]] == ElementTile.mirror;
+
   bool canContinueElementStroke(List<int> path) {
     final first = board[path.first];
     if (!first.traceableElement) {
@@ -653,7 +659,7 @@ class ElementDeal {
         .skip(1)
         .every(
           (step) =>
-              _extends(path, step.$2) &&
+              (_extends(path, step.$2) || _endsAtMirror(path, step.$1)) &&
               size.neighbours(path[step.$1 - 1]).contains(step.$2),
         )) {
       return true;
@@ -1183,6 +1189,22 @@ class ElementDeal {
       }
       if (tile.popess) {
         final row = tile == ElementTile.popessRow;
+        if (_hasMirror) {
+          final paths = <List<int>>[];
+          final dx = row ? 1 : 0;
+          final dy = row ? 0 : 1;
+          return _resolve(
+            ElementMove.sweep,
+            path,
+            {
+              start,
+              ..._beam(start, dx, dy, paths: paths),
+              ..._beam(start, -dx, -dy, paths: paths),
+            },
+            {},
+            sweepPaths: paths,
+          );
+        }
         return _resolve(ElementMove.sweep, path, {
           for (var i = 0; i < board.length; i++)
             if ((row
@@ -1230,6 +1252,7 @@ class ElementDeal {
     for (var i = 1; i < path.length; i++) {
       if ((i < pipCount &&
               !_extends(path, path[i]) &&
+              !_endsAtMirror(path, i) &&
               !(i == path.length - 1 &&
                   board[path[i]].frozen &&
                   board[path[i]].cardSuit == tile)) ||
@@ -1370,6 +1393,7 @@ class ElementDeal {
                 origin: origin,
                 echoOrigin: null,
                 reflections: const {},
+                reflectedPaths: const [],
                 targets: kind == ElementMove.renew
                     ? _shuffleCells.toSet()
                     : cells,
@@ -1390,6 +1414,7 @@ class ElementDeal {
     if (pips.length < 2 ||
         !board[pips.first].pip ||
         board[pips.last].frozen ||
+        board[pips.last] == ElementTile.mirror ||
         pips.length > level.maxRank) {
       return;
     }
@@ -1483,7 +1508,8 @@ class ElementDeal {
     }
     if (path.length >= depth) return;
     for (final i in size.neighbours(path.last)) {
-      if (board[i].frozen && board[i].cardSuit == board[path.first]) {
+      if (path.length >= 2 && board[i] == ElementTile.mirror ||
+          board[i].frozen && board[i].cardSuit == board[path.first]) {
         yield _trace([...path, i]);
         continue;
       }
@@ -1624,7 +1650,10 @@ class ElementDeal {
     }
     if (facing.isNotEmpty) {
       facing.updateAll(
-        (i, side) => board[i] == ElementTile.cogwheel ? (side + 1) % 4 : side,
+        (i, side) =>
+            board[i] == ElementTile.cogwheel || board[i] == ElementTile.mirror
+            ? (side + 1) % 4
+            : side,
       );
     }
     if (level.optionalGuide &&

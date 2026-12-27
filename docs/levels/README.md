@@ -103,7 +103,7 @@ Don't copy catalog numbers into these notes. A note says what a level asks of th
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
-The 240 levels use 201 distinct rotating sets. Adjacent sets change 233 times in 239 transitions. Excluding slides and special blanks, 168 distinct sets remain and the mix changes on 220 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 68 boards have five core mechanics, 4 have four, 7 have six and 1 has seven.
+The 240 levels use 200 distinct rotating sets. Adjacent sets change 233 times in 239 transitions. Excluding slides and special blanks, 163 distinct sets remain and the mix changes on 220 transitions. The report separates authored trumps from rotating mechanics. Its complexity count includes authored trumps and excludes variants. From 101 through 180, 68 boards have five core mechanics, 4 have four, 7 have six and 1 has seven.
 
 ### Sustained use
 
@@ -117,33 +117,25 @@ Run `bin/test test/element_play_calibration_test.dart` or `dart test/blind_diffi
 
 At 220 the full-history report flags appearance gaps for companions, numbered cards, Salt, Sulfur, Mercury, Tin, Silver, Gold, Ink and all three special blanks. The nine rank rows inherit the numbered supply gap. These are planning priorities even though the difficulty bands pass. On 199 Tin reacted in 128 of 128 simulated attempts and Silver in 106. On 212 Gold reacted in 109. These examples show that a useful placement can still recur too rarely.
 
-| Interactive obstacle | First 25 before | First 25 now | Later before | Later now |
-|---|---:|---:|---:|---:|
-| Stone | 12 | 16 | 62 | 29.5% | 32 |
-| Ice | 7 | 8 | 29/120 | 36/120 |
-| Roots | 8 | 8 | 26/95 | 30/95 |
-| Iron | 10 | 10 | 43 | 30.9% | 43 |
-| Ink | 7 | 7 | 7/30 | 7/30 |
-
-The comparison uses the two 200-board plans before and after separating variants. Stone and Iron retain longer practice runs on their original teaching boards. Percentages count each family once per board since its debut. Trump rows record authored appearances only and carry no rotation target.
+The earlier 200-board comparison in the next table predates the change to Shields and Mirrors. In the current [plan](mechanic-plan.csv), Shields appear eight times in their first 25 levels and Mirrors six times in theirs. Percentages count each family once per board since its debut. Trump rows record authored appearances only and carry no rotation target.
 
 | Mechanic | Debut | Before variants (200 deals) | Current | Since debut | On 101–240 |
 |---|---:|---:|---:|---:|---:|
 | Companion | 003 | 36 | 44 | 18.5% | 28 |
 | Slide | 004 | 19 | 65 | 27.4% | 39 |
-| Numbered | 005 | 144 | 173 | 73.3% | 86 |
+| Numbered | 005 | 144 | 187 | 79.2% | 97 |
 | Salt | 011 | 112 | 124 | 53.9% | 58 |
 | Fool | 021 | 45 | 49 | 22.3% | 18 |
 | Sulfur | 026 | 101 | 114 | 53.0% | 63 |
-| Stone | 031 | 46 | 62 | 29.5% | 32 |
+| Stone | 031 | 46 | 58 | 27.6% | 28 |
 | Stamp | 041 | 21 | 40 | 20.0% | 22 |
 | Magician | 046 | 46 | 56 | 28.7% | 30 |
-| Mercury | 052 | 48 | 68 | 36.0% | 42 |
-| Ice | 056 | 36 | 56 | 30.3% | 43 |
+| Mercury | 052 | 48 | 66 | 34.9% | 40 |
+| Shield | 056 | — | 56 | 30.3% | 43 |
 | Popess | 066 | 32 | 38 | 21.7% | 24 |
 | Cracked | 071 | 17 | 30 | 17.6% | 21 |
 | Copper | 077 | 39 | 49 | 29.9% | 39 |
-| Roots | 081 | 34 | 46 | 28.8% | 38 |
+| Roots | 081 | 34 | 44 | 27.5% | 36 |
 | Empress | 091 | 11 | 14 | 9.3% | 9 |
 | Press | 096 | 10 | 26 | 17.9% | 22 |
 | Iron | 102 | 36 | 43 | 30.9% | 43 |
@@ -155,7 +147,7 @@ The comparison uses the two 200-board plans before and after separating variants
 | Lovers | 151 | 4 | 5 | 5.6% | 5 |
 | Lead | 162 | 8 | 15 | 19.0% | 15 |
 | Chariot | 171 | 10 | 13 | 18.6% | 13 |
-| Shield | 176 | — | 8 | 12.3% | 8 |
+| Mirror | 176 | — | 8 | 12.3% | 8 |
 | Gold | 182 | — | 9 | 15.3% | 9 |
 | Justice | 191 | 3 | 6 | 12.0% | 6 |
 | Phosphorus | 202 | — | 14 | 35.9% | 14 |
@@ -164,14 +156,14 @@ The comparison uses the two 200-board plans before and after separating variants
 | Antimony | 222 | — | 8 | 42.1% | 8 |
 | Wheel of Fortune | 231 | — | 4 | 40.0% | 4 |
 
-Numbered cards appear on 173 boards. Of those, 98 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
+Numbered cards appear on 187 boards. Of those, 98 also offer a mechanic that needs a numbered supply. The following counts distinguish that prerequisite from the objective. A board can contain more than one blank type.
 
 | Variant | All boards | Without a rank goal | On numbered boards 101–240 |
 |---|---:|---:|---:|
-| Stamp | 40 | 18 | 22/86 |
-| Cracked | 30 | 14 | 21/86 |
-| Press | 26 | 12 | 22/86 |
-| Any special blank | 73 | 33 | 45/86 |
+| Stamp | 40 | 18 | 22/97 |
+| Cracked | 30 | 14 | 21/97 |
+| Press | 26 | 12 | 22/97 |
+| Any special blank | 73 | 33 | 45/97 |
 
 ### Balance by Arcana
 
@@ -181,15 +173,15 @@ The [chapter checks](../../test/mechanic_rotation_test.dart) compare neighbours 
 |---|---|---:|---:|---:|---|
 | Fool | 001–024 | 2 | 10 | 19/23 | Start with traces and shapes. Alternate suit goals, then ranks and Salt. |
 | Magician | 025–050 | 4 | 15 | 23/25 | Reuse walls while changing the rank goal. Follow the first stamp with a free fill. |
-| Popess | 051–075 | 5 | 22 | 24/24 | Pair ice with Mercury, then with walls and slides. |
+| Popess | 051–075 | 5 | 21 | 24/24 | Pair Shields with Mercury, then with walls and slides. |
 | Empress | 076–100 | 5 | 24 | 24/24 | Revisit roots under Copper and return to the press immediately. |
 | Emperor | 101–120 | 5 | 19 | 19/19 | Break linked Iron, then try a clear without it. |
 | Pope | 121–140 | 5 | 20 | 19/19 | Mix Tin with earlier powers, special blanks and escorts. |
-| Lovers | 141–160 | 5 | 19 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
-| Chariot | 161–180 | 5 | 20 | 19/19 | Strike the exposed back of a Shield along the harbour road. |
+| Lovers | 141–160 | 5 | 18 | 19/19 | Practise Ink alongside Silver. Give Attraction two consecutive deals. |
+| Chariot | 161–180 | 5 | 20 | 19/19 | Reflect a shot into Salt, then turn the book’s sweep. |
 | Justice | 181–200 | 5 | 20 | 19/19 | Change the obstacle under the magpie and reprise Equalize with the Pope. |
 | Hermit | 201–220 | 5 | 20 | 19/19 | Time a shot through a Cogwheel opening and revisit Solitude with numbered cards. |
-| Wheel of Fortune | 221–240 | 5 | 20 | 19/19 | Time an Antimony shot and turn a Shield with Revolution. |
+| Wheel of Fortune | 221–240 | 5 | 20 | 19/19 | Time an Antimony shot and turn a Mirror with Revolution. |
 
 The stamp at 042, press at 097 and Justice at 192 now follow their introductions immediately. Winning strokes demonstrate the second use in each case. Availability includes scheduled draws that a fast clear can skip. These measurements do not establish how often players choose each mechanic.
 
@@ -201,14 +193,14 @@ Each entry counts deals offering the element in the opening or scheduled supply.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | Fool | 14 | — | — | — | — | — | — | — | — | — | — |
 | Magician | 20 | 20 | — | — | — | — | — | — | — | — | — |
-| Popess | 16 | 16 | 18 | — | — | — | — | — | — | — | — |
+| Popess | 16 | 16 | 17 | — | — | — | — | — | — | — | — |
 | Empress | 16 | 15 | 9 | 10 | — | — | — | — | — | — | — |
 | Emperor | 11 | 9 | 12 | 7 | 9 | — | — | — | — | — | — |
 | Pope | 11 | 9 | 6 | 8 | 6 | 6 | — | — | — | — | — |
-| Lovers | 7 | 11 | 6 | 3 | 6 | 1 | 9 | — | — | — | — |
-| Chariot | 10 | 13 | 5 | 6 | 6 | 2 | 1 | 6 | — | — | — |
+| Lovers | 7 | 11 | 5 | 3 | 6 | 1 | 9 | — | — | — | — |
+| Chariot | 10 | 13 | 4 | 6 | 5 | 2 | 1 | 6 | — | — | — |
 | Justice | 7 | 6 | 3 | 5 | 8 | 1 | 2 | 1 | 4 | — | — |
-| Hermit | 5 | 6 | 4 | 5 | 5 | 1 | 2 | 4 | 1 | 10 | — |
+| Hermit | 5 | 6 | 4 | 5 | 4 | 1 | 2 | 4 | 1 | 10 | — |
 | Wheel of Fortune | 7 | 9 | 6 | 5 | 5 | 4 | 4 | 4 | 4 | 4 | 8 |
 
 ### Keeping elements in play
@@ -231,7 +223,83 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
-### Wheel of Fortune · 001–240
+### Shields and Mirrors
+
+The [replay checks](../../test/mechanic_rotation_test.dart) clear all 56 Shield boards and all eight Mirror boards with the obstacles broken. The two sets overlap at 212. The chapter tables give paid moves, losses and winning alternatives. On the [directional routes](../../test/element_replays.dart), the table shows which move broke each obstacle, including indirect hits. Companion boards use their [first live win](../../test/companion_replays.dart).
+
+The two groups of 256 simulated average players won 94,454 of 122,880 attempts. All 240 deals met their own bands. Earlier results carry into later deals. On 188 the live magpie limit fell from 33 to 32 moves after 436 wins in 512 attempts. At 226, Salt remained on all 135 losses at 29 moves. Allowing 31 moves raised wins from 377 to 395 of 512. In-progress saves retain their old layouts, supplies and limits until restart.
+
+The English engraved touch replay passed on the Tarot Duo Tests iOS simulator for 056 and 176 and at Android phone dimensions in Flutter for all 63 obstacle deals. Coverage includes the path preview, gestures, goal feedback, win and return to the path. The [lesson checks](../../test/directional_obstacle_ui_test.dart) cover English, Brazilian Portuguese and Spanish.
+
+| Deal | Move and obstacle | Moves to win |
+|---|---|---:|
+| 056 | 1. A5 → Shield B5 | 6 |
+| 057 | 3. B3 → Shield B5 | 16 |
+| 062 | 1. E1 → Shield D1 | 12 |
+| 063 | 1. E5 → Shield E3 | 12 |
+| 065 | 1. C5 → Shield C6 | 12 |
+| 072 | 1. C4 → Shield D4 | 21 |
+| 075 | 1. F4 → Shield F3 | 8 |
+| 078 | 1. D5 → Shield D6 | 11 |
+| 082 | 1. C2 → Shield C3 | 15 |
+| 085 | 1. A3 → Shield B3 | 14 |
+| 088 | 1. E7 → Shield C7 | 3 |
+| 089 | 1. E5 → Shield G5 | 17 |
+| 099 | 1. A2 → Shield A3 | 15 |
+| 106 | 1. A1 → Shield G1 | 15 |
+| 108 | 1. D4 → Shield G4 | 18 |
+| 110 | 1. E2 → Shield D2 | 15 |
+| 112 | 1. B6 → Shield C6 | 15 |
+| 114 | 1. E5 → Shield D5 | 13 |
+| 117 | 1. B3 → Shield B4 | 8 |
+| 120 | 1. B2 → Shield H2 | 6 |
+| 124 | 2. D2 G5 D8 A5 D2 → Shield D3 | 6 |
+| 129 | 1. C6 → Shield C7 | 5 |
+| 133 | 7. F4 → Shield F5 | 8 |
+| 137 | 1. C1 → Shield C3 | 8 |
+| 138 | 1. H5 → Shield F5 | 10 |
+| 144 | 1. E4 → Shield F4 | 11 |
+| 148 | 1. H3 → Shield E3 | 11 |
+| 149 | 1. D1 → Shield G1 | 6 |
+| 152 | 2. E5 → Shield E4 | 12 |
+| 153 | 1. A1 → Shield A4 | 9 |
+| 154 | 4. G2 → Shield F2 | 9 |
+| 157 | 1. B2 → Shield G2 | 14 |
+| 159 | 1. B4 → Shield B3 | 9 |
+| 160 | 1. D8 → Shield F8 | 15 |
+| 167 | 1. G5 → Shield F5 | 9 |
+| 168 | 1. F7 → Shield G7 | 19 |
+| 169 | 1. A3 → Shield B3 | 14 |
+| 172 | 1. G3 → Shield H3 | 13 |
+| 173 | 1. E3 → Shield E4 | 9 |
+| 176 | 8. E6 F6 F5 G5 G6 H6 → Mirror H6 | 12 |
+| 177 | 3. E1 E2 E3 E4 F4 F5 G5 → Mirror G5 | 6 |
+| 179 | 4. H3 → Shield A3 | 5 |
+| 182 | 2. G4 → Shield G7 | 4 |
+| 187 | 1. G5 G6 F6 F5 → Mirror F5 | 7 |
+| 188 | 1. C3 → Shield H3 | 15 |
+| 190 | 1. F1 → Shield C1 | 12 |
+| 192 | 1. E3 F3 F2 → Mirror F2 | 16 |
+| 197 | 1. F4 G4 G3 → Mirror G3 | 13 |
+| 199 | 1. G1 H1 H2 → Mirror H2 | 11 |
+| 202 | 2. E5 → Shield B5 | 12 |
+| 203 | 1. F1 → Shield E1 | 15 |
+| 204 | 1. D5 → Shield G5 | 12 |
+| 208 | 1. G4 → Shield A4 | 15 |
+| 209 | 1. B3 → Shield E3 | 11 |
+| 211 | 4. F5 → Shield D5 | 16 |
+| 212 | 1. D2 → Shield C2, 2. B6 C6 D6 → Mirror D6 | 8 |
+| 213 | 1. B2 → Shield B3 | 9 |
+| 222 | 7. D5 → Shield F3 | 10 |
+| 225 | 1. E4 → Shield A4 | 6 |
+| 229 | 1. E4 → Shield E7 | 11 |
+| 231 | 3. F4 E4 D4 → Mirror D4 | 20 |
+| 233 | 1. G4 → Shield G6 | 9 |
+| 237 | 2. E3 → Shield G3 | 10 |
+
+The [rotation audit](../../test/element_play_calibration_test.dart) passed the extension checks from 221. At 240, the full history still shows gaps in appearances for companions, Salt, Mercury, cracked blanks, presses, Tin, Silver, Mirrors and Gold, and gaps in use for stamps and Threes.
+
+### Earlier Wheel of Fortune · 001–240
 
 All 240 boards met their individual bands. The two groups of 256 simulated average players won 94,526 of 122,880 attempts. The [chapter evidence](10-wheel-of-fortune.md#first-attempts) gives the 20 new deals separately, including the four squirrel journeys. All extension checks pass from 221. Over the full campaign, the offer gaps at 240 cover companions, numbered cards and their ranks, Salt, Mercury, cracked blanks, presses, Tin, Silver, Shields and Gold. Stamped blanks still have a use gap.
 

@@ -147,6 +147,8 @@ class _HelpMove {
             HelpMechanic.elementPress,
           if (puzzle.textKey == PuzzleTextKey.archive051 && deal.moves == 0)
             HelpMechanic.elementMercury,
+          if (action.cells.any((i) => deal.board[i] == ElementTile.shield))
+            HelpMechanic.elementShield,
           if (deal.board[route.last].frozen) HelpMechanic.elementIce,
           if (action.kind == ElementMove.tap && tile.rank == 5)
             HelpMechanic.elementFive,
@@ -199,7 +201,7 @@ class _HelpMove {
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
         for (final topic in const [
-          HelpMechanic.elementShield,
+          HelpMechanic.elementMirror,
           HelpMechanic.elementCogwheel,
         ]) {
           if (debuts[topic] == puzzle) {

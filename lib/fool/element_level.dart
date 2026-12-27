@@ -110,7 +110,8 @@ enum ElementTile {
   antimony('@'),
   wheel('&'),
   shield('['),
-  cogwheel(']');
+  cogwheel(']'),
+  mirror('?');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -118,7 +119,7 @@ enum ElementTile {
   final String symbol;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
-  bool get directional => this == shield || this == cogwheel;
+  bool get directional => this == shield || this == cogwheel || this == mirror;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get agesAfterMove => element || isCopper || popess;
@@ -349,6 +350,7 @@ class ElementLevel {
     for (final tile in [
       ElementTile.shield,
       ElementTile.cogwheel,
+      ElementTile.mirror,
       if (antimonyEvery == 0) ElementTile.antimony,
     ]) {
       if ((goals[tile] ?? 0) > tiles.where((t) => t == tile).length) {

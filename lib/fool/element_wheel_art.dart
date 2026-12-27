@@ -24,6 +24,8 @@ class _Clockwork extends CustomPainter {
     switch (tile) {
       case ElementTile.antimony:
         _crystals(canvas);
+      case ElementTile.mirror:
+        _mirror(canvas);
       case ElementTile.shield:
         _shield(canvas);
       case ElementTile.cogwheel:
@@ -97,11 +99,64 @@ class _Clockwork extends CustomPainter {
     ..strokeCap = StrokeCap.round
     ..strokeWidth = 4;
 
-  void _shield(Canvas canvas) {
-    final angle = facing * math.pi / 2;
-    final inset = Offset.fromDirection(angle + math.pi / 2, 8);
+  void _mirror(Canvas canvas) {
     canvas.save();
-    canvas.translate(inset.dx, inset.dy);
+    canvas.rotate(facing * math.pi / 2 - math.pi / 4);
+    final rim = RRect.fromRectAndRadius(
+      const Rect.fromLTWH(-48, -14, 96, 28),
+      const Radius.circular(6),
+    );
+    final paint = Paint()..color = _ink;
+    canvas.drawRRect(rim, paint);
+    canvas.drawRRect(rim, _pen);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        const Rect.fromLTWH(-46, 4, 92, 9),
+        const Radius.circular(4),
+      ),
+      paint..color = _brass,
+    );
+    for (final x in [-37.0, 37.0]) {
+      canvas.drawCircle(Offset(x, 8), 3, paint..color = _ink);
+    }
+    canvas.clipRRect(rim);
+    canvas.drawRect(
+      const Rect.fromLTWH(-48, -14, 96, 14),
+      paint..color = const Color(0xff39b7cf),
+    );
+    canvas.drawRect(
+      const Rect.fromLTWH(-48, -14, 96, 4),
+      paint..color = const Color(0xffcaffff),
+    );
+    paint
+      ..color = const Color(0xfff1ffff)
+      ..strokeWidth = 5;
+    for (final x in [-30.0, -21.0, 20.0]) {
+      canvas.drawLine(Offset(x, 0), Offset(x + 10, -14), paint);
+    }
+    canvas.restore();
+  }
+
+  void _shield(Canvas canvas) {
+    canvas.save();
+    if (facing == 1) {
+      canvas.scale(-1, 1);
+    } else {
+      canvas.rotate((facing + 1) * math.pi / 2);
+    }
+    canvas.rotate(.14);
+    final strap = Path()
+      ..moveTo(-8, -12)
+      ..cubicTo(-39, -12, -39, 21, -8, 21);
+    canvas.drawPath(strap, _pen..strokeWidth = 13);
+    canvas.drawPath(
+      strap,
+      _pen
+        ..strokeWidth = 6
+        ..color = const Color(0xffc47b48),
+    );
+    canvas.translate(9, -1);
+    canvas.scale(.85, 1.05);
     final body = Path()
       ..moveTo(0, -38)
       ..quadraticBezierTo(17, -27, 36, -29)
@@ -125,10 +180,6 @@ class _Clockwork extends CustomPainter {
     canvas.drawRect(const Rect.fromLTRB(0, -3, 38, 41), fill);
     canvas.restore();
     canvas.drawPath(body, _pen..strokeWidth = 3);
-    canvas.restore();
-    canvas.save();
-    canvas.rotate(angle);
-    _opening(canvas);
     canvas.restore();
   }
 
@@ -177,5 +228,6 @@ class _Clockwork extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_Clockwork old) => old.tile != tile || old.facing != facing;
+  bool shouldRepaint(_Clockwork old) =>
+      old.tile != tile || old.facing != facing;
 }

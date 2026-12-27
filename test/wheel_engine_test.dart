@@ -54,6 +54,160 @@ PuzzleCatalog _catalog(
 );
 
 void main() {
+  test(
+    'Mirrors end a trace and never become a corner or an intermediate step',
+    () {
+      final d = ElementDeal(
+        _catalog(
+          ['CCCCC', 'CCCCC', 'CC?CC', 'CCCCC', 'CCCCC'],
+          facing: {'C3': 0},
+        ).puzzles.single,
+      );
+      expect(d.inspect([11, 12]), isNull);
+      expect(d.inspect([12, 11, 10]), isNull);
+      expect(d.inspect([10, 11, 12, 13]), isNull);
+      expect(d.inspect([10, 12, 22, 20, 10]), isNull);
+      expect(d.inspect([10, 11, 12])!.cells, {10, 11, 12});
+      expect(d.play([10, 11, 12]), isTrue);
+      expect(d.facing, isEmpty);
+      expect(d.board, isNot(contains(ElementTile.mirror)));
+    },
+  );
+
+  test('an element trace can also break a Mirror', () {
+    final d = ElementDeal(
+      _catalog(
+        ['CCCCC', 'CCCCC', 'mm?CC', 'CCCCC', 'CCCCC'],
+        facing: {'C3': 1},
+      ).puzzles.single,
+    );
+    expect(d.canContinueElementStroke([10, 11, 12]), isTrue);
+    expect(d.play([10, 11, 12]), isTrue);
+    expect(d.facing, isEmpty);
+  });
+
+  test('a Two reflects in the preview and every wave uses the same angle', () {
+    for (final side in [0, 3]) {
+      final d = ElementDeal(
+        _catalog(
+          ['CCCCC', 'CCCCC', 'CC?CC', 'CCCCC', 'CCCCC'],
+          facing: {'C3': side},
+          ranks: {'B3': 2, 'C2': 2, 'C4': 2},
+        ).puzzles.single,
+      );
+      final shot = d.inspect([11])!;
+      final hit = side == 0 ? 7 : 17;
+      expect(shot.firstImpact, contains(hit));
+      expect(shot.resolutions.first.reflectedPaths, [
+        [11, 12, hit],
+      ]);
+      expect(shot.firstImpact, isNot(contains(side == 0 ? 17 : 7)));
+      expect(shot.resolutions.length, greaterThan(1));
+      expect(shot.resolutions.every((r) => !r.targets.contains(12)), isTrue);
+      expect(d.facing[12], side);
+      expect(d.play([11]), isTrue);
+      expect(d.board[12], ElementTile.mirror);
+      expect(d.facing[12], (side + 1) % 4);
+      expect(d.play([12]), isFalse);
+      expect(d.facing[12], (side + 1) % 4);
+    }
+  });
+
+  test('a reflected ray checks the next face and credits only the hits', () {
+    for (final side in [1, 3]) {
+      final d = ElementDeal(
+        _catalog(
+          ['CCCCC', 'C?C?C', 'CCCCC', 'C@C[C', 'CCCCC'],
+          facing: {'B2': 2, 'D2': side, 'D4': 0},
+          goals: {'C': 40},
+        ).puzzles.single,
+      );
+      final shot = d.inspect([16])!;
+      final bounces = side == 3;
+      expect(shot.firstImpact, containsAll([11, 7]));
+      expect(shot.firstImpact.contains(18), bounces);
+      expect(shot.resolutions.first.reflectedPaths, [
+        [
+          16,
+          11,
+          6,
+          7,
+          if (bounces) ...[8, 13, 18],
+        ],
+      ]);
+      expect(d.play([16]), isTrue);
+      expect(d.facing, {6: 3, 8: (side + 1) % 4, if (!bounces) 18: 0});
+      expect(d.progress[ElementTile.cup], bounces ? 3 : 2);
+    }
+  });
+
+  test('the brass back stops blasts from either direction on every facing', () {
+    for (var side = 0; side < 4; side++) {
+      final d = ElementDeal(
+        _catalog(
+          ['CCCCC', 'CCCCC', 'CC?CC', 'CCCCC', 'CCCCC'],
+          facing: {'C3': side},
+          ranks: {'B3': 2, 'D3': 2, 'C2': 2, 'C4': 2},
+        ).puzzles.single,
+      );
+      const around = [7, 13, 17, 11];
+      for (var i = 0; i < 4; i++) {
+        final source = around[i];
+        final paths = d.inspect([source])!.resolutions.first.reflectedPaths;
+        if (i == side || i == (side + 3) % 4) {
+          final target = around[i == side ? (i + 3) % 4 : side];
+          expect(paths, [
+            [source, 12, target],
+          ]);
+        } else {
+          expect(paths, isEmpty);
+        }
+      }
+    }
+  });
+
+  test('Mirrors turn book sweeps, Tin crosses, Silver and diagonal shots', () {
+    for (final source in ['P', 't', 'z']) {
+      final d = ElementDeal(
+        _catalog(
+          ['CCCCC', 'CCCCC', 'C${source}C?C', 'CCCCC', 'CCCCC'],
+          facing: {'D3': 0},
+          ranks: source == 'P' ? {} : {'B4': 2},
+        ).puzzles.single,
+      );
+      final blast = d.inspect([source == 'P' ? 11 : 16])!;
+      expect(blast.firstImpact, contains(8), reason: source);
+      expect(blast.firstImpact, isNot(contains(14)));
+      expect(blast.firstImpact, isNot(contains(13)));
+    }
+    final d = ElementDeal(
+      _catalog(
+        ['CCCCC', 'CCCCC', 'CC?CC', 'CCCCC', 'CCCCC'],
+        facing: {'C3': 0},
+        ranks: {'B2': 3},
+      ).puzzles.single,
+    );
+    expect(d.inspect([6])!.resolutions.first.reflectedPaths, [
+      [6, 12],
+    ]);
+    expect(d.inspect([6])!.firstImpact, isNot(contains(18)));
+  });
+
+  test(
+    'Revolution turns the Mirror with the board before the regular turn',
+    () {
+      final d = ElementDeal(
+        _catalog(
+          ['&CCCC', 'CCCC?', 'CCCCC', 'CCCCC', 'CCCCC'],
+          facing: {'E2': 0},
+        ).puzzles.single,
+      );
+      expect(d.play([0, 0]), isTrue);
+      expect(d.facing, {23: 2});
+      expect(d.board[23], ElementTile.mirror);
+    },
+  );
+
   test('a squirrel must keep its heading through the nest and can turn after release', () {
     final d = ElementDeal(
       _catalog([

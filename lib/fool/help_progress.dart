@@ -58,13 +58,15 @@ enum HelpMechanic {
   elementAntimony,
   elementShield,
   elementRevolution,
-  elementCogwheel;
+  elementCogwheel,
+  elementMirror;
 
   static const _pieceLessons = {
     ElementTile.justice: elementEqualize,
     ElementTile.hermit: elementSolitude,
     ElementTile.antimony: elementAntimony,
     ElementTile.shield: elementShield,
+    ElementTile.mirror: elementMirror,
     ElementTile.wheel: elementRevolution,
     ElementTile.cogwheel: elementCogwheel,
     ElementTile.chariot: elementAdvance,
@@ -202,7 +204,8 @@ class HelpProgress {
     this.save,
   }) : _revealed = {
          for (final mechanic in HelpMechanic.values)
-           if (saved.contains(mechanic.name) ||
+           if (mechanic != HelpMechanic.elementIce &&
+                   saved.contains(mechanic.name) ||
                (mechanic == HelpMechanic.elementPopess &&
                    saved.contains("elementPriestess")))
              mechanic,

@@ -68,6 +68,8 @@ void showElementHelp(
       (HelpMechanic.elementMagician, s.elementTransmute, s.elementMagicianHint),
     if (revealed.contains(HelpMechanic.elementMercury))
       (HelpMechanic.elementMercury, s.archiveMercury, s.archiveMercuryRule),
+    if (revealed.contains(HelpMechanic.elementShield))
+      (HelpMechanic.elementShield, s.shield, s.shieldRule),
     if (revealed.contains(HelpMechanic.elementIce))
       (
         HelpMechanic.elementIce,
@@ -124,8 +126,8 @@ void showElementHelp(
       (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
     if (revealed.contains(HelpMechanic.elementAdvance))
       (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
-    if (revealed.contains(HelpMechanic.elementShield))
-      (HelpMechanic.elementShield, s.shield, s.shieldRule),
+    if (revealed.contains(HelpMechanic.elementMirror))
+      (HelpMechanic.elementMirror, s.mirror, s.mirrorRule),
     if (revealed.contains(HelpMechanic.elementGold))
       (HelpMechanic.elementGold, s.justiceGold, s.justiceGoldRule),
     if (revealed.contains(HelpMechanic.elementTen))

@@ -30,7 +30,7 @@ void main() {
     art = await Artwork.load();
   });
 
-  for (final version in [56, 58, 60]) {
+  for (final version in [56, 58, 60, 62]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
       () async {
@@ -43,12 +43,20 @@ void main() {
             previous.keys,
             containsAll(
               catalog.puzzles
-                  .where((p) => p.elements.facing.isNotEmpty)
+                  .where(
+                    (p) => catalog
+                        .savedDealPuzzle(p, 61)
+                        .elements
+                        .facing
+                        .isNotEmpty,
+                  )
                   .map((p) => p.id),
             ),
           );
         } else if (version == 58) {
           expect(previous.keys, containsAll(['176', '178', '182', '206']));
+        } else if (version == 62) {
+          expect(previous.keys, containsAll(['056', '176', '212', '231']));
         } else {
           expect(
             previous.keys,
@@ -121,7 +129,7 @@ void main() {
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
           active.restart();
           await active.pending;
-          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 63 : 62);
+          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 65 : 64);
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,

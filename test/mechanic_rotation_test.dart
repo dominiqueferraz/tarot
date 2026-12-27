@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_replays.dart';
+import 'companion_replays.dart';
 
 Set<String> mechanics(ElementLevel level) {
   final tiles = level.opening;
@@ -15,7 +16,7 @@ Set<String> mechanics(ElementLevel level) {
       'numbered',
     if (level.triangles.isNotEmpty) 'slide',
     if (level.stones.isNotEmpty) 'stone',
-    if (tiles.any((t) => t.frozen)) 'ice',
+    if (tiles.contains(ElementTile.mirror)) 'mirror',
     if (level.roots.isNotEmpty) 'roots',
     if (tiles.any((t) => t.isIron)) 'iron',
     if (level.stains.isNotEmpty) 'ink',
@@ -281,14 +282,14 @@ void main() {
     }
   });
 
-  test('directional obstacles follow Ink at thirty-level intervals', () {
+  test('Mirrors and cogwheels follow Ink at thirty-level intervals', () {
     var previous = mixes.indexWhere((m) => m.contains('ink'));
-    for (final piece in [ElementTile.shield, ElementTile.cogwheel]) {
+    for (final piece in [ElementTile.mirror, ElementTile.cogwheel]) {
       final debut = mixes.indexWhere((m) => m.contains(piece.name));
       expect(debut - previous, 30, reason: piece.name);
       previous = debut;
       final level = puzzles[debut].elements;
-      expect(level.suggestions, hasLength(piece == ElementTile.shield ? 1 : 2));
+      expect(level.suggestions, hasLength(piece == ElementTile.mirror ? 1 : 2));
       expect(puzzles[debut + 1].elements.suggestions, isEmpty);
       expect(puzzles[debut + 1].elements.guide, isEmpty);
     }
@@ -299,7 +300,10 @@ void main() {
       final d = ElementDeal(puzzle);
       final runs = elementReplays[puzzle.id]!;
       final route =
-          runs['directional'] ?? runs['clockwise'] ?? runs['clear']!;
+          companionReplays[puzzle.id]?.first ??
+          runs['directional'] ??
+          runs['clockwise'] ??
+          runs['clear']!;
       final steps = route.split(';');
       final suggestions = puzzle.elements.suggestions;
       for (final (i, step) in steps.indexed) {
@@ -308,7 +312,8 @@ void main() {
           expect(path, suggestions[i], reason: puzzle.id);
         }
         expect(d.play(path), isTrue, reason: '${puzzle.id} $step');
-        if (i + 1 == suggestions.length) {
+        if (i + 1 == suggestions.length &&
+            !d.board.contains(ElementTile.mirror)) {
           expect(d.facing, isEmpty, reason: puzzle.id);
         }
       }

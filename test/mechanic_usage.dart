@@ -91,6 +91,7 @@ class MechanicUsage {
       final frame = wave.refillBefore;
       if (frame != null) _falls(deal.level, frame.falls);
       final board = frame?.board ?? deal.board;
+      if (wave.reflectedPaths.isNotEmpty) used.add('mirror');
       if (wave.echoOrigin != null) used.add('pope');
       if (wave.origin case final origin?) {
         if (board[origin].numbered) _rank(board[origin].rank);

@@ -46,7 +46,7 @@ void main() {
     expect(d.board[at('E4')], ElementTile.gold);
     expect(d.play(shot.path), isTrue);
     expect(d.progress[ElementTile.nugget] ?? 0, 0);
-    final path = ['E3', 'E4', 'F4'].map(at).toList();
+    final path = ['E5', 'E4', 'F4'].map(at).toList();
     for (final i in path) {
       expect(d.board[i], ElementTile.nugget);
     }

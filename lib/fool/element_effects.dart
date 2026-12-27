@@ -355,8 +355,31 @@ class _CardBurst extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final t = progress.value;
     final wave = action.resolutions[index];
+    final reflected = <int>{};
+    for (final ray in wave.reflectedPaths) {
+      reflected.addAll(ray.skip(1));
+      final path = Path()..addPolygon(ray.map(center).toList(), false);
+      final line = path.computeMetrics().first;
+      final front = const Interval(.10, .52).transform(t) * line.length;
+      final tail = const Interval(.42, .96).transform(t) * line.length;
+      final trail = line.extractPath(tail, front);
+      final beam = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = pitch * .105
+        ..color = const Color(0xff176b76);
+      canvas.drawPath(trail, beam);
+      beam
+        ..strokeWidth = pitch * .041
+        ..color = const Color(0xffb9f4e5);
+      canvas.drawPath(trail, beam);
+    }
     for (final cell in wave.disappearing) {
-      if (tiles[cell] != ElementTile.antimony) continue;
+      if (tiles[cell] != ElementTile.antimony ||
+          wave.reflectedPaths.any((ray) => ray.first == cell)) {
+        continue;
+      }
       final base = center(cell);
       var top = cell;
       while (top >= columns && wave.footprint.contains(top - columns)) {
@@ -402,6 +425,7 @@ class _CardBurst extends CustomPainter {
       for (final source in wave.targets) {
         if (tiles[source] != ElementTile.tin) continue;
         for (final target in wave.footprint) {
+          if (reflected.contains(target)) continue;
           if (source % columns == target % columns ||
               source ~/ columns == target ~/ columns) {
             canvas.drawLine(center(source), center(target), metal);
@@ -512,6 +536,7 @@ class _CardBurst extends CustomPainter {
           : const Interval(.10, .52).transform(t);
       final front = furthest * advance;
       for (final cell in resolution.footprint) {
+        if (reflected.contains(cell)) continue;
         final delta = center(cell) - from;
         final reach = cardBurst
             ? advance

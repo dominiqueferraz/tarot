@@ -132,7 +132,8 @@ BoardSound? _detail(
     if (tile == ElementTile.stone) {
       hits.add(gone ? BoardSound.breakStone : BoardSound.stone);
     }
-    if (tile.frozen) hits.add(BoardSound.ice);
+    if (tile.frozen || tile == ElementTile.mirror) hits.add(BoardSound.ice);
+    if (tile == ElementTile.shield) hits.add(BoardSound.breakIron);
     if (roots.contains(cell) && gone) hits.add(BoardSound.root);
     if (tile == ElementTile.wild) hits.add(BoardSound.wild);
     if (tile.grain) hits.add(gone ? BoardSound.salt : BoardSound.chip);

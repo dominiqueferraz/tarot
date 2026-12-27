@@ -293,7 +293,9 @@ final class BlindPlayer {
               ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
       ]) {
         if (path.contains(next)) continue;
-        if (squirrel && path.length > 1 && next - last != path[1] - path.first) {
+        if (squirrel &&
+            path.length > 1 &&
+            next - last != path[1] - path.first) {
           continue;
         }
         if (next == target) {
@@ -575,6 +577,7 @@ final class BlindPlayer {
             (j) =>
                 board[j] == Tile.water ||
                 board[j] == Tile.stone ||
+                board[j] == Tile.mirror ||
                 board[j] == Tile.shield ||
                 board[j] == Tile.cogwheel ||
                 board[j].isIron,
@@ -624,6 +627,7 @@ final class BlindPlayer {
           column.add(j);
           if (board[j].isIron ||
               board[j] == Tile.stone ||
+              board[j] == Tile.mirror ||
               board[j] == Tile.shield ||
               board[j] == Tile.cogwheel) {
             break;
@@ -700,7 +704,8 @@ final class BlindPlayer {
               setup: needed ? 2.8 : .25,
               challenge: needed && path.length >= 4 ? 2 : 0,
             );
-          } else if (next.frozen && next.cardSuit == t) {
+          } else if (next == Tile.mirror && path.length >= 2 ||
+              next.frozen && next.cardSuit == t) {
             consider([...path, j], path, setup: .4);
           } else if (path.length < depth &&
               (t.tracesWith(next) ||

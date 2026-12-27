@@ -16,6 +16,7 @@ void main() {
     final level = {
       ...(data['puzzles'] as List).singleWhere((p) => p['id'] == '075') as Map,
       'board': List.filled(6, 'CCCCCC'),
+      'facing': {},
       'lesson': [],
       'openingValues': {},
       'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99, '3': 99, '5': 99},

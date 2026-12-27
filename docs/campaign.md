@@ -72,7 +72,7 @@ The lit sign at 050 leads inside the City Archive. The Popess is a non-binary As
 |---|---|
 | 051 | Meet the owlet. |
 | 052 | Mercury converts a neighbouring pip. Trace the resulting beads. |
-| 056 | Breakable ice over a suit pip |
+| 056 | Shields. Hit B5 from behind with the Two at A5, then close the Wands square. Practise independently at 057. |
 | 061 | Rank Five and its surrounding ring |
 | 066 | The Popess and their turning book. Award the trump on the first clear. |
 | 071 | Cracked blanks |
@@ -102,7 +102,7 @@ The Emperor is a Black man overseeing repairs to the road bridge. The orchard ca
 |---|---|
 | 101 | Meet the ram. |
 | 102 | Iron and its linked barriers. Bend the central segment, then break it with the other Two. |
-| 103–110 | Alternate linked Iron with ice, roots and open routes. |
+| 103–110 | Alternate linked Iron with Shields, roots and open routes. |
 | 111 | The Emperor and Order. Award the trump on the first clear. |
 | 112–119 | Revisit Order at 112 and 118 among other trumps. |
 | 120 | Encounter. Open the road for the first orchard cart. |
@@ -119,7 +119,7 @@ Beyond the bridge, the traveller helps the Pope cast two bells and carry them up
 | 126 | Seven. Show it on the board as an optional shot. Leave the opening free. |
 | 127–130 | Try Seven again at 127 and bring back Tin with the elephant at 128. |
 | 131 | The Pope and Rite. Offer a guided shot and award the trump on the first clear. |
-| 132–139 | Repeat a shot after the fall at 132. Combine Rite with ice at 133 and a cracked blank at 138. |
+| 132–139 | Repeat a shot after the fall at 132. Combine Rite with a Shield at 133 and a cracked blank at 138. |
 | 140 | Encounter. Ring the bells with a regular deal and reveal the swinging bells on the result. |
 
 ### Playable Lovers schedule
@@ -149,7 +149,7 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 | 166 | Nine. Offer the shot at D4. |
 | 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
 | 173 | Contain Ink beside a delivery lane. |
-| 176–177 | Shields. Tap the Two at G6 to strike the exposed back at H6, then line up a shot independently. |
+| 176–177 | Mirrors. Fire the Two at G6 into H6 to hit Salt at H5. Practise with the Popess at 177. |
 | 180 | The Map Case. Deliver the cargo at the harbour. |
 
 ### Playable Justice schedule
