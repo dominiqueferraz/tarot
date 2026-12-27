@@ -4,7 +4,7 @@ For current routes and difficulty, see [campaign validation](README.md#playable-
 
 The road from the orchard reaches a broken bridge. The Emperor takes the traveller through the gatehouse, out to the piers and along the scaffold. At the eastern abutment the two crews bring the span together, then the first orchard cart crosses. [Campaign schedule](../campaign.md)
 
-**Ram · [winning routes](README.md#companion-playtests).** 101 (9 / 23 / 25 moves) · 108 (17 / 18 / 17 moves) · 113 (14 / 15 / 14 moves) · 118 (14 / 20 / 23 / 20 moves).
+**Ram · [winning routes](README.md#companion-playtests).** 101 (9 / 23 / 25 moves) · 108 (17 / 18 / 17 moves) · 113 (15 / 16 / 15 moves) · 118 (14 / 20 / 23 / 20 moves).
 
 ## Authored playtest deals
 
@@ -51,7 +51,7 @@ The opening locations and supply are fixed. Only 102 has compulsory strokes. The
 | 110 | 32 / 21 | 20 / 15 / 17 | — | 20 | 3 Fives | 32 | — | 20 · 1 · E2 ↔ C1 | 210 / 210 |
 | 111 | 36 / 24 | 22 / 32 / 19 | 36 | 25 | 9 Salt, 10 Sulfur, 5 Twos, 3 Iron | 36 | — | 19 · 1 · D3 E3 ↔ C2 | 215 / 210 |
 | 112 | 29 / 19 | 17 / 27 / 17 | 29 | 17 | 2 Copper, 10 Wands | 29 | — | 17 · 1 · A2 ↔ D2 D3 | 203 / 215 |
-| 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Fours, 2 Iron | 36 | 14 / 15 / 14 | 14 · 1 · F4 ↔ A5 B5 C5 | 205 / 192 |
+| 113 | 24 / 16 | 16 / 11 / 23 | — | 15 | 1 Salt, 4 Sulfur, 1 Four, 2 Iron | 36 | 15 / 16 / 15 | 15 · 1 · F4 ↔ A5 B5 C5 | 195 / 195 |
 | 114 | 28 / 18 | 12 / 16 / 12 | — | 16 | 19 Swords | 28 | — | 12 · 1 · B4 ↔ F1 E1 E2 | 214 / 218 |
 | 115 | 24 / 16 | 15 / 18 / 23 | 24 | 20 | 4 Salt, 24 Wands | 24 | — | 23 · 2 · D1 E1 ↔ F2 F3 | 202 / 219 |
 | 116 | 24 / 16 | 16 / 22 / 18 | — | 17 | 6 Copper, 4 Sulfur | 24 | — | 16 · 1 · D2 D3 ↔ F2 F3 | 213 / 219 |

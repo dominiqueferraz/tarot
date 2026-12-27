@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -49,10 +50,22 @@ void main() {
         ]),
       );
     }
-    for (final row in ['<au..W<', '>au..W>', '>.u..W<', '>a<..W<']) {
+    for (final (row, cells) in [
+      (1, '.SOW_OO'),
+      (2, '<Su..W<'),
+      (2, '>Su..W>'),
+      (2, '>.u..W<'),
+      (2, '>S<..W<'),
+    ]) {
+      final data = jsonDecode(source);
+      final level = (data['puzzles'] as List).singleWhere(
+        (p) => p['id'] == '036',
+      );
+      level['board'][row] = cells;
       expect(
-        () => PuzzleCatalog.parse(source.replaceFirst('>au..W<', row)),
+        () => PuzzleCatalog.parse(jsonEncode(data)),
         throwsFormatException,
+        reason: cells,
       );
     }
   });

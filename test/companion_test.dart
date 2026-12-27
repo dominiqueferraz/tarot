@@ -52,8 +52,15 @@ void main() {
       for (final number in [13, 39, 63, 90, 102, 112]) {
         expect(open(number).level.roomForCompanion, isFalse);
       }
-      final blocked = source.replaceFirst('"home": "G1"', '"home": "G2"');
-      expect(() => PuzzleCatalog.parse(blocked), throwsFormatException);
+      final data = jsonDecode(source);
+      final ram = (data['puzzles'] as List).singleWhere(
+        (p) => p['id'] == '113',
+      );
+      ram['companion']['home'] = 'G2';
+      expect(
+        () => PuzzleCatalog.parse(jsonEncode(data)),
+        throwsFormatException,
+      );
     },
   );
 
@@ -128,10 +135,12 @@ void main() {
                   .where(d.leadsCompanion);
               if (d.animal == Companion.squirrel) {
                 expect(
-                  escorts.any((move) =>
-                      move.path.length >= 3 &&
-                      d.distance(move.path.last, home!) <
-                          d.distance(move.path.first, home)),
+                  escorts.any(
+                    (move) =>
+                        move.path.length >= 3 &&
+                        d.distance(move.path.last, home!) <
+                            d.distance(move.path.first, home),
+                  ),
                   isTrue,
                 );
               }
@@ -283,7 +292,10 @@ void main() {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 60);
+      final ordinary = catalog.savedDealPuzzle(
+        puzzle,
+        PuzzleCatalog.boardVersion,
+      );
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,

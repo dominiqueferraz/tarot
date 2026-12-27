@@ -18,8 +18,8 @@ class ActiveDeal {
   static const _singleSuitBoardVersion = 27;
   static const _previousBoardVersion = 29;
   static const _straightSquirrelVersion = 57;
-  static const _currentBoardVersion = 60;
-  static const _companionBoardVersion = 61;
+  static const _currentBoardVersion = PuzzleCatalog.boardVersion;
+  static const _companionBoardVersion = _currentBoardVersion + 1;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -526,6 +526,7 @@ class ActiveDeal {
           version != 54 &&
           version != 56 &&
           version != 58 &&
+          version != 60 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

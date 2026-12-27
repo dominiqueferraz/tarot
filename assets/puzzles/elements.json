@@ -11,6 +11,14 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "60": {
+      "113": {"id": "113", "companion": {"animal": "ram", "start": "A5", "home": "G1", "swap": ["C5", "B7"], "moves": 36, "goals": {"4": 2}}, "scene": "bridge113", "textKey": "bridge113", "board": ["COOS..W", "OWSCOOO", "..COOaa", "WCuIuSW", "CCSII..", "SC_OWOO", ".CCCCWC"], "openingValues": {"F4": 4, "B2": 6, "D6": 3, "C5": 5}, "goals": {"a": 5, "u": 8, "4": 3, "I": 3}, "refillSeeds": [181257, 2198260078, 1702418874, 4060873811, 816406789, 1868991749, 2495854341, 181281, 181279, 287951685, 181280, 2013270511, 2086685041, 2329564878, 181276, 2460248993], "seed": 181254, "maxRank": 6, "saltEvery": 3, "sulfurEvery": 5, "copperEvery": 0, "foolArrival": 0, "lesson": [], "moves": 24, "difficulty": "normal", "sulfurLines": true, "sulfurStock": 4, "saltStock": 8},
+      "223": {"id": "223", "scene": "wheel223", "textKey": "wheel223", "board": [".WSCCO..", ".@SCuWCO", ">OaO]OCS", "WCCCSWOO", "OO#1SOuaW", ".WSW@SW.", ".CCOWC.."], "openingValues": {}, "goals": {"a": 5, "u": 9, "@": 6}, "seed": 107923, "maxRank": 0, "lesson": [], "moves": 35, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4, "sulfurEvery": 5, "sulfurStock": 3, "antimonyEvery": 8, "ink": ["D2", "C4"], "facing": {"E3": 1}},
+      "225": {"id": "225", "scene": "wheel225", "textKey": "wheel225", "board": ["..qOSC..", ".CWSuOO.", ">WCSOSSS", "OSWjCSuC", "SCCttWSC", ".WCOWCC.", "..SWOC.."], "openingValues": {"B4": 5, "E4": 10, "F3": 6}, "goals": {"t": 8, "u": 12, "5": 4}, "seed": 107925, "maxRank": 10, "lesson": [], "moves": 16, "difficulty": "hard", "sulfurLines": true, "saltEvery": 0, "foolArrival": 0, "sulfurEvery": 5, "sulfurStock": 3, "tinEvery": 9},
+      "228": {"id": "228", "scene": "wheel228", "textKey": "wheel228", "board": ["..CCOS..", ".WSuCOW.", ">CCOWSCW", "SOWaCCuW", "OSWrSWCO", "WWOSWCCO", "..CCSW.."], "openingValues": {}, "goals": {"r": 5, "u": 8, "a": 6}, "seed": 107928, "maxRank": 0, "lesson": [], "moves": 31, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 5, "sulfurEvery": 5, "sulfurStock": 3, "copperEvery": 8, "companion": {"animal": "squirrel", "start": "B5", "home": "G3", "moves": 32, "beforeStraightMoves": 31}, "ink": ["C4", "F3"]},
+      "233": {"id": "233", "scene": "wheel233", "textKey": "wheel233", "board": ["..COWS..", ".WOaSuC.", "SOCCOWC<", "WOSmSOWO", "SSjOWCuW", "W_COCSSW", "..WOCC.."], "openingValues": {"C3": 9, "D5": 6, "G4": 8}, "goals": {"u": 10, "a": 5, "O": 13}, "seed": 107933, "maxRank": 10, "lesson": [], "moves": 35, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4, "sulfurEvery": 5, "sulfurStock": 3},
+      "236": {"id": "236", "scene": "wheel236", "textKey": "wheel236", "board": [".OCIOSS.", ".WOCCSW.", ">WStOWCO", "OOWCOSCC", "CWaOSWWO", ".W@@CCz.", ".OCWCW.."], "openingValues": {"C2": 5, "E4": 8, "F3": 7}, "goals": {"a": 9, "@": 7, "6": 3}, "seed": 107936, "maxRank": 10, "lesson": [], "moves": 27, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "saltStock": 4, "antimonyEvery": 8, "tinEvery": 9, "silverEvery": 10}
+    },
     "58": {
       "176": {"id": "176", "scene": "chariot176", "textKey": "chariot176", "board": ["aSOSWOCW", "WCWCCSOW", ".CWCWCrS", "WW>OO.Sa", "rO.OCSCS", ".MWCOSP[", "CWOWSOC."], "openingValues": {}, "goals": {"r": 6, "a": 6, "S": 13}, "refillSeeds": [1316024497, 2040888779, 3581504789, 4232047157, 3943011456, 3887455088, 3853900873, 3977958242, 248422402, 3699399215, 1844082239, 253890442, 4039070593, 3832886911, 789989536, 2489582176], "seed": 55440, "maxRank": 0, "lesson": [], "moves": 34, "difficulty": "normal", "sulfurLines": true, "saltEvery": 5, "foolArrival": 0, "copperEvery": 7, "saltStock": 4, "facing": {"H6": 3}, "suggestions": ["G6"]},
       "178": {"id": "178", "scene": "chariot178", "textKey": "chariot178", "board": [".pSC_ppC", ".OSCaSSW", "W_STSCSu", "WCOSO_CO", "CuWWOCWS", "OCWCauWW", ".WWOaWWO"], "openingValues": {"G4": 8, "C3": 6, "B6": 5, "F5": 5}, "goals": {"p": 3, "a": 5, "u": 5, "C": 9}, "refillSeeds": [3253437045, 3874404535, 4129122370, 2249468524, 1757283393, 2232640206, 4220418655, 1903901368, 1785699288, 3515426334, 36772740, 3851464000, 3613325100, 2034461829, 1748674688, 498590869], "seed": 56070, "maxRank": 9, "saltEvery": 6, "foolArrival": 0, "lesson": [], "moves": 36, "difficulty": "normal", "companion": {"animal": "foals", "start": "B4", "second": "F2", "home": "D5", "moves": 27}, "sulfurEvery": 5, "sulfurLines": true, "saltStock": 4, "sulfurStock": 3},
@@ -5251,7 +5259,7 @@
     },
     {
       "id": "113",
-      "companion": {"animal": "ram", "start": "A5", "home": "G1", "swap": ["C5", "B7"], "moves": 36, "goals": {"4": 2}},
+      "companion": {"animal": "ram", "start": "A5", "home": "G1", "swap": ["C5", "B7"], "moves": 36},
       "scene": "bridge113",
       "textKey": "bridge113",
       "board": [
@@ -9196,7 +9204,7 @@
       "textKey": "wheel223",
       "board": [
         ".WSCCO..",
-        ".@SCuWCO",
+        "S@SCuWCO",
         ">OaO]OCS",
         "WCCCSWOO",
         "OO#1SOuaW",
@@ -9265,7 +9273,7 @@
       "textKey": "wheel225",
       "board": [
         "..qOSC..",
-        ".CWSuOO.",
+        "SCWSuOO.",
         ">WCSOSSS",
         "OSWjCSuC",
         "SCCttWSC",
@@ -9370,7 +9378,7 @@
       "textKey": "wheel228",
       "board": [
         "..CCOS..",
-        ".WSuCOW.",
+        "SWSuCOW.",
         ">CCOWSCW",
         "SOWaCCuW",
         "OSWrSWCO",
@@ -9553,7 +9561,7 @@
       "textKey": "wheel233",
       "board": [
         "..COWS..",
-        ".WOaSuC.",
+        ".WOaSuCC",
         "SOCCOWC<",
         "WOSmSOWO",
         "SSjOWCuW",
@@ -9573,7 +9581,7 @@
       "seed": 107933,
       "maxRank": 10,
       "lesson": [],
-      "moves": 35,
+      "moves": 27,
       "difficulty": "normal",
       "sulfurLines": true,
       "saltEvery": 5,
@@ -9661,7 +9669,7 @@
       "textKey": "wheel236",
       "board": [
         ".OCIOSS.",
-        ".WOCCSW.",
+        "SWOCCSW.",
         ">WStOWCO",
         "OOWCOSCC",
         "CWaOSWWO",

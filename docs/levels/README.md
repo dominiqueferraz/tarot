@@ -233,9 +233,13 @@ Run `bin/test test/element_play_calibration_test.dart` to generate `build/elemen
 
 ### Wheel of Fortune · 001–240
 
-All 240 boards met their individual bands. The two groups of 256 simulated average players won 94,517 of 122,880 attempts. The [chapter evidence](10-wheel-of-fortune.md#first-attempts) gives the 20 new deals separately, including the four squirrel journeys. All extension checks pass from 221. Over the full campaign, the offer gaps at 240 cover companions, numbered cards and their ranks, Salt, Mercury, cracked blanks, presses, Tin, Silver, Shields and Gold. Stamped blanks still have a use gap.
+All 240 boards met their individual bands. The two groups of 256 simulated average players won 94,526 of 122,880 attempts. The [chapter evidence](10-wheel-of-fortune.md#first-attempts) gives the 20 new deals separately, including the four squirrel journeys. All extension checks pass from 221. Over the full campaign, the offer gaps at 240 cover companions, numbered cards and their ranks, Salt, Mercury, cracked blanks, presses, Tin, Silver, Shields and Gold. Stamped blanks still have a use gap.
 
 The [directional obstacle replay](../../integration_test/directional_obstacles_test.dart) cleared the 15 obstacle deals plus 178, 182, 183, 201 and 234 on an iPhone simulator and an Android tablet emulator. Each obstacle broke on a winning route. In the 128-player choice sample, 104 players broke the Shield at 176 and 88 of them won. At 206, 80 broke the Cogwheel and 63 of them won. Both obstacles appeared six times in their first 25 levels. The [rotation tests](../../test/mechanic_rotation_test.dart) check their spacing, introductions, independent practice and winning routes.
+
+The ram deal at 113 now keeps the base quota of three Fours. The triangular hatches at 223, 225, 228, 233 and 236 now have playable feeders. At 233 the revised opening yielded 472 wins in 512 attempts at 35 moves and 437 at 29. The 27-move deal yielded 427 wins (83.40%). Saves from before the revision keep their original boards, quotas and limits until restart.
+
+English Scenic touch replays cleared 101–120 and 221–240 on the Tarot iPad Tests simulator and the Medium Phone API 37 Android emulator, including the preview, objective counters and return to the path. The iPad run also opened the Empress lesson on 113.
 
 The move limits fell from 28 to 27 at 183 and from 18 to 17 at 199. They rose from 24 to 26 at 227 and from 27 to 31 at 231. The Shield and Cogwheel lessons use Twos, and the Gold lesson opens without the Magician. The Shield lesson now asks for three Salt in 31 moves. The Cogwheel lesson allows 25 moves.
 
@@ -372,7 +376,7 @@ The [pace tests](../../test/campaign_pace_test.dart) verified three-star clears 
 
 ### Earlier harbour road · 001–180
 
-The two groups of 256 simulated players won 72,470 of 92,160 (78.63%) first attempts across the campaign and 8,130 of 10,240 (79.39%) in the [Chariot chapter](07-the-chariot.md#replay-checks). Every deal fell within its band. After correcting Advance to move Lead over occupied cells, levels 172 and 177 exceeded the Normal target range. Shortening those deals brought them back into range.
+The two groups of 256 simulated players won 72,470 of 92,160 (78.63%) first attempts across the campaign and 8,130 of 10,240 (79.39%) in the [Chariot chapter](07-the-chariot.md#replay-evidence). Every deal fell within its band. After correcting Advance to move Lead over occupied cells, levels 172 and 177 exceeded the Normal target range. Shortening those deals brought them back into range.
 
 The [pace tests](../../test/campaign_pace_test.dart) verify a three-star expert clear on each of the 180 deals at Skilled, Blazing and Master. The [order audit](../../test/element_move_orders_test.dart) checks both orders of a scoring pair and a winning alternative at each free decision on the reference line.
 
@@ -1092,7 +1096,7 @@ Both cohorts combined gave 79.9% average-player clears on Normal from 012, 50.3%
 
 The ten deals with a scheduled Fool kept their openings, supply seeds, goals and move limits. The earlier calibration found no regressions against the previous baseline across 140 levels. On 021 the average profile cleared 419 of 512 attempts, up from 391. The learner profile cleared 237, down from 262. From 021 the average profile sets the budget. Human first attempts remain unmeasured.
 
-The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all five free decisions on 021’s reference route. The English Scenic iPad simulator replay checked the launch, the guided tap and the Salt diamond. The [touch replay](../../test/element_board_ui_test.dart) cleared all 140 levels in English Scenic at 393 × 852 Android widget dimensions. [Opening choices and replay counts](00-the-fool.md#power-choices)
+The [move-order checks](../../test/element_move_orders_test.dart) found winning alternatives at all five free decisions on 021’s reference route. The English Scenic iPad simulator replay checked the launch, the guided tap and the Salt diamond. The [touch replay](../../test/element_board_ui_test.dart) cleared all 140 levels in English Scenic at 393 × 852 Android widget dimensions. [Fool replay evidence](00-the-fool.md#replay-evidence)
 
 ### Building requested ranks
 
@@ -1209,7 +1213,7 @@ The Scenic touch replays cleared 001–120 on the background iPhone 18 Pro simul
 
 In the earlier 001–140 study, all 868 free decisions had a different scoring or setup stroke that still led to a win. Every level also had two independent scoring strokes that could trade places. Where two or more goals remained after teaching, the checks found two that could finish in either order. On 140, tapping F6 and then C2 led to a clear in 12 paid moves. Reversing those taps led to a clear in 17.
 
-The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160 and the [Chariot pairs](07-the-chariot.md#replay-checks) for 161–180. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
+The checker now iterates over the full element catalog. See the [Lovers order pairs](06-the-lovers.md) for 141–160 and the [Chariot pairs](07-the-chariot.md#replay-evidence) for 161–180. Run `bin/test test/element_move_orders_test.dart` to generate `build/element-move-orders.md`. It records complete replays for both stroke orders and both goal orders, with paid move counts for the stroke swaps. [Level validation](../product-requirements.md#level-validation)
 
 ## Entry
 

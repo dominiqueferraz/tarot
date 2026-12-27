@@ -22,15 +22,16 @@ Iterable<ElementTile> survivingCards(ElementDeal deal) => [
 ];
 
 void main() {
-  final catalog = PuzzleCatalog.parse(
-    File('assets/puzzles/elements.json').readAsStringSync(),
-    companions: false,
-  );
+  final source = File(PuzzleCatalog.assetPath).readAsStringSync();
+  final catalog = PuzzleCatalog.parse(source, companions: false);
+  final playable = PuzzleCatalog.parse(source);
+  final variants = [
+    ...catalog.puzzles,
+    ...playable.puzzles.where((p) => p.elements.hasCompanion),
+  ];
+
   test('every Salt goal requires grains from refills', () {
-    final campaign = PuzzleCatalog.parse(
-      File(PuzzleCatalog.assetPath).readAsStringSync(),
-    );
-    for (final puzzle in campaign.puzzles) {
+    for (final puzzle in variants) {
       final deal = ElementDeal(puzzle);
       if (deal.level.goals[ElementTile.salt] case final quota?) {
         expect(
@@ -422,7 +423,7 @@ void main() {
   });
 
   test('element goals have an unlocked supply and a playable rank', () {
-    for (final puzzle in catalog.puzzles) {
+    for (final puzzle in variants) {
       final number = int.parse(puzzle.id);
       final level = puzzle.elements;
       final goals = level.goals;
@@ -1553,7 +1554,7 @@ void main() {
   });
 
   test('crowded element boards keep individual quotas small', () {
-    for (final puzzle in catalog.puzzles) {
+    for (final puzzle in variants) {
       final goals = puzzle.elements.goals;
       if (goals.length < 3) continue;
       if (goals.length == 3 && !goals.containsKey(ElementTile.salt)) continue;
