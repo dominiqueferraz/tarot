@@ -407,10 +407,11 @@ final class BoardUiHarness {
       ),
     );
     for (final goal in deal.level.goals.entries) {
-      final count = (goal.value - (deal.progress[goal.key] ?? 0)).clamp(
-        0,
-        goal.value,
-      );
+      final count = switch (goal.key) {
+        ElementTile.ink => deal.stains.length,
+        ElementTile.fence => deal.fences.length,
+        _ => (goal.value - (deal.progress[goal.key] ?? 0)).clamp(0, goal.value),
+      };
       final name = elementGoalName(strings, goal.key);
       final label = goal.key.numbered
           ? strings.elementRankGoalRemaining(name, count)

@@ -97,6 +97,8 @@ String elementName(
     ElementTile.wheel => s.wheelOfFortuneCard,
     ElementTile.antimony => s.antimony,
     ElementTile.bell => s.foundryBell,
+    ElementTile.fence => s.orchardFence,
+    ElementTile.ink => s.justiceInk,
     ElementTile.shield => s.shield,
     ElementTile.mirror => s.mirror,
     ElementTile.cogwheel => s.cogwheel,

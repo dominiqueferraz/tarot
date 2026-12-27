@@ -36,7 +36,7 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 | 082 · Espalier Wall. Train the pear along the warm wall. | Practice | Sulfur, Wands | E3–E2 scores 2 Wands and lets the fence grow. Clear beside a rail to stop growth for the turn. The [Magician](../trumps.md#the-magician-in-the-redesign) at E5 provides four wildcards. The saved routes win in 25 moves with her and 23 without. |
 | 083 · Irrigation Fork. Split the stream. Both beds are thirsty. | Combination | Fours, Sulfur, Coins | B2 scores 2 Coins. F2–F3–G3 scores 3 Coins. |
 | 084 · Pump House. Give the lower row a drink. | Combination | Eaglet, Fives, Sulfur | Open with B8–C8–C7–D7. Reach F6 from B8 while working on the counters. Cracked blank F3. |
-| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Salt, Swords | A4 creates wildcards. D5–D6 scores 2 Swords. Slide B5 → C6. |
+| 085 · Pear Bench. Sort the pears. Bruised ones get a seat. | Rest | Fence, Salt, Swords | Trace D3–C3–C2–B2 to break three rails. Opening with the Two instead can leave the last rail until after the Swords. |
 | 086 · Windbreak. Tie the trees down. The wind wants one. | Debut · Six | Salt, Sulfur, Sixes, Copper | Fill the blank with six Wands. The resulting Six reaches the copper against the windbreak two cells up its diagonal and a ready Three two cells down. |
 | 087 · Grafting Shed. Play matchmaker for root and twig. | Reprise | Sixes, Sulfur | D2 scores 1 Six, 2 Sulfur. B2 scores 1 Six, 1 Sulfur. Cracked blank A5, Wand stamp E6. |
 | 088 · Cistern Lip. Keep the spill out of the cistern. | Containment | Salt, Swords | E7 scores 1 Sword. A3–A4 opens a lane. |
@@ -68,7 +68,7 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 | 082 | 27 / 18 | 18 / 26 / 25 | 27 | 26 | 2 Sulfur, 16 Wands | 27 | — | 26 · 1 · E2 E3 ↔ B5 C5 | 200 / 204 |
 | 083 | 15 / 10 | 9 / 15 / 15 | — | 15 | 3 Fours, 4 Sulfur, 12 Coins | 15 | — | 15 · 1 · F2 F3 G3 ↔ B6 | 59 / 59 |
 | 084 | 31 / 20 | 11 / 11 / 11 | — | 11 | 5 Fives, 6 Sulfur | 34 | 14 / 19 / 22 | 22 · 2 · D7 C7 ↔ B3 | 216 / 209 |
-| 085 | 27 / 18 | 17 / 19 / 25 | 27 | 19 | 5 Salt, 1 Sword | 27 | — | 19 · 1 · D5 D6 ↔ E5 E6 | 222 / 209 |
+| 085 | 32 / 21 | 8 / 11 / 10 | 32 | 10 | 2 rails, 1 Salt | 32 | — | 8 · 1 · B2 C2 C3 D3 ↔ F4 F5 | 212 / 212 |
 | 086 | 36 / 24 | 10 / 8 / 10 | 36 | 11 | 5 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 36 | — | 8 · 3 · B5 C6 B7 A6 B5 ↔ C1 C2 | 256 / 254 |
 | 087 | 33 / 22 | 11 / 17 / 17 | — | 11 | 1 Six | 33 | — | 11 · 1 · B2 ↔ E1 E2 | 202 / 201 |
 | 088 | 11 / 7 | 3 / 3 / 9 | 11 | 9 | 2 Swords | 11 | — | 3 · 1 · E3 F3 F4 ↔ G6 F6 | 61 / 71 |

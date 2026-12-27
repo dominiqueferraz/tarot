@@ -76,6 +76,19 @@ class ElementGlyph extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (tile == ElementTile.bell) return const _BellFace(0);
+    if (tile == ElementTile.fence) {
+      return const CustomPaint(painter: _FenceGoal());
+    }
+    if (tile == ElementTile.ink) {
+      return LayoutBuilder(
+        builder: (context, constraints) => CustomPaint(
+          painter: InkPoolPainter(
+            InkPool(const BoardSize(1, 1), {0}, const {}),
+            constraints.biggest.shortestSide,
+          ),
+        ),
+      );
+    }
     if (tile == ElementTile.water) return const SizedBox.shrink();
     if (tile.frozen) {
       return CustomPaint(

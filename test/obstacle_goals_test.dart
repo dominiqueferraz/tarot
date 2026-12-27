@@ -1,0 +1,134 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/campaign/cascade_audio.dart';
+import 'package:tarot_squared/fool/active_deal.dart';
+import 'package:tarot_squared/fool/element_audio.dart';
+import 'package:tarot_squared/fool/element_deal.dart';
+import 'package:tarot_squared/fool/element_level.dart';
+import 'package:tarot_squared/fool/puzzle_definition.dart';
+
+import 'element_replays.dart';
+
+void main() {
+  final source = File(PuzzleCatalog.assetPath).readAsStringSync();
+  final catalog = PuzzleCatalog.parse(source);
+  final targets = catalog.puzzles.where((p) => p.elements.hasObstacleCounter);
+
+  test('a growing goal requires exactly its opening stock', () {
+    for (final puzzle in targets) {
+      final data = jsonDecode(source);
+      final board = data['puzzles'][int.parse(puzzle.id) - 1];
+      final key = puzzle.elements.goals.keys.firstWhere(
+        (g) => g.growingObstacle,
+      );
+      board['goals'][key.symbol]--;
+      expect(
+        () => PuzzleCatalog.parse(jsonEncode(data)),
+        throwsFormatException,
+      );
+    }
+  });
+
+  for (final puzzle in targets) {
+    final id = puzzle.id;
+    final routes = elementReplays[id]!;
+    final goal = puzzle.elements.goals.keys.firstWhere(
+      (g) => g.growingObstacle,
+    );
+    final opening = puzzle.elements.goals[goal]!;
+    int live(ElementDeal d) =>
+        goal == ElementTile.ink ? d.stains.length : d.fences.length;
+
+    test('$id keeps the obstacle cues on the reference clear', () {
+      final d = ElementDeal(puzzle);
+      final sounds = CascadeSounds(int.parse(id));
+      final heard = <BoardSound>{};
+      for (final step in routes['clear']!.split(';')) {
+        final path = step.split(' ').map(d.size.parseCell).toList();
+        final move = d.inspect(path)!;
+        final ink = inkBeforeFall(d, move);
+        final rails = d.fences.length;
+        final waves = sounds.stroke(d, move, Duration.zero);
+        expect(d.play(path), isTrue);
+        final accents = waves.map((w) => w.detail?.sound).nonNulls;
+        if (d.fences.length > rails) {
+          expect(accents, isNot(contains(BoardSound.root)));
+        }
+        heard.addAll(accents);
+        if (inkSound(ink, d.stains) case final sound?) heard.add(sound);
+      }
+      expect(
+        heard,
+        goal == ElementTile.ink
+            ? containsAll([BoardSound.ink, BoardSound.wash])
+            : contains(BoardSound.root),
+      );
+    });
+
+    test('$id needs multiple moves and every surviving obstacle counts', () {
+      final start = ElementDeal(puzzle);
+      expect(opening, inInclusiveRange(4, 7));
+      for (final move in start.options(traceDepth: 10)) {
+        final d = ElementDeal(puzzle);
+        expect(d.play(move.path), isTrue);
+        expect(live(d), greaterThan(0), reason: move.path.toString());
+      }
+      var grew = false;
+      for (final entry in routes.entries) {
+        final d = ElementDeal(puzzle);
+        for (final step in entry.value.split(';')) {
+          final path = step.split(' ').map(d.size.parseCell).toList();
+          final before = Map.of(d.progress);
+          final gain = d.gains(d.inspect(path)!);
+          expect(d.progress, before);
+          expect(d.play(path), isTrue);
+          final expected = d.level.goals.entries.fold<int>(
+            0,
+            (sum, e) =>
+                sum +
+                max(
+                  0,
+                  min(e.value, d.progress[e.key] ?? 0) -
+                      min(e.value, before[e.key] ?? 0),
+                ),
+          );
+          expect(gain, expected, reason: '$id ${entry.key} $step');
+          grew |= live(d) > opening;
+          expect(opening - d.progress[goal]!, live(d));
+          if (live(d) > 0) expect(d.won, isFalse);
+        }
+        expect(d.won, entry.key != 'loss');
+        if (d.won) expect(live(d), 0);
+      }
+      expect(grew, isTrue);
+    });
+  }
+
+  for (final (id, step) in [('125', 'A5 A6'), ('154', 'E1 E2')]) {
+    test('$id resumes with a counter above the opening count', () async {
+      final index = int.parse(id) - 1;
+      final p = catalog.puzzles[index];
+      String? saved;
+      final active = ActiveDeal(p, (text) async => saved = text);
+      final path = step.split(' ').map(p.size.parseCell).toList();
+      expect(active.elements.play(path), isTrue);
+      active.move(path);
+      await active.pending;
+      final restored = ActiveDeal.restore(
+        saved!,
+        catalog,
+        index,
+        null,
+      )!.elements;
+      final key = p.elements.goals.keys.firstWhere((g) => g.growingObstacle);
+      expect(restored.progress[key], isNegative);
+      expect(restored.progress, active.elements.progress);
+      expect(restored.stains, active.elements.stains);
+      expect(restored.fences, active.elements.fences);
+      expect(restored.outstanding, active.elements.outstanding);
+    });
+  }
+}

@@ -13,7 +13,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 161 · A Pair of Reins. Harness both foals for the trip. | Foal debut | Both foals, Salt, Sulfur, Swords | — | Lead the first foal from C2 to the left harness at D5, leaving F5 for the second. |
 | 162 · The First Ingot. Bring the first ingot ashore. | Lead debut | Lead, Salt, Sulfur, Cups | — | Use the compulsory Five to open the middle, then choose between the Sulfur column and the Eight under the outside ingot. Check the stain at C2 after the guide. |
 | 163 · Salt Wharf. Load the salt sacks. | Practice | Copper, Salt, Lead | Fool | Clear below the three ingots or use the Fool to rebuild the lanes. Keep enough Salt for a trace. |
-| 164 · The Iron Grille. Open the yard gate. | Combination | Salt, Sulfur, Wands | Popess | G1 scores 1 Salt. A5–A6–B6 scores 3 Wands. Slide H4 → G5. |
+| 164 · The Iron Grille. Open the yard gate. | Combination | Ink, Salt, Sulfur | Popess | B6–A6–A5 leaves both pools to grow. The diamond at B4 cuts the count from eight to two on turn five. Open with the Popess instead to finish Salt first. Slide H4 → G5. |
 | 165 · Lamp Oil. Light the loading bay. | Practice | Copper, Salt | — | C5–C6 scores 1 Copper, 1 Salt. H5–G5 opens a lane. |
 | 166 · Nine Lanterns. Signal across the yard. | Nine debut | Lead, Salt, Sulfur, Fives | — | Try the long diagonal or work the lower rectangle. Keep the longer runs for the requested Fives. |
 | 167 · Stone Steps. Clear the steps to the stable. | Combination | Sulfur, Coins, Swords | Emperor, Lovers | B7–C7 opens a lane. H6 scores 2 Sulfur, 1 Coin, 3 Swords. Wand stamp G3, slide A3 → B4. |
@@ -40,7 +40,7 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 161 | 26 / 17 | 5 / 26 / 25 | 26 | 11 | 2 Salt | 24 | 8 / 9 / 24 | 8 · 1 · B4 ↔ G6 | 198 / 196 |
 | 162 | 36 / 24 | 7 / 6 / 9 | — | 6 | 6 Sulfur | 36 | — | 6 · 2 · E2 G2 G3 E3 E2 ↔ F4 F5 | 256 / 256 |
 | 163 | 27 / 18 | 9 / 27 / 26 | 27 | 17 | 5 Copper, 5 Salt, 3 Lead | 27 | — | 15 · 6 · E6 E5 ↔ C1 C2 | 201 / 206 |
-| 164 | 36 / 24 | 12 / 8 / 12 | — | 15 | 4 Salt, 4 Sulfur | 36 | — | 12 · 2 · B1 C1 ↔ A5 A6 | 190 / 197 |
+| 164 | 33 / 22 | 7 / 9 / 8 | 33 | 10 | 1 stain, 1 Salt | 33 | — | 9 · 7 · G3 H3 ↔ C4 D4 | 220 / 205 |
 | 165 | 33 / 22 | 22 / 10 / 14 | — | 22 | 6 Copper, 10 Salt | 33 | — | 10 · 2 · C6 C5 ↔ G1 H1 | 199 / 201 |
 | 166 | 29 / 19 | 16 / 14 / 13 | 29 | 25 | 1 Lead, 4 Salt, 4 Sulfur, 2 Fives | 29 | — | 19 · 1 · C6 G6 G7 C7 C6 ↔ H4 H5 | 204 / 211 |
 | 167 | 24 / 16 | 9 / 11 / 15 | — | 15 | 7 Sulfur, 24 Coins | 24 | — | 9 · 1 · E3 ↔ A6 A7 | 209 / 204 |

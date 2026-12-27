@@ -14,7 +14,7 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 122 · The Tin Merchant. Gather Tin. I hear bells in it. | Tin debut | Salt, Sulfur, Twos, Tin, Copper | — | Fire C3 to gather the metal across row 3. Use the pair at F6 to open that column or keep the lower Wands together for a longer trace. |
 | 123 · The Copper Store. Fetch the Sulfur for the furnace. | Combination | Sulfur, Wands | Emperor | Aim the Five at G4 through the Tin at F4. Leave the Iron at the top for a later shot. |
 | 124 · Furnace Mouth. Feed the hungry furnace. | Hard | Fours, Salt, Wands | Fool | Keep a place for a Four at the press on C3 or fill the Wand stamp at C5. |
-| 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | Salt, Swords | Magician, Popess | B4–C4–C5–B5–B4 scores 8 Swords. C2–B2 opens a lane. |
+| 125 · The Pewter Cup. Mend my cup. It whistles when I sip. | Rest | Fence, Salt, Swords | Magician, Popess | E4–D4 lets a rail grow. The B4–C4–C5–B5 square then cuts the count from eight to four. Opening with the square instead breaks three rails immediately. |
 | 126 · Seven Measures. Test the mould. | Rank rise | Salt, Fours, Tin, Copper | Popess | B1–E1–E3–B3–B1 scores 4 Salt, 1 Four, 4 Tin, 4 Copper. G2–G3 opens a lane. Slide A6 → B7. |
 | 127 · The Clay Mould. Shape a lip that can sing. | Practice | Cups, Wands | Emperor | C1–D2–C3–B2–C1 scores 2 Cups, 16 Wands. The C1–C2 rail blocks the tall rectangle. In the [enclosure replay](../../test/foundry_deals_test.dart), a Wand is trapped at D2 on move nine. It stays there through C4–D4, then falls to D4 when D3–D4 breaks the lower rail. Wand stamp E3, slide F4 → E5. |
 | 128 · The Bronze Pour. Pour the bronze. Gently, it’s a tenor. | Reprise | Elephant, Threes, Salt, Sulfur, Tin | Magician | Open with D5–D4–D3. Reach H3 from D5 while working on the counters. |
@@ -41,7 +41,7 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 | 122 | 34 / 22 | 6 / 16 / 6 | 34 | 6 | 1 Salt, 2 Sulfur, 2 Twos, 1 Copper | 34 | — | 5 · 2 · B5 C5 ↔ G5 F5 F6 | 254 / 256 |
 | 123 | 24 / 16 | 15 / 22 / 24 | 24 | 22 | 1 Sulfur | 24 | — | 15 · 1 · G4 ↔ B5 | 206 / 219 |
 | 124 | 23 / 15 | 6 / 11 / 14 | 23 | 12 | 1 Four | 23 | — | 6 · 1 · B3 ↔ G3 | 123 / 145 |
-| 125 | 28 / 18 | 18 / 16 / 20 | 28 | 16 | 6 Salt, 1 Sword | 28 | — | 18 · 1 · C6 C5 C4 B4 ↔ C3 D3 | 205 / 197 |
+| 125 | 34 / 22 | 12 / 11 / 13 | 34 | 14 | 1 rail | 34 | — | 12 · 1 · B4 C4 C5 B5 B4 ↔ C3 D3 | 209 / 210 |
 | 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 207 / 212 |
 | 127 | 24 / 16 | 9 / 13 / 12 | — | 13 | 12 Cups, 15 Wands | 24 | — | 9 · 1 · C1 D2 C3 B2 C1 ↔ B7 A7 | 208 / 212 |
 | 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 214 / 212 |

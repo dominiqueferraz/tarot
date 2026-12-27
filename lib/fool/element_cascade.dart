@@ -630,8 +630,12 @@ extension ElementCascade on ElementDeal {
     }
   }
 
-  ElementDeal _previewDeal() => ElementDeal(
+  ElementDeal _previewDeal({bool forGains = false}) => ElementDeal(
     puzzle,
+    pace: forGains ? pace : RefillPace.standard,
+    adaptiveRecovery: !forGains || adaptiveRecovery,
+    practicedShapes: forGains && practicedShapes,
+    refillSeed: forGains ? refillSeed : null,
     refillBudget: _refillBudget,
     elementCooldown: elementCooldown,
     persistentHome: persistentHome,

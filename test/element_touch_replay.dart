@@ -1742,6 +1742,9 @@ Future<void> replayElementChapter(
           }
         }
         if (!deal.finished) {
+          if (deal.level.hasObstacleCounter && deal.moves == 1) {
+            await captureOpening?.call('scenic-${puzzle.id}-first-move');
+          }
           BoardUiHarness.verifyCountdown(
             tester,
             deal,

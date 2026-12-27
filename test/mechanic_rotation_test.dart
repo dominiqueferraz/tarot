@@ -7,6 +7,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
 
 import 'element_replays.dart';
+import 'mechanic_usage.dart';
 import 'companion_replays.dart';
 
 Set<String> mechanics(ElementLevel level) {
@@ -294,6 +295,43 @@ void main() {
       expect(puzzles[debut + 1].elements.suggestions, isEmpty);
       expect(puzzles[debut + 1].elements.guide, isEmpty);
     }
+  });
+
+  test('obstacle goals count once in the plan and on a winning route', () {
+    final obstacles = registry
+        .where((row) => row[2] == 'obstacle')
+        .map((row) => row.first)
+        .toSet();
+    final seen = <String>{};
+    for (final (i, puzzle) in puzzles.indexed) {
+      final targets = puzzle.elements.goals.keys
+          .map((tile) => tile.name)
+          .toSet()
+          .intersection(obstacles);
+      if (targets.isEmpty) continue;
+      expect(core[i], containsAll(targets), reason: puzzle.id);
+      final deal = ElementDeal(puzzle);
+      final usage = MechanicUsage();
+      final clear =
+          companionReplays[puzzle.id]?.first ??
+          elementReplays[puzzle.id]!['clear']!;
+      for (final step in clear.split(';')) {
+        final path = step.split(' ').map(deal.size.parseCell).toList();
+        final ink = {...deal.stains};
+        final delivered = deal.progress[ElementTile.lead] ?? 0;
+        usage.before(deal, deal.inspect(path)!);
+        expect(deal.play(path), isTrue);
+        usage.after(deal, ink, delivered);
+      }
+      expect(deal.won, isTrue, reason: puzzle.id);
+      expect(
+        usage.used.intersection(obstacles),
+        containsAll(targets),
+        reason: puzzle.id,
+      );
+      seen.addAll(targets);
+    }
+    expect(seen, containsAll(['fence', 'ink']));
   });
 
   test('a winning route breaks each directional obstacle', () {

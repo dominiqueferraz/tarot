@@ -28,7 +28,6 @@ final _refillOrders = {
   '153': elementReplays['153']!['alternate']!,
   '148': companionReplays['148']![2],
   '114': elementReplays['114']!['alternate']!,
-  '085': elementReplays['085']!['alternate']!,
   '083': elementReplays['083']!['recovery']!,
   '082': elementReplays['082']!['alternate']!,
   '140': elementReplays['140']!['withPower']!,
@@ -101,8 +100,7 @@ final _refillOrders = {
   '158': 'B6 B5 C5 C6 C7 D7 D6;D6 D5;C7 F4;D5 D6 E6 E5 E4;D7;E7;D5 E6 D7 C6 D5;E4 D4 D3 D2;C6;B7;C2 C3;D6 E6 E5 E4 E3 E2 E1;E6;D2 C2 C3 B3;B3 A3 A2',
   '162': elementReplays['162']!['earlySulfur']!,
   '163': elementReplays['163']!['withFool']!,
-  '164':
-      'G1;B6 A6 A5;C2 B2;C2 C1;A3 A4;A3 A4;C4 D4;D1 C1;D1 D2;C1 D1;D2 D1;D2 D1',
+  '164': elementReplays['164']!['alternate']!,
   '165': elementReplays['165']!['alternate']!,
   '166': 'D4;B3 F3 F7 B7 B3;C5;D7 D6 D5 C5 B5 B6;B6;A3 D3 D6 A6 A3;G2 G3;F5 F4 F3;A4;B1 E1 E6 B6 B1;A4;D3 D4 C4 C5;B4 C4 C3;F5 G5 G7 F7 F5;D1 E1 E2 D2 D1;F7;A6;E3 F3 F2;D3 G3 G7 D7 D3',
   '170': 'F4;C6 E6 E7 C7 C6;E6 F6 G6;D2;B6 D6 D7 B7 B6;E4 D4;D1 E1 E2 E3 E4 E5 D5;D5;F5 G5 G4;A6 A7 B7 C7 C6;D4 C4 C5;D1 C1',

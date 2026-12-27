@@ -110,6 +110,11 @@ class MechanicUsage {
   }
 
   void after(ElementDeal deal, Set<int> ink, int delivered) {
+    for (final goal in deal.level.goals.entries) {
+      if (goal.key.growingObstacle && deal.progress[goal.key] == goal.value) {
+        used.add(goal.key.name);
+      }
+    }
     if (ink.any((i) => !deal.stains.contains(i))) used.add('ink');
     if ((deal.progress[ElementTile.lead] ?? 0) > delivered) used.add('lead');
     _falls(deal.level, deal.fallRows);

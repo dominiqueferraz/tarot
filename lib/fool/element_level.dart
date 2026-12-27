@@ -112,12 +112,15 @@ enum ElementTile {
   shield('['),
   cogwheel(']'),
   mirror('?'),
-  bell('|');
+  bell('|'),
+  fence('fence'),
+  ink('ink');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
   final int rank;
   final String symbol;
+  bool get growingObstacle => this == fence || this == ink;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
   bool get directional => this == shield || this == cogwheel || this == mirror;
@@ -386,6 +389,11 @@ class ElementLevel {
         throw const FormatException('Insufficient pieces for the goal.');
       }
     }
+    if (tiles.any((t) => t.growingObstacle) ||
+        (goals[ElementTile.fence] ?? fences.length) != fences.length ||
+        (goals[ElementTile.ink] ?? stains.length) != stains.length) {
+      throw const FormatException('Obstacle goals must match the opening.');
+    }
     if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
       throw const FormatException('Ink needs a free suit card.');
     }
@@ -460,6 +468,7 @@ class ElementLevel {
         goals.keys.any(
           (tile) =>
               !tile.pip &&
+              !tile.growingObstacle &&
               tile != ElementTile.salt &&
               tile != ElementTile.sulfur &&
               tile != ElementTile.bell &&
@@ -658,6 +667,7 @@ class ElementLevel {
 
   bool get hasCompanion => companion != null;
   final Map<ElementTile, int> goals;
+  late final hasObstacleCounter = goals.keys.any((t) => t.growingObstacle);
   final List<int> refillSeeds;
   late final int bellCell = opening.indexOf(ElementTile.bell);
   final Map<int, int> stones;

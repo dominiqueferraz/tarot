@@ -98,6 +98,8 @@ final _tiles = [
       ElementTile.wheel => Tile.wheel,
       ElementTile.mirror => Tile.mirror,
       ElementTile.bell => Tile.bell,
+      ElementTile.fence => Tile.fence,
+      ElementTile.ink => Tile.ink,
       ElementTile.shield => Tile.shield,
       ElementTile.cogwheel => Tile.cogwheel,
       ElementTile.chariot => Tile.chariot,
@@ -131,7 +133,8 @@ Map<Tile, int> visibleGoals(Map<ElementTile, int> goals) => {
 double quotaShortfall(Map<ElementTile, int> goals, Map<Tile, int> left) =>
     goals.entries.fold<double>(
       0,
-      (sum, e) => sum + (left[e.key.visibleTile] ?? 0) / e.value,
+      (sum, e) =>
+          sum + ((left[e.key.visibleTile] ?? 0) / e.value).clamp(0.0, 1.0),
     ) /
     goals.length;
 
@@ -175,6 +178,7 @@ View visible(
       d.size.columns,
       d.size.rows,
       d.fences.isEmpty ? const {} : Set.unmodifiable(d.fences),
+      d.stains.isEmpty ? const {} : Set.unmodifiable(d.stains),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)

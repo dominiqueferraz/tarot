@@ -12,7 +12,13 @@ typedef View = ({
 });
 
 final class VisibleSize {
-  const VisibleSize(this.columns, this.rows, [this.fences = const {}]);
+  const VisibleSize(
+    this.columns,
+    this.rows, [
+    this.fences = const {},
+    this.stains = const {},
+  ]);
+  final Set<int> stains;
   final Set<(int, int)> fences;
 
   bool enclosed(int cell) =>
@@ -183,7 +189,9 @@ enum Tile {
   shield,
   cogwheel,
   mirror,
-  bell;
+  bell,
+  fence,
+  ink;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;

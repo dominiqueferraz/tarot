@@ -210,7 +210,7 @@ class ElementGoals extends StatelessWidget {
     ElementTile tile,
     int quota,
   ) {
-    final remaining = (quota - (progress?[tile] ?? 0)).clamp(0, quota);
+    final remaining = math.max(0, quota - (progress?[tile] ?? 0));
     final name = elementGoalName(s, tile);
     return Semantics(
       label: tile.numbered

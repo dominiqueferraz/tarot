@@ -251,9 +251,19 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Growing obstacle goals · 085, 125, 154 and 164
+
+Board versions 70 and 71 add [live obstacle counters](../mechanics.md#playable-fool-prologue) on four deals. Existing saves keep their old goals and supplies until restart. [Pear Bench](03-the-empress.md) opens with six rails and [The Pewter Cup](05-the-pope.md) with seven. [The Beacon](06-the-lovers.md) starts with four stained squares and [The Iron Grille](07-the-chariot.md) with five.
+
+The [reference routes](../../test/element_replays.dart) on 085 take eight moves whether the Magician transforms A4 immediately or stays in reserve. On 125 the Magician at E3 on turn one gives a nine-move clear. Spending the Popess there on turn five or keeping both trumps takes twelve. On 164 the Popess at G3 on turn five gives an eight-move clear against ten on the route that saves her. The losing routes on 125 and 154 meet every other goal with one rail or one stain left.
+
+All 240 deals met their difficulty bands with 94,385 wins from 122,880 simulated first attempts. In the separate mechanic-use sample, every win on the four deals credited the obstacle once. The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision on all four deals. On 164 this held for both the seven-move and nine-move routes. The latter also allowed G3–H3 and C4–D4 in either order on turn seven.
+
+The [touch replay](../../integration_test/obstacle_goals_test.dart) cleared all four deals in English with the engraved deck on an iPhone 17e simulator and the Shared Tablet API 37 Android emulator. It checked the preview, moves, counters, victory and return to the path. The [rules and audio checks](../../test/obstacle_goals_test.dart) cover growth, removal, saved counts above the opening, silent fence growth, rail breaks and both Ink cues. Flutter checks held, cancelled and released the first reference stroke on each deal with ordinary settings, reduced motion, muted effects and disabled haptics in separate runs. Only the release changed the counter and triggered resolution feedback. Physical vibration strength remains untested.
+
 ### Orchard fences · 001–240
 
-The [fence](../mechanics.md#playable-orchard) replaces roots on the same 44 deals in board versions 68 and 69. All goals are unchanged. On 200, the only opening rail is G4–G5 so the Bell starts with an open approach from E5. Pear Bench (085) allows 27 moves, up from 24. The squirrel journey on The Hollow Shaft (234) allows 36, up from 33. Its base deal still allows 32.
+The [fence](../mechanics.md#playable-orchard) replaces roots on the same 44 deals in board versions 68 and 69. That revision kept the existing goals. On 200, the only opening rail is G4–G5 so the Bell starts with an open approach from E5. Pear Bench (085) allows 27 moves, up from 24. The squirrel journey on The Hollow Shaft (234) allows 36, up from 33. Its base deal still allows 32.
 
 The new refill pools cover 083, 085, 110, 114, 120, 125, 132, 135, 143, 145, 157, 185, 186, 192, 193, 195, 198, 205, 208, 226, 234 and 238. Existing deals keep their previous boards and supplies until restart.
 

@@ -234,7 +234,7 @@ extension _ElementRecovery on ElementDeal {
       level.goals.entries.fold(
         0.0,
         (sum, goal) =>
-            sum + math.min(1.0, (progress[goal.key] ?? 0) / goal.value),
+            sum + ((progress[goal.key] ?? 0) / goal.value).clamp(0.0, 1.0),
       ) /
       level.goals.length;
 

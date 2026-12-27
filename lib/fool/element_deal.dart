@@ -1653,6 +1653,9 @@ class ElementDeal {
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
+    final counters = freePlay && level.hasObstacleCounter
+        ? {for (final key in level.goals.keys) key: _owed(key)}
+        : null;
     final canEscape =
         companionHome &&
         (!puppyOnlyEscape || animal == Companion.puppy) &&
@@ -1707,6 +1710,7 @@ class ElementDeal {
         for (final wave in stroke.resolutions) ...wave.disappearing,
       });
     }
+    if (level.hasObstacleCounter) _countObstacles();
     if (facing.isNotEmpty) {
       facing.updateAll(
         (i, side) =>
@@ -1723,9 +1727,10 @@ class ElementDeal {
             path.length != guide.length)) {
       _missedTurn = true;
     }
-    _scorelessMoves = freePlay && _remainingGoals == before
-        ? _scorelessMoves + 1
-        : 0;
+    final scoreless = counters == null
+        ? freePlay && _remainingGoals == before
+        : !counters.entries.any((e) => e.value > 0 && _owed(e.key) < e.value);
+    _scorelessMoves = scoreless ? _scorelessMoves + 1 : 0;
     moves++;
     final rescue = freePlay && _behindPace;
     final challenge = freePlay && !rescue ? _activePace : RefillPace.standard;
@@ -1822,7 +1827,10 @@ class ElementDeal {
       _waveTile = null;
       _mixedWave = false;
     }
-    if (stains.isNotEmpty) stains.removeWhere((i) => !board[i].pip);
+    if (stains.isNotEmpty) {
+      stains.removeWhere((i) => !board[i].pip);
+      if (level.hasObstacleCounter) _countObstacles();
+    }
     if (animal != Companion.foals &&
         canEscape &&
         !finished &&
@@ -1856,6 +1864,15 @@ class ElementDeal {
       _seed = refillSeed!;
     }
     return true;
+  }
+
+  void _countObstacles() {
+    if (level.goals[ElementTile.fence] case final opening?) {
+      progress[ElementTile.fence] = opening - fences.length;
+    }
+    if (level.goals[ElementTile.ink] case final opening?) {
+      progress[ElementTile.ink] = opening - stains.length;
+    }
   }
 
   MercurySpread? previewSpread(ElementStroke stroke) {
@@ -2103,6 +2120,7 @@ class ElementDeal {
           .firstOrNull;
       if (adjacent != null && donor != null) {
         stains.removeAll([i, adjacent, donor.$1]);
+        if (level.hasObstacleCounter) _countObstacles();
         board[donor.$1] = board[adjacent];
         board[adjacent] = preservePieces ? donor.$2 : board[i];
         return;
@@ -2112,12 +2130,24 @@ class ElementDeal {
   }
 
   int gains(ElementStroke action, {bool includeLeadTravel = false}) {
-    if (level.hasLead ||
+    if (level.hasObstacleCounter ||
+        level.hasLead ||
         level.goals.containsKey(ElementTile.iron) &&
             board.contains(ElementTile.mercury) &&
             board.contains(ElementTile.burning)) {
-      final settled = _previewDeal().._copySupplyAndBoard(this);
-      settled._settleStroke(action, showSpread: false);
+      final inkGoal = level.goals.containsKey(ElementTile.ink);
+      final settled = _previewDeal(forGains: inkGoal)
+        .._copySupplyAndBoard(this);
+      if (inkGoal) {
+        settled
+          .._scorelessMoves = _scorelessMoves
+          .._lastRescue = _lastRescue
+          .._lastCorners = _lastCorners
+          .._play(action, false, _landingVersion);
+      } else {
+        settled._settleStroke(action, showSpread: false);
+        if (level.hasObstacleCounter) settled._countObstacles();
+      }
       var travel = 0;
       if (includeLeadTravel &&
           level.hasLead &&
@@ -2132,9 +2162,13 @@ class ElementDeal {
         }
       }
       return level.goals.entries.fold(travel, (total, goal) {
-        final before = math.min(progress[goal.key] ?? 0, goal.value);
+        final before = switch (goal.key) {
+          ElementTile.fence => goal.value - fences.length,
+          ElementTile.ink => goal.value - stains.length,
+          _ => math.min(progress[goal.key] ?? 0, goal.value),
+        };
         final after = math.min(settled.progress[goal.key] ?? 0, goal.value);
-        return total + after - before;
+        return total + math.max(0, after - before);
       });
     }
     if (action.kind == ElementMove.renew ||

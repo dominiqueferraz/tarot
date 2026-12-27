@@ -23,7 +23,7 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 | 151 · The Invitation. Draw the cards close for a dance. | Attraction debut | Salt, Sulfur, Fives, Silver | Attraction | Drag the Five at B2 to the heart at E4 to score the rank and hit Silver. The Three at F6 also reaches D3 and leaves a different rectangle below. |
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | Threes, Silver, Coins | Lovers, Magician | F5–E7 scores 1 Three, 1 Silver, 2 Coins. C1–G1–G4–C4–C1 scores 1 Three, 2 Coins. Cup stamp B1, slide C4 → B5. |
 | 153 · The Ferry Bell. Call the boat home. | Combination | Fives, Cups | Emperor, Pope | Approach the C4–C5 fence from above along E4–E3–D3–D4–C4–B4. D3–E3–E4–D4–C4–B4 scores 5 Cups. Cracked blank B2, press H5, slide B5 → C6, slide G5 → F6. The rank-first route finishes Fives before Cups. |
-| 154 · The Beacon. Light our way. The stars are late. | Hard | Sulfur, Swords | — | E5–E6–F6 scores 3 Swords. F6–E6 scores 2 Swords. |
+| 154 · The Beacon. Light our way. The stars are late. | Hard | Ink, Sulfur, Swords | — | E1–E2 leaves both pools untouched. The count rises from four to six. A3–B3 washes the first edge. Leave the last stain for the final stroke or clear Ink before the Swords. |
 | 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Serpents, Sulfur, Swords | Magician | Open with A3–A4–A5–B5–C5–C4–C3. Reach F3 from A3 while working on the counters. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | Fours, Silver, Tin | Popess | D4 scores 1 Silver. D6 scores 1 Four, 1 Silver. Sword stamp B6, press D7. |
 | 157 · A Promise. Take my word across the water. | Reprise | Cups, Coins | Fool, Popess | B2 scores 2 Coins. A4–B4–B3 scores 2 Cups. Slide D5 → C6. |
@@ -50,7 +50,7 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 | 151 | 36 / 24 | 17 / 15 / 19 | 36 | 17 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 19 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 200 / 202 |
 | 152 | 25 / 16 | 12 / 12 / 14 | — | 12 | 5 Threes, 6 Silver | 25 | — | 12 · 1 · G6 F6 ↔ D1 E1 | 222 / 211 |
 | 153 | 25 / 16 | 15 / 10 / 13 | 25 | 10 | 5 Fives | 25 | — | 10 · 1 · G7 ↔ F4 F5 | 199 / 210 |
-| 154 | 19 / 12 | 9 / 10 / 11 | 19 | 10 | 2 Swords | 19 | — | 9 · 1 · E5 E6 F6 ↔ A3 B3 | 118 / 135 |
+| 154 | 19 / 12 | 12 / 15 / 13 | 19 | 11 | 1 stain | 19 | — | 12 · 1 · E5 E6 ↔ A3 B3 | 123 / 120 |
 | 155 | 33 / 22 | 10 / 11 / 25 | — | 17 | 4 Sulfur, 4 Swords | 24 | 12 / 14 / 20 | 12 · 2 · G6 G7 F7 ↔ A2 B2 | 210 / 202 |
 | 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 201 / 215 |
 | 157 | 25 / 16 | 12 / 22 / 17 | — | 18 | 11 Coins | 25 | — | 12 · 1 · A4 B4 B3 ↔ G6 G5 | 194 / 201 |

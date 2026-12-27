@@ -367,6 +367,7 @@ extension _ElementGravity on ElementDeal {
     rooted.removeAll(holes);
     if (fences.isNotEmpty) {
       fences.removeWhere((e) => holes.contains(e.$1) || holes.contains(e.$2));
+      if (level.hasObstacleCounter) _countObstacles();
       if (fences.length >= 4) {
         for (final (a, b) in fences) {
           if (b == a + 1 && enclosedByFence(a)) held.add(a);

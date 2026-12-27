@@ -30,7 +30,7 @@ void main() {
     art = await Artwork.load();
   });
 
-  for (final version in [56, 58, 60, 62, 64, 66]) {
+  for (final version in [56, 58, 60, 62, 64, 66, 68]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
       () async {
@@ -68,6 +68,15 @@ void main() {
           );
         } else if (version == 66) {
           expect(previous.keys, contains('081'));
+        } else if (version == 68) {
+          expect(
+            previous.keys,
+            unorderedEquals(
+              catalog.puzzles
+                  .where((p) => p.elements.hasObstacleCounter)
+                  .map((p) => p.id),
+            ),
+          );
         } else {
           expect(
             previous.keys,
@@ -140,7 +149,7 @@ void main() {
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
           active.restart();
           await active.pending;
-          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 69 : 68);
+          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 71 : 70);
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,
@@ -149,6 +158,7 @@ void main() {
           )!.elements;
           expect(fresh.board, ElementDeal(puzzle).board, reason: old.id);
           expect(fresh.facing, puzzle.elements.facing, reason: old.id);
+          expect(fresh.stains, puzzle.elements.stains, reason: old.id);
           expect(fresh.fences, puzzle.elements.fences, reason: old.id);
           expect(fresh.remaining, puzzle.limit, reason: old.id);
         }

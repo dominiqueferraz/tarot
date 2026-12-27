@@ -56,7 +56,7 @@ Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene
 
 Use `maxRank` for the rank limit. Goal keys `2` through `9` and `X` (Ten) count firings across suits and `I` counts destroyed Iron segments. Supply fields include column intervals such as `silverEvery` and trump draw positions such as `loversArrival`. See the [tile and level definitions](lib/fool/element_level.dart).
 
-List the opening [fence](docs/mechanics.md#playable-orchard) edges in `"fences": ["B4 B5"]`. Each pair names the two neighbouring cells on either side of one rail.
+List the opening [fence](docs/mechanics.md#playable-orchard) edges in `"fences": ["B4 B5"]`. Each pair names the two neighbouring cells on either side of one rail. List stained squares in `"ink": ["B2", "C2", "F5", "F6"]`. For a [growing obstacle goal](docs/mechanics.md#playable-fool-prologue), add `"fence"` or `"ink"` to `"goals"` with the exact opening count. For example, the four stained squares above use `"ink": 4`.
 
 Use the same coordinates as the saved touch replays. Put required strokes in `lesson`. Set `optionalGuide` to true for a skippable lesson. For examples offered during free play, see `suggestions` on 022 and 041. Record Revolution by repeating the Wheel cell twice for clockwise or three times for counterclockwise. Record Attraction with the heart first and the numbered card second. [Level authoring](docs/levels/README.md) · [Schedule](docs/campaign.md#schedule)
 

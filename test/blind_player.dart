@@ -497,6 +497,20 @@ final class BlindPlayer {
         };
         affected.addAll(adjacent);
       }
+      if (focus.contains(Tile.fence) || focus.contains(Tile.ink)) {
+        bool clears(int i) =>
+            affected.contains(i) && board[i].hits == 1 && !board[i].frozen;
+        if (focus.contains(Tile.fence)) {
+          value += size.fences
+              .where((e) => clears(e.$1) || clears(e.$2))
+              .length;
+        }
+        if (focus.contains(Tile.ink)) {
+          value += size.stains
+              .where((i) => clears(i) || grid.near[i].any(clears))
+              .length;
+        }
+      }
       for (final i in affected) {
         final t = board[i];
         if (t == Tile.water) continue;
