@@ -1,11 +1,16 @@
 part of 'element_deal.dart';
 
 extension _Bell on ElementDeal {
-  Set<int> _echoSelection(Set<int> clear, List<int> pending) {
+  Set<int> _echoSelection(Set<int> clear, List<int> pending, Set<int> trapped) {
     final candidates = <int>[];
     final ordinary = <int>[];
     for (final (i, tile) in board.indexed) {
-      if (clear.contains(i) || pending.contains(i) || occupied(i)) continue;
+      if (clear.contains(i) ||
+          pending.contains(i) ||
+          occupied(i) ||
+          trapped.contains(i)) {
+        continue;
+      }
       if (tile.numbered ||
           tile == ElementTile.tin ||
           tile == ElementTile.silver ||
@@ -44,7 +49,8 @@ extension _Bell on ElementDeal {
       final hits = _react(direct, null, paths, (_, _) {})..add(origin);
       return {
         for (final i in hits)
-          if ((!clear.contains(i) || board[i] == ElementTile.bell) &&
+          if (!trapped.contains(i) &&
+              (!clear.contains(i) || board[i] == ElementTile.bell) &&
               !pending.contains(i) &&
               (quotas[board[i].goalKey] ?? 0) > 0 &&
               board[i].hits == 1 &&

@@ -35,12 +35,12 @@ The [chapter replay](../../integration_test/wheel_campaign_test.dart) covers 221
 
 The [saved routes](../../test/wheel_replays.dart) use the authored supply. Each base clear earns three stars. Alternate clears, recoveries after a lower-scoring choice and losses at the limit use the same opening. The [base tests](../../test/element_campaign_test.dart) include a clear without a free diamond on each Normal deal. The [squirrel checks](../../test/companion_test.dart) exercise the live objectives, resume, failed escorts and a win after an escape. The first squirrel clear on each board earns three stars.
 
-The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221, 234 and 238, the second for 228 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. Other rows use the base clear. The swap column lists the paid turn and strokes.
+The [move-order audit](../../test/element_move_orders_test.dart) found a winning alternative at each free decision, a pair of scoring strokes playable in either order and two clears reversing the completion order of two goals. It uses the first squirrel win for 221, 234 and 238, the second for 228 and the recovery for 236. On 225 it uses the eight-move route starting with D2–D3 and the Ten at E4. On 231 the audit follows the clockwise route. Other rows use the base clear. The swap column lists the paid turn and strokes.
 
 | Deal | Base clear / alternate / recovery | Short on loss | Live squirrel clears | Free turns | Swap |
 |---|---|---|---|---:|---|
 | 221 | 7★ / 17★ / 8★ | 6 Sulfur, 8 Coins | 12★ / 14★ / 18 / 23 | 12 | 1 · C3 ↔ G4 |
-| 222 | 10★ / 10★ / 12★ | 2 Cups | — | 10 | 1 · B6 ↔ F4 |
+| 222 | 10★ / 10★ / 11★ | 2 Cups | — | 10 | 1 · B6 ↔ F4 |
 | 223 | 15★ / 14★ / 18★ | 5 Salt, 9 Sulfur, 5 Antimony | — | 15 | 1 · F5 G5 ↔ B2 |
 | 224 | 14★ / 18 / 16★ | 2 Lead, 13 Wands | — | 14 | 1 · B5 B6 ↔ F5 G5 |
 | 225 | 6★ / 10★ / 10★ | 8 Tin, 15 Sulfur, 4 Fives | — | 8 | 3 · E4 ↔ B2 A2 |
@@ -49,20 +49,20 @@ The [move-order audit](../../test/element_move_orders_test.dart) found a winning
 | 228 | 7★ / 15★ / 13★ | 5 Copper, 8 Sulfur, 6 Salt | 14★ / 14★ / 14★ | 14 | 9 · C1 D1 ↔ E2 F2 |
 | 229 | 10★ / 21 / 18 | 7 Wands | — | 10 | 2 · E3 ↔ A2 B2 |
 | 230 | 11★ / 15 / 16 | 2 Sulfur | — | 11 | 1 · B3 ↔ F2 F3 |
-| 231 | 20★ / 15★ / 20★ | 2 Wands | — | 20 | 1 · E4 ↔ C6 |
+| 231 | 19★ / 18★ / 31† | 2 Antimony, 8 Wands | — | 21 | 1 · E4 ↔ C6 |
 | 232 | 8★ / 12★ / 15★ | 20 Wands | — | 8 | 2 · D3 ↔ G6 |
 | 233 | 9★ / 9★ / 11★ | 10 Sulfur, 5 Salt, 3 Coins | — | 9 | 1 · G4 ↔ B3 B4 |
 | 234 | 13★ / 22 / 20★ | 3 Lead | 19★ / 24★ / 30 / 25 | 19 | 2 · C6 C5 C4 ↔ D3 E3 |
 | 235 | 8★ / 15† / 6★ | 7 Sulfur, 13 Coins | — | 8 | 1 · D3 ↔ C6 C7 |
 | 236 | 3★ / 4★ / 6★ | 9 Salt, 3 Antimony, 3 Sixes | — | 6 | 3 · H4 ↔ C7 |
 | 237 | 4★ / 23 / 21 | 2 Antimony | — | 4 | 1 · F2 F3 F4 E4 ↔ B2 B3 |
-| 238 | 10★ / 11★ / 36 | 3 Salt | 16★ / 22★ / 18★ / 31 | 16 | 1 · F3 ↔ E5 E6 |
-| 239 | 12★ / 12★ / 17★ | 4 Phosphorus, 8 Cups | — | 12 | 6 · E1 ↔ F6 G6 |
+| 238 | 10★ / 11★ / 36† | 3 Salt | 16★ / 22★ / 18★ / 31 | 16 | 1 · F3 ↔ E5 E6 |
+| 239 | 12★ / 12★ / 17★ | 3 Phosphorus, 9 Cups | — | 12 | 6 · E1 ↔ F6 G6 |
 | 240 | 6★ / 8★ / 4★ | 3 Lead, 9 Sulfur, 16 Coins | — | 6 | 1 · B5 ↔ G4 G5 |
 
 ★ marks a three-star clear. † marks a win on the last paid move. The recorded shortcuts include a three-move clear on 236, a four-move clear on 237 and a four-move recovery on 240. These are observed routes, with no claim of optimality.
 
-The [directional routes](../../test/mechanic_rotation_test.dart) break the obstacle on move 2 at 223, move 14 at 227, move 3 at 231 and move 12 at 239. These routes win in 15, 16, 20 and 16 moves respectively.
+The [directional routes](../../test/mechanic_rotation_test.dart) break the obstacle on move 2 at 223, move 14 at 227, move 3 at 231 and move 12 at 239. These routes win in 15, 16, 24 and 16 moves respectively.
 
 ### Opening power
 
@@ -70,7 +70,7 @@ The [Wheel checks](../../test/wheel_replays_test.dart) replay both turns and a c
 
 | Level | Clockwise | Counterclockwise | Saved |
 |---|---:|---:|---:|
-| 231 | 20 | 26 | 15 |
+| 231 | 21 | 16 | 18 |
 | 232 | 14 | 17 | 8 |
 | 239 | 16 | 13 | 12 |
 | 240 | 6 | 9 | 9 |
@@ -81,27 +81,27 @@ The [campaign audit](README.md#playable-campaign-calibration) uses two groups of
 
 | Deal | First / holdout wins | Clear rate | Median paid moves on wins | Wins by stars · 1 / 2 / 3 | Wins in ≤4 moves | Winning openings |
 |---|---|---:|---:|---|---:|---:|
-| 221 | 196 / 199 | 77.15% | 23 | 303 / 67 / 25 | 0 | 10 |
-| 222 | 190 / 207 | 77.54% | 18 | 149 / 84 / 164 | 1 | 9 |
-| 223 | 224 / 206 | 83.98% | 19 | 46 / 50 / 334 | 0 | 9 |
-| 224 | 222 / 206 | 83.59% | 20 | 197 / 145 / 86 | 0 | 9 |
-| 225 | 107 / 139 | 48.05% | 13 | 123 / 34 / 89 | 2 | 8 |
-| 226 | 199 / 204 | 78.71% | 16 | 71 / 40 / 292 | 0 | 9 |
-| 227 | 201 / 208 | 79.88% | 22 | 280 / 82 / 47 | 0 | 13 |
-| 228 | 208 / 214 | 82.42% | 25 | 177 / 137 / 108 | 0 | 10 |
-| 229 | 204 / 197 | 78.32% | 20 | 222 / 110 / 69 | 0 | 14 |
-| 230 | 147 / 134 | 54.88% | 17 | 197 / 56 / 28 | 0 | 9 |
-| 231 | 211 / 200 | 80.27% | 24 | 182 / 155 / 74 | 0 | 7 |
-| 232 | 212 / 212 | 82.81% | 17 | 149 / 88 / 187 | 1 | 11 |
-| 233 | 217 / 207 | 82.81% | 19 | 126 / 103 / 195 | 0 | 15 |
-| 234 | 203 / 206 | 79.88% | 27 | 147 / 129 / 133 | 0 | 8 |
-| 235 | 58 / 64 | 23.83% | 14 | 96 / 22 / 4 | 0 | 5 |
-| 236 | 203 / 203 | 79.30% | 17 | 111 / 62 / 233 | 9 | 15 |
-| 237 | 213 / 193 | 79.30% | 20 | 217 / 100 / 89 | 0 | 23 |
-| 238 | 204 / 190 | 76.95% | 28 | 113 / 129 / 152 | 0 | 9 |
-| 239 | 200 / 205 | 79.10% | 21 | 253 / 103 / 49 | 0 | 11 |
-| 240 | 210 / 220 | 83.98% | 19 | 169 / 109 / 152 | 0 | 13 |
+| 221 | 194 / 200 | 76.95% | 23 | 302 / 67 / 25 | 0 | 10 |
+| 222 | 196 / 188 | 75.00% | 18 | 154 / 93 / 137 | 1 | 8 |
+| 223 | 208 / 208 | 81.25% | 19 | 33 / 62 / 321 | 0 | 10 |
+| 224 | 220 / 205 | 83.01% | 20 | 196 / 147 / 82 | 0 | 9 |
+| 225 | 112 / 135 | 48.24% | 13 | 124 / 40 / 83 | 2 | 7 |
+| 226 | 187 / 197 | 75.00% | 17 | 67 / 36 / 281 | 0 | 8 |
+| 227 | 198 / 202 | 78.13% | 22 | 278 / 86 / 36 | 0 | 12 |
+| 228 | 192 / 210 | 78.52% | 25 | 187 / 130 / 85 | 0 | 9 |
+| 229 | 201 / 195 | 77.34% | 20 | 218 / 107 / 71 | 0 | 13 |
+| 230 | 130 / 139 | 52.54% | 17 | 197 / 48 / 24 | 0 | 10 |
+| 231 | 207 / 210 | 81.45% | 25 | 225 / 130 / 62 | 0 | 7 |
+| 232 | 211 / 210 | 82.23% | 17 | 149 / 86 / 186 | 1 | 11 |
+| 233 | 217 / 207 | 82.81% | 19 | 127 / 103 / 194 | 0 | 15 |
+| 234 | 203 / 206 | 79.88% | 27 | 150 / 127 / 132 | 0 | 8 |
+| 235 | 57 / 65 | 23.83% | 14 | 96 / 22 / 4 | 0 | 5 |
+| 236 | 203 / 203 | 79.30% | 17 | 111 / 63 / 232 | 9 | 15 |
+| 237 | 212 / 192 | 78.91% | 20 | 214 / 101 / 89 | 0 | 23 |
+| 238 | 202 / 191 | 76.76% | 28 | 113 / 128 / 152 | 0 | 9 |
+| 239 | 197 / 194 | 76.37% | 21 | 243 / 108 / 40 | 0 | 10 |
+| 240 | 210 / 219 | 83.79% | 19 | 168 / 109 / 152 | 0 | 13 |
 
-Across the chapter, 7,595 of 10,240 attempts succeeded. Of those wins, 13 took four or fewer moves (0.17%). All eight Antimony boards saw the crystal activate in every attempt in the 128-player choice sample.
+Across the chapter, 7,533 of 10,240 attempts succeeded. Of those wins, 13 took four or fewer moves (0.17%). All eight Antimony boards saw the crystal activate in every attempt in the 128-player choice sample.
 
 On 235, Coins were the most common remaining goal. Four simulated players achieved three stars. Both a six-move recovery and a last-move alternate clear are recorded. On 222 and 236, the fastest saved routes use large cascades. Their simulated median costs show that those particular clears do not represent most wins.

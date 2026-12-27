@@ -98,6 +98,41 @@ void main() {
     });
   }
 
+  test('Echo sees the rank freed by this blast and skips a trapped rank', () {
+    final d = board({'C3': '5', 'D3': '2', 'G7': '3'});
+    final at = d.size.parseCell;
+    d.vines.addAll([at('D3'), at('G7')]);
+    final shot = d.inspect([at('C3')])!;
+    expect(shot.resolutions.first.vineHits, {at('D3')});
+    expect(shot.resolutions.first.pulse, {at('D3')});
+    expect(shot.resolutions.first.targets, isNot(contains(at('D3'))));
+    expect(shot.resolutions[1].refillBefore!.vines, {at('G7')});
+    expect(d.play(shot.path), isTrue);
+    expect(d.vines, {at('G7')});
+  });
+
+  test('Tin cuts a vine even when the blank underneath resists the hit', () {
+    final d = board({'B2': '5', 'B3': 't', 'G3': '_'});
+    final at = d.size.parseCell;
+    d.vines.add(at('G3'));
+    final shot = d.inspect([at('B2')])!;
+    expect(shot.resolutions.first.vineHits, {at('G3')});
+    expect(shot.resolutions.first.targets, isNot(contains(at('G3'))));
+    expect(d.play(shot.path), isTrue);
+    expect(d.vines, isEmpty);
+  });
+
+  test('Tin hits the card after a blast cuts its vine', () {
+    final d = board({'B2': '5', 'B3': 't', 'C3': 'C'}, goals: {'C': 1});
+    final at = d.size.parseCell;
+    d.vines.add(at('C3'));
+    final shot = d.inspect([at('B2')])!;
+    expect(shot.resolutions.first.vineHits, {at('C3')});
+    expect(shot.resolutions.first.disappearing, contains(at('C3')));
+    expect(d.play(shot.path), isTrue);
+    expect(d.progress[ElementTile.cup], 1);
+  });
+
   test('Echo optimizes the group, caps duplicate goals and breaks ties in reading order', () {
     for (final seed in [1, 2, 300]) {
       final d = board(

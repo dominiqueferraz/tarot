@@ -198,6 +198,7 @@ class ElementDeal {
     this.legacyFollowUpMoves = 0,
     this.legacyMercury = false,
     this.legacyConnectedSalt = false,
+    this.legacyOpeningRules = false,
     this.legacyInteractions = false,
     this.legacySquirrel = false,
     this.refillSeed,
@@ -211,7 +212,10 @@ class ElementDeal {
        presses = Set.of(puzzle.elements.presses),
        _wallStrength = Map.of(puzzle.elements.stones),
        _seed =
-           (puzzle.elements.guide.isEmpty ? refillSeed : null) ??
+           (puzzle.elements.guide.isEmpty ||
+                   puzzle.elements.optionalGuide && !legacyOpeningRules
+               ? refillSeed
+               : null) ??
            puzzle.elements.seed {
     if (animalCell case final dog?) {
       board[dog] = board[level.homeCell!] = ElementTile.water;
@@ -241,6 +245,7 @@ class ElementDeal {
   final int legacyFollowUpMoves;
   final bool legacyMercury;
   final bool legacyConnectedSalt;
+  final bool legacyOpeningRules;
   final bool legacyInteractions;
   final bool legacySquirrel;
   bool get straightEscort => animal == Companion.squirrel && !legacySquirrel;
@@ -344,6 +349,7 @@ class ElementDeal {
 
   BoardSize get size => level.size;
   int get remaining => puzzle.limit - moves;
+  Set<int>? _inkClears;
   late final stains = {...level.stains};
   Iterable<int> flightSteps(int cell) sync* {
     yield* size.neighbours(cell);
@@ -500,6 +506,9 @@ class ElementDeal {
 
   List<int>? get lesson =>
       moves < level.guide.length ? level.guide[moves] : null;
+
+  bool get _guidedSupply =>
+      lesson != null && (legacyOpeningRules || !level.optionalGuide);
 
   bool _missedTurn = false;
   List<int>? get tutorialStep =>
@@ -1584,7 +1593,7 @@ class ElementDeal {
   }
 
   int _goalRefillInterval(ElementTile goal, int interval) =>
-      lesson == null &&
+      !_guidedSupply &&
           !level.stagedRefills &&
           level.goals.containsKey(goal) &&
           _owed(goal) <= 0
@@ -1594,9 +1603,9 @@ class ElementDeal {
   int _owed(ElementTile goal) =>
       (level.goals[goal] ?? 0) - (progress[goal] ?? 0);
 
-  bool get _mixedRefill => level.stagedRefills && lesson == null;
+  bool get _mixedRefill => level.stagedRefills && !_guidedSupply;
   int get _saltStock {
-    if (lesson != null) return (board.length - masked.length) ~/ 3;
+    if (_guidedSupply) return (board.length - masked.length) ~/ 3;
     return level.saltStock ?? (_mixedRefill ? 4 : 6);
   }
 
@@ -1652,7 +1661,7 @@ class ElementDeal {
     if (stroke == null || !followsLesson(stroke)) return false;
     final path = stroke.path;
     final guide = lesson;
-    final freePlay = guide == null;
+    final freePlay = !_guidedSupply;
     final trackRecovery =
         puzzle.difficulty == PuzzleDifficulty.normal && freePlay;
     final hasSuitGoals = level.goals.keys.any((tile) => tile.pip);
@@ -1708,6 +1717,8 @@ class ElementDeal {
         ),
         {turn.cell(path.first)},
       );
+    } else if (warnings != null && !legacyOpeningRules) {
+      _spreadInk(warnings, _inkClears ?? const {});
     } else if (warnings != null) {
       _spreadInk(warnings, {
         if (stroke.kind != ElementMove.equalize &&
@@ -1717,6 +1728,7 @@ class ElementDeal {
         for (final wave in stroke.resolutions) ...wave.disappearing,
       });
     }
+    _inkClears = null;
     if (level.hasObstacleCounter) _countObstacles();
     if (facing.isNotEmpty) {
       facing.updateAll(
@@ -1751,7 +1763,7 @@ class ElementDeal {
             moves % 3 == 2 &&
             !level.diamondPractice &&
             hasSuitGoals;
-    if (!finished && lesson == null) {
+    if (!finished && !_guidedSupply) {
       if (stroke.kind != ElementMove.renew &&
           stroke.kind != ElementMove.transmute) {
         if (rescue &&
@@ -1853,7 +1865,7 @@ class ElementDeal {
         formedAt != null) {
       _followCard(formedAt!);
     }
-    if (!finished && lesson == null && options(traceDepth: 2).isEmpty) {
+    if (!finished && !_guidedSupply && options(traceDepth: 2).isEmpty) {
       if (stroke.kind == ElementMove.renew) {
         _restorePair(preservePieces: true);
       } else {
@@ -1870,7 +1882,7 @@ class ElementDeal {
         if (board[i] == ElementTile.legacyFresh) board[i] = ElementTile.salt;
       }
     }
-    if (!freePlay && lesson == null && refillSeed != null) {
+    if (!freePlay && !_guidedSupply && refillSeed != null) {
       _seed = refillSeed!;
     }
     return true;

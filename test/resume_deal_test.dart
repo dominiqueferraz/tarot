@@ -30,7 +30,7 @@ void main() {
     art = await Artwork.load();
   });
 
-  for (final version in [56, 58, 60, 62, 64, 66, 68, 70]) {
+  for (final version in [56, 58, 60, 62, 64, 66, 68, 70, 72]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
       () async {
@@ -68,6 +68,8 @@ void main() {
           );
         } else if (version == 66) {
           expect(previous.keys, contains('081'));
+        } else if (version == 72) {
+          expect(previous.keys, contains('071'));
         } else if (version == 70) {
           expect(
             previous.keys,
@@ -99,7 +101,7 @@ void main() {
           );
           final index = int.parse(old.id) - 1;
           final puzzle = catalog.puzzles[index];
-          final before = ElementDeal(old);
+          final before = ElementDeal(old, legacyOpeningRules: true);
           final path = before.options().first.path;
           expect(before.play(path), isTrue, reason: old.id);
           String? saved;
@@ -158,7 +160,10 @@ void main() {
           expect(resumed.elements.remaining, before.remaining, reason: old.id);
           active.restart();
           await active.pending;
-          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 73 : 72);
+          expect(
+            jsonDecode(saved!)[4],
+            PuzzleCatalog.boardVersion + (puzzle.elements.hasCompanion ? 1 : 0),
+          );
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,

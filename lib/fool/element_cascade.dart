@@ -239,8 +239,9 @@ extension ElementCascade on ElementDeal {
     Set<int> direct,
     int? origin,
     _RayFeedback? paths,
-    void Function(int, int) reflect,
-  ) {
+    void Function(int, int) reflect, {
+    List<Set<int>>? reactions,
+  }) {
     if (!level.hasSilver && !level.hasTin && !level.hasAntimony) return direct;
     bool reacts(int i) =>
         board[i] == ElementTile.tin ||
@@ -251,18 +252,24 @@ extension ElementCascade on ElementDeal {
     final reached = {...direct};
     for (var index = 0; index < queue.length; index++) {
       final source = queue[index];
+      final reaction = reactions == null ? null : <int>{};
       for (final i in _reactionTargets(source, paths)) {
         if (i == origin ||
-            !_canHit(board[i]) ||
             board[i] == ElementTile.mirror ||
             paths?.mirrors != true && !_exposed(i, source, paths)) {
+          continue;
+        }
+        if (!_canHit(board[i])) {
+          if (vines.contains(i)) reaction?.add(i);
           continue;
         }
         if (board[source] == ElementTile.silver) {
           reflect(source, reflectionOf(source));
         }
+        reaction?.add(i);
         if (reached.add(i) && reacts(i)) queue.add(i);
       }
+      if (reaction != null) reactions!.add(reaction);
     }
     return reached;
   }
@@ -462,11 +469,14 @@ extension ElementCascade on ElementDeal {
         }
         if (reflections != null) direct.addAll(reflections.values);
       }
+      final reactions = !legacyOpeningRules && active.vines.isNotEmpty
+          ? <Set<int>>[]
+          : null;
       final resonant = legacyInteractions
           ? active._legacyResonance(direct)
           : active._react(direct, origin, paths, (source, target) {
               (reflections ??= {})[source] = target;
-            });
+            }, reactions: reactions);
       final targets = legacyConnectedSalt
           ? active._connectedSalt(resonant)
           : resonant;
@@ -486,6 +496,19 @@ extension ElementCascade on ElementDeal {
         active._scatterGold(targets, firingCard?.rank ?? 2, absorbed);
       }
       if (prepared && stages.isEmpty) targets.addAll(shapeCells);
+      final damage = moves < legacyStoneMoves
+          ? firingCard?.rank ?? math.max(1, rays.length)
+          : 1;
+      bool disappears(int cell) =>
+          (active.board[cell] != ElementTile.bell ||
+              active._owed(ElementTile.bell) == 1) &&
+          active.board[cell] != ElementTile.lead &&
+          (active.board[cell] == ElementTile.stone
+              ? active.wallStrengthAt(cell) <= damage
+              : active.board[cell].grain && _burnsThroughSalt(kind) ||
+                    active.board[cell].hits <=
+                            (isShape ? ironSparks[cell] ?? 1 : 1) &&
+                        !active.board[cell].frozen);
       final vineHits = active.vines.isEmpty
           ? const <int>{}
           : active.vines
@@ -493,13 +516,42 @@ extension ElementCascade on ElementDeal {
                   (i) =>
                       targets.contains(i) ||
                       absorbed.containsKey(i) ||
-                      footprint.contains(i),
+                      footprint.contains(i) ||
+                      reactions?.any((hit) => hit.contains(i)) == true,
                 )
                 .toSet();
       if (vineHits.isNotEmpty) {
-        targets.removeAll(vineHits);
-        absorbed.removeWhere((i, _) => vineHits.contains(i));
-        pending.removeWhere(vineHits.contains);
+        final blocked = {...vineHits};
+        if (reactions != null && reactions.isNotEmpty) {
+          final released = active.vines.intersection(blast);
+          void releaseBeside(Iterable<int> hits) {
+            for (final cell in hits) {
+              if (targets.contains(cell) &&
+                  !active.board[cell].numbered &&
+                  disappears(cell) &&
+                  !blocked.contains(cell)) {
+                released.addAll(
+                  active.size.neighbours(cell).where(active.vines.contains),
+                );
+              }
+            }
+          }
+
+          releaseBeside(direct);
+          if (origin != null) {
+            released.addAll(
+              active.size.neighbours(origin).where(active.vines.contains),
+            );
+          }
+          for (final reaction in reactions) {
+            blocked.removeAll(reaction.intersection(released));
+            released.addAll(reaction.where(active.vines.contains));
+            releaseBeside(reaction);
+          }
+        }
+        targets.removeAll(blocked);
+        absorbed.removeWhere((i, _) => blocked.contains(i));
+        pending.removeWhere(blocked.contains);
       }
       final clear = <int>{
         ?origin,
@@ -515,7 +567,15 @@ extension ElementCascade on ElementDeal {
       pending.removeWhere(clear.contains);
       final rings = active.hasBell && clear.contains(active.level.bellCell);
       final pulse = rings
-          ? active._echoSelection(clear, pending)
+          ? active._echoSelection(clear, pending, {
+              if (!legacyOpeningRules)
+                for (final cell in active.vines)
+                  if (!vineHits.contains(cell) &&
+                      !active.size
+                          .neighbours(cell)
+                          .any((i) => clear.contains(i) && disappears(i)))
+                    cell,
+            })
           : const <int>{};
       for (final cell in pulse) {
         if (active.board[cell].pip) {
@@ -525,24 +585,12 @@ extension ElementCascade on ElementDeal {
           pending.add(cell);
         }
       }
-      final damage = moves < legacyStoneMoves
-          ? firingCard?.rank ?? math.max(1, rays.length)
-          : 1;
       final expire = !finishing && pending.isEmpty && echo == null
           ? active._expiring(clear, identical(active, this) ? null : ageing)
           : const <int>{};
       final disappearing = <int>{
         for (final cell in clear)
-          if ((active.board[cell] != ElementTile.bell ||
-                  active._owed(ElementTile.bell) == 1) &&
-              active.board[cell] != ElementTile.lead &&
-              (active.board[cell] == ElementTile.stone
-                  ? active.wallStrengthAt(cell) <= damage
-                  : active.board[cell].grain && _burnsThroughSalt(kind) ||
-                        active.board[cell].hits <=
-                                (isShape ? ironSparks[cell] ?? 1 : 1) &&
-                            !active.board[cell].frozen))
-            cell,
+          if (disappears(cell)) cell,
         ...expire,
       };
       if (level.hasPhosphorus) {
@@ -609,7 +657,7 @@ extension ElementCascade on ElementDeal {
             : const {},
         destinations: destinations,
       );
-      if (lesson == null) active._limitRefills(drawn);
+      if (!_guidedSupply) active._limitRefills(drawn);
       pending = [for (final cell in pending) destinations[cell]!];
       if (finishing) {
         pending = {...pending, ..._numberedCells}.toList();
@@ -650,6 +698,7 @@ extension ElementCascade on ElementDeal {
     legacyFollowUpMoves: legacyFollowUpMoves,
     legacyMercury: legacyMercury,
     legacyConnectedSalt: legacyConnectedSalt,
+    legacyOpeningRules: legacyOpeningRules,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,
   );
@@ -659,6 +708,7 @@ extension ElementCascade on ElementDeal {
     _masked = other.masked;
     _quarterTurns = other.quarterTurns;
     _missedTurn = other._missedTurn;
+    _inkClears = other._inkClears?.toSet();
     _outlinesForTurn = other._outlinesForTurn;
     facing
       ..clear()

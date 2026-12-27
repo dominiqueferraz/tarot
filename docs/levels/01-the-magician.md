@@ -2,7 +2,7 @@
 
 For current routes and difficulty, see [campaign validation](README.md#playable-campaign-calibration). The replay and power tables below use the current board-wide sweeps. Earlier studies describe the boards tested at the time.
 
-**Kitten · [winning routes](README.md#companion-playtests).** 025 (10 / 16 / 26 moves) · 033 (20 / 19 / 24 moves) · 040 (18 / 21 / 21 moves) · 047 (17 / 31 / 27 moves).
+**Kitten · [winning routes](README.md#companion-playtests).** 025 (10 / 16 / 26 moves) · 033 (16 / 27 / 32 moves) · 040 (18 / 21 / 21 moves) · 047 (22 / 35 / 25 moves).
 
 ## Element campaign
 
@@ -54,7 +54,7 @@ The independent practice stretch begins at 042. Track whether players can choose
 | 025 | 36 / 24 | 5 / 33 / 36 | 36 | 29 | 1 Salt | 26 | 10 / 16 / 26 | 10 · 1 · B4 C4 C5 B5 B4 ↔ D6 E6 | 199 / 189 |
 | 026 | 36 / 24 | 12 / 12 / 12 | 36 | 14 | 2 Salt, 2 Sulfur, 3 Twos | 36 | — | 8 · 9 · C1 ↔ F1 F2 | 256 / 256 |
 | 027 | 36 / 24 | 11 / 10 / 13 | — | 13 | 5 Salt, 8 Sulfur, 3 Fours | 36 | — | 11 · 1 · E5 E4 F4 ↔ C4 B4 | 199 / 200 |
-| 028 | 36 / 24 | 17 / 36 / 36 | 36 | 35 | 2 Salt, 1 Threes | 36 | — | 17 · 1 · F7 F6 F5 E5 ↔ B4 C4 | 194 / 198 |
+| 028 | 36 / 24 | 17 / 36 / 36 | 36 | 35 | 2 Salt, 1 Three | 36 | — | 17 · 1 · F7 F6 F5 E5 ↔ B4 C4 | 194 / 198 |
 | 029 | 36 / 24 | 14 / 28 / 15 | 36 | 14 | 5 Salt, 5 Sulfur | 36 | — | 14 · 1 · C6 C5 ↔ F3 F4 F5 F6 | 204 / 189 |
 | 030 | 35 / 23 | 19 / 29 / 27 | 35 | 26 | 13 Salt, 7 Sulfur, 6 Twos | 35 | — | 27 · 1 · E2 E3 ↔ B4 C4 | 207 / 214 |
 | 031 | 36 / 24 | 18 / 7 / 11 | 36 | 12 | 3 Salt, 4 Sulfur, 2 Fours, 2 walls | 36 | — | 6 · 2 · G5 F5 F4 ↔ C2 B2 | 256 / 252 |

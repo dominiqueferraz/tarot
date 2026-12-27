@@ -442,8 +442,37 @@ void main() {
     expect(deal.board[at('A4')], ElementTile.settling);
   });
 
+  for (final overlay in ElementTile.values.where((t) => t.growingObstacle)) {
+    test('a blast reaching ${overlay.name} applies its own hit rule', () {
+      final deal = ElementDeal(puzzle);
+      final origin = at('C4'), target = at('B4');
+      deal.board[origin] = ElementTile.sword2;
+      deal.board[target] = ElementTile.cup;
+      if (overlay == ElementTile.vine) deal.vines.add(target);
+      if (overlay == ElementTile.ink) deal.stains.add(target);
+      if (overlay == ElementTile.fence) {
+        deal.fences.add(fenceBetween(target, at('A4')));
+      }
+      final shot = deal.inspect([origin])!.resolutions.single;
+      expect(shot.footprint, contains(target));
+      final protected = overlay == ElementTile.vine;
+      expect(shot.vineHits.contains(target), protected);
+      expect(shot.disappearing.contains(target), !protected);
+      expect(deal.play([origin]), isTrue);
+      expect(deal.vines, isEmpty);
+      expect(deal.stains, isEmpty);
+      expect(deal.fences, isEmpty);
+      expect(deal.progress[ElementTile.cup] ?? 0, protected ? 0 : 1);
+      if (protected) expect(deal.board[target], ElementTile.cup);
+    });
+  }
+
   for (final tile in ElementTile.values.where(
-    (t) => !t.numbered && !t.rooted && t != ElementTile.water,
+    (t) =>
+        !t.numbered &&
+        !t.rooted &&
+        !t.growingObstacle &&
+        t != ElementTile.water,
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
       final deal = ElementDeal(switch (tile) {

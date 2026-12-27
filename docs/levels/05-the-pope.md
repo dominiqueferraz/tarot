@@ -2,7 +2,7 @@
 
 The traveller brings Tin and Copper to the casting floor. After the pour, the Pope tests the sound in the chapel and leads the crew up the tower. The last five deals take the Bell from a guided trace to the first peal. The last painting shows them in motion. [Schedule](../campaign.md#playable-pope-schedule) · [Mechanics](../mechanics.md#playable-bell-foundry) · [Rite](../trumps.md#the-pope-in-the-element-campaign)
 
-**Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (16 / 16 / 20 / 24 moves) · 134 (14 / 24 / 19 / 36 moves) · 139 (13 / 24 / 27 / 21 / 27 / 30 / 19 moves).
+**Elephant · [winning routes](README.md#companion-playtests).** 121 (10 / 16 / 26 moves) · 128 (8 / 13 / 13 / 17 moves) · 134 (14 / 24 / 19 / 36 moves) · 139 (13 / 24 / 27 / 21 / 27 / 30 / 19 moves).
 
 ## Authored playtest deals
 
@@ -37,26 +37,26 @@ Iron stays fixed until broken. All four suits and any selected blanks and ranks 
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 121 | 28 / 18 | 4 / 28 / 28 | 28 | 25 | 1 Salt | 26 | 10 / 16 / 26 | 10 · 1 · E4 E3 ↔ B2 C2 | 213 / 220 |
+| 121 | 28 / 18 | 4 / 28 / 28 | 28 | 25 | 1 Salt | 26 | 10 / 16 / 26 | 10 · 1 · E4 E3 ↔ B2 C2 | 213 / 221 |
 | 122 | 34 / 22 | 6 / 16 / 6 | 34 | 6 | 1 Salt, 2 Sulfur, 2 Twos, 1 Copper | 34 | — | 5 · 2 · B5 C5 ↔ G5 F5 F6 | 254 / 256 |
-| 123 | 24 / 16 | 15 / 22 / 24 | 24 | 22 | 1 Sulfur | 24 | — | 15 · 1 · G4 ↔ B5 | 206 / 219 |
-| 124 | 23 / 15 | 6 / 11 / 14 | 23 | 12 | 1 Four | 23 | — | 6 · 1 · B3 ↔ G3 | 123 / 145 |
+| 123 | 24 / 16 | 15 / 22 / 24 | 24 | 22 | 1 Sulfur | 24 | — | 15 · 1 · G4 ↔ B5 | 203 / 214 |
+| 124 | 23 / 15 | 6 / 11 / 14 | 23 | 12 | 1 Four | 23 | — | 6 · 1 · B3 ↔ G3 | 114 / 151 |
 | 125 | 30 / 20 | 8 / 14 / 9 | 30 | 18 | 10 Vines | 30 | — | 8 · 1 · C4 C5 B5 ↔ C3 D3 | 221 / 205 |
-| 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 207 / 212 |
+| 126 | 24 / 16 | 11 / 17 / 19 | — | 22 | 10 Salt, 4 Fours, 7 Tin, 5 Copper | 24 | — | 11 · 1 · B5 ↔ E6 | 208 / 212 |
 | 127 | 24 / 16 | 9 / 13 / 12 | — | 13 | 22 Cups, 2 Wands | 24 | — | 9 · 1 · C1 D2 C3 B2 C1 ↔ B7 A7 | 200 / 204 |
-| 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 214 / 212 |
-| 129 | 8 / 5 | 5 / 5 / 6 | 8 | 7 | 1 Copper | 8 | — | 5 · 1 · B4 C4 ↔ B2 B3 | 49 / 62 |
-| 130 | 24 / 16 | 9 / 24 / 10 | — | 17 | 4 Salt, 17 Wands | 24 | — | 9 · 1 · A6 A7 ↔ E6 E7 | 195 / 203 |
-| 131 | 26 / 17 | 14 / 20 / 16 | 26 | 15 | 5 Twos | 26 | — | 23 · 1 · F6 ↔ A6 A7 | 210 / 214 |
-| 132 | 27 / 18 | 18 / 21 / 23 | — | 18 | 3 Sulfur, 5 Swords | 27 | — | 18 · 2 · G5 F5 F4 F3 ↔ B5 | 205 / 210 |
+| 128 | 34 / 22 | 2 / 6 / 2 | — | 14 | 4 Threes, 1 Salt, 1 Sulfur | 24 | 8 / 13 / 13 / 17 | 8 · 1 · D5 D4 ↔ B5 | 214 / 211 |
+| 129 | 8 / 5 | 5 / 5 / 6 | 8 | 7 | 1 Copper | 8 | — | 5 · 1 · B4 C4 ↔ B2 B3 | 57 / 65 |
+| 130 | 24 / 16 | 9 / 24 / 10 | — | 17 | 4 Salt, 17 Wands | 24 | — | 9 · 1 · A6 A7 ↔ E6 E7 | 194 / 204 |
+| 131 | 26 / 17 | 12 / 20 / 12 | 26 | 14 | 3 Salt, 4 Sulfur, 5 Twos | 26 | — | 12 · 1 · F6 ↔ A6 A7 | 208 / 216 |
+| 132 | 27 / 18 | 18 / 21 / 23 | — | 18 | 3 Sulfur, 5 Swords | 27 | — | 18 · 2 · G5 F5 F4 F3 ↔ B5 | 205 / 209 |
 | 133 | 36 / 24 | 8 / 8 / 8 | — | 22 | 4 Fives, 6 Copper, 4 Salt | 36 | — | 8 · 1 · F3 ↔ C4 | 198 / 195 |
-| 134 | 35 / 23 | 11 / 29 / 13 | — | 11 | 5 Fours, 3 Salt | 36 | 14 / 24 / 19 / 36 | 14 · 1 · C5 ↔ E6 | 208 / 198 |
-| 135 | 24 / 16 | 13 / 13 / 19 | — | 13 | 9 Cups | 24 | — | 13 · 1 · E7 E6 D6 C6 ↔ G3 G4 | 205 / 212 |
-| 136 | 24 / 16 | 12 / 17 / 18 | 24 | 17 | 2 Copper, 2 Sulfur, 1 Bell hit | 24 | — | 12 · 1 · E6 E5 E4 ↔ D2 D3 | 225 / 205 |
-| 137 | 24 / 16 | 4 / 6 / 8 | 24 | 5 | 3 Sixes | 24 | — | 4 · 1 · F4 E4 D4 ↔ B4 C4 | 212 / 211 |
-| 138 | 20 / 13 | 8 / 15 / 14 | 20 | 14 | 3 Fours | 20 | — | 8 · 1 · H5 ↔ D7 | 129 / 143 |
-| 139 | 34 / 22 | 5 / 7 / 7 | 34 | 7 | 2 Salt | 30 | 13 / 24 / 27 / 21 / 27 / 30 / 19 | 13 · 2 · B2 B3 ↔ F6 | 201 / 209 |
-| 140 | 24 / 16 | 8 / 24 / 23 | 24 | 23 | 5 Fours | 24 | — | 16 · 2 · C1 C2 C3 B3 ↔ F4 | 208 / 210 |
+| 134 | 35 / 23 | 11 / 29 / 13 | — | 11 | 5 Fours, 3 Salt | 36 | 14 / 24 / 19 / 36 | 14 · 1 · C5 ↔ E6 | 209 / 198 |
+| 135 | 24 / 16 | 13 / 13 / 19 | — | 13 | 9 Cups | 24 | — | 13 · 1 · E7 E6 D6 C6 ↔ G3 G4 | 204 / 212 |
+| 136 | 24 / 16 | 11 / 17 / 14 | 24 | 17 | 2 Copper, 2 Sulfur, 1 Bell hit | 24 | — | 11 · 1 · E6 E5 E4 ↔ D2 D3 | 207 / 220 |
+| 137 | 24 / 16 | 4 / 6 / 8 | 24 | 5 | 3 Sixes | 24 | — | 4 · 1 · F4 E4 D4 ↔ B4 C4 | 217 / 214 |
+| 138 | 20 / 13 | 8 / 15 / 14 | 20 | 14 | 3 Fours | 20 | — | 8 · 1 · H5 ↔ D7 | 127 / 140 |
+| 139 | 34 / 22 | 5 / 7 / 7 | 34 | 7 | 2 Salt | 30 | 13 / 24 / 27 / 21 / 27 / 30 / 19 | 13 · 2 · B2 B3 ↔ F6 | 204 / 211 |
+| 140 | 24 / 16 | 8 / 24 / 23 | 24 | 23 | 5 Fours | 24 | — | 16 · 2 · C1 C2 C3 B3 ↔ F4 | 203 / 212 |
 
 The Seven at D4 rings the Bell on 138. The eight-move clear triggers Rite on move eight. The alternatives spend the cross in a fourteen-move win or save it and win in thirteen. On 139 the base Popess routes both take seven moves. The seventh elephant route rings the Bell with Trumpet on move five and wins in nineteen. On 140 the Empress route takes sixteen moves and saving her uses all twenty-four. The order check uses the former.
 

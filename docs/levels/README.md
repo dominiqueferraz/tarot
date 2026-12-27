@@ -251,6 +251,16 @@ The [choice report](../../test/blind_metrics.dart) counts each gesture family on
 
 Run `bin/test test/element_play_calibration_test.dart` to generate `build/element-targets.csv`. Each row reports the target group, authored tier and cap, the two groups’ wins, the combined first-attempt percentage, the direction of any miss and whether both groups confirm it. It also gives the median paid moves among wins, two- and three-star wins, wins in four moves or fewer and unfinished goals across losses. One loss can leave several counters unfinished. Use [the strict check](../product-requirements.md#level-validation) for promotion. The test also requires every combined point estimate to be in range. The standalone checker reports statistically confirmed misses separately.
 
+### Free openings and wave effects · 001–240
+
+Board versions 74 and 75 apply [free-play refills](../mechanics.md) from the first optional stroke. The hidden hint on 095 is gone. Earlier saves keep their previous supply and interaction rules until restart. The [campaign checks](../../test/campaign_consistency_test.dart) cover Echo on 138 and 200, the two effects on 208 and the surviving crystal beside Ink on 239. The [Bell checks](../../test/bell_test.dart) also cover a second hit from Tin.
+
+On 071 the Salt stock rose from two to three and the limit fell from 35 moves to 27. On 142 the Salt refill interval fell from three to two. The Salt goal on 151 fell from eight to six. The limits on 166 and 171 rose from 29 to 33 and from 26 to 32 respectively. The refill pools changed on 077, 096, 131, 136, 146, 152, 164, 210, 214, 223, 230 and 231.
+
+The two groups of 256 simulated players won 94,324 of 122,880 first attempts. All 240 combined rates fell within their target bands. The separate choice sample recorded winning cuts on all 44 vine deals. The [move-order replays](../../test/element_move_orders_test.dart) found a winning alternative on all 3,069 free reference turns and a pair of interchangeable scoring strokes on every deal. The chapter tables give the results by deal. Human difficulty remains unmeasured.
+
+The [Flutter touch replay](../../test/element_board_ui_test.dart) cleared 001–240 in English with the engraved deck at 393 × 852 logical pixels using Android platform settings. The [layout checks](../../test/board_ui_test.dart) exercised all three languages at six viewport settings. The [audio checks](../../test/campaign_audio_test.dart) verified the events emitted during play. This pass did not measure speaker output or physical vibration.
+
 ### Campaign vines · 081–238
 
 Board versions 72 and 73 put [vines](../mechanics.md#playable-orchard) on all 44 former fence deals, including 11 companion journeys. Earlier saves keep their original boards until restart. Root Nursery (081) teaches the cut and the rectangle in two strokes. Espalier Wall (082) lets players choose between scoring Wands and stopping growth.

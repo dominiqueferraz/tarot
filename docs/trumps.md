@@ -46,7 +46,7 @@ Several crosses caught together give one repeat. A repeat cannot spend another c
 
 ## Justice in the element campaign
 
-**Equalize.** Tap Justice to raise every numbered card by one, up to Ten. The first clear of 191 adds Justice to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-justice) · [Schedule](campaign.md#playable-justice-schedule)
+**Equalize.** Tap Justice to raise each free numbered card by one, up to the current deal’s rank limit. The first clear of 191 adds Justice to the album and unlocks it in the reserve. [Resolution](mechanics.md#playable-justice) · [Schedule](campaign.md#playable-justice-schedule)
 
 ## The Hermit in the element campaign
 

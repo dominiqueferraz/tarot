@@ -2,7 +2,7 @@
 
 The boatbuilder and ferryman restore the crossing between the two banks. [Campaign schedule](../campaign.md#playable-lovers-schedule) · [Mechanics](../mechanics.md) · [Trumps](../trumps.md)
 
-**Serpents · [winning routes](README.md#companion-playtests).** 141 (14 / 30 / 25 / 27 moves) · 148 (18 / 17 / 16 moves) · 155 (17 / 25 / 26 moves) · 158 (10 / 17 / 11 moves).
+**Serpents · [winning routes](README.md#companion-playtests).** 141 (14 / 30 / 25 / 27 moves) · 148 (18 / 17 / 16 moves) · 155 (17 / 26 / 25 moves) · 158 (15 / 12 / 19 moves).
 
 ## Authored deals
 
@@ -37,25 +37,25 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 141 | 36 / 24 | 12 / 35 / 36 | 36 | 30 | 1 Salt, 1 Threes | 30 | 14 / 30 / 25 / 27 | 14 · 1 · F4 ↔ C3 | 208 / 211 |
-| 142 | 36 / 24 | 11 / 10 / 12 | 36 | 22 | 5 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36 | — | 10 · 2 · B2 C2 ↔ E2 | 253 / 254 |
-| 143 | 25 / 16 | 14 / 24 / 24 | 25 | 14 | 2 Wands | 25 | — | 14 · 1 · E2 E3 ↔ A4 B4 | 214 / 216 |
-| 144 | 24 / 16 | 11 / 11 / 11 | — | 15 | 4 Salt, 7 Swords | 24 | — | 11 · 1 · F5 F6 E6 ↔ A5 B5 | 117 / 132 |
-| 145 | 28 / 18 | 17 / 18 / 22 | — | 17 | 2 Swords | 28 | — | 17 · 1 · A2 ↔ F3 | 218 / 213 |
-| 146 | 30 / 20 | 8 / 7 / 9 | — | 21 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 198 / 198 |
-| 147 | 36 / 24 | 6 / 6 / 6 | — | 6 | 4 Salt, 3 Sulfur, 3 Sixes, 3 Silver | 36 | — | 6 · 1 · B1 B2 B3 A3 ↔ F2 F3 | 208 / 191 |
-| 148 | 31 / 20 | 12 / 12 / 10 | — | 29 | 3 Fours, 6 Copper | 32 | 18 / 17 / 16 | 18 · 1 · E4 ↔ H3 | 201 / 208 |
-| 149 | 12 / 8 | 5 / 9 / 8 | 12 | 9 | 1 Copper, 5 Wands, 1 Bell hit | 12 | — | 5 · 1 · F5 F4 F3 E3 ↔ C5 C6 B6 B7 | 65 / 70 |
-| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 200 / 206 |
-| 151 | 36 / 24 | 17 / 15 / 19 | 36 | 17 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 19 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 200 / 202 |
-| 152 | 25 / 16 | 12 / 12 / 14 | — | 12 | 5 Threes, 6 Silver | 25 | — | 12 · 1 · G6 F6 ↔ D1 E1 | 222 / 211 |
+| 141 | 36 / 24 | 12 / 35 / 36 | 36 | 30 | 1 Salt, 1 Three | 30 | 14 / 30 / 25 / 27 | 14 · 1 · F4 ↔ C3 | 209 / 211 |
+| 142 | 36 / 24 | 10 / 12 / 9 | 36 | 14 | 5 Salt, 3 Sulfur, 2 Twos, 2 Silver | 36 | — | 9 · 2 · B2 C2 C3 ↔ E2 | 256 / 254 |
+| 143 | 25 / 16 | 14 / 24 / 24 | 25 | 14 | 2 Wands | 25 | — | 14 · 1 · E2 E3 ↔ A4 B4 | 212 / 216 |
+| 144 | 24 / 16 | 11 / 11 / 11 | — | 15 | 4 Salt, 7 Swords | 24 | — | 11 · 1 · F5 F6 E6 ↔ A5 B5 | 110 / 127 |
+| 145 | 28 / 18 | 17 / 18 / 22 | — | 17 | 2 Swords | 28 | — | 17 · 1 · A2 ↔ F3 | 217 / 214 |
+| 146 | 30 / 20 | 8 / 7 / 9 | — | 16 | 1 Sulfur, 3 Fours, 4 Silver | 30 | — | 7 · 1 · D4 ↔ B6 | 194 / 192 |
+| 147 | 36 / 24 | 6 / 6 / 6 | — | 6 | 4 Salt, 3 Sulfur, 3 Sixes, 3 Silver | 36 | — | 6 · 1 · B1 B2 B3 A3 ↔ F2 F3 | 211 / 196 |
+| 148 | 31 / 20 | 12 / 12 / 10 | — | 29 | 3 Fours, 6 Copper | 32 | 18 / 17 / 16 | 18 · 1 · E4 ↔ H3 | 198 / 209 |
+| 149 | 12 / 8 | 5 / 9 / 8 | 12 | 9 | 1 Copper, 5 Wands, 1 Bell hit | 12 | — | 5 · 1 · F5 F4 F3 E3 ↔ C5 C6 B6 B7 | 66 / 71 |
+| 150 | 24 / 16 | 13 / 17 / 13 | — | 17 | 4 Copper, 6 Silver, 14 Cups | 24 | — | 17 · 1 · F3 ↔ A1 A2 | 201 / 209 |
+| 151 | 36 / 24 | 15 / 16 / 16 | 36 | 14 | 4 Salt, 6 Sulfur, 3 Fives, 3 Silver | 36 | — | 15 · 1 · B3 G3 G5 B5 B3 ↔ D6 D5 | 197 / 192 |
+| 152 | 25 / 16 | 12 / 12 / 14 | — | 12 | 5 Threes, 6 Silver | 25 | — | 12 · 1 · G6 F6 ↔ D1 E1 | 206 / 219 |
 | 153 | 27 / 18 | 15 / 10 / 13 | 27 | 10 | 3 Fives | 27 | — | 11 · 1 · C4 F4 F5 C5 C4 ↔ G7 | 209 / 213 |
-| 154 | 19 / 12 | 12 / 15 / 13 | 19 | 11 | 1 stain | 19 | — | 12 · 1 · E5 E6 ↔ A3 B3 | 123 / 120 |
-| 155 | 33 / 22 | 10 / 23 / 16 | — | 17 | 4 Sulfur | 27 | 17 / 25 / 26 | 17 · 2 · G7 F7 ↔ A2 B2 | 214 / 207 |
-| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 201 / 215 |
+| 154 | 19 / 12 | 12 / 16 / 13 | 19 | 11 | 1 stain | 19 | — | 12 · 1 · E5 E6 ↔ A3 B3 | 123 / 116 |
+| 155 | 33 / 22 | 10 / 23 / 16 | — | 17 | 2 Sulfur | 27 | 17 / 26 / 25 | 17 · 2 · G7 F7 ↔ A2 B2 | 210 / 196 |
+| 156 | 24 / 16 | 5 / 6 / 23 | — | 10 | 4 Fours, 6 Silver, 6 Tin | 24 | — | 8 · 2 · G7 ↔ D6 | 207 / 217 |
 | 157 | 25 / 16 | 12 / 22 / 17 | — | 14 | 3 Coins | 25 | — | 12 · 1 · B3 B4 A4 ↔ G6 G5 | 202 / 190 |
-| 158 | 36 / 24 | 17 / 36 / 36 | 36 | 22 | 3 Salt, 4 Sulfur, 5 Silver, 3 Sixes | 36 | 15 / 12 / 19 | 15 · 1 · C4 C2 ↔ A1 A2 | 197 / 204 |
-| 159 | 19 / 12 | 6 / 16 / 14 | 19 | 16 | 4 Wands, 1 Bell hit | 19 | — | 6 · 1 · H6 H5 ↔ B2 B3 | 123 / 129 |
+| 158 | 36 / 24 | 17 / 36 / 36 | 36 | 22 | 3 Salt, 4 Sulfur, 5 Silver, 3 Sixes | 36 | 15 / 12 / 19 | 15 · 1 · C4 C2 ↔ A1 A2 | 197 / 202 |
+| 159 | 19 / 12 | 6 / 16 / 14 | 19 | 16 | 4 Wands, 1 Bell hit | 19 | — | 6 · 1 · H6 H5 ↔ B2 B3 | 127 / 121 |
 | 160 | 24 / 16 | 15 / 16 / 16 | — | 16 | 3 Wands | 24 | — | 15 · 1 · H3 G3 ↔ D1 E1 | 198 / 199 |
 
 On 149 the six-move route spends the Popess at D1 immediately, breaking the Shield at G1. The nine-move route saves her. Neither 149 nor 159 deals numbered cards, so both exercise the random pip fallback.

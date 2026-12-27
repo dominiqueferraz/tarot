@@ -8,7 +8,7 @@ The Empress wears a gold crown above dark curls. Her open sage court coat reveal
 
 At Orchard Gate she extends her sceptre toward a pear branch. She climbs the staircase at Root Nursery and strides through flying leaves at Windbreak. At Royal Audience she reaches for a single pear. She carries a lantern through the arcade at the Cider Press and lights the fruit of the looping Mother Tree.
 
-**Eaglet · [winning routes](README.md#companion-playtests).** 076 (16 / 21 / 27 moves) · 084 (14 / 19 / 24 moves) · 089 (17 / 16 / 17 / 19 / 19 moves) · 100 (17 / 18 / 19 moves).
+**Eaglet · [winning routes](README.md#companion-playtests).** 076 (16 / 21 / 27 moves) · 084 (14 / 19 / 24 moves) · 089 (17 / 16 / 17 / 19 / 19 moves) · 100 (18 / 13 / 28 moves).
 
 ## Authored playtest deals
 
@@ -48,10 +48,10 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 
 | Level | Base limit / par | Clear / alternate / recovery | Last turn | No free diamond | Short on loss | Live limit | Companion wins in moves | Free turns · swap turn and strokes | First / holdout wins |
 |---|---|---|---|---|---|---|---|---|---|
-| 076 | 26 / 17 | 11 / 26 / 26 | 26 | 26 | 1 Salt, 1 Twos | 27 | 16 / 21 / 27 | 16 · 1 · C2 D2 D3 ↔ F2 | 212 / 209 |
-| 077 | 30 / 20 | 20 / 23 / 20 | 30 | 18 | 10 Salt, 10 Sulfur, 4 Threes, 3 Copper | 30 | — | 20 · 1 · B3 B4 C4 ↔ E4 | 187 / 197 |
-| 078 | 24 / 16 | 11 / 11 / 11 | — | 11 | 7 Copper, 8 Sulfur, 6 Wands | 24 | — | 11 · 1 · D5 ↔ A3 A4 B4 | 200 / 211 |
-| 079 | 32 / 21 | 7 / 32 / 32 | 32 | 26 | 1 Fours | 32 | — | 7 · 4 · F6 ↔ C4 | 201 / 198 |
+| 076 | 26 / 17 | 11 / 26 / 26 | 26 | 26 | 1 Salt, 1 Two | 27 | 16 / 21 / 27 | 16 · 1 · C2 D2 D3 ↔ F2 | 212 / 209 |
+| 077 | 30 / 20 | 19 / 23 / 19 | 30 | 18 | 10 Salt, 10 Sulfur, 4 Threes, 3 Copper | 30 | — | 19 · 1 · B3 B4 C4 ↔ E4 | 197 / 198 |
+| 078 | 24 / 16 | 11 / 11 / 11 | — | 11 | 7 Copper, 8 Sulfur, 6 Wands | 24 | — | 11 · 1 · D5 ↔ A3 A4 B4 | 197 / 211 |
+| 079 | 32 / 21 | 7 / 32 / 32 | 32 | 26 | 1 Four | 32 | — | 7 · 4 · F6 ↔ C4 | 201 / 198 |
 | 080 | 24 / 16 | 13 / 20 / 15 | 24 | 20 | 3 Wands | 24 | — | 13 · 1 · F3 F4 ↔ D2 | 205 / 204 |
 | 081 | 36 / 24 | 12 / 13 / 32 | 36 | 12 | 1 Four | 36 | — | 10 · 3 · C3 D3 ↔ B7 | 254 / 254 |
 | 082 | 28 / 18 | 18 / 21 / 26 | 28 | 21 | 1 Wand | 28 | — | 18 · 1 · E2 E3 ↔ C2 | 199 / 209 |
@@ -59,20 +59,20 @@ Each place has a fixed opening, shoreline and supply of four suits. Only numbere
 | 084 | 31 / 20 | 11 / 11 / 14 | — | 11 | 1 Five | 34 | 14 / 19 / 24 | 16 · 2 · D7 C7 ↔ B3 | 207 / 210 |
 | 085 | 25 / 16 | 6 / 10 / 10 | 25 | 16 | 4 Vines | 25 | — | 6 · 1 · C5 C6 ↔ E5 E6 | 206 / 209 |
 | 086 | 36 / 24 | 10 / 8 / 10 | 36 | 11 | 5 Salt, 3 Sulfur, 2 Sixes, 3 Copper | 36 | — | 8 · 3 · B5 C6 B7 A6 B5 ↔ C1 C2 | 256 / 254 |
-| 087 | 33 / 22 | 11 / 17 / 17 | — | 11 | 1 Six | 33 | — | 11 · 1 · B2 ↔ E1 E2 | 202 / 201 |
-| 088 | 11 / 7 | 3 / 3 / 9 | 11 | 9 | 2 Swords | 11 | — | 3 · 1 · E3 F3 F4 ↔ G6 F6 | 61 / 71 |
-| 089 | 32 / 21 | 8 / 9 / 10 | — | 22 | 5 Fours, 2 Wands | 36 | 17 / 16 / 17 / 19 / 19 | 16 · 1 · C6 D7 C8 B7 C6 ↔ E5 | 188 / 207 |
+| 087 | 33 / 22 | 11 / 17 / 17 | — | 11 | 1 Six | 33 | — | 11 · 1 · B2 ↔ E1 E2 | 201 / 201 |
+| 088 | 11 / 7 | 3 / 3 / 9 | 11 | 9 | 2 Swords | 11 | — | 3 · 1 · E3 F3 F4 ↔ G6 F6 | 61 / 73 |
+| 089 | 32 / 21 | 8 / 9 / 10 | — | 22 | 5 Fours, 2 Wands | 36 | 17 / 16 / 17 / 19 / 19 | 16 · 1 · C6 D7 C8 B7 C6 ↔ E5 | 188 / 206 |
 | 090 | 31 / 20 | 14 / 20 / 31 | — | 14 | 4 Fives | 31 | — | 12 · 10 · D1 ↔ G3 | 202 / 204 |
-| 091 | 27 / 18 | 18 / 26 / 18 | 27 | 22 | 10 Salt, 9 Sulfur, 2 walls, 6 Threes, 3 Copper | 27 | — | 27 · 1 · C5 ↔ B2 B3 | 195 / 191 |
-| 092 | 26 / 17 | 11 / 20 / 11 | — | 20 | 10 Coins | 26 | — | 11 · 1 · C3 ↔ G3 F3 F4 | 211 / 207 |
+| 091 | 27 / 18 | 18 / 26 / 18 | 27 | 22 | 10 Salt, 9 Sulfur, 2 walls, 6 Threes, 3 Copper | 27 | — | 27 · 1 · C5 ↔ B2 B3 | 197 / 203 |
+| 092 | 26 / 17 | 11 / 20 / 11 | — | 20 | 10 Coins | 26 | — | 11 · 1 · C3 ↔ G3 F3 F4 | 211 / 206 |
 | 093 | 36 / 24 | 20 / 19 / 33 | — | 17 | 3 Salt | 36 | — | 20 · 4 · C6 C5 ↔ E5 F5 | 202 / 184 |
 | 094 | 36 / 24 | 16 / 17 / 16 | — | 24 | 2 Sixes | 36 | — | 19 · 1 · A3 A4 B4 ↔ F3 | 199 / 209 |
-| 095 | 27 / 18 | 14 / 16 / 14 | 27 | — | 4 Salt, 6 Sulfur, 5 Threes | 27 | — | 14 · 9 · D3 ↔ F3 | 211 / 214 |
-| 096 | 36 / 24 | 23 / 26 / 29 | 36 | 35 | 8 Salt, 10 Sulfur, 6 Fours, 3 walls | 36 | — | 23 · 3 · B1 C1 ↔ D3 C3 B3 | 202 / 193 |
-| 097 | 13 / 8 | 6 / 10 / 6 | — | 11 | 2 Salt, 1 Five | 13 | — | 6 · 1 · D4 ↔ B3 | 74 / 72 |
-| 098 | 27 / 18 | 18 / 15 / 25 | — | 25 | 3 Fours | 27 | — | 25 · 2 · C1 B1 B2 ↔ E2 E3 | 198 / 197 |
-| 099 | 32 / 21 | 15 / 15 / 17 | — | 17 | 5 Sixs, 6 Salt | 32 | — | 19 · 1 · E4 E5 ↔ D2 | 211 / 195 |
-| 100 | 29 / 19 | 18 / 20 / 24 | 29 | 20 | 10 Salt, 6 Sulfur, 5 Fours, 5 Copper | 36 | 18 / 13 / 28 | 18 · 1 · F4 F3 E3 ↔ C2 D2 | 208 / 202 |
+| 095 | 27 / 18 | 17 / 11 / 15 | 27 | — | 4 Salt, 6 Sulfur, 5 Threes | 27 | — | 27 · 24 · C5 D5 D6 ↔ F5 | 212 / 210 |
+| 096 | 36 / 24 | 24 / 26 / 20 | 36 | 15 | 8 Salt, 10 Sulfur, 6 Fours, 3 walls | 36 | — | 23 · 1 · C5 C4 ↔ B2 C2 | 209 / 186 |
+| 097 | 13 / 8 | 6 / 10 / 6 | — | 11 | 2 Salt, 1 Five | 13 | — | 6 · 1 · D4 ↔ B3 | 69 / 74 |
+| 098 | 27 / 18 | 18 / 15 / 25 | — | 25 | 3 Fours | 27 | — | 25 · 2 · C1 B1 B2 ↔ E2 E3 | 197 / 200 |
+| 099 | 32 / 21 | 15 / 15 / 17 | — | 17 | 5 Sixes, 6 Salt | 32 | — | 19 · 1 · E4 E5 ↔ D2 | 211 / 195 |
+| 100 | 29 / 19 | 18 / 20 / 24 | 29 | 20 | 10 Salt, 6 Sulfur, 5 Fours, 5 Copper | 36 | 18 / 13 / 28 | 18 · 1 · F4 F3 E3 ↔ C2 D2 | 207 / 200 |
 
 ## Previous replay evidence
 

@@ -97,7 +97,7 @@ extension _ElementRefillSupply on ElementDeal {
         return suit.filledCard(_ranksInRefill[draw % _ranksInRefill.length]);
       }
       final needsBlank =
-          lesson == null &&
+          !_guidedSupply &&
           blanks == 0 &&
           level.goals.keys.any((g) => _owed(g) > 0 && g.numbered);
       if (blanks < blankLimit &&

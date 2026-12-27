@@ -77,7 +77,7 @@ extension _ElementGravity on ElementDeal {
     );
     final ages = {for (final i in survivors) ?destinations?[i]};
     if (stroke.kind == ElementMove.renew) {
-      if (lesson == null) _limitRefills(incoming);
+      if (!_guidedSupply) _limitRefills(incoming);
       _shuffleBoard(ages, incoming);
     }
     if (level.archive) {
@@ -142,7 +142,7 @@ extension _ElementGravity on ElementDeal {
         }
       }
     }
-    if (!shuffled && lesson == null && incoming.any(converted.contains)) {
+    if (!shuffled && !_guidedSupply && incoming.any(converted.contains)) {
       final columns = incoming
           .where(converted.contains)
           .map(size.columnOf)
@@ -196,7 +196,7 @@ extension _ElementGravity on ElementDeal {
       destinations: destinations,
       collect: false,
     );
-    if (shuffled && lesson == null) _limitRefills(drawn);
+    if (shuffled && !_guidedSupply) _limitRefills(drawn);
     formedAt = destinations[formed];
     if (lastSpread == null) {
       for (final entry in destinations.entries) {
@@ -304,6 +304,15 @@ extension _ElementGravity on ElementDeal {
         kind == ElementMove.grow ||
         transmute && !held.contains(path.first)) {
       holes.add(path.first);
+    }
+    if (stains.isNotEmpty && !legacyOpeningRules) {
+      (_inkClears ??= <int>{}).addAll(
+        holes.where(
+          (i) =>
+              board[i] != ElementTile.water &&
+              (kind != ElementMove.make || i != path.last),
+        ),
+      );
     }
     if (escortEnd != null && animal == Companion.foals) {
       final second = path.first == secondFoal;
@@ -459,7 +468,7 @@ extension _ElementGravity on ElementDeal {
         }
       }
     }
-    if (lesson == null && !level.stagedRefills && _repeatedSalt.isNotEmpty) {
+    if (!_guidedSupply && !level.stagedRefills && _repeatedSalt.isNotEmpty) {
       final blocked = incoming.where(
         (i) => _repeatedSalt.contains(i) && board[i].grain,
       );

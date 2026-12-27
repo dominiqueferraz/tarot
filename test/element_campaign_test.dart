@@ -555,11 +555,33 @@ void main() {
     }
   });
 
-  test('varied deals preserve every authored guide', () {
+  test('only compulsory guides fix the opening supply', () {
+    final boards = jsonDecode(source)['puzzles'] as List;
+
     for (final puzzle in catalog.puzzles) {
       final authored = ElementDeal(puzzle);
       final varied = ElementDeal(puzzle, refillSeed: 4310);
       expect(varied.board, authored.board, reason: puzzle.id);
+      if (puzzle.elements.optionalGuide) {
+        final free = PuzzleDefinition.fromSavedBoard(
+          {
+            ...boards[int.parse(puzzle.id) - 1] as Map<String, dynamic>,
+            'lesson': <String>[],
+            'optionalGuide': false,
+          },
+          allowsDiamonds: puzzle.allowsDiamonds,
+          companions: false,
+        );
+        final unguided = ElementDeal(free, refillSeed: 4310);
+        for (final path in authored.level.guide) {
+          expect(varied.play(path), isTrue, reason: puzzle.id);
+          expect(unguided.play(path), isTrue, reason: puzzle.id);
+          expect(varied.board, unguided.board, reason: puzzle.id);
+          expect(varied.progress, unguided.progress, reason: puzzle.id);
+          expect(varied.freeMoves, varied.moves);
+        }
+        continue;
+      }
       for (final path in authored.level.guide) {
         expect(authored.play(path), isTrue, reason: puzzle.id);
         expect(varied.play(path), isTrue, reason: puzzle.id);

@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) · 009 (14 / 17 / 12 moves) · 017 (14 / 24 / 16 moves) · 022 (13 / 11 / 18 moves).
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) · 009 (14 / 17 / 12 moves) · 017 (16 / 13 / 18 moves) · 022 (12 / 24 / 14 / 30 moves).
 
 All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#campaign-pace) can adjust the listed budgets and quotas before play. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 

@@ -34,7 +34,7 @@ The paper texture, suit shapes and ridge use the opening playtest artwork from t
 
 ## Author a puzzle
 
-Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, goals, difficulty, move limit and deterministic supply seed. The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`. It ignores the legacy `par` and `twoStarMoves` fields on 141–160.
+Edit the [element catalog](assets/puzzles/elements.json). Set the opening, scene, text key, goals, difficulty, move limit and deterministic supply seed. The [loader](lib/fool/puzzle_definition.dart) derives both star thresholds from `moves`.
 
 | Board symbols | Meaning |
 |---|---|

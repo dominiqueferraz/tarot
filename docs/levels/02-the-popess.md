@@ -6,7 +6,7 @@ The traveller follows the light at the City Archive into the care of a non-binar
 
 Follow the [archivist’s visual references](../artwork.md#character-references). A sheet rises from the book at 051, opens into a flower at 056 and becomes a staircase at 061. The archivist walks past the arcade at 066, loops the sheet at 071 and faces the mountains at 075. The preview and board share the archivist’s pose. The [paintings](../../lib/fool/chapter_painting.dart) change at 051, 056, 061, 066, 071 and 075.
 
-**Owlet · [winning routes](README.md#companion-playtests).** 051 (11 / 25 / 27 moves) · 058 (17 / 24 / 31 moves) · 064 (19 / 24 / 23 moves) · 070 (17 / 22 / 16 moves).
+**Owlet · [winning routes](README.md#companion-playtests).** 051 (11 / 25 / 27 moves) · 058 (16 / 23 / 23 moves) · 064 (20 / 25 / 23 moves) · 070 (17 / 18 / 16 moves).
 
 ## Authored deals
 
@@ -61,16 +61,16 @@ Every row is an authored playtest. The four suits continue through the supply. N
 | 063 | 36 / 24 | 12 / 12 / 12 | — | 12 | 4 Fours, 3 Salt | 36 | — | 26 · 21 · F5 E5 E4 ↔ C6 | 189 / 197 |
 | 064 | 32 / 21 | 10 / 15 / 10 | — | 10 | 2 Fives | 31 | 20 / 25 / 23 | 21 · 1 · B2 ↔ A5 A6 | 208 / 205 |
 | 065 | 26 / 17 | 12 / 14 / 15 | 26 | 20 | 6 Sulfur, 13 Coins | 26 | — | 12 · 2 · B4 C5 B6 A5 B4 ↔ F1 F2 F3 | 209 / 210 |
-| 066 | 34 / 22 | 16 / 16 / 17 | 34 | 16 | 2 Salt, 6 Sulfur, 4 Twos | 34 | — | 17 · 1 · B2 C2 ↔ D2 D3 | 202 / 195 |
-| 067 | 15 / 10 | 10 / 14 / 12 | — | 14 | 2 Threes, 6 Swords | 15 | — | 12 · 1 · F4 F5 E5 ↔ C1 | 64 / 53 |
+| 066 | 34 / 22 | 12 / 18 / 17 | 34 | 12 | 6 Salt, 7 Sulfur, 5 Twos | 34 | — | 12 · 1 · B2 C2 ↔ D2 D3 | 193 / 198 |
+| 067 | 15 / 10 | 10 / 14 / 12 | — | 14 | 2 Threes, 6 Swords | 15 | — | 12 · 1 · F4 F5 E5 ↔ C1 | 64 / 54 |
 | 068 | 24 / 16 | 10 / 11 / 10 | — | 10 | 5 Fours, 6 Sulfur | 24 | — | 10 · 1 · D3 D4 E4 F4 ↔ D8 D7 D6 | 209 / 219 |
 | 069 | 27 / 18 | 16 / 24 / 22 | 27 | 24 | 8 Salt, 7 Sulfur | 27 | — | 24 · 4 · B1 C1 C2 ↔ A6 A5 | 208 / 201 |
 | 070 | 31 / 20 | 11 / 12 / 12 | — | 12 | 5 Threes, 6 Sulfur | 26 | 17 / 18 / 16 | 18 · 1 · C1 B1 B2 ↔ G6 F6 F5 | 199 / 201 |
-| 071 | 35 / 23 | 12 / 14 / 32 | 35 | 17 | 3 Salt, 7 Sulfur, 2 Fours | 35 | — | 12 · 1 · B2 C2 ↔ F2 | 191 / 202 |
-| 072 | 33 / 22 | 21 / 22 / 25 | — | 21 | 6 Sulfur, 7 Cups | 33 | — | 21 · 1 · C6 C5 D5 ↔ G6 G5 | 203 / 195 |
-| 073 | 24 / 16 | 13 / 14 / 20 | — | 20 | 6 Sulfur, 17 Cups | 24 | — | 13 · 1 · A4 B4 C4 C5 ↔ D6 D5 | 204 / 208 |
+| 071 | 27 / 18 | 17 / 18 / 15 | 27 | 11 | 3 Salt, 7 Sulfur, 3 Fours | 27 | — | 27 · 1 · B2 C2 ↔ F2 | 206 / 224 |
+| 072 | 33 / 22 | 21 / 22 / 25 | — | 21 | 6 Sulfur, 7 Cups | 33 | — | 21 · 1 · C6 C5 D5 ↔ G6 G5 | 202 / 196 |
+| 073 | 24 / 16 | 13 / 14 / 20 | — | 20 | 6 Sulfur, 17 Cups | 24 | — | 13 · 1 · A4 B4 C4 C5 ↔ D6 D5 | 204 / 209 |
 | 074 | 33 / 22 | 17 / 10 / 18 | — | 14 | 5 Fours, 6 Salt, 12 Swords | 33 | — | 14 · 1 · G4 ↔ E7 | 201 / 188 |
-| 075 | 19 / 12 | 8 / 8 / 8 | — | 8 | 4 Threes, 18 Cups | 19 | — | 8 · 1 · A2 B2 B4 A4 A2 ↔ F4 | 134 / 127 |
+| 075 | 19 / 12 | 8 / 8 / 8 | — | 8 | 4 Threes, 18 Cups | 19 | — | 8 · 1 · A2 B2 B4 A4 A2 ↔ F4 | 130 / 123 |
 
 ## Previous replay evidence
 
