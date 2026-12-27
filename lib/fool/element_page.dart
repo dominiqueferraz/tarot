@@ -315,7 +315,7 @@ class _ElementPageState extends State<ElementPage>
   ElementTile? _wheelLesson;
   String? _notice;
   final _awards = <DisplayCard>[];
-  Set<int> _powerHighlights = const {};
+  int? _placedArcanaCell;
   double? _rolledChance;
   Timer? _gaugeTimer, _awardTimer;
   final _awardTooltip = OverlayPortalController();
@@ -402,7 +402,7 @@ class _ElementPageState extends State<ElementPage>
     _feedback.move();
     _playSound(BoardSound.place, layer: SoundLayer.lead);
     setState(() {
-      _powerHighlights = {cell};
+      _placedArcanaCell = cell;
       _wheelLesson = null;
       _showSuggestions = false;
       _showNotice(
@@ -772,7 +772,7 @@ class _ElementPageState extends State<ElementPage>
     if (accepted) {
       _flashAward = false;
       if (_awards.isEmpty) _clearNotice();
-      _powerHighlights = const {};
+      _placedArcanaCell = null;
       _wheelLesson = null;
       if (_showSuggestions &&
           (deal.moves + 1 >= deal.level.suggestions.length ||
@@ -836,12 +836,6 @@ class _ElementPageState extends State<ElementPage>
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
       reward = _rollReserve(action!);
-      if (!guided && !deal.finished && action.kind == ElementMove.transmute) {
-        _powerHighlights = {
-          for (final (i, tile) in deal.board.indexed)
-            if (tile == ElementTile.wild) i,
-        };
-      }
       if (reward == null &&
           landing == null &&
           stain == null &&
@@ -1304,7 +1298,7 @@ class _ElementPageState extends State<ElementPage>
           _flashAward = false;
           _wheelLesson = null;
           _clearNotice();
-          _powerHighlights = const {};
+          _placedArcanaCell = null;
           _rolledChance = null;
           _showSuggestions = _canSuggest;
         });
@@ -2847,9 +2841,7 @@ class _ElementPageState extends State<ElementPage>
                           : DecorationPosition.background,
                       decoration: BoxDecoration(
                         color:
-                            path.isEmpty &&
-                                !resolving &&
-                                _powerHighlights.contains(i)
+                            path.isEmpty && !resolving && _placedArcanaCell == i
                             ? paleGold
                             : highlighted.contains(i) ||
                                   watchedSulfur.contains(i)

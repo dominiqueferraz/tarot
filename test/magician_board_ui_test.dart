@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/artwork.dart';
+import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
@@ -234,6 +235,33 @@ void main() {
     expect(find.byKey(const Key('sulfur-sparks')), findsOneWidget);
     await tester.pumpAndSettle();
     expect(label(before), findsOneWidget);
+  });
+
+  testWidgets('a free Magician drop leaves four wildcards on plain cells', (
+    tester,
+  ) async {
+    final deal = await open(tester, '125');
+    await tester.tapAt(center(tester, deal, deal.size.parseCell('E3')));
+    await tester.pumpAndSettle();
+    final balls = find.descendant(
+      of: find.byKey(const Key('element-board')),
+      matching: find.byWidgetPredicate(
+        (w) => w is ElementGlyph && w.tile == ElementTile.wild,
+      ),
+    );
+    expect(balls, findsNWidgets(4));
+    expect(
+      find.ancestor(
+        of: balls,
+        matching: find.byWidgetPredicate(
+          (w) =>
+              w is DecoratedBox &&
+              w.decoration is BoxDecoration &&
+              (w.decoration as BoxDecoration).color == paleGold,
+        ),
+      ),
+      findsNothing,
+    );
   });
 
   testWidgets('backtracking past a wildcard restores its original shape', (
