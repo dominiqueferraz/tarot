@@ -875,7 +875,7 @@
   "deck": "Deck",
   "emptyDeck": "Earn your first card by clearing level {level}.",
   "@emptyDeck": {"placeholders": {"level": {"type": "int"}}},
-  "trumpAlbum": "Trump album",
+  "trumpAlbum": "Revealed Deck",
   "magicianCard": "The Magician",
   "deckType": "Deck type",
   "marseilleDeck": "Tarot de Marseille",

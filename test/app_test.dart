@@ -1274,6 +1274,7 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip(strings.deck));
         await tester.pumpAndSettle();
+        expect(find.text(strings.trumpAlbum), findsOneWidget);
         expect(
           find.text(strings.emptyDeck(FragmentSeries.fool.reveal)),
           findsOneWidget,

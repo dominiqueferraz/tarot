@@ -29,7 +29,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byTooltip('Deck'));
       await tester.pumpAndSettle();
-      expect(find.text('Trump album'), findsOneWidget);
+      expect(find.text('Revealed Deck'), findsOneWidget);
       expect(
         tester
             .widgetList<CardArtwork>(find.byType(CardArtwork))
@@ -56,7 +56,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('view-fool-journey')));
       await tester.pumpAndSettle();
-      expect(find.text('Trump album'), findsNothing);
+      expect(find.text('Revealed Deck'), findsNothing);
       expect(find.byType(CardArtwork), findsOneWidget);
       expect(
         tester.widget<DisplayCardFace>(find.byType(DisplayCardFace)).card,
