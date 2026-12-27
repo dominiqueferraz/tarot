@@ -240,6 +240,7 @@ class _CampaignPageState extends State<CampaignPage> {
   bool get _ownsPopess => _completed.any((p) => p.awardsPopess);
   bool get _ownsEmpress => _completed.any((p) => p.awardsEmpress);
   bool get _ownsJustice => _completed.any((p) => p.awardsJustice);
+  bool get _ownsWheel => _completed.any((p) => p.awardsWheel);
   bool get _ownsHermit => _completed.any((p) => p.awardsHermit);
   bool get _ownsChariot => _completed.any((p) => p.awardsChariot);
   bool get _ownsLovers => _completed.any((p) => p.awardsLovers);
@@ -257,6 +258,7 @@ class _CampaignPageState extends State<CampaignPage> {
       hasPope: _ownsPope,
       hasJustice: _ownsJustice,
       hasHermit: _ownsHermit,
+      hasWheel: _ownsWheel,
       hasChariot: _ownsChariot,
       hasLovers: _ownsLovers,
       foolAcquired: _ownsFool,
@@ -277,6 +279,7 @@ class _CampaignPageState extends State<CampaignPage> {
       DisplayCard.pope => !_ownsPope,
       DisplayCard.justice => !_ownsJustice,
       DisplayCard.hermit => !_ownsHermit,
+      DisplayCard.wheelOfFortune => !_ownsWheel,
       DisplayCard.chariot => !_ownsChariot,
       DisplayCard.lovers => !_ownsLovers,
       _ => false,
@@ -435,6 +438,8 @@ class _CampaignPageState extends State<CampaignPage> {
     final Future<void> Function(BuildContext)? reward =
         firstClear && puzzle.awardsJustice
         ? showJusticeAward
+        : firstClear && puzzle.awardsWheel
+        ? showWheelAward
         : firstClear && puzzle.awardsHermit
         ? showHermitAward
         : firstClear && puzzle.awardsChariot
@@ -475,6 +480,7 @@ class _CampaignPageState extends State<CampaignPage> {
             if (_ownsChariot) ElementTile.chariot,
             if (_ownsJustice) ElementTile.justice,
             if (_ownsHermit) ElementTile.hermit,
+            if (_ownsWheel) ElementTile.wheel,
           ],
           onClear: cleared,
           onSound: widget.audio?.playEffect,
@@ -642,9 +648,17 @@ class _CampaignPageState extends State<CampaignPage> {
                                     strings.hermitCard,
                                     strings.hermitChapter,
                                   ),
+                                if (puzzles.any((p) => p.scene.isWheel))
+                                  (
+                                    DisplayCard.wheelOfFortune,
+                                    strings.wheelOfFortuneCard,
+                                    strings.wheelChapter,
+                                  ),
                               ];
                               final scene = puzzles[index].scene;
-                              final card = scene.isHermit
+                              final card = scene.isWheel
+                                  ? DisplayCard.wheelOfFortune
+                                  : scene.isHermit
                                   ? DisplayCard.hermit
                                   : scene.isJustice
                                   ? DisplayCard.justice
@@ -771,7 +785,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final bend = route.bendAfter(index - 1);
     final height = math.min(
       route.phaseSpacing * .85,
-      art == Art.walkingLovers || art == Art.walkingHermit
+      art == Art.walkingWheel ||
+              art == Art.walkingLovers ||
+              art == Art.walkingHermit
           ? route.width * .27 / art.rasterSize.aspectRatio
           : route.width * .41,
     );
@@ -1018,6 +1034,7 @@ class _IllustratedRoute {
     PuzzleScene.foundry121: Art.walkingPope,
     PuzzleScene.justice181: Art.walkingJustice,
     PuzzleScene.hermit201: Art.walkingHermit,
+    PuzzleScene.wheel221: Art.walkingWheel,
     PuzzleScene.chariot161: Art.walkingChariot,
     PuzzleScene.lovers141: Art.walkingLovers,
   };

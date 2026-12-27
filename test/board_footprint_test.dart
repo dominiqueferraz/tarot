@@ -44,7 +44,7 @@ void main() {
         }
         previous = asset;
       }
-      expect(assets, hasLength(54));
+      expect(assets, hasLength(59));
     },
   );
 
@@ -53,6 +53,8 @@ void main() {
     () async {
       final assets = {
         Art.walkingHermit.path: Art.walkingHermit.rasterSize,
+        Art.walkingWheel.path: Art.walkingWheel.rasterSize,
+        ChapterPainting.wheel.pathAsset: const Size(1024, 2048),
         ChapterPainting.hermit.pathAsset: const Size(1024, 2048),
         Art.walkingJustice.path: Art.walkingJustice.rasterSize,
         Art.magpie.path: Art.magpie.rasterSize,
@@ -79,6 +81,11 @@ void main() {
           211,
           216,
           220,
+          221,
+          226,
+          231,
+          236,
+          240,
         ]) ...{
           ChapterPainting.forLevel(level)!.asset(level): const Size(2732, 1366),
           for (final wide in [false, true])

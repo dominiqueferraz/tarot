@@ -246,6 +246,7 @@ void main() {
       ElementTile.chariot,
       ElementTile.justice,
       ElementTile.hermit,
+      ElementTile.wheel,
     ];
     for (final (index, chapter) in [
       (3, ElementTile.popessRow),
@@ -256,6 +257,7 @@ void main() {
       (8, ElementTile.chariot),
       (9, ElementTile.justice),
       (10, ElementTile.hermit),
+      (11, ElementTile.wheel),
     ]) {
       final reserve = ArcanaReserve(
         saved: saved,
@@ -274,6 +276,7 @@ void main() {
       '96',
       '2',
       '3',
+      '1',
       '1',
       '1',
       '1',
@@ -358,10 +361,7 @@ void main() {
           isNotNull,
           reason: '${puzzle.id} requires a verified clear',
         );
-        final route = saved!
-            .split(';')
-            .map((step) => step.split(' ').map(puzzle.size.parseCell).toList())
-            .toList();
+        final route = saved!.split(';');
         for (final card in [
           ElementTile.fool,
           ElementTile.magician,
@@ -373,6 +373,7 @@ void main() {
           if (int.parse(puzzle.id) >= 171) ElementTile.chariot,
           if (int.parse(puzzle.id) >= 191) ElementTile.justice,
           if (int.parse(puzzle.id) >= 211) ElementTile.hermit,
+          if (int.parse(puzzle.id) >= 231) ElementTile.wheel,
         ]) {
           final opening = ElementDeal(puzzle);
           if (!ArcanaReserve.supports(opening, card)) {
@@ -402,7 +403,11 @@ void main() {
               prefix = guided + seed % max(1, route.length - guided);
             }
             for (final step in route.take(prefix)) {
-              expect(deal.play(step), isTrue, reason: puzzle.id);
+              expect(
+                deal.play(step.split(' ').map(deal.size.parseCell).toList()),
+                isTrue,
+                reason: puzzle.id,
+              );
             }
             int? pickPip() {
               final pips = [
@@ -444,6 +449,8 @@ void main() {
                   .where((a) => a.resolutions.any((w) => w.echoOrigin != null))
                   .firstOrNull;
               if (trigger == null || !deal.play(trigger.path)) continue;
+            } else if (card == ElementTile.wheel) {
+              if (!deal.play(List.filled(seed.isEven ? 2 : 3, cell))) continue;
             } else if (!deal.play([cell])) {
               continue;
             }

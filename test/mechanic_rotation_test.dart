@@ -28,6 +28,10 @@ Set<String> mechanics(ElementLevel level) {
     if (level.hasGold) 'gold',
     if (level.hasLead) 'lead',
     if (level.hasPhosphorus) 'phosphorus',
+    if (level.hasAntimony) 'antimony',
+    if (tiles.contains(ElementTile.wheel)) 'wheel',
+    if (tiles.contains(ElementTile.shield)) 'shield',
+    if (tiles.contains(ElementTile.cogwheel)) 'cogwheel',
     if (tiles.any((t) => t.stamped)) 'stamp',
     if (tiles.contains(ElementTile.cracked)) 'cracked',
     if (level.presses.isNotEmpty) 'press',
@@ -71,6 +75,32 @@ void main() {
   };
   final rotation = [for (final mix in mixes) mix.difference(arcana)];
   final core = [for (final mix in mixes) mix.difference(variants)];
+  test('tutorials use trumps only on their own debut', () {
+    for (final puzzle in puzzles) {
+      final level = puzzle.elements;
+      final steps = level.guide.isEmpty ? level.suggestions : level.guide;
+      if (steps.isEmpty) continue;
+      final allowed = {
+        for (final row in registry)
+          if (row[2] == 'arcana' && row[1] == puzzle.id) row.first,
+      };
+      void check(ElementTile tile) {
+        final name = tile.popess ? 'popess' : tile.name;
+        if (arcana.contains(name)) {
+          expect(allowed, contains(name), reason: puzzle.id);
+        }
+      }
+
+      level.opening.forEach(check);
+      final deal = ElementDeal(puzzle);
+      for (final step in steps) {
+        for (final cell in step) {
+          check(deal.board[cell]);
+        }
+        expect(deal.play(step), isTrue, reason: puzzle.id);
+      }
+    }
+  });
   test('all board families and ranks have a schedule before authoring', () {
     final plan = readTable('mechanic-plan');
     expect(plan, hasLength(puzzles.length));
@@ -251,6 +281,42 @@ void main() {
     }
   });
 
+  test('directional obstacles follow Ink at thirty-level intervals', () {
+    var previous = mixes.indexWhere((m) => m.contains('ink'));
+    for (final piece in [ElementTile.shield, ElementTile.cogwheel]) {
+      final debut = mixes.indexWhere((m) => m.contains(piece.name));
+      expect(debut - previous, 30, reason: piece.name);
+      previous = debut;
+      final level = puzzles[debut].elements;
+      expect(level.suggestions, hasLength(piece == ElementTile.shield ? 1 : 2));
+      expect(puzzles[debut + 1].elements.suggestions, isEmpty);
+      expect(puzzles[debut + 1].elements.guide, isEmpty);
+    }
+  });
+
+  test('a winning route breaks each directional obstacle', () {
+    for (final puzzle in puzzles.where((p) => p.elements.facing.isNotEmpty)) {
+      final d = ElementDeal(puzzle);
+      final runs = elementReplays[puzzle.id]!;
+      final route =
+          runs['directional'] ?? runs['clockwise'] ?? runs['clear']!;
+      final steps = route.split(';');
+      final suggestions = puzzle.elements.suggestions;
+      for (final (i, step) in steps.indexed) {
+        final path = step.split(' ').map(d.size.parseCell).toList();
+        if (i < suggestions.length) {
+          expect(path, suggestions[i], reason: puzzle.id);
+        }
+        expect(d.play(path), isTrue, reason: '${puzzle.id} $step');
+        if (i + 1 == suggestions.length) {
+          expect(d.facing, isEmpty, reason: puzzle.id);
+        }
+      }
+      expect(d.facing, isEmpty, reason: puzzle.id);
+      expect(d.won, isTrue, reason: puzzle.id);
+    }
+  });
+
   test('returning metals react on the reference clears', () {
     for (final (id, metals) in [
       ('170', {ElementTile.tin}),
@@ -326,26 +392,30 @@ void main() {
     }
   });
 
-  test('each chapter after the Fool teaches its first mechanic on deal two', () {
-    for (final (first, name) in [
-      (25, 'sulfur'),
-      (51, 'mercury'),
-      (76, 'copper'),
-      (101, 'iron'),
-      (121, 'tin'),
-      (141, 'silver'),
-      (161, 'lead'),
-      (181, 'gold'),
-      (201, 'phosphorus'),
-    ]) {
-      expect(mixes[first - 1], contains('companion'));
-      expect(mixes[first - 1], isNot(contains(name)));
-      expect(mixes[first], contains(name));
-      expect(puzzles[first].elements.guide, isNotEmpty);
-      expect(mixes[first + 1], contains(name));
-      expect(puzzles[first + 1].elements.guide, isEmpty);
-    }
-  });
+  test(
+    'each chapter after the Fool teaches its first mechanic on deal two',
+    () {
+      for (final (first, name) in [
+        (25, 'sulfur'),
+        (51, 'mercury'),
+        (76, 'copper'),
+        (101, 'iron'),
+        (121, 'tin'),
+        (141, 'silver'),
+        (161, 'lead'),
+        (181, 'gold'),
+        (201, 'phosphorus'),
+        (221, 'antimony'),
+      ]) {
+        expect(mixes[first - 1], contains('companion'));
+        expect(mixes[first - 1], isNot(contains(name)));
+        expect(mixes[first], contains(name));
+        expect(puzzles[first].elements.guide, isNotEmpty);
+        expect(mixes[first + 1], contains(name));
+        expect(puzzles[first + 1].elements.guide, isEmpty);
+      }
+    },
+  );
 
   test('second exposure follows each new board mechanic', () {
     for (final name in rotation.expand((m) => m).toSet().difference({

@@ -1,6 +1,8 @@
 part of 'element_page.dart';
 
 enum _CompanionSprite {
+  squirrel(Rect.fromLTRB(0, 0, 100, 100)),
+  clockNest(Rect.fromLTRB(0, 0, 100, 100)),
   foal(Rect.fromLTRB(0, 0, 512, 512)),
   carriage(Rect.fromLTRB(0, 0, 512, 512)),
   foalPair(Rect.fromLTRB(512, 0, 1024, 512)),
@@ -102,6 +104,10 @@ enum _CompanionSprite {
   };
 
   void drawMotion(Canvas canvas, ui.Image sheet, int frame) {
+    if (this == squirrel) {
+      _drawSquirrel(canvas, leaping: frame == 22);
+      return;
+    }
     if (this == moth) {
       _drawMoth(canvas, folded: frame == 21);
       return;
@@ -134,11 +140,15 @@ enum _CompanionSprite {
       applyBoxFit(BoxFit.contain, source.size, Size.square(extent)).destination;
 
   void draw(Canvas canvas, ui.Image sheet, Offset center, double extent) {
-    if (this == moth || this == lamp) {
+    if (this == moth || this == lamp || this == squirrel || this == clockNest) {
       canvas.save();
       canvas.translate(center.dx, center.dy);
       canvas.scale(extent / 100);
-      if (this == moth) {
+      if (this == squirrel) {
+        _drawSquirrel(canvas);
+      } else if (this == clockNest) {
+        _drawClockNest(canvas);
+      } else if (this == moth) {
         _drawMoth(canvas);
       } else {
         _drawLamp(canvas);
@@ -162,6 +172,7 @@ enum _CompanionSprite {
 
 extension _CompanionIllustration on Companion {
   _CompanionSprite get figure => switch (this) {
+    Companion.squirrel => _CompanionSprite.squirrel,
     Companion.magpie => _CompanionSprite.magpie,
     Companion.moth => _CompanionSprite.moth,
     Companion.puppy => _CompanionSprite.puppy,
@@ -174,6 +185,7 @@ extension _CompanionIllustration on Companion {
     Companion.serpents => _CompanionSprite.blush,
   };
   _CompanionSprite get shelter => switch (this) {
+    Companion.squirrel => _CompanionSprite.clockNest,
     Companion.magpie => _CompanionSprite.magpieNest,
     Companion.moth => _CompanionSprite.lamp,
     Companion.puppy => _CompanionSprite.house,
@@ -235,4 +247,119 @@ class _FoalProfile extends CustomClipper<Path> {
 
   @override
   bool shouldReclip(_FoalProfile oldClipper) => dark != oldClipper.dark;
+}
+
+void _drawSquirrel(Canvas canvas, {bool leaping = false}) {
+  final ink = Paint()
+    ..color = const Color(0xff4a2c25)
+    ..strokeWidth = 3.6
+    ..strokeJoin = StrokeJoin.round
+    ..strokeCap = StrokeCap.round
+    ..style = PaintingStyle.stroke;
+  final paint = Paint();
+  const fur = Color(0xffbc763e);
+  const cream = Color(0xffffebbb);
+  void draw(Path path, Color color) {
+    canvas.drawPath(path, paint..color = color);
+    canvas.drawPath(path, ink);
+  }
+
+  canvas.save();
+  if (leaping) canvas.rotate(.24);
+  draw(
+    Path()
+      ..moveTo(-11, 32)
+      ..cubicTo(-58, 25, -52, -46, -22, -42)
+      ..cubicTo(-3, -40, -5, -17, -19, -17)
+      ..cubicTo(-35, -17, -29, 13, -8, 16)
+      ..close(),
+    fur,
+  );
+  canvas.drawPath(
+    Path()
+      ..moveTo(-26, 17)
+      ..quadraticBezierTo(-49, -23, -24, -33),
+    ink..color = cream,
+  );
+  ink.color = const Color(0xff4a2c25);
+  draw(
+    Path()
+      ..moveTo(-22, 25)
+      ..cubicTo(-28, 5, 3, 2, 6, -22)
+      ..lineTo(28, -10)
+      ..cubicTo(23, 13, 7, 15, 4, 30)
+      ..lineTo(14, 33)
+      ..quadraticBezierTo(18, 40, 4, 40)
+      ..lineTo(-14, 40)
+      ..close(),
+    fur,
+  );
+  for (final x in [0.0, 6.3, 12.6]) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(-18 + x, 21)
+        ..cubicTo(-16 + x, 9, 5 + x, 4, 8 + x, -16),
+      ink..color = cream,
+    );
+  }
+  ink.color = const Color(0xff4a2c25);
+  draw(
+    Path()
+      ..moveTo(5, -21)
+      ..quadraticBezierTo(-6, -49, 14, -35)
+      ..quadraticBezierTo(33, -43, 46, -20)
+      ..quadraticBezierTo(32, -4, 10, -11)
+      ..close(),
+    fur,
+  );
+  canvas.drawCircle(const Offset(28, -25), 5, paint..color = ink.color);
+  canvas.drawCircle(const Offset(29, -26), 1.6, paint..color = Colors.white);
+  canvas.drawCircle(const Offset(44, -20), 3.8, paint..color = ink.color);
+  draw(
+    Path()
+      ..moveTo(18, 0)
+      ..lineTo(leaping ? 44 : 32, leaping ? -4 : 6)
+      ..quadraticBezierTo(leaping ? 48 : 38, 14, 13, 10),
+    cream,
+  );
+  canvas.restore();
+}
+
+void _drawClockNest(Canvas canvas) {
+  final ink = Paint()
+    ..color = const Color(0xff633a2d)
+    ..strokeWidth = 4
+    ..style = PaintingStyle.stroke
+    ..strokeJoin = StrokeJoin.round;
+  final fill = Paint()..color = const Color(0xfff9c868);
+  canvas.drawCircle(const Offset(0, -7), 36, fill);
+  canvas.drawCircle(const Offset(0, -7), 36, ink);
+  canvas.drawCircle(
+    const Offset(0, -7),
+    29,
+    fill..color = const Color(0xff574666),
+  );
+  canvas.drawPath(
+    Path()
+      ..moveTo(0, -29)
+      ..lineTo(0, -6)
+      ..lineTo(17, -15),
+    ink..color = const Color(0xffffdc85),
+  );
+  final nest = Path()
+    ..moveTo(-45, 8)
+    ..quadraticBezierTo(0, 20, 45, 8)
+    ..quadraticBezierTo(37, 42, 0, 43)
+    ..quadraticBezierTo(-37, 42, -45, 8)
+    ..close();
+  canvas.drawPath(nest, fill..color = const Color(0xffba7141));
+  canvas.drawPath(nest, ink..color = const Color(0xff633a2d));
+  for (final sign in [-1.0, 1.0]) {
+    canvas.drawPath(
+      Path()
+        ..moveTo(-44 * sign, 17)
+        ..quadraticBezierTo(-18 * sign, 26, 22 * sign, 33),
+      ink,
+    );
+  }
 }

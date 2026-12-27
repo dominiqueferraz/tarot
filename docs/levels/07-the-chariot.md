@@ -2,7 +2,7 @@
 
 The Charioteer loads the ingots, brings the foals together and carries the map to the ship. [Schedule](../campaign.md#playable-chariot-schedule) · [Mechanics](../mechanics.md#playable-harbour-road) · [Advance](../trumps.md#the-chariot-in-the-element-campaign)
 
-**Foals · [winning routes](README.md#companion-playtests).** 161 (8 / 9 / 24 moves) · 168 (18 / 15 / 21 moves) · 174 (13 / 24 / 12 moves) · 178 (11 / 12 / 14 moves).
+**Foals · [winning routes](README.md#companion-playtests).** 161 (8 / 9 / 24 moves) · 168 (18 / 15 / 21 moves) · 174 (13 / 24 / 12 moves) · 178 (12 / 8 / 7 moves).
 
 ## Authored deals
 
@@ -25,8 +25,8 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 173 · Bronze Fittings. Repair the wheel rims. | Practice | Lead, Sulfur, Swords | Chariot | A4–C4–C5–A5–A4 clears a rectangle. H2 scores 2 Sulfur. Slide H5 → G6. |
 | 174 · The Signal Mirror. Guide the team to the lookout. | Reprise | Both foals, Sulfur, Cups | Chariot | Harness both foals beside D5. Start with A3–B3–C3–D3–D4 or clear space first. |
 | 175 · The Customs House. Get the cargo through customs. | Hard | Sulfur, Wands | Chariot, Magician | B7 scores 2 Sulfur. B2–F2–F5–B5–B2 clears a rectangle. |
-| 176 · Coastal Road. Catch the lighthouse beam. | Reprise | Copper, Salt, Swords | Magician, Popess | G6 scores 1 Sword. F5–F6 scores 2 Swords. Slide C3 → D4. |
-| 177 · The Last Hill. Clear the descent to the sea. | Combination | Salt, Sulfur | Magician, Popess | D5 scores 1 Sulfur. C3–C4 opens a lane. |
+| 176 · Coastal Road. Catch the lighthouse beam. | Shield debut | Copper, Salt, Swords | — | Tap the Two at G6 to break the Shield at H6 from the left. F5–F6 scores 2 Swords and leaves the Shield intact. Slide C3 → D4. |
+| 177 · The Last Hill. Clear the descent to the sea. | Shield practice | Salt, Sulfur | Magician, Popess | D5 breaks the Shield at G5 and scores 1 Sulfur. C3–C4 opens a lane. |
 | 178 · Side by Side. Hitch the team for the last mile. | Combination | Both foals, Lead, Salt, Sulfur, Cups | Chariot | Take the Chariot before guiding the foals or clear the lower lane and keep the power. Avoid cutting the final approach to the harness. |
 | 179 · The Shipyard. Supply the shipwrights. | Reprise | Tin, Coins | Empress, Magician | B4–D4–D7–B7–B4 scores 13 Coins. D3–C3 opens a lane. Press A1, Wand stamp F4, cracked blank E7. |
 | 180 · The Map Case. Deliver the map to the captain. | Finale | Copper, Sulfur | Fool | G7 renews the board. E3–G3–G6–E6–E3 clears a rectangle. Slide A6 → B7. |
@@ -52,11 +52,13 @@ The [catalog](../../assets/puzzles/elements.json) sets the supply and limits. Th
 | 173 | 24 / 16 | 14 / 15 / 23 | — | 23 | 2 Sulfur | 24 | — | 14 · 2 · H4 ↔ B7 A7 | 204 / 211 |
 | 174 | 24 / 16 | 7 / 7 / 17 | — | 7 | 6 Sulfur, 17 Cups | 24 | 13 / 24 / 12 | 13 · 1 · E7 E6 F6 F5 ↔ D2 E3 D4 C3 D2 | 218 / 216 |
 | 175 | 21 / 14 | 6 / 21 / 11 | 21 | 21 | 4 Sulfur, 19 Wands | 21 | — | 6 · 4 · F3 F2 G2 G1 ↔ E2 D2 | 127 / 138 |
-| 176 | 34 / 22 | 17 / 11 / 25 | — | 18 | 4 Copper, 6 Salt | 34 | — | 17 · 2 · A1 B1 ↔ G4 H4 | 199 / 192 |
-| 177 | 32 / 21 | 15 / 8 / 8 | — | 8 | 6 Salt, 6 Sulfur | 32 | — | 5 · 2 · F1 G1 ↔ A1 B1 | 209 / 206 |
-| 178 | 36 / 24 | 7 / 4 / 7 | — | 10 | 3 Lead, 5 Salt, 5 Sulfur | 27 | 13 / 10 / 8 | 10 · 1 · F5 ↔ B6 | 210 / 204 |
-| 179 | 24 / 16 | 11 / 7 / 12 | — | 7 | 6 Tin, 27 Coins | 24 | — | 11 · 1 · E6 E5 F5 ↔ A7 B7 | 207 / 198 |
-| 180 | 24 / 16 | 8 / 11 / 13 | — | 11 | 10 Copper, 6 Sulfur | 24 | — | 10 · 6 · D2 E2 ↔ A4 A5 | 207 / 220 |
+| 176 | 31 / 20 | 10 / 10 / 8 | — | 10 | 6 Copper, 3 Salt, 6 Swords | 31 | — | 10 · 5 · F6 F5 ↔ E1 | 220 / 198 |
+| 177 | 32 / 21 | 8 / 29 / 21 | — | 8 | 3 Salt | 32 | — | 6 · 2 · F1 G1 ↔ C5 C6 | 204 / 216 |
+| 178 | 36 / 24 | 7 / 4 / 7 | — | 10 | 3 Lead, 5 Salt, 5 Sulfur | 35 | 12 / 8 / 7 | 8 · 1 · F5 ↔ B6 | 195 / 207 |
+| 179 | 24 / 16 | 11 / 7 / 12 | — | 7 | 6 Tin, 27 Coins | 24 | — | 11 · 1 · E6 E5 F5 ↔ A7 B7 | 207 / 196 |
+| 180 | 24 / 16 | 8 / 11 / 13 | — | 11 | 10 Copper, 6 Sulfur | 24 | — | 10 · 6 · D2 E2 ↔ A4 A5 | 212 / 220 |
+
+The [Shield routes](../../test/chariot_replays.dart) break the Shield on the first move and win in 10 moves at 176 and 29 at 177. On 177 saving the Popess wins in 8 moves. Spending or saving the Magician wins in 6 or 29 moves.
 
 ## Previous replay evidence
 

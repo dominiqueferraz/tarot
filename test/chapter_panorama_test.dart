@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:ui';
 
+import 'package:flutter/painting.dart' show HSLColor;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
@@ -13,7 +14,7 @@ void main() {
     () {
       expect(
         ChapterPanorama.values.map((scene) => scene.assetFor(false)).toSet(),
-        hasLength(54),
+        hasLength(59),
       );
       for (final chapter in ChapterPainting.values) {
         for (int level = chapter.first; level <= chapter.last; level++) {
@@ -27,6 +28,33 @@ void main() {
       }
     },
   );
+
+  test('the Wheel keeps the apricot wash distinct from clay and saffron', () {
+    const wheel = ChapterPainting.wheel;
+    final clay = HSLColor.fromColor(ChapterPainting.fool.tint).hue;
+    final saffron = HSLColor.fromColor(ChapterPainting.justice.tint).hue;
+    for (final color in [
+      wheel.tint,
+      wheel.mist,
+      wheel.sky,
+      wheel.ground,
+      wheel.accent,
+      for (final scene in ChapterPanorama.values)
+        if (scene.chapter == wheel) scene.paperColor,
+    ]) {
+      expect(
+        HSLColor.fromColor(color).hue,
+        inExclusiveRange(clay, saffron),
+        reason: color.toString(),
+      );
+    }
+    for (final foreground in [wheel.ink, wheel.accent]) {
+      final contrast =
+          (wheel.tint.computeLuminance() + .05) /
+          (foreground.computeLuminance() + .05);
+      expect(contrast, greaterThanOrEqualTo(4.5));
+    }
+  });
 
   test('launch crops fill the frame and keep figures above replay stars', () {
     for (final scene in ChapterPanorama.values) {
@@ -245,7 +273,7 @@ void main() {
           image.dispose();
         }
       }
-      expect(assets, hasLength(108));
+      expect(assets, hasLength(118));
     },
   );
 

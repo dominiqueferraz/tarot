@@ -46,7 +46,7 @@ Future<void> main(List<String> args) async {
   }
   final misses = <String>[];
   stdout.writeln(
-    'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses',
+    'level,group,authored_tier,compulsory_moves,move_limit,target_pct,lower_pct,upper_pct,first_wins,holdout_wins,attempts,clear_pct,status,confirmed,median_win_moves,three_star_wins,unfinished_on_losses,two_star_wins,quick_wins',
   );
   for (final (i, puzzle) in puzzles.indexed) {
     final target = CampaignTarget.forPuzzle(puzzle);
@@ -88,6 +88,8 @@ Future<void> main(List<String> args) async {
           if (sample.away > 0) 'animal=${sample.away}',
           ...goals.map((e) => '${e.key.name}=${e.value}'),
         ].join(' '),
+        sample.twoStars,
+        sample.turns.where((n) => n <= 4).length,
       ].join(','),
     );
   }

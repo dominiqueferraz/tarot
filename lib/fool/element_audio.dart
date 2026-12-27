@@ -15,6 +15,7 @@ extension ElementAudio on CascadeSounds {
     final opening = switch (move.kind) {
       ElementMove.rectangle => BoardSound.shape,
       ElementMove.diamond => BoardSound.diamond,
+      ElementMove.tap when start == ElementTile.antimony => BoardSound.crystal,
       ElementMove.tap => BoardSound.card,
       ElementMove.crackFire => BoardSound.crack,
       ElementMove.make =>
@@ -38,6 +39,7 @@ extension ElementAudio on CascadeSounds {
             : BoardSound.sweepColumn,
       ElementMove.equalize || ElementMove.grow => BoardSound.grow,
       ElementMove.order => BoardSound.order,
+      ElementMove.revolution => BoardSound.turn,
       ElementMove.solitude => BoardSound.silver,
       ElementMove.advance => BoardSound.advance,
       ElementMove.attract => BoardSound.attraction,
@@ -209,6 +211,7 @@ class CompanionSounds {
     Companion.puppy => BoardSound.puppyBark,
     Companion.kitten => BoardSound.kittenMeow,
     Companion.magpie => BoardSound.magpieCall,
+    Companion.squirrel => BoardSound.crystal,
     Companion.moth => BoardSound.mothArrival,
     Companion.owlet => BoardSound.owlHoot,
     Companion.eaglet => BoardSound.eagleCall,
@@ -228,6 +231,7 @@ class CompanionSounds {
       Companion.puppy => (BoardSound.pawStep, .76, 0),
       Companion.kitten => (BoardSound.pawStep, .72, 5),
       Companion.magpie => (BoardSound.wingBeat, .43, 6),
+      Companion.squirrel => (BoardSound.pawStep, .68, 10),
       Companion.moth => (BoardSound.wingBeat, .36, 11),
       Companion.owlet => (BoardSound.wingBeat, .38, 3),
       Companion.eaglet => (BoardSound.wingBeat, .67, -4),

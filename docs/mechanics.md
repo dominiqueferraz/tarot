@@ -294,6 +294,26 @@ A crystal also takes a hit when a piece immediately above, below or beside it cl
 
 **Solitude.** Tap the lantern. Before anything falls, find every ordinary pip free of roots and Ink with no pip of the same suit directly above, below or beside it. Numbered cards, wildcards and diagonals do not pair a pip. Clear all selected pips together for normal credit and spend the lantern and one move. If none qualify, keep both. [Award](trumps.md#the-hermit-in-the-element-campaign)
 
+## Wheel of Fortune design
+
+The playable clock tower follows the lighthouse. The [ranked Wheel](trumps.md) has its own design.
+
+**Palm squirrel.** Follow the [companion rules](#companion-goals) to its nest. From the squirrel, trace one suit along a single row or column. Keep the same direction through the final step into the nest. Lift and spend another move to turn or change suits. An adjacent squirrel can step directly home. Ordinary card traces can still bend. After an escape, the opening trace towards the nest must also be straight. An earlier saved squirrel deal retains its original turns and move limit until restart.
+
+**Antimony.** Tap a crystal for one move or hit it with an effect. It clears itself and fires straight up the screen, striking the first fixed barrier from below. A gap ends the shot. Other crystals in its path fire in the same wave. Numbered cards caught by the blast fire after the fall. Blanks and trumps survive. Antimony does not join traces. Advance and Purification can trigger it.
+
+**Revolution.** Choose clockwise or counterclockwise to spend the Wheel and one move. Dismissing the choice costs nothing. Rotate the entire board a quarter turn, including gaps, fixed obstacles, companions and their destinations. Rectangular boards exchange width and height. Keep the new orientation for the rest of the deal, including after a save. Resolve gravity towards the screen bottom and refill from the top. Lead exits below. Numbered effects, powers and Antimony keep their screen directions.
+
+### Directional obstacles
+
+[Shields](campaign.md#playable-chariot-schedule) and [Cogwheels](campaign.md#playable-hermit-schedule) each occupy a fixed cell. The arrow points into the vulnerable side. A hit needs a source directly in line with the opening. Side, diagonal and directionless hits are absorbed.
+
+**Shields.** A hit on the reinforced face stops there. A hit from behind breaks the shield. Its facing changes only when the board turns.
+
+**Cogwheels.** A hit clears a cogwheel only if it enters through the missing tooth. The other teeth absorb the hit. After every paid move, turn the opening of each surviving cogwheel 90° clockwise once, after the last cascade. All waves of a chain see the same opening. Reserve placement and cancelled gestures leave it alone.
+
+Revolution turns both obstacles with the board first. Because Revolution costs a move, each surviving cogwheel then takes its usual quarter turn. The shield keeps its new facing.
+
 ## The core in one page
 
 The following section describes the proposed ranked design. The playable campaign uses the chapter rules above.
@@ -500,4 +520,4 @@ Each uses its own debut slot. [Schedule](campaign.md#schedule)
 
 ## Build status
 
-The [campaign](../assets/puzzles/elements.json) runs from the Fool through the Hermit, levels 001–220. See the [playable schedules](campaign.md#schedule) for introductions and the [chapter notes](levels/README.md) for replay evidence.
+The [campaign](../assets/puzzles/elements.json) runs from the Fool through Wheel of Fortune, levels 001–240. See the [playable schedules](campaign.md#schedule) for introductions and the [chapter notes](levels/README.md) for replay evidence.

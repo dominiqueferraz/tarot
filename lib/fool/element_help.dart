@@ -2,7 +2,8 @@ part of 'element_page.dart';
 
 class _HelpMove {
   _HelpMove(ElementDeal deal, this.stroke)
-    : puzzle = deal.puzzle,
+    : puzzle = deal.puzzle.oriented(deal.level, deal.masked),
+      beforeFacing = Map.of(deal.facing),
       before = List.of(deal.board),
       ink = InkPool(deal.size, deal.stains, deal.inkWarnings),
       beforeRoots = Set.of(deal.rooted),
@@ -17,6 +18,8 @@ class _HelpMove {
           cell: deal.wallStrengthAt(cell),
       } {
     deal.play(stroke.path);
+    afterPuzzle = deal.puzzle.oriented(deal.level, deal.masked);
+    afterFacing = Map.of(deal.facing);
     after = List.of(deal.board);
     afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
@@ -26,7 +29,10 @@ class _HelpMove {
     };
     falls = Map.of(deal.fallRows);
   }
+  final Map<int, int> beforeFacing;
+  late final Map<int, int> afterFacing;
   final PuzzleDefinition puzzle;
+  late final PuzzleDefinition afterPuzzle;
   final ElementStroke stroke;
   final InkPool ink;
   final List<ElementTile> before;
@@ -71,7 +77,7 @@ class _HelpMove {
                 (t) => t != ElementTile.nugget,
               ))
             HelpMechanic.elementBlastBlank,
-          if (action.kind == ElementMove.tap)
+          if (action.kind == ElementMove.tap && tile.numbered)
             switch (tile.rank) {
               2 => HelpMechanic.elementTwo,
               3 => HelpMechanic.elementThree,
@@ -120,6 +126,9 @@ class _HelpMove {
           if (puzzle.textKey == PuzzleTextKey.chariot161)
             HelpMechanic.elementLead,
           if (action.kind == ElementMove.equalize) HelpMechanic.elementEqualize,
+          if (tile == ElementTile.antimony) HelpMechanic.elementAntimony,
+          if (action.kind == ElementMove.revolution)
+            HelpMechanic.elementRevolution,
           if (action.kind == ElementMove.solitude) HelpMechanic.elementSolitude,
           if (puzzle.textKey == PuzzleTextKey.hermit201)
             HelpMechanic.elementPhosphorus,
@@ -189,6 +198,14 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
+        for (final topic in const [
+          HelpMechanic.elementShield,
+          HelpMechanic.elementCogwheel,
+        ]) {
+          if (debuts[topic] == puzzle) {
+            examples.putIfAbsent(topic, () => []).add(move);
+          }
+        }
         if (deal.level.triangles.isNotEmpty) {
           examples.putIfAbsent(HelpMechanic.elementSlide, () => [move]);
         } else if (move.before[path.last].stamped) {
@@ -205,6 +222,9 @@ class _HelpMove {
       final puzzle = debuts[topic];
       if (puzzle == null) continue;
       final deal = ElementDeal(puzzle);
+      for (final (i, tile) in deal.board.indexed) {
+        if (tile.popess) deal.board[i] = ElementTile.stampedSword;
+      }
       final cell = deal.board.indexWhere((tile) => tile.rank == rank);
       if (cell >= 0) {
         examples[topic] = [
@@ -218,7 +238,9 @@ class _HelpMove {
   late final window = _window();
   math.Rectangle<int> _window() {
     final grid = puzzle.size;
-    if (stroke.kind == ElementMove.renew ||
+    if (stroke.kind == ElementMove.revolution ||
+        puzzle.scene.isWheel ||
+        stroke.kind == ElementMove.renew ||
         {
           PuzzleTextKey.archive051,
           PuzzleTextKey.orchard076,
@@ -227,6 +249,7 @@ class _HelpMove {
       return math.Rectangle(0, 0, grid.columns, grid.rows);
     }
     final cells = {
+      ...beforeFacing.keys,
       ...ink.stains,
       ...ink.fronts.keys,
       ...stroke.path,
@@ -254,7 +277,8 @@ class _ElementDemo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final time = LessonMotion.of(context);
-    final grid = move.puzzle.size;
+    final shownPuzzle = time >= .85 ? move.afterPuzzle : move.puzzle;
+    final grid = shownPuzzle.size;
     final window = move.window;
     final action = move.stroke;
     final waves = action.resolutions;
@@ -327,7 +351,7 @@ class _ElementDemo extends StatelessWidget {
           )!;
           final lines = [...route.take(last + 1), tip];
           final settle = ((time - .85) / .14).clamp(0.0, 1.0);
-          return Center(
+          final boardView = Center(
             child: ClipRect(
               child: Container(
                 width: window.width * pitch,
@@ -345,7 +369,7 @@ class _ElementDemo extends StatelessWidget {
                       height: grid.rows * pitch,
                       child: CustomPaint(
                         painter: BoardFootprintPainter(
-                          puzzle: move.puzzle,
+                          puzzle: shownPuzzle,
                           devicePixelRatio: MediaQuery.devicePixelRatioOf(
                             context,
                           ),
@@ -373,7 +397,7 @@ class _ElementDemo extends StatelessWidget {
                                     : Colors.transparent,
                               ),
                               child: fallingPiece(
-                                move.puzzle.elements,
+                                shownPuzzle.elements,
                                 i,
                                 pitch,
                                 -BoardMotion.refillOffset(
@@ -396,7 +420,7 @@ class _ElementDemo extends StatelessWidget {
                                             i,
                                             grid.columns,
                                             strength:
-                                                move.puzzle.elements.stones[i]!,
+                                                shownPuzzle.elements.stones[i]!,
                                             remaining: wallStrength[i]!,
                                             action: landed ? null : action,
                                             wave: index,
@@ -430,6 +454,11 @@ class _ElementDemo extends StatelessWidget {
                                             child: ElementGlyph(
                                               tileAt(i, last + 1),
                                               artwork,
+                                              facing:
+                                                  (landed
+                                                      ? move.afterFacing
+                                                      : move.beforeFacing)[i] ??
+                                                  0,
                                             ),
                                           ),
                                         ),
@@ -480,6 +509,9 @@ class _ElementDemo extends StatelessWidget {
               ),
             ),
           );
+          return action.kind == ElementMove.revolution && !landed
+              ? _turnBoard(boardView, grid, path, effects)
+              : boardView;
         },
       ),
     );

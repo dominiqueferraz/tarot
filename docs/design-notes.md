@@ -150,6 +150,25 @@ These effects could be explored independently of the original trigger. A rare sh
 | Summoning | Bring an already earned trump onto the board. |
 | Amplification | Double the next stroke’s effect. Define how repeated hits interact with falls and cascades. |
 
+## Wheel of Fortune
+
+At sunrise the traveller finds the harbour clock stopped. Its keeper is a slender Tamil woman of about ninety, with silver hair in a bun and steady hands. The route climbs from her workshop through the gears to the astronomical dial.
+
+[Playable schedule](campaign.md#playable-wheel-schedule) · [Clock tower rules](mechanics.md#wheel-of-fortune-design)
+
+Two puzzle ideas use the [directional obstacles](mechanics.md#wheel-of-fortune-design).
+
+- **Time the shot.** A cogwheel above Antimony is one turn away from opening downwards. Clear a pair in another column, then fire.
+- **Turn the shield.** Put Antimony immediately to the right of a shield whose back faces right. A clockwise turn places Antimony underneath the exposed back. Keep the crystal supported there for the next move.
+
+The [obstacle cadence](product-requirements.md#mechanic-introduction-cadence) gives both [directional obstacles](mechanics.md#directional-obstacles) earlier lessons, so the clock tower can combine them with the new powers.
+
+## Mirrors for a future Arcana
+
+This fixed obstacle is an unscheduled proposal for a later chapter of the element campaign. Choose an Arcana where routing a blast around corners fits the story.
+
+Antimony always fires upwards. A mirror occupies one square and turns the incoming blast 90°. An upward blast goes right at a `/` mirror and left at a `\` mirror. A single blast can reflect several times to reach a target around a barrier or trigger another Antimony crystal. A quarter turn of the board swaps the two mirror orientations.
+
 ## Research
 
 ### Lessons from comparable games

@@ -34,6 +34,8 @@ class MechanicUsage {
       used.add('gold');
     } else if (tile.traceableElement ||
         tile == ElementTile.stone ||
+        tile == ElementTile.antimony ||
+        tile.directional ||
         tile == ElementTile.lead ||
         tile == ElementTile.tin ||
         tile == ElementTile.silver) {
@@ -44,10 +46,13 @@ class MechanicUsage {
   void before(ElementDeal deal, ElementStroke stroke) {
     final path = stroke.path;
     final kind = stroke.kind;
+    if (kind == ElementMove.revolution) used.add('wheel');
+    if (kind == ElementMove.tap && deal.board[path.first].numbered) {
+      used.add('tap');
+    }
     if (const {
       ElementMove.trace,
       ElementMove.rectangle,
-      ElementMove.tap,
       ElementMove.diamond,
       ElementMove.spark,
       ElementMove.make,

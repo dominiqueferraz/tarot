@@ -145,7 +145,7 @@ void main() {
         var filledStamp = false, transmuted = false;
         var freeMoves = 0, taps = 0, miss = false, freeDiamond = false;
         for (final text in entry.value.split(';')) {
-          final path = text.split(' ').map(p.size.parseCell).toList();
+          final path = text.split(' ').map(d.size.parseCell).toList();
           final action = d.inspect(path)!;
           if (action.kind == ElementMove.renew) taps++;
           if (action.kind == ElementMove.transmute) {
@@ -512,6 +512,7 @@ void main() {
       (161, 180),
       (181, 200),
       (201, 220),
+      (221, 240),
     ]) {
       final chapter = catalog.puzzles
           .sublist(start - 1, end)
@@ -859,7 +860,9 @@ void main() {
         if (deal.level.maxRank < 2) continue;
         deal.stains.clear();
         for (var i = 0; i < deal.board.length; i++) {
-          if (!puzzle.masked.contains(i) && deal.wallStrengthAt(i) == 0) {
+          if (!deal.masked.contains(i) &&
+              deal.wallStrengthAt(i) == 0 &&
+              !deal.board[i].directional) {
             deal.board[i] = ElementTile.wand;
           }
         }
@@ -888,7 +891,10 @@ void main() {
                 o.diamond == diamond &&
                 o.inside.isNotEmpty &&
                 o.area.every(
-                  (i) => o.inside.contains(i) || deal.wallStrengthAt(i) == 0,
+                  (i) =>
+                      o.inside.contains(i) ||
+                      (deal.wallStrengthAt(i) == 0 &&
+                          !deal.board[i].directional),
                 ) &&
                 o.inside.any((i) => deal.board[i].pip),
           );
@@ -1423,7 +1429,9 @@ void main() {
       d.progress.clear();
       d.stains.clear();
       for (var i = 0; i < d.board.length; i++) {
-        if (!puzzle.masked.contains(i) && d.wallStrengthAt(i) == 0) {
+        if (!d.masked.contains(i) &&
+            d.wallStrengthAt(i) == 0 &&
+            !d.board[i].directional) {
           d.board[i] = ElementTile.wand;
         }
       }
@@ -1461,7 +1469,7 @@ void main() {
       expect(d.play(path.reversed.toList()), isTrue);
       expect(d.progress[ElementTile.salt] ?? 0, credit);
       expect(d.board[path[1]], ElementTile.salt);
-      expect(d.board[path[2]], ElementTile.semi);
+      expect(d.board[path[2]], ElementTile.semi, reason: puzzle.id);
     }
   });
 
@@ -1613,7 +1621,7 @@ void main() {
       for (final route in routes.values.toSet()) {
         final deal = ElementDeal(puzzle);
         for (final move in route.split(';')) {
-          final path = move.split(' ').map(puzzle.size.parseCell).toList();
+          final path = move.split(' ').map(deal.size.parseCell).toList();
           for (final stage in deal.inspect(path)!.resolutions) {
             if (stage.refillBefore case final refill?) {
               checkDrop(refill.board, refill.falls);

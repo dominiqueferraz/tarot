@@ -28,7 +28,17 @@ void main() {
     }
     expect(
       frames,
-      unorderedEquals([...List.generate(14, (i) => i), 16, 17, 18, 19, 20, 21]),
+      unorderedEquals([
+        ...List.generate(14, (i) => i),
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+      ]),
     );
     expect(Companion.serpents.movingPose(.5, 2, red: true)!.frame, 15);
     expect(Companion.serpents.movingPose(1.5, 2, red: true)!.frame, 14);

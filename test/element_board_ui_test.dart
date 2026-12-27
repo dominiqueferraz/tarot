@@ -600,11 +600,15 @@ void main() {
       162: [HelpMechanic.elementLead],
       166: [HelpMechanic.elementNine],
       171: [HelpMechanic.elementAdvance],
+      176: [HelpMechanic.elementShield],
       182: [HelpMechanic.elementGold],
       186: [HelpMechanic.elementTen],
       191: [HelpMechanic.elementEqualize],
       202: [HelpMechanic.elementPhosphorus],
+      206: [HelpMechanic.elementCogwheel],
       211: [HelpMechanic.elementSolitude],
+      222: [HelpMechanic.elementAntimony],
+      231: [HelpMechanic.elementRevolution],
     };
     final saved = [for (final topic in HelpMechanic.values) topic.name];
     final taught = <HelpMechanic>{};
@@ -825,7 +829,7 @@ void main() {
         artwork: art,
         initialLanguage: 'en',
         initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: '220',
+        unlockedPuzzle: '240',
       ),
     );
     final s = lookupAppLocalizations(const Locale('en'));
@@ -880,11 +884,15 @@ void main() {
       s.chariotLead,
       s.chariotNine,
       s.chariotAdvance,
+      s.shield,
       s.justiceGold,
       s.justiceTen,
       s.justiceEqualize,
       s.hermitPhosphorus,
+      s.cogwheel,
       s.hermitSolitude,
+      s.antimony,
+      s.revolution,
     ];
     for (final (page, title) in titles.indexed) {
       expect(

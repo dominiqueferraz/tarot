@@ -79,6 +79,10 @@ void main() {
         ('silver-in-the-margins', 5),
         ('the-star-canopy', 5),
         ('before-the-sign-is-lit', 5),
+        ('harbour-dance', 5),
+        ('seven-measures', 5),
+        ('the-facing-page', 5),
+        ('the-first-peal', 5),
       ])
         ...List.filled(count, name),
     ];
@@ -220,7 +224,7 @@ void main() {
       for (final puzzle in catalog.puzzles.where((p) => p.scene.isChariot)) {
         final deal = ElementDeal(puzzle);
         for (final text in elementReplays[puzzle.id]!['clear']!.split(';')) {
-          final path = text.split(' ').map(puzzle.size.parseCell).toList();
+          final path = text.split(' ').map(deal.size.parseCell).toList();
           final before = [
             for (final (i, tile) in deal.board.indexed)
               if (tile == ElementTile.lead) i,
@@ -245,7 +249,7 @@ void main() {
       final player = CascadeSounds(int.parse(puzzle.id));
       final deal = ElementDeal(puzzle);
       for (final text in elementReplays[puzzle.id]!['clear']!.split(';')) {
-        final path = text.split(' ').map(puzzle.size.parseCell).toList();
+        final path = text.split(' ').map(deal.size.parseCell).toList();
         final move = deal.inspect(path)!;
         moves.add(move.kind);
         final waves = player.stroke(deal, move, Duration.zero);

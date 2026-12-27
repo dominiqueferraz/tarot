@@ -109,6 +109,16 @@ enum ChapterPainting implements ChapterPalette {
     Color(0xFFE6F8F6),
     Color(0xFFEEF9F7),
     Color(0xFFB8DED9),
+  ),
+  wheel(
+    221,
+    240,
+    Color(0xFFFFE3C7),
+    Color(0xFF493B32),
+    Color(0xFF914719),
+    Color(0xFFFFF2E5),
+    Color(0xFFFFF7EF),
+    Color(0xFFF7CFA8),
   );
 
   const ChapterPainting(

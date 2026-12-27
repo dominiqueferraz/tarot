@@ -241,19 +241,41 @@ enum PuzzleScene {
   hermit217,
   hermit218,
   hermit219,
-  hermit220;
+  hermit220,
+  wheel221,
+  wheel222,
+  wheel223,
+  wheel224,
+  wheel225,
+  wheel226,
+  wheel227,
+  wheel228,
+  wheel229,
+  wheel230,
+  wheel231,
+  wheel232,
+  wheel233,
+  wheel234,
+  wheel235,
+  wheel236,
+  wheel237,
+  wheel238,
+  wheel239,
+  wheel240;
 
   bool get isArchive => index >= archive051.index && index <= archive075.index;
   bool get isOrchard => index >= orchard076.index && index <= orchard100.index;
 
   bool get isBridge => index >= bridge101.index && index <= bridge120.index;
 
+  bool get isWheel => index >= wheel221.index && index <= wheel240.index;
   bool get isHermit => index >= hermit201.index && index <= hermit220.index;
   bool get isJustice => index >= justice181.index && index <= justice200.index;
   bool get isChariot => index >= chariot161.index && index <= chariot180.index;
   bool get isLovers => index >= lovers141.index && index <= lovers160.index;
   bool get isFoundry => index >= foundry121.index && index <= foundry140.index;
   bool get hasLandscapePainting =>
+      isWheel ||
       isHermit ||
       isJustice ||
       isChariot ||
@@ -496,6 +518,26 @@ enum PuzzleTextKey {
   hermit218,
   hermit219,
   hermit220,
+  wheel221,
+  wheel222,
+  wheel223,
+  wheel224,
+  wheel225,
+  wheel226,
+  wheel227,
+  wheel228,
+  wheel229,
+  wheel230,
+  wheel231,
+  wheel232,
+  wheel233,
+  wheel234,
+  wheel235,
+  wheel236,
+  wheel237,
+  wheel238,
+  wheel239,
+  wheel240,
 }
 
 enum PuzzleDifficulty { normal, hard, superHard }
@@ -532,6 +574,23 @@ class PuzzleDefinition {
 
   final ElementLevel elements;
 
+  PuzzleDefinition oriented(ElementLevel level, Set<int> gaps) =>
+      identical(level, elements)
+      ? this
+      : PuzzleDefinition._(
+          elements: level,
+          id: id,
+          scene: scene,
+          textKey: textKey,
+          size: level.size,
+          masked: gaps,
+          limit: limit,
+          difficulty: difficulty,
+          par: par,
+          twoStarMoves: twoStarMoves,
+          allowsDiamonds: allowsDiamonds,
+        );
+
   PuzzleDefinition withTargets(int moves, Map<ElementTile, int> goals) =>
       PuzzleDefinition._(
         elements: ElementLevel.withGoals(elements, goals),
@@ -560,6 +619,7 @@ class PuzzleDefinition {
     >= 101 && <= 120 => ElementTile.emperor,
     >= 121 && <= 140 => ElementTile.pope,
     >= 161 && <= 180 => ElementTile.chariot,
+    >= 221 && <= 240 => ElementTile.wheel,
     >= 201 && <= 220 => ElementTile.hermit,
     >= 181 && <= 200 => ElementTile.justice,
     >= 141 && <= 160 => ElementTile.lovers,
@@ -567,6 +627,7 @@ class PuzzleDefinition {
   };
 
   bool get awardsPopess => id == "066";
+  bool get awardsWheel => id == "231";
   bool get awardsHermit => id == "211";
   bool get awardsJustice => id == "191";
   bool get awardsChariot => id == "171";
@@ -722,6 +783,14 @@ class PuzzleCatalog {
     final savedDealOverrides = data['savedDealOverrides'] == null
         ? const <String, Object?>{}
         : _object(data['savedDealOverrides'], 'saved deal overrides');
+    final beforePowerFreeLessons = _object(
+      savedDealOverrides['58'] ?? const <String, dynamic>{},
+      'previous lesson layouts',
+    );
+    final beforeDirectionalObstacles = _object(
+      savedDealOverrides['56'] ?? const <String, dynamic>{},
+      'previous directional obstacle layouts',
+    );
     final beforeCompanionOpenings = _object(
       savedDealOverrides['54'] ?? const <String, dynamic>{},
       'previous chapter openings',
@@ -795,7 +864,19 @@ class PuzzleCatalog {
         : _field<String>(data, 'diamondFrom');
     var allowsDiamonds = false;
     for (final entry in _field<List<Object?>>(data, 'puzzles')) {
-      final opening = _object(entry, 'puzzle');
+      final currentBoard = _object(entry, 'puzzle');
+      final previousLesson = beforePowerFreeLessons[currentBoard['id']];
+      final directional = previousLesson == null
+          ? currentBoard
+          : _object(previousLesson, 'previous lesson');
+      final previousBoard = beforeDirectionalObstacles[currentBoard['id']];
+      final opening = previousBoard == null
+          ? directional
+          : _object(previousBoard, 'previous board');
+      if (directional['id'] != currentBoard['id'] ||
+          opening['id'] != currentBoard['id']) {
+        throw const FormatException('Saved board ID differs from its puzzle.');
+      }
       final previousOpening = beforeCompanionOpenings[opening['id']];
       final livePlan = previousOpening == null
           ? opening
@@ -920,6 +1001,7 @@ class PuzzleCatalog {
             ElementTile.chariot => Companion.foals,
             ElementTile.justice => Companion.magpie,
             ElementTile.hermit => Companion.moth,
+            ElementTile.wheel => Companion.squirrel,
             _ => null,
           };
           if (animal != expected) {
@@ -992,6 +1074,15 @@ class PuzzleCatalog {
             'activeCompanion': animal,
           }, allowsDiamonds: allowsDiamonds);
           puzzles.add(withCompanion(livePlan));
+          if (settings['beforeStraightMoves'] case final int moves) {
+            savedDeals[(55, puzzle.id)] = withCompanion({
+              ...livePlan,
+              'companion': {
+                ...settings.cast<String, dynamic>(),
+                'moves': moves,
+              },
+            });
+          }
           if (goldOverride != null) {
             final prior = withCompanion(planned);
             for (final v in [43, 45]) {
@@ -1327,6 +1418,30 @@ class PuzzleCatalog {
           savedDeals[(56, puzzle.id)] = previousOpening == null
               ? savedDeals[(54, puzzle.id)]!
               : PuzzleDefinition._read(opening, allowsDiamonds: allowsDiamonds);
+        }
+        for (final (version, changed, board) in [
+          (58, previousBoard != null, directional),
+          (60, previousLesson != null, currentBoard),
+        ]) {
+          if (changed) {
+            final prior = puzzles.removeLast();
+            for (var v = 1; v < version; v++) {
+              savedDeals.putIfAbsent((v, puzzle.id), () => prior);
+            }
+            final ordinary = PuzzleDefinition._read(
+              board,
+              allowsDiamonds: allowsDiamonds,
+            );
+            if (companions && board['companion'] != null) {
+              savedDeals[(version, puzzle.id)] = ordinary;
+              puzzles.add(withCompanion(board));
+            } else {
+              puzzles.add(ordinary);
+            }
+          } else if (puzzles.last.elements.hasCompanion) {
+            savedDeals[(version, puzzle.id)] =
+                savedDeals[(version - 2, puzzle.id)]!;
+          }
         }
       } on FormatException catch (error) {
         throw FormatException('Puzzle ${definition['id']}: ${error.message}');

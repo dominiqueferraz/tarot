@@ -106,7 +106,11 @@ enum ElementTile {
   phosphorusRed('%'),
   phosphorusViolet('x'),
   phosphorusBlack('y'),
-  hermit('Z');
+  hermit('Z'),
+  antimony('@'),
+  wheel('&'),
+  shield('['),
+  cogwheel(']');
 
   const ElementTile(this.symbol, [this.cardSuit, this.rank = 0]);
   final ElementTile? cardSuit;
@@ -114,6 +118,7 @@ enum ElementTile {
   final String symbol;
   bool get frozen => index >= frozenWand.index && index <= frozenCoin.index;
   bool get rooted => index >= rootedWand.index && index <= rootedCoin.index;
+  bool get directional => this == shield || this == cogwheel;
   bool get isIron => this == iron || this == warpedIron;
   bool get isCopper => index >= copperOre.index && index <= copperIngot.index;
   bool get agesAfterMove => element || isCopper || popess;
@@ -213,6 +218,44 @@ enum Companion {
   foals,
   magpie,
   moth,
+  squirrel,
+}
+
+class BoardTurn {
+  BoardTurn(this.before, {required this.clockwise})
+    : after = BoardSize(before.rows, before.columns);
+
+  final BoardSize before, after;
+  final bool clockwise;
+
+  static bool isChoice(List<int> path) =>
+      (path.length == 2 || path.length == 3) &&
+      path.every((i) => i == path.first);
+
+  int cell(int i) {
+    final x = before.columnOf(i), y = before.rowOf(i);
+    return clockwise
+        ? after.cellAt(before.rows - y - 1, x)!
+        : after.cellAt(y, before.columns - x - 1)!;
+  }
+
+  int? position(int? i) => i == null ? null : cell(i);
+
+  int side(int direction) => (direction + (clockwise ? 1 : -1)) % 4;
+
+  List<T> board<T>(List<T> source) {
+    final moved = List<T>.of(source);
+    for (final (i, value) in source.indexed) {
+      moved[cell(i)] = value;
+    }
+    return moved;
+  }
+
+  Map<int, T> positions<T>(Map<int, T> source) =>
+      source.map((i, value) => MapEntry(cell(i), value));
+
+  Map<int, int> directions(Map<int, int> source) =>
+      source.map((i, value) => MapEntry(cell(i), side(value)));
 }
 
 class ElementLevel {
@@ -254,6 +297,7 @@ class ElementLevel {
            size.parseCell,
          ),
        ),
+       _harnesses = null,
        companion = data['activeCompanion'] as Companion?,
        start = data['activeCompanion'] == null
            ? null
@@ -271,6 +315,8 @@ class ElementLevel {
        stagedRefills = data['stagedRefills'] as bool? ?? false,
        copperEvery = data['copperEvery'] as int? ?? 0,
        popeArrival = data['popeArrival'] as int? ?? 0,
+       facing = _directions(data['facing'], size),
+       antimonyEvery = data['antimonyEvery'] as int? ?? 0,
        phosphorusEvery = data['phosphorusEvery'] as int? ?? 0,
        silverEvery = data['silverEvery'] as int? ?? 0,
        loversArrival = data['loversArrival'] as int? ?? 0,
@@ -292,6 +338,23 @@ class ElementLevel {
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
        suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+    if (tiles.indexed.any(
+          (p) => p.$2.directional != facing.containsKey(p.$1),
+        ) ||
+        facing.values.any((side) => side < 0 || side > 3)) {
+      throw const FormatException(
+        'Each directional obstacle needs one opening.',
+      );
+    }
+    for (final tile in [
+      ElementTile.shield,
+      ElementTile.cogwheel,
+      if (antimonyEvery == 0) ElementTile.antimony,
+    ]) {
+      if ((goals[tile] ?? 0) > tiles.where((t) => t == tile).length) {
+        throw const FormatException('Insufficient pieces for the goal.');
+      }
+    }
     if (stains.any((i) => !tiles[i].pip || i == start || i == homeCell)) {
       throw const FormatException('Ink needs a free suit card.');
     }
@@ -372,6 +435,8 @@ class ElementLevel {
               tile != ElementTile.iron &&
               tile != ElementTile.tin &&
               tile != ElementTile.phosphorus &&
+              tile != ElementTile.antimony &&
+              !tile.directional &&
               tile != ElementTile.silver &&
               tile != ElementTile.nugget &&
               tile != ElementTile.lead &&
@@ -401,6 +466,7 @@ class ElementLevel {
         sulfurStock != null && sulfurEvery == 0 ||
         copperEvery < 0 ||
         tinEvery < 0 ||
+        antimonyEvery < 0 ||
         phosphorusEvery < 0 ||
         silverEvery < 0 ||
         loversArrival < 0 ||
@@ -449,17 +515,31 @@ class ElementLevel {
   }
 
   ElementLevel.withGoals(ElementLevel source, Map<ElementTile, int> targets)
-    : goals = Map.unmodifiable(targets),
-      size = source.size,
-      opening = source.opening,
-      stains = source.stains,
+    : this._copy(source, Map.unmodifiable(targets));
+
+  ElementLevel.turned(ElementLevel source, BoardTurn turn)
+    : this._copy(source, source.goals, turn);
+
+  ElementLevel._copy(ElementLevel source, this.goals, [BoardTurn? turn])
+    : _harnesses = turn == null
+          ? source._harnesses
+          : source.harnesses.map(turn.cell).toSet(),
+      size = turn?.after ?? source.size,
+      opening = turn?.board(source.opening) ?? source.opening,
+      stains = turn == null
+          ? source.stains
+          : source.stains.map(turn.cell).toSet(),
       companion = source.companion,
-      start = source.start,
-      homeCell = source.homeCell,
-      secondStart = source.secondStart,
+      start = turn?.position(source.start) ?? source.start,
+      homeCell = turn?.position(source.homeCell) ?? source.homeCell,
+      secondStart = turn?.position(source.secondStart) ?? source.secondStart,
       refillSeeds = source.refillSeeds,
-      stones = source.stones,
-      triangles = source.triangles,
+      stones = turn?.positions(source.stones) ?? source.stones,
+      triangles = turn == null
+          ? source.triangles
+          : source.triangles.map(
+              (i, direction) => MapEntry(turn.cell(i), -direction),
+            ),
       seed = source.seed,
       maxRank = source.maxRank,
       saltEvery = source.saltEvery,
@@ -476,6 +556,8 @@ class ElementLevel {
       stagedRefills = source.stagedRefills,
       tinEvery = source.tinEvery,
       popeArrival = source.popeArrival,
+      facing = turn?.directions(source.facing) ?? source.facing,
+      antimonyEvery = source.antimonyEvery,
       phosphorusEvery = source.phosphorusEvery,
       silverEvery = source.silverEvery,
       loversArrival = source.loversArrival,
@@ -483,7 +565,7 @@ class ElementLevel {
       copperEvery = source.copperEvery,
       empressArrival = source.empressArrival,
       emperorArrival = source.emperorArrival,
-      roots = source.roots,
+      roots = turn == null ? source.roots : source.roots.map(turn.cell).toSet(),
       guide = source.guide,
       suggestions = source.suggestions;
 
@@ -493,15 +575,19 @@ class ElementLevel {
   final Companion? companion;
   final int? start;
   final int? homeCell, secondStart;
-  late final harnesses = <int>{
-    if (companion == Companion.foals) ...[homeCell! - 1, homeCell! + 1],
-  };
+  final Set<int>? _harnesses;
+  late final harnesses =
+      _harnesses ??
+      <int>{
+        if (companion == Companion.foals) ...[homeCell! - 1, homeCell! + 1],
+      };
   late final hasGold = opening.contains(ElementTile.gold);
   late final hasLead = opening.contains(ElementTile.lead);
   Iterable<int> get _companionSpace sync* {
     for (final (cell, tile) in opening.indexed) {
       if (tile != ElementTile.water &&
           tile != ElementTile.stone &&
+          !tile.directional &&
           !tile.isIron) {
         yield cell;
       }
@@ -536,7 +622,14 @@ class ElementLevel {
   final Map<int, int> stones;
   final Map<int, int> triangles;
   late final outlets = Map<int, int>.unmodifiable({
-    for (final entry in triangles.entries) entry.key + entry.value: entry.value,
+    for (final entry in triangles.entries)
+      if (size.cellAt(
+            size.columnOf(entry.key) + entry.value,
+            size.rowOf(entry.key),
+          )
+          case final destination?
+          when opening[destination] != ElementTile.water)
+        destination: entry.value,
   });
 
   int upstream(int cell) => cell - size.columns - (outlets[cell] ?? 0);
@@ -576,7 +669,10 @@ class ElementLevel {
       reduceSetup,
       stagedRefills;
   final int tinEvery, popeArrival, silverEvery, loversArrival;
-  final int phosphorusEvery;
+  final Map<int, int> facing;
+  final int antimonyEvery, phosphorusEvery;
+  late final bool hasAntimony =
+      antimonyEvery > 0 || opening.contains(ElementTile.antimony);
   late final bool hasPhosphorus =
       phosphorusEvery > 0 || opening.any((t) => t.isPhosphorus);
   late final bool hasSilver =
@@ -595,10 +691,28 @@ class ElementLevel {
       ? random.nextInt(0x100000000)
       : refillSeeds[random.nextInt(refillSeeds.length)];
 
-  static List<List<int>> _paths(List paths, BoardSize size) =>
-      List.unmodifiable(
-        paths.cast<String>().map(
-          (path) => List<int>.unmodifiable(path.split(' ').map(size.parseCell)),
-        ),
+  static Map<int, int> _directions(Object? value, BoardSize size) {
+    if (value == null) return const {};
+    if (value is! Map<String, dynamic> ||
+        value.values.any((side) => side is! int)) {
+      throw const FormatException(
+        'Expected an obstacle direction for each cell.',
       );
+    }
+    return Map.unmodifiable(
+      value.map((label, side) => MapEntry(size.parseCell(label), side as int)),
+    );
+  }
+
+  static List<List<int>> _paths(List paths, BoardSize size) {
+    final routes = <List<int>>[];
+    for (final text in paths.cast<String>()) {
+      final path = List<int>.unmodifiable(text.split(' ').map(size.parseCell));
+      routes.add(path);
+      if (BoardTurn.isChoice(path)) {
+        size = BoardSize(size.rows, size.columns);
+      }
+    }
+    return List.unmodifiable(routes);
+  }
 }

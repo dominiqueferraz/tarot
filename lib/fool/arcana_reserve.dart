@@ -36,6 +36,7 @@ class ArcanaReserve {
     ElementTile.chariot,
     ElementTile.justice,
     ElementTile.hermit,
+    ElementTile.wheel,
   ];
 
   static const debut = '022';
@@ -105,6 +106,7 @@ class ArcanaReserve {
         level.hasTin ||
             level.hasSilver ||
             level.hasPhosphorus ||
+            level.hasAntimony ||
             level.hasLead ||
             !deal.legacyInteractions && level.hasGold ||
             level.saltEvery > 0 ||

@@ -30,6 +30,110 @@ void main() {
     art = await Artwork.load();
   });
 
+  for (final version in [56, 58]) {
+    test(
+      'version $version replays old turns and adopts new lessons on restart',
+      () async {
+        final source = jsonDecode(
+          await rootBundle.loadString(PuzzleCatalog.assetPath),
+        );
+        final previous = source['savedDealOverrides']['$version'] as Map;
+        if (version == 56) {
+          expect(
+            previous.keys,
+            containsAll(
+              catalog.puzzles
+                  .where((p) => p.elements.facing.isNotEmpty)
+                  .map((p) => p.id),
+            ),
+          );
+        } else {
+          expect(previous.keys, containsAll(['176', '178', '182', '206']));
+        }
+        final earlier = PuzzleCatalog.parse(
+          jsonEncode({
+            'version': 3,
+            'diamondFrom': previous.keys.first,
+            'puzzles': previous.values.toList(),
+          }),
+        );
+        for (final old in earlier.puzzles) {
+          final index = int.parse(old.id) - 1;
+          final puzzle = catalog.puzzles[index];
+          final before = ElementDeal(old);
+          final path = before.options().first.path;
+          expect(before.play(path), isTrue, reason: old.id);
+          String? saved;
+          final active = ActiveDeal.restore(
+            jsonEncode([
+              15,
+              old.id,
+              [
+                [path, false, false],
+              ],
+              null,
+              old.elements.hasCompanion ? version + 1 : version,
+              0,
+              0,
+              0,
+              0,
+              0,
+              'standard',
+              0,
+              0,
+              0,
+              false,
+            ]),
+            catalog,
+            index,
+            (value) async {
+              saved = value;
+            },
+          )!;
+          expect(active.elements.board, before.board, reason: old.id);
+          expect(active.elements.progress, before.progress, reason: old.id);
+          expect(active.elements.remaining, before.remaining, reason: old.id);
+          expect(
+            active.elements.level.goals,
+            old.elements.goals,
+            reason: old.id,
+          );
+          expect(active.elements.facing, before.facing, reason: old.id);
+          expect(
+            active.elements.level.opening,
+            before.level.opening,
+            reason: old.id,
+          );
+          final next = before.options().first.path;
+          expect(before.play(next), isTrue, reason: old.id);
+          expect(active.elements.play(next), isTrue, reason: old.id);
+          active.move(next);
+          await active.pending;
+          expect(
+            jsonDecode(saved!)[4],
+            old.elements.hasCompanion ? version + 1 : version,
+          );
+          final resumed = ActiveDeal.restore(saved!, catalog, index, null)!;
+          expect(resumed.elements.board, before.board, reason: old.id);
+          expect(resumed.elements.progress, before.progress, reason: old.id);
+          expect(resumed.elements.remaining, before.remaining, reason: old.id);
+          active.restart();
+          await active.pending;
+          expect(jsonDecode(saved!)[4], puzzle.elements.hasCompanion ? 61 : 60);
+          final fresh = ActiveDeal.restore(
+            saved!,
+            catalog,
+            index,
+            null,
+          )!.elements;
+          expect(fresh.board, ElementDeal(puzzle).board, reason: old.id);
+          expect(fresh.facing, puzzle.elements.facing, reason: old.id);
+          expect(fresh.remaining, puzzle.limit, reason: old.id);
+        }
+      },
+    );
+  }
+
   test('a saved deal keeps its opening until the next rotation', () {
     final d = ActiveDeal.restore(
       '[14,"212",[],null,52,0,0,0,0,0,"standard",0,0,0]',
@@ -855,7 +959,7 @@ void main() {
         index,
         null,
       )!;
-      if (puzzle.scene.isHermit && id != '201') {
+      if (puzzle.scene.isWheel || puzzle.scene.isHermit && id != '201') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);
       } else if (id == '193') {
         expect(active.elements.level.triangles, puzzle.elements.triangles);

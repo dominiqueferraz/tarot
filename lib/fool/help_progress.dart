@@ -54,7 +54,11 @@ enum HelpMechanic {
   elementEqualize,
   elementGold,
   elementPhosphorus,
-  elementSolitude;
+  elementSolitude,
+  elementAntimony,
+  elementShield,
+  elementRevolution,
+  elementCogwheel;
 
   static Set<HelpMechanic> completedElements(PuzzleDefinition puzzle) {
     final level = puzzle.elements;
@@ -70,6 +74,10 @@ enum HelpMechanic {
       if (level.opening.contains(ElementTile.justice)) elementEqualize,
       if (level.hasPhosphorus) elementPhosphorus,
       if (level.opening.contains(ElementTile.hermit)) elementSolitude,
+      if (level.opening.contains(ElementTile.antimony)) elementAntimony,
+      if (level.opening.contains(ElementTile.shield)) elementShield,
+      if (level.opening.contains(ElementTile.wheel)) elementRevolution,
+      if (level.opening.contains(ElementTile.cogwheel)) elementCogwheel,
       if (level.maxRank >= 9) elementNine,
       if (level.opening.contains(ElementTile.chariot)) elementAdvance,
       if (level.hasSilver) elementSilver,
@@ -142,6 +150,10 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.justice)) elementEqualize,
       if (deal.board.any((tile) => tile.isPhosphorus)) elementPhosphorus,
       if (deal.board.contains(ElementTile.hermit)) elementSolitude,
+      if (deal.board.contains(ElementTile.antimony)) elementAntimony,
+      if (deal.board.contains(ElementTile.shield)) elementShield,
+      if (deal.board.contains(ElementTile.wheel)) elementRevolution,
+      if (deal.board.contains(ElementTile.cogwheel)) elementCogwheel,
       if (showsRank(9)) elementNine,
       if (deal.board.contains(ElementTile.chariot)) elementAdvance,
       if (showsRank(8)) elementEight,

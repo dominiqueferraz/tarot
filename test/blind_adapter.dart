@@ -94,6 +94,10 @@ final _tiles = [
       ElementTile.phosphorusViolet => Tile.phosphorusViolet,
       ElementTile.phosphorusBlack => Tile.phosphorusBlack,
       ElementTile.hermit => Tile.hermit,
+      ElementTile.antimony => Tile.antimony,
+      ElementTile.wheel => Tile.wheel,
+      ElementTile.shield => Tile.shield,
+      ElementTile.cogwheel => Tile.cogwheel,
       ElementTile.chariot => Tile.chariot,
       ElementTile.nine => Tile.nine,
       ElementTile.ten => Tile.ten,
@@ -151,11 +155,16 @@ View visible(
   ElementDeal d, [
   Map<Tile, int>? counters,
   Set<int> covered = const {},
+  bool showDirectionalHint = true,
 ]) {
   final suggestion =
-      d.moves == 0 &&
-          d.level.suggestions.isNotEmpty &&
-          d.board[d.level.suggestions.first.last].stamped
+      showDirectionalHint &&
+          d.facing.isNotEmpty &&
+          d.moves < d.level.suggestions.length
+      ? d.level.suggestions[d.moves]
+      : d.moves == 0 &&
+            d.level.suggestions.isNotEmpty &&
+            d.board[d.level.suggestions.first.last].stamped
       ? d.level.suggestions.first
       : null;
   final hint = d.tutorialStep ?? suggestion;

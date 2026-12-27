@@ -50,8 +50,10 @@ Result playBlind(
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
+  var showDirectionalHint =
+      d.facing.isNotEmpty && d.level.suggestions.isNotEmpty;
   while (!d.finished) {
-    final view = visible(d, left);
+    final view = visible(d, left, const {}, showDirectionalHint);
     final rejected = <List<int>>[];
     while (true) {
       final paths = onTurn == null ? null : <List<int>>[];
@@ -60,6 +62,7 @@ Result playBlind(
         escort: visibleEscort(d),
         magpie: d.animal == Companion.magpie,
         moth: d.animal == Companion.moth,
+        squirrel: d.animal == Companion.squirrel,
         rejected: rejected,
         considered: paths,
       );
@@ -76,6 +79,13 @@ Result playBlind(
         usage.before(d, stroke);
       }
       if (d.play(path)) {
+        if (showDirectionalHint) {
+          final hint = view.hint;
+          showDirectionalHint =
+              hint != null &&
+              hint.length == path.length &&
+              path.indexed.every((e) => hint[e.$1] == e.$2);
+        }
         if (track) usage.after(d, ink, delivered);
         left = remaining(d);
         if (onTurn != null) {
@@ -167,11 +177,13 @@ class DifficultySample {
   final unfinished = <Tile, int>{};
   int away = 0;
   int threeStars = 0;
+  int twoStars = 0;
 
   void add(Result result) {
     if (result.away) away++;
     if (result.stars > 0) turns.add(result.moves);
     if (result.stars == 3) threeStars++;
+    if (result.stars == 2) twoStars++;
     for (final goal in result.left.keys) {
       unfinished[goal] = (unfinished[goal] ?? 0) + 1;
     }
@@ -181,6 +193,7 @@ class DifficultySample {
     away += other.away;
     turns.addAll(other.turns);
     threeStars += other.threeStars;
+    twoStars += other.twoStars;
     for (final e in other.unfinished.entries) {
       unfinished[e.key] = (unfinished[e.key] ?? 0) + e.value;
     }

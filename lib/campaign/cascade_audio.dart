@@ -76,6 +76,10 @@ String? campaignCue(int phase) => campaignMusic(phase)?.$1;
     >= 206 && <= 210 => ('silver-in-the-margins', CascadeKey.dm),
     >= 211 && <= 215 => ('the-star-canopy', CascadeKey.am),
     >= 216 && <= 220 => ('before-the-sign-is-lit', CascadeKey.d),
+    >= 221 && <= 225 => ('harbour-dance', CascadeKey.d),
+    >= 226 && <= 230 => ('seven-measures', CascadeKey.dm),
+    >= 231 && <= 235 => ('the-facing-page', CascadeKey.am),
+    >= 236 && <= 240 => ('the-first-peal', CascadeKey.f),
     _ => null,
   };
 }

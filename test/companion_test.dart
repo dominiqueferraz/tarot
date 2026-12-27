@@ -126,6 +126,15 @@ void main() {
               final escorts = d
                   .options(traceDepth: 8, includeShapes: false)
                   .where(d.leadsCompanion);
+              if (d.animal == Companion.squirrel) {
+                expect(
+                  escorts.any((move) =>
+                      move.path.length >= 3 &&
+                      d.distance(move.path.last, home!) <
+                          d.distance(move.path.first, home)),
+                  isTrue,
+                );
+              }
               expect(
                 escorts.any((m) => m.path.last == d.destination(m.path.first)),
                 isFalse,
@@ -162,6 +171,33 @@ void main() {
       },
     );
   }
+  test('an earlier squirrel turn and move limit survive until restart', () {
+    for (final (number, route, limit) in [
+      (228, 'B5 B6 A6', 31),
+      (238, 'B3 A3 A4', 36),
+    ]) {
+      final cells = path(open(number), route);
+      final active = ActiveDeal.restore(
+        '[14,"$number",[[${jsonEncode(cells)},false,false]],null,55,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        number - 1,
+        null,
+      )!;
+      expect(active.elements.animalCell, cells.last);
+      expect(active.elements.remaining, limit - 1);
+      final straight = ActiveDeal.restore(
+        '[14,"$number",[],null,57,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        number - 1,
+        null,
+      )!.elements;
+      expect(straight.remaining, limit + 1);
+      expect(straight.play(cells), isFalse);
+      active.restart();
+      expect(active.elements.remaining, limit + 1);
+      expect(active.elements.play(cells), isFalse);
+    }
+  });
   test('saved chapter openings keep their original deal until restart', () {
     for (final first in [25, 51, 76, 101, 121, 141, 161, 181, 201]) {
       final previousEscort = first == 101 ? 103 : first + 1;
@@ -247,7 +283,7 @@ void main() {
     final originals = PuzzleCatalog.parse(source, companions: false);
     for (final (i, puzzle) in catalog.puzzles.indexed) {
       if (!puzzle.elements.hasCompanion) continue;
-      final ordinary = catalog.savedDealPuzzle(puzzle, 56);
+      final ordinary = catalog.savedDealPuzzle(puzzle, 60);
       expect(ordinary.elements.hasCompanion, isFalse, reason: puzzle.id);
       expect(
         ordinary.elements.opening,

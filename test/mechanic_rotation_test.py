@@ -29,11 +29,12 @@ class MechanicRotationTest(unittest.TestCase):
         rules = registry()
         arcana = {k for k, v in rules.items() if v["kind"] == "arcana"}
         rows = load_plan()
-        for n in range(221, 251):
+        start = len(rows) + 1
+        for n in range(start, start + 30):
             fixed, drawn = rotation(rows, n, None, [], set(), random.Random(n), rules)
             rows[n] = fixed + drawn
             self.assertTrue(arcana.isdisjoint(rows[n]))
-        fixed, _ = rotation(rows, 251, None, ["justice"], set(), random.Random(1), rules)
+        fixed, _ = rotation(rows, start + 30, None, ["justice"], set(), random.Random(1), rules)
         self.assertTrue({"justice", "numbered"}.issubset(fixed))
 
     def test_low_arcana_activation_is_observational(self):

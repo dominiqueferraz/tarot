@@ -59,6 +59,7 @@ ElementRun probeElementLevel(
                 (m) =>
                     m.kind == ElementMove.make ||
                     m.kind == ElementMove.tap ||
+                    m.kind == ElementMove.revolution ||
                     m.kind == ElementMove.renew ||
                     m.kind == ElementMove.transmute ||
                     m.kind == ElementMove.sweep ||

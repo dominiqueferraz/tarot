@@ -50,6 +50,7 @@ void main() {
                 escort: visibleEscort(d),
                 magpie: d.animal == Companion.magpie,
                 moth: d.animal == Companion.moth,
+                squirrel: d.animal == Companion.squirrel,
                 rejected: rejected,
                 considered: noticed,
               );

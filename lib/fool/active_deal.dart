@@ -12,12 +12,14 @@ import 'campaign_progress.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
 import 'puzzle_definition.dart';
+import 'stroke.dart';
 
 class ActiveDeal {
   static const _singleSuitBoardVersion = 27;
   static const _previousBoardVersion = 29;
-  static const _currentBoardVersion = 56;
-  static const _companionBoardVersion = 55;
+  static const _straightSquirrelVersion = 57;
+  static const _currentBoardVersion = 60;
+  static const _companionBoardVersion = 61;
 
   ActiveDeal(this.puzzle, this.save, {this.refillRandom, this.history})
     : _legacyPowerMoves = 0,
@@ -61,6 +63,7 @@ class ActiveDeal {
              (_boardVersion == 11 || _boardVersion == 12),
          legacyMercury: _boardVersion < 13,
          legacyInteractions: _boardVersion < 51,
+         legacySquirrel: _boardVersion < _straightSquirrelVersion,
          legacyConnectedSalt: _boardVersion < 49,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
@@ -194,6 +197,17 @@ class ActiveDeal {
           goal.name: deal.progress[goal] ?? 0,
       },
       'board': [for (final tile in deal.board) tile.name],
+      if (deal.quarterTurns != 0) ...{
+        'quarterTurns': deal.quarterTurns,
+        'columns': deal.size.columns,
+        'rows': deal.size.rows,
+        'masked': deal.masked.map(deal.size.cellLabel).toList(),
+      },
+      if (deal.facing.isNotEmpty)
+        'facing': {
+          for (final e in deal.facing.entries)
+            deal.size.cellLabel(e.key): e.value,
+        },
       if (deal.animalCell case final cell?)
         deal.animal!.name: deal.size.cellLabel(cell),
       'arrivals': deal.arrivals,
@@ -465,7 +479,7 @@ class ActiveDeal {
         ]
             when (seed == null || _validSeed(seed)) &&
                 version >= 1 &&
-                version <= _currentBoardVersion &&
+                version <= _companionBoardVersion &&
                 moves >= 0 &&
                 moves <= shapes &&
                 shapes <= salt &&
@@ -510,6 +524,8 @@ class ActiveDeal {
           version != 50 &&
           version != 52 &&
           version != 54 &&
+          version != 56 &&
+          version != 58 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;
@@ -647,11 +663,15 @@ class ActiveDeal {
     final finished = elements.finished;
     final won = elements.won;
     _actions.add([path, false, false]);
+    final revolution = BoardTurn.isChoice(path);
+    final size = elements.size;
+    final before = revolution ? BoardSize(size.rows, size.columns) : size;
     _playthrough?.event(
       'move',
       details: {
-        'path': _labels(path),
-        'kind': kind ?? 'trace',
+        'path': path.map(before.cellLabel).toList(),
+        if (revolution) 'clockwise': path.length == 2,
+        'kind': revolution ? ElementMove.revolution.name : kind ?? 'trace',
         'guided': guided,
         'waves': ?waves,
         'touch': ?touch,

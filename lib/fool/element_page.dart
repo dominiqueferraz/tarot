@@ -28,6 +28,7 @@ import 'companion_motion.dart';
 import 'element_audio.dart';
 import 'element_deal.dart';
 import 'element_level.dart';
+import 'element_wheel_art.dart';
 import 'guide_hint.dart';
 import 'ink_art.dart';
 import 'active_deal.dart';
@@ -89,6 +90,10 @@ String elementName(
     ElementTile.nugget => s.justiceNugget,
     ElementTile.lead => s.chariotLead,
     ElementTile.justice => s.justiceCard,
+    ElementTile.wheel => s.wheelOfFortuneCard,
+    ElementTile.antimony => s.antimony,
+    ElementTile.shield => s.shield,
+    ElementTile.cogwheel => s.cogwheel,
     ElementTile.hermit => s.hermitCard,
     ElementTile.phosphorus => s.phosphorusWhite,
     ElementTile.phosphorusRed => s.phosphorusRed,
@@ -191,6 +196,11 @@ extension CompanionWords on Companion {
           home: s.elephantHome,
           hint: s.elephantHint,
         ),
+        Companion.squirrel => (
+          name: s.squirrelName,
+          home: s.squirrelHome,
+          hint: s.squirrelHint,
+        ),
         Companion.moth => (
           name: s.mothName,
           home: s.mothHome,
@@ -221,6 +231,7 @@ void showElementHelp(
   PuzzleCatalog catalog, [
   Companion? companion,
   BoardMetrics? metrics,
+  bool legacySquirrel = false,
 ]) {
   final s = AppLocalizations.of(context)!;
   final rules = <(HelpMechanic?, String, String)>[
@@ -337,6 +348,8 @@ void showElementHelp(
       (HelpMechanic.elementNine, s.chariotNine, s.chariotNineRule),
     if (revealed.contains(HelpMechanic.elementAdvance))
       (HelpMechanic.elementAdvance, s.chariotAdvance, s.chariotAdvanceRule),
+    if (revealed.contains(HelpMechanic.elementShield))
+      (HelpMechanic.elementShield, s.shield, s.shieldRule),
     if (revealed.contains(HelpMechanic.elementGold))
       (HelpMechanic.elementGold, s.justiceGold, s.justiceGoldRule),
     if (revealed.contains(HelpMechanic.elementTen))
@@ -345,8 +358,14 @@ void showElementHelp(
       (HelpMechanic.elementEqualize, s.justiceEqualize, s.justiceEqualizeRule),
     if (revealed.contains(HelpMechanic.elementPhosphorus))
       (HelpMechanic.elementPhosphorus, s.hermitPhosphorus, s.phosphorusRule),
+    if (revealed.contains(HelpMechanic.elementCogwheel))
+      (HelpMechanic.elementCogwheel, s.cogwheel, s.cogwheelRule),
     if (revealed.contains(HelpMechanic.elementSolitude))
       (HelpMechanic.elementSolitude, s.hermitSolitude, s.hermitSolitudeRule),
+    if (revealed.contains(HelpMechanic.elementAntimony))
+      (HelpMechanic.elementAntimony, s.antimony, s.antimonyRule),
+    if (revealed.contains(HelpMechanic.elementRevolution))
+      (HelpMechanic.elementRevolution, s.revolution, s.revolutionRule),
   ];
   final examples = _HelpMove.examples(catalog);
   final topics = [
@@ -377,7 +396,9 @@ void showElementHelp(
               if (topic == null) ...[
                 if (companion != null)
                   Text(
-                    companion == Companion.magpie || companion == Companion.moth
+                    companion == Companion.magpie ||
+                            companion == Companion.moth ||
+                            companion == Companion.squirrel && !legacySquirrel
                         ? companion.words(s).hint
                         : s.companionRule,
                   ),
@@ -406,6 +427,10 @@ void showElementHelp(
               if (topic == HelpMechanic.elementMagician)
                 Text(s.elementWildcardRule),
               if (topic == HelpMechanic.elementIce) Text(s.archiveIceLimits),
+              if (topic == HelpMechanic.elementRevolution &&
+                  revealed.contains(HelpMechanic.elementShield) &&
+                  revealed.contains(HelpMechanic.elementCogwheel))
+                Text(s.revolutionObstacles),
               if (topic == HelpMechanic.elementSalt) const SaltStages(),
               if (topic == HelpMechanic.elementCopper)
                 _ElementStages(artwork, const [
@@ -734,6 +759,25 @@ class ElementPage extends StatefulWidget {
   State<ElementPage> createState() => _ElementPageState();
 }
 
+Widget _turnBoard(
+  Widget board,
+  BoardSize size,
+  List<int> path,
+  double progress,
+) {
+  final angle = math.pi / 2 * Curves.easeInOut.transform(progress);
+  final aspect = size.columns / size.rows;
+  final scale =
+      1 / (math.cos(angle) + math.sin(angle) * math.max(aspect, 1 / aspect));
+  return Transform.scale(
+    scale: scale,
+    child: Transform.rotate(
+      angle: path.length == 2 ? angle : -angle,
+      child: board,
+    ),
+  );
+}
+
 class _ElementPageState extends State<ElementPage>
     with SingleTickerProviderStateMixin, WidgetsBindingObserver {
   Offset? previousSample;
@@ -781,7 +825,16 @@ class _ElementPageState extends State<ElementPage>
     if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
       return null;
     }
-    return deal.inspect(deal.level.suggestions[deal.moves]);
+    final stroke = deal.inspect(deal.level.suggestions[deal.moves]);
+    if (deal.puzzle.textKey == PuzzleTextKey.hermit206 &&
+        deal.moves == 1 &&
+        (stroke == null ||
+            stroke.kind != ElementMove.tap ||
+            deal.board[stroke.path.first].rank != 2 ||
+            !stroke.cells.any((i) => deal.board[i] == ElementTile.cogwheel))) {
+      return null;
+    }
+    return stroke;
   }
 
   final _surfaceKey = GlobalKey();
@@ -963,7 +1016,7 @@ class _ElementPageState extends State<ElementPage>
   }
 
   Set<HelpMechanic> get _lessonTopics {
-    final lesson = deal.lesson;
+    final lesson = deal.tutorialStep;
     return HelpMechanic.elementLesson(
       deal,
       lesson == null ? null : deal.inspect(lesson),
@@ -1080,6 +1133,43 @@ class _ElementPageState extends State<ElementPage>
     Stopwatch? stopwatch,
   }) async {
     if (resolving) return;
+    if (path.length == 1 && deal.board[path.first] == ElementTile.wheel) {
+      final cell = path.first;
+      final s = AppLocalizations.of(context)!;
+      final chapter = ChapterTheme.of(context);
+      final clockwise = await showDialog<bool>(
+        context: context,
+        barrierColor: const Color(0x22000000),
+        builder: (context) => Center(
+          child: Material(
+            color: chapter.mist,
+            elevation: 6,
+            borderRadius: BorderRadius.circular(32),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final right in [false, true])
+                  IconButton(
+                    key: Key(right ? 'turn-right' : 'turn-left'),
+                    iconSize: 38,
+                    padding: const EdgeInsets.all(14),
+                    color: chapter.ink,
+                    tooltip: right ? s.turnRight : s.turnLeft,
+                    icon: Icon(right ? Icons.rotate_right : Icons.rotate_left),
+                    onPressed: () => Navigator.pop(context, right),
+                  ),
+              ],
+            ),
+          ),
+        ),
+      );
+      if (!mounted) return;
+      if (clockwise == null) {
+        setState(() => path = []);
+        return;
+      }
+      path = List.filled(clockwise ? 2 : 3, cell);
+    }
     final metrics = _metrics;
     final elapsed = metrics == null
         ? null
@@ -1731,6 +1821,8 @@ class _ElementPageState extends State<ElementPage>
             deal.board[i] == ElementTile.empress ||
             deal.board[i] == ElementTile.justice ||
             deal.board[i] == ElementTile.hermit ||
+            deal.board[i] == ElementTile.wheel ||
+            deal.board[i] == ElementTile.antimony ||
             deal.board[i] == ElementTile.chariot ||
             deal.board[i] == ElementTile.emperor ||
             deal.board[i] == ElementTile.magician)) {
@@ -1788,6 +1880,12 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
+    ElementMove.revolution => s.revolutionRule,
+    _ when deal.puzzle.textKey == PuzzleTextKey.chariot176 => s.shieldHint,
+    _ when deal.puzzle.textKey == PuzzleTextKey.hermit206 =>
+      deal.moves == 0 ? s.cogwheelHint : s.cogwheelStrikeHint,
+    _ when deal.board[action.path.first] == ElementTile.antimony =>
+      s.antimonyHint,
     _ when widget.puzzle.id == '011' => [
       s.elementSaltHint,
       s.elementSaltAgeHint,
@@ -1886,7 +1984,7 @@ class _ElementPageState extends State<ElementPage>
   @override
   Widget build(BuildContext context) {
     final s = AppLocalizations.of(context)!;
-    final puzzle = deal.puzzle;
+    final puzzle = deal.puzzle.oriented(deal.level, deal.masked);
     final chapter =
         ChapterPainting.forLevel(int.parse(puzzle.id)) ?? ChapterPainting.fool;
     return PopScope(
@@ -1915,6 +2013,7 @@ class _ElementPageState extends State<ElementPage>
                   widget.catalog,
                   deal.animal,
                   _metrics,
+                  deal.legacySquirrel,
                 ),
                 remaining:
                     deal.remaining - (firing != null && !deal.finished ? 1 : 0),
@@ -1952,7 +2051,18 @@ class _ElementPageState extends State<ElementPage>
                         focusNode: focus,
                         canRequestFocus: _cascadeChoiceCell == null,
                         onKeyEvent: key,
-                        child: _board(pitch, s),
+                        child: firing?.kind == ElementMove.revolution
+                            ? AnimatedBuilder(
+                                animation: evaporation,
+                                child: _board(pitch, s),
+                                builder: (_, child) => _turnBoard(
+                                  child!,
+                                  deal.size,
+                                  firing!.path,
+                                  evaporation.value,
+                                ),
+                              )
+                            : _board(pitch, s),
                       ),
                       if (_cascadeChoiceCell case final cell?) ...[
                         const Positioned.fill(
@@ -2019,6 +2129,7 @@ class _ElementPageState extends State<ElementPage>
                       DisplayCard.popess => s.reservePopessPower,
                       DisplayCard.justice => s.justiceEqualizeRule,
                       DisplayCard.hermit => s.hermitSolitudeRule,
+                      DisplayCard.wheelOfFortune => s.revolutionRule,
                       DisplayCard.chariot => s.chariotAdvanceRule,
                       DisplayCard.lovers => s.loversAttractionRule,
                       DisplayCard.pope => s.foundryRiteRule,
@@ -2094,7 +2205,11 @@ class _ElementPageState extends State<ElementPage>
     final phase = evaporation;
     final armed = refill?.armed.indexOf(cell) ?? -1;
     final firingNow = !_falling && resolution.origin == cell;
-    Widget glyph = ElementGlyph(tile, widget.artwork);
+    Widget glyph = ElementGlyph(
+      tile,
+      widget.artwork,
+      facing: deal.facing[cell] ?? 0,
+    );
     if (tile.numbered &&
         action.cascades &&
         (armed >= 0 || queued != null || firingNow)) {
@@ -2205,6 +2320,8 @@ class _ElementPageState extends State<ElementPage>
         tile == ElementTile.emperor ||
         tile == ElementTile.justice ||
         tile == ElementTile.hermit ||
+        tile == ElementTile.wheel ||
+        tile == ElementTile.antimony ||
         tile == ElementTile.chariot ||
         tile == ElementTile.lovers ||
         tile == ElementTile.pope ||
@@ -2266,7 +2383,11 @@ class _ElementPageState extends State<ElementPage>
             formationFall.inMilliseconds;
 
   Widget _settlingGlyph(int cell, double pitch, ElementTile tile) {
-    final glyph = ElementGlyph(tile, widget.artwork);
+    final glyph = ElementGlyph(
+      tile,
+      widget.artwork,
+      facing: deal.facing[cell] ?? 0,
+    );
     if (settlingBeforeSpread) {
       final rows = spreading!.falls[cell] ?? 0;
       return AnimatedBuilder(
@@ -2447,10 +2568,14 @@ class _ElementPageState extends State<ElementPage>
                       deal.isAnimal(path.first) &&
                       deal.canExtendEscort([...path, cell])) &&
               tiles[cell] != ElementTile.stone &&
-              !tiles[cell].isIron;
+              !tiles[cell].isIron &&
+              !tiles[cell].directional;
     }
 
-    final areaPreview = held?.kind == ElementMove.renew
+    final areaPreview =
+        path.length == 1 && tiles[path.first] == ElementTile.wheel
+        ? {path.first}
+        : held?.kind == ElementMove.renew
         ? held!.resolutions.first.disappearing.difference(held.burnouts)
         : held?.firstImpact ??
               (guided != null &&
@@ -2524,6 +2649,7 @@ class _ElementPageState extends State<ElementPage>
       ElementMove.spark => 'sulfur-sparks',
       ElementMove.transmute => 'magician-drop',
       ElementMove.equalize => 'justice-equalize',
+      ElementMove.revolution => null,
       ElementMove.solitude => 'hermit-solitude',
       ElementMove.grow => 'empress-grow',
       ElementMove.trace || ElementMove.make || null => null,
@@ -2559,6 +2685,7 @@ class _ElementPageState extends State<ElementPage>
                 : [
                     ...guided.path,
                     if (guided.kind == ElementMove.trace) ...guided.cells,
+                    if (guided.kind == ElementMove.trace) ...deal.facing.keys,
                     if (guided.kind == ElementMove.trace &&
                         deal.board[guided.path.first].grain)
                       for (final cell in guided.path)
@@ -2578,13 +2705,16 @@ class _ElementPageState extends State<ElementPage>
             (shot?.echoOrigin != null ||
                 origin != null &&
                     (tiles[origin].numbered ||
+                        tiles[origin] == ElementTile.antimony ||
                         tiles[origin].popess ||
                         firing?.kind == ElementMove.attract ||
                         firing?.kind == ElementMove.crackFire))
         ? shot!.footprint
         : deal.leadsCompanion(preview)
         ? areaPreview.difference(path.toSet())
-        : held != null || displayed?.hasAreaEffect == true
+        : held != null ||
+              displayed?.hasAreaEffect == true ||
+              path.length == 1 && tiles[path.first] == ElementTile.wheel
         ? areaPreview
         : preview?.cells ?? watchedSulfur;
     final filling =
@@ -2620,6 +2750,12 @@ class _ElementPageState extends State<ElementPage>
     final tradition = DeckTradition.of(context);
     final warnings = deal.inkWarnings;
     String cellName(int i) {
+      if (deal.facing[i] case final side?) {
+        return s.labelWithDetail(
+          elementName(s, tiles[i], tradition),
+          [s.openingUp, s.openingRight, s.openingDown, s.openingLeft][side],
+        );
+      }
       if (deal.stains.contains(i)) return s.justiceInk;
       if (warnings.containsValue(i)) {
         return s.labelWithDetail(
@@ -2902,6 +3038,8 @@ class _ElementPageState extends State<ElementPage>
                 tile == ElementTile.wild ||
                 tile == ElementTile.justice ||
                 tile == ElementTile.hermit ||
+                tile == ElementTile.wheel ||
+                tile == ElementTile.antimony ||
                 tile == ElementTile.lovers)) {
           _feedback.card();
         }
@@ -2966,7 +3104,7 @@ class _ElementPageState extends State<ElementPage>
               Positioned.fill(
                 child: CustomPaint(
                   painter: BoardFootprintPainter(
-                    puzzle: deal.puzzle,
+                    puzzle: deal.puzzle.oriented(deal.level, deal.masked),
                     devicePixelRatio: MediaQuery.devicePixelRatioOf(context),
                   ),
                 ),
@@ -2978,7 +3116,10 @@ class _ElementPageState extends State<ElementPage>
                   width: pitch,
                   height: pitch,
                   child: Semantics(
-                    container: tiles[i] == ElementTile.stone || tiles[i].isIron,
+                    container:
+                        tiles[i] == ElementTile.stone ||
+                        tiles[i].isIron ||
+                        tiles[i].directional,
                     selected:
                         orderedCards.contains(i) ||
                             areaPreview.contains(i) ||
@@ -3002,6 +3143,14 @@ class _ElementPageState extends State<ElementPage>
                           ].join('. '),
                     button: canVisit(i),
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
+                    hint:
+                        guided != null &&
+                            guided.kind == ElementMove.tap &&
+                            guided.path.first == i &&
+                            tiles[i].rank == 2 &&
+                            deal.facing.isNotEmpty
+                        ? hint(s, guided)
+                        : null,
                     onTap: canVisit(i) ? () => accessibleVisit(i) : null,
                     child: DecoratedBox(
                       position: tiles[i] == ElementTile.stone || tiles[i].isIron
@@ -3053,6 +3202,7 @@ class _ElementPageState extends State<ElementPage>
                                         child: ElementGlyph(
                                           shapeAt(i),
                                           widget.artwork,
+                                          facing: deal.facing[i] ?? 0,
                                         ),
                                       )
                                     : orderedCards.contains(i)
@@ -3097,6 +3247,7 @@ class _ElementPageState extends State<ElementPage>
                                         child: ElementGlyph(
                                           shapeAt(i),
                                           widget.artwork,
+                                          facing: deal.facing[i] ?? 0,
                                         ),
                                       )
                                     : _settlingGlyph(i, pitch, shapeAt(i)),
@@ -3120,7 +3271,13 @@ class _ElementPageState extends State<ElementPage>
                   child: IgnorePointer(
                     child: CustomPaint(
                       painter: _InkPath(
-                        [for (final i in guided?.path ?? path) centerOf(i)],
+                        [
+                          for (final i
+                              in guided?.kind == ElementMove.revolution
+                                  ? guided!.path.take(1)
+                                  : guided?.path ?? path)
+                            centerOf(i),
+                        ],
                         guidePlacement?.tail,
                         guidePlacement == null
                             ? const []
@@ -3230,6 +3387,7 @@ class _ElementPageState extends State<ElementPage>
                         evaporation,
                         pitch,
                         size.columns,
+                        tiles,
                       ),
                     ),
                   ),
@@ -3402,7 +3560,10 @@ class _ElementPageState extends State<ElementPage>
                   child: GuideHint(
                     pitch: pitch,
                     placement: _hintPlacement([animalCell], pitch, inset: 0),
-                    explanation: deal.animal!.words(s).hint,
+                    explanation:
+                        deal.animal == Companion.squirrel && deal.legacySquirrel
+                        ? s.companionRule
+                        : deal.animal!.words(s).hint,
                   ),
                 ),
               if (guided != null)
@@ -3495,7 +3656,8 @@ class _CascadeMark extends StatelessWidget {
 }
 
 class ElementGlyph extends StatelessWidget {
-  const ElementGlyph(this.tile, this.artwork, {super.key});
+  const ElementGlyph(this.tile, this.artwork, {this.facing = 0, super.key});
+  final int facing;
   final ElementTile tile;
   final Artwork artwork;
   @override
@@ -3514,6 +3676,16 @@ class ElementGlyph extends StatelessWidget {
       return CustomPaint(
         painter: _PhosphorusMark(tile),
         foregroundPainter: _ElementSign.forTile(context, tile),
+      );
+    }
+    if (tile == ElementTile.wheel) {
+      return const ArcanaSymbol(DisplayCard.wheelOfFortune);
+    }
+    if (tile.directional) return wheelPiece(tile, facing: facing);
+    if (tile == ElementTile.antimony) {
+      return CustomPaint(
+        foregroundPainter: _ElementSign.forTile(context, tile),
+        child: wheelPiece(tile),
       );
     }
     if (tile == ElementTile.hermit) {
@@ -3744,8 +3916,15 @@ class _CardCharge extends CustomPainter {
 }
 
 class _CardBurst extends CustomPainter {
-  _CardBurst(this.action, this.index, this.progress, this.pitch, this.columns)
-    : super(repaint: progress);
+  final List<ElementTile> tiles;
+  _CardBurst(
+    this.action,
+    this.index,
+    this.progress,
+    this.pitch,
+    this.columns,
+    this.tiles,
+  ) : super(repaint: progress);
   final ElementStroke action;
   final int index;
   final Animation<double> progress;
@@ -3762,6 +3941,65 @@ class _CardBurst extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final t = progress.value;
+    final wave = action.resolutions[index];
+    for (final cell in wave.disappearing) {
+      if (tiles[cell] != ElementTile.antimony) continue;
+      final base = center(cell);
+      var top = cell;
+      while (top >= columns && wave.footprint.contains(top - columns)) {
+        top -= columns;
+      }
+      final height = base.dy - center(top).dy + pitch * .36;
+      final trail = Paint()
+        ..color = const Color(0xffb7d4e5)
+            .withValues(alpha: .78 * math.sin(t * math.pi))
+        ..strokeWidth = pitch * .085
+        ..strokeCap = StrokeCap.round;
+      for (var target = cell - columns; target >= top; target -= columns) {
+        final end = center(target);
+        canvas.drawLine(end.translate(0, pitch * .34), end, trail);
+      }
+      final brush = Paint()
+        ..strokeCap = StrokeCap.round
+        ..style = PaintingStyle.stroke;
+      for (var j = 0; j < 17; j++) {
+        final phase = (t * 1.5 - j * .03).clamp(0.0, 1.0);
+        final alpha = math.sin(phase * math.pi);
+        final at =
+            base +
+            Offset(math.sin(j * 7) * pitch * .25 * alpha, -height * phase);
+        final tip = at.translate(0, -pitch * .19 * alpha);
+        brush.color = const Color(0xff7191aa).withValues(alpha: alpha);
+        brush.strokeWidth = pitch * .065;
+        final streak = Path()
+          ..moveTo(at.dx, at.dy)
+          ..lineTo(tip.dx, tip.dy);
+        canvas.drawPath(streak, brush);
+        brush.color = const Color(0xffffffff).withValues(alpha: alpha);
+        brush.strokeWidth = pitch * .032;
+        canvas.drawPath(streak, brush);
+      }
+    }
+    if (index == 0 && tiles[action.path.first] == ElementTile.antimony) {
+      final metal = Paint()
+        ..strokeWidth = pitch * .046
+        ..strokeCap = StrokeCap.round
+        ..color = const Color(0xff80a7bd)
+            .withValues(alpha: math.sin(t * math.pi));
+      for (final source in wave.targets) {
+        if (tiles[source] != ElementTile.tin) continue;
+        for (final target in wave.footprint) {
+          if (source % columns == target % columns ||
+              source ~/ columns == target ~/ columns) {
+            canvas.drawLine(center(source), center(target), metal);
+          }
+        }
+      }
+      for (final pair in wave.reflections.entries) {
+        canvas.drawLine(center(pair.key), center(pair.value), metal);
+      }
+      return;
+    }
     if (index == 0 && action.kind == ElementMove.spark) {
       _paintMixedFire(
         canvas,
@@ -3975,6 +4213,7 @@ class _ElementSign extends CustomPainter {
     }
     if (tile.isIron) return const _ElementSign(ElementTile.iron);
     if (tile.traceableElement ||
+        tile == ElementTile.antimony ||
         tile == ElementTile.tin ||
         tile == ElementTile.lead ||
         tile == ElementTile.gold ||
@@ -4000,6 +4239,16 @@ class _ElementSign extends CustomPainter {
       ..style = PaintingStyle.stroke;
     final sign = Path();
     switch (tile) {
+      case ElementTile.antimony:
+        sign
+          ..moveTo(-.13, -.05)
+          ..lineTo(.13, -.05)
+          ..cubicTo(.13, .2, -.13, .2, -.13, -.05);
+        for (final x in [-.13, -.13 / 3, .13 / 3]) {
+          sign
+            ..moveTo(x, -.05)
+            ..cubicTo(x, -.15, x + .26 / 3, -.15, x + .26 / 3, -.05);
+        }
       case ElementTile.iron:
         sign
           ..addOval(

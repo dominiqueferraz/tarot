@@ -1,6 +1,7 @@
 import 'chariot_replays.dart';
 import 'hermit_replays.dart';
 import 'justice_replays.dart';
+import 'wheel_replays.dart';
 
 const companionReplays = {
   '003': [
@@ -151,6 +152,7 @@ const companionReplays = {
   ...foalReplays,
   ...magpieReplays,
   ...mothReplays,
+  ...squirrelReplays,
 };
 
 final companionMoveOrders = {};

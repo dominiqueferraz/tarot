@@ -14,6 +14,9 @@ String gesture(View view, List<int> path) {
         ? 'book'
         : first.name;
   }
+  if (first == Tile.wheel) {
+    return path.length == 2 ? 'clockwise' : 'counterclockwise';
+  }
   if (path.first == path.last) {
     final w = view.size.columns;
     return path.first ~/ w == path[1] ~/ w || path.first % w == path[1] % w
@@ -267,6 +270,7 @@ final class BlindPlayer {
     bool pair, {
     bool magpie = false,
     bool moth = false,
+    bool squirrel = false,
     bool onlyMove = false,
   }) {
     final grid = view.size;
@@ -289,6 +293,9 @@ final class BlindPlayer {
               ?grid.cellAt(grid.columnOf(last) + dx, grid.rowOf(last) + dy),
       ]) {
         if (path.contains(next)) continue;
+        if (squirrel && path.length > 1 && next - last != path[1] - path.first) {
+          continue;
+        }
         if (next == target) {
           if (first != null || path.length == 1) {
             best = [...path, next];
@@ -342,6 +349,7 @@ final class BlindPlayer {
     View view, {
     bool magpie = false,
     bool moth = false,
+    bool squirrel = false,
     ({int start, int home, bool flight, bool elements, bool pair})? escort,
     List<List<int>> rejected = const [],
     List<List<int>>? considered,
@@ -366,6 +374,7 @@ final class BlindPlayer {
         escort.pair,
         magpie: magpie,
         moth: moth,
+        squirrel: squirrel,
       );
       if (route != null) {
         considered?.add(route);
@@ -566,6 +575,8 @@ final class BlindPlayer {
             (j) =>
                 board[j] == Tile.water ||
                 board[j] == Tile.stone ||
+                board[j] == Tile.shield ||
+                board[j] == Tile.cogwheel ||
                 board[j].isIron,
           )) {
         continue;
@@ -607,6 +618,21 @@ final class BlindPlayer {
       final t = board[i];
       if (t.numbered) {
         considerCard(i, i);
+      } else if (t == Tile.antimony) {
+        final column = [i];
+        for (var j = i - w; j >= 0 && board[j] != Tile.water; j -= w) {
+          column.add(j);
+          if (board[j].isIron ||
+              board[j] == Tile.stone ||
+              board[j] == Tile.shield ||
+              board[j] == Tile.cogwheel) {
+            break;
+          }
+        }
+        consider([i], column);
+      } else if (t == Tile.wheel) {
+        consider([i, i], const [], setup: 1, challenge: 1);
+        consider([i, i, i], const [], setup: 1, challenge: 1);
       } else if (t == Tile.hermit) {
         final isolated = [
           for (final (j, piece) in board.indexed)
@@ -750,6 +776,7 @@ final class BlindPlayer {
         escort.pair,
         magpie: magpie,
         moth: moth,
+        squirrel: squirrel,
         onlyMove: true,
       );
       if (fallback != null) considered?.add(fallback);

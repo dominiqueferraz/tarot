@@ -25,7 +25,11 @@ ink,146,obstacle,4,3.5,
 lovers,151,arcana,,,numbered
 lead,162,element,3,2.5,
 chariot,171,arcana,,,
+shield,176,obstacle,2,0.75,
 gold,182,element,3,2.5,numbered
 justice,191,arcana,,,numbered
 phosphorus,202,element,4,3.5,
+cogwheel,206,obstacle,2,0.75,
 hermit,211,arcana,,,
+antimony,222,element,4,3.5,
+wheel,231,arcana,,,

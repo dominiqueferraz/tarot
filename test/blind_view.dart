@@ -143,7 +143,11 @@ enum Tile {
   phosphorusRed,
   phosphorusViolet,
   phosphorusBlack,
-  hermit;
+  hermit,
+  antimony,
+  wheel,
+  shield,
+  cogwheel;
 
   const Tile([this.cardSuit, this.rank = 0]);
   final Tile? cardSuit;

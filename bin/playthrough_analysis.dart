@@ -20,6 +20,23 @@ bool matches(ElementDeal deal, Json state) {
   if (deal.moves != state['moves'] || deal.board.length != board.length) {
     return false;
   }
+  final facing = state['facing'] as Map? ?? const {};
+  if ((state['quarterTurns'] ?? 0) != deal.quarterTurns ||
+      facing.length != deal.facing.length ||
+      deal.facing.entries.any(
+        (e) => facing[deal.size.cellLabel(e.key)] != e.value,
+      )) {
+    return false;
+  }
+  if (deal.quarterTurns != 0 &&
+      (state['columns'] != deal.size.columns ||
+          state['rows'] != deal.size.rows ||
+          state['masked']?.length != deal.masked.length ||
+          !deal.masked.every(
+            (i) => state['masked'].contains(deal.size.cellLabel(i)),
+          ))) {
+    return false;
+  }
   for (final (i, tile) in deal.board.indexed) {
     if (board[i] != tile.name ||
         (state['walls'][deal.size.cellLabel(i)] ?? 0) !=
@@ -97,6 +114,7 @@ String? power(ElementDeal deal, ElementStroke action) => switch (action.kind) {
   ElementMove.transmute ||
   ElementMove.sweep ||
   ElementMove.grow ||
+  ElementMove.revolution ||
   ElementMove.order => deal.board[action.path.first].name,
   _ => null,
 };
@@ -274,18 +292,9 @@ Json summarize(Json a, Json? previous, Json engine) {
   final level = a['level'] as Json;
   final goals = level['goals'] as Json;
   final initial = a['initial'] as Json;
-  final companion = initial.keys
-      .where(
-        (k) => const {
-          'puppy',
-          'kitten',
-          'owlet',
-          'eaglet',
-          'ram',
-          'elephant',
-          'serpents',
-        }.contains(k),
-      )
+  final companion = Companion.values
+      .map((c) => c.name)
+      .where(initial.containsKey)
       .firstOrNull;
   var state = initial;
   final advancing = <String, int>{},

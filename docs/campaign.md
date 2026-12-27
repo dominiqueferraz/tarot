@@ -31,6 +31,7 @@ The Fool introduces the puppy at 003. Each later playable chapter opens with its
 | Chariot | 161 | 168, 174, 178 | Two foals |
 | Justice | 181 | 188, 194, 198 | Magpie |
 | Hermit | 201 | 208, 214, 218 | Luna moth |
+| Wheel of Fortune | 221 | 228, 234, 238 | Indian palm squirrel |
 
 ### Playable Fool schedule
 
@@ -148,6 +149,7 @@ The bells lead the traveller to a river crossing. An older boatbuilder and her h
 | 166 | Nine. Offer the shot at D4. |
 | 171 | Advance. Suggest tapping the Chariot at D4. The first clear earns it even if the player saves it. |
 | 173 | Contain Ink beside a delivery lane. |
+| 176–177 | Shields. Tap the Two at G6 to strike the exposed back at H6, then line up a shot independently. |
 | 180 | The Map Case. Deliver the cargo at the harbour. |
 
 ### Playable Justice schedule
@@ -172,9 +174,22 @@ After the tribunal, a fishing boat is still offshore. The Hermit leads the trave
 |---|---|
 | 201 | Fragile Wings. Guide the luna moth to the lamp. Begin collecting Hermit fragments. |
 | 202 | Phosphorus. Offer the four-stage trace from C4 to F4. |
+| 206–207 | Cogwheels. Trace B2–C2 to turn the opening at D4 towards the Two at E4. Tap the Two, then practise independently. |
 | 211 | Solitude. Suggest tapping the Hermit at E4. The first clear adds her to the album and reserve. |
 | 212 | Try Solitude with numbered cards and Iron. |
 | 220 | Restore the beacon and guide the boat home. |
+
+### Playable Wheel schedule
+
+At sunrise the lighthouse goes dark and the harbour wakes up. The astronomical clock stands still. Follow the squirrel into the clockmaker’s workshop, through the mechanism and out onto the dial. [Level notes](levels/10-wheel-of-fortune.md) · [Rules](mechanics.md#wheel-of-fortune-design)
+
+| Level | First appearance or practice |
+|---|---|
+| 221 | Escort the palm squirrel to its nest in straight lines. Begin collecting Wheel fragments. |
+| 222–223 | Fire Antimony up the signal mast. Practise independently in the rigging. |
+| 231 | Revolution. Turn clockwise to line up Antimony. The first clear earns Wheel of Fortune. |
+| 232, 239 | Practise choosing a turn inside the mechanism and on the dial. |
+| 240 | Restart the astronomical clock with the clockmaker. |
 
 ### Ranked campaign schedule
 

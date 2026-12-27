@@ -329,6 +329,36 @@ enum ChapterPanorama {
     Color(0xFFE0F4F4),
     Rect.fromLTRB(1463, 120, 2633, 735),
     Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  sunrise(
+    221,
+    Color(0xFFFFE3C7),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  workshop(
+    226,
+    Color(0xFFFFE3C7),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  clockwork(
+    231,
+    Color(0xFFFFE3C7),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  dial(
+    236,
+    Color(0xFFFFE3C7),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
+  ),
+  hour(
+    240,
+    Color(0xFFFFE3C7),
+    Rect.fromLTRB(1463, 120, 2633, 735),
+    Rect.fromLTRB(1342, 187, 2242, 667),
   );
 
   const ChapterPanorama(this.start, this.paperColor, this.near, this.wide);
@@ -354,7 +384,8 @@ enum ChapterPanorama {
     final height = math.max(near.width / (ratio * .92), near.height / .78);
     final center =
         (chapter == ChapterPainting.justice ||
-                chapter == ChapterPainting.hermit) &&
+                chapter == ChapterPainting.hermit ||
+                chapter == ChapterPainting.wheel) &&
             !hasStars
         ? .5
         : .46;

@@ -174,48 +174,68 @@ level,mechanics
 173,chariot ice ink lead mercury slide sulfur
 174,chariot companion mercury roots sulfur
 175,chariot iron magician stone sulfur
-176,copper magician popess salt slide stone
-177,iron magician popess salt sulfur
+176,copper numbered salt shield slide
+177,magician popess salt shield sulfur
 178,chariot companion lead numbered salt sulfur
 179,cracked empress ice magician numbered press stamp tin
 180,copper fool ink iron slide sulfur
 181,companion ink numbered salt
-182,gold ice magician numbered sulfur
+182,gold ice numbered sulfur
 183,cracked empress fool gold numbered silver stamp
 184,fool iron magician mercury slide sulfur
 185,chariot iron roots salt stone
 186,gold numbered roots salt sulfur
-187,empress ink iron numbered roots slide stamp
+187,empress ink iron numbered roots shield slide stamp
 188,companion ice ink magician numbered
 189,copper cracked iron lovers numbered pope press slide
 190,chariot copper ice iron popess
 191,ink justice numbered salt sulfur
-192,iron justice numbered pope roots stamp
+192,iron justice numbered pope roots shield stamp
 193,chariot iron mercury roots salt slide
 194,chariot companion copper lead magician
 195,magician popess roots slide stone sulfur
 196,copper fool iron mercury salt stone
-197,cracked gold justice numbered press stone sulfur
+197,cracked gold justice numbered press shield sulfur
 198,companion justice numbered popess roots
-199,emperor magician numbered silver stone tin
+199,emperor magician numbered shield silver tin
 200,copper ink popess roots salt slide
 201,chariot companion lead mercury slide
 202,ice numbered phosphorus stone sulfur
 203,chariot ice iron phosphorus stone sulfur
 204,empress ice numbered phosphorus press slide stamp tin
 205,cracked emperor magician mercury numbered roots
-206,fool iron lead popess stone
-207,copper iron magician phosphorus salt
+206,cogwheel lead numbered stone
+207,cogwheel copper iron magician phosphorus popess salt
 208,companion ice phosphorus popess roots
 209,ice phosphorus popess slide stone sulfur
-210,lead magician numbered silver stone
+210,cogwheel lead magician numbered silver stone
 211,hermit ice mercury phosphorus sulfur
-212,copper gold hermit ice iron numbered
+212,copper gold hermit ice iron numbered shield
 213,chariot ice mercury salt sulfur
 214,companion copper ink phosphorus roots
 215,copper phosphorus roots salt stone
 216,copper justice numbered press salt silver slide stamp
 217,lead magician numbered pope press slide sulfur
 218,companion fool justice numbered roots
-219,empress iron magician numbered roots
+219,cogwheel empress iron magician numbered roots
 220,hermit ink magician phosphorus salt
+221,companion cracked gold mercury numbered sulfur
+222,antimony ice numbered silver stamp tin
+223,antimony cogwheel ink salt slide stone sulfur
+224,copper cracked iron lead mercury numbered
+225,gold ice numbered slide sulfur tin
+226,antimony numbered press roots salt silver
+227,antimony cogwheel mercury numbered phosphorus stamp stone
+228,companion copper ink salt slide sulfur
+229,copper cracked gold ice iron numbered
+230,lead mercury numbered press roots sulfur
+231,antimony ink phosphorus salt shield stone wheel
+232,iron numbered silver stamp tin wheel
+233,ice mercury numbered salt slide sulfur
+234,companion copper lead phosphorus roots
+235,cracked gold ink numbered stone sulfur
+236,antimony iron numbered salt silver slide tin
+237,antimony ice mercury numbered stamp sulfur
+238,companion copper numbered press roots salt
+239,cogwheel ink numbered phosphorus stone wheel
+240,antimony iron lead numbered sulfur wheel

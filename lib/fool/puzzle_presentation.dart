@@ -357,6 +357,86 @@ import 'puzzle_definition.dart';
     title: strings.justice200Title,
     objective: strings.justice200Objective,
   ),
+  PuzzleTextKey.wheel221 => (
+    title: strings.wheel221Title,
+    objective: strings.wheel221Objective,
+  ),
+  PuzzleTextKey.wheel222 => (
+    title: strings.wheel222Title,
+    objective: strings.wheel222Objective,
+  ),
+  PuzzleTextKey.wheel223 => (
+    title: strings.wheel223Title,
+    objective: strings.wheel223Objective,
+  ),
+  PuzzleTextKey.wheel224 => (
+    title: strings.wheel224Title,
+    objective: strings.wheel224Objective,
+  ),
+  PuzzleTextKey.wheel225 => (
+    title: strings.wheel225Title,
+    objective: strings.wheel225Objective,
+  ),
+  PuzzleTextKey.wheel226 => (
+    title: strings.wheel226Title,
+    objective: strings.wheel226Objective,
+  ),
+  PuzzleTextKey.wheel227 => (
+    title: strings.wheel227Title,
+    objective: strings.wheel227Objective,
+  ),
+  PuzzleTextKey.wheel228 => (
+    title: strings.wheel228Title,
+    objective: strings.wheel228Objective,
+  ),
+  PuzzleTextKey.wheel229 => (
+    title: strings.wheel229Title,
+    objective: strings.wheel229Objective,
+  ),
+  PuzzleTextKey.wheel230 => (
+    title: strings.wheel230Title,
+    objective: strings.wheel230Objective,
+  ),
+  PuzzleTextKey.wheel231 => (
+    title: strings.wheel231Title,
+    objective: strings.wheel231Objective,
+  ),
+  PuzzleTextKey.wheel232 => (
+    title: strings.wheel232Title,
+    objective: strings.wheel232Objective,
+  ),
+  PuzzleTextKey.wheel233 => (
+    title: strings.wheel233Title,
+    objective: strings.wheel233Objective,
+  ),
+  PuzzleTextKey.wheel234 => (
+    title: strings.wheel234Title,
+    objective: strings.wheel234Objective,
+  ),
+  PuzzleTextKey.wheel235 => (
+    title: strings.wheel235Title,
+    objective: strings.wheel235Objective,
+  ),
+  PuzzleTextKey.wheel236 => (
+    title: strings.wheel236Title,
+    objective: strings.wheel236Objective,
+  ),
+  PuzzleTextKey.wheel237 => (
+    title: strings.wheel237Title,
+    objective: strings.wheel237Objective,
+  ),
+  PuzzleTextKey.wheel238 => (
+    title: strings.wheel238Title,
+    objective: strings.wheel238Objective,
+  ),
+  PuzzleTextKey.wheel239 => (
+    title: strings.wheel239Title,
+    objective: strings.wheel239Objective,
+  ),
+  PuzzleTextKey.wheel240 => (
+    title: strings.wheel240Title,
+    objective: strings.wheel240Objective,
+  ),
   PuzzleTextKey.hermit201 => (
     title: strings.hermit201Title,
     objective: strings.hermit201Objective,

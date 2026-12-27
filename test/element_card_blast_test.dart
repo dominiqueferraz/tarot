@@ -14,6 +14,7 @@ void main() {
   ) as Map<String, dynamic>;
   PuzzleDefinition fixture({
     int? wallStrength,
+    ElementTile? openingTarget,
     int maxRank = 4,
     bool rankGoals = true,
   }) => PuzzleCatalog.parse(
@@ -32,12 +33,18 @@ void main() {
             'WWWWWW..',
             'WWWWWWWW',
             'WWWWWWWW',
-            wallStrength == null ? 'WWWWWWWW' : 'W#${wallStrength}WWWWWW',
+            if (openingTarget != null)
+              'W${openingTarget.symbol}WWWWWW'
+            else if (wallStrength != null)
+              'W#${wallStrength}WWWWWW'
+            else
+              'WWWWWWWW',
             'WWWW.WWW',
             'WWWWWWWW',
             '..WWWWWW',
             '..WWWWWW',
           ],
+          if (openingTarget?.directional ?? false) 'facing': {'B4': 1},
           'goals': {
             'W': 26,
             'C': 26,
@@ -438,9 +445,13 @@ void main() {
     (t) => !t.numbered && !t.rooted && t != ElementTile.water,
   )) {
     test('a blast reaching ${tile.name} applies its own hit rule', () {
-      final deal = tile == ElementTile.stone
-          ? ElementDeal(fixture(wallStrength: 1))
-          : ElementDeal(puzzle);
+      final deal = ElementDeal(switch (tile) {
+        ElementTile.stone => fixture(wallStrength: 1),
+        ElementTile.shield ||
+        ElementTile.cogwheel ||
+        ElementTile.antimony => fixture(openingTarget: tile),
+        _ => puzzle,
+      });
       final origin = at('C4'), target = at('B4');
       deal.board[origin] = ElementTile.sword2;
       deal.board[target] = tile;
@@ -459,6 +470,7 @@ void main() {
         ElementTile.empress ||
         ElementTile.justice ||
         ElementTile.hermit ||
+        ElementTile.wheel ||
         ElementTile.chariot ||
         ElementTile.lovers ||
         ElementTile.emperor ||
@@ -485,10 +497,11 @@ void main() {
         expect(wands, hasLength(3));
         expect(deal.progress[ElementTile.wand], 3 + wands.length);
       } else {
-        expect(
-          deal.progress[ElementTile.wand],
-          tile == ElementTile.wand ? 4 : 3,
-        );
+        expect(deal.progress[ElementTile.wand], switch (tile) {
+          ElementTile.wand => 4,
+          ElementTile.antimony => 6,
+          _ => 3,
+        });
       }
       if (tile == ElementTile.blank || tile == ElementTile.stampedSword) {
         expect(shot.absorbed, {target: ElementTile.sword});

@@ -990,6 +990,7 @@ Future<void> continueFromFool(WidgetTester tester) async {
 Future<void> replayElementChapter(
   WidgetTester tester, {
   String? startAt,
+  bool directionalOnly = false,
   bool fastMode = GameMotion.defaultFast,
   bool inspectCascadeFrames = true,
   String? endAt,
@@ -1005,23 +1006,28 @@ Future<void> replayElementChapter(
       PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
   final artwork = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
-  await tester.pumpWidget(
-    RepaintBoundary(
-      key: const Key('campaign-replay-surface'),
-      child: TarotSquaredApp(
-        catalog: catalog,
-        artwork: artwork,
-        initialCardEdition: CardEdition.engraved,
-        unlockedPuzzle: startAt,
-        initialFastMode: fastMode,
-        reserve: ArcanaReserve(random: Random(93)),
-        initialLanguage: 'en',
+  Future<void> launch(String? id) async {
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: const Key('campaign-replay-surface'),
+        child: TarotSquaredApp(
+          key: ValueKey(id),
+          catalog: catalog,
+          artwork: artwork,
+          initialCardEdition: CardEdition.engraved,
+          unlockedPuzzle: id,
+          initialFastMode: fastMode,
+          reserve: ArcanaReserve(random: Random(93)),
+          initialLanguage: 'en',
+        ),
       ),
-    ),
-  );
-  await tester.pumpAndSettle();
-  await tester.tap(find.text(s.play));
-  await tester.pumpAndSettle();
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.text(s.play));
+    await tester.pumpAndSettle();
+  }
+
+  if (!directionalOnly) await launch(startAt);
   final freePlayShapeCascades = <ElementMove>{};
   var sawCascade = startAt != null;
   var playedWideSwords = false;
@@ -1029,6 +1035,12 @@ Future<void> replayElementChapter(
   for (final (index, puzzle) in catalog.puzzles.indexed) {
     if (startAt != null && puzzle.id.compareTo(startAt) < 0) continue;
     if (endAt != null && puzzle.id.compareTo(endAt) > 0) break;
+    if (directionalOnly &&
+        puzzle.elements.facing.isEmpty &&
+        !const {'178', '182', '183', '201', '234'}.contains(puzzle.id)) {
+      continue;
+    }
+    if (directionalOnly) await launch(puzzle.id);
     final stop = find.byKey(Key('phase-${puzzle.id}'));
     if (puzzle.id == '121') {
       await captureOpening?.call('scenic-121-path');
@@ -1081,11 +1093,12 @@ Future<void> replayElementChapter(
       expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
     }
     final grid = find.byKey(const Key('element-board'));
+    var gridSize = puzzle.size;
     late Rect rect;
     late double pitch;
     void measureGrid() {
       rect = tester.getRect(grid);
-      pitch = rect.width / puzzle.size.columns;
+      pitch = rect.width / gridSize.columns;
     }
 
     if (captureOpening != null) {
@@ -1095,8 +1108,8 @@ Future<void> replayElementChapter(
     Offset center(int i) =>
         rect.topLeft +
         Offset(
-          (puzzle.size.columnOf(i) + .5) * pitch,
-          (puzzle.size.rowOf(i) + .5) * pitch,
+          (gridSize.columnOf(i) + .5) * pitch,
+          (gridSize.rowOf(i) + .5) * pitch,
         );
     Set<int> highlightedCells() {
       final highlights = find.descendant(
@@ -1113,7 +1126,7 @@ Future<void> replayElementChapter(
         final box = element.renderObject! as RenderBox;
         final offset =
             box.localToGlobal(box.size.center(Offset.zero)) - rect.topLeft;
-        return puzzle.size.cellAt(
+        return gridSize.cellAt(
           (offset.dx / pitch).floor(),
           (offset.dy / pitch).floor(),
         )!;
@@ -1134,10 +1147,7 @@ Future<void> replayElementChapter(
         if (call.memberName != #drawLine) continue;
         final tip = call.positionalArguments[1] as Offset;
         cells.add(
-          puzzle.size.cellAt(
-            (tip.dx / pitch).floor(),
-            (tip.dy / pitch).floor(),
-          )!,
+          gridSize.cellAt((tip.dx / pitch).floor(), (tip.dy / pitch).floor())!,
         );
       }
       return cells;
@@ -1149,8 +1159,9 @@ Future<void> replayElementChapter(
           companionReplays[puzzle.id]?.first ??
           elementReplays[puzzle.id]![route]!;
       for (final move in steps.split(';')) {
+        gridSize = deal.size;
         measureGrid();
-        final cells = move.split(' ').map(puzzle.size.parseCell).toList();
+        final cells = move.split(' ').map(deal.size.parseCell).toList();
         final stroke = deal.inspect(cells);
         if (stroke == null) {
           fail(
@@ -1242,7 +1253,7 @@ Future<void> replayElementChapter(
           }
         }
         final arrow = find.byKey(
-          Key('card-arrow-${puzzle.size.cellLabel(cells.last)}'),
+          Key('card-arrow-${deal.size.cellLabel(cells.last)}'),
         );
         if (tutorialFill) expect(arrow, findsOneWidget);
         if (puzzle.id == '011' && deal.lesson != null) {
@@ -1273,10 +1284,9 @@ Future<void> replayElementChapter(
         for (final i in cells.skip(1)) {
           if (puzzle.id == '016' && deal.moves == 0 && i == cells[2]) {
             final dx =
-                (puzzle.size.columnOf(i) - puzzle.size.columnOf(cells[1])).sign;
+                (deal.size.columnOf(i) - deal.size.columnOf(cells[1])).sign;
             await drag.moveTo(center(cells[1]) + Offset(dx * pitch, 0));
-            final dy =
-                (puzzle.size.rowOf(i) - puzzle.size.rowOf(cells[1])).sign;
+            final dy = (deal.size.rowOf(i) - deal.size.rowOf(cells[1])).sign;
             await drag.moveTo(
               center(cells[1]) + Offset(dx * pitch, dy * pitch),
             );
@@ -1318,7 +1328,7 @@ Future<void> replayElementChapter(
               final at =
                   box.localToGlobal(box.size.center(Offset.zero)) -
                   rect.topLeft;
-              return puzzle.size.cellAt(
+              return deal.size.cellAt(
                 (at.dx / pitch).floor(),
                 (at.dy / pitch).floor(),
               )!;
@@ -1347,8 +1357,8 @@ Future<void> replayElementChapter(
             puzzle.allowsDiamonds &&
             stroke.kind == ElementMove.trace) {
           final end = cells.last;
-          final dx = puzzle.size.columnOf(end) == 0 ? 1 : -1;
-          final dy = puzzle.size.rowOf(end) == 0 ? 1 : -1;
+          final dx = deal.size.columnOf(end) == 0 ? 1 : -1;
+          final dy = deal.size.rowOf(end) == 0 ? 1 : -1;
           await drag.moveTo(center(end) + Offset(dx * pitch, dy * pitch));
           checkedStraightStroke = true;
         }
@@ -1367,6 +1377,13 @@ Future<void> replayElementChapter(
         }
         final motionContext = tester.element(grid);
         await drag.up();
+        if (stroke.kind == ElementMove.revolution) {
+          await tester.pumpAndSettle();
+          await tester.tap(
+            find.byKey(Key(cells.length == 2 ? 'turn-right' : 'turn-left')),
+          );
+          await tester.pumpAndSettle();
+        }
         if (renew) {
           await tester.pump();
           await tester.pump(
@@ -1377,7 +1394,7 @@ Future<void> replayElementChapter(
           );
           expect(find.byKey(const Key('fool-shuffle-burst')), findsOneWidget);
           final source = tester.widget<FadeTransition>(
-            find.byKey(Key('evaporate-${puzzle.size.cellLabel(cells.first)}')),
+            find.byKey(Key('evaporate-${deal.size.cellLabel(cells.first)}')),
           );
           expect(source.opacity.value, inExclusiveRange(0, 1));
           await tester.pumpAndSettle();
@@ -1389,7 +1406,7 @@ Future<void> replayElementChapter(
           await _pumpToAnimationFrame(
             tester,
             () => grains.every((cell) {
-              final label = puzzle.size.cellLabel(cell);
+              final label = deal.size.cellLabel(cell);
               final layer = find.byKey(Key('evaporate-$label'));
               if (layer.evaluate().length != 1) return false;
               final opacity = tester
@@ -1401,7 +1418,7 @@ Future<void> replayElementChapter(
             'Salt dissolving on ${puzzle.id}, move ${deal.moves + 1}',
           );
           for (final cell in grains) {
-            final label = puzzle.size.cellLabel(cell);
+            final label = deal.size.cellLabel(cell);
             expect(find.byKey(Key('salt-vapour-$label')), findsOneWidget);
             final fades = find.descendant(
               of: find.byKey(Key('salt-vapour-$label')),
@@ -1441,7 +1458,7 @@ Future<void> replayElementChapter(
               final refill = resolution.refillBefore!;
               final landed = refill.armed.first;
               final falling = find.byKey(
-                Key('armed-fall-${puzzle.size.cellLabel(landed)}'),
+                Key('armed-fall-${deal.size.cellLabel(landed)}'),
               );
               final distance = refill.falls[landed]!;
               final glyph = find.descendant(
@@ -1461,7 +1478,7 @@ Future<void> replayElementChapter(
               );
               expect(falling, findsOneWidget);
               for (final cell in refill.armed) {
-                final label = puzzle.size.cellLabel(cell);
+                final label = deal.size.cellLabel(cell);
                 expect(
                   find.descendant(
                     of: find.byKey(Key('armed-fall-$label')),
@@ -1503,7 +1520,7 @@ Future<void> replayElementChapter(
                 .difference(crumbling);
             final fadeKeys = {
               for (final cell in fading)
-                Key('evaporate-${puzzle.size.cellLabel(cell)}'),
+                Key('evaporate-${deal.size.cellLabel(cell)}'),
             };
             await _pumpToAnimationFrame(tester, () {
               if (find
@@ -1538,7 +1555,7 @@ Future<void> replayElementChapter(
                 );
                 expect(
                   find.byKey(
-                    Key('charged-card-${puzzle.size.cellLabel(before)}'),
+                    Key('charged-card-${deal.size.cellLabel(before)}'),
                   ),
                   findsOneWidget,
                 );
@@ -1551,35 +1568,35 @@ Future<void> replayElementChapter(
                   puzzle.id == '005' &&
                   deal.moves == 6 &&
                   index == 1) {
-                expect(resolution.origin, puzzle.size.parseCell('B4'));
+                expect(resolution.origin, deal.size.parseCell('B4'));
                 expect(
                   highlightedCells(),
-                  {'B3', 'A4', 'C4', 'B5'}.map(puzzle.size.parseCell).toSet(),
+                  {'B3', 'A4', 'C4', 'B5'}.map(deal.size.parseCell).toSet(),
                 );
               }
               if (tutorialTap && stroke.cascades && index == 1) {
-                expect(resolution.origin, puzzle.size.parseCell('E4'));
+                expect(resolution.origin, deal.size.parseCell('E4'));
                 expect(
                   highlightedCells(),
-                  {'D4', 'E3', 'E5', 'F4'}.map(puzzle.size.parseCell).toSet(),
+                  {'D4', 'E3', 'E5', 'F4'}.map(deal.size.parseCell).toSet(),
                 );
               }
             }
             for (final i in burnouts) {
               expect(
-                find.byKey(Key('sulfur-flame-${puzzle.size.cellLabel(i)}')),
+                find.byKey(Key('sulfur-flame-${deal.size.cellLabel(i)}')),
                 findsOneWidget,
               );
             }
             for (final i in crumbling) {
               expect(
-                find.byKey(Key('stone-wall-${puzzle.size.cellLabel(i)}')),
+                find.byKey(Key('stone-wall-${deal.size.cellLabel(i)}')),
                 findsOneWidget,
               );
             }
             for (final i in fading) {
               final fade = tester.widget<FadeTransition>(
-                find.byKey(Key('evaporate-${puzzle.size.cellLabel(i)}')),
+                find.byKey(Key('evaporate-${deal.size.cellLabel(i)}')),
               );
               expect(fade.opacity.value, inExclusiveRange(0, 1));
             }
@@ -1595,7 +1612,7 @@ Future<void> replayElementChapter(
           }
           await tester.pumpAndSettle();
           expect(
-            find.byKey(Key('evaporate-${puzzle.size.cellLabel(cells.first)}')),
+            find.byKey(Key('evaporate-${deal.size.cellLabel(cells.first)}')),
             findsNothing,
           );
           tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -1713,6 +1730,11 @@ Future<void> replayElementChapter(
       );
     }
     final deal = await replay(switch (puzzle.id) {
+      _
+          when directionalOnly &&
+              elementReplays[puzzle.id]!.containsKey('directional') =>
+        'directional',
+      '239' when directionalOnly => 'clockwise',
       '012' || '018' || '024' || '143' => 'alternate',
       '016' => 'fourRemaining',
       '109' => 'goalOrder',
@@ -1722,6 +1744,7 @@ Future<void> replayElementChapter(
       _ => 'clear',
     });
     expect(deal.won, isTrue);
+    if (directionalOnly) expect(deal.facing, isEmpty, reason: puzzle.id);
     await tester.pumpAndSettle();
     if (puzzle.awardsEmpress ||
         puzzle.awardsEmperor ||
@@ -1729,10 +1752,13 @@ Future<void> replayElementChapter(
         puzzle.awardsLovers ||
         puzzle.awardsChariot ||
         puzzle.awardsJustice ||
-        puzzle.awardsHermit) {
+        puzzle.awardsHermit ||
+        puzzle.awardsWheel) {
       final award = find.byKey(
         Key(
-          puzzle.awardsHermit
+          puzzle.awardsWheel
+              ? 'wheelOfFortune-acquisition'
+              : puzzle.awardsHermit
               ? 'hermit-acquisition'
               : puzzle.awardsJustice
               ? 'justice-acquisition'
