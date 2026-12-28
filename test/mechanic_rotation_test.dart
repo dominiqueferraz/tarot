@@ -20,7 +20,7 @@ Set<String> mechanics(ElementLevel level) {
     if (level.stones.isNotEmpty) 'stone',
     if (tiles.contains(ElementTile.mirror)) 'mirror',
     if (level.vines.isNotEmpty) 'vine',
-    if (level.knots.isNotEmpty) 'knot',
+    if (level.scrolls.isNotEmpty) 'scroll',
     if (level.shutters.isNotEmpty) 'shutter',
     if (level.flowers.isNotEmpty) 'flower',
     if (level.gilding) 'gilding',
@@ -149,7 +149,7 @@ void main() {
           0,
           (n, route) => n + route.length - 2,
         ),
-        ElementTile.knot: level.knots.length,
+        ElementTile.scroll: level.scrolls.length,
         ElementTile.shutter: level.shutters.length,
         ElementTile.flower: level.flowers.length,
         ElementTile.stone: level.stones.length,
@@ -389,7 +389,7 @@ void main() {
       'slide': 4,
       'numbered': 5,
       'salt': 11,
-      'knot': 13,
+      'scroll': 13,
       'fool': 19,
       'gilding': 21,
       'sulfur': 26,
@@ -685,7 +685,7 @@ void main() {
               .map((r) => int.parse(r[1]))
               .toList()
             ..sort();
-      final compulsory = name == 'knot' ? forced[1] - forced.first - 2 : 0;
+      final compulsory = name == 'scroll' ? forced[1] - forced.first - 2 : 0;
       expect(window.skip(8).take(8), contains(true), reason: name);
       expect(window.skip(16), contains(true), reason: name);
       {

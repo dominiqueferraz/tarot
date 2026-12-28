@@ -65,7 +65,7 @@ enum HelpMechanic {
   elementZinc,
   elementElastic,
   elementWhirlwind,
-  elementKnot,
+  elementScroll,
   elementGilding,
   elementShutter,
   elementFlower,
@@ -111,7 +111,7 @@ enum HelpMechanic {
       if (level.fences.isNotEmpty) elementFence,
       if (level.stains.isNotEmpty) elementInk,
       if (level.canals.isNotEmpty) elementCanal,
-      if (level.goals.containsKey(ElementTile.knot)) elementKnot,
+      if (level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (level.goals.containsKey(ElementTile.gilding)) elementGilding,
       if (level.goals.containsKey(ElementTile.shutter)) elementShutter,
       if (level.goals.containsKey(ElementTile.flower)) elementFlower,
@@ -175,7 +175,7 @@ enum HelpMechanic {
       if (deal.board.contains(ElementTile.silver)) elementSilver,
       if (deal.stains.isNotEmpty) elementInk,
       if (deal.level.canals.isNotEmpty) elementCanal,
-      if (deal.level.goals.containsKey(ElementTile.knot)) elementKnot,
+      if (deal.level.goals.containsKey(ElementTile.scroll)) elementScroll,
       if (deal.level.goals.containsKey(ElementTile.gilding)) elementGilding,
       if (deal.level.goals.containsKey(ElementTile.shutter)) elementShutter,
       if (deal.level.goals.containsKey(ElementTile.flower)) elementFlower,
@@ -235,6 +235,8 @@ class HelpProgress {
            if (mechanic != HelpMechanic.elementIce &&
                    mechanic != HelpMechanic.elementFence &&
                    saved.contains(mechanic.name) ||
+               (mechanic == HelpMechanic.elementScroll &&
+                   saved.contains('elementKnot')) ||
                (mechanic == HelpMechanic.elementVine &&
                    (saved.contains("elementRoot") ||
                        saved.contains("elementFence"))) ||

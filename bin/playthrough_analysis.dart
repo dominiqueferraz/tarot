@@ -15,6 +15,9 @@ void count(Json counts, String key, [int amount = 1]) {
   counts[key] = (counts[key] ?? 0) + amount;
 }
 
+Object? _recordedGoal(Json values, ElementTile goal) =>
+    values[goal.name] ?? (goal == ElementTile.scroll ? values['knot'] : null);
+
 bool matches(ElementDeal deal, Json state) {
   final board = state['board'] as List;
   if (deal.moves != state['moves'] || deal.board.length != board.length) {
@@ -45,7 +48,9 @@ bool matches(ElementDeal deal, Json state) {
     }
   }
   for (final key in deal.level.goals.keys) {
-    if (state['progress'][key.name] != (deal.progress[key] ?? 0)) return false;
+    if (_recordedGoal(state['progress'], key) != (deal.progress[key] ?? 0)) {
+      return false;
+    }
   }
   final animal = deal.animal;
   if (animal != null &&
@@ -168,7 +173,7 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
   );
   if (board.limit != level['moveLimit'] ||
       board.elements.goals.entries.any(
-        (g) => level['goals'][g.key.name] != g.value,
+        (g) => _recordedGoal(level['goals'], g.key) != g.value,
       )) {
     return {'status': 'targetMismatch'};
   }
@@ -180,6 +185,8 @@ Json replay(Json attempt, PuzzleCatalog catalog, String hash) {
     practicedShapes: level['practicedShapes'] as bool? ?? false,
     adaptiveRecovery: level['boardVersion'] > 29,
     legacyRotation: level['boardVersion'] < 88,
+    legacyGilding: level['boardVersion'] <= 90,
+    fixedScrolls: level['boardVersion'] <= 93,
   );
   if (!matches(deal, attempt['initial'])) return {'status': 'openingMismatch'};
   final rows = <Json>[];

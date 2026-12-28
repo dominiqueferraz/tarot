@@ -47,7 +47,7 @@ void main() {
   for (final language in ['en', 'pt', 'es']) {
     final words = lookupAppLocalizations(Locale(language));
     for (final (id, text) in [
-      ('013', words.knotLoosenHint),
+      ('013', words.scrollOpenHint),
       ('021', words.gildingHint),
       ('029', words.stoneHitHint),
       ('057', words.shutterHint),

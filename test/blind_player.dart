@@ -32,7 +32,7 @@ String gesture(View view, List<int> path) {
         ? 'fill'
         : last.name;
   }
-  if (view.size.knots.contains(path.last)) return 'knot';
+  if (view.size.scrolls.contains(path.last)) return 'scroll';
   if (last == Tile.bell) return 'bell';
   if (last.frozen) return 'ice';
   if (first.traceableElement &&
@@ -230,7 +230,7 @@ Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
             !size.stains.contains(cell) &&
             !size.vines.contains(cell) &&
             !size.flowers.contains(cell) &&
-            !size.knots.contains(cell) &&
+            !size.scrolls.contains(cell) &&
             !size.shutters.contains(cell)) {
           if (antimony) break;
           continue;
@@ -372,7 +372,7 @@ final class BlindPlayer {
               grid.stains.contains(to) ||
               grid.vines.contains(to) ||
               grid.flowers.contains(to) ||
-              grid.knots.contains(to)) {
+              grid.scrolls.contains(to)) {
             break;
           }
           if (n >= 3 && !grid.stains.contains(to) && seen.add(to)) {
@@ -476,7 +476,7 @@ final class BlindPlayer {
       ]) {
         if (path.contains(next) ||
             grid.blocked(last, next) ||
-            grid.knots.contains(next) ||
+            grid.scrolls.contains(next) ||
             grid.shutters.contains(next) ||
             grid.flowers.contains(next) ||
             grid.vines.contains(next) ||
@@ -700,7 +700,7 @@ final class BlindPlayer {
               size.flowers.any(hits.contains) ||
               size.stains.length >= 16 && size.stains.any(hits.contains) ||
               size.shutters.any(hits.contains) ||
-              size.knots.any(hits.contains) ||
+              size.scrolls.any(hits.contains) ||
               size.vines.any(hits.contains) ||
               size.stains.any(hits.contains) ||
               hits.any(
@@ -714,10 +714,10 @@ final class BlindPlayer {
       var value = 0.0;
       var volume = 0;
       final affected = hits.toSet();
-      if (size.knots.isNotEmpty) {
+      if (size.scrolls.isNotEmpty) {
         value +=
-            size.knots.where(affected.contains).length * 4 +
-            size.looseKnots.where(affected.contains).length * 55;
+            size.scrolls.where(affected.contains).length * 4 +
+            size.halfOpenScrolls.where(affected.contains).length * 55;
         for (final piece in size.underScrolls.entries) {
           if (affected.contains(piece.key) &&
               focus.contains(piece.value.goalKey)) {
@@ -979,7 +979,7 @@ final class BlindPlayer {
           if (size.stains.contains(j) ||
               size.vines.contains(j) ||
               size.flowers.contains(j) ||
-              size.knots.contains(j) ||
+              size.scrolls.contains(j) ||
               size.shutters.contains(j)) {
             if (t.pip && path.length >= 2) consider([...path, j], [...path, j]);
             continue;

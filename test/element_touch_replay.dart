@@ -70,7 +70,7 @@ Future<void> checkScrollLesson(
   Offset at(int i) =>
       board.topLeft +
       Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
-  final knot = deal.size.parseCell('E4');
+  final scroll = deal.size.parseCell('E4');
   final impacts = _recordImpacts(tester);
   final hint = find.byKey(const Key('fool-help-bubble'));
   Future<TestGesture> trace(List<int> path) async {
@@ -84,10 +84,10 @@ Future<void> checkScrollLesson(
     return drag;
   }
 
-  expect(find.text(words.knotLoosenHint), findsOneWidget);
-  expect(deal.board[knot], ElementTile.salt);
+  expect(find.text(words.scrollOpenHint), findsOneWidget);
+  expect(deal.board[scroll], ElementTile.salt);
   expect(
-    find.bySemanticsLabel(words.labelWithDetail('E4', words.boardKnot)),
+    find.bySemanticsLabel(words.labelWithDetail('E4', words.boardScroll)),
     findsOneWidget,
   );
   final paths = deal.level.suggestions;
@@ -95,24 +95,24 @@ Future<void> checkScrollLesson(
   await hold.cancel();
   await tester.pumpAndSettle();
   expect(deal.moves, 0);
-  expect(deal.looseKnots, isEmpty);
-  expect(find.text(words.knotLoosenHint), findsOneWidget);
+  expect(deal.halfOpenScrolls, isEmpty);
+  expect(find.text(words.scrollOpenHint), findsOneWidget);
   if (longTrace) {
     await (await trace(
       ['C2', 'C3', 'D3', 'E3', 'E4'].map(deal.size.parseCell).toList(),
     )).up();
     await tester.pumpAndSettle();
     expect(deal.moves, 1);
-    expect(deal.looseKnots, {knot});
-    expect(find.text(words.knotReleaseHint), findsOneWidget);
-    expect(deal.progress[ElementTile.knot], 0);
+    expect(deal.halfOpenScrolls, {scroll});
+    expect(find.text(words.scrollReleaseHint), findsOneWidget);
+    expect(deal.progress[ElementTile.scroll], 0);
     await (await trace(['A5', 'B5'].map(deal.size.parseCell).toList())).up();
     await tester.pumpAndSettle();
     expect(deal.moves, 2);
-    expect(deal.looseKnots, isEmpty);
-    expect(deal.progress[ElementTile.knot], 0);
+    expect(deal.halfOpenScrolls, isEmpty);
+    expect(deal.progress[ElementTile.scroll], 0);
     expect(
-      find.bySemanticsLabel(words.labelWithDetail('E4', words.boardKnot)),
+      find.bySemanticsLabel(words.labelWithDetail('E4', words.boardScroll)),
       findsOneWidget,
     );
     return;
@@ -123,26 +123,26 @@ Future<void> checkScrollLesson(
     )).up();
     await _pumpToAnimationFrame(tester, () {
       return find.byKey(const ValueKey('scroll-fall-E5')).evaluate().isNotEmpty;
-    }, 'the wrapped Salt falling to E5');
+    }, 'the covered Salt falling to E5');
     await tester.pumpAndSettle();
     expect(deal.moves, 1);
-    expect(deal.knots, contains(deal.size.parseCell('E5')));
+    expect(deal.scrolls, contains(deal.size.parseCell('E5')));
     expect(deal.board[deal.size.parseCell('E5')], ElementTile.salt);
     final landed = deal.size.parseCell('C4');
-    expect(deal.looseKnots, contains(landed));
-    expect(find.text(words.knotReleaseHint), findsOneWidget);
+    expect(deal.halfOpenScrolls, contains(landed));
+    expect(find.text(words.scrollReleaseHint), findsOneWidget);
     final next = deal.scrollReleaseHint!.path;
     expect(next.last, landed);
     await (await trace(next)).up();
     await tester.pumpAndSettle();
-    expect(deal.progress[ElementTile.knot], 1);
-    expect(deal.knots, isNot(contains(landed)));
+    expect(deal.progress[ElementTile.scroll], 1);
+    expect(deal.scrolls, isNot(contains(landed)));
     expect(hint, findsNothing);
     return;
   }
   for (final (i, path) in paths.indexed) {
     expect(
-      find.text(i == 0 ? words.knotLoosenHint : words.knotReleaseHint),
+      find.text(i == 0 ? words.scrollOpenHint : words.scrollReleaseHint),
       findsOneWidget,
     );
     final bubble = tester.getRect(hint);
@@ -168,22 +168,22 @@ Future<void> checkScrollLesson(
     expect(release, findsNothing);
     expect(impacts, haptics ? isNotEmpty : isEmpty);
     expect(deal.moves, i + 1);
-    expect(deal.board[knot], ElementTile.salt);
-    expect(deal.looseKnots, i == 0 ? {knot} : isEmpty);
-    expect(deal.progress[ElementTile.knot], i);
+    expect(deal.board[scroll], ElementTile.salt);
+    expect(deal.halfOpenScrolls, i == 0 ? {scroll} : isEmpty);
+    expect(deal.progress[ElementTile.scroll], i);
     final salt = elementName(words, ElementTile.salt);
     expect(
       find.bySemanticsLabel(
         words.labelWithDetail(
           'E4',
-          i == 0 ? words.labelWithDetail(salt, words.looseKnot) : salt,
+          i == 0 ? words.labelWithDetail(salt, words.halfOpenScroll) : salt,
         ),
       ),
       findsOneWidget,
     );
   }
   expect(hint, findsNothing);
-  expect(deal.covered(knot), isFalse);
+  expect(deal.covered(scroll), isFalse);
 }
 
 Future<void> checkLongElementTrace(

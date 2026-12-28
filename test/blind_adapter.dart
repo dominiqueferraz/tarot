@@ -99,7 +99,7 @@ final _tiles = [
       ElementTile.zinc => Tile.zinc,
       ElementTile.elastic => Tile.elastic,
       ElementTile.strength => Tile.strength,
-      ElementTile.knot => Tile.knot,
+      ElementTile.scroll => Tile.scroll,
       ElementTile.shutter => Tile.shutter,
       ElementTile.canal => Tile.canal,
       ElementTile.gilding => Tile.gilding,
@@ -201,18 +201,20 @@ View visible(
                 if (!covered.contains(e.key) && !d.covered(e.key))
                   e.key: e.value,
             }),
-      d.level.knots.isEmpty ? const {} : Set.unmodifiable(d.knots),
+      d.level.scrolls.isEmpty ? const {} : Set.unmodifiable(d.scrolls),
       d.level.shutters.isEmpty ? const {} : Set.unmodifiable(d.shutters),
       d.openShutters.isEmpty ? const {} : Set.unmodifiable(d.openShutters),
       d.level.flowers.isEmpty ? const {} : Set.unmodifiable(d.flowers),
       d.gilded.isEmpty ? const {} : Set.unmodifiable(d.gilded),
       d.level.gilding,
-      d.looseKnots.isEmpty ? const {} : Set.unmodifiable(d.looseKnots),
+      d.halfOpenScrolls.isEmpty
+          ? const {}
+          : Set.unmodifiable(d.halfOpenScrolls),
       d.level.canals.isEmpty ? const {} : Set.unmodifiable(d.canalGates),
-      d.looseKnots.isEmpty
+      d.halfOpenScrolls.isEmpty
           ? const {}
           : Map.unmodifiable({
-              for (final cell in d.looseKnots)
+              for (final cell in d.halfOpenScrolls)
                 if (!covered.contains(cell) &&
                     !d.stains.contains(cell) &&
                     !d.vines.contains(cell) &&

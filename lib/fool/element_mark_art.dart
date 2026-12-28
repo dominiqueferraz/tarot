@@ -8,20 +8,20 @@ class _BoardMarks extends StatelessWidget {
     this.pitch,
     this.pollinators,
     this.flowers, {
-    required this.knots,
-    required this.looseKnots,
+    required this.scrolls,
+    required this.halfOpenScrolls,
     this.fall,
     this.release,
     this.hits = const {},
   });
-  final Set<int> pollinators, flowers, knots, looseKnots, hits;
+  final Set<int> pollinators, flowers, scrolls, halfOpenScrolls, hits;
   final Animation<double>? release;
   final Widget Function(int, Widget)? fall;
   final ElementDeal deal;
   final double pitch;
 
   Widget scroll(int i) {
-    final half = looseKnots.contains(i);
+    final half = halfOpenScrolls.contains(i);
     final phase = half && hits.contains(i) ? release : null;
     final cover = _ScrollCover(
       key: phase != null
@@ -101,7 +101,7 @@ class _BoardMarks extends StatelessWidget {
                     },
                   ),
           ),
-        for (final i in knots)
+        for (final i in scrolls)
           Positioned(
             key: ValueKey(('scroll', i)),
             left: deal.size.columnOf(i) * pitch,

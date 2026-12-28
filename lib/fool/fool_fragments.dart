@@ -152,7 +152,7 @@ enum FoolFragment {
   trail(2, 0),
   sun(0, 0),
   millstream(3, 1),
-  knot(1, 2),
+  scroll(1, 2),
   fare(2, 1),
   bundle(1, 1),
   channels(3, 0),

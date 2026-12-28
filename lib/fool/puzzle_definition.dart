@@ -712,6 +712,17 @@ class PuzzleDefinition {
     required bool allowsDiamonds,
     bool companions = true,
   }) {
+    if (data.containsKey('knots') && !data.containsKey('scrolls')) {
+      final goals = _object(data['goals'], 'goals');
+      data = {
+        ...data,
+        'scrolls': data['knots'],
+        'goals': {
+          for (final entry in goals.entries)
+            (entry.key == 'knot' ? 'scroll' : entry.key): entry.value,
+        },
+      };
+    }
     final base = PuzzleDefinition._read(data, allowsDiamonds: allowsDiamonds);
     return companions && data['companion'] != null
         ? _withCompanion(data, base)

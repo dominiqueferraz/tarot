@@ -64,7 +64,7 @@ class ElementGlyph extends StatelessWidget {
   }
 
   Widget _face(BuildContext context) {
-    if (tile == ElementTile.knot) {
+    if (tile == ElementTile.scroll) {
       return const CustomPaint(painter: _Parchment(0), size: Size.infinite);
     }
     if (tile.boardMark) return _markGlyph(tile);

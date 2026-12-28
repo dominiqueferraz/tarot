@@ -160,6 +160,43 @@ void main() {
     expect(summary.containsKey('passedOver'), isFalse);
   });
 
+  test('013 records scroll goals and replays older exports', () async {
+    final active = ActiveDeal(catalog.puzzles[12], saveDeal);
+    await active.recordWith(
+      log,
+      resumed: false,
+      locked: false,
+      previouslyCleared: false,
+    );
+    play(active, 'C3 D3 E3 E4');
+    play(active, 'F3 F4 E4');
+    final attempt = (await export(log)).single as Map<String, dynamic>;
+    expect(attempt['level']['goals']['scroll'], 3);
+    expect(attempt['initial']['progress']['scroll'], 0);
+    expect(attempt['events'].last['state']['progress']['scroll'], 1);
+    attempt['build']['catalogSha256'] = 'current';
+    expect(analysis.replay(attempt, catalog, 'current')['status'], 'verified');
+
+    final previous = jsonDecode(
+      jsonEncode(attempt).replaceAll('"scroll":', '"knot":'),
+    );
+    previous['build']['catalogSha256'] = 'previous';
+    final source = await rootBundle.loadString(PuzzleCatalog.assetPath);
+    final oldCatalog = PuzzleCatalog.parse(
+      source
+          .replaceAll('"scrolls":', '"knots":')
+          .replaceAll('"scroll":', '"knot":'),
+    );
+    expect(
+      analysis.replay(previous, catalog, 'current')['status'],
+      'catalogMismatch',
+    );
+    expect(
+      analysis.replay(previous, oldCatalog, 'previous')['status'],
+      'verified',
+    );
+  });
+
   test('the export records the pace used for a deal', () async {
     final history = CampaignPace(saved: ['skilled', 'fast+', 'fast+']);
     final active = ActiveDeal(catalog.puzzles[18], saveDeal, history: history);
@@ -179,10 +216,14 @@ void main() {
     expect(level['refillPace'], 'skilled');
     expect(level['practicedShapes'], isTrue);
     expect(level['legacyPace'], isFalse);
-    expect(level['moveLimit'], 33);
-    expect(level['par'], 22);
-    expect(level['twoStarMoves'], 26);
-    expect(level['goals']['salt'], 10);
+    final expected = RefillPace.skilled.targets(catalog.puzzles[18]);
+    expect(level['moveLimit'], expected.limit);
+    expect(level['par'], expected.par);
+    expect(level['twoStarMoves'], expected.twoStarMoves);
+    expect(level['goals'], {
+      for (final goal in expected.elements.goals.entries)
+        goal.key.name: goal.value,
+    });
   });
 
   test(

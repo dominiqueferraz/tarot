@@ -366,7 +366,13 @@ void main() {
     if (board != null) row['board'] = board;
     row['saltEvery'] = 5;
     if (id == '022') row['seed'] = 180317;
-    for (final k in ['companion', 'knots', 'flowers', 'shutters', 'gilding']) {
+    for (final k in [
+      'companion',
+      'scrolls',
+      'flowers',
+      'shutters',
+      'gilding',
+    ]) {
       row.remove(k);
     }
     row.remove('saltStock');
@@ -903,7 +909,7 @@ void main() {
   test('wide and tall Swords rectangles work from corners or sides', () {
     final deal = ElementDeal(catalog.puzzles.first);
     final cell = deal.size.parseCell;
-    deal.knots.clear();
+    deal.scrolls.clear();
     deal.shutters.clear();
     for (final route in ['A1 E1 E3 A3 A1', 'B1 B6 D6 D1 B1']) {
       final corners = route.split(' ').map(cell).toList();
@@ -950,7 +956,7 @@ void main() {
     }
     d.board[c] = ElementTile.salt;
     final corners = 'D3 E4 D5 C4 D3'.split(' ').map(s.parseCell).toList();
-    d.knots.clear();
+    d.scrolls.clear();
     final distant = s.parseCell('A1');
     final other = s.parseCell('A2');
     d.board[distant] = ElementTile.cup;
@@ -972,7 +978,7 @@ void main() {
         if (deal.level.maxRank < 2) continue;
         deal.stains.clear();
         deal.vines.clear();
-        deal.knots.clear();
+        deal.scrolls.clear();
         deal.flowers.clear();
         deal.shutters.clear();
         for (var i = 0; i < deal.board.length; i++) {
@@ -1231,7 +1237,7 @@ void main() {
           expect(d.play(d.lesson!), isTrue);
         }
         final path = route.split(' ').map(at).toList();
-        d.knots.clear();
+        d.scrolls.clear();
         for (var i = 0; i < d.board.length; i++) {
           if (!d.puzzle.masked.contains(i)) d.board[i] = ElementTile.cup;
         }
@@ -1577,7 +1583,7 @@ void main() {
       d.progress.clear();
       d.stains.clear();
       d.vines.clear();
-      d.knots.clear();
+      d.scrolls.clear();
       d.flowers.clear();
       d.shutters.clear();
       for (var i = 0; i < d.board.length; i++) {
@@ -1899,7 +1905,7 @@ void main() {
         expect(d.arrivals, greaterThanOrEqualTo(d.level.foolArrival));
         expect(cap, d.size.parseCell('C1'));
         expect(d.gilded, isEmpty);
-        expect(d.knots, {d.size.parseCell('B4')});
+        expect(d.scrolls, {d.size.parseCell('B4')});
         expect(d.inspect([cap])!.kind, ElementMove.renew);
         expect(d.play([cap]), isTrue);
         expect(d.practiceFoolArrived, isFalse);

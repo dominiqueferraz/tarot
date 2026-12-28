@@ -13,13 +13,13 @@
   "savedDealOverrides": {
     "93": {
       "013": {
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "goals": {
           "a": 7,
           "W": 24,
-          "knot": 1
+          "scroll": 1
         },
         "moves": 33,
         "refillSeeds": [
@@ -129,7 +129,7 @@
         "goals": {
           "a": 7,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "gilding": 34
         },
         "board": [
@@ -140,7 +140,7 @@
           "CWCSCO",
           "SCCWOW"
         ],
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "openingValues": {
@@ -737,7 +737,7 @@
         "goals": {
           "a": 8,
           "C": 3,
-          "knot": 1
+          "scroll": 1
         }
       },
       "039": {
@@ -2291,7 +2291,7 @@
           "a": 6,
           "u": 5,
           "z": 3,
-          "knot": 1,
+          "scroll": 1,
           "S": 10
         },
         "moves": 24,
@@ -3583,7 +3583,7 @@
           "r": 3,
           "S": 3,
           "vine": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1866204806,
@@ -3984,7 +3984,7 @@
         "id": "014",
         "scene": "nightCord",
         "textKey": "nightCord",
-        "knots": [
+        "scrolls": [
           "B1"
         ],
         "board": [
@@ -3996,7 +3996,7 @@
         ],
         "goals": {
           "a": 14,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 92606,
         "maxRank": 3,
@@ -4015,7 +4015,7 @@
         "id": "015",
         "scene": "bankPath",
         "textKey": "bankPath",
-        "knots": [
+        "scrolls": [
           "C5"
         ],
         "board": [
@@ -4028,7 +4028,7 @@
         "goals": {
           "a": 11,
           "O": 9,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1747369763,
@@ -4098,7 +4098,7 @@
         "goals": {
           "a": 7,
           "u": 8,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 519758,
         "refillSeeds": [
@@ -4126,7 +4126,7 @@
         "difficulty": "normal",
         "sulfurStock": 3,
         "saltStock": 6,
-        "knots": [
+        "scrolls": [
           "C4"
         ]
       },
@@ -4268,7 +4268,7 @@
         "goals": {
           "W": 23,
           "u": 9,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 599686,
         "refillSeeds": [],
@@ -4280,7 +4280,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "sulfurEvery": 6,
-        "knots": [
+        "scrolls": [
           "B3"
         ]
       },
@@ -4288,7 +4288,7 @@
         "id": "039",
         "scene": "winter039",
         "textKey": "secondProof",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -4306,7 +4306,7 @@
         "goals": {
           "a": 8,
           "u": 9,
-          "knot": 1,
+          "scroll": 1,
           "W": 13
         },
         "seed": 659632,
@@ -4364,7 +4364,7 @@
         "goals": {
           "S": 23,
           "u": 5,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           832469470,
@@ -4409,7 +4409,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "sulfurEvery": 6,
-        "knots": [
+        "scrolls": [
           "E4"
         ]
       },
@@ -4417,7 +4417,7 @@
         "id": "046",
         "scene": "winter046",
         "textKey": "printerLamp",
-        "knots": [
+        "scrolls": [
           "D3",
           "F2"
         ],
@@ -4438,7 +4438,7 @@
         "goals": {
           "W": 31,
           "u": 6,
-          "knot": 2
+          "scroll": 2
         },
         "seed": 699596,
         "maxRank": 5,
@@ -4460,7 +4460,7 @@
         },
         "scene": "archive052",
         "textKey": "archive052",
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "board": [
@@ -4478,7 +4478,7 @@
         },
         "goals": {
           "u": 5,
-          "knot": 1,
+          "scroll": 1,
           "S": 20
         },
         "refillSeeds": [
@@ -4533,7 +4533,7 @@
           "u": 15,
           "C": 15,
           "m": 1,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 213839,
         "refillSeeds": [
@@ -4579,7 +4579,7 @@
         "foolArrival": 0,
         "sulfurEvery": 10,
         "sulfurStock": 4,
-        "knots": [
+        "scrolls": [
           "B5"
         ]
       },
@@ -4603,7 +4603,7 @@
         "goals": {
           "a": 6,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "gilding": 34
         },
         "seed": 215833,
@@ -4631,7 +4631,7 @@
         "sulfurLines": true,
         "sulfurStock": 2,
         "saltStock": 6,
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "gilding": true
@@ -4640,7 +4640,7 @@
         "id": "062",
         "scene": "archive062",
         "textKey": "archive062",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "board": [
@@ -4658,7 +4658,7 @@
         "goals": {
           "a": 3,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "W": 13
         },
         "seed": 230788,
@@ -4740,7 +4740,7 @@
           "C": 32,
           "#": 1,
           "m": 1,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 259701,
         "refillSeeds": [
@@ -4764,7 +4764,7 @@
         "sulfurLines": true,
         "saltEvery": 0,
         "foolArrival": 0,
-        "knots": [
+        "scrolls": [
           "E7"
         ]
       },
@@ -4845,7 +4845,7 @@
         "id": "077",
         "scene": "orchard076",
         "textKey": "orchard076",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "board": [
@@ -4863,7 +4863,7 @@
           "a": 5,
           "u": 9,
           "r": 4,
-          "knot": 1,
+          "scroll": 1,
           "C": 10
         },
         "refillSeeds": [
@@ -4976,7 +4976,7 @@
           "a": 3,
           "S": 20,
           "#": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1954806174,
@@ -5021,7 +5021,7 @@
         "saltEvery": 5,
         "foolArrival": 0,
         "saltStock": 4,
-        "knots": [
+        "scrolls": [
           "G5"
         ]
       },
@@ -5103,7 +5103,7 @@
           "D3",
           "D5"
         ],
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "board": [
@@ -5123,7 +5123,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "vine": 3,
           "r": 3,
           "S": 10
@@ -5656,7 +5656,7 @@
           "a": 5,
           "W": 13,
           "m": 1,
-          "knot": 1,
+          "scroll": 1,
           "C": 13
         },
         "refillSeeds": [
@@ -5702,7 +5702,7 @@
         "saltEvery": 5,
         "foolArrival": 0,
         "saltStock": 4,
-        "knots": [
+        "scrolls": [
           "E4"
         ]
       },
@@ -5991,7 +5991,7 @@
         "id": "135",
         "scene": "foundry135",
         "textKey": "foundry135",
-        "knots": [
+        "scrolls": [
           "E3",
           "B4",
           "D5"
@@ -6013,7 +6013,7 @@
         "goals": {
           "u": 17,
           "t": 10,
-          "knot": 3,
+          "scroll": 3,
           "C": 26
         },
         "seed": 297838,
@@ -6203,7 +6203,7 @@
           "r": 4,
           "C": 24,
           "vine": 2,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1737226533,
@@ -6248,7 +6248,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "copperEvery": 7,
-        "knots": [
+        "scrolls": [
           "D4"
         ]
       },
@@ -6275,7 +6275,7 @@
           "z": 6,
           "O": 20,
           "C": 16,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 368759,
         "refillSeeds": [
@@ -6304,7 +6304,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "silverEvery": 7,
-        "knots": [
+        "scrolls": [
           "B4"
         ]
       },
@@ -6730,7 +6730,7 @@
           "a": 4,
           "S": 9,
           "shutter": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1316024497,
@@ -6760,7 +6760,7 @@
         "foolArrival": 0,
         "copperEvery": 7,
         "saltStock": 4,
-        "knots": [
+        "scrolls": [
           "H4"
         ]
       },
@@ -8310,7 +8310,7 @@
         "id": "013",
         "scene": "sluice",
         "textKey": "upperBasin",
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "board": [
@@ -8324,7 +8324,7 @@
         "goals": {
           "a": 6,
           "W": 24,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           527951321,
@@ -8394,7 +8394,7 @@
         "goals": {
           "a": 5,
           "u": 8,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 519758,
         "refillSeeds": [
@@ -8422,7 +8422,7 @@
         "difficulty": "normal",
         "sulfurStock": 3,
         "saltStock": 6,
-        "knots": [
+        "scrolls": [
           "C4"
         ]
       },
@@ -8528,7 +8528,7 @@
           "a": 8,
           "u": 5,
           "C": 16,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 193684,
         "refillSeeds": [
@@ -8559,7 +8559,7 @@
         },
         "saltStock": 8,
         "sulfurEvery": 6,
-        "knots": [
+        "scrolls": [
           "F3"
         ]
       },
@@ -8567,7 +8567,7 @@
         "id": "039",
         "scene": "winter039",
         "textKey": "secondProof",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -8585,7 +8585,7 @@
         "goals": {
           "a": 7,
           "u": 8,
-          "knot": 1,
+          "scroll": 1,
           "W": 22
         },
         "seed": 659632,
@@ -8638,7 +8638,7 @@
         "goals": {
           "u": 15,
           "O": 20,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           3288613520,
@@ -8668,7 +8668,7 @@
         "foolArrival": 0,
         "sulfurEvery": 8,
         "sulfurStock": 4,
-        "knots": [
+        "scrolls": [
           "D3"
         ]
       },
@@ -8691,7 +8691,7 @@
           "a": 8,
           "u": 8,
           "C": 17,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 709587,
         "refillSeeds": [
@@ -8720,7 +8720,7 @@
         "sulfurLines": true,
         "magicianArrival": 18,
         "saltStock": 7,
-        "knots": [
+        "scrolls": [
           "C4"
         ]
       },
@@ -8728,7 +8728,7 @@
         "id": "048",
         "scene": "winter048",
         "textKey": "twoDoors",
-        "knots": [
+        "scrolls": [
           "F5"
         ],
         "board": [
@@ -8747,7 +8747,7 @@
         "goals": {
           "a": 5,
           "u": 9,
-          "knot": 1,
+          "scroll": 1,
           "W": 18
         },
         "refillSeeds": [
@@ -8799,7 +8799,7 @@
         "id": "049",
         "scene": "winter049",
         "textKey": "printersError",
-        "knots": [
+        "scrolls": [
           "D2"
         ],
         "board": [
@@ -8819,7 +8819,7 @@
         "goals": {
           "a": 7,
           "u": 8,
-          "knot": 1,
+          "scroll": 1,
           "C": 20
         },
         "refillSeeds": [
@@ -8858,7 +8858,7 @@
         },
         "scene": "archive052",
         "textKey": "archive052",
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "board": [
@@ -8876,7 +8876,7 @@
         },
         "goals": {
           "u": 4,
-          "knot": 1,
+          "scroll": 1,
           "S": 20
         },
         "refillSeeds": [
@@ -8956,7 +8956,7 @@
         "id": "062",
         "scene": "archive062",
         "textKey": "archive062",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "board": [
@@ -8974,7 +8974,7 @@
         "goals": {
           "a": 3,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "W": 20
         },
         "seed": 230788,
@@ -9038,7 +9038,7 @@
         "id": "068",
         "scene": "archive068",
         "textKey": "archive068",
-        "knots": [
+        "scrolls": [
           "F5",
           "G2"
         ],
@@ -9061,7 +9061,7 @@
         "goals": {
           "a": 4,
           "S": 7,
-          "knot": 2,
+          "scroll": 2,
           "m": 1
         },
         "refillSeeds": [
@@ -9149,7 +9149,7 @@
         "id": "077",
         "scene": "orchard076",
         "textKey": "orchard076",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "board": [
@@ -9167,7 +9167,7 @@
           "a": 4,
           "u": 7,
           "r": 3,
-          "knot": 1,
+          "scroll": 1,
           "C": 17
         },
         "refillSeeds": [
@@ -9413,7 +9413,7 @@
         "id": "091",
         "scene": "orchard091",
         "textKey": "orchard091",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -9430,7 +9430,7 @@
         "goals": {
           "a": 4,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "r": 3,
           "C": 17,
           "#": 1
@@ -9491,7 +9491,7 @@
           "D3",
           "D5"
         ],
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "board": [
@@ -9511,7 +9511,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "vine": 3,
           "r": 3,
           "S": 15
@@ -10412,7 +10412,7 @@
           "a": 4,
           "W": 28,
           "m": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           3566335199,
@@ -10457,7 +10457,7 @@
         "saltEvery": 5,
         "foolArrival": 0,
         "saltStock": 4,
-        "knots": [
+        "scrolls": [
           "E4"
         ]
       },
@@ -10724,7 +10724,7 @@
         "id": "135",
         "scene": "foundry135",
         "textKey": "foundry135",
-        "knots": [
+        "scrolls": [
           "C2",
           "E7",
           "D5"
@@ -10747,7 +10747,7 @@
           "a": 9,
           "u": 13,
           "t": 8,
-          "knot": 3,
+          "scroll": 3,
           "C": 20,
           "O": 18
         },
@@ -10813,7 +10813,7 @@
           "W": 29,
           "|": 3,
           "vine": 2,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           2210165576,
@@ -10857,7 +10857,7 @@
         "sulfurLines": true,
         "saltEvery": 0,
         "foolArrival": 0,
-        "knots": [
+        "scrolls": [
           "C4"
         ]
       },
@@ -10929,7 +10929,7 @@
         },
         "scene": "lovers142",
         "textKey": "lovers142",
-        "knots": [
+        "scrolls": [
           "F3"
         ],
         "board": [
@@ -10950,7 +10950,7 @@
         "goals": {
           "a": 5,
           "u": 5,
-          "knot": 1,
+          "scroll": 1,
           "C": 20
         },
         "seed": 764037,
@@ -11197,7 +11197,7 @@
         "id": "155",
         "scene": "lovers155",
         "textKey": "lovers155",
-        "knots": [
+        "scrolls": [
           "E3"
         ],
         "board": [
@@ -11219,7 +11219,7 @@
           "a": 6,
           "u": 5,
           "z": 3,
-          "knot": 1,
+          "scroll": 1,
           "S": 18,
           "O": 15
         },
@@ -11734,7 +11734,7 @@
           "a": 4,
           "S": 9,
           "shutter": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1316024497,
@@ -11767,7 +11767,7 @@
         "suggestions": [
           "G6"
         ],
-        "knots": [
+        "scrolls": [
           "H4"
         ]
       },
@@ -11968,7 +11968,7 @@
           "a": 7,
           "u": 4,
           "W": 9,
-          "knot": 1,
+          "scroll": 1,
           "O": 13
         },
         "seed": 53865,
@@ -11985,7 +11985,7 @@
         "sulfurLines": true,
         "saltStock": 4,
         "sulfurStock": 3,
-        "knots": [
+        "scrolls": [
           "B1"
         ]
       },
@@ -13376,7 +13376,7 @@
         "id": "224",
         "scene": "wheel224",
         "textKey": "wheel224",
-        "knots": [
+        "scrolls": [
           "D1",
           "C1"
         ],
@@ -13399,7 +13399,7 @@
           "p": 3,
           "W": 26,
           "I": 1,
-          "knot": 2,
+          "scroll": 2,
           "r": 3,
           "S": 22
         },
@@ -16248,7 +16248,7 @@
         ],
         "goals": {
           "a": 13,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 147641,
         "refillSeeds": [
@@ -16297,7 +16297,7 @@
           "C1": 3
         },
         "saltStock": 6,
-        "knots": [
+        "scrolls": [
           "C4"
         ]
       },
@@ -16443,7 +16443,7 @@
         "id": "029",
         "scene": "winter029",
         "textKey": "twoClocks",
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "board": [
@@ -16462,7 +16462,7 @@
           "a": 5,
           "u": 9,
           "S": 13,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 539740,
         "maxRank": 3,
@@ -16948,7 +16948,7 @@
         "id": "041",
         "scene": "winter041",
         "textKey": "looseType",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -16966,7 +16966,7 @@
         "goals": {
           "a": 7,
           "u": 8,
-          "knot": 1,
+          "scroll": 1,
           "W": 22
         },
         "seed": 659632,
@@ -17054,7 +17054,7 @@
         "id": "043",
         "scene": "winter043",
         "textKey": "theSill",
-        "knots": [
+        "scrolls": [
           "F5"
         ],
         "board": [
@@ -17073,7 +17073,7 @@
         "goals": {
           "a": 5,
           "u": 9,
-          "knot": 1,
+          "scroll": 1,
           "W": 18
         },
         "refillSeeds": [
@@ -17216,7 +17216,7 @@
         "id": "046",
         "scene": "winter046",
         "textKey": "printerLamp",
-        "knots": [
+        "scrolls": [
           "D3",
           "F2"
         ],
@@ -17237,7 +17237,7 @@
         "goals": {
           "W": 31,
           "u": 6,
-          "knot": 2
+          "scroll": 2
         },
         "seed": 699596,
         "maxRank": 4,
@@ -17309,7 +17309,7 @@
         "id": "048",
         "scene": "winter048",
         "textKey": "twoDoors",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "shutters": [
@@ -17332,7 +17332,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 220818,
@@ -17648,7 +17648,7 @@
         "id": "060",
         "scene": "archive060",
         "textKey": "archive060",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "board": [
@@ -17666,7 +17666,7 @@
         "goals": {
           "a": 3,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "W": 20
         },
         "seed": 230788,
@@ -17913,7 +17913,7 @@
         "id": "067",
         "scene": "archive067",
         "textKey": "archive067",
-        "knots": [
+        "scrolls": [
           "F5",
           "G2"
         ],
@@ -17935,7 +17935,7 @@
         "goals": {
           "a": 4,
           "S": 7,
-          "knot": 2,
+          "scroll": 2,
           "m": 1
         },
         "refillSeeds": [
@@ -18678,7 +18678,7 @@
         "id": "091",
         "scene": "orchard091",
         "textKey": "orchard091",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -18695,7 +18695,7 @@
         "goals": {
           "a": 4,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "?": 1,
           "r": 3,
           "C": 17
@@ -18899,7 +18899,7 @@
           "D3",
           "D5"
         ],
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "board": [
@@ -18919,7 +18919,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "vine": 3,
           "r": 3,
           "S": 16
@@ -20429,7 +20429,7 @@
         "id": "155",
         "scene": "lovers155",
         "textKey": "lovers155",
-        "knots": [
+        "scrolls": [
           "E3"
         ],
         "board": [
@@ -20451,7 +20451,7 @@
           "a": 6,
           "u": 5,
           "z": 3,
-          "knot": 1,
+          "scroll": 1,
           "S": 18,
           "O": 15
         },
@@ -21223,7 +21223,7 @@
           "a": 7,
           "u": 4,
           "W": 9,
-          "knot": 1,
+          "scroll": 1,
           "O": 13
         },
         "seed": 53865,
@@ -21240,7 +21240,7 @@
         "sulfurLines": true,
         "saltStock": 4,
         "sulfurStock": 3,
-        "knots": [
+        "scrolls": [
           "B1"
         ]
       },
@@ -21418,7 +21418,7 @@
         "goals": {
           "z": 7,
           "O": 27,
-          "knot": 1,
+          "scroll": 1,
           "n": 2
         },
         "refillSeeds": [
@@ -21464,7 +21464,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "silverEvery": 7,
-        "knots": [
+        "scrolls": [
           "D3"
         ]
       },
@@ -22784,7 +22784,7 @@
         "id": "049",
         "scene": "winter049",
         "textKey": "printersError",
-        "knots": [
+        "scrolls": [
           "D2"
         ],
         "board": [
@@ -22804,7 +22804,7 @@
         "goals": {
           "a": 6,
           "u": 7,
-          "knot": 1,
+          "scroll": 1,
           "C": 18
         },
         "refillSeeds": [
@@ -23128,7 +23128,7 @@
         "openingValues": {
           "F6": 2
         },
-        "knots": [
+        "scrolls": [
           "C6"
         ],
         "shutters": [
@@ -23147,7 +23147,7 @@
           "C": 24,
           "gilding": 36,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 32025,
@@ -23173,7 +23173,7 @@
           "E3"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "B5"
         ],
         "board": [
@@ -23188,7 +23188,7 @@
           "S": 21,
           "gilding": 29,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 29979,
@@ -23213,7 +23213,7 @@
         "openingValues": {
           "F5": 2
         },
-        "knots": [
+        "scrolls": [
           "C5"
         ],
         "shutters": [
@@ -23231,7 +23231,7 @@
         "goals": {
           "C": 19,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 28859,
@@ -23253,7 +23253,7 @@
           "B1"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "C5"
         ],
         "board": [
@@ -23269,7 +23269,7 @@
           "S": 14,
           "gilding": 34,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 41448,
@@ -23287,7 +23287,7 @@
         "id": "005",
         "scene": "ferrymansFare",
         "textKey": "ferrymansFare",
-        "knots": [
+        "scrolls": [
           "D6"
         ],
         "shutters": [
@@ -23311,7 +23311,7 @@
           "C": 31,
           "gilding": 56,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 47711,
@@ -23339,7 +23339,7 @@
           "E1"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "D4"
         ],
         "board": [
@@ -23358,7 +23358,7 @@
           "C": 21,
           "gilding": 45,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 59894,
@@ -23373,7 +23373,7 @@
         "id": "007",
         "scene": "quayAtDusk",
         "textKey": "quayAtDusk",
-        "knots": [
+        "scrolls": [
           "D6"
         ],
         "shutters": [
@@ -23392,7 +23392,7 @@
           "S": 17,
           "gilding": 38,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 68591,
@@ -23428,7 +23428,7 @@
           "B1"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "F1"
         ],
         "board": [
@@ -23445,7 +23445,7 @@
           "C": 14,
           "gilding": 41,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 75057,
@@ -23472,7 +23472,7 @@
           "G4",
           "G6"
         ],
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "shutters": [
@@ -23491,7 +23491,7 @@
         "goals": {
           "O": 14,
           "flower": 2,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 82745,
@@ -23552,7 +23552,7 @@
         "id": "011",
         "scene": "theCrossing",
         "textKey": "theCrossing",
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "shutters": [
@@ -23569,7 +23569,7 @@
         ],
         "goals": {
           "a": 13,
-          "knot": 1,
+          "scroll": 1,
           "gilding": 45,
           "shutter": 1
         },
@@ -23606,7 +23606,7 @@
         "shutters": [
           "E1"
         ],
-        "knots": [
+        "scrolls": [
           "A1",
           "C3"
         ],
@@ -23620,7 +23620,7 @@
         "goals": {
           "a": 5,
           "gilding": 28,
-          "knot": 2,
+          "scroll": 2,
           "shutter": 1
         },
         "seed": 102603,
@@ -23650,7 +23650,7 @@
         "id": "013",
         "scene": "sluice",
         "textKey": "upperBasin",
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "shutters": [
@@ -23669,7 +23669,7 @@
           "a": 6,
           "W": 14,
           "gilding": 35,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "refillSeeds": [
@@ -23728,7 +23728,7 @@
           "B2"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "B1"
         ],
         "board": [
@@ -23742,7 +23742,7 @@
           "a": 8,
           "shutter": 1,
           "gilding": 28,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 92606,
         "maxRank": 3,
@@ -23761,7 +23761,7 @@
         "id": "015",
         "scene": "bankPath",
         "textKey": "bankPath",
-        "knots": [
+        "scrolls": [
           "C5"
         ],
         "shutters": [
@@ -23779,7 +23779,7 @@
           "a": 6,
           "O": 9,
           "gilding": 33,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "refillSeeds": [
@@ -23838,7 +23838,7 @@
           "D1"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "B4"
         ],
         "board": [
@@ -23858,7 +23858,7 @@
           "a": 9,
           "shutter": 1,
           "gilding": 47,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 99933,
         "refillSeeds": [
@@ -23895,7 +23895,7 @@
         },
         "scene": "brokenRoad",
         "textKey": "brokenRoad",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "board": [
@@ -23908,7 +23908,7 @@
         ],
         "goals": {
           "a": 6,
-          "knot": 1,
+          "scroll": 1,
           "#": 1
         },
         "seed": 143493,
@@ -24036,7 +24036,7 @@
         "id": "019",
         "scene": "lampAndLine",
         "textKey": "lampAndLine",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "shutters": [
@@ -24054,7 +24054,7 @@
         ],
         "goals": {
           "a": 9,
-          "knot": 1,
+          "scroll": 1,
           "gilding": 48,
           "shutter": 1
         },
@@ -24171,7 +24171,7 @@
           "D1 E2 D3 C2 D1"
         ],
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "B2"
         ],
         "board": [
@@ -24185,7 +24185,7 @@
         "goals": {
           "a": 11,
           "gilding": 47,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 176997,
         "maxRank": 3,
@@ -24262,7 +24262,7 @@
         "id": "023",
         "scene": "landingTable",
         "textKey": "landingTable",
-        "knots": [
+        "scrolls": [
           "C2"
         ],
         "shutters": [
@@ -24279,7 +24279,7 @@
         ],
         "goals": {
           "a": 8,
-          "knot": 1,
+          "scroll": 1,
           "gilding": 45,
           "shutter": 1
         },
@@ -24394,7 +24394,7 @@
         },
         "scene": "winter026",
         "textKey": "powderFold",
-        "knots": [
+        "scrolls": [
           "D6"
         ],
         "board": [
@@ -24413,7 +24413,7 @@
           "a": 5,
           "C": 11,
           "#": 1,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           342919924,
@@ -24500,7 +24500,7 @@
         "scene": "winter027",
         "textKey": "fourMeasures",
         "gilding": true,
-        "knots": [
+        "scrolls": [
           "F4"
         ],
         "board": [
@@ -24520,7 +24520,7 @@
           "a": 5,
           "u": 8,
           "gilding": 47,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 519758,
         "refillSeeds": [
@@ -24629,7 +24629,7 @@
         "id": "029",
         "scene": "winter029",
         "textKey": "twoClocks",
-        "knots": [
+        "scrolls": [
           "E4"
         ],
         "board": [
@@ -24648,7 +24648,7 @@
           "a": 5,
           "u": 9,
           "S": 13,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 539740,
         "maxRank": 4,
@@ -24738,7 +24738,7 @@
         "id": "031",
         "scene": "winter031",
         "textKey": "stoneMortar",
-        "knots": [
+        "scrolls": [
           "B2"
         ],
         "board": [
@@ -24757,7 +24757,7 @@
           "a": 3,
           "u": 7,
           "#": 3,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 559723,
         "refillSeeds": [
@@ -24931,7 +24931,7 @@
         "id": "035",
         "scene": "winter035",
         "textKey": "heavyPress",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "shutters": [
@@ -24954,7 +24954,7 @@
         },
         "goals": {
           "W": 23,
-          "knot": 1,
+          "scroll": 1,
           "#": 1,
           "shutter": 1,
           "u": 5
@@ -25048,7 +25048,7 @@
         "id": "037",
         "scene": "winter037",
         "textKey": "pastTheBend",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -25066,7 +25066,7 @@
         "goals": {
           "a": 6,
           "u": 8,
-          "knot": 1,
+          "scroll": 1,
           "#": 1
         },
         "refillSeeds": [
@@ -25301,7 +25301,7 @@
         "id": "041",
         "scene": "winter041",
         "textKey": "looseType",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -25319,7 +25319,7 @@
         "goals": {
           "a": 7,
           "u": 8,
-          "knot": 1,
+          "scroll": 1,
           "#": 1
         },
         "seed": 659632,
@@ -25412,7 +25412,7 @@
           "C3",
           "E4"
         ],
-        "knots": [
+        "scrolls": [
           "F5"
         ],
         "board": [
@@ -25432,7 +25432,7 @@
           "a": 5,
           "u": 9,
           "flower": 2,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           1972885165,
@@ -25531,7 +25531,7 @@
         "id": "045",
         "scene": "winter045",
         "textKey": "tray",
-        "knots": [
+        "scrolls": [
           "D3",
           "F2"
         ],
@@ -25553,7 +25553,7 @@
           "W": 29,
           "u": 6,
           "#": 1,
-          "knot": 2
+          "scroll": 2
         },
         "seed": 699596,
         "maxRank": 4,
@@ -25753,7 +25753,7 @@
         "id": "049",
         "scene": "winter049",
         "textKey": "printersError",
-        "knots": [
+        "scrolls": [
           "D2"
         ],
         "board": [
@@ -25773,7 +25773,7 @@
           "a": 6,
           "u": 7,
           "#": 3,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           3342810285,
@@ -25866,7 +25866,7 @@
         },
         "scene": "archive052",
         "textKey": "archive052",
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "board": [
@@ -25885,7 +25885,7 @@
         "goals": {
           "a": 5,
           "u": 4,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           2040546145,
@@ -25964,7 +25964,7 @@
         "id": "053",
         "scene": "archive053",
         "textKey": "archive053",
-        "knots": [
+        "scrolls": [
           "D3",
           "C4"
         ],
@@ -25986,7 +25986,7 @@
         "goals": {
           "a": 6,
           "O": 13,
-          "knot": 2
+          "scroll": 2
         },
         "refillSeeds": [
           1783299834,
@@ -26107,7 +26107,7 @@
         "id": "055",
         "scene": "archive055",
         "textKey": "archive055",
-        "knots": [
+        "scrolls": [
           "E1"
         ],
         "board": [
@@ -26128,7 +26128,7 @@
         "goals": {
           "a": 5,
           "O": 13,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           3805100492,
@@ -26398,7 +26398,7 @@
         "goals": {
           "a": 7,
           "S": 26,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 219821,
         "refillSeeds": [
@@ -26443,7 +26443,7 @@
         "saltEvery": 5,
         "foolArrival": 0,
         "saltStock": 4,
-        "knots": [
+        "scrolls": [
           "F3"
         ]
       },
@@ -26451,7 +26451,7 @@
         "id": "061",
         "scene": "archive061",
         "textKey": "archive061",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "shutters": [
@@ -26474,7 +26474,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "shutter": 1
         },
         "seed": 220818,
@@ -26797,7 +26797,7 @@
         "id": "067",
         "scene": "archive067",
         "textKey": "archive067",
-        "knots": [
+        "scrolls": [
           "F5",
           "G2"
         ],
@@ -26819,7 +26819,7 @@
         "goals": {
           "a": 4,
           "S": 7,
-          "knot": 2
+          "scroll": 2
         },
         "refillSeeds": [
           1324565565,
@@ -26995,7 +26995,7 @@
         "id": "071",
         "scene": "archive071",
         "textKey": "archive071",
-        "knots": [
+        "scrolls": [
           "E5"
         ],
         "board": [
@@ -27013,7 +27013,7 @@
         "goals": {
           "a": 3,
           "u": 10,
-          "knot": 1,
+          "scroll": 1,
           "#": 1
         },
         "seed": 230788,
@@ -27316,7 +27316,7 @@
         "id": "077",
         "scene": "orchard076",
         "textKey": "orchard076",
-        "knots": [
+        "scrolls": [
           "B3"
         ],
         "board": [
@@ -27334,7 +27334,7 @@
           "a": 10,
           "u": 7,
           "r": 3,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           55148500,
@@ -27554,7 +27554,7 @@
           "D3",
           "D5"
         ],
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "board": [
@@ -27574,7 +27574,7 @@
         "goals": {
           "a": 3,
           "u": 3,
-          "knot": 1,
+          "scroll": 1,
           "vine": 3
         },
         "refillSeeds": [
@@ -27912,7 +27912,7 @@
         "id": "087",
         "scene": "orchard087",
         "textKey": "orchard087",
-        "knots": [
+        "scrolls": [
           "D4",
           "E1",
           "E2"
@@ -27934,7 +27934,7 @@
         },
         "goals": {
           "u": 12,
-          "knot": 3
+          "scroll": 3
         },
         "refillSeeds": [
           3482815347,
@@ -28152,7 +28152,7 @@
         "id": "091",
         "scene": "orchard091",
         "textKey": "orchard091",
-        "knots": [
+        "scrolls": [
           "D3"
         ],
         "board": [
@@ -28175,7 +28175,7 @@
           "u": 13,
           "#": 3,
           "r": 5,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           3025294461,
@@ -28434,7 +28434,7 @@
         "id": "095",
         "scene": "orchard095",
         "textKey": "orchard095",
-        "knots": [
+        "scrolls": [
           "C4"
         ],
         "board": [
@@ -28451,7 +28451,7 @@
         "goals": {
           "a": 4,
           "u": 12,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           2703062820,
@@ -28580,7 +28580,7 @@
           "C6",
           "E5"
         ],
-        "knots": [
+        "scrolls": [
           "E6"
         ],
         "board": [
@@ -28603,7 +28603,7 @@
         "goals": {
           "a": 5,
           "r": 5,
-          "knot": 1,
+          "scroll": 1,
           "vine": 2
         },
         "refillSeeds": [
@@ -29503,7 +29503,7 @@
         },
         "scene": "bridge113",
         "textKey": "bridge113",
-        "knots": [
+        "scrolls": [
           "F3"
         ],
         "board": [
@@ -29520,7 +29520,7 @@
           "a": 5,
           "u": 8,
           "I": 3,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           250179815,
@@ -30594,7 +30594,7 @@
         "id": "131",
         "scene": "foundry131",
         "textKey": "foundry131",
-        "knots": [
+        "scrolls": [
           "C2",
           "E7",
           "D5"
@@ -30617,7 +30617,7 @@
           "a": 9,
           "u": 13,
           "t": 8,
-          "knot": 3
+          "scroll": 3
         },
         "seed": 297838,
         "refillSeeds": [
@@ -31227,7 +31227,7 @@
         },
         "scene": "lovers142",
         "textKey": "lovers142",
-        "knots": [
+        "scrolls": [
           "F3"
         ],
         "board": [
@@ -31248,7 +31248,7 @@
         "goals": {
           "a": 5,
           "u": 5,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 764037,
         "refillSeeds": [
@@ -31797,7 +31797,7 @@
         "id": "151",
         "scene": "lovers151",
         "textKey": "lovers151",
-        "knots": [
+        "scrolls": [
           "E3"
         ],
         "board": [
@@ -31819,7 +31819,7 @@
           "a": 7,
           "u": 6,
           "z": 3,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 404376,
         "maxRank": 8,
@@ -32076,7 +32076,7 @@
           "z": 29,
           "t": 27,
           "m": 1,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 677362,
         "refillSeeds": [
@@ -32122,7 +32122,7 @@
         "foolArrival": 0,
         "silverEvery": 10,
         "tinEvery": 10,
-        "knots": [
+        "scrolls": [
           "A1"
         ]
       },
@@ -32994,7 +32994,7 @@
           "a": 8,
           "u": 5,
           "W": 9,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 53865,
         "maxRank": 9,
@@ -33010,7 +33010,7 @@
         "sulfurLines": true,
         "saltStock": 4,
         "sulfurStock": 3,
-        "knots": [
+        "scrolls": [
           "B1"
         ]
       },
@@ -33740,7 +33740,7 @@
         "goals": {
           "z": 7,
           "O": 27,
-          "knot": 1
+          "scroll": 1
         },
         "refillSeeds": [
           2623119490,
@@ -33785,7 +33785,7 @@
         "saltEvery": 0,
         "foolArrival": 0,
         "silverEvery": 7,
-        "knots": [
+        "scrolls": [
           "D3"
         ]
       },
@@ -35960,7 +35960,7 @@
         "id": "224",
         "scene": "wheel224",
         "textKey": "wheel224",
-        "knots": [
+        "scrolls": [
           "D1",
           "C1"
         ],
@@ -35983,7 +35983,7 @@
           "p": 3,
           "W": 26,
           "I": 1,
-          "knot": 2
+          "scroll": 2
         },
         "seed": 107924,
         "maxRank": 10,
@@ -36576,7 +36576,7 @@
         "id": "235",
         "scene": "wheel235",
         "textKey": "wheel235",
-        "knots": [
+        "scrolls": [
           "E6"
         ],
         "board": [
@@ -36598,7 +36598,7 @@
           "u": 6,
           "O": 14,
           "#": 1,
-          "knot": 1,
+          "scroll": 1,
           "ink": 2
         },
         "refillSeeds": [
@@ -37228,7 +37228,7 @@
         "id": "247",
         "scene": "strength247",
         "textKey": "strength247",
-        "knots": [
+        "scrolls": [
           "F3"
         ],
         "board": [
@@ -37246,7 +37246,7 @@
           "r": 9,
           "|": 3,
           ":": 2,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 107947,
         "maxRank": 0,
@@ -37743,7 +37743,7 @@
         "id": "258",
         "scene": "strength258",
         "textKey": "strength258",
-        "knots": [
+        "scrolls": [
           "C3"
         ],
         "board": [
@@ -37765,7 +37765,7 @@
           "+": 9,
           "~": 3,
           "I": 1,
-          "knot": 1
+          "scroll": 1
         },
         "seed": 107958,
         "maxRank": 10,
@@ -40177,7 +40177,7 @@
       "id": "013",
       "scene": "sluice",
       "textKey": "upperBasin",
-      "knots": [
+      "scrolls": [
         "E4",
         "B1",
         "C1"
@@ -40193,7 +40193,7 @@
       "goals": {
         "a": 7,
         "W": 14,
-        "knot": 3
+        "scroll": 3
       },
       "seed": 119974,
       "maxRank": 3,
@@ -40217,7 +40217,7 @@
       "id": "014",
       "scene": "nightCord",
       "textKey": "nightCord",
-      "knots": [
+      "scrolls": [
         "B1"
       ],
       "board": [
@@ -40229,7 +40229,7 @@
       ],
       "goals": {
         "a": 14,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 92606,
       "maxRank": 3,
@@ -40266,7 +40266,7 @@
       "id": "015",
       "scene": "bankPath",
       "textKey": "bankPath",
-      "knots": [
+      "scrolls": [
         "C5"
       ],
       "board": [
@@ -40279,7 +40279,7 @@
       "goals": {
         "a": 11,
         "O": 9,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         3567999738,
@@ -40305,7 +40305,7 @@
       "id": "016",
       "scene": "drawbridge",
       "textKey": "drawbridge",
-      "knots": [
+      "scrolls": [
         "B4"
       ],
       "board": [
@@ -40323,7 +40323,7 @@
       },
       "goals": {
         "a": 9,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 99933,
       "refillSeeds": [
@@ -40364,7 +40364,7 @@
       },
       "scene": "brokenRoad",
       "textKey": "brokenRoad",
-      "knots": [
+      "scrolls": [
         "B3"
       ],
       "board": [
@@ -40377,7 +40377,7 @@
       ],
       "goals": {
         "a": 6,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 143493,
       "refillSeeds": [
@@ -40426,7 +40426,7 @@
       "goals": {
         "a": 13,
         "O": 15,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 146558,
       "refillSeeds": [
@@ -40456,7 +40456,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "D3"
       ]
     },
@@ -40478,7 +40478,7 @@
       ],
       "goals": {
         "a": 7,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 176997,
       "maxRank": 3,
@@ -40509,7 +40509,7 @@
         3570053287,
         979950373
       ],
-      "knots": [
+      "scrolls": [
         "B2"
       ]
     },
@@ -40533,7 +40533,7 @@
       ],
       "goals": {
         "a": 11,
-        "knot": 1,
+        "scroll": 1,
         "W": 12
       },
       "seed": 147641,
@@ -40567,7 +40567,7 @@
         "C1": 3
       },
       "saltStock": 6,
-      "knots": [
+      "scrolls": [
         "C4"
       ]
     },
@@ -40748,7 +40748,7 @@
       ],
       "goals": {
         "a": 12,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         3457710472,
@@ -40780,7 +40780,7 @@
         "E2": 3
       },
       "saltStock": 8,
-      "knots": [
+      "scrolls": [
         "F3"
       ]
     },
@@ -40908,7 +40908,7 @@
       "goals": {
         "a": 7,
         "u": 8,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 519758,
       "refillSeeds": [
@@ -40936,7 +40936,7 @@
       "difficulty": "normal",
       "sulfurStock": 3,
       "saltStock": 6,
-      "knots": [
+      "scrolls": [
         "C4"
       ]
     },
@@ -41174,7 +41174,7 @@
       "goals": {
         "a": 13,
         "u": 9,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 569713,
       "maxRank": 3,
@@ -41186,7 +41186,7 @@
       "moves": 24,
       "difficulty": "normal",
       "sulfurStock": 3,
-      "knots": [
+      "scrolls": [
         "C5"
       ],
       "refillSeeds": [
@@ -41273,7 +41273,7 @@
         "a": 8,
         "u": 5,
         "C": 13,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 193684,
       "refillSeeds": [
@@ -41308,7 +41308,7 @@
       },
       "saltStock": 8,
       "sulfurEvery": 6,
-      "knots": [
+      "scrolls": [
         "F3"
       ]
     },
@@ -41334,7 +41334,7 @@
       "goals": {
         "W": 22,
         "u": 9,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 599686,
       "refillSeeds": [
@@ -41363,7 +41363,7 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 6,
-      "knots": [
+      "scrolls": [
         "B3"
       ]
     },
@@ -41508,7 +41508,7 @@
       "goals": {
         "a": 8,
         "C": 8,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         2996051158,
@@ -41553,7 +41553,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "G7"
       ]
     },
@@ -41561,7 +41561,7 @@
       "id": "039",
       "scene": "winter039",
       "textKey": "secondProof",
-      "knots": [
+      "scrolls": [
         "C4"
       ],
       "board": [
@@ -41579,7 +41579,7 @@
       "goals": {
         "a": 8,
         "u": 9,
-        "knot": 1,
+        "scroll": 1,
         "W": 13
       },
       "seed": 659632,
@@ -41641,7 +41641,7 @@
       "goals": {
         "S": 23,
         "u": 5,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         832469470,
@@ -41686,7 +41686,7 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "sulfurEvery": 6,
-      "knots": [
+      "scrolls": [
         "E4"
       ]
     },
@@ -41748,7 +41748,7 @@
       "goals": {
         "u": 15,
         "O": 20,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         1823114642,
@@ -41778,7 +41778,7 @@
       "foolArrival": 0,
       "sulfurEvery": 8,
       "sulfurStock": 4,
-      "knots": [
+      "scrolls": [
         "D3"
       ]
     },
@@ -41786,7 +41786,7 @@
       "id": "043",
       "scene": "winter043",
       "textKey": "theSill",
-      "knots": [
+      "scrolls": [
         "E5"
       ],
       "board": [
@@ -41806,7 +41806,7 @@
       "goals": {
         "a": 3,
         "u": 3,
-        "knot": 1,
+        "scroll": 1,
         "#": 1
       },
       "seed": 220818,
@@ -41910,7 +41910,7 @@
         "a": 9,
         "u": 9,
         "C": 13,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 709587,
       "refillSeeds": [
@@ -41939,7 +41939,7 @@
       "sulfurLines": true,
       "magicianArrival": 18,
       "saltStock": 7,
-      "knots": [
+      "scrolls": [
         "C4"
       ]
     },
@@ -41947,7 +41947,7 @@
       "id": "046",
       "scene": "winter046",
       "textKey": "printerLamp",
-      "knots": [
+      "scrolls": [
         "D3",
         "F2"
       ],
@@ -41968,7 +41968,7 @@
       "goals": {
         "W": 32,
         "u": 6,
-        "knot": 2
+        "scroll": 2
       },
       "seed": 699596,
       "maxRank": 5,
@@ -42040,7 +42040,7 @@
       "id": "048",
       "scene": "winter048",
       "textKey": "twoDoors",
-      "knots": [
+      "scrolls": [
         "F5"
       ],
       "board": [
@@ -42059,7 +42059,7 @@
       "goals": {
         "a": 7,
         "u": 9,
-        "knot": 1,
+        "scroll": 1,
         "W": 13
       },
       "refillSeeds": [
@@ -42095,7 +42095,7 @@
       "id": "049",
       "scene": "winter049",
       "textKey": "printersError",
-      "knots": [
+      "scrolls": [
         "C4"
       ],
       "board": [
@@ -42114,7 +42114,7 @@
       },
       "goals": {
         "a": 7,
-        "knot": 1,
+        "scroll": 1,
         "C": 20
       },
       "refillSeeds": [
@@ -42154,7 +42154,7 @@
       "goals": {
         "u": 19,
         "C": 42,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 749551,
       "refillSeeds": [
@@ -42180,7 +42180,7 @@
       "foolArrival": 0,
       "sulfurEvery": 5,
       "sulfurStock": 4,
-      "knots": [
+      "scrolls": [
         "A5"
       ]
     },
@@ -42193,7 +42193,7 @@
       },
       "scene": "archive052",
       "textKey": "archive052",
-      "knots": [
+      "scrolls": [
         "D3"
       ],
       "board": [
@@ -42211,7 +42211,7 @@
       },
       "goals": {
         "u": 6,
-        "knot": 1,
+        "scroll": 1,
         "S": 20
       },
       "refillSeeds": [
@@ -42266,7 +42266,7 @@
         "a": 5,
         "u": 6,
         "m": 3,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 210848,
       "maxRank": 5,
@@ -42282,7 +42282,7 @@
       "sulfurLines": true,
       "sulfurStock": 3,
       "saltStock": 5,
-      "knots": [
+      "scrolls": [
         "D3"
       ],
       "refillSeeds": [
@@ -42308,7 +42308,7 @@
       "id": "053",
       "scene": "archive053",
       "textKey": "archive053",
-      "knots": [
+      "scrolls": [
         "E7",
         "C4"
       ],
@@ -42329,7 +42329,7 @@
       },
       "goals": {
         "O": 29,
-        "knot": 2,
+        "scroll": 2,
         "m": 1
       },
       "refillSeeds": [
@@ -42398,7 +42398,7 @@
         "u": 15,
         "C": 15,
         "m": 1,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 213839,
       "refillSeeds": [
@@ -42444,7 +42444,7 @@
       "foolArrival": 0,
       "sulfurEvery": 10,
       "sulfurStock": 4,
-      "knots": [
+      "scrolls": [
         "B5"
       ]
     },
@@ -42452,7 +42452,7 @@
       "id": "055",
       "scene": "archive055",
       "textKey": "archive055",
-      "knots": [
+      "scrolls": [
         "E1"
       ],
       "board": [
@@ -42473,7 +42473,7 @@
       "goals": {
         "a": 5,
         "O": 13,
-        "knot": 1,
+        "scroll": 1,
         "m": 1
       },
       "refillSeeds": [
@@ -42527,7 +42527,7 @@
       "goals": {
         "a": 7,
         "u": 9,
-        "knot": 3,
+        "scroll": 3,
         "gilding": 34
       },
       "seed": 215833,
@@ -42559,7 +42559,7 @@
       "sulfurLines": true,
       "sulfurStock": 2,
       "saltStock": 6,
-      "knots": [
+      "scrolls": [
         "D3",
         "B5",
         "A4"
@@ -42726,7 +42726,7 @@
         "a": 5,
         "C": 18,
         "m": 1,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         2191365220,
@@ -42755,7 +42755,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "C1"
       ]
     },
@@ -42806,7 +42806,7 @@
       "id": "062",
       "scene": "archive062",
       "textKey": "archive062",
-      "knots": [
+      "scrolls": [
         "E5"
       ],
       "board": [
@@ -42824,7 +42824,7 @@
       "goals": {
         "a": 3,
         "u": 10,
-        "knot": 1,
+        "scroll": 1,
         "W": 13
       },
       "seed": 230788,
@@ -42882,7 +42882,7 @@
         "a": 6,
         "#": 1,
         "S": 12,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 222812,
       "refillSeeds": [
@@ -42903,7 +42903,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "D6"
       ]
     },
@@ -43143,7 +43143,7 @@
       "id": "068",
       "scene": "archive068",
       "textKey": "archive068",
-      "knots": [
+      "scrolls": [
         "F5",
         "G2"
       ],
@@ -43166,7 +43166,7 @@
       "goals": {
         "a": 4,
         "S": 7,
-        "knot": 2
+        "scroll": 2
       },
       "refillSeeds": [
         3994233874,
@@ -43312,7 +43312,7 @@
       },
       "goals": {
         "S": 46,
-        "knot": 1,
+        "scroll": 1,
         "m": 1
       },
       "seed": 219821,
@@ -43357,7 +43357,7 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "knots": [
+      "scrolls": [
         "E2"
       ]
     },
@@ -43528,7 +43528,7 @@
         "C": 32,
         "#": 1,
         "m": 1,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 259701,
       "refillSeeds": [
@@ -43552,7 +43552,7 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "knots": [
+      "scrolls": [
         "E7"
       ]
     },
@@ -43617,7 +43617,7 @@
       "id": "077",
       "scene": "orchard076",
       "textKey": "orchard076",
-      "knots": [
+      "scrolls": [
         "B3"
       ],
       "board": [
@@ -43635,7 +43635,7 @@
         "a": 6,
         "u": 9,
         "r": 4,
-        "knot": 1,
+        "scroll": 1,
         "C": 10
       },
       "refillSeeds": [
@@ -44189,7 +44189,7 @@
       "id": "087",
       "scene": "orchard087",
       "textKey": "orchard087",
-      "knots": [
+      "scrolls": [
         "D4",
         "E1",
         "E2"
@@ -44212,7 +44212,7 @@
       },
       "goals": {
         "u": 12,
-        "knot": 3,
+        "scroll": 3,
         "W": 20,
         "m": 1,
         "S": 17
@@ -44280,7 +44280,7 @@
         "a": 3,
         "S": 20,
         "#": 1,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         2734968638,
@@ -44309,7 +44309,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "G5"
       ]
     },
@@ -44458,7 +44458,7 @@
         "D3",
         "D5"
       ],
-      "knots": [
+      "scrolls": [
         "C3"
       ],
       "board": [
@@ -44478,7 +44478,7 @@
       "goals": {
         "a": 3,
         "u": 3,
-        "knot": 1,
+        "scroll": 1,
         "vine": 3,
         "r": 3,
         "S": 8
@@ -45363,7 +45363,7 @@
         "u": 3,
         "W": 14,
         "vine": 1,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 173249,
       "refillSeeds": [
@@ -45386,7 +45386,7 @@
       "vines": [
         "D1"
       ],
-      "knots": [
+      "scrolls": [
         "E2"
       ]
     },
@@ -45620,7 +45620,7 @@
         "#": 1,
         "vine": 1,
         "S": 17,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         3141465370,
@@ -45635,7 +45635,7 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "knots": [
+      "scrolls": [
         "D5"
       ]
     },
@@ -46268,7 +46268,7 @@
         "a": 5,
         "W": 13,
         "m": 1,
-        "knot": 1,
+        "scroll": 1,
         "C": 13
       },
       "refillSeeds": [
@@ -46298,7 +46298,7 @@
       "saltEvery": 5,
       "foolArrival": 0,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "E4"
       ]
     },
@@ -46904,7 +46904,7 @@
       "id": "135",
       "scene": "foundry135",
       "textKey": "foundry135",
-      "knots": [
+      "scrolls": [
         "E3",
         "B4",
         "D5"
@@ -46926,7 +46926,7 @@
       "goals": {
         "u": 18,
         "t": 10,
-        "knot": 3,
+        "scroll": 3,
         "C": 26
       },
       "seed": 297838,
@@ -47276,7 +47276,7 @@
       },
       "scene": "lovers142",
       "textKey": "lovers142",
-      "knots": [
+      "scrolls": [
         "F3"
       ],
       "board": [
@@ -47297,7 +47297,7 @@
       "goals": {
         "a": 6,
         "u": 6,
-        "knot": 1,
+        "scroll": 1,
         "C": 13
       },
       "seed": 764037,
@@ -47570,7 +47570,7 @@
       },
       "goals": {
         "m": 1,
-        "knot": 1,
+        "scroll": 1,
         "W": 30
       },
       "seed": 677362,
@@ -47599,7 +47599,7 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "knots": [
+      "scrolls": [
         "A1"
       ]
     },
@@ -47704,7 +47704,7 @@
         "r": 4,
         "C": 24,
         "vine": 2,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         883900790,
@@ -47733,7 +47733,7 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "copperEvery": 7,
-      "knots": [
+      "scrolls": [
         "D4"
       ]
     },
@@ -47835,7 +47835,7 @@
         "z": 6,
         "O": 20,
         "C": 16,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 368759,
       "refillSeeds": [
@@ -47864,7 +47864,7 @@
       "saltEvery": 0,
       "foolArrival": 0,
       "silverEvery": 7,
-      "knots": [
+      "scrolls": [
         "B4"
       ]
     },
@@ -48062,7 +48062,7 @@
       "id": "155",
       "scene": "lovers155",
       "textKey": "lovers155",
-      "knots": [
+      "scrolls": [
         "E3"
       ],
       "board": [
@@ -48084,7 +48084,7 @@
         "a": 6,
         "u": 5,
         "z": 4,
-        "knot": 1,
+        "scroll": 1,
         "S": 10
       },
       "seed": 404376,
@@ -48721,7 +48721,7 @@
         "a": 4,
         "S": 9,
         "shutter": 1,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         1277842211,
@@ -48751,7 +48751,7 @@
       "foolArrival": 0,
       "copperEvery": 7,
       "saltStock": 4,
-      "knots": [
+      "scrolls": [
         "H4"
       ]
     },
@@ -48849,7 +48849,7 @@
         "W": 14,
         "m": 1,
         "S": 17,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 52920,
       "maxRank": 9,
@@ -48865,7 +48865,7 @@
       "sulfurLines": true,
       "saltEvery": 0,
       "foolArrival": 0,
-      "knots": [
+      "scrolls": [
         "H3"
       ],
       "refillSeeds": [
@@ -49245,7 +49245,7 @@
         "p": 3,
         "a": 7,
         "u": 4,
-        "knot": 1,
+        "scroll": 1,
         "O": 10
       },
       "seed": 53865,
@@ -49262,7 +49262,7 @@
       "sulfurLines": true,
       "saltStock": 4,
       "sulfurStock": 3,
-      "knots": [
+      "scrolls": [
         "B1"
       ],
       "refillSeeds": [
@@ -51945,7 +51945,7 @@
       "id": "224",
       "scene": "wheel224",
       "textKey": "wheel224",
-      "knots": [
+      "scrolls": [
         "D1",
         "C1"
       ],
@@ -51968,7 +51968,7 @@
         "p": 3,
         "W": 26,
         "I": 1,
-        "knot": 2,
+        "scroll": 2,
         "r": 3,
         "m": 1
       },
@@ -52554,7 +52554,7 @@
         "r": 3,
         "S": 8,
         "vine": 1,
-        "knot": 1
+        "scroll": 1
       },
       "refillSeeds": [
         967893709,
@@ -52579,7 +52579,7 @@
         "start": "B3",
         "home": "F4"
       },
-      "knots": [
+      "scrolls": [
         "D2"
       ]
     },
@@ -53114,7 +53114,7 @@
       "goals": {
         "u": 11,
         "canal": 8,
-        "knot": 1,
+        "scroll": 1,
         "a": 4,
         "vine": 1
       },
@@ -53132,7 +53132,7 @@
         "C4 D4 D3 E3 F3 G3",
         "C5 D5 E5 E6 E7 D7"
       ],
-      "knots": [
+      "scrolls": [
         "B5"
       ],
       "saltStock": 4,
@@ -53967,7 +53967,7 @@
         "+": 8,
         ":": 2,
         "m": 1,
-        "knot": 1
+        "scroll": 1
       },
       "seed": 107960,
       "maxRank": 0,
@@ -53981,7 +53981,7 @@
       "sulfurEvery": 5,
       "sulfurStock": 3,
       "zincEvery": 8,
-      "knots": [
+      "scrolls": [
         "D2"
       ],
       "refillSeeds": [

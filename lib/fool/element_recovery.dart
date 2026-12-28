@@ -120,15 +120,15 @@ extension _ElementRecovery on ElementDeal {
     final blocked =
         level.flowers.isNotEmpty ||
         level.gilding &&
-            level.knots.isNotEmpty &&
+            level.scrolls.isNotEmpty &&
             level.saltEvery > 0 &&
             !puzzle.allowsDiamonds;
     if (blocked ? remaining > 26 : remaining > 14 || _scorelessMoves < 2) {
       return;
     }
     final targets = <int>{
-      ...looseKnots,
-      ...knots,
+      ...halfOpenScrolls,
+      ...scrolls,
       ...shutters,
       ...vines,
       ...flowers,
@@ -153,22 +153,22 @@ extension _ElementRecovery on ElementDeal {
         )
         .toSet();
     if (blocked) {
-      for (final urgent in [looseKnots, flowers, knots, shutters]) {
+      for (final urgent in [halfOpenScrolls, flowers, scrolls, shutters]) {
         if (urgent.isNotEmpty && _dropBreaker(slots, urgent)) return;
       }
     }
     _dropBreaker(slots, targets);
   }
 
-  void _supportLooseKnot(Set<int> incoming) {
+  void _supportHalfOpenScroll(Set<int> incoming) {
     bool playable(int cell) =>
         board[cell].pip && !occupied(cell) && !covered(cell);
-    for (final knot in looseKnots) {
+    for (final scroll in halfOpenScrolls) {
       int? slot;
       ElementTile? match;
       var ready = false;
-      for (final near in size.neighbours(knot)) {
-        if (!playable(near) || fenced(knot, near)) continue;
+      for (final near in size.neighbours(scroll)) {
+        if (!playable(near) || fenced(scroll, near)) continue;
         for (final far in size.neighbours(near)) {
           if (!playable(far) || fenced(near, far)) continue;
           if (board[near] == board[far]) ready = true;
@@ -427,7 +427,7 @@ extension _ElementRecovery on ElementDeal {
 
   double _completion(ElementTile goal, int quota) {
     final partial = switch (goal) {
-      ElementTile.knot => looseKnots.length * .5,
+      ElementTile.scroll => halfOpenScrolls.length * .5,
       ElementTile.shutter => openShutters.length * .5,
       _ => 0.0,
     };
@@ -479,7 +479,9 @@ extension _ElementRecovery on ElementDeal {
   double _refillNeed(ElementTile tile, int cell, {bool gilds = true}) {
     if (level.hasMarks) {
       if (flowers.contains(cell)) return 2;
-      if (knots.contains(cell)) return looseKnots.contains(cell) ? 1 : .5;
+      if (scrolls.contains(cell)) {
+        return halfOpenScrolls.contains(cell) ? 1 : .5;
+      }
       if (shutters.contains(cell)) return openShutters.contains(cell) ? 1 : .5;
       if (level.canals.isNotEmpty && canalGates.contains(cell)) return 1;
       if (gilds &&
@@ -537,10 +539,10 @@ extension _ElementRecovery on ElementDeal {
     if (slots.isEmpty) return false;
     if (!legacyObstacleHits && !legacyAdjacency) {
       for (final end in [
-        ...looseKnots,
+        ...halfOpenScrolls,
         ...flowers,
         ...openShutters,
-        ...knots,
+        ...scrolls,
         ...shutters,
         ...vines,
         ...stains,

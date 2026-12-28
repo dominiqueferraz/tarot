@@ -71,7 +71,7 @@ class ActiveDeal {
          legacyRotation: _boardVersion < 88,
          legacyIntervals: _boardVersion < 89,
          legacyGilding: _boardVersion <= 90,
-         fixedKnots: _boardVersion <= 93,
+         fixedScrolls: _boardVersion <= 93,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
          legacySaltMoves: legacySaltMoves,

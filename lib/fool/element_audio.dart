@@ -354,25 +354,25 @@ class CompanionSounds {
 
 class MarkSounds {
   MarkSounds(ElementDeal deal)
-    : loose = deal.looseKnots.length,
-      knots = deal.knots.length,
+    : halfOpen = deal.halfOpenScrolls.length,
+      scrolls = deal.scrolls.length,
       shutters = deal.shutters.length,
       opened = {...deal.openShutters},
       water = deal.filledCanalCells.length,
       gold = deal.gilded.length,
       flowers = deal.flowers.length;
-  final int knots, shutters, gold, flowers, water;
-  final int loose;
+  final int scrolls, shutters, gold, flowers, water;
+  final int halfOpen;
   final Set<int> opened;
 
   Iterable<BoardSound> changes(ElementDeal deal) sync* {
-    final released = knots - deal.knots.length;
-    if (loose > released) {
+    final released = scrolls - deal.scrolls.length;
+    if (halfOpen > released) {
       yield BoardSound.block;
     }
     if (deal.flowers.length > flowers) yield BoardSound.grow;
     if (released > 0 ||
-        deal.looseKnots.isNotEmpty ||
+        deal.halfOpenScrolls.isNotEmpty ||
         deal.flowers.length < flowers) {
       yield BoardSound.root;
     }

@@ -311,8 +311,8 @@ extension ElementCascade on ElementDeal {
     fences: Set.of(fences),
     vines: Set.of(vines),
     stains: Set.of(stains),
-    knots: knots.difference(looseKnots.intersection(_struckKnots)),
-    looseKnots: looseKnots.difference(_struckKnots),
+    scrolls: scrolls.difference(halfOpenScrolls.intersection(_struckScrolls)),
+    halfOpenScrolls: halfOpenScrolls.difference(_struckScrolls),
     presses: Set.of(presses),
     armed: List.of(armed),
     progress: Map.of(progress),
@@ -568,13 +568,13 @@ extension ElementCascade on ElementDeal {
       final vineHits =
           active.vines.isEmpty &&
               active.flowers.isEmpty &&
-              active.knots.isEmpty &&
+              active.scrolls.isEmpty &&
               active.shutters.isEmpty
           ? const <int>{}
           : {
               ...active.vines,
               ...active.flowers,
-              ...active.knots,
+              ...active.scrolls,
               ...active.shutters,
             }.where((i) => !inkHits.contains(i) && hit(i)).toSet();
       if (vineHits.isNotEmpty || inkHits.isNotEmpty) {
@@ -767,7 +767,7 @@ extension ElementCascade on ElementDeal {
     legacyRotation: legacyRotation,
     legacyIntervals: legacyIntervals,
     legacyGilding: legacyGilding,
-    fixedKnots: fixedKnots,
+    fixedScrolls: fixedScrolls,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,
   );
@@ -776,15 +776,15 @@ extension ElementCascade on ElementDeal {
     _legacyClears = other._legacyClears?.toSet();
     _level = other.level;
     if (level.hasMarks) {
-      knots
+      scrolls
         ..clear()
-        ..addAll(other.knots);
-      _struckKnots
+        ..addAll(other.scrolls);
+      _struckScrolls
         ..clear()
-        ..addAll(other._struckKnots);
-      looseKnots
+        ..addAll(other._struckScrolls);
+      halfOpenScrolls
         ..clear()
-        ..addAll(other.looseKnots);
+        ..addAll(other.halfOpenScrolls);
       shutters
         ..clear()
         ..addAll(other.shutters);

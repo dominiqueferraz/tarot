@@ -122,13 +122,15 @@ extension BoardMarks on ElementDeal {
       gilded.addAll(hits.where((i) => !masked.contains(i)));
     }
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
-    if (knots.isNotEmpty) {
-      final struck = fixedKnots ? touched : _struckKnots;
-      knots.removeWhere((i) => struck.contains(i) && looseKnots.contains(i));
-      looseKnots
+    if (scrolls.isNotEmpty) {
+      final struck = fixedScrolls ? touched : _struckScrolls;
+      scrolls.removeWhere(
+        (i) => struck.contains(i) && halfOpenScrolls.contains(i),
+      );
+      halfOpenScrolls
         ..clear()
-        ..addAll(knots.where(struck.contains));
-      _struckKnots.clear();
+        ..addAll(scrolls.where(struck.contains));
+      _struckScrolls.clear();
     }
     if (shutters.isNotEmpty) {
       shutters.removeWhere(
@@ -158,7 +160,7 @@ extension BoardMarks on ElementDeal {
       if (!goal.boardMark) continue;
       progress[goal] = switch (goal) {
         ElementTile.canal => filledCanalCells.length,
-        ElementTile.knot => level.knots.length - knots.length,
+        ElementTile.scroll => level.scrolls.length - scrolls.length,
         ElementTile.shutter => level.shutters.length - shutters.length,
         ElementTile.flower => level.flowers.length - flowers.length,
         _ => gilded.length,

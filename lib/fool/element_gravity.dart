@@ -8,9 +8,9 @@ extension _ElementGravity on ElementDeal {
       stains,
       vines,
       if (level.hasMarks) ...[
-        knots,
-        looseKnots,
-        _struckKnots,
+        scrolls,
+        halfOpenScrolls,
+        _struckScrolls,
         flowers,
         shutters,
         openShutters,
@@ -203,8 +203,10 @@ extension _ElementGravity on ElementDeal {
             board: List.of(board),
             falls: Map.of(fallRows),
             converted: converted,
-            knots: knots.difference(looseKnots.intersection(_struckKnots)),
-            looseKnots: looseKnots.difference(_struckKnots),
+            scrolls: scrolls.difference(
+              halfOpenScrolls.intersection(_struckScrolls),
+            ),
+            halfOpenScrolls: halfOpenScrolls.difference(_struckScrolls),
             flames: expire,
             explosions: touchesSalt ? burning : const <int>{},
             ironHits: ironHits.keys.toSet(),
@@ -428,11 +430,11 @@ extension _ElementGravity on ElementDeal {
       if (presses.contains(end)) formedAt = end;
     }
     if (!legacyObstacleHits) held.addAll(stains);
-    if (knots.isNotEmpty) {
-      if (fixedKnots) {
-        held.addAll(knots);
+    if (scrolls.isNotEmpty) {
+      if (fixedScrolls) {
+        held.addAll(scrolls);
       } else {
-        _struckKnots.addAll(knots.where(vineHits.contains));
+        _struckScrolls.addAll(scrolls.where(vineHits.contains));
         destinations ??= <int, int>{};
       }
     }
@@ -496,8 +498,8 @@ extension _ElementGravity on ElementDeal {
         for (var index = 1; index < sources.length; index++) {
           final lead = sources[index], below = sources[index - 1];
           if (board[lead] == ElementTile.lead &&
-              !knots.contains(lead) &&
-              !knots.contains(below) &&
+              !scrolls.contains(lead) &&
+              !scrolls.contains(below) &&
               (pushesLead || !legacyInteractions && clear.contains(lead)) &&
               below - lead == size.columns) {
             sources[index] = below;
@@ -506,7 +508,7 @@ extension _ElementGravity on ElementDeal {
         }
         while (sources.isNotEmpty &&
             board[sources.first] == ElementTile.lead &&
-            !knots.contains(sources.first) &&
+            !scrolls.contains(sources.first) &&
             size.rowOf(cells.first) == size.rows - 1) {
           sources.removeAt(0);
           if (score) {
@@ -546,8 +548,8 @@ extension _ElementGravity on ElementDeal {
         }
       }
     }
-    if (!fixedKnots && knots.isNotEmpty) {
-      for (final group in [knots, looseKnots, _struckKnots]) {
+    if (!fixedScrolls && scrolls.isNotEmpty) {
+      for (final group in [scrolls, halfOpenScrolls, _struckScrolls]) {
         final landed = {for (final i in group) destinations![i]!};
         group
           ..clear()

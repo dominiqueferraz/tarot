@@ -4,7 +4,7 @@ import 'package:tarot_squared/fool/element_level.dart';
 class MechanicUsage {
   final used = <String>{};
   int _vineCount = 0;
-  int _knots = 0, _shutters = 0, _flowers = 0, _gilded = 0, _water = 0;
+  int _scrolls = 0, _shutters = 0, _flowers = 0, _gilded = 0, _water = 0;
 
   void _falls(ElementLevel level, Map<int, int> falls) {
     if (level.triangles.isEmpty || used.contains('slide')) return;
@@ -51,7 +51,7 @@ class MechanicUsage {
   void before(ElementDeal deal, ElementStroke stroke) {
     _vineCount = deal.vines.length;
     if (deal.level.hasMarks) {
-      _knots = deal.knots.length;
+      _scrolls = deal.scrolls.length;
       _flowers = deal.flowers.length;
       _shutters = deal.shutters.length;
       _water = deal.filledCanalCells.length;
@@ -128,7 +128,7 @@ class MechanicUsage {
       }
     }
     if (deal.level.hasMarks) {
-      if (deal.knots.length < _knots) used.add('knot');
+      if (deal.scrolls.length < _scrolls) used.add('scroll');
       if (deal.flowers.length < _flowers) used.add('flower');
       if (deal.shutters.length < _shutters) used.add('shutter');
       if (deal.filledCanalCells.length > _water) used.add('canal');

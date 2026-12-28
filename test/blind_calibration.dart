@@ -93,7 +93,7 @@ Result playBlind(
         if (showSuggestions) {
           final hint = view.hint;
           showSuggestions =
-              d.teachesScroll && d.moves == 1 && d.looseKnots.isNotEmpty ||
+              d.teachesScroll && d.moves == 1 && d.halfOpenScrolls.isNotEmpty ||
               hint != null &&
                   hint.length == path.length &&
                   path.indexed.every((e) => hint[e.$1] == e.$2);

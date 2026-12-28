@@ -51,8 +51,8 @@ void showElementHelp(
         s.helpSaltShapesTitle,
         s.elementSaltShapeRule,
       ),
-    if (revealed.contains(HelpMechanic.elementKnot))
-      (HelpMechanic.elementKnot, s.boardKnot, s.knotRule),
+    if (revealed.contains(HelpMechanic.elementScroll))
+      (HelpMechanic.elementScroll, s.boardScroll, s.scrollRule),
     if (revealed.contains(HelpMechanic.elementFool))
       (HelpMechanic.elementFool, s.foolChapter, s.elementRenew),
     if (revealed.contains(HelpMechanic.arcanaReserve))

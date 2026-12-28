@@ -520,8 +520,8 @@ void main() {
     heard.add(sweep.first.lead.sound);
     final blast = CascadeSounds(52).spread((
       board: archive.board,
-      knots: {},
-      looseKnots: {},
+      scrolls: {},
+      halfOpenScrolls: {},
       falls: {},
       converted: {},
       flames: {},

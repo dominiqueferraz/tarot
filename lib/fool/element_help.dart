@@ -244,9 +244,9 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
-        if (debuts[HelpMechanic.elementKnot] == puzzle) {
+        if (debuts[HelpMechanic.elementScroll] == puzzle) {
           final lesson = examples.putIfAbsent(
-            HelpMechanic.elementKnot,
+            HelpMechanic.elementScroll,
             () => [],
           );
           move.beforeMarks =
@@ -553,16 +553,15 @@ class _ElementDemo extends StatelessWidget {
                                   opacity:
                                       marks != null &&
                                           (marks.flowers.contains(i) ||
-                                              marks.knots.contains(i) &&
-                                                  !marks.looseKnots.contains(
-                                                    i,
-                                                  ) ||
+                                              marks.scrolls.contains(i) &&
+                                                  !marks.halfOpenScrolls
+                                                      .contains(i) ||
                                               marks.shutters.contains(i) &&
                                                   !marks.openShutters.contains(
                                                     i,
                                                   ))
                                       ? 0
-                                      : marks?.knots.contains(i) == true ||
+                                      : marks?.scrolls.contains(i) == true ||
                                             marks?.openShutters.contains(i) ==
                                                 true ||
                                             vines.contains(i)
@@ -615,7 +614,7 @@ class _ElementDemo extends StatelessWidget {
                                             pitch: pitch,
                                             canal: false,
                                             underScroll:
-                                                marks?.knots.contains(i) ==
+                                                marks?.scrolls.contains(i) ==
                                                 true,
                                             child: ElementGlyph(
                                               tileAt(i, last + 1),
@@ -639,8 +638,8 @@ class _ElementDemo extends StatelessWidget {
                           pitch,
                           const {},
                           marks.flowers,
-                          knots: marks.knots,
-                          looseKnots: marks.looseKnots,
+                          scrolls: marks.scrolls,
+                          halfOpenScrolls: marks.halfOpenScrolls,
                           release: landed
                               ? null
                               : AlwaysStoppedAnimation(phase),

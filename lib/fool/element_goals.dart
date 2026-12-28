@@ -216,7 +216,7 @@ class ElementGoals extends StatelessWidget {
     final remaining = math.max(0, quota - (progress?[tile] ?? 0));
     final name = elementGoalName(s, tile);
     final rule = switch (tile) {
-      ElementTile.knot => s.knotRule,
+      ElementTile.scroll => s.scrollRule,
       ElementTile.shutter => s.shutterRule,
       ElementTile.canal => s.canalRule,
       ElementTile.gilding => s.gildingRule,

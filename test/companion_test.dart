@@ -400,9 +400,9 @@ void main() {
       d.board[cell] = ElementTile.cup;
     }
     d.board[d.size.parseCell('E4')] = ElementTile.blank;
-    d.knots.add(d.size.parseCell('D4'));
+    d.scrolls.add(d.size.parseCell('D4'));
     expect(d.play(path(d, 'C4 D4 E4')), isFalse);
-    d.knots.remove(d.size.parseCell('D4'));
+    d.scrolls.remove(d.size.parseCell('D4'));
     expect(d.play(path(d, 'C4 D4 E4')), isTrue);
     expect(d.wander, path(d, 'A4 B4'));
     expect(d.board[d.formedAt!].rank, 2);

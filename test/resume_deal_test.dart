@@ -48,9 +48,15 @@ void main() {
     current.checkpoint();
     await current.pending;
     final reopened = ActiveDeal.restore(saved!, catalog, 12, null)!;
-    expect(reopened.elements.knots, d.knots);
+    expect(reopened.elements.scrolls, d.scrolls);
     expect(reopened.elements.board, d.board);
-    expect(current.elements.knots, contains(d.size.parseCell('E5')));
+    final landed = d.size.parseCell('C4');
+    expect(reopened.elements.halfOpenScrolls, contains(landed));
+    final release = reopened.elements.scrollReleaseHint!.path;
+    expect(release.last, landed);
+    expect(reopened.elements.play(release), isTrue);
+    expect(reopened.elements.progress[ElementTile.scroll], 1);
+    expect(current.elements.scrolls, contains(d.size.parseCell('E5')));
     expect(current.elements.board, d.board);
     final previous = jsonDecode(saved!) as List;
     for (final version in [91, 92]) {
@@ -67,12 +73,12 @@ void main() {
       12,
       null,
     )!;
-    expect(earlier.elements.knots, {d.size.parseCell('E4')});
+    expect(earlier.elements.scrolls, {d.size.parseCell('E4')});
     expect(earlier.elements.level.suggestions, isEmpty);
     earlier.restart();
     expect(earlier.elements.level.suggestions, hasLength(2));
     expect(earlier.elements.play(path), isTrue);
-    expect(earlier.elements.knots, current.elements.knots);
+    expect(earlier.elements.scrolls, current.elements.scrolls);
   });
 
   for (final version in [
@@ -209,7 +215,7 @@ void main() {
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
             legacyGilding: version <= 90,
-            fixedKnots: version <= 93,
+            fixedScrolls: version <= 93,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
             legacyObstacleHits: version < 82,
@@ -1289,7 +1295,7 @@ void main() {
     expect(active.elements.level.goals[ElementTile.two], 5);
     expect(active.elements.board[cell].rank, 3);
     active.restart();
-    expect(active.elements.level.goals[ElementTile.knot], 1);
+    expect(active.elements.level.goals[ElementTile.scroll], 1);
     expect(active.elements.board[cell].rank, 2);
   });
 

@@ -237,7 +237,7 @@ void main() {
   test(
     'a refill pauses each missed goal independently and preserves scarce stock',
     () {
-      final puzzle = board('knot', ['H8'], 1, sulfur: true).puzzle;
+      final puzzle = board('scroll', ['H8'], 1, sulfur: true).puzzle;
       const wand = ElementTile.wand, sulfur = ElementTile.sulfur;
       const incoming = {0, 1};
       for (final pace in [
@@ -376,7 +376,7 @@ void main() {
     }
   });
 
-  test('013 teaches both hits on the wrapped Salt at every pace', () {
+  test('013 teaches both hits on the covered Salt at every pace', () {
     final puzzle = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[12];
@@ -394,7 +394,7 @@ void main() {
           refillSeed: seed,
         );
         final cell = d.size.parseCell('E4');
-        expect(d.knots, hasLength(3));
+        expect(d.scrolls, hasLength(3));
         final paths = d.level.suggestions;
         expect(paths, hasLength(2));
         expect(d.board[cell], ElementTile.salt);
@@ -411,35 +411,35 @@ void main() {
               ].join(','),
             );
           }
-          expect(d.looseKnots, i == 0 ? {cell} : isEmpty);
+          expect(d.halfOpenScrolls, i == 0 ? {cell} : isEmpty);
           expect(d.covered(cell), i == 0);
           expect(d.board[cell], ElementTile.salt);
-          expect(d.progress[ElementTile.knot], i);
+          expect(d.progress[ElementTile.scroll], i);
           expect(sounds.changes(d), contains(BoardSound.root));
         }
-        expect(d.knots, hasLength(2));
+        expect(d.scrolls, hasLength(2));
       }
       expect(firstDraws.length, greaterThan(1), reason: pace.name);
     }
   });
 
-  test('tight and loose knots move with their own piece', () {
-    final d = board('knot', ['C1'], 1);
+  test('full and half-open scrolls move with their own piece', () {
+    final d = board('scroll', ['C1'], 1);
     d.board[2] = ElementTile.salt;
     expect(d.play([10, 11]), isTrue);
-    expect(d.knots, {10});
+    expect(d.scrolls, {10});
     expect(d.board[10], ElementTile.salt);
-    expect(d.looseKnots, isEmpty);
+    expect(d.halfOpenScrolls, isEmpty);
     expect(d.play([26, 18, 10]), isTrue);
-    expect(d.looseKnots, {26});
+    expect(d.halfOpenScrolls, {26});
     expect(d.board[26], ElementTile.salt);
     expect(d.play([24, 25, 26]), isTrue);
-    expect(d.knots, isEmpty);
+    expect(d.scrolls, isEmpty);
     expect(d.board[26], ElementTile.salt);
-    expect(d.progress[ElementTile.knot], 1);
+    expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('049 tracks the same knot across hits in separate waves', () {
+  test('049 tracks the same scroll across hits in separate waves', () {
     final puzzle = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[48];
@@ -451,73 +451,73 @@ void main() {
     final stroke = d.inspect(path('D4'))!;
     expect(stroke.resolutions.first.vineHits, contains(cell('C4')));
     final last = stroke.resolutions.last;
-    expect(last.refillBefore!.knots, {cell('C5')});
+    expect(last.refillBefore!.scrolls, {cell('C5')});
     expect(last.vineHits, contains(cell('C5')));
     expect(d.play(stroke.path), isTrue);
-    expect(d.looseKnots, {cell('C7')});
+    expect(d.halfOpenScrolls, {cell('C7')});
     expect(d.board[cell('C7')], ElementTile.salt);
-    expect(d.progress[ElementTile.knot], 0);
+    expect(d.progress[ElementTile.scroll], 0);
     expect(before.changes(d), [BoardSound.root]);
-    final loose = MarkSounds(d);
+    final halfOpen = MarkSounds(d);
     expect(d.play(path('B6 C6 C7')), isTrue);
-    expect(d.knots, isEmpty);
-    expect(loose.changes(d), [BoardSound.root]);
-    expect(d.progress[ElementTile.knot], 1);
+    expect(d.scrolls, isEmpty);
+    expect(halfOpen.changes(d), [BoardSound.root]);
+    expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('049 never redraws a released cord in the next wave', () {
+  test('049 never redraws a released scroll in the next wave', () {
     final puzzle = PuzzleCatalog.parse(
       File(PuzzleCatalog.assetPath).readAsStringSync(),
     ).puzzles[48];
     final d = ElementDeal(puzzle);
     final cell = d.size.parseCell;
     expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
-    d.looseKnots.add(cell('C4'));
+    d.halfOpenScrolls.add(cell('C4'));
     final stroke = d.inspect([cell('D4')])!;
-    expect(stroke.resolutions.last.refillBefore!.knots, isEmpty);
+    expect(stroke.resolutions.last.refillBefore!.scrolls, isEmpty);
     expect(d.play(stroke.path), isTrue);
-    expect(d.knots, isEmpty);
-    expect(d.progress[ElementTile.knot], 1);
+    expect(d.scrolls, isEmpty);
+    expect(d.progress[ElementTile.scroll], 1);
   });
 
-  test('a missed loose knot tightens where it lands', () {
-    final d = board('knot', ['C1'], 1);
+  test('a missed half-open scroll unrolls where it lands', () {
+    final d = board('scroll', ['C1'], 1);
     d.board[2] = ElementTile.salt;
     expect(d.play([18, 10, 2]), isTrue);
     final sounds = MarkSounds(d);
     expect(d.play([26, 27]), isTrue);
-    expect(d.knots, {26});
-    expect(d.looseKnots, isEmpty);
+    expect(d.scrolls, {26});
+    expect(d.halfOpenScrolls, isEmpty);
     expect(d.board[26], ElementTile.salt);
     expect(sounds.changes(d), [BoardSound.block]);
   });
 
-  test('knots cover cards and release only the direct hit', () {
-    final d = board('knot', ['C1', 'D1'], 2);
+  test('scrolls cover cards and release only the direct hit', () {
+    final d = board('scroll', ['C1', 'D1'], 2);
     final sound = MarkSounds(d);
     expect(d.inspect([2, 3]), isNull);
     expect(d.inspect([1, 2, 3]), isNull);
     expect(d.play([8, 9]), isTrue);
-    expect(d.knots, {2, 3});
+    expect(d.scrolls, {2, 3});
     expect(d.play([0, 1, 2]), isTrue);
-    expect(d.knots, {2, 3});
-    expect(d.looseKnots, {2});
+    expect(d.scrolls, {2, 3});
+    expect(d.halfOpenScrolls, {2});
     expect(d.covered(2), isTrue);
-    expect(d.progress[ElementTile.knot], 0);
-    final tightened = MarkSounds(d);
+    expect(d.progress[ElementTile.scroll], 0);
+    final closed = MarkSounds(d);
     expect(d.play([12, 13]), isTrue);
-    expect(tightened.changes(d), contains(BoardSound.block));
+    expect(closed.changes(d), contains(BoardSound.block));
     expect(d.covered(2), isTrue);
-    expect(d.progress[ElementTile.knot], 0);
-    expect(d.looseKnots, isEmpty);
+    expect(d.progress[ElementTile.scroll], 0);
+    expect(d.halfOpenScrolls, isEmpty);
     d.board[0] = d.board[1] = ElementTile.cup;
     expect(d.play([0, 1, 2]), isTrue);
     d.board[0] = d.board[1] = ElementTile.cup;
     expect(d.play([0, 1, 2]), isTrue);
-    expect(d.looseKnots, isEmpty);
-    expect(d.knots, {3});
+    expect(d.halfOpenScrolls, isEmpty);
+    expect(d.scrolls, {3});
     expect(d.covered(2), isFalse);
-    expect(d.progress[ElementTile.knot], 1);
+    expect(d.progress[ElementTile.scroll], 1);
     expect(sound.changes(d), [BoardSound.root]);
   });
   test('a Shutter stays partly open and blocked between separate hits', () {
@@ -554,7 +554,7 @@ void main() {
     expect(last.changes(d), [BoardSound.crack]);
   });
   test('two hits in one cascade count as only one paid move', () {
-    for (final mark in ['knot', 'shutter']) {
+    for (final mark in ['scroll', 'shutter']) {
       final d = board(mark, ['C1'], 1);
       d.board[0] = d.board[1] = ElementTile.cup4;
       d.board[2] = ElementTile.burning;
@@ -566,15 +566,15 @@ void main() {
       expect(d.play([0]), isTrue);
       expect(d.covered(2), isTrue);
       expect(d.board[2], ElementTile.burning);
-      expect(mark == 'knot' ? d.looseKnots : d.openShutters, {2});
+      expect(mark == 'scroll' ? d.halfOpenScrolls : d.openShutters, {2});
       expect(
-        d.progress[mark == 'knot' ? ElementTile.knot : ElementTile.shutter],
+        d.progress[mark == 'scroll' ? ElementTile.scroll : ElementTile.shutter],
         0,
       );
     }
   });
   test('covers block pips, numbered cards and elements until release', () {
-    for (final mark in ['knot', 'shutter', 'flower', 'vine', 'ink']) {
+    for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
       for (final tile in [
         ElementTile.cup,
         ElementTile.cup2,
@@ -590,7 +590,7 @@ void main() {
         expect(d.inspect([0, 1, 2]), isNull, reason: reason);
         d.board[0] = d.board[1] = ElementTile.cup;
         expect(d.play([0, 1, 2]), isTrue, reason: reason);
-        if (mark == 'knot' || mark == 'shutter') {
+        if (mark == 'scroll' || mark == 'shutter') {
           expect(d.covered(2), isTrue, reason: reason);
           expect(d.board[2], tile, reason: reason);
           expect(d.inspect([2]), isNull, reason: reason);
@@ -603,7 +603,7 @@ void main() {
   });
   test('gilding leaves a covered square blocked', () {
     final d = board('gilding', true, 64);
-    d.knots.add(2);
+    d.scrolls.add(2);
     expect(d.play([0, 1, 2]), isTrue);
     expect(d.gilded, contains(2));
     expect(d.covered(2), isTrue);
@@ -611,24 +611,24 @@ void main() {
     expect(d.inspect([4, 5]), isNotNull);
   });
   test('covered pieces cannot burn, age or contribute to a goal', () {
-    for (final mark in ['knot', 'shutter', 'flower', 'vine', 'ink']) {
+    for (final mark in ['scroll', 'shutter', 'flower', 'vine', 'ink']) {
       final d = board(mark, ['C1'], 1);
       d.board[2] = ElementTile.burning;
       expect(d.inspect([2]), isNull, reason: mark);
       expect(d.play([10, 11]), isTrue, reason: mark);
-      final landed = mark == 'knot' ? 10 : 2;
+      final landed = mark == 'scroll' ? 10 : 2;
       expect(d.board[landed], ElementTile.burning, reason: mark);
       expect(d.covered(landed), isTrue, reason: mark);
       expect(d.progress[ElementTile.sulfur] ?? 0, 0, reason: mark);
     }
   });
-  test('ink absorbs the hit before an underlying knot or element', () {
-    final d = board('knot', ['C1'], 1);
+  test('ink absorbs the hit before an underlying scroll or element', () {
+    final d = board('scroll', ['C1'], 1);
     d.stains.add(2);
     d.board[2] = ElementTile.salt;
     expect(d.play([0, 1, 2]), isTrue);
     expect(d.stains, isEmpty);
-    expect(d.looseKnots, isEmpty);
+    expect(d.halfOpenScrolls, isEmpty);
     expect(d.covered(2), isTrue);
     expect(d.board[2], ElementTile.salt);
   });

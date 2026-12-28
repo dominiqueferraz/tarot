@@ -62,7 +62,7 @@ void main() {
     expect(() => PuzzleCatalog.parse(jsonEncode(data)), throwsFormatException);
   });
   test('Advance moves every ingot once even across the trump column', () {
-    final deal = open(175)..knots.clear();
+    final deal = open(175)..scrolls.clear();
     final start = deal.board.indexOf(ElementTile.chariot);
     final ingots = <int>[];
     for (final (i, t) in deal.board.indexed) {
@@ -84,7 +84,7 @@ void main() {
   test(
     'Advance collects exiting ingots and hits elements in the same move',
     () {
-      final deal = open(175)..knots.clear();
+      final deal = open(175)..scrolls.clear();
       final start = deal.board.indexOf(ElementTile.chariot);
       for (final i
           in deal.board.indexed

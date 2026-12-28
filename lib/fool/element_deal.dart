@@ -47,8 +47,8 @@ typedef ElementRefill = ({
   Set<Fence> fences,
   Set<int> vines,
   Set<int> stains,
-  Set<int> knots,
-  Set<int> looseKnots,
+  Set<int> scrolls,
+  Set<int> halfOpenScrolls,
   Set<int> presses,
   List<int> armed,
   Map<ElementTile, int> progress,
@@ -73,8 +73,8 @@ typedef MercurySpread = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Set<int> converted,
-  Set<int> knots,
-  Set<int> looseKnots,
+  Set<int> scrolls,
+  Set<int> halfOpenScrolls,
   Set<int> flames,
   Set<int> explosions,
   Set<int> ironHits,
@@ -229,7 +229,7 @@ class ElementDeal {
     this.legacyRotation = false,
     this.legacyIntervals = false,
     this.legacyGilding = false,
-    this.fixedKnots = false,
+    this.fixedScrolls = false,
     this.legacyInteractions = false,
     this.legacySquirrel = false,
     this.refillSeed,
@@ -353,10 +353,10 @@ class ElementDeal {
 
   final List<ElementTile> board;
   final Set<Fence> fences;
-  late final knots = {...level.knots};
-  final bool fixedKnots;
-  final looseKnots = <int>{};
-  final _struckKnots = <int>{};
+  late final scrolls = {...level.scrolls};
+  final bool fixedScrolls;
+  final halfOpenScrolls = <int>{};
+  final _struckScrolls = <int>{};
   late final shutters = {...level.shutters};
   final openShutters = <int>{};
   late final flowers = {...level.flowers};
@@ -451,7 +451,7 @@ class ElementDeal {
       vines.contains(cell) ||
       stains.contains(cell) ||
       flowers.contains(cell) ||
-      knots.contains(cell) ||
+      scrolls.contains(cell) ||
       shutters.contains(cell);
   late final stains = {...level.stains};
   Iterable<int> flightSteps(int cell) sync* {
@@ -661,11 +661,11 @@ class ElementDeal {
   bool get teachesScroll => puzzle.id == '013' && level.suggestions.length == 2;
 
   ElementStroke? get scrollReleaseHint {
-    if (!teachesScroll || moves != 1 || looseKnots.isEmpty || finished) {
+    if (!teachesScroll || moves != 1 || halfOpenScrolls.isEmpty || finished) {
       return null;
     }
     final planned = level.suggestions.last;
-    if (looseKnots.contains(planned.last)) {
+    if (halfOpenScrolls.contains(planned.last)) {
       final stroke = inspect(planned);
       if (stroke != null) return stroke;
     }
@@ -673,7 +673,7 @@ class ElementDeal {
         .where(
           (stroke) =>
               stroke.kind == ElementMove.trace &&
-              looseKnots.contains(stroke.path.last),
+              halfOpenScrolls.contains(stroke.path.last),
         )
         .firstOrNull;
   }
@@ -752,7 +752,7 @@ class ElementDeal {
       hasBell && shape.onEdge(level.bellCell) ||
       hasElastic && level.elasticEnds.any(shape.onEdge) ||
       fences.isNotEmpty && _crossesFence(shape._perimeter, closed: true) ||
-      knots.any(shape.onEdge) ||
+      scrolls.any(shape.onEdge) ||
       shutters.any(shape.onEdge) ||
       vines.any(shape.onEdge) ||
       stains.any(shape.onEdge) ||
@@ -860,7 +860,7 @@ class ElementDeal {
     if ((stains.isNotEmpty ||
             vines.isNotEmpty ||
             flowers.isNotEmpty ||
-            knots.isNotEmpty ||
+            scrolls.isNotEmpty ||
             shutters.isNotEmpty) &&
         path.any(covered)) {
       return endsOnElement(path) && inspect(path) != null;
@@ -1361,7 +1361,7 @@ class ElementDeal {
     if ((stains.isNotEmpty ||
             vines.isNotEmpty ||
             flowers.isNotEmpty ||
-            knots.isNotEmpty ||
+            scrolls.isNotEmpty ||
             shutters.isNotEmpty) &&
         path.any(covered)) {
       if (legacyAdjacency ||
@@ -1958,7 +1958,7 @@ class ElementDeal {
         ? _unfinishedSuits.where((suit) => _pipCount(suit) < 2).toList()
         : const <ElementTile>[];
     final before = freePlay ? _remainingGoals : 0;
-    final partialBefore = looseKnots.length + openShutters.length;
+    final partialBefore = halfOpenScrolls.length + openShutters.length;
     final counters =
         freePlay &&
             (!legacyObstacleHits || level.hasObstacleCounter || level.hasMarks)
@@ -2067,7 +2067,7 @@ class ElementDeal {
       _missedTurn = true;
     }
     final scoreless =
-        partialBefore >= looseKnots.length + openShutters.length &&
+        partialBefore >= halfOpenScrolls.length + openShutters.length &&
         (counters == null
             ? freePlay && _remainingGoals == before
             : !counters.entries.any(
@@ -2207,8 +2207,11 @@ class ElementDeal {
         formedAt != null) {
       _followCard(formedAt!);
     }
-    if (freePlay && !finished && looseKnots.isNotEmpty && incoming.isNotEmpty) {
-      _supportLooseKnot(incoming);
+    if (freePlay &&
+        !finished &&
+        halfOpenScrolls.isNotEmpty &&
+        incoming.isNotEmpty) {
+      _supportHalfOpenScroll(incoming);
     }
     if (!finished && !_guidedSupply && options(traceDepth: 2).isEmpty) {
       if (stroke.kind == ElementMove.renew) {

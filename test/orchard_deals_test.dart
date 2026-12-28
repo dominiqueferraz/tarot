@@ -40,7 +40,7 @@ void main() {
   });
 
   test(
-    '077 can collect both metals while the Knot blocks the Coin rectangle',
+    '077 can collect both metals while the Scroll blocks the Coin rectangle',
     () {
       final harvest = deal(77), wait = deal(77);
       expect(harvest.play(stroke(harvest, 'C5 D5')), isTrue);
@@ -51,7 +51,7 @@ void main() {
       expect(tile(wait, 'C5'), ElementTile.coin);
       expect(wait.progress[ElementTile.copperOre], isNull);
       expect(wait.inspect(stroke(wait, rectangle)), isNull);
-      expect(wait.knots.remove(wait.size.parseCell('B3')), isTrue);
+      expect(wait.scrolls.remove(wait.size.parseCell('B3')), isTrue);
       expect(
         wait.inspect(stroke(wait, rectangle))?.kind,
         ElementMove.rectangle,

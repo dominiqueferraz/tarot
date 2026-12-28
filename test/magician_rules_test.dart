@@ -21,7 +21,7 @@ ElementDeal _deal(
     (catalog['puzzles'] as List).first as Map,
   );
   level.removeWhere(
-    (key, _) => const {'knots', 'shutters', 'gilding'}.contains(key),
+    (key, _) => const {'scrolls', 'shutters', 'gilding'}.contains(key),
   );
   level.addAll({
     'board': board,

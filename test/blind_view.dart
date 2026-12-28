@@ -19,13 +19,13 @@ final class VisibleSize {
     this.stains = const {},
     this.vines = const {},
     this.facing = const {},
-    this.knots = const {},
+    this.scrolls = const {},
     this.shutters = const {},
     this.openShutters = const {},
     this.flowers = const {},
     this.gilded = const {},
     this.gilding = false,
-    this.looseKnots = const {},
+    this.halfOpenScrolls = const {},
     this.canalGates = const {},
     this.underScrolls = const {},
   ]);
@@ -33,7 +33,7 @@ final class VisibleSize {
   final Map<int, Tile> underScrolls;
   final Set<int> canalGates;
   final Set<int> shutters, openShutters, flowers, gilded;
-  final Set<int> knots, looseKnots;
+  final Set<int> scrolls, halfOpenScrolls;
   final bool gilding;
   final Set<int> vines;
   final Set<int> stains;
@@ -214,7 +214,7 @@ enum Tile {
   zinc,
   elastic,
   strength,
-  knot,
+  scroll,
   shutter,
   gilding,
   canal,

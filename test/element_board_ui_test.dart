@@ -891,6 +891,23 @@ void main() {
       taught.addAll(topics);
     }
   });
+  test('saved scroll help keeps its unlock and writes the new name', () async {
+    List<String>? saved;
+    final help = HelpProgress(
+      catalog: catalog,
+      clearedCount: 12,
+      saved: const ['elementKnot'],
+      save: (value) async {
+        saved = value;
+      },
+    );
+    expect(help.revealed, contains(HelpMechanic.elementScroll));
+    help.reveal({HelpMechanic.elementDiamond});
+    await help.pendingSave;
+    expect(saved, contains('elementScroll'));
+    expect(saved, isNot(contains('elementKnot')));
+  });
+
   test('saved help cannot expose a future teaching level', () {
     const orderedDebuts = {
       1: [HelpMechanic.elementShapes],
@@ -904,7 +921,7 @@ void main() {
         HelpMechanic.elementCascade,
       ],
       11: [HelpMechanic.elementSalt, HelpMechanic.elementSaltShapes],
-      13: [HelpMechanic.elementKnot],
+      13: [HelpMechanic.elementScroll],
       16: [HelpMechanic.elementDiamond],
       19: [HelpMechanic.elementFool],
       20: [HelpMechanic.arcanaReserve],
@@ -1300,7 +1317,7 @@ void main() {
       s.helpDiamondsTitle,
       s.elementSalt,
       s.helpSaltShapesTitle,
-      s.boardKnot,
+      s.boardScroll,
       s.foolChapter,
       s.reserveTitle,
       s.reservePlacementTitle,

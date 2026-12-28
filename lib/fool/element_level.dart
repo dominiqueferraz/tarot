@@ -119,7 +119,7 @@ enum ElementTile {
   zinc('+'),
   elastic(':'),
   strength(r'$'),
-  knot('knot'),
+  scroll('scroll'),
   shutter('shutter'),
   gilding('gilding'),
   canal('canal'),
@@ -142,7 +142,7 @@ enum ElementTile {
       pip || numbered || blankCard || coverElement || this == magician;
   bool get boardMark =>
       this == canal ||
-      this == knot ||
+      this == scroll ||
       this == shutter ||
       this == gilding ||
       this == flower;
@@ -331,8 +331,8 @@ class ElementLevel {
     List<ElementTile> tiles, [
     this.stones = const {},
     this.triangles = const {},
-  ]) : knots = Set.unmodifiable(
-         ((data['knots'] as List?) ?? const []).cast<String>().map(
+  ]) : scrolls = Set.unmodifiable(
+         ((data['scrolls'] as List?) ?? const []).cast<String>().map(
            size.parseCell,
          ),
        ),
@@ -453,8 +453,8 @@ class ElementLevel {
     if (shutters.length != ((data['shutters'] as List?)?.length ?? 0) ||
         flowers.length != ((data['flowers'] as List?)?.length ?? 0) ||
         flowers.intersection(shutters).isNotEmpty ||
-        knots.length != ((data['knots'] as List?)?.length ?? 0) ||
-        knots.any(
+        scrolls.length != ((data['scrolls'] as List?)?.length ?? 0) ||
+        scrolls.any(
           (i) =>
               !tiles[i].canHoldVine ||
               flowers.contains(i) ||
@@ -462,7 +462,7 @@ class ElementLevel {
               vines.contains(i) ||
               stains.contains(i),
         ) ||
-        [...flowers, ...shutters, ...knots].any(
+        [...flowers, ...shutters, ...scrolls].any(
           (i) =>
               tiles[i] == ElementTile.water ||
               i == start ||
@@ -471,7 +471,7 @@ class ElementLevel {
               harnesses.contains(i),
         ) ||
         (goals[ElementTile.canal] ?? 0) != canalTarget ||
-        (goals[ElementTile.knot] ?? 0) != knots.length ||
+        (goals[ElementTile.scroll] ?? 0) != scrolls.length ||
         (goals[ElementTile.shutter] ?? shutters.length) != shutters.length ||
         (goals[ElementTile.flower] ?? flowers.length) != flowers.length ||
         (goals[ElementTile.gilding] ?? 0) > 0 &&
@@ -682,7 +682,9 @@ class ElementLevel {
           : source.harnesses.map(turn.cell).toSet(),
       size = turn?.after ?? source.size,
       opening = turn?.board(source.opening) ?? source.opening,
-      knots = turn == null ? source.knots : source.knots.map(turn.cell).toSet(),
+      scrolls = turn == null
+          ? source.scrolls
+          : source.scrolls.map(turn.cell).toSet(),
       flowers = turn == null
           ? source.flowers
           : source.flowers.map(turn.cell).toSet(),
@@ -753,7 +755,7 @@ class ElementLevel {
 
   final BoardSize size;
   final List<ElementTile> opening;
-  final Set<int> knots;
+  final Set<int> scrolls;
   final Set<int> shutters, flowers;
   final List<List<int>> canals;
   late final Set<int> canalCells = Set.unmodifiable(
@@ -763,7 +765,7 @@ class ElementLevel {
       canals.fold<int>(0, (total, r) => total + r.length - 2);
   final bool gilding;
   late final hasMarks =
-      knots.isNotEmpty ||
+      scrolls.isNotEmpty ||
       shutters.isNotEmpty ||
       flowers.isNotEmpty ||
       gilding ||
