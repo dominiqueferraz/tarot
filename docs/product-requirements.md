@@ -21,7 +21,7 @@ Design for a player who enjoys spotting a chain on a phone. The first level work
 1. **Establish intent.** Read the latest relevant requests, including clarifications, corrections and reversals. Compare them with the [owning reference](README.md), the active definition and what happens in play. Record the old behaviour, the decision, its scope and the dated request or existing rule that supports it. Carry later corrections into that record before closing the work. A defect report alone leaves the choice of a new rule open.
 2. **Resolve authority.** Restore an agreed rule when implementation or text has drifted. Ask before changing what a player can do, what counts, what moves or persists, which opportunities arrive, or when help intervenes. Include exceptions confined to a single level. Keep unapproved alternatives labelled as proposals. A passing test or an older document may encode the very error being corrected.
 3. **Trace the impact.** Find every affected opening, refill, later wave, adapted attempt and saved version. Update the owning rule, schedule, plan and affected level entries together. Match the controls, preview, counters, localized hints and guide, accessible descriptions, feedback and blind player. Keep historical routes and results labelled with their version.
-4. **Prove the correction.** Add a regression that would catch the reported failure and a neighbouring case where the effect must stay absent. Follow [level validation](#level-validation). Check overlapping work for conflicting catalog edits, reused save versions and lost decisions. Restore an older deal, save again, reopen and retry. Record which revision and devices passed, what remains open and which checks must run again after integration in the [campaign checklist](levels/campaign-checklist.md).
+4. **Prove the correction.** Add a regression that would catch the reported failure and a neighbouring case where the effect must stay absent. Follow [level validation](#level-validation). Check overlapping work for conflicting catalog edits, reused save versions and lost decisions. Restore a compatible deal, save again, reopen and retry. Verify the [compatibility reset](mechanics.md#moves-lives-and-progress) with an incompatible save. Record which revision and devices passed, what remains open and which checks must run again after integration in the [campaign checklist](levels/campaign-checklist.md).
 
 ## The delight loop
 
@@ -418,7 +418,7 @@ Show the story where the puzzle resolves. The final level of each chapter has a 
 
 ## Production
 
-- **Levels are versioned data.** Archive or migrate rulesets deliberately, and keep old levels playable.
+- **Levels are versioned data.** Keep historical rulesets available for replay analysis. Follow [save compatibility](mechanics.md#moves-lives-and-progress) for installed games.
 - **Concept ledger.** Weigh each new thing: 1 for a new rule, target, card type or power, ½ for an extension, 0 for a known thing in a new place or number. Rate each pair of concepts as inert, additive or transformative, and feature the transformative ones.
 - **Limit per level.** About three target types plus one special card type on Normal, two on Hard.
 - **Guest authors and an editor** come before community publishing.

@@ -51,7 +51,7 @@ void main() {
     89,
   ]) {
     test(
-      'version $version replays old turns and adopts new lessons on restart',
+      'historical replay of version $version switches to the current board on restart',
       () async {
         final source = jsonDecode(
           await rootBundle.loadString(PuzzleCatalog.assetPath),
@@ -225,6 +225,7 @@ void main() {
             jsonDecode(saved!)[4],
             version <= 80 && old.elements.hasCompanion ? version + 1 : version,
           );
+          expect(ActiveDeal.isCurrentCheckpoint(saved!), isFalse);
           final resumed = ActiveDeal.restore(saved!, catalog, index, null)!;
           expect(resumed.elements.board, before.board, reason: old.id);
           expect(resumed.elements.progress, before.progress, reason: old.id);
@@ -232,6 +233,7 @@ void main() {
           active.restart();
           await active.pending;
           expect(jsonDecode(saved!)[4], PuzzleCatalog.boardVersion);
+          expect(ActiveDeal.isCurrentCheckpoint(saved!), isTrue);
           final fresh = ActiveDeal.restore(
             saved!,
             catalog,

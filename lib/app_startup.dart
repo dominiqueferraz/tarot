@@ -1,5 +1,28 @@
 part of 'main.dart';
 
+const _activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
+const _progressKey = 'elementCampaignProgress';
+const _helpKey = 'elementCampaignHelp';
+const _versionKey = 'elementCampaignBoardVersion';
+const _campaignKeys = {
+  _activeKey,
+  _progressKey,
+  _helpKey,
+  _reserveKey,
+  _paceKey,
+};
+
+Future<String?> prepareCampaign(SharedPreferencesAsync preferences) async {
+  final version = await preferences.getInt(_versionKey);
+  if (version == PuzzleCatalog.boardVersion) {
+    final deal = await preferences.getString(_activeKey);
+    if (deal == null || ActiveDeal.isCurrentCheckpoint(deal)) return deal;
+  }
+  await preferences.clear(allowList: {..._campaignKeys, _livesKey});
+  await preferences.setInt(_versionKey, PuzzleCatalog.boardVersion);
+  return null;
+}
+
 Future<void> _startApp() async {
   WidgetsFlutterBinding.ensureInitialized();
   final (artwork, catalogSource) = await (
@@ -19,22 +42,21 @@ Future<void> _startApp() async {
   List<String>? savedReserve;
   List<String>? savedPace;
   final catalog = PuzzleCatalog.parse(catalogSource);
-  final activeKey = 'activeDeal.${PuzzleCatalog.assetPath}';
   String? savedDeal;
+  SharedPreferencesAsync? campaign;
   try {
-    savedDeal = await preferences.getString(activeKey);
+    savedDeal = await prepareCampaign(preferences);
+    campaign = preferences;
   } on PlatformException catch (error) {
-    debugPrint('Could not read active deal: ${error.code}');
+    debugPrint('Could not prepare campaign: ${error.code}');
   }
-  const progressKey = 'elementCampaignProgress';
-  const helpKey = 'elementCampaignHelp';
   try {
     savedLanguage = await preferences.getString(_languageKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read the app language: ${error.code}');
   }
   try {
-    final savedProgress = await preferences.getString(progressKey);
+    final savedProgress = await campaign?.getString(_progressKey);
     if (savedProgress != null && savedProgress.startsWith('{')) {
       if (jsonDecode(savedProgress) case {
         'unlockedPuzzle': final String progress,
@@ -56,22 +78,22 @@ Future<void> _startApp() async {
     debugPrint('Could not read puzzle progress: invalid format');
   }
   try {
-    savedHelp = await preferences.getStringList(helpKey);
+    savedHelp = await campaign?.getStringList(_helpKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read help progress: ${error.code}');
   }
   try {
-    savedReserve = await preferences.getStringList(_reserveKey);
+    savedReserve = await campaign?.getStringList(_reserveKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read the Arcana reserve: ${error.code}');
   }
   try {
-    savedPace = await preferences.getStringList(_paceKey);
+    savedPace = await campaign?.getStringList(_paceKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read campaign pace: ${error.code}');
   }
   try {
-    savedLives = await preferences.getStringList(_livesKey);
+    savedLives = await campaign?.getStringList(_livesKey);
   } on PlatformException catch (error) {
     debugPrint('Could not read lives: ${error.code}');
   }
@@ -131,14 +153,12 @@ Future<void> _startApp() async {
       unlockedPuzzle: unlockedPuzzle,
       savedStars: savedStars,
       saveProgress: (id, stars) => preferences.setString(
-        progressKey,
+        _progressKey,
         jsonEncode({'unlockedPuzzle': id, 'stars': stars}),
       ),
       savedHelp: savedHelp ?? const [],
-      saveHelp: (mechanics) => preferences.setStringList(helpKey, mechanics),
-      resetProgress: () => preferences.clear(
-        allowList: {activeKey, progressKey, helpKey, _reserveKey, _paceKey},
-      ),
+      saveHelp: (mechanics) => preferences.setStringList(_helpKey, mechanics),
+      resetProgress: () => preferences.clear(allowList: _campaignKeys),
       history: CampaignPace(
         saved: savedPace,
         save: (state) async {
@@ -155,8 +175,8 @@ Future<void> _startApp() async {
       ),
       savedDeal: savedDeal,
       saveDeal: (value) => value == null
-          ? preferences.remove(activeKey)
-          : preferences.setString(activeKey, value),
+          ? preferences.remove(_activeKey)
+          : preferences.setString(_activeKey, value),
       savedLives: savedLives,
       saveLives: (state) => preferences.setStringList(_livesKey, state),
     ),

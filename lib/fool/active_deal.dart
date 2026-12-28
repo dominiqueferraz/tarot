@@ -284,6 +284,19 @@ class ActiveDeal {
   List<String> _labels(List<int> path) =>
       path.map(elements.size.cellLabel).toList();
 
+  static bool isCurrentCheckpoint(String source) {
+    try {
+      final decoded = jsonDecode(source);
+      final data = decoded is Map ? decoded['deal'] : decoded;
+      return switch (data) {
+        [15 || 18, _, _, _, _currentBoardVersion, ...] => true,
+        _ => false,
+      };
+    } on FormatException {
+      return false;
+    }
+  }
+
   static ActiveDeal? restore(
     String source,
     PuzzleCatalog catalog,
