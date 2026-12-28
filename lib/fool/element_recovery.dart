@@ -26,11 +26,14 @@ extension _ElementRecovery on ElementDeal {
       if (left <= 0 || !level.refills(goal)) continue;
       final stock = board.where((t) => t.goalKey == goal).length;
       if (early) {
-        final limit = math.max(goal.pip ? 3 : 1, left - 1);
+        final limit = legacyIntervals
+            ? math.max(goal.pip ? 3 : 1, left - 1)
+            : left - 1;
         var excess = stock - limit;
         if (excess <= 0) continue;
         for (final i in donors) {
-          if (board[i] != goal) continue;
+          final tile = legacyIntervals ? board[i] : board[i].goalKey;
+          if (tile != goal) continue;
           board[i] = suits[(_seed + i) % suits.length];
           if (--excess == 0) break;
         }

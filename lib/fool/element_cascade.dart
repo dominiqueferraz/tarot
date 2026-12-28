@@ -744,7 +744,7 @@ extension ElementCascade on ElementDeal {
     pace: forGains ? pace : RefillPace.standard,
     adaptiveRecovery: !forGains || adaptiveRecovery,
     practicedShapes: forGains && practicedShapes,
-    refillSeed: forGains ? refillSeed : null,
+    refillSeed: forGains || !legacyIntervals ? refillSeed : null,
     refillBudget: _refillBudget,
     elementCooldown: elementCooldown,
     persistentHome: persistentHome,
@@ -763,6 +763,7 @@ extension ElementCascade on ElementDeal {
     legacyObstacleHits: legacyObstacleHits,
     legacyGoalSupply: legacyGoalSupply,
     legacyRotation: legacyRotation,
+    legacyIntervals: legacyIntervals,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,
   );

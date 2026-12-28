@@ -125,7 +125,7 @@ void main() {
     final d = ElementDeal(campaign.puzzles.singleWhere((p) => p.id == '048'));
     final at = d.size.parseCell;
     final sword = d.board[at('H2')];
-    expect(d.play('F1 F2 G2 G3'.split(' ').map(at).toList()), isTrue);
+    expect(d.play('F2 G2 G3'.split(' ').map(at).toList()), isTrue);
     expect(d.level.fallSource(at('G3'), d.fallRows[at('G3')]!), at('H2'));
     expect(d.board[at('G3')], sword);
   });

@@ -863,7 +863,7 @@ PuzzleDefinition _withCompanion(
 class PuzzleCatalog {
   PuzzleCatalog._(this.puzzles, this._savedDeals);
 
-  static const boardVersion = 88;
+  static const boardVersion = 89;
   static const assetPath = 'assets/puzzles/elements.json';
   static const _clearedPrefix = 'cleared:';
   final List<PuzzleDefinition> puzzles;

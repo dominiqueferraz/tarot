@@ -933,12 +933,22 @@ void main() {
       final start = moves();
       await trace('B4 C4 D4');
       expect(moves(), start);
-      for (final step in ['F7 F6 E6', 'B3 B4 B5 A5 A4', 'H3 G3 G2', 'A7 B7']) {
+      for (final step in [
+        'G4',
+        'D4 D3 D2',
+        'B3 D3 D6 B6 B3',
+        'B5 B6 C6',
+        'B3 B4 A4',
+        'B7 B6',
+        'C1 E1 E2 C2 C1',
+        'G4 H4',
+        'D5',
+      ]) {
         await trace(step);
       }
-      expect(moves(), start - 4);
+      expect(moves(), start - 9);
       await trace('A3 G3 G5 A5 A3');
-      expect(moves(), start - 5);
+      expect(moves(), start - 10);
     },
   );
 

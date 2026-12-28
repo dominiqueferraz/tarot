@@ -69,6 +69,7 @@ class ActiveDeal {
          legacyObstacleHits: _boardVersion < 82,
          legacyGoalSupply: _boardVersion < 86,
          legacyRotation: _boardVersion < 88,
+         legacyIntervals: _boardVersion < 89,
          legacyPowerMoves: legacyPowerMoves,
          legacyShapeMoves: legacyShapeMoves,
          legacySaltMoves: legacySaltMoves,
@@ -563,6 +564,7 @@ class ActiveDeal {
           version != 85 &&
           version != 86 &&
           version != 87 &&
+          version != 88 &&
           version != _currentBoardVersion &&
           !catalog.savedDealPuzzle(puzzle, version).elements.hasCompanion) {
         return null;

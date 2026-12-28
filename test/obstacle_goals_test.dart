@@ -131,6 +131,17 @@ void main() {
             return d.play(move.path) && live(d) > opening;
           });
         }
+        if (!grew && id == '092') {
+          final d = ElementDeal(puzzle, refillSeed: 0);
+          for (final step in ['B6 B5 B4', 'B4 E4 E6 B6 B4', 'E3 E2']) {
+            expect(
+              d.play(step.split(' ').map(d.size.parseCell).toList()),
+              isTrue,
+            );
+            expect(opening - d.progress[goal]!, live(d));
+          }
+          grew = live(d) > opening;
+        }
         expect(grew, isTrue);
       },
     );

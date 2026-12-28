@@ -16,12 +16,20 @@ class _SavedPuzzles {
   Map<int, PuzzleDefinition> _load(PuzzleDefinition livePuzzle) {
     final savedDealOverrides = overrides;
     final allowsDiamonds = livePuzzle.allowsDiamonds;
+    final beforeIntervals = _object(
+      overrides['88'] ?? const <String, dynamic>{},
+      'previous supply',
+    )[livePuzzle.id];
+    final original = boards[livePuzzle.id]!;
+    final priorSupply = beforeIntervals == null
+        ? original
+        : {...original, ..._object(beforeIntervals, 'previous supply settings')};
     final beforeSchedule = _object(
       overrides['82'] ?? const <String, dynamic>{},
       'previous schedule',
     )[livePuzzle.id];
     final priorSchedule = beforeSchedule == null
-        ? boards[livePuzzle.id]!
+        ? priorSupply
         : _object(beforeSchedule, 'previous schedule');
     final beforeMarks = _object(
       overrides['80'] ?? const <String, dynamic>{},
@@ -736,12 +744,18 @@ class _SavedPuzzles {
         allowsDiamonds: allowsDiamonds,
       );
     }
+    savedDeals[88] = savedDeals[87] = beforeIntervals == null
+        ? livePuzzle
+        : PuzzleDefinition.fromSavedBoard(
+            priorSupply,
+            allowsDiamonds: allowsDiamonds,
+          );
     final beforeTuning = _object(
       overrides['86'] ?? const <String, dynamic>{},
       'previous calibration',
     )[livePuzzle.id];
     savedDeals[86] = beforeTuning == null
-        ? livePuzzle
+        ? savedDeals[87]!
         : PuzzleDefinition.fromSavedBoard(
             _object(beforeTuning, 'previous calibration board'),
             allowsDiamonds: allowsDiamonds,

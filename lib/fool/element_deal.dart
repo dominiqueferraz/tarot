@@ -223,6 +223,7 @@ class ElementDeal {
     this.legacyObstacleHits = false,
     this.legacyGoalSupply = false,
     this.legacyRotation = false,
+    this.legacyIntervals = false,
     this.legacyInteractions = false,
     this.legacySquirrel = false,
     this.refillSeed,
@@ -290,7 +291,8 @@ class ElementDeal {
   final bool legacyAdjacency,
       legacyObstacleHits,
       legacyGoalSupply,
-      legacyRotation;
+      legacyRotation,
+      legacyIntervals;
   int _substantialRefills = 0;
   final bool legacyInteractions;
   final bool legacySquirrel;

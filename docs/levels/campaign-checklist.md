@@ -81,13 +81,13 @@ Version 88 has 27 routes on 20 boards. Each route covers six to eleven squares. 
 - [x] Test a separate pause for each unfinished goal. Ideally, when a move makes no progress on that goal, skip its supply for the next refill cycle only. A move can advance one goal and pause another.
 - [x] Let adaptive play adjust both the supply target and the pause. Compare deterministic runs at standard pace, under added pressure and with recovery help. Check that a pause cannot starve a goal or leave too few moves to finish it.
 
-The [refill audit](README.md#refill-timing) sampled 2,436 refillable quotas per setting. Full supply took at least three substantial cycles in 1,896 standard, 1,899 Blazing and 1,650 Retry Again samples. The deal ended before full supply in 12, 33 and 7 samples respectively.
+The [refill audit](README.md#refill-timing) sampled 2,436 refillable quotas per setting. On version 89 no quota was fully available at the opening. Full supply took at least three substantial cycles in 2,079 standard, 2,079 Blazing and 1,725 Retry Again samples. The deal ended before full supply in 4, 39 and 6 samples respectively. The four standard cases occurred on 025, 030, 126 and 243.
 
 ## Validation follow-up
 
 - [x] Run both [calibration groups](spreading-boards.md) for the current blocking rules. Review combined rates separately.
-- [x] Review combined misses in the [calibration table](spreading-boards.md). Keep 001–010 unchanged.
-- [x] Verify all 260 combined rates against the level targets. Version 88 preserves all 260 combined rates after the Wheel orientation change. The opening ten retain their original definitions.
+- [x] Review combined misses in the [calibration table](spreading-boards.md). Preserve the opening lessons.
+- [x] Verify all 260 combined rates against the level targets. On version 89, 260 combined rates meet their bands. The two groups confirmed no misses.
 - [x] Repair the stored three-star clear for 014 and the animal escape route for 113. Confirm distinct alternate routes for 200.
 - [x] Verify all retry tiers, alternate orders, legacy saves and companion escapes after the schedule change.
 - [x] Rerun the full campaign checks after resolving the Knot and Shutter distinction.

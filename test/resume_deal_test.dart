@@ -47,6 +47,7 @@ void main() {
     84,
     85,
     86,
+    88,
   ]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
@@ -134,7 +135,14 @@ void main() {
             containsAll(['113', '223', '225', '228', '233', '236']),
           );
         }
-        for (final board in previous.values) {
+        for (final entry in previous.entries) {
+          final board = version == 88
+              ? {
+                  ...source['puzzles'][int.parse(entry.key) - 1]
+                      as Map<String, dynamic>,
+                  ...entry.value as Map<String, dynamic>,
+                }
+              : entry.value;
           final old = PuzzleDefinition.fromSavedBoard(
             board,
             allowsDiamonds: version < 80 || int.parse(board['id']) >= 16,
@@ -145,6 +153,7 @@ void main() {
             old,
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
+            legacyIntervals: version < 89,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
             legacyObstacleHits: version < 82,

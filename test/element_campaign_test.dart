@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:tarot_squared/fool/campaign_pace.dart';
 import 'package:tarot_squared/fool/element_deal.dart';
 import 'package:tarot_squared/fool/element_level.dart';
 import 'package:tarot_squared/fool/puzzle_definition.dart';
@@ -71,15 +72,56 @@ void main() {
     expect(deal.board[cell], ElementTile.fool);
   });
 
-  test('every Salt goal requires grains from refills', () {
-    for (final puzzle in variants) {
-      final deal = ElementDeal(puzzle);
-      if (deal.level.goals[ElementTile.salt] case final quota?) {
-        expect(
-          deal.board.where((tile) => tile.grain).length,
-          lessThan(quota),
-          reason: puzzle.id,
+  test('seeded sulfur spacing varies and replays exactly on 028', () {
+    List<String> patterns(bool legacy) {
+      final locations = <String>[];
+      for (var seed = 0; seed < 24; seed++) {
+        final d = ElementDeal(
+          catalog.puzzles[27],
+          refillSeed: seed,
+          legacyIntervals: legacy,
         );
+        expect(
+          d.play('D1 G4 D7 A4 D1'.split(' ').map(d.size.parseCell).toList()),
+          isTrue,
+        );
+        locations.add(
+          d.board.indexed
+              .where((e) => e.$2.isSulfur)
+              .map((e) => e.$1)
+              .join(','),
+        );
+      }
+      return locations;
+    }
+
+    expect(patterns(true).toSet(), hasLength(1));
+    final seeded = patterns(false);
+    expect(seeded.toSet().length, greaterThan(1));
+    expect(patterns(false), seeded);
+  });
+
+  test('every refillable quota needs arrivals at every pace', () {
+    for (final puzzle in variants) {
+      for (final pace in RefillPace.values) {
+        final adjusted = pace.targets(puzzle);
+        final level = adjusted.elements;
+        for (final seed in [null, ...level.refillSeeds]) {
+          final deal = ElementDeal(adjusted, pace: pace, refillSeed: seed);
+          for (final goal in level.goals.keys.where(level.refills)) {
+            final quota = level.goals[goal]!;
+            final stock = deal.board
+                .where((tile) => tile.goalKey == goal)
+                .length;
+            final reason = '${puzzle.id} $pace $seed $goal';
+            expect(quota, greaterThanOrEqualTo(3), reason: reason);
+            expect(
+              stock + (deal.progress[goal] ?? 0),
+              lessThan(quota),
+              reason: reason,
+            );
+          }
+        }
       }
     }
   });

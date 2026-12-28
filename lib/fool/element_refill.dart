@@ -28,6 +28,23 @@ extension _ElementRefillSupply on ElementDeal {
     };
   }
 
+  bool _due(ElementTile goal, int draw, int interval, {int width = 1}) {
+    final slot = draw % interval;
+    if (legacyIntervals ||
+        refillSeed == null ||
+        _guidedSupply ||
+        interval <= width ||
+        !level.goals.containsKey(goal)) {
+      return slot < width;
+    }
+    final block = draw ~/ interval;
+    final seed = refillSeed! ^ (goal.index * 0x9e3779b9) ^ (block * 0x85ebca6b);
+    final offset =
+        ((seed ^ (seed >>> 16)) * 0x45d9f3b >>> 16) %
+        math.min(3, interval - width + 1);
+    return slot >= offset && slot < offset + width;
+  }
+
   ElementTile _arrival(int x, int grains, int blanks, int sulfur, int copper) {
     arrivals++;
     final columnDraw = _columnArrivals[x]++;
@@ -53,7 +70,7 @@ extension _ElementRefillSupply on ElementDeal {
     if (sulfurEvery > 0 &&
         _remainingElementSupply(ElementTile.sulfur) > 0 &&
         (sulfurStock == null || sulfur < sulfurStock) &&
-        (columnDraw + x * 2) % sulfurEvery == 0) {
+        _due(ElementTile.sulfur, columnDraw + x * 2, sulfurEvery)) {
       return _refillTile(ElementTile.sulfur, x);
     }
     final saltLane = _saltLane(x);
@@ -62,7 +79,12 @@ extension _ElementRefillSupply on ElementDeal {
         _remainingElementSupply(ElementTile.salt) > 0 &&
         saltLane &&
         grains < _saltStock &&
-        (columnDraw + x) % saltEvery < (_mixedRefill ? 1 : 2)) {
+        _due(
+          ElementTile.salt,
+          columnDraw + x,
+          saltEvery,
+          width: _mixedRefill ? 1 : 2,
+        )) {
       return _refillTile(ElementTile.salt, x);
     }
     final phosphorusEvery = _goalRefillInterval(
@@ -70,12 +92,12 @@ extension _ElementRefillSupply on ElementDeal {
       level.phosphorusEvery,
     );
     if (phosphorusEvery > 0 &&
-        (columnDraw + 3 * x + 2) % phosphorusEvery == 0) {
+        _due(ElementTile.phosphorus, columnDraw + 3 * x + 2, phosphorusEvery)) {
       return ElementTile.phosphorus;
     }
     final zincEvery = _goalRefillInterval(ElementTile.zinc, level.zincEvery);
     if (zincEvery > 0 &&
-        (columnDraw + x + 1) % zincEvery == 0 &&
+        _due(ElementTile.zinc, columnDraw + x + 1, zincEvery) &&
         _zincDraws < board.length) {
       _zincDraws++;
       return ElementTile.zinc;
@@ -84,20 +106,22 @@ extension _ElementRefillSupply on ElementDeal {
       ElementTile.antimony,
       level.antimonyEvery,
     );
-    if (antimonyEvery > 0 && (columnDraw + x + 1) % antimonyEvery == 0) {
+    if (antimonyEvery > 0 &&
+        _due(ElementTile.antimony, columnDraw + x + 1, antimonyEvery)) {
       return ElementTile.antimony;
     }
     if (level.silverEvery > 0 &&
-        (columnDraw + 2 * x + 2) % level.silverEvery == 0) {
+        _due(ElementTile.silver, columnDraw + 2 * x + 2, level.silverEvery)) {
       return ElementTile.silver;
     }
-    if (level.tinEvery > 0 && (columnDraw + 3 * x + 1) % level.tinEvery == 0) {
+    if (level.tinEvery > 0 &&
+        _due(ElementTile.tin, columnDraw + 3 * x + 1, level.tinEvery)) {
       return ElementTile.tin;
     }
     if (level.copperEvery > 0 &&
         _remainingElementSupply(ElementTile.copperOre) > 0 &&
         (!_mixedRefill || copper < 3) &&
-        (columnDraw + x) % level.copperEvery == 0) {
+        _due(ElementTile.copperOre, columnDraw + x, level.copperEvery)) {
       return _refillTile(ElementTile.copperOre, x);
     }
     final suit = ElementTile.values[(_seed >> 16) % 4];
