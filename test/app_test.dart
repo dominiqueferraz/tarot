@@ -450,6 +450,7 @@ void main() {
         ElementTile.mirror,
         ElementTile.cogwheel,
         ElementTile.bell,
+        ElementTile.gilding,
         ElementTile.popessColumn,
       ])
         AppAssets.board(tile),
