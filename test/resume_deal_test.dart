@@ -48,6 +48,7 @@ void main() {
     85,
     86,
     88,
+    89,
   ]) {
     test(
       'version $version replays old turns and adopts new lessons on restart',
@@ -136,11 +137,17 @@ void main() {
           );
         }
         for (final entry in previous.entries) {
-          final board = version == 88
+          final board = version >= 88
               ? {
                   ...source['puzzles'][int.parse(entry.key) - 1]
                       as Map<String, dynamic>,
-                  ...entry.value as Map<String, dynamic>,
+                  for (
+                    var v = PuzzleCatalog.boardVersion - 1;
+                    v >= version;
+                    v--
+                  )
+                    ...?source['savedDealOverrides']['$v']?[entry.key]
+                        as Map<String, dynamic>?,
                 }
               : entry.value;
           final old = PuzzleDefinition.fromSavedBoard(
@@ -199,6 +206,10 @@ void main() {
             old.elements.goals,
             reason: old.id,
           );
+          if (version >= 88) {
+            expect(active.elements.level.saltStock, old.elements.saltStock);
+            expect(active.elements.level.refillSeeds, old.elements.refillSeeds);
+          }
           expect(active.elements.facing, before.facing, reason: old.id);
           expect(
             active.elements.level.opening,
@@ -228,6 +239,7 @@ void main() {
             null,
           )!.elements;
           expect(fresh.board, ElementDeal(puzzle).board, reason: old.id);
+          expect(fresh.level.goals, puzzle.elements.goals, reason: old.id);
           expect(fresh.facing, puzzle.elements.facing, reason: old.id);
           expect(fresh.stains, puzzle.elements.stains, reason: old.id);
           expect(fresh.vines, puzzle.elements.vines, reason: old.id);
@@ -432,7 +444,7 @@ void main() {
     expect(active.elements.level.goals[ElementTile.salt], 15);
     expect(tracedGrains(), {'B3', 'B4', 'C4'});
     active.restart();
-    expect(active.elements.level.goals[ElementTile.salt], 13);
+    expect(active.elements.level.goals[ElementTile.salt], 17);
     expect(tracedGrains(), {'B3', 'B4'});
   });
 

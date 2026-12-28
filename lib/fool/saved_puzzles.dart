@@ -16,14 +16,30 @@ class _SavedPuzzles {
   Map<int, PuzzleDefinition> _load(PuzzleDefinition livePuzzle) {
     final savedDealOverrides = overrides;
     final allowsDiamonds = livePuzzle.allowsDiamonds;
-    final beforeIntervals = _object(
-      overrides['88'] ?? const <String, dynamic>{},
-      'previous supply',
-    )[livePuzzle.id];
-    final original = boards[livePuzzle.id]!;
-    final priorSupply = beforeIntervals == null
-        ? original
-        : {...original, ..._object(beforeIntervals, 'previous supply settings')};
+    var priorSupply = boards[livePuzzle.id]!;
+    var priorPuzzle = livePuzzle;
+    final savedDeals = <int, PuzzleDefinition>{};
+    for (
+      var version = PuzzleCatalog.boardVersion - 1;
+      version >= 88;
+      version--
+    ) {
+      final patches = _object(
+        overrides['$version'] ?? const <String, dynamic>{},
+        'saved deal changes',
+      );
+      if (patches[livePuzzle.id] case final patch?) {
+        priorSupply = {
+          ...priorSupply,
+          ..._object(patch, 'saved deal settings'),
+        };
+        priorPuzzle = PuzzleDefinition.fromSavedBoard(
+          priorSupply,
+          allowsDiamonds: allowsDiamonds,
+        );
+      }
+      savedDeals[version] = priorPuzzle;
+    }
     final beforeSchedule = _object(
       overrides['82'] ?? const <String, dynamic>{},
       'previous schedule',
@@ -108,7 +124,6 @@ class _SavedPuzzles {
     final currentBoard = previous == null
         ? beforeMirrors
         : _object(previous, 'previous board');
-    final savedDeals = <int, PuzzleDefinition>{};
     late PuzzleDefinition latest;
     final beforePowerFreeLessons = _object(
       savedDealOverrides['58'] ?? const <String, dynamic>{},
@@ -744,12 +759,7 @@ class _SavedPuzzles {
         allowsDiamonds: allowsDiamonds,
       );
     }
-    savedDeals[88] = savedDeals[87] = beforeIntervals == null
-        ? livePuzzle
-        : PuzzleDefinition.fromSavedBoard(
-            priorSupply,
-            allowsDiamonds: allowsDiamonds,
-          );
+    savedDeals[87] = priorPuzzle;
     final beforeTuning = _object(
       overrides['86'] ?? const <String, dynamic>{},
       'previous calibration',

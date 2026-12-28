@@ -206,6 +206,27 @@ void main() {
     );
   });
 
+  test('011 distinguishes fresh Salt, Cups and the Wand sweep', () {
+    final deal = ElementDeal(catalog.puzzles[10]);
+    final player = CascadeSounds(11);
+    for (final path in deal.level.suggestions) {
+      expect(deal.play(path), isTrue);
+    }
+    for (final (step, sound) in [
+      ('B3 C3', BoardSound.salt),
+      ('C3 D3', BoardSound.trace),
+      ('D1 E1 E3 D3 D1', BoardSound.shape),
+    ]) {
+      final path = step.split(' ').map(deal.size.parseCell).toList();
+      final waves = player.stroke(deal, deal.inspect(path)!, Duration.zero);
+      for (final wave in [waves.first, reducedWave(waves)]) {
+        expect(wave.lead.sound, sound);
+        expect(wave.detail?.sound, isNot(BoardSound.salt));
+      }
+      expect(deal.play(path), isTrue);
+    }
+  });
+
   test('the Lovers use one opening pluck and one Silver reply per chain', () {
     for (final phase in [142, 155]) {
       final deal = ElementDeal(catalog.puzzles[phase - 1]);

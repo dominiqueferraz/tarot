@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 88
+## Playable deals · version 88, updated for 011 in version 90
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -16,7 +16,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 008 | Normal | 24 | 16 coin, 19 cup | `B3 D3 D6 B6 B3;F2 F3 F4 E4` |
 | 009 | Normal | 36 | puppy, 29 coin | `B4 B5 C5 D5 E5;E5 E6` |
 | 010 | Normal | 24 | 14 wand, 9 sword, 14 coin | `H7 G7;B2 C2 C4 B4 B2` |
-| 011 | Normal | 36 | 13 salt, 19 wand | `C1 C2;A2 B2` |
+| 011 | Normal | 36 | 17 salt, 19 wand | `C1 C2;A2 B2` |
 | 012 | Normal | 36 | 10 salt, 20 cup | `B1 C1 D1 E1;C1 B1 A1` |
 | 013 | Normal | 33 | 7 salt, 24 wand, 1 knot | `C2 E2 E3 C3 C2;D6 D5 E5 E4` |
 | 014 | Normal | 26 | 14 salt, 1 knot | `F2 F3;E3` |
@@ -30,6 +30,16 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 022 | Normal | 25 | puppy, 10 salt, 42 gilding | `E3 E2 D2 D3 C3;B4 C5 B6 A5 B4` |
 | 023 | Normal | 24 | 12 salt, 43 gilding | `F5 E5 D5;E5` |
 | 024 | Hard | 18 | 12 salt, 1 knot | `E2;D1 E1 F1 F2 F3` |
+
+### 011 · The Crossing
+
+The seven compulsory moves collect five Salt. Following the optional Coins trace to B4 and then the Salt square leaves eight Salt to collect across all six refill patterns. The player can repeat the square while the grains are fresh or take the pair at B3–C3 and work towards a Wands sweep. The higher stock limit gives new Salt room to arrive while older grains harden. Deals already in progress keep their previous goals and supply until restart.
+
+The [reference replay](../../test/element_replays.dart) follows both hints, takes B3–C3 and C3–D3, then sweeps Wands with D1–E1–E3–D3–D1. It wins in 17 moves. Starting free play with G2–G3–F3–F4–G4 wins in 16. The recovery spends a scoreless move on C2–C1 and wins in 19. All three earn three stars. Repeating the Salt square immediately after both hints leads to the fastest recorded clear in 11 moves. Separate replays finish Salt first in 18 moves and Wands first in 17. One last-turn replay wins a single star, while another ends one grain short.
+
+The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative for each of the ten free decisions. Playing G2–G3–F3–F4–G4 before D5–D6–C6 wins in 15 moves. The reverse order wins in 20. The [campaign audit](spreading-boards.md#calibration) recorded a median of 24 moves among wins. Three simulated losses lacked Wands and one lacked Salt.
+
+The 17-move route passed on the Tarot Duo Tests iPhone simulator with the English engraved deck, from preview through the countdown and back to the Path. Both runs held and cancelled B3–C3 before committing it. The reduced-motion run muted effects. The normal-motion run disabled haptics. A phone-sized Android widget replay checked the Salt animation frames. Sound and vibration on physical hardware remain unverified.
 
 ## Earlier design and playtests
 

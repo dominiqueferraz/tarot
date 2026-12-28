@@ -1,6 +1,6 @@
 # Spreading boards and direct hits
 
-Board version 89 covers all 260 playable levels. The [schedule](../campaign.md#schedule) lists the debuts. The [board plan](mechanic-plan.csv) includes opening and refill opportunities. Saved boards retain their previous definitions until restart. Version 89 changes 57 openings, 12 sets of quotas, 14 move limits and 151 refill pools across 168 levels. These groups overlap. Level 092 allows six Salt pieces at once to reduce late shortages.
+Board version 90 revises only [The Crossing](00-the-fool.md#011--the-crossing). Campaign pace and practice carry over, so the new simulation also changes some later results. The [schedule](../campaign.md#schedule) lists the debuts. The [board plan](mechanic-plan.csv) includes opening and refill opportunities. Saved boards retain their previous definitions until restart. Version 89 changed 57 openings, 12 sets of quotas, 14 move limits and 151 refill pools across 168 levels. These groups overlap. Level 092 allows six Salt pieces at once to reduce late shortages.
 
 Each of the 120 spreading boards has an 8 × 8 grid and one spreading mechanic. Mercury appears on 48 boards, Vines on 42, Ink on 22 and Flowers on 8.
 
@@ -8,7 +8,7 @@ Each of the 120 spreading boards has an 8 × 8 grid and one spreading mechanic. 
 
 Run `dart test/blind_difficulty.dart --check --choices` after both blind-player suites pass. Each group plays 256 seeded campaigns with persistent practice and adaptive pace. The groups use separate seed ranges. The combined clear rates meet their [targets](../product-requirements.md#level-validation) on 260 of 260 levels. Both groups cleared the onboarding floor on each of the first ten levels. The two-group Wilson check found no confirmed misses.
 
-Across 133,120 simulated first attempts, 102,856 won. Of these wins, 30,032 earned three stars and 23 took four moves or fewer. These estimates describe the blind player. Human first attempts remain the measure of actual difficulty. See the [refill audit](campaign-checklist.md#goal-supply-and-adaptive-calibration). All 260 three-star reference routes passed the phone-sized widget replay, including individual reruns. Level 038 also passed on the iOS test simulator. The full campaign has not been replayed on physical devices.
+Across 133,120 simulated first attempts, 102,873 won. Of these wins, 29,932 earned three stars and 23 took four moves or fewer. These estimates describe the blind player. Human first attempts remain the measure of actual difficulty. See the [refill audit](campaign-checklist.md#goal-supply-and-adaptive-calibration). All 260 three-star reference routes passed the phone-sized widget replay, including individual reruns. Level 038 also passed on the iOS test simulator. The full campaign has not been replayed on physical devices.
 
 Fastest counts moves in the shortest win in the main replay sets. The reference opening gives the first two gestures of a three-star clear. A companion counts as one goal.
 
@@ -24,17 +24,17 @@ Fastest counts moves in the shortest win in the main replay sets. The reference 
 | 008 | — | onboarding | 24 | 10 | `B3 D3 D6 B6 B3;F2 F3 F4 E4` | 254 | 253 | 99.02% | — |
 | 009 | — | onboarding | 36 | 12 | `B4 B5 C5 D5 E5;E5 E6` | 253 | 252 | 98.63% | — |
 | 010 | — | onboarding | 24 | 9 | `H7 G7;B2 C2 C4 B4 B2` | 235 | 239 | 92.58% | — |
-| 011 | — | tutorial | 36 | 15 | `C1 C2;A2 B2` | 256 | 255 | 99.80% | — |
-| 012 | — | normal | 36 | 18 | `B1 C1 D1 E1;C1 B1 A1` | 192 | 198 | 76.17% | — |
-| 013 | — | normal | 33 | 18 | `C2 E2 E3 C3 C2;D6 D5 E5 E4` | 198 | 204 | 78.52% | — |
-| 014 | — | normal | 26 | 15 | `F2 F3;E3` | 204 | 205 | 79.88% | — |
+| 011 | — | tutorial | 36 | 11 | `C1 C2;A2 B2` | 254 | 254 | 99.22% | — |
+| 012 | — | normal | 36 | 18 | `B1 C1 D1 E1;C1 B1 A1` | 200 | 197 | 77.54% | — |
+| 013 | — | normal | 33 | 18 | `C2 E2 E3 C3 C2;D6 D5 E5 E4` | 199 | 201 | 78.13% | — |
+| 014 | — | normal | 26 | 15 | `F2 F3;E3` | 206 | 208 | 80.86% | — |
 | 015 | — | normal | 34 | 16 | `C3 F3 F4 C4 C3;E3 F3 G3 G4 F4` | 204 | 184 | 75.78% | — |
 | 016 | — | tutorial | 36 | 6 | `C1 D2 C3 B2 C1;E5 D5 D6` | 256 | 256 | 100.00% | — |
-| 017 | — | hard | 20 | 12 | `G1 F1 E1 E2 D2;F3 F2` | 132 | 126 | 50.39% | — |
+| 017 | — | hard | 20 | 12 | `G1 F1 E1 E2 D2;F3 F2` | 132 | 125 | 50.20% | — |
 | 018 | — | normal | 34 | 15 | `C6 H6 H7 C7 C6;E1 H4 E7 B4 E1` | 209 | 213 | 82.42% | — |
 | 019 | — | tutorial | 36 | 4 | `A2;C3 D4 C5 B4 C3` | 256 | 256 | 100.00% | — |
 | 020 | — | normal | 36 | 22 | `A2 B2 B3;D3 D2 D1` | 197 | 196 | 76.76% | — |
-| 021 | — | normal | 36 | 9 | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` | 210 | 204 | 80.86% | — |
+| 021 | — | normal | 36 | 9 | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` | 209 | 204 | 80.66% | — |
 | 022 | — | normal | 25 | 7 | `E3 E2 D2 D3 C3;B4 C5 B6 A5 B4` | 206 | 218 | 82.81% | — |
 | 023 | — | normal | 24 | 9 | `F5 E5 D5;E5` | 204 | 195 | 77.93% | — |
 | 024 | — | hard | 18 | 7 | `E2;D1 E1 F1 F2 F3` | 133 | 139 | 53.13% | — |
@@ -45,7 +45,7 @@ Fastest counts moves in the shortest win in the main replay sets. The reference 
 | 029 | — | normal | 28 | 16 | `B6 C6 C5 D5;F3 F4 F5 E5` | 207 | 202 | 79.88% | — |
 | 030 | — | normal | 24 | 14 | `D3;D6 E6` | 201 | 199 | 78.13% | — |
 | 031 | — | normal | 28 | 10 | `B2 C2 C3 D3 D2;D5 E5 E6 F6 F7` | 205 | 217 | 82.42% | — |
-| 032 | — | normal | 24 | 12 | `C2 D3 C4 B3 C2;D6 C6 C5` | 202 | 203 | 79.10% | — |
+| 032 | — | normal | 24 | 12 | `C2 D3 C4 B3 C2;D6 C6 C5` | 202 | 202 | 78.91% | — |
 | 033 | — | normal | 25 | 13 | `E2 D2 D3 D4;D4` | 207 | 192 | 77.93% | — |
 | 034 | — | tutorial | 36 | 13 | `A5 B5 C5 D5 E5;E5` | 256 | 256 | 100.00% | — |
 | 035 | — | hard | 23 | 11 | `C5 C4 B4 B3;D2 C2 C3 B3` | 129 | 128 | 50.20% | — |
@@ -55,7 +55,7 @@ Fastest counts moves in the shortest win in the main replay sets. The reference 
 | 039 | — | normal | 25 | 13 | `A4 A5 B5 C5 C4;A5 A4 B4 C4` | 202 | 201 | 78.71% | — |
 | 040 | — | normal | 29 | 11 | `G3 G2;E3` | 204 | 218 | 82.42% | — |
 | 041 | — | normal | 25 | 14 | `E1;F2 F1` | 205 | 194 | 77.93% | — |
-| 042 | — | hard | 21 | 14 | `C2;D1 D2 D3` | 124 | 120 | 47.66% | — |
+| 042 | — | hard | 21 | 14 | `C2;D1 D2 D3` | 129 | 124 | 49.41% | — |
 | 043 | — | tutorial | 36 | 5 | `A4 B4 B3 C3 D3 D4;D4` | 255 | 256 | 99.80% | — |
 | 044 | — | normal | 25 | 12 | `B5 C5 C6;E5 D5` | 205 | 210 | 81.05% | — |
 | 045 | — | tutorial | 36 | 13 | `D3;G4 D4 D2 G2 G4` | 254 | 256 | 99.61% | — |
@@ -67,7 +67,7 @@ Fastest counts moves in the shortest win in the main replay sets. The reference 
 | 051 | — | normal | 24 | 14 | `F2;B4 C5 B6 A5 B4` | 210 | 211 | 82.23% | — |
 | 052 | Mercury | tutorial | 36 | 8 | `A1 A2;B6 C6 D6 E6` | 255 | 256 | 99.80% | — |
 | 053 | Mercury | normal | 25 | 9 | `B6 G6 G8 B8 B6;A2` | 208 | 205 | 80.66% | — |
-| 054 | Mercury | hard | 17 | 9 | `A7 B7 C7 C6 C5 B5;C6 C5 B5` | 139 | 118 | 50.20% | — |
+| 054 | Mercury | hard | 17 | 9 | `A7 B7 C7 C6 C5 B5;C6 C5 B5` | 137 | 124 | 50.98% | — |
 | 055 | Mercury | normal | 31 | 12 | `F3 E3 D3 C3;A8 B8 B7 C7` | 203 | 213 | 81.25% | — |
 | 056 | — | normal | 24 | 14 | `B4 B3 C3 D3;C3 C4 B4` | 215 | 212 | 83.40% | — |
 | 057 | Mercury | normal | 25 | 10 | `D6 C6 C7;C3 C2 D2 D1` | 206 | 203 | 79.88% | — |

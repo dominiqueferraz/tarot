@@ -1450,6 +1450,18 @@ void main() {
     expect(d.won, isFalse);
   });
 
+  test('the Crossing leaves eight Salt after both optional hints', () {
+    final puzzle = catalog.puzzles[10];
+    for (final seed in [null, ...puzzle.elements.refillSeeds]) {
+      final deal = ElementDeal(puzzle, refillSeed: seed);
+      for (final path in deal.level.suggestions) {
+        expect(deal.play(path), isTrue, reason: 'refill $seed');
+      }
+      final collected = deal.progress[ElementTile.salt]!;
+      expect(deal.level.goals[ElementTile.salt]! - collected, 8);
+    }
+  });
+
   test('the saved Crossing pauses Salt refills while the guide leaves surplus grains', () {
     final deal = ElementDeal(
       catalog.savedDealPuzzle(catalog.puzzles[10], 22),
