@@ -23,12 +23,19 @@ class _SavedPuzzles {
   Map<int, PuzzleDefinition> _load(PuzzleDefinition livePuzzle) {
     final savedDealOverrides = overrides;
     final allowsDiamonds = livePuzzle.allowsDiamonds;
+    final previousLanding = _object(
+      overrides['76'] ?? const <String, dynamic>{},
+      'previous Landing Table',
+    )[livePuzzle.id];
+    final landingBoard = previousLanding == null
+        ? boards[livePuzzle.id]!
+        : _object(previousLanding, 'previous Landing Table board');
     final previousSalt = _object(
       overrides['74'] ?? const <String, dynamic>{},
       'previous Salt supply',
     )[livePuzzle.id];
     final supplyBoard = previousSalt == null
-        ? boards[livePuzzle.id]!
+        ? landingBoard
         : _object(previousSalt, 'pre-Salt board');
     final previousSupply = _object(
       overrides['72'] ?? const <String, dynamic>{},
@@ -664,6 +671,7 @@ class _SavedPuzzles {
         (70, preGoals != null, goalBoard),
         (72, preVines != null, vineBoard),
         (74, previousSupply != null, supplyBoard),
+        (76, previousSalt != null, landingBoard),
       ]) {
         if (changed) {
           final prior = latest;
@@ -688,7 +696,7 @@ class _SavedPuzzles {
       throw FormatException('Puzzle ${definition['id']}: ${error.message}');
     }
 
-    if (previousSalt != null) {
+    if (previousLanding != null) {
       for (var v = 1; v < PuzzleCatalog.boardVersion; v++) {
         savedDeals.putIfAbsent(v, () => latest);
       }

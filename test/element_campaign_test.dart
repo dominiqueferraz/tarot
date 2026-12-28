@@ -82,16 +82,21 @@ void main() {
       expect(leads.any((move) => move.path.last == deal.homeCell), isFalse);
     }
   });
-  test('the Four lesson leaves both objectives in play', () {
-    final deal = ElementDeal(catalog.puzzles[22]);
-    for (final path in deal.level.guide) {
-      expect(deal.play(path), isTrue);
+  test('the guided Four hits only the Salt two cells away on 023', () {
+    final puzzle = playable.puzzles[22];
+    for (final seed in [null, ...puzzle.elements.refillSeeds]) {
+      final deal = ElementDeal(puzzle, refillSeed: seed);
+      expect(deal.play(deal.lesson!), isTrue);
+      final blast = deal.prepareMove(deal.lesson!)!;
+      expect(
+        blast.stroke.firstImpact.where((cell) => deal.board[cell].grain),
+        [deal.size.parseCell('E3')],
+      );
+      expect(deal.playPrepared(blast), isTrue);
+      expect(blast.stroke.cascades, isTrue);
+      expect(deal.progress[ElementTile.four], 1);
+      expect(deal.progress[ElementTile.salt], 1);
     }
-    expect(deal.progress[ElementTile.four], 1);
-    expect(
-      deal.level.goals[ElementTile.salt]! - deal.progress[ElementTile.salt]!,
-      6,
-    );
   });
   test('Hard and Extra Hard boards have four Normal boards between them', () {
     var previous = -5;

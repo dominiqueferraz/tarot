@@ -1067,6 +1067,8 @@ void main() {
       ('020', 74, 8, 11),
       ('021', 74, 9, 11),
       ('022', 75, 11, 10),
+      ('023', 74, 9, 9),
+      ('023', 76, 9, 9),
     ]) {
       final active = ActiveDeal.restore(
         '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
@@ -1081,8 +1083,21 @@ void main() {
         expect(old.play(old.level.suggestions.last), isTrue);
         expect(old.board, isNot(contains(ElementTile.fool)));
       }
+      if (id == '023') {
+        for (final path in old.level.guide) {
+          expect(old.play(path), isTrue);
+        }
+        expect(old.progress[ElementTile.salt], 3);
+      }
       active.restart();
       expect(active.elements.level.goals[ElementTile.salt], updated);
+      if (id == '023') {
+        final fresh = active.elements;
+        for (final path in fresh.level.guide) {
+          expect(fresh.play(path), isTrue);
+        }
+        expect(fresh.progress[ElementTile.salt], 1);
+      }
     }
   });
 

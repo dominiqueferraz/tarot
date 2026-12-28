@@ -34,7 +34,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 020 · The Mooring | Rest | Salt, Threes | Collect the seven opening grains and at least four more from refills. Save a Three for a later wave. |
 | 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Four of the six isolated grains now form a diamond at F4 G5 F6 E5. Close it to collect six Salt. The refill leaves no matching outlines or connected Salt. Tap the second Fool at G1 for a scoring diamond and a way to build a Two, or save him and play on. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
-| 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. After the lesson, build toward F6 or work on the fresh Salt first. |
+| 023 · The Landing Table | Rank increase | Salt, Fours | Make the Four at E5. Its cross reaches just one grain at E3. The Three at D5 fires without hitting any more Salt. Eight grains remain to collect. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
 
 
@@ -70,7 +70,7 @@ Levels 001–004 refill with the four Aces. From 005, numbered deals include bla
 | 020 | 31 / 20 | 9 / 11 / 12 | 31 | 9 | 3 Salt | 31 | — | 9 · 1 · C4 C5 B5 ↔ E5 | 208 / 213 |
 | 021 | 36 / 24 | 12 / 13 / 10 | 36 | 12 | 11 Salt, 3 Twos | 36 | — | 11 · 5 · G4 G3 ↔ A1 A2 | 253 / 254 |
 | 022 | 31 / 20 | 7 / 7 / 16 | 31 | 29 | 1 Salt, 3 Threes | 32 | 13 / 16 / 11 / 23 | 11 · 1 · F3 F4 G4 ↔ A2 D2 D3 A3 A2 | 200 / 223 |
-| 023 | 36 / 24 | 9 / 9 / 20 | 36 | 25 | 6 Salt, 2 Fours | 36 | — | 7 · 5 · F5 G5 ↔ G3 | 254 / 254 |
+| 023 | 36 / 24 | 10 / 10 / 20 | 36 | 10 | 8 Salt, 2 Fours | 36 | — | 8 · 5 · F5 G5 ↔ G3 | 247 / 248 |
 | 024 | 24 / 16 | 7 / 13 / 13 | 24 | — | 9 Salt, 3 Fours | 24 | — | 7 · 1 · F3 G3 G6 F6 F3 ↔ E2 | 127 / 121 |
 
 ### Salt practice on 020–022
@@ -80,6 +80,12 @@ In the [campaign audit](../../test/element_play_calibration_test.dart), median w
 The [move-order check](../../test/element_move_orders_test.dart) found clears in 9, 9 and 10 moves respectively. The English engraved replay cleared all three through the Path on Tarot Duo Tests (iOS 27.1) and in an Android-size 393 × 852 widget test. On 021 the reference route begins `A2;F4 G5 F6 E5 F4;G1`. Widget checks held and cancelled each cap before tapping it. Only release produced the shuffle cue, including with haptics off. The route also passed with the sound callback removed and with reduced motion. Physical vibration and speaker output were not checked.
 
 The [setup and refill comparison](README.md#setup-and-refill-sensitivity) through 024 recorded 204 / 210 / 200 wins on 020, 253 / 251 / 251 on 021 and 202 / 210 / 212 on 022, each out of 256 attempts with authored, varied refill and varied setup draws respectively. Changing the seed on 021 also changes the teaching shuffle.
+
+### The Landing Table on 023
+
+The two guided strokes leave eight Salt and two Fours across all twelve refill seeds. The [reference clear](../../test/element_replays.dart) finishes Fours first. The alternate finishes Salt first. Both earn three stars. Swapping the two scoring strokes gives clears in 14 and 12 moves.
+
+The [campaign simulation](../../test/blind_calibration.dart) through 023 recorded 495 wins in 512 attempts (96.68%), below the 99% tutorial floor. The median win took 19 moves. Ten losses lacked Fours and seven lacked Salt. The English engraved replay passed at Android phone dimensions (393 × 852) and on Tarot Duo Tests (iOS 27.1). The widget replay checked cascade frames. The simulator replay checked the Path preview, gestures, counters, win and return. Physical audio and vibration were not checked.
 
 ### Previous replay evidence
 

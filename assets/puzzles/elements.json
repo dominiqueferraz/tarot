@@ -11,6 +11,9 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "76": {
+      "023": {"id": "023", "scene": "landingTable", "textKey": "landingTable", "board": ["SWO.COOW", "OOW.O__O", "CaaWaaOS", "CSaOaaaS", "CCCC_COO", "WWC.S_SW"], "goals": {"a": 9, "4": 3}, "seed": 193684, "refillSeeds": [4175011898, 2339212675, 2456285102, 70700523, 4071721276, 334272450, 1059877057, 605220500, 956897188, 1862802682, 2540691410, 864315715], "maxRank": 4, "saltEvery": 6, "foolArrival": 0, "lesson": ["A5 B5 C5 D5 E5", "E5"], "moves": 36, "difficulty": "normal", "openingValues": {"D4": 3}, "saltStock": 8}
+    },
     "74": {
       "020": {"id": "020", "scene": "sharedBerth", "textKey": "mooring", "board": ["S_S_WSWW", "WWCWOSWO", "WaCWOaSC", "SWaOaWaS", "WaaOWWCW", "..OWWWC.", ".SOCOCWO"], "goals": {"a": 8, "3": 3}, "seed": 147641, "refillSeeds": [1734698778, 3526997173, 2617875489, 3950157131, 2913808545, 1112468770, 4227901719, 3956034598], "maxRank": 3, "reduceSetup": true, "saltEvery": 11, "foolArrival": 0, "lesson": [], "moves": 35, "difficulty": "normal", "openingValues": {"E5": 3, "C1": 3}, "saltStock": 4},
       "021": {"id": "021", "scene": "landingLight", "textKey": "landingLight", "suggestions": ["A2", "E2 G4 E6 C4 E2"], "board": ["OCSWWWWS", "FOSSSWCS", "W.CaaaCC", "SOaOaaaW", "SWaSSWSS", "SOSO_C_C"], "goals": {"a": 9, "2": 3}, "seed": 166649, "maxRank": 3, "saltEvery": 4, "foolArrival": 19, "lesson": ["A2"], "moves": 36, "difficulty": "normal", "openingValues": {"H5": 2}, "saltStock": 10},
@@ -2238,7 +2241,7 @@
         "SWO.COOW",
         "OOW.O__O",
         "CaaWaaOS",
-        "CSaOaaaS",
+        "CSWOSaaS",
         "CCCC_COO",
         "WWC.S_SW"
       ],

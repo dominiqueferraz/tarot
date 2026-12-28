@@ -676,7 +676,7 @@ void main() {
   test('refill pressure follows the guides on 021 and 023', () {
     for (final (index, stroke, salt, limit) in [
       (20, 'F4 G5 F6 E5 F4;G2', 12, 33),
-      (22, 'F2 G2 G3;G3', 10, 33),
+      (22, 'H2 G2 G3;G2 G1', 10, 33),
     ]) {
       final active = ActiveDeal(
         puzzles[index],
