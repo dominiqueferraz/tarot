@@ -117,7 +117,9 @@ void main() {
           final gain = engine.getVolume(handle);
           return gain > 0 && gain < musicGain() - .01;
         });
-        await until(() => (engine.getVolume(handle) - musicGain()).abs() < .001);
+        await until(
+          () => (engine.getVolume(handle) - musicGain()).abs() < .001,
+        );
       }
 
       Future<void> verifyRelease(SoundHandle handle, double from) async {
@@ -484,71 +486,51 @@ void main() {
     await tester.pump();
   }
 
-  testWidgets('the Bell rings only on a committed hit at 136', (tester) async {
-    final deal = await openAudioDeal(tester, '136');
-    final board = tester.getRect(find.byKey(const Key('element-board')));
-    final pitch = board.width / deal.size.columns;
-    Offset center(int i) =>
-        board.topLeft +
-        Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
-    final bell = source(BoardSound.bell.asset)!;
-    for (final cancel in [true, false]) {
-      final path = deal.lesson!;
-      final drag = await tester.startGesture(center(path.first));
-      for (final cell in path.skip(1)) {
-        await drag.moveTo(center(cell));
-        await tester.pump();
+  for (final (id, sound) in [
+    ('129', BoardSound.bell),
+    ('092', BoardSound.root),
+  ]) {
+    testWidgets('${sound.name} sounds only on a committed hit at $id', (
+      tester,
+    ) async {
+      final deal = await openAudioDeal(tester, id);
+      final board = tester.getRect(find.byKey(const Key('element-board')));
+      final pitch = board.width / deal.size.columns;
+      Offset center(int i) =>
+          board.topLeft +
+          Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
+      final cue = source(sound.asset)!;
+      for (final cancel in [true, false]) {
+        final path = deal.lesson!;
+        final drag = await tester.startGesture(center(path.first));
+        for (final cell in path.skip(1)) {
+          await drag.moveTo(center(cell));
+          await tester.pump();
+        }
+        await tester.pump(const Duration(milliseconds: 200));
+        expect(cue.handles, isEmpty);
+        if (cancel) {
+          await drag.cancel();
+          await tester.pumpAndSettle();
+          expect(cue.handles, isEmpty);
+        } else {
+          await drag.up();
+          await tester.pump();
+          await until(() => cue.handles.isNotEmpty);
+          expect(cue.handles, hasLength(1));
+        }
       }
-      await tester.pump(const Duration(milliseconds: 200));
-      expect(bell.handles, isEmpty);
-      if (cancel) {
-        await drag.cancel();
-        await tester.pumpAndSettle();
-        expect(bell.handles, isEmpty);
-      } else {
-        await drag.up();
-        await tester.pump();
-        await until(() => bell.handles.isNotEmpty);
-        expect(bell.handles, hasLength(1));
-      }
-    }
-    await tester.pumpAndSettle();
-    await tester.pumpWidget(const SizedBox.shrink());
-    await until(() => !engine.isInitialized);
-  });
+      await tester.pumpAndSettle();
+      await tester.pumpWidget(const SizedBox.shrink());
+      await until(() => !engine.isInitialized);
+    });
+  }
 
-  testWidgets('a vine sounds only when the trace cuts it', (tester) async {
-    final deal = await openAudioDeal(tester, '081');
-    final board = tester.getRect(find.byKey(const Key('element-board')));
-    final pitch = board.width / deal.size.columns;
-    final start = board.topLeft + Offset(pitch * 1.5, pitch * 4.5);
-    final end = start + Offset(0, pitch);
-    final vine = source(BoardSound.root.asset)!;
-    for (final cancel in [true, false]) {
-      final gesture = await tester.startGesture(start);
-      await gesture.moveTo(end);
-      await tester.pump();
-      expect(vine.handles, isEmpty);
-      if (cancel) {
-        await gesture.cancel();
-        await tester.pumpAndSettle();
-        expect(vine.handles, isEmpty);
-      } else {
-        await gesture.up();
-        await tester.pump();
-        await until(() => vine.handles.isNotEmpty);
-      }
-    }
-    await tester.pumpAndSettle();
-    await tester.pumpWidget(const SizedBox.shrink());
-    await until(() => !engine.isInitialized);
-  });
-
-  testWidgets('the Rite takes priority over Tin during the guided cascade', (
+  testWidgets('the Rite takes priority over Tin during a cascade', (
     tester,
   ) async {
-    final deal = await openAudioDeal(tester, '131');
-    final path = deal.lesson!;
+    final deal = await openAudioDeal(tester, '135');
+    final path = [deal.size.parseCell('E4')];
     final waves = deal.inspect(path)!.resolutions;
     expect(
       waves.first.targets.map((i) => deal.board[i]),
@@ -567,17 +549,18 @@ void main() {
       source(waves.length == 2 ? 'bubble-end' : 'bubble-pop')!.handles,
       hasLength(1),
     );
-    expect(source(campaignCue(131)!)!.handles, hasLength(1));
+    expect(source(campaignCue(135)!)!.handles, hasLength(1));
     await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await until(() => !engine.isInitialized);
   });
 
   testWidgets(
-    'a reflected Two plays a single glass reply without breaking it',
+    'a reflected Seven plays a single glass reply without breaking it',
     (tester) async {
-      final deal = await openAudioDeal(tester, '176');
-      final cell = deal.level.suggestions.first.single;
+      final deal = await openAudioDeal(tester, '197');
+      final cell = deal.size.parseCell('G1');
+      expect(deal.board[cell].rank, 7);
       expect(
         deal.inspect([cell])!.resolutions.first.reflectedPaths,
         isNotEmpty,

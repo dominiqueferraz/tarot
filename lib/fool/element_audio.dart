@@ -96,10 +96,15 @@ extension ElementAudio on CascadeSounds {
       );
     });
     if (move.cascades) {
-      final accent = _accents
-          .where((sound) => waves.any((wave) => wave.detail?.sound == sound))
-          .firstOrNull;
-      final selected = waves.indexWhere((wave) => wave.detail?.sound == accent);
+      var selected = -1;
+      var priority = _accents.length;
+      for (final (i, wave) in waves.indexed) {
+        final rank = _accentPriority[wave.detail?.sound];
+        if (rank == null || rank >= priority) continue;
+        selected = i;
+        priority = rank;
+        if (rank == 0) break;
+      }
       for (final (i, wave) in waves.indexed) {
         if (i != selected &&
             wave.detail != null &&
@@ -240,6 +245,10 @@ const _accents = [
   BoardSound.sulfur,
   BoardSound.salt,
 ];
+
+final _accentPriority = {
+  for (final (rank, sound) in _accents.indexed) sound: rank,
+};
 
 int remainingLeadRows(ElementDeal deal) {
   if (!deal.level.hasLead) return 0;
