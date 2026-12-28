@@ -456,7 +456,7 @@
   "@reserveLanded": {"placeholders": {"card": {"type": "String"}, "cell": {"type": "String"}}},
   "reserveReady": "Trump ready",
   "elementMakeFour": "Make a Four. Its cross reaches twice as far as a Two’s.",
-  "practiceFoolHint": "Here’s a free Fool to play with! Tap him when you like.",
+  "practiceFoolHint": "Tap to shuffle or play another move.",
   "elementSaltDiamond": "Close the Salt diamond. Watch for the next Fool.",
   "elementFirstSpark": "Join Salt and Sulfur. Fire hits each connected piece once.",
   "@reserveEarned": {"placeholders": {"card": {"type": "String"}}},

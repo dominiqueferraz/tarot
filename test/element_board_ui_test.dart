@@ -24,7 +24,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:tarot_squared/display_card.dart';
 import 'package:tarot_squared/dialogs.dart' show SettingsScope;
 
-import 'app_test.dart' show openPhase;
+import 'app_test.dart' show dragStroke, openPhase;
 import 'element_touch_replay.dart';
 
 void main() {
@@ -37,6 +37,81 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
+  for (final (language, choice) in [
+    ('en', 'trace'),
+    ('pt', 'lift'),
+    ('es', 'cancel'),
+    ('en', 'shuffle'),
+  ]) {
+    testWidgets('019 offers the second Fool after the diamond ($choice)', (
+      tester,
+    ) async {
+      final s = lookupAppLocalizations(Locale(language));
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: language,
+          unlockedPuzzle: '019',
+        ),
+      );
+      await openPhase(tester, '019', strings: s);
+      await continueFromFool(tester);
+      final deal = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .active!
+          .elements;
+      final size = deal.size;
+      Future<void> play(List<int> path) =>
+          dragStroke(tester, path.map(size.cellLabel).join(' '), size: size);
+      await dragStroke(tester, 'C1 D1', size: size);
+      expect(deal.moves, 0);
+      await play(deal.lesson!);
+      expect(find.text(s.elementSaltDiamond), findsOneWidget);
+      await play(deal.level.suggestions.last);
+      final hint = find.text(s.practiceFoolHint);
+      expect(hint, findsOneWidget);
+      if (choice != 'shuffle') {
+        final pair = deal
+            .options()
+            .firstWhere(
+              (move) =>
+                  move.kind == ElementMove.trace &&
+                  move.path.length == 2 &&
+                  deal.board[move.path.first].pip,
+            )
+            .path;
+        if (choice == 'lift' || choice == 'cancel') {
+          final board = tester.getRect(find.byKey(const Key('element-board')));
+          final start = Offset(
+            size.columnOf(pair.first) + .5,
+            size.rowOf(pair.first) + .5,
+          );
+          final touch = await tester.startGesture(
+            board.topLeft + start * (board.width / size.columns),
+          );
+          await tester.pump();
+          expect(hint, findsNothing);
+          if (choice == 'cancel') {
+            await touch.cancel();
+          } else {
+            await touch.up();
+          }
+          await tester.pumpAndSettle();
+          expect(hint, findsNothing);
+          expect(deal.moves, 2);
+        }
+        await play(pair);
+        expect(deal.moves, 3);
+        expect(deal.board, contains(ElementTile.fool));
+        expect(hint, findsNothing);
+      }
+      await play([deal.board.indexOf(ElementTile.fool)]);
+      expect(deal.moves, choice == 'shuffle' ? 3 : 4);
+      expect(deal.board, isNot(contains(ElementTile.fool)));
+      expect(hint, findsNothing);
+    });
+  }
   testWidgets(
     '011 teaches Salt traces and stopping a suit trace on the first grain',
     (tester) async {

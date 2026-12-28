@@ -30,6 +30,12 @@ The Tarot iPad Tests simulator on iOS 27.0 passed the first missed draw hint and
 
 The one-Knot target and restricted refill pool still belong to this baseline. Testing the separate three-Knot layout with this engine confirmed both suggested moves across 64 draws. Recheck after combining the goal minimum, falling Knots and unrestricted adaptive refills. The separate victory reward work and physical sound and haptics remain unverified here.
 
+### 019 playtest follow-up
+
+The December 28 player report concerned the second Fool. These checks cover the interface on board version 90 at `bafc726` with the changes in `codex/optional-fool`.
+
+- On 019, the opening tap remained required. The suggested diamond left two Salt and one Knot with 34 moves. A trace worked with the second Fool still available, followed by a successful tap on him. Immediate use also worked. The original hint could reappear after a lift or cancellation. It now stays dismissed. The reported rejection of a legal trace could not be reproduced.
+
 ### Integration checks
 
 - [ ] Preserve version 90 as the Salt revision. The goal, Knot, Gilding and refill branches independently reused that number during development. Reconcile their migrations before promotion. Prove that older saves retain their own counters, gravity, marks, refill sequence and reserve through a second save and restart. Verify fresh rules on retry.

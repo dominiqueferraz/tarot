@@ -321,6 +321,7 @@ class _ElementPageState extends State<ElementPage>
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
   bool _companionHintDismissed = false;
+  bool _practiceFoolHintDismissed = false;
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
   );
@@ -356,7 +357,7 @@ class _ElementPageState extends State<ElementPage>
       (widget.puzzle.id != ArcanaReserve.debut || hasReserve);
 
   ElementStroke? get _suggestion {
-    if (deal.practiceFoolArrived) {
+    if (deal.practiceFoolArrived && !_practiceFoolHintDismissed) {
       final cap = deal.board.indexOf(ElementTile.fool);
       if (cap >= 0) return deal.inspect([cap]);
     }
@@ -1430,6 +1431,7 @@ class _ElementPageState extends State<ElementPage>
           widget.active?.restart();
           _startMetrics();
           _companionHintDismissed = false;
+          _practiceFoolHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _scheduleOpening();
           _flashAward = false;
@@ -1482,6 +1484,7 @@ class _ElementPageState extends State<ElementPage>
     }
     if (path.isEmpty) {
       _companionHintDismissed = true;
+      if (deal.practiceFoolArrived) _practiceFoolHintDismissed = true;
       _feedback.update(null);
       path.add(cell);
       return true;
