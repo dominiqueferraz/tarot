@@ -1,14 +1,50 @@
 part of 'element_deal.dart';
 
 extension BoardMarks on ElementDeal {
+  bool _marksBoard(ElementStroke action) =>
+      !(action.clockwise != null ||
+          action.kind == ElementMove.renew ||
+          action.kind == ElementMove.transmute ||
+          action.kind == ElementMove.grow ||
+          action.kind == ElementMove.equalize);
+
+  Set<int> gildingWave(ElementStroke action, int index) {
+    if (!_marksBoard(action)) return const {};
+    final path = action.path;
+    final gold = <int>{};
+    if (index == 0) {
+      if (action.isShape) {
+        gold.add(path.first);
+        for (var i = 1; i < path.length; i++) {
+          gold.addAll(size.alignedSteps(path[i - 1], path[i]));
+        }
+      } else if (action.kind == ElementMove.trace ||
+          action.kind == ElementMove.spark ||
+          action.kind == ElementMove.make ||
+          action.kind == ElementMove.crackFire ||
+          action.kind == ElementMove.elastic) {
+        gold.addAll(path);
+      }
+    }
+    if (action.resolutions.isNotEmpty) {
+      final wave = action.resolutions[index];
+      if (index > 0 || wave.origin != null || wave.zincArcs.isNotEmpty) {
+        final hits = action.waveImpact(index);
+        hits.removeWhere(
+          (i) =>
+              wave.absorbed[i] == ElementTile.nugget &&
+              !wave.footprint.contains(i),
+        );
+        gold.addAll(hits);
+      }
+    }
+    return gold..removeAll(masked);
+  }
+
   ({Set<int> hits, Set<int> gold}) _markHits(ElementStroke action) {
     final gold = <int>{};
     final path = action.path;
-    if (action.clockwise != null ||
-        action.kind == ElementMove.renew ||
-        action.kind == ElementMove.transmute ||
-        action.kind == ElementMove.grow ||
-        action.kind == ElementMove.equalize) {
+    if (!_marksBoard(action)) {
       return (hits: <int>{}, gold: gold);
     }
     final hits = <int>{
@@ -25,6 +61,16 @@ extension BoardMarks on ElementDeal {
                 .skip(1)
                 .any((wave) => wave.targets.contains(i)) &&
             _elementTarget(board[i]),
+      );
+    }
+    if (level.gilding && !legacyGilding) {
+      return (
+        hits: hits,
+        gold: {
+          ...gildingWave(action, 0),
+          for (var i = 1; i < action.resolutions.length; i++)
+            ...gildingWave(action, i),
+        },
       );
     }
     if (level.gilding &&
@@ -72,7 +118,9 @@ extension BoardMarks on ElementDeal {
       filledCanalCells.addAll(canalGates.where(hits.contains).toList());
     }
     gilded.addAll(marks.gold);
-    if (level.gilding) gilded.addAll(hits.where((i) => !masked.contains(i)));
+    if (level.gilding && legacyGilding) {
+      gilded.addAll(hits.where((i) => !masked.contains(i)));
+    }
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
     if (knots.isNotEmpty) {
       knots.removeWhere((i) => touched.contains(i) && looseKnots.contains(i));

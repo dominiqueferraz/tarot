@@ -1,6 +1,6 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -11,7 +11,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 243 | Hard | 24 | 5 copperOre, 9 zinc, 10 wand, 1 vine, 5 salt, 1 stone | `H4 G4 F4;D5` |
 | 244 | Normal | 36 | 11 sulfur, 8 canal squares, 1 knot, 4 salt, 1 vine | `D1 C1 C2 C3 B3;C6` |
 | 245 | Normal | 31 | 4 phosphorus, 44 cup, 1 mirror, 1 mercury, 1 cogwheel, 1 shield | `G2 H2 H5 G5 G2;F1 E1 D1 D2 D3` |
-| 246 | Normal | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 1 iron, 44 gilding | `A3 H3 H5 A5 A3;D5 G5 G6 D6 D5` |
+| 246 | Normal | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 3 iron, 44 gilding | `C4;F2` |
 | 247 | Normal | 30 | 3 lead, 3 bell, 42 cup, 1 ink | `C5 D5 D4;D6 D5 D4` |
 | 248 | Hard | 21 | lion, 7 zinc, 1 shutter, 3 nugget, 23 wand, 1 mercury | `C5 D5 D6 D7;B2 B3 B4 B5` |
 | 249 | Normal | 25 | 9 salt, 10 sulfur, 10 antimony, 2 elastic, 10 coin | `C6 C5 D5;E7 E6 E5 E4 E3` |

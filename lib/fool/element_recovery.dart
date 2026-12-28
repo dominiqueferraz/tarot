@@ -476,13 +476,16 @@ extension _ElementRecovery on ElementDeal {
       _goalCompletion - moves / _refillBudget > .25 &&
       _allGoalsOnPace;
 
-  double _refillNeed(ElementTile tile, int cell) {
+  double _refillNeed(ElementTile tile, int cell, {bool gilds = true}) {
     if (level.hasMarks) {
       if (flowers.contains(cell)) return 2;
       if (knots.contains(cell)) return looseKnots.contains(cell) ? 1 : .5;
       if (shutters.contains(cell)) return openShutters.contains(cell) ? 1 : .5;
       if (level.canals.isNotEmpty && canalGates.contains(cell)) return 1;
-      if (level.gilding && !masked.contains(cell) && !gilded.contains(cell)) {
+      if (gilds &&
+          level.gilding &&
+          !masked.contains(cell) &&
+          !gilded.contains(cell)) {
         return 1;
       }
     }
@@ -636,13 +639,20 @@ extension _ElementRecovery on ElementDeal {
           final tile = corners.contains(cell) && slots.contains(cell)
               ? mark
               : board[cell];
+          if (level.gilding &&
+              !legacyGilding &&
+              o.onEdge(cell) &&
+              !masked.contains(cell) &&
+              !gilded.contains(cell)) {
+            return 1;
+          }
           final hit =
               o.diamond &&
                   (purified.contains(cell) || tile.grain && !covered(cell)) ||
               (!o.diamond || moves > legacyShapeMoves) &&
                   (mark.tracesWith(tile) ||
                       tile.numbered && tile.cardSuit == mark);
-          return hit ? refillNeed(tile, cell) : 0;
+          return hit ? _refillNeed(tile, cell, gilds: legacyGilding) : 0;
         }
 
         for (var cell = 0; cell < board.length; cell++) {

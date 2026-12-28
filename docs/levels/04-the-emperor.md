@@ -1,6 +1,6 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -20,7 +20,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 112 | Normal | 28 | 26 cup, 1 stone, 1 vine, 17 sword, 1 knot | `G1 H1 H2 G2 G1;D3` |
 | 113 | Hard | 24 | ram, 3 salt, 3 sulfur, 3 iron, 12 cup | `A5 B5 C5;C5 D5` |
 | 114 | Normal | 27 | 29 coin, 2 vine | `C3 C2 D2 D3;E5` |
-| 115 | Normal | 28 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | `A2 D2 D5 A5 A2;D4 D3 E3 F3 F4` |
+| 115 | Normal | 26 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | `A2 D2 D5 A5 A2;D5` |
 | 116 | Normal | 31 | 9 sulfur, 28 coin, 1 shutter, 25 wand | `C4;D4` |
 | 117 | Normal | 24 | 4 copperOre, 7 salt, 2 iron, 12 wand | `B3;F1 G2 F3 E2 F1` |
 | 118 | Normal | 24 | ram, 4 copperOre, 6 coin, 1 shutter, 18 sword | `B4 B5 B6 A6;G3 F3 E3 E4 E5` |

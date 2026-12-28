@@ -1,6 +1,6 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -12,7 +12,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 079 | Normal | 24 | 6 sulfur, 1 stone, 31 sword | `B4 A4 A5 B5;G6 G5 G4` |
 | 080 | Normal | 24 | 19 sword, 26 wand, 1 stone, 1 mercury | `B1;F4 F7 E7 E4 F4` |
 | 081 | Normal | 29 | 6 sulfur, 28 wand, 20 sword, 1 stone | `E2 H2 H3 E3 E2;D2 G2 G3 D3 D2` |
-| 082 | Normal | 32 | 8 salt, 10 sulfur, 3 stone, 46 gilding, 4 copperOre, 10 cup | `A5 G5 G6 A6 A5;C1 C2 B2` |
+| 082 | Normal | 33 | 7 salt, 10 sulfur, 3 stone, 46 gilding, 4 copperOre, 10 cup | `F1 F2 E2 E3;A5 D5 D6 A6 A5` |
 | 083 | Extra Hard | 14 | 6 sulfur, 15 coin, 4 canal squares | `F2 F3 G3;H3 H2 G2 F2` |
 | 084 | Normal | 28 | eaglet, 11 sulfur, 1 shutter, 21 wand | `B8 C8 D8 E8 F8;F8 F7 F6` |
 | 085 | Normal | 36 | 10 salt, 9 canal squares | `F3 G4 F5 E4 F3;G5 F5 F4` |

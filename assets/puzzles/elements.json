@@ -11,6 +11,187 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "90": {
+      "021": {
+        "suggestions": null,
+        "goals": {
+          "a": 14,
+          "gilding": 48
+        },
+        "openingValues": {
+          "E4": 2,
+          "C5": 3
+        }
+      },
+      "022": {
+        "moves": 25,
+        "goals": {
+          "a": 10,
+          "gilding": 42
+        },
+        "openingValues": {
+          "D4": 3
+        }
+      },
+      "023": {
+        "moves": 24,
+        "goals": {
+          "a": 12,
+          "gilding": 43
+        },
+        "openingValues": {
+          "F4": 3,
+          "D7": 3,
+          "E4": 3,
+          "C7": 3
+        }
+      },
+      "025": {
+        "moves": 28,
+        "goals": {
+          "a": 9,
+          "C": 11,
+          "gilding": 40
+        },
+        "openingValues": {
+          "C3": 2
+        }
+      },
+      "026": {
+        "openingValues": {
+          "C3": 2
+        }
+      },
+      "028": {
+        "moves": 30,
+        "goals": {
+          "a": 6,
+          "u": 8,
+          "gilding": 60
+        },
+        "openingValues": {
+          "G5": 2
+        }
+      },
+      "031": {
+        "openingValues": {
+          "G5": 3,
+          "F3": 3,
+          "B5": 2
+        }
+      },
+      "037": {
+        "moves": 36,
+        "goals": {
+          "a": 6,
+          "u": 6,
+          "S": 13,
+          "gilding": 39
+        },
+        "openingValues": {
+          "F3": 3
+        }
+      },
+      "056": {
+        "moves": 24,
+        "goals": {
+          "a": 7,
+          "u": 10,
+          "knot": 1,
+          "gilding": 34
+        },
+        "board": [
+          "WWSOW.",
+          "WaauSS",
+          "WWWuC.",
+          "SWuCSS",
+          "CWCSCO",
+          "SCCWOW"
+        ],
+        "knots": [
+          "D3"
+        ],
+        "openingValues": {
+          "E2": 4,
+          "A3": 4,
+          "A5": 2
+        }
+      },
+      "082": {
+        "moves": 32,
+        "goals": {
+          "a": 8,
+          "u": 10,
+          "#": 3,
+          "gilding": 46,
+          "r": 4,
+          "C": 10
+        },
+        "openingValues": {
+          "B6": 2
+        }
+      },
+      "115": {
+        "moves": 27,
+        "openingValues": {
+          "C2": 2,
+          "A4": 4,
+          "F3": 3,
+          "E5": 5
+        }
+      },
+      "126": {
+        "openingValues": {
+          "D4": 7,
+          "B5": 4,
+          "E6": 2,
+          "F1": 7
+        }
+      },
+      "231": {
+        "board": [
+          ".WOCCSO.",
+          "qqSWI!OW",
+          "OOCOOSWC",
+          "SW=|SOOS",
+          ".IOCrCWS",
+          ".CWSSOO.",
+          "..OOCC.."
+        ],
+        "goals": {
+          "r": 6,
+          "W": 32,
+          "|": 3,
+          "I": 2,
+          "n": 3,
+          "gilding": 47
+        }
+      },
+      "246": {
+        "board": [
+          "..OOWW..",
+          ".WCOWqW.",
+          "CWtCOqOC",
+          "OOCISCKO",
+          "CC=WWzSC",
+          ".CWSWtC.",
+          "..WCWW.."
+        ],
+        "goals": {
+          "t": 10,
+          "z": 10,
+          "n": 3,
+          "O": 10,
+          "I": 1,
+          "gilding": 44
+        },
+        "openingValues": {
+          "D3": 6,
+          "C4": 3,
+          "E5": 4
+        }
+      }
+    },
     "89": {
       "011": {
         "goals": {
@@ -40385,7 +40566,7 @@
         "WCOOCCW"
       ],
       "goals": {
-        "a": 14,
+        "a": 10,
         "gilding": 48
       },
       "seed": 142359,
@@ -40412,9 +40593,14 @@
       "difficulty": "normal",
       "openingValues": {
         "E4": 2,
-        "C5": 3
+        "C5": 3,
+        "A7": 2,
+        "G7": 2
       },
-      "saltStock": 5
+      "saltStock": 5,
+      "suggestions": [
+        "E2 D2 D3"
+      ]
     },
     {
       "id": "022",
@@ -40434,7 +40620,7 @@
         "WSCSCO_"
       ],
       "goals": {
-        "a": 10,
+        "a": 9,
         "gilding": 42
       },
       "seed": 180324,
@@ -40443,10 +40629,12 @@
       "saltEvery": 7,
       "foolArrival": 28,
       "lesson": [],
-      "moves": 25,
+      "moves": 36,
       "difficulty": "normal",
       "openingValues": {
-        "D4": 3
+        "D4": 3,
+        "B6": 2,
+        "G5": 2
       },
       "saltStock": 6,
       "gilding": true,
@@ -40486,10 +40674,14 @@
         "F4": 3,
         "D7": 3,
         "E4": 3,
-        "C7": 3
+        "C7": 3,
+        "A1": 2,
+        "G1": 2,
+        "A5": 2,
+        "G5": 2
       },
       "goals": {
-        "a": 12,
+        "a": 7,
         "gilding": 43
       },
       "refillSeeds": [
@@ -40514,7 +40706,7 @@
       "maxRank": 3,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 31,
       "difficulty": "normal",
       "sulfurLines": false,
       "saltEvery": 6,
@@ -40591,10 +40783,12 @@
         "SOSOSS"
       ],
       "openingValues": {
-        "C3": 2
+        "C3": 2,
+        "A7": 2,
+        "F7": 2
       },
       "goals": {
-        "a": 9,
+        "a": 6,
         "C": 11,
         "gilding": 40
       },
@@ -40612,7 +40806,7 @@
       "saltEvery": 6,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 28,
+      "moves": 34,
       "difficulty": "normal",
       "saltStock": 5,
       "gilding": true
@@ -40631,7 +40825,12 @@
         "COSOWO."
       ],
       "openingValues": {
-        "C3": 2
+        "C3": 2,
+        "A6": 2,
+        "E6": 2,
+        "F4": 2,
+        "G3": 2,
+        "C6": 2
       },
       "goals": {
         "a": 4,
@@ -40736,10 +40935,12 @@
         "SSOWWCS."
       ],
       "openingValues": {
-        "G5": 2
+        "G5": 2,
+        "A7": 2,
+        "G8": 2
       },
       "goals": {
-        "a": 6,
+        "a": 5,
         "u": 8,
         "gilding": 60
       },
@@ -40769,7 +40970,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 30,
+      "moves": 32,
       "difficulty": "normal",
       "sulfurStock": 3,
       "gilding": true
@@ -40893,7 +41094,9 @@
       "openingValues": {
         "G5": 3,
         "F3": 3,
-        "B5": 2
+        "B5": 2,
+        "A7": 2,
+        "G7": 2
       },
       "goals": {
         "a": 5,
@@ -41210,10 +41413,12 @@
         "..WSWC"
       ],
       "openingValues": {
-        "F3": 3
+        "F3": 3,
+        "D6": 2,
+        "F6": 2
       },
       "goals": {
-        "a": 6,
+        "a": 4,
         "u": 6,
         "S": 13,
         "gilding": 39
@@ -41258,7 +41463,7 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 36,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
@@ -42285,21 +42490,24 @@
       "textKey": "archive056",
       "board": [
         "WWSOW.",
-        "WaauSS",
+        "WWauSS",
         "WWWuC.",
-        "SWuCSS",
-        "CWCSCO",
+        "uWSCSS",
+        "CaCSCO",
         "SCCWOW"
       ],
       "openingValues": {
         "E2": 4,
         "A3": 4,
-        "A5": 2
+        "A5": 2,
+        "A6": 2,
+        "F6": 2,
+        "E3": 2
       },
       "goals": {
         "a": 7,
-        "u": 10,
-        "knot": 1,
+        "u": 9,
+        "knot": 3,
         "gilding": 34
       },
       "seed": 215833,
@@ -42326,13 +42534,15 @@
       "sulfurEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 24,
+      "moves": 36,
       "difficulty": "normal",
       "sulfurLines": true,
       "sulfurStock": 2,
       "saltStock": 6,
       "knots": [
-        "D3"
+        "D3",
+        "B5",
+        "A4"
       ],
       "gilding": true
     },
@@ -43673,10 +43883,12 @@
         "SOW.CSW"
       ],
       "openingValues": {
-        "B6": 2
+        "B6": 2,
+        "A7": 4,
+        "G7": 4
       },
       "goals": {
-        "a": 8,
+        "a": 7,
         "u": 10,
         "#": 3,
         "gilding": 46,
@@ -43726,7 +43938,7 @@
       "lesson": [
         "A3 B3 C3 D3 D4"
       ],
-      "moves": 32,
+      "moves": 33,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -45523,7 +45735,9 @@
         "C2": 2,
         "A4": 4,
         "F3": 3,
-        "E5": 5
+        "E5": 5,
+        "A6": 2,
+        "G6": 2
       },
       "goals": {
         "a": 9,
@@ -45541,7 +45755,7 @@
       "lesson": [
         "D4"
       ],
-      "moves": 27,
+      "moves": 26,
       "difficulty": "normal",
       "sulfurLines": true,
       "optionalGuide": true,
@@ -46157,7 +46371,7 @@
         "D4": 7,
         "B5": 4,
         "E6": 2,
-        "F1": 7
+        "F1": 4
       },
       "goals": {
         "a": 10,
@@ -52144,7 +52358,7 @@
       "board": [
         ".WOCCSO.",
         "qqSWI!OW",
-        "OOCOOSWC",
+        "OOCOISWC",
         "SW=|SOOS",
         ".IOCrCWS",
         ".CWSSOO.",
@@ -52159,7 +52373,7 @@
         "r": 6,
         "W": 32,
         "|": 3,
-        "I": 2,
+        "I": 3,
         "n": 3,
         "gilding": 47
       },
@@ -52973,8 +53187,8 @@
       "board": [
         "..OOWW..",
         ".WCOWqW.",
-        "CWtCOqOC",
-        "OOCISCKO",
+        "CWtCIqOC",
+        "OOCIICKO",
         "CC=WWzSC",
         ".CWSWtC.",
         "..WCWW.."
@@ -52982,14 +53196,15 @@
       "openingValues": {
         "D3": 6,
         "C4": 3,
-        "E5": 4
+        "E5": 4,
+        "D5": 10
       },
       "goals": {
         "t": 10,
         "z": 10,
         "n": 3,
         "O": 10,
-        "I": 1,
+        "I": 3,
         "gilding": 44
       },
       "seed": 107956,

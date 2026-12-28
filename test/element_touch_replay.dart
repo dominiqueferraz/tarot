@@ -1811,6 +1811,26 @@ Future<void> replayElementChapter(
           }
         }
         if (!deal.finished) {
+          if (deal.level.gilding) {
+            final painted = find
+                .descendant(
+                  of: find.byKey(const ValueKey('board-gold')),
+                  matching: find.byWidgetPredicate(
+                    (widget) => widget is Positioned && widget.key != null,
+                  ),
+                )
+                .evaluate()
+                .map((element) => element.widget.key)
+                .toSet();
+            expect(
+              painted,
+              {
+                for (final i in deal.gilded)
+                  ValueKey('gilded-${deal.size.cellLabel(i)}'),
+              },
+              reason: 'Gilding after ${puzzle.id} $move',
+            );
+          }
           if (deal.level.hasObstacleCounter && deal.moves == 1) {
             await captureOpening?.call('scenic-${puzzle.id}-first-move');
           }

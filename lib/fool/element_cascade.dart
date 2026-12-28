@@ -764,6 +764,7 @@ extension ElementCascade on ElementDeal {
     legacyGoalSupply: legacyGoalSupply,
     legacyRotation: legacyRotation,
     legacyIntervals: legacyIntervals,
+    legacyGilding: legacyGilding,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,
   );

@@ -58,6 +58,45 @@ void main() {
     },
   );
 
+  testWidgets('vines grow from the adjoining cell and stay put on rebuild', (
+    tester,
+  ) async {
+    Future<void> show({bool reduced = false}) => tester.pumpWidget(
+      MediaQuery(
+        data: MediaQueryData(disableAnimations: reduced),
+        child: Directionality(
+          textDirection: TextDirection.ltr,
+          child: ConnectedLayer(
+            art,
+            Art.connectedVine,
+            const BoardSize(3, 3),
+            {4, 5},
+            50,
+            growing: {5},
+          ),
+        ),
+      ),
+    );
+    Rect revealed() => tester
+        .widgetList<ClipRect>(find.byType(ClipRect))
+        .last
+        .clipper!
+        .getClip(const Size.square(50));
+    await show();
+    expect(revealed().width, 0);
+    await tester.pump(const Duration(milliseconds: 240));
+    final part = revealed();
+    expect(part.left, 0);
+    expect(part.height, 50);
+    expect(part.width, inExclusiveRange(0, 50));
+    await show();
+    expect(revealed(), part);
+    await tester.pumpAndSettle();
+    expect(revealed().width, 50);
+    await show(reduced: true);
+    expect(find.byType(ClipRect), findsNothing);
+  });
+
   testWidgets('Knot loosens and retightens independently of its neighbor', (
     tester,
   ) async {

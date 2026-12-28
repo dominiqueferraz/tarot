@@ -321,7 +321,7 @@ class _ElementPageState extends State<ElementPage>
   bool withinTapSlop = false;
   late var deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
   List<int> path = [];
-  bool _companionHintDismissed = false;
+  bool _openingHintDismissed = false;
   bool _practiceFoolHintDismissed = false;
   late final _cascadeSounds = CascadeSounds(
     int.tryParse(widget.puzzle.id) ?? 0,
@@ -481,7 +481,8 @@ class _ElementPageState extends State<ElementPage>
 
   List<int>? _running;
   bool _wanderPending = false;
-  Set<int> _pollinators = const {};
+  Set<int> _pollinators = const {}, _newVines = const {}, _newWater = const {};
+  List<int> _newGold = const [];
   bool get _escaping =>
       _running != null &&
       identical(_running, deal.wander) &&
@@ -938,15 +939,31 @@ class _ElementPageState extends State<ElementPage>
       widget.onSound?.call(CompanionSounds.arrival(deal.animal!));
     }
     final ink = accepted ? inkBeforeFall(deal, action) : const <int>{};
-    final blooms = animate && deal.flowers.isNotEmpty
-        ? {...deal.flowers}
-        : const <int>{};
+    final turn = action?.clockwise == null
+        ? null
+        : BoardTurn(deal.size, clockwise: action!.clockwise!);
+    Set<int> before(Set<int> cells) => !animate || cells.isEmpty
+        ? const {}
+        : turn == null
+        ? {...cells}
+        : cells.map(turn.cell).toSet();
+    final blooms = before(deal.flowers);
+    final branches = before(deal.vines);
+    final canals = before(deal.filledCanalCells);
+    final gold = before(deal.gilded);
     final marks = deal.level.hasMarks ? MarkSounds(deal) : null;
     final leadRows = remainingLeadRows(deal);
     final played =
         prepared != null && deal.playPrepared(prepared, showSpread: animate);
     if (played) {
-      _pollinators = deal.flowers.length > blooms.length ? blooms : const {};
+      _pollinators = animate && deal.flowers.length > blooms.length
+          ? blooms
+          : const {};
+      _newVines = animate ? deal.vines.difference(branches) : const {};
+      _newWater = animate ? deal.filledCanalCells.difference(canals) : const {};
+      _newGold = animate && (action!.resolutions.isEmpty || deal.legacyGilding)
+          ? deal.gilded.difference(gold).toList()
+          : const [];
     }
     if (played && marks != null) {
       for (final cue in marks.changes(deal)) {
@@ -1433,7 +1450,9 @@ class _ElementPageState extends State<ElementPage>
         setState(() {
           widget.active?.restart();
           _startMetrics();
-          _companionHintDismissed = false;
+          _openingHintDismissed = false;
+          _pollinators = _newVines = _newWater = const {};
+          _newGold = const [];
           _practiceFoolHintDismissed = false;
           deal = widget.active?.elements ?? ElementDeal(widget.puzzle);
           _scheduleOpening();
@@ -1486,7 +1505,8 @@ class _ElementPageState extends State<ElementPage>
       return false;
     }
     if (path.isEmpty) {
-      _companionHintDismissed = true;
+      _openingHintDismissed = true;
+      if (deal.puzzle.id == '021') _showSuggestions = false;
       if (deal.practiceFoolArrived) _practiceFoolHintDismissed = true;
       _feedback.update(null);
       path.add(cell);
@@ -1664,6 +1684,31 @@ class _ElementPageState extends State<ElementPage>
     return KeyEventResult.handled;
   }
 
+  ({int cell, String text})? _openingHint(AppLocalizations s) {
+    if (_openingHintDismissed || resolving || path.isNotEmpty) return null;
+    if (deal.animalCell case final cell?
+        when widget.helpProgress.introducesCompanion(widget.puzzle)) {
+      return (
+        cell: cell,
+        text: deal.animal == Companion.squirrel && deal.legacySquirrel
+            ? s.companionRule
+            : deal.animal!.words(s).hint,
+      );
+    }
+    if (deal.moves != 0) return null;
+    final (cell, text) = switch (deal.puzzle.id) {
+      '013' => (deal.knots.firstOrNull, s.knotHint),
+      '029' => (deal.board.indexOf(ElementTile.stone), s.stoneHitHint),
+      '057' => (deal.shutters.firstOrNull, s.shutterHint),
+      '086' => (deal.board.indexWhere((tile) => tile.rank == 7), s.sevenHint),
+      '169' => (deal.board.indexOf(ElementTile.shield), s.shieldHint),
+      '192' => (deal.board.indexOf(ElementTile.mirror), s.mirrorHint),
+      '212' => (deal.flowers.firstOrNull, s.flowerHint),
+      _ => (null, ''),
+    };
+    return cell == null || cell < 0 ? null : (cell: cell, text: text);
+  }
+
   String hint(
     AppLocalizations s,
     ElementStroke action,
@@ -1671,6 +1716,7 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.trace
         when widget.puzzle.id == '011' && deal.endsOnElement(action.path) =>
       s.elementStopHint,
+    _ when deal.puzzle.id == '021' && deal.level.gilding => s.gildingHint,
     ElementMove.whirlwind => s.whirlwindHint,
     ElementMove.elastic => s.elasticHint,
     _ when widget.puzzle.id == '242' => s.zincHint,
@@ -1741,6 +1787,9 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.make when widget.puzzle.id == '034' => s.elementMakeFour,
     ElementMove.tap when widget.puzzle.id == '034' => s.elementFour,
     ElementMove.diamond when widget.puzzle.id == '019' => s.elementSaltDiamond,
+    ElementMove.tap when deal.puzzle.id == '109' => s.loversEightRule,
+    ElementMove.tap when deal.puzzle.id == '149' => s.chariotNineRule,
+    ElementMove.tap when deal.puzzle.id == '189' => s.justiceTenRule,
     ElementMove.tap
         when action.cells.any((i) => deal.board[i] == ElementTile.stone) =>
       s.elementStoneHint,
@@ -2362,6 +2411,7 @@ class _ElementPageState extends State<ElementPage>
         ? (tutorial == null ? _suggestion : deal.inspect(tutorial))
         : null;
     final preview = path.isEmpty ? null : deal.inspect(path);
+    final openingHint = guided == null ? _openingHint(s) : null;
     final displayed = guided ?? preview;
     final held = preview != null && deal.followsLesson(preview)
         ? preview
@@ -2638,14 +2688,38 @@ class _ElementPageState extends State<ElementPage>
               ...wave.vineHits,
           })
         : deal.flowers;
-    Widget behindCover(int i, Widget card) =>
-        (flowers.contains(i) ||
-            deal.knots.contains(i) ||
-            (deal.shutters.contains(i) && !deal.openShutters.contains(i)))
-        ? const SizedBox.shrink()
-        : vines.contains(i) || deal.openShutters.contains(i)
-        ? Opacity(opacity: _coveredOpacity, child: card)
-        : card;
+    Widget behindCover(int i, Widget card) {
+      final bloom =
+          _pollinators.isNotEmpty &&
+          flowers.contains(i) &&
+          !_pollinators.contains(i);
+      if ((bloom || _newVines.contains(i)) &&
+          !MediaQuery.disableAnimationsOf(context)) {
+        return TweenAnimationBuilder<double>(
+          key: ValueKey(('cover', deal.moves, i)),
+          tween: Tween(begin: 0, end: 1),
+          duration: GameMotion.durationOf(
+            context,
+            bloom ? _flowerGrowth : vineGrowth,
+          ),
+          child: card,
+          builder: (_, t, child) => Opacity(
+            opacity: bloom
+                ? ((.8 - t) / .2).clamp(0.0, 1.0)
+                : 1 - (1 - _coveredOpacity) * t,
+            child: child,
+          ),
+        );
+      }
+      return (flowers.contains(i) ||
+              deal.knots.contains(i) ||
+              (deal.shutters.contains(i) && !deal.openShutters.contains(i)))
+          ? const SizedBox.shrink()
+          : vines.contains(i) || deal.openShutters.contains(i)
+          ? Opacity(opacity: _coveredOpacity, child: card)
+          : card;
+    }
+
     final roots = currentRefill?.rooted ?? deal.rooted;
     final presses = currentRefill?.presses ?? deal.presses;
     ElementTile? growthAt(int i) =>
@@ -3075,10 +3149,39 @@ class _ElementPageState extends State<ElementPage>
                   ),
                 ),
               ),
+              if (deal.level.gilding)
+                Positioned.fill(
+                  key: const ValueKey('board-gold'),
+                  child: IgnorePointer(
+                    child: _Gilding(
+                      deal,
+                      pitch,
+                      newGold: _newGold,
+                      firing: deal.finished || deal.legacyGilding
+                          ? null
+                          : firing,
+                      wave: _wave,
+                      falling: _falling,
+                      motion: evaporation,
+                    ),
+                  ),
+                ),
               if (deal.level.canals.isNotEmpty)
                 Positioned.fill(
                   child: IgnorePointer(
-                    child: CustomPaint(painter: _CanalBed(deal, pitch)),
+                    child: _newWater.isEmpty
+                        ? CustomPaint(painter: _CanalBed(deal, pitch))
+                        : TweenAnimationBuilder<double>(
+                            key: ValueKey(('canal-flow', deal.moves)),
+                            tween: Tween(begin: 0, end: 1),
+                            duration: GameMotion.durationOf(
+                              context,
+                              const Duration(milliseconds: 820),
+                            ),
+                            builder: (_, t, _) => CustomPaint(
+                              painter: _CanalBed(deal, pitch, _newWater, t),
+                            ),
+                          ),
                   ),
                 ),
               for (var i = 0; i < deal.board.length; i++)
@@ -3114,7 +3217,9 @@ class _ElementPageState extends State<ElementPage>
                           ].join('. '),
                     button: canVisit(i),
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
-                    hint: landings.contains(i)
+                    hint: openingHint?.cell == i
+                        ? openingHint!.text
+                        : landings.contains(i)
                         ? s.lionLand
                         : deal.animal == Companion.lion && deal.isAnimal(i)
                         ? s.lionHint
@@ -3124,8 +3229,9 @@ class _ElementPageState extends State<ElementPage>
                         ? s.whirlwindHint
                         : guided != null &&
                               (guided.path.first == i &&
-                                      deal.board[guided.path.last] ==
-                                          ElementTile.bell ||
+                                      (deal.puzzle.id == '021' ||
+                                          deal.board[guided.path.last] ==
+                                              ElementTile.bell) ||
                                   guided.kind == ElementMove.tap &&
                                       guided.path.first == i &&
                                       tiles[i].rank == 2 &&
@@ -3469,6 +3575,7 @@ class _ElementPageState extends State<ElementPage>
                   ),
               if (deal.level.hasMarks)
                 Positioned.fill(
+                  key: const ValueKey('board-marks'),
                   child: IgnorePointer(
                     child: _BoardMarks(
                       widget.artwork,
@@ -3496,6 +3603,7 @@ class _ElementPageState extends State<ElementPage>
                       size,
                       vines,
                       pitch,
+                      growing: _newVines,
                     ),
                   ),
                 ),
@@ -3659,17 +3767,16 @@ class _ElementPageState extends State<ElementPage>
                       ),
                     ),
                   ),
-              if (deal.animalCell case final animalCell?
-                  when !_companionHintDismissed &&
-                      widget.helpProgress.introducesCompanion(widget.puzzle))
+              if (openingHint != null)
                 Positioned.fill(
                   child: GuideHint(
                     pitch: pitch,
-                    placement: _hintPlacement([animalCell], pitch, inset: 0),
-                    explanation:
-                        deal.animal == Companion.squirrel && deal.legacySquirrel
-                        ? s.companionRule
-                        : deal.animal!.words(s).hint,
+                    placement: _hintPlacement(
+                      [openingHint.cell],
+                      pitch,
+                      inset: 0,
+                    ),
+                    explanation: openingHint.text,
                   ),
                 ),
               if (guided != null)

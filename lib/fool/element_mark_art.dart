@@ -1,5 +1,7 @@
 part of 'element_page.dart';
 
+const _flowerGrowth = Duration(milliseconds: 1300);
+
 class _BoardMarks extends StatelessWidget {
   final Artwork artwork;
   const _BoardMarks(
@@ -20,15 +22,6 @@ class _BoardMarks extends StatelessWidget {
     final tied = deal.knots;
     return Stack(
       children: [
-        for (final i in deal.gilded)
-          Positioned.fromRect(
-            rect: Rect.fromCenter(
-              center: at(i),
-              width: pitch * .94,
-              height: pitch * .94,
-            ),
-            child: const CustomPaint(painter: _GildedRim()),
-          ),
         for (final i in deal.shutters)
           Positioned.fromRect(
             rect: Rect.fromCenter(
@@ -47,16 +40,51 @@ class _BoardMarks extends StatelessWidget {
               width: pitch * .62,
               height: pitch * .62,
             ),
-            child: pollinators.contains(i)
-                ? TweenAnimationBuilder<double>(
-                    key: ValueKey((deal.moves, i)),
-                    duration: const Duration(milliseconds: 850),
+            child:
+                pollinators.isEmpty || MediaQuery.disableAnimationsOf(context)
+                ? _markGlyph(ElementTile.flower)
+                : TweenAnimationBuilder<double>(
+                    key: ValueKey(('pollen', deal.moves, i)),
+                    duration: GameMotion.durationOf(context, _flowerGrowth),
                     tween: Tween(begin: 0, end: 1),
-                    builder: (_, value, _) => CustomPaint(
-                      painter: _Emblem(ElementTile.flower, value),
-                    ),
-                  )
-                : _markGlyph(ElementTile.flower),
+                    builder: (_, value, _) {
+                      if (pollinators.contains(i)) {
+                        return CustomPaint(
+                          painter: _Emblem(ElementTile.flower, value),
+                        );
+                      }
+                      final origin = pollinators.reduce(
+                        (a, b) =>
+                            deal.distance(i, a) <= deal.distance(i, b) ? a : b,
+                      );
+                      final flight = (value / .65).clamp(0.0, 1.0);
+                      final bloom = Curves.easeOutBack.transform(
+                        ((value - .65) / .35).clamp(0.0, 1.0),
+                      );
+                      return Transform.translate(
+                        offset:
+                            (at(origin) - at(i)) * (1 - flight) -
+                            Offset(0, pitch * .55 * math.sin(math.pi * flight)),
+                        child: Transform.scale(
+                          scale: .24 + .76 * bloom,
+                          child: flight < 1
+                              ? const DecoratedBox(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Color(0xffffb444),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Color(0xbfb84c19),
+                                        blurRadius: 6,
+                                      ),
+                                    ],
+                                  ),
+                                )
+                              : _markGlyph(ElementTile.flower),
+                        ),
+                      );
+                    },
+                  ),
           ),
         if (deal.level.knots.isNotEmpty || tied.isNotEmpty)
           Positioned.fill(
@@ -73,42 +101,6 @@ class _BoardMarks extends StatelessWidget {
       ],
     );
   }
-}
-
-class _GildedRim extends CustomPainter {
-  const _GildedRim();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final unit = size.width;
-    final rect = (Offset.zero & size).deflate(unit * .032);
-    final rim = RRect.fromRectAndRadius(rect, Radius.circular(unit * .14));
-    final pen = Paint()..style = PaintingStyle.stroke;
-    canvas.drawRRect(
-      rim,
-      pen
-        ..strokeWidth = unit * .062
-        ..color = const Color(0xff985719),
-    );
-    canvas.drawRRect(
-      rim,
-      pen
-        ..strokeWidth = unit * .043
-        ..shader = const LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: [
-            Color(0xffffef90),
-            Color(0xffef9b12),
-            Color(0xfffff8bb),
-            Color(0xffffc12b),
-            Color(0xffd5850a),
-          ],
-        ).createShader(rect),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_GildedRim oldDelegate) => false;
 }
 
 Widget _markGlyph(ElementTile tile) => switch (tile) {
@@ -426,7 +418,9 @@ class _Emblem extends CustomPainter {
 }
 
 class _CanalBed extends CustomPainter {
-  _CanalBed(this.deal, this.pitch);
+  _CanalBed(this.deal, this.pitch, [this.filling = const {}, this.phase = 1]);
+  final Set<int> filling;
+  final double phase;
   final ElementDeal deal;
   final double pitch;
 
@@ -446,7 +440,16 @@ class _CanalBed extends CustomPainter {
         return Path()..addPolygon(points.toList(), false);
       }
 
-      final water = channel(route.take(wet));
+      final fillingGate = filling.contains(route[wet - 1]) && phase < 1;
+      final water = channel(route.take(fillingGate ? wet - 1 : wet));
+      if (fillingGate) {
+        final tip = Offset.lerp(
+          center(route[wet - 2]),
+          center(route[wet - 1]),
+          phase,
+        )!;
+        water.lineTo(tip.dx, tip.dy);
+      }
       void stroke(Path p, double width, int color) {
         canvas.drawPath(
           p,
@@ -558,4 +561,212 @@ class _CanalIcon extends CustomPainter {
 
   @override
   bool shouldRepaint(_CanalIcon oldDelegate) => false;
+}
+
+class _Gilding extends StatelessWidget {
+  const _Gilding(
+    this.deal,
+    this.pitch, {
+    this.newGold = const [],
+    this.firing,
+    this.wave = 0,
+    this.falling = false,
+    this.motion = const AlwaysStoppedAnimation(1),
+  });
+  final List<int> newGold;
+  final ElementStroke? firing;
+  final int wave;
+  final bool falling;
+  final Animation<double> motion;
+  final ElementDeal deal;
+  final double pitch;
+
+  @override
+  Widget build(BuildContext context) {
+    final visible = {...deal.gilded};
+    var arriving = newGold;
+    final action = firing;
+    int? origin;
+    if (action != null) {
+      for (var i = 0; i < wave; i++) {
+        visible.addAll(deal.gildingWave(action, i));
+      }
+      arriving = falling
+          ? const []
+          : deal.gildingWave(action, wave).difference(visible).toList();
+      if (action.resolutions.isNotEmpty &&
+          (wave > 0 || action.kind != ElementMove.crackFire)) {
+        final shot = action.resolutions[wave];
+        origin = shot.origin ?? shot.echoOrigin;
+      }
+      visible.addAll(arriving);
+    }
+    final source = origin;
+    final delays = <int, double>{
+      for (final (i, cell) in arriving.indexed)
+        cell: source == null
+            ? .6 * i / arriving.length
+            : .085 * math.min(6, deal.distance(source, cell)),
+    };
+    Widget layer(double t) {
+      bool reached(int cell) =>
+          visible.contains(cell) && (delays[cell] ?? -1) < t;
+      Widget mark(int cell) {
+        final start = delays[cell];
+        final phase = start == null ? 1.0 : ((t - start) / .4).clamp(0.0, 1.0);
+        final index = phase < 1 ? arriving.indexOf(cell) : -1;
+        final from = source ?? (index > 0 ? arriving[index - 1] : cell);
+        final grid = deal.size;
+        final direction = Offset(
+          (grid.columnOf(from) - grid.columnOf(cell)).sign.toDouble(),
+          (grid.rowOf(from) - grid.rowOf(cell)).sign.toDouble(),
+        );
+        return Positioned(
+          key: ValueKey('gilded-${grid.cellLabel(cell)}'),
+          left: grid.columnOf(cell) * pitch,
+          top: grid.rowOf(cell) * pitch,
+          width: pitch,
+          height: pitch,
+          child: CustomPaint(
+            painter: _GoldLeaf(
+              cell,
+              connectionMask(grid, cell, reached),
+              phase,
+              direction,
+            ),
+          ),
+        );
+      }
+
+      return Stack(
+        children: [
+          for (final i in visible)
+            if (reached(i)) mark(i),
+        ],
+      );
+    }
+
+    if (arriving.isEmpty || MediaQuery.disableAnimationsOf(context)) {
+      return layer(1);
+    }
+    if (action != null) {
+      return AnimatedBuilder(
+        animation: motion,
+        builder: (_, _) => layer(motion.value),
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(('gilding', deal.moves)),
+      tween: Tween(begin: 0, end: 1),
+      duration: GameMotion.durationOf(
+        context,
+        const Duration(milliseconds: 800),
+      ),
+      builder: (_, t, _) => layer(t),
+    );
+  }
+}
+
+class _GoldLeaf extends CustomPainter {
+  const _GoldLeaf(this.cell, this.mask, this.phase, this.direction);
+  final int cell, mask;
+  final double phase;
+  final Offset direction;
+
+  static const _foil = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    colors: [
+      Color(0xffc3841b),
+      Color(0xfff4be42),
+      Color(0xffffe583),
+      Color(0xffd4971c),
+      Color(0xfff6c54a),
+      Color(0xffbd7916),
+    ],
+  );
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.scale(size.width / 100);
+    const rect = Rect.fromLTWH(0, 0, 100, 100);
+    canvas.clipRect(rect);
+    final start = rect.center + direction * 50;
+    final radius =
+        (rect.center + Offset(direction.dx.abs(), direction.dy.abs()) * 50)
+            .distance *
+        phase;
+    if (phase < 1) {
+      canvas.clipPath(
+        Path()..addOval(Rect.fromCircle(center: start, radius: radius)),
+      );
+    }
+    final paint = Paint()..color = const Color(0xfffff3cc);
+    canvas.drawRect(rect, paint);
+    for (var i = 0; i < 4; i++) {
+      if (mask & (1 << i) == 0) {
+        _edge(canvas, cell * 4 + i);
+      } else {
+        canvas.drawRect(
+          const Rect.fromLTWH(7, 0, 86, 1),
+          paint..color = const Color(0xfff3d387),
+        );
+      }
+      canvas.translate(100, 0);
+      canvas.rotate(math.pi / 2);
+    }
+    if (phase < 1) {
+      canvas.drawCircle(
+        start,
+        radius,
+        Paint()
+          ..color = const Color(0xffffd465)
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 9,
+      );
+    }
+    canvas.restore();
+  }
+
+  void _edge(Canvas canvas, int seed) {
+    final rng = math.Random(seed);
+    final edge = Path()..lineTo(0, 7);
+    for (var x = 1; x < 20; x++) {
+      edge.lineTo(x * 5, 5.5 + 3 * rng.nextDouble());
+    }
+    edge
+      ..lineTo(100, 7)
+      ..lineTo(100, 0)
+      ..close();
+    final foil = Paint()
+      ..shader = _foil.createShader(
+        Rect.fromLTWH(-35 * rng.nextDouble(), 0, 135, 8),
+      );
+    canvas.drawPath(edge, foil);
+    final flake = Paint()..color = const Color(0xffb97c1b);
+    canvas.drawRect(const Rect.fromLTWH(0, 0, 100, 1.5), flake);
+    for (var i = 0; i < 24; i++) {
+      final x = rng.nextDouble() * 100;
+      final y = rng.nextDouble() * 7 + 1;
+      flake.color = i.isEven
+          ? const Color(0xb0fff5b2)
+          : const Color(0x70b4700b);
+      canvas.drawPath(
+        Path()
+          ..moveTo(x, y)
+          ..lineTo(x + 2, y + 2.6)
+          ..lineTo(x + 2 + rng.nextDouble() * 7, y - 1)
+          ..close(),
+        flake,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_GoldLeaf old) =>
+      old.mask != mask ||
+      old.phase != phase ||
+      old.cell != cell ||
+      old.direction != direction;
 }

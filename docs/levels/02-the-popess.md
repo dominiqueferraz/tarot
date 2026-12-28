@@ -1,6 +1,6 @@
 # II · The Popess · 051–075
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -11,7 +11,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 053 | Normal | 25 | 29 coin, 2 knot, 1 mercury | `B6 G6 G8 B8 B6;A2` |
 | 054 | Hard | 17 | 15 sulfur, 15 cup, 1 mercury, 1 knot | `C2 D3 C4 B3 C2;D5 C5 B5` |
 | 055 | Normal | 31 | 5 salt, 13 coin, 1 knot, 1 mercury | `F3 E3 D3 C3;A8 B8 B7 C7` |
-| 056 | Normal | 24 | 7 salt, 10 sulfur, 1 knot, 34 gilding | `B4 B3 C3 D3;C3 C4 B4` |
+| 056 | Normal | 36 | 7 salt, 9 sulfur, 3 knot, 34 gilding | `A1 B1 B2 A2 A1;D5 C5 B5` |
 | 057 | Normal | 25 | 30 coin, 1 mercury, 1 shutter | `D6 C6 C7;C3 C2 D2 D1` |
 | 058 | Normal | 28 | owlet, 5 salt, 6 sulfur, 1 shutter | `G1 F1 F2;G3 G2 F2` |
 | 059 | Normal | 24 | 32 cup, 1 stone, 1 mercury | `A6;G4 H4 H5 G5 G4` |

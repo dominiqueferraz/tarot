@@ -30,6 +30,7 @@ ElementDeal board(
           'seed': 41,
           'goals': {'W': 40, if (sulfur) 'u': 8, mark: amount},
           if (sulfur) 'sulfurEvery': 4,
+          if (sulfur) 'sulfurLines': true,
           'moves': 24,
           'foolArrival': 0,
           'saltEvery': 0,
@@ -487,7 +488,7 @@ void main() {
   test('gilding leaves a covered square blocked', () {
     final d = board('gilding', true, 64);
     d.knots.add(2);
-    expect(d.play([0, 1]), isTrue);
+    expect(d.play([0, 1, 2]), isTrue);
     expect(d.gilded, contains(2));
     expect(d.covered(2), isTrue);
     expect(d.inspect([2, 3]), isNull);
@@ -518,12 +519,49 @@ void main() {
     final d = board('gilding', true, 64);
     expect(d.gilded, isEmpty);
     final sound = MarkSounds(d);
-    for (int i = 0; i < 64; i += 8) {
-      expect(d.play([i, i + 1]), isTrue);
-      expect(d.gilded.length, i + 8);
-    }
-    expect(d.progress[ElementTile.gilding], 64);
+    expect(d.play([0, 1, 9]), isTrue);
+    expect(d.gilded, {0, 1, 9});
     expect(sound.changes(d), [BoardSound.gold]);
+    final repeat = MarkSounds(d);
+    d.board[0] = d.board[1] = ElementTile.cup;
+    expect(d.play([1, 0]), isTrue);
+    expect(repeat.changes(d), isEmpty);
+    expect(d.progress[ElementTile.gilding], 3);
+    d.board[9] = d.board[10] = ElementTile.cup;
+    d.board[11] = ElementTile.blank;
+    expect(d.play([9, 10, 11]), isTrue);
+    expect(d.gilded, {0, 1, 9, 10, 11});
+  });
+  test('outlines gild only the traced edge, even on a suit sweep', () {
+    for (final (path, edge) in [
+      ([0, 3, 19, 16, 0], {0, 1, 2, 3, 8, 11, 16, 17, 18, 19}),
+      ([2, 20, 34, 16, 2], {2, 11, 20, 27, 34, 25, 16, 9}),
+    ]) {
+      final d = board('gilding', true, 64);
+      d.board[10] = ElementTile.salt;
+      expect(d.play(path), isTrue);
+      expect(d.gilded, edge);
+    }
+  });
+  test('gilding follows each blast after the cards fall', () {
+    final d = board('gilding', true, 64);
+    d.board[27] = ElementTile.cup2;
+    d.board[19] = ElementTile.cup3;
+    final action = d.inspect([27])!;
+    expect(action.cascades, isTrue);
+    final hits = {...action.firstImpact, ...action.waveImpact(1)};
+    expect(hits.difference(action.firstImpact), isNotEmpty);
+    expect(d.gilded, isEmpty);
+    expect(d.play([27]), isTrue);
+    expect(d.gilded, hits);
+    expect(d.progress[ElementTile.gilding], hits.length);
+  });
+  test('a spark does not gild untraced members of the group', () {
+    final d = board('gilding', true, 64, sulfur: true);
+    d.board[0] = d.board[2] = ElementTile.salt;
+    d.board[1] = ElementTile.sulfur;
+    expect(d.play([0, 1]), isTrue);
+    expect(d.gilded, {0, 1});
   });
   test('two distant flowers on a miss and none on a direct hit', () {
     ElementDeal grow() {

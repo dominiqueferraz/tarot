@@ -55,7 +55,7 @@ Result playBlind(
   var left = remaining(d);
   var misses = 0;
   var showSuggestions =
-      (d.facing.isNotEmpty || d.puzzle.id == '011') &&
+      (d.facing.isNotEmpty || d.puzzle.id == '011' || d.puzzle.id == '021') &&
       d.level.suggestions.isNotEmpty;
   while (!d.finished) {
     final view = visible(d, left, const {}, showSuggestions);

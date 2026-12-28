@@ -1,6 +1,6 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -16,7 +16,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 228 | Normal | 24 | squirrel, 4 copperOre, 5 sulfur, 1 ink, 21 cup | `B3 C3 C2 C1;D1 F1 F8 D8 D1` |
 | 229 | Normal | 30 | 3 lead, 39 coin, 2 stone, 1 cogwheel, 1 shutter, 13 sword | `G2 H3 G4 F3 G2;E4` |
 | 230 | Normal | 24 | 11 tin, 10 silver, 68 wand, 1 iron, 1 cogwheel | `B5 E5 E7 B7 B5;E5 D5 C5` |
-| 231 | Normal | 29 | 6 copperOre, 32 wand, 3 bell, 2 iron, 3 nugget, 47 gilding | `E4;E5 E4 F4 F3` |
+| 231 | Normal | 29 | 6 copperOre, 32 wand, 3 bell, 3 iron, 3 nugget, 47 gilding | `E4;G1 F1 F2 F3` |
 | 232 | Normal | 33 | 3 lead, 8 sulfur, 10 sword, 1 flower, 1 iron, 5 salt | `D2 C2 C1;E5` |
 | 233 | Normal | 31 | 11 sulfur, 5 salt, 13 coin, 1 shield, 1 mercury, 5 canal squares | `G4;C2 D2 D8 C8 C2` |
 | 234 | Normal | 36 | squirrel, 3 lead, 3 copperOre, 3 sword, 1 vine, 1 knot | `E8 D8 C8 C7 D7 D6 D5 E5 E4;B3 B4` |

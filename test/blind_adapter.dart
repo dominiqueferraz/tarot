@@ -173,7 +173,9 @@ View visible(
 ]) {
   final suggestion =
       showSuggestions &&
-          (d.facing.isNotEmpty || d.puzzle.id == '011') &&
+          (d.facing.isNotEmpty ||
+              d.puzzle.id == '011' ||
+              d.puzzle.id == '021') &&
           d.moves < d.level.suggestions.length
       ? d.level.suggestions[d.moves]
       : d.moves == 0 &&

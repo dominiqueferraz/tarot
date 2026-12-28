@@ -69,6 +69,8 @@ class ConnectedSprite extends CustomPainter {
       remaining != old.remaining;
 }
 
+const vineGrowth = Duration(milliseconds: 980);
+
 class ConnectedLayer extends StatelessWidget {
   const ConnectedLayer(
     this.artwork,
@@ -77,12 +79,13 @@ class ConnectedLayer extends StatelessWidget {
     this.cells,
     this.pitch, {
     this.loose = const {},
+    this.growing = const {},
     super.key,
   });
   final Artwork artwork;
   final Art art;
   final BoardSize grid;
-  final Set<int> cells, loose;
+  final Set<int> cells, loose, growing;
   final double pitch;
 
   @override
@@ -106,22 +109,65 @@ class ConnectedLayer extends StatelessWidget {
                     ),
               switchInCurve: Curves.easeOut,
               switchOutCurve: Curves.easeIn,
-              child: cells.contains(i) ? _sprite(i, sheet) : null,
+              child: cells.contains(i) ? _sprite(context, i, sheet) : null,
             ),
           ),
       ],
     );
   }
 
-  Widget _sprite(int i, ui.Image sheet) {
+  Widget _sprite(BuildContext context, int i, ui.Image sheet) {
     final variant = art == Art.connectedVine
         ? (grid.columnOf(i) + grid.rowOf(i)).isOdd
         : loose.contains(i);
     final frame = connectionMask(grid, i, cells.contains) + (variant ? 16 : 0);
-    return CustomPaint(
+    final sprite = CustomPaint(
       key: ValueKey(frame),
       size: Size.infinite,
       painter: ConnectedSprite(sheet, frame),
     );
+    if (art != Art.connectedVine || MediaQuery.disableAnimationsOf(context)) {
+      return sprite;
+    }
+    final source = growing.contains(i)
+        ? grid
+              .neighbours(i)
+              .where((c) => cells.contains(c) && !growing.contains(c))
+              .firstOrNull
+        : null;
+    final origin = source == null
+        ? Alignment.center
+        : Alignment(
+            (grid.columnOf(source) - grid.columnOf(i)).toDouble(),
+            (grid.rowOf(source) - grid.rowOf(i)).toDouble(),
+          );
+    return TweenAnimationBuilder<double>(
+      key: ValueKey(frame),
+      duration: GameMotion.durationOf(context, vineGrowth),
+      curve: Curves.easeInOut,
+      tween: Tween(begin: source == null ? 1 : 0, end: 1),
+      child: sprite,
+      builder: (_, progress, child) =>
+          ClipRect(clipper: _VineReveal(origin, progress), child: child),
+    );
   }
+}
+
+class _VineReveal extends CustomClipper<Rect> {
+  const _VineReveal(this.origin, this.progress);
+  final Alignment origin;
+  final double progress;
+
+  @override
+  Rect getClip(Size size) => origin.inscribe(
+    Size(
+      size.width * (origin.x == 0 ? 1 : progress),
+      size.height * (origin.y == 0 ? 1 : progress),
+    ),
+    Offset.zero & size,
+  );
+
+  @override
+  bool shouldReclip(_VineReveal old) =>
+      old.progress != progress || old.origin != origin;
 }

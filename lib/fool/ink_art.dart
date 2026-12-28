@@ -103,7 +103,7 @@ class _FlowingInkState extends State<FlowingInk>
     } else {
       motion.duration = GameMotion.durationOf(
         context,
-        const Duration(milliseconds: 1040),
+        const Duration(milliseconds: 1280),
       );
       motion.forward(from: 0);
     }
@@ -161,13 +161,17 @@ class InkPoolPainter extends CustomPainter {
     bool fresh(int i) => old != null && !old.stains.contains(i);
     double phase(double start, double end) =>
         Curves.easeInOut.transform(((t - start) / (end - start)).clamp(0, 1));
-    double arrival(int i) => fresh(i) ? phase(.19 + (i % 4) * .035, .84) : 1;
+    double arrival(int i) => fresh(i) ? phase(.33 + (i % 4) * .025, 1) : 1;
     for (final cell in pool.stains) {
       for (final next in grid.neighbours(cell)) {
         if (next <= cell || !pool.stains.contains(next)) continue;
         final target = fresh(cell) ? cell : next;
         final source = target == cell ? next : cell;
-        final reach = fresh(target) ? phase(0, .4) : 1.0;
+        final reach = fresh(source) && fresh(target)
+            ? phase(.5, .95)
+            : fresh(target)
+            ? phase(0, .4)
+            : 1.0;
         if (reach > 0) {
           _flow(
             canvas,

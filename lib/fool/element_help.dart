@@ -25,6 +25,7 @@ class _HelpMove {
     bellHits = deal.progress[ElementTile.bell] ?? 0;
     after = List.of(deal.board);
     afterVines = Set.of(deal.vines);
+    afterInk = InkPool(deal.size, deal.stains);
     afterFences = Set.of(deal.fences);
     afterRoots = Set.of(deal.rooted);
     afterPresses = Set.of(deal.presses);
@@ -42,6 +43,7 @@ class _HelpMove {
   late final PuzzleDefinition afterPuzzle;
   final ElementStroke stroke;
   final InkPool ink;
+  late final InkPool afterInk;
   final List<ElementTile> before;
   final Set<int> beforeVines;
   late final Set<int> afterVines;
@@ -291,6 +293,9 @@ class _HelpMove {
         if (!HelpMechanic.completedElements(puzzle).contains(topic)) continue;
         final deal = ElementDeal(puzzle);
         final candidates = [
+          if (topic == HelpMechanic.elementGilding &&
+              deal.level.suggestions.isNotEmpty)
+            ?deal.inspect(deal.level.suggestions.first),
           if (deal.lesson case final path?) ?deal.inspect(path),
           ...deal.options(traceDepth: 5),
         ];
@@ -477,9 +482,31 @@ class _ElementDemo extends StatelessWidget {
                         ),
                       ),
                     ),
+                    if (marks != null && marks.level.gilding)
+                      Positioned.fill(
+                        child: _Gilding(
+                          marks,
+                          pitch,
+                          firing: !landed && effects > 0 ? action : null,
+                          wave: index,
+                          falling: fall < 1,
+                          motion: AlwaysStoppedAnimation(phase),
+                        ),
+                      ),
                     if (marks != null && marks.level.canals.isNotEmpty)
                       Positioned.fill(
-                        child: CustomPaint(painter: _CanalBed(marks, pitch)),
+                        child: CustomPaint(
+                          painter: _CanalBed(
+                            marks,
+                            pitch,
+                            landed
+                                ? marks.filledCanalCells.difference(
+                                    move.beforeMarks!.filledCanalCells,
+                                  )
+                                : const {},
+                            settle,
+                          ),
+                        ),
                       ),
                     for (var y = window.top; y < window.bottom; y++)
                       for (var x = window.left; x < window.right; x++)
@@ -605,6 +632,9 @@ class _ElementDemo extends StatelessWidget {
                           grid,
                           vines,
                           pitch,
+                          growing: landed
+                              ? vines.difference(move.beforeVines)
+                              : const {},
                         ),
                       ),
                     if (move.beforeFences.isNotEmpty)
@@ -622,12 +652,14 @@ class _ElementDemo extends StatelessWidget {
                           ),
                         ),
                       ),
-                    if (!landed && move.ink.stains.isNotEmpty)
+                    if (move.ink.stains.isNotEmpty)
                       Positioned.fill(
                         child: CustomPaint(
                           painter: InkPoolPainter(
-                            move.ink,
+                            landed ? move.afterInk : move.ink,
                             pitch,
+                            previous: landed ? move.ink : null,
+                            motion: AlwaysStoppedAnimation(landed ? settle : 1),
                             origin: Offset(
                               -window.left * pitch,
                               -window.top * pitch,

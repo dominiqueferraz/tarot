@@ -39,12 +39,46 @@ The December 28 player reports concerned the second Fool, the placement animatio
 - The iPhone simulator and Android emulator both passed the alternate trace and 020 win. Widget tests covered English, Portuguese and Spanish, including reduced motion on the Portuguese win, and checked the post-reveal reward in all twelve chapters.
 - After combining the gauge lesson at `8d79de0` with these fixes, Flutter analysis and 16 focused tests passed, including the alternate opening, first missed roll, version 89 replay and chapter transitions. The iPhone simulator replay confirmed the gauge hint at the start of 020, one reserve copy and a single earned card at victory. The Android run above preceded the gauge change.
 - Repeat these checks when the hint, Knot, goal and refill changes are combined. This catalog still uses preset draws and has one Knot on each board. These checks do not validate the revised supply, targets or lesson timing.
+### Gilding review · version 93
+
+The December 28 playtest correction limits Gilding to the [trace and actual hits](../mechanics.md#playable-fool-prologue). It replaces full rows, columns, enclosed areas and remote suit matches. The same review requested visible spread and live introductions. A later review rejected the small corner diamond and requested cell fills or borders. Dominique selected study B with a suggestion of gold leaf along the outer border. See [coverage in motion](../product-requirements.md#one-scene-one-puzzle-state).
+
+Version 93 reserves a distinct save version for the Gilding correction. Separate goal, Knot and refill experiments used versions 91 and 92 for incompatible boards. This revision includes the [compatibility reset](../mechanics.md#moves-lives-and-progress) at `a849af6`. The previous coverage and supply remain available only for historical replay. The calibration uses the existing refill settings and seed pools. The three overlapping Gilding layouts at 056, 231 and 246 use the goal-minimum work’s additional obstacles. Check those layouts again with falling Knots, unrestricted adaptive draws and the revised Knot lesson.
+
+The [introduction tests](../../test/board_introductions_test.dart) locate the live bubbles at 013, 021, 029, 057, 086, 109, 149, 169, 189, 192 and 212 in English, Portuguese and Spanish. On 021 they exercise the suggested trace, a different legal trace and a cancelled touch. The Eight, Nine and Ten each accepted their suggested tap and another legal stroke. On 022 they check a later blast and on 212 they check two new Flowers, both with normal and reduced motion. On 026 the four guided moves leave 32 ungilded cells, two Salt and two Sulfur.
+
+The [campaign replays](../../test/element_campaign_test.dart) and [move-order checks](../../test/element_move_orders_test.dart) cover all 14 changed deals. Each winning entry gives paid moves and stars. A dash indicates no separate last-move fixture. The [companion routes](../../test/companion_replays.dart) used by the phone replay first clear 022 in 22 moves and 025 in 22 moves, both with three stars.
+
+| Deal | Clear | Alternate | Recovery | Loss | Last move | First / 256 | Holdout / 256 | Clear rate |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 021 | 13★★★ | 10★★★ | 27★★ | 36 | 36★ | 216 | 202 | 81.64% |
+| 022 | 16★★★ | 16★★★ | 17★★★ | 36 | 36★ | 209 | 197 | 79.30% |
+| 023 | 12★★★ | 15★★★ | 14★★★ | 31 | 31★ | 213 | 209 | 82.42% |
+| 025 | 22★★★ | 26★★ | 30★ | 34 | 34★ | 218 | 212 | 83.98% |
+| 026 | 14★★★ | 16★★★ | 14★★★ | 36 | 36★ | 256 | 256 | 100.00% |
+| 028 | 20★★★ | 17★★★ | 26★ | 32 | 32★ | 211 | 214 | 83.01% |
+| 031 | 12★★★ | 25★ | 17★★★ | 28 | 28★ | 201 | 213 | 80.86% |
+| 037 | 16★★★ | 15★★★ | 18★★★ | 33 | 33★ | 203 | 194 | 77.54% |
+| 056 | 19★★★ | 31★ | 31★ | 36 | 36★ | 196 | 189 | 75.20% |
+| 082 | 20★★★ | 19★★★ | 25★★ | 33 | 33★ | 209 | 219 | 83.59% |
+| 115 | 16★★★ | 16★★★ | 17★★★ | 26 | 26★ | 207 | 222 | 83.79% |
+| 126 | 10★★★ | 14★ | 13★ | 16 | — | 143 | 135 | 54.30% |
+| 231 | 19★★★ | 24★ | 24★ | 29 | — | 205 | 208 | 80.66% |
+| 246 | 9★★★ | 14★★★ | 21★ | 24 | — | 218 | 216 | 84.77% |
+
+The [campaign audit](../../test/element_play_calibration_test.dart) used two groups of 256 blind average players on the version 91 candidate before integrating the 019, 020 and save updates. All 14 Gilding deals met their bands. At 126, 18 moves gave 61.91% and 17 gave 56.25%. Keeping 16 with the revised opening gave 54.30%. The full check failed on four other deals, 042 (41.99%), 092 (98.83%), 163 (44.14%) and 254 (44.14%). None met the two-group threshold for a confirmed miss.
+
+All numeric goals on these 14 deals stayed at three or above across the tested pace settings. Five refill seeds produced identical first settled boards for the sampled moves on 021, 022, 025 and 026. Repeat this check after integrating random adaptive supply.
+
+The [phone replay](../../test/element_touch_replay.dart) matched painted cells to scored cells after each nonterminal move on all 14 deals. The revised 126 cleared in ten moves. Before combining branches, the iOS simulator showed the 021 hint and 212 pollen flight, and the Android emulator passed both interactions with the final border. With `a849af6`, Flutter analysis and 178 focused checks passed, including 019 and 020, the 021, 022 and 126 touch replays, historical saves and the compatibility reset. Physical sound, haptics and an on-device reset remain unchecked.
+
+The version 93 promotion run on `a849af6` repeated both groups with `dart test/blind_difficulty.dart --check`. It reproduced the table and all four unconfirmed misses across 260 levels. Flutter analysis, 28 blind-player tests, all 14 move-order checks and the phone replays passed. The broader run passed 730 checks and exposed a stale practice test that skipped 020 because it had a suggestion. The [rotation test](../../test/mechanic_rotation_test.dart) now checks that the reserve lesson itself offers Fool practice, as the [schedule](../campaign.md#playable-fool-schedule) specifies. The corrected rotation and reserve suites passed 310 checks.
 
 ### Integration checks
 
 - [x] On `codex/campaign-compatibility` based on `288916a` (board 90), Flutter analysis and all 62 tests in `campaign_compatibility_test.dart` and `resume_deal_test.dart` passed. Checked current checkpoints across all 260 puzzles, older formats and versions, a missing version between deals, retained settings and repeat launch using simulated preferences. The earlier run on `8d79de0` included the Arcana reserve suite and passed all 339 tests. Device upgrades and the combined board revision remain unchecked.
 
-- [ ] Preserve version 90 as the Salt revision. Goal minimum, Knot lesson, intro hints and random refills independently use 91. Assign a distinct version to the combined incompatible revision. Verify the [compatibility reset](../mechanics.md#moves-lives-and-progress) on device from both an unfinished deal and the Path. Play 001, reopen and check compatible resume and retry.
+- [ ] Version 90 is the Salt revision. Use a new version after combining the goal, Knot and refill work with version 93. Verify the [compatibility reset](../mechanics.md#moves-lives-and-progress) on device from both an unfinished deal and the Path. Play 001, reopen and check compatible resume and retry.
 - [ ] Recheck the [Fool lessons](00-the-fool.md#teaching-and-practice) after combining layouts, goals and refill changes. Revalidate required gestures across fresh draws on 001, 005 and 026. On 019, moving a Knot can change the shuffle and remove the practice diamond. Verify that the intended exercise remains available and the hint follows its actual coordinates. Check optional follow-ups on the board actually dealt.
 - [ ] Recount all live and pace-adjusted targets, including obstacles. Verify enough reachable units, matching preview and tray, progress and completion. Check every affected debut, practice deal and later wave through the app.
 - [ ] Run the [blind-player and campaign checks](../product-requirements.md#level-validation) on the combined version. Rerun both cohorts across all 260 deals with adaptive play. Record shortcuts, residual misses, device checks and gaps separately from the [version 90 results](spreading-boards.md#calibration).

@@ -1,6 +1,6 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 88
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -11,7 +11,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 123 | Normal | 28 | 9 sulfur, 32 wand, 2 iron, 18 cup | `C3 D3 D2;E5 E6 F6` |
 | 124 | Normal | 34 | 5 salt, 13 wand, 1 mercury, 1 knot, 13 cup | `B1;D3 D4 E4` |
 | 125 | Normal | 31 | 4 vine, 5 salt, 13 sword, 13 cup | `B2 G2 G7 B7 B2;B3 A3 A4 A5 B5` |
-| 126 | Hard | 16 | 10 salt, 10 tin, 10 copperOre, 45 gilding, 10 cup | `B1 E1 E3 B3 B1;C1 C2` |
+| 126 | Hard | 16 | 10 salt, 10 tin, 10 copperOre, 45 gilding, 10 cup | `B1 E1 E3 B3 B1;C1 B1` |
 | 127 | Normal | 24 | 50 wand, 1 vine | `C1 D2 C3 B2 C1;D6` |
 | 128 | Normal | 24 | elephant, 17 sulfur, 15 tin, 1 shutter, 55 sword | `A6 B6 B7 A7 A6;B7` |
 | 129 | Normal | 24 | 11 copperOre, 10 sulfur, 18 coin, 3 bell, 1 mercury | `D7 D6 E6 E5 E4;H2 H1 G1` |

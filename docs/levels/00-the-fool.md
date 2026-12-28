@@ -1,6 +1,6 @@
 # The Fool · 001–024
 
-## Playable deals · version 88, updated for 011 in version 90
+## Playable deals · version 93
 
 See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
 
@@ -26,9 +26,9 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 018 | Normal | 34 | 13 salt, 15 coin, 1 knot | `C6 H6 H7 C7 C6;D1 D2 D3` |
 | 019 | Normal | 36 | 7 salt, 1 knot | `A2;C3 D4 C5 B4 C3` |
 | 020 | Normal | 36 | 11 salt, 1 knot, 12 wand | `F7 G7;D2 G2 G3 D3 D2` |
-| 021 | Normal | 36 | 14 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
-| 022 | Normal | 25 | puppy, 10 salt, 42 gilding | `E3 E2 D2 D3 C3;B4 C5 B6 A5 B4` |
-| 023 | Normal | 24 | 12 salt, 43 gilding | `F5 E5 D5;E5` |
+| 021 | Normal | 36 | 10 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
+| 022 | Normal | 36 | puppy, 9 salt, 42 gilding | `E3 E2 D2 D3 C3;F3 F4 G4` |
+| 023 | Normal | 31 | 7 salt, 43 gilding | `C1 F1 F2 C2 C1;D1 F3 D5 B3 D1` |
 | 024 | Hard | 18 | 12 salt, 1 knot | `E2;D1 E1 F1 F2 F3` |
 
 ### 011 · The Crossing
@@ -58,7 +58,7 @@ Trace F7–G7 to bring a Wand to G3. Close D2–G2–G3–D3–D2 to sweep Wands
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | After the required shuffle, check any suggested diamond against the live board. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
-| 021 · The Landing Light | Show Gilding on a trace. Compare a shape edge, an untouched interior cell, a distant suit match and a later blast. Inspect the selection over an already gilded cell. |
+| 021 · The Landing Light | Suggest E2–D2–D3. This leaves 45 cells and 10 Salt. Starting at A1–A2 instead leaves 46 cells and 10 Salt. Compare a shape edge, an untouched interior cell, a distant suit match and a later blast. Inspect the selection over an already gilded cell. |
 | 022 · Slack Water | Leave the returning puppy board free of the old gauge prompt. |
 
 ## Earlier design and playtests

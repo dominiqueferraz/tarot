@@ -151,6 +151,36 @@ class _Grid {
   }
 }
 
+Set<int> gildingEstimate(
+  View view,
+  List<int> path,
+  Set<int> affected, {
+  List<int>? perimeter,
+}) {
+  final board = view.board, size = view.size;
+  final first = board[path.first];
+  final reach = <int>{
+    if (perimeter != null)
+      ...perimeter
+    else if (first.pip || first.traceableElement || first == Tile.elastic)
+      ...path
+    else if (first.numbered ||
+        first == Tile.lovers ||
+        first == Tile.antimony ||
+        first.popess ||
+        first == Tile.strength)
+      ...affected,
+  };
+  for (final cell in affected) {
+    if (board[cell].numbered && cell != path.first) {
+      reach.addAll(blastEstimate(view, cell, cell, estimate: true));
+    }
+  }
+  return reach
+      .where((i) => board[i] != Tile.water && !size.gilded.contains(i))
+      .toSet();
+}
+
 Set<int> blastEstimate(View view, int origin, int i, {required bool estimate}) {
   final size = view.size, t = view.board[i];
   final hits = {i};
@@ -602,7 +632,7 @@ final class BlindPlayer {
       List<int> path,
       Iterable<int> hits, {
       double setup = 0,
-      bool shape = false,
+      List<int>? perimeter,
       bool diamond = false,
       bool demonstrated = false,
       int challenge = 0,
@@ -614,6 +644,7 @@ final class BlindPlayer {
       )) {
         return;
       }
+      final shape = perimeter != null;
       final advanced =
           challenge > 0 ||
           board[path.first].numbered ||
@@ -659,7 +690,12 @@ final class BlindPlayer {
       final pressing =
           noticed &&
           !lapse &&
-          (size.canalGates.any(hits.contains) ||
+          (size.gilding &&
+                  view.goals.containsKey(Tile.gilding) &&
+                  (perimeter ?? (board[path.first].numbered ? hits : path)).any(
+                    (i) => !size.gilded.contains(i) && board[i] != Tile.water,
+                  ) ||
+              size.canalGates.any(hits.contains) ||
               size.flowers.any(hits.contains) ||
               size.stains.length >= 16 && size.stains.any(hits.contains) ||
               size.shutters.any(hits.contains) ||
@@ -699,27 +735,14 @@ final class BlindPlayer {
       if (size.canalGates.isNotEmpty && focus.contains(Tile.canal)) {
         value += 9 * size.canalGates.where(affected.contains).length;
       }
-      if (size.gilding && focus.contains(Tile.gilding)) {
-        final reach = {...affected};
-        if (!shape) {
-          for (var i = 1; i < path.length; i++) {
-            final a = path[i - 1], b = path[i];
-            if (size.rowOf(a) == size.rowOf(b)) {
-              for (var x = 0; x < size.columns; x++) {
-                reach.add(size.cellAt(x, size.rowOf(a))!);
-              }
-            }
-            if (size.columnOf(a) == size.columnOf(b)) {
-              for (var y = 0; y < size.rows; y++) {
-                reach.add(size.cellAt(size.columnOf(a), y)!);
-              }
-            }
-          }
-        }
-        final fresh = reach
-            .where((i) => board[i] != Tile.water && !size.gilded.contains(i))
-            .length;
-        value += fresh * 1.7;
+      if (size.gilding && view.goals.containsKey(Tile.gilding)) {
+        final fresh = gildingEstimate(
+          view,
+          path,
+          affected,
+          perimeter: perimeter,
+        ).length;
+        value += fresh * (focus.contains(Tile.gilding) ? 1.7 : .8);
       }
       for (final i in affected) {
         if (size.facing.containsKey(i) ||
@@ -857,7 +880,7 @@ final class BlindPlayer {
               tile == Tile.wild && c.contains(i))
             i,
       };
-      consider(path, hits, shape: true, diamond: shape.diamond);
+      consider(path, hits, perimeter: shape.edge, diamond: shape.diamond);
     }
     final w = size.columns;
     void considerCard(int origin, int i) {

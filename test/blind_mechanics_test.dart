@@ -35,6 +35,24 @@ void main() {
         '${file == 'ranks' ? 'rank' : ''}${row.first}': int.parse(row[1]),
   };
 
+  test('the first gilding hint and visible coverage match the board', () {
+    final deal = ElementDeal(puzzles[20]);
+    final view = visible(deal);
+    final path = deal.level.suggestions.single;
+    expect(view.hint, path);
+    expect(view.optional, isTrue);
+    expect(gildingEstimate(view, path, {...path, 0}), path.toSet());
+    expect(deal.play(path), isTrue);
+    final next = visible(deal);
+    expect(next.size.gilded, path.toSet());
+    expect(gildingEstimate(next, path, const {}), isEmpty);
+    final edge = [0, 1, 2, 9, 16, 15, 14, 7];
+    expect(
+      gildingEstimate(view, [0, 2, 16, 14, 0], {...edge, 8}, perimeter: edge),
+      edge.toSet(),
+    );
+  });
+
   test('the visible vocabulary agrees with the engine for every piece', () {
     final deal = ElementDeal(puzzles.last);
     final elements = File('docs/levels/mechanics.csv')

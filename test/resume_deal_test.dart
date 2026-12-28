@@ -49,6 +49,7 @@ void main() {
     86,
     88,
     89,
+    90,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -161,6 +162,7 @@ void main() {
             legacyGoalSupply: version < 86,
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
+            legacyGilding: version <= 90,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
             legacyObstacleHits: version < 82,
