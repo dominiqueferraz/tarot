@@ -25,7 +25,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 017 | Hard | 20 | puppy, 6 salt, 1 knot | `G1 F1 E1 E2 D2;F3 F2` |
 | 018 | Normal | 34 | 13 salt, 15 coin, 1 knot | `C6 H6 H7 C7 C6;D1 D2 D3` |
 | 019 | Normal | 36 | 7 salt, 1 knot | `A2;C3 D4 C5 B4 C3` |
-| 020 | Normal | 36 | 11 salt, 1 knot, 12 wand | `D2 F4 D6 B4 D2;D3 D4 D5 C5 C4` |
+| 020 | Normal | 36 | 11 salt, 1 knot, 12 wand | `F7 G7;D2 G2 G3 D3 D2` |
 | 021 | Normal | 36 | 14 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
 | 022 | Normal | 25 | puppy, 10 salt, 42 gilding | `E3 E2 D2 D3 C3;B4 C5 B6 A5 B4` |
 | 023 | Normal | 24 | 12 salt, 43 gilding | `F5 E5 D5;E5` |
@@ -40,6 +40,12 @@ The [reference replay](../../test/element_replays.dart) follows both hints, take
 The [move-order checks](../../test/element_move_orders_test.dart) found a winning alternative for each of the ten free decisions. Playing G2–G3–F3–F4–G4 before D5–D6–C6 wins in 15 moves. The reverse order wins in 20. The [campaign audit](spreading-boards.md#calibration) recorded a median of 24 moves among wins. Three simulated losses lacked Wands and one lacked Salt.
 
 The 17-move route passed on the Tarot Duo Tests iPhone simulator with the English engraved deck, from preview through the countdown and back to the Path. Both runs held and cancelled B3–C3 before committing it. The reduced-motion run muted effects. The normal-motion run disabled haptics. A phone-sized Android widget replay checked the Salt animation frames. Sound and vibration on physical hardware remain unverified.
+
+### 020 · The Mooring
+
+The December 28 playtest request moved the [reserve lesson](../mechanics.md#arcana-reserve) from 022 to the deal immediately after earning the Fool. The gauge could already charge here. The change moves the optional example, the first missed draw explanation and guide recovery together. It leaves the unlock, rewards and move budget unchanged.
+
+Trace F7–G7 to bring a Wand to G3. Close D2–G2–G3–D3–D2 to sweep Wands and fire the Three at E5. The [reserve replay](../../test/element_replays.dart) uses two moves for the example and another 15 to win three stars. A different opening dismisses the suggestion. The independent clear takes 22 moves. Slack Water at 022 now leaves the player to choose between leading the puppy and making a shape.
 
 ## Teaching and practice
 

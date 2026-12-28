@@ -460,7 +460,7 @@
   "elementFirstSpark": "Ligue Sal e Enxofre. O fogo atinge cada peça conectada uma vez.",
   "reserveTitle": "Reserva de Arcanos",
   "reserveRule": "Feche figuras ou inicie reações em cadeia para carregar o medidor. Cadeias longas carregam mais rápido. Quando você ganha um trunfo, ele vai para a reserva e o medidor esvazia.",
-  "reserveSetup": "Ligue estes dois Paus para preparar um retângulo.",
+  "reserveSetup": "Para carregar o medidor, comece com este traço.",
   "reserveCascade": "Feche o retângulo de Paus. A reação em cadeia carrega o medidor e pode render o Louco.",
   "reserveMiss": "Sua chance aumentou. O medidor cheio garante uma carta.",
   "reserveAward": "Toque no medidor para usar um trunfo em um símbolo de naipe aleatório.",

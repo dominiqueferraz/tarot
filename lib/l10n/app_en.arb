@@ -462,7 +462,7 @@
   "@reserveEarned": {"placeholders": {"card": {"type": "String"}}},
   "reserveTitle": "Arcana reserve",
   "reserveRule": "Close shapes or start chains to charge the gauge. Longer chains charge it faster. When you earn a trump, it goes into your reserve and the gauge empties.",
-  "reserveSetup": "Trace these two Wands to set up a rectangle.",
+  "reserveSetup": "To charge the gauge, start with this trace.",
   "reserveCascade": "Close the Wands rectangle. The cascade charges the gauge for a chance to earn the Fool.",
   "reserveMiss": "Your chance grew. A full gauge guarantees a card.",
   "reserveAward": "Tap the gauge to use a trump on a random suit pip.",

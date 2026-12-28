@@ -48,11 +48,13 @@ void main() {
     File('assets/puzzles/elements.json').readAsStringSync(),
   );
   final foundry = catalog.puzzles.firstWhere((p) => p.id == '041');
-  final slackWater = catalog.puzzles.firstWhere(
-    (p) => p.id == ArcanaReserve.debut,
+  final mooring = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
+  final slackWater = catalog.savedDealPuzzle(
+    catalog.puzzles.firstWhere((p) => p.id == '022'),
+    80,
   );
   ElementStroke strongCascade() {
-    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final deal = ElementDeal(slackWater);
     for (final cell in ['A1', 'B1', 'C1', 'D1']) {
       deal.board[deal.size.parseCell(cell)] = ElementTile.cup2;
     }
@@ -60,19 +62,34 @@ void main() {
   }
 
   ElementStroke smallCascade() {
-    final d = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final d = ElementDeal(slackWater);
     d.board[d.size.parseCell('A1')] = ElementTile.cup2;
     d.board[d.size.parseCell('B1')] = ElementTile.cup2;
     return d.inspect([d.size.parseCell('A1')])!;
   }
 
-  ElementStroke suggestedCascade() {
-    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+  ElementStroke suggestedCascade({int? seed}) {
+    final deal = ElementDeal(mooring, refillSeed: seed);
     final routes = deal.level.suggestions;
     expect(routes, hasLength(2));
+    expect(deal.inspect(routes.first)!.kind, ElementMove.trace);
+    expect(ArcanaReserve.gain(deal.inspect(routes.first)!), 0);
     expect(deal.play(routes.first), isTrue);
+    expect(deal.board[routes.last.first], ElementTile.wand);
     return deal.inspect(routes.last)!;
   }
+
+  test('the deal after the Fool teaches a charge on every refill', () {
+    final fool = catalog.puzzles.singleWhere((p) => p.awardsFool);
+    expect(catalog.next(fool), mooring);
+    expect(mooring.elements.guide, isEmpty);
+    for (final seed in [null, ...List.generate(64, (i) => i)]) {
+      final stroke = suggestedCascade(seed: seed);
+      expect(stroke.kind, ElementMove.rectangle);
+      expect(stroke.cascades, isTrue);
+      expect(ArcanaReserve.gain(stroke), 9, reason: 'seed $seed');
+    }
+  });
 
   test('only winning commits charge and new stock across deals', () async {
     var saved = ['27', '1', '0'];
@@ -191,7 +208,7 @@ void main() {
   });
 
   test('gauge odds stay fixed through all 22 unlocks', () {
-    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final deal = ElementDeal(slackWater);
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final shape = deal.inspect(
       'B2 C2 C3 B3 B2'.split(' ').map(deal.size.parseCell).toList(),
@@ -509,7 +526,6 @@ void main() {
     () {
       final setup = suggestedCascade();
       final strong = strongCascade();
-      expect(slackWater.id, '022');
       expect(setup.kind, ElementMove.rectangle);
       expect(ArcanaReserve.gain(smallCascade()), 4.5);
       expect(ArcanaReserve.gain(setup), 9);
@@ -538,7 +554,7 @@ void main() {
   });
 
   test('ordinary shapes average about eight rolls per award', () {
-    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final deal = ElementDeal(slackWater);
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final shape = deal.inspect(
       'B2 C2 C3 B3 B2'.split(' ').map(deal.size.parseCell).toList(),
@@ -556,7 +572,7 @@ void main() {
   });
 
   test('a square and a targetless diamond each charge the gauge once', () {
-    final deal = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final deal = ElementDeal(slackWater);
     deal.board.fillRange(0, deal.board.length, ElementTile.wand);
     final reserve = ArcanaReserve(random: _HighestRoll());
     for (final (move, path, chance) in [
@@ -582,7 +598,7 @@ void main() {
       save: (state) async => saved = state,
     );
     final reserve = restore();
-    final simple = ElementDeal(catalog.savedDealPuzzle(slackWater, 80));
+    final simple = ElementDeal(slackWater);
     final path = simple.level.suggestions.first;
     expect(reserve.resolve(simple.inspect(path)!, [ElementTile.fool]), isNull);
     expect(reserve.resolve(stroke, []), isNull);

@@ -460,7 +460,7 @@
   "elementFirstSpark": "Une Sal y Azufre. El fuego alcanza una vez cada pieza conectada.",
   "reserveTitle": "Reserva de Arcanos",
   "reserveRule": "Cierra figuras o inicia reacciones en cadena para cargar el medidor. Las cadenas largas lo cargan más rápido. Cuando ganas un triunfo, pasa a tu reserva y el medidor se vacía.",
-  "reserveSetup": "Une estos dos Bastos para preparar un rectángulo.",
+  "reserveSetup": "Para cargar el medidor, empieza con este trazo.",
   "reserveCascade": "Cierra el rectángulo de Bastos. La reacción en cadena carga el medidor y puede darte el Loco.",
   "reserveMiss": "Tu probabilidad ha subido. El medidor lleno garantiza una carta.",
   "reserveAward": "Toca el medidor para usar un triunfo en un símbolo de palo al azar.",

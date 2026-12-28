@@ -235,7 +235,7 @@ void main() {
     expect(() => view.hint!.clear(), throwsUnsupportedError);
     expect(deal.play(view.hint!), isTrue);
     expect(visible(deal).hint, isNull);
-    expect(visible(ElementDeal(puzzles[21])).hint, isNull);
+    expect(visible(ElementDeal(puzzles[19])).hint, isNull);
   });
 
   test('a taught fill transfers to new cells, suits and ranks within the attention limit', () {

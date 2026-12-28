@@ -370,15 +370,14 @@ void main() {
     }
   });
 
-  test('the reserve suggestion cascades with the puppy in play', () {
+  test('the puppy board keeps its cascade without repeating the gauge lesson', () {
     final deal = open(22);
-    final steps = deal.level.suggestions;
-    expect(steps, hasLength(2));
-    expect(deal.play(steps.first), isTrue);
-    final rectangle = deal.inspect(steps.last)!;
+    expect(deal.level.suggestions, isEmpty);
+    final route = path(deal, 'A2 D2 D3 A3 A2');
+    final rectangle = deal.inspect(route)!;
     expect(rectangle.kind, ElementMove.rectangle);
     expect(rectangle.resolutions, hasLength(2));
-    expect(deal.play(steps.last), isTrue);
+    expect(deal.play(route), isTrue);
     expect(deal.animalCell, isNotNull);
   });
 

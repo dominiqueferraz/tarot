@@ -275,7 +275,44 @@ void main() {
     );
   });
 
-  testWidgets('022 points the first missed roll hint at the gauge', (
+  testWidgets('020 accepts another opening under the gauge hint', (tester) async {
+    final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
+    final s = lookupAppLocalizations(const Locale('en'));
+    final reserve = ArcanaReserve();
+    await tester.pumpWidget(
+      TarotSquaredApp(
+        catalog: catalog,
+        artwork: art,
+        initialLanguage: 'en',
+        unlockedPuzzle: puzzle.id,
+        reserve: reserve,
+      ),
+    );
+    await openPhase(tester, puzzle.id);
+    expect(find.text(s.reserveSetup), findsOneWidget);
+    final board = tester.getRect(find.byKey(const Key('element-board')));
+    final pitch = board.width / puzzle.size.columns;
+    final start = board.topLeft + Offset(6.5 * pitch, .5 * pitch);
+    final held = await tester.startGesture(start);
+    await tester.pump();
+    expect(find.text(s.reserveSetup), findsNothing);
+    await held.cancel();
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel(s.movesRemaining(puzzle.limit)), findsOneWidget);
+    final trace = await tester.startGesture(start);
+    await trace.moveTo(start + Offset(0, pitch));
+    await trace.up();
+    await tester.pumpAndSettle();
+    expect(
+      find.bySemanticsLabel(s.movesRemaining(puzzle.limit - 1)),
+      findsOneWidget,
+    );
+    expect(find.text(s.reserveSetup), findsNothing);
+    expect(find.text(s.reserveCascade), findsNothing);
+    expect(reserve.chance, 0);
+  });
+
+  testWidgets('020 points the first missed roll hint at the gauge', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -334,10 +371,10 @@ void main() {
       tester,
     ) async {
       final data = jsonDecode(catalogSource) as Map;
-      final slackWater =
-          (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
-      slackWater.remove('companion');
-      slackWater['moves'] = moves;
+      final mooring = (data['puzzles'] as List).singleWhere(
+        (p) => p['id'] == ArcanaReserve.debut,
+      ) as Map;
+      mooring['moves'] = moves;
       await checkArcanaReserve(
         tester,
         reducedMotion: true,
@@ -757,8 +794,8 @@ void main() {
       13: [HelpMechanic.elementKnot],
       16: [HelpMechanic.elementDiamond],
       19: [HelpMechanic.elementFool],
+      20: [HelpMechanic.arcanaReserve],
       21: [HelpMechanic.elementGilding],
-      22: [HelpMechanic.arcanaReserve],
       26: [HelpMechanic.elementSulfur, HelpMechanic.elementSpark],
       29: [HelpMechanic.elementStone],
       34: [HelpMechanic.elementFour],

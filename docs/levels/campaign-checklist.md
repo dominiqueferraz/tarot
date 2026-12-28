@@ -22,6 +22,14 @@ The player explicitly confirmed falling Knots, the scope of the numeric minimum,
 
 Counts above use only the active `puzzles` array, excluding saved overrides. Count each value below three in `goals` once and each affected deal once. Count seed lists by nonempty `refillSeeds`. Use the [mechanic plan](mechanic-plan.csv) to cross-check board coverage.
 
+### Gauge lesson on 020 · December 28
+
+Branch `codex/gauge-020` on `bafc726`, board version 90. The [lesson](00-the-fool.md#020--the-mooring) charged nine percentage points before the draw on 64 sampled seeds at each of ten paces. Each pace produced 12 distinct boards after the first trace. Standard pace left 34 moves, all 11 Salt, the Knot and one or two Wands. Cancelling spent nothing. Opening with G1–G2 instead spent one move and dismissed the lesson.
+
+The Tarot iPad Tests simulator on iOS 27.0 passed the first missed draw hint and the Fool award, placement and shuffle. The Flutter checks covered both first draws, spending the Fool, losing and retrying, reduced motion, English, Portuguese and Spanish, playing ahead without the Fool, reopening a version 89 save twice and restarting. Engraved replays returned to the Path after 020 and 022. The blind tests passed before sampling 001–022. Average clears were 197 and 196 of 256 on 020 and 206 and 218 on 022. These runs omit the reserve. Beginner clears fell from 128 of 128 on 019 to 86 on 020. Of the 42 losses, 41 left Salt and one left Wands. Review this drop in playtests.
+
+The one-Knot target and restricted refill pool still belong to this baseline. Testing the separate three-Knot layout with this engine confirmed both suggested moves across 64 draws. Recheck after combining the goal minimum, falling Knots and unrestricted adaptive refills. The separate victory reward work and physical sound and haptics remain unverified here.
+
 ### Integration checks
 
 - [ ] Preserve version 90 as the Salt revision. The goal, Knot, Gilding and refill branches independently reused that number during development. Reconcile their migrations before promotion. Prove that older saves retain their own counters, gravity, marks, refill sequence and reserve through a second save and restart. Verify fresh rules on retry.

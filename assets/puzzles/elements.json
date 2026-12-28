@@ -40316,6 +40316,10 @@
       "id": "020",
       "scene": "sharedBerth",
       "textKey": "mooring",
+      "suggestions": [
+        "F7 G7",
+        "D2 G2 G3 D3 D2"
+      ],
       "board": [
         "S_S_WSWO",
         "WWCWOSWO",
@@ -40421,10 +40425,6 @@
       },
       "scene": "acrossTheWeir",
       "textKey": "slackWater",
-      "suggestions": [
-        "F2 F1 E1",
-        "A2 D2 D3 A3 A2"
-      ],
       "board": [
         "CSWC_O_",
         "WOaWWOa",

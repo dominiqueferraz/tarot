@@ -88,7 +88,7 @@ void main() {
     ),
   );
   testWidgets(
-    '022 points the first missed roll hint at the gauge',
+    '020 points the first missed roll hint at the gauge',
     (tester) => checkArcanaReserve(tester, miss: true),
   );
   testWidgets(
