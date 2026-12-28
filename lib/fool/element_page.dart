@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../artwork.dart';
 import '../campaign/cascade_audio.dart';
+import '../campaign/fool_journey.dart' show FragmentReward;
 import '../diagnostics/board_metrics.dart';
 import '../diagnostics/touch_trace.dart';
 import '../dialogs.dart';
@@ -269,7 +270,7 @@ class ElementPage extends StatefulWidget {
   final ValueChanged<BoardNote>? onSound;
   final Duration Function()? musicPosition;
   final Future<void> Function(BuildContext)? reward;
-  final Widget? fragmentReward;
+  final FragmentReward? fragmentReward;
   final ArcanaReserve? reserve;
   final List<ElementTile> earnedArcana;
   @override
@@ -1339,6 +1340,7 @@ class _ElementPageState extends State<ElementPage>
       final s = AppLocalizations.of(context)!;
       if (deal.won && widget.reward != null) await widget.reward!(context);
       if (!mounted) return;
+      final fragmentReward = deal.won ? widget.fragmentReward : null;
       final chapter = ChapterTheme.of(context);
       final retry = await showDeckDialog<bool>(
         context: context,
@@ -1376,9 +1378,10 @@ class _ElementPageState extends State<ElementPage>
                   'assets/art/bridge-crossing.webp',
                   semanticLabel: s.bridgeCartCrossed,
                 ),
-              if (deal.won) ?widget.fragmentReward,
-              for (final award in awards) _awardSummary(s, award),
-              if (_wheelLesson case final card?) _awardLesson(s, card),
+              ?fragmentReward,
+              for (final award in awards)
+                if (award != fragmentReward?.completedCard)
+                  _awardSummary(s, award),
               if (!deal.won) LifeStatus(lives: widget.lives, inDialog: true),
             ],
           ),

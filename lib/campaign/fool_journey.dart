@@ -284,7 +284,16 @@ class _TrumpCard extends StatelessWidget {
 }
 
 class FragmentReward extends StatelessWidget {
-  const FragmentReward(this.card, this.fragment, this.earned, {super.key});
+  const FragmentReward(this.card, this.fragment, this.earned, {super.key})
+    : complete = false;
+
+  FragmentReward.complete(this.card, {super.key})
+    : fragment = null,
+      earned = FoolFragment.values.toSet(),
+      complete = true;
+
+  final bool complete;
+  DisplayCard? get completedCard => complete ? card : null;
 
   final DisplayCard card;
   final FoolFragment? fragment;
@@ -301,16 +310,20 @@ class FragmentReward extends StatelessWidget {
         children: [
           SizedBox(
             width: 80,
-            child: _JourneyCard(
-              card: card,
-              earned: earned,
-              highlight: fragment,
-              animate: fragment != null,
-            ),
+            child: complete
+                ? DisplayCardFace(card: card)
+                : _JourneyCard(
+                    card: card,
+                    earned: earned,
+                    highlight: fragment,
+                    animate: fragment != null,
+                  ),
           ),
           Expanded(
             child: Text(
-              fragment == null
+              complete
+                  ? strings.journeyEarned
+                  : fragment == null
                   ? strings.journeyKeepPlaying
                   : strings.journeyFragmentFound,
               textAlign: TextAlign.center,

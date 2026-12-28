@@ -30,11 +30,15 @@ The Tarot iPad Tests simulator on iOS 27.0 passed the first missed draw hint and
 
 The one-Knot target and restricted refill pool still belong to this baseline. Testing the separate three-Knot layout with this engine confirmed both suggested moves across 64 draws. Recheck after combining the goal minimum, falling Knots and unrestricted adaptive refills. The separate victory reward work and physical sound and haptics remain unverified here.
 
-### 019 playtest follow-up
+### 019 and 020 playtest follow-up
 
-The December 28 player report concerned the second Fool. These checks cover the interface on board version 90 at `bafc726` with the changes in `codex/optional-fool`.
+The December 28 player reports concerned the second Fool, the placement animation at victory and a duplicate message beneath the earned card. These checks cover the interface on board version 90 at `bafc726` with the changes in `codex/optional-fool`.
 
 - On 019, the opening tap remained required. The suggested diamond left two Salt and one Knot with 34 moves. A trace worked with the second Fool still available, followed by a successful tap on him. Immediate use also worked. The original hint could reappear after a lift or cancellation. It now stays dismissed. The reported rejection of a legal trace could not be reproduced.
+- On 020, a closing Fool award left one copy after reloading the reserve. The win showed the [earned card](../product-requirements.md#the-play-surface) once, without the placement demonstration or another line for the Fool. On replay with the Magician unlocked, his separate reserve notice remained visible and his copy persisted.
+- The iPhone simulator and Android emulator both passed the alternate trace and 020 win. Widget tests covered English, Portuguese and Spanish, including reduced motion on the Portuguese win, and checked the post-reveal reward in all twelve chapters.
+- After combining the gauge lesson at `8d79de0` with these fixes, Flutter analysis and 16 focused tests passed, including the alternate opening, first missed roll, version 89 replay and chapter transitions. The iPhone simulator replay confirmed the gauge hint at the start of 020, one reserve copy and a single earned card at victory. The Android run above preceded the gauge change.
+- Repeat these checks when the hint, Knot, goal and refill changes are combined. This catalog still uses preset draws and has one Knot on each board. These checks do not validate the revised supply, targets or lesson timing.
 
 ### Integration checks
 

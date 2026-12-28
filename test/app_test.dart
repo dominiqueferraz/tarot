@@ -27,6 +27,7 @@ import 'package:tarot_squared/campaign/phase_preview.dart';
 import 'package:tarot_squared/design_tokens.dart';
 import 'package:tarot_squared/dialogs.dart';
 import 'package:tarot_squared/display_card.dart';
+import 'package:tarot_squared/fool/arcana_reserve.dart';
 import 'package:tarot_squared/fool/chapter_painting.dart';
 import 'package:tarot_squared/fool/chapter_panorama.dart';
 import 'package:tarot_squared/fool/element_level.dart';
@@ -300,11 +301,9 @@ void main() {
             ),
           );
           await openPhase(tester, id);
-          final reward =
-              tester
-                      .widget<ElementPage>(find.byType(ElementPage))
-                      .fragmentReward
-                  as FragmentReward;
+          final reward = tester
+              .widget<ElementPage>(find.byType(ElementPage))
+              .fragmentReward!;
           expect(reward.card, series.card);
           expect(reward.earned, series.earned([series.first]));
           expect(reward.fragment, FragmentSeries.pieces[level]);
@@ -312,6 +311,87 @@ void main() {
       }
     },
   );
+
+  for (final (language, closingAward) in [
+    ('en', ElementTile.fool),
+    ('pt', ElementTile.fool),
+    ('es', ElementTile.fool),
+    ('en', ElementTile.magician),
+  ]) {
+    final otherCard = closingAward == ElementTile.magician;
+    testWidgets(
+      'The Mooring shows the earned Fool and credits $closingAward ($language)',
+      (tester) async {
+        final words = lookupAppLocalizations(Locale(language));
+        if (language == 'pt') {
+          tester.platformDispatcher.accessibilityFeaturesTestValue =
+              const FakeAccessibilityFeatures(disableAnimations: true);
+          addTearDown(
+            tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+          );
+        }
+        List<String>? saved;
+        final reserve = ArcanaReserve(
+          random: math.Random(0),
+          save: (balance) async {
+            saved = balance;
+          },
+        );
+        await tester.pumpWidget(
+          TarotSquaredApp(
+            catalog: catalog,
+            artwork: artwork,
+            initialLanguage: language,
+            unlockedPuzzle: otherCard ? '046' : '020',
+            reserve: reserve,
+          ),
+        );
+        await openPhase(tester, '020', strings: words);
+        for (final trace in elementReplays['020']!['clear']!.split(';')) {
+          await dragStroke(tester, trace, size: catalog.puzzles[19].size);
+        }
+        final reward = find.byKey(const Key('fragment-reward-box'));
+        final card = find.descendant(
+          of: reward,
+          matching: find.byType(DisplayCardFace),
+        );
+        expect(tester.widget<DisplayCardFace>(card).card, DisplayCard.fool);
+        expect(find.text(words.journeyEarned), findsOneWidget);
+        expect(find.text(words.journeyKeepPlaying), findsNothing);
+        await reserve.pendingSave;
+        expect(ArcanaReserve(saved: saved).count(closingAward), 1);
+        expect(find.text(words.reserveEarned(words.foolChapter)), findsNothing);
+        expect(
+          find.text(words.reserveEarned(words.magicianCard)),
+          otherCard ? findsOneWidget : findsNothing,
+        );
+        expect(find.text(words.reserveAward), findsNothing);
+      },
+    );
+  }
+  testWidgets('later levels show the earned card for their own chapter', (
+    tester,
+  ) async {
+    for (final series in FragmentSeries.values) {
+      final level = series.reveal + 1;
+      final id = level.toString().padLeft(3, '0');
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          key: ValueKey(id),
+          catalog: catalog,
+          artwork: artwork,
+          initialLanguage: 'en',
+          unlockedPuzzle: (level + 1).toString().padLeft(3, '0'),
+        ),
+      );
+      await openPhase(tester, id);
+      final reward = tester
+          .widget<ElementPage>(find.byType(ElementPage))
+          .fragmentReward!;
+      expect(reward.complete, isTrue);
+      expect(reward.card, series.card);
+    }
+  });
 
   testWidgets('the Magician opener shows a piece only on its first clear', (
     tester,

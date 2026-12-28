@@ -372,10 +372,16 @@ class _CampaignPageState extends State<CampaignPage> {
     );
   }
 
-  Widget? _fragmentReward(String id) {
-    final level = int.tryParse(id);
-    final series = FragmentSeries.byLevel[level];
-    if (series == null) return null;
+  FragmentReward? _fragmentReward(String id, {required bool firstClear}) {
+    final level = int.parse(id);
+    final chapter = ChapterPainting.forLevel(level);
+    final series = FragmentSeries.byLevel[chapter?.first];
+    if (series == null || level == series.reveal) return null;
+    if (level > series.reveal) {
+      final ownsCard = _completed.any((p) => int.parse(p.id) == series.reveal);
+      return ownsCard ? FragmentReward.complete(series.card) : null;
+    }
+    if (!firstClear) return null;
     final earned = _earnedFragments(series);
     if (earned.length == FoolFragment.values.length) return null;
     final fragment = FragmentSeries.pieces[level];
@@ -386,7 +392,7 @@ class _CampaignPageState extends State<CampaignPage> {
   MaterialPageRoute<void> _puzzleRoute(int phase, ActiveDeal active) {
     final puzzle = widget.catalog.puzzles[phase];
     final firstClear = !widget.progress.value.cleared(phase);
-    final fragmentReward = firstClear ? _fragmentReward(puzzle.id) : null;
+    final fragmentReward = _fragmentReward(puzzle.id, firstClear: firstClear);
     final award = firstClear && !puzzle.awardsFool
         ? FragmentSeries.byReveal[int.tryParse(puzzle.id)]
         : null;
