@@ -1370,7 +1370,19 @@ void main() {
     expect(d.progress[ElementTile.two], 2);
     expect(d.lesson, isNull);
     expect(d.progress[ElementTile.salt], 5);
+    final stop = d.level.suggestions[d.moves];
+    expect(stop, ['A2', 'A3', 'A4', 'B4'].map(at));
+    expect(d.board[at('B4')].hits, 1);
+    expect(d.board[at('C4')].hits, 2);
     expect(d.inspect('G4 H5 G6 F5 G4'.split(' ').map(at).toList()), isNull);
+    expect(d.play(stop), isTrue);
+    expect(d.progress[ElementTile.salt], 6);
+    expect(d.board[at('C4')].hits, 2);
+    expect(
+      d.inspect(d.level.suggestions[d.moves])!.kind,
+      ElementMove.rectangle,
+    );
+    expect(catalog.puzzles[11].elements.suggestions, isEmpty);
     expect(d.won, isFalse);
   });
 

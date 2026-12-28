@@ -265,12 +265,15 @@ class _MoveOrders {
       }
     }
     for (var seed = 0; seed < 512; seed++) {
-      final attempt = probeElementLevel(
-        puzzle,
-        seed,
-        style: ElementPlayStyle.local,
-      );
-      if (attempt.won) yield attempt.route;
+      for (final includeElementEnds in [true, false]) {
+        final attempt = probeElementLevel(
+          puzzle,
+          seed,
+          style: ElementPlayStyle.local,
+          includeElementEnds: includeElementEnds,
+        );
+        if (attempt.won) yield attempt.route;
+      }
     }
   }
 

@@ -855,7 +855,8 @@ class _ElementPageState extends State<ElementPage>
       _wheelLesson = null;
       if (_showSuggestions &&
           (deal.moves + 1 >= deal.level.suggestions.length ||
-              !listEquals(route, deal.level.suggestions[deal.moves]))) {
+              !guided &&
+                  !listEquals(route, deal.level.suggestions[deal.moves]))) {
         _showSuggestions = false;
       }
       sounds = _cascadeSounds.stroke(
@@ -1474,6 +1475,7 @@ class _ElementPageState extends State<ElementPage>
       return true;
     }
     if (deal.board[path.last] == ElementTile.bell ||
+        deal.endsOnElement(path) ||
         deal.isDestination(path.first, path.last)) {
       return false;
     }
@@ -1619,6 +1621,7 @@ class _ElementPageState extends State<ElementPage>
     AppLocalizations s,
     ElementStroke action,
   ) => switch (action.kind) {
+    ElementMove.trace when deal.endsOnElement(action.path) => s.elementStopHint,
     ElementMove.whirlwind => s.whirlwindHint,
     ElementMove.elastic => s.elasticHint,
     _ when widget.puzzle.id == '242' => s.zincHint,
@@ -1635,6 +1638,8 @@ class _ElementPageState extends State<ElementPage>
       deal.moves == 0 ? s.cogwheelHint : s.cogwheelStrikeHint,
     _ when deal.board[action.path.first] == ElementTile.antimony =>
       s.antimonyHint,
+    ElementMove.rectangle when widget.puzzle.id == '011' =>
+      s.elementSaltEncloseHint,
     _ when widget.puzzle.id == '011' => [
       s.elementSaltHint,
       s.elementSaltAgeHint,
@@ -1642,7 +1647,6 @@ class _ElementPageState extends State<ElementPage>
       s.elementSaltClearCardHint,
       s.elementSaltCrystalHint,
       s.elementSaltSoftenCardHint,
-      s.elementSaltEncloseHint,
     ][deal.moves],
     _ when deal.board[action.path.last].stamped => s.elementStampedHint,
     _ when deal.puzzle.textKey == PuzzleTextKey.archive051 =>
@@ -2357,8 +2361,9 @@ class _ElementPageState extends State<ElementPage>
             path.length > 1 && path[path.length - 2] == cell ||
             deal.canExtendElastic([...path, cell]);
       }
-      if (tiles[cell] == ElementTile.bell) {
-        return path.length >= 2 && deal.inspect([...path, cell]) != null;
+      if (tiles[cell] == ElementTile.bell || tiles[cell].isIron) {
+        return path.isNotEmpty && path.last == cell ||
+            path.length >= 2 && deal.inspect([...path, cell]) != null;
       }
       if (deal.vines.contains(cell) || deal.stains.contains(cell)) return false;
       if (path.isNotEmpty && deal.fenced(path.last, cell)) return false;
@@ -2373,7 +2378,6 @@ class _ElementPageState extends State<ElementPage>
                       deal.isAnimal(path.first) &&
                       deal.canExtendEscort([...path, cell])) &&
               tiles[cell] != ElementTile.stone &&
-              !tiles[cell].isIron &&
               !tiles[cell].directional;
     }
 
@@ -2391,9 +2395,9 @@ class _ElementPageState extends State<ElementPage>
     final saltSteps = <int, int>{};
     if (!resolving &&
         held?.kind == ElementMove.trace &&
-        tiles[path.first].grain) {
+        (tiles[path.first].grain || tiles[path.first].pip)) {
       for (final (step, cell) in path.indexed) {
-        saltSteps[cell] = step;
+        if (tiles[cell].grain) saltSteps[cell] = step;
       }
     }
     final orderedCards = displayed?.kind == ElementMove.order
@@ -2502,9 +2506,10 @@ class _ElementPageState extends State<ElementPage>
                     ...guided.path,
                     if (guided.kind == ElementMove.trace) ...guided.cells,
                     if (guided.kind == ElementMove.trace) ...deal.facing.keys,
-                    if (guided.kind == ElementMove.trace &&
-                        deal.board[guided.path.first].grain)
-                      for (final cell in guided.path)
+                    if (guided.kind == ElementMove.trace)
+                      for (final cell in guided.path.where(
+                        (i) => deal.board[i].grain,
+                      ))
                         ...size
                             .neighbours(cell)
                             .where((i) => deal.board[i].grain),

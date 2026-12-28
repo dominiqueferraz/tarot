@@ -843,7 +843,17 @@ final class BlindPlayer {
               setup: needed ? 2.8 : .25,
               challenge: needed && path.length >= 4 ? 2 : 0,
             );
-          } else if (next == Tile.bell && path.length >= 2) {
+          } else if (path.length >= 2 &&
+              (next == Tile.bell ||
+                  t.pip &&
+                      (next.traceableElement ||
+                          next.isIron ||
+                          next == Tile.tin ||
+                          next == Tile.silver ||
+                          next == Tile.lead ||
+                          next == Tile.gold ||
+                          next == Tile.zinc ||
+                          next == Tile.antimony))) {
             consider([...path, j], [...path, j]);
           } else if (next == Tile.mirror && path.length >= 2 ||
               next.frozen && next.cardSuit == t) {

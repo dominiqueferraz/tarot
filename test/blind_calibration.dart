@@ -50,10 +50,11 @@ Result playBlind(
   final choices = Choices();
   var left = remaining(d);
   var misses = 0;
-  var showDirectionalHint =
-      d.facing.isNotEmpty && d.level.suggestions.isNotEmpty;
+  var showSuggestions =
+      (d.facing.isNotEmpty || d.puzzle.id == '011') &&
+      d.level.suggestions.isNotEmpty;
   while (!d.finished) {
-    final view = visible(d, left, const {}, showDirectionalHint);
+    final view = visible(d, left, const {}, showSuggestions);
     final rejected = <List<int>>[];
     while (true) {
       final paths = onTurn == null ? null : <List<int>>[];
@@ -80,9 +81,9 @@ Result playBlind(
         usage.before(d, stroke);
       }
       if (d.play(path)) {
-        if (showDirectionalHint) {
+        if (showSuggestions) {
           final hint = view.hint;
-          showDirectionalHint =
+          showSuggestions =
               hint != null &&
               hint.length == path.length &&
               path.indexed.every((e) => hint[e.$1] == e.$2);

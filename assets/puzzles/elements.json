@@ -1807,6 +1807,7 @@
         "2": 4
       },
       "seed": 179751,
+      "afterLesson": ["A2 A3 A4 B4", "E2 H2 H5 E5 E2"],
       "maxRank": 3,
       "saltEvery": 4,
       "foolArrival": 0,

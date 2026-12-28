@@ -25,7 +25,7 @@ void main() {
               'board': rows,
               'openingValues': ranks,
               'lesson': [],
-              'goals': {'I': 2},
+              'goals': {'I': 2, if (rows.first.contains('p')) 'p': 1},
               'moves': 20,
               'par': 10,
               'seed': 4567,
@@ -39,6 +39,51 @@ void main() {
       ).puzzles.single,
     );
   }
+
+  test('a suit pair can end on any element for one hit', () {
+    for (final symbol in 'aeumrn~IJtzpq@+'.split('')) {
+      final deal = fixture([
+        'SS${symbol}SS',
+        'WCOSC',
+        'ICOWI',
+        'WSOCC',
+        'OSWCC',
+      ]);
+      if (symbol == 'e') deal.board[2] = ElementTile.crystal;
+      final trace = [0, 1, 2];
+      expect(deal.inspect([1, 2]), isNull, reason: symbol);
+      expect(deal.inspect([...trace, 3]), isNull, reason: symbol);
+      expect(deal.inspect([0, 1, 7]), isNull, reason: symbol);
+      expect(deal.inspect(trace)?.kind, ElementMove.trace, reason: symbol);
+      expect(
+        deal.options(traceDepth: 2).map((move) => move.path),
+        contains(equals(trace)),
+        reason: symbol,
+      );
+      expect(
+        deal.inspect(trace)!.firstImpact,
+        containsAll(trace),
+        reason: symbol,
+      );
+      if (symbol == 't') expect(deal.inspect(trace)!.firstImpact, contains(4));
+      expect(deal.play(trace), isTrue, reason: symbol);
+      expect(deal.moves, 1);
+      if (symbol == 'I') expect(deal.board[2], ElementTile.warpedIron);
+      if (symbol == 'e') expect(deal.board[2].hits, 2);
+    }
+  });
+
+  test(
+    'a suit trace hits only its endpoint without igniting its neighbours',
+    () {
+      final deal = fixture(['SSauS', 'WCOSC', 'ICOWI', 'WSOCC', 'OSWCC']);
+      expect(deal.inspect([0, 1])!.firstImpact, {0, 1});
+      expect(deal.inspect([0, 1, 2])!.firstImpact, {0, 1, 2});
+      expect(deal.inspect([0, 1, 2, 3]), isNull);
+      expect(deal.inspect([2, 1, 0]), isNull);
+      expect(deal.inspect([2, 3])!.kind, ElementMove.spark);
+    },
+  );
 
   test('Purification hits each obstacle once and clears distant matches', () {
     final deal = fixture(['I#2j.B', 'SSCWS', 'SCICS', 'SSCWS', 'JaCSW']);

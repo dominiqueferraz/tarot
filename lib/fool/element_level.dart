@@ -375,7 +375,12 @@ class ElementLevel {
        magicianArrival = data['magicianArrival'] as int? ?? 0,
        sulfurLines = data['sulfurLines'] as bool? ?? false,
        guide = _paths(data['lesson'] as List, size),
-       suggestions = _paths(data['suggestions'] as List? ?? const [], size) {
+       suggestions = _paths(
+         data['afterLesson'] is List
+             ? [...data['lesson'] as List, ...data['afterLesson'] as List]
+             : data['suggestions'] as List? ?? const [],
+         size,
+       ) {
     if (elasticEnds.isNotEmpty && elasticEnds.length != 2) {
       throw const FormatException('An elastic band needs exactly two ends.');
     }

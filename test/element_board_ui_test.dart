@@ -36,6 +36,78 @@ void main() {
     catalogSource = await rootBundle.loadString(PuzzleCatalog.assetPath);
     catalog = PuzzleCatalog.parse(catalogSource);
   });
+  testWidgets(
+    '011 teaches Salt traces and stopping a suit trace on the first grain',
+    (tester) async {
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: 'en',
+          initialCardEdition: CardEdition.engraved,
+          unlockedPuzzle: '011',
+        ),
+      );
+      await openPhase(tester, '011');
+      final words = lookupAppLocalizations(const Locale('en'));
+      expect(find.text(words.elementSaltHint), findsOneWidget);
+      final board = tester.getRect(find.byKey(const Key('element-board')));
+      final puzzle = catalog.puzzles[10];
+      final pitch = board.width / puzzle.size.columns;
+      Offset center(int cell) =>
+          board.topLeft +
+          Offset(
+                puzzle.size.columnOf(cell) + .5,
+                puzzle.size.rowOf(cell) + .5,
+              ) *
+              pitch;
+      for (final path in puzzle.elements.guide) {
+        final gesture = await tester.startGesture(center(path.first));
+        for (final cell in path.skip(1)) {
+          await gesture.moveTo(center(cell));
+          await tester.pump();
+        }
+        await gesture.up();
+        await tester.pumpAndSettle();
+      }
+      expect(find.text(words.elementStopHint), findsOneWidget);
+      final bubble = tester.getRect(find.byKey(const Key('fool-help-bubble')));
+      for (final label in ['B4', 'C4']) {
+        final grain = Rect.fromCenter(
+          center: center(puzzle.size.parseCell(label)),
+          width: pitch * .65,
+          height: pitch * .65,
+        );
+        expect(bubble.overlaps(grain), isFalse);
+      }
+      final start = center(puzzle.size.parseCell('A2'));
+      final turn = start + Offset(0, 2 * pitch);
+      final end = turn + Offset(pitch, 0);
+      final salt = find.byKey(const ValueKey('salt-ripple-B4'));
+      final drag = await tester.startGesture(start);
+      await drag.moveTo(start + Offset(0, pitch));
+      await drag.moveTo(turn);
+      await tester.pump();
+      expect(salt, findsNothing);
+      await drag.moveTo(end);
+      await tester.pump(const Duration(milliseconds: 250));
+      expect(salt, findsOneWidget);
+      await drag.moveTo(turn);
+      await tester.pump();
+      expect(salt, findsNothing);
+      await drag.moveTo(end);
+      await tester.pump(const Duration(milliseconds: 250));
+      await drag.moveTo(end + Offset(pitch, 0));
+      await tester.pump();
+      expect(find.text(words.elementStopHint), findsNothing);
+      expect(salt, findsOneWidget);
+      expect(find.byKey(const ValueKey('salt-ripple-C4')), findsNothing);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(salt, findsNothing);
+      expect(find.text(words.elementSaltEncloseHint), findsOneWidget);
+    },
+  );
   for (final reduced in [false, true]) {
     testWidgets(
       'Salt ripples only on traced grains while held, reduced=$reduced',

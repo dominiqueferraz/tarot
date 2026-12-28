@@ -12,6 +12,7 @@ ElementRun probeElementLevel(
   int seed, {
   ElementPlayStyle style = ElementPlayStyle.search,
   ElementDeal? startingDeal,
+  bool includeElementEnds = true,
 }) {
   final deal = startingDeal ?? ElementDeal(puzzle), random = Random(seed);
   final route = <List<int>>[];
@@ -27,7 +28,10 @@ ElementRun probeElementLevel(
         if (!deal.board.any((tile) => tile.rank == rank)) rank,
     };
     final options = deal
-        .options(traceDepth: seed % 5 == 0 ? 7 : ranksToMake.fold(4, max))
+        .options(
+          traceDepth: seed % 5 == 0 ? 7 : ranksToMake.fold(4, max),
+          includeElementEnds: includeElementEnds,
+        )
         .where(
           (move) =>
               deal.lesson != null ||

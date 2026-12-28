@@ -21,7 +21,11 @@ extension _ElementRecovery on ElementDeal {
     if (slots.isEmpty) return;
 
     final strongest = <ElementTile, int>{};
-    for (final stroke in options(traceDepth: 3, includeShapes: false)) {
+    for (final stroke in options(
+      traceDepth: 3,
+      includeShapes: false,
+      includeElementEnds: false,
+    )) {
       if (stroke.kind == ElementMove.equalize ||
           stroke.kind == ElementMove.grow ||
           stroke.kind == ElementMove.renew ||

@@ -164,11 +164,11 @@ View visible(
   ElementDeal d, [
   Map<Tile, int>? counters,
   Set<int> covered = const {},
-  bool showDirectionalHint = true,
+  bool showSuggestions = true,
 ]) {
   final suggestion =
-      showDirectionalHint &&
-          d.facing.isNotEmpty &&
+      showSuggestions &&
+          (d.facing.isNotEmpty || d.puzzle.id == '011') &&
           d.moves < d.level.suggestions.length
       ? d.level.suggestions[d.moves]
       : d.moves == 0 &&

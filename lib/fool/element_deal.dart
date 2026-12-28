@@ -296,6 +296,11 @@ class ElementDeal {
       !legacyInteractions &&
           (tile == ElementTile.gold || tile == ElementTile.lead);
 
+  bool endsOnElement(List<int> path) =>
+      path.length >= 3 &&
+      board[path.first].pip &&
+      _elementTarget(board[path.last]);
+
   bool _burnsThroughSalt(ElementMove kind) =>
       legacyInteractions &&
       kind == ElementMove.spark &&
@@ -1339,8 +1344,9 @@ class ElementDeal {
     if (_crossesFence(path)) return null;
     final fillsCard = board[path.last].blankCard;
     final rings = board[path.last] == ElementTile.bell;
-    final pipCount = path.length - (fillsCard || rings ? 1 : 0);
-    if (rings && pipCount < 2) return null;
+    final hitsElement = tile.pip && _elementTarget(board[path.last]);
+    final pipCount = path.length - (fillsCard || rings || hitsElement ? 1 : 0);
+    if ((rings || hitsElement) && pipCount < 2) return null;
     if (fillsCard &&
         (!tile.pip ||
             !board[path.last].acceptsTrace(tile) ||
@@ -1454,6 +1460,7 @@ class ElementDeal {
       );
     }
     return board[path.last] == ElementTile.bell ||
+            endsOnElement(path) ||
             level.hasPhosphorus ||
             board[path.first].element ||
             board[path.first].isCopper
@@ -1557,8 +1564,14 @@ class ElementDeal {
     int traceDepth = 4,
     bool followOptionalGuide = true,
     bool includeShapes = true,
+    bool includeElementEnds = true,
   }) {
-    final actions = _options(traceDepth, followOptionalGuide, includeShapes);
+    final actions = _options(
+      traceDepth,
+      followOptionalGuide,
+      includeShapes,
+      includeElementEnds,
+    );
     return level.hasZinc ? actions.map(_withZinc) : actions;
   }
 
@@ -1566,6 +1579,7 @@ class ElementDeal {
     int traceDepth,
     bool followOptionalGuide,
     bool includeShapes,
+    bool includeElementEnds,
   ) sync* {
     if (finished) return;
     if (lesson case final route?
@@ -1626,15 +1640,29 @@ class ElementDeal {
         if (action != null) yield action;
       }
       if (!stains.contains(i) && (tile.pip || tile.traceableElement)) {
-        yield* _traces([i], traceDepth);
+        yield* _traces([i], traceDepth, includeElementEnds);
       }
     }
   }
 
-  Iterable<ElementStroke> _traces(List<int> path, int depth) sync* {
+  Iterable<ElementStroke> _traces(
+    List<int> path,
+    int depth,
+    bool includeElementEnds,
+  ) sync* {
     for (final end in cardDestinations(path)) {
       final next = [...path, end];
       yield _fill(next);
+    }
+    if (includeElementEnds && board[path.first].pip && path.length >= 2) {
+      for (final end in size.neighbours(path.last)) {
+        if (_elementTarget(board[end]) &&
+            !vines.contains(end) &&
+            !occupied(end) &&
+            !fenced(path.last, end)) {
+          yield _trace([...path, end]);
+        }
+      }
     }
     if (hasBell &&
         path.length >= 2 &&
@@ -1654,7 +1682,7 @@ class ElementDeal {
       final next = [...path, i];
       final trace = _trace(next);
       yield trace;
-      yield* _traces(next, depth);
+      yield* _traces(next, depth, includeElementEnds);
     }
   }
 

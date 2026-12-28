@@ -22,7 +22,7 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 008 · The Broken Jetty | Combination | Coins, Cups | Sweep Cups to fill the blank at C5 or fire the card at C7 to open a route to Coins. |
 | 009 · Night Fishing | Reprise | Puppy, Coins | Move the puppy through the middle before the Coins sweep, or leave the corridor open and escort it after scoring. |
 | 010 · Market Day | Combination | Wands, Swords, Coins | Sweep Wands or Coins first and use the blanks near the bottom to reach scattered Swords. |
-| 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect grains in the blast. Close the Salt square to hit all remaining grains. |
+| 011 · The Crossing | Debut | Salt, Twos | Trace fresh, partly crystallised and fully crystallised grains. Use Twos to soften or collect grains in the blast. Close the Salt square to hit all remaining grains. The optional Coins trace A2–A3–A4–B4 then collects only B4 and leaves C4 untouched. Repeat the Salt square to see the difference. |
 | 012 · The Ferry Bell | Practice | Salt, Threes | Clear the Salt at C2–D2 or A3–A4 before it hardens. Fire the Three at B4 to reach the grains, then feed three matching pips into a blank for another Three. The hatch at F4 feeds E4 from F3. |
 | 013 · The Upper Basin | Reprise | Salt, Wands | Choose between the top pair at B1–C1 and the lower pair at E4–E5 while setting up a Wands sweep. |
 | 014 · The Night Cord | Twist | Salt, Twos | Clear E4 to slide Salt from F3 to the left, or soften the vertical pair with a Two. |
@@ -36,6 +36,8 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make the Four at E5. Its cross reaches just one grain at E3. The Three at D5 fires without hitting any more Salt. Eight grains remain to collect. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
+
+**Salt practice on 011.** The seven compulsory moves leave 29 moves, eight Salt and two Twos. The optional Coins trace collects one grain. Following it brings back the Salt square hint. A different move dismisses the suggestions. The iPhone simulator test traced past B4 and verified the stop and backtracking. Both 011 and 012 cleared at Android phone dimensions. In two groups of 256 simulated first attempts, 011 cleared 253 and 254 times (99.02% combined). Unguided 012 cleared 224 and 221 times (86.91%, above its 75–85% band without a confirmed miss).
 
 
 ### Supply and recovery

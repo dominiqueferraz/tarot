@@ -123,7 +123,11 @@ extension ElementEscort on ElementDeal {
         ? const <ElementStroke>[]
         : animal == Companion.moth
         ? _mothOpenings()
-        : options(traceDepth: 2, includeShapes: false);
+        : options(
+            traceDepth: 2,
+            includeShapes: false,
+            includeElementEnds: false,
+          );
     for (final trace in openings) {
       if (trace.kind != ElementMove.trace || !board[trace.path.first].pip) {
         continue;
@@ -195,7 +199,11 @@ extension ElementEscort on ElementDeal {
     final home = homeCell!;
     int? landing;
     var best = -1;
-    for (final trace in options(traceDepth: 2, includeShapes: false)) {
+    for (final trace in options(
+      traceDepth: 2,
+      includeShapes: false,
+      includeElementEnds: false,
+    )) {
       if (trace.kind != ElementMove.trace) continue;
       final returnsHome = size.neighbours(home).contains(trace.path.last);
       for (final cell in size.neighbours(trace.path.first)) {
