@@ -439,13 +439,18 @@ void main() {
         entry.value,
         reason: entry.key,
       );
-      final next = puzzles[entry.value].elements;
+      final next = puzzles[entry.value];
+      final level = next.elements;
+      if (entry.key == 'fool') {
+        expect(next.id, ArcanaReserve.debut);
+        expect(level.guide, isEmpty);
+        expect(level.suggestions, isNotEmpty);
+      }
+      final otherLesson =
+          next.id != ArcanaReserve.debut &&
+          (level.guide.isNotEmpty || level.suggestions.isNotEmpty);
       final practice =
-          entry.value +
-          (arcana.contains(entry.key) &&
-                  (next.guide.isNotEmpty || next.suggestions.isNotEmpty)
-              ? 1
-              : 0);
+          entry.value + (arcana.contains(entry.key) && otherLesson ? 1 : 0);
       expect(mixes[practice], contains(entry.key), reason: entry.key);
     }
     expect(ranks.map((r) => int.parse(r[1])), [
