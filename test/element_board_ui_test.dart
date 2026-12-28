@@ -43,7 +43,7 @@ void main() {
     ('es', 'cancel'),
     ('en', 'shuffle'),
   ]) {
-    testWidgets('019 offers the second Fool after the diamond ($choice)', (
+    testWidgets('019 offers a free Fool on arrival ($choice)', (
       tester,
     ) async {
       final s = lookupAppLocalizations(Locale(language));
@@ -67,20 +67,32 @@ void main() {
       await dragStroke(tester, 'C1 D1', size: size);
       expect(deal.moves, 0);
       await play(deal.lesson!);
-      expect(find.text(s.elementSaltDiamond), findsOneWidget);
-      await play(deal.level.suggestions.last);
+      expect(deal.level.suggestions, deal.level.guide);
       final hint = find.text(s.practiceFoolHint);
+      expect(hint, findsNothing);
+      List<int> pipPair() => deal
+          .options()
+          .firstWhere(
+            (move) =>
+                move.kind == ElementMove.trace &&
+                move.path.length == 2 &&
+                deal.board[move.path.first].pip,
+          )
+          .path;
+      if (choice == 'trace') {
+        while (deal.arrivals < deal.level.foolArrival) {
+          expect(hint, findsNothing);
+          final before = deal.arrivals;
+          await play(pipPair());
+          expect(deal.arrivals, greaterThan(before));
+        }
+      } else {
+        await dragStroke(tester, 'D1 E2 D3 C2 D1', size: size);
+      }
       expect(hint, findsOneWidget);
+      final arrivalMove = deal.moves;
       if (choice != 'shuffle') {
-        final pair = deal
-            .options()
-            .firstWhere(
-              (move) =>
-                  move.kind == ElementMove.trace &&
-                  move.path.length == 2 &&
-                  deal.board[move.path.first].pip,
-            )
-            .path;
+        final pair = pipPair();
         if (choice == 'lift' || choice == 'cancel') {
           final board = tester.getRect(find.byKey(const Key('element-board')));
           final start = Offset(
@@ -102,12 +114,12 @@ void main() {
           expect(deal.moves, 2);
         }
         await play(pair);
-        expect(deal.moves, 3);
+        expect(deal.moves, arrivalMove + 1);
         expect(deal.board, contains(ElementTile.fool));
         expect(hint, findsNothing);
       }
       await play([deal.board.indexOf(ElementTile.fool)]);
-      expect(deal.moves, choice == 'shuffle' ? 3 : 4);
+      expect(deal.moves, arrivalMove + (choice == 'shuffle' ? 1 : 2));
       expect(deal.board, isNot(contains(ElementTile.fool)));
       expect(hint, findsNothing);
     });

@@ -1791,7 +1791,6 @@ class _ElementPageState extends State<ElementPage>
     ElementMove.spark => s.elementSparkHint,
     ElementMove.make when widget.puzzle.id == '034' => s.elementMakeFour,
     ElementMove.tap when widget.puzzle.id == '034' => s.elementFour,
-    ElementMove.diamond when widget.puzzle.id == '019' => s.elementSaltDiamond,
     ElementMove.tap when deal.puzzle.id == '109' => s.loversEightRule,
     ElementMove.tap when deal.puzzle.id == '149' => s.chariotNineRule,
     ElementMove.tap when deal.puzzle.id == '189' => s.justiceTenRule,

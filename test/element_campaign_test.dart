@@ -1894,7 +1894,8 @@ void main() {
           isEmpty,
         );
         expect(d.play(d.lesson!), isTrue);
-        final diamond = d.level.suggestions.last;
+        expect(d.level.suggestions, d.level.guide);
+        final diamond = 'D1 E2 D3 C2 D1'.split(' ').map(d.size.parseCell).toList();
         expect(d.inspect(diamond)!.kind, ElementMove.diamond);
         expect(d.play(diamond), isTrue);
         expect(d.progress[ElementTile.salt], 5);

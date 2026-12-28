@@ -265,7 +265,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    for (final id in ['016', '021', '026', '031', '036', '046']) {
+    for (final id in ['016', '019', '021', '026', '031', '036', '046']) {
       final puzzle = catalog.puzzles.firstWhere((p) => p.id == id);
       final deal = ElementDeal(puzzle);
       await tester.pumpWidget(
@@ -359,11 +359,11 @@ void main() {
         }
         await trace(deal.lesson!);
       }
-      if (id == '021') {
-        expect(find.text(strings.elementSaltDiamond), findsOneWidget);
-        final diamond = deal.level.suggestions.last;
-        expect(deal.inspect(diamond)!.kind, ElementMove.diamond);
-        await trace(diamond);
+      if (puzzle.awardsFool) {
+        expect(deal.level.suggestions, deal.level.guide);
+        expect(find.text(strings.practiceFoolHint), findsNothing);
+        await trace('D1 E2 D3 C2 D1'.split(' ').map(deal.size.parseCell).toList());
+        expect(find.text(strings.practiceFoolHint), findsOneWidget);
       }
       if (id == '026') BoardUiHarness.verifySulfurGuide(tester, deal);
       if (id == '046') {

@@ -60,7 +60,7 @@ With the final opening, the two average-player cohorts cleared 196 and 203 of 25
 | 011 · The Crossing | Compare the [Salt practice](#011--the-crossing) after required moves alone, after both suggestions and after a different opening in free play. |
 | 013 · The Upper Basin | Show two consecutive hits on the same scroll. Follow its landing for the second hit. Try a different opening and a missed follow-up. Compare a full scroll in the tray with the full, half-open, reopened and released states on the board and in the guide. |
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
-| 019 · Lamp and Line | After the required shuffle, check any suggested diamond against the live board. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
+| 019 · Lamp and Line | Check that guidance ends with the required shuffle. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |
 | 021 · The Landing Light | Suggest E2–D2–D3. This leaves 45 cells and 10 Salt. Starting at A1–A2 instead leaves 46 cells and 10 Salt. Compare a shape edge, an untouched interior cell, a distant suit match and a later blast. Inspect the selection over an already gilded cell. |
 | 022 · Slack Water | Leave the returning puppy board free of the old gauge prompt. |
