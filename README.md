@@ -4,23 +4,23 @@ A tarot puzzle game for iOS and Android. Phones play in portrait. Tablets and th
 
 The Dart package name is `tarot_squared`. The iOS bundle ID and Android application ID are both `group.kleinfour.games.tarot`. `pubspec.yaml` holds the app version and saved build number.
 
-Play resumes an unfinished deal or opens the path through 260 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. At 021 the Fool joins the board. Tap him to reshuffle the board. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
+Play resumes an unfinished deal or opens the path through 260 playable levels. The first 24 levels follow the Fool. Its ordinary pieces are the single pips of Wands, Cups, Swords and Coins. The opening goal counts Cups. Trace two Wands to let a Cup fall into the fourth corner of a square, then draw the square and a large Swords rectangle. Later boards introduce fixed hatched obstacles, blank cards that hold traced pips, numbered card powers, crystallising Salt and diamonds. The first ten clears award journey fragments. Tap the Fool to reshuffle the board. See the [campaign schedule](docs/campaign.md#playable-fool-schedule) for the first appearance of each rule. Clearing 021 for the first time unlocks the [Arcana reserve](docs/mechanics.md#arcana-reserve). [Rules and turn order](docs/mechanics.md#playable-fool-prologue) · [Chapter levels](docs/levels/00-the-fool.md#fool-redesign)
 
-How to Play opens from the path or the board. Browse the index for a rule or swipe through the demonstrations. Forty-eight levels include [companion goals](docs/campaign.md#companion-goals).
+How to Play opens from the path or the board. The index grows as you encounter rules. Swipe through the demonstrations or choose a lesson from the index. Reduced motion shows a still example. Forty-eight levels include [companion goals](docs/campaign.md#companion-goals).
 
-The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, triangular hatches that redirect falling pieces, mixed-element traces, suit-stamped blanks and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
+The Magician leads levels 025–050 through a winter city. Earlier rules return alongside Sulfur, stone walls, mixed-element traces, suit-stamped blanks and her Transmute power. [Magician levels and playtest evidence](docs/levels/01-the-magician.md#element-campaign)
 
 Inside the City Archive, the Popess helps the traveller reconstruct the road to the Empress’s orchard. Their chapter spans 051–075. [Archive levels and replays](docs/levels/02-the-popess.md)
 
-The Empress rules the royal orchard in levels 076–100. Copper matures into Coin, [vines](docs/mechanics.md#playable-orchard) trap cards and spread when left uncut, Six reaches along the diagonals, Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
+The Empress rules the royal orchard in levels 076–100. Copper matures into Coin. [Vines](docs/mechanics.md#playable-orchard) trap cards and spread when left uncut. Grow promotes neighbouring cards, and the press holds a filled card in position. [Empress levels](docs/levels/03-the-empress.md)
 
-The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron links into barriers at the gatehouse. The Emperor earns his place in the album at 111, where Order sets off every numbered card already on the board. The first orchard cart crosses the repaired bridge at 120. [Bridge levels](docs/levels/04-the-emperor.md)
+The Emperor, a Black bridge builder, leads the crew in levels 101–120. Iron links into barriers at the gatehouse. Order sets off every numbered card already on the board. The first orchard cart crosses the repaired bridge at 120. [Bridge levels](docs/levels/04-the-emperor.md)
 
-The Pope guides the traveller from the foundry to the bell tower in levels 121–140. Strike Tin to gather aligned metals. Seven combines the footprints of Three and Four. At 131 the Pope’s Rite repeats a numbered blast after the fall. At 136 each of the Bell’s three hits sends an Echo. [Foundry levels](docs/levels/05-the-pope.md)
+The Pope guides the traveller from the foundry to the bell tower in levels 121–140. Strike Tin to gather aligned metals. Each of the Bell’s three hits sends an Echo. The Pope’s Rite repeats a numbered blast after the fall. [Foundry levels](docs/levels/05-the-pope.md)
 
 In levels 141–160, the Lovers restore the crossing together. Strike Silver to hit the mirror position across the row. Drag a numbered card to the heart, or the heart to the card, to fire it from the heart. [The Two Banks](docs/levels/06-the-lovers.md)
 
-In [The Chariot](docs/levels/07-the-chariot.md), clear paths beneath Lead and bring two foals to the harness. Clear beside Ink to contain each spill.
+In [The Chariot](docs/levels/07-the-chariot.md), clear paths beneath Lead and bring two foals to the harness. End a matching trace on Ink or hit it directly to contain each spill.
 
 In [Justice](docs/levels/08-justice.md), break Gold into nuggets, guide the magpie along Coins, fire a Ten along both axes and tap Justice to raise every numbered card by one.
 

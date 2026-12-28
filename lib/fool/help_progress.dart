@@ -243,20 +243,20 @@ class HelpProgress {
              mechanic,
        } {
     final progress = CampaignProgress(catalog, clearedCount, savedStars);
-    for (final puzzle in progress.completed) {
-      _revealed.addAll(HelpMechanic.completedElements(puzzle));
-    }
-    for (final puzzle in catalog.puzzles) {
+    final reachable = <HelpMechanic>{};
+    for (final (index, puzzle) in catalog.puzzles.indexed) {
       if (puzzle.elements.companion case final animal?) {
         _introductions.putIfAbsent(animal, () => puzzle.id);
       }
+      final cleared = progress.cleared(index);
+      if (!cleared && (allowLockedLevels || !progress.unlocked(index))) {
+        continue;
+      }
+      final topics = HelpMechanic.completedElements(puzzle);
+      if (cleared) _revealed.addAll(topics);
+      if (!allowLockedLevels) reachable.addAll(topics);
     }
-    if (allowLockedLevels) return;
-    final reachable = {
-      for (final (index, puzzle) in catalog.puzzles.indexed)
-        if (progress.unlocked(index)) ...HelpMechanic.completedElements(puzzle),
-    };
-    _revealed.retainAll(reachable);
+    if (!allowLockedLevels) _revealed.retainAll(reachable);
   }
 
   final Future<void> Function(List<String>)? save;

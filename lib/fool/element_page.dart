@@ -1758,7 +1758,9 @@ class _ElementPageState extends State<ElementPage>
       s.elementSmallDiamondHint,
     ElementMove.diamond => s.elementDiamond,
     ElementMove.trace =>
-      widget.puzzle.id == '001' ? s.elementTraceIntoSquare : s.elementTrace,
+      widget.puzzle.id == '001'
+          ? s.elementTraceIntoSquare
+          : '${s.elementTrace} ${s.elementTraceStop}',
     ElementMove.make when widget.puzzle.id == '005' && deal.moves == 5 =>
       s.elementFillForSquare,
     ElementMove.make =>

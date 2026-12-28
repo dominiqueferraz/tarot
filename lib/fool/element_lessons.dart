@@ -22,7 +22,8 @@ void showElementHelp(
       (HelpMechanic.elementWater, s.elementWater, s.elementWaterRule),
     if (revealed.contains(HelpMechanic.elementSlide))
       (HelpMechanic.elementSlide, s.elementSlide, s.elementSlideRule),
-    if (revealed.contains(HelpMechanic.elementBlank))
+    if (revealed.contains(HelpMechanic.elementBlank) &&
+        revealed.contains(HelpMechanic.elementTwo))
       (HelpMechanic.elementBlank, s.elementBlank, s.elementCardRule),
     if (revealed.contains(HelpMechanic.elementTwo))
       (HelpMechanic.elementTwo, s.helpTwoTitle, s.elementTwo),
@@ -165,7 +166,7 @@ void showElementHelp(
     if (revealed.contains(HelpMechanic.elementWhirlwind))
       (HelpMechanic.elementWhirlwind, s.whirlwind, s.whirlwindRule),
   ];
-  final examples = _HelpMove.examples(catalog);
+  final examples = _HelpMove.examples(catalog, revealed);
   final topics = [
     for (final rule in rules) ...[
       rule.$1?.name ?? 'trace',
@@ -182,7 +183,7 @@ void showElementHelp(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             spacing: 12,
             children: [
-              if (examples[topic]?.first case final example?)
+              if (examples[topic]?.firstOrNull case final example?)
                 if (topic == HelpMechanic.arcanaReserve)
                   _ReserveCascadeDemo(example, artwork)
                 else
@@ -192,9 +193,12 @@ void showElementHelp(
                   in (examples[topic] ?? const <_HelpMove>[]).skip(1))
                 _ElementDemo(example, artwork),
               if (topic == null) ...[
+                if (revealed.contains(HelpMechanic.elementSalt))
+                  Text(s.elementTraceStop),
                 if (companion != null)
                   Text(
-                    companion == Companion.lion ||
+                    companion == Companion.serpents ||
+                            companion == Companion.lion ||
                             companion == Companion.magpie ||
                             companion == Companion.moth ||
                             companion == Companion.squirrel && !legacySquirrel
@@ -203,21 +207,31 @@ void showElementHelp(
                   ),
                 Text(s.elementGoalRule),
                 Text(s.resultScoreRule),
+                if (revealed.contains(HelpMechanic.elementShapes))
+                  Text(s.shapeScoreRule),
               ],
+              if (topic == HelpMechanic.elementPress &&
+                  revealed.contains(HelpMechanic.elementEmpress))
+                Text(s.pressGrowRule),
+              if (topic == HelpMechanic.elementGold &&
+                  revealed.contains(HelpMechanic.elementTen))
+                Text(s.goldRanks),
               if (topic == HelpMechanic.elementBlank) ...[
                 if (revealed.contains(HelpMechanic.elementBlastBlank)) ...[
-                  if (examples[HelpMechanic.elementBlastBlank]?.first
+                  if (examples[HelpMechanic.elementBlastBlank]?.firstOrNull
                       case final demo?)
                     _ElementDemo(demo, artwork),
                   Text(s.elementBlastAbsorption),
                 ],
               ],
               if (topic == HelpMechanic.elementShapes &&
-                  revealed.contains(HelpMechanic.elementBlank))
+                  revealed.contains(HelpMechanic.elementBlank) &&
+                  revealed.contains(HelpMechanic.elementTwo))
                 Text(s.shapeCardsRule),
               if ((topic == HelpMechanic.elementShapes ||
                       topic == HelpMechanic.elementDiamond) &&
-                  revealed.contains(HelpMechanic.elementSalt))
+                  revealed.contains(HelpMechanic.elementSaltShapes) &&
+                  revealed.contains(HelpMechanic.elementTwo))
                 Text(s.elementShapeHits),
               if (topic == HelpMechanic.arcanaReserve) Text(s.reserveDrawRule),
               if (topic == HelpMechanic.elementMagician)
@@ -225,6 +239,7 @@ void showElementHelp(
               if (topic == HelpMechanic.elementIce) Text(s.archiveIceLimits),
               if (topic == HelpMechanic.elementRevolution &&
                   revealed.contains(HelpMechanic.elementShield) &&
+                  revealed.contains(HelpMechanic.elementMirror) &&
                   revealed.contains(HelpMechanic.elementCogwheel))
                 Text(s.revolutionObstacles),
               if (topic == HelpMechanic.elementSalt) const SaltStages(),
@@ -244,6 +259,7 @@ void showElementHelp(
                 ]),
               if ((topic == HelpMechanic.elementDiamond ||
                       topic == HelpMechanic.elementPhosphorus) &&
+                  revealed.contains(HelpMechanic.elementDiamond) &&
                   revealed.contains(HelpMechanic.elementPhosphorus))
                 Text(s.phosphorusDiamond),
               if (topic == HelpMechanic.elementSulfur) SulfurStages(artwork),

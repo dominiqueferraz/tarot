@@ -55,20 +55,31 @@ class _HelpMove {
   final Map<int, int> beforeStrength;
 
   static final _catalogs = Expando<Map<HelpMechanic?, List<_HelpMove>>>();
-  static Map<HelpMechanic?, List<_HelpMove>> examples(PuzzleCatalog catalog) =>
-      _catalogs[catalog] ??= _read(catalog);
-
-  static Map<HelpMechanic?, List<_HelpMove>> _read(PuzzleCatalog catalog) {
+  static Map<HelpMechanic?, List<_HelpMove>> examples(
+    PuzzleCatalog catalog,
+    Set<HelpMechanic> revealed,
+  ) {
+    final cached = _catalogs[catalog] ??= {};
+    final missing = <HelpMechanic?>{null, ...revealed}..removeAll(cached.keys);
+    if (missing.isEmpty) return cached;
     final examples = <HelpMechanic?, List<_HelpMove>>{};
     final debuts = <HelpMechanic, PuzzleDefinition>{};
+    final pending = missing.nonNulls.toSet();
     for (final puzzle in catalog.puzzles) {
+      if (pending.isEmpty) break;
       for (final topic in HelpMechanic.completedElements(puzzle)) {
-        debuts.putIfAbsent(topic, () => puzzle);
+        if (pending.remove(topic)) debuts[topic] = puzzle;
       }
     }
-    for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements.guide.isNotEmpty,
-    )) {
+    final lessons = debuts.values.toSet();
+    for (final puzzle in catalog.puzzles) {
+      if (puzzle.elements.guide.isEmpty) continue;
+      final needsTrace = missing.contains(null) && !examples.containsKey(null);
+      final needsStone =
+          missing.contains(HelpMechanic.elementStone) &&
+          !examples.containsKey(HelpMechanic.elementStone) &&
+          puzzle.elements.stones.isNotEmpty;
+      if (!needsTrace && !needsStone && !lessons.contains(puzzle)) continue;
       final deal = ElementDeal(puzzle);
       for (final route in deal.level.guide) {
         final action = deal.inspect(route);
@@ -173,8 +184,6 @@ class _HelpMove {
           if (action.cells.any((i) => deal.board[i] == ElementTile.shield))
             HelpMechanic.elementShield,
           if (deal.board[route.last].frozen) HelpMechanic.elementIce,
-          if (action.kind == ElementMove.tap && tile.rank == 5)
-            HelpMechanic.elementFive,
           if (action.kind == ElementMove.sweep) HelpMechanic.elementPopess,
           if (action.kind == ElementMove.crackFire) HelpMechanic.elementCracked,
           if (action.kind == ElementMove.transmute)
@@ -182,6 +191,7 @@ class _HelpMove {
         };
         final move = _HelpMove(deal, action);
         for (final topic in topics) {
+          if (!missing.contains(topic)) continue;
           if (topic != null &&
               topic != HelpMechanic.elementStone &&
               debuts[topic] != puzzle) {
@@ -220,7 +230,12 @@ class _HelpMove {
       }
     }
     for (final puzzle in catalog.puzzles.where(
-      (p) => p.elements.suggestions.isNotEmpty,
+      (p) =>
+          p.elements.suggestions.isNotEmpty &&
+          (lessons.contains(p) ||
+              missing.contains(HelpMechanic.arcanaReserve) ||
+              missing.contains(HelpMechanic.elementSlide) ||
+              missing.contains(HelpMechanic.elementStamped)),
     )) {
       final deal = ElementDeal(puzzle);
       for (final path in deal.level.suggestions) {
@@ -311,7 +326,10 @@ class _HelpMove {
         if (examples.containsKey(topic)) break;
       }
     }
-    return examples;
+    for (final topic in missing) {
+      cached[topic] = examples[topic] ?? const [];
+    }
+    return cached;
   }
 
   late final window = _window();
@@ -402,8 +420,9 @@ class _ElementDemo extends StatelessWidget {
           action.cells.contains(cell)) {
         return board[cell].grown!;
       }
-      if (path.take(drawn).contains(cell)) {
-        return move.wildcardShapes[cell] ?? board[cell];
+      if (move.wildcardShapes[cell] case final shape?
+          when path.take(drawn).contains(cell)) {
+        return shape;
       }
       return board[cell];
     }

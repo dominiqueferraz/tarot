@@ -1013,6 +1013,101 @@ void main() {
     }
     expect(taught, contains(HelpMechanic.elementBlastBlank));
   });
+  for (final language in ['en', 'pt', 'es']) {
+    testWidgets('help waits for related lessons in $language', (tester) async {
+      final s = lookupAppLocalizations(Locale(language));
+      await tester.pumpWidget(
+        TarotSquaredApp(
+          catalog: catalog,
+          artwork: art,
+          initialLanguage: language,
+        ),
+      );
+      await tester.tap(find.text(s.play));
+      await tester.pumpAndSettle();
+      final help = find.byTooltip(s.howToPlay);
+      await tester.tap(help);
+      await tester.pumpAndSettle();
+      final guide = find.byType(MechanicPages);
+      expect(tester.widget<MechanicPages>(guide).lessons, hasLength(1));
+      expect(find.text(s.elementTrace), findsOneWidget);
+      expect(find.text(s.elementTraceStop), findsNothing);
+      expect(find.text(s.shapeScoreRule), findsNothing);
+      await tester.tap(find.byTooltip(s.close));
+      await tester.pumpAndSettle();
+
+      for (final learned in [false, true]) {
+        showElementHelp(
+          tester.element(help),
+          {
+            HelpMechanic.elementPress,
+            HelpMechanic.elementGold,
+            if (learned) ...{
+              HelpMechanic.elementEmpress,
+              HelpMechanic.elementTen,
+              HelpMechanic.elementSalt,
+              HelpMechanic.elementShapes,
+            },
+          },
+          art,
+          catalog,
+        );
+        await tester.pumpAndSettle();
+        final pages = tester.widget<MechanicPages>(guide).lessons;
+        final captions = [
+          for (final (_, body) in pages)
+            for (final label in (body as Column).children.whereType<Text>())
+              label.data,
+        ];
+        for (final caption in [
+          s.pressGrowRule,
+          s.goldRanks,
+          s.elementTraceStop,
+          s.shapeScoreRule,
+        ]) {
+          expect(captions.contains(caption), learned, reason: caption);
+        }
+        await tester.tap(find.byTooltip(s.close));
+        await tester.pumpAndSettle();
+      }
+    });
+  }
+
+  testWidgets('only the active lesson moves and reduced motion holds a still', (
+    tester,
+  ) async {
+    double time = 0;
+    Future<void> show({bool active = true, bool reduced = false}) =>
+        tester.pumpWidget(
+          MediaQuery(
+            data: MediaQueryData(disableAnimations: reduced),
+            child: LessonMotion(
+              active: active,
+              child: Builder(
+                builder: (context) {
+                  time = LessonMotion.of(context);
+                  return const SizedBox();
+                },
+              ),
+            ),
+          ),
+        );
+    await show();
+    await tester.pump(const Duration(milliseconds: 850));
+    expect(time, closeTo(.25, .001));
+    await tester.pump(const Duration(milliseconds: 2550));
+    expect(time, 1);
+    await show(reduced: true);
+    await tester.pump(const Duration(seconds: 2));
+    expect(time, .5);
+    await show(active: false);
+    await tester.pump(const Duration(seconds: 2));
+    expect(time, .5);
+    await show();
+    await tester.pump(const Duration(milliseconds: 340));
+    expect(time, closeTo(.1, .001));
+  });
+
   testWidgets('each revealed mechanic has a navigable board demonstration', (
     tester,
   ) async {
