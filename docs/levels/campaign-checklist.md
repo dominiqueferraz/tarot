@@ -74,6 +74,10 @@ The [phone replay](../../test/element_touch_replay.dart) matched painted cells t
 
 The version 93 promotion run on `a849af6` repeated both groups with `dart test/blind_difficulty.dart --check`. It reproduced the table and all four unconfirmed misses across 260 levels. Flutter analysis, 28 blind-player tests, all 14 move-order checks and the phone replays passed. The broader run passed 730 checks and exposed a stale practice test that skipped 020 because it had a suggestion. The [rotation test](../../test/mechanic_rotation_test.dart) now checks that the reserve lesson itself offers Fool practice, as the [schedule](../campaign.md#playable-fool-schedule) specifies. The corrected rotation and reserve suites passed 310 checks.
 
+### Silver artwork · December 28
+
+Checked the [selected Silver artwork](../artwork.md#board-pieces) on the 176 phone board at E3, B6 and F6. Flutter analysis and the [material and symbol checks](../../test/element_board_ui_test.dart) passed, including sign clearance and switching symbols on the board and in the goals through relaunch on 142. This artwork change leaves calibration unchanged.
+
 ### Integration checks
 
 - [x] On `codex/campaign-compatibility` based on `288916a` (board 90), Flutter analysis and all 62 tests in `campaign_compatibility_test.dart` and `resume_deal_test.dart` passed. Checked current checkpoints across all 260 puzzles, older formats and versions, a missing version between deals, retained settings and repeat launch using simulated preferences. The earlier run on `8d79de0` included the Arcana reserve suite and passed all 339 tests. Device upgrades and the combined board revision remain unchecked.

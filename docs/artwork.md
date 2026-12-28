@@ -8,6 +8,8 @@ Use transparent 224 × 224 frames for connected Iron, Knot and Vine sprites. Inc
 
 Use [Salt](../assets/art/board-salt.webp) for the light and [Copper ore](../assets/art/board-copperOre.webp) for the edges. Paint small, distinct silhouettes with warm shadows, soft highlights and fine gold seams. Let piles rest on a plain base. Keep the [Mirror](../assets/art/board-mirror.webp) oval with its blue glass above the brass back in the source image. Check the glass direction at all four rotations.
 
+The December 28 selection for [Silver](../assets/art/board-silver.webp) is study A, a rounded nugget of native silver with bright white reflections and cool grey shadows. Keep the crescent separate as the optional alchemical sign on the board and in the goals.
+
 Export transparent 224 × 224 WebPs under `assets/art/board-<name>.webp`. Check them beside the existing suit pips on a mixed board at phone size, with the alchemical signs both visible and hidden. Check [power symbols](trumps.md#appearance) at reserve size as well.
 
 ## Character references
