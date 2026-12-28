@@ -73,6 +73,31 @@ void main() {
     return deal.inspect(routes.last)!;
   }
 
+  test('only winning commits charge and new stock across deals', () async {
+    var saved = ['27', '1', '0'];
+    final reserve = ArcanaReserve(
+      saved: saved,
+      random: _HighestRoll(),
+      save: (value) async => saved = value,
+    );
+    for (final win in [false, true]) {
+      reserve.beginDeal();
+      reserve.resolve(suggestedCascade(), [ElementTile.fool]);
+      expect(reserve.chance, 36);
+      for (var i = 0; i < 8; i++) {
+        reserve.resolve(suggestedCascade(), [ElementTile.fool]);
+      }
+      expect(reserve.count(ElementTile.fool), 2);
+      await reserve.pendingSave;
+      expect(saved.take(2), ['27', '1']);
+      reserve.endDeal(won: win);
+      await reserve.pendingSave;
+      expect(reserve.chance, win ? 0 : 27);
+      expect(reserve.count(ElementTile.fool), win ? 2 : 1);
+      expect(ArcanaReserve(saved: saved).balance, reserve.balance);
+    }
+  });
+
   test('a random replacement uses only eligible cells and costs no move', () {
     final destinations = <int>{};
     for (var seed = 0; seed < 80; seed++) {

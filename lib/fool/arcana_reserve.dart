@@ -10,10 +10,7 @@ class ArcanaReserve {
   ArcanaReserve({List<String>? saved, this.save, Random? random})
     : _random = random ?? Random() {
     if (saved != null && saved.length >= 3) {
-      _chance = (double.tryParse(saved.first) ?? 0).clamp(0, 99.875);
-      for (final (index, value) in saved.skip(1).take(cards.length).indexed) {
-        _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
-      }
+      _restoreBalance(saved);
       _fourLesson = saved.contains('fourLesson');
       final marker = saved.last;
       _wheelAwards =
@@ -140,7 +137,41 @@ class ArcanaReserve {
     return true;
   }
 
+  List<String>? _opening;
+
+  List<String> get balance => [
+    _chance % 1 == 0 ? _chance.toInt().toString() : _chance.toString(),
+    for (final card in cards) '${count(card)}',
+  ];
+
+  void _restoreBalance(List<String> values) {
+    _chance = (double.tryParse(values.first) ?? 0).clamp(0, 99.875);
+    _counts.clear();
+    for (final (index, value) in values.skip(1).take(cards.length).indexed) {
+      _counts[cards[index]] = max(0, int.tryParse(value) ?? 0);
+    }
+  }
+
+  void beginDeal({List<String>? resumed}) {
+    _opening ??= balance;
+    if (resumed != null && resumed.length == cards.length + 1) {
+      _restoreBalance(resumed);
+    }
+  }
+
+  void endDeal({required bool won}) {
+    final opening = _opening;
+    if (opening == null) return;
+    _opening = null;
+    if (won) {
+      _persist();
+    } else {
+      _restoreBalance(opening);
+    }
+  }
+
   void reset() {
+    _opening = null;
     _counts.clear();
     _fourLesson = false;
     _wheelAwards = 0;
@@ -149,8 +180,7 @@ class ArcanaReserve {
 
   void _persist() {
     final snapshot = [
-      _chance % 1 == 0 ? _chance.toInt().toString() : _chance.toString(),
-      for (final card in cards) '${count(card)}',
+      ...(_opening ?? balance),
       if (_fourLesson) 'fourLesson',
       'wheel=$_wheelAwards',
     ];

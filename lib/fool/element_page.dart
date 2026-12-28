@@ -920,7 +920,15 @@ class _ElementPageState extends State<ElementPage>
     _arrived = null;
     _wanderPending = animate && played && deal.wander != null;
     if (played) {
-      reward = _rollReserve(action!);
+      if (deal.finished && !deal.won) {
+        _gaugeTimer?.cancel();
+        _flashAward = false;
+        _rolledChance = null;
+        _wheelLesson = null;
+        _clearNotice();
+      } else {
+        reward = _rollReserve(action!);
+      }
       if (reward == null &&
           landing == null &&
           stain == null &&
@@ -944,7 +952,7 @@ class _ElementPageState extends State<ElementPage>
       }
       widget.active?.move(
         route,
-        kind: action.kind.name,
+        kind: action!.kind.name,
         guided: guided,
         waves: action.resolutions.length,
         touch: touch,

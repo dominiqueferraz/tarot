@@ -182,6 +182,9 @@ class _CampaignPageState extends State<CampaignPage> {
     final before = widget.progress.value;
     final reducedMotion = MediaQuery.disableAnimationsOf(context);
     final log = widget.playthroughs;
+    if (widget.reserve case final reserve? when log == null) {
+      active.beginReserve(reserve);
+    }
     if (log != null) {
       await active.recordWith(
         log,

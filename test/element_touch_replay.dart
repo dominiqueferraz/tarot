@@ -1967,6 +1967,7 @@ Future<void> checkArcanaReserve(
   bool reducedMotion = false,
   int priorAwards = 0,
   bool miss = false,
+  bool loseAfterAward = false,
   Future<void> Function(String)? captureState,
   Artwork? loadedArt,
   PuzzleCatalog? loadedCatalog,
@@ -2062,6 +2063,12 @@ Future<void> checkArcanaReserve(
       expect(pulse, findsNothing);
       await tester.pump(const Duration(seconds: 3));
       expect(hint, findsNothing);
+      expect(reserve.chance, 9);
+      await tester.tap(find.byTooltip(s.returnToPath));
+      await tester.pumpAndSettle();
+      await tester.tap(find.widgetWithText(DialogAction, s.returnToPath));
+      await tester.pumpAndSettle();
+      expect(reserve.chance, 0);
       return;
     }
     expect(
@@ -2075,18 +2082,30 @@ Future<void> checkArcanaReserve(
     }
     expect(pulse, reducedMotion ? findsNothing : findsOneWidget);
   }
-  expect(reserve.count(ElementTile.fool), 1);
+  if (loseAfterAward) {
+    expect(reserve.count(ElementTile.fool), 1);
+    final path = deal.options().first.path;
+    final trace = await tester.startGesture(center(path.first));
+    for (final cell in path.skip(1)) {
+      await trace.moveTo(center(cell));
+    }
+    await trace.up();
+    await tester.pumpAndSettle();
+    expect(deal.play(path), isTrue);
+    expect(deal.finished, isTrue);
+  }
   if (deal.finished) {
-    expect(find.text(s.reserveEarned(s.foolChapter)), findsOneWidget);
-    expect(find.text(s.reserveAward), findsOneWidget);
-    expect(find.byType(ArcanaSymbol), findsWidgets);
-    expect(find.widgetWithText(DialogAction, s.retry), findsOneWidget);
+    expect(reserve.count(ElementTile.fool), 0);
+    expect(reserve.chance, 0);
+    expect(find.text(s.reserveEarned(s.foolChapter)), findsNothing);
+    expect(find.text(s.reserveAward), findsNothing);
     await tester.tap(find.widgetWithText(DialogAction, s.retry));
     await tester.pumpAndSettle();
-    expect(find.text(s.reserveAward), findsNothing);
-    expect(reserve.count(ElementTile.fool), 1);
+    expect(reserve.count(ElementTile.fool), 0);
+    expect(reserve.chance, 0);
     return;
   }
+  expect(reserve.count(ElementTile.fool), 1);
   final teaching = priorAwards < 2;
   final pip = deal.board.asMap().keys.firstWhere(deal.canPlaceArcana);
   final held = await tester.startGesture(center(pip));

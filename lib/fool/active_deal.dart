@@ -115,6 +115,13 @@ class ActiveDeal {
   bool _locked = false;
   bool _previouslyCleared = false;
   ArcanaReserve? _reserve;
+  List<String>? _savedBalance;
+
+  void beginReserve(ArcanaReserve reserve) {
+    _reserve = reserve;
+    reserve.beginDeal(resumed: _savedBalance);
+    _savedBalance = null;
+  }
 
   Future<void> recordWith(
     PlaythroughLog log, {
@@ -126,7 +133,7 @@ class ActiveDeal {
     _log = log;
     _locked = locked;
     _previouslyCleared = previouslyCleared;
-    _reserve = reserve;
+    if (reserve != null) beginReserve(reserve);
     if (resumed && _resumeId != null) {
       _playthrough = await log.resume(
         _resumeId!,
@@ -289,6 +296,7 @@ class ActiveDeal {
       final decoded = jsonDecode(source);
       final (saved, resumeId) = switch (decoded) {
         {'deal': final List data, 'playthrough': final String id} => (data, id),
+        {'deal': final List data, 'balance': List()} => (data, null),
         _ => (decoded, null),
       };
       final (payload, followUpMoves) = switch (saved) {
@@ -622,6 +630,9 @@ class ActiveDeal {
       }
       active._adaptiveTargets = adaptiveTargets;
       active._resumeId = resumeId;
+      if (decoded case {'balance': final List balance}) {
+        active._savedBalance = balance.whereType<String>().toList();
+      }
       return active;
     } on FormatException {
       return null;
@@ -715,7 +726,8 @@ class ActiveDeal {
         outstanding: elements.outstanding,
         combinations: elements.combinations,
       );
-      clear();
+      _reserve?.endDeal(won: won);
+      _write(null);
     } else {
       checkpoint();
     }
@@ -736,6 +748,7 @@ class ActiveDeal {
     _playthrough?.detach();
     _playthrough = null;
     _resumeId = null;
+    _reserve?.beginDeal();
     _startElements();
     _actions.clear();
     _startRecording('retry');
@@ -772,10 +785,17 @@ class ActiveDeal {
   void checkpoint() {
     final data = _checkpoint;
     final id = _playthrough?.id;
-    _write(jsonEncode(id == null ? data : {'deal': data, 'playthrough': id}));
+    final balance = _reserve?.balance ?? _savedBalance;
+    final value = id == null && balance == null
+        ? data
+        : {'deal': data, 'playthrough': ?id, 'balance': ?balance};
+    _write(jsonEncode(value));
   }
 
-  void clear() => _write(null);
+  void clear() {
+    _reserve?.endDeal(won: false);
+    _write(null);
+  }
 
   void _write(String? value) {
     pending = pending.then((_) async {

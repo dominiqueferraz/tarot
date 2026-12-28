@@ -450,7 +450,7 @@
   "reserveMagicianAward": "A Maga já pode entrar na sua reserva. Todos os trunfos desbloqueados têm a mesma chance.",
   "reservePlacementRule": "Toque no medidor e deslize pelos símbolos para ver os poderes. Solte sobre um trunfo disponível para substituir um símbolo comum aleatório sem gastar uma jogada. Toque fora para cancelar. Cadeados indicam trunfos que você ainda não ganhou.",
   "reservePlacementTitle": "Como colocar um Arcano",
-  "reserveDrawRule": "Você pode receber cópias extras de qualquer trunfo que já ganhou. Elas ficam na reserva até você usá-las.",
+  "reserveDrawRule": "Você pode ganhar cópias extras dos trunfos desbloqueados. Se perder ou sair, o medidor e a reserva voltam aos valores iniciais.",
   "reserveEarned": "{card} entrou na reserva",
   "reserveLanded": "{card} caiu em {cell}",
   "reserveReady": "Trunfo disponível",

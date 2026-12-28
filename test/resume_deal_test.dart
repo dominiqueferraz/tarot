@@ -1277,6 +1277,27 @@ void main() {
     },
   );
 
+  test('leaving after resume refunds the original stock and charge', () async {
+    String? saved;
+    final active = ActiveDeal(catalog.puzzles[40], (value) async {
+      saved = value;
+    });
+    final opening = ['27', '1', '0'];
+    final reserve = ArcanaReserve(saved: opening);
+    active.beginReserve(reserve);
+    final cell = reserve.placeRandomly(active.elements, ElementTile.fool)!;
+    active.place(ElementTile.fool, cell);
+    await active.pending;
+    final restored = ActiveDeal.restore(saved!, catalog, 40, null)!;
+    final next = ArcanaReserve(saved: opening);
+    restored.beginReserve(next);
+    expect(next.count(ElementTile.fool), 0);
+    expect(restored.elements.board, active.elements.board);
+    restored.clear();
+    expect(next.count(ElementTile.fool), 1);
+    expect(next.chance, 27);
+  });
+
   test('a placed reserve card survives without spending it again', () async {
     String? saved;
     final active = ActiveDeal(catalog.puzzles[40], (value) async {

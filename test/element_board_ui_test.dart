@@ -256,21 +256,24 @@ void main() {
       loadedCatalogSource: catalogSource,
     ),
   );
-  testWidgets('last-move award demonstrates the wheel in the result', (
-    tester,
-  ) async {
-    final data = jsonDecode(catalogSource) as Map;
-    final slackWater =
-        (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
-    slackWater.remove('companion');
-    slackWater['moves'] = 2;
-    await checkArcanaReserve(
+  for (final moves in [2, 3]) {
+    testWidgets('loss on move $moves restores the opening reserve for retry', (
       tester,
-      reducedMotion: true,
-      loadedArt: art,
-      loadedCatalog: PuzzleCatalog.parse(jsonEncode(data)),
-    );
-  });
+    ) async {
+      final data = jsonDecode(catalogSource) as Map;
+      final slackWater =
+          (data['puzzles'] as List).singleWhere((p) => p['id'] == '022') as Map;
+      slackWater.remove('companion');
+      slackWater['moves'] = moves;
+      await checkArcanaReserve(
+        tester,
+        reducedMotion: true,
+        loadedArt: art,
+        loseAfterAward: moves == 3,
+        loadedCatalog: PuzzleCatalog.parse(jsonEncode(data)),
+      );
+    });
+  }
   testWidgets(
     'card taps tolerate drift and drags cannot fire on return',
     (tester) => checkCardTaps(tester, loadedArt: art, loadedCatalog: catalog),

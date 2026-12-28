@@ -450,7 +450,7 @@
   "reserveMagicianAward": "The Magician can now join your reserve. Each unlocked trump has the same chance.",
   "reservePlacementRule": "Tap the gauge and slide over the symbols to preview their powers. Release on a stocked trump to replace a random plain suit pip without spending a move. Tap outside to cancel. Locks mark trumps you haven’t earned.",
   "reservePlacementTitle": "Placing an Arcana",
-  "reserveDrawRule": "You can receive extra copies of any trump you’ve earned. They stay in reserve until you use them.",
+  "reserveDrawRule": "You can earn copies of unlocked trumps. Losing or leaving restores your starting gauge and reserve.",
   "reserveEarned": "{card} got added",
   "reserveLanded": "{card} landed on {cell}",
   "@reserveLanded": {"placeholders": {"card": {"type": "String"}, "cell": {"type": "String"}}},
