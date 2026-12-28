@@ -33,8 +33,11 @@ extension _ElementRefillSupply on ElementDeal {
     final columnDraw = _columnArrivals[x]++;
 
     _seed = (1664525 * _seed + 1013904223) & 0xffffffff;
+    if (arrivals == level.foolArrival &&
+        (_legacyPowerRules || puzzle.awardsFool && level.practiceFool)) {
+      return ElementTile.fool;
+    }
     if (_legacyPowerRules) {
-      if (arrivals == level.foolArrival) return ElementTile.fool;
       if (arrivals == level.popessArrival) return ElementTile.popessRow;
       if (arrivals == level.loversArrival) return ElementTile.lovers;
       if (arrivals == level.popeArrival) return ElementTile.pope;

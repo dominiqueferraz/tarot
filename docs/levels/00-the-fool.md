@@ -6,7 +6,7 @@ The playable prologue runs from The Fool’s Step to Far Bank.
 
 ## Fool redesign
 
-**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) · 009 (14 / 17 / 12 moves) · 017 (16 / 13 / 18 moves) · 022 (12 / 24 / 14 / 30 moves).
+**Puppy · [winning routes](README.md#companion-playtests).** 003 (14 / 22 / 17 moves) · 009 (14 / 17 / 12 moves) · 017 (16 / 13 / 18 moves) · 022 (13 / 16 / 11 / 23 moves).
 
 All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#campaign-pace) can adjust the listed budgets and quotas before play. Free-play refills vary by attempt. The early boards ask for marked suits. At The Crossing the player starts collecting Salt and firing specific numbered ranks. [Playable boards and budgets](../../assets/puzzles/elements.json) · [Rules](../mechanics.md#playable-fool-prologue) · [Debuts](../campaign.md#playable-fool-schedule)
 
@@ -31,8 +31,8 @@ All 24 levels are authored. Openings are fixed. [Campaign pace](../mechanics.md#
 | 017 · The Broken Road | Hard | Puppy, Salt, Threes | Decide whether to lead the puppy down column C before breaking up the Swords. Save a route to a blank for the next Three. |
 | 018 · Across the Channel | Combination | Salt, Coins | Sweep Coins before Salt hardens or soften the grains first. The supply has no numbered cards. Clear C6 to draw a card from B5. |
 | 019 · Lamp and Line | Reprise | Salt, Threes | Clear F6 to slide a Sword from E5 into place, or start with the Salt rectangle from B3 to G4. |
-| 020 · The Mooring | Rest | Salt, Threes | Catch a wave of fresh grains in a square, then use a Three on a later wave. |
-| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Follow the suggested Salt diamond E2 G4 E6 C4 or choose the Swords square A1 E1 E5 A5. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
+| 020 · The Mooring | Rest | Salt, Threes | Collect the seven opening grains and at least four more from refills. Save a Three for a later wave. |
+| 021 · The Landing Light | Debut | Salt, Twos | Tap the Fool at A2. Four of the six isolated grains now form a diamond at F4 G5 F6 E5. Close it to collect six Salt. The refill leaves no matching outlines or connected Salt. Tap the second Fool at G1 for a scoring diamond and a way to build a Two, or save him and play on. The first clear earns the Fool and opens the [Arcana reserve](../mechanics.md#arcana-reserve). |
 | 022 · Slack Water | Reserve practice | Puppy, Salt, Threes | Fill the blank at E1 from F2 via F1. Close A2–D2–D3–A3–A2 to charge the reserve with a cascade, or lead the puppy first. |
 | 023 · The Landing Table | Rank increase | Salt, Fours | Make a Four where a Two would fall one cell short. Use the long cross to hit Salt two cells away. After the lesson, build toward F6 or work on the fresh Salt first. |
 | 024 · Far Bank | Encounter | Salt, Fours | Keep a Salt cluster on one bank. Keep a Two for the near bank or use a Four to reach deeper into it. |
@@ -67,11 +67,19 @@ Levels 001–004 refill with the four Aces. From 005, numbered deals include bla
 | 017 | 34 / 22 | 12 / 22 / 15 | 34 | 34 | 8 Salt, 3 Threes | 24 | 16 / 13 / 18 | 16 · 1 · B4 B3 ↔ F2 F3 | 136 / 125 |
 | 018 | 24 / 16 | 14 / 21 / 22 | — | 16 | 6 Salt, 20 Coins | 24 | — | 14 · 1 · D7 C7 C6 C5 ↔ E2 E3 E4 | 195 / 193 |
 | 019 | 36 / 24 | 9 / 12 / 12 | — | 28 | 9 Salt, 4 Threes | 36 | — | 12 · 1 · B3 B4 C4 ↔ G3 G4 | 223 / 210 |
-| 020 | 35 / 23 | 9 / 19 / 19 | — | 19 | 8 Salt, 3 Threes | 35 | — | 9 · 1 · C4 C5 B5 ↔ E5 | 192 / 202 |
-| 021 | 36 / 24 | 11 / 14 / 8 | 36 | 35 | 9 Salt, 2 Twos | 36 | — | 10 · 3 · E2 F2 ↔ H2 | 256 / 256 |
-| 022 | 31 / 20 | 7 / 7 / 16 | 31 | 29 | 1 Salt, 3 Threes | 33 | 12 / 24 / 14 / 30 | 14 · 1 · F3 F4 G4 ↔ A2 D2 D3 A3 A2 | 199 / 210 |
-| 023 | 36 / 24 | 9 / 9 / 20 | 36 | 25 | 6 Salt, 2 Fours | 36 | — | 7 · 5 · F5 G5 ↔ G3 | 254 / 253 |
-| 024 | 24 / 16 | 7 / 13 / 13 | 24 | — | 9 Salt, 3 Fours | 24 | — | 7 · 1 · F3 G3 G6 F6 F3 ↔ E2 | 124 / 119 |
+| 020 | 31 / 20 | 9 / 11 / 12 | 31 | 9 | 3 Salt | 31 | — | 9 · 1 · C4 C5 B5 ↔ E5 | 208 / 213 |
+| 021 | 36 / 24 | 12 / 13 / 10 | 36 | 12 | 11 Salt, 3 Twos | 36 | — | 11 · 5 · G4 G3 ↔ A1 A2 | 253 / 254 |
+| 022 | 31 / 20 | 7 / 7 / 16 | 31 | 29 | 1 Salt, 3 Threes | 32 | 13 / 16 / 11 / 23 | 11 · 1 · F3 F4 G4 ↔ A2 D2 D3 A3 A2 | 200 / 223 |
+| 023 | 36 / 24 | 9 / 9 / 20 | 36 | 25 | 6 Salt, 2 Fours | 36 | — | 7 · 5 · F5 G5 ↔ G3 | 254 / 254 |
+| 024 | 24 / 16 | 7 / 13 / 13 | 24 | — | 9 Salt, 3 Fours | 24 | — | 7 · 1 · F3 G3 G6 F6 F3 ↔ E2 | 127 / 121 |
+
+### Salt practice on 020–022
+
+In the [campaign audit](../../test/element_play_calibration_test.dart), median winning moves changed from 19.5, 14 and 25 to 21, 19 and 23 respectively. Losses short of Salt changed from 118, 0 and 90 to 91, 2 and 71 out of 512 attempts per level. No simulated win used four or fewer moves. Of the 128 average players in the choice report, 48 used the second Fool. These simulations informed tuning.
+
+The [move-order check](../../test/element_move_orders_test.dart) found clears in 9, 9 and 10 moves respectively. The English engraved replay cleared all three through the Path on Tarot Duo Tests (iOS 27.1) and in an Android-size 393 × 852 widget test. On 021 the reference route begins `A2;F4 G5 F6 E5 F4;G1`. Widget checks held and cancelled each cap before tapping it. Only release produced the shuffle cue, including with haptics off. The route also passed with the sound callback removed and with reduced motion. Physical vibration and speaker output were not checked.
+
+The [setup and refill comparison](README.md#setup-and-refill-sensitivity) through 024 recorded 204 / 210 / 200 wins on 020, 253 / 251 / 251 on 021 and 202 / 210 / 212 on 022, each out of 256 attempts with authored, varied refill and varied setup draws respectively. Changing the seed on 021 also changes the teaching shuffle.
 
 ### Previous replay evidence
 
@@ -108,7 +116,7 @@ The following checks and device results describe earlier versions of the deals.
 
 The `fourRemaining` route at 016 earns one star with four moves left. The opening diamond is the only compulsory stroke.
 
-The Landing Light opens with the Fool. Subsequent placements use the [Arcana reserve](../mechanics.md#arcana-reserve).
+The Landing Light includes the [practice refill](../trumps.md#the-fool-in-the-redesign). Later placements use the [Arcana reserve](../mechanics.md#arcana-reserve).
 
 ### Earlier balance evidence
 

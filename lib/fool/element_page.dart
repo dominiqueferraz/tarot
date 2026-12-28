@@ -332,6 +332,10 @@ class _ElementPageState extends State<ElementPage>
       (widget.puzzle.id != ArcanaReserve.debut || hasReserve);
 
   ElementStroke? get _suggestion {
+    if (deal.practiceFoolArrived) {
+      final cap = deal.board.indexOf(ElementTile.fool);
+      if (cap >= 0) return deal.inspect([cap]);
+    }
     if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
       return null;
     }
@@ -1707,6 +1711,7 @@ class _ElementPageState extends State<ElementPage>
                 ? (deal.moves == 2 ? s.elementPlaceTwo : s.elementFillTwo)
                 : s.elementFillThree)
           : s.elementMake,
+    ElementMove.renew when deal.practiceFoolArrived => s.practiceFoolHint,
     ElementMove.renew => s.elementRenew,
     ElementMove.tap when widget.puzzle.id == '005' && deal.moves == 1 =>
       s.elementAbsorbHint,

@@ -368,6 +368,7 @@ class ElementLevel {
        maxRank = data['maxRank'] as int,
        saltEvery = data['saltEvery'] as int,
        saltStock = data['saltStock'] as int?,
+       practiceFool = data['practiceFool'] == true,
        foolArrival = data['foolArrival'] as int,
        sulfurEvery = data['sulfurEvery'] as int? ?? 0,
        sulfurStock = data['sulfurStock'] as int?,
@@ -611,6 +612,7 @@ class ElementLevel {
       seed = source.seed,
       maxRank = source.maxRank,
       saltEvery = source.saltEvery,
+      practiceFool = source.practiceFool,
       foolArrival = source.foolArrival,
       sulfurEvery = source.sulfurEvery,
       magicianArrival = source.magicianArrival,
@@ -741,6 +743,7 @@ class ElementLevel {
       if (tile.isIron) cell,
   });
   final int seed, maxRank, saltEvery, foolArrival, sulfurEvery, magicianArrival;
+  final bool practiceFool;
   final int? saltStock, sulfurStock;
   final bool sulfurLines,
       archive,

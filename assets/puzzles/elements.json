@@ -11,6 +11,11 @@
   },
   "diamondFrom": "016",
   "savedDealOverrides": {
+    "74": {
+      "020": {"id": "020", "scene": "sharedBerth", "textKey": "mooring", "board": ["S_S_WSWW", "WWCWOSWO", "WaCWOaSC", "SWaOaWaS", "WaaOWWCW", "..OWWWC.", ".SOCOCWO"], "goals": {"a": 8, "3": 3}, "seed": 147641, "refillSeeds": [1734698778, 3526997173, 2617875489, 3950157131, 2913808545, 1112468770, 4227901719, 3956034598], "maxRank": 3, "reduceSetup": true, "saltEvery": 11, "foolArrival": 0, "lesson": [], "moves": 35, "difficulty": "normal", "openingValues": {"E5": 3, "C1": 3}, "saltStock": 4},
+      "021": {"id": "021", "scene": "landingLight", "textKey": "landingLight", "suggestions": ["A2", "E2 G4 E6 C4 E2"], "board": ["OCSWWWWS", "FOSSSWCS", "W.CaaaCC", "SOaOaaaW", "SWaSSWSS", "SOSO_C_C"], "goals": {"a": 9, "2": 3}, "seed": 166649, "maxRank": 3, "saltEvery": 4, "foolArrival": 19, "lesson": ["A2"], "moves": 36, "difficulty": "normal", "openingValues": {"H5": 2}, "saltStock": 10},
+      "022": {"id": "022", "companion": {"animal": "puppy", "start": "E3", "home": "A1", "moves": 33, "goals": {"a": 11}, "saltStock": 6, "suggestions": ["F2 F1 E1", "A2 D2 D3 A3 A2"]}, "scene": "acrossTheWeir", "textKey": "slackWater", "suggestions": ["C3 D3", "A2 E2 E4 A4 A2"], "board": ["CSWC_O_", "WOaWWOa", "WaWWOaC", "WSaWWaa", "SaSWOCO", "WSCSCS_"], "goals": {"a": 9, "3": 3}, "seed": 180324, "maxRank": 3, "reduceSetup": true, "saltEvery": 7, "foolArrival": 28, "lesson": [], "moves": 31, "difficulty": "normal", "openingValues": {"D4": 3}, "saltStock": 3}
+    },
     "72": {
       "071": {"id": "071", "scene": "archive071", "textKey": "archive071", "board": ["WWCWWS.", "OaaWSSW", "WCOWOSS", "CCC!W#2W", "SSSWuC.", "WOOSOS.", "SCWSW.."], "openingValues": {"F2": 4}, "goals": {"a": 3, "u": 8, "4": 3}, "seed": 230788, "maxRank": 5, "saltEvery": 5, "sulfurEvery": 5, "foolArrival": 0, "lesson": ["A4 B4 C4 D4"], "moves": 35, "difficulty": "normal", "sulfurLines": true, "optionalGuide": true, "sulfurStock": 2, "saltStock": 2},
       "077": {"id": "077", "scene": "orchard076", "textKey": "orchard076", "board": ["CS..CC", "SO..OO", "OaOSW_", "CauuSO", "OCirOC", ".CCSr."], "openingValues": {"E4": 3}, "goals": {"a": 10, "u": 10, "3": 4, "r": 3}, "refillSeeds": [1611734516, 190320128, 704073615, 2054571099, 1836061548, 2819946598, 3264291224, 2659026440, 4094200313, 1959498329, 2131023725, 1552766434, 2755226796, 3067050538, 731733904, 1263565728], "seed": 443841, "maxRank": 5, "saltEvery": 5, "sulfurEvery": 5, "copperEvery": 7, "foolArrival": 0, "lesson": ["E1 F1"], "moves": 30, "difficulty": "normal", "sulfurLines": true, "optionalGuide": true},
@@ -2117,7 +2122,7 @@
         ".SOCOCWO"
       ],
       "goals": {
-        "a": 8,
+        "a": 11,
         "3": 3
       },
       "seed": 147641,
@@ -2127,16 +2132,16 @@
       ],
       "maxRank": 3,
       "reduceSetup": true,
-      "saltEvery": 11,
+      "saltEvery": 5,
       "foolArrival": 0,
       "lesson": [],
-      "moves": 35,
+      "moves": 31,
       "difficulty": "normal",
       "openingValues": {
         "E5": 3,
         "C1": 3
       },
-      "saltStock": 4
+      "saltStock": 6
     },
     {
       "id": "021",
@@ -2144,24 +2149,25 @@
       "textKey": "landingLight",
       "suggestions": [
         "A2",
-        "E2 G4 E6 C4 E2"
+        "F4 G5 F6 E5 F4"
       ],
       "board": [
-        "OCSWWWWS",
-        "FOSSSWCS",
-        "W.CaaaCC",
-        "SOaOaaaW",
-        "SWaSSWSS",
-        "SOSO_C_C"
+        "S_OOCCSC",
+        "FOSCWOWa",
+        "a.WWWOOC",
+        "SSWCCaOO",
+        "WaCOaSWS",
+        "SCWa_SWS"
       ],
       "goals": {
-        "a": 9,
+        "a": 11,
         "2": 3
       },
-      "seed": 166649,
+      "seed": 166653,
       "maxRank": 3,
       "saltEvery": 4,
-      "foolArrival": 19,
+      "foolArrival": 7,
+      "practiceFool": true,
       "lesson": [
         "A2"
       ],
@@ -2170,11 +2176,29 @@
       "openingValues": {
         "H5": 2
       },
-      "saltStock": 10
+      "saltStock": 10,
+      "refillSeeds": [
+        3379963504,
+        1244523221,
+        1290893554,
+        508776771,
+        834055853,
+        1432731953,
+        3185398318,
+        2162284856,
+        1822960762,
+        3053487233,
+        3651059360,
+        1743957896,
+        858161256,
+        1546367264,
+        2448826661,
+        1431204215
+      ]
     },
     {
       "id": "022",
-      "companion": {"animal": "puppy", "start": "E3", "home": "A1", "moves": 33, "goals": {"a": 11}, "saltStock": 6, "suggestions": ["F2 F1 E1", "A2 D2 D3 A3 A2"]},
+      "companion": {"animal": "puppy", "start": "E3", "home": "A1", "moves": 32, "goals": {"a": 10}, "saltStock": 6, "suggestions": ["F2 F1 E1", "A2 D2 D3 A3 A2"]},
       "scene": "acrossTheWeir",
       "textKey": "slackWater",
       "suggestions": [

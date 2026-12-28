@@ -319,6 +319,7 @@ class ElementDeal {
   final Set<int> rooted, presses;
   final progress = <ElementTile, int>{};
   int moves = 0, arrivals = 0;
+  bool practiceFoolArrived = false;
   final fallRows = <int, int>{};
   int? formedAt;
   MercurySpread? lastSpread;
@@ -1726,6 +1727,7 @@ class ElementDeal {
     if (stroke == null || !followsLesson(stroke)) return false;
     final path = stroke.path;
     final guide = lesson;
+    final arrivalsBefore = arrivals;
     final freePlay = !_guidedSupply;
     final trackRecovery =
         puzzle.difficulty == PuzzleDifficulty.normal && freePlay;
@@ -1950,6 +1952,9 @@ class ElementDeal {
         if (board[i] == ElementTile.legacyFresh) board[i] = ElementTile.salt;
       }
     }
+    practiceFoolArrived = level.practiceFool &&
+        arrivalsBefore < level.foolArrival &&
+        arrivals >= level.foolArrival;
     if (!freePlay && !_guidedSupply && refillSeed != null) {
       _seed = refillSeed!;
     }

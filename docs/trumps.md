@@ -1,12 +1,12 @@
 # Trumps
 
-The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
+The element campaign includes twelve board trumps, from the Fool through Strength. The element campaign uses authored opening trumps for teaching and reprises. Apart from the second Fool on 021, additional trumps come from the [Arcana reserve gauge](mechanics.md#arcana-reserve). The [ranked rules](mechanics.md#trumps) and the full 22-card design follow a separate schedule.
 
 ## The Fool in the redesign
 
 **New Beginnings.** Tap the jester’s cap to rearrange the pieces in play. Look for squares and diamonds. [Shuffle and turn order](mechanics.md#playable-fool-prologue)
 
-**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
+**Supply.** On first launch of 021, show the completed Fool card and explain the shuffle. Continue opens the board for a guided tap on the Fool. The player then chooses a move on the shuffled board. Only on 021, the seventh incoming piece is a second Fool. He lands last in the suggested Salt diamond’s refill. Once the board settles, a hint points him out and disappears as soon as the player starts a move. The second tap is optional and uses no reserve charge. The first clear saves him in the album and unlocks the [Arcana reserve](mechanics.md#arcana-reserve) without repeating the introduction.
 
 ## The Magician in the redesign
 

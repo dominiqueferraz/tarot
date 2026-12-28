@@ -1294,7 +1294,17 @@ Future<void> replayElementChapter(
         }
         final sulfurGuide = puzzle.id == '026' && deal.lesson != null;
         if (sulfurGuide) BoardUiHarness.verifySulfurGuide(tester, deal);
+        if (puzzle.awardsFool) {
+          expect(
+            find.text(s.practiceFoolHint),
+            deal.practiceFoolArrived ? findsOneWidget : findsNothing,
+          );
+        }
         final drag = await tester.startGesture(center(cells.first));
+        if (deal.practiceFoolArrived) {
+          await tester.pump();
+          expect(find.text(s.practiceFoolHint), findsNothing);
+        }
         if (puzzle.id == '182' && deal.moves == 0) {
           await tester.pump();
           for (final cell in ['E2', 'E4', 'F4']) {

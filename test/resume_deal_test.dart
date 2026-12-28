@@ -659,6 +659,7 @@ void main() {
       final puzzle = PuzzleCatalog.parse(
         jsonEncode({
           ...source,
+          'savedDealOverrides': {},
           'diamondFrom': '022',
           'puzzles': [
             {
@@ -1059,6 +1060,30 @@ void main() {
     expect(resumed.elements.play(next), isTrue);
     expect(resumed.elements.board, active.elements.board);
     expect(resumed.elements.fallRows, active.elements.fallRows);
+  });
+
+  test('Salt practice changes only take effect on a fresh deal', () {
+    for (final (id, version, quota, updated) in [
+      ('020', 74, 8, 11),
+      ('021', 74, 9, 11),
+      ('022', 75, 11, 10),
+    ]) {
+      final active = ActiveDeal.restore(
+        '[14,"$id",[],null,$version,0,0,0,0,0,"standard",0,0,0]',
+        catalog,
+        int.parse(id) - 1,
+        null,
+      )!;
+      final old = active.elements;
+      expect(old.level.goals[ElementTile.salt], quota);
+      if (id == '021') {
+        expect(old.play(old.lesson!), isTrue);
+        expect(old.play(old.level.suggestions.last), isTrue);
+        expect(old.board, isNot(contains(ElementTile.fool)));
+      }
+      active.restart();
+      expect(active.elements.level.goals[ElementTile.salt], updated);
+    }
   });
 
   test('opening deals keep their earlier goals and doors until restart', () {

@@ -1735,10 +1735,8 @@ void main() {
         ]),
       );
       for (final (text, kind, gain) in [
-        ('A1 E1 E5 A5 A1', ElementMove.rectangle, 1),
-        ('E2 G4 E6 C4 E2', ElementMove.diamond, 8),
-        ('A4 B4 B5 A5 A4', ElementMove.rectangle, 1),
-        ('F3 G4 F5 E4 F3', ElementMove.diamond, 8),
+        ('A4 B4 B5 A5 A4', ElementMove.rectangle, 0),
+        ('F4 G5 F6 E5 F4', ElementMove.diamond, 6),
       ]) {
         final shape = d.inspect(
           text.split(' ').map(d.size.parseCell).toList(),
@@ -1758,6 +1756,55 @@ void main() {
       expect(ElementTile.semi.aged.aged, ElementTile.crystal);
     },
   );
+  test(
+    'the Fool creates a Salt diamond and returns for independent practice',
+    () {
+      final p = catalog.puzzles[20];
+      expect(p.elements.refillSeeds, isNotEmpty);
+      for (final seed in [null, ...p.elements.refillSeeds]) {
+        final d = ElementDeal(p, refillSeed: seed);
+        expect(
+          d.outlines.where(
+            (shape) =>
+                shape.path.map((i) => d.board[i].base).toSet().length == 1,
+          ),
+          isEmpty,
+        );
+        expect(d.play(d.lesson!), isTrue);
+        final diamond = d.level.suggestions.last;
+        expect(d.inspect(diamond)!.kind, ElementMove.diamond);
+        expect(d.play(diamond), isTrue);
+        expect(d.progress[ElementTile.salt], 6);
+        expect(d.level.goals[ElementTile.salt], greaterThan(6));
+        expect(d.lesson, isNull);
+        final cap = d.board.indexOf(ElementTile.fool);
+        expect(d.practiceFoolArrived, isTrue);
+        expect(d.arrivals, d.level.foolArrival);
+        expect(cap, d.size.parseCell('G1'));
+        expect(
+          d
+              .options(traceDepth: 2)
+              .where((m) => m.isShape || d.board[m.path.first].grain),
+          isEmpty,
+        );
+        expect(d.inspect([cap])!.kind, ElementMove.renew);
+        expect(d.play([cap]), isTrue);
+        expect(d.practiceFoolArrived, isFalse);
+        final options = d.options(traceDepth: 3);
+        expect(
+          options.any((m) => m.kind == ElementMove.diamond && d.gains(m) > 0),
+          isTrue,
+        );
+        expect(
+          options.any((m) => m.kind == ElementMove.make && m.path.length == 3),
+          isTrue,
+        );
+        expect(d.board, isNot(contains(ElementTile.fool)));
+        expect(d.finished, isFalse);
+      }
+    },
+  );
+
   test(
     'the free Fool rearranges the same stock and helps about half the time',
     () {

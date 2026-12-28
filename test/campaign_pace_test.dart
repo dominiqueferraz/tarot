@@ -25,7 +25,7 @@ void main() {
   ];
 
   test('a stalled Salt deal offers Purification without scoring it', () async {
-    final p = puzzles[19];
+    final p = catalog.savedDealPuzzle(puzzles[19], 74);
     final paths = route(
       p,
       'C4 C5 B5;C4 C5;C5;E5;E5 F5;E5 F5;E5 F5;D2 D3 D4 D5;D5;D3;'
@@ -675,7 +675,7 @@ void main() {
 
   test('refill pressure follows the guides on 021 and 023', () {
     for (final (index, stroke, salt, limit) in [
-      (20, 'D4 E5 D6 C5 D4', 10, 33),
+      (20, 'F4 G5 F6 E5 F4;G2', 12, 33),
       (22, 'F2 G2 G3;G3', 10, 33),
     ]) {
       final active = ActiveDeal(
