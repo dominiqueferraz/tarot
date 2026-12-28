@@ -12,11 +12,7 @@ void main() {
   test(
     'each sprite meets just its linked edges and Iron clears its sign',
     () async {
-      for (final kind in [
-        Art.connectedIron,
-        Art.connectedKnot,
-        Art.connectedVine,
-      ]) {
+      for (final kind in [Art.connectedIron, Art.connectedVine]) {
         final image = art.image(kind);
         final bytes = (await image.toByteData())!;
         const side = 224;
@@ -68,7 +64,6 @@ void main() {
           textDirection: TextDirection.ltr,
           child: ConnectedLayer(
             art,
-            Art.connectedVine,
             const BoardSize(3, 3),
             {4, 5},
             50,
@@ -97,22 +92,15 @@ void main() {
     expect(find.byType(ClipRect), findsNothing);
   });
 
-  testWidgets('Knot loosens and retightens independently of its neighbor', (
+  testWidgets('adjacent vines alternate and disconnect after removal', (
     tester,
   ) async {
-    Future<void> show(Set<int> cells, Set<int> loose) => tester.pumpWidget(
+    Future<void> show(Set<int> cells) => tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(),
         child: Directionality(
           textDirection: TextDirection.ltr,
-          child: ConnectedLayer(
-            art,
-            Art.connectedKnot,
-            const BoardSize(4, 4),
-            cells,
-            50,
-            loose: loose,
-          ),
+          child: ConnectedLayer(art, const BoardSize(4, 4), cells, 50),
         ),
       ),
     );
@@ -121,20 +109,12 @@ void main() {
         .map((w) => w.painter)
         .whereType<ConnectedSprite>()
         .map((s) => s.frame);
-    await show({5, 6}, {});
-    expect(frames(), [2, 8]);
-    await show({5, 6}, {5});
+    await show({5, 6});
+    expect(frames(), [2, 24]);
+    await show({6});
     await tester.pump(const Duration(milliseconds: 60));
-    expect(frames(), containsAll([2, 18, 8]));
+    expect(frames(), containsAll([2, 24, 16]));
     await tester.pumpAndSettle();
-    expect(frames(), [18, 8]);
-    await show({5, 6}, {});
-    await tester.pumpAndSettle();
-    expect(frames(), [2, 8]);
-    await show({5, 6}, {5});
-    await tester.pumpAndSettle();
-    await show({6}, {});
-    await tester.pumpAndSettle();
-    expect(frames(), [0]);
+    expect(frames(), [16]);
   });
 }

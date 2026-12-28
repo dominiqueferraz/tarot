@@ -292,4 +292,4 @@ class _OrchardFence extends CustomPainter {
       !setEquals(old.gaps, gaps);
 }
 
-const _coveredOpacity = .60;
+const _coveredOpacity = .40;

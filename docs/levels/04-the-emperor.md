@@ -1,8 +1,8 @@
 # IV · The Emperor · 101–120
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
@@ -13,11 +13,11 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 105 | Normal | 26 | 6 copperOre, 38 coin, 1 stone, 1 mercury | `D2 G2 G3 D3 D2;H4 G4` |
 | 106 | Normal | 28 | 14 copperOre, 2 iron | `D5 D6;D3 D2` |
 | 107 | Normal | 30 | 26 cup, 26 sword, 2 iron, 1 mercury | `A4 B4 B5 A5 A4;B3` |
-| 108 | Hard | 24 | ram, 3 sulfur, 14 wand, 1 vine, 1 knot | `F3 E3 E2;C3 D3 E3 E2` |
+| 108 | Hard | 24 | ram, 3 sulfur, 14 wand, 1 vine, 1 scroll | `F3 E3 E2;H4 H3 G3 F3 E3` |
 | 109 | Normal | 35 | 6 salt, 26 wand, 1 stone | `F6 G7 F8 E7 F6;D4` |
 | 110 | Normal | 35 | 45 cup, 36 wand, 1 mercury, 8 canal squares | `F6 H6 H7 F7 F6;F6` |
 | 111 | Normal | 32 | 7 salt, 6 sulfur, 1 shutter, 13 coin | `A1 B1 B4 A4 A1;D2 E2 E3 E4 D4` |
-| 112 | Normal | 28 | 26 cup, 1 stone, 1 vine, 17 sword, 1 knot | `G1 H1 H2 G2 G1;D3` |
+| 112 | Normal | 28 | 26 cup, 1 stone, 1 vine, 17 sword, 1 scroll | `G1 H1 H2 G2 G1;E5 D5 C5 C4` |
 | 113 | Hard | 24 | ram, 3 salt, 3 sulfur, 3 iron, 12 cup | `A5 B5 C5;C5 D5` |
 | 114 | Normal | 27 | 29 coin, 2 vine | `C3 C2 D2 D3;E5` |
 | 115 | Normal | 26 | 9 salt, 9 sulfur, 4 iron, 38 gilding, 13 wand | `A2 D2 D5 A5 A2;D5` |

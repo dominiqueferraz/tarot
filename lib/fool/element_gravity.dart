@@ -10,6 +10,7 @@ extension _ElementGravity on ElementDeal {
       if (level.hasMarks) ...[
         knots,
         looseKnots,
+        _struckKnots,
         flowers,
         shutters,
         openShutters,
@@ -202,6 +203,8 @@ extension _ElementGravity on ElementDeal {
             board: List.of(board),
             falls: Map.of(fallRows),
             converted: converted,
+            knots: knots.difference(looseKnots.intersection(_struckKnots)),
+            looseKnots: looseKnots.difference(_struckKnots),
             flames: expire,
             explosions: touchesSalt ? burning : const <int>{},
             ironHits: ironHits.keys.toSet(),
@@ -425,7 +428,14 @@ extension _ElementGravity on ElementDeal {
       if (presses.contains(end)) formedAt = end;
     }
     if (!legacyObstacleHits) held.addAll(stains);
-    held.addAll(knots);
+    if (knots.isNotEmpty) {
+      if (fixedKnots) {
+        held.addAll(knots);
+      } else {
+        _struckKnots.addAll(knots.where(vineHits.contains));
+        destinations ??= <int, int>{};
+      }
+    }
     held.addAll(shutters);
     if (level.flowers.isNotEmpty) {
       flowers.removeAll(vineHits);
@@ -486,6 +496,8 @@ extension _ElementGravity on ElementDeal {
         for (var index = 1; index < sources.length; index++) {
           final lead = sources[index], below = sources[index - 1];
           if (board[lead] == ElementTile.lead &&
+              !knots.contains(lead) &&
+              !knots.contains(below) &&
               (pushesLead || !legacyInteractions && clear.contains(lead)) &&
               below - lead == size.columns) {
             sources[index] = below;
@@ -494,6 +506,7 @@ extension _ElementGravity on ElementDeal {
         }
         while (sources.isNotEmpty &&
             board[sources.first] == ElementTile.lead &&
+            !knots.contains(sources.first) &&
             size.rowOf(cells.first) == size.rows - 1) {
           sources.removeAt(0);
           if (score) {
@@ -531,6 +544,14 @@ extension _ElementGravity on ElementDeal {
         } else {
           board[cells[j]] = ElementTile.water;
         }
+      }
+    }
+    if (!fixedKnots && knots.isNotEmpty) {
+      for (final group in [knots, looseKnots, _struckKnots]) {
+        final landed = {for (final i in group) destinations![i]!};
+        group
+          ..clear()
+          ..addAll(landed);
       }
     }
     if (!_guidedSupply && !level.stagedRefills && _repeatedSalt.isNotEmpty) {

@@ -130,7 +130,7 @@ For playback changes, run `bin/test integration_test/campaign_audio_test.dart --
 
 ## Mechanic rotation
 
-The [six-obstacle study](obstacle-proposal.md) is historical. The playable catalog uses Knots, Shutters, Gilding and Flowers. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
+The [six-obstacle study](obstacle-proposal.md) is historical. The playable catalog uses Scrolls, Shutters, Gilding and Flowers. Every deal has one definition, including its animal where scheduled. Older versions are read only for restoring saves.
 
 The [mechanic schedule](mechanics.csv) and [rank limits](ranks.csv) feed the [authoring tool](../../bin/mechanic_rotation.py). The [plan](mechanic-plan.csv) records the selected set before goals. The [rotation test](../../test/mechanic_rotation_test.dart) compares every row with the actual opening and supply, including active companions. Its `build/mechanic-rotation.csv` also lists the changes and objectives.
 
@@ -154,7 +154,7 @@ Board version 89 preserves the opening lessons. Market Day (010) now requires 18
 | Sliders | 004 | 72 | 28.0% | 46 |
 | Numbered cards | 005 | 206 | 80.5% | 118 |
 | Salt | 011 | 101 | 40.4% | 46 |
-| Knot | 013 | 55 | 22.2% | 16 |
+| Scroll | 013 | 55 | 22.2% | 16 |
 | Fool | 019 | 23 | 9.5% | 7 |
 | Gilding | 021 | 14 | 5.8% | 4 |
 | Sulfur | 026 | 114 | 48.5% | 65 |

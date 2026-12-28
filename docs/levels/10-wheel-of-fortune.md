@@ -1,15 +1,15 @@
 # X · Wheel of Fortune · 221–240
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
 | 221 | Hard | 24 | squirrel, 23 coin, 1 shutter, 3 nugget, 1 mercury, 14 wand | `D1 F1 F3 D3 D1;E6` |
 | 222 | Normal | 24 | 10 antimony, 10 cup, 1 shield, 10 silver, 10 tin | `C1 E3 C5 A3 C1;F7 E7 D7` |
 | 223 | Normal | 35 | 5 salt, 5 sulfur, 5 antimony, 1 stone, 1 mirror, 1 vine | `B4 B3 B2;G2 H3 G4 F3 G2` |
-| 224 | Normal | 29 | 3 lead, 26 wand, 1 iron, 2 knot, 3 copperOre, 1 mercury | `C4;D3` |
+| 224 | Normal | 29 | 3 lead, 26 wand, 1 iron, 2 scrolls, 3 copperOre, 1 mercury | `C4;D3` |
 | 225 | Normal | 25 | 10 tin, 10 sulfur, 1 shield, 2 flower, 3 nugget, 10 sword | `E4;C3 D4 C5 B4 C3` |
 | 226 | Hard | 16 | 7 salt, 6 antimony, 8 sword, 1 flower, 3 silver | `D6 C6 C5;F8 E8 D8 D7 E7` |
 | 227 | Normal | 28 | 43 coin, 1 mirror, 1 mercury | `D1 E1 E2 D2 D1;C2 C3 C4 D4` |
@@ -19,7 +19,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 231 | Normal | 29 | 6 copperOre, 32 wand, 3 bell, 3 iron, 3 nugget, 47 gilding | `E4;G1 F1 F2 F3` |
 | 232 | Normal | 33 | 3 lead, 8 sulfur, 10 sword, 1 flower, 1 iron, 5 salt | `D2 C2 C1;E5` |
 | 233 | Normal | 31 | 11 sulfur, 5 salt, 13 coin, 1 shield, 1 mercury, 5 canal squares | `G4;C2 D2 D8 C8 C2` |
-| 234 | Normal | 36 | squirrel, 3 lead, 3 copperOre, 3 sword, 1 vine, 1 knot | `E8 D8 C8 C7 D7 D6 D5 E5 E4;B3 B4` |
+| 234 | Normal | 36 | squirrel, 3 lead, 3 copperOre, 3 sword, 1 vine, 1 scroll | `F5 E5 E4;B3 C3 D3` |
 | 235 | Normal | 33 | 3 salt, 3 antimony, 1 mirror, 1 ink, 13 cup | `B2 B2;E5` |
 | 236 | Normal | 24 | 10 sulfur, 10 coin, 1 stone, 2 ink, 3 nugget, 10 cup | `G3 H4 G5 F4 G3;F6` |
 | 237 | Hard | 18 | 11 antimony, 16 coin, 3 bell, 1 cogwheel, 1 mercury, 19 sword | `E3;C2` |

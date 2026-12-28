@@ -112,6 +112,37 @@ void main() {
       expect(hint, findsNothing);
     });
   }
+  for (final language in ['en', 'pt', 'es']) {
+    testWidgets(
+      '013 teaches both scroll hits in $language',
+      (tester) => checkScrollLesson(
+        tester,
+        loadedArt: art,
+        loadedCatalog: catalog,
+        language: language,
+        reduced: language == 'pt',
+        haptics: language != 'es',
+      ),
+    );
+  }
+  testWidgets(
+    '013 accepts a longer trace and covers the piece again after a miss',
+    (tester) => checkScrollLesson(
+      tester,
+      loadedArt: art,
+      loadedCatalog: catalog,
+      longTrace: true,
+    ),
+  );
+  testWidgets(
+    '013 permits a different opening',
+    (tester) => checkScrollLesson(
+      tester,
+      loadedArt: art,
+      loadedCatalog: catalog,
+      detour: true,
+    ),
+  );
   testWidgets(
     '011 teaches Salt traces and stopping a suit trace on the first grain',
     (tester) async {
@@ -350,8 +381,12 @@ void main() {
     );
   });
 
-  testWidgets('020 accepts another opening under the gauge hint', (tester) async {
-    final puzzle = catalog.puzzles.firstWhere((p) => p.id == ArcanaReserve.debut);
+  testWidgets('020 accepts another opening under the gauge hint', (
+    tester,
+  ) async {
+    final puzzle = catalog.puzzles.firstWhere(
+      (p) => p.id == ArcanaReserve.debut,
+    );
     final s = lookupAppLocalizations(const Locale('en'));
     final reserve = ArcanaReserve();
     await tester.pumpWidget(
@@ -373,7 +408,10 @@ void main() {
     expect(find.text(s.reserveSetup), findsNothing);
     await held.cancel();
     await tester.pumpAndSettle();
-    expect(find.bySemanticsLabel(s.movesRemaining(puzzle.limit)), findsOneWidget);
+    expect(
+      find.bySemanticsLabel(s.movesRemaining(puzzle.limit)),
+      findsOneWidget,
+    );
     final trace = await tester.startGesture(start);
     await trace.moveTo(start + Offset(0, pitch));
     await trace.up();

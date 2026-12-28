@@ -113,7 +113,6 @@ enum Art {
   ruinedWall('ruined-wall', Size(109, 101)),
   mercury('board-mercury', Size.square(224)),
   connectedIron('connected-iron', Size.square(1792)),
-  connectedKnot('connected-knot', Size(896, 1792)),
   connectedVine('connected-vine', Size(896, 1792)),
   companionMotion('companion-motion', Size.square(1254), extension: 'png'),
   companions('companions', Size.square(1254), extension: 'png');

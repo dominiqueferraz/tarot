@@ -1,6 +1,7 @@
 # Spreading boards and direct hits
 
 The [version 93 Gilding review](campaign-checklist.md#gilding-review--version-93) covers 14 deals. The evidence below belongs to the earlier catalog.
+These results predate [falling Scrolls](campaign-checklist.md#scrolls--version-94).
 
 Board version 90 revises only [The Crossing](00-the-fool.md#011--the-crossing). Campaign pace and practice carry over, so the new simulation also changes some later results. The [schedule](../campaign.md#schedule) lists the debuts. The [board plan](mechanic-plan.csv) includes opening and refill opportunities. Saved boards retain their previous definitions until restart. Version 89 changed 57 openings, 12 sets of quotas, 14 move limits and 151 refill pools across 168 levels. These groups overlap. Level 092 allows six Salt pieces at once to reduce late shortages.
 

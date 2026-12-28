@@ -123,10 +123,12 @@ extension BoardMarks on ElementDeal {
     }
     final touched = {for (final wave in action.resolutions) ...wave.vineHits};
     if (knots.isNotEmpty) {
-      knots.removeWhere((i) => touched.contains(i) && looseKnots.contains(i));
+      final struck = fixedKnots ? touched : _struckKnots;
+      knots.removeWhere((i) => struck.contains(i) && looseKnots.contains(i));
       looseKnots
         ..clear()
-        ..addAll(knots.where(touched.contains));
+        ..addAll(knots.where(struck.contains));
+      _struckKnots.clear();
     }
     if (shutters.isNotEmpty) {
       shutters.removeWhere(

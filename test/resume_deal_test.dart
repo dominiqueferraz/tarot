@@ -30,6 +30,51 @@ void main() {
     art = await Artwork.load();
   });
 
+  test('013 resumes a falling scroll and keeps earlier deals fixed', () async {
+    final puzzle = catalog.puzzles[12];
+    String? saved;
+    final active = ActiveDeal(puzzle, (value) async {
+      saved = value;
+    });
+    final d = active.elements;
+    final path = 'C2 E2 E3 C3 C2'.split(' ').map(d.size.parseCell).toList();
+    expect(d.play(path), isTrue);
+    active.move(path);
+    await active.pending;
+    expect(jsonDecode(saved!)[4], PuzzleCatalog.boardVersion);
+    final current = ActiveDeal.restore(saved!, catalog, 12, (value) async {
+      saved = value;
+    })!;
+    current.checkpoint();
+    await current.pending;
+    final reopened = ActiveDeal.restore(saved!, catalog, 12, null)!;
+    expect(reopened.elements.knots, d.knots);
+    expect(reopened.elements.board, d.board);
+    expect(current.elements.knots, contains(d.size.parseCell('E5')));
+    expect(current.elements.board, d.board);
+    final previous = jsonDecode(saved!) as List;
+    for (final version in [91, 92]) {
+      previous[4] = version;
+      expect(
+        ActiveDeal.restore(jsonEncode(previous), catalog, 12, null),
+        isNull,
+      );
+    }
+    previous[4] = 93;
+    final earlier = ActiveDeal.restore(
+      jsonEncode(previous),
+      catalog,
+      12,
+      null,
+    )!;
+    expect(earlier.elements.knots, {d.size.parseCell('E4')});
+    expect(earlier.elements.level.suggestions, isEmpty);
+    earlier.restart();
+    expect(earlier.elements.level.suggestions, hasLength(2));
+    expect(earlier.elements.play(path), isTrue);
+    expect(earlier.elements.knots, current.elements.knots);
+  });
+
   for (final version in [
     56,
     58,
@@ -50,6 +95,7 @@ void main() {
     88,
     89,
     90,
+    93,
   ]) {
     test(
       'historical replay of version $version switches to the current board on restart',
@@ -163,6 +209,7 @@ void main() {
             legacyRotation: version < 88,
             legacyIntervals: version < 89,
             legacyGilding: version <= 90,
+            fixedKnots: version <= 93,
             legacyOpeningRules: version < 74,
             legacyAdjacency: version < 80,
             legacyObstacleHits: version < 82,

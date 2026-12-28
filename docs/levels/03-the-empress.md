@@ -1,13 +1,13 @@
 # III · The Empress · 076–100
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
 | 076 | Normal | 25 | eaglet, 10 sulfur, 1 shutter, 18 cup | `A2 B2 B4 A4 A2;C4 D4 D3` |
-| 077 | Normal | 24 | 6 salt, 9 sulfur, 4 copperOre, 1 knot, 10 cup | `C4 D4 D5 C5;A2 B2 B3` |
+| 077 | Normal | 24 | 6 salt, 9 sulfur, 4 copperOre, 1 scroll, 10 cup | `C4 D4 D5 C5;C6 B6 B5 B4` |
 | 078 | Normal | 31 | 6 copperOre, 7 sulfur, 10 sword, 6 canal squares, 10 coin | `A3 C3 C4 A4 A3;D5` |
 | 079 | Normal | 24 | 6 sulfur, 1 stone, 31 sword | `B4 A4 A5 B5;G6 G5 G4` |
 | 080 | Normal | 24 | 19 sword, 26 wand, 1 stone, 1 mercury | `B1;F4 F7 E7 E4 F4` |
@@ -17,12 +17,12 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 084 | Normal | 28 | eaglet, 11 sulfur, 1 shutter, 21 wand | `B8 C8 D8 E8 F8;F8 F7 F6` |
 | 085 | Normal | 36 | 10 salt, 9 canal squares | `F3 G4 F5 E4 F3;G5 F5 F4` |
 | 086 | Normal | 27 | 5 sulfur, 21 wand, 1 shutter, 20 sword | `B1 C2 B3 A2 B1;A6 D6 D7 A7 A6` |
-| 087 | Normal | 24 | 12 sulfur, 3 knot, 20 wand, 1 mercury, 17 sword | `D2;A4` |
-| 088 | Extra Hard | 14 | 3 salt, 20 sword, 1 stone, 1 knot | `F2 F3 F4;E7` |
+| 087 | Normal | 24 | 12 sulfur, 3 scrolls, 20 wand, 1 mercury, 17 sword | `D2;E3 G3 G5 E5 E3` |
+| 088 | Extra Hard | 14 | 3 salt, 20 sword, 1 stone, 1 scroll | `F2 F3 F4;F6 G6 G5` |
 | 089 | Normal | 32 | eaglet, 15 wand, 1 mercury, 21 sword, 1 stone | `E5;C5 D5` |
 | 090 | Normal | 30 | 7 salt, 21 wand, 8 canal squares | `E3;A6 B6 C6 D6 D5` |
 | 091 | Normal | 25 | 10 sulfur, 7 copperOre, 10 cup, 1 stone, 10 sword | `A3 B3 B4;C3 B3 B2 A2` |
-| 092 | Normal | 36 | 3 salt, 3 sulfur, 1 knot, 3 vine, 3 copperOre, 8 sword | `B6 B5 B4;B4 E4 E6 B6 B4` |
+| 092 | Normal | 36 | 3 salt, 3 sulfur, 1 scroll, 3 vine, 3 copperOre, 8 sword | `B6 B5 B4;B4 E4 E6 B6 B4` |
 | 093 | Normal | 34 | 5 salt, 12 cup, 1 stone, 13 coin, 1 vine | `F7 F6 E6;B3 B4 B5 A5 A4` |
 | 094 | Normal | 24 | 9 salt, 1 stone | `B4 A4 A3;A1 B1` |
 | 095 | Normal | 24 | 10 salt, 10 sulfur, 3 stone, 5 copperOre, 10 sword | `C5;C3 C4 B4 A4` |

@@ -1877,6 +1877,7 @@ void main() {
     () {
       final p = catalog.puzzles[18];
       expect(p.elements.refillSeeds, isNotEmpty);
+      final practiceDiamonds = <bool>{};
       for (final seed in [null, ...p.elements.refillSeeds]) {
         final d = ElementDeal(p, refillSeed: seed);
         expect(
@@ -1898,14 +1899,13 @@ void main() {
         expect(d.arrivals, greaterThanOrEqualTo(d.level.foolArrival));
         expect(cap, d.size.parseCell('C1'));
         expect(d.gilded, isEmpty);
-        expect(d.knots, {d.size.parseCell('B2')});
+        expect(d.knots, {d.size.parseCell('B4')});
         expect(d.inspect([cap])!.kind, ElementMove.renew);
         expect(d.play([cap]), isTrue);
         expect(d.practiceFoolArrived, isFalse);
         final options = d.options(traceDepth: 3);
-        expect(
+        practiceDiamonds.add(
           options.any((m) => m.kind == ElementMove.diamond && d.gains(m) > 0),
-          isTrue,
         );
         expect(
           options.any((m) => m.kind == ElementMove.make && m.path.length == 3),
@@ -1914,6 +1914,7 @@ void main() {
         expect(d.board, isNot(contains(ElementTile.fool)));
         expect(d.finished, isFalse);
       }
+      expect(practiceDiamonds, {true, false});
     },
   );
 

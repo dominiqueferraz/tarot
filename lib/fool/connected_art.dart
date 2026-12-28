@@ -74,23 +74,20 @@ const vineGrowth = Duration(milliseconds: 980);
 class ConnectedLayer extends StatelessWidget {
   const ConnectedLayer(
     this.artwork,
-    this.art,
     this.grid,
     this.cells,
     this.pitch, {
-    this.loose = const {},
     this.growing = const {},
     super.key,
   });
   final Artwork artwork;
-  final Art art;
   final BoardSize grid;
-  final Set<int> cells, loose, growing;
+  final Set<int> cells, growing;
   final double pitch;
 
   @override
   Widget build(BuildContext context) {
-    final sheet = artwork.image(art);
+    final sheet = artwork.image(Art.connectedVine);
     return Stack(
       children: [
         for (var i = 0; i < grid.cellCount; i++)
@@ -117,16 +114,14 @@ class ConnectedLayer extends StatelessWidget {
   }
 
   Widget _sprite(BuildContext context, int i, ui.Image sheet) {
-    final variant = art == Art.connectedVine
-        ? (grid.columnOf(i) + grid.rowOf(i)).isOdd
-        : loose.contains(i);
+    final variant = (grid.columnOf(i) + grid.rowOf(i)).isOdd;
     final frame = connectionMask(grid, i, cells.contains) + (variant ? 16 : 0);
     final sprite = CustomPaint(
       key: ValueKey(frame),
       size: Size.infinite,
       painter: ConnectedSprite(sheet, frame),
     );
-    if (art != Art.connectedVine || MediaQuery.disableAnimationsOf(context)) {
+    if (MediaQuery.disableAnimationsOf(context)) {
       return sprite;
     }
     final source = growing.contains(i)

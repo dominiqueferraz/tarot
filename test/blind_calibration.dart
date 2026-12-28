@@ -55,7 +55,10 @@ Result playBlind(
   var left = remaining(d);
   var misses = 0;
   var showSuggestions =
-      (d.facing.isNotEmpty || d.puzzle.id == '011' || d.puzzle.id == '021') &&
+      (d.facing.isNotEmpty ||
+          d.puzzle.id == '011' ||
+          d.puzzle.id == '021' ||
+          d.teachesScroll) &&
       d.level.suggestions.isNotEmpty;
   while (!d.finished) {
     final view = visible(d, left, const {}, showSuggestions);
@@ -90,9 +93,10 @@ Result playBlind(
         if (showSuggestions) {
           final hint = view.hint;
           showSuggestions =
+              d.teachesScroll && d.moves == 1 && d.looseKnots.isNotEmpty ||
               hint != null &&
-              hint.length == path.length &&
-              path.indexed.every((e) => hint[e.$1] == e.$2);
+                  hint.length == path.length &&
+                  path.indexed.every((e) => hint[e.$1] == e.$2);
         }
         if (track) usage.after(d, ink, delivered);
         left = remaining(d);

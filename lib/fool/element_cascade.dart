@@ -311,6 +311,8 @@ extension ElementCascade on ElementDeal {
     fences: Set.of(fences),
     vines: Set.of(vines),
     stains: Set.of(stains),
+    knots: knots.difference(looseKnots.intersection(_struckKnots)),
+    looseKnots: looseKnots.difference(_struckKnots),
     presses: Set.of(presses),
     armed: List.of(armed),
     progress: Map.of(progress),
@@ -765,6 +767,7 @@ extension ElementCascade on ElementDeal {
     legacyRotation: legacyRotation,
     legacyIntervals: legacyIntervals,
     legacyGilding: legacyGilding,
+    fixedKnots: fixedKnots,
     legacyInteractions: legacyInteractions,
     legacySquirrel: legacySquirrel,
   );
@@ -776,6 +779,9 @@ extension ElementCascade on ElementDeal {
       knots
         ..clear()
         ..addAll(other.knots);
+      _struckKnots
+        ..clear()
+        ..addAll(other._struckKnots);
       looseKnots
         ..clear()
         ..addAll(other.looseKnots);

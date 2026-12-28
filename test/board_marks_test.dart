@@ -376,6 +376,122 @@ void main() {
     }
   });
 
+  test('013 teaches both hits on the wrapped Salt at every pace', () {
+    final puzzle = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[12];
+    for (final pace in RefillPace.values) {
+      final firstDraws = <String>{};
+      for (final seed in [
+        null,
+        ...List.generate(24, (i) => i),
+        2147483648,
+        4294967295,
+      ]) {
+        final d = ElementDeal(
+          pace.targets(puzzle),
+          pace: pace,
+          refillSeed: seed,
+        );
+        final cell = d.size.parseCell('E4');
+        expect(d.knots, hasLength(3));
+        final paths = d.level.suggestions;
+        expect(paths, hasLength(2));
+        expect(d.board[cell], ElementTile.salt);
+        for (final (i, path) in paths.indexed) {
+          final sounds = MarkSounds(d);
+          expect(path.last, cell);
+          expect(d.play(path), isTrue);
+          if (i == 0 && seed != null) {
+            firstDraws.add(
+              [
+                for (final fall in d.fallRows.entries)
+                  if (fall.value > d.size.rowOf(fall.key))
+                    d.board[fall.key].name,
+              ].join(','),
+            );
+          }
+          expect(d.looseKnots, i == 0 ? {cell} : isEmpty);
+          expect(d.covered(cell), i == 0);
+          expect(d.board[cell], ElementTile.salt);
+          expect(d.progress[ElementTile.knot], i);
+          expect(sounds.changes(d), contains(BoardSound.root));
+        }
+        expect(d.knots, hasLength(2));
+      }
+      expect(firstDraws.length, greaterThan(1), reason: pace.name);
+    }
+  });
+
+  test('tight and loose knots move with their own piece', () {
+    final d = board('knot', ['C1'], 1);
+    d.board[2] = ElementTile.salt;
+    expect(d.play([10, 11]), isTrue);
+    expect(d.knots, {10});
+    expect(d.board[10], ElementTile.salt);
+    expect(d.looseKnots, isEmpty);
+    expect(d.play([26, 18, 10]), isTrue);
+    expect(d.looseKnots, {26});
+    expect(d.board[26], ElementTile.salt);
+    expect(d.play([24, 25, 26]), isTrue);
+    expect(d.knots, isEmpty);
+    expect(d.board[26], ElementTile.salt);
+    expect(d.progress[ElementTile.knot], 1);
+  });
+
+  test('049 tracks the same knot across hits in separate waves', () {
+    final puzzle = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[48];
+    final d = ElementDeal(puzzle);
+    final cell = d.size.parseCell;
+    List<int> path(String s) => s.split(' ').map(cell).toList();
+    expect(d.play(path('A3 G3 G6 A6 A3')), isTrue);
+    final before = MarkSounds(d);
+    final stroke = d.inspect(path('D4'))!;
+    expect(stroke.resolutions.first.vineHits, contains(cell('C4')));
+    final last = stroke.resolutions.last;
+    expect(last.refillBefore!.knots, {cell('C5')});
+    expect(last.vineHits, contains(cell('C5')));
+    expect(d.play(stroke.path), isTrue);
+    expect(d.looseKnots, {cell('C7')});
+    expect(d.board[cell('C7')], ElementTile.salt);
+    expect(d.progress[ElementTile.knot], 0);
+    expect(before.changes(d), [BoardSound.root]);
+    final loose = MarkSounds(d);
+    expect(d.play(path('B6 C6 C7')), isTrue);
+    expect(d.knots, isEmpty);
+    expect(loose.changes(d), [BoardSound.root]);
+    expect(d.progress[ElementTile.knot], 1);
+  });
+
+  test('049 never redraws a released cord in the next wave', () {
+    final puzzle = PuzzleCatalog.parse(
+      File(PuzzleCatalog.assetPath).readAsStringSync(),
+    ).puzzles[48];
+    final d = ElementDeal(puzzle);
+    final cell = d.size.parseCell;
+    expect(d.play('A3 G3 G6 A6 A3'.split(' ').map(cell).toList()), isTrue);
+    d.looseKnots.add(cell('C4'));
+    final stroke = d.inspect([cell('D4')])!;
+    expect(stroke.resolutions.last.refillBefore!.knots, isEmpty);
+    expect(d.play(stroke.path), isTrue);
+    expect(d.knots, isEmpty);
+    expect(d.progress[ElementTile.knot], 1);
+  });
+
+  test('a missed loose knot tightens where it lands', () {
+    final d = board('knot', ['C1'], 1);
+    d.board[2] = ElementTile.salt;
+    expect(d.play([18, 10, 2]), isTrue);
+    final sounds = MarkSounds(d);
+    expect(d.play([26, 27]), isTrue);
+    expect(d.knots, {26});
+    expect(d.looseKnots, isEmpty);
+    expect(d.board[26], ElementTile.salt);
+    expect(sounds.changes(d), [BoardSound.block]);
+  });
+
   test('knots cover cards and release only the direct hit', () {
     final d = board('knot', ['C1', 'D1'], 2);
     final sound = MarkSounds(d);
@@ -494,14 +610,15 @@ void main() {
     expect(d.inspect([2, 3]), isNull);
     expect(d.inspect([4, 5]), isNotNull);
   });
-  test('covered pieces cannot burn, age, fall or contribute to a goal', () {
+  test('covered pieces cannot burn, age or contribute to a goal', () {
     for (final mark in ['knot', 'shutter', 'flower', 'vine', 'ink']) {
       final d = board(mark, ['C1'], 1);
       d.board[2] = ElementTile.burning;
       expect(d.inspect([2]), isNull, reason: mark);
       expect(d.play([10, 11]), isTrue, reason: mark);
-      expect(d.board[2], ElementTile.burning, reason: mark);
-      expect(d.covered(2), isTrue, reason: mark);
+      final landed = mark == 'knot' ? 10 : 2;
+      expect(d.board[landed], ElementTile.burning, reason: mark);
+      expect(d.covered(landed), isTrue, reason: mark);
       expect(d.progress[ElementTile.sulfur] ?? 0, 0, reason: mark);
     }
   });

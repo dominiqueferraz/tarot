@@ -17,6 +17,7 @@ void main() {
       ...(data['puzzles'] as List).singleWhere((p) => p['id'] == '075') as Map,
       'board': List.filled(6, 'CCCCCC'),
       'facing': {},
+      'knots': [],
       'lesson': [],
       'openingValues': {},
       'goals': {'a': 99, 'u': 99, 'm': 99, 'r': 99, '3': 99, '5': 99},
@@ -357,26 +358,24 @@ void main() {
     final catalog = PuzzleCatalog.parse(jsonEncode(data));
     ElementDeal open(String id) =>
         ElementDeal(catalog.puzzles.singleWhere((p) => p.id == id));
-    final now = open('066'), later = open('066');
+    final now = open('071'), later = open('071');
     expect(
-      now.inspect(path(now, 'C4'))!.firstImpact,
+      now.inspect(path(now, 'D4'))!.firstImpact,
       contains(now.size.parseCell('E4')),
     );
-    expect(now.play(path(now, 'C4')), isTrue);
-    expect(now.progress[ElementTile.sulfur], greaterThan(0));
-    expect(later.play(path(later, 'A2 A3')), isTrue);
-    expect(later.board[later.size.parseCell('C4')], ElementTile.popessColumn);
+    expect(now.play(path(now, 'D4')), isTrue);
+    expect(now.progress[ElementTile.sword], greaterThan(0));
+    expect(later.play(path(later, 'A1 B1')), isTrue);
+    expect(later.board[later.size.parseCell('D4')], ElementTile.popessColumn);
     expect(
-      later.inspect(path(later, 'C4'))!.firstImpact,
-      contains(later.size.parseCell('C6')),
+      later.inspect(path(later, 'D4'))!.firstImpact,
+      contains(later.size.parseCell('D7')),
     );
-    for (final (s, hit) in [('A4 B4 C4 D4', 'E5'), ('E1 D1 D2 D3 D4', 'F4')]) {
-      final d = open('071');
-      expect(
-        d.inspect(path(d, s))!.firstImpact,
-        contains(d.size.parseCell(hit)),
-      );
+    for (final (s, rank) in [('D2 D3 D4 C4', 3), ('C2 D2 D3 D4 C4', 4)]) {
+      final d = open('075');
+      expect(d.inspect(path(d, s))!.kind, ElementMove.make);
       expect(d.play(path(d, s)), isTrue);
+      expect(d.board[d.formedAt!].rank, rank);
     }
   });
 }

@@ -88,6 +88,18 @@ void main() {
     ),
   );
   testWidgets(
+    '013 opens the scroll in two hits',
+    (tester) => checkScrollLesson(tester),
+  );
+  testWidgets(
+    '013 keeps the hint after a longer trace',
+    (tester) => checkScrollLesson(tester, longTrace: true, reduced: true),
+  );
+  testWidgets(
+    '013 permits a different opening',
+    (tester) => checkScrollLesson(tester, detour: true),
+  );
+  testWidgets(
     '020 points the first missed roll hint at the gauge',
     (tester) => checkArcanaReserve(tester, miss: true),
   );

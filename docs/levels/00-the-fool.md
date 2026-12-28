@@ -1,8 +1,8 @@
 # The Fool · 001–024
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
@@ -18,18 +18,18 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 010 | Normal | 24 | 14 wand, 9 sword, 14 coin | `H7 G7;B2 C2 C4 B4 B2` |
 | 011 | Normal | 36 | 17 salt, 19 wand | `C1 C2;A2 B2` |
 | 012 | Normal | 36 | 10 salt, 20 cup | `B1 C1 D1 E1;C1 B1 A1` |
-| 013 | Normal | 33 | 7 salt, 24 wand, 1 knot | `C2 E2 E3 C3 C2;D6 D5 E5 E4` |
-| 014 | Normal | 26 | 14 salt, 1 knot | `F2 F3;E3` |
-| 015 | Normal | 34 | 11 salt, 9 coin, 1 knot | `C3 C4 B4 B5 C5;G1 F1 F2` |
-| 016 | Normal | 36 | 9 salt, 1 knot | `C1 D2 C3 B2 C1;E5 D5 D6` |
-| 017 | Hard | 20 | puppy, 6 salt, 1 knot | `G1 F1 E1 E2 D2;F3 F2` |
-| 018 | Normal | 34 | 13 salt, 15 coin, 1 knot | `C6 H6 H7 C7 C6;D1 D2 D3` |
-| 019 | Normal | 36 | 7 salt, 1 knot | `A2;C3 D4 C5 B4 C3` |
-| 020 | Normal | 36 | 11 salt, 1 knot, 12 wand | `F7 G7;D2 G2 G3 D3 D2` |
+| 013 | Normal | 36 | 7 salt, 14 wand, 3 scrolls | `C3 D3 E3 E4;F3 F4 E4` |
+| 014 | Normal | 26 | 14 salt, 1 scroll | `F2 F3;E3` |
+| 015 | Normal | 34 | 11 salt, 9 coin, 1 scroll | `C3 F3 F4 C4 C3;E3 F3 G3 G4 F4` |
+| 016 | Normal | 36 | 9 salt, 1 scroll | `C1 D2 C3 B2 C1;E5 D5 D6` |
+| 017 | Hard | 20 | puppy, 6 salt, 1 scroll | `G1 F1 E1 E2 D2;F3 F2` |
+| 018 | Normal | 34 | 13 salt, 15 coin, 1 scroll | `C6 H6 H7 C7 C6;B1 B2` |
+| 019 | Normal | 36 | 7 salt, 1 scroll | `A2;C3 D4 C5 B4 C3` |
+| 020 | Normal | 36 | 11 salt, 1 scroll, 12 wand | `F7 G7;D2 G2 G3 D3 D2` |
 | 021 | Normal | 36 | 10 salt, 48 gilding | `E2 D2 D3 C3 C2;B3 G3 G4 B4 B3` |
 | 022 | Normal | 36 | puppy, 9 salt, 42 gilding | `E3 E2 D2 D3 C3;F3 F4 G4` |
 | 023 | Normal | 31 | 7 salt, 43 gilding | `C1 F1 F2 C2 C1;D1 F3 D5 B3 D1` |
-| 024 | Hard | 18 | 12 salt, 1 knot | `E2;D1 E1 F1 F2 F3` |
+| 024 | Hard | 18 | 12 salt, 1 scroll | `E2;D1 E1 F1 F2 F3` |
 
 ### 011 · The Crossing
 
@@ -49,12 +49,16 @@ Trace F7–G7 to bring a Wand to G3. Close D2–G2–G3–D3–D2 to sweep Wands
 
 ## Teaching and practice
 
+**013 · The Upper Basin, version 94.** The December 28 playtest called out the missing [Scroll lesson](../mechanics.md#campaign-goals) and a misleading trace length. Suggest three Wands to E4, then two Swords to the same Salt. Both hints are optional. After any first trace that opens a scroll halfway, point to a legal follow-up on that scroll if one exists. After following them, the player still needs to free the pieces that started at B1 and C1 and collect the Salt and Wands. The extra three moves and ten fewer Wands allow for the four additional hits. Refills draw from the full seed range from the first move.
+
+With the final opening, the two average-player cohorts cleared 196 and 203 of 256 attempts through 013. The combined rate was 77.93%. The [reference routes](../../test/element_replays.dart) include a three-star clear in 20 moves, an alternative in 15, a recovery in 18, a loss after 36 moves and a last-move clear.
+
 **Recheck after integration.** The opening table and recorded clears above describe their stated versions. Use the [review checklist](campaign-checklist.md#december-28-review) for the combined changes.
 
 | Deal | What to verify on the live board |
 |---|---|
 | 011 · The Crossing | Compare the [Salt practice](#011--the-crossing) after required moves alone, after both suggestions and after a different opening in free play. |
-| 013 · The Upper Basin | Show two consecutive hits on the same wrapped piece. Follow its landing for the second hit. Try a different opening and a missed follow-up. Distinguish loose, retied and released artwork in the tray, board and guide. |
+| 013 · The Upper Basin | Show two consecutive hits on the same scroll. Follow its landing for the second hit. Try a different opening and a missed follow-up. Compare a full scroll in the tray with the full, half-open, reopened and released states on the board and in the guide. |
 | 016 · The Drawbridge | Demonstrate Purification and compare actual first refills. Check whether the player can repeat the taught solution without reading the new board. |
 | 019 · Lamp and Line | After the required shuffle, check any suggested diamond against the live board. Test the [second Fool](../trumps.md#the-fool-in-the-redesign) with a tap, another trace and a cancelled touch. |
 | 020 · The Mooring | With the [reserve](../mechanics.md#arcana-reserve) unlocked, show the optional charging example. Check charge on a miss, stock on an award, an alternative opening and the earned card at victory. Skip the lesson when playing ahead without the unlock. |

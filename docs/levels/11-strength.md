@@ -1,15 +1,15 @@
 # XI · Strength · 241–260
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
 | 241 | Normal | 33 | lion, 37 wand, 1 shield, 1 mercury, 6 sulfur, 14 sword | `B4 C4 D4 E4 F4;C4 D4 D8 C8 C4` |
 | 242 | Normal | 26 | 10 zinc, 10 coin, 1 shutter, 3 nugget, 1 mercury, 10 sword | `B4 C4;D5` |
 | 243 | Hard | 24 | 5 copperOre, 9 zinc, 10 wand, 1 vine, 5 salt, 1 stone | `H4 G4 F4;D5` |
-| 244 | Normal | 36 | 11 sulfur, 8 canal squares, 1 knot, 4 salt, 1 vine | `D1 C1 C2 C3 B3;C6` |
+| 244 | Normal | 36 | 11 sulfur, 8 canal squares, 1 scroll, 4 salt, 1 vine | `D1 C1 C2 C3 B3;C6` |
 | 245 | Normal | 31 | 4 phosphorus, 44 cup, 1 mirror, 1 mercury, 1 cogwheel, 1 shield | `G2 H2 H5 G5 G2;F1 E1 D1 D2 D3` |
 | 246 | Normal | 24 | 10 tin, 10 silver, 3 nugget, 10 coin, 3 iron, 44 gilding | `C4;F2` |
 | 247 | Normal | 30 | 3 lead, 3 bell, 42 cup, 1 ink | `C5 D5 D4;D6 D5 D4` |
@@ -25,7 +25,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 257 | Normal | 30 | 4 copperOre, 8 sulfur, 2 elastic, 1 mercury, 40 coin | `D4 E4 E3 D3 C3 C4;C1 C2 D2` |
 | 258 | Normal | 29 | lion, 6 antimony, 9 zinc, 3 phosphorus, 1 cogwheel, 10 cup | `G2 H3 G4 F3 G2;G4` |
 | 259 | Normal | 28 | 3 lead, 19 wand, 1 stone, 2 ink, 18 cup | `F4;C4` |
-| 260 | Normal | 29 | 9 sulfur, 7 salt, 8 zinc, 2 elastic, 1 mercury, 1 knot | `D4 F6 D8 B6 D4;D5 E6 D7 C6 D5` |
+| 260 | Normal | 29 | 9 sulfur, 7 salt, 8 zinc, 2 elastic, 1 mercury, 1 scroll | `D4 F6 D8 B6 D4;D5 E6 D7 C6 D5` |
 
 ## Elastic practice
 

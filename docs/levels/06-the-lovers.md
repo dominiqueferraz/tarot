@@ -2,25 +2,25 @@
 
 ## Playable deals · version 88
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
-| 141 | Hard | 22 | serpents, 6 salt, 6 sulfur, 1 knot, 13 cup | `C5 B5 B6 C6 D6 E6 E7;F4` |
+| 141 | Hard | 22 | serpents, 6 salt, 6 sulfur, 1 scroll, 13 cup | `C5 C6 D6 E6 E7;B3 B2 A2 A1 B1` |
 | 142 | Normal | 36 | 6 salt, 5 sulfur, 5 silver, 1 shutter, 10 cup | `C3;E2` |
 | 143 | Normal | 32 | 6 sulfur, 27 wand, 2 vine, 22 cup | `C2 E2 E8 C8 C2;F6 E6 E5 D5` |
 | 144 | Normal | 35 | 4 salt, 22 sword, 1 mercury, 12 canal squares | `E4;F5 F6 E6 E7` |
 | 145 | Normal | 24 | 33 sword, 27 wand, 1 stone, 2 vine | `E6 E5 D5 D4 C4;A2` |
-| 146 | Normal | 24 | 1 mercury, 1 knot, 30 wand | `B2 B1 A1;B2 B1 A1` |
+| 146 | Normal | 24 | 1 mercury, 1 scroll, 30 wand | `B2 B1 A1;B2 B1 A1` |
 | 147 | Normal | 29 | 26 cup, 21 coin, 2 iron, 2 vine, 1 stone | `A4 B4 B3 C3;B4` |
-| 148 | Hard | 22 | serpents, 4 copperOre, 24 cup, 2 vine, 1 knot | `F3 E3 D3 D4;D5` |
+| 148 | Hard | 22 | serpents, 4 copperOre, 24 cup, 2 vine, 1 scroll | `F3 E3 D3 D4;D5` |
 | 149 | Normal | 26 | 11 sulfur, 38 sword, 2 iron, 1 stone | `C6 E6 E8 C8 C6;D3` |
-| 150 | Normal | 25 | 6 silver, 20 coin, 16 cup, 1 knot | `E7;G5 G4 F4 F3` |
+| 150 | Normal | 25 | 6 silver, 20 coin, 16 cup, 1 scroll | `E7;G5 G4 F4 F3` |
 | 151 | Normal | 24 | 3 copperOre, 24 wand, 3 bell, 1 stone, 16 coin | `C5 D6 C7 B6 C5;D2` |
 | 152 | Normal | 29 | 6 salt, 5 sulfur, 4 silver, 1 ink, 10 wand | `A3 B3 B4;E6 F7 E8 D7 E6` |
 | 153 | Normal | 24 | 39 cup, 17 wand, 1 stone, 1 ink | `A4 A3 B3;C5 C4 B4` |
 | 154 | Normal | 29 | serpents, 6 sulfur, 33 sword, 1 stone | `C5 D6 C7 B6 C5;G6 G7 F7` |
-| 155 | Normal | 24 | 6 salt, 5 sulfur, 3 silver, 1 knot, 10 sword | `E4 B2;G2 F2 E2 E3` |
+| 155 | Normal | 24 | 6 salt, 5 sulfur, 3 silver, 1 scroll, 10 sword | `E4 B2;B7 B6 B5 C5` |
 | 156 | Normal | 24 | 280 cup, 1 stone, 10 tin | `G5 H6 G7 F6 G5;D2 D3 D4` |
 | 157 | Hard | 16 | 10 sulfur, 8 silver, 1 ink, 10 wand, 10 sword | `D1 E1 E7 D7 D1;D7 B8` |
 | 158 | Normal | 29 | serpents, 6 salt, 6 silver, 1 shutter, 13 wand | `B6 B5 C5 C6 C7 D7 D6;D6 D5` |
@@ -53,7 +53,7 @@ The [catalog](../../assets/puzzles/elements.json) specifies all counts, opening 
 | 152 · A Silver Thread. Tie the line. A silver bow, please. | Practice | Threes, Silver, Coins | Lovers, Magician | F5–E7 scores 1 Three, 1 Silver, 2 Coins. C1–G1–G4–C4–C1 scores 1 Three, 2 Coins. Cup stamp B1, slide C4 → B5. |
 | 153 · The Ferry Bell. Call the boat home. | Combination | Fives, Cups | Emperor, Pope | Close D4–F4–F5–D5–D4 for Cups. Trace A3–A4–B4 to fire a card and cut a branch. |
 | 154 · The Beacon. Light our way. The stars are late. | Hard | Ink, Sulfur, Swords | — | Trace E1–E2 and let the pool grow to five. Close E5–H5–H7–E7–E5 to leave one stain. |
-| 155 · Loose Knots. Undo the knots. Leave our fingers laced. | Twist | Serpents, Sulfur, Swords | Magician | Close C5–D6–C7–B6–C5 to wash the Ink before moving the serpents. |
+| 155 · Loose Scrolls. Undo the scrolls. Leave our fingers laced. | Twist | Serpents, Sulfur, Swords | Magician | Close C5–D6–C7–B6–C5 to wash the Ink before moving the serpents. |
 | 156 · Against the Current. Pull together. The river disagrees. | Combination | Fours, Silver, Tin | Popess | D4 scores 1 Silver. D6 scores 1 Four, 1 Silver. Sword stamp B6, press D7. |
 | 157 · A Promise. Take my word across the water. | Reprise | Cups, Coins | Fool, Popess | The rectangle from A6 to B8 lets a third branch grow. Follow with E2–F3–E4–D3–E2 to cut all three. |
 | 158 · The Last Bend. Steer clear. Those reeds tickle. | Combination | Serpents, Salt, Sulfur, Silver, Sixes | Grow, Attraction | Join Salt and Sulfur at G3–F3 to collect both, or draw A4 to C4 immediately and keep the Empress for the next fall. |

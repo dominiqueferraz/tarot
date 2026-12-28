@@ -3,23 +3,40 @@ part of 'element_page.dart';
 const _flowerGrowth = Duration(milliseconds: 1300);
 
 class _BoardMarks extends StatelessWidget {
-  final Artwork artwork;
   const _BoardMarks(
-    this.artwork,
     this.deal,
     this.pitch,
     this.pollinators,
-    this.flowers,
-  );
-  final Set<int> pollinators, flowers;
+    this.flowers, {
+    required this.knots,
+    required this.looseKnots,
+    this.fall,
+    this.release,
+    this.hits = const {},
+  });
+  final Set<int> pollinators, flowers, knots, looseKnots, hits;
+  final Animation<double>? release;
+  final Widget Function(int, Widget)? fall;
   final ElementDeal deal;
   final double pitch;
+
+  Widget scroll(int i) {
+    final half = looseKnots.contains(i);
+    final phase = half && hits.contains(i) ? release : null;
+    final cover = _ScrollCover(
+      key: phase != null
+          ? ValueKey('scroll-release-${deal.size.cellLabel(i)}')
+          : null,
+      half: half,
+      release: phase,
+    );
+    return fall?.call(i, cover) ?? cover;
+  }
 
   @override
   Widget build(BuildContext context) {
     Offset at(int i) =>
         Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
-    final tied = deal.knots;
     return Stack(
       children: [
         for (final i in deal.shutters)
@@ -49,9 +66,7 @@ class _BoardMarks extends StatelessWidget {
                     tween: Tween(begin: 0, end: 1),
                     builder: (_, value, _) {
                       if (pollinators.contains(i)) {
-                        return CustomPaint(
-                          painter: _Emblem(ElementTile.flower, value),
-                        );
+                        return CustomPaint(painter: _Flower(value));
                       }
                       final origin = pollinators.reduce(
                         (a, b) =>
@@ -86,21 +101,206 @@ class _BoardMarks extends StatelessWidget {
                     },
                   ),
           ),
-        if (deal.level.knots.isNotEmpty || tied.isNotEmpty)
-          Positioned.fill(
-            key: const ValueKey(Art.connectedKnot),
-            child: ConnectedLayer(
-              artwork,
-              Art.connectedKnot,
-              deal.size,
-              tied,
-              pitch,
-              loose: deal.looseKnots,
-            ),
+        for (final i in knots)
+          Positioned(
+            key: ValueKey(('scroll', i)),
+            left: deal.size.columnOf(i) * pitch,
+            top: deal.size.rowOf(i) * pitch,
+            width: pitch,
+            height: pitch,
+            child: scroll(i),
           ),
       ],
     );
   }
+}
+
+class _ScrollCover extends StatelessWidget {
+  const _ScrollCover({required this.half, this.release, super.key});
+  final bool half;
+  final Animation<double>? release;
+
+  @override
+  Widget build(BuildContext context) {
+    if (release case final phase?) {
+      return AnimatedBuilder(
+        animation: phase,
+        builder: (_, _) => CustomPaint(
+          painter: _Parchment(
+            .5 +
+                .5 *
+                    const Interval(
+                      .12,
+                      .95,
+                      curve: Curves.easeInOut,
+                    ).transform(phase.value),
+          ),
+        ),
+      );
+    }
+    return TweenAnimationBuilder<double>(
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : GameMotion.durationOf(context, const Duration(milliseconds: 280)),
+      curve: Curves.easeInOut,
+      tween: Tween(end: half ? .5 : 0),
+      builder: (_, value, _) => CustomPaint(painter: _Parchment(value)),
+    );
+  }
+}
+
+class _Parchment extends CustomPainter {
+  const _Parchment(this.roll);
+  final double roll;
+
+  @override
+  void paint(Canvas c, Size size) {
+    if (roll >= 1) return;
+    const ink = Color(0xff88442c);
+    const gold = Color(0xffbd792c);
+    final pen = Paint()..strokeJoin = StrokeJoin.round;
+    final line = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeJoin = StrokeJoin.round
+      ..strokeCap = StrokeCap.round
+      ..color = ink
+      ..strokeWidth = 1.65;
+    c.save();
+    c.scale(size.width / 100, size.height / 100);
+    const top = 15.0;
+    const lip = 7.0;
+    const sheetHeight = 100 - 2 * (top + lip);
+    c.translate(0, -4 * math.min(roll * 2, 1.0));
+    final bottom = 100 - top - sheetHeight * roll;
+    if (roll > .9) {
+      final t = (roll - .9) / .1;
+      c.translate(50 * t, (top + lip) * t);
+      c.scale(1 - t);
+    }
+
+    void paper(Path shape, List<Color> colors) {
+      pen.color = const Color(0xffffffff);
+      pen.shader = LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: colors,
+      ).createShader(shape.getBounds());
+      c.drawPath(shape, pen);
+      pen.shader = null;
+      c.drawPath(shape, line);
+    }
+
+    final sheet = Path()
+      ..moveTo(16, 16)
+      ..quadraticBezierTo(21, 34, 15, bottom)
+      ..lineTo(83, bottom)
+      ..quadraticBezierTo(79, 46, 85, 16)
+      ..close();
+    c.drawPath(
+      sheet.shift(const Offset(1.4, 2)),
+      pen..color = const Color(0x3388442c),
+    );
+    paper(sheet, const [
+      Color(0xffdb9c56),
+      Color(0xffffedbf),
+      Color(0xfffff5d9),
+      Color(0xffffebba),
+      Color(0xffdf9b53),
+    ]);
+    c.save();
+    c.clipRect(Rect.fromLTRB(15, 19, 85, bottom));
+    line
+      ..color = const Color(0xffda9f50)
+      ..strokeWidth = 1.1;
+    c.drawPath(
+      Path()
+        ..moveTo(24, 21)
+        ..lineTo(23, 72)
+        ..quadraticBezierTo(29, 72, 29, 78)
+        ..lineTo(70, 78)
+        ..quadraticBezierTo(70, 72, 76, 72)
+        ..lineTo(77, 21),
+      line,
+    );
+    final star = Path();
+    for (var i = 0; i < 16; i++) {
+      final angle = i * math.pi / 8;
+      final radius = i.isOdd
+          ? 5.0
+          : i % 4 == 0
+          ? 16.0
+          : 10.0;
+      final x = 50 + math.sin(angle) * radius;
+      final y = 50 - math.cos(angle) * radius;
+      if (i == 0) {
+        star.moveTo(x, y);
+      } else {
+        star.lineTo(x, y);
+      }
+    }
+    star.close();
+    c.drawPath(star, pen..color = const Color(0xffe6a839));
+    c.drawPath(
+      star,
+      line
+        ..color = gold
+        ..strokeWidth = 1,
+    );
+    c.drawCircle(const Offset(50, 50), 3, pen..color = const Color(0xfffff2b4));
+    for (final x in [30.0, 70.0]) {
+      c.drawCircle(Offset(x, 50), 1.6, pen..color = gold);
+    }
+    c.restore();
+    line
+      ..color = ink
+      ..strokeWidth = 1.65;
+
+    void curl(double y, bool flip) {
+      c.save();
+      c.translate(flip ? 100 : 0, y);
+      if (flip) c.scale(-1, 1);
+      final tube = Path()
+        ..moveTo(13, -7)
+        ..quadraticBezierTo(48, -9, 85, -7)
+        ..cubicTo(91, -6, 91, 7, 85, 7)
+        ..lineTo(13, lip)
+        ..cubicTo(6, lip, 6, -7, 13, -7)
+        ..close();
+      c.drawPath(
+        tube.shift(const Offset(0, 2)),
+        pen..color = const Color(0x4488442c),
+      );
+      paper(tube, const [
+        Color(0xffffdc8d),
+        Color(0xfffff4cb),
+        Color(0xfff6ca80),
+        Color(0xffcd8146),
+      ]);
+      final end = Rect.fromCenter(
+        center: const Offset(13, .5),
+        width: 10,
+        height: 15,
+      );
+      c.drawOval(end, pen..color = const Color(0xffffdfa0));
+      c.drawOval(end, line);
+      c.drawPath(
+        Path()
+          ..moveTo(13, 7)
+          ..cubicTo(20, 6, 17, -4, 13, -3)
+          ..cubicTo(10, -2, 11, 3, 13, 2),
+        line..strokeWidth = 1.45,
+      );
+      line.strokeWidth = 1.65;
+      c.restore();
+    }
+
+    curl(top, false);
+    curl(bottom, true);
+    c.restore();
+  }
+
+  @override
+  bool shouldRepaint(_Parchment old) => old.roll != roll;
 }
 
 Widget _markGlyph(ElementTile tile) => switch (tile) {
@@ -112,8 +312,8 @@ Widget _markGlyph(ElementTile tile) => switch (tile) {
     painter: _Shutter(false),
     size: Size.infinite,
   ),
-  ElementTile.knot || ElementTile.flower => CustomPaint(
-    painter: _Emblem(tile),
+  ElementTile.flower => const CustomPaint(
+    painter: _Flower(),
     size: Size.infinite,
   ),
   _ => boardIcon(tile),
@@ -214,30 +414,9 @@ class _Shutter extends CustomPainter {
   bool shouldRepaint(_Shutter old) => old.parted != parted;
 }
 
-void _paintRope(Canvas c, Path path, double unit, {bool crossing = false}) {
-  final brush = Paint()
-    ..style = PaintingStyle.stroke
-    ..strokeJoin = StrokeJoin.round
-    ..strokeCap = crossing ? StrokeCap.butt : StrokeCap.round;
-  for (final (width, dy, color) in const [
-    (17.0, 0.0, Color(0xff86412c)),
-    (11.8, 0.0, Color(0xffd9814e)),
-    (9.0, -1.3, Color(0xffffbd70)),
-    (3.2, -3.5, Color(0xffffe1a5)),
-  ]) {
-    c.drawPath(
-      path.shift(Offset(0, dy * unit)),
-      brush
-        ..color = color
-        ..strokeWidth = width * unit,
-    );
-  }
-}
-
-class _Emblem extends CustomPainter {
-  const _Emblem(this.tile, [this.phase = 0]);
+class _Flower extends CustomPainter {
+  const _Flower([this.phase = 0]);
   final double phase;
-  final ElementTile tile;
   @override
   void paint(Canvas c, Size size) {
     c.save();
@@ -269,152 +448,123 @@ class _Emblem extends CustomPainter {
       );
     }
 
-    if (tile == ElementTile.flower) {
-      final openness = math.sin(math.pi * phase);
-      c.translate(0, 4);
-      for (final side in [-1, 1]) {
-        c.save();
-        c.scale(side.toDouble(), 1);
-        shape(
-          Path()
-            ..moveTo(-2, 28)
-            ..cubicTo(15, 8, 26, 24, 46, 14)
-            ..cubicTo(39, 37, 18, 47, -2, 28)
-            ..close(),
-          const Color(0xff77aa96),
-          3,
-        );
-        c.drawLine(
-          const Offset(6, 26),
-          const Offset(33, 26),
-          pen..strokeWidth = 2,
-        );
-        c.restore();
-      }
+    final openness = math.sin(math.pi * phase);
+    c.translate(0, 4);
+    for (final side in [-1, 1]) {
+      c.save();
+      c.scale(side.toDouble(), 1);
       shape(
         Path()
-          ..moveTo(0, 20)
-          ..cubicTo(-34, -1, -17, -41, 0, -50)
-          ..cubicTo(18, -42, 34, -2, 0, 20)
+          ..moveTo(-2, 28)
+          ..cubicTo(15, 8, 26, 24, 46, 14)
+          ..cubicTo(39, 37, 18, 47, -2, 28)
           ..close(),
-        const Color(0xffdf624c),
+        const Color(0xff77aa96),
         3,
       );
-      for (final side in [-1, 1]) {
-        c.save();
-        c.scale(side.toDouble(), 1);
-        c.rotate(openness * .56);
-        shape(
-          Path()
-            ..moveTo(0, 21)
-            ..cubicTo(-3, -23, 19, -27, 35, -37)
-            ..cubicTo(46, -14, 31, 12, 0, 21)
-            ..close(),
-          const Color(0xffff9678),
-          3,
-        );
-        c.restore();
-      }
-      for (int i = -1; i <= 1; i++) {
-        final tip = Offset(
-          i * (10 + 6 * openness),
-          -28 - 13 * openness + i.abs() * 5,
-        );
-        c.drawLine(
-          Offset.zero,
-          tip,
-          pen
-            ..color = const Color(0xff81452a)
-            ..strokeWidth = 2.4,
-        );
-        shape(
-          Path()..addOval(Rect.fromCircle(center: tip, radius: 4.5)),
-          const Color(0xffffcf58),
-          2,
-        );
-      }
-      for (final side in [-1, 1]) {
-        c.save();
-        c.scale(side.toDouble(), 1);
-        c.rotate(openness * .42);
-        shape(
-          Path()
-            ..moveTo(-7, 21)
-            ..cubicTo(8, -10, 20, -6, 45, -15)
-            ..cubicTo(44, 7, 30, 32, -7, 21)
-            ..close(),
-          const Color(0xfff5705e),
-          3,
-        );
-        c.drawPath(
-          Path()
-            ..moveTo(16, 15)
-            ..quadraticBezierTo(31, 9, 38, -6),
-          pen
-            ..strokeWidth = 3
-            ..color = const Color(0xffffbc92),
-        );
-        c.restore();
-      }
+      c.drawLine(
+        const Offset(6, 26),
+        const Offset(33, 26),
+        pen..strokeWidth = 2,
+      );
+      c.restore();
+    }
+    shape(
+      Path()
+        ..moveTo(0, 20)
+        ..cubicTo(-34, -1, -17, -41, 0, -50)
+        ..cubicTo(18, -42, 34, -2, 0, 20)
+        ..close(),
+      const Color(0xffdf624c),
+      3,
+    );
+    for (final side in [-1, 1]) {
+      c.save();
+      c.scale(side.toDouble(), 1);
+      c.rotate(openness * .56);
       shape(
         Path()
-          ..moveTo(0, 25)
-          ..cubicTo(-17, 18, -16, -2, 0, -12)
-          ..cubicTo(16, -2, 17, 18, 0, 25)
+          ..moveTo(0, 21)
+          ..cubicTo(-3, -23, 19, -27, 35, -37)
+          ..cubicTo(46, -14, 31, 12, 0, 21)
           ..close(),
-        const Color(0xffffb47b),
+        const Color(0xffff9678),
         3,
       );
-      if (phase > .17 && phase < 1) {
-        final t = (phase - .17) / .83;
-        for (int i = 0; i < 15; i++) {
-          final angle = i * 2.4;
-          final point = Offset(
-            math.cos(angle) * (8 + 86 * t) * (1 - i % 3 * .14),
-            -31 - 135 * t + 100 * t * t + math.sin(angle) * 45 * t,
-          );
-          c.drawCircle(
-            point,
-            (3.5 + i % 3) * (1 - t * t),
-            pen
-              ..style = PaintingStyle.fill
-              ..color = const Color(0xffeda728),
-          );
-        }
-      }
-    } else {
-      c.translate(0, 5);
-      final loop = Path();
-      final crossings = Path();
-      for (var i = 0; i < 3; i++) {
-        final angle = i * 2 * math.pi / 3;
-        Offset point(double t) => Offset(
-          13.6 * (math.sin(t) + 2 * math.sin(2 * t)),
-          13.6 * (math.cos(t) - 2 * math.cos(2 * t)),
+      c.restore();
+    }
+    for (int i = -1; i <= 1; i++) {
+      final tip = Offset(
+        i * (10 + 6 * openness),
+        -28 - 13 * openness + i.abs() * 5,
+      );
+      c.drawLine(
+        Offset.zero,
+        tip,
+        pen
+          ..color = const Color(0xff81452a)
+          ..strokeWidth = 2.4,
+      );
+      shape(
+        Path()..addOval(Rect.fromCircle(center: tip, radius: 4.5)),
+        const Color(0xffffcf58),
+        2,
+      );
+    }
+    for (final side in [-1, 1]) {
+      c.save();
+      c.scale(side.toDouble(), 1);
+      c.rotate(openness * .42);
+      shape(
+        Path()
+          ..moveTo(-7, 21)
+          ..cubicTo(8, -10, 20, -6, 45, -15)
+          ..cubicTo(44, 7, 30, 32, -7, 21)
+          ..close(),
+        const Color(0xfff5705e),
+        3,
+      );
+      c.drawPath(
+        Path()
+          ..moveTo(16, 15)
+          ..quadraticBezierTo(31, 9, 38, -6),
+        pen
+          ..strokeWidth = 3
+          ..color = const Color(0xffffbc92),
+      );
+      c.restore();
+    }
+    shape(
+      Path()
+        ..moveTo(0, 25)
+        ..cubicTo(-17, 18, -16, -2, 0, -12)
+        ..cubicTo(16, -2, 17, 18, 0, 25)
+        ..close(),
+      const Color(0xffffb47b),
+      3,
+    );
+    if (phase > .17 && phase < 1) {
+      final t = (phase - .17) / .83;
+      for (int i = 0; i < 15; i++) {
+        final angle = i * 2.4;
+        final point = Offset(
+          math.cos(angle) * (8 + 86 * t) * (1 - i % 3 * .14),
+          -31 - 135 * t + 100 * t * t + math.sin(angle) * 45 * t,
         );
-        final start = angle + math.acos(-.25);
-        final end = start + 2 * math.pi / 3;
-        final arc = [
-          for (var j = 0; j <= 64; j++) point(start + (end - start) * j / 64),
-        ];
-        if (phase > 0 && i == 0) {
-          loop.addPolygon(arc.take(24).toList(), false);
-          loop.addPolygon(arc.skip(41).toList(), false);
-        } else {
-          loop.addPolygon(arc, false);
-        }
-        crossings.addPolygon([
-          for (var j = -10; j <= 10; j++) point(start + j * .025),
-        ], false);
+        c.drawCircle(
+          point,
+          (3.5 + i % 3) * (1 - t * t),
+          pen
+            ..style = PaintingStyle.fill
+            ..color = const Color(0xffeda728),
+        );
       }
-      _paintRope(c, loop, 1);
-      _paintRope(c, crossings, 1, crossing: true);
     }
     c.restore();
   }
 
   @override
-  bool shouldRepaint(_Emblem old) => tile != old.tile || phase != old.phase;
+  bool shouldRepaint(_Flower old) => phase != old.phase;
 }
 
 class _CanalBed extends CustomPainter {

@@ -64,6 +64,9 @@ class ElementGlyph extends StatelessWidget {
   }
 
   Widget _face(BuildContext context) {
+    if (tile == ElementTile.knot) {
+      return const CustomPaint(painter: _Parchment(0), size: Size.infinite);
+    }
     if (tile.boardMark) return _markGlyph(tile);
     if (tile == ElementTile.bell) return const _BellFace(0);
     if (tile == ElementTile.fence) {
@@ -592,18 +595,27 @@ class _PieceInset extends InheritedWidget {
   _PieceInset({
     required double pitch,
     required this.canal,
+    required this.underScroll,
     required Widget child,
   }) : super(
          child: Padding(
-           padding: EdgeInsets.all(pitch * (canal ? .135 : .10)),
+           padding: underScroll
+               ? EdgeInsets.fromLTRB(
+                   pitch * .1,
+                   pitch * .18,
+                   pitch * .1,
+                   pitch * .02,
+                 )
+               : EdgeInsets.all(pitch * (canal ? .135 : .10)),
            child: child,
          ),
        );
 
-  final bool canal;
+  final bool canal, underScroll;
 
   @override
-  bool updateShouldNotify(_PieceInset old) => canal != old.canal;
+  bool updateShouldNotify(_PieceInset old) =>
+      canal != old.canal || underScroll != old.underScroll;
 }
 
 class _ElementSign extends CustomPainter {
@@ -617,9 +629,9 @@ class _ElementSign extends CustomPainter {
     if (!(SettingsScope.maybeOf(context)?.showElementSymbols ?? true)) {
       return null;
     }
-    final canal =
-        context.dependOnInheritedWidgetOfExactType<_PieceInset>()?.canal ??
-        false;
+    final inset = context.dependOnInheritedWidgetOfExactType<_PieceInset>();
+    if (inset?.underScroll == true) return null;
+    final canal = inset?.canal ?? false;
     return _ElementSign(
       tile.isIron ? ElementTile.iron : tile.base,
       frame ?? (canal ? .8 / .73 : 1),

@@ -175,9 +175,12 @@ View visible(
       showSuggestions &&
           (d.facing.isNotEmpty ||
               d.puzzle.id == '011' ||
-              d.puzzle.id == '021') &&
+              d.puzzle.id == '021' ||
+              d.teachesScroll) &&
           d.moves < d.level.suggestions.length
-      ? d.level.suggestions[d.moves]
+      ? d.teachesScroll && d.moves == 1
+            ? d.scrollReleaseHint?.path
+            : d.level.suggestions[d.moves]
       : d.moves == 0 &&
             d.level.suggestions.isNotEmpty &&
             d.board[d.level.suggestions.first.last].stamped
@@ -206,6 +209,17 @@ View visible(
       d.level.gilding,
       d.looseKnots.isEmpty ? const {} : Set.unmodifiable(d.looseKnots),
       d.level.canals.isEmpty ? const {} : Set.unmodifiable(d.canalGates),
+      d.looseKnots.isEmpty
+          ? const {}
+          : Map.unmodifiable({
+              for (final cell in d.looseKnots)
+                if (!covered.contains(cell) &&
+                    !d.stains.contains(cell) &&
+                    !d.vines.contains(cell) &&
+                    !d.shutters.contains(cell) &&
+                    !d.flowers.contains(cell))
+                  cell: d.board[cell].visibleTile,
+            }),
     ),
     board: List<Tile>.unmodifiable([
       for (final (i, t) in d.board.indexed)

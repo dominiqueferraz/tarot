@@ -4,7 +4,9 @@ Start with the person. The chapter establishes who they are. The Path shows how 
 
 ## Board pieces
 
-Use transparent 224 × 224 frames for connected Iron, Knot and Vine sprites. Include the entire piece and its connections in each frame. Order frames by the sum of the connected sides (north 1, east 2, south 4, west 8). Repeat the 16 frames for each state in order, from straight Iron through two bend frames to warped Iron, tied to loose Knots, and the two alternating Vine orientations. Keep the edge positions fixed through animation. Wrap the actual piece in rope and leave it recognizable through the loops. Compare tight and loose states at phone size. Check the cord travels with the piece, reconnects after landing and disappears on release.
+Use transparent 224 × 224 frames for connected Iron and Vine sprites. Include the entire piece and its connections in each frame. Order frames by the sum of the connected sides (north 1, east 2, south 4, west 8). Repeat the 16 frames for each state in order, from straight Iron through two bend frames to warped Iron, and for the two alternating Vine orientations. Keep the edge positions fixed through animation.
+
+Use the same [parchment painter](../lib/fool/element_mark_art.dart) on the board, goal and guide. Check the [two states](mechanics.md#campaign-goals) at phone size. At halfway, the lower roll meets the center of the gold star and exactly half the paper remains between the rolls. Check that the paper moves with the piece and rolls away on release.
 
 Use [Salt](../assets/art/board-salt.webp) for the light and [Copper ore](../assets/art/board-copperOre.webp) for the edges. Paint small, distinct silhouettes with warm shadows, soft highlights and fine gold seams. Let piles rest on a plain base. Keep the [Mirror](../assets/art/board-mirror.webp) oval with its blue glass above the brass back in the source image. Check the glass direction at all four rotations.
 

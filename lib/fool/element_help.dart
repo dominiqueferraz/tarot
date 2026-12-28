@@ -244,6 +244,20 @@ class _HelpMove {
         final stroke = deal.inspect(path);
         if (stroke == null) break;
         final move = _HelpMove(deal, stroke);
+        if (debuts[HelpMechanic.elementKnot] == puzzle) {
+          final lesson = examples.putIfAbsent(
+            HelpMechanic.elementKnot,
+            () => [],
+          );
+          move.beforeMarks =
+              lesson.lastOrNull?.afterMarks ?? ElementDeal(puzzle);
+          final after = ElementDeal(puzzle);
+          for (final step in deal.level.suggestions.take(deal.moves)) {
+            after.play(step);
+          }
+          move.afterMarks = after;
+          lesson.add(move);
+        }
         for (final topic in const [
           HelpMechanic.elementMirror,
           HelpMechanic.elementCogwheel,
@@ -279,7 +293,6 @@ class _HelpMove {
       }
     }
     for (final topic in [
-      HelpMechanic.elementKnot,
       HelpMechanic.elementShutter,
       HelpMechanic.elementFlower,
       HelpMechanic.elementGilding,
@@ -303,7 +316,6 @@ class _HelpMove {
           final result = ElementDeal(puzzle);
           if (!result.play(action.path)) continue;
           final applies = switch (topic) {
-            HelpMechanic.elementKnot => result.looseKnots.isNotEmpty,
             HelpMechanic.elementShutter => result.openShutters.isNotEmpty,
             HelpMechanic.elementFlower =>
               result.flowers.length < deal.flowers.length,
@@ -540,14 +552,18 @@ class _ElementDemo extends StatelessWidget {
                                 Opacity(
                                   opacity:
                                       marks != null &&
-                                          (marks.knots.contains(i) ||
-                                              marks.flowers.contains(i) ||
+                                          (marks.flowers.contains(i) ||
+                                              marks.knots.contains(i) &&
+                                                  !marks.looseKnots.contains(
+                                                    i,
+                                                  ) ||
                                               marks.shutters.contains(i) &&
                                                   !marks.openShutters.contains(
                                                     i,
                                                   ))
                                       ? 0
-                                      : marks?.openShutters.contains(i) ==
+                                      : marks?.knots.contains(i) == true ||
+                                            marks?.openShutters.contains(i) ==
                                                 true ||
                                             vines.contains(i)
                                       ? _coveredOpacity
@@ -595,10 +611,12 @@ class _ElementDemo extends StatelessWidget {
                                                 roots,
                                                 presses,
                                               ),
-                                          child: Padding(
-                                            padding: EdgeInsets.all(
-                                              pitch * .10,
-                                            ),
+                                          child: _PieceInset(
+                                            pitch: pitch,
+                                            canal: false,
+                                            underScroll:
+                                                marks?.knots.contains(i) ==
+                                                true,
                                             child: ElementGlyph(
                                               tileAt(i, last + 1),
                                               artwork,
@@ -617,18 +635,22 @@ class _ElementDemo extends StatelessWidget {
                     if (marks != null)
                       Positioned.fill(
                         child: _BoardMarks(
-                          artwork,
                           marks,
                           pitch,
                           const {},
                           marks.flowers,
+                          knots: marks.knots,
+                          looseKnots: marks.looseKnots,
+                          release: landed
+                              ? null
+                              : AlwaysStoppedAnimation(phase),
+                          hits: wave?.vineHits ?? const {},
                         ),
                       ),
                     if (vines.isNotEmpty)
                       Positioned.fill(
                         child: ConnectedLayer(
                           artwork,
-                          Art.connectedVine,
                           grid,
                           vines,
                           pitch,

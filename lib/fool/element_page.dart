@@ -365,6 +365,7 @@ class _ElementPageState extends State<ElementPage>
     if (!_showSuggestions || deal.moves >= deal.level.suggestions.length) {
       return null;
     }
+    if (deal.teachesScroll && deal.moves == 1) return deal.scrollReleaseHint;
     final stroke = deal.inspect(deal.level.suggestions[deal.moves]);
     if (deal.puzzle.id == '229' &&
         deal.moves == 1 &&
@@ -884,6 +885,7 @@ class _ElementPageState extends State<ElementPage>
       if (_showSuggestions &&
           (deal.moves + 1 >= deal.level.suggestions.length ||
               !guided &&
+                  !deal.teachesScroll &&
                   !listEquals(route, deal.level.suggestions[deal.moves]))) {
         _showSuggestions = false;
       }
@@ -1697,7 +1699,6 @@ class _ElementPageState extends State<ElementPage>
     }
     if (deal.moves != 0) return null;
     final (cell, text) = switch (deal.puzzle.id) {
-      '013' => (deal.knots.firstOrNull, s.knotHint),
       '029' => (deal.board.indexOf(ElementTile.stone), s.stoneHitHint),
       '057' => (deal.shutters.firstOrNull, s.shutterHint),
       '086' => (deal.board.indexWhere((tile) => tile.rank == 7), s.sevenHint),
@@ -1717,6 +1718,10 @@ class _ElementPageState extends State<ElementPage>
         when widget.puzzle.id == '011' && deal.endsOnElement(action.path) =>
       s.elementStopHint,
     _ when deal.puzzle.id == '021' && deal.level.gilding => s.gildingHint,
+    ElementMove.trace when deal.knots.contains(action.path.last) =>
+      deal.looseKnots.contains(action.path.last)
+          ? s.knotReleaseHint
+          : s.knotLoosenHint,
     ElementMove.whirlwind => s.whirlwindHint,
     ElementMove.elastic => s.elasticHint,
     _ when widget.puzzle.id == '242' => s.zincHint,
@@ -2449,14 +2454,14 @@ class _ElementPageState extends State<ElementPage>
         : start != null && deal.isAnimal(start)
         ? start
         : deal.animalCell;
+    final falls = _falling
+        ? currentRefill?.falls
+        : settlingBeforeSpread
+        ? spreading?.falls
+        : settling && !shuffled
+        ? deal.fallRows
+        : null;
     bool refillCrosses(int cell) {
-      final falls = _falling
-          ? currentRefill?.falls
-          : settlingBeforeSpread
-          ? spreading?.falls
-          : settling && !shuffled
-          ? deal.fallRows
-          : null;
       if (falls == null) return false;
       final row = size.rowOf(cell);
       return falls.entries.any((fall) {
@@ -2682,6 +2687,9 @@ class _ElementPageState extends State<ElementPage>
         tiles[i] == ElementTile.wild ? deal.inheritedTile(path, i) : tiles[i];
     final stains = currentRefill?.stains ?? deal.stains;
     final vines = currentRefill?.vines ?? deal.vines;
+    final knots = spreading?.knots ?? currentRefill?.knots ?? deal.knots;
+    final looseKnots =
+        spreading?.looseKnots ?? currentRefill?.looseKnots ?? deal.looseKnots;
     final flowers = firing != null && _wave > 0 && deal.flowers.isNotEmpty
         ? deal.flowers.difference({
             for (final wave in firing!.resolutions.take(_wave))
@@ -2712,10 +2720,12 @@ class _ElementPageState extends State<ElementPage>
         );
       }
       return (flowers.contains(i) ||
-              deal.knots.contains(i) ||
+              knots.contains(i) && !looseKnots.contains(i) ||
               (deal.shutters.contains(i) && !deal.openShutters.contains(i)))
           ? const SizedBox.shrink()
-          : vines.contains(i) || deal.openShutters.contains(i)
+          : knots.contains(i) ||
+                vines.contains(i) ||
+                deal.openShutters.contains(i)
           ? Opacity(opacity: _coveredOpacity, child: card)
           : card;
     }
@@ -2857,8 +2867,10 @@ class _ElementPageState extends State<ElementPage>
       if (deal.gilded.contains(i)) {
         label = s.labelWithDetail(label, s.gildedCell);
       }
-      if (deal.knots.contains(i)) {
-        return deal.looseKnots.contains(i) ? s.looseKnot : s.boardKnot;
+      if (knots.contains(i)) {
+        return looseKnots.contains(i)
+            ? s.labelWithDetail(label, s.looseKnot)
+            : s.boardKnot;
       }
       if (vines.contains(i)) return s.labelWithDetail(label, s.orchardVineHeld);
       if (deal.enclosedByFence(i)) {
@@ -3192,6 +3204,7 @@ class _ElementPageState extends State<ElementPage>
                   height: pitch,
                   child: Semantics(
                     container:
+                        knots.contains(i) ||
                         tiles[i] == ElementTile.bell ||
                         tiles[i] == ElementTile.stone ||
                         tiles[i].isIron ||
@@ -3219,6 +3232,8 @@ class _ElementPageState extends State<ElementPage>
                     label: s.labelWithDetail(size.cellLabel(i), cellName(i)),
                     hint: openingHint?.cell == i
                         ? openingHint!.text
+                        : knots.contains(i)
+                        ? null
                         : landings.contains(i)
                         ? s.lionLand
                         : deal.animal == Companion.lion && deal.isAnimal(i)
@@ -3231,7 +3246,10 @@ class _ElementPageState extends State<ElementPage>
                               (guided.path.first == i &&
                                       (deal.puzzle.id == '021' ||
                                           deal.board[guided.path.last] ==
-                                              ElementTile.bell) ||
+                                              ElementTile.bell ||
+                                          deal.knots.contains(
+                                            guided.path.last,
+                                          )) ||
                                   guided.kind == ElementMove.tap &&
                                       guided.path.first == i &&
                                       tiles[i].rank == 2 &&
@@ -3281,6 +3299,7 @@ class _ElementPageState extends State<ElementPage>
                               ),
                               child: _PieceInset(
                                 pitch: pitch,
+                                underScroll: knots.contains(i),
                                 canal: deal.level.canalCells.contains(i),
                                 child: behindCover(
                                   i,
@@ -3578,11 +3597,40 @@ class _ElementPageState extends State<ElementPage>
                   key: const ValueKey('board-marks'),
                   child: IgnorePointer(
                     child: _BoardMarks(
-                      widget.artwork,
                       deal,
                       pitch,
                       _pollinators,
                       flowers,
+                      knots: knots,
+                      looseKnots: looseKnots,
+                      release: _falling ? null : evaporation,
+                      hits: shot?.vineHits ?? const {},
+                      fall:
+                          falls == null ||
+                              !knots.any((i) => (falls[i] ?? 0) != 0)
+                          ? null
+                          : (i, child) => AnimatedBuilder(
+                              animation: evaporation,
+                              child: child,
+                              builder: (_, sprite) => fallingPiece(
+                                deal.level,
+                                i,
+                                pitch,
+                                -BoardMotion.refillOffset(
+                                  falls[i] ?? 0,
+                                  evaporation.value /
+                                      (_falling
+                                          ? .85
+                                          : settlingBeforeSpread
+                                          ? 1
+                                          : _normalFallEnd),
+                                ),
+                                sprite,
+                                key: ValueKey(
+                                  'scroll-fall-${size.cellLabel(i)}',
+                                ),
+                              ),
+                            ),
                     ),
                   ),
                 ),
@@ -3599,7 +3647,6 @@ class _ElementPageState extends State<ElementPage>
                   child: IgnorePointer(
                     child: ConnectedLayer(
                       widget.artwork,
-                      Art.connectedVine,
                       size,
                       vines,
                       pitch,

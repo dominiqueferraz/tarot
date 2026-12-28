@@ -226,6 +226,45 @@ void main() {
     expect(press.optional, isTrue);
   });
 
+  test('013 shows both scroll strokes and stops after release', () {
+    final deal = ElementDeal(puzzles[12]);
+    final knot = deal.size.parseCell('E4');
+    final first = visible(deal);
+    expect(first.optional, isTrue);
+    expect(first.size.underScrolls, isEmpty);
+    expect(first.board[knot], Tile.water);
+    expect(first.hint!.last, knot);
+    expect(gesture(first, first.hint!), 'knot');
+    expect(deal.play(first.hint!), isTrue);
+    final next = visible(deal);
+    expect(next.size.looseKnots, {knot});
+    expect(next.hint!.last, knot);
+    expect(next.size.underScrolls, {knot: Tile.salt});
+    expect(next.board[knot], Tile.water);
+    expect(visible(deal, null, {knot}).size.underScrolls, isEmpty);
+    expect(visible(deal, null, const {}, false).hint, isNull);
+    expect(deal.play(next.hint!), isTrue);
+    expect(visible(deal).size.knots, hasLength(2));
+    expect(visible(deal).size.underScrolls, isEmpty);
+    expect(visible(deal).board[knot], Tile.salt);
+    expect(visible(deal).hint, isNull);
+    expect(visible(ElementDeal(puzzles[13])).hint, isNull);
+  });
+
+  test('013 adapts the next hint to the first trace', () {
+    final deal = ElementDeal(puzzles[12]);
+    final opening = deal.level.suggestions.last;
+    expect(deal.play(opening), isTrue);
+    final next = visible(deal).hint!;
+    expect(next.last, opening.last);
+    expect(deal.play(next), isTrue);
+    expect(deal.knots, isNot(contains(opening.last)));
+    final detour = ElementDeal(puzzles[12]);
+    final path = 'A5 B5'.split(' ').map(detour.size.parseCell).toList();
+    expect(detour.play(path), isTrue);
+    expect(visible(detour).hint, isNull);
+  });
+
   test('the stamp example is visible once and the reserve is absent', () {
     final deal = ElementDeal(puzzles[38]);
     final view = visible(deal);

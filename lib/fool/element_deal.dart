@@ -47,6 +47,8 @@ typedef ElementRefill = ({
   Set<Fence> fences,
   Set<int> vines,
   Set<int> stains,
+  Set<int> knots,
+  Set<int> looseKnots,
   Set<int> presses,
   List<int> armed,
   Map<ElementTile, int> progress,
@@ -71,6 +73,8 @@ typedef MercurySpread = ({
   List<ElementTile> board,
   Map<int, int> falls,
   Set<int> converted,
+  Set<int> knots,
+  Set<int> looseKnots,
   Set<int> flames,
   Set<int> explosions,
   Set<int> ironHits,
@@ -225,6 +229,7 @@ class ElementDeal {
     this.legacyRotation = false,
     this.legacyIntervals = false,
     this.legacyGilding = false,
+    this.fixedKnots = false,
     this.legacyInteractions = false,
     this.legacySquirrel = false,
     this.refillSeed,
@@ -349,7 +354,9 @@ class ElementDeal {
   final List<ElementTile> board;
   final Set<Fence> fences;
   late final knots = {...level.knots};
+  final bool fixedKnots;
   final looseKnots = <int>{};
+  final _struckKnots = <int>{};
   late final shutters = {...level.shutters};
   final openShutters = <int>{};
   late final flowers = {...level.flowers};
@@ -650,6 +657,26 @@ class ElementDeal {
 
   List<int>? get lesson =>
       moves < level.guide.length ? level.guide[moves] : null;
+
+  bool get teachesScroll => puzzle.id == '013' && level.suggestions.length == 2;
+
+  ElementStroke? get scrollReleaseHint {
+    if (!teachesScroll || moves != 1 || looseKnots.isEmpty || finished) {
+      return null;
+    }
+    final planned = level.suggestions.last;
+    if (looseKnots.contains(planned.last)) {
+      final stroke = inspect(planned);
+      if (stroke != null) return stroke;
+    }
+    return options(traceDepth: 2, includeShapes: false)
+        .where(
+          (stroke) =>
+              stroke.kind == ElementMove.trace &&
+              looseKnots.contains(stroke.path.last),
+        )
+        .firstOrNull;
+  }
 
   bool get _guidedSupply =>
       lesson != null && (legacyOpeningRules || !level.optionalGuide);

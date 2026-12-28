@@ -27,8 +27,10 @@ final class VisibleSize {
     this.gilding = false,
     this.looseKnots = const {},
     this.canalGates = const {},
+    this.underScrolls = const {},
   ]);
   final Map<int, int> facing;
+  final Map<int, Tile> underScrolls;
   final Set<int> canalGates;
   final Set<int> shutters, openShutters, flowers, gilded;
   final Set<int> knots, looseKnots;

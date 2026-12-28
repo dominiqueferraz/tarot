@@ -32,6 +32,160 @@ const longElementTraces = {
   'Copper': 'rlirlirlirli',
 };
 
+Future<void> checkScrollLesson(
+  WidgetTester tester, {
+  Artwork? loadedArt,
+  PuzzleCatalog? loadedCatalog,
+  String language = 'en',
+  bool detour = false,
+  bool longTrace = false,
+  bool reduced = false,
+  bool haptics = true,
+}) async {
+  tester.platformDispatcher.accessibilityFeaturesTestValue =
+      FakeAccessibilityFeatures(disableAnimations: reduced);
+  addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+  final catalog =
+      loadedCatalog ??
+      PuzzleCatalog.parse(await rootBundle.loadString(PuzzleCatalog.assetPath));
+  final words = lookupAppLocalizations(Locale(language));
+  await tester.pumpWidget(
+    TarotSquaredApp(
+      key: UniqueKey(),
+      catalog: catalog,
+      artwork: loadedArt ?? await Artwork.load(),
+      initialLanguage: language,
+      initialHaptics: haptics,
+      unlockedPuzzle: '013',
+    ),
+  );
+  await tester.pumpAndSettle();
+  await openPhase(tester, '013', strings: words);
+  final deal = tester
+      .widget<ElementPage>(find.byType(ElementPage))
+      .active!
+      .elements;
+  final board = tester.getRect(find.byKey(const Key('element-board')));
+  final pitch = board.width / deal.size.columns;
+  Offset at(int i) =>
+      board.topLeft +
+      Offset(deal.size.columnOf(i) + .5, deal.size.rowOf(i) + .5) * pitch;
+  final knot = deal.size.parseCell('E4');
+  final impacts = _recordImpacts(tester);
+  final hint = find.byKey(const Key('fool-help-bubble'));
+  Future<TestGesture> trace(List<int> path) async {
+    final drag = await tester.startGesture(at(path.first));
+    await tester.pump();
+    expect(hint, findsNothing);
+    for (final cell in path.skip(1)) {
+      await drag.moveTo(at(cell));
+      await tester.pump();
+    }
+    return drag;
+  }
+
+  expect(find.text(words.knotLoosenHint), findsOneWidget);
+  expect(deal.board[knot], ElementTile.salt);
+  expect(
+    find.bySemanticsLabel(words.labelWithDetail('E4', words.boardKnot)),
+    findsOneWidget,
+  );
+  final paths = deal.level.suggestions;
+  final hold = await trace(paths.first);
+  await hold.cancel();
+  await tester.pumpAndSettle();
+  expect(deal.moves, 0);
+  expect(deal.looseKnots, isEmpty);
+  expect(find.text(words.knotLoosenHint), findsOneWidget);
+  if (longTrace) {
+    await (await trace(
+      ['C2', 'C3', 'D3', 'E3', 'E4'].map(deal.size.parseCell).toList(),
+    )).up();
+    await tester.pumpAndSettle();
+    expect(deal.moves, 1);
+    expect(deal.looseKnots, {knot});
+    expect(find.text(words.knotReleaseHint), findsOneWidget);
+    expect(deal.progress[ElementTile.knot], 0);
+    await (await trace(['A5', 'B5'].map(deal.size.parseCell).toList())).up();
+    await tester.pumpAndSettle();
+    expect(deal.moves, 2);
+    expect(deal.looseKnots, isEmpty);
+    expect(deal.progress[ElementTile.knot], 0);
+    expect(
+      find.bySemanticsLabel(words.labelWithDetail('E4', words.boardKnot)),
+      findsOneWidget,
+    );
+    return;
+  }
+  if (detour) {
+    await (await trace(
+      ['C2', 'E2', 'E3', 'C3', 'C2'].map(deal.size.parseCell).toList(),
+    )).up();
+    await _pumpToAnimationFrame(tester, () {
+      return find.byKey(const ValueKey('scroll-fall-E5')).evaluate().isNotEmpty;
+    }, 'the wrapped Salt falling to E5');
+    await tester.pumpAndSettle();
+    expect(deal.moves, 1);
+    expect(deal.knots, contains(deal.size.parseCell('E5')));
+    expect(deal.board[deal.size.parseCell('E5')], ElementTile.salt);
+    final landed = deal.size.parseCell('C4');
+    expect(deal.looseKnots, contains(landed));
+    expect(find.text(words.knotReleaseHint), findsOneWidget);
+    final next = deal.scrollReleaseHint!.path;
+    expect(next.last, landed);
+    await (await trace(next)).up();
+    await tester.pumpAndSettle();
+    expect(deal.progress[ElementTile.knot], 1);
+    expect(deal.knots, isNot(contains(landed)));
+    expect(hint, findsNothing);
+    return;
+  }
+  for (final (i, path) in paths.indexed) {
+    expect(
+      find.text(i == 0 ? words.knotLoosenHint : words.knotReleaseHint),
+      findsOneWidget,
+    );
+    final bubble = tester.getRect(hint);
+    for (final cell in path) {
+      expect(bubble.contains(at(cell)), isFalse);
+    }
+    impacts.clear();
+    final release = find.byKey(const ValueKey('scroll-release-E4'));
+    expect(release, findsNothing);
+    await (await trace(path)).up();
+    await tester.pump();
+    if (i == 1 && !reduced) {
+      await _pumpToAnimationFrame(
+        tester,
+        () => release.evaluate().isNotEmpty,
+        'scroll rolling up at E4',
+      );
+      expect(release, findsOneWidget);
+    } else {
+      expect(release, findsNothing);
+    }
+    await tester.pumpAndSettle();
+    expect(release, findsNothing);
+    expect(impacts, haptics ? isNotEmpty : isEmpty);
+    expect(deal.moves, i + 1);
+    expect(deal.board[knot], ElementTile.salt);
+    expect(deal.looseKnots, i == 0 ? {knot} : isEmpty);
+    expect(deal.progress[ElementTile.knot], i);
+    final salt = elementName(words, ElementTile.salt);
+    expect(
+      find.bySemanticsLabel(
+        words.labelWithDetail(
+          'E4',
+          i == 0 ? words.labelWithDetail(salt, words.looseKnot) : salt,
+        ),
+      ),
+      findsOneWidget,
+    );
+  }
+  expect(hint, findsNothing);
+  expect(deal.covered(knot), isFalse);
+}
+
 Future<void> checkLongElementTrace(
   WidgetTester tester,
   String chain, {
@@ -404,6 +558,20 @@ Future<void> checkSlowMode(
   }
 }
 
+List<Object?> _recordImpacts(WidgetTester tester) {
+  final impacts = <Object?>[];
+  recordIPhoneImpacts(tester, impacts);
+  final messenger = tester.binding.defaultBinaryMessenger;
+  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+    if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
+    return null;
+  });
+  addTearDown(
+    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+  );
+  return impacts;
+}
+
 void recordIPhoneImpacts(WidgetTester tester, List<Object?> impacts) {
   const channel = MethodChannel('tarot/haptics');
   final messenger = tester.binding.defaultBinaryMessenger;
@@ -426,16 +594,7 @@ Future<void> checkHapticsSetting(
   final art = loadedArt ?? await Artwork.load();
   final s = lookupAppLocalizations(const Locale('en'));
   final saves = <bool>[];
-  final impacts = <Object?>[];
-  recordIPhoneImpacts(tester, impacts);
-  final messenger = tester.binding.defaultBinaryMessenger;
-  messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
-    if (call.method == 'HapticFeedback.vibrate') impacts.add(call.arguments);
-    return null;
-  });
-  addTearDown(
-    () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
-  );
+  final impacts = _recordImpacts(tester);
   for (final enabled in [false, true]) {
     await tester.pumpWidget(
       TarotSquaredApp(
@@ -719,10 +878,7 @@ Future<void> checkFirstCascadeSpeed(
     if (deal.moves == 2) {
       expect(
         find.bySemanticsLabel(
-          s.labelWithDetail(
-            'C4',
-            elementName(s, ElementTile.sword),
-          ),
+          s.labelWithDetail('C4', elementName(s, ElementTile.sword)),
         ),
         findsOneWidget,
       );
@@ -894,7 +1050,7 @@ Future<void> checkFourRefill(
     return drag;
   }
 
-  for (final route in ['D3', 'G4 D4 D2 G2 G4', 'D1 D2 D3 D4 C4']) {
+  for (final route in ['D3', 'F5 F6', 'C1 B1']) {
     final path = cells(route);
     await (await trace(path)).up();
     expect(deal.play(path), isTrue, reason: route);
@@ -905,18 +1061,18 @@ Future<void> checkFourRefill(
     findsOneWidget,
   );
 
-  final path = cells('A4 B4 B3 C3 C2');
+  final path = cells('D1 D2 D3 E3 E2');
   final stroke = deal.inspect(path)!;
   expect(stroke.kind, ElementMove.make);
-  expect(stroke.burnouts, {size.parseCell('B5')});
+  expect(stroke.burnouts, {size.parseCell('B4')});
   final drag = await trace(path);
   await tester.pump();
-  final arrow = find.byKey(const Key('card-arrow-C2'));
+  final arrow = find.byKey(const Key('card-arrow-E2'));
   expect(arrow, findsOneWidget);
 
   await drag.up();
   await tester.pump();
-  final flame = find.byKey(const Key('sulfur-flame-B5'));
+  final flame = find.byKey(const Key('sulfur-flame-B4'));
   final burst = find.byKey(const Key('numbered-card-burst'));
   for (final elapsed in [0, 120, 120]) {
     if (tester.binding is LiveTestWidgetsFlutterBinding && elapsed > 0) break;
@@ -940,7 +1096,7 @@ Future<void> checkFourRefill(
   await captureFrame?.call('045-four-burnout');
 
   expect(deal.play(path), isTrue);
-  final landing = size.parseCell('C3');
+  final landing = size.parseCell('E3');
   expect(deal.formedAt, landing);
   expect(deal.fallRows[landing], 1);
   final tile = deal.board[landing];
@@ -950,7 +1106,7 @@ Future<void> checkFourRefill(
         w is Semantics &&
         w.properties.label ==
             s.labelWithDetail(
-              'C3',
+              'E3',
               deal.gilded.contains(landing)
                   ? s.labelWithDetail(elementName(s, tile), s.gildedCell)
                   : elementName(s, tile),
@@ -965,7 +1121,7 @@ Future<void> checkFourRefill(
     if (card.evaluate().length != 1) return false;
     final y = tester.getCenter(card).dy;
     return y > start.dy + .1 && y < end.dy - .1;
-  }, 'formed Four falling from C2 to C3');
+  }, 'formed Four falling from E2 to E3');
   expect(tester.getCenter(card).dx, closeTo(end.dx, .1));
   expect(flame, findsNothing);
   expect(burst, findsNothing);
@@ -2161,18 +2317,18 @@ Future<void> checkArcanaReserve(
   expect(find.byType(ArcanaWheel), findsNothing);
   expect(reserve.count(ElementTile.fool), 0);
   expect(hint, findsOneWidget);
-  String placedLabel(int i) => s.labelWithDetail(deal.size.cellLabel(i),deal.gilded.contains(i)?s.labelWithDetail(s.foolChapter,s.gildedCell):s.foolChapter);
+  String placedLabel(int i) => s.labelWithDetail(
+    deal.size.cellLabel(i),
+    deal.gilded.contains(i)
+        ? s.labelWithDetail(s.foolChapter, s.gildedCell)
+        : s.foolChapter,
+  );
   final dest = deal.board
       .asMap()
       .keys
       .where(deal.canPlaceArcana)
       .singleWhere(
-        (i) => find
-            .bySemanticsLabel(
-              placedLabel(i),
-            )
-            .evaluate()
-            .isNotEmpty,
+        (i) => find.bySemanticsLabel(placedLabel(i)).evaluate().isNotEmpty,
       );
   expect(
     find.text(s.reserveLanded(s.foolChapter, deal.size.cellLabel(dest))),
@@ -2194,11 +2350,6 @@ Future<void> checkArcanaReserve(
   await tester.pumpAndSettle();
   expect(highlights, findsNothing);
   expect(find.byKey(const Key('fool-help-bubble')), findsNothing);
-  expect(
-    find.bySemanticsLabel(
-      placedLabel(dest),
-    ),
-    findsNothing,
-  );
+  expect(find.bySemanticsLabel(placedLabel(dest)), findsNothing);
   await tester.pump(const Duration(seconds: 2));
 }

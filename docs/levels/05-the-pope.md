@@ -1,15 +1,15 @@
 # V · The Pope · 121–140
 
-## Playable deals · version 93
+## Playable deals · version 94
 
-See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Each opening shows the first two gestures of a three-star clear.
+See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan.csv) and [calibration by deal](spreading-boards.md). Scroll openings use version 94. Each opening shows the first two gestures of a three-star clear.
 
 | Deal | Tier | Moves | Objectives | Reference opening |
 |---|---|---:|---|---|
 | 121 | Hard | 19 | elephant, 1 shutter, 23 coin, 20 cup | `C5 D5 D6;D6 C6` |
 | 122 | Normal | 34 | 7 salt, 7 sulfur, 6 tin, 1 shutter, 10 cup | `C3;F6 F5 G5` |
 | 123 | Normal | 28 | 9 sulfur, 32 wand, 2 iron, 18 cup | `C3 D3 D2;E5 E6 F6` |
-| 124 | Normal | 34 | 5 salt, 13 wand, 1 mercury, 1 knot, 13 cup | `B1;D3 D4 E4` |
+| 124 | Normal | 34 | 5 salt, 13 wand, 1 mercury, 1 scroll, 13 cup | `B1;A5 D5 D8 A8 A5` |
 | 125 | Normal | 31 | 4 vine, 5 salt, 13 sword, 13 cup | `B2 G2 G7 B7 B2;B3 A3 A4 A5 B5` |
 | 126 | Hard | 16 | 10 salt, 10 tin, 10 copperOre, 45 gilding, 10 cup | `B1 E1 E3 B3 B1;C1 B1` |
 | 127 | Normal | 24 | 50 wand, 1 vine | `C1 D2 C3 B2 C1;D6` |
@@ -20,7 +20,7 @@ See the [mechanic schedule](../campaign.md#schedule), [board plan](mechanic-plan
 | 132 | Extra Hard | 15 | 3 salt, 14 wand, 2 iron, 1 mercury | `A7 A6 B6;C7 B7 B6` |
 | 133 | Normal | 25 | 8 copperOre, 43 coin, 1 stone | `E6 F7 E8 D7 E6;F3` |
 | 134 | Normal | 36 | elephant, 5 salt, 15 wand, 2 vine | `E6;C5` |
-| 135 | Normal | 24 | 18 sulfur, 10 tin, 3 knot, 26 cup | `E4;E6` |
+| 135 | Normal | 24 | 18 sulfur, 10 tin, 3 scrolls, 26 cup | `E4;C5 C6 B6` |
 | 136 | Normal | 29 | 7 copperOre, 27 cup, 1 stone, 1 vine, 21 sword | `D1 E2 D3 C2 D1;D5 E6 D7 C6 D5` |
 | 137 | Normal | 24 | 95 wand, 3 bell | `C7 B7 B6 C6;E6 D6` |
 | 138 | Normal | 24 | 38 wand, 3 bell, 2 vine | `H8 G8 G7 F7;G3 H4 G5 F4 G3` |

@@ -32,6 +32,7 @@ String gesture(View view, List<int> path) {
         ? 'fill'
         : last.name;
   }
+  if (view.size.knots.contains(path.last)) return 'knot';
   if (last == Tile.bell) return 'bell';
   if (last.frozen) return 'ice';
   if (first.traceableElement &&
@@ -717,6 +718,12 @@ final class BlindPlayer {
         value +=
             size.knots.where(affected.contains).length * 4 +
             size.looseKnots.where(affected.contains).length * 55;
+        for (final piece in size.underScrolls.entries) {
+          if (affected.contains(piece.key) &&
+              focus.contains(piece.value.goalKey)) {
+            value += 1;
+          }
+        }
       }
       if (size.flowers.isNotEmpty) {
         value +=
